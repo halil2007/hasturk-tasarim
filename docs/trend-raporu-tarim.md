@@ -1,6 +1,6 @@
 # Ziyaretçi ve satış eğilimleri
 
-Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11378 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
+Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11386 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
 
 Bu dosya saatte bir otomatik güncellenir. Puan = şimdiki talep + yükselme ivmesi + 0,6 × geçmiş yılların sezonu × bu yılki teyit. Masaüstü menüde ürün sabitlemek için `config.json > desktopMenu.picks`.
 
@@ -15,7 +15,7 @@ Bu yıl hızla ilgi görmeye başlayanlar; sezon verisi beklenmeden öne çıkar
 | 3 | Uzman 20 lt Sırt Pulverizatörü İlaçlama Pompası | ×6,2 | 0 | evet |
 | 4 | Uzman 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası | ×6 | 0 | evet |
 | 5 | Proline Bebek Pudra Kokulu Bentonit Kedi Kumu 10 LT | ×5,1 | 2 | evet |
-| 6 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | ×1,8 | 0 | evet |
+| 6 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | ×1,9 | 0 | evet |
 | 7 | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | ×2,4 | 2 | evet |
 | 8 | Chrysamed Worm-Ex 5 Lt Tahta Kurdu İlacı | ×3,3 | 0 | evet |
 | 9 | Galvaniz Modüler Sera İskeleti Likya Medium 6,8 m² (220x300 cm) | ×9,9 | 2 | evet |
@@ -75,8 +75,8 @@ _Öne çıkarılmayan kategoriler (Kedi Ürünleri, Köpek Ürünleri): son 28 g
 | 2 | perlit | 45 | 15 |  |  |
 | 3 | solucan | 23 | 10 | ↑ ×1,9 |  |
 | 4 | uzman | 11 | 8 | ↑ ×3,3 |  |
-| 5 | coco | 28 | 9 |  |  |
-| 6 | torf | 29 | 7 |  |  |
+| 5 | torf | 30 | 8 |  |  |
+| 6 | coco | 28 | 9 |  |  |
 | 7 | saksı | 35 | 3 |  |  |
 | 8 | sıvı solucan gübresi | 30 | 4 |  |  |
 | 9 | sıvı | 7 | 6 | ↑ ×3,3 |  |
@@ -133,8 +133,8 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 
 | # | Ürün | Sepete ekleme | Görüntüleme |
 |---|---|---|---|
-| 1 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | 14,7 | 178,8 |
-| 2 | Leonardit - Organik Toprak Düzenleyici | 10 | 80,1 |
+| 1 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | 14,7 | 180,8 |
+| 2 | Leonardit - Organik Toprak Düzenleyici | 10 | 81,1 |
 | 3 | Uzman Lityum Akülü İlaçlama Pompası 5 Lt | 9,7 | 270,2 |
 | 4 | İnsektisit MAX 5 Lt Kampanya Paketi | 9,7 | 182,2 |
 | 5 | HG Tarım Perliti | 8 | 48,1 |
@@ -146,11 +146,11 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 | 11 | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | 5,6 | 69 |
 | 12 | HG Starliçe & Cennet Kuşu Toprağı | 5,6 | 26,8 |
 | 13 | Uzman 20 lt Sırt Pulverizatörü İlaçlama Pompası | 5,5 | 204,2 |
-| 14 | Kalın Tarım Perliti 1.0–3.0 mm (200 Litre) | 5,2 | 25,3 |
+| 14 | Kalın Tarım Perliti 1.0–3.0 mm (200 Litre) | 5,2 | 26,3 |
 | 15 | Sıvı Solucan Gübresi 1 Lt | 5,2 | 3,3 |
 | 16 | Katı Solucan Gübresi 20 KG Çuval | 5,1 | 13,8 |
 | 17 | Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım | 4,9 | 57,4 |
-| 18 | Güzelbahçe İthal Torf Genel Kullanım | 4,2 | 38,9 |
+| 18 | Güzelbahçe İthal Torf Genel Kullanım | 4,2 | 39,9 |
 | 19 | Uzman 5 lt Basınçlı İlaçlama Pompası | 4,2 | 72,2 |
 | 20 | Katı Solucan Gübresi 5 KG | 3,9 | 11,6 |
 
@@ -164,11 +164,11 @@ Fiyat, görsel veya açıklama gözden geçirilebilir.
 | Uzman 20 lt Sırt Pulverizatörü İlaçlama Pompası | 204,2 | 5,5 | %3 |
 | Proline Bebek Pudra Kokulu Bentonit Kedi Kumu 10 LT | 94,2 | 3,4 | %4 |
 | İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası | 78 | 2,9 | %4 |
-| Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  | 63,5 | 1,8 | %3 |
+| Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  | 64,5 | 1,8 | %3 |
 | HG Mezar Toprağı | 57 | 0,9 | %2 |
 | Uzman 16 lt Sırt Pulverizatörü İlaçlama Pompası | 52,4 | 0,9 | %2 |
 | Chrysamed İnsektisit Max 2 Lt | 50,8 | 2,3 | %4 |
-| İlposan Power 16 Litre Akülü İlaçlama Pompası | 48,3 | 1,8 | %4 |
+| İlposan Power 16 Litre Akülü İlaçlama Pompası | 49,3 | 1,8 | %4 |
 | Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110) | 45 | 0,5 | %1 |
 | Chrysamed İnsektisit Max 5 Lt / Tahtakurusu ve Akrep İlacı | 44,7 | 0,8 | %2 |
 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | 42,1 | 0 | %0 |

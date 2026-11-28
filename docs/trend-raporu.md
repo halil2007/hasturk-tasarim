@@ -1,6 +1,6 @@
 # Ziyaretçi ve satış eğilimleri
 
-Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11378 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
+Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11386 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
 
 Bu dosya saatte bir otomatik güncellenir. Puan = şimdiki talep + yükselme ivmesi + 0,6 × geçmiş yılların sezonu × bu yılki teyit. Masaüstü menüde ürün sabitlemek için `config.json > desktopMenu.picks`.
 
@@ -75,8 +75,8 @@ _Öne çıkarılmayan kategoriler (Kedi Ürünleri, Köpek Ürünleri): son 28 g
 | 2 | perlit | 45 | 15 |  |  |
 | 3 | solucan | 23 | 10 | ↑ ×1,9 |  |
 | 4 | uzman | 11 | 8 | ↑ ×3,3 |  |
-| 5 | coco | 28 | 9 |  |  |
-| 6 | torf | 29 | 7 |  |  |
+| 5 | torf | 30 | 8 |  |  |
+| 6 | coco | 28 | 9 |  |  |
 | 7 | saksı | 35 | 3 |  |  |
 | 8 | sıvı solucan gübresi | 30 | 4 |  |  |
 | 9 | sıvı | 7 | 6 | ↑ ×3,3 |  |
@@ -134,20 +134,20 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 | # | Ürün | Sepete ekleme | Görüntüleme |
 |---|---|---|---|
 | 1 | HasTürk Solucan Gübresi  | 26,2 | 76,4 |
-| 2 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | 16,2 | 178,8 |
+| 2 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | 16,2 | 180,8 |
 | 3 | Uzman Lityum Akülü İlaçlama Pompası 5 Lt | 15,2 | 270,2 |
 | 4 | HasTürk Sıvı Solucan Gübresi  | 13,9 | 41,3 |
 | 5 | Limon Ağacı Toprağı - Özel Organik Karışım  | 11,8 | 36,3 |
 | 6 | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | 10,4 | 58,4 |
-| 7 | Leonardit - Organik Toprak Düzenleyici | 9,3 | 80,1 |
+| 7 | Leonardit - Organik Toprak Düzenleyici | 9,3 | 81,1 |
 | 8 | HG Starliçe & Cennet Kuşu Toprağı | 9,2 | 26,8 |
 | 9 | Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım | 8,7 | 57,4 |
 | 10 | Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103) | 7,9 | 49,6 |
 | 11 | HG Paşa Kılıcı (Sansevieria) Toprağı | 7,3 | 34,6 |
 | 12 | HG Tarım Perliti | 7 | 48,1 |
-| 13 | Kalın Tarım Perliti 1.0–3.0 mm | 6,9 | 25,3 |
+| 13 | Kalın Tarım Perliti 1.0–3.0 mm | 6,9 | 26,3 |
 | 14 | 4'lü Sıkıştırılmış Cocopeat (Kokopit) Blok - 20 Kg (260 Litre) | 6,8 | 95,9 |
-| 15 | Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  | 6,7 | 63,5 |
+| 15 | Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  | 6,7 | 64,5 |
 | 16 | Doğal Orman Toprağı / %100 Organik ve Humuslu | 6,6 | 44,4 |
 | 17 | Yuka (Yucca) Toprağı Özel Karışım | 6,1 | 19,9 |
 | 18 | Uzman 16 Lt Akülü İlaçlama Pompası (USR-403) | 6,1 | 78 |
@@ -165,7 +165,7 @@ Fiyat, görsel veya açıklama gözden geçirilebilir.
 | İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası | 78 | 2,8 | %4 |
 | Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71) | 72,2 | 2,2 | %3 |
 | Chrysamed İnsektisit Max 2 Lt | 50,8 | 1,9 | %4 |
-| İlposan Power 16 Litre Akülü İlaçlama Pompası | 48,3 | 2,2 | %4 |
+| İlposan Power 16 Litre Akülü İlaçlama Pompası | 49,3 | 2,2 | %4 |
 | Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110) | 45 | 0,5 | %1 |
 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | 42,1 | 0 | %0 |
 | Galvaniz Salma Kuş Kafesi 1,05 × 1,05 × 2,08 m, Kapılı (Mini) | 34,8 | 0 | %0 |
