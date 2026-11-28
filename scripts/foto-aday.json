@@ -1,13 +1,8 @@
 [
-["salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi",["cucumbers growing vine garden","cucumber plant trellis","Gurkenpflanze","cucumber greenhouse plants","cucumber fruit vine","Cucumis sativus plant"],["cucumber","gurke","concombre","cucumis","kurkku"]],
-["sarimsak-hasat-sonrasi-kurutma-ve-saklama-kurleme-sicaklik-ve-nem",["garlic bulbs","garlic harvest","Allium sativum bulbs","garlic drying","hardneck garlic","garlic braid"],["garlic","knoblauch","allium sativum","ail"]],
-["kavun-hasat-zamani-sap-ayrilmasi-koku-ve-kabuk-rengi",["cantaloupe","melon ripe","Cucumis melo fruit","muskmelon","melon field","honeydew melon"],["melon","cantaloupe","cucumis melo","honeydew"]],
-["misir-yaprak-lekesi-ve-pas-belirtileri-ayirt-etme",["corn leaf disease","maize leaf blight","northern corn leaf blight","corn rust pustules","Zea mays leaf spot","common rust maize"],["corn","maize","zea mays","blight","rust"]],
-["ispanak-saklama-yikama-nem-ve-buzdolabi-suresi",["spinach","fresh spinach leaves","Spinacia oleracea","baby spinach","spinach bunch","spinach in garden"],["spinach","spinacia","spinat"]],
-["kiraz-saklama-sap-sogutma-ve-buzdolabi-suresi",["sweet cherries harvested","cherries fresh bowl","Kirschen Ernte","cherry harvest basket","cerises récolte","cherries on tree ripe"],["cherr","kirsch","cerise","ciliegie"]],
-["cilek-saklama-yikama-zamani-nem-ve-buzdolabi-suresi",["strawberries fresh punnet","strawberries harvested basket","Erdbeeren Ernte","fraises récolte","strawberry fruit picked","strawberries in container"],["strawberr","erdbeer","fraise","fragola"]],
-["seftali-saklama-olgunlastirma-ve-buzdolabi-suresi",["peaches ripe fruit","peach harvest basket","Pfirsiche Ernte","pêches récolte","peaches on tree","peaches market"],["peach","pfirsich","pêche","pesca"]],
-["brokoli-saklama-yikama-nem-ve-dondurma",["broccoli heads fresh","broccoli harvest","Brokkoli Ernte","brocoli récolte","broccoli garden","broccoli market"],["broccoli","brokkoli","brocoli"]],
-["karpuz-budama-yan-surgun-ve-meyve-sayisi",["watermelon vine garden","watermelon plant field","Wassermelone Pflanze","pastèque plant","watermelon growing","Citrullus lanatus plant"],["watermelon","wassermelone","pastèque","citrullus","anguria"]],
-["biber-budama-yan-surgun-ve-ilk-cicek-alma",["pepper plant garden","bell pepper plant","Paprikapflanze","poivron plant","chili pepper plant fruit","Capsicum annuum plant"],["pepper","paprika","poivron","capsicum","chili"]]
+["salatalik-saklama-soguk-hasari-nem-ve-buzdolabi-suresi",["cucumbers harvested","fresh cucumbers pile","cucumbers on market stall","Gurken Ernte","concombres récolte","Cucumis sativus fruit harvested"],["cucumber","gurke","concombre","cucumis","komkommer"]],
+["patlican-saklama-soguk-hasari-ve-oda-sicakligi",["eggplants harvested","fresh eggplants basket","eggplants market","Auberginen Ernte","aubergines récolte","Solanum melongena fruit"],["eggplant","aubergine","brinjal","melongena","melanzane"]],
+["armut-saklama-soguk-bekletme-ve-olgunlastirma",["pears harvested basket","ripe pears fruit","pears on tree orchard","Birnen Ernte","poires récolte","Pyrus communis fruit"],["pear","birne","poire","pyrus"]],
+["elma-saklama-cesit-sicaklik-ve-etilen",["apples harvested crate","apple harvest orchard","apples in storage","Äpfel Ernte","pommes récolte","apples basket"],["apple","apfel","pomme","malus"]],
+["domates-saklama-oda-sicakligi-mi-buzdolabi-mi",["tomatoes harvested basket","ripe tomatoes pile","tomatoes market","Tomaten Ernte","tomates récolte","tomatoes vine ripe"],["tomato","tomate","pomodor","solanum lycopersicum"]],
+["biber-saklama-nem-sicaklik-ve-buzdolabi-suresi",["bell peppers harvested","green peppers basket","peppers market","Paprika Ernte","poivrons récolte","sweet peppers pile"],["pepper","paprika","poivron","capsicum","peperon"]]
 ]
