@@ -1,0 +1,36 @@
+name: Fide karşılaştır (Perlit Market)
+
+# perlitmarket.com/fideler ile iki mağazadaki Fideler kategorisini SKU ile karşılaştırır (yalnız okur, hiçbir şeyi değiştirmez).
+# Sonuç iş özetine yazılır: YENİ / KALKAN / FİYAT FARKI.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/fide-karsilastir.mjs', '.github/workflows/fide-karsilastir.yml']
+
+permissions:
+  contents: read
+
+concurrency: fide-karsilastir
+
+jobs:
+  karsilastir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: HasTürk Gübre
+        run: node scripts/fide-karsilastir.mjs
+        env:
+          IKAS_STORE: ${{ secrets.IKAS_STORE }}
+          IKAS_CLIENT_ID: ${{ secrets.IKAS_CLIENT_ID }}
+          IKAS_CLIENT_SECRET: ${{ secrets.IKAS_CLIENT_SECRET }}
+      - name: Tarım Dünyası
+        run: node scripts/fide-karsilastir.mjs
+        env:
+          IKAS_STORE: hasturktarimdunyasi
+          IKAS_CLIENT_ID: ${{ secrets.IKAS2_CLIENT_ID }}
+          IKAS_CLIENT_SECRET: ${{ secrets.IKAS2_CLIENT_SECRET }}
