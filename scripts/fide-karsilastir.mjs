@@ -3,7 +3,9 @@
 //   YENİ     : Perlit Market'te var, bizde yok (eklenecek)
 //   KALKAN   : Bizde var, Perlit Market'te yok (stok 0 + satış kapalı yapılacak)
 //   FİYAT    : Eşleşen ürünün satış fiyatı farklı (Perlit Market fiyatına çekilecek)
-// Çıktı: GitHub özeti + FARK_DOSYASI (JSON, varsa). Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, FARK_DOSYASI
+// Çıktı: GitHub özeti; PLAN_CIKTI verilirse urun-guncelle.mjs planı yazılır ({urunler:[{slug,ad,liste,satis}|{slug,ad,kapat:true}]}).
+// Güvenlik: Perlit Market'ten 30'dan az ürün okunursa ya da 10'dan fazla ürün 'kalkan' görünürse plan yazılmaz (site hatası olabilir).
+// Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, PLAN_CIKTI
 import { appendFile, writeFile } from 'node:fs/promises';
 
 const env = process.env;
@@ -40,6 +42,7 @@ for (const k of kartlar) {
   await bekle(250);
 }
 log(`Perlit Market: ${pm.length} ürün (${pm.filter((x) => !x.stokta).length} tükendi görünüyor)`);
+if (pm.length < 30) { log('HATA: Perlit Market sayfası eksik okundu (30 üründen az); hiçbir şey değiştirilmeyecek'); await summary(); process.exit(1); }
 
 // ---- ikas ----
 const API = 'https://api.myikas.com/api/v1/admin/graphql';
@@ -93,5 +96,14 @@ log(`\n## FİYAT FARKI: ${fiyatFark.length}`);
 fiyatFark.forEach((x) => log(`  ~ ${x.sku} · ${x.ad}: bizde ${x.bizde} → Perlit Market ${x.perlit}`));
 log(`\n## Perlit Market'te tükendi, bizde stoklu: ${stokFark.length}`);
 stokFark.forEach((s) => log('  ! ' + s));
-if (env.FARK_DOSYASI) await writeFile(env.FARK_DOSYASI, JSON.stringify({ yeni, kalkan, fiyatFark, pm, bizim }, null, 1));
+if (env.PLAN_CIKTI) {
+  if (kalkan.length > 10) { log("HATA: 10'dan fazla ürün kalkmış görünüyor; plan yazılmadı, elle inceleyin"); await summary(); process.exit(1); }
+  const urunler = [
+    ...fiyatFark.map((x) => ({ slug: x.slug, ad: x.ad, liste: x.perlit, satis: x.perlit })),
+    ...kalkan.filter((x) => x.stok > 0 || x.satisAcik).map((x) => ({ slug: x.slug, ad: x.ad, kapat: true })),
+  ];
+  await writeFile(env.PLAN_CIKTI, JSON.stringify({ urunler }, null, 1));
+  log(`\nPlan: ${urunler.length} güncelleme → ${env.PLAN_CIKTI}`);
+}
+if (yeni.length) log(`\n::warning::${yeni.length} yeni fide Perlit Market'te var, bu mağazada yok: elle eklenmeli (${yeni.map((x) => x.sku).join(', ')})`);
 await summary();
