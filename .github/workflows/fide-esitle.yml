@@ -2,7 +2,7 @@ name: Fide eşitle (Perlit Market)
 
 # Her gün perlitmarket.com/fideler ile iki mağazadaki Fideler kategorisini SKU ile karşılaştırır:
 #   - fiyatı farklı olanlar Perlit Market fiyatına çekilir,
-#   - Perlit Market'ten kalkanların stoğu 0 yapılır ve satışı kapatılır,
+#   - Perlit Market'ten kalkan ya da Perlit Market'te tükendi görünen ürünlerin stoğu 0 yapılır ve satışı kapatılır,
 #   - yeni ürünler iş özetinde uyarı olarak listelenir (içerik gerektirdiği için elle eklenir).
 # Zamanlı çalışma uygular; elle çalıştırmada "uygula" işaretlenmezse, dala push'ta ise her zaman deneme (kuru) çalışır.
 on:

@@ -2,6 +2,7 @@
 // Eşleştirme SKU ile yapılır (Perlit Market PF-0010 gibi). Üç fark türü raporlanır:
 //   YENİ     : Perlit Market'te var, bizde yok (eklenecek)
 //   KALKAN   : Bizde var, Perlit Market'te yok (stok 0 + satış kapalı yapılacak)
+//   TÜKENDİ  : Perlit Market'te tükendi görünüyor (bizde de stok 0 + satış kapalı yapılacak; stok dönünce elle açılır)
 //   FİYAT    : Eşleşen ürünün satış fiyatı farklı (Perlit Market fiyatına çekilecek)
 // Çıktı: GitHub özeti; PLAN_CIKTI verilirse urun-guncelle.mjs planı yazılır ({urunler:[{slug,ad,liste,satis}|{slug,ad,kapat:true}]}).
 // Güvenlik: Perlit Market'ten 30'dan az ürün okunursa ya da 10'dan fazla ürün 'kalkan' görünürse plan yazılmaz (site hatası olabilir).
@@ -87,20 +88,21 @@ const yeni = pm.filter((x) => !bizSku.has(x.sku));
 const kalkan = bizim.filter((x) => !pmSku.has(x.sku));
 const fiyatFark = pm.filter((x) => bizSku.has(x.sku) && Math.round(bizSku.get(x.sku).fiyat * 100) !== Math.round(x.fiyat * 100))
   .map((x) => ({ sku: x.sku, slug: bizSku.get(x.sku).slug, ad: bizSku.get(x.sku).ad, bizde: bizSku.get(x.sku).fiyat, perlit: x.fiyat }));
-const stokFark = pm.filter((x) => bizSku.has(x.sku) && !x.stokta && bizSku.get(x.sku).stok > 0).map((x) => `${x.sku} ${bizSku.get(x.sku).ad}`);
+const tukendi = pm.filter((x) => bizSku.has(x.sku) && !x.stokta && (bizSku.get(x.sku).stok > 0 || bizSku.get(x.sku).satisAcik)).map((x) => bizSku.get(x.sku));
+const stokFark = tukendi.map((b) => `${b.sku} ${b.ad}`);
 log(`\n## YENİ (Perlit Market'te var, bizde yok): ${yeni.length}`);
 yeni.forEach((x) => log(`  + ${x.sku} · ${x.ad} · ${x.fiyat} TL · /${x.slug}`));
 log(`\n## KALKAN (bizde var, Perlit Market'te yok): ${kalkan.length}`);
 kalkan.forEach((x) => log(`  - ${x.sku || '(SKU yok)'} · ${x.ad} · /${x.slug} · stok ${x.stok}${x.satisAcik ? '' : ' (satış kapalı)'}`));
 log(`\n## FİYAT FARKI: ${fiyatFark.length}`);
 fiyatFark.forEach((x) => log(`  ~ ${x.sku} · ${x.ad}: bizde ${x.bizde} → Perlit Market ${x.perlit}`));
-log(`\n## Perlit Market'te tükendi, bizde stoklu: ${stokFark.length}`);
+log(`\n## Perlit Market'te tükendi, bizde satışta (stok 0 + satış kapatılacak): ${stokFark.length}`);
 stokFark.forEach((s) => log('  ! ' + s));
 if (env.PLAN_CIKTI) {
   if (kalkan.length > 10) { log("HATA: 10'dan fazla ürün kalkmış görünüyor; plan yazılmadı, elle inceleyin"); await summary(); process.exit(1); }
   const urunler = [
     ...fiyatFark.map((x) => ({ slug: x.slug, ad: x.ad, liste: x.perlit, satis: x.perlit })),
-    ...kalkan.filter((x) => x.stok > 0 || x.satisAcik).map((x) => ({ slug: x.slug, ad: x.ad, kapat: true })),
+    ...[...kalkan.filter((x) => x.stok > 0 || x.satisAcik), ...tukendi].map((x) => ({ slug: x.slug, ad: x.ad, kapat: true })),
   ];
   await writeFile(env.PLAN_CIKTI, JSON.stringify({ urunler }, null, 1));
   log(`\nPlan: ${urunler.length} güncelleme → ${env.PLAN_CIKTI}`);
