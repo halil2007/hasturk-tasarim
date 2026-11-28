@@ -1,6 +1,6 @@
 # Ziyaretçi ve satış eğilimleri
 
-Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11386 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
+Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11394 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
 
 Bu dosya saatte bir otomatik güncellenir. Puan = şimdiki talep + yükselme ivmesi + 0,6 × geçmiş yılların sezonu × bu yılki teyit. Masaüstü menüde ürün sabitlemek için `config.json > desktopMenu.picks`.
 
@@ -114,20 +114,20 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 | 9 | 5li | 1 |
 | 10 | adxgp | 1 |
 | 11 | orkide besin sivisi | 1 |
-| 12 | sera naylonu | 1 |
-| 13 | .j | 1 |
-| 14 | 3.1 | 1 |
-| 15 | 3.10 | 1 |
-| 16 | 3.10 x | 1 |
-| 17 | 3.10 x 1. | 1 |
-| 18 | 3.10 x 1.05 | 1 |
-| 19 | 3.10 x 1.05 x | 1 |
-| 20 | 3.19 | 1 |
-| 21 | bb | 1 |
-| 22 | bb ve | 1 |
-| 23 | bb vejjjj | 1 |
-| 24 | bb vejjjjpppooiu7 yyteeq | 1 |
-| 25 | gül gübresi | 1 |
+| 12 | pf-0022 | 1 |
+| 13 | sera naylonu | 1 |
+| 14 | .j | 1 |
+| 15 | 3.1 | 1 |
+| 16 | 3.10 | 1 |
+| 17 | 3.10 x | 1 |
+| 18 | 3.10 x 1. | 1 |
+| 19 | 3.10 x 1.05 | 1 |
+| 20 | 3.10 x 1.05 x | 1 |
+| 21 | 3.19 | 1 |
+| 22 | bb | 1 |
+| 23 | bb ve | 1 |
+| 24 | bb vejjjj | 1 |
+| 25 | bb vejjjjpppooiu7 yyteeq | 1 |
 
 ## En çok sepete eklenenler
 
@@ -168,7 +168,7 @@ Fiyat, görsel veya açıklama gözden geçirilebilir.
 | HG Mezar Toprağı | 57 | 0,9 | %2 |
 | Uzman 16 lt Sırt Pulverizatörü İlaçlama Pompası | 52,4 | 0,9 | %2 |
 | Chrysamed İnsektisit Max 2 Lt | 50,8 | 2,3 | %4 |
-| İlposan Power 16 Litre Akülü İlaçlama Pompası | 49,3 | 1,8 | %4 |
+| İlposan Power 16 Litre Akülü İlaçlama Pompası | 50,3 | 1,8 | %4 |
 | Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110) | 45 | 0,5 | %1 |
 | Chrysamed İnsektisit Max 5 Lt / Tahtakurusu ve Akrep İlacı | 44,7 | 0,8 | %2 |
 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | 42,1 | 0 | %0 |

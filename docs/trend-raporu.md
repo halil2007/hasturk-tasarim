@@ -1,6 +1,6 @@
 # Ziyaretçi ve satış eğilimleri
 
-Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11386 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
+Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11394 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
 
 Bu dosya saatte bir otomatik güncellenir. Puan = şimdiki talep + yükselme ivmesi + 0,6 × geçmiş yılların sezonu × bu yılki teyit. Masaüstü menüde ürün sabitlemek için `config.json > desktopMenu.picks`.
 
@@ -114,20 +114,20 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 | 9 | 5li | 1 |
 | 10 | adxgp | 1 |
 | 11 | orkide besin sivisi | 1 |
-| 12 | sera naylonu | 1 |
-| 13 | .j | 1 |
-| 14 | 3.1 | 1 |
-| 15 | 3.10 | 1 |
-| 16 | 3.10 x | 1 |
-| 17 | 3.10 x 1. | 1 |
-| 18 | 3.10 x 1.05 | 1 |
-| 19 | 3.10 x 1.05 x | 1 |
-| 20 | 3.19 | 1 |
-| 21 | bb | 1 |
-| 22 | bb ve | 1 |
-| 23 | bb vejjjj | 1 |
-| 24 | bb vejjjjpppooiu7 yyteeq | 1 |
-| 25 | gül gübresi | 1 |
+| 12 | pf-0022 | 1 |
+| 13 | sera naylonu | 1 |
+| 14 | .j | 1 |
+| 15 | 3.1 | 1 |
+| 16 | 3.10 | 1 |
+| 17 | 3.10 x | 1 |
+| 18 | 3.10 x 1. | 1 |
+| 19 | 3.10 x 1.05 | 1 |
+| 20 | 3.10 x 1.05 x | 1 |
+| 21 | 3.19 | 1 |
+| 22 | bb | 1 |
+| 23 | bb ve | 1 |
+| 24 | bb vejjjj | 1 |
+| 25 | bb vejjjjpppooiu7 yyteeq | 1 |
 
 ## En çok sepete eklenenler
 
@@ -144,13 +144,13 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 | 9 | Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım | 8,7 | 57,4 |
 | 10 | Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103) | 7,9 | 49,6 |
 | 11 | HG Paşa Kılıcı (Sansevieria) Toprağı | 7,3 | 34,6 |
-| 12 | HG Tarım Perliti | 7 | 48,1 |
-| 13 | Kalın Tarım Perliti 1.0–3.0 mm | 6,9 | 26,3 |
-| 14 | 4'lü Sıkıştırılmış Cocopeat (Kokopit) Blok - 20 Kg (260 Litre) | 6,8 | 95,9 |
-| 15 | Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  | 6,7 | 64,5 |
-| 16 | Doğal Orman Toprağı / %100 Organik ve Humuslu | 6,6 | 44,4 |
-| 17 | Yuka (Yucca) Toprağı Özel Karışım | 6,1 | 19,9 |
-| 18 | Uzman 16 Lt Akülü İlaçlama Pompası (USR-403) | 6,1 | 78 |
+| 12 | Uzman 16 Lt Akülü İlaçlama Pompası (USR-403) | 7,1 | 79 |
+| 13 | HG Tarım Perliti | 7 | 48,1 |
+| 14 | Kalın Tarım Perliti 1.0–3.0 mm | 6,9 | 26,3 |
+| 15 | 4'lü Sıkıştırılmış Cocopeat (Kokopit) Blok - 20 Kg (260 Litre) | 6,8 | 95,9 |
+| 16 | Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  | 6,7 | 64,5 |
+| 17 | Doğal Orman Toprağı / %100 Organik ve Humuslu | 6,6 | 44,4 |
+| 18 | Yuka (Yucca) Toprağı Özel Karışım | 6,1 | 19,9 |
 | 19 | Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet | 6 | 10,4 |
 | 20 | HG Monstera (Deve Tabanı) Toprağı (8 Özel Bileşen) | 5,6 | 18,8 |
 
@@ -165,7 +165,7 @@ Fiyat, görsel veya açıklama gözden geçirilebilir.
 | İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası | 78 | 2,8 | %4 |
 | Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71) | 72,2 | 2,2 | %3 |
 | Chrysamed İnsektisit Max 2 Lt | 50,8 | 1,9 | %4 |
-| İlposan Power 16 Litre Akülü İlaçlama Pompası | 49,3 | 2,2 | %4 |
+| İlposan Power 16 Litre Akülü İlaçlama Pompası | 50,3 | 2,2 | %4 |
 | Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110) | 45 | 0,5 | %1 |
 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | 42,1 | 0 | %0 |
 | Galvaniz Salma Kuş Kafesi 1,05 × 1,05 × 2,08 m, Kapılı (Mini) | 34,8 | 0 | %0 |
