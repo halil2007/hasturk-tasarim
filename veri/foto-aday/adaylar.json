@@ -1,176 +1,566 @@
 {
- "havuc-hastaliklari-erken-teshis-ve-hijyen-plani": [
+ "salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi": [],
+ "patlican-budama-yan-surgun-alt-yaprak-ve-uc-alma": [
   {
-   "id": "wc:127828266",
-   "baslik": "Daucus carota 15-p.bot-daucu.carota-36.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Daucus_carota_15-p.bot-daucu.carota-36.jpg/500px-Daucus_carota_15-p.bot-daucu.carota-36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:141935437",
+   "baslik": "FROM MY GO GREEN GARDEN EGGPLANT FLOWER AND FRUIT.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/FROM_MY_GO_GREEN_GARDEN_EGGPLANT_FLOWER_AND_FRUIT.jpg/500px-FROM_MY_GO_GREEN_GARDEN_EGGPLANT_FLOWER_AND_FRUIT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 1672
-  },
-  {
-   "id": "wc:127828253",
-   "baslik": "Daucus carota 15-p.bot-daucu.carota-34.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Daucus_carota_15-p.bot-daucu.carota-34.jpg/500px-Daucus_carota_15-p.bot-daucu.carota-34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 1772
-  },
-  {
-   "id": "wc:127828288",
-   "baslik": "Daucus carota 15-p.bot-daucu.carota-40.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Daucus_carota_15-p.bot-daucu.carota-40.jpg/500px-Daucus_carota_15-p.bot-daucu.carota-40.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2406
-  },
-  {
-   "id": "wc:71944709",
-   "baslik": "Starr-140610-0681-Daucus carota subsp carota-plant from HVC HNP leaves-Hawea Pl Olinda-Maui (24875361879).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Starr-140610-0681-Daucus_carota_subsp_carota-plant_from_HVC_HNP_leaves-Hawea_Pl_Olinda-Maui_%2824875361879%29.jpg/500px-Starr-140610-0681-Daucus_carota_subsp_carota-plant_from_HVC_HNP_leaves-Hawea_Pl_Olinda-Maui_%2824875361879%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 us",
-   "en": 4608
-  },
-  {
-   "id": "wc:71944721",
-   "baslik": "Starr-140610-0682-Daucus carota subsp carota-plant from HVC HNP leaves-Hawea Pl Olinda-Maui (24616248563).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Starr-140610-0682-Daucus_carota_subsp_carota-plant_from_HVC_HNP_leaves-Hawea_Pl_Olinda-Maui_%2824616248563%29.jpg/500px-Starr-140610-0682-Daucus_carota_subsp_carota-plant_from_HVC_HNP_leaves-Hawea_Pl_Olinda-Maui_%2824616248563%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 us",
-   "en": 4608
-  },
-  {
-   "id": "wc:71937902",
-   "baslik": "Starr-131216-2781-Daucus carota subsp sativus-leaves-Hawea Pl Olinda-Maui (24601684013).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Starr-131216-2781-Daucus_carota_subsp_sativus-leaves-Hawea_Pl_Olinda-Maui_%2824601684013%29.jpg/500px-Starr-131216-2781-Daucus_carota_subsp_sativus-leaves-Hawea_Pl_Olinda-Maui_%2824601684013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 us",
-   "en": 4608
-  },
-  {
-   "id": "wc:71944636",
-   "baslik": "Starr-140610-0677-Daucus carota subsp carota-plant from HVC HNP leaves-Hawea Pl Olinda-Maui (25124753502).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Starr-140610-0677-Daucus_carota_subsp_carota-plant_from_HVC_HNP_leaves-Hawea_Pl_Olinda-Maui_%2825124753502%29.jpg/500px-Starr-140610-0677-Daucus_carota_subsp_carota-plant_from_HVC_HNP_leaves-Hawea_Pl_Olinda-Maui_%2825124753502%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 us",
-   "en": 4608
-  },
-  {
-   "id": "wc:71937970",
-   "baslik": "Starr-131216-2791-Daucus carota subsp sativus-leaves-Hawea Pl Olinda-Maui (25202225756).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Starr-131216-2791-Daucus_carota_subsp_sativus-leaves-Hawea_Pl_Olinda-Maui_%2825202225756%29.jpg/500px-Starr-131216-2791-Daucus_carota_subsp_sativus-leaves-Hawea_Pl_Olinda-Maui_%2825202225756%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 us",
-   "en": 4608
-  }
- ],
- "alic-gubreleme-ne-zaman-hangi-besin-ne-kadar": [
-  {
-   "id": "wc:117941841",
-   "baslik": "Weißdornblüte Crataegus monogyna -20220509-RM-104145.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Wei%C3%9Fdornbl%C3%BCte_Crataegus_monogyna_-20220509-RM-104145.jpg/500px-Wei%C3%9Fdornbl%C3%BCte_Crataegus_monogyna_-20220509-RM-104145.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5182
-  },
-  {
-   "id": "wc:117936240",
-   "baslik": "Bloemen van een meidoorn (Crataegus) 08-05-2022. (d.j.b).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Bloemen_van_een_meidoorn_%28Crataegus%29_08-05-2022._%28d.j.b%29.jpg/500px-Bloemen_van_een_meidoorn_%28Crataegus%29_08-05-2022._%28d.j.b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4194
-  },
-  {
-   "id": "wc:5124407",
-   "baslik": "Crataegus monogyna 2.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Crataegus_monogyna_2.jpg/500px-Crataegus_monogyna_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
    "en": 2048
   },
   {
-   "id": "wc:179646571",
-   "baslik": "Crataegus monogyna MHNT.BOT.2023.13.42.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Crataegus_monogyna_MHNT.BOT.2023.13.42.jpg/500px-Crataegus_monogyna_MHNT.BOT.2023.13.42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:163959024",
+   "baslik": "African eggplant also known as garden eggs 05.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/African_eggplant_also_known_as_garden_eggs_05.jpg/500px-African_eggplant_also_known_as_garden_eggs_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
+   "en": 3577
+  },
+  {
+   "id": "wc:162570900",
+   "baslik": "Plant d'aubergine longue violette à Bouaké 3.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Plant_d%27aubergine_longue_violette_%C3%A0_Bouak%C3%A9_3.jpg/500px-Plant_d%27aubergine_longue_violette_%C3%A0_Bouak%C3%A9_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4279
+  },
+  {
+   "id": "wc:162570912",
+   "baslik": "Plant d'aubergine africaine à Bouaké 2.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Plant_d%27aubergine_africaine_%C3%A0_Bouak%C3%A9_2.jpg/500px-Plant_d%27aubergine_africaine_%C3%A0_Bouak%C3%A9_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5442
+  },
+  {
+   "id": "wc:132450749",
+   "baslik": "Plants d'artichauts, d'aubergines, de poivrons et de blettes.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Plants_d%27artichauts%2C_d%27aubergines%2C_de_poivrons_et_de_blettes.jpg/500px-Plants_d%27artichauts%2C_d%27aubergines%2C_de_poivrons_et_de_blettes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5198
+  },
+  {
+   "id": "wc:17928107",
+   "baslik": "Aomaro - solanum melongena (Aubergine dorée).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Aomaro_-_solanum_melongena_%28Aubergine_dor%C3%A9e%29.JPG/500px-Aomaro_-_solanum_melongena_%28Aubergine_dor%C3%A9e%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0",
+   "en": 3608
+  },
+  {
+   "id": "wc:203400425",
+   "baslik": "Solanum melongena 'Thai Yellow' (eggplant, aubergine), fruit (SaatPilot).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Solanum_melongena_%27Thai_Yellow%27_%28eggplant%2C_aubergine%29%2C_fruit_%28SaatPilot%29.jpg/500px-Solanum_melongena_%27Thai_Yellow%27_%28eggplant%2C_aubergine%29%2C_fruit_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 1433
+  },
+  {
+   "id": "wc:14996681",
+   "baslik": "Two types of eggplant.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Two_types_of_eggplant.jpg/500px-Two_types_of_eggplant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 2048
+  }
+ ],
+ "sarimsak-hasat-sonrasi-kurutma-ve-saklama-kurleme-sicaklik-ve-nem": [],
+ "kavun-hasat-zamani-sap-ayrilmasi-koku-ve-kabuk-rengi": [],
+ "limon-hasadi-renk-boyut-ve-dalda-bekleme": [
+  {
+   "id": "wc:27874118",
+   "baslik": "Green Lemon on a Lemon Tree.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Green_Lemon_on_a_Lemon_Tree.JPG/500px-Green_Lemon_on_a_Lemon_Tree.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 2500
+  },
+  {
+   "id": "wc:172927186",
+   "baslik": "Lemon-Tree-Sitia-Crete.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Lemon-Tree-Sitia-Crete.jpg/500px-Lemon-Tree-Sitia-Crete.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5472
+  },
+  {
+   "id": "wc:126409",
+   "baslik": "Lemon tree flowers with ant.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Lemon_tree_flowers_with_ant.jpg/500px-Lemon_tree_flowers_with_ant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 2943
+  },
+  {
+   "id": "wc:128716564",
+   "baslik": "Lemon, Lemon tree, Florence, Italy.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Lemon%2C_Lemon_tree%2C_Florence%2C_Italy.jpg/500px-Lemon%2C_Lemon_tree%2C_Florence%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3072
+  },
+  {
+   "id": "wc:36657650",
+   "baslik": "Lemon tree (Citrus limon); branch with fruit and flowers. Ch Wellcome V0044542.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lemon_tree_%28Citrus_limon%29%3B_branch_with_fruit_and_flowers._Ch_Wellcome_V0044542.jpg/500px-Lemon_tree_%28Citrus_limon%29%3B_branch_with_fruit_and_flowers._Ch_Wellcome_V0044542.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3450
+  },
+  {
+   "id": "wc:98506284",
+   "baslik": "Lemon tree in front yard, East Hollywood.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lemon_tree_in_front_yard%2C_East_Hollywood.jpg/500px-Lemon_tree_in_front_yard%2C_East_Hollywood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1954
+  },
+  {
+   "id": "wc:53815990",
+   "baslik": "Lemon and lime.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lemon_and_lime.jpg/500px-Lemon_and_lime.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4442
+  },
+  {
+   "id": "wc:161067633",
+   "baslik": "Zitrone -- 2025 -- 7294.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Zitrone_--_2025_--_7294.jpg/500px-Zitrone_--_2025_--_7294.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5220
+  }
+ ],
+ "karnabahar-hasat-zamani-bas-buyuklugu-siklik-ve-yaprakla-sarma": [
+  {
+   "id": "wc:17247741",
+   "baslik": "Centerville, California. Japanese field laborers packing cauliflower in field on large-scale ranch . . . - NARA - 537664.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Centerville%2C_California._Japanese_field_laborers_packing_cauliflower_in_field_on_large-scale_ranch_._._._-_NARA_-_537664.jpg/500px-Centerville%2C_California._Japanese_field_laborers_packing_cauliflower_in_field_on_large-scale_ranch_._._._-_NARA_-_537664.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  },
+  {
+   "id": "wc:14743454",
+   "baslik": "Fresno Cauliflower Truck by Patty Mooney.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Fresno_Cauliflower_Truck_by_Patty_Mooney.jpg/500px-Fresno_Cauliflower_Truck_by_Patty_Mooney.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 4000
+  },
+  {
+   "id": "wc:17222403",
+   "baslik": "Centerville, California. Harvesting cauliflower on a ranch near Centerville on April 9, 1942, while . . . - NARA - 536026.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Centerville%2C_California._Harvesting_cauliflower_on_a_ranch_near_Centerville_on_April_9%2C_1942%2C_while_._._._-_NARA_-_536026.jpg/500px-Centerville%2C_California._Harvesting_cauliflower_on_a_ranch_near_Centerville_on_April_9%2C_1942%2C_while_._._._-_NARA_-_536026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  },
+  {
+   "id": "wc:17222420",
+   "baslik": "Centerville, California. Packing cauliflower on a ranch near Centerville, California, on April 9, 1 . . . - NARA - 536027.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Centerville%2C_California._Packing_cauliflower_on_a_ranch_near_Centerville%2C_California%2C_on_April_9%2C_1_._._._-_NARA_-_536027.jpg/500px-Centerville%2C_California._Packing_cauliflower_on_a_ranch_near_Centerville%2C_California%2C_on_April_9%2C_1_._._._-_NARA_-_536027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  },
+  {
+   "id": "wc:17222421",
+   "baslik": "Centerville, California. Icing cauliflower in refrigerator car for shipment to eastern markets, pri . . . - NARA - 536028.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Centerville%2C_California._Icing_cauliflower_in_refrigerator_car_for_shipment_to_eastern_markets%2C_pri_._._._-_NARA_-_536028.jpg/500px-Centerville%2C_California._Icing_cauliflower_in_refrigerator_car_for_shipment_to_eastern_markets%2C_pri_._._._-_NARA_-_536028.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  },
+  {
+   "id": "wc:141434478",
+   "baslik": "Blumenkohl-1-Hagelschaden-Josef Schlaghecken.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Blumenkohl-1-Hagelschaden-Josef_Schlaghecken.jpg/500px-Blumenkohl-1-Hagelschaden-Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 1200
+  },
+  {
+   "id": "wc:141434480",
+   "baslik": "Blumenkohl-2-Hagelschaden-Josef Schlaghecken.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Blumenkohl-2-Hagelschaden-Josef_Schlaghecken.jpg/500px-Blumenkohl-2-Hagelschaden-Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 1200
+  },
+  {
+   "id": "wc:141584585",
+   "baslik": "Blumenkohl Erwinia-04-DLR-jk.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Blumenkohl_Erwinia-04-DLR-jk.jpg/500px-Blumenkohl_Erwinia-04-DLR-jk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1712
+  }
+ ],
+ "patates-sulama-yumru-tutumu-esit-nem-ve-fazla-su-riski": [
+  {
+   "id": "wc:45811099",
+   "baslik": "Watering the Potatoes.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Watering_the_Potatoes.jpg/500px-Watering_the_Potatoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1600
+  },
+  {
+   "id": "wc:139423426",
+   "baslik": "Inoculation of potato tubers (cv. “Russet Norkotah”) with Phytophthora erythroseptica zoospores fmicb-10-00131-g003.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Inoculation_of_potato_tubers_%28cv._%E2%80%9CRusset_Norkotah%E2%80%9D%29_with_Phytophthora_erythroseptica_zoospores_fmicb-10-00131-g003.jpg/500px-Inoculation_of_potato_tubers_%28cv._%E2%80%9CRusset_Norkotah%E2%80%9D%29_with_Phytophthora_erythroseptica_zoospores_fmicb-10-00131-g003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3110
+  },
+  {
+   "id": "wc:61418449",
+   "baslik": "Crops in acid soil demo Potato 2017 05 09 6684.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Crops_in_acid_soil_demo_Potato_2017_05_09_6684.jpg/500px-Crops_in_acid_soil_demo_Potato_2017_05_09_6684.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1003
+  },
+  {
+   "id": "wc:55322358",
+   "baslik": "28-spotted potato ladybird beetle (25118595684).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/28-spotted_potato_ladybird_beetle_%2825118595684%29.jpg/500px-28-spotted_potato_ladybird_beetle_%2825118595684%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 1620
+  },
+  {
+   "id": "wc:179649368",
+   "baslik": "Between Cavern Point, Potato Harbor, and Scorpion Ranch, Santa Cruz Island, Channel Islands National Park, California (31) (4082862719).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%2831%29_%284082862719%29.jpg/500px-Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%2831%29_%284082862719%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:179649238",
+   "baslik": "Between Cavern Point, Potato Harbor, and Scorpion Ranch, Santa Cruz Island, Channel Islands National Park, California (15) (4083608556).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%2815%29_%284083608556%29.jpg/500px-Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%2815%29_%284083608556%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:179649096",
+   "baslik": "Between Cavern Point, Potato Harbor, and Scorpion Ranch, Santa Cruz Island, Channel Islands National Park, California (7) (4083599484).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%287%29_%284083599484%29.jpg/500px-Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%287%29_%284083599484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:179649384",
+   "baslik": "Between Cavern Point, Potato Harbor, and Scorpion Ranch, Santa Cruz Island, Channel Islands National Park, California (37) (4083630132).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%2837%29_%284083630132%29.jpg/500px-Between_Cavern_Point%2C_Potato_Harbor%2C_and_Scorpion_Ranch%2C_Santa_Cruz_Island%2C_Channel_Islands_National_Park%2C_California_%2837%29_%284083630132%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 2816
+  }
+ ],
+ "findik-hasadi-kabuk-rengi-yerden-toplama-ve-kurutma": [
+  {
+   "id": "wc:104984717",
+   "baslik": "Hazelnut harvest.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Hazelnut_harvest.jpg/500px-Hazelnut_harvest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
    "en": 5184
   },
   {
-   "id": "wc:165603818",
-   "baslik": "Blooming hawthorn.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Blooming_hawthorn.jpg/500px-Blooming_hawthorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 4.0",
-   "en": 4306
+   "id": "wc:83084672",
+   "baslik": "At the harvest of hazelnuts, agricultural machinery, Lazio.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/At_the_harvest_of_hazelnuts%2C_agricultural_machinery%2C_Lazio.jpg/500px-At_the_harvest_of_hazelnuts%2C_agricultural_machinery%2C_Lazio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3987
   },
   {
-   "id": "wc:52436819",
-   "baslik": "Crataegus monogyna - Common hawthorn, Adana 2016 01-1.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Crataegus_monogyna_-_Common_hawthorn%2C_Adana_2016_01-1.jpg/500px-Crataegus_monogyna_-_Common_hawthorn%2C_Adana_2016_01-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:104984666",
+   "baslik": "Hazelnuts Oregon State.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Hazelnuts_Oregon_State.jpg/500px-Hazelnuts_Oregon_State.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 5184
+  },
+  {
+   "id": "wc:116483408",
+   "baslik": "Ünye hazelnuts drying 3204.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%C3%9Cnye_hazelnuts_drying_3204.jpg/500px-%C3%9Cnye_hazelnuts_drying_3204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3008
+  },
+  {
+   "id": "wc:31609373",
+   "baslik": "Les noisettes.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Les_noisettes.jpg/500px-Les_noisettes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3903
+  },
+  {
+   "id": "wc:92955672",
+   "baslik": "Hazelnut orchard, Giresun 02.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Hazelnut_orchard%2C_Giresun_02.jpg/500px-Hazelnut_orchard%2C_Giresun_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 4250
   },
   {
-   "id": "wc:5124408",
-   "baslik": "Crataegus monogyna 3.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Crataegus_monogyna_3.jpg/500px-Crataegus_monogyna_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 2048
-  },
-  {
-   "id": "wc:192224896",
-   "baslik": "20260508 Crataegus 08.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/20260508_Crataegus_08.jpg/500px-20260508_Crataegus_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 4.0",
-   "en": 2957
-  }
- ],
- "kayisi-topragi-karisim-ph-ve-drenaj-onerileri": [
-  {
-   "id": "wc:15159829",
-   "baslik": "Prunus armeniaca flowers in Kharkov.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Prunus_armeniaca_flowers_in_Kharkov.jpg/500px-Prunus_armeniaca_flowers_in_Kharkov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3264
-  },
-  {
-   "id": "wc:61516113",
-   "baslik": "Apricot fruits on tree, Niğde 2017-08-05 01-1.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Apricot_fruits_on_tree%2C_Ni%C4%9Fde_2017-08-05_01-1.jpg/500px-Apricot_fruits_on_tree%2C_Ni%C4%9Fde_2017-08-05_01-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:92955671",
+   "baslik": "Hazelnut orchard, Giresun 01.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Hazelnut_orchard%2C_Giresun_01.jpg/500px-Hazelnut_orchard%2C_Giresun_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 3250
+   "en": 4260
   },
   {
-   "id": "wc:133624700",
-   "baslik": "Prunus armeniaca in Hatay, Altınözü.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Prunus_armeniaca_in_Hatay%2C_Alt%C4%B1n%C3%B6z%C3%BC.jpg/500px-Prunus_armeniaca_in_Hatay%2C_Alt%C4%B1n%C3%B6z%C3%BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:59836146",
+   "baslik": "Hazelnut orchard in the Tuscia area, Italy.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hazelnut_orchard_in_the_Tuscia_area%2C_Italy.jpg/500px-Hazelnut_orchard_in_the_Tuscia_area%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 5184
-  },
+  }
+ ],
+ "nane-hasadi-kesim-zamani-yaprak-toplama-ve-yeniden-surme": [
   {
-   "id": "wc:193094491",
-   "baslik": "Prunus armeniaca in Dnipro.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Prunus_armeniaca_in_Dnipro.jpg/500px-Prunus_armeniaca_in_Dnipro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
+   "id": "wc:913901",
+   "baslik": "Minze.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Minze.jpg/500px-Minze.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
    "en": 2048
   },
   {
-   "id": "wc:24866297",
-   "baslik": "Prunus armeniaca 'Moorpark'.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Prunus_armeniaca_%27Moorpark%27.jpg/500px-Prunus_armeniaca_%27Moorpark%27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
-   "en": 1024
+   "id": "wc:69930681",
+   "baslik": "-2018-05-13 Garden mint plants, Northrepps, Cromer.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/-2018-05-13_Garden_mint_plants%2C_Northrepps%2C_Cromer.JPG/500px--2018-05-13_Garden_mint_plants%2C_Northrepps%2C_Cromer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5152
   },
   {
-   "id": "wc:91439539",
-   "baslik": "Packard apricots.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Packard_apricots.jpg/500px-Packard_apricots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:107019772",
+   "baslik": "-2020-06-27 Garden mint, Trimingham, Norfolk.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/-2020-06-27_Garden_mint%2C_Trimingham%2C_Norfolk.JPG/500px--2020-06-27_Garden_mint%2C_Trimingham%2C_Norfolk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5152
+  },
+  {
+   "id": "wc:54567080",
+   "baslik": "Spearmint in Bangladesh 04.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Spearmint_in_Bangladesh_04.jpg/500px-Spearmint_in_Bangladesh_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:54567077",
+   "baslik": "Spearmint in Bangladesh 02.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Spearmint_in_Bangladesh_02.jpg/500px-Spearmint_in_Bangladesh_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:48027444",
+   "baslik": "Siwa spearmint 01.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Siwa_spearmint_01.JPG/500px-Siwa_spearmint_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4592
+  },
+  {
+   "id": "wc:54569005",
+   "baslik": "Spearmint in Bangladesh 12.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Spearmint_in_Bangladesh_12.jpg/500px-Spearmint_in_Bangladesh_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:48027445",
+   "baslik": "Siwa spearmint 02.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Siwa_spearmint_02.JPG/500px-Siwa_spearmint_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4592
+  }
+ ],
+ "turp-hasat-zamani-boy-bosluk-ve-acilik-riski": [
+  {
+   "id": "wc:196715707",
+   "baslik": "Freshly harvested radishes from a home garden held by a hand during a sunny day in early summer.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Freshly_harvested_radishes_from_a_home_garden_held_by_a_hand_during_a_sunny_day_in_early_summer.jpg/500px-Freshly_harvested_radishes_from_a_home_garden_held_by_a_hand_during_a_sunny_day_in_early_summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 6016
+  },
+  {
+   "id": "wc:73545187",
+   "baslik": "-2018-10-06 Radishes, Trimingham.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/-2018-10-06_Radishes%2C_Trimingham.JPG/500px--2018-10-06_Radishes%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5152
+  },
+  {
+   "id": "wc:35051593",
+   "baslik": "Radishes fresh from the garden.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Radishes_fresh_from_the_garden.jpg/500px-Radishes_fresh_from_the_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 4032
   },
   {
-   "id": "wc:152547060",
-   "baslik": "Prunus armeniaca 1DS-II 1-9925.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Prunus_armeniaca_1DS-II_1-9925.jpg/500px-Prunus_armeniaca_1DS-II_1-9925.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4992
+   "id": "wc:62053089",
+   "baslik": "Fresh radishes (Unsplash).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Fresh_radishes_%28Unsplash%29.jpg/500px-Fresh_radishes_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 4928
   },
   {
-   "id": "wc:152547062",
-   "baslik": "Prunus armeniaca 1DS-II 1-9927.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Prunus_armeniaca_1DS-II_1-9927.jpg/500px-Prunus_armeniaca_1DS-II_1-9927.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:126296853",
+   "baslik": "Radieschen vor der Ernte (41251698521).jpeg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Radieschen_vor_der_Ernte_%2841251698521%29.jpeg/500px-Radieschen_vor_der_Ernte_%2841251698521%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0 de",
+   "en": 3936
+  },
+  {
+   "id": "wc:126296861",
+   "baslik": "Radieschen vor der Ernte (41251699181).jpeg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Radieschen_vor_der_Ernte_%2841251699181%29.jpeg/500px-Radieschen_vor_der_Ernte_%2841251699181%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0 de",
+   "en": 4000
+  },
+  {
+   "id": "wc:89730899",
+   "baslik": "Confinement 2020 - modeste première récolte de radis.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Confinement_2020_-_modeste_premi%C3%A8re_r%C3%A9colte_de_radis.jpg/500px-Confinement_2020_-_modeste_premi%C3%A8re_r%C3%A9colte_de_radis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 4032
+  }
+ ],
+ "misir-yaprak-lekesi-ve-pas-belirtileri-ayirt-etme": [
+  {
+   "id": "wc:44298756",
+   "baslik": "Northern corn leaf blight.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Northern_corn_leaf_blight.JPG/500px-Northern_corn_leaf_blight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 4992
+   "en": 3264
+  }
+ ],
+ "ispanak-saklama-yikama-nem-ve-buzdolabi-suresi": [
+  {
+   "id": "wc:163469246",
+   "baslik": "Fresh Spinach and Kale harvest at the farm.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Fresh_Spinach_and_Kale_harvest_at_the_farm.jpg/500px-Fresh_Spinach_and_Kale_harvest_at_the_farm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 2504
+  },
+  {
+   "id": "wc:203584681",
+   "baslik": "Ipomoea aquatica (water spinach), harvested stems and leaves (SaatPilot).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Ipomoea_aquatica_%28water_spinach%29%2C_harvested_stems_and_leaves_%28SaatPilot%29.jpg/500px-Ipomoea_aquatica_%28water_spinach%29%2C_harvested_stems_and_leaves_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3000
+  },
+  {
+   "id": "wc:17320773",
+   "baslik": "Tule Lake Relocation Center, Newell, California. Harvesting spinach. - NARA - 538375.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Tule_Lake_Relocation_Center%2C_Newell%2C_California._Harvesting_spinach._-_NARA_-_538375.jpg/500px-Tule_Lake_Relocation_Center%2C_Newell%2C_California._Harvesting_spinach._-_NARA_-_538375.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  },
+  {
+   "id": "wc:17320794",
+   "baslik": "Tule Lake Relocation Center, Newell, California. Harvesting spinach. - NARA - 538379.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Tule_Lake_Relocation_Center%2C_Newell%2C_California._Harvesting_spinach._-_NARA_-_538379.jpg/500px-Tule_Lake_Relocation_Center%2C_Newell%2C_California._Harvesting_spinach._-_NARA_-_538379.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  },
+  {
+   "id": "wc:17320806",
+   "baslik": "Tule Lake Relocation Center, Newell, California. Harvesting spinach. - NARA - 538384.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Tule_Lake_Relocation_Center%2C_Newell%2C_California._Harvesting_spinach._-_NARA_-_538384.jpg/500px-Tule_Lake_Relocation_Center%2C_Newell%2C_California._Harvesting_spinach._-_NARA_-_538384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3000
+  }
+ ],
+ "bezelye-sulama-cicek-doneminde-su-ve-bakla-tutumu": [
+  {
+   "id": "wc:119233031",
+   "baslik": "-2022-06-13 Forming garden pea pods (Pisum sativum), Trimingham, Norfolk.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/-2022-06-13_Forming_garden_pea_pods_%28Pisum_sativum%29%2C_Trimingham%2C_Norfolk.JPG/500px--2022-06-13_Forming_garden_pea_pods_%28Pisum_sativum%29%2C_Trimingham%2C_Norfolk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5152
+  },
+  {
+   "id": "wc:107982001",
+   "baslik": "-2021-07-27 Fresh harvested peas, Trimingham, Norfolk (2).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/-2021-07-27_Fresh_harvested_peas%2C_Trimingham%2C_Norfolk_%282%29.JPG/500px--2021-07-27_Fresh_harvested_peas%2C_Trimingham%2C_Norfolk_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3713
+  },
+  {
+   "id": "wc:91660910",
+   "baslik": "-2020-06-28 Garden pea (Pisum sativum), Trimingham, Norfolk (3).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/-2020-06-28_Garden_pea_%28Pisum_sativum%29%2C_Trimingham%2C_Norfolk_%283%29.JPG/500px--2020-06-28_Garden_pea_%28Pisum_sativum%29%2C_Trimingham%2C_Norfolk_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3707
+  },
+  {
+   "id": "wc:107981948",
+   "baslik": "-2021-07-27 Fresh harvested peas, Trimingham, Norfolk (1).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/-2021-07-27_Fresh_harvested_peas%2C_Trimingham%2C_Norfolk_%281%29.JPG/500px--2021-07-27_Fresh_harvested_peas%2C_Trimingham%2C_Norfolk_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5152
+  },
+  {
+   "id": "wc:193238309",
+   "baslik": "La Cueillette des petits pois - A64308.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/La_Cueillette_des_petits_pois_-_A64308.jpg/500px-La_Cueillette_des_petits_pois_-_A64308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 2560
+  },
+  {
+   "id": "wc:193177011",
+   "baslik": "Ile de France, Sarcelle St Briec, La Cueillette des petits pois - A64307.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Ile_de_France%2C_Sarcelle_St_Briec%2C_La_Cueillette_des_petits_pois_-_A64307.jpg/500px-Ile_de_France%2C_Sarcelle_St_Briec%2C_La_Cueillette_des_petits_pois_-_A64307.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 2560
+  },
+  {
+   "id": "wc:193247116",
+   "baslik": "France, Fontenay-Fleuri, Culture de petits pois N° 2 - A31502.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/France%2C_Fontenay-Fleuri%2C_Culture_de_petits_pois_N%C2%B0_2_-_A31502.jpg/500px-France%2C_Fontenay-Fleuri%2C_Culture_de_petits_pois_N%C2%B0_2_-_A31502.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 2560
+  },
+  {
+   "id": "wc:193249162",
+   "baslik": "France, Fontenay-Fleuri, Culture des petits pois (N° 1) - A31495.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/France%2C_Fontenay-Fleuri%2C_Culture_des_petits_pois_%28N%C2%B0_1%29_-_A31495.jpg/500px-France%2C_Fontenay-Fleuri%2C_Culture_des_petits_pois_%28N%C2%B0_1%29_-_A31495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 2560
+  }
+ ],
+ "lahana-sulama-bas-bagliyor-esit-nem-ve-catlama-riski": [
+  {
+   "id": "wc:149326462",
+   "baslik": "Savoy Cabbage wrinkles.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Savoy_Cabbage_wrinkles.jpg/500px-Savoy_Cabbage_wrinkles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 2048
+  },
+  {
+   "id": "wc:42680153",
+   "baslik": "Cabbage Mine, circa April 1945 (6870630901).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Cabbage_Mine%2C_circa_April_1945_%286870630901%29.jpg/500px-Cabbage_Mine%2C_circa_April_1945_%286870630901%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 1849
+  },
+  {
+   "id": "wc:61343500",
+   "baslik": "K deficient cabbage 2017 05 10 6899.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/K_deficient_cabbage_2017_05_10_6899.jpg/500px-K_deficient_cabbage_2017_05_10_6899.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1368
+  },
+  {
+   "id": "wc:122402318",
+   "baslik": "Ornamental Cabbage Plant - Ooty Botanical Garden.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ornamental_Cabbage_Plant_-_Ooty_Botanical_Garden.jpg/500px-Ornamental_Cabbage_Plant_-_Ooty_Botanical_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 8000
+  },
+  {
+   "id": "wc:122402277",
+   "baslik": "Ornamental Cabbage Plant Closeup - Ooty Botanical Garden.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ornamental_Cabbage_Plant_Closeup_-_Ooty_Botanical_Garden.jpg/500px-Ornamental_Cabbage_Plant_Closeup_-_Ooty_Botanical_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 8000
+  },
+  {
+   "id": "wc:75334763",
+   "baslik": "Cabbage plant.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Cabbage_plant.jpg/500px-Cabbage_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 4000
+  },
+  {
+   "id": "wc:82519074",
+   "baslik": "Dendroseris litoralis cabbage-like crown Kew.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Dendroseris_litoralis_cabbage-like_crown_Kew.jpg/500px-Dendroseris_litoralis_cabbage-like_crown_Kew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3103
+  },
+  {
+   "id": "wc:62792787",
+   "baslik": "Cabbage in the 2017 War Garden (37069409585).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cabbage_in_the_2017_War_Garden_%2837069409585%29.jpg/500px-Cabbage_in_the_2017_War_Garden_%2837069409585%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 2500
   }
  ]
 }
