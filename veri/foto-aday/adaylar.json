@@ -1,591 +1,350 @@
 {
- "salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi": [
+ "salatalik-saklama-soguk-hasari-nem-ve-buzdolabi-suresi": [
   {
-   "id": "wc:203391567",
-   "baslik": "Cyclanthera pedata (caigua, stuffed cucumber), fruit (SaatPilot).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Cyclanthera_pedata_%28caigua%2C_stuffed_cucumber%29%2C_fruit_%28SaatPilot%29.jpg/500px-Cyclanthera_pedata_%28caigua%2C_stuffed_cucumber%29%2C_fruit_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:154573283",
+   "baslik": "Harvested vegetables(Tomatoes and Cucumbers).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Harvested_vegetables%28Tomatoes_and_Cucumbers%29.jpg/500px-Harvested_vegetables%28Tomatoes_and_Cucumbers%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 4032
+  },
+  {
+   "id": "wc:154573237",
+   "baslik": "Harvested vegetables(Tomatoes, Cucumbers and Aubergine).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Harvested_vegetables%28Tomatoes%2C_Cucumbers_and_Aubergine%29.jpg/500px-Harvested_vegetables%28Tomatoes%2C_Cucumbers_and_Aubergine%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 4032
+  },
+  {
+   "id": "wc:154573266",
+   "baslik": "Harvested vegetables(Tomatoes, Cucumbers and Aubergine) 2.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Harvested_vegetables%28Tomatoes%2C_Cucumbers_and_Aubergine%29_2.jpg/500px-Harvested_vegetables%28Tomatoes%2C_Cucumbers_and_Aubergine%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 4032
+  },
+  {
+   "id": "wc:164602326",
+   "baslik": "Cucumbers harvesting.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cucumbers_harvesting.jpg/500px-Cucumbers_harvesting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 2568
+  },
+  {
+   "id": "wc:142686610",
+   "baslik": "A unique combine to harvest cucumbers was displayed for the press (FL62920991).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL62920991%29.jpg/500px-A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL62920991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3360
+  },
+  {
+   "id": "wc:142686613",
+   "baslik": "A unique combine to harvest cucumbers was displayed for the press (FL62920996).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL62920996%29.jpg/500px-A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL62920996%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3352
+  },
+  {
+   "id": "wc:142686625",
+   "baslik": "A unique combine to harvest cucumbers was displayed for the press (FL62921016).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL62921016%29.jpg/500px-A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL62921016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3360
+  },
+  {
+   "id": "wc:142332722",
+   "baslik": "A unique combine to harvest cucumbers was displayed for the press (FL45798464).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL45798464%29.jpg/500px-A_unique_combine_to_harvest_cucumbers_was_displayed_for_the_press_%28FL45798464%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3360
+  }
+ ],
+ "patlican-saklama-soguk-hasari-ve-oda-sicakligi": [
+  {
+   "id": "wc:101867510",
+   "baslik": "Freshly harvested, organically grown scarlet eggplants, pumpkin leaves, and pumpkin flowers.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Freshly_harvested%2C_organically_grown_scarlet_eggplants%2C_pumpkin_leaves%2C_and_pumpkin_flowers.jpg/500px-Freshly_harvested%2C_organically_grown_scarlet_eggplants%2C_pumpkin_leaves%2C_and_pumpkin_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3264
+  },
+  {
+   "id": "wc:203400425",
+   "baslik": "Solanum melongena 'Thai Yellow' (eggplant, aubergine), fruit (SaatPilot).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Solanum_melongena_%27Thai_Yellow%27_%28eggplant%2C_aubergine%29%2C_fruit_%28SaatPilot%29.jpg/500px-Solanum_melongena_%27Thai_Yellow%27_%28eggplant%2C_aubergine%29%2C_fruit_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 1433
+  },
+  {
+   "id": "wc:202708405",
+   "baslik": "DFC 6134 Fresh Thai eggplants in a mix of purple green and white hues ready for the market.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/DFC_6134_Fresh_Thai_eggplants_in_a_mix_of_purple_green_and_white_hues_ready_for_the_market.jpg/500px-DFC_6134_Fresh_Thai_eggplants_in_a_mix_of_purple_green_and_white_hues_ready_for_the_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5568
+  },
+  {
+   "id": "wc:63931934",
+   "baslik": "Roasted Eggplant Dip 11.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Roasted_Eggplant_Dip_11.jpg/500px-Roasted_Eggplant_Dip_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 1920
+  },
+  {
+   "id": "wc:203393113",
+   "baslik": "Solanum aethiopicum 'Striped Toga' (scarlet eggplant) (SaatPilot).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Solanum_aethiopicum_%27Striped_Toga%27_%28scarlet_eggplant%29_%28SaatPilot%29.jpg/500px-Solanum_aethiopicum_%27Striped_Toga%27_%28scarlet_eggplant%29_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 4.0",
    "en": 1448
   },
   {
-   "id": "wc:203391560",
-   "baslik": "Cyclanthera pedata (caigua, stuffed cucumber), vines with fruit (SaatPilot).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Cyclanthera_pedata_%28caigua%2C_stuffed_cucumber%29%2C_vines_with_fruit_%28SaatPilot%29.jpg/500px-Cyclanthera_pedata_%28caigua%2C_stuffed_cucumber%29%2C_vines_with_fruit_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:203393126",
+   "baslik": "Solanum aethiopicum 'Striped Toga' (scarlet eggplant), view 2 (SaatPilot).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Solanum_aethiopicum_%27Striped_Toga%27_%28scarlet_eggplant%29%2C_view_2_%28SaatPilot%29.jpg/500px-Solanum_aethiopicum_%27Striped_Toga%27_%28scarlet_eggplant%29%2C_view_2_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 4.0",
-   "en": 1404
+   "en": 1387
   },
   {
-   "id": "wc:126199660",
-   "baslik": "Eine Gurkenpflanze im EDEN-ISS Gewächshaus (35563856131).jpeg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Eine_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835563856131%29.jpeg/500px-Eine_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835563856131%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 de",
-   "en": 3543
-  },
-  {
-   "id": "wc:126199811",
-   "baslik": "Eine LED-beleuchtete Gurkenpflanze im EDEN-ISS Gewächshaus (35525503662).jpeg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Eine_LED-beleuchtete_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835525503662%29.jpeg/500px-Eine_LED-beleuchtete_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835525503662%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 de",
-   "en": 3543
-  },
-  {
-   "id": "wc:126199692",
-   "baslik": "Conrad Zeidler untersucht eine Gurkenpflanze im EDEN-ISS Gewächshaus (35307175640).jpeg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Conrad_Zeidler_untersucht_eine_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835307175640%29.jpeg/500px-Conrad_Zeidler_untersucht_eine_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835307175640%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 de",
-   "en": 2481
-  },
-  {
-   "id": "wc:126199807",
-   "baslik": "Vincent Vrakking untersucht eine Gurkenpflanze im EDEN-ISS Gewächshaus (35694250505).jpeg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Vincent_Vrakking_untersucht_eine_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835694250505%29.jpeg/500px-Vincent_Vrakking_untersucht_eine_Gurkenpflanze_im_EDEN-ISS_Gew%C3%A4chshaus_%2835694250505%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 de",
-   "en": 3543
-  },
-  {
-   "id": "wc:184433399",
-   "baslik": "Gurken Kälteschaden bei 9°C, Josef Schlaghecken.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Gurken_K%C3%A4lteschaden_bei_9%C2%B0C%2C_Josef_Schlaghecken.jpg/500px-Gurken_K%C3%A4lteschaden_bei_9%C2%B0C%2C_Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4608
-  },
-  {
-   "id": "wc:9393123",
-   "baslik": "Gurkenmosaikvirus.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gurkenmosaikvirus.JPG/500px-Gurkenmosaikvirus.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:63931936",
+   "baslik": "Roasted Eggplant Dip.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Roasted_Eggplant_Dip.jpg/500px-Roasted_Eggplant_Dip.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "Public domain",
-   "en": 1289
+   "en": 4527
+  },
+  {
+   "id": "wc:71221548",
+   "baslik": "Eggplants (Aubergines) for Sale in Market - Gjirokastra - Albania (40604346550).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Eggplants_%28Aubergines%29_for_Sale_in_Market_-_Gjirokastra_-_Albania_%2840604346550%29.jpg/500px-Eggplants_%28Aubergines%29_for_Sale_in_Market_-_Gjirokastra_-_Albania_%2840604346550%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 3648
   }
  ],
- "sarimsak-hasat-sonrasi-kurutma-ve-saklama-kurleme-sicaklik-ve-nem": [
+ "armut-saklama-soguk-bekletme-ve-olgunlastirma": [
   {
-   "id": "wc:62052655",
-   "baslik": "Garlic Bulbs (Unsplash).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Garlic_Bulbs_%28Unsplash%29.jpg/500px-Garlic_Bulbs_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 6048
-  },
-  {
-   "id": "wc:97271519",
-   "baslik": "Garlic bulbs of Salem.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Garlic_bulbs_of_Salem.jpg/500px-Garlic_bulbs_of_Salem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:61935873",
+   "baslik": "Pyrus pyrifolia fruit on tree PS 2z LR.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Pyrus_pyrifolia_fruit_on_tree_PS_2z_LR.jpg/500px-Pyrus_pyrifolia_fruit_on_tree_PS_2z_LR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 2048
+   "en": 4080
   },
   {
-   "id": "wc:18122750",
-   "baslik": "Opened garlic bulb with garlic clove.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Opened_garlic_bulb_with_garlic_clove.jpg/500px-Opened_garlic_bulb_with_garlic_clove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
+   "id": "wc:46906434",
+   "baslik": "Dacryodes edulis, ripe fruit - nsafu, safoutier, African pear.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Dacryodes_edulis%2C_ripe_fruit_-_nsafu%2C_safoutier%2C_African_pear.jpg/500px-Dacryodes_edulis%2C_ripe_fruit_-_nsafu%2C_safoutier%2C_African_pear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 960
+  },
+  {
+   "id": "wc:65585201",
+   "baslik": "2017-09-29 13 09 19 Prickly Pear cactus with ripe fruit along Lady Bank Lane in the Chantilly Highlands section of Oak Hill, Fairfax County, Virginia.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2017-09-29_13_09_19_Prickly_Pear_cactus_with_ripe_fruit_along_Lady_Bank_Lane_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/500px-2017-09-29_13_09_19_Prickly_Pear_cactus_with_ripe_fruit_along_Lady_Bank_Lane_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3264
+  },
+  {
+   "id": "wc:65585203",
+   "baslik": "2017-09-29 13 09 31 Prickly Pear cactus ripe fruit along Lady Bank Lane in the Chantilly Highlands section of Oak Hill, Fairfax County, Virginia.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2017-09-29_13_09_31_Prickly_Pear_cactus_ripe_fruit_along_Lady_Bank_Lane_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/500px-2017-09-29_13_09_31_Prickly_Pear_cactus_ripe_fruit_along_Lady_Bank_Lane_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3264
+  },
+  {
+   "id": "wc:65585200",
+   "baslik": "2017-09-29 13 09 28 Prickly Pear cactus ripe fruit along Lady Bank Lane in the Chantilly Highlands section of Oak Hill, Fairfax County, Virginia.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2017-09-29_13_09_28_Prickly_Pear_cactus_ripe_fruit_along_Lady_Bank_Lane_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/500px-2017-09-29_13_09_28_Prickly_Pear_cactus_ripe_fruit_along_Lady_Bank_Lane_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3264
+  },
+  {
+   "id": "wc:161547310",
+   "baslik": "Cocoyam, avocado(local pear fruit) and salted palm oil.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cocoyam%2C_avocado%28local_pear_fruit%29_and_salted_palm_oil.jpg/500px-Cocoyam%2C_avocado%28local_pear_fruit%29_and_salted_palm_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5184
+  },
+  {
+   "id": "wc:195989519",
+   "baslik": "DFC 0437 Prickly pear cactus pads dotted with clusters of pinkish fruit ready for harvest.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/DFC_0437_Prickly_pear_cactus_pads_dotted_with_clusters_of_pinkish_fruit_ready_for_harvest.jpg/500px-DFC_0437_Prickly_pear_cactus_pads_dotted_with_clusters_of_pinkish_fruit_ready_for_harvest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5568
+  },
+  {
+   "id": "wc:86455313",
+   "baslik": "Pear Tree Orchard(GN11965).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Pear_Tree_Orchard%28GN11965%29.jpg/500px-Pear_Tree_Orchard%28GN11965%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 3264
+  }
+ ],
+ "elma-saklama-cesit-sicaklik-ve-etilen": [
+  {
+   "id": "wc:7928828",
+   "baslik": "Apfelkiste.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Apfelkiste.jpg/500px-Apfelkiste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 3072
+  },
+  {
+   "id": "wc:143178761",
+   "baslik": "Apple harvest boxes of apple orchard on Île d’Orléans in Canada.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Apple_harvest_boxes_of_apple_orchard_on_%C3%8Ele_d%E2%80%99Orl%C3%A9ans_in_Canada.jpg/500px-Apple_harvest_boxes_of_apple_orchard_on_%C3%8Ele_d%E2%80%99Orl%C3%A9ans_in_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3504
+  },
+  {
+   "id": "wc:143310615",
+   "baslik": "Apple harvest in Egnach.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Apple_harvest_in_Egnach.jpg/500px-Apple_harvest_in_Egnach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3534
+  },
+  {
+   "id": "wc:49374404",
+   "baslik": "Apple harvest in South Tyrol 2015.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Apple_harvest_in_South_Tyrol_2015.jpg/500px-Apple_harvest_in_South_Tyrol_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 2537
+  },
+  {
+   "id": "wc:114303821",
+   "baslik": "Pressing apples for cider during the 2012 Harvest Fest at Buckner Orchard, Stehekin. (6cd9968498dc46c0a53ccf8af7f85965).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Pressing_apples_for_cider_during_the_2012_Harvest_Fest_at_Buckner_Orchard%2C_Stehekin._%286cd9968498dc46c0a53ccf8af7f85965%29.JPG/500px-Pressing_apples_for_cider_during_the_2012_Harvest_Fest_at_Buckner_Orchard%2C_Stehekin._%286cd9968498dc46c0a53ccf8af7f85965%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 4000
+  },
+  {
+   "id": "wc:114261918",
+   "baslik": "Pressing apples for cider during the 2012 Harvest Fest at Buckner Orchard, Stehekin. (1a90fc9142cc436c8bb6911165760831).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pressing_apples_for_cider_during_the_2012_Harvest_Fest_at_Buckner_Orchard%2C_Stehekin._%281a90fc9142cc436c8bb6911165760831%29.JPG/500px-Pressing_apples_for_cider_during_the_2012_Harvest_Fest_at_Buckner_Orchard%2C_Stehekin._%281a90fc9142cc436c8bb6911165760831%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
    "en": 3648
   },
   {
-   "id": "wc:162833577",
-   "baslik": "Garlic bulbs in a bag.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Garlic_bulbs_in_a_bag.jpg/500px-Garlic_bulbs_in_a_bag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 2629
-  },
-  {
-   "id": "wc:78706965",
-   "baslik": "Garlic Bulb (17203047111).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Garlic_Bulb_%2817203047111%29.jpg/500px-Garlic_Bulb_%2817203047111%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:52209753",
+   "baslik": "Apple Orchard in Oak Creek Canyon, AZ 2015 (29456268565).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Apple_Orchard_in_Oak_Creek_Canyon%2C_AZ_2015_%2829456268565%29.jpg/500px-Apple_Orchard_in_Oak_Creek_Canyon%2C_AZ_2015_%2829456268565%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 2.0",
-   "en": 1600
+   "en": 2800
   },
   {
-   "id": "wc:24901816",
-   "baslik": "Garlic bulbs.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Garlic_bulbs.jpg/500px-Garlic_bulbs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 1280
-  },
-  {
-   "id": "wc:68086692",
-   "baslik": "Garlic peeler-91766.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Garlic_peeler-91766.jpg/500px-Garlic_peeler-91766.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:201678913",
+   "baslik": "Schenna (IT), Apfelplantage, Apfelernte -- 2026 -- 4097.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Schenna_%28IT%29%2C_Apfelplantage%2C_Apfelernte_--_2026_--_4097.jpg/500px-Schenna_%28IT%29%2C_Apfelplantage%2C_Apfelernte_--_2026_--_4097.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 4885
-  },
-  {
-   "id": "wc:61662433",
-   "baslik": "Garlic Bulbs 1 (Unsplash).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Garlic_Bulbs_1_%28Unsplash%29.jpg/500px-Garlic_Bulbs_1_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 4667
+   "en": 7728
   }
  ],
- "kavun-hasat-zamani-sap-ayrilmasi-koku-ve-kabuk-rengi": [
+ "domates-saklama-oda-sicakligi-mi-buzdolabi-mi": [
   {
-   "id": "wc:61186482",
-   "baslik": "Cucumis melo var. cantalupensis Early Frame Prescott 0zz.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Cucumis_melo_var._cantalupensis_Early_Frame_Prescott_0zz.jpg/500px-Cucumis_melo_var._cantalupensis_Early_Frame_Prescott_0zz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:197803284",
+   "baslik": "Tomatoes in basket 2026 G4.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tomatoes_in_basket_2026_G4.jpg/500px-Tomatoes_in_basket_2026_G4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 4400
+  },
+  {
+   "id": "wc:154790623",
+   "baslik": "Tomatoes in baskets 2022 G1.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Tomatoes_in_baskets_2022_G1.jpg/500px-Tomatoes_in_baskets_2022_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 4200
+  },
+  {
+   "id": "wc:163171501",
+   "baslik": "Baskets of freshly harvested tomatoes at Pambeguwa perishable market 03.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_03.jpg/500px-Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 3504
+   "en": 5184
   },
   {
-   "id": "wc:61186485",
-   "baslik": "Cucumis melo var. cantalupensis Early Frame Prescott 1zz.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cucumis_melo_var._cantalupensis_Early_Frame_Prescott_1zz.jpg/500px-Cucumis_melo_var._cantalupensis_Early_Frame_Prescott_1zz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:163171503",
+   "baslik": "Baskets of freshly harvested tomatoes at Pambeguwa perishable market 02.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_02.jpg/500px-Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 3504
+   "en": 5184
   },
   {
-   "id": "wc:320487",
-   "baslik": "Cucumis melo var. reticulatus (photo by Scott Bauer).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Cucumis_melo_var._reticulatus_%28photo_by_Scott_Bauer%29.jpg/500px-Cucumis_melo_var._reticulatus_%28photo_by_Scott_Bauer%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 2700
-  },
-  {
-   "id": "wc:203201517",
-   "baslik": "Cutting cantaloupe 1369975.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Cutting_cantaloupe_1369975.jpg/500px-Cutting_cantaloupe_1369975.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 5760
-  },
-  {
-   "id": "wc:41907466",
-   "baslik": "Cantaloupe flower.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Cantaloupe_flower.JPG/500px-Cantaloupe_flower.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:163171504",
+   "baslik": "Baskets of freshly harvested tomatoes at Pambeguwa perishable market 05.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_05.jpg/500px-Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 4000
+   "en": 5184
   },
   {
-   "id": "wc:96282363",
-   "baslik": "Harvesting Cantaloupes (20106808).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Harvesting_Cantaloupes_%2820106808%29.jpg/500px-Harvesting_Cantaloupes_%2820106808%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 2300
-  },
-  {
-   "id": "wc:41907467",
-   "baslik": "Cantaloupe plant.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Cantaloupe_plant.JPG/500px-Cantaloupe_plant.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:163171502",
+   "baslik": "Baskets of freshly harvested tomatoes at Pambeguwa perishable market 01.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_01.jpg/500px-Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 4000
+   "en": 5184
   },
   {
-   "id": "wc:46952297",
-   "baslik": "Cantaloupe been cut.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cantaloupe_been_cut.jpg/500px-Cantaloupe_been_cut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:163171509",
+   "baslik": "Baskets of freshly harvested tomatoes at Pambeguwa perishable market 04.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_04.jpg/500px-Baskets_of_freshly_harvested_tomatoes_at_Pambeguwa_perishable_market_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5184
+  },
+  {
+   "id": "wc:164370232",
+   "baslik": "Fresh tomatoes stacked at market stall.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Fresh_tomatoes_stacked_at_market_stall.jpg/500px-Fresh_tomatoes_stacked_at_market_stall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 5184
   }
  ],
- "misir-yaprak-lekesi-ve-pas-belirtileri-ayirt-etme": [
+ "biber-saklama-nem-sicaklik-ve-buzdolabi-suresi": [
   {
-   "id": "wc:44298756",
-   "baslik": "Northern corn leaf blight.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Northern_corn_leaf_blight.JPG/500px-Northern_corn_leaf_blight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 3264
-  }
- ],
- "ispanak-saklama-yikama-nem-ve-buzdolabi-suresi": [
-  {
-   "id": "wc:45826052",
-   "baslik": "Spinacia oleracea bd-2.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Spinacia_oleracea_bd-2.jpg/500px-Spinacia_oleracea_bd-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 3264
-  },
-  {
-   "id": "wc:101219",
-   "baslik": "Spinacia oleracea Breedblad scherpzaad.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Spinacia_oleracea_Breedblad_scherpzaad.jpg/500px-Spinacia_oleracea_Breedblad_scherpzaad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 1477
-  },
-  {
-   "id": "wc:30788215",
-   "baslik": "Spinacia oleracea 14.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Spinacia_oleracea_14.jpg/500px-Spinacia_oleracea_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 2592
-  },
-  {
-   "id": "wc:18197099",
-   "baslik": "Palak - spinach plant from lalbagh 2348.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Palak_-_spinach_plant_from_lalbagh_2348.JPG/500px-Palak_-_spinach_plant_from_lalbagh_2348.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3648
-  },
-  {
-   "id": "wc:18197169",
-   "baslik": "Palak - spinach plant from lalbagh 2350.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Palak_-_spinach_plant_from_lalbagh_2350.JPG/500px-Palak_-_spinach_plant_from_lalbagh_2350.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3648
-  },
-  {
-   "id": "wc:18197139",
-   "baslik": "Palak - spinach plant from lalbagh 2349.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Palak_-_spinach_plant_from_lalbagh_2349.JPG/500px-Palak_-_spinach_plant_from_lalbagh_2349.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3648
-  },
-  {
-   "id": "wc:107647876",
-   "baslik": "Spinach - പച്ചച്ചീര.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Spinach_-_%E0%B4%AA%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B5%80%E0%B4%B0.jpg/500px-Spinach_-_%E0%B4%AA%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B5%80%E0%B4%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 3648
-  },
-  {
-   "id": "wc:58008087",
-   "baslik": "Pseudoperonospora farinosa f.sp. spinaciae at Spinacia oleracea (9).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Pseudoperonospora_farinosa_f.sp._spinaciae_at_Spinacia_oleracea_%289%29.jpg/500px-Pseudoperonospora_farinosa_f.sp._spinaciae_at_Spinacia_oleracea_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 7360
-  }
- ],
- "kiraz-saklama-sap-sogutma-ve-buzdolabi-suresi": [
-  {
-   "id": "wc:93783968",
-   "baslik": "Silvereye with Cherry Ballart Treat (49997128113).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Silvereye_with_Cherry_Ballart_Treat_%2849997128113%29.jpg/500px-Silvereye_with_Cherry_Ballart_Treat_%2849997128113%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:186238372",
+   "baslik": "Freshly harvested red bell pepper.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Freshly_harvested_red_bell_pepper.jpg/500px-Freshly_harvested_red_bell_pepper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 2.0",
-   "en": 2500
+   "en": 6048
   },
   {
-   "id": "wc:91690101",
-   "baslik": "Cherries - Flickr - basykes.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Cherries_-_Flickr_-_basykes.jpg/500px-Cherries_-_Flickr_-_basykes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
-   "en": 1271
-  },
-  {
-   "id": "wc:200007262",
-   "baslik": "DSC 9451 A colorful market display of fresh produce including apples lemons cherries grapes and ears of corn.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/DSC_9451_A_colorful_market_display_of_fresh_produce_including_apples_lemons_cherries_grapes_and_ears_of_corn.jpg/500px-DSC_9451_A_colorful_market_display_of_fresh_produce_including_apples_lemons_cherries_grapes_and_ears_of_corn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5568
-  },
-  {
-   "id": "wc:195989329",
-   "baslik": "DZ3 0607 A colorful salad bar lined with fresh toppings - cherry tomatoes shredded carrots corn croutons lettuce and an array of vibrant garnishes ready to build the perfect bowl.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/DZ3_0607_A_colorful_salad_bar_lined_with_fresh_toppings_-_cherry_tomatoes_shredded_carrots_corn_croutons_lettuce_and_an_array_of_vibrant_garnishes_ready_to_build_the_perfect_bowl.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5568
-  },
-  {
-   "id": "wc:142877643",
-   "baslik": "Cherry Tomatoes Serenade A Symphony of Reds and Blues by Raju C Reddy.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Cherry_Tomatoes_Serenade_A_Symphony_of_Reds_and_Blues_by_Raju_C_Reddy.jpg/500px-Cherry_Tomatoes_Serenade_A_Symphony_of_Reds_and_Blues_by_Raju_C_Reddy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 6000
-  },
-  {
-   "id": "wc:142877642",
-   "baslik": "Crimson Delights Red Cherry Tomatoes in Serene Repose by Raju C Reddy.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Crimson_Delights_Red_Cherry_Tomatoes_in_Serene_Repose_by_Raju_C_Reddy.jpg/500px-Crimson_Delights_Red_Cherry_Tomatoes_in_Serene_Repose_by_Raju_C_Reddy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 6000
-  },
-  {
-   "id": "wc:85874804",
-   "baslik": "Currants-Cherries-Harvest.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Currants-Cherries-Harvest.jpg/500px-Currants-Cherries-Harvest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2048
-  },
-  {
-   "id": "wc:69827553",
-   "baslik": "Cherries in basket 2018 G1.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Cherries_in_basket_2018_G1.jpg/500px-Cherries_in_basket_2018_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 4200
-  }
- ],
- "cilek-saklama-yikama-zamani-nem-ve-buzdolabi-suresi": [
-  {
-   "id": "wc:191826573",
-   "baslik": "Fresh strawberries from greengrocer in Lisbon, Portugal (55137597833).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Fresh_strawberries_from_greengrocer_in_Lisbon%2C_Portugal_%2855137597833%29.jpg/500px-Fresh_strawberries_from_greengrocer_in_Lisbon%2C_Portugal_%2855137597833%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:163293466",
+   "baslik": "Harvested bell pepper.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Harvested_bell_pepper.jpg/500px-Harvested_bell_pepper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 4080
   },
   {
-   "id": "wc:916282",
-   "baslik": "Erdbeeren.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Erdbeeren.JPG/500px-Erdbeeren.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 2304
-  },
-  {
-   "id": "wc:83289886",
-   "baslik": "Strawberry harvest in Quebec, Canada.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Strawberry_harvest_in_Quebec%2C_Canada.jpg/500px-Strawberry_harvest_in_Quebec%2C_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:125561448",
+   "baslik": "Bishop's Crown also known as Jamaican Bell peppers at different stages of ripening.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Bishop%27s_Crown_also_known_as_Jamaican_Bell_peppers_at_different_stages_of_ripening.jpg/500px-Bishop%27s_Crown_also_known_as_Jamaican_Bell_peppers_at_different_stages_of_ripening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 5616
+   "en": 1600
   },
   {
-   "id": "wc:83289885",
-   "baslik": "Picker on a strawberry field in Quebec, Canada.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Picker_on_a_strawberry_field_in_Quebec%2C_Canada.jpg/500px-Picker_on_a_strawberry_field_in_Quebec%2C_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5189
-  },
-  {
-   "id": "wc:160804159",
-   "baslik": "Récolte des fraises à Carpentras en mai - btv1b53246021b.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/R%C3%A9colte_des_fraises_%C3%A0_Carpentras_en_mai_-_btv1b53246021b.jpg/500px-R%C3%A9colte_des_fraises_%C3%A0_Carpentras_en_mai_-_btv1b53246021b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 8502
-  },
-  {
-   "id": "wc:32718058",
-   "baslik": "Carpentras Rentrée à la ferme après la récolte des fraises.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Carpentras_Rentr%C3%A9e_%C3%A0_la_ferme_apr%C3%A8s_la_r%C3%A9colte_des_fraises.jpg/500px-Carpentras_Rentr%C3%A9e_%C3%A0_la_ferme_apr%C3%A8s_la_r%C3%A9colte_des_fraises.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 1000
-  },
-  {
-   "id": "wc:161760257",
-   "baslik": "Culture des fraises (mise en paniers) - btv1b6914362h.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Culture_des_fraises_%28mise_en_paniers%29_-_btv1b6914362h.jpg/500px-Culture_des_fraises_%28mise_en_paniers%29_-_btv1b6914362h.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 2733
-  },
-  {
-   "id": "wc:525756",
-   "baslik": "Erdbeeren-WJP-2.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Erdbeeren-WJP-2.jpg/500px-Erdbeeren-WJP-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 1839
-  }
- ],
- "seftali-saklama-olgunlastirma-ve-buzdolabi-suresi": [
-  {
-   "id": "wc:57581380",
-   "baslik": "Peach, Sisters, OR 9-13 (14756579666).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Peach%2C_Sisters%2C_OR_9-13_%2814756579666%29.jpg/500px-Peach%2C_Sisters%2C_OR_9-13_%2814756579666%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 2450
-  },
-  {
-   "id": "wc:150212472",
-   "baslik": "Peaches in basket 2023 G1.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Peaches_in_basket_2023_G1.jpg/500px-Peaches_in_basket_2023_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 4.0",
-   "en": 4350
-  },
-  {
-   "id": "wc:163003263",
-   "baslik": "La récolte de la pêche.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/La_r%C3%A9colte_de_la_p%C3%AAche.jpg/500px-La_r%C3%A9colte_de_la_p%C3%AAche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4080
-  },
-  {
-   "id": "wc:193247092",
-   "baslik": "L'étendage des souches de liseron d'eau et la pêche aux crustacés d'eau douce - A9964.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/L%27%C3%A9tendage_des_souches_de_liseron_d%27eau_et_la_p%C3%AAche_aux_crustac%C3%A9s_d%27eau_douce_-_A9964.jpg/500px-L%27%C3%A9tendage_des_souches_de_liseron_d%27eau_et_la_p%C3%AAche_aux_crustac%C3%A9s_d%27eau_douce_-_A9964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 2560
-  },
-  {
-   "id": "wc:624029",
-   "baslik": "Pesca con muffa.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Pesca_con_muffa.jpg/500px-Pesca_con_muffa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 1408
-  },
-  {
-   "id": "wc:185931796",
-   "baslik": "Peppermint Flowering Peach Tree (Prunus persica 'Peppermint').jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Peppermint_Flowering_Peach_Tree_%28Prunus_persica_%27Peppermint%27%29.jpg/500px-Peppermint_Flowering_Peach_Tree_%28Prunus_persica_%27Peppermint%27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 2048
-  },
-  {
-   "id": "wc:6858664",
-   "baslik": "Peaches Market 1.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Peaches_Market_1.JPG/500px-Peaches_Market_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3648
-  },
-  {
-   "id": "wc:170662103",
-   "baslik": "Peaches, Clayton, Alabama.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Peaches%2C_Clayton%2C_Alabama.jpg/500px-Peaches%2C_Clayton%2C_Alabama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:186238349",
+   "baslik": "Fresh red peppers displayed at a local farm.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Fresh_red_peppers_displayed_at_a_local_farm.jpg/500px-Fresh_red_peppers_displayed_at_a_local_farm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 2.0",
-   "en": 4080
-  }
- ],
- "brokoli-saklama-yikama-nem-ve-dondurma": [
-  {
-   "id": "wc:203566017",
-   "baslik": "Broccoli spoilage day 03 (2026-11-12) - 02.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Broccoli_spoilage_day_03_%282026-11-12%29_-_02.jpg/500px-Broccoli_spoilage_day_03_%282026-11-12%29_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 5792
+   "en": 6048
   },
   {
-   "id": "wc:63928301",
-   "baslik": "Fire-Tuscarora Organic Growers - Broccoli head.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Fire-Tuscarora_Organic_Growers_-_Broccoli_head.jpg/500px-Fire-Tuscarora_Organic_Growers_-_Broccoli_head.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 3494
-  },
-  {
-   "id": "wc:78093568",
-   "baslik": "Harvest of broccoli, Linwood, Christchurch, New Zealand.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Harvest_of_broccoli%2C_Linwood%2C_Christchurch%2C_New_Zealand.jpg/500px-Harvest_of_broccoli%2C_Linwood%2C_Christchurch%2C_New_Zealand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 4.0",
-   "en": 3264
-  },
-  {
-   "id": "wc:146839607",
-   "baslik": "Purple sprouting broccoli (explored) - Flickr - conall...jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Purple_sprouting_broccoli_%28explored%29_-_Flickr_-_conall...jpg/500px-Purple_sprouting_broccoli_%28explored%29_-_Flickr_-_conall...jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:95389677",
+   "baslik": "Starr-200618-7757-Capsicum annuum-red bell pepper harvest from veggie garden-Hawea Pl Olinda-Maui (50336359752).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Starr-200618-7757-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850336359752%29.jpg/500px-Starr-200618-7757-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850336359752%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 2.0",
-   "en": 4608
+   "en": 5184
   },
   {
-   "id": "wc:182902328",
-   "baslik": "Brokkoli Feld mit Erntegasse-Josef Schlaghecken.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Brokkoli_Feld_mit_Erntegasse-Josef_Schlaghecken.jpg/500px-Brokkoli_Feld_mit_Erntegasse-Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2048
-  },
-  {
-   "id": "wc:71852337",
-   "baslik": "Starr-091108-9378-Brassica oleracea var botrytis-broccoli plant after harvesting florets-Olinda-Maui (24693619410).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Starr-091108-9378-Brassica_oleracea_var_botrytis-broccoli_plant_after_harvesting_florets-Olinda-Maui_%2824693619410%29.jpg/500px-Starr-091108-9378-Brassica_oleracea_var_botrytis-broccoli_plant_after_harvesting_florets-Olinda-Maui_%2824693619410%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0 us",
-   "en": 3648
-  },
-  {
-   "id": "wc:9673023",
-   "baslik": "Flowering Broccoli.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Flowering_Broccoli.jpg/500px-Flowering_Broccoli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 1024
-  },
-  {
-   "id": "wc:139258284",
-   "baslik": "Brokkoli bei minis 5°C-Josef Schlaghecken.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Brokkoli_bei_minis_5%C2%B0C-Josef_Schlaghecken.jpg/500px-Brokkoli_bei_minis_5%C2%B0C-Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4608
-  }
- ],
- "karpuz-budama-yan-surgun-ve-meyve-sayisi": [
-  {
-   "id": "wc:69680623",
-   "baslik": "Watermelon plant (32714113924).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Watermelon_plant_%2832714113924%29.jpg/500px-Watermelon_plant_%2832714113924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:95389673",
+   "baslik": "Starr-200618-7755-Capsicum annuum-red bell pepper harvest from veggie garden-Hawea Pl Olinda-Maui (50335513843).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Starr-200618-7755-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850335513843%29.jpg/500px-Starr-200618-7755-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850335513843%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 2.0",
-   "en": 4157
+   "en": 5184
   },
   {
-   "id": "wc:162305172",
-   "baslik": "Watermelon Berries (54392681222).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Watermelon_Berries_%2854392681222%29.jpg/500px-Watermelon_Berries_%2854392681222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 7952
+   "id": "wc:95389649",
+   "baslik": "Starr-200618-7753-Capsicum annuum-red bell pepper harvest from veggie garden-Hawea Pl Olinda-Maui (50336204046).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Starr-200618-7753-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850336204046%29.jpg/500px-Starr-200618-7753-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850336204046%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 5184
   },
   {
-   "id": "wc:162305208",
-   "baslik": "Watermelon Berries (54393564836).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Watermelon_Berries_%2854393564836%29.jpg/500px-Watermelon_Berries_%2854393564836%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 7952
-  },
-  {
-   "id": "wc:84570562",
-   "baslik": "Farmers of forty centuries - Watermelons growing on low beds.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Farmers_of_forty_centuries_-_Watermelons_growing_on_low_beds.jpg/500px-Farmers_of_forty_centuries_-_Watermelons_growing_on_low_beds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 1467
-  },
-  {
-   "id": "wc:21744887",
-   "baslik": "Citrullus lanatus 03.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Citrullus_lanatus_03.JPG/500px-Citrullus_lanatus_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3631
-  },
-  {
-   "id": "wc:11008098",
-   "baslik": "Citrullus lanatus E1.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Citrullus_lanatus_E1.jpg/500px-Citrullus_lanatus_E1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 2048
-  },
-  {
-   "id": "wc:40726751",
-   "baslik": "Tsamma Melon (Citrullus lanatus) (6856810070).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Tsamma_Melon_%28Citrullus_lanatus%29_%286856810070%29.jpg/500px-Tsamma_Melon_%28Citrullus_lanatus%29_%286856810070%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 4320
-  },
-  {
-   "id": "wc:69812673",
-   "baslik": "Citrullus lanatus var. citroides (Citre) 03 - young plant.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Citrullus_lanatus_var._citroides_%28Citre%29_03_-_young_plant.jpg/500px-Citrullus_lanatus_var._citroides_%28Citre%29_03_-_young_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2592
-  }
- ],
- "biber-budama-yan-surgun-ve-ilk-cicek-alma": [
-  {
-   "id": "wc:10062540",
-   "baslik": "Baby Bell pepper ''Capsicum annuum'' .jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Baby_Bell_pepper_%27%27Capsicum_annuum%27%27_.jpg/500px-Baby_Bell_pepper_%27%27Capsicum_annuum%27%27_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 1781
-  },
-  {
-   "id": "wc:72732742",
-   "baslik": "Peppers in water.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Peppers_in_water.jpg/500px-Peppers_in_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 5984
-  },
-  {
-   "id": "wc:58267753",
-   "baslik": "Capsicum baccatum in Saúde flea market, São Paulo, Brazil.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg/500px-Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 6212
-  },
-  {
-   "id": "wc:163957221",
-   "baslik": "Green Bell pepper plant.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Green_Bell_pepper_plant.jpg/500px-Green_Bell_pepper_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4160
-  },
-  {
-   "id": "wc:25258709",
-   "baslik": "Ají dulce peppers at a market in Maracaibo.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Aj%C3%AD_dulce_peppers_at_a_market_in_Maracaibo.jpg/500px-Aj%C3%AD_dulce_peppers_at_a_market_in_Maracaibo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 4288
-  },
-  {
-   "id": "wc:18185333",
-   "baslik": "Bell pepper plant from lalbagh 2317.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bell_pepper_plant_from_lalbagh_2317.JPG/500px-Bell_pepper_plant_from_lalbagh_2317.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3648
-  },
-  {
-   "id": "wc:27780102",
-   "baslik": "Orange bell-peppers Rouffignac.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Orange_bell-peppers_Rouffignac.jpg/500px-Orange_bell-peppers_Rouffignac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 3011
-  },
-  {
-   "id": "wc:18185360",
-   "baslik": "Bell pepper plant from lalbagh 2318.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Bell_pepper_plant_from_lalbagh_2318.JPG/500px-Bell_pepper_plant_from_lalbagh_2318.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3648
+   "id": "wc:95389680",
+   "baslik": "Starr-200618-7758-Capsicum annuum-red bell pepper harvest from veggie garden-Hawea Pl Olinda-Maui (50335514398).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Starr-200618-7758-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850335514398%29.jpg/500px-Starr-200618-7758-Capsicum_annuum-red_bell_pepper_harvest_from_veggie_garden-Hawea_Pl_Olinda-Maui_%2850335514398%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 5184
   }
  ]
 }
