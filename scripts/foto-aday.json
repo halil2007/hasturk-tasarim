@@ -1,16 +1,13 @@
 [
-["salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi",["cucumber drip irrigation","cucumber plants watering garden","Gurken gießen Garten","concombre arrosage potager","cucumber vines trellis garden"],["cucumber","gurke","concombre","kurkku","komkommer"]],
-["patlican-budama-yan-surgun-alt-yaprak-ve-uc-alma",["eggplant plant pruning","eggplant plant garden","Aubergine Pflanze Garten","aubergine plant potager","eggplant fruit on plant"],["eggplant","aubergine","brinjal","melanzane"]],
-["sarimsak-hasat-sonrasi-kurutma-ve-saklama-kurleme-sicaklik-ve-nem",["garlic bulbs curing drying","garlic drying hanging","Knoblauch trocknen","ail séchage tresse","garlic harvest drying rack"],["garlic","knoblauch","ail "]],
-["kavun-hasat-zamani-sap-ayrilmasi-koku-ve-kabuk-rengi",["cantaloupe ripe on vine","melon harvest field","Melone Ernte","melon charentais récolte","muskmelon ripe"],["melon","cantaloupe","melone"]],
-["limon-hasadi-renk-boyut-ve-dalda-bekleme",["lemon tree fruit ripe","lemons on tree","Zitronenbaum Früchte","citronnier citrons","lemon harvest picking"],["lemon","zitrone","citron","limone"]],
-["karnabahar-hasat-zamani-bas-buyuklugu-siklik-ve-yaprakla-sarma",["cauliflower head garden","cauliflower field harvest","Blumenkohl Ernte","chou-fleur potager","cauliflower plant"],["cauliflower","blumenkohl","chou-fleur","cavolfiore"]],
-["patates-sulama-yumru-tutumu-esit-nem-ve-fazla-su-riski",["potato field irrigation","potato plants watering","Kartoffelacker Bewässerung","potato crop sprinkler","potato plants garden rows"],["potato","kartoffel","pomme de terre","patate"]],
-["findik-hasadi-kabuk-rengi-yerden-toplama-ve-kurutma",["hazelnut harvest","hazelnuts ripe husk","Haselnuss Ernte","noisettes récolte","hazelnut orchard"],["hazel","haselnuss","noisette","filbert","nocciol"]],
-["nane-hasadi-kesim-zamani-yaprak-toplama-ve-yeniden-surme",["mint harvest cutting","mint plant garden","Minze ernten","menthe récolte jardin","spearmint leaves garden"],["mint","minze","menthe","menta"]],
-["turp-hasat-zamani-boy-bosluk-ve-acilik-riski",["radish harvest garden","radishes bunch fresh","Radieschen Ernte","radis récolte potager","radish plants row"],["radish","radieschen","radis","rettich"]],
-["misir-yaprak-lekesi-ve-pas-belirtileri-ayirt-etme",["corn leaf blight","corn rust leaves","maize leaf spot disease","Mais Blattflecken","common rust corn"],["corn","maize","mais","rust","blight"]],
-["ispanak-saklama-yikama-nem-ve-buzdolabi-suresi",["spinach leaves fresh bunch","spinach washed leaves","Spinat Blätter frisch","épinards frais bouquet","spinach harvest"],["spinach","spinat","épinard","epinard"]],
-["bezelye-sulama-cicek-doneminde-su-ve-bakla-tutumu",["pea plants flowering garden","garden peas pods","Erbsen Pflanzen Garten","petits pois potager","pea plants trellis"],["pea","erbse","pois","piselli"]],
-["lahana-sulama-bas-bagliyor-esit-nem-ve-catlama-riski",["cabbage field head","cabbage plants garden","Kohl Feld Kopf","chou potager","cabbage head split"],["cabbage","kohl","chou","cavolo"]]
+["salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi",["cucumbers growing vine garden","cucumber plant trellis","Gurkenpflanze","cucumber greenhouse plants","cucumber fruit vine","Cucumis sativus plant"],["cucumber","gurke","concombre","cucumis","kurkku"]],
+["sarimsak-hasat-sonrasi-kurutma-ve-saklama-kurleme-sicaklik-ve-nem",["garlic bulbs","garlic harvest","Allium sativum bulbs","garlic drying","hardneck garlic","garlic braid"],["garlic","knoblauch","allium sativum","ail"]],
+["kavun-hasat-zamani-sap-ayrilmasi-koku-ve-kabuk-rengi",["cantaloupe","melon ripe","Cucumis melo fruit","muskmelon","melon field","honeydew melon"],["melon","cantaloupe","cucumis melo","honeydew"]],
+["misir-yaprak-lekesi-ve-pas-belirtileri-ayirt-etme",["corn leaf disease","maize leaf blight","northern corn leaf blight","corn rust pustules","Zea mays leaf spot","common rust maize"],["corn","maize","zea mays","blight","rust"]],
+["ispanak-saklama-yikama-nem-ve-buzdolabi-suresi",["spinach","fresh spinach leaves","Spinacia oleracea","baby spinach","spinach bunch","spinach in garden"],["spinach","spinacia","spinat"]],
+["kiraz-saklama-sap-sogutma-ve-buzdolabi-suresi",["sweet cherries harvested","cherries fresh bowl","Kirschen Ernte","cherry harvest basket","cerises récolte","cherries on tree ripe"],["cherr","kirsch","cerise","ciliegie"]],
+["cilek-saklama-yikama-zamani-nem-ve-buzdolabi-suresi",["strawberries fresh punnet","strawberries harvested basket","Erdbeeren Ernte","fraises récolte","strawberry fruit picked","strawberries in container"],["strawberr","erdbeer","fraise","fragola"]],
+["seftali-saklama-olgunlastirma-ve-buzdolabi-suresi",["peaches ripe fruit","peach harvest basket","Pfirsiche Ernte","pêches récolte","peaches on tree","peaches market"],["peach","pfirsich","pêche","pesca"]],
+["brokoli-saklama-yikama-nem-ve-dondurma",["broccoli heads fresh","broccoli harvest","Brokkoli Ernte","brocoli récolte","broccoli garden","broccoli market"],["broccoli","brokkoli","brocoli"]],
+["karpuz-budama-yan-surgun-ve-meyve-sayisi",["watermelon vine garden","watermelon plant field","Wassermelone Pflanze","pastèque plant","watermelon growing","Citrullus lanatus plant"],["watermelon","wassermelone","pastèque","citrullus","anguria"]],
+["biber-budama-yan-surgun-ve-ilk-cicek-alma",["pepper plant garden","bell pepper plant","Paprikapflanze","poivron plant","chili pepper plant fruit","Capsicum annuum plant"],["pepper","paprika","poivron","capsicum","chili"]]
 ]
