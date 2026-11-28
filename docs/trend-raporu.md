@@ -1,6 +1,6 @@
 # Ziyaretçi ve satış eğilimleri
 
-Kaynaklar: son 60 günde 46 sipariş; site içi olaylar son 30 gün (11349 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
+Kaynaklar: son 60 günde 47 sipariş; site içi olaylar son 30 gün (11378 kayıt); 1 yıl önce aynı dönem (sipariş; mağaza büyümesi ×1); 2 yıl önce aynı dönemde veri yok.
 
 Bu dosya saatte bir otomatik güncellenir. Puan = şimdiki talep + yükselme ivmesi + 0,6 × geçmiş yılların sezonu × bu yılki teyit. Masaüstü menüde ürün sabitlemek için `config.json > desktopMenu.picks`.
 
@@ -13,18 +13,18 @@ Bu yıl hızla ilgi görmeye başlayanlar; sezon verisi beklenmeden öne çıkar
 | 1 | Uzman Lityum Akülü İlaçlama Pompası 5 Lt | ×2,6 | 1 | evet |
 | 2 | İnsektisit MAX 5 Lt Kampanya Paketi | ×5,8 | 0 | evet |
 | 3 | Proline Bebek Pudra Kokulu Bentonit Kedi Kumu 10 LT | ×5 | 2 | evet |
-| 4 | HasTürk Solucan Gübresi  | ×1,7 | 2 | evet |
-| 5 | Chrysamed İnsektisit Max 2 Lt | ×3,7 | 0 | evet |
-| 6 | Arzuman Çilek Tohumu (100 Adet) | ×5,4 | 0 | evet |
-| 7 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | ×3 | 0 | **HAYIR** |
-| 8 | Barış Çiçeği (Spathiphyllum) Toprağı | ×2,8 | 1 | evet |
-| 9 | Altınvadi Sırık Domates Tohumu 5 Gr | ×3,1 | 0 | evet |
-| 10 | HG Narenciye Toprağı | ×3 | 0 | evet |
-| 11 | Galvaniz Kutu Profil 30x30x1,2 mm – 120 cm | ×5,3 | 2 | **HAYIR** |
-| 12 | Arzuman Rota Roka Tohumu 25 Gr | ×3,6 | 0 | evet |
-| 13 | Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71) | ×2 | 0 | evet |
-| 14 | Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51) | ×2,7 | 1 | evet |
-| 15 | Chrysamed İnsektisit Max 5 Lt / Tahtakurusu ve Akrep İlacı | ×2,1 | 1 | evet |
+| 4 | HasTürk Solucan Gübresi  | ×1,8 | 2 | evet |
+| 5 | Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet | ×9,9 | 2 | evet |
+| 6 | Chrysamed İnsektisit Max 2 Lt | ×3,7 | 0 | evet |
+| 7 | Arzuman Çilek Tohumu (100 Adet) | ×5,4 | 0 | evet |
+| 8 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | ×3 | 0 | **HAYIR** |
+| 9 | Barış Çiçeği (Spathiphyllum) Toprağı | ×2,8 | 1 | evet |
+| 10 | Altınvadi Sırık Domates Tohumu 5 Gr | ×3,1 | 0 | evet |
+| 11 | HG Narenciye Toprağı | ×3 | 0 | evet |
+| 12 | Galvaniz Kutu Profil 30x30x1,2 mm – 120 cm | ×5,3 | 2 | **HAYIR** |
+| 13 | Arzuman Rota Roka Tohumu 25 Gr | ×3,6 | 0 | evet |
+| 14 | Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71) | ×2 | 0 | evet |
+| 15 | Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51) | ×2,7 | 1 | evet |
 
 ## Yaklaşan sezon (geçmiş yıllarda önümüzdeki 1 ayda satanlar)
 
@@ -50,20 +50,20 @@ _Henüz veri yok._
 | 4 | Delta 16 Lt Manuel İlaçlama Pompası K-203 | 2,7 | 5 |
 | 5 | Chrysamed Repellent D30 Haşere Kovucu Sprey 100 Ml | 2,3 | 0 |
 | 6 | Leonardit - Organik Toprak Düzenleyici | 2,1 | 4 |
-| 7 | HasTürk Sıvı Solucan Gübresi  | 1,7 | 1 |
-| 8 | Galvaniz Kutu Profil 30x30x1,2 mm – 120 cm | 1,7 | 2 |
-| 9 | 30x30 mm Kutu Profillerde Uyumlu 180° Profil Ekleme Konnektörü No:1 | 1,7 | 2 |
-| 10 | Limon Ağacı Toprağı - Özel Organik Karışım  | 1,2 | 2 |
-| 11 | HG Organik Sebze Yetiştirme Toprağı  | 1,1 | 1 |
-| 12 | Arom Dere Otu Ata Tohumu (50 Adet) | 1 | 0 |
-| 13 | Altınvadi Roka Tohumu (Toros İri Yaprak)  | 1 | 0 |
-| 14 | Altınvadi Toros Maydanozu Tohumu 10 Gr | 1 | 0 |
-| 15 | Altınvadi Fındık Turpu Tohumu (Toros Kırmızı)  | 1 | 0 |
-| 16 | Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51) | 1 | 1 |
-| 17 | Chrysamed İnsektisit Max 5 Lt / Tahtakurusu ve Akrep İlacı | 1 | 1 |
-| 18 | HG Asidik Torf | 1 | 1 |
-| 19 | HG Avokado Toprağı Özel Karışım | 1 | 1 |
-| 20 | HG Paşa Kılıcı (Sansevieria) Toprağı | 0,9 | 1 |
+| 7 | Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet | 2 | 2 |
+| 8 | HasTürk Sıvı Solucan Gübresi  | 1,7 | 1 |
+| 9 | Galvaniz Kutu Profil 30x30x1,2 mm – 120 cm | 1,7 | 2 |
+| 10 | 30x30 mm Kutu Profillerde Uyumlu 180° Profil Ekleme Konnektörü No:1 | 1,7 | 2 |
+| 11 | Limon Ağacı Toprağı - Özel Organik Karışım  | 1,2 | 2 |
+| 12 | HG Organik Sebze Yetiştirme Toprağı  | 1,1 | 1 |
+| 13 | Arom Dere Otu Ata Tohumu (50 Adet) | 1 | 0 |
+| 14 | Altınvadi Roka Tohumu (Toros İri Yaprak)  | 1 | 0 |
+| 15 | Altınvadi Toros Maydanozu Tohumu 10 Gr | 1 | 0 |
+| 16 | Altınvadi Fındık Turpu Tohumu (Toros Kırmızı)  | 1 | 0 |
+| 17 | Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51) | 1 | 1 |
+| 18 | Chrysamed İnsektisit Max 5 Lt / Tahtakurusu ve Akrep İlacı | 1 | 1 |
+| 19 | HG Asidik Torf | 1 | 1 |
+| 20 | HG Avokado Toprağı Özel Karışım | 1 | 1 |
 
 _Öne çıkarılmayan kategoriler (Kedi Ürünleri, Köpek Ürünleri): son 28 günde 13 adet, 6 ürün. Listelere alınmadı._
 
@@ -73,8 +73,8 @@ _Öne çıkarılmayan kategoriler (Kedi Ürünleri, Köpek Ürünleri): son 28 g
 |---|---|---|---|---|---|
 | 1 | tavuk kümesi | 12 | 12 | ↑ ×6,7 |  |
 | 2 | perlit | 45 | 15 |  |  |
-| 3 | uzman | 11 | 8 | ↑ ×3,3 |  |
-| 4 | solucan | 22 | 9 | ↑ ×1,7 |  |
+| 3 | solucan | 23 | 10 | ↑ ×1,9 |  |
+| 4 | uzman | 11 | 8 | ↑ ×3,3 |  |
 | 5 | coco | 28 | 9 |  |  |
 | 6 | torf | 29 | 7 |  |  |
 | 7 | saksı | 35 | 3 |  |  |
@@ -95,7 +95,7 @@ _Öne çıkarılmayan kategoriler (Kedi Ürünleri, Köpek Ürünleri): son 28 g
 | 22 | gübre | 8 | 2 |  |  |
 | 23 | tarım perliti | 6 | 1 |  |  |
 | 24 | pomza | 7 | 1 |  |  |
-| 25 | per | 6 | 1 |  |  |
+| 25 | yarasa | 4 | 2 |  |  |
 
 ## Sonuç bulunamayan aramalar
 
@@ -133,13 +133,13 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 
 | # | Ürün | Sepete ekleme | Görüntüleme |
 |---|---|---|---|
-| 1 | HasTürk Solucan Gübresi  | 24,2 | 76,4 |
-| 2 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | 15,2 | 174,8 |
-| 3 | Uzman Lityum Akülü İlaçlama Pompası 5 Lt | 15,2 | 268,2 |
-| 4 | HasTürk Sıvı Solucan Gübresi  | 13,9 | 40,3 |
+| 1 | HasTürk Solucan Gübresi  | 26,2 | 76,4 |
+| 2 | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) | 16,2 | 178,8 |
+| 3 | Uzman Lityum Akülü İlaçlama Pompası 5 Lt | 15,2 | 270,2 |
+| 4 | HasTürk Sıvı Solucan Gübresi  | 13,9 | 41,3 |
 | 5 | Limon Ağacı Toprağı - Özel Organik Karışım  | 11,8 | 36,3 |
 | 6 | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | 10,4 | 58,4 |
-| 7 | Leonardit - Organik Toprak Düzenleyici | 9,3 | 76,1 |
+| 7 | Leonardit - Organik Toprak Düzenleyici | 9,3 | 80,1 |
 | 8 | HG Starliçe & Cennet Kuşu Toprağı | 9,2 | 26,8 |
 | 9 | Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım | 8,7 | 57,4 |
 | 10 | Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103) | 7,9 | 49,6 |
@@ -151,8 +151,8 @@ Bu kelimeler için ürün eklemeyi ya da `config.json > synonyms` ile eşanlaml�
 | 16 | Doğal Orman Toprağı / %100 Organik ve Humuslu | 6,6 | 44,4 |
 | 17 | Yuka (Yucca) Toprağı Özel Karışım | 6,1 | 19,9 |
 | 18 | Uzman 16 Lt Akülü İlaçlama Pompası (USR-403) | 6,1 | 78 |
-| 19 | HG Monstera (Deve Tabanı) Toprağı (8 Özel Bileşen) | 5,6 | 18,8 |
-| 20 | HG Lotus Nilüfer Çiçeği Toprağı / Özel Karışım Su Bitkisi Toprağı | 5,2 | 42 |
+| 19 | Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet | 6 | 10,4 |
+| 20 | HG Monstera (Deve Tabanı) Toprağı (8 Özel Bileşen) | 5,6 | 18,8 |
 
 ## Çok bakılıp az sepete eklenenler
 
@@ -165,7 +165,7 @@ Fiyat, görsel veya açıklama gözden geçirilebilir.
 | İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası | 78 | 2,8 | %4 |
 | Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71) | 72,2 | 2,2 | %3 |
 | Chrysamed İnsektisit Max 2 Lt | 50,8 | 1,9 | %4 |
-| İlposan Power 16 Litre Akülü İlaçlama Pompası | 47,3 | 2,2 | %5 |
+| İlposan Power 16 Litre Akülü İlaçlama Pompası | 48,3 | 2,2 | %4 |
 | Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110) | 45 | 0,5 | %1 |
 | Galvaniz Salma Kuş Kafesi 3,10 × 1,05 × 2,08 m, Kapılı (Uzun) | 42,1 | 0 | %0 |
 | Galvaniz Salma Kuş Kafesi 1,05 × 1,05 × 2,08 m, Kapılı (Mini) | 34,8 | 0 | %0 |
@@ -201,32 +201,32 @@ Fiyat, görsel veya açıklama gözden geçirilebilir.
 | 17 | HasTürk Sıvı Solucan Gübresi  | HG Avokado Toprağı Özel Karışım | 3 | ×2,7 |
 | 18 | HG Areka Palmiyesi Toprağı | Yuka (Yucca) Toprağı Özel Karışım | 2 | ×34,7 |
 | 19 | Arzuman Çilek Tohumu (100 Adet) | Çifteler Biberi Ata Tohumu (50 Adet) | 2 | ×104 |
-| 20 | Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici | Leonardit - Organik Toprak Düzenleyici | 2 | ×18,9 |
-| 21 | Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici | HG Tarım Perliti | 2 | ×12,2 |
-| 22 | Florist Çiçekli Bitkiler Sıvı Konsantre Bitki Besini | HasTürk Sıvı Solucan Gübresi  | 2 | ×6,2 |
-| 23 | HasTürk Solucan Gübresi  | Fide Toprağı | 2 | ×7,3 |
-| 24 | HG Kumkuat (Kamkat) Toprağı Özel Karışım | Limon Ağacı Toprağı - Özel Organik Karışım  | 2 | ×10,9 |
-| 25 | HG Vermikülit | Kullanıma Hazır Cocopeat Torfu | 2 | ×17,3 |
+| 20 | Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | 2 | ×7,6 |
+| 21 | Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici | HasTürk Solucan Gübresi  | 2 | ×7,3 |
+| 22 | Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici | Leonardit - Organik Toprak Düzenleyici | 2 | ×28,4 |
+| 23 | Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici | HG Tarım Perliti | 2 | ×18,4 |
+| 24 | Florist Çiçekli Bitkiler Sıvı Konsantre Bitki Besini | HasTürk Sıvı Solucan Gübresi  | 2 | ×6,2 |
+| 25 | HasTürk Solucan Gübresi  | Fide Toprağı | 2 | ×7,3 |
 
 ## Çapraz satış önerilerinin sonucu (son 30 gün)
 
-Öneri 892 kez gösterildi, 5 kez sepete eklendi (%1).
+Öneri 899 kez gösterildi, 5 kez sepete eklendi (%1).
 
 | # | Önerilen ürün | Gösterildi | Eklendi | Oran |
 |---|---|---|---|---|
 | 1 | kati-solucan-gubresi-5-kg | 21 | 3 | %14 |
-| 2 | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | 47 | 1 | %2 |
+| 2 | Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt | 48 | 1 | %2 |
 | 3 | sivi-solucan-gubresi-1-lt | 22 | 1 | %5 |
 | 4 | HG Tarım Perliti | 140 | 0 | %0 |
-| 5 | HasTürk Sıvı Solucan Gübresi  | 124 | 0 | %0 |
-| 6 | Leonardit - Organik Toprak Düzenleyici | 78 | 0 | %0 |
+| 5 | HasTürk Sıvı Solucan Gübresi  | 125 | 0 | %0 |
+| 6 | Leonardit - Organik Toprak Düzenleyici | 79 | 0 | %0 |
 | 7 | HasTürk Solucan Gübresi  | 67 | 0 | %0 |
-| 8 | HG Vermikülit | 46 | 0 | %0 |
-| 9 | HasTürk Hümix Sıvı Hümik Asit | 28 | 0 | %0 |
+| 8 | HG Vermikülit | 47 | 0 | %0 |
+| 9 | HasTürk Hümix Sıvı Hümik Asit | 29 | 0 | %0 |
 | 10 | Fide Toprağı | 25 | 0 | %0 |
 | 11 | HG Premium Sebze Yetiştirme Toprağı | 20 | 0 | %0 |
-| 12 | Chrysamed Ratex Mum Blok Fare İlacı 100 Gr | 18 | 0 | %0 |
-| 13 | Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım | 18 | 0 | %0 |
+| 12 | Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım | 19 | 0 | %0 |
+| 13 | Chrysamed Ratex Mum Blok Fare İlacı 100 Gr | 18 | 0 | %0 |
 | 14 | Çilek Yetiştirme Seti | 15 | 0 | %0 |
 | 15 | 45 Göz Yuvarlak Fide Viyolü  | 11 | 0 | %0 |
 
@@ -254,10 +254,10 @@ Onayladıklarınızı `desktopMenu.picks` içine yazarsanız sabitlenir; yazmazs
 | Kategori | Önerilen ürünler |
 |---|---|
 | Gübreler | HasTürk Solucan Gübresi  (`hasturk-kati-solucan-gubresi`)<br>HasTürk Sıvı Solucan Gübresi  (`hasturk-sivi-solucan-gubresi`)<br>Florist Sinek ve Unlu Bit Önleyici Bitki Spreyi (`florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi`) |
-| Galvaniz Modüler Yapılar | Galvaniz Modüler Sera İskeleti Likya 2,23 × 3,08 m (6,9 m²) – Kapısız tarla serası (`galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi`)<br>Galvaniz Modüler Sera İskeleti Likya 2,94 × 8,13 m (23,9 m²) – Kapısız tarla serası (`galvaniz-moduler-sera-iskeleti-likya-2-94-x-8-13-m-23-9-m2-kapisiz-tarla-serasi`)<br>Galvaniz Modüler Sera İskeleti Olimpos 2,98 × 4,13 m (12,3 m²) – Hobi bahçe serası (`galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi`) |
+| Galvaniz Modüler Yapılar | Galvaniz Modüler Sera İskeleti Likya 2,23 × 3,08 m (6,9 m²) – Kapısız tarla serası (`galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi`)<br>Galvaniz Modüler Sera İskeleti Olimpos 2,98 × 4,13 m (12,3 m²) – Hobi bahçe serası (`galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi`)<br>10 mm Kombine Anahtar – Açık Ağız ve Yıldız Uçlu (`10-mm-kombine-anahtar-acik-agiz-ve-yildiz-uclu`) |
 | Topraklar | Kendi Toprak Karışımını Oluştur – İstediğin Litrede (Sınırsız Sipariş) (`kendi-toprak-karisimini-olustur`)<br>Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt (`cocopeat-hindistan-cevizi-torfu-5-kg`)<br>Leonardit - Organik Toprak Düzenleyici (`leonardit-organik-toprak-duzenleyici`) |
 | Saksılar ve Bahçe Yatakları | Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110) (`moduler-yukseltilmis-bahce-yatagi-545-litre`)<br>Modüler Yükseltilmiş Bahçe Sebze Yatağı No:17 (220x220) (`moduler-yukseltilmis-bahce-yatagi-sekilli-no-17-220x220`)<br>Modüler Yükseltilmiş Balkon ve Teras Tekerlekli Sebze Yatağı No:4 (110x60) (`moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60`) |
-| Bitkiler | Albion Çilek Fidesi – Yediveren (Gün Nötr), Tüplü, 6 Adet (`albion-cilek-fidesi-6-adet`)<br>Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet (`yedikule-marul-fidesi-12-adet`)<br>Kuşkonmaz Fidesi – Çok Yıllık, 6 Adet (`kuskonmaz-fidesi-6-adet`) |
+| Bitkiler | Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet (`yedikule-marul-fidesi-12-adet`)<br>Albion Çilek Fidesi – Yediveren (Gün Nötr), Tüplü, 6 Adet (`albion-cilek-fidesi-6-adet`)<br>Dev Kıvırcık Marul Fidesi – Erkenci, İri Baş, 12 Adet (`dev-kivircik-marul-fidesi-12-adet`) |
 | Tohumlar | Arzuman Çilek Tohumu (100 Adet) (`arzuman-cilek-tohumu-100-adet`)<br>Altınvadi Sırık Domates Tohumu 5 Gr (`altinvadi-sirik-domates-tohumu-5-gr`)<br>Arzuman Rota Roka Tohumu 25 Gr (`arzuman-rota-roka-tohumu-25-gr`) |
 | Halk Sağlığı Ürünleri | İnsektisit MAX 5 Lt Kampanya Paketi (`insektisit-max-5-lt-kampanya-paketi`)<br>Chrysamed İnsektisit Max 2 Lt (`chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci`)<br>Chrysamed İnsektisit Max 5 Lt | Tahtakurusu ve Akrep İlacı (`chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci`) |
 | Bahçe Ekipmanları | Uzman Lityum Akülü İlaçlama Pompası 5 Lt (`uzman-lityum-akulu-ilaclama-pompasi-5-lt`)<br>Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)  (`uzman-10-lt-basincli-ilaclama-pompasi-k-73`)<br>Uzman 16 Lt Akülü İlaçlama Pompası (USR-403) (`uzman-16-lt-sarjli-ilaclama-pompasi-usr-403`) |
