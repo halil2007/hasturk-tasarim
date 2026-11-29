@@ -214,7 +214,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
-            h = alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h)))))
+            h = kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -401,6 +401,11 @@ var f=document.querySelector('footer');f?f.parentNode.insertBefore(s,f):document
 # Alt bilgi: telefonda ".wrap{padding:0 16px}" kuralı sütunların üst/alt boşluğunu sıfırlıyordu; ayırıcı çizgi son satıra yapışıyordu
 def alt_bilgi_duzelt(h):
     return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style></head>', 1) if 'class="wrap fgrid"' in h else h
+
+# Telefondaki alt çubukta "Kategoriler" yalnız tohumları (?k=sebze) açıyordu: artık tüm kategorilerin olduğu menüyü (☰) açar
+def kategoriler_dugme(h):
+    return re.sub(r'<a href="((?:tohumexpress-)?/?kategori(?:\.html)?\?k=(?:sebze|pompa))">(<svg[^>]*><rect x="4" y="4")',
+                  lambda m: '<a href="' + m.group(1) + '" onclick="var b=document.querySelector(\'.burger\');if(b&&document.getElementById(\'mMenu\')){event.preventDefault();b.click()}">' + m.group(2), h)
 
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h

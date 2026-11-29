@@ -46,7 +46,7 @@ def moduller(hedef):
             # Dört ana başlığın kendi adresi: kategori sayfası o alt kategoriyle açılır; kanonik adres de bu adrestir
             harita = json.dumps({v: k for k, v in ADRES.items()}, ensure_ascii=False)
             s = s.replace("    let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';",
-                          "    let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';\n    const IPK = " + harita + ";\n    if (Object.hasOwn(IPK, p)) { url.searchParams.set('k', 'pompa'); url.searchParams.set('alt', IPK[p]); p = '/kategori'; }", 1)
+                          "    let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';\n    const IPK = " + harita + ";\n    if (Object.hasOwn(IPK, p)) { url.searchParams.set('k', 'pompa'); url.searchParams.set('alt', IPK[p]); p = '/kategori'; }\n    if ((p === '/kategori' || p === '/tohumexpress-kategori.html') && url.searchParams.get('k') && url.searchParams.get('k') !== 'pompa') return Response.redirect(url.origin + '/kategori', 301); // bu sitede tek ana kategori var", 1)
             s = s.replace("const kan = 'https://" + ALAN + "/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');",
                           "const IPA = " + json.dumps(ADRES, ensure_ascii=False) + "; const kan = am && IPA[altAd] ? 'https://" + ALAN + "' + IPA[altAd] : 'https://" + ALAN + "/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');", 1)
         open(os.path.join(hedef, os.path.basename(f)), 'w', encoding='utf-8').write(s)
@@ -80,7 +80,7 @@ def menu_html():
 
 def mobil_menu():
     k = ''.join(f'<a href="{KATK(a)}"><img src="tohumexpress-foto/ip-{s}.webp" alt="" loading="lazy">{H.escape(a)}</a>' for a, s, _ in KAT)
-    return f'<div class="kl">\n   <a href="/kategori?k=pompa"><img src="tohumexpress-foto/ip-manuel.webp" alt="" loading="lazy">Tüm ilaçlama pompaları</a>\n   {k}\n  </div>'
+    return f'<div class="kl">\n   <a href="/kategori?k=pompa"><img src="tohumexpress-foto/ip-tum.webp" alt="" loading="lazy">Tüm ilaçlama pompaları</a>\n   {k}\n  </div>'
 
 def ana_sayfa(h):
     """Ana sayfa: Tohum Express ana sayfasının üst/alt bilgisi ve sepet betikleri korunur, <main> pompa sitesine özel içerikle değişir
@@ -150,6 +150,11 @@ def sayfa_cevir(h, f):
     h = h.replace('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
     # Menüler
     h = re.sub(r'<nav class="ust-nav".*?</nav>', menu_html(), h, count=1, flags=re.S)
+    # Tohum Express şablonundan kalan gizli kategori çubuğu ve örnek bağlantılar: pompa kategorileriyle değişir
+    h = re.sub(r'<nav class="cats wrap" aria-label="Kategoriler"><ul>.*?</ul>', lambda m: '<nav class="cats wrap" aria-label="Kategoriler"><ul>' + ''.join(f'<li><a href="{KATK(a)}">{H.escape(a)}</a></li>' for a, _, _ in KAT) + '</ul>', h, count=1, flags=re.S)
+    h = h.replace('placeholder="Tohum ya da bitki arayın…"', 'placeholder="Pompa ara…"')
+    for k in ('sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'):
+        h = h.replace('href="/kategori?k=' + k + '"', 'href="/kategori?k=pompa"').replace('href="tohumexpress-kategori.html?k=' + k + '"', 'href="/kategori?k=pompa"')
     h = re.sub(r'<div class="kl">.*?(?=<div class="vurgu">)', mobil_menu() + '\n  ', h, count=1, flags=re.S)
     h = re.sub(r'<div class="vurgu">.*?</div>', '<div class="vurgu"><a class="hl2" href="/blog">📖 İlaçlama rehberi</a></div>', h, count=1, flags=re.S)
     # Kategori sayfası: tek ana kategori "pompa"
@@ -189,7 +194,7 @@ def gorseller(out):
     # Ana sayfa tanıtımı ve kategori kartları: elle seçilmiş, arka planı beyaz, rozetsiz (kırpılmış) ürün görselleri; Litolan kullanılmaz
     for ad, slug, sag in (('ip-hero-1', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32), ('ip-hero-2', 'uzman-16-lt-sarjli-ilaclama-pompasi-usr-403', (.72, .36)), ('ip-hero-3', 'delta-2-lt-ilaclama-pompasi', 0)):
         koy(ad + '.webp', kutu(urun_gorsel(slug, sag), 420, 520, .02), 84)
-    for ad, slug, sag in (('ip-k-manuel', 'delta-20-lt-manuel-ilaclama-pompasi-k-205', .3), ('ip-k-akulu', 'ilposan-power-16-litre-akulu-ilaclama-pompasi', 0), ('ip-k-eltipi', 'uzman-2-lt-ilaclama-pompasi', 0), ('ip-k-yedek', 'uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca', 0)):
+    for ad, slug, sag in (('ip-k-manuel', 'delta-20-lt-manuel-ilaclama-pompasi-k-205', .3), ('ip-k-akulu', 'ilposan-power-16-litre-akulu-ilaclama-pompasi', 0), ('ip-k-eltipi', 'uzman-2-lt-ilaclama-pompasi', 0), ('ip-k-yedek', 'uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca', 0), ('ip-tum', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32)):
         koy(ad + '.webp', kutu(urun_gorsel(slug, sag), 520, 520), 84)
     for a, s, _ in KAT:
         L = []  # mobil menü simgesi: kategori kartıyla aynı görsel
@@ -227,7 +232,7 @@ def dosyalar():
         if kaynak == 'urun': h = TE.urun_sayfasi_ayir(h); h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)
         h = TE.ikas_cevir(TE.temiz(h))
         if f not in ('panel', 'eposta-sablonlari', 'eposta-yorum'):
-            h = TE.yc_ekle(arama_ekle(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f)))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
+            h = TE.yc_ekle(arama_ekle(TE.kategoriler_dugme(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f))))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
