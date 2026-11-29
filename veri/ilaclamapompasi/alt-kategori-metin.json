@@ -29,7 +29,7 @@
    }
   ]
  },
- "pompa|Akülü / Şarjlı İlaçlama Pompaları": {
+ "pompa|Akülü İlaçlama Pompaları": {
   "metab": "Akülü İlaçlama Pompası Seçimi ve Akü Bakımı",
   "meta": "Şarjlı ilaçlama pompalarında 2–16 litre depo, tek şarjda boşaltılan depo sayısı, akış hızı, atış mesafesi, nozul seti, ilk şarj ve kış saklama bakımı.",
   "h1": "Akülü ve Şarjlı İlaçlama Pompaları",
@@ -59,8 +59,8 @@
    }
   ]
  },
- "pompa|El Tipi İlaçlama Pompası": {
-  "metab": "El Tipi İlaçlama Pompası: Sprey, Sis ve Jet Seçimi",
+ "pompa|El Tipi İlaçlama Pompaları": {
+  "metab": "El Tipi İlaçlama Pompaları: Sprey, Sis ve Jet Seçimi",
   "meta": "Ev bitkisi, balkon ve küçük sera için 0,5–2 litrelik el tipi ilaçlama pompaları: pistonlu ve şarjlı model farkı, sis ve jet ayarı, evde güvenli kullanım.",
   "h1": "El Tipi İlaçlama Pompaları",
   "giris": "Avuçta ya da tek elde taşınan yarım litreden 2 litreye kadar pistonlu ve şarjlı spreyler; ev bitkisi, balkon, küçük sera ve tek tek bitkiye yapılan uygulamalar için.",
@@ -89,8 +89,8 @@
    }
   ]
  },
- "pompa|İlaçlama Pompası Yedek Parçası": {
-  "metab": "İlaçlama Pompası Yedek Parçası: Arıza ve Değişim",
+ "pompa|Pompa Yedek Parçaları": {
+  "metab": "Pompa Yedek Parçaları: Arıza ve Değişim",
   "meta": "Uzman, Pomsan ve Delta uyumlu ilaçlama hortumu, çubuğu ve tetiği: arızayı doğru parçaya bağlama, uyum kontrolü, güvenli değişim ve sezon öncesi deneme.",
   "h1": "İlaçlama Pompası Yedek Parçaları",
   "giris": "Gövdesi sağlam ama hortumu çatlamış, tetiği damlatan ya da çubuğu kırılmış Uzman, Pomsan ve Delta pompaları için hortum, plastik çubuk ve tetik.",

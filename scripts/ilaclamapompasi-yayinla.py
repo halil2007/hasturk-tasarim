@@ -19,11 +19,11 @@ KV_ID = '499a639b3f1b4d54a09ccd87c6407b5a'
 
 # Kategoriler (ikas'taki yapı): tek ana kategori "pompa", dört alt kategori; bir ürün birden çok alt kategoride olabilir
 KAT = [('Manuel İlaçlama Pompaları', 'manuel', 'Kollu ve basınçlı, elektrik gerektirmeyen pompalar: 5–20 litre sırt ve omuz tipleri.'),
-       ('Akülü / Şarjlı İlaçlama Pompaları', 'akulu', 'Şarj edilebilir aküyle sabit basınç: geniş bahçe, sera ve bağda yorulmadan ilaçlama.'),
-       ('El Tipi İlaçlama Pompası', 'eltipi', '0,5–2 litre basınçlı püskürtücüler: saksı, balkon, ev bitkileri ve küçük alanlar.'),
-       ('İlaçlama Pompası Yedek Parçası', 'yedek', 'Hortum, çubuk, tetik: pompanızı yenilemeden çalışır hale getiren parçalar.')]
-ADRES = {'Manuel İlaçlama Pompaları': '/manuel-ilaclama-pompalari', 'Akülü / Şarjlı İlaçlama Pompaları': '/akulu-ilaclama-pompalari',
-         'El Tipi İlaçlama Pompası': '/el-tipi-ilaclama-pompalari', 'İlaçlama Pompası Yedek Parçası': '/ilaclama-pompasi-yedek-parcalari'}
+       ('Akülü İlaçlama Pompaları', 'akulu', 'Şarj edilebilir aküyle sabit basınç: geniş bahçe, sera ve bağda yorulmadan ilaçlama.'),
+       ('El Tipi İlaçlama Pompaları', 'eltipi', '0,5–2 litre basınçlı püskürtücüler: saksı, balkon, ev bitkileri ve küçük alanlar.'),
+       ('Pompa Yedek Parçaları', 'yedek', 'Hortum, çubuk, tetik: pompanızı yenilemeden çalışır hale getiren parçalar.')]
+ADRES = {'Manuel İlaçlama Pompaları': '/manuel-ilaclama-pompalari', 'Akülü İlaçlama Pompaları': '/akulu-ilaclama-pompalari',
+         'El Tipi İlaçlama Pompaları': '/el-tipi-ilaclama-pompalari', 'Pompa Yedek Parçaları': '/ilaclama-pompasi-yedek-parcalari'}
 KATK = lambda alt: ADRES.get(alt) or '/kategori?k=pompa&alt=' + quote(alt)
 
 # ---------------------------------------------------------------- Worker modülleri (marka ve alan adı)
@@ -70,8 +70,8 @@ def veri_bosalt(h):
 
 def menu_html():
     ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-    ETK = {'Manuel İlaçlama Pompaları': 'Manuel İlaçlama Pompaları', 'Akülü / Şarjlı İlaçlama Pompaları': 'Akülü İlaçlama Pompaları',
-           'El Tipi İlaçlama Pompası': 'El Tipi İlaçlama Pompaları', 'İlaçlama Pompası Yedek Parçası': 'Pompa Yedek Parçaları'}
+    ETK = {'Manuel İlaçlama Pompaları': 'Manuel İlaçlama Pompaları', 'Akülü İlaçlama Pompaları': 'Akülü İlaçlama Pompaları',
+           'El Tipi İlaçlama Pompaları': 'El Tipi İlaçlama Pompaları', 'Pompa Yedek Parçaları': 'Pompa Yedek Parçaları'}
     li = ''.join(f'<li class="md"><a href="{KATK(a)}" class="mdl">{H.escape(ETK[a])}</a></li>' for a, _, _ in KAT)
     return ('<nav class="ust-nav" aria-label="Kategoriler"><ul>' + li
             + '</ul></nav>')
@@ -81,31 +81,32 @@ def mobil_menu():
     return f'<div class="kl">\n   <a href="/kategori?k=pompa"><img src="tohumexpress-foto/ip-manuel.webp" alt="" loading="lazy">Tüm ilaçlama pompaları</a>\n   {k}\n  </div>'
 
 def ana_sayfa(h):
-    """Ana sayfa: kategori sayfası şablonu (tüm pompalar, filtreler) + üstte pompaya özel tanıtım ve dört kategori kartı."""
-    kart = ''.join(f'<a class="ipk" href="{KATK(a)}"><img src="/tohumexpress-foto/ip-{s}.webp" alt="{H.escape(a)}" width="480" height="320" loading="lazy"><b>{H.escape(a)}</b><small>{H.escape(d)}</small></a>' for a, s, d in KAT)
-    ust = f'''<section class="iph"><div class="wrap ipg">
-  <div><span class="ipe">Bahçe, bağ, sera ve ev için</span><h1 class="serif">Doğru ilaçlama pompası, <em>doğru iş</em> için.</h1>
-  <p>Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçaları. Her ürünün kapasitesi, basıncı ve kullanım alanı sayfasında; yorumlar gerçek müşterilerden.</p>
-  <div class="ipb"><a class="btn pri" href="#urunler">Pompaları incele →</a><a class="btn" href="{KATK(KAT[1][0])}">Akülü modeller</a></div>
-  <ul class="ipm"><li>975 TL üzeri ücretsiz kargo</li><li>Yedek parça ve servis desteği</li><li>Güvenli ödeme</li></ul></div>
-  <div class="ipc">{kart}</div></div></section>'''
-    css = '''<style>
-.iph{background:linear-gradient(180deg,var(--g-s),#fff);border-bottom:1px solid var(--line);padding:34px 0 28px}
-.ipg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:34px;align-items:center}
-.iph h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:12px 0 14px;color:var(--g-dd)} .iph h1 em{font-style:normal;color:var(--o)}
-.iph p{color:#3a4656;font-size:17px;line-height:1.6;max-width:560px;margin:0 0 18px}
-.ipe{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--g)}
-.ipb{display:flex;gap:10px;flex-wrap:wrap} .ipm{display:flex;gap:16px;flex-wrap:wrap;list-style:none;padding:0;margin:18px 0 0;font-size:13.5px;color:#46505e;font-weight:600}
-.ipm li:before{content:"✓ ";color:var(--o);font-weight:800}
-.ipc{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.ipk{display:grid;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.ipk:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,74,154,.12)} .ipk img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff;display:block}
-.ipk b{padding:10px 14px 2px;font-size:15px} .ipk small{padding:0 14px 14px;color:var(--muted);font-size:13px;line-height:1.4}
-@media (max-width:900px){.ipg{grid-template-columns:1fr}.iph{padding:22px 0}.ipk small{display:none}}
-</style>'''
-    h = h.replace('</head>', css + '</head>', 1)
-    i = h.find('<main'); j = h.find('>', i) + 1
-    return h[:j] + ust + '<div id="urunler"></div>' + h[j:]
+    """Ana sayfa: Tohum Express ana sayfasının üst/alt bilgisi ve sepet betikleri korunur, <main> pompa sitesine özel içerikle değişir
+    (tanıtım, güven şeridi, dört kategori, çok tercih edilen pompalar, seçim rehberi, gerçek yorumlar, SSS ve bilgi metni)."""
+    t = open(os.path.join(V, 'ana-sayfa.html'), encoding='utf-8').read()
+    KG = {'Manuel İlaçlama Pompaları': ('ip-k-manuel.webp', '5–20 litre, kollu sırt ve omuz tipleri. Elektrik gerektirmez.'),
+          'Akülü İlaçlama Pompaları': ('ip-k-akulu.webp', 'Şarjlı motorla sabit basınç; geniş bahçe, bağ ve sera için.'),
+          'El Tipi İlaçlama Pompaları': ('ip-k-eltipi.webp', '0,5–2 litre basınçlı püskürtücüler; saksı, balkon ve ev bitkileri.'),
+          'Pompa Yedek Parçaları': ('ip-k-yedek.webp', 'Hortum, çubuk ve tetik: pompanızı yeniden çalışır hale getirin.')}
+    ETK = {'Akülü İlaçlama Pompaları': 'Akülü İlaçlama Pompaları', 'El Tipi İlaçlama Pompaları': 'El Tipi İlaçlama Pompaları', 'Pompa Yedek Parçaları': 'Pompa Yedek Parçaları'}
+    kat = ''.join(f'<a href="{KATK(a)}"><span class="g"><img src="/tohumexpress-foto/{KG[a][0]}" alt="{H.escape(ETK.get(a, a))}" width="520" height="520" loading="lazy"></span><span class="m"><b>{H.escape(ETK.get(a, a))}</b><small>{H.escape(KG[a][1])}</small><i>İncele →</i></span></a>' for a, _, _ in KAT)
+    U = json.load(open(os.path.join(V, 'urunler.json'), encoding='utf-8'))
+    cok = ['uzman-16-lt-manuel-ilaclama-pompasi-k-103', 'ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi', 'uzman-2-lt-ilaclama-pompasi', 'delta-10-lt-basincli-ilaclama-pompasi-k-83',
+           'uzman-lityum-akulu-ilaclama-pompasi-5-lt', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', 'guno-mac-2-lt-basincli-sprey-pompa-gnm-p01', 'pomsan-10-litre-basincli-ilaclama-pompasi-k-93',
+           'guno-16-lt-akulu-sirt-ilaclama-pompasi', 'uzman-1-lt-basincli-sprey-puskurtucu-k-5', 'delta-5-lt-basincli-ilaclama-pompasi-k-81', 'uzman-2-lt-sarjli-puskurtucu-usr-41']
+    cok = [x for x in cok if x in U and 'litolan' not in x]
+    Y = json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8'))
+    sec = []
+    for slug, L in sorted(Y.items(), key=lambda kv: -len(kv[1])):
+        r = next((r for r in L if r.get('y', 0) >= 5 and 50 <= len(r.get('m') or '') <= 240 and 'litolan' not in slug), None)
+        if r: sec.append((slug, r))
+        if len(sec) == 3: break
+    yor = ''.join(f'<figure><div class="st">★★★★★</div><blockquote>“{H.escape(r["m"])}”</blockquote><figcaption>{H.escape(r["k"])} · <a href="/{slug}">{H.escape(U[slug]["ad"])}</a></figcaption></figure>' for slug, r in sec)
+    KM = json.load(open(os.path.join(V, 'kategori-metin.json'), encoding='utf-8')).get('pompa', {})
+    sss = ''.join(f'<details><summary>{H.escape(q["soru"])}</summary><p>{H.escape(q["cevap"])}</p></details>' for q in KM.get('sss', []))
+    t = t.replace('__KATEGORILER__', kat).replace('__COK__', json.dumps(cok)).replace('__YORUMLAR__', yor).replace('__SSS__', sss).replace('__BILGI__', KM.get('html', ''))
+    i = h.find('<main'); j = h.find('</main>')
+    return h[:h.find('>', i) + 1] + t + h[j:]
 
 # Tohum Express'e özgü metinlerin pompa sitesindeki karşılıkları
 METIN = [
@@ -140,7 +141,7 @@ def sayfa_cevir(h, f):
     h = TE.ekipman_sayfa(h, 'tohumexpress-' + ('kategori' if f == 'ana-sayfa' else f) + '.html')  # çoklu alt kategori desteği (ALTM) burada eklenir
     h = TE.hizli_sayfa(TE.kalici_sepet(h))
     for a, b in RENK.items(): h = h.replace(a, b)
-    h = h.replace('</head>', '<style>header.top .bar .logo{width:240px!important}header.top .bar .logo img,.pan .bas img,footer .logo img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:left center;transform:none!important}</style></head>', 1)
+    h = h.replace('</head>', '<style>header.top .bar .logo{width:240px!important}header.top .bar .logo img,.pan .bas img,footer .logo img,footer .flogo img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:left center;transform:none!important}</style></head>', 1)
     h = h.replace('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
     # Menüler
     h = re.sub(r'<nav class="ust-nav".*?</nav>', menu_html(), h, count=1, flags=re.S)
@@ -155,6 +156,8 @@ def sayfa_cevir(h, f):
     if f == 'urun':
         h = h.replace("hasere: 'Halk Sağlığı Ürünleri' }", "hasere: 'Halk Sağlığı Ürünleri', pompa: 'İlaçlama Pompaları' }").replace("'Halk Sağlığı Ürünleri': 'hasere' }", "'Halk Sağlığı Ürünleri': 'hasere', 'İlaçlama Pompaları': 'pompa' }")
     h = metin_cevir(h)
+    h = h.replace(' · Hastürk Gübre San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.', ' Tüm hakları saklıdır.')  # alt bilgide firma adı istenmedi (yasal sayfalarda var)
+    h = h.replace('</head>', '<style>footer .flogo{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px;width:240px;height:84px;box-sizing:border-box}footer .flogo img{display:block}</style></head>', 1)
     h = h.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('tohumExpress', 'ilaclamapompasi')
     h = re.sub(r'(<meta name="description" content=")[^"]*(">)', r'\1Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçaları: kapasite, basınç ve kullanım alanına göre doğru pompayı seçin.\2', h, count=1) if f == 'ana-sayfa' else h
     if f == 'ana-sayfa': h = re.sub(r'<title>[^<]*</title>', '<title>İlaçlama Pompası: Manuel, Akülü ve El Tipi Pompalar | ilaclamapompasi.com.tr</title>', h, count=1)
@@ -162,27 +165,41 @@ def sayfa_cevir(h, f):
 
 def gorseller(out):
     """Logo, simge ve kategori görselleri (ürün fotoğraflarından)."""
-    from PIL import Image
+    from PIL import Image, ImageDraw
     def koy(ad, im, q=82):
         b = io.BytesIO(); im.save(b, 'WEBP', quality=q); out['/tohumexpress-foto/' + ad] = ['image/webp', 1, base64.b64encode(b.getvalue()).decode()]
     logo = Image.open(os.path.join(V, 'logo.png')).convert('RGB'); koy('ip-logo.webp', logo, 90)
     ik = logo.crop((0, 0, 210, 210)).resize((180, 180)); b = io.BytesIO(); ik.save(b, 'PNG')
     for n in ('favicon-32.png', 'favicon-180.png', 'favicon-192.png'): out['/tohumexpress-foto/' + n] = ['image/png', 1, base64.b64encode(b.getvalue()).decode()]
     U = json.load(open(os.path.join(V, 'urunler.json'), encoding='utf-8'))
+    def urun_gorsel(slug, sag=0.0):  # sag: sağ üstteki "hediye" rozetini kırpmak için sağdan kesilecek oran; demet ise (x0, y0) oranından sağ üst köşe beyazlatılır
+        im = Image.open(os.path.join(KOK, 'veri', 'tohumexpress', 'gorsel', U[slug]['img'].replace('/image_540.webp', '.webp'))).convert('RGB')
+        if isinstance(sag, tuple): ImageDraw.Draw(im).rectangle((int(im.width * sag[0]), 0, im.width, int(im.height * sag[1])), fill=(255, 255, 255)); sag = 0
+        if sag: im = im.crop((0, 0, int(im.width * (1 - sag)), im.height))
+        bbox = Image.eval(im, lambda x: 255 - x).convert('L').point(lambda x: 255 if x > 12 else 0).getbbox()  # beyaz kenarları kırp
+        return im.crop(bbox) if bbox else im
+    def kutu(im, W, Hh, pay=0.06):
+        c = Image.new('RGB', (W, Hh), (255, 255, 255)); im = im.copy(); im.thumbnail((int(W * (1 - 2 * pay)), int(Hh * (1 - 2 * pay))), Image.LANCZOS)
+        c.paste(im, ((W - im.width) // 2, Hh - im.height - int(Hh * pay))); return c
+    # Ana sayfa tanıtımı ve kategori kartları: elle seçilmiş, arka planı beyaz, rozetsiz (kırpılmış) ürün görselleri; Litolan kullanılmaz
+    for ad, slug, sag in (('ip-hero-1', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32), ('ip-hero-2', 'uzman-16-lt-sarjli-ilaclama-pompasi-usr-403', (.72, .36)), ('ip-hero-3', 'delta-2-lt-ilaclama-pompasi', 0)):
+        koy(ad + '.webp', kutu(urun_gorsel(slug, sag), 420, 520, .02), 84)
+    for ad, slug, sag in (('ip-k-manuel', 'delta-20-lt-manuel-ilaclama-pompasi-k-205', .3), ('ip-k-akulu', 'ilposan-power-16-litre-akulu-ilaclama-pompasi', 0), ('ip-k-eltipi', 'uzman-2-lt-ilaclama-pompasi', 0), ('ip-k-yedek', 'uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca', 0)):
+        koy(ad + '.webp', kutu(urun_gorsel(slug, sag), 520, 520), 84)
     for a, s, _ in KAT:
-        L = sorted([c for s2, c in U.items() if a in c['alt'] and c['img'] and 'litolan' not in s2 and c['aktif']], key=lambda c: -c['stok'])[:2]  # tanıtım görsellerinde Litolan kullanılmaz
+        L = []  # mobil menü simgesi: kategori kartıyla aynı görsel
         c = Image.new('RGB', (480, 320), (255, 255, 255))
         for i, u in enumerate(L):
             p = os.path.join(KOK, 'veri', 'tohumexpress', 'gorsel', u['img'].replace('/image_540.webp', '.webp'))
             if not os.path.exists(p): continue
             im = Image.open(p).convert('RGB'); im.thumbnail((240 if len(L) > 1 else 470, 300)); w = 480 // len(L)
             c.paste(im, (i * w + (w - im.width) // 2, (320 - im.height) // 2))
-        koy('ip-' + s + '.webp', c)
+        out['/tohumexpress-foto/ip-' + s + '.webp'] = out['/tohumexpress-foto/ip-k-' + s + '.webp']
 
 def dosyalar():
     out = {}
     for f in SAYFALAR + ['ana-sayfa']:
-        kaynak = 'kategori' if f == 'ana-sayfa' else f
+        kaynak = f
         h = open(os.path.join(TE.TASLAK, 'tohumexpress-' + kaynak + '.html'), encoding='utf-8').read()
         if kaynak == 'urun': h = TE.urun_sayfasi_ayir(h); h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)
         h = TE.ikas_cevir(TE.temiz(h))
@@ -191,6 +208,10 @@ def dosyalar():
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
             h = veri_bosalt(h)
+            # Pompa logosu yatay ve ince: Tohum Express kutusundaki kırpma (cover + büyütme) logoyu kesiyordu
+            if f == 'panel': h = h.replace('</head>', '<style>.brand img{width:190px!important;height:58px!important;object-fit:contain!important;object-position:left center;transform:none!important;background:#fff;border-radius:10px;padding:6px 8px;box-sizing:border-box}</style></head>', 1)
+        for x, y in (('Akülü / Şarjlı İlaçlama Pompaları', 'Akülü İlaçlama Pompaları'), ('İlaçlama Pompası Yedek Parçası', 'Pompa Yedek Parçaları'), ('"El Tipi İlaçlama Pompası"', '"El Tipi İlaçlama Pompaları"')):
+            h = h.replace(x, y)  # alt kategori sıralama listeleri bu sitenin tam adlarıyla
         if f == 'ana-sayfa': h = ana_sayfa(h)
         if f == 'hakkimizda': h = hakkimizda(h)
         out['/tohumexpress-' + f + '.html'] = [TE.TUR['.html'], 0, h]

@@ -18,13 +18,17 @@ def istek(yontem, yol, veri=None):
         if e.code == 404: return None
         raise
 
+# Bu sitede alt kategori adları tam ve tutarlı yazılır (kullanıcı isteği): Tohum Express'teki adlar buraya çevrilir
+ADLAR = {'Akülü / Şarjlı İlaçlama Pompaları': 'Akülü İlaçlama Pompaları', 'El Tipi İlaçlama Pompası': 'El Tipi İlaçlama Pompaları',
+         'İlaçlama Pompası Yedek Parçası': 'Pompa Yedek Parçaları'}
+
 def main():
     te = json.load(open(os.path.join(KOK, 'veri', 'tohumexpress', 'ekipman-urunler.json'), encoding='utf-8'))
     ack = json.load(open(os.path.join(V, 'aciklama.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'aciklama.json')) else {}
     U = {}
     for s, c in te.items():
         if 'İlaçlama Pompaları' not in c['alt']: continue
-        u = dict(c); u['kategori'] = 'pompa'; u['alt'] = [a for a in c['alt'] if a != 'İlaçlama Pompaları']
+        u = dict(c); u['kategori'] = 'pompa'; u['alt'] = [ADLAR.get(a, a) for a in c['alt'] if a != 'İlaçlama Pompaları']
         if 'litolan' in s: u['stok'] = 0; u['aktif'] = True  # Litolan pompaları gelmeyecek: sitede "stokta yok" görünür (kullanıcı isteği)
         a = ack.get(s) or {}
         u['aciklama'], u['metab'], u['meta'] = a.get('aciklama', ''), a.get('meta_baslik', ''), a.get('meta', '')

@@ -1,0 +1,128 @@
+<style>
+.ipa section{padding:56px 0}
+.ipa h2.serif{font-size:clamp(26px,3vw,36px);color:var(--g-dd);margin:0 0 8px;line-height:1.15}
+.ipa .alt{color:var(--muted);font-size:16px;margin:0 0 26px}
+.ipa .bas{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ipa .bas a{font-weight:700;color:var(--g);white-space:nowrap}
+/* tanıtım */
+.ipa-hero{background:linear-gradient(135deg,#0b4a9a 0%,#083a7a 55%,#062a58 100%);color:#fff;padding:0!important;position:relative;overflow:hidden}
+.ipa-hero:after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(46,155,58,.35),rgba(46,155,58,0) 70%)}
+.ipa-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;min-height:460px;position:relative;z-index:1}
+.ipa-hero .et{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.ipa-hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:16px 0 14px;color:#fff}
+.ipa-hero h1 em{font-style:normal;color:#7fd38a}
+.ipa-hero p{font-size:17.5px;line-height:1.6;color:#dbe6f5;max-width:540px;margin:0 0 24px}
+.ipa-hero .bt{display:flex;gap:12px;flex-wrap:wrap}
+.ipa-hero .b1{background:#2e9b3a;color:#fff;border-radius:12px;padding:14px 22px;font-weight:800;font-size:15.5px}
+.ipa-hero .b1:hover{background:#26862f}
+.ipa-hero .b2{border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15.5px}
+.ipa-hero .b2:hover{background:rgba(255,255,255,.1)}
+.ipa-hero .gv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;background:#fff;border-radius:24px;padding:26px 22px 18px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.ipa-hero .gv a{display:grid;gap:8px;justify-items:center;color:var(--ink);text-align:center}
+.ipa-hero .gv img{width:100%;height:250px;object-fit:contain}
+.ipa-hero .gv a:nth-child(2) img{height:210px}.ipa-hero .gv a:nth-child(3) img{height:170px}
+.ipa-hero .gv span{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--g-s);border-radius:999px;padding:4px 10px}
+/* güven şeridi */
+.ipa-g{border-bottom:1px solid var(--line);background:#fff;padding:0!important}
+.ipa-g .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.ipa-g div.i{display:flex;gap:12px;align-items:center;padding:18px 16px;border-right:1px solid var(--line)}
+.ipa-g div.i:last-child{border-right:0}
+.ipa-g svg{width:28px;height:28px;color:var(--g);flex:none}
+.ipa-g b{display:block;font-size:14.5px}.ipa-g small{color:var(--muted);font-size:13px}
+/* kategoriler */
+.ipa-k{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ipa-k a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.ipa-k a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(11,74,154,.12);border-color:#c9d6ea}
+.ipa-k .g{background:linear-gradient(180deg,#f4f7fb,#fff);aspect-ratio:1/1;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.ipa-k .g img{width:78%;height:78%;object-fit:contain}
+.ipa-k .m{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.ipa-k b{font-size:17px;color:var(--g-dd)}.ipa-k small{color:var(--muted);font-size:14px;line-height:1.5}
+.ipa-k i{font-style:normal;font-weight:800;color:var(--g);font-size:14px;margin-top:auto}
+/* ürünler */
+.ipa-u{background:var(--cream)}
+.ipa-u .rail{grid-template-columns:repeat(4,1fr)}
+/* hangi pompa */
+.ipa-s{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ipa-s div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.ipa-s .no{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g-s);color:var(--g);font-weight:800;margin-bottom:10px}
+.ipa-s h3{margin:0 0 6px;font-size:19px;color:var(--g-dd)}.ipa-s p{margin:0 0 12px;color:#3a4656;font-size:15px;line-height:1.6}
+.ipa-s ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px;font-size:14.5px}
+.ipa-s li{display:flex;gap:8px}.ipa-s li:before{content:"✓";color:var(--o);font-weight:800}
+.ipa-s a{font-weight:800;color:var(--g)}
+/* yorumlar */
+.ipa-y{background:var(--g-s)}
+.ipa-yl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ipa-yl figure{margin:0;background:#fff;border-radius:20px;padding:22px;border:1px solid #dbe5f2;display:grid;gap:10px}
+.ipa-yl .st{color:#f5a623;letter-spacing:2px}.ipa-yl blockquote{margin:0;font-size:15.5px;line-height:1.6;color:#2a3442}
+.ipa-yl figcaption{font-size:13.5px;color:var(--muted)}.ipa-yl figcaption a{color:var(--g);font-weight:700}
+/* sss */
+.ipa-ss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.ipa-ss details{border-bottom:1px solid var(--line);padding:16px 0}
+.ipa-ss summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.ipa-ss summary::-webkit-details-marker{display:none}.ipa-ss summary:after{content:"+";color:var(--g);font-weight:800;font-size:20px;line-height:1}
+.ipa-ss details[open] summary:after{content:"–"}.ipa-ss details p{margin:10px 0 0;color:#3a4656;line-height:1.65}
+.ipa-ss .km{color:#3a4656;line-height:1.7;font-size:15.5px}.ipa-ss .km h2,.ipa-ss .km h3{font-size:19px;color:var(--g-dd);margin:20px 0 6px}
+.ipa-ss .km table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.ipa-ss .km th,.ipa-ss .km td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.ipa-ss .km th{background:var(--g-s)}
+@media (max-width:1000px){.ipa-hero .wrap{grid-template-columns:1fr;gap:26px;padding-top:30px;padding-bottom:34px;min-height:0}.ipa-k,.ipa-u .rail{grid-template-columns:repeat(2,1fr)}.ipa-s,.ipa-yl{grid-template-columns:1fr}.ipa-ss{grid-template-columns:1fr;gap:10px}.ipa-g .wrap{grid-template-columns:1fr 1fr}.ipa-g div.i:nth-child(2){border-right:0}.ipa-g div.i{border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.ipa section{padding:40px 0}.ipa-hero .gv{padding:16px 10px 12px;gap:6px}.ipa-hero .gv img{height:150px}.ipa-hero .gv a:nth-child(2) img{height:128px}.ipa-hero .gv a:nth-child(3) img{height:104px}.ipa-hero .gv span{font-size:11px;padding:3px 7px}.ipa-k{gap:10px}.ipa-k .m{padding:12px}.ipa-k b{font-size:15px}.ipa-k small{display:none}.ipa-g .wrap{grid-template-columns:1fr}.ipa-g div.i{border-right:0}}
+</style>
+<div class="ipa">
+<section class="ipa-hero"><div class="wrap">
+ <div>
+  <span class="et">🌿 Bahçe · bağ · sera · ev</span>
+  <h1 class="serif">İşinize uygun <em>ilaçlama pompası</em>, tek adreste.</h1>
+  <p>Manuel sırt pompaları, akülü modeller, el tipi püskürtücüler ve yedek parçalar. Her ürünün kapasitesi, güç kaynağı ve kullanım alanı sayfasında açıkça yazılı.</p>
+  <div class="bt"><a class="b1" href="#pompalar">Pompaları incele →</a><a class="b2" href="#hangi">Hangi pompa bana uygun?</a></div>
+ </div>
+ <div class="gv">
+  <a href="/manuel-ilaclama-pompalari"><img src="/tohumexpress-foto/ip-hero-1.webp" alt="20 litre manuel sırt tipi ilaçlama pompası" width="420" height="520" fetchpriority="high"><span>Manuel sırt</span></a>
+  <a href="/akulu-ilaclama-pompalari"><img src="/tohumexpress-foto/ip-hero-2.webp" alt="16 litre akülü sırt tipi ilaçlama pompası" width="420" height="520"><span>Akülü</span></a>
+  <a href="/el-tipi-ilaclama-pompalari"><img src="/tohumexpress-foto/ip-hero-3.webp" alt="2 litre el tipi basınçlı püskürtücü" width="420" height="520"><span>El tipi</span></a>
+ </div>
+</div></section>
+
+<section class="ipa-g"><div class="wrap">
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><div><b>975 TL üzeri ücretsiz kargo</b><small>Altındaki siparişlerde sabit ücret</small></div></div>
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/></svg><div><b>Yedek parça</b><small>Hortum, çubuk, tetik</small></div></div>
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div><b>Seçimde yardım</b><small>Telefon ve WhatsApp</small></div></div>
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Güvenli alışveriş</b><small>256 bit SSL ile korunur</small></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="bas"><div><h2 class="serif">Pompa çeşitleri</h2><p class="alt">Alanınızın büyüklüğüne ve ilaçlama sıklığınıza göre başlayın.</p></div></div>
+ <div class="ipa-k">__KATEGORILER__</div>
+</div></section>
+
+<section class="ipa-u" id="pompalar"><div class="wrap">
+ <div class="bas"><div><h2 class="serif">Çok tercih edilen pompalar</h2><p class="alt">Stokta olan, müşterilerimizin en çok seçtiği modeller.</p></div><a href="/kategori?k=pompa">Tüm pompalar →</a></div>
+ <div class="rail" id="ipCok"></div>
+</div></section>
+
+<section id="hangi"><div class="wrap">
+ <div class="bas"><div><h2 class="serif">Hangi pompa size uygun?</h2><p class="alt">Üç soruya bakın: alan ne kadar büyük, ne sıklıkla ilaçlıyorsunuz, elektrik ya da şarj imkânınız var mı?</p></div></div>
+ <div class="ipa-s">
+  <div><span class="no">1</span><h3>El tipi püskürtücü</h3><p>Saksı, balkon, ev bitkileri ve küçük alanlar için. Elinizde taşırsınız, birkaç pompalamayla basınç oluşur.</p><ul><li>0,5–2 litre depo</li><li>Hafif ve kolay temizlenir</li><li>Yaprak spreyi, sınırlı alan</li></ul><a href="/el-tipi-ilaclama-pompalari">El tipi modeller →</a></div>
+  <div><span class="no">2</span><h3>Manuel sırt / omuz pompası</h3><p>Bahçe, ağaç dibi ve orta büyüklükte alanlar için. Kolla basınç verilir; elektrik ya da şarj gerektirmez.</p><ul><li>5–20 litre depo</li><li>Bakımı basit, uzun ömürlü</li><li>Bahçe, ağaç, sebzelik</li></ul><a href="/manuel-ilaclama-pompalari">Manuel modeller →</a></div>
+  <div><span class="no">3</span><h3>Akülü / şarjlı pompa</h3><p>Geniş bahçe, bağ ve sera için. Motor basıncı sabit tutar; kol çekmeden uzun süre ilaçlarsınız.</p><ul><li>5–16 litre depo</li><li>Sabit basınç, az yorgunluk</li><li>Bağ, sera, geniş alan</li></ul><a href="/akulu-ilaclama-pompalari">Akülü modeller →</a></div>
+ </div>
+</div></section>
+
+<section class="ipa-y"><div class="wrap">
+ <div class="bas"><div><h2 class="serif">Müşterilerimiz ne diyor?</h2><p class="alt">Sipariş veren müşterilerimizin ürün sayfalarındaki değerlendirmelerinden.</p></div></div>
+ <div class="ipa-yl">__YORUMLAR__</div>
+</div></section>
+
+<section><div class="wrap ipa-ss">
+ <div><h2 class="serif">Sık sorulan sorular</h2><p class="alt">Bulamadığınız sorunun cevabı için bize yazabilirsiniz.</p>__SSS__</div>
+ <div class="km">__BILGI__</div>
+</div></section>
+</div>
+<div hidden><div id="ataRail"></div><div id="cal"></div><div id="cats"></div><div id="chipAy"></div><div id="chipList"></div><div id="months"></div><div id="plist"></div><div id="steps"></div></div>
+<script>
+addEventListener('DOMContentLoaded', function () {
+  var L = __COK__, el = document.getElementById('ipCok'); if (!el) return;
+  var U = typeof URUN !== 'undefined' ? URUN : {};
+  var ok = L.filter(function (s) { return U[s] && U[s][4]; }).slice(0, 8);
+  try { el.innerHTML = ok.map(function (s) { return card(s); }).join(''); } catch (e) { el.innerHTML = ''; }
+});
+</script>
