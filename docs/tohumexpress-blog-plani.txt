@@ -1,0 +1,170 @@
+# Tohum Express Blog: 3 aylık yazı takvimi (1 Aralık 2026 – 28 Şubat 2027, günde 1–3 yazı)
+# Site: tohumexpress.com · Haftalık düzen [2,1,2,3,1,2,2] (3 yazılı gün iki haftada bir) · Saatler 09:10, 13:40, 19:20 (Europe/Istanbul)
+# Toplam 160 yazı · Aralık 55, Ocak 56, Şubat 49
+# Kategori: Tohum ve çeşit 51, Bahçe yatakları 25, Fide ve çimlendirme 14, Ev bitkileri 13, Toprak ve gübre 12, Çiçek 11, Balkon ve saksı 10, Hediye ve set 9, Çim 9, Ekim takvimi 6
+# Biçim: YYYY-AA-GG SS:DD | kategori | odak kelime | başlık | slug | site |
+# Ayrıntı (kitle, niyet, ürünler, iç bağlantı, notlar): veri/tohumexpress/blog/plan.json
+# Kurallar: HasTürk blogundaki (blog.hasturkgubre.com.tr) ve Tohum Express'in mevcut 5 yazısındaki arama niyetleri tekrar edilmez;
+#   denetim: node scripts/blog-plan-kontrol.mjs docs/tohumexpress-blog-plani.txt --hedef 160 --gun 1-90 · node scripts/blog-kopya-kontrol.mjs --plan docs/tohumexpress-blog-plani.txt
+#   önce bilgi sonra ürün; satış dili ve fiyat yok; ürün bilgisi yalnız ürün açıklamalarından (docs/blog-kalite-kurallari.md).
+#
+2026-12-01 09:10 | Hediye ve set | yılbaşı bahçe hediyesi | Yılbaşı Bahçe Hediyesi: Kime Hangi Set Uygun? | yilbasi-bahce-hediyesi-kime-hangi-set | te |
+2026-12-01 13:40 | Tohum ve çeşit | yedikule marul | Yedikule Marul: Uzun Yapraklı Yerli Marulu Tanıyın | yedikule-marul-uzun-yaprakli | te |
+2026-12-02 09:10 | Ev bitkileri | monstera toprağı | Monstera Toprağı: Deve Tabanı İçin Havadar Karışım | monstera-topragi-havadar-karisim | te |
+2026-12-03 09:10 | Bahçe yatakları | sehpalı sebze yatağı | Sehpalı Sebze Yatağı: Derinliği Hangi Sebzeye Yeter? | sehpali-sebze-yatagi-hangi-sebze | te |
+2026-12-03 13:40 | Tohum ve çeşit | kale çeşitleri | Kale Çeşitleri: Kıvırcık, Mor ve Dinozor Lahanası | kale-cesitleri-kivircik-mor-dinozor | te |
+2026-12-04 09:10 | Hediye ve set | kurumsal bitki hediyesi | Kurumsal Bitki Hediyesi: Yılbaşında Tohum ve Saksı | kurumsal-bitki-hediyesi-yilbasi | te |
+2026-12-04 13:40 | Hediye ve set | çilek yetiştirme seti | Çilek Yetiştirme Seti: Kutudan İlk Çileğe Adımlar | cilek-yetistirme-seti-adim-adim | te |
+2026-12-04 19:20 | Tohum ve çeşit | tatsoi | Tatsoi Nedir? Kaşık Yapraklı Kış Yeşilliği Yetiştirme | tatsoi-nedir-kis-yesilligi | te |
+2026-12-05 09:10 | Fide ve çimlendirme | çiçekli çilek fidesi | Çiçekli Çilek Fidesi mi, Çiçeksiz Fide mi Alınmalı? | cicekli-cilek-fidesi-mi-ciceksiz-mi | te |
+2026-12-06 09:10 | Ev bitkileri | zeytin ağacı toprağı | Zeytin Ağacı Toprağı: Saksıda Süzek Karışım Nasıl Olur? | zeytin-agaci-topragi-saksi | te |
+2026-12-06 13:40 | Balkon ve saksı | kapalı balkonda bitki bakımı | Kapalı Balkonda Bitki Bakımı: Kışın Yoğuşma ve Havalandırma | kapali-balkonda-bitki-bakimi-kis | te |
+2026-12-07 09:10 | Tohum ve çeşit | kırmızı lahana | Kırmızı Lahana: Mor Baş İçin Dikim ve Hasat Rehberi | kirmizi-lahana-dikim-hasat | te |
+2026-12-07 13:40 | Ev bitkileri | yaprak parlatıcı | Yaprak Parlatıcı Kullanılır mı? Hangi Bitkiye Uygun? | yaprak-parlatici-hangi-bitkiye | te |
+2026-12-08 09:10 | Bahçe yatakları | kışın boş bahçe yatağı | Kışın Boş Bahçe Yatağı: Örtü, Kompost ya da Dinlenme | kisin-bos-bahce-yatagi | te |
+2026-12-08 13:40 | Tohum ve çeşit | yapraklık hardal | Yapraklık Hardal: Kırmızı Yapraklı Kış Salatası | yapraklik-hardal-kirmizi-yaprak | te |
+2026-12-09 09:10 | Ev bitkileri | ejder ağacı toprağı | Ejder Ağacı Toprağı: Dracaena Kökleri İçin Karışım | ejder-agaci-topragi-dracaena | te |
+2026-12-10 09:10 | Tohum ve çeşit | sugarloaf hindiba | Sugarloaf Hindiba: Baş Bağlayan Kışlık Salata | sugarloaf-hindiba-kislik-salata | te |
+2026-12-10 13:40 | Ekim takvimi | kışlık fide hasat süresi | Kışlık Fide Hasat Süresi: Dikimden Sofraya Tablo | kislik-fide-hasat-suresi | te |
+2026-12-11 09:10 | Çiçek | ıtır | Itır Nedir? Gül Kokulu Sardunya Yetiştirme | itir-gul-kokulu-sardunya | te |
+2026-12-11 13:40 | Ev bitkileri | kışın bitki besini | Kışın Bitki Besini Verilir mi? Ay Ay Besleme Planı | kisin-bitki-besini-verilir-mi | te |
+2026-12-12 09:10 | Bahçe yatakları | bahçe kulesi iç mekanda | Bahçe Kulesi İç Mekanda Kullanılır mı? Işık ve Drenaj | bahce-kulesi-ic-mekanda | te |
+2026-12-13 09:10 | Tohum ve çeşit | mor brokoli | Mor Brokoli: Erkenci Bordo Brokoliyi Tanıyın | mor-brokoli-erkenci-bordo | te |
+2026-12-13 13:40 | Tohum ve çeşit | romanesco | Romanesco Yetiştirme: Piramit Başlı Karnabahar | romanesco-piramit-karnabahar | te |
+2026-12-14 09:10 | Ev bitkileri | paşa kılıcı toprağı | Paşa Kılıcı Toprağı: Sansevieria Neden Süzek İster? | pasa-kilici-topragi-suzek | te |
+2026-12-14 13:40 | Balkon ve saksı | tabaklı saksı | Tabaklı Saksı mı, Tabaksız mı? Salon ve Balkon İçin | tabakli-saksi-mi-tabaksiz-mi | te |
+2026-12-15 09:10 | Tohum ve çeşit | sarı pancar | Sarı Pancar: Altın Pancarı Kırmızıdan Ayıran Özellikler | sari-pancar-altin-pancar | te |
+2026-12-15 13:40 | Bahçe yatakları | yükseltilmiş yatakta kışlık sebze | Yükseltilmiş Yatakta Kışlık Sebze: Bölgeye Göre Plan | yukseltilmis-yatakta-kislik-sebze | te |
+2026-12-16 09:10 | Tohum ve çeşit | kuzu kulağı | Kuzu Kulağı (Ekşi Ot) Yetiştirme: Saksıda Ekşi Yaprak | kuzu-kulagi-eksi-ot-yetistirme | te |
+2026-12-17 09:10 | Ev bitkileri | şeffaf orkide saksısı | Şeffaf Orkide Saksısı: Kökü Görmek Neden Önemli? | seffaf-orkide-saksisi | te |
+2026-12-17 13:40 | Tohum ve çeşit | çikolata nanesi | Çikolata Nanesi: Kokusu, Kullanımı ve Saksıda Bakımı | cikolata-nanesi-saksida | te |
+2026-12-18 09:10 | Ekim takvimi | pencere önünde kış yeşilliği | Pencere Önünde Kış Yeşilliği: 12 Haftalık Ekim Planı | pencere-onunde-kis-yesilligi-plani | te |
+2026-12-18 13:40 | Tohum ve çeşit | maydanoz çeşitleri | Maydanoz Çeşitleri: Düz, Kıvırcık ve Dev İtalyan | maydanoz-cesitleri-duz-kivircik | te |
+2026-12-18 19:20 | Bahçe yatakları | emekliye bahçe hediyesi | Emekliye Bahçe Hediyesi: Bel Hizasında Sebze Yatağı | emekliye-bahce-hediyesi-sebze-yatagi | te |
+2026-12-19 09:10 | Tohum ve çeşit | arapsaçı marul | Arapsaçı Marul: Kıvırcık Yapraklarla Kes-Gel Hasat | arapsaci-marul-kes-gel-hasat | te |
+2026-12-20 09:10 | Ev bitkileri | kil bilyesinde ev bitkisi | Kil Bilyesinde Ev Bitkisi: Topraksız Saksıya Geçiş | kil-bilyesinde-ev-bitkisi | te |
+2026-12-20 13:40 | Balkon ve saksı | saksı kışın çatlar mı | Saksı Kışın Çatlar mı? Fiber, Plastik ve Pişmiş Toprak | saksi-kisin-catlar-mi | te |
+2026-12-21 09:10 | Tohum ve çeşit | kara lahana yaprak hasadı | Kara Lahana Yaprak Hasadı: Hangi Yaprak, Ne Zaman? | kara-lahana-yaprak-hasadi | te |
+2026-12-21 13:40 | Ev bitkileri | kumkuat meyve dökümü | Kumkuat Meyve Dökümü: Saksıda Meyveler Neden Düşer? | kumkuat-meyve-dokumu-nedenleri | te |
+2026-12-22 09:10 | Tohum ve çeşit | dereotu çeşitleri | Dereotu Çeşitleri: Arom, Derem ve Yerli Tohum Farkı | dereotu-cesitleri-arom-derem | te |
+2026-12-22 13:40 | Balkon ve saksı | kışın balkon saksısı sulama | Kışın Balkon Saksısı Sulama: Ne Sıklıkla, Saat Kaçta? | kisin-balkon-saksisi-sulama | te |
+2026-12-23 09:10 | Toprak ve gübre | coco chips | Coco Chips Nedir? Hindistan Cevizi Kabuğu Kullanımı | coco-chips-hindistan-cevizi-kabugu | te |
+2026-12-24 09:10 | Tohum ve çeşit | ananas adaçayı | Ananas Adaçayı: Kışın Kırmızı Çiçek Açan Aromatik | ananas-adacayi-kirmizi-cicek | te |
+2026-12-24 13:40 | Fide ve çimlendirme | lahana baş bağlamıyor | Lahana Baş Bağlamıyor mu? 6 Neden ve Çözüm | lahana-bas-baglamiyor | te |
+2026-12-25 09:10 | Ev bitkileri | kışın dinlenen ev bitkileri | Kışın Dinlenen Ev Bitkileri: Sulama Nasıl Değişir? | kis-dinlenmesi-ev-bitkileri | te |
+2026-12-25 13:40 | Tohum ve çeşit | roka çeşitleri | Roka Çeşitleri: İri Yapraklı Toros ve Rota Roka | roka-cesitleri-toros-rota | te |
+2026-12-26 09:10 | Balkon ve saksı | kaktüs saksısı | Kaktüs Saksısı Seçimi: Boy, Delik ve Malzeme | kaktus-saksisi-secimi | te |
+2026-12-27 09:10 | Toprak ve gübre | saf torfa bitki dikilir mi | Saf Torfa Bitki Dikilir mi? Torfun Tek Başına Kullanımı | saf-torfa-bitki-dikilir-mi | te |
+2026-12-27 13:40 | Tohum ve çeşit | portakal nanesi | Portakal Nanesi: Narenciye Kokulu Nane Yetiştirme | portakal-nanesi-yetistirme | te |
+2026-12-28 09:10 | Hediye ve set | hediye gelen bitki | Hediye Gelen Bitki: İlk Hafta Ne Yapılmalı? | hediye-gelen-bitki-ilk-hafta | te |
+2026-12-28 13:40 | Toprak ve gübre | toprak düzenleyici | Toprak Düzenleyici Nedir? Gübreden Farkı ve Seçimi | toprak-duzenleyici-nedir | te |
+2026-12-29 09:10 | Tohum ve çeşit | mor taze soğan | Mor Taze Soğan: Fideden Yeşil Soğan Hasadı | mor-taze-sogan-fideden | te |
+2026-12-29 13:40 | Balkon ve saksı | mikro yeşillik tohumu | Mikro Yeşillik Tohumu: Hangi Tohum Kaç Günde Hasat? | mikro-yesillik-tohumu-secimi | te |
+2026-12-30 09:10 | Ev bitkileri | sprey bitki besini | Sprey Bitki Besini mi, Konsantre Sıvı mı? Farkları | sprey-bitki-besini-mi-konsantre-mi | te |
+2026-12-31 09:10 | Balkon ve saksı | saksı rengi | Saksı Rengi Önemli mi? Koyu ve Açık Saksıda Kök Isısı | saksi-rengi-kok-isisi | te |
+2026-12-31 13:40 | Tohum ve çeşit | japon beyazı turp | Japon Beyazı Turp: Uzun Beyaz Turp Nasıl Yetiştirilir? | japon-beyazi-turp | te |
+2027-01-01 09:10 | Ev bitkileri | atatürk çiçeği yeniden kızarır mı | Atatürk Çiçeği Yeniden Kızarır mı? Karanlık Yöntemi | ataturk-cicegi-yeniden-kizarir-mi | te |
+2027-01-01 13:40 | Ekim takvimi | bahar bahçesi tohum listesi | Bahar Bahçesi Tohum Listesi: Ocakta Neler Alınır? | bahar-bahcesi-tohum-listesi | te |
+2027-01-01 19:20 | Tohum ve çeşit | gram tohum kaç adet | Gram Tohum Kaç Adet? Sebzeye Göre Tohum Sayısı Tablosu | gram-tohum-kac-adet-tablosu | te |
+2027-01-02 09:10 | Hediye ve set | yeni eve bitki hediyesi | Yeni Eve Bitki Hediyesi: Işığa Göre Doğru Seçim | yeni-eve-bitki-hediyesi | te |
+2027-01-03 09:10 | Tohum ve çeşit | köy domatesi tohumu | Köy Domatesi Tohumu: Ata Tohumuyla Lezzet Domatesi | koy-domatesi-tohumu | te |
+2027-01-03 13:40 | Bahçe yatakları | bahçe yatağı ne zaman kurulur | Bahçe Yatağı Ne Zaman Kurulur? Ocak–Şubat Takvimi | bahce-yatagi-ne-zaman-kurulur | te |
+2027-01-04 09:10 | Fide ve çimlendirme | kalorifer üstünde tohum çimlendirme | Kalorifer Üstünde Tohum Çimlendirme Güvenli mi? | kalorifer-ustunde-tohum-cimlendirme | te |
+2027-01-04 13:40 | Tohum ve çeşit | pembe domates | Pembe Domates: Sulu ve İnce Kabuklu Tipi Yetiştirme | pembe-domates-yetistirme | te |
+2027-01-05 09:10 | Tohum ve çeşit | çifteler biberi | Çifteler Biberi: Eskişehir'in Ata Tohumu Biberi | cifteler-biberi-ata-tohumu | te |
+2027-01-05 13:40 | Toprak ve gübre | vermikülitli torf | Vermikülitli Torf: Tohum Ekiminde Ne Fark Eder? | vermikulitli-torf-tohum-ekimi | te |
+2027-01-06 09:10 | Bahçe yatakları | teras sebze yatağı | Teras Sebze Yatağı: Tekerlekli mi, Sabit Ayaklı mı? | teras-sebze-yatagi-tekerlekli-mi-sabit-mi | te |
+2027-01-07 09:10 | Tohum ve çeşit | mazamort biber | Mazamort Biber: Üçburun Köy Biberini Tanıyın | mazamort-ucburun-biber | te |
+2027-01-07 13:40 | Fide ve çimlendirme | cocopeat tablet | Cocopeat Tablet Nasıl Kullanılır? Şişirme ve Ekim | cocopeat-tablet-kullanimi | te |
+2027-01-08 09:10 | Tohum ve çeşit | kıl biber | Kıl Biber Yetiştirme: Tatlı ve Acı Kıl Biber Farkı | kil-biber-tatli-aci | te |
+2027-01-08 13:40 | Çim | kamışsı yumak | Kamışsı Yumak: Kuraklığa Dayanıklı Çim Türü | kamissi-yumak-cim-turu | te |
+2027-01-09 09:10 | Bahçe yatakları | kare metre bahçe | Kare Metre Bahçe: Yatakta 30x30 Izgarayla Ekim | kare-metre-bahce-yontemi | te |
+2027-01-10 09:10 | Tohum ve çeşit | aydın siyahı patlıcan | Aydın Siyahı Patlıcan: Özellikleri ve Yetiştirme | aydin-siyahi-patlican | te |
+2027-01-10 13:40 | Fide ve çimlendirme | viyolde göze kaç tohum | Viyolde Göze Kaç Tohum Ekilir? Sebzeye Göre Tablo | viyolde-goze-kac-tohum | te |
+2027-01-11 09:10 | Tohum ve çeşit | turuncu salkım domates | Turuncu Salkım Domates: Renkli Ata Tohumu Domates | turuncu-salkim-domates | te |
+2027-01-11 13:40 | Çiçek | çiçek tohumu ekim takvimi | Çiçek Tohumu Ekim Takvimi: 12 Çiçek, 12 Ay | cicek-tohumu-ekim-takvimi | te |
+2027-01-12 09:10 | Tohum ve çeşit | internetten tohum alırken | İnternetten Tohum Alırken Nelere Dikkat Edilir? | internetten-tohum-alirken-dikkat | te |
+2027-01-12 13:40 | Bahçe yatakları | bahçe kulesinde aromatik bitki | Bahçe Kulesinde Aromatik Bitki: Kat Kat Yerleşim | bahce-kulesinde-aromatik-bitki | te |
+2027-01-13 09:10 | Tohum ve çeşit | şahnalı biber | Şahnalı Biber: Acı Sivri Ata Tohumu Biber | sahnali-aci-sivri-biber | te |
+2027-01-14 09:10 | Fide ve çimlendirme | sebze tohumu çimlenme süresi | Sebze Tohumu Çimlenme Süresi: 25 Sebze Tablosu | sebze-tohumu-cimlenme-suresi | te |
+2027-01-14 13:40 | Hediye ve set | çocuklarla kış tohum ekimi | Çocuklarla Kış Tohum Ekimi: Tatilde 14 Günlük Proje | cocuklarla-kis-tohum-ekimi | te |
+2027-01-15 09:10 | Tohum ve çeşit | cherry domates | Cherry Domates Tohumu: Saksıda Kaç Bitki, Kaç Litre? | cherry-domates-saksida | te |
+2027-01-15 13:40 | Bahçe yatakları | bahçe planı çizimi | Bahçe Planı Çizimi: Kareli Kâğıtta Yatak Yerleşimi | bahce-plani-cizimi-kareli-kagit | te |
+2027-01-15 19:20 | Tohum ve çeşit | topak patlıcan | Topak Patlıcan: Tombul Yerli Patlıcanı Tanıyın | topak-patlican-ata-tohumu | te |
+2027-01-16 09:10 | Toprak ve gübre | saksıda leonardit | Saksıda Leonardit: Saksı Toprağına Ne Kadar Katılır? | saksida-leonardit-kullanimi | te |
+2027-01-17 09:10 | Toprak ve gübre | humik asitli cocopeat | Humik Asitli Cocopeat: Düz Cocopeattan Farkı Nedir? | humik-asitli-cocopeat | te |
+2027-01-17 13:40 | Bahçe yatakları | uzun sebze yatağı | Uzun Sebze Yatağı: Çit Boyunca 4–5 Metrelik Düzen | uzun-sebze-yatagi-cit-boyunca | te |
+2027-01-18 09:10 | Çim | çim tohumu etiketi | Çim Tohumu Etiketi Nasıl Okunur? Tür ve Yüzde | cim-tohumu-etiketi-okuma | te |
+2027-01-18 13:40 | Tohum ve çeşit | ata tohumu biber çeşitleri | Ata Tohumu Biber Çeşitleri: Hangi Biber Ne İçin? | ata-tohumu-biber-cesitleri | te |
+2027-01-19 09:10 | Fide ve çimlendirme | fide kapağı ne zaman açılır | Fide Kapağı Ne Zaman Açılır? Nem Kubbesi ve Küf | fide-kapagi-ne-zaman-acilir | te |
+2027-01-19 13:40 | Tohum ve çeşit | salça için kaç domates | Salça İçin Kaç Domates Bitkisi Gerekir? Hesap Tablosu | salca-icin-kac-domates-bitkisi | te |
+2027-01-20 09:10 | Çiçek | lavanta tohumu ekimi | Lavanta Tohumu Ekimi: Soğuklama ve Yavaş Çimlenme | lavanta-tohumu-ekimi-soguklama | te |
+2027-01-21 09:10 | Bahçe yatakları | bahçe kulesine kaç fide | Bahçe Kulesine Kaç Fide Gerekir? 24, 32 ve 42 Göz | bahce-kulesine-kac-fide | te |
+2027-01-21 13:40 | Tohum ve çeşit | dolmalık biber | Dolmalık Biber Yetiştirme: Tohumdan Kalın Etli Biber | dolmalik-biber-yetistirme | te |
+2027-01-22 09:10 | Ekim takvimi | balkon ekim takvimi | Balkon Ekim Takvimi: Ay Ay Saksıda Ne Ekilir? | balkon-ekim-takvimi-ay-ay | te |
+2027-01-22 13:40 | Hediye ve set | doğum günü bitki hediyesi | Doğum Günü Bitki Hediyesi: Yaşa ve Eve Göre Seçim | dogum-gunu-bitki-hediyesi | te |
+2027-01-23 09:10 | Tohum ve çeşit | koçaş patlıcanı | Koçaş Patlıcanı: Uzun İnce Yerli Çeşidi Yetiştirme | kocas-patlicani-ata-tohumu | te |
+2027-01-24 09:10 | Fide ve çimlendirme | viyol temizliği | Viyol Temizliği: Eski Viyolü Yeniden Kullanmak | viyol-temizligi-yeniden-kullanma | te |
+2027-01-24 13:40 | Toprak ve gübre | çiçek toprağına sebze | Çiçek Toprağına Sebze Ekilir mi? Toprak Farkları | cicek-topragina-sebze-ekilir-mi | te |
+2027-01-25 09:10 | Bahçe yatakları | salata bahçesi planı | Salata Bahçesi Planı: 36 Fideyle Yatak Düzeni | salata-bahcesi-plani-36-fide | te |
+2027-01-25 13:40 | Çiçek | ışıkta çimlenen tohumlar | Işıkta Çimlenen Tohumlar: Üstü Örtülmeyen Çiçekler | isikta-cimlenen-tohumlar | te |
+2027-01-26 09:10 | Bahçe yatakları | yazlık evde sebze bahçesi | Yazlık Evde Sebze Bahçesi: Haftada Bir Gelenlere | yazlik-evde-sebze-bahcesi | te |
+2027-01-26 13:40 | Toprak ve gübre | tohumun üstüne ne serilir | Tohumun Üstüne Ne Serilir? Vermikülit, Perlit, Toprak | tohum-ustu-ortu-malzemesi | te |
+2027-01-27 09:10 | Bahçe yatakları | bahçe kulesine kaç litre toprak | Bahçe Kulesine Kaç Litre Toprak Gider? Model Tablosu | bahce-kulesine-kac-litre-toprak | te |
+2027-01-28 09:10 | Tohum ve çeşit | belirli ve belirsiz büyüyen domates | Belirli ve Belirsiz Büyüyen Domates: Fark Nedir? | belirli-belirsiz-buyuyen-domates | te |
+2027-01-28 13:40 | Fide ve çimlendirme | viyole kaç litre toprak | Viyole Kaç Litre Toprak Gider? Fide Toprağı Hesabı | viyole-kac-litre-toprak | te |
+2027-01-29 09:10 | Bahçe yatakları | bahçe kulesi nereye konur | Bahçe Kulesi Nereye Konur? Güneş, Rüzgâr ve Zemin | bahce-kulesi-nereye-konur | te |
+2027-01-29 13:40 | Toprak ve gübre | kil bilyesi tekrar kullanılır mı | Kil Bilyesi Tekrar Kullanılır mı? Yıkama ve Saklama | kil-bilyesi-tekrar-kullanilir-mi | te |
+2027-01-29 19:20 | Hediye ve set | tohum hediye paketi | Tohum Hediye Paketi: Düğün ve Davette Misafire Tohum | tohum-hediye-paketi-davet | te |
+2027-01-30 09:10 | Çim | artan çim tohumu | Artan Çim Tohumu Saklanır mı? Ertesi Yıl Ekim | artan-cim-tohumu-saklama | te |
+2027-01-31 09:10 | Ev bitkileri | kışın bitki taşıma | Kışın Bitki Taşıma: Soğuk Şokundan Korumak | kisin-bitki-tasima-soguk | te |
+2027-01-31 13:40 | Tohum ve çeşit | biberiye tohumu | Biberiye Tohumu Ekimi: Çimlenme Süresi ve Oranı | biberiye-tohumu-ekimi | te |
+2027-02-01 09:10 | Ekim takvimi | domates biber patlıcan ekim sırası | Domates Biber Patlıcan Ekim Sırası: Hangisi Önce? | domates-biber-patlican-ekim-sirasi | te |
+2027-02-01 13:40 | Fide ve çimlendirme | fide kaç haftada dikilir | Fide Kaç Haftada Dikilir? Domates, Biber, Patlıcan | fide-kac-haftada-dikilir | te |
+2027-02-02 09:10 | Tohum ve çeşit | öz ayşe fasulye | Öz Ayşe Fasulye: Sırık Fasulye Çeşidini Tanıyın | oz-ayse-fasulye-sirik | te |
+2027-02-02 13:40 | Çim | ilkbaharda çim ekimi | İlkbaharda Çim Ekimi: Mart Öncesi Hazırlık Takvimi | ilkbaharda-cim-ekimi-hazirlik | te |
+2027-02-03 09:10 | Bahçe yatakları | bahçe kulesinde biber | Bahçe Kulesinde Biber: Hangi Çeşit Göze Sığar? | bahce-kulesinde-biber | te |
+2027-02-04 09:10 | Fide ve çimlendirme | fide yaprakları sararıyor | Fide Yaprakları Sararıyor: Viyolde 6 Neden | fide-yapraklari-sarariyor | te |
+2027-02-04 13:40 | Tohum ve çeşit | beith alpha salatalık | Beith Alpha Salatalık: Seralık Tip Hıyarı Tanıyın | beith-alpha-salatalik | te |
+2027-02-05 09:10 | Toprak ve gübre | fide şaşırtma toprağı | Fide Şaşırtma Toprağı: Viyolden Saksıya Karışım | fide-sasirtma-topragi-karisim | te |
+2027-02-05 13:40 | Çiçek | hercai menekşe tohumu | Hercai Menekşe Tohumu: Ekim Zamanı ve Karanlıkta Çimlenme | hercai-menekse-tohumu-ekimi | te |
+2027-02-06 09:10 | Bahçe yatakları | bahçe yatağında çilek | Bahçe Yatağında Çilek: Albion Fidesi Dikim Düzeni | bahce-yataginda-cilek-dikimi | te |
+2027-02-07 09:10 | Tohum ve çeşit | helda fasulye | Helda Fasulye: Geniş Sırık Fasulyeyi Yetiştirme | helda-fasulye-genis-sirik | te |
+2027-02-07 13:40 | Fide ve çimlendirme | ilkbaharda çilek fidesi dikimi | İlkbaharda Çilek Fidesi Dikimi: Şubat–Mart Rehberi | ilkbaharda-cilek-fidesi-dikimi | te |
+2027-02-08 09:10 | Çim | kireçli toprakta çim | Kireçli Toprakta Çim: Tohum Seçimi ve Hazırlık | kirecli-toprakta-cim | te |
+2027-02-08 13:40 | Tohum ve çeşit | sarıkız fasulye | Sarıkız Fasulye: Oturak Fasulyeyi Saksıda Yetiştirme | sarikiz-fasulye-oturak | te |
+2027-02-09 09:10 | Bahçe yatakları | çocuk sebze yatağı | Çocuk Sebze Yatağı: Bir Metrekarelik İlk Bahçe | cocuk-sebze-yatagi | te |
+2027-02-09 13:40 | Tohum ve çeşit | sakız kabağı | Sakız Kabağı: Beyaz Kabakta Hasat Boyu ve Bakım | sakiz-kabagi-beyaz-kabak | te |
+2027-02-10 09:10 | Fide ve çimlendirme | fidede gerçek yaprak | Fidede Gerçek Yaprak: Ne Zaman Ne Yapılır? | fidede-gercek-yaprak | te |
+2027-02-11 09:10 | Toprak ve gübre | fidede humik asit | Fidede Humik Asit Kullanımı: Ne Zaman, Nasıl? | fidede-humik-asit-kullanimi | te |
+2027-02-11 13:40 | Çiçek | karanfil tohumu ekimi | Karanfil Tohumu Ekimi: Fide Hazırlığından Çiçeğe | karanfil-tohumu-ekimi | te |
+2027-02-12 09:10 | Tohum ve çeşit | mor reyhan | Mor Reyhan Yetiştirme: Tohumdan Saksıya | mor-reyhan-tohumdan-saksiya | te |
+2027-02-12 13:40 | Balkon ve saksı | fiber saksıda sebze | Fiber Saksıda Sebze Yetiştirilir mi? Hacim ve Drenaj | fiber-saksida-sebze | te |
+2027-02-12 19:20 | Ekim takvimi | fide ekim tarihi hesaplama | Fide Ekim Tarihi Hesaplama: Son Dondan Geriye Sayım | fide-ekim-tarihi-hesaplama | te |
+2027-02-13 09:10 | Çim | basılmaya dayanıklı çim | Basılmaya Dayanıklı Çim: Çocuk ve Köpekli Bahçe | basilmaya-dayanikli-cim | te |
+2027-02-14 09:10 | Tohum ve çeşit | sultani bamya | Sultani Bamya: Küçük Taneli Bamya Yetiştirme | sultani-bamya-yetistirme | te |
+2027-02-14 13:40 | Bahçe yatakları | balkonda yatak drenajı | Balkonda Yatak Drenajı: Su Komşuya Damlamasın | balkonda-yatak-drenaji | te |
+2027-02-15 09:10 | Tohum ve çeşit | nantes havuç | Nantes Havuç: Küt Uçlu Havucu Saksıda Yetiştirme | nantes-havuc-saksida | te |
+2027-02-15 13:40 | Çiçek | kadife çiçeği çeşitleri | Kadife Çiçeği Çeşitleri: Karagöz ve İri Kadife | kadife-cicegi-cesitleri | te |
+2027-02-16 09:10 | Fide ve çimlendirme | küçük serada fide yetiştirme | Küçük Serada Fide Yetiştirme: Isı, Işık ve Raf | kucuk-serada-fide-yetistirme | te |
+2027-02-16 13:40 | Tohum ve çeşit | tatlı mısır | Tatlı Mısır: Şeker Mısırını Bahçede Yetiştirme | tatli-misir-bahcede | te |
+2027-02-17 09:10 | Bahçe yatakları | gölgelikli sebze yatağı | Gölgelikli Sebze Yatağı: Güney Balkonda Yaz Sıcağı | golgelikli-sebze-yatagi | te |
+2027-02-18 09:10 | Çim | seyrek çime tohum | Seyrek Çime Tohum Atma: Kış Sonu Takviye Ekimi | seyrek-cime-tohum-atma | te |
+2027-02-18 13:40 | Tohum ve çeşit | nane tohumu ekimi | Nane Tohumu Ekimi: Yüzeye Ekim ve Çimlenme | nane-tohumu-ekimi | te |
+2027-02-19 09:10 | Hediye ve set | balkon bahçesi malzeme listesi | Balkon Bahçesi Malzeme Listesi: İlk Sezon İçin | balkon-bahcesi-malzeme-listesi | te |
+2027-02-19 13:40 | Tohum ve çeşit | sırık hıyar | Sırık Hıyar: File ve İple Dikey Salatalık Yetiştirme | sirik-hiyar-file-ip | te |
+2027-02-20 09:10 | Çiçek | kır çiçeği bahçesi | Kır Çiçeği Bahçesi: Gelincik ve Papatyayla Tohum Ekimi | kir-cicegi-bahcesi-tohum | te |
+2027-02-21 09:10 | Toprak ve gübre | bahar öncesi yatak toprağı | Bahar Öncesi Yatak Toprağı: Şubatta Ne Katılır? | bahar-oncesi-yatak-topragi | te |
+2027-02-21 13:40 | Bahçe yatakları | bahçe kulesi toprak yenileme | Bahçe Kulesi Toprak Yenileme: Her Yıl Gerekir mi? | bahce-kulesi-toprak-yenileme | te |
+2027-02-22 09:10 | Çim | çim tohumunu kuşlar yiyor | Çim Tohumunu Kuşlar Yiyor mu? Ekimi Korumanın Yolları | cim-tohumunu-kuslar-yiyor | te |
+2027-02-22 13:40 | Tohum ve çeşit | kekik tohumu ekimi | Kekik Tohumu Ekimi: Saksıda Tohumdan Kekik | kekik-tohumu-ekimi-saksida | te |
+2027-02-23 09:10 | Balkon ve saksı | büyük saksı dolgusu | Büyük Saksı Dolgusu: Saksının Altı Neyle Doldurulur? | buyuk-saksi-dolgusu | te |
+2027-02-23 13:40 | Çiçek | tek yıllık çiçek tarhı | Tek Yıllık Çiçek Tarhı: Tohumdan Renk Planı | tek-yillik-cicek-tarhi | te |
+2027-02-24 09:10 | Bahçe yatakları | yeni yatakta ilk ekim | Yeni Yatakta İlk Ekim: Başlangıç İçin 8 Kolay Sebze | yeni-yatakta-ilk-ekim | te |
+2027-02-25 09:10 | Bahçe yatakları | sebze yatağı mı saksı mı | Sebze Yatağı mı Saksı mı? Balkon İçin Karşılaştırma | sebze-yatagi-mi-saksi-mi-balkon | te |
+2027-02-25 13:40 | Tohum ve çeşit | simbo fasulye | Simbo Fasulye: Kılçıksız Oturak Fasulye Yetiştirme | simbo-oturak-fasulye | te |
+2027-02-26 09:10 | Çiçek | kokulu balkon çiçekleri | Kokulu Balkon Çiçekleri: Tohumdan Yetişen 6 Tür | kokulu-balkon-cicekleri-tohumdan | te |
+2027-02-26 13:40 | Çim | çim alternatifi | Çim Alternatifi: Süs Yoncası mı, Fare Kulağı mı? | cim-alternatifi-yonca-fare-kulagi | te |
+2027-02-27 09:10 | Bahçe yatakları | mutfak yeşilliği bahçesi | Mutfak Yeşilliği Bahçesi: 42 Fideyle Yatak Planı | mutfak-yesilligi-bahcesi-42-fide | te |
+2027-02-28 09:10 | Balkon ve saksı | saksı ayağı | Saksı Ayağı Neden Gerekli? Terasta Su ve Leke | saksi-ayagi-neden-gerekli | te |
+2027-02-28 13:40 | Çiçek | çiçek tohumu çimlenme süresi | Çiçek Tohumu Çimlenme Süresi: 15 Çiçek Tablosu | cicek-tohumu-cimlenme-suresi | te |
