@@ -73,7 +73,8 @@ export async function uyeApi(req, env, p, j) {
     const sayfa = (m) => new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>E-posta tercihi | Tohum Express</title></head><body style="font-family:system-ui,sans-serif;background:#f3f6f1;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px"><div style="background:#fff;border-radius:16px;padding:28px;max-width:420px;text-align:center"><h1 style="font-size:20px;color:#163a24;margin:0 0 8px">${m}</h1><p style="color:#5b6b60;margin:0 0 16px">Tercihlerinizi istediğiniz zaman Hesabım › Hesap ve bildirimler bölümünden değiştirebilirsiniz.</p><a href="/" style="color:#1f6b3a;font-weight:700">tohumexpress.com</a></div></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     if (!EPOSTA.test(e) || !esit(t, (await imza(env, 'ayril|' + e)).slice(0, 32))) return sayfa('Bağlantı geçersiz');
     const u = await env.SIPARIS.get('uye:' + e, 'json'); if (u) { u.ekim_hatirlatma = false; u.bulten = false; await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); }
-    return sayfa('Ekim hatırlatmaları kapatıldı');
+    await env.SIPARIS.delete('abone:' + e);
+    return sayfa('E-posta bildirimleri kapatıldı');
   }
   const yol = p.slice(9), oku = async () => { try { return JSON.parse((await req.text()).slice(0, 20000)); } catch (e) { return null; } };
   const jc = (d, s, cerez) => { const r = j(d, s); const y = new Response(r.body, r); y.headers.append('Set-Cookie', cerez); y.headers.set('Cache-Control', 'no-store'); return y; };
@@ -214,4 +215,25 @@ export async function yorumApi(req, env, p, j) {
   if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } if (!['onayli', 'red', 'bekliyor'].includes(v.durum)) return j({ hata: 'durum: onayli, red ya da bekliyor' }, 422); y.durum = v.durum; y.karar = new Date().toISOString(); await env.SIPARIS.put(k, JSON.stringify(y)); await urunYorumlariniYaz(env, y.slug); return j({ data: y }); }
   if (req.method === 'DELETE') { await env.SIPARIS.delete(k); await urunYorumlariniYaz(env, y.slug); return j({ data: { silindi: true } }); }
   return j({ hata: 'yöntem' }, 405);
+}
+
+// İletişim izni (üye olmayanlar dahil): altbilgideki abone formu ya da ödeme sayfasındaki onay kutusu. KV "abone:<eposta>"
+export async function aboneKaydet(env, req, eposta, kaynak) {
+  const e = normE(eposta); if (!EPOSTA.test(e)) return false;
+  const k = 'abone:' + e; if (await env.SIPARIS.get(k)) return true;
+  await env.SIPARIS.put(k, JSON.stringify({ eposta: e, t: new Date().toISOString(), kaynak, ip_ag: ipAgi(req), onay: 'Ekim hatırlatmaları ve yeni ürünler hakkında e-posta almayı kabul etti' }));
+  return true;
+}
+export async function aboneApi(req, env, j) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  const o = req.headers.get('origin'); try { if (o && new URL(o).host !== new URL(req.url).host) return j({ hata: 'yetkisiz istek' }, 403); } catch (e) { return j({ hata: 'yetkisiz istek' }, 403); }
+  let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  if (!EPOSTA.test(normE(v.eposta))) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
+  if (!(await sinir(env, req, 'abone-ip', 10))) return j({ hata: 'Çok fazla deneme; biraz sonra tekrar deneyin.' }, 429);
+  await aboneKaydet(env, req, v.eposta, 'altbilgi'); return j({ ok: true });
+}
+export async function aboneListesi(env) {
+  const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'abone:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
+  return ad.map((k) => k.slice(6));
 }

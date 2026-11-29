@@ -8,7 +8,7 @@ import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi } from './blog-api.js';
-import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari } from './uye-api.js';
+import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi } from './uye-api.js';
 import { ekimHatirlatma } from './hatirlatma.js';
 import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
 import { guvenliHtml } from './temizlik.js';
@@ -146,6 +146,7 @@ async function isle(req, env, ctx) {
     // Bot taraması: sayfa ve site haritası istekleri (varlık dosyaları ve API hariç)
     if (req.method === 'GET' && !/^\/(api|tohumexpress-foto|urunbul|gorsel|adres|kargonomi)\//.test(p) && !/\.(png|webp|jpg|js|ico)$/.test(p)) botKaydet(env, ctx, req.headers.get('user-agent'), url.pathname + url.search, 200);
     if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
+    if (p === '/api/abone') return aboneApi(req, env, json);
     if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);

@@ -79,6 +79,7 @@
 
 
 
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -529,6 +530,7 @@
 
 
 
+
   /* UST_MENU */
   header.top .bar { height: 76px; gap: 22px; } header.top .bar .logo { flex: none; width: 210px; height: 70px; }
   header.top .bar > form.search, header.top .msearch, header.top nav.cats { display: none !important; }
@@ -877,6 +879,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 
 
 
+
 <main class="wrap">
   <div class="steps2"><b>1 Sepet</b><i>→</i><span>2 Teslimat ve fatura</span><i>→</i><span>3 Ödeme</span></div>
   <div class="ptitle"><h1 class="serif">Sepetim</h1><span id="pcount"></span></div>
@@ -886,7 +889,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 <footer>
   <div class="fnews"><div class="wrap">
     <div><h3 class="serif">Ekim zamanı geldiğinde haber verelim</h3><p>Ayda bir e-posta: o ay ne ekilir, yeni gelen tohumlar.</p></div>
-    <form onsubmit="return false"><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz"><button>Abone ol</button></form>
+    <div><form class="te-abone" novalidate><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" autocomplete="email"><button>Abone ol</button></form><small class="te-abone-n" style="display:block;margin-top:8px;font-size:12px;color:rgba(255,255,255,.65);max-width:440px">Abone olarak ekim hatırlatmaları ve yeni ürünlerle ilgili e-posta almayı kabul edersiniz; istediğiniz zaman ayrılabilirsiniz.</small></div>
   </div></div>
   <div class="wrap fgrid">
     <div><div class="flogo"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"></div><p>Sebze, çiçek, çim, aromatik ve ata tohumları; fide toprağı ve doğal gübreler. Her tohumda ekim bilgisiyle.</p></div>
@@ -1266,5 +1269,9 @@ ciz();
     var v = k === 'kabul' ? 'granted' : 'denied'; try { gtag('consent', 'update', { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v }); } catch (er) {} if (k === 'red') sil(); el.hidden = true; });
   window.teCerezAc = function () { el.hidden = false; }; })();</script><!-- CEREZ_SON -->
 <!-- URUNBUL --><script src="/urunbul/kopru.js"></script><script src="/urunbul/pm-search.js" async data-json="/urunbul/products.json" data-menu-json="/urunbul/menu.json" data-akfab="off" data-ak="off" data-collect="off" data-dmenu="off" data-footer="off" data-catpage="off"></script>
+<script>/* ABONE_FORM */ document.querySelectorAll('form.te-abone').forEach((f) => f.addEventListener('submit', async (e) => { e.preventDefault(); const i = f.querySelector('input'), b = f.querySelector('button'), n = f.parentElement.querySelector('.te-abone-n');
+  const v = (i.value || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) { i.focus(); if (n) n.textContent = 'Geçerli bir e-posta adresi yazın.'; return; } b.disabled = true;
+  try { const r = await fetch('/api/abone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eposta: v }) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || 'Kaydedilemedi'); f.innerHTML = '<b style="color:#fff">✓ Abone oldunuz. Teşekkürler!</b>'; if (n) n.textContent = 'İstediğiniz zaman e-postalardaki bağlantıyla ayrılabilirsiniz.'; }
+  catch (er) { b.disabled = false; if (n) n.textContent = er.message; } }));</script>
 </body>
 </html>

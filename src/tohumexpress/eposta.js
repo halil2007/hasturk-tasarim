@@ -11,7 +11,7 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
-  ekim: 'Ekim zamanı hatırlatması (yalnız onay veren üyelere, ayda en çok bir)',
+  ekim: 'Aylık ekim e-postası: kişinin tohumları ve “bu ay ne ekilir?” (yalnız iletişim izni verenlere, ayda en çok bir)',
 };
 const ePostaMi = (x) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(String(x || ''));
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -164,13 +164,13 @@ ${dugme(SITE + '/yonetim', 'Panelde aç')}`;
     return { konu: `İletişim formu: ${m.konu || 'Yeni mesaj'} · ${m.ad} ${m.soyad}`, html: kabuk('İletişim formu', govde), yanit: m.eposta };
   },
   ekim(u) {
-    const govde = `<h1 style="font-size:21px;margin:0 0 10px">${esc(u.ay)} ayında ekim zamanı gelen tohumlarınız</h1>
-<p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
-<p style="margin:0 0 14px">Daha önce aldığınız tohumlardan bazılarının ekim ya da dikim zamanı bu ay. Hatırlatmak istedik:</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;font-size:14px">${u.kalemler.map((x) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e6eadf"><a href="https://tohumexpress.com/${esc(x.slug)}" style="color:#1f6b3a;font-weight:bold;text-decoration:none">${esc(x.ad)}</a><br><span style="color:#3b4a3c">${esc(x.is)}${x.not ? ' · ' + esc(x.not) : ''}</span><br><span style="color:#66725f">${[x.derinlik && 'Ekim derinliği ' + x.derinlik, x.cimlenme && 'çimlenme ' + x.cimlenme].filter(Boolean).map(esc).join(' · ')}</span></td></tr>`).join('')}</table>
-${dugme('https://tohumexpress.com/hesabim#tohumlar', 'Ekim takvimimi gör')}
-<p style="margin:16px 0 0;font-size:14px">Bu ay ekilebilecek diğer tohumlar için <a href="https://tohumexpress.com/#planla" style="color:#1f6b3a">“Bu ay ne ekilir?”</a> sayfamıza göz atabilirsiniz.</p>`;
-    return { konu: `${u.ay} ayında ekim zamanı gelen tohumlarınız`, html: kabuk('Ekim hatırlatması', govde, `Bu e-postayı ekim hatırlatmalarına onay verdiğiniz için aldınız. <a href="${esc(u.ayril)}" style="color:#1f6b3a">Hatırlatmaları kapat</a><br>`) };
+    const tablo = (L) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;font-size:14px">${L.map((x) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e6eadf"><a href="https://tohumexpress.com/${esc(x.slug)}" style="color:#1f6b3a;font-weight:bold;text-decoration:none">${esc(x.ad)}</a><br><span style="color:#3b4a3c">${esc(x.is)}${x.not ? ' · ' + esc(x.not) : ''}</span><br><span style="color:#66725f">${[x.derinlik && 'Ekim derinliği ' + x.derinlik, x.cimlenme && 'çimlenme ' + x.cimlenme].filter(Boolean).map(esc).join(' · ')}</span></td></tr>`).join('')}</table>`;
+    const ad = (u.ad || '').split(' ')[0];
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">${esc(u.ay)} ayında ne ekilir?</h1>
+<p style="margin:0 0 14px">${ad ? 'Merhaba ' + esc(ad) + ',' : 'Merhaba,'}<br>Bu ay ekim ya da dikim zamanı gelen tohumları sizin için derledik.</p>
+${u.kalemler && u.kalemler.length ? `<p style="margin:0 0 6px;font-weight:bold">Sizin tohumlarınız</p><p style="margin:0 0 8px;color:#66725f;font-size:13.5px">Daha önce aldığınız tohumlardan ekim zamanı gelenler:</p>${tablo(u.kalemler)}${dugme('https://tohumexpress.com/hesabim#tohumlar', 'Ekim takvimimi gör')}` : ''}
+${u.genel && u.genel.length ? `<p style="margin:${u.kalemler && u.kalemler.length ? '22px' : '0'} 0 8px;font-weight:bold">Bu ay ekim zamanı gelen diğer tohumlar</p>${tablo(u.genel)}${dugme('https://tohumexpress.com/#planla', 'Bu ay ne ekilir?')}` : ''}`;
+    return { konu: u.kalemler && u.kalemler.length ? `${u.ay} ayında ekim zamanı gelen tohumlarınız` : `${u.ay} ayında ne ekilir? Ekim zamanı gelen tohumlar`, html: kabuk('Ekim takvimi', govde, `Bu e-postayı ekim hatırlatmaları ve yeni ürünlerle ilgili bilgilendirmeye onay verdiğiniz için aldınız. <a href="${esc(u.ayril)}" style="color:#1f6b3a">E-postaları kapat</a><br>`) };
   },
   sifre(u) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Şifrenizi yenileyin</h1>

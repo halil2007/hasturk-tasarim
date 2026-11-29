@@ -79,6 +79,7 @@
 
 
 
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -529,6 +530,7 @@
 
 
 
+
   /* UST_MENU */
   header.top .bar { height: 76px; gap: 22px; } header.top .bar .logo { flex: none; width: 210px; height: 70px; }
   header.top .bar > form.search, header.top .msearch, header.top nav.cats { display: none !important; }
@@ -802,7 +804,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
     <div class="sb"><div class="fg">
       <label class="f"><span>E-posta</span><input name="eposta" type="email" required autocomplete="email" placeholder="ornek@eposta.com"><span class="msg">Geçerli bir e-posta yazın.</span><span class="hint">Sipariş onayı ve kargo takibi bu adrese gelir.</span></label>
       <label class="f"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="tel" required inputmode="tel" placeholder="5XX XXX XX XX"></div><span class="msg">Telefon numaranızı yazın.</span></label>
-      <label class="chk full"><input type="checkbox">Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.</label>
+      <label class="chk full"><input type="checkbox" id="izin"><!-- ILETISIM_IZNI -->Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.</label>
     </div><div class="navr"><button class="nx">Devam et</button></div>
     <p class="hint" style="margin:12px 0 0">Üye misiniz? <a href="/giris?don=/odeme" id="odGiris" style="color:var(--g);font-weight:700">Giriş yapın</a>, adresleriniz otomatik gelsin.</p></div>
    </section>
@@ -1269,7 +1271,7 @@ $('#payBtn').onclick = async () => {
   const parca = (p, ad, tel) => ({ ad, tel, il: v(p + 'il'), ilce: v(p + 'ilce'), mahalle: v(p + 'mah'), adres: v(p + 'adres'), posta_kodu: v(p + 'posta').replace(/\D/g, '').slice(0, 5) });
   const veri = { odeme: eft ? 'eft' : 'kart', tutar: g, kalemler: SEPET.map(([s, n]) => [s, n, URUN[s][0], URUN[s][2]]),
     musteri: { ad: (v('tad') + ' ' + v('tsoyad')).trim(), tel: v('tel'), eposta: v('eposta') }, teslimat: parca('t', (v('tad') + ' ' + v('tsoyad')).trim(), v('ttel') || v('tel')),
-    fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not') };
+    fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not'), iletisim_izni: !!(document.getElementById('izin') || {}).checked };
   $('#payBtn').disabled = true;
   try { const r = await fetch('/api/siparis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) }); const d = await r.json(); if (!r.ok || !d.no) throw new Error(d.hata || 'kayıt'); no = String(d.no); window.teSonSiparis = { no: d.no, ad: veri.musteri.ad, eposta: veri.musteri.eposta, tel: veri.musteri.tel }; try { const L = SEPET.map(([s, n]) => window.teKalem && teKalem(s, n)).filter(Boolean); window.teCanli && teCanli('siparis', { tutar: d.toplam, no: d.no }); window.teGA && teGA('purchase', { transaction_id: no, value: d.toplam, shipping: Math.max(0, d.toplam - L.reduce((t, x) => t + x.price * x.quantity, 0)), items: L }); } catch (e) {} }
   catch (err) { $('#payBtn').disabled = false; alert('Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0505 118 29 29 numarasından bize ulaşın.'); return; }

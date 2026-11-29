@@ -294,6 +294,32 @@ if 'UYELIK_ODEME' not in s:
     s = s.replace('</body>', JS + '\n</body>', 1)
 open(O, 'w').write(s)
 
+# ---------- 3b) Ödeme: iletişim izni kutusu siparişle gönderilir ----------
+s = open(O).read()
+if 'ILETISIM_IZNI' not in s:
+    a1 = '<label class="chk full"><input type="checkbox">Ekim zamanı hatırlatmaları'
+    assert s.count(a1) == 1
+    s = s.replace(a1, '<label class="chk full"><input type="checkbox" id="izin"><!-- ILETISIM_IZNI -->Ekim zamanı hatırlatmaları', 1)
+    a2 = "not: v('not') };"
+    assert s.count(a2) == 1
+    s = s.replace(a2, "not: v('not'), iletisim_izni: !!(document.getElementById('izin') || {}).checked };", 1)
+    open(O, 'w').write(s)
+
+# ---------- 3c) Altbilgi "Abone ol": gerçek kayıt ----------
+ABONE_JS = r"""<script>/* ABONE_FORM */ document.querySelectorAll('form.te-abone').forEach((f) => f.addEventListener('submit', async (e) => { e.preventDefault(); const i = f.querySelector('input'), b = f.querySelector('button'), n = f.parentElement.querySelector('.te-abone-n');
+  const v = (i.value || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) { i.focus(); if (n) n.textContent = 'Geçerli bir e-posta adresi yazın.'; return; } b.disabled = true;
+  try { const r = await fetch('/api/abone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eposta: v }) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || 'Kaydedilemedi'); f.innerHTML = '<b style="color:#fff">✓ Abone oldunuz. Teşekkürler!</b>'; if (n) n.textContent = 'İstediğiniz zaman e-postalardaki bağlantıyla ayrılabilirsiniz.'; }
+  catch (er) { b.disabled = false; if (n) n.textContent = er.message; } }));</script>"""
+for f in glob.glob(T + 'tohumexpress-*.html'):
+    if re.search(r'panel|eposta', f): continue
+    t2 = open(f).read()
+    if 'ABONE_FORM' in t2: continue
+    a3 = '<form onsubmit="return false"><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz"><button>Abone ol</button></form>'
+    if a3 not in t2: continue
+    t2 = t2.replace(a3, '<div><form class="te-abone" novalidate><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" autocomplete="email"><button>Abone ol</button></form><small class="te-abone-n" style="display:block;margin-top:8px;font-size:12px;color:rgba(255,255,255,.65);max-width:440px">Abone olarak ekim hatırlatmaları ve yeni ürünlerle ilgili e-posta almayı kabul edersiniz; istediğiniz zaman ayrılabilirsiniz.</small></div>', 1)
+    t2 = t2.replace('</body>', ABONE_JS + '\n</body>', 1)
+    open(f, 'w').write(t2)
+
 # ---------- 4) Hesap bağlantıları: /hesabim (giriş yoksa sunucu /giris'e yönlendirir) ----------
 n = 0
 for f in glob.glob(T + 'tohumexpress-*.html'):
