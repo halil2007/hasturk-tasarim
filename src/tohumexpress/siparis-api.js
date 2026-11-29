@@ -1,11 +1,19 @@
 // Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
+import { epostaOlay } from './eposta.js';
+import { guvenliMetin } from './temizlik.js';
+import { siparisNo, ipAgi } from './canli.js';
 
 export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
 export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
 const yuvarla = (n) => Math.round(n * 100) / 100;
-const metin = (x, n) => String(x ?? '').trim().slice(0, n);
+// Müşteriden gelen her metin: HTML/JS bağlamından çıkış karakterleri (< > ` " ') zararsızlaştırılır
+const metin = (x, n) => guvenliMetin(x, n);
+const metinCok = (x, n) => guvenliMetin(x, n, true);
+const EPOSTA = /^[^\s@<>"'`,;()]+@[^\s@<>"'`,;()]+\.[a-zA-Z]{2,}$/;
+// IP (IPv6'da /64) başına saatlik sınır; KV sayacı (yaklaşık ama sel için yeterli)
+async function hizSiniri(env, req, ad, n) { const k = ad + ':' + ipAgi(req), s = +(await env.SIPARIS.get(k)) || 0; if (s >= n) return false; await env.SIPARIS.put(k, String(s + 1), { expirationTtl: 3600 }); return true; }
 const adresAl = (a) => ({ ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).replace(/[^\d+]/g, ''), il: metin(a && a.il, 40), ilce: metin(a && a.ilce, 60), mahalle: metin(a && a.mahalle, 120), adres: metin(a && a.adres, 400), posta_kodu: metin(a && a.posta_kodu, 10) });
 
 // Ödeme sayfasından gelen sipariş: fiyatlar sunucuda katalogdan hesaplanır
@@ -17,28 +25,36 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
   const ham_kalemler = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
   if (!ham_kalemler.length || metin(m.ad, 120).length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
+  const eposta = String(m.eposta || '').trim().slice(0, 160); if (eposta && !EPOSTA.test(eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
+  if (!(await hizSiniri(env, req, 'siparis-ip', 12))) return j({ hata: 'Kısa sürede çok fazla sipariş denemesi yapıldı. Lütfen biraz sonra tekrar deneyin ya da bizi arayın.' }, 429);
   const kalemler = [];
   for (const x of ham_kalemler) {
     const b = birimFiyat(x[0], BASE, K), n = Math.max(1, Math.min(999, parseInt(x[1], 10) || 1));
     if (!b || !b.aktif) return j({ hata: 'ürün satışta değil: ' + metin(x[2] || x[0], 80) }, 409);
     if (!b.in_stock) return j({ hata: 'stokta yok: ' + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
+    if (b.stock != null && n > b.stock) return j({ hata: `stokta ${b.stock} adet var: ` + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
     kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
   const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)), kargo = ara >= ESIK ? 0 : KARGO, indirim = 0;
-  const n = (parseInt(await env.SIPARIS.get('sayac'), 10) || 10500) + 1;
+  // Numara Durable Object'ten (atomik); kayıt yalnız boş numaraya yazılır
+  const taban = parseInt(await env.SIPARIS.get('sayac'), 10) || 10500;
+  let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;
+  for (let d = 0; d < 5 && (await env.SIPARIS.get('siparis:' + n)); d++) n = env.CANLI ? await siparisNo(env, n) : n + 1;
   await env.SIPARIS.put('sayac', String(n));
   const f = v.fatura || {}, simdi = new Date().toISOString();
   const kayit = {
-    no: n, tarih: simdi, guncelleme: simdi, durum: v.odeme === 'kart' ? 'yeni' : 'odeme_bekleniyor', odeme: v.odeme === 'kart' ? 'kart' : 'eft',
+    no: n, tarih: simdi, guncelleme: simdi, durum: 'odeme_bekleniyor', odeme: 'eft', // kart ödemesi açılınca ödeme sağlayıcısının onayıyla 'yeni' olur
     ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim), para: 'TRY',
-    musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta: metin(m.eposta, 160) },
+    musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta },
     teslimat: adresAl(v.teslimat),
     fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
-    not: metin(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu' }],
+    not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu' }],
   };
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  const ep = (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
   return j({ no: n, toplam: kayit.toplam });
 }
 
@@ -55,6 +71,12 @@ export const siparisDisa = (o) => ({
   items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
   note: o.not || null, shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
 });
+
+// Sipariş kargoya geçtiğinde müşteriye bir kez e-posta (takip numarası varsa). Bayrak kayda yazılır.
+export function kargoEpostasiGerekli(o, onceki) {
+  if (o.durum !== 'kargoda' || onceki === 'kargoda' || o.eposta_kargo || !o.kargo_bilgi || !o.kargo_bilgi.tracking_number) return false;
+  o.eposta_kargo = new Date().toISOString(); return true;
+}
 
 export async function siparisApi(req, env, p, BASE, j, ctx) {
   if (p === '/orders' && req.method === 'GET') {
@@ -73,6 +95,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx) {
   if (req.method === 'GET') return j({ data: siparisDisa(o) });
   if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
   let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const oncekiDurum = o.durum;
   const simdi = new Date().toISOString(), log = (x) => o.gecmis = [...(o.gecmis || []), { t: simdi, m: x }], geri = [];
   // Kısmi iptal / iade: [{ line_id, quantity }]
   for (const [alan, ad, durumAd] of [['cancelled_items', 'iptal', 'iptal'], ['returned_items', 'iade', 'iade']]) {
@@ -86,25 +109,28 @@ export async function siparisApi(req, env, p, BASE, j, ctx) {
     if (o.kalemler.every((y) => (y.iptal || 0) + (y.iade || 0) >= y.adet) && v.status === undefined) o.durum = durumAd;
   }
   if (v.status !== undefined) { if (!DURUMLAR.includes(v.status)) return j({ hata: 'geçersiz durum', gecerli: DURUMLAR }, 422); if (v.status !== o.durum) log('Durum: ' + v.status); if (v.status === 'iptal' && o.durum !== 'iptal') o.kalemler.forEach((y) => { const kalan = y.adet - (y.iptal || 0) - (y.iade || 0); if (kalan > 0) { y.iptal = (y.iptal || 0) + kalan; geri.push([y.anahtar, kalan]); } }); o.durum = v.status; }
-  if (v.shipment) { const s = v.shipment; o.kargo_bilgi = { carrier: metin(s.carrier, 60), tracking_number: metin(s.tracking_number, 80), tracking_url: metin(s.tracking_url, 300) || null }; log('Kargo: ' + o.kargo_bilgi.carrier + ' ' + o.kargo_bilgi.tracking_number); if (v.status === undefined && !['teslim_edildi', 'iptal', 'iade'].includes(o.durum)) o.durum = 'kargoda'; }
+  if (v.shipment) { const s = v.shipment; o.kargo_bilgi = { carrier: metin(s.carrier, 60), tracking_number: metin(s.tracking_number, 80), tracking_url: /^https:\/\/[^\s"'<>`]+$/.test(String(s.tracking_url || '').trim()) ? String(s.tracking_url).trim().slice(0, 300) : null }; log('Kargo: ' + o.kargo_bilgi.carrier + ' ' + o.kargo_bilgi.tracking_number); if (v.status === undefined && !['teslim_edildi', 'iptal', 'iade'].includes(o.durum)) o.durum = 'kargoda'; }
   if (v.invoice_url !== undefined) { const u = metin(v.invoice_url, 500); if (u && !/^https:\/\//.test(u)) return j({ hata: 'invoice_url https ile başlamalı' }, 422); o.fatura_url = u || null; log('Fatura bağlantısı eklendi'); }
-  if (v.note) log(metin(v.note, 1000));
+  if (v.note) log(metinCok(v.note, 1000));
   o.guncelleme = simdi;
+  const kargoEposta = kargoEpostasiGerekli(o, oncekiDurum);
   await env.SIPARIS.put(k, JSON.stringify(o));
+  if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
   await olayYay(env, ctx, 'order.updated', siparisDisa(o));
   return j({ data: siparisDisa(o) });
 }
 
 // "Gelince haber ver": stokta olmayan ürün için e-posta + açık onay. KV: "haber:<slug>" → [{ e, v, t }]
-export async function stokBildirim(req, env, j) {
+export async function stokBildirim(req, env, j, BASE) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const e = metin(v.eposta, 160).toLocaleLowerCase('tr'), [slug, secenek] = metin(v.urun, 200).split('|');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return j({ hata: 'Geçerli bir e-posta adresi girin.' }, 422);
+  if (!EPOSTA.test(e)) return j({ hata: 'Geçerli bir e-posta adresi girin.' }, 422);
   if (v.onay !== true) return j({ hata: 'Devam etmek için onay kutusunu işaretleyin.' }, 422);
-  if (!/^[a-z0-9-]{3,}$/.test(slug || '')) return j({ hata: 'ürün' }, 422);
+  if (!/^[a-z0-9-]{3,120}$/.test(slug || '') || !(BASE && Object.hasOwn(BASE.urun, slug))) return j({ hata: 'ürün' }, 422);
+  if (!(await hizSiniri(env, req, 'haber-ip', 20))) return j({ hata: 'Çok fazla istek; biraz sonra tekrar deneyin.' }, 429);
   const k = 'haber:' + slug, L = (await env.SIPARIS.get(k, 'json')) || [];
   if (!L.some((x) => x.e === e && (x.v || '') === (secenek || ''))) { L.push({ e, v: secenek || '', t: new Date().toISOString(), onay: 'Stok bildirimi aydınlatma metni onaylandı' }); await env.SIPARIS.put(k, JSON.stringify(L.slice(-500))); }
   return j({ ok: true });
@@ -115,21 +141,22 @@ export async function stokBildirimListe(env) {
 }
 
 // İletişim formu: KV "mesaj:<zaman>-<rastgele>"; IP başına saatte en çok 5 mesaj
-export async function iletisimKaydet(req, env, j) {
+export async function iletisimKaydet(req, env, j, ctx) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   let v; try { v = JSON.parse((await req.text()).slice(0, 8000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
-  const m = { ad: metin(v.ad, 60), soyad: metin(v.soyad, 60), eposta: metin(v.eposta, 160), tel: metin(v.tel, 20).replace(/[^\d+]/g, ''), konu: metin(v.konu, 60), siparis: metin(v.siparis, 12).replace(/\D/g, ''), mesaj: metin(v.mesaj, 4000) };
+  const m = { ad: metin(v.ad, 60), soyad: metin(v.soyad, 60), eposta: String(v.eposta || '').trim().slice(0, 160), tel: metin(v.tel, 20).replace(/[^\d+]/g, ''), konu: metin(v.konu, 60), siparis: metin(v.siparis, 12).replace(/\D/g, ''), mesaj: metinCok(v.mesaj, 4000) };
   if (!m.ad || !m.soyad) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
+  if (!EPOSTA.test(m.eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
   if (m.tel.replace(/\D/g, '').length < 10) return j({ hata: 'Telefon numaranızı yazın.' }, 422);
   if (m.mesaj.length < 5) return j({ hata: 'Mesajınızı yazın.' }, 422);
   if (v.onay !== true) return j({ hata: 'Devam etmek için onay kutusunu işaretleyin.' }, 422);
-  const ip = req.headers.get('cf-connecting-ip') || 'x', sk = 'mesaj-ip:' + ip, n = +(await env.SIPARIS.get(sk)) || 0;
+  const ip = ipAgi(req), sk = 'mesaj-ip:' + ip, n = +(await env.SIPARIS.get(sk)) || 0;
   if (n >= 5) return j({ hata: 'Çok fazla mesaj gönderildi; biraz sonra tekrar deneyin.' }, 429);
   await env.SIPARIS.put(sk, String(n + 1), { expirationTtl: 3600 });
   const t = new Date().toISOString(), id = t.replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 7);
   await env.SIPARIS.put('mesaj:' + id, JSON.stringify({ id, t, ...m, onay: 'Aydınlatma metni onaylandı', okundu: false }));
+  const ep = epostaOlay(env, 'iletisim', m); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
   return j({ ok: true });
 }
 export async function mesajApi(req, env, p, j) {

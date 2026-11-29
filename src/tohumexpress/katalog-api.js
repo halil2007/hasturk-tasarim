@@ -1,4 +1,5 @@
 // Tohum Express ürün kataloğu: canlı katman (Cloudflare KV, anahtar "katalog") ve ürün API'si.
+import { guvenliHtml } from './temizlik.js';
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) BASE'i (sayfalara gömülü ürünler, seçenekler, paketler, ikas kimlikleri) Worker'a gömer.
 //
 // Canlı katman yalnız değişenleri tutar: { slug: { ad, marka, fiyat, eski, stok, img, kategori, aciklama, galeri, secenekler, secenekTip, aktif, yeni, urun_id, id, sku, barkod, guncelleme } }
@@ -27,7 +28,7 @@ function secenekler(slug, BASE, c) {
 
 // Temel ürün + canlı katman → dışa verilen ürün
 export function urunDisa(slug, BASE, K, detay) {
-  const b = BASE.urun[slug], c = K[slug] || {};
+  const b = Object.hasOwn(BASE.urun, slug) ? BASE.urun[slug] : undefined, c = (Object.hasOwn(K, slug) && K[slug]) || {};
   if (!b && !c.yeni) return null;
   const ad = c.ad ?? (b ? b[0] : slug), marka = c.marka ?? (b ? b[1] : ''), img = c.img ?? (b && b[5]), aktif = c.aktif !== false;
   const kim = BASE.kimlik[slug] || {}, S = secenekler(slug, BASE, c), paket = BASE.paket[slug];
@@ -51,7 +52,7 @@ export function urunDisa(slug, BASE, K, detay) {
 
 const sayi = (x) => (x === null || x === undefined || x === '' ? undefined : Number.isFinite(+x) ? Math.round(+x * 100) / 100 : NaN);
 const tamSayi = (x) => (x === null || x === undefined || x === '' ? undefined : Number.isInteger(+x) && +x >= 0 ? +x : NaN);
-const temizHtml = (h) => String(h || '').slice(0, 20000).replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\s*\/\s*\1\s*>/gi, '').replace(/<\s*(script|iframe|object|embed)[^>]*>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
+const temizHtml = (h) => guvenliHtml(h, 20000);
 const gorselYolu = (u) => { const s = String(u || '').trim(); if (!/^https:\/\/[^\s"'<>]+$/.test(s)) return null; return s.startsWith(CDN) ? s.slice(CDN.length) : s; };
 const slugYap = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120);
 
@@ -75,8 +76,8 @@ const stokOku = (v) => { const q = v.quantity !== undefined ? v.quantity : v.sto
 
 // Ürün düzeyindeki alanlar
 function alanlariUygula(c, v, BASE, slug) {
-  if (v.name !== undefined) { const s = String(v.name).trim(); if (s.length < 3) return 'name en az 3 karakter'; c.ad = s.slice(0, 200); }
-  if (v.brand !== undefined) c.marka = String(v.brand).slice(0, 80);
+  if (v.name !== undefined) { const s = String(v.name).replace(/[<>`\u0000-\u001f]/g, '').trim(); if (s.length < 3) return 'name en az 3 karakter'; c.ad = s.slice(0, 200); }
+  if (v.brand !== undefined) c.marka = String(v.brand).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 80);
   if (v.active !== undefined) c.aktif = !!v.active;
   if (v.category !== undefined) { if (!KATEGORILER.includes(v.category)) return 'category şunlardan biri olmalı: ' + KATEGORILER.join(', '); c.kategori = v.category; }
   if (v.description !== undefined) c.aciklama = temizHtml(v.description);

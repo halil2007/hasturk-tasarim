@@ -1,0 +1,219 @@
+// Tohum Express e-postaları: cPanel (ya da başka) SMTP sunucusu üzerinden gönderim.
+// Ayar KV'de "ayar:eposta": { host, port, guvenlik: 'ssl'|'starttls', kullanici, sifre, gonderen_ad, gonderen, yanit, bildirim, olay: {...} }
+// Şifre hiçbir yanıtta geri verilmez. Son 60 gönderimin sonucu "eposta:gunluk" anahtarında tutulur (panelde görünür).
+import { connect } from 'cloudflare:sockets';
+
+const AYAR = 'ayar:eposta', GUNLUK = 'eposta:gunluk', SITE = 'https://tohumexpress.com';
+const LOGO = 'https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp';
+export const OLAYLAR = {
+  musteri_siparis: 'Müşteriye "Siparişiniz alındı" e-postası',
+  musteri_kargo: 'Müşteriye "Siparişiniz kargoya verildi" e-postası (takip numarasıyla)',
+  yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
+  iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
+  hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
+};
+const ePostaMi = (x) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(String(x || ''));
+const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+
+export async function ayarOku(env) { return (await env.SIPARIS.get(AYAR, 'json')) || {}; }
+const hazir = (a) => !!(a.host && a.port && a.kullanici && a.sifre && ePostaMi(a.gonderen || a.kullanici));
+
+// ---------- SMTP ----------
+function b64(s) {
+  const b = new TextEncoder().encode(s); let r = '';
+  for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(r);
+}
+const satirla = (s) => s.replace(/.{1,76}/g, '$&\r\n');
+const baslik = (s) => /^[\x20-\x7e]*$/.test(s) ? s : '=?UTF-8?B?' + b64(s) + '?=';
+const temiz = (s) => String(s || '').replace(/[\r\n]+/g, ' ').trim();
+
+class Hat {
+  constructor(sok) { this.bagla(sok); this.tampon = ''; }
+  bagla(sok) { this.sok = sok; this.r = sok.readable.getReader(); this.w = sok.writable.getWriter(); }
+  birak() { this.r.releaseLock(); this.w.releaseLock(); }
+  async yaz(s) { await this.w.write(new TextEncoder().encode(s)); }
+  async oku() {
+    const dc = new TextDecoder();
+    for (;;) {
+      const L = this.tampon.split('\r\n');
+      for (let i = 0; i < L.length - 1; i++) {
+        const m = L[i].match(/^(\d{3})([ -])(.*)$/);
+        if (m && m[2] === ' ') { const metin = L.slice(0, i + 1).join('\n'); this.tampon = L.slice(i + 1).join('\r\n'); return { kod: +m[1], metin }; }
+      }
+      const { value, done } = await this.r.read();
+      if (done) throw new Error('SMTP sunucusu bağlantıyı kapattı');
+      this.tampon += dc.decode(value, { stream: true });
+      if (this.tampon.length > 65536) throw new Error('SMTP yanıtı çok uzun');
+    }
+  }
+  async komut(s, bekle, gizle) {
+    await this.yaz(s + '\r\n'); const y = await this.oku();
+    if (!bekle.includes(y.kod)) throw new Error(`SMTP ${gizle || s.split(' ')[0]}: ${y.kod} ${y.metin.slice(0, 200)}`);
+    return y;
+  }
+}
+
+async function smtpGonder(a, { kime, konu, html, metin, yanit }) {
+  const port = +a.port || 465, ssl = a.guvenlik ? a.guvenlik === 'ssl' : port === 465, duz = a.guvenlik === 'yok'; // 'yok' yalnız yerel testte (API bu değeri kabul etmez)
+  if (port === 25) throw new Error('25 numaralı port Cloudflare tarafından kapalı; 465 (SSL) ya da 587 (STARTTLS) kullanın');
+  const gonderen = temiz(a.gonderen || a.kullanici), alici = temiz(kime);
+  if (!ePostaMi(gonderen) || !ePostaMi(alici)) throw new Error('geçersiz e-posta adresi');
+  const alan = gonderen.split('@')[1], sinir = 'te' + crypto.randomUUID().replace(/-/g, '');
+  const ileti = [
+    `From: ${baslik(temiz(a.gonderen_ad || 'Tohum Express'))} <${gonderen}>`, `To: <${alici}>`,
+    ...(yanit && ePostaMi(temiz(yanit)) ? [`Reply-To: <${temiz(yanit)}>`] : ePostaMi(a.yanit) ? [`Reply-To: <${temiz(a.yanit)}>`] : []),
+    `Subject: ${baslik(temiz(konu))}`, `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
+    `Message-ID: <${crypto.randomUUID()}@${alan}>`, 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${sinir}"`, '',
+    `--${sinir}`, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', satirla(b64(metin)),
+    `--${sinir}`, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', satirla(b64(html)),
+    `--${sinir}--`, '',
+  ].join('\r\n').replace(/\r\n\./g, '\r\n..');
+  const sok = connect({ hostname: temiz(a.host), port }, { secureTransport: duz ? 'off' : ssl ? 'on' : 'starttls', allowHalfOpen: false });
+  const h = new Hat(sok);
+  const is = (async () => {
+    let y = await h.oku(); if (y.kod !== 220) throw new Error('SMTP karşılama: ' + y.metin.slice(0, 200));
+    y = await h.komut('EHLO tohumexpress.com', [250]);
+    if (!ssl && !duz) {
+      if (!/STARTTLS/i.test(y.metin)) throw new Error('Sunucu STARTTLS desteklemiyor; 465 (SSL) portunu deneyin');
+      await h.komut('STARTTLS', [220]); h.birak(); h.bagla(sok.startTls());
+      y = await h.komut('EHLO tohumexpress.com', [250]);
+    }
+    if (/AUTH[ =][^\n]*PLAIN/i.test(y.metin)) await h.komut('AUTH PLAIN ' + b64('\0' + a.kullanici + '\0' + a.sifre), [235], 'giriş (kullanıcı adı ya da şifre)');
+    else { await h.komut('AUTH LOGIN', [334]); await h.komut(b64(a.kullanici), [334], 'kullanıcı adı'); await h.komut(b64(a.sifre), [235], 'giriş (kullanıcı adı ya da şifre)'); }
+    await h.komut(`MAIL FROM:<${gonderen}>`, [250]);
+    await h.komut(`RCPT TO:<${alici}>`, [250, 251]);
+    await h.komut('DATA', [354]);
+    await h.yaz(ileti); await h.komut('.', [250], 'ileti');
+    try { await h.yaz('QUIT\r\n'); } catch (e) {}
+  })();
+  try { await Promise.race([is, new Promise((_, r) => setTimeout(() => r(new Error('SMTP sunucusu 25 saniyede yanıt vermedi (sunucu adı/port doğru mu?)')), 25000))]); }
+  catch (e) {
+    const m = String(e && e.message || e);
+    if (/certificate|TLS|SSL|handshake/i.test(m)) throw new Error('Güvenli bağlantı kurulamadı: ' + m + '. cPanel › E-posta Hesapları › Connect Devices sayfasındaki "Secure SSL/TLS" sunucu adını yazın.');
+    if (/connect|refused|resolve|lookup|proxy/i.test(m) && !/^SMTP/.test(m)) throw new Error('Sunucuya bağlanılamadı: ' + m + '. Sunucu adını ve portu kontrol edin; mail kaydı Cloudflare\'de "proxied" (turuncu bulut) olmamalı.');
+    throw e;
+  } finally { try { await sok.close(); } catch (e) {} }
+}
+
+async function gunluge(env, kayit) {
+  const L = (await env.SIPARIS.get(GUNLUK, 'json')) || [];
+  L.unshift({ t: new Date().toISOString(), ...kayit }); await env.SIPARIS.put(GUNLUK, JSON.stringify(L.slice(0, 60)));
+}
+
+// ---------- Şablonlar ----------
+function kabuk(baslikMetni, govde, alt) {
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(baslikMetni)}</title></head>
+<body style="margin:0;background:#f3f5f0;font-family:Arial,Helvetica,sans-serif;color:#1d2b1f">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f0;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden">
+<tr><td style="padding:22px 28px;border-bottom:1px solid #e6eadf"><a href="${SITE}"><img src="${LOGO}" alt="Tohum Express" width="160" style="display:block;border:0;width:160px;height:auto"></a></td></tr>
+<tr><td style="padding:26px 28px;font-size:15px;line-height:1.6">${govde}</td></tr>
+<tr><td style="padding:18px 28px;background:#f7f8f4;font-size:12.5px;color:#66725f;line-height:1.6">${alt || ''}Tohum Express · <a href="${SITE}" style="color:#1f6b3a">tohumexpress.com</a> · WhatsApp: <a href="https://wa.me/905051182929" style="color:#1f6b3a">0505 118 29 29</a> · Telefon: <a href="tel:+905537272929" style="color:#1f6b3a">0553 727 29 29</a></td></tr>
+</table></td></tr></table></body></html>`;
+}
+const dugme = (href, yazi) => `<p style="margin:22px 0 4px"><a href="${href}" style="display:inline-block;background:#1f6b3a;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:10px">${esc(yazi)}</a></p>`;
+const adresMetni = (a) => [a.ad, [a.mahalle, a.adres].filter(Boolean).join(' '), [a.ilce, a.il].filter(Boolean).join(' / '), a.tel].filter(Boolean).map(esc).join('<br>');
+function kalemTablosu(o) {
+  const satir = (sol, sag, kalin) => `<tr><td style="padding:6px 0;${kalin ? 'font-weight:bold;' : ''}">${sol}</td><td align="right" style="padding:6px 0;white-space:nowrap;${kalin ? 'font-weight:bold;' : ''}">${sag}</td></tr>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;border-bottom:1px solid #e6eadf;margin:14px 0;font-size:14px">
+${o.kalemler.map((x) => satir(`${esc(x.ad)} <span style="color:#66725f">× ${x.adet}</span>`, tl(x.birim * x.adet))).join('')}
+${satir('Ara toplam', tl(o.ara_toplam))}${satir('Kargo', o.kargo ? tl(o.kargo) : 'Ücretsiz')}${o.indirim ? satir('İndirim', '−' + tl(o.indirim)) : ''}${satir('Toplam', tl(o.toplam), true)}</table>`;
+}
+const duzMetin = (html) => html.replace(/<head>[\s\S]*?<\/head>/i, '').replace(/<\/td>/gi, '  ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|tr|h\d|li)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n+/g, '\n\n').trim();
+
+export const SABLON = {
+  musteri_siparis(o) {
+    const eft = o.odeme !== 'kart';
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz alındı</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0">#${o.no} numaralı siparişiniz bize ulaştı. ${eft ? 'Ödemeniz hesabımıza geçtiğinde siparişinizi hazırlamaya başlayacağız.' : 'Siparişinizi hazırlamaya başlıyoruz.'} Kargoya verildiğinde takip numarasını ayrıca e-postayla göndereceğiz.</p>
+${eft ? `<div style="background:#fff8e6;border:1px solid #f3dfb0;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b><br>Tutar: <b>${tl(o.toplam)}</b><br>Açıklama kısmına sipariş numaranızı (<b>${o.no}</b>) yazın.</div>` : ''}
+${kalemTablosu(o)}
+<p style="margin:0 0 4px;font-weight:bold">Teslimat adresi</p><p style="margin:0;font-size:14px;color:#3b4a3c">${adresMetni(o.teslimat || {})}</p>
+<p style="margin:18px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilir ya da WhatsApp'tan yazabilirsiniz.</p>`;
+    return { konu: `Siparişiniz alındı (#${o.no})`, html: kabuk('Siparişiniz alındı', govde) };
+  },
+  musteri_kargo(o) {
+    const k = o.kargo_bilgi || {};
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz kargoya verildi</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0">#${o.no} numaralı siparişiniz ${esc(k.carrier || 'kargo firmasına')} teslim edildi.</p>
+<div style="background:#eef5ea;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px">Kargo firması: <b>${esc(k.carrier || '-')}</b><br>Takip numarası: <b>${esc(k.tracking_number || '-')}</b></div>
+${k.tracking_url && /^https:\/\//.test(k.tracking_url) ? dugme(k.tracking_url, 'Kargomu takip et') : ''}
+${kalemTablosu(o)}
+<p style="margin:0;font-size:14px">Teslimatta paketinizde hasar varsa kargo görevlisine tutanak tutturmanızı rica ederiz.</p>`;
+    return { konu: `Siparişiniz kargoya verildi (#${o.no})`, html: kabuk('Siparişiniz kargoya verildi', govde) };
+  },
+  yeni_siparis(o) {
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Yeni sipariş: #${o.no}</h1>
+<p style="margin:0">${esc(o.musteri.ad)} · ${esc(o.musteri.tel)}${o.musteri.eposta ? ' · ' + esc(o.musteri.eposta) : ''}<br>Ödeme: ${o.odeme === 'kart' ? 'Kart' : 'Havale / EFT (ödeme bekleniyor)'}</p>
+${kalemTablosu(o)}
+<p style="margin:0 0 4px;font-weight:bold">Teslimat adresi</p><p style="margin:0;font-size:14px">${adresMetni(o.teslimat || {})}</p>
+${o.not ? `<p style="margin:14px 0 0;font-size:14px"><b>Müşteri notu:</b> ${esc(o.not)}</p>` : ''}
+${dugme(SITE + '/yonetim', 'Panelde aç')}`;
+    return { konu: `Yeni sipariş #${o.no} · ${tl(o.toplam)}`, html: kabuk('Yeni sipariş', govde) };
+  },
+  iletisim(m) {
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">İletişim formundan yeni mesaj</h1>
+<p style="margin:0;font-size:14px"><b>${esc(m.ad)} ${esc(m.soyad)}</b><br>E-posta: ${esc(m.eposta)}<br>Telefon: ${esc(m.tel)}<br>Konu: ${esc(m.konu || '-')}${m.siparis ? '<br>Sipariş no: ' + esc(m.siparis) : ''}</p>
+<div style="background:#f7f8f4;border-radius:10px;padding:14px 16px;margin:16px 0;white-space:pre-wrap;font-size:14.5px">${esc(m.mesaj)}</div>
+<p style="margin:0;font-size:13px;color:#66725f">Bu e-postayı yanıtladığınızda yanıtınız doğrudan müşteriye gider.</p>${dugme(SITE + '/yonetim', 'Panelde aç')}`;
+    return { konu: `İletişim formu: ${m.konu || 'Yeni mesaj'} · ${m.ad} ${m.soyad}`, html: kabuk('İletişim formu', govde), yanit: m.eposta };
+  },
+  hosgeldin(u) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Tohum Express'e hoş geldiniz</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
+<p style="margin:0">Üyeliğiniz oluşturuldu. Hesabınızdan siparişlerinizi ve kargo durumunu takip edebilir, adres bilgilerinizi kaydedip sonraki siparişlerinizi daha hızlı verebilirsiniz.</p>
+${dugme(SITE + '/hesabim', 'Hesabıma git')}
+<p style="margin:18px 0 0;font-size:14px">Ekim, bakım ve hasat rehberlerimiz <a href="${SITE}/blog" style="color:#1f6b3a">blogumuzda</a>.</p>`;
+    return { konu: "Tohum Express'e hoş geldiniz", html: kabuk('Hoş geldiniz', govde, 'Bu e-postayı tohumexpress.com\'da üyelik oluşturduğunuz için aldınız.<br>') };
+  },
+};
+
+// Olay e-postası: ayar yoksa ya da olay kapalıysa sessizce geçer; sonuç günlüğe yazılır. ctx.waitUntil içinde çağrılır.
+export async function epostaOlay(env, tur, veri) {
+  try {
+    const a = await ayarOku(env); if (!hazir(a)) return;
+    if (a.olay && a.olay[tur] === false) return;
+    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : tur === 'hosgeldin' ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    if (!ePostaMi(kime)) return;
+    const s = SABLON[tur](veri);
+    try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
+    catch (e) { await gunluge(env, { tur, kime, ok: false, hata: String(e.message || e).slice(0, 300), ref: veri.no || null }); }
+  } catch (e) { /* e-posta hatası siparişi etkilemez */ }
+}
+
+const disa = (a) => ({ host: a.host || '', port: +a.port || 465, guvenlik: a.guvenlik || 'ssl', kullanici: a.kullanici || '', sifre_var: !!a.sifre, gonderen_ad: a.gonderen_ad || 'Tohum Express', gonderen: a.gonderen || '', yanit: a.yanit || '', bildirim: a.bildirim || '', olay: { ...Object.fromEntries(Object.keys(OLAYLAR).map((k) => [k, true])), ...(a.olay || {}) }, olaylar: OLAYLAR, hazir: hazir(a) });
+
+// /eposta/ayar GET|PUT, /eposta/test POST { alici }, /eposta/gunluk GET
+export async function epostaApi(req, env, p, j) {
+  if (!p.startsWith('/eposta/')) return null;
+  const a = await ayarOku(env);
+  if (p === '/eposta/ayar' && req.method === 'GET') return j({ data: disa(a) });
+  if (p === '/eposta/ayar' && req.method === 'PUT') {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const t = (x, n) => temiz(x).slice(0, n);
+    if (v.host !== undefined) { const h = t(v.host, 120).toLowerCase(); if (h && !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(h)) return j({ hata: 'Sunucu adı geçersiz (ör. mail.tohumexpress.com)' }, 422); a.host = h; }
+    if (v.port !== undefined) { const n = parseInt(v.port, 10); if (![465, 587, 2525].includes(n)) return j({ hata: 'Port 465 (SSL) ya da 587 (STARTTLS) olmalı' }, 422); a.port = n; }
+    if (v.guvenlik !== undefined) a.guvenlik = v.guvenlik === 'starttls' ? 'starttls' : 'ssl';
+    if (v.kullanici !== undefined) a.kullanici = t(v.kullanici, 160);
+    if (v.sifre) a.sifre = String(v.sifre).slice(0, 200);
+    if (v.gonderen_ad !== undefined) a.gonderen_ad = t(v.gonderen_ad, 80);
+    for (const k of ['gonderen', 'yanit', 'bildirim']) if (v[k] !== undefined) { const e = t(v[k], 160); if (e && !ePostaMi(e)) return j({ hata: k + ' geçerli bir e-posta adresi olmalı' }, 422); a[k] = e; }
+    if (v.olay && typeof v.olay === 'object') a.olay = Object.fromEntries(Object.keys(OLAYLAR).map((k) => [k, v.olay[k] !== false]));
+    await env.SIPARIS.put(AYAR, JSON.stringify(a));
+    return j({ data: disa(a) });
+  }
+  if (p === '/eposta/test' && req.method === 'POST') {
+    let v; try { v = await req.json(); } catch (e) { v = {}; }
+    if (!hazir(a)) return j({ hata: 'Önce sunucu, port, kullanıcı adı ve şifreyi kaydedin.' }, 412);
+    const kime = temiz(v.alici) || a.bildirim || a.kullanici; if (!ePostaMi(kime)) return j({ hata: 'Test için geçerli bir alıcı adresi yazın.' }, 422);
+    const html = kabuk('Test e-postası', `<h1 style="font-size:20px;margin:0 0 10px">E-posta ayarları çalışıyor</h1><p style="margin:0">Bu test e-postası Tohum Express yönetim panelinden gönderildi. Siparişler, kargo bildirimleri ve iletişim formu e-postaları bu ayarlarla gönderilecek.</p>`);
+    try { await smtpGonder(a, { kime, konu: 'Tohum Express test e-postası', html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return j({ data: { gonderildi: true, kime } }); }
+    catch (e) { await gunluge(env, { tur: 'test', kime, ok: false, hata: String(e.message || e).slice(0, 300) }); return j({ hata: String(e.message || e) }, 502); }
+  }
+  if (p === '/eposta/gunluk' && req.method === 'GET') return j({ data: (await env.SIPARIS.get(GUNLUK, 'json')) || [] });
+  return null;
+}

@@ -7,6 +7,8 @@
 //   GET  /kargonomi/etiket/{id}                            etiket PDF
 //   POST /kargonomi/yenile          { order_no }           gönderi durumunu Kargonomi'den çekip siparişe yazar
 //   POST /kargonomi/webhook?k=...   Kargonomi durum bildirimi (gizli anahtar sorgu parametresinde ve imzada)
+import { epostaOlay } from './eposta.js';
+import { kargoEpostasiGerekli } from './siparis-api.js';
 import { Kargonomi, siparisToGonderi, adresKimligi, fiyatListesi, durumEsle, KargonomiHata } from './kargonomi.js';
 
 const AYAR = 'ayar:kargonomi';
@@ -32,7 +34,7 @@ function gonderiYap(o) {
   };
 }
 
-export async function kargonomiApi(req, env, p, j) {
+export async function kargonomiApi(req, env, p, j, ctx) {
   if (!p.startsWith('/kargonomi/')) return null;
   const a = await ayarOku(env), k = istemci(env, a), yol = p.slice('/kargonomi'.length);
   const hata = (e) => j({ hata: e instanceof KargonomiHata ? e.message : String(e && e.message || e) }, e instanceof KargonomiHata && e.durum === 401 ? 401 : 422);
@@ -78,12 +80,12 @@ export async function kargonomiApi(req, env, p, j) {
       const v = await govde(), kayit = await env.SIPARIS.get('siparis:' + parseInt(v.order_no, 10), 'json');
       if (!kayit || !kayit.kargonomi || kayit.kargonomi.id !== Number(v.shipment_id)) return j({ hata: 'sipariş ya da gönderi eşleşmiyor' }, 422);
       await k.onayla(Number(v.shipment_id), Number(v.firma_id ?? -1));
-      return j({ data: await durumYaz(env, k, kayit) });
+      return j({ data: await durumYaz(env, k, kayit, ctx) });
     }
     if (yol === '/yenile' && req.method === 'POST') {
       const v = await govde(), kayit = await env.SIPARIS.get('siparis:' + parseInt(v.order_no, 10), 'json');
       if (!kayit || !kayit.kargonomi) return j({ hata: 'bu siparişte Kargonomi gönderisi yok' }, 422);
-      return j({ data: await durumYaz(env, k, kayit) });
+      return j({ data: await durumYaz(env, k, kayit, ctx) });
     }
     m = yol.match(/^\/etiket\/(\d+)$/);
     if (m && req.method === 'GET') {
@@ -97,25 +99,30 @@ export async function kargonomiApi(req, env, p, j) {
 }
 
 // Gönderi durumunu Kargonomi'den alıp siparişe yazar (firma, takip numarası, durum)
-async function durumYaz(env, k, kayit) {
+async function durumYaz(env, k, kayit, ctx) {
+  const onceki = kayit.durum;
   const g = await k.gonderi(kayit.kargonomi.id), s = (g && g.data) || g || {}, d = durumEsle(s.status), simdi = new Date().toISOString();
   kayit.kargonomi = { ...kayit.kargonomi, durum: s.status, durum_ad: s.status_label || d.ad, firma: s.shipping_provider_name || null, takip: s.shipping_webservice_tracking_code || null, takip_url: s.tracking_url || null };
   if (s.shipping_webservice_tracking_code) kayit.kargo_bilgi = { carrier: (s.shipping_provider_name || 'Kargonomi'), tracking_number: s.shipping_webservice_tracking_code, tracking_url: s.tracking_url || null };
   if (d.siparis && !['iptal', 'iade', 'teslim_edildi'].includes(kayit.durum) && kayit.durum !== d.siparis && ['hazirlaniyor', 'kargoda', 'teslim_edildi'].includes(d.siparis)) { kayit.durum = d.siparis; (kayit.gecmis = kayit.gecmis || []).push({ t: simdi, m: 'Kargonomi: ' + (s.status_label || d.ad) }); }
   kayit.guncelleme = simdi;
+  const kargoEposta = kargoEpostasiGerekli(kayit, onceki);
   await env.SIPARIS.put('siparis:' + kayit.no, JSON.stringify(kayit));
+  if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   return { kargonomi: kayit.kargonomi, durum: kayit.durum };
 }
 
 // Kargonomi webhook'u: gizli anahtar sorgu parametresinde (?k=) — panelde gösterilen adres Kargonomi'ye girilir
-export async function kargonomiWebhook(req, env) {
+export async function kargonomiWebhook(req, env, ctx) {
   const a = await ayarOku(env), u = new URL(req.url);
-  if (!a.webhook_gizli || u.searchParams.get('k') !== a.webhook_gizli) return new Response('yetkisiz', { status: 401 });
+  const gk = String(u.searchParams.get('k') || ''), gz = String(a.webhook_gizli || '');
+  let fark = gk.length ^ gz.length; for (let i = 0; i < gz.length; i++) fark |= gz.charCodeAt(i) ^ gk.charCodeAt(i % (gk.length || 1));
+  if (!gz || fark) return new Response('yetkisiz', { status: 401 });
   const k = istemci(env, a); if (!k) return new Response('anahtar yok', { status: 412 });
   let v; try { v = await req.json(); } catch (e) { return new Response('biçim', { status: 400 }); }
   const s = v && v.shipment; if (!s) return new Response('ok');
   const no = parseInt(s.ecommerce_provider_order_no || (s.shipment_packages && s.shipment_packages[0] && s.shipment_packages[0].barcode), 10);
   const kayit = no && (await env.SIPARIS.get('siparis:' + no, 'json'));
-  if (kayit && kayit.kargonomi && kayit.kargonomi.id === s.id) await durumYaz(env, k, kayit);
+  if (kayit && kayit.kargonomi && kayit.kargonomi.id === s.id) await durumYaz(env, k, kayit, ctx);
   return new Response('ok');
 }

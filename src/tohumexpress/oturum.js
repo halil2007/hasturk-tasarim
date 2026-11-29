@@ -1,3 +1,4 @@
+import { girisDenemesi } from './canli.js';
 // Yönetim paneli girişi: tohumexpress.com/yonetim
 // Şifre Worker gizlisi PANEL_SIFRE'de durur (depoda yok). Başarılı girişte imzalı, HttpOnly bir oturum çerezi verilir.
 // Çerez yalnız bu alan adında, yalnız aynı siteden gelen isteklerde geçerlidir (SameSite=Strict).
@@ -26,7 +27,7 @@ export async function oturumVar(req, env) {
 // API isteği panelden mi (aynı site + geçerli oturum)? Başka sitelerden gelen istekler kabul edilmez.
 export async function paneldenApi(req, env) {
   const o = req.headers.get('origin'), sfs = req.headers.get('sec-fetch-site');
-  if (o && new URL(o).host !== new URL(req.url).host) return false;
+  if (o) { let oh; try { oh = new URL(o).host; } catch (e) { return false; } if (oh !== new URL(req.url).host) return false; }
   if (sfs && sfs !== 'same-origin') return false;
   return oturumVar(req, env);
 }
@@ -48,15 +49,15 @@ export async function adminIstek(req, env, p) {
   if (p === '/yonetim/cikis') return new Response(null, { status: 302, headers: { Location: '/yonetim', 'Set-Cookie': `${CEREZ}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`, 'Cache-Control': 'no-store' } });
   if (p === '/yonetim/giris' && req.method === 'POST') {
     if (!env.PANEL_SIFRE) return html(sayfa('Panel şifresi henüz tanımlanmadı.'), 503);
-    const ip = req.headers.get('cf-connecting-ip') || 'x', k = 'giris-hata:' + ip;
-    const n = env.SIPARIS ? +(await env.SIPARIS.get(k)) || 0 : 0;
-    if (n >= 8) return html(sayfa('Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.'), 429);
+    // Hatalı denemeler Durable Object'te sayılır (atomik): IP/ağ başına 8, tüm girişlerde 40 hata → 15 dk kilit
+    if ((await girisDenemesi(env, req, 'sor')).kilit) return html(sayfa('Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.'), 429);
     const f = await req.formData().catch(() => null), s = f ? String(f.get('sifre') || '') : '';
     if (!esit(s, env.PANEL_SIFRE)) {
-      if (env.SIPARIS) await env.SIPARIS.put(k, String(n + 1), { expirationTtl: 900 });
+      await girisDenemesi(env, req, 'hata');
       await new Promise((r) => setTimeout(r, 600));
       return html(sayfa('Şifre hatalı.'), 401);
     }
+    await girisDenemesi(env, req, 'basari');
     const bitis = String(Math.floor(Date.now() / 1000) + SURE);
     return new Response(null, { status: 303, headers: { Location: '/yonetim', 'Set-Cookie': `${CEREZ}=${bitis}.${await imza(env, bitis)}; Path=/; Max-Age=${SURE}; HttpOnly; Secure; SameSite=Strict`, 'Cache-Control': 'no-store' } });
   }

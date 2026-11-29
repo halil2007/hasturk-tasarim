@@ -2,6 +2,7 @@
 // Ziyaretçi sayfası her açılışta ve görünür kaldıkça dakikada bir küçük bir bildirim gönderir (/api/canli).
 // Anlık oturumlar bellekte tutulur; günlük tekil ziyaretçi ve hareket sayıları DO deposunda (SQLite) saklanır.
 // Kişisel veri tutulmaz: rastgele oturum kimliği, sayfa, şehir düzeyinde konum (Cloudflare), cihaz türü.
+import { guvenliMetin } from './temizlik.js';
 const AKTIF_MS = 2.5 * 60 * 1000; // son 2,5 dakikada sinyal gelen "anlık" sayılır
 const gunTR = (t = Date.now()) => new Date(t + 3 * 3600 * 1000).toISOString().slice(0, 10);
 const dk = (t = Date.now()) => Math.floor(t / 60000);
@@ -13,6 +14,13 @@ export class Canli {
     this.D = new Map();      // dakika → Set(sid)
     this.H = [];             // son hareketler [{t, tur, sayfa, sehir}]
     this.gun = null; this.say = null;
+    this.hiz = new Map();    // istemci → [dakika, sayı] (yalnız bellekte; sel koruması)
+  }
+  // Dakikada en çok n istek (bellekte, istemci anahtarı başına)
+  sinir(anahtar, n) {
+    const m = dk(), x = this.hiz.get(anahtar);
+    if (!x || x[0] !== m) { if (this.hiz.size > 20000) this.hiz.clear(); this.hiz.set(anahtar, [m, 1]); return true; }
+    return ++x[1] <= n;
   }
   async gunYukle() {
     const g = gunTR();
@@ -46,17 +54,22 @@ export class Canli {
     if (u.pathname === '/olay' && req.method === 'POST') {
       let v; try { v = await req.json(); } catch (e) { return new Response('biçim', { status: 400 }); }
       const sid = String(v.sid || '').slice(0, 40); if (!/^[a-z0-9]{8,40}$/.test(sid)) return new Response('sid', { status: 400 });
+      if (!this.sinir('ip:' + (v.ipk || ''), 90) || !this.sinir('sid:' + sid, 30)) return new Response('sınır', { status: 429 });
+      if (!this.O.has(sid) && this.O.size >= 5000) return new Response('dolu', { status: 503 });
+      const yol = String(v.sayfa || '/').slice(0, 200); v.sayfa = /^\/(?!\/)[^\s"'<>`]*$/.test(yol) ? yol : '/';
+      // Sipariş olayı: yalnız sunucuda gerçekten var olan ve daha önce sayılmamış sipariş; tutar kayıttan alınır
+      if (v.tur === 'siparis') { const no = parseInt(v.no, 10), k = 'sayilan:' + this.gun; this.sayilan = this.sayilan && this.sayilan.g === this.gun ? this.sayilan : { g: this.gun, L: (await this.ctx.storage.get(k)) || [] }; const o = no && !this.sayilan.L.includes(no) && this.env.SIPARIS ? await this.env.SIPARIS.get('siparis:' + no, 'json') : null; if (o && Date.now() - Date.parse(o.tarih) < 30 * 60e3) { this.sayilan.L.push(no); await this.ctx.storage.put(k, this.sayilan.L.slice(-2000)); v.tutar = o.toplam; } else { v.tur = 'gor_yok'; v.tutar = 0; } } else v.tutar = 0;
       const n = Date.now(), yeni = !this.O.has(sid);
       const o = this.O.get(sid) || { ilk: n, sayfaSay: 0 };
-      Object.assign(o, { sid, son: n, sayfa: String(v.sayfa || '').slice(0, 200), baslik: String(v.baslik || '').slice(0, 120), sehir: v.geo.sehir, ulke: v.geo.ulke, lat: v.geo.lat, lon: v.geo.lon, cihaz: v.cihaz === 'mobil' ? 'mobil' : 'masaustu', sepet: +v.sepet || 0, sepetTutar: +v.sepetTutar || 0 });
-      if (yeni && v.ref) o.kaynak = String(v.ref).slice(0, 120);
+      Object.assign(o, { sid, son: n, sayfa: v.sayfa, baslik: guvenliMetin(v.baslik, 120), sehir: v.geo.sehir, ulke: v.geo.ulke, lat: v.geo.lat, lon: v.geo.lon, cihaz: v.cihaz === 'mobil' ? 'mobil' : 'masaustu', sepet: +v.sepet || 0, sepetTutar: +v.sepetTutar || 0 });
+      if (yeni && v.ref) o.kaynak = guvenliMetin(v.ref, 120);
       if (v.tur === 'gor') { o.sayfaSay++; this.say.sayfa++; }
       this.O.set(sid, o);
       const m = dk(); if (!this.D.has(m)) this.D.set(m, new Set()); this.D.get(m).add(sid);
-      if (!this.gorulen.has(sid)) { this.gorulen.add(sid); this.say.ziyaretci++; const h = new Date(n + 3 * 3600e3).getUTCHours(); this.saat[h] = (this.saat[h] || 0) + 1; }
+      if (!this.gorulen.has(sid) && this.gorulen.size < 30000) { this.gorulen.add(sid); this.say.ziyaretci++; const h = new Date(n + 3 * 3600e3).getUTCHours(); this.saat[h] = (this.saat[h] || 0) + 1; }
       const as = this.asama[sid] || 0;
       const yeniAs = v.tur === 'siparis' ? 3 : (/^\/odeme/.test(o.sayfa) ? 2 : o.sepet > 0 ? 1 : 0);
-      if (yeniAs > as) {
+      if (yeniAs > as && (as > 0 || Object.keys(this.asama).length < 30000)) {
         this.asama[sid] = yeniAs;
         if (yeniAs >= 1 && as < 1) this.say.sepet++;
         if (yeniAs >= 2 && as < 2) this.say.odeme++;
@@ -71,11 +84,25 @@ export class Canli {
       const v = await req.json().catch(() => null); if (!v || !v.bot) return new Response('biçim', { status: 400 });
       await this.botYukle(); const g = gunTR(), n = Date.now();
       const G = this.B.gun[g] || (this.B.gun[g] = {}); G[v.bot] = (G[v.bot] || 0) + 1;
-      const S = this.B.sayfa[v.yol] || (this.B.sayfa[v.yol] = {}); S[v.bot] = n;
+      const yolOk = /^\/[\w\-\/.?=&%]{0,150}$/.test(v.yol || '') && (this.B.sayfa[v.yol] || Object.keys(this.B.sayfa).length < 4000);
+      if (yolOk) { const S = this.B.sayfa[v.yol] || (this.B.sayfa[v.yol] = {}); S[v.bot] = n; }
       this.B.son.push({ t: n, bot: v.bot, yol: v.yol, durum: v.durum }); if (this.B.son.length > 100) this.B.son = this.B.son.slice(-100);
       for (const k of Object.keys(this.B.gun)) if (k < gunTR(n - 31 * 864e5)) delete this.B.gun[k];
       if (!this.byaz) this.byaz = setTimeout(async () => { this.byaz = null; await this.ctx.storage.put('botlar', this.B); }, 5000);
       return new Response('ok');
+    }
+    if (u.pathname === '/sayac' && req.method === 'POST') { // sipariş numarası: DO tek iş parçacıklı, artış atomik
+      const { taban } = await req.json().catch(() => ({})); let n = await this.ctx.storage.get('siparis-sayac');
+      n = Math.max(+n || 0, +taban || 10500) + 1; await this.ctx.storage.put('siparis-sayac', n); return Response.json({ n });
+    }
+    if (u.pathname === '/giris' && req.method === 'POST') { // panel girişi: IP (IPv6'da /64) başına 8, toplamda 40 hata / 15 dk
+      const { ag, durum } = await req.json().catch(() => ({})); const n = Date.now(), G = (this.gh = this.gh || new Map());
+      for (const [k, x] of G) if (n - x.t > 15 * 60e3) G.delete(k);
+      const a = G.get('ag:' + ag) || { s: 0, t: n }, t = G.get('toplam') || { s: 0, t: n };
+      if (durum === 'sor') return Response.json({ kilit: a.s >= 8 || t.s >= 40 });
+      if (durum === 'hata') { a.s++; t.s++; a.t = t.t = n; G.set('ag:' + ag, a); G.set('toplam', t); }
+      if (durum === 'basari') G.delete('ag:' + ag);
+      return Response.json({ kilit: a.s >= 8 || t.s >= 40 });
     }
     if (u.pathname === '/botlar') { await this.botYukle(); return Response.json(this.B); }
     if (u.pathname === '/durum') {
@@ -106,10 +133,16 @@ export async function canliOlay(req, env) {
   const cf = req.cf || {};
   v.geo = { sehir: cf.city || cf.region || null, ulke: cf.country || null, lat: cf.latitude ? +(+cf.latitude).toFixed(2) : null, lon: cf.longitude ? +(+cf.longitude).toFixed(2) : null };
   if (/bot|crawl|spider|slurp|preview|headless/i.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
+  v.ipk = ipAgi(req);
   const stub = env.CANLI.get(env.CANLI.idFromName('tohumexpress'));
   await stub.fetch('https://canli/olay', { method: 'POST', body: JSON.stringify(v) });
   return new Response(null, { status: 204 });
 }
+// İstemci ağı: IPv4 tam adres, IPv6 ilk 4 blok (/64) — yalnız hız sınırı için, saklanmaz
+export function ipAgi(req) { const ip = req.headers.get('cf-connecting-ip') || 'x'; return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; }
+const tekDO = (env) => env.CANLI.get(env.CANLI.idFromName('tohumexpress'));
+export async function siparisNo(env, taban) { const r = await tekDO(env).fetch('https://canli/sayac', { method: 'POST', body: JSON.stringify({ taban }) }); return (await r.json()).n; }
+export async function girisDenemesi(env, req, durum) { if (!env.CANLI) return { kilit: false }; return (await tekDO(env).fetch('https://canli/giris', { method: 'POST', body: JSON.stringify({ ag: ipAgi(req), durum }) })).json(); }
 export async function canliDurum(env) {
   if (!env.CANLI) return { hata: 'canlı takip bağlı değil' };
   const r = await env.CANLI.get(env.CANLI.idFromName('tohumexpress')).fetch('https://canli/durum');
