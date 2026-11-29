@@ -6,6 +6,9 @@ import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
+import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
+import { googleApi } from './google.js';
+export { Canli };
 
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
 const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
@@ -37,8 +40,10 @@ async function api(req, env, yol, ctx) {
       if (req.method === 'GET') { const kv = await env.SIPARIS.get('sayfa:' + sm[1]); const f0 = F['/tohumexpress-' + sm[1] + '.html']; const m0 = f0 && f0[2].match(/<!--SAYFA-->([\s\S]*?)<!--\/SAYFA-->/); return json({ data: { ad: sm[1], html: kv || (m0 ? m0[1] : ''), duzenlendi: !!kv } }); }
       if (req.method === 'PUT') { let v; try { v = await req.json(); } catch (e) { return json({ hata: 'biçim' }, 400); } const h0 = String(v.html || '').slice(0, 100000).replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\s*\/\s*\1\s*>/gi, '').replace(/<\s*(script|iframe|object|embed)[^>]*>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, ''); if (v.sifirla) await env.SIPARIS.delete('sayfa:' + sm[1]); else await env.SIPARIS.put('sayfa:' + sm[1], h0); return json({ data: { ad: sm[1], kaydedildi: true } }); }
       return json({ hata: 'yöntem' }, 405); } }
+    if (p === '/live' && req.method === 'GET') return json({ data: await canliDurum(env) });
+    if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    return (await kargonomiApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    return (await kargonomiApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
     return json({ hata: 'sunucu hatası', ayrinti: String(e && e.message || e).slice(0, 200) }, 500);
   }
@@ -69,11 +74,15 @@ async function llmsMetni(env) {
     '## Ürünler', ...urunler, ''].join('\n');
 }
 
-async function siteHaritasi(env) {
+async function siteHaritasiUrller(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
-  const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak'], A = 'https://tohumexpress.com';
+  const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'], A = 'https://tohumexpress.com';
   const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
+  return L;
+}
+async function siteHaritasi(env) {
+  const L = await siteHaritasiUrller(env);
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + L.map((u) => `<url><loc>${u.replace(/&/g, '&amp;')}</loc></url>\n`).join('') + '</urlset>\n';
 }
 
@@ -85,10 +94,13 @@ export default {
     let p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
     if (p.startsWith('/gorsel/') && env.SIPARIS) { const g = await env.SIPARIS.getWithMetadata('gorsel:' + p.slice(8), 'arrayBuffer'); return g.value ? new Response(g.value, { headers: { 'Content-Type': (g.metadata && g.metadata.tur) || 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' } }) : new Response('yok', { status: 404 }); }
     if (p === '/kargonomi/webhook' && req.method === 'POST' && env.SIPARIS) return kargonomiWebhook(req, env);
+    if (p === '/api/canli') return canliOlay(req, env);
     if (p === '/api/stok-bildirim') return stokBildirim(req, env, json);
     if (p === '/api/iletisim') return iletisimKaydet(req, env, json);
     // Türkiye il/ilçe/mahalle listesi (ödeme sayfası): KV "adres:<plaka>" ve "adres:iller"
     { const am = p.match(/^\/adres\/(iller|\d{2})\.json$/); if (am && env.SIPARIS) { const v = await env.SIPARIS.get('adres:' + am[1]); return v ? new Response(v, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }) : json({ hata: 'yok' }, 404); } }
+    // Bot taraması: sayfa ve site haritası istekleri (varlık dosyaları ve API hariç)
+    if (req.method === 'GET' && !/^\/(api|tohumexpress-foto|urunbul|gorsel|adres|kargonomi)\//.test(p) && !/\.(png|webp|jpg|js|ico)$/.test(p)) botKaydet(env, ctx, req.headers.get('user-agent'), url.pathname + url.search, 200);
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});

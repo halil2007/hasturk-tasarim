@@ -130,7 +130,7 @@ def worker_kodu():
         'const KAT_METIN = ' + json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
-    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'")
+    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'").replace("from './canli.js'", "from '" + os.path.join(SRC, 'canli.js') + "'").replace("from './google.js'", "from '" + os.path.join(SRC, 'google.js') + "'")
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 
@@ -140,7 +140,8 @@ def main():
     d = tempfile.mkdtemp(prefix='tohumexpress-')
     open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu())
     json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
-               'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}]},
+               'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}],
+               'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}]}, 'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}]},
               open(os.path.join(d, 'wrangler.json'), 'w'))
     print('yayınlanıyor...')
     env = {**os.environ, 'CLOUDFLARE_ACCOUNT_ID': HESAP}

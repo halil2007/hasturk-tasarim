@@ -1,0 +1,138 @@
+// Tohum Express canlı takip (Google Analytics'ten bağımsız, birinci taraf): Durable Object "Canli".
+// Ziyaretçi sayfası her açılışta ve görünür kaldıkça dakikada bir küçük bir bildirim gönderir (/api/canli).
+// Anlık oturumlar bellekte tutulur; günlük tekil ziyaretçi ve hareket sayıları DO deposunda (SQLite) saklanır.
+// Kişisel veri tutulmaz: rastgele oturum kimliği, sayfa, şehir düzeyinde konum (Cloudflare), cihaz türü.
+const AKTIF_MS = 2.5 * 60 * 1000; // son 2,5 dakikada sinyal gelen "anlık" sayılır
+const gunTR = (t = Date.now()) => new Date(t + 3 * 3600 * 1000).toISOString().slice(0, 10);
+const dk = (t = Date.now()) => Math.floor(t / 60000);
+
+export class Canli {
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env;
+    this.O = new Map();      // sid → oturum
+    this.D = new Map();      // dakika → Set(sid)
+    this.H = [];             // son hareketler [{t, tur, sayfa, sehir}]
+    this.gun = null; this.say = null;
+  }
+  async gunYukle() {
+    const g = gunTR();
+    if (this.gun === g && this.say) return;
+    this.gun = g;
+    this.say = (await this.ctx.storage.get('say:' + g)) || { ziyaretci: 0, sepet: 0, odeme: 0, siparis: 0, satis: 0, sayfa: 0 };
+    this.gorulen = new Set((await this.ctx.storage.get('sid:' + g)) || []);
+    this.asama = (await this.ctx.storage.get('asama:' + g)) || {};
+    this.saat = (await this.ctx.storage.get('gecmis:' + g)) || {};
+    // eski günleri temizle (7 günden eski)
+    const L = await this.ctx.storage.list({ prefix: 'sid:' });
+    for (const k of L.keys()) if (k.slice(4) < gunTR(Date.now() - 7 * 864e5)) { await this.ctx.storage.delete(k); await this.ctx.storage.delete('asama:' + k.slice(4)); }
+  }
+  async botYukle() { if (!this.B) this.B = (await this.ctx.storage.get('botlar')) || { gun: {}, sayfa: {}, son: [] }; }
+  async kaydet() {
+    if (this.yaz) return; // yazmaları birleştir (en çok 5 sn'de bir)
+    this.yaz = setTimeout(async () => { this.yaz = null; await this.ctx.storage.put({ ['say:' + this.gun]: this.say, ['sid:' + this.gun]: [...this.gorulen], ['asama:' + this.gun]: this.asama, ['gecmis:' + this.gun]: this.gecmisOzet() }); }, 5000);
+  }
+  gecmisOzet() { // saatlik tekil ziyaretçi (gün grafiği)
+    const S = this.saat || (this.saat = {}); return S;
+  }
+  temizle() {
+    const n = Date.now();
+    for (const [k, o] of this.O) if (n - o.son > 30 * 60 * 1000) this.O.delete(k);
+    const m = dk(); for (const k of this.D.keys()) if (k < m - 60) this.D.delete(k);
+    if (this.H.length > 200) this.H = this.H.slice(-200);
+  }
+  async fetch(req) {
+    const u = new URL(req.url);
+    await this.gunYukle();
+    if (u.pathname === '/olay' && req.method === 'POST') {
+      let v; try { v = await req.json(); } catch (e) { return new Response('biçim', { status: 400 }); }
+      const sid = String(v.sid || '').slice(0, 40); if (!/^[a-z0-9]{8,40}$/.test(sid)) return new Response('sid', { status: 400 });
+      const n = Date.now(), yeni = !this.O.has(sid);
+      const o = this.O.get(sid) || { ilk: n, sayfaSay: 0 };
+      Object.assign(o, { sid, son: n, sayfa: String(v.sayfa || '').slice(0, 200), baslik: String(v.baslik || '').slice(0, 120), sehir: v.geo.sehir, ulke: v.geo.ulke, lat: v.geo.lat, lon: v.geo.lon, cihaz: v.cihaz === 'mobil' ? 'mobil' : 'masaustu', sepet: +v.sepet || 0, sepetTutar: +v.sepetTutar || 0 });
+      if (yeni && v.ref) o.kaynak = String(v.ref).slice(0, 120);
+      if (v.tur === 'gor') { o.sayfaSay++; this.say.sayfa++; }
+      this.O.set(sid, o);
+      const m = dk(); if (!this.D.has(m)) this.D.set(m, new Set()); this.D.get(m).add(sid);
+      if (!this.gorulen.has(sid)) { this.gorulen.add(sid); this.say.ziyaretci++; const h = new Date(n + 3 * 3600e3).getUTCHours(); this.saat[h] = (this.saat[h] || 0) + 1; }
+      const as = this.asama[sid] || 0;
+      const yeniAs = v.tur === 'siparis' ? 3 : (/^\/odeme/.test(o.sayfa) ? 2 : o.sepet > 0 ? 1 : 0);
+      if (yeniAs > as) {
+        this.asama[sid] = yeniAs;
+        if (yeniAs >= 1 && as < 1) this.say.sepet++;
+        if (yeniAs >= 2 && as < 2) this.say.odeme++;
+        if (yeniAs === 3) { this.say.siparis++; this.say.satis += +v.tutar || 0; }
+        this.H.push({ t: n, tur: ['', 'sepet', 'odeme', 'siparis'][yeniAs], sayfa: o.sayfa, sehir: o.sehir, tutar: v.tur === 'siparis' ? +v.tutar || 0 : o.sepetTutar });
+      }
+      if (v.tur === 'gor') this.H.push({ t: n, tur: 'gor', sayfa: o.sayfa, baslik: o.baslik, sehir: o.sehir });
+      this.temizle(); await this.kaydet();
+      return new Response('ok');
+    }
+    if (u.pathname === '/bot' && req.method === 'POST') {
+      const v = await req.json().catch(() => null); if (!v || !v.bot) return new Response('biçim', { status: 400 });
+      await this.botYukle(); const g = gunTR(), n = Date.now();
+      const G = this.B.gun[g] || (this.B.gun[g] = {}); G[v.bot] = (G[v.bot] || 0) + 1;
+      const S = this.B.sayfa[v.yol] || (this.B.sayfa[v.yol] = {}); S[v.bot] = n;
+      this.B.son.push({ t: n, bot: v.bot, yol: v.yol, durum: v.durum }); if (this.B.son.length > 100) this.B.son = this.B.son.slice(-100);
+      for (const k of Object.keys(this.B.gun)) if (k < gunTR(n - 31 * 864e5)) delete this.B.gun[k];
+      if (!this.byaz) this.byaz = setTimeout(async () => { this.byaz = null; await this.ctx.storage.put('botlar', this.B); }, 5000);
+      return new Response('ok');
+    }
+    if (u.pathname === '/botlar') { await this.botYukle(); return Response.json(this.B); }
+    if (u.pathname === '/durum') {
+      this.temizle();
+      const n = Date.now(), A = [...this.O.values()].filter((o) => n - o.son < AKTIF_MS);
+      const m = dk(), dakika = []; for (let i = 29; i >= 0; i--) dakika.push((this.D.get(m - i) || new Set()).size);
+      const son30 = (tur) => new Set(this.H.filter((h) => h.tur === tur && n - h.t < 30 * 60e3).map((h) => h.t)).size;
+      const sayfalar = {}; A.forEach((o) => { const k = o.sayfa || '/'; sayfalar[k] = sayfalar[k] || { sayfa: k, baslik: o.baslik, n: 0 }; sayfalar[k].n++; });
+      return Response.json({
+        anlik: A.length, mobil: A.filter((o) => o.cihaz === 'mobil').length,
+        bugun: this.say, saatlik: this.saat || {},
+        dakika, hareket30: { sepet: son30('sepet'), odeme: son30('odeme'), siparis: son30('siparis') },
+        asamaAnlik: { sepette: A.filter((o) => (this.asama[o.sid] || 0) === 1).length, odemede: A.filter((o) => /^\/odeme/.test(o.sayfa)).length },
+        noktalar: A.filter((o) => o.lat != null).map((o) => ({ lat: o.lat, lon: o.lon, sehir: o.sehir, sayfa: o.sayfa, cihaz: o.cihaz, sepet: o.sepet })),
+        sayfalar: Object.values(sayfalar).sort((a, b) => b.n - a.n).slice(0, 10),
+        sehirler: Object.entries(A.reduce((t, o) => (t[o.sehir || '—'] = (t[o.sehir || '—'] || 0) + 1, t), {})).sort((a, b) => b[1] - a[1]).slice(0, 8),
+        akis: this.H.slice(-25).reverse().map((h) => ({ ...h, once: Math.round((n - h.t) / 1000) })),
+      });
+    }
+    return new Response('yok', { status: 404 });
+  }
+}
+
+// Worker tarafı: /api/canli → DO (konum Cloudflare'in istek bilgisinden; IP saklanmaz)
+export async function canliOlay(req, env) {
+  if (req.method !== 'POST' || !env.CANLI) return new Response(null, { status: 204 });
+  let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return new Response(null, { status: 204 }); }
+  const cf = req.cf || {};
+  v.geo = { sehir: cf.city || cf.region || null, ulke: cf.country || null, lat: cf.latitude ? +(+cf.latitude).toFixed(2) : null, lon: cf.longitude ? +(+cf.longitude).toFixed(2) : null };
+  if (/bot|crawl|spider|slurp|preview|headless/i.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
+  const stub = env.CANLI.get(env.CANLI.idFromName('tohumexpress'));
+  await stub.fetch('https://canli/olay', { method: 'POST', body: JSON.stringify(v) });
+  return new Response(null, { status: 204 });
+}
+export async function canliDurum(env) {
+  if (!env.CANLI) return { hata: 'canlı takip bağlı değil' };
+  const r = await env.CANLI.get(env.CANLI.idFromName('tohumexpress')).fetch('https://canli/durum');
+  return r.json();
+}
+
+// Arama motoru ve yapay zekâ botları (kullanıcı aracısından; doğrulanmış bot listesi değildir)
+const BOTLAR = [['Googlebot', /googlebot|google-inspectiontool|googleother/i], ['Google Ads', /adsbot-google|mediapartners-google/i], ['Bingbot', /bingbot|msnbot|bingpreview/i], ['YandexBot', /yandex(bot|images)/i],
+  ['Applebot', /applebot/i], ['DuckDuckBot', /duckduckbot/i], ['GPTBot (OpenAI)', /gptbot|chatgpt-user|oai-searchbot/i], ['ClaudeBot (Anthropic)', /claudebot|claude-user|claude-searchbot|anthropic-ai/i],
+  ['PerplexityBot', /perplexitybot|perplexity-user/i], ['Facebook', /facebookexternalhit|meta-externalagent/i], ['AhrefsBot', /ahrefsbot/i], ['SemrushBot', /semrushbot/i], ['Diğer bot', /bot|crawl|spider|slurp/i]];
+export function botAdi(ua) { for (const [ad, re] of BOTLAR) if (re.test(ua || '')) return ad; return null; }
+export function botKaydet(env, ctx, ua, yol, durum) {
+  const bot = botAdi(ua); if (!bot || !env.CANLI || !ctx) return;
+  ctx.waitUntil(env.CANLI.get(env.CANLI.idFromName('tohumexpress')).fetch('https://canli/bot', { method: 'POST', body: JSON.stringify({ bot, yol: String(yol).slice(0, 200), durum }) }).catch(() => {}));
+}
+export async function botOzet(env, urller) {
+  if (!env.CANLI) return { hata: 'bağlı değil' };
+  const B = await (await env.CANLI.get(env.CANLI.idFromName('tohumexpress')).fetch('https://canli/botlar')).json();
+  const yollar = urller.map((u) => new URL(u).pathname + new URL(u).search);
+  const g = (y) => B.sayfa[y] || {};
+  return {
+    gunluk: B.gun, son: B.son.slice(-50).reverse(),
+    sayfalar: yollar.map((y) => ({ yol: y, google: g(y).Googlebot || null, bing: g(y).Bingbot || null, ai: Math.max(0, ...['GPTBot (OpenAI)', 'ClaudeBot (Anthropic)', 'PerplexityBot'].map((b) => g(y)[b] || 0)) || null, son: Math.max(0, ...Object.values(g(y))) || null })),
+    taranmayan: yollar.filter((y) => !g(y).Googlebot).length, toplam: yollar.length,
+  };
+}
