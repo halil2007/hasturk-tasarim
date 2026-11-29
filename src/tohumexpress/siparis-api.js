@@ -95,3 +95,21 @@ export async function siparisApi(req, env, p, BASE, j, ctx) {
   await olayYay(env, ctx, 'order.updated', siparisDisa(o));
   return j({ data: siparisDisa(o) });
 }
+
+// "Gelince haber ver": stokta olmayan ürün için e-posta + açık onay. KV: "haber:<slug>" → [{ e, v, t }]
+export async function stokBildirim(req, env, j) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const e = metin(v.eposta, 160).toLocaleLowerCase('tr'), [slug, secenek] = metin(v.urun, 200).split('|');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return j({ hata: 'Geçerli bir e-posta adresi girin.' }, 422);
+  if (v.onay !== true) return j({ hata: 'Devam etmek için onay kutusunu işaretleyin.' }, 422);
+  if (!/^[a-z0-9-]{3,}$/.test(slug || '')) return j({ hata: 'ürün' }, 422);
+  const k = 'haber:' + slug, L = (await env.SIPARIS.get(k, 'json')) || [];
+  if (!L.some((x) => x.e === e && (x.v || '') === (secenek || ''))) { L.push({ e, v: secenek || '', t: new Date().toISOString(), onay: 'Stok bildirimi aydınlatma metni onaylandı' }); await env.SIPARIS.put(k, JSON.stringify(L.slice(-500))); }
+  return j({ ok: true });
+}
+export async function stokBildirimListe(env) {
+  const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'haber:', cursor: c }); ad.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
+  return (await Promise.all(ad.map(async (k) => ({ slug: k.slice(6), talepler: (await env.SIPARIS.get(k, 'json')) || [] })))).filter((x) => x.talepler.length);
+}

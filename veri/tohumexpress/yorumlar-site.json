@@ -1,27 +1,83 @@
 {
-"turuncu-salkim-domates-ata-tohumu-50-adet": [
+"solucan-gubreli-sebze-topragi": [
 {
-"y": 1,
-"b": "Fiyat çok yüksek",
-"m": "19.04.2026 tarihinde \"aynı ürünü\" 24,90 TL'ye aldım. Şu an çimlendirme için ekim yaptım.",
-"t": "2026-04-22",
-"k": "Müşteri",
+"y": 5,
+"b": null,
+"m": "tohumlarım çok hızlı filiz verdi sayesinde",
+"t": "2026-06-26",
+"k": "H. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Çok güzel toprak domateslerim canlandı teşekkürler",
+"t": "2026-06-10",
+"k": "D. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Çok hızlı teslim edildi. Hediyeler için ayrıca teşekkür ederim.",
+"t": "2026-05-03",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Rengi ve dokusu toprağın kalitesini hemen belli ediyor. Ne çok çamurlaşıyor ne de suyu hemen aşağı sızdırıyor, tam kararında.",
+"t": "2026-03-30",
+"k": "N. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "ürün elime ulaştı gayet güzel tşkler",
+"t": "2026-03-30",
+"k": "G. B.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-08-09",
-"k": "A. N.",
+"t": "2026-09-29",
+"k": "B. K.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-07-11",
-"k": "A. B.",
+"t": "2026-08-02",
+"k": "N. İ.",
+"a": 1
+},
+{
+"y": 4,
+"b": null,
+"m": null,
+"t": "2026-07-29",
+"k": "Ö. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-07",
+"k": "A. V.",
 "a": 1
 },
 {
@@ -29,7 +85,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-26",
-"k": "E. A.",
+"k": "A. S.",
 "a": 1
 },
 {
@@ -37,7 +93,23 @@
 "b": null,
 "m": null,
 "t": "2026-06-26",
-"k": "E. Y.",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-14",
+"k": "S. M.",
 "a": 1
 },
 {
@@ -45,7 +117,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "B. G.",
+"k": "M. A.",
 "a": 1
 },
 {
@@ -53,7 +125,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "S. A.",
+"k": "İ. K.",
 "a": 1
 },
 {
@@ -61,7 +133,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "S. K.",
+"k": "Y. K.",
 "a": 1
 },
 {
@@ -69,7 +141,15 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "M. Ç.",
+"k": "S. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "G. U.",
 "a": 1
 },
 {
@@ -84,8 +164,56 @@
 "y": 5,
 "b": null,
 "m": null,
+"t": "2026-06-06",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "N. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
 "t": "2026-05-06",
-"k": "S. K.",
+"k": "M. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "F. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. S.",
 "a": 1
 },
 {
@@ -93,7 +221,39 @@
 "b": null,
 "m": null,
 "t": "2026-05-03",
-"k": "T. G.",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-28",
+"k": "C. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "Ç. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "G. C.",
 "a": 1
 },
 {
@@ -109,7 +269,7 @@
 "b": null,
 "m": null,
 "t": "2026-04-16",
-"k": "L. K.",
+"k": "T. E.",
 "a": 1
 },
 {
@@ -117,7 +277,659 @@
 "b": null,
 "m": null,
 "t": "2026-04-16",
-"k": "S. C.",
+"k": "G. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-05",
+"k": "Ş. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-26",
+"k": "Z. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-24",
+"k": "F. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-07",
+"k": "A. K.",
+"a": 1
+}
+],
+"hindistan-cevizi-torfu-tablet-cocopeat-12-adet": [
+{
+"y": 5,
+"b": "kirli",
+"m": "katkısız olduğu için salyangozumun terraryumunda kullanıcağım.",
+"t": "2026-08-05",
+"k": "Müşteri",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Tohum ekiminde kullandım, suyu görünce güzelce şişti ve kullanıma hazır hâle geldi. Oldukça pratik,",
+"t": "2026-07-16",
+"k": "K. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "tohum ekmek için çok pratik",
+"t": "2026-07-07",
+"k": "Z. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-01",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "A. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "G. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "Y. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-10",
+"k": "T. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-07",
+"k": "A. K.",
+"a": 1
+}
+],
+"premium-ithal-torf-vermikulitli-ozel-karisim": [
+{
+"y": 5,
+"b": null,
+"m": "Kargo çok hızlı geldi paketlemesi sağlamdı",
+"t": "2026-03-24",
+"k": "E. Ö.",
+"a": 1
+},
+{
+"y": 2,
+"b": null,
+"m": null,
+"t": "2026-03-19",
+"k": "M. E.",
+"a": 1
+}
+],
+"hg-premium-fide-topragi": [
+{
+"y": 5,
+"b": null,
+"m": "Tam istediğim gibi çok işime yaradı teşekkürler",
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "tertemiz kaliteli bir toprak",
+"t": "2026-04-16",
+"k": "V. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Aldığım en iyi ürün.",
+"t": "2026-03-26",
+"k": "Ş. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kargolama özenliydi, paket sapasağlam geldi. Toprağın kalitesi elinize alır almaz belli oluyor, taşlaşma veya çamurlaşma yapmıyor. Balkon bahçeciliği yapanlar gönül rahatlığıyla alabilir.",
+"t": "2026-03-20",
+"k": "İ. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "O. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "Y. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-24",
+"k": "B. Ş.",
+"a": 1
+}
+],
+"organik-toprak": [
+{
+"y": 5,
+"b": null,
+"m": "çok beğendim",
+"t": "2026-07-31",
+"k": "C. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "güzel",
+"t": "2026-06-26",
+"k": "Ş. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok kaliteli toprak harika paketleme çok teşekkür ederim",
+"t": "2026-05-09",
+"k": "F. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürünü henüz kullanmadım ancak toprağın kalitesi gayet iyi duruyor paketleme çok sağlamdı",
+"t": "2026-03-30",
+"k": "N. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Evdeki salon bitkilerim için denemek istedim ve sonuç gerçekten inanılmaz. Toprağı değiştirdikten kısa bir süre sonra yapraklar çok daha canlı ve parlak çıkmaya başladı, bitkilerim resmen coştu.Ayrıca paketlemeside çok sağlamdı sorunsuz bir şekilde elime ulaştı",
+"t": "2026-03-24",
+"k": "L. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "Y. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-24",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "R. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "Ö. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "N. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "N. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-07",
+"k": "N. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. V.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "İ. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "N. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "D. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "F. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "A. V.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "G. I.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "G. E.",
+"a": 1
+}
+],
+"tarim-perliti-200-lt": [
+{
+"y": 5,
+"b": null,
+"m": "Hızlı kargo",
+"t": "2026-03-30",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "sorunsuz elime ulaştı",
+"t": "2026-03-27",
+"k": "E. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Sürekli kullandığım bir ürün, fiyatı piyasaya göre gayet uygun. Çelik köklendirme işlemlerinde fire oranımı epey düşürdü. Gönül rahatlığıyla alabilirsiniz.",
+"t": "2026-03-26",
+"k": "O. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "C. Ş.",
+"a": 1
+}
+],
+"kati-solucan-gubresi-20-kg": [
+{
+"y": 5,
+"b": null,
+"m": "Ürünü çok beyendim 2 inci sipariṣimida verdim çok tesekur eder basarilar dilerim",
+"t": "2026-07-12",
+"k": "P. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Bütün bitkiler için çok yararlı bir gübre, hem balkon hem bahçedeki ağaçların sağlığına ona borçluyuz",
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Güzel paketleme sağlam geldi",
+"t": "2026-05-12",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Çok memnun kaldım tavsiye olunur. Gönül rahatlığı ile alabilirsiniz",
+"t": "2026-05-12",
+"k": "B. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Etkisi gayet hızlı … fideler canlandı ve hızlı büyüdü hastalıklara karşı dayanıklı hale geldi",
+"t": "2026-05-10",
+"k": "B. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Soruma çok süratli ve dolu dolu geri bildirimler, süratli, kaliteli ve hasarsız teslimat. Çok kaliteli bir ürün ile yanında nazik düşünülmüş hediyeler. Çok teşekkür ederim.",
+"t": "2026-05-03",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Yıllardır bu markayı kullanıyorum,gözünüz kapalı alın, ne sinek ne hastalık var. Arada başka marka denemelerim oldu , hep pişmanlık.",
+"t": "2026-03-26",
+"k": "D. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "U. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "Ü. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "M. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-11",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "D. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "O. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "M. T.",
 "a": 1
 }
 ],
@@ -165,14 +977,6 @@
 {
 "y": 5,
 "b": null,
-"m": "Ürün hakkında memnun kaldım yanında gönderdiğiniz hediyeler için ayrıca teşekkür ederim.",
-"t": "2026-05-12",
-"k": "H. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
 "m": "O kadar iyi bir karışım ki gerçekten çok memnun kaldım 2.siparişimi bile verdim ertesi gün",
 "t": "2026-05-12",
 "k": "T. E.",
@@ -184,6 +988,14 @@
 "m": "Çok güzel bir ürün hızlı elime ulaştı teşekkür ederim",
 "t": "2026-05-12",
 "k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün hakkında memnun kaldım yanında gönderdiğiniz hediyeler için ayrıca teşekkür ederim.",
+"t": "2026-05-12",
+"k": "H. N.",
 "a": 1
 },
 {
@@ -303,6 +1115,22 @@
 "b": null,
 "m": null,
 "t": "2026-06-26",
+"k": "Y. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "Ö. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
 "k": "T. Y.",
 "a": 1
 },
@@ -318,16 +1146,8 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "Y. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "Ö. A.",
+"t": "2026-06-16",
+"k": "E. Ö.",
 "a": 1
 },
 {
@@ -350,56 +1170,8 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-16",
-"k": "E. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
 "t": "2026-06-15",
 "k": "D. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "T. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "C. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "H. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. U.",
 "a": 1
 },
 {
@@ -462,6 +1234,46 @@
 "y": 5,
 "b": null,
 "m": null,
+"t": "2026-06-10",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "C. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "H. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
 "t": "2026-06-06",
 "k": "T. T.",
 "a": 1
@@ -503,14 +1315,6 @@
 "b": null,
 "m": null,
 "t": "2026-05-06",
-"k": "G. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
 "k": "O. A.",
 "a": 1
 },
@@ -528,6 +1332,14 @@
 "m": null,
 "t": "2026-05-06",
 "k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. S.",
 "a": 1
 },
 {
@@ -683,6 +1495,3554 @@
 "a": 1
 }
 ],
+"arzuman-hercai-menekse-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-kadife-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ç. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-karagoz-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ç. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-portakal-nergisi-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "T. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"altinvadi-sirik-domates-tohumu-5-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "F. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"altinvadi-cherry-domates-tohumu-5-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"altinvadi-salatalik-tohumu-sirik-f1-5-gr": [
+{
+"y": 5,
+"b": null,
+"m": "çok kısa sürede filizlendi teşekkür ederim",
+"t": "2026-07-07",
+"k": "Ö. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "S. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-tatli-kil-biber-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-09",
+"k": "A. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "F. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"arzuman-aci-kil-biber-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": "Paketleme ve kargo konusunda hiçbir problem yaşamadım. Ürünler elime eksiksiz ulaştı. Ayrica tohumlarin yanında gönderdiğiniz hediyede çok mutlu etti. Teşekkür ederim.",
+"t": "2026-08-09",
+"k": "A. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-rota-roka-tohumu-25-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-01",
+"k": "T. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-yesim-semizotu-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": "ekimini yaptık hasada geldi çok güzel tavsiye ederim",
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "H. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "S. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"arzuman-helen-tere-tohumu-25-gr": [
+{
+"y": 5,
+"b": null,
+"m": "Hepsini eksiksiksiz göndermişler gönül rahatlığıyla alabilirsiniz",
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "G. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ş. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "G. K.",
+"a": 1
+}
+],
+"guzelbahce-ithal-torf-genel-kullanim": [
+{
+"y": 5,
+"b": null,
+"m": "Çok güzel bir ürün hızlı elime ulaştı teşekkür ederim",
+"t": "2026-05-12",
+"k": "M. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Rengi ve dokusu gayet güzel",
+"t": "2026-03-30",
+"k": "F. F.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-15",
+"k": "H. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "Ş. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "D. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "H. I.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "G. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "D. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "B. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "L. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-28",
+"k": "Y. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "H. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "S. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "H. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-09",
+"k": "Y. Y.",
+"a": 1
+}
+],
+"hg-vermikulit": [
+{
+"y": 5,
+"b": null,
+"m": "Hızlı teslimat. Tüm sebze fide ve meyve ağaçlarımız için besleyici",
+"t": "2026-08-02",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kendi kaktüs ve sukulent karışımımı yapmak için aldım çok memnunum oldukça hızlı geldi.",
+"t": "2026-05-09",
+"k": "I. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Z. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "A. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-18",
+"k": "C. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "T. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "N. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "L. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "F. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "E. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "D. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "P. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "B. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "M. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "S. Ş.",
+"a": 1
+}
+],
+"arzuman-nane-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "E. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-14",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "H. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "S. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"sahnali-aci-sivri-biber-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"arzuman-cengelkoy-hiyar-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": "İki gün içerisinde filizlendi çok iyi gerçekten",
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-09",
+"k": "A. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "G. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "T. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ş. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"arzuman-mazamort-ucburun-biber-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"altinvadi-beyaz-lahana-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"altinvadi-pazi-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "B. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"arzuman-tatli-misir-tohumu-25-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "M. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-03-30",
+"k": "İ. N.",
+"a": 1
+}
+],
+"cocopeat-hindistan-cevizi-torfu-5-kg": [
+{
+"y": 5,
+"b": null,
+"m": "Saksı çıçeklerimin tamamını değiştirdikten sonra öğrendim ki, tek başına kullanılırsa bitkiyi beslemezmiş, mutlaka başka bileşenlerde eklemek gerekirmiş. Ancak ürünün su tutuşu mükemmel.",
+"t": "2026-08-20",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Geçen kış sebzeliklerin için kullandım Bu yaz mevsiminde hem toprağımı yumuşattı hem verimi artırdı",
+"t": "2026-08-20",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok güzel uzun zamandır kullanıyorum tavsiye ediyorum",
+"t": "2026-08-20",
+"k": "V. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "mükemmel parçalandı",
+"t": "2026-08-02",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Süper toprak tavsiye ederim",
+"t": "2026-07-31",
+"k": "İ. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "very good product",
+"t": "2026-07-16",
+"k": "M. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "hemen kabardı çok iyi",
+"t": "2026-07-11",
+"k": "A. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "süper bir ürün",
+"t": "2026-06-26",
+"k": "O. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Çok kaliteli",
+"t": "2026-06-26",
+"k": "H. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Parça parça kesip, ılık su ile çözdürdüm.Normal torf, perlit ve elenmiş bahçe toprağı ile eşit oranlarda karıştırarak, maydonoz, nane, tere, roka, soğan, sarımsak ektim. O kadar hızlı büyüyorlar ki, şaştım kaldım. Teşekkürler.",
+"t": "2026-06-26",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "20 lt su ekleyerek kullanıma hazır hale geldi mükemmel çoğaldı",
+"t": "2026-06-26",
+"k": "K. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Yükseltilmiş bahçede toprak karışımı olarak kullandım ve yorum yapmak icin sonucu gözlemlemeyi bekledim. Beklediğimden cok daha iyi performans verdi. kesinlikle bahce toprağına karışım yapılmalı",
+"t": "2026-06-10",
+"k": "H. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün paketleme iyi ilk defa kullanıcam memnun kalırsam tekrar sipariş vermeyi düşünüyorum.",
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "harika bir ürün bitkilerin ve tohumların kökünü sıkıştırmadigi için kök salma kolaylaşıyor",
+"t": "2026-06-10",
+"k": "D. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "merhaba,kargom geldi harika ve tertemiz paketledohiniznjcin çok teşekkür ederim.Ciceklerimi ve domatesimi ekecegim.perlit ,torf ve toprak ile karışım sağlayacağım.İlk defa deneyecgim Çok heyecanlıyım.Guncelleyecegim.sonucta🌹",
+"t": "2026-06-10",
+"k": "S. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Bundan sonra başka ürün kullamacağımı sanmıyorum. Benim taş gibi toprağımı, biraz perlit ve solucan gübresiyle birleşip mükemmel bahçe toprağı yaptı.",
+"t": "2026-05-12",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün resimdeki gibi geldi. Miktarı iyi gözüküyor. Paketleme iyi. 2. Kez sipariş edicem aynı ürünü. İlgililere teşekkür ederim.",
+"t": "2026-05-12",
+"k": "O. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün paketleme iyi ilk defa kullanıcam memnun kalırsam tekrar sipariş vermeyi düşünüyorum.",
+"t": "2026-05-12",
+"k": "Z. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "gerçekten de küçücük blok bir çuval oldu, kaliteli ürün",
+"t": "2026-05-12",
+"k": "V. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "bitkilerimm için çok iyigeldi",
+"t": "2026-05-12",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün çok güzel üzerine su dökülünce o kadar çok çoğaldı ki bir daha sipariş vericem çok bereketli",
+"t": "2026-05-09",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "30 litre su ile 70 litre cocopeat elde ediliyor",
+"t": "2026-04-29",
+"k": "O. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Bu gün elime geçti,çok ilginç, küçük bir parçası bile ıslanınca şişiyor kıvamlı toprak haline geliyor.çiçeklerimin toprağını yeniledim.bekliyeceğim sonucu",
+"t": "2026-04-27",
+"k": "Ç. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Beklediğim gibi geldi",
+"t": "2026-04-27",
+"k": "S. Ü.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kaçıncı paketimiz bilmiyorum, çoğu bitkimiz seviyor (90 küsur bitkimiz var güvenebilirsiniz), sevmeyenin de toprak türü bu değil ondan. Çok güzel memnunum",
+"t": "2026-04-27",
+"k": "P. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Daha önce Kokopit kullandim ve fayda,avantajını biliyorum.Bu gelen üründe benzer ve güzel bir ürün bellı,ambalajı gayet güzel.Haftasonu köyde kullanmayı düşünüyorum.Kokopit Perlitle harmanlayıp kullanmayı planladim.Çelik koklendirme,fide,tohum yetiştirmek isteyene öneririm,Perlitle birlikte daha faydalı kök gelişimi için.Tşk ederim",
+"t": "2026-04-16",
+"k": "H. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün beklediğimden çok güzel",
+"t": "2026-04-09",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-11-05",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-29",
+"k": "C. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-23",
+"k": "B. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-23",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Z. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "F. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Ş. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Z. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "Ç. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-16",
+"k": "E. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "A. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "F. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "S. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-25",
+"k": "C. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-18",
+"k": "V. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "H. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "N. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "H. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "C. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "H. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "T. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "I. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. S.",
+"a": 1
+},
+{
+"y": 4,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "D. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "H. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "F. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-04",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "R. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "İ. A.",
+"a": 1
+}
+],
+"cifteler-biberi-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "K. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "L. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "S. C.",
+"a": 1
+}
+],
+"turuncu-salkim-domates-ata-tohumu-50-adet": [
+{
+"y": 1,
+"b": "Fiyat çok yüksek",
+"m": "19.04.2026 tarihinde \"aynı ürünü\" 24,90 TL'ye aldım. Şu an çimlendirme için ekim yaptım.",
+"t": "2026-04-22",
+"k": "Müşteri",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-09",
+"k": "A. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "G. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "T. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "K. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "L. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "S. C.",
+"a": 1
+}
+],
+"yuvarlak-vakum-saksi-13-x-10-5-cm-1": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "V. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "K. Ö.",
+"a": 1
+}
+],
+"altinvadi-salatalik-tohumu-beith-alpha-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "İ. A.",
+"a": 1
+}
+],
+"hg-fidan-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "H. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "F. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "F. G.",
+"a": 1
+}
+],
+"topak-patlican-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "L. K.",
+"a": 1
+}
+],
+"hg-kil-bilyesi": [
+{
+"y": 5,
+"b": null,
+"m": "Ürünüm hızla elime ulaştı. Hediye için teşekkür ederim. Paketleme gayet özenli yapılmıştı.",
+"t": "2026-05-09",
+"k": "I. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "H. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-14",
+"k": "C. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "M. D.",
+"a": 1
+}
+],
+"ayas-beyaz-bodur-domates-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": "tohumlar yeni tarhli. hemen   gönderdiler işallah  memnun kalırız",
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-11-04",
+"k": "K. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "Y. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "Y. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. P.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "T. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-16",
+"k": "S. C.",
+"a": 1
+}
+],
+"arzuman-mor-reyhan-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "G. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-01",
+"k": "T. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ç. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "S. Ö.",
+"a": 1
+}
+],
+"arzuman-giant-italiana-maydanoz-tohumu-25-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "U. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "S. Ö.",
+"a": 1
+}
+],
+"arzuman-dereotu-derem-tohumu-25-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-01",
+"k": "T. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "S. Ö.",
+"a": 1
+}
+],
+"yuka-yucca-topragi-ozel-karisim": [
+{
+"y": 5,
+"b": null,
+"m": "hızlı geldi paketleme özenliydi",
+"t": "2026-09-13",
+"k": "T. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok beğendim",
+"t": "2026-06-26",
+"k": "K. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "mükemmel",
+"t": "2026-06-26",
+"k": "Z. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "dokusu ve kalitesi güzel duruyor",
+"t": "2026-06-23",
+"k": "M. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Siparişi verirken emin olamamıştım fakat toprağın yapısı, dokusu ve kalitesi harika. Bitkilerim için çok verimli oldu, arayışta olan herkese kesinlikle öneririm.",
+"t": "2026-04-19",
+"k": "O. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-11-01",
+"k": "E. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "S. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-23",
+"k": "I. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "Z. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "K. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "T. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "K. G.",
+"a": 1
+},
+{
+"y": 1,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "Z. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. U.",
+"a": 1
+}
+],
+"hg-kumkuat-kamkat-topragi-ozel-karisim": [
+{
+"y": 5,
+"b": "Güzel",
+"m": "Henüz yeni kullandim guzel iyi bir karışım",
+"t": "2026-07-13",
+"k": "A. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-13",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "P. P.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "Y. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-28",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-19",
+"k": "B. Ö.",
+"a": 1
+}
+],
+"arzuman-lavanta-tohumu-100-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-14",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "H. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "Z. T.",
+"a": 1
+}
+],
+"tarim-perliti": [
+{
+"y": 5,
+"b": null,
+"m": "köklendirme için aldım işe yarıyor",
+"t": "2026-05-12",
+"k": "H. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Gelir gelmez toprak değişimi yaptım bitkilerine. Cocopeat, perlit, vermikülit, torf kattım. 2 hafta oldu yeni yapraklar, yeni dallar vermeye başladı bitkilerim. Tavsiye ederim❤️",
+"t": "2026-05-09",
+"k": "I. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "H. F.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Z. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-16",
+"k": "K. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "N. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "H. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "C. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "C. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "D. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "N. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "L. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "M. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "E. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Y. I.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "A. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "P. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "Y. G.",
+"a": 1
+}
+],
+"arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-05",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "E. D.",
+"a": 1
+}
+],
+"arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-27",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "A. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-04-27",
+"k": "E. D.",
+"a": 1
+}
+],
 "leonardit-organik-toprak-duzenleyici": [
 {
 "y": 5,
@@ -777,7 +5137,7 @@
 "b": null,
 "m": null,
 "t": "2026-08-08",
-"k": "M. A.",
+"k": "D. A.",
 "a": 1
 },
 {
@@ -785,7 +5145,7 @@
 "b": null,
 "m": null,
 "t": "2026-08-08",
-"k": "D. A.",
+"k": "M. A.",
 "a": 1
 },
 {
@@ -834,30 +5194,6 @@
 "m": null,
 "t": "2026-06-15",
 "k": "K. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "N. O.",
 "a": 1
 },
 {
@@ -914,6 +5250,30 @@
 "m": null,
 "t": "2026-06-10",
 "k": "İ. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "N. O.",
 "a": 1
 },
 {
@@ -1013,117 +5373,29 @@
 "a": 1
 }
 ],
-"solucan-gubreli-sebze-topragi": [
+"arzuman-petunya-boru-cicegi-tohumu-100-adet": [
 {
 "y": 5,
 "b": null,
-"m": "tohumlarım çok hızlı filiz verdi sayesinde",
-"t": "2026-06-26",
-"k": "H. A.",
+"m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
-"m": "Çok güzel toprak domateslerim canlandı teşekkürler",
+"m": null,
 "t": "2026-06-10",
-"k": "D. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Çok hızlı teslim edildi. Hediyeler için ayrıca teşekkür ederim.",
-"t": "2026-05-03",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Rengi ve dokusu toprağın kalitesini hemen belli ediyor. Ne çok çamurlaşıyor ne de suyu hemen aşağı sızdırıyor, tam kararında.",
-"t": "2026-03-30",
-"k": "N. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "ürün elime ulaştı gayet güzel tşkler",
-"t": "2026-03-30",
-"k": "G. B.",
+"k": "E. E.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-09-29",
-"k": "B. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "N. İ.",
-"a": 1
-},
-{
-"y": 4,
-"b": null,
-"m": null,
-"t": "2026-07-29",
-"k": "Ö. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-10",
-"k": "A. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-07",
-"k": "A. V.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "D. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-14",
-"k": "S. M.",
+"t": "2026-06-10",
+"k": "A. K.",
 "a": 1
 },
 {
@@ -1138,8 +5410,26 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-10",
-"k": "İ. K.",
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-05",
+"k": "S. A.",
+"a": 1
+}
+],
+"arzuman-cilek-tohumu-100-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "T. O.",
 "a": 1
 },
 {
@@ -1147,7 +5437,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "Y. K.",
+"k": "S. B.",
 "a": 1
 },
 {
@@ -1155,7 +5445,75 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "S. G.",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. T.",
+"a": 1
+}
+],
+"altinvadi-toros-sus-biberi-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ç. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"altinvadi-karagoz-kadife-cicegi-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "T. O.",
 "a": 1
 },
 {
@@ -1163,55 +5521,289 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "G. U.",
+"k": "R. A.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-06",
-"k": "G. Ö.",
+"t": "2026-06-10",
+"k": "A. E.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-06",
-"k": "D. D.",
+"t": "2026-06-10",
+"k": "M. B.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
+"t": "2026-06-10",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ç. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+}
+],
+"limon-agaci-topragi-ozel-organik-karisim": [
+{
+"y": 5,
+"b": null,
+"m": "2. siparişim teşekkürler",
+"t": "2026-08-02",
+"k": "O. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "güzel paketlenmişti hızlı geldi",
+"t": "2026-07-31",
+"k": "T. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kısa sürede elime ulaştı. Limon ağacım ile buluştursum. Sonucu merakla bekliyorum",
+"t": "2026-06-26",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çekirdekler çok hızlı çıktı",
+"t": "2026-06-10",
+"k": "F. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kargom çok hızlı elime ulaştı ve paketleme gayet özenliydi. Ürünün içeriği gerçekten çok zengin ve kaliteli, dokusundan organik olduğu hemen anlaşılıyor. Saksı değişimi sırasında kullandım, limon fidanımın kökleri bu hafif asidik yapıya çok hızlı uyum sağladı.",
 "t": "2026-05-12",
-"k": "N. G.",
+"k": "B. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "kaliteli çok beğendim.",
+"t": "2026-05-06",
+"k": "M. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-05-06",
-"k": "T. K.",
+"t": "2026-10-23",
+"k": "A. Ş.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-05-06",
-"k": "G. S.",
+"t": "2026-10-13",
+"k": "U. Y.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-05-06",
-"k": "M. M.",
+"t": "2026-09-18",
+"k": "C. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-02",
+"k": "S. V.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "E. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "A. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "B. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "B. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-14",
+"k": "T. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "Y. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "A. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "P. P.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. A.",
 "a": 1
 },
 {
@@ -1227,14 +5819,556 @@
 "b": null,
 "m": null,
 "t": "2026-05-06",
-"k": "F. E.",
+"k": "B. Ö.",
+"a": 1
+}
+],
+"akilli-toprak-organik-bitki-topragi": [
+{
+"y": 4,
+"b": null,
+"m": "Sardunyalarımın toprak bakımını yeni yaptım, gelişim hakkında henüz birşey söyleyemem ama itinalı ambalaj kaliteli malzeme olması nedeniyle tavsiye ediyorum.Ayrıca kargom ek gönderdiğiniz hediye için teşekkür ederim",
+"t": "2026-09-27",
+"k": "B. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "hızlı geldi teşekkürler",
+"t": "2026-07-01",
+"k": "A. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "severek kullanıyorum 3. siparişim",
+"t": "2026-06-26",
+"k": "Ö. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": "Teşekkür ederim",
+"m": "Bu üçüncü sipariş verişim üçü de akşamına kargoya verildi korkarak sipariş vermiştim ama beni utandırdı lar her çeşit kaliteli toprak var gönül rahatlığıyla alışveriş yapabilirsiniz firmaya çalışanlara çok teşekkür ediyorum kolaylıklar diliyorum",
+"t": "2026-06-26",
+"k": "A. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok sevdim",
+"t": "2026-06-26",
+"k": "E. A.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-05-03",
+"t": "2026-10-02",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-28",
+"k": "H. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-08",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "H. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "G. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "E. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "I. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "F. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "F. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "F. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. Ö.",
+"a": 1
+}
+],
+"hg-cicek-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "R. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-23",
+"k": "B. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. T.",
+"a": 1
+}
+],
+"yaban-mersini-ve-ortanca-topragi": [
+{
+"y": 5,
+"b": null,
+"m": "yaban mersinime uyguladım görünümü dokusu güzel mersinlerimede iyi geleceğini düşünüyorum pH seviyesi denildiği gibi bitkiye uygun",
+"t": "2026-08-02",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok çok iyi",
+"t": "2026-07-10",
+"k": "Y. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "toprağı kullanalı 1 hafta oldu ancak şimdiden etkisini gösterdi",
+"t": "2026-07-07",
+"k": "H. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "arkadaşımın tavsiyesi üzerine almıştım gerçekten çok güzel bir ürünmüşpaketlemesi sağlam yapılmıştı ve çok hızlı şekilde teslim edildi",
+"t": "2026-07-07",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "daha öncesinde başka markaların ürünlerini kullandım ancak hiçbir işe yaramamıştı ve ne oldukları belli değildi bu ürünün hem dokusu çok güzel hemde kısa sürede yaban mersini fidanlarıma etkisini gösterdi teşekkür ederim",
+"t": "2026-06-26",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "3. defa sipariş veriyorum çok memnunum",
+"t": "2026-06-26",
+"k": "B. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "hızlıca geldi görünümü ve dokusu çok iyi",
+"t": "2026-06-15",
+"k": "C. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "kaliteli",
+"t": "2026-06-15",
+"k": "S. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "etkli bir toprağa benziyor",
+"t": "2026-06-10",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Oldukca memnun kaldik, hizlica kargolandi. Eksiksiz ulasti ve toprak kalitesi bitki yetistirmek icin harika. Tavsiye ederim.",
+"t": "2026-06-10",
+"k": "G. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "güzel bir toprak",
+"t": "2026-06-06",
+"k": "K. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Harika bir karışım. İçeriğindeki organik maddelerin ve pH dengesinin çok iyi ayarlandığı belli oluyor. Kargo çok hızlı geldi ve ürün zarar görmeden elime ulaştı. Asidik toprak seven bitkileriniz varsa gönül rahatlığıyla tercih edebilirsiniz.",
+"t": "2026-05-10",
+"k": "E. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Saksı değişimi yaparken ortancalarım için kullandım. Toprağın yapısı harika, bitkim hiç strese girmeden yeni yapraklar vermeye başladı.",
+"t": "2026-05-10",
+"k": "G. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Mükemmel bir toprak karışımı.",
+"t": "2026-05-10",
+"k": "T. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "dokusu kalitesi mükemmel kesinlikle herkese tavsiye ederim",
+"t": "2026-05-09",
+"k": "D. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "S. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-28",
+"k": "H. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-13",
+"k": "C. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-11",
+"k": "S. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-08",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-01",
+"k": "B. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-23",
+"k": "Y. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-23",
+"k": "V. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "O. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "C. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "R. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "L. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "Ş. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "H. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "O. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-29",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 4,
+"b": null,
+"m": null,
+"t": "2026-07-24",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
 "k": "A. K.",
 "a": 1
 },
@@ -1242,71 +6376,937 @@
 "y": 5,
 "b": null,
 "m": null,
+"t": "2026-06-26",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-23",
+"k": "A. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-20",
+"k": "Ö. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "E. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "K. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "F. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "C. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-21",
+"k": "Y. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
 "t": "2026-05-03",
-"k": "S. S.",
+"k": "O. T.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-28",
-"k": "C. K.",
+"t": "2026-05-01",
+"k": "E. E.",
+"a": 1
+}
+],
+"hg-asidik-torf": [
+{
+"y": 5,
+"b": "Paketleme iyi gönderim iyi ürün iyi",
+"m": "Tavsiye ederim.",
+"t": "2026-10-22",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Yapısı dokusu tam istediğim gibi yaban mersinlerimde kullanıcam teşekkürler",
+"t": "2026-07-16",
+"k": "V. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "ph oranı denildiği gibi geldi yapısı ve kaliteside çok güzel",
+"t": "2026-07-07",
+"k": "Z. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok kaliteli",
+"t": "2026-07-07",
+"k": "N. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "tam istediğim gibi",
+"t": "2026-07-01",
+"k": "O. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "tam istediğim gibi geldi teşekkürler",
+"t": "2026-06-26",
+"k": "Y. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "kaliteli çok beğendim.",
+"t": "2026-05-06",
+"k": "Y. I.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-27",
-"k": "Ç. K.",
+"t": "2026-10-23",
+"k": "M. K.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-19",
-"k": "G. C.",
+"t": "2026-09-28",
+"k": "E. A.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-16",
-"k": "K. Ö.",
+"t": "2026-08-20",
+"k": "A. P.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-16",
-"k": "T. E.",
+"t": "2026-08-20",
+"k": "A. A.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-16",
-"k": "G. E.",
+"t": "2026-08-08",
+"k": "A. Z.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-16",
-"k": "D. D.",
+"t": "2026-08-08",
+"k": "U. E.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-05",
+"t": "2026-08-02",
+"k": "S. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-01",
+"k": "R. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-19",
+"k": "S. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "S. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "N. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "E. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-21",
+"k": "Y. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Ş. E.",
+"a": 1
+}
+],
+"arzuman-ince-yaprak-maydanoz-tohumu-25-gr": [
+{
+"y": 5,
+"b": null,
+"m": "Çimlenme gayet başarılı.",
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-01",
+"k": "T. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-14",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-21",
+"k": "Y. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-05",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"arzuman-nantes-havuc-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "O. K.",
+"a": 1
+}
+],
+"arom-dere-otu-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": "etkisini hemen gösterdi",
+"t": "2026-06-23",
+"k": "E. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"arzuman-bal-kabagi-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "M. T.",
+"a": 1
+}
+],
+"hg-cilek-topragi": [
+{
+"y": 5,
+"b": null,
+"m": "hemen etkisini gösterdi toprağın kalitesi ve yapısı çok iyi teşekkür ederim",
+"t": "2026-06-26",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "hediye için teşekkür ederiz",
+"t": "2026-05-09",
+"k": "Y. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "K. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "B. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "Y. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "R. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "Y. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "D. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "T. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "N. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "Y. I.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-04",
+"k": "O. M.",
+"a": 1
+}
+],
+"dsv-lippa-special-4s-cim-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": "yeni ektim bakalım nasıl olacak daha önce kullanmıştım çok memnun kalmıştım",
+"t": "2026-08-02",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Denemek için 1 kg aldım ama bahçem çok güzel oldu hemen büyük boylarını da sipariş ettim",
+"t": "2026-05-09",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-02",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-19",
+"k": "E. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "İ. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "F. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "B. B.",
+"a": 1
+}
+],
+"arzuman-papatya-tohumu-100-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "A. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "D. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+}
+],
+"genel-saksi-topragi-ozel-karisim": [
+{
+"y": 5,
+"b": null,
+"m": "başarılı",
+"t": "2026-07-11",
+"k": "İ. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
 "k": "Ş. S.",
 "a": 1
 },
@@ -1314,7 +7314,1655 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-03-26",
+"t": "2026-06-23",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "F. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-14",
+"k": "H. A.",
+"a": 1
+}
+],
+"hg-avokado-topragi-ozel-karisim": [
+{
+"y": 5,
+"b": "SÜPER",
+"m": "Firma yetkilisi çok ilgili ve çok güzel bir karışım gönderdi.",
+"t": "2026-07-14",
+"k": "T. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "hızlı ve sağlam geldi",
+"t": "2026-06-26",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-27",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "U. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-07",
+"k": "O. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "R. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "O. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. E.",
+"a": 1
+},
+{
+"y": 3,
+"b": null,
+"m": null,
+"t": "2026-05-20",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "D. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "N. D.",
+"a": 1
+}
+],
+"arzuman-beyaz-sakiz-kabak-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-21",
+"k": "Y. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. A.",
+"a": 1
+}
+],
+"fare-kulagi-tohumu-500-gr": [
+{
+"y": 5,
+"b": null,
+"m": "hızlı ve sağlam geldi",
+"t": "2026-06-26",
+"k": "G. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-22",
+"k": "Ö. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Z. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-31",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "C. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "E. T.",
+"a": 1
+},
+{
+"y": 4,
+"b": null,
+"m": null,
+"t": "2026-06-11",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "Ö. A.",
+"a": 1
+}
+],
+"kullanima-hazir-cocopeat-torfu": [
+{
+"y": 5,
+"b": null,
+"m": "1 günde elime ulaştı henüz kullanmadım ancak güzel bir yapısı var",
+"t": "2026-07-07",
+"k": "Z. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "pratik",
+"t": "2026-06-10",
+"k": "D. Ü.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Pratik bir ürün",
+"t": "2026-05-10",
+"k": "A. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-31",
+"k": "E. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "M. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "Y. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "N. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-01",
+"k": "S. D.",
+"a": 1
+}
+],
+"altinvadi-tarhun-otu-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-08",
+"k": "E. U.",
+"a": 1
+}
+],
+"hg-aloe-vera-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "İ. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "P. P.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "L. G.",
+"a": 1
+}
+],
+"altinvadi-marul-tohumu-yedikule-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-07",
+"k": "A. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-09",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"arzuman-enginar-tohumu-30-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-31",
+"k": "H. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "N. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "O. K.",
+"a": 1
+}
+],
+"arzuman-biberiye-tohumu-30-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "G. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+}
+],
+"kocas-patlicani-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+}
+],
+"altinvadi-patlican-tohumu-aydin-siyahi-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "İ. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+}
+],
+"fide-sasirtma-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-02",
+"k": "O. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-11",
+"k": "D. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "T. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-07",
+"k": "N. B.",
+"a": 1
+}
+],
+"altinvadi-renkli-misir-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "O. K.",
+"a": 1
+}
+],
+"yamula-patlicani-ata-tohumu-50-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"arzuman-sirik-barbunya-tohumu-50-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+}
+],
+"altinvadi-kuskonmaz-tohumu-10-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "P. G.",
+"a": 1
+}
+],
+"arzuman-sebboy-cicegi-tohumu-100-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+}
+],
+"altinvadi-gelincik-cicegi-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "Y. S.",
+"a": 1
+}
+],
+"hg-menekse-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "Y. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "R. A.",
+"a": 1
+}
+],
+"pasa-kilici-sansevieria-topragi": [
+{
+"y": 5,
+"b": null,
+"m": "kısa sürede etkisini gösterdi bitkim tekrardan canlandı resmen",
+"t": "2026-07-31",
+"k": "T. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": "Güzel",
+"m": "Henüz yeni kullandim guzel iyi bir karışım",
+"t": "2026-07-13",
+"k": "A. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-27",
+"k": "A. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-22",
+"k": "M. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-16",
+"k": "T. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "Y. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "L. G.",
+"a": 1
+}
+],
+"sardunya-pelargonium-cicegi-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "T. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "H. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. K.",
+"a": 1
+}
+],
+"dsv-lippa-lisuna-6-mix-cim-tohumu": [
+{
+"y": 4,
+"b": null,
+"m": null,
+"t": "2026-10-02",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-23",
+"k": "R. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "K. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "U. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+}
+],
+"dsv-lippa-tamu-5-mix-cim-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "F. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "M. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "E. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "C. D.",
+"a": 1
+}
+],
+"altinvadi-semizotu-tohumu-10-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "E. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "B. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "O. K.",
+"a": 1
+}
+],
+"arzuman-bamya-tohumu-sultani": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-14",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. B.",
+"a": 1
+}
+],
+"dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "G. Ö.",
+"a": 1
+}
+],
+"arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-14",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"klasmann-potgrond-h-70-litre-ithal-fide-torfu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "F. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "N. G.",
+"a": 1
+}
+],
+"gartengold-orkide-topragi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Z. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "K. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-13",
+"k": "K. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "S. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "G. G.",
+"a": 1
+}
+],
+"arzuman-karanfil-cicegi-tohumu-100-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "A. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+}
+],
+"arzuman-kiz-gozu-cicegi-tohumu-100-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-17",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "E. Ö.",
+"a": 1
+}
+],
+"arzuman-koy-tipi-domates-tohumu": [
+{
+"y": 5,
+"b": null,
+"m": "Zamanında gönderim için teşekkür ederim",
+"t": "2026-08-08",
+"k": "D. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "T. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"altinvadi-pembe-domates-tohumu-5-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "U. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "E. Ş.",
+"a": 1
+},
+{
+"y": 4,
+"b": null,
+"m": null,
+"t": "2026-06-11",
+"k": "Y. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "T. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-02",
+"k": "A. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "T. O.",
+"a": 1
+}
+],
+"altinvadi-koy-tipi-domates-tohumu-5-gr": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-10",
+"k": "U. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. K.",
+"a": 1
+}
+],
+"hasturk-humix-sivi-humik-asit": [
+{
+"y": 5,
+"b": null,
+"m": "Anlatmaya gerek yok, bitkileri tohumları fideleri en iyi sonuca ulaştırmak için olmazsa olmazımız.",
+"t": "2026-08-10",
+"k": "S. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün çok etkili çok faydasını görmeye başladım.Sebze bitkilerınde, meyve ağaçlarında kullandım.Mükemmel.Ayrıca ürün çok iyi ambalajlanmış.",
+"t": "2026-08-08",
+"k": "U. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Mükemmel üretilmiştir ve çok kaliteli",
+"t": "2026-08-02",
+"k": "H. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün çok etkili çok faydasını görmeye başladım.Sebze bitkilerınde, meyve ağaçlarında kullandım.Mükemmel.",
+"t": "2026-07-30",
+"k": "B. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Saksı çiçeklerimde kullandım, iki hafta içinde yaprakları canlandı ve yeni sürgünler çıkmaya başladı. Kullanımı da çok kolay, ben memnun kaldım.",
+"t": "2026-07-16",
+"k": "İ. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kargo teslim süresi çok çok hızlı. Ürün olabildiği kadar iyi kompost (yoğun) şimdilik sadece saksı bitkilerinde denedim gayet basarili",
+"t": "2026-07-14",
+"k": "A. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "kıvamı ve kalitesi çok iyi hemen etkisini gösterdi",
+"t": "2026-07-07",
+"k": "Z. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "tüm sorularıma çok hızlı bir şekilde cevap verildi siparişim aynı gün kargoya teslim edildi ertesi gün gelmişti ilgilerinden ve hızlarından dolayı teşekkür ederim",
+"t": "2026-07-07",
+"k": "T. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Fiyatı çok uygundu, açıkçası biraz tedirgindim.Akşam serinliğinde 200 litreye 1000 Gr koydum,fide başı 1 litre kullandım,ertesi gün cılız ve başı eğik domatesler dahi ayağa kalktı.çok iyi",
+"t": "2026-06-26",
 "k": "Z. Ç.",
 "a": 1
 },
@@ -1322,16 +8970,84 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-03-24",
-"k": "F. E.",
+"t": "2026-08-25",
+"k": "H. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-03-07",
-"k": "A. K.",
+"t": "2026-08-05",
+"k": "M. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "K. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-11",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-07",
+"k": "Ş. K.",
+"a": 1
+}
+],
+"ortanca-bogurtlen-acelya-topragi": [
+{
+"y": 5,
+"b": null,
+"m": "aldığım en iyi topraklardan birisi bitkim hemen uyum sağladı gelişiminide hızlandıracağını düşünüyorum",
+"t": "2026-08-02",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-29",
+"k": "H. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "H. F.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-07-07",
+"k": "H. E.",
+"a": 1
+}
+],
+"aronya-bitkisi-topragi-ozel-asidik-torf-karisimi": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "M. T.",
 "a": 1
 }
 ],
@@ -1710,6 +9426,162 @@
 "m": null,
 "t": "2026-05-03",
 "k": "N. E.",
+"a": 1
+}
+],
+"hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "A. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "C. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "H. N.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "G. U.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "E. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "G. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-04",
+"k": "Z. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "A. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "A. Ö.",
+"a": 1
+}
+],
+"hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "C. Ü.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "T. O.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "G. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-06",
+"k": "O. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "Y. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "D. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "S. S.",
 "a": 1
 }
 ],
@@ -2139,21 +10011,13 @@
 "a": 1
 }
 ],
-"cocopeat-hindistan-cevizi-torfu-5-kg": [
+"kalin-tarim-perliti": [
 {
 "y": 5,
-"b": null,
-"m": "Saksı çıçeklerimin tamamını değiştirdikten sonra öğrendim ki, tek başına kullanılırsa bitkiyi beslemezmiş, mutlaka başka bileşenlerde eklemek gerekirmiş. Ancak ürünün su tutuşu mükemmel.",
-"t": "2026-08-20",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Geçen kış sebzeliklerin için kullandım Bu yaz mevsiminde hem toprağımı yumuşattı hem verimi artırdı",
-"t": "2026-08-20",
-"k": "D. D.",
+"b": "GÜZEL",
+"m": "Sorun yok Teşekkür ederim",
+"t": "2026-11-05",
+"k": "H. S.",
 "a": 1
 },
 {
@@ -2167,265 +10031,25 @@
 {
 "y": 5,
 "b": null,
-"m": "mükemmel parçalandı",
-"t": "2026-08-02",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Süper toprak tavsiye ederim",
-"t": "2026-07-31",
-"k": "İ. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "very good product",
-"t": "2026-07-16",
-"k": "M. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "hemen kabardı çok iyi",
-"t": "2026-07-11",
-"k": "A. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Parça parça kesip, ılık su ile çözdürdüm.Normal torf, perlit ve elenmiş bahçe toprağı ile eşit oranlarda karıştırarak, maydonoz, nane, tere, roka, soğan, sarımsak ektim. O kadar hızlı büyüyorlar ki, şaştım kaldım. Teşekkürler.",
-"t": "2026-06-26",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "20 lt su ekleyerek kullanıma hazır hale geldi mükemmel çoğaldı",
-"t": "2026-06-26",
-"k": "K. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "süper bir ürün",
-"t": "2026-06-26",
-"k": "O. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Çok kaliteli",
-"t": "2026-06-26",
-"k": "H. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "merhaba,kargom geldi harika ve tertemiz paketledohiniznjcin çok teşekkür ederim.Ciceklerimi ve domatesimi ekecegim.perlit ,torf ve toprak ile karışım sağlayacağım.İlk defa deneyecgim Çok heyecanlıyım.Guncelleyecegim.sonucta🌹",
-"t": "2026-06-10",
-"k": "S. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Yükseltilmiş bahçede toprak karışımı olarak kullandım ve yorum yapmak icin sonucu gözlemlemeyi bekledim. Beklediğimden cok daha iyi performans verdi. kesinlikle bahce toprağına karışım yapılmalı",
-"t": "2026-06-10",
-"k": "H. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Ürün paketleme iyi ilk defa kullanıcam memnun kalırsam tekrar sipariş vermeyi düşünüyorum.",
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "harika bir ürün bitkilerin ve tohumların kökünü sıkıştırmadigi için kök salma kolaylaşıyor",
-"t": "2026-06-10",
-"k": "D. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Bundan sonra başka ürün kullamacağımı sanmıyorum. Benim taş gibi toprağımı, biraz perlit ve solucan gübresiyle birleşip mükemmel bahçe toprağı yaptı.",
-"t": "2026-05-12",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Ürün resimdeki gibi geldi. Miktarı iyi gözüküyor. Paketleme iyi. 2. Kez sipariş edicem aynı ürünü. İlgililere teşekkür ederim.",
-"t": "2026-05-12",
-"k": "O. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Ürün paketleme iyi ilk defa kullanıcam memnun kalırsam tekrar sipariş vermeyi düşünüyorum.",
-"t": "2026-05-12",
-"k": "Z. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "gerçekten de küçücük blok bir çuval oldu, kaliteli ürün",
-"t": "2026-05-12",
-"k": "V. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "bitkilerimm için çok iyigeldi",
-"t": "2026-05-12",
-"k": "T. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Ürün çok güzel üzerine su dökülünce o kadar çok çoğaldı ki bir daha sipariş vericem çok bereketli",
-"t": "2026-05-09",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "30 litre su ile 70 litre cocopeat elde ediliyor",
-"t": "2026-04-29",
-"k": "O. H.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Bu gün elime geçti,çok ilginç, küçük bir parçası bile ıslanınca şişiyor kıvamlı toprak haline geliyor.çiçeklerimin toprağını yeniledim.bekliyeceğim sonucu",
-"t": "2026-04-27",
-"k": "Ç. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Beklediğim gibi geldi",
-"t": "2026-04-27",
-"k": "S. Ü.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Kaçıncı paketimiz bilmiyorum, çoğu bitkimiz seviyor (90 küsur bitkimiz var güvenebilirsiniz), sevmeyenin de toprak türü bu değil ondan. Çok güzel memnunum",
-"t": "2026-04-27",
-"k": "P. Z.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Daha önce Kokopit kullandim ve fayda,avantajını biliyorum.Bu gelen üründe benzer ve güzel bir ürün bellı,ambalajı gayet güzel.Haftasonu köyde kullanmayı düşünüyorum.Kokopit Perlitle harmanlayıp kullanmayı planladim.Çelik koklendirme,fide,tohum yetiştirmek isteyene öneririm,Perlitle birlikte daha faydalı kök gelişimi için.Tşk ederim",
-"t": "2026-04-16",
-"k": "H. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Ürün beklediğimden çok güzel",
-"t": "2026-04-09",
-"k": "M. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-11-05",
-"k": "H. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-09-29",
-"k": "C. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-23",
+"m": "Zamanında ve sağlam şekilde elime ulaştı. Teşekkür ederim.",
+"t": "2026-05-10",
 "k": "B. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
-"m": null,
-"t": "2026-08-23",
-"k": "N. K.",
+"m": "Güzel beğendim bir tane daha sipariş vereceğim",
+"t": "2026-05-10",
+"k": "A. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-08-20",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "Z. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "Z. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "F. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "Ş. S.",
+"t": "2026-09-26",
+"k": "B. D.",
 "a": 1
 },
 {
@@ -2433,54 +10057,22 @@
 "b": null,
 "m": null,
 "t": "2026-08-08",
-"k": "D. A.",
+"k": "A. G.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-08-02",
-"k": "Ç. E.",
+"t": "2026-06-10",
+"k": "M. D.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-08-02",
-"k": "M. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-16",
-"k": "E. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "E. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-10",
-"k": "A. H.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
+"t": "2026-06-10",
 "k": "H. S.",
 "a": 1
 },
@@ -2488,160 +10080,66 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "F. H.",
+"t": "2026-06-06",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 3,
+"b": null,
+"m": null,
+"t": "2026-05-27",
+"k": "R. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "S. S.",
+"t": "2026-05-03",
+"k": "A. A.",
 "a": 1
-},
+}
+],
+"hg-gul-topragi-gullere-ozel-toprak-karisimi": [
 {
 "y": 5,
 "b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
+"m": "Hemen etkisini gösterdi",
 "t": "2026-06-25",
-"k": "C. D.",
+"k": "M. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Tertemiz ürün",
+"t": "2026-05-10",
+"k": "T. C.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-18",
-"k": "V. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "D. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "H. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "C. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "H. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "N. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-15",
+"t": "2026-09-08",
 "k": "B. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-15",
-"k": "H. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "T. H.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "I. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. S.",
 "a": 1
 },
 {
 "y": 4,
 "b": null,
 "m": null,
-"t": "2026-06-10",
-"k": "M. G.",
+"t": "2026-09-03",
+"k": "T. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-20",
+"k": "M. Ç.",
 "a": 1
 },
 {
@@ -2649,63 +10147,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "D. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "H. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "F. K.",
+"k": "R. P.",
 "a": 1
 },
 {
@@ -2721,547 +10163,7 @@
 "b": null,
 "m": null,
 "t": "2026-05-03",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "R. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "İ. A.",
-"a": 1
-}
-],
-"tarim-perliti": [
-{
-"y": 5,
-"b": null,
-"m": "köklendirme için aldım işe yarıyor",
-"t": "2026-05-12",
-"k": "H. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Gelir gelmez toprak değişimi yaptım bitkilerine. Cocopeat, perlit, vermikülit, torf kattım. 2 hafta oldu yeni yapraklar, yeni dallar vermeye başladı bitkilerim. Tavsiye ederim❤️",
-"t": "2026-05-09",
-"k": "I. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "Z. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "H. F.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-16",
-"k": "K. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "M. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "D. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "M. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "M. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "H. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "D. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "C. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "N. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "N. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "C. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "D. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "L. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "M. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "D. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "M. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "E. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "T. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Y. I.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "G. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "A. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "P. Z.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "Y. G.",
-"a": 1
-}
-],
-"ayas-beyaz-bodur-domates-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": "tohumlar yeni tarhli. hemen   gönderdiler işallah  memnun kalırız",
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-11-04",
-"k": "K. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "M. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-29",
-"k": "B. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "Y. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-15",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "E. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-09",
-"k": "Y. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "G. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "G. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. P.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "T. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "S. C.",
+"k": "D. N.",
 "a": 1
 }
 ],
@@ -3291,792 +10193,6 @@
 "a": 1
 }
 ],
-"arzuman-koy-tipi-domates-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": "Zamanında gönderim için teşekkür ederim",
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-02",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "T. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"altinvadi-pembe-domates-tohumu-5-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-10",
-"k": "U. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-02",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. Ş.",
-"a": 1
-},
-{
-"y": 4,
-"b": null,
-"m": null,
-"t": "2026-06-11",
-"k": "Y. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "T. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"arzuman-cengelkoy-hiyar-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": "İki gün içerisinde filizlendi çok iyi gerçekten",
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-09",
-"k": "A. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "G. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "T. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"arom-dere-otu-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": "etkisini hemen gösterdi",
-"t": "2026-06-23",
-"k": "E. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-09",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"altinvadi-koy-tipi-domates-tohumu-5-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-10",
-"k": "U. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"altinvadi-salatalik-tohumu-sirik-f1-5-gr": [
-{
-"y": 5,
-"b": null,
-"m": "çok kısa sürede filizlendi teşekkür ederim",
-"t": "2026-07-07",
-"k": "Ö. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-02",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "S. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"arzuman-helen-tere-tohumu-25-gr": [
-{
-"y": 5,
-"b": null,
-"m": "Hepsini eksiksiksiz göndermişler gönül rahatlığıyla alabilirsiniz",
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "G. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ş. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"arzuman-giant-italiana-maydanoz-tohumu-25-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "U. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "O. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-19",
-"k": "S. Ö.",
-"a": 1
-}
-],
-"altinvadi-renkli-misir-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "O. K.",
-"a": 1
-}
-],
-"yamula-patlicani-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "E. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"arzuman-mor-reyhan-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "G. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-01",
-"k": "T. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "B. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-09",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ç. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-19",
-"k": "S. Ö.",
-"a": 1
-}
-],
-"arzuman-aci-kil-biber-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": "Paketleme ve kargo konusunda hiçbir problem yaşamadım. Ürünler elime eksiksiz ulaştı. Ayrica tohumlarin yanında gönderdiğiniz hediyede çok mutlu etti. Teşekkür ederim.",
-"t": "2026-08-09",
-"k": "A. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"altinvadi-toros-sus-biberi-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "B. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ç. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
 "altinvadi-dolma-biber-tohumu-10-gr": [
 {
 "y": 5,
@@ -4094,188 +10210,6 @@
 "m": null,
 "t": "2026-06-10",
 "k": "M. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"arzuman-ince-yaprak-maydanoz-tohumu-25-gr": [
-{
-"y": 5,
-"b": null,
-"m": "Çimlenme gayet başarılı.",
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-01",
-"k": "T. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "M. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-14",
-"k": "S. M.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-21",
-"k": "Y. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-05",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
-"arzuman-yesim-semizotu-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": "ekimini yaptık hasada geldi çok güzel tavsiye ederim",
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "H. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-19",
-"k": "S. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-14",
-"k": "S. M.",
 "a": 1
 },
 {
@@ -4329,72 +10263,6 @@
 "a": 1
 }
 ],
-"altinvadi-marul-tohumu-yedikule-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-07",
-"k": "A. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-09",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-}
-],
 "altinvadi-kuskonmaz-tohumu": [
 {
 "y": 5,
@@ -4437,397 +10305,21 @@
 "a": 1
 }
 ],
-"hg-vermikulit": [
+"biochar-mese-odunu-bazli-karbon-toprak-duzenleyici": [
 {
 "y": 5,
 "b": null,
-"m": "Hızlı teslimat. Tüm sebze fide ve meyve ağaçlarımız için besleyici",
+"m": "Siparişleri kısa sürede teslim aldık",
 "t": "2026-08-02",
-"k": "M. A.",
+"k": "H. E.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
-"m": "Kendi kaktüs ve sukulent karışımımı yapmak için aldım çok memnunum oldukça hızlı geldi.",
-"t": "2026-05-09",
-"k": "I. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "Z. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-10",
-"k": "A. H.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
+"m": "2. kez sipariş verdim çok güzel bir ürün",
 "t": "2026-06-26",
-"k": "D. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "M. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-18",
-"k": "C. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "T. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "N. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "L. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "F. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "E. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "T. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "G. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "D. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "P. Z.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "B. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "M. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "S. Ş.",
-"a": 1
-}
-],
-"arzuman-nantes-havuc-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "O. K.",
-"a": 1
-}
-],
-"arzuman-enginar-tohumu-30-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-31",
-"k": "H. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "O. K.",
-"a": 1
-}
-],
-"altinvadi-semizotu-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-03",
-"k": "O. K.",
-"a": 1
-}
-],
-"hg-premium-fide-topragi": [
-{
-"y": 5,
-"b": null,
-"m": "Tam istediğim gibi çok işime yaradı teşekkürler",
-"t": "2026-05-09",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "tertemiz kaliteli bir toprak",
-"t": "2026-04-16",
-"k": "V. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Aldığım en iyi ürün.",
-"t": "2026-03-26",
-"k": "Ş. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Kargolama özenliydi, paket sapasağlam geldi. Toprağın kalitesi elinize alır almaz belli oluyor, taşlaşma veya çamurlaşma yapmıyor. Balkon bahçeciliği yapanlar gönül rahatlığıyla alabilir.",
-"t": "2026-03-20",
-"k": "İ. E.",
+"k": "U. K.",
 "a": 1
 },
 {
@@ -4842,32 +10334,24 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-08-02",
-"k": "A. D.",
+"t": "2026-09-12",
+"k": "Ç. Ö.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-07-11",
-"k": "O. H.",
+"t": "2026-06-15",
+"k": "I. Ç.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-07-10",
-"k": "E. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. T.",
+"t": "2026-06-15",
+"k": "D. D.",
 "a": 1
 },
 {
@@ -4875,7 +10359,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "S. A.",
+"k": "B. U.",
 "a": 1
 },
 {
@@ -4883,7 +10367,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "A. T.",
+"k": "M. Ç.",
 "a": 1
 },
 {
@@ -4893,31 +10377,31 @@
 "t": "2026-05-03",
 "k": "Y. Y.",
 "a": 1
+}
+],
+"dogal-orman-topragi-humuslu": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-28",
+"k": "Y. H.",
+"a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-03-24",
-"k": "B. Ş.",
-"a": 1
-}
-],
-"hg-cilek-topragi": [
-{
-"y": 5,
-"b": null,
-"m": "hemen etkisini gösterdi toprağın kalitesi ve yapısı çok iyi teşekkür ederim",
-"t": "2026-06-26",
-"k": "N. K.",
+"t": "2026-09-29",
+"k": "C. E.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
-"m": "hediye için teşekkür ederiz",
-"t": "2026-05-09",
-"k": "Y. T.",
+"m": null,
+"t": "2026-08-29",
+"k": "E. D.",
 "a": 1
 },
 {
@@ -4925,7 +10409,7 @@
 "b": null,
 "m": null,
 "t": "2026-08-20",
-"k": "E. B.",
+"k": "Y. Ö.",
 "a": 1
 },
 {
@@ -4933,152 +10417,6 @@
 "b": null,
 "m": null,
 "t": "2026-08-02",
-"k": "K. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "B. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "B. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "D. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "Y. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "R. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-15",
-"k": "Y. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "D. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "T. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "N. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Y. I.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-04",
-"k": "O. M.",
-"a": 1
-}
-],
-"arzuman-papatya-tohumu-100-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "G. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "A. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
 "k": "E. A.",
 "a": 1
 },
@@ -5087,473 +10425,15 @@
 "b": null,
 "m": null,
 "t": "2026-06-26",
-"k": "B. A.",
+"k": "Ş. S.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "H. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "D. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "E. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. K.",
-"a": 1
-}
-],
-"arzuman-karanfil-cicegi-tohumu-100-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "H. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "E. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-}
-],
-"arzuman-kiz-gozu-cicegi-tohumu-100-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-17",
-"k": "G. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "H. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "E. Ö.",
-"a": 1
-}
-],
-"arzuman-sebboy-cicegi-tohumu-100-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "G. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "B. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "E. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. K.",
-"a": 1
-}
-],
-"topak-patlican-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "L. K.",
-"a": 1
-}
-],
-"kocas-patlicani-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-}
-],
-"cifteler-biberi-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "K. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "L. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "S. C.",
-"a": 1
-}
-],
-"arzuman-tatli-kil-biber-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-09",
-"k": "A. N.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-02",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "F. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"arzuman-mazamort-ucburun-biber-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"arzuman-biberiye-tohumu-30-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "G. G.",
+"t": "2026-06-21",
+"k": "F. K.",
 "a": 1
 },
 {
@@ -5561,7 +10441,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-16",
-"k": "A. K.",
+"k": "M. T.",
 "a": 1
 },
 {
@@ -5569,15 +10449,31 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "B. G.",
+"k": "H. N.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
+"t": "2026-06-06",
+"k": "N. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "F. B.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-12",
+"k": "H. N.",
 "a": 1
 },
 {
@@ -5585,17 +10481,281 @@
 "b": null,
 "m": null,
 "t": "2026-05-06",
-"k": "S. K.",
+"k": "T. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-04",
+"k": "A. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "L. D.",
 "a": 1
 }
 ],
-"altinvadi-patlican-tohumu-aydin-siyahi-10-gr": [
+"4lu-sikistirilmis-cocopeat-kokopit-blok-20-kg-260-litre": [
+{
+"y": 5,
+"b": "İyi kalite",
+"m": "Çabuk geldi, özenle paketlenmiş ürünler.",
+"t": "2026-08-24",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Saksı çıçeklerimin tamamını değiştirdikten sonra öğrendim ki, tek başına kullanılırsa bitkiyi beslemezmiş, mutlaka başka bileşenlerde eklemek gerekirmiş. Ancak ürünün su tutuşu mükemmel.",
+"t": "2026-08-20",
+"k": "A. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Kaçıncı paketimiz bilmiyorum, çoğu bitkimiz seviyor (90 küsur bitkimiz var güvenebilirsiniz), sevmeyenin de toprak türü bu değil ondan. Çok güzel memnunum",
+"t": "2026-08-20",
+"k": "B. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "daha öncede almıştım.ikinciye alıyorum paketi geldi daha açmadım",
+"t": "2026-08-08",
+"k": "B. C.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "very good product",
+"t": "2026-07-16",
+"k": "M. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "çok beğendim sağlam geldi",
+"t": "2026-07-05",
+"k": "A. E.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "aynı gün kargoya verildi ertesi gün gelmiş oldu",
+"t": "2026-06-26",
+"k": "O. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Yükseltilmiş bahçede toprak karışımı olarak kullandım ve yorum yapmak icin sonucu gözlemlemeyi bekledim. Beklediğimden cok daha iyi performans verdi. kesinlikle bahce toprağına karışım yapılmalı",
+"t": "2026-06-10",
+"k": "T. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Bundan sonra başka ürün kullamacağımı sanmıyorum. Benim taş gibi toprağımı, biraz perlit ve yanmış çiftlik gübresiyle birleşip mükemmel bahçe toprağı yaptı.",
+"t": "2026-06-10",
+"k": "F. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Ürün resimdeki gibi geldi. Miktarı iyi gözüküyor. Paketleme iyi. 2. Kez sipariş edicem aynı ürünü. İlgililere teşekkür ederim.",
+"t": "2026-06-10",
+"k": "S. M.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Çok çabuk çözündü çok başarılı 👍",
+"t": "2026-06-10",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "ikinci defa 5.ürünü aldım, çok kaliteli, toprağa nüfus etmesi ve kalitesini arttırması çok iyi",
+"t": "2026-06-10",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Gayet guzel",
+"t": "2026-06-06",
+"k": "A. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": "Coco torfu",
+"m": "Bitkilerde sadece bu torfu kullanabilirmiyis",
+"t": "2026-06-01",
+"k": "Müşteri",
+"a": 1
+},
+{
+"y": 3,
+"b": "Yorumu kendi yaptı.",
+"m": "Yorum yap maili geldi. Yorum yapmak istedim. Kendi kendilerine benim adıma beş yıldız verip iki günde geldi yorumunu yapmışlar. Düzeltme imkanda olmadı. Yorumum ambalaj kötü idi. Yolda ezilmiş ve kenarlar patlamış bir miktar torf dökülmüş olarak elime geçti. İçine daha bakmadım.",
+"t": "2026-05-13",
+"k": "Müşteri",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "Suyla kolayca acildi ve beklentimden fazla bir hacime ulasti. Toprak pamuk gibi.Tavsiye ederim",
+"t": "2026-05-09",
+"k": "I. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-02",
+"k": "Y. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-18",
+"k": "B. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-12",
+"k": "E. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "M. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-08",
+"k": "A. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-07",
+"k": "E. H.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-02",
+"k": "T. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "I. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "B. A.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "M. T.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-16",
+"k": "N. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-15",
+"k": "I. Ç.",
+"a": 1
+},
 {
 "y": 5,
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "İ. Ö.",
+"k": "A. Ş.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-10",
+"k": "H. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-06",
+"k": "N. S.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-21",
+"k": "E. H.",
 "a": 1
 },
 {
@@ -5603,7 +10763,15 @@
 "b": null,
 "m": null,
 "t": "2026-05-06",
-"k": "S. K.",
+"k": "N. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-05-03",
+"k": "Ş. Ş.",
 "a": 1
 }
 ],
@@ -5614,220 +10782,6 @@
 "m": null,
 "t": "2026-05-06",
 "k": "S. K.",
-"a": 1
-}
-],
-"altinvadi-karagoz-kadife-cicegi-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "T. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-09",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ç. B.",
-"a": 1
-}
-],
-"arzuman-lavanta-tohumu-100-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "G. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-14",
-"k": "S. M.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "E. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "H. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "Z. T.",
-"a": 1
-}
-],
-"altinvadi-pazi-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "N. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "B. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
 "a": 1
 }
 ],
@@ -5873,61 +10827,19 @@
 "a": 1
 }
 ],
-"arzuman-hercai-menekse-tohumu": [
+"kaktus-ve-sukulent-topragi": [
 {
 "y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "G. Ç.",
+"b": "Güzel",
+"m": "Henüz yeni kullandim guzel iyi bir karışım",
+"t": "2026-07-13",
+"k": "A. Ö.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
+"m": "Harika toprak teşekkür ederim ikinci siparişimde geldi ⭐️⭐️⭐️⭐️⭐️",
 "t": "2026-06-26",
 "k": "E. A.",
 "a": 1
@@ -5935,327 +10847,61 @@
 {
 "y": 5,
 "b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. U.",
+"m": "Çok güzel .Sukulentlerim için aldım.Topraklarını değiştirdikten sonra çiçeklerim daha güzel ve sağlıklı oldular.Çok teşekkür ederim. Herkese tavsiye ederim.",
+"t": "2026-05-09",
+"k": "B. P.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-05-06",
-"k": "O. K.",
+"t": "2026-09-26",
+"k": "M. K.",
 "a": 1
 },
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-05",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "E. D.",
-"a": 1
-}
-],
-"arzuman-petunya-boru-cicegi-tohumu-100-adet": [
 {
 "y": 5,
 "b": null,
 "m": null,
 "t": "2026-08-20",
-"k": "G. Ç.",
+"k": "B. E.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-10",
-"k": "A. K.",
+"t": "2026-08-08",
+"k": "H. Y.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-05",
-"k": "S. A.",
-"a": 1
-}
-],
-"arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "G. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ş. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"arzuman-beyaz-sakiz-kabak-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-21",
-"k": "Y. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "G. A.",
-"a": 1
-}
-],
-"fide-sasirtma-topragi": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-02",
-"k": "O. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-11",
-"k": "D. Ş.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "T. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-07",
-"k": "N. B.",
-"a": 1
-}
-],
-"arzuman-kadife-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-09",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ç. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
+"t": "2026-06-15",
 "k": "A. T.",
 "a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
 }
 ],
-"altinvadi-beyaz-lahana-tohumu": [
+"bitki-topragi-ozel-karisim-20-lt": [
 {
 "y": 5,
 "b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "İ. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
+"m": "Çok hızlı geldi teşekkürler",
 "t": "2026-05-09",
 "k": "A. D.",
 "a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
 }
 ],
-"hindistan-cevizi-torfu-tablet-cocopeat-12-adet": [
-{
-"y": 5,
-"b": "kirli",
-"m": "katkısız olduğu için salyangozumun terraryumunda kullanıcağım.",
-"t": "2026-08-05",
-"k": "Müşteri",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Tohum ekiminde kullandım, suyu görünce güzelce şişti ve kullanıma hazır hâle geldi. Oldukça pratik,",
-"t": "2026-07-16",
-"k": "K. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "tohum ekmek için çok pratik",
-"t": "2026-07-07",
-"k": "Z. K.",
-"a": 1
-},
+"hg-monstera-deve-tabani-topragi": [
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-10-01",
-"k": "A. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "A. E.",
+"t": "2026-09-04",
+"k": "M. S.",
 "a": 1
 },
 {
@@ -6263,64 +10909,24 @@
 "b": null,
 "m": null,
 "t": "2026-06-26",
-"k": "G. G.",
+"k": "E. B.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-16",
-"k": "Y. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-10",
-"k": "T. C.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-07",
-"k": "A. K.",
+"t": "2026-06-10",
+"k": "A. Ş.",
 "a": 1
 }
 ],
-"kullanima-hazir-cocopeat-torfu": [
-{
-"y": 5,
-"b": null,
-"m": "1 günde elime ulaştı henüz kullanmadım ancak güzel bir yapısı var",
-"t": "2026-07-07",
-"k": "Z. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "pratik",
-"t": "2026-06-10",
-"k": "D. Ü.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Pratik bir ürün",
-"t": "2026-05-10",
-"k": "A. S.",
-"a": 1
-},
+"hg-4lu-bitki-yetistirme-seti": [
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-10-31",
+"t": "2026-10-04",
 "k": "E. T.",
 "a": 1
 },
@@ -6328,32 +10934,16 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "M. Y.",
+"t": "2026-06-27",
+"k": "C. B.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "M. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "Y. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-15",
-"k": "N. O.",
+"t": "2026-06-22",
+"k": "B. G.",
 "a": 1
 },
 {
@@ -6361,7 +10951,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "S. A.",
+"k": "Ş. E.",
 "a": 1
 },
 {
@@ -6369,41 +10959,17 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "S. D.",
+"k": "M. T.",
 "a": 1
 }
 ],
-"dsv-lippa-special-4s-cim-tohumu": [
+"qts-ithal-sphagnum-ham-torf-220-lt-0-25mm": [
 {
 "y": 5,
 "b": null,
-"m": "yeni ektim bakalım nasıl olacak daha önce kullanmıştım çok memnun kalmıştım",
+"m": "kalitesi inanılmaz kesinlikle tavsiye ederim çok memnun kaldım",
 "t": "2026-08-02",
-"k": "E. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": "Denemek için 1 kg aldım ama bahçem çok güzel oldu hemen büyük boylarını da sipariş ettim",
-"t": "2026-05-09",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-02",
-"k": "E. A.",
+"k": "H. E.",
 "a": 1
 },
 {
@@ -6411,57 +10977,7 @@
 "b": null,
 "m": null,
 "t": "2026-09-19",
-"k": "E. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "İ. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-06",
-"k": "F. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-}
-],
-"arzuman-nane-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-08",
-"k": "D. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "E. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-14",
-"k": "S. M.",
+"k": "O. O.",
 "a": 1
 },
 {
@@ -6469,139 +10985,7 @@
 "b": null,
 "m": null,
 "t": "2026-06-10",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "B. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "M. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-27",
-"k": "H. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-19",
-"k": "S. Ö.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"altinvadi-gelincik-cicegi-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "B. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-15",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "Y. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-}
-],
-"arzuman-bal-kabagi-tohumu-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "M. T.",
+"k": "F. A.",
 "a": 1
 }
 ],
@@ -6620,214 +11004,6 @@
 "m": null,
 "t": "2026-06-10",
 "k": "B. G.",
-"a": 1
-}
-],
-"arzuman-rota-roka-tohumu-25-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-01",
-"k": "T. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"arzuman-cilek-tohumu-100-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "T. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "B. G.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. T.",
-"a": 1
-}
-],
-"dsv-lippa-lisuna-6-mix-cim-tohumu": [
-{
-"y": 4,
-"b": null,
-"m": null,
-"t": "2026-10-02",
-"k": "M. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-23",
-"k": "R. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "K. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "U. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "E. E.",
-"a": 1
-}
-],
-"fare-kulagi-tohumu-500-gr": [
-{
-"y": 5,
-"b": null,
-"m": "hızlı ve sağlam geldi",
-"t": "2026-06-26",
-"k": "G. Y.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-22",
-"k": "Ö. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "Z. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-31",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "C. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "E. T.",
-"a": 1
-},
-{
-"y": 4,
-"b": null,
-"m": null,
-"t": "2026-06-11",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. U.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-01",
-"k": "Ö. A.",
 "a": 1
 }
 ],
@@ -6865,32 +11041,6 @@
 "a": 1
 }
 ],
-"altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. Ç.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-12",
-"k": "F. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
 "arzuman-siyah-kabak-tohumu": [
 {
 "y": 5,
@@ -6898,48 +11048,6 @@
 "m": null,
 "t": "2026-06-10",
 "k": "M. Ç.",
-"a": 1
-}
-],
-"altinvadi-tarhun-otu-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-10",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "E. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "A. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-08",
-"k": "E. U.",
 "a": 1
 }
 ],
@@ -6953,24 +11061,6 @@
 "a": 1
 }
 ],
-"arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-02",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "T. O.",
-"a": 1
-}
-],
 "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": [
 {
 "y": 5,
@@ -6978,32 +11068,6 @@
 "m": null,
 "t": "2026-06-16",
 "k": "T. O.",
-"a": 1
-}
-],
-"arzuman-portakal-nergisi-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "T. O.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "A. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
 "a": 1
 }
 ],
@@ -7025,12 +11089,70 @@
 "a": 1
 }
 ],
-"arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet": [
+"kaucuk-agaci-topragi": [
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-09-27",
+"t": "2026-09-12",
+"k": "S. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-08-20",
+"k": "Ö. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "D. D.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-06-26",
+"k": "G. G.",
+"a": 1
+}
+],
+"mezar-topragi-perlit-ve-solucan-gubresi-karisimli": [
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-11-15",
+"k": "N. Y.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-11-01",
+"k": "A. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-20",
+"k": "S. G.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-12",
 "k": "A. A.",
 "a": 1
 },
@@ -7038,23 +11160,65 @@
 "y": 5,
 "b": null,
 "m": null,
+"t": "2026-08-20",
+"k": "G. Ç.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
 "t": "2026-08-02",
-"k": "A. E.",
+"k": "A. N.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
-"k": "E. A.",
+"t": "2026-07-07",
+"k": "S. Ç.",
+"a": 1
+}
+],
+"hg-narenciye-topragi": [
+{
+"y": 5,
+"b": null,
+"m": "2. siparişim teşekkürler",
+"t": "2026-08-02",
+"k": "O. S.",
 "a": 1
 },
 {
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-06-26",
+"t": "2026-11-25",
+"k": "F. Z.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-10-23",
+"k": "S. Ö.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-18",
+"k": "M. K.",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": null,
+"t": "2026-09-17",
 "k": "B. A.",
 "a": 1
 },
@@ -7062,120 +11226,16 @@
 "y": 5,
 "b": null,
 "m": null,
-"t": "2026-04-27",
-"k": "E. D.",
-"a": 1
-}
-],
-"arzuman-dereotu-derem-tohumu-25-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-01",
-"k": "T. A.",
+"t": "2026-08-29",
+"k": "B. A.",
 "a": 1
 },
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-19",
-"k": "S. Ö.",
-"a": 1
-}
-],
-"altinvadi-sirik-domates-tohumu-5-gr": [
 {
 "y": 5,
 "b": null,
 "m": null,
 "t": "2026-08-02",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"altinvadi-salatalik-tohumu-beith-alpha-10-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-02",
-"k": "M. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-04-16",
-"k": "İ. A.",
-"a": 1
-}
-],
-"sahnali-aci-sivri-biber-ata-tohumu-50-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "A. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-11",
-"k": "A. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-07-02",
-"k": "A. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "M. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
+"k": "N. S.",
 "a": 1
 }
 ],
@@ -7213,6 +11273,24 @@
 "a": 1
 }
 ],
+"lotus-nilufer-cicegi-topragi": [
+{
+"y": 1,
+"b": "torf",
+"m": "katkılardaki tor suyun yüzeyine çıkar. bu doğrumu. hafif içerikli karışımlar lotus için uygun değildir görüüne ne diyorsunuz. killi karışımlar önerilmektedir. yorumunuzu alabilirmiyim.",
+"t": "2026-10-01",
+"k": "Müşteri",
+"a": 1
+},
+{
+"y": 5,
+"b": null,
+"m": "lotus çiçeğim için aldım. Gayet oldu",
+"t": "2026-09-02",
+"k": "C. A.",
+"a": 1
+}
+],
 "altinvadi-bezelye-tohumu-25-gr": [
 {
 "y": 5,
@@ -7220,208 +11298,6 @@
 "m": null,
 "t": "2026-10-23",
 "k": "N. K.",
-"a": 1
-}
-],
-"dsv-lippa-tamu-5-mix-cim-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "F. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-10-23",
-"k": "M. D.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-08-20",
-"k": "E. E.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "C. D.",
-"a": 1
-}
-],
-"arzuman-karagoz-tohumu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "Ç. B.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"altinvadi-cherry-domates-tohumu-5-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "O. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-05-06",
-"k": "A. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "G. K.",
-"a": 1
-}
-],
-"arzuman-tatli-misir-tohumu-25-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "M. S.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-03-30",
-"k": "İ. N.",
-"a": 1
-}
-],
-"arzuman-sirik-barbunya-tohumu-50-gr": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-}
-],
-"altinvadi-kuskonmaz-tohumu-10-adet": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "S. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "R. A.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "P. G.",
-"a": 1
-}
-],
-"arzuman-bamya-tohumu-sultani": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-14",
-"k": "S. M.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-10",
-"k": "S. B.",
-"a": 1
-}
-],
-"klasmann-potgrond-h-70-litre-ithal-fide-torfu": [
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "F. H.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-26",
-"k": "A. T.",
-"a": 1
-},
-{
-"y": 5,
-"b": null,
-"m": null,
-"t": "2026-06-16",
-"k": "N. G.",
 "a": 1
 }
 ]

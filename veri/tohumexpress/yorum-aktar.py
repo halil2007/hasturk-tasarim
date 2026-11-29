@@ -23,14 +23,14 @@ def norm(t):
 
 def main(xlsx_yol, toprak_yol, fide_yol, *yorum_yollari):
     ana = os.path.dirname(__file__); kok = os.path.abspath(os.path.join(ana, '..', '..'))
-    secili = set(json.load(open(os.path.join(ana, 'toprak-gubre-site.json')))) | set(json.load(open(os.path.join(ana, 'fide-site.json'))))
+    secili = set(json.load(open(os.path.join(ana, 'toprak-gubre-site.json')))) | set(json.load(open(os.path.join(ana, 'fide-site.json')))) | set(json.load(open(os.path.join(ana, 'yatak-saksi-site.json'))))
     id2slug, ad2slug = {}, {}
     import openpyxl
     wb = openpyxl.load_workbook(xlsx_yol, read_only=True); rows = list(wb.active.iter_rows(values_only=True)); h = rows[0]; ix = {n: i for i, n in enumerate(h)}
     for r in rows[1:]:
         if r[ix['Ürün Grup ID']] and r[ix['Slug']]:
             id2slug[r[ix['Ürün Grup ID']]] = r[ix['Slug']]; ad2slug[norm(r[ix['İsim']])] = r[ix['Slug']]
-    for yol in (toprak_yol, fide_yol):
+    for yol in (toprak_yol, fide_yol, os.path.join(ana, 'yatak-saksi-ikas.csv')):
         for r in csv_oku(yol):
             if r['Slug'] in secili:
                 id2slug[r['Ürün Grup ID']] = r['Slug']; ad2slug[norm(r['İsim'])] = r['Slug']
