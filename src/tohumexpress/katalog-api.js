@@ -1,0 +1,238 @@
+// Tohum Express ürün kataloğu: canlı katman (Cloudflare KV, anahtar "katalog") ve ürün API'si.
+// Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) BASE'i (sayfalara gömülü ürünler, seçenekler, paketler, ikas kimlikleri) Worker'a gömer.
+//
+// Canlı katman yalnız değişenleri tutar: { slug: { ad, marka, fiyat, eski, stok, img, kategori, aciklama, galeri, secenekler, secenekTip, aktif, yeni, urun_id, id, sku, barkod, guncelleme } }
+//   stok: sayı. Hiç stok gönderilmemiş üründe stok bilinmez (null); o zaman sayfadaki var/yok bilgisi geçerli kalır.
+//   secenekler: [{ deger, fiyat, eski, stok, var, img, id, sku, barkod }] — bir seçenek değişince tam liste saklanır.
+// Sayfalar açılırken bu katman window.CANLI olarak sayfaya eklenir; sayfa kodu ürün listesine uygular.
+
+export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak'];
+const CDN = 'https://cdn.myikas.com/images/';
+
+export async function katalogOku(env) {
+  if (!env || !env.SIPARIS) return {};
+  return (await env.SIPARIS.get('katalog', { type: 'json' })) || {};
+}
+async function katalogYaz(env, K) { await env.SIPARIS.put('katalog', JSON.stringify(K)); }
+const uuid = () => crypto.randomUUID();
+const resim = (x) => (!x ? null : /^https?:\/\//.test(x) ? x : CDN + x);
+const stoktaMi = (x) => (x.stok != null ? x.stok > 0 : !!x.var);
+
+// Bir ürünün seçenek listesi (canlı katman, yoksa temel). Seçeneksiz üründe null.
+function secenekler(slug, BASE, c) {
+  if (c.secenekler) return c.secenekler;
+  const bv = BASE.vary[slug]; if (!bv) return null;
+  return bv.v.map(([d, f, e, st, im]) => { const k = BASE.kimlik[slug + '|' + d] || {}; return { deger: d, fiyat: f, eski: e, stok: null, var: !!st, img: im, id: k.id || null, sku: k.sku || '', barkod: k.barkod || '' }; });
+}
+
+// Temel ürün + canlı katman → dışa verilen ürün
+export function urunDisa(slug, BASE, K) {
+  const b = BASE.urun[slug], c = K[slug] || {};
+  if (!b && !c.yeni) return null;
+  const ad = c.ad ?? (b ? b[0] : slug), marka = c.marka ?? (b ? b[1] : ''), img = c.img ?? (b && b[5]), aktif = c.aktif !== false;
+  const kim = BASE.kimlik[slug] || {}, S = secenekler(slug, BASE, c), paket = BASE.paket[slug];
+  const paketVar = () => paket.every(([k]) => { const [s, d] = k.split('|'); const u = urunDisa(s, BASE, K); return !!u && u.active && u.variants.some((v) => (d ? v.variant_name === d : true) && v.in_stock); });
+  const satir = (x, tek) => ({
+    variant_id: x.id || null, sku: x.sku || null, barcode: x.barkod || null,
+    product_name: ad, variant_name: tek ? null : x.deger,
+    price: x.fiyat, list_price: x.eski ?? null, stock: x.stok ?? null,
+    in_stock: aktif && (paket ? paketVar() : stoktaMi(x)), active: aktif, image: resim(x.img || img),
+  });
+  const variants = S ? S.map((x) => satir(x, false)) : [satir({ id: c.id || kim.id, sku: c.sku ?? kim.sku, barkod: c.barkod ?? kim.barkod, fiyat: c.fiyat ?? (b ? b[2] : null), eski: c.eski !== undefined ? c.eski : (b ? b[3] : null), stok: c.stok ?? null, var: b ? !!b[4] : false }, true)];
+  return {
+    product_id: c.urun_id || kim.urun_id || (S && S[0] && BASE.kimlik[slug + '|' + S[0].deger] || {}).urun_id || null,
+    slug, name: ad, brand: marka, category: c.kategori || null, active: aktif, image: resim(img),
+    url: 'https://tohumexpress.com/' + slug, variant_type: S ? (c.secenekTip || (BASE.vary[slug] && BASE.vary[slug].t) || 'Paket boyutu') : null,
+    bundle: paket ? paket.map(([k, n]) => ({ product: k, quantity: n })) : null,
+    variants, updated_at: c.guncelleme || null,
+  };
+}
+
+const sayi = (x) => (x === null || x === undefined || x === '' ? undefined : Number.isFinite(+x) ? Math.round(+x * 100) / 100 : NaN);
+const tamSayi = (x) => (x === null || x === undefined || x === '' ? undefined : Number.isInteger(+x) && +x >= 0 ? +x : NaN);
+const temizHtml = (h) => String(h || '').slice(0, 20000).replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\s*\/\s*\1\s*>/gi, '').replace(/<\s*(script|iframe|object|embed)[^>]*>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
+const gorselYolu = (u) => { const s = String(u || '').trim(); if (!/^https:\/\/[^\s"'<>]+$/.test(s)) return null; return s.startsWith(CDN) ? s.slice(CDN.length) : s; };
+const slugYap = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120);
+
+// Fiyat alanları: price/list_price ya da ikas biçimi sale_price/discount_price
+function fiyatOku(v) {
+  if (v.discount_price !== undefined || v.sale_price !== undefined) {
+    const sat = sayi(v.sale_price), ind = sayi(v.discount_price);
+    if (sat !== undefined && !(sat > 0)) return { hata: 'sale_price sıfırdan büyük olmalı' };
+    if (ind !== undefined && !(ind > 0)) return { hata: 'discount_price sıfırdan büyük ya da null olmalı' };
+    if (ind && sat && ind < sat) return { fiyat: ind, eski: sat };
+    if (ind && !sat) return { fiyat: ind };
+    if (sat) return { fiyat: sat, eski: null };
+    return {};
+  }
+  const o = {};
+  if (v.price !== undefined) { const f = sayi(v.price); if (!(f > 0)) return { hata: 'price sıfırdan büyük olmalı' }; o.fiyat = f; }
+  if (v.list_price !== undefined) { const e = sayi(v.list_price); if (e !== undefined && !(e > 0)) return { hata: 'list_price sayı ya da null olmalı' }; o.eski = e ?? null; }
+  return o;
+}
+const stokOku = (v) => { const q = v.quantity !== undefined ? v.quantity : v.stock; if (q === undefined) return {}; const s = tamSayi(q); return Number.isNaN(s) || s === undefined ? { hata: 'quantity 0 ya da pozitif tam sayı olmalı' } : { stok: s }; };
+
+// Ürün düzeyindeki alanlar
+function alanlariUygula(c, v, BASE, slug) {
+  if (v.name !== undefined) { const s = String(v.name).trim(); if (s.length < 3) return 'name en az 3 karakter'; c.ad = s.slice(0, 200); }
+  if (v.brand !== undefined) c.marka = String(v.brand).slice(0, 80);
+  if (v.active !== undefined) c.aktif = !!v.active;
+  if (v.category !== undefined) { if (!KATEGORILER.includes(v.category)) return 'category şunlardan biri olmalı: ' + KATEGORILER.join(', '); c.kategori = v.category; }
+  if (v.description !== undefined) c.aciklama = temizHtml(v.description);
+  if (v.images !== undefined) { if (!Array.isArray(v.images) || !v.images.length) return 'images en az bir https adresi içeren dizi olmalı'; const G = v.images.slice(0, 12).map(gorselYolu); if (G.some((x) => !x)) return 'images yalnız https:// adresleri içermeli'; c.img = G[0]; c.galeri = G; }
+  if (v.variant_type !== undefined) c.secenekTip = String(v.variant_type).slice(0, 40);
+  if (v.variants !== undefined) {
+    if (!Array.isArray(v.variants) || !v.variants.length || v.variants.length > 30) return 'variants 1–30 öğeli dizi olmalı';
+    const eski = secenekler(slug, BASE, c) || [], S = [];
+    for (const x of v.variants) {
+      const d = String(x.variant_name || x.value || '').trim(); if (!d) return 'her seçenekte variant_name gerekli';
+      const o = eski.find((y) => y.deger === d) || {}, f = fiyatOku(x), s = stokOku(x);
+      if (f.hata || s.hata) return `"${d}": ${f.hata || s.hata}`;
+      const fiyat = f.fiyat ?? o.fiyat; if (!(fiyat > 0)) return `"${d}" için price gerekli`;
+      const stok = s.stok !== undefined ? s.stok : o.stok; if (stok === undefined) return `"${d}" için quantity gerekli`;
+      S.push({ deger: d.slice(0, 40), fiyat, eski: f.eski !== undefined ? f.eski : o.eski ?? null, stok, var: stok > 0, img: x.image ? gorselYolu(x.image) : o.img || c.img || (BASE.urun[slug] && BASE.urun[slug][5]), id: o.id || x.variant_id || uuid(), sku: x.sku !== undefined ? String(x.sku).slice(0, 60) : o.sku || '', barkod: x.barcode !== undefined ? String(x.barcode).slice(0, 60) : o.barkod || '' });
+    }
+    if (new Set(S.map((x) => x.deger)).size !== S.length) return 'seçenek adları benzersiz olmalı';
+    c.secenekler = S;
+    return null;
+  }
+  // Seçeneksiz üründe fiyat, stok, SKU, barkod
+  const f = fiyatOku(v), s = stokOku(v); if (f.hata || s.hata) return f.hata || s.hata;
+  if ((f.fiyat !== undefined || s.stok !== undefined) && secenekler(slug, BASE, c)) return 'bu ürün seçenekli; fiyat ve stoğu seçenek bazında gönderin (variant_id, sku ya da variants)';
+  if (f.fiyat !== undefined) c.fiyat = f.fiyat; if (f.eski !== undefined) c.eski = f.eski; if (s.stok !== undefined) c.stok = s.stok;
+  if (v.sku !== undefined) c.sku = String(v.sku).slice(0, 60); if (v.barcode !== undefined) c.barkod = String(v.barcode).slice(0, 60);
+  return null;
+}
+
+// variant_id / SKU / barkod / slug(+variant_name) → { slug, deger|null }
+function bul(x, BASE, K) {
+  const ara = (alan, deger) => {
+    const d = String(deger || '').trim().toLowerCase(); if (!d) return null;
+    for (const [slug, c] of Object.entries(K)) {
+      if ((c[alan] || '').toLowerCase() === d && !c.secenekler) return { slug, deger: null };
+      for (const y of c.secenekler || []) if ((y[alan] || '').toLowerCase() === d) return { slug, deger: y.deger };
+    }
+    const kAlan = alan === 'id' ? 'id' : alan;
+    for (const [k, v] of Object.entries(BASE.kimlik)) if ((v[kAlan] || '').toLowerCase() === d) { const [slug, deger] = k.split('|'); if (K[slug] && K[slug].secenekler && deger && !K[slug].secenekler.some((y) => y.deger === deger)) continue; return { slug, deger: deger || null }; }
+    return null;
+  };
+  if (x.variant_id) return ara('id', x.variant_id);
+  if (x.sku) return ara('sku', x.sku);
+  if (x.barcode) return ara('barkod', x.barcode);
+  if (x.slug) return { slug: x.slug, deger: x.variant_name || null };
+  return null;
+}
+
+function tekGuncelle(K, BASE, hedef, alan) {
+  const { slug, deger } = hedef;
+  if (!BASE.urun[slug] && !(K[slug] && K[slug].yeni)) return 'ürün bulunamadı';
+  const c = K[slug] || (K[slug] = {});
+  const S = secenekler(slug, BASE, c);
+  if (S && !deger) return 'bu ürün seçenekli; variant_id, sku ya da variant_name gönderin';
+  if (!S && deger) return 'bu ürünün seçeneği yok';
+  const f = fiyatOku(alan), s = stokOku(alan); if (f.hata || s.hata) return f.hata || s.hata;
+  if (S) {
+    const L = S.map((y) => ({ ...y })), y = L.find((z) => z.deger.toLocaleLowerCase('tr') === String(deger).toLocaleLowerCase('tr'));
+    if (!y) return `"${deger}" seçeneği yok; seçenekler: ${L.map((z) => z.deger).join(', ')}`;
+    if (f.fiyat !== undefined) y.fiyat = f.fiyat; if (f.eski !== undefined) y.eski = f.eski; if (s.stok !== undefined) { y.stok = s.stok; y.var = s.stok > 0; }
+    c.secenekler = L;
+  } else {
+    if (f.fiyat !== undefined) c.fiyat = f.fiyat; if (f.eski !== undefined) c.eski = f.eski; if (s.stok !== undefined) c.stok = s.stok;
+  }
+  c.guncelleme = new Date().toISOString();
+  return null;
+}
+
+export async function urunApi(req, env, p, BASE, j) {
+  const K = await katalogOku(env);
+  const tumu = () => [...new Set([...Object.keys(BASE.urun), ...Object.keys(K).filter((s) => K[s].yeni)])].map((s) => urunDisa(s, BASE, K)).filter(Boolean);
+  const u = new URL(req.url), sayfa = Math.max(1, +u.searchParams.get('page') || 1), adet = Math.min(200, Math.max(1, +u.searchParams.get('per_page') || 100)), since = u.searchParams.get('since');
+  const sayfala = (L) => ({ data: L.slice((sayfa - 1) * adet, sayfa * adet), meta: { page: sayfa, per_page: adet, total: L.length } });
+  // Ürünler (seçenekleriyle) ve düz seçenek listesi
+  if ((p === '/products' || p === '/variants') && req.method === 'GET') {
+    let L = tumu();
+    if (since) L = L.filter((x) => x.updated_at && x.updated_at > since);
+    const q = (u.searchParams.get('q') || '').toLocaleLowerCase('tr');
+    if (q) L = L.filter((x) => (x.name + ' ' + x.slug + ' ' + x.variants.map((v) => (v.sku || '') + ' ' + (v.barcode || '')).join(' ')).toLocaleLowerCase('tr').includes(q));
+    if (p === '/variants') return j(sayfala(L.flatMap((x) => x.variants.map((v) => ({ ...v, product_id: x.product_id, slug: x.slug, brand: x.brand, updated_at: x.updated_at })))));
+    return j(sayfala(L));
+  }
+  // Yeni ürün
+  if (p === '/products' && req.method === 'POST') {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    if (!v.name || !v.category || !v.images) return j({ hata: 'name, category ve images gerekli' }, 422);
+    if (!v.variants && (v.quantity === undefined && v.stock === undefined)) return j({ hata: 'seçeneksiz üründe quantity, seçenekli üründe variants gerekli' }, 422);
+    const slug = slugYap(v.slug || v.name);
+    if (slug.length < 3) return j({ hata: 'geçersiz slug' }, 422);
+    if (BASE.urun[slug] || K[slug]) return j({ hata: 'bu adresle ürün zaten var', slug }, 409);
+    const c = { yeni: true, aktif: true, urun_id: uuid(), marka: '' };
+    if (!v.variants) c.id = uuid();
+    if (!v.variants && v.price === undefined && v.sale_price === undefined && v.discount_price === undefined) return j({ hata: 'price gerekli' }, 422);
+    const h = alanlariUygula(c, v, BASE, slug); if (h) return j({ hata: h }, 422);
+    if (c.secenekler) c.fiyat = Math.min(...c.secenekler.map((x) => x.fiyat));
+    c.guncelleme = new Date().toISOString(); K[slug] = c; await katalogYaz(env, K);
+    return j({ data: urunDisa(slug, BASE, K) }, 201);
+  }
+  // Toplu stok / fiyat (PATCH ya da POST; en çok 500 kayıt; kayıt kayıt sonuç)
+  if ((p === '/products/stock' || p === '/products/price' || p === '/products/prices') && (req.method === 'PATCH' || req.method === 'POST')) {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const L = Array.isArray(v) ? v : v.items; if (!Array.isArray(L) || !L.length || L.length > 500) return j({ hata: 'gövde 1–500 kayıtlı dizi olmalı' }, 422);
+    const stokMu = p === '/products/stock', sonuc = [];
+    for (const [i, x] of L.entries()) {
+      const kimlik = { variant_id: x.variant_id, sku: x.sku, barcode: x.barcode, slug: x.slug, variant_name: x.variant_name };
+      const hedef = bul(x, BASE, K);
+      if (!hedef) { sonuc.push({ index: i, ...kimlik, ok: false, error: 'eşleşen ürün/seçenek yok' }); continue; }
+      const alan = stokMu ? { quantity: x.quantity ?? x.stock } : x;
+      if (stokMu && alan.quantity === undefined) { sonuc.push({ index: i, ...kimlik, ok: false, error: 'quantity gerekli' }); continue; }
+      if (!stokMu && x.price === undefined && x.sale_price === undefined && x.discount_price === undefined) { sonuc.push({ index: i, ...kimlik, ok: false, error: 'price ya da sale_price gerekli' }); continue; }
+      const h = tekGuncelle(K, BASE, hedef, alan);
+      sonuc.push(h ? { index: i, ...kimlik, ok: false, error: h } : { index: i, ...kimlik, slug: hedef.slug, variant_name: hedef.deger, ok: true });
+    }
+    if (sonuc.some((x) => x.ok)) await katalogYaz(env, K);
+    return j({ data: sonuc, meta: { total: sonuc.length, ok: sonuc.filter((x) => x.ok).length, failed: sonuc.filter((x) => !x.ok).length } });
+  }
+  // Tek ürün
+  const m = p.match(/^\/products\/([a-z0-9-]+)$/);
+  if (m) {
+    const slug = m[1];
+    if (!BASE.urun[slug] && !(K[slug] && K[slug].yeni)) return j({ hata: 'ürün bulunamadı' }, 404);
+    if (req.method === 'GET') return j({ data: urunDisa(slug, BASE, K) });
+    if (req.method === 'PATCH') {
+      let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+      const c = K[slug] || (K[slug] = {});
+      const h = alanlariUygula(c, v, BASE, slug); if (h) return j({ hata: h }, 422);
+      c.guncelleme = new Date().toISOString(); await katalogYaz(env, K);
+      return j({ data: urunDisa(slug, BASE, K) });
+    }
+    if (req.method === 'DELETE') {
+      if (K[slug] && K[slug].yeni) delete K[slug]; else { (K[slug] = K[slug] || {}).aktif = false; K[slug].guncelleme = new Date().toISOString(); }
+      await katalogYaz(env, K);
+      return j({ data: { slug, deleted: true } });
+    }
+    return j({ hata: 'yöntem' }, 405);
+  }
+  return null;
+}
+
+// Sunucu tarafında birim fiyat (sepetteki "ürün|seçenek" anahtarı için)
+export function birimFiyat(anahtar, BASE, K) {
+  const [slug, d] = String(anahtar).split('|'), x = urunDisa(slug, BASE, K); if (!x) return null;
+  const v = d ? x.variants.find((y) => y.variant_name === d) : x.variants[0];
+  return v ? { ...v, product_id: x.product_id, slug, aktif: x.active } : null;
+}
+
+// Sipariş gelince stok düşer (yalnız sayısı bilinen stoklar; paket üründe içerikten)
+export async function stokDus(env, kalemler, BASE, yon = -1) {
+  const K = await katalogOku(env); let degisti = false;
+  const dus = (anahtar, n) => {
+    const [slug, deger] = String(anahtar).split('|'), c = K[slug]; if (!c) return;
+    if (deger && c.secenekler) { const x = c.secenekler.find((y) => y.deger === deger); if (x && x.stok != null) { x.stok = Math.max(0, x.stok + yon * n); x.var = x.stok > 0; degisti = true; } }
+    else if (!deger && c.stok != null) { c.stok = Math.max(0, c.stok + yon * n); degisti = true; }
+    if (degisti) c.guncelleme = new Date().toISOString();
+  };
+  for (const [k, n] of kalemler) { const pk = BASE.paket[String(k).split('|')[0]]; if (pk) pk.forEach(([kk, nn]) => dus(kk, nn * n)); else dus(k, n); }
+  if (degisti) await katalogYaz(env, K);
+}
+
+// Sayfaya eklenecek canlı katman
+export const canliBetik = (K) => '<script>window.CANLI=' + JSON.stringify(K).replace(/</g, '\\u003c') + ';</script>';

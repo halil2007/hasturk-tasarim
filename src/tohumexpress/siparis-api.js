@@ -1,0 +1,94 @@
+// Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
+import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
+
+export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
+export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
+const yuvarla = (n) => Math.round(n * 100) / 100;
+const metin = (x, n) => String(x ?? '').trim().slice(0, n);
+const adresAl = (a) => ({ ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).replace(/[^\d+]/g, ''), il: metin(a && a.il, 40), ilce: metin(a && a.ilce, 60), mahalle: metin(a && a.mahalle, 120), adres: metin(a && a.adres, 400), posta_kodu: metin(a && a.posta_kodu, 10) });
+
+// Ödeme sayfasından gelen sipariş: fiyatlar sunucuda katalogdan hesaplanır
+export async function siparisKaydet(req, env, BASE, j) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  const ham = await req.text(); if (ham.length > 60000) return j({ hata: 'çok büyük' }, 413);
+  let v; try { v = JSON.parse(ham); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
+  const ham_kalemler = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
+  if (!ham_kalemler.length || metin(m.ad, 120).length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
+  const kalemler = [];
+  for (const x of ham_kalemler) {
+    const b = birimFiyat(x[0], BASE, K), n = Math.max(1, Math.min(999, parseInt(x[1], 10) || 1));
+    if (!b || !b.aktif) return j({ hata: 'ürün satışta değil: ' + metin(x[2] || x[0], 80) }, 409);
+    if (!b.in_stock) return j({ hata: 'stokta yok: ' + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
+    kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
+  }
+  const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)), kargo = ara >= ESIK ? 0 : KARGO, indirim = 0;
+  const n = (parseInt(await env.SIPARIS.get('sayac'), 10) || 10500) + 1;
+  await env.SIPARIS.put('sayac', String(n));
+  const f = v.fatura || {}, simdi = new Date().toISOString();
+  const kayit = {
+    no: n, tarih: simdi, guncelleme: simdi, durum: v.odeme === 'kart' ? 'yeni' : 'odeme_bekleniyor', odeme: v.odeme === 'kart' ? 'kart' : 'eft',
+    ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim), para: 'TRY',
+    musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta: metin(m.eposta, 160) },
+    teslimat: adresAl(v.teslimat),
+    fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
+    not: metin(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu' }],
+  };
+  await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
+  await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
+  return j({ no: n, toplam: kayit.toplam });
+}
+
+const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });
+export const siparisDisa = (o) => ({
+  order_no: o.no, created_at: o.tarih, updated_at: o.guncelleme || o.tarih, status: o.durum,
+  payment_method: o.odeme === 'kart' ? 'card' : 'bank_transfer', currency: o.para || 'TRY',
+  subtotal: o.ara_toplam, shipping_fee: o.kargo, discount: o.indirim || 0, total: o.toplam,
+  customer: { name: o.musteri.ad, phone: o.musteri.tel, email: o.musteri.eposta || null },
+  shipping_address: adresDisa(o.teslimat || {}),
+  invoice: o.fatura.tip === 'kurumsal'
+    ? { type: 'corporate', company: o.fatura.unvan, tax_number: o.fatura.vkn, tax_office: o.fatura.vd, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null }
+    : { type: 'individual', name: o.fatura.ad || o.musteri.ad, national_id: o.fatura.tckn || null, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null },
+  items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
+  note: o.not || null, shipment: o.kargo_bilgi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
+});
+
+export async function siparisApi(req, env, p, BASE, j) {
+  if (p === '/orders' && req.method === 'GET') {
+    const u = new URL(req.url), durum = u.searchParams.get('status'), since = u.searchParams.get('since');
+    const sayfa = Math.max(1, +u.searchParams.get('page') || 1), adet = Math.min(100, Math.max(1, +u.searchParams.get('per_page') || 50));
+    const anahtarlar = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); anahtarlar.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
+    anahtarlar.sort((a, b) => +b.split(':')[1] - +a.split(':')[1]);
+    let L = (await Promise.all(anahtarlar.map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean);
+    if (durum) L = L.filter((x) => x.durum === durum);
+    if (since) L = L.filter((x) => (x.guncelleme || x.tarih) > since);
+    return j({ data: L.slice((sayfa - 1) * adet, sayfa * adet).map(siparisDisa), meta: { page: sayfa, per_page: adet, total: L.length } });
+  }
+  const m = p.match(/^\/orders\/(\d+)$/); if (!m) return null;
+  const k = 'siparis:' + m[1], o = await env.SIPARIS.get(k, 'json');
+  if (!o) return j({ hata: 'sipariş bulunamadı' }, 404);
+  if (req.method === 'GET') return j({ data: siparisDisa(o) });
+  if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
+  let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const simdi = new Date().toISOString(), log = (x) => o.gecmis = [...(o.gecmis || []), { t: simdi, m: x }], geri = [];
+  // Kısmi iptal / iade: [{ line_id, quantity }]
+  for (const [alan, ad, durumAd] of [['cancelled_items', 'iptal', 'iptal'], ['returned_items', 'iade', 'iade']]) {
+    if (v[alan] === undefined) continue;
+    if (!Array.isArray(v[alan])) return j({ hata: alan + ' dizi olmalı' }, 422);
+    for (const x of v[alan]) {
+      const s = o.kalemler.find((y) => y.satir === x.line_id); if (!s) return j({ hata: 'satır bulunamadı: ' + x.line_id }, 422);
+      const q = parseInt(x.quantity, 10); if (!(q > 0) || (s.iptal || 0) + (s.iade || 0) + q > s.adet) return j({ hata: `${x.line_id}: geçersiz adet` }, 422);
+      s[ad] = (s[ad] || 0) + q; log(`${s.ad}: ${q} adet ${ad}`); if (alan === 'cancelled_items') geri.push([s.anahtar, q]);
+    }
+    if (o.kalemler.every((y) => (y.iptal || 0) + (y.iade || 0) >= y.adet) && v.status === undefined) o.durum = durumAd;
+  }
+  if (v.status !== undefined) { if (!DURUMLAR.includes(v.status)) return j({ hata: 'geçersiz durum', gecerli: DURUMLAR }, 422); if (v.status !== o.durum) log('Durum: ' + v.status); if (v.status === 'iptal' && o.durum !== 'iptal') o.kalemler.forEach((y) => { const kalan = y.adet - (y.iptal || 0) - (y.iade || 0); if (kalan > 0) { y.iptal = (y.iptal || 0) + kalan; geri.push([y.anahtar, kalan]); } }); o.durum = v.status; }
+  if (v.shipment) { const s = v.shipment; o.kargo_bilgi = { carrier: metin(s.carrier, 60), tracking_number: metin(s.tracking_number, 80), tracking_url: metin(s.tracking_url, 300) || null }; log('Kargo: ' + o.kargo_bilgi.carrier + ' ' + o.kargo_bilgi.tracking_number); if (v.status === undefined && !['teslim_edildi', 'iptal', 'iade'].includes(o.durum)) o.durum = 'kargoda'; }
+  if (v.invoice_url !== undefined) { const u = metin(v.invoice_url, 500); if (u && !/^https:\/\//.test(u)) return j({ hata: 'invoice_url https ile başlamalı' }, 422); o.fatura_url = u || null; log('Fatura bağlantısı eklendi'); }
+  if (v.note) log(metin(v.note, 1000));
+  o.guncelleme = simdi;
+  await env.SIPARIS.put(k, JSON.stringify(o));
+  if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
+  return j({ data: siparisDisa(o) });
+}

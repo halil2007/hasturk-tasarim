@@ -59,6 +59,19 @@ for liste in KAYNAK:
         if slug in OUT and 'v' in OUT[slug] and 'v' not in o: continue
         OUT[slug] = o
 
+# Kimlikler: ikas ürün/varyant ID, SKU, barkod (entegrasyonlar ürünleri bunlarla eşleştirir)
+KIM = {}
+for liste in KAYNAK:
+    gr = {}
+    for r in liste:
+        if r.get('Silindi mi?') == 'true': continue
+        gr.setdefault(r['Slug'], []).append(r)
+    for slug, R in gr.items():
+        for r in R:
+            k = slug + ('|' + r['Varyant Değer 1'].strip() if len(R) > 1 and r.get('Varyant Değer 1') else '')
+            KIM[k] = {'urun_id': r['Ürün Grup ID'], 'id': r['Varyant ID'], 'sku': (r.get('SKU') or '').strip(), 'barkod': (r.get('Barkod Listesi') or '').split(';')[0].strip()}
+json.dump(KIM, open(os.path.join(KLAS, 'urun-kimlik.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(len(KIM), 'kimlik')
 json.dump(OUT, open(os.path.join(KLAS, 'varyant-site.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(OUT), 'ürün;', sum(1 for o in OUT.values() if 'v' in o), 'varyantlı')
 for s, o in OUT.items():
