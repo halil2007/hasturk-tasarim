@@ -288,3 +288,28 @@ export function canliKatman(K, BASE, tam) {
   return O;
 }
 export const canliBetik = (K) => '<script>window.CANLI=' + JSON.stringify(K).replace(/</g, '\\u003c') + ';</script>';
+
+// Google Merchant Center ürün akışı (RSS 2.0 + g: alanları): her seçenek ayrı ürün, aynı ürünün seçenekleri item_group_id ile bağlı.
+// Kimlikler ikas'taki seçenek kimlikleriyle aynı tutulur; böylece Merchant Center'daki geçmiş ve onaylar korunur.
+export function merchantAkisi(BASE, K, URUNLER) {
+  const x = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const duz = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const buyuk = (u) => String(u || '').replace('/image_540.webp', '/image_1080.webp').replace(/\/540\//, '/1080/');
+  const tl = (n) => Number(n).toFixed(2) + ' TRY';
+  const out = [];
+  for (const slug of URUNLER) {
+    const u = urunDisa(slug, BASE, K, true);
+    if (!u || !u.active || !u.image) continue;
+    const ac = (duz(u.description) || duz(u.meta_description) || u.name).slice(0, 4900);
+    const ekler = (u.images || []).slice(1, 11).map(buyuk);
+    const cok = u.variants.length > 1;
+    u.variants.forEach((v, i) => {
+      if (v.price == null || !(+v.price > 0)) return;
+      const id = v.variant_id || v.sku || (slug + (cok ? '-' + (i + 1) : ''));
+      const indirim = v.list_price != null && +v.list_price > +v.price;
+      const gtin = /^\d{8}$|^\d{12,14}$/.test(String(v.barcode || '')) ? v.barcode : null;
+      out.push(`<item><g:id>${x(id)}</g:id>${cok ? `<g:item_group_id>${x(u.product_id || slug)}</g:item_group_id>` : ''}<title>${x((u.name + (v.variant_name ? ' – ' + v.variant_name : '')).slice(0, 150))}</title><description>${x(ac)}</description><link>${x(u.url)}</link><g:image_link>${x(buyuk(v.image || u.image))}</g:image_link>${ekler.map((e) => `<g:additional_image_link>${x(e)}</g:additional_image_link>`).join('')}<g:availability>${v.in_stock ? 'in_stock' : 'out_of_stock'}</g:availability><g:price>${tl(indirim ? v.list_price : v.price)}</g:price>${indirim ? `<g:sale_price>${tl(v.price)}</g:sale_price>` : ''}<g:brand>${x(u.brand || 'Tohum Express')}</g:brand><g:condition>new</g:condition>${gtin ? `<g:gtin>${gtin}</g:gtin>` : '<g:identifier_exists>no</g:identifier_exists>'}${v.sku ? `<g:mpn>${x(v.sku)}</g:mpn>` : ''}${u.category ? `<g:product_type>${x(u.category)}</g:product_type>` : ''}${cok && u.variant_type ? `<g:size>${x(v.variant_name)}</g:size>` : ''}</item>`);
+    });
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Tohum Express</title><link>https://tohumexpress.com</link><description>Tohum Express ürünleri</description>\n${out.join('\n')}\n</channel></rss>`;
+}

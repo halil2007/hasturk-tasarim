@@ -1,7 +1,7 @@
 // Tohum Express Worker: sayfalar, yönlendirmeler, sipariş kaydı ve API.
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) bu dosyanın başına sayfaları, ürün temelini ve yönlendirmeleri ekler:
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
-import { urunApi, katalogOku, canliBetik, canliKatman } from './katalog-api.js';
+import { urunApi, katalogOku, canliBetik, canliKatman, merchantAkisi } from './katalog-api.js';
 import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe, iletisimKaydet, mesajApi } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
@@ -170,6 +170,7 @@ async function isle(req, env, ctx) {
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /panel\nDisallow: /hesabim\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/llms.txt') return new Response(await llmsMetni(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+    if (p === '/google-urunler.xml') return new Response(merchantAkisi(BASE, await katalogOku(env), URUNLER), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800', 'X-Robots-Tag': 'noindex' } }); // Google Merchant Center akışı
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
     // Yönetim paneli: tohumexpress.com/yonetim (şifreli giriş)
     let panelAcik = false;
