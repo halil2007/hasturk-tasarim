@@ -20,7 +20,7 @@
   "meta": "Arzuman Portakal Nergisi Tohumu (aynısefa): son donlardan sonra 1 cm derinliğe ekilir, 1–2 haftada çimlenir. Işık, toprak, çiçeklenme ve bakım bilgisi."
  },
  "arzuman-kadife-tohumu": {
-  "metab": "Arzuman Kadife Tohumu 50 Adet | Ekim ve Bakım",
+  "metab": "Arzuman Kadife Tohumu 50 Adet",
   "meta": "Arzuman Kadife Tohumu 50 adet: tek yıllık, turuncu-sarı çiçekli Tagetes. Nisan–mayısta 0,5 cm derinliğe ekilir, hazirandan ekim sonuna kadar çiçek açar."
  },
  "arzuman-lavanta-tohumu-100-adet": {
@@ -204,7 +204,7 @@
   "meta": "Yamula Patlıcanı Ata Tohumu (50 Adet): martta viyoleye ekim, 8–15 günde çimlenme, mayıs dikimi, 75–90 günde hasat ve kendi tohumunu alma bilgisi."
  },
  "arzuman-mor-reyhan-tohumu": {
-  "metab": "Arzuman Mor Fesleğen Tohumu | Ekim ve Bakım",
+  "metab": "Arzuman Mor Fesleğen Tohumu | Mor Reyhan",
   "meta": "Arzuman Mor Fesleğen Tohumu: mart–nisanda viyole ya da mayısta doğrudan ekim, 0,5 cm derinlik, uç alma, düzenli sulama ve saksıda yaprak hasadı bilgisi."
  },
  "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": {
@@ -312,11 +312,11 @@
   "meta": "Arzuman Fasulye Tohumu (Kevser-Sarıkız Tipi) 50 GR: nisan–ağustos doğrudan 3–5 cm derine ekilir. Oturak ve sırık aralığı, çiçeklenme ve hasat bilgisi."
  },
  "arzuman-siyah-kabak-tohumu": {
-  "metab": "Arzuman Siyah Kabak Tohumu | Ekim ve Bakım",
+  "metab": "Arzuman Siyah Kabak Tohumu | Ekim Zamanı",
   "meta": "Arzuman Siyah Kabak Tohumu: koyu kabuklu yazlık kabak. Nisan–mayısta 2–3 cm derinliğe doğrudan ekim, 6–12 günde çıkış ve ~50 günde hasat bilgisi."
  },
  "arzuman-bamya-tohumu-sultani": {
-  "metab": "Arzuman Sultani Bamya Tohumu | Ekim ve Bakım",
+  "metab": "Arzuman Sultani Bamya Tohumu | Ekim Zamanı",
   "meta": "Arzuman Bamya Tohumu (Sultani): 1 gün ıslatma, toprak ısınınca 2–2,5 cm derinliğe ekim, 6–12 günde çimlenme ve iki günde bir körpe toplama bilgisi."
  },
  "arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": {
@@ -344,7 +344,7 @@
   "meta": "Altınvadi Roka Tohumu (Toros İri Yaprak): mart–haziran ve sonbaharda 0,5 cm derine ekilir. Sıra aralığı, kademeli ekim, sulama ve kesim bilgisi."
  },
  "altinvadi-tere-tohumu-10-gr": {
-  "metab": "Altınvadi Tere Tohumu 10 Gr | Ekim ve Bakım",
+  "metab": "Altınvadi Tere Tohumu 10 Gr | Ekim Zamanı",
   "meta": "Altınvadi Tere Tohumu 10 gr: hızlı büyüyen serin iklim yeşilliği. Mart–haziran ve eylülde 0,5 cm derinliğe ekim, sıra arası 15–20 cm, kademeli ekim."
  },
  "altinvadi-arapsaci-marul-tohumu-kivircik": {
@@ -393,11 +393,11 @@
  },
  "hg-bol-verimli-sebze-topragi": {
   "metab": "HG Premium Sebze Yetiştirme Toprağı",
-  "meta": "Saksı, bahçe yatağı ve balkonda sebze yetiştirmek için nem tutan, besleyici premium sebze toprağı. 5, 10, 20, 40 litre."
+  "meta": "Saksıda nemi uzun tutan, besleyici sebze toprağı. Domates, biber, patlıcan, kabak ve hıyar dikimden hasada aynı toprakta yetişir. 5, 10, 20, 40 litre."
  },
  "hg-cilek-topragi": {
-  "metab": "HG Çilek Toprağı | Saksı ve Bahçe İçin",
-  "meta": "Çilek için iyi süzülen ve nemi dengeli tutan özel toprak karışımı. Saksı, balkon, bahçe ve sera yetiştiriciliği için."
+  "metab": "HG Çilek Toprağı Özel Karışım | Saksı İçin",
+  "meta": "Çilek kökleri için iyi süzülen ama nemi dengeli tutan özel toprak karışımı. Drenaj delikli saksıda ya da kulede çilek fidesi ve tohumu yetiştirmek için."
  },
  "hasturk-sivi-solucan-gubresi": {
   "metab": "HasTürk Sıvı Solucan Gübresi | 250 ml–25 L",
@@ -408,11 +408,11 @@
   "meta": "Vermikülitli, solucan gübreli hafif fide toprağı. Viyolde tohum çimlendirme ve fide şaşırtma için; 5–40 litre seçenekleri."
  },
  "hg-fide-topragi": {
-  "metab": "Fide Toprağı | Tohum ve Genç Fide İçin",
+  "metab": "Fide Toprağı | Tohumdan Dikime Kadar",
   "meta": "Tohum çimlendirme ve genç fide dönemi için solucan gübresi, leonardit ve orman toprağı içeren fide toprağı. 5, 10, 20, 40 litre."
  },
  "fide-sasirtma-topragi": {
-  "metab": "Fide Şaşırtma Toprağı | Viyolden Saksıya",
+  "metab": "Fide Şaşırtma Toprağı | Havadar Karışım",
   "meta": "Fideyi viyolden saksıya aktarırken kullanılan havadar şaşırtma toprağı. Torf, cocopeat, perlit ve vermikülit içerir."
  },
  "klasmann-potgrond-h-70-litre-ithal-fide-torfu": {
@@ -440,11 +440,11 @@
   "meta": "Suyla açıldığında yaklaşık 65 litre olan sıkıştırılmış hindistan cevizi torfu blok. Fide, sera ve toprak karışımları için."
  },
  "tarim-perliti": {
-  "metab": "HG Tarım Perliti | Drenaj ve Havalandırma",
-  "meta": "Toprağı hafifleten ve süzülmeyi artıran tarım perliti. Fide, çimlendirme ve saksı karışımları için 5–40 litre."
+  "metab": "HG Tarım Perliti | Süzülme ve Havalanma",
+  "meta": "Toprağın sıkışmasını azaltan, fazla suyun süzülmesini kolaylaştıran tarım perliti. Fide ve çimlendirme karışımlarına %20–30 oranında katılır; 5–40 litre."
  },
  "hg-vermikulit": {
-  "metab": "HG Vermikülit | Tohum Çimlendirme ve Fide",
+  "metab": "HG Vermikülit | Tohum Örtüsü ve Fide",
   "meta": "Suyu tutup yavaş veren hafif vermikülit. Tohum örtüsü, çimlendirme ve fide karışımları için 5, 10, 20, 40 litre."
  },
  "leonardit-organik-toprak-duzenleyici": {
@@ -460,7 +460,7 @@
   "meta": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım. 5, 10, 20, 40 litre."
  },
  "hg-asidik-torf": {
-  "metab": "HG Asidik Torf | Asit Seven Bitkiler İçin",
+  "metab": "HG Asidik Torf | pH 3,5–4,5, Katkısız",
   "meta": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır. 5, 10, 20, 40 litre seçenekleri."
  },
  "hg-ham-torf": {
@@ -529,10 +529,10 @@
  },
  "hg-zeytin-agaci-topragi": {
   "metab": "HG Zeytin Ağacı Toprağı | Saksı İçin",
-  "meta": "Saksıda zeytin için süzek toprak: %35 orman toprağı, %30 kırmızı pomza, torf, cocopeat ve solucan gübresi. Kök çürümesini önlemeye yardım eder."
+  "meta": "Saksıda zeytin için süzek ve besleyici toprak: %35 orman toprağı, %30 kırmızı pomza, torf, cocopeat ve solucan gübresi. Fazla suyu akıtıp hava bırakır."
  },
  "hg-avokado-topragi-ozel-karisim": {
-  "metab": "HG Avokado Toprağı | Süzek Saksı Karışımı",
+  "metab": "HG Avokado Toprağı Özel Karışım | Saksı İçin",
   "meta": "Avokado kök çürümesine duyarlıdır. Pomza, perlit, torf, cocopeat ve solucan gübreli süzek avokado toprağı; çekirdekten fidana saksı için."
  },
  "hg-kumkuat-kamkat-topragi-ozel-karisim": {
@@ -568,7 +568,7 @@
   "meta": "Salon ve süs bitkileri için torf tabanlı çiçek toprağı. Cocopeat nemi tutar, perlit drenaj sağlar; solucan gübresi ve leonardit içerir."
  },
  "kaktus-ve-sukulent-topragi": {
-  "metab": "HG Kaktüs ve Sukulent Toprağı | Hızlı Süzülen",
+  "metab": "HG Kaktüs ve Sukulent Toprağı",
   "meta": "Kaktüs ve sukulentler için pomza ve perlit ağırlıklı, hızlı süzülen toprak. Kök çürümesi riskini azaltır; aloe, echeveria, haworthia için."
  },
  "akilli-toprak-organik-bitki-topragi": {
@@ -576,7 +576,7 @@
   "meta": "Humuslu orman toprağı, solucan gübresi, leonardit, torf ve perlit içeren organik saksı toprağı. Süs bitkisi, sebze ve meyve ağacı için."
  },
  "hg-safran-topragi": {
-  "metab": "HG Safran Toprağı | Safran Soğanı Dikimi",
+  "metab": "HG Safran Toprağı | Safran Soğanı İçin",
   "meta": "Safran soğanı için pomza, perlit ve torf ağırlıklı süzek toprak. Soğan çürümesi riskini azaltır; saksı ve yükseltilmiş yatakta kullanılır."
  },
  "sardunya-pelargonium-cicegi-topragi": {
@@ -701,7 +701,7 @@
  },
  "premium-ithal-torf-vermikulitli-ozel-karisim": {
   "metab": "Premium İthal Torf | Vermikülitli Karışım",
-  "meta": "Torf, vermikülit, cocopeat ve perlitten hazırlanmış, kokusuz yetiştirme ortamı. Tohum, fide, salon bitkisi ve sera için; 5, 10, 20 ve 40 litre."
+  "meta": "Torf, vermikülit, cocopeat ve perlitten hazırlanmış dört bileşenli yetiştirme ortamı. Ek toprak katmadan viyol, saksı ve yatakta kullanılır; 5–40 litre."
  },
  "hg-ejder-agaci-topragi": {
   "metab": "HG Ejder Ağacı Toprağı | Dracaena İçin",
@@ -716,7 +716,7 @@
   "meta": "Yuka için pomza ve perlitli süzek saksı toprağı. Torf, cocopeat, leonardit ve solucan gübresi içerir; suyun saksı dibinde birikmesini önler."
  },
  "hg-aloe-vera-topragi": {
-  "metab": "HG Aloe Vera Toprağı | Süzek Saksı Karışımı",
+  "metab": "HG Aloe Vera Toprağı | Hızlı Süzülen",
   "meta": "Aloe vera için orman toprağı, pomza ve perlitli hızlı süzülen saksı toprağı. Torf, leonardit ve solucan gübresi içerir. 5, 10, 20, 40 litre."
  },
  "kaucuk-agaci-topragi": {
@@ -769,7 +769,7 @@
  },
  "pak-choi-fidesi-6-adet": {
   "metab": "Pak Choi Fidesi 6 Adet | Bebek Çin Lahanası",
-  "meta": "Hızlı gelişen pak choi fidesi, 6 adet. Sote ve salata için; saksıda ve bahçede yetişir. Dikim zamanı ve bakım bilgisi."
+  "meta": "Pak choi (bebek Çin lahanası) fidesi, 6 adet kök topaklı fide. Sonbahar ve erken ilkbahar dikimi, 15–30 cm aralık, sulama ve yaprak hasadı bilgisi."
  },
  "cin-lahanasi-fidesi-6-adet": {
   "metab": "Çin Lahanası Fidesi 6 Adet | Çin Marulu",
@@ -833,7 +833,7 @@
  },
  "kuzu-kulagi-eksi-ot-fidesi-12-adet": {
   "metab": "Kuzu Kulağı (Ekşi Ot) Fidesi 12 Adet",
-  "meta": "Mayhoş tatlı kuzu kulağı (ekşi ot) fidesi, 12 adet. Salata için ilkbahardan dona kadar yaprak. Dikim ve bakım bilgisi."
+  "meta": "Mayhoş, limonumsu tadıyla kuzu kulağı (ekşi ot) fidesi, 12 adet. Salata için ilkbahardan dona kadar yaprak verir; dikim aralığı ve sulama bilgisi."
  },
  "sugarloaf-hindiba-fidesi-6-adet": {
   "metab": "Sugarloaf Hindiba Fidesi 6 Adet",
@@ -860,7 +860,7 @@
   "meta": "Ananas kokulu, kırmızı çiçekli adaçayı fidesi, 6 adet. Balkon ve bahçe için aromatik bitki. Dikim ve bakım bilgisi."
  },
  "dereotu-fidesi-12-adet": {
-  "metab": "Dereotu Fidesi 12 Adet | Balkon ve Bahçe İçin",
+  "metab": "Dereotu Fidesi 12 Adet | Balkon ve Saksı",
   "meta": "Dereotu fidesi, 12 adet. Balkon ve bahçe için hızlı başlangıç; soğuğa dayanıklı. Dikim, sulama ve hasat bilgisi."
  },
  "kivircik-maydanoz-fidesi-12-adet": {
