@@ -73,7 +73,11 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (v.iletisim_izni === true && eposta) { kayit.iletisim_izni = true; await aboneKaydet(env, req, eposta, 'siparis #' + n); await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); }
   const ep = kartla ? Promise.resolve() : (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
   if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
-  return j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined });
+  // Siparişi veren tarayıcıya imzalı iz (hemen ardından açılan hesaba yalnız bu siparişler bağlanır; e-posta doğrulaması beklenmez)
+  const iz = [...String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(',').filter((x) => /^\d+\.[0-9a-f]{24}$/.test(x)), n + '.' + (await odemeAnahtari(env, n))].slice(-5).join(',');
+  const yanit = j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined });
+  yanit.headers.append('Set-Cookie', 'te_sip=' + iz + '; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax');
+  return yanit;
 }
 
 const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });

@@ -18,7 +18,7 @@ SAY = """<div class="ay-p" id="ay-sadakat" hidden><h2 class="ay-h">Mağaza puan�
   <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="sdKaydet">Kaydet</button><span id="sdMsj" style="font-size:13.5px"></span></div>
   <ul style="margin:14px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.6">
    <li>Yorum ödülü, yorumu Yorumlar sayfasından <b>onayladığınız</b> anda verilir; müşteriye e-posta gider.</li>
-   <li>Kupon müşteriye özel ve tek kullanımlıktır; başka e-postayla verilen siparişte geçmez. Kupon e-postası ticari ileti sayıldığı için yalnız iletişim izni veren müşteriye gönderilir; izni olmayanın kuponu Hesabım sayfasında görünür.</li>
+   <li>Kupon müşteriye özel ve tek kullanımlıktır; başka e-postayla verilen siparişte geçmez. Kupon e-postası siparişi veren her müşteriye gönderilir, kupon Hesabım sayfasında da görünür.</li>
    <li>Sipariş iptal edilirse kullanılan puan ve kupon müşteriye geri verilir.</li></ul>
  </div>
  <div class="card"><div class="hd"><div><h3>Müşteri cüzdanı sorgula</h3></div></div>

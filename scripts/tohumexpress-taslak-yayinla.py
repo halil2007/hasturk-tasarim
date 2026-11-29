@@ -450,20 +450,38 @@ TUKENIYOR = ("<style>.card .im .badge.az{top:auto;bottom:12px;left:12px;backgrou
              "e.innerHTML='<i></i>Tükeniyor <small>· stokta son '+n+' adet kaldı</small>'};"
              "addEventListener('DOMContentLoaded',function(){if(typeof UU==='undefined'||(typeof VARY!=='undefined'&&VARY[UU]))return;AZG(UU)});</script>")
 # Sepette stok sınırı: bir ürün/seçenek sepete stoktaki adetten fazla eklenemez (sunucu da siparişte ayrıca denetler)
-STOK_SINIR = ("<script>window.STOKMAX=function(k){var p=String(k).split('|'),c=(window.CANLI||{})[p[0]];if(!c)return 1e9;"
-              "if(p.length>1){return c.vs&&c.vs[p[1]]!=null?c.vs[p[1]]:1e9}return c.stok!=null?Math.max(0,+c.stok):1e9};"
-              "window.STOKUYARI=function(k){var n=STOKMAX(k),t=document.getElementById('teStokUy');if(!t){t=document.createElement('div');t.id='teStokUy';"
-              "t.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:2147483647;background:#b42318;color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center';document.body.appendChild(t)}"
-              "t.textContent=n>0?'Bu üründen stokta '+n+' adet var; sepetinize daha fazla eklenemez.':'Bu ürün şu an stokta yok.';t.style.display='block';clearTimeout(t._z);t._z=setTimeout(function(){t.style.display='none'},3800)};"
-              "window.STOKKIRP=function(L){return (L||[]).map(function(x){var m=STOKMAX(x[0]);return m<1e9&&x[1]>m?[x[0],m].concat(x.slice(2)):x}).filter(function(x){return x[1]>0})};"
-              "window.STOKUYGUN=function(k,ekle,mevcut){var m=STOKMAX(k);if(mevcut+ekle<=m)return ekle;STOKUYARI(k);return Math.max(0,m-mevcut)};</script>")
+STOK_SINIR = ("""<script>/* STOK_SINIR */
+window.STOKMAX=function(k){var p=String(k).split('|'),c=(window.CANLI||{})[p[0]];if(!c)return 1e9;if(p.length>1){return c.vs&&c.vs[p[1]]!=null?c.vs[p[1]]:1e9}return c.stok!=null?Math.max(0,+c.stok):1e9};
+window.STOKBILDIR=function(m,istenen,sepette){var t=document.getElementById('teStokUy');if(!t){t=document.createElement('div');t.id='teStokUy';t.setAttribute('role','alert');
+ t.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:2147483647;background:#b42318;color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center';document.body.appendChild(t)}
+ t.textContent=m<=0?'Bu ürün şu an stokta yok.':sepette===2?'Stokta yalnız '+m+' adet kalmış; sepetinizdeki adet '+m+' olarak güncellendi.':sepette?'Bu üründen stokta '+m+' adet var; sepetinizde zaten '+m+' adet bulunuyor.':'Stokta yalnız '+m+' adet kalmış. Sepetinize '+m+' adet eklendi.';
+ t.style.display='block';clearTimeout(t._z);t._z=setTimeout(function(){t.style.display='none'},4500)};
+window.STOKUYARI=function(k){var m=STOKMAX(k);STOKBILDIR(m,0,true)};
+window.STOKKIRP=function(L){return (L||[]).map(function(x){var m=STOKMAX(x[0]);return m<1e9&&x[1]>m?[x[0],m].concat(x.slice(2)):x}).filter(function(x){return x[1]>0})};
+window.STOKUYGUN=function(k,ekle,mevcut){var m=STOKMAX(k);if(mevcut+ekle<=m)return ekle;STOKBILDIR(m,mevcut+ekle,mevcut>=m);return Math.max(0,m-mevcut)};
+// Sepet hangi yoldan kaydedilirse kaydedilsin stok sınırı uygulanır (ürün sayfası, sepet, çekmece, hızlı seçim, hemen al)
+(function(){var eski={};var yenile=function(){['ciz','cekmece','sayac','sayacGuncelle','kargo','tutar'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});try{if(typeof ciz==='function')ciz()}catch(e){}try{if(typeof sayacGuncelle==='function')sayacGuncelle()}catch(e){}try{if(typeof tutar==='function')tutar()}catch(e){}};
+ var acilis=null;[window.localStorage,window.sessionStorage].forEach(function(st){try{var orj=st.setItem.bind(st);
+  // Açılışta: önceden stoktan fazla adetle kalmış sepet düzeltilir ve müşteriye söylenir
+  try{var L0=JSON.parse(st.getItem('teSepet')||'[]');if(Array.isArray(L0)){var d0=null,Y0=L0.map(function(x){var m=STOKMAX(x[0]);if(m<1e9&&x[1]>m){d0={m:m};return [x[0],m].concat(x.slice(2))}return x}).filter(function(x){return x[1]>0});if(d0){orj('teSepet',JSON.stringify(Y0));acilis=d0}}}catch(e){}
+  st.setItem=function(k,v){if(k==='teSepet'){try{var L=JSON.parse(v),E={};try{(JSON.parse(st.getItem('teSepet')||'[]')||[]).forEach(function(x){E[x[0]]=x[1]})}catch(e){}if(Array.isArray(L)){var degisti=null;L=L.map(function(x){var m=STOKMAX(x[0]);if(m<1e9&&x[1]>m){degisti={m:m,s:x[0],zaten:(E[x[0]]||0)>=m};return [x[0],m].concat(x.slice(2))}return x}).filter(function(x){return x[1]>0});
+   if(degisti){v=JSON.stringify(L);try{if(typeof SEPET!=='undefined'&&Array.isArray(SEPET)){SEPET.forEach(function(x){var m=STOKMAX(x[0]);if(m<1e9&&x[1]>m)x[1]=m});for(var i=SEPET.length-1;i>=0;i--)if(SEPET[i][1]<=0)SEPET.splice(i,1)}}catch(e){}
+    STOKBILDIR(degisti.m,0,degisti.zaten);setTimeout(yenile,0)}}}catch(e){}}return orj(k,v)}}catch(e){}});
+ if(acilis)document.addEventListener('DOMContentLoaded',function(){STOKBILDIR(acilis.m,0,2)});})();
+// Ürün sayfası adet kutusu ve +/− : stoktan fazlası seçilemez
+document.addEventListener('DOMContentLoaded',function(){var q=document.querySelector('.buy input[aria-label="Adet"]');if(!q||typeof UU==='undefined')return;
+ var anahtar=function(){var d=document.getElementById('vSec');d=d&&d.textContent.trim();return UU+(d&&typeof VARY!=='undefined'&&VARY[UU]?'|'+d:'')};
+ var sinirla=function(){var m=STOKMAX(anahtar());if(m>=1e9)return;q.max=m;var v=parseInt(q.value,10)||1;if(v>m&&m>0){q.value=m;STOKBILDIR(m,v,false);document.getElementById('teStokUy').textContent='Stokta yalnız '+m+' adet kalmış; en çok '+m+' adet ekleyebilirsiniz.'}};
+ q.addEventListener('input',function(){setTimeout(sinirla,0)});q.addEventListener('change',function(){setTimeout(sinirla,0)});
+ document.addEventListener('click',function(e){if(e.target.closest('.qty button, .buy button'))sinirla()});sinirla()}); /* kabarcık evresinde: sayfanın +/− işleyicisinden hemen sonra */
+</script>""")
 def stok_sinir(h):
     h2 = h.replace("  if (typeof SEPET !== 'undefined' && typeof kaydet === 'function') {\n    const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, n]); else SEPET[i][1] += n; kaydet();",
                    "  if (window.STOKUYGUN) { let mv = 0; try { mv = ((typeof SEPET !== 'undefined' ? SEPET : sepetOku()).find((x) => x[0] === s) || [0, 0])[1]; } catch (e) {} n = STOKUYGUN(s, n, mv); if (n < 1) return; }\n  if (typeof SEPET !== 'undefined' && typeof kaydet === 'function') {\n    const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, n]); else SEPET[i][1] += n; kaydet();")
     h2 = h2.replace("else { SEPET[i][1] += d; if (SEPET[i][1] < 1) SEPET.splice(i, 1); }", "else { if (d > 0 && window.STOKMAX && SEPET[i][1] + d > STOKMAX(s)) { STOKUYARI(s); return; } SEPET[i][1] += d; if (SEPET[i][1] < 1) SEPET.splice(i, 1); }")
     h2 = h2.replace("let SEPET = []; try { SEPET = (JSON.parse(sessionStorage.getItem('teSepet') || '[]') || []).filter((x) => URUN[x[0]]); } catch (e) {}",
                     "let SEPET = []; try { SEPET = (JSON.parse(sessionStorage.getItem('teSepet') || '[]') || []).filter((x) => URUN[x[0]]); } catch (e) {}\nif (window.STOKKIRP) { const ks = JSON.stringify(SEPET); SEPET = STOKKIRP(SEPET); if (JSON.stringify(SEPET) !== ks) try { sessionStorage.setItem('teSepet', JSON.stringify(SEPET)); } catch (e) {} }")
-    return h2.replace('</head>', STOK_SINIR + '</head>', 1) if h2 != h else h
+    return h2.replace('</head>', STOK_SINIR + '</head>', 1) if (h2 != h or 'teSepet' in h) else h  # sepete dokunan her sayfa
 
 def tukeniyor(h):
     h2 = h.replace('${badge}${favBtn(s)}', "${badge}${window.AZB ? AZB(s) : ''}${favBtn(s)}")

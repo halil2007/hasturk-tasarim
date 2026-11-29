@@ -145,8 +145,8 @@ export default {
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
     ctx.waitUntil(odenmeyenKartIptal(env, BASE));
-    // Teslimattan sonra müşteriye özel kupon; e-posta yalnız iletişim izni verenlere (ticari ileti)
-    ctx.waitUntil(kuponZamanla(env, async (o, k) => { const e = String((o.musteri && o.musteri.eposta) || '').toLowerCase(); if (!e || !(o.iletisim_izni || (await env.SIPARIS.get('abone:' + e)))) return;
+    // Teslimattan sonra müşteriye özel kupon; siparişin devamı olarak her müşteriye gönderilir (işletme kararı, 30 Kasım 2026)
+    ctx.waitUntil(kuponZamanla(env, async (o, k) => { const e = String((o.musteri && o.musteri.eposta) || '').toLowerCase(); if (!e) return;
       await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: (await sadakatAyar(env)).yorum }); }));
     if (ev.cron === '5 6 * * *') ctx.waitUntil(ekimHatirlatma(env, BASE)); // aylık ekim e-postası (günlük denetim)
     else ctx.waitUntil(blogYeniAcilan(env).then((L) => L.length ? indexNowBildir(env, [...L, 'https://tohumexpress.com/blog'], 'zamanlı blog yazısı') : null)); // saatlik: yayın anı gelen yazılar

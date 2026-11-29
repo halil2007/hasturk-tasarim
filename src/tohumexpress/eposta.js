@@ -12,7 +12,7 @@ export const OLAYLAR = {
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
   puan: 'Müşteriye "Mağaza puanı kazandınız" e-postası (yorum ödülü)',
-  kupon: 'Teslimattan sonra müşteriye özel indirim kuponu e-postası (yalnız iletişim izni verenlere)',
+  kupon: 'Teslimattan sonra müşteriye özel indirim kuponu e-postası',
   ekim: 'Aylık ekim e-postası: kişinin tohumları ve “bu ay ne ekilir?” (yalnız iletişim izni verenlere, ayda en çok bir)',
 };
 const ePostaMi = (x) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(String(x || ''));
@@ -215,7 +215,7 @@ ${dugme(SITE + '/hesabim', 'Puanımı gör')}`;
 <p style="margin:0;font-size:14px;color:#4a5560">Kupon yalnız bu e-posta adresiyle (${esc(v.eposta)}) verilen siparişte geçerlidir, bir kez kullanılabilir ve ${son} tarihine kadar geçerlidir. Ödeme sayfasında "İndirim kuponu" alanına yazmanız yeterli.</p>
 ${v.yorum ? `<p style="margin:14px 0 0;font-size:14px">Aldığınız ürünleri değerlendirirseniz her sipariş için <b>${tl(v.yorum)}</b> mağaza puanı kazanırsınız.</p>` : ''}
 ${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
-    return { konu: 'Size özel %' + v.oran + ' indirim kuponunuz', html: kabuk('İndirim kuponu', govde, 'Bu e-postayı iletişim izni verdiğiniz için aldınız. İstemiyorsanız bu e-postayı yanıtlayarak bildirin.<br>') };
+    return { konu: 'Size özel %' + v.oran + ' indirim kuponunuz', html: kabuk('İndirim kuponu', govde, 'Bu e-postayı Tohum Express\'ten verdiğiniz sipariş nedeniyle aldınız.<br>') };
   },
 };
 

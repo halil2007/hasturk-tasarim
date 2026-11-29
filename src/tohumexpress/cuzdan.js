@@ -1,8 +1,7 @@
 // Mağaza puanı (cüzdan) ve müşteriye özel kuponlar.
 //  • Yorum ödülü: üyenin teslim edilmiş siparişine yazdığı yorum panelden onaylanınca sipariş başına bir kez (varsayılan 50 TL).
 //  • Sadakat: müşterinin ilk siparişi hariç, sonraki her sipariş teslim edilince ödenen ürün tutarının %2'si.
-//  • Teslimattan 7 gün sonra: müşteriye özel, tek kullanımlık %5 kupon (90 gün geçerli). Kupon e-postası ticari ileti sayıldığı için
-//    yalnız iletişim izni vermiş müşteriye gönderilir; izin yoksa kupon yine tanımlanır ve Hesabım'da görünür.
+//  • Teslimattan 7 gün sonra: müşteriye özel, tek kullanımlık %5 kupon (90 gün geçerli); e-postası siparişi veren her müşteriye gider.
 //  • Puan yalnız giriş yapmış üye tarafından, kendi e-postasının cüzdanından harcanır. Kupon yalnız kendi e-postasıyla verilen siparişte geçer.
 //  • Sipariş iptal edilirse harcanan puan ve kupon geri verilir; iade/iptalde kazanılmış sadakat puanı geri alınmaz (tutar küçük, sade kural).
 // KV: "cuzdan:<eposta>" { bakiye, hareket: [{ t, tutar, neden, ref }] }, "kupon:<KOD>" { kod, eposta, oran, son, kullanildi, kaynak },

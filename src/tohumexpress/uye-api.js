@@ -5,6 +5,7 @@ import { guvenliMetin } from './temizlik.js';
 import { epostaOlay } from './eposta.js';
 import { ipAgi } from './canli.js';
 import { yorumOdulu, uyeCuzdan } from './cuzdan.js';
+import { odemeAnahtari } from './pos.js';
 
 const CEREZ = 'te_uye', SURE = 30 * 86400, ITER = 100000;
 const EPOSTA = /^[^\s@<>"'`,;()]+@[^\s@<>"'`,;()]+\.[a-zA-Z]{2,}$/;
@@ -101,6 +102,11 @@ export async function uyeApi(req, env, p, j) {
     const u = { id: crypto.randomUUID(), ad, eposta: e, tel, tuz, sifre: await sifreOzet(sifre, tuz), surum: 1, olusturma: simdi, bulten: v.bulten === true, kvkk: { t: simdi, ip_ag: ipAgi(req), metin: 'Üyelik Sözleşmesi ve KVKK Aydınlatma Metni onaylandı' }, adresler: [], kaynak: v.siparis_no ? 'siparis-sonrasi' : 'kayit' };
     u.dogrulandi = false; // e-posta doğrulanana kadar eski siparişler bağlanmaz, puan/kupon görünmez
     await env.SIPARIS.put('uye:' + e, JSON.stringify(u));
+    try { // bu tarayıcıdan az önce verilmiş (imzalı izi olan) ve aynı e-postalı siparişler hemen bağlanır
+      const iz = String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(','), L = [];
+      for (const x of iz.slice(-5)) { const [no, t] = x.split('.'); if (!/^\d+$/.test(no) || t !== (await odemeAnahtari(env, +no))) continue; const o = await env.SIPARIS.get('siparis:' + no, 'json'); if (o && normE(o.musteri && o.musteri.eposta) === e) L.push(+no); }
+      if (L.length) await env.SIPARIS.put('uye-sip:' + e, JSON.stringify(L.sort((a, b) => b - a)));
+    } catch (x) {}
     await epostaOlay(env, 'dogrula', { ad: u.ad, eposta: u.eposta, baglanti: new URL(req.url).origin + '/api/uye/dogrula?e=' + encodeURIComponent(e) + '&t=' + (await imza(env, 'dogrula|' + e)).slice(0, 32) });
     return jc({ data: disa(u) }, 201, await oturumCerezi(env, u));
   }
