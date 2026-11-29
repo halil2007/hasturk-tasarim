@@ -839,6 +839,24 @@
   <li>SMS başlığı, NetGSM'de onaylanmış gönderici adınızdır (en çok 11 karakter). "Onaylı başlıkları getir" ile hesabınızdakileri görebilirsiniz.</li>
   <li>Bu SMS'ler sipariş bilgilendirmesidir; kampanya/reklam SMS'i gönderilmez, bu yüzden İYS izni gerekmez.</li></ol></details>
  <div style="margin-top:14px"><div style="font-weight:700;font-size:14px;margin-bottom:6px">Son SMS gönderimleri</div><div id="smsGunluk" style="font-size:13.5px;color:var(--muted)">—</div></div>
+</div><div class="card" style="margin-bottom:14px" id="posKart"><!-- POS_PANEL --><div class="hd"><div><h3>Kartla ödeme (Ziraat Katılım sanal POS) <small>3D Secure zorunlu · kart bilgisi bankanın sayfasında girilir</small></h3></div></div>
+ <div id="posDurum" style="margin-bottom:10px;font-size:14px;color:var(--muted)">Yükleniyor…</div>
+ <div class="two">
+  <label class="f">MbrId (kurum kodu)<input id="posMbr" placeholder="12" autocomplete="off"></label>
+  <label class="f">Üye işyeri numarası (MerchantID)<input id="posIsy" autocomplete="off"></label>
+  <label class="f">API kullanıcı adı (Api User Code)<input id="posKul" placeholder="api…" autocomplete="off"></label>
+  <label class="f">API kullanıcı şifresi (Api User Password)<input id="posSif" type="password" autocomplete="new-password"></label>
+  <label class="f">Merchant Pass (3D anahtarı)<input id="posAnh" type="password" autocomplete="new-password"></label>
+  <label class="f" style="display:flex;gap:10px;align-items:center;margin-top:24px"><input type="checkbox" id="posAktif" style="width:18px;height:18px;accent-color:var(--g)"> Ödeme sayfasında kartla ödeme açık</label>
+ </div>
+ <div style="display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap"><button class="btn pri" id="posKaydet">Kaydet</button><span id="posMsj" style="font-size:13.5px"></span></div>
+ <div style="display:flex;gap:8px;align-items:flex-end;margin-top:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px"><label class="f" style="flex:1;min-width:220px;margin:0">Bankadan ödeme sorgula (işlem no, ör. 10512T…)<input id="posIslem"></label><button class="btn" id="posSorgu" type="button">Sorgula</button></div>
+ <div id="posSorguMsj" style="font-size:13.5px;margin-top:8px"></div>
+ <details style="margin-top:14px;font-size:13.5px;color:var(--muted)"><summary style="cursor:pointer;font-weight:600;color:var(--ink)">Nasıl çalışır?</summary><ol style="padding-left:18px;line-height:1.6">
+  <li>Müşteri ödeme sayfasında kartı seçip siparişi onaylar; sipariş "Ödeme bekleniyor" olarak açılır ve müşteri bankanın 3D Secure ödeme sayfasına gider.</li>
+  <li>Müşteri kartını orada girip telefonuna gelen şifreyle onaylar. Kart bilgisi sitemize hiç gelmez.</li>
+  <li>Banka sonucu bildirince site bankaya ayrıca sorgu yapar; tutar ve onay doğrulanınca sipariş "Yeni" olur, müşteriye e-posta ve SMS gider.</li>
+  <li>Doğrulanamayan ödemeler siparişte "kontrol edin" notuyla kalır; yukarıdan işlem numarasıyla sorgulayabilir ya da banka raporlarına bakabilirsiniz.</li></ol></details>
 </div></div><div class="ay-p" id="ay-guvenlik" hidden><h2 class="ay-h">Güvenlik</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Hesap güvenliği</h3></div></div><div class="sw"><span>İki adımlı doğrulama zorunlu</span><button class="tg on"></button></div><div class="sw"><span>5 hatalı girişte hesabı 15 dakika kilitle</span><button class="tg on"></button></div><div class="sw"><span>Panel oturumu 8 saat sonra kapansın</span><button class="tg on"></button></div><label class="f">Panele yalnız bu IP’lerden giriş<input value="" placeholder="boş: her yerden"></label></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Açık oturumlar</h3></div></div><table class="t"><tr><th>Kişi</th><th>Cihaz</th><th>Son işlem</th><th></th></tr><tr><td>Yönetici</td><td>Chrome · Windows · İstanbul</td><td>Şimdi</td><td class="num">Bu oturum</td></tr></table></div></div><div class="ay-p" id="ay-yedek" hidden><h2 class="ay-h">Yedekleme ve dışa aktarma</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Dışa aktar</h3></div></div><div class="sw"><span>Ürünler (varyant, stok, fiyat, alış fiyatı, SEO)</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Siparişler</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Müşteriler</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Yorumlar</span><a class="act gh">İndir (Excel / CSV)</a></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>İçe aktar</h3></div></div><div class="sw"><span>Ürünler (ikas / Excel şablonu)</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Müşteriler (ilk girişte şifre belirleme)</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Eski siparişler</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Yorumlar (Google’a bildirilmez)</span><a class="act gh">Dosya yükle</a></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Otomatik yedek</h3></div></div><div class="sw"><span>Her gece tam yedek (30 gün saklanır)</span><button class="tg on"></button></div></div></div><div class="savebar" style="background:#0f172a"><span>Değişiklikler kaydedilmedi</span><span><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Vazgeç</button> <button class="btn blue">Kaydet</button></span></div></div></div>
   </section>
  </main>
@@ -1940,6 +1958,29 @@ document.addEventListener('click', (e) => {
     $e('smsTestMsj').textContent = 'Gönderiliyor…'; $e('smsTest').disabled = true;
     try { await sipApi('/sms/test', 'POST', { no: $e('smsTestNo').value.trim() }); $e('smsTestMsj').innerHTML = ok('Test SMS\'i gönderildi. Telefonunuzu kontrol edin.'); } catch (e) { $e('smsTestMsj').innerHTML = hata(e.message); }
     $e('smsTest').disabled = false; gunluk();
+  };
+})();
+
+// ---------- POS_PANEL ----------
+(function () {
+  const $e = (x) => document.getElementById(x); if (!$e('posKart')) return;
+  const ok = (m) => '<span style="color:var(--g)">✓ ' + esc(m) + '</span>', hata = (m) => '<span style="color:var(--red)">✗ ' + esc(m) + '</span>';
+  const ciz = (d) => {
+    $e('posMbr').value = d.mbr; $e('posIsy').value = d.isyeri; $e('posKul').value = d.kullanici; $e('posSif').value = ''; $e('posAnh').value = ''; $e('posAktif').checked = d.aktif;
+    $e('posSif').placeholder = d.sifre_var ? 'Kayıtlı (değiştirmek için yazın)' : 'Bankanın e-postayla gönderdiği şifre';
+    $e('posAnh').placeholder = d.anahtar_var ? 'Kayıtlı (değiştirmek için yazın)' : 'Merchant Pass';
+    $e('posDurum').innerHTML = d.acik ? '<span style="color:var(--g);font-weight:700">● Açık</span> · müşteriler kartla ödeyebiliyor' : d.hazir ? 'Bilgiler tam; ödeme sayfasında açmak için kutuyu işaretleyip kaydedin.' : 'Eksik bilgi var (API şifresi dahil). Kartla ödeme kapalı.';
+  };
+  sipApi('/pos/ayar', 'GET').then(ciz).catch((e) => { $e('posDurum').textContent = e.message; });
+  $e('posKaydet').onclick = async () => {
+    const b = { mbr: $e('posMbr').value.trim(), isyeri: $e('posIsy').value.trim(), kullanici: $e('posKul').value.trim(), aktif: $e('posAktif').checked };
+    if ($e('posSif').value) b.sifre = $e('posSif').value; if ($e('posAnh').value) b.anahtar = $e('posAnh').value;
+    $e('posMsj').textContent = 'Kaydediliyor…';
+    try { ciz(await sipApi('/pos/ayar', 'PUT', b)); $e('posMsj').innerHTML = ok('Kaydedildi.'); } catch (e) { $e('posMsj').innerHTML = hata(e.message); }
+  };
+  $e('posSorgu').onclick = async () => {
+    $e('posSorguMsj').textContent = 'Sorgulanıyor…';
+    try { const d = await sipApi('/pos/sorgu', 'POST', { islem: $e('posIslem').value.trim() }); $e('posSorguMsj').innerHTML = d.ok ? ok('Ödeme onaylı · ' + d.tutar + ' TL · onay ' + (d.onay || '-') + (d.kart ? ' · ' + d.kart : '')) : hata((d.mesaj || 'Onaylı ödeme bulunamadı') + (d.kod ? ' (kod ' + d.kod + ')' : '')); } catch (e) { $e('posSorguMsj').innerHTML = hata(e.message); }
   };
 })();
 </script>

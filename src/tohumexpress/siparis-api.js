@@ -3,6 +3,7 @@ import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
 import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
+import { posAyar, kartAcik } from './pos.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet } from './uye-api.js';
@@ -44,25 +45,25 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;
   for (let d = 0; d < 5 && (await env.SIPARIS.get('siparis:' + n)); d++) n = env.CANLI ? await siparisNo(env, n) : n + 1;
   await env.SIPARIS.put('sayac', String(n));
-  const f = v.fatura || {}, simdi = new Date().toISOString();
+  const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = v.odeme === 'kart' && kartAcik(await posAyar(env));
   const kayit = {
-    no: n, tarih: simdi, guncelleme: simdi, durum: 'odeme_bekleniyor', odeme: 'eft', // kart ödemesi açılınca ödeme sağlayıcısının onayıyla 'yeni' olur
+    no: n, tarih: simdi, guncelleme: simdi, durum: 'odeme_bekleniyor', odeme: kartla ? 'kart' : 'eft', // kartta banka onayıyla 'yeni' olur (pos.js)
     ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim), para: 'TRY',
     musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta },
     teslimat: adresAl(v.teslimat),
     fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
     not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu' }],
   };
-  const smsOlay = smsSiparisSec(kayit, null);
+  const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   await siparisiUyeyeBagla(env, req, kayit);
   if (v.iletisim_izni === true && eposta) { kayit.iletisim_izni = true; await aboneKaydet(env, req, eposta, 'siparis #' + n); await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); }
-  const ep = (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
+  const ep = kartla ? Promise.resolve() : (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
   if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
-  return j({ no: n, toplam: kayit.toplam });
+  return j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme });
 }
 
 const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });

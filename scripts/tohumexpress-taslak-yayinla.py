@@ -213,7 +213,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
-            h = stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f)))
+            h = kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -466,6 +466,30 @@ def tukeniyor(h):
 def saat_kaldir(h):
     return (h.replace('<br>Hafta içi 09:00–18:00', '').replace('Mesajlarınıza mesai saatleri içinde en kısa sürede dönüş yapıyoruz.', 'Mesajlarınıza en kısa sürede dönüş yapıyoruz.')
              .replace('<input value="Hafta içi 09:00–18:00', '<input placeholder="Boş bırakılabilir" value="'))
+
+# Kartla ödeme (Ziraat Katılım, 3D Host): POS panelden açıksa ödeme sayfasında kart seçeneği açılır; kart bilgisi bankanın
+# güvenli sayfasında girilir (sitede kart alanı gösterilmez), 3D Secure şifresi zorunludur. Sipariş oluşunca bankaya yönlendirilir.
+KART_JS = """
+<script>/* KART_ODEME */
+(function(){
+  var gonder=function(no){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.gateway)throw new Error(d.hata||'Ödeme başlatılamadı');var f=document.createElement('form');f.method='POST';f.action=d.gateway;Object.keys(d.inputs).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.inputs[k];f.appendChild(i)});document.body.appendChild(f);f.submit()})})};
+  window.teKartOde=gonder;
+  var q=new URLSearchParams(location.search).get('tekrar');
+  if(q){document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:26px">Bankanın güvenli ödeme sayfasına yönlendiriliyorsunuz…</h1></div>';gonder(q).catch(function(e){if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:24px">Ödeme başlatılamadı</h1><p>'+String(e.message).replace(/</g,'&lt;')+'</p><a href="/hesabim#siparisler">Siparişlerim</a></div>'})})}
+  fetch('/api/odeme/durum').then(function(r){return r.json()}).then(function(d){if(!d.kart)return;
+    var k=document.querySelector('input[name=od][value=kart]');if(!k)return;var l=k.closest('label');k.disabled=false;l.style.opacity='';l.style.cursor='';
+    var sm=l.querySelector('small');if(sm)sm.textContent='Visa, Mastercard, Troy · 3D Secure ile güvenli ödeme';
+    var cw=document.querySelector('.cardwrap');if(cw)cw.innerHTML='<div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--ink)"><b style="display:block;margin-bottom:4px">Bankanın güvenli ödeme sayfasında ödeyeceksiniz</b>Siparişi onayladığınızda Ziraat Katılım\\'ın 3D Secure ödeme sayfasına yönlendirilirsiniz. Kart bilgilerinizi orada girer, telefonunuza gelen şifreyle onaylarsınız. Kart bilgileriniz sitemizde saklanmaz.</div>';
+    k.checked=true;k.dispatchEvent(new Event('change'));
+  }).catch(function(){});
+})();
+</script>"""
+def kart_odeme(h, f):
+    if f != 'tohumexpress-odeme.html': return h
+    a = "  try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}\n  const kopya ="
+    if a not in h: return h
+    h = h.replace(a, "  if (!eft && window.teKartOde) { $('#payBtn').textContent = 'Bankaya yönlendiriliyor…'; try { await window.teKartOde(no); } catch (err) { $('#payBtn').disabled = false; alert(err.message + ' Siparişiniz ' + no + ' numarasıyla kaydedildi; Siparişlerim sayfasından tekrar ödeme yapabilir ya da bizi arayabilirsiniz.'); } return; }\n" + a, 1)
+    return h.replace('</body>', KART_JS + '</body>', 1)
 
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
