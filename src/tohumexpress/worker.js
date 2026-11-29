@@ -7,6 +7,7 @@ import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
+import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi } from './blog-api.js';
 import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
 import { googleApi } from './google.js';
@@ -45,7 +46,7 @@ async function api(req, env, yol, ctx) {
     if (p === '/live' && req.method === 'GET') return json({ data: await canliDurum(env) });
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    return (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    return (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
     return json({ hata: 'sunucu hatası', ayrinti: String(e && e.message || e).slice(0, 200) }, 500);
   }
@@ -80,8 +81,9 @@ async function siteHaritasiUrller(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'], A = 'https://tohumexpress.com';
+  const bh = await blogSiteHaritasi(env);
   const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`);
-  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
+  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-') && k !== '/tohumexpress-blog-sablon.html' && !bh.gizli.includes(k.slice(19, -5))).map((k) => A + '/blog/' + k.slice(19, -5)), ...bh.ek];
   return L;
 }
 async function siteHaritasi(env) {
@@ -115,6 +117,7 @@ export default {
 
 async function isle(req, env, ctx) {
   {
+    if (typeof BLOG_STATIK !== 'undefined' && !globalThis.BLOG_STATIK) globalThis.BLOG_STATIK = BLOG_STATIK; // blog modülü yayındaki yazıları buradan okur
     if (!BASE.parca) BASE.parca = URUN_PARCA; // tek ürün API'si açıklama ve SEO alanlarını buradan okur
     const url = new URL(req.url), taslak = url.hostname.endsWith('workers.dev') || url.hostname === 'localhost';
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
@@ -155,7 +158,13 @@ async function isle(req, env, ctx) {
     if (!taslak && !panelAcik && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
     let K = null;
     if (p === '/blog') p = '/tohumexpress-blog.html';
-    else if (p.startsWith('/blog/')) p = '/tohumexpress-blog-' + p.slice(6) + '.html';
+    else if (p.startsWith('/blog/')) {
+      const bs = p.slice(6); if (bs === 'sablon') return bulunamadi();
+      const by = await blogYazi(env, bs); // panelden yazılan/düzenlenen yazı
+      if (by === null) return bulunamadi();
+      if (by && F['/tohumexpress-blog-sablon.html']) return new Response(blogSayfa(F['/tohumexpress-blog-sablon.html'][2], by), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
+      p = '/tohumexpress-blog-' + bs + '.html';
+    }
     if (p === '/') p = '/tohumexpress-ana-sayfa.html';
     else if (p === '/favicon.ico') p = '/tohumexpress-foto/favicon-32.png';
     else if (URUNLER.has(p.slice(1))) p = '/tohumexpress-urun.html';
@@ -167,6 +176,7 @@ async function isle(req, env, ctx) {
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
+    if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);
     // Kurumsal sayfalar: panelden düzenlenen içerik (KV "sayfa:<ad>") varsa o gösterilir
     { const ka = p.match(/^\/tohumexpress-([a-z-]+)\.html$/); if (ka && KURUM.includes(ka[1]) && env.SIPARIS) { const kv = await env.SIPARIS.get('sayfa:' + ka[1]); if (kv) govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + kv + '<!--/SAYFA-->'); } }
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)

@@ -1,0 +1,84 @@
+// Tohum Express blog: panelden yazılan yazılar (KV "blog:<slug>") ve dizin ("blog:dizin").
+// Yayındaki statik yazılar (BLOG_STATIK) panelde düzenlenince KV kopyası onların yerine geçer; silinen statik yazı gizlenir.
+import { guvenliHtml, guvenliMetin } from './temizlik.js';
+
+const DIZIN = 'blog:dizin', SITE = 'https://tohumexpress.com';
+const e = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const slugYap = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+const ozetAl = (y) => ({ slug: y.slug, baslik: y.baslik, ozet: y.ozet, kategori: y.kategori, kapak: y.kapak || null, durum: y.durum, tarih: y.tarih, guncelleme: y.guncelleme, statik: !!y.statik, gizli: !!y.gizli });
+
+async function dizinOku(env) { return (await env.SIPARIS.get(DIZIN, 'json')) || []; }
+async function dizinYaz(env, L) { await env.SIPARIS.put(DIZIN, JSON.stringify(L)); }
+const statik = (slug) => (typeof BLOG_STATIK !== 'undefined' ? BLOG_STATIK : []).find((y) => y.slug === slug);
+const statikDisa = (y) => ({ slug: y.slug, baslik: y.baslik, ozet: y.ozet, kategori: y.kategori, meta: y.meta, metab: y.baslik, html: y.icerik + (y.sss && y.sss.length && !/Sık sorulanlar/.test(y.icerik) ? '<h2>Sık sorulanlar</h2>' + y.sss.map((q) => `<h3>${e(q.soru)}</h3><p>${e(q.cevap)}</p>`).join('') : ''), kapak: '/tohumexpress-foto/blog-' + y.slug + '.webp', durum: 'yayinda', tarih: '2026-11-29T00:00:00.000Z', guncelleme: '2026-11-29T00:00:00.000Z', statik: true });
+
+// Sitede gösterilecek yazı (KV kopyası varsa o; gizlenmişse null)
+export async function blogYazi(env, slug) {
+  if (!/^[a-z0-9-]{3,90}$/.test(slug) || slug === 'sablon' || !env.SIPARIS) return undefined;
+  const y = await env.SIPARIS.get('blog:' + slug, 'json');
+  if (y) return y.gizli || y.durum !== 'yayinda' ? null : y;
+  return undefined; // KV'de yok: statik sayfa (varsa) gösterilir
+}
+
+// Yazı sayfası: şablona başlık, içerik, içindekiler ve yapılandırılmış veri yerleştirilir
+export function blogSayfa(sablon, y) {
+  const bas = [];
+  const ic = String(y.html || '').replace(/<h2(?: [^>]*)?>([\s\S]*?)<\/h2>/g, (_, t) => { const m = t.replace(/<[^>]+>/g, ''), i = slugYap(m).slice(0, 50) || 'b' + bas.length; bas.push([i, m]); return `<h2 id="${i}">${t}</h2>`; });
+  const kelime = ic.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, dk = Math.max(2, Math.round(kelime / 200));
+  const tarih = new Date(y.guncelleme || y.tarih || Date.now()).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const url = SITE + '/blog/' + y.slug;
+  const govde = `<div class="crumb3"><a href="/">Ana sayfa</a> / <a href="/blog">Blog</a> / ${e(y.kategori || 'Blog')}</div>
+<h1 class="serif">${e(y.baslik)}</h1><div class="ust"><span class="etk">${e(y.kategori || 'Blog')}</span><span>${dk} dk okuma</span><span>Güncelleme: ${e(tarih)}</span></div>
+${y.kapak ? `<figure class="kapak"><img src="${e(y.kapak)}" alt="${e(y.baslik)}" width="960" height="640" fetchpriority="high"></figure>` : ''}<div class="yazi-g"><article class="icerik">${ic}</article>
+<aside class="yan">${bas.length ? `<div class="kutu"><b>Bu yazıda</b><ol>${bas.map(([i, t]) => `<li><a href="/blog/${e(y.slug)}#${i}">${e(t)}</a></li>`).join('')}</ol></div>` : ''}</aside></div>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: y.baslik, description: y.meta || y.ozet, datePublished: (y.tarih || '').slice(0, 10), dateModified: (y.guncelleme || y.tarih || '').slice(0, 10), inLanguage: 'tr-TR', mainEntityOfPage: url, ...(y.kapak ? { image: y.kapak.startsWith('http') ? y.kapak : SITE + y.kapak } : {}), publisher: { '@type': 'Organization', name: 'Tohum Express', url: SITE } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog' }, { '@type': 'ListItem', position: 3, name: y.baslik, item: url }] }];
+  const head = ld.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, '\\u003c') + '</script>').join('') + (y.kapak ? `<meta property="og:image" content="${e(y.kapak.startsWith('http') ? y.kapak : SITE + y.kapak)}">` : '') + `<meta property="og:type" content="article"><meta property="og:title" content="${e(y.baslik)}">`;
+  return sablon.replace('__BASLIK__', e(y.metab || y.baslik)).replace('__META__', e(y.meta || y.ozet || '')).replace('__KANONIK__', url).replace('<!--BLOG_GOVDE-->', govde).replace('<!--BLOG_HEAD-->', head);
+}
+
+// Blog listesi: panelden eklenen yazılar başa eklenir, gizlenen/değişen statik yazılar güncellenir
+export async function blogListe(env, govde) {
+  if (!env.SIPARIS) return govde;
+  const D = (await dizinOku(env)).filter((x) => x.durum === 'yayinda' || x.gizli);
+  for (const x of D.filter((x) => x.statik)) govde = govde.replace(new RegExp(`<a class="y" data-slug="${x.slug}" href="[^"]*">[\\s\\S]*?</a>`), '');
+  const kart = (x) => `<a class="y" data-slug="${e(x.slug)}" href="/blog/${e(x.slug)}">${x.kapak ? `<img class="kg" src="${e(x.kapak)}" alt="" loading="lazy" width="960" height="640">` : ''}<span class="etk" style="justify-self:start">${e(x.kategori || 'Blog')}</span><h2>${e(x.baslik)}</h2><p>${e(x.ozet || '')}</p></a>`;
+  const yeni = D.filter((x) => !x.gizli).sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
+  return govde.replace('<!--BLOG_EK-->', yeni.map(kart).join(''));
+}
+export async function blogSiteHaritasi(env) { if (!env.SIPARIS) return { ek: [], gizli: [] }; const D = await dizinOku(env); return { ek: D.filter((x) => x.durum === 'yayinda' && !x.gizli && !x.statik).map((x) => SITE + '/blog/' + x.slug), gizli: D.filter((x) => x.gizli || (x.statik && x.durum !== 'yayinda')).map((x) => x.slug) }; }
+
+// Panel API: /blog (liste), /blog/<slug> GET|PUT|DELETE
+export async function blogApi(req, env, p, j) {
+  if (!(p === '/blog' || p.startsWith('/blog/'))) return null;
+  const D = await dizinOku(env);
+  if (p === '/blog' && req.method === 'GET') {
+    const L = D.map(ozetAl), var_ = new Set(L.map((x) => x.slug));
+    (typeof BLOG_STATIK !== 'undefined' ? BLOG_STATIK : []).forEach((y) => { if (!var_.has(y.slug)) L.push(ozetAl(statikDisa(y))); });
+    return j({ data: L.sort((a, b) => (b.guncelleme || '').localeCompare(a.guncelleme || '')) });
+  }
+  const m = p.match(/^\/blog\/([a-z0-9-]{3,90})$/); if (!m) return j({ hata: 'geçersiz adres' }, 422);
+  const slug = m[1]; if (slug === 'sablon') return j({ hata: 'bu adres kullanılamaz' }, 422);
+  const kv = await env.SIPARIS.get('blog:' + slug, 'json'), st = statik(slug);
+  if (req.method === 'GET') { const y = kv || (st && statikDisa(st)); return y ? j({ data: y }) : j({ hata: 'yazı bulunamadı' }, 404); }
+  if (req.method === 'DELETE') {
+    if (st) { const y = { ...(kv || statikDisa(st)), gizli: true, durum: 'taslak', guncelleme: new Date().toISOString() }; await env.SIPARIS.put('blog:' + slug, JSON.stringify(y)); await dizinYaz(env, [...D.filter((x) => x.slug !== slug), ozetAl(y)]); return j({ data: { gizlendi: true } }); }
+    if (!kv) return j({ hata: 'yazı bulunamadı' }, 404);
+    await env.SIPARIS.delete('blog:' + slug); await dizinYaz(env, D.filter((x) => x.slug !== slug)); return j({ data: { silindi: true } });
+  }
+  if (req.method !== 'PUT') return j({ hata: 'yöntem' }, 405);
+  let v; try { v = await req.json(); } catch (er) { return j({ hata: 'biçim' }, 400); }
+  const baslik = guvenliMetin(v.baslik, 140), html = guvenliHtml(v.html, 150000), simdi = new Date().toISOString();
+  if (baslik.length < 10) return j({ hata: 'Başlık en az 10 karakter olmalı.' }, 422);
+  if (html.replace(/<[^>]+>/g, '').trim().length < 300) return j({ hata: 'Yazı çok kısa (en az 300 karakter metin).' }, 422);
+  let kapak = null; if (v.kapak) { const k = String(v.kapak).trim(); if (!/^(https:\/\/[^\s"'<>]+|\/(gorsel|tohumexpress-foto)\/[\w.-]+)$/.test(k)) return j({ hata: 'Kapak görseli adresi geçersiz.' }, 422); kapak = k; }
+  // Yeni yazıda adres değişikliği: eski adres başka yazıda kullanılıyorsa engellenir (yeni oluşturma için slug PUT adresinden gelir)
+  if (!kv && !st && v.yeni !== true) return j({ hata: 'yazı bulunamadı' }, 404);
+  if ((kv || st) && v.yeni === true) return j({ hata: 'Bu adreste zaten bir yazı var; başka bir adres seçin.' }, 409);
+  const y = { slug, baslik, metab: guvenliMetin(v.metab || baslik, 70), meta: guvenliMetin(v.meta, 170), ozet: guvenliMetin(v.ozet, 300), kategori: guvenliMetin(v.kategori || 'Blog', 40), kapak, html,
+    durum: v.durum === 'yayinda' ? 'yayinda' : 'taslak', tarih: (kv && kv.tarih) || (st ? '2026-11-29T00:00:00.000Z' : simdi), guncelleme: simdi, statik: !!st, gizli: false };
+  await env.SIPARIS.put('blog:' + slug, JSON.stringify(y));
+  await dizinYaz(env, [...D.filter((x) => x.slug !== slug), ozetAl(y)]);
+  return j({ data: y, adres: SITE + '/blog/' + slug });
+}
+export { slugYap as blogSlug };
