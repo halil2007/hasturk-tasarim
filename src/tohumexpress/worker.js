@@ -7,6 +7,7 @@ import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
+import { smsApi } from './sms.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
 import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi } from './uye-api.js';
 import { ekimHatirlatma } from './hatirlatma.js';
@@ -51,7 +52,7 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
     if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
       ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];

@@ -1,0 +1,123 @@
+// NetGSM SMS entegrasyonu (REST v2: https://api.netgsm.com.tr/sms/rest/v2/send, Basic kimlik doğrulama).
+// Ayar KV'de "ayar:sms": { kullanici, sifre, baslik } — panelden girilir, şifre bir daha gösterilmez.
+// Sipariş SMS'leri: smsSiparisSec (kayıttan önce) + smsSiparisGonder (kayıttan sonra); başka modüller smsGonder(env, no, metin, tur) ile gönderir.
+// Gönderimler bilgilendirme amaçlıdır (iysfilter "0"); ticari/kampanya SMS'i için İYS izni gerekir, bu modül göndermez.
+const AYAR = 'ayar:sms', GUNLUK = 'sms:gunluk', API = 'https://api.netgsm.com.tr';
+const HATA = {
+  '20': 'Mesaj metni hatalı ya da çok uzun.', '30': 'Kullanıcı adı/şifre hatalı ya da API erişim izni yok. NetGSM panelinde API kullanıcısının yetkisini ve IP kısıtlamasını kontrol edin.',
+  '40': 'SMS başlığı (gönderici adı) hesapta tanımlı değil.', '50': 'İYS kontrollü gönderimde alıcının izni yok.', '51': 'Hesapta İYS marka bilgisi yok.',
+  '60': 'Yetersiz kredi.', '70': 'Hatalı parametre (numara ya da başlık).', '80': 'Gönderim sınırı aşıldı.', '85': 'Aynı numaraya kısa sürede aynı mesaj gönderilemez.', '100': 'NetGSM sistem hatası.', '101': 'NetGSM sistem hatası.',
+};
+const temiz = (x) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim();
+
+export async function smsAyar(env) { return (env && env.SIPARIS && (await env.SIPARIS.get(AYAR, 'json'))) || {}; }
+const hazir = (a) => !!(a.kullanici && a.sifre && a.baslik);
+const disa = (a) => ({ kullanici: a.kullanici || '', baslik: a.baslik || '', sifre_var: !!a.sifre, hazir: hazir(a), olaylar: SMS_OLAYLAR, olay: { ...VARSAYILAN, ...(a.olay || {}) } });
+const kimlik = (a) => 'Basic ' + btoa(unescape(encodeURIComponent(a.kullanici + ':' + a.sifre)));
+
+// 05xx…, +90 5xx…, 905xx… → 5xxxxxxxxx; geçersizse ''
+export function numara(x) {
+  let d = String(x || '').replace(/\D/g, '');
+  if (d.startsWith('90') && d.length === 12) d = d.slice(2);
+  if (d.startsWith('0') && d.length === 11) d = d.slice(1);
+  return /^5\d{9}$/.test(d) ? d : '';
+}
+const gizle = (n) => n ? n.slice(0, 3) + '****' + n.slice(-3) : '';
+
+async function gunluge(env, k) {
+  try { const L = (await env.SIPARIS.get(GUNLUK, 'json')) || []; L.unshift({ t: new Date().toISOString(), ...k }); await env.SIPARIS.put(GUNLUK, JSON.stringify(L.slice(0, 60))); } catch (e) {}
+}
+
+// SMS gönderir; { ok, jobid } ya da { ok:false, hata } döner (hata fırlatmaz: sipariş akışını bozmasın)
+export async function smsGonder(env, no, metin, tur = 'genel', a = null) {
+  a = a || (await smsAyar(env));
+  const n = numara(no), m = temiz(metin).slice(0, 900);
+  if (!hazir(a)) return { ok: false, hata: 'SMS ayarı yapılmamış' };
+  if (!n) { await gunluge(env, { tur, no: '', ok: false, hata: 'Geçersiz numara' }); return { ok: false, hata: 'Geçersiz cep telefonu numarası' }; }
+  if (!m) return { ok: false, hata: 'Mesaj boş' };
+  let d = {};
+  try {
+    const r = await fetch(API + '/sms/rest/v2/send', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: kimlik(a) },
+      body: JSON.stringify({ msgheader: a.baslik, encoding: 'TR', iysfilter: '0', messages: [{ msg: m, no: n }] }) });
+    try { d = await r.json(); } catch (e) { d = { code: String(r.status), description: 'Yanıt okunamadı (HTTP ' + r.status + ')' }; }
+  } catch (e) { d = { code: 'ag', description: 'NetGSM sunucusuna ulaşılamadı' }; }
+  const ok = String(d.code) === '00';
+  const hata = ok ? null : (HATA[String(d.code)] || d.description || 'Bilinmeyen hata') + (d.code ? ' (kod ' + d.code + ')' : '');
+  await gunluge(env, { tur, no: gizle(n), ok, jobid: d.jobid || null, hata });
+  return ok ? { ok, jobid: d.jobid } : { ok, hata };
+}
+
+export async function smsApi(req, env, p, j) {
+  if (!p.startsWith('/sms/')) return null;
+  const a = await smsAyar(env);
+  if (p === '/sms/ayar' && req.method === 'GET') return j({ data: disa(a) });
+  if (p === '/sms/ayar' && req.method === 'PUT') {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    if (v.kullanici !== undefined) a.kullanici = temiz(v.kullanici).slice(0, 40);
+    if (v.sifre) a.sifre = String(v.sifre).slice(0, 120);
+    if (v.baslik !== undefined) a.baslik = temiz(v.baslik).slice(0, 11);
+    if (v.olay && typeof v.olay === 'object') a.olay = Object.fromEntries(Object.keys(SMS_OLAYLAR).map((k) => [k, v.olay[k] === true]));
+    await env.SIPARIS.put(AYAR, JSON.stringify(a));
+    return j({ data: disa(a) });
+  }
+  if (p === '/sms/test' && req.method === 'POST') {
+    let v; try { v = await req.json(); } catch (e) { v = {}; }
+    if (!hazir(a)) return j({ hata: 'Önce kullanıcı adı, şifre ve SMS başlığını kaydedin.' }, 412);
+    if (!numara(v.no)) return j({ hata: 'Geçerli bir cep telefonu numarası yazın (ör. 0505 123 45 67).' }, 422);
+    const r = await smsGonder(env, v.no, temiz(v.metin) || 'Bu bir test mesajıdır. SMS ayarlarınız çalışıyor.', 'test', a);
+    return r.ok ? j({ data: { gonderildi: true, jobid: r.jobid } }) : j({ hata: r.hata }, 502);
+  }
+  if (p === '/sms/basliklar' && req.method === 'GET') { // hesapta onaylı SMS başlıkları
+    if (!a.kullanici || !a.sifre) return j({ hata: 'Önce kullanıcı adı ve şifreyi kaydedin.' }, 412);
+    try { const r = await fetch(API + '/sms/rest/v2/msgheader', { headers: { Authorization: kimlik(a) } }); const d = await r.json();
+      const L = d.msgheaders || d.msgheader || []; if (String(d.code || '00') !== '00' && !L.length) return j({ hata: HATA[String(d.code)] || d.description || 'Başlıklar alınamadı' }, 502);
+      return j({ data: L }); } catch (e) { return j({ hata: 'NetGSM sunucusuna ulaşılamadı' }, 502); }
+  }
+  if (p === '/sms/bakiye' && req.method === 'GET') {
+    if (!a.kullanici || !a.sifre) return j({ hata: 'Önce kullanıcı adı ve şifreyi kaydedin.' }, 412);
+    try { const r = await fetch(API + '/balance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usercode: a.kullanici, password: a.sifre, stip: 3 }) }); const d = await r.json();
+      if (d.code && String(d.code) !== '00') return j({ hata: HATA[String(d.code)] || d.description || 'Bakiye alınamadı (kod ' + d.code + ')' }, 502);
+      return j({ data: d.balance }); } catch (e) { return j({ hata: 'NetGSM sunucusuna ulaşılamadı' }, 502); }
+  }
+  if (p === '/sms/gunluk' && req.method === 'GET') return j({ data: (await env.SIPARIS.get(GUNLUK, 'json')) || [] });
+  return null;
+}
+
+// ---------- Sipariş SMS'leri ----------
+// Varsayılan seçim, kullanıcının NetGSM'de işaretlediği koşullara göre (30 Kasım 2026): sipariş oluşturuldu (manuel dahil),
+// kargoya hazır, kargoya verildi (takip numarasıyla), iade edildi. İptal ve teslim varsayılan kapalı; panelden açılabilir.
+export const SMS_OLAYLAR = { olustu: 'Sipariş oluşturuldu', hazir: 'Sipariş kargoya hazır (hazırlanıyor)', kargo: 'Sipariş kargoya verildi (takip numarasıyla)', teslim: 'Sipariş teslim edildi', iptal: 'Sipariş iptal edildi', iade: 'Sipariş iade edildi' };
+const VARSAYILAN = { olustu: true, hazir: true, kargo: true, teslim: false, iptal: false, iade: true };
+const SITE = 'tohumexpress.com', MAGAZA = 'Tohum Express';
+const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const SABLON = {
+  olustu: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Siparişinizi ${SITE}/hesabim adresinden takip edebilirsiniz. ${MAGAZA}`,
+  hazir: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz hazırlanıyor, kısa süre içinde kargoya verilecek. ${MAGAZA}`,
+  kargo: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz ${o.kargo ? o.kargo + ' ile ' : ''}kargoya verildi.${o.takip ? ' Takip no: ' + o.takip + '.' : ''}${o.url ? ' ' + o.url : ''} ${MAGAZA}`,
+  teslim: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz. ${MAGAZA}`,
+  iptal: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz iptal edildi. Sorularınız için bize ulaşabilirsiniz. ${MAGAZA}`,
+  iade: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişinizin iade işlemi tamamlandı. ${MAGAZA}`,
+};
+const DURUM_OLAY = { hazirlaniyor: 'hazir', kargoda: 'kargo', teslim_edildi: 'teslim', iptal: 'iptal', iade: 'iade' };
+
+// Kayıttan önce çağrılır: gönderilecek olayı seçer ve siparişe işaretler (aynı SMS iki kez gitmez). onceki: önceki durum (yeni siparişte null)
+export function smsSiparisSec(o, onceki) {
+  o.sms = o.sms || {};
+  let olay = onceki == null ? 'olustu' : (o.durum !== onceki ? DURUM_OLAY[o.durum] : null);
+  if (olay === 'kargo' && !(o.kargo_bilgi && o.kargo_bilgi.tracking_number)) olay = null; // takip numarası gelince gönderilir
+  if (!olay && o.durum === 'kargoda' && !o.sms.kargo && o.kargo_bilgi && o.kargo_bilgi.tracking_number) olay = 'kargo';
+  if (!olay || o.sms[olay]) return null;
+  o.sms[olay] = new Date().toISOString();
+  return olay;
+}
+// Kayıttan sonra çağrılır (hata fırlatmaz)
+export async function smsSiparisGonder(env, o, olay) {
+  try {
+    if (!olay) return;
+    const a = await smsAyar(env); if (!hazir(a)) return;
+    const acik = { ...VARSAYILAN, ...(a.olay || {}) }; if (!acik[olay]) return;
+    const no = (o.musteri && o.musteri.tel) || (o.teslimat && o.teslimat.tel); if (!numara(no)) return;
+    const ad = String((o.musteri && o.musteri.ad) || '').trim().split(/\s+/)[0] || 'Müşterimiz', kb = o.kargo_bilgi || {};
+    await smsGonder(env, no, SABLON[olay]({ ad, no: o.no, toplam: o.toplam, kargo: kb.carrier, takip: kb.tracking_number, url: kb.tracking_url }), 'siparis_' + olay, a);
+  } catch (e) { /* SMS hatası siparişi etkilemez */ }
+}

@@ -2,6 +2,7 @@
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
 import { epostaOlay } from './eposta.js';
+import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet } from './uye-api.js';
@@ -51,9 +52,11 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
     not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu' }],
   };
+  const smsOlay = smsSiparisSec(kayit, null);
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   await siparisiUyeyeBagla(env, req, kayit);
   if (v.iletisim_izni === true && eposta) { kayit.iletisim_izni = true; await aboneKaydet(env, req, eposta, 'siparis #' + n); await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); }
   const ep = (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
@@ -116,9 +119,11 @@ async function manuelSiparis(req, env, BASE, j, ctx) {
     not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })),
     gecmis: [{ t: simdi, m: 'Manuel sipariş oluşturuldu (' + (KAYNAK.includes(v.kaynak) ? v.kaynak : 'Diğer') + ')' }],
   };
+  const smsOlay = smsSiparisSec(kayit, null);
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   if (v.eposta_gonder !== false) { const ep = epostaOlay(env, 'musteri_siparis', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   return j({ data: siparisDisa(kayit) }, 201);
 }
@@ -159,8 +164,9 @@ export async function siparisApi(req, env, p, BASE, j, ctx) {
   if (v.invoice_url !== undefined) { const u = metin(v.invoice_url, 500); if (u && !/^https:\/\//.test(u)) return j({ hata: 'invoice_url https ile başlamalı' }, 422); o.fatura_url = u || null; log('Fatura bağlantısı eklendi'); }
   if (v.note) log(metinCok(v.note, 1000));
   o.guncelleme = simdi;
-  const kargoEposta = kargoEpostasiGerekli(o, oncekiDurum);
+  const kargoEposta = kargoEpostasiGerekli(o, oncekiDurum), smsOlay = smsSiparisSec(o, oncekiDurum);
   await env.SIPARIS.put(k, JSON.stringify(o));
+  { const sm = smsSiparisGonder(env, o, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
   await olayYay(env, ctx, 'order.updated', siparisDisa(o));

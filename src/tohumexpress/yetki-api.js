@@ -43,6 +43,7 @@ export function gerekenIzin(yol, yontem) {
   if (yol.startsWith('/seo/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol === '/blog' || yol.startsWith('/blog/')) return yontem === 'GET' ? 'products:read' : 'products:write';
   if (yol.startsWith('/eposta/')) return yontem === 'GET' ? 'orders:read' : 'ana';
+  if (yol.startsWith('/sms/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol.startsWith('/google/ayar')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol.startsWith('/google/') || yol.startsWith('/bots')) return 'orders:read';
   if (yol.startsWith('/live')) return 'orders:read';

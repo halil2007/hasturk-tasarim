@@ -8,6 +8,7 @@
 //   POST /kargonomi/yenile          { order_no }           gönderi durumunu Kargonomi'den çekip siparişe yazar
 //   POST /kargonomi/webhook?k=...   Kargonomi durum bildirimi (gizli anahtar sorgu parametresinde ve imzada)
 import { epostaOlay } from './eposta.js';
+import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { kargoEpostasiGerekli } from './siparis-api.js';
 import { Kargonomi, siparisToGonderi, adresKimligi, fiyatListesi, durumEsle, KargonomiHata } from './kargonomi.js';
 
@@ -106,8 +107,9 @@ async function durumYaz(env, k, kayit, ctx) {
   if (s.shipping_webservice_tracking_code) kayit.kargo_bilgi = { carrier: (s.shipping_provider_name || 'Kargonomi'), tracking_number: s.shipping_webservice_tracking_code, tracking_url: s.tracking_url || null };
   if (d.siparis && !['iptal', 'iade', 'teslim_edildi'].includes(kayit.durum) && kayit.durum !== d.siparis && ['hazirlaniyor', 'kargoda', 'teslim_edildi'].includes(d.siparis)) { kayit.durum = d.siparis; (kayit.gecmis = kayit.gecmis || []).push({ t: simdi, m: 'Kargonomi: ' + (s.status_label || d.ad) }); }
   kayit.guncelleme = simdi;
-  const kargoEposta = kargoEpostasiGerekli(kayit, onceki);
+  const kargoEposta = kargoEpostasiGerekli(kayit, onceki), smsOlay = smsSiparisSec(kayit, onceki);
   await env.SIPARIS.put('siparis:' + kayit.no, JSON.stringify(kayit));
+  { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   return { kargonomi: kayit.kargonomi, durum: kayit.durum };
 }
