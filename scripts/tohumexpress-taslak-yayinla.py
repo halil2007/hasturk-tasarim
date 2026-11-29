@@ -353,6 +353,13 @@ def kat_seo():
     ack['hasere'] = 'Böcek, sinek, hamamböceği, karınca, tahtakurusu, kene ve akar ile fare mücadelesinde kullanılan halk sağlığı ürünleri.'
     return {k: [t, (ack.get(k) or '')[:158]] for k, t in KAT_BASLIK.items()}
 
+# Sonradan eklenen ürünlerin (bahçe ekipmanı, halk sağlığı) eski mağazadaki müşteri yorumları: veri/tohumexpress/yorumlar-ek.json
+def yorum_ekle(P):
+    f = os.path.join(VERI, 'yorumlar-ek.json')
+    if os.path.exists(f) and 'YALL' in P:
+        for s, L in json.load(open(f, encoding='utf-8')).items(): P['YALL'].setdefault(s, L)
+    return P
+
 def worker_kodu():
     U = urunler()
     F = dosyalar()
@@ -363,7 +370,7 @@ def worker_kodu():
         'const YONLENDIR = ' + json.dumps(YONLENDIR, ensure_ascii=False) + ';',
         'const GIZLI = new Set(' + json.dumps(GIZLI) + ');',
         'const BASE = ' + json.dumps(temel(), ensure_ascii=False, separators=(',', ':')) + ';',
-        'const URUN_PARCA = ' + json.dumps(URUN_PARCA, ensure_ascii=False, separators=(',', ':')) + ';',
+        'const URUN_PARCA = ' + json.dumps(yorum_ekle(URUN_PARCA), ensure_ascii=False, separators=(',', ':')) + ';',
         'const KAT_METIN = ' + json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';',
         'const KAT_SEO = ' + json.dumps(kat_seo(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const BLOG_STATIK = ' + json.dumps([{k: y.get(k) for k in ('slug', 'baslik', 'meta', 'ozet', 'kategori', 'icerik', 'sss')} for y in json.load(open(os.path.join(VERI, 'blog', 'yazilar.json'), encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';',
