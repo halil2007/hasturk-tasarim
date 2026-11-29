@@ -112,7 +112,7 @@ export default {
     if (!F[p] && F[p + '.html']) p = p + '.html';
     const f = F[p];
     const foto = p.startsWith('/tohumexpress-foto/');
-    const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
+    const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];

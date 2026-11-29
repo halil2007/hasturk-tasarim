@@ -15,7 +15,7 @@ HESAP = 'b2b24cfb7e9f7306c5b8f438c49c9bb1'
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TASLAK = os.path.join(KOK, 'taslak')
 VERI = os.path.join(KOK, 'veri', 'tohumexpress')
-TUR = {'.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg'}
+TUR = {'.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.json': 'application/json; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg'}
 ALAN = 'https://tohumexpress.com'
 
 URUN_PARCA = {}  # ürün sayfasından ayrılan, isteğe göre yalnız ilgili ürünü gönderilen veriler
@@ -51,6 +51,13 @@ def dosyalar():
         ext = os.path.splitext(f)[1]
         if ext in ('.webp', '.png', '.jpg'):
             out['/tohumexpress-foto/' + f] = [TUR[ext], 1, base64.b64encode(open(os.path.join(foto, f), 'rb').read()).decode()]
+    # Ürün Bul (arama penceresi): derlenmiş widget public/pm-search.js aynen; Tohum Express verisi ve köprü taslak/tohumexpress-urunbul/
+    ub = os.path.join(TASLAK, 'tohumexpress-urunbul')
+    if os.path.isdir(ub):
+        out['/urunbul/pm-search.js'] = [TUR['.js'], 0, open(os.path.join(KOK, 'public', 'pm-search.js'), encoding='utf-8').read()]
+        for f in sorted(os.listdir(ub)):
+            ext = os.path.splitext(f)[1]
+            if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, open(os.path.join(ub, f), encoding='utf-8').read()]
     return out
 
 def urunler():
