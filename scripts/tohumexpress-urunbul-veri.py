@@ -175,28 +175,60 @@ for it in urunler:
 
 # ---- Ayarlar ----
 POPULER = ['domates tohumu', 'biber tohumu', 'çilek', 'fide toprağı', 'solucan gübresi', 'çim tohumu', 'lavanta', 'sebze yatağı']
+
+# Eş anlamlılar (sorgu kelimesi → ürün adlarında aranacak kelimeler; ASCII katlanmış, widget'ın beklediği biçim)
+ESANLAM = {
+ 'hiyar': ['salatalik'], 'salatalik': ['hiyar'], 'reyhan': ['feslegen'], 'feslegen': ['reyhan'], 'kiraz': ['cherry'], 'cherry': ['kiraz'],
+ 'kokopit': ['cocopeat'], 'kokopeat': ['cocopeat'], 'hindistan': ['cocopeat'], 'coco': ['cocopeat'], 'turba': ['torf'], 'peat': ['torf'],
+ 'hidroton': ['kil'], 'leca': ['kil'], 'vermikompost': ['solucan'], 'kompost': ['solucan'], 'biyocar': ['biochar'], 'biyokomur': ['biochar'], 'komur': ['biochar'],
+ 'humik': ['humix', 'humik'], 'humix': ['humik'], 'gubre': ['gubresi'], 'gubresi': ['gubre'], 'besin': ['gubre', 'besini'],
+ 'succulent': ['sukulent', 'kaktus'], 'sukulent': ['kaktus'], 'kaktus': ['sukulent'], 'deve': ['monstera'], 'devetabani': ['monstera'], 'monstera': ['deve'],
+ 'sansevieria': ['pasa'], 'pasa': ['sansevieria'], 'spathiphyllum': ['baris'], 'baris': ['spathiphyllum'], 'starlice': ['cennet'], 'pilea': ['para'],
+ 'alokazya': ['fil'], 'kamkat': ['kumkuat'], 'kumkuat': ['kamkat'], 'cennet': ['trabzon'], 'blueberry': ['mersini'], 'bluberi': ['mersini'], 'yabanmersini': ['mersini'],
+ 'narenciye': ['narenciye', 'limon', 'kumkuat'], 'portakal': ['narenciye'], 'mandalina': ['narenciye'], 'limon': ['limon', 'narenciye'],
+ 'acelya': ['asit', 'ortanca'], 'ortanca': ['ortanca', 'asit'], 'gardenya': ['asit'], 'yatak': ['yatagi', 'yataklari'], 'sebzelik': ['yatagi'], 'yuksek': ['yukseltilmis'],
+ 'kule': ['kulesi', 'kuleleri'], 'dikey': ['kulesi', 'kule'], 'kasa': ['yatagi'], 'saksi': ['saksisi', 'saksilar'], 'viyol': ['viyolu'], 'fide': ['fidesi', 'fideleri'],
+ 'tohum': ['tohumu', 'tohumlari'], 'cimen': ['cim'], 'yonca': ['yonca'], 'ata': ['ata'], 'yerel': ['ata'], 'koy': ['koy'], 'patlican': ['patlican'],
+ 'aromatik': ['aromatik', 'nane', 'feslegen', 'kekik', 'biberiye'], 'yesillik': ['marul', 'roka', 'maydanoz', 'dereotu', 'tere', 'ispanak'], 'cicek': ['cicegi', 'cicek'],
+ 'balkon': ['balkon', 'teras'], 'teras': ['balkon'], 'orkide': ['orkide'], 'gul': ['gul'], 'zeytin': ['zeytin'], 'avokado': ['avokado'], 'safran': ['safran'],
+}
+# Çapraz satış: Ürün Bul'da sepete eklenince tamamlayıcı ürünler (kategori → ürün; "#Kategori" o kategorinin en iyisi)
+CAPRAZ = [
+ {'when': ['Sebze Tohumları', 'Ata Tohumları', 'Çiçek Tohumları'], 'offer': ['hg-premium-fide-topragi', '45-goz-yuvarlak-fide-viyolu', 'hindistan-cevizi-torfu-tablet-cocopeat-12-adet']},
+ {'when': ['Aromatik & Yeşillik'], 'offer': ['hg-aromatik-bitkiler-icin-saksi-topragi', 'hg-premium-fide-topragi', 'hasturk-sivi-solucan-gubresi']},
+ {'when': ['Meyve Tohumu'], 'offer': ['hg-cilek-topragi', 'hg-premium-fide-topragi', 'hasturk-sivi-solucan-gubresi']},
+ {'when': ['Çim & Yonca'], 'offer': ['cim-kapama-topragi-leonarditli-formul', 'hasturk-kati-solucan-gubresi', 'hasturk-humix-sivi-humik-asit']},
+ {'when': ['Fideler'], 'offer': ['hg-bol-verimli-sebze-topragi', 'hasturk-kati-solucan-gubresi', 'hasturk-sivi-solucan-gubresi']},
+ {'when': ['Topraklar'], 'offer': ['hasturk-sivi-solucan-gubresi', 'tarim-perliti', 'hasturk-humix-sivi-humik-asit']},
+ {'when': ['Gübreler'], 'offer': ['hg-bol-verimli-sebze-topragi', 'genel-saksi-topragi-ozel-karisim', 'tarim-perliti']},
+ {'when': ['Bahçe Yatakları ve Kuleleri'], 'offer': ['solucan-gubreli-sebze-topragi', 'hasturk-kati-solucan-gubresi', '#Fideler']},
+ {'when': ['Saksılar'], 'offer': ['genel-saksi-topragi-ozel-karisim', 'hg-cicek-topragi', 'hasturk-sivi-solucan-gubresi']},
+]
+# "Sayfalar" sekmesi
+SAYFALAR = [{'title': 'Bu ay ne ekilir?', 'url': '/#planla'}, {'title': 'Ekim ve yetiştirme rehberi (Blog)', 'url': '/blog'}, {'title': 'İletişim', 'url': '/iletisim'},
+            {'title': 'Hakkımızda', 'url': '/hakkimizda'}, {'title': 'Teslimat ve iade koşulları', 'url': '/teslimat-ve-iade'}, {'title': 'Sepetim', 'url': '/sepet'}, {'title': 'Hesabım', 'url': '/giris'}]
 config = {
     'placeholder': 'Tohum, fide, toprak ya da saksı ara',
     'popular': POPULER,
     'trendPopular': False,          # sık arananlar yalnız bu liste (ziyaretçi eğilimi verisi yok)
     'trendBlock': False,
-    'featured': [{'category': ADLAR[k], 'img': KAT_FOTO.format(k)} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi']]
+    'featured': [{'category': ADLAR[k], 'img': SITE + '/tohumexpress-foto/ub-kat-' + k + '.webp'} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi']]
                 + [{'category': 'Gübreler', 'img': by_id['te-gubre']['img']}],
     'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar'],
     'categoryLast': [],
-    'synonyms': {'salatalık': ['hıyar'], 'hıyar': ['salatalık'], 'fesleğen': ['reyhan'], 'reyhan': ['fesleğen'],
-                 'tohumu': ['tohum'], 'fidesi': ['fide'], 'kule': ['kulesi'], 'yatak': ['yatağı']},
+    'synonyms': ESANLAM,
     # Kupon yok: yalnız ücretsiz kargo bilgisi (eşik freeShipping; kargo çubuğu köprünün bildirdiği sepet tutarıyla)
     'promo': {'shipping': f'{KARGO_ESIK} TL ve üzeri siparişlerde kargo ücretsiz (altında {KARGO_UCRET} TL)', 'freeShipping': KARGO_ESIK},
     'phone': '+90 553 727 29 29',
     'whatsapp': '905051182929',
-    'pages': [],                    # "Sayfalar" sekmesi kapalı
+    'pages': SAYFALAR,
     'calc': {'enabled': False},     # Kaç Litre Toprak? kapalı
     'karisim': False,               # Toprağını Hazırla kapalı (karisim.json istenmez)
     'karisimSekme': False,
     'cart': {'enabled': True, 'win': False, 'direct': False, 'warm': False, 'prewarm': False},
     'cartUrl': '/sepet',
-    'kargoTamamla': False,
+    'kargoTamamla': {'max': 500, 'adet': 3},   # ücretsiz kargoya az kaldıysa farkı kapatan tamamlayıcı ürünler
+    'crossSell': CAPRAZ,
     'siteCross': False,
     'triggers': '',
     'fab': {'enabled': True, 'text': 'Ürün Bul', 'side': 'right', 'bottom': 20},

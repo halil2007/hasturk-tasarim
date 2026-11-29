@@ -113,3 +113,34 @@ export async function stokBildirimListe(env) {
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'haber:', cursor: c }); ad.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
   return (await Promise.all(ad.map(async (k) => ({ slug: k.slice(6), talepler: (await env.SIPARIS.get(k, 'json')) || [] })))).filter((x) => x.talepler.length);
 }
+
+// İletişim formu: KV "mesaj:<zaman>-<rastgele>"; IP başına saatte en çok 5 mesaj
+export async function iletisimKaydet(req, env, j) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  let v; try { v = JSON.parse((await req.text()).slice(0, 8000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const m = { ad: metin(v.ad, 60), soyad: metin(v.soyad, 60), eposta: metin(v.eposta, 160), tel: metin(v.tel, 20).replace(/[^\d+]/g, ''), konu: metin(v.konu, 60), siparis: metin(v.siparis, 12).replace(/\D/g, ''), mesaj: metin(v.mesaj, 4000) };
+  if (!m.ad || !m.soyad) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
+  if (m.tel.replace(/\D/g, '').length < 10) return j({ hata: 'Telefon numaranızı yazın.' }, 422);
+  if (m.mesaj.length < 5) return j({ hata: 'Mesajınızı yazın.' }, 422);
+  if (v.onay !== true) return j({ hata: 'Devam etmek için onay kutusunu işaretleyin.' }, 422);
+  const ip = req.headers.get('cf-connecting-ip') || 'x', sk = 'mesaj-ip:' + ip, n = +(await env.SIPARIS.get(sk)) || 0;
+  if (n >= 5) return j({ hata: 'Çok fazla mesaj gönderildi; biraz sonra tekrar deneyin.' }, 429);
+  await env.SIPARIS.put(sk, String(n + 1), { expirationTtl: 3600 });
+  const t = new Date().toISOString(), id = t.replace(/[^0-9]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 7);
+  await env.SIPARIS.put('mesaj:' + id, JSON.stringify({ id, t, ...m, onay: 'Aydınlatma metni onaylandı', okundu: false }));
+  return j({ ok: true });
+}
+export async function mesajApi(req, env, p, j) {
+  if (p === '/messages' && req.method === 'GET') {
+    const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'mesaj:', cursor: c }); ad.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
+    ad.sort().reverse();
+    return j({ data: (await Promise.all(ad.slice(0, 300).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean) });
+  }
+  const m = p.match(/^\/messages\/([\w-]+)$/); if (!m) return null;
+  const k = 'mesaj:' + m[1], o = await env.SIPARIS.get(k, 'json'); if (!o) return j({ hata: 'mesaj bulunamadı' }, 404);
+  if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { v = {}; } if (v.okundu !== undefined) o.okundu = !!v.okundu; if (v.not !== undefined) o.not = metin(v.not, 1000); await env.SIPARIS.put(k, JSON.stringify(o)); return j({ data: o }); }
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); return j({ data: { silindi: true } }); }
+  return j({ hata: 'yöntem' }, 405);
+}

@@ -153,6 +153,22 @@ JS += r"""
   });
 })();
 """
+JS += r"""
+// Müşteriler › İletişim formu mesajları
+(function () {
+  const v = document.getElementById('v-musteriler'); if (!v) return;
+  const kutu = document.createElement('div'); kutu.className = 'card'; kutu.style.cssText = 'margin:0 0 14px;padding:0'; v.prepend(kutu);
+  const ciz = (L) => {
+    const ok = L.filter((x) => !x.okundu).length;
+    const nav = document.querySelector('a[data-v="musteriler"]'); if (nav) { let b = nav.querySelector('.bd'); if (!b) { b = document.createElement('span'); b.className = 'bd'; nav.appendChild(b); } b.textContent = ok; b.style.display = ok ? '' : 'none'; }
+    kutu.innerHTML = `<div class="hd" style="padding:14px 16px 0"><h3>İletişim formu mesajları <small>${L.length} mesaj${ok ? ' · ' + ok + ' okunmamış' : ''}</small></h3></div>` + (L.length ? `<table class="t"><tr><th>Tarih</th><th>Gönderen</th><th>Konu</th><th>Mesaj</th><th></th></tr>${L.map((m, i) => `<tr data-mi="${i}" style="cursor:pointer;${m.okundu ? '' : 'font-weight:700'}"><td>${new Date(m.t).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(m.ad + ' ' + m.soyad)}<br><small style="color:var(--muted);font-weight:400">${esc(m.eposta)} · ${esc(m.tel)}</small></td><td>${esc(m.konu)}${m.siparis ? '<br><small>#' + esc(m.siparis) + '</small>' : ''}</td><td style="max-width:420px;font-weight:400">${esc(m.mesaj.slice(0, 120))}${m.mesaj.length > 120 ? '…' : ''}</td><td class="num">${m.okundu ? '<span class="tag">Okundu</span>' : '<span class="tag g">Yeni</span>'}</td></tr>`).join('')}</table>` : '<p style="padding:0 16px 16px;color:var(--muted)">Henüz mesaj yok. Sitedeki iletişim formundan gelen mesajlar burada görünür.</p>');
+    kutu.querySelectorAll('tr[data-mi]').forEach((tr) => tr.onclick = async () => { const m = L[+tr.dataset.mi];
+      ac('Mesaj · ' + esc(m.ad + ' ' + m.soyad), `<div style="display:grid;gap:12px;font-size:14.5px"><div><b>${esc(m.konu)}</b>${m.siparis ? ' · Sipariş #' + esc(m.siparis) : ''}<br><small style="color:var(--muted)">${new Date(m.t).toLocaleString('tr-TR')}</small></div><div style="white-space:pre-wrap;background:#f6f8f5;border-radius:12px;padding:14px">${esc(m.mesaj)}</div><div><a class="btn pri" href="mailto:${esc(m.eposta)}?subject=${encodeURIComponent('Tohum Express: ' + m.konu)}">E-postayla yanıtla</a> <a class="btn" href="https://wa.me/90${esc(m.tel.replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a> <a class="btn" href="tel:${esc(m.tel)}">Ara</a></div><small style="color:var(--muted)">${esc(m.eposta)} · ${esc(m.tel)} · ${esc(m.onay || '')}</small></div>`);
+      if (!m.okundu) { try { await sipApi('/messages/' + m.id, 'PATCH', { okundu: true }); m.okundu = true; ciz(L); } catch (e) {} } });
+  };
+  sipApi('/messages', 'GET').then(ciz).catch(() => kutu.remove());
+})();
+"""
 k = s.rindex('</script>'); s = s[:k] + JS + s[k:]
 s = s.replace('''<button class="act gh" onclick="sipDet('${o.no}')">İşleme al</button>''', '''<button class="act gh">İşleme al</button>''')
 open(P, 'w').write(s); print('siparis ayrıntı ok')

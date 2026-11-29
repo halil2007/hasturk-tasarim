@@ -1,6 +1,8 @@
 # Kurumsal sayfalar: Hakkımızda, İletişim ayrı; sözleşmeler (Teslimat ve İade, Ön Bilgilendirme, Mesafeli Satış, Gizlilik) ayrı sayfalar
 # İçerik: veri/tohumexpress/sayfalar/<ad>.html. Panelden düzenlenen içerik KV'de ("sayfa:<ad>") tutulur, sunucu <!--SAYFA--> arasını değiştirir.
-import re, html as H, os
+import re, html as H, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sayfalar_ilet import ILET, ILET_CSS
 T = '/home/user/hasturk-tasarim/taslak/'
 V = '/home/user/hasturk-tasarim/veri/tohumexpress/sayfalar/'
 h = open(T + 'tohumexpress-ana-sayfa.html').read()
@@ -38,6 +40,7 @@ for ad, baslik, aciklama, tur in SAYFA:
     if tur == 'yasal':
         nav = '<nav class="yan" aria-label="Sözleşmeler"><b>Sözleşmeler</b>' + ''.join(f'<a href="/{x[0]}" class="{"on" if x[0] == ad else ""}">{x[1]}</a>' for x in YASAL) + '</nav>'
     govde = f'<main class="wrap kurum{"" if nav else " tek"}">{CSS}{nav}<article class="metin"><!--SAYFA-->{ic}<!--/SAYFA--><p class="gnc">Son güncelleme: 29 Kasım 2026</p></article>{GIZLI}</main>'
+    if ad == 'iletisim': govde = f'<main class="wrap ilet">{CSS}{ILET_CSS}<div class="ust"><!--SAYFA-->{ic}<!--/SAYFA--></div>{ILET}{GIZLI}</main>'
     s = h[:a] + govde + h[b:]
     s = re.sub(r'<title>.*?</title>', '<title>' + H.escape(baslik) + ' | Tohum Express</title>', s, count=1, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + H.escape(aciklama) + '">', s, count=1)
