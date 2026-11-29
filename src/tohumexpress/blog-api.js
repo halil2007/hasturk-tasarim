@@ -7,6 +7,11 @@ const e = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<'
 const slugYap = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
 const ozetAl = (y) => ({ slug: y.slug, baslik: y.baslik, ozet: y.ozet, kategori: y.kategori, kapak: y.kapak || null, durum: y.durum, tarih: y.tarih, guncelleme: y.guncelleme, statik: !!y.statik, gizli: !!y.gizli });
 
+// Zamanlı yayın: "tarih" ileri bir an ise yazı o ana kadar sitede, listede ve site haritasında görünmez.
+const simdiISO = () => new Date().toISOString();
+const vakti = (y) => !y.tarih || new Date(y.tarih).toISOString() <= simdiISO();
+export const blogAcik = (y) => y && y.durum === 'yayinda' && !y.gizli && vakti(y);
+
 async function dizinOku(env) { return (await env.SIPARIS.get(DIZIN, 'json')) || []; }
 async function dizinYaz(env, L) { await env.SIPARIS.put(DIZIN, JSON.stringify(L)); }
 const statik = (slug) => (typeof BLOG_STATIK !== 'undefined' ? BLOG_STATIK : []).find((y) => y.slug === slug);
@@ -16,7 +21,7 @@ const statikDisa = (y) => ({ slug: y.slug, baslik: y.baslik, ozet: y.ozet, kateg
 export async function blogYazi(env, slug) {
   if (!/^[a-z0-9-]{3,90}$/.test(slug) || slug === 'sablon' || !env.SIPARIS) return undefined;
   const y = await env.SIPARIS.get('blog:' + slug, 'json');
-  if (y) return y.gizli || y.durum !== 'yayinda' ? null : y;
+  if (y) return blogAcik(y) ? y : null;
   return undefined; // KV'de yok: statik sayfa (varsa) gösterilir
 }
 
@@ -29,24 +34,39 @@ export function blogSayfa(sablon, y) {
   const url = SITE + '/blog/' + y.slug;
   const govde = `<div class="crumb3"><a href="/">Ana sayfa</a> / <a href="/blog">Blog</a> / ${e(y.kategori || 'Blog')}</div>
 <h1 class="serif">${e(y.baslik)}</h1><div class="ust"><span class="etk">${e(y.kategori || 'Blog')}</span><span>${dk} dk okuma</span><span>Güncelleme: ${e(tarih)}</span></div>
-${y.kapak ? `<figure class="kapak"><img src="${e(y.kapak)}" alt="${e(y.baslik)}" width="960" height="640" fetchpriority="high"></figure>` : ''}<div class="yazi-g"><article class="icerik">${ic}</article>
-<aside class="yan">${bas.length ? `<div class="kutu"><b>Bu yazıda</b><ol>${bas.map(([i, t]) => `<li><a href="/blog/${e(y.slug)}#${i}">${e(t)}</a></li>`).join('')}</ol></div>` : ''}</aside></div>`;
+${y.kapak ? `<figure class="kapak"><img src="${e(y.kapak)}" alt="${e(y.kapak_alt || y.baslik)}" width="960" height="640" fetchpriority="high">${y.kapak_atif ? `<figcaption style="font-size:12px;color:#6b7a6e;margin-top:6px">Fotoğraf: ${e(y.kapak_atif)}</figcaption>` : ''}</figure>` : ''}<div class="yazi-g"><article class="icerik">${ic}</article>
+<aside class="yan">${bas.length ? `<div class="kutu"><b>Bu yazıda</b><ol>${bas.map(([i, t]) => `<li><a href="/blog/${e(y.slug)}#${i}">${e(t)}</a></li>`).join('')}</ol></div>` : ''}${urunKutu(y)}</aside></div>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: y.baslik, description: y.meta || y.ozet, datePublished: (y.tarih || '').slice(0, 10), dateModified: (y.guncelleme || y.tarih || '').slice(0, 10), inLanguage: 'tr-TR', mainEntityOfPage: url, ...(y.kapak ? { image: y.kapak.startsWith('http') ? y.kapak : SITE + y.kapak } : {}), publisher: { '@type': 'Organization', name: 'Tohum Express', url: SITE } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog' }, { '@type': 'ListItem', position: 3, name: y.baslik, item: url }] }];
+  if (Array.isArray(y.sss) && y.sss.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: y.sss.map((q) => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })) });
   const head = ld.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, '\\u003c') + '</script>').join('') + (y.kapak ? `<meta property="og:image" content="${e(y.kapak.startsWith('http') ? y.kapak : SITE + y.kapak)}">` : '') + `<meta property="og:type" content="article"><meta property="og:title" content="${e(y.baslik)}">`;
   return sablon.replace('__BASLIK__', e(y.metab || y.baslik)).replace('__META__', e(y.meta || y.ozet || '')).replace('__KANONIK__', url).replace('<!--BLOG_GOVDE-->', govde).replace('<!--BLOG_HEAD-->', head);
+}
+
+// Yazıda geçen ürünler: ad ve görsel sayfadaki ürün verisinden (URUN) doldurulur; satılmayan ürün gösterilmez
+function urunKutu(y) {
+  const L = (Array.isArray(y.urunler) ? y.urunler : []).filter((s) => /^[a-z0-9-]{3,120}$/.test(s)).slice(0, 6);
+  if (!L.length) return '';
+  return `<div class="kutu" id="yUrunler"><b>Yazıda geçen ürünler</b><div class="urunler2">${L.map((s) => `<a href="/${s}" data-bu="${s}" hidden><img alt="" width="52" height="52"><span><i></i><small>Ürüne git →</small></span></a>`).join('')}</div></div>`
+    + `<script>addEventListener('DOMContentLoaded',function(){var U=typeof URUN!=='undefined'?URUN:{},n=0;document.querySelectorAll('[data-bu]').forEach(function(a){var u=U[a.dataset.bu];if(!u||u.length<6)return;a.querySelector('i').textContent=u[0];a.querySelector('i').style.fontStyle='normal';a.querySelector('img').src=typeof IMG==='function'?IMG(u[5]):'';a.hidden=false;n++});if(!n){var k=document.getElementById('yUrunler');if(k)k.remove()}})</script>`;
 }
 
 // Blog listesi: panelden eklenen yazılar başa eklenir, gizlenen/değişen statik yazılar güncellenir
 export async function blogListe(env, govde) {
   if (!env.SIPARIS) return govde;
-  const D = (await dizinOku(env)).filter((x) => x.durum === 'yayinda' || x.gizli);
+  const D = (await dizinOku(env)).filter((x) => (x.durum === 'yayinda' && vakti(x)) || x.gizli);
   for (const x of D.filter((x) => x.statik)) govde = govde.replace(new RegExp(`<a class="y" data-slug="${x.slug}" href="[^"]*">[\\s\\S]*?</a>`), '');
   const kart = (x) => `<a class="y" data-slug="${e(x.slug)}" href="/blog/${e(x.slug)}">${x.kapak ? `<img class="kg" src="${e(x.kapak)}" alt="" loading="lazy" width="960" height="640">` : ''}<span class="etk" style="justify-self:start">${e(x.kategori || 'Blog')}</span><h2>${e(x.baslik)}</h2><p>${e(x.ozet || '')}</p></a>`;
   const yeni = D.filter((x) => !x.gizli).sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
   return govde.replace('<!--BLOG_EK-->', yeni.map(kart).join(''));
 }
-export async function blogSiteHaritasi(env) { if (!env.SIPARIS) return { ek: [], gizli: [] }; const D = await dizinOku(env); return { ek: D.filter((x) => x.durum === 'yayinda' && !x.gizli && !x.statik).map((x) => SITE + '/blog/' + x.slug), gizli: D.filter((x) => x.gizli || (x.statik && x.durum !== 'yayinda')).map((x) => x.slug) }; }
+// Saatlik zamanlayıcı: son 70 dakikada yayın anı gelen yazıların adresleri (IndexNow'a bildirilir)
+export async function blogYeniAcilan(env) {
+  if (!env.SIPARIS) return [];
+  const simdi = Date.now();
+  return (await dizinOku(env)).filter((x) => x.durum === 'yayinda' && !x.gizli && x.tarih && Date.parse(x.tarih) <= simdi && Date.parse(x.tarih) > simdi - 70 * 6e4).map((x) => SITE + '/blog/' + x.slug);
+}
+export async function blogSiteHaritasi(env) { if (!env.SIPARIS) return { ek: [], gizli: [] }; const D = await dizinOku(env); return { ek: D.filter((x) => blogAcik(x) && !x.statik).map((x) => SITE + '/blog/' + x.slug), gizli: D.filter((x) => x.gizli || (x.statik && x.durum !== 'yayinda')).map((x) => x.slug) }; }
 
 // Panel API: /blog (liste), /blog/<slug> GET|PUT|DELETE
 export async function blogApi(req, env, p, j) {
