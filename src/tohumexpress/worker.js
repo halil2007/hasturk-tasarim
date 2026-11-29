@@ -14,7 +14,8 @@ import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } f
 import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
 import { googleApi } from './google.js';
-export { Canli };
+import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
+export { Canli, Gorsel };
 
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
 const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
@@ -137,6 +138,9 @@ async function isle(req, env, ctx) {
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     let p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
     if (p.startsWith('/gorsel/') && env.SIPARIS) { const g = await env.SIPARIS.getWithMetadata('gorsel:' + p.slice(8), 'arrayBuffer'); return g.value ? new Response(g.value, { headers: { 'Content-Type': (g.metadata && g.metadata.tur) || 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' } }) : new Response('yok', { status: 404 }); }
+    // Ürün görselleri ve videoları kendi alanımızda (/g/…): gorsel.js
+    if (p.startsWith('/g/')) return gorselVer(req, env, ctx, p);
+    if (p === '/api/gorsel') return gorselYukleApi(req, env);
     if (p === '/kargonomi/webhook' && req.method === 'POST' && env.SIPARIS) return kargonomiWebhook(req, env, ctx);
     if (p === '/api/canli') return canliOlay(req, env);
     if (p === '/api/stok-bildirim') return stokBildirim(req, env, json, BASE);

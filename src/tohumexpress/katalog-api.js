@@ -8,7 +8,8 @@ import { guvenliHtml } from './temizlik.js';
 // Sayfalar açılırken bu katman window.CANLI olarak sayfaya eklenir; sayfa kodu ürün listesine uygular.
 
 export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'];
-const CDN = 'https://cdn.myikas.com/images/';
+const CDN = 'https://tohumexpress.com/g/';
+const IKAS = 'https://cdn.myikas.com/images/'; // eski adres: yapıştırılan ikas bağlantıları da kendi yolumuza çevrilir
 
 export async function katalogOku(env) {
   if (!env || !env.SIPARIS) return {};
@@ -80,7 +81,7 @@ export function urunDisa(slug, BASE, K, detay) {
 const sayi = (x) => (x === null || x === undefined || x === '' ? undefined : Number.isFinite(+x) ? Math.round(+x * 100) / 100 : NaN);
 const tamSayi = (x) => (x === null || x === undefined || x === '' ? undefined : Number.isInteger(+x) && +x >= 0 ? +x : NaN);
 const temizHtml = (h) => guvenliHtml(h, 20000);
-const gorselYolu = (u) => { const s = String(u || '').trim(); if (!/^https:\/\/[^\s"'<>]+$/.test(s)) return null; return s.startsWith(CDN) ? s.slice(CDN.length) : s; };
+const gorselYolu = (u) => { const s = String(u || '').trim(); if (!/^https:\/\/[^\s"'<>]+$/.test(s)) return null; return s.startsWith(CDN) ? s.slice(CDN.length) : s.startsWith(IKAS) ? s.slice(IKAS.length) : s; };
 const slugYap = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120);
 
 // Fiyat alanları: price/list_price ya da ikas biçimi sale_price/discount_price

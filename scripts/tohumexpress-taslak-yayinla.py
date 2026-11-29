@@ -42,13 +42,59 @@ def temiz(h):
     h = re.sub(r'/?tohumexpress-(' + '|'.join(TEMIZ_ADLAR) + r')\.html', r'/\1', h)
     return h
 
+# Ürün görselleri: veri/tohumexpress/gorsel/ altındaki ana dosyalardan (1080 px) /g/<yol>/image_<boyut>.webp dosyaları üretilir
+# ve Worker statik dosyaları olarak yayınlanır. İki parçalı yollar (hesap/görsel.webp) boyutlanır, diğerleri olduğu gibi kopyalanır.
+GORSEL = os.path.join(VERI, 'gorsel')
+G_BOYUT = (360, 540, 720, 1080)
+G_ONBELLEK = os.path.join(tempfile.gettempdir(), 'te-gorsel-onbellek')
+
+def _boyutla(is_):
+    from PIL import Image
+    kaynak, hedefler = is_
+    im = None
+    for n, h in hedefler:
+        if os.path.exists(h): continue
+        if im is None: im = Image.open(kaynak); im.load()
+        os.makedirs(os.path.dirname(h), exist_ok=True)
+        if im.width <= n: shutil.copyfile(kaynak, h); continue
+        k = im.resize((n, round(im.height * n / im.width)), Image.LANCZOS)
+        k.save(h, 'WEBP', quality=64, method=6)
+
+def gorsel_hazirla(hedef):
+    from concurrent.futures import ThreadPoolExecutor
+    isler, kopya = [], []
+    for kok, _, dosyalar_ in os.walk(GORSEL):
+        for f in dosyalar_:
+            tam = os.path.join(kok, f); yol = os.path.relpath(tam, GORSEL).replace(os.sep, '/')
+            if yol.count('/') == 1 and yol.endswith('.webp'):
+                ana = yol[:-5]
+                isler.append((tam, [(n, os.path.join(G_ONBELLEK, ana, 'image_%d.webp' % n)) for n in G_BOYUT]))
+            else: kopya.append((tam, yol))
+    with ThreadPoolExecutor(8) as havuz: list(havuz.map(_boyutla, isler))
+    g = os.path.join(hedef, 'g'); adet = 0
+    for kaynak, hs in isler:
+        for n, h in hs:
+            y = os.path.join(g, os.path.relpath(h, G_ONBELLEK)); os.makedirs(os.path.dirname(y), exist_ok=True)
+            try: os.link(h, y)
+            except OSError: shutil.copyfile(h, y)
+            adet += 1
+    for tam, yol in kopya:
+        y = os.path.join(g, yol); os.makedirs(os.path.dirname(y), exist_ok=True); shutil.copyfile(tam, y); adet += 1
+    open(os.path.join(hedef, '_headers'), 'w').write('/g/*\n  Cache-Control: public, max-age=31536000, immutable\n  X-Content-Type-Options: nosniff\n  Access-Control-Allow-Origin: *\n')
+    print('görseller:', adet, 'dosya')
+
+# Sayfalardaki ikas görsel/video adresleri kendi alanımıza çevrilir (görüntüleyici sabiti göreli, diğerleri mutlak).
+def ikas_cevir(h):
+    h = h.replace("const CDN = 'https://cdn.myikas.com/images/'", "const CDN = '/g/'")
+    return h.replace('https://cdn.myikas.com/images/', 'https://tohumexpress.com/g/').replace('https://cdn.myikas.com/videos/', 'https://tohumexpress.com/g/videos/')
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
         if f.startswith('tohumexpress-') and f.endswith('.html'):
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
-            h = temiz(h)
+            h = ikas_cevir(temiz(h))
             out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')
     for f in sorted(os.listdir(foto)):
@@ -61,7 +107,7 @@ def dosyalar():
         out['/urunbul/pm-search.js'] = [TUR['.js'], 0, open(os.path.join(KOK, 'public', 'pm-search.js'), encoding='utf-8').read()]
         for f in sorted(os.listdir(ub)):
             ext = os.path.splitext(f)[1]
-            if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, open(os.path.join(ub, f), encoding='utf-8').read()]
+            if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, ikas_cevir(open(os.path.join(ub, f), encoding='utf-8').read())]
     ortak_veri(out)
     return out
 
@@ -177,7 +223,7 @@ def worker_kodu():
         'const ALT_METIN = ' + (json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json')) else '{}') + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
-    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'").replace("from './canli.js'", "from '" + os.path.join(SRC, 'canli.js') + "'").replace("from './google.js'", "from '" + os.path.join(SRC, 'google.js') + "'").replace("from './eposta.js'", "from '" + os.path.join(SRC, 'eposta.js') + "'").replace("from './temizlik.js'", "from '" + os.path.join(SRC, 'temizlik.js') + "'").replace("from './blog-api.js'", "from '" + os.path.join(SRC, 'blog-api.js') + "'").replace("from './uye-api.js'", "from '" + os.path.join(SRC, 'uye-api.js') + "'").replace("from './indexnow.js'", "from '" + os.path.join(SRC, 'indexnow.js') + "'").replace("from './hatirlatma.js'", "from '" + os.path.join(SRC, 'hatirlatma.js') + "'")
+    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'").replace("from './canli.js'", "from '" + os.path.join(SRC, 'canli.js') + "'").replace("from './google.js'", "from '" + os.path.join(SRC, 'google.js') + "'").replace("from './eposta.js'", "from '" + os.path.join(SRC, 'eposta.js') + "'").replace("from './temizlik.js'", "from '" + os.path.join(SRC, 'temizlik.js') + "'").replace("from './blog-api.js'", "from '" + os.path.join(SRC, 'blog-api.js') + "'").replace("from './uye-api.js'", "from '" + os.path.join(SRC, 'uye-api.js') + "'").replace("from './indexnow.js'", "from '" + os.path.join(SRC, 'indexnow.js') + "'").replace("from './hatirlatma.js'", "from '" + os.path.join(SRC, 'hatirlatma.js') + "'").replace("from './gorsel.js'", "from '" + os.path.join(SRC, 'gorsel.js') + "'")
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 
@@ -188,7 +234,8 @@ def main():
     open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu())
     json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}],
-               'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}]}, 'triggers': {'crons': ['5 6 * * *']}, 'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}]},
+               'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]}, 'triggers': {'crons': ['5 6 * * *']},
+               'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}, {'tag': 'v2', 'new_sqlite_classes': ['Gorsel']}]},
               open(os.path.join(d, 'wrangler.json'), 'w'))
     print('yayınlanıyor...')
     env = {**os.environ, 'CLOUDFLARE_ACCOUNT_ID': HESAP}

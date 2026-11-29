@@ -4,7 +4,7 @@
 import { connect } from 'cloudflare:sockets';
 
 const AYAR = 'ayar:eposta', GUNLUK = 'eposta:gunluk', SITE = 'https://tohumexpress.com';
-const LOGO = 'https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp';
+const LOGO = 'https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp';
 export const OLAYLAR = {
   musteri_siparis: 'Müşteriye "Siparişiniz alındı" e-postası',
   musteri_kargo: 'Müşteriye "Siparişiniz kargoya verildi" e-postası (takip numarasıyla)',
