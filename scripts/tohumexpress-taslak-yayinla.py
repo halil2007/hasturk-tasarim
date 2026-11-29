@@ -35,7 +35,7 @@ export default {
     if (p === '/favicon.ico') p = '/tohumexpress-foto/favicon-32.png';
     if (!F[p] && F[p + '.html']) p = p + '.html';
     const f = F[p];
-    const h = { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'public, max-age=300' };
+    const h = { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': p.startsWith('/tohumexpress-foto/') ? 'public, max-age=2592000, immutable' : 'public, max-age=300' };
     if (!f) return new Response('<!doctype html><meta charset="utf-8"><p style="font-family:sans-serif;padding:40px">Bu taslakta bu sayfa yok. <a href="/">Ana sayfaya dön</a></p>', { status: 404, headers: { ...h, 'Content-Type': 'text/html; charset=utf-8' } });
     return new Response(f[1] ? bin(f[2]) : f[2], { headers: { ...h, 'Content-Type': f[0] } });
   },
