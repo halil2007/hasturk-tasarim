@@ -10,6 +10,8 @@
 
 
 
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -117,7 +119,6 @@
   /* ---------- kategoriler ---------- */
   .catgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .catgrid .cat:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-  .catgrid .cat:nth-last-child(-n+2) { grid-column: span 2; aspect-ratio: auto; min-height: 220px; }
   .cat { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--g-dd); }
   .cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
   .cat:hover img { transform: scale(1.05); }
@@ -417,10 +418,18 @@
 .mmenu .pan { position: absolute; top: 0; bottom: 0; left: 0; width: min(84vw, 340px); background: #fff; transform: translateX(-100%); transition: transform .25s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 10px 0 24px; box-shadow: 8px 0 30px rgba(0,0,0,.12); }
 .mmenu.on { pointer-events: auto; } .mmenu.on .ort { opacity: 1; } .mmenu.on .pan { transform: none; }
 .mmenu .bas { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 10px 18px; border-bottom: 1px solid var(--line); }
-.mmenu .bas img { height: 46px; width: auto; } .mmenu .kap { border: 0; background: none; font-size: 28px; line-height: 1; padding: 6px 10px; color: var(--ink); cursor: pointer; }
+.mmenu .bas img { height: 40px; width: auto; } .mmenu .kap { border: 0; background: none; font-size: 28px; line-height: 1; padding: 6px 10px; color: var(--ink); cursor: pointer; }
 .mmenu .bl { padding: 16px 20px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
-.mmenu a { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; font-weight: 600; font-size: 16px; color: var(--ink); border-bottom: 1px solid #f0f2ef; }
-.mmenu a::after { content: '›'; color: var(--muted); font-size: 20px; } .mmenu a.hl { color: var(--o-d); }
+.mmenu .kl > a, .mmenu .ac > summary { display: flex; align-items: center; gap: 12px; padding: 8px 18px; min-height: 56px; font-weight: 600; font-size: 16px; color: var(--ink); border-bottom: 1px solid #f0f2ef; cursor: pointer; list-style: none; }
+.mmenu .ac > summary::-webkit-details-marker { display: none; }
+.mmenu .kl > a::after, .mmenu .ac > summary::after { content: '›'; margin-left: auto; color: var(--muted); font-size: 22px; transition: transform .2s; }
+.mmenu .ac[open] > summary::after { transform: rotate(90deg); } .mmenu .ac[open] > summary { color: var(--g); }
+.mmenu .kl img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; background: #f1f4ef; border: 1px solid #eef1ec; }
+.mmenu .alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 18px 14px; background: #f7f9f6; border-bottom: 1px solid #f0f2ef; }
+.mmenu .alt a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.mmenu .vurgu { display: grid; gap: 8px; padding: 14px 18px 4px; } .mmenu .vurgu a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; font-weight: 700; font-size: 15px; }
+.mmenu .vurgu .hl { background: #fff3e2; color: #a35f00; } .mmenu .vurgu .hl2 { background: var(--g-s, #eef5e8); color: var(--g, #1d6b34); }
+.mmenu .hz { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 18px 10px; } .mmenu .hz a { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; font-size: 14.5px; color: var(--ink); }
 @view-transition { navigation: auto; }
 nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-space: nowrap; padding-left: 10px; padding-right: 10px; font-size: 14px; }
 @media (max-width: 1200px) { nav.cats a { padding-left: 7px; padding-right: 7px; font-size: 13.5px; } }
@@ -511,11 +520,21 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
 <div class="mmenu" id="mMenu" aria-hidden="true"><div class="ort"></div><nav class="pan" aria-label="Menü">
   <div class="bas"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"><button class="kap" aria-label="Menüyü kapat">×</button></div>
   <div class="bl">Kategoriler</div>
-  <a href="tohumexpress-kategori.html?k=fide">Fideler</a><a href="tohumexpress-kategori.html?k=sebze">Sebze Tohumları</a><a href="tohumexpress-kategori.html?k=ata">Ata Tohumları</a><a href="tohumexpress-kategori.html?k=aroma">Aromatik &amp; Yeşillik</a><a href="tohumexpress-kategori.html?k=cicek">Çiçek Tohumları</a><a href="tohumexpress-kategori.html?k=cim">Çim &amp; Yonca</a><a href="tohumexpress-kategori.html?k=meyve">Meyve Tohumu</a><a href="tohumexpress-kategori.html?k=set">Aylık Tohum Setleri</a><a href="tohumexpress-kategori.html?k=toprak">Toprak &amp; Gübre</a>
-  <a class="hl" href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a><a href="/blog">Blog: ekim ve yetiştirme rehberi</a>
+  <div class="kl">
+   <a href="tohumexpress-kategori.html?k=fide"><img src="tohumexpress-foto/kat-fide.webp" alt="" loading="lazy">Fideler</a>
+   <details class="ac"><summary><img src="tohumexpress-foto/kat-sebze.webp" alt="" loading="lazy">Tohumlar</summary><div class="alt">
+    <a href="tohumexpress-kategori.html?k=sebze">Sebze Tohumları</a><a href="tohumexpress-kategori.html?k=ata">Ata Tohumları</a><a href="tohumexpress-kategori.html?k=aroma">Aromatik &amp; Yeşillik</a><a href="tohumexpress-kategori.html?k=cicek">Çiçek Tohumları</a><a href="tohumexpress-kategori.html?k=cim">Çim &amp; Yonca</a><a href="tohumexpress-kategori.html?k=meyve">Meyve Tohumu</a><a href="tohumexpress-kategori.html?k=set">Aylık Tohum Setleri</a></div></details>
+   <a href="tohumexpress-kategori.html?k=toprak"><img src="tohumexpress-foto/kat-toprak.webp" alt="" loading="lazy">Topraklar</a>
+   <a href="tohumexpress-kategori.html?k=gubre"><img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e77f2724-82e7-4ced-b71e-bf76ce94ff1f/image_540.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff">Gübreler</a>
+   <a href="tohumexpress-kategori.html?k=yatak"><img src="tohumexpress-foto/kat-yatak.webp" alt="" loading="lazy">Bahçe Yatakları ve Kuleleri</a>
+   <a href="tohumexpress-kategori.html?k=saksi"><img src="tohumexpress-foto/kat-saksi.webp" alt="" loading="lazy">Saksılar</a>
+  </div>
+  <div class="vurgu"><a class="hl" href="tohumexpress-ana-sayfa.html#planla">🌱 Bu ay ne ekilir?</a><a class="hl2" href="/blog">📖 Ekim ve yetiştirme rehberi</a></div>
   <div class="bl">Hesap ve yardım</div>
-  <a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp'tan yazın</a>
+  <div class="hz"><a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp</a></div>
 </nav></div><!-- /mMenu -->
+
+
 
 
 

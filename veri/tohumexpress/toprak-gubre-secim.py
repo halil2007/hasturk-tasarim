@@ -149,6 +149,7 @@ GUBRE = {'hasturk-kati-solucan-gubresi': 'Solucan Gübresi', 'hasturk-sivi-soluc
 def ikas_kat(u):
     if u['slug'] in GUBRE: return 'Gübreler > ' + GUBRE[u['slug']]
     k = u['kat']
+    if k.startswith('Topraklar > ') or k.startswith('Gübreler > '): return k
     if 'Fide ve Tohum' in k or 'Sebze, Çilek' in k or u['slug'] == 'hg-fidan-topragi': return 'Topraklar > Sebze ve Meyve Yetiştirme Toprakları'
     if 'Çim Toprağı' in k: return 'Topraklar > Özel Amaçlı Ürünler ve Setler'
     if 'Toprak Düzenleyiciler' in k or 'klasmann' in u['slug']: return 'Topraklar > Toprak Düzenleyiciler ve Katkı Maddeleri'

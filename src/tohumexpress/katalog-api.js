@@ -6,7 +6,7 @@
 //   secenekler: [{ deger, fiyat, eski, stok, var, img, id, sku, barkod }] — bir seçenek değişince tam liste saklanır.
 // Sayfalar açılırken bu katman window.CANLI olarak sayfaya eklenir; sayfa kodu ürün listesine uygular.
 
-export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'yatak', 'saksi'];
+export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'];
 const CDN = 'https://cdn.myikas.com/images/';
 
 export async function katalogOku(env) {
@@ -26,7 +26,7 @@ function secenekler(slug, BASE, c) {
 }
 
 // Temel ürün + canlı katman → dışa verilen ürün
-export function urunDisa(slug, BASE, K) {
+export function urunDisa(slug, BASE, K, detay) {
   const b = BASE.urun[slug], c = K[slug] || {};
   if (!b && !c.yeni) return null;
   const ad = c.ad ?? (b ? b[0] : slug), marka = c.marka ?? (b ? b[1] : ''), img = c.img ?? (b && b[5]), aktif = c.aktif !== false;
@@ -45,6 +45,7 @@ export function urunDisa(slug, BASE, K) {
     url: 'https://tohumexpress.com/' + slug, variant_type: S ? (c.secenekTip || (BASE.vary[slug] && BASE.vary[slug].t) || 'Paket boyutu') : null,
     bundle: paket ? paket.map(([k, n]) => ({ product: k, quantity: n })) : null,
     variants, updated_at: c.guncelleme || null,
+    ...(detay ? { description: c.aciklama ?? (BASE.parca && BASE.parca.DESC[slug]) ?? null, meta_title: c.metab ?? (BASE.parca && BASE.parca.METAB[slug]) ?? null, meta_description: c.meta ?? (BASE.parca && BASE.parca.META[slug]) ?? null, images: (c.galeri && c.galeri.length ? c.galeri : [img]).map(resim).filter(Boolean) } : {}),
   };
 }
 
@@ -79,6 +80,8 @@ function alanlariUygula(c, v, BASE, slug) {
   if (v.active !== undefined) c.aktif = !!v.active;
   if (v.category !== undefined) { if (!KATEGORILER.includes(v.category)) return 'category şunlardan biri olmalı: ' + KATEGORILER.join(', '); c.kategori = v.category; }
   if (v.description !== undefined) c.aciklama = temizHtml(v.description);
+  if (v.meta_title !== undefined) c.metab = String(v.meta_title || '').trim().slice(0, 120);
+  if (v.meta_description !== undefined) c.meta = String(v.meta_description || '').trim().slice(0, 320);
   if (v.images !== undefined) { if (!Array.isArray(v.images) || !v.images.length) return 'images en az bir https adresi içeren dizi olmalı'; const G = v.images.slice(0, 12).map(gorselYolu); if (G.some((x) => !x)) return 'images yalnız https:// adresleri içermeli'; c.img = G[0]; c.galeri = G; }
   if (v.variant_type !== undefined) c.secenekTip = String(v.variant_type).slice(0, 40);
   if (v.variants !== undefined) {
@@ -89,8 +92,8 @@ function alanlariUygula(c, v, BASE, slug) {
       const o = eski.find((y) => y.deger === d) || {}, f = fiyatOku(x), s = stokOku(x);
       if (f.hata || s.hata) return `"${d}": ${f.hata || s.hata}`;
       const fiyat = f.fiyat ?? o.fiyat; if (!(fiyat > 0)) return `"${d}" için price gerekli`;
-      const stok = s.stok !== undefined ? s.stok : o.stok; if (stok === undefined) return `"${d}" için quantity gerekli`;
-      S.push({ deger: d.slice(0, 40), fiyat, eski: f.eski !== undefined ? f.eski : o.eski ?? null, stok, var: stok > 0, img: x.image ? gorselYolu(x.image) : o.img || c.img || (BASE.urun[slug] && BASE.urun[slug][5]), id: o.id || x.variant_id || uuid(), sku: x.sku !== undefined ? String(x.sku).slice(0, 60) : o.sku || '', barkod: x.barcode !== undefined ? String(x.barcode).slice(0, 60) : o.barkod || '' });
+      const stok = s.stok !== undefined ? s.stok : o.stok; if (stok === undefined && o.var === undefined) return `"${d}" için quantity gerekli`;
+      S.push({ deger: d.slice(0, 40), fiyat, eski: f.eski !== undefined ? f.eski : o.eski ?? null, stok, var: stok == null ? (o.var ?? true) : stok > 0, img: x.image ? gorselYolu(x.image) : o.img || c.img || (BASE.urun[slug] && BASE.urun[slug][5]), id: o.id || x.variant_id || uuid(), sku: x.sku !== undefined ? String(x.sku).slice(0, 60) : o.sku || '', barkod: x.barcode !== undefined ? String(x.barcode).slice(0, 60) : o.barkod || '' });
     }
     if (new Set(S.map((x) => x.deger)).size !== S.length) return 'seçenek adları benzersiz olmalı';
     c.secenekler = S;
@@ -196,7 +199,7 @@ export async function urunApi(req, env, p, BASE, j) {
   if (m) {
     const slug = m[1];
     if (!BASE.urun[slug] && !(K[slug] && K[slug].yeni)) return j({ hata: 'ürün bulunamadı' }, 404);
-    if (req.method === 'GET') return j({ data: urunDisa(slug, BASE, K) });
+    if (req.method === 'GET') return j({ data: urunDisa(slug, BASE, K, true) });
     if (req.method === 'PATCH') {
       let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
       const c = K[slug] || (K[slug] = {});

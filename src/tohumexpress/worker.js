@@ -2,7 +2,7 @@
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) bu dosyanın başına sayfaları, ürün temelini ve yönlendirmeleri ekler:
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
 import { urunApi, katalogOku, canliBetik } from './katalog-api.js';
-import { siparisKaydet, siparisApi } from './siparis-api.js';
+import { siparisKaydet, siparisApi, siparisDisa } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 
@@ -30,10 +30,23 @@ async function api(req, env, yol, ctx) {
   const p = yol.replace(/^\/api\/v1/, ''), iz = gerekenIzin(p, req.method);
   if (iz === 'ana' ? !kim.ana : iz && !kim.izinler.includes(iz)) return json({ hata: 'bu anahtarın izni yok: ' + (iz === 'ana' ? 'yalnız ana anahtar' : iz) }, 403);
   try {
+    if (p === '/images' && req.method === 'POST') return await gorselYukle(req, env);
     return (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
     return json({ hata: 'sunucu hatası', ayrinti: String(e && e.message || e).slice(0, 200) }, 500);
   }
+}
+
+// Panelden görsel yükleme: KV'de "gorsel:<id>", /gorsel/<id> adresinden sunulur
+const GORSEL_TUR = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/avif': 'avif' };
+async function gorselYukle(req, env) {
+  const tur = (req.headers.get('content-type') || '').split(';')[0].trim();
+  if (!GORSEL_TUR[tur]) return json({ hata: 'yalnız webp, jpeg, png ya da avif' }, 415);
+  const b = await req.arrayBuffer();
+  if (!b.byteLength || b.byteLength > 4 * 1024 * 1024) return json({ hata: 'görsel en çok 4 MB olmalı' }, 413);
+  const id = crypto.randomUUID().replace(/-/g, '') + '.' + GORSEL_TUR[tur];
+  await env.SIPARIS.put('gorsel:' + id, b, { metadata: { tur } });
+  return json({ data: { url: new URL(req.url).origin + '/gorsel/' + id } }, 201);
 }
 
 // Yapay zekâ araçları için site özeti (llmstxt.org biçimi)
@@ -59,9 +72,11 @@ async function siteHaritasi(env) {
 
 export default {
   async fetch(req, env, ctx) {
+    if (!BASE.parca) BASE.parca = URUN_PARCA; // tek ürün API'si açıklama ve SEO alanlarını buradan okur
     const url = new URL(req.url), taslak = url.hostname.endsWith('workers.dev') || url.hostname === 'localhost';
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     let p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
+    if (p.startsWith('/gorsel/') && env.SIPARIS) { const g = await env.SIPARIS.getWithMetadata('gorsel:' + p.slice(8), 'arrayBuffer'); return g.value ? new Response(g.value, { headers: { 'Content-Type': (g.metadata && g.metadata.tur) || 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' } }) : new Response('yok', { status: 404 }); }
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
@@ -101,19 +116,36 @@ export default {
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
+    // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
+    if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {
+      const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', km = KAT_METIN[kk];
+      if (km) {
+        const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const sss = (km.sss || []).map((x) => `<details><summary>${e(x.soru)}</summary><p>${e(x.cevap)}</p></details>`).join('');
+        govde = govde.replace('<!--KAT_METIN-->', `<div class="km"><h2>${e(km.baslik)}</h2>${km.html}</div>${sss ? `<aside class="sss"><h2>Sık sorulanlar</h2>${sss}</aside>` : ''}`);
+        if (km.sss && km.sss.length) govde = govde.replace('</head>', '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: km.sss.map((x) => ({ '@type': 'Question', name: x.soru, acceptedAnswer: { '@type': 'Answer', text: x.cevap } })) }).replace(/</g, '\\u003c') + '</script></head>');
+      }
+    }
+    // Oturum açık panel: gerçek siparişler (en yeni 500) sayfaya eklenir; örnek veri yok
+    if (panelAcik && p === '/tohumexpress-panel.html' && env.SIPARIS) {
+      const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
+      ad.sort((a, b) => +b.split(':')[1] - +a.split(':')[1]);
+      const L = (await Promise.all(ad.slice(0, 500).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean).map(siparisDisa);
+      govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
+    }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
     if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); govde = govde.replace('<head>', '<head>\n' + canliBetik(K)); }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];
-      const sec = (o) => JSON.stringify(o[s] !== undefined ? { [s]: o[s] } : {}).replace(/</g, '\\u003c');
-      govde = govde.replace('__YALL__', sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META)).replace('__METAB__', sec(URUN_PARCA.METAB));
+      const sec = (o, alan) => { const v = K && K[s] && alan && K[s][alan] ? K[s][alan] : o[s]; return JSON.stringify(v !== undefined ? { [s]: v } : {}).replace(/</g, '\\u003c'); };
+      govde = govde.replace('__YALL__', sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META, 'meta')).replace('__METAB__', sec(URUN_PARCA.METAB, 'metab'));
       // Başlık, açıklama ve kanonik adres sunucuda yazılır (arama motorları ilk HTML'de doğru ürünü görür)
       const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const ad = (K && K[s] && K[s].ad) || (BASE.urun[s] && BASE.urun[s][0]);
       if (ad) {
-        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + kc(String(URUN_PARCA.METAB[s] || ad).replace(/\s*\|\s*Tohum Express\s*$/i, '') + ' | Tohum Express') + '</title>');
-        if (URUN_PARCA.META[s]) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(URUN_PARCA.META[s]) + '">');
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + kc(String((K && K[s] && K[s].metab) || URUN_PARCA.METAB[s] || ad).replace(/\s*\|\s*Tohum Express\s*$/i, '') + ' | Tohum Express') + '</title>');
+        { const md = (K && K[s] && K[s].meta) || URUN_PARCA.META[s]; if (md) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(md) + '">'); }
         if (!/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="https://tohumexpress.com/' + encodeURI(s) + '">\n</head>');
       }
     }
