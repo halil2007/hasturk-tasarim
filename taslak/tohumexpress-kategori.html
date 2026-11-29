@@ -781,7 +781,7 @@ function gF() {
   const ekimli = GSL.some((s) => EKIM[s]);
   const altlar = [...new Set(GSL.map((s) => FDALT[s]).filter(Boolean))];
   $('#fBox').innerHTML = (altlar.length ? gGrup('Alt kategori', 'alt', altlar.map((a) => [a, a]), (s, v) => FDALT[s] === v) : '')
-    + (ekimli ? gGrup('Ekim zamanı', 'zaman', [['bu', 'Bu ay ekilebilenler'], ['gel', 'Gelecek ay ekilebilenler']], (s, v) => (EKIM[s] || []).includes(v === 'bu' ? AYS : AYS2)) : '')
+    + ''
     + (KK === 'marka' ? '' : gGrup('Marka', 'marka', [...new Set(GSL.map((s) => URUN[s][1] || '—'))].sort().map((m) => [m, m]), (s, v) => (URUN[s][1] || '—') === v))
     + `<details class="fg3" open><summary>Fiyat</summary><div class="prc"><input id="gMin" inputmode="numeric" placeholder="En az ₺" value="${G.min}"><span>–</span><input id="gMax" inputmode="numeric" placeholder="En çok ₺" value="${G.max}"></div><div class="chipsz">${[[0, 75], [75, 150], [150, 500], [500, '']].map(([a, b]) => `<button data-gpr="${a}-${b}">${b === '' ? a + ' ₺ ve üzeri' : a + '–' + b + ' ₺'}</button>`).join('')}</div></details>`
     + `<details class="fg3"><summary>Puan</summary><div class="op"><label><input type="radio" name="gpu" data-gpu="0" ${!G.puan ? 'checked' : ''}>Tümü</label><label><input type="radio" name="gpu" data-gpu="4.5" ${G.puan === 4.5 ? 'checked' : ''}><span style="color:#f5a300">★★★★½</span> ve üzeri<em>${gSay((s) => YC[s] && YC[s][1] >= 4.5)}</em></label></div></details>`
