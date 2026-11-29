@@ -97,6 +97,53 @@ async function siparisKaydet(req, env) {
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   return j({ no: n });
 }
+// ---------- Sipariş API'si (v1) ----------
+const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
+async function apiV1(req, env, yol) {
+  const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  const anahtar = (req.headers.get('authorization') || '').replace(/^Bearer\\s+/i, '').trim();
+  if (!env || !env.API_ANAHTARI || !anahtar || anahtar.length !== env.API_ANAHTARI.length) return j({ hata: 'yetkisiz' }, 401);
+  let f = 0; for (let i = 0; i < anahtar.length; i++) f |= anahtar.charCodeAt(i) ^ env.API_ANAHTARI.charCodeAt(i);
+  if (f) return j({ hata: 'yetkisiz' }, 401);
+  if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  const p = yol.replace(/^\\/api\\/v1/, '');
+  if (p === '/orders' && req.method === 'GET') {
+    const u = new URL(req.url), durum = u.searchParams.get('status'), sayfa = Math.max(1, +u.searchParams.get('page') || 1), adet = Math.min(100, Math.max(1, +u.searchParams.get('per_page') || 50));
+    const sonra = u.searchParams.get('since');
+    let anahtarlar = [], c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); anahtarlar.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
+    anahtarlar.sort((a, b) => +b.split(':')[1] - +a.split(':')[1]);
+    let L = (await Promise.all(anahtarlar.map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean);
+    if (durum) L = L.filter((x) => x.durum === durum);
+    if (sonra) L = L.filter((x) => (x.guncelleme || x.tarih) > sonra);
+    return j({ data: L.slice((sayfa - 1) * adet, sayfa * adet).map(disa), meta: { page: sayfa, per_page: adet, total: L.length } });
+  }
+  const m = p.match(/^\\/orders\\/(\\d+)$/);
+  if (m) {
+    const k = 'siparis:' + m[1], o = await env.SIPARIS.get(k, 'json');
+    if (!o) return j({ hata: 'sipariş bulunamadı' }, 404);
+    if (req.method === 'GET') return j({ data: disa(o) });
+    if (req.method === 'PATCH') {
+      let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+      if (v.status !== undefined) { if (!DURUMLAR.includes(v.status)) return j({ hata: 'geçersiz durum', gecerli: DURUMLAR }, 422); o.durum = v.status; }
+      if (v.shipment) { const s = v.shipment; o.kargo = { firma: String(s.carrier || '').slice(0, 60), takip_no: String(s.tracking_number || '').slice(0, 80), takip_url: String(s.tracking_url || '').slice(0, 300) }; if (v.status === undefined && o.durum !== 'teslim_edildi') o.durum = 'kargoda'; }
+      if (v.note) o.notlar = [...(o.notlar || []), { t: new Date().toISOString(), m: String(v.note).slice(0, 1000) }];
+      o.guncelleme = new Date().toISOString();
+      await env.SIPARIS.put(k, JSON.stringify(o));
+      return j({ data: disa(o) });
+    }
+    return j({ hata: 'yöntem' }, 405);
+  }
+  return j({ hata: 'uç nokta bulunamadı' }, 404);
+}
+// Dışa verilen sipariş biçimi (İngilizce alan adları, entegrasyonlar için)
+const disa = (o) => ({
+  order_no: o.no, created_at: o.tarih, updated_at: o.guncelleme || o.tarih, status: o.durum, payment_method: o.odeme === 'kart' ? 'card' : 'bank_transfer', total: o.tutar,
+  customer: { name: o.musteri.ad, phone: o.musteri.tel, email: o.musteri.eposta },
+  shipping_address: o.teslimat,
+  invoice: o.fatura && o.fatura.tip === 'kurumsal' ? { type: 'corporate', company: o.fatura.unvan || '', tax_number: o.fatura.vkn || '', tax_office: o.fatura.vd || '', address: o.fatura.adres || '' } : { type: 'individual', name: (o.fatura && o.fatura.ad) || o.musteri.ad, national_id: (o.fatura && o.fatura.tckn) || '', address: (o.fatura && o.fatura.adres) || o.teslimat },
+  items: o.kalemler.map(([k, n, ad, f]) => ({ product_slug: String(k).split('|')[0], variant: String(k).split('|')[1] || null, name: ad, quantity: n, unit_price: f, line_total: Math.round(f * n * 100) / 100 })),
+  note: o.not || '', shipment: o.kargo || null,
+});
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 export default {
   async fetch(req, env) {
@@ -104,6 +151,7 @@ export default {
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';
     if (p === '/api/siparis') return siparisKaydet(req, env);
+    if (p.startsWith('/api/v1/')) return apiV1(req, env, p);
     const robots = (yol) => taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {};
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\\nDisallow: /\\n' : 'User-agent: *\\nDisallow: /tohumexpress-panel\\nDisallow: /tohumexpress-hesabim\\nDisallow: /tohumexpress-odeme\\nDisallow: /tohumexpress-sepet\\nSitemap: https://tohumexpress.com/sitemap.xml\\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/sitemap.xml') return new Response(SITEMAP, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...robots('') } });
