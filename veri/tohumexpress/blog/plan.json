@@ -1,9 +1,9 @@
 [
   {
     "tarih": "2026-12-01T09:10:00+03:00",
-    "slug": "yilbasi-bahce-hediyesi-kime-hangi-set",
-    "baslik": "Yılbaşı Bahçe Hediyesi: Kime Hangi Set Uygun?",
-    "odak": "yılbaşı bahçe hediyesi",
+    "slug": "bahce-hediye-seti-yilbasi",
+    "baslik": "Bahçe Hediye Seti: Yılbaşında Kime Hangisi Uygun?",
+    "odak": "bahçe hediye seti",
     "kategori": "Hediye ve set",
     "kitle": "hediye arayanlar",
     "niyet": "Bahçeyle ya da bitkiyle uğraşan bir yakınına yılbaşında hangi bahçe hediyesi gerçekten işine yarar?",
@@ -110,7 +110,7 @@
       "serinova-kaktus-dikim-seti"
     ],
     "ic_baglanti": [
-      "yilbasi-bahce-hediyesi-kime-hangi-set",
+      "bahce-hediye-seti-yilbasi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Seçim ölçütleri tablosu (masa ışığı, bakım, kargo dayanımı, kış); bakım kartında ne yazmalı listesi. Fiyat ve toplu sipariş dili yok."
@@ -130,7 +130,7 @@
     ],
     "ic_baglanti": [
       "kurumsal-bitki-hediyesi-yilbasi",
-      "yilbasi-bahce-hediyesi-kime-hangi-set",
+      "bahce-hediye-seti-yilbasi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Numaralı kurulum adımları; kışın iç mekânda ışık beklentisi; gerçekçi hasat takvim şeridi. Set içeriği yalnız ürün açıklamasından."
@@ -273,23 +273,22 @@
   },
   {
     "tarih": "2026-12-08T13:40:00+03:00",
-    "slug": "yapraklik-hardal-kirmizi-yaprak",
-    "baslik": "Yapraklık Hardal: Kırmızı Yapraklı Kış Salatası",
-    "odak": "yapraklık hardal",
-    "kategori": "Tohum ve çeşit",
+    "slug": "gun-uzunlugu-ve-ekim",
+    "baslik": "Gün Uzunluğu ve Ekim: 21 Aralıktan Sonra Ne Değişir?",
+    "odak": "gün uzunluğu ve ekim",
+    "kategori": "Ekim takvimi",
     "kitle": "hobi bahçecileri",
-    "niyet": "Salata için yapraklık hardal nasıl yetiştirilir, acılığı neye bağlıdır ve ne zaman toplanır?",
+    "niyet": "Kışın kısa günler ekimi ve büyümeyi nasıl etkiler, gün uzamaya başlayınca hangi ekimler anlam kazanır?",
     "urunler": [
-      "kirmizi-yaprakli-hardal-otu-fidesi-6-adet",
-      "tatsoi-fidesi-6-adet",
-      "hg-bol-verimli-sebze-topragi"
+      "altinvadi-ispanak-tohumu-10-gr",
+      "arzuman-rota-roka-tohumu-25-gr",
+      "dev-kivircik-marul-fidesi-12-adet"
     ],
     "ic_baglanti": [
-      "yedikule-marul-uzun-yaprakli",
-      "kirmizi-lahana-dikim-hasat",
+      "aralik-ayinda-ne-ekilir",
       "viyolde-fide-yetistirme"
     ],
-    "notlar": "Yaprak boyu–acılık tablosu; kış ve bahar ekimi farkı. Yeşil gübre/baharat hardalından ayrıldığı ilk paragrafta söylensin."
+    "notlar": "Ay ay gün uzunluğu tablosu (kaynaklı, il örnekleri); 10 saat eşiği ve yeşillikler; fotoperiyot kavramı sade dille."
   },
   {
     "tarih": "2026-12-09T09:10:00+03:00",
@@ -325,8 +324,8 @@
       "hg-bol-verimli-sebze-topragi"
     ],
     "ic_baglanti": [
-      "yapraklik-hardal-kirmizi-yaprak",
       "yedikule-marul-uzun-yaprakli",
+      "kirmizi-lahana-dikim-hasat",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Sugarloaf/endive fark tablosu; acılığı azaltma; dondan sonra hasat."
@@ -346,8 +345,8 @@
       "dev-kivircik-marul-fidesi-12-adet"
     ],
     "ic_baglanti": [
-      "aralik-ayinda-ne-ekilir",
-      "viyolde-fide-yetistirme"
+      "gun-uzunlugu-ve-ekim",
+      "aralik-ayinda-ne-ekilir"
     ],
     "notlar": "15 kışlık fide için hafta tablosu; ılık kıyı / iç bölge farkı; kısa günlerin büyümeyi yavaşlattığı notu."
   },
@@ -491,9 +490,9 @@
   },
   {
     "tarih": "2026-12-15T09:10:00+03:00",
-    "slug": "sari-pancar-altin-pancar",
-    "baslik": "Sarı Pancar: Altın Pancarı Kırmızıdan Ayıran Özellikler",
-    "odak": "sarı pancar",
+    "slug": "altin-pancar-sari-kok",
+    "baslik": "Altın Pancar: Sarı Kök Sebzeyi Fideden Sofraya Taşımak",
+    "odak": "altın pancar",
     "kategori": "Tohum ve çeşit",
     "kitle": "hobi bahçecileri",
     "niyet": "Sarı (altın) pancar nedir, kırmızı pancardan farkı ne, fidesi nasıl yetiştirilir?",
@@ -503,7 +502,7 @@
     ],
     "ic_baglanti": [
       "sugarloaf-hindiba-kislik-salata",
-      "yapraklik-hardal-kirmizi-yaprak",
+      "yedikule-marul-uzun-yaprakli",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Fark tablosu (renk, tat, yaprak kullanımı); fideden dikim aralığı; hasat boyu."
@@ -530,23 +529,23 @@
   },
   {
     "tarih": "2026-12-16T09:10:00+03:00",
-    "slug": "kuzu-kulagi-eksi-ot-yetistirme",
-    "baslik": "Kuzu Kulağı (Ekşi Ot) Yetiştirme: Saksıda Ekşi Yaprak",
-    "odak": "kuzu kulağı",
-    "kategori": "Tohum ve çeşit",
-    "kitle": "balkon yetiştiricileri",
-    "niyet": "Kuzu kulağı (ekşi ot) nasıl yetiştirilir, yaprak ne zaman ve nasıl toplanır?",
+    "slug": "monstera-hava-kokleri",
+    "baslik": "Monstera Hava Kökleri: Kesilir mi, Toprağa mı Gömülür?",
+    "odak": "monstera hava kökleri",
+    "kategori": "Ev bitkileri",
+    "kitle": "ev bitkisi sahipleri",
+    "niyet": "Monstera gövdesinden çıkan hava kökleri kesilmeli mi, saksıya mı yönlendirilmeli?",
     "urunler": [
-      "kuzu-kulagi-eksi-ot-fidesi-12-adet",
-      "hg-aromatik-bitkiler-icin-saksi-topragi",
-      "venus-askili-balkon-saksisi-3-1-litre"
+      "hg-monstera-deve-tabani-topragi",
+      "coco-husk-chips-blok-5-kg",
+      "cornet-ic-dis-mekan-tabakli-dekoratif-saksi-25-litre"
     ],
     "ic_baglanti": [
-      "sari-pancar-altin-pancar",
-      "sugarloaf-hindiba-kislik-salata",
-      "viyolde-fide-yetistirme"
+      "pasa-kilici-topragi-suzek",
+      "ejder-agaci-topragi-dracaena",
+      "solucan-gubresi-nasil-kullanilir"
     ],
-    "notlar": "Çok yıllık olduğu; çiçek sapı kesme; mutfakta kullanım. Sağlık iddiası yok."
+    "notlar": "Seçenekler tablosu (bırak / saksıya yönlendir / destek çubuğuna sar / kes); kesimde hijyen; çoğaltma yazısına bağlantı."
   },
   {
     "tarih": "2026-12-17T09:10:00+03:00",
@@ -562,8 +561,8 @@
       "florist-konsantre-orkide-besini"
     ],
     "ic_baglanti": [
+      "monstera-hava-kokleri",
       "pasa-kilici-topragi-suzek",
-      "ejder-agaci-topragi-dracaena",
       "solucan-gubresi-nasil-kullanilir"
     ],
     "notlar": "Kök rengi rehberi bilgi görseli (gümüş / yeşil / kahverengi); dekoratif dış saksıyla kullanım."
@@ -582,8 +581,8 @@
       "hg-aromatik-bitkiler-icin-saksi-topragi"
     ],
     "ic_baglanti": [
-      "kuzu-kulagi-eksi-ot-yetistirme",
-      "sari-pancar-altin-pancar",
+      "altin-pancar-sari-kok",
+      "romanesco-piramit-karnabahar",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Kokunun korunması için ayrı saksı gereği (çapraz karışma değil kök yayılması); hasat ve kurutma kısa."
@@ -603,8 +602,8 @@
       "venus-askili-balkon-saksisi-3-1-litre"
     ],
     "ic_baglanti": [
-      "kuzu-kulagi-eksi-ot-yetistirme",
-      "sari-pancar-altin-pancar",
+      "altin-pancar-sari-kok",
+      "sugarloaf-hindiba-kislik-salata",
       "aralik-ayinda-ne-ekilir"
     ],
     "notlar": "12 haftalık ardışık ekim takvim şeridi; pencere yönü ve gün uzunluğu tablosu."
@@ -625,7 +624,7 @@
     ],
     "ic_baglanti": [
       "pencere-onunde-kis-yesilligi-plani",
-      "kuzu-kulagi-eksi-ot-yetistirme",
+      "altin-pancar-sari-kok",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Çeşit tablosu: yaprak, aroma, verim, saksı uyumu. Maydanozun geç çimlenmesine bağlantı verip tekrar etmesin."
@@ -645,7 +644,7 @@
     ],
     "ic_baglanti": [
       "kurumsal-bitki-hediyesi-yilbasi",
-      "yilbasi-bahce-hediyesi-kime-hangi-set",
+      "bahce-hediye-seti-yilbasi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Ergonomi kontrol listesi (eğilme, taşıma, sulama); yatak + fide paketi örnek kombinasyon. Fiyat yok."
@@ -672,9 +671,9 @@
   },
   {
     "tarih": "2026-12-20T09:10:00+03:00",
-    "slug": "kil-bilyesinde-ev-bitkisi",
-    "baslik": "Kil Bilyesinde Ev Bitkisi: Topraksız Saksıya Geçiş",
-    "odak": "kil bilyesinde ev bitkisi",
+    "slug": "yari-hidroponik-ev-bitkisi",
+    "baslik": "Yarı Hidroponik Ev Bitkisi: Topraksız Saksıya Geçiş",
+    "odak": "yarı hidroponik ev bitkisi",
     "kategori": "Ev bitkileri",
     "kitle": "ev bitkisi sahipleri",
     "niyet": "Ev bitkisi topraktan kil bilyesine (yarı hidroponik) nasıl alınır, hangi bitkiler uygundur?",
@@ -685,7 +684,7 @@
     ],
     "ic_baglanti": [
       "seffaf-orkide-saksisi",
-      "pasa-kilici-topragi-suzek",
+      "monstera-hava-kokleri",
       "solucan-gubresi-nasil-kullanilir"
     ],
     "notlar": "Numaralı geçiş adımları; uygun / uygun değil bitki tablosu; su seviyesi kuralı. Drenaj amaçlı kil bilyesi yazısından ayrı tutulsun."
@@ -733,7 +732,7 @@
   {
     "tarih": "2026-12-21T13:40:00+03:00",
     "slug": "kumkuat-meyve-dokumu-nedenleri",
-    "baslik": "Kumkuat Meyve Dökümü: Saksıda Meyveler Neden Düşer?",
+    "baslik": "Kumkuat Meyve Dökümü: Neden Olur, Nasıl Önlenir?",
     "odak": "kumkuat meyve dökümü",
     "kategori": "Ev bitkileri",
     "kitle": "saksıda narenciye yetiştirenler",
@@ -744,7 +743,7 @@
       "dekoratif-lale-fiber-saksi-46x45-cm"
     ],
     "ic_baglanti": [
-      "kil-bilyesinde-ev-bitkisi",
+      "yari-hidroponik-ev-bitkisi",
       "seffaf-orkide-saksisi",
       "solucan-gubresi-nasil-kullanilir"
     ],
@@ -813,7 +812,7 @@
   {
     "tarih": "2026-12-24T09:10:00+03:00",
     "slug": "ananas-adacayi-kirmizi-cicek",
-    "baslik": "Ananas Adaçayı: Kışın Kırmızı Çiçek Açan Aromatik",
+    "baslik": "Ananas Adaçayı (Salvia Elegans): Kış Çiçekli Aromatik",
     "odak": "ananas adaçayı",
     "kategori": "Tohum ve çeşit",
     "kitle": "aromatik bitki meraklıları",
@@ -865,7 +864,7 @@
     ],
     "ic_baglanti": [
       "kumkuat-meyve-dokumu-nedenleri",
-      "kil-bilyesinde-ev-bitkisi",
+      "yari-hidroponik-ev-bitkisi",
       "solucan-gubresi-nasil-kullanilir"
     ],
     "notlar": "Bitki × dinlenme belirtisi × sulama tablosu; dinlenmeyi bozan hatalar."
@@ -991,23 +990,23 @@
   },
   {
     "tarih": "2026-12-29T09:10:00+03:00",
-    "slug": "mor-taze-sogan-fideden",
-    "baslik": "Mor Taze Soğan: Fideden Yeşil Soğan Hasadı",
-    "odak": "mor taze soğan",
-    "kategori": "Tohum ve çeşit",
-    "kitle": "balkon ve bahçe yetiştiricileri",
-    "niyet": "Mor taze soğan fidesi nasıl dikilir ve yeşil soğan olarak ne zaman toplanır?",
+    "slug": "kis-sebze-bahcesi-plani-24-fide",
+    "baslik": "Kış Sebze Bahçesi Planı: 24 Fideyle Yatak Düzeni",
+    "odak": "kış sebze bahçesi planı",
+    "kategori": "Bahçe yatakları",
+    "kitle": "yatak sahipleri",
+    "niyet": "24 kışlık sebze fidesi bir bahçe yatağına nasıl yerleştirilir, hangi bitki nereye gelir?",
     "urunler": [
-      "mor-taze-sogan-fidesi-6-adet",
-      "yesil-taze-sogan-fidesi-6-adet",
-      "hg-bol-verimli-sebze-topragi"
+      "kis-sebze-bahcesi-fide-paketi-24-fide",
+      "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-35-290x60",
+      "hasturk-kati-solucan-gubresi"
     ],
     "ic_baglanti": [
-      "roka-cesitleri-toros-rota",
-      "dereotu-cesitleri-arom-derem",
-      "viyolde-fide-yetistirme"
+      "yukseltilmis-yatakta-kislik-sebze",
+      "kisin-bos-bahce-yatagi",
+      "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
-    "notlar": "Mor / beyaz taze soğan fark tablosu; dikim derinliği; kesip yeniden sürdürme."
+    "notlar": "Yerleşim bilgi görseli (büyük lahanagiller kuzey kenarda, yeşillikler önde); dikim aralığı tablosu; hasat sırası."
   },
   {
     "tarih": "2026-12-29T13:40:00+03:00",
@@ -1024,8 +1023,8 @@
       "hindistan-cevizi-torfu-tablet-cocopeat-12-adet"
     ],
     "ic_baglanti": [
-      "mor-taze-sogan-fideden",
       "roka-cesitleri-toros-rota",
+      "dereotu-cesitleri-arom-derem",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Tohum × gün × tat tablosu; ilaçlı tohum kullanmama uyarısı. Nasıl yetiştirilir adımlarını genel mikro yeşillik yazısına bırakıp seçim odaklı olsun."
@@ -1125,8 +1124,8 @@
       "arzuman-oz-ayse-fasulye-tohumu-50-gr"
     ],
     "ic_baglanti": [
+      "gun-uzunlugu-ve-ekim",
       "pencere-onunde-kis-yesilligi-plani",
-      "kislik-fide-hasat-suresi",
       "aralik-ayinda-ne-ekilir"
     ],
     "notlar": "Tablo: sebze, ekim ayı, fide mi doğrudan mı, balkon / bahçe için yeterli paket. Aylık ekim yazılarıyla çakışmasın; alışveriş planı odaklı."
@@ -1147,7 +1146,7 @@
     ],
     "ic_baglanti": [
       "bahar-bahcesi-tohum-listesi",
-      "japon-beyazi-turp",
+      "gun-uzunlugu-ve-ekim",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Sebze × gram başına tohum × çimlenme payı tablosu (bin tane ağırlığı üniversite yayınına kaynaklı); balkon için hesap örneği."
@@ -1206,8 +1205,8 @@
       "solucan-gubreli-sebze-topragi"
     ],
     "ic_baglanti": [
+      "kis-sebze-bahcesi-plani-24-fide",
       "yukseltilmis-yatakta-kislik-sebze",
-      "kisin-bos-bahce-yatagi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Geriye sayım takvim şeridi (yer seçimi → montaj → toprak oturması → ilk ekim); bölge farkı."
@@ -1307,7 +1306,7 @@
     ],
     "ic_baglanti": [
       "bahce-yatagi-ne-zaman-kurulur",
-      "yukseltilmis-yatakta-kislik-sebze",
+      "kis-sebze-bahcesi-plani-24-fide",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Karar tablosu (zemin, rüzgâr, güneş takibi, temizlik); taşınma ve kiracı notu."
@@ -1334,23 +1333,23 @@
   },
   {
     "tarih": "2027-01-07T13:40:00+03:00",
-    "slug": "cocopeat-tablet-kullanimi",
-    "baslik": "Cocopeat Tablet Nasıl Kullanılır? Şişirme ve Ekim",
-    "odak": "cocopeat tablet",
+    "slug": "fide-yansitici-pencere-onu",
+    "baslik": "Fide Yansıtıcı: Pencere Önünde Işığı Artırmak",
+    "odak": "fide yansıtıcı",
     "kategori": "Fide ve çimlendirme",
-    "kitle": "yeni başlayanlar",
-    "niyet": "Hindistan cevizi (cocopeat) tableti nasıl şişirilir, tohum nasıl ekilir ve fide ne zaman aktarılır?",
+    "kitle": "apartman sakinleri",
+    "niyet": "Pencere önünde yetişen fidelere ışık yetmiyorsa beyaz karton ya da folyo yansıtıcı işe yarar mı, nasıl kurulur?",
     "urunler": [
-      "hindistan-cevizi-torfu-tablet-cocopeat-12-adet",
+      "45-goz-yuvarlak-fide-viyolu",
       "hg-premium-fide-topragi",
-      "line-dekoratif-saksi-1-1-litre"
+      "hindistan-cevizi-torfu-tablet-cocopeat-12-adet"
     ],
     "ic_baglanti": [
       "kalorifer-ustunde-tohum-cimlendirme",
       "kislik-fide-hasat-suresi",
       "viyolde-fide-yetistirme"
     ],
-    "notlar": "Numaralı adımlar; torf tabletle kısa fark kutusu; besin eksikliği notu (tablette gübre yok)."
+    "notlar": "Yansıtıcı malzeme karşılaştırma tablosu (beyaz karton, mat folyo, ayna); kurulum adımları; yeterli olmadığında LED yazısına bağlantı."
   },
   {
     "tarih": "2027-01-08T09:10:00+03:00",
@@ -1445,7 +1444,7 @@
       "altinvadi-cherry-domates-tohumu-5-gr"
     ],
     "ic_baglanti": [
-      "cocopeat-tablet-kullanimi",
+      "fide-yansitici-pencere-onu",
       "kalorifer-ustunde-tohum-cimlendirme",
       "viyolde-fide-yetistirme"
     ],
@@ -1493,12 +1492,12 @@
   },
   {
     "tarih": "2027-01-12T09:10:00+03:00",
-    "slug": "internetten-tohum-alirken-dikkat",
-    "baslik": "İnternetten Tohum Alırken Nelere Dikkat Edilir?",
-    "odak": "internetten tohum alırken",
-    "kategori": "Tohum ve çeşit",
-    "kitle": "tohum alıcıları",
-    "niyet": "İnternetten tohum alırken paket bilgisi, tarih, çeşit adı ve saklama açısından nelere bakılmalı?",
+    "slug": "tohum-envanteri-ocak",
+    "baslik": "Tohum Envanteri: Ocakta Elde Kalan Tohumları Gözden Geçirmek",
+    "odak": "tohum envanteri",
+    "kategori": "Ekim takvimi",
+    "kitle": "hobi bahçecileri",
+    "niyet": "Elde kalan tohum paketleri ocakta nasıl gözden geçirilir, hangileri ekilir, hangileri yenilenir?",
     "urunler": [
       "arzuman-koy-tipi-domates-tohumu",
       "altinvadi-marul-tohumu-yedikule-10-gr",
@@ -1507,9 +1506,9 @@
     "ic_baglanti": [
       "gram-tohum-kac-adet-tablosu",
       "bahar-bahcesi-tohum-listesi",
-      "viyolde-fide-yetistirme"
+      "aralik-ayinda-ne-ekilir"
     ],
-    "notlar": "Kontrol listesi (çeşit adı, üretim/son kullanma, gram/adet, ata/F1 bilgisi, kargo sonrası saklama). Rakip adı ve satış dili yok."
+    "notlar": "Envanter tablosu şablonu (tür, yıl, açık/kapalı paket, test sonucu, ekim ayı); çimlenme testi ve tohum ömrü yazılarına bağlantı, onları tekrar etmesin."
   },
   {
     "tarih": "2027-01-12T13:40:00+03:00",
@@ -1566,7 +1565,7 @@
     ],
     "ic_baglanti": [
       "viyolde-goze-kac-tohum",
-      "cocopeat-tablet-kullanimi",
+      "fide-yansitici-pencere-onu",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Sebze × gün × uygun toprak sıcaklığı tablosu (üniversite yayın kaynağı); geç çıkanlar için sabır notu."
@@ -1594,43 +1593,43 @@
   },
   {
     "tarih": "2027-01-15T09:10:00+03:00",
-    "slug": "cherry-domates-saksida",
-    "baslik": "Cherry Domates Tohumu: Saksıda Kaç Bitki, Kaç Litre?",
-    "odak": "cherry domates",
-    "kategori": "Tohum ve çeşit",
-    "kitle": "balkon yetiştiricileri",
-    "niyet": "Cherry domates tohumdan nasıl yetiştirilir, saksıda kaç litre toprak ve kaç bitki gerekir?",
+    "slug": "avokado-yapraklari-neden-kahverengi",
+    "baslik": "Avokado Yaprakları Neden Kahverengi Olur? Uç Yanığı",
+    "odak": "avokado yaprakları neden kahverengi olur",
+    "kategori": "Ev bitkileri",
+    "kitle": "saksıda avokado yetiştirenler",
+    "niyet": "Saksıdaki avokadonun yaprak uçları ve kenarları neden kahverengileşir, ne yapılmalı?",
     "urunler": [
-      "altinvadi-cherry-domates-tohumu-5-gr",
-      "hg-bol-verimli-sebze-topragi",
-      "cornet-ic-dis-mekan-tabakli-dekoratif-saksi-25-litre"
+      "hg-avokado-topragi-ozel-karisim",
+      "hasturk-sivi-solucan-gubresi",
+      "dekoratif-oval-silindir-fiber-saksi-36x40-cm"
     ],
     "ic_baglanti": [
-      "turuncu-salkim-domates",
-      "pembe-domates-yetistirme",
-      "viyolde-fide-yetistirme"
+      "ataturk-cicegi-yeniden-kizarir-mi",
+      "kis-dinlenmesi-ev-bitkileri",
+      "solucan-gubresi-nasil-kullanilir"
     ],
-    "notlar": "Saksı hacmi × bitki sayısı tablosu; destek ve salkım hasadı. Genel balkonda domates yazısını tekrar etmesin."
+    "notlar": "Belirti → neden → ne yapılır görseli (tuz birikimi, kuru hava, sulama, soğuk cam); toprak yıkama adımları."
   },
   {
     "tarih": "2027-01-15T13:40:00+03:00",
-    "slug": "bahce-plani-cizimi-kareli-kagit",
-    "baslik": "Bahçe Planı Çizimi: Kareli Kâğıtta Yatak Yerleşimi",
-    "odak": "bahçe planı çizimi",
+    "slug": "moduler-bahce-yatagi-secimi",
+    "baslik": "Modüler Bahçe Yatağı Seçimi: Kare, Uzun ve Şekilli Seri",
+    "odak": "modüler bahçe yatağı seçimi",
     "kategori": "Bahçe yatakları",
-    "kitle": "hobi bahçecileri",
-    "niyet": "Bahçe ya da teras için ölçekli yatak planı nasıl çizilir?",
+    "kitle": "bahçe ve teras sahipleri",
+    "niyet": "Modüler bahçe yataklarında kare, uzun ve şekilli seri arasında alana ve amaca göre nasıl seçim yapılır?",
     "urunler": [
-      "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-36-400x60",
-      "moduler-yukseltilmis-bahce-yatagi-sekilli-no-12-220x140",
-      "yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi"
+      "moduler-yukseltilmis-bahce-yatagi-462-litre",
+      "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-39-290x85",
+      "moduler-yukseltilmis-bahce-yatagi-sekilli-no-14-165x140"
     ],
     "ic_baglanti": [
       "kare-metre-bahce-yontemi",
       "teras-sebze-yatagi-tekerlekli-mi-sabit-mi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
-    "notlar": "Numaralı adımlar (ölçü, güneş, yol, yatak, kule); örnek plan bilgi görseli. Güneş yönü yazısına bağlantı."
+    "notlar": "Seri × alan tipi × uygun ekim tablosu (ölçüler yalnız ürün açıklamalarından); ölçü seçimi yazısına bağlantı, onu tekrar etmesin."
   },
   {
     "tarih": "2027-01-15T19:20:00+03:00",
@@ -1647,7 +1646,7 @@
     ],
     "ic_baglanti": [
       "aydin-siyahi-patlican",
-      "cherry-domates-saksida",
+      "sahnali-aci-sivri-biber",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Çeşit kartı; Aydın siyahı ve Koçaş ile kısa karşılaştırma; tohum saklama."
@@ -1706,7 +1705,7 @@
       "sebze-yatagi-bitki-destek-unitesi-60-cm-genislikteki-yataklar-icin"
     ],
     "ic_baglanti": [
-      "bahce-plani-cizimi-kareli-kagit",
+      "moduler-bahce-yatagi-secimi",
       "kare-metre-bahce-yontemi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
@@ -1733,9 +1732,9 @@
   },
   {
     "tarih": "2027-01-18T13:40:00+03:00",
-    "slug": "ata-tohumu-biber-cesitleri",
-    "baslik": "Ata Tohumu Biber Çeşitleri: Hangi Biber Ne İçin?",
-    "odak": "ata tohumu biber çeşitleri",
+    "slug": "yerli-biber-cesitleri",
+    "baslik": "Yerli Biber Çeşitleri: Çifteler, Mazamort ve Şahnalı",
+    "odak": "yerli biber çeşitleri",
     "kategori": "Tohum ve çeşit",
     "kitle": "yerel çeşit meraklıları",
     "niyet": "Yerli ata tohumu biber çeşitleri hangileridir, hangisi dolma, kızartma, turşu ya da kurutmaya uygundur?",
@@ -1786,8 +1785,8 @@
       "arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik"
     ],
     "ic_baglanti": [
-      "cherry-domates-saksida",
       "turuncu-salkim-domates",
+      "pembe-domates-yetistirme",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Hesap tablosu (bitki başı verim aralığı, kg domates → kg salça oranı; kaynaklı); yatak alanı hesabı. Salçalık domates yetiştirme yazısına bağlantı."
@@ -1847,7 +1846,7 @@
       "hasturk-kati-solucan-gubresi"
     ],
     "ic_baglanti": [
-      "ata-tohumu-biber-cesitleri",
+      "yerli-biber-cesitleri",
       "sahnali-aci-sivri-biber",
       "viyolde-fide-yetistirme"
     ],
@@ -1970,7 +1969,7 @@
     ],
     "ic_baglanti": [
       "uzun-sebze-yatagi-cit-boyunca",
-      "bahce-plani-cizimi-kareli-kagit",
+      "moduler-bahce-yatagi-secimi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Yerleşim bilgi görseli; dikim aralığı; ardışık hasat planı."
@@ -2071,7 +2070,7 @@
     ],
     "ic_baglanti": [
       "salca-icin-kac-domates-bitkisi",
-      "cherry-domates-saksida",
+      "turuncu-salkim-domates",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Büyüme tipi bilgi görseli; tip × destek × budama × hasat süresi tablosu; yer domatesi ve domates çeşitleri yazılarına bağlantı."
@@ -2118,9 +2117,9 @@
   },
   {
     "tarih": "2027-01-29T13:40:00+03:00",
-    "slug": "kil-bilyesi-tekrar-kullanilir-mi",
-    "baslik": "Kil Bilyesi Tekrar Kullanılır mı? Yıkama ve Saklama",
-    "odak": "kil bilyesi tekrar kullanılır mı",
+    "slug": "hidroton-temizligi-yeniden-kullanim",
+    "baslik": "Hidroton Temizliği: Kullanılmış Bilyeyi Yeniden Kullanmak",
+    "odak": "hidroton temizliği",
     "kategori": "Toprak ve gübre",
     "kitle": "saksı ve hidroponik yetiştiricileri",
     "niyet": "Kullanılmış kil bilyesi yeniden kullanılabilir mi, nasıl temizlenir ve saklanır?",
@@ -2177,23 +2176,23 @@
   },
   {
     "tarih": "2027-01-31T09:10:00+03:00",
-    "slug": "kisin-bitki-tasima-soguk",
-    "baslik": "Kışın Bitki Taşıma: Soğuk Şokundan Korumak",
-    "odak": "kışın bitki taşıma",
-    "kategori": "Ev bitkileri",
-    "kitle": "yeni bitki alanlar, taşınanlar",
-    "niyet": "Kışın saksı bitkisi eve getirilirken ya da taşınırken soğuktan nasıl korunur?",
+    "slug": "sus-biberi-tohumdan",
+    "baslik": "Süs Biberi Tohumu: Tohumdan Renkli Biber Yetiştirme",
+    "odak": "süs biberi tohumu",
+    "kategori": "Tohum ve çeşit",
+    "kitle": "apartman sakinleri, aileler",
+    "niyet": "Süs biberi tohumdan nasıl yetiştirilir, ne zaman ekilir ve ilk meyve ne zaman görülür?",
     "urunler": [
-      "line-dekoratif-saksi-5-litre",
-      "genel-saksi-topragi-ozel-karisim",
-      "kaktus-ve-sukulent-topragi"
+      "altinvadi-toros-sus-biberi-tohumu",
+      "hg-fide-topragi",
+      "line-dekoratif-saksi-2-2-litre"
     ],
     "ic_baglanti": [
-      "ataturk-cicegi-yeniden-kizarir-mi",
-      "kis-dinlenmesi-ev-bitkileri",
-      "solucan-gubresi-nasil-kullanilir"
+      "dolmalik-biber-yetistirme",
+      "yerli-biber-cesitleri",
+      "viyolde-fide-yetistirme"
     ],
-    "notlar": "Sıcaklık eşiği tablosu (tropik/ılıman bitki); paketleme adımları; soğuk şoku belirtileri. Kargoyla gelen bitki yazısından ayrı: kendi taşıma."
+    "notlar": "Ekimden meyveye takvim şeridi; saksı boyu; meyveler yenir mi sorusuna temkinli cevap (acılık). Süs biberi bakım yazısına bağlantı."
   },
   {
     "tarih": "2027-01-31T13:40:00+03:00",
@@ -2271,7 +2270,7 @@
     ],
     "ic_baglanti": [
       "biberiye-tohumu-ekimi",
-      "belirli-belirsiz-buyuyen-domates",
+      "sus-biberi-tohumdan",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Çeşit kartı; sırık / ip / kemer destek seçenekleri tablosu; ekim tarihi bölge notu."
@@ -2370,7 +2369,7 @@
       "hasturk-kati-solucan-gubresi"
     ],
     "ic_baglanti": [
-      "kil-bilyesi-tekrar-kullanilir-mi",
+      "hidroton-temizligi-yeniden-kullanim",
       "tohum-ustu-ortu-malzemesi",
       "solucan-gubresi-nasil-kullanilir"
     ],
@@ -2438,23 +2437,23 @@
   },
   {
     "tarih": "2027-02-07T13:40:00+03:00",
-    "slug": "ilkbaharda-cilek-fidesi-dikimi",
-    "baslik": "İlkbaharda Çilek Fidesi Dikimi: Şubat–Mart Rehberi",
-    "odak": "ilkbaharda çilek fidesi dikimi",
-    "kategori": "Fide ve çimlendirme",
-    "kitle": "balkon ve bahçe yetiştiricileri",
-    "niyet": "İlkbaharda çilek fidesi ne zaman ve nasıl dikilir, ilk yıl ne kadar meyve beklenir?",
+    "slug": "kislik-sebze-tohuma-kalkma",
+    "baslik": "Kışlık Sebze Tohuma Kalkma: Bahar Gelince Ne Yapılır?",
+    "odak": "kışlık sebze tohuma kalkma",
+    "kategori": "Tohum ve çeşit",
+    "kitle": "bahçe ve balkon yetiştiricileri",
+    "niyet": "Kışlık marul, ıspanak, lahana ve yeşillikler baharda neden tohuma (çiçeğe) kalkar, nasıl geciktirilir?",
     "urunler": [
-      "albion-cilek-fidesi-6-adet",
-      "hg-cilek-topragi",
-      "cilek-ve-yesillik-fide-paketi-54-fide"
+      "dev-kivircik-marul-fidesi-12-adet",
+      "altinvadi-ispanak-tohumu-10-gr",
+      "golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak"
     ],
     "ic_baglanti": [
-      "bahce-yataginda-cilek-dikimi",
-      "cicekli-cilek-fidesi-mi-ciceksiz-mi",
+      "japon-beyazi-turp",
+      "lahana-bas-baglamiyor",
       "viyolde-fide-yetistirme"
     ],
-    "notlar": "Bölge × dikim tarihi tablosu; taç yüksekliği bilgi görseli. Sonbahar dikimi yazısına bağlantı."
+    "notlar": "Bitki × kalkma işareti × ne yapılır tablosu; tohuma kalkan bitkiden yararlanma (tohum alma, arılar)."
   },
   {
     "tarih": "2027-02-08T09:10:00+03:00",
@@ -2532,7 +2531,7 @@
     ],
     "ic_baglanti": [
       "sarikiz-fasulye-oturak",
-      "helda-fasulye-genis-sirik",
+      "kislik-sebze-tohuma-kalkma",
       "viyolde-fide-yetistirme"
     ],
     "notlar": "Hasat boyu bilgi görseli; dişi / erkek çiçek ayrımı; yatakta yer ihtiyacı."
@@ -2572,7 +2571,7 @@
     ],
     "ic_baglanti": [
       "fide-sasirtma-topragi-karisim",
-      "kil-bilyesi-tekrar-kullanilir-mi",
+      "hidroton-temizligi-yeniden-kullanim",
       "solucan-gubresi-nasil-kullanilir"
     ],
     "notlar": "Uygulama zamanı takvim şeridi; aşırı uygulama uyarısı; doz yalnız ürün etiketine yönlendirilsin."
@@ -2619,9 +2618,9 @@
   },
   {
     "tarih": "2027-02-12T13:40:00+03:00",
-    "slug": "fiber-saksida-sebze",
-    "baslik": "Fiber Saksıda Sebze Yetiştirilir mi? Hacim ve Drenaj",
-    "odak": "fiber saksıda sebze",
+    "slug": "dekoratif-saksida-sebze",
+    "baslik": "Dekoratif Saksıda Sebze: Büyük Saksıda Hacim ve Drenaj",
+    "odak": "dekoratif saksıda sebze",
     "kategori": "Balkon ve saksı",
     "kitle": "teras sahipleri",
     "niyet": "Büyük fiber saksılarda sebze yetiştirilebilir mi, hacim ve drenaj nasıl ayarlanır?",
@@ -2680,7 +2679,7 @@
   {
     "tarih": "2027-02-14T09:10:00+03:00",
     "slug": "sultani-bamya-yetistirme",
-    "baslik": "Sultani Bamya: Küçük Taneli Bamya Yetiştirme",
+    "baslik": "Sultani Bamya: Küçük Taneli Çeşit ve Günlük Hasat",
     "odak": "sultani bamya",
     "kategori": "Tohum ve çeşit",
     "kitle": "bahçe yetiştiricileri",
@@ -2779,23 +2778,23 @@
   },
   {
     "tarih": "2027-02-16T13:40:00+03:00",
-    "slug": "tatli-misir-bahcede",
-    "baslik": "Tatlı Mısır: Şeker Mısırını Bahçede Yetiştirme",
-    "odak": "tatlı mısır",
-    "kategori": "Tohum ve çeşit",
-    "kitle": "bahçe yetiştiricileri",
-    "niyet": "Tatlı mısır nasıl ekilir, tozlanma için nasıl yerleştirilir ve ne zaman toplanır?",
+    "slug": "cim-ekiminde-taban-gubresi",
+    "baslik": "Çim Ekiminde Taban Gübresi: Ekimden Önce Ne Verilir?",
+    "odak": "çim ekiminde taban gübresi",
+    "kategori": "Çim",
+    "kitle": "bahçe sahipleri",
+    "niyet": "Çim tohumu ekilmeden önce toprağa hangi gübre ya da düzenleyici verilir?",
     "urunler": [
-      "arzuman-tatli-misir-tohumu-25-gr",
-      "altinvadi-renkli-misir-tohumu",
-      "moduler-yukseltilmis-bahce-yatagi-sekilli-no-20-140x140"
+      "hasturk-kati-solucan-gubresi",
+      "leonardit-organik-toprak-duzenleyici",
+      "cim-kapama-topragi-leonarditli-formul"
     ],
     "ic_baglanti": [
-      "nantes-havuc-saksida",
-      "sultani-bamya-yetistirme",
-      "viyolde-fide-yetistirme"
+      "basilmaya-dayanikli-cim",
+      "kirecli-toprakta-cim",
+      "cim-ekimi-nasil-yapilir"
     ],
-    "notlar": "Blok ekim bilgi görseli (sıra değil kare); hasat olgunluk testi; renkli mısırla aynı bahçede ayrı tutma."
+    "notlar": "Ekim öncesi toprak hazırlığı tablosu (organik madde, düzenleyici, kapama); miktar yalnız ürün etiketine yönlendirilsin; çim gübreleme takvimi yazısına bağlantı."
   },
   {
     "tarih": "2027-02-17T09:10:00+03:00",
@@ -2831,8 +2830,8 @@
       "hasturk-kati-solucan-gubresi"
     ],
     "ic_baglanti": [
+      "cim-ekiminde-taban-gubresi",
       "basilmaya-dayanikli-cim",
-      "kirecli-toprakta-cim",
       "cim-ekimi-nasil-yapilir"
     ],
     "notlar": "Numaralı adımlar (tarama, havalandırma, tohum, kapama, sulama); metrekare miktarı yazısına bağlantı."
@@ -2973,7 +2972,7 @@
     ],
     "ic_baglanti": [
       "seyrek-cime-tohum-atma",
-      "basilmaya-dayanikli-cim",
+      "cim-ekiminde-taban-gubresi",
       "cim-ekimi-nasil-yapilir"
     ],
     "notlar": "Koruma yöntemleri tablosu (kapama toprağı, örtü, zamanlama); kuşlara zarar vermeyen yöntemler."
@@ -3012,7 +3011,7 @@
       "tarim-perliti-100-lt"
     ],
     "ic_baglanti": [
-      "fiber-saksida-sebze",
+      "dekoratif-saksida-sebze",
       "saksi-rengi-kok-isisi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
@@ -3041,9 +3040,9 @@
   },
   {
     "tarih": "2027-02-24T09:10:00+03:00",
-    "slug": "yeni-yatakta-ilk-ekim",
-    "baslik": "Yeni Yatakta İlk Ekim: Başlangıç İçin 8 Kolay Sebze",
-    "odak": "yeni yatakta ilk ekim",
+    "slug": "yeni-yataga-ilk-ne-ekilir",
+    "baslik": "Yeni Yatağa İlk Ne Ekilir? Başlangıç İçin 8 Kolay Sebze",
+    "odak": "yeni yatağa ilk ne ekilir",
     "kategori": "Bahçe yatakları",
     "kitle": "yeni yatak sahipleri",
     "niyet": "Yeni kurulan bahçe yatağına ilk olarak hangi sebzeler ekilir?",
@@ -3073,7 +3072,7 @@
       "hg-bol-verimli-sebze-topragi"
     ],
     "ic_baglanti": [
-      "yeni-yatakta-ilk-ekim",
+      "yeni-yataga-ilk-ne-ekilir",
       "golgelikli-sebze-yatagi",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
@@ -3155,7 +3154,7 @@
     ],
     "ic_baglanti": [
       "sebze-yatagi-mi-saksi-mi-balkon",
-      "yeni-yatakta-ilk-ekim",
+      "yeni-yataga-ilk-ne-ekilir",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Yerleşim bilgi görseli; kesip yeniden sürme / tek hasat tablosu."
@@ -3175,30 +3174,30 @@
     ],
     "ic_baglanti": [
       "buyuk-saksi-dolgusu",
-      "fiber-saksida-sebze",
+      "dekoratif-saksida-sebze",
       "balkonda-yukseltilmis-sebze-yatagi-kurulumu"
     ],
     "notlar": "Ayaklı / ayaksız karşılaştırma tablosu (drenaj, leke, don, böcek)."
   },
   {
     "tarih": "2027-02-28T13:40:00+03:00",
-    "slug": "cicek-tohumu-cimlenme-suresi",
-    "baslik": "Çiçek Tohumu Çimlenme Süresi: 15 Çiçek Tablosu",
-    "odak": "çiçek tohumu çimlenme süresi",
+    "slug": "fidesiz-cicek-ekimi",
+    "baslik": "Fidesiz Çiçek Ekimi: Saksıya Doğrudan Ekilen 8 Çiçek",
+    "odak": "fidesiz çiçek ekimi",
     "kategori": "Çiçek",
-    "kitle": "çiçek meraklıları",
-    "niyet": "Çiçek tohumları kaç günde çimlenir, hangi sıcaklık ve ışık ister?",
+    "kitle": "balkon ve bahçe çiçekçileri",
+    "niyet": "Hangi çiçek tohumları fide yetiştirmeden doğrudan saksıya ya da tarhaya ekilebilir?",
     "urunler": [
+      "arzuman-portakal-nergisi-tohumu",
+      "altinvadi-gelincik-cicegi-tohumu",
       "arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet",
-      "arzuman-petunya-boru-cicegi-tohumu-100-adet",
-      "arzuman-lavanta-tohumu-100-adet",
-      "arzuman-hercai-menekse-tohumu"
+      "bahce-yatagi-ciceklik-no-1v2-85x35x30-cm"
     ],
     "ic_baglanti": [
       "kokulu-balkon-cicekleri-tohumdan",
       "tek-yillik-cicek-tarhi",
       "viyolde-fide-yetistirme"
     ],
-    "notlar": "Çiçek × gün × sıcaklık × ışık tablosu; geç çıkanlar notu."
+    "notlar": "Çiçek × ekim ayı × derinlik × çimlenme süresi tablosu; fideyle başlanması gerekenler kutusu."
   }
 ]
