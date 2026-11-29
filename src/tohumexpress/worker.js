@@ -32,6 +32,19 @@ async function api(req, env, yol, ctx) {
   }
 }
 
+// Yapay zekâ araçları için site özeti (llmstxt.org biçimi)
+async function llmsMetni(env) {
+  const K = await katalogOku(env), A = 'https://tohumexpress.com';
+  const kat = [['fide', 'Fideler'], ['sebze', 'Sebze Tohumları'], ['ata', 'Ata Tohumları'], ['aroma', 'Aromatik ve Yeşillik'], ['cicek', 'Çiçek Tohumları'], ['cim', 'Çim ve Yonca'], ['meyve', 'Meyve Tohumu'], ['set', 'Aylık Tohum Setleri'], ['toprak', 'Toprak ve Gübre'], ['yatak', 'Bahçe Yatakları ve Kuleleri'], ['saksi', 'Saksılar']];
+  const urunler = Object.entries(BASE.urun).filter(([s]) => !(K[s] && K[s].aktif === false)).map(([s, u]) => `- [${(K[s] && K[s].ad) || u[0]}](${A}/${s})`);
+  Object.entries(K).filter(([, c]) => c.yeni && c.aktif !== false).forEach(([s, c]) => urunler.push(`- [${c.ad}](${A}/${s})`));
+  return ['# Tohum Express', '', '> Türkiye merkezli çevrim içi tohum, fide, toprak-gübre, modüler sebze yatağı ve saksı mağazası. Her tohum sayfasında ekim zamanı, ekim derinliği, çimlenme süresi ve hasat bilgisi bulunur.', '',
+    'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: havale/EFT. İletişim: 0553 727 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
+    '## Kategoriler', ...kat.map(([k, a]) => `- [${a}](${A}/tohumexpress-kategori.html?k=${k})`), '',
+    '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Kurumsal, iletişim, teslimat ve iade](${A}/tohumexpress-bilgi.html)`, `- [Blog](${A}/blog)`, '',
+    '## Ürünler', ...urunler, ''].join('\n');
+}
+
 async function siteHaritasi(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
@@ -49,6 +62,7 @@ export default {
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /tohumexpress-odeme\nDisallow: /tohumexpress-sepet\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    if (p === '/llms.txt') return new Response(await llmsMetni(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
     if (YONLENDIR[p]) return Response.redirect(url.origin + encodeURI(YONLENDIR[p]), 301);
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
