@@ -118,7 +118,7 @@ def worker_kodu():
         'const URUN_PARCA = ' + json.dumps(URUN_PARCA, ensure_ascii=False, separators=(',', ':')) + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
-    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'")
+    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'")
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 
@@ -127,7 +127,7 @@ def main():
         open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu()); print('worker.mjs yazıldı'); return
     d = tempfile.mkdtemp(prefix='tohumexpress-')
     open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu())
-    json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False,
+    json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}]},
               open(os.path.join(d, 'wrangler.json'), 'w'))
     print('yayınlanıyor...')

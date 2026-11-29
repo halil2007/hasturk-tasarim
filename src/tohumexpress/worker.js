@@ -3,7 +3,8 @@
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
 import { urunApi, katalogOku, canliBetik } from './katalog-api.js';
 import { siparisKaydet, siparisApi } from './siparis-api.js';
-import { kimlik, gerekenIzin, yetkiApi } from './yetki-api.js';
+import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
+import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 
 const TEMIZ = new Set(['kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
@@ -21,7 +22,9 @@ function sinirAsildi(anahtar) {
 
 async function api(req, env, yol, ctx) {
   if (!env || !env.SIPARIS) return json({ hata: 'kayıt alanı yok' }, 503);
-  const kim = await kimlik(req, env);
+  let kim = await kimlik(req, env);
+  // Panelde oturum açmış yönetici: ana anahtar yetkisi (yalnız aynı siteden gelen isteklerde)
+  if (!kim && !req.headers.get('authorization')?.replace(/^Bearer\s*/i, '').trim() && (await paneldenApi(req, env))) kim = { ad: 'Panel oturumu', izinler: Object.keys(IZINLER), ana: true };
   if (!kim) return json({ hata: 'yetkisiz' }, 401);
   if (sinirAsildi(kim.id || 'ana')) return new Response(JSON.stringify({ hata: 'istek sınırı aşıldı (dakikada 120)' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60' } });
   const p = yol.replace(/^\/api\/v1/, ''), iz = gerekenIzin(p, req.method);
@@ -65,10 +68,13 @@ export default {
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /panel\nDisallow: /hesabim\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/llms.txt') return new Response(await llmsMetni(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
+    // Yönetim paneli: tohumexpress.com/yonetim (şifreli giriş)
+    let panelAcik = false;
+    if (p === '/yonetim' || p.startsWith('/yonetim/')) { const r = await adminIstek(req, env, p); if (r) return r; p = '/tohumexpress-panel.html'; panelAcik = true; }
     if (YONLENDIR[p]) return Response.redirect(url.origin + encodeURI(YONLENDIR[p]), 301);
     // Eski .html adresleri uzantısız adrese kalıcı yönlenir (/tohumexpress-kategori.html?k=x → /kategori?k=x)
     const hm = p.match(/^\/tohumexpress-([a-z0-9-]+)\.html$/);
-    if (hm && req.method === 'GET') {
+    if (hm && !panelAcik && req.method === 'GET') {
       const q = new URLSearchParams(url.search); let y;
       if (hm[1] === 'ana-sayfa') y = '/';
       else if (hm[1] === 'urun') { const u = q.get('u'); q.delete('u'); y = u ? '/' + u.split('|')[0] : '/'; }
@@ -79,7 +85,8 @@ export default {
     if (TEMIZ.has(p.slice(1))) p = '/tohumexpress-' + p.slice(1) + '.html';
     const bulunamadi = () => new Response(F['/tohumexpress-bulunamadi.html'] ? F['/tohumexpress-bulunamadi.html'][2] : 'Sayfa bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
-    if (!taslak && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
+    if (!taslak && !panelAcik && /eposta-/.test(p) && (await oturumVar(req, env))) panelAcik = true;
+    if (!taslak && !panelAcik && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
     let K = null;
     if (p === '/blog') p = '/tohumexpress-blog.html';
     else if (p.startsWith('/blog/')) p = '/tohumexpress-blog-' + p.slice(6) + '.html';
@@ -90,7 +97,7 @@ export default {
     if (!F[p] && F[p + '.html']) p = p + '.html';
     const f = F[p];
     const foto = p.startsWith('/tohumexpress-foto/');
-    const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : 'public, max-age=0, must-revalidate' };
+    const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];

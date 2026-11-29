@@ -143,12 +143,25 @@ if os.path.exists(_ek):
         URUNLER.append(dict(slug=_s, kat=_v['kat'], seo_baslik=_v['seo_baslik'], seo_aciklama=_v['seo_aciklama'],
                             aciklama=html(_v['giris'], _v['icerik'], _v['kullanim'], _v['uygun'])))
 
+# Kategoriler ikas listesindeki yapıya göre (kullanıcı isteği, 29 Kasım 2026): Topraklar ve Gübreler ayrı ana kategoriler
+GUBRE = {'hasturk-kati-solucan-gubresi': 'Solucan Gübresi', 'hasturk-sivi-solucan-gubresi': 'Solucan Gübresi', 'kati-solucan-gubresi-20-kg': 'Solucan Gübresi',
+         'hasturk-humix-sivi-humik-asit': 'Hümik Asit', 'leonardit-organik-toprak-duzenleyici': 'Leonardit', 'biochar-mese-odunu-bazli-karbon-toprak-duzenleyici': 'Biochar'}
+def ikas_kat(u):
+    if u['slug'] in GUBRE: return 'Gübreler > ' + GUBRE[u['slug']]
+    k = u['kat']
+    if 'Fide ve Tohum' in k or 'Sebze, Çilek' in k or u['slug'] == 'hg-fidan-topragi': return 'Topraklar > Sebze ve Meyve Yetiştirme Toprakları'
+    if 'Çim Toprağı' in k: return 'Topraklar > Özel Amaçlı Ürünler ve Setler'
+    if 'Toprak Düzenleyiciler' in k or 'klasmann' in u['slug']: return 'Topraklar > Toprak Düzenleyiciler ve Katkı Maddeleri'
+    if 'Genel Kullanım' in k: return 'Topraklar > Genel Kullanım ve Saksı Toprakları'
+    return 'Topraklar > Özel Bitki Toprakları'
+
 def main(csv_yolu):
     raw = open(csv_yolu, encoding='utf-8-sig').read()
     d = csv.Sniffer().sniff(raw[:5000]).delimiter
     rows = list(csv.DictReader(raw.splitlines(), delimiter=d))
     out_rows, site = [], {}
     for u in URUNLER:
+        u = dict(u, kat=ikas_kat(u))
         vs = [r for r in rows if r['Slug'].strip() == u['slug'] and r.get('Silindi mi?') != 'true']
         assert vs, u['slug']
         for r in vs:
@@ -159,7 +172,7 @@ def main(csv_yolu):
             out_rows.append(r2)
         r = vs[0]
         img = r['Resim URL'].split(';')[0].replace('https://cdn.myikas.com/images/', '').replace('/image_1950.webp', '/image_540.webp')
-        site[u['slug']] = [r['İsim'].strip(), r['Marka'] or 'HG', float(r['İndirimli Fiyatı'] or r['Satış Fiyatı']), float(r['Satış Fiyatı']) if r['İndirimli Fiyatı'] else None, 1 if sum(float(v['Stok:HasTürk Gübre Bağcılar Depo'] or 0) for v in vs) > 0 else 0, img, u['kat'].split(';')[0].split(' > ')[1]]
+        site[u['slug']] = [r['İsim'].strip(), r['Marka'] or 'HG', float(r['İndirimli Fiyatı'] or r['Satış Fiyatı']), float(r['Satış Fiyatı']) if r['İndirimli Fiyatı'] else None, 1 if sum(float(v['Stok:HasTürk Gübre Bağcılar Depo'] or 0) for v in vs) > 0 else 0, img, u['kat'].split(';')[0].split(' > ')[1], 'gubre' if u['kat'].startswith('Gübreler') else 'toprak']
     ana = TAM_KLASOR or os.path.dirname(__file__)
     with open(os.path.join(ana, 'toprak-gubre-ikas.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter=d); w.writeheader(); w.writerows(out_rows)
