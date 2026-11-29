@@ -33,6 +33,10 @@
 
 
 
+
+
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -437,6 +441,10 @@
 
 
 
+
+
+
+
   /* UST_MENU */
   header.top .bar { height: 76px; gap: 22px; } header.top .bar .logo { flex: none; width: 210px; height: 70px; }
   header.top .bar > form.search, header.top .msearch, header.top nav.cats { display: none !important; }
@@ -504,6 +512,8 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
 }
 /* MOBIL_SON */
 
+  .prc2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 44px; gap: 6px; align-items: center; margin-top: 10px; } .prc2 input { height: 42px; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font-size: 14.5px; } .prc2 input:focus { outline: none; border-color: var(--g); } .prc2 span { color: var(--muted); }
+  .prc2 button { height: 42px; border: 0; border-radius: 10px; background: var(--g-dd); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
   .katbilgi { margin: 56px 0 10px; border-top: 1px solid var(--line); padding-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 44px; align-items: start; }
   .katbilgi:empty { display: none; } .katbilgi .km { max-width: 760px; color: #2c3a30; font-size: 16px; line-height: 1.75; }
   .katbilgi .km > h2:first-child { margin-top: 0; } .katbilgi h2 { font-family: Fraunces, Georgia, serif; font-size: 25px; color: var(--g-dd); margin: 28px 0 8px; line-height: 1.25; }
@@ -621,6 +631,10 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
   <div class="bl">Hesap ve yardım</div>
   <div class="hz"><a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp</a></div>
 </nav></div><!-- /mMenu -->
+
+
+
+
 
 
 
@@ -969,6 +983,22 @@ const SL = Object.keys(PA).filter((s) => (PA[s].ana || 'toprak') === (new URLSea
 const KK0 = new URLSearchParams(location.search).get('k') === 'gubre' ? 'gubre' : 'toprak';
 const IMG_ALT0 = { 'Sebze ve Meyve Yetiştirme Toprakları': 'hg-bol-verimli-sebze-topragi', 'Özel Bitki Toprakları': 'hg-narenciye-topragi', 'Genel Kullanım ve Saksı Toprakları': 'genel-saksi-topragi-ozel-karisim', 'Toprak Düzenleyiciler ve Katkı Maddeleri': 'kullanima-hazir-cocopeat-torfu', 'Özel Amaçlı Ürünler ve Setler': 'cim-kapama-topragi-leonarditli-formul', 'Solucan Gübresi': 'hasturk-sivi-solucan-gubresi', 'Hümik Asit': 'hasturk-humix-sivi-humik-asit', 'Leonardit': 'leonardit-organik-toprak-duzenleyici', 'Biochar': 'biochar-mese-odunu-bazli-karbon-toprak-duzenleyici' };
 const IMG_ALT = Object.fromEntries(Object.entries(IMG_ALT0).filter(([a, s]) => PA[s] && PA[s].ana === KK0));
+
+// FIYAT_ARALIK: kategorideki fiyatlardan "yuvarlak" sınırlarla 4–6 aralık
+const YUV = [10, 15, 20, 25, 30, 40, 50, 60, 75, 90, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 50000];
+function araliklar(P) {
+  P = P.filter((x) => x > 0).sort((a, b) => a - b); if (P.length < 4) return [];
+  const s = []; [1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6].forEach((q) => { const v = P[Math.floor(q * (P.length - 1))], y = YUV.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); if (y > P[0] && y < P[P.length - 1] && !s.includes(y)) s.push(y); });
+  s.sort((a, b) => a - b); if (!s.length) return []; const L = []; let a = 0; s.forEach((b) => { L.push(a + '-' + b); a = b; }); L.push(a + '-'); return L;
+}
+const aralikta = (f, S) => [...S].some((r) => { const [a, b] = r.split('-'); return f >= +a && (b === '' || f < +b); });
+const tlx = (n) => (+n).toLocaleString('tr-TR');
+const aralikAd = (r) => { const [a, b] = r.split('-'); return b === '' ? tlx(a) + ' TL ve üzeri' : tlx(a) + ' – ' + tlx(b) + ' TL'; };
+function fiyatGrup(P, SEC, say_, k, idMin, idMax, idGo, mn, mx) {
+  const L = araliklar(P);
+  return `<details class="fg3" open><summary>Fiyat</summary><div class="op">${L.map((r) => { const n = say_(r); return `<label class="${n || SEC.has(r) ? '' : 'dis'}"><input type="checkbox" data-${k}="pr" value="${r}" ${SEC.has(r) ? 'checked' : ''} ${n || SEC.has(r) ? '' : 'disabled'}>${aralikAd(r)}<em>${n}</em></label>`; }).join('')}</div>
+   <div class="prc2"><input id="${idMin}" inputmode="numeric" placeholder="En az" value="${mn}" aria-label="En az fiyat"><span>–</span><input id="${idMax}" inputmode="numeric" placeholder="En çok" value="${mx}" aria-label="En çok fiyat"><button type="button" id="${idGo}" aria-label="Fiyatı uygula">›</button></div></details>`;
+}
 // --- Akıllı sıralama (müşteri görmez): sepet ihtiyacı > mevsim > çok satan ---
 let SEPET2 = []; try { SEPET2 = JSON.parse(sessionStorage.getItem('teSepet') || '[]') || []; } catch (e) {}
 function ihtiyac() {
@@ -992,7 +1022,7 @@ const MEVSIM = AYK <= 3 ? { 'Tohum çimlendirme': 3, 'Fide yetiştirme': 2, 'Top
 const IHT = ihtiyac(), yMax = Math.max(...SL.map((s) => PA[s].yc), 1);
 const skor = (s) => { const p = PA[s]; const ih = p.kul.reduce((t, k) => t + (IHT[k] || 0), 0) / (1 + 0.25 * (p.kul.length - 1)); /* özel ürün, çok amaçlıdan önce */ const me = p.kul.reduce((t, k) => t + (MEVSIM[k] || 0), 0); return ih * 10 + me * 3 + p.yc / yMax * 6 + (URUN[s][4] ? 0 : -100) - (SEPET2.some((x) => x[0] === s) ? 30 : 0); };
 // --- Filtre durumu ---
-const F = { alt: new Set(), kul: new Set(), ic: new Set(), amb: new Set(), marka: new Set(), puan: 0, stok: false, min: '', max: '' };
+const F = { alt: new Set(), kul: new Set(), ic: new Set(), amb: new Set(), marka: new Set(), pr: new Set(), puan: 0, stok: false, min: '', max: '' };
 const say = (fn) => SL.filter(fn).length;
 const hepsi = (k) => [...new Set(SL.flatMap((s) => [].concat(PA[s][k])))];
 const AMB_GRUP = (a) => /lt/i.test(a) ? a.replace(/\s+/g, ' ') : /kg/i.test(a) ? a : a;
@@ -1006,6 +1036,7 @@ function gecer(s, haric) {
   if (F.puan && p.yo < F.puan) return false;
   if (F.stok && !URUN[s][4]) return false;
   if (F.min !== '' && f < +F.min) return false; if (F.max !== '' && f > +F.max) return false;
+  if (haric !== 'pr' && F.pr.size && !aralikta(f, F.pr)) return false;
   return true;
 }
 function grup(baslik, k, degerler, acik = true) {
@@ -1015,7 +1046,7 @@ const AMB_SIRA = (a) => (parseFloat(a) || 0) * (/kg/i.test(a) ? 1 : /ml/i.test(a
 function fCiz() {
   $('#fBox').innerHTML = grup('Alt kategori', 'alt', Object.keys(IMG_ALT)) + grup('Kullanım alanı', 'kul', ['Tohum çimlendirme', 'Fide yetiştirme', 'Saksıda sebze', 'Sebze bahçesi', 'Bahçe yatağı', 'Meyve ağacı', 'Asidik bitkiler', 'Çiçek ve süs bitkisi', 'Kaktüs ve sukulent', 'Salon bitkisi', 'Orkide', 'Su bitkisi', 'Çilek', 'Aromatik bitkiler', 'Çim', 'Sera', 'Toprak karışımı'].filter((v) => SL.some((s) => [].concat(PA[s].kul).includes(v))))
     + grup('İçerik', 'ic', ['Solucan gübresi', 'Leonardit', 'Hümik asit', 'Biyoçar', 'Cocopeat', 'Perlit', 'Vermikülit', 'Torf', 'Kil bilyesi', 'Pomza', 'Çam kabuğu', 'Orman toprağı'].filter((v) => SL.some((s) => [].concat(PA[s].ic).includes(v))), false)
-    + `<details class="fg3" open><summary>Fiyat</summary><div class="prc"><input id="pMin" inputmode="numeric" placeholder="En az ₺" value="${F.min}"><span>–</span><input id="pMax" inputmode="numeric" placeholder="En çok ₺" value="${F.max}"></div><div class="chipsz">${[[0, 250], [250, 500], [500, 1000], [1000, '']].map(([a, b]) => `<button data-pr="${a}-${b}">${b === '' ? a + ' ₺ ve üzeri' : a + '–' + b + ' ₺'}</button>`).join('')}</div></details>`
+    + fiyatGrup(SL.map((s) => URUN[s][2]), F.pr, (rg) => say((s) => gecer(s, 'pr') && aralikta(URUN[s][2], new Set([rg]))), 'k', 'pMin', 'pMax', 'pGo', F.min, F.max)
     + `<details class="fg3" open><summary>Puan</summary><div class="op"><label><input type="radio" name="pu" data-pu="0" ${!F.puan ? 'checked' : ''}>Tümü</label><label><input type="radio" name="pu" data-pu="4.5" ${F.puan === 4.5 ? 'checked' : ''}><span style="color:#f5a300">★★★★½</span> ve üzeri<em>${say((s) => PA[s].yo >= 4.5)}</em></label></div></details>`
     + grup('Marka', 'marka', hepsi('marka'), false)
     + `<div class="fg3"><label><input type="checkbox" id="fStok" ${F.stok ? 'checked' : ''}>Yalnız stoktakiler<em>${say((s) => URUN[s][4])}</em></label></div>`;
@@ -1026,7 +1057,7 @@ function ciz() {
   const sk = Object.fromEntries(SL.map((s) => [s, skor(s)]));
   L.sort(so === 'cok' ? (a, b) => PA[b].yc - PA[a].yc : so === 'puan' ? (a, b) => PA[b].yo - PA[a].yo || PA[b].yc - PA[a].yc : so === 'ucuz' ? (a, b) => URUN[a][2] - URUN[b][2] : so === 'pahali' ? (a, b) => URUN[b][2] - URUN[a][2] : (a, b) => sk[b] - sk[a]); /* STOK_SON */ L.sort((a, b) => !URUN[a][4] - !URUN[b][4]);
   $('#grid').innerHTML = L.map((s) => card(s).replace('<div class="pr">', `${PA[s].yc ? `<div class="rt"><b>${'★'.repeat(Math.round(PA[s].yo))}</b> ${PA[s].yo.toLocaleString('tr-TR')} · ${PA[s].yc} değerlendirme</div>` : ''}${PA[s].amb.length ? `<div class="amb">${PA[s].amb.length} ambalaj: ${PA[s].amb.slice(0, 3).join(', ')}${PA[s].amb.length > 3 ? '…' : ''}</div>` : ''}<div class="pr">`).replace('<b>' , PA[s].amb.length > 1 ? '<b>' : '<b>')).join('') || '<div class="nores"><b>Bu filtrelere uyan ürün yok.</b><br>Bir filtreyi kaldırmayı deneyin.</div>';
-  const akt = [...['alt', 'kul', 'ic', 'amb', 'marka'].flatMap((k) => [...F[k]].map((v) => [k, v, v])), ...(F.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(F.stok ? [['stok', '', 'Stoktakiler']] : []), ...(F.min !== '' || F.max !== '' ? [['fiyat', '', `${F.min || 0}–${F.max || '∞'} ₺`]] : [])];
+  const akt = [...['alt', 'kul', 'ic', 'amb', 'marka'].flatMap((k) => [...F[k]].map((v) => [k, v, v])), ...[...F.pr].map((v) => ['pr', v, aralikAd(v)]), ...(F.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(F.stok ? [['stok', '', 'Stoktakiler']] : []), ...(F.min !== '' || F.max !== '' ? [['fiyat', '', `${F.min || 0}–${F.max || '∞'} ₺`]] : [])];
   $('#actF').innerHTML = akt.map(([k, v, l]) => `<button data-rk="${k}" data-rv="${esc(v)}">${esc(l)}</button>`).join('') + (akt.length ? '<button class="clr" data-rk="hepsi">Tümünü temizle</button>' : '');
   $('#nRes').textContent = L.length + ' ürün'; $('#fCnt').textContent = akt.length ? '(' + akt.length + ')' : ''; $('#fApply').textContent = L.length + ' ürünü göster';
   $('#subs').innerHTML = `<button class="${F.alt.size ? '' : 'on'}" data-sub=""><img src="tohumexpress-foto/kat-toprak.webp" alt="" style="object-fit:cover;padding:0"><span>Tümü<small>${SL.length} ürün</small></span></button>` + Object.entries(IMG_ALT).map(([a, s]) => `<button class="${F.alt.has(a) ? 'on' : ''}" data-sub="${esc(a)}"><img src="${IMG(URUN[s][5])}" alt=""><span>${a}<small>${say((x) => PA[x].alt === a)} ürün</small></span></button>`).join('');
@@ -1038,10 +1069,12 @@ document.addEventListener('change', (e) => { const t = e.target;
   else if (t.id === 'pMin' || t.id === 'pMax') { F.min = $('#pMin').value.replace(/\D/g, ''); F.max = $('#pMax').value.replace(/\D/g, ''); ciz(); }
   else if (t.id === 'sort') ciz(); });
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'pGo') { F.min = $('#pMin').value.replace(/\D/g, ''); F.max = $('#pMax').value.replace(/\D/g, ''); ciz(); return; }
+  if (b.id === 'gGo' && typeof gCiz === 'function') { G.min = $('#gMin').value.replace(/\D/g, ''); G.max = $('#gMax').value.replace(/\D/g, ''); gCiz(); return; }
   if (b.dataset.amb) { F.amb.has(b.dataset.amb) ? F.amb.delete(b.dataset.amb) : F.amb.add(b.dataset.amb); ciz(); }
   else if (b.dataset.pr) { const [a, c] = b.dataset.pr.split('-'); F.min = a; F.max = c; ciz(); }
   else if (b.dataset.sub !== undefined) { F.alt.clear(); if (b.dataset.sub) F.alt.add(b.dataset.sub); ciz(); }
-  else if (b.dataset.rk) { const k = b.dataset.rk, v = b.dataset.rv; if (k === 'hepsi') { ['alt', 'kul', 'ic', 'amb', 'marka'].forEach((x) => F[x].clear()); F.puan = 0; F.stok = false; F.min = F.max = ''; } else if (k === 'puan') F.puan = 0; else if (k === 'stok') F.stok = false; else if (k === 'fiyat') F.min = F.max = ''; else F[k].delete(v); ciz(); } });
+  else if (b.dataset.rk) { const k = b.dataset.rk, v = b.dataset.rv; if (k === 'hepsi') { ['alt', 'kul', 'ic', 'amb', 'marka', 'pr'].forEach((x) => F[x].clear()); F.puan = 0; F.stok = false; F.min = F.max = ''; } else if (k === 'puan') F.puan = 0; else if (k === 'stok') F.stok = false; else if (k === 'fiyat') F.min = F.max = ''; else F[k].delete(v); ciz(); } });
 if (!new URLSearchParams(location.search).get('m') && ((new URLSearchParams(location.search).get('k') || (new URLSearchParams(location.search).get('q') ? 'ara' : 'toprak')) === 'toprak' || new URLSearchParams(location.search).get('k') === 'gubre')) { if (KK0 === 'gubre') { $('#kH').textContent = 'Gübreler'; $('#kC').textContent = 'Gübreler'; $('#kP').textContent = 'Solucan gübresi, hümik asit, leonardit ve biochar: toprağın organik madde ve canlılığını destekleyen organik gübreler ve toprak iyileştiriciler.'; document.title = 'Gübreler: Solucan Gübresi, Hümik Asit, Leonardit, Biochar | Tohum Express'; const md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', 'Katı ve sıvı solucan gübresi, sıvı hümik asit, leonardit ve meşe odunu biochar. Kullanım alanına göre filtreleyin.'); } ciz(); }
 
 // SAYFALAMA: ürünler 20'şer sayfalanır (filtre/sıralama değişince 1. sayfaya döner)
@@ -1074,7 +1107,7 @@ const GSL = Object.keys(URUN).filter((s) => KK === 'marka' ? (URUN[s][1] || '') 
 const AYN2 = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const AYS = new Date().getMonth() + 1, AYS2 = AYS % 12 + 1;
 const paket = (s) => /\d+\s*gr/i.test(URUN[s][0]) ? 'Gram paket' : /adet/i.test(URUN[s][0]) ? 'Adetli paket' : /kg/i.test(URUN[s][0]) ? 'Kilogram' : 'Diğer';
-const G = { alt: new Set(), ay: new Set(), marka: new Set(), pk: new Set(), zaman: new Set(), puan: 0, stok: false, min: '', max: '' };
+const G = { alt: new Set(), ay: new Set(), marka: new Set(), pk: new Set(), zaman: new Set(), pr: new Set(), puan: 0, stok: false, min: '', max: '' };
 function gGecer(s, haric) {
   const f = URUN[s][2], e = EKIM[s] || [];
   if (haric !== 'alt' && G.alt.size && !G.alt.has(FDALT[s])) return false;
@@ -1085,6 +1118,7 @@ function gGecer(s, haric) {
   if (G.puan && !(YC[s] && YC[s][1] >= G.puan)) return false;
   if (G.stok && !URUN[s][4]) return false;
   if (G.min !== '' && f < +G.min) return false; if (G.max !== '' && f > +G.max) return false;
+  if (haric !== 'pr' && G.pr.size && !aralikta(f, G.pr)) return false;
   return true;
 }
 const gSay = (fn) => GSL.filter(fn).length;
@@ -1095,7 +1129,7 @@ function gF() {
   $('#fBox').innerHTML = (altlar.length ? gGrup('Alt kategori', 'alt', altlar.map((a) => [a, a]), (s, v) => FDALT[s] === v) : '')
     + ''
     + (KK === 'marka' ? '' : gGrup('Marka', 'marka', [...new Set(GSL.map((s) => URUN[s][1] || '—'))].sort().map((m) => [m, m]), (s, v) => (URUN[s][1] || '—') === v))
-    + `<details class="fg3" open><summary>Fiyat</summary><div class="prc"><input id="gMin" inputmode="numeric" placeholder="En az ₺" value="${G.min}"><span>–</span><input id="gMax" inputmode="numeric" placeholder="En çok ₺" value="${G.max}"></div><div class="chipsz">${[[0, 75], [75, 150], [150, 500], [500, '']].map(([a, b]) => `<button data-gpr="${a}-${b}">${b === '' ? a + ' ₺ ve üzeri' : a + '–' + b + ' ₺'}</button>`).join('')}</div></details>`
+    + fiyatGrup(GSL.map((s) => URUN[s][2]), G.pr, (rg) => gSay((s) => gGecer(s, 'pr') && aralikta(URUN[s][2], new Set([rg]))), 'gk', 'gMin', 'gMax', 'gGo', G.min, G.max)
     + `<details class="fg3"><summary>Puan</summary><div class="op"><label><input type="radio" name="gpu" data-gpu="0" ${!G.puan ? 'checked' : ''}>Tümü</label><label><input type="radio" name="gpu" data-gpu="4.5" ${G.puan === 4.5 ? 'checked' : ''}><span style="color:#f5a300">★★★★½</span> ve üzeri<em>${gSay((s) => YC[s] && YC[s][1] >= 4.5)}</em></label></div></details>`
     + `<div class="fg3"><label><input type="checkbox" id="gStok" ${G.stok ? 'checked' : ''}>Yalnız stoktakiler<em>${gSay((s) => URUN[s][4])}</em></label></div>`;
 }
@@ -1104,7 +1138,7 @@ function gCiz() {
   const sk = (s) => sezon(s) * 10 + (YC[s] ? Math.min(YC[s][0], 20) / 4 : 0) + (URUN[s][4] ? 0 : -100);
   const L = GSL.filter((s) => gGecer(s)).sort(so === 'cok' ? (a, b) => (YC[b] || [0])[0] - (YC[a] || [0])[0] : so === 'puan' ? (a, b) => (YC[b] || [0, 0])[1] - (YC[a] || [0, 0])[1] : so === 'ucuz' ? (a, b) => URUN[a][2] - URUN[b][2] : so === 'pahali' ? (a, b) => URUN[b][2] - URUN[a][2] : (a, b) => sk(b) - sk(a)).sort((a, b) => /* STOK_SON2 */ !URUN[a][4] - !URUN[b][4]);
   $('#grid').innerHTML = L.map((s) => card(s).replace('<div class="pr">', `${YC[s] ? `<div class="rt"><b>${'★'.repeat(Math.round(YC[s][1]))}</b> ${YC[s][1].toLocaleString('tr-TR')} · ${YC[s][0]} değerlendirme</div>` : ''}<div class="pr">`)).join('') || `<div class="nores"><b>${KK === 'ara' ? '“' + esc(QQ) + '” için sonuç bulunamadı.' : 'Bu filtrelere uyan ürün yok.'}</b><br>${KK === 'ara' ? 'Farklı bir kelime deneyin ya da kategorilere göz atın.' : 'Bir filtreyi kaldırmayı deneyin.'}</div>`;
-  const akt = [...['alt', 'marka', 'pk'].flatMap((k) => [...G[k]].map((v) => [k, v, v])), ...[...G.zaman].map((v) => ['zaman', v, v === 'bu' ? 'Bu ay ekilebilir' : 'Gelecek ay']), ...[...G.ay].map((v) => ['ay', v, AYN2[v - 1]]), ...(G.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(G.stok ? [['stok', '', 'Stoktakiler']] : []), ...(G.min !== '' || G.max !== '' ? [['fiyat', '', `${G.min || 0}–${G.max || '∞'} ₺`]] : [])];
+  const akt = [...['alt', 'marka', 'pk'].flatMap((k) => [...G[k]].map((v) => [k, v, v])), ...[...G.pr].map((v) => ['pr', v, aralikAd(v)]), ...[...G.zaman].map((v) => ['zaman', v, v === 'bu' ? 'Bu ay ekilebilir' : 'Gelecek ay']), ...[...G.ay].map((v) => ['ay', v, AYN2[v - 1]]), ...(G.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(G.stok ? [['stok', '', 'Stoktakiler']] : []), ...(G.min !== '' || G.max !== '' ? [['fiyat', '', `${G.min || 0}–${G.max || '∞'} ₺`]] : [])];
   $('#actF').innerHTML = akt.map(([k, v, l]) => `<button data-grk="${k}" data-grv="${esc(v)}">${esc(l)}</button>`).join('') + (akt.length ? '<button class="clr" data-grk="hepsi">Tümünü temizle</button>' : '');
   $('#nRes').textContent = L.length + ' ürün'; $('#fCnt').textContent = akt.length ? '(' + akt.length + ')' : ''; $('#fApply').textContent = L.length + ' ürünü göster';
   gF();
@@ -1125,7 +1159,7 @@ if (KK !== 'toprak' && KK !== 'gubre') {
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.gay) { G.ay.has(b.dataset.gay) ? G.ay.delete(b.dataset.gay) : G.ay.add(b.dataset.gay); gCiz(); }
     else if (b.dataset.gpr) { const [a, c] = b.dataset.gpr.split('-'); G.min = a; G.max = c; gCiz(); }
-    else if (b.dataset.grk) { const k = b.dataset.grk, v = b.dataset.grv; if (k === 'hepsi') { ['alt', 'marka', 'pk', 'zaman', 'ay'].forEach((x) => G[x].clear()); G.puan = 0; G.stok = false; G.min = G.max = ''; } else if (k === 'puan') G.puan = 0; else if (k === 'stok') G.stok = false; else if (k === 'fiyat') G.min = G.max = ''; else G[k].delete(v); gCiz(); } });
+    else if (b.dataset.grk) { const k = b.dataset.grk, v = b.dataset.grv; if (k === 'hepsi') { ['alt', 'marka', 'pk', 'zaman', 'ay', 'pr'].forEach((x) => G[x].clear()); G.puan = 0; G.stok = false; G.min = G.max = ''; } else if (k === 'puan') G.puan = 0; else if (k === 'stok') G.stok = false; else if (k === 'fiyat') G.min = G.max = ''; else G[k].delete(v); gCiz(); } });
   gCiz();
 }
 

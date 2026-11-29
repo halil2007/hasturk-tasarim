@@ -33,6 +33,10 @@
 
 
 
+
+
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -433,6 +437,10 @@
     .tabbar a.on { color: var(--g); }
     .tabbar svg { width: 22px; height: 22px; }
   }
+
+
+
+
 
 
 
@@ -1102,11 +1110,22 @@ function ac(mesaj) { const a = document.querySelector('.added'); if (a) a.style.
 function kapat() { document.body.classList.remove('dopen'); }
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const ILCE = { 'İstanbul': ['Bağcılar', 'Çatalca', 'Kadıköy', 'Üsküdar'], 'Ankara': ['Çankaya', 'Keçiören', 'Yenimahalle'], 'İzmir': ['Bornova', 'Karşıyaka', 'Konak'] };
+/* ADRES_LISTE: tüm Türkiye il / ilçe / mahalle (PTT posta kodu listesi); il seçilince yalnız o ilin listesi indirilir */
+const ILLER = [["01","Adana"],["02","Adıyaman"],["03","Afyonkarahisar"],["04","Ağrı"],["68","Aksaray"],["05","Amasya"],["06","Ankara"],["07","Antalya"],["75","Ardahan"],["08","Artvin"],["09","Aydın"],["10","Balıkesir"],["74","Bartın"],["72","Batman"],["69","Bayburt"],["11","Bilecik"],["12","Bingöl"],["13","Bitlis"],["14","Bolu"],["15","Burdur"],["16","Bursa"],["17","Çanakkale"],["18","Çankırı"],["19","Çorum"],["20","Denizli"],["21","Diyarbakır"],["81","Düzce"],["22","Edirne"],["23","Elazığ"],["24","Erzincan"],["25","Erzurum"],["26","Eskişehir"],["27","Gaziantep"],["28","Giresun"],["29","Gümüşhane"],["30","Hakkari"],["31","Hatay"],["76","Iğdır"],["32","Isparta"],["34","İstanbul"],["35","İzmir"],["46","Kahramanmaraş"],["78","Karabük"],["70","Karaman"],["36","Kars"],["37","Kastamonu"],["38","Kayseri"],["71","Kırıkkale"],["39","Kırklareli"],["40","Kırşehir"],["79","Kilis"],["41","Kocaeli"],["42","Konya"],["43","Kütahya"],["44","Malatya"],["45","Manisa"],["47","Mardin"],["33","Mersin"],["48","Muğla"],["49","Muş"],["50","Nevşehir"],["51","Niğde"],["52","Ordu"],["80","Osmaniye"],["53","Rize"],["54","Sakarya"],["55","Samsun"],["56","Siirt"],["57","Sinop"],["58","Sivas"],["63","Şanlıurfa"],["73","Şırnak"],["59","Tekirdağ"],["60","Tokat"],["61","Trabzon"],["62","Tunceli"],["64","Uşak"],["65","Van"],["77","Yalova"],["66","Yozgat"],["67","Zonguldak"]], ADRES = {};
+const adresAl = (k) => ADRES[k] || (ADRES[k] = fetch('/adres/' + k + '.json').then((r) => r.ok ? r.json() : Promise.reject(r.status)).catch((e) => { ADRES[k] = null; throw e; }));
+const sec = (ad) => `<option value="${String(ad).replace(/"/g, '&quot;')}">${ad}</option>`;
 $$('[data-il]').forEach((il) => {
-  const box = il.closest('.fg'), ilce = $('[data-ilce]', box), mah = $('[data-mah]', box);
-  il.onchange = () => { ilce.disabled = !il.value; ilce.innerHTML = '<option value="">Seçin</option>' + (ILCE[il.value] || ['Merkez']).map((x) => `<option>${x}</option>`).join(''); mah.disabled = true; mah.innerHTML = '<option value="">Önce ilçe seçin</option>'; };
-  ilce.onchange = () => { mah.disabled = !ilce.value; mah.innerHTML = '<option value="">Seçin</option>' + ['Merkez Mah.', 'Cumhuriyet Mah.', 'Atatürk Mah.'].map((x) => `<option>${x}</option>`).join(''); };
+  const box = il.closest('.fg'), ilce = $('[data-ilce]', box), mah = $('[data-mah]', box), pk = box.querySelector('[name$="posta"]');
+  il.innerHTML = '<option value="">Seçin</option>' + ILLER.map(([k, a]) => `<option value="${a}" data-k="${k}">${a}</option>`).join('');
+  let V = null;
+  il.onchange = async () => { mah.disabled = true; mah.innerHTML = '<option value="">Önce ilçe seçin</option>'; V = null;
+    if (!il.value) { ilce.disabled = true; ilce.innerHTML = '<option value="">Önce il seçin</option>'; return; }
+    ilce.disabled = true; ilce.innerHTML = '<option value="">Yükleniyor…</option>';
+    try { V = await adresAl(il.selectedOptions[0].dataset.k); ilce.innerHTML = '<option value="">Seçin</option>' + Object.keys(V).map(sec).join(''); ilce.disabled = false; }
+    catch (e) { ilce.innerHTML = '<option value="">Liste yüklenemedi, sayfayı yenileyin</option>'; } };
+  ilce.onchange = () => { const L = (V && V[ilce.value]) || []; mah.disabled = !L.length; mah.innerHTML = '<option value="">Seçin</option>' + L.map(([m, p]) => `<option value="${m.replace(/"/g, '&quot;')}" data-pk="${p}">${m}</option>`).join(''); };
+  mah.addEventListener('change', () => { const o = mah.selectedOptions[0]; if (pk && o && o.dataset.pk && !pk.dataset.elle) pk.value = o.dataset.pk; });
+  if (pk) pk.addEventListener('input', () => { pk.dataset.elle = pk.value ? '1' : ''; });
 });
 const v = (n) => ($(`[name="${n}"]`) || {}).value || '';
 const gorunur = (el) => el.offsetParent !== null;

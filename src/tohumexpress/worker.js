@@ -87,6 +87,8 @@ export default {
     if (p === '/kargonomi/webhook' && req.method === 'POST' && env.SIPARIS) return kargonomiWebhook(req, env);
     if (p === '/api/stok-bildirim') return stokBildirim(req, env, json);
     if (p === '/api/iletisim') return iletisimKaydet(req, env, json);
+    // Türkiye il/ilçe/mahalle listesi (ödeme sayfası): KV "adres:<plaka>" ve "adres:iller"
+    { const am = p.match(/^\/adres\/(iller|\d{2})\.json$/); if (am && env.SIPARIS) { const v = await env.SIPARIS.get('adres:' + am[1]); return v ? new Response(v, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }) : json({ hata: 'yok' }, 404); } }
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
