@@ -1,0 +1,6 @@
+{
+  "_aciklama": "Paket ürünler (set). Her paketin stoğu içindeki ürünlerden hesaplanır: içerikten biri bile tükenirse paket de tükenir. Satılan paket, içerikteki ürünlerin stoğundan düşülür. Seçenekli üründe 'ürün|seçenek' yazılır. İçerik ikas ürün açıklamalarındaki 'Set içeriği' listesinden eşlendi.",
+  "cilek-yetistirme-seti": [["arzuman-cilek-tohumu-100-adet", 1], ["hg-cilek-topragi|20 Lt", 1]],
+  "eylul-ayi-sebze-tohumu-seti-kislik-tohum": [["altinvadi-ispanak-tohumu-10-gr", 1], ["altinvadi-arapsaci-marul-tohumu-kivircik", 1], ["altinvadi-roka-tohumu-toros-iri-yaprak", 1], ["arzuman-helen-tere-tohumu-25-gr", 1], ["altinvadi-japon-beyazi-turp-tohumu", 1], ["altinvadi-toros-maydanozu-tohumu-10-gr", 1], ["altinvadi-pazi-tohumu-10-gr", 1], ["altinvadi-bezelye-tohumu-25-gr", 1]],
+  "ekim-ayi-sebze-tohumu-seti-6-cesit-kislik-tohum": [["altinvadi-ispanak-tohumu-10-gr", 1], ["altinvadi-tere-tohumu-10-gr", 1], ["altinvadi-roka-tohumu-toros-iri-yaprak", 1], ["altinvadi-arapsaci-marul-tohumu-kivircik", 1], ["altinvadi-findik-turpu-tohumu-toros-kirmizi", 1], ["altinvadi-bezelye-tohumu-25-gr", 1]]
+}
