@@ -477,6 +477,12 @@
   .about { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: start; }
   .about h2.t { font-size: 32px; margin: 0 0 18px; color: var(--g-dd); }
   .rich { font-size: 15.5px; color: #384239; }
+  .rich.clamp { max-height: 260px; overflow: hidden; position: relative; }
+  .rich.clamp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
+  .moreb { margin-top: 6px; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; height: 42px; padding: 0 20px; font-weight: 600; color: var(--g); font-size: 14.5px; }
+  .moreb:hover { border-color: var(--g); }
+  .moreb span { display: inline-block; transition: transform .2s; }
+  .moreb.on span { transform: rotate(180deg); }
   .rich h3 { font-size: 20px; color: var(--g-dd); margin: 28px 0 10px; }
   .rich ul { padding-left: 20px; } .rich li { margin: 8px 0; }
   .side-box { position: sticky; top: 140px; background: var(--cream); border-radius: 20px; padding: 20px 22px; }
@@ -627,12 +633,13 @@
     <div>
       <span class="eyb">Ürün hakkında</span>
       <h2 class="serif t">Altınvadi Köy Tipi Domates Tohumu 5 Gr</h2>
-      <div class="rich"><p><strong>Köy tipi domates</strong>, iri, yuvarlak ve ince kabuklu meyveleriyle bilinen geleneksel bir sofralık çeşittir. Sulu ve aromalı eti sayesinde kahvaltı ve salatada taze tüketilir; salça, sos ve konserve gibi kışlık hazırlıklarda da sık kullanılır.</p>
+      <div class="rich clamp" id="rich"><p><strong>Köy tipi domates</strong>, iri, yuvarlak ve ince kabuklu meyveleriyle bilinen geleneksel bir sofralık çeşittir. Sulu ve aromalı eti sayesinde kahvaltı ve salatada taze tüketilir; salça, sos ve konserve gibi kışlık hazırlıklarda da sık kullanılır.</p>
 <p>Paket 5 gram tohum içerir. Balkondaki geniş bir saksıdan küçük bir bahçeye, tarladaki sıralara kadar farklı ölçekte yetiştirmeye uygundur.</p>
 <h3>Kimler için uygun?</h3>
 <ul><li>Bahçesinde ya da tarlasında geleneksel lezzette domates yetiştirmek isteyenler</li><li>Kışlık salça ve konservesini kendi domatesinden yapmak isteyenler</li><li>Güneş alan balkonunda geniş ve derin saksıyla domates yetiştirmek isteyenler</li></ul>
 <h3>Yetiştirirken dikkat edilecekler</h3>
 <ul><li><strong>Güneş:</strong> Domates günde en az 6–8 saat doğrudan güneş almalıdır.</li><li><strong>Toprak:</strong> Organik maddece zengin, suyu iyi süzen bir toprak seçin; büyüme döneminde solucan gübresi gibi organik gübrelerle besleyin.</li><li><strong>Sulama:</strong> Toprağı düzenli olarak nemli tutun ama çamurlaştırmayın. Düzensiz sulama meyvede çatlamaya yol açabilir.</li><li><strong>Destek:</strong> Bitki boylandıkça sırık ya da askıyla destekleyin; iyi hava alan bitkide hastalık riski azalır.</li></ul></div>
+      <button class="moreb" id="moreb" hidden>Devamını gör <span>↓</span></button>
     </div>
     <aside class="side-box">
       <h3>Ürün özeti</h3>
@@ -737,6 +744,15 @@ document.querySelector('.nav.r').onclick = () => show(cur + 1);
 const q = document.querySelector('.qty input');
 document.querySelectorAll('.qty button').forEach((b, i) => b.onclick = () => { q.value = Math.max(1, (+q.value || 1) + (i ? 1 : -1)); });
 document.querySelector('#yb [data-m="' + (new Date().getMonth() + 1) + '"]').classList.add('cur');
+// Açıklama: uzunsa "Devamını gör"
+const rich = document.getElementById('rich'), moreb = document.getElementById('moreb');
+if (rich.scrollHeight > rich.clientHeight + 40) moreb.hidden = false; else rich.classList.remove('clamp');
+moreb.onclick = () => {
+  const acik = rich.classList.toggle('clamp') === false;
+  moreb.classList.toggle('on', acik);
+  moreb.firstChild.textContent = acik ? 'Daha az göster ' : 'Devamını gör ';
+  if (!acik) rich.scrollIntoView({ block: 'start', behavior: 'smooth' });
+};
 // Ücretsiz kargo çubuğu (taslakta sepette 100 TL'lik ürün varmış gibi başlar)
 const ESIK = 975, FIYAT = 85.0;
 let sepet = 100;
