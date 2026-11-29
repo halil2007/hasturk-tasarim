@@ -21,6 +21,18 @@
   // data-site="tarim": ikinci mağazanın verisi (public/tarim/: kendi ürünleri, fiyatları, ayar ve renkleri)
   var SITE_DIR = /^[a-z0-9-]+$/.test(ds.site || '') ? ds.site + '/' : '';
   var JSON_URL = ds.json || BASE + SITE_DIR + 'products.json';
+  // Tarım Dünyası ana sayfası: widget hazır olana kadar sitenin kendi ana sayfası görünmesin (ilk anda eski sayfa parlamasın).
+  // Yeni ana sayfa çizilince (ya da ayar kapalıysa / 4 sn içinde hazır olmazsa) bu gizleme kalkar; ?td-eski=1 ile hiç uygulanmaz.
+  try {
+    if (SITE_DIR && location.pathname.replace(/\/+$/, '') === '' && !/[?&]td-eski=1/.test(location.search)) {
+      var tdPre = document.createElement('style');
+      tdPre.id = 'tdh-pre';
+      tdPre.textContent = 'html.tdh-pre main{visibility:hidden!important}';
+      (document.head || document.documentElement).appendChild(tdPre);
+      document.documentElement.classList.add('tdh-pre');
+      setTimeout(function () { document.documentElement.classList.remove('tdh-pre'); }, 4000);
+    }
+  } catch (e) {}
   var MENU_URL = ds.menu === 'off' ? '' : (ds.menuJson || BASE + SITE_DIR + 'menu.json'); // ~5 KB: menü/ana ekran anında açılsın
   var STORE = (ds.store || location.origin).replace(/\/$/, '');
   // Mağaza dışı sayfa (ör. blog.hasturkgubre.com.tr; data-store mağazayı gösterir): panel, arama, Bilge Bey çalışır;
@@ -5491,13 +5503,14 @@
       try { ftKur(); } catch (e) {}
       try { tsKart(); } catch (e) {}
       try { ymKart(); } catch (e) {}
+      try { if (TD.bagli) tdKur(); } catch (e) {}
       if (!host || host.isConnected || !document.body) return;
       document.body.appendChild(host);
       uaErr('kutu silinmisti, geri takildi');
     }, 2000);
     var tasHash = function () { try { var th = decodeURIComponent(location.hash || '').match(/#tasarla=([A-Za-z0-9_.~\-]*)/); if (th) { loadLite().then(function () { if (CFG.tasarla) tasarAc(th[1]); }); try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} } } catch (e) {} };
     tasHash(); window.addEventListener('hashchange', tasHash);
-    loadLite().then(function () { evPage(); try { karKart(); } catch (e) {} try { ksKur(); } catch (e) {} try { ftKur(); } catch (e) {} try { tsKart(); } catch (e) {} try { ymKart(); } catch (e) {} try { ppKur(); } catch (e) {} });
+    loadLite().then(function () { evPage(); try { karKart(); } catch (e) {} try { ksKur(); } catch (e) {} try { ftKur(); } catch (e) {} try { tsKart(); } catch (e) {} try { ymKart(); } catch (e) {} try { ppKur(); } catch (e) {} try { tdSayfa(); } catch (e) {} });
     var later = function () { setTimeout(function () { idle(function () { prefetch('idle'); }, 4000); }, 1500); };
     if (!wideScreen() || slowNet()) return;
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
@@ -5963,6 +5976,253 @@
     var f = String((e && e.filename) || '');
     if (f.indexOf('pm-search') !== -1) uaErr('js ' + (e.message || '') + ' @' + (e.lineno || 0));
   });
+
+  // ---------------- Tarım Dünyası ana sayfası (config.tarim.json > anaSayfa) ----------------
+  // Yalnız Tarım Dünyası'nın ana sayfasında (data-site="tarim", adres "/") çizilir; HasTürk'te hiçbir şey yapmaz.
+  // Düzen: slayt, kategori kutuları, öne çıkan + Bilge Bey + karışım, güven şeridi, ürün rafları, üç adım, kategori listesi.
+  // Sitenin kendi ana sayfa içeriği (<main>) gizlenir, silinmez: ?td-eski=1 ile ya da config'de aktif:false ile geri gelir.
+  // Ürünler adresle verilir (stoksuz / olmayan atlanır); fiyatlar canlı veriden gelir. İçerik tamamen config'dedir.
+  var TD = { el: null, bagli: false, idx: null, slayt: 0, zaman: 0 };
+  function tdAyar() { var a = CFG && CFG.anaSayfa; return SITE_DIR && !OFFSITE && a && a.aktif !== false ? a : null; }
+  function tdAnaMi() { return location.pathname.replace(/\/+$/, '') === '' && !/[?&]td-eski=1/.test(location.search); }
+  function tdKaldir() {
+    if (TD.zaman) { clearInterval(TD.zaman); TD.zaman = 0; }
+    if (TD.el && TD.el.parentNode) TD.el.parentNode.removeChild(TD.el);
+    TD.el = null;
+    document.documentElement.classList.remove('tdh-on');
+  }
+  function tdUrun(slug) {
+    if (!DATA) return null;
+    if (!TD.idx) { TD.idx = {}; DATA.items.forEach(function (p) { TD.idx[p.s] = p; }); }
+    var p = TD.idx[slug];
+    return p && p.st ? p : null;
+  }
+  function tdLink(h) { return esc(pageHref(h || '/')); }
+  function tdKampanya(a) {
+    var k = a.kampanya, t = Date.now();
+    return k && t >= Date.parse(k.baslangic) && t <= Date.parse(k.bitis) ? k : null;
+  }
+  function tdKat(slug) {
+    if (!DATA) return null;
+    for (var i = 0; i < DATA.cats.length; i++) if (DATA.cats[i].s === slug) return DATA.cats[i];
+    return null;
+  }
+  var TD_OK = '<svg class="tdh-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  var TD_IK = {
+    kargo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM17.5 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z"/></svg>',
+    etiket: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/></svg>',
+    sohbet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg>',
+    filiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5zM12 14.5c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>',
+    sol: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+    sag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+  function tdFiyat(p) { return tl(price(p)); }
+  function tdUrunKart(slug) {
+    var p = tdUrun(slug);
+    if (!p) return '';
+    var off = p.d != null && p.p ? Math.round((1 - p.d / p.p) * 100) : 0, src = imgSrc(p.img, slowNet() ? 360 : 540);
+    return '<a class="tdh-pc" href="' + tdLink(p.s) + '"><span class="tdh-pi">' + (src ? '<img loading="lazy" decoding="async" alt="' + esc(p.n) + '" src="' + esc(src) + '">' : '') + (off >= 5 ? '<em>%' + off + ' indirim</em>' : '') + '</span>' +
+      '<span class="tdh-pn">' + esc(p.n) + '</span>' +
+      '<span class="tdh-pp"><b>' + tdFiyat(p) + '</b>' + (p.d != null ? '<s>' + tl(p.p) + '</s>' : '') + (p.multi ? '<small>başlayan fiyat</small>' : '') + '</span>' +
+      '<span class="tdh-pb">İncele</span></a>';
+  }
+  function tdRaf(r) {
+    var k = (r.urunler || []).map(tdUrunKart).filter(Boolean).slice(0, 6).join('');
+    if (DATA && !k) return '';
+    return '<section class="tdh-sec"><div class="tdh-w"><div class="tdh-bh"><div>' + (r.ust ? '<span class="tdh-ey">' + esc(r.ust) + '</span>' : '') + '<h2>' + esc(r.baslik || '') + '</h2></div>' +
+      (r.href ? '<a class="tdh-all" href="' + tdLink(r.href) + '">' + esc(r.hrefAd || 'Tümünü gör') + ' →</a>' : '') + '</div>' +
+      '<div class="tdh-rail">' + (k || '<i class="tdh-sk"></i><i class="tdh-sk"></i><i class="tdh-sk"></i><i class="tdh-sk"></i><i class="tdh-sk"></i>') + '</div></div></section>';
+  }
+  function tdSlayt(sl, i) {
+    var imgs = (sl.gorseller || []).map(function (g) {
+      var p = tdUrun(g);
+      if (!p) return '';
+      var src = imgSrc(p.img, 540);
+      return '<a class="tdh-sf" href="' + tdLink(p.s) + '" tabindex="-1">' + (src ? '<img alt="' + esc(p.n) + '" src="' + esc(src) + '">' : '') + '</a>';
+    }).join('');
+    var en = null;
+    (sl.fiyatUrunleri || []).forEach(function (g) { var p = tdUrun(g); if (p && (en == null || price(p) < en)) en = price(p); });
+    var fp = sl.foto ? tdUrun(sl.foto) : null, fsrc = fp ? imgSrc(fp.img, slowNet() ? 540 : 1080) : '', bn = sl.gorsel || null;
+    if (bn) fsrc = BASE + String(bn.d).replace(/^\//, '');
+    return '<div class="tdh-sl tdh-sl' + ((i % 4) + 1) + (i === 0 ? ' on' : '') + (fsrc ? ' tdh-fo' : '') + '" data-i="' + i + '"' + (bn && bn.bg ? ' style="background:linear-gradient(180deg,' + esc(bn.bg[0]) + ',' + esc(bn.bg[1]) + ')"' : '') + '>' + (fsrc ? '<div class="tdh-ph' + (bn ? ' tdh-bnr' : '') + '"><picture>' + (bn && bn.m ? '<source media="(max-width:760px)" srcset="' + esc(BASE + String(bn.m).replace(/^\//, '')) + '">' : '') + '<img alt="" src="' + esc(fsrc) + '"></picture></div>' : '') + '<div class="tdh-st"><span class="tdh-ey tdh-eyw">' + esc(sl.ust || '') + '</span><h2>' + esc(sl.baslik) + '</h2><p>' + esc(sl.metin || '') + '</p>' +
+      (en != null ? '<p class="tdh-from"><b>' + tl(en) + '</b>\'den başlayan fiyatlarla</p>' : '') +
+      '<a class="tdh-bw" href="' + tdLink(sl.href) + '">' + esc(sl.dugme) + ' →</a></div>' + (fsrc ? '' : '<div class="tdh-sg">' + (imgs || '') + '</div>') + '</div>';
+  }
+  function tdSlaytlar(a) {
+    var kp = tdKampanya(a), list = (a.slaytlar || []).slice();
+    if (kp && a.kampanyaSlayt) list.splice(Math.min(3, list.length), 0, { ust: kp.alt, baslik: kp.kisa, metin: a.kampanyaSlayt.metin, dugme: a.kampanyaSlayt.dugme, href: a.kampanyaSlayt.href, gorseller: a.kampanyaSlayt.gorseller, fiyatUrunleri: [] });
+    if (!list.length) return '';
+    return '<section class="tdh-hero"><div class="tdh-w"><div class="tdh-slides" aria-roledescription="carousel">' + list.map(tdSlayt).join('') +
+      '<button type="button" class="tdh-nv tdh-pv" data-nav="-1" aria-label="Önceki">' + TD_IK.sol + '</button><button type="button" class="tdh-nv tdh-nx" data-nav="1" aria-label="Sonraki">' + TD_IK.sag + '</button>' +
+      '<div class="tdh-dots">' + list.map(function (x, i) { return '<button type="button" data-go="' + i + '" class="' + (i === 0 ? 'on' : '') + '" aria-label="' + (i + 1) + '. slayt"></button>'; }).join('') + '</div></div></div></section>';
+  }
+  function tdKutular(a) {
+    var k = a.kutular || [];
+    return '<section class="tdh-sec tdh-tl"><div class="tdh-w"><div class="tdh-tiles">' + k.map(function (x) {
+      var p = tdUrun(x.urun), src = p ? imgSrc(p.img, 360) : '', c = tdKat((x.href || '').replace(/^\//, '')), n = c && c.k ? c.k : 0;
+      return '<a class="tdh-tile" href="' + tdLink(x.href) + '"><span class="tdh-tim">' + (src ? '<img loading="lazy" decoding="async" alt="" src="' + esc(src) + '">' : '') + '</span><b>' + esc(x.ad) + '</b>' + (n ? '<small>' + n + ' ürün</small>' : '') + '</a>';
+    }).join('') + '</div></div></section>';
+  }
+  function tdYan(a) {
+    var of = [].concat(a.oneCikan || []), mx = a.karisim, by = a.yardim;
+    var sol = '', ok = 0;
+    of.forEach(function (o, i) {
+      var p = tdUrun(o.urun);
+      if (!p) return;
+      var src = imgSrc(p.img, 540), off = p.d != null && p.p ? Math.round((1 - p.d / p.p) * 100) : 0;
+      sol += '<div class="tdh-fs' + (ok === 0 ? ' on' : '') + '" data-f="' + ok + '">' +
+        '<div class="tdh-ft"><span class="tdh-tag">' + esc(o.ust || 'Öne çıkan') + '</span><h3>' + esc(p.n) + '</h3>' +
+        '<ul class="tdh-fl">' + (o.maddeler || []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+        '<div class="tdh-fp"><b>' + tdFiyat(p) + '</b>' + (p.d != null ? '<s>' + tl(p.p) + '</s>' : '') + (off >= 5 ? '<em>%' + off + ' indirim</em>' : '') + '</div>' +
+        '<a class="tdh-bp" href="' + tdLink(p.s) + '">Ürüne git →</a></div>' +
+        '<a class="tdh-fi" href="' + tdLink(p.s) + '" tabindex="-1">' + (src ? '<img alt="' + esc(p.n) + '" src="' + esc(src) + '">' : '') + '</a></div>';
+      ok++;
+    });
+    if (ok) sol = '<div class="tdh-feat">' + sol + (ok > 1 ? '<div class="tdh-fd">' + Array.apply(null, Array(ok)).map(function (x, i) { return '<button type="button" data-fgo="' + i + '" class="' + (i === 0 ? 'on' : '') + '" aria-label="' + (i + 1) + '. ürün"></button>'; }).join('') + '</div>' : '') + '</div>';
+    else if (!DATA) sol = '<div class="tdh-feat"><i class="tdh-sk"></i></div>';
+    var sag = '';
+    if (by) {
+      sag += '<div class="tdh-ask"><div class="tdh-bub tdh-me">' + esc(by.soru) + '</div><div class="tdh-bub tdh-bot"><b>Bilge Bey</b>' + esc(by.cevap) + '</div>' +
+        '<h3>' + esc(by.baslik) + '</h3><a class="tdh-lk" href="' + tdLink('/') + '" data-sekme="ak">' + esc(by.dugme) + ' →</a></div>';
+    }
+    if (mx) {
+      sag += '<div class="tdh-calc"><ul>' + (mx.malzemeler || []).slice(0, 3).map(function (m) { return '<li><span><i style="background:' + esc(m.renk) + '"></i>' + esc(m.ad) + '</span><em>Sen seç</em></li>'; }).join('') + '<li><span>Fiyat</span><em class="tdh-live">Anında hesaplanır</em></li></ul>' +
+        '<h3>' + esc(mx.baslik) + '</h3><a class="tdh-lk" href="' + tdLink(mx.href) + '" data-sekme="mix">' + esc(mx.dugme) + ' →</a></div>';
+    }
+    return '<section class="tdh-sec"><div class="tdh-w tdh-two">' + sol + '<div class="tdh-col">' + sag + '</div></div></section>';
+  }
+  function tdSerit(a) {
+    var kp = tdKampanya(a), it = (a.guven || []).slice();
+    if (kp) it.splice(1, 0, { ik: 'etiket', b: kp.kisa, t: kp.alt });
+    return '<div class="tdh-w"><ul class="tdh-trust">' + it.slice(0, 4).map(function (x) {
+      return '<li>' + (TD_IK[x.ik] || '') + '<span><b>' + esc(x.b) + '</b><small>' + esc(x.t) + '</small></span></li>';
+    }).join('') + '</ul></div>';
+  }
+  function tdHtml(a) {
+    var raflar = a.raflar || [], ad = a.adimlar;
+    var s = tdSlaytlar(a) + tdKutular(a) + tdYan(a) + tdSerit(a);
+    s += raflar[0] ? tdRaf(raflar[0]) : '';
+    s += raflar[1] ? tdRaf(raflar[1]) : '';
+    s += raflar[2] ? tdRaf(raflar[2]) : '';
+    if (ad) {
+      s += '<section class="tdh-sec"><div class="tdh-w"><div class="tdh-bh"><div><span class="tdh-ey">' + esc(ad.ust || '') + '</span><h2>' + esc(ad.baslik || '') + '</h2></div></div><div class="tdh-steps">' +
+        (ad.adimlar || []).map(function (c, i) { return '<div class="tdh-step"><i>' + (i + 1) + '</i><b>' + esc(c.ad) + '</b><span>' + esc(c.metin) + '</span></div>'; }).join('') + '</div></div></section>';
+    }
+    s += raflar[3] ? tdRaf(raflar[3]) : '';
+    s += '<section class="tdh-sec tdh-idx"><div class="tdh-w"><div class="tdh-bh"><div><h2>Tüm kategoriler</h2></div></div><ul class="tdh-cats">' +
+      (a.kategoriler || []).map(function (k) { return '<li><a href="' + tdLink(k.href) + '">' + esc(k.ad) + '</a></li>'; }).join('') + '</ul></div></section>';
+    return s;
+  }
+  var TD_CSS = '#tdh{--ink:#14231a;--g:#1e5622;--p:#2d7a31;--a:#e07b1a;--soft:#f3f7f1;--line:#e3eadf;--mut:#5b6b60;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}' +
+    '#tdh *{box-sizing:border-box}#tdh a{color:inherit;text-decoration:none}#tdh h2,#tdh h3{font-family:inherit;margin:0;letter-spacing:-.02em;color:var(--ink)}#tdh p,#tdh ul{margin:0;padding:0}#tdh li{list-style:none}#tdh button{font-family:inherit}' +
+    '#tdh a:focus-visible,#tdh button:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}#tdh ::selection{background:var(--p);color:#fff}' +
+    '.tdh-w{max-width:1840px;margin:0 auto;padding:0 clamp(14px,3.2vw,60px)}.tdh-sec{padding:44px 0 0}' +
+    '.tdh-hero{padding:18px 0 0}.tdh-slides{position:relative;border-radius:24px;overflow:hidden;min-height:470px;background:var(--g)}' +
+    '.tdh-sl{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;padding:0 90px;color:#fff;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}.tdh-sl.on{opacity:1;visibility:visible}' +
+    '.tdh-sl1{background:linear-gradient(120deg,#1b4d21,#2d7a31)}.tdh-sl2{background:linear-gradient(120deg,#17483a,#2a7a5a)}.tdh-sl3{background:linear-gradient(120deg,#2b4a17,#4f7f2c)}.tdh-sl4{background:linear-gradient(120deg,#1d3f2a,#35764a)}' +
+        '#tdh .tdh-st h2{color:#fff;font-size:clamp(30px,3.7vw,50px);line-height:1.08;font-weight:800}#tdh .tdh-st p{color:rgba(255,255,255,.9);font-size:17px;margin-top:14px;max-width:30em}#tdh .tdh-st .tdh-from{color:#fff;font-size:16px;margin-top:14px}#tdh .tdh-from b{color:#ffd27a;font-size:24px}' +
+    '.tdh-ey{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin-bottom:6px}#tdh .tdh-eyw{color:#ffd27a;margin-bottom:14px}.tdh-ey:before{content:"";display:inline-block;width:22px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}' +
+    '#tdh .tdh-bw{display:inline-flex;margin-top:24px;background:#fff;color:var(--ink);font-weight:700;padding:14px 24px;border-radius:10px;transition:background .2s,transform .2s}#tdh .tdh-bw:hover{background:#ffd27a;transform:translateY(-2px)}' +
+    '.tdh-sg{display:flex;gap:18px;justify-content:center;align-items:center}.tdh-sf{display:block;width:min(240px,42%);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.28)}.tdh-sf:nth-child(2){margin-top:44px}.tdh-sf img{width:100%;height:100%;object-fit:contain;display:block}' +
+    '.tdh-ph{position:absolute;top:0;right:0;bottom:0;width:56%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}#tdh .tdh-ph img{width:100%;height:100%;object-fit:cover;display:block}#tdh .tdh-bnr img{width:auto;height:100%;margin-left:auto}.tdh-fo .tdh-st{position:relative;z-index:1}.tdh-ph.tdh-bnr{width:auto;aspect-ratio:1500/976;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}.tdh-bnr picture{display:block;height:100%}.tdh-bnr img{height:100%;width:auto}' +
+    '.tdh-nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:3;transition:transform .2s}.tdh-nv:hover{transform:translateY(-50%) scale(1.08)}.tdh-nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.tdh-pv{left:14px}.tdh-nx{right:14px}' +
+    '.tdh-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:9px;z-index:3}.tdh-dots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:width .25s,background .25s}.tdh-dots button.on{width:30px;background:#fff}' +
+    '.tdh-tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}.tdh-tile{display:flex;flex-direction:column;border-radius:16px;background:var(--soft);padding:10px 10px 14px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.tdh-tile:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(30,86,34,.16)}' +
+    '.tdh-tim{display:block;aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:10px}.tdh-tim img{width:100%;height:100%;object-fit:contain;display:block}.tdh-tile b{font-size:14.5px;line-height:1.25}.tdh-tile small{color:var(--mut);font-size:12.5px}' +
+    '.tdh-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:stretch}.tdh-feat{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:400px}' +
+    '.tdh-fs{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.tdh-fs.on{opacity:1;visibility:visible}' +
+    '.tdh-ft{padding:38px 16px 54px 38px;display:flex;flex-direction:column;justify-content:center;gap:14px}.tdh-tag{align-self:flex-start;background:var(--p);color:#fff;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:.02em}#tdh .tdh-ft h3{font-size:clamp(22px,2.3vw,30px);line-height:1.15;font-weight:800}' +
+    '#tdh .tdh-fl{display:flex;flex-direction:column;gap:6px}#tdh .tdh-fl li{position:relative;padding-left:24px;color:var(--mut);font-size:14.5px}#tdh .tdh-fl li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--p);border-bottom:2.5px solid var(--p);transform:rotate(-45deg)}' +
+    '.tdh-fp{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-variant-numeric:tabular-nums}.tdh-fp b{font-size:30px;color:var(--g);letter-spacing:-.02em}.tdh-fp s{color:var(--mut)}.tdh-fp em{font-style:normal;background:var(--a);color:#fff;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}' +
+    '#tdh .tdh-bp{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;background:var(--p);color:#fff;font-weight:700;padding:13px 24px;border-radius:10px;transition:background .2s,transform .2s}#tdh .tdh-bp:hover{background:var(--g);transform:translateY(-2px)}' +
+    '.tdh-fi{display:block;position:relative;background:#fff;margin:14px 14px 14px 0;border-radius:16px;overflow:hidden}.tdh-fi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}' +
+    '.tdh-fd{position:absolute;left:38px;bottom:20px;display:flex;gap:8px;z-index:2}.tdh-fd button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#c3d2bf;cursor:pointer;transition:width .25s,background .25s}.tdh-fd button.on{width:28px;background:var(--p)}' +
+    '.tdh-col{display:grid;grid-template-rows:auto 1fr;gap:18px}.tdh-ask{background:#14663a;color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}.tdh-bub{max-width:92%;font-size:13.5px;line-height:1.4;padding:9px 13px;border-radius:12px;color:var(--ink)}.tdh-me{align-self:flex-end;background:#dcf8c6}.tdh-bot{background:#fff}.tdh-bot b{display:block;color:var(--p);font-size:12.5px;margin-bottom:2px}' +
+    '#tdh .tdh-ask h3,#tdh .tdh-calc h3{color:#fff;font-size:20px;font-weight:800;line-height:1.2;margin-top:6px}#tdh .tdh-lk{font-weight:700;color:#fff;border-bottom:2px solid rgba(255,255,255,.5);align-self:flex-start;transition:border-color .2s}#tdh .tdh-lk:hover{border-color:#fff}' +
+    '.tdh-calc{background:var(--g);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}#tdh .tdh-calc ul{background:#fff;color:var(--ink);border-radius:12px;padding:4px 14px}.tdh-calc li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.tdh-calc li:last-child{border:0}.tdh-calc li span{display:flex;align-items:center;gap:9px;color:var(--mut)}.tdh-calc i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.tdh-calc em{font-style:normal;font-weight:700}.tdh-live{color:var(--p)}.tdh-live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--p);margin-right:6px}' +
+    '#tdh .tdh-trust{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:16px;margin-top:28px}.tdh-trust li{display:flex;align-items:center;gap:14px;padding:18px 22px;border-left:1px solid var(--line)}.tdh-trust li:first-child{border:0}.tdh-trust svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#fff;color:var(--p);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.tdh-trust b{display:block;font-size:14.5px;line-height:1.25}.tdh-trust small{display:block;color:var(--mut);font-size:12.5px}' +
+    '.tdh-bh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}#tdh .tdh-bh h2{font-size:clamp(26px,2.8vw,36px);line-height:1.1;font-weight:800}#tdh .tdh-all{font-weight:700;color:var(--p);font-size:14.5px;white-space:nowrap}#tdh .tdh-all:hover{text-decoration:underline}' +
+    '.tdh-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.tdh-rail>.tdh-pc:nth-child(n+6){display:none}@media(min-width:1500px){.tdh-rail{grid-template-columns:repeat(6,minmax(0,1fr))}.tdh-rail>.tdh-pc:nth-child(n+6){display:flex}.tdh-slides{min-height:540px}}.tdh-pc{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:16px;padding:10px 10px 12px;box-shadow:0 1px 10px rgba(20,35,26,.09);transition:box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1);min-width:0}.tdh-pc:hover{box-shadow:0 10px 26px rgba(20,35,26,.16);transform:translateY(-3px)}' +
+    '.tdh-pi{position:relative;display:block;aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden}.tdh-pi img{width:100%;height:100%;object-fit:contain;display:block}.tdh-pi em{position:absolute;left:8px;top:8px;background:var(--a);color:#fff;font-style:normal;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}' +
+    '.tdh-pn{font-size:13.5px;line-height:1.35;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;padding:0 4px}.tdh-pp{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:2px 8px;font-variant-numeric:tabular-nums}.tdh-pp b{font-size:18px;color:var(--g)}.tdh-pp s{color:var(--mut);font-size:13px}.tdh-pp small{color:var(--mut);font-size:12px;width:100%;text-align:center}' +
+    '.tdh-pb{margin-top:auto;text-align:center;background:var(--p);color:#fff;font-weight:700;padding:10px;border-radius:10px;transition:background .2s}.tdh-pc:hover .tdh-pb{background:var(--g)}' +
+    '.tdh-sk{display:block;height:300px;border-radius:16px;background:linear-gradient(90deg,#eef3ec,#fff,#eef3ec);background-size:200% 100%;animation:tdhsk 1.4s infinite}@keyframes tdhsk{to{background-position:-200% 0}}' +
+    '.tdh-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tdh-step{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:16px;padding:24px}.tdh-step i{width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;margin-bottom:6px}.tdh-step b{font-size:17px}.tdh-step span{color:var(--mut)}' +
+    '.tdh-idx{padding-bottom:64px}.tdh-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}.tdh-cats a{display:flex;justify-content:space-between;padding:14px 2px;border-top:1px solid var(--line);font-weight:600;transition:color .2s,padding .2s}.tdh-cats a:hover{color:var(--p);padding-left:8px}' +
+    'html.tdh-on main{display:none!important}' +
+    '@media(prefers-reduced-motion:reduce){.tdh-sl{transition:none}}' +
+    '@media(max-width:1100px){.tdh-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tdh-rail{grid-template-columns:repeat(3,minmax(0,1fr))}.tdh-two{grid-template-columns:1fr}#tdh .tdh-trust{grid-template-columns:repeat(2,1fr)}.tdh-trust li:nth-child(3){border-left:0}.tdh-cats{grid-template-columns:repeat(2,1fr)}}' +
+    '@media(max-width:760px){.tdh-w{padding:0 14px}.tdh-hero{padding-top:12px}.tdh-slides{min-height:620px;border-radius:22px}#tdh .tdh-bnr img{object-position:50% 0}.tdh-sl{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:end;gap:6px;padding:26px 22px 52px}.tdh-sg{order:-1;justify-content:center;gap:12px;margin-bottom:10px}.tdh-sf{width:42%;aspect-ratio:1}.tdh-sf:nth-child(2){margin-top:0}.tdh-sf:nth-child(n+3){display:none}.tdh-nv{display:none}#tdh .tdh-st p{font-size:15.5px;margin-top:10px}#tdh .tdh-st h2{font-size:30px}' +
+    '.tdh-fo .tdh-ph,.tdh-ph.tdh-bnr{inset:0;width:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}.tdh-fo .tdh-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,12,0) 20%,rgba(8,30,12,.55) 55%,rgba(8,30,12,.94) 100%)}.tdh-fo{align-content:end}' +
+    '.tdh-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tdh-tile{padding:8px 8px 12px}.tdh-tim{aspect-ratio:1.15;margin-bottom:8px}.tdh-feat{min-height:0}.tdh-fs{position:relative;display:none;grid-template-columns:1fr;opacity:1;visibility:visible}.tdh-fs.on{display:grid}.tdh-fi{order:-1;margin:12px 12px 0;aspect-ratio:1;min-height:0}.tdh-ft{padding:18px 20px 52px}.tdh-fd{left:20px}' +
+    '.tdh-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tdh-rail>.tdh-pc:nth-child(n+5){display:none}.tdh-steps{grid-template-columns:1fr}.tdh-bh{flex-direction:column;align-items:flex-start;gap:8px}.tdh-sec{padding-top:34px}#tdh .tdh-trust{grid-template-columns:1fr}.tdh-trust li{padding:14px 16px;border-left:0;border-top:1px solid var(--line)}.tdh-trust li:first-child{border-top:0}.tdh-pn{font-size:13px}.tdh-cats{grid-template-columns:1fr 1fr}}';
+  function tdSlaytGit(el, i) {
+    var sl = el.querySelectorAll('.tdh-sl'), dt = el.querySelectorAll('.tdh-dots button');
+    if (!sl.length) return;
+    TD.slayt = (i + sl.length) % sl.length;
+    for (var k = 0; k < sl.length; k++) { sl[k].classList.toggle('on', k === TD.slayt); if (dt[k]) dt[k].classList.toggle('on', k === TD.slayt); }
+  }
+  function tdOneGit(el, i) {
+    var fs = el.querySelectorAll('.tdh-fs'), dt = el.querySelectorAll('.tdh-fd button');
+    if (!fs.length) return;
+    TD.one = (i + fs.length) % fs.length;
+    for (var k = 0; k < fs.length; k++) { fs[k].classList.toggle('on', k === TD.one); if (dt[k]) dt[k].classList.toggle('on', k === TD.one); }
+  }
+  function tdKur() {
+    var a = tdAyar();
+    if (!a || !tdAnaMi()) { if (TD.el) tdKaldir(); return; }
+    if (TD.el && TD.el.isConnected) return;
+    var main = document.querySelector('main');
+    if (!main || !main.parentNode) return;
+    if (!document.getElementById('tdh-font')) {
+      var f = document.createElement('link');
+      f.id = 'tdh-font'; f.rel = 'stylesheet';
+      f.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(f);
+    }
+    var el = document.createElement('div');
+    el.id = 'tdh';
+    el.innerHTML = '<style>' + TD_CSS + '</style><div id="tdh-in"></div>';
+    main.parentNode.insertBefore(el, main);
+    TD.el = el; TD.slayt = 0;
+    document.documentElement.classList.add('tdh-on');
+    tdPreKaldir();
+    var ciz = function () {
+      try { el.querySelector('#tdh-in').innerHTML = tdHtml(a); tdSlaytGit(el, TD.slayt); tdOneGit(el, TD.one || 0); } catch (e) { uaErr('anasayfa ' + (e && e.message || e)); tdKaldir(); }
+    };
+    ciz();
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-sekme],[data-nav],[data-go],[data-fgo]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-fgo')) { tdOneGit(el, Number(t.getAttribute('data-fgo'))); return; }
+      if (t.hasAttribute('data-nav')) { tdSlaytGit(el, TD.slayt + Number(t.getAttribute('data-nav'))); return; }
+      if (t.hasAttribute('data-go')) { tdSlaytGit(el, Number(t.getAttribute('data-go'))); return; }
+      var sk = t.getAttribute('data-sekme');
+      if (sk === 'mix' && !(tabOk('mix') && sekmeAcik())) return; // sekme kapalıysa bağlantı normal açılır
+      e.preventDefault();
+      try { open('', sk); } catch (x) {}
+    });
+    var dur = false;
+    el.addEventListener('mouseenter', function () { dur = true; });
+    el.addEventListener('mouseleave', function () { dur = false; });
+    if (TD.zaman) clearInterval(TD.zaman);
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!rm) TD.zaman = setInterval(function () { if (!dur && !document.hidden && TD.el === el) { tdSlaytGit(el, TD.slayt + 1); if (TD.slayt % 2 === 0) tdOneGit(el, (TD.one || 0) + 1); } }, 6500);
+    if (!DATA) load().then(function () { if (TD.el === el) { TD.idx = null; ciz(); } }).catch(function () { if (TD.el === el) tdKaldir(); });
+  }
+  function tdPreKaldir() { try { document.documentElement.classList.remove('tdh-pre'); } catch (e) {} }
+  function tdSayfa() {
+    if (!tdAyar() || !tdAnaMi()) tdPreKaldir();
+    if (!TD.bagli) {
+      TD.bagli = true;
+      ['pushState', 'replaceState'].forEach(function (n) {
+        var o = history[n];
+        history[n] = function () { var r = o.apply(this, arguments); setTimeout(function () { try { tdKur(); } catch (e) {} }, 0); return r; };
+      });
+      window.addEventListener('popstate', function () { try { tdKur(); } catch (e) {} });
+    }
+    tdKur();
+  }
 
   // ---------------- Kampanya penceresi (config.json > popup) ----------------
   // Belirli tarihler arasında, ziyaretçiye kampanya boyunca TOPLAM BİR KEZ gösterilen duyuru: görsel + başlık + kısa metin + düğme.
