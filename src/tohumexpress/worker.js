@@ -192,7 +192,7 @@ async function isle(req, env, ctx) {
     else if (/^\/[a-z0-9-]{3,}$/.test(p) && !F[p + '.html']) { K = await katalogOku(env); if (K[p.slice(1)] && K[p.slice(1)].yeni && K[p.slice(1)].aktif !== false) p = '/tohumexpress-urun.html'; }
     if (!F[p] && F[p + '.html']) p = p + '.html';
     const f = F[p];
-    const foto = p.startsWith('/tohumexpress-foto/');
+    const foto = p.startsWith('/tohumexpress-foto/') || /^\/tv-[a-f0-9]{12}\.js$/.test(p); // ortak veri dosyası adı içeriğe göre değişir: uzun önbellek
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
@@ -230,7 +230,7 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE))); }
+    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE, acik))); }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];

@@ -9,7 +9,7 @@
 #   CLOUDFLARE_API_TOKEN=... python3 scripts/tohumexpress-taslak-yayinla.py
 #   (Claude Code bulut oturumunda anahtar ağ katmanından gelir; CLOUDFLARE_API_TOKEN=proxy-injected yeterli)
 #   --yerel <klasör> : yayınlamadan worker.mjs üretir (yerel sınama için)
-import base64, json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, base64, json, os, re, shutil, subprocess, sys, tempfile
 
 HESAP = 'b2b24cfb7e9f7306c5b8f438c49c9bb1'
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -62,7 +62,36 @@ def dosyalar():
         for f in sorted(os.listdir(ub)):
             ext = os.path.splitext(f)[1]
             if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, open(os.path.join(ub, f), encoding='utf-8').read()]
+    ortak_veri(out)
     return out
+
+# Sayfa hızı: her sayfada aynen tekrar eden büyük veri sabitleri (ürün listesi, seçenekler, görseller…) tek bir ortak dosyaya alınır.
+# Dosya adı içeriğin özetidir (/tv-<özet>.js) ve tarayıcıda uzun süre saklanır; sayfada yerine window.__TV["…"] kalır.
+def ortak_veri(out):
+    dec = json.JSONDecoder(); V = {}
+    desen = re.compile(r'((?:const|let|var)\s+[A-Za-z_][A-Za-z0-9_]*\s*=\s*|Object\.assign\(URUN,\s*)(?=[\[{])')
+    for yol, (tur, ikili, h) in list(out.items()):
+        if ikili or not yol.endswith('.html') or re.search(r'panel|eposta', yol): continue
+        parca, son, degisti = [], 0, False
+        for m in desen.finditer(h):
+            i = m.end()
+            if i < son: continue
+            try: deger, j = dec.raw_decode(h, i)
+            except ValueError: continue
+            if j - i < 3000: continue
+            metin = h[i:j]; k = hashlib.sha1(metin.encode()).hexdigest()[:10]; V[k] = metin
+            parca.append(h[son:i] + 'window.__TV["' + k + '"]'); son = j; degisti = True
+        if not degisti: continue
+        h = ''.join(parca) + h[son:]
+        out[yol] = [tur, ikili, h]
+    if not V: return
+    js = 'window.__TV={' + ','.join(json.dumps(k) + ':' + v for k, v in sorted(V.items())) + '};'
+    ad = '/tv-' + hashlib.sha1(js.encode()).hexdigest()[:12] + '.js'
+    out[ad] = [TUR['.js'], 0, js]
+    for yol, (tur, ikili, h) in list(out.items()):
+        if yol.endswith('.html') and 'window.__TV["' in h:
+            out[yol] = [tur, ikili, h.replace('<head>', '<head>\n<script src="' + ad + '"></script>', 1)]
+    print('ortak veri:', ad, len(js) // 1024, 'KB,', len(V), 'parça')
 
 def urunler():
     s = open(os.path.join(TASLAK, 'tohumexpress-ana-sayfa.html'), encoding='utf-8').read()

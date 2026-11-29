@@ -269,9 +269,21 @@ export async function stokDus(env, kalemler, BASE, yon = -1) {
 
 // Sayfaya eklenecek canlı katman
 // Sayfaya giden katman: paket ürünlerin stoğu içindekilerden hesaplanıp eklenir (vitrin ile ödeme aynı durumu görür)
-export function canliKatman(K, BASE) {
-  const O = { ...K }, P = new Set([...Object.keys(BASE.paket || {}), ...Object.keys(K).filter((k) => K[k] && K[k].paket && K[k].paket.length)]);
-  for (const s of P) { if (!paketi(s, BASE, K)) continue; const u = urunDisa(s, BASE, K); if (u) O[s] = { ...(K[s] || {}), stok: u.variants[0].in_stock ? 1 : 0 }; }
+// Sayfa hızı: sayfaya yalnız vitrinin kullandığı alanlar gider; açıklama ve galeri yalnız açık olan ürün sayfasında (tam = slug)
+const VITRIN = ['ad', 'marka', 'fiyat', 'eski', 'stok', 'img', 'kategori', 'aktif', 'yeni', 'secenekTip'];
+// Seçenekler sıkıştırılır: [değer, fiyat, eski, var(1/0), görsel, sku]; sayfadaki (VARY) görselle aynıysa görsel gönderilmez, boş sonlar kırpılır.
+function vitrinAlanlari(c, tam, V) {
+  const o = {}; for (const k of VITRIN) if (c[k] !== undefined) o[k] = c[k];
+  if (c.secenekler) { const eskiG = {}; for (const r of (V && V.v) || []) eskiG[r[0]] = r[4];
+    o.v = c.secenekler.map((x) => { const a = [x.deger, +x.fiyat || 0, x.eski == null ? null : +x.eski, (x.stok != null ? x.stok > 0 : x.var) ? 1 : 0, x.img && x.img !== eskiG[x.deger] ? x.img : '', x.sku || ''];
+      while (a.length > 4 && a[a.length - 1] === '') a.pop(); return a; }); }
+  if (tam) { if (c.aciklama) o.aciklama = c.aciklama; if (c.galeri) o.galeri = c.galeri; }
+  return o;
+}
+export function canliKatman(K, BASE, tam) {
+  const O = {}; for (const s of Object.keys(K)) { const c = K[s]; if (c && typeof c === 'object') O[s] = vitrinAlanlari(c, s === tam, (BASE.vary || {})[s]); }
+  const P = new Set([...Object.keys(BASE.paket || {}), ...Object.keys(K).filter((k) => K[k] && K[k].paket && K[k].paket.length)]);
+  for (const s of P) { if (!paketi(s, BASE, K)) continue; const u = urunDisa(s, BASE, K); if (u) O[s] = { ...(O[s] || {}), stok: u.variants[0].in_stock ? 1 : 0 }; }
   return O;
 }
 export const canliBetik = (K) => '<script>window.CANLI=' + JSON.stringify(K).replace(/</g, '\\u003c') + ';</script>';

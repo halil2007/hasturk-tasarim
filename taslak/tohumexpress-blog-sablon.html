@@ -852,7 +852,8 @@ const KAT_C = {}, ACK_C = {};
     const u = URUN[s] || (URUN[s] = [c.ad || s, c.marka || '', c.fiyat || 0, null, 0, c.img || '']);
     if (c.ad) u[0] = c.ad; if (c.marka !== undefined) u[1] = c.marka; if (c.fiyat != null) u[2] = +c.fiyat; if (c.eski !== undefined) u[3] = c.eski; if (c.img) u[5] = c.img;
     if (c.stok != null) u[4] = c.stok > 0 ? 1 : 0;
-    if (c.secenekler) { VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.secenekler.map((x) => [x.deger, +x.fiyat, x.eski == null ? null : +x.eski, (x.stok != null ? x.stok > 0 : x.var) ? 1 : 0, x.img || u[5], x.sku || '']) }; }
+    if (c.v) { const eg = {}; ((VARY[s] && VARY[s].v) || []).forEach((r) => { eg[r[0]] = r[4]; }); VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.v.map((x) => [x[0], +x[1], x[2] == null ? null : +x[2], x[3] ? 1 : 0, x[4] || eg[x[0]] || u[5], x[5] || '']) }; }
+    else if (c.secenekler) { VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.secenekler.map((x) => [x.deger, +x.fiyat, x.eski == null ? null : +x.eski, (x.stok != null ? x.stok > 0 : x.var) ? 1 : 0, x.img || u[5], x.sku || '']) }; }
     if (c.galeri && c.galeri.length) GAL[s] = c.galeri;
     if (c.kategori) KAT_C[s] = c.kategori;
     if (c.aciklama) ACK_C[s] = c.aciklama;
