@@ -19,12 +19,9 @@ NS = 'bbb7fc66714d485d868ba1fcfde25a30'
 API = f'https://api.cloudflare.com/client/v4/accounts/{HESAP}/storage/kv/namespaces/{NS}'
 IMG = re.compile(r'https://cdn\.myikas\.com/images/([0-9a-f-]{36}/[0-9a-f-]{36})/image_\d+\.webp$')
 
-ALT = [  # ikas kategori yolu → (ana kategori, alt kategori)
-    ('İlaçlama Pompaları', 'ekipman', 'İlaçlama Pompaları'), ('Bahçe El Aletleri', 'ekipman', 'Bahçe El Aletleri'),
-    ('Budama', 'ekipman', 'Budama ve Kesme Aletleri'), ('Ayırıcı', 'ekipman', 'Çim ve Bahçe Ayırıcıları'),
-    ('Sulama', 'ekipman', 'Sulama Malzemeleri'), ('Fare', 'hasere', 'Fare ve Kemirgen'), ('Akar', 'hasere', 'Akar ve Kene'),
-    ('Sinek', 'hasere', 'Sinek ve Uçan Haşere'), ('Böcek', 'hasere', 'Böcek ve Haşere'),
-]
+# Kategoriler ikas'taki yapıyla aynı: kök → ana kategori; altındaki her düzey ürünün alt kategori listesine girer
+# (ör. "İlaçlama Pompaları" ve "Manuel İlaçlama Pompaları"). Bir ürün birden fazla alt kategoride olabilir.
+KOKLER = {'Bahçe Ekipmanları': 'ekipman', 'Halk Sağlığı Ürünleri': 'hasere'}
 
 def sayi(x):
     x = (x or '').strip().replace(',', '.')
@@ -32,10 +29,13 @@ def sayi(x):
     except ValueError: return None
 
 def kategori(k):
-    yol = k.split(';')[0]
-    for anahtar, ana, alt in ALT:
-        if anahtar in yol: return ana, alt
-    return ('hasere', 'Böcek ve Haşere') if 'Halk Sağlığı' in yol else ('ekipman', 'Bahçe El Aletleri')
+    ana, alt = None, []
+    for yol in [x.strip() for x in k.split(';') if x.strip()]:
+        p = [x.strip() for x in yol.split('>')]
+        ana = ana or KOKLER.get(p[0])
+        for a in p[1:]:
+            if a not in alt: alt.append(a)
+    return ana or 'ekipman', alt
 
 def oku(f):
     raw = open(f, encoding='utf-8-sig').read()
@@ -79,7 +79,7 @@ def main():
     U = kayitlar(oku(sys.argv[1]))
     eksik = [s for s, c in U.items() if not c['aciklama']]
     json.dump(U, open(os.path.join(V, 'ekipman-urunler.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump({s: [c['ad'], c['marka'], c['fiyat'], c['eski'], 1 if c['stok'] > 0 else 0, c['img'], c['alt'], c['kategori']] for s, c in U.items() if c['aktif']},
+    json.dump({s: [c['ad'], c['marka'], c['fiyat'], c['eski'], 1 if c['stok'] > 0 else 0, c['img'], c['alt'][-1] if c['alt'] else '', c['kategori']] for s, c in U.items() if c['aktif']},
               open(os.path.join(V, 'ekipman-site.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(len(U), 'ürün;', sum(c['aktif'] for c in U.values()), 'aktif;', sum(c['kategori'] == 'ekipman' for c in U.values()), 'ekipman;',
           sum(c['kategori'] == 'hasere' for c in U.values()), 'haşere; açıklaması eksik:', len(eksik))

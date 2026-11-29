@@ -6,7 +6,7 @@
 350.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7a5d351a-0233-40ef-a285-6f8189b7fd6c/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "uzman-5-lt-basincli-ilaclama-pompasi-k-71": [
@@ -16,7 +16,7 @@
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/49c5b06d-fe4f-40a5-9483-9229cca77823/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "uzman-05-lt-basincli-sprey-puskurtucu-k-4": [
@@ -26,7 +26,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/24c34a4a-976c-4a79-a2ff-3aadda1b705d/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "uzman-10-lt-basincli-ilaclama-pompasi-k-73": [
@@ -36,7 +36,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d12de21c-fee8-496f-8ad5-8e88ca82bfcb/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61": [
@@ -46,7 +46,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48f421b0-95a6-40a7-a324-91bebc6257ff/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "uzman-16-lt-manuel-ilaclama-pompasi-k-103": [
@@ -56,7 +56,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5308be80-b15a-40e7-8c17-feed5907a795/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "uzman-20-lt-manuel-ilaclama-pompasi-k-105": [
@@ -66,7 +66,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d94658dc-8c50-436f-9b33-4b3e39a73e92/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "uzman-1-lt-basincli-sprey-puskurtucu-k-5": [
@@ -76,7 +76,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/dd9417d7-5d1c-4922-8ebd-76fedbb18413/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "uzman-16-lt-sarjli-ilaclama-pompasi-usr-403": [
@@ -86,7 +86,7 @@ null,
 3250.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7b1124c-fedf-4bf7-a01f-899d164b1587/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "raco-tel-tirmik-kucuk": [
@@ -186,7 +186,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f2e2b9bd-f6ff-4547-acc0-2824d7452690/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "budama-makasi": [
@@ -196,7 +196,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/99aef171-d678-44fd-b9de-77a9c5441675/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "budama-testeresi-35-cm-meyilli-sap-takilabilir": [
@@ -206,7 +206,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6660b61a-d31c-43b8-817a-186643808668/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "raco-duz-cim-ve-cit-makasi": [
@@ -216,7 +216,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e5a62380-228a-4766-806e-088111af045e/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "raco-dalgali-cim-ve-cit-makasi": [
@@ -226,7 +226,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1d69ac10-54ed-444a-a224-15b86201539f/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "raco-mini-kalin-dal-kesme-makasi": [
@@ -236,7 +236,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e85097cd-e80d-4329-a9fd-5f313059372c/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "raco-kalin-dal-kesme-makasi": [
@@ -246,7 +246,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f190eac1-ed39-43d0-b04e-6dfc2ddc7e0c/image_540.webp",
-"Budama ve Kesme Aletleri",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m": [
@@ -256,7 +256,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/617656f7-319f-4a91-8ca7-5199a7fc77f7/image_540.webp",
-"Çim ve Bahçe Ayırıcıları",
+"Çim, Çit ve Çiçek Ayırıcılar",
 "ekipman"
 ],
 "raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-15-cm-x-9-m": [
@@ -266,7 +266,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/06f61dd1-9ac2-4180-8393-e028ca8c8254/image_540.webp",
-"Çim ve Bahçe Ayırıcıları",
+"Çim, Çit ve Çiçek Ayırıcılar",
 "ekipman"
 ],
 "envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre": [
@@ -276,7 +276,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4fe507d7-b7a8-487b-9a6a-c62be921e1e6/image_540.webp",
-"Çim ve Bahçe Ayırıcıları",
+"Çim, Çit ve Çiçek Ayırıcılar",
 "ekipman"
 ],
 "chrysamed-ratex-mum-blok-fare-ilaci-100-gr": [
@@ -286,7 +286,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d9b75538-c06b-46c7-b6ae-9ace2bf6d526/image_540.webp",
-"Fare ve Kemirgen",
+"Fare İlaçları",
 "hasere"
 ],
 "chrysamed-mite-ex-500-ml-akar-mite-spreyi": [
@@ -296,7 +296,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f02e2739-4e27-4bf9-95c8-44077d05585d/image_540.webp",
-"Akar ve Kene",
+"Kene ve Akar Ürünleri",
 "hasere"
 ],
 "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-1-lt": [
@@ -306,7 +306,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3364493e-9035-4032-b2a3-457be7b787a4/image_540.webp",
-"Böcek ve Haşere",
+"Böcek İlaçları",
 "hasere"
 ],
 "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-500-ml-sprey": [
@@ -316,7 +316,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f2705d43-f691-404d-b338-7c5f62cd7ec7/image_540.webp",
-"Böcek ve Haşere",
+"Böcek İlaçları",
 "hasere"
 ],
 "chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli": [
@@ -326,7 +326,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c6caeed4-cf64-40eb-9500-06cfb6de44fa/image_540.webp",
-"Böcek ve Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-2-lt": [
@@ -336,7 +336,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/50e1a0d5-1898-4ddb-a1fd-d6c69b4fada1/image_540.webp",
-"Böcek ve Haşere",
+"Böcek İlaçları",
 "hasere"
 ],
 "chrysamed-envira-effect-500-ml-kokusuz-hasere-ilaci": [
@@ -346,7 +346,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c99c46bf-ef0e-4e0a-9082-dcb25e782c07/image_540.webp",
-"Böcek ve Haşere",
+"Sinek İlaçları",
 "hasere"
 ],
 "chrysamed-ratex-pasta-fare-ilaci-100-gr": [
@@ -356,7 +356,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/17be5614-947b-431f-8e8e-80bdb626236e/image_540.webp",
-"Fare ve Kemirgen",
+"Fare İlaçları",
 "hasere"
 ],
 "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-5-lt": [
@@ -366,7 +366,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/65bbe57f-b956-478b-bc29-f8334d38e346/image_540.webp",
-"Böcek ve Haşere",
+"Böcek İlaçları",
 "hasere"
 ],
 "chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci": [
@@ -376,7 +376,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ea29221d-d65f-4607-be72-2adbf9232095/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-insektisit-max-1-lt-tahtakurusu-akrep-ilaci": [
@@ -386,7 +386,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e1db1e23-9995-4acc-8f06-bb4d0458c1e5/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci": [
@@ -396,7 +396,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c4433f8b-277a-4375-ab63-6c3caf6cf50c/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci": [
@@ -406,7 +406,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/98b7b03b-1140-4f52-ba56-afe69d7909f4/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml": [
@@ -416,7 +416,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a94a4d4a-6d30-4b99-b010-8973a76ddea3/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Kene ve Akar Ürünleri",
 "hasere"
 ],
 "sgs-bahce-seti-3-parca": [
@@ -446,7 +446,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b19c8676-33dd-4ed2-a696-a56374c8b8ad/image_540.webp",
-"Çim ve Bahçe Ayırıcıları",
+"Budama, Çim, Çit Makasları ve Testereleri",
 "ekipman"
 ],
 "sgs-karistirma-kabi-35-lt-siyah": [
@@ -496,7 +496,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48a17991-fe3c-4531-bac9-718e49896e73/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "litolan-10-lt-akulu-ilaclama-pompasi": [
@@ -506,7 +506,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7492e43b-5c76-42da-aafe-a6de3f9157cb/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "delta-20-lt-manuel-ilaclama-pompasi-k-205": [
@@ -516,7 +516,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2c61e1cf-42f5-464d-a991-61bf1757c664/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "delta-10-lt-basincli-ilaclama-pompasi-k-83": [
@@ -526,7 +526,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/99883bfd-529c-4c38-8ec2-5928835dccef/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "delta-5-lt-basincli-ilaclama-pompasi-k-81": [
@@ -536,7 +536,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a4a0dc3b-8da8-4358-92ca-f342223c5611/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "pomsan-20-lt-manuel-ilaclama-pompasi-k-305": [
@@ -546,7 +546,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a48b170f-683a-4877-9c79-0d7db6622754/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "litolan-es-2-2-l-sarjli-elektrikli-puskurtucu": [
@@ -556,7 +556,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bc4de383-a68b-4c14-bb11-18f6b4a45e6d/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "ilposan-power-16-litre-akulu-ilaclama-pompasi": [
@@ -566,7 +566,7 @@ null,
 2750.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/aea856cb-f704-4634-a792-95e9b62bbf70/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "insektisit-max-5-lt-kampanya-paketi": [
@@ -576,7 +576,7 @@ null,
 1150.0,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5627e939-73a9-4ee4-8ee7-c99a5e01ca53/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "heserelere-etkili-cozum-seti": [
@@ -586,7 +586,7 @@ null,
 1325.0,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/be67fa71-4ae2-4957-a3b0-8f8f0ad856e2/image_540.webp",
-"Böcek ve Haşere",
+"Böcek İlaçları",
 "hasere"
 ],
 "delta-2-lt-ilaclama-pompasi": [
@@ -596,7 +596,7 @@ null,
 340.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2cc73053-5adf-48e7-aff4-9febd2ddbd18/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "delta-16-lt-manuel-ilaclama-pompasi-k-203": [
@@ -606,7 +606,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8814ed56-eaac-45e9-8b75-f42ac804481d/image_540.webp",
-"İlaçlama Pompaları",
+"Manuel İlaçlama Pompaları",
 "ekipman"
 ],
 "chrysamed-g-05-pro-konsantre-bocek-ilaci": [
@@ -616,7 +616,7 @@ null,
 2890.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/521e42f8-cc6a-487d-8f2e-6c3bf21c55ac/image_540.webp",
-"Böcek ve Haşere",
+"Tahtakurusu İlaçları",
 "hasere"
 ],
 "chrysamed-konsantre-ec-hasere-ilaci-50-ml": [
@@ -626,7 +626,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/40ce6752-a25f-4e1b-9249-c40279317bc1/image_540.webp",
-"Böcek ve Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-konsantre-ec-hasere-ilaci-1-lt": [
@@ -636,7 +636,7 @@ null,
 2950.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fbfc03f2-80ba-405d-b950-63e08a452ac2/image_540.webp",
-"Böcek ve Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "uzman-2-lt-basincli-el-puskurtucu": [
@@ -646,7 +646,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/46d4f09a-58f6-41d6-9d6b-57b434cb7d0b/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "chrysamed-insektisit-max-2-lt-500-ml-bocek-ilaci-seti": [
@@ -656,7 +656,7 @@ null,
 1000.0,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a6b598f2-b880-4884-b4aa-0cb0f6a035e4/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Hamamböceği ve Karınca İlaçları",
 "hasere"
 ],
 "chrysamed-worm-ex-2-lt-2-lt-pompa-tahta-kurdu-seti": [
@@ -666,7 +666,7 @@ null,
 950.0,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9bd03915-6065-4892-aad2-5f22fbf94ed7/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Böcek İlaçları",
 "hasere"
 ],
 "uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca": [
@@ -676,7 +676,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f84f8cb6-4516-4932-a48f-17f17a30cc5b/image_540.webp",
-"İlaçlama Pompaları",
+"İlaçlama Pompası Yedek Parçası",
 "ekipman"
 ],
 "uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu": [
@@ -686,7 +686,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/959e39e8-bd32-4700-b63b-3bff8d3e6af1/image_540.webp",
-"İlaçlama Pompaları",
+"İlaçlama Pompası Yedek Parçası",
 "ekipman"
 ],
 "uzman-pomsan-delta-uyumlu-plastik-tetik": [
@@ -696,7 +696,7 @@ null,
 250.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fda10e2e-1301-4458-bd3d-33d13c23c7b9/image_540.webp",
-"İlaçlama Pompaları",
+"İlaçlama Pompası Yedek Parçası",
 "ekipman"
 ],
 "ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi": [
@@ -706,7 +706,7 @@ null,
 2599.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/82611417-25fe-4483-88a9-be307815450c/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "sinpest-karasinek-ilaci": [
@@ -716,7 +716,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/721d24c4-aea5-4204-a91d-2ad6f4f76698/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Sinek İlaçları",
 "hasere"
 ],
 "sinpest-toz-karasinek-ilaci": [
@@ -726,7 +726,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c301ddc9-de18-4ee8-b511-194f586da76c/image_540.webp",
-"Sinek ve Uçan Haşere",
+"Sinek İlaçları",
 "hasere"
 ],
 "uzman-lityum-akulu-ilaclama-pompasi-5-lt": [
@@ -736,7 +736,7 @@ null,
 3000.0,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d36ddb8a-250c-4c6b-a3ba-c984a4a87146/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "uzman-lityum-akulu-ilaclama-pompasi-8-lt": [
@@ -746,7 +746,7 @@ null,
 3100.0,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/928bf058-d09b-4c8b-902a-aae426160778/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "pomsan-10-litre-basincli-ilaclama-pompasi-k-93": [
@@ -776,7 +776,7 @@ null,
 null,
 0,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9c4f50c7-702f-4557-864d-b4351f18b6d6/image_540.webp",
-"Fare ve Kemirgen",
+"Fare İlaçları",
 "hasere"
 ],
 "guno-16-lt-akulu-sirt-ilaclama-pompasi": [
@@ -786,7 +786,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/eba4917d-44bb-4021-8b88-1cb6fe47c112/image_540.webp",
-"İlaçlama Pompaları",
+"Akülü / Şarjlı İlaçlama Pompaları",
 "ekipman"
 ],
 "uzman-2-litre-kopuk-atarli-manuel-basincli-pompa-k-41": [
@@ -796,7 +796,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4e37dfa8-5d32-439d-889d-cc63e4dd38e7/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "uzman-2-lt-sarjli-puskurtucu-usr-41": [
@@ -806,7 +806,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a509718b-7c0d-4bcb-b8f7-2b221e7f05f3/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ],
 "guno-mac-2-lt-basincli-sprey-pompa-gnm-p01": [
@@ -816,7 +816,7 @@ null,
 null,
 1,
 "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c154791e-789a-451b-a9f4-856d7dd572c7/image_540.webp",
-"İlaçlama Pompaları",
+"El Tipi İlaçlama Pompası",
 "ekipman"
 ]
 }

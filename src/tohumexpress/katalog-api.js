@@ -7,7 +7,7 @@ import { guvenliHtml } from './temizlik.js';
 //   secenekler: [{ deger, fiyat, eski, stok, var, img, id, sku, barkod }] — bir seçenek değişince tam liste saklanır.
 // Sayfalar açılırken bu katman window.CANLI olarak sayfaya eklenir; sayfa kodu ürün listesine uygular.
 
-export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'];
+export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'];
 const CDN = 'https://tohumexpress.com/g/';
 const IKAS = 'https://cdn.myikas.com/images/'; // eski adres: yapıştırılan ikas bağlantıları da kendi yolumuza çevrilir
 
@@ -271,7 +271,7 @@ export async function stokDus(env, kalemler, BASE, yon = -1) {
 // Sayfaya eklenecek canlı katman
 // Sayfaya giden katman: paket ürünlerin stoğu içindekilerden hesaplanıp eklenir (vitrin ile ödeme aynı durumu görür)
 // Sayfa hızı: sayfaya yalnız vitrinin kullandığı alanlar gider; açıklama ve galeri yalnız açık olan ürün sayfasında (tam = slug)
-const VITRIN = ['ad', 'marka', 'fiyat', 'eski', 'stok', 'img', 'kategori', 'aktif', 'yeni', 'secenekTip'];
+const VITRIN = ['ad', 'marka', 'fiyat', 'eski', 'stok', 'img', 'kategori', 'alt', 'aktif', 'yeni', 'secenekTip'];
 // Seçenekler sıkıştırılır: [değer, fiyat, eski, var(1/0), görsel, sku]; sayfadaki (VARY) görselle aynıysa görsel gönderilmez, boş sonlar kırpılır.
 function vitrinAlanlari(c, tam, V) {
   const o = {}; for (const k of VITRIN) if (c[k] !== undefined) o[k] = c[k];
@@ -297,7 +297,9 @@ export function merchantAkisi(BASE, K, URUNLER) {
   const buyuk = (u) => String(u || '').replace('/image_540.webp', '/image_1080.webp').replace(/\/540\//, '/1080/');
   const tl = (n) => Number(n).toFixed(2) + ' TRY';
   const out = [];
-  for (const slug of URUNLER) {
+  const tum = [...new Set([...URUNLER, ...Object.keys(K).filter((k) => K[k] && K[k].yeni)])];
+  for (const slug of tum) {
+    if (K[slug] && K[slug].kategori === 'hasere') continue; // biyosidal ürünler Google Alışveriş'e gönderilmez (politika riski)
     const u = urunDisa(slug, BASE, K, true);
     if (!u || !u.active || !u.image) continue;
     const ac = (duz(u.description) || duz(u.meta_description) || u.name).slice(0, 4900);

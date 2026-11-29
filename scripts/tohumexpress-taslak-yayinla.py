@@ -148,6 +148,54 @@ def hizli_sayfa(h):
     h = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">', lambda m: f'<link rel="preload" as="style" href="{m.group(1)}" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="{m.group(1)}"></noscript>', h)
     return h
 
+# Bahçe ekipmanları ve halk sağlığı ürünleri (canlı katalogdaki "yeni" ürünler, scripts/tohumexpress-ekipman-ekle.py).
+# Kategori yapısı ikas'takiyle aynı: ana kategori → alt kategori → (ilaçlama pompalarında) alt-alt kategori; bir ürün birden çok
+# alt kategoride olabilir (canlı katmanda "alt" listesi). Menüler, kategori ve ürün sayfaları burada bu yapıya göre genişletilir.
+EKIPMAN_MENU = [
+    ('#İlaçlama Pompaları', 'ekipman', 'İlaçlama Pompaları'), ('Manuel İlaçlama Pompaları', 'ekipman', 'Manuel İlaçlama Pompaları'),
+    ('Akülü / Şarjlı İlaçlama Pompaları', 'ekipman', 'Akülü / Şarjlı İlaçlama Pompaları'), ('El Tipi İlaçlama Pompası', 'ekipman', 'El Tipi İlaçlama Pompası'),
+    ('İlaçlama Pompası Yedek Parçası', 'ekipman', 'İlaçlama Pompası Yedek Parçası'),
+    ('#Bahçe Aletleri', 'ekipman', None), ('Bahçe El Aletleri', 'ekipman', 'Bahçe El Aletleri'),
+    ('Budama, Çim, Çit Makasları ve Testereleri', 'ekipman', 'Budama, Çim, Çit Makasları ve Testereleri'),
+    ('Çim, Çit ve Çiçek Ayırıcılar', 'ekipman', 'Çim, Çit ve Çiçek Ayırıcılar'), ('Sulama Malzemeleri', 'ekipman', 'Sulama Malzemeleri'),
+    ('#Halk Sağlığı Ürünleri', 'hasere', None), ('Böcek İlaçları', 'hasere', 'Böcek İlaçları'), ('Sinek İlaçları', 'hasere', 'Sinek İlaçları'),
+    ('Hamamböceği ve Karınca İlaçları', 'hasere', 'Hamamböceği ve Karınca İlaçları'), ('Tahtakurusu İlaçları', 'hasere', 'Tahtakurusu İlaçları'),
+    ('Kene ve Akar Ürünleri', 'hasere', 'Kene ve Akar Ürünleri'), ('Fare İlaçları', 'hasere', 'Fare İlaçları'),
+]
+def ekipman_sayfa(h, f):
+    from urllib.parse import quote
+    import html as _h
+    K = lambda k, a=None: '/kategori?k=' + k + ('&amp;alt=' + quote(a) if a else '')
+    # Masaüstü üst menü
+    m = re.search(r'<svg[^>]*><path d="m6 9 6 6 6-6"/></svg>', h)
+    if m and '<li class="hl">' in h and 'k=ekipman' not in h:
+        sub = ''.join(f'<li class="gb"><a href="{K(k, a)}">{_h.escape(ad[1:])}</a></li>' if ad.startswith('#') else f'<li><a href="{K(k, a)}">{_h.escape(ad)}</a></li>' for ad, k, a in EKIPMAN_MENU)
+        li = (f'<li class="md"><a href="{K("ekipman")}" class="mdl">Bahçe Ekipmanları{m.group(0)}</a><div class="mega"><div class="wrap mg"><div class="ms"><div class="mh"><b>Bahçe Ekipmanları ve Halk Sağlığı</b><a href="{K("ekipman")}">Tümünü gör ›</a></div>'
+              f'<ul style="columns:2;column-gap:28px">{sub}</ul></div></div></div></li>')
+        h = h.replace('<li class="hl">', li + '<li class="hl">', 1)
+    # Telefon menüsü
+    i = h.find('<nav class="pan"')
+    if i >= 0 and 'kat-ekipman' not in h:
+        j = h.find('</div>\n  <div class="vurgu">', i)
+        if j > 0:
+            alt = lambda k: ''.join(f'<a href="{K(kk, a)}">{_h.escape(ad.lstrip("#"))}</a>' for ad, kk, a in EKIPMAN_MENU if kk == k and a)
+            ek = (f'\n   <details class="ac"><summary><img src="tohumexpress-foto/kat-ekipman.webp" alt="" loading="lazy">Bahçe Ekipmanları</summary><div class="alt"><a href="{K("ekipman")}">Tüm bahçe ekipmanları</a>{alt("ekipman")}</div></details>'
+                  f'\n   <details class="ac"><summary><img src="tohumexpress-foto/kat-hasere.webp" alt="" loading="lazy">Halk Sağlığı Ürünleri</summary><div class="alt"><a href="{K("hasere")}">Tüm halk sağlığı ürünleri</a>{alt("hasere")}</div></details>\n  ')
+            h = h[:j] + ek + h[j:]
+    # Kategori sayfası: başlıklar, çoklu alt kategori
+    if f == 'tohumexpress-kategori.html':
+        h = h.replace("ara: ['Arama sonuçları', '', 'kat-sebze'] };", "ekipman: ['Bahçe Ekipmanları', 'İlaçlama pompaları, bahçe el aletleri, budama makas ve testereleri, çim ve çiçek ayırıcıları, sulama malzemeleri.', 'kat-ekipman'], hasere: ['Halk Sağlığı Ürünleri', 'Böcek, sinek, hamamböceği, karınca, tahtakurusu, kene ve akar ile fare mücadelesinde kullanılan ürünler.', 'kat-hasere'], ara: ['Arama sonuçları', '', 'kat-sebze'] };", 1)
+        h = h.replace('const katOf2 = (s) => KAT_C[s] || katOf2_(s);', "const katOf2 = (s) => KAT_C[s] || katOf2_(s);\nconst ALTM = {}; Object.entries((typeof window !== 'undefined' && window.CANLI) || {}).forEach(([s, c]) => { if (Array.isArray(c.alt) && c.alt.length) ALTM[s] = c.alt; });", 1)
+        h = h.replace('!G.alt.has(FDALT[s])', '!(ALTM[s] || [FDALT[s]]).some((a) => G.alt.has(a))').replace('GSL.map((s) => FDALT[s])', 'GSL.flatMap((s) => ALTM[s] || [FDALT[s]])').replace('(s, v) => FDALT[s] === v', '(s, v) => (ALTM[s] || [FDALT[s]]).includes(v)')
+        sira = json.dumps([a for _, _, a in EKIPMAN_MENU if a], ensure_ascii=False)
+        h = h.replace('GSL.flatMap((s) => ALTM[s] || [FDALT[s]]).filter(Boolean))]', 'GSL.flatMap((s) => ALTM[s] || [FDALT[s]]).filter(Boolean))].sort((a, b) => ((' + sira + ').indexOf(a) + 1 || 99) - ((' + sira + ').indexOf(b) + 1 || 99))', 1)
+    # Ürün sayfası: kategori adı ve alt kategori
+    if f == 'tohumexpress-urun.html':
+        h = h.replace("yatak: 'Bahçe Yatakları ve Kuleleri', saksi: 'Saksılar' }", "yatak: 'Bahçe Yatakları ve Kuleleri', saksi: 'Saksılar', ekipman: 'Bahçe Ekipmanları', hasere: 'Halk Sağlığı Ürünleri' }")
+        h = h.replace("'Bahçe Yatakları ve Kuleleri': 'yatak', 'Saksılar': 'saksi' }", "'Bahçe Yatakları ve Kuleleri': 'yatak', 'Saksılar': 'saksi', 'Bahçe Ekipmanları': 'ekipman', 'Halk Sağlığı Ürünleri': 'hasere' }")
+        h = re.sub(r'(\nconst KATAD_ = [^\n]*\n)', r"\1Object.entries((typeof window !== 'undefined' && window.CANLI) || {}).forEach(([s, c]) => { if (Array.isArray(c.alt) && c.alt.length) ALTK[s] = c.alt[c.alt.length - 1]; });\n", h, count=1)
+    return h
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
@@ -156,7 +204,8 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = ikas_cevir(temiz(h))
-            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(h))
+            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
+            else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
             out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')

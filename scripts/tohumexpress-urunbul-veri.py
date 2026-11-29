@@ -4,7 +4,7 @@
 #         veri/tohumexpress/{toprak-gubre,fide,yatak-saksi}-site.json (alt kategori), bilgi/tohumlar.json (tohum türü)
 # Widget koduna dokunulmaz; Bilge Bey, Toprağını Hazırla, Kendin Tasarla, Kaç Litre, Kullanım Rehberi, kupon,
 # masaüstü menü / alt bilgi / kategori sayfası eklemeleri ayarla kapatılır. Çalıştırma: python3 scripts/tohumexpress-urunbul-veri.py
-import json, os, re, datetime
+import json, os, os, re, datetime
 
 K = '/home/user/hasturk-tasarim/'
 CIKTI = K + 'taslak/tohumexpress-urunbul/'
@@ -38,6 +38,7 @@ KSAY_T = js_nesne('KSAY_T =')
 TG = json.load(open(K + 'veri/tohumexpress/toprak-gubre-site.json', encoding='utf-8'))
 FD = json.load(open(K + 'veri/tohumexpress/fide-site.json', encoding='utf-8'))
 YS = json.load(open(K + 'veri/tohumexpress/yatak-saksi-site.json', encoding='utf-8'))
+EK = json.load(open(K + 'veri/tohumexpress/ekipman-site.json', encoding='utf-8')) if os.path.exists(K + 'veri/tohumexpress/ekipman-site.json') else {}  # bahçe ekipmanı ve halk sağlığı (canlı katalogdaki yeni ürünler)
 TB = json.load(open(K + 'bilgi/tohumlar.json', encoding='utf-8'))
 TUR_AD = {k: v.get('ad', k) for k, v in TB['turler'].items()}
 TUR_AD['hiyar'] = 'Salatalık'               # bilgi dosyasında "Hıyar (salatalık)"
@@ -46,9 +47,9 @@ TUR_OF = {s: v.get('tur') for s, v in TB['urunler'].items()}
 # Sitenin ana kategorileri (anahtar → ad); tohumlar "Tohumlar" başlığı altında
 ADLAR = {'fide': 'Fideler', 'sebze': 'Sebze Tohumları', 'ata': 'Ata Tohumları', 'aroma': 'Aromatik & Yeşillik',
          'cicek': 'Çiçek Tohumları', 'cim': 'Çim & Yonca', 'meyve': 'Meyve Tohumu', 'set': 'Aylık Tohum Setleri',
-         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar'}
+         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar', 'ekipman': 'Bahçe Ekipmanları', 'hasere': 'Halk Sağlığı Ürünleri'}
 TOHUM_ALT = ['sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set']
-ANA_SIRA = ['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi']
+ANA_SIRA = ['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere']
 
 
 def kat_tohum(s):
@@ -78,6 +79,7 @@ def ana_alt(s):
     if s in FD: return 'fide', FD[s][6]
     if s in TG: return TG[s][7], TG[s][6]
     if s in YS: return YS[s][7], YS[s][6]
+    if s in EK: return EK[s][7], EK[s][6]
     if s in YS_KAT: return YS_KAT[s], None
     if s in TOHUM:
         k = kat_tohum(s)
@@ -87,6 +89,7 @@ def ana_alt(s):
 
 
 # ---- Ürünler ----
+for _s, _v in EK.items(): URUN.setdefault(_s, _v[:6])
 urunler = []
 for s, u in URUN.items():
     ad, marka, fiyat, eski, stok, gorsel = u[:6]
@@ -130,7 +133,7 @@ def kat(cid, ad, ana_anahtar, ust=None, gorsel=''):
 kat('te-tohum', 'Tohumlar', 'sebze', gorsel=KAT_FOTO.format('sebze'))
 for k in TOHUM_ALT:
     kat('te-' + k, ADLAR[k], k, 'te-tohum', KAT_FOTO.format(k))
-for k in ['fide', 'toprak', 'gubre', 'yatak', 'saksi']:
+for k in ['fide', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere']:
     kat('te-' + k, ADLAR[k], k, gorsel=KAT_FOTO.format(k) if k != 'gubre' else '')
 
 # Alt kategoriler (sitenin veri dosyalarındaki v[6]); sebze tohumlarında tür (en az 3 ürün)

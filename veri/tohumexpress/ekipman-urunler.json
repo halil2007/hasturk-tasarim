@@ -7,7 +7,11 @@
   "ad": "Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 299.0,
   "eski": 350.0,
   "stok": 38,
@@ -23,7 +27,7 @@
   "metab": "",
   "meta": "",
   "desi": 3.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-5-lt-basincli-ilaclama-pompasi-k-71": {
   "yeni": true,
@@ -33,7 +37,10 @@
   "ad": "Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 980.0,
   "eski": null,
   "stok": 42,
@@ -49,7 +56,7 @@
   "metab": "",
   "meta": "",
   "desi": 6.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-05-lt-basincli-sprey-puskurtucu-k-4": {
   "yeni": true,
@@ -59,7 +66,11 @@
   "ad": "Uzman 0.5 Lt Basınçlı Sprey Püskürtücü (K-4)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 250.0,
   "eski": null,
   "stok": 269,
@@ -75,7 +86,7 @@
   "metab": "",
   "meta": "",
   "desi": 1.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-10-lt-basincli-ilaclama-pompasi-k-73": {
   "yeni": true,
@@ -85,7 +96,10 @@
   "ad": "Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1050.0,
   "eski": null,
   "stok": 13,
@@ -101,7 +115,7 @@
   "metab": "",
   "meta": "",
   "desi": 8.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61": {
   "yeni": true,
@@ -111,7 +125,11 @@
   "ad": "Uzman 2 Lt Metal Uçlu İlaçlama Pompası (K-61)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 370.0,
   "eski": null,
   "stok": 236,
@@ -126,7 +144,7 @@
   "metab": "",
   "meta": "",
   "desi": 3.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-16-lt-manuel-ilaclama-pompasi-k-103": {
   "yeni": true,
@@ -136,7 +154,10 @@
   "ad": "Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1250.0,
   "eski": null,
   "stok": 20,
@@ -152,7 +173,7 @@
   "metab": "",
   "meta": "",
   "desi": 10.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-20-lt-manuel-ilaclama-pompasi-k-105": {
   "yeni": true,
@@ -162,7 +183,10 @@
   "ad": "Uzman 20 Lt Manuel İlaçlama Pompası K-105",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1350.0,
   "eski": null,
   "stok": 16,
@@ -178,7 +202,7 @@
   "metab": "",
   "meta": "",
   "desi": 20.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-1-lt-basincli-sprey-puskurtucu-k-5": {
   "yeni": true,
@@ -188,7 +212,11 @@
   "ad": "Uzman 1 Lt Basınçlı Sprey Püskürtücü (K-5)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 275.0,
   "eski": null,
   "stok": 58,
@@ -204,7 +232,7 @@
   "metab": "",
   "meta": "",
   "desi": 1.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-16-lt-sarjli-ilaclama-pompasi-usr-403": {
   "yeni": true,
@@ -214,7 +242,10 @@
   "ad": "Uzman 16 Lt Akülü İlaçlama Pompası (USR-403)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2850.0,
   "eski": 3250.0,
   "stok": 16,
@@ -230,7 +261,7 @@
   "metab": "",
   "meta": "",
   "desi": 13.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-tel-tirmik-kucuk": {
   "yeni": true,
@@ -240,7 +271,9 @@
   "ad": "Raco Tel Tırmık Küçük",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 400.0,
   "eski": null,
   "stok": 2,
@@ -255,7 +288,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-bahce-el-tirmigi": {
   "yeni": true,
@@ -265,7 +298,9 @@
   "ad": "Raco Bahçe El Tırmığı",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 400.0,
   "eski": null,
   "stok": 12,
@@ -281,7 +316,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-yabani-ot-sokme-aleti": {
   "yeni": true,
@@ -291,7 +326,9 @@
   "ad": "Raco Yabani Ot Sökme Aleti",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 549.0,
   "eski": null,
   "stok": 8,
@@ -308,7 +345,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-iki-disli-bahce-el-capasi": {
   "yeni": true,
@@ -318,7 +355,9 @@
   "ad": "Raco İki Dişli Bahçe El Çapası",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 450.0,
   "eski": null,
   "stok": 10,
@@ -334,7 +373,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "star-garden-fide-dikme-aleti": {
   "yeni": true,
@@ -344,7 +383,9 @@
   "ad": "Star Garden Fide Dikme Aleti",
   "marka": "Star Garden",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 120.0,
   "eski": null,
   "stok": 50,
@@ -360,7 +401,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-fide-dikme-aleti": {
   "yeni": true,
@@ -370,7 +411,9 @@
   "ad": "Raco Fide Dikme Aleti",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 450.0,
   "eski": null,
   "stok": 25,
@@ -386,7 +429,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-bahce-el-kuregi": {
   "yeni": true,
@@ -396,7 +439,9 @@
   "ad": "Raco Bahçe El Küreği",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 425.0,
   "eski": null,
   "stok": 10,
@@ -412,7 +457,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-cicek-ve-bitki-sogani-ekme-aleti": {
   "yeni": true,
@@ -422,7 +467,9 @@
   "ad": "Raco Çiçek ve Bitki Soğanı Ekme Aleti",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 550.0,
   "eski": null,
   "stok": 0,
@@ -439,7 +486,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-capa-sivri-sapli": {
   "yeni": true,
@@ -449,7 +496,9 @@
   "ad": "SGS Çapa Sivri Saplı",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 315.0,
   "eski": null,
   "stok": 17,
@@ -464,7 +513,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "budama-testeresi-18-cm-katlanabilir": {
   "yeni": true,
@@ -474,7 +523,9 @@
   "ad": "Budama Testeresi - 18 CM Katlanabilir",
   "marka": "Komelon",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 550.0,
   "eski": null,
   "stok": 0,
@@ -492,7 +543,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "budama-makasi": {
   "yeni": true,
@@ -502,7 +553,9 @@
   "ad": "Budama Makası",
   "marka": "Erkan Apalı",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 850.0,
   "eski": null,
   "stok": 2,
@@ -517,7 +570,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "budama-testeresi-35-cm-meyilli-sap-takilabilir": {
   "yeni": true,
@@ -527,7 +580,9 @@
   "ad": "Raco Budama Testeresi - 35 CM Meyilli, Sap Takılabilir",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 1100.0,
   "eski": null,
   "stok": 0,
@@ -546,7 +601,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-duz-cim-ve-cit-makasi": {
   "yeni": true,
@@ -556,7 +611,9 @@
   "ad": "Raco Düz Çim ve Çit Makası",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 1950.0,
   "eski": null,
   "stok": 0,
@@ -572,7 +629,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-dalgali-cim-ve-cit-makasi": {
   "yeni": true,
@@ -582,7 +639,9 @@
   "ad": "Raco Dalgalı Çim ve Çit Makası",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 2100.0,
   "eski": null,
   "stok": 0,
@@ -598,7 +657,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-mini-kalin-dal-kesme-makasi": {
   "yeni": true,
@@ -608,7 +667,9 @@
   "ad": "Raco Mini Kalın Dal Kesme Makası",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 1800.0,
   "eski": null,
   "stok": 0,
@@ -625,7 +686,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-kalin-dal-kesme-makasi": {
   "yeni": true,
@@ -635,7 +696,9 @@
   "ad": "Raco Kalın Dal Kesme Makası",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Budama ve Kesme Aletleri",
+  "alt": [
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 2700.0,
   "eski": null,
   "stok": 0,
@@ -652,7 +715,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m": {
   "yeni": true,
@@ -662,7 +725,9 @@
   "ad": "Raco Plastik Kenar Çiti - Bahçe, Çim ve Çiçek Ayracı - 20 CM x 9 M",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Çim ve Bahçe Ayırıcıları",
+  "alt": [
+   "Çim, Çit ve Çiçek Ayırıcılar"
+  ],
   "fiyat": 1250.0,
   "eski": null,
   "stok": 5,
@@ -680,7 +745,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-15-cm-x-9-m": {
   "yeni": true,
@@ -690,7 +755,9 @@
   "ad": "Raco Plastik Kenar Çiti - Bahçe, Çim ve Çiçek Ayracı - 15 CM x 9 M",
   "marka": "Raco",
   "kategori": "ekipman",
-  "alt": "Çim ve Bahçe Ayırıcıları",
+  "alt": [
+   "Çim, Çit ve Çiçek Ayırıcılar"
+  ],
   "fiyat": 1050.0,
   "eski": null,
   "stok": 0,
@@ -707,7 +774,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre": {
   "yeni": true,
@@ -717,7 +784,9 @@
   "ad": "Envaplas Esnek Yeşil Çim Ayırıcı ve Sınırlayıcı (25 Metre)",
   "marka": "Envaplas",
   "kategori": "ekipman",
-  "alt": "Çim ve Bahçe Ayırıcıları",
+  "alt": [
+   "Çim, Çit ve Çiçek Ayırıcılar"
+  ],
   "fiyat": 1450.0,
   "eski": null,
   "stok": 27,
@@ -733,7 +802,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-ratex-mum-blok-fare-ilaci-100-gr": {
   "yeni": true,
@@ -743,7 +812,9 @@
   "ad": "Chrysamed Ratex Mum Blok Fare İlacı 100 Gr",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Fare ve Kemirgen",
+  "alt": [
+   "Fare İlaçları"
+  ],
   "fiyat": 200.0,
   "eski": null,
   "stok": 66,
@@ -758,7 +829,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-mite-ex-500-ml-akar-mite-spreyi": {
   "yeni": true,
@@ -768,7 +839,9 @@
   "ad": "Chrysamed Mite-Ex 500 Ml - Yatak ve Ev Tozu Akarlarına Karşı Doğal Kalkan",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Akar ve Kene",
+  "alt": [
+   "Kene ve Akar Ürünleri"
+  ],
   "fiyat": 395.0,
   "eski": null,
   "stok": 0,
@@ -786,7 +859,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-1-lt": {
   "yeni": true,
@@ -796,7 +869,9 @@
   "ad": "Chrysamed Worm-Ex 1 Lt",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları"
+  ],
   "fiyat": 500.0,
   "eski": null,
   "stok": 0,
@@ -814,7 +889,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-500-ml-sprey": {
   "yeni": true,
@@ -824,7 +899,9 @@
   "ad": "Chrysamed Worm-Ex 500 Ml Tahta Kurdu İlacı",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları"
+  ],
   "fiyat": 400.0,
   "eski": null,
   "stok": 12,
@@ -842,7 +919,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli": {
   "yeni": true,
@@ -852,7 +929,11 @@
   "ad": "Chrysamed Unicid C10 Konsantre Haşere İlacı 1 Lt",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları",
+   "Sinek İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 975.0,
   "eski": null,
   "stok": 47,
@@ -871,7 +952,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-2-lt": {
   "yeni": true,
@@ -881,7 +962,9 @@
   "ad": "Chrysamed Worm-Ex 2 Lt Tahta Kurdu İlacı",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları"
+  ],
   "fiyat": 596.0,
   "eski": null,
   "stok": 30,
@@ -899,7 +982,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-envira-effect-500-ml-kokusuz-hasere-ilaci": {
   "yeni": true,
@@ -909,7 +992,10 @@
   "ad": "Chrysamed Envira Effect 500 Ml | Kokusuz Haşere İlacı",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları",
+   "Sinek İlaçları"
+  ],
   "fiyat": 400.0,
   "eski": null,
   "stok": 14,
@@ -927,7 +1013,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-ratex-pasta-fare-ilaci-100-gr": {
   "yeni": true,
@@ -937,7 +1023,9 @@
   "ad": "Chrysamed Ratex Pasta Fare İlacı 100 Gr",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Fare ve Kemirgen",
+  "alt": [
+   "Fare İlaçları"
+  ],
   "fiyat": 125.0,
   "eski": null,
   "stok": 31,
@@ -954,7 +1042,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-worm-ex-tahta-agac-kurdu-ilaci-5-lt": {
   "yeni": true,
@@ -964,7 +1052,9 @@
   "ad": "Chrysamed Worm-Ex 5 Lt Tahta Kurdu İlacı",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları"
+  ],
   "fiyat": 800.0,
   "eski": null,
   "stok": 4,
@@ -982,7 +1072,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci": {
   "yeni": true,
@@ -992,7 +1082,11 @@
   "ad": "Chrysamed İnsektisit Max 2 Lt",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Tahtakurusu İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 600.0,
   "eski": null,
   "stok": 37,
@@ -1011,7 +1105,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-insektisit-max-1-lt-tahtakurusu-akrep-ilaci": {
   "yeni": true,
@@ -1021,7 +1115,11 @@
   "ad": "Chrysamed İnsektisit Max 1 Lt | Tahtakurusu ve Akrep İlacı",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Tahtakurusu İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 500.0,
   "eski": null,
   "stok": 0,
@@ -1040,7 +1138,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci": {
   "yeni": true,
@@ -1050,7 +1148,11 @@
   "ad": "Chrysamed İnsektisit Max 5 Lt | Tahtakurusu ve Akrep İlacı",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Tahtakurusu İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 800.0,
   "eski": null,
   "stok": 1,
@@ -1069,7 +1171,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci": {
   "yeni": true,
@@ -1079,7 +1181,11 @@
   "ad": "Chrysamed İnsektisit Max 500 Ml Sprey",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Tahtakurusu İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 400.0,
   "eski": null,
   "stok": 53,
@@ -1097,7 +1203,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml": {
   "yeni": true,
@@ -1107,7 +1213,10 @@
   "ad": "Chrysamed Repellent D30 Haşere Kovucu Sprey 100 Ml",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Kene ve Akar Ürünleri"
+  ],
   "fiyat": 275.0,
   "eski": null,
   "stok": 5,
@@ -1125,7 +1234,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-bahce-seti-3-parca": {
   "yeni": true,
@@ -1135,7 +1244,9 @@
   "ad": "SGS Bahçe Seti 3 Parça",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 315.0,
   "eski": null,
   "stok": 9,
@@ -1150,7 +1261,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-3-fonksiyonlu-sulama-tabancasi": {
   "yeni": true,
@@ -1160,7 +1271,9 @@
   "ad": "SGS 3 Fonksiyonlu Sulama Tabancası",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Sulama Malzemeleri",
+  "alt": [
+   "Sulama Malzemeleri"
+  ],
   "fiyat": 390.0,
   "eski": null,
   "stok": 11,
@@ -1175,7 +1288,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-profesyonel-plastik-tirmik": {
   "yeni": true,
@@ -1185,7 +1298,10 @@
   "ad": "SGS Profesyonel Plastik Tırmık",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Çim ve Bahçe Ayırıcıları",
+  "alt": [
+   "Çim, Çit ve Çiçek Ayırıcılar",
+   "Budama, Çim, Çit Makasları ve Testereleri"
+  ],
   "fiyat": 195.0,
   "eski": null,
   "stok": 16,
@@ -1200,7 +1316,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-karistirma-kabi-35-lt-siyah": {
   "yeni": true,
@@ -1210,7 +1326,9 @@
   "ad": "SGS Karıştırma Kabı 35 Lt Siyah",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Bahçe El Aletleri",
+  "alt": [
+   "Bahçe El Aletleri"
+  ],
   "fiyat": 590.0,
   "eski": null,
   "stok": 5,
@@ -1225,7 +1343,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-marin-flex-1-2-20-metre-esnek-tekne-ve-yat-su-hortumu": {
   "yeni": true,
@@ -1235,7 +1353,9 @@
   "ad": "SGS Marin Flex 1/2\" 20 Metre Esnek Tekne ve Yat Su Hortumu",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Sulama Malzemeleri",
+  "alt": [
+   "Sulama Malzemeleri"
+  ],
   "fiyat": 1300.0,
   "eski": null,
   "stok": 80,
@@ -1251,7 +1371,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu": {
   "yeni": true,
@@ -1261,7 +1381,9 @@
   "ad": "SGS Premium Flex 1/2\" 20 Metre 3 Katlı Örgülü Bahçe Hortumu",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Sulama Malzemeleri",
+  "alt": [
+   "Sulama Malzemeleri"
+  ],
   "fiyat": 1200.0,
   "eski": null,
   "stok": 80,
@@ -1277,7 +1399,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu": {
   "yeni": true,
@@ -1287,7 +1409,9 @@
   "ad": "SGS Thermo Flex 1/2\" 20 Metre Esnek Bahçe Sulama Hortumu",
   "marka": "SGS",
   "kategori": "ekipman",
-  "alt": "Sulama Malzemeleri",
+  "alt": [
+   "Sulama Malzemeleri"
+  ],
   "fiyat": 975.0,
   "eski": null,
   "stok": 20,
@@ -1303,7 +1427,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "litolan-8-lt-akulu-ilaclama-pompasi": {
   "yeni": true,
@@ -1313,7 +1437,10 @@
   "ad": "Lıtolan 8 Lt Akülü İlaçlama Pompası",
   "marka": "Lıtolan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 3150.0,
   "eski": null,
   "stok": 0,
@@ -1328,7 +1455,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "litolan-10-lt-akulu-ilaclama-pompasi": {
   "yeni": true,
@@ -1338,7 +1465,10 @@
   "ad": "Lıtolan 10 Lt Akülü İlaçlama Pompası",
   "marka": "Lıtolan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 3350.0,
   "eski": null,
   "stok": 0,
@@ -1353,7 +1483,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "litolan-16-lt-akulu-ilaclama-pompasi": {
   "yeni": true,
@@ -1363,7 +1493,10 @@
   "ad": "Lıtolan 16 Lt Akülü İlaçlama Pompası",
   "marka": "Lıtolan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2570.0,
   "eski": null,
   "stok": 5,
@@ -1379,7 +1512,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "delta-20-lt-manuel-ilaclama-pompasi-k-205": {
   "yeni": true,
@@ -1389,7 +1522,10 @@
   "ad": "Delta 20 Lt Manuel İlaçlama Pompası K-205",
   "marka": "Delta",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1475.0,
   "eski": null,
   "stok": 1,
@@ -1404,7 +1540,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "delta-10-lt-basincli-ilaclama-pompasi-k-83": {
   "yeni": true,
@@ -1414,7 +1550,10 @@
   "ad": "Delta 10 Lt Basınçlı İlaçlama Pompası K-83",
   "marka": "Delta",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1200.0,
   "eski": null,
   "stok": 48,
@@ -1429,7 +1568,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "delta-5-lt-basincli-ilaclama-pompasi-k-81": {
   "yeni": true,
@@ -1439,7 +1578,10 @@
   "ad": "Delta 5 Lt Basınçlı İlaçlama Pompası K-81",
   "marka": "Delta",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1115.0,
   "eski": null,
   "stok": 16,
@@ -1454,7 +1596,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "pomsan-20-lt-manuel-ilaclama-pompasi-k-305": {
   "yeni": true,
@@ -1464,7 +1606,10 @@
   "ad": "Pomsan 20 Lt Manuel İlaçlama Pompası K-305",
   "marka": "Pomsan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1495.0,
   "eski": null,
   "stok": 20,
@@ -1479,7 +1624,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "litolan-es-2-2-l-sarjli-elektrikli-puskurtucu": {
   "yeni": true,
@@ -1489,7 +1634,11 @@
   "ad": "Litolan ES-2 (2 L) Şarjlı Elektrikli Püskürtücü",
   "marka": "Lıtolan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 975.0,
   "eski": null,
   "stok": 0,
@@ -1504,7 +1653,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "ilposan-power-16-litre-akulu-ilaclama-pompasi": {
   "yeni": true,
@@ -1514,7 +1663,10 @@
   "ad": "İlposan Power 16 Litre Akülü İlaçlama Pompası",
   "marka": "İlposan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2299.0,
   "eski": 2750.0,
   "stok": 6,
@@ -1529,7 +1681,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "insektisit-max-5-lt-kampanya-paketi": {
   "yeni": true,
@@ -1539,7 +1691,12 @@
   "ad": "İnsektisit MAX 5 Lt Kampanya Paketi",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Böcek İlaçları",
+   "Tahtakurusu İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 1035.0,
   "eski": 1150.0,
   "stok": 0,
@@ -1554,7 +1711,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "heserelere-etkili-cozum-seti": {
   "yeni": true,
@@ -1564,7 +1721,9 @@
   "ad": "Heşerelere Etkili Çözüm Seti",
   "marka": "",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları"
+  ],
   "fiyat": 1192.5,
   "eski": 1325.0,
   "stok": 0,
@@ -1579,7 +1738,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "delta-2-lt-ilaclama-pompasi": {
   "yeni": true,
@@ -1589,7 +1748,11 @@
   "ad": "Delta 2 lt İlaçlama Pompası",
   "marka": "Delta",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 299.0,
   "eski": 340.0,
   "stok": 47,
@@ -1604,7 +1767,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "delta-16-lt-manuel-ilaclama-pompasi-k-203": {
   "yeni": true,
@@ -1614,7 +1777,10 @@
   "ad": "Delta 16 Lt Manuel İlaçlama Pompası K-203",
   "marka": "Delta",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları"
+  ],
   "fiyat": 1250.0,
   "eski": null,
   "stok": 13,
@@ -1629,7 +1795,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-g-05-pro-konsantre-bocek-ilaci": {
   "yeni": true,
@@ -1639,7 +1805,10 @@
   "ad": "Chrysamed G-05 Pro Konsantre Böcek İlacı 1 Lt",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları",
+   "Tahtakurusu İlaçları"
+  ],
   "fiyat": 2575.0,
   "eski": 2890.0,
   "stok": 22,
@@ -1658,7 +1827,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-konsantre-ec-hasere-ilaci-50-ml": {
   "yeni": true,
@@ -1668,7 +1837,13 @@
   "ad": "Chrysamed Konsantre EC Haşere İlacı 50 Ml",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları",
+   "Kene ve Akar Ürünleri",
+   "Tahtakurusu İlaçları",
+   "Sinek İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 289.0,
   "eski": null,
   "stok": 117,
@@ -1687,7 +1862,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-konsantre-ec-hasere-ilaci-1-lt": {
   "yeni": true,
@@ -1697,7 +1872,13 @@
   "ad": "Chrysamed Konsantre EC Haşere İlacı 1 Lt",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Böcek ve Haşere",
+  "alt": [
+   "Böcek İlaçları",
+   "Kene ve Akar Ürünleri",
+   "Tahtakurusu İlaçları",
+   "Sinek İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 2350.0,
   "eski": 2950.0,
   "stok": 23,
@@ -1716,7 +1897,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-2-lt-basincli-el-puskurtucu": {
   "yeni": true,
@@ -1726,7 +1907,11 @@
   "ad": "Uzman 2 Lt Basınçlı El Püskürtücü",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 395.0,
   "eski": null,
   "stok": 50,
@@ -1741,7 +1926,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-insektisit-max-2-lt-500-ml-bocek-ilaci-seti": {
   "yeni": true,
@@ -1751,7 +1936,12 @@
   "ad": "Chrysamed Insektisit Max 2 Lt + 500 Ml Böcek İlacı Seti",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Böcek İlaçları",
+   "Tahtakurusu İlaçları",
+   "Hamamböceği ve Karınca İlaçları"
+  ],
   "fiyat": 845.0,
   "eski": 1000.0,
   "stok": 0,
@@ -1766,7 +1956,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "chrysamed-worm-ex-2-lt-2-lt-pompa-tahta-kurdu-seti": {
   "yeni": true,
@@ -1776,7 +1966,10 @@
   "ad": "Chrysamed Worm-Ex 2 Lt + 2 Lt Pompa Tahta Kurdu Seti",
   "marka": "Chrysamed",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları",
+   "Böcek İlaçları"
+  ],
   "fiyat": 850.0,
   "eski": 950.0,
   "stok": 0,
@@ -1791,7 +1984,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca": {
   "yeni": true,
@@ -1801,7 +1994,10 @@
   "ad": "Uzman Pomsan Delta Uyumlu İlaçlama Hortumu Yedek Parça",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "İlaçlama Pompası Yedek Parçası"
+  ],
   "fiyat": 250.0,
   "eski": null,
   "stok": 8,
@@ -1816,7 +2012,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu": {
   "yeni": true,
@@ -1826,7 +2022,10 @@
   "ad": "Uzman Pomsan Delta Uyumlu Plastik İlaçlama Çubuğu",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "İlaçlama Pompası Yedek Parçası"
+  ],
   "fiyat": 250.0,
   "eski": null,
   "stok": 9,
@@ -1841,7 +2040,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-pomsan-delta-uyumlu-plastik-tetik": {
   "yeni": true,
@@ -1851,7 +2050,10 @@
   "ad": "Uzman Pomsan Delta Uyumlu Plastik Tetik",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "İlaçlama Pompası Yedek Parçası"
+  ],
   "fiyat": 175.0,
   "eski": 250.0,
   "stok": 2,
@@ -1866,7 +2068,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi": {
   "yeni": true,
@@ -1876,7 +2078,10 @@
   "ad": "İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası",
   "marka": "İlposan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2299.0,
   "eski": 2599.0,
   "stok": 44,
@@ -1891,7 +2096,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sinpest-karasinek-ilaci": {
   "yeni": true,
@@ -1901,7 +2106,9 @@
   "ad": "Sinpest Karasinek İlacı",
   "marka": "Sinpest",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları"
+  ],
   "fiyat": 350.0,
   "eski": null,
   "stok": 10,
@@ -1916,7 +2123,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "sinpest-toz-karasinek-ilaci": {
   "yeni": true,
@@ -1926,7 +2133,9 @@
   "ad": "Sinpest Toz Karasinek İlacı",
   "marka": "Sinpest",
   "kategori": "hasere",
-  "alt": "Sinek ve Uçan Haşere",
+  "alt": [
+   "Sinek İlaçları"
+  ],
   "fiyat": 275.0,
   "eski": null,
   "stok": 10,
@@ -1941,7 +2150,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-lityum-akulu-ilaclama-pompasi-5-lt": {
   "yeni": true,
@@ -1951,7 +2160,10 @@
   "ad": "Uzman Lityum Akülü İlaçlama Pompası 5 Lt",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2650.0,
   "eski": 3000.0,
   "stok": 25,
@@ -1967,7 +2179,7 @@
   "metab": "",
   "meta": "",
   "desi": 5.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-lityum-akulu-ilaclama-pompasi-8-lt": {
   "yeni": true,
@@ -1977,7 +2189,10 @@
   "ad": "Uzman Lityum Akülü İlaçlama Pompası 8 Lt",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2800.0,
   "eski": 3100.0,
   "stok": 0,
@@ -1993,7 +2208,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "pomsan-10-litre-basincli-ilaclama-pompasi-k-93": {
   "yeni": true,
@@ -2003,7 +2218,9 @@
   "ad": "Pomsan 10 Litre Basınçlı Ilaclama Pompası K-93",
   "marka": "Pomsan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları"
+  ],
   "fiyat": 1250.0,
   "eski": null,
   "stok": 20,
@@ -2018,7 +2235,7 @@
   "metab": "",
   "meta": "",
   "desi": 0.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "pomsan-5-litre-basincli-ilaclama-pompasi-k-91": {
   "yeni": true,
@@ -2028,7 +2245,9 @@
   "ad": "Pomsan 5 Litre Basınçlı Ilaçlama Pompası K-91",
   "marka": "Pomsan",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları"
+  ],
   "fiyat": 1200.0,
   "eski": 1500.0,
   "stok": 20,
@@ -2043,7 +2262,7 @@
   "metab": "",
   "meta": "",
   "desi": 0.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "ramorin-tane-bugday-fare-ilaci-200-gr": {
   "yeni": true,
@@ -2053,7 +2272,9 @@
   "ad": "RAMORİN TANE BUĞDAY FARE İLACI - 200 GR",
   "marka": "Ramorin",
   "kategori": "hasere",
-  "alt": "Fare ve Kemirgen",
+  "alt": [
+   "Fare İlaçları"
+  ],
   "fiyat": 200.0,
   "eski": null,
   "stok": 0,
@@ -2068,7 +2289,7 @@
   "metab": "",
   "meta": "",
   "desi": 1.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "guno-16-lt-akulu-sirt-ilaclama-pompasi": {
   "yeni": true,
@@ -2078,7 +2299,10 @@
   "ad": "Guno 16 Lt Akülü Sırt Ilaçlama Pompası",
   "marka": "Guno",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
   "fiyat": 2850.0,
   "eski": null,
   "stok": 11,
@@ -2093,7 +2317,7 @@
   "metab": "",
   "meta": "",
   "desi": 5.0,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-2-litre-kopuk-atarli-manuel-basincli-pompa-k-41": {
   "yeni": true,
@@ -2103,7 +2327,11 @@
   "ad": "Uzman 2 Litre Köpük Atarlı Manuel Basınçlı Pompa K-41",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 545.0,
   "eski": null,
   "stok": 50,
@@ -2120,7 +2348,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "uzman-2-lt-sarjli-puskurtucu-usr-41": {
   "yeni": true,
@@ -2130,7 +2358,11 @@
   "ad": "Uzman 2 Lt Şarjlı Püskürtücü (USR-41)",
   "marka": "Uzman",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Akülü / Şarjlı İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 1349.0,
   "eski": null,
   "stok": 50,
@@ -2148,7 +2380,7 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  },
  "guno-mac-2-lt-basincli-sprey-pompa-gnm-p01": {
   "yeni": true,
@@ -2158,7 +2390,11 @@
   "ad": "Guno Mac 2 Lt Basınçlı Sprey Pompa GNM-P01",
   "marka": "Guno",
   "kategori": "ekipman",
-  "alt": "İlaçlama Pompaları",
+  "alt": [
+   "İlaçlama Pompaları",
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
   "fiyat": 549.0,
   "eski": null,
   "stok": 25,
@@ -2173,6 +2409,6 @@
   "metab": "",
   "meta": "",
   "desi": null,
-  "guncelleme": "2026-11-29T19:58:15.391021Z"
+  "guncelleme": "2026-11-29T20:00:39.522951Z"
  }
 }
