@@ -62,6 +62,7 @@ JS = r"""
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#urun-ekle"]'); if (a) { e.preventDefault(); ac(); } }, true);
   if (location.hash === '#urun-ekle') ac();
   addEventListener('hashchange', () => { if (location.hash === '#urun-ekle') ac(); });
+  addEventListener('hashchange', () => { const u = document.getElementById('ue'); if (u && location.hash !== '#urunler' && location.hash !== '#urun-ekle') u.classList.remove('on'); }); // başka bölüme geçince ürün penceresi kapanır
 })();
 """
 k = s.rindex('</script>'); s = s[:k] + JS + s[k:]
