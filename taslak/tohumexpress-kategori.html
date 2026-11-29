@@ -401,11 +401,30 @@
     .tabbar a.on { color: var(--g); }
     .tabbar svg { width: 22px; height: 22px; }
   }
+/* MOBIL_BAS */
+.mmenu { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.mmenu .ort { position: absolute; inset: 0; background: rgba(10, 20, 12, .45); opacity: 0; transition: opacity .2s; }
+.mmenu .pan { position: absolute; top: 0; bottom: 0; left: 0; width: min(84vw, 340px); background: #fff; transform: translateX(-100%); transition: transform .25s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 10px 0 24px; box-shadow: 8px 0 30px rgba(0,0,0,.12); }
+.mmenu.on { pointer-events: auto; } .mmenu.on .ort { opacity: 1; } .mmenu.on .pan { transform: none; }
+.mmenu .bas { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+.mmenu .bas img { height: 46px; width: auto; } .mmenu .kap { border: 0; background: none; font-size: 28px; line-height: 1; padding: 6px 10px; color: var(--ink); cursor: pointer; }
+.mmenu .bl { padding: 16px 20px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.mmenu a { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; font-weight: 600; font-size: 16px; color: var(--ink); border-bottom: 1px solid #f0f2ef; }
+.mmenu a::after { content: '›'; color: var(--muted); font-size: 20px; } .mmenu a.hl { color: var(--o-d); }
+@view-transition { navigation: auto; }
+@media (max-width: 860px) {
+  .announce { font-size: 12.5px; } .announce .wrap { padding-top: 6px; padding-bottom: 6px; }
+  .msearch { padding: 0 16px 10px; max-height: 60px; overflow: hidden; transition: max-height .2s, padding .2s, opacity .15s; }
+  .msearch .search { height: 40px; } .msearch .search input { font-size: 15px; }
+  body.kucuk .msearch { max-height: 0; padding-bottom: 0; opacity: 0; }
+}
+/* MOBIL_SON */
 
   .kt-h { padding: 26px 0 8px; } .crumb2 { font-size: 13px; color: var(--muted); margin-bottom: 10px; } .crumb2 a:hover { color: var(--g); }
   .kt-h h1 { font-family: Fraunces, Georgia, serif; font-size: 38px; color: var(--g-dd); margin: 0 0 8px; } .kt-h p { color: var(--muted); max-width: 760px; margin: 0; font-size: 15.5px; }
   .subs { display: flex; gap: 10px; overflow-x: auto; padding: 18px 0 6px; scrollbar-width: none; }
   .subs { flex-wrap: wrap; overflow: visible !important; gap: 8px !important; }
+  @media (max-width: 860px) { .subs { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; padding-bottom: 4px; } }
   .subs button, .subs a { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 16px; cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--ink); line-height: 1.2; }
   .subs button:hover, .subs a:hover { border-color: var(--g); }
   .subs button img, .subs a img { display: none; } .subs span { display: contents; }
@@ -485,6 +504,16 @@
     <li class="hl"><a href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a></li>
   </ul></nav>
 </header>
+<div class="mmenu" id="mMenu" aria-hidden="true"><div class="ort"></div><nav class="pan" aria-label="Menü">
+  <div class="bas"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"><button class="kap" aria-label="Menüyü kapat">×</button></div>
+  <div class="bl">Kategoriler</div>
+  <a href="tohumexpress-kategori.html?k=fide">Fideler</a><a href="tohumexpress-kategori.html?k=sebze">Sebze Tohumları</a><a href="tohumexpress-kategori.html?k=ata">Ata Tohumları</a><a href="tohumexpress-kategori.html?k=aroma">Aromatik &amp; Yeşillik</a><a href="tohumexpress-kategori.html?k=cicek">Çiçek Tohumları</a><a href="tohumexpress-kategori.html?k=cim">Çim &amp; Yonca</a><a href="tohumexpress-kategori.html?k=meyve">Meyve Tohumu</a><a href="tohumexpress-kategori.html?k=set">Aylık Tohum Setleri</a><a href="tohumexpress-kategori.html?k=toprak">Toprak &amp; Gübre</a>
+  <a class="hl" href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a>
+  <div class="bl">Hesap ve yardım</div>
+  <a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp'tan yazın</a>
+</nav></div><!-- /mMenu -->
+
+
 
 <main class="wrap">
  <div class="kt-h"><div class="crumb2"><a href="tohumexpress-ana-sayfa.html">Ana sayfa</a> / <span id="kC">Toprak &amp; Gübre</span></div>
@@ -691,6 +720,21 @@ function card(s, opt = {}) {
     <button class="add" data-add="${s}">${!p.stok ? 'Gelince haber ver' : VARY[s] ? `${VARY[s].v.length} seçenek · Seç` : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Sepete ekle'}</button></div></a>`;
 }
 
+// MOBIL_JS_BAS
+(function () {
+  const m = document.getElementById('mMenu'), b = document.querySelector('.burger');
+  if (m && b) {
+    const ac = (x) => { m.classList.toggle('on', x); m.setAttribute('aria-hidden', !x); document.body.style.overflow = x ? 'hidden' : ''; };
+    b.addEventListener('click', () => ac(true));
+    m.addEventListener('click', (e) => { if (e.target.closest('.ort, .kap') || e.target.closest('a')) ac(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') ac(false); });
+  }
+  let sonY = 0;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - sonY) < 6) return; document.body.classList.toggle('kucuk', y > 140 && y > sonY); sonY = y; }, { passive: true });
+  // Yeni açılan sayfa en üstten başlasın (geri gelince kaldığı yer korunur)
+  try { const n = performance.getEntriesByType('navigation')[0]; if (!location.hash && (!n || n.type === 'navigate')) { scrollTo(0, 0); addEventListener('DOMContentLoaded', () => scrollTo(0, 0)); } } catch (e) {}
+})();
+// MOBIL_JS_SON
 
 // ---------- Kategori: Toprak & Gübre ----------
 const $ = (s) => document.querySelector(s);
@@ -824,7 +868,7 @@ if (KK !== 'toprak') {
   document.title = (KK === 'ara' ? '“' + QQ + '” araması' : bas) + ' | Tohum Express';
   $('#kH').textContent = KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas; $('#kC').textContent = KK === 'ara' ? 'Arama' : KK === 'marka' ? 'Marka: ' + bas : bas; $('#kP').textContent = acik;
   const KSAY = (k) => k === 'toprak' ? SL.length : Object.keys(URUN).filter((s) => katOf2(s) === k).length;
-  if (KK === 'marka') { const MK = [...new Set(Object.values(URUN).map((u) => u[1]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr')); $('#subs').innerHTML = MK.map((m) => `<a class="${m === QM ? 'on' : ''}" href="tohumexpress-kategori.html?m=${encodeURIComponent(m)}">${esc(m)}<small>${Object.values(URUN).filter((u) => u[1] === m).length}</small></a>`).join(''); } else $('#subs').innerHTML = [...Object.entries(KATL).filter(([k]) => k !== 'ara').map(([k, [b]]) => [k, b]), ['toprak', 'Toprak &amp; Gübre']].map(([k, b]) => `<a class="${k === KK ? 'on' : ''}" href="tohumexpress-kategori.html?k=${k}">${b}<small>${KSAY(k)}</small></a>`).join('');
+  if (KK === 'marka') { const MK = [...new Set(Object.values(URUN).map((u) => u[1]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr')); $('#subs').innerHTML = MK.map((m) => `<a class="${m === QM ? 'on' : ''}" href="tohumexpress-kategori.html?m=${encodeURIComponent(m)}">${esc(m)}<small>${Object.values(URUN).filter((u) => u[1] === m).length}</small></a>`).join(''); } else { $('#subs').innerHTML = ''; $('#subs').style.display = 'none'; /* SERIT_YOK */ } if (0) $('#subs').innerHTML = [...Object.entries(KATL).filter(([k]) => k !== 'ara').map(([k, [b]]) => [k, b]), ['toprak', 'Toprak &amp; Gübre']].map(([k, b]) => `<a class="${k === KK ? 'on' : ''}" href="tohumexpress-kategori.html?k=${k}">${b}<small>${KSAY(k)}</small></a>`).join('');
   $('#seoT').style.display = 'none';
   if (KK === 'ara') { const si = document.querySelector('.search input'); if (si) si.value = QQ; }
   document.addEventListener('change', (e) => { const t = e.target;

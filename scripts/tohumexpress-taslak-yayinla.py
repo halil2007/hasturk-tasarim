@@ -18,11 +18,24 @@ VERI = os.path.join(KOK, 'veri', 'tohumexpress')
 TUR = {'.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg'}
 ALAN = 'https://tohumexpress.com'
 
+URUN_PARCA = {}  # ürün sayfasından ayrılan, isteğe göre yalnız ilgili ürünü gönderilen veriler
+
+def urun_sayfasi_ayir(h):
+    dec = json.JSONDecoder()
+    for ad, isaret in (('YALL', 'const YALL = '), ('DESC', 'const DESC = '), ('META', ', META = ')):
+        i = h.index(isaret) + len(isaret)
+        veri, j = dec.raw_decode(h, i)
+        URUN_PARCA[ad] = veri
+        h = h[:i] + '__' + ad + '__' + h[j:]
+    return h
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
         if f.startswith('tohumexpress-') and f.endswith('.html'):
-            out['/' + f] = [TUR['.html'], 0, open(os.path.join(TASLAK, f), encoding='utf-8').read()]
+            h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
+            if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
+            out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')
     for f in sorted(os.listdir(foto)):
         ext = os.path.splitext(f)[1]
@@ -83,13 +96,15 @@ SRC = os.path.join(KOK, 'src', 'tohumexpress')
 
 def worker_kodu():
     U = urunler()
+    F = dosyalar()
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
-        'const F = ' + json.dumps(dosyalar(), ensure_ascii=False) + ';',
+        'const F = ' + json.dumps(F, ensure_ascii=False) + ';',
         'const URUNLER = new Set(' + json.dumps(U) + ');',
         'const YONLENDIR = ' + json.dumps(YONLENDIR, ensure_ascii=False) + ';',
         'const GIZLI = new Set(' + json.dumps(GIZLI) + ');',
         'const BASE = ' + json.dumps(temel(), ensure_ascii=False, separators=(',', ':')) + ';',
+        'const URUN_PARCA = ' + json.dumps(URUN_PARCA, ensure_ascii=False, separators=(',', ':')) + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
     w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'")

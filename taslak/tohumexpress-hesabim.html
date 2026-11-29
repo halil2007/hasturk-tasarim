@@ -401,6 +401,24 @@
     .tabbar a.on { color: var(--g); }
     .tabbar svg { width: 22px; height: 22px; }
   }
+/* MOBIL_BAS */
+.mmenu { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.mmenu .ort { position: absolute; inset: 0; background: rgba(10, 20, 12, .45); opacity: 0; transition: opacity .2s; }
+.mmenu .pan { position: absolute; top: 0; bottom: 0; left: 0; width: min(84vw, 340px); background: #fff; transform: translateX(-100%); transition: transform .25s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 10px 0 24px; box-shadow: 8px 0 30px rgba(0,0,0,.12); }
+.mmenu.on { pointer-events: auto; } .mmenu.on .ort { opacity: 1; } .mmenu.on .pan { transform: none; }
+.mmenu .bas { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+.mmenu .bas img { height: 46px; width: auto; } .mmenu .kap { border: 0; background: none; font-size: 28px; line-height: 1; padding: 6px 10px; color: var(--ink); cursor: pointer; }
+.mmenu .bl { padding: 16px 20px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.mmenu a { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; font-weight: 600; font-size: 16px; color: var(--ink); border-bottom: 1px solid #f0f2ef; }
+.mmenu a::after { content: '›'; color: var(--muted); font-size: 20px; } .mmenu a.hl { color: var(--o-d); }
+@view-transition { navigation: auto; }
+@media (max-width: 860px) {
+  .announce { font-size: 12.5px; } .announce .wrap { padding-top: 6px; padding-bottom: 6px; }
+  .msearch { padding: 0 16px 10px; max-height: 60px; overflow: hidden; transition: max-height .2s, padding .2s, opacity .15s; }
+  .msearch .search { height: 40px; } .msearch .search input { font-size: 15px; }
+  body.kucuk .msearch { max-height: 0; padding-bottom: 0; opacity: 0; }
+}
+/* MOBIL_SON */
 
   body { background: #fff; }
   .hs-top { background: linear-gradient(120deg, #0a2e16, #1d6b34); color: #e6f1e0; }
@@ -510,6 +528,16 @@
     <li class="hl"><a href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a></li>
   </ul></nav>
 </header>
+<div class="mmenu" id="mMenu" aria-hidden="true"><div class="ort"></div><nav class="pan" aria-label="Menü">
+  <div class="bas"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"><button class="kap" aria-label="Menüyü kapat">×</button></div>
+  <div class="bl">Kategoriler</div>
+  <a href="tohumexpress-kategori.html?k=fide">Fideler</a><a href="tohumexpress-kategori.html?k=sebze">Sebze Tohumları</a><a href="tohumexpress-kategori.html?k=ata">Ata Tohumları</a><a href="tohumexpress-kategori.html?k=aroma">Aromatik &amp; Yeşillik</a><a href="tohumexpress-kategori.html?k=cicek">Çiçek Tohumları</a><a href="tohumexpress-kategori.html?k=cim">Çim &amp; Yonca</a><a href="tohumexpress-kategori.html?k=meyve">Meyve Tohumu</a><a href="tohumexpress-kategori.html?k=set">Aylık Tohum Setleri</a><a href="tohumexpress-kategori.html?k=toprak">Toprak &amp; Gübre</a>
+  <a class="hl" href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a>
+  <div class="bl">Hesap ve yardım</div>
+  <a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp'tan yazın</a>
+</nav></div><!-- /mMenu -->
+
+
 
 <div class="hs-top"><div class="wrap">
   <span class="hs-av">AY</span><div><h1 class="serif">Merhaba Ayşe 🌱</h1><p>2023'ten beri bizimlesiniz · İstanbul / Kadıköy</p></div>
@@ -738,6 +766,21 @@ function card(s, opt = {}) {
     <button class="add" data-add="${s}">${!p.stok ? 'Gelince haber ver' : VARY[s] ? `${VARY[s].v.length} seçenek · Seç` : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Sepete ekle'}</button></div></a>`;
 }
 
+// MOBIL_JS_BAS
+(function () {
+  const m = document.getElementById('mMenu'), b = document.querySelector('.burger');
+  if (m && b) {
+    const ac = (x) => { m.classList.toggle('on', x); m.setAttribute('aria-hidden', !x); document.body.style.overflow = x ? 'hidden' : ''; };
+    b.addEventListener('click', () => ac(true));
+    m.addEventListener('click', (e) => { if (e.target.closest('.ort, .kap') || e.target.closest('a')) ac(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') ac(false); });
+  }
+  let sonY = 0;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - sonY) < 6) return; document.body.classList.toggle('kucuk', y > 140 && y > sonY); sonY = y; }, { passive: true });
+  // Yeni açılan sayfa en üstten başlasın (geri gelince kaldığı yer korunur)
+  try { const n = performance.getEntriesByType('navigation')[0]; if (!location.hash && (!n || n.type === 'navigate')) { scrollTo(0, 0); addEventListener('DOMContentLoaded', () => scrollTo(0, 0)); } } catch (e) {}
+})();
+// MOBIL_JS_SON
 
 // ---------- Örnek müşteri: Ayşe Yılmaz (taslak) ----------
 const TUR2 = {"domates": {"ad": "Domates", "aylar": [{"t": [3, 4], "not": "fide için, kapalı alanda"}, {"d": [4, 5], "not": "fide dikimi; sıcak bölgelerde daha erken"}], "derinlik": "0,5–1 cm", "cimlenme": "6–8 gün"}, "biber": {"ad": "Biber", "aylar": [{"t": [3], "not": "fide için, kapalı alanda"}, {"d": [4, 5], "not": "fide dikimi"}], "derinlik": "0,5–1 cm", "cimlenme": "8–14 gün"}, "patlican": {"ad": "Patlıcan", "aylar": [{"t": [3], "not": "fide için, kapalı alanda"}, {"d": [4, 5], "not": "fide dikimi"}], "derinlik": "0,5–1 cm", "cimlenme": "8–15 gün"}, "hiyar": {"ad": "Hıyar (salatalık)", "aylar": [], "derinlik": "2,5–3 cm", "cimlenme": "6–8 gün"}, "kabak": {"ad": "Kabak", "aylar": [{"t": [4, 5], "not": "doğrudan yerine"}], "derinlik": "2–3 cm", "cimlenme": "6–12 gün"}, "balkabagi": {"ad": "Bal kabağı", "aylar": [{"t": [4, 5], "not": "doğrudan yerine"}], "derinlik": "3–5 cm", "cimlenme": null}, "fasulye": {"ad": "Fasulye", "aylar": [{"t": [4, 5, 6, 7, 8], "not": "doğrudan yerine"}], "derinlik": "3–5 cm", "cimlenme": "1–2 hafta"}, "barbunya": {"ad": "Barbunya", "aylar": [], "derinlik": "3–5 cm", "cimlenme": "6–9 gün"}, "bezelye": {"ad": "Bezelye", "aylar": [{"t": [10, 11, 12], "not": "kışı ılık geçen bölgelerde"}, {"t": [2, 3], "not": "kışı soğuk geçen bölgelerde"}], "derinlik": "3–5 cm", "cimlenme": "5–10 gün"}, "bamya": {"ad": "Bamya", "aylar": [], "derinlik": "2–2,5 cm", "cimlenme": "6–12 gün"}, "marul": {"ad": "Marul / salata", "aylar": [{"t": [10]}], "derinlik": "0,5–1 cm", "cimlenme": "6–10 gün"}, "ispanak": {"ad": "Ispanak", "aylar": [{"t": [10]}], "derinlik": "1–3 cm (hafif toprakta daha derin)", "cimlenme": "5–10 gün"}, "lahana": {"ad": "Lahana (beyaz lahana, kara lahana)", "aylar": [{"t": [7, 8], "not": "kışlık için fide"}], "derinlik": "0,5–1,5 cm", "cimlenme": "4–10 gün"}, "havuc": {"ad": "Havuç", "aylar": [{"t": [3, 4], "not": "ana ekim dönemi"}, {"t": [10, 11], "not": "kışı toprakta geçirir, ilkbaharda erken hasat"}], "derinlik": "1–1,5 cm", "cimlenme": "10–20 gün (yavaş çimlenir)"}, "turp": {"ad": "Turp", "aylar": [{"t": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5], "not": "fındık turpu, 15 gün arayla"}, {"t": [7, 8], "not": "kışlık büyük turplar"}], "derinlik": "1,5–2 cm", "cimlenme": "3–8 gün"}, "maydanoz": {"ad": "Maydanoz", "aylar": [{"t": [9, 10], "not": "kış maydanozu; zor çimlendiği için biraz fazla tohum kullanılır"}], "derinlik": "0,5–1 cm", "cimlenme": "14–21 gün (yavaş çimlenir, sabırlı olun)"}, "dereotu": {"ad": "Dereotu", "aylar": [{"t": [3, 4]}], "derinlik": "Çok yüzeysel: tohumlar serpilip toprağa hafifçe bastırılır", "cimlenme": null}, "roka": {"ad": "Roka", "aylar": [{"t": [3, 4, 5, 6]}, {"t": [9], "not": "serin bölgelerde ikinci ekim"}, {"t": [10], "not": "ılıman bölgelerde"}], "derinlik": "Yaklaşık 0,5 cm", "cimlenme": null}, "tere": {"ad": "Tere", "aylar": [{"t": [3, 4, 5, 6]}, {"t": [9], "not": "serin bölgelerde ikinci ekim"}, {"t": [10]}], "derinlik": "Yaklaşık 0,5 cm", "cimlenme": null}, "pazi": {"ad": "Pazı", "aylar": [], "derinlik": null, "cimlenme": "8–16 gün"}}, TURU = {"altinvadi-arapsaci-marul-tohumu-kivircik": "marul", "altinvadi-patlican-tohumu-aydin-siyahi-10-gr": "patlican", "altinvadi-salatalik-tohumu-beith-alpha-10-gr": "hiyar", "altinvadi-beyaz-lahana-tohumu": "lahana", "altinvadi-bezelye-tohumu-25-gr": "bezelye", "altinvadi-cherry-domates-tohumu-5-gr": "domates", "altinvadi-dereotu-tohumu-10-gr": "dereotu", "altinvadi-dolma-biber-tohumu-10-gr": "biber", "altinvadi-findik-turpu-tohumu-toros-kirmizi": "turp", "altinvadi-ispanak-tohumu-10-gr": "ispanak", "altinvadi-japon-beyazi-turp-tohumu": "turp", "altinvadi-koy-tipi-domates-tohumu-5-gr": "domates", "altinvadi-pazi-tohumu-10-gr": "pazi", "altinvadi-pembe-domates-tohumu-5-gr": "domates", "altinvadi-renkli-havuc-tohumu-5-gr": "havuc", "altinvadi-roka-tohumu-toros-iri-yaprak": "roka", "altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": "fasulye", "altinvadi-sirik-domates-tohumu-5-gr": "domates", "altinvadi-salatalik-tohumu-sirik-f1-5-gr": "hiyar", "altinvadi-tere-tohumu-10-gr": "tere", "altinvadi-toros-kirmizisi-turp-tohumu": "turp", "altinvadi-toros-maydanozu-tohumu-10-gr": "maydanoz", "altinvadi-toros-sus-biberi-tohumu": "biber", "altinvadi-marul-tohumu-yedikule-10-gr": "marul", "altinvadi-cin-turpu-tohumu-5-gr": "turp", "altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": "fasulye", "arom-dere-otu-ata-tohumu-50-adet": "dereotu", "arzuman-aci-kil-biber-tohumu-10-gr": "biber", "arzuman-bal-kabagi-tohumu-10-gr": "balkabagi", "arzuman-bamya-tohumu-sultani": "bamya", "arzuman-beyaz-sakiz-kabak-tohumu-10-gr": "kabak", "arzuman-dereotu-derem-tohumu-25-gr": "dereotu", "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": "fasulye", "arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": "fasulye", "arzuman-giant-italiana-maydanoz-tohumu-25-gr": "maydanoz", "arzuman-helen-tere-tohumu-25-gr": "tere", "arzuman-koy-tipi-domates-tohumu": "domates", "arzuman-msc-50-yer-domatesi-tohumu-5-gr": "domates", "arzuman-marmande-domates-tohumu": "domates", "arzuman-mazamort-ucburun-biber-tohumu-10-gr": "biber", "arzuman-nantes-havuc-tohumu-10-gr": "havuc", "arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": "hiyar", "arzuman-oturak-barbunya-tohumu-50-gr": "barbunya", "arzuman-rota-roka-tohumu-25-gr": "roka", "arzuman-selen-f1-oturak-hiyar-tohumu": "hiyar", "arzuman-simbo-oturak-fasulye-tohumu-50-gr": "fasulye", "arzuman-siyah-kabak-tohumu": "kabak", "arzuman-sirik-barbunya-tohumu-50-gr": "barbunya", "arzuman-tatli-kil-biber-tohumu-10-gr": "biber", "arzuman-yaprak-karalahana-tohumu-10-gr": "lahana", "arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": "biber", "arzuman-cengelkoy-hiyar-tohumu-10-gr": "hiyar", "arzuman-oz-ayse-fasulye-tohumu-50-gr": "fasulye", "arzuman-ince-yaprak-maydanoz-tohumu-25-gr": "maydanoz", "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": "domates", "kocas-patlicani-ata-tohumu-50-adet": "patlican", "topak-patlican-ata-tohumu-50-adet": "patlican", "turuncu-salkim-domates-ata-tohumu-50-adet": "domates", "yamula-patlicani-ata-tohumu-50-adet": "patlican", "cifteler-biberi-ata-tohumu-50-adet": "biber", "sahnali-aci-sivri-biber-ata-tohumu-50-adet": "biber"};

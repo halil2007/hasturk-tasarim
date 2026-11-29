@@ -401,6 +401,24 @@
     .tabbar a.on { color: var(--g); }
     .tabbar svg { width: 22px; height: 22px; }
   }
+/* MOBIL_BAS */
+.mmenu { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.mmenu .ort { position: absolute; inset: 0; background: rgba(10, 20, 12, .45); opacity: 0; transition: opacity .2s; }
+.mmenu .pan { position: absolute; top: 0; bottom: 0; left: 0; width: min(84vw, 340px); background: #fff; transform: translateX(-100%); transition: transform .25s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 10px 0 24px; box-shadow: 8px 0 30px rgba(0,0,0,.12); }
+.mmenu.on { pointer-events: auto; } .mmenu.on .ort { opacity: 1; } .mmenu.on .pan { transform: none; }
+.mmenu .bas { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+.mmenu .bas img { height: 46px; width: auto; } .mmenu .kap { border: 0; background: none; font-size: 28px; line-height: 1; padding: 6px 10px; color: var(--ink); cursor: pointer; }
+.mmenu .bl { padding: 16px 20px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.mmenu a { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; font-weight: 600; font-size: 16px; color: var(--ink); border-bottom: 1px solid #f0f2ef; }
+.mmenu a::after { content: '›'; color: var(--muted); font-size: 20px; } .mmenu a.hl { color: var(--o-d); }
+@view-transition { navigation: auto; }
+@media (max-width: 860px) {
+  .announce { font-size: 12.5px; } .announce .wrap { padding-top: 6px; padding-bottom: 6px; }
+  .msearch { padding: 0 16px 10px; max-height: 60px; overflow: hidden; transition: max-height .2s, padding .2s, opacity .15s; }
+  .msearch .search { height: 40px; } .msearch .search input { font-size: 15px; }
+  body.kucuk .msearch { max-height: 0; padding-bottom: 0; opacity: 0; }
+}
+/* MOBIL_SON */
 
   /* ===== açılır sepet ===== */
   .ov { position: fixed; inset: 0; background: rgba(10,30,16,.45); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; }
@@ -615,7 +633,8 @@
       <label class="f"><span>İl</span><select name="til" required data-il><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
       <label class="f"><span>İlçe</span><select name="tilce" required data-ilce disabled><option value="">Önce il seçin</option></select></label>
       <label class="f full"><span>Mahalle</span><select name="tmah" required data-mah disabled><option value="">Önce ilçe seçin</option></select></label>
-      <label class="f full"><span>Açık adres</span><textarea name="tadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label></div>
+      <label class="f full"><span>Açık adres</span><textarea name="tadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label>
+      <label class="f"><span>Posta kodu <em>(isteğe bağlı)</em></span><input name="tposta" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="34000"></label></div>
      <label class="chk" style="margin-top:14px"><input type="checkbox" checked>Bu adresi sonraki siparişlerim için kaydet</label>
      <div class="navr"><button class="bk">← Geri</button><button class="nx">Devam et</button></div></div>
    </section>
@@ -646,7 +665,8 @@
       <label class="f"><span>İl</span><select name="fil" required data-il><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
       <label class="f"><span>İlçe</span><select name="filce" required data-ilce disabled><option value="">Önce il seçin</option></select></label>
       <label class="f full"><span>Mahalle</span><select name="fmah" required data-mah disabled><option value="">Önce ilçe seçin</option></select></label>
-      <label class="f full"><span>Açık adres</span><textarea name="fadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label></div>
+      <label class="f full"><span>Açık adres</span><textarea name="fadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label>
+      <label class="f"><span>Posta kodu <em>(isteğe bağlı)</em></span><input name="fposta" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="34000"></label></div>
      </div>
      <div class="navr"><button class="bk">← Geri</button><button class="nx">Devam et</button></div>
     </div>
@@ -858,6 +878,21 @@ function card(s, opt = {}) {
     <button class="add" data-add="${s}">${!p.stok ? 'Gelince haber ver' : VARY[s] ? `${VARY[s].v.length} seçenek · Seç` : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Sepete ekle'}</button></div></a>`;
 }
 
+// MOBIL_JS_BAS
+(function () {
+  const m = document.getElementById('mMenu'), b = document.querySelector('.burger');
+  if (m && b) {
+    const ac = (x) => { m.classList.toggle('on', x); m.setAttribute('aria-hidden', !x); document.body.style.overflow = x ? 'hidden' : ''; };
+    b.addEventListener('click', () => ac(true));
+    m.addEventListener('click', (e) => { if (e.target.closest('.ort, .kap') || e.target.closest('a')) ac(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') ac(false); });
+  }
+  let sonY = 0;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - sonY) < 6) return; document.body.classList.toggle('kucuk', y > 140 && y > sonY); sonY = y; }, { passive: true });
+  // Yeni açılan sayfa en üstten başlasın (geri gelince kaldığı yer korunur)
+  try { const n = performance.getEntriesByType('navigation')[0]; if (!location.hash && (!n || n.type === 'navigate')) { scrollTo(0, 0); addEventListener('DOMContentLoaded', () => scrollTo(0, 0)); } } catch (e) {}
+})();
+// MOBIL_JS_SON
 
 // ---- Örnek sepet (taslak) ----
 const ESIK = 975, KARGO = 110; // panel › Ayarlar › Kargo
@@ -943,7 +978,7 @@ $('#payBtn').onclick = async () => {
   let no = '';
   const eft = ($('input[name=od]:checked') || {}).value === 'eft',  g = $('.gTop').textContent, ep = (($('[name=eposta]') || {}).value || '').trim();
   /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */
-  const parca = (p, ad, tel) => ({ ad, tel, il: v(p + 'il'), ilce: v(p + 'ilce'), mahalle: v(p + 'mah'), adres: v(p + 'adres') });
+  const parca = (p, ad, tel) => ({ ad, tel, il: v(p + 'il'), ilce: v(p + 'ilce'), mahalle: v(p + 'mah'), adres: v(p + 'adres'), posta_kodu: v(p + 'posta').replace(/\D/g, '').slice(0, 5) });
   const veri = { odeme: eft ? 'eft' : 'kart', tutar: g, kalemler: SEPET.map(([s, n]) => [s, n, URUN[s][0], URUN[s][2]]),
     musteri: { ad: (v('tad') + ' ' + v('tsoyad')).trim(), tel: v('tel'), eposta: v('eposta') }, teslimat: parca('t', (v('tad') + ' ' + v('tsoyad')).trim(), v('ttel') || v('tel')),
     fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not') };
