@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toprak ve Gübre: Fide, Sebze ve Çilek Toprağı, Solucan Gübresi | Tohum Express</title>
+<meta name="description" content="Fide toprağı, sebze yetiştirme toprağı, çilek ve aromatik toprağı, cocopeat, perlit, vermikülit, leonardit ve solucan gübresi. Kullanım alanına göre filtreleyin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --g: #1d6b34; --g-d: #0f4220; --g-dd: #0a2e16; --g-l: #6fae3c; --g-s: #eef5e8;
+    --o: #f08a00; --o-d: #c86f00; --o-s: #fff3e2;
+    --cream: #f5f7f4; --sand: #eef1ec; --ink: #17201a; --muted: #5d685f; --line: #e3e7e1;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: Fraunces, Georgia, serif; letter-spacing: -.01em; }
+
+  /* ---------- duyuru ---------- */
+  .announce { background: var(--g-dd); color: #e6f1e0; font-size: 13px; }
+  .announce .wrap { display: flex; justify-content: center; gap: 36px; padding-top: 9px; padding-bottom: 9px; }
+  .announce b { color: #ffc46b; font-weight: 600; }
+  .announce span + span { padding-left: 36px; border-left: 1px solid rgba(255,255,255,.18); }
+
+  /* ---------- üst alan ---------- */
+  header.top { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .bar { display: flex; align-items: center; gap: 28px; height: 84px; }
+  .logo { flex: none; display: block; width: 190px; height: 64px; overflow: hidden; }
+  .logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }
+  .search { flex: 1; display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--cream); max-width: 620px; }
+  .search:focus-within { border-color: var(--g); background: #fff; }
+  .search svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 15px; outline: none; color: var(--ink); }
+  .search button { border: 0; background: var(--g); color: #fff; border-radius: 999px; height: 36px; padding: 0 18px; font-weight: 600; font-size: 14px; }
+  .acts { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .acts a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; font-size: 14px; font-weight: 500; position: relative; }
+  .acts a:hover { background: var(--cream); }
+  .acts svg { width: 23px; height: 23px; }
+  .acts .cnt { position: absolute; top: 2px; left: 26px; background: var(--o); color: #fff; font-size: 11px; font-weight: 700; font-style: normal; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; }
+  .burger { display: none; border: 0; background: none; padding: 8px; margin-left: -8px; }
+  .burger svg { width: 26px; height: 26px; }
+  nav.cats { border-top: 1px solid var(--line); }
+  nav.cats ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+  nav.cats a { display: block; padding: 13px 14px; font-size: 14.5px; font-weight: 600; color: #2b352d; border-bottom: 2.5px solid transparent; }
+  nav.cats a:hover { color: var(--g); border-bottom-color: var(--g); }
+  nav.cats li.hl { margin-left: auto; }
+  nav.cats li.hl a { color: var(--o-d); }
+  nav.cats li.hl a::before { content: "● "; font-size: 10px; vertical-align: 2px; }
+  .msearch { display: none; }
+  .msearch .search { max-width: none; height: 46px; }
+
+  /* ---------- açılış ---------- */
+  .hero { background: #fff; padding: 36px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--g); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 8px; }
+  .eyebrow i { width: 22px; height: 22px; border-radius: 50%; background: var(--g-s); display: grid; place-items: center; font-style: normal; }
+  .hero h1 { font-size: 54px; line-height: 1.06; margin: 20px 0 18px; font-weight: 700; color: var(--g-dd); }
+  .hero h1 em { font-style: normal; color: var(--o-d); }
+  .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 520px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 15.5px; border: 0; }
+  .btn.pri { background: var(--g); color: #fff; }
+  .btn.pri:hover { background: var(--g-d); }
+  .btn.sec { background: #fff; color: var(--g-dd); border: 1.5px solid var(--line); }
+  .btn.sec:hover { border-color: var(--g); }
+  .hero .search-big { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; color: var(--muted); align-items: center; }
+  .hero .search-big a { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; color: var(--ink); font-weight: 500; }
+  .hero .search-big a:hover { border-color: var(--g); color: var(--g); }
+  .trip { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: 470px; position: relative; }
+  .trip figure { margin: 0; position: relative; border-radius: 22px; overflow: hidden; }
+  .trip figure:first-child { grid-row: span 2; }
+  .trip img { width: 100%; height: 100%; object-fit: cover; }
+  .trip figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(255,255,255,.94); border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.3; }
+  .trip figcaption b { display: block; font-size: 14.5px; color: var(--g-dd); }
+  .trip figcaption i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--o); color: #fff; font-size: 11.5px; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
+  .chip { position: absolute; right: 14px; top: 14px; background: #fff; border-radius: 16px; box-shadow: 0 12px 30px rgba(15,66,32,.16); padding: 10px 14px; display: flex; gap: 12px; align-items: center; font-size: 13px; z-index: 2; }
+  .chip b { display: block; font-size: 14px; }
+  .chip small { color: var(--muted); }
+  .chip .dot { width: 40px; height: 40px; border-radius: 12px; background: var(--o-s); color: var(--o-d); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+
+  /* ---------- güven ---------- */
+  .trust { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+  .trust > div { display: flex; gap: 14px; align-items: center; padding: 22px 24px; }
+  .trust > div + div { border-left: 1px solid var(--line); }
+  .trust svg { width: 30px; height: 30px; color: var(--g); flex: none; }
+  .trust b { display: block; font-size: 14.5px; }
+  .trust small { color: var(--muted); font-size: 13px; }
+
+  /* ---------- bölüm başlıkları ---------- */
+  section.blk { padding-top: 72px; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+  .head h2 { font-size: 36px; margin: 0; line-height: 1.1; color: var(--g-dd); }
+  .head p { margin: 8px 0 0; color: var(--muted); font-size: 16px; max-width: 640px; }
+  .more { font-weight: 600; color: var(--g); white-space: nowrap; font-size: 15px; }
+  .more::after { content: " →"; }
+
+  /* ---------- kategoriler ---------- */
+  .catgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .catgrid .cat:first-child { grid-column: span 2; aspect-ratio: auto; }
+  .cat { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--g-dd); }
+  .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+  .cat:hover img { transform: scale(1.05); }
+  .cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,30,14,.82) 0%, rgba(6,30,14,.15) 55%, transparent 75%); }
+  .cat .tx { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+  .cat b { display: block; font-size: 19px; line-height: 1.2; }
+  .cat small { display: block; font-size: 13px; color: #d4e6cf; margin-top: 2px; }
+  .cat .go { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--g-dd); display: grid; place-items: center; font-weight: 700; transition: background .2s; }
+  .cat:hover .go { background: var(--o); color: #fff; }
+
+  /* ---------- öne çıkanlar üçlüsü ---------- */
+  .trio { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+  .feat { grid-row: span 2; background: var(--cream); border-radius: 24px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--line); }
+  .feat .tx { padding: 30px; display: flex; flex-direction: column; }
+  .feat .lbl { align-self: start; font-size: 12px; font-weight: 700; background: var(--g); color: #fff; border-radius: 999px; padding: 4px 12px; }
+  .feat h3 { font-size: 28px; line-height: 1.15; margin: 14px 0 10px; color: var(--g-dd); }
+  .feat p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+  .feat .inc { list-style: none; padding: 0; margin: 0 0 20px; font-size: 14px; }
+  .feat .inc li { padding: 6px 0 6px 24px; position: relative; }
+  .feat .inc li::before { content: "✓"; position: absolute; left: 2px; color: var(--g); font-weight: 700; }
+  .feat .fp { margin-top: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .feat .fp b { font-size: 26px; color: var(--g-dd); }
+  .feat .fp s { color: #999; }
+  .feat .im { background: #fff; display: grid; place-items: center; padding: 20px; }
+  .feat .im img { max-height: 360px; object-fit: contain; }
+  .ask { background: #1b7a3c; color: #e8f5e3; border-radius: 24px; padding: 24px 26px; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: end; position: relative; overflow: hidden; }
+  .ask .bub { grid-column: 1 / -1; display: grid; gap: 8px; margin-bottom: 8px; }
+  .ask .bub span { max-width: 78%; background: #fff; color: var(--ink); border-radius: 14px 14px 14px 4px; padding: 9px 13px; font-size: 13.5px; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+  .ask .bub span.me { justify-self: end; background: #dcf8c6; border-radius: 14px 14px 4px 14px; }
+  .ask small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; color: #bfe5b0; }
+  .ask h3 { margin: 2px 0 2px; color: #fff; font-size: 21px; }
+  .ask .wa { width: 54px; height: 54px; border-radius: 50%; background: #25d366; display: grid; place-items: center; color: #fff; grid-row: span 2; }
+  .ask .wa svg { width: 30px; height: 30px; }
+  .sets { background: var(--g-dd); color: #d9e8d4; border-radius: 24px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 120px; gap: 16px; align-items: center; }
+  .sets small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; color: #ffc46b; }
+  .sets h3 { margin: 4px 0 6px; color: #fff; font-size: 21px; }
+  .sets p { margin: 0 0 12px; font-size: 14px; }
+  .sets .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sets .row a { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: #fff; }
+  .sets .row a:hover { background: var(--o); border-color: var(--o); }
+  .sets img { width: 120px; height: 140px; object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; }
+
+  /* ---------- ürün kartı ---------- */
+  .rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s, border-color .15s; }
+  .card:hover { box-shadow: 0 14px 30px rgba(23,32,26,.08); border-color: #cfd6cd; }
+  .card .im { position: relative; background: var(--cream); aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 18px; }
+  .card .im img { max-height: 100%; width: auto; object-fit: contain; }
+  .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--o); color: #fff; }
+  .badge.atab { background: var(--g); }
+  .badge.out { background: #6b6b6b; }
+  .card .bd { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .card .br { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--g-l); min-height: 18px; }
+  .card h3 { font-size: 14.5px; font-weight: 600; line-height: 1.35; margin: 4px 0 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 39px; }
+  .card .pr { margin-top: auto; display: flex; align-items: baseline; gap: 4px; margin-bottom: 12px; }
+  .card .pr b { font-size: 18px; color: var(--g-dd); }
+  .card .pr s { color: #9a9a9a; font-size: 13px; margin-left: 6px; }
+  .card .add { width: 100%; height: 42px; border-radius: 12px; border: 0; background: var(--g); color: #fff; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .card .add:hover { background: var(--g-d); }
+  .card .add svg { width: 18px; height: 18px; }
+  .card.is-out .im img { opacity: .55; }
+  .card.is-out .add { background: #f1f1f1; color: #777; }
+  .eyb { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--o-d); margin-bottom: 6px; }
+
+  /* ---------- neden biz ---------- */
+  .why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .why div { border: 1px solid var(--line); border-top: 3px solid var(--g); border-radius: 16px; padding: 20px; }
+  .why b { display: block; font-size: 16px; margin-bottom: 6px; color: var(--g-dd); }
+  .why p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* ---------- rehber metni ---------- */
+  .seo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: start; }
+  .seo h2 { font-size: 30px; margin: 0 0 14px; color: var(--g-dd); line-height: 1.15; }
+  .seo p { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+  .seo .lnk { font-weight: 600; color: var(--g); }
+  .seo .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .seo .cols div { background: var(--cream); border-radius: 16px; padding: 18px 20px; }
+  .seo .cols b { display: block; margin-bottom: 8px; font-size: 14.5px; }
+  .seo .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  .seo .cols a:hover { color: var(--g); }
+
+  /* ---------- bu ay ne ekilir ---------- */
+  .planner { background: var(--g-dd); color: #eaf3e4; border-radius: 30px; padding: 44px 44px 40px; position: relative; overflow: hidden; }
+  .planner::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(111,174,60,.28), transparent 70%); }
+  .planner .head h2 { color: #fff; }
+  .planner .head p { color: #b9cdb9; }
+  .months { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 26px; position: relative; z-index: 1; }
+  .months button { border: 1px solid rgba(255,255,255,.18); background: transparent; color: #d7e6d2; border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 500; }
+  .months button:hover { border-color: rgba(255,255,255,.5); }
+  .months button.on { background: var(--o); border-color: var(--o); color: #fff; font-weight: 700; }
+  .months button.now::after { content: " •"; color: #ffc46b; }
+  .months button.on.now::after { color: #fff; }
+  .plist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; z-index: 1; }
+  .pc { background: #fff; color: var(--ink); border-radius: 18px; padding: 18px 18px 16px; display: flex; flex-direction: column; }
+  .pc .t { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+  .pc h3 { margin: 0; font-size: 22px; color: var(--g-dd); }
+  .pc .tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pc .tag.t { background: var(--g-s); color: var(--g); }
+  .pc .tag.d { background: var(--o-s); color: var(--o-d); }
+  .pc .note { color: var(--muted); font-size: 13.5px; margin: 6px 0 12px; min-height: 20px; }
+  .pc dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0 0 14px; font-size: 13.5px; }
+  .pc dt { color: var(--muted); }
+  .pc dd { margin: 0; font-weight: 600; }
+  .pc .prods { margin-top: auto; display: flex; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; align-items: center; }
+  .pc .prods a { width: 46px; height: 58px; border-radius: 10px; background: var(--cream); display: grid; place-items: center; padding: 4px; }
+  .pc .prods a img { max-height: 100%; }
+  .pc .prods span { font-size: 13px; color: var(--g); font-weight: 600; margin-left: auto; }
+  .pc .prods em { font-size: 13px; color: var(--muted); font-style: normal; }
+  .pempty { grid-column: 1 / -1; color: #c8dac4; padding: 20px 0; }
+  .src { position: relative; z-index: 1; margin: 22px 0 0; font-size: 12.5px; color: #93ad93; }
+
+  /* ---------- ata tohumu bandı ---------- */
+  .ata { display: grid; grid-template-columns: 380px 1fr; gap: 28px; align-items: stretch; }
+  .ata .intro { background: linear-gradient(160deg, #fdf0e3, #f8e3c9); border-radius: 26px; padding: 34px 30px; display: flex; flex-direction: column; }
+  .ata .intro small { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; color: var(--o-d); }
+  .ata .intro h2 { font-size: 34px; line-height: 1.1; margin: 12px 0 14px; color: var(--g-dd); }
+  .ata .intro p { color: #6a5a45; margin: 0 0 14px; font-size: 15px; }
+  .ata .intro ul { margin: 0 0 22px; padding: 0; list-style: none; font-size: 14.5px; }
+  .ata .intro li { padding: 7px 0 7px 28px; position: relative; border-top: 1px solid rgba(200,111,0,.15); }
+  .ata .intro li::before { content: "✓"; position: absolute; left: 4px; color: var(--g); font-weight: 700; }
+  .ata .intro .btn { margin-top: auto; align-self: start; }
+  .ata .rail { grid-template-columns: repeat(4, 1fr); }
+
+  /* ---------- tohumdan hasada ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; background: #fff; }
+  .step .im { background: var(--cream); border-radius: 16px; height: 130px; display: grid; place-items: center; padding: 10px; }
+  .step .im img { max-height: 100%; }
+  .step small { counter-increment: s; font-weight: 700; color: var(--o-d); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .step small::before { content: counter(s) ". adım"; }
+  .step h3 { margin: 4px 0 6px; font-size: 17px; }
+  .step p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  .step .pr { font-size: 13.5px; color: var(--muted); }
+  .step .pr b { color: var(--g-dd); font-size: 17px; }
+  .gift { margin-top: 18px; display: flex; align-items: center; gap: 16px; background: var(--g-s); border-radius: 18px; padding: 16px 22px; font-size: 15px; }
+  .gift svg { width: 30px; height: 30px; color: var(--g); flex: none; }
+
+  /* ---------- yıllık takvim ---------- */
+  .cal { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .cal .scroll { overflow-x: auto; }
+  .cal table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 13.5px; }
+  .cal th, .cal td { padding: 0; height: 40px; border-bottom: 1px solid #eceff0; }
+  .cal thead th { background: var(--cream); font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+  .cal thead th.cur { color: var(--o-d); }
+  .cal td.n { padding: 0 18px; font-weight: 600; white-space: nowrap; width: 170px; position: sticky; left: 0; background: #fff; z-index: 1; }
+  .cal td.n small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; line-height: 1.2; }
+  .cal td.m { position: relative; border-left: 1px solid #f1f3f0; }
+  .cal td.m.cur { background: #fff8ee; }
+  .cal td.m i { position: absolute; left: 3px; right: 3px; height: 10px; border-radius: 5px; }
+  .cal td.m i.t { background: var(--g-l); top: 9px; }
+  .cal td.m i.d { background: var(--o); bottom: 9px; }
+  .cal td.m i:only-child { top: 15px; bottom: auto; }
+  .legend { display: flex; gap: 22px; padding: 14px 18px; font-size: 13px; color: var(--muted); background: var(--cream); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 22px; height: 10px; border-radius: 5px; margin-right: 6px; }
+
+  /* ---------- rehber ---------- */
+  .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .guide { background: var(--cream); border-radius: 22px; padding: 26px; }
+  .guide .ic { width: 48px; height: 48px; border-radius: 14px; background: #fff; display: grid; place-items: center; color: var(--g); margin-bottom: 16px; }
+  .guide .ic svg { width: 26px; height: 26px; }
+  .guide h3 { margin: 0 0 8px; font-size: 19px; color: var(--g-dd); }
+  .guide p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* ---------- sss ---------- */
+  .faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+  .faq h2 { font-size: 36px; margin: 0 0 12px; color: var(--g-dd); line-height: 1.1; }
+  .faq .side p { color: var(--muted); }
+  .faq .contact { margin-top: 22px; display: grid; gap: 10px; }
+  .faq .contact a { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-weight: 600; }
+  .faq .contact svg { width: 22px; height: 22px; color: var(--g); }
+  details { border-bottom: 1px solid var(--line); }
+  details summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font-weight: 600; font-size: 16.5px; position: relative; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font-size: 24px; font-weight: 400; color: var(--g); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: -6px 0 20px; color: var(--muted); font-size: 15px; }
+
+  /* ---------- alt alan ---------- */
+  footer { margin-top: 88px; background: var(--g-dd); color: #c7d8c4; }
+  .fnews { border-bottom: 1px solid rgba(255,255,255,.1); }
+  .fnews .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 34px; padding-bottom: 34px; }
+  .fnews h3 { margin: 0; color: #fff; font-size: 24px; }
+  .fnews p { margin: 4px 0 0; font-size: 14.5px; }
+  .fnews form { display: flex; gap: 8px; flex: 0 1 460px; }
+  .fnews input { flex: 1; min-width: 0; height: 50px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; padding: 0 20px; font: inherit; }
+  .fnews input::placeholder { color: #93ad93; }
+  .fnews button { height: 50px; border: 0; border-radius: 999px; background: var(--o); color: #fff; font-weight: 700; padding: 0 24px; }
+  .fgrid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.3fr; gap: 32px; padding: 48px 0 40px; }
+  .fgrid .flogo { background: #fff; border-radius: 16px; width: 200px; height: 74px; overflow: hidden; margin-bottom: 16px; }
+  .fgrid .flogo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }
+  .fgrid p { font-size: 14px; margin: 0; }
+  .fgrid h4 { color: #fff; margin: 0 0 14px; font-size: 15px; }
+  .fgrid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 14px; }
+  .fgrid a:hover { color: #fff; }
+  .fgrid .ct li { display: flex; gap: 10px; }
+  .fgrid .ct svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--g-l); }
+  .fbot { border-top: 1px solid rgba(255,255,255,.1); }
+  .fbot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; font-size: 13px; flex-wrap: wrap; }
+  .soc { display: flex; gap: 10px; }
+  .soc a { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.08); display: grid; place-items: center; }
+  .soc svg { width: 18px; height: 18px; }
+  .pay { display: flex; gap: 8px; }
+  .pay span { background: #fff; color: #333; font-weight: 800; font-size: 11px; border-radius: 6px; padding: 5px 9px; letter-spacing: .03em; }
+
+  .tabbar { display: none; }
+
+  /* ---------- duyarlı ---------- */
+  @media (max-width: 1180px) {
+    .trio { grid-template-columns: 1fr; }
+    .feat { grid-row: auto; }
+    .why { grid-template-columns: 1fr 1fr; }
+    .seo { grid-template-columns: 1fr; }
+    .rail { grid-template-columns: repeat(4, 1fr); }
+    .ata { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .fgrid { grid-template-columns: 1fr 1fr 1fr; }
+    nav.cats ul { overflow-x: auto; scrollbar-width: none; }
+    nav.cats a { white-space: nowrap; }
+  }
+  @media (max-width: 860px) {
+    .wrap { padding: 0 16px; }
+    .announce .wrap { gap: 0; }
+    .announce span + span { display: none; }
+    .bar { height: 64px; gap: 10px; }
+    .burger { display: block; }
+    .logo { width: 132px; height: 46px; }
+    .acts a span { display: none; }
+    .acts a { padding: 8px; }
+    .acts .cnt { left: 22px; }
+    .acts a.acc { display: none; }
+    .bar .search { display: none; }
+    .msearch { display: block; padding: 0 16px 12px; }
+    nav.cats { display: none; }
+    .hero { padding: 20px 0 32px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 22px; }
+    .trip { order: -1; height: 300px; gap: 8px; }
+    .trip figure { border-radius: 16px; }
+    .trip figcaption { left: 8px; bottom: 8px; padding: 6px 9px; font-size: 0; }
+    .trip figcaption b { font-size: 13px; }
+    .chip { display: none; }
+    .hero h1 { font-size: 34px; margin-top: 14px; }
+    .hero p.lead { font-size: 16px; }
+    .btn { height: 48px; padding: 0 20px; font-size: 15px; }
+    .trust { grid-template-columns: 1fr 1fr; }
+    .trust > div { padding: 14px 12px; gap: 10px; align-items: start; }
+    .trust > div:nth-child(3) { border-left: 0; }
+    .trust > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .trust svg { width: 24px; height: 24px; }
+    .trust b { font-size: 13.5px; } .trust small { font-size: 12px; }
+    section.blk { padding-top: 52px; }
+    .head { flex-direction: column; align-items: start; gap: 8px; margin-bottom: 20px; }
+    .head h2, .faq h2 { font-size: 27px; }
+    .head p { font-size: 15px; }
+    .catgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cat:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+    .cat:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+    .cat:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+    .cat { border-radius: 16px; aspect-ratio: 1 / 1; }
+    .cat .tx { left: 12px; right: 12px; bottom: 12px; }
+    .cat b { font-size: 15px; } .cat small { font-size: 12px; } .cat .go { display: none; }
+    .rail, .ata .rail { display: flex; overflow-x: auto; gap: 12px; margin: 0 -16px; padding: 0 16px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .rail .card { flex: 0 0 64%; scroll-snap-align: start; }
+    .planner { border-radius: 22px; padding: 26px 18px; }
+    .months { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px 20px; padding: 0 18px; scrollbar-width: none; }
+    .months button { flex: none; }
+    .plist { grid-template-columns: 1fr; }
+    .ata .intro { padding: 26px 22px; }
+    .ata .intro h2 { font-size: 27px; }
+    .step { grid-template-columns: 90px 1fr; padding: 16px; gap: 14px; }
+    .step .im { height: 110px; }
+    .guides { grid-template-columns: 1fr; }
+    .feat { grid-template-columns: 1fr; }
+    .feat .im { order: -1; } .feat .im img { max-height: 220px; }
+    .feat .tx { padding: 22px; } .feat h3 { font-size: 23px; }
+    .sets { grid-template-columns: 1fr 86px; } .sets img { width: 86px; height: 104px; }
+    .why { grid-template-columns: 1fr; }
+    .seo .cols { grid-template-columns: 1fr; }
+    .seo h2 { font-size: 25px; }
+    .faq { grid-template-columns: 1fr; gap: 16px; }
+    .cal td.n { width: 130px; padding: 0 12px; }
+    .fnews .wrap { flex-direction: column; align-items: stretch; }
+    .fnews form { flex-basis: auto; }
+    .fgrid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+    .fgrid > div:first-child, .fgrid > div:last-child { grid-column: 1 / -1; }
+    footer { margin-top: 64px; padding-bottom: 64px; }
+    .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); z-index: 30; padding-bottom: env(safe-area-inset-bottom); }
+    .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 0 7px; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .tabbar a.on { color: var(--g); }
+    .tabbar svg { width: 22px; height: 22px; }
+  }
+
+  .kt-h { padding: 26px 0 8px; } .crumb2 { font-size: 13px; color: var(--muted); margin-bottom: 10px; } .crumb2 a:hover { color: var(--g); }
+  .kt-h h1 { font-family: Fraunces, Georgia, serif; font-size: 38px; color: var(--g-dd); margin: 0 0 8px; } .kt-h p { color: var(--muted); max-width: 760px; margin: 0; font-size: 15.5px; }
+  .subs { display: flex; gap: 10px; overflow-x: auto; padding: 18px 0 6px; scrollbar-width: none; }
+  .subs button { flex: none; display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); background: #fff; border-radius: 16px; padding: 8px 14px 8px 8px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); }
+  .subs button img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: var(--cream); padding: 2px; }
+  .subs button small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; text-align: left; } .subs button.on { border-color: var(--g); background: var(--g-s); }
+  .kt { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 14px; }
+  .flt { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow-y: auto; padding-right: 6px; scrollbar-width: thin; }
+  .fg3 { border-bottom: 1px solid var(--line); padding: 14px 0; } .fg3:first-child { padding-top: 0; }
+  .fg3 summary { list-style: none; cursor: pointer; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; } .fg3 summary::-webkit-details-marker { display: none; }
+  .fg3 summary::after { content: "–"; color: var(--muted); } .fg3:not([open]) summary::after { content: "+"; }
+  .fg3 .op { display: grid; gap: 4px; margin-top: 10px; }
+  .fg3 label { display: flex; align-items: center; gap: 10px; font-size: 14.5px; padding: 4px 0; cursor: pointer; }
+  .fg3 label input { width: 18px; height: 18px; accent-color: var(--g); flex: none; } .fg3 label em { margin-left: auto; font-style: normal; color: var(--muted); font-size: 12.5px; }
+  .fg3 label.dis { opacity: .45; }
+  .prc { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 10px; } .prc input { height: 40px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; width: 100%; font: inherit; }
+  .chipsz { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .chipsz button { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 13px; cursor: pointer; } .chipsz button.on { border-color: var(--g); background: var(--g-s); color: var(--g-d); }
+  .bar2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; } .bar2 .n { color: var(--muted); font-size: 14px; }
+  .bar2 select { margin-left: auto; height: 42px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; font-weight: 600; background: #fff; }
+  .act-f { display: flex; flex-wrap: wrap; gap: 6px; } .act-f button { border: 0; background: var(--g-s); color: var(--g-d); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 13px; cursor: pointer; } .act-f button::after { content: " ×"; }
+  .act-f .clr { background: none; color: var(--muted); text-decoration: underline; } .act-f .clr::after { content: ""; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card .rt { font-size: 12.5px; color: var(--muted); margin: -4px 0 8px; } .card .rt b { color: #f5a300; font-weight: 400; letter-spacing: 1px; }
+  .card .amb { font-size: 12px; color: var(--muted); margin: -4px 0 8px; }
+  .nores { grid-column: 1 / -1; text-align: center; padding: 50px 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: 18px; }
+  .fbtn { display: none; } .fhead { display: none; }
+  .seo2 { margin-top: 50px; border-top: 1px solid var(--line); padding-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .seo2 h2 { font-family: Fraunces, Georgia, serif; font-size: 24px; color: var(--g-dd); margin: 0 0 10px; } .seo2 p, .seo2 li { color: #384239; font-size: 15px; line-height: 1.6; }
+  .seo2 table { width: 100%; border-collapse: collapse; font-size: 14px; } .seo2 td, .seo2 th { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; } .seo2 th { color: var(--muted); font-weight: 600; }
+  @media (max-width: 1100px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .kt-h h1 { font-size: 28px; } .kt { grid-template-columns: 1fr; } .seo2 { grid-template-columns: 1fr; }
+    .flt { position: fixed; inset: auto 0 0 0; top: 12vh; max-height: none; background: #fff; z-index: 70; border-radius: 22px 22px 0 0; padding: 0 18px 90px; transform: translateY(105%); transition: transform .25s; box-shadow: 0 -20px 40px rgba(0,0,0,.15); }
+    body.fopen .flt { transform: none; } body.fopen::after { content: ""; position: fixed; inset: 0; background: rgba(10,30,16,.4); z-index: 69; }
+    .fhead { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: #fff; padding: 16px 0 10px; z-index: 1; } .fhead b { font-size: 18px; }
+    .fhead button { border: 0; background: var(--cream); width: 36px; height: 36px; border-radius: 10px; font-size: 18px; }
+    .fapply { position: fixed; left: 18px; right: 18px; bottom: 18px; height: 52px; border: 0; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 16px; }
+    .fbtn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border: 1.5px solid var(--g); color: var(--g); border-radius: 12px; background: #fff; font-weight: 700; }
+    .bar2 .n { width: 100%; order: 3; } .grid3 { gap: 10px; } .card .bd { padding: 10px 12px 12px; } .card h3 { font-size: 13.5px; }
+  }
+  @media (min-width: 861px) { .fapply { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="announce"><div class="wrap">
+  <span><b>975 TL</b> ve üzeri siparişlerde kargo ücretsiz</span>
+  <span>Her tohumda ekim zamanı, derinlik ve çimlenme bilgisi</span>
+</div></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <button class="burger" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="#" aria-label="Tohum Express ana sayfa"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"></a>
+    <form class="search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…">
+      <button>Ara</button>
+    </form>
+    <div class="acts">
+      <a href="#" class="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Hesabım</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i class="cnt">0</i><span>Sepetim</span></a>
+    </div>
+  </div>
+  <div class="msearch"><form class="search" role="search" onsubmit="return false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Tohum ya da bitki arayın…">
+  </form></div>
+  <nav class="cats wrap" aria-label="Kategoriler"><ul>
+    <li><a href="#">Fideler</a></li>
+    <li><a href="#">Sebze Tohumları</a></li>
+    <li><a href="#">Ata Tohumları</a></li>
+    <li><a href="#">Aromatik &amp; Yeşillik</a></li>
+    <li><a href="#">Çiçek Tohumları</a></li>
+    <li><a href="#">Çim &amp; Yonca</a></li>
+    <li><a href="#">Meyve Tohumu</a></li>
+    <li><a href="tohumexpress-kategori.html">Toprak &amp; Gübre</a></li>
+    <li class="hl"><a href="#planla">Bu ay ne ekilir?</a></li>
+  </ul></nav>
+</header>
+
+<main class="wrap">
+ <div class="kt-h"><div class="crumb2"><a href="tohumexpress-ana-sayfa.html">Ana sayfa</a> / Toprak &amp; Gübre</div>
+  <h1>Toprak ve Gübre</h1><p>Tohum çimlendirmeden sebze bahçesine, çilekten çime kadar her iş için hazır topraklar, toprak düzenleyiciler (cocopeat, perlit, vermikülit, leonardit) ve organik solucan gübresi.</p>
+  <div class="subs" id="subs"></div></div>
+ <div class="kt">
+  <aside class="flt" id="flt"><div class="fhead"><b>Filtrele</b><button onclick="document.body.classList.remove('fopen')">×</button></div><div id="fBox"></div><button class="fapply" onclick="document.body.classList.remove('fopen')" id="fApply">Sonuçları göster</button></aside>
+  <section>
+   <div class="bar2"><button class="fbtn" onclick="document.body.classList.add('fopen')">⚙ Filtrele <span id="fCnt"></span></button><span class="n" id="nRes"></span><div class="act-f" id="actF"></div>
+    <select id="sort" aria-label="Sırala"><option value="oner">Önerilen</option><option value="cok">Çok satanlar</option><option value="puan">En yüksek puan</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option></select></div>
+   <div class="grid3" id="grid"></div>
+  </section>
+ </div>
+ <div class="seo2">
+  <div><h2>Hangi toprağı seçmeliyim?</h2><p>Tohum çimlendirmek için ince yapılı, hafif ve nemi dengeli tutan bir <b>fide toprağı</b> ya da cocopeat tablet kullanın. Fideler büyüyünce saksıya ya da bahçeye alırken besleyici bir <b>sebze yetiştirme toprağı</b> seçin. Çilek ve aromatik bitkiler gibi suyun birikmesinden hoşlanmayan bitkiler için iyi süzülen özel karışımlar daha uygundur.</p>
+   <p>Kendi karışımınızı hazırlıyorsanız toprağı <b>perlit</b> ile havalandırın, <b>vermikülit</b> ya da <b>cocopeat</b> ile nem tutma gücünü artırın; organik destek için <b>solucan gübresi</b> ve <b>leonardit</b> ekleyin.</p></div>
+  <div><h2>Kısa rehber</h2><table><tr><th>İş</th><th>Önerilen</th></tr><tr><td>Viyolde tohum çimlendirme</td><td>Fide toprağı, cocopeat tablet, vermikülit</td></tr><tr><td>Fideyi saksıya aktarma</td><td>Fide şaşırtma toprağı</td></tr><tr><td>Balkonda saksıda sebze</td><td>Sebze yetiştirme toprağı + sıvı solucan gübresi</td></tr><tr><td>Bahçe yatağı</td><td>Sebze toprağı, katı solucan gübresi, leonardit</td></tr><tr><td>Çilek</td><td>Çilek toprağı</td></tr><tr><td>Çim ekimi</td><td>Çim kapama toprağı</td></tr></table></div>
+ </div>
+</main>
+<footer>
+  <div class="fnews"><div class="wrap">
+    <div><h3 class="serif">Ekim zamanı geldiğinde haber verelim</h3><p>Ayda bir e-posta: o ay ne ekilir, yeni gelen tohumlar.</p></div>
+    <form onsubmit="return false"><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz"><button>Abone ol</button></form>
+  </div></div>
+  <div class="wrap fgrid">
+    <div><div class="flogo"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"></div><p>Sebze, çiçek, çim, aromatik ve ata tohumları; fide toprağı ve doğal gübreler. Her tohumda ekim bilgisiyle.</p></div>
+    <div><h4>Kategoriler</h4><ul><li><a href="#">Fideler</a></li><li><a href="#">Sebze Tohumları</a></li><li><a href="#">Ata Tohumları</a></li><li><a href="#">Aromatik &amp; Yeşillik</a></li><li><a href="#">Çiçek Tohumları</a></li><li><a href="#">Çim &amp; Yonca</a></li><li><a href="tohumexpress-kategori.html">Toprak &amp; Gübre</a></li></ul></div>
+    <div><h4>Kurumsal</h4><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">İletişim</a></li><li><a href="#">Sık Sorulan Sorular</a></li><li><a href="#">Ekim Takvimi</a></li></ul></div>
+    <div><h4>Bilgilendirme</h4><ul><li><a href="#">Gizlilik ve Çerez Politikası</a></li><li><a href="#">Mesafeli Satış Sözleşmesi</a></li><li><a href="#">Teslimat ve İade Koşulları</a></li><li><a href="#">Hesabım / Siparişlerim</a></li></ul></div>
+    <div><h4>İletişim</h4><ul class="ct">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0553 727 29 29 · 0505 118 29 29</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@hasturkgubre.com.tr</li>
+    </ul></div>
+  </div>
+  <div class="fbot"><div class="wrap">
+    <span>© 2026 Tohum Express. Tüm hakları saklıdır.</span>
+    <div class="soc">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2-2C18 5.7 12 5.7 12 5.7s-6 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2 2c2 .5 8 .5 8 .5s6 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5 3z"/></svg></a>
+    </div>
+    <div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>
+  </div></div>
+</footer>
+
+<nav class="tabbar" aria-label="Alt menü">
+  <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7v9H4z"/></svg>Ana sayfa</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Kategoriler</a>
+  <a href="#planla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Ekim takvimi</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Sepetim</a>
+</nav>
+
+<nav class="tabbar" aria-label="Alt menü">
+  <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7v9H4z"/></svg>Ana sayfa</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Kategoriler</a>
+  <a href="#planla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Ekim takvimi</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Sepetim</a>
+</nav>
+
+<script>
+
+const URUN={"dsv-lippa-lisuna-6-mix-cim-tohumu": ["DSV Lippa Lisuna 6 Mix Çim Tohumu", "Dsv-Lippa", 350.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/32e0cef3-acc7-4456-97df-597c8cc68ad4/image_540.webp"], "dsv-lippa-special-4s-cim-tohumu": ["DSV Lippa Special 4S Çim Tohumu", "Dsv-Lippa", 350.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f83c9efb-d962-4e56-afe2-3ccab87e9c4a/image_540.webp"], "dsv-lippa-tamu-5-mix-cim-tohumu": ["DSV Lippa Tamu 5 Mix Çim Tohumu", "Dsv-Lippa", 350.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/def797ab-2b18-4713-b64e-5f6588c17109/image_540.webp"], "arzuman-hercai-menekse-tohumu": ["Arzuman Hercai Menekşe Tohumu - 100 Adet", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2581d2e0-c1e2-4fd0-abf6-cc29b5adae31/image_540.webp"], "arzuman-portakal-nergisi-tohumu": ["Arzuman Portakal Nergisi Tohumu", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9f530a4a-5d94-4cc2-be21-71a26ea84443/image_540.webp"], "arzuman-kadife-tohumu": ["Arzuman Kadife Tohumu - 50 Adet", "Arzuman", 75.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/200bd982-bdbf-43cc-b509-0915113f115c/image_540.webp"], "arzuman-lavanta-tohumu-100-adet": ["Arzuman Lavanta Tohumu - 100 Adet", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d5b68468-64e4-494d-a48e-8259e4f3448d/image_540.webp"], "arzuman-karagoz-tohumu": ["Arzuman Karagöz Tohumu - 50 Adet", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/25164c58-0bff-40c3-ac1e-736ca80440dc/image_540.webp"], "arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet": ["Arzuman Meramlı Kız / Gazanya Çiçeği Tohumu (20 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7f035d50-fff1-4d50-9d83-c0acf87fcc41/image_540.webp"], "arzuman-sebboy-cicegi-tohumu-100-adet": ["Arzuman Şebboy Çiçeği Tohumu (100 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/dd7a6ff0-7642-449e-bd0b-d9b96bc25ec2/image_540.webp"], "arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet": ["Arzuman Zinya / Kirli Hanım Çiçeği Tohumu (30 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b9767ddd-cadf-479a-807e-442e7eac5e9e/image_540.webp"], "arzuman-kiz-gozu-cicegi-tohumu-100-adet": ["Arzuman Kız Gözü Çiçeği Tohumu (100 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4768a1de-3b4d-4de4-9a05-e714695f13af/image_540.webp"], "arzuman-petunya-boru-cicegi-tohumu-100-adet": ["Arzuman Petunya / Boru Çiçeği Tohumu (100 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fe49190f-6290-41a9-9d26-f9ff32783fff/image_540.webp"], "arzuman-karanfil-cicegi-tohumu-100-adet": ["Arzuman Karanfil Çiçeği Tohumu (100 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/63192934-7b5e-4df5-81ef-10e0dfe65739/image_540.webp"], "altinvadi-karagoz-kadife-cicegi-tohumu": ["Altınvadi Karagöz Kadife Çiçeği Tohumu", "Altınvadi", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/87f0a1bc-74e8-464e-aac4-f2ad91208d7d/image_540.webp"], "altinvadi-gelincik-cicegi-tohumu": ["Altınvadi Gelincik Çiçeği Tohumu", "Altınvadi", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5f11fba8-02bf-42f7-a214-2c744e67f10a/image_540.webp"], "arzuman-papatya-tohumu-100-adet": ["Arzuman Papatya Tohumu (100 Adet)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/328bc5ec-029c-403f-941f-83abb43fa0a6/image_540.webp"], "altinvadi-sirik-domates-tohumu-5-gr": ["Altınvadi Sırık Domates Tohumu 5 Gr", "Altınvadi", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2b8431f2-7a0c-43d9-b73c-e500fda02367/image_540.webp"], "altinvadi-pazi-tohumu-10-gr": ["Altınvadi Pazı Tohumu 10 Gr | Geniş Yapraklı", "Altınvadi", 73.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2b0b7189-3248-45a0-b440-a5c8aebafec9/image_540.webp"], "altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": ["Altınvadi Sarıkız Oturak Fasulye Tohumu 20 Gr", "Altınvadi", 69.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e91386a9-0c73-49e3-a66b-a6e8526241b6/image_540.webp"], "altinvadi-salatalik-tohumu-sirik-f1-5-gr": ["Altınvadi Sırık F1 Salatalık Tohumu 5 Gr", "Altınvadi", 52.5, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/adf52a32-7149-4da1-9b01-2aebff2157c3/image_540.webp"], "altinvadi-cherry-domates-tohumu-5-gr": ["Altınvadi Cherry Domates Tohumu 5 Gr", "Altınvadi", 85.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c1233f01-bd6a-47c7-9ee2-64e371ed18fb/image_540.webp"], "altinvadi-kuskonmaz-tohumu": ["Altınvadi Kuşkonmaz Tohumu 12 Adet", "Altınvadi", 95.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6b8030d4-8569-4414-816b-b1623844f0fc/image_540.webp"], "altinvadi-dolma-biber-tohumu-10-gr": ["Altınvadi Dolma Biber Tohumu 10 Gr", "Altınvadi", 70.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/42bbd184-a58c-4eb9-a3dd-8b5036cded42/image_540.webp"], "altinvadi-koy-tipi-domates-tohumu-5-gr": ["Altınvadi Köy Tipi Domates Tohumu 5 Gr", "Altınvadi", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8dd86bf1-bbe4-4e18-bcd4-ad0a5582872e/image_540.webp"], "altinvadi-pembe-domates-tohumu-5-gr": ["Altınvadi Pembe Domates Tohumu 5 Gr", "Altınvadi", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bc759ce4-dad6-4561-865d-3b1c5e72f9cc/image_540.webp"], "altinvadi-patlican-tohumu-aydin-siyahi-10-gr": ["Altınvadi Aydın Siyahı Patlıcan Tohumu 10 Gr", "Altınvadi", 80.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/64d45c94-e0df-442f-8d87-2ccf37d4864e/image_540.webp"], "altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": ["Altınvadi Öz Ayşe Sırık Fasulye Tohumu 20 Gr", "Altınvadi", 69.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3408dc2c-117a-46f1-9f6e-c131a5430a20/image_540.webp"], "altinvadi-beyaz-lahana-tohumu": ["Altınvadi Beyaz Lahana Tohumu (10 Gr)", "Altınvadi", 60.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7d0c3cea-6eb2-43e4-b453-35fd43bbf694/image_540.webp"], "altinvadi-salatalik-tohumu-beith-alpha-10-gr": ["Altınvadi Beith Alpha Salatalık Tohumu 10 Gr", "Altınvadi", 72.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/92a41447-bbf9-4b2c-91dc-3b653c4a1f45/image_540.webp"], "arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": ["Arzuman Yağlık Kapya Biber Tohumu 10 Gr - Salçalık", "Arzuman", 76.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f5407978-925d-4953-a14f-5256e34eeae6/image_540.webp"], "arzuman-aci-kil-biber-tohumu-10-gr": ["Arzuman Acı Kıl Biber Tohumu 10 Gr", "Arzuman", 70.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/83fb571d-f410-4aa9-8a21-e2f979b13a63/image_540.webp"], "arzuman-mazamort-ucburun-biber-tohumu-10-gr": ["Arzuman Mazamort Üçburun Biber Tohumu 10 Gr - Köy Biberi", "Arzuman", 70.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/45e415cf-f6ee-407b-b7e4-634ad20b60c5/image_540.webp"], "altinvadi-marul-tohumu-yedikule-10-gr": ["Altınvadi Yedikule Marul Tohumu 10 Gr", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/09a05d95-7427-4951-88ac-fbe8f2566612/image_540.webp"], "arzuman-oturak-barbunya-tohumu-50-gr": ["Arzuman Oturak Barbunya Tohumu 50 Gr", "Arzuman", 74.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1b8d0c75-5ad4-4f71-a343-bc1feac34c97/image_540.webp"], "arzuman-tatli-kil-biber-tohumu-10-gr": ["Arzuman Tatlı Kıl Biber Tohumu 10 Gr", "Arzuman", 70.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/085e0417-b960-4a40-b281-6781baa1b4ea/image_540.webp"], "altinvadi-semizotu-tohumu-10-gr": ["Altınvadi Semizotu Tohumu 10 Gr", "Altınvadi", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a9c95c0e-ca97-4271-8ff5-4235ca13509a/image_540.webp"], "arzuman-oz-ayse-fasulye-tohumu-50-gr": ["Arzuman Öz Ayşe Fasulye Tohumu 50 Gr", "Arzuman", 69.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a0244c54-b5ea-4a7a-8e0f-bc183a7f906b/image_540.webp"], "arzuman-msc-50-yer-domatesi-tohumu-5-gr": ["Arzuman MSC-50 Yer Domatesi Tohumu 5 Gr", "Arzuman", 65.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ca4cf5b6-c011-4f48-8a68-083cd9edf58d/image_540.webp"], "arzuman-dereotu-derem-tohumu-25-gr": ["Arzuman Dereotu Derem Tohumu 25 Gr", "Arzuman", 150.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2dc3a174-fd03-4d7f-a11f-2e54f4cdfb90/image_540.webp"], "arzuman-marmande-domates-tohumu": ["Arzuman Marmande Domates Tohumu", "Arzuman", 65.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/28d93b21-b2ce-4919-a0d7-ef7e3625b1bc/image_540.webp"], "arzuman-sirik-barbunya-tohumu-50-gr": ["Arzuman Sırık Barbunya Tohumu 50 Gr", "Arzuman", 74.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ca6df88b-6c7e-4d1f-9964-3d329586bb6b/image_540.webp"], "arzuman-koy-tipi-domates-tohumu": ["Arzuman Köy Tipi Domates Tohumu", "Arzuman", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4334dbc2-3e92-4ca6-9dd9-9db849ab0f18/image_540.webp"], "arzuman-simbo-oturak-fasulye-tohumu-50-gr": ["Arzuman Simbo Oturak Fasulye Tohumu 50 Gr | Kılçıksız", "Arzuman", 69.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/07ddb25b-ceb5-4dc2-8f52-415b10176d5b/image_540.webp"], "arzuman-beyaz-sakiz-kabak-tohumu-10-gr": ["Arzuman Beyaz Sakız Kabak Tohumu 10 Gr", "Arzuman", 150.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/aefa1907-01b8-4ca6-9167-523dd2e15c3a/image_540.webp"], "arzuman-tatli-misir-tohumu-25-gr": ["Arzuman Tatlı Mısır Tohumu 25 Gr", "Arzuman", 76.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2f7f8516-b93d-4ab3-b817-bfa5b4255f1f/image_540.webp"], "arzuman-cengelkoy-hiyar-tohumu-10-gr": ["Arzuman Çengelköy Hıyar Tohumu 10 Gr", "Arzuman", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/07f9c6c3-2dd5-4f5e-9285-65734271c7e6/image_540.webp"], "arzuman-bal-kabagi-tohumu-10-gr": ["Arzuman Bal Kabağı Tohumu 10 Gr", "Arzuman", 70.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8164e0ed-b9aa-4e72-8cb8-3ce266daeb36/image_540.webp"], "arzuman-giant-italiana-maydanoz-tohumu-25-gr": ["Arzuman Giant Italiana Maydanoz Tohumu 25 Gr", "Arzuman", 76.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f6b490ee-f150-4273-b3b9-cd1053156bae/image_540.webp"], "topak-patlican-ata-tohumu-50-adet": ["Topak Patlıcan Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8a9e5aff-e6d4-4f74-9f9d-a6b5556b09ed/image_540.webp"], "yamula-patlicani-ata-tohumu-50-adet": ["Yamula Patlıcanı Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7aa65bcb-7e8a-4d67-bb9c-db5442f130ce/image_540.webp"], "arzuman-mor-reyhan-tohumu": ["Arzuman Mor Fesleğen Tohumu", "Arzuman", 75.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ce39374d-b144-47ef-957b-0ae8996c9412/image_540.webp"], "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": ["Ayaş Beyaz Bodur Domates Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f4d6ebb4-ac4c-4e40-900e-93aad0183114/image_540.webp"], "arzuman-yesim-semizotu-tohumu-10-gr": ["Arzuman Yeşim Semizotu Tohumu 10 Gr", "Arzuman", 76.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8568a26e-8795-42c1-8744-c7067c8ecd84/image_540.webp"], "sahnali-aci-sivri-biber-ata-tohumu-50-adet": ["Şahnalı Acı Sivri Biber Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/378cbe72-7299-4e46-a4fc-b129075db13a/image_540.webp"], "arzuman-rota-roka-tohumu-25-gr": ["Arzuman Rota Roka Tohumu 25 Gr", "Arzuman", 76.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/cb3313ec-068b-4872-bc64-bc0c816b2b66/image_540.webp"], "turuncu-salkim-domates-ata-tohumu-50-adet": ["Turuncu Salkım Domates Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9b2c339d-4067-4ff9-944b-5d325e0223f1/image_540.webp"], "cifteler-biberi-ata-tohumu-50-adet": ["Çifteler Biberi Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/0a5722b3-1f55-4b8e-bab7-6fb86e3e2418/image_540.webp"], "arzuman-helen-tere-tohumu-25-gr": ["Arzuman Helen Tere Tohumu 25 Gr", "Arzuman", 60.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1dd75961-158d-4812-8bf4-230a13e2de2d/image_540.webp"], "arzuman-ince-yaprak-maydanoz-tohumu-25-gr": ["Arzuman İnce Yaprak Maydanoz Tohumu (25 Gr)", "Arzuman", 76.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1defa18b-dbf9-4979-8991-7da657520fd1/image_540.webp"], "arzuman-enginar-tohumu-30-adet": ["Arzuman Enginar Tohumu (30 Adet)", "Arzuman", 69.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6c29b4ad-ae65-48d5-924a-f9318f86f15b/image_540.webp"], "arzuman-biberiye-tohumu-30-adet": ["Arzuman Biberiye Tohumu - 30 Adet", "Arzuman", 70.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6df5c73b-2dbc-493f-aeec-df0ea485358e/image_540.webp"], "arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": ["Arzuman Geniş Sırık Fasulye Tohumu (Helda Tipi) 50 Gr", "Arzuman", 69.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c3e011e0-38de-4ea0-8f17-20588fd77ecd/image_540.webp"], "arzuman-nantes-havuc-tohumu-10-gr": ["Arzuman Nantes Havuç Tohumu (10 Gr)", "Arzuman", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ae61f13e-721b-4c11-be93-d429a17a281a/image_540.webp"], "altinvadi-tarhun-otu-tohumu-50-adet": ["Altınvadi Tarhun Otu Tohumu - 50 Adet", "Altınvadi", 80.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1afd2a48-19dd-4b2f-a05d-8af9390185b4/image_540.webp"], "altinvadi-kudret-nari-tohumu": ["Altınvadi Kudret Narı Tohumu", "Altınvadi", 90.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a18eda75-3ed1-44f3-aad2-42003548fab5/image_540.webp"], "kocas-patlicani-ata-tohumu-50-adet": ["Koçaş Patlıcanı Ata Tohumu (50 Adet)", "Tigem", 110.0, 150.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/08e8dba0-0498-4360-9237-c9a54984bfb3/image_540.webp"], "arzuman-yaprak-karalahana-tohumu-10-gr": ["Arzuman Yaprak / Karalahana Tohumu (10 Gr)", "Arzuman", 73.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/71553ed2-2b63-4fd4-8287-4be5e78d5c76/image_540.webp"], "arzuman-kekik-zahter-tohumu-5-gr": ["Arzuman Kekik / Zahter Tohumu (5 Gr)", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/0006f378-99ff-4539-91e3-7231030cc5f2/image_540.webp"], "arom-dere-otu-ata-tohumu-50-adet": ["Arom Dere Otu Ata Tohumu (50 Adet)", "Tigem", 110.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bbd6dbbd-4651-4812-ba3a-d01420ee4697/image_540.webp"], "arzuman-nane-tohumu": ["Arzuman Nane Tohumu", "Arzuman", 80.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7c37f084-937f-4c76-bd0b-170cf5c3d7bd/image_540.webp"], "altinvadi-renkli-misir-tohumu": ["Altınvadi Renkli Mısır Tohumu", "Altınvadi", 115.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6f3e58b7-7471-4a8c-bb37-66c08302e86e/image_540.webp"], "altinvadi-toros-sus-biberi-tohumu": ["Altınvadi Toros Süs Biberi Tohumu", "Altınvadi", 90.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7b75e4ff-9911-47e4-9e6d-4d9e91a0e61b/image_540.webp"], "arzuman-cilek-tohumu-100-adet": ["Arzuman Çilek Tohumu (100 Adet)", "Arzuman", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a1e53369-3895-4847-9fc9-c45a212f60b9/image_540.webp"], "sus-yoncasi-tohumu-ak-ucgul": ["Gold Valley Süs Yoncası Tohumu (Ak Üçgül) 500 Gr", "Gold Valley", 950.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/50172c3d-dbd9-4e8e-a285-b29fde168eab/image_540.webp"], "fare-kulagi-tohumu-500-gr": ["Gold Valley Fare Kulağı Tohumu 500 Gr", "Gold Valley", 1125.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/af5bedd2-e305-403c-b4eb-3e7b05664564/image_540.webp"], "cim-kapama-topragi-leonarditli-formul": ["Çim Kapama Toprağı (Leonarditli Formül)", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e831cc46-94c2-4d3b-ad65-4a3c5a19a884/image_540.webp"], "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": ["Arzuman Fasulye Tohumu (Kevser-Sarıkız Tipi) 50 GR", "Arzuman", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5b114741-452b-4d5a-bc9b-5755cc3e8638/image_540.webp"], "arzuman-siyah-kabak-tohumu": ["Arzuman Siyah Kabak Tohumu", "Arzuman", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/35916e8c-295f-4f63-bdb4-a2726f474422/image_540.webp"], "arzuman-bamya-tohumu-sultani": ["Arzuman Bamya Tohumu (Sultani)", "Arzuman", 85.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9442c38e-1c7b-43a3-9542-497913cb66e7/image_540.webp"], "arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": ["Arzuman Nasuhi F1 Sırık Hıyar Tohumu (10 Adet)", "Arzuman", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/390766cd-df0b-410d-b8aa-d8086e7516f8/image_540.webp"], "arzuman-selen-f1-oturak-hiyar-tohumu": ["Arzuman Selen F1 (Oturak) Hıyar Tohumu", "Arzuman", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/af23007d-914e-4a57-b49a-b0419cca39e9/image_540.webp"], "cilek-yetistirme-seti": ["Çilek Yetiştirme Seti", "HG", 575.0, 635.0, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/619a1879-0f56-4948-b22e-9df3154b46ff/image_540.webp"], "altinvadi-toros-maydanozu-tohumu-10-gr": ["Altınvadi Toros Maydanozu Tohumu 10 Gr", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4fe5d640-3167-43c0-9ee0-0dbf9ca189ec/image_540.webp"], "altinvadi-findik-turpu-tohumu-toros-kirmizi": ["Altınvadi Fındık Turpu Tohumu (Toros Kırmızı)", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c5edbc7b-4715-446f-a8df-e02bfaee20ef/image_540.webp"], "altinvadi-roka-tohumu-toros-iri-yaprak": ["Altınvadi Roka Tohumu (Toros İri Yaprak)", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/42357999-6782-4e50-bc28-fe207e64216a/image_540.webp"], "altinvadi-tere-tohumu-10-gr": ["Altınvadi Tere Tohumu 10 Gr", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d7376039-1e71-466e-9105-64f2281c86cb/image_540.webp"], "altinvadi-arapsaci-marul-tohumu-kivircik": ["Altınvadi Arapsaçı Marul Tohumu (Kıvırcık)", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/25d07793-08c4-445e-b4ba-51e845020e68/image_540.webp"], "altinvadi-dereotu-tohumu-10-gr": ["Altınvadi Dereotu Tohumu 10 Gr", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/52abadc8-fbcb-4c37-8313-c9fd89654a4a/image_540.webp"], "altinvadi-cin-turpu-tohumu-5-gr": ["Altınvadi Çin Turpu Tohumu 5 Gr", "Altınvadi", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5e58dcb5-7355-4d96-b290-f112d0760d6d/image_540.webp"], "altinvadi-renkli-havuc-tohumu-5-gr": ["Altınvadi Renkli Havuç Tohumu 5 Gr", "Altınvadi", 89.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/79911b28-685d-43aa-8972-63f99f9b3be1/image_540.webp"], "altinvadi-japon-beyazi-turp-tohumu": ["Altınvadi Japon Beyazı Turp Tohumu", "Altınvadi", 90.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d6b094f5-faeb-454f-a0fd-a9519035bd12/image_540.webp"], "altinvadi-ispanak-tohumu-10-gr": ["Altınvadi Ispanak Tohumu 10 Gr", "Altınvadi", 79.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/de9c7db5-5685-4766-8b09-68f972e55fb3/image_540.webp"], "altinvadi-bezelye-tohumu-25-gr": ["Altınvadi Bezelye Tohumu 25 Gr", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/89cf5c6d-ce87-4b71-9711-6fbc8ae15a23/image_540.webp"], "altinvadi-toros-kirmizisi-turp-tohumu": ["Altınvadi Toros Kırmızısı Turp Tohumu", "Altınvadi", 75.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/51edf5c2-d8e1-47ea-bb4d-a34f64c086f2/image_540.webp"], "eylul-ayi-sebze-tohumu-seti-kislik-tohum": ["Eylül Ayı Sebze Tohumu Seti – 8 Çeşit Kışlık Sebze Tohumu", "Altınvadi", 599.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2a19a5f4-c347-452b-bb53-517c21cc367b/image_540.webp"], "ekim-ayi-sebze-tohumu-seti-6-cesit-kislik-tohum": ["Ekim Ayı Sebze Tohumu Seti – 6 Çeşit Kışlık Sebze Tohumu", "Altınvadi", 450.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3e8eddd4-80e9-4e02-b608-2d98216c8b02/image_540.webp"], "altinvadi-kuskonmaz-tohumu-10-adet": ["Altınvadi Kuşkonmaz Tohumu 10 Adet", "Altınvadi", 125.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/24b2f475-801c-4eb5-ac72-6f9bca6b05c2/image_540.webp"], "hg-bol-verimli-sebze-topragi": ["HG Premium Sebze Yetiştirme Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/81d56102-f59c-488c-a489-191eb7a2aeee/540/hg-premium-sebze-yetistirme-topragi.webp"], "hg-cilek-topragi": ["HG Çilek Toprağı Özel Karışım", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/10b118dc-2f7a-4750-b93d-d2db6d8cbbbe/540/cilek-topragi.webp"], "hasturk-sivi-solucan-gubresi": ["HasTürk Sıvı Solucan Gübresi", "HasTürk", 350.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e77f2724-82e7-4ced-b71e-bf76ce94ff1f/540/sivi-gubre.webp"], "hg-premium-fide-topragi": ["Premium Fide Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7d22873-057f-43a4-b103-d2537bbfc695/540/premium-fide-topragi.webp"]};
+const CDN = 'https://cdn.myikas.com/images/';
+// Ekim/dikim ayları (bilgi/tohumlar.json): listeler bu aya göre sessizce sıralanır
+const EKIM={"altinvadi-arapsaci-marul-tohumu-kivircik": [10], "altinvadi-patlican-tohumu-aydin-siyahi-10-gr": [3, 4, 5], "altinvadi-beyaz-lahana-tohumu": [7, 8], "altinvadi-bezelye-tohumu-25-gr": [2, 3, 10, 11, 12], "altinvadi-cherry-domates-tohumu-5-gr": [3, 4, 5], "altinvadi-dereotu-tohumu-10-gr": [3, 4], "altinvadi-dolma-biber-tohumu-10-gr": [3, 4, 5], "altinvadi-findik-turpu-tohumu-toros-kirmizi": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "altinvadi-ispanak-tohumu-10-gr": [10], "altinvadi-japon-beyazi-turp-tohumu": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "altinvadi-koy-tipi-domates-tohumu-5-gr": [3, 4, 5], "altinvadi-pembe-domates-tohumu-5-gr": [3, 4, 5], "altinvadi-renkli-havuc-tohumu-5-gr": [3, 4, 10, 11], "altinvadi-roka-tohumu-toros-iri-yaprak": [3, 4, 5, 6, 9, 10], "altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": [4, 5, 6, 7, 8], "altinvadi-sirik-domates-tohumu-5-gr": [3, 4, 5], "altinvadi-tere-tohumu-10-gr": [3, 4, 5, 6, 9, 10], "altinvadi-toros-kirmizisi-turp-tohumu": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "altinvadi-toros-maydanozu-tohumu-10-gr": [9, 10], "altinvadi-toros-sus-biberi-tohumu": [3, 4, 5], "altinvadi-marul-tohumu-yedikule-10-gr": [10], "altinvadi-cin-turpu-tohumu-5-gr": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": [4, 5, 6, 7, 8], "arom-dere-otu-ata-tohumu-50-adet": [3, 4], "arzuman-aci-kil-biber-tohumu-10-gr": [3, 4, 5], "arzuman-bal-kabagi-tohumu-10-gr": [4, 5], "arzuman-beyaz-sakiz-kabak-tohumu-10-gr": [4, 5], "arzuman-dereotu-derem-tohumu-25-gr": [3, 4], "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": [4, 5, 6, 7, 8], "arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": [4, 5, 6, 7, 8], "arzuman-giant-italiana-maydanoz-tohumu-25-gr": [9, 10], "arzuman-helen-tere-tohumu-25-gr": [3, 4, 5, 6, 9, 10], "arzuman-koy-tipi-domates-tohumu": [3, 4, 5], "arzuman-msc-50-yer-domatesi-tohumu-5-gr": [3, 4, 5], "arzuman-marmande-domates-tohumu": [3, 4, 5], "arzuman-mazamort-ucburun-biber-tohumu-10-gr": [3, 4, 5], "arzuman-nantes-havuc-tohumu-10-gr": [3, 4, 10, 11], "arzuman-rota-roka-tohumu-25-gr": [3, 4, 5, 6, 9, 10], "arzuman-simbo-oturak-fasulye-tohumu-50-gr": [4, 5, 6, 7, 8], "arzuman-siyah-kabak-tohumu": [4, 5], "arzuman-tatli-kil-biber-tohumu-10-gr": [3, 4, 5], "arzuman-yaprak-karalahana-tohumu-10-gr": [7, 8], "arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": [3, 4, 5], "arzuman-oz-ayse-fasulye-tohumu-50-gr": [4, 5, 6, 7, 8], "arzuman-ince-yaprak-maydanoz-tohumu-25-gr": [9, 10], "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": [3, 4, 5], "kocas-patlicani-ata-tohumu-50-adet": [3, 4, 5], "topak-patlican-ata-tohumu-50-adet": [3, 4, 5], "turuncu-salkim-domates-ata-tohumu-50-adet": [3, 4, 5], "yamula-patlicani-ata-tohumu-50-adet": [3, 4, 5], "cifteler-biberi-ata-tohumu-50-adet": [3, 4, 5], "sahnali-aci-sivri-biber-ata-tohumu-50-adet": [3, 4, 5]};
+const AY_NOW = new Date().getMonth() + 1, AY_NEXT = AY_NOW % 12 + 1;
+const sezon = (s) => { const a = EKIM[s]; return !a ? 0 : a.includes(AY_NOW) ? 2 : a.includes(AY_NEXT) ? 1 : 0; };
+const sezonSirala = (list) => list.map((s, i) => [s, i]).sort((x, y) => sezon(y[0]) - sezon(x[0]) || x[1] - y[1]).map((x) => x[0]);
+Object.assign(URUN, {"hg-premium-fide-topragi": ["Premium Fide Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7d22873-057f-43a4-b103-d2537bbfc695/image_540.webp"], "hg-fide-topragi": ["Fide Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/29e3e5ff-b0d2-40c8-9c92-509df33fab70/image_540.webp"], "fide-sasirtma-topragi": ["Profesyonel Fide Şaşırtma Toprağı | Güçlü Kök Gelişimi", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7e7e9a71-a949-4360-9b84-c2508d61de59/image_540.webp"], "klasmann-potgrond-h-70-litre-ithal-fide-torfu": ["Klasmann Potgrond H 70 L İthal Bitki Toprağı & Fide Torfu", "Klasmann", 1750.0, 1900.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d733f679-1f28-4ea2-87f7-def58f18ae5f/image_540.webp"], "solucan-gubreli-sebze-topragi": ["HG Organik Sebze Yetiştirme Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/be692b2f-f81f-4085-95d3-088754f80a8a/image_540.webp"], "hg-bol-verimli-sebze-topragi": ["HG Premium Sebze Yetiştirme Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/81d56102-f59c-488c-a489-191eb7a2aeee/image_540.webp"], "hg-cilek-topragi": ["HG Çilek Toprağı Özel Karışım", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/10b118dc-2f7a-4750-b93d-d2db6d8cbbbe/image_540.webp"], "hg-aromatik-bitkiler-icin-saksi-topragi": ["HG Aromatik Bitkiler İçin Saksı Toprağı", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/39edc53a-35ed-4293-a9af-d4e6ee724318/image_540.webp"], "cim-kapama-topragi-leonarditli-formul": ["Çim Kapama Toprağı (Leonarditli Formül)", "HG", 249.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e831cc46-94c2-4d3b-ad65-4a3c5a19a884/image_540.webp"], "hindistan-cevizi-torfu-tablet-cocopeat-12-adet": ["Hindistan Cevizi Torfu Tablet (Cocopeat) - 12 Adet", "HG", 125.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4963f8d8-5117-4fb5-9068-29332a3594ae/image_540.webp"], "kullanima-hazir-cocopeat-torfu": ["Kullanıma Hazır Cocopeat Torfu", "HG", 199.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/56a10ad6-8685-49b6-81ef-73af3bccc50e/image_540.webp"], "cocopeat-hindistan-cevizi-torfu-5-kg": ["Sıkıştırılmış Cocopeat (Kokopit) Hindistan Cevizi Torfu 4-5 Kg / 65 Lt", "HG", 599.0, 610.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5b33b693-51ea-496f-b500-b41787ce6b58/image_540.webp"], "tarim-perliti": ["HG Tarım Perliti", "HG", 200.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8bfbb35e-fc57-4c5c-afb2-f313f1f00c13/image_540.webp"], "hg-vermikulit": ["HG Vermikülit", "HG", 270.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e89dda99-998c-4f3e-90cf-1c70ff2d1a0a/image_540.webp"], "leonardit-organik-toprak-duzenleyici": ["Leonardit - Organik Toprak Düzenleyici", "HG", 275.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d8159f1f-83c4-4985-b488-d8f23bf86d21/image_540.webp"], "hasturk-kati-solucan-gubresi": ["HasTürk Solucan Gübresi", "Hastürk Gübre", 195.0, 220.0, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/07d037ec-2977-4245-aa75-9849d2f75904/image_540.webp"], "hasturk-sivi-solucan-gubresi": ["HasTürk Sıvı Solucan Gübresi", "Hastürk Gübre", 350.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e77f2724-82e7-4ced-b71e-bf76ce94ff1f/image_540.webp"], "beyaz-lahana-fidesi-6-adet": ["Beyaz Lahana Fidesi – Basık Yuvarlak Baş, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/764a6a13-15f7-47d5-bdeb-2f9d618dd833/image_540.webp"], "pak-choi-fidesi-6-adet": ["Pak Choi Fidesi – Bebek Çin Lahanası, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/0ecaa015-9493-46ab-acb1-0a5eb3243dac/image_540.webp"], "cin-lahanasi-fidesi-6-adet": ["Çin Lahanası Fidesi (Çin Marulu), 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/04ebe638-cb87-45e7-9fb9-5419c89a939e/image_540.webp"], "bruksel-lahanasi-fidesi-6-adet": ["Brüksel Lahanası Fidesi, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/98353e68-c009-4f52-8653-1c11e6173b16/image_540.webp"], "kara-lahana-fidesi-6-adet": ["Kara Lahana Fidesi – Göbek Yapmayan Yaprak Lahanası, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/178bf5ab-5c18-4a22-84e6-6b2720d628e7/image_540.webp"], "kirmizi-lahana-fidesi-6-adet": ["Kırmızı Lahana Fidesi – Mor Lahana, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2c79ba0e-2639-4747-bcf2-746dfdc3f675/image_540.webp"], "mor-kivircik-lahana-kale-fidesi-6-adet": ["Mor Kıvırcık Lahana (Kale) Fidesi, 6 Adet", "HG Fide", 424.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f240549a-ca08-4ff2-855e-8d27d3f58c90/image_540.webp"], "palmiye-kale-fidesi-dinozor-lahanasi-6-adet": ["Palmiye Kale Fidesi (Dinozor Lahanası), 6 Adet", "HG Fide", 424.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5f2be811-3650-4a75-b0d2-1c61985ba4e8/image_540.webp"], "jersey-lahana-fidesi-6-adet": ["Jersey Lahana Fidesi – Konik Baş, Erkenci, 6 Adet", "HG Fide", 304.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/42c4888a-c4d4-4861-890d-d1dd9de4e4a0/image_540.webp"], "alabas-kohlrabi-fidesi-6-adet": ["Alabaş (Kohlrabi) Fidesi, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6780bdcd-a5c0-4d27-ab73-f208f1373e33/image_540.webp"], "karnabahar-fidesi-6-adet": ["Karnabahar Fidesi – Süt Beyazı, Sıkı Baş, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a81581d6-c6ed-4d7d-ae52-de7de1ad34de/image_540.webp"], "brokoli-fidesi-6-adet": ["Brokoli Fidesi – Yeşil Baş, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/039e6cf3-3f4e-4cce-aa6f-dba39f761a15/image_540.webp"], "erkenci-bordo-brokoli-fidesi-6-adet": ["Erkenci Bordo Brokoli Fidesi, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f0f16d82-ee90-4e81-bf7b-9252044b73e0/image_540.webp"], "romanesco-piramit-karnabahar-fidesi-6-adet": ["Romanesco Piramit Karnabahar Fidesi, 6 Adet", "HG Fide", 453.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ea924835-8d7a-4e3b-8edd-5acba5997900/image_540.webp"], "tatsoi-fidesi-6-adet": ["Tatsoi Fidesi (Yaprak Hardalı), 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/eb0aa74c-dbb8-4b6e-a942-d9e635bc68f3/image_540.webp"], "genis-yaprak-pazi-fidesi-6-adet": ["Geniş Yaprak Pazı Fidesi, 6 Adet", "HG Fide", 424.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c8768bc5-070f-45a6-ba5a-26bba0da1dbf/image_540.webp"], "kirmizi-yaprakli-hardal-otu-fidesi-6-adet": ["Kırmızı Yapraklı Hardal Otu Fidesi, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3c800db5-6bbc-460e-81f7-e03d577622b4/image_540.webp"], "kuzu-kulagi-eksi-ot-fidesi-12-adet": ["Kuzu Kulağı (Ekşi Ot) Fidesi, 12 Adet", "HG Fide", 335.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fdbfc0d9-9791-47ca-a490-fc68a1e11ff7/image_540.webp"], "sugarloaf-hindiba-fidesi-6-adet": ["Sugarloaf Hindiba Fidesi – Şeker Somunu, 6 Adet", "HG Fide", 379.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/29530f97-3d61-4667-a3c8-c6467d449bf3/image_540.webp"], "dev-kivircik-marul-fidesi-12-adet": ["Dev Kıvırcık Marul Fidesi – Erkenci, İri Baş, 12 Adet", "HG Fide", 371.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bb2c9161-b44d-4469-a555-5862e882a148/image_540.webp"], "yedikule-marul-fidesi-12-adet": ["Yedikule Marul Fidesi – Göbek Yapan, Soğuğa Dayanıklı, 12 Adet", "HG Fide", 371.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9e232155-c017-4c61-aee8-87e318c58a32/image_540.webp"], "rhodos-kivircik-hindiba-endive-fidesi-6-adet": ["Rhodos Kıvırcık Hindiba (Endive) Fidesi, 6 Adet", "HG Fide", 424.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4f4ff992-ae10-4ec0-a14a-e249fb2818d3/image_540.webp"], "kok-rezene-fidesi-6-adet": ["Kök Rezene Fidesi, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3ffd8a74-83a0-46e4-8e9b-05b89e9c9961/image_540.webp"], "ananas-adacayi-fidesi-6-adet": ["Ananas Adaçayı Fidesi – Kırmızı Çiçekli, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5fe94703-60ec-4d37-8da8-4f8d56c1e927/image_540.webp"], "dereotu-fidesi-12-adet": ["Dereotu Fidesi, 12 Adet", "HG Fide", 379.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/0be5a9cd-3138-4f9a-9797-26aa4b6cc166/image_540.webp"], "kivircik-maydanoz-fidesi-12-adet": ["Kıvırcık Maydanoz Fidesi (Frenk), 12 Adet", "HG Fide", 371.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/0ac062c4-cd32-4ac9-b9d3-63a0bc87f278/image_540.webp"], "cikolata-kokulu-nane-fidesi-6-adet": ["Çikolata Kokulu Nane Fidesi, 6 Adet", "HG Fide", 424.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1cc5683b-5813-4a76-b28b-c37913015bc6/image_540.webp"], "genis-yaprak-maydanoz-fidesi-12-adet": ["Geniş Yaprak Maydanoz Fidesi – Düz Yapraklı, 12 Adet", "HG Fide", 371.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/888ce85c-e2d0-4d91-92b1-3aa98c018a35/image_540.webp"], "gul-damlasi-itir-fidesi-6-adet": ["Gül Damlası Itır Fidesi – Yoğun Kokulu, 6 Adet", "HG Fide", 453.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b6c028f9-edc5-4d25-a9e3-ba25de7c010a/image_540.webp"], "bergamot-kokulu-nane-fidesi-6-adet": ["Bergamot Kokulu Nane Fidesi, 6 Adet", "HG Fide", 512.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a33870e6-ef91-4af5-a2cc-c886a11e5c72/image_540.webp"], "greyfurt-kokulu-nane-fidesi-6-adet": ["Greyfurt Kokulu Nane Fidesi, 6 Adet", "HG Fide", 512.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/12295e75-9299-4e04-838c-474b3f752886/image_540.webp"], "kokulu-nane-fidesi-karisik-set-6-adet": ["Kokulu Nane Fidesi Karışık Set – 3 Çeşit, 6 Adet", "HG Fide", 424.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6e5b7cff-f9a7-467e-9aeb-d9fc4e9ea539/image_540.webp"], "portakal-kokulu-nane-fidesi-6-adet": ["Portakal Kokulu Nane Fidesi, 6 Adet", "HG Fide", 600.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/98f8208a-3851-4cff-b67b-46ff2f945c86/image_540.webp"], "altin-pancar-fidesi-6-adet": ["Altın Pancar Fidesi – Sarı Pancar, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8aaf5a88-49c8-49bd-a0da-ff936795618c/image_540.webp"], "mor-taze-sogan-fidesi-6-adet": ["Mor Taze Soğan Fidesi, 6 Adet", "HG Fide", 379.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/811ed461-3de1-450b-8d6c-3c3c6f849b3b/image_540.webp"], "nantes-havuc-fidesi-6-adet": ["Nantes Havuç Fidesi – Erkenci, 6 Adet", "HG Fide", 379.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1bca9a91-c072-4081-91f3-b5d68ac5d511/image_540.webp"], "yesil-taze-sogan-fidesi-6-adet": ["Yeşil Taze Soğan Fidesi, 6 Adet", "HG Fide", 379.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d02f63d8-c339-4907-8ec6-9b2b2aea8629/image_540.webp"], "kuskonmaz-fidesi-6-adet": ["Kuşkonmaz Fidesi – Çok Yıllık, 6 Adet", "HG Fide", 453.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e8e500ff-9f3e-416f-85bd-2982687ef46e/image_540.webp"], "albion-cilek-fidesi-6-adet": ["Albion Çilek Fidesi – Yediveren (Gün Nötr), Tüplü, 6 Adet", "HG Fide", 335.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ffeb4836-b452-4c77-8602-4235bc00a80c/image_540.webp"], "albion-cilek-fidesi-ciceli-12-adet": ["Albion Çilek Fidesi – Yediveren, Tüplü, Çiçekli, 12 Adet", "HG Fide", 512.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9dd24c03-1232-400c-aca9-724c2095b0c1/image_540.webp"], "albion-cilek-fidesi-ciceli-30-adet": ["Albion Çilek Fidesi – Yediveren, Tüplü, Çiçekli, 30 Adet", "HG Fide", 1219.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3b6b1cbf-cb95-41f7-9b24-9db223d108b0/image_540.webp"], "kis-sebze-bahcesi-fide-paketi-24-fide": ["Kış Sebze Bahçesi Fide Paketi – 4 Çeşit, 24 Fide", "HG Fide", 910.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9c0e429f-10d6-4308-b43b-f4f9480151bf/image_540.webp"], "salata-bahcesi-fide-paketi-36-fide": ["Salata Bahçesi Fide Paketi – 4 Çeşit, 36 Fide", "HG Fide", 981.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1d8f906e-5a42-46de-9baa-74192be81491/image_540.webp"], "mutfak-yesilligi-fide-paketi-42-fide": ["Mutfak Yeşilliği Fide Paketi – 4 Çeşit, 42 Fide", "HG Fide", 1025.0, null, 0, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/db4dc46c-85a9-479d-aeef-073e185e3379/image_540.webp"], "cilek-ve-yesillik-fide-paketi-54-fide": ["Çilek ve Yeşillik Fide Paketi – 5 Çeşit, 54 Fide", "HG Fide", 1184.0, null, 1, "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3b1c212c-193a-4131-a7b3-bd70848213e1/image_540.webp"]});
+const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const tl = (n) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const P = (s) => { const p = URUN[s]; return p && { s, ad: p[0], marka: p[1], fiyat: p[2], eski: p[3], stok: !!p[4], img: CDN + p[5] }; };
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const gorsel = (s) => s[0] === '#' ? CDN + s.slice(1) : (P(s) || {}).img;
+
+function sira(id, list, n = 5) { document.getElementById(id).innerHTML = sezonSirala(list.filter((s) => URUN[s])).slice(0, n).map((s) => card(s)).join(''); }
+function card(s, opt = {}) {
+  const p = P(s); if (!p) return '';
+  const ind = p.eski ? Math.round((1 - p.fiyat / p.eski) * 100) : 0;
+  const badge = !p.stok ? '<span class="badge out">Tükendi</span>' : ind ? `<span class="badge">%${ind} indirim</span>` : opt.ata ? '<span class="badge atab">Ata tohumu</span>' : '';
+  return `<a class="card${p.stok ? '' : ' is-out'}" href="/${s}">
+    <div class="im">${badge}<img loading="lazy" src="${p.img}" alt="${esc(p.ad)}"></div>
+    <div class="bd"><span class="br">${esc(p.marka || 'TİGEM')}</span><h3>${esc(p.ad)}</h3>
+    <div class="pr"><b>${tl(p.fiyat)}</b>${p.eski ? `<s>${tl(p.eski)}</s>` : ''}</div>
+    <button class="add" onclick="event.preventDefault()">${p.stok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Sepete ekle' : 'Gelince haber ver'}</button></div></a>`;
+}
+
+
+// ---------- Kategori: Toprak & Gübre ----------
+const $ = (s) => document.querySelector(s);
+const PA = {"hg-premium-fide-topragi": {"alt": "Fide ve Tohum Toprakları", "kul": ["Tohum çimlendirme", "Fide yetiştirme"], "ic": ["Vermikülit", "Solucan gübresi", "Leonardit"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 13, "yo": 5.0, "marka": "HG"}, "hg-fide-topragi": {"alt": "Fide ve Tohum Toprakları", "kul": ["Tohum çimlendirme", "Fide yetiştirme"], "ic": ["Solucan gübresi", "Leonardit", "Orman toprağı"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 5, "yo": 5.0, "marka": "HG"}, "fide-sasirtma-topragi": {"alt": "Fide ve Tohum Toprakları", "kul": ["Fide yetiştirme", "Saksıda sebze"], "ic": ["Torf", "Cocopeat", "Perlit", "Vermikülit"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 6, "yo": 5.0, "marka": "HG"}, "klasmann-potgrond-h-70-litre-ithal-fide-torfu": {"alt": "Fide ve Tohum Toprakları", "kul": ["Tohum çimlendirme", "Fide yetiştirme", "Sera"], "ic": ["Torf"], "amb": [], "yc": 3, "yo": 5.0, "marka": "Klasmann"}, "solucan-gubreli-sebze-topragi": {"alt": "Sebze, Çilek ve Aromatik Toprakları", "kul": ["Sebze bahçesi", "Saksıda sebze", "Bahçe yatağı"], "ic": ["Solucan gübresi", "Leonardit", "Cocopeat"], "amb": ["5 Lt", "10 Lt", "20 Lt", "30 Lt", "40 Lt"], "yc": 40, "yo": 5.0, "marka": "HG"}, "hg-bol-verimli-sebze-topragi": {"alt": "Sebze, Çilek ve Aromatik Toprakları", "kul": ["Sebze bahçesi", "Saksıda sebze", "Bahçe yatağı"], "ic": ["Solucan gübresi", "Leonardit", "Torf", "Cocopeat"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 70, "yo": 5.0, "marka": "HG"}, "hg-cilek-topragi": {"alt": "Sebze, Çilek ve Aromatik Toprakları", "kul": ["Çilek"], "ic": ["Torf", "Cocopeat"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 19, "yo": 5.0, "marka": "HG"}, "hg-aromatik-bitkiler-icin-saksi-topragi": {"alt": "Sebze, Çilek ve Aromatik Toprakları", "kul": ["Aromatik bitkiler", "Saksıda sebze"], "ic": ["Torf", "Cocopeat", "Perlit", "Solucan gübresi", "Leonardit"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 0, "yo": 0, "marka": "HG"}, "cim-kapama-topragi-leonarditli-formul": {"alt": "Çim Toprağı", "kul": ["Çim"], "ic": ["Orman toprağı", "Perlit", "Leonardit", "Solucan gübresi"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 4, "yo": 5.0, "marka": "HG"}, "hindistan-cevizi-torfu-tablet-cocopeat-12-adet": {"alt": "Toprak Düzenleyiciler", "kul": ["Tohum çimlendirme"], "ic": ["Cocopeat"], "amb": [], "yc": 9, "yo": 5.0, "marka": "HG"}, "kullanima-hazir-cocopeat-torfu": {"alt": "Toprak Düzenleyiciler", "kul": ["Tohum çimlendirme", "Fide yetiştirme", "Toprak karışımı"], "ic": ["Cocopeat"], "amb": ["5 Lt", "10 Lt", "20 Lt"], "yc": 11, "yo": 5.0, "marka": "HG"}, "cocopeat-hindistan-cevizi-torfu-5-kg": {"alt": "Toprak Düzenleyiciler", "kul": ["Sera", "Toprak karışımı", "Bahçe yatağı"], "ic": ["Cocopeat"], "amb": [], "yc": 75, "yo": 5.0, "marka": "HG"}, "tarim-perliti": {"alt": "Toprak Düzenleyiciler", "kul": ["Toprak karışımı", "Fide yetiştirme"], "ic": ["Perlit"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 38, "yo": 5.0, "marka": "HG"}, "hg-vermikulit": {"alt": "Toprak Düzenleyiciler", "kul": ["Tohum çimlendirme", "Toprak karışımı"], "ic": ["Vermikülit"], "amb": ["5 Lt", "10 Lt", "20 Lt", "40 Lt"], "yc": 28, "yo": 5.0, "marka": "HG"}, "leonardit-organik-toprak-duzenleyici": {"alt": "Toprak Düzenleyiciler", "kul": ["Sebze bahçesi", "Bahçe yatağı", "Çim"], "ic": ["Leonardit"], "amb": ["5 Lt", "10 Lt", "20 Lt"], "yc": 41, "yo": 5.0, "marka": "HG"}, "hasturk-kati-solucan-gubresi": {"alt": "Solucan Gübresi", "kul": ["Sebze bahçesi", "Bahçe yatağı", "Çilek", "Aromatik bitkiler"], "ic": ["Solucan gübresi"], "amb": ["1 Kg", "2 Kg", "3 Kg", "5 Kg", "10 Kg", "15 Kg", "20 Kg"], "yc": 47, "yo": 5.0, "marka": "Hastürk Gübre"}, "hasturk-sivi-solucan-gubresi": {"alt": "Solucan Gübresi", "kul": ["Sebze bahçesi", "Fide yetiştirme", "Çilek", "Aromatik bitkiler", "Saksıda sebze"], "ic": ["Solucan gübresi"], "amb": ["250 Ml", "500 Ml", "1 Lt", "5 Lt", "10 Lt", "20 Lt", "25 Lt"], "yc": 53, "yo": 5.0, "marka": "Hastürk Gübre"}}, TURU = {"altinvadi-arapsaci-marul-tohumu-kivircik": "marul", "altinvadi-patlican-tohumu-aydin-siyahi-10-gr": "patlican", "altinvadi-salatalik-tohumu-beith-alpha-10-gr": "hiyar", "altinvadi-beyaz-lahana-tohumu": "lahana", "altinvadi-bezelye-tohumu-25-gr": "bezelye", "altinvadi-cherry-domates-tohumu-5-gr": "domates", "altinvadi-dereotu-tohumu-10-gr": "dereotu", "altinvadi-dolma-biber-tohumu-10-gr": "biber", "altinvadi-findik-turpu-tohumu-toros-kirmizi": "turp", "altinvadi-ispanak-tohumu-10-gr": "ispanak", "altinvadi-japon-beyazi-turp-tohumu": "turp", "altinvadi-koy-tipi-domates-tohumu-5-gr": "domates", "altinvadi-pazi-tohumu-10-gr": "pazi", "altinvadi-pembe-domates-tohumu-5-gr": "domates", "altinvadi-renkli-havuc-tohumu-5-gr": "havuc", "altinvadi-roka-tohumu-toros-iri-yaprak": "roka", "altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": "fasulye", "altinvadi-sirik-domates-tohumu-5-gr": "domates", "altinvadi-salatalik-tohumu-sirik-f1-5-gr": "hiyar", "altinvadi-tere-tohumu-10-gr": "tere", "altinvadi-toros-kirmizisi-turp-tohumu": "turp", "altinvadi-toros-maydanozu-tohumu-10-gr": "maydanoz", "altinvadi-toros-sus-biberi-tohumu": "biber", "altinvadi-marul-tohumu-yedikule-10-gr": "marul", "altinvadi-cin-turpu-tohumu-5-gr": "turp", "altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": "fasulye", "arom-dere-otu-ata-tohumu-50-adet": "dereotu", "arzuman-aci-kil-biber-tohumu-10-gr": "biber", "arzuman-bal-kabagi-tohumu-10-gr": "balkabagi", "arzuman-bamya-tohumu-sultani": "bamya", "arzuman-beyaz-sakiz-kabak-tohumu-10-gr": "kabak", "arzuman-dereotu-derem-tohumu-25-gr": "dereotu", "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": "fasulye", "arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": "fasulye", "arzuman-giant-italiana-maydanoz-tohumu-25-gr": "maydanoz", "arzuman-helen-tere-tohumu-25-gr": "tere", "arzuman-koy-tipi-domates-tohumu": "domates", "arzuman-msc-50-yer-domatesi-tohumu-5-gr": "domates", "arzuman-marmande-domates-tohumu": "domates", "arzuman-mazamort-ucburun-biber-tohumu-10-gr": "biber", "arzuman-nantes-havuc-tohumu-10-gr": "havuc", "arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": "hiyar", "arzuman-oturak-barbunya-tohumu-50-gr": "barbunya", "arzuman-rota-roka-tohumu-25-gr": "roka", "arzuman-selen-f1-oturak-hiyar-tohumu": "hiyar", "arzuman-simbo-oturak-fasulye-tohumu-50-gr": "fasulye", "arzuman-siyah-kabak-tohumu": "kabak", "arzuman-sirik-barbunya-tohumu-50-gr": "barbunya", "arzuman-tatli-kil-biber-tohumu-10-gr": "biber", "arzuman-yaprak-karalahana-tohumu-10-gr": "lahana", "arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": "biber", "arzuman-cengelkoy-hiyar-tohumu-10-gr": "hiyar", "arzuman-oz-ayse-fasulye-tohumu-50-gr": "fasulye", "arzuman-ince-yaprak-maydanoz-tohumu-25-gr": "maydanoz", "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": "domates", "kocas-patlicani-ata-tohumu-50-adet": "patlican", "topak-patlican-ata-tohumu-50-adet": "patlican", "turuncu-salkim-domates-ata-tohumu-50-adet": "domates", "yamula-patlicani-ata-tohumu-50-adet": "patlican", "cifteler-biberi-ata-tohumu-50-adet": "biber", "sahnali-aci-sivri-biber-ata-tohumu-50-adet": "biber"}, FIDE_Y = new Set(["biber", "domates", "hiyar", "lahana", "marul", "patlican"]), FDS = new Set(["beyaz-lahana-fidesi-6-adet", "pak-choi-fidesi-6-adet", "cin-lahanasi-fidesi-6-adet", "bruksel-lahanasi-fidesi-6-adet", "kara-lahana-fidesi-6-adet", "kirmizi-lahana-fidesi-6-adet", "mor-kivircik-lahana-kale-fidesi-6-adet", "palmiye-kale-fidesi-dinozor-lahanasi-6-adet", "jersey-lahana-fidesi-6-adet", "alabas-kohlrabi-fidesi-6-adet", "karnabahar-fidesi-6-adet", "brokoli-fidesi-6-adet", "erkenci-bordo-brokoli-fidesi-6-adet", "romanesco-piramit-karnabahar-fidesi-6-adet", "tatsoi-fidesi-6-adet", "genis-yaprak-pazi-fidesi-6-adet", "kirmizi-yaprakli-hardal-otu-fidesi-6-adet", "kuzu-kulagi-eksi-ot-fidesi-12-adet", "sugarloaf-hindiba-fidesi-6-adet", "dev-kivircik-marul-fidesi-12-adet", "yedikule-marul-fidesi-12-adet", "rhodos-kivircik-hindiba-endive-fidesi-6-adet", "kok-rezene-fidesi-6-adet", "ananas-adacayi-fidesi-6-adet", "dereotu-fidesi-12-adet", "kivircik-maydanoz-fidesi-12-adet", "cikolata-kokulu-nane-fidesi-6-adet", "genis-yaprak-maydanoz-fidesi-12-adet", "gul-damlasi-itir-fidesi-6-adet", "bergamot-kokulu-nane-fidesi-6-adet", "greyfurt-kokulu-nane-fidesi-6-adet", "kokulu-nane-fidesi-karisik-set-6-adet", "portakal-kokulu-nane-fidesi-6-adet", "altin-pancar-fidesi-6-adet", "mor-taze-sogan-fidesi-6-adet", "nantes-havuc-fidesi-6-adet", "yesil-taze-sogan-fidesi-6-adet", "kuskonmaz-fidesi-6-adet", "albion-cilek-fidesi-6-adet", "albion-cilek-fidesi-ciceli-12-adet", "albion-cilek-fidesi-ciceli-30-adet", "kis-sebze-bahcesi-fide-paketi-24-fide", "salata-bahcesi-fide-paketi-36-fide", "mutfak-yesilligi-fide-paketi-42-fide", "cilek-ve-yesillik-fide-paketi-54-fide"]);
+const SL = Object.keys(PA);
+const IMG_ALT = { 'Fide ve Tohum Toprakları': 'hg-premium-fide-topragi', 'Sebze, Çilek ve Aromatik Toprakları': 'hg-bol-verimli-sebze-topragi', 'Çim Toprağı': 'cim-kapama-topragi-leonarditli-formul', 'Toprak Düzenleyiciler': 'kullanima-hazir-cocopeat-torfu', 'Solucan Gübresi': 'hasturk-sivi-solucan-gubresi' };
+// --- Akıllı sıralama (müşteri görmez): sepet ihtiyacı > mevsim > çok satan ---
+let SEPET2 = []; try { SEPET2 = JSON.parse(sessionStorage.getItem('teSepet') || 'null') || [['altinvadi-koy-tipi-domates-tohumu-5-gr', 2], ['arzuman-mor-reyhan-tohumu', 1]]; } catch (e) {}
+function ihtiyac() {
+  const w = {};
+  const ek = (k, v) => w[k] = (w[k] || 0) + v;
+  SEPET2.forEach(([s]) => {
+    if (PA[s]) return; // sepetteki toprak/gübre ihtiyacı yeniden doğurmaz
+    const tur = TURU[s];
+    if (FDS.has(s)) { /cilek/.test(s) ? ek('Çilek', 4) : /nane|maydanoz|dereotu|adacayi|itir/.test(s) ? ek('Aromatik bitkiler', 4) : (ek('Sebze bahçesi', 3), ek('Saksıda sebze', 2), ek('Bahçe yatağı', 2)); return; }
+    if (/cim|yonca|ucgul/.test(s)) { ek('Çim', 5); return; }
+    if (/cilek/.test(s)) { ek('Çilek', 4); ek('Tohum çimlendirme', 2); return; }
+    if (/biberiye|nane|reyhan|feslegen|kekik|tarhun|maydanoz|dereotu|dere-otu|tere|roka/.test(s)) { ek('Aromatik bitkiler', 3); ek('Tohum çimlendirme', 1); ek('Saksıda sebze', 1); return; }
+    if (tur && FIDE_Y.has(tur)) { ek('Tohum çimlendirme', 4); ek('Fide yetiştirme', 3); ek('Sebze bahçesi', 1); return; }
+    if (tur) { ek('Sebze bahçesi', 3); ek('Bahçe yatağı', 2); return; }
+    if (/tohumu/.test(s)) { ek('Tohum çimlendirme', 2); }
+  });
+  return w;
+}
+const AYK = new Date().getMonth() + 1;
+const MEVSIM = AYK <= 3 ? { 'Tohum çimlendirme': 3, 'Fide yetiştirme': 2, 'Toprak karışımı': 1 } : AYK <= 6 ? { 'Sebze bahçesi': 3, 'Saksıda sebze': 2, 'Fide yetiştirme': 1, 'Bahçe yatağı': 1 } : AYK <= 8 ? { 'Sebze bahçesi': 1, 'Aromatik bitkiler': 1, 'Saksıda sebze': 1 } : AYK <= 11 ? { 'Çim': 3, 'Sebze bahçesi': 2, 'Bahçe yatağı': 2, 'Çilek': 1 } : { 'Toprak karışımı': 1, 'Tohum çimlendirme': 1 };
+const IHT = ihtiyac(), yMax = Math.max(...SL.map((s) => PA[s].yc), 1);
+const skor = (s) => { const p = PA[s]; const ih = p.kul.reduce((t, k) => t + (IHT[k] || 0), 0) / (1 + 0.25 * (p.kul.length - 1)); /* özel ürün, çok amaçlıdan önce */ const me = p.kul.reduce((t, k) => t + (MEVSIM[k] || 0), 0); return ih * 10 + me * 3 + p.yc / yMax * 6 + (URUN[s][4] ? 0 : -100) - (SEPET2.some((x) => x[0] === s) ? 30 : 0); };
+// --- Filtre durumu ---
+const F = { alt: new Set(), kul: new Set(), ic: new Set(), amb: new Set(), marka: new Set(), puan: 0, stok: false, min: '', max: '' };
+const say = (fn) => SL.filter(fn).length;
+const hepsi = (k) => [...new Set(SL.flatMap((s) => [].concat(PA[s][k])))];
+const AMB_GRUP = (a) => /lt/i.test(a) ? a.replace(/\s+/g, ' ') : /kg/i.test(a) ? a : a;
+function gecer(s, haric) {
+  const p = PA[s], f = URUN[s][2];
+  if (haric !== 'alt' && F.alt.size && !F.alt.has(p.alt)) return false;
+  if (haric !== 'kul' && F.kul.size && !p.kul.some((k) => F.kul.has(k))) return false;
+  if (haric !== 'ic' && F.ic.size && ![...F.ic].every((k) => p.ic.includes(k))) return false;
+  if (haric !== 'amb' && F.amb.size && !p.amb.some((a) => F.amb.has(a))) return false;
+  if (haric !== 'marka' && F.marka.size && !F.marka.has(p.marka)) return false;
+  if (F.puan && p.yo < F.puan) return false;
+  if (F.stok && !URUN[s][4]) return false;
+  if (F.min !== '' && f < +F.min) return false; if (F.max !== '' && f > +F.max) return false;
+  return true;
+}
+function grup(baslik, k, degerler, acik = true) {
+  return `<details class="fg3" ${acik ? 'open' : ''}><summary>${baslik}</summary><div class="op">${degerler.map((v) => { const n = say((s) => gecer(s, k) && [].concat(PA[s][k]).includes(v)); return `<label class="${n ? '' : 'dis'}"><input type="checkbox" data-k="${k}" value="${esc(v)}" ${F[k].has(v) ? 'checked' : ''} ${n || F[k].has(v) ? '' : 'disabled'}>${esc(v)}<em>${n}</em></label>`; }).join('')}</div></details>`;
+}
+const AMB_SIRA = (a) => (parseFloat(a) || 0) * (/kg/i.test(a) ? 1 : /ml/i.test(a) ? .001 : 1) + (/lt/i.test(a) ? 100 : 0);
+function fCiz() {
+  $('#fBox').innerHTML = grup('Alt kategori', 'alt', Object.keys(IMG_ALT)) + grup('Kullanım alanı', 'kul', ['Tohum çimlendirme', 'Fide yetiştirme', 'Saksıda sebze', 'Sebze bahçesi', 'Bahçe yatağı', 'Çilek', 'Aromatik bitkiler', 'Çim', 'Sera', 'Toprak karışımı'])
+    + grup('İçerik', 'ic', ['Solucan gübresi', 'Leonardit', 'Cocopeat', 'Perlit', 'Vermikülit', 'Torf', 'Orman toprağı'], false)
+    + `<details class="fg3" open><summary>Ambalaj</summary><div class="chipsz">${hepsi('amb').sort((a, b) => AMB_SIRA(a) - AMB_SIRA(b)).map((a) => `<button data-amb="${esc(a)}" class="${F.amb.has(a) ? 'on' : ''}">${esc(a)}</button>`).join('')}</div></details>`
+    + `<details class="fg3" open><summary>Fiyat</summary><div class="prc"><input id="pMin" inputmode="numeric" placeholder="En az ₺" value="${F.min}"><span>–</span><input id="pMax" inputmode="numeric" placeholder="En çok ₺" value="${F.max}"></div><div class="chipsz">${[[0, 250], [250, 500], [500, 1000], [1000, '']].map(([a, b]) => `<button data-pr="${a}-${b}">${b === '' ? a + ' ₺ ve üzeri' : a + '–' + b + ' ₺'}</button>`).join('')}</div></details>`
+    + `<details class="fg3" open><summary>Puan</summary><div class="op"><label><input type="radio" name="pu" data-pu="0" ${!F.puan ? 'checked' : ''}>Tümü</label><label><input type="radio" name="pu" data-pu="4.5" ${F.puan === 4.5 ? 'checked' : ''}><span style="color:#f5a300">★★★★½</span> ve üzeri<em>${say((s) => PA[s].yo >= 4.5)}</em></label></div></details>`
+    + grup('Marka', 'marka', hepsi('marka'), false)
+    + `<div class="fg3"><label><input type="checkbox" id="fStok" ${F.stok ? 'checked' : ''}>Yalnız stoktakiler<em>${say((s) => URUN[s][4])}</em></label></div>`;
+}
+function ciz() {
+  const so = $('#sort').value;
+  let L = SL.filter((s) => gecer(s));
+  const sk = Object.fromEntries(SL.map((s) => [s, skor(s)]));
+  L.sort(so === 'cok' ? (a, b) => PA[b].yc - PA[a].yc : so === 'puan' ? (a, b) => PA[b].yo - PA[a].yo || PA[b].yc - PA[a].yc : so === 'ucuz' ? (a, b) => URUN[a][2] - URUN[b][2] : so === 'pahali' ? (a, b) => URUN[b][2] - URUN[a][2] : (a, b) => sk[b] - sk[a]);
+  $('#grid').innerHTML = L.map((s) => card(s).replace('<div class="pr">', `${PA[s].yc ? `<div class="rt"><b>${'★'.repeat(Math.round(PA[s].yo))}</b> ${PA[s].yo.toLocaleString('tr-TR')} · ${PA[s].yc} değerlendirme</div>` : ''}${PA[s].amb.length ? `<div class="amb">${PA[s].amb.length} ambalaj: ${PA[s].amb.slice(0, 3).join(', ')}${PA[s].amb.length > 3 ? '…' : ''}</div>` : ''}<div class="pr">`).replace('<b>' , PA[s].amb.length > 1 ? '<b>' : '<b>')).join('') || '<div class="nores"><b>Bu filtrelere uyan ürün yok.</b><br>Bir filtreyi kaldırmayı deneyin.</div>';
+  const akt = [...['alt', 'kul', 'ic', 'amb', 'marka'].flatMap((k) => [...F[k]].map((v) => [k, v, v])), ...(F.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(F.stok ? [['stok', '', 'Stoktakiler']] : []), ...(F.min !== '' || F.max !== '' ? [['fiyat', '', `${F.min || 0}–${F.max || '∞'} ₺`]] : [])];
+  $('#actF').innerHTML = akt.map(([k, v, l]) => `<button data-rk="${k}" data-rv="${esc(v)}">${esc(l)}</button>`).join('') + (akt.length ? '<button class="clr" data-rk="hepsi">Tümünü temizle</button>' : '');
+  $('#nRes').textContent = L.length + ' ürün'; $('#fCnt').textContent = akt.length ? '(' + akt.length + ')' : ''; $('#fApply').textContent = L.length + ' ürünü göster';
+  $('#subs').innerHTML = `<button class="${F.alt.size ? '' : 'on'}" data-sub=""><img src="tohumexpress-foto/kat-toprak.webp" alt="" style="object-fit:cover;padding:0"><span>Tümü<small>${SL.length} ürün</small></span></button>` + Object.entries(IMG_ALT).map(([a, s]) => `<button class="${F.alt.has(a) ? 'on' : ''}" data-sub="${esc(a)}"><img src="${CDN + URUN[s][5]}" alt=""><span>${a}<small>${say((x) => PA[x].alt === a)} ürün</small></span></button>`).join('');
+  fCiz();
+}
+document.addEventListener('change', (e) => { const t = e.target;
+  if (t.dataset.k) { t.checked ? F[t.dataset.k].add(t.value) : F[t.dataset.k].delete(t.value); ciz(); }
+  else if (t.dataset.pu) { F.puan = +t.dataset.pu; ciz(); } else if (t.id === 'fStok') { F.stok = t.checked; ciz(); }
+  else if (t.id === 'pMin' || t.id === 'pMax') { F.min = $('#pMin').value.replace(/\D/g, ''); F.max = $('#pMax').value.replace(/\D/g, ''); ciz(); }
+  else if (t.id === 'sort') ciz(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.amb) { F.amb.has(b.dataset.amb) ? F.amb.delete(b.dataset.amb) : F.amb.add(b.dataset.amb); ciz(); }
+  else if (b.dataset.pr) { const [a, c] = b.dataset.pr.split('-'); F.min = a; F.max = c; ciz(); }
+  else if (b.dataset.sub !== undefined) { F.alt.clear(); if (b.dataset.sub) F.alt.add(b.dataset.sub); ciz(); }
+  else if (b.dataset.rk) { const k = b.dataset.rk, v = b.dataset.rv; if (k === 'hepsi') { ['alt', 'kul', 'ic', 'amb', 'marka'].forEach((x) => F[x].clear()); F.puan = 0; F.stok = false; F.min = F.max = ''; } else if (k === 'puan') F.puan = 0; else if (k === 'stok') F.stok = false; else if (k === 'fiyat') F.min = F.max = ''; else F[k].delete(v); ciz(); } });
+ciz();
+
+</script>
+</body>
+</html>

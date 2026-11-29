@@ -657,7 +657,7 @@
     <li><a href="#">Çiçek Tohumları</a></li>
     <li><a href="#">Çim &amp; Yonca</a></li>
     <li><a href="#">Meyve Tohumu</a></li>
-    <li><a href="#">Toprak &amp; Gübre</a></li>
+    <li><a href="tohumexpress-kategori.html">Toprak &amp; Gübre</a></li>
     <li class="hl"><a href="#planla">Bu ay ne ekilir?</a></li>
   </ul></nav>
 </header>
@@ -789,12 +789,12 @@
   </div></div>
   <div class="wrap fgrid">
     <div><div class="flogo"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"></div><p>Sebze, çiçek, çim, aromatik ve ata tohumları; fide toprağı ve doğal gübreler. Her tohumda ekim bilgisiyle.</p></div>
-    <div><h4>Kategoriler</h4><ul><li><a href="#">Fideler</a></li><li><a href="#">Sebze Tohumları</a></li><li><a href="#">Ata Tohumları</a></li><li><a href="#">Aromatik &amp; Yeşillik</a></li><li><a href="#">Çiçek Tohumları</a></li><li><a href="#">Çim &amp; Yonca</a></li><li><a href="#">Toprak &amp; Gübre</a></li></ul></div>
+    <div><h4>Kategoriler</h4><ul><li><a href="#">Fideler</a></li><li><a href="#">Sebze Tohumları</a></li><li><a href="#">Ata Tohumları</a></li><li><a href="#">Aromatik &amp; Yeşillik</a></li><li><a href="#">Çiçek Tohumları</a></li><li><a href="#">Çim &amp; Yonca</a></li><li><a href="tohumexpress-kategori.html">Toprak &amp; Gübre</a></li></ul></div>
     <div><h4>Kurumsal</h4><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">İletişim</a></li><li><a href="#">Sık Sorulan Sorular</a></li><li><a href="#">Ekim Takvimi</a></li></ul></div>
     <div><h4>Bilgilendirme</h4><ul><li><a href="#">Gizlilik ve Çerez Politikası</a></li><li><a href="#">Mesafeli Satış Sözleşmesi</a></li><li><a href="#">Teslimat ve İade Koşulları</a></li><li><a href="#">Hesabım / Siparişlerim</a></li></ul></div>
     <div><h4>İletişim</h4><ul class="ct">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0553 727 29 29 · WhatsApp 0505 118 29 29</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0553 727 29 29 · 0505 118 29 29</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@hasturkgubre.com.tr</li>
     </ul></div>
   </div>
@@ -937,7 +937,7 @@ function kapat() { document.body.classList.remove('dopen'); }
 
 // Ücretsiz kargo çubuğu (taslakta sepette 100 TL'lik ürün varmış gibi başlar)
 const FIYAT = 85.0;
-const WA_NO = '905051182929'; // WhatsApp hattı: 0505 118 29 29 (panel › Ayarlar)
+const WA_NO = '905051182929'; // WhatsApp düğmeleri bu numaraya yönlenir (panel › Ayarlar)
 const para = (n) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 function kargo() {
   const adt = Math.max(1, +q.value || 1), top = ara() + adt * FIYAT, kalan = ESIK - top, el = document.getElementById('ship');
