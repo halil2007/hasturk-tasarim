@@ -305,7 +305,8 @@ export function merchantAkisi(BASE, K, URUNLER) {
     const cok = u.variants.length > 1;
     u.variants.forEach((v, i) => {
       if (v.price == null || !(+v.price > 0)) return;
-      const id = v.variant_id || v.sku || (slug + (cok ? '-' + (i + 1) : ''));
+      let id = v.variant_id || v.sku || (slug + (cok ? '-' + (i + 1) : ''));
+      if (String(id).length > 50) { let h = 5381; for (const ch of String(id)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; id = String(id).slice(0, 38) + '-' + h.toString(36); } // Google: en çok 50 karakter
       const indirim = v.list_price != null && +v.list_price > +v.price;
       const gtin = /^\d{8}$|^\d{12,14}$/.test(String(v.barcode || '')) ? v.barcode : null;
       out.push(`<item><g:id>${x(id)}</g:id>${cok ? `<g:item_group_id>${x(u.product_id || slug)}</g:item_group_id>` : ''}<title>${x((u.name + (v.variant_name ? ' – ' + v.variant_name : '')).slice(0, 150))}</title><description>${x(ac)}</description><link>${x(u.url)}</link><g:image_link>${x(buyuk(v.image || u.image))}</g:image_link>${ekler.map((e) => `<g:additional_image_link>${x(e)}</g:additional_image_link>`).join('')}<g:availability>${v.in_stock ? 'in_stock' : 'out_of_stock'}</g:availability><g:price>${tl(indirim ? v.list_price : v.price)}</g:price>${indirim ? `<g:sale_price>${tl(v.price)}</g:sale_price>` : ''}<g:brand>${x(u.brand || 'Tohum Express')}</g:brand><g:condition>new</g:condition>${gtin ? `<g:gtin>${gtin}</g:gtin>` : '<g:identifier_exists>no</g:identifier_exists>'}${v.sku ? `<g:mpn>${x(v.sku)}</g:mpn>` : ''}${u.category ? `<g:product_type>${x(u.category)}</g:product_type>` : ''}${cok && u.variant_type ? `<g:size>${x(v.variant_name)}</g:size>` : ''}</item>`);

@@ -137,6 +137,11 @@ def hizli_sayfa(h):
     if i >= 0:
         j = h.find('>', i); h = h[:i] + h[i:j].replace(' loading="lazy"', ' fetchpriority="high"') + h[j:]
     h = h.replace('sizes="(max-width: 700px) 60vw, 480px" alt="" loading="lazy" width="960" height="640"', 'sizes="(max-width: 700px) 92vw, 480px" alt="" loading="lazy" width="960" height="640"')
+    # Google Merchant "yanlış beyan" kuralları: sitede olmayan ödeme yöntemi gösterilmez, satıcı ünvanı görünür, sabit fiyat yazılmaz
+    h = h.replace('<div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>', '<div class="pay"><span>Havale / EFT</span></div>')
+    h = h.replace('© 2026 Tohum Express. Tüm hakları saklıdır.', '© 2026 Tohum Express · Hastürk Gübre San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.')
+    h = h.replace('<small>Premium Fide Toprağı · ₺249</small>', '<small>Premium Fide Toprağı</small>')
+    h = h.replace('<b>Uzmanımıza sorun</b>', '<b>Bize sorun</b>')
     # ikas artık kullanılmıyor
     h = h.replace('<link rel="preconnect" href="https://cdn.myikas.com" crossorigin>', '')
     # Yazı tipleri sayfa çizimini bekletmez
