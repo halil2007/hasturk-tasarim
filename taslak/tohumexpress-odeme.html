@@ -75,6 +75,9 @@
 
 
 
+
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -475,6 +478,9 @@
     .tabbar a.on { color: var(--g); }
     .tabbar svg { width: 22px; height: 22px; }
   }
+
+
+
 
 
 
@@ -1319,6 +1325,7 @@ tutar();
     const f = (n, v) => { const el = document.querySelector(`[name="${n}"]`); if (el && !el.value && v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
     f('eposta', UYE.eposta); f('tel', String(UYE.tel || '').replace(/^\+?90/, '').replace(/^0/, '')); const p = String(UYE.ad || '').trim().split(/\s+/); f('tsoyad', p.length > 1 ? p.pop() : ''); f('tad', p.join(' '));
     const a = (UYE.adresler || []).find((x) => x.varsayilan) || (UYE.adresler || [])[0]; if (a) f('tadres', a.adres);
+    const fa = UYE.fatura; if (fa) { if (fa.tip === 'kurumsal') { f('unvan', fa.unvan); f('vd', fa.vd); f('vkn', fa.vkn); } else { f('tckn', fa.tckn); } }
     const g = document.getElementById('odGiris'); if (g && g.parentElement) g.parentElement.innerHTML = `<b>${e(UYE.ad)}</b> olarak giriş yaptınız; siparişiniz hesabınıza kaydedilecek.`;
   }).catch(() => {});
   // Sipariş sonrası: üye değilse "hesap oluştur" önerisi (bilgiler siparişten gelir, yalnız şifre istenir)

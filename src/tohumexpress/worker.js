@@ -8,7 +8,7 @@ import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi } from './blog-api.js';
-import { uyeApi, uyeOturum, uyeListesi } from './uye-api.js';
+import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari } from './uye-api.js';
 import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
 import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
@@ -49,7 +49,7 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
     if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
       ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];
@@ -168,6 +168,8 @@ async function isle(req, env, ctx) {
     const bulunamadi = () => new Response(F['/tohumexpress-bulunamadi.html'] ? F['/tohumexpress-bulunamadi.html'][2] : 'Sayfa bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
     if (!taslak && !panelAcik && /eposta-/.test(p) && (await oturumVar(req, env))) panelAcik = true;
+    // Eski örnek yorum sayfası: yorumlar artık Hesabım › Yorumlarım'dan yazılır
+    if (/^\/tohumexpress-yorum-yap(\.html)?$/.test(p)) return Response.redirect(url.origin + '/hesabim#yorumlar', 302);
     // Hesabım: yalnız giriş yapmış üyeye; değilse giriş sayfasına
     if (/^\/tohumexpress-hesabim(\.html)?$/.test(p) && !(await uyeOturum(req, env))) return new Response(null, { status: 302, headers: { Location: url.origin + '/giris?don=/hesabim', 'Cache-Control': 'no-store' } });
     if (!taslak && !panelAcik && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
@@ -229,7 +231,8 @@ async function isle(req, env, ctx) {
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];
       const sec = (o, alan) => { const v = K && K[s] && alan && K[s][alan] ? K[s][alan] : o[s]; return JSON.stringify(v !== undefined ? { [s]: v } : {}).replace(/</g, '\\u003c'); };
-      govde = govde.replace('__YALL__', sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META, 'meta')).replace('__METAB__', sec(URUN_PARCA.METAB, 'metab'));
+      const yy = await urunYorumlari(env, s); // sitede yazılıp onaylanan yorumlar önce
+      govde = govde.replace('__YALL__', yy.length ? JSON.stringify({ [s]: [...yy, ...(URUN_PARCA.YALL[s] || [])] }).replace(/</g, '\\u003c') : sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META, 'meta')).replace('__METAB__', sec(URUN_PARCA.METAB, 'metab'));
       // Başlık, açıklama ve kanonik adres sunucuda yazılır (arama motorları ilk HTML'de doğru ürünü görür)
       const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const ad = (K && K[s] && K[s].ad) || (BASE.urun[s] && BASE.urun[s][0]);

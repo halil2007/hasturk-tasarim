@@ -61,99 +61,184 @@ if 'UYELIK_GIRIS' not in s:
     s = re.sub(r'<title>[^<]*</title>', '<title>Giriş yap ya da üye ol | Tohum Express</title>', s, count=1)
 open(G, 'w').write(s)
 
-# ---------- 2) Hesabım sayfası ----------
+# ---------- 2) Hesabım sayfası: eski tasarım (sınıflar, simgeler, bölümler) + gerçek veri ----------
 H = T + 'tohumexpress-hesabim.html'; s = open(H).read()
-if 'UYELIK_HESAP' not in s:
-    a = s.index('<main'); b = s.index('</main>', a) + 7
-    MAIN = """<main class="wrap hsb"><!-- UYELIK_HESAP -->
- <div class="hsb-ust"><div><h1 class="serif" id="hAd">Hesabım</h1><p id="hAlt" style="color:var(--muted);margin:4px 0 0">Siparişleriniz, adresleriniz ve hesap bilgileriniz.</p></div><button class="pill" id="hCikis">Çıkış yap</button></div>
- <div class="hsb-g"><nav class="hsb-nav" id="hNav"><a href="#siparisler" data-k="siparisler">Siparişlerim</a><a href="#adresler" data-k="adresler">Adreslerim</a><a href="#bilgiler" data-k="bilgiler">Hesap bilgilerim</a></nav>
- <div>
-  <section id="h-siparisler"><h2>Siparişlerim</h2><div id="hSip"><p class="bos">Yükleniyor…</p></div></section>
-  <section id="h-adresler" hidden><h2>Adreslerim</h2><p class="lead2">Kayıtlı adresiniz ödeme adımında kendiliğinden gelir.</p><div id="hAdr"></div><button class="pill on" id="hAdrYeni">+ Yeni adres</button>
-   <form id="hAdrF" class="kutu" hidden novalidate><div class="iki"><label>Adres adı<input id="aBas" placeholder="Ev, iş…"></label><label>Alıcı ad soyad<input id="aAd"></label></div>
-    <div class="iki"><label>Telefon<input id="aTel" inputmode="tel" placeholder="5XX XXX XX XX"></label><label>İl<select id="aIl"><option value="">İl seçin</option></select></label></div>
-    <div class="iki"><label>İlçe<select id="aIlce" disabled><option value="">Önce il seçin</option></select></label><label>Mahalle<select id="aMah" disabled><option value="">Önce ilçe seçin</option></select></label></div>
-    <label>Açık adres<textarea id="aAdr" rows="2" placeholder="Sokak, bina ve daire no"></textarea></label><label class="ck"><input type="checkbox" id="aVar"> Varsayılan adresim olsun</label>
-    <p class="hata" id="aHata" hidden></p><div class="ss"><button class="pill on">Kaydet</button><button type="button" class="pill" id="aVaz">Vazgeç</button></div></form></section>
-  <section id="h-bilgiler" hidden><h2>Hesap bilgilerim</h2>
-   <form id="hBilF" class="kutu" novalidate><div class="iki"><label>Ad soyad<input id="bAd"></label><label>Cep telefonu<input id="bTel" inputmode="tel"></label></div><label>E-posta<input id="bMail" disabled></label>
-    <label class="ck"><input type="checkbox" id="bBulten"> Ekim zamanı hatırlatmaları ve yeni ürünlerden e-postayla haberdar olmak istiyorum</label><p class="hata" id="bHata" hidden></p><div class="ss"><button class="pill on">Kaydet</button><span id="bOk" class="okm"></span></div></form>
-   <form id="hSifF" class="kutu" novalidate><b>Şifre değiştir</b><div class="iki"><label>Mevcut şifre<input type="password" id="sEski" autocomplete="current-password"></label><label>Yeni şifre<input type="password" id="sYeni" autocomplete="new-password" placeholder="En az 8 karakter"></label></div><p class="hata" id="sHata" hidden></p><div class="ss"><button class="pill on">Şifreyi değiştir</button><span id="sOk" class="okm"></span></div></form>
-   <details class="kutu"><summary style="cursor:pointer;font-weight:600">Hesabımı sil</summary><p class="lead2" style="margin-top:8px">Üyeliğiniz ve kayıtlı adresleriniz silinir. Verdiğiniz siparişlerin kayıtları yasal saklama süresi boyunca tutulur.</p><div class="iki"><label>Şifreniz<input type="password" id="dSifre"></label></div><p class="hata" id="dHata" hidden></p><button class="pill" id="dSil" style="color:#b42318;border-color:#fecdca">Hesabımı kalıcı olarak sil</button></details></section>
- </div></div>
+if 'UYELIK_HESAP2' not in s:
+    a = s.index('<div class="hs-top">'); b = s.index('</main>', a) + 7
+    eski = s[a:b]
+    nav = re.search(r'<nav class="hs-nav" id="hsNav">.*?</nav>', eski, re.S).group(0)
+    nav = nav.replace('<em id="nYor">2</em>', '<em id="uNYor" hidden></em>')
+    nav = re.sub(r'<a href="tohumexpress-giris\.html">', '<a href="#" id="uCikis">', nav)
+    TOP = """<div class="hs-top"><div class="wrap"><!-- UYELIK_HESAP2 -->
+  <span class="hs-av" id="uAv"></span><div><h1 class="serif" id="uMerhaba">Hesabım</h1><p id="uAlt"></p></div>
+  <div class="hs-stats"><a href="#siparisler"><b id="uStSip">0</b><span>sipariş</span></a><a href="#tohumlar"><b id="uStEk">0</b><span>tohumun ekim zamanı</span></a><a href="#yorumlar"><b id="uStYor">0</b><span>yorum bekliyor</span></a></div>
+</div></div>"""
+    MAIN = """<main class="wrap hs">
+ """ + nav + """
+ <div class="pn2">
+  <section id="s-ozet">
+   <div class="bx"><div class="bx-h"><h3>Yoldaki siparişiniz</h3><a href="#siparisler">Tüm siparişler →</a></div><div id="uAktif"><p class="empty2">Yükleniyor…</p></div></div>
+   <div class="bx"><div class="bx-h"><h3>Ürünlerinizi puanlayın</h3><span style="color:var(--muted);font-size:13px">Teslim edilen ürünler</span></div><div class="rq" id="uRq"></div></div>
+   <div class="bx"><div class="bx-h"><h3>Ekim zamanı gelen tohumlarınız</h3><a href="#tohumlar">Ekim takvimim →</a></div><div id="uEkOzet"></div></div>
+   <div class="bx" style="background:var(--cream);border-color:transparent"><div class="row2"><div style="flex:1;min-width:220px"><b style="font-size:16px">Bir sorunuz mu var?</b><p style="margin:4px 0 0;color:var(--muted)">Ekim, bakım ya da siparişiniz hakkında bize yazın.</p></div><a class="pill wa" href="https://wa.me/905051182929" target="_blank" rel="noopener">WhatsApp'tan yazın</a><a class="pill" href="tel:+905051182929">0505 118 29 29</a></div></div>
+  </section>
+  <section id="s-siparisler"><h2>Siparişlerim</h2><p class="lead2">Sipariş durumu, kargo takibi ve tekrar sipariş.</p><div class="chips2" id="uSipF"></div><div id="uSipL"></div></section>
+  <section id="s-tohumlar"><h2>Tohumlarım ve ekim takvimim</h2><p class="lead2">Aldığınız tohumlar ve ne zaman ekileceği.</p>
+   <div class="bx" id="uTohL"></div>
+   <div class="bx" style="background:var(--g-s);border-color:transparent"><div class="row2"><div style="flex:1;min-width:220px"><b>Ekim hatırlatmaları</b><p style="margin:4px 0 0;color:var(--muted);font-size:14px">Ekim zamanı yaklaşan tohumlarınız için e-posta hatırlatması almak istiyorsanız açık bırakın.</p></div><button class="tgl" id="uHat" aria-label="Ekim hatırlatmaları"></button></div></div></section>
+  <section id="s-yorumlar"><h2>Yorumlarım</h2><p class="lead2">Teslim edilen ürünlerinize yorum yazabilirsiniz; yorumunuz onaylandıktan sonra ürün sayfasında yayınlanır.</p><div class="bx"><div class="bx-h"><h3>Yorum bekleyenler</h3></div><div id="uRq2"></div></div><div class="bx"><div class="bx-h"><h3>Yazdığınız yorumlar</h3></div><div id="uYorL"></div></div></section>
+  <section id="s-favori"><h2>Favorilerim</h2><p class="lead2">Kalp simgesiyle işaretlediğiniz ürünler. Kalbe yeniden basarak listeden çıkarabilirsiniz.</p><div id="uFavG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px"></div></section>
+  <section id="s-alarm"><h2>Gelince haber ver</h2><p class="lead2">Stoğa girdiğinde e-postayla haber vereceğimiz ürünler.</p><div class="bx" id="uAlL"></div></section>
+  <section id="s-adres"><h2>Adreslerim</h2><p class="lead2">Kayıtlı adresiniz ödeme adımında kendiliğinden gelir.</p><div class="ad" id="uAdr"></div>
+   <form id="uAdrF" class="bx" hidden novalidate><div class="bx-h"><h3 id="uAdrB">Yeni adres</h3></div><div class="fg2"><label>Adres adı<input id="aBas" placeholder="Ev, iş, bahçe…"></label><label>Alıcı ad soyad<input id="aAd"></label><label>Telefon<input id="aTel" inputmode="tel" placeholder="5XX XXX XX XX"></label><label>İl<select id="aIl"><option value="">İl seçin</option></select></label><label>İlçe<select id="aIlce" disabled><option value="">Önce il seçin</option></select></label><label>Mahalle<select id="aMah" disabled><option value="">Önce ilçe seçin</option></select></label></div>
+    <label class="fgt">Açık adres<textarea id="aAdr" rows="2" placeholder="Sokak, bina ve daire no"></textarea></label><label class="ckx"><input type="checkbox" id="aVar"> Varsayılan adresim olsun</label><p class="hata" id="aHata" hidden></p><div class="row2"><button class="pill pri">Kaydet</button><button type="button" class="pill" id="aVaz">Vazgeç</button></div></form></section>
+  <section id="s-fatura"><h2>Fatura bilgilerim</h2><p class="lead2">Kaydettiğiniz fatura bilgisi ödeme adımında kendiliğinden gelir.</p>
+   <form id="uFatF" class="bx" novalidate><div class="chips2" id="uFatTip"><button type="button" data-t="bireysel" class="on">Bireysel</button><button type="button" data-t="kurumsal">Kurumsal</button></div>
+    <div class="fg2" id="uFatB"><label>Ad soyad<input id="fAd"></label><label>T.C. kimlik no <small>(isteğe bağlı)</small><input id="fTc" inputmode="numeric" maxlength="11"></label></div>
+    <div class="fg2" id="uFatK" hidden><label>Firma unvanı<input id="fUnv"></label><label>Vergi dairesi<input id="fVd"></label><label>Vergi numarası<input id="fVkn" inputmode="numeric" maxlength="11"></label></div>
+    <p class="hata" id="fHata" hidden></p><div class="row2" style="margin-top:12px"><button class="pill pri">Kaydet</button><span id="fOk" class="okm"></span></div></form></section>
+  <section id="s-ayar"><h2>Hesap ve bildirimler</h2><p class="lead2">Bilgileriniz ve size nasıl ulaşacağımız.</p>
+   <form id="uBilF" class="bx" novalidate><div class="bx-h"><h3>Kişisel bilgiler</h3></div><div class="fg2"><label>Ad soyad<input id="bAd"></label><label>Cep telefonu<input id="bTel" inputmode="tel"></label><label>E-posta<input id="bMail" disabled></label></div><p class="hata" id="bHata" hidden></p><div class="row2" style="margin-top:14px"><button class="pill pri">Kaydet</button><span id="bOk" class="okm"></span></div></form>
+   <form id="uSifF" class="bx" novalidate><div class="bx-h"><h3>Şifre</h3></div><div class="fg2"><label>Mevcut şifre<input type="password" id="sEski" autocomplete="current-password"></label><label>Yeni şifre<input type="password" id="sYeni" placeholder="En az 8 karakter" autocomplete="new-password"></label></div><p class="hata" id="sHata" hidden></p><div class="row2" style="margin-top:14px"><button class="pill">Şifreyi değiştir</button><span id="sOk" class="okm"></span></div></form>
+   <div class="bx"><div class="bx-h"><h3>Bildirimler</h3></div>
+    <div class="nrow"><div>Sipariş ve kargo bildirimleri<small>Sipariş alındı, kargoya verildi</small></div><button class="tgl on" disabled title="Sipariş bildirimleri kapatılamaz"></button></div>
+    <div class="nrow"><div>Ekim zamanı hatırlatmaları<small>Aldığınız tohumların ekim zamanı geldiğinde</small></div><button class="tgl" id="uHat2"></button></div>
+    <div class="nrow"><div>“Bu ay ne ekilir?” bülteni ve yeni ürünler<small>E-posta</small></div><button class="tgl" id="uBul"></button></div></div>
+   <div class="bx"><div class="row2"><div style="flex:1;min-width:220px"><b>Hesabımı sil</b><p style="margin:4px 0 0;color:var(--muted);font-size:14px">Siparişlerinizin yasal kayıtları saklanır; diğer bilgileriniz silinir.</p></div><input type="password" id="dSifre" placeholder="Şifreniz" style="height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;max-width:180px"><button class="pill" id="dSil" style="color:#b42318;border-color:#f3c7c2">Hesabı sil</button></div><p class="hata" id="dHata" hidden></p></div></section>
+ </div>
 </main>"""
-    CSS = """<style>/* UYELIK_HESAP */ .hsb { padding: 26px 0 70px; } .hsb-ust { display: flex; gap: 14px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px; } .hsb-ust h1 { font-size: clamp(26px, 3.6vw, 36px); margin: 0; color: var(--g-dd); }
-.hsb-g { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; } .hsb-nav { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: 16px; padding: 8px; background: #fff; position: sticky; top: 110px; } .hsb-nav a { padding: 11px 12px; border-radius: 10px; font-weight: 600; color: var(--ink); } .hsb-nav a.on, .hsb-nav a:hover { background: var(--g-s); color: var(--g); }
-.hsb h2 { font-size: 22px; margin: 0 0 12px; color: var(--g-dd); } .hsb .lead2 { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; } .hsb .bos { color: var(--muted); }
-.hsb .kutu { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; background: #fff; margin-bottom: 14px; display: grid; gap: 10px; } .hsb label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); } .hsb input, .hsb select, .hsb textarea { height: 46px; border: 1.5px solid var(--line); border-radius: 11px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; width: 100%; box-sizing: border-box; } .hsb textarea { height: auto; padding: 10px 12px; } .hsb input:disabled { background: #f6f7f5; }
-.hsb label.ck { display: flex; gap: 10px; align-items: center; font-weight: 500; color: var(--ink); font-size: 14px; } .hsb label.ck input { width: 18px; height: 18px; flex: none; accent-color: var(--g); }
-.hsb .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hsb .ss { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .hsb .hata { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin: 0; } .hsb .okm { color: var(--g); font-weight: 600; font-size: 14px; }
-.hsb .pill { height: 42px; padding: 0 16px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); } .hsb .pill.on { background: var(--g); border-color: var(--g); color: #fff; }
-.sip { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 14px 18px; margin-bottom: 12px; } .sip-u { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; } .sip-u b { font-size: 16px; } .sip small { color: var(--muted); }
-.drm { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 10px; background: var(--g-s); color: var(--g); } .drm.bek { background: #fff4e5; color: #9a5b00; } .drm.ipt { background: #f2f4f2; color: var(--muted); }
-.sip ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: 14.5px; } .sip li { display: flex; justify-content: space-between; gap: 10px; } .sip .kg { margin-top: 10px; background: var(--g-s); border-radius: 10px; padding: 10px 12px; font-size: 14px; } .sip .kg a { color: var(--g); font-weight: 700; }
-.sip .eft { margin-top: 10px; background: #fff8e6; border: 1px solid #f3dfb0; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-.adr { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 12px 16px; margin-bottom: 10px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; } .adr p { margin: 4px 0 0; font-size: 14px; color: var(--muted); } .adr .ss .pill { height: 34px; padding: 0 12px; font-size: 13px; }
-@media (max-width: 860px) { .hsb { padding-left: 16px; padding-right: 16px; } .hsb-g { grid-template-columns: minmax(0, 1fr); gap: 14px; } .hsb-nav { position: static; display: flex; overflow-x: auto; } .hsb-nav a { white-space: nowrap; } .hsb .iki { grid-template-columns: 1fr; } }</style>"""
-    JS = r"""<script>/* UYELIK_HESAP_JS */
+    # eski betiğin aradığı öğeler (görünmez) — hata vermesin
+    eskiIdler = set(re.findall(r'id="([\w-]+)"', eski))
+    s = s[:a] + TOP + '\n' + MAIN + s[b:]
+    var_ = set(re.findall(r'id="([\w-]+)"', s))
+    ist = (set(re.findall(r"getElementById\('([\w-]+)'\)", s)) | set(re.findall(r"\$\('#([\w-]+)'\)", s)) | set(re.findall(r"querySelector\('#([\w-]+)'\)", s)) | set(re.findall(r"['\"]#([A-Za-z][\w-]*)['\"]", s)) | eskiIdler)
+    eksik = sorted(i for i in ist - var_ if not i.startswith('s-'))
+    s = s.replace('<!-- UYELIK_HESAP2 -->', '<!-- UYELIK_HESAP2 --><div hidden aria-hidden="true">' + ''.join(f'<div id="{i}"></div>' for i in eksik) + '</div>', 1)
+    CSS = """<style>/* UYELIK_HESAP2 */ .hs .hata { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin: 10px 0 0; } .hs .okm { color: var(--g); font-weight: 600; font-size: 14px; }
+.hs .fg2 select, .hs .fgt textarea { height: 46px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; font-size: 15px; background: #fff; width: 100%; box-sizing: border-box; } .hs .fgt { display: grid; gap: 6px; font-size: 13px; font-weight: 600; margin-top: 12px; } .hs .fgt textarea { height: auto; padding: 10px 12px; }
+.hs .ckx { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; } .hs .ckx input { width: 18px; height: 18px; accent-color: var(--g); }
+.ryaz { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; margin-bottom: 10px; } .ryaz img { width: 64px; height: 64px; object-fit: contain; } .ryaz textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 14px; min-height: 60px; margin-top: 8px; }
+.ryaz .qs button.on { color: #f5a623; } .eftk { margin-top: 10px; background: #fff8e6; border: 1px solid #f3dfb0; border-radius: 10px; padding: 10px 12px; font-size: 14px; }</style>"""
+    JS = r"""<script>/* UYELIK_HESAP2_JS */
 (function () {
+  const UR = typeof URUN !== 'undefined' ? URUN : {};
   const $ = (x) => document.getElementById(x), e = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const TL = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const GRS = (s) => { const u = UR[s]; return u && typeof IMG === 'function' ? IMG(u[5]) : ''; };
   const api = async (yol, yontem = 'GET', b) => { const r = await fetch('/api/uye/' + yol, { method: yontem, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); const d = await r.json().catch(() => ({})); if (r.status === 401) { location.href = '/giris?don=/hesabim'; throw new Error('oturum'); } if (!r.ok) throw new Error(d.hata || 'Bir sorun oluştu.'); return d; };
-  const hata = (id, m) => { const x = $(id); x.textContent = m; x.hidden = !m; };
-  const DUR = { yeni: ['Alındı', ''], odeme_bekleniyor: ['Ödeme bekleniyor', 'bek'], hazirlaniyor: ['Hazırlanıyor', ''], kargoda: ['Kargoda', ''], teslim_edildi: ['Teslim edildi', ''], iptal: ['İptal edildi', 'ipt'], iade: ['İade edildi', 'ipt'] };
-  let U = null;
-  const sekme = () => { const k = (location.hash || '#siparisler').slice(1); ['siparisler', 'adresler', 'bilgiler'].forEach((x) => $('h-' + x).hidden = x !== k && !(k === '' && x === 'siparisler')); document.querySelectorAll('#hNav a').forEach((a) => a.classList.toggle('on', a.dataset.k === (['siparisler', 'adresler', 'bilgiler'].includes(k) ? k : 'siparisler'))); };
-  addEventListener('hashchange', sekme); sekme();
-  const doldur = () => { $('hAd').textContent = 'Merhaba, ' + (U.ad || '').split(' ')[0]; $('hAlt').textContent = U.eposta; $('bAd').value = U.ad || ''; $('bTel').value = U.tel || ''; $('bMail').value = U.eposta; $('bBulten').checked = !!U.bulten; adresCiz(); };
-  api('ben').then((d) => { U = d.data; doldur(); }).catch(() => {});
-  api('siparisler').then((d) => {
-    $('hSip').innerHTML = d.data.length ? d.data.map((o) => { const [dl, dc] = DUR[o.durum] || [o.durum, ''], k = o.kargo_bilgi;
-      return `<div class="sip"><div class="sip-u"><div><b>#${e(o.no)}</b> <small>${e(new Date(o.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }))}</small></div><span class="drm ${dc}">${e(dl)}</span><b>${tl(o.toplam)}</b></div>
-      <ul>${o.kalemler.map((x) => `<li><span>${x.slug ? `<a href="/${e(x.slug.split('|')[0])}">${e(x.ad)}</a>` : e(x.ad)} × ${x.adet}</span><span>${tl(x.birim * x.adet)}</span></li>`).join('')}</ul>
-      ${k && k.tracking_number ? `<div class="kg">Kargo: <b>${e(k.carrier || '')}</b> · Takip no: <b>${e(k.tracking_number)}</b>${k.tracking_url && /^https:\/\//.test(k.tracking_url) ? ` · <a href="${e(k.tracking_url)}" target="_blank" rel="noopener">Kargomu takip et →</a>` : ''}</div>` : ''}
-      ${o.durum === 'odeme_bekleniyor' ? `<div class="eft"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b><br>Açıklamaya sipariş numaranızı (<b>${e(o.no)}</b>) yazın.</div>` : ''}</div>`; }).join('')
-      : '<div class="kutu"><p class="bos" style="margin:0">Henüz siparişiniz yok. Üye olmadan önce aynı e-posta ya da telefonla verdiğiniz siparişler de burada görünür.</p><a class="pill on" href="/kategori?k=sebze" style="justify-self:start;display:inline-flex;align-items:center">Alışverişe başla</a></div>';
-  }).catch(() => {});
+  const hata = (id, m) => { const x = $(id); if (x) { x.textContent = m; x.hidden = !m; } };
+  const DUR = { yeni: ['Sipariş alındı', 'yeni'], odeme_bekleniyor: ['Ödeme bekleniyor', 'haz'], hazirlaniyor: ['Hazırlanıyor', 'haz'], kargoda: ['Kargoda', 'kar'], teslim_edildi: ['Teslim edildi', 'tes'], iptal: ['İptal edildi', 'sonra'], iade: ['İade edildi', 'sonra'] };
+  const AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  let U = null, SIP = [], YOR = { bekleyen: [], yazilan: [] }, sf = 'all';
+  // Bölüm geçişi (eski tasarımdaki gibi)
+  const go = () => { const k = (location.hash || '#ozet').slice(1), var_ = !!$('s-' + k), kk = var_ ? k : 'ozet'; document.querySelectorAll('.pn2 > section').forEach((x) => x.classList.toggle('on', x.id === 's-' + kk)); document.querySelectorAll('#hsNav a[data-k]').forEach((a) => a.classList.toggle('on', a.dataset.k === kk)); };
+  addEventListener('hashchange', () => setTimeout(go, 0)); setTimeout(go, 0);
+  // Üst şerit
+  const ust = () => { const p = String(U.ad || '').trim().split(/\s+/); $('uAv').textContent = ((p[0] || '')[0] || '') + (p.length > 1 ? p[p.length - 1][0] : ''); $('uMerhaba').textContent = 'Merhaba ' + (p[0] || '') + ' 🌱';
+    const a = (U.adresler || []).find((x) => x.varsayilan) || (U.adresler || [])[0]; $('uAlt').textContent = [new Date(U.olusturma).getFullYear() + " yılından beri bizimlesiniz", a ? a.il + ' / ' + a.ilce : U.eposta].join(' · '); };
+  // Siparişler
+  const tkp = (o) => { const k = o.kargo_bilgi; return k && k.tracking_number ? `<div class="eftk" style="background:var(--g-s);border-color:transparent">Kargo: <b>${e(k.carrier || '')}</b> · Takip no: <b>${e(k.tracking_number)}</b>${k.tracking_url && /^https:\/\//.test(k.tracking_url) ? ` · <a href="${e(k.tracking_url)}" target="_blank" rel="noopener" style="color:var(--g);font-weight:700">Kargomu takip et ↗</a>` : ''}</div>` : ''; };
+  const iban = (o) => o.odeme === 'eft' && o.durum === 'odeme_bekleniyor' ? `<div class="eftk"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b> · Tutar: <b>${TL(o.toplam)}</b><br>Açıklamaya sipariş numaranızı (<b>${e(o.no)}</b>) yazın.</div>` : '';
+  const thumbs = (o) => `<div class="thumbs2">${o.kalemler.map((x) => { const s = String(x.slug || '').split('|')[0], g = GRS(s); return g ? `<a href="/${e(s)}" title="${e(x.ad)} × ${x.adet}"><img src="${e(g)}" alt=""></a>` : ''; }).join('')}</div>`;
+  const sipCiz = () => {
+    const F = [['all', 'Tümü'], ['aktif', 'Devam eden'], ['tes', 'Teslim edildi']], gec = (o) => sf === 'all' || (sf === 'tes' ? o.durum === 'teslim_edildi' : !['teslim_edildi', 'iptal', 'iade'].includes(o.durum));
+    $('uSipF').innerHTML = F.map(([k, l]) => `<button data-k="${k}" class="${k === sf ? 'on' : ''}">${l}</button>`).join('');
+    const L = SIP.filter(gec); const bekS = new Set(YOR.bekleyen.map((x) => x.slug));
+    $('uSipL').innerHTML = L.map((o) => { const [dl, dc] = DUR[o.durum] || [o.durum, ''];
+      return `<div class="ord"><div class="ord-h"><div>Sipariş<b>#${e(o.no)}</b></div><div>Tarih<b>${e(new Date(o.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }))}</b></div><div>Tutar<b>${TL(o.toplam)}</b></div><div>${o.kalemler.length} ürün<b>${o.odeme === 'eft' ? 'Havale / EFT' : o.odeme === 'kapida' ? 'Kapıda ödeme' : o.odeme === 'kart' ? 'Kart' : 'Ödendi'}</b></div><span class="st3 ${dc}">${e(dl)}</span></div>
+      <div class="ord-b" style="display:block"><ul style="list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px;font-size:14.5px">${o.kalemler.map((x) => `<li style="display:flex;justify-content:space-between;gap:10px"><span>${x.slug ? `<a href="/${e(String(x.slug).split('|')[0])}" style="color:inherit">${e(x.ad)}</a>` : e(x.ad)} × ${x.adet}</span><span>${TL(x.birim * x.adet)}</span></li>`).join('')}</ul>
+      ${tkp(o)}${iban(o)}<div class="row2" style="margin-top:10px">${thumbs(o)}<span style="margin-left:auto"></span><button class="pill pri" data-tekrar="${e(o.no)}">Tekrar sipariş ver</button>${o.durum === 'teslim_edildi' && o.kalemler.some((x) => bekS.has(String(x.slug || '').split('|')[0])) ? '<a class="pill" href="#yorumlar">★ Yorum yap</a>' : ''}</div></div></div>`; }).join('') || '<p class="empty2">Bu filtrede siparişiniz yok.</p>';
+    const ak = SIP.find((o) => ['kargoda', 'hazirlaniyor', 'yeni', 'odeme_bekleniyor'].includes(o.durum));
+    $('uAktif').innerHTML = ak ? `<div class="row2" style="margin-bottom:6px"><b style="font-size:16px">#${e(ak.no)}</b><span class="st3 ${(DUR[ak.durum] || [])[1] || ''}">${e((DUR[ak.durum] || [ak.durum])[0])}</span><span style="color:var(--muted);font-size:14px">${TL(ak.toplam)}</span></div>${tkp(ak)}${iban(ak)}<div class="row2" style="margin-top:8px">${thumbs(ak)}<span style="margin-left:auto"></span><a class="pill" href="#siparisler">Ayrıntı</a></div>` : '<p class="empty2">Yolda siparişiniz yok.</p>';
+    $('uStSip').textContent = SIP.length;
+  };
+  $('uSipF').onclick = (ev) => { const b = ev.target.closest('button'); if (b) { sf = b.dataset.k; sipCiz(); } };
+  $('uSipL').onclick = (ev) => { const b = ev.target.closest('[data-tekrar]'); if (!b) return; const o = SIP.find((x) => String(x.no) === b.dataset.tekrar); if (!o) return;
+    let S = []; try { S = JSON.parse(sessionStorage.getItem('teSepet') || '[]'); } catch (er) {}
+    o.kalemler.forEach((x) => { const k = x.slug; if (!k || !UR[String(k).split('|')[0]]) return; const i = S.findIndex((y) => y[0] === k); if (i < 0) S.push([k, x.adet]); else S[i][1] += x.adet; });
+    try { sessionStorage.setItem('teSepet', JSON.stringify(S)); } catch (er) {} location.href = '/sepet'; };
+  // Tohumlarım: satın alınan tohumlar ve ekim ayları
+  const tohumlar = () => {
+    const simdi = new Date().getMonth() + 1, TR = typeof TURU !== 'undefined' ? TURU : {}, T2 = typeof TUR2 !== 'undefined' ? TUR2 : {};
+    const sl = [...new Set(SIP.filter((o) => !['iptal', 'iade'].includes(o.durum)).flatMap((o) => o.kalemler.map((x) => String(x.slug || '').split('|')[0])))].filter((s) => TR[s] && T2[TR[s]] && T2[TR[s]].aylar.length && UR[s]);
+    const L = sl.map((s) => { const t = T2[TR[s]], ay = [...new Set(t.aylar.flatMap((a) => [...(a.t || []), ...(a.d || [])]))].sort((a, b) => a - b), ileri = ay.map((m) => (m - simdi + 12) % 12).sort((a, b) => a - b)[0], ilk = ay.find((m) => (m - simdi + 12) % 12 === ileri); return { s, t, ileri, ilk }; }).sort((a, b) => a.ileri - b.ileri);
+    const ne = (x) => x.ileri === 0 ? ['simdi', 'Ekim zamanı!'] : x.ileri === 1 ? ['yakin', 'Gelecek ay'] : ['sonra', AYAD[x.ilk - 1] + ' ayında'];
+    const satir = (x) => `<div class="sw2"><a href="/${e(x.s)}"><img src="${e(GRS(x.s))}" alt=""></a><div><b><a href="/${e(x.s)}" style="color:inherit">${e(UR[x.s][0])}</a></b><small>${[x.t.ad, x.t.derinlik && x.t.derinlik + ' derinlik', x.t.cimlenme && x.t.cimlenme + ' çimlenme'].filter(Boolean).map(e).join(' · ')}</small><div class="mo">${AYAD.map((a, i) => { const m = i + 1, T = x.t.aylar.some((y) => (y.t || []).includes(m)), D = x.t.aylar.some((y) => (y.d || []).includes(m)); return `<i class="${T ? 't' : D ? 'd' : ''}${m === simdi ? ' now' : ''}" title="${a}"></i>`; }).join('')}</div></div><span class="when ${ne(x)[0]}">${ne(x)[1]}</span></div>`;
+    $('uTohL').innerHTML = L.length ? L.map(satir).join('') + '<p style="color:var(--muted);font-size:12.5px;margin:12px 0 0">Yeşil: tohum ekimi · turuncu: fide dikimi · çerçeveli: bu ay</p>' : '<p class="empty2">Siparişlerinizde ekim takvimi olan tohum yok. <a href="/kategori?k=sebze" style="color:var(--g);font-weight:700">Tohumlara göz atın →</a></p>';
+    const yak = L.filter((x) => x.ileri <= 1); $('uEkOzet').innerHTML = (yak.length ? yak.map(satir).join('') : '<p class="empty2">Bu ay ve gelecek ay ekim zamanı gelen tohumunuz yok.</p>') + '<div class="row2" style="margin-top:10px"><a class="pill" href="/#planla">Bu ay başka ne ekilir? →</a></div>';
+    $('uStEk').textContent = yak.length;
+  };
+  // Yorumlar
+  const yildiz = (s) => `<div class="qs" data-s="${e(s)}">${[1, 2, 3, 4, 5].map((y) => `<button type="button" data-y="${y}" aria-label="${y} yıldız">★</button>`).join('')}</div>`;
+  const yorumCiz = () => {
+    const B = YOR.bekleyen, ad = (x) => (UR[x.slug] || [x.ad])[0];
+    $('uRq').innerHTML = B.slice(0, 3).map((x) => `<div class="c"><img src="${e(GRS(x.slug))}" alt=""><b>${e(ad(x))}</b><a class="pill" href="#yorumlar" style="font-size:13px">★ Yorum yaz</a></div>`).join('') || '<p class="empty2" style="grid-column:1/-1">Puanlanacak ürününüz yok. Siparişiniz teslim edilince burada görünür.</p>';
+    $('uRq2').innerHTML = B.map((x) => `<div class="ryaz" data-s="${e(x.slug)}"><img src="${e(GRS(x.slug))}" alt=""><div><b>${e(ad(x))}</b><small style="display:block;color:var(--muted)">Sipariş #${e(x.siparis_no)}</small>${yildiz(x.slug)}<textarea maxlength="1000" placeholder="Çimlenme nasıldı? Ürün beklentinizi karşıladı mı? (isteğe bağlı)"></textarea><div class="row2" style="margin-top:8px"><button class="pill pri" data-yg="${e(x.slug)}">Yorumu gönder</button><span class="okm"></span></div></div></div>`).join('') || '<p class="empty2">Yorum bekleyen ürününüz yok.</p>';
+    const DY = { bekliyor: ['Onay bekliyor', 'haz'], onayli: ['Yayında', 'tes'], red: ['Yayınlanmadı', 'sonra'] };
+    $('uYorL').innerHTML = YOR.yazilan.map((y) => `<div class="rv2"><img src="${e(GRS(y.slug))}" alt=""><div><b>${e((UR[y.slug] || [y.urun_ad])[0])}</b><div class="s">${'★'.repeat(y.puan)}</div>${y.metin ? `<p>${e(y.metin)}</p>` : ''}<small style="color:var(--muted)">${e(new Date(y.tarih).toLocaleDateString('tr-TR'))}</small></div><span class="st3 ${(DY[y.durum] || [])[1] || ''}">${e((DY[y.durum] || [y.durum])[0])}</span></div>`).join('') || '<p class="empty2">Henüz yorum yazmadınız.</p>';
+    $('uStYor').textContent = B.length; const n = $('uNYor'); n.textContent = B.length; n.hidden = !B.length;
+  };
+  $('uRq2').addEventListener('click', async (ev) => {
+    const y = ev.target.closest('.qs button'); if (y) { ev.stopPropagation(); const q = y.parentElement; q.dataset.p = y.dataset.y; q.querySelectorAll('button').forEach((x) => x.classList.toggle('on', +x.dataset.y <= +y.dataset.y)); return; }
+    const g = ev.target.closest('[data-yg]'); if (!g) return; ev.stopPropagation(); const kut = g.closest('.ryaz'), p = +(kut.querySelector('.qs').dataset.p || 0), ok = kut.querySelector('.okm');
+    if (!p) { ok.style.color = '#b42318'; ok.textContent = 'Önce yıldız verin'; return; }
+    g.disabled = true; try { await api('yorum', 'POST', { slug: g.dataset.yg, puan: p, metin: kut.querySelector('textarea').value }); YOR = (await api('yorumlar')).data; yorumCiz(); sipCiz(); } catch (er) { ok.style.color = '#b42318'; ok.textContent = er.message; g.disabled = false; } });
+  // Favoriler: bu cihazdaki kalpler + hesaptaki liste birleştirilir
+  const FAVK = 'teFavori';
+  const favCiz = () => { let L = []; try { L = JSON.parse(localStorage.getItem(FAVK) || '[]'); } catch (er) {} L = L.filter((s) => UR[s]);
+    $('uFavG').innerHTML = (typeof card === 'function' ? L.map((s) => card(s)).join('') : '') || '<p style="color:var(--muted);grid-column:1/-1">Henüz favori ürününüz yok. Ürün kartlarındaki ve ürün sayfasındaki kalbe basarak ekleyebilirsiniz.</p>'; };
+  const favEsitle = async () => { let L = []; try { L = JSON.parse(localStorage.getItem(FAVK) || '[]'); } catch (er) {} const B = [...new Set([...L, ...(U.favoriler || [])])];
+    try { localStorage.setItem(FAVK, JSON.stringify(B)); } catch (er) {} if (B.length !== (U.favoriler || []).length) api('ben', 'PUT', { favoriler: B }).then((d) => { U = d.data; }).catch(() => {}); favCiz(); };
+  document.addEventListener('favori', () => setTimeout(() => { favCiz(); let L = []; try { L = JSON.parse(localStorage.getItem(FAVK) || '[]'); } catch (er) {} api('ben', 'PUT', { favoriler: L }).then((d) => { U = d.data; }).catch(() => {}); }, 0));
+  // Gelince haber ver
+  const alarm = async () => { try { const L = (await api('haberler')).data; $('uAlL').innerHTML = L.map((x) => `<div class="sw2"><a href="/${e(x.slug)}"><img src="${e(GRS(x.slug))}" alt=""></a><div><b>${e((UR[x.slug] || [x.slug])[0])}${x.secenek ? ' – ' + e(x.secenek) : ''}</b><small>${UR[x.slug] && UR[x.slug][4] ? 'Stoğa girdi · <a href="/' + e(x.slug) + '" style="color:var(--g);font-weight:700">Ürüne git</a>' : 'Şu an stokta yok · stoğa girince e-posta gönderilir'}</small></div><button class="pill" data-alc="${e(x.slug)}" data-alv="${e(x.secenek)}">Listeden çıkar</button></div>`).join('') || '<p class="empty2">Listeniz boş. Stokta olmayan ürünlerde "Gelince haber ver"e basarak ekleyebilirsiniz.</p>'; } catch (er) {} };
+  $('uAlL').onclick = async (ev) => { const b = ev.target.closest('[data-alc]'); if (!b) return; b.disabled = true; try { await api('haberler', 'DELETE', { slug: b.dataset.alc, secenek: b.dataset.alv }); alarm(); } catch (er) { b.disabled = false; } };
   // Adresler
   let duz = -1;
-  const adresCiz = () => { const L = U.adresler || []; $('hAdr').innerHTML = L.map((a, i) => `<div class="adr"><div><b>${e(a.baslik)}</b>${a.varsayilan ? ' <span class="drm">Varsayılan</span>' : ''}<p>${e(a.ad)} · ${e(a.tel)}<br>${e([a.mahalle, a.adres].filter(Boolean).join(' '))}<br>${e(a.ilce)} / ${e(a.il)}</p></div><div class="ss"><button class="pill" data-ad="${i}">Düzenle</button><button class="pill" data-as="${i}">Sil</button></div></div>`).join('') || '<p class="bos">Kayıtlı adresiniz yok.</p>'; };
+  const adresCiz = () => { const L = U.adresler || []; $('uAdr').innerHTML = L.map((a, i) => `<div class="c${a.varsayilan ? ' def' : ''}">${a.varsayilan ? '<span class="tag2">Varsayılan</span>' : ''}<b>${e(a.baslik)}</b><p>${e(a.ad)}<br>${e([a.mahalle, a.adres].filter(Boolean).join(' '))}<br>${e(a.ilce)} / ${e(a.il)}<br>${e(a.tel)}</p><div class="row2"><button class="pill" data-ad="${i}">Düzenle</button>${a.varsayilan ? '' : `<button class="pill" data-av="${i}">Varsayılan yap</button>`}<button class="pill" data-as="${i}">Sil</button></div></div>`).join('') + '<button class="add" id="uAdrYeni">+ Yeni adres ekle</button>'; };
   const AD = {}; const al = (u) => AD[u] || (AD[u] = fetch(u).then((r) => r.json()));
   const sec = (el, L, bos) => { el.innerHTML = `<option value="">${bos}</option>` + L.map((x) => `<option value="${e(x[0])}">${e(x[1])}</option>`).join(''); el.disabled = !L.length; };
   al('/adres/iller.json').then((L) => sec($('aIl'), L.map(([p, a]) => [p + '|' + a, a]), 'İl seçin')).catch(() => {});
   $('aIl').onchange = async () => { sec($('aMah'), [], 'Önce ilçe seçin'); const v = $('aIl').value; if (!v) return sec($('aIlce'), [], 'Önce il seçin'); const d = await al('/adres/' + v.split('|')[0] + '.json'); sec($('aIlce'), Object.keys(d).sort((a, b) => a.localeCompare(b, 'tr')).map((x) => [x, x]), 'İlçe seçin'); };
   $('aIlce').onchange = async () => { const v = $('aIl').value, i = $('aIlce').value; if (!i) return sec($('aMah'), [], 'Önce ilçe seçin'); const d = await al('/adres/' + v.split('|')[0] + '.json'); sec($('aMah'), (d[i] || []).map(([m]) => [m, m]), 'Mahalle seçin'); };
-  const formAc = async (a) => { $('hAdrF').hidden = false; hata('aHata', ''); $('aBas').value = a ? a.baslik : ''; $('aAd').value = a ? a.ad : (U && U.ad) || ''; $('aTel').value = a ? a.tel : (U && U.tel) || ''; $('aAdr').value = a ? a.adres : ''; $('aVar').checked = a ? a.varsayilan : !(U.adresler || []).length;
-    $('aIl').value = ''; await $('aIl').onchange();
-    if (a) { const o = [...$('aIl').options].find((x) => x.textContent === a.il); if (o) { $('aIl').value = o.value; await $('aIl').onchange(); $('aIlce').value = a.ilce; await $('aIlce').onchange(); $('aMah').value = a.mahalle; } }
-    $('hAdrF').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-  $('hAdrYeni').onclick = () => { duz = -1; formAc(null); };
-  $('aVaz').onclick = () => { $('hAdrF').hidden = true; };
-  $('hAdr').onclick = async (ev) => { const d = ev.target.closest('[data-ad]'), s = ev.target.closest('[data-as]');
+  const formAc = async (a) => { $('uAdrF').hidden = false; $('uAdrB').textContent = a ? 'Adresi düzenle' : 'Yeni adres'; hata('aHata', ''); $('aBas').value = a ? a.baslik : ''; $('aAd').value = a ? a.ad : (U.ad || ''); $('aTel').value = a ? a.tel : (U.tel || ''); $('aAdr').value = a ? a.adres : ''; $('aVar').checked = a ? a.varsayilan : !(U.adresler || []).length;
+    $('aIl').value = ''; await $('aIl').onchange(); if (a) { const o = [...$('aIl').options].find((x) => x.textContent === a.il); if (o) { $('aIl').value = o.value; await $('aIl').onchange(); $('aIlce').value = a.ilce; await $('aIlce').onchange(); $('aMah').value = a.mahalle; } }
+    $('uAdrF').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const adresKaydet = async (L) => { U = (await api('ben', 'PUT', { adresler: L })).data; adresCiz(); ust(); };
+  $('uAdr').onclick = async (ev) => { if (ev.target.id === 'uAdrYeni') { duz = -1; return formAc(null); } const d = ev.target.closest('[data-ad]'), v = ev.target.closest('[data-av]'), s = ev.target.closest('[data-as]');
     if (d) { duz = +d.dataset.ad; formAc(U.adresler[duz]); }
-    if (s && confirm('Bu adres silinsin mi?')) { const L = U.adresler.filter((_, i) => i !== +s.dataset.as); try { U = (await api('ben', 'PUT', { adresler: L })).data; adresCiz(); } catch (er) { alert(er.message); } } };
-  $('hAdrF').onsubmit = async (ev) => { ev.preventDefault(); hata('aHata', '');
+    if (v) await adresKaydet(U.adresler.map((x, i) => ({ ...x, varsayilan: i === +v.dataset.av })));
+    if (s && confirm('Bu adres silinsin mi?')) await adresKaydet(U.adresler.filter((_, i) => i !== +s.dataset.as)); };
+  $('aVaz').onclick = () => { $('uAdrF').hidden = true; };
+  $('uAdrF').onsubmit = async (ev) => { ev.preventDefault(); hata('aHata', '');
     const a = { baslik: $('aBas').value || 'Adres', ad: $('aAd').value, tel: $('aTel').value, il: ($('aIl').value.split('|')[1] || ''), ilce: $('aIlce').value, mahalle: $('aMah').value, adres: $('aAdr').value, varsayilan: $('aVar').checked };
     if (a.ad.trim().length < 3 || !a.il || !a.ilce || !a.mahalle || a.adres.trim().length < 5) return hata('aHata', 'Alıcı adı, il, ilçe, mahalle ve açık adres gerekli.');
     let L = [...(U.adresler || [])]; if (a.varsayilan) L = L.map((x) => ({ ...x, varsayilan: false })); if (duz >= 0) L[duz] = { ...L[duz], ...a }; else L.push(a);
-    try { U = (await api('ben', 'PUT', { adresler: L })).data; adresCiz(); $('hAdrF').hidden = true; } catch (er) { hata('aHata', er.message); } };
-  // Bilgiler ve şifre
-  $('hBilF').onsubmit = async (ev) => { ev.preventDefault(); hata('bHata', ''); $('bOk').textContent = ''; try { U = (await api('ben', 'PUT', { ad: $('bAd').value, tel: $('bTel').value, bulten: $('bBulten').checked })).data; doldur(); $('bOk').textContent = '✓ Kaydedildi'; } catch (er) { hata('bHata', er.message); } };
-  $('hSifF').onsubmit = async (ev) => { ev.preventDefault(); hata('sHata', ''); $('sOk').textContent = ''; try { await api('ben', 'PUT', { eski_sifre: $('sEski').value, yeni_sifre: $('sYeni').value }); $('sEski').value = $('sYeni').value = ''; $('sOk').textContent = '✓ Şifreniz değişti'; } catch (er) { hata('sHata', er.message); } };
+    try { await adresKaydet(L); $('uAdrF').hidden = true; } catch (er) { hata('aHata', er.message); } };
+  // Fatura
+  let fTip = 'bireysel';
+  const fatTip = (t) => { fTip = t; $('uFatB').hidden = t !== 'bireysel'; $('uFatK').hidden = t === 'bireysel'; document.querySelectorAll('#uFatTip button').forEach((b) => b.classList.toggle('on', b.dataset.t === t)); };
+  $('uFatTip').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fatTip(b.dataset.t); };
+  const fatDoldur = () => { const f = U.fatura || {}; fatTip(f.tip === 'kurumsal' ? 'kurumsal' : 'bireysel'); $('fAd').value = f.ad || U.ad || ''; $('fTc').value = f.tckn || ''; $('fUnv').value = f.unvan || ''; $('fVd').value = f.vd || ''; $('fVkn').value = f.vkn || ''; };
+  $('uFatF').onsubmit = async (ev) => { ev.preventDefault(); hata('fHata', ''); $('fOk').textContent = '';
+    const f = fTip === 'kurumsal' ? { tip: 'kurumsal', unvan: $('fUnv').value, vd: $('fVd').value, vkn: $('fVkn').value } : { tip: 'bireysel', ad: $('fAd').value, tckn: $('fTc').value };
+    if (fTip === 'kurumsal' && (!f.unvan.trim() || !f.vd.trim() || String(f.vkn).replace(/\D/g, '').length < 10)) return hata('fHata', 'Unvan, vergi dairesi ve 10–11 haneli vergi numarası gerekli.');
+    if (fTip === 'bireysel' && f.tckn && String(f.tckn).replace(/\D/g, '').length !== 11) return hata('fHata', 'T.C. kimlik numarası 11 haneli olmalı.');
+    try { U = (await api('ben', 'PUT', { fatura: f })).data; $('fOk').textContent = '✓ Kaydedildi'; } catch (er) { hata('fHata', er.message); } };
+  // Hesap ve bildirimler
+  const bilDoldur = () => { $('bAd').value = U.ad || ''; $('bTel').value = U.tel || ''; $('bMail').value = U.eposta; ['uHat', 'uHat2'].forEach((i) => $(i).classList.toggle('on', U.ekim_hatirlatma !== false)); $('uBul').classList.toggle('on', !!U.bulten); };
+  $('uBilF').onsubmit = async (ev) => { ev.preventDefault(); hata('bHata', ''); $('bOk').textContent = ''; try { U = (await api('ben', 'PUT', { ad: $('bAd').value, tel: $('bTel').value })).data; ust(); $('bOk').textContent = '✓ Kaydedildi'; } catch (er) { hata('bHata', er.message); } };
+  $('uSifF').onsubmit = async (ev) => { ev.preventDefault(); hata('sHata', ''); $('sOk').textContent = ''; try { await api('ben', 'PUT', { eski_sifre: $('sEski').value, yeni_sifre: $('sYeni').value }); $('sEski').value = $('sYeni').value = ''; $('sOk').textContent = '✓ Şifreniz değişti'; } catch (er) { hata('sHata', er.message); } };
+  const tglKaydet = async (alan, deger) => { try { U = (await api('ben', 'PUT', { [alan]: deger })).data; bilDoldur(); } catch (er) { alert(er.message); } };
+  ['uHat', 'uHat2'].forEach((i) => { $(i).onclick = (ev) => { ev.preventDefault(); tglKaydet('ekim_hatirlatma', !$(i).classList.contains('on')); }; });
+  $('uBul').onclick = (ev) => { ev.preventDefault(); tglKaydet('bulten', !$('uBul').classList.contains('on')); };
   $('dSil').onclick = async (ev) => { ev.preventDefault(); hata('dHata', ''); if (!confirm('Hesabınız kalıcı olarak silinsin mi?')) return; try { await api('hesap-sil', 'POST', { sifre: $('dSifre').value }); location.href = '/'; } catch (er) { hata('dHata', er.message); } };
-  $('hCikis').onclick = async () => { await fetch('/api/uye/cikis', { method: 'POST', credentials: 'same-origin' }).catch(() => {}); location.href = '/'; };
+  $('uCikis').onclick = async (ev) => { ev.preventDefault(); await fetch('/api/uye/cikis', { method: 'POST', credentials: 'same-origin' }).catch(() => {}); location.href = '/'; };
+  // Yükle
+  api('ben').then((d) => { U = d.data; ust(); adresCiz(); fatDoldur(); bilDoldur(); favEsitle(); }).catch(() => {});
+  Promise.all([api('siparisler'), api('yorumlar')]).then(([a, b]) => { SIP = a.data; YOR = b.data; sipCiz(); tohumlar(); yorumCiz(); }).catch(() => {});
+  alarm(); favCiz();
 })();</script>"""
-    s = s[:a] + MAIN + s[b:]
-    # Eski örnek üst şerit (sahte ad ve istatistikler) kaldırılır
-    i0 = s.find('<div class="hs-top">')
-    if i0 > 0:
-        j0 = s.find('<main', i0); s = s[:i0] + s[j0:]
-    # Eski örnek Hesabım betiğinin aradığı öğeler görünmez yer tutucu olarak eklenir (hata vermesin)
-    var_ = set(re.findall(r'id="([\w-]+)"', s))
-    ist = set(re.findall(r"getElementById\('([\w-]+)'\)", s)) | set(re.findall(r"\$\('#([\w-]+)'\)", s)) | set(re.findall(r"querySelector\('#([\w-]+)'\)", s)) | set(re.findall(r"['\"]#([A-Za-z][\w-]*)['\"]", s))
-    eksik = sorted(ist - var_)
-    s = s.replace('<!-- UYELIK_HESAP -->', '<!-- UYELIK_HESAP --><div hidden aria-hidden="true">' + ''.join(f'<div id="{i}"></div>' for i in eksik) + '</div>', 1)
     s = re.sub(r'<title>[^<]*</title>', '<title>Hesabım | Tohum Express</title>', s, count=1)
     s = s.replace('</head>', CSS + '\n</head>', 1).replace('</body>', JS + '\n</body>', 1)
 open(H, 'w').write(s)
@@ -176,6 +261,7 @@ if 'UYELIK_ODEME' not in s:
     const f = (n, v) => { const el = document.querySelector(`[name="${n}"]`); if (el && !el.value && v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
     f('eposta', UYE.eposta); f('tel', String(UYE.tel || '').replace(/^\+?90/, '').replace(/^0/, '')); const p = String(UYE.ad || '').trim().split(/\s+/); f('tsoyad', p.length > 1 ? p.pop() : ''); f('tad', p.join(' '));
     const a = (UYE.adresler || []).find((x) => x.varsayilan) || (UYE.adresler || [])[0]; if (a) f('tadres', a.adres);
+    const fa = UYE.fatura; if (fa) { if (fa.tip === 'kurumsal') { f('unvan', fa.unvan); f('vd', fa.vd); f('vkn', fa.vkn); } else { f('tckn', fa.tckn); } }
     const g = document.getElementById('odGiris'); if (g && g.parentElement) g.parentElement.innerHTML = `<b>${e(UYE.ad)}</b> olarak giriş yaptınız; siparişiniz hesabınıza kaydedilecek.`;
   }).catch(() => {});
   // Sipariş sonrası: üye değilse "hesap oluştur" önerisi (bilgiler siparişten gelir, yalnız şifre istenir)

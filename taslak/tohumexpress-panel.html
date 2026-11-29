@@ -410,21 +410,8 @@
  <section id="v-blog-yaz"><div id="beSayfa"></div></section>
  <section id="v-yorumlar">
    <div class="segs" id="yK"></div>
-   <div class="ord2" style="margin-bottom:14px">
-    <div class="card"><div class="hd"><div><h3>Yorum otomasyonu</h3><small style="color:var(--muted)">Teslim edilen siparişlerde müşteriden kendiliğinden yorum istenir</small></div><button class="tg on" style="flex:none"></button></div>
-     <div class="two"><label class="f">Yorum isteği ne zaman gitsin?<select><option>Teslimattan 5 gün sonra</option><option>Teslimattan 3 gün sonra</option><option>Teslimattan 7 gün sonra</option><option>Tohumlarda: teslimattan 21 gün sonra (çimlenme sonrası)</option></select></label><label class="f">Hatırlatma<select><option>Yorum yazılmazsa 7 gün sonra bir kez</option><option>Hatırlatma gönderme</option></select></label></div>
-     <div class="two"><label class="f">Kanal<select><option>E-posta</option><option>E-posta + SMS</option><option>WhatsApp mesajı</option></select></label><label class="f">Yayın<select><option>4–5 yıldız hemen yayınlansın, diğerleri onaya düşsün</option><option>Hepsi onaydan sonra yayınlansın</option><option>Hepsi hemen yayınlansın</option></select></label></div>
-     <div class="sw"><span>Fotoğraflı yorum izni</span><button class="tg on"></button></div>
-     <div class="sw"><span>Yorum bağlantısı tek tıkla, giriş gerektirmeden açılsın</span><button class="tg on"></button></div>
-     <div class="sw"><span>Hesabım › Siparişlerim'den de yorum yazılabilsin</span><button class="tg on"></button></div>
-     <p style="font-size:13px;color:var(--muted);margin:12px 0 0">E-postadaki “Yorum yap” düğmesi siparişe özel, 60 gün geçerli bir bağlantı açar; müşteri giriş yapmadan siparişteki her ürüne yıldız verip yorum yazar. <a href="tohumexpress-yorum-yap.html" style="color:var(--p);font-weight:600">Yorum sayfasını gör</a> · <a href="tohumexpress-eposta-yorum.html" style="color:var(--p);font-weight:600">E-postayı gör</a></p>
-    </div>
-    <div class="card"><div class="hd"><h3>Google bildirimi</h3></div>
-     <dl class="kv" style="grid-template-columns:1fr auto"><dt>Tohum Express'te yazılan yorumlar</dt><dd><span class="tag g">Google'a bildirilir</span></dd><dt>Önceki mağazadan aktarılan yorumlar</dt><dd><span class="tag">Bildirilmez</span></dd></dl>
-     <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Ürün sayfasındaki yıldız işaretlemesi (Product · AggregateRating) yalnız bu sitede yazılan yorumlarla hesaplanır. Aktarılan yorumlar sayfada görünür ama işaretlemeye girmez.</p>
-     <p style="color:var(--muted);font-size:13px;margin:8px 0 0">Bu ay gönderilen yorum isteği: <b style="color:var(--ink)">128</b> · yorum yazma oranı: <b style="color:var(--ink)">%14</b> <span class="demo">örnek</span></p>
-    </div>
-   </div>
+   <div class="card" style="margin-bottom:14px"><!-- YORUM_PANEL --><div class="hd"><div><h3>Müşteri yorumları</h3><small style="color:var(--muted)">Üye müşteriler, teslim edilen siparişlerindeki ürünlere Hesabım › Yorumlarım bölümünden yorum yazar. Yorum siz yayınlayana kadar sitede görünmez.</small></div></div>
+ <p style="margin:0;font-size:13.5px;color:var(--muted)">Önceki mağazadan aktarılan yorumlar ürün sayfalarında görünmeye devam eder; burada "Aktarılan" sekmesinde listelenir.</p></div>
    <div class="tabsbox"><div class="tabs" id="yTabs"></div></div>
    <div class="card" style="padding:0"><table class="t" id="yList"></table></div>
   </section>
@@ -1708,6 +1695,31 @@ document.addEventListener('click', (e) => {
   const gun = () => sipApi('/seo/indexnow', 'GET').then((d) => { $s('ixGunluk').innerHTML = (d.gunluk || []).slice(0, 8).map((g) => `${esc(new Date(g.t).toLocaleString('tr-TR'))} · ${esc(g.neden)} · ${g.adet} sayfa · ${g.durum < 300 ? '<span style="color:var(--g)">iletildi</span>' : '<span style="color:var(--red)">yanıt ' + g.durum + '</span>'}`).join('<br>') || 'Henüz bildirim yok.'; }).catch(() => {});
   gun();
   $s('ixTumu').onclick = async () => { $s('ixTumu').disabled = true; $s('ixMsj').textContent = 'Gönderiliyor…'; try { const d = await sipApi('/seo/indexnow/tumu', 'POST'); $s('ixMsj').innerHTML = `<span style="color:var(--g)">✓ ${d.gonderilen} sayfa bildirildi</span>`; } catch (e) { $s('ixMsj').innerHTML = '<span style="color:var(--red)">' + esc(e.message) + '</span>'; } $s('ixTumu').disabled = false; gun(); };
+})();
+
+// ---------- YORUM_PANEL ----------
+(function () {
+  const $y = (x) => document.querySelector(x); if (!$y('#yList')) return;
+  let GERCEK = [], tab = 'bek';
+  const AKT = Object.entries(typeof YORUMLAR !== 'undefined' ? YORUMLAR : {}).flatMap(([s, L]) => L.filter((x) => x.m).map((x) => ({ slug: s, puan: x.y, metin: x.m, k: x.k, tarih: x.t, durum: 'akt' })));
+  const DUR = { bekliyor: ['Onay bekliyor', 'o'], onayli: ['Yayında', 'g'], red: ['Yayınlanmadı', ''], akt: ['Aktarılan', ''] };
+  const ad = (s, x) => (typeof URUN !== 'undefined' && URUN[s] ? URUN[s][0] : (x && x.urun_ad) || s);
+  function ciz() {
+    const T = [['bek', 'Onay bekleyen', GERCEK.filter((x) => x.durum === 'bekliyor')], ['yay', 'Yayında', GERCEK.filter((x) => x.durum === 'onayli')], ['red', 'Yayınlanmayan', GERCEK.filter((x) => x.durum === 'red')], ['akt', 'Aktarılan', AKT]];
+    $y('#yTabs').innerHTML = T.map(([k, l, L]) => `<button data-k="${k}" class="${k === tab ? 'on' : ''}">${l}<em>${L.length}</em></button>`).join('');
+    const L = (T.find((x) => x[0] === tab) || T[0])[2];
+    $y('#yList').innerHTML = '<tr><th>Ürün</th><th>Puan</th><th>Yorum</th><th>Müşteri</th><th>Tarih</th><th>Durum</th><th class="num"></th></tr>' + (L.slice(0, 200).map((x) => `<tr><td><div class="pn">${typeof URUN !== 'undefined' && URUN[x.slug] && typeof IMG === 'function' ? `<img class="pimg" src="${IMG(URUN[x.slug][5])}" alt="">` : ''}<span><a href="/${esc(x.slug)}" target="_blank" style="color:inherit">${esc(ad(x.slug, x))}</a></span></div></td><td style="color:#f5a623;white-space:nowrap">${'★'.repeat(x.puan)}<span style="color:#d6ddd5">${'★'.repeat(5 - x.puan)}</span></td><td style="max-width:380px">${esc(x.metin || '—')}</td><td>${esc(x.k || '')}${x.eposta ? `<br><small style="color:var(--muted)">${esc(x.eposta)}</small>` : ''}${x.siparis_no ? `<br><small style="color:var(--muted)">Sipariş #${esc(x.siparis_no)}</small>` : ''}</td><td>${esc(String(x.tarih || '').slice(0, 10))}</td><td><span class="tag ${(DUR[x.durum] || [])[1] || ''}">${(DUR[x.durum] || [x.durum])[0]}</span></td>
+      <td class="num" style="white-space:nowrap">${x.id ? `${x.durum !== 'onayli' ? `<button class="btn blue" data-yo="${esc(x.id)}" data-d="onayli" style="height:32px">Yayınla</button>` : ''}${x.durum !== 'red' ? `<button class="btn" data-yo="${esc(x.id)}" data-d="red" style="height:32px">Yayınlama</button>` : ''}<button class="btn" data-ys="${esc(x.id)}" style="height:32px;color:var(--red)">Sil</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" style="padding:20px;color:var(--muted)">Bu sekmede yorum yok.</td></tr>');
+    const top = [...GERCEK.filter((x) => x.durum === 'onayli'), ...AKT];
+    $y('#yK').innerHTML = [['Sitede yazılan', GERCEK.length], ['Onay bekleyen', GERCEK.filter((x) => x.durum === 'bekliyor').length], ['Yayında (toplam)', top.length], ['Ortalama puan', top.length ? (top.reduce((t, x) => t + x.puan, 0) / top.length).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' ★' : '—']].map(([l, v]) => `<div class="seg"><small>${l}</small><b>${v}</b></div>`).join('');
+    const bd = document.getElementById('bdYorum'); if (bd) bd.textContent = GERCEK.filter((x) => x.durum === 'bekliyor').length;
+  }
+  async function yukle() { try { GERCEK = await sipApi('/reviews', 'GET'); } catch (e) { GERCEK = []; } ciz(); }
+  $y('#yTabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; ciz(); } };
+  $y('#yList').onclick = async (e) => { const o = e.target.closest('[data-yo]'), d = e.target.closest('[data-ys]');
+    try { if (o) { o.disabled = true; await sipApi('/reviews/' + o.dataset.yo, 'PATCH', { durum: o.dataset.d }); await yukle(); }
+      if (d && confirm('Bu yorum kalıcı olarak silinsin mi?')) { await sipApi('/reviews/' + d.dataset.ys, 'DELETE'); await yukle(); } } catch (er) { alert(er.message); } };
+  yukle();
 })();
 
 // ---------- EPOSTA_PANEL ----------

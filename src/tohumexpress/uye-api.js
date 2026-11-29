@@ -36,7 +36,8 @@ export async function uyeOturum(req, env) {
   const u = await env.SIPARIS.get('uye:' + e, 'json'); if (!u || String(u.surum || 1) !== surum) return null;
   return u;
 }
-const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, bulten: !!u.bulten, adresler: u.adresler || [], olusturma: u.olusturma });
+const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, bulten: !!u.bulten, ekim_hatirlatma: u.ekim_hatirlatma !== false, adresler: u.adresler || [], fatura: u.fatura || null, favoriler: u.favoriler || [], olusturma: u.olusturma });
+const faturaAl = (f) => f && f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: guvenliMetin(f.unvan, 200), vd: guvenliMetin(f.vd, 80), vkn: String(f.vkn || '').replace(/\D/g, '').slice(0, 11) } : { tip: 'bireysel', ad: guvenliMetin(f && f.ad, 120), tckn: String((f && f.tckn) || '').replace(/\D/g, '').slice(0, 11) };
 const metin = (x, n) => guvenliMetin(x, n);
 const adresAl = (a) => ({ id: String((a && a.id) || crypto.randomUUID().slice(0, 8)).replace(/[^\w-]/g, '').slice(0, 12), baslik: metin(a && a.baslik, 30) || 'Adres', ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).replace(/[^\d+]/g, ''), il: metin(a && a.il, 40), ilce: metin(a && a.ilce, 60), mahalle: metin(a && a.mahalle, 120), adres: metin(a && a.adres, 400), varsayilan: !!(a && a.varsayilan) });
 
@@ -121,6 +122,9 @@ export async function uyeApi(req, env, p, j) {
     if (v.ad !== undefined) { const a = metin(v.ad, 120); if (a.length < 3) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422); u.ad = a; }
     if (v.tel !== undefined) { const t = metin(v.tel, 20).replace(/[^\d+]/g, ''); if (t && normT(t).length !== 10) return j({ hata: 'Telefon numarası 10 haneli olmalı.' }, 422); u.tel = t; }
     if (v.bulten !== undefined) u.bulten = !!v.bulten;
+    if (v.ekim_hatirlatma !== undefined) u.ekim_hatirlatma = !!v.ekim_hatirlatma;
+    if (v.fatura !== undefined) u.fatura = v.fatura ? faturaAl(v.fatura) : null;
+    if (v.favoriler !== undefined) { if (!Array.isArray(v.favoriler)) return j({ hata: 'favoriler dizi olmalı' }, 422); u.favoriler = [...new Set(v.favoriler.map((x) => String(x).replace(/[^a-z0-9-]/g, '').slice(0, 120)).filter(Boolean))].slice(0, 200); }
     if (v.adresler !== undefined) { if (!Array.isArray(v.adresler) || v.adresler.length > 10) return j({ hata: 'En çok 10 adres kaydedilebilir.' }, 422); u.adresler = v.adresler.map(adresAl); if (u.adresler.length && !u.adresler.some((a) => a.varsayilan)) u.adresler[0].varsayilan = true; }
     if (v.yeni_sifre !== undefined) {
       if (!esit(await sifreOzet(String(v.eski_sifre || ''), u.tuz), u.sifre)) return j({ hata: 'Mevcut şifre hatalı.' }, 422);
@@ -135,6 +139,40 @@ export async function uyeApi(req, env, p, j) {
     const S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean).map(siparisOzet);
     return j({ data: S });
   }
+  // Gelince haber ver: üyenin e-postasıyla verilmiş talepler
+  if (yol === 'haberler' && req.method === 'GET') {
+    const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'haber:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
+    const L = []; for (const k of ad) { const T = (await env.SIPARIS.get(k, 'json')) || []; T.filter((x) => x.e === u.eposta).forEach((x) => L.push({ slug: k.slice(6), secenek: x.v || '', tarih: x.t })); }
+    return j({ data: L.sort((a, b) => (b.tarih || '').localeCompare(a.tarih || '')) });
+  }
+  if (yol === 'haberler' && req.method === 'DELETE') {
+    const v = await oku(); const slug = String((v && v.slug) || '').replace(/[^a-z0-9-]/g, ''); if (!slug) return j({ hata: 'ürün' }, 422);
+    const k = 'haber:' + slug, T = (await env.SIPARIS.get(k, 'json')) || []; await env.SIPARIS.put(k, JSON.stringify(T.filter((x) => !(x.e === u.eposta && (x.v || '') === String(v.secenek || ''))))); return j({ ok: true });
+  }
+  // Yorumlar: yalnız teslim edilmiş siparişlerdeki ürünlere, ürün başına bir yorum
+  if (yol === 'yorumlar' && req.method === 'GET') {
+    const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || [], S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean);
+    const yaz = (await env.SIPARIS.get('uye-yorum:' + u.eposta, 'json')) || [], yazilan = (await Promise.all(yaz.map((id) => env.SIPARIS.get('yorum:' + id, 'json')))).filter(Boolean);
+    const yazSlug = new Set(yazilan.map((x) => x.slug)), bek = new Map();
+    S.filter((o) => o.durum === 'teslim_edildi').forEach((o) => o.kalemler.forEach((x) => { const s = String(x.slug || '').split('|')[0]; if (s && !yazSlug.has(s) && x.adet > (x.iptal || 0) + (x.iade || 0) && !bek.has(s)) bek.set(s, { slug: s, ad: x.ad, siparis_no: o.no, tarih: o.guncelleme || o.tarih }); }));
+    return j({ data: { bekleyen: [...bek.values()], yazilan: yazilan.map((x) => ({ id: x.id, slug: x.slug, urun_ad: x.urun_ad, puan: x.puan, metin: x.metin, durum: x.durum, tarih: x.tarih })) } });
+  }
+  if (yol === 'yorum' && req.method === 'POST') {
+    const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
+    const slug = String(v.slug || '').replace(/[^a-z0-9-]/g, ''), puan = parseInt(v.puan, 10), metin = guvenliMetin(v.metin, 1000, true);
+    if (!(puan >= 1 && puan <= 5)) return j({ hata: 'Puan verin (1–5 yıldız).' }, 422);
+    if (!(await sinir(env, req, 'uye-yorum', 30))) return j({ hata: 'Çok fazla deneme; biraz sonra tekrar deneyin.' }, 429);
+    const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || []; let kalem = null, sno = null;
+    for (const n of L.slice(0, 100)) { const o = await env.SIPARIS.get('siparis:' + n, 'json'); if (!o || o.durum !== 'teslim_edildi') continue; const x = o.kalemler.find((y) => String(y.slug || '').split('|')[0] === slug); if (x) { kalem = x; sno = o.no; break; } }
+    if (!kalem) return j({ hata: 'Bu ürüne yalnız teslim edilmiş bir siparişinizden sonra yorum yazabilirsiniz.' }, 403);
+    const yaz = (await env.SIPARIS.get('uye-yorum:' + u.eposta, 'json')) || [];
+    for (const id of yaz) { const y = await env.SIPARIS.get('yorum:' + id, 'json'); if (y && y.slug === slug) return j({ hata: 'Bu ürüne zaten yorum yazdınız.' }, 409); }
+    const p = String(u.ad || '').trim().split(/\s+/), k = p.length > 1 ? p[0] + ' ' + p[p.length - 1][0] + '.' : (p[0] || 'Müşteri');
+    const id = new Date().toISOString().replace(/\D/g, '').slice(0, 14) + '-' + crypto.randomUUID().slice(0, 6);
+    const y = { id, slug, urun_ad: String(kalem.ad || '').slice(0, 200), puan, metin, k, eposta: u.eposta, siparis_no: sno, durum: 'bekliyor', tarih: new Date().toISOString() };
+    await env.SIPARIS.put('yorum:' + id, JSON.stringify(y)); yaz.unshift(id); await env.SIPARIS.put('uye-yorum:' + u.eposta, JSON.stringify(yaz.slice(0, 500)));
+    return j({ data: { id, durum: 'bekliyor' } }, 201);
+  }
   if (yol === 'hesap-sil' && req.method === 'POST') {
     const v = await oku(); if (!v || !esit(await sifreOzet(String(v.sifre || ''), u.tuz), u.sifre)) return j({ hata: 'Şifre hatalı.' }, 422);
     await env.SIPARIS.delete('uye:' + u.eposta); await env.SIPARIS.delete('uye-sip:' + u.eposta);
@@ -147,4 +185,24 @@ export async function uyeApi(req, env, p, j) {
 export async function uyeListesi(env) {
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'uye:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   return (await Promise.all(ad.slice(0, 2000).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean).map((u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, bulten: !!u.bulten, olusturma: u.olusturma, son_giris: u.son_giris || null, kaynak: u.kaynak || 'kayit' }));
+}
+
+// Panel: yorumlar (liste, onay/ret, sil). Onaylananlar "yorum-urun:<slug>" listesinde ürün sayfası biçiminde tutulur.
+async function urunYorumlariniYaz(env, slug) {
+  const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'yorum:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
+  const L = (await Promise.all(ad.map((k) => env.SIPARIS.get(k, 'json')))).filter((y) => y && y.slug === slug && y.durum === 'onayli').sort((a, b) => b.tarih.localeCompare(a.tarih));
+  await env.SIPARIS.put('yorum-urun:' + slug, JSON.stringify(L.map((y) => ({ y: y.puan, b: null, m: y.metin || null, t: y.tarih.slice(0, 10), k: y.k, a: 0, yeni: 1 }))));
+}
+export async function urunYorumlari(env, slug) { if (!env.SIPARIS || !/^[a-z0-9-]{3,}$/.test(slug)) return []; return (await env.SIPARIS.get('yorum-urun:' + slug, 'json')) || []; }
+export async function yorumApi(req, env, p, j) {
+  if (!(p === '/reviews' || p.startsWith('/reviews/'))) return null;
+  if (p === '/reviews' && req.method === 'GET') {
+    const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'yorum:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
+    return j({ data: (await Promise.all(ad.slice(-1000).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean).sort((a, b) => b.tarih.localeCompare(a.tarih)) });
+  }
+  const m = p.match(/^\/reviews\/([\w-]{8,40})$/); if (!m) return j({ hata: 'bulunamadı' }, 404);
+  const k = 'yorum:' + m[1], y = await env.SIPARIS.get(k, 'json'); if (!y) return j({ hata: 'yorum bulunamadı' }, 404);
+  if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } if (!['onayli', 'red', 'bekliyor'].includes(v.durum)) return j({ hata: 'durum: onayli, red ya da bekliyor' }, 422); y.durum = v.durum; y.karar = new Date().toISOString(); await env.SIPARIS.put(k, JSON.stringify(y)); await urunYorumlariniYaz(env, y.slug); return j({ data: y }); }
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); await urunYorumlariniYaz(env, y.slug); return j({ data: { silindi: true } }); }
+  return j({ hata: 'yöntem' }, 405);
 }
