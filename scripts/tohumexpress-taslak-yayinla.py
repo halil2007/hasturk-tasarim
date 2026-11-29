@@ -32,6 +32,7 @@ export default {
   async fetch(req) {
     let p = decodeURIComponent(new URL(req.url).pathname);
     if (p === '/' || p === '') p = '/tohumexpress-ana-sayfa.html';
+    if (p === '/favicon.ico') p = '/tohumexpress-foto/favicon-32.png';
     if (!F[p] && F[p + '.html']) p = p + '.html';
     const f = F[p];
     const h = { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'public, max-age=300' };

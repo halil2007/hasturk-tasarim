@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
+<link rel="icon" type="image/png" sizes="32x32" href="tohumexpress-foto/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="tohumexpress-foto/favicon-192.png"><link rel="apple-touch-icon" href="tohumexpress-foto/favicon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giriş yap | Tohum Express — Taslak</title>
@@ -154,6 +155,10 @@
   .card .im { position: relative; background: #fff; aspect-ratio: 1 / 1; overflow: hidden; padding: 0; border-bottom: 1px solid var(--line); }
   .card .im img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: contain; max-width: none; }
   .card .im .badge { z-index: 2; }
+  .card .fav, .fav2 { position: absolute; top: 10px; right: 10px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: #9aa59c; cursor: pointer; transition: color .15s, transform .15s; }
+  .card .fav:hover, .fav2:hover { color: #c0392b; transform: scale(1.06); }
+  .card .fav svg, .fav2 svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .card .fav.on, .fav2.on { color: #c0392b; } .card .fav.on svg, .fav2.on svg { fill: currentColor; }
   .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--o); color: #fff; }
   .badge.atab { background: var(--g); }
   .badge.out { background: #6b6b6b; }
