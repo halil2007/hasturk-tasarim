@@ -3,6 +3,7 @@
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
 import { urunApi, katalogOku, canliBetik } from './katalog-api.js';
 import { siparisKaydet, siparisApi } from './siparis-api.js';
+import { kimlik, gerekenIzin, yetkiApi } from './yetki-api.js';
 
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
@@ -12,21 +13,20 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 // İstek sınırı: anahtar başına dakikada 120 istek (her sunucu örneğinde ayrı sayılır; yaklaşık sınır)
 const SAYAC = new Map();
 function sinirAsildi(anahtar) {
-  const dk = Math.floor(Date.now() / 60000), k = anahtar.slice(-12) + ':' + dk, n = (SAYAC.get(k) || 0) + 1;
+  const dk = Math.floor(Date.now() / 60000), k = String(anahtar).slice(-12) + ':' + dk, n = (SAYAC.get(k) || 0) + 1;
   SAYAC.set(k, n); if (SAYAC.size > 1000) SAYAC.clear();
   return n > 120;
 }
 
-async function api(req, env, yol) {
-  const anahtar = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
-  if (!env || !env.API_ANAHTARI || !anahtar || anahtar.length !== env.API_ANAHTARI.length) return json({ hata: 'yetkisiz' }, 401);
-  let f = 0; for (let i = 0; i < anahtar.length; i++) f |= anahtar.charCodeAt(i) ^ env.API_ANAHTARI.charCodeAt(i);
-  if (f) return json({ hata: 'yetkisiz' }, 401);
-  if (sinirAsildi(anahtar)) return new Response(JSON.stringify({ hata: 'istek sınırı aşıldı (dakikada 120)' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60' } });
-  if (!env.SIPARIS) return json({ hata: 'kayıt alanı yok' }, 503);
-  const p = yol.replace(/^\/api\/v1/, '');
+async function api(req, env, yol, ctx) {
+  if (!env || !env.SIPARIS) return json({ hata: 'kayıt alanı yok' }, 503);
+  const kim = await kimlik(req, env);
+  if (!kim) return json({ hata: 'yetkisiz' }, 401);
+  if (sinirAsildi(kim.id || 'ana')) return new Response(JSON.stringify({ hata: 'istek sınırı aşıldı (dakikada 120)' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60' } });
+  const p = yol.replace(/^\/api\/v1/, ''), iz = gerekenIzin(p, req.method);
+  if (iz === 'ana' ? !kim.ana : iz && !kim.izinler.includes(iz)) return json({ hata: 'bu anahtarın izni yok: ' + (iz === 'ana' ? 'yalnız ana anahtar' : iz) }, 403);
   try {
-    return (await siparisApi(req, env, p, BASE, json)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    return (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
     return json({ hata: 'sunucu hatası', ayrinti: String(e && e.message || e).slice(0, 200) }, 500);
   }
@@ -41,12 +41,12 @@ async function siteHaritasi(env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), taslak = url.hostname.endsWith('workers.dev') || url.hostname === 'localhost';
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     let p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
-    if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json);
-    if (p.startsWith('/api/v1/')) return api(req, env, p);
+    if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
+    if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /tohumexpress-odeme\nDisallow: /tohumexpress-sepet\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });

@@ -107,7 +107,7 @@ def worker_kodu():
         'const URUN_PARCA = ' + json.dumps(URUN_PARCA, ensure_ascii=False, separators=(',', ':')) + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
-    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'")
+    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'")
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 

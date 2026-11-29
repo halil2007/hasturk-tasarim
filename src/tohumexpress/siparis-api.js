@@ -1,5 +1,6 @@
 // Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
+import { olayYay } from './yetki-api.js';
 
 export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
 export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
@@ -8,7 +9,7 @@ const metin = (x, n) => String(x ?? '').trim().slice(0, n);
 const adresAl = (a) => ({ ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).replace(/[^\d+]/g, ''), il: metin(a && a.il, 40), ilce: metin(a && a.ilce, 60), mahalle: metin(a && a.mahalle, 120), adres: metin(a && a.adres, 400), posta_kodu: metin(a && a.posta_kodu, 10) });
 
 // Ödeme sayfasından gelen sipariş: fiyatlar sunucuda katalogdan hesaplanır
-export async function siparisKaydet(req, env, BASE, j) {
+export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   const ham = await req.text(); if (ham.length > 60000) return j({ hata: 'çok büyük' }, 413);
@@ -37,6 +38,7 @@ export async function siparisKaydet(req, env, BASE, j) {
   };
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
+  await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
   return j({ no: n, toplam: kayit.toplam });
 }
 
@@ -54,7 +56,7 @@ export const siparisDisa = (o) => ({
   note: o.not || null, shipment: o.kargo_bilgi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
 });
 
-export async function siparisApi(req, env, p, BASE, j) {
+export async function siparisApi(req, env, p, BASE, j, ctx) {
   if (p === '/orders' && req.method === 'GET') {
     const u = new URL(req.url), durum = u.searchParams.get('status'), since = u.searchParams.get('since');
     const sayfa = Math.max(1, +u.searchParams.get('page') || 1), adet = Math.min(100, Math.max(1, +u.searchParams.get('per_page') || 50));
@@ -90,5 +92,6 @@ export async function siparisApi(req, env, p, BASE, j) {
   o.guncelleme = simdi;
   await env.SIPARIS.put(k, JSON.stringify(o));
   if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
+  await olayYay(env, ctx, 'order.updated', siparisDisa(o));
   return j({ data: siparisDisa(o) });
 }
