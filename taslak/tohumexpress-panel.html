@@ -350,7 +350,33 @@
 .kg .bt button.pri { background: var(--blue, #2563eb); color: #fff; border-color: transparent; } .kg .nt { color: var(--muted); font-size: 12px; margin: 6px 0 0; width: auto; max-width: none; display: block; }
 .kg .ok2 { display: flex; gap: 8px; align-items: center; background: #ecfdf3; border: 1px solid #abefc6; color: #067647; border-radius: 10px; padding: 9px 12px; font-weight: 600; }
 </style>
-</head>
+<style>/* AYARLAR_DUZEN */
+#ayAna{display:grid;gap:26px}#ayAna h2{margin:0 0 12px;font-size:18px;font-weight:700;color:#0f172a}
+#ayAna .ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#ayAna .ak{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+#ayAna .ak:hover{border-color:var(--p);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+#ayAna .ak i{flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;color:#334155;background:#f8fafc}
+#ayAna .ak i svg{width:20px;height:20px}
+#ayAna .ak b{display:block;font-size:15.5px;font-weight:700;color:#0f172a;margin-bottom:4px}
+#ayAna .ak span{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
+#ayAna .ak em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+#ayAna .ak em.on{background:#e8f5ec;color:#15803d}#ayAna .ak em.off{background:#f1f5f9;color:#64748b}
+.ayGeri{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--p);font-weight:600;font-size:14px;cursor:pointer;padding:4px 0;margin:0 0 10px}
+#v-ayarlar .savebar{display:none}#v-ayarlar .ay.tek{grid-template-columns:minmax(0,1fr)}#v-ayarlar .ay.tek #ayNav{display:none}
+@media (max-width:1100px){#ayAna .ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#ayAna .ag{grid-template-columns:1fr}}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)!important}header a.add{font-size:0!important;width:40px;height:40px;padding:0!important;display:grid!important;place-items:center;border-radius:12px}header a.add::before{content:'+';font-size:24px;line-height:1}} /* telefonda içerik tam genişlik (sonraki 264px kuralı medya kuralını eziyordu) */
+</style><style>/* TERK_PANEL */
+a[data-v="otomasyon"]{display:none!important}
+.ot2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ot2 .card{margin:0}
+.ot2 ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.ot2 li{display:flex;justify-content:space-between;gap:10px;color:#334155}
+.ot2 li b{font-weight:600;font-size:12.5px;padding:2px 8px;border-radius:6px}.ot2 li b.on{background:#e8f5ec;color:#15803d}.ot2 li b.off{background:#f1f5f9;color:#64748b}
+.tkT td{vertical-align:top}.tkT .tku{display:grid;gap:3px;font-size:13px}.tkT .tku span{color:#334155}.tkT small{color:var(--muted)}
+.tk-d{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px}.tk-d.terk{background:#fff4e5;color:#b54708}.tk-d.kurtarildi{background:#e8f5ec;color:#15803d}.tk-d.odemede{background:#eaf1ff;color:#1d4ed8}
+@media (max-width:860px){.ot2{grid-template-columns:1fr}
+ .tkT tr:first-child{display:none}.tkT tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ .tkT td{display:block;padding:0!important;border:0!important}.tkT td.tkS{grid-column:1/-1}.tkT td.num{text-align:right}}
+</style></head>
 <body>
 <div class="app">
  <aside class="side">
@@ -359,7 +385,7 @@
    <a href="#genel" data-v="genel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Genel Bakış</a>
    <div class="sep">SATIŞ</div>
    <a href="#siparisler" data-v="siparisler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Siparişler<span class="bd b" id="bdYeni">4</span></a>
-   <a href="#manuel" data-v="manuel" class="sub">Manuel sipariş</a>
+   <a href="#manuel" data-v="manuel" class="sub">Manuel sipariş</a><a href="#terk" data-v="terk" class="sub">Terk edilen sepetler</a>
    <a href="#iadeler" data-v="iadeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>İadeler<span class="bd" id="bdIade">0</span></a>
    <div class="sep">ÜRÜNLER</div>
    <a href="#urunler" data-v="urunler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Ürünler<span class="bd o" id="bdUrun">0</span></a>
@@ -415,32 +441,14 @@
    <div class="tabsbox"><div class="tabs" id="yTabs"></div></div>
    <div class="card" style="padding:0"><table class="t" id="yList"></table></div>
   </section>
-  <section id="v-otomasyon">
-   <div class="tabsbox"><div class="tabs" id="otTabs"><button class="on" data-k="bil">Müşteri bildirimleri</button><button data-k="terk">Terk edilen sepet<em id="otTerkN">0</em></button><button data-k="yor">Yorum isteği</button></div></div>
-   <div id="ot-bil">
-    <div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Sipariş bildirimleri <small>sipariş durumu değişince müşteriye kendiliğinden gider</small></h3></div><a href="tohumexpress-eposta-sablonlari.html" target="_blank">Şablonları gör ↗</a></div>
-     <div id="ntList"></div>
-     <p style="color:var(--muted);font-size:12.5px;margin:12px 0 0">“Kargoya verildi” bildirimi, takip numarası entegrasyondan (ya da elle) girildiği anda gider. “Teslim edildi” bildirimi entegrasyondan teslim bilgisi gelince gider.</p></div>
-    <div class="grid g22"><div class="card"><div class="hd"><h3>Gönderici</h3></div><dl class="kv"><dt>Gönderen adı</dt><dd>Tohum Express</dd><dt>E-posta</dt><dd>siparis@tohumexpress.com</dd><dt>Yanıt adresi</dt><dd>info@hasturkgubre.com.tr</dd><dt>SMS başlığı</dt><dd>TOHUMEXPRS</dd></dl></div>
-     <div class="card"><div class="hd"><h3>Son 30 gün <span class="demo">örnek</span></h3></div><div class="bars" id="ntStat"></div></div></div>
+  <section id="v-otomasyon"><button class="ayGeri" type="button" onclick="location.hash='#ayarlar'">← Ayarlar</button>
+   <div class="top"><h1>Bildirimler ve otomasyonlar</h1></div><div hidden aria-hidden="true"><div id="otTabs"></div><div id="otTerkN"></div><div id="ot-bil"></div><div id="ntList"></div><div id="ntStat"></div><div id="ot-terk"></div><div id="abK"></div><div id="abList"></div><div id="ot-yor"></div></div>
+   <div class="ot2">
+    <div class="card"><div class="hd"><div><h3>Müşteriye giden e-postalar</h3></div></div><div id="otEp" style="font-size:14px;color:var(--muted)">Yükleniyor…</div><button class="btn" style="margin-top:12px" onclick="ayAc('eposta')">E-posta ayarlarını düzenle</button></div>
+    <div class="card"><div class="hd"><div><h3>Müşteriye giden SMS'ler</h3></div></div><div id="otSms" style="font-size:14px;color:var(--muted)">Yükleniyor…</div><button class="btn" style="margin-top:12px" onclick="ayAc('sms')">SMS ayarlarını düzenle</button></div>
+    <div class="card"><div class="hd"><div><h3>Terk edilen sepetler</h3></div></div><p style="margin:0;font-size:14px;color:var(--muted);line-height:1.55">Ödeme sayfasında e-postasını yazıp siparişi tamamlamayanlar listelenir. Ticari ileti izni gerektirdiği için müşteriye otomatik hatırlatma e-postası gönderilmez; listeden telefonla ya da e-postayla kendiniz ulaşabilirsiniz.</p><a class="btn" style="margin-top:12px" href="#terk">Terk edilen sepetleri aç</a></div>
+    <div class="card"><div class="hd"><div><h3>Yorum isteği</h3></div></div><p style="margin:0;font-size:14px;color:var(--muted);line-height:1.55">Teslim edilen siparişlerde müşteriden yorum istenir; gelen yorumlar onayınızdan sonra yayınlanır.</p><a class="btn" style="margin-top:12px" href="#yorumlar">Yorumlara git</a></div>
    </div>
-   <div id="ot-terk" style="display:none">
-    <div class="segs" id="abK"></div>
-    <div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Terk edilen sepet otomasyonu <small>e-postasını bırakıp ödemeyi tamamlamayan müşteriye hatırlatma</small></h3></div><button class="tg on" style="flex:none"></button></div>
-     <div class="flow">
-      <div class="fs"><div class="h"><b>1. hatırlatma</b><button class="tg on"></button></div><small>Ne zaman</small><select><option>1 saat sonra</option><option>30 dakika sonra</option><option>3 saat sonra</option></select><small>Konu</small><input value="Sepetinizdeki tohumlar sizi bekliyor 🌱"></div>
-      <span class="ar">→</span>
-      <div class="fs"><div class="h"><b>2. hatırlatma</b><button class="tg on"></button></div><small>Ne zaman</small><select><option>24 saat sonra</option><option>12 saat sonra</option><option>48 saat sonra</option></select><small>Konu</small><input value="Ekim zamanı kaçmasın: sepetiniz hâlâ hazır"></div>
-      <span class="ar">→</span>
-      <div class="fs"><div class="h"><b>3. hatırlatma (indirimli)</b><button class="tg"></button></div><small>Ne zaman</small><select><option>72 saat sonra</option></select><small>İndirim</small><select><option>%5 tek kullanımlık kod</option><option>%10 tek kullanımlık kod</option><option>Ücretsiz kargo kodu</option></select></div>
-     </div>
-     <div class="two" style="margin-top:14px"><label class="f">Ne zaman terk edilmiş sayılsın?<select><option>Ödeme sayfasında 30 dakika işlem yoksa</option><option>1 saat işlem yoksa</option></select></label><label class="f">Kime gönderilsin?<select><option>E-postasını girmiş, pazarlama izni olan herkese</option><option>Yalnız üye müşterilere</option></select></label></div>
-     <div class="sw"><span>Müşteri bu arada sipariş verirse sonraki hatırlatmaları iptal et</span><button class="tg on"></button></div>
-     <div class="sw"><span>Sepetteki ürün stokta kalmadıysa e-postada “benzer ürün” öner</span><button class="tg on"></button></div>
-     <div class="sw"><span>Bir müşteriye en fazla 7 günde bir hatırlatma dizisi</span><button class="tg on"></button></div></div>
-    <div class="card" style="padding:0"><table class="t" id="abList"></table></div>
-   </div>
-   <div id="ot-yor" style="display:none"><div class="card">Yorum isteği e-postası ve onay ayarları <a href="#yorumlar" style="color:var(--p);font-weight:600">Yorumlar</a> sayfasındadır. Teslim edildi bildiriminden sonra ayarladığınız gün sayısı kadar beklenir ve “Yorum yap” e-postası gider.</div></div>
   </section>
   <!-- ================= ANALİZLER ================= -->
   <div hidden aria-hidden="true" id="v-analiz-eski"><section>
@@ -618,16 +626,17 @@
   </section>
 
   <!-- ================= KATEGORİLER ================= -->
+  <section id="v-terk"><!-- TERK_PANEL -->
+   <div class="top"><h1>Terk edilen sepetler</h1><div class="r"><button class="btn" onclick="terkYukle()">Yenile</button></div></div>
+   <p style="margin:-4px 0 14px;color:var(--muted);font-size:13.5px">Ödeme sayfasında e-posta adresini yazıp 30 dakika içinde siparişi tamamlamayan müşterilerin sepetleri. Sonradan sipariş verirse sepet "Kurtarıldı" olur.</p>
+   <div class="kpi4" id="tkOzet"></div>
+   <div class="tabs" id="tkSek" style="margin:14px 0 10px"></div>
+   <div class="card" style="padding:0"><table class="t tkT" id="tkList"><tr><td style="padding:20px;color:var(--muted)">Yükleniyor…</td></tr></table></div>
+  </section>
   <section id="v-kategoriler">
-   <div class="top"><h1>Kategoriler</h1><div class="r"><button class="btn pri" onclick="document.getElementById('newCat').style.display='flex'">+ Kategori ekle</button></div></div>
-   <div class="card" id="newCat" style="display:none;margin-bottom:14px;gap:10px;align-items:end;flex-wrap:wrap">
-    <label class="f" style="margin:0;flex:1;min-width:200px">Kategori adı<input placeholder="Örn. Kışlık Sebze Tohumları"></label>
-    <label class="f" style="margin:0;min-width:200px">Üst kategori<select><option>— Ana kategori —</option></select></label>
-    <label class="f" style="margin:0;min-width:200px">Otomatik kural <em>(isteğe bağlı)</em><select><option>Yok, elle seçeceğim</option><option>Bu ay ekilen tohumlar</option><option>Etiketi “kışlık” olanlar</option><option>Fiyatı 100 TL altı</option></select></label>
-    <button class="btn pri" style="height:40px">Oluştur</button>
-   </div>
+   <div class="top"><h1>Kategoriler</h1></div>
    <div class="card" style="padding:0"><div class="tree" id="tree"></div></div>
-   <p style="color:var(--muted);font-size:13px">Sıralamak için satırları sürükleyin. Otomatik kurallı kategoriler (ör. “Bu ay ekilen tohumlar”) her ay kendiliğinden güncellenir.</p>
+   <p style="color:var(--muted);font-size:13px">Kategoriler ve alt kategoriler sitenin yapısında tanımlıdır; ürün sayıları canlı katalogdan gelir. Bir ürünün kategorisini ürün düzenleme ekranından değiştirebilirsiniz.</p>
   </section>
 
   <!-- ================= API ================= -->
@@ -750,7 +759,7 @@
    <div class="card" style="padding:0"><table class="t" id="mList"></table></div>
   </section>
   <section id="v-ayarlar">
-   <div class="ay"><nav class="ay-n" id="ayNav"><button data-k="magaza" class="on">Mağaza bilgileri</button><button data-k="personel" class="">Personel ve yetkiler</button><button data-k="kargo" class="">Kargo ve teslimat</button><button data-k="odeme" class="">Ödeme</button><button data-k="vergi" class="">Vergi ve fatura</button><button data-k="urun" class="">Ürün ve stok</button><button data-k="vitrin" class="">Mevsim ve vitrin</button><button data-k="seo" class="">SEO ve yönlendirmeler</button><button data-k="izleme" class="">Analiz ve izleme kodları</button><button data-k="bildirim" class="">Bildirimler</button><button data-k="yasal" class="">Yasal metinler ve KVKK</button><button data-k="alan" class="">Alan adı ve e-posta</button><button data-k="guvenlik" class="">Güvenlik</button><button data-k="yedek" class="">Yedekleme ve dışa aktarma</button></nav><div class="ay-c"><div class="ay-p" id="ay-magaza"><h2 class="ay-h">Mağaza bilgileri</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Genel</h3></div></div><div class="two"><label class="f">Mağaza adı<input value="Tohum Express" placeholder=""></label><label class="f">Alan adı<input value="tohumexpress.com" placeholder=""></label><label class="f">Telefon<input value="0505 118 29 29" placeholder=""></label><label class="f">WhatsApp hattı<input value="0505 118 29 29" placeholder=""></label><label class="f">E-posta<input value="info@hasturkgubre.com.tr" placeholder=""></label><label class="f">Saat dilimi<select><option>İstanbul (GMT+3)</option></select></label></div><label class="f">Adres<input value="Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul" placeholder=""></label><div class="two"><label class="f">Çalışma saatleri<input value="Hafta içi 09:00–18:00" placeholder=""></label><label class="f">Para birimi<select><option>Türk lirası (₺)</option></select></label></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Logo ve görünüm</h3></div></div><div class="two"><div class="f">Logo<div class="drop" style="padding:14px">Logo yükleyin (SVG/PNG)</div></div><div class="f">Site simgesi (favicon)<div class="drop" style="padding:14px">512×512 PNG</div></div></div><div class="two"><label class="f">Ana renk<input value="#1d6b34" placeholder=""></label><label class="f">Vurgu rengi<input value="#f08a00" placeholder=""></label></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Sosyal medya</h3></div></div><div class="two"><label class="f">Instagram<input value="" placeholder="instagram.com/…"></label><label class="f">Facebook<input value="" placeholder="facebook.com/…"></label><label class="f">YouTube<input value="" placeholder="youtube.com/…"></label><label class="f">TikTok<input value="" placeholder="tiktok.com/@…"></label></div></div></div><div class="ay-p" id="ay-personel" hidden><h2 class="ay-h">Personel ve yetkiler</h2><div class="card" style="margin-bottom:14px;padding:0"><div class="hd" style="padding:16px 18px 0"><h3>Personel</h3><button class="btn blue" onclick="document.getElementById('stfModal').classList.add('on')">+ Personel ekle</button></div><table class="t" id="stfList"></table></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Roller</h3><small style='color:var(--muted)'>Hazır rolleri kullanın ya da alan alan yetki veren özel rol oluşturun</small></div></div><table class="t"><tr><th>Rol</th><th>Ne yapabilir?</th><th class="num">Kişi</th><th></th></tr><tr><td><b>Yönetici</b></td><td style="color:var(--muted)">Her şey; personel ve ayarlar dahil</td><td class="num">1</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Sipariş sorumlusu</b></td><td style="color:var(--muted)">Siparişler, iadeler, müşteriler, manuel sipariş</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Ürün sorumlusu</b></td><td style="color:var(--muted)">Ürünler, kategoriler, stok, fiyat, SEO</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Muhasebe</b></td><td style="color:var(--muted)">Siparişler ve faturalar (yalnız okuma), raporlar</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Müşteri hizmetleri</b></td><td style="color:var(--muted)">Siparişler (okuma), müşteriler, yorumlar</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Pazarlama</b></td><td style="color:var(--muted)">Analizler, kampanyalar, otomasyonlar, vitrin</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr></table><button class="btn" style="margin-top:10px">+ Özel rol oluştur</button></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Giriş güvenliği</h3></div></div><div class="sw"><span>Tüm personel için iki adımlı doğrulama (SMS / uygulama) zorunlu</span><button class="tg on"></button></div><div class="sw"><span>Personel işlemleri kayıt altına alınsın (işlem geçmişi)</span><button class="tg on"></button></div><div class="sw"><span>Mesai dışı girişte yöneticiye bildirim</span><button class="tg"></button></div></div></div><div class="ay-p" id="ay-kargo" hidden><h2 class="ay-h">Kargo ve teslimat</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Kargonomi entegrasyonu <small>gönderi oluşturma, firma fiyat karşılaştırması, etiket ve otomatik durum takibi</small></h3></div></div>
+   <div class="ay"><nav class="ay-n" id="ayNav"><button data-k="magaza" class="on">Mağaza bilgileri</button><button data-k="personel" class="">Personel ve yetkiler</button><button data-k="kargo" class="">Kargo ve teslimat</button><button data-k="odeme" class="">Ödeme</button><button data-k="vergi" class="">Vergi ve fatura</button><button data-k="urun" class="">Ürün ve stok</button><button data-k="vitrin" class="">Mevsim ve vitrin</button><button data-k="seo" class="">SEO ve yönlendirmeler</button><button data-k="izleme" class="">Analiz ve izleme kodları</button><button data-k="bildirim" class="">Bildirimler</button><button data-k="yasal" class="">Yasal metinler ve KVKK</button><button data-k="alan" class="">Alan adı ve e-posta</button><button data-k="eposta" class="">E-posta</button><button data-k="sms" class="">SMS</button><button data-k="guvenlik" class="">Güvenlik</button><button data-k="yedek" class="">Yedekleme ve dışa aktarma</button></nav><div class="ay-c"><div class="ay-p" id="ay-magaza"><h2 class="ay-h">Mağaza bilgileri</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Genel</h3></div></div><div class="two"><label class="f">Mağaza adı<input value="Tohum Express" placeholder=""></label><label class="f">Alan adı<input value="tohumexpress.com" placeholder=""></label><label class="f">Telefon<input value="0505 118 29 29" placeholder=""></label><label class="f">WhatsApp hattı<input value="0505 118 29 29" placeholder=""></label><label class="f">E-posta<input value="info@hasturkgubre.com.tr" placeholder=""></label><label class="f">Saat dilimi<select><option>İstanbul (GMT+3)</option></select></label></div><label class="f">Adres<input value="Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul" placeholder=""></label><div class="two"><label class="f">Çalışma saatleri<input value="Hafta içi 09:00–18:00" placeholder=""></label><label class="f">Para birimi<select><option>Türk lirası (₺)</option></select></label></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Logo ve görünüm</h3></div></div><div class="two"><div class="f">Logo<div class="drop" style="padding:14px">Logo yükleyin (SVG/PNG)</div></div><div class="f">Site simgesi (favicon)<div class="drop" style="padding:14px">512×512 PNG</div></div></div><div class="two"><label class="f">Ana renk<input value="#1d6b34" placeholder=""></label><label class="f">Vurgu rengi<input value="#f08a00" placeholder=""></label></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Sosyal medya</h3></div></div><div class="two"><label class="f">Instagram<input value="" placeholder="instagram.com/…"></label><label class="f">Facebook<input value="" placeholder="facebook.com/…"></label><label class="f">YouTube<input value="" placeholder="youtube.com/…"></label><label class="f">TikTok<input value="" placeholder="tiktok.com/@…"></label></div></div></div><div class="ay-p" id="ay-personel" hidden><h2 class="ay-h">Personel ve yetkiler</h2><div class="card" style="margin-bottom:14px;padding:0"><div class="hd" style="padding:16px 18px 0"><h3>Personel</h3><button class="btn blue" onclick="document.getElementById('stfModal').classList.add('on')">+ Personel ekle</button></div><table class="t" id="stfList"></table></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Roller</h3><small style='color:var(--muted)'>Hazır rolleri kullanın ya da alan alan yetki veren özel rol oluşturun</small></div></div><table class="t"><tr><th>Rol</th><th>Ne yapabilir?</th><th class="num">Kişi</th><th></th></tr><tr><td><b>Yönetici</b></td><td style="color:var(--muted)">Her şey; personel ve ayarlar dahil</td><td class="num">1</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Sipariş sorumlusu</b></td><td style="color:var(--muted)">Siparişler, iadeler, müşteriler, manuel sipariş</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Ürün sorumlusu</b></td><td style="color:var(--muted)">Ürünler, kategoriler, stok, fiyat, SEO</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Muhasebe</b></td><td style="color:var(--muted)">Siparişler ve faturalar (yalnız okuma), raporlar</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Müşteri hizmetleri</b></td><td style="color:var(--muted)">Siparişler (okuma), müşteriler, yorumlar</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr><tr><td><b>Pazarlama</b></td><td style="color:var(--muted)">Analizler, kampanyalar, otomasyonlar, vitrin</td><td class="num">0</td><td class="num"><a class="act gh">Düzenle</a></td></tr></table><button class="btn" style="margin-top:10px">+ Özel rol oluştur</button></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Giriş güvenliği</h3></div></div><div class="sw"><span>Tüm personel için iki adımlı doğrulama (SMS / uygulama) zorunlu</span><button class="tg on"></button></div><div class="sw"><span>Personel işlemleri kayıt altına alınsın (işlem geçmişi)</span><button class="tg on"></button></div><div class="sw"><span>Mesai dışı girişte yöneticiye bildirim</span><button class="tg"></button></div></div></div><div class="ay-p" id="ay-kargo" hidden><h2 class="ay-h">Kargo ve teslimat</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Kargonomi entegrasyonu <small>gönderi oluşturma, firma fiyat karşılaştırması, etiket ve otomatik durum takibi</small></h3></div></div>
 <div class="kgn-durum" id="kgnDurum"><span class="nok"></span><div><b>Bağlı değil</b><small>API anahtarını girip “Bağlantıyı test et”e basın. Bağlanınca Kargonomi bakiyeniz burada görünür.</small></div><div class="sp"><a class="act" href="https://app.kargonomi.com.tr/register" target="_blank" rel="noopener">Kargonomi hesabı ↗</a></div></div>
 <div class="two"><label class="f">API anahtarı (Bearer)<input type="password" id="kgnKey" placeholder="Kargonomi panelinden alınan anahtar" autocomplete="off"></label><label class="f">Ortam<select><option>Canlı · app.kargonomi.com.tr/api/v1</option></select></label></div>
 <div class="bt2" style="display:flex;gap:8px;margin:4px 0 12px"><button class="act" id="kgnTest">Bağlantıyı test et</button><span style="color:var(--muted);font-size:12.5px;align-self:center">Taslak: bu alan bir yere bağlı değil. Canlıda anahtar sunucuda şifreli saklanacak.</span></div>
@@ -858,7 +867,7 @@
   <li>Müşteri kartını orada girip telefonuna gelen şifreyle onaylar. Kart bilgisi sitemize hiç gelmez.</li>
   <li>Banka sonucu bildirince site bankaya ayrıca sorgu yapar; tutar ve onay doğrulanınca sipariş "Yeni" olur, müşteriye e-posta ve SMS gider.</li>
   <li>Doğrulanamayan ödemeler siparişte "kontrol edin" notuyla kalır; yukarıdan işlem numarasıyla sorgulayabilir ya da banka raporlarına bakabilirsiniz.</li></ol></details>
-</div></div><div class="ay-p" id="ay-guvenlik" hidden><h2 class="ay-h">Güvenlik</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Hesap güvenliği</h3></div></div><div class="sw"><span>İki adımlı doğrulama zorunlu</span><button class="tg on"></button></div><div class="sw"><span>5 hatalı girişte hesabı 15 dakika kilitle</span><button class="tg on"></button></div><div class="sw"><span>Panel oturumu 8 saat sonra kapansın</span><button class="tg on"></button></div><label class="f">Panele yalnız bu IP’lerden giriş<input value="" placeholder="boş: her yerden"></label></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Açık oturumlar</h3></div></div><table class="t"><tr><th>Kişi</th><th>Cihaz</th><th>Son işlem</th><th></th></tr><tr><td>Yönetici</td><td>Chrome · Windows · İstanbul</td><td>Şimdi</td><td class="num">Bu oturum</td></tr></table></div></div><div class="ay-p" id="ay-yedek" hidden><h2 class="ay-h">Yedekleme ve dışa aktarma</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Dışa aktar</h3></div></div><div class="sw"><span>Ürünler (varyant, stok, fiyat, alış fiyatı, SEO)</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Siparişler</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Müşteriler</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Yorumlar</span><a class="act gh">İndir (Excel / CSV)</a></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>İçe aktar</h3></div></div><div class="sw"><span>Ürünler (ikas / Excel şablonu)</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Müşteriler (ilk girişte şifre belirleme)</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Eski siparişler</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Yorumlar (Google’a bildirilmez)</span><a class="act gh">Dosya yükle</a></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Otomatik yedek</h3></div></div><div class="sw"><span>Her gece tam yedek (30 gün saklanır)</span><button class="tg on"></button></div></div></div><div class="savebar" style="background:#0f172a"><span>Değişiklikler kaydedilmedi</span><span><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Vazgeç</button> <button class="btn blue">Kaydet</button></span></div></div></div>
+</div></div><div class="ay-p" id="ay-eposta" hidden><h2 class="ay-h">E-posta</h2></div><div class="ay-p" id="ay-sms" hidden><h2 class="ay-h">SMS</h2></div><div class="ay-p" id="ay-guvenlik" hidden><h2 class="ay-h">Güvenlik</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Hesap güvenliği</h3></div></div><div class="sw"><span>İki adımlı doğrulama zorunlu</span><button class="tg on"></button></div><div class="sw"><span>5 hatalı girişte hesabı 15 dakika kilitle</span><button class="tg on"></button></div><div class="sw"><span>Panel oturumu 8 saat sonra kapansın</span><button class="tg on"></button></div><label class="f">Panele yalnız bu IP’lerden giriş<input value="" placeholder="boş: her yerden"></label></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Açık oturumlar</h3></div></div><table class="t"><tr><th>Kişi</th><th>Cihaz</th><th>Son işlem</th><th></th></tr><tr><td>Yönetici</td><td>Chrome · Windows · İstanbul</td><td>Şimdi</td><td class="num">Bu oturum</td></tr></table></div></div><div class="ay-p" id="ay-yedek" hidden><h2 class="ay-h">Yedekleme ve dışa aktarma</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Dışa aktar</h3></div></div><div class="sw"><span>Ürünler (varyant, stok, fiyat, alış fiyatı, SEO)</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Siparişler</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Müşteriler</span><a class="act gh">İndir (Excel / CSV)</a></div><div class="sw"><span>Yorumlar</span><a class="act gh">İndir (Excel / CSV)</a></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>İçe aktar</h3></div></div><div class="sw"><span>Ürünler (ikas / Excel şablonu)</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Müşteriler (ilk girişte şifre belirleme)</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Eski siparişler</span><a class="act gh">Dosya yükle</a></div><div class="sw"><span>Yorumlar (Google’a bildirilmez)</span><a class="act gh">Dosya yükle</a></div></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Otomatik yedek</h3></div></div><div class="sw"><span>Her gece tam yedek (30 gün saklanır)</span><button class="tg on"></button></div></div></div><div class="savebar" style="background:#0f172a"><span>Değişiklikler kaydedilmedi</span><span><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Vazgeç</button> <button class="btn blue">Kaydet</button></span></div></div></div>
   </section>
  </main>
  </div>
@@ -1028,14 +1037,14 @@ let PL = null, pSayfa = 1;
 const pApi = async (yol, o = {}) => { const r = await fetch('/api/v1' + yol, { credentials: 'same-origin', ...o, headers: { 'Content-Type': 'application/json', ...(o.headers || {}) } }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || ('HTTP ' + r.status)); return d; };
 async function pYukle() {
   const L = []; let n = 1, top = 1;
-  try { while (L.length < top) { const d = await pApi('/products?per_page=200&page=' + n); L.push(...d.data); top = d.meta.total; n++; if (!d.data.length) break; } PL = L; }
+  try { while (L.length < top) { const d = await pApi('/products?per_page=200&page=' + n); L.push(...d.data); top = d.meta.total; n++; if (!d.data.length) break; } PL = L; try { const f = $('#catF'), v = f.value; f.innerHTML = '<option value="">Kategori: tümü</option>' + [...new Set(L.map(urunKat))].sort((x, y) => x.localeCompare(y, 'tr')).map((k) => `<option>${esc(k)}</option>`).join(''); f.value = v; } catch (e) {} }
   catch (e) { PL = []; $('#pList').innerHTML = `<tr><td style="padding:24px;color:var(--red)">Ürünler yüklenemedi: ${esc(e.message)}. Sayfayı yenileyin; oturum süresi dolduysa yeniden giriş yapın.</td></tr>`; return; }
   pDraw();
 }
 function pDraw() {
   if (!PL) { $('#pList').innerHTML = '<tr><td style="padding:24px;color:var(--muted)">Ürünler yükleniyor…</td></tr>'; if (PL === null) { PL = false; pYukle(); } return; }
   const q = $('#pQ').value.toLocaleLowerCase('tr'), c = $('#catF').value, per = +$('#pPer').value;
-  const list = PL.map((p) => ({ p, s: p.slug, ad: p.name, m: p.brand || '', k: URUN[p.slug] ? katOf(p.slug) : '—', var: p.variants.some((v) => v.in_stock), min: Math.min(...p.variants.map((v) => v.price || 0)), st: p.variants.reduce((t, v) => t + (v.stock || 0), 0), stBil: p.variants.some((v) => v.stock != null) }))
+  const list = PL.map((p) => ({ p, s: p.slug, ad: p.name, m: p.brand || '', k: urunKat(p), var: p.variants.some((v) => v.in_stock), min: Math.min(...p.variants.map((v) => v.price || 0)), st: p.variants.reduce((t, v) => t + (v.stock || 0), 0), stBil: p.variants.some((v) => v.stock != null) }))
     .filter((x) => (!q || (x.ad + ' ' + x.m + ' ' + x.s + ' ' + x.p.variants.map((v) => (v.sku || '') + ' ' + (v.barcode || '')).join(' ')).toLocaleLowerCase('tr').includes(q)) && (!c || x.k === c) && (!pf || (pf === 'az' ? !x.var : pf === 'taslak' ? !x.p.active : x.p.active)));
   const sayfaN = Math.max(1, Math.ceil(list.length / per)); pSayfa = Math.min(pSayfa, sayfaN);
   const G = list.slice((pSayfa - 1) * per, pSayfa * per);
@@ -1157,7 +1166,7 @@ async function urunDuzenle(slug) {
     catch (er) { msj('Kaydedilemedi: ' + esc(er.message)); $u('#ueKaydet').disabled = false; }
   };
 }
-$('#catF').innerHTML += KATLER.map((k) => `<option>${k}</option>`).join('');
+/* kategori seçenekleri ürünler yüklenince canlı veriden doldurulur (PANEL_DUZELT) */
 $('#catF').onchange = () => { pSayfa = 1; pDraw(); }; $('#pQ').oninput = () => { pSayfa = 1; pDraw(); }; $('#pPer').onchange = () => { pSayfa = 1; pDraw(); };
 document.querySelectorAll('#v-urunler .chip[data-f]').forEach((b) => b.onclick = () => { document.querySelectorAll('#v-urunler .chip[data-f]').forEach((x) => x.classList.remove('on')); b.classList.add('on'); pf = b.dataset.f; pSayfa = 1; pDraw(); });
 pDraw();
@@ -1411,7 +1420,7 @@ $('#ntList').innerHTML = NT.map(([c, h, d, k], i) => `<div class="nt"><span clas
 document.querySelectorAll('#ntList .tg, #v-otomasyon .tg').forEach((t) => t.onclick = () => t.classList.toggle('on'));
 bars($('#ntStat'), [['Gönderilen e-posta', 1842], ['Açılan', 1197], ['Takip bağlantısına tıklanan', 412], ['Yorum yazılan', 61]]);
 seed = 9;
-const AB = Array.from({ length: 12 }, (_, i) => { const m = MUSTERI[(i * 7) % MUSTERI.length], u = UL.filter((s) => URUN[s][4]).slice(i * 3, i * 3 + 1 + (i % 3)); const t = u.reduce((a, s) => a + URUN[s][2], 0); const st = ['kaz', 'e2', 'e1', 'e1', 'bek', 'kaz', 'e2', 'iz', 'e1', 'kaz', 'e2', 'bek'][i]; const d = new Date(2026, 10, 29, 11 - i % 10, 40 - i * 3); d.setDate(d.getDate() - Math.floor(i / 3)); return { m, u, t, st, d }; });
+const AB = Array.from({ length: 0 }, (_, i) => { /* örnek (gerçek olmayan) terk edilen sepetler gösterilmez */ const m = MUSTERI[(i * 7) % MUSTERI.length], u = UL.filter((s) => URUN[s][4]).slice(i * 3, i * 3 + 1 + (i % 3)); const t = u.reduce((a, s) => a + URUN[s][2], 0); const st = ['kaz', 'e2', 'e1', 'e1', 'bek', 'kaz', 'e2', 'iz', 'e1', 'kaz', 'e2', 'bek'][i]; const d = new Date(2026, 10, 29, 11 - i % 10, 40 - i * 3); d.setDate(d.getDate() - Math.floor(i / 3)); return { m, u, t, st, d }; });
 const ABS = { kaz: ['g', 'Geri kazanıldı'], e1: ['b', '1. e-posta gönderildi'], e2: ['b', '2. e-posta gönderildi'], bek: ['n', 'Bekliyor (30 dk)'], iz: ['o', 'İzin yok, gönderilmedi'] };
 $('#abList').innerHTML = '<tr><th>Müşteri</th><th>Sepet</th><th class="num">Tutar</th><th>Terk</th><th>Durum</th><th class="num"></th></tr>' + AB.map((a) => `<tr><td><div class="cu"><span class="ava">${bas(a.m.ad)}</span><div><b>${esc(a.m.ad)}</b><br><small>${esc(a.m.mail)}</small></div></div></td><td><div class="pn"><img class="pimg" src="${CDN + URUN[a.u[0]][5]}" alt=""><span style="max-width:240px">${esc(URUN[a.u[0]][0])}${a.u.length > 1 ? `<br><small style="color:var(--muted)">+${a.u.length - 1} ürün</small>` : ''}</span></div></td><td class="num">${tl(a.t, 2)}</td><td>${tr(a.d)}</td><td><span class="ab-st ${ABS[a.st][0]}">${ABS[a.st][1]}</span></td><td class="num">${a.st === 'kaz' ? '' : '<button class="act gh">Şimdi gönder</button>'}</td></tr>`).join('');
 const kaz = AB.filter((a) => a.st === 'kaz');
@@ -1432,7 +1441,7 @@ document.querySelectorAll('#v-ayarlar .tg, #stfModal .tg').forEach((t) => t.oncl
 $('#stfList').innerHTML = '<tr><th>Personel</th><th>Rol</th><th>Son giriş</th><th>İki adımlı</th><th>Durum</th><th></th></tr>' + [['Yönetici', 'Yönetici', 'Şimdi', 0, 'Aktif']] /* PANEL_TEMIZLIK */.map(([a, r, t, z, d]) => `<tr><td><div class="cu"><span class="ava">${bas(a)}</span><b>${a}</b></div></td><td>${r}</td><td style="color:var(--muted)">${t}</td><td>${z ? '<span class="tag g">Açık</span>' : '<span class="tag o">Kapalı</span>'}</td><td>${d === 'Aktif' ? '<span class="tag g">Aktif</span>' : '<span class="tag">' + d + '</span>'}</td><td class="num"><a class="act gh">Düzenle</a></td></tr>`).join('');
 
 // ---------- yönlendirme ----------
-const BASLIK = { genel: 'Genel Bakış', siparisler: 'Siparişler', iadeler: 'İadeler', urunler: 'Ürünler', 'urun-ekle': 'Yeni ürün', kategoriler: 'Kategoriler', musteriler: 'Müşteriler', otomasyon: 'Bildirimler ve otomasyonlar', manuel: 'Manuel sipariş', yorumlar: 'Yorumlar', analiz: 'Analizler', raporlar: 'Raporlar', canli: 'Canlı görünüm', blog: 'Blog', 'blog-yaz': 'Blog yazısı', api: 'API ve entegrasyonlar', ayarlar: 'Ayarlar' };
+const BASLIK = { genel: 'Genel Bakış', siparisler: 'Siparişler', iadeler: 'İadeler', urunler: 'Ürünler', 'urun-ekle': 'Yeni ürün', kategoriler: 'Kategoriler', musteriler: 'Müşteriler', otomasyon: 'Bildirimler ve otomasyonlar', manuel: 'Manuel sipariş', terk: 'Terk edilen sepetler', yorumlar: 'Yorumlar', analiz: 'Analizler', raporlar: 'Raporlar', canli: 'Canlı görünüm', blog: 'Blog', 'blog-yaz': 'Blog yazısı', api: 'API ve entegrasyonlar', ayarlar: 'Ayarlar' };
 function go() { kapat(); const v = (location.hash || '#genel').slice(1); $('#pTitle').textContent = BASLIK[v] || ''; document.querySelectorAll('.views > section').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v)); document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v)); scrollTo(0, 0); }
 addEventListener('hashchange', go); go();
 
@@ -2003,6 +2012,142 @@ async function posIslem(no, tip, kalan, btn) {
   try { await sipApi('/pos/' + tip, 'POST', { no, tutar }); alert(tip === 'iptal' ? 'Ödeme iptal edildi.' : 'İade yapıldı.'); if (typeof sipYenile === 'function') sipYenile(no); else location.reload(); }
   catch (e) { alert(e.message); btn.disabled = false; btn.textContent = eski; }
 }
+
+// ---------- AYARLAR_DUZEN: gruplu ayarlar ana sayfası ----------
+(function () {
+  const sek = document.getElementById('v-ayarlar'), ay = sek && sek.querySelector('.ay'); if (!ay) return;
+  const I = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  const G = [
+    ['Mağaza yönetimi', [
+      ['magaza', 'Mağaza bilgileri', 'Mağaza adı, logo, iletişim bilgileri ve sosyal medya hesapları.', I('<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>')],
+      ['personel', 'Personel ve yetkiler', 'Panel kullanıcıları ve her birinin erişebileceği alanlar.', I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')],
+      ['vergi', 'Vergi ve fatura', 'KDV oranları ve fatura bilgileri.', I('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>')],
+      ['yasal', 'Yasal metinler ve KVKK', 'Mesafeli satış, iade, gizlilik metinleri ve çerez onayı.', I('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>')],
+    ]],
+    ['Satış, ödeme ve kargo', [
+      ['odeme', 'Ödeme', 'Kartla ödeme (Ziraat Katılım sanal POS) ve havale/EFT hesapları.', I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>'), 'pos'],
+      ['kargo', 'Kargo ve teslimat', 'Kargonomi entegrasyonu, kargo ücreti ve gönderim ayarları.', I('<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>')],
+      ['urun', 'Ürün ve stok', 'Stok kuralları ve ürün sayfası ayarları.', I('<path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>')],
+      ['vitrin', 'Mevsim ve vitrin', 'Mevsime göre ürün sıralaması ve ana sayfa vitrini.', I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>')],
+    ]],
+    ['İletişim ve bildirimler', [
+      ['eposta', 'E-posta', 'Sipariş ve kargo e-postalarının gönderildiği SMTP hesabı ve test.', I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'), 'ep'],
+      ['sms', 'SMS (NetGSM)', 'Sipariş durumlarında müşteriye giden SMS\'ler, bakiye ve test.', I('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), 'sms'],
+      ['@otomasyon', 'Bildirimler ve otomasyonlar', 'Müşteriye otomatik giden e-posta ve SMS\'lerin özeti, yorum isteği, terk edilen sepetler.', I('<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>')],
+    ]],
+    ['Pazarlama ve arama motorları', [
+      ['seo', 'SEO ve yönlendirmeler', 'Varsayılan başlık ve açıklamalar, 301 yönlendirmeleri.', I('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')],
+      ['izleme', 'Analiz ve izleme kodları', 'Google Analytics, Search Console ve arama motoru doğrulama.', I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')],
+    ]],
+    ['Entegrasyonlar ve sistem', [
+      ['@api', 'API ve entegrasyonlar', 'API anahtarları, entegrasyon bağlantısı, webhook\'lar ve uç noktalar.', I('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>')],
+      ['alan', 'Alan adı', 'Sitenin alan adı ve bağlantı ayarları.', I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')],
+      ['guvenlik', 'Güvenlik', 'Hesap güvenliği ve açık oturumlar.', I('<path d="M12 3l8 3v6c0 5-3.5 8.3-8 9-4.5-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')],
+      ['yedek', 'Yedekleme ve dışa aktarma', 'Verileri dışa/içe aktarma ve otomatik yedek.', I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>')],
+    ]],
+  ];
+  // Kartları yeni sayfalarına taşı (kimlik ve olaylar korunur)
+  const tasi = (kart, hedef, basa) => { const k = document.getElementById(kart), h = document.getElementById(hedef); if (k && h) { if (basa) h.querySelector('.ay-h').after(k); else h.appendChild(k); } };
+  tasi('epKart', 'ay-eposta'); tasi('smsKart', 'ay-sms'); tasi('posKart', 'ay-odeme', true);
+  const alanBtn = document.querySelector('#ayNav button[data-k="alan"]'); if (alanBtn) alanBtn.textContent = 'Alan adı';
+  const alanH = document.querySelector('#ay-alan .ay-h'); if (alanH) alanH.textContent = 'Alan adı';
+  // API yan menüden kalkar; API sayfasında "← Ayarlar" bağlantısı
+  const apiNav = document.querySelector('a[data-v="api"]'); if (apiNav) apiNav.style.display = 'none';
+  const apiTop = document.querySelector('#v-api .top'); if (apiTop) apiTop.insertAdjacentHTML('beforebegin', '<button class="ayGeri" type="button" onclick="location.hash=\'#ayarlar\'">← Ayarlar</button>');
+  // Ana sayfa
+  const ana = document.createElement('div'); ana.id = 'ayAna';
+  ana.innerHTML = G.map(([baslik, L]) => `<section><h2>${baslik}</h2><div class="ag">${L.map(([k, ad, ac, ik, d]) => `<button type="button" class="ak" data-ay="${k}"><i>${ik}</i><span><b>${ad}${d ? `<em class="off" data-dr="${d}">…</em>` : ''}</b><span>${ac}</span></span></button>`).join('')}</div></section>`).join('');
+  ay.before(ana);
+  const geri = document.createElement('button'); geri.type = 'button'; geri.className = 'ayGeri'; geri.textContent = '← Tüm ayarlar'; geri.onclick = () => goster(null); ay.before(geri);
+  const goster = (k) => {
+    const ac = !!k; ana.style.display = ac ? 'none' : ''; ay.style.display = ac ? '' : 'none'; geri.style.display = ac ? '' : 'none'; ay.classList.add('tek');
+    if (ac) { const b = document.querySelector('#ayNav button[data-k="' + k + '"]'); if (b) b.click(); scrollTo(0, 0); }
+  };
+  window.ayAc = (k) => { if (location.hash !== '#ayarlar') location.hash = '#ayarlar'; setTimeout(() => goster(k), 0); };
+  ana.onclick = (e) => { const b = e.target.closest('[data-ay]'); if (!b) return; const k = b.dataset.ay; if (k[0] === '@') { location.hash = '#' + k.slice(1); return; } goster(k); };
+  goster(null);
+  addEventListener('hashchange', () => { if (location.hash === '#ayarlar') goster(null); });
+  const git = document.getElementById('epGit'); if (git) git.onclick = (e) => { e.preventDefault(); goster('eposta'); };
+  // Kartlarda durum etiketi (Açık / Kapalı)
+  const etiket = (d, acik, yazi) => { const e = ana.querySelector('[data-dr="' + d + '"]'); if (e) { e.className = acik ? 'on' : 'off'; e.textContent = yazi || (acik ? 'Açık' : 'Kapalı'); } };
+  if (typeof sipApi === 'function') {
+    sipApi('/pos/ayar', 'GET').then((d) => etiket('pos', d.acik, d.acik ? 'Kart açık' : 'Kart kapalı')).catch(() => etiket('pos', false, '—'));
+    sipApi('/eposta/ayar', 'GET').then((d) => etiket('ep', d.hazir, d.hazir ? 'Ayarlı' : 'Ayarsız')).catch(() => etiket('ep', false, '—'));
+    sipApi('/sms/ayar', 'GET').then((d) => etiket('sms', d.hazir, d.hazir ? 'Ayarlı' : 'Ayarsız')).catch(() => etiket('sms', false, '—'));
+  }
+})();
+
+// ---------- PANEL_DUZELT ----------
+// Genel Bakış: dönem düğmeleri
+(function () {
+  const kutu = document.querySelector('#v-genel .rngs'); if (!kutu) return;
+  const B = [...kutu.querySelectorAll('button')]; const kod = ['bugun', '7', 'ay', '30']; B.forEach((b, i) => b.dataset.r = kod[i]);
+  const tl0 = (n) => '₺' + Math.round(n).toLocaleString('tr-TR');
+  function ciz(r) {
+    const G0 = (window.GERCEK && window.GERCEK.siparisler) || [], gec = (o) => !['iptal', 'iade'].includes(o.status), simdi = new Date();
+    let bas, onceBas, ad, oncAd;
+    if (r === 'bugun') { bas = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate()); onceBas = new Date(bas - 864e5); ad = 'bugün'; oncAd = 'dün'; }
+    else if (r === 'ay') { bas = new Date(simdi.getFullYear(), simdi.getMonth(), 1); onceBas = new Date(simdi.getFullYear(), simdi.getMonth() - 1, 1); ad = 'bu ay'; oncAd = 'geçen ay aynı süre'; }
+    else { const g = +r; bas = new Date(simdi - g * 864e5); onceBas = new Date(simdi - 2 * g * 864e5); ad = 'son ' + g + ' gün'; oncAd = 'önceki ' + g + ' gün'; }
+    const sure = simdi - bas, onceBit = r === 'ay' ? new Date(+onceBas + sure) : bas;
+    const ara = (a, b) => G0.filter((o) => { const t = Date.parse(o.created_at); return t >= a && t < b && gec(o); });
+    const Bx = ara(+bas, +simdi + 1), Ox = ara(+onceBas, +onceBit), ct = (L) => L.reduce((t, o) => t + (+o.total || 0), 0);
+    const fark = (a, b, para) => b ? `<span class="delta ${a >= b ? 'up' : 'down'}">%${Math.abs((a - b) / b * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</span> <small>${oncAd}: ${para ? tl0(b) : b}</small>` : `<small>${ad}</small>`;
+    const kb = G0.filter((o) => o.status === 'hazirlaniyor' && !o.shipment).length;
+    const el = document.getElementById('gKpi'); if (el) el.innerHTML = `<div class="kp"><span class="l">Toplam ciro</span><div class="v">${tl0(ct(Bx))}</div>${fark(ct(Bx), ct(Ox), 1)}</div><div class="kp"><span class="l">Sipariş adedi</span><div class="v">${Bx.length}</div>${fark(Bx.length, Ox.length)}</div><div class="kp"><span class="l">Ortalama sepet</span><div class="v">${tl0(Bx.length ? ct(Bx) / Bx.length : 0)}</div><small>${ad}</small></div><div class="kp"><span class="l">Kargo bilgisi bekleyen</span><div class="v">${kb}</div><small>Hazırlanıyor durumunda, takip numarası girilmemiş</small></div>`;
+    B.forEach((b) => b.classList.toggle('on', b.dataset.r === r));
+  }
+  kutu.onclick = (e) => { const b = e.target.closest('button[data-r]'); if (b) ciz(b.dataset.r); };
+  window.gDonem = ciz;
+})();
+
+// Kategoriler: canlı katalogdan
+const KAT_AD = { fide: 'Fideler', sebze: 'Sebze Tohumları', ata: 'Ata Tohumları', aroma: 'Aromatik & Yeşillik', cicek: 'Çiçek Tohumları', cim: 'Çim & Yonca', meyve: 'Meyve Tohumu', set: 'Aylık Tohum Setleri', toprak: 'Topraklar', gubre: 'Gübreler', yatak: 'Bahçe Yatakları ve Kuleleri', saksi: 'Saksılar', ekipman: 'Bahçe Ekipmanları', hasere: 'Halk Sağlığı Ürünleri', pompa: 'İlaçlama Pompaları' };
+const KAT_KOD = Object.fromEntries(Object.entries(KAT_AD).map(([k, v]) => [v, k]));
+const urunKat = (p) => p.category ? (KAT_AD[p.category] || p.category) : (typeof URUN !== 'undefined' && URUN[p.slug] && typeof katOf === 'function' ? katOf(p.slug) : 'Kategorisiz');
+async function katCiz() {
+  const t = document.getElementById('tree'); if (!t) return;
+  if (!PL) { t.innerHTML = '<div style="padding:20px;color:var(--muted)">Kategoriler yükleniyor…</div>'; if (PL === null) { PL = false; await pYukle(); } else { setTimeout(katCiz, 400); return; } }
+  if (!PL || !PL.length) { t.innerHTML = '<div style="padding:20px;color:var(--muted)">Ürün bulunamadı.</div>'; return; }
+  const A = {}; PL.forEach((p) => { if (p.active === false) return; const k = urunKat(p); const a = A[k] || (A[k] = { n: 0, alt: {} }); a.n++; (p.subcategories || []).forEach((x) => { a.alt[x] = (a.alt[x] || 0) + 1; }); });
+  const site = (k, alt) => '/kategori?k=' + encodeURIComponent(KAT_KOD[k] || '') + (alt ? '&alt=' + encodeURIComponent(alt) : '');
+  const btn = (k, alt) => `<span style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" style="height:30px" onclick="katUrun(${JSON.stringify(k).replace(/"/g, '&quot;')})">Ürünleri gör</button>${KAT_KOD[k] ? `<a class="btn" style="height:30px" href="${site(k, alt)}" target="_blank" rel="noopener">Sitede aç ↗</a>` : ''}</span>`;
+  t.innerHTML = '<div class="row" style="font-size:12px;color:var(--muted);font-weight:600"><span></span><span>Kategori</span><span>Ürün</span><span>Tür</span><span></span></div>' + Object.entries(A).sort((a, b) => b[1].n - a[1].n).map(([k, a]) => `<div class="row"><span class="h"></span><b>${esc(k)}</b><span>${a.n}</span><span><span class="tag g">Ana kategori</span></span>${btn(k)}</div>` + Object.entries(a.alt).sort((x, y) => y[1] - x[1]).map(([x, n]) => `<div class="row child"><span class="h"></span><span>${esc(x)}</span><span>${n}</span><span><span class="tag">Alt kategori</span></span>${btn(k, x)}</div>`).join('')).join('');
+}
+function katUrun(k) { location.hash = '#urunler'; setTimeout(() => { const f = document.getElementById('catF'); if (f) { if (![...f.options].some((o) => o.value === k)) f.insertAdjacentHTML('beforeend', `<option>${esc(k)}</option>`); f.value = k; f.dispatchEvent(new Event('change')); } }, 50); }
+addEventListener('hashchange', () => { if (location.hash === '#kategoriler') katCiz(); }); if (location.hash === '#kategoriler') setTimeout(katCiz, 300);
+
+// ---------- TERK_PANEL ----------
+let TK = null, tkSek = 'terk';
+async function terkYukle() {
+  try { const r = await fetch('/api/v1/abandoned-carts', { credentials: 'same-origin' }); const d = await r.json(); if (!r.ok) throw new Error(d.hata || 'HTTP ' + r.status); TK = d; }
+  catch (e) { const t = document.getElementById('tkList'); if (t) t.innerHTML = `<tr><td style="padding:20px;color:var(--red)">Yüklenemedi: ${esc(e.message)}</td></tr>`; return; }
+  terkCiz();
+}
+function terkCiz() {
+  if (!TK) return; const o = TK.ozet.ay, tl2 = (n) => '₺' + (+n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+  const ayAd = new Date().toLocaleDateString('tr-TR', { month: 'long' });
+  document.getElementById('tkOzet').innerHTML = `<div class="kp"><span class="l">${ayAd} ayında terk edilen</span><div class="v">${o.terk}</div><small>bekleyen tutar ${tl2(o.bekleyen_tutar)}</small></div><div class="kp"><span class="l">Kurtarılan sepet</span><div class="v">${o.kurtarilan} <span style="font-size:15px;color:var(--muted)">· %${o.oran.toLocaleString('tr-TR')}</span></div><small>sonradan sipariş veren</small></div><div class="kp"><span class="l">Geri gelen ciro</span><div class="v">${tl2(o.ciro)}</div><small>kurtarılan siparişlerden</small></div><div class="kp"><span class="l">Satılan ürün</span><div class="v">${o.urun}</div><small>kurtarılan siparişlerde, adet</small></div>`;
+  const say = (d) => TK.data.filter((t) => !d || t.durum === d).length;
+  document.getElementById('tkSek').innerHTML = [['terk', 'Terk edildi'], ['kurtarildi', 'Kurtarıldı'], ['odemede', 'Şu an ödeme sayfasında'], ['', 'Tümü']].map(([k, l]) => `<button data-k="${k}" class="${k === tkSek ? 'on' : ''}">${l} <span class="n">${say(k)}</span></button>`).join('');
+  const L = TK.data.filter((t) => !tkSek || t.durum === tkSek), DA = { terk: 'Terk edildi', kurtarildi: 'Kurtarıldı', odemede: 'Ödeme sayfasında' };
+  document.getElementById('tkList').innerHTML = '<tr><th>Müşteri</th><th>Sepet</th><th class="num">Tutar</th><th>Son işlem</th><th>Durum</th></tr>' + (L.length ? L.map((t) => `<tr>
+   <td><b>${esc(t.ad || 'İsimsiz')}</b><br><a href="mailto:${esc(t.eposta)}" style="font-size:13px">${esc(t.eposta)}</a>${t.tel ? `<br><a href="tel:${esc(t.tel)}" style="font-size:13px">${esc(t.tel)}</a>` : ''}</td>
+   <td class="tkS"><div class="tku">${t.kalemler.map((k) => `<span>${k.adet} × ${esc(k.ad)}</span>`).join('')}</div></td>
+   <td class="num"><b>${tl(t.toplam, 2)}</b></td>
+   <td><small>${esc(new Date(t.son).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }))}</small></td>
+   <td><span class="tk-d ${t.durum}">${DA[t.durum] || t.durum}</span>${t.siparis ? `<br><a href="#siparisler" onclick="setTimeout(()=>sipDet && sipDet('${t.siparis}'),300)" style="font-size:12.5px">Sipariş ${t.siparis} · ${tl(t.ciro || 0, 2)}</a>` : ''}</td></tr>`).join('') : '<tr><td colspan="5" style="padding:22px;color:var(--muted)">Bu listede sepet yok.</td></tr>');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('#tkSek button'); if (b) { tkSek = b.dataset.k; terkCiz(); } });
+addEventListener('hashchange', () => { if (location.hash === '#terk') terkYukle(); if (location.hash === '#otomasyon') otoCiz(); });
+if (location.hash === '#terk') setTimeout(terkYukle, 200);
+// Bildirimler ve otomasyonlar: gerçek ayarların özeti
+async function otoCiz() {
+  const li = (ad, acik) => `<li>${esc(ad)}<b class="${acik ? 'on' : 'off'}">${acik ? 'Açık' : 'Kapalı'}</b></li>`;
+  try { const d = await sipApi('/eposta/ayar', 'GET'); document.getElementById('otEp').innerHTML = (d.hazir ? '' : '<p style="margin:0 0 8px;color:#b54708">E-posta hesabı ayarlı değil; e-postalar gitmez.</p>') + '<ul>' + Object.entries(d.olaylar).map(([k, ad]) => li(ad, d.hazir && d.olay[k])).join('') + '</ul>'; } catch (e) { document.getElementById('otEp').textContent = e.message; }
+  try { const d = await sipApi('/sms/ayar', 'GET'); document.getElementById('otSms').innerHTML = (d.hazir ? '' : '<p style="margin:0 0 8px;color:#b54708">SMS hesabı ayarlı değil; SMS gitmez.</p>') + '<ul>' + Object.entries(d.olaylar).map(([k, ad]) => li(ad, d.hazir && d.olay[k])).join('') + '</ul>'; } catch (e) { document.getElementById('otSms').textContent = e.message; }
+}
+if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
 </script>
 </body>
 </html>

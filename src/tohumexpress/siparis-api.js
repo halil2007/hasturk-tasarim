@@ -4,6 +4,7 @@ import { olayYay } from './yetki-api.js';
 import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik } from './pos.js';
+import { sepetSiparis } from './sepet-terk.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet } from './uye-api.js';
@@ -37,7 +38,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     if (!b.in_stock) return j({ hata: 'stokta yok: ' + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
     const topAdet = (kalemler.filter((y) => y.anahtar === String(x[0]).slice(0, 200)).reduce((s, y) => s + y.adet, 0)) + n; // aynı ürün birden çok satırda gelirse toplamı
     if (b.stock != null && topAdet > b.stock) return j({ hata: `Bu üründen stokta ${b.stock} adet var: ` + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') + '. Lütfen sepetinizdeki adedi azaltın.' }, 409);
-    kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
+    kalemler.push({ gorsel: b.image || null, anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
   const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)), kargo = ara >= ESIK ? 0 : KARGO, indirim = 0;
   // Numara Durable Object'ten (atomik); kayıt yalnız boş numaraya yazılır
@@ -56,6 +57,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   };
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
+  { const ts = sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
@@ -103,7 +105,7 @@ async function manuelSiparis(req, env, BASE, j, ctx) {
     const b = birimFiyat(x[0], BASE, K); if (!b) return j({ hata: 'ürün bulunamadı: ' + metin(x[0], 80) }, 422);
     const n = Math.max(1, Math.min(9999, parseInt(x[1], 10) || 1)), bf = x[2] === undefined || x[2] === null || x[2] === '' ? b.price : yuvarla(+x[2]);
     if (!(bf >= 0)) return j({ hata: 'birim fiyat geçersiz: ' + b.product_name }, 422);
-    kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: bf, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
+    kalemler.push({ gorsel: b.image || null, anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: bf, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
   const ara = yuvarla(kalemler.reduce((s, x) => s + x.birim * x.adet, 0)), indirim = Math.min(ara, Math.max(0, yuvarla(+v.indirim || 0)));
   const kargo = teslim !== 'kargo' ? 0 : v.kargo === 'auto' || v.kargo === undefined ? (ara - indirim >= ESIK ? 0 : KARGO) : Math.max(0, yuvarla(+v.kargo || 0));

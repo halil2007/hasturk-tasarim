@@ -399,8 +399,12 @@ var ls=s.querySelector('.ls'),N=12,goster=function(){ls.innerHTML=d.yorumlar.sli
 var f=document.querySelector('footer');f?f.parentNode.insertBefore(s,f):document.body.appendChild(s)}).catch(function(){})})();
 </script>"""
 # Alt bilgi: telefonda ".wrap{padding:0 16px}" kuralı sütunların üst/alt boşluğunu sıfırlıyordu; ayırıcı çizgi son satıra yapışıyordu
+# Yeni açılan sayfa her zaman en üstten başlar (kullanıcı kaydırmadıkça; "geri" ile dönüş ve #bağlantılar hariç)
+UST_JS = ("<script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='navigate'||location.hash)return;"
+          "var d=false;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){d=true},{once:true,passive:true})});"
+          "var u=function(){if(!d&&scrollY>0)scrollTo(0,0)};addEventListener('DOMContentLoaded',u);addEventListener('load',function(){u();setTimeout(u,350)})}catch(e){}})();</script>")
 def alt_bilgi_duzelt(h):
-    return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}.mmenu .pan{overflow-x:hidden;overscroll-behavior:contain}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style></head>', 1) if 'class="wrap fgrid"' in h else h
+    return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}.mmenu .pan{overflow-x:hidden;overscroll-behavior:contain}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style>' + UST_JS + '</head>', 1) if 'class="wrap fgrid"' in h else h
 
 # Telefondaki alt çubukta "Kategoriler" yalnız tohumları (?k=sebze) açıyordu: artık tüm kategorilerin olduğu menüyü (☰) açar
 def kategoriler_dugme(h):
@@ -484,8 +488,24 @@ KART_JS = """
   }).catch(function(){});
 })();
 </script>"""
+# Terk edilen sepet takibi: ödeme sayfasında geçerli e-posta yazılınca sepet sunucuya kaydedilir (/api/sepet-iz);
+# siparişe oturum kimliği eklenir, böylece sonradan gelen sipariş sepeti "kurtarıldı" yapar.
+SEPET_IZ_JS = """
+<script>/* SEPET_IZ */
+(function(){var sid=function(){try{return sessionStorage.getItem('teSid')||''}catch(e){return ''}};var z,son='';
+var gonder=function(){var e=document.querySelector('[name=eposta]');if(!e)return;var ep=(e.value||'').trim();if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(ep))return;
+var L=(typeof SEPET!=='undefined'?SEPET:[]).map(function(x){return [x[0],x[1]]});if(!L.length||!sid())return;
+var v=function(n){var i=document.querySelector('[name='+n+']');return i?(i.value||'').trim():''};
+var g=JSON.stringify({sid:sid(),eposta:ep,ad:(v('tad')+' '+v('tsoyad')).trim(),tel:v('tel'),kalemler:L});if(g===son)return;son=g;
+try{fetch('/api/sepet-iz',{method:'POST',headers:{'Content-Type':'application/json'},body:g,keepalive:true})}catch(x){}};
+document.addEventListener('input',function(ev){if(ev.target&&/^(eposta|tel|tad|tsoyad)$/.test(ev.target.name||'')){clearTimeout(z);z=setTimeout(gonder,1500)}});
+document.addEventListener('change',function(ev){if(ev.target&&ev.target.name==='eposta')gonder()});
+window.addEventListener('pagehide',gonder);})();
+</script>"""
+
 def kart_odeme(h, f):
     if f != 'tohumexpress-odeme.html': return h
+    h = h.replace("  const veri = { odeme: eft ? 'eft' : 'kart',", "  const veri = { sid: (() => { try { return sessionStorage.getItem('teSid') || ''; } catch (e) { return ''; } })(), odeme: eft ? 'eft' : 'kart',", 1).replace('</body>', SEPET_IZ_JS + '</body>', 1)
     a = "  try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}\n  const kopya ="
     if a not in h: return h
     h = h.replace(a, "  if (!eft && window.teKartOde) { $('#payBtn').textContent = 'Bankaya yönlendiriliyor…'; try { await window.teKartOde(no); } catch (err) { $('#payBtn').disabled = false; alert(err.message + ' Siparişiniz ' + no + ' numarasıyla kaydedildi; Siparişlerim sayfasından tekrar ödeme yapabilir ya da bizi arayabilirsiniz.'); } return; }\n" + a, 1)
