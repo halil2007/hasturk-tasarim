@@ -1,0 +1,915 @@
+{
+ "uzman-2-lt-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "135713bb-5343-4371-898e-a68ef61c6a68",
+  "id": "daaa5732-4d5b-4fe9-8dcb-6b5fe78c6b69",
+  "ad": "Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 299.0,
+  "eski": 350.0,
+  "stok": 38,
+  "kdv": 10,
+  "sku": "K-51",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7a5d351a-0233-40ef-a285-6f8189b7fd6c/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7a5d351a-0233-40ef-a285-6f8189b7fd6c/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e94c61c7-3dbf-4bdb-9cb3-9de181548624/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 3.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-5-lt-basincli-ilaclama-pompasi-k-71": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "366b36ee-6624-4654-8d9e-b9980d0d4567",
+  "id": "a0cb5d5c-a381-4143-b54b-a1feeb6f6ffa",
+  "ad": "Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 980.0,
+  "eski": null,
+  "stok": 42,
+  "kdv": 10,
+  "sku": "K-71",
+  "barkod": "8699250180710",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/49c5b06d-fe4f-40a5-9483-9229cca77823/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/49c5b06d-fe4f-40a5-9483-9229cca77823/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c21bdd8e-c559-42b8-a9c7-a1158dd6bcf3/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 6.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-05-lt-basincli-sprey-puskurtucu-k-4": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "4619de8c-5dd7-41f7-9d10-93a00ec4611e",
+  "id": "7a46b494-8501-4122-8b34-2f313988a5ba",
+  "ad": "Uzman 0.5 Lt Basınçlı Sprey Püskürtücü (K-4)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 250.0,
+  "eski": null,
+  "stok": 269,
+  "kdv": 10,
+  "sku": "HGBP01",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/24c34a4a-976c-4a79-a2ff-3aadda1b705d/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/24c34a4a-976c-4a79-a2ff-3aadda1b705d/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f1c8ae91-799f-4606-95fa-202668dfa17f/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 1.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-10-lt-basincli-ilaclama-pompasi-k-73": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "47914e65-de76-4d70-b8db-b146c1fd4423",
+  "id": "cd4296a7-da59-4cf7-b985-0e1058b662ad",
+  "ad": "Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1050.0,
+  "eski": null,
+  "stok": 13,
+  "kdv": 10,
+  "sku": "K-73",
+  "barkod": "8699250180734",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d12de21c-fee8-496f-8ad5-8e88ca82bfcb/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d12de21c-fee8-496f-8ad5-8e88ca82bfcb/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9e1da6f1-8dd3-4e16-bcc7-1733e7016f9f/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 8.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "947477d6-f9fe-483b-bcc7-b92a1ef4e869",
+  "id": "596463aa-8573-4eb4-842c-428f5dfc31ab",
+  "ad": "Uzman 2 Lt Metal Uçlu İlaçlama Pompası (K-61)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 370.0,
+  "eski": null,
+  "stok": 236,
+  "kdv": 10,
+  "sku": "K-61",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48f421b0-95a6-40a7-a324-91bebc6257ff/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48f421b0-95a6-40a7-a324-91bebc6257ff/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 3.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-16-lt-manuel-ilaclama-pompasi-k-103": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "b9df7fd5-9cea-4aff-afd3-c01b8db9642f",
+  "id": "f1b998f1-2a50-4f17-a1d3-dff2dde41f92",
+  "ad": "Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1250.0,
+  "eski": null,
+  "stok": 20,
+  "kdv": 10,
+  "sku": "K-103",
+  "barkod": "8699250181038",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5308be80-b15a-40e7-8c17-feed5907a795/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5308be80-b15a-40e7-8c17-feed5907a795/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6e1162d4-375e-4bcc-912d-1c49a4557d55/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 10.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-20-lt-manuel-ilaclama-pompasi-k-105": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "bf67813b-152a-4f21-9349-1d7274d78011",
+  "id": "dc6cb641-1966-4d96-90b4-b3024ea9f344",
+  "ad": "Uzman 20 Lt Manuel İlaçlama Pompası K-105",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1350.0,
+  "eski": null,
+  "stok": 16,
+  "kdv": 10,
+  "sku": "K-105",
+  "barkod": "8699250181052",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d94658dc-8c50-436f-9b33-4b3e39a73e92/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d94658dc-8c50-436f-9b33-4b3e39a73e92/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5f24ceb0-2cc1-444f-820f-922c3afb108b/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 20.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-1-lt-basincli-sprey-puskurtucu-k-5": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "c8e043f8-b17c-4dbd-83c7-e43a14d524e6",
+  "id": "ef5ddde1-3bb0-4130-9f11-3e4f2496060b",
+  "ad": "Uzman 1 Lt Basınçlı Sprey Püskürtücü (K-5)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 275.0,
+  "eski": null,
+  "stok": 58,
+  "kdv": 10,
+  "sku": "HGBP02",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/dd9417d7-5d1c-4922-8ebd-76fedbb18413/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/dd9417d7-5d1c-4922-8ebd-76fedbb18413/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/714060a7-06ed-4845-a64e-e9a3cd85e9de/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 1.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-16-lt-sarjli-ilaclama-pompasi-usr-403": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "ccaa947e-5804-4608-a044-c081ff23d959",
+  "id": "51df8fa7-1424-451b-97a4-60938595f138",
+  "ad": "Uzman 16 Lt Akülü İlaçlama Pompası (USR-403)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2850.0,
+  "eski": 3250.0,
+  "stok": 16,
+  "kdv": 10,
+  "sku": "USR-403",
+  "barkod": "8698387004548",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7b1124c-fedf-4bf7-a01f-899d164b1587/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7b1124c-fedf-4bf7-a01f-899d164b1587/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ca0a9fff-9353-45c7-8d1b-d9313feb23b1/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 13.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "litolan-8-lt-akulu-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "6cf2a3cb-0eba-437b-8807-585200ef0d3d",
+  "id": "92d2ac57-90a3-40b9-9a70-35ff8fc70c05",
+  "ad": "Lıtolan 8 Lt Akülü İlaçlama Pompası",
+  "marka": "Lıtolan",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 3150.0,
+  "eski": null,
+  "stok": 0,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48a17991-fe3c-4531-bac9-718e49896e73/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48a17991-fe3c-4531-bac9-718e49896e73/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "litolan-10-lt-akulu-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "10f94000-f943-4ab1-99fe-31d43ea70f2a",
+  "id": "df9d2ec7-c72f-4544-beaf-7cc12bf282d0",
+  "ad": "Lıtolan 10 Lt Akülü İlaçlama Pompası",
+  "marka": "Lıtolan",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 3350.0,
+  "eski": null,
+  "stok": 0,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7492e43b-5c76-42da-aafe-a6de3f9157cb/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7492e43b-5c76-42da-aafe-a6de3f9157cb/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "litolan-16-lt-akulu-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": false,
+  "urun_id": "5e8c9e68-7369-469c-b31c-d4bdcb674e58",
+  "id": "7433d269-60c2-4e4a-b3b7-203b2f1d4d1a",
+  "ad": "Lıtolan 16 Lt Akülü İlaçlama Pompası",
+  "marka": "Lıtolan",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2570.0,
+  "eski": null,
+  "stok": 5,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6318fafd-2d45-428a-a010-1b07afdd99c4/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6318fafd-2d45-428a-a010-1b07afdd99c4/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3f005558-9b2f-4da4-b219-c16c08a86367/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "delta-20-lt-manuel-ilaclama-pompasi-k-205": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "409bf4ce-8d96-42dd-acd5-8c729303a308",
+  "id": "c192bcc8-ee7b-4aec-b180-05f0ea19175a",
+  "ad": "Delta 20 Lt Manuel İlaçlama Pompası K-205",
+  "marka": "Delta",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1475.0,
+  "eski": null,
+  "stok": 1,
+  "kdv": 10,
+  "sku": "K-205",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2c61e1cf-42f5-464d-a991-61bf1757c664/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2c61e1cf-42f5-464d-a991-61bf1757c664/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "delta-10-lt-basincli-ilaclama-pompasi-k-83": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "d46e8141-11b1-48bf-aae2-68d93cb60120",
+  "id": "6916b86e-35da-46f8-af8d-f4a3a86555b1",
+  "ad": "Delta 10 Lt Basınçlı İlaçlama Pompası K-83",
+  "marka": "Delta",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1200.0,
+  "eski": null,
+  "stok": 48,
+  "kdv": 10,
+  "sku": "K-83",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/99883bfd-529c-4c38-8ec2-5928835dccef/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/99883bfd-529c-4c38-8ec2-5928835dccef/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "delta-5-lt-basincli-ilaclama-pompasi-k-81": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "c1e6fd04-0279-4b7f-91e3-2de55152bdca",
+  "id": "f0b58d1f-11ca-433e-a994-a693e2d97bbd",
+  "ad": "Delta 5 Lt Basınçlı İlaçlama Pompası K-81",
+  "marka": "Delta",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1115.0,
+  "eski": null,
+  "stok": 16,
+  "kdv": 10,
+  "sku": "K-81",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a4a0dc3b-8da8-4358-92ca-f342223c5611/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a4a0dc3b-8da8-4358-92ca-f342223c5611/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "pomsan-20-lt-manuel-ilaclama-pompasi-k-305": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "27f7957b-e838-4322-9604-a75722dab983",
+  "id": "c485765e-d4c7-4dbc-991b-c26cc4ce6281",
+  "ad": "Pomsan 20 Lt Manuel İlaçlama Pompası K-305",
+  "marka": "Pomsan",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1495.0,
+  "eski": null,
+  "stok": 20,
+  "kdv": 10,
+  "sku": "K-305",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a48b170f-683a-4877-9c79-0d7db6622754/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a48b170f-683a-4877-9c79-0d7db6622754/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "litolan-es-2-2-l-sarjli-elektrikli-puskurtucu": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "84200c56-cf93-41d0-ac7f-0e18e20230a3",
+  "id": "42921360-2e81-486b-aada-3c580db2228b",
+  "ad": "Litolan ES-2 (2 L) Şarjlı Elektrikli Püskürtücü",
+  "marka": "Lıtolan",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 975.0,
+  "eski": null,
+  "stok": 0,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bc4de383-a68b-4c14-bb11-18f6b4a45e6d/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bc4de383-a68b-4c14-bb11-18f6b4a45e6d/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "ilposan-power-16-litre-akulu-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "1ffc88dc-cb78-4249-9f28-9bb2365ce6b7",
+  "id": "5fac5a08-4e22-4a69-b8fb-6784ca2d1d50",
+  "ad": "İlposan Power 16 Litre Akülü İlaçlama Pompası",
+  "marka": "İlposan",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2299.0,
+  "eski": 2750.0,
+  "stok": 6,
+  "kdv": 10,
+  "sku": "ILP-AKU-16",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/aea856cb-f704-4634-a792-95e9b62bbf70/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/aea856cb-f704-4634-a792-95e9b62bbf70/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "delta-2-lt-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "e9d16b66-5250-410b-9398-cdaad14eb275",
+  "id": "45b31a5c-0cb9-4117-9ae3-f5c8f4c863a8",
+  "ad": "Delta 2 lt İlaçlama Pompası",
+  "marka": "Delta",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 299.0,
+  "eski": 340.0,
+  "stok": 47,
+  "kdv": 10,
+  "sku": "K-52",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2cc73053-5adf-48e7-aff4-9febd2ddbd18/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2cc73053-5adf-48e7-aff4-9febd2ddbd18/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "delta-16-lt-manuel-ilaclama-pompasi-k-203": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "ce400f3e-fcb0-4fc8-b72b-eb3183f6ddeb",
+  "id": "88a00034-542c-44fc-95d9-929d58fe77d9",
+  "ad": "Delta 16 Lt Manuel İlaçlama Pompası K-203",
+  "marka": "Delta",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları"
+  ],
+  "fiyat": 1250.0,
+  "eski": null,
+  "stok": 13,
+  "kdv": 10,
+  "sku": "K-203",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8814ed56-eaac-45e9-8b75-f42ac804481d/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8814ed56-eaac-45e9-8b75-f42ac804481d/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-2-lt-basincli-el-puskurtucu": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "74d3e7bb-1ae8-474b-ae2a-950dc55590b7",
+  "id": "97e53be4-1acf-4d4b-a948-e6443b05adea",
+  "ad": "Uzman 2 Lt Basınçlı El Püskürtücü",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 395.0,
+  "eski": null,
+  "stok": 50,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/46d4f09a-58f6-41d6-9d6b-57b434cb7d0b/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/46d4f09a-58f6-41d6-9d6b-57b434cb7d0b/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "30dcd249-fee6-48b4-b5b0-875e9f8c0746",
+  "id": "8cc5f13a-baea-4006-a52c-29406923724d",
+  "ad": "Uzman Pomsan Delta Uyumlu İlaçlama Hortumu Yedek Parça",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "İlaçlama Pompası Yedek Parçası"
+  ],
+  "fiyat": 250.0,
+  "eski": null,
+  "stok": 8,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f84f8cb6-4516-4932-a48f-17f17a30cc5b/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f84f8cb6-4516-4932-a48f-17f17a30cc5b/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "3d09806f-0fea-444a-b14a-7011e68c10fb",
+  "id": "f83b0fb7-85d3-498e-9694-5b286ad599a7",
+  "ad": "Uzman Pomsan Delta Uyumlu Plastik İlaçlama Çubuğu",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "İlaçlama Pompası Yedek Parçası"
+  ],
+  "fiyat": 250.0,
+  "eski": null,
+  "stok": 9,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/959e39e8-bd32-4700-b63b-3bff8d3e6af1/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/959e39e8-bd32-4700-b63b-3bff8d3e6af1/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-pomsan-delta-uyumlu-plastik-tetik": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "decd44ff-b553-4460-92e4-fc5434b2b6f2",
+  "id": "32be654d-d54f-4834-88e2-9bf5d9c61194",
+  "ad": "Uzman Pomsan Delta Uyumlu Plastik Tetik",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "İlaçlama Pompası Yedek Parçası"
+  ],
+  "fiyat": 175.0,
+  "eski": 250.0,
+  "stok": 2,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fda10e2e-1301-4458-bd3d-33d13c23c7b9/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fda10e2e-1301-4458-bd3d-33d13c23c7b9/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "6cb4985a-b3bf-45ac-8b71-2199902c0587",
+  "id": "55db48d2-0f3f-4724-a9e4-b9ba4a40cc79",
+  "ad": "İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası",
+  "marka": "İlposan",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2299.0,
+  "eski": 2599.0,
+  "stok": 44,
+  "kdv": 10,
+  "sku": "",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/82611417-25fe-4483-88a9-be307815450c/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/82611417-25fe-4483-88a9-be307815450c/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-lityum-akulu-ilaclama-pompasi-5-lt": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "ad4a6e4a-5fc3-4a75-bcb1-de36e265aa24",
+  "id": "0f7563f1-aef7-4bf5-9761-ce7de1539512",
+  "ad": "Uzman Lityum Akülü İlaçlama Pompası 5 Lt",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2650.0,
+  "eski": 3000.0,
+  "stok": 25,
+  "kdv": 10,
+  "sku": "USR-471",
+  "barkod": "8698387004548",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d36ddb8a-250c-4c6b-a3ba-c984a4a87146/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d36ddb8a-250c-4c6b-a3ba-c984a4a87146/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d032b3d5-d095-4b57-8c07-c8562ce1e936/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 5.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-lityum-akulu-ilaclama-pompasi-8-lt": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "9a3d3420-0676-4251-972d-66d9893a2617",
+  "id": "e8e940af-4f97-406b-8a26-5869214081cd",
+  "ad": "Uzman Lityum Akülü İlaçlama Pompası 8 Lt",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2800.0,
+  "eski": 3100.0,
+  "stok": 0,
+  "kdv": 10,
+  "sku": "USR-472",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/928bf058-d09b-4c8b-902a-aae426160778/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/928bf058-d09b-4c8b-902a-aae426160778/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/009b50ef-b756-41c4-a600-3b927d635b57/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "pomsan-10-litre-basincli-ilaclama-pompasi-k-93": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "696608d4-b8d0-406a-8218-91e9f1276ac5",
+  "id": "f7131989-23de-411e-9d0a-88557e3c336b",
+  "ad": "Pomsan 10 Litre Basınçlı Ilaclama Pompası K-93",
+  "marka": "Pomsan",
+  "kategori": "pompa",
+  "alt": [],
+  "fiyat": 1250.0,
+  "eski": null,
+  "stok": 20,
+  "kdv": 10,
+  "sku": "K-0093",
+  "barkod": "6129610001475",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b7951950-ed6b-400e-ba6e-7d5a3329d912/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b7951950-ed6b-400e-ba6e-7d5a3329d912/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 0.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "pomsan-5-litre-basincli-ilaclama-pompasi-k-91": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "5eeabe68-c087-48ae-b69e-883b7aed3fd4",
+  "id": "5a0d6d4b-4edc-4cc5-af1a-59d48ab7d4d1",
+  "ad": "Pomsan 5 Litre Basınçlı Ilaçlama Pompası K-91",
+  "marka": "Pomsan",
+  "kategori": "pompa",
+  "alt": [],
+  "fiyat": 1200.0,
+  "eski": 1500.0,
+  "stok": 20,
+  "kdv": 10,
+  "sku": "K-0091",
+  "barkod": "6129610001482",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/625c5065-05f4-46ce-8cf1-009983a9b018/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/625c5065-05f4-46ce-8cf1-009983a9b018/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 0.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "guno-16-lt-akulu-sirt-ilaclama-pompasi": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "58351b75-7808-42fb-ac43-6547cc580216",
+  "id": "b014676f-7b7a-4e09-8aa7-6c85231ee062",
+  "ad": "Guno 16 Lt Akülü Sırt Ilaçlama Pompası",
+  "marka": "Guno",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları"
+  ],
+  "fiyat": 2850.0,
+  "eski": null,
+  "stok": 11,
+  "kdv": 10,
+  "sku": "GUNO-16LT",
+  "barkod": "2100795586012",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/eba4917d-44bb-4021-8b88-1cb6fe47c112/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/eba4917d-44bb-4021-8b88-1cb6fe47c112/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": 5.0,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-2-litre-kopuk-atarli-manuel-basincli-pompa-k-41": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "c25a2666-054c-4d36-aa4d-8d31071c52c4",
+  "id": "c76fe457-002e-4291-a322-f7512dd08252",
+  "ad": "Uzman 2 Litre Köpük Atarlı Manuel Basınçlı Pompa K-41",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 545.0,
+  "eski": null,
+  "stok": 50,
+  "kdv": 10,
+  "sku": "K-41",
+  "barkod": "2002626982362",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4e37dfa8-5d32-439d-889d-cc63e4dd38e7/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4e37dfa8-5d32-439d-889d-cc63e4dd38e7/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d562867c-ef61-4849-a70a-3bd39cc2622b/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3630439f-23c4-40a9-a2fd-d2392b27e754/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "uzman-2-lt-sarjli-puskurtucu-usr-41": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "13d79a67-46e2-4ffe-90fa-8467987e6792",
+  "id": "1a7b81a8-b49d-455a-b1fd-2e064ab216d7",
+  "ad": "Uzman 2 Lt Şarjlı Püskürtücü (USR-41)",
+  "marka": "Uzman",
+  "kategori": "pompa",
+  "alt": [
+   "Akülü / Şarjlı İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 1349.0,
+  "eski": null,
+  "stok": 50,
+  "kdv": 10,
+  "sku": "USR-41",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a509718b-7c0d-4bcb-b8f7-2b221e7f05f3/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a509718b-7c0d-4bcb-b8f7-2b221e7f05f3/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9c531611-bf17-439d-a454-ef304713fdca/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/832c5c56-aa93-4459-b27d-58c2a4af4424/image_1080.webp",
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bcdbd769-f89a-4248-863b-b649c402a25e/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ },
+ "guno-mac-2-lt-basincli-sprey-pompa-gnm-p01": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "f6ce9cf3-e471-4447-a179-2b9e57beab05",
+  "id": "4fd86f24-bdcf-4344-8909-4ce544eeb197",
+  "ad": "Guno Mac 2 Lt Basınçlı Sprey Pompa GNM-P01",
+  "marka": "Guno",
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompası"
+  ],
+  "fiyat": 549.0,
+  "eski": null,
+  "stok": 25,
+  "kdv": 10,
+  "sku": "GNM-P01",
+  "barkod": "",
+  "img": "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c154791e-789a-451b-a9f4-856d7dd572c7/image_540.webp",
+  "galeri": [
+   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c154791e-789a-451b-a9f4-856d7dd572c7/image_1080.webp"
+  ],
+  "aciklama": "",
+  "metab": "",
+  "meta": "",
+  "desi": null,
+  "guncelleme": "2026-11-29T20:07:11.731261Z"
+ }
+}
