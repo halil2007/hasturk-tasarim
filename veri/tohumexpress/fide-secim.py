@@ -229,17 +229,18 @@ def main(yol):
         r2 = dict(r); r2['Kategoriler'] = kat
         r2['Açıklama'] = aciklama(r['İsim'], m, kv, kat)
         r2['Metadata Başlık'] = m[3]; r2['Metadata Açıklama'] = m[4]
-        r2['Alış Fiyatı'] = ''  # depo herkese açık: alış fiyatı yazılmaz
+        if not TAM_KLASOR: r2['Alış Fiyatı'] = ''  # depo herkese açık: alış fiyatı yalnız --tam çıktısında
         assert len(m[3]) <= 60, (r['Slug'], len(m[3])); assert len(m[4]) <= 160, (r['Slug'], len(m[4]))
         out.append(r2)
-        img = r['Resim URL'].split(';')[0].replace('https://cdn.myikas.com/images/', '')
+        img = r['Resim URL'].split(';')[0].replace('https://cdn.myikas.com/images/', '').replace('/image_1950.webp', '/image_540.webp')
         stok = float(r['Stok:HasTürk Gübre Bağcılar Depo'] or 0) > 0
         site[r['Slug']] = [r['İsim'].strip(), r['Marka'] or 'HG Fide', float(r['İndirimli Fiyatı'] or r['Satış Fiyatı']), float(r['Satış Fiyatı']) if r['İndirimli Fiyatı'] else None, 1 if stok else 0, img, kat.split(' > ')[1]]
-    ana = os.path.dirname(__file__)
+    ana = TAM_KLASOR or os.path.dirname(__file__)
     with open(os.path.join(ana, 'fide-ikas.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter=d); w.writeheader(); w.writerows(out)
     json.dump(site, open(os.path.join(ana, 'fide-site.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(out), 'fide; stokta', sum(v[4] for v in site.values()))
 
+TAM_KLASOR = sys.argv[sys.argv.index('--tam') + 1] if '--tam' in sys.argv else None
 if __name__ == '__main__':
     main(sys.argv[1])
