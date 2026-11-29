@@ -1,8 +1,35 @@
 [
-["salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi",["cucumber plants garden","cucumber vine fruit","cucumbers growing trellis","cucumber field irrigation","Gurkenpflanze Garten","concombre plant potager"],["cucumber","gurke","concombre","cucumis"]],
-["elma-agaci-sulama-damla-hatti-yaz-kurakligi-ve-meyve-iriligi",["apple orchard drip irrigation","apple tree watering","young apple trees irrigation","apple orchard summer","Apfelbaum bewässern","pommier arrosage"],["apple","apfel","pomme","malus"]],
-["seftali-agaci-sulama-meyve-buyumesi-ve-hasat-oncesi-su",["peach orchard irrigation","peach tree fruit growing","peach trees drip irrigation","peach orchard summer","Pfirsichbaum","pêcher verger"],["peach","pfirsich","pêche","prunus persica"]],
-["kayisi-agaci-sulama-cicek-doneminden-hasada-su-yonetimi",["apricot tree fruit","apricot orchard","apricots on tree","Aprikosenbaum","abricotier verger","Prunus armeniaca"],["apricot","aprikose","abricot","armeniaca"]],
-["ahududu-sulama-damla-hatti-meyve-donemi-ve-malc",["raspberry plants garden","raspberry canes berries","raspberry patch","Himbeerstrauch","framboisier jardin","Rubus idaeus plant"],["raspberr","himbeer","framboise","rubus idaeus"]],
-["ceviz-agaci-sulama-genc-fidan-ve-meyve-doneminde-su",["walnut tree orchard","walnut tree young","walnut orchard irrigation","Walnussbaum","noyer verger","Juglans regia tree"],["walnut","walnuss","noyer","juglans"]]
+ [
+  "seftali-agaci-sulama-meyve-buyumesi-ve-hasat-oncesi-su",
+  [
+   "ripe peaches on tree",
+   "peaches hanging branch",
+   "peach fruit orchard",
+   "Pfirsiche am Baum",
+   "pêches sur l'arbre",
+   "peaches on branch ripening"
+  ],
+  [
+   "peach",
+   "pfirsich",
+   "pêche",
+   "persica"
+  ]
+ ],
+ [
+  "salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi",
+  [
+   "cucumber plant fruit garden",
+   "cucumbers growing vine",
+   "cucumber greenhouse plants",
+   "cucumbers hanging vines",
+   "Gurken Gewächshaus",
+   "concombres serre"
+  ],
+  [
+   "cucumber",
+   "gurke",
+   "concombre"
+  ]
+ ]
 ]
