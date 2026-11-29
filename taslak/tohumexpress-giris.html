@@ -515,6 +515,5 @@
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; e.preventDefault(); const t = b.dataset.t; ['giris', 'uye', 'sifre'].forEach((k) => document.getElementById('f-' + k).hidden = k !== t); document.querySelectorAll('.gtabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === t)); });
 document.getElementById('sGo').onclick = () => { document.getElementById('sGo').style.display = 'none'; document.getElementById('sOk').style.display = 'block'; };
 </script>
-
 </body>
 </html>
