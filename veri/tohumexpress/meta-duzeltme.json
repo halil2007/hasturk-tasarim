@@ -1,0 +1,1366 @@
+{
+ "dsv-lippa-lisuna-6-mix-cim-tohumu": {
+  "metab": "DSV Lippa Lisuna 6 Mix Çim Tohumu",
+  "meta": "DSV Lippa Lisuna 6 Mix Çim Tohumu: kamışsı yumak ağırlıklı 6 bileşenli karışım. Elle 80–90 g/m² ekim, ekim zamanı, ilk sulama ve biçim bilgisi."
+ },
+ "dsv-lippa-special-4s-cim-tohumu": {
+  "metab": "DSV Lippa Special 4S Çim Tohumu",
+  "meta": "DSV Lippa Special 4S Çim Tohumu: %55 kamışsı yumak içeren dört türlü karışım. Kireçli toprakta ekim zamanı, m² başına 50–90 g ve sulama bilgisi."
+ },
+ "dsv-lippa-tamu-5-mix-cim-tohumu": {
+  "metab": "DSV Lippa Tamu 5 Mix Çim Tohumu",
+  "meta": "DSV Lippa Tamu 5 Mix Çim Tohumu: %80 kamışsı yumak içeren 5 türlü karışım. Ekim zamanı, metrekareye 50–90 g tohum, sulama ve ilk biçim bilgisi."
+ },
+ "arzuman-hercai-menekse-tohumu": {
+  "metab": "Arzuman Hercai Menekşe Tohumu 100 Adet",
+  "meta": "Arzuman Hercai Menekşe Tohumu - 100 Adet: yaz sonu viyole ekimi, 0,3 cm derinlik, 1–2 haftada çimlenme ve balkon saksısında sulama ile bakım bilgisi."
+ },
+ "arzuman-portakal-nergisi-tohumu": {
+  "metab": "Arzuman Portakal Nergisi Tohumu | Aynısefa",
+  "meta": "Arzuman Portakal Nergisi Tohumu (aynısefa): son donlardan sonra 1 cm derinliğe ekilir, 1–2 haftada çimlenir. Işık, toprak, çiçeklenme ve bakım bilgisi."
+ },
+ "arzuman-kadife-tohumu": {
+  "metab": "Arzuman Kadife Tohumu 50 Adet | Ekim ve Bakım",
+  "meta": "Arzuman Kadife Tohumu 50 adet: tek yıllık, turuncu-sarı çiçekli Tagetes. Nisan–mayısta 0,5 cm derinliğe ekilir, hazirandan ekim sonuna kadar çiçek açar."
+ },
+ "arzuman-lavanta-tohumu-100-adet": {
+  "metab": "Arzuman Lavanta Tohumu 100 Adet",
+  "meta": "Arzuman Lavanta Tohumu - 100 Adet: soğuklama, yüzeye ekim ve 2–4 haftalık yavaş çimlenme. Fide, dikim aralığı ve kuraklığa uygun bakım bilgisi içerir."
+ },
+ "arzuman-karagoz-tohumu": {
+  "metab": "Arzuman Karagöz Tohumu 50 Adet",
+  "meta": "Arzuman Karagöz Tohumu - 50 Adet: nisan–mayıs ekimi, 0,5 cm derinlik, tam güneş isteği ve hazirandan ekim sonuna süren çiçeklenme için bakım notları."
+ },
+ "arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet": {
+  "metab": "Arzuman Meramlı Kız / Gazanya Tohumu 20 Adet",
+  "meta": "Arzuman Meramlı Kız / Gazanya Çiçeği Tohumu, 20 adet. Son donlardan 6–8 hafta önce içeride ekilir; güneşte açılan çiçek için ekim ve bakım bilgisi."
+ },
+ "arzuman-sebboy-cicegi-tohumu-100-adet": {
+  "metab": "Arzuman Şebboy Çiçeği Tohumu 100 Adet",
+  "meta": "Arzuman Şebboy Çiçeği Tohumu 100 adet: salkım çiçekli, kokulu, çok yıllık süs bitkisi. Ekim zamanı, derinlik, şaşırtma aralığı ve bakım bilgisi."
+ },
+ "arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet": {
+  "metab": "Arzuman Zinya / Kirli Hanım Tohumu 30 Adet",
+  "meta": "Arzuman Zinya / Kirli Hanım Çiçeği Tohumu (30 Adet): don sonrası 0,5 cm derinliğe ekim, yaklaşık 2 ayda çiçek, uç alma ve yaz boyu bakım bilgisi."
+ },
+ "arzuman-kiz-gozu-cicegi-tohumu-100-adet": {
+  "metab": "Arzuman Kız Gözü Çiçeği Tohumu 100 Adet",
+  "meta": "Arzuman Kız Gözü Çiçeği Tohumu (100 Adet): ışıkta çimlenen tohumun yüzeye ekimi, az su isteği, yaz boyu çiçeklenme ve seyreltme aralığı bilgisi."
+ },
+ "arzuman-petunya-boru-cicegi-tohumu-100-adet": {
+  "metab": "Arzuman Petunya Boru Çiçeği Tohumu 100 Adet",
+  "meta": "Arzuman Petunya / Boru Çiçeği Tohumu, 100 adet karışık renk. Tohum örtülmeden yüzeye ekilir, 1–2 haftada çimlenir. Şaşırtma ve bakım bilgisi."
+ },
+ "arzuman-karanfil-cicegi-tohumu-100-adet": {
+  "metab": "Arzuman Karanfil Çiçeği Tohumu 100 Adet",
+  "meta": "Arzuman Karanfil Çiçeği Tohumu 100 adet: iki yıllık, kokulu, yalınkat ya da katmerli çiçek. Ekim derinliği, ışık ve aşırı sulamadan kaçınma bilgisi."
+ },
+ "altinvadi-karagoz-kadife-cicegi-tohumu": {
+  "metab": "Altınvadi Karagöz Kadife Çiçeği Tohumu",
+  "meta": "Altınvadi Karagöz Kadife Çiçeği Tohumu: 25–40 cm boylanan, karışık renkli Tagetes patula. 0,5–1 cm derinliğe ekim, dikim aralığı ve bakım bilgisi."
+ },
+ "altinvadi-gelincik-cicegi-tohumu": {
+  "metab": "Altınvadi Gelincik Çiçeği Tohumu 50 Adet",
+  "meta": "Altınvadi Gelincik Çiçeği Tohumu, 50 adet: sonbahar ya da erken ilkbahar ekimi, yüzeysel ekim, 25–60 cm boy ve kendiliğinden tohum dökme bilgisi."
+ },
+ "arzuman-papatya-tohumu-100-adet": {
+  "metab": "Arzuman Papatya Tohumu 100 Adet",
+  "meta": "Arzuman Papatya Tohumu, 100 adet: güneş şapkası formlu, yaz boyu açan papatya. İlkbahar ekimi, yüzlek ekim derinliği, güneş ve toprak isteği."
+ },
+ "altinvadi-sirik-domates-tohumu-5-gr": {
+  "metab": "Altınvadi Sırık Domates Tohumu 5 Gr",
+  "meta": "Altınvadi Sırık Domates Tohumu 5 gr: kazıkla yetiştirilen domates. Viyoleye 0,5–1 cm ekim, 6–8 günde çimlenme, nisan sonu–mayısta fide dikimi."
+ },
+ "altinvadi-pazi-tohumu-10-gr": {
+  "metab": "Altınvadi Pazı Tohumu 10 Gr | Geniş Yapraklı",
+  "meta": "Altınvadi Pazı Tohumu 10 Gr | Geniş Yapraklı: 8–16 günde çimlenen serin iklim sebzesi. Ekim zamanı, seyreltme aralığı ve dış yapraktan hasat bilgisi."
+ },
+ "altinvadi-sarikiz-fasulye-tohumu-oturak-20-gr": {
+  "metab": "Altınvadi Sarıkız Oturak Fasulye Tohumu 20 g",
+  "meta": "Altınvadi Sarıkız Oturak Fasulye Tohumu 20 Gr: nisan–ağustos ekimi, 3–5 cm derinlik, sıra aralığı ve ekimden 65–85 gün sonra taze fasulye hasadı bilgisi."
+ },
+ "altinvadi-salatalik-tohumu-sirik-f1-5-gr": {
+  "metab": "Altınvadi Sırık F1 Salatalık Tohumu 5 Gr",
+  "meta": "Altınvadi Sırık F1 Salatalık Tohumu 5 Gr: son dondan bir hafta sonra 2,5–3 cm derine ekilir, 55–70 günde hasat. Destek, aralık ve sulama bilgisi."
+ },
+ "altinvadi-cherry-domates-tohumu-5-gr": {
+  "metab": "Altınvadi Cherry Domates Tohumu 5 Gr",
+  "meta": "Altınvadi Cherry Domates Tohumu 5 gr: balkon ve bahçe için küçük meyveli domates. 0,5–1 cm ekim, 6–8 günde çimlenme, dikimden ~60 gün sonra hasat."
+ },
+ "altinvadi-kuskonmaz-tohumu": {
+  "metab": "Altınvadi Kuşkonmaz Tohumu 12 Adet",
+  "meta": "Altınvadi Kuşkonmaz Tohumu 12 Adet: tohumu 12–24 saat ıslatma, fide yetiştirme, 30–45 cm dikim aralığı ve üçüncü yılda başlayan hasat bilgisi."
+ },
+ "altinvadi-dolma-biber-tohumu-10-gr": {
+  "metab": "Altınvadi Dolma Biber Tohumu 10 Gr",
+  "meta": "Altınvadi Dolma Biber Tohumu 10 Gr: martta viyole ekimi, 8–14 günde çimlenme, nisan sonu–mayıs fide dikimi ve yaklaşık 75 günde hasat rehberi."
+ },
+ "altinvadi-koy-tipi-domates-tohumu-5-gr": {
+  "metab": "Altınvadi Köy Tipi Domates Tohumu 5 Gr",
+  "meta": "Altınvadi Köy Tipi Domates Tohumu 5 Gr: mart–nisan kapalı alanda viyole ekilir, 6–8 günde çimlenir. Fide dikim zamanı, aralık ve bakım bilgisi."
+ },
+ "altinvadi-pembe-domates-tohumu-5-gr": {
+  "metab": "Altınvadi Pembe Domates Tohumu 5 Gr",
+  "meta": "Altınvadi Pembe Domates Tohumu 5 gr: ince kabuklu, sulu meyveli domates. Fide için mart–nisan ekimi, 6–8 günde çimlenme, dikimden ~80 gün sonra hasat."
+ },
+ "altinvadi-patlican-tohumu-aydin-siyahi-10-gr": {
+  "metab": "Altınvadi Aydın Siyahı Patlıcan Tohumu 10 Gr",
+  "meta": "Altınvadi Aydın Siyahı Patlıcan Tohumu 10 Gr: martta viyoleye fide ekimi, 8–15 günde çimlenme, nisan sonu–mayıs dikimi ve 75–90 günde hasat bilgisi."
+ },
+ "altinvadi-oz-ayse-fasulye-tohumu-sirik-20-gr": {
+  "metab": "Altınvadi Öz Ayşe Sırık Fasulye Tohumu 20 Gr",
+  "meta": "Altınvadi Öz Ayşe Sırık Fasulye Tohumu 20 Gr: 3–5 cm ekim derinliği, 70–120 cm sıra arası, sırık verme zamanı ve ekimden 65–85 günde hasat bilgisi."
+ },
+ "altinvadi-beyaz-lahana-tohumu": {
+  "metab": "Altınvadi Beyaz Lahana Tohumu 10 Gr",
+  "meta": "Altınvadi Beyaz Lahana Tohumu 10 Gr: kışlık için temmuz–ağustosta viyole ekilir, fideler 4–5 haftada dikilir. Aralık, hasat ve bakım bilgisi."
+ },
+ "altinvadi-salatalik-tohumu-beith-alpha-10-gr": {
+  "metab": "Altınvadi Beith Alpha Salatalık Tohumu 10 Gr",
+  "meta": "Altınvadi Beith Alpha Salatalık Tohumu 10 gr: ince kabuklu salatalık. Toprak 11 °C'yi geçince 2,5–3 cm ekim, 6–8 günde çıkış, 55–70 günde hasat."
+ },
+ "arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik": {
+  "metab": "Arzuman Yağlık Kapya Biber Tohumu 10 Gr",
+  "meta": "Arzuman Yağlık Kapya Biber Tohumu 10 Gr - Salçalık: martta viyoleye ekim, 8–14 günde çimlenme, mayıs dikimi ve kırmızı olumda salçalık hasat."
+ },
+ "arzuman-aci-kil-biber-tohumu-10-gr": {
+  "metab": "Arzuman Acı Kıl Biber Tohumu 10 Gr",
+  "meta": "Arzuman Acı Kıl Biber Tohumu 10 Gr: dikimden 45–50 gün önce viyole ekimi, 8–14 günde çimlenme, fide dikim zamanı, hasat ve acı biber kurutma notları."
+ },
+ "arzuman-mazamort-ucburun-biber-tohumu-10-gr": {
+  "metab": "Arzuman Mazamort Üçburun Biber Tohumu 10 Gr",
+  "meta": "Arzuman Mazamort Üçburun Biber Tohumu 10 Gr, köy biberi: dikimden 45–50 gün önce kapalı alanda ekilir, 8–14 günde çimlenir. Dikim ve hasat bilgisi."
+ },
+ "altinvadi-marul-tohumu-yedikule-10-gr": {
+  "metab": "Altınvadi Yedikule Marul Tohumu 10 Gr",
+  "meta": "Altınvadi Yedikule Marul Tohumu 10 gr: uzun baş yapan geleneksel marul. İlkbahar ve sonbahar ekimi, 0,5–1 cm derinlik, 6–10 günde çimlenme bilgisi."
+ },
+ "arzuman-oturak-barbunya-tohumu-50-gr": {
+  "metab": "Arzuman Oturak Barbunya Tohumu 50 Gr",
+  "meta": "Arzuman Oturak Barbunya Tohumu 50 Gr: destek gerektirmeyen bodur tip. 3–5 cm derinliğe ocak ekimi, 6–9 günde çimlenme ve 65–90 günde taze hasat."
+ },
+ "arzuman-tatli-kil-biber-tohumu-10-gr": {
+  "metab": "Arzuman Tatlı Kıl Biber Tohumu 10 Gr",
+  "meta": "Arzuman Tatlı Kıl Biber Tohumu 10 Gr: martta fide için ekim, geceler 10 °C'yi geçince dikim, balkonda saksı boyutu, sulama ve sık hasat bilgisi."
+ },
+ "altinvadi-semizotu-tohumu-10-gr": {
+  "metab": "Altınvadi Semizotu Tohumu 10 Gr",
+  "meta": "Altınvadi Semizotu Tohumu 10 Gr: iri ve etli yapraklı kültür tipi. Don sonrası yüzeye ekilir; kademeli ekim, sulama ve uçtan kesimle hasat bilgisi."
+ },
+ "arzuman-oz-ayse-fasulye-tohumu-50-gr": {
+  "metab": "Arzuman Öz Ayşe Fasulye Tohumu 50 Gr",
+  "meta": "Arzuman Öz Ayşe Fasulye Tohumu 50 gr: taze fasulye çeşidi. Nisan–ağustosta 3–5 cm derinliğe doğrudan ekim, 1–2 haftada çıkış, 65–85 günde hasat."
+ },
+ "arzuman-msc-50-yer-domatesi-tohumu-5-gr": {
+  "metab": "Arzuman MSC-50 Yer Domatesi Tohumu 5 Gr",
+  "meta": "Arzuman MSC-50 Yer Domatesi Tohumu 5 Gr: sırık istemeyen yer tipi. Viyolede fide, 6–8 günde çimlenme, nisan sonu–mayıs dikimi ve ~80 günde hasat."
+ },
+ "arzuman-dereotu-derem-tohumu-25-gr": {
+  "metab": "Arzuman Dereotu Derem Tohumu 25 Gr",
+  "meta": "Arzuman Dereotu Derem Tohumu 25 Gr: mart–nisanda doğrudan yüzeye ekim, sıra aralığı, kademeli ekimle çiçeğe kalkmayı geciktirme ve hasat bilgisi."
+ },
+ "arzuman-marmande-domates-tohumu": {
+  "metab": "Arzuman Marmande Domates Tohumu",
+  "meta": "Arzuman Marmande Domates Tohumu: iri, dilimli meyveli çeşit. Mart–nisan viyole ekimi, 6–8 günde çimlenme, fide dikim zamanı ve iri meyve bakımı."
+ },
+ "arzuman-sirik-barbunya-tohumu-50-gr": {
+  "metab": "Arzuman Sırık Barbunya Tohumu 50 Gr",
+  "meta": "Arzuman Sırık Barbunya Tohumu 50 gr: destekle büyüyen barbunya. Dondan sonra 3–5 cm ekim, 6–9 günde çıkış, taze bakla için 65–90 günde hasat."
+ },
+ "arzuman-koy-tipi-domates-tohumu": {
+  "metab": "Arzuman Köy Tipi Domates Tohumu",
+  "meta": "Arzuman Köy Tipi Domates Tohumu: viyolede fide yetiştirme, 6–8 günde çimlenme, son dondan sonra dikim, destekleme ve yaklaşık 80 günde hasat bilgisi."
+ },
+ "arzuman-simbo-oturak-fasulye-tohumu-50-gr": {
+  "metab": "Arzuman Simbo Oturak Fasulye Tohumu 50 Gr",
+  "meta": "Arzuman Simbo Oturak Fasulye Tohumu 50 Gr | Kılçıksız: sırık istemeyen bodur fasulye, 3–5 cm ekim, kademeli ekim ve 65–85 günde hasat bilgisi."
+ },
+ "arzuman-beyaz-sakiz-kabak-tohumu-10-gr": {
+  "metab": "Arzuman Beyaz Sakız Kabak Tohumu 10 Gr",
+  "meta": "Arzuman Beyaz Sakız Kabak Tohumu 10 Gr: nisan–mayısta doğrudan 2–3 cm derine ekilir, yaklaşık 50 günde hasat. Ocak aralığı, sulama ve toplama bilgisi."
+ },
+ "arzuman-tatli-misir-tohumu-25-gr": {
+  "metab": "Arzuman Tatlı Mısır Tohumu 25 Gr",
+  "meta": "Arzuman Tatlı Mısır Tohumu 25 gr: 20–25 °C'de gelişen tatlı mısır. Blok ekim, 3–5 cm derinlik, sulama ve koçanın süt olumunda hasadı hakkında bilgi."
+ },
+ "arzuman-cengelkoy-hiyar-tohumu-10-gr": {
+  "metab": "Arzuman Çengelköy Hıyar Tohumu 10 Gr",
+  "meta": "Arzuman Çengelköy Hıyar Tohumu 10 Gr: son dondan sonra 2,5–3 cm derinliğe ocak ekimi, 6–8 günde çimlenme ve 55–70 günde hasat. Sulama ve toplama bilgisi."
+ },
+ "arzuman-bal-kabagi-tohumu-10-gr": {
+  "metab": "Arzuman Bal Kabağı Tohumu 10 Gr",
+  "meta": "Arzuman Bal Kabağı Tohumu 10 Gr: nisan–mayısta doğrudan ekim, 150–300 cm sıra arası, sulama, hasat zamanı ve kabakları kışa saklama için bilgiler."
+ },
+ "arzuman-giant-italiana-maydanoz-tohumu-25-gr": {
+  "metab": "Arzuman Giant Italiana Maydanoz Tohumu 25 Gr",
+  "meta": "Arzuman Giant Italiana Maydanoz Tohumu 25 Gr: düz geniş yapraklı çeşit. 0,5–1 cm derinliğe ekilir, 14–21 günde çimlenir, ilk hasat 70–90 gün."
+ },
+ "topak-patlican-ata-tohumu-50-adet": {
+  "metab": "Topak Patlıcan Ata Tohumu 50 Adet",
+  "meta": "Topak Patlıcan Ata Tohumu 50 adet: yuvarlak meyveli yerel patlıcan. Martta viyoleye ekim, 19 °C üstünde 8–15 günde çimlenme, 75–90 günde hasat."
+ },
+ "yamula-patlicani-ata-tohumu-50-adet": {
+  "metab": "Yamula Patlıcanı Ata Tohumu 50 Adet",
+  "meta": "Yamula Patlıcanı Ata Tohumu (50 Adet): martta viyoleye ekim, 8–15 günde çimlenme, mayıs dikimi, 75–90 günde hasat ve kendi tohumunu alma bilgisi."
+ },
+ "arzuman-mor-reyhan-tohumu": {
+  "metab": "Arzuman Mor Fesleğen Tohumu | Ekim ve Bakım",
+  "meta": "Arzuman Mor Fesleğen Tohumu: mart–nisanda viyole ya da mayısta doğrudan ekim, 0,5 cm derinlik, uç alma, düzenli sulama ve saksıda yaprak hasadı bilgisi."
+ },
+ "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": {
+  "metab": "Ayaş Beyaz Bodur Domates Ata Tohumu 50 Adet",
+  "meta": "Ayaş Beyaz Bodur Domates Ata Tohumu, 50 adet: kısa boylu yerel çeşit. Mart–nisan viyole ekimi, fide dikim zamanı, bodur bakımı ve tohum alma."
+ },
+ "arzuman-yesim-semizotu-tohumu-10-gr": {
+  "metab": "Arzuman Yeşim Semizotu Tohumu 10 Gr",
+  "meta": "Arzuman Yeşim Semizotu Tohumu 10 gr: serpme ekimle yetişen yaz yeşilliği. Ilıman bölgede yıl boyu ekim, yüzeysel ekim, sulama ve kesim bilgisi."
+ },
+ "sahnali-aci-sivri-biber-ata-tohumu-50-adet": {
+  "metab": "Şahnalı Acı Sivri Biber Ata Tohumu 50 Adet",
+  "meta": "Şahnalı Acı Sivri Biber Ata Tohumu (50 Adet): martta viyoleye ekim, 8–14 günde çimlenme, don sonrası dikim ve yaklaşık 75 günde yeşil hasat bilgisi."
+ },
+ "arzuman-rota-roka-tohumu-25-gr": {
+  "metab": "Arzuman Rota Roka Tohumu 25 Gr",
+  "meta": "Arzuman Rota Roka Tohumu 25 Gr: mart–haziran ve sonbahar ekimi, 0,5 cm derinlik, sıra aralığı, acılaşmayı geciktirme ve yaprak hasadı bilgisi."
+ },
+ "turuncu-salkim-domates-ata-tohumu-50-adet": {
+  "metab": "Turuncu Salkım Domates Ata Tohumu 50 Adet",
+  "meta": "Turuncu Salkım Domates Ata Tohumu, 50 adet: salkım halinde turuncu meyve. Mart–nisan viyole ekimi, dikim zamanı, salkım desteği ve hasat bilgisi."
+ },
+ "cifteler-biberi-ata-tohumu-50-adet": {
+  "metab": "Çifteler Biberi Ata Tohumu 50 Adet",
+  "meta": "Çifteler Biberi Ata Tohumu 50 adet: Eskişehir kökenli yerel biber. Viyoleye 0,5–1 cm ekim, 8–14 günde çimlenme, dikimden ~75 gün sonra yeşil hasat."
+ },
+ "arzuman-helen-tere-tohumu-25-gr": {
+  "metab": "Arzuman Helen Tere Tohumu 25 Gr",
+  "meta": "Arzuman Helen Tere Tohumu 25 Gr: mart–haziran ve eylülde ekim, 0,5 cm derinlik, sıra aralığı ve 10–15 günde bir yenilenen ekimle sürekli hasat."
+ },
+ "arzuman-ince-yaprak-maydanoz-tohumu-25-gr": {
+  "metab": "Arzuman İnce Yaprak Maydanoz Tohumu 25 Gr",
+  "meta": "Arzuman İnce Yaprak Maydanoz Tohumu (25 Gr): 14–21 günde çimlenme, 0,5–1 cm ekim derinliği, ilk biçim 70–90 gün ve 20–25 günde bir yeniden hasat."
+ },
+ "arzuman-enginar-tohumu-30-adet": {
+  "metab": "Arzuman Enginar Tohumu 30 Adet",
+  "meta": "Arzuman Enginar Tohumu, 30 adet: kış sonunda kapalı alanda ekilir, don sonrası dikilir. Ege–Akdeniz'de çok yıllık; toprak, sulama ve hasat bilgisi."
+ },
+ "arzuman-biberiye-tohumu-30-adet": {
+  "metab": "Arzuman Biberiye Tohumu 30 Adet",
+  "meta": "Arzuman Biberiye Tohumu 30 adet: saksıda yetiştirilen Akdeniz bitkisi. Yüzeysel ekim, 2–4 haftada yavaş çimlenme, süzek toprak ve az sulama bilgisi."
+ },
+ "arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr": {
+  "metab": "Arzuman Helda Sırık Fasulye Tohumu 50 Gr",
+  "meta": "Arzuman Geniş Sırık Fasulye Tohumu (Helda Tipi) 50 Gr: nisan–ağustos ekimi, 3–5 cm derinlik, sırık kurma ve ekimden 65–85 gün sonra taze hasat."
+ },
+ "arzuman-nantes-havuc-tohumu-10-gr": {
+  "metab": "Arzuman Nantes Havuç Tohumu 10 Gr",
+  "meta": "Arzuman Nantes Havuç Tohumu (10 Gr): küt uçlu havuç için mart–nisan ekimi, 1–1,5 cm derinlik, seyreltme aralığı ve 70–120 günde hasat bilgisi."
+ },
+ "altinvadi-tarhun-otu-tohumu-50-adet": {
+  "metab": "Altınvadi Tarhun Otu Tohumu 50 Adet",
+  "meta": "Altınvadi Tarhun Otu Tohumu, 50 adet: dona dayanıklı çok yıllık baharat. 0,5–1 cm derinliğe ekilir; haziran–ekim hasadı ve gölgede kurutma bilgisi."
+ },
+ "altinvadi-kudret-nari-tohumu": {
+  "metab": "Altınvadi Kudret Narı Tohumu 6 Adet",
+  "meta": "Altınvadi Kudret Narı Tohumu 6 adet: sarılıcı, tek yıllık bitki. Nisan–mayısta doğrudan ekim, 20–25 °C gelişme, destek ve 50–60 günde hasat bilgisi."
+ },
+ "kocas-patlicani-ata-tohumu-50-adet": {
+  "metab": "Koçaş Patlıcanı Ata Tohumu 50 Adet",
+  "meta": "Koçaş Patlıcanı Ata Tohumu (50 Adet): martta viyoleye ekim, 8–15 günde çimlenme, 60–70 cm sıra arasıyla mayıs dikimi ve 75–90 günde hasat bilgisi."
+ },
+ "arzuman-yaprak-karalahana-tohumu-10-gr": {
+  "metab": "Arzuman Yaprak / Karalahana Tohumu 10 Gr",
+  "meta": "Arzuman Yaprak / Karalahana Tohumu (10 Gr): temmuz–ağustosta viyole ekimi, 4–5 haftada fide dikimi, dikim aralığı ve kış boyu alttan yaprak hasadı."
+ },
+ "arzuman-kekik-zahter-tohumu-5-gr": {
+  "metab": "Arzuman Kekik / Zahter Tohumu 5 Gr",
+  "meta": "Arzuman Kekik / Zahter Tohumu 5 Gr: kuraklığa dayanıklı aromatik bitki. İlkbaharda yüzeye ekilir; güneş, toprak, haziran–eylül hasadı ve kurutma."
+ },
+ "arom-dere-otu-ata-tohumu-50-adet": {
+  "metab": "Arom Dere Otu Ata Tohumu 50 Adet",
+  "meta": "Arom Dere Otu Ata Tohumu 50 adet: serin iklim yeşilliği. Mart–nisanda doğrudan, yüzeysel ekim; sıra arası 20–25 cm ve kademeli ekim bilgisi."
+ },
+ "arzuman-nane-tohumu": {
+  "metab": "Arzuman Nane Tohumu | Saksıda Ekim ve Bakım",
+  "meta": "Arzuman Nane Tohumu: saksıda yüzeye ekim, 20–25 °C'de yaklaşık 10–15 günde çimlenme, yarı gölge, sulama ve uç alma ile gür nane yetiştirme bilgisi."
+ },
+ "altinvadi-renkli-misir-tohumu": {
+  "metab": "Altınvadi Renkli Mısır Tohumu 25 Adet",
+  "meta": "Altınvadi Renkli Mısır Tohumu, 25 adet: nisan–haziran ekimi, 60–80 cm sıra arası, blok ekimle tozlaşma, koçan hasadı ve tohum saklama bilgisi."
+ },
+ "altinvadi-toros-sus-biberi-tohumu": {
+  "metab": "Altınvadi Toros Süs Biberi Tohumu",
+  "meta": "Altınvadi Toros Süs Biberi Tohumu: martta kapalı alanda 0,5–1 cm derine ekilir, 8–14 günde çimlenir. Saksıda yetiştirme, dikim zamanı ve bakım."
+ },
+ "arzuman-cilek-tohumu-100-adet": {
+  "metab": "Arzuman Çilek Tohumu 100 Adet | Nasıl Ekilir",
+  "meta": "Arzuman Çilek Tohumu 100 adet: tohumdan fide yetiştirme için. Yüzey ekimi, üzerini örtmeme, nem ve şaşırtma aralığıyla çilek tohumu nasıl ekilir."
+ },
+ "sus-yoncasi-tohumu-ak-ucgul": {
+  "metab": "Gold Valley Süs Yoncası Tohumu 500 Gr",
+  "meta": "Gold Valley Süs Yoncası Tohumu (Ak Üçgül) 500 Gr: çok yıllık Trifolium repens. Yüzlek ekim, 1–2 haftada çimlenme ve azot bağlayan örtü bilgisi."
+ },
+ "fare-kulagi-tohumu-500-gr": {
+  "metab": "Gold Valley Fare Kulağı Tohumu 500 Gr",
+  "meta": "Gold Valley Fare Kulağı Tohumu 500 Gr: yarı gölgeye uygun biçme istemeyen yer örtücü; ekim zamanı, metrekareye tohum miktarı ve ilk sulama bilgisi."
+ },
+ "cim-kapama-topragi-leonarditli-formul": {
+  "metab": "Çim Kapama Toprağı | Leonarditli Formül",
+  "meta": "Çim tohumu ekiminden sonra üzerini örtmek için leonarditli, solucan gübreli kapama toprağı. 5, 10, 20, 40 litre."
+ },
+ "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": {
+  "metab": "Arzuman Kevser-Sarıkız Fasulye Tohumu 50 Gr",
+  "meta": "Arzuman Fasulye Tohumu (Kevser-Sarıkız Tipi) 50 GR: nisan–ağustos doğrudan 3–5 cm derine ekilir. Oturak ve sırık aralığı, çiçeklenme ve hasat bilgisi."
+ },
+ "arzuman-siyah-kabak-tohumu": {
+  "metab": "Arzuman Siyah Kabak Tohumu | Ekim ve Bakım",
+  "meta": "Arzuman Siyah Kabak Tohumu: koyu kabuklu yazlık kabak. Nisan–mayısta 2–3 cm derinliğe doğrudan ekim, 6–12 günde çıkış ve ~50 günde hasat bilgisi."
+ },
+ "arzuman-bamya-tohumu-sultani": {
+  "metab": "Arzuman Sultani Bamya Tohumu | Ekim ve Bakım",
+  "meta": "Arzuman Bamya Tohumu (Sultani): 1 gün ıslatma, toprak ısınınca 2–2,5 cm derinliğe ekim, 6–12 günde çimlenme ve iki günde bir körpe toplama bilgisi."
+ },
+ "arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet": {
+  "metab": "Arzuman Nasuhi F1 Sırık Hıyar Tohumu 10 Adet",
+  "meta": "Arzuman Nasuhi F1 Sırık Hıyar Tohumu (10 Adet): toprak 11 °C'yi geçince ekim, 2,5–3 cm derinlik, destek kurma ve ekimden 55–70 günde hasat bilgisi."
+ },
+ "arzuman-selen-f1-oturak-hiyar-tohumu": {
+  "metab": "Arzuman Selen F1 Oturak Hıyar Tohumu",
+  "meta": "Arzuman Selen F1 (Oturak) Hıyar Tohumu: destek istemeyen oturak çeşit. Son dondan bir hafta sonra 2,5–3 cm derine ekilir, 55–70 günde hasat."
+ },
+ "cilek-yetistirme-seti": {
+  "metab": "Çilek Yetiştirme Seti | Tohumdan Fideye",
+  "meta": "Çilek Yetiştirme Seti: Arzuman Çilek Tohumu (100 Adet) ve HG Çilek Toprağı 20 Lt. Yüzey ekimi, fide yetiştirme ve saksıya şaşırtma adımlarıyla."
+ },
+ "altinvadi-toros-maydanozu-tohumu-10-gr": {
+  "metab": "Altınvadi Toros Maydanozu Tohumu 10 Gr",
+  "meta": "Altınvadi Toros Maydanozu Tohumu 10 Gr: 14–21 günde yavaş çimlenme, tohumu ıslatma, eylül–ekim kış ekimi ve 70–90 günde ilk kesim ile sürekli hasat."
+ },
+ "altinvadi-findik-turpu-tohumu-toros-kirmizi": {
+  "metab": "Altınvadi Toros Kırmızı Fındık Turpu Tohumu",
+  "meta": "Altınvadi Fındık Turpu Tohumu (Toros Kırmızı): ağustostan mayısa 15 gün arayla ekim, 3–8 günde çimlenme ve 3–4 haftada hasat için ekim rehberi."
+ },
+ "altinvadi-roka-tohumu-toros-iri-yaprak": {
+  "metab": "Altınvadi Toros İri Yaprak Roka Tohumu",
+  "meta": "Altınvadi Roka Tohumu (Toros İri Yaprak): mart–haziran ve sonbaharda 0,5 cm derine ekilir. Sıra aralığı, kademeli ekim, sulama ve kesim bilgisi."
+ },
+ "altinvadi-tere-tohumu-10-gr": {
+  "metab": "Altınvadi Tere Tohumu 10 Gr | Ekim ve Bakım",
+  "meta": "Altınvadi Tere Tohumu 10 gr: hızlı büyüyen serin iklim yeşilliği. Mart–haziran ve eylülde 0,5 cm derinliğe ekim, sıra arası 15–20 cm, kademeli ekim."
+ },
+ "altinvadi-arapsaci-marul-tohumu-kivircik": {
+  "metab": "Altınvadi Arapsaçı Kıvırcık Marul Tohumu",
+  "meta": "Altınvadi Arapsaçı Marul Tohumu (Kıvırcık): ilkbahar ve sonbahar ekimi, 0,5–1 cm derinlik, 6–10 günde çimlenme ve dıştan yaprak koparma ile hasat."
+ },
+ "altinvadi-dereotu-tohumu-10-gr": {
+  "metab": "Altınvadi Dereotu Tohumu 10 Gr",
+  "meta": "Altınvadi Dereotu Tohumu 10 Gr: mart–nisanda saksıya ya da bahçeye yüzeysel ekim, çimlenmeme nedenleri ve yaprak ile tohum kullanımı bilgisi."
+ },
+ "altinvadi-cin-turpu-tohumu-5-gr": {
+  "metab": "Altınvadi Çin Turpu Tohumu 5 Gr",
+  "meta": "Altınvadi Çin Turpu Tohumu 5 Gr: kışlık iri turp, temmuz–ağustosta 1,5–2 cm derine ekilir, 3–8 günde çimlenir, yaklaşık 3 ayda hasat edilir."
+ },
+ "altinvadi-renkli-havuc-tohumu-5-gr": {
+  "metab": "Altınvadi Renkli Havuç Tohumu 5 Gr",
+  "meta": "Altınvadi Renkli Havuç Tohumu 5 gr: farklı renkli kökler. Mart–nisanda 1–1,5 cm ekim, 10–20 günde çimlenme, seyreltme ve 70–120 günde hasat bilgisi."
+ },
+ "altinvadi-japon-beyazi-turp-tohumu": {
+  "metab": "Altınvadi Japon Beyazı Turp Tohumu",
+  "meta": "Altınvadi Japon Beyazı Turp Tohumu: temmuz–ağustos ekimi, 1,5–2 cm derinlik, 3–8 günde çimlenme, 10–20 cm seyreltme ve yaklaşık 3 ayda hasat bilgisi."
+ },
+ "altinvadi-ispanak-tohumu-10-gr": {
+  "metab": "Altınvadi Ispanak Tohumu 10 Gr",
+  "meta": "Altınvadi Ispanak Tohumu 10 Gr: ekim ayında sonbahar ekimi, 1–3 cm derinlik, 5–10 günde çimlenme ve ekimden 35–50 gün sonra yaprak hasadı bilgisi."
+ },
+ "altinvadi-bezelye-tohumu-25-gr": {
+  "metab": "Altınvadi Bezelye Tohumu 25 Gr",
+  "meta": "Altınvadi Bezelye Tohumu 25 Gr: ılık bölgelerde ekim–kasım, soğuk bölgelerde şubat–mart ekimi. 3–5 cm derinlik, ocak aralığı, destek ve hasat bilgisi."
+ },
+ "altinvadi-toros-kirmizisi-turp-tohumu": {
+  "metab": "Altınvadi Toros Kırmızısı Turp Tohumu",
+  "meta": "Altınvadi Toros Kırmızısı Turp Tohumu: kırmızı kabuklu turp. 1,5–2 cm ekim, 3–8 günde çıkış, 15 gün arayla kademeli ekim ve ılıman-iç bölge farkı."
+ },
+ "eylul-ayi-sebze-tohumu-seti-kislik-tohum": {
+  "metab": "Eylül Ayı Kışlık Sebze Tohumu Seti 8 Çeşit",
+  "meta": "Eylül Ayı Sebze Tohumu Seti – 8 Çeşit Kışlık Sebze Tohumu: ıspanak, marul, roka, tere, turp, maydanoz, pazı ve bezelye ile doğrudan ekim planı."
+ },
+ "ekim-ayi-sebze-tohumu-seti-6-cesit-kislik-tohum": {
+  "metab": "Ekim Ayı Kışlık Sebze Tohumu Seti 6 Çeşit",
+  "meta": "Ekim Ayı Sebze Tohumu Seti – 6 Çeşit Kışlık Sebze Tohumu: ıspanak, tere, roka, marul, fındık turpu ve bezelye için ekim derinliği ve sıra bilgisi."
+ },
+ "altinvadi-kuskonmaz-tohumu-10-adet": {
+  "metab": "Altınvadi Kuşkonmaz Tohumu 10 Adet",
+  "meta": "Altınvadi Kuşkonmaz Tohumu, 10 adet: çok yıllık sebze. 12–24 saat suda bekletilip ilkbahar başında ekilir; toprak isteği ve 2.–3. yıl hasat bilgisi."
+ },
+ "hg-bol-verimli-sebze-topragi": {
+  "metab": "HG Premium Sebze Yetiştirme Toprağı",
+  "meta": "Saksı, bahçe yatağı ve balkonda sebze yetiştirmek için nem tutan, besleyici premium sebze toprağı. 5, 10, 20, 40 litre."
+ },
+ "hg-cilek-topragi": {
+  "metab": "HG Çilek Toprağı | Saksı ve Bahçe İçin",
+  "meta": "Çilek için iyi süzülen ve nemi dengeli tutan özel toprak karışımı. Saksı, balkon, bahçe ve sera yetiştiriciliği için."
+ },
+ "hasturk-sivi-solucan-gubresi": {
+  "metab": "HasTürk Sıvı Solucan Gübresi | 250 ml–25 L",
+  "meta": "Sulama suyuna karıştırılarak ya da yapraktan uygulanan organik sıvı solucan gübresi. 250 ml ile 25 litre arası."
+ },
+ "hg-premium-fide-topragi": {
+  "metab": "Premium Fide Toprağı | Tohum Çimlendirme",
+  "meta": "Vermikülitli, solucan gübreli hafif fide toprağı. Viyolde tohum çimlendirme ve fide şaşırtma için; 5–40 litre seçenekleri."
+ },
+ "hg-fide-topragi": {
+  "metab": "Fide Toprağı | Tohum ve Genç Fide İçin",
+  "meta": "Tohum çimlendirme ve genç fide dönemi için solucan gübresi, leonardit ve orman toprağı içeren fide toprağı. 5, 10, 20, 40 litre."
+ },
+ "fide-sasirtma-topragi": {
+  "metab": "Fide Şaşırtma Toprağı | Viyolden Saksıya",
+  "meta": "Fideyi viyolden saksıya aktarırken kullanılan havadar şaşırtma toprağı. Torf, cocopeat, perlit ve vermikülit içerir."
+ },
+ "klasmann-potgrond-h-70-litre-ithal-fide-torfu": {
+  "metab": "Klasmann Potgrond H 70 L İthal Fide Torfu",
+  "meta": "Viyolde tohum ekimi ve fide yetiştiriciliği için kullanıma hazır ithal Klasmann Potgrond H torf, 70 litre."
+ },
+ "solucan-gubreli-sebze-topragi": {
+  "metab": "HG Organik Sebze Yetiştirme Toprağı",
+  "meta": "Saksıda ve yatakta sebze yetiştirmek için solucan gübreli, leonarditli organik toprak. 5–40 litre seçenekleri."
+ },
+ "hg-aromatik-bitkiler-icin-saksi-topragi": {
+  "metab": "HG Aromatik Bitkiler İçin Saksı Toprağı",
+  "meta": "Fesleğen, nane, maydanoz ve kekik gibi mutfak bitkileri için yumuşak, havadar saksı toprağı. 5–40 litre."
+ },
+ "hindistan-cevizi-torfu-tablet-cocopeat-12-adet": {
+  "metab": "Hindistan Cevizi Torfu Tablet 12 Adet",
+  "meta": "Suda şişen hindistan cevizi torfu tablet, 12 adet. Tohum çimlendirmek için pratik, temiz ve hazır ortam."
+ },
+ "kullanima-hazir-cocopeat-torfu": {
+  "metab": "Kullanıma Hazır Cocopeat Torfu | Yıkanmış",
+  "meta": "Yıkanmış, kullanıma hazır hindistan cevizi torfu. Tohum çimlendirme, fide ve toprak karışımları için 5, 10, 20 litre."
+ },
+ "cocopeat-hindistan-cevizi-torfu-5-kg": {
+  "metab": "Sıkıştırılmış Cocopeat Blok 4-5 Kg / 65 Lt",
+  "meta": "Suyla açıldığında yaklaşık 65 litre olan sıkıştırılmış hindistan cevizi torfu blok. Fide, sera ve toprak karışımları için."
+ },
+ "tarim-perliti": {
+  "metab": "HG Tarım Perliti | Drenaj ve Havalandırma",
+  "meta": "Toprağı hafifleten ve süzülmeyi artıran tarım perliti. Fide, çimlendirme ve saksı karışımları için 5–40 litre."
+ },
+ "hg-vermikulit": {
+  "metab": "HG Vermikülit | Tohum Çimlendirme ve Fide",
+  "meta": "Suyu tutup yavaş veren hafif vermikülit. Tohum örtüsü, çimlendirme ve fide karışımları için 5, 10, 20, 40 litre."
+ },
+ "leonardit-organik-toprak-duzenleyici": {
+  "metab": "Leonardit Organik Toprak Düzenleyici",
+  "meta": "Hümik içeriği yüksek doğal leonardit. Bahçe, sebze yatağı ve saksı topraklarının yapısını iyileştirmek için 5, 10, 20 litre."
+ },
+ "hasturk-kati-solucan-gubresi": {
+  "metab": "HasTürk Solucan Gübresi | Organik, 1–20 Kg",
+  "meta": "Kırmızı Kaliforniya solucanlarından elde edilen organik katı solucan gübresi. Sebze, fide ve saksı için 1 kg ile 20 kg arası."
+ },
+ "guzelbahce-ithal-torf-genel-kullanim": {
+  "metab": "Güzelbahçe İthal Torf Genel Kullanım",
+  "meta": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım. 5, 10, 20, 40 litre."
+ },
+ "hg-asidik-torf": {
+  "metab": "HG Asidik Torf | Asit Seven Bitkiler İçin",
+  "meta": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır. 5, 10, 20, 40 litre seçenekleri."
+ },
+ "hg-ham-torf": {
+  "metab": "HG Ham Torf | Katkısız, 5–50 Litre",
+  "meta": "Katkısız doğal ham torf. Saksı ve bahçe toprağına %20–40 karıştırılır; su tutmayı artırır, killi toprağı gevşetir. 5, 10, 20, 40, 50 litre."
+ },
+ "qts-ithal-sphagnum-ham-torf-220-lt-0-25mm": {
+  "metab": "QTS İthal Sphagnum Ham Torf 220 Lt 0–25 mm",
+  "meta": "Beyaz sphagnum ham torf, 0–25 mm, pH 5,5–6,5. Perlit ve vermikülitle kendi fide ve saksı karışımını hazırlamak için 220 litrelik balya."
+ },
+ "biochar-mese-odunu-bazli-karbon-toprak-duzenleyici": {
+  "metab": "Biochar Meşe Odunu Toprak Düzenleyici",
+  "meta": "Meşe odunundan piroliz ile elde edilen biyoçar. %90 organik madde, 0–6 mm, pH 9,5; su ve besin tutar. Şarj edilmeden gelir. 1 ve 5 litre."
+ },
+ "hg-kil-bilyesi": {
+  "metab": "HG Kil Bilyesi | Hidroponik ve Saksı Drenajı",
+  "meta": "Pişirilmiş doğal kilden gözenekli kil bilyesi. pH nötr; hidroponik ortam, saksı ve bahçe yatağı tabanında drenaj için. 5, 10, 20 litre."
+ },
+ "kalin-tarim-perliti": {
+  "metab": "Kalın Tarım Perliti 1–3 mm | 40 ve 200 Litre",
+  "meta": "İri taneli 1–3 mm tarım perliti. Torf ve cocopeat karışımında havalanma ve drenaj sağlar, killi toprağı gevşetir. 40 ve 200 litre ambalaj."
+ },
+ "hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt": {
+  "metab": "HG Cocopeat Blok Solucan Gübreli 4-5 Kg",
+  "meta": "Blok başına 100 ml sıvı solucan gübresi verilmiş cocopeat. 4–5 kg blok suyla yaklaşık 60–65 litreye açılır; fide, saksı ve sebze için."
+ },
+ "hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt": {
+  "metab": "HG Cocopeat Blok Hümik Asitli 4-5 Kg",
+  "meta": "Hümik asit emdirilmiş sıkıştırılmış cocopeat. 4–5 kg blok yaklaşık 65 litreye açılır; sebze, çiçek, meyve ve sera yetiştiriciliği için."
+ },
+ "4lu-sikistirilmis-cocopeat-kokopit-blok-20-kg-260-litre": {
+  "metab": "4'lü Cocopeat (Kokopit) Blok 20 Kg / 260 Lt",
+  "meta": "Dört adet sıkıştırılmış cocopeat bloğu; her biri suyla yaklaşık 65 litreye açılır. pH 5,8–6,8, EC < 0,6; fide, sera ve saksı için 260 litre."
+ },
+ "coco-husk-chips-blok-5-kg": {
+  "metab": "HG Coco Husk Chips Blok 5 Kg | Orkide İçin",
+  "meta": "Hindistan cevizi kabuğu parçalarından 5 kg blok; suyla yaklaşık 55 litreye açılır. pH 5,5–6,5; orkide, saksı drenajı ve malç için kullanılır."
+ },
+ "hasturk-humix-sivi-humik-asit": {
+  "metab": "HasTürk Hümix Sıvı Hümik Asit | 250 ml–25 L",
+  "meta": "Sıvı hümik asit nedir, nasıl kullanılır? Damla sulama ve toprak uygulamasına uygun Hümix; sebze, meyve, sera ve saksı için 250 ml–25 L."
+ },
+ "kati-solucan-gubresi-20-kg": {
+  "metab": "HasTürk Katı Solucan Gübresi 20 Kg",
+  "meta": "Katı solucan gübresi toprağa organik madde katar, su tutmayı artırır. Koku yapmaz, ot tohumu içermez; bahçe, sera ve tarla için 20 kg."
+ },
+ "yaban-mersini-ve-ortanca-topragi": {
+  "metab": "Yaban Mersini ve Ortanca Toprağı",
+  "meta": "Yaban mersini ve mavi ortanca için kullanıma hazır asidik toprak karışımı. Cocopeat, perlit, leonardit ve solucan gübresi içerir; açelya ve kamelyaya da uygun."
+ },
+ "hg-narenciye-topragi": {
+  "metab": "HG Narenciye Toprağı | Mandalina, Portakal",
+  "meta": "Mandalina, portakal ve greyfurt için pH 6.0–6.5 hafif asidik narenciye toprağı. Leonardit, solucan gübresi, perlit ve cocopeat içerir."
+ },
+ "limon-agaci-topragi-ozel-organik-karisim": {
+  "metab": "Limon Ağacı Toprağı | Saksıda Limon İçin",
+  "meta": "Saksıda limon ağacı hangi toprağı ister? Süzek, nem tutan, leonardit ve solucan gübreli organik karışım. 5, 10, 20 ve 40 litre seçenekleri."
+ },
+ "ortanca-bogurtlen-acelya-topragi": {
+  "metab": "HG Asit Seven Bitkiler İçin Organik Torf",
+  "meta": "Böğürtlen, gardenya, açelya ve kamelya için asidik torf karışımı: %40 sphagnum torf, %40 cocopeat, %10 perlit, %10 solucan gübresi."
+ },
+ "aronya-bitkisi-topragi-ozel-asidik-torf-karisimi": {
+  "metab": "HG Aronya Toprağı | Asidik Karışım",
+  "meta": "Aronya pH 5.0–6.5 toprak ister. %55 asidik torf, %20 perlit, %15 orman toprağı, %10 solucan gübresi; bahçe çukuru ve saksı için."
+ },
+ "hg-zeytin-agaci-topragi": {
+  "metab": "HG Zeytin Ağacı Toprağı | Saksı İçin",
+  "meta": "Saksıda zeytin için süzek toprak: %35 orman toprağı, %30 kırmızı pomza, torf, cocopeat ve solucan gübresi. Kök çürümesini önlemeye yardım eder."
+ },
+ "hg-avokado-topragi-ozel-karisim": {
+  "metab": "HG Avokado Toprağı | Süzek Saksı Karışımı",
+  "meta": "Avokado kök çürümesine duyarlıdır. Pomza, perlit, torf, cocopeat ve solucan gübreli süzek avokado toprağı; çekirdekten fidana saksı için."
+ },
+ "hg-kumkuat-kamkat-topragi-ozel-karisim": {
+  "metab": "HG Kumkuat (Kamkat) Toprağı | Saksı İçin",
+  "meta": "Saksıda kumkuat için 8 bileşenli toprak: torf, orman toprağı, leonardit, solucan gübresi, cocopeat, pomza, perlit ve vermikülit."
+ },
+ "trabzon-hurmasi-cennet-hurmasi-topragi": {
+  "metab": "HG Trabzon Hurması Toprağı | Cennet Hurması",
+  "meta": "Trabzon hurması pH 6.0–7.0, süzek toprak ister. %40 orman toprağı, torf, pomza, cocopeat ve solucan gübresi; saksı ve dikim çukuru için."
+ },
+ "hg-fidan-topragi": {
+  "metab": "HG Fidan Toprağı | Fidan Dikimi İçin",
+  "meta": "Fidan dikimi için orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren karışım. Kök tutunmasını destekler; 5, 10, 20 ve 40 litre."
+ },
+ "hg-gul-topragi-gullere-ozel-toprak-karisimi": {
+  "metab": "HG Gül Toprağı | Saksı ve Bahçe Gülleri",
+  "meta": "Güller için %35 torf, %20 cocopeat, %20 perlit, %15 solucan gübresi ve %10 leonardit içeren hazır toprak. Saksı ve bahçe güllerinde kullanılır."
+ },
+ "genel-saksi-topragi-ozel-karisim": {
+  "metab": "Genel Saksı Toprağı | Çok Amaçlı Karışım",
+  "meta": "Salon bitkisi, balkon çiçeği ve sebze fidesi için tek karışım. Solucan gübresi, leonardit, orman toprağı, cocopeat ve perlit içerir; 5–40 litre."
+ },
+ "organik-toprak": {
+  "metab": "Organik Toprak | Saksı ve Bahçe İçin",
+  "meta": "Solucan gübresi, leonardit ve orman toprağından oluşan organik toprak. Ana toprak olarak ya da eski saksı toprağını yenilemek için kullanılır."
+ },
+ "dogal-orman-topragi-humuslu": {
+  "metab": "Doğal Orman Toprağı | Istranca, Humuslu",
+  "meta": "Kırklareli Istranca ormanlarından humuslu doğal orman toprağı. Kimyasal gübre içermez; saksı, bahçe ve çim alanında kullanılır. 5–40 litre."
+ },
+ "hg-cicek-topragi": {
+  "metab": "HG Çiçek Toprağı | Salon ve Süs Bitkileri",
+  "meta": "Salon ve süs bitkileri için torf tabanlı çiçek toprağı. Cocopeat nemi tutar, perlit drenaj sağlar; solucan gübresi ve leonardit içerir."
+ },
+ "kaktus-ve-sukulent-topragi": {
+  "metab": "HG Kaktüs ve Sukulent Toprağı | Hızlı Süzülen",
+  "meta": "Kaktüs ve sukulentler için pomza ve perlit ağırlıklı, hızlı süzülen toprak. Kök çürümesi riskini azaltır; aloe, echeveria, haworthia için."
+ },
+ "akilli-toprak-organik-bitki-topragi": {
+  "metab": "HG Akıllı Bitki ve Saksı Toprağı | Organik",
+  "meta": "Humuslu orman toprağı, solucan gübresi, leonardit, torf ve perlit içeren organik saksı toprağı. Süs bitkisi, sebze ve meyve ağacı için."
+ },
+ "hg-safran-topragi": {
+  "metab": "HG Safran Toprağı | Safran Soğanı Dikimi",
+  "meta": "Safran soğanı için pomza, perlit ve torf ağırlıklı süzek toprak. Soğan çürümesi riskini azaltır; saksı ve yükseltilmiş yatakta kullanılır."
+ },
+ "sardunya-pelargonium-cicegi-topragi": {
+  "metab": "HG Sardunya (Pelargonium) Çiçeği Toprağı",
+  "meta": "Balkon sardunyaları için torf, cocopeat, perlit, solucan gübresi ve leonardit içeren toprak. Kök çürümesi riskini azaltan süzek yapıdadır."
+ },
+ "hg-begonvil-topragi": {
+  "metab": "HG Begonvil Toprağı | Saksı Karışımı",
+  "meta": "Begonvil için pomza ve kalın perlitli, hafif asidik (pH 5,5–6,5) saksı toprağı. Sıkışmayan iri dokusu kök çürümesi riskini azaltır."
+ },
+ "ithal-premium-torf-genel-kullanim---40-lt": {
+  "metab": "İthal Premium Torf 40 Lt | Genel Kullanım",
+  "meta": "Perlit, cocopeat ve vermikülitle harmanlanmış ithal torf. Saksı, sera, fide ve bahçe için katkısız kullanılır; nemi tutar, havadar kalır. 40 litre."
+ },
+ "hg-monstera-deve-tabani-topragi": {
+  "metab": "HG Monstera Deve Tabanı Toprağı | 8 Bileşen",
+  "meta": "Deve tabanı için pomza, perlit ve vermikülitli 8 bileşenli toprak. Kalın kökleri havadar tutar, suyu birikmeden süzer; saksı değişimine hazır."
+ },
+ "hg-4lu-bitki-yetistirme-seti": {
+  "metab": "HG 4'lü Bitki Yetiştirme Seti",
+  "meta": "20 L torf, 10 L perlit, 5 L leonardit ve 5 kg solucan gübresinden oluşan set. Saksı ve yatak için kendi toprak karışımınızı oranlayarak hazırlayın."
+ },
+ "hg-menekse-topragi": {
+  "metab": "HG Menekşe Toprağı | Afrika Menekşesi İçin",
+  "meta": "Afrika menekşesinin ince kökleri için sphagnum torf, cocopeat ve perlitli hafif toprak. Saksı değişimi ve yaprak çeliğiyle çoğaltmada kullanılır."
+ },
+ "mezar-topragi-perlit-ve-solucan-gubresi-karisimli": {
+  "metab": "HG Mezar Toprağı | Üst Katman İçin",
+  "meta": "Elenmiş orman toprağı, perlit ve solucan gübresiyle hazırlanmış mezar toprağı. 5–10 cm üst katman olarak serilir; 5, 10, 20 ve 40 litre seçenekleri."
+ },
+ "kaktus-ve-sukulent-bakim-seti-20l-toprak-bitki-besini": {
+  "metab": "Kaktüs ve Sukulent Bakım Seti 20 Lt",
+  "meta": "20 litre pomzalı kaktüs ve sukulent toprağı ile konsantre sıvı bitki besini bir arada. Saksı değişimi ve ayda bir besleme için aloe, echeveria, lithops."
+ },
+ "limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi": {
+  "metab": "Limon Ağacı Bakım Seti | 20 Lt ve 500 ml",
+  "meta": "Saksıda limon için 20 litre özel toprak ve 500 ml sıvı solucan gübresi. Dikimde toprak, büyüme döneminde 15–21 günde bir sıvı besleme yapılır."
+ },
+ "lotus-nilufer-cicegi-topragi": {
+  "metab": "HG Lotus Nilüfer Çiçeği Toprağı | Su Bitkisi",
+  "meta": "Lotus ve nilüfer için torf, bentonit ve solucan gübreli su bitkisi toprağı. Hamur kıvamında hazırlanıp suya indirilir; 5, 10, 20 ve 40 litre."
+ },
+ "hg-bonsai-saksi-topragi": {
+  "metab": "HG Bonsai Saksı Toprağı | İri Gözenekli",
+  "meta": "Bonsai saksıları için %40 pomza, %20 kalın perlitli iri gözenekli toprak. Su birikmez, yapı çökmez; ficus, zeytin ve akçaağaç bonsailerinde kullanılır."
+ },
+ "areka-palmiyesi-topragi": {
+  "metab": "HG Areka Palmiyesi Toprağı | Saksı İçin",
+  "meta": "Areka palmiyesi için torf ve cocopeat ağırlıklı, perlitle süzülen saksı toprağı. Yaprak ucu kurumasını tetikleyen kuruluğu azaltır; ev ve ofis için."
+ },
+ "hg-salon-sarmasigi-topragi": {
+  "metab": "HG Salon Sarmaşığı Toprağı | Asma Saksı İçin",
+  "meta": "Asma saksı ve sarkan bitkiler için sphagnum torf, cocopeat ve perlitli hafif toprak. Çabuk kurumayı geciktirir, sıkışmaz; salon sarmaşığı için."
+ },
+ "hg-cin-para-cicegi-pilea-saksi-topragi": {
+  "metab": "HG Çin Para Çiçeği (Pilea) Saksı Toprağı",
+  "meta": "Çin para çiçeği (Pilea) için %40 sphagnum torf, perlit ve az solucan gübreli hafif toprak. Sığ köklerde su birikmesini azaltır; masaüstü saksılar için."
+ },
+ "bitki-torfu-20-lt": {
+  "metab": "Yurtşah Bitki Torfu 20 Lt | Saksı Değişimi",
+  "meta": "İç ve dış mekân bitkileri için torf bazlı yetiştirme ortamı. Saksı değişiminde doğrudan ya da bahçe toprağına karıştırılarak kullanılır; 20 litre."
+ },
+ "dogal-tas-podima-beyaz-tamburlu-tas-25-40-mm": {
+  "metab": "Doğal Podima Beyaz Tamburlu Taş 25-40 mm",
+  "meta": "25–40 mm yuvarlatılmış beyaz podima taşı. Bahçe yolu, ağaç dibi ve saksı üstüne harçsız serilir; çabuk kurur, temizliği kolay dekoratif kaplama."
+ },
+ "hg-ataturk-cicegi-topragi": {
+  "metab": "HG Atatürk Çiçeği Toprağı | Noel Yıldızı",
+  "meta": "Atatürk çiçeği için sphagnum torf ve kalın perlitli süzek saksı toprağı. Kök çürümesi ve yaprak dökümüne karşı; 5, 10, 20 ve 40 litre seçenekleri."
+ },
+ "bitki-topragi-ozel-karisim-20-lt": {
+  "metab": "Bitki Toprağı Özel Karışım 40 Lt",
+  "meta": "İthal torf ve funda toprağından hazırlanmış, perlitle gevşetilmiş dikim harcı. Saksı bitkisi, çiçek ve sebze dikimi ile toprak yenilemede kullanılır."
+ },
+ "tarim-perliti-200-lt": {
+  "metab": "İnce Tarım Perliti 0,5–2 mm 200 Litre",
+  "meta": "0,5–2 mm ince tarım perliti, 200 litre. Fide ve çelik harcına %20–30 oranında katılır; saksı tabanında drenaj katmanı olarak da kullanılır."
+ },
+ "bahce-topragi-canlandirma-seti": {
+  "metab": "Bahçe Toprağı Canlandırma Seti",
+  "meta": "80 kg katı solucan gübresi, 40 litre toz leonardit ve 200 litre iri perlitten oluşan set. Sebze yatağı, çim ve meyve ağacı toprağını yenilemek için."
+ },
+ "pasa-kilici-sansevieria-topragi": {
+  "metab": "HG Paşa Kılıcı (Sansevieria) Toprağı",
+  "meta": "Pomza ve perlit ağırlıklı, suyu çabuk bırakan paşa kılıcı toprağı. Sphagnum torf, cocopeat ve leonardit içerir; 5, 10, 20 ve 40 litre seçenekleri."
+ },
+ "cocopeat-ve-tarim-perliti-avantaj-paketi": {
+  "metab": "Cocopeat ve Tarım Perliti Avantaj Paketi",
+  "meta": "6 sıkıştırılmış cocopeat bloğu ve 200 litre tarım perliti. Tohum çimlendirme, fide, çilek ve sebze yatağı için kendi harcınızı hazırlayın."
+ },
+ "kaktus-sukulent-3lu-dikim-bakim-seti": {
+  "metab": "Kaktüs ve Sukulent 3'lü Dikim ve Bakım Seti",
+  "meta": "20 litre kaktüs ve sukulent toprağı, sıvı bitki besini ve kürekli dikim takımı bir arada. Saksı değişimi ve sukulent bakımı için hazırlanmış set."
+ },
+ "orkide-topragi-besini-bakim-seti": {
+  "metab": "Orkide Bakım Seti | Saksı Değişimi İçin",
+  "meta": "2,5 litre orkide harcı, konsantre orkide besini ve 250 ml sıvı solucan gübresi. Phalaenopsis ve diğer orkidelerde saksı değişimi ve bakım için."
+ },
+ "salon-bitkilerine-ozel-toprak-karisimi": {
+  "metab": "HG Salon Bitkilerine Özel Toprak Karışımı",
+  "meta": "%35 torf, %30 cocopeat, %15 perlit, %10 pomza ve %10 solucan gübresi. Monstera, pothos, ficus ve diğer salon bitkileri için saksı toprağı."
+ },
+ "hg-benjamin-saksi-topragi": {
+  "metab": "HG Benjamin Saksı Toprağı | Ficus İçin",
+  "meta": "Sphagnum torf, cocopeat, perlit, leonardit ve solucan gübreli benjamin toprağı. Nemi dengeli, çamurlaşmayan yapı; Ficus türleri için 5–40 litre."
+ },
+ "hg-dua-cicegi-saksi-topragi": {
+  "metab": "HG Dua Çiçeği Toprağı | Calathea, Maranta",
+  "meta": "Calathea ve Maranta için %40 torflu, perlitle havalandırılmış dua çiçeği toprağı. Nemi korur, suyu tabanda biriktirmez; 5, 10, 20, 40 litre."
+ },
+ "hg-starlice-cennet-kusu-topragi": {
+  "metab": "HG Starliçe & Cennet Kuşu Toprağı",
+  "meta": "Strelitzia reginae ve nicolai için perlitli, büyük saksıda sıkışmayan toprak. Torf, cocopeat, solucan gübresi ve leonardit içerir; 5–40 litre."
+ },
+ "hg-fil-kulagi-topragi": {
+  "metab": "HG Fil Kulağı Toprağı | Alocasia, Colocasia",
+  "meta": "Alocasia ve Colocasia için nemli kalan ama çamurlaşmayan fil kulağı toprağı. %40 torf, %25 cocopeat, %20 perlit içerir; 5, 10, 20, 40 litre."
+ },
+ "bitki-torfu-5-lt": {
+  "metab": "Yurtşah Bitki Torfu 5 Lt | Saksı Tazeleme",
+  "meta": "Yurtşah torf bazlı yetiştirme ortamı, 5 litre. Salon ve balkon bitkilerinde saksı değişimi, küçük dikim ve yorulmuş saksı toprağını tazelemek için kullanılır."
+ },
+ "premium-ithal-torf-vermikulitli-ozel-karisim": {
+  "metab": "Premium İthal Torf | Vermikülitli Karışım",
+  "meta": "Torf, vermikülit, cocopeat ve perlitten hazırlanmış, kokusuz yetiştirme ortamı. Tohum, fide, salon bitkisi ve sera için; 5, 10, 20 ve 40 litre."
+ },
+ "hg-ejder-agaci-topragi": {
+  "metab": "HG Ejder Ağacı Toprağı | Dracaena İçin",
+  "meta": "Kalın perlitli, suyu tabanda tutmayan ejder ağacı toprağı. Sphagnum torf, cocopeat, solucan gübresi ve leonardit içerir; Dracaena için 5–40 litre."
+ },
+ "dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm": {
+  "metab": "Doğal Podima Beyaz Tamburlu Taş 15-25 mm",
+  "meta": "Kenarları yuvarlatılmış 15–25 mm beyaz doğal taş. Bahçe yolu, avlu ve peyzaj zemininde dolgusuz serilir; ıslandıktan sonra çabuk kurur."
+ },
+ "yuka-yucca-topragi-ozel-karisim": {
+  "metab": "Yuka (Yucca) Toprağı Özel Karışım",
+  "meta": "Yuka için pomza ve perlitli süzek saksı toprağı. Torf, cocopeat, leonardit ve solucan gübresi içerir; suyun saksı dibinde birikmesini önler."
+ },
+ "hg-aloe-vera-topragi": {
+  "metab": "HG Aloe Vera Toprağı | Süzek Saksı Karışımı",
+  "meta": "Aloe vera için orman toprağı, pomza ve perlitli hızlı süzülen saksı toprağı. Torf, leonardit ve solucan gübresi içerir. 5, 10, 20, 40 litre."
+ },
+ "kaucuk-agaci-topragi": {
+  "metab": "HG Kauçuk Ağacı Toprağı | Ficus Elastica",
+  "meta": "Ficus elastica için pomza ve perlitli drenajlı saksı toprağı. Torf ve cocopeat nemi korur, solucan gübresi besin verir. 5, 10, 20, 40 litre."
+ },
+ "gartengold-orkide-topragi": {
+  "metab": "Gartengold Orkide Toprağı 2,5 Lt | Steril",
+  "meta": "Coco husk, cocopeat, perlit ve vermikülitli steril orkide toprağı. Orkide saksı değişimi, tohum çimlendirme ve köklendirmede kullanılır. 2,5 litre."
+ },
+ "yaban-mersini-bakim-seti-20-lt-toprak-500-ml-solucan-gubresi": {
+  "metab": "Yaban Mersini Bakım Seti | 20 Lt ve 500 ml",
+  "meta": "20 Lt asidik yaban mersini ve ortanca toprağı (pH 4.8–5.2) ile 500 ml sıvı solucan gübresi. Açelya ve kamelya dikimi ve bakımında kullanılır."
+ },
+ "cicek-topragi-bakim-seti": {
+  "metab": "Çiçek Toprağı Bakım Seti | 10 Lt ve 250 ml",
+  "meta": "10 Lt HG Çiçek Toprağı, 250 ml sıvı solucan gübresi ve Florist çiçekli bitki besini bir arada. Saksı değişimi ve düzenli besleme için set."
+ },
+ "baris-cicegi-spathiphyllum-topragi": {
+  "metab": "Barış Çiçeği (Spathiphyllum) Toprağı",
+  "meta": "Barış çiçeği için sphagnum torf ve cocopeat ağırlıklı, perlitli saksı toprağı. Nemi dengeli tutar, suyu biriktirmez. 5, 10, 20, 40 litre."
+ },
+ "hg-difenbahya-saksi-topragi": {
+  "metab": "HG Difenbahya Saksı Toprağı | Dieffenbachia",
+  "meta": "Dieffenbachia'nın hassas kökleri için sphagnum torf, cocopeat ve %20 perlitli hafif saksı toprağı. Çamurlaşmaz, nemi dengeli tutar. 5–40 litre."
+ },
+ "hg-para-agaci-saksi-topragi": {
+  "metab": "HG Para Ağacı Saksı Toprağı | Pachira",
+  "meta": "Pachira aquatica için torf, cocopeat ve %20 perlitli drenajlı saksı toprağı. Gövdede su depolayan para ağacında aşırı ıslaklığı önler. 5–40 litre."
+ },
+ "hg-seflera-schefflera-topragi": {
+  "metab": "HG Şeflera (Schefflera) Toprağı",
+  "meta": "Şeflera için lifli sphagnum torf, cocopeat ve perlitli gevşek saksı toprağı. Sıkışmayı ve suyun dipte birikmesini azaltır. 5, 10, 20, 40 litre."
+ },
+ "hg-antoryum-cicegi-topragi": {
+  "metab": "HG Antoryum Çiçeği Toprağı | Anthurium",
+  "meta": "Anthurium'un hava isteyen kökleri için %35 perlitli, torf ve cocopeatlı saksı toprağı. Nemi korur, suyu hızla süzer. 5, 10, 20, 40 litre."
+ },
+ "canna-hidroton-kil-bilyesi-45-lt": {
+  "metab": "Canna Hidroton Kil Bilyesi 45 Lt",
+  "meta": "CANNA Aqua Clay Pebbles: hidroponik için pH nötr, gözenekli kil bilyesi. Kök bölgesine hava sağlar, saksı drenajında da kullanılır. 45 litre."
+ },
+ "tarim-perliti-100-lt": {
+  "metab": "Tarım Perliti 100 Lt | 0,5–2 mm Granül",
+  "meta": "0,5–2 mm granüllü steril tarım perliti. Fide, çelik ve saksı karışımlarına %20–30 katılır, kök bölgesini havalandırır. 100 litre ambalaj."
+ },
+ "beyaz-lahana-fidesi-6-adet": {
+  "metab": "Beyaz Lahana Fidesi 6 Adet | Yuvarlak Baş",
+  "meta": "Basık yuvarlak baş yapan beyaz lahana fidesi, 6 adet tüplü fide. Ne zaman dikilir, aralık, sulama ve hasat bilgisiyle."
+ },
+ "pak-choi-fidesi-6-adet": {
+  "metab": "Pak Choi Fidesi 6 Adet | Bebek Çin Lahanası",
+  "meta": "Hızlı gelişen pak choi fidesi, 6 adet. Sote ve salata için; saksıda ve bahçede yetişir. Dikim zamanı ve bakım bilgisi."
+ },
+ "cin-lahanasi-fidesi-6-adet": {
+  "metab": "Çin Lahanası Fidesi 6 Adet | Çin Marulu",
+  "meta": "Çin lahanası (Çin marulu) fidesi, 6 adet kök topaklı fide. Salata ve yemek için serin mevsim sebzesi; dikim ve bakım rehberi."
+ },
+ "bruksel-lahanasi-fidesi-6-adet": {
+  "metab": "Brüksel Lahanası Fidesi 6 Adet",
+  "meta": "Gövde boyunca minik başlar veren brüksel lahanası fidesi, 6 adet. Yaz sonu dikimi, bakım ve hasat bilgisi."
+ },
+ "kara-lahana-fidesi-6-adet": {
+  "metab": "Kara Lahana Fidesi 6 Adet | Yaprak Lahanası",
+  "meta": "Karadeniz usulü çorba ve sarma için kara lahana fidesi, 6 adet. Soğuğa dayanıklı; dikim, sulama ve yaprak hasadı bilgisi."
+ },
+ "kirmizi-lahana-fidesi-6-adet": {
+  "metab": "Kırmızı Lahana Fidesi 6 Adet | Mor Lahana",
+  "meta": "Salata ve turşuluk kırmızı (mor) lahana fidesi, 6 adet tüplü fide. Dikim aralığı, sulama ve hasat zamanı bilgisiyle."
+ },
+ "mor-kivircik-lahana-kale-fidesi-6-adet": {
+  "metab": "Mor Kıvırcık Lahana (Kale) Fidesi 6 Adet",
+  "meta": "Soğuğa dayanıklı mor kale fidesi, 6 adet. Salata ve kale cipsi için kıvırcık yapraklar; dikim ve bakım rehberi."
+ },
+ "palmiye-kale-fidesi-dinozor-lahanasi-6-adet": {
+  "metab": "Palmiye Kale Fidesi | Dinozor Lahanası",
+  "meta": "Palmiye kale (dinozor lahanası) fidesi, 6 adet. Uzun, kabarcıklı yapraklar; soğuğa dayanıklı. Dikim ve hasat bilgisi."
+ },
+ "jersey-lahana-fidesi-6-adet": {
+  "metab": "Jersey Lahana Fidesi 6 Adet | Konik Baş",
+  "meta": "Erkenci jersey (konik) lahana fidesi, 6 adet. Küçük bahçe için 1,5–2 kg gevrek başlar. Dikim aralığı ve bakım bilgisi."
+ },
+ "alabas-kohlrabi-fidesi-6-adet": {
+  "metab": "Alabaş (Kohlrabi) Fidesi 6 Adet",
+  "meta": "Alabaş (kohlrabi) fidesi, 6 adet. 2–3 ayda hasat; bahçe ve saksı için. Ne zaman dikilir, nasıl bakılır, ne zaman toplanır."
+ },
+ "karnabahar-fidesi-6-adet": {
+  "metab": "Karnabahar Fidesi 6 Adet | Süt Beyazı Baş",
+  "meta": "Süt beyazı, sıkı baş yapan karnabahar fidesi, 6 adet. 90–95 günde hasat. Dikim aralığı, sulama ve bakım bilgisi."
+ },
+ "brokoli-fidesi-6-adet": {
+  "metab": "Brokoli Fidesi 6 Adet | Yeşil Baş",
+  "meta": "Yeşil başlı brokoli fidesi, 6 adet. Ana baştan sonra yan sürgün verir. Ne zaman dikilir, aralık ve hasat bilgisi."
+ },
+ "erkenci-bordo-brokoli-fidesi-6-adet": {
+  "metab": "Erkenci Bordo Brokoli Fidesi 6 Adet",
+  "meta": "Erkenci bordo (mor) brokoli fidesi, 6 adet. Serin havada hızlı gelişir, yan sürgün verir. Dikim ve bakım rehberi."
+ },
+ "romanesco-piramit-karnabahar-fidesi-6-adet": {
+  "metab": "Romanesco Piramit Karnabahar Fidesi 6 Adet",
+  "meta": "Sarmal piramit başlı romanesco karnabahar fidesi, 6 adet. 75–100 günde hasat. Ne zaman dikilir, nasıl bakılır."
+ },
+ "tatsoi-fidesi-6-adet": {
+  "metab": "Tatsoi Fidesi 6 Adet | Yaprak Hardalı",
+  "meta": "Tatsoi (yaprak hardalı) fidesi, 6 adet. Salata ve sote için parlak yeşil yapraklar. Dikim zamanı ve bakım bilgisi."
+ },
+ "genis-yaprak-pazi-fidesi-6-adet": {
+  "metab": "Geniş Yaprak Pazı Fidesi 6 Adet",
+  "meta": "Geniş yapraklı pazı fidesi, 6 adet. Aynı bitkiden tekrar tekrar yaprak hasadı. İlkbahar ve sonbahar dikimi, bakım bilgisi."
+ },
+ "kirmizi-yaprakli-hardal-otu-fidesi-6-adet": {
+  "metab": "Kırmızı Yapraklı Hardal Otu Fidesi 6 Adet",
+  "meta": "Kırmızı yapraklı hardal otu fidesi, 6 adet. Salataya renk ve hafif acılık katar. Dikim, bakım ve hasat bilgisi."
+ },
+ "kuzu-kulagi-eksi-ot-fidesi-12-adet": {
+  "metab": "Kuzu Kulağı (Ekşi Ot) Fidesi 12 Adet",
+  "meta": "Mayhoş tatlı kuzu kulağı (ekşi ot) fidesi, 12 adet. Salata için ilkbahardan dona kadar yaprak. Dikim ve bakım bilgisi."
+ },
+ "sugarloaf-hindiba-fidesi-6-adet": {
+  "metab": "Sugarloaf Hindiba Fidesi 6 Adet",
+  "meta": "Sugarloaf (şeker somunu) hindiba fidesi, 6 adet. Kış salataları için gevrek baş. Dikim aralığı ve bakım rehberi."
+ },
+ "dev-kivircik-marul-fidesi-12-adet": {
+  "metab": "Dev Kıvırcık Marul Fidesi 12 Adet | İri Baş",
+  "meta": "İri baş yapan erkenci kıvırcık marul fidesi, 12 adet. Sera ve bahçe için; dikim zamanı, aralık ve sulama bilgisi."
+ },
+ "yedikule-marul-fidesi-12-adet": {
+  "metab": "Yedikule Marul Fidesi 12 Adet | Göbek Yapan",
+  "meta": "Geleneksel Yedikule marul fidesi, 12 adet. Gevrek, dik yapraklı göbek marul; soğuğa dayanıklı. Dikim ve bakım bilgisi."
+ },
+ "rhodos-kivircik-hindiba-endive-fidesi-6-adet": {
+  "metab": "Rhodos Kıvırcık Hindiba Fidesi 6 Adet",
+  "meta": "Kıvırcık hindiba (endive) fidesi, 6 adet. Salata için gevrek, hafif acı yapraklar. Dikim zamanı ve bakım rehberi."
+ },
+ "kok-rezene-fidesi-6-adet": {
+  "metab": "Kök Rezene Fidesi 6 Adet | Anason Aromalı",
+  "meta": "Kök rezene fidesi, 6 adet. Anason aromalı, çıtır beyaz soğan yapar. Ne zaman dikilir, aralık ve bakım bilgisi."
+ },
+ "ananas-adacayi-fidesi-6-adet": {
+  "metab": "Ananas Adaçayı Fidesi 6 Adet",
+  "meta": "Ananas kokulu, kırmızı çiçekli adaçayı fidesi, 6 adet. Balkon ve bahçe için aromatik bitki. Dikim ve bakım bilgisi."
+ },
+ "dereotu-fidesi-12-adet": {
+  "metab": "Dereotu Fidesi 12 Adet | Balkon ve Bahçe İçin",
+  "meta": "Dereotu fidesi, 12 adet. Balkon ve bahçe için hızlı başlangıç; soğuğa dayanıklı. Dikim, sulama ve hasat bilgisi."
+ },
+ "kivircik-maydanoz-fidesi-12-adet": {
+  "metab": "Kıvırcık Frenk Maydanoz Fidesi 12 Adet",
+  "meta": "Kıvırcık (frenk) maydanoz fidesi, 12 adet. Kesildikçe yeniden sürer, soğuğa dayanıklı. Saksı ve bahçe için bakım bilgisi."
+ },
+ "cikolata-kokulu-nane-fidesi-6-adet": {
+  "metab": "Çikolata Kokulu Nane Fidesi 6 Adet",
+  "meta": "Çikolata kokulu nane fidesi, 6 adet. Tatlı ve çay için aromatik, çok yıllık nane. Saksıda yetiştirme ve bakım bilgisi."
+ },
+ "genis-yaprak-maydanoz-fidesi-12-adet": {
+  "metab": "Geniş Yaprak Maydanoz Fidesi 12 Adet",
+  "meta": "Düz (geniş) yapraklı maydanoz fidesi, 12 adet. Dikimden 20–35 günde ilk kesim. Saksı ve bahçe için bakım rehberi."
+ },
+ "gul-damlasi-itir-fidesi-6-adet": {
+  "metab": "Gül Damlası Itır Fidesi 6 Adet",
+  "meta": "Gül kokulu ıtır (kokulu sardunya) fidesi, 6 adet. Güneşli balkon ve saksı için. Dikim zamanı ve bakım bilgisi."
+ },
+ "bergamot-kokulu-nane-fidesi-6-adet": {
+  "metab": "Bergamot Kokulu Nane Fidesi 6 Adet",
+  "meta": "Bergamot kokulu nane fidesi, 6 adet. Çay ve içecekler için çok yıllık, soğuğa dayanıklı nane. Dikim ve bakım rehberi."
+ },
+ "greyfurt-kokulu-nane-fidesi-6-adet": {
+  "metab": "Greyfurt Kokulu Nane Fidesi 6 Adet",
+  "meta": "Greyfurt kokulu nane fidesi, 6 adet. İçecek ve salata için ferah narenciye kokusu; çok yıllık. Dikim ve bakım bilgisi."
+ },
+ "kokulu-nane-fidesi-karisik-set-6-adet": {
+  "metab": "Kokulu Nane Fidesi Karışık Set 6 Adet",
+  "meta": "Bergamot, elma ve greyfurt kokulu nane fidesi seti, 6 adet. Çay ve içecekler için üç aroma bir arada. Bakım bilgisi."
+ },
+ "portakal-kokulu-nane-fidesi-6-adet": {
+  "metab": "Portakal Kokulu Nane Fidesi 6 Adet",
+  "meta": "Portakal kokulu nane fidesi, 6 adet. İçecek ve tatlılar için çok yıllık aromatik nane. Saksıda yetiştirme ve bakım."
+ },
+ "altin-pancar-fidesi-6-adet": {
+  "metab": "Altın Pancar Fidesi 6 Adet | Sarı Pancar",
+  "meta": "Tatlı ve leke bırakmayan altın (sarı) pancar fidesi, 6 adet. İlkbahar ve sonbahar dikimi; bakım ve hasat bilgisi."
+ },
+ "mor-taze-sogan-fidesi-6-adet": {
+  "metab": "Mor Taze Soğan Fidesi 6 Adet (Demet)",
+  "meta": "Mor taze soğan fidesi, 6 demet (her demette 5–10 fide). İlkbahar ve sonbahar dikimi; nasıl dikilir, bakım bilgisi."
+ },
+ "nantes-havuc-fidesi-6-adet": {
+  "metab": "Nantes Havuç Fidesi 6 Adet (Demet)",
+  "meta": "Tatlı ve gevrek Nantes havuç fidesi, 6 demet (her demette 5–10 fide). Dikim, toprak ve bakım bilgisi."
+ },
+ "yesil-taze-sogan-fidesi-6-adet": {
+  "metab": "Yeşil Taze Soğan Fidesi 6 Adet (Demet)",
+  "meta": "Yeşil taze soğan fidesi, 6 demet (her demette 5–10 fide). Bahçe ve saksı için; dikim derinliği, aralık ve bakım."
+ },
+ "kuskonmaz-fidesi-6-adet": {
+  "metab": "Kuşkonmaz Fidesi 6 Adet | Çok Yıllık",
+  "meta": "Çok yıllık kuşkonmaz fidesi, 6 adet. Yıllarca ürün veren yatak için; dikim zamanı, toprak ve bakım bilgisi."
+ },
+ "albion-cilek-fidesi-6-adet": {
+  "metab": "Albion Çilek Fidesi 6 Adet | Yediveren",
+  "meta": "Yediveren Albion çilek fidesi, 6 adet tüplü fide. Sezon boyu meyve verir; saksı ve bahçe için dikim ve bakım bilgisi."
+ },
+ "albion-cilek-fidesi-ciceli-12-adet": {
+  "metab": "Albion Çilek Fidesi Çiçekli 12 Adet",
+  "meta": "Çiçekli, meyve vermeye hazır Albion yediveren çilek fidesi, 12 adet. Balkon ve bahçe için dikim ve bakım rehberi."
+ },
+ "albion-cilek-fidesi-ciceli-30-adet": {
+  "metab": "Albion Çilek Fidesi Çiçekli 30 Adet",
+  "meta": "Bahçe ve sera için 30 adet çiçekli Albion yediveren çilek fidesi. Tüplü, kök topaklı; dikim aralığı ve bakım bilgisi."
+ },
+ "kis-sebze-bahcesi-fide-paketi-24-fide": {
+  "metab": "Kış Sebze Bahçesi Fide Paketi 24 Fide",
+  "meta": "Lahana, karnabahar, brokoli ve alabaş: 24 kışlık sebze fidesi tek pakette. Sonbahar dikimi için hazır set."
+ },
+ "salata-bahcesi-fide-paketi-36-fide": {
+  "metab": "Salata Bahçesi Fide Paketi 36 Fide",
+  "meta": "Marul, hindiba ve hardal otu: 36 salata fidesi tek pakette. Sonbahar ve ilkbahar dikimi için hazır set."
+ },
+ "mutfak-yesilligi-fide-paketi-42-fide": {
+  "metab": "Mutfak Yeşilliği Fide Paketi 42 Fide",
+  "meta": "Maydanoz, dereotu ve taze soğan: 42 mutfak yeşilliği fidesi tek pakette. Balkon ve bahçe için hazır set."
+ },
+ "cilek-ve-yesillik-fide-paketi-54-fide": {
+  "metab": "Çilek ve Yeşillik Fide Paketi 54 Fide",
+  "meta": "Çilek, marul ve maydanoz: 54 fide tek pakette. Küçük bahçeyi tek siparişte kurmak için hazır set; dikim bilgisiyle."
+ },
+ "serinova-kaktus-dikim-seti": {
+  "metab": "Serinova Kaktüs Dikim Seti | 4 Parça",
+  "meta": "Serinova Kaktüs Dikim Seti 4 parçadır: toprak kabı, kürek, kök sökücü ve yuva açma aleti. Kaktüs ve sukulent dikimi ile saksı değişiminde kullanılır."
+ },
+ "yuvarlak-vakum-saksi-13-x-10-5-cm": {
+  "metab": "Özka Yuvarlak Vakum Saksı 13 x 10,5 cm",
+  "meta": "Özka vakum saksının ağız çapı 130 mm, derinliği 105 mm, hacmi 900 cc'dir. Fide, çelik, küçük sukulent ve aromatik bitkiler için iç ve dış mekân saksısı."
+ },
+ "yuvarlak-vakum-saksi-13-x-10-5-cm-1": {
+  "metab": "Yuvarlak Vakum Saksı 13 x 10,5 cm 900 cc",
+  "meta": "Özka Yuvarlak Vakum Saksı 13 cm ağız çaplı, 10,5 cm derin ve 900 cc hacimlidir. Fide, aromatik ot ve küçük bitkiler için iç ve dış mekânda kullanılır."
+ },
+ "45-goz-yuvarlak-fide-viyolu": {
+  "metab": "45 Göz Yuvarlak Fide Viyolü | 75 cc Göz",
+  "meta": "45 gözlü yuvarlak fide viyolü: 515 × 325 mm dış ölçü, 50 mm derin ve 75 cc hacimli konik gözler. Kök sarmalını önler, şaşırtmada kök topu bütün kalır."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-108-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:1 60x60 cm",
+  "meta": "No:1 yükseltilmiş sebze yatağı 60×60×30 cm ölçüde ve 108 litre toprak alır. Balkon, teras ve küçük bahçe için modüler plastik kasa; bej ve gri renk."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-153-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:2 85x60 cm",
+  "meta": "No:2 modüler yükseltilmiş sebze yatağı 85×60×30 cm ölçüde ve 153 litre toprak alır. Balkon ve küçük bahçe için plastik gövde, bej ve gri renk seçeneği."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-217-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:3 85x85 cm",
+  "meta": "No:3 yükseltilmiş sebze yatağı 85×85×30 cm ölçüsünde, 217 litre toprak alır ve yaklaşık 0,72 m² ekim alanı sunar. Bej ve gri, modüler plastik gövde."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-198-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:4 110x60 cm",
+  "meta": "No:4 yükseltilmiş sebze yatağı 110x60x30 cm ölçüsündedir, 198 litre toprak alır ve 0,66 m² yer kaplar. Modüler, ek aletsiz kurulur; bej ve gri renkleri var."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-281-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:5 110x85 cm",
+  "meta": "No:5 yükseltilmiş sebze yatağı 110 × 85 × 30 cm ölçüde ve 281 litre toprak alır. Plastik gövde, kutuda montaj seti; uzatma parçalarıyla büyütülebilir."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-357-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:7 140x85 cm",
+  "meta": "No:7 yükseltilmiş sebze yatağı 140×85×30 cm ölçüde, 357 litre toprak alır ve yaklaşık 1,19 m² yer kaplar. Sıralı sebze ekimi için modüler plastik yatak."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-421-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:8 165x85 cm",
+  "meta": "No:8 yükseltilmiş sebze yatağı 165×85×30 cm ölçüde, 421 litre toprak alır ve yaklaşık 1,40 m² ekim alanı sağlar. Modüler plastik gövde, bej ve gri renk."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-363-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:6 110x110 cm",
+  "meta": "No:6 modüler sebze yatağı 110×110×30 cm ölçüsünde, 363 litre toprak alır ve yaklaşık 1,21 m² ekim alanı sağlar. Bej ve gri; uzatma parçasıyla büyür."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-462-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:9 140x110 cm",
+  "meta": "No:9 modüler sebze yatağı 140x110x30 cm ölçüsünde, 462 litre toprak alır ve yaklaşık 1,54 m² ekim alanı sunar. Uzatma parçalarıyla büyütülebilir yapıdadır."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-545-litre": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:10 165x110 cm",
+  "meta": "No:10 bahçe sebze yatağı 165 × 110 × 30 cm ölçüde, 545 litre toprak alır ve yaklaşık 1,82 m² ekim alanı sağlar. Plastik, modüler, aletsiz kurulur."
+ },
+ "yonca-bahce-kulesi-kat-ilavesi-35-cm": {
+  "metab": "Yonca Bahçe Kulesi Kat İlavesi 35 cm",
+  "meta": "Yonca bahçe kulesine takılan 35 cm genişliğinde, 11 cm yüksekliğinde ek kat. Uyumlu sistem 15 kata kadar büyür; tek başına kule olarak kullanılmaz."
+ },
+ "yediveren-bahce-kulesi-kat-ilavesi-55-cm": {
+  "metab": "Yediveren Bahçe Kulesi Kat İlavesi 55 cm",
+  "meta": "Yediveren Kat İlavesi 55 cm genişliktedir ve kuleye 15 cm yükseklik ekler. Yalnız Yediveren kulelerle kullanılır; uyumlu sistem 20 kata kadar yükselir."
+ },
+ "bahce-yatagi-ciceklik-140x35x30cm-140-litre": {
+  "metab": "Bahçe Yatağı Çiçeklik No:3v2 140x34 cm",
+  "meta": "Çiçeklik No:3V2 140×34×30 cm ölçüsünde, 12 modüler plastik parçadan kurulan dar bir yataktır. Duvar dibi ve teras kenarında çiçek ve aromatikler için."
+ },
+ "yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi": {
+  "metab": "Yediveren Bahçe Kulesi 42 Gözlü 100 cm",
+  "meta": "Yediveren dikey bahçe kulesi 100 cm yüksekliğinde, 42 dikim gözlüdür ve 1 m²den az yer kaplar. Üstten tek noktadan sulanır, kat ilavesiyle 20 kata çıkar."
+ },
+ "yonca-sabit-bahce-kulesi-6-kat-24-gozlu": {
+  "metab": "Yonca Bahçe Kulesi 6 Kat 24 Gözlü 75 cm",
+  "meta": "Yonca bahçe kulesi 6 katta 24 dikim gözü sunar; 75 cm yükseklik ve 35 cm genişliktedir. Çilek, yeşillik ve aromatik bitkiler için, 15 kata büyütülür."
+ },
+ "yonca-sabit-bahce-kulesi-8-kat-32-gozlu": {
+  "metab": "Yonca Bahçe Kulesi 8 Kat 32 Gözlü 100 cm",
+  "meta": "Yonca 8 katlı bahçe kulesi 100 cm boyunda, 35 cm genişlikte ve 32 dikim gözlüdür. Çilek, yeşillik ve aromatik bitki için; 15 kata kadar büyütülebilir."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-14-165x140": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:14 165x140 cm",
+  "meta": "Şekilli Seri No:14 yükseltilmiş sebze yatağı 165×140 cm alana oturur, 30 cm yüksektir ve 22 parçadan kurulur. Sökülüp yeniden kurulabilir; bej ve gri."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-12-220x140": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:12 220x140 cm",
+  "meta": "Şekilli Seri No:12 sebze yatağı 220×140 cm alana oturur, 30 cm yüksektir ve 26 plastik parçadan kurulur. Sökülüp yeniden kurulabilir; bej ve gri seçenekli."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzatma-seti-25x30-cm": {
+  "metab": "Sebze Yatağı Uzatma Seti | 25 cm Ek Genişlik",
+  "meta": "Modüler yükseltilmiş sebze yatağına 25 cm ek genişlik veren set: 30 cm yüksek 2 düz parça, 8 cıvata ve anahtar. Bej ve gri; tek başına yatak olarak kullanılmaz."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-11-140x85": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:11 140x85 cm",
+  "meta": "Şekilli Seri No:11 yükseltilmiş sebze yatağı 140 × 85 × 30 cm ölçüde ve 16 parçadır. Köşeli planıyla teras ve bahçe köşelerinde ekim alanı oluşturur."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-18-300x300": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:18 300x300 cm",
+  "meta": "No:18 şekilli yükseltilmiş sebze yatağı 300×300 cm zemine kurulur, 30 cm yüksekliğinde ve 44 parçadır. Büyük bahçe ve peyzaj için bej ya da gri plastik."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-21-165x165": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:21 165x165 cm",
+  "meta": "No:21 şekilli yükseltilmiş sebze yatağı 165×165 cm kare alana yerleşir, 24 parçadan kurulur ve 30 cm yüksektir. Plastik gövde; bej ve gri renk seçeneği."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-20-140x140": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:20 140x140 cm",
+  "meta": "Şekilli Seri No:20, 140×140 cm alana yerleşen, 30 cm yüksekliğinde, 20 parçalı plastik sebze yatağıdır. Teras ve bahçe köşesinde bölümlü ekim alanı sunar."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-15-240x190": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:15 240x190 cm",
+  "meta": "Şekilli Seri No:15 yükseltilmiş bahçe yatağı kurulduğunda 240x190 cm alan kaplar, 30 cm yüksekliktedir ve 32 parçadan oluşur. Sökülüp yeniden kurulabilir."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-22-190x190": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:22 190x190 cm",
+  "meta": "Şekilli Seri No:22 kare yükseltilmiş yatak 190 × 190 × 30 cm ölçüde ve 28 parçadır. Geniş bahçe ve peyzaj alanlarında sebze ile çiçeği bir arada toplar."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-25-240x190": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:25 240x190 cm",
+  "meta": "No:25 şekilli yükseltilmiş bahçe yatağı 240×190 cm alana kurulur, 30 cm yüksekliğinde ve 40 parçadır. Sebze, çiçek ve aromatik ot için modüler plastik."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-19-110x110": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:19 110x110 cm",
+  "meta": "Şekilli Seri No:19 yükseltilmiş yatak 110×110 cm alana sığar, 30 cm yüksektir ve 16 parçadan kurulur. Teras ve küçük bahçe köşeleri için; bej ve gri renk."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-26-165x110": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:26 165x110 cm",
+  "meta": "Şekilli Seri No:26 sebze yatağı 165×110 cm alana oturur, 30 cm yüksektir ve 30 parçadan kurulur. Uzun kenar boyunca sıralı ekim için bej ve gri seçenekli."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:16 140x140 cm",
+  "meta": "Şekilli Seri No:16 modüler bahçe yatağı 140x140 cm kare alana yerleşir, 30 cm yüksekliktedir ve 20 parçadan oluşur. Bej veya gri, sökülüp yeniden kurulabilir."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-23-110x110": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:23 110x110 cm",
+  "meta": "Şekilli Seri No:23 yükseltilmiş sebze yatağı 110 × 110 × 30 cm ölçüde ve 22 parçadır. Her kenardan ortasına uzanılabilen kompakt kare bir ekim alanıdır."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-29-270x140": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:29 270x140 cm",
+  "meta": "No:29 şekilli yükseltilmiş sebze yatağı 270×140 cm alana kurulur ve 42 parçadan oluşur. Çit boyu ve bahçe kenarı için 30 cm yüksek, bej ya da gri gövde."
+ },
+ "bahce-yatagi-ciceklik-no-0-60x35x30-cm": {
+  "metab": "Bahçe Yatağı Çiçeklik No:0 60x34 cm",
+  "meta": "Çiçeklik No:0 yükseltilmiş yatak 60×34×30 cm ölçüde ve 6 parçadan kurulur. Balkon kenarı ve duvar dibinde çiçek, aromatik ot için; bej ve gri renk seçeneği."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-27-300x165": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:27 300x165 cm",
+  "meta": "Şekilli Seri No:27, 300×165 cm alana yayılan, 30 cm yüksek ve 50 parçalı modüler sebze yatağıdır. Ekim nöbetiyle büyük hobi bahçesi düzeni kurmaya elverir."
+ },
+ "bahce-yatagi-ciceklik-no-1v2-85x35x30-cm": {
+  "metab": "Bahçe Yatağı Çiçeklik No:1v2 85x34 cm",
+  "meta": "Çiçeklik No:1V2 dar formlu yükseltilmiş yatak 85x34x30 cm ölçüsünde, 8 parçadan oluşur. Duvar dibi ve balkon kenarında çiçek ve aromatik ot için uygun."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-24-165x140": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:24 165x140 cm",
+  "meta": "Şekilli Seri No:24 yükseltilmiş sebze yatağı 165 × 140 × 30 cm ölçüde ve 28 parçadır. Orta ölçekli bahçe ve teraslarda sebze ile çiçeği birlikte barındırır."
+ },
+ "bahce-yatagi-ciceklik-no-2v2-110x35x30-cm": {
+  "metab": "Bahçe Yatağı Çiçeklik No:2v2 110x34 cm",
+  "meta": "Çiçeklik No:2V2 110×34×30 cm ölçüde, 10 parçalı dar bir yükseltilmiş yataktır. Duvar dibi ve balkon kenarında çiçek ile aromatik bitki hattı kurmak için."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-28-190x110": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:28 190x110 cm",
+  "meta": "No:28 şekilli yükseltilmiş sebze yatağı 190×110 cm alana yayılır, 30 cm yüksektir ve 44 parçadan kurulur. Bahçe kenarı ve geniş teras için; bej ve gri."
+ },
+ "buyuk-oval-fiber-separator-saksi-130x30x100-cm": {
+  "metab": "Büyük Oval Separatör Saksı 130x30x100 cm",
+  "meta": "Oval separatör saksı 130 cm uzun, 30 cm geniş ve 100 cm yüksektir. Fiber gövdesi taş saksıdan hafiftir; bambu, şimşir ve defneyle alan bölmek için."
+ },
+ "oval-fiber-separator-saksi-100x25x70-cm": {
+  "metab": "Oval Fiber Separatör Saksı 100x25x70 cm",
+  "meta": "Oval fiber separatör saksı 100 cm uzun, 25 cm geniş ve 70 cm yüksektir. Kafe, ofis ve balkonda bitkili bölme oluşturur; mat yüzeyli, 5 renk seçeneği vardır."
+ },
+ "dekoratif-altigen-fiber-saksi-28x45x60-cm": {
+  "metab": "Dekoratif Altıgen Fiber Saksı 28x45x60 cm",
+  "meta": "Altıgen fiber saksı 28 × 45 × 60 cm ölçüde, dokulu siyah yüzeylidir. Paşa kılıcı, zamia ve yukka gibi dik bitkiler için; iç ve dış mekânda kullanılır."
+ },
+ "dekoratif-buyuk-fiber-comlek-saksi-85x60-cm": {
+  "metab": "Dekoratif Büyük Fiber Çömlek Saksı 85x60 cm",
+  "meta": "85 cm genişlik ve 60 cm yükseklikte bombeli, dar ağızlı fiber çömlek saksı. Zeytin, limon, begonvil gibi bitkiler için; kiremit ve krem beyaz renk."
+ },
+ "dekoratif-kure-fiber-saksi-40x32-cm": {
+  "metab": "Dekoratif Küre Fiber Saksı 40x32 cm",
+  "meta": "Küre fiber saksı 40 cm çap ve 32 cm yüksekliktedir; taş ve seramiğe göre hafiftir. Kauçuk, zamioculcas gibi orta boy bitkiler için; 7 renk ve desen seçeneği."
+ },
+ "dekoratif-kure-fiber-saksi-45x38-cm": {
+  "metab": "Dekoratif Küre Fiber Saksı 45x38 cm",
+  "meta": "Küre fiber saksı 45 cm çapında, 38 cm yüksekliğindedir ve 7 renk seçeneği vardır. Monstera, kauçuk ve filodendron için iç ve dış mekânda kullanılır."
+ },
+ "dekoratif-kure-fiber-saksi-50x40-cm": {
+  "metab": "Dekoratif Küre Fiber Saksı 50x40 cm",
+  "meta": "Küre fiber saksının çapı 50 cm, yüksekliği 40 cm'dir. Ficus, strelitzia ve zeytin fidanına uygundur; taş ve seramik küreden belirgin şekilde hafiftir."
+ },
+ "dekoratif-kure-fiber-saksi-85x70-cm": {
+  "metab": "Dekoratif Küre Fiber Saksı 85x70 cm",
+  "meta": "Küre fiber saksı 85 cm çapında ve 70 cm yüksekliğindedir; 7 renk seçeneği vardır. Zeytin, palmiye ve büyük ficus için iç ve dış mekânda kullanılır."
+ },
+ "dekoratif-lale-fiber-saksi-46x45-cm": {
+  "metab": "Dekoratif Lale Fiber Saksı 46x45 cm",
+  "meta": "Lale formlu fiber saksı 46 cm çapında ve 45 cm yüksekliğindedir. Fikus, kentia ve orkide grupları için; siyah, beyaz, gold-mermer dahil 6 renk seçeneği."
+ },
+ "dekoratif-lale-fiber-saksi-46x60-cm": {
+  "metab": "Dekoratif Lale Fiber Saksı 46x60 cm",
+  "meta": "Lale fiber saksı 46 cm çap ve 60 cm yüksekliktedir; yukarı doğru genişler. Fikus, kentia palmiyesi ve sarkan bitkiler için, iç ve dış mekânda 6 renk seçeneği."
+ },
+ "dekoratif-oval-silindir-fiber-saksi-36x40-cm": {
+  "metab": "Dekoratif Oval Silindir Fiber Saksı 36x40 cm",
+  "meta": "Oval silindir fiber saksı 36 cm çaplı, 40 cm yüksektir ve 6 renk seçeneği sunar. Zamia, sansevieria, aglonema gibi orta boy bitkiler için hafif bir gövde."
+ },
+ "ince-damla-buyuk-fiber-saksi-32x70-cm": {
+  "metab": "İnce Damla Büyük Fiber Saksı 32x70 cm",
+  "meta": "İnce Damla fiber saksı 32 cm çaplı ve 70 cm yüksektir; tabana doğru incelir, dar köşede az yer kaplar. Kentia, yukka ve sansevieria için uygundur."
+ },
+ "ince-damla-buyuk-fiber-saksi-37x100-cm": {
+  "metab": "İnce Damla Büyük Fiber Saksı 37x100 cm",
+  "meta": "İnce Damla fiber saksı 37 cm çapında ve 100 cm yüksekliğindedir; tabana doğru incelir. Krem beyaz ve kiremit renkli, kentia ve yukka gibi uzun bitkilere uyar."
+ },
+ "ince-damla-fiber-saksi-36x40-cm": {
+  "metab": "İnce Damla Fiber Saksı 36x40 cm",
+  "meta": "İnce Damla fiber saksı 36 cm genişlik ve 40 cm yüksekliktedir; tabana doğru incelen dokulu gövdesi dar köşelere uyar. Lavanta ve biberiye için uygundur."
+ },
+ "cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre": {
+  "metab": "Cornet Tabaklı Dekoratif Saksı 12 Litre",
+  "meta": "Cornet 12 litre tabaklı saksının üst çapı 28 cm, yüksekliği 26,5 cm'dir. Alt tabağıyla gelir; barış çiçeği ve sardunya için iç ve dış mekânda kullanılır."
+ },
+ "cornet-ic-dis-mekan-tabakli-dekoratif-saksi-25-litre": {
+  "metab": "Cornet Tabaklı Dekoratif Saksı 25 Litre",
+  "meta": "Cornet 25 litre saksının üst çapı 36,5 cm, yüksekliği 34,5 cm'dir ve alt tabakla gelir. Kauçuk, zamia, palmiye ve begonya için iç ve dış mekân saksısı."
+ },
+ "cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre": {
+  "metab": "Cornet Tabaklı Dekoratif Saksı 50 Litre",
+  "meta": "Cornet No:3 tabaklı saksı 50 litre hacimli, 45,5 cm üst çaplı ve 43,5 cm yüksektir. Fikus, monstera ve limon gibi büyük bitkiler için uygundur."
+ },
+ "cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre": {
+  "metab": "Cornet Tabaklı Dekoratif Saksı 85 Litre",
+  "meta": "Cornet 85 litre saksı 55 cm üst çap ve 51 cm yükseklikte, alt tabağıyla gelir. Fikus, monstera ve limon için; yeşil, antrasit, gri ve kapuçino renkli."
+ },
+ "cornet-ic-ve-dis-mekan-buyuk-saksi-modelleri-12l-25l-50l-85l": {
+  "metab": "Cornet Büyük Saksı Modelleri | 4 Renk 4 Boy",
+  "meta": "Cornet saksı gövde, drenaj tablası ve tabakla gelir; 12 litreden Ø55 cm çaplı 85 litreye dört boy ve dört renk. Zeytin, limon ve salon bitkileri için."
+ },
+ "line-dekoratif-saksi-1-1-litre": {
+  "metab": "Line Dekoratif Saksı 1,1 Litre",
+  "meta": "Line 1,1 litre saksı 13 cm çap ve 12,5 cm yüksekliktedir, tabanında su tahliye açıklığı vardır. Kaktüs ve sukulent için; tabaksız model, 6 renk seçeneği."
+ },
+ "line-dekoratif-saksi-10-litre": {
+  "metab": "Line Dekoratif Saksı 10 Litre",
+  "meta": "Line 10 litre saksı 25,5 cm çapında, 26,5 cm yüksekliğindedir ve tabanında su tahliye açıklığı vardır. Barış çiçeği ve aglonema için 6 renkte sert plastik."
+ },
+ "line-dekoratif-saksi-2-2-litre": {
+  "metab": "Line Dekoratif Saksı 2,2 Litre",
+  "meta": "Line No:2 saksı 2,2 litre hacimli, 16,5 cm çaplı ve 15,5 cm yüksektir; tabanında su tahliye açıklığı vardır. Sukulent, kaktüs ve aromatik otlar için 6 renkte."
+ },
+ "line-dekoratif-saksi-5-litre": {
+  "metab": "Line Dekoratif Saksı 5 Litre",
+  "meta": "Line 5 litre saksı 20,5 cm çapında ve 21,5 cm yüksekliğindedir; tabanında tahliye açıklığı vardır. Sert plastik gövde, 6 renk; orta boy salon bitkileri için."
+ },
+ "venus-askili-balkon-saksisi-1-75-litre": {
+  "metab": "Venüs Askılı Balkon Saksısı 1,75 Litre",
+  "meta": "Venüs askılı balkon saksısı 1,75 litre hacimde ve 16×13 cm ölçüdedir; askısı gövdeyle tek parça olduğu için aparat gerekmez. Petunya ve sardunya için uygun."
+ },
+ "venus-askili-balkon-saksisi-3-1-litre": {
+  "metab": "Venüs Askılı Balkon Saksısı 3,1 Litre",
+  "meta": "Venüs askılı balkon saksısı 3,1 litre hacimli ve yaklaşık 29×11×11 cm'dir. Askısı gövdeyle tek parça, korkuluğa aparatsız takılır. Petunya, sardunya için."
+ },
+ "mini-efes-dekoratif-saksi-28-litre": {
+  "metab": "Mini Efes Dekoratif Saksı 28 Litre",
+  "meta": "Mini Efes saksı 28 litre hacimlidir; dış çapı 35 cm, ağız iç çapı 29 cm, yüksekliği 37 cm'dir. Kauçuk, fikus ve limon ağacı için iç ve dış mekân saksısı."
+ },
+ "kaktus-kozalak-kare-saksi-015l": {
+  "metab": "Kaktüs Kozalak Kare Saksı 0,15 L",
+  "meta": "Kozalak dokulu kare mini saksı 0,15 litre hacimli, 7,5 cm ölçülü ve 7 cm yüksektir. Mini kaktüs, lithops ve haworthia için uygundur, en az 4 adet gönderilir."
+ },
+ "kaktus-kozalak-yuvarlak-saksi-015l": {
+  "metab": "Kaktüs Kozalak Yuvarlak Saksı 0,15 L",
+  "meta": "Kozalak dokulu yuvarlak mini saksı 0,15 litre hacimli, 8 cm çapında ve 7 cm yüksekliğindedir. Mini kaktüs ve sukulentler için; en az 4 adet sipariş edilir."
+ },
+ "kozalak-tabakli-saksi": {
+  "metab": "Kozalak Tabaklı Bitki Saksısı 0,75–5,6 L",
+  "meta": "Kabartma kozalak desenli tabaklı saksı 0,75 litreden 5,6 litreye dört boyda gelir; UV dayanımlı plastiktir. Sukulent, kaktüs ve menekşe için 4 renk."
+ },
+ "line-tabakli-bitki-saksisi": {
+  "metab": "Line Tabaklı Bitki Saksısı 1,1–10 Litre",
+  "meta": "Line tabaklı saksı 1,1, 2,2, 5 ve 10 litre boylarında; 10 litrelik boy Ø26 cm. Tabak gövdeyle bütünleşik, 5 renk ve 4 torf seçeneğiyle iç ve dış mekâna uygun."
+ },
+ "line-saksi-acik-gri-ithal-torf-dahil": {
+  "metab": "Line Tabaklı Bitki Saksısı Açık Gri",
+  "meta": "Line tabaklı saksı Açık Gri renkte 1,1, 2,2, 5 ve 10 litre boylarında sunulur; 10 litresi Ø26 cm'dir. Bütünleşik tabaklıdır ve ithal torf karışımıyla gelir."
+ },
+ "line-saksi-acik-mint-yesili-ithal-torf-dahil": {
+  "metab": "Line Tabaklı Bitki Saksısı Açık Mint Yeşili",
+  "meta": "Açık mint yeşili Line saksı gövdeyle bütünleşik tabaklıdır; 1,1, 2,2, 5 ve 10 litre boyları vardır. Ürünle birlikte ithal torf karışımı da gönderilir."
+ },
+ "line-saksi-koyu-gri-ithal-torf-dahil": {
+  "metab": "Line Tabaklı Bitki Saksısı Koyu Gri",
+  "meta": "Koyu gri Line tabaklı saksı 1,1, 2,2, 5 ve 10 litre boylarda; 10 litre boy Ø26 × 25,5 cm. Tabak gövdeyle bütünleşik, saksıyla ithal torf gönderilir."
+ },
+ "line-saksi-koyu-mavi-ithal-torf-dahil": {
+  "metab": "Line Tabaklı Bitki Saksısı Koyu Mavi",
+  "meta": "Koyu mavi Line saksı 1,1, 2,2, 5 ve 10 litre boylarda, tabağı gövdeyle bütünleşik gelir. Pakette ithal torf karışımı bulunur; salon ve ofis bitkileri için."
+ },
+ "line-saksi-sari-hardal-ithal-torf-dahil": {
+  "metab": "Line Tabaklı Bitki Saksısı Sarı Hardal",
+  "meta": "Sarı Hardal Line tabaklı saksı 1,1, 2,2, 5 ve 10 litre boylarında; tabak gövdeye bütünleşik. Saksıyla birlikte ithal torf karışımı gönderilir."
+ },
+ "tripot-masa-ustu-dekoratif-ayakli-saksi": {
+  "metab": "Tripot Masa Üstü Dekoratif Saksı | 3 Boy",
+  "meta": "Tripot masa üstü saksı 0,70, 1,30 ve 2,25 litre boylarında, katlanabilir üç ayaklı ve drenaj tablalıdır. Kaktüs ve sukulent toprağıyla birlikte gönderilir."
+ },
+ "ufo-saksi-serisi": {
+  "metab": "UFO Saksı Serisi | Üç Ayaklı 2, 5, 10 Litre",
+  "meta": "UFO üç ayaklı saksı 2, 5 ve 10 litre boylarda, mat yüzeyli ve UV ile dona dayanıklıdır. Seçilen bitki türüne uygun ithal torf karışımı pakete eklenir."
+ },
+ "cesme-dis-mekan-dekoratif-saksi-buyuk-boy-renk-ve-litre-secenekli": {
+  "metab": "Çeşme Serisi Dış Mekan Dekoratif Saksı",
+  "meta": "Çeşme dış mekân saksısı 28, 70 ve 130 litre boylarda; en büyüğü Ø62 × 60 cm. UV, yağmur ve dona dirençli kalın cidarlı gövde, antrasit ve bej renkli."
+ },
+ "seffaf-plastik-orkide-kaktus-saksisi": {
+  "metab": "Şeffaf Plastik Orkide ve Kaktüs Saksısı",
+  "meta": "Şeffaf plastik orkide saksısı 0,75, 1,60 ve 3 litre boylarda gelir. Saydam gövde köklerin ışık almasını ve sulama zamanını görerek belirlemeyi sağlar."
+ },
+ "bahce-kulesi-tekerlek-seti-7-adet": {
+  "metab": "Bahçe Kulesi Yediveren Tekerlek Seti 7 Adet",
+  "meta": "Bahçe kulesi tekerlek seti 7 adet 11 mm sekmanlı tekerlekten oluşur, toplam 175 kg taşır. Yediveren ve Yonca kulelerini kaldırmadan taşımak için kullanılır."
+ },
+ "moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60": {
+  "metab": "Balkon Sebze Yatağı No:4 Sabit Ayaklı 110x60",
+  "meta": "No:4 balkon sebze yatağı 110×60 cm tabanlı, 30 cm toprak derinliklidir ve yaklaşık 198 litre toprak alır. Alt tepsisi suyu tutar; 16 sabit ayaklı PP gövde."
+ },
+ "moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60": {
+  "metab": "Balkon Sebze Yatağı No:4 Tekerlekli 110x60",
+  "meta": "Tekerlekli No:4 balkon sebze yatağı 110x60 cm, 30 cm toprak derinlikli ve yaklaşık 198 litredir. 16 tekerlekle dolu haldeyken itilir; alt tepsi suyu tutar."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-13-140x85": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:13 140x85 cm",
+  "meta": "Şekilli Seri No:13 sebze yatağı 140 × 85 × 30 cm ölçüde, 16 parçadır. Domates, biber, kabak, marul ve çilek için yerden yükseltilmiş ekim alanı sağlar."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-sekilli-no-17-220x220": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:17 220x220 cm",
+  "meta": "No:17 şekilli yükseltilmiş sebze yatağı 220×220 cm alana kurulur ve 32 parçadır. Domates, biber, kabak, marul ve çilek için 30 cm yüksek modüler gövde."
+ },
+ "sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak": {
+  "metab": "Sehpalı Sebze Yatağı 60x112 cm | Bel Hizası",
+  "meta": "Sehpalı sebze yatağı 60×112×30 cm'dir, galvaniz sehpayla toplam 80 cm yüksekliğe çıkar ve yaklaşık 200 litre toprak alır. Altlık süzülen suyu tutar."
+ },
+ "tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak": {
+  "metab": "Tekerlekli Sehpalı Sebze Yatağı 60x112 cm",
+  "meta": "Sehpalı sebze yatağı 60×112×30 cm yatak ve 57 cm galvaniz sehpadan oluşur, toplam 88 cm yüksektir. 6 frenli tekerlekli, yaklaşık 200 litre toprak alır."
+ },
+ "golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak": {
+  "metab": "Gölgelikli Sehpalı Sebze Yatağı 60x112 cm",
+  "meta": "Sehpalı sebze yatağı 60x112x30 cm ölçüsünde, 49 cm galvaniz sehpa üstünde bel hizasındadır. Toplam yükseklik 1,92 m, gölgelik çerçevesi vardır."
+ },
+ "golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak": {
+  "metab": "Gölgelikli Tekerlekli Sehpalı Sebze Yatağı",
+  "meta": "60 × 112 × 30 cm sebze yatağı 57 cm galvaniz sehpada bel hizasında durur; yaklaşık 200 litre toprak alır. 6 frenli tekerlek ve gölgelik çerçevesi vardır."
+ },
+ "sebze-yatagi-bitki-destek-unitesi-60-cm-genislikteki-yataklar-icin": {
+  "metab": "Sebze Yatağı Bitki Destek Ünitesi 60 cm",
+  "meta": "60 cm genişlikteki 85×60 ve 110×60 cm yataklara takılan galvaniz destek ünitesi; 149,5 cm dikmeleriyle domates ve salatalığı ipe sararak yukarı büyütür."
+ },
+ "sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin": {
+  "metab": "Sebze Yatağı Bitki Destek Ünitesi 85 cm",
+  "meta": "Bitki destek ünitesi 85 cm genişlikteki yataklara takılır; 149,5 cm galvaniz dikmeleri vardır. 85, 110, 140 ve 165 cm seçenekli; domates ve salatalık için."
+ },
+ "sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin": {
+  "metab": "Sebze Yatağı Bitki Destek Ünitesi 110 cm",
+  "meta": "Bitki destek ünitesi 110 cm genişlikteki yataklara takılır; 149,5 cm galvaniz dikmeleri yatak üstünde 153 cm yükselir. Domates, salatalık ve fasulye için."
+ },
+ "sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel": {
+  "metab": "Sebze Yatağı Kemer Tipi Destek Ünitesi",
+  "meta": "Kemer tipi bitki destek ünitesi iki sebze yatağı arasındaki 153 cm yolu 202 cm yükseklikte tünele çevirir. Dört boy seçeneği vardır, profili galvanizdir."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-41-500x85": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:41 500x85 cm",
+  "meta": "No:41 uzun seri sebze yatağı 500 × 85 × 30 cm ölçüde, yaklaşık 4,23 m² ekim alanı sunar ve 1180 litre toprak alır. Uzatma parçasıyla 26 cm’lik adımlarla uzar."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-40-400x85": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:40 400x85 cm",
+  "meta": "No:40 uzun sebze yatağı 400×85×30 cm ölçüde ve yaklaşık 3,38 m² ekim alanı sunar; dolması için yaklaşık 950 litre toprak gerekir. 128 civata ve anahtar dahil."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-39-290x85": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:39 290x85 cm",
+  "meta": "Uzun Seri No:39 sebze yatağı 290×85×30 cm ölçüde, yaklaşık 2,44 m² ekim alanı sunar ve 680 litre toprak alır. 6 gergi teli ve ek alet gerektirmeyen montaj."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-38-190x85": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:38 190x85 cm",
+  "meta": "Uzun Seri No:38 sebze yatağı 190×85×30 cm ölçüsündedir, yaklaşık 1,59 m² ekim alanı sunar ve 450 litre toprak alır. Her uzatma parçası boya 26 cm ekler."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-37-500x60": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:37 500x60 cm",
+  "meta": "Uzun Seri No:37 sebze yatağı 500x60x30 cm ölçüsünde, yaklaşık 2,98 m² ekim alanı sunar ve 830 litre toprak alır. Bahçe yolu boyunca sıralı ekime uygundur."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-36-400x60": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:36 400x60 cm",
+  "meta": "No:36 uzun seri sebze yatağı 400 × 60 × 30 cm ölçüde, yaklaşık 2,38 m² ekim alanı ve 670 litre toprak hacmi sunar. Çit ve bahçe yolu boyunca kurulur."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-35-290x60": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:35 290x60 cm",
+  "meta": "No:35 uzun sebze yatağı 290×60×30 cm ölçüde, yaklaşık 1,72 m² ekim alanı ve 480 litre toprak hacmi sunar. Çit dibi ve bahçe yolu boyunca sıralı ekim için."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-34-190x60": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:34 190x60 cm",
+  "meta": "Uzun Seri No:34 sebze yatağı 190×60×30 cm ölçüde, yaklaşık 1,12 m² ekim alanı sunar ve 310 litre toprak alır. Bahçe yolu, çit ve duvar dibi için; bej ve gri."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-33-500x34": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:33 500x34 cm",
+  "meta": "Uzun Seri No:33 sebze yatağı 500×34×30 cm ölçüsünde, yaklaşık 1,68 m² ekim alanlı ve 470 litre toprak alır. Çit dibi ve duvar kenarında tek sıra ekim için."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-32-400x34": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:32 400x34 cm",
+  "meta": "Uzun Seri No:32 sebze yatağı 400x34x30 cm ölçüsünde, yaklaşık 1,34 m² ekim alanı sunar ve 380 litre toprak alır. Çit dibi gibi dar alanlar içindir."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-31-290x34": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:31 290x34 cm",
+  "meta": "No:31 dar sebze yatağı 290 × 34 × 30 cm ölçüde, yaklaşık 0,97 m² ekim alanı ve 270 litre toprak hacmi sunar. Balkon kenarı ve duvar dibi için uygundur."
+ },
+ "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34": {
+  "metab": "Yükseltilmiş Sebze Yatağı No:30 190x34 cm",
+  "meta": "No:30 dar sebze yatağı 190×34×30 cm ölçüde, yaklaşık 0,63 m² ekim alanı sunar ve 180 litre toprak alır. Balkon kenarı ve duvar dibinde tek sıra ekim için."
+ }
+}
