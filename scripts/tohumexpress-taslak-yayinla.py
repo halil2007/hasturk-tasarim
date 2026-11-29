@@ -335,6 +335,24 @@ def temel():
 
 SRC = os.path.join(KOK, 'src', 'tohumexpress')
 
+# Ana kategori sayfalarının sunucuda yazılan başlığı ve açıklaması (arama motorları için; önceden hepsi aynıydı)
+KAT_BASLIK = {
+    'fide': 'Fide Çeşitleri: Sebze, Çilek, Yeşillik ve Aromatik Fideler', 'sebze': 'Sebze Tohumları: Domates, Biber, Salatalık ve Fazlası',
+    'ata': 'Ata Tohumları: Yerli ve Yerel Sebze Tohumları', 'aroma': 'Aromatik ve Yeşillik Tohumları: Nane, Fesleğen, Roka',
+    'cicek': 'Çiçek Tohumları: Balkon ve Bahçe Çiçekleri', 'cim': 'Çim ve Yonca Tohumu: Gölge, Güneş ve Spor Karışımları',
+    'meyve': 'Meyve Tohumu ve Çilek Tohumu', 'set': 'Aylık Sebze Tohumu Setleri', 'toprak': 'Toprak Çeşitleri: Fide, Sebze, Çiçek ve Özel Bitki Toprakları',
+    'gubre': 'Gübreler: Solucan Gübresi, Hümik Asit, Leonardit, Bitki Besini', 'yatak': 'Bahçe Yatakları ve Kuleleri: Yükseltilmiş Sebze Yatağı',
+    'saksi': 'Saksılar: İç ve Dış Mekân Dekoratif Saksı, Viyol', 'ekipman': 'Bahçe Ekipmanları: İlaçlama Pompası ve Bahçe El Aletleri',
+    'hasere': 'Halk Sağlığı Ürünleri: Böcek, Sinek ve Fare İlaçları',
+}
+def kat_seo():
+    h = open(os.path.join(TASLAK, 'tohumexpress-kategori.html'), encoding='utf-8').read()
+    ack = {m.group(1): m.group(3) for m in re.finditer(r"(\w+): \['([^']*)', '([^']*)', 'kat-", h)}
+    ack['ekipman'] = 'İlaçlama pompaları (manuel, akülü, el tipi), bahçe el aletleri, budama makas ve testereleri, çim ve çiçek ayırıcıları, sulama malzemeleri.'
+    ack['gubre'] = 'Solucan gübresi, sıvı solucan gübresi, hümik asit, leonardit, biochar ve sıvı bitki besinleri: sebze, meyve, çim ve saksı bitkileri için.'
+    ack['hasere'] = 'Böcek, sinek, hamamböceği, karınca, tahtakurusu, kene ve akar ile fare mücadelesinde kullanılan halk sağlığı ürünleri.'
+    return {k: [t, (ack.get(k) or '')[:158]] for k, t in KAT_BASLIK.items()}
+
 def worker_kodu():
     U = urunler()
     F = dosyalar()
@@ -347,6 +365,7 @@ def worker_kodu():
         'const BASE = ' + json.dumps(temel(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const URUN_PARCA = ' + json.dumps(URUN_PARCA, ensure_ascii=False, separators=(',', ':')) + ';',
         'const KAT_METIN = ' + json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';',
+        'const KAT_SEO = ' + json.dumps(kat_seo(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const BLOG_STATIK = ' + json.dumps([{k: y.get(k) for k in ('slug', 'baslik', 'meta', 'ozet', 'kategori', 'icerik', 'sss')} for y in json.load(open(os.path.join(VERI, 'blog', 'yazilar.json'), encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';',
         'const ALT_METIN = ' + (json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json')) else '{}') + ';',
         ''])

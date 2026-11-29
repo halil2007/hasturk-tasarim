@@ -228,6 +228,11 @@ async function isle(req, env, ctx) {
         const kan = 'https://tohumexpress.com/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');
         govde = govde.replace('</head>', '<link rel="canonical" href="' + kan.replace(/&/g, '&amp;') + '">\n</head>');
       }
+      if (!am && kk && typeof KAT_SEO !== 'undefined' && KAT_SEO[kk]) { // ana kategori: kendi başlığı ve açıklaması
+        const e1 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e1(KAT_SEO[kk][0]) + ' | Tohum Express</title>');
+        if (KAT_SEO[kk][1]) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e1(KAT_SEO[kk][1]) + '">');
+      }
       if (am) { // alt kategori sayfası: başlık, açıklama, H1 ve giriş sunucuda
         const e0 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
         govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e0(am.metab) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e0(am.meta) + '">').replace(/<h1 id="kH">[^<]*<\/h1>/, '<h1 id="kH">' + e0(am.h1) + '</h1>');
