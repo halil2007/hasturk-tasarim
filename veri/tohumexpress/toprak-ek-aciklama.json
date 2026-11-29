@@ -2539,59 +2539,6 @@
   "ic": [],
   "kat": "Gübreler > Bitki Besinleri"
  },
- "1-ton-solucan-gubresi-fiyati": {
-  "giris": "1 Ton Solucan Gübresi, HasTürk katı solucan gübresinin geniş alanlar için toplu ambalajıdır: 1.000 kg ürün, 20 kg'lık 50 çuval halinde gönderilir. Solucanların organik atıkları sindirmesiyle oluşan bu gübre toprağın organik maddesini artırır, yapısını düzeltir ve suyu daha iyi tutmasına yardım eder. Tarla, sera, meyve bahçesi ve peyzaj işleri için uygundur.",
-  "icerik": [
-   "Katı solucan gübresi (vermikompost), organik",
-   "Kötü koku yapmaz, yabancı ot tohumu içermez",
-   "20 kg'lık çuvallar, toplam 50 çuval (1.000 kg)"
-  ],
-  "kullanim": [
-   "Sebze tarımında toprak hazırlığı sırasında dekara 40–80 kg serpip toprağa karıştırın",
-   "Meyve fidanı dikiminde çukur başına 1,5–2 kg, çim alanlarda dekara 100–125 kg kullanın",
-   "Yılın her mevsiminde uygulanabilir; uygulamadan sonra sulayın",
-   "Nakliye ve teslim planı için sipariş öncesinde iletişime geçin; hazırlık süresi 5 iş günüdür"
-  ],
-  "uygun": "Sebze ve tarla üretimi, seralar, meyve bahçeleri ve peyzaj alanları gibi büyük ölçekli kullanım.",
-  "seo_baslik": "1 Ton Solucan Gübresi | 50 Çuval × 20 Kg | Tohum Express",
-  "seo_aciklama": "Tarla, sera ve meyve bahçesi için 1.000 kg katı solucan gübresi, 20 kg'lık 50 çuvalda. Sebzede dekara 40–80 kg; teslim hazırlığı 5 iş günü.",
-  "kul": [
-   "Sebze bahçesi",
-   "Sera",
-   "Meyve ağacı",
-   "Çim"
-  ],
-  "ic": [
-   "Solucan gübresi"
-  ],
-  "kat": "Gübreler > Solucan Gübresi"
- },
- "1-ton-sivi-solucan-gubresi": {
-  "giris": "Sıvı Solucan Gübresi - 1 Ton, HasTürk sıvı solucan gübresinin profesyonel üretim için toplu ambalajıdır: 1.000 litre ürün, 20 litrelik 50 bidonda gönderilir. Katı solucan gübresinden elde edilen konsantre bir sıvıdır. Üretici beyanına göre tortu bırakmadığı için damla sulama hatlarını, filtreleri ve pülverizatör memelerini tıkamaz.",
-  "icerik": [
-   "Konsantre organik sıvı solucan gübresi",
-   "Üretici beyanına göre doğal enzimler içerir",
-   "20 litrelik bidonlar, toplam 50 bidon (1.000 litre)"
-  ],
-  "kullanim": [
-   "Yapraktan: 100 litre suya 1–2 litre karıştırıp pülverizatörle püskürtün",
-   "Topraktan: damla sulama tankına ekleyin; miktarı bitkinin gelişim dönemine göre ayarlayın (küçük ölçekte 10 litre suya 50–100 ml)",
-   "Gelişim dönemi boyunca 15–21 günde bir tekrarlayın",
-   "Nakliye planı için sipariş öncesinde iletişime geçin; hazırlık süresi 5 iş günüdür"
-  ],
-  "uygun": "Açık tarla sebze ve meyve üretimi, seralar, meyve bahçeleri ve geniş peyzaj alanları.",
-  "seo_baslik": "Sıvı Solucan Gübresi 1 Ton | 50 Bidon × 20 L | Tohum Express",
-  "seo_aciklama": "Damla sulama ve pülverizatörle kullanılan 1.000 litre sıvı solucan gübresi, 20 litrelik 50 bidonda. Yapraktan 100 litre suya 1–2 litre katılır.",
-  "kul": [
-   "Sera",
-   "Sebze bahçesi",
-   "Meyve ağacı"
-  ],
-  "ic": [
-   "Solucan gübresi"
-  ],
-  "kat": "Gübreler > Solucan Gübresi"
- },
  "ayin-kampanyasi-20-kg-kati-solucan-gubresi-1-lt-sivi-solucan-gubresi": {
   "giris": "Bu paket 20 kg katı solucan gübresi ile 1 litre sıvı solucan gübresini bir arada sunar. İki ürün birbirini tamamlar: katı gübre toprağa karışarak organik madde ve su tutma kapasitesi kazandırır; sıvı gübre sulama suyuyla ya da yapraktan verilerek gelişim döneminde düzenli besleme sağlar.",
   "icerik": [

@@ -1109,26 +1109,6 @@
   "Bitki Besinleri",
   "gubre"
  ],
- "1-ton-solucan-gubresi-fiyati": [
-  "1 Ton Solucan Gübresi (20 KG'lık Çuvallarla)",
-  "Hastürk Gübre",
-  56500.0,
-  null,
-  1,
-  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/94be1d85-9179-422b-89d5-91c8ac708ff7/image_540.webp",
-  "Solucan Gübresi",
-  "gubre"
- ],
- "1-ton-sivi-solucan-gubresi": [
-  "Sıvı Solucan Gübresi - 1 Ton (20 LT'lik Bidonlarda)",
-  "Hastürk Gübre",
-  130000.0,
-  160000.0,
-  0,
-  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1c9acf31-ed36-449b-b114-c6a80c7b5505/image_540.webp",
-  "Solucan Gübresi",
-  "gubre"
- ],
  "ayin-kampanyasi-20-kg-kati-solucan-gubresi-1-lt-sivi-solucan-gubresi": [
   "Ayın Kampanyası 20 Kg Katı Solucan Gübresi + 1 Lt Sıvı Solucan Gübresi",
   "Hastürk Gübre",
