@@ -57,6 +57,8 @@
 
 
 
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -484,6 +486,8 @@
 
 
 
+
+
   /* UST_MENU */
   header.top .bar { height: 76px; gap: 22px; } header.top .bar .logo { flex: none; width: 210px; height: 70px; }
   header.top .bar > form.search, header.top .msearch, header.top nav.cats { display: none !important; }
@@ -677,7 +681,9 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 
 
 
-<main class="wrap kurum tek"><style>
+
+
+<main class="wrap hk"><style>
 .kurum { padding: 30px 0 70px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
 .kurum.tek { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
 .kurum nav.yan { position: sticky; top: 110px; display: grid; gap: 2px; border: 1px solid var(--line); border-radius: 16px; padding: 10px; background: #fff; }
@@ -692,12 +698,68 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 .metin dt { font-weight: 700; } .metin dd { margin: 0; word-break: break-word; }
 .metin .gnc { color: var(--muted); font-size: 13.5px; margin-top: 26px; }
 @media (max-width: 900px) { .kurum { grid-template-columns: minmax(0, 1fr); gap: 18px; } .kurum nav.yan { position: static; display: flex; overflow-x: auto; scrollbar-width: none; } .kurum nav.yan b { display: none; } .kurum nav.yan a { flex: none; } .metin { font-size: 15.5px; } .metin dl { grid-template-columns: 1fr; gap: 2px; } .metin dd { margin-bottom: 8px; } }
-</style><article class="metin"><!--SAYFA--><h1>Hakkımızda</h1>
-<p>Tohum Express; sebze, ata, aromatik ve çiçek tohumlarını, fideleri, tohumla birlikte kullanılan toprak ve gübreleri, bahçe yataklarını ve saksıları bir arada sunan bir çevrim içi mağazadır.</p>
-<p>Her ürün sayfasında ekim zamanı, ekim derinliği ve çimlenme süresi gibi bilgileri vererek doğru tohumu doğru zamanda ekmenize yardımcı olmayı amaçlıyoruz. Balkonda saksıda sebze yetiştirenden bahçesini yeniden kuran hobi bahçecisine kadar herkesin aradığı ürünü ve bilgiyi tek yerde bulmasını istiyoruz.</p>
-<h2>Neler sunuyoruz?</h2>
-<ul><li>Sebze, ata, aromatik, çiçek, çim ve meyve tohumları</li><li>Dikime hazır sebze, yeşillik, aromatik ve çilek fideleri</li><li>Fide, sebze, meyve ağacı ve salon bitkisi toprakları; torf, cocopeat, perlit gibi toprak düzenleyiciler</li><li>Solucan gübresi, hümik asit, leonardit ve biochar</li><li>Modüler bahçe yatakları, dikey bahçe kuleleri ve saksılar</li></ul>
-<p>Ekim takvimi ve yetiştirme rehberleri için <a href="/blog">blogumuza</a>, sorularınız için <a href="tohumexpress-urun.html?u=iletisim">iletişim sayfamıza</a> göz atabilirsiniz.</p><!--/SAYFA--><p class="gnc">Son güncelleme: 29 Kasım 2026</p></article><div hidden><div id="aromaRail"></div><div id="ataRail"></div><div id="cal"></div><div id="cats"></div><div id="chipAy"></div><div id="chipList"></div><div id="cicekRail"></div><div id="firsatRail"></div><div id="hb"></div><div id="hs"></div><div id="months"></div><div id="plist"></div><div id="sebzeRail"></div><div id="steps"></div><div id="teToast"></div></div></main>
+</style><style>
+.hk { padding: 28px 0 70px; }
+.tohum-about { width: 100%; max-width: 1200px; margin: 0 auto; padding: 56px; background: linear-gradient(135deg, #fdfbf7 0%, #f4f9f4 100%); border-radius: 24px; position: relative; overflow: hidden; }
+.tohum-about * { box-sizing: border-box; }
+.tohum-about::before { content: ''; position: absolute; top: -100px; right: -100px; width: 350px; height: 350px; background: rgba(245, 147, 30, .05); border-radius: 50%; }
+.tohum-about::after { content: ''; position: absolute; bottom: -120px; left: -120px; width: 400px; height: 400px; background: rgba(11, 112, 56, .05); border-radius: 50%; }
+.tohum-content { position: relative; z-index: 1; }
+.tohum-header { text-align: center; margin-bottom: 46px; }
+.tohum-badge { display: inline-block; background: linear-gradient(135deg, #0b7038, #168c48); color: #fff; padding: 9px 26px; border-radius: 30px; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 22px; }
+.tohum-title { font-size: 36px; font-weight: 700; color: #2d3a2e; margin: 0; line-height: 1.3; }
+.tohum-title span { color: #f5931e; }
+.tohum-main { display: flex; gap: 48px; margin-bottom: 46px; }
+.tohum-left { flex: 1.2; } .tohum-right { flex: .8; display: flex; flex-direction: column; gap: 18px; }
+.tohum-intro { font-size: 18px; color: #0b7038; font-weight: 600; margin: 0 0 26px; padding: 20px 24px; border-left: 4px solid #f5931e; background: rgba(255, 255, 255, .75); border-radius: 0 12px 12px 0; line-height: 1.7; }
+.tohum-text { font-size: 16px; line-height: 1.85; color: #4a5a4b; margin: 0 0 20px; }
+.tohum-stat { background: #fff; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 6px 25px rgba(11, 112, 56, .08); border: 1px solid rgba(11, 112, 56, .05); }
+.tohum-stat-title { font-size: 22px; font-weight: 700; color: #f5931e; margin-bottom: 6px; }
+.tohum-stat-label { font-size: 13px; color: #6b7c6c; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.tohum-features { padding: 38px; background: #fff; border-radius: 20px; box-shadow: 0 6px 25px rgba(11, 112, 56, .05); }
+.tohum-features-title { font-size: 24px; font-weight: 700; color: #2d3a2e; margin: 0 0 30px; text-align: center; }
+.tohum-features-grid { display: flex; gap: 26px; }
+.tohum-feature-item { flex: 1; text-align: center; padding: 24px 20px; background: #fdfbf7; border-radius: 16px; border: 1px solid rgba(245, 147, 30, .15); transition: transform .3s ease; }
+.tohum-feature-item:hover { transform: translateY(-5px); }
+.tohum-feature-icon { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5931e, #f8b133); color: #fff; width: 50px; height: 50px; border-radius: 50%; font-size: 20px; margin-bottom: 16px; }
+.tohum-feature-name { font-size: 16px; font-weight: 700; color: #0b7038; margin: 0 0 10px; }
+.tohum-feature-text { font-size: 14px; color: #4a5a4b; line-height: 1.6; margin: 0; }
+.tohum-footer { margin-top: 38px; text-align: center; padding: 28px; background: rgba(255, 255, 255, .55); border-radius: 16px; }
+.tohum-footer-text { font-size: 17px; color: #4a5a4b; line-height: 1.7; margin: 0 0 18px; }
+.tohum-footer-text strong { color: #0b7038; }
+.tohum-location { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; background: linear-gradient(135deg, #0b7038, #168c48); border-radius: 30px; font-size: 14px; color: #fff; font-weight: 600; }
+@media (max-width: 1024px) { .tohum-about { padding: 46px 36px; } .tohum-main { gap: 32px; } .tohum-title { font-size: 31px; } .tohum-features-grid { gap: 18px; } }
+@media (max-width: 768px) { .hk { padding: 16px 0 50px; } .tohum-about { padding: 34px 20px; border-radius: 20px; } .tohum-header { margin-bottom: 30px; } .tohum-badge { font-size: 11px; padding: 8px 20px; margin-bottom: 18px; } .tohum-title { font-size: 25px; }
+  .tohum-main { flex-direction: column; gap: 26px; margin-bottom: 32px; } .tohum-right { flex-direction: row; flex-wrap: wrap; gap: 12px; } .tohum-stat { flex: 1; min-width: calc(50% - 6px); padding: 18px 12px; } .tohum-stat-title { font-size: 19px; } .tohum-stat-label { font-size: 11px; }
+  .tohum-intro { font-size: 16px; padding: 16px 18px; } .tohum-text { font-size: 15px; } .tohum-features { padding: 26px 16px; } .tohum-features-title { font-size: 20px; margin-bottom: 22px; } .tohum-features-grid { flex-direction: column; gap: 14px; }
+  .tohum-footer { margin-top: 28px; padding: 22px 16px; } .tohum-footer-text { font-size: 15px; } .tohum-location { font-size: 13px; padding: 10px 18px; } }
+@media (max-width: 400px) { .tohum-about { padding: 28px 16px; } .tohum-title { font-size: 22px; } }
+</style><!--SAYFA--><div class="tohum-about"><div class="tohum-content">
+ <div class="tohum-header"><p class="tohum-badge">Hakkımızda</p><h1 class="tohum-title">Tohumların <span>En Hızlı</span> ve Güvenilir Adresi</h1></div>
+ <div class="tohum-main">
+  <div class="tohum-left">
+   <p class="tohum-intro">Tarım ve doğa tutkunlarının yeni, hızlı ve güvenilir adresi Tohumexpress.com’a hoş geldiniz!</p>
+   <p class="tohum-text">Organik tarım, solucan gübresi ve özel toprak karışımları alanında sektörün güvenilir markası Hastürk Gübre bünyesinde kurulan Tohumexpress.com, bereketli bir hasadın en temel yapı taşı olan kaliteli tohumları toprakla en hızlı şekilde buluşturmak amacıyla yola çıkmıştır.</p>
+   <p class="tohum-text">Toprağın dilinden ve bitkinin doğal ihtiyacından anlayan köklü tecrübemizi, şimdi tohumculuk alanına taşıyoruz. Çok iyi biliyoruz ki; sağlıklı, güçlü ve verimli bir mahsulün sırrı, doğru ve kaliteli tohumla başlar.</p>
+   <p class="tohum-text">Amacımız; hobi amaçlı bitki yetiştiren doğaseverlerin ve profesyonel tarım yapan üreticilerimizin ihtiyaç duyduğu geniş yelpazedeki tohum çeşitlerini "express" hızında kapınıza kadar ulaştırmaktır.</p>
+  </div>
+  <div class="tohum-right">
+   <div class="tohum-stat"><div class="tohum-stat-title">Express</div><div class="tohum-stat-label">Hızlı Teslimat</div></div>
+   <div class="tohum-stat"><div class="tohum-stat-title">Yüksek</div><div class="tohum-stat-label">Çimlenme Oranı</div></div>
+   <div class="tohum-stat"><div class="tohum-stat-title">%100</div><div class="tohum-stat-label">Güvenli Alışveriş</div></div>
+   <div class="tohum-stat"><div class="tohum-stat-title">Hastürk</div><div class="tohum-stat-label">Güvencesi</div></div>
+  </div>
+ </div>
+ <div class="tohum-features">
+  <h2 class="tohum-features-title">Neden Tohumexpress.com?</h2>
+  <div class="tohum-features-grid">
+   <div class="tohum-feature-item"><span class="tohum-feature-icon">🛡️</span><h3 class="tohum-feature-name">Hastürk Güvencesi</h3><p class="tohum-feature-text">Tarım sektöründeki yıllara dayanan bilgi birikimimiz, toprağı tanıyan uzmanlığımız ve şeffaf kalite anlayışımızla yanınızdayız.</p></div>
+   <div class="tohum-feature-item"><span class="tohum-feature-icon">🚀</span><h3 class="tohum-feature-name">Hızlı ve Kesintisiz</h3><p class="tohum-feature-text">İhtiyacınız olan tohuma tam zamanında ulaşabilmeniz için optimize edilmiş, hızlı kargo ve güvenilir e-ticaret altyapısı.</p></div>
+   <div class="tohum-feature-item"><span class="tohum-feature-icon">🌱</span><h3 class="tohum-feature-name">Özenle Seçilmiş</h3><p class="tohum-feature-text">Her türlü toprak ve iklim koşuluna uygun, en yüksek verimi alabilmeniz için özenle test edilip seçilmiş tohum çeşitleri.</p></div>
+  </div>
+ </div>
+ <div class="tohum-footer"><p class="tohum-footer-text">Doğanın mucizesini ve <strong>bereketli yarınları</strong> birlikte büyütmekten gurur duyuyoruz.</p><span class="tohum-location">📍 Çatalca, İstanbul / Türkiye</span></div>
+</div></div><!--/SAYFA--><div hidden><div id="aromaRail"></div><div id="ataRail"></div><div id="cal"></div><div id="cats"></div><div id="chipAy"></div><div id="chipList"></div><div id="cicekRail"></div><div id="firsatRail"></div><div id="hb"></div><div id="hs"></div><div id="months"></div><div id="plist"></div><div id="sebzeRail"></div><div id="steps"></div><div id="teToast"></div></div></main>
 
 <footer>
   <div class="fnews"><div class="wrap">
@@ -711,7 +773,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
     <div><h4>Bilgilendirme</h4><ul><li><a href="tohumexpress-bilgi.html#gizlilik">Gizlilik ve Çerez Politikası</a></li><li><a href="tohumexpress-bilgi.html#mesafeli">Mesafeli Satış Sözleşmesi</a></li><li><a href="tohumexpress-bilgi.html#teslimat">Teslimat ve İade Koşulları</a></li><li><a href="tohumexpress-hesabim.html">Hesabım / Siparişlerim</a></li></ul></div>
     <div><h4>İletişim</h4><ul class="ct">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0505 118 29 29 · 0505 118 29 29</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0505 118 29 29</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@hasturkgubre.com.tr</li>
     </ul></div>
   </div>
