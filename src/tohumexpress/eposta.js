@@ -11,6 +11,8 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
+  puan: 'Müşteriye "Mağaza puanı kazandınız" e-postası (yorum ödülü)',
+  kupon: 'Teslimattan sonra müşteriye özel indirim kuponu e-postası (yalnız iletişim izni verenlere)',
   ekim: 'Aylık ekim e-postası: kişinin tohumları ve “bu ay ne ekilir?” (yalnız iletişim izni verenlere, ayda en çok bir)',
 };
 const ePostaMi = (x) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(String(x || ''));
@@ -188,6 +190,25 @@ ${dugme(SITE + '/hesabim', 'Hesabıma git')}
 <p style="margin:18px 0 0;font-size:14px">Ekim, bakım ve hasat rehberlerimiz <a href="${SITE}/blog" style="color:#1f6b3a">blogumuzda</a>.</p>`;
     return { konu: "Tohum Express'e hoş geldiniz", html: kabuk('Hoş geldiniz', govde, 'Bu e-postayı tohumexpress.com\'da üyelik oluşturduğunuz için aldınız.<br>') };
   },
+  puan(v) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">${tl(v.tutar)} mağaza puanı kazandınız</h1>
+<p style="margin:0 0 6px">Merhaba ${esc(String(v.ad || '').split(' ')[0])},</p>
+<p style="margin:0">Yorumunuz yayınlandı, teşekkür ederiz. ${esc(v.neden || '')} hesabınıza <b>${tl(v.tutar)}</b> mağaza puanı tanımlandı. Güncel puanınız: <b>${tl(v.bakiye)}</b>.</p>
+<p style="margin:12px 0 0">Puanınızı bir sonraki siparişinizde, hesabınıza giriş yaptıktan sonra ödeme sayfasında "Mağaza puanımı kullan" seçeneğiyle kullanabilirsiniz.</p>
+${dugme(SITE + '/hesabim', 'Puanımı gör')}`;
+    return { konu: 'Hesabınıza ' + tl(v.tutar) + ' mağaza puanı tanımlandı', html: kabuk('Mağaza puanı', govde) };
+  },
+  kupon(v) {
+    const son = new Date(v.son).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Bir sonraki siparişinize %${esc(v.oran)} indirim</h1>
+<p style="margin:0 0 6px">Merhaba ${esc(String(v.ad || '').split(' ')[0])},</p>
+<p style="margin:0">#${esc(v.no)} numaralı siparişinizi bizden aldığınız için teşekkür ederiz. Bir sonraki siparişinizde kullanabilmeniz için size özel, tek kullanımlık bir indirim kuponu tanımladık.</p>
+<p style="margin:16px 0;text-align:center"><span style="display:inline-block;border:2px dashed #1f6b3a;border-radius:12px;padding:12px 22px;font-size:20px;font-weight:bold;letter-spacing:2px;color:#1f6b3a">${esc(v.kod)}</span></p>
+<p style="margin:0;font-size:14px;color:#4a5560">Kupon yalnız bu e-posta adresiyle (${esc(v.eposta)}) verilen siparişte geçerlidir, bir kez kullanılabilir ve ${son} tarihine kadar geçerlidir. Ödeme sayfasında "İndirim kuponu" alanına yazmanız yeterli.</p>
+${v.yorum ? `<p style="margin:14px 0 0;font-size:14px">Aldığınız ürünleri değerlendirirseniz her sipariş için <b>${tl(v.yorum)}</b> mağaza puanı kazanırsınız.</p>` : ''}
+${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
+    return { konu: 'Size özel %' + v.oran + ' indirim kuponunuz', html: kabuk('İndirim kuponu', govde, 'Bu e-postayı iletişim izni verdiğiniz için aldınız. İstemiyorsanız bu e-postayı yanıtlayarak bildirin.<br>') };
+  },
 };
 
 // Olay e-postası: ayar yoksa ya da olay kapalıysa sessizce geçer; sonuç günlüğe yazılır. ctx.waitUntil içinde çağrılır.
@@ -195,7 +216,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'ekim'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
     try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }

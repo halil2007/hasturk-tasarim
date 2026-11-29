@@ -10,6 +10,8 @@ import { epostaApi } from './eposta.js';
 import { smsApi, smsBekleyenTest } from './sms.js';
 import { odemeIstek, posApi } from './pos.js';
 import { sepetIzle, terkApi } from './sepet-terk.js';
+import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle } from './cuzdan.js';
+import { epostaOlay } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
 import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi } from './uye-api.js';
 import { ekimHatirlatma } from './hatirlatma.js';
@@ -54,7 +56,7 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
     if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
       ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];
@@ -142,6 +144,9 @@ export default {
   async scheduled(ev, env, ctx) {
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
+    // Teslimattan sonra müşteriye özel kupon; e-posta yalnız iletişim izni verenlere (ticari ileti)
+    ctx.waitUntil(kuponZamanla(env, async (o, k) => { const e = String((o.musteri && o.musteri.eposta) || '').toLowerCase(); if (!e || !(o.iletisim_izni || (await env.SIPARIS.get('abone:' + e)))) return;
+      await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: (await sadakatAyar(env)).yorum }); }));
     if (ev.cron === '5 6 * * *') ctx.waitUntil(ekimHatirlatma(env, BASE)); // aylık ekim e-postası (günlük denetim)
     else ctx.waitUntil(blogYeniAcilan(env).then((L) => L.length ? indexNowBildir(env, [...L, 'https://tohumexpress.com/blog'], 'zamanlı blog yazısı') : null)); // saatlik: yayın anı gelen yazılar
   },
@@ -171,6 +176,7 @@ async function isle(req, env, ctx) {
     if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p === '/api/sepet-iz') return sepetIzle(req, env, BASE, json);
+    if (p === '/api/indirim') return indirimOnizle(req, env, json, await uyeOturum(req, env));
     if (p.startsWith('/api/odeme/') || p === '/odeme/sonuc') { const r = await odemeIstek(req, env, p, json, ctx); if (r) return r; }
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});

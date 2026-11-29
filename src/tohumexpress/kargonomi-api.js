@@ -10,6 +10,7 @@
 import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { kargoEpostasiGerekli } from './siparis-api.js';
+import { teslimSonrasi } from './cuzdan.js';
 import { Kargonomi, siparisToGonderi, adresKimligi, fiyatListesi, durumEsle, KargonomiHata } from './kargonomi.js';
 
 const AYAR = 'ayar:kargonomi';
@@ -109,6 +110,7 @@ async function durumYaz(env, k, kayit, ctx) {
   kayit.guncelleme = simdi;
   const kargoEposta = kargoEpostasiGerekli(kayit, onceki), smsOlay = smsSiparisSec(kayit, onceki);
   await env.SIPARIS.put('siparis:' + kayit.no, JSON.stringify(kayit));
+  if (kayit.durum === 'teslim_edildi' && onceki !== 'teslim_edildi') { const g = teslimSonrasi(env, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(g); else await g; }
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   return { kargonomi: kayit.kargonomi, durum: kayit.durum };

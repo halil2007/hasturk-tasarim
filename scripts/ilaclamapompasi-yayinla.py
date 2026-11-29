@@ -235,7 +235,7 @@ def dosyalar():
             h = TE.marka_yorum(sayfa_cevir(h, f))
             h = arama_ekle(TE.tukeniyor(TE.kategoriler_dugme(TE.alt_bilgi_duzelt(h))))
             h = TE.yc_ekle(h, json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
-            h = TE.kart_odeme(TE.stok_sinir(TE.saat_kaldir(h)), 'tohumexpress-' + f + '.html')
+            h = TE.hesap_cuzdan(TE.indirim_odeme(TE.kart_odeme(TE.stok_sinir(TE.saat_kaldir(h)), 'tohumexpress-' + f + '.html'), 'tohumexpress-' + f + '.html'), 'tohumexpress-' + f + '.html')
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')

@@ -213,7 +213,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
-            h = kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f)
+            h = hesap_cuzdan(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -502,6 +502,53 @@ document.addEventListener('input',function(ev){if(ev.target&&/^(eposta|tel|tad|t
 document.addEventListener('change',function(ev){if(ev.target&&ev.target.name==='eposta')gonder()});
 window.addEventListener('pagehide',gonder);})();
 </script>"""
+
+# Ödeme sayfası: müşteriye özel indirim kuponu ve mağaza puanı (giriş yapmış üye). Tutarlar sunucuda yeniden hesaplanır.
+IND_HTML = ('<div class="indKutu" style="margin:10px 0;padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px">'
+            '<div style="display:flex;gap:8px"><input id="kupKod" placeholder="İndirim kuponu" autocomplete="off" style="flex:1;min-width:0;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;text-transform:uppercase">'
+            '<button type="button" id="kupUy" style="height:42px;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer">Uygula</button></div>'
+            '<small id="kupMsj" style="font-size:12.5px"></small>'
+            '<label id="puanSat" hidden style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer"><input type="checkbox" id="puanKul" style="width:18px;height:18px;accent-color:var(--g)"><span>Mağaza puanımı kullan <b id="puanBak"></b></span></label>'
+            '<small id="puanGir" hidden style="font-size:12.5px;color:var(--muted)">Mağaza puanınız varsa kullanmak için <a href="/giris?don=/odeme" style="color:var(--g);font-weight:600">giriş yapın</a>.</small></div>')
+IND_JS = """
+<script>/* INDIRIM_ODEME */
+window.IND={kupon:null,puan:0,puanAcik:false};
+window.teIndHesap=function(top){var I=window.IND,k=I.kupon?Math.round(top*I.kupon.oran)/100:0,p=I.puanAcik&&I.puan?Math.min(I.puan,Math.max(0,top-k)):0;k=Math.round(k*100)/100;p=Math.round(p*100)/100;
+ var fy=function(n){return '−'+n.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})};var a=document.getElementById('indK'),b=document.getElementById('indP');
+ if(a){a.style.display=k?'':'none';var x=a.querySelector('.oKupon');if(x)x.textContent=fy(k)}if(b){b.style.display=p?'':'none';var y=b.querySelector('.oPuan');if(y)y.textContent=fy(p)}return k+p};
+(function(){var $i=function(i){return document.getElementById(i)};var ep=function(){var e=document.querySelector('[name=eposta]');return e?(e.value||'').trim():''};
+ var sor=function(kup){return fetch('/api/indirim',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kupon:kup||'',eposta:ep()})}).then(function(r){return r.json()})};
+ var yenile=function(){try{if(typeof tutar==='function')tutar()}catch(e){}};
+ document.addEventListener('DOMContentLoaded',function(){
+  sor('').then(function(d){if(!d.puan_acik)return;if(d.uye&&d.puan>0){IND.puan=d.puan;$i('puanSat').hidden=false;$i('puanBak').textContent='('+d.puan.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+')'}else if(!d.uye){$i('puanGir').hidden=false}}).catch(function(){});
+  $i('puanKul')&&($i('puanKul').onchange=function(e){IND.puanAcik=e.target.checked;yenile()});
+  $i('kupUy')&&($i('kupUy').onclick=function(){var k=($i('kupKod').value||'').trim(),m=$i('kupMsj');if(!k){IND.kupon=null;m.textContent='';yenile();return}
+   if(!ep()){m.style.color='#b42318';m.textContent='Önce e-posta adresinizi yazın; kupon e-postanıza tanımlıdır.';return}
+   m.style.color='var(--muted)';m.textContent='Kontrol ediliyor…';sor(k).then(function(d){if(d.kupon){IND.kupon=d.kupon;m.style.color='var(--g)';m.textContent='✓ %'+d.kupon.oran+' indirim uygulandı.'}else{IND.kupon=null;m.style.color='#b42318';m.textContent=d.kupon_hata||'Kupon geçersiz.'}yenile()}).catch(function(){m.textContent='Kontrol edilemedi, tekrar deneyin.'})});
+ });})();
+</script>"""
+def indirim_odeme(h, f):
+    if f != 'tohumexpress-odeme.html' or '<div class="r"><span>Kargo</span><span class="oKargo"></span></div>' not in h: return h
+    h = h.replace('<div class="r"><span>Kargo</span><span class="oKargo"></span></div>', '<div class="r"><span>Kargo</span><span class="oKargo"></span></div><div class="r" id="indK" style="display:none"><span>İndirim kuponu</span><span class="oKupon"></span></div><div class="r" id="indP" style="display:none"><span>Mağaza puanı</span><span class="oPuan"></span></div>', 1)
+    h = h.replace('<div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>', IND_HTML + '<div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>', 1)
+    h = h.replace("const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;", "const top = ara(), k = top < ESIK ? KARGO : 0, g = Math.max(0, top + k - (window.teIndHesap ? teIndHesap(top) : 0));", 1)
+    h = h.replace("  const veri = { sid:", "  const veri = { kupon: (window.IND && IND.kupon && IND.kupon.kod) || '', puan_kullan: !!(window.IND && IND.puanAcik), sid:", 1)
+    return h.replace('</body>', IND_JS + '</body>', 1)
+
+# Hesabım: mağaza puanı ve müşteriye özel kuponlar (Özet'in başında)
+CUZDAN_JS = """
+<script>/* HESAP_CUZDAN */
+(function(){fetch('/api/uye/cuzdan',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){d=d&&d.data;if(!d||!d.ayar||!d.ayar.aktif)return;
+ var tl=function(n){return (+n||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'})},e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var K=d.kuponlar.filter(function(k){return k.gecerli});
+ var h='<div class="bx" id="uCuzdan"><div class="bx-h"><h3>Mağaza puanım ve kuponlarım</h3></div><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><div style="flex:1;min-width:200px"><div style="font-size:30px;font-weight:800;color:var(--g)">'+tl(d.bakiye)+'</div><div style="color:var(--muted);font-size:13.5px">Ödeme sayfasında "Mağaza puanımı kullan" ile siparişinizden düşebilirsiniz.</div></div>'
+  +(K.length?'<div style="display:grid;gap:6px">'+K.map(function(k){return '<div style="border:1.5px dashed var(--g);border-radius:10px;padding:8px 12px;font-size:13.5px"><b style="letter-spacing:1px">'+e(k.kod)+'</b> · %'+e(k.oran)+' indirim · '+new Date(k.son).toLocaleDateString('tr-TR')+' tarihine kadar</div>'}).join('')+'</div>':'')+'</div>'
+  +'<p style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">'+(d.ayar.yorum?'Teslim edilen siparişinizdeki ürünleri değerlendirin, her sipariş için <b>'+tl(d.ayar.yorum)+'</b> puan kazanın. ':'')+(d.ayar.oran?'İkinci siparişinizden itibaren her teslim edilen siparişte tutarın %'+d.ayar.oran+'\\'si puan olarak hesabınıza eklenir.':'')+'</p>'
+  +(d.hareket.length?'<details style="margin-top:10px;font-size:13.5px"><summary style="cursor:pointer;font-weight:600">Puan hareketleri</summary><div style="display:grid;gap:4px;margin-top:8px">'+d.hareket.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:10px"><span>'+e(x.neden)+' <small style="color:var(--muted)">'+new Date(x.t).toLocaleDateString('tr-TR')+'</small></span><b style="color:'+(x.tutar>0?'var(--g)':'#b42318')+'">'+(x.tutar>0?'+':'')+tl(x.tutar)+'</b></div>'}).join('')+'</div></details>':'')+'</div>';
+ var s=document.getElementById('s-ozet');if(s)s.insertAdjacentHTML('afterbegin',h);}).catch(function(){})})();
+</script>"""
+def hesap_cuzdan(h, f):
+    return h.replace('</body>', CUZDAN_JS + '</body>', 1) if f == 'tohumexpress-hesabim.html' and 'id="s-ozet"' in h else h
 
 def kart_odeme(h, f):
     if f != 'tohumexpress-odeme.html': return h

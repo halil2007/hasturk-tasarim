@@ -4,6 +4,7 @@
 import { guvenliMetin } from './temizlik.js';
 import { epostaOlay } from './eposta.js';
 import { ipAgi } from './canli.js';
+import { yorumOdulu, uyeCuzdan } from './cuzdan.js';
 
 const CEREZ = 'te_uye', SURE = 30 * 86400, ITER = 100000;
 const EPOSTA = /^[^\s@<>"'`,;()]+@[^\s@<>"'`,;()]+\.[a-zA-Z]{2,}$/;
@@ -144,6 +145,7 @@ export async function uyeApi(req, env, p, j) {
     }
     await env.SIPARIS.put('uye:' + u.eposta, JSON.stringify(u)); return j({ data: disa(u) });
   }
+  if (yol === 'cuzdan' && req.method === 'GET') return j({ data: await uyeCuzdan(env, u.eposta) });
   if (yol === 'siparisler' && req.method === 'GET') {
     const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || [];
     const S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean).map(siparisOzet);
@@ -212,7 +214,7 @@ export async function yorumApi(req, env, p, j) {
   }
   const m = p.match(/^\/reviews\/([\w-]{8,40})$/); if (!m) return j({ hata: 'bulunamadı' }, 404);
   const k = 'yorum:' + m[1], y = await env.SIPARIS.get(k, 'json'); if (!y) return j({ hata: 'yorum bulunamadı' }, 404);
-  if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } if (!['onayli', 'red', 'bekliyor'].includes(v.durum)) return j({ hata: 'durum: onayli, red ya da bekliyor' }, 422); y.durum = v.durum; y.karar = new Date().toISOString(); await env.SIPARIS.put(k, JSON.stringify(y)); await urunYorumlariniYaz(env, y.slug); return j({ data: y }); }
+  if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } if (!['onayli', 'red', 'bekliyor'].includes(v.durum)) return j({ hata: 'durum: onayli, red ya da bekliyor' }, 422); const ilkOnay = v.durum === 'onayli' && y.durum !== 'onayli'; y.durum = v.durum; y.karar = new Date().toISOString(); await env.SIPARIS.put(k, JSON.stringify(y)); await urunYorumlariniYaz(env, y.slug); if (ilkOnay) { const c = await yorumOdulu(env, y); if (c) await epostaOlay(env, 'puan', { eposta: y.eposta, ad: y.k, tutar: c.hareket[0].tutar, bakiye: c.bakiye, neden: c.hareket[0].neden }); } return j({ data: y }); }
   if (req.method === 'DELETE') { await env.SIPARIS.delete(k); await urunYorumlariniYaz(env, y.slug); return j({ data: { silindi: true } }); }
   return j({ hata: 'yöntem' }, 405);
 }

@@ -49,6 +49,7 @@ JS = r"""
       ['odeme', 'Ödeme', 'Kartla ödeme (Ziraat Katılım sanal POS) ve havale/EFT hesapları.', I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>'), 'pos'],
       ['kargo', 'Kargo ve teslimat', 'Kargonomi entegrasyonu, kargo ücreti ve gönderim ayarları.', I('<path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>')],
       ['urun', 'Ürün ve stok', 'Stok kuralları ve ürün sayfası ayarları.', I('<path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>')],
+      ['sadakat', 'Mağaza puanı ve kuponlar', 'Yorum ödülü, %2 sadakat puanı ve teslimat sonrası müşteriye özel kupon.', I('<path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 20V7"/><path d="M12 7c-2-4-6-4-6-1.5S9 7 12 7zM12 7c2-4 6-4 6-1.5S15 7 12 7z"/>')],
       ['vitrin', 'Mevsim ve vitrin', 'Mevsime göre ürün sıralaması ve ana sayfa vitrini.', I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>')],
     ]],
     ['İletişim ve bildirimler', [
