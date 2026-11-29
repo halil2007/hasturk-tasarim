@@ -1,35 +1,8 @@
 [
- [
-  "seftali-agaci-sulama-meyve-buyumesi-ve-hasat-oncesi-su",
-  [
-   "ripe peaches on tree",
-   "peaches hanging branch",
-   "peach fruit orchard",
-   "Pfirsiche am Baum",
-   "pêches sur l'arbre",
-   "peaches on branch ripening"
-  ],
-  [
-   "peach",
-   "pfirsich",
-   "pêche",
-   "persica"
-  ]
- ],
- [
-  "salatalik-sulama-damla-hatti-siklik-ve-yaprak-islakligi",
-  [
-   "cucumber plant fruit garden",
-   "cucumbers growing vine",
-   "cucumber greenhouse plants",
-   "cucumbers hanging vines",
-   "Gurken Gewächshaus",
-   "concombres serre"
-  ],
-  [
-   "cucumber",
-   "gurke",
-   "concombre"
-  ]
- ]
+["sarimsak-sulama-soguk-kis-ilkbahar-ve-hasat-oncesi-su",["garlic plants growing garden","garlic field leaves","garlic bed spring","Knoblauch Pflanze Garten","ail plants potager","Allium sativum plants"],["garlic","knoblauch","ail","allium sativum"]],
+["sogan-sulama-yumru-donemi-esit-nem-ve-hasat-oncesi-kesme",["onion plants growing garden","onion field green tops","onion bed","Zwiebel Feld","oignon potager","Allium cepa plants"],["onion","zwiebel","oignon","allium cepa"]],
+["cilek-sulama-damla-hatti-meyve-donemi-ve-yaprak-islakligi",["strawberry plants garden bed","strawberry plants fruit","strawberry drip irrigation","Erdbeerpflanzen Beet","fraisiers potager","strawberry patch fruiting"],["strawberr","erdbeer","fraisier","fragola"]],
+["karpuz-sulama-meyve-tutumu-sisme-donemi-ve-hasat-oncesi",["watermelon plants field","watermelon vines garden","watermelon field irrigation","Wassermelonenfeld","pastèque champ","watermelons growing field"],["watermelon","wassermelone","pastèque","citrullus"]],
+["kavun-sulama-damla-hatti-seker-birikimi-ve-hasat-oncesi-su",["melon plants garden","cantaloupe vines field","muskmelon plants fruit","Melonenpflanze","melon plant potager","melons growing field"],["melon","cantaloupe","muskmelon","melone"]],
+["yaz-kabagi-sulama-hasat-sikligi-ve-yaprak-hastaligi-iliskisi",["zucchini plant garden","summer squash plants","zucchini plant fruit","Zucchinipflanze","courgette plant potager","zucchini plants field"],["zucchini","squash","courgette","kürbis"]]
 ]
