@@ -1,0 +1,28 @@
+{
+  "pompa": {
+    "baslik": "İlaçlama pompası seçerken üç soru",
+    "html": "<p><strong>İlaçlama pompası</strong> seçimi depo hacminden önce şu soruyla başlar: basıncı kim üretecek, sizin kolunuz mu yoksa bir akü mü? Ardından uygulama alanının büyüklüğü ve püskürtülecek sıvının türü gelir. Bu üç cevap, aşağıdaki üç gruptan birini işaret eder.</p>\n<h2>Üç grup, üç çalışma biçimi</h2>\n<table><tr><th>Grup</th><th>Basıncı üreten</th><th>Depo</th><th>Güçlü olduğu iş</th><th>Sınırı</th></tr><tr><td><a href=\"/el-tipi-ilaclama-pompalari\">El tipi</a></td><td>Kapaktaki piston ya da küçük şarjlı pompa</td><td>0,5–2 litre</td><td>Ev bitkisi, balkon, tek tek bitkiye müdahale</td><td>Bahçe ölçeğinde çok sık dolum</td></tr><tr><td><a href=\"/manuel-ilaclama-pompalari\">Manuel</a></td><td>Piston ya da sırt pompasında yan kol</td><td>0,5–20 litre</td><td>Elektriği olmayan arazi, seyrek ve kısa uygulama</td><td>Uzun işte basınç kolun temposuna bağlı</td></tr><tr><td><a href=\"/akulu-ilaclama-pompalari\">Akülü / şarjlı</a></td><td>Şarjlı akünün çalıştırdığı motor</td><td>2–16 litre</td><td>Sık tekrarlanan, saatler süren uygulama</td><td>Şarj planı ve akü bakımı ister</td></tr></table>\n<h2>Önce alanı ölçün, sonra depoyu seçin</h2>\n<p>Bir deponun kaç ağaca ya da kaç metrekareye yeteceği uca, basınca ve yürüme hızına göre değişir. En güvenilir yol, pompayı yalnız suyla doldurup bilinen bir alanı, örneğin 10 metrekarelik bir yatağı, her zamanki hızınızla püskürtmek ve harcanan suyu ölçmektir. Bu deneme hem depo boyunu hem de ilaç etiketindeki dozun alanınıza nasıl düşeceğini gösterir. Gereğinden büyük depo da kayıptır, çünkü artan karışım kullanılamaz.</p>\n<h2>Uç, pompanın kendisi kadar önemlidir</h2>\n<ul><li><strong>Ayarlanabilir uç:</strong> Sisten jete geçer; sis yaprağın iki yüzünü kaplar, jet yüksek dala uzanır.</li><li><strong>Yayvan uç:</strong> Zemine yakın, düz bir şerit bırakır; yabani ot ve çim alanında kullanılır.</li><li><strong>Açılı uç:</strong> Eğilmeden yaprak altına ulaşmayı kolaylaştırır.</li></ul>\n<p>İnce damla rüzgârda kolay sürüklenir. Rüzgârlı saatlerde uygulamayı ertelemek, komşu bitkiye ve kullanıcıya giden ilacı azaltır. Sabah erken ya da akşamüstü yapılan uygulamada karışım yaprakta daha yavaş kurur; güçlü güneşte ıslak yaprak yanabilir. Pompa ne olursa olsun eldiven takın ve ilacın etiketinde yazan maske, gözlük gibi koruyucu donanım uyarılarına uyun. Karışımı depoda değil, ayrı bir kapta hazırlayıp süzgeçten geçirerek dökmek uçların tıkanmasını azaltır.</p>\n<h2>Kimin için hangisi?</h2>\n<p>Salon bitkilerine yaprak spreyi veren biri için <a href=\"/uzman-1-lt-basincli-sprey-puskurtucu-k-5\">Uzman 1 Lt Basınçlı Sprey Püskürtücü (K-5)</a> gibi bir el spreyi yeterlidir. Elektriği olmayan bir bağda kollu 16–20 litrelik sırt pompası, her hafta saatlerce sera ya da meyvelik ilaçlayan biri için ise akülü sırt pompası daha az yorar. Ot ilacı kullanılan pompayı sebze ve meyveden ayrı tutmak iyi bir alışkanlıktır. Hortum, çubuk ya da tetik yıprandığında pompanın tamamı yerine <a href=\"/ilaclama-pompasi-yedek-parcalari\">yedek parçası</a> değiştirilebilir.</p>",
+    "sss": [
+      {
+        "soru": "İlaçlama pompası alırken ilk neye bakmalıyım?",
+        "cevap": "Önce basıncı kimin üreteceğine karar verin. Kısa ve seyrek işte elle basınç yeterlidir; saatler süren ve sık tekrarlanan işte akülü model kolu dinlendirir. Ardından alanınızı suyla deneyerek depo boyunu seçin."
+      },
+      {
+        "soru": "Bir depo ilaç ne kadar alana yeter?",
+        "cevap": "Sabit bir rakam yoktur; uç tipi, basınç ve yürüme hızı sonucu değiştirir. Pompayı suyla doldurup bilinen bir alanı püskürtün ve harcanan suyu ölçün. Bu oran hem depo başına kaplanan alanı hem de etiket dozunun hesabını verir."
+      },
+      {
+        "soru": "Ot ilacı ile böcek ilacı aynı pompayla atılabilir mi?",
+        "cevap": "Mümkünse ayrı pompa kullanın. İyi yıkanmamış bir depodan sebze ya da meyveye ot ilacı kalıntısı geçerse yapraklarda zarar görülebilir. Tek pompa varsa depo, hortum ve ucu ilacın etiketindeki temizlik talimatına göre birkaç kez yıkayın."
+      },
+      {
+        "soru": "İlaçlama pompası ile dezenfeksiyon yapılır mı?",
+        "cevap": "Yapılır; kümes, ahır, depo ve veranda gibi alanlarda dezenfektan püskürtmek için basınçlı ve akülü pompalar kullanılır. Dezenfektanın pompa malzemesine uygun olduğunu kontrol edin, bitki için kullandığınız pompayı ayrı tutun ve etiket uyarılarına uyun."
+      },
+      {
+        "soru": "Eski pompam damlatıyorsa yenisini mi almalıyım?",
+        "cevap": "Gövde sağlamsa çoğu zaman gerekmez. Damlama genellikle tetikten, sızıntı hortumdan, dengesiz püskürtme ise tıkalı uçtan ya da kırık çubuktan gelir. Ucu yıkayıp suyla deneyin; düzelmezse Uzman, Pomsan ve Delta uyumlu parçalardan ilgili olanı değiştirin."
+      }
+    ]
+  }
+}

@@ -25,6 +25,7 @@ def main():
     for s, c in te.items():
         if 'İlaçlama Pompaları' not in c['alt']: continue
         u = dict(c); u['kategori'] = 'pompa'; u['alt'] = [a for a in c['alt'] if a != 'İlaçlama Pompaları']
+        if 'litolan' in s: u['stok'] = 0; u['aktif'] = True  # Litolan pompaları gelmeyecek: sitede "stokta yok" görünür (kullanıcı isteği)
         a = ack.get(s) or {}
         u['aciklama'], u['metab'], u['meta'] = a.get('aciklama', ''), a.get('meta_baslik', ''), a.get('meta', '')
         U[s] = u
@@ -40,7 +41,8 @@ def main():
     n = m = 0
     for s, u in U.items():
         if s not in K: K[s] = u; n += 1
-        elif '--metin' in sys.argv:
+        if 'litolan' in s: K[s]['stok'] = 0; K[s]['aktif'] = True
+        if s in K and '--metin' in sys.argv and K[s] is not u:
             for f in ('aciklama', 'metab', 'meta', 'alt', 'kategori', 'galeri', 'img'): K[s][f] = u[f]
             m += 1
     istek('PUT', '/values/katalog', json.dumps(K, ensure_ascii=False).encode())
