@@ -148,10 +148,11 @@ def main(csv_yolu):
             r2 = dict(r)
             r2['Kategoriler'] = u['kat']; r2['Açıklama'] = u['aciklama']
             r2['Metadata Başlık'] = u['seo_baslik']; r2['Metadata Açıklama'] = u['seo_aciklama']
+            r2['Alış Fiyatı'] = ''  # depo herkese açık: alış fiyatı yazılmaz
             out_rows.append(r2)
         r = vs[0]
         img = r['Resim URL'].split(';')[0].replace('https://cdn.myikas.com/images/', '')
-        site[u['slug']] = [r['İsim'].strip(), r['Marka'] or 'HG', float(r['İndirimli Fiyatı'] or r['Satış Fiyatı']), float(r['Satış Fiyatı']) if r['İndirimli Fiyatı'] else None, 1, img, u['kat'].split(';')[0].split(' > ')[1]]
+        site[u['slug']] = [r['İsim'].strip(), r['Marka'] or 'HG', float(r['İndirimli Fiyatı'] or r['Satış Fiyatı']), float(r['Satış Fiyatı']) if r['İndirimli Fiyatı'] else None, 1 if sum(float(v['Stok:HasTürk Gübre Bağcılar Depo'] or 0) for v in vs) > 0 else 0, img, u['kat'].split(';')[0].split(' > ')[1]]
     ana = os.path.dirname(__file__)
     with open(os.path.join(ana, 'toprak-gubre-ikas.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter=d); w.writeheader(); w.writerows(out_rows)

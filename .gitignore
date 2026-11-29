@@ -3,3 +3,7 @@ node_modules/
 .claude/worktrees/
 .dev.vars
 .wrangler/
+
+# TohumExpress müşteri/sipariş aktarım çıktıları (kişisel veri, depoya girmez)
+veri/tohumexpress/aktarim/
+veri/tohumexpress/__pycache__/
