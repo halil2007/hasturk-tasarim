@@ -150,7 +150,6 @@ def hizli_sayfa(h):
     h = h.replace('sizes="(max-width: 700px) 60vw, 480px" alt="" loading="lazy" width="960" height="640"', 'sizes="(max-width: 700px) 92vw, 480px" alt="" loading="lazy" width="960" height="640"')
     # Google Merchant "yanlış beyan" kuralları: sitede olmayan ödeme yöntemi gösterilmez, satıcı ünvanı görünür, sabit fiyat yazılmaz
     h = h.replace('<div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>', ODEME_LOGOLAR)
-    h = h.replace('© 2026 Tohum Express. Tüm hakları saklıdır.', '© 2026 Tohum Express · Hastürk Gübre San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.')
     h = h.replace('<small>Premium Fide Toprağı · ₺249</small>', '<small>Premium Fide Toprağı</small>')
     h = h.replace('<b>Uzmanımıza sorun</b>', '<b>Bize sorun</b>')
     # ikas artık kullanılmıyor
@@ -234,6 +233,7 @@ def dosyalar():
         for f in sorted(os.listdir(ub)):
             ext = os.path.splitext(f)[1]
             if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, ikas_cevir(open(os.path.join(ub, f), encoding='utf-8').read())]
+    menu_logo(out)
     ortak_veri(out)
     return out
 
@@ -406,6 +406,17 @@ def alt_bilgi_duzelt(h):
 def kategoriler_dugme(h):
     return re.sub(r'<a href="((?:tohumexpress-)?/?kategori(?:\.html)?\?k=(?:sebze|pompa))">(<svg[^>]*><rect x="4" y="4")',
                   lambda m: '<a href="' + m.group(1) + '" onclick="var b=document.querySelector(\'.burger\');if(b&&document.getElementById(\'mMenu\')){event.preventDefault();b.click()}">' + m.group(2), h)
+
+# Telefon menüsündeki logo: kaynak görselde logonun çevresi geniş saydam boşluk; kırpılmış kopya büyük ve net görünür
+def menu_logo(out):
+    from PIL import Image
+    import io
+    im = Image.open(os.path.join(VERI, 'gorsel', 'theme-images', 'eebd094d-0ef6-4a42-9105-720bb3f2f004.webp')).convert('RGBA')
+    im = im.crop(im.getchannel('A').point(lambda x: 255 if x > 20 else 0).getbbox())
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=90); out['/tohumexpress-foto/te-logo-menu.webp'] = [TUR['.webp'], 1, base64.b64encode(b.getvalue()).decode()]
+    for k, v in out.items():
+        if k.endswith('.html') and isinstance(v[2], str) and '<div class="bas"><img' in v[2]:
+            v[2] = re.sub(r'<div class="bas"><img src="[^"]*"', '<div class="bas"><img src="/tohumexpress-foto/te-logo-menu.webp" width="236" height="63"', v[2]).replace('</head>', '<style>.mmenu .bas{padding:14px 12px 14px 18px}.mmenu .bas img{height:auto;width:236px;max-width:calc(100% - 52px)}.mmenu.on{z-index:2147483646}.mmenu .kl>a,.mmenu .ac>summary{box-sizing:border-box;width:100%;padding-right:16px}.mmenu .kl>a::after,.mmenu .ac>summary::after{position:static;flex:none;width:22px;text-align:center;font-weight:600;margin-left:auto;font-size:22px;color:var(--muted)}</style></head>', 1)
 
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
