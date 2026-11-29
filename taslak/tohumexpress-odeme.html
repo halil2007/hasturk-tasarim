@@ -12,7 +12,7 @@
   :root {
     --g: #1d6b34; --g-d: #0f4220; --g-dd: #0a2e16; --g-l: #6fae3c; --g-s: #eef5e8;
     --o: #f08a00; --o-d: #c86f00; --o-s: #fff3e2;
-    --cream: #faf7f0; --sand: #f2ede1; --ink: #17201a; --muted: #5d685f; --line: #e5e0d3;
+    --cream: #f5f7f4; --sand: #eef1ec; --ink: #17201a; --muted: #5d685f; --line: #e3e7e1;
     --r: 18px;
   }
   * { box-sizing: border-box; }
@@ -58,7 +58,7 @@
   .msearch .search { max-width: none; height: 46px; }
 
   /* ---------- açılış ---------- */
-  .hero { background: var(--cream); padding: 36px 0 40px; }
+  .hero { background: #fff; padding: 36px 0 40px; }
   .hero .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 44px; align-items: center; }
   .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--g); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 8px; }
   .eyebrow i { width: 22px; height: 22px; border-radius: 50%; background: var(--g-s); display: grid; place-items: center; font-style: normal; }
@@ -149,7 +149,7 @@
   /* ---------- ürün kartı ---------- */
   .rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s, border-color .15s; }
-  .card:hover { box-shadow: 0 14px 30px rgba(23,32,26,.08); border-color: #d6d0c0; }
+  .card:hover { box-shadow: 0 14px 30px rgba(23,32,26,.08); border-color: #cfd6cd; }
   .card .im { position: relative; background: var(--cream); aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 18px; }
   .card .im img { max-height: 100%; width: auto; object-fit: contain; }
   .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: var(--o); color: #fff; }
@@ -245,13 +245,13 @@
   .cal { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
   .cal .scroll { overflow-x: auto; }
   .cal table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 13.5px; }
-  .cal th, .cal td { padding: 0; height: 40px; border-bottom: 1px solid #efebe1; }
+  .cal th, .cal td { padding: 0; height: 40px; border-bottom: 1px solid #eceff0; }
   .cal thead th { background: var(--cream); font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
   .cal thead th.cur { color: var(--o-d); }
   .cal td.n { padding: 0 18px; font-weight: 600; white-space: nowrap; width: 170px; position: sticky; left: 0; background: #fff; z-index: 1; }
   .cal td.n small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; line-height: 1.2; }
-  .cal td.m { position: relative; border-left: 1px solid #f4f1ea; }
-  .cal td.m.cur { background: #fffaf2; }
+  .cal td.m { position: relative; border-left: 1px solid #f1f3f0; }
+  .cal td.m.cur { background: #fff8ee; }
   .cal td.m i { position: absolute; left: 3px; right: 3px; height: 10px; border-radius: 5px; }
   .cal td.m i.t { background: var(--g-l); top: 9px; }
   .cal td.m i.d { background: var(--o); bottom: 9px; }
@@ -406,10 +406,10 @@
   .ship .st { font-size: 13.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
   .ship .st::before { content: ""; width: 22px; height: 16px; flex: none; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='%231d6b34' stroke-width='1.8'%3E%3Cpath d='M1 2h13v10H1zM14 6h5l3 3v3h-8z'/%3E%3Ccircle cx='5' cy='14' r='2'/%3E%3Ccircle cx='17' cy='14' r='2'/%3E%3C/svg%3E"); }
   .ship b { color: var(--o-d); } .ship.ok b { color: var(--g); }
-  .ship .bar { height: 7px; border-radius: 4px; background: #efebe1; overflow: hidden; }
+  .ship .bar { height: 7px; border-radius: 4px; background: #eceff0; overflow: hidden; }
   .ship .bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--o), #f6b040); transition: width .4s; }
   .ship.ok .bar i { background: var(--g-l); }
-  .li { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f0ece2; align-items: center; }
+  .li { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eef1ec; align-items: center; }
   .li .pi { width: 72px; height: 72px; background: var(--cream); border-radius: 12px; display: grid; place-items: center; padding: 5px; }
   .li .pi img { max-height: 100%; }
   .li .nm { font-size: 14px; font-weight: 600; line-height: 1.3; }
@@ -420,7 +420,7 @@
   .st2 { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; height: 34px; }
   .st2 button { width: 30px; height: 32px; border: 0; background: none; font-size: 16px; color: var(--g-dd); }
   .st2 span { min-width: 22px; text-align: center; font-weight: 600; font-size: 14px; }
-  .rm { border: 0; background: none; color: #a09a8c; font-size: 12.5px; text-decoration: underline; padding: 0; }
+  .rm { border: 0; background: none; color: #98a196; font-size: 12.5px; text-decoration: underline; padding: 0; }
   .sug h4 { margin: 18px 0 10px; font-size: 14.5px; }
   .sug .it { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
   .sug .it img { width: 44px; height: 44px; object-fit: contain; background: var(--cream); border-radius: 8px; padding: 3px; }
@@ -438,7 +438,7 @@
   .df a.p { background: var(--g); color: #fff; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 
-  body { background: #f6f4ee; }
+  body { background: #fff; }
   .chead { background: #fff; border-bottom: 1px solid var(--line); }
   .chead .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
   .chead .safe2 { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--g); font-weight: 600; }
@@ -449,7 +449,7 @@
   .stp { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 12px; overflow: hidden; transition: box-shadow .2s; }
   .stp.on { border-color: #cfdcc6; box-shadow: 0 10px 30px rgba(15,66,32,.07); }
   .sh { display: flex; align-items: center; gap: 12px; padding: 18px 22px; }
-  .sh .n { width: 30px; height: 30px; border-radius: 50%; background: #ece8dd; color: var(--muted); font-weight: 700; font-size: 14px; display: grid; place-items: center; flex: none; }
+  .sh .n { width: 30px; height: 30px; border-radius: 50%; background: #e9ece7; color: var(--muted); font-weight: 700; font-size: 14px; display: grid; place-items: center; flex: none; }
   .stp.on .sh .n { background: var(--g); color: #fff; }
   .stp.done .sh .n { background: var(--g-s); color: var(--g); font-size: 0; }
   .stp.done .sh .n::after { content: "✓"; font-size: 15px; }
@@ -466,7 +466,7 @@
   label.f { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #3a453c; align-content: start; }
   label.f em { font-style: normal; color: var(--muted); font-weight: 400; }
   .f input, .f select, .f textarea { height: 50px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); width: 100%; transition: border-color .15s, box-shadow .15s; }
-  .f select:disabled { background: #f7f5f0; color: #a09a8c; }
+  .f select:disabled { background: #f5f7f4; color: #98a196; }
   .f textarea { height: 86px; padding: 12px 14px; resize: vertical; }
   .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--g); box-shadow: 0 0 0 3px rgba(29,107,52,.12); }
   .f.err input, .f.err select, .f.err textarea { border-color: #d0453a; background: #fff8f7; }
@@ -476,6 +476,10 @@
   .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; line-height: 1.45; }
   .chk input { width: 19px; height: 19px; accent-color: var(--g); margin-top: 1px; flex: none; }
   .chk a { color: var(--g); text-decoration: underline; font-weight: 600; }
+  .navr { display: flex; gap: 10px; align-items: center; margin-top: 20px; }
+  .navr .nx { margin-top: 0; }
+  .bk { height: 52px; padding: 0 20px; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; font-weight: 600; color: var(--g-dd); font-size: 15px; }
+  .bk:hover { border-color: var(--g); }
   .nx { margin-top: 20px; height: 52px; padding: 0 34px; border: 0; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 15.5px; }
   .nx:hover { background: var(--g-d); }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
@@ -494,7 +498,7 @@
   .opt:has(input:checked) { border-color: var(--g); background: #f6faf3; }
   /* ödeme adımı */
   .review { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 18px; }
-  .review div { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; padding: 11px 14px; font-size: 13.5px; border-bottom: 1px solid #f0ece2; }
+  .review div { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; padding: 11px 14px; font-size: 13.5px; border-bottom: 1px solid #eef1ec; }
   .review div:last-child { border-bottom: 0; }
   .review span { color: var(--muted); } .review button { border: 0; background: none; color: var(--g); font-weight: 700; font-size: 13px; }
   .secure { display: flex; gap: 12px; align-items: center; background: #f1f7ec; border: 1px solid #d6e6cc; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 13.5px; color: #2d4a33; }
@@ -566,7 +570,7 @@
     .cardwrap { grid-template-columns: 1fr; padding: 14px; }
     .ccard { max-width: 320px; }
     .review div { grid-template-columns: 1fr auto; } .review div span { grid-column: 1 / -1; }
-    .nx { width: 100%; }
+    .navr .nx { flex: 1; }
   }
 </style>
 </head>
@@ -588,7 +592,7 @@
       <label class="f"><span>E-posta</span><input name="eposta" type="email" required autocomplete="email" placeholder="ornek@eposta.com"><span class="msg">Geçerli bir e-posta yazın.</span><span class="hint">Sipariş onayı ve kargo takibi bu adrese gelir.</span></label>
       <label class="f"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="tel" required inputmode="tel" placeholder="5XX XXX XX XX"></div><span class="msg">Telefon numaranızı yazın.</span></label>
       <label class="chk full"><input type="checkbox">Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.</label>
-    </div><button class="nx">Devam et</button>
+    </div><div class="navr"><button class="nx">Devam et</button></div>
     <p class="hint" style="margin:12px 0 0">Daha önce alışveriş yaptınız mı? <a href="#" style="color:var(--g);font-weight:700">Giriş yapın</a>, adresleriniz otomatik gelsin.</p></div>
    </section>
 
@@ -597,13 +601,13 @@
     <div class="sb"><div class="fg">
       <label class="f"><span>Ad</span><input name="tad" required autocomplete="given-name"></label>
       <label class="f"><span>Soyad</span><input name="tsoyad" required autocomplete="family-name"></label>
-      <label class="f full"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="ttel" required inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
+      <label class="f full"><span>Alıcının cep telefonu <em>(kargo görevlisi arayabilir)</em></span><div class="tel"><span>+90</span><input name="ttel" required inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
       <label class="f"><span>İl</span><select name="til" required data-il><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
       <label class="f"><span>İlçe</span><select name="tilce" required data-ilce disabled><option value="">Önce il seçin</option></select></label>
       <label class="f full"><span>Mahalle</span><select name="tmah" required data-mah disabled><option value="">Önce ilçe seçin</option></select></label>
       <label class="f full"><span>Açık adres</span><textarea name="tadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label></div>
      <label class="chk" style="margin-top:14px"><input type="checkbox" checked>Bu adresi sonraki siparişlerim için kaydet</label>
-     <button class="nx">Devam et</button></div>
+     <div class="navr"><button class="bk">← Geri</button><button class="nx">Devam et</button></div></div>
    </section>
 
    <section class="stp fat" data-k="3" data-t="b">
@@ -628,13 +632,13 @@
       <div class="fg faddr" id="faddr">
       <label class="f"><span>Ad</span><input name="fad" required autocomplete="given-name"></label>
       <label class="f"><span>Soyad</span><input name="fsoyad" required autocomplete="family-name"></label>
-      <label class="f full"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="ftel" required inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
+      
       <label class="f"><span>İl</span><select name="fil" required data-il><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
       <label class="f"><span>İlçe</span><select name="filce" required data-ilce disabled><option value="">Önce il seçin</option></select></label>
       <label class="f full"><span>Mahalle</span><select name="fmah" required data-mah disabled><option value="">Önce ilçe seçin</option></select></label>
       <label class="f full"><span>Açık adres</span><textarea name="fadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label></div>
      </div>
-     <button class="nx">Devam et</button>
+     <div class="navr"><button class="bk">← Geri</button><button class="nx">Devam et</button></div>
     </div>
    </section>
 
@@ -643,14 +647,13 @@
     <div class="sb">
      <label class="opt"><input type="radio" name="kg" checked><div><b>Standart kargo</b><small>Siparişiniz hazırlanınca kargoya verilir; takip numarası e-postanıza ve telefonunuza gönderilir.</small></div><span class="pr2 kgF"></span></label>
      <label class="f"><span>Sipariş notu <em>(isteğe bağlı)</em></span><textarea name="not" placeholder="Örn. Kapıcıya bırakılabilir"></textarea></label>
-     <button class="nx">Ödeme adımına geç</button>
+     <div class="navr"><button class="bk">← Geri</button><button class="nx">Ödeme adımına geç</button></div>
     </div>
    </section>
 
    <section class="stp" data-k="5">
     <div class="sh"><span class="n">5</span><h2>Ödeme</h2></div>
     <div class="sb">
-     <div class="review" id="review"></div>
      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Ödemeniz güvende</b>Kart bilgileriniz 256 bit SSL ile şifrelenir ve Tohum Express tarafından saklanmaz. Ödemeyi onaylamanız için bankanızın 3D Secure ekranı açılır.</div></div>
      <div class="paybox" id="paybox">
       <label class="opt"><input type="radio" name="od" value="kart" checked><div><b>Kredi / banka kartı</b><small>Visa, Mastercard, Troy · tek çekim veya taksit</small></div></label>
@@ -673,6 +676,7 @@
      </div>
      <div class="confirm"><label class="chk"><input type="checkbox" id="onay"><span><a href="#">Ön Bilgilendirme Formu</a>'nu ve <a href="#">Mesafeli Satış Sözleşmesi</a>'ni okudum, kabul ediyorum.</span></label></div>
      <button class="paybtn" id="payBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="payTx"></span></button>
+     <div class="navr" style="justify-content:center;margin-top:10px"><button class="bk">← Kargo adımına dön</button></div>
      <div class="badges"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>256 bit SSL</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>3D Secure</span><i>VISA</i><i>Mastercard</i><i>TROY</i></div>
     </div>
    </section>
@@ -786,10 +790,11 @@ const fatTip = () => $('input[name=ft]:checked').value;
 function git(k) {
   $$('.stp').forEach((s) => { const n = +s.dataset.k; s.classList.toggle('on', n === k); if (n < k) { s.classList.add('done'); $('.sum1', s) && ($('.sum1', s).textContent = ozet(n)); } else s.classList.remove('done'); });
   if (k === 3) { if (!v('fadsoyad')) $('[name=fadsoyad]').value = (v('tad') + ' ' + v('tsoyad')).trim(); $('#sameAddr').textContent = adresYaz('t'); }
-  if (k === 5) $('#review').innerHTML = [[1, 'İletişim'], [2, 'Teslimat'], [3, 'Fatura'], [4, 'Kargo']].map(([n, t]) => `<div><span>${t}</span>${esc(ozet(n))}<button data-git="${n}">Değiştir</button></div>`).join('');
+  if (k === 2 && !v('ttel')) $('[name=ttel]').value = v('tel');
   const s = $(`.stp[data-k="${k}"]`); if (s.getBoundingClientRect().top < 0) s.scrollIntoView({ behavior: 'smooth' });
 }
 $$('.stp .nx').forEach((b) => b.onclick = () => { const s = b.closest('.stp'); if (dogrula(s)) git(+s.dataset.k + 1); });
+$$('.stp .bk').forEach((b) => b.onclick = () => git(+b.closest('.stp').dataset.k - 1));
 $$('.stp .ed').forEach((b) => b.onclick = () => git(+b.closest('.stp').dataset.k));
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-git]'); if (b) git(+b.dataset.git); });
 $$('input[name=ft]').forEach((r) => r.onchange = () => r.closest('.stp').dataset.t = r.value);
