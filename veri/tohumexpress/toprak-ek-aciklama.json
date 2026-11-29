@@ -2145,5 +2145,504 @@
    "Perlit"
   ],
   "kat": "Topraklar > Toprak Düzenleyiciler ve Katkı Maddeleri"
+ },
+ "florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi": {
+  "giris": "Florist Sinek ve Unlu Bit Önleyici Bitki Spreyi, Florist Guard serisinden bitkisel yağ esaslı, seyreltmeden kullanılan bir bakım spreyidir. Yaprağa ve gövdeye sıkıldığında yüzeyi ince bir yağ katmanıyla örter; bu katman küçük zararlıların hareket etmesini, nefes almasını ve yumurtlamasını zorlaştırır. Üretici ürünü ilaç ya da gübre olarak değil, hobi bitkileri için bir bakım ürünü olarak tanımlar.",
+  "icerik": [
+   "Bitkisel yağ bazlı, kaplayıcı formül",
+   "Hedef zararlılar: unlu bit, yaprak biti, yeşil bit ve tuta",
+   "Saksı toprağında üreyen küçük sineklere karşı toprak yüzeyine de sıkılabilir; bu sinekler çoğu zaman kalitesiz torfla eve girer",
+   "Hazır sprey şişe; karışım hazırlamak gerekmez"
+  ],
+  "kullanim": [
+   "Şişeyi sorunlu yaprak ve gövdeden yaklaşık 10 cm uzakta tutup püskürtün",
+   "Başlangıçta 3 gün arayla iki uygulama yapın, sonra haftada bir devam edin",
+   "Toprakta sinek varsa saksı toprağının yüzeyine de sıkın",
+   "Uygulamadan sonra bitkiyi doğrudan güneş alan bir yere koymayın"
+  ],
+  "uygun": "Ev, balkon ve bahçede yetiştirilen saksı ve süs bitkileri; özellikle unlu bit ya da toprak sineği görülen salon bitkileri.",
+  "seo_baslik": "Florist Unlu Bit ve Sinek Önleyici Sprey | Bitkisel Yağlı | Tohum Express",
+  "seo_aciklama": "Bitkisel yağ esaslı hazır sprey. Unlu bit, yaprak biti, tuta ve saksı toprağındaki sineklere karşı yaprağa, gövdeye ve toprak yüzeyine uygulanır.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "florist-tum-bitkiler-genel-kullanim-bitki-besini": {
+  "giris": "Florist Tüm Bitkiler Genel Kullanım Bitki Besini, potasyum ve iz element ağırlıklı, organik içerikli bir sıvı besindir. 20 ml'lik tek kullanımlık şaseler halinde gelir; her şase 1 litre suya katılır, böylece ölçü kabına gerek kalmaz. Salon ve ofis bitkilerinin yanında sebze, meyve ve çiçekli bitkilerde de kullanılır.",
+  "icerik": [
+   "Organik madde %60, organik karbon %20, organik azot %1",
+   "Potasyum (K₂O) %5: yaprak, çiçek ve meyve gelişiminde ve bitkinin su dengesinde görev alır",
+   "İz elementler: çinko, demir, mangan, bor",
+   "Kutuda 10 adet 20 ml şase (toplam 200 ml)"
+  ],
+  "kullanim": [
+   "Bir şaseyi 1 litre suya boşaltıp iyice karıştırın",
+   "Hazırladığınız suyla bitkinin toprağını sulayın",
+   "Uygulamayı 15 günde bir tekrarlayın",
+   "Şaseler tek kullanımlıktır; açılmamış şaseler havayla temas etmediği için içerik korunur"
+  ],
+  "uygun": "Salon ve ofis bitkileri, saksıda sebze ve meyve, balkon çiçekleri; farklı türleri tek bir besinle beslemek isteyenler için.",
+  "seo_baslik": "Florist Genel Bitki Besini | Potasyum ve İz Element | Tohum Express",
+  "seo_aciklama": "%5 potasyum, %60 organik madde ve iz element içeren sıvı besin. 20 ml şase 1 litre suya karıştırılır, 15 günde bir verilir; kutuda 10 şase.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi",
+   "Saksıda sebze"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "biosas-home-genel-kullanim-sivi-bitki-besini-500-ml": {
+  "giris": "Biosas Home Genel Kullanım Sıvı Bitki Besini, seyreltmeden kullanılan 500 ml'lik sprey şişede bir bitki besinidir. Azot, fosfor ve potasyumu (NPK) mikro besin elementleriyle birlikte içerir. Karışım hazırlamadan birkaç saksıyı beslemek isteyenler için pratik bir seçenektir.",
+  "icerik": [
+   "Azot (N), fosfor (P) ve potasyum (K)",
+   "Mikro besin elementleri",
+   "Sıvı form, 500 ml sprey (fısfıs) şişe; kullanıma hazır"
+  ],
+  "kullanim": [
+   "Şişeyi doğrudan kullanın; suyla karıştırmanız gerekmez",
+   "Besini bitkinin toprağına, kök bölgesine uygulayın",
+   "Uygulama sıklığı ve miktarı için ambalajdaki talimatı izleyin"
+  ],
+  "uygun": "Çiçekler, sebzeler, meyve ağaçları ve salon bitkileri; ev, balkon, teras, bahçe ve sera.",
+  "seo_baslik": "Biosas Home Sıvı Bitki Besini 500 ml | NPK | Tohum Express",
+  "seo_aciklama": "Azot, fosfor, potasyum ve mikro element içeren, seyreltmeden kullanılan sıvı bitki besini. Çiçek, sebze, meyve ve salon bitkileri için 500 ml sprey.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi",
+   "Saksıda sebze"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "florist-cicekli-bitkiler-sivi-konsantre-bitki-besini": {
+  "giris": "Florist Çiçekli Bitkiler Sıvı Konsantre Bitki Besini, iz element katkılı sıvı organomineral bir gübredir. Çiçek açan saksı ve bahçe bitkilerinde tomurcuk oluşumunu, çiçek rengini ve kök gelişimini desteklemek için NPK, vitamin ve organik bileşenleri birlikte verir. Tek kullanımlık 20 ml'lik paketler doz hesabını ortadan kaldırır.",
+  "icerik": [
+   "Azot, fosfor ve potasyum (NPK)",
+   "İz elementler, vitaminler ve organik bileşenler",
+   "Konsantre sıvı; 20 ml'lik tek kullanımlık paketler"
+  ],
+  "kullanim": [
+   "Bir paketi 1 litre suya karıştırın; ürünü hiçbir zaman seyreltmeden kullanmayın",
+   "Karışımı toprağa dökün ya da püskürtme şişesiyle yapraklara uygulayın",
+   "Haftada bir uygulayın; önerilen dozu artırmayın"
+  ],
+  "uygun": "Gül, menekşe, begonya, sardunya, açelya, cam güzeli, kasımpatı ve petunya gibi iç ve dış mekân çiçekleri; yeşil yapraklı salon bitkilerinde de kullanılabilir.",
+  "seo_baslik": "Florist Çiçekli Bitki Besini | Konsantre Sıvı | Tohum Express",
+  "seo_aciklama": "Gül, menekşe, sardunya ve petunya gibi çiçekli bitkiler için iz elementli sıvı besin. 20 ml paket 1 litre suya karıştırılır, haftada bir verilir.",
+  "kul": [
+   "Çiçek ve süs bitkisi",
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "florist-konsantre-orkide-besini": {
+  "giris": "Florist Konsantre Orkide Besini, orkidelere göre ayarlanmış NPK dengesine sahip sıvı bir besindir ve 20 ml'lik tek dozluk şaselerle gelir. Orkidenin yeniden çiçek açmamasının nedenlerinden biri eksik ya da yanlış beslemedir; düzenli ve ölçülü besleme yeni tomurcuk oluşumunu destekler. Hazır doz, fazla gübreleyip kökü yakma riskini azaltır.",
+  "icerik": [
+   "Orkidelere yönelik NPK dengesi",
+   "Mikro elementler",
+   "20 ml'lik tek kullanımlık şaseler"
+  ],
+  "kullanim": [
+   "Bir şaseyi 1 litre suyla tamamen karışana dek çalkalayın",
+   "Karışımı orkidenin ağaç kabuğu harcına dökün; yaprak ve çiçeklere püskürtmeyin",
+   "İki haftada bir uygulayın; dozu artırmayın"
+  ],
+  "uygun": "Phalaenopsis (gelin duvağı), Dendrobium, Cattleya, Oncidium, Vanda ve Miltonia orkideleri.",
+  "seo_baslik": "Florist Orkide Besini | 20 ml Tek Doz Şase | Tohum Express",
+  "seo_aciklama": "Orkideler için NPK dengeli konsantre sıvı besin. 20 ml şase 1 litre suya karıştırılıp iki haftada bir harca dökülür; Phalaenopsis ve diğer türler.",
+  "kul": [
+   "Orkide",
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini": {
+  "giris": "Florist Konsantre Sıvı Kaktüs ve Sukulent Bitki Besini, gövdesinde ya da yaprağında su depolayan bitkiler için düşük dozla çalışan sıvı bir besindir. Kaktüs ve sukulentler az besin ister; bu ürün ayda bir verilecek şekilde hazırlanmıştır. Bu bitkilerde çürümenin başlıca nedenleri aşırı sulama ve zayıf drenajdır; besin, iyi süzülen bir toprakla birlikte kullanılmalıdır.",
+  "icerik": [
+   "Kaktüs ve sukulentlere göre ayarlanmış dengeli besin",
+   "20 ml'lik tek kullanımlık şaseler",
+   "Üretici beyanına göre yaprak kalınlığını, rengi ve gövde diriliğini destekler"
+  ],
+  "kullanim": [
+   "Bir şaseyi 1 litre suya karıştırın",
+   "Karışımı ayda bir kez doğrudan toprağa dökün; gövdeye ve yaprağa püskürtmeyin",
+   "Kışın bitki dinlenmeye geçtiğinde aralığı 1,5 aya çıkarın"
+  ],
+  "uygun": "Gymnocalycium, Echinopsis ve Opuntia gibi kaktüsler; Aloe vera, Crassula (para ağacı), Echeveria, Haworthia, Sedum ve Kalanchoe gibi sukulentler; Senecio, Pilea ve Lithops.",
+  "seo_baslik": "Florist Kaktüs ve Sukulent Besini | Sıvı | Tohum Express",
+  "seo_aciklama": "Kaktüs ve sukulentler için sıvı konsantre besin. 20 ml şase 1 litre suya karıştırılır, ayda bir toprağa dökülür; kışın 1,5 ayda bir verilir.",
+  "kul": [
+   "Kaktüs ve sukulent",
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini": {
+  "giris": "Florist Yeşil Yapraklı Bitkiler Sıvı Konsantre Besini, çiçeğinden çok yaprağı için yetiştirilen ev ve ofis bitkilerine yönelik bir sıvı gübredir. Besin eksikliğine bağlı sararma ve matlaşma görülen bitkilerde yeni yaprak oluşumunu ve kök gelişimini desteklemek için kullanılır. 20 ml'lik şaseler sayesinde her seferinde aynı doz hazırlanır.",
+  "icerik": [
+   "Yeşil yapraklı bitkilere yönelik dengeli besin",
+   "20 ml'lik tek kullanımlık şaseler",
+   "Konsantre sıvı; yalnızca suyla seyreltilerek kullanılır"
+  ],
+  "kullanim": [
+   "Bir şaseyi 1 litre suyla iyice karıştırın",
+   "Bu suyla bitkinin toprağını sulayın; yapraklara püskürtmeyin",
+   "Haftada bir verin; bitkinin gelişim dönemine göre aralığı 10–15 güne açabilirsiniz",
+   "Önerilen oranın üstüne çıkmayın"
+  ],
+  "uygun": "Monstera (deve tabanı), kauçuk, şeflera, difenbahya, salon sarmaşığı, kurdele çiçeği, aglaonema, paşa kılıcı, areka ve bambu palmiyesi, yuka, dracaena, zamia, spathiphyllum ve kalatea.",
+  "seo_baslik": "Florist Yeşil Yapraklı Bitki Besini | Sıvı | Tohum Express",
+  "seo_aciklama": "Monstera, kauçuk, şeflera ve palmiye gibi yeşil yapraklı bitkiler için sıvı besin. 20 ml şase 1 litre suya karıştırılır, haftada bir toprağa verilir.",
+  "kul": [
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "subon-plus-dogal-yaprak-parlatici-sprey": {
+  "giris": "Chrysamed Subon Plus, yeşil yapraklı süs bitkilerinin yapraklarını temizlemek ve parlatmak için kullanılan hazır bir spreydir. İçeriği su ve bitkisel yağlardan oluşur; üretici beyanına göre solvent ve PBO içermez. Yaprak yüzeyindeki tozu ve su lekelerini alır, yaprağa doğal bir parlaklık verir.",
+  "icerik": [
+   "Su ve doğal bitkisel yağlar",
+   "Envira markası, Chrysamed üretimi",
+   "Yaprak gözeneklerini tıkamayacak şekilde hazırlanmıştır",
+   "Kapalı ve açık alanda kullanılabilir"
+  ],
+  "kullanim": [
+   "Spreyi yapraklardan 30–50 cm uzakta tutun ve tüm yaprakları hafifçe ıslatın",
+   "Ortalama 15 günde bir uygulayın",
+   "Akşam ya da güneşin yoğun olmadığı saatlerde uygulayın; çiçeklere sıkmayın",
+   "Ürünü kendi ambalajında, oda sıcaklığında saklayın"
+  ],
+  "uygun": "Çiçeksiz, yeşil yapraklı süs bitkileri ve kesme yeşillikler. Çok yumuşak ya da tüylü yapraklı bitkilerde kullanılmaz.",
+  "seo_baslik": "Chrysamed Subon Plus Yaprak Parlatıcı Sprey | Tohum Express",
+  "seo_aciklama": "Su ve bitkisel yağ içeren, solventsiz yaprak parlatıcı sprey. Yeşil yapraklı süs bitkilerinde tozu ve su lekesini alır; 15 günde bir uygulanır.",
+  "kul": [
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "florist-mantar-onleyici-bitki-spreyi-250-ml": {
+  "giris": "Florist Mantar Önleyici Bitki Spreyi, Florist Guard serisinden 250 ml'lik, bitkisel bazlı ve kullanıma hazır bir spreydir. Yaprak ve kök yüzeyinde ince bir film oluşturarak mantar etmenlerinin bitki dokusuna tutunmasını zorlaştırır. Külleme, mildiyö ve kurşuni küf gibi mantar kaynaklı sorunlara karşı koruyucu olarak kullanılır; üretici beyanına göre kimyasal ilaç içermez ve iz bırakmaz.",
+  "icerik": [
+   "Bitkisel bazlı koruyucu formül",
+   "Yaprak ve kök yüzeyinde film katmanı oluşturur",
+   "250 ml sprey şişe"
+  ],
+  "kullanim": [
+   "Yaprakta un serpilmiş gibi beyaz lekeler ya da gri küf katmanı gördüğünüzde uygulamaya başlayın",
+   "Sorunlu bölgeye yaklaşık 10 cm uzaktan püskürtün",
+   "İlk hafta 3 gün arayla 2 kez uygulayın, ardından haftada bir devam edin",
+   "Uygulamadan sonra bitkiyi gölgede ya da kapalı ortamda kurumaya bırakın; doğrudan güneşe çıkarmayın"
+  ],
+  "uygun": "Orkideler (kök ve yaprak bölgesi), balkon çiçekleri, salon ve süs bitkileri ile bahçe bitkileri. Yayılmış ve ilerlemiş bir hastalıkta il/ilçe tarım müdürlüğüne ya da bir ziraat mühendisine danışın.",
+  "seo_baslik": "Florist Mantar Önleyici Sprey 250 ml | Bitkisel | Tohum Express",
+  "seo_aciklama": "Külleme, mildiyö ve kurşuni küfe karşı bitkisel bazlı koruyucu sprey. Yaprak ve kökte film katmanı oluşturur; orkide ve süs bitkileri için 250 ml.",
+  "kul": [
+   "Orkide",
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "chrysamed-subon-bitki-yaprak-bakim-spreyi-500-ml": {
+  "giris": "Chrysamed Subon Bitki Yaprak Bakım Spreyi, ambalajında Envira Subon Bug Stop adıyla geçen, bitkisel yağ ve su bazlı 500 ml'lik bir yaprak bakım ürünüdür. Yaprak yüzeyinde koruyucu bir katman oluşturur; yaprak biti, un biti, küçük böcek ya da sineklenme görülen bitkilerin bakımına yardımcı olur. Yaprak gözeneklerini tıkamayacak ve fotosentezi engellemeyecek şekilde hazırlanmıştır.",
+  "icerik": [
+   "Bitkisel yağlar ve su",
+   "pH değeri 7 ± 2",
+   "Üretici beyanına göre eko toksisitesi yoktur",
+   "500 ml kullanıma hazır sprey"
+  ],
+  "kullanim": [
+   "Bitkiden yaklaşık 30 cm uzakta durun",
+   "Böcek ya da sinek görülen bölgeye ve çevresindeki yapraklara dengeli biçimde püskürtün",
+   "7 günde bir tekrarlayın; ambalajdaki talimatı da okuyun"
+  ],
+  "uygun": "Ev bitkileri, saksı çiçekleri, balkon ve teras bitkileri, süs ve bahçe bitkileri.",
+  "seo_baslik": "Chrysamed Subon Yaprak Bakım Spreyi 500 ml | Tohum Express",
+  "seo_aciklama": "Bitkisel yağ ve su bazlı yaprak bakım spreyi. Yaprak biti, un biti ve sineklenme görülen bitkilerde 7 günde bir, 30 cm mesafeden uygulanır.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "chrysamed-envira-subon-akilli-su-boncuklari-400-gr": {
+  "giris": "Chrysamed Envira Subon Akıllı Su Boncukları, saksı toprağına karıştırılan hidrojel polimer taneciklerdir. Toprakta fazla su olduğunda suyu içine çeker, toprak kurudukça bu suyu yavaş yavaş geri verir; böylece kök bölgesindeki nem daha dengeli kalır. Üretici beyanına göre uygun koşullarda saksı bitkilerinin su ihtiyacını yaklaşık 2 hafta azaltabilir.",
+  "icerik": [
+   "Hidrojel polimer, SMARTBON teknolojisi",
+   "Mineralleri dengelenmiş su ve mikro elementler içerir",
+   "Biyobozunur: zamanla toprakta çözünür",
+   "400 g ambalaj"
+  ],
+  "kullanim": [
+   "1 ölçü su boncuğunu 3 ölçü toprakla karıştırın",
+   "İsterseniz saksı toprağının üzerine de serpebilirsiniz",
+   "Sonrasında bitkiyi her zamanki düzeninde sulamaya devam edin",
+   "Kesme çiçek vazolarında süs amacıyla da kullanılabilir"
+  ],
+  "uygun": "Saksıdaki ev, ofis, süs, balkon ve teras bitkileri; özellikle düzenli sulamanın zor olduğu dönemler.",
+  "seo_baslik": "Subon Akıllı Su Boncukları 400 g | Hidrojel | Tohum Express",
+  "seo_aciklama": "Saksı toprağında fazla suyu tutup toprak kurudukça geri veren hidrojel su boncukları. 1 ölçü boncuk 3 ölçü toprağa karıştırılır; 400 g ambalaj.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "chrysamed-subon-hijyen-sprey": {
+  "giris": "Chrysamed Subon Hijyen Sprey, bitkilerin yaprak ve toprak hijyeni için kullanılan, hipokloröz asit içeren bir bakım spreyidir. Saksı toprağında zamanla oluşan kötü kokuyu azaltmaya yardımcı olur. Külleme görülen bitkilerin bakımında ve tohum temizliğinde de kullanılabilir.",
+  "icerik": [
+   "Etken içerik: hipokloröz asit",
+   "Sprey formu",
+   "İki uygulama yolu: sulama suyuna ekleme ya da yaprağa püskürtme"
+  ],
+  "kullanim": [
+   "Toprak kokusu için ürünü sulama suyuna ekleyin",
+   "Yaprak bakımı için doğrudan yaprak yüzeyine püskürtün",
+   "Doz ve sıklık için ambalaj üzerindeki talimatı izleyin",
+   "Güneş almayan, serin ve kuru bir yerde, kendi ambalajında saklayın"
+  ],
+  "uygun": "Saksı ve ev bitkileri; toprağı kötü kokan ya da yaprağında külleme görülen bitkiler; ekim öncesi temizlenecek tohumlar.",
+  "seo_baslik": "Chrysamed Subon Hijyen Sprey | Hipokloröz Asit | Tohum Express",
+  "seo_aciklama": "Hipokloröz asit içeren bitki hijyen spreyi. Saksı toprağındaki kötü kokuyu azaltır; sulama suyuna eklenir ya da yaprağa püskürtülür.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey": {
+  "giris": "Tarm BioLeaf Protector, neem (tespih) ağacının çekirdek özünden elde edilen neem yağı esaslı, 500 ml'lik hazır bir böcek kovucu spreydir. Yaprak, dal ve gövdede beslenen zararlıları bitkiden uzak tutmaya yardımcı olur; ambalajında yaprak temizleyici olarak da tanımlanır. Üretici beyanına göre zirai ilaç değildir: zararlıyı tümüyle yok etmez, sayısını kontrol altında tutmaya yardım eder.",
+  "icerik": [
+   "Neem yağı (tespih ağacı çekirdek özü)",
+   "Hedef: yaprak biti, unlu bit, kabuklu bit, beyaz sinek, böcek larvaları ve karınca",
+   "Seyreltmeden kullanılan 500 ml sprey şişe; Türkiye üretimi",
+   "Üretici beyanına göre toprakta ve bitkide kalıntı bırakmaz"
+  ],
+  "kullanim": [
+   "Şişeyi kullanmadan önce iyice çalkalayın",
+   "Zararlıların toplandığı yaprak, dal ve gövdeye püskürtün; beyaz sinek çoğunlukla yaprak altında olduğundan alt yüzü atlamayın",
+   "Zararlı görüldüğünde 15 günde bir, yoğun durumda haftada bir uygulayın; gerekirse toprağa da sıkın",
+   "Sabah erken ya da akşamüstü uygulayın; ilk kullanımda önce birkaç yaprakta deneyin"
+  ],
+  "uygun": "Ev, ofis, balkon ve teras bitkileri; çiçekli ve süs bitkileri; bahçe sebzeleri, meyve ağaçları ve sera bitkileri. Ruhsatlı bitki koruma ürünü gerektiren yoğun zararlı sorunlarında il/ilçe tarım müdürlüğüne ya da bir ziraat mühendisine danışın.",
+  "seo_baslik": "Tarm Neem Yağı Sprey 500 ml | Böcek Kovucu | Tohum Express",
+  "seo_aciklama": "Neem yağı esaslı hazır sprey; yaprak biti, unlu bit, kabuklu bit ve beyaz sineğe karşı kovucu. Yaprak altına, dala ve gövdeye 15 günde bir uygulanır.",
+  "kul": [
+   "Salon bitkisi",
+   "Çiçek ve süs bitkisi",
+   "Sebze bahçesi",
+   "Sera"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml": {
+  "giris": "Tarm Orchid Elixir, orkideler için hazırlanmış, seyreltmeden kullanılan 500 ml'lik sprey bir sıvı besindir. Azot, fosfor ve potasyumun yanında mikro elementler ve aminoasitler içerir. Üreticiye göre aminoasitler yaprak-kök gelişimi ile çiçek gelişimi arasındaki dengeyi korumaya yardım eder; formül, besinlerin sulamayla hızla yıkanmasını da azaltır. Bu, hızlı süzülen kabuk harcında yetişen orkideler için önemlidir.",
+  "icerik": [
+   "Azot (N), fosfor (P), potasyum (K)",
+   "Mikro elementler ve aminoasitler",
+   "500 ml sprey başlıklı şişe, kullanıma hazır; Türkiye üretimi"
+  ],
+  "kullanim": [
+   "Şişeyi çalkalayın",
+   "Yapraklara, köklere ya da harca püskürtün; yapraklarda üst ve alt yüzü hafifçe nemlendirin",
+   "Haftada bir uygulayın; bu sıklığı artırmayın",
+   "Doğrudan güneşte ve günün sıcak saatlerinde püskürtmeyin; açmış çiçeklere yoğun sıkmayın"
+  ],
+  "uygun": "Phalaenopsis (kelebek orkide) başta olmak üzere evde, ofiste ve serada saksıda yetiştirilen orkideler. Çiçeklenme yalnız besine değil ışık, sıcaklık, nem ve sulamaya da bağlıdır.",
+  "seo_baslik": "Tarm Orchid Elixir Orkide Besini 500 ml | Tohum Express",
+  "seo_aciklama": "NPK, mikro element ve aminoasit içeren hazır sprey orkide besini. Yaprağa, köke ya da harca haftada bir püskürtülür; seyreltme gerekmez, 500 ml.",
+  "kul": [
+   "Orkide",
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "tarm-cactus-core-kaktus-ve-sukulent-besini-sprey-500-ml": {
+  "giris": "Tarm Cactus Core, kaktüs ve sukulentler için hazırlanmış, sulandırmadan kullanılan 500 ml'lik sprey bir sıvı besindir. Azot, fosfor, potasyum, mikro elementler ve aminoasit içerir. Kaktüs ve sukulentler doğada besince fakir topraklarda yetiştiği için saksıda yoğun değil ölçülü beslenir; ürün haftada bir yapılan hafif püskürtmelerle kullanılır.",
+  "icerik": [
+   "Azot (N), fosfor (P), potasyum (K)",
+   "Mikro elementler ve aminoasitler",
+   "500 ml sprey başlıklı şişe; seyreltme gerekmez"
+  ],
+  "kullanim": [
+   "Şişeyi çalkalayıp bitkiye ya da saksı toprağına püskürtün",
+   "Toprağa uygularken yalnızca yüzeyi hafifçe nemlendirecek kadar sıkın",
+   "Haftada bir uygulayın; uygulamayı aktif büyüme dönemine yoğunlaştırın",
+   "Gövdede sıvı kalmamasına dikkat edin, bitkiyi havadar bir yerde tutun; doğrudan güneşte püskürtmeyin"
+  ],
+  "uygun": "Saksı kaktüsleri, Echeveria, Sedum, Haworthia ve diğer etli yapraklı sukulentler; ev, balkon ve sera koleksiyonları.",
+  "seo_baslik": "Tarm Cactus Core Kaktüs Besini 500 ml | Tohum Express",
+  "seo_aciklama": "Kaktüs ve sukulentler için NPK, mikro element ve aminoasitli hazır sprey besin. Bitkiye ya da toprağa haftada bir püskürtülür; 500 ml şişe.",
+  "kul": [
+   "Kaktüs ve sukulent"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "tarm-evergreen-pro-salon-bitkisi-besini-500-ml": {
+  "giris": "Tarm EverGreen Pro, yeşil yapraklı salon bitkileri için hazırlanmış, sulandırmadan kullanılan 500 ml'lik sprey bir sıvı besindir. Saksı toprağındaki besin, bitkinin tüketimi ve sulamayla zamanla azalır; bu ürün yaprak ve yeşil aksam gelişimini desteklemek için azot, fosfor, potasyum, mikro element ve aminoasit verir.",
+  "icerik": [
+   "Azot (N), fosfor (P), potasyum (K)",
+   "Mikro elementler ve aminoasitler",
+   "Üretici beyanına göre besinlerin sulamayla yıkanmasını azaltır",
+   "500 ml sprey başlıklı şişe; seyreltme gerekmez"
+  ],
+  "kullanim": [
+   "Şişeyi çalkalayıp yapraklara ya da saksı toprağına püskürtün",
+   "Yapraktan uygularken üst ve alt yüzü hafifçe nemlendirin",
+   "Haftada bir uygulayın; kışın gelişim yavaşladığı için uygulamayı aktif döneme yoğunlaştırın",
+   "Afrika menekşesi gibi tüylü yapraklı bitkilerde yaprak yerine toprağa uygulayın"
+  ],
+  "uygun": "Monstera (deve tabanı), areka palmiyesi, difenbahya, spatifilyum, eğrelti, sarmaşıklar ve asılı saksı bitkileri; ev ve ofis bitkileri.",
+  "seo_baslik": "Tarm EverGreen Pro Salon Bitkisi Besini | Tohum Express",
+  "seo_aciklama": "Monstera, areka, difenbahya ve eğrelti gibi yeşil yapraklı salon bitkileri için hazır sprey besin. Yaprağa ya da toprağa haftada bir; 500 ml.",
+  "kul": [
+   "Salon bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "tarm-petal-power-cicekli-bitki-besini-sprey-500-ml": {
+  "giris": "Tarm Petal Power, çiçek açan süs bitkileri için hazırlanmış, sulandırmadan kullanılan 500 ml'lik sprey bir sıvı besindir. Tomurcuk ve çiçeklenme döneminde artan besin ihtiyacını karşılamak için azot, fosfor, potasyum, mikro element ve aminoasit içerir.",
+  "icerik": [
+   "Azot (N), fosfor (P), potasyum (K)",
+   "Mikro elementler ve aminoasitler",
+   "500 ml sprey başlıklı şişe; seyreltme gerekmez"
+  ],
+  "kullanim": [
+   "Şişeyi çalkalayıp yapraklara ya da saksı toprağına püskürtün",
+   "Haftada bir uygulayın; uygulamayı büyüme ve çiçeklenme dönemine yoğunlaştırın",
+   "Açmış çiçeklerin taç yapraklarına yoğun sıkmayın",
+   "Sabah erken ya da akşamüstü, doğrudan güneş yokken uygulayın"
+  ],
+  "uygun": "Sardunya, petunya, menekşe, krizantem, açelya; balkon ve bahçe çiçekleri, mevsimlik çiçekler ve çiçek tarhları.",
+  "seo_baslik": "Tarm Petal Power Çiçek Besini 500 ml | Tohum Express",
+  "seo_aciklama": "Sardunya, petunya, menekşe ve krizantem gibi çiçekli bitkiler için NPK ve aminoasitli hazır sprey besin. Haftada bir uygulanır; 500 ml.",
+  "kul": [
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [],
+  "kat": "Gübreler > Bitki Besinleri"
+ },
+ "1-ton-solucan-gubresi-fiyati": {
+  "giris": "1 Ton Solucan Gübresi, HasTürk katı solucan gübresinin geniş alanlar için toplu ambalajıdır: 1.000 kg ürün, 20 kg'lık 50 çuval halinde gönderilir. Solucanların organik atıkları sindirmesiyle oluşan bu gübre toprağın organik maddesini artırır, yapısını düzeltir ve suyu daha iyi tutmasına yardım eder. Tarla, sera, meyve bahçesi ve peyzaj işleri için uygundur.",
+  "icerik": [
+   "Katı solucan gübresi (vermikompost), organik",
+   "Kötü koku yapmaz, yabancı ot tohumu içermez",
+   "20 kg'lık çuvallar, toplam 50 çuval (1.000 kg)"
+  ],
+  "kullanim": [
+   "Sebze tarımında toprak hazırlığı sırasında dekara 40–80 kg serpip toprağa karıştırın",
+   "Meyve fidanı dikiminde çukur başına 1,5–2 kg, çim alanlarda dekara 100–125 kg kullanın",
+   "Yılın her mevsiminde uygulanabilir; uygulamadan sonra sulayın",
+   "Nakliye ve teslim planı için sipariş öncesinde iletişime geçin; hazırlık süresi 5 iş günüdür"
+  ],
+  "uygun": "Sebze ve tarla üretimi, seralar, meyve bahçeleri ve peyzaj alanları gibi büyük ölçekli kullanım.",
+  "seo_baslik": "1 Ton Solucan Gübresi | 50 Çuval × 20 Kg | Tohum Express",
+  "seo_aciklama": "Tarla, sera ve meyve bahçesi için 1.000 kg katı solucan gübresi, 20 kg'lık 50 çuvalda. Sebzede dekara 40–80 kg; teslim hazırlığı 5 iş günü.",
+  "kul": [
+   "Sebze bahçesi",
+   "Sera",
+   "Meyve ağacı",
+   "Çim"
+  ],
+  "ic": [
+   "Solucan gübresi"
+  ],
+  "kat": "Gübreler > Solucan Gübresi"
+ },
+ "1-ton-sivi-solucan-gubresi": {
+  "giris": "Sıvı Solucan Gübresi - 1 Ton, HasTürk sıvı solucan gübresinin profesyonel üretim için toplu ambalajıdır: 1.000 litre ürün, 20 litrelik 50 bidonda gönderilir. Katı solucan gübresinden elde edilen konsantre bir sıvıdır. Üretici beyanına göre tortu bırakmadığı için damla sulama hatlarını, filtreleri ve pülverizatör memelerini tıkamaz.",
+  "icerik": [
+   "Konsantre organik sıvı solucan gübresi",
+   "Üretici beyanına göre doğal enzimler içerir",
+   "20 litrelik bidonlar, toplam 50 bidon (1.000 litre)"
+  ],
+  "kullanim": [
+   "Yapraktan: 100 litre suya 1–2 litre karıştırıp pülverizatörle püskürtün",
+   "Topraktan: damla sulama tankına ekleyin; miktarı bitkinin gelişim dönemine göre ayarlayın (küçük ölçekte 10 litre suya 50–100 ml)",
+   "Gelişim dönemi boyunca 15–21 günde bir tekrarlayın",
+   "Nakliye planı için sipariş öncesinde iletişime geçin; hazırlık süresi 5 iş günüdür"
+  ],
+  "uygun": "Açık tarla sebze ve meyve üretimi, seralar, meyve bahçeleri ve geniş peyzaj alanları.",
+  "seo_baslik": "Sıvı Solucan Gübresi 1 Ton | 50 Bidon × 20 L | Tohum Express",
+  "seo_aciklama": "Damla sulama ve pülverizatörle kullanılan 1.000 litre sıvı solucan gübresi, 20 litrelik 50 bidonda. Yapraktan 100 litre suya 1–2 litre katılır.",
+  "kul": [
+   "Sera",
+   "Sebze bahçesi",
+   "Meyve ağacı"
+  ],
+  "ic": [
+   "Solucan gübresi"
+  ],
+  "kat": "Gübreler > Solucan Gübresi"
+ },
+ "ayin-kampanyasi-20-kg-kati-solucan-gubresi-1-lt-sivi-solucan-gubresi": {
+  "giris": "Bu paket 20 kg katı solucan gübresi ile 1 litre sıvı solucan gübresini bir arada sunar. İki ürün birbirini tamamlar: katı gübre toprağa karışarak organik madde ve su tutma kapasitesi kazandırır; sıvı gübre sulama suyuyla ya da yapraktan verilerek gelişim döneminde düzenli besleme sağlar.",
+  "icerik": [
+   "20 kg katı solucan gübresi: toprak düzenleyici ve kök bölgesi besini",
+   "1 litre sıvı solucan gübresi: yapraktan ya da damla sulamayla verilir",
+   "İki ürün de organiktir, kimyasal katkı içermez"
+  ],
+  "kullanim": [
+   "Katı gübreyi dikim ya da ekim öncesinde toprağa karıştırın; saksı başına 100–125 g, meyve fidanı çukuruna 1,5–2 kg yeterlidir",
+   "Sıvı gübreyi yapraktan 1 litre suya 10–20 ml, topraktan 10 litre suya 50–100 ml oranında verin",
+   "Sıvı uygulamayı gelişim döneminde 15–21 günde bir tekrarlayın"
+  ],
+  "uygun": "Saksı bitkileri, hobi bahçeleri, meyve ağaçları, seralar ve tarla.",
+  "seo_baslik": "20 Kg Katı + 1 Lt Sıvı Solucan Gübresi Seti | Tohum Express",
+  "seo_aciklama": "20 kg katı ve 1 litre sıvı solucan gübresi bir arada. Katı gübre toprağı düzenler, sıvı gübre yapraktan ya da damla sulamayla düzenli besler.",
+  "kul": [
+   "Sebze bahçesi",
+   "Bahçe yatağı",
+   "Meyve ağacı",
+   "Sera"
+  ],
+  "ic": [
+   "Solucan gübresi"
+  ],
+  "kat": "Gübreler > Solucan Gübresi"
+ },
+ "hasturk-mukemmel-uclu-set": {
+  "giris": "HasTürk Mükemmel Üçlü Set, toprak hazırlığından düzenli beslemeye kadar üç ürünü bir pakette toplar: 5 kg katı solucan gübresi, 500 ml sıvı solucan gübresi ve 500 ml Hümix sıvı hümik asit. Katı gübre toprağa organik madde katar, sıvı gübre gelişim döneminde besler, hümik asit ise toprak yapısını ve kökün besin alımını destekler.",
+  "icerik": [
+   "1 adet katı solucan gübresi, 5 kg",
+   "1 adet sıvı solucan gübresi, 500 ml",
+   "1 adet Hümix sıvı hümik asit, 500 ml"
+  ],
+  "kullanim": [
+   "Katı gübreyi saksı harcına (saksı başına 100–125 g) ya da dikim çukuruna karıştırın",
+   "Sıvı solucan gübresini topraktan 10 litre suya 50–100 ml, yapraktan 1 litre suya 10–20 ml oranında 15–21 günde bir verin",
+   "Hümix'i ambalaj talimatına göre seyreltip toprağa ya da damla sulamayla uygulayın"
+  ],
+  "uygun": "Sebze ve meyve yetiştiriciliği, bahçe bitkileri, saksı ve balkon bitkileri, çiçekler.",
+  "seo_baslik": "HasTürk Mükemmel Üçlü Set | Solucan Gübresi ve Hümik Asit | Tohum Express",
+  "seo_aciklama": "5 kg katı solucan gübresi, 500 ml sıvı solucan gübresi ve 500 ml Hümix sıvı hümik asit bir arada. Sebze, meyve, bahçe ve saksı bitkileri için.",
+  "kul": [
+   "Sebze bahçesi",
+   "Bahçe yatağı",
+   "Meyve ağacı",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Solucan gübresi",
+   "Hümik asit"
+  ],
+  "kat": "Gübreler > Solucan Gübresi"
  }
 }

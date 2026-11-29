@@ -111,7 +111,15 @@ def temel():
     urun = al('URUN=')
     urun.update(al('Object.assign(URUN,'))
     if '/* YATAK_SAKSI */ Object.assign(URUN,' in s: urun.update(al('/* YATAK_SAKSI */ Object.assign(URUN,'))
-    return {'urun': urun, 'vary': al('const VARY ='), 'paket': al('const PAKET ='),
+    paket = al('const PAKET =')
+    pt = os.path.join(VERI, 'paket-tanim.json')  # set ürünlerinin içeriği (veri/tohumexpress/paket-tanim.json)
+    if os.path.exists(pt):
+        for k, v in json.load(open(pt, encoding='utf-8')).items():
+            if not k.startswith('_') and k in urun: paket[k] = v
+    # KDV varsayılanı: solucan gübresi %0 (kullanıcı bilgisi); diğerleri %20 (Worker'da)
+    tg = json.load(open(os.path.join(VERI, 'toprak-gubre-site.json'), encoding='utf-8'))
+    kdv = {k: 0 for k, v in tg.items() if len(v) > 7 and v[7] == 'gubre' and v[6] == 'Solucan Gübresi'}
+    return {'urun': urun, 'vary': al('const VARY ='), 'paket': paket, 'kdv': kdv,
             'kimlik': json.load(open(os.path.join(VERI, 'urun-kimlik.json'), encoding='utf-8'))}
 
 SRC = os.path.join(KOK, 'src', 'tohumexpress')

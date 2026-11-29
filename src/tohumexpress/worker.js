@@ -1,7 +1,7 @@
 // Tohum Express Worker: sayfalar, yönlendirmeler, sipariş kaydı ve API.
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) bu dosyanın başına sayfaları, ürün temelini ve yönlendirmeleri ekler:
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
-import { urunApi, katalogOku, canliBetik } from './katalog-api.js';
+import { urunApi, katalogOku, canliBetik, canliKatman } from './katalog-api.js';
 import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe, iletisimKaydet, mesajApi } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
@@ -186,7 +186,7 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); govde = govde.replace('<head>', '<head>\n' + canliBetik(K)); }
+    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE))); }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];

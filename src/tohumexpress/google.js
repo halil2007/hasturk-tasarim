@@ -33,6 +33,14 @@ async function ga4(a, gun) {
   const [oz, gn, sy, ky, ch] = d.reports.map(sat);
   return { ozet: oz[0] || [], gunluk: gn, sayfalar: sy, kaynaklar: ky, cihazlar: ch };
 }
+// GA4 anlık: son 30 dakika (toplam, dakika dakika, sayfa, şehir, cihaz, kaynak)
+async function ga4Anlik(a) {
+  const t = await erisim(a.hesap, 'https://www.googleapis.com/auth/analytics.readonly');
+  const rap = (boyut, ek = {}) => fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${a.ga4}:runRealtimeReport`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ dimensions: boyut.map((name) => ({ name })), metrics: [{ name: 'activeUsers' }], ...ek }) }).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error('Google Analytics (anlık): ' + ((d.error && d.error.message) || r.status)); return (d.rows || []).map((y) => [...(y.dimensionValues || []).map((v) => v.value), +y.metricValues[0].value]); });
+  const [top, dk, sayfa, sehir, cihaz] = await Promise.all([rap([]), rap(['minutesAgo']), rap(['unifiedScreenName'], { limit: 15, orderBys: [{ metric: { metricName: 'activeUsers' }, desc: true }] }), rap(['city'], { limit: 10, orderBys: [{ metric: { metricName: 'activeUsers' }, desc: true }] }), rap(['deviceCategory'])]);
+  const D = Array(30).fill(0); dk.forEach(([m, n]) => { const i = +m; if (i >= 0 && i < 30) D[29 - i] = n; });
+  return { aktif: top[0] ? top[0][0] : 0, dakika: D, sayfalar: sayfa, sehirler: sehir, cihazlar: cihaz };
+}
 async function gsc(a, gun) {
   const t = await erisim(a.hesap, 'https://www.googleapis.com/auth/webmasters.readonly');
   const q = (dims, satir = 25) => fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(a.gsc)}/searchAnalytics/query`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ startDate: tarih(gun + 2), endDate: tarih(2), dimensions: dims, rowLimit: satir }) }).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error('Search Console: ' + ((d.error && d.error.message) || r.status)); return (d.rows || []).map((x) => [...(x.keys || []), x.clicks, x.impressions, x.ctr, x.position]); });
@@ -53,6 +61,10 @@ export async function googleApi(req, env, p, j) {
       await env.SIPARIS.put(AYAR, JSON.stringify(a));
       return j({ data: { ga4: a.ga4 || '', gsc: a.gsc || '', hesap: a.hesap ? a.hesap.client_email : null } });
     }
+  }
+  if (p === '/google/anlik' && req.method === 'GET') {
+    if (!a.hesap || !a.ga4) return j({ hata: 'Google Analytics bağlı değil (Panel › Ayarlar › Analiz ve izleme kodları)' }, 412);
+    try { return j({ data: await ga4Anlik(a), zaman: new Date().toISOString() }); } catch (e) { return j({ hata: e.message }, 502); }
   }
   const m = p.match(/^\/google\/(analytics|search-console)$/);
   if (m && req.method === 'GET') {

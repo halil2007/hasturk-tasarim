@@ -1,0 +1,14 @@
+{
+  "_not": "Set ürünlerinin içeriği; ikas açıklamalarındaki 'Set İçeriği / Pakette Neler Var?' listesinden eşlendi (29 Kasım 2026). Florist besinleri seçeneksiz tek ürün olduğundan 1 adet sayıldı. Fide paketlerinde adetler ürün kodlarıyla (PF-xxxx) doğrulandı; her içerik kalemi, satılan fide ürününün paket adedine birebir denk (6 adet = 1 x '...-6-adet', 12 adet = 1 x '...-12-adet'). Tanımlanmayanlar: bahce-topragi-canlandirma-seti, cocopeat-ve-tarim-perliti-avantaj-paketi, hg-4lu-bitki-yetistirme-seti, kokulu-nane-fidesi-karisik-set-6-adet, ayin-kampanyasi-20-kg-kati-solucan-gubresi-1-lt-sivi-solucan-gubresi (içerik belirsiz veya sitede ayrı satılmıyor); serinova-kaktus-dikim-seti paket değil (alet seti).",
+  "kaktus-ve-sukulent-bakim-seti-20l-toprak-bitki-besini": [["kaktus-ve-sukulent-topragi|20 Lt", 1], ["florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini", 1]],
+  "kaktus-sukulent-3lu-dikim-bakim-seti": [["kaktus-ve-sukulent-topragi|20 Lt", 1], ["florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini", 1], ["serinova-kaktus-dikim-seti", 1]],
+  "limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi": [["limon-agaci-topragi-ozel-organik-karisim|20 Lt", 1], ["hasturk-sivi-solucan-gubresi|500 Ml", 1]],
+  "yaban-mersini-bakim-seti-20-lt-toprak-500-ml-solucan-gubresi": [["yaban-mersini-ve-ortanca-topragi|20 Lt", 1], ["hasturk-sivi-solucan-gubresi|500 Ml", 1]],
+  "orkide-topragi-besini-bakim-seti": [["gartengold-orkide-topragi", 1], ["florist-konsantre-orkide-besini", 1], ["hasturk-sivi-solucan-gubresi|250 Ml", 1]],
+  "cicek-topragi-bakim-seti": [["hg-cicek-topragi|10 Lt", 1], ["hasturk-sivi-solucan-gubresi|250 Ml", 1], ["florist-cicekli-bitkiler-sivi-konsantre-bitki-besini", 1]],
+  "hasturk-mukemmel-uclu-set": [["hasturk-kati-solucan-gubresi|5 Kg", 1], ["hasturk-sivi-solucan-gubresi|500 Ml", 1], ["hasturk-humix-sivi-humik-asit|500 Ml", 1]],
+  "kis-sebze-bahcesi-fide-paketi-24-fide": [["beyaz-lahana-fidesi-6-adet", 1], ["karnabahar-fidesi-6-adet", 1], ["brokoli-fidesi-6-adet", 1], ["alabas-kohlrabi-fidesi-6-adet", 1]],
+  "salata-bahcesi-fide-paketi-36-fide": [["dev-kivircik-marul-fidesi-12-adet", 1], ["yedikule-marul-fidesi-12-adet", 1], ["sugarloaf-hindiba-fidesi-6-adet", 1], ["kirmizi-yaprakli-hardal-otu-fidesi-6-adet", 1]],
+  "mutfak-yesilligi-fide-paketi-42-fide": [["genis-yaprak-maydanoz-fidesi-12-adet", 1], ["kivircik-maydanoz-fidesi-12-adet", 1], ["dereotu-fidesi-12-adet", 1], ["yesil-taze-sogan-fidesi-6-adet", 1]],
+  "cilek-ve-yesillik-fide-paketi-54-fide": [["albion-cilek-fidesi-6-adet", 1], ["dev-kivircik-marul-fidesi-12-adet", 1], ["yedikule-marul-fidesi-12-adet", 1], ["genis-yaprak-maydanoz-fidesi-12-adet", 1], ["kivircik-maydanoz-fidesi-12-adet", 1]]
+}

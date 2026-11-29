@@ -16,7 +16,8 @@ AYAR = """<div class="card" style="margin-bottom:14px" id="gglAyar"><!-- GOOGLE_
   <li>Bu alana mülk kimliğini, Search Console mülkünü ve indirdiğiniz JSON dosyasını girip kaydedin. Anahtar sunucuda saklanır, bir daha gösterilmez.</li></ol></details></div>"""
 a = '<div class="ay-p" id="ay-izleme" hidden><h2 class="ay-h">Analiz ve izleme kodları</h2>'
 assert a in s; s = s.replace(a, a + AYAR, 1)
-KART = """<div class="card" style="margin-top:14px" id="gaKart"><div class="hd"><h3>Google Analytics <small id="gaAlt">son 28 gün</small></h3></div><div id="gaIc" style="color:var(--muted)">Yükleniyor…</div></div>
+KART = """<div class="card" style="margin-top:14px" id="gaAnlikKart"><div class="hd"><h3>Google Analytics · şu an <small id="gaAnlikAlt">son 30 dakika, dakikada bir yenilenir</small></h3></div><div id="gaAnlik" style="color:var(--muted)">Yükleniyor…</div></div>
+   <div class="card" style="margin-top:14px" id="gaKart"><div class="hd"><h3>Google Analytics <small id="gaAlt">son 28 gün</small></h3></div><div id="gaIc" style="color:var(--muted)">Yükleniyor…</div></div>
    <div class="card" style="margin-top:14px" id="gscKart"><div class="hd"><h3>Google Search Console <small id="gscAlt">son 28 gün</small></h3></div><div id="gscIc" style="color:var(--muted)">Yükleniyor…</div></div>
   </section>"""
 i = s.index('<section id="v-analiz"><!-- ANALIZ_GERCEK -->'); j = s.index('</section>', i)
@@ -50,7 +51,16 @@ JS = r"""
         + `<div class="grid g22"><div>${tablo(['Arama sorgusu', 'Tıklama', 'Gösterim', 'Sıra'], d.sorgular.map((x) => [esc(x[0]), sayi(x[1]), sayi(x[2]), x[4].toFixed(1)]))}</div><div>${tablo(['Sayfa', 'Tıklama', 'Gösterim', 'Sıra'], d.sayfalar.map((x) => [esc(x[0].replace('https://tohumexpress.com', '')), sayi(x[1]), sayi(x[2]), x[4].toFixed(1)]))}</div></div>`; }
     catch (e) { $g('gscIc').innerHTML = `<p style="margin:0">${esc(e.message)}. <a href="#ayarlar" style="color:var(--g);font-weight:700">Ayarlar › Analiz ve izleme kodları</a> bölümünden bağlayın.</p>`; }
   }
-  addEventListener('hashchange', yukle); setTimeout(yukle, 400);
+  async function anlik() {
+    if (location.hash.replace('#', '') !== 'analiz' || !$g('gaAnlik')) return;
+    try { const d = await sipApi('/google/anlik', 'GET');
+      $g('gaAnlik').innerHTML = kpi([['Aktif kullanıcı (30 dk)', sayi(d.aktif)], ...d.cihazlar.map(([c, n]) => [({ mobile: 'Mobil', desktop: 'Masaüstü', tablet: 'Tablet' })[c] || c, sayi(n)])])
+        + cubuk(d.dakika.map((v, i) => [(29 - i) + ' dk önce', v]))
+        + `<div class="grid g22"><div>${tablo(['Sayfa (başlık)', 'Aktif kullanıcı'], d.sayfalar.map((x) => [esc(x[0]), sayi(x[1])]))}</div><div>${tablo(['Şehir', 'Aktif kullanıcı'], d.sehirler.map((x) => [esc(x[0]), sayi(x[1])]))}</div></div>`;
+      $g('gaAnlikAlt').textContent = 'son 30 dakika · ' + new Date().toLocaleTimeString('tr-TR'); }
+    catch (e) { $g('gaAnlik').innerHTML = `<p style="margin:0">${esc(e.message)}</p>`; }
+  }
+  addEventListener('hashchange', () => { yukle(); anlik(); }); setTimeout(() => { yukle(); anlik(); }, 400); setInterval(anlik, 60000);
 })();
 """
 k = s.rindex('</script>'); s = s[:k] + JS + s[k:]

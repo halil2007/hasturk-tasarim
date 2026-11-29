@@ -125,13 +125,13 @@ const duzMetin = (html) => html.replace(/<head>[\s\S]*?<\/head>/i, '').replace(/
 
 export const SABLON = {
   musteri_siparis(o) {
-    const eft = o.odeme !== 'kart';
+    const eft = o.odeme === 'eft', kargolu = !o.teslim || o.teslim === 'kargo';
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz alındı</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
-<p style="margin:0">#${o.no} numaralı siparişiniz bize ulaştı. ${eft ? 'Ödemeniz hesabımıza geçtiğinde siparişinizi hazırlamaya başlayacağız.' : 'Siparişinizi hazırlamaya başlıyoruz.'} Kargoya verildiğinde takip numarasını ayrıca e-postayla göndereceğiz.</p>
+<p style="margin:0">#${o.no} numaralı siparişiniz bize ulaştı. ${eft ? 'Ödemeniz hesabımıza geçtiğinde siparişinizi hazırlamaya başlayacağız.' : o.odeme === 'kapida' ? 'Ödemeyi teslimatta yapacaksınız; siparişinizi hazırlamaya başlıyoruz.' : 'Siparişinizi hazırlamaya başlıyoruz.'}${kargolu ? ' Kargoya verildiğinde takip numarasını ayrıca e-postayla göndereceğiz.' : ''}</p>
 ${eft ? `<div style="background:#fff8e6;border:1px solid #f3dfb0;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b><br>Tutar: <b>${tl(o.toplam)}</b><br>Açıklama kısmına sipariş numaranızı (<b>${o.no}</b>) yazın.</div>` : ''}
 ${kalemTablosu(o)}
-<p style="margin:0 0 4px;font-weight:bold">Teslimat adresi</p><p style="margin:0;font-size:14px;color:#3b4a3c">${adresMetni(o.teslimat || {})}</p>
+${kargolu ? `<p style="margin:0 0 4px;font-weight:bold">Teslimat adresi</p><p style="margin:0;font-size:14px;color:#3b4a3c">${adresMetni(o.teslimat || {})}</p>` : ''}
 <p style="margin:18px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilir ya da WhatsApp'tan yazabilirsiniz.</p>`;
     return { konu: `Siparişiniz alındı (#${o.no})`, html: kabuk('Siparişiniz alındı', govde) };
   },

@@ -33,7 +33,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     if (!b || !b.aktif) return j({ hata: 'ürün satışta değil: ' + metin(x[2] || x[0], 80) }, 409);
     if (!b.in_stock) return j({ hata: 'stokta yok: ' + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
     if (b.stock != null && n > b.stock) return j({ hata: `stokta ${b.stock} adet var: ` + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
-    kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
+    kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
   const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)), kargo = ara >= ESIK ? 0 : KARGO, indirim = 0;
   // Numara Durable Object'ten (atomik); kayıt yalnız boş numaraya yazılır
@@ -61,14 +61,14 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
 const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });
 export const siparisDisa = (o) => ({
   order_no: o.no, created_at: o.tarih, updated_at: o.guncelleme || o.tarih, status: o.durum,
-  payment_method: o.odeme === 'kart' ? 'card' : 'bank_transfer', currency: o.para || 'TRY',
+  payment_method: { kart: 'card', kapida: 'cash_on_delivery', nakit: 'cash' }[o.odeme] || 'bank_transfer', channel: o.kanal || 'web', source: o.kaynak || null, delivery: o.teslim || 'kargo', currency: o.para || 'TRY',
   subtotal: o.ara_toplam, shipping_fee: o.kargo, discount: o.indirim || 0, total: o.toplam,
   customer: { name: o.musteri.ad, phone: o.musteri.tel, email: o.musteri.eposta || null },
   shipping_address: adresDisa(o.teslimat || {}),
   invoice: o.fatura.tip === 'kurumsal'
     ? { type: 'corporate', company: o.fatura.unvan, tax_number: o.fatura.vkn, tax_office: o.fatura.vd, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null }
     : { type: 'individual', name: o.fatura.ad || o.musteri.ad, national_id: o.fatura.tckn || null, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null },
-  items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
+  items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, tax_rate: x.kdv ?? null, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
   note: o.not || null, shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
 });
 
@@ -78,7 +78,50 @@ export function kargoEpostasiGerekli(o, onceki) {
   o.eposta_kargo = new Date().toISOString(); return true;
 }
 
+// Panelden manuel sipariş: fiyat katalogdan gelir, yetkili kullanıcı birim fiyatı ve indirimi değiştirebilir
+const ODEME = { eft: ['eft', 'odeme_bekleniyor'], kapida: ['kapida', 'yeni'], odendi: ['nakit', 'yeni'] };
+async function manuelSiparis(req, env, BASE, j, ctx) {
+  let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
+  if (metin(m.ad, 120).length < 3) return j({ hata: 'Müşterinin adını ve soyadını yazın.' }, 422);
+  if (tel.length < 10) return j({ hata: 'Müşterinin telefon numarasını yazın.' }, 422);
+  const eposta = String(m.eposta || '').trim().slice(0, 160); if (eposta && !EPOSTA.test(eposta)) return j({ hata: 'E-posta adresi geçersiz.' }, 422);
+  const ham = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : []; if (!ham.length) return j({ hata: 'En az bir ürün ekleyin.' }, 422);
+  const teslim = ['kargo', 'magaza', 'elden'].includes(v.teslim) ? v.teslim : 'kargo', t = v.teslimat || {};
+  if (teslim === 'kargo' && (!t.il || !t.ilce || metin(t.adres, 400).length < 5)) return j({ hata: 'Kargo için il, ilçe ve açık adres gerekli.' }, 422);
+  const kalemler = [];
+  for (const x of ham) {
+    const b = birimFiyat(x[0], BASE, K); if (!b) return j({ hata: 'ürün bulunamadı: ' + metin(x[0], 80) }, 422);
+    const n = Math.max(1, Math.min(9999, parseInt(x[1], 10) || 1)), bf = x[2] === undefined || x[2] === null || x[2] === '' ? b.price : yuvarla(+x[2]);
+    if (!(bf >= 0)) return j({ hata: 'birim fiyat geçersiz: ' + b.product_name }, 422);
+    kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: bf, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
+  }
+  const ara = yuvarla(kalemler.reduce((s, x) => s + x.birim * x.adet, 0)), indirim = Math.min(ara, Math.max(0, yuvarla(+v.indirim || 0)));
+  const kargo = teslim !== 'kargo' ? 0 : v.kargo === 'auto' || v.kargo === undefined ? (ara - indirim >= ESIK ? 0 : KARGO) : Math.max(0, yuvarla(+v.kargo || 0));
+  const [odeme, durum0] = ODEME[v.odeme] || ODEME.eft, durum = teslim === 'elden' && v.odeme === 'odendi' ? 'teslim_edildi' : durum0;
+  const taban = parseInt(await env.SIPARIS.get('sayac'), 10) || 10500;
+  let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;
+  for (let d = 0; d < 5 && (await env.SIPARIS.get('siparis:' + n)); d++) n = env.CANLI ? await siparisNo(env, n) : n + 1;
+  await env.SIPARIS.put('sayac', String(n));
+  const f = v.fatura || {}, simdi = new Date().toISOString(), KAYNAK = ['Telefon', 'WhatsApp', 'Mağaza', 'E-posta', 'Diğer'];
+  const kayit = {
+    no: n, tarih: simdi, guncelleme: simdi, durum, odeme, kanal: 'manuel', kaynak: KAYNAK.includes(v.kaynak) ? v.kaynak : 'Diğer', teslim,
+    ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim), para: 'TRY',
+    musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta },
+    teslimat: teslim === 'kargo' ? adresAl({ ...t, ad: t.ad || m.ad, tel: t.tel || tel }) : adresAl({ ad: m.ad, tel }),
+    fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres || t) } : { tip: 'bireysel', ad: metin(f.ad || m.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres || t) },
+    not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })),
+    gecmis: [{ t: simdi, m: 'Manuel sipariş oluşturuldu (' + (KAYNAK.includes(v.kaynak) ? v.kaynak : 'Diğer') + ')' }],
+  };
+  await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
+  await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
+  await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  if (v.eposta_gonder !== false) { const ep = epostaOlay(env, 'musteri_siparis', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
+  return j({ data: siparisDisa(kayit) }, 201);
+}
+
 export async function siparisApi(req, env, p, BASE, j, ctx) {
+  if (p === '/orders' && req.method === 'POST') return manuelSiparis(req, env, BASE, j, ctx);
   if (p === '/orders' && req.method === 'GET') {
     const u = new URL(req.url), durum = u.searchParams.get('status'), since = u.searchParams.get('since');
     const sayfa = Math.max(1, +u.searchParams.get('page') || 1), adet = Math.min(100, Math.max(1, +u.searchParams.get('per_page') || 50));
