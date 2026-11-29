@@ -13,6 +13,9 @@
 
 
 
+
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -455,6 +458,10 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
 }
 /* MOBIL_SON */
 </style>
+<!-- GA4_BAS --><script>if (/(^|\.)tohumexpress\.com$/.test(location.hostname)) { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-VXNYPX0TR6'; document.head.appendChild(g); }
+window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-VXNYPX0TR6');
+window.teGA = function (ev, p) { try { gtag('event', ev, Object.assign({ currency: 'TRY' }, p)); } catch (e) {} };
+window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URUN !== 'undefined' ? URUN[k] : null); if (!u) return null; var p = String(k).split('|'); return { item_id: p[0], item_name: u[0], item_brand: u[1] || undefined, item_variant: p[1] || undefined, price: u[2], quantity: n || 1 }; };</script><!-- GA4_SON -->
 </head>
 <body>
 
@@ -512,6 +519,9 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   <div class="bl">Hesap ve yardım</div>
   <div class="hz"><a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp</a></div>
 </nav></div><!-- /mMenu -->
+
+
+
 
 
 
@@ -645,6 +655,7 @@ document.addEventListener('click', (e) => {
   sepeteKoy(s, 1);
 }, true);
 function sepeteKoy(s, n, sessiz) {
+  try { const i = window.teKalem && teKalem(s, n); if (i) teGA('add_to_cart', { value: i.price * n, items: [i] }); } catch (e) {}
   if (typeof SEPET !== 'undefined' && typeof kaydet === 'function') {
     const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, n]); else SEPET[i][1] += n; kaydet();
     if (typeof sayac === 'function') sayac(); if (typeof cekmece === 'function') cekmece(); if (typeof kargo === 'function') kargo(); if (typeof ac === 'function' && !sessiz) { ac(true); return; }
