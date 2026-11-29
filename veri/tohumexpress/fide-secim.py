@@ -206,12 +206,23 @@ def kv_oku(html):
     keys = {b for _, b in ALAN} | {'Marka', 'Ürün kodu', 'Paket içeriği', 'Fide formu', 'İçerikteki ürün kodları'}
     return {c: cells[j + 1] for j, c in enumerate(cells[:-1]) if c in keys and cells[j + 1] not in keys}
 
-def aciklama(ad, m, kv, kat):
+# fide-bilgi.json: Hızlı Bilgi değerlerinin aynı ölçü ve olgularla kendi sözlerimizle yazılmış hâli
+# ({slug: [[etiket, değer], ...]}); kaynak metinle birebir örtüşmeyi önler. Dosya yoksa kaynak tablo kullanılır.
+BILGI_YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fide-bilgi.json')
+BILGI = json.load(open(BILGI_YOL, encoding='utf-8')) if os.path.exists(BILGI_YOL) else None
+TOPRAK_ETIKET = 'Toprak tercihi'
+
+def aciklama(ad, m, kv, kat, bilgi=None):
     odak, giris, sss = m[0], m[1], m[2]
-    tablo = ''.join(f'<tr><th>{a}</th><td>{kv[b]}</td></tr>' for a, b in ALAN if kv.get(b))
-    tablo = f'<tr><th>Paket</th><td>{kv.get("Paket içeriği", "")}</td></tr><tr><th>Fide tipi</th><td>{kv.get("Fide formu", "")}</td></tr>' + tablo
+    if bilgi is not None:
+        tablo = ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in bilgi)
+        toprak = dict(bilgi).get(TOPRAK_ETIKET)
+    else:
+        tablo = ''.join(f'<tr><th>{a}</th><td>{kv[b]}</td></tr>' for a, b in ALAN if kv.get(b))
+        tablo = f'<tr><th>Paket</th><td>{kv.get("Paket içeriği", "")}</td></tr><tr><th>Fide tipi</th><td>{kv.get("Fide formu", "")}</td></tr>' + tablo
+        toprak = kv.get('Toprak')
     adimlar = ['Fideyi aldığınız gün gölgede dinlendirin, kök topağını kurutmayın.',
-               f'Dikim yerini hazırlayın: {kv["Toprak"].split(";")[0].lower()} en iyisidir.' if kv.get('Toprak') else 'Dikim yerini çapalayıp organik gübreyle zenginleştirin.',
+               f'Dikim yerini hazırlayın: {toprak.split(";")[0].lower()} en iyisidir.' if toprak else 'Dikim yerini çapalayıp organik gübreyle zenginleştirin.',
                'Fideyi kök topağı bozulmadan, saksıdaki derinliğiyle aynı seviyede dikin ve can suyu verin.',
                'İlk hafta toprağı nemli tutun; tutunduktan sonra toprak üstü kurudukça sulayın.']
     return (f'<p>{giris}</p>'
@@ -227,7 +238,7 @@ def main(yol):
         m = M.get(r['Slug']); assert m, r['Slug']
         kat = K[r['Kategoriler']]; kv = kv_oku(r['Açıklama'])
         r2 = dict(r); r2['Kategoriler'] = kat
-        r2['Açıklama'] = aciklama(r['İsim'], m, kv, kat)
+        r2['Açıklama'] = aciklama(r['İsim'], m, kv, kat, BILGI[r['Slug']] if BILGI else None)
         r2['Metadata Başlık'] = m[3]; r2['Metadata Açıklama'] = m[4]
         if not TAM_KLASOR: r2['Alış Fiyatı'] = ''  # depo herkese açık: alış fiyatı yalnız --tam çıktısında
         assert len(m[3]) <= 60, (r['Slug'], len(m[3])); assert len(m[4]) <= 160, (r['Slug'], len(m[4]))
