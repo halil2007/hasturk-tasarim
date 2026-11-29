@@ -232,11 +232,11 @@ def dosyalar():
         if kaynak == 'urun': h = TE.urun_sayfasi_ayir(h); h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)
         h = TE.ikas_cevir(TE.temiz(h))
         if f not in ('panel', 'eposta-sablonlari', 'eposta-yorum'):
-            h = TE.yc_ekle(arama_ekle(TE.kategoriler_dugme(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f))))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
+            h = TE.stok_sinir(TE.saat_kaldir(TE.yc_ekle(arama_ekle(TE.tukeniyor(TE.kategoriler_dugme(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f)))))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))))  # kartlarda yıldız ve değerlendirme sayısı
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
-            h = veri_bosalt(h)
+            h = TE.saat_kaldir(veri_bosalt(h))
             # Pompa logosu yatay ve ince: Tohum Express kutusundaki kırpma (cover + büyütme) logoyu kesiyordu
             if f == 'panel': h = h.replace('</head>', '<style>.brand img{width:190px!important;height:58px!important;object-fit:contain!important;object-position:left center;transform:none!important;background:#fff;border-radius:10px;padding:6px 8px;box-sizing:border-box}</style></head>', 1)
         for x, y in (('Akülü / Şarjlı İlaçlama Pompaları', 'Akülü İlaçlama Pompaları'), ('İlaçlama Pompası Yedek Parçası', 'Pompa Yedek Parçaları'), ('"El Tipi İlaçlama Pompası"', '"El Tipi İlaçlama Pompaları"')):

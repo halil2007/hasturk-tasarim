@@ -64,7 +64,7 @@ export async function smsApi(req, env, p, j) {
     let v; try { v = await req.json(); } catch (e) { v = {}; }
     if (!hazir(a)) return j({ hata: 'Önce kullanıcı adı, şifre ve SMS başlığını kaydedin.' }, 412);
     if (!numara(v.no)) return j({ hata: 'Geçerli bir cep telefonu numarası yazın (ör. 0505 123 45 67).' }, 422);
-    const r = await smsGonder(env, v.no, temiz(v.metin) || 'Bu bir test mesajıdır. SMS ayarlarınız çalışıyor.', 'test', a);
+    const r = await smsGonder(env, v.no, temiz(v.metin) || 'Tohum Express: Bu bir test mesajıdır. Sipariş SMS bildirimleri çalışıyor. tohumexpress.com', 'test', a);
     return r.ok ? j({ data: { gonderildi: true, jobid: r.jobid } }) : j({ hata: r.hata }, 502);
   }
   if (p === '/sms/basliklar' && req.method === 'GET') { // hesapta onaylı SMS başlıkları
@@ -120,4 +120,11 @@ export async function smsSiparisGonder(env, o, olay) {
     const ad = String((o.musteri && o.musteri.ad) || '').trim().split(/\s+/)[0] || 'Müşterimiz', kb = o.kargo_bilgi || {};
     await smsGonder(env, no, SABLON[olay]({ ad, no: o.no, toplam: o.toplam, kargo: kb.carrier, takip: kb.tracking_number, url: kb.tracking_url }), 'siparis_' + olay, a);
   } catch (e) { /* SMS hatası siparişi etkilemez */ }
+}
+
+// Panelden erişilemediğinde (ör. sunucuya dışarıdan istek atılamıyorsa) test SMS'i sıraya konur: KV "sms:test-bekleyen" = { no }.
+// Saatlik zamanlayıcı bunu kendi sisteminden gönderir ve kaydı siler.
+export async function smsBekleyenTest(env) {
+  try { const b = await env.SIPARIS.get('sms:test-bekleyen', 'json'); if (!b || !b.no) return; await env.SIPARIS.delete('sms:test-bekleyen');
+    await smsGonder(env, b.no, 'Tohum Express: Bu bir test mesajıdır. Sipariş SMS bildirimleri çalışıyor. tohumexpress.com', 'test'); } catch (e) {}
 }

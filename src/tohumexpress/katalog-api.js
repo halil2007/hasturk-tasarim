@@ -279,6 +279,13 @@ function vitrinAlanlari(c, tam, V) {
   if (c.secenekler) { const eskiG = {}; for (const r of (V && V.v) || []) eskiG[r[0]] = r[4];
     o.v = c.secenekler.map((x) => { const a = [x.deger, +x.fiyat || 0, x.eski == null ? null : +x.eski, (x.stok != null ? x.stok > 0 : x.var) ? 1 : 0, x.img && x.img !== eskiG[x.deger] ? x.img : '', x.sku || ''];
       while (a.length > 4 && a[a.length - 1] === '') a.pop(); return a; }); }
+  // "Tükeniyor": stoğu 1–4 adet kalan ürün ve seçenekler (sayı sayfada gösterilir; 0 = tükendi, bilinmeyen stok işaretlenmez)
+  const AZ = 5;
+  if (c.secenekler) { const vaz = {}; let top = 0, bil = true;
+    for (const x of c.secenekler) { if (x.stok == null) { bil = false; continue; } if (x.stok > 0) top += x.stok; if (x.stok > 0 && x.stok < AZ) vaz[x.deger] = x.stok; }
+    if (Object.keys(vaz).length) o.vaz = vaz; if (bil && top > 0 && top < AZ) o.az = top;
+    const vs = {}; for (const x of c.secenekler) if (x.stok != null) vs[x.deger] = Math.max(0, +x.stok || 0); if (Object.keys(vs).length) o.vs = vs; } // sepette seçenek başına üst sınır
+  else if (c.stok != null && c.stok > 0 && c.stok < AZ) o.az = c.stok;
   if (tam) { if (c.aciklama) o.aciklama = c.aciklama; if (c.galeri) o.galeri = c.galeri; }
   return o;
 }

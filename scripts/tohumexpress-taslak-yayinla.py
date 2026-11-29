@@ -213,7 +213,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
-            h = satici_unvan(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h)))))), f)
+            h = stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f)))
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -428,6 +428,44 @@ def satici_unvan(h, f):
     if f == 'tohumexpress-iletisim.html':
         h = h.replace('<!--/SAYFA--></div><div class="kartlar">', '<!--/SAYFA--></div><p style="margin:0 0 18px;color:var(--muted);font-size:14.5px">Tohum Express, <b style="color:var(--ink)">' + UNVAN + '</b> tarafından işletilir. Adres: Kızılcaali Mah. Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul</p><div class="kartlar">', 1)
     return h
+
+# "Tükeniyor": stoğu 5'in altına düşen ürünlerde kartta etiket, ürün sayfasında "Tükeniyor · son N adet" (veri: CANLI[slug].az / .vaz)
+TUKENIYOR = ("<style>.card .im .badge.az{top:auto;bottom:12px;left:12px;background:#c2410c}"
+             "#azUst{display:inline-flex;align-items:center;gap:8px;margin:2px 0 12px;padding:9px 14px;border-radius:12px;background:#fff1e8;border:1.5px solid #f4a26b;color:#b23c06;font-weight:800;font-size:15.5px;line-height:1.2}"
+             "#azUst i{width:9px;height:9px;border-radius:50%;background:#e4570e;box-shadow:0 0 0 4px rgba(228,87,14,.18);animation:azN 1.4s ease-in-out infinite}#azUst small{font-weight:600;color:#9a3a0b;font-size:13.5px}"
+             "@keyframes azN{50%{box-shadow:0 0 0 7px rgba(228,87,14,0)}}</style>"
+             "<script>window.AZN=function(s,d){var c=(window.CANLI||{})[s];if(!c)return 0;return (d&&c.vaz?c.vaz[d]:(d?0:c.az))||0};"
+             "window.AZB=function(s){var c=(window.CANLI||{})[s];return c&&(c.az||(c.vaz&&Object.keys(c.vaz).length))?'<span class=\"badge az\">Tükeniyor</span>':''};"
+             "window.AZG=function(s,d){var n=AZN(s,d),e=document.getElementById('azUst'),p=document.querySelector('.buy .price');if(!p)return;"
+             "if(!n){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='azUst';p.parentNode.insertBefore(e,p)}"
+             "e.innerHTML='<i></i>Tükeniyor <small>· stokta son '+n+' adet kaldı</small>'};"
+             "addEventListener('DOMContentLoaded',function(){if(typeof UU==='undefined'||(typeof VARY!=='undefined'&&VARY[UU]))return;AZG(UU)});</script>")
+# Sepette stok sınırı: bir ürün/seçenek sepete stoktaki adetten fazla eklenemez (sunucu da siparişte ayrıca denetler)
+STOK_SINIR = ("<script>window.STOKMAX=function(k){var p=String(k).split('|'),c=(window.CANLI||{})[p[0]];if(!c)return 1e9;"
+              "if(p.length>1){return c.vs&&c.vs[p[1]]!=null?c.vs[p[1]]:1e9}return c.stok!=null?Math.max(0,+c.stok):1e9};"
+              "window.STOKUYARI=function(k){var n=STOKMAX(k),t=document.getElementById('teStokUy');if(!t){t=document.createElement('div');t.id='teStokUy';"
+              "t.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:2147483647;background:#b42318;color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center';document.body.appendChild(t)}"
+              "t.textContent=n>0?'Bu üründen stokta '+n+' adet var; sepetinize daha fazla eklenemez.':'Bu ürün şu an stokta yok.';t.style.display='block';clearTimeout(t._z);t._z=setTimeout(function(){t.style.display='none'},3800)};"
+              "window.STOKKIRP=function(L){return (L||[]).map(function(x){var m=STOKMAX(x[0]);return m<1e9&&x[1]>m?[x[0],m].concat(x.slice(2)):x}).filter(function(x){return x[1]>0})};"
+              "window.STOKUYGUN=function(k,ekle,mevcut){var m=STOKMAX(k);if(mevcut+ekle<=m)return ekle;STOKUYARI(k);return Math.max(0,m-mevcut)};</script>")
+def stok_sinir(h):
+    h2 = h.replace("  if (typeof SEPET !== 'undefined' && typeof kaydet === 'function') {\n    const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, n]); else SEPET[i][1] += n; kaydet();",
+                   "  if (window.STOKUYGUN) { let mv = 0; try { mv = ((typeof SEPET !== 'undefined' ? SEPET : sepetOku()).find((x) => x[0] === s) || [0, 0])[1]; } catch (e) {} n = STOKUYGUN(s, n, mv); if (n < 1) return; }\n  if (typeof SEPET !== 'undefined' && typeof kaydet === 'function') {\n    const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, n]); else SEPET[i][1] += n; kaydet();")
+    h2 = h2.replace("else { SEPET[i][1] += d; if (SEPET[i][1] < 1) SEPET.splice(i, 1); }", "else { if (d > 0 && window.STOKMAX && SEPET[i][1] + d > STOKMAX(s)) { STOKUYARI(s); return; } SEPET[i][1] += d; if (SEPET[i][1] < 1) SEPET.splice(i, 1); }")
+    h2 = h2.replace("let SEPET = []; try { SEPET = (JSON.parse(sessionStorage.getItem('teSepet') || '[]') || []).filter((x) => URUN[x[0]]); } catch (e) {}",
+                    "let SEPET = []; try { SEPET = (JSON.parse(sessionStorage.getItem('teSepet') || '[]') || []).filter((x) => URUN[x[0]]); } catch (e) {}\nif (window.STOKKIRP) { const ks = JSON.stringify(SEPET); SEPET = STOKKIRP(SEPET); if (JSON.stringify(SEPET) !== ks) try { sessionStorage.setItem('teSepet', JSON.stringify(SEPET)); } catch (e) {} }")
+    return h2.replace('</head>', STOK_SINIR + '</head>', 1) if h2 != h else h
+
+def tukeniyor(h):
+    h2 = h.replace('${badge}${favBtn(s)}', "${badge}${window.AZB ? AZB(s) : ''}${favBtn(s)}")
+    h2 = h2.replace("sk.textContent = 'Stokta'; sk.style.color = '';", "sk.textContent = 'Stokta'; sk.style.color = ''; if (window.AZG) AZG(UU, d);")
+    h2 = h2.replace("sk.textContent = d + ' şu an stokta yok';", "sk.textContent = d + ' şu an stokta yok'; if (window.AZG) AZG(UU, '');")
+    return h2.replace('</head>', TUKENIYOR + '</head>', 1) if h2 != h else h
+
+# Çalışma saati hiçbir yerde yazılmaz (kullanıcı isteği, 30 Kasım 2026)
+def saat_kaldir(h):
+    return (h.replace('<br>Hafta içi 09:00–18:00', '').replace('Mesajlarınıza mesai saatleri içinde en kısa sürede dönüş yapıyoruz.', 'Mesajlarınıza en kısa sürede dönüş yapıyoruz.')
+             .replace('<input value="Hafta içi 09:00–18:00', '<input placeholder="Boş bırakılabilir" value="'))
 
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
