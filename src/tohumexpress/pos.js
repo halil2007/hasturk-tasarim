@@ -19,6 +19,11 @@ export async function posAyar(env) { return (env && env.SIPARIS && (await env.SI
 const hazir = (a) => !!(a.mbr && a.isyeri && a.kullanici && a.sifre && a.anahtar);
 export const kartAcik = (a) => !!(a.aktif && hazir(a));
 const disa = (a) => ({ formSifre: !!a.formSifre, aktif: !!a.aktif, mbr: a.mbr || '', isyeri: a.isyeri || '', kullanici: a.kullanici || '', sifre_var: !!a.sifre, anahtar_var: !!a.anahtar, hazir: hazir(a), acik: kartAcik(a) });
+// Siparişe özel ödeme anahtarı: yalnız siparişi oluşturan tarayıcı ödeme başlatabilir (sıralı sipariş numarasıyla başkası deneme hakkını tüketemesin)
+export async function odemeAnahtari(env, no) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('odeme|' + (env.API_ANAHTARI || env.PANEL_SIFRE || 'te')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(String(no)))).slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join('');
+}
 const tutarStr = (n) => (Math.round((+n || 0) * 100) / 100).toFixed(2);
 
 async function sha1b64(s) { const h = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)); return btoa(String.fromCharCode(...new Uint8Array(h))); }
@@ -42,7 +47,7 @@ async function sorgula(a, orderId) {
 }
 
 // Ödeme sonucu sayfası (bankadan dönüşte gösterilir)
-function sonucSayfasi(ok, no, mesaj, bekle) {
+function sonucSayfasi(ok, no, mesaj, bekle, t) {
   const renk = ok ? '#1d6b34' : bekle ? '#b26a00' : '#b42318';
   const baslik = ok ? 'Ödemeniz alındı' : bekle ? 'Ödemeniz kontrol ediliyor' : 'Ödeme tamamlanamadı';
   const metin = ok ? `Sipariş numaranız <b>${esc(no)}</b>. Siparişiniz hazırlanmaya başladığında ve kargoya verildiğinde size haber vereceğiz.`
@@ -51,7 +56,7 @@ function sonucSayfasi(ok, no, mesaj, bekle) {
   return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${baslik} | ${MAGAZA}</title>
 <style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f7f4;color:#17201a;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}.k{max-width:520px;width:100%;background:#fff;border-radius:22px;padding:32px 28px;box-shadow:0 20px 50px rgba(0,0,0,.08);text-align:center}.i{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:${renk}}h1{margin:0 0 10px;font-size:26px}p{color:#4a5560;line-height:1.6;margin:0 0 22px}a{display:inline-block;margin:4px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}.a1{background:${renk};color:#fff}.a2{border:1.5px solid #d9dfd6;color:#17201a}</style></head>
 <body><div class="k"><div class="i">${ok ? '✓' : bekle ? '…' : '!'}</div><h1>${baslik}</h1><p>${metin}</p>
-${ok || bekle ? `<a class="a1" href="/hesabim#siparisler">Siparişlerim</a><a class="a2" href="/">Alışverişe devam et</a>` : `<a class="a1" href="/odeme?tekrar=${encodeURIComponent(no)}">Tekrar dene</a><a class="a2" href="/sepet">Sepete dön</a>`}
+${ok || bekle ? `<a class="a1" href="/hesabim#siparisler">Siparişlerim</a><a class="a2" href="/">Alışverişe devam et</a>` : `<a class="a1" href="/odeme?tekrar=${encodeURIComponent(no)}&t=${encodeURIComponent(t || '')}">Tekrar dene</a><a class="a2" href="/sepet">Sepete dön</a>`}
 </div>${ok ? '<script>try{localStorage.setItem("teSepet","[]");sessionStorage.setItem("teSepet","[]")}catch(e){}</script>' : ''}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
@@ -62,7 +67,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     const a = await posAyar(env); if (!kartAcik(a)) return j({ hata: 'Kartla ödeme şu an kapalı.' }, 409);
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const no = parseInt(v.no, 10); const k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
-    if (!o || o.odeme !== 'kart') return j({ hata: 'sipariş bulunamadı' }, 404);
+    if (!o || o.odeme !== 'kart' || String(v.t || '') !== (await odemeAnahtari(env, no))) return j({ hata: 'sipariş bulunamadı' }, 404);
     if (o.durum !== 'odeme_bekleniyor') return j({ hata: 'Bu siparişin ödemesi zaten alınmış ya da sipariş kapanmış.' }, 409);
     if ((o.pos_deneme || []).length >= 8) return j({ hata: 'Çok fazla ödeme denemesi yapıldı. Lütfen bizi arayın.' }, 429);
     const orderId = no + 'T' + Date.now().toString(36).toUpperCase(), r = rnd(), tutar = tutarStr(o.toplam);
@@ -81,6 +86,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     const k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
     if (!o || !(o.pos_deneme || []).some((d) => d.id === orderId)) return sonucSayfasi(false, no || '', 'Sipariş bulunamadı.');
     if (o.odeme_durum === 'odendi') return sonucSayfasi(true, no);
+    if (o.durum !== 'odeme_bekleniyor' || ['iade', 'iptal'].includes(o.odeme_durum)) return sonucSayfasi(false, no, 'Bu siparişin ödeme durumu değişmiş; lütfen bizimle iletişime geçin.'); // eski sonucun yeniden gönderilmesine karşı
     const a = await posAyar(env), s = await sorgula(a, orderId), simdi = new Date().toISOString();
     // Bankanın imzası (3DHost dokümanı): base64(sha1(MerchantID + MerchantPass + OrderId + AuthCode + ProcReturnCode + ResponseRnd))
     // Gerçek PayFor yanıtlarında imzaya 3DStatus ve kullanıcı kodu da girer (dokümandaki kısa formül örnek yanıtlarla tutmuyor); ikisi de denenir
@@ -109,7 +115,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     o.pos_son = { islem: orderId, kod: s.kod || banka.ProcReturnCode || null, mesaj: s.mesaj || banka.ErrMsg || null, t: simdi };
     log('Kart ödemesi başarısız: ' + (s.mesaj || banka.ErrMsg || s.kod || 'bilinmeyen'));
     await env.SIPARIS.put(k, JSON.stringify(o));
-    return sonucSayfasi(false, no, s.mesaj || banka.ErrMsg);
+    return sonucSayfasi(false, no, s.mesaj || banka.ErrMsg, false, await odemeAnahtari(env, no));
   }
   return null;
 }

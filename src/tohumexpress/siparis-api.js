@@ -3,12 +3,12 @@ import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
 import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
-import { posAyar, kartAcik } from './pos.js';
+import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
 import { sepetSiparis } from './sepet-terk.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
-import { indirimHesapla, indirimUygula, indirimGeriAl, teslimSonrasi, musteriSiparisEkle } from './cuzdan.js';
+import { indirimHesapla, indirimAyir, indirimGeriAl, teslimSonrasi, musteriSiparisEkle } from './cuzdan.js';
 
 export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
 export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
@@ -61,10 +61,11 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
     not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu' }],
   };
+  if (kayit.puan_kullanilan > 0 || kayit.kupon) { const h = await indirimAyir(env, kayit, kayit.puan_eposta); if (h) return j({ hata: h }, 409); }
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   { const ts = sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
-  await indirimUygula(env, kayit, kayit.puan_eposta); await musteriSiparisEkle(env, eposta, n);
+  await musteriSiparisEkle(env, eposta, n);
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
@@ -72,7 +73,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (v.iletisim_izni === true && eposta) { kayit.iletisim_izni = true; await aboneKaydet(env, req, eposta, 'siparis #' + n); await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); }
   const ep = kartla ? Promise.resolve() : (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
   if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
-  return j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme });
+  return j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined });
 }
 
 const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });
@@ -235,4 +236,19 @@ export async function mesajApi(req, env, p, j) {
   if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { v = {}; } if (v.okundu !== undefined) o.okundu = !!v.okundu; if (v.not !== undefined) o.not = metin(v.not, 1000); await env.SIPARIS.put(k, JSON.stringify(o)); return j({ data: o }); }
   if (req.method === 'DELETE') { await env.SIPARIS.delete(k); return j({ data: { silindi: true } }); }
   return j({ hata: 'yöntem' }, 405);
+}
+
+// Saatlik: kartla ödeme sayfasında yarıda bırakılmış siparişler (2 saat) iptal edilir; stok, puan ve kupon geri döner.
+// Banka doğrulaması "kontrol" bekleyenler ve havale siparişleri kendiliğinden iptal edilmez (karar yöneticinin).
+export async function odenmeyenKartIptal(env, BASE) {
+  try {
+    const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
+    for (const k of ad.slice(-400)) {
+      const o = await env.SIPARIS.get(k, 'json');
+      if (!o || o.odeme !== 'kart' || o.durum !== 'odeme_bekleniyor' || o.odeme_durum === 'kontrol' || Date.now() - Date.parse(o.tarih) < 2 * 3600e3) continue;
+      const geri = []; o.kalemler.forEach((y) => { const kalan = y.adet - (y.iptal || 0) - (y.iade || 0); if (kalan > 0) { y.iptal = (y.iptal || 0) + kalan; geri.push([y.anahtar, kalan]); } });
+      o.durum = 'iptal'; o.guncelleme = new Date().toISOString(); o.gecmis = [...(o.gecmis || []), { t: o.guncelleme, m: 'Kart ödemesi 2 saat içinde tamamlanmadığı için otomatik iptal' }];
+      await env.SIPARIS.put(k, JSON.stringify(o)); if (geri.length) await stokDus(env, geri, BASE, +1); await indirimGeriAl(env, o);
+    }
+  } catch (e) {}
 }

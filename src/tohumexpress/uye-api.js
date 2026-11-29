@@ -51,13 +51,13 @@ async function siparisleriBagla(env, u) {
   const k = 'uye-sip:' + u.eposta, var_ = new Set((await env.SIPARIS.get(k, 'json')) || []); let c;
   const ad = []; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   const tel = normT(u.tel);
-  for (const n of ad) { const no = +n.split(':')[1]; if (var_.has(no)) continue; const o = await env.SIPARIS.get(n, 'json'); if (!o || !o.musteri) continue; if (normE(o.musteri.eposta) === u.eposta || (tel.length === 10 && normT(o.musteri.tel) === tel)) var_.add(no); }
+  for (const n of ad) { const no = +n.split(':')[1]; if (var_.has(no)) continue; const o = await env.SIPARIS.get(n, 'json'); if (!o || !o.musteri) continue; if (normE(o.musteri.eposta) === u.eposta || (false && tel.length === 10 && normT(o.musteri.tel) === tel)) var_.add(no); }
   await env.SIPARIS.put(k, JSON.stringify([...var_].sort((a, b) => b - a).slice(0, 500)));
 }
 // Sipariş kaydında çağrılır: oturumdaki üyeye ya da aynı e-postalı üyeye bağlar
 export async function siparisiUyeyeBagla(env, req, kayit) {
   try {
-    const u = (await uyeOturum(req, env)) || (kayit.musteri.eposta ? await env.SIPARIS.get('uye:' + normE(kayit.musteri.eposta), 'json') : null);
+    let u = await uyeOturum(req, env); if (!u && kayit.musteri.eposta) { const x = await env.SIPARIS.get('uye:' + normE(kayit.musteri.eposta), 'json'); if (x && x.dogrulandi !== false) u = x; } // doğrulanmamış hesaba e-postayla bağlanmaz
     if (!u) return; const k = 'uye-sip:' + u.eposta, L = (await env.SIPARIS.get(k, 'json')) || [];
     if (!L.includes(kayit.no)) { L.unshift(kayit.no); await env.SIPARIS.put(k, JSON.stringify(L.slice(0, 500))); }
   } catch (e) {}
@@ -69,6 +69,13 @@ export async function uyeApi(req, env, p, j) {
   if (!p.startsWith('/api/uye/')) return null;
   if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   if (req.method !== 'GET') { const o = req.headers.get('origin'), sfs = req.headers.get('sec-fetch-site'); let oh = null; try { oh = o ? new URL(o).host : null; } catch (e) { oh = '?'; } if ((oh && oh !== new URL(req.url).host) || (sfs && !['same-origin', 'none'].includes(sfs))) return j({ hata: 'yetkisiz istek' }, 403); }
+  if (p === '/api/uye/dogrula' && req.method === 'GET') {
+    const q = new URL(req.url).searchParams, e = normE(q.get('e')), t = String(q.get('t') || '');
+    if (!EPOSTA.test(e) || !esit(t, (await imza(env, 'dogrula|' + e)).slice(0, 32))) return new Response(null, { status: 302, headers: { Location: '/giris?dogrulama=gecersiz' } });
+    const u = await env.SIPARIS.get('uye:' + e, 'json');
+    if (u && u.dogrulandi === false) { u.dogrulandi = true; u.dogrulama_t = new Date().toISOString(); await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); await siparisleriBagla(env, u); await epostaOlay(env, 'hosgeldin', { ad: u.ad, eposta: u.eposta }); }
+    return new Response(null, { status: 302, headers: { Location: '/hesabim?dogrulandi=1' } });
+  }
   if (p === '/api/uye/ayril' && req.method === 'GET') {
     const q = new URL(req.url).searchParams, e = normE(q.get('e')), t = String(q.get('t') || '');
     const sayfa = (m) => new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>E-posta tercihi | Tohum Express</title></head><body style="font-family:system-ui,sans-serif;background:#f3f6f1;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px"><div style="background:#fff;border-radius:16px;padding:28px;max-width:420px;text-align:center"><h1 style="font-size:20px;color:#163a24;margin:0 0 8px">${m}</h1><p style="color:#5b6b60;margin:0 0 16px">Tercihlerinizi istediğiniz zaman Hesabım › Hesap ve bildirimler bölümünden değiştirebilirsiniz.</p><a href="/" style="color:#1f6b3a;font-weight:700">tohumexpress.com</a></div></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -92,9 +99,9 @@ export async function uyeApi(req, env, p, j) {
     if (await env.SIPARIS.get('uye:' + e)) return j({ hata: 'Bu e-posta adresiyle zaten bir hesap var. Giriş yapın ya da şifrenizi sıfırlayın.', var: true }, 409);
     const tuz = crypto.randomUUID(), simdi = new Date().toISOString();
     const u = { id: crypto.randomUUID(), ad, eposta: e, tel, tuz, sifre: await sifreOzet(sifre, tuz), surum: 1, olusturma: simdi, bulten: v.bulten === true, kvkk: { t: simdi, ip_ag: ipAgi(req), metin: 'Üyelik Sözleşmesi ve KVKK Aydınlatma Metni onaylandı' }, adresler: [], kaynak: v.siparis_no ? 'siparis-sonrasi' : 'kayit' };
+    u.dogrulandi = false; // e-posta doğrulanana kadar eski siparişler bağlanmaz, puan/kupon görünmez
     await env.SIPARIS.put('uye:' + e, JSON.stringify(u));
-    await siparisleriBagla(env, u);
-    await epostaOlay(env, 'hosgeldin', { ad: u.ad, eposta: u.eposta });
+    await epostaOlay(env, 'dogrula', { ad: u.ad, eposta: u.eposta, baglanti: new URL(req.url).origin + '/api/uye/dogrula?e=' + encodeURIComponent(e) + '&t=' + (await imza(env, 'dogrula|' + e)).slice(0, 32) });
     return jc({ data: disa(u) }, 201, await oturumCerezi(env, u));
   }
   if (yol === 'giris' && req.method === 'POST') {
@@ -145,7 +152,13 @@ export async function uyeApi(req, env, p, j) {
     }
     await env.SIPARIS.put('uye:' + u.eposta, JSON.stringify(u)); return j({ data: disa(u) });
   }
-  if (yol === 'cuzdan' && req.method === 'GET') return j({ data: await uyeCuzdan(env, u.eposta) });
+  if (yol === 'cuzdan' && req.method === 'GET') { if (u.dogrulandi === false) return j({ data: { dogrulanmadi: true, bakiye: 0, hareket: [], kuponlar: [], ayar: { aktif: true } } }); return j({ data: await uyeCuzdan(env, u.eposta) }); }
+  if (yol === 'dogrula-gonder' && req.method === 'POST') {
+    if (u.dogrulandi !== false) return j({ ok: true });
+    if (!(await sinir(env, req, 'uye-dogrula', 5))) return j({ hata: 'Kısa sürede çok fazla istek; biraz sonra tekrar deneyin.' }, 429);
+    await epostaOlay(env, 'dogrula', { ad: u.ad, eposta: u.eposta, baglanti: new URL(req.url).origin + '/api/uye/dogrula?e=' + encodeURIComponent(u.eposta) + '&t=' + (await imza(env, 'dogrula|' + u.eposta)).slice(0, 32) });
+    return j({ ok: true });
+  }
   if (yol === 'siparisler' && req.method === 'GET') {
     const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || [];
     const S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean).map(siparisOzet);

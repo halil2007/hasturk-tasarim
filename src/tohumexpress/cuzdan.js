@@ -48,11 +48,25 @@ export async function indirimHesapla(env, { kupon, puanKullan, eposta, uye, ara 
   if (kupon) { const d = await kuponDogrula(env, kupon, eposta); if (d.hata) hata = d.hata; else { kuponKod = d.kupon.kod; indirim = yuv(ara * d.kupon.oran / 100); } }
   if (puanKullan && a.aktif) {
     if (!uye) hata = hata || 'Mağaza puanını kullanmak için giriş yapın.';
+    else if (uye.dogrulandi === false) hata = hata || 'Mağaza puanını kullanmak için önce e-posta adresinizi doğrulayın (üyelik e-postanızdaki bağlantı).';
     else { const c = await cuzdan(env, uye.eposta); puan = yuv(Math.min(c.bakiye, Math.max(0, ara - indirim))); }
   }
   return { indirim, kuponKod, puan, hata };
 }
-// Sipariş kaydedildikten sonra: kupon kullanıldı, puan düşülür
+// Sipariş KAYDEDİLMEDEN önce: puan düşülür ve kupon kullanıldı işaretlenir; olmazsa sipariş reddedilir (çift harcamaya karşı)
+export async function indirimAyir(env, o, uyeEposta) {
+  if (o.puan_kullanilan > 0) {
+    const ref = 'harca:' + o.no, c = await cuzdanHareket(env, uyeEposta, -o.puan_kullanilan, 'Sipariş ' + o.no + ' ödemesinde kullanıldı', ref);
+    if (!c || !c.hareket.some((h) => h.ref === ref)) return 'Mağaza puanı bakiyeniz değişti; sayfayı yenileyip tekrar deneyin.';
+  }
+  if (o.kupon) {
+    const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json');
+    if (!k || k.kullanildi) { if (o.puan_kullanilan > 0) await cuzdanHareket(env, uyeEposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' oluşmadı, puan iade', 'iade:' + o.no); return 'Bu kupon daha önce kullanılmış.'; }
+    k.kullanildi = o.no; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k));
+  }
+  return null;
+}
+// (eski) Sipariş kaydedildikten sonra: kupon kullanıldı, puan düşülür
 export async function indirimUygula(env, o, uyeEposta) {
   if (o.kupon) { const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json'); if (k && !k.kullanildi) { k.kullanildi = o.no; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } }
   if (o.puan_kullanilan > 0 && uyeEposta) await cuzdanHareket(env, uyeEposta, -o.puan_kullanilan, 'Sipariş ' + o.no + ' ödemesinde kullanıldı', 'harca:' + o.no);
@@ -61,7 +75,7 @@ export async function indirimUygula(env, o, uyeEposta) {
 export async function indirimGeriAl(env, o) {
   try {
     if (o.kupon) { const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json'); if (k && k.kullanildi === o.no) { k.kullanildi = null; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } }
-    if (o.puan_kullanilan > 0 && o.puan_eposta) await cuzdanHareket(env, o.puan_eposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' iptal edildi, puan iade', 'iade:' + o.no);
+    if (o.puan_kullanilan > 0 && o.puan_eposta && (await cuzdan(env, o.puan_eposta)).hareket.some((h) => h.ref === 'harca:' + o.no)) await cuzdanHareket(env, o.puan_eposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' iptal edildi, puan iade', 'iade:' + o.no); // yalnız gerçekten düşülmüşse
   } catch (e) {}
 }
 
@@ -139,6 +153,6 @@ export async function indirimOnizle(req, env, j, uye) {
   let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const a = await sadakatAyar(env), out = { puan: 0, puan_acik: !!a.aktif, uye: !!uye };
   if (v.kupon) { const d = await kuponDogrula(env, v.kupon, v.eposta); if (d.hata) out.kupon_hata = d.hata; else out.kupon = { kod: d.kupon.kod, oran: d.kupon.oran }; }
-  if (uye && a.aktif) out.puan = (await cuzdan(env, uye.eposta)).bakiye;
+  if (uye && a.aktif) { if (uye.dogrulandi === false) out.dogrulanmadi = true; else out.puan = (await cuzdan(env, uye.eposta)).bakiye; }
   return j(out);
 }

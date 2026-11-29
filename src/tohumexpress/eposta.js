@@ -174,6 +174,14 @@ ${u.kalemler && u.kalemler.length ? `<p style="margin:0 0 6px;font-weight:bold">
 ${u.genel && u.genel.length ? `<p style="margin:${u.kalemler && u.kalemler.length ? '22px' : '0'} 0 8px;font-weight:bold">Bu ay ekim zamanı gelen diğer tohumlar</p>${tablo(u.genel)}${dugme('https://tohumexpress.com/#planla', 'Bu ay ne ekilir?')}` : ''}`;
     return { konu: u.kalemler && u.kalemler.length ? `${u.ay} ayında ekim zamanı gelen tohumlarınız` : `${u.ay} ayında ne ekilir? Ekim zamanı gelen tohumlar`, html: kabuk('Ekim takvimi', govde, `Bu e-postayı ekim hatırlatmaları ve yeni ürünlerle ilgili bilgilendirmeye onay verdiğiniz için aldınız. <a href="${esc(u.ayril)}" style="color:#1f6b3a">E-postaları kapat</a><br>`) };
   },
+  dogrula(u) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">E-posta adresinizi doğrulayın</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
+<p style="margin:0">Tohum Express üyeliğiniz oluşturuldu. Önceki siparişlerinizin hesabınıza bağlanması, mağaza puanınızı ve kuponlarınızı görebilmeniz için e-posta adresinizi doğrulayın.</p>
+${dugme(u.baglanti, 'E-postamı doğrula')}
+<p style="margin:18px 0 0;font-size:13.5px;color:#66725f">Bu üyeliği siz oluşturmadıysanız bu e-postayı dikkate almayın; adresiniz doğrulanmadan hesap siparişlerinize ve puanınıza erişemez.</p>`;
+    return { konu: 'Tohum Express: e-posta adresinizi doğrulayın', html: kabuk('E-posta doğrulama', govde) };
+  },
   sifre(u) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Şifrenizi yenileyin</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
@@ -216,7 +224,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
     try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }

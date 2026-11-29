@@ -16,6 +16,7 @@ export async function sepetIzle(req, env, BASE, j) {
   const ham = await req.text(); if (ham.length > 20000) return j({ hata: 'çok büyük' }, 413);
   let v; try { v = JSON.parse(ham); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const sid = oturum(v.sid), eposta = temiz(v.eposta, 160).toLowerCase();
+  { const ip = req.headers.get('cf-connecting-ip') || '0', hk = 'sepet-iz-ip:' + ip.split(':').slice(0, 4).join(':'), s = +(await env.SIPARIS.get(hk)) || 0; if (s >= 40) return j({ ok: false }, 429); await env.SIPARIS.put(hk, String(s + 1), { expirationTtl: 3600 }); } // IP başına saatte 40
   if (!sid || !EPOSTA.test(eposta)) return j({ ok: false });
   const K = await katalogOku(env), L = [];
   for (const x of (Array.isArray(v.kalemler) ? v.kalemler.slice(0, 50) : [])) {
@@ -49,7 +50,7 @@ export async function sepetSiparis(env, sid, eposta, siparis) {
 export async function terkApi(req, env, p, j) {
   if (p !== '/abandoned-carts' || req.method !== 'GET') return null;
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'terk:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
-  const L = (await Promise.all(ad.slice(-2000).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean), simdi = Date.now();
+  const L = []; for (let i = 0; i < Math.min(ad.length, 900); i += 50) L.push(...(await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean)); const simdi = Date.now();
   const durum = (t) => t.durum === 'acik' ? (simdi - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
   const data = L.map((t) => ({ ...t, durum: durum(t) })).filter((t) => t.durum !== 'tamamlandi').sort((a, b) => String(b.son).localeCompare(String(a.son)));
   const ay0 = new Date(); ay0.setDate(1); ay0.setHours(0, 0, 0, 0);

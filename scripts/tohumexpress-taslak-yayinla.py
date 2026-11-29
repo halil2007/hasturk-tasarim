@@ -213,6 +213,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
+            h = soru_balonu(h)
             h = hesap_cuzdan(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
@@ -404,9 +405,13 @@ UST_JS = ("<script>(function(){try{var n=performance.getEntriesByType('navigatio
           "var d=false;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){d=true},{once:true,passive:true})});"
           "var u=function(){if(!d&&scrollY>0)scrollTo(0,0)};addEventListener('DOMContentLoaded',u);addEventListener('load',function(){u();setTimeout(u,350)})}catch(e){}})();</script>")
 def alt_bilgi_duzelt(h):
-    return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}.mmenu .pan{overflow-x:hidden;overscroll-behavior:contain}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style>' + UST_JS + '</head>', 1) if 'class="wrap fgrid"' in h else h
+    return h.replace('</head>', '<style>header.top .mega{overflow-x:hidden}footer .fgrid{padding-top:48px;padding-bottom:44px}.mmenu .pan{overflow-x:hidden;overscroll-behavior:contain}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style>' + UST_JS + '</head>', 1) if 'class="wrap fgrid"' in h else h
 
 # Telefondaki alt çubukta "Kategoriler" yalnız tohumları (?k=sebze) açıyordu: artık tüm kategorilerin olduğu menüyü (☰) açar
+# Ana sayfadaki "soru balonu" boş bağlantıydı (#): İletişim sayfasına gider
+def soru_balonu(h):
+    return h.replace('<a class="ask" href="#">', '<a class="ask" href="/iletisim">')
+
 def kategoriler_dugme(h):
     return re.sub(r'<a href="((?:tohumexpress-)?/?kategori(?:\.html)?\?k=(?:sebze|pompa))">(<svg[^>]*><rect x="4" y="4")',
                   lambda m: '<a href="' + m.group(1) + '" onclick="var b=document.querySelector(\'.burger\');if(b&&document.getElementById(\'mMenu\')){event.preventDefault();b.click()}">' + m.group(2), h)
@@ -476,10 +481,10 @@ def saat_kaldir(h):
 KART_JS = """
 <script>/* KART_ODEME */
 (function(){
-  var gonder=function(no){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.gateway)throw new Error(d.hata||'Ödeme başlatılamadı');var f=document.createElement('form');f.method='POST';f.action=d.gateway;Object.keys(d.inputs).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.inputs[k];f.appendChild(i)});document.body.appendChild(f);f.submit()})})};
+  var gonder=function(no,t){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no,t:t||window.__odT||''})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.gateway)throw new Error(d.hata||'Ödeme başlatılamadı');var f=document.createElement('form');f.method='POST';f.action=d.gateway;Object.keys(d.inputs).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.inputs[k];f.appendChild(i)});document.body.appendChild(f);f.submit()})})};
   window.teKartOde=gonder;
-  var q=new URLSearchParams(location.search).get('tekrar');
-  if(q){document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:26px">Bankanın güvenli ödeme sayfasına yönlendiriliyorsunuz…</h1></div>';gonder(q).catch(function(e){if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:24px">Ödeme başlatılamadı</h1><p>'+String(e.message).replace(/</g,'&lt;')+'</p><a href="/hesabim#siparisler">Siparişlerim</a></div>'})})}
+  var qs=new URLSearchParams(location.search),q=qs.get('tekrar'),qt=qs.get('t')||'';
+  if(q){document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:26px">Bankanın güvenli ödeme sayfasına yönlendiriliyorsunuz…</h1></div>';gonder(q,qt).catch(function(e){if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:24px">Ödeme başlatılamadı</h1><p>'+String(e.message).replace(/</g,'&lt;')+'</p><a href="/hesabim#siparisler">Siparişlerim</a></div>'})})}
   fetch('/api/odeme/durum').then(function(r){return r.json()}).then(function(d){if(!d.kart)return;
     var k=document.querySelector('input[name=od][value=kart]');if(!k)return;var l=k.closest('label');k.disabled=false;l.style.opacity='';l.style.cursor='';
     var sm=l.querySelector('small');if(sm)sm.textContent='Visa, Mastercard, Troy · 3D Secure ile güvenli ödeme';
@@ -520,7 +525,7 @@ window.teIndHesap=function(top){var I=window.IND,k=I.kupon?Math.round(top*I.kupo
  var sor=function(kup){return fetch('/api/indirim',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kupon:kup||'',eposta:ep()})}).then(function(r){return r.json()})};
  var yenile=function(){try{if(typeof tutar==='function')tutar()}catch(e){}};
  document.addEventListener('DOMContentLoaded',function(){
-  sor('').then(function(d){if(!d.puan_acik)return;if(d.uye&&d.puan>0){IND.puan=d.puan;$i('puanSat').hidden=false;$i('puanBak').textContent='('+d.puan.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+')'}else if(!d.uye){$i('puanGir').hidden=false}}).catch(function(){});
+  sor('').then(function(d){if(!d.puan_acik)return;if(d.dogrulanmadi){var g=$i('puanGir');g.hidden=false;g.textContent='Mağaza puanınızı kullanmak için üyelik e-postanızdaki doğrulama bağlantısına tıklayın.';return}if(d.uye&&d.puan>0){IND.puan=d.puan;$i('puanSat').hidden=false;$i('puanBak').textContent='('+d.puan.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+')'}else if(!d.uye){$i('puanGir').hidden=false}}).catch(function(){});
   $i('puanKul')&&($i('puanKul').onchange=function(e){IND.puanAcik=e.target.checked;yenile()});
   $i('kupUy')&&($i('kupUy').onclick=function(){var k=($i('kupKod').value||'').trim(),m=$i('kupMsj');if(!k){IND.kupon=null;m.textContent='';yenile();return}
    if(!ep()){m.style.color='#b42318';m.textContent='Önce e-posta adresinizi yazın; kupon e-postanıza tanımlıdır.';return}
@@ -532,6 +537,7 @@ def indirim_odeme(h, f):
     h = h.replace('<div class="r"><span>Kargo</span><span class="oKargo"></span></div>', '<div class="r"><span>Kargo</span><span class="oKargo"></span></div><div class="r" id="indK" style="display:none"><span>İndirim kuponu</span><span class="oKupon"></span></div><div class="r" id="indP" style="display:none"><span>Mağaza puanı</span><span class="oPuan"></span></div>', 1)
     h = h.replace('<div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>', IND_HTML + '<div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>', 1)
     h = h.replace("const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;", "const top = ara(), k = top < ESIK ? KARGO : 0, g = Math.max(0, top + k - (window.teIndHesap ? teIndHesap(top) : 0));", 1)
+    h = h.replace("no = String(d.no);", "no = String(d.no); window.__odT = d.odeme_anahtari || '';", 1)
     h = h.replace("  const veri = { sid:", "  const veri = { kupon: (window.IND && IND.kupon && IND.kupon.kod) || '', puan_kullan: !!(window.IND && IND.puanAcik), sid:", 1)
     return h.replace('</body>', IND_JS + '</body>', 1)
 
@@ -539,6 +545,8 @@ def indirim_odeme(h, f):
 CUZDAN_JS = """
 <script>/* HESAP_CUZDAN */
 (function(){fetch('/api/uye/cuzdan',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){d=d&&d.data;if(!d||!d.ayar||!d.ayar.aktif)return;
+ if(d.dogrulanmadi){var s0=document.getElementById('s-ozet');if(s0)s0.insertAdjacentHTML('afterbegin','<div class="bx" id="uDogrula" style="border-color:#f3dfb0;background:#fff8e6"><b>E-posta adresinizi doğrulayın</b><p style="margin:6px 0 10px;font-size:14px">Önceki siparişlerinizin hesabınıza bağlanması ve mağaza puanınızı kullanabilmeniz için üyelik e-postanızdaki bağlantıya tıklayın.</p><button type="button" id="uDogGon" style="border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">Doğrulama e-postasını tekrar gönder</button> <small id="uDogMsj"></small></div>');
+  var bt=document.getElementById('uDogGon');if(bt)bt.onclick=function(){bt.disabled=true;fetch('/api/uye/dogrula-gonder',{method:'POST',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(x){document.getElementById('uDogMsj').textContent=x.hata||'Gönderildi; gelen kutunuzu (ve istenmeyen klasörünü) kontrol edin.'})};return}
  var tl=function(n){return (+n||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'})},e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var K=d.kuponlar.filter(function(k){return k.gecerli});
  var h='<div class="bx" id="uCuzdan"><div class="bx-h"><h3>Mağaza puanım ve kuponlarım</h3></div><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><div style="flex:1;min-width:200px"><div style="font-size:30px;font-weight:800;color:var(--g)">'+tl(d.bakiye)+'</div><div style="color:var(--muted);font-size:13.5px">Ödeme sayfasında "Mağaza puanımı kullan" ile siparişinizden düşebilirsiniz.</div></div>'

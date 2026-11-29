@@ -35,6 +35,11 @@ export async function smsGonder(env, no, metin, tur = 'genel', a = null) {
   if (!hazir(a)) return { ok: false, hata: 'SMS ayarı yapılmamış' };
   if (!n) { await gunluge(env, { tur, no: '', ok: false, hata: 'Geçersiz numara' }); return { ok: false, hata: 'Geçersiz cep telefonu numarası' }; }
   if (!m) return { ok: false, hata: 'Mesaj boş' };
+  if (tur !== 'test') { // aynı numaraya günde en çok 6 SMS (sahte siparişle SMS kredisinin harcanmasına karşı)
+    const gk = 'sms-tel:' + n + ':' + new Date().toISOString().slice(0, 10), say = +(await env.SIPARIS.get(gk)) || 0;
+    if (say >= 6) { await gunluge(env, { tur, no: gizle(n), ok: false, hata: 'Günlük numara sınırı' }); return { ok: false, hata: 'Bu numaraya bugün çok fazla SMS gönderildi' }; }
+    await env.SIPARIS.put(gk, String(say + 1), { expirationTtl: 172800 });
+  }
   let d = {};
   try {
     const r = await fetch(API + '/sms/rest/v2/send', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: kimlik(a) },
@@ -91,12 +96,12 @@ const VARSAYILAN = { olustu: true, hazir: true, kargo: true, teslim: false, ipta
 const SITE = 'tohumexpress.com', MAGAZA = 'Tohum Express';
 const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const SABLON = {
-  olustu: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Siparişinizi ${SITE}/hesabim adresinden takip edebilirsiniz. ${MAGAZA}`,
-  hazir: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz hazırlanıyor, kısa süre içinde kargoya verilecek. ${MAGAZA}`,
-  kargo: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz ${o.kargo ? o.kargo + ' ile ' : ''}kargoya verildi.${o.takip ? ' Takip no: ' + o.takip + '.' : ''}${o.url ? ' ' + o.url : ''} ${MAGAZA}`,
-  teslim: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz. ${MAGAZA}`,
-  iptal: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişiniz iptal edildi. Sorularınız için bize ulaşabilirsiniz. ${MAGAZA}`,
-  iade: (o) => `Sayın ${o.ad}, ${o.no} numaralı siparişinizin iade işlemi tamamlandı. ${MAGAZA}`,
+  olustu: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Siparişinizi ${SITE}/hesabim adresinden takip edebilirsiniz. ${MAGAZA}`,
+  hazir: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz hazırlanıyor, kısa süre içinde kargoya verilecek. ${MAGAZA}`,
+  kargo: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz ${o.kargo ? o.kargo + ' ile ' : ''}kargoya verildi.${o.takip ? ' Takip no: ' + o.takip + '.' : ''}${o.url ? ' ' + o.url : ''} ${MAGAZA}`,
+  teslim: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz. ${MAGAZA}`,
+  iptal: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz iptal edildi. Sorularınız için bize ulaşabilirsiniz. ${MAGAZA}`,
+  iade: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişinizin iade işlemi tamamlandı. ${MAGAZA}`,
 };
 const DURUM_OLAY = { hazirlaniyor: 'hazir', kargoda: 'kargo', teslim_edildi: 'teslim', iptal: 'iptal', iade: 'iade' };
 
