@@ -5,6 +5,7 @@ import { urunApi, katalogOku, canliBetik } from './katalog-api.js';
 import { siparisKaydet, siparisApi, siparisDisa } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
+import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 
 const TEMIZ = new Set(['kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
@@ -31,7 +32,7 @@ async function api(req, env, yol, ctx) {
   if (iz === 'ana' ? !kim.ana : iz && !kim.izinler.includes(iz)) return json({ hata: 'bu anahtarın izni yok: ' + (iz === 'ana' ? 'yalnız ana anahtar' : iz) }, 403);
   try {
     if (p === '/images' && req.method === 'POST') return await gorselYukle(req, env);
-    return (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    return (await kargonomiApi(req, env, p, json)) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
     return json({ hata: 'sunucu hatası', ayrinti: String(e && e.message || e).slice(0, 200) }, 500);
   }
@@ -77,6 +78,7 @@ export default {
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     let p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
     if (p.startsWith('/gorsel/') && env.SIPARIS) { const g = await env.SIPARIS.getWithMetadata('gorsel:' + p.slice(8), 'arrayBuffer'); return g.value ? new Response(g.value, { headers: { 'Content-Type': (g.metadata && g.metadata.tur) || 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' } }) : new Response('yok', { status: 404 }); }
+    if (p === '/kargonomi/webhook' && req.method === 'POST' && env.SIPARIS) return kargonomiWebhook(req, env);
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
