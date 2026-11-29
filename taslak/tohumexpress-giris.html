@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="tohumexpress-foto/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="tohumexpress-foto/favicon-192.png"><link rel="apple-touch-icon" href="tohumexpress-foto/favicon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giriş yap | Tohum Express — Taslak</title>
+<title>Giriş yap | Tohum Express</title>
 <meta name="description" content="Sebze, çiçek, çim, aromatik ve ata tohumları; her tohumun ne zaman ve nasıl ekileceği bilgisiyle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -522,5 +522,6 @@
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; e.preventDefault(); const t = b.dataset.t; ['giris', 'uye', 'sifre'].forEach((k) => document.getElementById('f-' + k).hidden = k !== t); document.querySelectorAll('.gtabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === t)); });
 document.getElementById('sGo').onclick = () => { document.getElementById('sGo').style.display = 'none'; document.getElementById('sOk').style.display = 'block'; };
 </script>
+<script>/* UYELIK_YAKINDA */ if (!/workers\.dev$|localhost/.test(location.hostname)) document.querySelectorAll('button.go').forEach((b) => b.onclick = (e) => { e.preventDefault(); let m = b.parentElement.querySelector('.uy-not'); if (!m) { m = document.createElement('p'); m.className = 'uy-not'; m.style.cssText = 'margin:10px 0 0;background:#fff8e6;border:1px solid #f3dfb0;color:#7a5a00;border-radius:10px;padding:10px 12px;font-size:14px'; b.after(m); } m.innerHTML = 'Üyelik sistemimiz çok yakında açılıyor. Siparişlerinizi şimdilik üye olmadan verebilir, sipariş durumunuzu <a href=\'https://wa.me/905051182929\' style=\'color:#1f6b3a;font-weight:700\'>WhatsApp</a>\'tan sorabilirsiniz.'; });</script>
 </body>
 </html>

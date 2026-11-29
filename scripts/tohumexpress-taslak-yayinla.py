@@ -76,17 +76,40 @@ const F = __F__;
 const URUNLER = new Set(__U__);
 const YONLENDIR = __Y__;
 const GIZLI = new Set(__G__);
+const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
 const SITEMAP = __SM__;
+// Sipariş kaydı (Cloudflare KV: SIPARIS). Panel girişi kurulunca panelde listelenecek.
+async function siparisKaydet(req, env) {
+  const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  const ham = await req.text(); if (ham.length > 60000) return j({ hata: 'çok büyük' }, 413);
+  let v; try { v = JSON.parse(ham); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const K = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
+  const m = v.musteri || {}, tel = String(m.tel || '').replace(/\\D/g, '');
+  if (!K.length || String(m.ad || '').trim().length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
+  const n = (parseInt(await env.SIPARIS.get('sayac'), 10) || 10500) + 1;
+  await env.SIPARIS.put('sayac', String(n));
+  const kayit = { no: n, tarih: new Date().toISOString(), durum: 'yeni', odeme: v.odeme === 'kart' ? 'kart' : 'eft', tutar: String(v.tutar || ''),
+    kalemler: K.map((x) => [String(x[0]).slice(0, 200), Math.max(1, Math.min(999, +x[1] || 1)), String(x[2] || '').slice(0, 200), +x[3] || 0]),
+    musteri: { ad: String(m.ad).slice(0, 120), tel: tel.slice(-12), eposta: String(m.eposta || '').slice(0, 160) },
+    teslimat: String(v.teslimat || '').slice(0, 600), fatura: v.fatura || {}, not: String(v.not || '').slice(0, 1000), ip: req.headers.get('cf-connecting-ip') || '' };
+  await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
+  return j({ no: n });
+}
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const url = new URL(req.url), taslak = url.hostname.endsWith('workers.dev') || url.hostname === 'localhost';
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';
+    if (p === '/api/siparis') return siparisKaydet(req, env);
     const robots = (yol) => taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {};
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\\nDisallow: /\\n' : 'User-agent: *\\nDisallow: /tohumexpress-panel\\nDisallow: /tohumexpress-hesabim\\nDisallow: /tohumexpress-odeme\\nDisallow: /tohumexpress-sepet\\nSitemap: https://tohumexpress.com/sitemap.xml\\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/sitemap.xml') return new Response(SITEMAP, { headers: { 'Content-Type': 'application/xml; charset=utf-8', ...robots('') } });
     if (YONLENDIR[p]) return Response.redirect(url.origin + encodeURI(YONLENDIR[p]), 301);
+    // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
+    if (!taslak && KAPALI.has(p.replace(/\\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/tohumexpress-giris.html', 302) : new Response('Bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
     if (p === '/') p = '/tohumexpress-ana-sayfa.html';
     else if (p === '/favicon.ico') p = '/tohumexpress-foto/favicon-32.png';
     else if (URUNLER.has(p.slice(1))) p = '/tohumexpress-urun.html';
@@ -110,7 +133,8 @@ def main():
         open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu()); print('worker.mjs yazıldı'); return
     d = tempfile.mkdtemp(prefix='tohumexpress-')
     open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu())
-    json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False},
+    json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False,
+               'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}]},
               open(os.path.join(d, 'wrangler.json'), 'w'))
     print('yayınlanıyor...')
     env = {**os.environ, 'CLOUDFLARE_ACCOUNT_ID': HESAP}

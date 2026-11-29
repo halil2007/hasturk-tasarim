@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="tohumexpress-foto/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="tohumexpress-foto/favicon-192.png"><link rel="apple-touch-icon" href="tohumexpress-foto/favicon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ödeme | Tohum Express — Taslak</title>
+<title>Tohum Express | Sebze, Çiçek ve Ata Tohumları</title>
 <meta name="description" content="Sebze, çiçek, çim, aromatik ve ata tohumları; her tohumun ne zaman ve nasıl ekileceği bilgisiyle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -666,7 +666,7 @@
     <div class="sb">
      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Ödemeniz güvende</b>Kart bilgileriniz 256 bit SSL ile şifrelenir ve Tohum Express tarafından saklanmaz. Ödemeyi onaylamanız için bankanızın 3D Secure ekranı açılır.</div></div>
      <div class="paybox" id="paybox">
-      <label class="opt"><input type="radio" name="od" value="kart" checked><div><b>Kredi / banka kartı</b><small>Visa, Mastercard, Troy · tek çekim veya taksit</small></div></label>
+      <label class="opt"><input type="radio" name="od" value="kart" disabled><div><b>Kredi / banka kartı</b><small>Visa, Mastercard, Troy · tek çekim veya taksit</small></div></label>
       <div class="cardwrap">
        <div class="ccard"><span class="brand" id="cBrand"></span><span class="chip2"></span><span class="no" id="cNo">•••• •••• •••• ••••</span><div class="bt"><div>Kart sahibi<b id="cAd">AD SOYAD</b></div><div>Son kullanma<b id="cSkt">AA/YY</b></div></div></div>
        <div class="cfields">
@@ -681,7 +681,7 @@
          <span class="hint">Taksit tutarları kartınızın bankasına göre kesinleşir.</span></div>
        </div>
       </div>
-      <label class="opt" style="border-top:1px solid var(--line)"><input type="radio" name="od" value="eft"><div><b>Havale / EFT</b><small>Hesap bilgileri aşağıda; sipariş onay e-postasında da yer alır.</small></div></label>
+      <label class="opt" style="border-top:1px solid var(--line)"><input type="radio" name="od" value="eft" checked><div><b>Havale / EFT</b><small>Hesap bilgileri aşağıda; sipariş onay e-postasında da yer alır.</small></div></label>
       <div class="eftbox"><div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;display:grid;gap:8px;color:var(--ink)">
         <div><small style="display:block;color:var(--muted);font-size:12.5px">Hesap adı</small><b style="font-size:14.5px">Hastürk Gübre Sanayi Ticaret Limited Şirketi</b></div>
         <div style="display:flex;align-items:end;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:0"><small style="display:block;color:var(--muted);font-size:12.5px">IBAN</small><b style="font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.02em;word-break:break-all" id="ibanT">TR63 0020 9000 0207 5858 0000 01</b></div><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('TR630020900002075858000001');this.textContent='Kopyalandı ✓'" style="border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer">IBAN'ı kopyala</button></div></div>
@@ -919,16 +919,24 @@ $$('input[name=ft]').forEach((r) => r.onchange = () => r.closest('.stp').dataset
 $('#farkli').onchange = (e) => { $('#faddr').classList.toggle('on', e.target.checked); $('#sameAddr').style.display = e.target.checked ? 'none' : ''; };
 $$('input[name=od]').forEach((r) => r.onchange = () => { $('#paybox').classList.toggle('eft', r.value === 'eft'); tutar(); });
 // ONAY_EKRANI: sipariş oluşturma ve onay ekranı (taslak: kartta 3D Secure adımı atlanır)
-$('#payBtn').onclick = () => {
+$('#payBtn').onclick = async () => {
   if ($('#payBtn').disabled) return;
-  const eft = ($('input[name=od]:checked') || {}).value === 'eft', no = String(10481 + Math.floor(Math.random() * 400)), g = $('.gTop').textContent, ep = (($('[name=eposta]') || {}).value || '').trim();
+  let no = '';
+  const eft = ($('input[name=od]:checked') || {}).value === 'eft',  g = $('.gTop').textContent, ep = (($('[name=eposta]') || {}).value || '').trim();
+  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */
+  const veri = { odeme: eft ? 'eft' : 'kart', tutar: g, kalemler: SEPET.map(([s, n]) => [s, n, URUN[s][0], URUN[s][2]]),
+    musteri: { ad: (v('tad') + ' ' + v('tsoyad')).trim(), tel: v('tel'), eposta: v('eposta') }, teslimat: adresYaz('t'),
+    fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? adresYaz('f') : adresYaz('t') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? adresYaz('f') : adresYaz('t') }, not: v('not') };
+  $('#payBtn').disabled = true;
+  try { const r = await fetch('/api/siparis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) }); const d = await r.json(); if (!r.ok || !d.no) throw new Error(d.hata || 'kayıt'); no = String(d.no); }
+  catch (err) { $('#payBtn').disabled = false; alert('Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0553 727 29 29 numarasından bize ulaşın.'); return; }
   try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}
   const kopya = (v, l) => `<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${v}');this.textContent='Kopyalandı ✓'" style="border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;flex:none">${l}</button>`;
   const satir = (b, d, k) => `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div style="min-width:0"><small style="display:block;color:var(--muted);font-size:12.5px">${b}</small><b style="font-size:15.5px;word-break:break-all">${d}</b></div>${k || ''}</div>`;
   document.querySelector('main').innerHTML = `<div style="max-width:640px;margin:36px auto 72px;padding:0 4px">
    <div style="width:60px;height:60px;border-radius:50%;background:var(--g-s);color:var(--g);display:grid;place-items:center;font-size:30px;font-weight:700;margin-bottom:14px">✓</div>
    <h1 class="serif" style="font-size:32px;margin:0 0 6px">Siparişiniz alındı</h1>
-   <p style="color:var(--muted);margin:0 0 20px;font-size:15.5px">Sipariş numaranız <b style="color:var(--ink)">${no}</b>. ${ep ? 'Sipariş özetini ' + esc(ep) + ' adresine gönderdik.' : 'Sipariş özetini e-posta adresinize gönderdik.'}</p>
+   <p style="color:var(--muted);margin:0 0 20px;font-size:15.5px">Sipariş numaranız <b style="color:var(--ink)">${no}</b>.</p>
    ${eft ? `<div style="border:1.5px solid var(--g);border-radius:18px;padding:18px 20px;background:#fff">
      <b style="display:block;font-size:17px;margin-bottom:4px">Ödemenizi bekliyoruz</b>
      <p style="color:var(--muted);margin:0 0 6px;font-size:14.5px">Aşağıdaki hesaba havale/EFT yapın. Ödemeniz hesabımıza ulaşınca siparişiniz hazırlanmaya başlar.</p>
@@ -944,6 +952,7 @@ $('#kNo').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0
 $('#kAd').oninput = (e) => $('#cAd').textContent = e.target.value.toLocaleUpperCase('tr') || 'AD SOYAD';
 $('#kSkt').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; $('#cSkt').textContent = e.target.value || 'AA/YY'; };
 $('#onay').onchange = (e) => $('#payBtn').disabled = !e.target.checked;
+/* KART_KAPALI */ (() => { const k = $('input[name=od][value=kart]'); const l = k && k.closest('label'); if (l) { l.style.opacity = '.55'; l.style.cursor = 'not-allowed'; const sm = l.querySelector('small'); if (sm) sm.textContent = 'Kart ile ödeme çok yakında açılacak.'; } $('#paybox').classList.add('eft'); })();
 function tutar() {
   const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;
   $$('.oItems').forEach((el) => el.innerHTML = SEPET.map(([s, n]) => { const p = P(s); return `<div class="li"><span class="pi"><img src="${p.img}" alt=""><i>${n}</i></span><div class="nm">${esc(p.ad)}</div><span class="lt">${para(p.fiyat * n)}</span></div>`; }).join(''));
