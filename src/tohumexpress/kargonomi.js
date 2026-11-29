@@ -39,7 +39,7 @@ export class KargonomiHata extends Error {
 }
 
 export class Kargonomi {
-  constructor(token, { url = KARGONOMI_URL, fetchFn = globalThis.fetch } = {}) {
+  constructor(token, { url = KARGONOMI_URL, fetchFn = (...a) => globalThis.fetch(...a) } = {}) { // fetch Workers'ta bağlamından koparılırsa "Illegal invocation" verir
     if (!token) throw new Error('Kargonomi API anahtarı tanımlı değil');
     this.token = token; this.url = url.replace(/\/$/, ''); this.fetch = fetchFn;
   }

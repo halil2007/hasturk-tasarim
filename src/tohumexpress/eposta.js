@@ -110,7 +110,7 @@ function kabuk(baslikMetni, govde, alt) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden">
 <tr><td style="padding:22px 28px;border-bottom:1px solid #e6eadf"><a href="${SITE}"><img src="${LOGO}" alt="Tohum Express" width="160" style="display:block;border:0;width:160px;height:auto"></a></td></tr>
 <tr><td style="padding:26px 28px;font-size:15px;line-height:1.6">${govde}</td></tr>
-<tr><td style="padding:18px 28px;background:#f7f8f4;font-size:12.5px;color:#66725f;line-height:1.6">${alt || ''}Tohum Express · <a href="${SITE}" style="color:#1f6b3a">tohumexpress.com</a> · WhatsApp: <a href="https://wa.me/905051182929" style="color:#1f6b3a">0505 118 29 29</a> · Telefon: <a href="tel:+905537272929" style="color:#1f6b3a">0553 727 29 29</a></td></tr>
+<tr><td style="padding:18px 28px;background:#f7f8f4;font-size:12.5px;color:#66725f;line-height:1.6">${alt || ''}Tohum Express · <a href="${SITE}" style="color:#1f6b3a">tohumexpress.com</a> · WhatsApp: <a href="https://wa.me/905051182929" style="color:#1f6b3a">0505 118 29 29</a> · Telefon: <a href="tel:+905051182929" style="color:#1f6b3a">0505 118 29 29</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 const dugme = (href, yazi) => `<p style="margin:22px 0 4px"><a href="${href}" style="display:inline-block;background:#1f6b3a;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:10px">${esc(yazi)}</a></p>`;

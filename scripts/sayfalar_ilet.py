@@ -4,7 +4,7 @@ IKON = {'wa': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10
  'mail': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
  'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>'}
 KART = [('wa', 'WhatsApp', '0505 118 29 29', 'https://wa.me/905051182929', 'Mesaj gönder'),
-        ('tel', 'Telefon', '0553 727 29 29<br>Hafta içi 09:00–18:00', 'tel:+905537272929', 'Ara'),
+        ('tel', 'Telefon', '0505 118 29 29<br>Hafta içi 09:00–18:00', 'tel:+905051182929', 'Ara'),
         ('mail', 'E-posta', 'info@hasturkgubre.com.tr', 'mailto:info@hasturkgubre.com.tr', 'E-posta yaz'),
         ('pin', 'Adres', 'Kızılcaali Mah. Karakoçan Çıkmazı No:7, Çatalca / İstanbul', 'https://www.google.com/maps/search/?api=1&query=K%C4%B1z%C4%B1lcaali+Mahallesi+Karako%C3%A7an+%C3%87%C4%B1kmaz%C4%B1+No%3A7+%C3%87atalca+%C4%B0stanbul', 'Haritada aç')]
 KARTLAR = '<div class="kartlar">' + ''.join(

@@ -70,7 +70,7 @@ async function llmsMetni(env) {
   const urunler = Object.entries(BASE.urun).filter(([s]) => !(K[s] && K[s].aktif === false)).map(([s, u]) => `- [${(K[s] && K[s].ad) || u[0]}](${A}/${s})`);
   Object.entries(K).filter(([, c]) => c.yeni && c.aktif !== false).forEach(([s, c]) => urunler.push(`- [${c.ad}](${A}/${s})`));
   return ['# Tohum Express', '', '> Türkiye merkezli çevrim içi tohum, fide, toprak-gübre, modüler sebze yatağı ve saksı mağazası. Her tohum sayfasında ekim zamanı, ekim derinliği, çimlenme süresi ve hasat bilgisi bulunur.', '',
-    'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: havale/EFT. İletişim: 0553 727 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
+    'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: havale/EFT. İletişim: 0505 118 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
     '## Kategoriler', ...kat.map(([k, a]) => `- [${a}](${A}/kategori?k=${k})`), '',
     '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Hakkımızda](${A}/hakkimizda)`, `- [İletişim](${A}/iletisim)`, `- [Teslimat ve iade koşulları](${A}/teslimat-ve-iade)`, `- [Mesafeli satış sözleşmesi](${A}/mesafeli-satis-sozlesmesi)`, `- [Gizlilik politikası ve KVKK](${A}/gizlilik-politikasi)`, `- [Blog](${A}/blog)`, '',
     '## Ürünler', ...urunler, ''].join('\n');

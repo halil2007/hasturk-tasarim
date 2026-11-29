@@ -54,6 +54,8 @@
 
 
 
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -454,6 +456,8 @@
     .tabbar a.on { color: var(--g); }
     .tabbar svg { width: 22px; height: 22px; }
   }
+
+
 
 
 
@@ -1219,7 +1223,7 @@ $('#payBtn').onclick = async () => {
     fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not') };
   $('#payBtn').disabled = true;
   try { const r = await fetch('/api/siparis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) }); const d = await r.json(); if (!r.ok || !d.no) throw new Error(d.hata || 'kayıt'); no = String(d.no); try { const L = SEPET.map(([s, n]) => window.teKalem && teKalem(s, n)).filter(Boolean); window.teCanli && teCanli('siparis', { tutar: d.toplam }); window.teGA && teGA('purchase', { transaction_id: no, value: d.toplam, shipping: Math.max(0, d.toplam - L.reduce((t, x) => t + x.price * x.quantity, 0)), items: L }); } catch (e) {} }
-  catch (err) { $('#payBtn').disabled = false; alert('Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0553 727 29 29 numarasından bize ulaşın.'); return; }
+  catch (err) { $('#payBtn').disabled = false; alert('Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0505 118 29 29 numarasından bize ulaşın.'); return; }
   try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}
   const kopya = (v, l) => `<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${v}');this.textContent='Kopyalandı ✓'" style="border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;flex:none">${l}</button>`;
   const satir = (b, d, k) => `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div style="min-width:0"><small style="display:block;color:var(--muted);font-size:12.5px">${b}</small><b style="font-size:15.5px;word-break:break-all">${d}</b></div>${k || ''}</div>`;

@@ -19,7 +19,7 @@ const K = new Kargonomi('deneme-anahtari', { fetchFn: sahte });
 
 // Telefon, adres kimliği, desi
 assert.equal(telefon10('0532 123 45 67'), '5321234567');
-assert.equal(telefon10('+90 (553) 727 29 29'), '5537272929');
+assert.equal(telefon10('+90 (553) 727 29 29'), '5051182929');
 assert.throws(() => telefon10('12345'));
 assert.equal(adresKimligi(IL, 'istanbul'), 34);
 assert.equal(adresKimligi(ILCE, 'KADIKÖY'), 830);

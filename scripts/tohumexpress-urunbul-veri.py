@@ -219,7 +219,7 @@ config = {
     'synonyms': ESANLAM,
     # Kupon yok: yalnız ücretsiz kargo bilgisi (eşik freeShipping; kargo çubuğu köprünün bildirdiği sepet tutarıyla)
     'promo': {'shipping': f'{KARGO_ESIK} TL ve üzeri siparişlerde kargo ücretsiz (altında {KARGO_UCRET} TL)', 'freeShipping': KARGO_ESIK},
-    'phone': '+90 553 727 29 29',
+    'phone': '+90 505 118 29 29',
     'whatsapp': '905051182929',
     'pages': SAYFALAR,
     'calc': {'enabled': False},     # Kaç Litre Toprak? kapalı
