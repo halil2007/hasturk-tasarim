@@ -179,7 +179,6 @@ css="""
     .rail3 { display: grid !important; grid-template-columns: 1fr !important; margin: 0 !important; padding: 0 !important; }
     .rail3 .card { flex: auto !important; }
     .stickybuy { display: flex !important; }
-    .hizli { transition: bottom .2s ease; } body:has(.stickybuy:not(.gizli)) .hizli { bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important; } /* HIZLI_UST: sepet çubuğu görünürken onun üstünde */
     footer { padding-bottom: 140px; }
   }
   .qlinks { display: flex; gap: 22px; flex-wrap: wrap; }
