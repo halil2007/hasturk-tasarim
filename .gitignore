@@ -7,3 +7,4 @@ node_modules/
 # TohumExpress müşteri/sipariş aktarım çıktıları (kişisel veri, depoya girmez)
 veri/tohumexpress/aktarim/
 veri/tohumexpress/__pycache__/
+scripts/__pycache__/
