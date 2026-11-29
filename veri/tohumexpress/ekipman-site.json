@@ -1,0 +1,822 @@
+{
+"uzman-2-lt-ilaclama-pompasi": [
+"Uzman 2 Lt Basınçlı İlaçlama Pompası (K-51)",
+"Uzman",
+299.0,
+350.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7a5d351a-0233-40ef-a285-6f8189b7fd6c/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-5-lt-basincli-ilaclama-pompasi-k-71": [
+"Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71)",
+"Uzman",
+980.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/49c5b06d-fe4f-40a5-9483-9229cca77823/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-05-lt-basincli-sprey-puskurtucu-k-4": [
+"Uzman 0.5 Lt Basınçlı Sprey Püskürtücü (K-4)",
+"Uzman",
+250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/24c34a4a-976c-4a79-a2ff-3aadda1b705d/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-10-lt-basincli-ilaclama-pompasi-k-73": [
+"Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)",
+"Uzman",
+1050.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d12de21c-fee8-496f-8ad5-8e88ca82bfcb/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61": [
+"Uzman 2 Lt Metal Uçlu İlaçlama Pompası (K-61)",
+"Uzman",
+370.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48f421b0-95a6-40a7-a324-91bebc6257ff/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-16-lt-manuel-ilaclama-pompasi-k-103": [
+"Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103)",
+"Uzman",
+1250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5308be80-b15a-40e7-8c17-feed5907a795/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-20-lt-manuel-ilaclama-pompasi-k-105": [
+"Uzman 20 Lt Manuel İlaçlama Pompası K-105",
+"Uzman",
+1350.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d94658dc-8c50-436f-9b33-4b3e39a73e92/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-1-lt-basincli-sprey-puskurtucu-k-5": [
+"Uzman 1 Lt Basınçlı Sprey Püskürtücü (K-5)",
+"Uzman",
+275.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/dd9417d7-5d1c-4922-8ebd-76fedbb18413/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-16-lt-sarjli-ilaclama-pompasi-usr-403": [
+"Uzman 16 Lt Akülü İlaçlama Pompası (USR-403)",
+"Uzman",
+2850.0,
+3250.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7b1124c-fedf-4bf7-a01f-899d164b1587/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"raco-tel-tirmik-kucuk": [
+"Raco Tel Tırmık Küçük",
+"Raco",
+400.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/42c7a29a-13d5-4a57-8602-213b5836ae68/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"raco-bahce-el-tirmigi": [
+"Raco Bahçe El Tırmığı",
+"Raco",
+400.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2c82a6f4-6744-4d5e-a7bc-6f7b4fa2aa30/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"raco-yabani-ot-sokme-aleti": [
+"Raco Yabani Ot Sökme Aleti",
+"Raco",
+549.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5111e028-7150-46cb-8b49-56a115b2275a/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"raco-iki-disli-bahce-el-capasi": [
+"Raco İki Dişli Bahçe El Çapası",
+"Raco",
+450.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/192f8fed-51ba-4ff3-a54a-5d302aed870c/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"star-garden-fide-dikme-aleti": [
+"Star Garden Fide Dikme Aleti",
+"Star Garden",
+120.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7fa15ec7-5223-404a-972f-42ac708c1c07/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"raco-fide-dikme-aleti": [
+"Raco Fide Dikme Aleti",
+"Raco",
+450.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8e034e11-442e-4a04-a4d6-57a085345052/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"raco-bahce-el-kuregi": [
+"Raco Bahçe El Küreği",
+"Raco",
+425.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/be078868-4e87-4fc5-91bd-c92dca70cf4b/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"raco-cicek-ve-bitki-sogani-ekme-aleti": [
+"Raco Çiçek ve Bitki Soğanı Ekme Aleti",
+"Raco",
+550.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/70a17a03-21bd-468b-a841-ec50e8b4ebb1/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"sgs-capa-sivri-sapli": [
+"SGS Çapa Sivri Saplı",
+"SGS",
+315.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/885106b0-78fa-49e4-8f43-266c75f3b102/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"budama-testeresi-18-cm-katlanabilir": [
+"Budama Testeresi - 18 CM Katlanabilir",
+"Komelon",
+550.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f2e2b9bd-f6ff-4547-acc0-2824d7452690/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"budama-makasi": [
+"Budama Makası",
+"Erkan Apalı",
+850.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/99aef171-d678-44fd-b9de-77a9c5441675/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"budama-testeresi-35-cm-meyilli-sap-takilabilir": [
+"Raco Budama Testeresi - 35 CM Meyilli, Sap Takılabilir",
+"Raco",
+1100.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6660b61a-d31c-43b8-817a-186643808668/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"raco-duz-cim-ve-cit-makasi": [
+"Raco Düz Çim ve Çit Makası",
+"Raco",
+1950.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e5a62380-228a-4766-806e-088111af045e/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"raco-dalgali-cim-ve-cit-makasi": [
+"Raco Dalgalı Çim ve Çit Makası",
+"Raco",
+2100.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/1d69ac10-54ed-444a-a224-15b86201539f/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"raco-mini-kalin-dal-kesme-makasi": [
+"Raco Mini Kalın Dal Kesme Makası",
+"Raco",
+1800.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e85097cd-e80d-4329-a9fd-5f313059372c/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"raco-kalin-dal-kesme-makasi": [
+"Raco Kalın Dal Kesme Makası",
+"Raco",
+2700.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f190eac1-ed39-43d0-b04e-6dfc2ddc7e0c/image_540.webp",
+"Budama ve Kesme Aletleri",
+"ekipman"
+],
+"raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m": [
+"Raco Plastik Kenar Çiti - Bahçe, Çim ve Çiçek Ayracı - 20 CM x 9 M",
+"Raco",
+1250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/617656f7-319f-4a91-8ca7-5199a7fc77f7/image_540.webp",
+"Çim ve Bahçe Ayırıcıları",
+"ekipman"
+],
+"raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-15-cm-x-9-m": [
+"Raco Plastik Kenar Çiti - Bahçe, Çim ve Çiçek Ayracı - 15 CM x 9 M",
+"Raco",
+1050.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/06f61dd1-9ac2-4180-8393-e028ca8c8254/image_540.webp",
+"Çim ve Bahçe Ayırıcıları",
+"ekipman"
+],
+"envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre": [
+"Envaplas Esnek Yeşil Çim Ayırıcı ve Sınırlayıcı (25 Metre)",
+"Envaplas",
+1450.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4fe507d7-b7a8-487b-9a6a-c62be921e1e6/image_540.webp",
+"Çim ve Bahçe Ayırıcıları",
+"ekipman"
+],
+"chrysamed-ratex-mum-blok-fare-ilaci-100-gr": [
+"Chrysamed Ratex Mum Blok Fare İlacı 100 Gr",
+"Chrysamed",
+200.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d9b75538-c06b-46c7-b6ae-9ace2bf6d526/image_540.webp",
+"Fare ve Kemirgen",
+"hasere"
+],
+"chrysamed-mite-ex-500-ml-akar-mite-spreyi": [
+"Chrysamed Mite-Ex 500 Ml - Yatak ve Ev Tozu Akarlarına Karşı Doğal Kalkan",
+"Chrysamed",
+395.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f02e2739-4e27-4bf9-95c8-44077d05585d/image_540.webp",
+"Akar ve Kene",
+"hasere"
+],
+"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-1-lt": [
+"Chrysamed Worm-Ex 1 Lt",
+"Chrysamed",
+500.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3364493e-9035-4032-b2a3-457be7b787a4/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-500-ml-sprey": [
+"Chrysamed Worm-Ex 500 Ml Tahta Kurdu İlacı",
+"Chrysamed",
+400.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f2705d43-f691-404d-b338-7c5f62cd7ec7/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli": [
+"Chrysamed Unicid C10 Konsantre Haşere İlacı 1 Lt",
+"Chrysamed",
+975.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c6caeed4-cf64-40eb-9500-06cfb6de44fa/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-2-lt": [
+"Chrysamed Worm-Ex 2 Lt Tahta Kurdu İlacı",
+"Chrysamed",
+596.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/50e1a0d5-1898-4ddb-a1fd-d6c69b4fada1/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-envira-effect-500-ml-kokusuz-hasere-ilaci": [
+"Chrysamed Envira Effect 500 Ml | Kokusuz Haşere İlacı",
+"Chrysamed",
+400.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c99c46bf-ef0e-4e0a-9082-dcb25e782c07/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-ratex-pasta-fare-ilaci-100-gr": [
+"Chrysamed Ratex Pasta Fare İlacı 100 Gr",
+"Chrysamed",
+125.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/17be5614-947b-431f-8e8e-80bdb626236e/image_540.webp",
+"Fare ve Kemirgen",
+"hasere"
+],
+"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-5-lt": [
+"Chrysamed Worm-Ex 5 Lt Tahta Kurdu İlacı",
+"Chrysamed",
+800.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/65bbe57f-b956-478b-bc29-f8334d38e346/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci": [
+"Chrysamed İnsektisit Max 2 Lt",
+"Chrysamed",
+600.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ea29221d-d65f-4607-be72-2adbf9232095/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"chrysamed-insektisit-max-1-lt-tahtakurusu-akrep-ilaci": [
+"Chrysamed İnsektisit Max 1 Lt | Tahtakurusu ve Akrep İlacı",
+"Chrysamed",
+500.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e1db1e23-9995-4acc-8f06-bb4d0458c1e5/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci": [
+"Chrysamed İnsektisit Max 5 Lt | Tahtakurusu ve Akrep İlacı",
+"Chrysamed",
+800.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c4433f8b-277a-4375-ab63-6c3caf6cf50c/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci": [
+"Chrysamed İnsektisit Max 500 Ml Sprey",
+"Chrysamed",
+400.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/98b7b03b-1140-4f52-ba56-afe69d7909f4/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml": [
+"Chrysamed Repellent D30 Haşere Kovucu Sprey 100 Ml",
+"Chrysamed",
+275.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a94a4d4a-6d30-4b99-b010-8973a76ddea3/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"sgs-bahce-seti-3-parca": [
+"SGS Bahçe Seti 3 Parça",
+"SGS",
+315.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ceb26407-dd02-45f0-8b8e-d4a650974c6f/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"sgs-3-fonksiyonlu-sulama-tabancasi": [
+"SGS 3 Fonksiyonlu Sulama Tabancası",
+"SGS",
+390.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6427e76d-2571-4285-a496-0a5cb650a522/image_540.webp",
+"Sulama Malzemeleri",
+"ekipman"
+],
+"sgs-profesyonel-plastik-tirmik": [
+"SGS Profesyonel Plastik Tırmık",
+"SGS",
+195.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b19c8676-33dd-4ed2-a696-a56374c8b8ad/image_540.webp",
+"Çim ve Bahçe Ayırıcıları",
+"ekipman"
+],
+"sgs-karistirma-kabi-35-lt-siyah": [
+"SGS Karıştırma Kabı 35 Lt Siyah",
+"SGS",
+590.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b68836c8-6afc-4afb-9c56-9aac7d724cac/image_540.webp",
+"Bahçe El Aletleri",
+"ekipman"
+],
+"sgs-marin-flex-1-2-20-metre-esnek-tekne-ve-yat-su-hortumu": [
+"SGS Marin Flex 1/2\" 20 Metre Esnek Tekne ve Yat Su Hortumu",
+"SGS",
+1300.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4c58f680-e4c9-4b0b-b3e8-dc3abd9ce18c/image_540.webp",
+"Sulama Malzemeleri",
+"ekipman"
+],
+"sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu": [
+"SGS Premium Flex 1/2\" 20 Metre 3 Katlı Örgülü Bahçe Hortumu",
+"SGS",
+1200.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9cf39f02-a33d-48d9-8b31-daec8f0897e0/image_540.webp",
+"Sulama Malzemeleri",
+"ekipman"
+],
+"sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu": [
+"SGS Thermo Flex 1/2\" 20 Metre Esnek Bahçe Sulama Hortumu",
+"SGS",
+975.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2fca537b-58d4-4869-a80e-5dda3331a7e8/image_540.webp",
+"Sulama Malzemeleri",
+"ekipman"
+],
+"litolan-8-lt-akulu-ilaclama-pompasi": [
+"Lıtolan 8 Lt Akülü İlaçlama Pompası",
+"Lıtolan",
+3150.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/48a17991-fe3c-4531-bac9-718e49896e73/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"litolan-10-lt-akulu-ilaclama-pompasi": [
+"Lıtolan 10 Lt Akülü İlaçlama Pompası",
+"Lıtolan",
+3350.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7492e43b-5c76-42da-aafe-a6de3f9157cb/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"delta-20-lt-manuel-ilaclama-pompasi-k-205": [
+"Delta 20 Lt Manuel İlaçlama Pompası K-205",
+"Delta",
+1475.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2c61e1cf-42f5-464d-a991-61bf1757c664/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"delta-10-lt-basincli-ilaclama-pompasi-k-83": [
+"Delta 10 Lt Basınçlı İlaçlama Pompası K-83",
+"Delta",
+1200.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/99883bfd-529c-4c38-8ec2-5928835dccef/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"delta-5-lt-basincli-ilaclama-pompasi-k-81": [
+"Delta 5 Lt Basınçlı İlaçlama Pompası K-81",
+"Delta",
+1115.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a4a0dc3b-8da8-4358-92ca-f342223c5611/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"pomsan-20-lt-manuel-ilaclama-pompasi-k-305": [
+"Pomsan 20 Lt Manuel İlaçlama Pompası K-305",
+"Pomsan",
+1495.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a48b170f-683a-4877-9c79-0d7db6622754/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"litolan-es-2-2-l-sarjli-elektrikli-puskurtucu": [
+"Litolan ES-2 (2 L) Şarjlı Elektrikli Püskürtücü",
+"Lıtolan",
+975.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/bc4de383-a68b-4c14-bb11-18f6b4a45e6d/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"ilposan-power-16-litre-akulu-ilaclama-pompasi": [
+"İlposan Power 16 Litre Akülü İlaçlama Pompası",
+"İlposan",
+2299.0,
+2750.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/aea856cb-f704-4634-a792-95e9b62bbf70/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"insektisit-max-5-lt-kampanya-paketi": [
+"İnsektisit MAX 5 Lt Kampanya Paketi",
+"Chrysamed",
+1035.0,
+1150.0,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/5627e939-73a9-4ee4-8ee7-c99a5e01ca53/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"heserelere-etkili-cozum-seti": [
+"Heşerelere Etkili Çözüm Seti",
+"",
+1192.5,
+1325.0,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/be67fa71-4ae2-4957-a3b0-8f8f0ad856e2/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"delta-2-lt-ilaclama-pompasi": [
+"Delta 2 lt İlaçlama Pompası",
+"Delta",
+299.0,
+340.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2cc73053-5adf-48e7-aff4-9febd2ddbd18/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"delta-16-lt-manuel-ilaclama-pompasi-k-203": [
+"Delta 16 Lt Manuel İlaçlama Pompası K-203",
+"Delta",
+1250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8814ed56-eaac-45e9-8b75-f42ac804481d/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"chrysamed-g-05-pro-konsantre-bocek-ilaci": [
+"Chrysamed G-05 Pro Konsantre Böcek İlacı 1 Lt",
+"Chrysamed",
+2575.0,
+2890.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/521e42f8-cc6a-487d-8f2e-6c3bf21c55ac/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-konsantre-ec-hasere-ilaci-50-ml": [
+"Chrysamed Konsantre EC Haşere İlacı 50 Ml",
+"Chrysamed",
+289.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/40ce6752-a25f-4e1b-9249-c40279317bc1/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"chrysamed-konsantre-ec-hasere-ilaci-1-lt": [
+"Chrysamed Konsantre EC Haşere İlacı 1 Lt",
+"Chrysamed",
+2350.0,
+2950.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fbfc03f2-80ba-405d-b950-63e08a452ac2/image_540.webp",
+"Böcek ve Haşere",
+"hasere"
+],
+"uzman-2-lt-basincli-el-puskurtucu": [
+"Uzman 2 Lt Basınçlı El Püskürtücü",
+"Uzman",
+395.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/46d4f09a-58f6-41d6-9d6b-57b434cb7d0b/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"chrysamed-insektisit-max-2-lt-500-ml-bocek-ilaci-seti": [
+"Chrysamed Insektisit Max 2 Lt + 500 Ml Böcek İlacı Seti",
+"Chrysamed",
+845.0,
+1000.0,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a6b598f2-b880-4884-b4aa-0cb0f6a035e4/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"chrysamed-worm-ex-2-lt-2-lt-pompa-tahta-kurdu-seti": [
+"Chrysamed Worm-Ex 2 Lt + 2 Lt Pompa Tahta Kurdu Seti",
+"Chrysamed",
+850.0,
+950.0,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9bd03915-6065-4892-aad2-5f22fbf94ed7/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca": [
+"Uzman Pomsan Delta Uyumlu İlaçlama Hortumu Yedek Parça",
+"Uzman",
+250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f84f8cb6-4516-4932-a48f-17f17a30cc5b/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu": [
+"Uzman Pomsan Delta Uyumlu Plastik İlaçlama Çubuğu",
+"Uzman",
+250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/959e39e8-bd32-4700-b63b-3bff8d3e6af1/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-pomsan-delta-uyumlu-plastik-tetik": [
+"Uzman Pomsan Delta Uyumlu Plastik Tetik",
+"Uzman",
+175.0,
+250.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fda10e2e-1301-4458-bd3d-33d13c23c7b9/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi": [
+"İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası",
+"İlposan",
+2299.0,
+2599.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/82611417-25fe-4483-88a9-be307815450c/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"sinpest-karasinek-ilaci": [
+"Sinpest Karasinek İlacı",
+"Sinpest",
+350.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/721d24c4-aea5-4204-a91d-2ad6f4f76698/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"sinpest-toz-karasinek-ilaci": [
+"Sinpest Toz Karasinek İlacı",
+"Sinpest",
+275.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c301ddc9-de18-4ee8-b511-194f586da76c/image_540.webp",
+"Sinek ve Uçan Haşere",
+"hasere"
+],
+"uzman-lityum-akulu-ilaclama-pompasi-5-lt": [
+"Uzman Lityum Akülü İlaçlama Pompası 5 Lt",
+"Uzman",
+2650.0,
+3000.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/d36ddb8a-250c-4c6b-a3ba-c984a4a87146/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-lityum-akulu-ilaclama-pompasi-8-lt": [
+"Uzman Lityum Akülü İlaçlama Pompası 8 Lt",
+"Uzman",
+2800.0,
+3100.0,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/928bf058-d09b-4c8b-902a-aae426160778/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"pomsan-10-litre-basincli-ilaclama-pompasi-k-93": [
+"Pomsan 10 Litre Basınçlı Ilaclama Pompası K-93",
+"Pomsan",
+1250.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b7951950-ed6b-400e-ba6e-7d5a3329d912/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"pomsan-5-litre-basincli-ilaclama-pompasi-k-91": [
+"Pomsan 5 Litre Basınçlı Ilaçlama Pompası K-91",
+"Pomsan",
+1200.0,
+1500.0,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/625c5065-05f4-46ce-8cf1-009983a9b018/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"ramorin-tane-bugday-fare-ilaci-200-gr": [
+"RAMORİN TANE BUĞDAY FARE İLACI - 200 GR",
+"Ramorin",
+200.0,
+null,
+0,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9c4f50c7-702f-4557-864d-b4351f18b6d6/image_540.webp",
+"Fare ve Kemirgen",
+"hasere"
+],
+"guno-16-lt-akulu-sirt-ilaclama-pompasi": [
+"Guno 16 Lt Akülü Sırt Ilaçlama Pompası",
+"Guno",
+2850.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/eba4917d-44bb-4021-8b88-1cb6fe47c112/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-2-litre-kopuk-atarli-manuel-basincli-pompa-k-41": [
+"Uzman 2 Litre Köpük Atarlı Manuel Basınçlı Pompa K-41",
+"Uzman",
+545.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4e37dfa8-5d32-439d-889d-cc63e4dd38e7/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"uzman-2-lt-sarjli-puskurtucu-usr-41": [
+"Uzman 2 Lt Şarjlı Püskürtücü (USR-41)",
+"Uzman",
+1349.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/a509718b-7c0d-4bcb-b8f7-2b221e7f05f3/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+],
+"guno-mac-2-lt-basincli-sprey-pompa-gnm-p01": [
+"Guno Mac 2 Lt Basınçlı Sprey Pompa GNM-P01",
+"Guno",
+549.0,
+null,
+1,
+"dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c154791e-789a-451b-a9f4-856d7dd572c7/image_540.webp",
+"İlaçlama Pompaları",
+"ekipman"
+]
+}
