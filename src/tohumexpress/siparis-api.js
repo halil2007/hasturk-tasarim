@@ -53,7 +53,7 @@ export const siparisDisa = (o) => ({
     ? { type: 'corporate', company: o.fatura.unvan, tax_number: o.fatura.vkn, tax_office: o.fatura.vd, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null }
     : { type: 'individual', name: o.fatura.ad || o.musteri.ad, national_id: o.fatura.tckn || null, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null },
   items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
-  note: o.not || null, shipment: o.kargo_bilgi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
+  note: o.not || null, shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
 });
 
 export async function siparisApi(req, env, p, BASE, j, ctx) {

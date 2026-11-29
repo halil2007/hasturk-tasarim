@@ -1,0 +1,308 @@
+# Tohum Express için "Ürün Bul" arama penceresi verisi (widget/pm-search.js'in beklediği biçimde)
+# Çıktı: taslak/tohumexpress-urunbul/ > products.json, menu.json, kopru.js, yorumlar.json
+# Kaynak: taslak/tohumexpress-ana-sayfa.html (URUN, Object.assign(URUN, …), VARY, YS_KAT, KSAY_F, KSAY_T),
+#         veri/tohumexpress/{toprak-gubre,fide,yatak-saksi}-site.json (alt kategori), bilgi/tohumlar.json (tohum türü)
+# Widget koduna dokunulmaz; Bilge Bey, Toprağını Hazırla, Kendin Tasarla, Kaç Litre, Kullanım Rehberi, kupon,
+# masaüstü menü / alt bilgi / kategori sayfası eklemeleri ayarla kapatılır. Çalıştırma: python3 scripts/tohumexpress-urunbul-veri.py
+import json, os, re, datetime
+
+K = '/home/user/hasturk-tasarim/'
+CIKTI = K + 'taslak/tohumexpress-urunbul/'
+SITE = 'https://tohumexpress.com'
+CDN = 'https://cdn.myikas.com/images/'
+KAT_FOTO = SITE + '/tohumexpress-foto/kat-{}.webp'
+KARGO_ESIK, KARGO_UCRET = 975, 110
+
+html = open(K + 'taslak/tohumexpress-ana-sayfa.html', encoding='utf-8').read()
+dec = json.JSONDecoder()
+
+
+def js_nesne(isaret, bas=0):
+    """isaret'ten sonraki ilk { … } ya da [ … ] JSON değerini okur."""
+    i = html.index(isaret, bas) + len(isaret)
+    while html[i] not in '{[':
+        i += 1
+    return dec.raw_decode(html, i)[0]
+
+
+TOHUM = js_nesne('const URUN=')                      # yalnız tohumlar
+URUN = dict(TOHUM)
+ekler = [m.start() for m in re.finditer(r'Object\.assign\(URUN,', html)]
+for p in ekler:                                       # toprak/gübre/fide ve /* YATAK_SAKSI */ yatak-saksı
+    URUN.update(js_nesne('Object.assign(URUN,', p))
+VARY = js_nesne('const VARY =')
+YS_KAT = js_nesne('const YS_KAT =')
+KSAY_F = js_nesne('KSAY_F =')
+KSAY_T = js_nesne('KSAY_T =')
+
+TG = json.load(open(K + 'veri/tohumexpress/toprak-gubre-site.json', encoding='utf-8'))
+FD = json.load(open(K + 'veri/tohumexpress/fide-site.json', encoding='utf-8'))
+YS = json.load(open(K + 'veri/tohumexpress/yatak-saksi-site.json', encoding='utf-8'))
+TB = json.load(open(K + 'bilgi/tohumlar.json', encoding='utf-8'))
+TUR_AD = {k: v.get('ad', k) for k, v in TB['turler'].items()}
+TUR_AD['hiyar'] = 'Salatalık'               # bilgi dosyasında "Hıyar (salatalık)"
+TUR_OF = {s: v.get('tur') for s, v in TB['urunler'].items()}
+
+# Sitenin ana kategorileri (anahtar → ad); tohumlar "Tohumlar" başlığı altında
+ADLAR = {'fide': 'Fideler', 'sebze': 'Sebze Tohumları', 'ata': 'Ata Tohumları', 'aroma': 'Aromatik & Yeşillik',
+         'cicek': 'Çiçek Tohumları', 'cim': 'Çim & Yonca', 'meyve': 'Meyve Tohumu', 'set': 'Aylık Tohum Setleri',
+         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar'}
+TOHUM_ALT = ['sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set']
+ANA_SIRA = ['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi']
+
+
+def kat_tohum(s):
+    # Sitedeki katOfA_ ile aynı kural (taslak/tohumexpress-ana-sayfa.html)
+    if s in KSAY_F: return 'fide'
+    if s in KSAY_T: return 'toprak'
+    if re.search(r'ayi-sebze', s): return 'set'
+    if re.search(r'ata-tohumu', s): return 'ata'
+    if re.search(r'cim|yonca|ucgul', s): return 'cim'
+    if re.search(r'cicek|lavanta|kadife|karagoz|menekse|nergis|papatya|petunya|karanfil|zinya|gazanya|sebboy|gelincik', s): return 'cicek'
+    if re.search(r'cilek', s): return 'meyve'
+    if re.search(r'biberiye|nane|reyhan|feslegen|kekik|tarhun|maydanoz|dereotu|dere-otu|tere|roka', s): return 'aroma'
+    return 'sebze'
+
+
+def slugla(t):
+    t = t.lower().translate(str.maketrans('çğıöşüâîûİ', 'cgiosuaiui'))
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def img(x):
+    return x if re.match(r'^https?://', x or '') else (CDN + x if x else '')
+
+
+def ana_alt(s):
+    """(ana anahtar, alt kategori adı | None)"""
+    if s in FD: return 'fide', FD[s][6]
+    if s in TG: return TG[s][7], TG[s][6]
+    if s in YS: return YS[s][7], YS[s][6]
+    if s in YS_KAT: return YS_KAT[s], None
+    if s in TOHUM:
+        k = kat_tohum(s)
+        if k in ('fide', 'toprak'): return k, None
+        return k, None
+    return 'sebze', None
+
+
+# ---- Ürünler ----
+urunler = []
+for s, u in URUN.items():
+    ad, marka, fiyat, eski, stok, gorsel = u[:6]
+    ana, alt = ana_alt(s)
+    it = {'id': s, 'n': ad, 's': s, 'c': [], 't': [], 'b': marka or '', 'img': img(gorsel), '_ana': ana, '_alt': alt}
+    if ana == 'sebze' and TUR_OF.get(s):
+        it['_tur'] = TUR_OF[s]
+    vr = VARY.get(s)
+    if vr and vr.get('v'):
+        vs = []
+        for d, f, e, st, im, *sku in vr['v']:
+            v = {'id': s + '|' + d, 'sku': (sku[0] if sku else '') or '', 'name': d, 'p': e if e else f, 'st': 1 if st else 0}
+            if e: v['d'] = f
+            vs.append(v)
+        it['v'] = vs
+        ok = [x for x in vr['v'] if x[3]] or vr['v']
+        en = min(ok, key=lambda x: x[1])            # "başlayan fiyatlarla": en düşük (stoktaki) seçenek
+        it['p'] = en[2] if en[2] else en[1]
+        if en[2]: it['d'] = en[1]
+        if len({x[1] for x in vr['v']}) > 1: it['multi'] = 1
+        it['st'] = 1 if any(x[3] for x in vr['v']) else 0
+        if len(vs) == 1: it['v1'] = vs[0]['id']
+    else:
+        it['p'] = eski if eski else fiyat
+        if eski: it['d'] = fiyat
+        it['st'] = 1 if stok else 0
+        it['v1'] = s
+    urunler.append(it)
+
+# ---- Kategoriler ----
+cats, by_id = [], {}
+
+
+def kat(cid, ad, ana_anahtar, ust=None, gorsel=''):
+    c = {'id': cid, 'n': ad, 's': 'kategori?k=' + ana_anahtar, 'k': 0, 'img': gorsel}
+    if ust: c['p'] = ust
+    cats.append(c); by_id[cid] = c
+    return c
+
+
+kat('te-tohum', 'Tohumlar', 'sebze', gorsel=KAT_FOTO.format('sebze'))
+for k in TOHUM_ALT:
+    kat('te-' + k, ADLAR[k], k, 'te-tohum', KAT_FOTO.format(k))
+for k in ['fide', 'toprak', 'gubre', 'yatak', 'saksi']:
+    kat('te-' + k, ADLAR[k], k, gorsel=KAT_FOTO.format(k) if k != 'gubre' else '')
+
+# Alt kategoriler (sitenin veri dosyalarındaki v[6]); sebze tohumlarında tür (en az 3 ürün)
+tur_say = {}
+for it in urunler:
+    if it.get('_tur'): tur_say[it['_tur']] = tur_say.get(it['_tur'], 0) + 1
+for it in urunler:
+    ana, alt, cid = it['_ana'], it['_alt'], 'te-' + it['_ana']
+    if alt:
+        aid = cid + '-' + slugla(alt)
+        if aid not in by_id: kat(aid, alt, ana, cid)
+        cid = aid
+    elif ana == 'sebze' and tur_say.get(it.get('_tur'), 0) >= 3:
+        tur = it['_tur']
+        aid = 'te-sebze-' + tur
+        if aid not in by_id: kat(aid, TUR_AD.get(tur, tur.title()) + ' Tohumu', 'sebze', 'te-sebze')
+        cid = aid
+    it['c'] = [cid]
+
+# Sayılar (alt kategoriler dahil, her ürün bir kez) ve eksik kapak görselleri (stoktaki ilk ürün)
+def zincir(cid):
+    while cid:
+        yield cid
+        cid = by_id[cid].get('p')
+
+
+for it in urunler:
+    for cid in set(x for c in it['c'] for x in zincir(c)):
+        by_id[cid]['k'] += 1
+for c in cats:
+    if not c['img']:
+        alts = {c['id']} | {x['id'] for x in cats if c['id'] in zincir(x['id'])}
+        aday = [it for it in urunler if it['c'][0] in alts and it['img']]
+        aday.sort(key=lambda it: (not it['st'], 'solucan' not in it['s']))   # gübre: solucan gübresi görseli
+        c['img'] = aday[0]['img'] if aday else ''
+cats = [c for c in cats if c['k'] > 0]
+
+# Stokta olmayanlar en sona (aynı grupta sitenin sırası korunur)
+urunler.sort(key=lambda it: not it['st'])
+for it in urunler:
+    for k in ('_ana', '_alt', '_tur'): it.pop(k, None)
+
+# ---- Ayarlar ----
+POPULER = ['domates tohumu', 'biber tohumu', 'çilek', 'fide toprağı', 'solucan gübresi', 'çim tohumu', 'lavanta', 'sebze yatağı']
+config = {
+    'placeholder': 'Tohum, fide, toprak ya da saksı ara',
+    'popular': POPULER,
+    'trendPopular': False,          # sık arananlar yalnız bu liste (ziyaretçi eğilimi verisi yok)
+    'trendBlock': False,
+    'featured': [{'category': ADLAR[k], 'img': KAT_FOTO.format(k)} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi']]
+                + [{'category': 'Gübreler', 'img': by_id['te-gubre']['img']}],
+    'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar'],
+    'categoryLast': [],
+    'synonyms': {'salatalık': ['hıyar'], 'hıyar': ['salatalık'], 'fesleğen': ['reyhan'], 'reyhan': ['fesleğen'],
+                 'tohumu': ['tohum'], 'fidesi': ['fide'], 'kule': ['kulesi'], 'yatak': ['yatağı']},
+    # Kupon yok: yalnız ücretsiz kargo bilgisi (eşik freeShipping; kargo çubuğu köprünün bildirdiği sepet tutarıyla)
+    'promo': {'shipping': f'{KARGO_ESIK} TL ve üzeri siparişlerde kargo ücretsiz (altında {KARGO_UCRET} TL)', 'freeShipping': KARGO_ESIK},
+    'phone': '+90 553 727 29 29',
+    'whatsapp': '905051182929',
+    'pages': [],                    # "Sayfalar" sekmesi kapalı
+    'calc': {'enabled': False},     # Kaç Litre Toprak? kapalı
+    'karisim': False,               # Toprağını Hazırla kapalı (karisim.json istenmez)
+    'karisimSekme': False,
+    'cart': {'enabled': True, 'win': False, 'direct': False, 'warm': False, 'prewarm': False},
+    'cartUrl': '/sepet',
+    'kargoTamamla': False,
+    'siteCross': False,
+    'triggers': '',
+    'fab': {'enabled': True, 'text': 'Ürün Bul', 'side': 'right', 'bottom': 20},
+    'colors': {'primary': '#1d6b34', 'dark': '#0f4220', 'accent': '#f08a00', 'soft': '#eef5e8', 'hover': '#dcebd3',   # sitenin --g, --g-d, --o, --g-s
+               'light': '#d6e9cc', 'light2': '#b9dba5', 'dash': '#9cc98a', 'bg': '#f5f7f4', 'line': '#e3e7e1'},
+    'footerMenu': False,            # sitenin alt bilgisine dokunma
+    'desktopMenu': False,           # sitenin üst menüsüne dokunma
+    'categoryPage': False,          # kategori sayfasına filtre paneli ekleme
+    'replaceMenu': False,           # telefonda sitenin ☰ menüsünü devralma
+    'spaNav': False,
+    'analytics': False,             # hasturk-arama /e olay kaydı yok
+}
+# Bilinçli olarak YOK: akbilge (Bilge Bey), tasarla (Kendin Tasarla), guides (Kullanım Rehberi), soilMatch, popup, crossSell
+
+simdi = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+products = {'v': 1, 'updated': simdi, 'config': config, 'cats': cats, 'items': urunler, 'trend': {}}
+menu = {'v': 1, 'n': len(urunler), 'config': config, 'cats': cats, 'trend': {}, 'dmp': {}}
+
+# ---- Köprü: Ürün Bul'un sepete ekleme çağrısı → sitenin sepeteKoy / teSepet ----
+fiyat = {}
+for it in urunler:
+    if it.get('v'):
+        for v in it['v']: fiyat[v['id']] = v.get('d', v['p'])
+    else:
+        fiyat[it['s']] = it.get('d', it['p'])
+kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohumexpress-urunbul-veri.py; elle değiştirmeyin)
+ * Ürün Bul'un varyant kimliği doğrudan sepet anahtarıdır: seçeneksiz üründe "slug", seçenekli üründe "slug|Seçenek".
+ * - window.UrunAramaSepet(vid, adet, ürün): widget'ın site sepeti kancası (Promise). sepeteKoy(anahtar, adet, true).
+ * - window.addToCart({ variantId, quantity }): aynı işi yapar, ikas biçiminde { success, response: { data } } döner.
+ *   (Widget bunu yalnız ikas'ın React sepet deposunu bulursa kullanır; Tohum Express'te asıl yol UrunAramaSepet.)
+ * - Sepet değişince Ürün Bul'un sayacı ve ücretsiz kargo çubuğu güncellenir (teSepet okunur).
+ */
+(function () {
+  'use strict';
+  var FIYAT = __FIYAT__;
+  var KEY = 'teSepet';
+  function oku() { try { var l = JSON.parse(sessionStorage.getItem(KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function yaz(l) { try { sessionStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+  function koy(k, n) {
+    if (typeof window.sepeteKoy === 'function') { window.sepeteKoy(k, n, true); return; }
+    var l = oku(), i = -1;
+    for (var j = 0; j < l.length; j++) if (l[j][0] === k) { i = j; break; }
+    if (i < 0) l.push([k, n]); else l[i][1] += n;
+    yaz(l);
+  }
+  // Sepet özeti ikas sepet nesnesi biçiminde (widget kargo çubuğu ve sayaç için bunu tanır)
+  function ozet() {
+    var l = oku(), top = 0, sat = [];
+    l.forEach(function (x) { var f = FIYAT[x[0]]; if (f == null) return; var n = +x[1] || 0; top += f * n; sat.push({ id: x[0], variant: { id: x[0] }, variantId: x[0], quantity: n }); });
+    return { id: 'teSepet', orderLineItems: sat, items: sat, totalPrice: Math.round(top * 100) / 100, totalFinalPrice: Math.round(top * 100) / 100 };
+  }
+  // Widget sayfanın fetch'ini dinler ("sepet" geçen JSON yanıtı = sepet). Ağ isteği yapılmaz: data: adresi okunur.
+  var bekle = 0;
+  // Kargo çubuğundaki sabit turkuaz geçiş rengi ayarla değişmiyor: gölge DOM'a küçük bir stil eklenir
+  function renk() {
+    try {
+      var h = document.getElementById('urun-arama-root'), r = h && h.shadowRoot;
+      if (!r || r.getElementById('te-renk')) return;
+      var st = document.createElement('style'); st.id = 'te-renk';
+      st.textContent = '.sbr i{background:linear-gradient(90deg,var(--pr),#6fae3c)!important;background-size:200% 100%!important}';
+      r.appendChild(st);
+    } catch (e) {}
+  }
+  function bildir() {
+    if (!window.UrunArama) { if (bekle++ < 75) setTimeout(bildir, 200); return; }
+    renk();
+    try { fetch('data:application/json;sepet=1,' + encodeURIComponent(JSON.stringify({ data: { sepet: ozet() } }))).catch(function () {}); } catch (e) {}
+  }
+  function ekle(vid, adet) {
+    var k = String(vid || ''), n = Math.max(1, Math.min(99, parseInt(adet, 10) || 1));
+    if (!k || FIYAT[k] == null) return Promise.reject('bilinmeyen-urun');
+    try { koy(k, n); } catch (e) { return Promise.reject(String(e && e.message || e)); }
+    bildir();
+    return Promise.resolve({ anahtar: k, adet: n });
+  }
+  window.UrunAramaSepet = function (vid, adet) { return ekle(vid, adet); };
+  window.addToCart = function (o) {
+    o = o || {};
+    var vid = o.variantId, l0 = oku(), had = 0;
+    l0.forEach(function (x) { if (x[0] === vid) had = +x[1] || 0; });
+    // ikas'ta quantity satırın toplam adedidir (itemId verilmişse); yoksa eklenecek adet
+    var n = o.itemId ? Math.max(1, (+o.quantity || 1) - had) : (+o.quantity || 1);
+    return ekle(vid, n).then(function () { return { success: true, response: { data: ozet() } }; },
+      function (e) { return { success: false, response: { errorCodes: [String(e)] } }; });
+  };
+  // Sitenin kendisi teSepet'i değiştirince (çekmece, sepet sayfası, ürün sayfası) Ürün Bul da güncellensin
+  try {
+    var sp = Storage.prototype.setItem;
+    if (!sp.__teKopru) {
+      Storage.prototype.setItem = function (k, v) { var r = sp.apply(this, arguments); try { if (k === KEY && this === window.sessionStorage) setTimeout(bildir, 0); } catch (e) {} return r; };
+      Storage.prototype.setItem.__teKopru = true;
+    }
+  } catch (e) {}
+  bildir();
+})();
+"""
+kopru = kopru.replace('__FIYAT__', json.dumps(fiyat, ensure_ascii=False, separators=(',', ':')))
+
+os.makedirs(CIKTI, exist_ok=True)
+yaz = lambda ad, veri: open(CIKTI + ad, 'w', encoding='utf-8').write(veri)
+yaz('products.json', json.dumps(products, ensure_ascii=False, separators=(',', ':')))
+yaz('menu.json', json.dumps(menu, ensure_ascii=False, separators=(',', ':')))
+yaz('yorumlar.json', json.dumps({'sayfalar': [], 'yorumlar': []}))   # widget her sayfada bu dosyayı ister (404 olmasın)
+yaz('kopru.js', kopru)
+
+stoksuz = sum(1 for it in urunler if not it['st'])
+print(f'{len(urunler)} ürün ({stoksuz} stokta yok), {len(cats)} kategori, {sum(1 for it in urunler if it.get("v"))} seçenekli → {CIKTI}')
+for c in cats:
+    if not c.get('p'): print(' ', c['n'], c['k'], '|', ', '.join(f"{x['n']} {x['k']}" for x in cats if x.get('p') == c['id']))

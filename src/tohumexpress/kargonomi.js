@@ -92,6 +92,20 @@ export function telefon10(t) {
   return s;
 }
 
+// T.C. kimlik no (11 hane, kontrol haneleri) ve vergi no (10 hane, Gelir İdaresi algoritması) doğrulaması.
+// Geçersiz numara Kargonomi'de gönderiyi durdurur (422); bu yüzden yalnız geçerliyse gönderilir.
+export function tcknGecerli(t) {
+  const d = String(t || ''); if (!/^[1-9]\d{10}$/.test(d)) return false;
+  const n = [...d].map(Number), tek = n[0] + n[2] + n[4] + n[6] + n[8], cift = n[1] + n[3] + n[5] + n[7];
+  return ((tek * 7 - cift) % 10 + 10) % 10 === n[9] && n.slice(0, 10).reduce((a, b) => a + b, 0) % 10 === n[10];
+}
+export function vknGecerli(v) {
+  const d = String(v || ''); if (!/^\d{10}$/.test(d)) return false;
+  let top = 0;
+  for (let i = 0; i < 9; i++) { const x = (+d[i] + 9 - i) % 10; let y = (x * 2 ** (9 - i)) % 9; if (x !== 0 && y === 0) y = 9; top += y; }
+  return (10 - (top % 10)) % 10 === +d[9];
+}
+
 // İl / ilçe adını Kargonomi kimliğine çevirir. liste: [{id, name}] (GET /states veya /cities yanıtı)
 export function adresKimligi(liste, ad) {
   const L = Array.isArray(liste) ? liste : (liste && liste.data) || [];
@@ -140,7 +154,7 @@ export async function siparisToGonderi(siparis, ayar) {
   };
   if (m.eposta) sh.buyer_email = m.eposta;
   const vn = f.tip === 'kurumsal' ? f.vkn : f.tckn;
-  if (vn && /^\d{10,11}$/.test(vn)) { sh.buyer_tax_number = vn; if (f.vergiDairesi) sh.buyer_tax_place = String(f.vergiDairesi).slice(0, 20); }
+  if (vn && (f.tip === 'kurumsal' ? vknGecerli(vn) || tcknGecerli(vn) : tcknGecerli(vn))) { sh.buyer_tax_number = vn; if (f.vergiDairesi) sh.buyer_tax_place = String(f.vergiDairesi).slice(0, 20); }
   if (ayar.depoId) sh.warehouse_id = Number(ayar.depoId);
   else {
     const g = ayar.gonderici; if (!g) throw new Error('Gönderici depo ya da gönderici bilgisi tanımlı değil');

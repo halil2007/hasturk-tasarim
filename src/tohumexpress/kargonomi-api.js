@@ -43,13 +43,15 @@ export async function kargonomiApi(req, env, p, j) {
       if (v.token !== undefined) { const t = String(v.token || '').trim(); if (t) { await new Kargonomi(t).istek('GET', '/warehouses'); a.token = t; } else delete a.token; }
       if (v.depo_id !== undefined) a.depo_id = v.depo_id ? Number(v.depo_id) : null;
       if (!a.webhook_gizli) a.webhook_gizli = crypto.randomUUID().replace(/-/g, '');
+      const k2 = istemci(env, a);
+      if (k2 && !a.webhook_id) { try { const w = await k2.webhookEkle(new URL(req.url).origin + '/kargonomi/webhook?k=' + a.webhook_gizli); a.webhook_id = (w.data || w).id || true; } catch (e) { a.webhook_hata = String(e.message).slice(0, 200); } }
       await env.SIPARIS.put(AYAR, JSON.stringify(a));
       return j({ data: { bagli: !!(a.token || env.KARGONOMI_TOKEN), depo_id: a.depo_id || null } });
     }
     if (!k) return j({ hata: 'Kargonomi API anahtarı girilmemiş (Panel › Ayarlar › Kargonomi)' }, 412);
     if (yol === '/ayar' && req.method === 'GET') {
       const d = await k.istek('GET', '/warehouses');
-      return j({ data: { bagli: true, depo_id: a.depo_id || null, depolar: (d.data || []).map((x) => ({ id: x.id, ad: x.name, ana: !!x.is_main, il: x.state, ilce: x.city })) } });
+      return j({ data: { bagli: true, webhook: !!a.webhook_id, depo_id: a.depo_id || null, depolar: (d.data || []).map((x) => ({ id: x.id, ad: x.name, ana: !!x.is_main, il: x.state, ilce: x.city })) } });
     }
     if (yol === '/gonderi' && req.method === 'POST') {
       const v = await govde(), kayit = await env.SIPARIS.get('siparis:' + parseInt(v.order_no, 10), 'json');
@@ -85,7 +87,7 @@ export async function kargonomiApi(req, env, p, j) {
     }
     m = yol.match(/^\/etiket\/(\d+)$/);
     if (m && req.method === 'GET') {
-      const e = await k.etiket(+m[1]), b64 = (e && (e.data && (e.data.barcode || e.data.label || e.data.pdf || e.data.content))) || (e && (e.barcode || e.label || e.pdf || e.content));
+      const e = await k.etiket(+m[1]), b64 = e && (typeof e.data === 'string' ? e.data : e.data && (e.data.barcode || e.data.label || e.data.pdf || e.data.content));
       if (!b64 || typeof b64 !== 'string') return j({ hata: 'etiket henüz hazır değil (kargo firması onayından sonra birkaç dakika sürebilir)', yanit: Object.keys((e && e.data) || e || {}) }, 409);
       const ham = Uint8Array.from(atob(b64.replace(/^data:[^,]+,/, '')), (c) => c.charCodeAt(0));
       return new Response(ham, { headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="etiket-${m[1]}.pdf"`, 'Cache-Control': 'no-store' } });

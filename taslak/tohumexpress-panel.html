@@ -1101,34 +1101,89 @@ function ac(t, h) { $('#dT').innerHTML = t; $('#dB').innerHTML = h; $('#dov').cl
 function kapat() { $('#dov').classList.remove('on'); $('#drw').classList.remove('on', 'wide'); }
 $('#dov').onclick = kapat;
 function adim(o) { const i = ['yeni', 'haz', 'kar', 'tes'].indexOf(o.dur); return '<div class="steps">' + ['Yeni', 'Hazırlanıyor', 'Kargoda', 'Teslim'].map((l, j) => `<span class="${j <= i ? 'on' : ''}">${l}</span>`).join('') + '</div>'; }
+// SIPARIS_ISLEM: gerçek sipariş ayrıntısı (özgün tasarım)
+const DAD = { yeni: 'Yeni', odeme_bekleniyor: 'Ödeme bekleniyor', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim_edildi: 'Teslim edildi', iptal: 'İptal', iade: 'İade' };
+const DMAP = { yeni: 'yeni', odeme_bekleniyor: 'yeni', hazirlaniyor: 'haz', kargoda: 'kar', teslim_edildi: 'tes', iptal: 'ipt', iade: 'ipt' };
+const sipBul = (no) => SIPARIS.find((x) => x.no === no || x.no === '#' + String(no).replace('#', ''));
+async function sipApi(yol, yontem, b) { const r = await fetch('/api/v1' + yol, { method: yontem, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || ('HTTP ' + r.status)); return d.data; }
+function sipYenile(o, g) { o.ham = g; o.dur = DMAP[g.status] || 'yeni'; o.kar = (g.shipment && g.shipment.carrier) || ''; const L = window.GERCEK.siparisler, k = L.findIndex((x) => x.order_no === g.order_no); if (k >= 0) L[k] = g; try { oDraw(); } catch (e) {} try { gDraw(); } catch (e) {} try { $('#bdYeni').textContent = $('#sYeni').textContent = SIPARIS.filter((x) => x.dur === 'yeni').length; } catch (e) {} }
+async function sipIsle(no, b, dugme) { const o = sipBul(no); if (!o) return; if (dugme) { dugme.disabled = true; dugme.dataset.e = dugme.textContent; dugme.textContent = 'Kaydediliyor…'; } try { sipYenile(o, await sipApi('/orders/' + o.ham.order_no, 'PATCH', b)); if ($('#drw').classList.contains('on')) sipDet(o.no); } catch (e) { alert('Kaydedilemedi: ' + e.message); if (dugme) { dugme.disabled = false; dugme.textContent = dugme.dataset.e; } } }
 function sipDet(no) {
-  const o = SIPARIS.find((x) => x.no === no), m = MUSTERI[o.m], i = ['yeni', 'haz', 'kar', 'tes'].indexOf(o.dur);
-  const durL = DUR.find((d) => d[0] === o.dur)[1], adres = `Cumhuriyet Mah. Gül Sk. No:12 D:4<br>${m.il.replace(' / ', ' / ')}`;
-  const kopya = `${m.ad}\n${'Cumhuriyet Mah. Gül Sk. No:12 D:4'}\n${m.il}\n${m.tel}`;
-  const log = [[tr(o.tarih), 'Sipariş alındı · ' + o.ode], [tr(o.tarih), '<span class="ml">✉ “Siparişiniz alındı” e-postası gönderildi</span>'], ...(i >= 1 ? [[tr(new Date(+o.tarih + 36e5 * 3)), 'Hazırlanıyor’a alındı (panel)'], [tr(new Date(+o.tarih + 36e5 * 3)), '<span class="ml">✉ “Hazırlanıyor” e-postası gönderildi</span>']] : []), ...(i >= 2 ? [[tr(new Date(+o.tarih + 864e5)), `Takip no entegrasyondan geldi · ${o.kar} 7300${o.no.slice(1)}118`], [tr(new Date(+o.tarih + 864e5)), '<span class="ml">✉ “Kargoya verildi” e-postası + SMS gönderildi</span>']] : []), ...(i >= 3 ? [[tr(new Date(+o.tarih + 864e5 * 3)), 'Teslim edildi (entegrasyon)'], [tr(new Date(+o.tarih + 864e5 * 8)), '<span class="ml">✉ “Yorum yap” e-postası gönderildi</span>']] : [])];
+  const o = sipBul(no); if (!o || !o.ham) return; const g = o.ham, m = MUSTERI[o.m], i = ['yeni', 'haz', 'kar', 'tes'].indexOf(o.dur);
+  const a = g.shipping_address || {}, f = g.invoice || {}, fa = f.address || {}, kg = g.kargonomi || null;
+  const adr = (x) => [x.neighbourhood, x.address].filter(Boolean).map(esc).join(' ') + '<br>' + [x.district, x.city].filter(Boolean).map(esc).join(' / ') + (x.postal_code ? ' · ' + esc(x.postal_code) : '');
+  const kopya = [a.name || g.customer.name, [a.neighbourhood, a.address].filter(Boolean).join(' '), [a.district, a.city].filter(Boolean).join(' / '), a.phone || g.customer.phone].join('\n');
+  const log = (g.history || []).map((x) => [tr(new Date(x.at)), esc(x.message)]);
+  const durL = DAD[g.status] || g.status, ode = g.payment_method === 'card' ? 'Kart' : 'Havale/EFT';
+  const ilk = g.status === 'yeni' || g.status === 'odeme_bekleniyor';
+  const takipBtn = g.shipment && g.shipment.tracking_url ? `<a class="act gh full" style="justify-content:center" href="${esc(g.shipment.tracking_url)}" target="_blank" rel="noopener">Kargo takibini aç ↗</a>` : '';
+  const kgSatir = kg ? `${esc(kg.firma || 'Kargonomi')} · ${esc(kg.durum_ad || kg.durum || '')}${kg.takip ? ' · ' + esc(kg.takip) : ''}` : '';
   $('#drw').classList.add('wide');
-  ac(`${o.no} · Tohum Express`, `<div class="od-top"><span class="src">TE</span><span class="st-b ${o.dur}">${durL}</span>${tr(o.tarih)} · ${m.k ? 'Kurumsal' : 'Bireysel'} · ${o.ode}</div>
+  ac(`${esc(o.no)} · Tohum Express`, `<div class="od-top"><span class="src">TE</span><span class="st-b ${o.dur}">${durL}</span>${tr(o.tarih)} · ${f.type === 'corporate' ? 'Kurumsal' : 'Bireysel'} · ${ode}</div>
    <div class="od-g">
     <div class="od-c"><h4>Sipariş işlemleri</h4>${adim(o)}
-     <div class="acts2">${o.dur === 'yeni' ? '<button class="pri">▶ Hazırlanıyor’a al</button><button>⧉ Pakete böl</button>' : o.dur === 'haz' ? '<button class="pri full" onclick="kgAc()">🚚 Kargonomi ile gönder</button><button class="full" onclick="document.getElementById(\'trk\').style.display=\'grid\'">Kargo bilgisi gir (elle)</button>' : '<button class="full">Kargo takibini aç ↗</button>'}<button class="full">+ Not ekle</button></div>
-     <div class="okline">✓ Stok güncellendi · sipariş entegrasyona iletildi</div></div>
-    <div class="od-c"><h4>📦 Paket 1 <span style="color:var(--muted);font-weight:400;font-size:13px">• ${o.urun.length} ürün</span><span class="r"><span class="pkg-st${i >= 2 ? ' ok' : ''}">${i >= 2 ? 'Kargoda' : 'Paketlenmedi'}</span></span></h4>
-     ${o.urun.map((s, j) => `<div class="od-it" style="grid-template-columns:44px minmax(0,1fr) auto"><img src="${IMG(URUN[s][5])}" alt="" style="width:44px;height:44px"><div><b style="font-size:13.5px">${esc(URUN[s][0])}</b></div><b>×${o.adet[j]}</b></div>`).join('')}
-     <dl class="kv" style="grid-template-columns:110px 1fr;margin-top:10px"><dt>Kargo</dt><dd>${i >= 2 ? o.kar + ' · 7300' + o.no.slice(1) + '118' + '<br><small style="color:var(--muted)">Kargonomi: Kargo Teslim Sürecinde · son güncelleme webhook ile</small>' : 'Kargonomi gönderisi oluşturulunca gelecek'}</dd><dt>Desi</dt><dd>${kgDesi(o)} desi <small style="color:var(--muted)">(paket boyutlarından)</small></dd></dl>
-     <div class="kg" id="kgBox" data-no="${o.no}" data-desi="${kgDesi(o)}"></div>
-     <div class="trk" id="trk" style="display:none"><select><option>Yurtiçi</option><option>Aras</option><option>MNG</option><option>hepsiJET</option><option>PTT</option></select><input placeholder="Takip numarası"><button class="act" style="grid-column:1/-1;justify-content:center">Kaydet → Kargoda (müşteriye bildirim gider)</button></div></div>
-    <div class="od-c"><h4>Ürünler <span class="r">${o.adet.reduce((a, b) => a + b, 0)} adet</span></h4>
-     ${o.urun.map((s, j) => `<div class="od-it"><img src="${IMG(URUN[s][5])}" alt=""><div><b>${esc(URUN[s][0])}</b><small>Stok: <b style="display:inline;font-size:12.5px;color:${URUN[s][4] ? 'var(--ink)' : 'var(--red)'}">${URUN[s][4] ? 40 + j * 13 : 0}</b></small></div><div class="pr">${o.adet[j]} × ${tl(URUN[s][2], 2)}<small>${tl(URUN[s][2] * o.adet[j], 2)}</small></div></div>`).join('')}
-     <dl class="kv" style="grid-template-columns:1fr auto;border-top:1px solid var(--line);padding-top:10px"><dt>Ara toplam</dt><dd>${tl(o.tutar, 2)}</dd><dt>Kargo</dt><dd>${o.kargo ? tl(o.kargo, 2) : 'Ücretsiz'}</dd><dt><b>Toplam</b></dt><dd><b>${tl(o.tutar + o.kargo, 2)}</b></dd></dl></div>
-    <div class="od-c"><h4>Fatura <span class="r"><span class="tag">${m.k ? 'Kurumsal' : 'Bireysel'}</span></span></h4>
-     <div class="addr"><b>${esc(m.ad)}</b>${m.k ? `<span class="mut">Vergi dairesi:</span> ${m.il.split(' / ')[1]} · <span class="mut">VKN:</span> 1234567890` : '<span class="mut">T.C. kimlik no:</span> 1••••••••01'}<br><span class="mut">KDV dahil toplam ${tl(o.tutar + o.kargo, 2)}</span><br><span class="mut">Fatura adresi teslimat adresiyle aynı</span></div></div>
+     ${g.status === 'odeme_bekleniyor' ? '<p style="margin:0 0 8px;font-size:13px;color:#b54708">Havale/EFT bekleniyor. Ödeme hesaba geçince hazırlamaya alın.</p>' : ''}
+     <div class="acts2">${ilk ? `<button class="pri" onclick="sipIsle('${o.no}',{status:'hazirlaniyor'},this)">▶ ${g.status === 'odeme_bekleniyor' ? 'Ödeme alındı, Hazırlanıyor’a al' : 'Hazırlanıyor’a al'}</button>`
+       : g.status === 'hazirlaniyor' ? `<button class="pri full" onclick="kgAc()">🚚 ${kg ? 'Kargonomi gönderisi' : 'Kargonomi ile gönder'}</button><button class="full" onclick="document.getElementById('trk').style.display='grid'">Kargo bilgisi gir (elle)</button>`
+       : g.status === 'kargoda' ? `${takipBtn}<button class="full" onclick="sipIsle('${o.no}',{status:'teslim_edildi'},this)">✓ Teslim edildi</button>` : takipBtn}
+      <button class="full" onclick="const t=prompt('Not (müşteri görmez):');if(t&&t.trim())sipIsle('${o.no}',{note:t.trim()},this)">+ Not ekle</button>
+      ${['yeni', 'odeme_bekleniyor', 'hazirlaniyor'].includes(g.status) ? `<button class="full" style="color:var(--red)" onclick="if(confirm('Sipariş iptal edilsin mi? Ürünler stoğa geri eklenir.'))sipIsle('${o.no}',{status:'iptal'},this)">Siparişi iptal et</button>` : ''}</div></div>
+    <div class="od-c"><h4>📦 Paket 1 <span style="color:var(--muted);font-weight:400;font-size:13px">• ${g.items.length} ürün</span><span class="r"><span class="pkg-st${i >= 2 ? ' ok' : ''}">${i >= 2 ? 'Kargoda' : kg ? 'Kargonomi: ' + esc(kg.durum_ad || kg.durum || 'taslak') : 'Paketlenmedi'}</span></span></h4>
+     ${g.items.map((x, j) => `<div class="od-it" style="grid-template-columns:44px minmax(0,1fr) auto"><img src="${URUN[o.urun[j]] ? IMG(URUN[o.urun[j]][5]) : ''}" alt="" style="width:44px;height:44px"><div><b style="font-size:13.5px">${esc(x.product_name)}</b></div><b>×${x.quantity}</b></div>`).join('')}
+     <dl class="kv" style="grid-template-columns:110px 1fr;margin-top:10px"><dt>Kargo</dt><dd>${g.shipment ? esc(g.shipment.carrier) + ' · ' + esc(g.shipment.tracking_number) : kg ? kgSatir : 'Henüz kargo bilgisi yok'}</dd><dt>Desi</dt><dd>${kg && kg.desi ? kg.desi : kgDesi(o)} desi <small style="color:var(--muted)">(paket boyutlarından)</small></dd></dl>
+     <div class="kg" id="kgBox" data-no="${esc(o.no)}" data-sn="${g.order_no}" data-desi="${kgDesi(o)}"></div>
+     <div class="trk" id="trk" style="display:none"><select id="trkF"><option>Sürat Kargo</option><option>Yurtiçi Kargo</option><option>Aras Kargo</option><option>MNG Kargo</option><option>PTT Kargo</option><option>Hepsijet</option><option>Kolay Gelsin</option><option>UPS Kargo</option></select><input id="trkN" placeholder="Takip numarası"><button class="act" style="grid-column:1/-1;justify-content:center" onclick="const n=document.getElementById('trkN').value.trim();if(!n){alert('Takip numarası girin');return;}sipIsle('${o.no}',{shipment:{carrier:document.getElementById('trkF').value,tracking_number:n}},this)">Kaydet → Kargoda</button></div></div>
+    <div class="od-c"><h4>Ürünler <span class="r">${g.items.reduce((t, x) => t + x.quantity, 0)} adet</span></h4>
+     ${g.items.map((x, j) => `<div class="od-it"><img src="${URUN[o.urun[j]] ? IMG(URUN[o.urun[j]][5]) : ''}" alt=""><div><b>${esc(x.product_name)}</b><small>${esc(x.sku || '')}${x.barcode ? ' · ' + esc(x.barcode) : ''}${x.cancelled_quantity ? ' · <span style="color:var(--red)">' + x.cancelled_quantity + ' iptal</span>' : ''}</small></div><div class="pr">${x.quantity} × ${tl(x.unit_price, 2)}<small>${tl(x.line_total, 2)}</small></div></div>`).join('')}
+     <dl class="kv" style="grid-template-columns:1fr auto;border-top:1px solid var(--line);padding-top:10px"><dt>Ara toplam</dt><dd>${tl(g.subtotal, 2)}</dd><dt>Kargo</dt><dd>${g.shipping_fee ? tl(g.shipping_fee, 2) : 'Ücretsiz'}</dd><dt><b>Toplam</b></dt><dd><b>${tl(g.total, 2)}</b></dd></dl></div>
+    <div class="od-c"><h4>Fatura <span class="r"><span class="tag">${f.type === 'corporate' ? 'Kurumsal' : 'Bireysel'}</span></span></h4>
+     <div class="addr"><b>${esc(f.type === 'corporate' ? f.company || '' : f.name || g.customer.name)}</b>${f.type === 'corporate' ? `<span class="mut">Vergi dairesi:</span> ${esc(f.tax_office || '')} · <span class="mut">VKN:</span> ${esc(f.tax_number || '')}` : f.national_id ? `<span class="mut">T.C. kimlik no:</span> ${esc(f.national_id)}` : ''}<br>${fa.address ? adr(fa) : '<span class="mut">Fatura adresi teslimat adresiyle aynı</span>'}<br><span class="mut">Fatura bağlantısı:</span> ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">aç ↗</a>` : `<a href="#" onclick="event.preventDefault();const u=prompt('Fatura bağlantısı (https://…)');if(u)sipIsle('${o.no}',{invoice_url:u.trim()})">ekle</a>`}</div></div>
     <div class="od-c"><h4>Alıcı <button class="cp" onclick="navigator.clipboard && navigator.clipboard.writeText(${JSON.stringify(kopya).replace(/"/g, '&quot;')})">⧉ Kopyala</button></h4>
-     <div class="addr"><b>${esc(m.ad)}</b>${adres}<br><span class="mut">${m.tel} · ${m.mail}</span></div></div>
+     <div class="addr"><b>${esc(a.name || g.customer.name)}</b>${adr(a)}<br><span class="mut">${esc(a.phone || g.customer.phone || '')}${g.customer.email ? ' · ' + esc(g.customer.email) : ''}</span></div></div>
     <div class="od-c"><h4>Müşteri <span class="r">${siraEt(o.sira)}</span></h4>
      <div class="cu"><span class="ava">${bas(m.ad)}</span><div><b>${esc(m.ad)}</b><br><small>${m.n} sipariş · toplam ${tl(m.top)}</small></div><button class="act gh" style="margin-left:auto" onclick="musDet(${m.id})">Sipariş geçmişi</button></div></div>
-    <div class="od-c" style="grid-column:1/-1"><h4>İşlem geçmişi <span class="r">panel, entegrasyon ve bildirimler</span></h4><div class="log">${log.map(([t, x]) => `<div><span>${t}</span><div>${x}</div></div>`).join('')}</div></div>
+    ${g.note ? `<div class="od-c" style="grid-column:1/-1"><h4>Müşteri notu</h4><div class="addr">${esc(g.note)}</div></div>` : ''}
+    <div class="od-c" style="grid-column:1/-1"><h4>İşlem geçmişi</h4><div class="log">${log.slice().reverse().map(([t, x]) => `<div><span>${t}</span><div>${x}</div></div>`).join('')}</div></div>
    </div>`);
+  if (kg && g.status === 'hazirlaniyor') kgDurumCiz();
 }
+// Kargonomi: gerçek gönderi, fiyat, onay, etiket
+const kgB = () => document.getElementById('kgBox');
+const kgO = () => sipBul(kgB().dataset.no);
+function kgHata(e) { const b = kgB(); b.classList.add('on'); b.insertAdjacentHTML('beforeend', `<p class="nt" style="color:var(--red)">${esc(e.message)}</p>`); }
+function kgDurumCiz() {
+  const o = kgO(), k = o.ham.kargonomi, b = kgB(); b.classList.add('on');
+  if (!k) return kgAc();
+  b.innerHTML = `<div class="ok2">${k.durum && k.durum !== 'draft' ? '✓ ' : ''}Kargonomi gönderisi #${k.id} · ${esc(k.firma || 'firma seçilmedi')} · ${esc(k.durum_ad || k.durum || 'taslak')}</div>
+   <div class="bt">${k.durum && k.durum !== 'draft' ? `<a class="pri" style="display:inline-flex;align-items:center;height:36px;border-radius:8px;padding:0 14px;font-weight:600;background:var(--blue,#2563eb);color:#fff" href="/api/v1/kargonomi/etiket/${k.id}" target="_blank" rel="noopener">🖨 Etiketi yazdır (PDF)</a>` : `<button class="pri" onclick="kgFiyat(true)">Firma seç ve onayla</button>`}<button onclick="kgYenile(this)">Durumu yenile</button></div>
+   <p class="nt">Kargo firması paketi teslim alınca takip numarası Kargonomi'den gelir ve sipariş “Kargoda” olur.</p>`;
+}
+function kgAc() {
+  const o = kgO(); if (o && o.ham.kargonomi) return kgDurumCiz();
+  const b = kgB(); if (!b) return; b.classList.add('on');
+  b.innerHTML = `<h5>🚚 Kargonomi gönderisi <small>Sipariş ${esc(b.dataset.no)}</small></h5>
+   <div class="ro"><label>Toplam desi<input type="number" min="1" step="0.5" value="${b.dataset.desi}" id="kgDs"></label></div>
+   <div class="bt"><button class="pri" onclick="kgFiyat(false,this)">Gönderiyi oluştur ve fiyatları getir</button></div>
+   <p class="nt">Alıcı adı, telefonu, adresi ve il/ilçe siparişten alınır; gönderici Kargonomi'deki ana depodur.</p>`;
+  b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+async function kgFiyat(var_, btn) {
+  const b = kgB(), o = kgO(); if (btn) { btn.disabled = true; btn.textContent = 'Kargonomi\'ye gönderiliyor…'; }
+  try {
+    const d = var_ ? { shipment_id: o.ham.kargonomi.id, desi: o.ham.kargonomi.desi, ...(await sipApi('/kargonomi/fiyat/' + o.ham.kargonomi.id, 'GET')) } : await sipApi('/kargonomi/gonderi', 'POST', { order_no: o.ham.order_no, desi: +document.getElementById('kgDs').value || undefined });
+    if (!var_) o.ham.kargonomi = { id: d.shipment_id, desi: d.desi, durum: 'draft' };
+    const F = d.firmalar.filter((x) => x.id !== -1), en = F.find((x) => x.fiyat != null && !x.hizmetDisi);
+    b.innerHTML = `<h5>🚚 Firma seçin <small>Gönderi taslak olarak oluşturuldu · ${d.desi} desi</small></h5><div class="fl">${F.map((x) => { const dis = x.fiyat == null || x.hizmetDisi; return `<label class="${dis ? 'dis' : ''}"><input type="radio" name="kgF" value="${x.id}" ${en && x.id === en.id ? 'checked' : ''} ${dis ? 'disabled' : ''}>${esc(x.ad)}<b>${dis ? esc(x.metin || 'Hizmet dışı') : tl(x.fiyat, 2) + ' + KDV'}</b></label>`; }).join('')}</div>
+     <div class="bt"><button class="pri" onclick="kgOnay(this)">Onayla → kargo kaydı oluştur</button></div><p class="nt">Onaylayınca seçilen firmada gerçek kargo kaydı açılır ve etiket hazırlanır.</p>`;
+  } catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Tekrar dene'; } kgHata(e); }
+}
+async function kgOnay(btn) {
+  const o = kgO(), sec = document.querySelector('input[name=kgF]:checked'); if (!sec) { alert('Firma seçin'); return; }
+  btn.disabled = true; btn.textContent = 'Onaylanıyor…';
+  try { await sipApi('/kargonomi/onay', 'POST', { order_no: o.ham.order_no, shipment_id: o.ham.kargonomi.id, firma_id: +sec.value }); sipYenile(o, await sipApi('/orders/' + o.ham.order_no, 'GET')); sipDet(o.no); }
+  catch (e) { btn.disabled = false; btn.textContent = 'Tekrar dene'; kgHata(e); }
+}
+async function kgYenile(btn) { const o = kgO(); btn.disabled = true; try { await sipApi('/kargonomi/yenile', 'POST', { order_no: o.ham.order_no }); sipYenile(o, await sipApi('/orders/' + o.ham.order_no, 'GET')); sipDet(o.no); } catch (e) { btn.disabled = false; kgHata(e); } }
 function musDet(id) {
   $('#drw').classList.remove('wide');
   const m = MUSTERI[id], os = SIPARIS.filter((o) => o.m === id).sort((a, b) => b.tarih - a.tarih);
@@ -1292,55 +1347,10 @@ addEventListener('hashchange', go); go();
   document.getElementById('cnBugun').innerHTML = '<tr><th>Sipariş</th><th>Saat</th><th>Müşteri</th><th class="num">Tutar</th></tr>' + (B.map((o) => `<tr><td>#${o.order_no}</td><td>${new Date(o.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</td><td>${esc(o.customer.name)}</td><td class="num">${para(o.total)}</td></tr>`).join('') || bos(4, 'Bugün henüz sipariş yok.'));
 })();
 
-// ---------- SIPARIS_ISLEM: gerçek siparişte işlemler ----------
-(function () {
-  const DA = [['yeni', 'Yeni'], ['odeme_bekleniyor', 'Ödeme bekleniyor'], ['hazirlaniyor', 'Hazırlanıyor'], ['kargoda', 'Kargoda'], ['teslim_edildi', 'Teslim edildi'], ['iptal', 'İptal'], ['iade', 'İade']];
-  const DM = { yeni: 'yeni', odeme_bekleniyor: 'yeni', hazirlaniyor: 'haz', kargoda: 'kar', teslim_edildi: 'tes', iptal: 'ipt', iade: 'ipt' };
-  const para = (n) => (n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
-  const bul = (no) => SIPARIS.find((o) => o.no === no || o.no === '#' + String(no).replace('#', ''));
-  const api = async (no, b) => { const r = await fetch('/api/v1/orders/' + no, { method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || ('HTTP ' + r.status)); return d.data; };
-  const guncelle = (o, g) => { o.ham = g; o.dur = DM[g.status] || 'yeni'; o.kar = (g.shipment && g.shipment.carrier) || ''; const L = window.GERCEK.siparisler, i = L.findIndex((x) => x.order_no === g.order_no); if (i >= 0) L[i] = g; try { oDraw(); } catch (e) {} try { gDraw(); } catch (e) {} try { $('#bdYeni').textContent = $('#sYeni').textContent = SIPARIS.filter((x) => x.dur === 'yeni').length; } catch (e) {} };
-  window.sipIsle = async (no, b, dugme) => { const o = bul(no); if (!o) return; if (dugme) { dugme.disabled = true; dugme.textContent = 'Kaydediliyor…'; } try { guncelle(o, await api(o.ham.order_no, b)); if (document.getElementById('drw').classList.contains('on')) sipDet(o.no); } catch (e) { alert('Kaydedilemedi: ' + e.message); if (dugme) { dugme.disabled = false; dugme.textContent = 'Tekrar dene'; } } };
-  window.sipDet = function (no) {
-    const o = bul(no); if (!o || !o.ham) return; const g = o.ham, a = g.shipping_address || {}, f = g.invoice || {}, fa = f.address || {};
-    const adres = (x) => [x.name, x.address, x.neighbourhood, [x.district, x.city].filter(Boolean).join(' / '), x.postal_code, x.phone].filter(Boolean).map(esc).join('<br>');
-    const fiDur = DA.find((d) => d[0] === g.status);
-    const h = `<div style="display:grid;gap:14px">
-     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st-b ${o.dur}">${fiDur ? fiDur[1] : g.status}</span><small style="color:var(--muted)">${new Date(g.created_at).toLocaleString('tr-TR')}</small><small style="color:var(--muted)">· ${g.payment_method === 'card' ? 'Kart' : 'Havale / EFT'}</small></div>
-     ${g.status === 'odeme_bekleniyor' ? `<div style="background:#fff7e6;border:1px solid #fde2b3;border-radius:10px;padding:10px 12px;font-size:13.5px">Havale/EFT bekleniyor. Ödeme hesaba geçince “Ödeme alındı, hazırla” deyin.</div>` : ''}
-     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      ${['yeni', 'odeme_bekleniyor'].includes(g.status) ? `<button class="btn pri" onclick="sipIsle('${o.no}',{status:'hazirlaniyor'},this)">${g.status === 'odeme_bekleniyor' ? 'Ödeme alındı, hazırla' : 'İşleme al (Hazırlanıyor)'}</button>` : ''}
-      ${g.status === 'kargoda' ? `<button class="btn pri" onclick="sipIsle('${o.no}',{status:'teslim_edildi'},this)">Teslim edildi</button>` : ''}
-      ${!['iptal', 'iade', 'teslim_edildi'].includes(g.status) ? `<button class="btn" onclick="if(confirm('Sipariş iptal edilsin mi? Ürünler stoğa geri eklenir.'))sipIsle('${o.no}',{status:'iptal'},this)">Siparişi iptal et</button>` : ''}
-     </div>
-     <div class="card" style="padding:12px 14px"><b style="display:block;margin-bottom:8px">Ürünler</b><table class="t"><tr><th>Ürün</th><th>SKU / Barkod</th><th class="num">Adet</th><th class="num">Tutar</th></tr>${g.items.map((x) => `<tr><td>${esc(x.product_name)}${x.variant_name && !String(x.product_name).includes(x.variant_name) ? ' – ' + esc(x.variant_name) : ''}${x.cancelled_quantity ? `<br><small style="color:var(--red)">${x.cancelled_quantity} iptal</small>` : ''}</td><td><small>${esc(x.sku || '—')}<br>${esc(x.barcode || '')}</small></td><td class="num">${x.quantity}</td><td class="num">${para(x.line_total)}</td></tr>`).join('')}
-      <tr><td colspan="3">Ara toplam</td><td class="num">${para(g.subtotal)}</td></tr><tr><td colspan="3">Kargo</td><td class="num">${g.shipping_fee ? para(g.shipping_fee) : 'Ücretsiz'}</td></tr><tr><td colspan="3"><b>Toplam</b></td><td class="num"><b>${para(g.total)}</b></td></tr></table></div>
-     <div class="card" style="padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px"><div><b>Müşteri</b><br>${esc(g.customer.name)}<br>${esc(g.customer.phone || '')}<br>${esc(g.customer.email || '')}</div><div><b>Teslimat adresi</b><br>${adres(a)}</div>
-      <div><b>Fatura</b><br>${f.type === 'corporate' ? `Kurumsal: ${esc(f.company || '')}<br>VKN ${esc(f.tax_number || '')} · ${esc(f.tax_office || '')}` : `Bireysel: ${esc(f.name || '')}${f.national_id ? '<br>TCKN ' + esc(f.national_id) : ''}`}<br>${adres(fa)}</div><div><b>Not</b><br>${esc(g.note || '—')}</div></div>
-     <div class="card" style="padding:12px 14px;display:grid;gap:8px"><b>Kargo bilgisi</b>${g.shipment ? `<div style="font-size:14px">${esc(g.shipment.carrier)} · <b>${esc(g.shipment.tracking_number)}</b>${g.shipment.tracking_url ? ` · <a href="${esc(g.shipment.tracking_url)}" target="_blank" rel="noopener">Takip ↗</a>` : ''}</div>` : ''}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="skF"><option>Yurtiçi Kargo</option><option>Aras Kargo</option><option>MNG Kargo</option><option>PTT Kargo</option><option>Sürat Kargo</option><option>HepsiJet</option><option>Kolay Gelsin</option><option>DHL</option><option>UPS</option></select><input id="skN" placeholder="Takip numarası"></div>
-      <input id="skU" placeholder="Takip bağlantısı (isteğe bağlı, https://…)"><button class="btn pri" onclick="const n=document.getElementById('skN').value.trim();if(!n){alert('Takip numarası girin');return;}sipIsle('${o.no}',{shipment:{carrier:document.getElementById('skF').value,tracking_number:n,tracking_url:document.getElementById('skU').value.trim()}},this)">Kargo bilgisini kaydet (durum: Kargoda)</button></div>
-     <div class="card" style="padding:12px 14px;display:grid;gap:8px"><b>Fatura bağlantısı</b><input id="sfU" placeholder="https://… (e-arşiv / e-fatura bağlantısı)" value="${esc(f.url || '')}"><button class="btn" onclick="sipIsle('${o.no}',{invoice_url:document.getElementById('sfU').value.trim()},this)">Kaydet</button></div>
-     <div class="card" style="padding:12px 14px;display:grid;gap:8px"><b>Durumu elle değiştir</b><div style="display:flex;gap:8px"><select id="sdS" style="flex:1">${DA.map(([k, l]) => `<option value="${k}" ${k === g.status ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn" onclick="sipIsle('${o.no}',{status:document.getElementById('sdS').value},this)">Kaydet</button></div>
-      <div style="display:flex;gap:8px"><input id="snT" placeholder="İç not ekle (müşteri görmez)" style="flex:1"><button class="btn" onclick="const t=document.getElementById('snT').value.trim();if(t)sipIsle('${o.no}',{note:t},this)">Ekle</button></div></div>
-     <div class="card" style="padding:12px 14px"><b>Geçmiş</b><div style="font-size:13px;color:var(--muted);margin-top:6px">${(g.history || []).slice().reverse().map((x) => `<div style="padding:4px 0;border-bottom:1px solid var(--line)">${new Date(x.at).toLocaleString('tr-TR')} · ${esc(x.message)}</div>`).join('')}</div></div>
-    </div>`;
-    ac('Sipariş ' + esc(o.no), h); document.getElementById('drw').classList.add('wide');
-  };
-  // Liste ve özet kartındaki hızlı düğmeler
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('button.act'); if (!b) return;
-    const tr = b.closest('tr[data-o]'), kart = b.closest('#gDet'); const no = tr ? tr.dataset.o : kart ? (kart.querySelector('h3, b') || {}).textContent : null;
-    const t = b.textContent.trim();
-    if (t === 'İşleme al') { e.stopImmediatePropagation(); e.preventDefault(); const o = bul(tr ? no : (String(no).match(/#?\d+/) || [])[0]); if (o) sipIsle(o.no, { status: 'hazirlaniyor' }, b); }
-    else if (t === 'Kargo bilgisi' || t === 'Ayrıntı') { e.stopImmediatePropagation(); const o = bul(tr ? no : (String(no).match(/#?\d+/) || [])[0]); if (o) sipDet(o.no); }
-  }, true);
-})();
-
 // ---------- Kargonomi (taslak: API çağrıları canlıda sunucu üzerinden yapılır; fiyatlar burada örnektir) ----------
 const kgUrunDesi = (ad) => { const m = String(ad).match(/([\d.,]+)\s*(ml|lt|kg|gr)\b/i), sv = /sıvı/i.test(ad); if (/fide/i.test(ad) && !/topra|torf/i.test(ad)) return 1.5; if (m) { const n = parseFloat(m[1].replace(',', '.')), b = m[2].toLowerCase(); if (b === 'ml') return Math.max(.3, n / 1000); if (b === 'lt') return n * (sv ? 1 : .45); if (b === 'kg') return n; } return .1; };
 const kgDesi = (o) => Math.max(1, Math.ceil(o.urun.reduce((t, s, j) => t + kgUrunDesi(URUN[s] ? URUN[s][0] : s) * (o.adet[j] || 1), 0)));
-function kgAc() {
+function eski_kgAc() {
   const b = document.getElementById('kgBox'); if (!b) return; b.classList.add('on');
   b.innerHTML = `<h5>🚚 Kargonomi gönderisi <small>Sipariş ${b.dataset.no}</small></h5>
    <div class="ro"><label>Paket sayısı<input type="number" min="1" value="1" id="kgPk"></label><label>Toplam desi<input type="number" min="1" step="0.5" value="${b.dataset.desi}" id="kgDs"></label></div>
@@ -1348,20 +1358,20 @@ function kgAc() {
    <p class="nt">Alıcı adı, telefonu (10 hane), adresi ve il/ilçe siparişten alınır; gönderici bilgisi Ayarlar › Kargo'daki depodan gelir.</p>`;
   b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-function kgFiyat() {
+function eski_kgFiyat() {
   const b = document.getElementById('kgBox'), d = +document.getElementById('kgDs').value || 1;
   const F = [['-1', 'Otomatik (en ucuz)', null], ['7', 'PTT Kargo', 46 + d * 7.9], ['5', 'Sürat Kargo', 52 + d * 8.4], ['4', 'Aras Kargo', 55 + d * 8.8], ['6', 'Hepsijet', d <= 10 ? 49 + d * 8.1 : null], ['3', 'Kolay Gelsin', 'x']];
   const en = Math.min(...F.filter((x) => typeof x[2] === 'number').map((x) => x[2]));
   b.innerHTML = `<h5>🚚 Firma seçin <small>Gönderi taslak olarak oluşturuldu · ${d} desi</small></h5><div class="fl">${F.map(([id, ad, f], i) => { const dis = f === 'x' || (f === null && id !== '-1'); return `<label class="${dis ? 'dis' : ''}"><input type="radio" name="kgF" value="${id}" ${i === 0 ? 'checked' : ''} ${dis ? 'disabled' : ''}>${ad}<b>${id === '-1' ? tl(en, 2) + ' + KDV' : f === 'x' ? 'Hizmet dışı bölge' : f === null ? 'Desi sınırı dışında' : tl(f, 2) + ' + KDV'}</b></label>`; }).join('')}</div>
    <div class="bt"><button class="pri" onclick="kgOnay()">Onayla → İşleme Hazır</button><button onclick="kgAc()">Geri</button></div><p class="nt">Taslakta fiyatlar örnektir; canlıda Kargonomi'nin fiyat karşılaştırmasından gelir.</p>`;
 }
-function kgOnay() {
+function eski_kgOnay() {
   const b = document.getElementById('kgBox'), sec = document.querySelector('input[name=kgF]:checked'), ad = sec ? sec.parentElement.childNodes[1].textContent : '';
   b.innerHTML = `<div class="ok2">✓ Gönderi “İşleme Hazır” · ${ad}</div>
    <div class="bt"><button class="pri" onclick="alert('Canlıda Kargonomi etiketi (PDF) yeni sekmede açılır.')">🖨 Etiketi yazdır (PDF)</button><button onclick="kgIptal()">İptal talebi</button></div>
    <p class="nt">Kargo firması paketi teslim alınca durum Kargonomi'den otomatik gelir: sipariş “Kargoda” olur, müşteriye takip numarasıyla “Kargoya verildi” e-postası gider.</p>`;
 }
-function kgIptal() { const b = document.getElementById('kgBox'); b.innerHTML = `<div class="ok2" style="background:#fffaeb;border-color:#fedf89;color:#b54708">İptal talebi iletildi · Kargonomi iptali 36 saat içinde uygular</div><div class="bt"><button onclick="kgAc()">Yeniden gönderi oluştur</button></div>`; }
+function eski_kgIptal() { const b = document.getElementById('kgBox'); b.innerHTML = `<div class="ok2" style="background:#fffaeb;border-color:#fedf89;color:#b54708">İptal talebi iletildi · Kargonomi iptali 36 saat içinde uygular</div><div class="bt"><button onclick="kgAc()">Yeniden gönderi oluştur</button></div>`; }
 document.addEventListener('click', (e) => { if (e.target.id !== 'kgnTest') return; const k = document.getElementById('kgnKey').value.trim(), d = document.getElementById('kgnDurum');
   d.classList.remove('ok');
   d.querySelector('b').textContent = k ? 'Doğrulanmadı: bu taslak panel Kargonomi\'ye bağlanmaz' : 'Önce API anahtarını girin';
@@ -1405,6 +1415,28 @@ document.addEventListener('click', (e) => { if (e.target.id !== 'kgnTest') retur
     if (t.dataset.whsil) { if (!confirm('Webhook silinsin mi?')) return; try { await iste('/webhooks/' + t.dataset.whsil, { method: 'DELETE' }); await ciz(); } catch (err) { mesaj(kac(err.message), false); } }
   }, true);
   baglan(); // panel oturumu varsa ana anahtar gerekmez
+})();
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.act'); if (!b || b.closest('#drw')) return;
+  const tr = b.closest('tr[data-o]'), kart = b.closest('#gDet'); const no = tr ? tr.dataset.o : kart ? ((kart.textContent.match(/#\d+/) || [])[0]) : null; if (!no) return;
+  const t = b.textContent.trim();
+  if (t === 'İşleme al') { e.stopImmediatePropagation(); e.preventDefault(); sipIsle(no, { status: 'hazirlaniyor' }, b); }
+  else if (t === 'Kargo bilgisi' || t === 'Ayrıntı') { e.stopImmediatePropagation(); sipDet(no); }
+}, true);
+
+// Ayarlar › Kargonomi: anahtar sunucuda saklanır (bir daha gösterilmez)
+(function () {
+  const d = document.getElementById('kgnDurum'); if (!d) return;
+  const yaz = (iyi, b, m) => { d.classList.toggle('ok', iyi); d.querySelector('b').textContent = b; d.querySelector('small').textContent = m; };
+  const bak = () => sipApi('/kargonomi/ayar', 'GET').then((x) => yaz(true, 'Bağlı', 'Gönderici depo: ' + ((x.depolar.find((y) => y.id === x.depo_id) || x.depolar.find((y) => y.ana) || x.depolar[0] || {}).ad || '—') + ' · ' + x.depolar.length + ' depo · durum bildirimi (webhook) ' + (x.webhook ? 'kayıtlı' : 'kayıtlı değil'))).catch((e) => yaz(false, 'Bağlı değil', e.message));
+  bak();
+  document.addEventListener('click', async (e) => {
+    if (e.target.id !== 'kgnTest') return; e.stopImmediatePropagation();
+    const k = document.getElementById('kgnKey').value.trim(); if (!k) { yaz(false, 'Önce API anahtarını girin', 'Kargonomi panelinde Ayarlar › API bölümünden alınır.'); return; }
+    yaz(false, 'Deneniyor…', ''); try { await sipApi('/kargonomi/ayar', 'PUT', { token: k }); document.getElementById('kgnKey').value = ''; bak(); } catch (er) { yaz(false, 'Bağlanamadı', er.message); }
+  }, true);
+  document.querySelectorAll('#kgnDurum ~ * span').forEach((x) => { if (/Taslak: bu alan/.test(x.textContent)) x.textContent = 'Anahtar sunucuda saklanır, bir daha gösterilmez. Değiştirmek için yenisini girip tekrar deneyin.'; });
 })();
 </script>
 </body>
