@@ -52,7 +52,11 @@ for (const url of urls) {
   for (const v of views) {
     const ctx = await browser.newContext({ viewport: v.viewport, isMobile: v.mobile, hasTouch: v.mobile, deviceScaleFactor: v.mobile ? 2 : 1, locale: 'tr-TR' });
     const page = await ctx.newPage();
-    const name = `${OUT}/${slug(url)}-${v.name}`;
+    // HasTürk dışındaki siteler kendi klasörüne yazılır (ör. tarama/tohumexpress.com/)
+    const host = url.startsWith('file:') ? '' : new URL(url).hostname.replace(/^www\./, '');
+    const dir = host && host !== 'hasturkgubre.com.tr' ? `${OUT}/${host}` : OUT;
+    await mkdir(dir, { recursive: true });
+    const name = `${dir}/${slug(url)}-${v.name}`;
     const t0 = Date.now();
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch((e) => console.warn('UYARI:', e.message));
     const loadMs = Date.now() - t0;
