@@ -18,11 +18,11 @@ const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export async function posAyar(env) { return (env && env.SIPARIS && (await env.SIPARIS.get(AYAR, 'json'))) || {}; }
 const hazir = (a) => !!(a.mbr && a.isyeri && a.kullanici && a.sifre && a.anahtar);
 export const kartAcik = (a) => !!(a.aktif && hazir(a));
-const disa = (a) => ({ aktif: !!a.aktif, mbr: a.mbr || '', isyeri: a.isyeri || '', kullanici: a.kullanici || '', sifre_var: !!a.sifre, anahtar_var: !!a.anahtar, hazir: hazir(a), acik: kartAcik(a) });
+const disa = (a) => ({ formSifre: !!a.formSifre, aktif: !!a.aktif, mbr: a.mbr || '', isyeri: a.isyeri || '', kullanici: a.kullanici || '', sifre_var: !!a.sifre, anahtar_var: !!a.anahtar, hazir: hazir(a), acik: kartAcik(a) });
 const tutarStr = (n) => (Math.round((+n || 0) * 100) / 100).toFixed(2);
 
 async function sha1b64(s) { const h = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)); return btoa(String.fromCharCode(...new Uint8Array(h))); }
-const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+const rnd = () => String(Date.now()) + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => String(b % 10)).join(''); // alan tablosunda Rnd sayısal
 const xmlAl = (x, ad) => { const m = String(x).match(new RegExp('<' + ad + '>([\\s\\S]*?)</' + ad + '>')); return m ? m[1].trim() : ''; };
 const xmlEsc = (x) => String(x ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
@@ -69,6 +69,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     const site = new URL(req.url).origin, donus = site + '/odeme/sonuc?n=' + encodeURIComponent(orderId);
     const f = { MbrId: a.mbr, MerchantID: a.isyeri, UserCode: a.kullanici, SecureType: '3DHost', TxnType: 'Auth', InstallmentCount: '0', Currency: '949',
       OkUrl: donus, FailUrl: donus, OrderId: orderId, PurchAmount: tutar, Lang: 'TR', Rnd: r };
+    if (a.formSifre) f.UserPass = a.sifre; // bankanın örnek formunda var; varsayılan kapalı (şifre tarayıcıda görünür olmasın), banka zorunlu tutarsa panelden açılır
     f.Hash = await sha1b64(f.MbrId + f.OrderId + f.PurchAmount + f.OkUrl + f.FailUrl + f.TxnType + f.InstallmentCount + f.Rnd + a.anahtar);
     o.pos_deneme = [...(o.pos_deneme || []), { id: orderId, t: new Date().toISOString(), tutar }];
     await env.SIPARIS.put(k, JSON.stringify(o));
@@ -82,7 +83,9 @@ export async function odemeIstek(req, env, p, j, ctx) {
     if (o.odeme_durum === 'odendi') return sonucSayfasi(true, no);
     const a = await posAyar(env), s = await sorgula(a, orderId), simdi = new Date().toISOString();
     // Bankanın imzası (3DHost dokümanı): base64(sha1(MerchantID + MerchantPass + OrderId + AuthCode + ProcReturnCode + ResponseRnd))
-    const imza = banka.ResponseHash && banka.ResponseRnd ? (await sha1b64((banka.MerchantID || a.isyeri) + a.anahtar + (banka.OrderId || orderId) + (banka.AuthCode || '') + (banka.ProcReturnCode || '') + banka.ResponseRnd)) === banka.ResponseHash : false;
+    // Gerçek PayFor yanıtlarında imzaya 3DStatus ve kullanıcı kodu da girer (dokümandaki kısa formül örnek yanıtlarla tutmuyor); ikisi de denenir
+    const ib = [(banka.MerchantID || a.isyeri), a.anahtar, (banka.OrderId || orderId), (banka.AuthCode || ''), (banka.ProcReturnCode || '')];
+    const imza = !!(banka.ResponseHash && banka.ResponseRnd) && ((await sha1b64(ib.join('') + (banka['3DStatus'] || '') + banka.ResponseRnd + a.kullanici)) === banka.ResponseHash || (await sha1b64(ib.join('') + banka.ResponseRnd)) === banka.ResponseHash);
     const log = (m) => { o.gecmis = [...(o.gecmis || []), { t: simdi, m }]; };
     // Kabul: bankaya sorgu onayı ve tutar eşleşmesi; sorguya ulaşılamazsa bankanın geçerli imzalı "00" yanıtı (sipariş no bize ait, tutar başlatırken sabitlendi)
     const dogru = (s.ok && Math.abs(s.tutar - (+o.toplam || 0)) < 0.01) || (!s.kod && imza && banka.ProcReturnCode === '00' && (banka.OrderId || orderId) === orderId);
@@ -111,16 +114,43 @@ export async function odemeIstek(req, env, p, j, ctx) {
   return null;
 }
 
-// Panel: /pos/ayar GET|PUT, /pos/sorgu POST { islem } (bir ödeme denemesini bankadan sorgular)
-export async function posApi(req, env, p, j) {
+// Bankaya iptal (Void, aynı gün) ya da iade (Refund, sonraki günler; kısmi tutar olabilir)
+async function bankaIslem(a, tip, orgOrderId, tutar) {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><PayforRequest><MbrId>${xmlEsc(a.mbr)}</MbrId><MerchantID>${xmlEsc(a.isyeri)}</MerchantID><UserCode>${xmlEsc(a.kullanici)}</UserCode><UserPass>${xmlEsc(a.sifre)}</UserPass><OrgOrderId>${xmlEsc(orgOrderId)}</OrgOrderId><SecureType>NonSecure</SecureType><TxnType>${tip}</TxnType>${tip === 'Refund' ? `<PurchAmount>${xmlEsc(tutar)}</PurchAmount>` : ''}<Currency>949</Currency><Lang>TR</Lang></PayforRequest>`;
+  let t; try { const r = await fetch(GW.api, { method: 'POST', headers: { 'Content-Type': 'text/xml; charset=UTF-8' }, body: xml }); t = await r.text(); } catch (e) { return { ok: false, mesaj: 'Bankaya ulaşılamadı' }; }
+  const kod = xmlAl(t, 'ProcReturnCode'); return { ok: kod === '00', kod, mesaj: xmlAl(t, 'ErrMsg') || xmlAl(t, 'ErrorMessage') || (kod ? '' : 'Banka yanıtı anlaşılamadı'), onay: xmlAl(t, 'AuthCode') };
+}
+
+// Panel: /pos/ayar GET|PUT, /pos/sorgu POST { islem }, /pos/iptal POST { no }, /pos/iade POST { no, tutar }
+// İptal, iade ve ayar değişikliği yalnız yönetim panelinden (oturumla) yapılır; API anahtarıyla yapılamaz.
+export async function posApi(req, env, p, j, kim) {
   if (!p.startsWith('/pos/')) return null;
   const a = await posAyar(env);
+  if (req.method !== 'GET' && p !== '/pos/sorgu' && !(kim && kim.panel)) return j({ hata: 'Bu işlem yalnız yönetim panelinden yapılabilir.' }, 403);
+  if ((p === '/pos/iptal' || p === '/pos/iade') && req.method === 'POST') {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    if (!hazir(a)) return j({ hata: 'POS bilgileri eksik (API şifresi dahil).' }, 412);
+    const no = parseInt(v.no, 10), k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
+    if (!o || o.odeme !== 'kart' || o.odeme_durum !== 'odendi' || !o.odeme_bilgi) return j({ hata: 'Bu siparişte alınmış bir kart ödemesi yok.' }, 404);
+    const iadeli = (o.pos_iade || []).reduce((s, x) => s + (+x.tutar || 0), 0), kalan = Math.round(((+o.toplam || 0) - iadeli) * 100) / 100;
+    if (kalan <= 0) return j({ hata: 'Bu ödemenin tamamı zaten iade/iptal edilmiş.' }, 409);
+    const iptal = p === '/pos/iptal', tutar = iptal ? kalan : Math.round((+String(v.tutar || '').replace(',', '.') || 0) * 100) / 100;
+    if (iptal && iadeli > 0) return j({ hata: 'Kısmi iade yapılmış ödemede iptal yapılamaz; kalan tutarı iade edin.' }, 409);
+    if (!iptal && !(tutar > 0 && tutar <= kalan)) return j({ hata: 'İade tutarı 0 ile ' + kalan.toFixed(2) + ' TL arasında olmalı.' }, 422);
+    const s = await bankaIslem(a, iptal ? 'Void' : 'Refund', o.odeme_bilgi.islem, tutarStr(tutar)), simdi = new Date().toISOString();
+    o.gecmis = [...(o.gecmis || []), { t: simdi, m: (iptal ? 'Kart ödemesi iptal' : 'Kart iadesi ' + tutar.toFixed(2) + ' TL') + (s.ok ? ' yapıldı' : ' başarısız: ' + (s.mesaj || s.kod)) }];
+    if (s.ok) { o.pos_iade = [...(o.pos_iade || []), { tip: iptal ? 'iptal' : 'iade', tutar, t: simdi, onay: s.onay || null }]; if (iptal || tutar >= kalan) o.odeme_durum = iptal ? 'iptal' : 'iade'; }
+    o.guncelleme = simdi; await env.SIPARIS.put(k, JSON.stringify(o));
+    if (!s.ok) return j({ hata: (iptal ? 'İptal' : 'İade') + ' bankada başarısız: ' + (s.mesaj || 'kod ' + s.kod) + (iptal && /batch|gün|V0/i.test(s.mesaj + s.kod) ? ' — gün sonu geçtiyse iade kullanın.' : '') }, 502);
+    return j({ data: { tamam: true, tip: iptal ? 'iptal' : 'iade', tutar, kalan: Math.round((kalan - tutar) * 100) / 100 } });
+  }
   if (p === '/pos/ayar' && req.method === 'GET') return j({ data: disa(a) });
   if (p === '/pos/ayar' && req.method === 'PUT') {
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     for (const [k, n] of [['mbr', 10], ['isyeri', 30], ['kullanici', 60]]) if (v[k] !== undefined) a[k] = temiz(v[k]).slice(0, n);
-    if (v.sifre) a.sifre = String(v.sifre).slice(0, 100);
+    if (v.sifre) a.sifre = String(v.sifre).slice(0, 20); // alan tablosu: UserPass en çok 20
     if (v.anahtar) a.anahtar = String(v.anahtar).slice(0, 100);
+    if (v.formSifre !== undefined) a.formSifre = !!v.formSifre;
     if (v.aktif !== undefined) { if (v.aktif && !hazir(a)) return j({ hata: 'Açmadan önce tüm bilgileri (API şifresi dahil) kaydedin.' }, 422); a.aktif = !!v.aktif; }
     await env.SIPARIS.put(AYAR, JSON.stringify(a));
     return j({ data: disa(a) });

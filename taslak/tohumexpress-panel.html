@@ -848,6 +848,7 @@
   <label class="f">API kullanıcı şifresi (Api User Password)<input id="posSif" type="password" autocomplete="new-password"></label>
   <label class="f">Merchant Pass (3D anahtarı)<input id="posAnh" type="password" autocomplete="new-password"></label>
   <label class="f" style="display:flex;gap:10px;align-items:center;margin-top:24px"><input type="checkbox" id="posAktif" style="width:18px;height:18px;accent-color:var(--g)"> Ödeme sayfasında kartla ödeme açık</label>
+  <label class="f" style="display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)"><input type="checkbox" id="posFormSifre" style="width:16px;height:16px"> API şifresini ödeme formunda da gönder (yalnız banka "kullanıcı şifresi eksik" hatası verirse işaretleyin)</label>
  </div>
  <div style="display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap"><button class="btn pri" id="posKaydet">Kaydet</button><span id="posMsj" style="font-size:13.5px"></span></div>
  <div style="display:flex;gap:8px;align-items:flex-end;margin-top:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px"><label class="f" style="flex:1;min-width:220px;margin:0">Bankadan ödeme sorgula (işlem no, ör. 10512T…)<input id="posIslem"></label><button class="btn" id="posSorgu" type="button">Sorgula</button></div>
@@ -1270,7 +1271,7 @@ function sipDet(no) {
        : g.status === 'kargoda' ? `${takipBtn}<button class="full" onclick="sipIsle('${o.no}',{status:'teslim_edildi'},this)">✓ Teslim edildi</button>` : takipBtn}
       <button class="full" onclick="const t=prompt('Not (müşteri görmez):');if(t&&t.trim())sipIsle('${o.no}',{note:t.trim()},this)">+ Not ekle</button>
       ${['yeni', 'odeme_bekleniyor', 'hazirlaniyor'].includes(g.status) ? `<button class="full" style="color:var(--red)" onclick="if(confirm('Sipariş iptal edilsin mi? Ürünler stoğa geri eklenir.'))sipIsle('${o.no}',{status:'iptal'},this)">Siparişi iptal et</button>` : ''}</div></div>
-    <div class="od-c"><h4>📦 Paket 1 <span style="color:var(--muted);font-weight:400;font-size:13px">• ${g.items.length} ürün</span><span class="r"><span class="pkg-st${i >= 2 ? ' ok' : ''}">${i >= 2 ? 'Kargoda' : kg ? 'Kargonomi: ' + esc(kg.durum_ad || kg.durum || 'taslak') : 'Paketlenmedi'}</span></span></h4>
+    ${g.payment_method === 'card' ? posKart(o.no, g) : ''}<div class="od-c"><h4>📦 Paket 1 <span style="color:var(--muted);font-weight:400;font-size:13px">• ${g.items.length} ürün</span><span class="r"><span class="pkg-st${i >= 2 ? ' ok' : ''}">${i >= 2 ? 'Kargoda' : kg ? 'Kargonomi: ' + esc(kg.durum_ad || kg.durum || 'taslak') : 'Paketlenmedi'}</span></span></h4>
      ${g.items.map((x, j) => `<div class="od-it" style="grid-template-columns:44px minmax(0,1fr) auto"><img src="${URUN[o.urun[j]] ? IMG(URUN[o.urun[j]][5]) : ''}" alt="" style="width:44px;height:44px"><div><b style="font-size:13.5px">${esc(x.product_name)}</b></div><b>×${x.quantity}</b></div>`).join('')}
      <dl class="kv" style="grid-template-columns:110px 1fr;margin-top:10px"><dt>Kargo</dt><dd>${g.shipment ? esc(g.shipment.carrier) + ' · ' + esc(g.shipment.tracking_number) : kg ? kgSatir : 'Henüz kargo bilgisi yok'}</dd><dt>Desi</dt><dd>${kg && kg.desi ? kg.desi : kgDesi(o)} desi <small style="color:var(--muted)">(paket boyutlarından)</small></dd></dl>
      <div class="kg" id="kgBox" data-no="${esc(o.no)}" data-sn="${g.order_no}" data-desi="${kgDesi(o)}"></div>
@@ -1966,14 +1967,14 @@ document.addEventListener('click', (e) => {
   const $e = (x) => document.getElementById(x); if (!$e('posKart')) return;
   const ok = (m) => '<span style="color:var(--g)">✓ ' + esc(m) + '</span>', hata = (m) => '<span style="color:var(--red)">✗ ' + esc(m) + '</span>';
   const ciz = (d) => {
-    $e('posMbr').value = d.mbr; $e('posIsy').value = d.isyeri; $e('posKul').value = d.kullanici; $e('posSif').value = ''; $e('posAnh').value = ''; $e('posAktif').checked = d.aktif;
+    $e('posMbr').value = d.mbr; $e('posIsy').value = d.isyeri; $e('posKul').value = d.kullanici; $e('posSif').value = ''; $e('posAnh').value = ''; $e('posAktif').checked = d.aktif; $e('posFormSifre').checked = d.formSifre;
     $e('posSif').placeholder = d.sifre_var ? 'Kayıtlı (değiştirmek için yazın)' : 'Bankanın e-postayla gönderdiği şifre';
     $e('posAnh').placeholder = d.anahtar_var ? 'Kayıtlı (değiştirmek için yazın)' : 'Merchant Pass';
     $e('posDurum').innerHTML = d.acik ? '<span style="color:var(--g);font-weight:700">● Açık</span> · müşteriler kartla ödeyebiliyor' : d.hazir ? 'Bilgiler tam; ödeme sayfasında açmak için kutuyu işaretleyip kaydedin.' : 'Eksik bilgi var (API şifresi dahil). Kartla ödeme kapalı.';
   };
   sipApi('/pos/ayar', 'GET').then(ciz).catch((e) => { $e('posDurum').textContent = e.message; });
   $e('posKaydet').onclick = async () => {
-    const b = { mbr: $e('posMbr').value.trim(), isyeri: $e('posIsy').value.trim(), kullanici: $e('posKul').value.trim(), aktif: $e('posAktif').checked };
+    const b = { mbr: $e('posMbr').value.trim(), isyeri: $e('posIsy').value.trim(), kullanici: $e('posKul').value.trim(), aktif: $e('posAktif').checked, formSifre: $e('posFormSifre').checked };
     if ($e('posSif').value) b.sifre = $e('posSif').value; if ($e('posAnh').value) b.anahtar = $e('posAnh').value;
     $e('posMsj').textContent = 'Kaydediliyor…';
     try { ciz(await sipApi('/pos/ayar', 'PUT', b)); $e('posMsj').innerHTML = ok('Kaydedildi.'); } catch (e) { $e('posMsj').innerHTML = hata(e.message); }
@@ -1983,6 +1984,25 @@ document.addEventListener('click', (e) => {
     try { const d = await sipApi('/pos/sorgu', 'POST', { islem: $e('posIslem').value.trim() }); $e('posSorguMsj').innerHTML = d.ok ? ok('Ödeme onaylı · ' + d.tutar + ' TL · onay ' + (d.onay || '-') + (d.kart ? ' · ' + d.kart : '')) : hata((d.mesaj || 'Onaylı ödeme bulunamadı') + (d.kod ? ' (kod ' + d.kod + ')' : '')); } catch (e) { $e('posSorguMsj').innerHTML = hata(e.message); }
   };
 })();
+
+// ---------- POS_IADE_PANEL: kart ödemesi, banka iptali / iadesi (yalnız panel oturumu) ----------
+function posKart(no, g) {
+  const c = g.card_payment, ps = g.payment_status, tl2 = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL';
+  if (!c) return `<div class="od-c"><h4>💳 Kart ödemesi</h4><p style="margin:0;font-size:13.5px;color:${ps === 'kontrol' ? '#b54708' : 'var(--muted)'}">${ps === 'kontrol' ? 'Banka ödemeyi bildirdi ama doğrulanamadı. Ayarlar › Kartla ödeme bölümünden işlem numarasıyla sorgulayın ya da banka raporuna bakın.' : 'Ödeme henüz alınmadı (müşteri bankanın ödeme sayfasında ödemedi ya da ödeme başarısız oldu).'}</p></div>`;
+  const iadeli = (c.refunds || []).reduce((s, x) => s + (+x.amount || 0), 0), kalan = Math.round(((+g.total || +g.grand_total || 0) - iadeli) * 100) / 100;
+  const durum = ps === 'iptal' ? '<b style="color:var(--red)">İptal edildi</b>' : ps === 'iade' ? '<b style="color:var(--red)">Tamamı iade edildi</b>' : iadeli > 0 ? `<b style="color:#b54708">Kısmi iade: ${tl2(iadeli)}</b>` : '<b style="color:var(--g)">Ödendi</b>';
+  return `<div class="od-c"><h4>💳 Kart ödemesi</h4><dl class="kv" style="grid-template-columns:110px 1fr;margin:0 0 10px"><dt>Durum</dt><dd>${durum}</dd><dt>Banka</dt><dd>${esc(c.provider || '')}</dd><dt>İşlem no</dt><dd>${esc(c.transaction_id || '')}</dd><dt>Onay kodu</dt><dd>${esc(c.auth_code || '-')}</dd>${c.card ? `<dt>Kart</dt><dd>${esc(c.card)}</dd>` : ''}${(c.refunds || []).map((x) => `<dt>${x.type === 'void' ? 'İptal' : 'İade'}</dt><dd>${tl2(x.amount)} · ${esc(tr(x.at))}</dd>`).join('')}</dl>
+   ${kalan > 0 && !['iptal', 'iade'].includes(ps) ? `<div class="acts2">${iadeli === 0 ? `<button class="full" style="color:var(--red)" onclick="posIslem('${no}','iptal',${kalan},this)">Ödemeyi iptal et (aynı gün)</button>` : ''}<button class="full" style="color:var(--red)" onclick="posIslem('${no}','iade',${kalan},this)">Kart iadesi yap</button></div>
+   <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">İptal yalnız ödemenin alındığı gün (gün sonundan önce) yapılır ve tamamını geri verir. Sonraki günlerde iade kullanın; iade kısmi de olabilir. Sipariş durumu ayrıca değiştirilmez.</p>` : ''}</div>`;
+}
+async function posIslem(no, tip, kalan, btn) {
+  let tutar = kalan;
+  if (tip === 'iade') { const t = prompt('İade edilecek tutar (TL). En çok ' + kalan.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL:', String(kalan).replace('.', ',')); if (t === null) return; tutar = +String(t).replace(/\./g, '').replace(',', '.'); if (!(tutar > 0 && tutar <= kalan)) { alert('Geçersiz tutar.'); return; } }
+  if (!confirm((tip === 'iptal' ? 'Kart ödemesinin tamamı bankada İPTAL edilecek' : tutar.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL müşterinin kartına İADE edilecek') + '. Bu işlem geri alınamaz. Devam edilsin mi?')) return;
+  btn.disabled = true; const eski = btn.textContent; btn.textContent = 'Bankaya gönderiliyor…';
+  try { await sipApi('/pos/' + tip, 'POST', { no, tutar }); alert(tip === 'iptal' ? 'Ödeme iptal edildi.' : 'İade yapıldı.'); if (typeof sipYenile === 'function') sipYenile(no); else location.reload(); }
+  catch (e) { alert(e.message); btn.disabled = false; btn.textContent = eski; }
+}
 </script>
 </body>
 </html>
