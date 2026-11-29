@@ -26,6 +26,8 @@ const cerezAl = (req) => { const m = (req.headers.get('cookie') || '').match(new
 async function oturumCerezi(env, u) { const bitis = Math.floor(Date.now() / 1000) + SURE, g = u.eposta + '|' + bitis + '|' + (u.surum || 1); return `${CEREZ}=${encodeURIComponent(g + '|' + (await imza(env, g)))}; Path=/; Max-Age=${SURE}; HttpOnly; Secure; SameSite=Lax`; }
 const cikisCerezi = `${CEREZ}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 
+// Tek tıkla ayrılma bağlantısı (ekim hatırlatmaları ve bülten) — imzalı, giriş gerektirmez
+export async function ayrilmaBaglantisi(env, eposta) { return 'https://tohumexpress.com/api/uye/ayril?e=' + encodeURIComponent(eposta) + '&t=' + (await imza(env, 'ayril|' + eposta)).slice(0, 32); }
 // Oturumdaki üye (yoksa null). Şifre değişince "surum" artar, eski oturumlar geçersiz olur.
 export async function uyeOturum(req, env) {
   if (!env.SIPARIS) return null;
@@ -36,7 +38,7 @@ export async function uyeOturum(req, env) {
   const u = await env.SIPARIS.get('uye:' + e, 'json'); if (!u || String(u.surum || 1) !== surum) return null;
   return u;
 }
-const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, bulten: !!u.bulten, ekim_hatirlatma: u.ekim_hatirlatma !== false, adresler: u.adresler || [], fatura: u.fatura || null, favoriler: u.favoriler || [], olusturma: u.olusturma });
+const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, bulten: !!u.bulten, ekim_hatirlatma: (u.ekim_hatirlatma ?? !!u.bulten) === true, adresler: u.adresler || [], fatura: u.fatura || null, favoriler: u.favoriler || [], olusturma: u.olusturma });
 const faturaAl = (f) => f && f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: guvenliMetin(f.unvan, 200), vd: guvenliMetin(f.vd, 80), vkn: String(f.vkn || '').replace(/\D/g, '').slice(0, 11) } : { tip: 'bireysel', ad: guvenliMetin(f && f.ad, 120), tckn: String((f && f.tckn) || '').replace(/\D/g, '').slice(0, 11) };
 const metin = (x, n) => guvenliMetin(x, n);
 const adresAl = (a) => ({ id: String((a && a.id) || crypto.randomUUID().slice(0, 8)).replace(/[^\w-]/g, '').slice(0, 12), baslik: metin(a && a.baslik, 30) || 'Adres', ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).replace(/[^\d+]/g, ''), il: metin(a && a.il, 40), ilce: metin(a && a.ilce, 60), mahalle: metin(a && a.mahalle, 120), adres: metin(a && a.adres, 400), varsayilan: !!(a && a.varsayilan) });
@@ -66,6 +68,13 @@ export async function uyeApi(req, env, p, j) {
   if (!p.startsWith('/api/uye/')) return null;
   if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   if (req.method !== 'GET') { const o = req.headers.get('origin'), sfs = req.headers.get('sec-fetch-site'); let oh = null; try { oh = o ? new URL(o).host : null; } catch (e) { oh = '?'; } if ((oh && oh !== new URL(req.url).host) || (sfs && !['same-origin', 'none'].includes(sfs))) return j({ hata: 'yetkisiz istek' }, 403); }
+  if (p === '/api/uye/ayril' && req.method === 'GET') {
+    const q = new URL(req.url).searchParams, e = normE(q.get('e')), t = String(q.get('t') || '');
+    const sayfa = (m) => new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>E-posta tercihi | Tohum Express</title></head><body style="font-family:system-ui,sans-serif;background:#f3f6f1;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px"><div style="background:#fff;border-radius:16px;padding:28px;max-width:420px;text-align:center"><h1 style="font-size:20px;color:#163a24;margin:0 0 8px">${m}</h1><p style="color:#5b6b60;margin:0 0 16px">Tercihlerinizi istediğiniz zaman Hesabım › Hesap ve bildirimler bölümünden değiştirebilirsiniz.</p><a href="/" style="color:#1f6b3a;font-weight:700">tohumexpress.com</a></div></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+    if (!EPOSTA.test(e) || !esit(t, (await imza(env, 'ayril|' + e)).slice(0, 32))) return sayfa('Bağlantı geçersiz');
+    const u = await env.SIPARIS.get('uye:' + e, 'json'); if (u) { u.ekim_hatirlatma = false; u.bulten = false; await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); }
+    return sayfa('Ekim hatırlatmaları kapatıldı');
+  }
   const yol = p.slice(9), oku = async () => { try { return JSON.parse((await req.text()).slice(0, 20000)); } catch (e) { return null; } };
   const jc = (d, s, cerez) => { const r = j(d, s); const y = new Response(r.body, r); y.headers.append('Set-Cookie', cerez); y.headers.set('Cache-Control', 'no-store'); return y; };
 

@@ -11,6 +11,7 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
+  ekim: 'Ekim zamanı hatırlatması (yalnız onay veren üyelere, ayda en çok bir)',
 };
 const ePostaMi = (x) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(String(x || ''));
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -162,6 +163,15 @@ ${dugme(SITE + '/yonetim', 'Panelde aç')}`;
 <p style="margin:0;font-size:13px;color:#66725f">Bu e-postayı yanıtladığınızda yanıtınız doğrudan müşteriye gider.</p>${dugme(SITE + '/yonetim', 'Panelde aç')}`;
     return { konu: `İletişim formu: ${m.konu || 'Yeni mesaj'} · ${m.ad} ${m.soyad}`, html: kabuk('İletişim formu', govde), yanit: m.eposta };
   },
+  ekim(u) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">${esc(u.ay)} ayında ekim zamanı gelen tohumlarınız</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 14px">Daha önce aldığınız tohumlardan bazılarının ekim ya da dikim zamanı bu ay. Hatırlatmak istedik:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;font-size:14px">${u.kalemler.map((x) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e6eadf"><a href="https://tohumexpress.com/${esc(x.slug)}" style="color:#1f6b3a;font-weight:bold;text-decoration:none">${esc(x.ad)}</a><br><span style="color:#3b4a3c">${esc(x.is)}${x.not ? ' · ' + esc(x.not) : ''}</span><br><span style="color:#66725f">${[x.derinlik && 'Ekim derinliği ' + x.derinlik, x.cimlenme && 'çimlenme ' + x.cimlenme].filter(Boolean).map(esc).join(' · ')}</span></td></tr>`).join('')}</table>
+${dugme('https://tohumexpress.com/hesabim#tohumlar', 'Ekim takvimimi gör')}
+<p style="margin:16px 0 0;font-size:14px">Bu ay ekilebilecek diğer tohumlar için <a href="https://tohumexpress.com/#planla" style="color:#1f6b3a">“Bu ay ne ekilir?”</a> sayfamıza göz atabilirsiniz.</p>`;
+    return { konu: `${u.ay} ayında ekim zamanı gelen tohumlarınız`, html: kabuk('Ekim hatırlatması', govde, `Bu e-postayı ekim hatırlatmalarına onay verdiğiniz için aldınız. <a href="${esc(u.ayril)}" style="color:#1f6b3a">Hatırlatmaları kapat</a><br>`) };
+  },
   sifre(u) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Şifrenizi yenileyin</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
@@ -185,7 +195,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'ekim'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
     try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }

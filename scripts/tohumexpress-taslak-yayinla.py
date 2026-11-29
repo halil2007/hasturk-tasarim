@@ -119,7 +119,15 @@ def temel():
     # KDV varsayılanı: solucan gübresi %0 (kullanıcı bilgisi); diğerleri %20 (Worker'da)
     tg = json.load(open(os.path.join(VERI, 'toprak-gubre-site.json'), encoding='utf-8'))
     kdv = {k: 0 for k, v in tg.items() if len(v) > 7 and v[7] == 'gubre' and v[6] == 'Solucan Gübresi'}
-    return {'urun': urun, 'vary': al('const VARY ='), 'paket': paket, 'kdv': kdv,
+    # Ekim takvimi (ekim hatırlatma e-postası için): ürün → tür, tür → ekim/dikim ayları
+    hs = open(os.path.join(TASLAK, 'tohumexpress-hesabim.html'), encoding='utf-8').read()
+    def al2(isaret):
+        i = hs.index(isaret) + len(isaret)
+        while hs[i] in ' =(': i += 1
+        return dec.raw_decode(hs, i)[0]
+    try: ekim = {'turu': al2('TURU'), 'tur2': al2('const TUR2')}
+    except ValueError: ekim = {'turu': {}, 'tur2': {}}
+    return {'urun': urun, 'vary': al('const VARY ='), 'paket': paket, 'kdv': kdv, 'ekim': ekim,
             'kimlik': json.load(open(os.path.join(VERI, 'urun-kimlik.json'), encoding='utf-8'))}
 
 SRC = os.path.join(KOK, 'src', 'tohumexpress')
@@ -140,7 +148,7 @@ def worker_kodu():
         'const ALT_METIN = ' + (json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json')) else '{}') + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
-    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'").replace("from './canli.js'", "from '" + os.path.join(SRC, 'canli.js') + "'").replace("from './google.js'", "from '" + os.path.join(SRC, 'google.js') + "'").replace("from './eposta.js'", "from '" + os.path.join(SRC, 'eposta.js') + "'").replace("from './temizlik.js'", "from '" + os.path.join(SRC, 'temizlik.js') + "'").replace("from './blog-api.js'", "from '" + os.path.join(SRC, 'blog-api.js') + "'").replace("from './uye-api.js'", "from '" + os.path.join(SRC, 'uye-api.js') + "'").replace("from './indexnow.js'", "from '" + os.path.join(SRC, 'indexnow.js') + "'")
+    w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'").replace("from './canli.js'", "from '" + os.path.join(SRC, 'canli.js') + "'").replace("from './google.js'", "from '" + os.path.join(SRC, 'google.js') + "'").replace("from './eposta.js'", "from '" + os.path.join(SRC, 'eposta.js') + "'").replace("from './temizlik.js'", "from '" + os.path.join(SRC, 'temizlik.js') + "'").replace("from './blog-api.js'", "from '" + os.path.join(SRC, 'blog-api.js') + "'").replace("from './uye-api.js'", "from '" + os.path.join(SRC, 'uye-api.js') + "'").replace("from './indexnow.js'", "from '" + os.path.join(SRC, 'indexnow.js') + "'").replace("from './hatirlatma.js'", "from '" + os.path.join(SRC, 'hatirlatma.js') + "'")
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 
@@ -151,7 +159,7 @@ def main():
     open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu())
     json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}],
-               'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}]}, 'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}]},
+               'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}]}, 'triggers': {'crons': ['5 6 * * *']}, 'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}]},
               open(os.path.join(d, 'wrangler.json'), 'w'))
     print('yayınlanıyor...')
     env = {**os.environ, 'CLOUDFLARE_ACCOUNT_ID': HESAP}
