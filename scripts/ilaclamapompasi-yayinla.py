@@ -201,40 +201,23 @@ def gorseller(out):
             c.paste(im, (i * w + (w - im.width) // 2, (320 - im.height) // 2))
         out['/tohumexpress-foto/ip-' + s + '.webp'] = out['/tohumexpress-foto/ip-k-' + s + '.webp']
 
-# Ürün Bul (üstteki arama düğmesi): Tohum Express'in arama penceresi verisinden yalnız pompalar; kategoriler bu sitenin dört başlığı
-def urunbul(out):
-    d = os.path.join(TE.TASLAK, 'tohumexpress-urunbul')
-    if not os.path.isdir(d): return
+# Arama: üstteki arama düğmesi sade bir arama penceresi açar (Ürün Bul bu sitede yok; ürün az, tek tür).
+# Ürün adı, marka ve alt kategoride Türkçe harf duyarsız arar; Enter tüm sonuçlar için kategori aramasına gider.
+def arama_ekle(h):
     U = json.load(open(os.path.join(V, 'urunler.json'), encoding='utf-8'))
-    P = json.load(open(os.path.join(d, 'products.json'), encoding='utf-8'))
-    kid = {a: 'ip-' + s for a, _, s in [(a, None, s) for a, s, _ in KAT]}
-    kg = {'manuel': 'ip-k-manuel', 'akulu': 'ip-k-akulu', 'eltipi': 'ip-k-eltipi', 'yedek': 'ip-k-yedek'}
-    I = []
-    for i in P['items']:
-        if i['id'] not in U: continue
-        i = dict(i); i['c'] = [kid[a] for a in U[i['id']]['alt'] if a in kid] or ['ip-pompa']
-        if 'litolan' in i['id']: i['st'] = 0
-        I.append(i)
-    sayi = {k: sum(k in i['c'] for i in I) for k in kid.values()}
-    cats = [{'id': 'ip-pompa', 'n': 'İlaçlama Pompaları', 's': 'kategori?k=pompa', 'k': len(I), 'img': 'https://' + ALAN + '/tohumexpress-foto/ip-k-manuel.webp'}]
-    cats += [{'id': kid[a], 'n': a, 's': ADRES[a].lstrip('/'), 'k': sayi[kid[a]], 'img': 'https://' + ALAN + '/tohumexpress-foto/' + kg[s] + '.webp', 'p': 'ip-pompa'} for a, s, _ in KAT]
-    c = dict(P['config'])
-    c.update({'placeholder': 'Pompa, marka, litre ya da yedek parça ara',
-              'popular': ['akülü pompa', '20 litre', 'el tipi', 'uzman', 'delta', 'hortum', 'ilposan', '16 litre'],
-              'featured': [{'category': a, 'img': 'https://' + ALAN + '/tohumexpress-foto/' + kg[s] + '.webp'} for a, s, _ in KAT],
-              'categoryOrder': [a for a, _, _ in KAT], 'categoryLast': [], 'crossSell': [],
-              'pages': [{'title': 'Hakkımızda', 'url': '/hakkimizda'}, {'title': 'İletişim', 'url': '/iletisim'}, {'title': 'Teslimat ve iade koşulları', 'url': '/teslimat-ve-iade'}],
-              'colors': {'primary': '#0b4a9a', 'dark': '#062a58', 'accent': '#1f8a3a', 'soft': '#eaf1fb', 'hover': '#d8e5f7', 'light': '#cfe0f5', 'light2': '#b3cdee', 'dash': '#8fb3e2', 'bg': '#f4f7fb', 'line': '#e2e7ef'}})
-    c['synonyms'] = dict(c.get('synonyms') or {}, **{'sarjli': ['akulu'], 'akulu': ['sarjli'], 'pulverizator': ['pompa', 'pulverizatoru'], 'ilac': ['ilaclama'], 'sprey': ['puskurtucu'], 'puskurtucu': ['sprey'], 'lt': ['litre'], 'litre': ['lt']})
-    P2 = dict(P, n=len(I), config=c, cats=cats, items=I)
-    M = json.load(open(os.path.join(d, 'menu.json'), encoding='utf-8')); M2 = dict(M, n=len(I), config=c, cats=cats)
-    cev = lambda s: TE.ikas_cevir(s).replace('tohumexpress.com', ALAN).replace('Tohum Express', AD)
-    J = lambda o: cev(json.dumps(o, ensure_ascii=False)).replace('"https://' + ALAN + '/', '"/')  # görseller göreli: önizleme adresinde de açılır
-    out['/urunbul/pm-search.js'] = [TE.TUR['.js'], 0, open(os.path.join(KOK, 'public', 'pm-search.js'), encoding='utf-8').read()]
-    out['/urunbul/products.json'] = [TE.TUR['.json'], 0, J(P2)]
-    out['/urunbul/menu.json'] = [TE.TUR['.json'], 0, J(M2)]
-    out['/urunbul/yorumlar.json'] = [TE.TUR['.json'], 0, '{}']
-    out['/urunbul/kopru.js'] = [TE.TUR['.js'], 0, cev(open(os.path.join(d, 'kopru.js'), encoding='utf-8').read())]
+    L = [{'l': s, 'a': u['ad'], 'm': u.get('marka') or '', 'k': ' '.join(u.get('alt') or []), 'f': u['fiyat'], 'o': u.get('eski'),
+          's': int(u.get('stok') != 0), 'g': ('/g/' + u['img']) if u.get('img') else ''}
+         for s, u in U.items() if u.get('aktif', True)]
+    K = [[a, ADRES[a]] for a, _, _ in KAT]
+    blok = open(os.path.join(V, 'arama.html'), encoding='utf-8').read().replace('__ARA_URUN__', json.dumps(L, ensure_ascii=False)).replace('__ARA_KAT__', json.dumps(K, ensure_ascii=False))
+    h = re.sub(r'<!-- URUNBUL --><script src="/urunbul/kopru\.js"></script><script src="/urunbul/pm-search\.js"[^>]*></script>', '', h)
+    # Kategori sayfasındaki arama sonuçları (/kategori?q=…) da aynı esneklikte: kelimeler ayrı ayrı, Türkçe harf ve "20 litre / 20 Lt" duyarsız
+    es = ("<script>window.ipEsles=function(m,q){var n=function(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/(\\d)\\s*(lt|litre|l)\\b/g,'$1 lt').replace(/[^a-z0-9 ]+/g,' ')};"
+          "var E={sarjli:'akulu',akulu:'sarjli',pulverizator:'pompa',ilac:'ilaclama',sprey:'puskurtucu',puskurtucu:'sprey',litre:'lt',l:'lt',hortumu:'hortum',omuz:'manuel',kollu:'manuel'};"
+          "var x=n(m),t=n(q).split(' ').filter(Boolean);return t.length>0&&t.every(function(w){return x.indexOf(w)>=0||(E[w]&&x.indexOf(E[w])>=0)||(w.length>3&&x.indexOf(w.slice(0,-1))>=0)})};</script>")
+    h = h.replace("KK === 'ara' ? nrm(URUN[s][0] + ' ' + URUN[s][1]).includes(nrm(QQ))", "KK === 'ara' ? ipEsles(URUN[s][0] + ' ' + URUN[s][1] + ' ' + ((typeof ALTM !== 'undefined' && ALTM[s]) || []).join(' '), QQ)")
+    h = h.replace('</head>', es + '</head>', 1)
+    return h.replace('</body>', blok + '</body>', 1) if 'class="ara-ac"' in h else h
 
 def dosyalar():
     out = {}
@@ -244,7 +227,7 @@ def dosyalar():
         if kaynak == 'urun': h = TE.urun_sayfasi_ayir(h); h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)
         h = TE.ikas_cevir(TE.temiz(h))
         if f not in ('panel', 'eposta-sablonlari', 'eposta-yorum'):
-            h = TE.yc_ekle(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
+            h = TE.yc_ekle(arama_ekle(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f)))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
@@ -257,7 +240,6 @@ def dosyalar():
         if f == 'hakkimizda': h = hakkimizda(h)
         out['/tohumexpress-' + f + '.html'] = [TE.TUR['.html'], 0, h]
     gorseller(out)
-    urunbul(out)
     TE.ortak_veri(out)
     return out
 
