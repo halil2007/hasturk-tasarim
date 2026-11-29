@@ -3,6 +3,7 @@
 <head>
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/tohumexpress-foto/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="/tohumexpress-foto/favicon-192.png?v=2"><link rel="apple-touch-icon" href="/tohumexpress-foto/favicon-180.png?v=2">
 
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -627,6 +628,7 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
 
 
 
+
 <main class="wrap">
   <div class="steps2"><b>1 Sepet</b><i>→</i><span>2 Teslimat ve fatura</span><i>→</i><span>3 Ödeme</span></div>
   <div class="ptitle"><h1 class="serif">Sepetim</h1><span id="pcount"></span></div>
@@ -726,19 +728,72 @@ const sayacGuncelle = () => { const n = sepetOku().reduce((t, x) => t + x[1], 0)
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-add]'); if (!b) return; e.preventDefault(); e.stopPropagation();
   const s = b.dataset.add;
+  if (VARY[s] && URUN[s][4] && typeof hizliSec === 'function') { hizliSec(s); return; }
   if (VARY[s] || !URUN[s][4]) { location.href = 'tohumexpress-urun.html?u=' + encodeURIComponent(s); return; }
+  sepeteKoy(s, 1);
+}, true);
+function sepeteKoy(s, n, sessiz) {
   if (typeof SEPET !== 'undefined' && typeof kaydet === 'function') {
-    const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, 1]); else SEPET[i][1]++; kaydet();
-    if (typeof sayac === 'function') sayac(); if (typeof cekmece === 'function') cekmece(); if (typeof kargo === 'function') kargo(); if (typeof ac === 'function') { ac(true); return; }
+    const i = SEPET.findIndex((x) => x[0] === s); if (i < 0) SEPET.push([s, n]); else SEPET[i][1] += n; kaydet();
+    if (typeof sayac === 'function') sayac(); if (typeof cekmece === 'function') cekmece(); if (typeof kargo === 'function') kargo(); if (typeof ac === 'function' && !sessiz) { ac(true); return; }
   } else {
-    const L = sepetOku(), i = L.findIndex((x) => x[0] === s); if (i < 0) L.push([s, 1]); else L[i][1]++;
+    const L = sepetOku(), i = L.findIndex((x) => x[0] === s); if (i < 0) L.push([s, n]); else L[i][1] += n;
     try { sessionStorage.setItem('teSepet', JSON.stringify(L)); } catch (err) {}
   }
   sayacGuncelle();
   let t = document.getElementById('teToast'); if (!t) { t = document.createElement('div'); t.id = 'teToast'; t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;background:#163a24;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)'; document.body.appendChild(t); }
   t.innerHTML = `<span>✓ <b>${esc(URUN[s][0])}</b> sepete eklendi</span><a href="tohumexpress-sepet.html" style="color:#ffd27a;font-weight:700;white-space:nowrap">Sepete git →</a>`;
+  if (sessiz) return;
   t.style.display = 'flex'; clearTimeout(t._z); t._z = setTimeout(() => t.style.display = 'none', 3500);
-}, true);
+}
+// ---------- HIZLI_SECIM: varyantlı ürünü sayfadan ayrılmadan seçip sepete ekleme ----------
+const HS_CSS = `#hs{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,32,22,.55);backdrop-filter:blur(2px)}#hs.on{display:flex}
+#hs .k{position:relative;background:#fff;border-radius:22px;width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.3);animation:hsA .22s ease}
+@keyframes hsA{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#hs .g{background:#f6f7f3;display:flex;align-items:center;justify-content:center;padding:26px;position:relative;min-height:340px}#hs .g img{width:100%;max-height:420px;object-fit:contain;transition:opacity .15s}
+#hs .ok{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;color:var(--ink)}#hs .ok.s{left:12px}#hs .ok.d{right:12px}
+#hs .i{padding:30px 28px 26px;display:flex;flex-direction:column;gap:14px}#hs .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#f1f3ef;font-size:22px;cursor:pointer;z-index:2;color:var(--ink)}
+#hs .mk{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}#hs h3{margin:0;font-size:21px;line-height:1.3;color:var(--g-dd);padding-right:40px}
+#hs .fy{display:flex;align-items:baseline;gap:10px}#hs .fy b{font-size:26px;color:var(--ink)}#hs .fy s{color:var(--muted);font-size:15px}#hs .fy .ind{background:#fdecea;color:#b42318;font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 9px}
+#hs .et{font-size:13.5px;color:var(--muted);font-weight:600}#hs .ch{display:flex;flex-wrap:wrap;gap:8px}
+#hs .ch button{min-height:44px;min-width:64px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink);display:grid;line-height:1.15}
+#hs .ch button small{font-weight:500;font-size:11.5px;color:var(--muted)}#hs .ch button.on{border-color:var(--g);background:var(--g-s);color:var(--g-dd);box-shadow:inset 0 0 0 1px var(--g)}#hs .ch button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+#hs .al{display:flex;gap:10px;align-items:stretch;margin-top:4px}#hs .ad{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px}#hs .ad button{width:44px;height:50px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}#hs .ad span{min-width:28px;text-align:center;font-weight:700}
+#hs .ekle{flex:1;min-height:50px;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:16px;cursor:pointer}#hs .ekle:hover{filter:brightness(1.07)}
+#hs .dt{font-size:14px;color:var(--g);font-weight:600;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+#hs .tm{display:none;flex-direction:column;gap:10px;background:#ecfdf3;border:1px solid #abefc6;border-radius:14px;padding:14px}#hs .tm b{color:#067647}#hs.bitti .tm{display:flex}#hs.bitti .al{display:none}
+#hs .tm .bt{display:flex;gap:8px;flex-wrap:wrap}#hs .tm a,#hs .tm button{flex:1;min-height:46px;border-radius:12px;font-weight:700;font-size:15px;display:grid;place-items:center;cursor:pointer;white-space:nowrap;padding:0 14px}
+#hs .tm button{border:1.5px solid var(--g);background:#fff;color:var(--g)}#hs .tm a{background:var(--g);color:#fff;border:0}
+@media(max-width:760px){#hs{align-items:flex-end;padding:0}#hs .k{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:92vh;animation:hsM .25s ease}#hs .g{min-height:0;padding:18px 18px 8px;background:#fff}#hs .g img{max-height:230px}#hs .i{padding:6px 18px calc(18px + env(safe-area-inset-bottom))}#hs h3{font-size:18px;padding-right:0}#hs .fy b{font-size:23px}}
+@keyframes hsM{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}`;
+function hizliSec(s) {
+  const o = VARY[s], u = URUN[s]; if (!o || !u) return;
+  let w = document.getElementById('hs');
+  if (!w) { const st = document.createElement('style'); st.textContent = HS_CSS; document.head.appendChild(st); w = document.createElement('div'); w.id = 'hs'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w);
+    w.addEventListener('click', (e) => { if (e.target === w || e.target.closest('.x') || e.target.closest('[data-devam]')) hsKapat(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && w.classList.contains('on')) hsKapat(); }); }
+  const para = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' TL';
+  const gal = (o.g && o.g.length ? o.g : [u[5]]).map((x) => IMG(x));
+  let sec = o.v.findIndex((x) => x[3]); if (sec < 0) sec = 0; let adet = 1, gi = 0, gorsel = null;
+  w.className = 'on';
+  w.innerHTML = `<div class="k"><button class="x" aria-label="Kapat">×</button><div class="g"><img alt=""><button class="ok s" aria-label="Önceki görsel">‹</button><button class="ok d" aria-label="Sonraki görsel">›</button></div>
+   <div class="i">${u[1] ? `<span class="mk">${esc(u[1])}</span>` : ''}<h3>${esc(u[0])}</h3><div class="fy"></div><span class="et">${esc(o.t || 'Seçenek')}</span>
+   <div class="ch">${o.v.map((x, i) => `<button type="button" data-i="${i}" ${x[3] ? '' : 'disabled title="Stokta yok"'}>${esc(x[0])}<small>${para(x[1])}</small></button>`).join('')}</div>
+   <div class="al"><div class="ad"><button type="button" data-a="-1" aria-label="Azalt">−</button><span>1</span><button type="button" data-a="1" aria-label="Artır">+</button></div><button type="button" class="ekle">Sepete ekle</button></div>
+   <div class="tm"><b>✓ Sepete eklendi</b><span class="tmm"></span><div class="bt"><button type="button" data-devam>Alışverişe devam et</button><a href="tohumexpress-sepet.html">Sepete git</a></div></div>
+   <a class="dt" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">Ürün detaylarını gör</a></div></div>`;
+  const $ = (q) => w.querySelector(q), img = $('.g img');
+  const ciz = () => { const v = o.v[sec]; $('.fy').innerHTML = `<b>${para(v[1])}</b>${v[2] && v[2] > v[1] ? `<s>${para(v[2])}</s><span class="ind">%${Math.round((1 - v[1] / v[2]) * 100)}</span>` : ''}`;
+    w.querySelectorAll('.ch button').forEach((b) => b.classList.toggle('on', +b.dataset.i === sec)); img.src = gorsel || (v[4] ? IMG(v[4]) : gal[gi]); img.alt = u[0] + ' – ' + v[0]; $('.ad span').textContent = adet; };
+  $('.ch').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; sec = +b.dataset.i; gorsel = null; w.classList.remove('bitti'); ciz(); };
+  $('.ad').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; adet = Math.max(1, Math.min(99, adet + +b.dataset.a)); ciz(); };
+  const kay = (d) => { gi = (gi + d + gal.length) % gal.length; gorsel = gal[gi]; ciz(); };
+  $('.ok.s').onclick = () => kay(-1); $('.ok.d').onclick = () => kay(1);
+  if (gal.length < 2) w.querySelectorAll('.ok').forEach((b) => b.hidden = true);
+  $('.ekle').onclick = () => { const v = o.v[sec]; sepeteKoy(s + '|' + v[0], adet, true); $('.tmm').textContent = adet + ' × ' + u[0] + ' – ' + v[0]; w.classList.add('bitti'); $('.tm [data-devam]').focus(); };
+  ciz(); document.documentElement.style.overflow = 'hidden'; setTimeout(() => $('.ekle').focus(), 50);
+}
+function hsKapat() { const w = document.getElementById('hs'); if (w) { w.className = ''; w.innerHTML = ''; } document.documentElement.style.overflow = ''; }
 document.addEventListener('DOMContentLoaded', () => { if (typeof sayac !== 'function') sayacGuncelle(); });
 // VARYANT_SON
 // PAKET_BAS: paket ürün (set) — içerikteki ürünlerden biri tükenirse paket de tükenir
