@@ -357,7 +357,10 @@ def kat_seo():
 def yorum_ekle(P):
     f = os.path.join(VERI, 'yorumlar-ek.json')
     if os.path.exists(f) and 'YALL' in P:
-        for s, L in json.load(open(f, encoding='utf-8')).items(): P['YALL'].setdefault(s, L)
+        for s, L in json.load(open(f, encoding='utf-8')).items():
+            var = P['YALL'].setdefault(s, []); metin = {(r.get('m') or '').strip() for r in var if r.get('m')}
+            var.extend(r for r in L if not (r.get('m') and r['m'].strip() in metin))
+            var.sort(key=lambda r: str(r.get('t') or ''), reverse=True)
     return P
 
 def worker_kodu():
