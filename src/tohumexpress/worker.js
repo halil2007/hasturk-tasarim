@@ -9,6 +9,7 @@ import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi } from './blog-api.js';
 import { uyeApi, uyeOturum, uyeListesi } from './uye-api.js';
+import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
 import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
 import { googleApi } from './google.js';
@@ -48,7 +49,15 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    return (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
+    if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
+      ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];
+        if (/^\/blog\//.test(p)) { if (x && x.durum === 'yayinda') L.push('https://tohumexpress.com/blog/' + x.slug, 'https://tohumexpress.com/blog'); }
+        else (Array.isArray(x) ? x : [x]).forEach((y) => { const s = y && (y.slug || (y.data && y.data.slug)); if (s) L.push('https://tohumexpress.com/' + s); });
+        if (L.length) await indexNowBildir(env, L, p.startsWith('/blog') ? 'Blog yazısı' : 'Ürün güncellemesi'); } catch (e) {} })());
+    }
+    return yanit;
   } catch (e) {
     return json({ hata: 'sunucu hatası', ayrinti: String(e && e.message || e).slice(0, 200) }, 500);
   }
@@ -134,6 +143,7 @@ async function isle(req, env, ctx) {
     // Bot taraması: sayfa ve site haritası istekleri (varlık dosyaları ve API hariç)
     if (req.method === 'GET' && !/^\/(api|tohumexpress-foto|urunbul|gorsel|adres|kargonomi)\//.test(p) && !/\.(png|webp|jpg|js|ico)$/.test(p)) botKaydet(env, ctx, req.headers.get('user-agent'), url.pathname + url.search, 200);
     if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
+    if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
@@ -182,6 +192,7 @@ async function isle(req, env, ctx) {
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
     if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);
+    if (p === '/tohumexpress-ana-sayfa.html') { const dg = await dogrulamaEtiketleri(env); if (dg) govde = govde.replace('</head>', dg + '\n</head>'); }
     // Kurumsal sayfalar: panelden düzenlenen içerik (KV "sayfa:<ad>") varsa o gösterilir
     { const ka = p.match(/^\/tohumexpress-([a-z-]+)\.html$/); if (ka && KURUM.includes(ka[1]) && env.SIPARIS) { const kv = await env.SIPARIS.get('sayfa:' + ka[1]); if (kv) govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + kv + '<!--/SAYFA-->'); } }
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
