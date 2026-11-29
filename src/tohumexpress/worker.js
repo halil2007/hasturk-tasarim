@@ -170,6 +170,17 @@ async function isle(req, env, ctx) {
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /panel\nDisallow: /hesabim\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/llms.txt') return new Response(await llmsMetni(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+    if (p === '/marka-yorumlari') { // marka sayfasının altındaki "Marka yorumları" bölümü: markanın tüm ürünlerine yapılmış değerlendirmeler
+      const m = (url.searchParams.get('m') || '').trim().slice(0, 80), K = await katalogOku(env), L = [];
+      const bil = (s) => { const k = Object.hasOwn(K, s) ? K[s] : null, b = Object.hasOwn(BASE.urun, s) ? BASE.urun[s] : null; return { ad: (k && k.ad) || (b && b[0]) || '', marka: (k && k.marka) || (b && b[1]) || '', gizli: !!(k && k.aktif === false) }; };
+      const SY = {}; // sitede yazılıp onaylanan yorumlar (KV "yorum-urun:<slug>")
+      if (m && env.SIPARIS) { let c; const ad = []; do { const r = await env.SIPARIS.list({ prefix: 'yorum-urun:', cursor: c }); ad.push(...r.keys.map((x) => x.name.slice(11))); c = r.list_complete ? null : r.cursor; } while (c);
+        await Promise.all(ad.filter((s) => bil(s).marka === m).map(async (s) => { SY[s] = await urunYorumlari(env, s); })); }
+      if (m) for (const s of new Set([...Object.keys(URUN_PARCA.YALL || {}), ...Object.keys(SY)])) { const u = bil(s); if (u.marka === m && !u.gizli) for (const r of [...(SY[s] || []), ...((URUN_PARCA.YALL || {})[s] || [])]) if (r && r.y) L.push({ y: r.y, m: r.m || '', k: r.k || '', t: r.t || '', s, u: u.ad }); }
+      L.sort((a, b) => String(b.t).localeCompare(String(a.t)));
+      const ort = L.length ? Math.round(L.reduce((t, r) => t + r.y, 0) / L.length * 10) / 10 : 0;
+      return new Response(JSON.stringify({ n: L.length, ort, yildiz: [5, 4, 3, 2, 1].map((y) => L.filter((r) => r.y === y).length), yorumlar: L.filter((r) => r.m.trim()).slice(0, 120) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
+    }
     if (p === '/google-urunler.xml') return new Response(merchantAkisi(BASE, await katalogOku(env), URUNLER), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800', 'X-Robots-Tag': 'noindex' } }); // Google Merchant Center akışı
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
     // Yönetim paneli: tohumexpress.com/yonetim (şifreli giriş)

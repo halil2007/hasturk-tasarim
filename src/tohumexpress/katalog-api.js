@@ -70,7 +70,7 @@ export function urunDisa(slug, BASE, K, detay) {
   const variants = S ? S.map((x) => satir(x, false)) : [satir({ id: c.id || kim.id, sku: c.sku ?? kim.sku, barkod: c.barkod ?? kim.barkod, fiyat: c.fiyat ?? (b ? b[2] : null), eski: c.eski !== undefined ? c.eski : (b ? b[3] : null), stok: c.stok ?? null, var: b ? !!b[4] : false }, true)];
   return {
     product_id: c.urun_id || kim.urun_id || (S && S[0] && BASE.kimlik[slug + '|' + S[0].deger] || {}).urun_id || null,
-    slug, name: ad, brand: marka, category: c.kategori || null, active: aktif, image: resim(img), tax_rate: kdvOrani(slug, BASE, K), tax_rate_set: c.kdv != null,
+    slug, name: ad, brand: marka, category: c.kategori || null, subcategories: c.alt || [], active: aktif, image: resim(img), tax_rate: kdvOrani(slug, BASE, K), tax_rate_set: c.kdv != null,
     url: 'https://tohumexpress.com/' + slug, variant_type: S ? (c.secenekTip || (BASE.vary[slug] && BASE.vary[slug].t) || 'Paket boyutu') : null,
     bundle: paket ? paket.map(([k, n]) => ({ product: k, quantity: n })) : null,
     variants, updated_at: c.guncelleme || null,
@@ -110,6 +110,7 @@ function alanlariUygula(c, v, BASE, slug, K) {
   if (v.bundle !== undefined) { const p = paketOku(v.bundle, slug, BASE, K); if (p.hata) return p.hata; if (p.paket.length && (v.variants || secenekler(slug, BASE, c))) return "seçenekli ürün paket olamaz; her seçenek için ayrı paket ürünü açın"; c.paket = p.paket; }
   if (v.tax_rate !== undefined) { if (v.tax_rate === null) delete c.kdv; else { const k = Number(v.tax_rate); if (!KDV_ORANLARI.includes(k)) return 'tax_rate şunlardan biri olmalı: ' + KDV_ORANLARI.join(', '); c.kdv = k; } }
   if (v.category !== undefined) { if (!KATEGORILER.includes(v.category)) return 'category şunlardan biri olmalı: ' + KATEGORILER.join(', '); c.kategori = v.category; }
+  if (v.subcategories !== undefined) { if (!Array.isArray(v.subcategories) || v.subcategories.some((x) => typeof x !== 'string' || !x.trim() || x.length > 80)) return 'subcategories alt kategori adlarından oluşan bir dizi olmalı'; c.alt = [...new Set(v.subcategories.map((x) => x.trim()))].slice(0, 10); }
   if (v.description !== undefined) c.aciklama = temizHtml(v.description);
   if (v.meta_title !== undefined) c.metab = String(v.meta_title || '').trim().slice(0, 120);
   if (v.meta_description !== undefined) c.meta = String(v.meta_description || '').trim().slice(0, 320);

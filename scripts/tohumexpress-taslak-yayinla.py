@@ -214,7 +214,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
-            h = ikas_cevir(temiz(h))
+            h = alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h)))))
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -362,6 +362,48 @@ def yorum_ekle(P):
             var.extend(r for r in L if not (r.get('m') and r['m'].strip() in metin))
             var.sort(key=lambda r: str(r.get('t') or ''), reverse=True)
     return P
+
+# Kategori kartlarındaki "★ 5 · 4 değerlendirme" satırı YC sabitinden gelir (slug → [adet, ortalama]).
+# Sonradan eklenen ürünlerin yorumları (yorumlar-ek.json ya da başka sitenin yorum dosyası) buraya da işlenir.
+def yc_ekle(h, Y=None):
+    if Y is None:
+        f = os.path.join(VERI, 'yorumlar-ek.json')
+        Y = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    i = h.find('const YC = ')
+    if i < 0 or not Y: return h
+    i += len('const YC = ')
+    YC, j = json.JSONDecoder().raw_decode(h, i)
+    for s, L in Y.items():
+        P = [r['y'] for r in L if r.get('y')]
+        if P and s not in YC: YC[s] = [len(P), round(sum(P) / len(P), 1)]
+    return h[:i] + json.dumps(YC, ensure_ascii=False) + h[j:]
+
+# Marka sayfası (/kategori?m=<marka>): ürünlerin altında o markanın tüm ürünlerine yapılmış değerlendirmeler (Worker: /marka-yorumlari)
+MARKA_YORUM = """<style>
+#mYor{margin:56px auto 10px}#mYor>.muted{color:var(--muted)}#mYor h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 6px;color:var(--g-dd)}#mYor .oz{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;background:var(--g-s,#f2f6f3);border-radius:18px;padding:18px 22px;margin:14px 0 18px}
+#mYor .op b{font-size:40px;line-height:1;color:var(--g-dd);display:block}#mYor .op span{color:#f5a623;letter-spacing:2px}#mYor .op small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+#mYor .cb{flex:0 1 460px;min-width:220px;display:grid;gap:5px}#mYor .cb div{display:grid;grid-template-columns:34px 1fr 34px;gap:8px;align-items:center;font-size:13px;color:var(--muted)}#mYor .cb i{display:block;height:7px;border-radius:9px;background:#e4e8e5;overflow:hidden}#mYor .cb i em{display:block;height:100%;background:#f5a623}
+#mYor .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}#mYor .yr{border:1px solid var(--line,#e3e7e4);border-radius:16px;padding:16px 18px;background:#fff}#mYor .yr .st{color:#f5a623;letter-spacing:1px;font-size:14px}#mYor .yr p{margin:8px 0 10px;color:#2a3442;line-height:1.55;font-size:14.5px}#mYor .yr small{color:var(--muted);font-size:12.5px}#mYor .yr a{color:var(--g-d,#1d5b3a);font-weight:600;text-decoration:none}
+#mYor .dh{margin-top:16px;border:1px solid var(--line,#e3e7e4);background:#fff;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;color:var(--g-dd)}
+</style>
+<script>
+(function(){var Q=(new URLSearchParams(location.search).get('m')||'').trim();if(!Q)return;
+fetch('/marka-yorumlari?m='+encodeURIComponent(Q)).then(function(r){return r.json()}).then(function(d){if(!d||!d.n)return;
+var e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var yz=function(n){return'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)};
+var cb=d.yildiz.map(function(c,i){return'<div><span>'+(5-i)+' ★</span><i><em style="width:'+Math.round(c/d.n*100)+'%"></em></i><span>'+c+'</span></div>'}).join('');
+var kart=function(r){var t=r.t?new Date(r.t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'';return'<div class="yr"><div class="st">'+yz(r.y)+'</div><p>'+e(r.m)+'</p><small>'+e(r.k||'Müşteri')+(t?' · '+t:'')+'<br><a href="/'+e(r.s)+'">'+e(r.u)+'</a></small></div>'};
+var s=document.createElement('section');s.id='mYor';s.className='wrap';
+s.innerHTML='<h2 class="serif">'+e(Q)+' yorumları</h2><div class="muted">'+e(Q)+' ürünlerini alan müşterilerimizin değerlendirmeleri.</div><div class="oz"><div class="op"><b>'+d.ort.toLocaleString('tr-TR',{minimumFractionDigits:1})+'</b><span>'+yz(Math.round(d.ort))+'</span><small>'+d.n+' değerlendirme</small></div><div class="cb">'+cb+'</div></div><div class="ls"></div>';
+var ls=s.querySelector('.ls'),N=12,goster=function(){ls.innerHTML=d.yorumlar.slice(0,N).map(kart).join('');var b=s.querySelector('.dh');if(N<d.yorumlar.length){if(!b){b=document.createElement('button');b.className='dh';b.type='button';b.onclick=function(){N+=12;goster()};s.appendChild(b)}b.textContent='Daha fazla yorum göster ('+(d.yorumlar.length-N)+')'}else if(b)b.remove()};goster();
+var f=document.querySelector('footer');f?f.parentNode.insertBefore(s,f):document.body.appendChild(s)}).catch(function(){})})();
+</script>"""
+# Alt bilgi: telefonda ".wrap{padding:0 16px}" kuralı sütunların üst/alt boşluğunu sıfırlıyordu; ayırıcı çizgi son satıra yapışıyordu
+def alt_bilgi_duzelt(h):
+    return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style></head>', 1) if 'class="wrap fgrid"' in h else h
+
+def marka_yorum(h):
+    return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
 
 def worker_kodu():
     U = urunler()

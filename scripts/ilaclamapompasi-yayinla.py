@@ -35,6 +35,8 @@ def moduller(hedef):
         s = s.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('TohumExpress', 'IlaclamaPompasi')
         if f.endswith('gorsel.js'):  # ürün görselleri Tohum Express deposunda; burada yoksa oradan verilir
             s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);", "const eski = 'https://tohumexpress.com' + p;")
+        if f.endswith('katalog-api.js'):  # bu sitede tek ana kategori var
+            s = s.replace("export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'];", "export const KATEGORILER = ['pompa'];")
         if f.endswith('worker.js'):
             s = s.replace("url.searchParams.get('k') || 'toprak'", "url.searchParams.get('k') || 'pompa'")
             # Ana sayfa da tüm pompalar listesidir: altına kategori bilgi metni ve SSS gelir (başlık ve kanonik adres ana sayfanınki kalır)
@@ -140,8 +142,11 @@ def metin_cevir(h):
 def sayfa_cevir(h, f):
     h = TE.ekipman_sayfa(h, 'tohumexpress-' + ('kategori' if f == 'ana-sayfa' else f) + '.html')  # çoklu alt kategori desteği (ALTM) burada eklenir
     h = TE.hizli_sayfa(TE.kalici_sepet(h))
+    if f == 'kategori':  # kendi adresli alt kategori sayfaları (/akulu-ilaclama-pompalari…): sayfa betiği k ve alt değerlerini adresten okur
+        ipq = 'function __ipq(){var A=' + json.dumps({v: k for k, v in ADRES.items()}, ensure_ascii=False) + ',p=location.pathname.replace(/\\/+$/,""),q=new URLSearchParams(location.search);if(A[p]&&!q.get("alt")){q.set("k","pompa");q.set("alt",A[p])}return q.toString()}'
+        h = h.replace('new URLSearchParams(location.search)', 'new URLSearchParams(__ipq())').replace('<head>', '<head><script>' + ipq + '</script>', 1)
     for a, b in RENK.items(): h = h.replace(a, b)
-    h = h.replace('</head>', '<style>header.top .bar .logo{width:240px!important}header.top .bar .logo img,.pan .bas img,footer .logo img,footer .flogo img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:left center;transform:none!important}</style></head>', 1)
+    h = h.replace('</head>', '<style>@media (min-width:861px){header.top .bar .logo{width:240px!important}}@media (max-width:860px){header.top .bar .logo{width:150px!important;height:46px!important;flex:0 1 auto;min-width:0}}header.top .bar .logo img,.pan .bas img,footer .logo img,footer .flogo img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:left center;transform:none!important}</style></head>', 1)
     h = h.replace('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
     # Menüler
     h = re.sub(r'<nav class="ust-nav".*?</nav>', menu_html(), h, count=1, flags=re.S)
@@ -196,6 +201,41 @@ def gorseller(out):
             c.paste(im, (i * w + (w - im.width) // 2, (320 - im.height) // 2))
         out['/tohumexpress-foto/ip-' + s + '.webp'] = out['/tohumexpress-foto/ip-k-' + s + '.webp']
 
+# Ürün Bul (üstteki arama düğmesi): Tohum Express'in arama penceresi verisinden yalnız pompalar; kategoriler bu sitenin dört başlığı
+def urunbul(out):
+    d = os.path.join(TE.TASLAK, 'tohumexpress-urunbul')
+    if not os.path.isdir(d): return
+    U = json.load(open(os.path.join(V, 'urunler.json'), encoding='utf-8'))
+    P = json.load(open(os.path.join(d, 'products.json'), encoding='utf-8'))
+    kid = {a: 'ip-' + s for a, _, s in [(a, None, s) for a, s, _ in KAT]}
+    kg = {'manuel': 'ip-k-manuel', 'akulu': 'ip-k-akulu', 'eltipi': 'ip-k-eltipi', 'yedek': 'ip-k-yedek'}
+    I = []
+    for i in P['items']:
+        if i['id'] not in U: continue
+        i = dict(i); i['c'] = [kid[a] for a in U[i['id']]['alt'] if a in kid] or ['ip-pompa']
+        if 'litolan' in i['id']: i['st'] = 0
+        I.append(i)
+    sayi = {k: sum(k in i['c'] for i in I) for k in kid.values()}
+    cats = [{'id': 'ip-pompa', 'n': 'İlaçlama Pompaları', 's': 'kategori?k=pompa', 'k': len(I), 'img': 'https://' + ALAN + '/tohumexpress-foto/ip-k-manuel.webp'}]
+    cats += [{'id': kid[a], 'n': a, 's': ADRES[a].lstrip('/'), 'k': sayi[kid[a]], 'img': 'https://' + ALAN + '/tohumexpress-foto/' + kg[s] + '.webp', 'p': 'ip-pompa'} for a, s, _ in KAT]
+    c = dict(P['config'])
+    c.update({'placeholder': 'Pompa, marka, litre ya da yedek parça ara',
+              'popular': ['akülü pompa', '20 litre', 'el tipi', 'uzman', 'delta', 'hortum', 'ilposan', '16 litre'],
+              'featured': [{'category': a, 'img': 'https://' + ALAN + '/tohumexpress-foto/' + kg[s] + '.webp'} for a, s, _ in KAT],
+              'categoryOrder': [a for a, _, _ in KAT], 'categoryLast': [], 'crossSell': [],
+              'pages': [{'title': 'Hakkımızda', 'url': '/hakkimizda'}, {'title': 'İletişim', 'url': '/iletisim'}, {'title': 'Teslimat ve iade koşulları', 'url': '/teslimat-ve-iade'}],
+              'colors': {'primary': '#0b4a9a', 'dark': '#062a58', 'accent': '#1f8a3a', 'soft': '#eaf1fb', 'hover': '#d8e5f7', 'light': '#cfe0f5', 'light2': '#b3cdee', 'dash': '#8fb3e2', 'bg': '#f4f7fb', 'line': '#e2e7ef'}})
+    c['synonyms'] = dict(c.get('synonyms') or {}, **{'sarjli': ['akulu'], 'akulu': ['sarjli'], 'pulverizator': ['pompa', 'pulverizatoru'], 'ilac': ['ilaclama'], 'sprey': ['puskurtucu'], 'puskurtucu': ['sprey'], 'lt': ['litre'], 'litre': ['lt']})
+    P2 = dict(P, n=len(I), config=c, cats=cats, items=I)
+    M = json.load(open(os.path.join(d, 'menu.json'), encoding='utf-8')); M2 = dict(M, n=len(I), config=c, cats=cats)
+    cev = lambda s: TE.ikas_cevir(s).replace('tohumexpress.com', ALAN).replace('Tohum Express', AD)
+    J = lambda o: cev(json.dumps(o, ensure_ascii=False)).replace('"https://' + ALAN + '/', '"/')  # görseller göreli: önizleme adresinde de açılır
+    out['/urunbul/pm-search.js'] = [TE.TUR['.js'], 0, open(os.path.join(KOK, 'public', 'pm-search.js'), encoding='utf-8').read()]
+    out['/urunbul/products.json'] = [TE.TUR['.json'], 0, J(P2)]
+    out['/urunbul/menu.json'] = [TE.TUR['.json'], 0, J(M2)]
+    out['/urunbul/yorumlar.json'] = [TE.TUR['.json'], 0, '{}']
+    out['/urunbul/kopru.js'] = [TE.TUR['.js'], 0, cev(open(os.path.join(d, 'kopru.js'), encoding='utf-8').read())]
+
 def dosyalar():
     out = {}
     for f in SAYFALAR + ['ana-sayfa']:
@@ -203,7 +243,8 @@ def dosyalar():
         h = open(os.path.join(TE.TASLAK, 'tohumexpress-' + kaynak + '.html'), encoding='utf-8').read()
         if kaynak == 'urun': h = TE.urun_sayfasi_ayir(h); h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)
         h = TE.ikas_cevir(TE.temiz(h))
-        if f not in ('panel', 'eposta-sablonlari', 'eposta-yorum'): h = sayfa_cevir(h, f)
+        if f not in ('panel', 'eposta-sablonlari', 'eposta-yorum'):
+            h = TE.yc_ekle(TE.alt_bilgi_duzelt(TE.marka_yorum(sayfa_cevir(h, f))), json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
@@ -216,6 +257,7 @@ def dosyalar():
         if f == 'hakkimizda': h = hakkimizda(h)
         out['/tohumexpress-' + f + '.html'] = [TE.TUR['.html'], 0, h]
     gorseller(out)
+    urunbul(out)
     TE.ortak_veri(out)
     return out
 
