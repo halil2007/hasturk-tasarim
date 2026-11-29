@@ -1,206 +1,122 @@
 {
- "sogan-zararlilari-tirips-sogan-sinegi-ve-yaprak-belirtileri": [
+ "monstera-topragi-karisim-ph-ve-drenaj-onerileri": [],
+ "kaktus-topragi-karisim-ph-ve-drenaj-onerileri": [],
+ "aloe-vera-cogaltma-yavru-ayirma-ve-saksiya-alma": [],
+ "orkide-topragi-kabuk-karisimi-ve-sphagnum-yosunu": [],
+ "havuc-saksida-yetistirme-derinlik-secim-ve-sulama": [
   {
-   "id": "wc:156626151",
-   "baslik": "Thrips on pepper flower.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Thrips_on_pepper_flower.jpg/500px-Thrips_on_pepper_flower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:102854509",
+   "baslik": "Carrot cake in closed container.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Carrot_cake_in_closed_container.jpg/500px-Carrot_cake_in_closed_container.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 2272
+  },
+  {
+   "id": "wc:102854508",
+   "baslik": "Carrot cake after opening container.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Carrot_cake_after_opening_container.jpg/500px-Carrot_cake_after_opening_container.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 2272
+  },
+  {
+   "id": "wc:63786406",
+   "baslik": "David Revoy - Pepper&Carrot - October Ink Artworks 2017 (week 3) - Flithy.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/David_Revoy_-_Pepper%26Carrot_-_October_Ink_Artworks_2017_%28week_3%29_-_Flithy.jpg/500px-David_Revoy_-_Pepper%26Carrot_-_October_Ink_Artworks_2017_%28week_3%29_-_Flithy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 4.0",
-   "en": 4000
+   "en": 3339
   },
   {
-   "id": "wc:133106931",
-   "baslik": "Knollenfenchel Thripse-1-DLR-NW--R-Wahl.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Knollenfenchel_Thripse-1-DLR-NW--R-Wahl.jpg/500px-Knollenfenchel_Thripse-1-DLR-NW--R-Wahl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 1712
+   "id": "wc:66921271",
+   "baslik": "David Revoy - Pepper&Carrot - October Ink Artworks 2017 (week 2) - Fierce.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/David_Revoy_-_Pepper%26Carrot_-_October_Ink_Artworks_2017_%28week_2%29_-_Fierce.jpg/500px-David_Revoy_-_Pepper%26Carrot_-_October_Ink_Artworks_2017_%28week_2%29_-_Fierce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
+   "en": 3972
   },
   {
-   "id": "wc:143676598",
-   "baslik": "Kladothrips eusocial gall-former.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Kladothrips_eusocial_gall-former.jpg/500px-Kladothrips_eusocial_gall-former.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 1335
-  },
-  {
-   "id": "wc:11345495",
-   "baslik": "Delia antiqua maggots at Allium porrum , uienvlieg maden op prei (1).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Delia_antiqua_maggots_at_Allium_porrum_%2C_uienvlieg_maden_op_prei_%281%29.jpg/500px-Delia_antiqua_maggots_at_Allium_porrum_%2C_uienvlieg_maden_op_prei_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3264
-  },
-  {
-   "id": "wc:11345482",
-   "baslik": "Delia antiqua maggots at Allium porrum , uienvlieg maden op prei.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Delia_antiqua_maggots_at_Allium_porrum_%2C_uienvlieg_maden_op_prei.jpg/500px-Delia_antiqua_maggots_at_Allium_porrum_%2C_uienvlieg_maden_op_prei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3264
-  }
- ],
- "misir-hastaliklari-is-mantari-yaprak-lekesi-ve-pas": [
-  {
-   "id": "wc:74100009",
-   "baslik": "Corn smut - Ustilago maydis (44884864861).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Corn_smut_-_Ustilago_maydis_%2844884864861%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2844884864861%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:74100003",
-   "baslik": "Corn smut - Ustilago maydis (43972901855).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Corn_smut_-_Ustilago_maydis_%2843972901855%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2843972901855%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:74100002",
-   "baslik": "Corn smut - Ustilago maydis (44884865461).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Corn_smut_-_Ustilago_maydis_%2844884865461%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2844884865461%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:74100007",
-   "baslik": "Corn smut - Ustilago maydis (43972900765).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Corn_smut_-_Ustilago_maydis_%2843972900765%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2843972900765%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:74099901",
-   "baslik": "Corn smut - Ustilago maydis (29919666167).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Corn_smut_-_Ustilago_maydis_%2829919666167%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2829919666167%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:74099898",
-   "baslik": "Corn smut - Ustilago maydis (29919628867).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Corn_smut_-_Ustilago_maydis_%2829919628867%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2829919628867%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:74099910",
-   "baslik": "Corn smut - Ustilago maydis (44806205312).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Corn_smut_-_Ustilago_maydis_%2844806205312%29.jpg/500px-Corn_smut_-_Ustilago_maydis_%2844806205312%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:63552481",
-   "baslik": "Ruhr-Uni Bochum 10.09.2017 Corn smut - Ustilago maydis (37562230946).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Ruhr-Uni_Bochum_10.09.2017_Corn_smut_-_Ustilago_maydis_%2837562230946%29.jpg/500px-Ruhr-Uni_Bochum_10.09.2017_Corn_smut_-_Ustilago_maydis_%2837562230946%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  }
- ],
- "marul-zararlilari-yaprak-biti-sümüklü-böcek-ve-kesici-kurt": [
-  {
-   "id": "wc:24541260",
-   "baslik": "Lettuce aphid.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Lettuce_aphid.jpg/500px-Lettuce_aphid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 2700
-  },
-  {
-   "id": "wc:19035653",
-   "baslik": "Iceberg lettuce, my kitchen garden, Gurgaon,Haryana,India.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Iceberg_lettuce%2C_my_kitchen_garden%2C_Gurgaon%2CHaryana%2CIndia.jpg/500px-Iceberg_lettuce%2C_my_kitchen_garden%2C_Gurgaon%2CHaryana%2CIndia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:9674556",
+   "baslik": "Big Carrot courtyard.JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_Carrot_courtyard.JPG/500px-Big_Carrot_courtyard.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 3.0",
    "en": 4000
   },
   {
-   "id": "wc:196231773",
-   "baslik": "Pemphigus bursarius (Aphididae) (Lettuce root aphid) - (gall), Arnhem, the Netherlands.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Pemphigus_bursarius_%28Aphididae%29_%28Lettuce_root_aphid%29_-_%28gall%29%2C_Arnhem%2C_the_Netherlands.jpg/500px-Pemphigus_bursarius_%28Aphididae%29_%28Lettuce_root_aphid%29_-_%28gall%29%2C_Arnhem%2C_the_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0",
-   "en": 1000
+   "id": "wc:199975548",
+   "baslik": "DSCF0614 Vibrant ripe tomatoes and fresh carrots piled in pink market baskets glowing under bright market lights.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/DSCF0614_Vibrant_ripe_tomatoes_and_fresh_carrots_piled_in_pink_market_baskets_glowing_under_bright_market_lights.jpg/500px-DSCF0614_Vibrant_ripe_tomatoes_and_fresh_carrots_piled_in_pink_market_baskets_glowing_under_bright_market_lights.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 6240
   },
   {
-   "id": "wc:196231714",
-   "baslik": "Pemphigus bursarius (Aphididae) (Lettuce root aphid) - (gall), Arnhem, the Netherlands - 2.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pemphigus_bursarius_%28Aphididae%29_%28Lettuce_root_aphid%29_-_%28gall%29%2C_Arnhem%2C_the_Netherlands_-_2.jpg/500px-Pemphigus_bursarius_%28Aphididae%29_%28Lettuce_root_aphid%29_-_%28gall%29%2C_Arnhem%2C_the_Netherlands_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 3.0",
-   "en": 1000
+   "id": "wc:196789445",
+   "baslik": "Savory vegetable casserole layered with carrots, peas, and creamy topping served in a glass dish on a wooden table.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Savory_vegetable_casserole_layered_with_carrots%2C_peas%2C_and_creamy_topping_served_in_a_glass_dish_on_a_wooden_table.jpg/500px-Savory_vegetable_casserole_layered_with_carrots%2C_peas%2C_and_creamy_topping_served_in_a_glass_dish_on_a_wooden_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 6016
   },
   {
-   "id": "wc:51606034",
-   "baslik": "Water lettuce (414658366).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Water_lettuce_%28414658366%29.jpg/500px-Water_lettuce_%28414658366%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 2816
-  },
-  {
-   "id": "wc:112665629",
-   "baslik": "Lettuce bacterial blight (5684793492).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Lettuce_bacterial_blight_%285684793492%29.jpg/500px-Lettuce_bacterial_blight_%285684793492%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 2048
-  },
-  {
-   "id": "wc:112666455",
-   "baslik": "Water lettuce (Pistia stratiotes) Bacterial leaf blight (43191179472).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Water_lettuce_%28Pistia_stratiotes%29_Bacterial_leaf_blight_%2843191179472%29.jpg/500px-Water_lettuce_%28Pistia_stratiotes%29_Bacterial_leaf_blight_%2843191179472%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 5184
-  },
-  {
-   "id": "wc:112666450",
-   "baslik": "Water lettuce (Pistia stratiotes) Bacterial leaf blight (42103269135).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Water_lettuce_%28Pistia_stratiotes%29_Bacterial_leaf_blight_%2842103269135%29.jpg/500px-Water_lettuce_%28Pistia_stratiotes%29_Bacterial_leaf_blight_%2842103269135%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 4065
+   "id": "wc:195989329",
+   "baslik": "DZ3 0607 A colorful salad bar lined with fresh toppings - cherry tomatoes shredded carrots corn croutons lettuce and an array of vibrant garnishes ready to build the perfect bowl.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/DZ3_0607_A_colorful_salad_bar_lined_with_fresh_toppings_-_cherry_tomatoes_shredded_carrots_corn_croutons_lettuce_and_an_array_of_vibrant_garnishes_ready_to_build_the_perfect_bowl.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5568
   }
  ],
- "lahana-hasat-zamani-bas-sikligi-yaprak-yarigi-ve-bekleme": [
+ "sogan-tohumundan-fide-yetistirme-ekim-zamani-ve-dikim": [
   {
-   "id": "wc:196371013",
-   "baslik": "Cabbage-farming in Atok, Benguet.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Cabbage-farming_in_Atok%2C_Benguet.jpg/500px-Cabbage-farming_in_Atok%2C_Benguet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2048
+   "id": "wc:30788212",
+   "baslik": "Onion seedlings.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Onion_seedlings.jpg/500px-Onion_seedlings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 2424
   },
   {
-   "id": "wc:61123658",
-   "baslik": "Filoma-Kohl vor der Ernte.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Filoma-Kohl_vor_der_Ernte.jpg/500px-Filoma-Kohl_vor_der_Ernte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:46578732",
+   "baslik": "Small onion, produce of T.Kalathur.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Small_onion%2C_produce_of_T.Kalathur.jpg/500px-Small_onion%2C_produce_of_T.Kalathur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
+   "en": 3264
+  },
+  {
+   "id": "wc:150318230",
+   "baslik": "White onion bulb sprouting2.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/White_onion_bulb_sprouting2.jpg/500px-White_onion_bulb_sprouting2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 2702
+  },
+  {
+   "id": "wc:146177075",
+   "baslik": "Zwiebel Bund Keimlinge-Frostschaden-JS.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Zwiebel_Bund_Keimlinge-Frostschaden-JS.jpg/500px-Zwiebel_Bund_Keimlinge-Frostschaden-JS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 4.0",
    "en": 4608
   },
   {
-   "id": "wc:115136475",
-   "baslik": "Munch - The Man in the Cabbage Field, 1943, MM.M.00546.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Munch_-_The_Man_in_the_Cabbage_Field%2C_1943%2C_MM.M.00546.jpg/500px-Munch_-_The_Man_in_the_Cabbage_Field%2C_1943%2C_MM.M.00546.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 3500
+   "id": "wc:64389981",
+   "baslik": "Irrigating seedlings.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Irrigating_seedlings.jpg/500px-Irrigating_seedlings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4864
   },
   {
-   "id": "wc:189546648",
-   "baslik": "Munch - The Man in the Cabbage Field, 1943, MM.M.00546 (cropped).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Munch_-_The_Man_in_the_Cabbage_Field%2C_1943%2C_MM.M.00546_%28cropped%29.jpg/500px-Munch_-_The_Man_in_the_Cabbage_Field%2C_1943%2C_MM.M.00546_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 3320
+   "id": "wc:25220902",
+   "baslik": "Onions in the greenhouse (5630796833).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Onions_in_the_greenhouse_%285630796833%29.jpg/500px-Onions_in_the_greenhouse_%285630796833%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 4256
   },
   {
-   "id": "wc:68284129",
-   "baslik": "Child of a migratory farm laborer in the field during the harvest of the community center's cabbage crop, FSA labor camp, Tex. LCCN2017877660.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Child_of_a_migratory_farm_laborer_in_the_field_during_the_harvest_of_the_community_center%27s_cabbage_crop%2C_FSA_labor_camp%2C_Tex._LCCN2017877660.jpg/500px-Child_of_a_migratory_farm_laborer_in_the_field_during_the_harvest_of_the_community_center%27s_cabbage_crop%2C_FSA_labor_camp%2C_Tex._LCCN2017877660.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 4827
+   "id": "wc:142016274",
+   "baslik": "Allium cepa Torunianka 2023-02-25 1082.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Allium_cepa_Torunianka_2023-02-25_1082.jpg/500px-Allium_cepa_Torunianka_2023-02-25_1082.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1644
   },
   {
-   "id": "wc:5046979",
-   "baslik": "Hedwigenkoog kohlfeld frisch beerntet weiter.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Hedwigenkoog_kohlfeld_frisch_beerntet_weiter.JPG/500px-Hedwigenkoog_kohlfeld_frisch_beerntet_weiter.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 3072
-  },
-  {
-   "id": "wc:5046959",
-   "baslik": "Hedwigenkoog kohlfeld frisch beerntet closeup.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Hedwigenkoog_kohlfeld_frisch_beerntet_closeup.JPG/500px-Hedwigenkoog_kohlfeld_frisch_beerntet_closeup.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 3072
+   "id": "wc:142016275",
+   "baslik": "Allium cepa Torunianka 2023-02-25 1088.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Allium_cepa_Torunianka_2023-02-25_1088.jpg/500px-Allium_cepa_Torunianka_2023-02-25_1088.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1386
   }
  ]
 }
