@@ -234,5 +234,49 @@
     "cevap": "Fide ilk gerçek yapraklarını çıkarıp kökleri gözdeki toprağı sardığında şaşırtılır. Göz kenarından nazikçe itildiğinde kök topu dağılmadan çıkıyorsa fide hazırdır."
    }
   ]
+ },
+ "ekipman": {
+  "baslik": "Bahçe ekipmanı seçimi hakkında",
+  "html": "<p><strong>Bahçe ekipmanları</strong>, bitki bakımında elle yapılan işlerin aletleridir: sıvı uygulamak için <strong>ilaçlama pompaları</strong>, toprağı işlemek, dikim yapmak ve budamak için <strong>bahçe el aletleri</strong>, sınır çizmek için çim ve çiçek ayırıcılar, sulama için hortum ve tabancalar. Doğru alet, işin ölçeğine ve tekrar sıklığına göre seçilir; balkon ile meyve bahçesinin ihtiyacı aynı değildir.</p>\n<h2>Hangi iş için hangi ekipman?</h2>\n<table><tr><th>İş</th><th>Ekipman</th><th>Seçerken bakılacak nokta</th></tr><tr><td>Saksıda yaprak nemlendirme, sıvı gübre</td><td>0,5–2 litrelik el tipi pompa</td><td>Sis ve jet ayarı olan uç</td></tr><tr><td>Küçük ve orta bahçede ilaçlama</td><td>5–10 litrelik basınçlı, omuz askılı pompa</td><td>Emniyet valfi, askı</td></tr><tr><td>Bağ, meyvelik, tarla</td><td>16–20 litrelik manuel ya da akülü sırt pompası</td><td>Sırt kayışı, nozul seti, akü süresi</td></tr><tr><td>Toprak kabartma, ot temizliği</td><td>El çapası, el tırmığı, ot sökme aleti</td><td>Ağız genişliği, sap boyu</td></tr><tr><td>Fide ve soğan dikimi</td><td>Fide dikme ve soğan ekme aleti</td><td>Çukur çapı ve derinliği</td></tr><tr><td>Dal kesimi, çit şekillendirme</td><td>Budama makası, kalın dal makası, testere, çit makası</td><td>Kesilebilecek dal çapı</td></tr><tr><td>Çim ile tarhı ayırma</td><td>Plastik kenar çiti, esnek çim ayırıcı</td><td>Bant yüksekliği ve rulo uzunluğu</td></tr><tr><td>Hortumla sulama</td><td>Bahçe hortumu, sulama tabancası</td><td>Musluğa uzaklık, akış modu</td></tr></table>\n<h2>İlaçlama pompasında kapasite ve çalışma tipi</h2>\n<p>Depo büyüdükçe dolum sayısı azalır ama taşınan yük artar. Birkaç saksı için 2 litre yeterlidir; birkaç yatak ya da birkaç ağaç için 5–10 litre, sıra sıra ağaç ya da tarla için 16–20 litre düşünülür. Manuel pompada basınç pistonla ya da yan kolla elle verilir ve şarj beklemez. Akülü pompada basıncı motor üretir; uzun uygulamada kol yorgunluğu olmaz ve püskürtme daha sabit kalır.</p>\n<h2>Ekipmanın ömrünü uzatan alışkanlıklar</h2>\n<ul><li>Pompayı her kullanımdan sonra boşaltın, temiz suyla çalkalayın ve memeden temiz su geçirin.</li><li>Herbisit uygulanan pompayı mümkünse sebze ve meyve ilaçlamasında kullanmayın.</li><li>Çatlayan hortum, kırılan çubuk ya da damlatan tetik için pompanın tamamını değil, uyumlu yedek parçayı değiştirin.</li><li>El aletlerinin toprağını silip kuru yerde saklayın; makasların bıçaklarındaki özsuyunu kurumadan temizleyip menteşeyi yağlayın.</li><li>Hortumu kış gelmeden içindeki suyu boşaltarak donmayan bir yere kaldırın.</li></ul>\n<p>Balkonda başlayan biri için el tipi bir sprey, bir el küreği ve bir el çapası çoğu işi karşılar; bahçe büyüdükçe liste genişletilir. Gruplara ayrı ayrı bakmak için <a href=\"/kategori?k=ekipman&amp;alt=%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">İlaçlama Pompaları</a> ve <a href=\"/kategori?k=ekipman&amp;alt=Bah%C3%A7e%20El%20Aletleri\">Bahçe El Aletleri</a> sayfalarını kullanabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Bahçe için kaç litrelik ilaçlama pompası almalıyım?",
+    "cevap": "Balkon ve birkaç saksı için 0,5–2 litre, küçük ve orta hobi bahçesi için 5–10 litre, bağ, meyve bahçesi ve tarla için 16–20 litrelik sırt pompası uygundur. Dolum sıklığı ile sırtta taşınan yük arasında denge kurulur."
+   },
+   {
+    "soru": "Manuel pompa mı akülü pompa mı daha uygun?",
+    "cevap": "Kısa ve seyrek uygulamalarda manuel pompa yeterlidir ve şarj gerektirmez. Uzun süren, sık tekrarlanan ilaçlamalarda akülü pompa kol yorgunluğunu ortadan kaldırır ve basıncı sabit tutar."
+   },
+   {
+    "soru": "Yeni başlayan biri hangi el aletleriyle başlamalı?",
+    "cevap": "Saksı ve küçük bahçe için el küreği, el tırmığı ya da el çapası ve bir ot sökme aleti temel işlerin çoğunu karşılar. Fide dikimi sıksa fide dikme aleti, ağaç varsa budama makası eklenir."
+   },
+   {
+    "soru": "İlaçlama pompası kullandıktan sonra nasıl temizlenir?",
+    "cevap": "Depo boşaltılır, temiz suyla birkaç kez çalkalanır ve memeden temiz su püskürtülerek hat durulanır. Böylece uçta kalıntı birikmez, contalar ve tetik daha uzun süre sağlıklı çalışır."
+   }
+  ]
+ },
+ "hasere": {
+  "baslik": "Halk sağlığı ürünlerini güvenli kullanmak hakkında",
+  "html": "<p><strong>Halk sağlığı ürünleri</strong>, ev, iş yeri, bahçe ve hayvan barınaklarında görülen böcek, sinek, kene, akar ve kemirgenlere karşı kullanılan <strong>biyosidal ürünlerdir</strong>. Tarım ilacından farklı olarak bitkiyi değil, insanın yaşadığı alanı korumaya yöneliktir. Doğru ürün, zararlının türüne, uygulanacak alana ve ürünün formuna göre seçilir; her ürün yalnızca etiketinde yazan amaç ve yöntemle kullanılır.</p>\n<h2>Ürün formları ve kullanım biçimleri</h2>\n<table><tr><th>Form</th><th>Nasıl kullanılır?</th><th>Örnek kullanım</th></tr><tr><td>Kullanıma hazır sprey</td><td>Seyreltilmeden doğrudan yüzeye püskürtülür</td><td>Bir oda, dolap arkası, valiz</td></tr><tr><td>Konsantre</td><td>Etiketteki oranda suyla seyreltilip pompayla uygulanır</td><td>Ev geneli, bahçe, işletme, çiftlik</td></tr><tr><td>Toz</td><td>Etiketteki uygun noktaya dökülür</td><td>Nemli zeminli kümes ve ahır çevresi</td></tr><tr><td>Kemirgen yemi</td><td>Kapalı yem istasyonu içinde geçiş yollarına konur</td><td>Depo, kiler, bodrum</td></tr><tr><td>Kovucu</td><td>İlaçlama yapmaz, açık cilde uygulanır</td><td>Kamp, doğa yürüyüşü</td></tr></table>\n<h2>Uygulamadan önce</h2>\n<ul><li><strong>Zararlıyı tanıyın:</strong> Uçan ve yürüyen haşere, kemirgen ve akar için yöntem farklıdır.</li><li><strong>Kaynağı bulun:</strong> Çatlaklar, nemli köşeler, çöp ve gıda artığı sorunu besler; temizlik ilaçlamanın parçasıdır.</li><li><strong>Etiketi okuyun:</strong> Hedef zararlı, seyreltme oranı, tekrar aralığı ve koruyucu ekipman orada yazar.</li><li><strong>Alanı hazırlayın:</strong> Açıktaki gıdaları, mutfak eşyalarını, evcil hayvan kap ve yemlerini kaldırın.</li></ul>\n<h2>Uygulama sırasında ve sonrasında güvenlik</h2>\n<ul><li>Eldiven takın; etikette yazıyorsa maske, gözlük ve koruyucu giysi kullanın.</li><li>Uygulama sırasında bir şey yemeyin, içmeyin ve sigara içmeyin.</li><li>Çocukları ve evcil hayvanları uygulama alanından uzak tutun, alanı etikette belirtildiği gibi havalandırın.</li><li>Ürünü orijinal ambalajında, etiketi okunur halde ve çocukların erişemeyeceği yerde saklayın; boş ambalajı başka işte kullanmayın.</li><li>Yanlışlıkla yutma ya da göze temas şüphesinde ürün ambalajıyla birlikte 114 Ulusal Zehir Danışma Merkezi’ni arayın.</li></ul>\n<h2>Ambalaj boyunu seçmek</h2>\n<p>Küçük ambalaj tek oda ya da tek seferlik uygulama içindir; ev geneli, tekrar gereken istilalar ve işletmeler için büyük ambalaj ya da konsantre düşünülür. Konsantre ürün az yer kaplar ama doğru oranda seyreltilmezse ya etkisiz kalır ya da gereğinden fazla kimyasal kullanılır. Oranı her zaman etiketten alın; artan karışımı ve boş ambalajı etiketteki talimata göre bertaraf edin. Yoğun ve tekrarlayan sorunlarda ruhsatlı bir ilaçlama firmasından destek almak da bir seçenektir.</p>\n<p>Zararlıya göre ayrılmış ürünler için <a href=\"/kategori?k=hasere&amp;alt=Sinek%20%C4%B0la%C3%A7lar%C4%B1\">Sinek İlaçları</a>, <a href=\"/kategori?k=hasere&amp;alt=Tahtakurusu%20%C4%B0la%C3%A7lar%C4%B1\">Tahtakurusu İlaçları</a> ve <a href=\"/kategori?k=hasere&amp;alt=Fare%20%C4%B0la%C3%A7lar%C4%B1\">Fare İlaçları</a> sayfalarına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Halk sağlığı ürünü ile tarım ilacı arasındaki fark nedir?",
+    "cevap": "Tarım ilacı bitkiyi hastalık ve zararlıdan korumak için tarlada, bahçede kullanılır. Halk sağlığı ürünü ise ev, iş yeri ve barınaklarda insan ve hayvan sağlığını etkileyen böcek, sinek ve kemirgenlere karşı kullanılan biyosidal üründür."
+   },
+   {
+    "soru": "Konsantre haşere ilacı doğrudan kullanılır mı?",
+    "cevap": "Hayır. Konsantre ürün etiketinde yazan oranda suyla seyreltilir ve pompa ya da uygun ilaçlama ekipmanıyla uygulanır. Seyreltmeden kullanılması gereken ürünler ambalajında kullanıma hazır diye belirtilir."
+   },
+   {
+    "soru": "İlaçlamadan sonra eve ne zaman girilir?",
+    "cevap": "Bekleme ve havalandırma süresi ürüne göre değişir; doğru süre ürün etiketinde yazar. Uygulanan yüzeyin kurumasını beklemek ve alanı havalandırmak genel kuraldır."
+   },
+   {
+    "soru": "Evcil hayvan olan evde haşere ilacı kullanılabilir mi?",
+    "cevap": "Etiketteki koşullara uyulursa kullanılabilir. Uygulama sırasında hayvan başka odaya alınır, mama ve su kapları kaldırılır, yüzeyler kuruyana kadar hayvan alana sokulmaz. Fare yemi kapalı istasyonda kullanılır."
+   }
+  ]
  }
 }

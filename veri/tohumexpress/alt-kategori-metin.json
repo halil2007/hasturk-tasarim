@@ -558,5 +558,421 @@
     "cevap": "Evet. 45 göz yuvarlak viyol sera tezgâhında olduğu kadar pencere önünde ve açık alandaki fide köşesinde de kullanılır. Dış ölçüsü 515 × 325 mm olduğundan pencere önüne de rahatça yerleşir."
    }
   ]
+ },
+ "ekipman|İlaçlama Pompaları": {
+  "metab": "İlaçlama Pompası Seçimi: Kapasite ve Tip Rehberi",
+  "meta": "El tipi, basınçlı, manuel sırt ve akülü ilaçlama pompaları arasındaki fark; 0,5 litreden 20 litreye kadar alanınıza uygun depo boyunu seçme rehberi.",
+  "h1": "İlaçlama Pompaları",
+  "giris": "Saksı bakımından bağ ve tarla ilaçlamasına kadar sıvı uygulamaları için 0,5 ile 20 litre arasında el tipi, basınçlı, manuel sırt ve akülü pompalar.",
+  "baslik": "Alanınıza göre ilaçlama pompası nasıl seçilir?",
+  "html": "<p><strong>İlaçlama pompası</strong> (pulverizatör), sıvı ilacı, yaprak gübresini ya da dezenfektanı basınçla ince damlacıklara ayırıp yüzeye eşit dağıtan alettir. Seçimde iki soru belirleyicidir: Tek dolumla ne kadar alan bitecek ve basıncı kim üretecek, el mi motor mu?</p><h3>Dört temel pompa tipi</h3><table><tr><th>Tip</th><th>Depo</th><th>Basınç nasıl oluşur?</th><th>Uygun alan</th></tr><tr><td>El tipi püskürtücü</td><td>0,5–2 litre</td><td>Üstteki pistonla ya da küçük şarjlı motorla</td><td>Ev bitkileri, balkon, birkaç saksı</td></tr><tr><td>Basınçlı omuz askılı pompa</td><td>5–10 litre</td><td>Pistonla depoya hava basılır</td><td>Hobi bahçesi, küçük sera, birkaç ağaç</td></tr><tr><td>Manuel sırt pompası</td><td>16–20 litre</td><td>Yan kol inip kalktıkça</td><td>Bağ, meyve bahçesi, tarla</td></tr><tr><td>Akülü sırt pompası</td><td>5–16 litre</td><td>Şarjlı aküyle çalışan motor</td><td>Uzun ve sık tekrarlanan uygulamalar</td></tr></table><h3>Doğru boyu bulmak</h3><ul><li><strong>Küçük depo, büyük alan:</strong> Sık dolum hem zaman kaybettirir hem de karışımın oranının her seferinde yeniden ayarlanmasını gerektirir.</li><li><strong>Büyük depo, küçük alan:</strong> Hazırlanan karışımın çoğu artar; dolu pompa gereksiz yere ağırdır.</li><li><strong>Ara boy:</strong> 2 litrenin sık doldurulduğu, 16 litrenin ağır geldiği bahçeler için <a href=\"/uzman-5-lt-basincli-ilaclama-pompasi-k-71\">Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71)</a> gibi omuz askılı 5 litrelik pompalar düşünülmüştür.</li></ul><h3>Manuel mi, akülü mü?</h3><p>Manuel pompa şarj beklemez, elektriğin olmadığı bağ ve tarlada her an çalışır; <a href=\"/delta-16-lt-manuel-ilaclama-pompasi-k-203\">Delta 16 Lt Manuel İlaçlama Pompası K-203</a> bu gruptandır. Akülü pompada kullanıcı yalnızca lanseti yönlendirir, basıncı motor sabit tutar. Gün boyu süren işlerde <a href=\"/guno-16-lt-akulu-sirt-ilaclama-pompasi\">Guno 16 Lt Akülü Sırt Ilaçlama Pompası</a> gibi tek şarjla çok sayıda depo boşaltabilen modeller kol yorgunluğunu ortadan kaldırır.</p><h3>Uç ve nozul</h3><p>Ayarlanabilir uçlarda ince sis yaprak yüzeyini ve yaprak altını kaplamak, jet ise uzak dallara ve dar noktalara ulaşmak içindir. Rüzgârlı havada ince sis hedef dışına sürüklenir; uygulamayı sakin havada, sabah erken ya da akşamüstü yapmak daha kontrollü sonuç verir. Sırt pompalarında gelen geniş açılı uçlar zemine yakın alan uygulamalarında, dar açılı uçlar ağaç ve fidede daha kontrollü çalışır.</p><p>Tiplere ayrı ayrı bakmak için <a href=\"/kategori?k=ekipman&amp;alt=Manuel%20%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">Manuel İlaçlama Pompaları</a>, <a href=\"/kategori?k=ekipman&amp;alt=Ak%C3%BCl%C3%BC%20/%20%C5%9Earjl%C4%B1%20%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">Akülü / Şarjlı İlaçlama Pompaları</a> ve <a href=\"/kategori?k=ekipman&amp;alt=El%20Tipi%20%C4%B0la%C3%A7lama%20Pompas%C4%B1\">El Tipi İlaçlama Pompası</a> sayfalarını kullanabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "İlaçlama pompası kaç litre olmalı?",
+    "cevap": "Birkaç saksı için 0,5–2 litre, birkaç yatak ya da birkaç meyve ağacı için 5–10 litre, sıra sıra ağaç, bağ ve tarla için 16–20 litre uygundur. Tek dolumla işin büyük bölümünü bitirecek en küçük boyu seçmek pratiktir."
+   },
+   {
+    "soru": "Pulverizatör ile ilaçlama pompası aynı şey mi?",
+    "cevap": "Evet, pulverizatör sıvıyı basınçla ince damlacıklara ayıran ilaçlama pompasının diğer adıdır. Genellikle sırtta taşınan büyük pompalar için kullanılır."
+   },
+   {
+    "soru": "Aynı pompa ile hem gübre hem ilaç uygulanabilir mi?",
+    "cevap": "Uygulanabilir, ancak her kullanımdan sonra depo, hortum ve uç temiz suyla iyice durulanmalıdır. Herbisit kullanılan pompayı sebze ve meyve uygulamalarından ayırmak hedef dışı zarar riskini azaltır."
+   },
+   {
+    "soru": "Pompanın deposu tamamen doldurulur mu?",
+    "cevap": "Basınçlı pompalarda depo kapasite çizgisini aşmadan doldurulur ve üstte hava payı bırakılır. Hava payı olmadan pistonla yeterli basınç oluşmaz."
+   }
+  ]
+ },
+ "ekipman|Manuel İlaçlama Pompaları": {
+  "metab": "Manuel İlaçlama Pompası: Basınçlı ve Kollu Modeller",
+  "meta": "Elle basınç verilen ilaçlama pompalarında pistonlu ve kollu sırt tipinin farkı, 2 ile 20 litre arası boy seçimi, emniyet valfi ve düzenli basınç tekniği.",
+  "h1": "Manuel İlaçlama Pompaları",
+  "giris": "Şarj ya da elektrik gerektirmeden elle basınç verilerek çalışan 2, 5, 10, 16 ve 20 litrelik basınçlı ve kollu sırt tipi ilaçlama pompaları.",
+  "baslik": "Manuel ilaçlama pompası nasıl çalışır ve hangisi seçilir?",
+  "html": "<p><strong>Manuel ilaçlama pompası</strong>, basıncın tamamen el gücüyle oluşturulduğu pompadır. Akü ve şarj derdi yoktur; bağda, tarlada ya da elektriğin olmadığı bir arazide her an çalışmaya hazırdır. Bu grupta iki farklı mekanizma bulunur.</p><h3>Pistonlu basınçlı pompa ile kollu sırt pompası</h3><table><tr><th>Özellik</th><th>Pistonlu basınçlı pompa</th><th>Kollu sırt pompası</th></tr><tr><td>Depo</td><td>2, 5 ve 10 litre</td><td>16 ve 20 litre</td></tr><tr><td>Basınç</td><td>Üstteki pistonla depoya hava basılır; birkaç pompalama bir süre çalışmaya yeter</td><td>Yan kol inip kalktıkça pompa basınç üretir</td></tr><tr><td>Taşıma</td><td>Elde ya da omuz askısıyla</td><td>Sırt kayışlarıyla</td></tr><tr><td>Tipik iş</td><td>Balkon, hobi bahçesi, küçük sera</td><td>Meyve bahçesi, bağ, tarla</td></tr></table><h3>Boy seçimi</h3><ul><li><strong>5 litre:</strong> Birkaç sebze yatağını ya da birkaç ağacı tek depoyla bitirmeye çoğu zaman yeter; <a href=\"/delta-5-lt-basincli-ilaclama-pompasi-k-81\">Delta 5 Lt Basınçlı İlaçlama Pompası K-81</a> dolu haldeyken de rahat taşınır.</li><li><strong>10 litre:</strong> Çok sayıda meyve ağacı ya da birkaç sıra sebze olan bahçelerde dolum sayısını azaltır. <a href=\"/uzman-10-lt-basincli-ilaclama-pompasi-k-73\">Uzman 10 Lt Basınçlı İlaçlama Pompası (K-73)</a> aşırı basınçta fazla havayı tahliye eden emniyet valfi taşır.</li><li><strong>16 ve 20 litre:</strong> 20 litrelik depo, 16 litreye göre yaklaşık dörtte bir daha fazla sıvı alır ama daha ağırdır. Geniş bağ ve tarlada <a href=\"/pomsan-20-lt-manuel-ilaclama-pompasi-k-305\">Pomsan 20 Lt Manuel İlaçlama Pompası K-305</a> gibi modeller depo başına yürünen yolu kısaltır.</li></ul><h3>Basıncı düzenli tutmak</h3><ul><li>Pistonlu pompalarda emniyet valfi devreye girene kadar zorlamadan pompalayın; daha fazlası basıncı artırmaz.</li><li>Sırt pompasında kolu sakin ve düzenli bir tempoda çalıştırın. Basınç düştükçe damla irileşir ve yaprak eşit kaplanmaz.</li><li>Sırayı sabit bir yürüme hızıyla ilerleyin, aynı noktaya iki kez püskürtmeyin.</li><li>Karışımı ayrı bir kapta hazırlayıp süzerek depoya aktarın; nozul tıkanmaz.</li></ul><h3>Plastik uç mu, metal uç mu?</h3><p>Püskürtme ucu pompanın en çok yıpranan parçasıdır. Ağırlıklı olarak su ve sıvı gübre kullananlar için plastik uç yeterlidir; düzenli olarak ilaç, dezenfektan ya da aşındırıcı çözelti kullananlar için pirinç başlıklı modeller daha dirençlidir.</p><p>Uzun ve sık uygulamalarda kol yorgunluğu sorun oluyorsa <a href=\"/kategori?k=ekipman&amp;alt=Ak%C3%BCl%C3%BC%20/%20%C5%9Earjl%C4%B1%20%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">Akülü / Şarjlı İlaçlama Pompaları</a> sayfasındaki modellerle karşılaştırabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Manuel ilaçlama pompası nasıl basınçlandırılır?",
+    "cevap": "Pistonlu modellerde depo doldurulup kapak sıkıca kapatılır ve üstteki pistonla birkaç kez pompalanır. Kollu sırt pompalarında yan kol düzenli aralıklarla indirilip kaldırılarak basınç sürekli tazelenir."
+   },
+   {
+    "soru": "16 litre mi 20 litre mi sırt pompası almalıyım?",
+    "cevap": "Orta büyüklükte bir bahçede ya da pompayı uzun süre sırtta taşımak zorlayıcıysa 16 litre daha rahattır. Uygulama alanı geniş ve depo başına yürünecek yol uzunsa 20 litre dolum sayısını azaltır."
+   },
+   {
+    "soru": "Emniyet valfi ne işe yarar?",
+    "cevap": "Depodaki basınç üst sınıra ulaştığında fazla havayı dışarı vererek pompanın aşırı basınçla zorlanmasını önler. Valf öttüğünde pompalamayı bırakmak yeterlidir."
+   },
+   {
+    "soru": "Manuel pompa uzun süre kullanılmayacaksa nasıl saklanır?",
+    "cevap": "Depo boşaltılır, temiz suyla çalkalanır ve hattan temiz su geçirilir. Pompa basınçsız, kuru ve güneş almayan bir yerde saklanır; hortum ve contalar sezon başında kontrol edilir."
+   }
+  ]
+ },
+ "ekipman|Akülü / Şarjlı İlaçlama Pompaları": {
+  "metab": "Akülü İlaçlama Pompası: Akü, Süre ve Menzil",
+  "meta": "Şarjlı ilaçlama pompalarını depo, akü, şarj başına depo sayısı ve atış mesafesine göre karşılaştırın; akü bakımı ve ilk şarj için dikkat edilecekler.",
+  "h1": "Akülü / Şarjlı İlaçlama Pompaları",
+  "giris": "Basıncı motorun ürettiği, kol pompalama gerektirmeyen 2 litrelik el tipi ve 5, 8, 10, 16 litrelik sırt tipi şarjlı ilaçlama pompaları.",
+  "baslik": "Akülü ilaçlama pompası seçerken hangi değerlere bakılır?",
+  "html": "<p><strong>Akülü ilaçlama pompası</strong>, depodaki sıvıyı şarj edilebilir aküyle çalışan bir motorla basınçlandırır. Kullanıcı kol çekmez, yalnızca lanseti yönlendirir. Basınç uygulama boyunca sabit kaldığı için damla iriliği değişmez; sıra sıra ağaç ya da uzun sera hatlarında yaprak daha eşit kaplanır.</p><h3>Karşılaştırmada dört değer</h3><ul><li><strong>Depo:</strong> Sırttaki yükü ve dolum sıklığını belirler.</li><li><strong>Şarj başına iş:</strong> Kimi üretici saat, kimi boşaltılan depo sayısı olarak verir.</li><li><strong>Atış mesafesi:</strong> Yüksek dallara ve uzak sıralara yaklaşmadan ulaşmayı sağlar.</li><li><strong>Şarj şekli:</strong> USB Type-C girişli küçük modeller telefon adaptörüyle, büyük aküler kendi şarj aletiyle doldurulur.</li></ul><h3>Gruptaki modellerin ürün bilgileri</h3><table><tr><th>Model tipi</th><th>Depo</th><th>Akü ve çalışma</th><th>Öne çıkan</th></tr><tr><td>Lityum akülü, bel destekli</td><td>5 ve 8 litre</td><td>Tek şarjda 5 litrelikte 23–37, 8 litrelikte 14–23 depo</td><td>3,1 L/dk akış, 8–10 m atış, üç başlıklı set</td></tr><tr><td>Type-C şarjlı sırt tipi</td><td>8 ve 10 litre</td><td>2000 mAh, tek şarjla 4 saate kadar</td><td>Hafif gövde, uzun hortum</td></tr><tr><td>12V 8A akülü sırt tipi</td><td>16 litre</td><td>Şarj başına en az 20 ya da 30 depoya kadar</td><td>10 m atış ve 6 nozul ya da karıştırma motoru</td></tr><tr><td>El tipi şarjlı püskürtücü</td><td>2 litre</td><td>Yaklaşık 2–3 saat</td><td>Tek tuş, sis ve jet ayarı</td></tr></table><h3>Hangi kullanıcıya hangisi?</h3><p>Ağır depo taşımak istemeyen ama geniş alan ilaçlayanlar için <a href=\"/uzman-lityum-akulu-ilaclama-pompasi-8-lt\">Uzman Lityum Akülü İlaçlama Pompası 8 Lt</a> daha az dolumla hafif yükü dengeler. Yüksek meyve ağaçları ve uzak sıralar için <a href=\"/ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi\">İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası</a> 10 metreye kadar atış ve teleskopik uç sunar. Depoda bekledikçe dibe çöken karışımlarla çalışanlar için <a href=\"/guno-16-lt-akulu-sirt-ilaclama-pompasi\">Guno 16 Lt Akülü Sırt Ilaçlama Pompası</a> depo içi karıştırma motoru taşır.</p><h3>Akü bakımı</h3><ul><li>İlk kullanımdan önce aküyü tam şarj edin; bazı modellerde ilk şarj 8 saat sürer.</li><li>Uzun süre kullanılmayacak pompayı şarjlı halde, kuru bir yerde saklayın; bekleme döneminde birkaç ayda bir şarj edin.</li><li>Depoyu süzgeçten doldurun; tortu motora ve uca gitmez.</li><li>Elektronik aksama su temas ettirmeyin, aküyü kuru ortamda şarj edin.</li></ul><p>Elektriksiz çalışan modeller için <a href=\"/kategori?k=ekipman&amp;alt=Manuel%20%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">Manuel İlaçlama Pompaları</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Akülü ilaçlama pompası tek şarjla ne kadar çalışır?",
+    "cevap": "Modele göre değişir. Gruptaki ürün bilgilerinde küçük akülü sırt pompaları için tek şarjla 4 saate kadar, lityum akülü modeller için 14 ile 37 depo arası, 12V 8A akülü 16 litrelik modeller için 20 ila 30 depo belirtilir."
+   },
+   {
+    "soru": "Akülü pompa manuel pompadan neden daha az yorar?",
+    "cevap": "Basıncı kol yerine motor üretir. Kullanıcı yalnızca lanseti yönlendirir; uzun uygulamada kolu sürekli çalıştırma gerekmez ve basınç düşmediği için püskürtme deseni aynı kalır."
+   },
+   {
+    "soru": "Akülü ilaçlama pompası nasıl saklanır?",
+    "cevap": "Depo ve hat temiz suyla durulanıp kurutulur. Akü şarjlı halde, kuru ve serin bir yerde saklanır; uzun bekleme dönemlerinde birkaç ayda bir şarj edilir."
+   },
+   {
+    "soru": "Akülü pompa ile herbisit uygulanabilir mi?",
+    "cevap": "Uygulanabilir; yayvan başlık yabani ot ve çim alanlarında geniş şerit verir. Herbisit için ayrı pompa kullanmak ya da arada depoyu çok iyi yıkamak sebze ve meyveye hedef dışı zarar riskini azaltır."
+   }
+  ]
+ },
+ "ekipman|El Tipi İlaçlama Pompası": {
+  "metab": "El Tipi İlaçlama Pompası ve Basınçlı Sprey",
+  "meta": "Ev bitkisi, orkide ve balkon saksıları için 0,5, 1 ve 2 litrelik el tipi basınçlı spreyler; sis ve jet ayarı, metal uç, şarjlı ve köpüklü modeller.",
+  "h1": "El Tipi İlaçlama Pompası",
+  "giris": "Tek elle taşınan 0,5 ile 2 litre arası basınçlı ve şarjlı el püskürtücüleri. Yaprak nemlendirme, sıvı gübre ve küçük alanda yerel ilaçlama için.",
+  "baslik": "El tipi basınçlı sprey hangi işte, hangi boyda kullanılır?",
+  "html": "<p><strong>El tipi ilaçlama pompası</strong>, tek elle taşınan küçük bir basınçlı püskürtücüdür. Üstteki pistonla birkaç kez pompalanır, ardından her püskürtmede yeniden pompalamadan tetiğe basılarak bir süre çalışılır. Sırt pompasının gereksiz kaldığı saksı, balkon ve ev bitkisi bakımı için yapılmıştır.</p><h3>Kaç litre yeterli?</h3><table><tr><th>Hacim</th><th>Uygun iş</th></tr><tr><td>0,5 litre</td><td>Birkaç saksılık pencere önü, orkide köşesi, teraryum</td></tr><tr><td>1 litre</td><td>Salon ve balkon bitkilerinin tamamını tek dolumla dolaşmak</td></tr><tr><td>2 litre</td><td>Balkon sebzeliği ve küçük bahçede yerel ilaçlama, sıvı gübre</td></tr></table><p>Örneğin <a href=\"/uzman-05-lt-basincli-sprey-puskurtucu-k-4\">Uzman 0.5 Lt Basınçlı Sprey Püskürtücü (K-4)</a> dolu haldeyken de hafiftir; <a href=\"/uzman-1-lt-basincli-sprey-puskurtucu-k-5\">Uzman 1 Lt Basınçlı Sprey Püskürtücü (K-5)</a> daha az doldurma ister ama 2 litrelik pompadan hafiftir.</p><h3>Sis mi, jet mi?</h3><ul><li><strong>İnce sis:</strong> Yaprak nemlendirme ve yaprak gübresi; aşırı ıslanmaya hassas yapraklarda su damla yerine sis olarak dağılır.</li><li><strong>Jet:</strong> Toprağa ya da tek bir noktaya yönelik iş; sukulent ve kaktüste yaprak üstünü ıslatmadan toprağa kontrollü su vermek.</li></ul><h3>Plastik uç, metal uç ve şarjlı modeller</h3><p>Plastik uçlu 2 litrelik modeller su ve hafif sıvı gübre için yeterlidir. Düzenli olarak ilaç, dezenfektan ya da aşındırıcı çözelti kullanılacaksa pirinç başlıklı <a href=\"/uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61\">Uzman 2 Lt Metal Uçlu İlaçlama Pompası (K-61)</a> daha dirençlidir. Çok sayıda saksıya sık püskürtme yapanlar için <a href=\"/uzman-2-lt-sarjli-puskurtucu-usr-41\">Uzman 2 Lt Şarjlı Püskürtücü (USR-41)</a> gibi şarjlı modellerde pompalama yoktur; tek tuşla çalışır. Gruptaki köpük atarlı model ise bitki için değil, araç ve yıkanabilir yüzeylerde köpüklü temizlik içindir.</p><h3>Kullanım ipuçları</h3><ul><li>Yaprak nemlendirmesini sabah yapın; yapraklar akşama kadar kurur.</li><li>Bitki ve temizlik için ayrı sprey kullanın; bitkiye istenmeyen kalıntı gitmez.</li><li>İşten sonra depoyu boşaltıp memeden temiz su geçirin.</li><li>İlaç ya da gübre kullanıyorsanız karışım oranını ürünün kendi etiketinden alın.</li><li>Depoyu tamamen doldurmayın; üstte bırakılan hava payı basıncın oluşmasını kolaylaştırır.</li><li>Yaprak uygulamasında hem üst hem alt yüzü kaplayın, ama damlayacak kadar ıslatmayın.</li><li>Güçlü güneşte yaprağa püskürtme yapmayın; ıslak yaprak yanabilir.</li></ul><p>Bahçe ölçeğinde işler için <a href=\"/kategori?k=ekipman&amp;alt=Manuel%20%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">Manuel İlaçlama Pompaları</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Orkide yaprağını nemlendirmek için hangi sprey uygundur?",
+    "cevap": "Suyu ince sis halinde veren 0,5 ya da 1 litrelik basınçlı el spreyleri uygundur. Sis ayarı yaprakta su birikmesini azaltır; nemlendirmeyi sabah yapmak yaprakların akşama kadar kurumasını sağlar."
+   },
+   {
+    "soru": "El tipi pompa ile balkonda ilaçlama yapılır mı?",
+    "cevap": "Yapılır. 2 litrelik el tipi pompa birkaç saksıda yaprak biti ya da mantar sorununa yerel uygulama için yeterlidir. Karışım ilacın etiketindeki orana göre hazırlanır, yaprağın üst ve alt yüzü kaplanır."
+   },
+   {
+    "soru": "El spreyinin ucu neden damlatır?",
+    "cevap": "Uçta biriken kalıntı ya da yıpranmış conta damlatmaya yol açar. Her kullanımdan sonra memeden temiz su geçirmek kalıntıyı önler; aşındırıcı sıvılar için metal uçlu modeller daha dayanıklıdır."
+   },
+   {
+    "soru": "Şarjlı el püskürtücüsü ne kadar çalışır?",
+    "cevap": "Gruptaki şarjlı 2 litrelik modellerin ürün bilgisinde tam şarjla yaklaşık 2 ile 3 saat çalışma belirtilir. Pil seviyesi düştüğünde koruma devresi cihazı durdurur."
+   }
+  ]
+ },
+ "ekipman|İlaçlama Pompası Yedek Parçası": {
+  "metab": "İlaçlama Pompası Yedek Parçası: Hortum, Çubuk, Tetik",
+  "meta": "İlaçlama pompasında damlatma, sızıntı ve dengesiz püskürtmenin hangi parçadan geldiğini bulun; hortum, çubuk ve tetik değişimi adım adım.",
+  "h1": "İlaçlama Pompası Yedek Parçası",
+  "giris": "Uzman, Pomsan ve Delta marka manuel ilaçlama pompalarıyla uyumlu yedek ilaçlama hortumu, plastik ilaçlama çubuğu ve plastik tetik.",
+  "baslik": "Pompanın hangi parçası değişmeli ve nasıl değiştirilir?",
+  "html": "<p>Bir <strong>ilaçlama pompası yedek parçası</strong>, gövdesi sağlam olan pompayı yeniden kullanıma hazırlar. Depo yıllarca dayanırken hortum, çubuk ve tetik kimyasal, güneş ve sürekli bükülmeyle daha çabuk yıpranır. Arızalı parçayı doğru bulmak, pompanın tamamını değiştirmekten daha az kaynak harcatır.</p><h3>Belirtiden parçaya</h3><table><tr><th>Belirti</th><th>Muhtemel neden</th><th>Değişecek parça</th></tr><tr><td>Hortum boyunca ıslaklık, sızıntı</td><td>Sertleşmiş ya da çatlamış hortum</td><td>İlaçlama hortumu</td></tr><tr><td>Tetik bırakılınca damlama</td><td>Zayıflamış yay, kapanmayan mekanizma</td><td>Tetik</td></tr><tr><td>Tetik kırık ya da sıkışıyor</td><td>Gövde hasarı</td><td>Tetik</td></tr><tr><td>Uç hedefe yönlenmiyor, çubuktan sızıntı</td><td>Kırık ya da çatlak çubuk</td><td>İlaçlama çubuğu</td></tr><tr><td>Püskürtme dengesiz, uç tıkalı</td><td>Kalıntı birikmesi</td><td>Önce ucu temiz suyla açın</td></tr></table><h3>Gruptaki parçalar</h3><ul><li><a href=\"/uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca\">Uzman Pomsan Delta Uyumlu İlaçlama Hortumu Yedek Parça</a>: Depo ile tetik arasındaki bağlantıyı kurar; uçlarında bağlantı aparatları bulunur.</li><li><a href=\"/uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu\">Uzman Pomsan Delta Uyumlu Plastik İlaçlama Çubuğu</a>: Tetikten çıkan sıvıyı uca taşır, ucu yaprak altına ve bitkinin içine uzatır.</li><li><a href=\"/uzman-pomsan-delta-uyumlu-plastik-tetik\">Uzman Pomsan Delta Uyumlu Plastik Tetik</a>: Sıvının ne zaman ve ne kadar püskürtüleceğini belirler.</li></ul><p>Parçalar Uzman, Pomsan ve Delta marka pompalarla uyumludur. Parçayı seçmeden önce pompanızın markasını gövde ya da etiket üzerinden kontrol edin. Uyumsuz bir parça bağlantı noktasında tam oturmaz ve basınç altında sızdırabilir.</p><h3>Uç tıkanıklığını parça arızasından ayırmak</h3><p>Dengesiz püskürtmenin her zaman parça değişimi gerektirmez. Önce pompayı temiz suyla doldurup basınç verin ve ucu söküp yıkayın. Akış düzeliyorsa sorun kalıntı birikmesidir; her kullanımdan sonra memeden temiz su geçirmek bunu önler. Düzelmiyorsa hortum, çubuk ve tetiği sırayla kontrol edin.</p><h3>Değişim adımları</h3><ol><li>Pompanın basıncını tamamen boşaltın; depoyu ve hattı temiz suyla yıkayın.</li><li>Eldiven takın; eski parçaların içinde ilaç kalıntısı olabilir.</li><li>Hortumu tetikten, çubuğu tetiğin ön ucundan sökün; bağlantı contalarını kontrol edin.</li><li>Yeni parçayı takıp bağlantıları elle sıkın.</li><li>Temiz suyla basınç verin, tetiği birkaç kez açıp kapatarak sızıntı olmadığını görün.</li></ol><h3>Sezon başı kontrolü</h3><p>Hortumu elle bükerek çatlak arayın, tetiği suyla deneyin. Hortum, çubuk ve tetiği yedekte bulundurmak, ilaçlama döneminin ortasında pompanın kullanılamaz kalmasını önler. Pompa çok eskidiyse <a href=\"/kategori?k=ekipman&amp;alt=Manuel%20%C4%B0la%C3%A7lama%20Pompalar%C4%B1\">Manuel İlaçlama Pompaları</a> sayfasındaki modellere bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "İlaçlama pompası tetiği neden damlatır?",
+    "cevap": "Sık kullanımda tetiğin yayı zayıflar ya da mekanizma tam kapanmaz. Damlatan tetik karışımı boşa harcar ve ele ilaç bulaşmasına yol açar; tetiği değiştirmek pompayı yeniden kullanılır hale getirir."
+   },
+   {
+    "soru": "Yedek parçalar hangi pompalara uyar?",
+    "cevap": "Gruptaki hortum, çubuk ve tetik Uzman, Pomsan ve Delta marka manuel ilaçlama pompalarıyla uyumludur. Parçayı seçmeden önce pompanızın markasını kontrol etmeniz önerilir."
+   },
+   {
+    "soru": "İlaçlama hortumu ne zaman değiştirilir?",
+    "cevap": "Hortumda sertleşme, çatlak ya da bağlantı noktalarında sızıntı görüldüğünde değiştirilir. Sezon başında hortumu elle bükerek kontrol etmek çatlağı iş ortasında değil önceden gösterir."
+   },
+   {
+    "soru": "Parça değiştirirken nelere dikkat edilir?",
+    "cevap": "Önce basınç boşaltılır ve hat temiz suyla yıkanır. Eldiven takılır, contalar kontrol edilir ve yeni parça takıldıktan sonra temiz suyla sızıntı denemesi yapılır."
+   }
+  ]
+ },
+ "ekipman|Bahçe El Aletleri": {
+  "metab": "Bahçe El Aletleri: Hangi Bahçeye Hangi Alet?",
+  "meta": "Balkon, küçük bahçe ve meyve bahçesi için hangi el aletlerinin gerektiğini öğrenin; toprak, dikim, budama, kenar ve sulama aletlerinin bakım rehberi.",
+  "h1": "Bahçe El Aletleri",
+  "giris": "Toprak işleme, dikim, budama, kenar düzenleme ve sulama için kısa saplı el aletleri, makaslar, testereler, çim ayırıcılar ve hortumlar.",
+  "baslik": "Bahçenize göre el aleti listesi ve alet bakımı",
+  "html": "<p><strong>Bahçe el aletleri</strong>, motor gücü olmadan elle kullanılan bahçe aletlerinin tamamıdır: toprağı işleyen kürek, tırmık ve çapa; dikim aletleri; budama makası ve testereler; çim ayırıcılar; hortum ve sulama tabancası. Herkesin her alete ihtiyacı yoktur; liste, bahçenin büyüklüğüne ve içindeki bitkilere göre kurulur.</p><h3>Bahçe tipine göre temel liste</h3><table><tr><th>Alan</th><th>Temel aletler</th><th>İhtiyaç olursa</th></tr><tr><td>Balkon ve pencere önü</td><td>El küreği, el tırmığı ya da el çapası</td><td>Karıştırma kabı, el tipi sprey</td></tr><tr><td>Yükseltilmiş yatak, küçük bahçe</td><td>El küreği, el çapası, ot sökme aleti, fide dikme aleti</td><td>Hortum ve sulama tabancası</td></tr><tr><td>Çimli ön bahçe</td><td>Plastik tırmık, çim ve çit makası</td><td>Kenar çiti ya da çim ayırıcı</td></tr><tr><td>Meyve bahçesi, bağ</td><td>Budama makası, kalın dal makası</td><td>Budama testeresi, sivri saplı çapa</td></tr><tr><td>Soğanlı çiçek tarhı</td><td>Soğan ekme aleti, el küreği</td><td>Kenar çiti</td></tr></table><p>Saksı ve balkon işlerine ilk kez başlayanlar için <a href=\"/sgs-bahce-seti-3-parca\">SGS Bahçe Seti 3 Parça</a> kısa saplı aletleri tek takımda toplar. Toprak doldurma, dikim çukuru açma ve saksı değişimi için <a href=\"/raco-bahce-el-kuregi\">Raco Bahçe El Küreği</a> en sık kullanılan alettir. Çim alanı olan bahçelerde biçilen ot ve dökülen yaprak <a href=\"/sgs-profesyonel-plastik-tirmik\">SGS Profesyonel Plastik Tırmık</a> ile toplanır.</p><h3>Aletlerin bakımı</h3><ul><li><strong>Temizlik:</strong> İşten sonra toprağı silin; emaye kaplamayı taşa ya da betona sürtmeyin.</li><li><strong>Kuruluk:</strong> Aletleri kuru yerde saklayın. Ahşap saplar ıslak kalırsa çatlar, metal uçlar paslanır.</li><li><strong>Makaslar:</strong> Bıçaklardaki reçine ve özsuyunu kurumadan silin, menteşeyi hafifçe yağlayın, makası kapalı ve kilitli saklayın.</li><li><strong>Hastalıklı bitki:</strong> Hastalıklı dal kestikten sonra bıçağı temizleyip öyle diğer bitkiye geçin.</li><li><strong>Hortum:</strong> Kışın içinde su bırakmadan, donmayan bir yerde saklayın.</li></ul><h3>Doğru zamanda çalışmak</h3><p>Toprak işleri toprak tavdayken, yani avuçta sıkılınca dağılabilen nemdeyken en az güç harcatır. Çok kuru toprak toz olur, çok ıslak toprak alete yapışır ve kök çevresini sıkıştırır. Budama ise çoğu meyve ağacında yaprak dökümünden sonra, kış dinlenmesinde yapılır; türe göre zamanlama değişir.</p><p>Gruplara ayrı bakmak için <a href=\"/kategori?k=ekipman&amp;alt=El%20Aletleri\">El Aletleri</a>, <a href=\"/kategori?k=ekipman&amp;alt=Budama%2C%20%C3%87im%2C%20%C3%87it%20Makaslar%C4%B1%20ve%20Testereleri\">Budama, Çim, Çit Makasları ve Testereleri</a> ve <a href=\"/kategori?k=ekipman&amp;alt=Sulama%20Malzemeleri\">Sulama Malzemeleri</a> sayfalarını kullanabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Küçük bir bahçe için hangi el aletleri yeterli?",
+    "cevap": "El küreği, el çapası ya da el tırmığı, ot sökme aleti ve bir fide dikme aleti çoğu işi karşılar. Hortumla sulama yapılıyorsa ucuna takılan bir sulama tabancası toprağın oyulmasını önler."
+   },
+   {
+    "soru": "Bahçe aletleri paslanmaması için nasıl saklanır?",
+    "cevap": "Toprağı silinip kurutulduktan sonra kuru ve kapalı bir yerde saklanır. Makas ve testerelerin bıçağı silinip hafifçe yağlanır; ahşap saplar ıslak bırakılmaz."
+   },
+   {
+    "soru": "Uzun saplı alet mi, kısa saplı el aleti mi seçmeliyim?",
+    "cevap": "Saksı, yükseltilmiş yatak ve dar tarhlarda kısa saplı el aletleri bitkilerin arasına rahat girer. Bahçe toprağında, bağda ve geniş sıralarda ayakta çalışmak için saplı çapa daha az yorar."
+   },
+   {
+    "soru": "Balkonda bahçe işi için hangi aletler gerekir?",
+    "cevap": "Saksı doldurma ve dikim için bir el küreği, sertleşen üst toprağı gevşetmek için el tırmığı ya da el çapası yeterlidir. Saksı toprağını karıştırmak için bir karıştırma kabı, yaprak bakımı için küçük bir el spreyi işleri kolaylaştırır."
+   }
+  ]
+ },
+ "ekipman|El Aletleri": {
+  "metab": "Bahçe El Aleti Çeşitleri: Çapa, Tırmık, Kürek",
+  "meta": "El çapası, el tırmığı, tel tırmık, el küreği, ot sökme, fide dikme ve soğan ekme aletlerinin ölçüleri; her aletin doğru kullanımı ve hangi işe yaradığı.",
+  "h1": "El Aletleri",
+  "giris": "Saksı, yatak ve tarhta toprak kabartma, ot sökme, dikim ve toprak karıştırma için kısa saplı çapa, tırmık, kürek ve dikim aletleri.",
+  "baslik": "Toprak işleyen el aletleri: ölçüler ve kullanım",
+  "html": "<p><strong>El aletleri</strong>, toprağa diz çökerek ya da oturarak çalışırken kullanılan kısa saplı aletlerdir. Her biri tek bir işe göre biçimlendirilmiştir: tırmık kabartır ve toplar, çapa açar ve keser, kürek taşır, ot sökme aleti kökü kaldırır, dikim aletleri aynı ölçüde çukur açar.</p><h3>Alet, ölçü ve iş</h3><table><tr><th>Alet</th><th>Ölçü</th><th>Asıl işi</th></tr><tr><td>Tel tırmık (küçük)</td><td>41 cm boy, 13,5 cm çalışma genişliği</td><td>Kabuk bağlamış yüzeyi kabartmak, yaprak toplamak</td></tr><tr><td>Bahçe el tırmığı</td><td>31 cm boy, 9 cm çalışma genişliği</td><td>Kesek dağıtmak, ekim öncesi yüzeyi düzlemek</td></tr><tr><td>İki dişli el çapası</td><td>28,5 cm boy</td><td>Dişli yüz sert toprağı deler, yassı yüz ot fidesini keser</td></tr><tr><td>Bahçe el küreği</td><td>30,5 cm boy, 8 cm ağız</td><td>Saksı doldurmak, dikim çukuru, saksı değişimi</td></tr><tr><td>Ot sökme aleti</td><td>35 cm boy</td><td>Otu kökünden kaldırmak</td></tr><tr><td>Fide dikme aleti (plastik)</td><td>33 mm çap, 150 mm derinlik</td><td>Eşit ölçüde fide çukuru</td></tr><tr><td>Soğan ekme aleti</td><td>24 cm boy, çelik</td><td>Lale, sümbül, nergis soğanı için çukur</td></tr></table><h3>Doğru kullanım</h3><ul><li><strong>Çapalama:</strong> <a href=\"/raco-iki-disli-bahce-el-capasi\">Raco İki Dişli Bahçe El Çapası</a> ile bitki gövdesinden birkaç santim uzakta, kısa vuruşlarla çalışın. Yüzeysel çapa toprağın kabuk bağlamasını önler.</li><li><strong>Tırmıklama:</strong> Dişleri yüzeyden 1–2 cm'den derine bastırmayın; amaç kabartmaktır, kök koparmak değil.</li><li><strong>Ot sökme:</strong> <a href=\"/raco-yabani-ot-sokme-aleti\">Raco Yabani Ot Sökme Aleti</a> ucunu otun dibine dik batırın, hafifçe geriye yatırıp kökü gevşetin, sonra otu çekin. Sulamadan bir gün sonra kök daha kolay çıkar.</li><li><strong>Fide dikimi:</strong> <a href=\"/star-garden-fide-dikme-aleti\">Star Garden Fide Dikme Aleti</a> toprağa bastırılıp çevrilerek çekilir; arkasında temiz bir delik kalır. Nemli toprakta çukur çökmez.</li><li><strong>Soğan dikimi:</strong> Soğanlar genelde soğan boyunun iki-üç katı derinliğe, sivri ucu yukarıda dikilir; ambalajdaki derinliği esas alın.</li></ul><h3>Sivri saplı çapa ve karıştırma kabı</h3><p>Saplı ve sivri ağızlı çapa, kuvveti küçük bir noktaya topladığı için kurumuş, kesekli ya da taşlı toprakta düz ağızlı çapadan kolay girer; bağ ve meyve ağacı diplerinde ayakta çalışmak içindir. 35 litrelik karıştırma kabı ise saksı toprağı hazırlarken toprak, torf, perlit ve kompostu zemine dökmeden karıştırmaya yarar.</p><p>Dal kesimi için <a href=\"/kategori?k=ekipman&amp;alt=Budama%2C%20%C3%87im%2C%20%C3%87it%20Makaslar%C4%B1%20ve%20Testereleri\">Budama, Çim, Çit Makasları ve Testereleri</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "El çapası ile el tırmığı arasındaki fark nedir?",
+    "cevap": "Çapa toprağı açar, sert yüzeyi deler ve ot fidelerini keser. Tırmık ise açılmış toprağı ince dağıtır, yüzeyi düzler ve yaprak, ot gibi artıkları toplar. Çoğu bakımda ikisi birlikte kullanılır."
+   },
+   {
+    "soru": "Fide dikme aleti ne işe yarar?",
+    "cevap": "Toprağı kazmadan yana iterek her seferinde aynı çap ve derinlikte çukur açar. Böylece fideler aynı seviyede oturur, kök boğazı gömülmez ve sıra boyunca dikim hızlanır."
+   },
+   {
+    "soru": "Yabani otu kökünden sökmek neden önemli?",
+    "cevap": "Yalnızca yaprağı koparılan pek çok ot kökten yeniden sürer. Kökü sökülen ot kısa sürede geri gelmez; tohuma kaçmadan sökülürse sonraki sezon daha az ot çıkar."
+   },
+   {
+    "soru": "El aletleriyle ne zaman çalışmak en kolaydır?",
+    "cevap": "Toprak tavdayken, yani avuçta sıkıldığında dağılabilecek nemdeyken. Çok kuru toprak toz olur, çok ıslak toprak alete yapışır ve kök çevresini sıkıştırır."
+   }
+  ]
+ },
+ "ekipman|Budama, Çim, Çit Makasları ve Testereleri": {
+  "metab": "Budama Makası mı Testere mi? Dal Kalınlığına Göre",
+  "meta": "Dal çapına göre budama makası, kalın dal makası ve budama testeresi seçimi; düz ve dalgalı çit makası farkı, temiz kesim ve bıçak bakımı.",
+  "h1": "Budama, Çim, Çit Makasları ve Testereleri",
+  "giris": "İnce sürgünden kalın dala kadar budama makası, kısa ve uzun saplı kalın dal makası, katlanır ve sap takılabilir testere ile düz ve dalgalı çit makasları.",
+  "baslik": "Dal kalınlığına göre doğru kesim aleti",
+  "html": "<p><strong>Budama aleti</strong> seçiminde ilk ölçü dal kalınlığıdır. Makası kapasitesinin üstündeki dalda zorlamak hem bıçak ağzını bozar hem de dalda ezik, geç kapanan bir yara bırakır. Çit ve çim makasları ise kalın dal için değil, yumuşak sürgün ve yapraklı yüzey için yapılmıştır.</p><h3>Dal çapına göre alet</h3><table><tr><th>Dal kalınlığı</th><th>Alet</th><th>Not</th></tr><tr><td>25 mm'ye kadar</td><td>Tek elli budama makası</td><td>Su sürgünü, asma, gül, saksı bitkisi</td></tr><tr><td>25 mm'yi aşan, dar alan</td><td>Mini kalın dal makası (47 cm)</td><td>Çalı içi, bağ telleri arası</td></tr><tr><td>50 mm'ye kadar</td><td>Uzun saplı kalın dal makası (767 mm)</td><td>Biraz yüksekteki dallara merdivensiz erişim</td></tr><tr><td>50 mm üzeri</td><td>Budama testeresi</td><td>18 cm katlanır ya da 35 cm meyilli bıçak</td></tr><tr><td>Yaprak yüzeyi, çim kenarı</td><td>Düz ya da dalgalı çit makası</td><td>230 mm bıçak, iki elle</td></tr></table><h3>Gruptaki aletlerden örnekler</h3><ul><li><a href=\"/budama-makasi\">Budama Makası</a>: 225 mm boyunda, en fazla 25 mm çapındaki dalları keser; günlük budama içindir.</li><li><a href=\"/raco-kalin-dal-kesme-makasi\">Raco Kalın Dal Kesme Makası</a>: Teflon kaplı bıçak reçine yapışmasını azaltır, anti şok sistemi kesim sonundaki darbeyi sönümler.</li><li><a href=\"/budama-testeresi-35-cm-meyilli-sap-takilabilir\">Raco Budama Testeresi - 35 CM Meyilli, Sap Takılabilir</a>: Kabzesine sap takılınca merdivene çıkmadan üst dallara ulaşılır.</li><li><a href=\"/raco-dalgali-cim-ve-cit-makasi\">Raco Dalgalı Çim ve Çit Makası</a>: Dalgalı ağız sürgünü yakalayıp kaymasını azaltır; düz bıçak ise sık yapraklı çitte daha keskin bir hat bırakır.</li></ul><h3>Temiz kesim için</h3><ul><li>İnce dalı dışa bakan bir gözün yaklaşık yarım santim üzerinden, hafif eğimli kesin; kesik yüzeyde su birikmez.</li><li>Kalın dalda önce alttan kısa bir çentik açın, sonra üstten kesin; dal düşerken kabuğu yırtmaz.</li><li>Kesimi dal boğazının hemen dışından yapın, gövdeye sıfır kesmeyin.</li><li>Kalın dal makasında dalı bıçak ağzının derinine, menteşeye yakın yerleştirin; makası çevirerek zorlamayın.</li><li>Çiti tabanı tepesinden biraz geniş kalacak şekilde şekillendirin; alt dallar da ışık alır.</li></ul><h3>Güvenlik ve bakım</h3><p>Yüksek dal keserken dalın düşeceği yerde değil yanında durun; elektrik hatlarına yakın ağaçlarda uzun saplı aletle çalışmayın. Hastalıklı dal kestikten sonra bıçağı temizleyip öyle diğer ağaca geçin. Bıçaklardaki özsuyunu kurumadan silin, menteşeyi yağlayın ve makası kapalı saklayın.</p>",
+  "sss": [
+   {
+    "soru": "Budama makası kaç mm dal keser?",
+    "cevap": "Gruptaki tek elli budama makası en fazla 25 mm çapındaki dalları keser. Daha kalın dallar için 50 mm'ye kadar kesen kalın dal makası, onu da aşan dallar için budama testeresi kullanılır."
+   },
+   {
+    "soru": "Düz çit makası mı dalgalı çit makası mı almalıyım?",
+    "cevap": "Yumuşak sürgünlü, düzenli formdaki çitlerde düz bıçak temiz ve keskin bir hat bırakır. Karışık, sert ya da kaygan sürgünlü çit ve sarmaşıklarda dalgalı ağız sürgünü yerinde tutarak kaymayı azaltır."
+   },
+   {
+    "soru": "Yüksek dallar merdivensiz nasıl kesilir?",
+    "cevap": "Kabzesine sap takılabilen meyilli budama testeresi uzun bir budama aletine dönüşür. Uzun saplı kalın dal makası da biraz yüksekteki dallara ulaşmayı kolaylaştırır."
+   },
+   {
+    "soru": "Budama makası nasıl temizlenir?",
+    "cevap": "Kesim sonrası bıçak arasındaki reçine ve özsuyu kurumadan silinir, menteşe makine yağıyla hafifçe yağlanır. Makas kesim dışında kapalı ve kilitli saklanır."
+   }
+  ]
+ },
+ "ekipman|Çim, Çit ve Çiçek Ayırıcılar": {
+  "metab": "Çim Ayırıcı ve Bahçe Kenar Çiti Nasıl Döşenir?",
+  "meta": "Çim ile çiçek tarhını ayıran plastik kenar çitlerinde 15 ve 20 cm bant farkı, gereken metreyi hesaplama ve kanal açarak döşeme adımları.",
+  "h1": "Çim, Çit ve Çiçek Ayırıcılar",
+  "giris": "Çim alanını tarh, ağaç dibi ve yürüyüş yolundan ayırmak için 15 ve 20 cm yüksekliğinde 9 metrelik kenar çitleri ile 25 metrelik esnek çim ayırıcı.",
+  "baslik": "Kenar çiti seçimi, metre hesabı ve döşeme",
+  "html": "<p><strong>Çim ayırıcı</strong> ya da <strong>bahçe kenar çiti</strong>, toprağa gömülen plastik bir banttır. Çim kenarlarından tarha doğru yayılır; kökleri ve sürünücü otlar toprak altından ilerler. Gömülü bant bu geçişi sınırlar, tarhtaki toprak ve malçın çime dağılmasını azaltır ve kenar bakımını kolaylaştırır.</p><h3>Hangi ayırıcı hangi bahçeye?</h3><table><tr><th>Ürün</th><th>Ölçü</th><th>Uygun durum</th></tr><tr><td><a href=\"/raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m\">Raco kenar çiti 20 cm</a></td><td>20 cm × 9 m</td><td>Eğimli bahçe, yoğun sürünücü çim, derin gömme</td></tr><tr><td><a href=\"/raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-15-cm-x-9-m\">Raco kenar çiti 15 cm</a></td><td>15 cm × 9 m</td><td>Düz zemin, tek tarh, ağaç dibi çemberi</td></tr><tr><td><a href=\"/envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre\">Envaplas esnek çim ayırıcı</a></td><td>25 m, yeşil</td><td>Uzun çim kenarı, bol kavisli hat</td></tr></table><h3>Kaç metre gerekir?</h3><p>Düz kenarlarda sınır boyunu ölçün. Ağaç dibi çemberinde gereken uzunluk çemberin çapı × 3,14 ile bulunur; örneğin 1 metre çaplı bir ağaç dibi için yaklaşık 3,2 metre bant gerekir. Kavisli hatlarda ölçüyü ip ya da hortumu hat boyunca serip sonra düzleştirerek alın; bitişlerde birkaç santim bindirme payı ekleyin.</p><h3>Döşeme adımları</h3><ol><li>Sınır hattını ip ya da hortumla işaretleyin.</li><li>Bel küreğiyle hat boyunca dar ve dik bir kanal açın; 15 cm bant için yaklaşık 10–12 cm derinlik yeterlidir.</li><li>Bandı kanala yerleştirin; üst kenarı toprak seviyesinden birkaç santim yukarıda kalsın ki çim üstten geçmesin.</li><li>Kavislerde bandı yavaşça bükün; güneşte ısınmış plastik daha kolay şekil alır.</li><li>İki yanına toprak doldurup bastırın, sulayarak oturtun.</li></ol><h3>Sık yapılan hatalar</h3><ul><li>Bandı çok sığ gömmek: Çim kökleri altından tarha geçer.</li><li>Üst kenarı fazla yüksek bırakmak: Çim biçme makinesi bandı kesebilir ve hat göze batar.</li><li>Kavisi zorla bükmek: Bant kırışır; yavaşça açıp şekil vermek gerekir.</li><li>Kanalı toprak çok kuruyken açmak: Kenarlar dağılır; toprak hafif nemliyken çalışmak dik ve düzgün bir kanal bırakır.</li></ul><p>Ayırıcının çim tarafı biçme makinesiyle, tarh tarafı el aletiyle bakılır. Döşemeden sonra tarh tarafına malç sermek yabani ot çıkışını azaltır ve bandın üst kenarını daha düzgün gösterir.</p><p>Kenar düzenlemesinde kesim için <a href=\"/kategori?k=ekipman&amp;alt=Budama%2C%20%C3%87im%2C%20%C3%87it%20Makaslar%C4%B1%20ve%20Testereleri\">Budama, Çim, Çit Makasları ve Testereleri</a> sayfasındaki çim ve çit makaslarına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Çim ayırıcı ne kadar derine gömülür?",
+    "cevap": "Bandın büyük bölümü toprağa gömülür, üst kenarı toprak seviyesinden birkaç santim yukarıda kalır. 15 cm bant için yaklaşık 10–12 cm derinlikte kanal açmak yeterlidir; 20 cm bant daha derine gömülebilir."
+   },
+   {
+    "soru": "15 cm mi 20 cm kenar çiti mi seçmeliyim?",
+    "cevap": "Düz zeminde sade bir hat ve kolay döşeme için 15 cm yeterlidir. Eğimli arazide ya da sürünücü çimin yoğun olduğu yerlerde derin gömülebilen 20 cm bant geçişi daha iyi sınırlar."
+   },
+   {
+    "soru": "Ağaç dibi çemberi için kaç metre kenar çiti gerekir?",
+    "cevap": "Çemberin çapı 3,14 ile çarpılır. 1 metre çaplı bir ağaç dibi için yaklaşık 3,2 metre, 1,5 metre çaplı çember için yaklaşık 4,7 metre bant gerekir; bitişte bindirme payı eklenir."
+   },
+   {
+    "soru": "Plastik kenar çiti kavisli hatta kullanılabilir mi?",
+    "cevap": "Kullanılabilir. Esnek plastik bant yavaşça bükülerek kavise uydurulur. Sıcak havada ya da güneşte ısınmış bant daha kolay şekil alır."
+   }
+  ]
+ },
+ "ekipman|Sulama Malzemeleri": {
+  "metab": "Bahçe Hortumu ve Sulama Tabancası Seçimi",
+  "meta": "1/2 inç 20 metrelik örgülü bahçe hortumlarının farkı, içme suyuna uygunluk ve UV dayanımı, 3 fonksiyonlu sulama tabancasında akış modu seçimi.",
+  "h1": "Sulama Malzemeleri",
+  "giris": "Ev bahçesi, sebze tarhı ve tekne kullanımı için 1/2 inç çaplı 20 metrelik 3 katlı örgülü esnek hortumlar ve 3 fonksiyonlu sulama tabancası.",
+  "baslik": "Bahçe hortumu nasıl seçilir, sulama tabancası nasıl kullanılır?",
+  "html": "<p><strong>Bahçe hortumu</strong> seçiminde üç soru belirleyicidir: Musluk ile en uzak bitki arası kaç metre, hortum gün boyu güneşte mi kalacak ve sulanan bitkiler yenecek mi? Hortumun ucuna takılan <strong>sulama tabancası</strong> ise suyun şeklini ve gücünü bitkiye göre ayarlar.</p><h3>Gruptaki hortumlar</h3><table><tr><th>Hortum</th><th>Ortak ölçü</th><th>Ayırt edici özellik</th></tr><tr><td><a href=\"/sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu\">SGS Premium Flex</a></td><td>1/2 inç, 20 m, 3 katlı örgülü</td><td>UV dayanımı, içme suyuna uygun</td></tr><tr><td><a href=\"/sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu\">SGS Thermo Flex</a></td><td>1/2 inç, 20 m, 3 katlı örgülü</td><td>Esnek gövde, gündelik bahçe ve avlu kullanımı</td></tr><tr><td>SGS Marin Flex</td><td>1/2 inç, 20 m, 3 katlı örgülü</td><td>Tekne ve yatta güverte yıkama, tank doldurma</td></tr></table><h3>Seçerken</h3><ul><li><strong>Uzunluk:</strong> Musluktan en uzak bitkiye olan mesafeyi ölçün; köşelerden dolaşacak payı ekleyin. Daha uzun mesafede iki hortum uygun bir ek parçayla birleştirilebilir.</li><li><strong>Çap:</strong> 1/2 inç, ev bahçesi musluklarında yaygın kullanılan ölçüdür.</li><li><strong>Güneş:</strong> UV dayanımı olmayan hortum yaz boyunca güneşte sertleşip çatlayabilir.</li><li><strong>Yenen ürün:</strong> Sebze ve meyve sulamasında içme suyuna uygun hortum tercih edilir.</li></ul><h3>Sulama tabancasında mod seçimi</h3><p>Hortumun açık ucundan çıkan sert akış toprağı oyar ve genç fideleri yatırır. <a href=\"/sgs-3-fonksiyonlu-sulama-tabancasi\">SGS 3 Fonksiyonlu Sulama Tabancası</a> suyu üç farklı akışta verir: fide, tohum yatağı ve saksı için en yumuşak ve dağınık mod; yerleşmiş sebze ve çalıda suyu toprağa yakın, kök bölgesine veren mod; zemin ve araç yıkamada toplu akış.</p><h3>Sulama ve hortum bakımı</h3><ul><li>Yazın sulamayı sabah erken ya da akşam serinliğinde yapın; su buharlaşmadan toprağa iner.</li><li>Sık ve az yerine seyrek ama derin sulama köklerin aşağı doğru gelişmesini destekler.</li><li>Hortumu bitkilerin üzerinden çekmeyin, yol kenarından dolaştırın.</li><li>İş bitince musluğu kapatıp basıncı boşaltın; hortumu düğümsüz sarıp gölgeye alın.</li><li>Bağlantı contalarını mevsim başında kontrol edin, kışın hortumu içinde su bırakmadan saklayın.</li></ul><p>Gruptaki Marin Flex hortum tekne ve yat için hazırlanmıştır; esnek yapısı sayesinde bahçe ve avlu yıkamada da kullanılabilir. Tuzlu suyla temas eden donanımı yıkadıktan sonra hortumun suyunu boşaltıp güneş almayan bir yerde saklamak ömrünü uzatır.</p><p>Diğer bahçe işleri için <a href=\"/kategori?k=ekipman&amp;alt=Bah%C3%A7e%20El%20Aletleri\">Bahçe El Aletleri</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Bahçe hortumu kaç metre olmalı?",
+    "cevap": "Musluk ile en uzak sulama noktası arasındaki mesafe ölçülür ve köşelerden dolaşma payı eklenir. Gruptaki 20 metrelik hortumlar çoğu ev bahçesi için yeterlidir; daha uzun mesafede iki hortum ek parçayla birleştirilir."
+   },
+   {
+    "soru": "Sebze sulamak için hangi hortum uygundur?",
+    "cevap": "Yenen ürünlerin sulanmasında içme suyuna uygun olduğu belirtilen hortumlar tercih edilir. Gruptaki Premium Flex hortum hem içme suyuna uygun hem de güneşe dayanıklıdır."
+   },
+   {
+    "soru": "Sulama tabancası ne işe yarar?",
+    "cevap": "Hortumdan çıkan suyun şeklini ve gücünü ayarlar. Fide ve saksılara yumuşak, dağınık akış; yıkama işlerine toplu akış verilir. Böylece toprak oyulmaz, genç bitkiler yatmaz."
+   },
+   {
+    "soru": "Hortum kışın nasıl saklanır?",
+    "cevap": "İçindeki su tamamen boşaltılır, düzgün halkalar halinde sarılır ve donmayan, güneş almayan bir yerde saklanır. İçinde kalan su donarsa hortum ve bağlantılar zarar görebilir."
+   }
+  ]
+ },
+ "hasere|Böcek İlaçları": {
+  "metab": "Böcek İlacı Seçimi: Hazır Sprey, Konsantre, Tahta Kurdu",
+  "meta": "Uçan ve yürüyen böcekler ile tahta kurdu için kullanıma hazır sprey, konsantre ve ahşap ilacı arasındaki fark; doğru formu ve ambalaj boyunu seçme.",
+  "h1": "Böcek İlaçları",
+  "giris": "Uçan ve yürüyen böceklere karşı kullanıma hazır ve konsantre böcek ilaçları ile ahşaptaki tahta kurdu, ağaç kurdu ve tahta bitine karşı ürünler.",
+  "baslik": "Böcek ilacının formu nasıl seçilir?",
+  "html": "<p><strong>Böcek ilacı</strong> (insektisit) seçimi önce böceği tanımakla başlar; ardından alanın büyüklüğü ve ürünün formu belirlenir. Bu grupta üç ana ürün tipi vardır: seyreltmeden kullanılan hazır spreyler, suyla karıştırılan konsantreler ve ahşaptaki kurtlara karşı hazırlanmış ürünler.</p><h3>Form, kullanım ve uygun alan</h3><table><tr><th>Form</th><th>Nasıl uygulanır?</th><th>Ne zaman seçilir?</th></tr><tr><td>Kullanıma hazır sprey</td><td>Şişe çalkalanıp doğrudan yüzeye püskürtülür</td><td>Bir oda, ofis, sınırlı alan</td></tr><tr><td>Su bazlı konsantre</td><td>Etiketteki oranda suyla seyreltilip pompayla uygulanır</td><td>Ev geneli, bahçe, işletme, çiftlik</td></tr><tr><td>Tahta kurdu ilacı</td><td>Deliklere, çatlaklara ve ahşap yüzeye püskürtülür</td><td>Talaş dökülen mobilya, parke, çatı</td></tr></table><h3>Gruptaki ürünlerden örnekler</h3><ul><li><a href=\"/chrysamed-envira-effect-500-ml-kokusuz-hasere-ilaci\">Chrysamed Envira Effect 500 Ml | Kokusuz Haşere İlacı</a>: Seyreltilmez; ürün bilgisine göre 500 ml ortalama 25–50 m² kapalı yüzey içindir.</li><li><a href=\"/chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli\">Chrysamed Unicid C10 Konsantre Haşere İlacı 1 Lt</a>: Ölçekli şişeli konsantre; sırt pompası ya da soğuk sisleme cihazıyla uygulanır.</li><li><a href=\"/chrysamed-g-05-pro-konsantre-bocek-ilaci\">Chrysamed G-05 Pro Konsantre Böcek İlacı 1 Lt</a>: Bitki kaynaklı Geraniol içeren su bazlı konsantre.</li><li><a href=\"/chrysamed-worm-ex-tahta-agac-kurdu-ilaci-1-lt\">Chrysamed Worm-Ex 1 Lt</a>: Tahta ve ağaç kurduna karşı; 500 ml, 1, 2 ve 5 litrelik ambalajları vardır.</li></ul><h3>Tahta kurdu nasıl anlaşılır?</h3><ul><li>Ahşabın içinden gelen kemirme sesi</li><li>Mobilya altında ya da yüzeyde biriken ince talaş</li><li>Yüzeyde küçük, yuvarlak çıkış delikleri</li></ul><p>Tahta kurdu ilacında ambalaj boyu alana göre seçilir: tek mobilya için küçük şişe, bir oda için 1 litre, ahşap çatı ve ev geneli için büyük bidon. Ürün bilgisine göre yeni başlamış istilada tek uygulama, derin istilada sorun bitene kadar 15 günde bir tekrar önerilir. Cilalı yüzeyde önce görünmeyen bir köşede deneme yapın.</p><h3>Uygulamadan önce</h3><p>Konsantre üründe oran sonucu doğrudan belirler; ölçüyü etiketten alın ve göz kararı karıştırmayın. Karışımı kullanacağınız kadar hazırlayın, artanı etiketteki talimata göre bertaraf edin. Açıktaki gıdaları kaldırın, eldiven takın ve çocukları, evcil hayvanları alandan uzak tutun.</p><p>Belirli zararlılar için <a href=\"/kategori?k=hasere&amp;alt=Hamamb%C3%B6ce%C4%9Fi%20ve%20Kar%C4%B1nca%20%C4%B0la%C3%A7lar%C4%B1\">Hamamböceği ve Karınca İlaçları</a> ve <a href=\"/kategori?k=hasere&amp;alt=Tahtakurusu%20%C4%B0la%C3%A7lar%C4%B1\">Tahtakurusu İlaçları</a> sayfalarına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Hazır sprey mi konsantre böcek ilacı mı almalıyım?",
+    "cevap": "Tek oda ya da küçük alanda pompa hazırlamadan uygulamak için hazır sprey pratiktir. Ev geneli, bahçe ve işletme gibi geniş alanlarda konsantre ürün suyla seyreltilip pompayla daha geniş yüzeye uygulanır."
+   },
+   {
+    "soru": "Tahta kurdu ilacı nasıl uygulanır?",
+    "cevap": "Önce delik çevresindeki ahşap tozu süpürgeyle alınır. Ürün çıkış deliklerine, çatlaklara ve birleşim yerlerine püskürtülür. Ürün bilgisine göre derin istilada uygulama sorun bitene kadar 15 günde bir tekrarlanır."
+   },
+   {
+    "soru": "Konsantre böcek ilacı nasıl seyreltilir?",
+    "cevap": "Pompanın deposuna önce su konur, ardından etiketteki orana göre ölçülen ilaç eklenir ve hafifçe çalkalanır. Oran, hedef böceğe ve uygulama yöntemine göre etikette belirtilir."
+   },
+   {
+    "soru": "Böcek ilacı uygulanan yüzey silinir mi?",
+    "cevap": "Kalıcı etki beklenen ürünlerde uygulanan yüzey hemen silinmez; kendiliğinden kuruması beklenir. Gıdayla temas eden yüzeylere uygulama ve temizlik için etiketteki talimata uyulur."
+   }
+  ]
+ },
+ "hasere|Sinek İlaçları": {
+  "metab": "Karasinek ve Sivrisinek İlacı Nasıl Seçilir?",
+  "meta": "Karasinek için sıvı ve toz ürünler, sivrisinek ve tatarcık için yüzey spreyleri ile cilde uygulanan kovucular; kümes, ahır ve evde sinek kontrolü.",
+  "h1": "Sinek İlaçları",
+  "giris": "Karasinek, sivrisinek ve tatarcığa karşı sıvı ve toz karasinek ürünleri, kullanıma hazır ve konsantre spreyler ile cilde uygulanan kovucu sprey.",
+  "baslik": "Karasinek ve sivrisinekle mücadelede hangi ürün?",
+  "html": "<p><strong>Sinek ilacı</strong> seçerken önce sineğin türüne bakılır. Karasinek çöp, gübre, kümes ve ahır çevresinde ürer; mücadele bu kaynak noktalarına yöneltilir. Sivrisinek ve tatarcık ise durgun suda ürer, akşam saatlerinde insanı arar; burada hem yüzey uygulaması hem de kişiyi koruyan kovucu öne çıkar.</p><h3>Duruma göre ürün tipi</h3><table><tr><th>Durum</th><th>Ürün tipi</th><th>Gruptaki örnek</th></tr><tr><td>Kümes, ahır, çöp çevresinde karasinek</td><td>Sıvı karasinek ürünü</td><td><a href=\"/sinpest-karasinek-ilaci\">Sinpest Karasinek İlacı</a></td></tr><tr><td>Nemli zeminli kümes ve ahır</td><td>Toz karasinek ürünü</td><td><a href=\"/sinpest-toz-karasinek-ilaci\">Sinpest Toz Karasinek İlacı</a></td></tr><tr><td>Evde konan ve uçan sinekler</td><td>Kullanıma hazır ya da konsantre yüzey spreyi</td><td>Kokusuz su bazlı spreyler</td></tr><tr><td>Kamp, yürüyüş, yaz akşamı</td><td>Cilde uygulanan kovucu</td><td><a href=\"/chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml\">Chrysamed Repellent D30 Haşere Kovucu Sprey 100 Ml</a></td></tr></table><p>Sinpest sıvı ve toz ürünlerin ikisi de Halk Sağlığı Ruhsatı taşır ve ürün bilgisine göre uygun koşullarda 30 güne kadar etki hedefler. Etki süresi sıcaklık, nem ve uygulama koşullarına göre değişir. Sıvı ile toz arasındaki seçim, zeminin durumuna ve etiketteki yönteme göre yapılır.</p><h3>Önce kaynak, sonra ilaç</h3><ul><li>Çöp kutularını kapaklı tutun ve sık boşaltın.</li><li>Hayvan gübresini ve dökülen yemi düzenli toplayın.</li><li>Saksı altlıkları, kovalar ve oluklarda su biriktirmeyin; sivrisinek burada ürer.</li><li>Kapı ve pencerelerde sineklik kullanın.</li></ul><h3>Kovucu ile ilacın farkı</h3><p>Kovucu sprey böcek öldürmez, uzak tutar; ortamı değil kişiyi korur ve yalnızca açık cilde uygulanır. Yüze doğrudan sıkılmaz, önce avuca püskürtülüp göz ve dudak çevresinden uzak tutularak sürülür. Ürün bilgisine göre gruptaki %30 DEET içeren kovucu hamilelerde ve 2 yaşından küçük çocuklarda kullanılmaz.</p><h3>Güvenli kullanım</h3><p>Evde yüzey spreyi kullanılacaksa sineklerin konduğu pencere pervazları, kapı çevreleri ve tavan köşeleri hedeflenir. Uygulanan yüzeylerin doğrudan güneş almaması etkinin korunmasına yardım eder.</p><p>Uygulama noktasını seçerken yalnızca gözden uzak olmasına değil, etiketteki güvenlik koşullarına uymasına bakın. Hayvan yem ve su kaplarını, yumurtaları ve açıktaki gıdaları uygulama alanından uzak tutun. Eldiven takın, ürünü orijinal ambalajında ve çocukların erişemeyeceği yerde saklayın.</p>",
+  "sss": [
+   {
+    "soru": "Kümeste karasinek için ne kullanılır?",
+    "cevap": "Kümes ve ahır gibi alanlarda etiket ve ruhsatında bu alanlar için izin verilen karasinek ürünleri kullanılır. Nemli zeminde toz form, diğer noktalarda sıvı form tercih edilebilir; gübre ve dökülen yemin düzenli toplanması ilacın etkisini destekler."
+   },
+   {
+    "soru": "Sivrisinek kovucu sprey çocuklarda kullanılır mı?",
+    "cevap": "Ürüne göre değişir; etiketteki yaş sınırına uyulur. Gruptaki %30 DEET içeren kovucunun ürün bilgisinde 2 yaşından küçük çocuklarda ve hamilelerde kullanılmaması belirtilir. Çocuğa uygularken sprey önce yetişkinin eline sıkılıp sürülür."
+   },
+   {
+    "soru": "Karasinek ilacının etkisi ne kadar sürer?",
+    "cevap": "Gruptaki Sinpest ürünleri uygun koşullarda 30 güne kadar etki hedefler. Süre sıcaklığa, neme ve uygulama koşullarına göre kısalabilir; tekrar aralığı için etiket esas alınır."
+   },
+   {
+    "soru": "Sinek ilacı mı kovucu sprey mi kullanmalıyım?",
+    "cevap": "Sinek ilacı ortamdaki sineklere karşı yüzeye ya da üreme noktalarına uygulanır. Kovucu ise ortamı ilaçlamaz, cilde sürülür ve kişiyi açık havada sivrisinek, tatarcık ve keneden uzak tutar. İkisi farklı amaçlara hizmet eder."
+   }
+  ]
+ },
+ "hasere|Hamamböceği ve Karınca İlaçları": {
+  "metab": "Hamamböceği ve Karınca İlacı: Nereye, Nasıl?",
+  "meta": "Hamamböceği ve karıncanın saklandığı noktalar, mutfakta ilaçlamadan önce hazırlık, hazır sprey ile konsantre arasındaki seçim ve güvenli uygulama.",
+  "h1": "Hamamböceği ve Karınca İlaçları",
+  "giris": "Mutfak, banyo, depo ve bahçede hamamböceği ve karıncaya karşı kullanıma hazır sprey ve suyla seyreltilen konsantre haşere ilaçları.",
+  "baslik": "Hamamböceği ve karınca için ilaç nereye uygulanır?",
+  "html": "<p><strong>Hamamböceği</strong> ve <strong>karınca</strong> gündüz saklanır, gıda ve su bulduğu yerde çoğalır. Bu yüzden uygulamanın başarısı, ilacın türü kadar nereye uygulandığına bağlıdır. Hedef, böceklerin geçtiği ve saklandığı dar noktalardır; açık tezgâh yüzeyi değil.</p><p>Hamamböceği karanlık, sıcak ve nemli aralıkları sever; mutfak ve banyo en sık görüldüğü yerlerdir. Karınca ise bir besin kaynağı bulduğunda aynı hattı tekrar tekrar kullanır. Gece ışığı yakınca kaçan böcekleri ya da karınca sırasının nereden geldiğini izlemek, ilacın gideceği noktayı gösterir.</p><h3>Saklanma ve geçiş noktaları</h3><table><tr><th>Alan</th><th>Uygulama noktası</th></tr><tr><td>Mutfak</td><td>Tezgâh altları ve arkaları, dolap arkaları, buzdolabı ve ocak arkası, süpürgelikler</td></tr><tr><td>Banyo</td><td>Lavabo altı, gider çevresi, boru geçiş delikleri</td></tr><tr><td>Ev geneli</td><td>Kapı ve pencere çevreleri, duvar çatlakları, priz kenarları</td></tr><tr><td>Dış mekân</td><td>Karınca yolu, yuva girişi, bina dış eteği</td></tr></table><h3>Uygulamadan önce mutfağı hazırlayın</h3><ul><li>Açıktaki gıdaları, kapları ve mutfak eşyalarını kaldırın ya da kapatın.</li><li>Kırıntıları süpürün, yağ lekelerini temizleyin; besin kaynağı kalmazsa ilaçlanan noktaya yönelim artar.</li><li>Damlayan musluk ve nemli köşeleri giderin.</li><li>Çatlak ve boru geçişlerini mümkünse kapatın.</li></ul><h3>Hazır sprey mi, konsantre mi?</h3><p>Tek bir mutfakta ya da dolap arkasında sınırlı bir sorun için <a href=\"/chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci\">Chrysamed İnsektisit Max 500 Ml Sprey</a> gibi kullanıma hazır spreyler pompa gerektirmez. Ev geneli, depo, restoran ya da bahçe gibi geniş alanlarda <a href=\"/chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli\">Chrysamed Unicid C10 Konsantre Haşere İlacı 1 Lt</a> ya da <a href=\"/chrysamed-konsantre-ec-hasere-ilaci-1-lt\">Chrysamed Konsantre EC Haşere İlacı 1 Lt</a> gibi konsantreler etiketteki oranda suyla seyreltilip pompayla uygulanır. Ölçekli şişeler ayrı ölçü kabı gerektirmez.</p><h3>Uygulama sırasında</h3><ul><li>Ürünü noktalara ince püskürtme ile, yüzeyi hafifçe ıslatacak kadar uygulayın.</li><li>Gıdayla doğrudan temas eden yüzeylere uygulama yapmayın.</li><li>Kalıcı etki için uygulanan yüzeyi hemen silmeyin, kurumasını bekleyin.</li><li>Eldiven takın, alanı havalandırın; çocukları ve evcil hayvanları yüzeyler kuruyana kadar uzak tutun.</li></ul><p>Uygulamadan sonraki günlerde ölü böcekleri süpürüp atın ve mutfağı her akşam kırıntısız bırakın. Böcek görülmeye devam ediyorsa yeni noktaları not edin; tekrar uygulamayı etiketteki aralıkla bu noktalara yöneltin.</p><p>Uçan böcekler için <a href=\"/kategori?k=hasere&amp;alt=Sinek%20%C4%B0la%C3%A7lar%C4%B1\">Sinek İlaçları</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Mutfakta hamamböceği ilacı nereye sıkılır?",
+    "cevap": "Tezgâh altları ve arkaları, dolap arkaları, buzdolabı ve ocak arkası, süpürgelikler ve boru geçişleri gibi saklanma noktalarına uygulanır. Gıdayla doğrudan temas eden yüzeylere ve açık tezgâha uygulanmaz."
+   },
+   {
+    "soru": "Karınca yolu nasıl ilaçlanır?",
+    "cevap": "Karıncaların izlediği hat ve yuva girişi bulunur, ürün bu hatta ve girişe etiketteki yöntemle uygulanır. Ev içinde karıncayı çeken gıda artıkları ve şekerli lekeler önceden temizlenir."
+   },
+   {
+    "soru": "Hamamböceği ilacından sonra ne kadar beklenir?",
+    "cevap": "Bekleme süresi ürünün etiketinde yazar. Genel kural, uygulanan yüzeylerin kurumasını beklemek ve alanı havalandırmaktır; çocuklar ve evcil hayvanlar bu süre boyunca alandan uzak tutulur."
+   },
+   {
+    "soru": "Hamamböceği ilaçlamadan sonra neden tekrar görünür?",
+    "cevap": "İlaçlama sonrasında saklandıkları yerden çıkan böcekler bir süre görülebilir. Gıda ve su kaynağı devam ediyorsa sorun yeniden başlar; tekrar uygulama aralığı için etiket esas alınır."
+   }
+  ]
+ },
+ "hasere|Tahtakurusu İlaçları": {
+  "metab": "Tahtakurusu İlacı: Belirtiler ve Uygulama Noktaları",
+  "meta": "Tahtakurusunun saklandığı yatak dikişi, baza ve süpürgelik gibi noktalar, valiz kontrolü, tekrar uygulamanın nedeni ve ilaçlamaya hazırlık adımları.",
+  "h1": "Tahtakurusu İlaçları",
+  "giris": "Yatak, baza, koltuk ve süpürgeliklerde tahtakurusuna karşı kullanıma hazır sprey, kokusuz su bazlı ilaç ve konsantre ürünler.",
+  "baslik": "Tahtakurusu nerede saklanır, ilaç nasıl uygulanır?",
+  "html": "<p><strong>Tahtakurusu</strong>, gündüz dar aralıklarda saklanan, geceleri beslenmek için çıkan küçük bir böcektir. Genellikle tek bir noktada kalmaz; yatak, baza, koltuk ve süpürgelikler birlikte ele alınmadığında sorun tekrarlar. Seyahat dönüşü valizle eve taşınması da sık rastlanan bir yoldur.</p><h3>Kontrol ve uygulama noktaları</h3><table><tr><th>Nokta</th><th>Neye bakılır?</th></tr><tr><td>Yatak dikiş araları ve kenar biyeleri</td><td>Canlı böcek, kabuk, koyu lekeler</td></tr><tr><td>Baza içi ve altı, başlık arkası</td><td>Birleşim yerleri, vida delikleri</td></tr><tr><td>Koltuk kıvrımları</td><td>Minder altı, dikiş araları</td></tr><tr><td>Süpürgelik ve priz kenarları</td><td>Duvar ile zemin arasındaki aralık</td></tr><tr><td>Valiz</td><td>İç astar ve fermuar dikişleri</td></tr></table><h3>İlaçlamaya hazırlık</h3><ul><li>Çarşaf, nevresim ve yastık kılıflarını çıkarıp ayrı torbada taşıyarak yıkayın.</li><li>Yatak ve bazanın çevresini süpürgeyle temizleyin, süpürge torbasını dışarıda atın.</li><li>Yatağı duvardan biraz uzaklaştırın; dikişlere ve bazanın içine erişim kolaylaşır.</li><li>Odadaki gıdaları ve evcil hayvan eşyalarını çıkarın.</li></ul><h3>Ürün ve uygulama</h3><p>Valiz ya da tek bir yatak gibi sınırlı bir şüphede <a href=\"/chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci\">Chrysamed İnsektisit Max 500 Ml Sprey</a> seyreltmeden uygulanır. Bir evin bütün yatak odalarını kapsayan uygulamada <a href=\"/chrysamed-insektisit-max-1-lt-tahtakurusu-akrep-ilaci\">Chrysamed İnsektisit Max 1 Lt | Tahtakurusu ve Akrep İlacı</a> el pompası ya da ayarlanabilir başlıkla kullanılır. Bitki kaynaklı Geraniol içeren konsantre bir seçenek arayanlar için <a href=\"/chrysamed-g-05-pro-konsantre-bocek-ilaci\">Chrysamed G-05 Pro Konsantre Böcek İlacı 1 Lt</a> suyla seyreltilerek püskürtülür.</p><ul><li>Başlığı en ince sisi verecek şekilde ayarlayın; damlacık küçüldükçe ilaç dikiş aralarına daha eşit dağılır.</li><li>Yüzeyi ıslatmadan, hafifçe nemlendirecek kadar uygulayın ve kurumasını bekleyin.</li><li>Uygulanan yüzeyi hemen silmeyin.</li><li>Uygulama sırasında eldiven takın, odayı havalandırın; çocukları ve evcil hayvanları yüzeyler kuruyana kadar odaya almayın.</li><li>Yatağı yalnızca üst yüzden değil, kenar biyeleri, alt yüzü ve bazayla birlikte ele alın.</li></ul><h3>Tekrar uygulama neden gerekir?</h3><p>Yumurtalar ilk uygulamadan sonra açılabilir. Bu yüzden tek seferlik ilaçlama çoğu zaman yetmez; etiketteki tekrar uygulama önerisini takip edin. Yoğun ve uzun süren istilalarda ya da konaklama işletmelerinde profesyonel ilaçlama hizmeti almak da bir seçenektir.</p>",
+  "sss": [
+   {
+    "soru": "Tahtakurusu olduğu nasıl anlaşılır?",
+    "cevap": "Yatak dikişlerinde, baza birleşim yerlerinde ve koltuk kıvrımlarında canlı böcek, dökülmüş kabuk ya da koyu renkli küçük lekeler görülür. Sabah fark edilen ısırıklar da şüpheyi artırır; kesin tanı için bu noktalar el feneriyle kontrol edilir."
+   },
+   {
+    "soru": "Tahtakurusu ilacı yatağa sıkılır mı?",
+    "cevap": "Etiketinde yatak ve kumaş yüzeyler için uygun olduğu yazan ürünler yatak dikişlerine, baza kenarlarına ve başlık arkasına hafifçe nemlendirecek kadar uygulanır. Yatak kuruyana kadar kullanılmaz."
+   },
+   {
+    "soru": "Tahtakurusu ilaçlaması kaç kez yapılır?",
+    "cevap": "Yumurtalar ilk uygulamadan sonra açılabildiği için genellikle tekrar uygulama gerekir. Aralık ve tekrar sayısı ürün etiketinde yazar; istila sürdüğü sürece kontrol devam eder."
+   },
+   {
+    "soru": "Seyahat dönüşü valizde tahtakurusu nasıl önlenir?",
+    "cevap": "Valiz eve girmeden kapı önünde açılıp astarı ve fermuar dikişleri kontrol edilir. Giysiler doğrudan yıkamaya alınır; şüphe varsa valiz içine kullanıma hazır sprey etiketteki şekilde uygulanır."
+   }
+  ]
+ },
+ "hasere|Kene ve Akar Ürünleri": {
+  "metab": "Kene ve Ev Tozu Akarı: Kovucu ve Sprey Seçimi",
+  "meta": "Kene ile ev tozu akarı arasındaki fark; açık havada kovucu kullanımı, yatak ve halıda akar spreyi uygulaması ve kene tutunduğunda yapılacaklar.",
+  "h1": "Kene ve Akar Ürünleri",
+  "giris": "Açık havada keneye karşı cilde uygulanan kovucu, alan uygulaması için konsantre haşere ilacı ve yatak, halı ile kumaşlarda ev tozu akarına karşı sprey.",
+  "baslik": "Kene ve akar için hangi ürün, nasıl kullanılır?",
+  "html": "<p><strong>Kene</strong> ve <strong>ev tozu akarı</strong> sık karıştırılır ama farklı sorunlardır. Kene; otlak, çalılık ve ormanlık alanda insana ve hayvana tutunan, gözle görülen bir canlıdır. Ev tozu akarı ise gözle görülmeyecek kadar küçüktür, deri döküntüleriyle beslenir ve yatak, yastık, halı ile kumaş döşemelerde yaşar.</p><h3>Sorun, yer ve ürün tipi</h3><table><tr><th>Sorun</th><th>Nerede?</th><th>Ürün tipi</th></tr><tr><td>Keneden korunma</td><td>Kamp, piknik, otlak, ormanlık alan</td><td>Cilde uygulanan kovucu</td></tr><tr><td>Bahçe, barınak çevresinde kene</td><td>Ot ve çalı kenarları, hayvan barınağı</td><td>Suyla seyreltilen konsantre</td></tr><tr><td>Ev tozu akarı</td><td>Yatak, yastık, yorgan, halı, kumaş koltuk</td><td>Kumaşa uygulanan su bazlı sprey</td></tr></table><h3>Açık havada keneden korunma</h3><p><a href=\"/chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml\">Chrysamed Repellent D30 Haşere Kovucu Sprey 100 Ml</a> %30 DEET içerir ve öldürmez, uzak tutar. Açık cilde 15–20 cm mesafeden uygulanır; kene riski olan alanlarda bacak ve bilekler atlanmaz. Ürün bilgisine göre hamilelerde ve 2 yaşından küçük çocuklarda kullanılmaz. Açık renkli, uzun paçalı giysi giymek, paçaları çorabın içine almak ve dönüşte vücudu, özellikle diz arkası, bel ve saç diplerini kontrol etmek korumayı tamamlar.</p><h3>Kene tutunursa</h3><p>Keneyi çıplak elle koparmaya, ezmeye ya da üzerine kolonya, sigara gibi şeyler sürmeye çalışmayın. En yakın sağlık kuruluşuna başvurun; keneyle temastan sonraki günlerde ateş, halsizlik gibi şikâyetler olursa bunu hekime mutlaka söyleyin. Kedi ve köpekte görülen keneler için veterinere başvurun; insan için hazırlanmış kovucuları hayvana uygulamayın.</p><h3>Yatak ve halıda akar spreyi</h3><p><a href=\"/chrysamed-mite-ex-500-ml-akar-mite-spreyi\">Chrysamed Mite-Ex 500 Ml - Yatak ve Ev Tozu Akarlarına Karşı Doğal Kalkan</a> bitki kaynaklı Geraniol içeren su bazlı bir spreydir.</p><ul><li>Şişeyi çalkalayın, kumaşa 30–40 cm mesafeden, ıslatmadan nemlendirecek kadar püskürtün.</li><li>Odayı havalandırın, kumaşın kendiliğinden kurumasını bekleyin.</li><li>Kuruduktan sonra yüzeyi elektrikli süpürgeyle çekin; akar kalıntıları uzaklaşır.</li><li>Nevresim ve yastık kılıflarını düzenli yıkayın, odayı havalandırarak nemi düşük tutun.</li></ul><p>Bahçe ve barınak çevresinde alan uygulaması gerekiyorsa <a href=\"/chrysamed-konsantre-ec-hasere-ilaci-50-ml\">Chrysamed Konsantre EC Haşere İlacı 50 Ml</a> gibi konsantreler kullanılır. Hedef zararlıyı, seyreltme oranını ve uygulayıcı koşullarını etiketten kontrol edin; uygulamada eldiven takın.</p>",
+  "sss": [
+   {
+    "soru": "Kene kovucu sprey nasıl uygulanır?",
+    "cevap": "Giysinin dışında kalan açık cilde 15–20 cm mesafeden eşit miktarda püskürtülür. Yüze doğrudan sıkılmaz; önce avuca alınıp göz ve dudak çevresinden uzak sürülür. Kene riski olan alanda bacak ve bilekler atlanmaz."
+   },
+   {
+    "soru": "Ev tozu akarı spreyi nereye uygulanır?",
+    "cevap": "Yatak süngeri, yastık, yorgan, halı, kumaş koltuk, kalın perde, pelüş oyuncak ve araç koltuklarına uygulanır. Kumaş ıslatılmadan nemlendirilir, kuruduktan sonra süpürgeyle çekilir."
+   },
+   {
+    "soru": "Vücuda kene yapışırsa ne yapılmalı?",
+    "cevap": "Kene çıplak elle koparılmaz, ezilmez ve üzerine bir şey sürülmez. En yakın sağlık kuruluşuna başvurulur; sonraki günlerde ateş ya da halsizlik olursa keneyle temas hekime bildirilir."
+   },
+   {
+    "soru": "Kene ile akar aynı şey mi?",
+    "cevap": "Hayır. Kene gözle görülen, açık alanda insana ve hayvana tutunan bir canlıdır. Ev tozu akarı mikroskobiktir, yatak ve halı gibi kumaşlarda yaşar ve hassas kişilerde alerji belirtileriyle ilişkilendirilir."
+   }
+  ]
+ },
+ "hasere|Fare İlaçları": {
+  "metab": "Fare İlacı: Mum Blok, Pasta ve Tane Yem Farkı",
+  "meta": "Fare ve sıçan yemlerinde mum blok, pasta ve tane buğday formunun farkı; yem istasyonu kullanımı, geçiş yollarını bulma ve çocuk ile evcil hayvan güvenliği.",
+  "h1": "Fare İlaçları",
+  "giris": "Ev faresi, çatı faresi ve sıçana karşı mum blok, pasta ve tane buğday formunda, Difenacoum etken maddeli kemirgen yemleri.",
+  "baslik": "Fare yemi nasıl seçilir ve güvenle yerleştirilir?",
+  "html": "<p><strong>Fare ilacı</strong> (rodentisit), kemirgenlerin yiyeceği şekilde hazırlanmış bir yemdir. Bu gruptaki ürünlerin etken maddesi Difenacoum, kanın pıhtılaşmasını engelleyen antikoagülan bir maddedir ve etkisi gecikmeli görülür. Yemi yiyen fare hemen ölmediği için koloninin diğer bireyleri yemden çekinmez.</p><h3>Ortama göre yem formu</h3><table><tr><th>Form</th><th>Öne çıkan özellik</th><th>Uygun ortam</th></tr><tr><td><a href=\"/chrysamed-ratex-mum-blok-fare-ilaci-100-gr\">Mum blok</a></td><td>Neme ve suya dayanıklı, formunu korur</td><td>Bodrum, çatı arası, lağım, bahçe</td></tr><tr><td><a href=\"/chrysamed-ratex-pasta-fare-ilaci-100-gr\">Pasta</a></td><td>Yumuşak, kemirgen için çekici</td><td>Kuru ve kapalı alan, istasyon içi</td></tr><tr><td><a href=\"/ramorin-tane-bugday-fare-ilaci-200-gr\">Tane buğday</a></td><td>Acılaştırıcı madde içerir</td><td>Ev ve ticari alanlar, depo, kiler</td></tr></table><h3>Geçiş yollarını bulmak</h3><p>Fareler duvar diplerini izleyerek hareket eder. Dışkı, kemirilmiş ambalaj ve kablo, duvar dibinde yağlı sürtünme izleri ve delikler etkin geçiş noktalarını gösterir. Yem bu yolların üzerine, kuytu köşelere konur; açık alanın ortasına konan yem daha az tüketilir.</p><h3>Yem istasyonu ve güvenlik</h3><ul><li><strong>Kapalı, tercihen kilitli yem istasyonu kullanın:</strong> Çocukların, evcil hayvanların ve hedef dışı canlıların yeme ulaşmasını önler, yemi nemden korur.</li><li><strong>Eldivenle yerleştirin:</strong> İnsan kokusu yeme geçerse fareler yemi reddedebilir; eldiven sizi de korur.</li><li><strong>Etiketteki koruyucu ekipmanı kullanın:</strong> Ürün etiketlerinde maske, koruyucu giysi, eldiven ve gözlük belirtilir.</li><li><strong>Gıdadan uzak tutun:</strong> Yemi gıda, hayvan yemi ve mutfak eşyalarının yakınına koymayın.</li><li><strong>Düzenli kontrol edin:</strong> Tüketilen yemi etiketteki aralıkla yenileyin, ölü kemirgenleri eldivenle toplayıp kapalı torbada atın.</li></ul><h3>Kaza durumunda</h3><p>Bir çocuğun yemi ağzına aldığından şüpheleniliyorsa ürün ambalajıyla birlikte 114 Ulusal Zehir Danışma Merkezi aranır ya da sağlık kuruluşuna gidilir. Evcil hayvan yemi yediyse vakit kaybetmeden veterinere başvurulur; ambalaj yanında götürülür.</p><p>Fareyle mücadelede sabır gerekir: Etki gecikmeli olduğu için ilk günlerde yem tüketilse de fareler görülmeye devam edebilir. Tüketim durana kadar istasyonları kontrol etmek ve yemi yenilemek, yeni bir ürün denemekten daha sonuç alıcıdır.</p><p>Yem, sorunun bir kısmını çözer. Delikleri ve boru geçişlerini kapatmak, gıdayı kapalı kaplarda saklamak ve çöpü kapalı tutmak yeni farelerin gelmesini azaltır.</p>",
+  "sss": [
+   {
+    "soru": "Mum blok mu pasta fare ilacı mı seçmeliyim?",
+    "cevap": "Bodrum, çatı arası ve bahçe gibi rutubetli yerlerde neme dayanıklı mum blok formunu korur. Kuru ve kapalı alanlarda yumuşak dokulu pasta kemirgenler için daha çekicidir; her ikisi de istasyon içinde kullanılır."
+   },
+   {
+    "soru": "Fare ilacı ne kadar sürede etki eder?",
+    "cevap": "Difenacoum gecikmeli etki eden bir antikoagülandır. Pasta ürünün bilgisine göre ölüm, öldürücü miktar alındıktan 5–10 gün sonra gerçekleşir; bu gecikme koloninin yemden çekinmesini önler."
+   },
+   {
+    "soru": "Evcil hayvan olan evde fare zehiri nasıl kullanılır?",
+    "cevap": "Yem yalnızca hayvanın ulaşamayacağı kapalı, tercihen kilitli yem istasyonunda ve hayvanın girmediği noktalarda kullanılır. Hayvanın yem yediğinden şüphelenilirse ambalajla birlikte hemen veterinere başvurulur."
+   },
+   {
+    "soru": "Fare yemi nereye konur?",
+    "cevap": "Farelerin geçiş yolları olan duvar dipleri, delik ağızları ve dışkının görüldüğü kuytu köşelere konur. Yem gıda, hayvan yemi ve mutfak eşyalarından uzak tutulur."
+   }
+  ]
  }
 }
