@@ -213,7 +213,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
-            h = kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))
+            h = satici_unvan(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h)))))), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -417,6 +417,17 @@ def menu_logo(out):
     for k, v in out.items():
         if k.endswith('.html') and isinstance(v[2], str) and '<div class="bas"><img' in v[2]:
             v[2] = re.sub(r'<div class="bas"><img src="[^"]*"', '<div class="bas"><img src="/tohumexpress-foto/te-logo-menu.webp" width="236" height="63"', v[2]).replace('</head>', '<style>.mmenu .bas{padding:14px 12px 14px 18px}.mmenu .bas img{height:auto;width:236px;max-width:calc(100% - 52px)}.mmenu.on{z-index:2147483646}.mmenu .kl>a,.mmenu .ac>summary{box-sizing:border-box;width:100%;padding-right:16px}.mmenu .kl>a::after,.mmenu .ac>summary::after{position:static;flex:none;width:22px;text-align:center;font-weight:600;margin-left:auto;font-size:22px;color:var(--muted)}</style></head>', 1)
+
+# Google Merchant: satıcı firmanın ünvanı İletişim sayfasında ve kurum verisinde (legalName) görünür.
+# Alt bilgideki ünvan geçicidir (Merchant incelemesi sürerken); ALT_UNVAN = False yapılınca kalkar.
+ALT_UNVAN = True
+UNVAN = 'Hastürk Gübre San. ve Tic. Ltd. Şti.'
+def satici_unvan(h, f):
+    if ALT_UNVAN: h = h.replace('© 2026 Tohum Express. Tüm hakları saklıdır.', '© 2026 Tohum Express · ' + UNVAN + ' Tüm hakları saklıdır.')
+    h = h.replace('"@type": "OnlineStore", "name": "Tohum Express",', '"@type": "OnlineStore", "name": "Tohum Express", "legalName": "' + UNVAN + '",')
+    if f == 'tohumexpress-iletisim.html':
+        h = h.replace('<!--/SAYFA--></div><div class="kartlar">', '<!--/SAYFA--></div><p style="margin:0 0 18px;color:var(--muted);font-size:14.5px">Tohum Express, <b style="color:var(--ink)">' + UNVAN + '</b> tarafından işletilir. Adres: Kızılcaali Mah. Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul</p><div class="kartlar">', 1)
+    return h
 
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
