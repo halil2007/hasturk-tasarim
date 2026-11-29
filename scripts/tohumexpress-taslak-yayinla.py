@@ -29,12 +29,22 @@ def urun_sayfasi_ayir(h):
         h = h[:i] + '__' + ad + '__' + h[j:]
     return h
 
+# Uzantısız adresler: sayfa içindeki bağlantılar /kategori, /sepet, /urun-adi biçimine çevrilir (kaynak dosyalar değişmez)
+TEMIZ_ADLAR = ['kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum', 'bulunamadi']
+def temiz(h):
+    h = h.replace('/tohumexpress-odeme*', '/odeme*')
+    h = re.sub(r'/?tohumexpress-urun\.html\?u=', '/', h)
+    h = re.sub(r'/?tohumexpress-ana-sayfa\.html', '/', h).replace('com//', 'com/').replace('"/#', '"/#')
+    h = re.sub(r'/?tohumexpress-(' + '|'.join(TEMIZ_ADLAR) + r')\.html', r'/\1', h)
+    return h
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
         if f.startswith('tohumexpress-') and f.endswith('.html'):
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
+            h = temiz(h)
             out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')
     for f in sorted(os.listdir(foto)):
@@ -50,8 +60,8 @@ def urunler():
         U |= set(json.load(open(os.path.join(VERI, f), encoding='utf-8')))
     return sorted(u for u in U if len(u) > 3)
 
-K = '/tohumexpress-kategori.html'
-B = '/tohumexpress-bilgi.html'
+K = '/kategori'
+B = '/bilgi'
 # ikas'taki eski adresler → yeni adresler (301). Ürün adresleri aynı kaldığı için burada yalnız değişenler var.
 YONLENDIR = {
     # ürünler (ikas'taki adresi farklı olanlar)
@@ -69,14 +79,14 @@ YONLENDIR = {
     '/altinvadi': K + '?m=Altınvadi', '/arzuman': K + '?m=Arzuman', '/dsv-lippa': K + '?m=Dsv-Lippa', '/hg-': K + '?m=HG', '/hasturk-gubre': K + '?m=Hastürk Gübre',
     # sayfalar
     '/pages/iletisim': B + '#iletisim', '/pages/hakkimizda': B + '#hakkimizda', '/pages/teslimat-ve-iade-kosullari': B + '#teslimat',
-    '/pages/gizlilik-politikasi': B + '#gizlilik', '/pages/mesafeli-satis-sozlesmesi': B + '#mesafeli', '/pages/sss': '/tohumexpress-ana-sayfa.html#sss',
-    '/pages/order-tracking': '/tohumexpress-hesabim.html#siparisler', '/pages/brands': K + '?m=Altınvadi',
+    '/pages/gizlilik-politikasi': B + '#gizlilik', '/pages/mesafeli-satis-sozlesmesi': B + '#mesafeli', '/pages/sss': '/#sss',
+    '/pages/order-tracking': '/hesabim#siparisler', '/pages/brands': K + '?m=Altınvadi',
     # ikas'ın eski alt site haritaları → yeni site haritası
     '/pages.xml': '/sitemap.xml', '/products.xml': '/sitemap.xml', '/collections.xml': '/sitemap.xml',
-    '/account': '/tohumexpress-giris.html', '/account/login': '/tohumexpress-giris.html', '/cart': '/tohumexpress-sepet.html', '/search': K,
+    '/account': '/giris', '/account/login': '/giris', '/cart': '/sepet', '/search': K,
 }
 # Arama motorlarına hiçbir zaman açılmayacak sayfalar
-GIZLI = ['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-giris.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html',
+GIZLI = ['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-giris.html', '/tohumexpress-sepet.html', '/tohumexpress-bulunamadi.html', '/tohumexpress-odeme.html',
          '/tohumexpress-yorum-yap.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']
 
 def temel():

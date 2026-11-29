@@ -5,6 +5,7 @@ import { urunApi, katalogOku, canliBetik } from './katalog-api.js';
 import { siparisKaydet, siparisApi } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi } from './yetki-api.js';
 
+const TEMIZ = new Set(['kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
@@ -40,8 +41,8 @@ async function llmsMetni(env) {
   Object.entries(K).filter(([, c]) => c.yeni && c.aktif !== false).forEach(([s, c]) => urunler.push(`- [${c.ad}](${A}/${s})`));
   return ['# Tohum Express', '', '> Türkiye merkezli çevrim içi tohum, fide, toprak-gübre, modüler sebze yatağı ve saksı mağazası. Her tohum sayfasında ekim zamanı, ekim derinliği, çimlenme süresi ve hasat bilgisi bulunur.', '',
     'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: havale/EFT. İletişim: 0553 727 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
-    '## Kategoriler', ...kat.map(([k, a]) => `- [${a}](${A}/tohumexpress-kategori.html?k=${k})`), '',
-    '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Kurumsal, iletişim, teslimat ve iade](${A}/tohumexpress-bilgi.html)`, `- [Blog](${A}/blog)`, '',
+    '## Kategoriler', ...kat.map(([k, a]) => `- [${a}](${A}/kategori?k=${k})`), '',
+    '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Kurumsal, iletişim, teslimat ve iade](${A}/bilgi)`, `- [Blog](${A}/blog)`, '',
     '## Ürünler', ...urunler, ''].join('\n');
 }
 
@@ -49,7 +50,7 @@ async function siteHaritasi(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak'], A = 'https://tohumexpress.com';
-  const L = [A + '/', ...kat.map((k) => `${A}/tohumexpress-kategori.html?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), A + '/tohumexpress-bilgi.html', A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
+  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), A + '/bilgi', A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + L.map((u) => `<url><loc>${u.replace(/&/g, '&amp;')}</loc></url>\n`).join('') + '</urlset>\n';
 }
 
@@ -61,12 +62,24 @@ export default {
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
-    if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /tohumexpress-odeme\nDisallow: /tohumexpress-sepet\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /panel\nDisallow: /hesabim\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/llms.txt') return new Response(await llmsMetni(env), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
     if (YONLENDIR[p]) return Response.redirect(url.origin + encodeURI(YONLENDIR[p]), 301);
+    // Eski .html adresleri uzantısız adrese kalıcı yönlenir (/tohumexpress-kategori.html?k=x → /kategori?k=x)
+    const hm = p.match(/^\/tohumexpress-([a-z0-9-]+)\.html$/);
+    if (hm && req.method === 'GET') {
+      const q = new URLSearchParams(url.search); let y;
+      if (hm[1] === 'ana-sayfa') y = '/';
+      else if (hm[1] === 'urun') { const u = q.get('u'); q.delete('u'); y = u ? '/' + u.split('|')[0] : '/'; }
+      else if (hm[1] === 'blog') y = '/blog'; else if (hm[1].startsWith('blog-')) y = '/blog/' + hm[1].slice(5);
+      else y = '/' + hm[1];
+      const qs = q.toString(); return Response.redirect(url.origin + encodeURI(y) + (qs ? '?' + qs : ''), 301);
+    }
+    if (TEMIZ.has(p.slice(1))) p = '/tohumexpress-' + p.slice(1) + '.html';
+    const bulunamadi = () => new Response(F['/tohumexpress-bulunamadi.html'] ? F['/tohumexpress-bulunamadi.html'][2] : 'Sayfa bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
-    if (!taslak && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/tohumexpress-giris.html', 302) : new Response('Bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
+    if (!taslak && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
     let K = null;
     if (p === '/blog') p = '/tohumexpress-blog.html';
     else if (p.startsWith('/blog/')) p = '/tohumexpress-blog-' + p.slice(6) + '.html';
@@ -78,7 +91,7 @@ export default {
     const f = F[p];
     const foto = p.startsWith('/tohumexpress-foto/');
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : 'public, max-age=0, must-revalidate' };
-    if (!f) return new Response('<!doctype html><meta charset="utf-8"><title>Sayfa bulunamadı | Tohum Express</title><p style="font-family:sans-serif;padding:40px">Aradığınız sayfa bulunamadı. <a href="/">Ana sayfaya dönün</a> ya da <a href="/tohumexpress-kategori.html?k=sebze">tohumlara göz atın</a>.</p>', { status: 404, headers: { ...h, 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8' } });
+    if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
