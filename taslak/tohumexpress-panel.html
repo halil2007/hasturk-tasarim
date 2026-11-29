@@ -278,6 +278,7 @@
    <a href="#genel" data-v="genel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Genel Bakış</a>
    <div class="sep">SATIŞ</div>
    <a href="#siparisler" data-v="siparisler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Siparişler<span class="bd b" id="bdYeni">4</span></a>
+   <a href="#manuel" data-v="manuel" class="sub">Manuel sipariş</a>
    <a href="#iadeler" data-v="iadeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>İadeler<span class="bd">2</span></a>
    <div class="sep">ÜRÜNLER</div>
    <a href="#urunler" data-v="urunler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Ürünler<span class="bd o" id="bdUrun">0</span></a>
@@ -332,6 +333,8 @@
      <div class="two"><label class="f">Kanal<select><option>E-posta</option><option>E-posta + SMS</option><option>WhatsApp mesajı</option></select></label><label class="f">Yayın<select><option>4–5 yıldız hemen yayınlansın, diğerleri onaya düşsün</option><option>Hepsi onaydan sonra yayınlansın</option><option>Hepsi hemen yayınlansın</option></select></label></div>
      <div class="sw"><span>Fotoğraflı yorum izni</span><button class="tg on"></button></div>
      <div class="sw"><span>Yorum bağlantısı tek tıkla, giriş gerektirmeden açılsın</span><button class="tg on"></button></div>
+     <div class="sw"><span>Hesabım › Siparişlerim'den de yorum yazılabilsin</span><button class="tg on"></button></div>
+     <p style="font-size:13px;color:var(--muted);margin:12px 0 0">E-postadaki “Yorum yap” düğmesi siparişe özel, 60 gün geçerli bir bağlantı açar; müşteri giriş yapmadan siparişteki her ürüne yıldız verip yorum yazar. <a href="tohumexpress-yorum-yap.html" style="color:var(--p);font-weight:600">Yorum sayfasını gör</a> · <a href="tohumexpress-eposta-yorum.html" style="color:var(--p);font-weight:600">E-postayı gör</a></p>
     </div>
     <div class="card"><div class="hd"><h3>Google bildirimi</h3></div>
      <dl class="kv" style="grid-template-columns:1fr auto"><dt>Tohum Express'te yazılan yorumlar</dt><dd><span class="tag g">Google'a bildirilir</span></dd><dt>Önceki mağazadan aktarılan yorumlar</dt><dd><span class="tag">Bildirilmez</span></dd></dl>
@@ -489,6 +492,24 @@
     </div>
     <p style="color:var(--muted);font-size:12.5px;margin:12px 0 0">Sınırlar: anahtar başına dakikada 120 istek · toplu yüklemede 500 ürün · tüm yanıtlar JSON · tarih alanları ISO 8601 (UTC).</p>
    </div>
+   <div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Kargo entegrasyonu akışı <small>siparişi kendi kargo anlaşmanızla gönderin, durumu API ile bildirin</small></h3></div></div>
+    <div class="guide">
+     <div class="gs"><div><b>Sipariş entegrasyonunuza düşer</b><p>Yeni ya da manuel her sipariş <code>order.created</code>, ödemesi alınınca <code>order.paid</code> webhook'u ile entegrasyon sisteminize gelir. Bildirimde ürünler, desi, teslimat adresi, alıcı telefonu ve fatura bilgisi (bireysel T.C. / kurumsal VKN) bulunur.</p></div></div>
+     <div class="gs"><div><b>Hazırlanıyor durumuna alın</b><p>Paketlemeye başladığınızda durumu güncelleyin; müşteri hesabında “Hazırlanıyor” görür.</p><pre>PUT /v1/orders/10480/status
+{ "status": "preparing" }</pre></div></div>
+     <div class="gs"><div><b>Kargo etiketini kendi anlaşmanızla oluşturun, takip bilgisini gönderin</b><p>Etiketi entegrasyonunuzda (Yurtiçi, Aras, MNG, hepsiJET…) kendi kargo anlaşmanızla alın; sonra takip numarasını bize bildirin. Sipariş “Kargoda” olur, müşteriye takip bağlantılı e-posta ve SMS kendiliğinden gider.</p><pre>POST /v1/orders/10480/shipments
+{
+  "carrier": "yurtici",
+  "tracking_number": "123456789012",
+  "tracking_url": "https://...",
+  "items": [{ "sku": "ALT-KTD-5", "qty": 2 }],   // kısmi gönderim için; boşsa tümü
+  "notify_customer": true
+}</pre></div></div>
+     <div class="gs"><div><b>Teslim edildi bilgisini gönderin</b><p>Kargo teslim edildiğinde durumu “delivered” yapın. Bu bildirim yorum otomasyonunu başlatır: ayarladığınız gün sayısı sonra müşteriye “Yorum yap” e-postası gider.</p><pre>PUT /v1/orders/10480/status
+{ "status": "delivered", "delivered_at": "2026-12-02T14:10:00Z" }</pre></div></div>
+     <div class="gs"><div><b>İptal ve iade</b><p><code>PUT /v1/orders/{id}/status</code> ile <code>cancelled</code>; iade için <code>POST /v1/orders/{id}/returns</code>. Durum değişiklikleri <code>shipment.updated</code> / <code>order.updated</code> webhook'larıyla diğer bağlı sistemlerinize de iletilir.</p></div></div>
+    </div>
+   </div>
    <div class="grid g2">
     <div class="card"><div class="hd"><h3>API anahtarları</h3></div><table class="t" id="keys"></table></div>
     <div class="card"><div class="hd"><h3>Son 24 saat istek <small>anahtar başına dakikada 120 istek sınırı</small></h3></div><div class="chart" id="apiChart"></div></div>
@@ -516,10 +537,41 @@
   </section>
 
   <section id="v-siparisler">
-   <div class="top" style="display:flex;align-items:center"><span style="color:var(--muted)" id="oSum"></span><div class="r"><button class="btn blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/></svg> Hazırlama listesi</button><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg> Yenile</button><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg> Dışa aktar ▾</button></div></div>
+   <div class="top" style="display:flex;align-items:center"><span style="color:var(--muted)" id="oSum"></span><div class="r"><a class="btn blue" href="#manuel">+ Manuel sipariş</a><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/></svg> Hazırlama listesi</button><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg> Yenile</button><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg> Dışa aktar ▾</button></div></div>
    <div class="frow"><label class="in grow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="oQ" placeholder="Sipariş no, müşteri, ürün, SKU"></label><label class="in">📅 <input placeholder="gg.aa.yyyy – gg.aa.yyyy" style="width:180px"></label><label class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><select><option>Kargo firması</option><option>Yurtiçi</option><option>Aras</option><option>MNG</option></select></label><label class="in"><select id="oPay"><option value="">Ödeme: tümü</option><option>Kart</option><option>Havale/EFT</option></select></label><label class="in"><select id="oFat"><option value="">Fatura: tümü</option><option value="b">Bireysel</option><option value="k">Kurumsal</option></select></label><button class="btn" id="oClr">✕ Filtreyi temizle</button></div>
    <div class="tabsbox"><div class="tabs" id="oTabs"></div></div>
    <div class="card" style="padding:0"><table class="t" id="oList"></table><div class="pg"><span id="oPg"></span><span>Sayfa başına <select class="chip" style="height:32px"><option>25</option><option>50</option></select></span></div></div>
+  </section>
+  <section id="v-manuel">
+   <div class="form">
+    <div>
+     <div class="card"><div class="hd"><h3>Müşteri</h3><span class="ai" id="mnYeni">+ Yeni müşteri</span></div>
+      <label class="f">Kayıtlı müşteri ara<input id="mnMus" list="mnMusL" placeholder="Ad, e-posta ya da telefon yazın"><datalist id="mnMusL"></datalist></label>
+      <div id="mnMusBilgi" style="color:var(--muted);font-size:13px"></div>
+      <div class="two" id="mnYeniF" style="display:none"><label class="f">Ad soyad<input></label><label class="f">Cep telefonu<input placeholder="5XX XXX XX XX"></label><label class="f">E-posta <em>(isteğe bağlı; sipariş bilgisi gider)</em><input type="email"></label><label class="f">İl / ilçe<input></label><label class="f" style="grid-column:1/-1">Açık adres<textarea style="height:70px"></textarea></label></div>
+     </div>
+     <div class="card"><div class="hd"><h3>Ürünler</h3></div>
+      <label class="f">Ürün ekle<input id="mnUr" list="mnUrL" placeholder="Ürün adı ya da SKU yazın, listeden seçin"><datalist id="mnUrL"></datalist></label>
+      <table class="t" id="mnKal"></table>
+     </div>
+     <div class="card"><div class="hd"><h3>Teslimat ve fatura</h3></div>
+      <div class="two"><label class="f">Teslimat<select><option>Kargo ile gönderilecek</option><option>Mağazadan teslim</option><option>Elden teslim edildi</option></select></label><label class="f">Fatura<select id="mnFat"><option value="b">Bireysel (T.C. kimlik no)</option><option value="k">Kurumsal (vergi no)</option></select></label></div>
+      <div class="two" id="mnFatB"><label class="f">T.C. kimlik no<input maxlength="11"></label></div>
+      <div class="three" id="mnFatK" style="display:none"><label class="f">Firma unvanı<input></label><label class="f">Vergi dairesi<input></label><label class="f">Vergi numarası<input maxlength="10"></label></div>
+      <label class="f">Sipariş notu <em>(müşteri görmez)</em><textarea style="height:64px" placeholder="Örn. Telefonla alındı, salı günü gönderilecek"></textarea></label>
+     </div>
+    </div>
+    <div>
+     <div class="card"><h3 style="margin-bottom:10px">Sipariş kaynağı</h3><div class="cats"><label><input type="radio" name="mk" checked>Telefon</label><label><input type="radio" name="mk">WhatsApp</label><label><input type="radio" name="mk">Mağaza</label><label><input type="radio" name="mk">E-posta</label><label><input type="radio" name="mk">Diğer</label></div></div>
+     <div class="card"><h3 style="margin-bottom:10px">Ödeme</h3>
+      <select class="chip" id="mnOde" style="width:100%"><option>Ödeme linki gönder (kart)</option><option>Havale / EFT bekleniyor</option><option>Kapıda ödeme</option><option>Ödendi (nakit / POS)</option></select>
+      <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0" id="mnOdeN">Müşteriye SMS ve e-postayla güvenli ödeme bağlantısı gider; ödeme yapılınca sipariş “Yeni” olarak düşer.</p></div>
+     <div class="card"><h3 style="margin-bottom:10px">Özet</h3>
+      <dl class="kv" style="grid-template-columns:1fr auto"><dt>Ara toplam</dt><dd id="mnAra">₺0</dd><dt>İndirim</dt><dd><input id="mnInd" value="0" style="width:90px;height:32px;border:1px solid var(--line);border-radius:8px;padding:0 8px;text-align:right"></dd><dt>Kargo</dt><dd><select id="mnKar" style="height:32px;border:1px solid var(--line);border-radius:8px"><option value="auto">Otomatik</option><option value="0">Ücretsiz</option></select></dd><dt><b>Toplam</b></dt><dd><b id="mnTop">₺0</b></dd></dl>
+      <button class="btn blue" style="width:100%;justify-content:center;margin-top:14px;height:46px">Siparişi oluştur</button>
+      <p style="color:var(--muted);font-size:12.5px;margin:10px 0 0">Manuel siparişler de entegrasyonunuza <code>order.created</code> bildirimiyle (<code>channel: "manuel"</code>) düşer; kargo aynı akışla gönderilir.</p></div>
+    </div>
+   </div>
   </section>
   <section id="v-iadeler"><div class="card" style="padding:0"><table class="t" id="iList"></table></div></section>
   <section id="v-musteriler">
@@ -713,7 +765,7 @@ $('#tree').innerHTML = '<div class="row" style="font-size:12px;color:var(--muted
 $('#apiK').innerHTML = [['Aktif anahtar', '3'], ['Bugünkü istek', '18.402'], ['Hata oranı', '%0,4'], ['Webhook teslim', '%99,8']].map(([l, v]) => `<div class="card kpi"><span class="l">${l}</span><div class="v">${v}</div></div>`).join('');
 $('#keys').innerHTML = '<tr><th>Ad</th><th>Anahtar</th><th>İzinler</th><th>Son kullanım</th><th></th></tr>' + [['Ürün yükleme (ERP)', 'te_live_8f2a…91c4', 'Ürün, stok, fiyat: yazma', '2 dk önce'], ['Kargo entegrasyonu', 'te_live_c71e…0b2d', 'Sipariş: okuma · Kargo: yazma', '14 dk önce'], ['Muhasebe programı', 'te_live_55d0…e7a1', 'Sipariş, fatura: okuma', 'Dün']].map(([a, k, s, t]) => `<tr><td><b>${a}</b></td><td><code>${k}</code></td><td>${s}</td><td style="color:var(--muted)">${t}</td><td class="num"><a class="btn" style="height:28px">Yönet</a></td></tr>`).join('');
 seed = 3; line($('#apiChart'), Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0') + ':00'), [{ name: 'İstek', data: Array.from({ length: 24 }, (_, i) => Math.round(300 + 900 * Math.exp(-((i - 14) ** 2) / 30) + rnd() * 150)), color: G }], (v) => nf(Math.round(v)), 200);
-$('#eps').innerHTML = [['get', '/v1/products', 'Ürünleri listele (sayfalı, filtreli)'], ['post', '/v1/products', 'Ürün ekle'], ['post', '/v1/products/bulk', 'Toplu ürün yükle (500\'e kadar)'], ['put', '/v1/products/{id}/stock', 'Stok ve fiyat güncelle'], ['get', '/v1/categories', 'Kategoriler'], ['get', '/v1/orders', 'Siparişleri oku (tarih, durum filtresi)'], ['put', '/v1/orders/{id}/status', 'Sipariş durumunu güncelle'], ['post', '/v1/shipments', 'Kargo kaydı ve takip numarası ekle'], ['get', '/v1/customers', 'Müşteriler'], ['get', '/v1/invoices', 'Fatura bilgileri (bireysel/kurumsal)'], ['get', '/v1/analytics/sales', 'Satış ve dönüşüm verisi']].map(([m, p, d]) => `<div class="ep"><span class="m ${m}">${m.toUpperCase()}</span><code>${p}</code><span style="color:var(--muted);font-size:12.5px">${d}</span></div>`).join('');
+$('#eps').innerHTML = [['get', '/v1/products', 'Ürünleri listele (sayfalı, filtreli)'], ['post', '/v1/products', 'Ürün ekle'], ['post', '/v1/products/bulk', 'Toplu ürün yükle (500\'e kadar)'], ['put', '/v1/products/{id}/stock', 'Stok ve fiyat güncelle'], ['get', '/v1/categories', 'Kategoriler'], ['get', '/v1/orders', 'Siparişleri oku (tarih, durum filtresi)'], ['put', '/v1/orders/{id}/status', 'Sipariş durumunu güncelle'], ['post', '/v1/orders/{id}/shipments', 'Takip numarası ekle → Kargoda + müşteriye bildirim'], ['post', '/v1/orders', 'Sipariş oluştur (manuel / dış kanal)'], ['get', '/v1/reviews', 'Yorumlar (onay bekleyen, yayında)'], ['put', '/v1/reviews/{id}', 'Yorumu onayla / reddet'], ['get', '/v1/customers', 'Müşteriler'], ['get', '/v1/invoices', 'Fatura bilgileri (bireysel/kurumsal)'], ['get', '/v1/analytics/sales', 'Satış ve dönüşüm verisi']].map(([m, p, d]) => `<div class="ep"><span class="m ${m}">${m.toUpperCase()}</span><code>${p}</code><span style="color:var(--muted);font-size:12.5px">${d}</span></div>`).join('');
 $('#hooks').innerHTML = '<tr><th>Olay</th><th>Adres</th><th>Son teslim</th><th>Durum</th></tr>' + [['order.created', 'Yeni sipariş'], ['order.paid', 'Ödeme alındı'], ['shipment.updated', 'Kargo durumu değişti'], ['product.updated', 'Ürün/fiyat değişti'], ['stock.low', 'Stok azaldı']].map(([e, d], i) => `<tr><td><code>${e}</code><br><small style="color:var(--muted)">${d}</small></td><td><code>https://erp.ornek.com/hook</code></td><td style="color:var(--muted)">${i * 7 + 2} dk önce</td><td><span class="tag g">Çalışıyor</span></td></tr>`).join('');
 const SC = [['Ürünler', 'Ürün, varyant, görsel, SEO'], ['Stok ve fiyat', 'Stok adedi, satış ve indirimli fiyat'], ['Kategoriler', 'Kategori ağacı ve ürün atama'], ['Siparişler', 'Sipariş listesi, durum güncelleme'], ['Kargo ve gönderiler', 'Takip numarası, kargo durumu'], ['Müşteriler', 'Ad, iletişim ve adres bilgileri'], ['Faturalar', 'Bireysel/kurumsal fatura bilgileri'], ['İadeler', 'İade talepleri ve sonuçları'], ['İndirimler', 'Kupon ve kampanyalar'], ['Analiz verileri', 'Satış, trafik, dönüşüm raporları'], ['Webhook\'lar', 'Olay bildirimlerini yönetme']];
 $('#scopes').innerHTML = '<tr><th>Alan</th><th class="c">Okuma</th><th class="c">Yazma</th></tr>' + SC.map(([a, d], i) => `<tr><td><b>${a}</b><small>${d}</small></td><td class="c"><input type="checkbox" data-i="${i}" data-k="r"></td><td class="c"><input type="checkbox" data-i="${i}" data-k="w"></td></tr>`).join('');
@@ -840,8 +892,29 @@ const yTop = Object.values(YORUMLAR).flat();
 $('#yK').innerHTML = [['Toplam yorum', yTop.length + YEREL.length], ['Ortalama puan', (yTop.reduce((t, x) => t + x.y, 0) / yTop.length).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' ★'], ['Onay bekleyen', YEREL.filter((x) => x.d === 'bek').length], ["Google'a bildirilen", YEREL.filter((x) => x.d === 'yay').length]].map(([l, v]) => `<div class="kp"><span class="l">${l}</span><div class="v">${v}</div></div>`).join('');
 $('#bdYorum').textContent = YEREL.filter((x) => x.d === 'bek').length;
 
+
+// Manuel sipariş
+const mnK = [];
+$('#mnMusL').innerHTML = MUSTERI.map((m) => `<option value="${esc(m.ad)} · ${m.tel}">`).join('');
+$('#mnUrL').innerHTML = Object.keys(URUN).map((s) => `<option value="${esc(URUN[s][0])}">`).join('');
+$('#mnMus').oninput = () => { const m = MUSTERI.find((x) => $('#mnMus').value.startsWith(x.ad)); $('#mnMusBilgi').innerHTML = m ? `${m.il} · ${m.n} önceki sipariş · ${m.k ? 'Kurumsal' : 'Bireysel'} · adres ve fatura bilgileri dolduruldu` : ''; if (m) $('#mnFat').value = m.k ? 'k' : 'b', $('#mnFat').onchange(); };
+$('#mnYeni').onclick = () => { const f = $('#mnYeniF'); f.style.display = f.style.display === 'none' ? 'grid' : 'none'; };
+$('#mnFat').onchange = () => { const k = $('#mnFat').value === 'k'; $('#mnFatK').style.display = k ? 'grid' : 'none'; $('#mnFatB').style.display = k ? 'none' : 'grid'; };
+$('#mnUr').onchange = () => { const s = Object.keys(URUN).find((x) => URUN[x][0] === $('#mnUr').value); if (s) { const i = mnK.findIndex((k) => k[0] === s); if (i < 0) mnK.push([s, 1, URUN[s][2]]); else mnK[i][1]++; $('#mnUr').value = ''; mnCiz(); } };
+const ODEN = { 'Ödeme linki gönder (kart)': 'Müşteriye SMS ve e-postayla güvenli ödeme bağlantısı gider; ödeme yapılınca sipariş “Yeni” olarak düşer.', 'Havale / EFT bekleniyor': 'Sipariş “Ödeme bekleniyor” olarak açılır; ödeme gelince onaylayın.', 'Kapıda ödeme': 'Kargo firmasının kapıda ödeme anlaşması gerekir.', 'Ödendi (nakit / POS)': 'Sipariş doğrudan “Yeni” olarak açılır.' };
+$('#mnOde').onchange = () => $('#mnOdeN').textContent = ODEN[$('#mnOde').value];
+function mnCiz() {
+  $('#mnKal').innerHTML = mnK.length ? '<tr><th>Ürün</th><th class="num">Adet</th><th class="num">Birim fiyat</th><th class="num">Tutar</th><th></th></tr>' + mnK.map(([s, n, f], i) => `<tr><td><div class="pn"><img class="pimg" src="${CDN + URUN[s][5]}" alt=""><span>${esc(URUN[s][0])}${URUN[s][4] ? '' : ' <span class="tag r">Stok 0</span>'}</span></div></td><td class="num"><input type="number" min="1" value="${n}" data-i="${i}" data-k="1" style="width:60px;height:32px;border:1px solid var(--line);border-radius:8px;text-align:center"></td><td class="num"><input value="${f}" data-i="${i}" data-k="2" style="width:84px;height:32px;border:1px solid var(--line);border-radius:8px;text-align:right;padding:0 6px"></td><td class="num">${tl(n * f, 2)}</td><td class="num"><button class="act gh" data-x="${i}" style="height:30px">Sil</button></td></tr>`).join('') : '<tr><td style="color:var(--muted);padding:18px 0">Henüz ürün eklenmedi.</td></tr>';
+  const ara = mnK.reduce((t, [, n, f]) => t + n * f, 0), ind = parseFloat(($('#mnInd').value || '0').replace(',', '.')) || 0, kar = $('#mnKar').value === '0' || ara - ind >= 975 || !ara ? 0 : 79.9;
+  $('#mnAra').textContent = tl(ara, 2); $('#mnTop').textContent = tl(ara - ind + kar, 2) + (kar ? ' (kargo dahil)' : '');
+}
+$('#mnKal').oninput = (e) => { const t = e.target; if (t.dataset.i) { mnK[+t.dataset.i][+t.dataset.k] = parseFloat(t.value.replace(',', '.')) || 0; mnCiz(); } };
+$('#mnKal').onclick = (e) => { const b = e.target.closest('[data-x]'); if (b) { mnK.splice(+b.dataset.x, 1); mnCiz(); } };
+$('#mnInd').oninput = mnCiz; $('#mnKar').onchange = mnCiz;
+mnK.push(['altinvadi-koy-tipi-domates-tohumu-5-gr', 2, URUN['altinvadi-koy-tipi-domates-tohumu-5-gr'][2]], ['hg-premium-fide-topragi', 1, URUN['hg-premium-fide-topragi'][2]]); mnCiz();
+
 // ---------- yönlendirme ----------
-const BASLIK = { genel: 'Genel Bakış', siparisler: 'Siparişler', iadeler: 'İadeler', urunler: 'Ürünler', 'urun-ekle': 'Yeni ürün', kategoriler: 'Kategoriler', musteriler: 'Müşteriler', yorumlar: 'Yorumlar', analiz: 'Analizler', raporlar: 'Raporlar', canli: 'Canlı görünüm', api: 'API ve entegrasyonlar', ayarlar: 'Ayarlar' };
+const BASLIK = { genel: 'Genel Bakış', siparisler: 'Siparişler', iadeler: 'İadeler', urunler: 'Ürünler', 'urun-ekle': 'Yeni ürün', kategoriler: 'Kategoriler', musteriler: 'Müşteriler', manuel: 'Manuel sipariş', yorumlar: 'Yorumlar', analiz: 'Analizler', raporlar: 'Raporlar', canli: 'Canlı görünüm', api: 'API ve entegrasyonlar', ayarlar: 'Ayarlar' };
 function go() { kapat(); const v = (location.hash || '#genel').slice(1); $('#pTitle').textContent = BASLIK[v] || ''; document.querySelectorAll('.views > section').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v)); document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v)); scrollTo(0, 0); }
 addEventListener('hashchange', go); go();
 </script>

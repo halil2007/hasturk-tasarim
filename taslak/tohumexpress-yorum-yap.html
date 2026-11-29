@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yorum yap | Tohum Express — Taslak</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --g: #1d6b34; --g-d: #0f4220; --g-dd: #0a2e16; --g-s: #eef5e8; --o: #f08a00; --ink: #17201a; --muted: #5d685f; --line: #e3e7e1; --cream: #f5f7f4; }
+  * { box-sizing: border-box; } body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; }
+  header { border-bottom: 1px solid var(--line); } header .w { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  header img { width: 170px; height: 58px; object-fit: cover; transform: scale(1.15); }
+  header span { color: var(--g); font-weight: 600; font-size: 14px; }
+  .w { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: 34px; color: var(--g-dd); margin: 34px 0 8px; line-height: 1.15; }
+  .sub { color: var(--muted); margin: 0 0 26px; font-size: 16px; }
+  .it { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .it.done { border-color: #b9d9ad; background: #fbfdf9; }
+  .ph { background: var(--cream); border-radius: 14px; height: 110px; display: grid; place-items: center; padding: 6px; } .ph img { max-height: 100%; max-width: 100%; }
+  .bd b { font-size: 16px; display: block; margin-bottom: 8px; }
+  .stars { display: flex; align-items: center; gap: 2px; margin-bottom: 10px; }
+  .stars button { border: 0; background: none; font-size: 34px; line-height: 1; color: #d6dbd3; cursor: pointer; padding: 0 2px; transition: transform .1s; }
+  .stars button.on { color: #f5a300; } .stars button:hover { transform: scale(1.15); }
+  .stars .lbl { margin-left: 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  textarea { width: 100%; height: 92px; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--g); box-shadow: 0 0 0 3px rgba(29,107,52,.12); }
+  .up { display: inline-block; margin-top: 8px; font-size: 13.5px; color: var(--g); font-weight: 600; cursor: pointer; } .up em { font-style: normal; color: var(--muted); font-weight: 400; }
+  .opts { margin: 18px 0; display: grid; gap: 10px; font-size: 14.5px; }
+  .opts label { display: flex; gap: 10px; align-items: center; } .opts input { width: 18px; height: 18px; accent-color: var(--g); }
+  .send { width: 100%; height: 56px; border: 0; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 17px; cursor: pointer; }
+  .send:disabled { background: #a9c4ae; cursor: not-allowed; }
+  .note { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 50px; }
+  .thanks { display: none; text-align: center; padding: 60px 0; } .thanks .ok { width: 72px; height: 72px; border-radius: 50%; background: var(--g-s); color: var(--g); display: grid; place-items: center; font-size: 36px; margin: 0 auto 18px; }
+  .thanks h2 { font-family: Fraunces, Georgia, serif; color: var(--g-dd); font-size: 30px; margin: 0 0 8px; } .thanks p { color: var(--muted); }
+  .thanks a { display: inline-block; margin-top: 16px; padding: 14px 24px; border-radius: 999px; background: var(--g); color: #fff; font-weight: 700; text-decoration: none; }
+  @media (max-width: 600px) { h1 { font-size: 26px; } .it { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 14px; } .ph { height: 76px; } .stars { flex-wrap: wrap; } .stars button { font-size: 28px; } .stars .lbl { flex-basis: 100%; margin: 2px 0 0 2px; } }
+</style>
+</head>
+<body>
+<header><div class="w"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"><span>Sipariş #10480</span></div></header>
+<main class="w">
+ <div id="form">
+  <h1>Ayşe Hanım, ürünlerinizden memnun kaldınız mı?</h1>
+  <p class="sub">Siparişiniz 2 Aralık'ta teslim edildi. Yıldız vermeniz yeterli; isterseniz birkaç cümle de yazın. Yorumunuz, tohum seçen diğer müşterilere yol gösterecek.</p>
+  
+   <div class="it" data-s="altinvadi-koy-tipi-domates-tohumu-5-gr">
+    <div class="ph"><img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/8dd86bf1-bbe4-4e18-bcd4-ad0a5582872e/image_1950.webp" alt=""></div>
+    <div class="bd">
+     <b>Altınvadi Köy Tipi Domates Tohumu 5 Gr</b>
+     <div class="stars" role="radiogroup" aria-label="Puan"><button type="button" data-y="1" aria-label="1 yıldız">★</button><button type="button" data-y="2" aria-label="2 yıldız">★</button><button type="button" data-y="3" aria-label="3 yıldız">★</button><button type="button" data-y="4" aria-label="4 yıldız">★</button><button type="button" data-y="5" aria-label="5 yıldız">★</button><span class="lbl">Puan verin</span></div>
+     <textarea maxlength="1000" placeholder="Çimlenme nasıldı? Fideler nasıl gelişti?"></textarea>
+     <label class="up">📷 Fotoğraf ekle <em>(isteğe bağlı)</em><input type="file" accept="image/*" hidden></label>
+    </div>
+   </div>
+   <div class="it" data-s="hg-premium-fide-topragi">
+    <div class="ph"><img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7d22873-057f-43a4-b103-d2537bbfc695/image_1950.webp" alt=""></div>
+    <div class="bd">
+     <b>Premium Fide Toprağı</b>
+     <div class="stars" role="radiogroup" aria-label="Puan"><button type="button" data-y="1" aria-label="1 yıldız">★</button><button type="button" data-y="2" aria-label="2 yıldız">★</button><button type="button" data-y="3" aria-label="3 yıldız">★</button><button type="button" data-y="4" aria-label="4 yıldız">★</button><button type="button" data-y="5" aria-label="5 yıldız">★</button><span class="lbl">Puan verin</span></div>
+     <textarea maxlength="1000" placeholder="Ürünü nasıl kullandınız, sonuçtan memnun kaldınız mı?"></textarea>
+     <label class="up">📷 Fotoğraf ekle <em>(isteğe bağlı)</em><input type="file" accept="image/*" hidden></label>
+    </div>
+   </div>
+   <div class="it" data-s="hasturk-sivi-solucan-gubresi">
+    <div class="ph"><img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e77f2724-82e7-4ced-b71e-bf76ce94ff1f/image_1950.webp" alt=""></div>
+    <div class="bd">
+     <b>HasTürk Sıvı Solucan Gübresi</b>
+     <div class="stars" role="radiogroup" aria-label="Puan"><button type="button" data-y="1" aria-label="1 yıldız">★</button><button type="button" data-y="2" aria-label="2 yıldız">★</button><button type="button" data-y="3" aria-label="3 yıldız">★</button><button type="button" data-y="4" aria-label="4 yıldız">★</button><button type="button" data-y="5" aria-label="5 yıldız">★</button><span class="lbl">Puan verin</span></div>
+     <textarea maxlength="1000" placeholder="Ürünü nasıl kullandınız, sonuçtan memnun kaldınız mı?"></textarea>
+     <label class="up">📷 Fotoğraf ekle <em>(isteğe bağlı)</em><input type="file" accept="image/*" hidden></label>
+    </div>
+   </div>
+  <div class="opts">
+   <label><input type="checkbox" checked>Yorumumda adım yalnızca baş harfleriyle görünsün (A. Y.)</label>
+  </div>
+  <button class="send" id="send" disabled>Yorumları gönder</button>
+  <p class="note">Bu sayfa yalnızca size gönderilen bağlantıyla açılır; giriş yapmanız gerekmez. Yorumlar incelendikten sonra yayınlanır.</p>
+ </div>
+ <div class="thanks" id="thanks"><div class="ok">✓</div><h2>Teşekkür ederiz!</h2><p>Yorumlarınız bize ulaştı; kısa süre içinde ürün sayfasında yayınlanacak.</p><a href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a></div>
+</main>
+<script>
+const LBL = ['', 'Çok kötü', 'Kötü', 'Orta', 'İyi', 'Mükemmel'];
+function puan(it, y) { it.dataset.y = y; it.querySelectorAll('.stars button').forEach((b) => b.classList.toggle('on', +b.dataset.y <= y)); it.querySelector('.lbl').textContent = LBL[y]; it.classList.add('done'); document.getElementById('send').disabled = false; }
+document.querySelectorAll('.it').forEach((it) => {
+  const bs = it.querySelectorAll('.stars button');
+  bs.forEach((b) => { b.onclick = () => puan(it, +b.dataset.y); b.onmouseenter = () => bs.forEach((x) => x.classList.toggle('on', +x.dataset.y <= +b.dataset.y)); });
+  it.querySelector('.stars').onmouseleave = () => bs.forEach((x) => x.classList.toggle('on', +x.dataset.y <= +(it.dataset.y || 0)));
+});
+// E-postadaki yıldıza tıklanarak gelindiyse o puan seçili açılır: ?u=<ürün>&y=<1-5>
+const q = new URLSearchParams(location.search), it0 = q.get('u') && document.querySelector(`.it[data-s="${q.get('u')}"]`);
+if (it0 && q.get('y')) puan(it0, Math.min(5, Math.max(1, +q.get('y'))));
+document.getElementById('send').onclick = () => { document.getElementById('form').style.display = 'none'; document.getElementById('thanks').style.display = 'block'; scrollTo(0, 0); };
+</script>
+</body>
+</html>
