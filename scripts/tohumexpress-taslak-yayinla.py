@@ -155,7 +155,7 @@ EKIPMAN_MENU = [
     ('#İlaçlama Pompaları', 'ekipman', 'İlaçlama Pompaları'), ('Manuel İlaçlama Pompaları', 'ekipman', 'Manuel İlaçlama Pompaları'),
     ('Akülü / Şarjlı İlaçlama Pompaları', 'ekipman', 'Akülü / Şarjlı İlaçlama Pompaları'), ('El Tipi İlaçlama Pompası', 'ekipman', 'El Tipi İlaçlama Pompası'),
     ('İlaçlama Pompası Yedek Parçası', 'ekipman', 'İlaçlama Pompası Yedek Parçası'),
-    ('#Bahçe Aletleri', 'ekipman', None), ('Bahçe El Aletleri', 'ekipman', 'Bahçe El Aletleri'),
+    ('#Bahçe El Aletleri', 'ekipman', 'Bahçe El Aletleri'), ('El Aletleri', 'ekipman', 'El Aletleri'),
     ('Budama, Çim, Çit Makasları ve Testereleri', 'ekipman', 'Budama, Çim, Çit Makasları ve Testereleri'),
     ('Çim, Çit ve Çiçek Ayırıcılar', 'ekipman', 'Çim, Çit ve Çiçek Ayırıcılar'), ('Sulama Malzemeleri', 'ekipman', 'Sulama Malzemeleri'),
     ('#Halk Sağlığı Ürünleri', 'hasere', None), ('Böcek İlaçları', 'hasere', 'Böcek İlaçları'), ('Sinek İlaçları', 'hasere', 'Sinek İlaçları'),

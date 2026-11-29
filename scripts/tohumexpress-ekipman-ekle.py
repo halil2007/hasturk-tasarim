@@ -35,6 +35,10 @@ def kategori(k):
         ana = ana or KOKLER.get(p[0])
         for a in p[1:]:
             if a not in alt: alt.append(a)
+    # Sitede bahçe ekipmanları iki ana başlıkla gösterilir: İlaçlama Pompaları ve Bahçe El Aletleri
+    # (kullanıcı isteği). İlaçlama dışındaki alt kategoriler "Bahçe El Aletleri" başlığının altına girer.
+    if ana == 'ekipman' and 'İlaçlama Pompaları' not in alt:
+        alt = ['Bahçe El Aletleri'] + [('El Aletleri' if a == 'Bahçe El Aletleri' else a) for a in alt]
     return ana or 'ekipman', alt
 
 def oku(f):

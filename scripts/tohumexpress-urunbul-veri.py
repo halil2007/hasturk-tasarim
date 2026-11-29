@@ -47,9 +47,12 @@ TUR_OF = {s: v.get('tur') for s, v in TB['urunler'].items()}
 # Sitenin ana kategorileri (anahtar → ad); tohumlar "Tohumlar" başlığı altında
 ADLAR = {'fide': 'Fideler', 'sebze': 'Sebze Tohumları', 'ata': 'Ata Tohumları', 'aroma': 'Aromatik & Yeşillik',
          'cicek': 'Çiçek Tohumları', 'cim': 'Çim & Yonca', 'meyve': 'Meyve Tohumu', 'set': 'Aylık Tohum Setleri',
-         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar', 'ekipman': 'Bahçe Ekipmanları', 'hasere': 'Halk Sağlığı Ürünleri'}
+         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar', 'ilaclama': 'İlaçlama Pompaları', 'elaleti': 'Bahçe El Aletleri', 'hasere': 'Halk Sağlığı Ürünleri'}
 TOHUM_ALT = ['sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set']
-ANA_SIRA = ['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere']
+ANA_SIRA = ['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi', 'ilaclama', 'elaleti', 'hasere']
+from urllib.parse import quote as _q
+# Ürün Bul'daki sanal ana başlıklar → sitedeki kategori adresi
+ANA_K = {'ilaclama': 'ekipman&alt=' + _q('İlaçlama Pompaları'), 'elaleti': 'ekipman&alt=' + _q('Bahçe El Aletleri'), 'hasere': 'hasere'}
 
 
 def kat_tohum(s):
@@ -79,7 +82,7 @@ def ana_alt(s):
     if s in FD: return 'fide', FD[s][6]
     if s in TG: return TG[s][7], TG[s][6]
     if s in YS: return YS[s][7], YS[s][6]
-    if s in EK: return EK[s][7], EK[s][6]
+    if s in EK: return ('hasere' if EK[s][7] == 'hasere' else 'ilaclama' if 'İlaçlama' in (EK[s][6] or '') else 'elaleti'), (EK[s][6] if EK[s][6] not in ('İlaçlama Pompaları', 'Bahçe El Aletleri') else None)
     if s in YS_KAT: return YS_KAT[s], None
     if s in TOHUM:
         k = kat_tohum(s)
@@ -133,8 +136,10 @@ def kat(cid, ad, ana_anahtar, ust=None, gorsel=''):
 kat('te-tohum', 'Tohumlar', 'sebze', gorsel=KAT_FOTO.format('sebze'))
 for k in TOHUM_ALT:
     kat('te-' + k, ADLAR[k], k, 'te-tohum', KAT_FOTO.format(k))
-for k in ['fide', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere']:
+for k in ['fide', 'toprak', 'gubre', 'yatak', 'saksi']:
     kat('te-' + k, ADLAR[k], k, gorsel=KAT_FOTO.format(k) if k != 'gubre' else '')
+for k in ['ilaclama', 'elaleti', 'hasere']:
+    kat('te-' + k, ADLAR[k], ANA_K[k])
 
 # Alt kategoriler (sitenin veri dosyalarındaki v[6]); sebze tohumlarında tür (en az 3 ürün)
 tur_say = {}
@@ -144,7 +149,7 @@ for it in urunler:
     ana, alt, cid = it['_ana'], it['_alt'], 'te-' + it['_ana']
     if alt:
         aid = cid + '-' + slugla(alt)
-        if aid not in by_id: kat(aid, alt, ana, cid)
+        if aid not in by_id: kat(aid, alt, (ANA_K[ana].split('&')[0] + '&alt=' + _q(alt)) if ana in ANA_K else ana, cid)
         cid = aid
     elif ana == 'sebze' and tur_say.get(it.get('_tur'), 0) >= 3:
         tur = it['_tur']
