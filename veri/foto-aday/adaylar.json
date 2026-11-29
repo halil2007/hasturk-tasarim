@@ -1,350 +1,322 @@
 {
- "sarimsak-sulama-soguk-kis-ilkbahar-ve-hasat-oncesi-su": [
+ "fasulye-sulama-cicek-donemi-bakla-tutumu-ve-fazla-su": [
   {
-   "id": "wc:94820029",
-   "baslik": "Knoblauch (Allium sativum)-20200621-RM-085344.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Knoblauch_%28Allium_sativum%29-20200621-RM-085344.jpg/500px-Knoblauch_%28Allium_sativum%29-20200621-RM-085344.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:56820636",
+   "baslik": "Coffee Beans (2857464363).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Coffee_Beans_%282857464363%29.jpg/500px-Coffee_Beans_%282857464363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 1280
+  },
+  {
+   "id": "wc:51606545",
+   "baslik": "Castor bean plant (371550056).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Castor_bean_plant_%28371550056%29.jpg/500px-Castor_bean_plant_%28371550056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:76318891",
+   "baslik": "Buschbohnen.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Buschbohnen.jpg/500px-Buschbohnen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 5182
+   "en": 1380
   },
   {
-   "id": "wc:176825573",
-   "baslik": "Knoblauch Blüte focus stack-20250713-RM-111019.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Knoblauch_Bl%C3%BCte_focus_stack-20250713-RM-111019.jpg/500px-Knoblauch_Bl%C3%BCte_focus_stack-20250713-RM-111019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:179855475",
+   "baslik": "Buschbohnen Überständiger Bestand-1-Josef Schlaghecken.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Buschbohnen_%C3%9Cberst%C3%A4ndiger_Bestand-1-Josef_Schlaghecken.jpg/500px-Buschbohnen_%C3%9Cberst%C3%A4ndiger_Bestand-1-Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 4790
+   "en": 2304
+  }
+ ],
+ "marul-sulama-siglik-sabah-sulamasi-ve-uc-yanigi": [
+  {
+   "id": "wc:25220836",
+   "baslik": "Lettuce Mini Heads (7331119710).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Lettuce_Mini_Heads_%287331119710%29.jpg/500px-Lettuce_Mini_Heads_%287331119710%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 3794
   },
   {
-   "id": "wc:47483749",
-   "baslik": "Allium sativum 02.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Allium_sativum_02.JPG/500px-Allium_sativum_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:25220826",
+   "baslik": "Lettuce \"Kiribati\" (8070448760).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Lettuce_%22Kiribati%22_%288070448760%29.jpg/500px-Lettuce_%22Kiribati%22_%288070448760%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 2702
+  },
+  {
+   "id": "wc:6158139",
+   "baslik": "Starr 070313-5574 Lactuca sativa.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Starr_070313-5574_Lactuca_sativa.jpg/500px-Starr_070313-5574_Lactuca_sativa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:6158178",
+   "baslik": "Starr 070313-5578 Lactuca sativa.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Starr_070313-5578_Lactuca_sativa.jpg/500px-Starr_070313-5578_Lactuca_sativa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:6158160",
+   "baslik": "Starr 070313-5576 Lactuca sativa.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Starr_070313-5576_Lactuca_sativa.jpg/500px-Starr_070313-5576_Lactuca_sativa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0",
+   "en": 2816
+  },
+  {
+   "id": "wc:35696074",
+   "baslik": "Königsberger Klopse mit Reis, Ebsen und Rote Beete Salat.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/K%C3%B6nigsberger_Klopse_mit_Reis%2C_Ebsen_und_Rote_Beete_Salat.jpg/500px-K%C3%B6nigsberger_Klopse_mit_Reis%2C_Ebsen_und_Rote_Beete_Salat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 3.0",
-   "en": 1721
+   "en": 3072
   },
   {
-   "id": "wc:20030225",
-   "baslik": "Allium sativum 01.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Allium_sativum_01.JPG/500px-Allium_sativum_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:162564462",
+   "baslik": "Culture de laitue à Bouaké 04.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Culture_de_laitue_%C3%A0_Bouak%C3%A9_04.jpg/500px-Culture_de_laitue_%C3%A0_Bouak%C3%A9_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4767
+  },
+  {
+   "id": "wc:162564498",
+   "baslik": "Culture de laitue à Bouaké 10.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Culture_de_laitue_%C3%A0_Bouak%C3%A9_10.jpg/500px-Culture_de_laitue_%C3%A0_Bouak%C3%A9_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5760
+  }
+ ],
+ "limon-agaci-sulama-derin-sulama-saksida-ve-bahcede-aralik": [
+  {
+   "id": "wc:148944862",
+   "baslik": "Lemon tree - Tower Hill Botanical Garden.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Lemon_tree_-_Tower_Hill_Botanical_Garden.jpg/500px-Lemon_tree_-_Tower_Hill_Botanical_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 3288
+  },
+  {
+   "id": "wc:154671030",
+   "baslik": "Lemon Trees in the Boboli Gardens.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Lemon_Trees_in_the_Boboli_Gardens.jpg/500px-Lemon_Trees_in_the_Boboli_Gardens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4032
+  },
+  {
+   "id": "wc:63544449",
+   "baslik": "Casa de Pilatos, Jardín Grande, Lemon Tree (283714414).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Casa_de_Pilatos%2C_Jard%C3%ADn_Grande%2C_Lemon_Tree_%28283714414%29.jpg/500px-Casa_de_Pilatos%2C_Jard%C3%ADn_Grande%2C_Lemon_Tree_%28283714414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 1280
+  },
+  {
+   "id": "wc:39377669",
+   "baslik": "Lemon tree (3723384937).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Lemon_tree_%283723384937%29.jpg/500px-Lemon_tree_%283723384937%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 3072
+  },
+  {
+   "id": "wc:63623174",
+   "baslik": "2017-10-26 Ripening lemons on a tree, Albufeira (2).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%282%29.JPG/500px-2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:63623148",
+   "baslik": "2017-10-26 Ripening lemons on a tree, Albufeira (1).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%281%29.JPG/500px-2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:63623232",
+   "baslik": "2017-10-26 Ripening lemons on a tree, Albufeira (4).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%284%29.JPG/500px-2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:63623209",
+   "baslik": "2017-10-26 Ripening lemons on a tree, Albufeira (3).JPG",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%283%29.JPG/500px-2017-10-26_Ripening_lemons_on_a_tree%2C_Albufeira_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 4608
+  }
+ ],
+ "nar-agaci-sulama-meyve-catlamasi-ve-duzensiz-su": [
+  {
+   "id": "wc:98253540",
+   "baslik": "Pomegranate (opened).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pomegranate_%28opened%29.jpg/500px-Pomegranate_%28opened%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5000
+  },
+  {
+   "id": "wc:75662186",
+   "baslik": "Pomegranate Juice (2019).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pomegranate_Juice_%282019%29.jpg/500px-Pomegranate_Juice_%282019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 3.0",
-   "en": 1024
+   "en": 3020
   },
   {
-   "id": "wc:199967361",
-   "baslik": "Garlic in pot.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Garlic_in_pot.jpg/500px-Garlic_in_pot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:66053815",
+   "baslik": "Pomegranate Tree 2.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Pomegranate_Tree_2.jpg/500px-Pomegranate_Tree_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 3840
+  },
+  {
+   "id": "wc:201980964",
+   "baslik": "Pomegranate variety Glavas from Blagaj (2026)-bs.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Pomegranate_variety_Glavas_from_Blagaj_%282026%29-bs.jpg/500px-Pomegranate_variety_Glavas_from_Blagaj_%282026%29-bs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 1800
+  },
+  {
+   "id": "wc:66956118",
+   "baslik": "Pomegranate tree in fruit LOC matpc.10215.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Pomegranate_tree_in_fruit_LOC_matpc.10215.jpg/500px-Pomegranate_tree_in_fruit_LOC_matpc.10215.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "Public domain",
+   "en": 5866
+  },
+  {
+   "id": "wc:178836703",
+   "baslik": "Pomegranates, Bangalore (2025).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Pomegranates%2C_Bangalore_%282025%29.jpg/500px-Pomegranates%2C_Bangalore_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 3264
   },
   {
-   "id": "wc:61201368",
-   "baslik": "Usage of coconut shells as natural pot for Garlic (Allium sativum) plants.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Usage_of_coconut_shells_as_natural_pot_for_Garlic_%28Allium_sativum%29_plants.jpg/500px-Usage_of_coconut_shells_as_natural_pot_for_Garlic_%28Allium_sativum%29_plants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2000
-  },
-  {
-   "id": "wc:77055860",
-   "baslik": "Allium sativum Kristall.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Allium_sativum_Kristall.jpg/500px-Allium_sativum_Kristall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 2512
-  },
-  {
-   "id": "wc:8992840",
-   "baslik": "Allium sativum 003.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Allium_sativum_003.JPG/500px-Allium_sativum_003.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:31443856",
+   "baslik": "Pomegranate orchards.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pomegranate_orchards.jpg/500px-Pomegranate_orchards.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 3.0",
-   "en": 1772
+   "en": 4000
+  },
+  {
+   "id": "wc:11025206",
+   "baslik": "Magshimim Pomegranate's Orchard.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Magshimim_Pomegranate%27s_Orchard.jpg/500px-Magshimim_Pomegranate%27s_Orchard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 3244
   }
  ],
- "sogan-sulama-yumru-donemi-esit-nem-ve-hasat-oncesi-kesme": [
+ "kiraz-agaci-sulama-meyve-iriligi-ve-yagmur-sonrasi-catlama": [
   {
-   "id": "wc:106629702",
-   "baslik": "-2021-06-08 Onion plants, Trimingham.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/-2021-06-08_Onion_plants%2C_Trimingham.JPG/500px--2021-06-08_Onion_plants%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:90406000",
-   "baslik": "-2020-05-18 Onion plants, Trimingham (1).JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/-2020-05-18_Onion_plants%2C_Trimingham_%281%29.JPG/500px--2020-05-18_Onion_plants%2C_Trimingham_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:91521637",
-   "baslik": "-2020-06-24 Red onion plants, Trimingham, Norfolk.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/-2020-06-24_Red_onion_plants%2C_Trimingham%2C_Norfolk.JPG/500px--2020-06-24_Red_onion_plants%2C_Trimingham%2C_Norfolk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:90406123",
-   "baslik": "-2020-05-18 Onion plants, Trimingham (3).JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/-2020-05-18_Onion_plants%2C_Trimingham_%283%29.JPG/500px--2020-05-18_Onion_plants%2C_Trimingham_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:91411558",
-   "baslik": "-2020-06-20 Onion plant, Trimingham, Norfolk.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/-2020-06-20_Onion_plant%2C_Trimingham%2C_Norfolk.JPG/500px--2020-06-20_Onion_plant%2C_Trimingham%2C_Norfolk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:67407052",
-   "baslik": "Roger Rosentreter rescuing Aase's Onions.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Roger_Rosentreter_rescuing_Aase%27s_Onions.jpg/500px-Roger_Rosentreter_rescuing_Aase%27s_Onions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 1477
-  },
-  {
-   "id": "wc:86454421",
-   "baslik": "Onion bed near Ashton(GN10495).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Onion_bed_near_Ashton%28GN10495%29.jpg/500px-Onion_bed_near_Ashton%28GN10495%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:194830187",
+   "baslik": "Ehrenbach, ripe cherries on tree.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Ehrenbach%2C_ripe_cherries_on_tree.jpg/500px-Ehrenbach%2C_ripe_cherries_on_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC0",
-   "en": 3264
+   "en": 3812
   },
   {
-   "id": "wc:59237462",
-   "baslik": "Onion House Hawaii 03.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Onion_House_Hawaii_03.jpg/500px-Onion_House_Hawaii_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 3000
-  }
- ],
- "cilek-sulama-damla-hatti-meyve-donemi-ve-yaprak-islakligi": [
-  {
-   "id": "wc:83472618",
-   "baslik": "190908 193 Chicago Botanic Gdn - Heritage Garden, Japan Bed, Hydrangea paniculata Vanilla Strawberry™ 'Renhy' Panicle Hydrangea (48861587136).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/190908_193_Chicago_Botanic_Gdn_-_Heritage_Garden%2C_Japan_Bed%2C_Hydrangea_paniculata_Vanilla_Strawberry%E2%84%A2_%27Renhy%27_Panicle_Hydrangea_%2848861587136%29.jpg/500px-190908_193_Chicago_Botanic_Gdn_-_Heritage_Garden%2C_Japan_Bed%2C_Hydrangea_paniculata_Vanilla_Strawberry%E2%84%A2_%27Renhy%27_Panicle_Hydrangea_%2848861587136%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
-   "en": 3513
-  },
-  {
-   "id": "wc:83472619",
-   "baslik": "190908 194 Chicago Botanic Gdn - Heritage Garden, Japan Bed, Hydrangea paniculata Vanilla Strawberry™ 'Renhy' Panicle Hydrangea (48861783952).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/190908_194_Chicago_Botanic_Gdn_-_Heritage_Garden%2C_Japan_Bed%2C_Hydrangea_paniculata_Vanilla_Strawberry%E2%84%A2_%27Renhy%27_Panicle_Hydrangea_%2848861783952%29.jpg/500px-190908_194_Chicago_Botanic_Gdn_-_Heritage_Garden%2C_Japan_Bed%2C_Hydrangea_paniculata_Vanilla_Strawberry%E2%84%A2_%27Renhy%27_Panicle_Hydrangea_%2848861783952%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
-   "en": 2594
-  },
-  {
-   "id": "wc:188690240",
-   "baslik": "Strawberry plant with a small white flower growing in a garden in early spring.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Strawberry_plant_with_a_small_white_flower_growing_in_a_garden_in_early_spring.jpg/500px-Strawberry_plant_with_a_small_white_flower_growing_in_a_garden_in_early_spring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
-   "en": 6016
-  },
-  {
-   "id": "wc:203399813",
-   "baslik": "Chenopodium capitatum (strawberry blite), fruiting plants (SaatPilot).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Chenopodium_capitatum_%28strawberry_blite%29%2C_fruiting_plants_%28SaatPilot%29.jpg/500px-Chenopodium_capitatum_%28strawberry_blite%29%2C_fruiting_plants_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 4.0",
-   "en": 1402
-  },
-  {
-   "id": "wc:203399818",
-   "baslik": "Chenopodium capitatum (strawberry blite), fruit, close-up (SaatPilot).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chenopodium_capitatum_%28strawberry_blite%29%2C_fruit%2C_close-up_%28SaatPilot%29.jpg/500px-Chenopodium_capitatum_%28strawberry_blite%29%2C_fruit%2C_close-up_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 4.0",
-   "en": 1328
-  },
-  {
-   "id": "wc:107070483",
-   "baslik": "Paeonia 'Strawberry Crème Brulee' 5 2021 Itoh- (51212928552).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Paeonia_%27Strawberry_Cr%C3%A8me_Brulee%27_5_2021_Itoh-_%2851212928552%29.jpg/500px-Paeonia_%27Strawberry_Cr%C3%A8me_Brulee%27_5_2021_Itoh-_%2851212928552%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:107070479",
-   "baslik": "Paeonia 'Strawberry Crème Brulee' 5 2021 Itoh- (51213858133).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Paeonia_%27Strawberry_Cr%C3%A8me_Brulee%27_5_2021_Itoh-_%2851213858133%29.jpg/500px-Paeonia_%27Strawberry_Cr%C3%A8me_Brulee%27_5_2021_Itoh-_%2851213858133%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:114685374",
-   "baslik": "Garden strawberry (Fragaria × ananassa) single2.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/500px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 8256
-  }
- ],
- "karpuz-sulama-meyve-tutumu-sisme-donemi-ve-hasat-oncesi": [
-  {
-   "id": "wc:69680623",
-   "baslik": "Watermelon plant (32714113924).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Watermelon_plant_%2832714113924%29.jpg/500px-Watermelon_plant_%2832714113924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY 2.0",
-   "en": 4157
-  },
-  {
-   "id": "wc:162305172",
-   "baslik": "Watermelon Berries (54392681222).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Watermelon_Berries_%2854392681222%29.jpg/500px-Watermelon_Berries_%2854392681222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:51956452",
+   "baslik": "Coffee cherries of varying ripeness, on a tree in Colombia (by Brian Smith).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Coffee_cherries_of_varying_ripeness%2C_on_a_tree_in_Colombia_%28by_Brian_Smith%29.jpg/500px-Coffee_cherries_of_varying_ripeness%2C_on_a_tree_in_Colombia_%28by_Brian_Smith%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "Public domain",
-   "en": 7952
+   "en": 3072
   },
   {
-   "id": "wc:162305208",
-   "baslik": "Watermelon Berries (54393564836).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Watermelon_Berries_%2854393564836%29.jpg/500px-Watermelon_Berries_%2854393564836%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 7952
-  },
-  {
-   "id": "wc:84570562",
-   "baslik": "Farmers of forty centuries - Watermelons growing on low beds.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Farmers_of_forty_centuries_-_Watermelons_growing_on_low_beds.jpg/500px-Farmers_of_forty_centuries_-_Watermelons_growing_on_low_beds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "Public domain",
-   "en": 1467
-  },
-  {
-   "id": "wc:162796147",
-   "baslik": "Le champs de pastèque à Maradi. 06.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Le_champs_de_past%C3%A8que_%C3%A0_Maradi._06.jpg/500px-Le_champs_de_past%C3%A8que_%C3%A0_Maradi._06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:104377474",
+   "baslik": "Kirschholzbrett -- 2021 -- 7656.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kirschholzbrett_--_2021_--_7656.jpg/500px-Kirschholzbrett_--_2021_--_7656.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 5184
+   "en": 6720
   },
   {
-   "id": "wc:162796140",
-   "baslik": "Le champs de pastèque à Maradi. 02.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Le_champs_de_past%C3%A8que_%C3%A0_Maradi._02.jpg/500px-Le_champs_de_past%C3%A8que_%C3%A0_Maradi._02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:94461371",
+   "baslik": "Cherry Orchard House, Mevagissey.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cherry_Orchard_House%2C_Mevagissey.jpg/500px-Cherry_Orchard_House%2C_Mevagissey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 5184
+   "en": 4032
   },
   {
-   "id": "wc:162796148",
-   "baslik": "Le champs de pastèque à Maradi. 05.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Le_champs_de_past%C3%A8que_%C3%A0_Maradi._05.jpg/500px-Le_champs_de_past%C3%A8que_%C3%A0_Maradi._05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5184
-  },
-  {
-   "id": "wc:162796139",
-   "baslik": "Le champs de pastèque à Maradi. 01.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Le_champs_de_past%C3%A8que_%C3%A0_Maradi._01.jpg/500px-Le_champs_de_past%C3%A8que_%C3%A0_Maradi._01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5184
-  }
- ],
- "kavun-sulama-damla-hatti-seker-birikimi-ve-hasat-oncesi-su": [
-  {
-   "id": "wc:137137570",
-   "baslik": "Muskmelon and watermelon at Wikimania Singapore.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Muskmelon_and_watermelon_at_Wikimania_Singapore.jpg/500px-Muskmelon_and_watermelon_at_Wikimania_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:109497066",
+   "baslik": "Ruined building in Croydon on roundabout at end of Cherry Orchard Road.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Ruined_building_in_Croydon_on_roundabout_at_end_of_Cherry_Orchard_Road.jpg/500px-Ruined_building_in_Croydon_on_roundabout_at_end_of_Cherry_Orchard_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
    "en": 4000
   },
   {
-   "id": "wc:200199418",
-   "baslik": "Muskmelon sale in Kadapa, Andhra Pradesh.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Muskmelon_sale_in_Kadapa%2C_Andhra_Pradesh.jpg/500px-Muskmelon_sale_in_Kadapa%2C_Andhra_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 3280
+   "id": "wc:103472702",
+   "baslik": "Cherry orchard in Bemmel.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cherry_orchard_in_Bemmel.jpg/500px-Cherry_orchard_in_Bemmel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC0",
+   "en": 4896
   },
   {
-   "id": "wc:4832830",
-   "baslik": "Muskmelon.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Muskmelon.jpg/500px-Muskmelon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 2.0",
-   "en": 2592
-  },
-  {
-   "id": "wc:200199503",
-   "baslik": "Muskmelon sale in Kadapa, Andhra Pradesh (39924).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Muskmelon_sale_in_Kadapa%2C_Andhra_Pradesh_%2839924%29.jpg/500px-Muskmelon_sale_in_Kadapa%2C_Andhra_Pradesh_%2839924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 3.0",
-   "en": 4096
-  },
-  {
-   "id": "wc:92588418",
-   "baslik": "Muskmelon in summer.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Muskmelon_in_summer.jpg/500px-Muskmelon_in_summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 4000
-  },
-  {
-   "id": "wc:81452601",
-   "baslik": "Muskmelon (13979297687).jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Muskmelon_%2813979297687%29.jpg/500px-Muskmelon_%2813979297687%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:81908220",
+   "baslik": "The Cherry Orchard, Na Pokrovke Theatre (47617903372).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/The_Cherry_Orchard%2C_Na_Pokrovke_Theatre_%2847617903372%29.jpg/500px-The_Cherry_Orchard%2C_Na_Pokrovke_Theatre_%2847617903372%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY 2.0",
-   "en": 4104
+   "en": 4352
   },
   {
-   "id": "wc:104291703",
-   "baslik": "Muskmelon Fruit-2.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Muskmelon_Fruit-2.jpg/500px-Muskmelon_Fruit-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:156846593",
+   "baslik": "Cherry Orchard Farm, Fenny Bentley 03.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cherry_Orchard_Farm%2C_Fenny_Bentley_03.jpg/500px-Cherry_Orchard_Farm%2C_Fenny_Bentley_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 4.0",
-   "en": 1357
-  },
-  {
-   "id": "wc:40529166",
-   "baslik": "Species muskmelon in Samarkand.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Species_muskmelon_in_Samarkand.jpg/500px-Species_muskmelon_in_Samarkand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 1024
+   "en": 5152
   }
  ],
- "yaz-kabagi-sulama-hasat-sikligi-ve-yaprak-hastaligi-iliskisi": [
+ "brokoli-sulama-bas-olusumu-esit-nem-ve-sicak-stresi": [
   {
-   "id": "wc:43083694",
-   "baslik": "Zucchini with Zucchini Yellow Mosaic Virus.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Zucchini_with_Zucchini_Yellow_Mosaic_Virus.jpg/500px-Zucchini_with_Zucchini_Yellow_Mosaic_Virus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC0",
-   "en": 4193
-  },
-  {
-   "id": "wc:106595042",
-   "baslik": "-2021-06-08 Courgette plant, Trimingham.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/-2021-06-08_Courgette_plant%2C_Trimingham.JPG/500px--2021-06-08_Courgette_plant%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:90935337",
-   "baslik": "-2020-06-02 Courgette plant (Cucurbita pepo), Trimingham, Norfolk.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/-2020-06-02_Courgette_plant_%28Cucurbita_pepo%29%2C_Trimingham%2C_Norfolk.JPG/500px--2020-06-02_Courgette_plant_%28Cucurbita_pepo%29%2C_Trimingham%2C_Norfolk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:80563727",
-   "baslik": "-2019-06-20 Courgette plant, Trimingham (1).JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/-2019-06-20_Courgette_plant%2C_Trimingham_%281%29.JPG/500px--2019-06-20_Courgette_plant%2C_Trimingham_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:90655264",
-   "baslik": "-2020-05-25 Courgette plant, Trimingham (2).JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/-2020-05-25_Courgette_plant%2C_Trimingham_%282%29.JPG/500px--2020-05-25_Courgette_plant%2C_Trimingham_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:80563739",
-   "baslik": "-2019-06-20 Courgette plant, Trimingham (2).JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/-2019-06-20_Courgette_plant%2C_Trimingham_%282%29.JPG/500px--2019-06-20_Courgette_plant%2C_Trimingham_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:91483737",
-   "baslik": "-2020-06-23 Raised bed of Courgette plants, Trimingham, Norfolk.JPG",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/-2020-06-23_Raised_bed_of_Courgette_plants%2C_Trimingham%2C_Norfolk.JPG/500px--2020-06-23_Raised_bed_of_Courgette_plants%2C_Trimingham%2C_Norfolk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "lisans": "CC BY-SA 4.0",
-   "en": 5152
-  },
-  {
-   "id": "wc:36641915",
-   "baslik": "Cucurbita pepo straightneck Summer squash bush plant and flowers.jpg",
-   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Cucurbita_pepo_straightneck_Summer_squash_bush_plant_and_flowers.jpg/500px-Cucurbita_pepo_straightneck_Summer_squash_bush_plant_and_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "id": "wc:68532586",
+   "baslik": "Like abstract broccoli (3816619214).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Like_abstract_broccoli_%283816619214%29.jpg/500px-Like_abstract_broccoli_%283816619214%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "lisans": "CC BY-SA 2.0",
-   "en": 2592
+   "en": 3888
+  },
+  {
+   "id": "wc:54984028",
+   "baslik": "Broccoli Seeds at Bonsallo Avenue Urban Garden - Los Angeles.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Broccoli_Seeds_at_Bonsallo_Avenue_Urban_Garden_-_Los_Angeles.jpg/500px-Broccoli_Seeds_at_Bonsallo_Avenue_Urban_Garden_-_Los_Angeles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 1500
+  },
+  {
+   "id": "wc:32975649",
+   "baslik": "Sprouting broccoli, DeCicco variety..jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Sprouting_broccoli%2C_DeCicco_variety..jpg/500px-Sprouting_broccoli%2C_DeCicco_variety..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 3.0",
+   "en": 1457
+  },
+  {
+   "id": "wc:124523396",
+   "baslik": "Broccoli Flowers Field Gemur Lahaul Oct22 R16 06548.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Broccoli_Flowers_Field_Gemur_Lahaul_Oct22_R16_06548.jpg/500px-Broccoli_Flowers_Field_Gemur_Lahaul_Oct22_R16_06548.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 4.0",
+   "en": 5306
+  },
+  {
+   "id": "wc:68681391",
+   "baslik": "Romanesco Broccoli - HDR Macro (23353964115).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Romanesco_Broccoli_-_HDR_Macro_%2823353964115%29.jpg/500px-Romanesco_Broccoli_-_HDR_Macro_%2823353964115%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 1800
+  },
+  {
+   "id": "wc:58798806",
+   "baslik": "綠菜花 broccoli - panoramio.jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%E7%B6%A0%E8%8F%9C%E8%8A%B1_broccoli_-_panoramio.jpg/500px-%E7%B6%A0%E8%8F%9C%E8%8A%B1_broccoli_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 3.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:146839607",
+   "baslik": "Purple sprouting broccoli (explored) - Flickr - conall...jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Purple_sprouting_broccoli_%28explored%29_-_Flickr_-_conall...jpg/500px-Purple_sprouting_broccoli_%28explored%29_-_Flickr_-_conall...jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY 2.0",
+   "en": 4608
+  },
+  {
+   "id": "wc:38252783",
+   "baslik": "Seiyu Broccoli in 2005 (53407032).jpg",
+   "kucuk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Seiyu_Broccoli_in_2005_%2853407032%29.jpg/500px-Seiyu_Broccoli_in_2005_%2853407032%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lisans": "CC BY-SA 2.0",
+   "en": 960
   }
  ]
 }
