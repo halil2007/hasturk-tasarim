@@ -105,20 +105,63 @@ def kalici_sepet(h):
     if 'teSepet' in h: h = h.replace('<head>', '<head>\n' + SEPET_HATIRLAT, 1)
     return h
 
+# Sayfa hızı (sayfa görselleri): /tohumexpress-foto/*.webp yeniden sıkıştırılır ve 480 px genişlikte küçük kopyası üretilir;
+# sayfalardaki <img src="…tohumexpress-foto/X.webp"> etiketlerine srcset eklenir (telefon küçüğünü indirir).
+def foto_kucult(veri):
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(veri)); im.load()
+    def kaydet(g, q):
+        b = io.BytesIO(); g.save(b, 'WEBP', quality=q, method=6); return b.getvalue()
+    ana = kaydet(im, 70); ana = ana if len(ana) < len(veri) else veri
+    if im.width <= 520: return ana, None
+    k = im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS)
+    return ana, kaydet(k, 66)
+
+def hizli_sayfa(h):
+    # Görseller: küçük kopya + boyut ipucu; ana sayfadaki ilk büyük görsel (LCP) yüksek öncelikli
+    def img(m):
+        t, yol = m.group(0), m.group(2)
+        if 'srcset' in t or yol.endswith('-480.webp'): return t
+        k = '/tohumexpress-foto/' + yol + '-480.webp'
+        return t.replace(m.group(1), f'{m.group(1)} srcset="{k} 480w, /tohumexpress-foto/{yol}.webp 960w" sizes="(max-width: 700px) 60vw, 480px"', 1)
+    h = re.sub(r'(src="/?tohumexpress-foto/((?:hero|kat|blog)-[a-z0-9-]+)\.webp")[^>]*>', img, h)
+    h = h.replace('<img loading="lazy" src="tohumexpress-foto/kat-${k}.webp"', '<img loading="lazy" src="tohumexpress-foto/kat-${k}.webp" srcset="/tohumexpress-foto/kat-${k}-480.webp 480w, /tohumexpress-foto/kat-${k}.webp 960w" sizes="(max-width: 700px) 50vw, 300px"')
+    h = h.replace('<img src="tohumexpress-foto/hero-tohum.webp"', '<img fetchpriority="high" src="tohumexpress-foto/hero-tohum.webp"', 1)
+    # Kategori: ürün ızgarası betikle dolana kadar yer ayrılır (alttaki metin kaymasın)
+    if '<section class="katbilgi"' in h:
+        h = h.replace('</head>', '<style>.kt:not(.hazir){min-height:110vh}</style></head>', 1)
+        i = h.rfind('</body>'); h = h[:i] + '<script>(function(){var k=document.querySelector(".kt");if(k)k.classList.add("hazir")})()</script>' + h[i:]
+    # Blog listesi: ilk kartın görseli ekranın en büyük öğesi; tembel yüklenmez
+    i = h.find('<img class="kg"')
+    if i >= 0:
+        j = h.find('>', i); h = h[:i] + h[i:j].replace(' loading="lazy"', ' fetchpriority="high"') + h[j:]
+    h = h.replace('sizes="(max-width: 700px) 60vw, 480px" alt="" loading="lazy" width="960" height="640"', 'sizes="(max-width: 700px) 92vw, 480px" alt="" loading="lazy" width="960" height="640"')
+    # ikas artık kullanılmıyor
+    h = h.replace('<link rel="preconnect" href="https://cdn.myikas.com" crossorigin>', '')
+    # Yazı tipleri sayfa çizimini bekletmez
+    h = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">', lambda m: f'<link rel="preload" as="style" href="{m.group(1)}" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="{m.group(1)}"></noscript>', h)
+    return h
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
         if f.startswith('tohumexpress-') and f.endswith('.html'):
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
+            if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = ikas_cevir(temiz(h))
-            if not re.search(r'panel|eposta', f): h = kalici_sepet(h)
+            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(h))
+            if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
             out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')
     for f in sorted(os.listdir(foto)):
         ext = os.path.splitext(f)[1]
         if ext in ('.webp', '.png', '.jpg'):
-            out['/tohumexpress-foto/' + f] = [TUR[ext], 1, base64.b64encode(open(os.path.join(foto, f), 'rb').read()).decode()]
+            veri = open(os.path.join(foto, f), 'rb').read()
+            if ext == '.webp': veri, kucuk = foto_kucult(veri)
+            out['/tohumexpress-foto/' + f] = [TUR[ext], 1, base64.b64encode(veri).decode()]
+            if ext == '.webp' and kucuk: out['/tohumexpress-foto/' + f[:-5] + '-480.webp'] = [TUR[ext], 1, base64.b64encode(kucuk).decode()]
     # Ürün Bul (arama penceresi): derlenmiş widget public/pm-search.js aynen; Tohum Express verisi ve köprü taslak/tohumexpress-urunbul/
     ub = os.path.join(TASLAK, 'tohumexpress-urunbul')
     if os.path.isdir(ub):
@@ -154,7 +197,9 @@ def ortak_veri(out):
     out[ad] = [TUR['.js'], 0, js]
     for yol, (tur, ikili, h) in list(out.items()):
         if yol.endswith('.html') and 'window.__TV["' in h:
-            out[yol] = [tur, ikili, h.replace('<head>', '<head>\n<script src="' + ad + '"></script>', 1)]
+            i = h.find('window.__TV["'); j = h.rfind('<script', 0, i)
+            h = h[:j] + '<script src="' + ad + '"></script>' + h[j:] if j > h.find('<body') > 0 else h.replace('<head>', '<head>\n<script src="' + ad + '"></script>', 1)
+            out[yol] = [tur, ikili, h.replace('<head>', '<head>\n<link rel="preload" href="' + ad + '" as="script">', 1)]
     print('ortak veri:', ad, len(js) // 1024, 'KB,', len(V), 'parça')
 
 def urunler():

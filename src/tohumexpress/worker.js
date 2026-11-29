@@ -65,6 +65,15 @@ async function api(req, env, yol, ctx) {
   }
 }
 
+// Ürün sayfası: ana görsel betikle oluşturulduğu için tarayıcı onu geç fark eder; başlıkta önceden yüklenir (LCP)
+function anaGorsel(K, s) {
+  if (!s) return '';
+  const k = K && K[s], u = BASE.urun[s], im = String((k && k.img) || (u && u[5]) || '');
+  if (!im || /^https?:/.test(im)) return '';
+  const b = ('/g/' + im).replace('/image_540.webp', '/image_1080.webp').replace(/\/540\//, '/1080/');
+  return /^\/g\/[\w./-]+$/.test(b) ? b : '';
+}
+function anaGorselOnyukle(K, s) { const b = anaGorsel(K, s); return b ? `<link rel="preload" as="image" href="${b}" fetchpriority="high">` : ''; }
 // Panelden görsel yükleme: KV'de "gorsel:<id>", /gorsel/<id> adresinden sunulur
 const GORSEL_TUR = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/avif': 'avif' };
 async function gorselYukle(req, env) {
@@ -238,7 +247,9 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE, acik))); }
+    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE, acik)) + anaGorselOnyukle(K, acik));
+      // Şablondaki örnek ana görsel yerine bu ürünün görseli (yoksa boş): tarayıcı yanlış görseli indirmez
+      if (acik) { const b = anaGorsel(K, acik), ad = (BASE.urun[acik] || [])[0] || ''; govde = govde.replace(/<img id="mainImg" src="[^"]*" alt="[^"]*">/, `<img id="mainImg" ${b ? `src="${b}" ` : ''}alt="${String(ad).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}" fetchpriority="high">`); } }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];

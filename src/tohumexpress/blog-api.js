@@ -56,7 +56,7 @@ export async function blogListe(env, govde) {
   if (!env.SIPARIS) return govde;
   const D = (await dizinOku(env)).filter((x) => (x.durum === 'yayinda' && vakti(x)) || x.gizli);
   for (const x of D.filter((x) => x.statik)) govde = govde.replace(new RegExp(`<a class="y" data-slug="${x.slug}" href="[^"]*">[\\s\\S]*?</a>`), '');
-  const kart = (x) => `<a class="y" data-slug="${e(x.slug)}" href="/blog/${e(x.slug)}">${x.kapak ? `<img class="kg" src="${e(x.kapak)}" alt="" loading="lazy" width="960" height="640">` : ''}<span class="etk" style="justify-self:start">${e(x.kategori || 'Blog')}</span><h2>${e(x.baslik)}</h2><p>${e(x.ozet || '')}</p></a>`;
+  const kart = (x, i) => `<a class="y" data-slug="${e(x.slug)}" href="/blog/${e(x.slug)}">${x.kapak ? `<img class="kg" src="${e(x.kapak)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="960" height="640">` : ''}<span class="etk" style="justify-self:start">${e(x.kategori || 'Blog')}</span><h2>${e(x.baslik)}</h2><p>${e(x.ozet || '')}</p></a>`;
   const yeni = D.filter((x) => !x.gizli).sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
   return govde.replace('<!--BLOG_EK-->', yeni.map(kart).join(''));
 }
