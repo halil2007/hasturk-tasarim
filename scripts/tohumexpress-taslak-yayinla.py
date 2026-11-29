@@ -30,9 +30,13 @@ def urun_sayfasi_ayir(h):
     return h
 
 # Uzantısız adresler: sayfa içindeki bağlantılar /kategori, /sepet, /urun-adi biçimine çevrilir (kaynak dosyalar değişmez)
-TEMIZ_ADLAR = ['kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum', 'bulunamadi']
+TEMIZ_ADLAR = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi', 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum', 'bulunamadi']
 def temiz(h):
     h = h.replace('/tohumexpress-odeme*', '/odeme*')
+    h = h.replace('<a href="tohumexpress-bilgi.html#mesafeli">Ön Bilgilendirme Formu</a>', '<a href="/on-bilgilendirme-formu" target="_blank">Ön Bilgilendirme Formu</a>').replace('<a href="tohumexpress-bilgi.html#mesafeli">Mesafeli Satış Sözleşmesi</a>', '<a href="/mesafeli-satis-sozlesmesi" target="_blank">Mesafeli Satış Sözleşmesi</a>')
+    for x, y in (('hakkimizda', 'hakkimizda'), ('iletisim', 'iletisim'), ('teslimat', 'teslimat-ve-iade'), ('mesafeli', 'mesafeli-satis-sozlesmesi'), ('gizlilik', 'gizlilik-politikasi'), ('uyelik', 'gizlilik-politikasi')):
+        h = h.replace('tohumexpress-bilgi.html#' + x, '/' + y)
+    h = h.replace('tohumexpress-bilgi.html', '/hakkimizda')
     h = re.sub(r'/?tohumexpress-urun\.html\?u=', '/', h)
     h = re.sub(r'/?tohumexpress-ana-sayfa\.html', '/', h).replace('com//', 'com/').replace('"/#', '"/#')
     h = re.sub(r'/?tohumexpress-(' + '|'.join(TEMIZ_ADLAR) + r')\.html', r'/\1', h)
@@ -85,8 +89,8 @@ YONLENDIR = {
     '/kati-solucan-gubresi': '/hasturk-kati-solucan-gubresi',
     '/altinvadi': K + '?m=Altınvadi', '/arzuman': K + '?m=Arzuman', '/dsv-lippa': K + '?m=Dsv-Lippa', '/hg-': K + '?m=HG', '/hasturk-gubre': K + '?m=Hastürk Gübre',
     # sayfalar
-    '/pages/iletisim': B + '#iletisim', '/pages/hakkimizda': B + '#hakkimizda', '/pages/teslimat-ve-iade-kosullari': B + '#teslimat',
-    '/pages/gizlilik-politikasi': B + '#gizlilik', '/pages/mesafeli-satis-sozlesmesi': B + '#mesafeli', '/pages/sss': '/#sss',
+    '/pages/iletisim': '/iletisim', '/pages/hakkimizda': '/hakkimizda', '/pages/teslimat-ve-iade-kosullari': '/teslimat-ve-iade', '/bilgi': '/hakkimizda',
+    '/pages/gizlilik-politikasi': '/gizlilik-politikasi', '/pages/mesafeli-satis-sozlesmesi': '/mesafeli-satis-sozlesmesi', '/pages/on-bilgilendirme-formu': '/on-bilgilendirme-formu', '/pages/sss': '/#sss',
     '/pages/order-tracking': '/hesabim#siparisler', '/pages/brands': K + '?m=Altınvadi',
     # ikas'ın eski alt site haritaları → yeni site haritası
     '/pages.xml': '/sitemap.xml', '/products.xml': '/sitemap.xml', '/collections.xml': '/sitemap.xml',

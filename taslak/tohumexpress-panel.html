@@ -1449,6 +1449,28 @@ document.addEventListener('click', (e) => {
     kutu.innerHTML = `<div class="hd"><h3>Gelince haber ver talepleri <small>${S.length} talep · stok girince bu adreslere bilgi verilir</small></h3></div><table class="t"><tr><th>Ürün</th><th>Seçenek</th><th>E-posta</th><th>Tarih</th></tr>${S.sort((a, b) => b[1].t.localeCompare(a[1].t)).slice(0, 100).map(([s, t]) => `<tr><td>${esc(URUN[s] ? URUN[s][0] : s)}</td><td>${esc(t.v || '—')}</td><td>${esc(t.e)}</td><td>${new Date(t.t).toLocaleDateString('tr-TR')}</td></tr>`).join('')}</table>`;
   }).catch(() => {});
 })();
+
+// Ayarlar › Yasal metinler: sayfaları düzenle (KV'ye kaydedilir, sitede hemen görünür)
+(function () {
+  const y = document.getElementById('ay-yasal'); if (!y) return;
+  const HARITA = { 'Mesafeli Satış Sözleşmesi': 'mesafeli-satis-sozlesmesi', 'Ön Bilgilendirme Formu': 'on-bilgilendirme-formu', 'Teslimat ve İade Koşulları': 'teslimat-ve-iade', 'Gizlilik ve Çerez Politikası': 'gizlilik-politikasi', 'KVKK Aydınlatma Metni': 'gizlilik-politikasi' };
+  const kart = y.querySelector('.card');
+  kart.querySelectorAll('.sw').forEach((sw) => { const l = sw.querySelector('span').textContent.replace(/\s*\(.*\)$/, '').trim(); if (/Üyelik/.test(l)) { sw.remove(); return; } const ad = HARITA[l]; if (ad) { const a = sw.querySelector('a'); a.dataset.sayfa = ad; a.href = '#'; sw.querySelector('span').insertAdjacentHTML('beforeend', ` <a href="/${ad}" target="_blank" style="font-size:12px;color:var(--muted)">sitede gör ↗</a>`); } });
+  kart.insertAdjacentHTML('beforeend', '<div class="sw"><span>Hakkımızda <a href="tohumexpress-urun.html?u=hakkimizda" target="_blank" style="font-size:12px;color:var(--muted)">sitede gör ↗</a></span><a class="act gh" href="#" data-sayfa="hakkimizda">Düzenle</a></div><div class="sw"><span>İletişim <a href="tohumexpress-urun.html?u=iletisim" target="_blank" style="font-size:12px;color:var(--muted)">sitede gör ↗</a></span><a class="act gh" href="#" data-sayfa="iletisim">Düzenle</a></div>');
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('[data-sayfa]'); if (!a) return; e.preventDefault();
+    let w = document.getElementById('ue'); if (!w) { urunDuzenle && 0; w = document.createElement('div'); w.id = 'ue'; document.body.appendChild(w); const st = document.createElement('style'); st.textContent = UE_CSS; document.head.appendChild(st); w.addEventListener('click', (ev) => { if (ev.target === w) w.classList.remove('on'); }); }
+    w.className = 'on'; w.innerHTML = '<div class="k"><div class="ust"><h3>Yükleniyor…</h3></div></div>';
+    let d; try { d = await sipApi('/pages/' + a.dataset.sayfa, 'GET'); } catch (er) { w.innerHTML = `<div class="k"><div class="ust"><h3>Açılamadı: ${esc(er.message)}</h3><button class="btn" onclick="this.closest('#ue').classList.remove('on')">Kapat</button></div></div>`; return; }
+    w.innerHTML = `<div class="k"><div class="ust"><h3>${esc(a.closest('.sw').querySelector('span').firstChild.textContent.trim())}</h3><a class="btn" href="/${d.ad}" target="_blank">Sitede gör ↗</a><button class="btn" data-k>×</button></div>
+     <div class="ic"><fieldset><legend>Metin (HTML)</legend><textarea id="sgH" style="min-height:340px">${esc(d.html)}</textarea><span class="sy">&lt;h1&gt; başlık, &lt;h2&gt; ara başlık, &lt;p&gt; paragraf, &lt;ul&gt;&lt;li&gt; madde. Önizleme:</span><div class="onz metin" id="sgO" style="max-height:none"></div></fieldset></div>
+     <div class="alt"><span class="msj" id="sgM">${d.duzenlendi ? 'Bu metin panelden düzenlenmiş.' : ''}</span>${d.duzenlendi ? '<button class="btn" id="sgS">Varsayılana dön</button>' : ''}<button class="btn" data-k>Vazgeç</button><button class="btn pri" id="sgK">Kaydet</button></div></div>`;
+    const $w = (q) => w.querySelector(q), onz = () => { $w('#sgO').innerHTML = $w('#sgH').value.replace(/<\s*(script|iframe|style)[\s\S]*?<\s*\/\s*\1\s*>/gi, ''); }; onz(); $w('#sgH').oninput = onz;
+    w.querySelectorAll('[data-k]').forEach((x) => x.onclick = () => w.classList.remove('on'));
+    $w('#sgK').onclick = async () => { $w('#sgK').disabled = true; try { await sipApi('/pages/' + d.ad, 'PUT', { html: $w('#sgH').value }); $w('#sgM').innerHTML = '<span style="color:var(--g)">✓ Kaydedildi; sitede hemen görünür.</span>'; } catch (er) { $w('#sgM').innerHTML = '<span style="color:var(--red)">' + esc(er.message) + '</span>'; } $w('#sgK').disabled = false; };
+    if ($w('#sgS')) $w('#sgS').onclick = async () => { if (!confirm('Panelde yapılan değişiklikler silinip varsayılan metne dönülsün mü?')) return; await sipApi('/pages/' + d.ad, 'PUT', { sifirla: true }); w.classList.remove('on'); };
+  });
+})();
 </script>
 </body>
 </html>

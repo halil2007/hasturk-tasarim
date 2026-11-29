@@ -7,7 +7,8 @@ import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 
-const TEMIZ = new Set(['kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
+const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
+const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
@@ -32,6 +33,10 @@ async function api(req, env, yol, ctx) {
   if (iz === 'ana' ? !kim.ana : iz && !kim.izinler.includes(iz)) return json({ hata: 'bu anahtarın izni yok: ' + (iz === 'ana' ? 'yalnız ana anahtar' : iz) }, 403);
   try {
     if (p === '/images' && req.method === 'POST') return await gorselYukle(req, env);
+    { const sm = p.match(/^\/pages\/([a-z-]+)$/); if (sm) { if (!KURUM.includes(sm[1])) return json({ hata: 'sayfa yok', sayfalar: KURUM }, 404);
+      if (req.method === 'GET') { const kv = await env.SIPARIS.get('sayfa:' + sm[1]); const f0 = F['/tohumexpress-' + sm[1] + '.html']; const m0 = f0 && f0[2].match(/<!--SAYFA-->([\s\S]*?)<!--\/SAYFA-->/); return json({ data: { ad: sm[1], html: kv || (m0 ? m0[1] : ''), duzenlendi: !!kv } }); }
+      if (req.method === 'PUT') { let v; try { v = await req.json(); } catch (e) { return json({ hata: 'biçim' }, 400); } const h0 = String(v.html || '').slice(0, 100000).replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\s*\/\s*\1\s*>/gi, '').replace(/<\s*(script|iframe|object|embed)[^>]*>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, ''); if (v.sifirla) await env.SIPARIS.delete('sayfa:' + sm[1]); else await env.SIPARIS.put('sayfa:' + sm[1], h0); return json({ data: { ad: sm[1], kaydedildi: true } }); }
+      return json({ hata: 'yöntem' }, 405); } }
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
     return (await kargonomiApi(req, env, p, json)) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
@@ -60,7 +65,7 @@ async function llmsMetni(env) {
   return ['# Tohum Express', '', '> Türkiye merkezli çevrim içi tohum, fide, toprak-gübre, modüler sebze yatağı ve saksı mağazası. Her tohum sayfasında ekim zamanı, ekim derinliği, çimlenme süresi ve hasat bilgisi bulunur.', '',
     'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: havale/EFT. İletişim: 0553 727 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
     '## Kategoriler', ...kat.map(([k, a]) => `- [${a}](${A}/kategori?k=${k})`), '',
-    '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Kurumsal, iletişim, teslimat ve iade](${A}/bilgi)`, `- [Blog](${A}/blog)`, '',
+    '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Hakkımızda](${A}/hakkimizda)`, `- [İletişim](${A}/iletisim)`, `- [Teslimat ve iade koşulları](${A}/teslimat-ve-iade)`, `- [Mesafeli satış sözleşmesi](${A}/mesafeli-satis-sozlesmesi)`, `- [Gizlilik politikası ve KVKK](${A}/gizlilik-politikasi)`, `- [Blog](${A}/blog)`, '',
     '## Ürünler', ...urunler, ''].join('\n');
 }
 
@@ -68,7 +73,7 @@ async function siteHaritasi(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak'], A = 'https://tohumexpress.com';
-  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), A + '/bilgi', A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
+  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + L.map((u) => `<url><loc>${u.replace(/&/g, '&amp;')}</loc></url>\n`).join('') + '</urlset>\n';
 }
 
@@ -120,6 +125,8 @@ export default {
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
+    // Kurumsal sayfalar: panelden düzenlenen içerik (KV "sayfa:<ad>") varsa o gösterilir
+    { const ka = p.match(/^\/tohumexpress-([a-z-]+)\.html$/); if (ka && KURUM.includes(ka[1]) && env.SIPARIS) { const kv = await env.SIPARIS.get('sayfa:' + ka[1]); if (kv) govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + kv + '<!--/SAYFA-->'); } }
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
     if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {
       const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', km = KAT_METIN[kk];
