@@ -37,6 +37,10 @@ def moduller(hedef):
             s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);", "const eski = 'https://tohumexpress.com' + p;")
         if f.endswith('worker.js'):
             s = s.replace("url.searchParams.get('k') || 'toprak'", "url.searchParams.get('k') || 'pompa'")
+            # Ana sayfa da tüm pompalar listesidir: altına kategori bilgi metni ve SSS gelir (başlık ve kanonik adres ana sayfanınki kalır)
+            s = s.replace("if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {", "if ((p === '/tohumexpress-kategori.html' || p === '/tohumexpress-ana-sayfa.html') && typeof KAT_METIN !== 'undefined') { const anaS = p === '/tohumexpress-ana-sayfa.html';", 1)
+            s = s.replace("      if (kk && KAT_METIN[kk]) { // kanonik adres", "      if (!anaS && kk && KAT_METIN[kk]) { // kanonik adres", 1)
+            s = s.replace("      if (!am && kk && typeof KAT_SEO !== 'undefined' && KAT_SEO[kk]) {", "      if (!anaS && !am && kk && typeof KAT_SEO !== 'undefined' && KAT_SEO[kk]) {", 1)
             # Dört ana başlığın kendi adresi: kategori sayfası o alt kategoriyle açılır; kanonik adres de bu adrestir
             harita = json.dumps({v: k for k, v in ADRES.items()}, ensure_ascii=False)
             s = s.replace("    let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';",

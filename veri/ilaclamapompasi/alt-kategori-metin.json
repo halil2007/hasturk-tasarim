@@ -1,122 +1,122 @@
 {
-  "pompa|Manuel İlaçlama Pompaları": {
-    "metab": "Manuel İlaçlama Pompası Seçimi: Depo, Uç ve Bakım",
-    "meta": "Elle basınç verilen ilaçlama pompalarında 0,5–20 litre boy seçimi, pistonlu ve kollu sırt tipi farkı, uç seçimi, basınç temposu ve sezon sonu bakımı.",
-    "h1": "Manuel İlaçlama Pompaları",
-    "giris": "Basıncı piston ya da yan kolla elle verilen, şarj ve elektrik gerektirmeyen 0,5 ile 20 litre arası ilaçlama pompaları ve sırt pulverizatörleri.",
-    "baslik": "Manuel pompada doğru boy, doğru uç, doğru tempo",
-    "html": "<p><strong>Manuel ilaçlama pompası</strong>, depodaki sıvıyı kullanıcının kas gücüyle basınçlandırır. İki mekanizma vardır: kapaktaki pistonla depoya hava basılan ön basınçlı pompalar ve yan kol her inip kalktığında küçük bir pompa odasını çalıştıran kollu sırt pulverizatörleri. İlkinde basınç depo boşaldıkça azalır; ikincisinde kol çalıştığı sürece tazelenir.</p><h3>Hacme göre iş dağılımı</h3><table><tr><th>Depo</th><th>Taşıma</th><th>Uygun iş</th><th>Gruptan örnek</th></tr><tr><td>0,5–2 litre</td><td>Elde</td><td>Saksı, pencere önü, tek bitki</td><td><a href=\"/el-tipi-ilaclama-pompalari\">El tipi modeller</a></td></tr><tr><td>5–10 litre</td><td>Omuz askısı</td><td>Hobi bahçesi, sera bölmesi, birkaç meyve ağacı</td><td><a href=\"/uzman-5-lt-basincli-ilaclama-pompasi-k-71\">Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71)</a></td></tr><tr><td>16–20 litre</td><td>Sırt kayışı</td><td>Bağ, meyvelik, tarla kenarı</td><td><a href=\"/uzman-16-lt-manuel-ilaclama-pompasi-k-103\">Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103)</a>, <a href=\"/delta-20-lt-manuel-ilaclama-pompasi-k-205\">Delta 20 Lt Manuel İlaçlama Pompası K-205</a></td></tr></table><h3>Basıncı korumanın yolları</h3><ol><li>Ön basınçlı pompada depoyu ağzına kadar doldurmayın; basıncı taşıyan, sıvının üstündeki hava boşluğudur.</li><li>Püskürtme zayıfladığında birkaç hamleyle basıncı tazeleyin. Emniyet valfli modellerde valf hava bırakmaya başladığında durun.</li><li>Kollu sırt pompasında kolu belli adım aralıklarıyla, hep aynı sayıda hamleyle çalıştırın. Düzensiz tempo damla iriliğini ve şerit genişliğini değiştirir.</li><li>Ucu bitkiden hep aynı uzaklıkta tutun; yaklaştıkça şerit daralır ve bir noktaya fazla karışım gider.</li><li>Karışımı depoda değil, ayrı bir kovada hazırlayın ve depoya bir süzgeçten geçirerek dökün.</li></ol><p>Sırt pompasında kayışları depo boşken ayarlayın. Dolu depo sırta tam oturduğunda yürürken sallanmaz, kol hamlesi de daha düzenli olur.</p><h3>Uç ve sıvıya göre seçim</h3><p>K-103'ün kutusundan farklı püskürtme açılarında uçlar çıkar: geniş açı zemine yakın alan işinde, dar açı ağaç ve fidede daha kontrollüdür. K-205'in başlığı ince sisten kalın jete ayarlanır ve ürün bilgisine göre 5–6 metre atış verir; bu da orta boylu ağaçların üst dallarına ulaşmaya yöneliktir. İlaç ya da dezenfektanla sık çalışılan küçük işlerde 2 litrelik grupta pirinç başlıklı model daha dayanıklıdır.</p><h3>Sezon sonu bakımı</h3><p>Son uygulamadan sonra depoyu temiz suyla iki üç kez çalkalayın, tetiği basılı tutarak hattı suyla boşaltın, ardından basıncı tamamen alın. Ucu söküp yumuşak bir fırçayla yıkayın; delikten tel ya da iğne geçirmek deliği büyütür ve püskürtme desenini bozar. Pompayı güneş görmeyen, donmayan bir yerde saklayın. Çatlak hortum ya da damlatan tetik için <a href=\"/ilaclama-pompasi-yedek-parcalari\">İlaçlama Pompası Yedek Parçaları</a> sayfasına, kol yorgunluğu sorun oluyorsa <a href=\"/akulu-ilaclama-pompalari\">Akülü İlaçlama Pompaları</a> sayfasına bakabilirsiniz.</p>",
-    "sss": [
-      {
-        "soru": "Basınçlı pompada püskürtme neden zamanla zayıflar?",
-        "cevap": "Ön basınçlı pompada sıvı azaldıkça depodaki hava genişler ve basınç düşer. Birkaç hamle pompalamak basıncı geri getirir. Pompalamaya rağmen zayıf kalıyorsa kapak contasında hava kaçağı ya da uçta tıkanma olabilir."
-      },
-      {
-        "soru": "Omuz askılı pompa mı, kollu sırt pompası mı seçmeliyim?",
-        "cevap": "Alan birkaç yatak ve birkaç ağaçla sınırlıysa 5–10 litrelik omuz askılı pompa hafif ve pratiktir. Bağ, meyvelik ya da tarla kenarında depo başına uzun yol yürünüyorsa 16–20 litrelik kollu sırt pompası dolum sayısını azaltır."
-      },
-      {
-        "soru": "Manuel pompanın ucu tıkanırsa ne yapılır?",
-        "cevap": "Basıncı alın, ucu sökün ve temiz suyla, gerekirse yumuşak bir fırçayla yıkayın. Delikten tel ya da iğne geçirmek deliği genişletir ve püskürtme desenini bozar. Karışımı depoya süzerek koymak tıkanmayı baştan azaltır."
-      },
-      {
-        "soru": "Manuel pompa ile çim ve yabani ot alanı ilaçlanır mı?",
-        "cevap": "İlaçlanır; geniş açılı uç zemine yakın, düz bir şerit bırakır. Ot ilacı için kullanılan pompayı sebze ve meyveden ayrı tutun; ayrı tutulamıyorsa her işten sonra depoyu ve hattı ilacın etiketindeki talimata göre yıkayın."
-      },
-      {
-        "soru": "Manuel sırt pompası kaç metreye püskürtür?",
-        "cevap": "Ürüne ve uca göre değişir. Gruptaki Delta 20 Lt K-205 için ürün bilgisinde 5–6 metre atış mesafesi belirtilir. Jet konumu daha uzağa, sis konumu daha kısa ama daha geniş bir alana ulaşır."
-      }
-    ]
-  },
-  "pompa|Akülü / Şarjlı İlaçlama Pompaları": {
-    "metab": "Akülü İlaçlama Pompası Seçimi ve Akü Bakımı",
-    "meta": "Şarjlı ilaçlama pompalarında 2–16 litre depo, tek şarjda boşaltılan depo sayısı, akış hızı, atış mesafesi, nozul seti, ilk şarj ve kış saklama bakımı.",
-    "h1": "Akülü ve Şarjlı İlaçlama Pompaları",
-    "giris": "Basıncı şarjlı akünün çalıştırdığı motorun ürettiği, 2 litrelik el tipinden 16 litrelik sırt tipine kadar kol pompalamadan çalışan ilaçlama pompaları.",
-    "baslik": "Akülü pompayı karşılaştırırken neye bakılır?",
-    "html": "<p><strong>Akülü ilaçlama pompası</strong>, kullanıcının işini ikiye indirir: yürümek ve ucu yönlendirmek. Basıncı bir elektrik motoru ürettiği için püskürtme, akü zayıflayana kadar büyük ölçüde aynı güçte sürer. Bu sabitlik, bir bitki sırasının başında ve sonunda yaprağa yakın miktarda karışım düşmesini kolaylaştırır.</p><h3>Teknik değerleri okumak</h3><table><tr><th>Değer</th><th>Ne anlatır?</th><th>Gruptaki ürün bilgilerinden</th></tr><tr><td>Depo sayısı ya da süre</td><td>Tek şarjla yapılabilecek iş</td><td>Lityum 5 Lt: 23–37 depo; lityum 8 Lt: 14–23 depo; 12V 8A akülü 16 Lt: en az 20 ile 30 depo arası; 2000 mAh akülü 8 ve 10 Lt: 4 saate kadar</td></tr><tr><td>Akış hızı</td><td>Dakikada uca giden sıvı</td><td>Lityum 5 ve 8 Lt: 3,1 L/dk</td></tr><tr><td>Atış mesafesi</td><td>Yüksek dala ve uzak sıraya erişim</td><td>Lityum seri 8–10 m; İlposan ILP-101 10 m'ye kadar; ES-2 0,5–4 m</td></tr><tr><td>Şarj</td><td>İşe verilen ara</td><td>Lityum seride ilk şarj 8 saat, sonrası 2–3 saat; küçük modellerde USB-C girişi</td></tr></table><h3>Depo sayısını alana çevirmek</h3><p>Üretici bilgisindeki depo sayısı tek başına alan söylemez. Önce suyla bir deneme yapın: bilinen bir alanı her zamanki hızınızla püskürtün ve harcanan suyu ölçün. Hesap şunu da gösterir: 3,1 L/dk akışla 5 litrelik depo, kesintisiz püskürtmede bir buçuk dakikadan biraz fazla sürer. Küçük depoda dolum noktasının alana yakın olması bu yüzden önemlidir.</p><h3>İşe göre gruptan örnekler</h3><ul><li>Sırtta hafif yük isteyen ve gün içinde sık dolum yapan biri için <a href=\"/uzman-lityum-akulu-ilaclama-pompasi-5-lt\">Uzman Lityum Akülü İlaçlama Pompası 5 Lt</a>; yayvan, açılı ve ayarlanabilir nozulla gelir.</li><li>Bağ ve tarlada uzun hatlar için <a href=\"/uzman-16-lt-sarjli-ilaclama-pompasi-usr-403\">Uzman 16 Lt Akülü İlaçlama Pompası (USR-403)</a>; üretici bilgisine göre tam dolu aküyle en az 25 depo ilaçlar.</li><li>Uzun dallar ve askılı bitkiler için teleskobik metal borulu <a href=\"/ilposan-power-16-litre-akulu-ilaclama-pompasi\">İlposan Power 16 Litre Akülü İlaçlama Pompası</a>.</li><li>Balkon ve teras için elde taşınan <a href=\"/litolan-es-2-2-l-sarjli-elektrikli-puskurtucu\">Litolan ES-2 (2 L) Şarjlı Elektrikli Püskürtücü</a>; 1,5 ATM çalışma basıncı ve iki ayarlanabilir nozul taşır.</li></ul><h3>Akü ve motor bakımı</h3><ol><li>İlk kullanımdan önce aküyü üreticinin belirttiği süre boyunca tam doldurun.</li><li>Depoyu süzgeçle doldurun; tortu motor odasına ve uca ulaşmasın.</li><li>İş bitince depoya temiz su koyup birkaç saniye çalıştırın; motor ve hat ilaçlı sıvıyla beklemesin.</li><li>Aküyü tamamen boş halde bırakmayın; uzun beklemelerde şarjlı saklayıp iki üç ayda bir tazeleyin.</li><li>Şarjı kuru ve serin bir yerde yapın; şarj girişini ve elektronik aksamı yıkama suyundan koruyun.</li></ol><p>Elektriğe ihtiyaç duymayan modeller için <a href=\"/manuel-ilaclama-pompalari\">Manuel İlaçlama Pompaları</a>, saksı ölçeğindeki şarjlı spreyler için <a href=\"/el-tipi-ilaclama-pompalari\">El Tipi İlaçlama Pompaları</a> sayfasına bakabilirsiniz.</p>",
-    "sss": [
-      {
-        "soru": "Akülü pompanın aküsü kaç depo dayanır?",
-        "cevap": "Modele göre değişir. Ürün bilgilerine göre lityum akülü 5 litrelik model tek şarjda 23–37, 8 litrelik 14–23 depo boşaltır. 12V 8A akülü 16 litrelik modellerde en az 20 ile 30 depo arası, 2000 mAh akülü 8 ve 10 litrelik modellerde 4 saate kadar çalışma verilir."
-      },
-      {
-        "soru": "Akülü pompa kışın nasıl saklanır?",
-        "cevap": "Depoyu ve hattı temiz suyla çalıştırarak durulayın, depoyu kurutun. Aküyü boş bırakmadan, şarjlı halde ve donmayan kuru bir yerde saklayın; iki üç ayda bir şarj edin. Sezon başında ilaçlı karışımdan önce yalnız suyla deneme yapın."
-      },
-      {
-        "soru": "Depo içi karıştırma motoru ne işe yarar?",
-        "cevap": "Bazı karışımlar depoda bekledikçe dibe çöker; bu durumda deponun başında ve sonunda püskürtülen sıvının oranı farklılaşır. Guno 16 Lt modelindeki karıştırma motoru, sıvıyı uygulama boyunca homojen tutmaya yöneliktir."
-      },
-      {
-        "soru": "5 litrelik akülü pompa mı, 16 litrelik mi seçmeliyim?",
-        "cevap": "Sırtta taşınan ağırlık önemliyse 5 ya da 8 litre, dolum noktası uzak ve hatlar uzunsa 16 litre daha uygundur. Küçük depoda sık dolum yapılacağı için akünün buna yetmesi gerekir; lityum 5 litrelik model tek şarjda 23–37 depo boşaltacak şekilde tasarlanmıştır."
-      },
-      {
-        "soru": "Akülü pompa ile dezenfektan püskürtülebilir mi?",
-        "cevap": "Ürün bilgilerinde ahır, kümes ve depo dezenfeksiyonu kullanım alanları arasında yer alır. Sıvının pompa malzemesine uygun olduğunu kontrol edin; aşındırıcı ya da yoğun kıvamlı sıvılar motoru ve contaları zorlayabilir. Etiketteki güvenlik uyarılarına uyun."
-      }
-    ]
-  },
-  "pompa|El Tipi İlaçlama Pompası": {
-    "metab": "El Tipi İlaçlama Pompası: Sprey, Sis ve Jet Seçimi",
-    "meta": "Ev bitkisi, balkon ve küçük sera için 0,5–2 litrelik el tipi ilaçlama pompaları: pistonlu ve şarjlı model farkı, sis ve jet ayarı, evde güvenli kullanım.",
-    "h1": "El Tipi İlaçlama Pompaları",
-    "giris": "Avuçta ya da tek elde taşınan yarım litreden 2 litreye kadar pistonlu ve şarjlı spreyler; ev bitkisi, balkon, küçük sera ve tek tek bitkiye yapılan uygulamalar için.",
-    "baslik": "El tipi pompayı işe göre seçmek",
-    "html": "<p><strong>El tipi ilaçlama pompası</strong>, bitkiye tek tek yaklaşılan işlerin aletidir: bir orkidenin yaprağını nemlendirmek, balkon domatesindeki yaprak biti kolonisine müdahale etmek, sera köşesindeki birkaç fideye yaprak gübresi vermek. Büyük pompada hazırlanan karışımın çoğu artarken burada ihtiyaç kadar karışım hazırlanır ve iş bitince elde az sıvı kalır.</p><h3>Pistonlu mu, şarjlı mı?</h3><table><tr><th>Özellik</th><th>Pistonlu basınçlı sprey</th><th>Şarjlı püskürtücü</th></tr><tr><td>Basınç</td><td>Kapaktaki pistonla birkaç hamlede</td><td>Dahili mikro pompa, tek tuş</td></tr><tr><td>Hacim</td><td>0,5, 1 ve 2 litre</td><td>2 litre</td></tr><tr><td>Çalışma süresi</td><td>Şarj gerekmez; basınç elle tazelenir</td><td>Ürün bilgisine göre yaklaşık 2–3 saat (USR-41) ya da yaklaşık 2 saat (ES-2)</td></tr><tr><td>Kime uygun?</td><td>Haftada birkaç kez kısa uygulama yapanlar</td><td>Çok sayıda saksıya sık püskürtenler, bilek yorgunluğu yaşayanlar</td></tr></table><h3>Hacim ve uç seçimi</h3><ul><li><strong>0,5 litre:</strong> Teraryum, bonsai ve birkaç saksılık pencere önü. <a href=\"/uzman-05-lt-basincli-sprey-puskurtucu-k-4\">Uzman 0.5 Lt Basınçlı Sprey Püskürtücü (K-4)</a> avuca sığar.</li><li><strong>2 litre, plastik uç:</strong> Balkon sebzeliği ve sıvı gübre. <a href=\"/guno-mac-2-lt-basincli-sprey-pompa-gnm-p01\">Guno Mac 2 Lt Basınçlı Sprey Pompa GNM-P01</a> sıvıyı ince damlacıklar halinde dağıtır.</li><li><strong>2 litre, pirinç uç:</strong> İlaç ve dezenfektanla sık çalışılan yerler; metal başlık kimyasala ve darbeye karşı plastikten dirençlidir.</li><li><strong>2 litre, şarjlı:</strong> <a href=\"/uzman-2-lt-sarjli-puskurtucu-usr-41\">Uzman 2 Lt Şarjlı Püskürtücü (USR-41)</a> LCD pil göstergesi ve 0,5–2 litre ölçekli seviye şeridi taşır.</li></ul><h3>Sis ve jet: hangi iş için?</h3><p>Sis konumunda damla küçülür ve yaprağın iki yüzü kolayca kaplanır, ancak damla havada daha uzun kalır. Kapalı balkonda ya da odada yüzünüzü püskürtme yönünden uzak tutun. Jet konumu dar bir hedefe, örneğin gövde dibindeki bir koloniye ya da saksı toprağına gider. Afrika menekşesi gibi tüylü yapraklı bitkilerde yaprağa düşen soğuk su leke bırakabilir; bunlarda toprağa yönelik jet daha güvenlidir.</p><h3>Evde güvenli kullanım</h3><ol><li>Bitki ilacı, yaprak gübresi ve temizlik sıvısı için ayrı sprey ayırın ve gövdelerini etiketleyin.</li><li>İlaçlı uygulamayı mümkünse açık havada yapın. İçeride gerekiyorsa pencereyi açın, çocukları ve evcil hayvanları odadan çıkarın.</li><li>Artan karışımı lavaboya dökmeyin; ürün etiketindeki atık talimatına uyun.</li><li>Şarjlı modellerde elektronik bölümü suya batırmayın, yalnız depoyu yıkayın.</li></ol><p>Gruptaki köpük atarlı model bitki için değil, araç, bahçe mobilyası ve saksı yıkamada köpüklü temizlik içindir. Bahçe ölçeğine geçildiğinde <a href=\"/manuel-ilaclama-pompalari\">Manuel İlaçlama Pompaları</a> ve <a href=\"/akulu-ilaclama-pompalari\">Akülü İlaçlama Pompaları</a> sayfalarındaki 5 litre ve üstü modeller daha az dolum ister.</p>",
-    "sss": [
-      {
-        "soru": "Saksı bitkileri için 0,5 litre mi, 2 litre mi almalıyım?",
-        "cevap": "Birkaç saksı ya da bir teraryum için 0,5 litre hafif ve yeterlidir. Salon ve balkondaki bitkilerin hepsini tek dolumla dolaşmak için 1 litre, balkon sebzeliği ya da sera köşesinde ilaç ve gübre uygulaması için 2 litre daha az dolum ister."
-      },
-      {
-        "soru": "Şarjlı el püskürtücüsü pistonlu spreyden nasıl ayrılır?",
-        "cevap": "Pistonlu spreyde basınç elle verilir ve depo boşaldıkça tazelenir. Şarjlı modelde dahili mikro pompa basıncı kendisi üretir; tek tuşla çalışır, bilek yorulmaz. Buna karşılık pilin şarj edilmesi ve elektronik bölümün sudan korunması gerekir."
-      },
-      {
-        "soru": "El spreyi ile oda içinde ilaçlama yapılır mı?",
-        "cevap": "Mümkünse saksıyı balkona ya da açık havaya çıkarıp orada uygulayın. İçeride gerekiyorsa pencereyi açın, çocukları ve evcil hayvanları odadan uzak tutun, eldiven takın ve kullandığınız ürünün etiketindeki güvenlik uyarılarına uyun."
-      },
-      {
-        "soru": "Sprey ucundan sıvı gelmiyorsa ne yapılır?",
-        "cevap": "Önce kapağın sıkı kapandığını ve depoda hava payı kaldığını kontrol edin. Basınç olduğu halde sıvı gelmiyorsa uç tıkanmıştır: basıncı alın, ucu sökün ve ılık suyla yıkayın. Karışımı süzerek doldurmak tıkanmayı azaltır."
-      },
-      {
-        "soru": "Köpük atarlı pompa bitki ilaçlamada kullanılır mı?",
-        "cevap": "Hayır, köpük başlıklı K-41 temizlik içindir. Köpük yüzeye tutunduğu için araç, bahçe mobilyası, saksı ve ekipman yıkamada solüsyonu kirin üzerinde tutar. Bitkiye uygulama için sis ve jet ayarlı modeller kullanılır."
-      }
-    ]
-  },
-  "pompa|İlaçlama Pompası Yedek Parçası": {
-    "metab": "İlaçlama Pompası Yedek Parçası: Arıza ve Değişim",
-    "meta": "Uzman, Pomsan ve Delta uyumlu ilaçlama hortumu, çubuğu ve tetiği: arızayı doğru parçaya bağlama, uyum kontrolü, güvenli değişim ve sezon öncesi deneme.",
-    "h1": "İlaçlama Pompası Yedek Parçaları",
-    "giris": "Gövdesi sağlam ama hortumu çatlamış, tetiği damlatan ya da çubuğu kırılmış Uzman, Pomsan ve Delta pompaları için hortum, plastik çubuk ve tetik.",
-    "baslik": "Pompayı atmadan önce: arızayı parçaya bağlamak",
-    "html": "<p>Bir <strong>ilaçlama pompası yedek parçası</strong>, çoğu zaman pompanın en çok hareket eden ve kimyasala en çok değen bölümünü yeniler. Depo kalın plastikten yapılır ve uzun süre dayanır. Tetik ise her uygulamada defalarca açılıp kapanır, hortum bükülür, çubuk dallara çarpar. Bu yüzden ilk yıpranan parçalar genellikle bu üçüdür.</p><h3>Belirtiyi doğru okumak</h3><table><tr><th>Ne görüyorsunuz?</th><th>Önce kontrol edin</th><th>Sonra</th></tr><tr><td>Tetik bırakıldığı halde uçtan sıvı geliyor</td><td>Tetikte kalıntı; temiz suyla birkaç kez açıp kapatın</td><td>Sürüyorsa tetik değişir</td></tr><tr><td>Hortum boyunca ya da dirseğinde ıslaklık</td><td>Bağlantı somunu ve conta oturuşu</td><td>Hortumda çatlak varsa hortum değişir</td></tr><tr><td>Çubuk ile tetik arasından sızıntı</td><td>Bağlantının elle sıkılığı</td><td>Çubukta kırık ya da çatlak varsa çubuk değişir</td></tr><tr><td>Basınç var ama püskürtme tek yana kaçıyor</td><td>Uçta tıkanma</td><td>Uç yıkanır; çoğu zaman parça gerekmez</td></tr><tr><td>Depo basınç tutmuyor, kapaktan hava kaçıyor</td><td>Kapak contası ve dişleri</td><td>Bu sayfadaki parçalar bu arızayı gidermez</td></tr></table><h3>Gruptaki parçalar ve görevleri</h3><ul><li><a href=\"/uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca\">Uzman Pomsan Delta Uyumlu İlaçlama Hortumu Yedek Parça</a>: Depodan tetiğe giden esnek hat; uçlarında bağlantı aparatları vardır.</li><li><a href=\"/uzman-pomsan-delta-uyumlu-plastik-tetik\">Uzman Pomsan Delta Uyumlu Plastik Tetik</a>: Akışı açıp kesen kabza.</li><li><a href=\"/uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu\">Uzman Pomsan Delta Uyumlu Plastik İlaçlama Çubuğu</a>: Ucu elden uzaklaştırıp bitkinin içine taşır.</li></ul><h3>Uyum kontrolü</h3><p>Ürün bilgilerinde bu üç parça için uyumlu markalar olarak Uzman, Pomsan ve Delta sayılır. Değişimden önce markayı gövde etiketinden okuyun; mümkünse eski parçanın bağlantı ucunu yenisiyle yan yana karşılaştırın. Başka marka bir pompada diş ya da çap farklı olabilir ve basınç altındaki sızıntı kullanıcının karışımla temasına yol açar.</p><h3>Güvenli değişim sırası</h3><ol><li>Pompanın basıncını tamamen alın ve depoyu boşaltın.</li><li>Hattı temiz suyla çalıştırarak yıkayın; eldiven ve gözlük takın.</li><li>Eski parçayı sökerken contaları kaybetmeyin; ezik ya da sertleşmiş olanları ayırın.</li><li>Yeni parçayı takıp bağlantıları alet kullanmadan elle sıkın; plastik dişler aşırı sıkmada çatlayabilir.</li><li>Depoya yalnız su koyup basınç verin, bağlantıları kuru bir kâğıtla silerek nem arayın.</li><li>İlk ilaçlamayı kısa bir alanda yapıp bağlantıları bir kez daha kontrol edin.</li></ol><h3>Yedekte ne bulundurulmalı?</h3><p>İlaçlama dönemi kısa ve zamanlaması önemli olduğundan, sık kullanılan bir pompa için tetik ve hortumu yedekte tutmak iş günü kaybını önler. Sezon sonunda hattı suyla yıkamadan bırakmamak, kuruyan karışımın contaları ve tetiği yapıştırmasını da önler. Gövde çatlamışsa ya da kapak basınç tutmuyorsa yeni bir pompa için <a href=\"/manuel-ilaclama-pompalari\">Manuel İlaçlama Pompaları</a> ve <a href=\"/akulu-ilaclama-pompalari\">Akülü İlaçlama Pompaları</a> sayfalarına bakabilirsiniz.</p>",
-    "sss": [
-      {
-        "soru": "Tetik değiştirildiği halde damlama neden sürer?",
-        "cevap": "Damlamanın kaynağı her zaman tetik değildir. Uç gevşek takılmışsa ya da çubuk ile tetik arasındaki conta yerine oturmamışsa sızıntı sürer. Bağlantıları elle yeniden sıkın, contaları kontrol edin ve temiz suyla basınç vererek deneyin."
-      },
-      {
-        "soru": "Bu yedek parçalar akülü pompalara uyar mı?",
-        "cevap": "Ürün bilgilerinde uyumlu markalar olarak Uzman, Pomsan ve Delta sayılır; tetik manuel pompalar için tanımlanmıştır. Akülü bir pompada kullanmadan önce bağlantı ucunu eski parçayla karşılaştırın, emin değilseniz müşteri hizmetlerine danışın."
-      },
-      {
-        "soru": "İlaçlama hortumunun değişme zamanı nasıl anlaşılır?",
-        "cevap": "Hortumu elle bükün: yüzeyde ince çatlaklar açılıyor, hortum sertleşip esnekliğini yitirmiş ya da basınç altında terliyorsa değişim zamanıdır. Bu kontrolü sezon başında, depoya yalnız su koyarak yapmak iş ortasında sızıntıyla karşılaşmayı önler."
-      },
-      {
-        "soru": "Kırık çubukla ilaçlamaya devam edilir mi?",
-        "cevap": "Önerilmez. Çatlak çubuk basınç altında sızar; karışım ele ve kola bulaşır, uç da hedefe sabit tutulamaz. Kısalan çubuk kullanıcıyı bitkiye ve püskürtme bulutuna fazla yaklaştırır. Çubuğu değiştirmek bu riskleri azaltır."
-      },
-      {
-        "soru": "Sökülen eski parça nasıl atılır?",
-        "cevap": "Eski parçanın içinde ilaç kalıntısı olabilir. Takılıyken hattı temiz suyla birkaç kez çalıştırarak durulayın, söktükten sonra eldivenle tutun. Kuruyan parçayı bulunduğunuz yerin belediye atık kurallarına göre atın; durulama suyunu lavaboya dökmeyin."
-      }
-    ]
-  }
+ "pompa|Manuel İlaçlama Pompaları": {
+  "metab": "Manuel İlaçlama Pompası Seçimi: Depo, Uç ve Bakım",
+  "meta": "Elle basınç verilen ilaçlama pompalarında 0,5–20 litre boy seçimi, pistonlu ve kollu sırt tipi farkı, uç seçimi, basınç temposu ve sezon sonu bakımı.",
+  "h1": "Manuel İlaçlama Pompaları",
+  "giris": "Basıncı piston ya da yan kolla elle verilen, şarj ve elektrik gerektirmeyen 0,5 ile 20 litre arası ilaçlama pompaları ve sırt pulverizatörleri.",
+  "baslik": "Manuel pompada doğru boy, doğru uç, doğru tempo",
+  "html": "<p><strong>Manuel ilaçlama pompası</strong>, depodaki sıvıyı kullanıcının kas gücüyle basınçlandırır. İki mekanizma vardır: kapaktaki pistonla depoya hava basılan ön basınçlı pompalar ve yan kol her inip kalktığında küçük bir pompa odasını çalıştıran kollu sırt pulverizatörleri. İlkinde basınç depo boşaldıkça azalır; ikincisinde kol çalıştığı sürece tazelenir.</p><h3>Hacme göre iş dağılımı</h3><table><tr><th>Depo</th><th>Taşıma</th><th>Uygun iş</th><th>Gruptan örnek</th></tr><tr><td>0,5–2 litre</td><td>Elde</td><td>Saksı, pencere önü, tek bitki</td><td><a href=\"/el-tipi-ilaclama-pompalari\">El tipi modeller</a></td></tr><tr><td>5–10 litre</td><td>Omuz askısı</td><td>Hobi bahçesi, sera bölmesi, birkaç meyve ağacı</td><td><a href=\"/uzman-5-lt-basincli-ilaclama-pompasi-k-71\">Uzman 5 Lt Basınçlı İlaçlama Pompası (K-71)</a></td></tr><tr><td>16–20 litre</td><td>Sırt kayışı</td><td>Bağ, meyvelik, tarla kenarı</td><td><a href=\"/uzman-16-lt-manuel-ilaclama-pompasi-k-103\">Uzman 16 Lt Sırt Pulverizatörü İlaçlama Pompası (K-103)</a>, <a href=\"/delta-20-lt-manuel-ilaclama-pompasi-k-205\">Delta 20 Lt Manuel İlaçlama Pompası K-205</a></td></tr></table><h3>Basıncı korumanın yolları</h3><ol><li>Ön basınçlı pompada depoyu ağzına kadar doldurmayın; basıncı taşıyan, sıvının üstündeki hava boşluğudur.</li><li>Püskürtme zayıfladığında birkaç hamleyle basıncı tazeleyin. Emniyet valfli modellerde valf hava bırakmaya başladığında durun.</li><li>Kollu sırt pompasında kolu belli adım aralıklarıyla, hep aynı sayıda hamleyle çalıştırın. Düzensiz tempo damla iriliğini ve şerit genişliğini değiştirir.</li><li>Ucu bitkiden hep aynı uzaklıkta tutun; yaklaştıkça şerit daralır ve bir noktaya fazla karışım gider.</li><li>Karışımı depoda değil, ayrı bir kovada hazırlayın ve depoya bir süzgeçten geçirerek dökün.</li></ol><p>Sırt pompasında kayışları depo boşken ayarlayın. Dolu depo sırta tam oturduğunda yürürken sallanmaz, kol hamlesi de daha düzenli olur.</p><h3>Uç ve sıvıya göre seçim</h3><p>K-103'ün kutusundan farklı püskürtme açılarında uçlar çıkar: geniş açı zemine yakın alan işinde, dar açı ağaç ve fidede daha kontrollüdür. K-205'in başlığı ince sisten kalın jete ayarlanır ve ürün bilgisine göre 5–6 metre atış verir; bu da orta boylu ağaçların üst dallarına ulaşmaya yöneliktir. İlaç ya da dezenfektanla sık çalışılan küçük işlerde 2 litrelik grupta pirinç başlıklı model daha dayanıklıdır.</p><h3>Sezon sonu bakımı</h3><p>Son uygulamadan sonra depoyu temiz suyla iki üç kez çalkalayın, tetiği basılı tutarak hattı suyla boşaltın, ardından basıncı tamamen alın. Ucu söküp yumuşak bir fırçayla yıkayın; delikten tel ya da iğne geçirmek deliği büyütür ve püskürtme desenini bozar. Pompayı güneş görmeyen, donmayan bir yerde saklayın. Çatlak hortum ya da damlatan tetik için <a href=\"/ilaclama-pompasi-yedek-parcalari\">İlaçlama Pompası Yedek Parçaları</a> sayfasına, kol yorgunluğu sorun oluyorsa <a href=\"/akulu-ilaclama-pompalari\">Akülü İlaçlama Pompaları</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Basınçlı pompada püskürtme neden zamanla zayıflar?",
+    "cevap": "Ön basınçlı pompada sıvı azaldıkça depodaki hava genişler ve basınç düşer. Birkaç hamle pompalamak basıncı geri getirir. Pompalamaya rağmen zayıf kalıyorsa kapak contasında hava kaçağı ya da uçta tıkanma olabilir."
+   },
+   {
+    "soru": "Omuz askılı pompa mı, kollu sırt pompası mı seçmeliyim?",
+    "cevap": "Alan birkaç yatak ve birkaç ağaçla sınırlıysa 5–10 litrelik omuz askılı pompa hafif ve pratiktir. Bağ, meyvelik ya da tarla kenarında depo başına uzun yol yürünüyorsa 16–20 litrelik kollu sırt pompası dolum sayısını azaltır."
+   },
+   {
+    "soru": "Manuel pompanın ucu tıkanırsa ne yapılır?",
+    "cevap": "Basıncı alın, ucu sökün ve temiz suyla, gerekirse yumuşak bir fırçayla yıkayın. Delikten tel ya da iğne geçirmek deliği genişletir ve püskürtme desenini bozar. Karışımı depoya süzerek koymak tıkanmayı baştan azaltır."
+   },
+   {
+    "soru": "Manuel pompa ile çim ve yabani ot alanı ilaçlanır mı?",
+    "cevap": "İlaçlanır; geniş açılı uç zemine yakın, düz bir şerit bırakır. Ot ilacı için kullanılan pompayı sebze ve meyveden ayrı tutun; ayrı tutulamıyorsa her işten sonra depoyu ve hattı ilacın etiketindeki talimata göre yıkayın."
+   },
+   {
+    "soru": "Manuel sırt pompası kaç metreye püskürtür?",
+    "cevap": "Ürüne ve uca göre değişir. Gruptaki Delta 20 Lt K-205 için ürün bilgisinde 5–6 metre atış mesafesi belirtilir. Jet konumu daha uzağa, sis konumu daha kısa ama daha geniş bir alana ulaşır."
+   }
+  ]
+ },
+ "pompa|Akülü / Şarjlı İlaçlama Pompaları": {
+  "metab": "Akülü İlaçlama Pompası Seçimi ve Akü Bakımı",
+  "meta": "Şarjlı ilaçlama pompalarında 2–16 litre depo, tek şarjda boşaltılan depo sayısı, akış hızı, atış mesafesi, nozul seti, ilk şarj ve kış saklama bakımı.",
+  "h1": "Akülü ve Şarjlı İlaçlama Pompaları",
+  "giris": "Basıncı şarjlı akünün çalıştırdığı motorun ürettiği, 2 litrelik el tipinden 16 litrelik sırt tipine kadar kol pompalamadan çalışan ilaçlama pompaları.",
+  "baslik": "Akülü pompayı karşılaştırırken neye bakılır?",
+  "html": "<p><strong>Akülü ilaçlama pompası</strong>, kullanıcının işini ikiye indirir: yürümek ve ucu yönlendirmek. Basıncı bir elektrik motoru ürettiği için püskürtme, akü zayıflayana kadar büyük ölçüde aynı güçte sürer. Bu sabitlik, bir bitki sırasının başında ve sonunda yaprağa yakın miktarda karışım düşmesini kolaylaştırır.</p><h3>Teknik değerleri okumak</h3><table><tr><th>Değer</th><th>Ne anlatır?</th><th>Gruptaki ürün bilgilerinden</th></tr><tr><td>Depo sayısı ya da süre</td><td>Tek şarjla yapılabilecek iş</td><td>Lityum 5 Lt: 23–37 depo; lityum 8 Lt: 14–23 depo; 12V 8A akülü 16 Lt: en az 20 ile 30 depo arası; 2000 mAh akülü 8 ve 10 Lt: 4 saate kadar</td></tr><tr><td>Akış hızı</td><td>Dakikada uca giden sıvı</td><td>Lityum 5 ve 8 Lt: 3,1 L/dk</td></tr><tr><td>Atış mesafesi</td><td>Yüksek dala ve uzak sıraya erişim</td><td>Lityum seri 8–10 m; İlposan ILP-101 10 m'ye kadar; ES-2 0,5–4 m</td></tr><tr><td>Şarj</td><td>İşe verilen ara</td><td>Lityum seride ilk şarj 8 saat, sonrası 2–3 saat; küçük modellerde USB-C girişi</td></tr></table><h3>Depo sayısını alana çevirmek</h3><p>Üretici bilgisindeki depo sayısı tek başına alan söylemez. Önce suyla bir deneme yapın: bilinen bir alanı her zamanki hızınızla püskürtün ve harcanan suyu ölçün. Hesap şunu da gösterir: 3,1 L/dk akışla 5 litrelik depo, kesintisiz püskürtmede bir buçuk dakikadan biraz fazla sürer. Küçük depoda dolum noktasının alana yakın olması bu yüzden önemlidir.</p><h3>İşe göre gruptan örnekler</h3><ul><li>Sırtta hafif yük isteyen ve gün içinde sık dolum yapan biri için <a href=\"/uzman-lityum-akulu-ilaclama-pompasi-5-lt\">Uzman Lityum Akülü İlaçlama Pompası 5 Lt</a>; yayvan, açılı ve ayarlanabilir nozulla gelir.</li><li>Bağ ve tarlada uzun hatlar için <a href=\"/uzman-16-lt-sarjli-ilaclama-pompasi-usr-403\">Uzman 16 Lt Akülü İlaçlama Pompası (USR-403)</a>; üretici bilgisine göre tam dolu aküyle en az 25 depo ilaçlar.</li><li>Uzun dallar ve askılı bitkiler için teleskobik metal borulu <a href=\"/ilposan-power-16-litre-akulu-ilaclama-pompasi\">İlposan Power 16 Litre Akülü İlaçlama Pompası</a>.</li><li>Balkon ve teras için elde taşınan Litolan ES-2 (2 L) Şarjlı Elektrikli Püskürtücü; 1,5 ATM çalışma basıncı ve iki ayarlanabilir nozul taşır.</li></ul><h3>Akü ve motor bakımı</h3><ol><li>İlk kullanımdan önce aküyü üreticinin belirttiği süre boyunca tam doldurun.</li><li>Depoyu süzgeçle doldurun; tortu motor odasına ve uca ulaşmasın.</li><li>İş bitince depoya temiz su koyup birkaç saniye çalıştırın; motor ve hat ilaçlı sıvıyla beklemesin.</li><li>Aküyü tamamen boş halde bırakmayın; uzun beklemelerde şarjlı saklayıp iki üç ayda bir tazeleyin.</li><li>Şarjı kuru ve serin bir yerde yapın; şarj girişini ve elektronik aksamı yıkama suyundan koruyun.</li></ol><p>Elektriğe ihtiyaç duymayan modeller için <a href=\"/manuel-ilaclama-pompalari\">Manuel İlaçlama Pompaları</a>, saksı ölçeğindeki şarjlı spreyler için <a href=\"/el-tipi-ilaclama-pompalari\">El Tipi İlaçlama Pompaları</a> sayfasına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Akülü pompanın aküsü kaç depo dayanır?",
+    "cevap": "Modele göre değişir. Ürün bilgilerine göre lityum akülü 5 litrelik model tek şarjda 23–37, 8 litrelik 14–23 depo boşaltır. 12V 8A akülü 16 litrelik modellerde en az 20 ile 30 depo arası, 2000 mAh akülü 8 ve 10 litrelik modellerde 4 saate kadar çalışma verilir."
+   },
+   {
+    "soru": "Akülü pompa kışın nasıl saklanır?",
+    "cevap": "Depoyu ve hattı temiz suyla çalıştırarak durulayın, depoyu kurutun. Aküyü boş bırakmadan, şarjlı halde ve donmayan kuru bir yerde saklayın; iki üç ayda bir şarj edin. Sezon başında ilaçlı karışımdan önce yalnız suyla deneme yapın."
+   },
+   {
+    "soru": "Depo içi karıştırma motoru ne işe yarar?",
+    "cevap": "Bazı karışımlar depoda bekledikçe dibe çöker; bu durumda deponun başında ve sonunda püskürtülen sıvının oranı farklılaşır. Guno 16 Lt modelindeki karıştırma motoru, sıvıyı uygulama boyunca homojen tutmaya yöneliktir."
+   },
+   {
+    "soru": "5 litrelik akülü pompa mı, 16 litrelik mi seçmeliyim?",
+    "cevap": "Sırtta taşınan ağırlık önemliyse 5 ya da 8 litre, dolum noktası uzak ve hatlar uzunsa 16 litre daha uygundur. Küçük depoda sık dolum yapılacağı için akünün buna yetmesi gerekir; lityum 5 litrelik model tek şarjda 23–37 depo boşaltacak şekilde tasarlanmıştır."
+   },
+   {
+    "soru": "Akülü pompa ile dezenfektan püskürtülebilir mi?",
+    "cevap": "Ürün bilgilerinde ahır, kümes ve depo dezenfeksiyonu kullanım alanları arasında yer alır. Sıvının pompa malzemesine uygun olduğunu kontrol edin; aşındırıcı ya da yoğun kıvamlı sıvılar motoru ve contaları zorlayabilir. Etiketteki güvenlik uyarılarına uyun."
+   }
+  ]
+ },
+ "pompa|El Tipi İlaçlama Pompası": {
+  "metab": "El Tipi İlaçlama Pompası: Sprey, Sis ve Jet Seçimi",
+  "meta": "Ev bitkisi, balkon ve küçük sera için 0,5–2 litrelik el tipi ilaçlama pompaları: pistonlu ve şarjlı model farkı, sis ve jet ayarı, evde güvenli kullanım.",
+  "h1": "El Tipi İlaçlama Pompaları",
+  "giris": "Avuçta ya da tek elde taşınan yarım litreden 2 litreye kadar pistonlu ve şarjlı spreyler; ev bitkisi, balkon, küçük sera ve tek tek bitkiye yapılan uygulamalar için.",
+  "baslik": "El tipi pompayı işe göre seçmek",
+  "html": "<p><strong>El tipi ilaçlama pompası</strong>, bitkiye tek tek yaklaşılan işlerin aletidir: bir orkidenin yaprağını nemlendirmek, balkon domatesindeki yaprak biti kolonisine müdahale etmek, sera köşesindeki birkaç fideye yaprak gübresi vermek. Büyük pompada hazırlanan karışımın çoğu artarken burada ihtiyaç kadar karışım hazırlanır ve iş bitince elde az sıvı kalır.</p><h3>Pistonlu mu, şarjlı mı?</h3><table><tr><th>Özellik</th><th>Pistonlu basınçlı sprey</th><th>Şarjlı püskürtücü</th></tr><tr><td>Basınç</td><td>Kapaktaki pistonla birkaç hamlede</td><td>Dahili mikro pompa, tek tuş</td></tr><tr><td>Hacim</td><td>0,5, 1 ve 2 litre</td><td>2 litre</td></tr><tr><td>Çalışma süresi</td><td>Şarj gerekmez; basınç elle tazelenir</td><td>Ürün bilgisine göre yaklaşık 2–3 saat (USR-41) ya da yaklaşık 2 saat (ES-2)</td></tr><tr><td>Kime uygun?</td><td>Haftada birkaç kez kısa uygulama yapanlar</td><td>Çok sayıda saksıya sık püskürtenler, bilek yorgunluğu yaşayanlar</td></tr></table><h3>Hacim ve uç seçimi</h3><ul><li><strong>0,5 litre:</strong> Teraryum, bonsai ve birkaç saksılık pencere önü. <a href=\"/uzman-05-lt-basincli-sprey-puskurtucu-k-4\">Uzman 0.5 Lt Basınçlı Sprey Püskürtücü (K-4)</a> avuca sığar.</li><li><strong>2 litre, plastik uç:</strong> Balkon sebzeliği ve sıvı gübre. <a href=\"/guno-mac-2-lt-basincli-sprey-pompa-gnm-p01\">Guno Mac 2 Lt Basınçlı Sprey Pompa GNM-P01</a> sıvıyı ince damlacıklar halinde dağıtır.</li><li><strong>2 litre, pirinç uç:</strong> İlaç ve dezenfektanla sık çalışılan yerler; metal başlık kimyasala ve darbeye karşı plastikten dirençlidir.</li><li><strong>2 litre, şarjlı:</strong> <a href=\"/uzman-2-lt-sarjli-puskurtucu-usr-41\">Uzman 2 Lt Şarjlı Püskürtücü (USR-41)</a> LCD pil göstergesi ve 0,5–2 litre ölçekli seviye şeridi taşır.</li></ul><h3>Sis ve jet: hangi iş için?</h3><p>Sis konumunda damla küçülür ve yaprağın iki yüzü kolayca kaplanır, ancak damla havada daha uzun kalır. Kapalı balkonda ya da odada yüzünüzü püskürtme yönünden uzak tutun. Jet konumu dar bir hedefe, örneğin gövde dibindeki bir koloniye ya da saksı toprağına gider. Afrika menekşesi gibi tüylü yapraklı bitkilerde yaprağa düşen soğuk su leke bırakabilir; bunlarda toprağa yönelik jet daha güvenlidir.</p><h3>Evde güvenli kullanım</h3><ol><li>Bitki ilacı, yaprak gübresi ve temizlik sıvısı için ayrı sprey ayırın ve gövdelerini etiketleyin.</li><li>İlaçlı uygulamayı mümkünse açık havada yapın. İçeride gerekiyorsa pencereyi açın, çocukları ve evcil hayvanları odadan çıkarın.</li><li>Artan karışımı lavaboya dökmeyin; ürün etiketindeki atık talimatına uyun.</li><li>Şarjlı modellerde elektronik bölümü suya batırmayın, yalnız depoyu yıkayın.</li></ol><p>Gruptaki köpük atarlı model bitki için değil, araç, bahçe mobilyası ve saksı yıkamada köpüklü temizlik içindir. Bahçe ölçeğine geçildiğinde <a href=\"/manuel-ilaclama-pompalari\">Manuel İlaçlama Pompaları</a> ve <a href=\"/akulu-ilaclama-pompalari\">Akülü İlaçlama Pompaları</a> sayfalarındaki 5 litre ve üstü modeller daha az dolum ister.</p>",
+  "sss": [
+   {
+    "soru": "Saksı bitkileri için 0,5 litre mi, 2 litre mi almalıyım?",
+    "cevap": "Birkaç saksı ya da bir teraryum için 0,5 litre hafif ve yeterlidir. Salon ve balkondaki bitkilerin hepsini tek dolumla dolaşmak için 1 litre, balkon sebzeliği ya da sera köşesinde ilaç ve gübre uygulaması için 2 litre daha az dolum ister."
+   },
+   {
+    "soru": "Şarjlı el püskürtücüsü pistonlu spreyden nasıl ayrılır?",
+    "cevap": "Pistonlu spreyde basınç elle verilir ve depo boşaldıkça tazelenir. Şarjlı modelde dahili mikro pompa basıncı kendisi üretir; tek tuşla çalışır, bilek yorulmaz. Buna karşılık pilin şarj edilmesi ve elektronik bölümün sudan korunması gerekir."
+   },
+   {
+    "soru": "El spreyi ile oda içinde ilaçlama yapılır mı?",
+    "cevap": "Mümkünse saksıyı balkona ya da açık havaya çıkarıp orada uygulayın. İçeride gerekiyorsa pencereyi açın, çocukları ve evcil hayvanları odadan uzak tutun, eldiven takın ve kullandığınız ürünün etiketindeki güvenlik uyarılarına uyun."
+   },
+   {
+    "soru": "Sprey ucundan sıvı gelmiyorsa ne yapılır?",
+    "cevap": "Önce kapağın sıkı kapandığını ve depoda hava payı kaldığını kontrol edin. Basınç olduğu halde sıvı gelmiyorsa uç tıkanmıştır: basıncı alın, ucu sökün ve ılık suyla yıkayın. Karışımı süzerek doldurmak tıkanmayı azaltır."
+   },
+   {
+    "soru": "Köpük atarlı pompa bitki ilaçlamada kullanılır mı?",
+    "cevap": "Hayır, köpük başlıklı K-41 temizlik içindir. Köpük yüzeye tutunduğu için araç, bahçe mobilyası, saksı ve ekipman yıkamada solüsyonu kirin üzerinde tutar. Bitkiye uygulama için sis ve jet ayarlı modeller kullanılır."
+   }
+  ]
+ },
+ "pompa|İlaçlama Pompası Yedek Parçası": {
+  "metab": "İlaçlama Pompası Yedek Parçası: Arıza ve Değişim",
+  "meta": "Uzman, Pomsan ve Delta uyumlu ilaçlama hortumu, çubuğu ve tetiği: arızayı doğru parçaya bağlama, uyum kontrolü, güvenli değişim ve sezon öncesi deneme.",
+  "h1": "İlaçlama Pompası Yedek Parçaları",
+  "giris": "Gövdesi sağlam ama hortumu çatlamış, tetiği damlatan ya da çubuğu kırılmış Uzman, Pomsan ve Delta pompaları için hortum, plastik çubuk ve tetik.",
+  "baslik": "Pompayı atmadan önce: arızayı parçaya bağlamak",
+  "html": "<p>Bir <strong>ilaçlama pompası yedek parçası</strong>, çoğu zaman pompanın en çok hareket eden ve kimyasala en çok değen bölümünü yeniler. Depo kalın plastikten yapılır ve uzun süre dayanır. Tetik ise her uygulamada defalarca açılıp kapanır, hortum bükülür, çubuk dallara çarpar. Bu yüzden ilk yıpranan parçalar genellikle bu üçüdür.</p><h3>Belirtiyi doğru okumak</h3><table><tr><th>Ne görüyorsunuz?</th><th>Önce kontrol edin</th><th>Sonra</th></tr><tr><td>Tetik bırakıldığı halde uçtan sıvı geliyor</td><td>Tetikte kalıntı; temiz suyla birkaç kez açıp kapatın</td><td>Sürüyorsa tetik değişir</td></tr><tr><td>Hortum boyunca ya da dirseğinde ıslaklık</td><td>Bağlantı somunu ve conta oturuşu</td><td>Hortumda çatlak varsa hortum değişir</td></tr><tr><td>Çubuk ile tetik arasından sızıntı</td><td>Bağlantının elle sıkılığı</td><td>Çubukta kırık ya da çatlak varsa çubuk değişir</td></tr><tr><td>Basınç var ama püskürtme tek yana kaçıyor</td><td>Uçta tıkanma</td><td>Uç yıkanır; çoğu zaman parça gerekmez</td></tr><tr><td>Depo basınç tutmuyor, kapaktan hava kaçıyor</td><td>Kapak contası ve dişleri</td><td>Bu sayfadaki parçalar bu arızayı gidermez</td></tr></table><h3>Gruptaki parçalar ve görevleri</h3><ul><li><a href=\"/uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca\">Uzman Pomsan Delta Uyumlu İlaçlama Hortumu Yedek Parça</a>: Depodan tetiğe giden esnek hat; uçlarında bağlantı aparatları vardır.</li><li><a href=\"/uzman-pomsan-delta-uyumlu-plastik-tetik\">Uzman Pomsan Delta Uyumlu Plastik Tetik</a>: Akışı açıp kesen kabza.</li><li><a href=\"/uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu\">Uzman Pomsan Delta Uyumlu Plastik İlaçlama Çubuğu</a>: Ucu elden uzaklaştırıp bitkinin içine taşır.</li></ul><h3>Uyum kontrolü</h3><p>Ürün bilgilerinde bu üç parça için uyumlu markalar olarak Uzman, Pomsan ve Delta sayılır. Değişimden önce markayı gövde etiketinden okuyun; mümkünse eski parçanın bağlantı ucunu yenisiyle yan yana karşılaştırın. Başka marka bir pompada diş ya da çap farklı olabilir ve basınç altındaki sızıntı kullanıcının karışımla temasına yol açar.</p><h3>Güvenli değişim sırası</h3><ol><li>Pompanın basıncını tamamen alın ve depoyu boşaltın.</li><li>Hattı temiz suyla çalıştırarak yıkayın; eldiven ve gözlük takın.</li><li>Eski parçayı sökerken contaları kaybetmeyin; ezik ya da sertleşmiş olanları ayırın.</li><li>Yeni parçayı takıp bağlantıları alet kullanmadan elle sıkın; plastik dişler aşırı sıkmada çatlayabilir.</li><li>Depoya yalnız su koyup basınç verin, bağlantıları kuru bir kâğıtla silerek nem arayın.</li><li>İlk ilaçlamayı kısa bir alanda yapıp bağlantıları bir kez daha kontrol edin.</li></ol><h3>Yedekte ne bulundurulmalı?</h3><p>İlaçlama dönemi kısa ve zamanlaması önemli olduğundan, sık kullanılan bir pompa için tetik ve hortumu yedekte tutmak iş günü kaybını önler. Sezon sonunda hattı suyla yıkamadan bırakmamak, kuruyan karışımın contaları ve tetiği yapıştırmasını da önler. Gövde çatlamışsa ya da kapak basınç tutmuyorsa yeni bir pompa için <a href=\"/manuel-ilaclama-pompalari\">Manuel İlaçlama Pompaları</a> ve <a href=\"/akulu-ilaclama-pompalari\">Akülü İlaçlama Pompaları</a> sayfalarına bakabilirsiniz.</p>",
+  "sss": [
+   {
+    "soru": "Tetik değiştirildiği halde damlama neden sürer?",
+    "cevap": "Damlamanın kaynağı her zaman tetik değildir. Uç gevşek takılmışsa ya da çubuk ile tetik arasındaki conta yerine oturmamışsa sızıntı sürer. Bağlantıları elle yeniden sıkın, contaları kontrol edin ve temiz suyla basınç vererek deneyin."
+   },
+   {
+    "soru": "Bu yedek parçalar akülü pompalara uyar mı?",
+    "cevap": "Ürün bilgilerinde uyumlu markalar olarak Uzman, Pomsan ve Delta sayılır; tetik manuel pompalar için tanımlanmıştır. Akülü bir pompada kullanmadan önce bağlantı ucunu eski parçayla karşılaştırın, emin değilseniz müşteri hizmetlerine danışın."
+   },
+   {
+    "soru": "İlaçlama hortumunun değişme zamanı nasıl anlaşılır?",
+    "cevap": "Hortumu elle bükün: yüzeyde ince çatlaklar açılıyor, hortum sertleşip esnekliğini yitirmiş ya da basınç altında terliyorsa değişim zamanıdır. Bu kontrolü sezon başında, depoya yalnız su koyarak yapmak iş ortasında sızıntıyla karşılaşmayı önler."
+   },
+   {
+    "soru": "Kırık çubukla ilaçlamaya devam edilir mi?",
+    "cevap": "Önerilmez. Çatlak çubuk basınç altında sızar; karışım ele ve kola bulaşır, uç da hedefe sabit tutulamaz. Kısalan çubuk kullanıcıyı bitkiye ve püskürtme bulutuna fazla yaklaştırır. Çubuğu değiştirmek bu riskleri azaltır."
+   },
+   {
+    "soru": "Sökülen eski parça nasıl atılır?",
+    "cevap": "Eski parçanın içinde ilaç kalıntısı olabilir. Takılıyken hattı temiz suyla birkaç kez çalıştırarak durulayın, söktükten sonra eldivenle tutun. Kuruyan parçayı bulunduğunuz yerin belediye atık kurallarına göre atın; durulama suyunu lavaboya dökmeyin."
+   }
+  ]
+ }
 }
