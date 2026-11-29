@@ -118,6 +118,17 @@ def foto_kucult(veri):
     k = im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS)
     return ana, kaydet(k, 66)
 
+# Alt bilgideki ödeme logoları (kullanıcı isteği): Mastercard, American Express, VISA ve Troy. Vektör (net görünür).
+_L = lambda ic, ad: f'<i class="pl" role="img" aria-label="{ad}"><svg viewBox="0 0 50 30" width="50" height="30">{ic}</svg></i>'
+ODEME_LOGOLAR = ('<style>.pay{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pay .pl{display:inline-flex;line-height:0}.pay .pl svg{border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}'
+    '.pay .eft{background:#fff;color:#1f3b2a;font:700 11px/1 Inter,system-ui,sans-serif;border-radius:5px;padding:0 9px;height:30px;display:inline-flex;align-items:center;box-shadow:0 0 0 1px rgba(0,0,0,.08)}</style>'
+    '<div class="pay">'
+    + _L('<rect width="50" height="30" fill="#fff"/><circle cx="20" cy="15" r="9" fill="#EB001B"/><circle cx="30" cy="15" r="9" fill="#F79E1B"/><path d="M25 7.5a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#FF5F00"/>', 'Mastercard')
+    + _L('<rect width="50" height="30" fill="#2E77BC"/><text x="25" y="13.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6.6" font-weight="700" fill="#fff" letter-spacing=".3">AMERICAN</text><text x="25" y="21.8" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6.6" font-weight="700" fill="#fff" letter-spacing=".3">EXPRESS</text>', 'American Express')
+    + _L('<rect width="50" height="30" fill="#fff"/><text x="25" y="20" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-size="13" font-style="italic" font-weight="900" fill="#1A1F71" letter-spacing="-.3">VISA</text>', 'VISA')
+    + _L('<rect width="50" height="30" fill="#fff"/><text x="25" y="19.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" fill="#1D2E5C" letter-spacing="-.2">tr<tspan fill="#00A0AF">o</tspan>y</text>', 'Troy')
+    + '</div>')  # Havale/EFT rozeti kaldırıldı (kullanıcı isteği)
+
 def hizli_sayfa(h):
     # Görseller: küçük kopya + boyut ipucu; ana sayfadaki ilk büyük görsel (LCP) yüksek öncelikli
     def img(m):
@@ -138,7 +149,7 @@ def hizli_sayfa(h):
         j = h.find('>', i); h = h[:i] + h[i:j].replace(' loading="lazy"', ' fetchpriority="high"') + h[j:]
     h = h.replace('sizes="(max-width: 700px) 60vw, 480px" alt="" loading="lazy" width="960" height="640"', 'sizes="(max-width: 700px) 92vw, 480px" alt="" loading="lazy" width="960" height="640"')
     # Google Merchant "yanlış beyan" kuralları: sitede olmayan ödeme yöntemi gösterilmez, satıcı ünvanı görünür, sabit fiyat yazılmaz
-    h = h.replace('<div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>', '<div class="pay"><span>Havale / EFT</span></div>')
+    h = h.replace('<div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>', ODEME_LOGOLAR)
     h = h.replace('© 2026 Tohum Express. Tüm hakları saklıdır.', '© 2026 Tohum Express · Hastürk Gübre San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.')
     h = h.replace('<small>Premium Fide Toprağı · ₺249</small>', '<small>Premium Fide Toprağı</small>')
     h = h.replace('<b>Uzmanımıza sorun</b>', '<b>Bize sorun</b>')
