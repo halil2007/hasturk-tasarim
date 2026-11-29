@@ -42,6 +42,8 @@
 
 
 
+
+
 <!-- HIZ_BAS --><link rel="preconnect" href="https://cdn.myikas.com" crossorigin>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/tohumexpress-odeme*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 
@@ -454,6 +456,8 @@
 
 
 
+
+
   /* UST_MENU */
   header.top .bar { height: 76px; gap: 22px; } header.top .bar .logo { flex: none; width: 210px; height: 70px; }
   header.top .bar > form.search, header.top .msearch, header.top nav.cats { display: none !important; }
@@ -649,6 +653,7 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
     .rail3 { display: grid !important; grid-template-columns: 1fr !important; margin: 0 !important; padding: 0 !important; }
     .rail3 .card { flex: auto !important; }
     .stickybuy { display: flex !important; }
+    .hizli { transition: bottom .2s ease; } body:has(.stickybuy:not(.gizli)) .hizli { bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important; } /* HIZLI_UST: sepet çubuğu görünürken onun üstünde */
     footer { padding-bottom: 140px; }
   }
   .qlinks { display: flex; gap: 22px; flex-wrap: wrap; }
@@ -809,6 +814,8 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
   <div class="bl">Hesap ve yardım</div>
   <div class="hz"><a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp</a></div>
 </nav></div><!-- /mMenu -->
+
+
 
 
 
