@@ -70,7 +70,7 @@ YONLENDIR = {
     # sayfalar
     '/pages/iletisim': B + '#iletisim', '/pages/hakkimizda': B + '#hakkimizda', '/pages/teslimat-ve-iade-kosullari': B + '#teslimat',
     '/pages/gizlilik-politikasi': B + '#gizlilik', '/pages/mesafeli-satis-sozlesmesi': B + '#mesafeli', '/pages/sss': '/tohumexpress-ana-sayfa.html#sss',
-    '/pages/order-tracking': '/tohumexpress-hesabim.html#siparisler', '/pages/brands': K + '?m=Altınvadi', '/blog': '/',
+    '/pages/order-tracking': '/tohumexpress-hesabim.html#siparisler', '/pages/brands': K + '?m=Altınvadi',
     # ikas'ın eski alt site haritaları → yeni site haritası
     '/pages.xml': '/sitemap.xml', '/products.xml': '/sitemap.xml', '/collections.xml': '/sitemap.xml',
     '/account': '/tohumexpress-giris.html', '/account/login': '/tohumexpress-giris.html', '/cart': '/tohumexpress-sepet.html', '/search': K,

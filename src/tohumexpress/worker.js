@@ -49,7 +49,7 @@ async function siteHaritasi(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak'], A = 'https://tohumexpress.com';
-  const L = [A + '/', ...kat.map((k) => `${A}/tohumexpress-kategori.html?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), A + '/tohumexpress-bilgi.html'];
+  const L = [A + '/', ...kat.map((k) => `${A}/tohumexpress-kategori.html?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), A + '/tohumexpress-bilgi.html', A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + L.map((u) => `<url><loc>${u.replace(/&/g, '&amp;')}</loc></url>\n`).join('') + '</urlset>\n';
 }
 
@@ -68,6 +68,8 @@ export default {
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
     if (!taslak && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/tohumexpress-giris.html', 302) : new Response('Bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
     let K = null;
+    if (p === '/blog') p = '/tohumexpress-blog.html';
+    else if (p.startsWith('/blog/')) p = '/tohumexpress-blog-' + p.slice(6) + '.html';
     if (p === '/') p = '/tohumexpress-ana-sayfa.html';
     else if (p === '/favicon.ico') p = '/tohumexpress-foto/favicon-32.png';
     else if (URUNLER.has(p.slice(1))) p = '/tohumexpress-urun.html';

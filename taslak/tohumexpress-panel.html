@@ -599,7 +599,19 @@
   <!-- ================= API ================= -->
   <section id="v-api">
    <div class="top"><h1>API ve entegrasyonlar</h1><div class="r"><a class="btn" href="#">API belgeleri ↗</a><button class="btn pri" onclick="document.getElementById('keyModal').classList.add('on')">+ Yeni API anahtarı</button></div></div>
-   <div class="grid kpis" id="apiK"></div>
+   <div class="card" id="apiCanli" style="margin-bottom:14px"><!-- API_PANEL_CANLI -->
+ <div class="hd"><div><h3>Canlı API bağlantısı <small>anahtarları oluşturmak ve webhook eklemek için ana anahtarla bağlanın</small></h3></div></div>
+ <div id="apiGiris" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="apiAna" type="password" placeholder="Ana API anahtarı (te_live_…)" autocomplete="off" style="flex:1;min-width:240px;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px"><button class="btn pri" id="apiBaglan">Bağlan</button><small style="color:var(--muted);width:100%">Ana anahtar yalnız bu tarayıcıda saklanır; sunucuya her istekte gönderilir. Paylaşılan bilgisayarda “Çıkış” deyin.</small></div>
+ <div id="apiIc" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b>API anahtarları</b><span><button class="btn pri" onclick="document.getElementById('keyModal').classList.add('on')">+ Yeni API anahtarı</button> <button class="btn" id="apiCikis">Çıkış</button></span></div>
+  <table class="t" id="apiAnahtar"></table>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px"><b>Webhook'lar <small style="color:var(--muted);font-weight:400">order.created, order.updated · imza: X-Tohumexpress-Signature (HMAC-SHA256)</small></b></div>
+  <table class="t" id="apiWh"></table>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="whAd" placeholder="Ad (ör. HasTürk CRM)" style="height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px"><input id="whUrl" placeholder="https://… bildirim adresi" style="flex:1;min-width:240px;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px"><button class="btn pri" id="whEkle">Webhook ekle</button></div>
+  <div id="apiMesaj" style="margin-top:10px"></div>
+ </div>
+</div>
+<div class="grid kpis" id="apiK"></div>
    <div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Kurulum kılavuzu <small>5 adımda bağlantı</small></h3></div><a href="#">Tam belge ↗</a></div>
     <div class="guide">
      <div class="gs"><div><b>API anahtarı oluşturun</b><p>“+ Yeni API anahtarı” düğmesine basın, bağlanacak programın adını yazın. Hazır şablonlardan birini seçin (ör. “Ürün yükleme”) ya da izinleri tek tek işaretleyin. Anahtar yalnızca bir kez gösterilir; güvenli bir yere kaydedin.</p></div></div>
@@ -753,7 +765,7 @@ const YORUMLAR={"turuncu-salkim-domates-ata-tohumu-50-adet": [{"y": 1, "b": "Fiy
 const TGS=new Set(["hg-premium-fide-topragi", "hg-fide-topragi", "fide-sasirtma-topragi", "klasmann-potgrond-h-70-litre-ithal-fide-torfu", "solucan-gubreli-sebze-topragi", "hg-bol-verimli-sebze-topragi", "hg-cilek-topragi", "hg-aromatik-bitkiler-icin-saksi-topragi", "cim-kapama-topragi-leonarditli-formul", "hindistan-cevizi-torfu-tablet-cocopeat-12-adet", "kullanima-hazir-cocopeat-torfu", "cocopeat-hindistan-cevizi-torfu-5-kg", "tarim-perliti", "hg-vermikulit", "leonardit-organik-toprak-duzenleyici", "hasturk-kati-solucan-gubresi", "hasturk-sivi-solucan-gubresi"]);
 const FDS=new Set(["beyaz-lahana-fidesi-6-adet", "pak-choi-fidesi-6-adet", "cin-lahanasi-fidesi-6-adet", "bruksel-lahanasi-fidesi-6-adet", "kara-lahana-fidesi-6-adet", "kirmizi-lahana-fidesi-6-adet", "mor-kivircik-lahana-kale-fidesi-6-adet", "palmiye-kale-fidesi-dinozor-lahanasi-6-adet", "jersey-lahana-fidesi-6-adet", "alabas-kohlrabi-fidesi-6-adet", "karnabahar-fidesi-6-adet", "brokoli-fidesi-6-adet", "erkenci-bordo-brokoli-fidesi-6-adet", "romanesco-piramit-karnabahar-fidesi-6-adet", "tatsoi-fidesi-6-adet", "genis-yaprak-pazi-fidesi-6-adet", "kirmizi-yaprakli-hardal-otu-fidesi-6-adet", "kuzu-kulagi-eksi-ot-fidesi-12-adet", "sugarloaf-hindiba-fidesi-6-adet", "dev-kivircik-marul-fidesi-12-adet", "yedikule-marul-fidesi-12-adet", "rhodos-kivircik-hindiba-endive-fidesi-6-adet", "kok-rezene-fidesi-6-adet", "ananas-adacayi-fidesi-6-adet", "dereotu-fidesi-12-adet", "kivircik-maydanoz-fidesi-12-adet", "cikolata-kokulu-nane-fidesi-6-adet", "genis-yaprak-maydanoz-fidesi-12-adet", "gul-damlasi-itir-fidesi-6-adet", "bergamot-kokulu-nane-fidesi-6-adet", "greyfurt-kokulu-nane-fidesi-6-adet", "kokulu-nane-fidesi-karisik-set-6-adet", "portakal-kokulu-nane-fidesi-6-adet", "altin-pancar-fidesi-6-adet", "mor-taze-sogan-fidesi-6-adet", "nantes-havuc-fidesi-6-adet", "yesil-taze-sogan-fidesi-6-adet", "kuskonmaz-fidesi-6-adet", "albion-cilek-fidesi-6-adet", "albion-cilek-fidesi-ciceli-12-adet", "albion-cilek-fidesi-ciceli-30-adet", "kis-sebze-bahcesi-fide-paketi-24-fide", "salata-bahcesi-fide-paketi-36-fide", "mutfak-yesilligi-fide-paketi-42-fide", "cilek-ve-yesillik-fide-paketi-54-fide"]);
 
-const CDN = 'https://cdn.myikas.com/images/';
+const CDN = 'https://cdn.myikas.com/images/'; const IMG = (x) => /^https?:\/\//.test(x || '') ? x : CDN.concat(x);
 const $ = (s) => document.querySelector(s);
 const tl = (n, d = 0) => (n < 0 ? '−' : '') + '₺' + Math.abs(n).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const nf = (n) => n.toLocaleString('tr-TR');
@@ -1144,6 +1156,47 @@ document.addEventListener('click', (e) => { if (e.target.id !== 'kgnTest') retur
   d.classList.remove('ok');
   d.querySelector('b').textContent = k ? 'Doğrulanmadı: bu taslak panel Kargonomi\'ye bağlanmaz' : 'Önce API anahtarını girin';
   d.querySelector('small').textContent = k ? 'Girdiğiniz anahtar hiçbir yere gönderilmedi ve kaydedilmedi. Panel girişi kurulup canlıya geçince anahtar sunucuda saklanacak ve GET /user/credit ile doğrulanacak.' : 'Anahtar Kargonomi panelinden alınır.'; });
+
+// ---------- API_PANEL_CANLI: gerçek anahtar ve webhook yönetimi ----------
+(function () {
+  const $a = (x) => document.getElementById(x), anaAl = () => { try { return localStorage.getItem('teAnaAnahtar') || ''; } catch (e) { return ''; } };
+  const iste = async (yol, o = {}) => { const r = await fetch('/api/v1' + yol, { ...o, headers: { Authorization: 'Bearer ' + anaAl(), 'Content-Type': 'application/json' } }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || ('HTTP ' + r.status)); return d; };
+  const kac = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const mesaj = (h, iyi = true) => { $a('apiMesaj').innerHTML = `<div style="border:1px solid ${iyi ? '#abefc6' : '#fecdca'};background:${iyi ? '#ecfdf3' : '#fef3f2'};border-radius:10px;padding:10px 12px;font-size:13.5px">${h}</div>`; };
+  const kopya = (v) => `<button class="btn" style="height:28px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${v}');this.textContent='Kopyalandı'">Kopyala</button>`;
+  let IZ = {};
+  async function ciz() {
+    const k = await iste('/keys'); IZ = k.permissions;
+    $a('apiAnahtar').innerHTML = '<tr><th>Ad</th><th>Anahtar</th><th>İzinler</th><th>Oluşturma</th><th></th></tr>' + (k.data.map((x) => `<tr><td><b>${kac(x.ad)}</b></td><td><code>${kac(x.onek)}</code></td><td style="font-size:12.5px">${x.izinler.map((i) => kac(IZ[i] || i)).join('<br>')}</td><td>${new Date(x.olusturma).toLocaleDateString('tr-TR')}</td><td class="num">${x.iptal ? '<span style="color:var(--red)">İptal edildi</span>' : `<button class="btn" data-iptal="${x.id}" style="height:28px">İptal et</button>`}</td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--muted)">Henüz anahtar yok. “+ Yeni API anahtarı” ile oluşturun.</td></tr>');
+    const w = await iste('/webhooks');
+    $a('apiWh').innerHTML = '<tr><th>Ad</th><th>Adres</th><th>Olaylar</th><th></th></tr>' + (w.data.map((x) => `<tr><td>${kac(x.ad)}</td><td style="word-break:break-all">${kac(x.url)}</td><td>${x.olaylar.join(', ')}</td><td class="num"><button class="btn" data-whtest="${x.id}" style="height:28px">Test</button> <button class="btn" data-whsil="${x.id}" style="height:28px">Sil</button></td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">Webhook yok.</td></tr>');
+    // Anahtar penceresi: gerçek izinler
+    $a('scopes').innerHTML = Object.entries(IZ).map(([k, v]) => `<tr><td><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-iz="${k}"> ${kac(v)}</label></td><td><code style="font-size:12px">${k}</code></td></tr>`).join('');
+  }
+  async function baglan() { try { await ciz(); $a('apiGiris').hidden = true; $a('apiIc').hidden = false; } catch (e) { $a('apiGiris').hidden = false; $a('apiIc').hidden = true; if (anaAl()) mesajGiris('Bağlanılamadı: ' + e.message); } }
+  const mesajGiris = (t) => { let m = $a('apiGirisM'); if (!m) { m = document.createElement('p'); m.id = 'apiGirisM'; m.style.cssText = 'color:var(--red);font-size:13px;margin:6px 0 0;width:100%'; $a('apiGiris').appendChild(m); } m.textContent = t; };
+  $a('apiBaglan').onclick = () => { try { localStorage.setItem('teAnaAnahtar', $a('apiAna').value.trim()); } catch (e) {} baglan(); };
+  $a('apiCikis').onclick = () => { try { localStorage.removeItem('teAnaAnahtar'); } catch (e) {} $a('apiIc').hidden = true; $a('apiGiris').hidden = false; $a('apiAna').value = ''; };
+  const SABLON = { all: Object.keys({ 'orders:read': 1, 'orders:write': 1, 'products:read': 1, 'products:write': 1, 'webhooks:manage': 1 }), ro: ['orders:read', 'products:read'], urun: ['products:read', 'products:write'], kargo: ['orders:read', 'orders:write'], muh: ['orders:read'] };
+  document.addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    const modal = t.closest('#keyModal');
+    if (modal && t.dataset.p && SABLON[t.dataset.p]) { e.stopImmediatePropagation(); modal.querySelectorAll('[data-iz]').forEach((c) => c.checked = SABLON[t.dataset.p].includes(c.dataset.iz)); return; }
+    if (modal && t.textContent.trim() === 'Anahtarı oluştur') {
+      e.stopImmediatePropagation();
+      const ad = modal.querySelector('label.f input').value.trim(), izin = [...modal.querySelectorAll('[data-iz]:checked')].map((c) => c.dataset.iz);
+      if (!anaAl()) { alert('Önce “Canlı API bağlantısı” bölümünden ana anahtarla bağlanın.'); return; }
+      try { const r = await iste('/keys', { method: 'POST', body: JSON.stringify({ name: ad, permissions: izin }) }); modal.classList.remove('on'); await ciz(); mesaj(`<b>Yeni anahtar: ${kac(r.data.ad)}</b><br>Bu anahtar yalnız şimdi gösteriliyor; entegrasyon sistemine girin:<br><code style="display:inline-block;margin:6px 0;word-break:break-all">${r.data.key}</code> ${kopya(r.data.key)}`); }
+      catch (err) { alert('Oluşturulamadı: ' + err.message); }
+      return;
+    }
+    if (t.dataset.iptal) { if (!confirm('Bu anahtar iptal edilsin mi? Onu kullanan sistem hemen erişimini kaybeder.')) return; try { await iste('/keys/' + t.dataset.iptal, { method: 'DELETE' }); await ciz(); mesaj('Anahtar iptal edildi.'); } catch (err) { mesaj(kac(err.message), false); } }
+    if (t.id === 'whEkle') { try { const r = await iste('/webhooks', { method: 'POST', body: JSON.stringify({ name: $a('whAd').value.trim() || 'Webhook', url: $a('whUrl').value.trim() }) }); await ciz(); mesaj(`<b>Webhook eklendi.</b> İmza anahtarı (yalnız şimdi gösterilir): <code style="word-break:break-all">${r.data.secret}</code> ${kopya(r.data.secret)}`); $a('whUrl').value = ''; } catch (err) { mesaj(kac(err.message), false); } }
+    if (t.dataset.whtest) { try { const r = await iste('/webhooks/' + t.dataset.whtest + '/test', { method: 'POST' }); mesaj(r.data.delivered ? 'Test bildirimi ulaştı (HTTP ' + r.data.status + ').' : 'Test bildirimi ulaşmadı (HTTP ' + r.data.status + ').', r.data.delivered); } catch (err) { mesaj(kac(err.message), false); } }
+    if (t.dataset.whsil) { if (!confirm('Webhook silinsin mi?')) return; try { await iste('/webhooks/' + t.dataset.whsil, { method: 'DELETE' }); await ciz(); } catch (err) { mesaj(kac(err.message), false); } }
+  }, true);
+  if (anaAl()) baglan();
+})();
 </script>
 </body>
 </html>
