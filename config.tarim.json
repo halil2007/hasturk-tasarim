@@ -45,5 +45,394 @@
       "sivi-solucan-gubresi-1-ton-bidon"
     ]
   },
-  "footerMenu": false
+  "footerMenu": false,
+  "anaSayfa": {
+    "_help": "Tarım Dünyası ana sayfası (widget bu sayfayı yalnız tarim-dunyasi.com ana sayfasında çizer; HasTürk'e dokunmaz). Kapatmak: aktif: false. Eski ana sayfayı görmek için adrese ?td-eski=1 ekle. Ürünler adresle (slug) verilir; mağazada olmayan/stoksuz olan kendiliğinden atlanır. kampanya: bitiş tarihi geçince slayt ve şerit etiketi kendiliğinden kalkar.",
+    "aktif": true,
+    "kampanya": {
+      "baslangic": "2026-11-25T00:00:00+03:00",
+      "bitis": "2026-11-30T23:59:59+03:00",
+      "etiket": "Kasım'a özel: EFT/Havale ile ödemelerde %5 indirim",
+      "kisa": "EFT/Havale'de %5 indirim",
+      "alt": "30 Kasım'a kadar"
+    },
+    "kampanyaSlayt": {
+      "metin": "Siparişini EFT/Havale ile ver, tutardan %5 indirim kazan. İndirim ödeme adımında uygulanır.",
+      "dugme": "Alışverişe başla",
+      "href": "/topraklar",
+      "gorseller": [
+        "kati-solucan-gubresi-20-kg-cuval",
+        "hg-zeytin-agaci-topragi"
+      ]
+    },
+    "slaytlar": [
+      {
+        "ust": "Solucan gübresi",
+        "baslik": "Toprağın gücü, bitkinin verimi",
+        "metin": "Katı ve sıvı solucan gübresi: bahçe, sera ve tarla için organik besin kaynağı.",
+        "dugme": "Solucan gübrelerini gör",
+        "href": "/solucan-gubresi",
+        "gorsel": {
+          "d": "gorsel/tarim-banner-solucan-d.webp",
+          "m": "gorsel/tarim-banner-solucan-m.webp",
+          "bg": [
+            "#2a7a3a",
+            "#0c3518"
+          ]
+        },
+        "fiyatUrunleri": [
+          "kati-solucan-gubresi-5-kg",
+          "sivi-solucan-gubresi-1-lt"
+        ]
+      },
+      {
+        "ust": "Bitkiye özel topraklar",
+        "baslik": "Her bitkinin toprağı farklıdır",
+        "metin": "Salon bitkisi, fide, orman ve daha fazlası için ayrı HG toprak karışımları.",
+        "dugme": "Bitki topraklarını gör",
+        "href": "/ozel-bitki-topraklari",
+        "gorsel": {
+          "d": "gorsel/tarim-banner-toprak-d.webp",
+          "m": "gorsel/tarim-banner-toprak-m.webp",
+          "bg": [
+            "#8a5530",
+            "#2a160a"
+          ]
+        },
+        "fiyatUrunleri": [
+          "hg-fide-topragi",
+          "hg-dogal-orman-topragi",
+          "salon-bitkilerine-ozel-toprak-karisimi"
+        ]
+      },
+      {
+        "ust": "Fide ve tohum",
+        "baslik": "Ekime hazır fideler",
+        "metin": "Sebze ve yeşillik fideleri, sebze tohumları ve fide toprağı.",
+        "dugme": "Fideleri incele",
+        "href": "/fideler",
+        "fiyatUrunleri": [
+          "brokoli-fidesi-6-adet",
+          "altin-pancar-fidesi-6-adet",
+          "beyaz-lahana-fidesi-6-adet"
+        ],
+        "gorsel": {
+          "d": "gorsel/tarim-banner-fide-d.webp",
+          "m": "gorsel/tarim-banner-fide-m.webp",
+          "bg": [
+            "#2c7a47",
+            "#0d3f27"
+          ]
+        }
+      },
+      {
+        "ust": "Galvaniz sera",
+        "baslik": "Dört mevsim hasat için seranı kur",
+        "metin": "Galvaniz sera iskeletleri ve sera tezgâhları: bahçeden tarlaya farklı ölçülerde.",
+        "dugme": "Seraları incele",
+        "href": "/sera-iskeletleri",
+        "fiyatUrunleri": [
+          "galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi"
+        ],
+        "gorsel": {
+          "d": "gorsel/tarim-banner-sera-d.webp",
+          "m": "gorsel/tarim-banner-sera-m.webp",
+          "bg": [
+            "#587a3e",
+            "#1f3718"
+          ]
+        }
+      },
+      {
+        "ust": "Yatak ve kule",
+        "baslik": "Küçük alanda büyük hasat",
+        "metin": "Yükseltilmiş sebze yatakları ve dikey bahçe kuleleri: balkondan bahçeye.",
+        "dugme": "Yatak ve kuleleri incele",
+        "href": "/sebze-yatagi",
+        "fiyatUrunleri": [
+          "yonca-sabit-bahce-kulesi-6-kat-24-gozlu",
+          "moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60",
+          "moduler-yukseltilmis-bahce-yatagi-108-litre"
+        ],
+        "gorsel": {
+          "d": "gorsel/tarim-banner-yatak-d.webp",
+          "m": "gorsel/tarim-banner-yatak-m.webp",
+          "bg": [
+            "#2e7d57",
+            "#0e3a27"
+          ]
+        }
+      },
+      {
+        "ust": "İlaçlama pompaları",
+        "baslik": "İlaçlamada doğru pompa, doğru iş",
+        "metin": "Akülü ve manuel sırt pompaları, farklı hacimlerde.",
+        "dugme": "Pompaları incele",
+        "href": "/ilaclama-pompasi",
+        "fiyatUrunleri": [
+          "uzman-lityum-akulu-ilaclama-pompasi-5-lt",
+          "uzman-16-lt-sirt-pulverizatoru-ilaclama-pompasi",
+          "delta-16-lt-manuel-ilaclama-pompasi-k-203"
+        ],
+        "gorsel": {
+          "d": "gorsel/tarim-banner-ilac-d.webp",
+          "m": "gorsel/tarim-banner-ilac-m.webp",
+          "bg": [
+            "#1f6f68",
+            "#08303a"
+          ]
+        }
+      }
+    ],
+    "kutular": [
+      {
+        "ad": "Topraklar",
+        "href": "/topraklar",
+        "urun": "hg-fide-topragi"
+      },
+      {
+        "ad": "Solucan Gübresi",
+        "href": "/solucan-gubresi",
+        "urun": "kati-solucan-gubresi-20-kg-cuval"
+      },
+      {
+        "ad": "Sebze Tohumu",
+        "href": "/sebze-tohumu",
+        "urun": "altinvadi-dolma-biber-tohumu-10-gr"
+      },
+      {
+        "ad": "Fideler",
+        "href": "/fideler",
+        "urun": "brokoli-fidesi-6-adet"
+      },
+      {
+        "ad": "Cocopeat",
+        "href": "/cocopeat",
+        "urun": "hindistan-cevizi-torfu-cocopeat-5-kg"
+      },
+      {
+        "ad": "İlaçlama Pompaları",
+        "href": "/ilaclama-pompasi",
+        "urun": "uzman-lityum-akulu-ilaclama-pompasi-5-lt"
+      },
+      {
+        "ad": "Sebze Yatakları",
+        "href": "/sebze-yatagi",
+        "urun": "moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60"
+      },
+      {
+        "ad": "Sera İskeletleri",
+        "href": "/sera-iskeletleri",
+        "urun": "galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi"
+      }
+    ],
+    "oneCikan": [
+      {
+        "ust": "Öne çıkan",
+        "urun": "kati-solucan-gubresi-20-kg-cuval",
+        "maddeler": [
+          "Bahçe, sera ve tarla için",
+          "20 kg çuval",
+          "Katı solucan gübresi"
+        ]
+      },
+      {
+        "ust": "Öne çıkan",
+        "urun": "hg-zeytin-agaci-topragi",
+        "maddeler": [
+          "Zeytin ağacı için özel karışım",
+          "Saksı ve bahçe dikimi için"
+        ]
+      },
+      {
+        "ust": "Öne çıkan",
+        "urun": "leonardit-organik-toprak-duzenleyici",
+        "maddeler": [
+          "Organik toprak düzenleyici",
+          "Toprak yapısını iyileştirir"
+        ]
+      }
+    ],
+    "yardim": {
+      "soru": "Balkonda domates yetiştireceğim, hangi toprak uygun?",
+      "cevap": "Alanını ve bitkini yaz, uygun ürünü ve kullanımı birlikte bulalım.",
+      "baslik": "Hangi ürün bana uygun?",
+      "dugme": "Bilge Bey'e sor"
+    },
+    "karisim": {
+      "baslik": "Kendi toprak karışımını oluştur",
+      "metin": "Torf, perlit, cocopeat ve solucan gübresini kendin seç, litreni belirle. Karışımın sepete tek ürün olarak eklensin.",
+      "dugme": "Karışımı hazırla",
+      "href": "/kendi-toprak-karisimini-olustur",
+      "malzemeler": [
+        {
+          "ad": "Torf",
+          "renk": "#4a3320"
+        },
+        {
+          "ad": "Perlit",
+          "renk": "#e8e2d0"
+        },
+        {
+          "ad": "Cocopeat",
+          "renk": "#9a6b3f"
+        },
+        {
+          "ad": "Solucan gübresi",
+          "renk": "#2a1c12"
+        }
+      ]
+    },
+    "guven": [
+      {
+        "ik": "kargo",
+        "b": "975 TL ve üzeri",
+        "t": "siparişlerde kargo ücretsiz"
+      },
+      {
+        "ik": "sohbet",
+        "b": "Bilge Bey",
+        "t": "Ürün seçiminde yardımcı"
+      },
+      {
+        "ik": "filiz",
+        "b": "Kendi toprağını oluştur",
+        "t": "Malzemeyi seç, litreni belirle"
+      }
+    ],
+    "raflar": [
+      {
+        "id": "cok",
+        "baslik": "Sepete en çok girenler",
+        "href": "/topraklar",
+        "hrefAd": "Tüm ürünler",
+        "urunler": [
+          "kati-solucan-gubresi-20-kg-cuval",
+          "ayin-kampanyasi-20-kg-kati-solucan-gubresi-1-lt-sivi-solucan-gubresi",
+          "hindistan-cevizi-torfu-cocopeat-5-kg",
+          "leonardit-organik-toprak-duzenleyici",
+          "kalin-tarim-perliti",
+          "kendi-toprak-karisimini-olustur",
+          "uzman-lityum-akulu-ilaclama-pompasi-5-lt",
+          "uzman-16-lt-sirt-pulverizatoru-ilaclama-pompasi"
+        ]
+      },
+      {
+        "id": "solucan",
+        "baslik": "Solucan gübresi",
+        "alt": "Katı ve sıvı solucan gübreleri: bahçe, sera ve tarla için organik besin.",
+        "href": "/solucan-gubresi",
+        "hrefAd": "Tüm solucan gübreleri",
+        "urunler": [
+          "kati-solucan-gubresi-5-kg",
+          "kati-solucan-gubresi-10-kg",
+          "kati-solucan-gubresi-20-kg-cuval",
+          "sivi-solucan-gubresi-1-lt",
+          "sivi-solucan-gubresi-5-lt",
+          "hasturk-sivi-solucan-gubresi-250-ml"
+        ]
+      },
+      {
+        "id": "toprak",
+        "baslik": "Her bitkinin toprağı farklıdır",
+        "href": "/ozel-bitki-topraklari",
+        "hrefAd": "Tüm bitki toprakları",
+        "urunler": [
+          "hg-ataturk-cicegi-topragi",
+          "hg-ejder-agaci-topragi",
+          "hg-zeytin-agaci-topragi",
+          "hg-safran-topragi",
+          "monstera-deve-tabani-topragi",
+          "hg-dogal-orman-topragi",
+          "antoryum-cicegi-topragi",
+          "hg-aloe-vera-topragi"
+        ]
+      },
+      {
+        "id": "kur",
+        "baslik": "Bahçeni kur",
+        "alt": "Yükseltilmiş sebze yatakları, dikey bahçe kuleleri ve galvaniz sera ekipmanları.",
+        "href": "/sebze-yatagi",
+        "hrefAd": "Tüm yatak ve kuleler",
+        "urunler": [
+          "yonca-sabit-bahce-kulesi-6-kat-24-gozlu",
+          "yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi",
+          "moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60",
+          "moduler-yukseltilmis-bahce-yatagi-sekilli-no-11-140x85",
+          "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34",
+          "moduler-yukseltilmis-bahce-yatagi-108-litre",
+          "galvaniz-sera-tezgahi-iskeleti-alt-rafli-110x70x80-cm",
+          "galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi"
+        ]
+      }
+    ],
+    "adimlar": {
+      "ust": "Nasıl çalışır?",
+      "baslik": "Siparişten uygulamaya üç adım",
+      "adimlar": [
+        {
+          "ad": "İhtiyacını seç",
+          "metin": "Kategorilere göz at ya da Bilge Bey'e bitkini ve alanını anlat."
+        },
+        {
+          "ad": "Siparişini ver",
+          "metin": "975 TL ve üzeri siparişlerde kargo ücretsiz. Kampanya döneminde EFT/Havale ile ödemede indirim."
+        },
+        {
+          "ad": "Kapına gelsin",
+          "metin": "Ürünlerini teslim al ve ürün sayfasındaki kullanım bilgisine göre uygula."
+        }
+      ]
+    },
+    "kategoriler": [
+      {
+        "ad": "Solucan Gübresi",
+        "href": "/solucan-gubresi"
+      },
+      {
+        "ad": "Topraklar",
+        "href": "/topraklar"
+      },
+      {
+        "ad": "Bitki Besinleri",
+        "href": "/bitki-besinleri"
+      },
+      {
+        "ad": "Sebze Fideleri",
+        "href": "/sebze-fideleri"
+      },
+      {
+        "ad": "Sebze Tohumu",
+        "href": "/sebze-tohumu"
+      },
+      {
+        "ad": "Cocopeat",
+        "href": "/cocopeat"
+      },
+      {
+        "ad": "Torf",
+        "href": "/torf"
+      },
+      {
+        "ad": "Perlit",
+        "href": "/perlit"
+      },
+      {
+        "ad": "İlaçlama Pompaları",
+        "href": "/ilaclama-pompasi"
+      },
+      {
+        "ad": "Sebze Yatakları",
+        "href": "/sebze-yatagi"
+      },
+      {
+        "ad": "Sera İskeletleri",
+        "href": "/sera-iskeletleri"
+      },
+      {
+        "ad": "Galvaniz Modüler Yapılar",
+        "href": "/galvaniz-moduler-yapilar"
+      }
+    ]
+  }
 }
