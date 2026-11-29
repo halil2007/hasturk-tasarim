@@ -438,183 +438,262 @@
   .df a.p { background: var(--g); color: #fff; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 
-  body { background: #f7f5ef; }
+  body { background: #f6f4ee; }
   .chead { background: #fff; border-bottom: 1px solid var(--line); }
   .chead .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
   .chead .safe2 { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--g); font-weight: 600; }
   .chead .safe2 svg { width: 20px; height: 20px; }
-  .steps3 { display: flex; gap: 0; margin: 24px 0 20px; max-width: 560px; }
-  .steps3 div { flex: 1; font-size: 13px; color: var(--muted); padding-top: 10px; border-top: 3px solid #e3ded1; }
-  .steps3 div.on { border-color: var(--g); color: var(--g-dd); font-weight: 700; }
-  .steps3 div.ok { border-color: var(--g-l); color: var(--g); }
+  .ckg { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; align-items: start; padding: 28px 0 70px; max-width: 1140px; margin: 0 auto; }
   .ckg > div { min-width: 0; }
-  .ckg { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; align-items: start; padding-bottom: 60px; }
-  .box { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin-bottom: 16px; }
-  .box h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 19px; }
-  .box h2 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; font-size: 14px; display: grid; place-items: center; }
-  .box h2 .aside { margin-left: auto; font-size: 13.5px; font-weight: 500; color: var(--muted); }
-  .box h2 .aside a { color: var(--g); font-weight: 600; }
-  .fg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  /* adımlar */
+  .stp { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 12px; overflow: hidden; transition: box-shadow .2s; }
+  .stp.on { border-color: #cfdcc6; box-shadow: 0 10px 30px rgba(15,66,32,.07); }
+  .sh { display: flex; align-items: center; gap: 12px; padding: 18px 22px; }
+  .sh .n { width: 30px; height: 30px; border-radius: 50%; background: #ece8dd; color: var(--muted); font-weight: 700; font-size: 14px; display: grid; place-items: center; flex: none; }
+  .stp.on .sh .n { background: var(--g); color: #fff; }
+  .stp.done .sh .n { background: var(--g-s); color: var(--g); font-size: 0; }
+  .stp.done .sh .n::after { content: "✓"; font-size: 15px; }
+  .sh h2 { margin: 0; font-size: 17.5px; color: #8a8f86; }
+  .stp.on .sh h2, .stp.done .sh h2 { color: var(--ink); }
+  .sh .sum1 { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: none; }
+  .stp.done .sh .sum1 { display: block; }
+  .sh .ed { display: none; border: 0; background: none; color: var(--g); font-weight: 700; font-size: 14px; margin-left: auto; }
+  .stp.done .sh .ed { display: block; }
+  .sb { display: none; padding: 0 22px 22px 64px; }
+  .stp.on .sb { display: block; }
+  .fg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; }
   .fg .full { grid-column: 1 / -1; }
-  .fg.three { grid-template-columns: 1fr 1fr 1fr; }
-  label.f { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #3a453c; }
+  label.f { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #3a453c; align-content: start; }
   label.f em { font-style: normal; color: var(--muted); font-weight: 400; }
-  .f input, .f select, .f textarea { height: 48px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); width: 100%; }
-  .f textarea { height: 84px; padding: 12px 14px; resize: vertical; }
+  .f input, .f select, .f textarea { height: 50px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); width: 100%; transition: border-color .15s, box-shadow .15s; }
+  .f select:disabled { background: #f7f5f0; color: #a09a8c; }
+  .f textarea { height: 86px; padding: 12px 14px; resize: vertical; }
   .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--g); box-shadow: 0 0 0 3px rgba(29,107,52,.12); }
-  .f .hint { font-weight: 400; font-size: 12px; color: var(--muted); }
-  .tel { display: flex; } .tel span { height: 48px; display: grid; place-items: center; padding: 0 12px; border: 1.5px solid var(--line); border-right: 0; border-radius: 12px 0 0 12px; background: var(--cream); font-weight: 600; } .tel input { border-radius: 0 12px 12px 0; }
-  .chk { display: flex; gap: 10px; align-items: start; font-size: 14px; margin-top: 12px; cursor: pointer; }
-  .chk input { width: 18px; height: 18px; accent-color: var(--g); margin-top: 1px; flex: none; }
+  .f.err input, .f.err select, .f.err textarea { border-color: #d0453a; background: #fff8f7; }
+  .f .msg { display: none; color: #c0392b; font-weight: 500; font-size: 12px; } .f.err .msg { display: block; }
+  .hint { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .tel { display: flex; } .tel span { height: 50px; display: grid; place-items: center; padding: 0 12px; border: 1.5px solid var(--line); border-right: 0; border-radius: 12px 0 0 12px; background: var(--cream); font-weight: 600; } .tel input { border-radius: 0 12px 12px 0; }
+  .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; line-height: 1.45; }
+  .chk input { width: 19px; height: 19px; accent-color: var(--g); margin-top: 1px; flex: none; }
   .chk a { color: var(--g); text-decoration: underline; font-weight: 600; }
-  .chips { display: flex; gap: 8px; }
-  .chips label { border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .chips input { display: none; } .chips label:has(input:checked) { border-color: var(--g); background: var(--g-s); color: var(--g-d); }
+  .nx { margin-top: 20px; height: 52px; padding: 0 34px; border: 0; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 15.5px; }
+  .nx:hover { background: var(--g-d); }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   .seg label { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; }
   .seg input { accent-color: var(--g); width: 18px; height: 18px; grid-row: span 2; }
   .seg b { font-size: 15px; } .seg small { color: var(--muted); font-size: 12.5px; }
-  .seg label:has(input:checked) { border-color: var(--g); background: #f7fbf4; }
-  .kurumsal, .bireysel { display: none; } .fatura[data-t="k"] .kurumsal, .fatura[data-t="b"] .bireysel { display: grid; }
-  .faddr { display: none; margin-top: 14px; padding-top: 16px; border-top: 1px dashed var(--line); } .faddr.on { display: grid; }
-  .note { background: var(--cream); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .seg label:has(input:checked) { border-color: var(--g); background: #f6faf3; }
+  .fat .kur, .fat[data-t="k"] .bir { display: none; } .fat[data-t="k"] .kur { display: grid; }
+  .same { margin-top: 16px; background: var(--cream); border-radius: 14px; padding: 14px 16px; }
+  .same .addr { font-size: 13.5px; color: var(--muted); margin: 6px 0 0 29px; }
+  .faddr { display: none; margin-top: 14px; } .faddr.on { display: grid; }
   .opt { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; cursor: pointer; margin-bottom: 10px; }
-  .opt input { accent-color: var(--g); width: 18px; height: 18px; }
+  .opt input { accent-color: var(--g); width: 18px; height: 18px; flex: none; }
   .opt div { flex: 1; } .opt b { display: block; font-size: 15px; } .opt small { color: var(--muted); font-size: 13px; }
   .opt .pr2 { font-weight: 700; }
-  .opt:has(input:checked) { border-color: var(--g); background: #f7fbf4; }
-  .card-f { display: none; margin: 4px 0 12px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); }
-  .card-f.on { display: grid; }
-  .inst { margin-top: 4px; font-size: 13px; }
-  .inst table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
-  .inst td { padding: 8px 12px; border-bottom: 1px solid #f0ece2; } .inst td:last-child { text-align: right; font-weight: 600; }
+  .opt:has(input:checked) { border-color: var(--g); background: #f6faf3; }
+  /* ödeme adımı */
+  .review { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 18px; }
+  .review div { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; padding: 11px 14px; font-size: 13.5px; border-bottom: 1px solid #f0ece2; }
+  .review div:last-child { border-bottom: 0; }
+  .review span { color: var(--muted); } .review button { border: 0; background: none; color: var(--g); font-weight: 700; font-size: 13px; }
+  .secure { display: flex; gap: 12px; align-items: center; background: #f1f7ec; border: 1px solid #d6e6cc; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 13.5px; color: #2d4a33; }
+  .secure svg { width: 28px; height: 28px; color: var(--g); flex: none; }
+  .secure b { display: block; font-size: 14.5px; color: var(--g-dd); }
+  .paybox { border: 1.5px solid var(--g); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+  .paybox > label.opt { border: 0; border-radius: 0; margin: 0; background: #f6faf3; }
+  .cardwrap { display: grid; grid-template-columns: 280px 1fr; gap: 22px; padding: 18px; border-top: 1px solid #dfe9d8; }
+  .ccard { aspect-ratio: 1.586; border-radius: 16px; padding: 18px; color: #fff; background: linear-gradient(135deg, #0f4220 0%, #1d6b34 55%, #3c8a3f 100%); position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 30px rgba(15,66,32,.25); }
+  .ccard::before { content: ""; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.07); }
+  .ccard .chip2 { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #f3d38a, #c9a24b); margin-top: 6px; }
+  .ccard .no { font-size: 18px; letter-spacing: .12em; margin-top: auto; font-variant-numeric: tabular-nums; }
+  .ccard .bt { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; opacity: .85; text-transform: uppercase; }
+  .ccard .bt b { display: block; font-size: 13px; opacity: 1; letter-spacing: .04em; }
+  .ccard .brand { position: absolute; right: 18px; top: 16px; font-weight: 800; font-size: 15px; letter-spacing: .04em; }
+  .cfields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+  .cfields .full { grid-column: 1 / -1; }
+  .cfields .ic { position: relative; } .cfields .ic input { padding-right: 44px; }
+  .cfields .ic svg { position: absolute; right: 14px; top: 40px; width: 18px; height: 18px; color: #9aa49c; }
+  .inst { grid-column: 1 / -1; margin-top: 4px; }
+  .inst h4 { margin: 0 0 8px; font-size: 14px; }
+  .inst label { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 6px; cursor: pointer; }
+  .inst label span { display: flex; gap: 10px; align-items: center; }
+  .inst input { accent-color: var(--g); width: 17px; height: 17px; }
+  .inst label:has(input:checked) { border-color: var(--g); background: #f6faf3; }
+  .inst label b { font-variant-numeric: tabular-nums; }
+  .eftbox { display: none; padding: 14px 18px 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .paybox.eft .cardwrap { display: none; } .paybox.eft .eftbox { display: block; }
+  .confirm { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--cream); }
+  .paybtn { width: 100%; height: 60px; border: 0; border-radius: 16px; background: var(--o); color: #fff; font-weight: 800; font-size: 18px; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 10px 22px rgba(240,138,0,.28); }
+  .paybtn svg { width: 20px; height: 20px; }
+  .paybtn:hover { background: var(--o-d); }
+  .paybtn:disabled { background: #e3c79d; box-shadow: none; cursor: not-allowed; }
+  .badges { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; color: var(--muted); align-items: center; }
+  .badges span { display: inline-flex; align-items: center; gap: 6px; }
+  .badges svg { width: 16px; height: 16px; color: var(--g); }
+  .badges i { font-style: normal; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-weight: 800; color: #333; font-size: 11px; }
+  /* özet */
   .osum { position: sticky; top: 20px; }
-  .osum .box { padding: 20px; }
-  .osum .li { grid-template-columns: 56px 1fr auto; padding: 10px 0; }
-  .osum .li .pi { width: 56px; height: 56px; position: relative; }
-  .osum .li .pi i { position: absolute; top: -6px; right: -6px; background: var(--g-dd); color: #fff; font-style: normal; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; }
-  .osum .r { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14.5px; }
-  .osum .r.t { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; }
-  .osum .r.t b { font-size: 24px; color: var(--g-dd); }
-  .osum .free { color: var(--g); font-weight: 700; }
-  .pay2 { width: 100%; height: 56px; border: 0; border-radius: 14px; background: var(--o); color: #fff; font-weight: 800; font-size: 17px; margin-top: 14px; }
-  .pay2:hover { background: var(--o-d); }
-  .legal { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
-  .back { display: inline-block; margin-top: 4px; font-weight: 600; color: var(--g); font-size: 14px; }
-  .msum { display: none; }
-  @media (max-width: 1000px) { .ckg { grid-template-columns: minmax(0, 1fr); } .osum { position: static; } .msum { display: flex; } }
+  .obox { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 12px; }
+  .obox h3 { margin: 0 0 6px; font-size: 17px; display: flex; justify-content: space-between; }
+  .obox h3 a { font-size: 13.5px; color: var(--g); }
+  .obox .li { grid-template-columns: 56px 1fr auto; padding: 10px 0; }
+  .obox .li .pi { width: 56px; height: 56px; position: relative; }
+  .obox .li .pi i { position: absolute; top: -6px; right: -6px; background: var(--g-dd); color: #fff; font-style: normal; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; }
+  .obox .r { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14.5px; }
+  .obox .r.t { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; }
+  .obox .r.t b { font-size: 24px; color: var(--g-dd); }
+  .free { color: var(--g); font-weight: 700; }
+  .trustl { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; display: grid; gap: 12px; }
+  .trustl div { display: flex; gap: 12px; font-size: 13px; color: var(--muted); }
+  .trustl svg { width: 22px; height: 22px; color: var(--g); flex: none; }
+  .trustl b { display: block; color: var(--ink); font-size: 13.5px; }
+  .msum, .mitems { display: none; }
+  @media (max-width: 1000px) {
+    .ckg { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 14px; }
+    .osum { position: static; }
+    .osum .obox.items { display: none; }
+    .msum { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; margin-bottom: 12px; font-size: 14px; cursor: pointer; }
+    .msum b { font-size: 18px; color: var(--g-dd); }
+    .msum.open + .mitems { display: block; }
+    .mitems { display: none; margin-bottom: 12px; }
+  }
   @media (max-width: 860px) {
     .chead .wrap { height: 62px; } .chead .safe2 span { display: none; }
-    .box { padding: 18px 16px; border-radius: 16px; }
-    .fg, .fg.three { grid-template-columns: 1fr; }
-    .seg { grid-template-columns: 1fr 1fr; } .seg label { padding: 12px; } .seg small { display: none; }
-    .steps3 { gap: 8px; } .steps3 div { font-size: 11.5px; line-height: 1.3; }
-    .box h2 { flex-wrap: wrap; font-size: 18px; } .box h2 .aside { margin-left: 38px; width: 100%; }
+    .sh { padding: 16px; } .sb { padding: 0 16px 18px; }
+    .fg { grid-template-columns: 1fr; }
+    .seg small { display: none; }
+    .cardwrap { grid-template-columns: 1fr; padding: 14px; }
+    .ccard { max-width: 320px; }
+    .review div { grid-template-columns: 1fr auto; } .review div span { grid-column: 1 / -1; }
+    .nx { width: 100%; }
   }
-  .msum { justify-content: space-between; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; font-size: 14px; }
-  .msum b { font-size: 18px; color: var(--g-dd); }
 </style>
 </head>
 <body>
 
 <header class="chead"><div class="wrap">
   <a class="logo" href="tohumexpress-ana-sayfa.html"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"></a>
-  <span class="safe2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>256 bit SSL ile güvenli ödeme</span></span>
+  <span class="safe2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Güvenli ödeme · 256 bit SSL</span></span>
 </div></header>
 <main class="wrap">
-  <div class="steps3"><div class="ok">1 · Sepet</div><div class="on">2 · Teslimat ve fatura</div><div>3 · Ödeme</div></div>
-  <div class="ckg">
-    <div>
-      <div class="msum"><span>Sipariş toplamı (<span class="mAdet"></span> ürün)</span><b class="mTop2"></b></div>
+ <div class="ckg">
+  <div>
+   <div class="msum" onclick="this.classList.toggle('open')"><span>Sipariş özetini göster ▾</span><b class="gTop"></b></div>
+   <div class="mitems obox"><div class="oItems"></div></div>
 
-      <section class="box">
-        <h2><span class="n">1</span>İletişim bilgileri<span class="aside">Hesabınız var mı? <a href="#">Giriş yapın</a></span></h2>
-        <div class="fg">
-          <label class="f"><span>E-posta</span><input type="email" autocomplete="email" placeholder="ornek@eposta.com"><span class="hint">Sipariş onayı ve kargo takibi bu adrese gelir.</span></label>
-          <label class="f"><span>Cep telefonu</span><div class="tel"><span>+90</span><input inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
-        </div>
-        <label class="chk"><input type="checkbox">Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.</label>
-      </section>
+   <section class="stp on" data-k="1">
+    <div class="sh"><span class="n">1</span><h2>İletişim bilgileri</h2><span class="sum1"></span><button class="ed">Düzenle</button></div>
+    <div class="sb"><div class="fg">
+      <label class="f"><span>E-posta</span><input name="eposta" type="email" required autocomplete="email" placeholder="ornek@eposta.com"><span class="msg">Geçerli bir e-posta yazın.</span><span class="hint">Sipariş onayı ve kargo takibi bu adrese gelir.</span></label>
+      <label class="f"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="tel" required inputmode="tel" placeholder="5XX XXX XX XX"></div><span class="msg">Telefon numaranızı yazın.</span></label>
+      <label class="chk full"><input type="checkbox">Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.</label>
+    </div><button class="nx">Devam et</button>
+    <p class="hint" style="margin:12px 0 0">Daha önce alışveriş yaptınız mı? <a href="#" style="color:var(--g);font-weight:700">Giriş yapın</a>, adresleriniz otomatik gelsin.</p></div>
+   </section>
 
-      <section class="box">
-        <h2><span class="n">2</span>Teslimat adresi</h2>
-        <div class="fg"><label class="f"><span>Ad</span><input autocomplete="given-name"></label>
-        <label class="f"><span>Soyad</span><input autocomplete="family-name"></label>
-        <label class="f full"><span>Cep telefonu <em>(kargo bilgilendirmesi için)</em></span><div class="tel"><span>+90</span><input inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
-        <div class="fg three full" style="gap:12px 14px">
-          <label class="f"><span>İl</span><select id="tIl"><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
-          <label class="f"><span>İlçe</span><select id="tIlce" disabled><option>Önce il seçin</option></select></label>
-          <label class="f"><span>Mahalle</span><select id="tMah" disabled><option>Önce ilçe seçin</option></select></label>
-        </div>
-        <label class="f full"><span>Açık adres</span><textarea placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label>
-        <label class="f"><span>Posta kodu <em>(isteğe bağlı)</em></span><input inputmode="numeric" maxlength="5"></label>
-        <div class="f"><span>Adres başlığı</span><div class="chips"><label><input type="radio" name="ab" checked>Ev</label><label><input type="radio" name="ab">İş</label><label><input type="radio" name="ab">Diğer</label></div></div></div>
-        <label class="chk"><input type="checkbox" checked>Bu adresi sonraki siparişlerim için kaydet <em style="font-style:normal;color:var(--muted)">(hesap oluşturulur)</em></label>
-      </section>
+   <section class="stp" data-k="2">
+    <div class="sh"><span class="n">2</span><h2>Teslimat adresi</h2><span class="sum1"></span><button class="ed">Düzenle</button></div>
+    <div class="sb"><div class="fg">
+      <label class="f"><span>Ad</span><input name="tad" required autocomplete="given-name"></label>
+      <label class="f"><span>Soyad</span><input name="tsoyad" required autocomplete="family-name"></label>
+      <label class="f full"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="ttel" required inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
+      <label class="f"><span>İl</span><select name="til" required data-il><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
+      <label class="f"><span>İlçe</span><select name="tilce" required data-ilce disabled><option value="">Önce il seçin</option></select></label>
+      <label class="f full"><span>Mahalle</span><select name="tmah" required data-mah disabled><option value="">Önce ilçe seçin</option></select></label>
+      <label class="f full"><span>Açık adres</span><textarea name="tadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label></div>
+     <label class="chk" style="margin-top:14px"><input type="checkbox" checked>Bu adresi sonraki siparişlerim için kaydet</label>
+     <button class="nx">Devam et</button></div>
+   </section>
 
-      <section class="box fatura" id="fatura" data-t="b">
-        <h2><span class="n">3</span>Fatura bilgileri</h2>
-        <div class="seg">
-          <label><input type="radio" name="ft" value="b" checked><b>Bireysel</b><small>Kendi adınıza fatura</small></label>
-          <label><input type="radio" name="ft" value="k"><b>Kurumsal</b><small>Şirket adına, vergi numarasıyla</small></label>
-        </div>
-        <div class="fg bireysel">
-          <label class="f"><span>Fatura adı soyadı</span><input placeholder="Teslimattaki ad soyad kullanılır"></label>
-          <label class="f"><span>T.C. kimlik no <em>(isteğe bağlı)</em></span><input inputmode="numeric" maxlength="11"></label>
-        </div>
-        <div class="fg kurumsal">
-          <label class="f full"><span>Firma unvanı</span><input placeholder="Örn. Yeşil Vadi Tarım Ltd. Şti."></label>
-          <label class="f"><span>Vergi dairesi</span><input></label>
-          <label class="f"><span>Vergi numarası <em>(şahıs şirketinde T.C. kimlik no)</em></span><input inputmode="numeric" maxlength="11"></label>
-        </div>
-        <label class="chk"><input type="checkbox" id="ayni" checked>Fatura adresim teslimat adresiyle aynı</label>
-        <div class="fg faddr" id="faddr"><label class="f"><span>Ad</span><input autocomplete="given-name"></label>
-        <label class="f"><span>Soyad</span><input autocomplete="family-name"></label>
-        <label class="f full"><span>Cep telefonu</span><div class="tel"><span>+90</span><input inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
-        <div class="fg three full" style="gap:12px 14px">
-          <label class="f"><span>İl</span><select id="fIl"><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
-          <label class="f"><span>İlçe</span><select id="fIlce" disabled><option>Önce il seçin</option></select></label>
-          <label class="f"><span>Mahalle</span><select id="fMah" disabled><option>Önce ilçe seçin</option></select></label>
-        </div>
-        <label class="f full"><span>Açık adres</span><textarea placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label>
-        </div>
-        <div class="note">Kurumsal faturada firma unvanı ve vergi bilgilerinin vergi levhasıyla aynı olması gerekir.</div>
-      </section>
-
-      <section class="box">
-        <h2><span class="n">4</span>Kargo</h2>
-        <label class="opt"><input type="radio" name="kg" checked><div><b>Standart kargo</b><small>Siparişiniz hazırlanınca kargoya verilir, takip numarası e-postanıza gelir.</small></div><span class="pr2" id="kgFiyat"></span></label>
-        <label class="f"><span>Sipariş notu <em>(isteğe bağlı)</em></span><textarea placeholder="Örn. Kapıcıya bırakılabilir"></textarea></label>
-      </section>
-
-      <section class="box">
-        <h2><span class="n">5</span>Ödeme</h2>
-        <label class="opt"><input type="radio" name="od" value="kart" checked><div><b>Kredi / banka kartı</b><small>Visa, Mastercard, Troy · taksit seçenekleri</small></div></label>
-        <div class="fg card-f on" id="kartF">
-          <label class="f full"><span>Kart numarası</span><input inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="cc-number"></label>
-          <label class="f full"><span>Kart üzerindeki ad soyad</span><input autocomplete="cc-name"></label>
-          <label class="f"><span>Son kullanma (AA/YY)</span><input placeholder="AA/YY" autocomplete="cc-exp"></label>
-          <label class="f"><span>CVV</span><input inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="cc-csc"></label>
-          <div class="inst full"><b style="display:block;margin-bottom:6px">Taksit seçenekleri</b><table><tr><td><label class="chk" style="margin:0"><input type="radio" name="tk" checked>Tek çekim</label></td><td class="i1"></td></tr><tr><td><label class="chk" style="margin:0"><input type="radio" name="tk">3 taksit</label></td><td class="i3"></td></tr><tr><td><label class="chk" style="margin:0"><input type="radio" name="tk">6 taksit</label></td><td class="i6"></td></tr></table><span class="hint" style="display:block;margin-top:6px;color:var(--muted)">Taksit tutarları kartınızın bankasına göre kesinleşir.</span></div>
-        </div>
-        <label class="opt"><input type="radio" name="od" value="eft"><div><b>Havale / EFT</b><small>Banka bilgileri sipariş sonrası e-postanıza gönderilir.</small></div></label>
-        <label class="chk" style="margin-top:16px"><input type="checkbox"><span><a href="#">Ön Bilgilendirme Formu</a>'nu ve <a href="#">Mesafeli Satış Sözleşmesi</a>'ni okudum, onaylıyorum.</span></label>
-      </section>
-      <a class="back" href="tohumexpress-sepet.html">← Sepete dön</a>
+   <section class="stp fat" data-k="3" data-t="b">
+    <div class="sh"><span class="n">3</span><h2>Fatura bilgileri</h2><span class="sum1"></span><button class="ed">Düzenle</button></div>
+    <div class="sb">
+     <div class="seg">
+      <label><input type="radio" name="ft" value="b" checked><b>Bireysel fatura</b><small>Kendi adınıza</small></label>
+      <label><input type="radio" name="ft" value="k"><b>Kurumsal fatura</b><small>Şirket adına</small></label>
+     </div>
+     <div class="fg bir">
+      <label class="f"><span>Ad soyad</span><input name="fadsoyad" required><span class="msg">Ad soyad yazın.</span></label>
+      <label class="f"><span>T.C. kimlik no</span><input name="tckn" required inputmode="numeric" maxlength="11" placeholder="11 haneli"><span class="msg">11 haneli T.C. kimlik numaranızı yazın.</span></label>
+     </div>
+     <div class="fg kur">
+      <label class="f full"><span>Firma unvanı</span><input name="unvan" required placeholder="Vergi levhasındaki tam unvan"><span class="msg">Firma unvanını yazın.</span></label>
+      <label class="f"><span>Vergi dairesi</span><input name="vd" required><span class="msg">Vergi dairesini yazın.</span></label>
+      <label class="f"><span>Vergi numarası</span><input name="vkn" required inputmode="numeric" maxlength="10" placeholder="10 haneli"><span class="msg">10 haneli vergi numarasını yazın.</span></label>
+     </div>
+     <div class="same">
+      <label class="chk"><input type="checkbox" id="farkli"><b>Fatura adresim teslimat adresinden farklı</b></label>
+      <p class="addr" id="sameAddr"></p>
+      <div class="fg faddr" id="faddr">
+      <label class="f"><span>Ad</span><input name="fad" required autocomplete="given-name"></label>
+      <label class="f"><span>Soyad</span><input name="fsoyad" required autocomplete="family-name"></label>
+      <label class="f full"><span>Cep telefonu</span><div class="tel"><span>+90</span><input name="ftel" required inputmode="tel" placeholder="5XX XXX XX XX"></div></label>
+      <label class="f"><span>İl</span><select name="fil" required data-il><option value="">Seçin</option><option>Adana</option><option>Ankara</option><option>Antalya</option><option>Bursa</option><option>Gaziantep</option><option>İstanbul</option><option>İzmir</option><option>Kocaeli</option><option>Konya</option><option>Mersin</option><option>Samsun</option><option>Tekirdağ</option><option>Trabzon</option></select></label>
+      <label class="f"><span>İlçe</span><select name="filce" required data-ilce disabled><option value="">Önce il seçin</option></select></label>
+      <label class="f full"><span>Mahalle</span><select name="fmah" required data-mah disabled><option value="">Önce ilçe seçin</option></select></label>
+      <label class="f full"><span>Açık adres</span><textarea name="fadres" required placeholder="Sokak / cadde, bina no, daire no, kat"></textarea></label></div>
+     </div>
+     <button class="nx">Devam et</button>
     </div>
+   </section>
 
-    <aside class="osum">
-      <div class="box items"><h2 style="margin-bottom:6px">Siparişiniz <span class="aside"><a href="tohumexpress-sepet.html">Düzenle</a></span></h2><div id="oItems"></div></div>
-      <div class="box">
-        <div id="oShip"></div>
-        <div class="r"><span>Ara toplam</span><span id="oAra"></span></div>
-        <div class="r"><span>Kargo</span><span id="oKargo"></span></div>
-        <div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b id="oTop"></b></div>
-        <button class="pay2">Siparişi onayla ve öde</button>
-        <p class="legal">Ödemeniz 256 bit SSL ile korunur. Kart bilgileriniz saklanmaz.</p>
+   <section class="stp" data-k="4">
+    <div class="sh"><span class="n">4</span><h2>Kargo</h2><span class="sum1"></span><button class="ed">Düzenle</button></div>
+    <div class="sb">
+     <label class="opt"><input type="radio" name="kg" checked><div><b>Standart kargo</b><small>Siparişiniz hazırlanınca kargoya verilir; takip numarası e-postanıza ve telefonunuza gönderilir.</small></div><span class="pr2 kgF"></span></label>
+     <label class="f"><span>Sipariş notu <em>(isteğe bağlı)</em></span><textarea name="not" placeholder="Örn. Kapıcıya bırakılabilir"></textarea></label>
+     <button class="nx">Ödeme adımına geç</button>
+    </div>
+   </section>
+
+   <section class="stp" data-k="5">
+    <div class="sh"><span class="n">5</span><h2>Ödeme</h2></div>
+    <div class="sb">
+     <div class="review" id="review"></div>
+     <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Ödemeniz güvende</b>Kart bilgileriniz 256 bit SSL ile şifrelenir ve Tohum Express tarafından saklanmaz. Ödemeyi onaylamanız için bankanızın 3D Secure ekranı açılır.</div></div>
+     <div class="paybox" id="paybox">
+      <label class="opt"><input type="radio" name="od" value="kart" checked><div><b>Kredi / banka kartı</b><small>Visa, Mastercard, Troy · tek çekim veya taksit</small></div></label>
+      <div class="cardwrap">
+       <div class="ccard"><span class="brand" id="cBrand"></span><span class="chip2"></span><span class="no" id="cNo">•••• •••• •••• ••••</span><div class="bt"><div>Kart sahibi<b id="cAd">AD SOYAD</b></div><div>Son kullanma<b id="cSkt">AA/YY</b></div></div></div>
+       <div class="cfields">
+        <label class="f full ic"><span>Kart numarası</span><input id="kNo" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></label>
+        <label class="f full"><span>Kart üzerindeki ad soyad</span><input id="kAd" autocomplete="cc-name"></label>
+        <label class="f"><span>Son kullanma</span><input id="kSkt" inputmode="numeric" placeholder="AA/YY" maxlength="5" autocomplete="cc-exp"></label>
+        <label class="f"><span>Güvenlik kodu (CVV)</span><input inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="cc-csc"></label>
+        <div class="inst"><h4>Taksit seçenekleri</h4>
+         <label><span><input type="radio" name="tk" checked>Tek çekim</span><b class="i1"></b></label>
+         <label><span><input type="radio" name="tk">3 taksit</span><b class="i3"></b></label>
+         <label><span><input type="radio" name="tk">6 taksit</span><b class="i6"></b></label>
+         <span class="hint">Taksit tutarları kartınızın bankasına göre kesinleşir.</span></div>
+       </div>
       </div>
-    </aside>
+      <label class="opt" style="border-top:1px solid var(--line)"><input type="radio" name="od" value="eft"><div><b>Havale / EFT</b><small>Banka hesap bilgileri sipariş onayından sonra e-postanıza gönderilir.</small></div></label>
+      <div class="eftbox">Siparişiniz, ödemeniz hesabımıza ulaştığında hazırlanmaya başlar. Açıklama kısmına sipariş numaranızı yazmayı unutmayın.</div>
+     </div>
+     <div class="confirm"><label class="chk"><input type="checkbox" id="onay"><span><a href="#">Ön Bilgilendirme Formu</a>'nu ve <a href="#">Mesafeli Satış Sözleşmesi</a>'ni okudum, kabul ediyorum.</span></label></div>
+     <button class="paybtn" id="payBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="payTx"></span></button>
+     <div class="badges"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>256 bit SSL</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>3D Secure</span><i>VISA</i><i>Mastercard</i><i>TROY</i></div>
+    </div>
+   </section>
+   <a href="tohumexpress-sepet.html" style="display:inline-block;margin-top:6px;font-weight:600;color:var(--g);font-size:14px">← Sepete dön</a>
   </div>
+
+  <aside class="osum">
+   <div class="obox items"><h3>Siparişiniz <a href="tohumexpress-sepet.html">Düzenle</a></h3><div class="oItems"></div></div>
+   <div class="obox">
+    <div class="oShip"></div>
+    <div class="r"><span>Ara toplam</span><span class="oAra"></span></div>
+    <div class="r"><span>Kargo</span><span class="oKargo"></span></div>
+    <div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>
+   </div>
+   <div class="trustl">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Güvenli ödeme</b>256 bit SSL şifreleme ve 3D Secure onayı</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>Kart bilgileriniz saklanmaz</b>Ödeme bilgileri yalnızca işlem için kullanılır</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span><b>Yardım mı lazım?</b>WhatsApp'tan bize yazın</span></div>
+   </div>
+  </aside>
+ </div>
 </main>
 <script>
 
@@ -676,29 +755,63 @@ let ciz = () => { sayac(); cekmece(); };
 function ac(mesaj) { const a = document.querySelector('.added'); if (a) a.style.display = mesaj ? 'flex' : 'none'; document.body.classList.add('dopen'); }
 function kapat() { document.body.classList.remove('dopen'); }
 
-// İl → ilçe → mahalle (taslak; canlıda ikas adres verisi kullanılır)
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ILCE = { 'İstanbul': ['Bağcılar', 'Çatalca', 'Kadıköy', 'Üsküdar'], 'Ankara': ['Çankaya', 'Keçiören', 'Yenimahalle'], 'İzmir': ['Bornova', 'Karşıyaka', 'Konak'] };
-['t', 'f'].forEach((p) => {
-  const il = document.getElementById(p + 'Il'), ilce = document.getElementById(p + 'Ilce'), mah = document.getElementById(p + 'Mah');
-  il.onchange = () => { const l = ILCE[il.value] || ['Merkez']; ilce.disabled = false; ilce.innerHTML = '<option value="">Seçin</option>' + l.map((x) => `<option>${x}</option>`).join(''); mah.disabled = true; mah.innerHTML = '<option>Önce ilçe seçin</option>'; };
-  ilce.onchange = () => { mah.disabled = false; mah.innerHTML = '<option value="">Seçin</option><option>Merkez Mah.</option><option>Cumhuriyet Mah.</option><option>Atatürk Mah.</option>'; };
+$$('[data-il]').forEach((il) => {
+  const box = il.closest('.fg'), ilce = $('[data-ilce]', box), mah = $('[data-mah]', box);
+  il.onchange = () => { ilce.disabled = !il.value; ilce.innerHTML = '<option value="">Seçin</option>' + (ILCE[il.value] || ['Merkez']).map((x) => `<option>${x}</option>`).join(''); mah.disabled = true; mah.innerHTML = '<option value="">Önce ilçe seçin</option>'; };
+  ilce.onchange = () => { mah.disabled = !ilce.value; mah.innerHTML = '<option value="">Seçin</option>' + ['Merkez Mah.', 'Cumhuriyet Mah.', 'Atatürk Mah.'].map((x) => `<option>${x}</option>`).join(''); };
 });
-document.querySelectorAll('input[name=ft]').forEach((r) => r.onchange = () => document.getElementById('fatura').dataset.t = r.value);
-document.getElementById('ayni').onchange = (e) => document.getElementById('faddr').classList.toggle('on', !e.target.checked);
-document.querySelectorAll('input[name=od]').forEach((r) => r.onchange = () => document.getElementById('kartF').classList.toggle('on', r.value === 'kart' && r.checked));
-function ozet() {
-  const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;
-  document.getElementById('oItems').innerHTML = SEPET.map(([s, n]) => { const p = P(s); return `<div class="li"><span class="pi"><img src="${p.img}" alt=""><i>${n}</i></span><div class="nm">${esc(p.ad)}</div><span class="lt">${para(p.fiyat * n)}</span></div>`; }).join('');
-  document.getElementById('oShip').innerHTML = kargoHtml(top);
-  document.getElementById('oAra').textContent = para(top);
-  document.getElementById('oKargo').innerHTML = document.getElementById('kgFiyat').innerHTML = k ? para(k) : '<span class="free">Ücretsiz</span>';
-  document.getElementById('oTop').textContent = document.querySelector('.mTop2').textContent = para(g);
-  document.querySelector('.mAdet').textContent = adet();
-  document.querySelector('.i1').textContent = para(g);
-  document.querySelector('.i3').textContent = '3 × ' + para(g / 3);
-  document.querySelector('.i6').textContent = '6 × ' + para(g / 6);
+const v = (n) => ($(`[name="${n}"]`) || {}).value || '';
+const gorunur = (el) => el.offsetParent !== null;
+function dogrula(stp) {
+  let ok = true;
+  $$('[required]', stp).filter(gorunur).forEach((i) => {
+    let bad = !i.value.trim();
+    if (i.name === 'eposta') bad = !/^\S+@\S+\.\S+$/.test(i.value);
+    if (i.name === 'tckn') bad = !/^\d{11}$/.test(i.value);
+    if (i.name === 'vkn') bad = !/^\d{10}$/.test(i.value);
+    i.closest('.f').classList.toggle('err', bad); if (bad) ok = false;
+  });
+  return ok;
 }
-ozet();
+const adresYaz = (p) => [v(p + 'adres'), v(p + 'mah'), v(p + 'ilce') + ' / ' + v(p + 'il')].filter((x) => x && x !== ' / ').join(', ');
+function ozet(k) {
+  if (k === 1) return v('eposta') + ' · +90 ' + v('tel');
+  if (k === 2) return v('tad') + ' ' + v('tsoyad') + ' · ' + adresYaz('t');
+  if (k === 3) return (fatTip() === 'k' ? v('unvan') + ' · VKN ' + v('vkn') : v('fadsoyad') + ' · Bireysel') + ($('#farkli').checked ? ' · ayrı fatura adresi' : ' · teslimat adresine');
+  if (k === 4) return 'Standart kargo · ' + (ara() >= ESIK ? 'Ücretsiz' : para(KARGO));
+}
+const fatTip = () => $('input[name=ft]:checked').value;
+function git(k) {
+  $$('.stp').forEach((s) => { const n = +s.dataset.k; s.classList.toggle('on', n === k); if (n < k) { s.classList.add('done'); $('.sum1', s) && ($('.sum1', s).textContent = ozet(n)); } else s.classList.remove('done'); });
+  if (k === 3) { if (!v('fadsoyad')) $('[name=fadsoyad]').value = (v('tad') + ' ' + v('tsoyad')).trim(); $('#sameAddr').textContent = adresYaz('t'); }
+  if (k === 5) $('#review').innerHTML = [[1, 'İletişim'], [2, 'Teslimat'], [3, 'Fatura'], [4, 'Kargo']].map(([n, t]) => `<div><span>${t}</span>${esc(ozet(n))}<button data-git="${n}">Değiştir</button></div>`).join('');
+  const s = $(`.stp[data-k="${k}"]`); if (s.getBoundingClientRect().top < 0) s.scrollIntoView({ behavior: 'smooth' });
+}
+$$('.stp .nx').forEach((b) => b.onclick = () => { const s = b.closest('.stp'); if (dogrula(s)) git(+s.dataset.k + 1); });
+$$('.stp .ed').forEach((b) => b.onclick = () => git(+b.closest('.stp').dataset.k));
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-git]'); if (b) git(+b.dataset.git); });
+$$('input[name=ft]').forEach((r) => r.onchange = () => r.closest('.stp').dataset.t = r.value);
+$('#farkli').onchange = (e) => { $('#faddr').classList.toggle('on', e.target.checked); $('#sameAddr').style.display = e.target.checked ? 'none' : ''; };
+$$('input[name=od]').forEach((r) => r.onchange = () => $('#paybox').classList.toggle('eft', r.value === 'eft'));
+// Kart önizleme
+$('#kNo').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 16); e.target.value = d.replace(/(.{4})/g, '$1 ').trim(); $('#cNo').textContent = (d + '•'.repeat(16 - d.length)).replace(/(.{4})/g, '$1 ').trim(); $('#cBrand').textContent = /^4/.test(d) ? 'VISA' : /^5[1-5]|^2[2-7]/.test(d) ? 'Mastercard' : /^9792/.test(d) ? 'TROY' : ''; };
+$('#kAd').oninput = (e) => $('#cAd').textContent = e.target.value.toLocaleUpperCase('tr') || 'AD SOYAD';
+$('#kSkt').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; $('#cSkt').textContent = e.target.value || 'AA/YY'; };
+$('#onay').onchange = (e) => $('#payBtn').disabled = !e.target.checked;
+function tutar() {
+  const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;
+  $$('.oItems').forEach((el) => el.innerHTML = SEPET.map(([s, n]) => { const p = P(s); return `<div class="li"><span class="pi"><img src="${p.img}" alt=""><i>${n}</i></span><div class="nm">${esc(p.ad)}</div><span class="lt">${para(p.fiyat * n)}</span></div>`; }).join(''));
+  $('.oShip').innerHTML = kargoHtml(top);
+  $('.oAra').textContent = para(top);
+  $('.oKargo').innerHTML = $('.kgF').innerHTML = k ? para(k) : '<span class="free">Ücretsiz</span>';
+  $$('.gTop').forEach((el) => el.textContent = para(g));
+  $('.i1').textContent = para(g); $('.i3').textContent = '3 × ' + para(g / 3); $('.i6').textContent = '6 × ' + para(g / 6);
+  $('#payTx').textContent = para(g) + ' öde';
+}
+tutar();
+
 </script>
 </body>
 </html>

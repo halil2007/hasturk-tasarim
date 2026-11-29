@@ -438,45 +438,83 @@
   .df a.p { background: var(--g); color: #fff; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 
-  .ptitle { display: flex; align-items: baseline; gap: 12px; margin: 26px 0 18px; }
-  .ptitle h1 { margin: 0; font-size: 34px; color: var(--g-dd); }
-  .ptitle span { color: var(--muted); }
   .steps2 { display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); margin-top: 22px; }
   .steps2 b { color: var(--g); } .steps2 i { font-style: normal; color: #c9c2b2; }
+  .ptitle { display: flex; align-items: baseline; gap: 12px; margin: 18px 0 18px; }
+  .ptitle h1 { margin: 0; font-size: 34px; color: var(--g-dd); }
+  .ptitle span { color: var(--muted); }
+  .cartg { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 32px; align-items: start; }
   .cartg > div { min-width: 0; }
-  .cartg { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
-  .cl { border: 1px solid var(--line); border-radius: 20px; padding: 6px 22px; }
-  .cl .li { grid-template-columns: 96px 1fr 130px 110px; }
-  .cl .li .pi { width: 96px; height: 96px; }
-  .cl .li .rt { display: contents; }
-  .cl .li .st2 { justify-self: center; } .cl .li .lt { text-align: right; font-size: 16px; }
-  .cl .li .rm { grid-column: 2; justify-self: start; margin-top: -8px; }
-  .cl .hd { display: grid; grid-template-columns: 96px 1fr 130px 110px; gap: 12px; font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 14px 0 6px; border-bottom: 1px solid var(--line); }
+  .cl { border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .cl .hd, .row { display: grid; grid-template-columns: 100px minmax(0, 1fr) 132px 120px; gap: 18px; align-items: center; padding: 0 22px; }
+  .cl .hd { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; height: 46px; border-bottom: 1px solid var(--line); }
   .cl .hd span:nth-child(3) { text-align: center; } .cl .hd span:nth-child(4) { text-align: right; }
-  .sum { background: var(--cream); border-radius: 20px; padding: 22px; position: sticky; top: 140px; }
-  .sum h3 { margin: 0 0 14px; font-size: 18px; }
+  .row { padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid #f0ece2; }
+  .row:last-child { border-bottom: 0; }
+  .row .pi { width: 100px; height: 100px; background: var(--cream); border-radius: 14px; display: grid; place-items: center; padding: 6px; }
+  .row .pi { overflow: hidden; } .row .pi img { max-height: 88px; max-width: 100%; object-fit: contain; }
+  .row .br2 { font-size: 11.5px; color: var(--g-l); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .row .nm { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; margin: 2px 0 4px; }
+  .row .up { font-size: 13px; color: var(--muted); }
+  .row .acts2 { display: flex; gap: 14px; margin-top: 8px; }
+  .row .acts2 button { border: 0; background: none; padding: 0; font-size: 13px; color: #8f897b; display: inline-flex; gap: 5px; align-items: center; }
+  .row .acts2 button:hover { color: #c0392b; }
+  .row .acts2 svg { width: 15px; height: 15px; }
+  .row .st2 { justify-self: center; height: 40px; border-radius: 12px; }
+  .row .st2 button { width: 36px; height: 38px; }
+  .row .lt { text-align: right; font-weight: 700; font-size: 17px; color: var(--g-dd); }
+  .row .lt small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .below { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 14px; }
+  .below a { font-weight: 600; color: var(--g); }
+  .below button { border: 0; background: none; color: #8f897b; text-decoration: underline; font-size: 13.5px; }
+  .ship { margin-top: 0; }
+  .near { margin-top: 26px; }
+  .near h3 { margin: 0 0 4px; font-size: 18px; } .near p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .ng { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .nc { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 12px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; }
+  .nc img { width: 64px; height: 64px; object-fit: contain; background: var(--cream); border-radius: 10px; padding: 4px; }
+  .nc b { display: block; font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .nc .pp { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .nc .pp span { font-weight: 700; color: var(--g-dd); }
+  .nc .pp button { border: 1.5px solid var(--g); background: #fff; color: var(--g); border-radius: 9px; padding: 5px 10px; font-weight: 700; font-size: 13px; }
+  .nc .pp button:hover { background: var(--g); color: #fff; }
+  .sum { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; position: sticky; top: 150px; }
+  .sum h3 { margin: 0 0 12px; font-size: 18px; }
   .sum .r { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14.5px; }
-  .sum .r.t { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px; font-size: 16px; }
-  .sum .r.t b { font-size: 24px; color: var(--g-dd); }
-  .sum .free { color: var(--g); font-weight: 700; }
-  .coupon { display: flex; gap: 8px; margin: 12px 0 16px; }
-  .coupon input { flex: 1; min-width: 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; background: #fff; }
+  .sum .r.k small { display: block; color: var(--muted); font-size: 12px; }
+  .sum .r.t { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 14px; align-items: baseline; }
+  .sum .r.t span small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .sum .r.t b { font-size: 26px; color: var(--g-dd); }
+  .free { color: var(--g); font-weight: 700; }
+  .cpn { margin: 6px 0 4px; border: 0; }
+  .cpn summary::after { content: none; }
+  .cpn summary { list-style: none; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--g); padding: 6px 0 !important; }
+  .cpn summary::-webkit-details-marker { display: none; }
+  .coupon { display: flex; gap: 8px; margin: 6px 0 4px; }
+  .coupon input { flex: 1; min-width: 0; height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; }
   .coupon button { height: 44px; border: 1.5px solid var(--g); background: #fff; color: var(--g); border-radius: 12px; padding: 0 14px; font-weight: 700; }
-  .go2 { display: grid; place-items: center; height: 54px; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 16px; }
+  .go2 { display: flex; align-items: center; justify-content: center; gap: 8px; height: 56px; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 16.5px; margin-top: 16px; }
+  .go2 svg { width: 18px; height: 18px; }
   .go2:hover { background: var(--g-d); }
-  .cont { display: block; text-align: center; margin-top: 12px; font-weight: 600; color: var(--g); font-size: 14px; }
-  .safe { margin-top: 16px; display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
-  .safe span::before { content: "✓ "; color: var(--g); font-weight: 700; }
+  .wa4 { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 14px; border: 1.5px solid #bfe8cd; color: #128c4a; font-weight: 700; font-size: 14.5px; margin-top: 10px; }
+  .wa4 svg { width: 18px; height: 18px; }
+  .tl2 { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 13px; color: var(--muted); }
+  .tl2 div { display: flex; gap: 10px; align-items: center; } .tl2 svg { width: 18px; height: 18px; color: var(--g); flex: none; }
+  .pay { display: flex; gap: 6px; margin-top: 14px; justify-content: center; }
+  .pay span { border: 1px solid var(--line); color: #333; font-weight: 800; font-size: 11px; border-radius: 6px; padding: 4px 9px; }
+  .emptyc { text-align: center; padding: 60px 20px; border: 1px dashed var(--line); border-radius: 20px; }
+  .emptyc h2 { margin: 0 0 8px; color: var(--g-dd); } .emptyc p { color: var(--muted); margin: 0 0 20px; }
   .mob-go { display: none; }
-  @media (max-width: 1000px) { .cartg { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } }
+  @media (max-width: 1000px) { .cartg { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } .ng { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) {
     .ptitle h1 { font-size: 27px; }
-    .cl { padding: 4px 14px; border-radius: 16px; }
     .cl .hd { display: none; }
-    .cl .li { grid-template-columns: 72px 1fr auto; }
-    .cl .li .pi { width: 72px; height: 72px; }
-    .cl .li .rt { display: grid; }
-    .cl .li .rm { grid-column: auto; margin: 0; }
+    .row { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 12px; padding: 14px; }
+    .row .pi { width: 76px; height: 76px; grid-row: span 2; }
+    .row .st2 { justify-self: start; grid-column: 2; }
+    .row .lt { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; }
+    .row .acts2 { margin-top: 4px; }
+    .ng { grid-template-columns: 1fr; }
     .mob-go { display: flex; position: fixed; left: 0; right: 0; bottom: 58px; z-index: 29; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px; gap: 12px; align-items: center; justify-content: space-between; box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
     .mob-go b { font-size: 19px; color: var(--g-dd); display: block; } .mob-go small { color: var(--muted); font-size: 12px; }
     .mob-go a { height: 48px; padding: 0 22px; border-radius: 12px; background: var(--g); color: #fff; font-weight: 700; display: grid; place-items: center; }
@@ -524,28 +562,9 @@
 <main class="wrap">
   <div class="steps2"><b>1 Sepet</b><i>→</i><span>2 Teslimat ve fatura</span><i>→</i><span>3 Ödeme</span></div>
   <div class="ptitle"><h1 class="serif">Sepetim</h1><span id="pcount"></span></div>
-  <div class="cartg">
-    <div>
-      <div id="shipBox"></div>
-      <div class="cl"><div class="hd"><span></span><span>Ürün</span><span>Adet</span><span>Tutar</span></div><div id="lines"></div></div>
-    </div>
-    <aside class="sum">
-      <h3>Sipariş özeti</h3>
-      <div class="r"><span>Ara toplam</span><span id="sAra"></span></div>
-      <div class="r"><span>Kargo</span><span id="sKargo"></span></div>
-      <div class="coupon"><input placeholder="İndirim kodu" aria-label="İndirim kodu"><button>Uygula</button></div>
-      <div class="r t"><span>Toplam</span><b id="sTop"></b></div>
-      <a class="go2" href="tohumexpress-odeme.html">Ödemeye geç →</a>
-      <a class="cont" href="tohumexpress-ana-sayfa.html">← Alışverişe devam et</a>
-      <div class="safe"><span>256 bit SSL ile güvenli ödeme</span><span>975 TL üzeri ücretsiz kargo</span><span>Kurumsal fatura seçeneği</span></div>
-    </aside>
-  </div>
-  <section class="blk">
-    <div class="head"><div><span class="eyb">Ücretsiz kargoya yaklaşın</span><h2 class="serif">Sepetinize uygun ürünler</h2></div></div>
-    <div class="rail" id="oneri"></div>
-  </section>
+  <div id="cartArea"></div>
 </main>
-<div class="mob-go"><div><b id="mTop"></b><small>KDV dahil</small></div><a href="tohumexpress-odeme.html">Ödemeye geç →</a></div>
+<div class="mob-go"><div><b class="gTop"></b><small>KDV dahil</small></div><a href="tohumexpress-odeme.html">Ödemeye geç →</a></div>
 <footer>
   <div class="fnews"><div class="wrap">
     <div><h3 class="serif">Ekim zamanı geldiğinde haber verelim</h3><p>Ayda bir e-posta: o ay ne ekilir, yeni gelen tohumlar.</p></div>
@@ -558,7 +577,7 @@
     <div><h4>Bilgilendirme</h4><ul><li><a href="#">Gizlilik ve Çerez Politikası</a></li><li><a href="#">Mesafeli Satış Sözleşmesi</a></li><li><a href="#">Teslimat ve İade Koşulları</a></li><li><a href="#">Hesabım / Siparişlerim</a></li></ul></div>
     <div><h4>İletişim</h4><ul class="ct">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0505 118 29 29 · 0212 461 00 91</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0553 727 29 29 · 0505 118 29 29</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@hasturkgubre.com.tr</li>
     </ul></div>
   </div>
@@ -647,16 +666,44 @@ let ciz = () => { sayac(); cekmece(); };
 function ac(mesaj) { const a = document.querySelector('.added'); if (a) a.style.display = mesaj ? 'flex' : 'none'; document.body.classList.add('dopen'); }
 function kapat() { document.body.classList.remove('dopen'); }
 
+const ONERI2 = ['hasturk-sivi-solucan-gubresi', 'hg-bol-verimli-sebze-topragi', 'altinvadi-cherry-domates-tohumu-5-gr', 'arzuman-lavanta-tohumu-100-adet', 'altinvadi-salatalik-tohumu-sirik-f1-5-gr', 'hg-cilek-topragi', 'arzuman-nane-tohumu'];
+function satirB(s, n) {
+  const p = P(s);
+  return `<div class="row"><a class="pi" href="#"><img src="${p.img}" alt=""></a>
+  <div><span class="br2">${esc(p.marka)}</span><a class="nm" href="#">${esc(p.ad)}</a><span class="up">Birim fiyat: ${para(p.fiyat)}</span>
+  <div class="acts2"><button data-s="${s}" data-d="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> Kaldır</button></div></div>
+  <span class="st2"><button data-s="${s}" data-d="-1" aria-label="Azalt">−</button><span>${n}</span><button data-s="${s}" data-d="1" aria-label="Arttır">+</button></span>
+  <span class="lt">${para(p.fiyat * n)}${n > 1 ? `<small>${n} × ${para(p.fiyat)}</small>` : ''}</span></div>`;
+}
 function sayfa() {
-  const top = ara(), k = SEPET.length && top < ESIK ? KARGO : 0;
-  document.getElementById('pcount').textContent = adet() + ' ürün';
-  document.getElementById('shipBox').innerHTML = kargoHtml(top);
-  document.getElementById('lines').innerHTML = SEPET.map(([s, n]) => satir(s, n)).join('') || '<p class="empty">Sepetiniz boş.</p>';
-  document.getElementById('sAra').textContent = para(top);
-  document.getElementById('sKargo').innerHTML = k ? para(k) : '<span class="free">Ücretsiz</span>';
-  document.getElementById('sTop').textContent = document.getElementById('mTop').textContent = para(top + k);
-  sira('oneri', ['hasturk-sivi-solucan-gubresi', 'hg-bol-verimli-sebze-topragi', 'altinvadi-cherry-domates-tohumu-5-gr', 'arzuman-lavanta-tohumu-100-adet', 'altinvadi-salatalik-tohumu-sirik-f1-5-gr'].filter((s) => !SEPET.some((x) => x[0] === s)));
-  document.querySelectorAll('#oneri .add').forEach((b) => { const s = b.closest('a').getAttribute('href').slice(1); b.dataset.s = s; b.dataset.d = 1; });
+  const top = ara(), k = SEPET.length && top < ESIK ? KARGO : 0, kalan = ESIK - top;
+  document.getElementById('pcount').textContent = SEPET.length ? adet() + ' ürün' : '';
+  document.querySelectorAll('.gTop').forEach((e) => e.textContent = para(top + k));
+  document.querySelector('.mob-go').style.visibility = SEPET.length ? '' : 'hidden';
+  if (!SEPET.length) { document.getElementById('cartArea').innerHTML = `<div class="emptyc"><h2 class="serif">Sepetiniz boş</h2><p>Bu ay ekebileceğiniz tohumlara göz atın.</p><a class="btn pri" href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir? →</a></div>`; return; }
+  const on = ONERI2.filter((s) => URUN[s] && !SEPET.some((x) => x[0] === s)).sort((a, b) => kalan > 0 ? Math.abs(URUN[a][2] - kalan) - Math.abs(URUN[b][2] - kalan) : 0).slice(0, 3);
+  document.getElementById('cartArea').innerHTML = `<div class="cartg"><div>
+    ${kargoHtml(top)}
+    <div class="cl"><div class="hd"><span></span><span>Ürün</span><span>Adet</span><span>Tutar</span></div>${SEPET.map(([s, n]) => satirB(s, n)).join('')}</div>
+    <div class="below"><a href="tohumexpress-ana-sayfa.html">← Alışverişe devam et</a><button onclick="SEPET=[];kaydet();ciz()">Sepeti boşalt</button></div>
+    <div class="near"><h3>${kalan > 0 ? 'Ücretsiz kargoya yaklaştıranlar' : 'Bunlar da işinize yarayabilir'}</h3><p>${kalan > 0 ? `${para(kalan)}'lik daha ürün eklerseniz kargo ücretsiz.` : 'Tohumla birlikte en çok alınanlar.'}</p>
+    <div class="ng">${on.map((s) => { const p = P(s); return `<div class="nc"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><div class="pp"><span>${para(p.fiyat)}</span><button data-s="${s}" data-d="1">+ Ekle</button></div></div></div>`; }).join('')}</div></div>
+  </div>
+  <aside class="sum">
+    <h3>Sipariş özeti</h3>
+    <div class="r"><span>Ürünler (${adet()})</span><span>${para(top)}</span></div>
+    <div class="r k"><span>Kargo${kalan > 0 ? `<small>${para(kalan)} daha ekleyin, ücretsiz olsun</small>` : ''}</span><span>${k ? para(k) : '<span class="free">Ücretsiz</span>'}</span></div>
+    <details class="cpn"><summary>+ İndirim kodu ekle</summary><div class="coupon"><input placeholder="İndirim kodu" aria-label="İndirim kodu"><button>Uygula</button></div></details>
+    <div class="r t"><span>Toplam<small>KDV dahil</small></span><b>${para(top + k)}</b></div>
+    <a class="go2" href="tohumexpress-odeme.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Güvenli ödemeye geç</a>
+    <a class="wa4" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg> WhatsApp ile sipariş ver</a>
+    <div class="tl2">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 256 bit SSL ile güvenli ödeme, 3D Secure onayı</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg> Tek çekim ya da taksit; havale/EFT</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> Bireysel ya da kurumsal fatura</div>
+    </div>
+    <div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>
+  </aside></div>`;
 }
 ciz = () => { sayac(); sayfa(); };
 ciz();
