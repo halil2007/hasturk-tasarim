@@ -80,7 +80,8 @@ async function siteHaritasiUrller(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'], A = 'https://tohumexpress.com';
-  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
+  const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`);
+  const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-')).map((k) => A + '/blog/' + k.slice(19, -5))];
   return L;
 }
 async function siteHaritasi(env) {
@@ -170,7 +171,18 @@ async function isle(req, env, ctx) {
     { const ka = p.match(/^\/tohumexpress-([a-z-]+)\.html$/); if (ka && KURUM.includes(ka[1]) && env.SIPARIS) { const kv = await env.SIPARIS.get('sayfa:' + ka[1]); if (kv) govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + kv + '<!--/SAYFA-->'); } }
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
     if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {
-      const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', km = KAT_METIN[kk];
+      const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', altAd = url.searchParams.get('alt') || '';
+      const AM = typeof ALT_METIN === 'undefined' ? {} : ALT_METIN, am = kk && altAd && Object.hasOwn(AM, kk + '|' + altAd) ? AM[kk + '|' + altAd] : null;
+      const km = am || (kk && Object.hasOwn(AM, kk + '|') ? AM[kk + '|'] : KAT_METIN[kk]);
+      if (kk && KAT_METIN[kk]) { // kanonik adres: kategori (ve metni olan alt kategori); filtre/sayfa parametreleri hariç
+        const kan = 'https://tohumexpress.com/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');
+        govde = govde.replace('</head>', '<link rel="canonical" href="' + kan.replace(/&/g, '&amp;') + '">\n</head>');
+      }
+      if (am) { // alt kategori sayfası: başlık, açıklama, H1 ve giriş sunucuda
+        const e0 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e0(am.metab) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e0(am.meta) + '">').replace(/<h1 id="kH">[^<]*<\/h1>/, '<h1 id="kH">' + e0(am.h1) + '</h1>');
+        govde = govde.replace('</body>', '<script>window.ALT_SAYFA=' + JSON.stringify({ h1: am.h1, giris: am.giris, baslik: am.metab + ' | Tohum Express', meta: am.meta }).replace(/</g, '\\u003c') + ';(function(){var A=window.ALT_SAYFA,u=function(){var h=document.getElementById("kH"),p=document.getElementById("kP");if(h)h.textContent=A.h1;if(p)p.textContent=A.giris;document.title=A.baslik;var m=document.querySelector("meta[name=description]");if(m)m.setAttribute("content",A.meta);};if(document.readyState!=="loading")setTimeout(u,0);else addEventListener("DOMContentLoaded",function(){setTimeout(u,0);});})();</script>\n</body>');
+      }
       if (km) {
         const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
         const sss = (km.sss || []).map((x) => `<details><summary>${e(x.soru)}</summary><p>${e(x.cevap)}</p></details>`).join('');
