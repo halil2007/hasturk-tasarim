@@ -360,7 +360,7 @@
    <div class="sep">SATIŞ</div>
    <a href="#siparisler" data-v="siparisler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Siparişler<span class="bd b" id="bdYeni">4</span></a>
    <a href="#manuel" data-v="manuel" class="sub">Manuel sipariş</a>
-   <a href="#iadeler" data-v="iadeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>İadeler<span class="bd">2</span></a>
+   <a href="#iadeler" data-v="iadeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>İadeler<span class="bd" id="bdIade">0</span></a>
    <div class="sep">ÜRÜNLER</div>
    <a href="#urunler" data-v="urunler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Ürünler<span class="bd o" id="bdUrun">0</span></a>
    <a href="#urun-ekle" data-v="urun-ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Ürün ekle</a>
@@ -390,18 +390,13 @@
     <div class="rngs"><button class="chip">Bugün</button><button class="chip">7 gün</button><button class="chip">Bu ay</button><button class="chip on">30 gün</button></div></div>
    <div class="stat5">
     <a class="st" href="#siparisler"><div class="r1"><span class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><b id="sYeni">4</b></div><span>Yeni sipariş</span></a>
-    <a class="st" href="#siparisler"><div class="r1"><span class="ic or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/></svg></span><b>11</b></div><span>Hazırlanacak</span></a>
-    <a class="st" href="#siparisler"><div class="r1"><span class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg></span><b>2</b></div><span>Gecikme riski</span></a>
+    <a class="st" href="#siparisler"><div class="r1"><span class="ic or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/></svg></span><b id="sHaz">0</b></div><span>Hazırlanacak</span></a>
+    <a class="st" href="#siparisler"><div class="r1"><span class="ic red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg></span><b id="sGec">0</b></div><span>2 günü geçen bekleyen</span></a>
     <a class="st" href="#urunler"><div class="r1"><span class="ic vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><b id="sStok">0</b></div><span>Stokta olmayan ürün</span></a>
-    <a class="st" href="#iadeler"><div class="r1"><span class="ic gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><b>2</b></div><span>İade talebi</span></a>
+    <a class="st" href="#iadeler"><div class="r1"><span class="ic gr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><b id="sIade">0</b></div><span>İade</span></a>
    </div>
-   <div class="kpi4">
-    <div class="kp"><span class="l">Toplam ciro</span><div class="v">₺327.310</div><span class="delta up">%17,5</span> <small>önceki ₺278.570</small></div>
-    <div class="kp"><span class="l">Sipariş adedi</span><div class="v">535</div><span class="delta up">%12,4</span> <small>önceki 476</small></div>
-    <div class="kp"><span class="l">Ortalama sepet</span><div class="v">₺612</div><span class="delta up">%4,1</span> <small>önceki ₺588</small></div>
-    <div class="kp"><span class="l">Kargo bilgisi bekleyen</span><div class="v">13</div><small>Takip numarası entegrasyondan gelince “Kargoda” olur</small></div>
-   </div>
-   <div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Kasım ayında ekilen 9 tohumdan 2'si stokta yok</b><p>Ispanak ve bezelye tohumu aramaları arttı; stok eklerseniz “Bu ay ne ekilir?” bölümünde öne çıkacaklar.</p></div><a class="btn" href="#urunler">Ürünlere git ›</a></div>
+   <div class="kpi4" id="gKpi"></div>
+   
    <div class="ord2">
     <div class="card" style="padding:0"><div style="display:flex;align-items:center;gap:10px;padding:14px 16px;flex-wrap:wrap"><b style="font-size:17px">Siparişler</b><div class="tabs" id="gTabs"></div><a class="btn" href="#siparisler" style="margin-left:auto">Tümü ›</a></div><table class="t" id="gOrders"></table></div>
     <div class="card odet" id="gDet"></div>
@@ -455,8 +450,8 @@
    <div id="ot-yor" style="display:none"><div class="card">Yorum isteği e-postası ve onay ayarları <a href="#yorumlar" style="color:var(--p);font-weight:600">Yorumlar</a> sayfasındadır. Teslim edildi bildiriminden sonra ayarladığınız gün sayısı kadar beklenir ve “Yorum yap” e-postası gider.</div></div>
   </section>
   <!-- ================= ANALİZLER ================= -->
-  <section id="v-analiz">
-   <div class="top"><h1>Analizler <span class="demo">Örnek veri</span></h1><span class="upd">Bugün 12:03'te güncellendi</span>
+  <div hidden aria-hidden="true" id="v-analiz-eski"><section>
+   <div class="top"><h1>Analizler </h1><span class="upd">Bugün 12:03'te güncellendi</span>
     <div class="r"><button class="btn">Dışa aktar</button><button class="btn pri">+ Özel rapor</button></div></div>
    <div class="filters" id="rng">
     <button class="chip" data-d="1">Bugün</button><button class="chip" data-d="7">Son 7 gün</button><button class="chip on" data-d="30">Son 30 gün</button><button class="chip" data-d="90">Son 90 gün</button>
@@ -503,24 +498,42 @@
     <div class="card"><div class="hd"><h3>Yeni ve geri dönen müşteri</h3></div><div class="bars" id="cust"></div></div>
     <div class="card"><div class="hd"><h3>Ortalama sipariş değeri</h3><div class="big" id="aovTot"></div></div><div class="chart" id="aovChart"></div></div>
    </div>
+  </section></div>
+  <section id="v-analiz"><!-- ANALIZ_GERCEK -->
+   <div class="top"><h1>Analizler</h1><div class="r"><select class="chip" id="anG"><option value="7">Son 7 gün</option><option value="30" selected>Son 30 gün</option><option value="90">Son 90 gün</option><option value="3650">Tümü</option></select></div></div>
+   <div class="grid kpis" id="anK"></div>
+   <div class="card" style="margin-top:14px"><div class="hd"><h3>Günlük satış <small>iptal ve iadeler hariç, kargo dahil</small></h3></div><div id="anGrafik"></div></div>
+   <div class="grid g22" style="margin-top:14px"><div class="card"><div class="hd"><h3>En çok satan ürünler</h3></div><table class="t" id="anUrun"></table></div><div class="card"><div class="hd"><h3>Şehirler</h3></div><table class="t" id="anIl"></table></div></div>
+   <div class="grid g22" style="margin-top:14px"><div class="card"><div class="hd"><h3>Ödeme yöntemi</h3></div><table class="t" id="anOde"></table></div><div class="card"><div class="hd"><h3>Sipariş durumları</h3></div><table class="t" id="anDur"></table></div></div>
+   <div class="card" style="margin-top:14px"><div class="hd"><h3>Ziyaretçi ve trafik</h3></div><p style="margin:0;color:var(--muted)">Ziyaretçi sayısı, trafik kaynakları, cihaz ve sayfa görüntülemeleri Google Analytics'te (ölçüm kimliği G-VXNYPX0TR6) toplanır. <a href="https://analytics.google.com/" target="_blank" rel="noopener" style="color:var(--g);font-weight:700">Google Analytics'i aç ↗</a></p></div>
   </section>
 
   <!-- ================= RAPORLAR ================= -->
-  <section id="v-raporlar">
+  <div hidden aria-hidden="true" id="v-raporlar-eski"><section>
    <div class="top"><h1>Raporlar</h1><div class="r"><button class="btn pri">+ Yeni rapor</button></div></div>
    <div class="filters" id="repCats"></div>
    <label class="rep-search">⌕<input id="repQ" placeholder="Raporlarda ara"></label>
    <div class="card" style="padding:0"><table class="t" id="repList"></table></div>
+  </section></div>
+  <section id="v-raporlar">
+   <div class="top"><h1>Raporlar</h1></div>
+   <p style="color:var(--muted);margin:0 0 12px">Raporlar gerçek siparişlerden hazırlanır ve Excel'de açılabilen CSV olarak indirilir.</p>
+   <div class="card" style="padding:0"><table class="t" id="rpL"></table></div>
   </section>
 
   <!-- ================= CANLI ================= -->
-  <section id="v-canli">
-   <div class="top"><h1>Canlı görünüm <span class="demo">Örnek veri</span></h1><span class="upd">● Az önce</span></div>
+  <div hidden aria-hidden="true" id="v-canli-eski"><section>
+   <div class="top"><h1>Canlı görünüm </h1><span class="upd">● Az önce</span></div>
    <div class="grid kpis" id="liveK"></div>
    <div class="grid g22">
     <div class="card"><div class="hd"><h3>Şu an sitede ne yapıyorlar?</h3></div><div class="fun" id="liveF"></div></div>
     <div class="card"><div class="hd"><h3>Şu an en çok bakılan sayfalar</h3></div><table class="t" id="livePages"></table></div>
    </div>
+  </section></div>
+  <section id="v-canli">
+   <div class="top"><h1>Canlı görünüm</h1></div>
+   <div class="card"><p style="margin:0 0 10px">Sitede şu an kaç kişinin olduğunu ve hangi sayfalara baktıklarını Google Analytics'in <b>Gerçek zamanlı</b> raporunda görebilirsiniz.</p><a class="btn pri" href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics › Gerçek zamanlı ↗</a></div>
+   <div class="card" style="margin-top:14px"><div class="hd"><h3>Bugünkü siparişler</h3></div><table class="t" id="cnBugun"></table></div>
   </section>
 
   <!-- ================= ÜRÜNLER ================= -->
@@ -1147,7 +1160,7 @@ function gDraw() {
   const L = SIPARIS.filter((o) => gTab === 'all' ? o.dur !== 'tes' && o.dur !== 'ipt' : o.dur === gTab).slice(0, 6);
   $('#gOrders').innerHTML = '<tr><th>Sipariş</th><th>Müşteri</th><th class="num">Tutar</th><th>Durum</th></tr>' + L.map((o) => satir(o, 1)).join('');
   const o = L[0]; if (!o) return; const m = MUSTERI[o.m];
-  $('#gDet').innerHTML = `<div style="display:flex;justify-content:space-between"><b style="font-size:17px">Sipariş ${o.no}</b><span class="st-b ${o.dur}">${DUR.find((d) => d[0] === o.dur)[1]}</span></div>${adim(o)}<p style="color:var(--muted);margin:6px 0 0">${o.urun.length} ürün · 1 paket · ${esc(m.ad)} ${siraEt(o.sira)}</p><dl class="kv"><dt>Teslimat</dt><dd>${m.il}</dd><dt>Fatura</dt><dd>${m.k ? 'Kurumsal' : 'Bireysel'}</dd><dt>Tutar</dt><dd><b>${tl(o.tutar + o.kargo, 2)}</b> · ${o.ode}</dd></dl><div style="display:flex;gap:8px;margin-top:14px"><button class="act" onclick="sipDet('${o.no}')">Ayrıntı</button><button class="act gh" onclick="sipDet('${o.no}')">İşleme al</button></div>`;
+  $('#gDet').innerHTML = `<div style="display:flex;justify-content:space-between"><b style="font-size:17px">Sipariş ${o.no}</b><span class="st-b ${o.dur}">${DUR.find((d) => d[0] === o.dur)[1]}</span></div>${adim(o)}<p style="color:var(--muted);margin:6px 0 0">${o.urun.length} ürün · 1 paket · ${esc(m.ad)} ${siraEt(o.sira)}</p><dl class="kv"><dt>Teslimat</dt><dd>${m.il}</dd><dt>Fatura</dt><dd>${m.k ? 'Kurumsal' : 'Bireysel'}</dd><dt>Tutar</dt><dd><b>${tl(o.tutar + o.kargo, 2)}</b> · ${o.ode}</dd></dl><div style="display:flex;gap:8px;margin-top:14px"><button class="act" onclick="sipDet('${o.no}')">Ayrıntı</button><button class="act gh">İşleme al</button></div>`;
 }
 $('#gTabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { gTab = b.dataset.k; gDraw(); } };
 gDraw();
@@ -1224,6 +1237,105 @@ $('#stfList').innerHTML = '<tr><th>Personel</th><th>Rol</th><th>Son giriş</th><
 const BASLIK = { genel: 'Genel Bakış', siparisler: 'Siparişler', iadeler: 'İadeler', urunler: 'Ürünler', 'urun-ekle': 'Yeni ürün', kategoriler: 'Kategoriler', musteriler: 'Müşteriler', otomasyon: 'Bildirimler ve otomasyonlar', manuel: 'Manuel sipariş', yorumlar: 'Yorumlar', analiz: 'Analizler', raporlar: 'Raporlar', canli: 'Canlı görünüm', api: 'API ve entegrasyonlar', ayarlar: 'Ayarlar' };
 function go() { kapat(); const v = (location.hash || '#genel').slice(1); $('#pTitle').textContent = BASLIK[v] || ''; document.querySelectorAll('.views > section').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v)); document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v)); scrollTo(0, 0); }
 addEventListener('hashchange', go); go();
+
+  // Genel bakış: son 30 gün ve önceki 30 gün (gerçek siparişler)
+  (function () {
+    const G0 = (window.GERCEK && window.GERCEK.siparisler) || [], gec = (o) => !['iptal', 'iade'].includes(o.status), simdi = Date.now();
+    const ara = (a, b) => G0.filter((o) => { const t = Date.parse(o.created_at); return t >= simdi - a * 864e5 && t < simdi - b * 864e5 && gec(o); });
+    const B = ara(30, 0), O = ara(60, 30), ct = (L) => L.reduce((t, o) => t + o.total, 0), tl0 = (n) => '₺' + Math.round(n).toLocaleString('tr-TR');
+    const fark = (a, b) => b ? `<span class="delta ${a >= b ? 'up' : 'down'}">%${Math.abs((a - b) / b * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</span> <small>önceki 30 gün ${typeof b === 'number' && b > 999 ? tl0(b) : b}</small>` : '<small>son 30 gün</small>';
+    const kb = G0.filter((o) => o.status === 'hazirlaniyor' && !o.shipment).length;
+    const el = document.getElementById('gKpi'); if (el) el.innerHTML = `<div class="kp"><span class="l">Toplam ciro</span><div class="v">${tl0(ct(B))}</div>${fark(ct(B), ct(O))}</div><div class="kp"><span class="l">Sipariş adedi</span><div class="v">${B.length}</div>${fark(B.length, O.length)}</div><div class="kp"><span class="l">Ortalama sepet</span><div class="v">${tl0(B.length ? ct(B) / B.length : 0)}</div><small>son 30 gün</small></div><div class="kp"><span class="l">Kargo bilgisi bekleyen</span><div class="v">${kb}</div><small>Hazırlanıyor durumunda, takip numarası girilmemiş</small></div>`;
+    const yaz = (id, v) => { const x = document.getElementById(id); if (x) x.textContent = v; };
+    yaz('sHaz', G0.filter((o) => o.status === 'hazirlaniyor').length);
+    yaz('sGec', G0.filter((o) => ['yeni', 'odeme_bekleniyor', 'hazirlaniyor'].includes(o.status) && simdi - Date.parse(o.created_at) > 2 * 864e5).length);
+    const ia = G0.filter((o) => o.status === 'iade' || o.items.some((x) => x.returned_quantity)).length; yaz('sIade', ia); yaz('bdIade', ia);
+  })();
+
+// ---------- ANALIZ_GERCEK: gerçek siparişlerden analiz ve raporlar ----------
+(function () {
+  const G = (window.GERCEK && window.GERCEK.siparisler) || [], gecer = (o) => !['iptal', 'iade'].includes(o.status);
+  const para = (n) => (n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' TL';
+  const bos = (n, t) => `<tr><td colspan="${n}" style="padding:20px;text-align:center;color:var(--muted)">${t || 'Henüz sipariş yok.'}</td></tr>`;
+  function ciz() {
+    const gun = +document.getElementById('anG').value, sinir = Date.now() - gun * 864e5;
+    const L = G.filter((o) => new Date(o.created_at) >= sinir), S = L.filter(gecer);
+    const ciro = S.reduce((t, o) => t + o.total, 0), mus = new Set(S.map((o) => o.customer.phone || o.customer.name)).size;
+    document.getElementById('anK').innerHTML = [['Ciro', para(ciro)], ['Sipariş', S.length], ['Ortalama sepet', para(S.length ? ciro / S.length : 0)], ['Müşteri', mus]].map(([a, b]) => `<div class="card kpi"><small style="color:var(--muted)">${a}</small><b style="display:block;font-size:24px;margin-top:4px">${b}</b></div>`).join('');
+    const gunler = Math.min(gun, 90), G2 = [];
+    for (let i = gunler - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5), k = d.toISOString().slice(0, 10); G2.push([k, S.filter((o) => o.created_at.slice(0, 10) === k).reduce((t, o) => t + o.total, 0)]); }
+    const mx = Math.max(1, ...G2.map((x) => x[1]));
+    document.getElementById('anGrafik').innerHTML = S.length ? `<div style="display:flex;align-items:flex-end;gap:2px;height:160px;padding-top:10px">${G2.map(([k, v]) => `<div title="${k}: ${para(v)}" style="flex:1;background:${v ? 'var(--g)' : '#e9ede8'};height:${Math.max(2, v / mx * 100)}%;border-radius:3px 3px 0 0"></div>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px"><span>${G2[0][0]}</span><span>${G2[G2.length - 1][0]}</span></div>` : '<p style="color:var(--muted);margin:0">Bu dönemde sipariş yok.</p>';
+    const U = {}; S.forEach((o) => o.items.forEach((x) => { const k = x.product_name; U[k] = U[k] || [0, 0]; U[k][0] += x.quantity - (x.cancelled_quantity || 0) - (x.returned_quantity || 0); U[k][1] += x.line_total; }));
+    const UL = Object.entries(U).sort((a, b) => b[1][0] - a[1][0]).slice(0, 10);
+    document.getElementById('anUrun').innerHTML = '<tr><th>Ürün</th><th class="num">Adet</th><th class="num">Tutar</th></tr>' + (UL.map(([a, [n, t]]) => `<tr><td>${esc(a)}</td><td class="num">${n}</td><td class="num">${para(t)}</td></tr>`).join('') || bos(3));
+    const grup = (f) => { const M = {}; S.forEach((o) => { const k = f(o) || '—'; M[k] = M[k] || [0, 0]; M[k][0]++; M[k][1] += o.total; }); return Object.entries(M).sort((a, b) => b[1][0] - a[1][0]); };
+    const tablo = (id, bas, L2) => document.getElementById(id).innerHTML = `<tr><th>${bas}</th><th class="num">Sipariş</th><th class="num">Tutar</th></tr>` + (L2.map(([a, [n, t]]) => `<tr><td>${esc(a)}</td><td class="num">${n}</td><td class="num">${para(t)}</td></tr>`).join('') || bos(3));
+    tablo('anIl', 'Şehir', grup((o) => o.shipping_address && o.shipping_address.city).slice(0, 10));
+    tablo('anOde', 'Ödeme', grup((o) => o.payment_method === 'card' ? 'Kart' : 'Havale / EFT'));
+    const DA = { yeni: 'Yeni', odeme_bekleniyor: 'Ödeme bekleniyor', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim_edildi: 'Teslim edildi', iptal: 'İptal', iade: 'İade' };
+    const D = {}; L.forEach((o) => { D[o.status] = (D[o.status] || 0) + 1; });
+    document.getElementById('anDur').innerHTML = '<tr><th>Durum</th><th class="num">Sipariş</th></tr>' + (Object.entries(D).map(([k, n]) => `<tr><td>${DA[k] || k}</td><td class="num">${n}</td></tr>`).join('') || bos(2));
+  }
+  document.getElementById('anG').onchange = ciz; ciz();
+  // Raporlar: CSV indirme
+  const csv = (ad, bas, satirlar) => { const k = (x) => '"' + String(x ?? '').replace(/"/g, '""') + '"'; const b = new Blob(['﻿' + [bas, ...satirlar].map((r) => r.map(k).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ad + '.csv'; a.click(); };
+  const RP = [
+    ['Sipariş listesi', 'Her sipariş bir satır: tarih, müşteri, şehir, tutar, ödeme, durum', () => csv('siparisler', ['Sipariş no', 'Tarih', 'Müşteri', 'Telefon', 'E-posta', 'Şehir', 'İlçe', 'Ara toplam', 'Kargo', 'Toplam', 'Ödeme', 'Durum'], G.map((o) => [o.order_no, o.created_at.replace('T', ' ').slice(0, 16), o.customer.name, o.customer.phone, o.customer.email, o.shipping_address.city, o.shipping_address.district, o.subtotal, o.shipping_fee, o.total, o.payment_method === 'card' ? 'Kart' : 'Havale/EFT', o.status]))],
+    ['Sipariş kalemleri', 'Her ürün satırı: sipariş no, ürün, seçenek, SKU, barkod, adet, tutar', () => csv('siparis-kalemleri', ['Sipariş no', 'Tarih', 'Ürün', 'Seçenek', 'SKU', 'Barkod', 'Adet', 'Birim fiyat', 'Tutar', 'İptal', 'İade'], G.flatMap((o) => o.items.map((x) => [o.order_no, o.created_at.slice(0, 10), x.product_name, x.variant_name, x.sku, x.barcode, x.quantity, x.unit_price, x.line_total, x.cancelled_quantity, x.returned_quantity])))],
+    ['Ürün satış raporu', 'Ürün bazında satılan adet ve tutar (iptal/iade hariç)', () => { const U = {}; G.filter(gecer).forEach((o) => o.items.forEach((x) => { const k = x.product_name + (x.variant_name ? ' – ' + x.variant_name : ''); U[k] = U[k] || [x.sku, 0, 0]; U[k][1] += x.quantity - (x.cancelled_quantity || 0) - (x.returned_quantity || 0); U[k][2] += x.line_total; })); csv('urun-satis', ['Ürün', 'SKU', 'Adet', 'Tutar'], Object.entries(U).sort((a, b) => b[1][1] - a[1][1]).map(([a, [k, n, t]]) => [a, k, n, t])); }],
+    ['Müşteri listesi', 'Sipariş veren müşteriler: sipariş sayısı ve toplam harcama', () => { const M = {}; G.forEach((o) => { const k = o.customer.phone || o.customer.name; M[k] = M[k] || [o.customer.name, o.customer.phone, o.customer.email, o.shipping_address.city, 0, 0, o.created_at]; M[k][4]++; if (gecer(o)) M[k][5] += o.total; if (o.created_at > M[k][6]) M[k][6] = o.created_at; }); csv('musteriler', ['Ad', 'Telefon', 'E-posta', 'Şehir', 'Sipariş', 'Toplam harcama', 'Son sipariş'], Object.values(M).map((m) => [...m.slice(0, 6), m[6].slice(0, 10)])); }],
+  ];
+  document.getElementById('rpL').innerHTML = '<tr><th>Rapor</th><th>İçerik</th><th></th></tr>' + RP.map(([a, b], i) => `<tr><td><b>${a}</b></td><td style="color:var(--muted)">${b}</td><td class="num"><button class="btn" data-rp="${i}" ${G.length ? '' : 'disabled title="Henüz sipariş yok"'}>CSV indir</button></td></tr>`).join('');
+  document.getElementById('rpL').onclick = (e) => { const b = e.target.closest('[data-rp]'); if (b) RP[+b.dataset.rp][2](); };
+  const bugun = new Date().toISOString().slice(0, 10), B = G.filter((o) => o.created_at.slice(0, 10) === bugun);
+  document.getElementById('cnBugun').innerHTML = '<tr><th>Sipariş</th><th>Saat</th><th>Müşteri</th><th class="num">Tutar</th></tr>' + (B.map((o) => `<tr><td>#${o.order_no}</td><td>${new Date(o.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</td><td>${esc(o.customer.name)}</td><td class="num">${para(o.total)}</td></tr>`).join('') || bos(4, 'Bugün henüz sipariş yok.'));
+})();
+
+// ---------- SIPARIS_ISLEM: gerçek siparişte işlemler ----------
+(function () {
+  const DA = [['yeni', 'Yeni'], ['odeme_bekleniyor', 'Ödeme bekleniyor'], ['hazirlaniyor', 'Hazırlanıyor'], ['kargoda', 'Kargoda'], ['teslim_edildi', 'Teslim edildi'], ['iptal', 'İptal'], ['iade', 'İade']];
+  const DM = { yeni: 'yeni', odeme_bekleniyor: 'yeni', hazirlaniyor: 'haz', kargoda: 'kar', teslim_edildi: 'tes', iptal: 'ipt', iade: 'ipt' };
+  const para = (n) => (n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const bul = (no) => SIPARIS.find((o) => o.no === no || o.no === '#' + String(no).replace('#', ''));
+  const api = async (no, b) => { const r = await fetch('/api/v1/orders/' + no, { method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || ('HTTP ' + r.status)); return d.data; };
+  const guncelle = (o, g) => { o.ham = g; o.dur = DM[g.status] || 'yeni'; o.kar = (g.shipment && g.shipment.carrier) || ''; const L = window.GERCEK.siparisler, i = L.findIndex((x) => x.order_no === g.order_no); if (i >= 0) L[i] = g; try { oDraw(); } catch (e) {} try { gDraw(); } catch (e) {} try { $('#bdYeni').textContent = $('#sYeni').textContent = SIPARIS.filter((x) => x.dur === 'yeni').length; } catch (e) {} };
+  window.sipIsle = async (no, b, dugme) => { const o = bul(no); if (!o) return; if (dugme) { dugme.disabled = true; dugme.textContent = 'Kaydediliyor…'; } try { guncelle(o, await api(o.ham.order_no, b)); if (document.getElementById('drw').classList.contains('on')) sipDet(o.no); } catch (e) { alert('Kaydedilemedi: ' + e.message); if (dugme) { dugme.disabled = false; dugme.textContent = 'Tekrar dene'; } } };
+  window.sipDet = function (no) {
+    const o = bul(no); if (!o || !o.ham) return; const g = o.ham, a = g.shipping_address || {}, f = g.invoice || {}, fa = f.address || {};
+    const adres = (x) => [x.name, x.address, x.neighbourhood, [x.district, x.city].filter(Boolean).join(' / '), x.postal_code, x.phone].filter(Boolean).map(esc).join('<br>');
+    const fiDur = DA.find((d) => d[0] === g.status);
+    const h = `<div style="display:grid;gap:14px">
+     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st-b ${o.dur}">${fiDur ? fiDur[1] : g.status}</span><small style="color:var(--muted)">${new Date(g.created_at).toLocaleString('tr-TR')}</small><small style="color:var(--muted)">· ${g.payment_method === 'card' ? 'Kart' : 'Havale / EFT'}</small></div>
+     ${g.status === 'odeme_bekleniyor' ? `<div style="background:#fff7e6;border:1px solid #fde2b3;border-radius:10px;padding:10px 12px;font-size:13.5px">Havale/EFT bekleniyor. Ödeme hesaba geçince “Ödeme alındı, hazırla” deyin.</div>` : ''}
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${['yeni', 'odeme_bekleniyor'].includes(g.status) ? `<button class="btn pri" onclick="sipIsle('${o.no}',{status:'hazirlaniyor'},this)">${g.status === 'odeme_bekleniyor' ? 'Ödeme alındı, hazırla' : 'İşleme al (Hazırlanıyor)'}</button>` : ''}
+      ${g.status === 'kargoda' ? `<button class="btn pri" onclick="sipIsle('${o.no}',{status:'teslim_edildi'},this)">Teslim edildi</button>` : ''}
+      ${!['iptal', 'iade', 'teslim_edildi'].includes(g.status) ? `<button class="btn" onclick="if(confirm('Sipariş iptal edilsin mi? Ürünler stoğa geri eklenir.'))sipIsle('${o.no}',{status:'iptal'},this)">Siparişi iptal et</button>` : ''}
+     </div>
+     <div class="card" style="padding:12px 14px"><b style="display:block;margin-bottom:8px">Ürünler</b><table class="t"><tr><th>Ürün</th><th>SKU / Barkod</th><th class="num">Adet</th><th class="num">Tutar</th></tr>${g.items.map((x) => `<tr><td>${esc(x.product_name)}${x.variant_name && !String(x.product_name).includes(x.variant_name) ? ' – ' + esc(x.variant_name) : ''}${x.cancelled_quantity ? `<br><small style="color:var(--red)">${x.cancelled_quantity} iptal</small>` : ''}</td><td><small>${esc(x.sku || '—')}<br>${esc(x.barcode || '')}</small></td><td class="num">${x.quantity}</td><td class="num">${para(x.line_total)}</td></tr>`).join('')}
+      <tr><td colspan="3">Ara toplam</td><td class="num">${para(g.subtotal)}</td></tr><tr><td colspan="3">Kargo</td><td class="num">${g.shipping_fee ? para(g.shipping_fee) : 'Ücretsiz'}</td></tr><tr><td colspan="3"><b>Toplam</b></td><td class="num"><b>${para(g.total)}</b></td></tr></table></div>
+     <div class="card" style="padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px"><div><b>Müşteri</b><br>${esc(g.customer.name)}<br>${esc(g.customer.phone || '')}<br>${esc(g.customer.email || '')}</div><div><b>Teslimat adresi</b><br>${adres(a)}</div>
+      <div><b>Fatura</b><br>${f.type === 'corporate' ? `Kurumsal: ${esc(f.company || '')}<br>VKN ${esc(f.tax_number || '')} · ${esc(f.tax_office || '')}` : `Bireysel: ${esc(f.name || '')}${f.national_id ? '<br>TCKN ' + esc(f.national_id) : ''}`}<br>${adres(fa)}</div><div><b>Not</b><br>${esc(g.note || '—')}</div></div>
+     <div class="card" style="padding:12px 14px;display:grid;gap:8px"><b>Kargo bilgisi</b>${g.shipment ? `<div style="font-size:14px">${esc(g.shipment.carrier)} · <b>${esc(g.shipment.tracking_number)}</b>${g.shipment.tracking_url ? ` · <a href="${esc(g.shipment.tracking_url)}" target="_blank" rel="noopener">Takip ↗</a>` : ''}</div>` : ''}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="skF"><option>Yurtiçi Kargo</option><option>Aras Kargo</option><option>MNG Kargo</option><option>PTT Kargo</option><option>Sürat Kargo</option><option>HepsiJet</option><option>Kolay Gelsin</option><option>DHL</option><option>UPS</option></select><input id="skN" placeholder="Takip numarası"></div>
+      <input id="skU" placeholder="Takip bağlantısı (isteğe bağlı, https://…)"><button class="btn pri" onclick="const n=document.getElementById('skN').value.trim();if(!n){alert('Takip numarası girin');return;}sipIsle('${o.no}',{shipment:{carrier:document.getElementById('skF').value,tracking_number:n,tracking_url:document.getElementById('skU').value.trim()}},this)">Kargo bilgisini kaydet (durum: Kargoda)</button></div>
+     <div class="card" style="padding:12px 14px;display:grid;gap:8px"><b>Fatura bağlantısı</b><input id="sfU" placeholder="https://… (e-arşiv / e-fatura bağlantısı)" value="${esc(f.url || '')}"><button class="btn" onclick="sipIsle('${o.no}',{invoice_url:document.getElementById('sfU').value.trim()},this)">Kaydet</button></div>
+     <div class="card" style="padding:12px 14px;display:grid;gap:8px"><b>Durumu elle değiştir</b><div style="display:flex;gap:8px"><select id="sdS" style="flex:1">${DA.map(([k, l]) => `<option value="${k}" ${k === g.status ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn" onclick="sipIsle('${o.no}',{status:document.getElementById('sdS').value},this)">Kaydet</button></div>
+      <div style="display:flex;gap:8px"><input id="snT" placeholder="İç not ekle (müşteri görmez)" style="flex:1"><button class="btn" onclick="const t=document.getElementById('snT').value.trim();if(t)sipIsle('${o.no}',{note:t},this)">Ekle</button></div></div>
+     <div class="card" style="padding:12px 14px"><b>Geçmiş</b><div style="font-size:13px;color:var(--muted);margin-top:6px">${(g.history || []).slice().reverse().map((x) => `<div style="padding:4px 0;border-bottom:1px solid var(--line)">${new Date(x.at).toLocaleString('tr-TR')} · ${esc(x.message)}</div>`).join('')}</div></div>
+    </div>`;
+    ac('Sipariş ' + esc(o.no), h); document.getElementById('drw').classList.add('wide');
+  };
+  // Liste ve özet kartındaki hızlı düğmeler
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button.act'); if (!b) return;
+    const tr = b.closest('tr[data-o]'), kart = b.closest('#gDet'); const no = tr ? tr.dataset.o : kart ? (kart.querySelector('h3, b') || {}).textContent : null;
+    const t = b.textContent.trim();
+    if (t === 'İşleme al') { e.stopImmediatePropagation(); e.preventDefault(); const o = bul(tr ? no : (String(no).match(/#?\d+/) || [])[0]); if (o) sipIsle(o.no, { status: 'hazirlaniyor' }, b); }
+    else if (t === 'Kargo bilgisi' || t === 'Ayrıntı') { e.stopImmediatePropagation(); const o = bul(tr ? no : (String(no).match(/#?\d+/) || [])[0]); if (o) sipDet(o.no); }
+  }, true);
+})();
 
 // ---------- Kargonomi (taslak: API çağrıları canlıda sunucu üzerinden yapılır; fiyatlar burada örnektir) ----------
 const kgUrunDesi = (ad) => { const m = String(ad).match(/([\d.,]+)\s*(ml|lt|kg|gr)\b/i), sv = /sıvı/i.test(ad); if (/fide/i.test(ad) && !/topra|torf/i.test(ad)) return 1.5; if (m) { const n = parseFloat(m[1].replace(',', '.')), b = m[2].toLowerCase(); if (b === 'ml') return Math.max(.3, n / 1000); if (b === 'lt') return n * (sv ? 1 : .45); if (b === 'kg') return n; } return .1; };
