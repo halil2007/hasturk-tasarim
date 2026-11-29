@@ -400,7 +400,7 @@ var f=document.querySelector('footer');f?f.parentNode.insertBefore(s,f):document
 </script>"""
 # Alt bilgi: telefonda ".wrap{padding:0 16px}" kuralı sütunların üst/alt boşluğunu sıfırlıyordu; ayırıcı çizgi son satıra yapışıyordu
 def alt_bilgi_duzelt(h):
-    return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style></head>', 1) if 'class="wrap fgrid"' in h else h
+    return h.replace('</head>', '<style>footer .fgrid{padding-top:48px;padding-bottom:44px}.mmenu .pan{overflow-x:hidden;overscroll-behavior:contain}@media (max-width:860px){footer .fgrid{padding:36px 16px 36px}footer .fbot .wrap{padding-top:22px;padding-bottom:22px}}</style></head>', 1) if 'class="wrap fgrid"' in h else h
 
 # Telefondaki alt çubukta "Kategoriler" yalnız tohumları (?k=sebze) açıyordu: artık tüm kategorilerin olduğu menüyü (☰) açar
 def kategoriler_dugme(h):
