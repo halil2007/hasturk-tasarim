@@ -679,8 +679,11 @@
          <span class="hint">Taksit tutarları kartınızın bankasına göre kesinleşir.</span></div>
        </div>
       </div>
-      <label class="opt" style="border-top:1px solid var(--line)"><input type="radio" name="od" value="eft"><div><b>Havale / EFT</b><small>Banka hesap bilgileri sipariş onayından sonra e-postanıza gönderilir.</small></div></label>
-      <div class="eftbox">Siparişiniz, ödemeniz hesabımıza ulaştığında hazırlanmaya başlar. Açıklama kısmına sipariş numaranızı yazmayı unutmayın.</div>
+      <label class="opt" style="border-top:1px solid var(--line)"><input type="radio" name="od" value="eft"><div><b>Havale / EFT</b><small>Hesap bilgileri aşağıda; sipariş onay e-postasında da yer alır.</small></div></label>
+      <div class="eftbox"><div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;display:grid;gap:8px;color:var(--ink)">
+        <div><small style="display:block;color:var(--muted);font-size:12.5px">Hesap adı</small><b style="font-size:14.5px">Hastürk Gübre Sanayi Ticaret Limited Şirketi</b></div>
+        <div style="display:flex;align-items:end;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:0"><small style="display:block;color:var(--muted);font-size:12.5px">IBAN</small><b style="font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.02em;word-break:break-all" id="ibanT">TR63 0020 9000 0207 5858 0000 01</b></div><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('TR630020900002075858000001');this.textContent='Kopyalandı ✓'" style="border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer">IBAN'ı kopyala</button></div></div>
+       <p style="margin:10px 0 0;background:#fff8e6;border:1px solid #f3dfb0;color:#7a5a00;border-radius:10px;padding:10px 12px"><b>Önemli:</b> Havale/EFT yaparken <b>açıklama kısmına sipariş numaranızı yazın.</b> Sipariş numaranız, “Siparişi oluştur”a bastığınızda gösterilecek ve e-postanıza gönderilecek. Açıklamada numara olmazsa ödemeniz siparişinizle eşleşmeyebilir.</p><p style="margin:8px 0 0">Siparişiniz, ödemeniz hesabımıza ulaştığında hazırlanmaya başlar; 48 saat içinde ödenmeyen sipariş iptal edilir.</p></div>
      </div>
      <div class="confirm"><label class="chk"><input type="checkbox" id="onay"><span><a href="tohumexpress-bilgi.html#mesafeli">Ön Bilgilendirme Formu</a>'nu ve <a href="tohumexpress-bilgi.html#mesafeli">Mesafeli Satış Sözleşmesi</a>'ni okudum, kabul ediyorum.</span></label></div>
      <button class="paybtn" id="payBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="payTx"></span></button>
@@ -912,7 +915,28 @@ $$('.stp .ed').forEach((b) => b.onclick = () => git(+b.closest('.stp').dataset.k
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-git]'); if (b) git(+b.dataset.git); });
 $$('input[name=ft]').forEach((r) => r.onchange = () => r.closest('.stp').dataset.t = r.value);
 $('#farkli').onchange = (e) => { $('#faddr').classList.toggle('on', e.target.checked); $('#sameAddr').style.display = e.target.checked ? 'none' : ''; };
-$$('input[name=od]').forEach((r) => r.onchange = () => $('#paybox').classList.toggle('eft', r.value === 'eft'));
+$$('input[name=od]').forEach((r) => r.onchange = () => { $('#paybox').classList.toggle('eft', r.value === 'eft'); tutar(); });
+// ONAY_EKRANI: sipariş oluşturma ve onay ekranı (taslak: kartta 3D Secure adımı atlanır)
+$('#payBtn').onclick = () => {
+  if ($('#payBtn').disabled) return;
+  const eft = ($('input[name=od]:checked') || {}).value === 'eft', no = String(10481 + Math.floor(Math.random() * 400)), g = $('.gTop').textContent, ep = (($('[name=eposta]') || {}).value || '').trim();
+  try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}
+  const kopya = (v, l) => `<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${v}');this.textContent='Kopyalandı ✓'" style="border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;flex:none">${l}</button>`;
+  const satir = (b, d, k) => `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div style="min-width:0"><small style="display:block;color:var(--muted);font-size:12.5px">${b}</small><b style="font-size:15.5px;word-break:break-all">${d}</b></div>${k || ''}</div>`;
+  document.querySelector('main').innerHTML = `<div style="max-width:640px;margin:36px auto 72px;padding:0 4px">
+   <div style="width:60px;height:60px;border-radius:50%;background:var(--g-s);color:var(--g);display:grid;place-items:center;font-size:30px;font-weight:700;margin-bottom:14px">✓</div>
+   <h1 class="serif" style="font-size:32px;margin:0 0 6px">Siparişiniz alındı</h1>
+   <p style="color:var(--muted);margin:0 0 20px;font-size:15.5px">Sipariş numaranız <b style="color:var(--ink)">${no}</b>. ${ep ? 'Sipariş özetini ' + esc(ep) + ' adresine gönderdik.' : 'Sipariş özetini e-posta adresinize gönderdik.'}</p>
+   ${eft ? `<div style="border:1.5px solid var(--g);border-radius:18px;padding:18px 20px;background:#fff">
+     <b style="display:block;font-size:17px;margin-bottom:4px">Ödemenizi bekliyoruz</b>
+     <p style="color:var(--muted);margin:0 0 6px;font-size:14.5px">Aşağıdaki hesaba havale/EFT yapın. Ödemeniz hesabımıza ulaşınca siparişiniz hazırlanmaya başlar.</p>
+     ${satir('Tutar', g)}${satir('Hesap adı', 'Hastürk Gübre Sanayi Ticaret Limited Şirketi')}${satir('IBAN', '<span style="font-family:ui-monospace,monospace">TR63 0020 9000 0207 5858 0000 01</span>', kopya('TR630020900002075858000001', 'IBAN’ı kopyala'))}${satir('Açıklama', no, kopya(no, 'Kopyala'))}
+     <div style="margin-top:10px;background:#fff8e6;border:1px solid #f3dfb0;color:#7a5a00;border-radius:12px;padding:12px 14px;font-size:14.5px"><b>Açıklama kısmına mutlaka sipariş numaranızı (${no}) yazın.</b> Numara yazılmazsa ödemeniz siparişinizle eşleşmeyebilir ve siparişiniz gecikebilir. 48 saat içinde ödeme gelmezse sipariş iptal edilir.</div>
+    </div>` : `<div style="border:1px solid var(--line);border-radius:18px;padding:16px 20px;background:#fff">${satir('Ödenen tutar', g)}<p style="color:var(--muted);margin:8px 0 0;font-size:14px">Siparişiniz hazırlanmaya başladığında ve kargoya verildiğinde e-postayla haber vereceğiz.</p></div>`}
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a href="tohumexpress-hesabim.html#siparisler" style="background:var(--g);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700">Siparişlerim</a><a href="tohumexpress-ana-sayfa.html" style="border:1.5px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:700;color:var(--ink)">Alışverişe devam et</a></div></div>`;
+  window.scrollTo(0, 0);
+};
+
 // Kart önizleme
 $('#kNo').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 16); e.target.value = d.replace(/(.{4})/g, '$1 ').trim(); $('#cNo').textContent = (d + '•'.repeat(16 - d.length)).replace(/(.{4})/g, '$1 ').trim(); $('#cBrand').textContent = /^4/.test(d) ? 'VISA' : /^5[1-5]|^2[2-7]/.test(d) ? 'Mastercard' : /^9792/.test(d) ? 'TROY' : ''; };
 $('#kAd').oninput = (e) => $('#cAd').textContent = e.target.value.toLocaleUpperCase('tr') || 'AD SOYAD';
@@ -926,7 +950,7 @@ function tutar() {
   $('.oKargo').innerHTML = $('.kgF').innerHTML = k ? para(k) : '<span class="free">Ücretsiz</span>';
   $$('.gTop').forEach((el) => el.textContent = para(g));
   $('.i1').textContent = para(g); $('.i3').textContent = '3 × ' + para(g / 3); $('.i6').textContent = '6 × ' + para(g / 6);
-  $('#payTx').textContent = para(g) + ' öde';
+  $('#payTx').textContent = (($('input[name=od]:checked') || {}).value === 'eft') ? 'Siparişi oluştur · ' + para(g) : para(g) + ' öde';
 }
 tutar();
 
