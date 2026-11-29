@@ -71,7 +71,7 @@ export default {
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];
       const sec = (o) => JSON.stringify(o[s] !== undefined ? { [s]: o[s] } : {}).replace(/</g, '\\u003c');
-      govde = govde.replace('__YALL__', sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META));
+      govde = govde.replace('__YALL__', sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META)).replace('__METAB__', sec(URUN_PARCA.METAB));
     }
     return new Response(govde, { headers: { ...h, 'Content-Type': f[0] } });
   },

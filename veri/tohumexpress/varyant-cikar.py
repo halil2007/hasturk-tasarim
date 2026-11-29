@@ -30,19 +30,23 @@ def litre(d):  # sıralama: 250 Ml < 1 Lt < 5 Lt < 2 Kg ...
     n = float(m.group(1).replace(',', '.')); b = m.group(2).lower()
     return n / 1000 if b in ('ml', 'gr', 'g') else n
 
+def deger(r):
+    a, b = (r.get('Varyant Değer 1') or '').strip(), (r.get('Varyant Değer 2') or '').strip()
+    return a + (' / ' + b if b else '')
+
 def xlsx(f):
     import openpyxl
     ws = openpyxl.load_workbook(f, read_only=True).active
     rows = list(ws.iter_rows(values_only=True)); H = [str(h) for h in rows[0]]
     return [{h: ('' if v is None else str(v)) for h, v in zip(H, r)} for r in rows[1:]]
 
-KAYNAK = [oku('toprak-gubre-ikas.csv'), oku('fide-ikas.csv')] + [xlsx(f) for f in sys.argv[1:]]
+KAYNAK = [oku('toprak-gubre-ikas.csv'), oku('fide-ikas.csv'), oku('yatak-saksi-ikas.csv')] + [xlsx(f) for f in sys.argv[1:]]
 OUT = {}
 for liste in KAYNAK:
     gr = {}
     for r in liste:
         if r.get('Silindi mi?') == 'true' or r.get('Varyant Aktiflik') == 'false': continue
-        gr.setdefault(r['Slug'], []).append(r)
+        gr.setdefault(r['Slug'].strip(), []).append(r)
     for slug, R in gr.items():
         resim = [u for u in R[0]['Resim URL'].split(';') if u.strip()]
         o = {'g': [yol(u, 1080) for u in resim]}
@@ -52,9 +56,9 @@ for liste in KAYNAK:
                 sf, ind = sayi(r['Satış Fiyatı']), sayi(r['İndirimli Fiyatı'])
                 fiyat, eski = (ind, sf) if ind and sf and ind < sf else (sf, None)
                 img = [u for u in r['Resim URL'].split(';') if u.strip()]
-                V.append([r['Varyant Değer 1'].strip(), fiyat, eski, stok(r), yol(img[0], 540) if img else yol(resim[0], 540), r['SKU']])
+                V.append([deger(r), fiyat, eski, stok(r), yol(img[0], 540) if img else yol(resim[0], 540), r['SKU']])
             V.sort(key=lambda v: litre(v[0]))
-            o['t'] = R[0].get('Varyant Tip 1') or 'Paket seçeneği'
+            o['t'] = (R[0].get('Varyant Tip 1') or 'Paket seçeneği') + (' / ' + R[0]['Varyant Tip 2'] if R[0].get('Varyant Tip 2') else '')
             o['v'] = V
         if slug in OUT and 'v' in OUT[slug] and 'v' not in o: continue
         OUT[slug] = o
@@ -65,10 +69,10 @@ for liste in KAYNAK:
     gr = {}
     for r in liste:
         if r.get('Silindi mi?') == 'true': continue
-        gr.setdefault(r['Slug'], []).append(r)
+        gr.setdefault(r['Slug'].strip(), []).append(r)
     for slug, R in gr.items():
         for r in R:
-            k = slug + ('|' + r['Varyant Değer 1'].strip() if len(R) > 1 and r.get('Varyant Değer 1') else '')
+            k = slug + ('|' + deger(r) if len(R) > 1 and r.get('Varyant Değer 1') else '')
             KIM[k] = {'urun_id': r['Ürün Grup ID'], 'id': r['Varyant ID'], 'sku': (r.get('SKU') or '').strip(), 'barkod': (r.get('Barkod Listesi') or '').split(';')[0].strip()}
 json.dump(KIM, open(os.path.join(KLAS, 'urun-kimlik.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(KIM), 'kimlik')

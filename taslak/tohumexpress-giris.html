@@ -108,6 +108,7 @@
   /* ---------- kategoriler ---------- */
   .catgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .catgrid .cat:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .catgrid .cat:nth-last-child(-n+2) { grid-column: span 2; aspect-ratio: auto; min-height: 220px; }
   .cat { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--g-dd); }
   .cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
   .cat:hover img { transform: scale(1.05); }
@@ -412,6 +413,8 @@
 .mmenu a { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; font-weight: 600; font-size: 16px; color: var(--ink); border-bottom: 1px solid #f0f2ef; }
 .mmenu a::after { content: '›'; color: var(--muted); font-size: 20px; } .mmenu a.hl { color: var(--o-d); }
 @view-transition { navigation: auto; }
+nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-space: nowrap; padding-left: 10px; padding-right: 10px; font-size: 14px; }
+@media (max-width: 1200px) { nav.cats a { padding-left: 7px; padding-right: 7px; font-size: 13.5px; } }
 @media (max-width: 860px) {
   .announce { font-size: 12.5px; } .announce .wrap { padding-top: 6px; padding-bottom: 6px; }
   .msearch { padding: 0 16px 10px; max-height: 60px; overflow: hidden; transition: max-height .2s, padding .2s, opacity .15s; }
@@ -470,13 +473,15 @@
   </form></div>
   <nav class="cats wrap" aria-label="Kategoriler"><ul>
     <li><a href="tohumexpress-kategori.html?k=fide">Fideler</a></li>
-    <li><a href="tohumexpress-kategori.html?k=sebze">Sebze Tohumları</a></li>
-    <li><a href="tohumexpress-kategori.html?k=ata">Ata Tohumları</a></li>
-    <li><a href="tohumexpress-kategori.html?k=aroma">Aromatik &amp; Yeşillik</a></li>
-    <li><a href="tohumexpress-kategori.html?k=cicek">Çiçek Tohumları</a></li>
-    <li><a href="tohumexpress-kategori.html?k=cim">Çim &amp; Yonca</a></li>
-    <li><a href="tohumexpress-kategori.html?k=meyve">Meyve Tohumu</a></li>
-    <li><a href="tohumexpress-kategori.html">Toprak &amp; Gübre</a></li>
+    <li><a href="tohumexpress-kategori.html?k=sebze">Sebze</a></li>
+    <li><a href="tohumexpress-kategori.html?k=ata">Ata Tohumu</a></li>
+    <li><a href="tohumexpress-kategori.html?k=aroma">Aromatik</a></li>
+    <li><a href="tohumexpress-kategori.html?k=cicek">Çiçek</a></li>
+    <li><a href="tohumexpress-kategori.html?k=cim">Çim</a></li>
+    <li><a href="tohumexpress-kategori.html?k=meyve">Meyve</a></li>
+    <li><a href="tohumexpress-kategori.html?k=toprak">Toprak &amp; Gübre</a></li>
+    <li><a href="tohumexpress-kategori.html?k=yatak">Sebze Yatakları</a></li>
+    <li><a href="tohumexpress-kategori.html?k=saksi">Saksılar</a></li>
     <li class="hl"><a href="tohumexpress-ana-sayfa.html#planla">Bu ay ne ekilir?</a></li>
   </ul></nav>
 </header>
@@ -488,6 +493,8 @@
   <div class="bl">Hesap ve yardım</div>
   <a href="tohumexpress-sepet.html">Sepetim</a><a href="tohumexpress-giris.html">Hesabım</a><a href="tohumexpress-bilgi.html#iletisim">İletişim</a><a href="https://wa.me/905051182929">WhatsApp'tan yazın</a>
 </nav></div><!-- /mMenu -->
+
+
 
 
 

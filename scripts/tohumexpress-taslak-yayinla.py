@@ -22,7 +22,7 @@ URUN_PARCA = {}  # ürün sayfasından ayrılan, isteğe göre yalnız ilgili ü
 
 def urun_sayfasi_ayir(h):
     dec = json.JSONDecoder()
-    for ad, isaret in (('YALL', 'const YALL = '), ('DESC', 'const DESC = '), ('META', ', META = ')):
+    for ad, isaret in (('YALL', 'const YALL = '), ('DESC', 'const DESC = '), ('META', ', META = '), ('METAB', ', METAB = ')):
         i = h.index(isaret) + len(isaret)
         veri, j = dec.raw_decode(h, i)
         URUN_PARCA[ad] = veri
@@ -89,6 +89,7 @@ def temel():
         return dec.raw_decode(s, i)[0]
     urun = al('URUN=')
     urun.update(al('Object.assign(URUN,'))
+    if '/* YATAK_SAKSI */ Object.assign(URUN,' in s: urun.update(al('/* YATAK_SAKSI */ Object.assign(URUN,'))
     return {'urun': urun, 'vary': al('const VARY ='), 'paket': al('const PAKET ='),
             'kimlik': json.load(open(os.path.join(VERI, 'urun-kimlik.json'), encoding='utf-8'))}
 
