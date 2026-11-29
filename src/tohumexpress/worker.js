@@ -90,7 +90,7 @@ async function siteHaritasi(env) {
 
 // Güvenlik başlıkları: her yanıta (HSTS, nosniff, referrer, çerçeveleme); panelde sıkı CSP
 const CSP_SITE = "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests";
-const CSP_PANEL = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.myikas.com https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://tohumexpress.com; connect-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'";
+const CSP_PANEL = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.myikas.com; connect-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'";
 function basliklar(r, req) {
   const y = new Response(r.body, r), h = y.headers, yol = new URL(req.url).pathname;
   h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

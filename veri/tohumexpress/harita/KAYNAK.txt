@@ -1,0 +1,1 @@
+tr-il.json: Türkiye 81 il SVG sınırları. Kaynak: turkey-map-react 2.4.6 (Erdi Gökçe, MIT lisansı; lisans metni LICENSE-turkey-map-react.txt). Koordinatlar 1 ondalığa yuvarlandı.
