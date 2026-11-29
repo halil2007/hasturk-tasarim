@@ -61,6 +61,7 @@ def isle(s, ad):
     s = s.replace('href="#planla"', 'href="' + ANA + '#planla"') if ad != ANA else s
     s = s.replace('<a class="pi" href="#">', '<a class="pi" href="tohumexpress-urun.html?u=${s}">').replace('<a class="nm" href="#">', '<a class="nm" href="tohumexpress-urun.html?u=${s}">')
     s = s.replace('<a class="wa4" href="#"', '<a class="wa4" href="https://wa.me/905051182929" target="_blank" rel="noopener"')
+    s = re.sub(r'\s*<a class="wa4"[^>]*>.*?</a>', '', s, flags=re.S)  # sepette "WhatsApp ile sipariş ver" yok (kullanıcı isteği)
     s = s.replace('<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14', '<a href="' + SEP + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14')
     s = re.sub(r'(<div class="upsell">.*?<a )href="#"', r'\1href="tohumexpress-urun.html?u=hg-premium-fide-topragi"', s, count=1, flags=re.S)
     # arama kutuları
@@ -206,7 +207,7 @@ def isle(s, ad):
     # Sayfa başlıklarında "Taslak" yazmasın
     s = re.sub(r'(<title>[^<]*?)\s*—\s*(?:Taslak|Ana Sayfa Taslağı|Ürün Sayfası Taslağı)(</title>)', r'\1\2', s)
     # Canlı alan adında üyelik girişi henüz yok: giriş düğmeleri bilgi verir
-    if ad == GIR and 'UYELIK_YAKINDA' not in s:
+    if ad == GIR and 'UYELIK_YAKINDA' not in s:  # üyelik tamamlanınca uyelik.py ile değişecek
         s = s.replace('</body>', """<script>/* UYELIK_YAKINDA */ if (!/workers\\.dev$|localhost/.test(location.hostname)) document.querySelectorAll('button.go').forEach((b) => b.onclick = (e) => { e.preventDefault(); let m = b.parentElement.querySelector('.uy-not'); if (!m) { m = document.createElement('p'); m.className = 'uy-not'; m.style.cssText = 'margin:10px 0 0;background:#fff8e6;border:1px solid #f3dfb0;color:#7a5a00;border-radius:10px;padding:10px 12px;font-size:14px'; b.after(m); } m.innerHTML = 'Üyelik sistemimiz çok yakında açılıyor. Siparişlerinizi şimdilik üye olmadan verebilir, sipariş durumunuzu <a href=\\'https://wa.me/905051182929\\' style=\\'color:#1f6b3a;font-weight:700\\'>WhatsApp</a>\\'tan sorabilirsiniz.'; });</script>
 </body>""", 1)
     # Ana sayfa: kurum bilgisi (ORG_LD) — ad, adres, telefon, sosyal medya (sameAs)

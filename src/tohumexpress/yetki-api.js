@@ -46,7 +46,7 @@ export function gerekenIzin(yol, yontem) {
   if (yol.startsWith('/live')) return 'orders:read';
   if (yol.startsWith('/messages')) return yontem === 'GET' ? 'orders:read' : 'orders:write';
   if (yol.startsWith('/pages/')) return yontem === 'GET' ? 'products:read' : 'products:write';
-  if (yol.startsWith('/stock-alerts')) return 'orders:read';
+  if (yol.startsWith('/stock-alerts') || yol.startsWith('/members')) return 'orders:read';
   if (yol === '/kargonomi/ayar' && yontem !== 'GET') return 'ana';
   if (yol.startsWith('/kargonomi/')) return 'orders:write';
   if (yol.startsWith('/products') || yol.startsWith('/variants')) return yontem === 'GET' ? 'products:read' : 'products:write';

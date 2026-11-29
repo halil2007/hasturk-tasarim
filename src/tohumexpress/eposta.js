@@ -162,6 +162,14 @@ ${dugme(SITE + '/yonetim', 'Panelde aç')}`;
 <p style="margin:0;font-size:13px;color:#66725f">Bu e-postayı yanıtladığınızda yanıtınız doğrudan müşteriye gider.</p>${dugme(SITE + '/yonetim', 'Panelde aç')}`;
     return { konu: `İletişim formu: ${m.konu || 'Yeni mesaj'} · ${m.ad} ${m.soyad}`, html: kabuk('İletişim formu', govde), yanit: m.eposta };
   },
+  sifre(u) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Şifrenizi yenileyin</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
+<p style="margin:0">Tohum Express hesabınız için şifre yenileme isteği aldık. Aşağıdaki düğmeyle yeni şifrenizi belirleyebilirsiniz. Bağlantı 1 saat geçerlidir ve bir kez kullanılabilir.</p>
+${dugme(u.baglanti, 'Yeni şifre belirle')}
+<p style="margin:18px 0 0;font-size:13.5px;color:#66725f">Bu isteği siz yapmadıysanız bu e-postayı dikkate almayın; şifreniz değişmez.</p>`;
+    return { konu: 'Tohum Express şifre yenileme', html: kabuk('Şifre yenileme', govde) };
+  },
   hosgeldin(u) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Tohum Express'e hoş geldiniz</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((u.ad || '').split(' ')[0])},</p>
@@ -177,7 +185,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : tur === 'hosgeldin' ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
     try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }

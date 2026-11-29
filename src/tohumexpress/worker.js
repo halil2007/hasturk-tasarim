@@ -8,6 +8,7 @@ import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi } from './blog-api.js';
+import { uyeApi, uyeOturum, uyeListesi } from './uye-api.js';
 import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
 import { googleApi } from './google.js';
@@ -15,7 +16,7 @@ export { Canli };
 
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
 const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
-const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-hesabim.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
+const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
@@ -45,6 +46,7 @@ async function api(req, env, yol, ctx) {
       return json({ hata: 'yöntem' }, 405); } }
     if (p === '/live' && req.method === 'GET') return json({ data: await canliDurum(env) });
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
+    if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
     return (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
   } catch (e) {
@@ -131,6 +133,7 @@ async function isle(req, env, ctx) {
     { const am = p.match(/^\/adres\/(iller|\d{2})\.json$/); if (am && env.SIPARIS) { const v = await env.SIPARIS.get('adres:' + am[1]); return v ? new Response(v, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }) : json({ hata: 'yok' }, 404); } }
     // Bot taraması: sayfa ve site haritası istekleri (varlık dosyaları ve API hariç)
     if (req.method === 'GET' && !/^\/(api|tohumexpress-foto|urunbul|gorsel|adres|kargonomi)\//.test(p) && !/\.(png|webp|jpg|js|ico)$/.test(p)) botKaydet(env, ctx, req.headers.get('user-agent'), url.pathname + url.search, 200);
+    if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
@@ -155,6 +158,8 @@ async function isle(req, env, ctx) {
     const bulunamadi = () => new Response(F['/tohumexpress-bulunamadi.html'] ? F['/tohumexpress-bulunamadi.html'][2] : 'Sayfa bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
     if (!taslak && !panelAcik && /eposta-/.test(p) && (await oturumVar(req, env))) panelAcik = true;
+    // Hesabım: yalnız giriş yapmış üyeye; değilse giriş sayfasına
+    if (/^\/tohumexpress-hesabim(\.html)?$/.test(p) && !(await uyeOturum(req, env))) return new Response(null, { status: 302, headers: { Location: url.origin + '/giris?don=/hesabim', 'Cache-Control': 'no-store' } });
     if (!taslak && !panelAcik && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
     let K = null;
     if (p === '/blog') p = '/tohumexpress-blog.html';

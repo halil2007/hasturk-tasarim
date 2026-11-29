@@ -4,6 +4,7 @@ import { olayYay } from './yetki-api.js';
 import { epostaOlay } from './eposta.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
+import { siparisiUyeyeBagla } from './uye-api.js';
 
 export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
 export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
@@ -53,6 +54,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  await siparisiUyeyeBagla(env, req, kayit);
   const ep = (async () => { await epostaOlay(env, 'musteri_siparis', kayit); await epostaOlay(env, 'yeni_siparis', kayit); })();
   if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
   return j({ no: n, toplam: kayit.toplam });
