@@ -5,11 +5,11 @@
 "golden beetroot harvest",
 "yellow beets",
 "golden beets garden",
-"yellow beetroot"
+"yellow beetroot",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"beet"
-]
+null
 ],
 [
 "ananas-adacayi-kirmizi-cicek",
@@ -30,11 +30,11 @@
 "loose leaf lettuce",
 "frilly lettuce leaves garden",
 "leaf lettuce container",
-"curly lettuce plant"
+"curly lettuce plant",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"lettuce"
-]
+null
 ],
 [
 "artan-cim-tohumu-saklama",
@@ -80,12 +80,11 @@
 "eggplant plant fruit",
 "aubergine plant garden",
 "dark purple eggplant growing",
-"eggplant on plant"
+"eggplant on plant",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"eggplant",
-"aubergine"
-]
+null
 ],
 [
 "bahar-bahcesi-tohum-listesi",
@@ -93,11 +92,11 @@
 "vegetable seeds bowls",
 "assorted vegetable seeds",
 "bean seeds pumpkin seeds",
-"seeds planting tray spring"
+"seeds planting tray spring",
+"vegetable garden winter",
+"vegetable garden"
 ],
-[
-"seeds"
-]
+null
 ],
 [
 "bahar-oncesi-yatak-topragi",
@@ -105,11 +104,11 @@
 "raised bed soil compost",
 "empty raised garden bed soil",
 "adding compost raised bed",
-"garden bed soil preparation spring"
+"garden bed soil preparation spring",
+"potting soil",
+"garden soil compost"
 ],
-[
-"bed"
-]
+null
 ],
 [
 "bahce-hediye-seti-yilbasi",
@@ -117,12 +116,11 @@
 "succulents small pots table",
 "seedlings pots windowsill",
 "potted herbs gift",
-"strawberry plants pots"
+"strawberry plants pots",
+"potted plant",
+"herbs in pots"
 ],
-[
-"succulent",
-"pot"
-]
+null
 ],
 [
 "bahce-kulesi-ic-mekanda",
@@ -143,11 +141,12 @@
 "vertical garden tower balcony",
 "strawberry tower planter",
 "vertical planter herbs",
-"stacking planter strawberries"
+"stacking planter strawberries",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"planter"
-]
+null
 ],
 [
 "bahce-kulesi-toprak-yenileme",
@@ -155,12 +154,12 @@
 "vertical garden tower plants",
 "garden tower strawberries lettuce",
 "stackable planter tower",
-"vertical planter herbs balcony"
+"vertical planter herbs balcony",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"tower",
-"vertical"
-]
+null
 ],
 [
 "bahce-kulesinde-aromatik-bitki",
@@ -168,11 +167,12 @@
 "vertical herb garden tower",
 "herb tower planter balcony",
 "stacking planter herbs",
-"vertical planter mint basil"
+"vertical planter mint basil",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"herb"
-]
+null
 ],
 [
 "bahce-kulesinde-biber",
@@ -192,13 +192,12 @@
 "vertical garden tower plants",
 "vertical planter lettuce strawberries",
 "tower garden herbs balcony",
-"stacking planter vertical garden"
+"stacking planter vertical garden",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"vertical",
-"tower",
-"planter"
-]
+null
 ],
 [
 "bahce-kulesine-kac-litre-toprak",
@@ -206,11 +205,12 @@
 "vertical garden tower strawberries",
 "strawberry tower planter",
 "stacking planter strawberries",
-"vertical planter lettuce"
+"vertical planter lettuce",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"planter"
-]
+null
 ],
 [
 "bahce-yatagi-ne-zaman-kurulur",
@@ -218,12 +218,12 @@
 "empty raised garden bed soil",
 "raised bed spring preparation",
 "raised garden bed compost",
-"new raised bed garden"
+"new raised bed garden",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"raised",
-"bed"
-]
+null
 ],
 [
 "bahce-yataginda-cilek-dikimi",
@@ -231,12 +231,12 @@
 "strawberry raised bed",
 "strawberries raised garden bed",
 "strawberry plants straw mulch",
-"strawberry plant flowers fruit"
+"strawberry plant flowers fruit",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"strawberry",
-"plant"
-]
+null
 ],
 [
 "balkon-bahcesi-malzeme-listesi",
@@ -244,11 +244,11 @@
 "gardening tools pots soil",
 "garden trowel watering can pots",
 "potting bench tools",
-"balcony gardening supplies"
+"balcony gardening supplies",
+"potted plant",
+"herbs in pots"
 ],
-[
-"garden"
-]
+null
 ],
 [
 "balkon-ekim-takvimi-ay-ay",
@@ -256,11 +256,11 @@
 "balcony vegetable garden pots",
 "balcony herbs containers",
 "container vegetables balcony railing",
-"balcony garden tomatoes pots"
+"balcony garden tomatoes pots",
+"vegetable garden winter",
+"vegetable garden"
 ],
-[
-"balcony"
-]
+null
 ],
 [
 "balkonda-yatak-drenaji",
@@ -268,11 +268,12 @@
 "balcony raised bed vegetables",
 "balcony planter box vegetables",
 "apartment balcony garden",
-"balcony vegetable garden"
+"balcony vegetable garden",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"balcony"
-]
+null
 ],
 [
 "basilmaya-dayanikli-cim",
@@ -280,11 +281,11 @@
 "lawn football grass",
 "garden lawn ball",
 "green lawn backyard play",
-"thick lawn grass closeup"
+"thick lawn grass closeup",
+"lawn grass close up",
+"green lawn"
 ],
-[
-"lawn"
-]
+null
 ],
 [
 "beith-alpha-salatalik",
@@ -329,12 +330,11 @@
 "large terracotta planter flowers terrace",
 "big planter pot patio plants",
 "large garden pot flowers",
-"expanded clay pebbles"
+"expanded clay pebbles",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"planter",
-"large"
-]
+null
 ],
 [
 "cicek-tohumu-ekim-takvimi",
@@ -342,11 +342,11 @@
 "zinnia marigold flower bed",
 "annual flowers garden bed",
 "petunia marigold border",
-"flower seedlings tray"
+"flower seedlings tray",
+"flower bed garden",
+"garden flowers"
 ],
-[
-"flower"
-]
+null
 ],
 [
 "cicek-topragina-sebze-ekilir-mi",
@@ -354,11 +354,11 @@
 "potting soil vegetables container",
 "lettuce in pot soil",
 "potting mix container garden",
-"vegetable seedlings pots soil"
+"vegetable seedlings pots soil",
+"potting soil",
+"garden soil compost"
 ],
-[
-"pot"
-]
+null
 ],
 [
 "cicekli-cilek-fidesi-mi-ciceksiz-mi",
@@ -378,11 +378,11 @@
 "pepper plant green fruits",
 "capsicum annuum plant garden",
 "green pepper plant",
-"pepper seedlings tray"
+"pepper seedlings tray",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"pepper"
-]
+null
 ],
 [
 "cikolata-nanesi-saksida",
@@ -424,11 +424,11 @@ null
 "raked soil lawn preparation",
 "prepared soil seeding lawn",
 "lawn seeding soil",
-"bare soil garden raked"
+"bare soil garden raked",
+"lawn grass close up",
+"green lawn"
 ],
-[
-"soil"
-]
+null
 ],
 [
 "cim-tohumu-etiketi-okuma",
@@ -475,11 +475,12 @@ null
 "radish seedlings raised bed",
 "small raised bed vegetables",
 "radishes growing garden",
-"carrot seedlings bed"
+"carrot seedlings bed",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"radish"
-]
+null
 ],
 [
 "cocuklarla-kis-tohum-ekimi",
@@ -499,12 +500,11 @@ null
 "tomato plant large pot patio",
 "vegetables in containers terrace",
 "container vegetable garden pots",
-"pepper plant in pot patio"
+"pepper plant in pot patio",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"pot",
-"container"
-]
+null
 ],
 [
 "dereotu-cesitleri-arom-derem",
@@ -512,11 +512,11 @@ null
 "dill plants garden",
 "anethum graveolens leaves",
 "dill seedlings",
-"fresh dill growing"
+"fresh dill growing",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"dill"
-]
+null
 ],
 [
 "dogum-gunu-bitki-hediyesi",
@@ -548,12 +548,11 @@ null
 "tomato pepper seedlings tray",
 "vegetable seedlings windowsill",
 "pepper seedlings cell tray",
-"tomato seedlings indoor"
+"tomato seedlings indoor",
+"vegetable garden winter",
+"vegetable garden"
 ],
-[
-"seedling",
-"sowing"
-]
+null
 ],
 [
 "ejder-agaci-topragi-dracaena",
@@ -561,11 +560,11 @@ null
 "dracaena marginata pot",
 "dracaena plant indoor",
 "dragon tree houseplant",
-"dracaena potted"
+"dracaena potted",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"dracaena"
-]
+null
 ],
 [
 "emekliye-bahce-hediyesi-sebze-yatagi",
@@ -573,12 +572,12 @@ null
 "raised garden bed table lettuce",
 "elevated planter vegetables",
 "raised bed lettuce strawberries",
-"elevated garden bed balcony"
+"elevated garden bed balcony",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"raised",
-"bed"
-]
+null
 ],
 [
 "fide-ekim-tarihi-hesaplama",
@@ -586,11 +585,11 @@ null
 "tomato seedlings sprouting tray",
 "seed sowing tray soil",
 "seedlings germinating tray",
-"sowing seeds indoors tray"
+"sowing seeds indoors tray",
+"vegetable garden winter",
+"vegetable garden"
 ],
-[
-"seedlings"
-]
+null
 ],
 [
 "fide-kac-haftada-dikilir",
@@ -610,14 +609,11 @@ null
 "seed tray humidity dome",
 "propagator seedlings lid",
 "seedlings tray plastic cover",
-"seed starting tray dome"
+"seed starting tray dome",
+"seedlings tray",
+"vegetable seedlings"
 ],
-[
-"seed",
-"seedling",
-"propagator",
-"tray"
-]
+null
 ],
 [
 "fide-sasirtma-topragi-karisim",
@@ -674,12 +670,11 @@ null
 "vegetable seedlings tray dark soil",
 "young seedlings potting mix",
 "seedlings watering can tray",
-"pepper seedlings tray"
+"pepper seedlings tray",
+"potting soil",
+"garden soil compost"
 ],
-[
-"seedling",
-"seedlings"
-]
+null
 ],
 [
 "fidesiz-cicek-ekimi",
@@ -699,12 +694,12 @@ null
 "shade cloth vegetable garden",
 "lettuce under shade cloth",
 "balcony vegetable garden planter",
-"raised planter lettuce balcony"
+"raised planter lettuce balcony",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"shade",
-"lettuce"
-]
+null
 ],
 [
 "gram-tohum-kac-adet-tablosu",
@@ -712,11 +707,11 @@ null
 "vegetable seeds assortment",
 "different seeds closeup",
 "seeds variety macro",
-"carrot tomato seeds"
+"carrot tomato seeds",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"seeds"
-]
+null
 ],
 [
 "gun-uzunlugu-ve-ekim",
@@ -724,12 +719,11 @@ null
 "winter vegetable garden low sun",
 "spinach seedlings winter",
 "lettuce seedlings cold frame",
-"winter sunlight garden bed"
+"winter sunlight garden bed",
+"vegetable garden winter",
+"vegetable garden"
 ],
-[
-"winter",
-"garden"
-]
+null
 ],
 [
 "hediye-gelen-bitki-ilk-hafta",
@@ -737,13 +731,11 @@ null
 "poinsettia pot windowsill",
 "potted houseplant windowsill winter",
 "cyclamen pot indoor",
-"potted plant table window"
+"potted plant table window",
+"potted plant",
+"herbs in pots"
 ],
-[
-"poinsettia",
-"cyclamen",
-"houseplant"
-]
+null
 ],
 [
 "helda-fasulye-genis-sirik",
@@ -751,12 +743,11 @@ null
 "flat pole beans",
 "romano beans plant",
 "pole beans trellis garden",
-"runner beans on poles"
+"runner beans on poles",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"bean",
-"phaseolus"
-]
+null
 ],
 [
 "hercai-menekse-tohumu-ekimi",
@@ -776,11 +767,11 @@ null
 "expanded clay pebbles",
 "clay pebbles hydroponics",
 "leca balls close up",
-"hydroton clay balls"
+"hydroton clay balls",
+"potting soil",
+"garden soil compost"
 ],
-[
-"clay"
-]
+null
 ],
 [
 "humik-asitli-cocopeat",
@@ -788,11 +779,11 @@ null
 "coco peat block expanded",
 "coir peat bucket",
 "coconut coir growing medium",
-"coir block water"
+"coir block water",
+"potting soil",
+"garden soil compost"
 ],
-[
-"coir"
-]
+null
 ],
 [
 "ilkbaharda-cim-ekimi-hazirlik",
@@ -812,11 +803,11 @@ null
 "tiny seedlings soil surface",
 "petunia seedlings",
 "seedlings germinating tray",
-"sprouting seeds soil"
+"sprouting seeds soil",
+"flower bed garden",
+"garden flowers"
 ],
-[
-"seedling"
-]
+null
 ],
 [
 "itir-gul-kokulu-sardunya",
@@ -836,11 +827,11 @@ null
 "daikon radish harvest",
 "daikon radish garden",
 "white radish roots soil",
-"daikon growing vegetable garden"
+"daikon growing vegetable garden",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"daikon"
-]
+null
 ],
 [
 "kadife-cicegi-cesitleri",
@@ -874,11 +865,11 @@ null
 "curly kale plant garden",
 "red russian kale plant",
 "kale varieties vegetable garden",
-"cavolo nero plants"
+"cavolo nero plants",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"kale"
-]
+null
 ],
 [
 "kalorifer-ustunde-tohum-cimlendirme",
@@ -886,12 +877,11 @@ null
 "seed tray germination windowsill",
 "seedlings propagator lid",
 "germinating seeds tray",
-"seed starting tray seedlings"
+"seed starting tray seedlings",
+"seedlings tray",
+"vegetable seedlings"
 ],
-[
-"seed",
-"germination"
-]
+null
 ],
 [
 "kamissi-yumak-cim-turu",
@@ -899,11 +889,11 @@ null
 "festuca arundinacea",
 "tall fescue lawn",
 "tall fescue grass",
-"green lawn close up"
+"green lawn close up",
+"lawn grass close up",
+"green lawn"
 ],
-[
-"fescue"
-]
+null
 ],
 [
 "kapali-balkonda-bitki-bakimi-kis",
@@ -911,12 +901,11 @@ null
 "condensation window plants",
 "potted plants window winter",
 "geranium pots window",
-"houseplants glass balcony"
+"houseplants glass balcony",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"window",
-"plant"
-]
+null
 ],
 [
 "kara-lahana-yaprak-hasadi",
@@ -924,7 +913,9 @@ null
 "collard greens plant garden",
 "collard plant stem leaves",
 "kale plant harvested lower leaves",
-"black cabbage collard garden"
+"black cabbage collard garden",
+"vegetable garden",
+"vegetable plants garden"
 ],
 null
 ],
@@ -946,12 +937,12 @@ null
 "square foot garden grid",
 "square foot gardening raised bed",
 "raised bed grid planting",
-"square foot garden lettuce"
+"square foot garden lettuce",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"square",
-"garden"
-]
+null
 ],
 [
 "kekik-tohumu-ekimi-saksida",
@@ -959,11 +950,11 @@ null
 "thyme seedlings pot",
 "thyme plant pot",
 "thymus vulgaris pot",
-"young thyme plant"
+"young thyme plant",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"thyme"
-]
+null
 ],
 [
 "kil-biber-tatli-aci",
@@ -1023,11 +1014,11 @@ null
 "succulents windowsill winter",
 "cactus pots window",
 "aloe vera windowsill",
-"houseplants window sill"
+"houseplants window sill",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"windowsill"
-]
+null
 ],
 [
 "kis-sebze-bahcesi-plani-24-fide",
@@ -1035,12 +1026,12 @@ null
 "cabbage seedlings raised bed",
 "broccoli plants raised bed",
 "kohlrabi plants garden",
-"brassica seedlings bed"
+"brassica seedlings bed",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"cabbage",
-"bed"
-]
+null
 ],
 [
 "kisin-balkon-saksisi-sulama",
@@ -1048,11 +1039,11 @@ null
 "balcony plants winter",
 "balcony pots winter sun",
 "potted plants balcony railing",
-"winter balcony garden"
+"winter balcony garden",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"balcony"
-]
+null
 ],
 [
 "kisin-bitki-besini-verilir-mi",
@@ -1060,11 +1051,11 @@ null
 "houseplants windowsill winter",
 "indoor plants window",
 "potted plants windowsill",
-"house plants sunlight window"
+"house plants sunlight window",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"plant"
-]
+null
 ],
 [
 "kisin-bos-bahce-yatagi",
@@ -1072,12 +1063,12 @@ null
 "raised bed mulch winter",
 "garden bed covered with straw",
 "raised garden bed winter",
-"leaf mulch vegetable bed"
+"leaf mulch vegetable bed",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"bed",
-"mulch"
-]
+null
 ],
 [
 "kislik-fide-hasat-suresi",
@@ -1098,11 +1089,11 @@ null
 "bolting lettuce",
 "lettuce flowering stalk",
 "bolted spinach",
-"bolting vegetables garden"
+"bolting vegetables garden",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"bolting"
-]
+null
 ],
 [
 "kocas-patlicani-ata-tohumu",
@@ -1122,11 +1113,11 @@ null
 "balcony flowers pots",
 "petunia balcony planter",
 "stock flowers matthiola",
-"carnation flowers pot"
+"carnation flowers pot",
+"flower bed garden",
+"garden flowers"
 ],
-[
-"flower"
-]
+null
 ],
 [
 "koy-domatesi-tohumu",
@@ -1146,11 +1137,11 @@ null
 "mini greenhouse seedlings shelves",
 "small greenhouse seed trays",
 "greenhouse seedlings trays spring",
-"plastic greenhouse seedlings"
+"plastic greenhouse seedlings",
+"seedlings tray",
+"vegetable seedlings"
 ],
-[
-"greenhouse"
-]
+null
 ],
 [
 "kumkuat-meyve-dokumu-nedenleri",
@@ -1258,11 +1249,11 @@ null
 "Monstera deliciosa aerial roots",
 "monstera aerial root stem",
 "swiss cheese plant aerial roots",
-"monstera deliciosa stem roots"
+"monstera deliciosa stem roots",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"monstera"
-]
+null
 ],
 [
 "monstera-topragi-havadar-karisim",
@@ -1322,11 +1313,11 @@ null
 "mint seedlings",
 "mentha seedlings pot",
 "herb seedlings sprouting pot",
-"mint sprouts soil"
+"mint sprouts soil",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"seedlings"
-]
+null
 ],
 [
 "nantes-havuc-saksida",
@@ -1370,11 +1361,11 @@ null
 "pink tomato plant",
 "pink tomatoes vine",
 "pink tomato fruit",
-"brandywine tomato vine"
+"brandywine tomato vine",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"tomato"
-]
+null
 ],
 [
 "pencere-onunde-kis-yesilligi-plani",
@@ -1382,12 +1373,11 @@ null
 "cress growing windowsill",
 "arugula pots windowsill",
 "herbs windowsill winter",
-"parsley pot window"
+"parsley pot window",
+"vegetable garden winter",
+"vegetable garden"
 ],
-[
-"windowsill",
-"herb"
-]
+null
 ],
 [
 "portakal-nanesi-yetistirme",
@@ -1407,11 +1397,11 @@ null
 "arugula plants garden",
 "rocket salad plants",
 "eruca sativa leaves",
-"arugula growing container"
+"arugula growing container",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"arugula"
-]
+null
 ],
 [
 "romanesco-piramit-karnabahar",
@@ -1431,11 +1421,11 @@ null
 "sphagnum peat moss close up",
 "peat moss potting",
 "peat substrate texture",
-"peat moss hand"
+"peat moss hand",
+"potting soil",
+"garden soil compost"
 ],
-[
-"peat"
-]
+null
 ],
 [
 "sahnali-aci-sivri-biber",
@@ -1467,14 +1457,11 @@ null
 "large terracotta pots patio",
 "plant pots on terrace tiles",
 "pot feet terracotta",
-"patio container plants stone"
+"patio container plants stone",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"pot",
-"pots",
-"patio",
-"terrace"
-]
+null
 ],
 [
 "saksi-kisin-catlar-mi",
@@ -1482,11 +1469,11 @@ null
 "frost flower pots winter",
 "terracotta pots snow",
 "garden pots frost",
-"clay pots winter garden"
+"clay pots winter garden",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"pot"
-]
+null
 ],
 [
 "saksi-rengi-kok-isisi",
@@ -1494,11 +1481,11 @@ null
 "colorful plant pots terrace",
 "white and black flower pots",
 "plastic plant pots balcony sun",
-"potted plants sunny balcony"
+"potted plants sunny balcony",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"pots"
-]
+null
 ],
 [
 "saksida-leonardit-kullanimi",
@@ -1506,12 +1493,11 @@ null
 "potting soil mixing",
 "potting mix trowel",
 "repotting plant soil",
-"dark potting compost"
+"dark potting compost",
+"potting soil",
+"garden soil compost"
 ],
-[
-"soil",
-"potting"
-]
+null
 ],
 [
 "salata-bahcesi-plani-36-fide",
@@ -1544,11 +1530,11 @@ null
 "bush beans container",
 "bush bean plants pot",
 "green beans bush plant",
-"dwarf french bean pot"
+"dwarf french bean pot",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"bean"
-]
+null
 ],
 [
 "sebze-tohumu-cimlenme-suresi",
@@ -1570,11 +1556,12 @@ null
 "balcony raised bed vegetables",
 "large pots vegetables balcony",
 "container vegetable garden terrace",
-"planter box vegetables patio"
+"planter box vegetables patio",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"vegetable"
-]
+null
 ],
 [
 "seffaf-orkide-saksisi",
@@ -1582,12 +1569,11 @@ null
 "phalaenopsis roots clear pot",
 "orchid roots transparent pot",
 "phalaenopsis aerial roots",
-"moth orchid pot roots"
+"moth orchid pot roots",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"orchid",
-"phalaenopsis"
-]
+null
 ],
 [
 "sehpali-sebze-yatagi-hangi-sebze",
@@ -1595,12 +1581,12 @@ null
 "raised bed on legs lettuce",
 "elevated garden bed vegetables",
 "waist high planter vegetables",
-"raised planter box lettuce balcony"
+"raised planter box lettuce balcony",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"raised",
-"bed"
-]
+null
 ],
 [
 "seyrek-cime-tohum-atma",
@@ -1608,12 +1594,11 @@ null
 "lawn overseeding grass seedlings",
 "new grass seedlings lawn",
 "patchy lawn grass",
-"grass seed sprouting lawn"
+"grass seed sprouting lawn",
+"lawn grass close up",
+"green lawn"
 ],
-[
-"grass",
-"lawn"
-]
+null
 ],
 [
 "simbo-oturak-fasulye",
@@ -1621,11 +1606,11 @@ null
 "bush bean row garden",
 "green bean plants row",
 "bush beans vegetable garden",
-"french beans garden row"
+"french beans garden row",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"bean"
-]
+null
 ],
 [
 "sirik-hiyar-file-ip",
@@ -1645,11 +1630,11 @@ null
 "houseplants windowsill",
 "potted houseplants leaves",
 "indoor plants pots window",
-"houseplant leaves water drops"
+"houseplant leaves water drops",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"houseplant"
-]
+null
 ],
 [
 "sugarloaf-hindiba-kislik-salata",
@@ -1657,11 +1642,11 @@ null
 "sugarloaf chicory",
 "pan di zucchero chicory",
 "chicory head garden",
-"sugar loaf chicory plant"
+"sugar loaf chicory plant",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"chicory"
-]
+null
 ],
 [
 "sultani-bamya-yetistirme",
@@ -1693,11 +1678,11 @@ null
 "potted plant saucer windowsill",
 "houseplant pot with saucer",
 "plant pots balcony floor",
-"terracotta pot saucer plant"
+"terracotta pot saucer plant",
+"balcony garden pots",
+"potted plants balcony"
 ],
-[
-"pot"
-]
+null
 ],
 [
 "tatsoi-nedir-kis-yesilligi",
@@ -1705,11 +1690,11 @@ null
 "tatsoi plant",
 "tatsoi rosette garden",
 "Brassica rapa narinosa",
-"tatsoi leaves bed"
+"tatsoi leaves bed",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"tatsoi"
-]
+null
 ],
 [
 "tek-yillik-cicek-tarhi",
@@ -1717,13 +1702,11 @@ null
 "annual flower bed zinnia",
 "zinnia flower border",
 "calendula flower bed",
-"colorful annual flowers garden border"
+"colorful annual flowers garden border",
+"flower bed garden",
+"garden flowers"
 ],
-[
-"flower",
-"zinnia",
-"calendula"
-]
+null
 ],
 [
 "teras-sebze-yatagi-tekerlekli-mi-sabit-mi",
@@ -1731,11 +1714,12 @@ null
 "raised bed terrace vegetables",
 "rooftop garden raised bed",
 "balcony vegetable planter",
-"terrace vegetable garden"
+"terrace vegetable garden",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"garden"
-]
+null
 ],
 [
 "tohum-envanteri-ocak",
@@ -1755,11 +1739,11 @@ null
 "seed packets paper envelopes",
 "flower seeds envelope",
 "seeds in small paper bags",
-"marigold seeds dried"
+"marigold seeds dried",
+"potted plant",
+"herbs in pots"
 ],
-[
-"seed"
-]
+null
 ],
 [
 "tohum-ustu-ortu-malzemesi",
@@ -1767,12 +1751,11 @@ null
 "seedlings vermiculite tray",
 "seed tray sowing compost",
 "germinating seedlings cell tray",
-"seed sowing tray soil"
+"seed sowing tray soil",
+"potting soil",
+"garden soil compost"
 ],
-[
-"seed",
-"vermiculite"
-]
+null
 ],
 [
 "topak-patlican-ata-tohumu",
@@ -1780,11 +1763,11 @@ null
 "round eggplant plant",
 "eggplant on plant garden",
 "aubergine fruit plant",
-"globe eggplant"
+"globe eggplant",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"eggplant"
-]
+null
 ],
 [
 "toprak-duzenleyici-nedir",
@@ -1817,11 +1800,12 @@ null
 "raised bed along fence",
 "long raised garden bed",
 "vegetable bed fence",
-"narrow raised bed garden"
+"narrow raised bed garden",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"bed"
-]
+null
 ],
 [
 "vermikulitli-torf-tohum-ekimi",
@@ -1829,11 +1813,11 @@ null
 "vermiculite seedlings tray",
 "seed tray peat vermiculite",
 "vermiculite potting mix",
-"seedlings in seed tray soil"
+"seedlings in seed tray soil",
+"potting soil",
+"garden soil compost"
 ],
-[
-"vermiculite"
-]
+null
 ],
 [
 "viyol-temizligi-yeniden-kullanma",
@@ -1841,11 +1825,11 @@ null
 "empty seed trays stacked",
 "plastic seedling trays empty",
 "seed tray cells plastic",
-"empty plug trays"
+"empty plug trays",
+"seedlings tray",
+"vegetable seedlings"
 ],
-[
-"tray"
-]
+null
 ],
 [
 "viyolde-goze-kac-tohum",
@@ -1853,11 +1837,11 @@ null
 "seedling tray sprouts",
 "seed tray seedlings cells",
 "plug tray seedlings",
-"seedlings in cell tray"
+"seedlings in cell tray",
+"seedlings tray",
+"vegetable seedlings"
 ],
-[
-"seedling"
-]
+null
 ],
 [
 "viyole-kac-litre-toprak",
@@ -1865,11 +1849,11 @@ null
 "seed tray filled with soil",
 "seedling plug tray compost",
 "cell tray potting mix",
-"seed starting tray soil"
+"seed starting tray soil",
+"seedlings tray",
+"vegetable seedlings"
 ],
-[
-"tray"
-]
+null
 ],
 [
 "yaprak-parlatici-hangi-bitkiye",
@@ -1889,12 +1873,11 @@ null
 "leca clay pebbles plant",
 "hydroponic houseplant clay pebbles",
 "expanded clay aggregate pot plant",
-"semi hydroponic plant roots"
+"semi hydroponic plant roots",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"clay",
-"pebbles"
-]
+null
 ],
 [
 "yazlik-evde-sebze-bahcesi",
@@ -1902,12 +1885,12 @@ null
 "straw mulch vegetable bed",
 "raised bed tomatoes peppers mulch",
 "drip irrigation vegetable garden",
-"chard raised bed"
+"chard raised bed",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"mulch",
-"vegetable"
-]
+null
 ],
 [
 "yedikule-marul-uzun-yaprakli",
@@ -1915,12 +1898,11 @@ null
 "romaine lettuce garden",
 "cos lettuce plants bed",
 "romaine lettuce growing soil",
-"lettuce rows vegetable garden"
+"lettuce rows vegetable garden",
+"vegetable garden",
+"vegetable plants garden"
 ],
-[
-"lettuce",
-"romaine"
-]
+null
 ],
 [
 "yeni-eve-bitki-hediyesi",
@@ -1942,12 +1924,12 @@ null
 "raised bed seedlings lettuce radish",
 "new raised garden bed seedlings",
 "raised bed young vegetables",
-"raised bed spring planting"
+"raised bed spring planting",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"raised",
-"bed"
-]
+null
 ],
 [
 "yerli-biber-cesitleri",
@@ -1967,12 +1949,12 @@ null
 "raised bed winter vegetables",
 "raised garden bed kale winter",
 "raised bed cabbage chard",
-"winter vegetable garden raised bed"
+"winter vegetable garden raised bed",
+"raised garden bed vegetables",
+"raised bed garden",
+"wooden raised bed"
 ],
-[
-"raised",
-"bed"
-]
+null
 ],
 [
 "zeytin-agaci-topragi-saksi",
@@ -1980,10 +1962,10 @@ null
 "olive tree pot",
 "potted olive tree",
 "olea europaea container",
-"young olive tree terracotta"
+"young olive tree terracotta",
+"houseplant pot indoor",
+"potted houseplant"
 ],
-[
-"olive"
-]
+null
 ]
 ]

@@ -40,7 +40,7 @@ async function openverse(q, sart) {
     .map((x) => ({ id: 'ov:' + x.id, url: x.url, kaynak: x.foreign_landing_url, yazar: (x.creator || '').slice(0, 80), lisans: (x.license || '').toUpperCase(), baslik: x.title || '' }));
 }
 
-let yeni = 0, yok = 0;
+let yeni = 0, yok = 0; const bulunan = [];
 for (const [slug, sorgular, sart] of liste) {
   const hedef = `${DIZIN}/${slug}.webp`;
   if (fs.existsSync(hedef)) continue;
@@ -57,7 +57,7 @@ for (const [slug, sorgular, sart] of liste) {
           let doy = 0; for (let i = 0; i < data.length; i += 3) doy += Math.max(data[i], data[i + 1], data[i + 2]) - Math.min(data[i], data[i + 1], data[i + 2]);
           if (doy / (data.length / 3) < 18) throw new Error('renksiz');
           await sharp(buf).rotate().resize(960, 640, { fit: 'cover', position: 'attention' }).webp({ quality: 74 }).toFile(hedef);
-          kayit[slug] = { ...a, sorgu: q }; kullanilan.add(a.id);
+          kayit[slug] = { ...a, sorgu: q }; kullanilan.add(a.id); bulunan.push(slug);
           console.log(`✓ ${slug} ← ${a.id} ${a.lisans}`); tamam = true; yeni++; break;
         } catch (e) { console.log(`  ${slug} atlandı ${a.id}: ${e.message}`); }
       }
@@ -72,7 +72,7 @@ for (const [slug, sorgular, sart] of liste) {
 }
 
 // Temas sayfaları: 4x6 ızgara, altında slug
-const adlar = liste.map((x) => x[0]).filter((s) => fs.existsSync(`${DIZIN}/${s}.webp`));
+const adlar = bulunan.length ? bulunan : liste.map((x) => x[0]).filter((s) => fs.existsSync(`${DIZIN}/${s}.webp`)); // yalnız bu çalışmada bulunanlar (gözden geçirme için)
 for (const f of fs.readdirSync('veri/tohumexpress/blog').filter((f) => /^kapak-onizleme-\d+\.jpg$/.test(f))) fs.unlinkSync('veri/tohumexpress/blog/' + f);
 const W = 320, Hh = 213, ETK = 26;
 for (let s = 0; s * 24 < adlar.length; s++) {
