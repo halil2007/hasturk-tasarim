@@ -1,0 +1,54 @@
+{
+ "slug": "fide-ekim-tarihi-hesaplama",
+ "tarih": "2027-02-12T19:20:00+03:00",
+ "baslik": "Fide Ekim Tarihi Hesaplama: Son Dondan Geriye Sayım",
+ "seo_baslik": "Fide Ekim Tarihi Hesaplama: Son Dondan Geriye",
+ "meta": "Fide ekim tarihi hesaplama: son don tarihinden güvenli dikim gününü bulup domates için 35, biber için 50 gün geri sayma yöntemi ve örnek il tablosu.",
+ "ozet": "Domates ve biber tohumunu hangi gün ekeceğinizi üç adımda hesaplayın: bölgenizin ortalama son don tarihi, güvenli dikim günü ve fide süresi kadar geriye sayım. Örnek il tablosu ve hesap örneği.",
+ "kategori": "Ekim takvimi",
+ "odak": "fide ekim tarihi hesaplama",
+ "kapak_alt": "Takvim yaprağının yanında, nemli toprakla dolu bir fide viyolüne ekilmiş domates tohumlarının ilk filizleri",
+ "kapak_sorgu": [
+  "tomato seedlings sprouting tray",
+  "seed sowing tray soil",
+  "seedlings germinating tray",
+  "sowing seeds indoors tray"
+ ],
+ "kapak_sart": [
+  "seedlings"
+ ],
+ "icerik": "<p><strong>Fide ekim tarihi hesaplama nasıl yapılır?</strong> Önce bölgenizin ortalama son don tarihini bulun ve buna en az bir hafta ekleyerek güvenli dikim gününü belirleyin; o tarihte geceler de 10 °C'nin altına düşmemelidir. Sonra bu günden fidenin hazırlanma süresi kadar geriye sayın: domates için yaklaşık 30–35 gün, biber ve patlıcan için 45–50 gün. Bulduğunuz gün tohum ekim tarihidir.</p>\n<h2>Neden geriye doğru hesaplanır?</h2>\n<p>Fide yetiştirmede hedef, fidenin dikime tam hazır olduğu gün ile havanın dikime uygun olduğu günü çakıştırmaktır. Fide erken hazır olursa küçük gözde bekler ve yaşlanır. Geç hazır olursa sıcak gün kaybedilir ve hasat gecikir.</p>\n<p>Havayı değiştiremeyiz, ama tohumu ne zaman ekeceğimizi seçebiliriz. Bu yüzden hesap sabit noktadan başlar: dikim günü. Oradan geriye doğru fidenin ihtiyaç duyduğu süre kadar sayılır.</p>\n<h2>Fide ekim tarihi hesaplama formülü</h2>\n<p>Hesap üç basit adımdan oluşur.</p>\n<ol>\n<li><strong>Son don tarihini bulun.</strong> Bulunduğunuz yerde ilkbaharda son donun ortalama hangi tarihte görüldüğünü öğrenin.</li>\n<li><strong>Güvenli dikim gününü belirleyin.</strong> Son don tarihine en az 7 gün ekleyin. Domates, biber ve patlıcan için gece sıcaklığının da düzenli olarak 10 °C'nin üstüne çıkmış olması gerekir. İki koşuldan hangisi daha geç geliyorsa o günü alın.</li>\n<li><strong>Fide süresi kadar geri sayın.</strong> Dikim gününden domates için 30–35 gün, biber ve patlıcan için 45–50 gün çıkarın.</li>\n</ol>\n<blockquote>Ekim günü = (son don + en az 7 gün) − fide süresi</blockquote>\n<p>Fide süreleri tohum paketlerindeki bilgilere dayanır. Örneğin <a href=\"/altinvadi-koy-tipi-domates-tohumu-5-gr\">köy tipi domates tohumu</a> için dikimden 30–35 gün önce ekim, 6–8 günde çimlenme ve 4–6 haftada hazır fide belirtilir. Biber ve patlıcan tohumlarında ise ekim, dikimden 45–50 gün önce önerilir.</p>\n<h2>Hesap örneği: Ankara'da domates ve biber</h2>\n<table>\n<thead><tr><th>Adım</th><th>Domates</th><th>Biber</th></tr></thead>\n<tbody>\n<tr><td>Ortalama son don</td><td>Nisan ortası</td><td>Nisan ortası.</td></tr>\n<tr><td>Güvenli dikim günü</td><td>Yaklaşık 1–5 Mayıs</td><td>Yaklaşık 5–10 Mayıs.</td></tr>\n<tr><td>Fide süresi</td><td>35 gün</td><td>50 gün.</td></tr>\n<tr><td>Hesaplanan ekim günü</td><td>Yaklaşık 27–31 Mart</td><td>Yaklaşık 16–21 Mart.</td></tr>\n</tbody>\n</table>\n<p>Biber sıcağı domatesten daha çok sevdiği için güvenli dikim günü birkaç gün sonraya alınmıştır. Sonuç, biber tohumu ürün bilgisinde Ankara için verilen mart ortası ekim önerisiyle örtüşür.</p>\n<h2>Örnek il tablosu</h2>\n<p>Aşağıdaki tablo, yöntemi farklı iklimlerde göstermek için hazırlanmıştır. Son don tarihleri uzun yıllar ortalamasına dayanan yaklaşık değerlerdir ve yıldan yıla 2–3 hafta oynayabilir. Kendi yerinizin verisini Meteoroloji Genel Müdürlüğünden ya da il tarım müdürlüğünden kontrol edin. Yükselti ve vadi tabanı gibi yerel farklar da tarihi değiştirir.</p>\n<table>\n<thead><tr><th>Örnek il</th><th>Yaklaşık son don</th><th>Güvenli dikim</th><th>Domates ekimi</th><th>Biber ve patlıcan ekimi</th></tr></thead>\n<tbody>\n<tr><td>Antalya</td><td>Şubat başı, çoğu yıl don yok</td><td>Mart sonu</td><td>Şubat sonu</td><td>Şubat başı.</td></tr>\n<tr><td>İzmir</td><td>Şubat sonu</td><td>Nisan başı</td><td>Mart başı</td><td>Şubat ortası.</td></tr>\n<tr><td>İstanbul</td><td>Mart ortası–sonu</td><td>Nisan ortası</td><td>Mart ortası</td><td>Şubat sonu.</td></tr>\n<tr><td>Bursa</td><td>Mart sonu–nisan başı</td><td>Nisan sonu</td><td>Mart sonu</td><td>Mart başı–ortası.</td></tr>\n<tr><td>Ankara</td><td>Nisan ortası</td><td>Mayıs başı</td><td>Mart sonu</td><td>Mart ortası.</td></tr>\n<tr><td>Konya, Kayseri</td><td>Nisan sonu–mayıs başı</td><td>Mayıs ortası</td><td>Nisan başı–ortası</td><td>Mart sonu.</td></tr>\n<tr><td>Erzurum</td><td>Mayıs sonu</td><td>Haziran başı–ortası</td><td>Mayıs başı</td><td>Nisan ortası.</td></tr>\n</tbody>\n</table>\n<p>Ilık kıyılarda don neredeyse yoksa belirleyici olan gece sıcaklığıdır. Antalya'da hesabın son dondan değil, gecelerin ısındığı tarihten başlamasının nedeni budur. Soğuk ve kısa sezonlu bölgelerde ise hesaplanan tarih, sonbahar donlarından önce yeterli hasat süresi bırakıp bırakmadığına göre kontrol edilmelidir.</p>\n<h2>Aynı yöntem başka fidelerde</h2>\n<p>Fide ekim tarihi hesaplama yöntemi yalnız domates ve biberle sınırlı değildir. Değişen iki şey vardır: fidenin hazırlanma süresi ve bitkinin soğuğa dayanıklılığı. Soğuğa dayanıklı türlerde dikim günü son dondan önceye bile alınabilir.</p>\n<table>\n<thead><tr><th>Fide</th><th>Yaklaşık fide süresi</th><th>Dikim günü nasıl seçilir?</th></tr></thead>\n<tbody>\n<tr><td>Patlıcan</td><td>45–50 gün</td><td>Biberle aynı; geceler ısınınca.</td></tr>\n<tr><td>Hıyar, kabak</td><td>3–4 hafta</td><td>Son dondan 1–2 hafta sonra; kök zedelenmesine hassas olduğu için fazla bekletilmez.</td></tr>\n<tr><td>Lahana, brokoli, karnabahar</td><td>4–6 hafta</td><td>Hafif dona dayanır; ilkbaharda son dondan 2–3 hafta önce dikilebilir.</td></tr>\n<tr><td>Marul</td><td>3–4 hafta</td><td>Hafif dona dayanır; serin günlerde dikilir.</td></tr>\n</tbody>\n</table>\n<p>Soğuğa dayanıklı türlerde hesabın ikinci bir sınırı vardır: sıcak. Lahanagiller ve marul baş bağlamadan önce havaların fazla ısınmaması gerekir. Bu türlerde ekim gününü hem son dona hem de yaz sıcağının başladığı tarihe göre kontrol edin.</p>\n<h2>Hesabı etkileyen dört etken</h2>\n<ul>\n<li><strong>Ortam sıcaklığı:</strong> Fide ılık ve aydınlık bir odada daha hızlı büyür. Serin bir odada büyüyorsa fide süresine bir hafta ekleyin.</li>\n<li><strong>Işık:</strong> Kısa ve kapalı kış günlerinde fide yavaş büyür ve uzar. Şubatta ekim yapanlar en aydınlık pencereyi seçmelidir.</li>\n<li><strong>Alıştırma süresi:</strong> Fideyi dikimden önce 7–10 gün dış havaya alıştırmak gerekir. Paketlerdeki süre bunu içermiyorsa hesaba bir hafta ekleyin.</li>\n<li><strong>Şaşırtma:</strong> Fideyi viyolden daha büyük bir kaba şaşırtacaksanız fide bekleme süresini 1–2 hafta uzatabilirsiniz.</li>\n</ul>\n<p>Fidenin dikime hazır olduğunu anlamanın işaretleri, yani yaprak sayısı, boy ve kök durumu <a href=\"/blog/fide-kac-haftada-dikilir\">fide kaç haftada dikilir</a> yazısında ayrıntılı anlatılıyor. İlk gerçek yaprakların ne zaman çıktığını izlemek için <a href=\"/blog/fidede-gercek-yaprak\">fidede gerçek yaprak</a> yazısına bakabilirsiniz.</p>\n<h2>Ekim gününü takvime işlemek</h2>\n<ol>\n<li>Bulunduğunuz yerin ortalama son don tarihini bir kenara yazın.</li>\n<li>Güvenli dikim gününü işaretleyin ve hava tahminine göre bir hafta oynayabileceğini not edin.</li>\n<li>Her tür için ekim gününü hesaplayıp takvime yazın. Biber ve patlıcan önce, domates sonra gelir.</li>\n<li>Tohum, viyol ve toprağı ekim gününden önce hazırlayın.</li>\n<li>Çimlenme ve yaprak tarihlerini not alın; gelecek yıl hesabı kendi verinizle düzeltirsiniz.</li>\n</ol>\n<p>Ekim günü geldiğinde hafif ve ince dokulu bir harç kullanın. <a href=\"/hg-premium-fide-topragi\">Premium fide toprağı</a> vermikülit, torf, cocopeat, perlit ve solucan gübresi içeren hazır bir karışımdır. <a href=\"/45-goz-yuvarlak-fide-viyolu\">45 göz yuvarlak fide viyolü</a> ise 75 cc'lik gözleriyle domates ve biber fidelerinin dikime kadar gelişimine yeter.</p>\n<h2>Hesap tutmadıysa: sık yapılan hatalar</h2>\n<p>Hesaplanan tarih doğru olsa bile fide beklenenden geç ya da erken hazır olabilir. Fide yaprakları sararıyorsa ya da gelişme durduysa nedenleri için <a href=\"/blog/fide-yapraklari-sarariyor\">fide yaprakları sararıyor</a> yazısına bakabilirsiniz. En sık hatalar şunlardır: son don yerine takvimdeki ilk ılık günü esas almak, soğuk odada çimlenmeyi beklemek ve alıştırma süresini unutmak.</p>\n<p>Ilık kıyılarda kışın açık alanda yetişen sebzeleri merak ediyorsanız <a href=\"/blog/aralik-ayinda-ne-ekilir\">aralık ayında ne ekilir</a> yazısı mevsimin seçeneklerini sıralar.</p>",
+ "sss": [
+  {
+   "soru": "Son don tarihimi nereden öğrenirim?",
+   "cevap": "Meteoroloji Genel Müdürlüğünün il ve istasyon verileri en güvenilir kaynaktır. Bulunduğunuz yerin il ya da ilçe tarım müdürlüğü de yöreye uygun dikim zamanını bilir. Yakın çevrede uzun süredir bahçe yapanların gözlemi de iyi bir ek bilgidir."
+  },
+  {
+   "soru": "Tohumu hesaplanan tarihten erken ekersem ne olur?",
+   "cevap": "Fide dikim gününden önce hazır olur ve küçük gözde beklerken yaşlanır. Kökü sarar, alt yaprakları sararır, bazen çiçek açar. Erken ekecekseniz fideyi büyük bir kaba şaşırtmaya hazırlıklı olun."
+  },
+  {
+   "soru": "Geç ekim yaparsam hasat ne kadar gecikir?",
+   "cevap": "Gecikme kabaca ekimdeki gecikme kadardır. Kısa sezonlu soğuk bölgelerde birkaç haftalık gecikme, sonbahar donlarından önce olgunlaşacak meyve sayısını azaltır. Ilık bölgelerde etkisi daha azdır."
+  },
+  {
+   "soru": "Serada fide ekim tarihi nasıl hesaplanır?",
+   "cevap": "Aynı yöntem kullanılır, yalnız dikim günü olarak seranın içinde gece sıcaklığının 10 °C üstünde kaldığı tarih alınır. Isıtmasız seralarda bu tarih açık alandan genellikle birkaç hafta önce gelir."
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Meteoroloji Genel Müdürlüğü",
+   "url": "https://www.mgm.gov.tr/"
+  },
+  {
+   "ad": "Tarım ve Orman Bakanlığı",
+   "url": "https://www.tarimorman.gov.tr/"
+  }
+ ],
+ "urunler": [
+  "hg-premium-fide-topragi",
+  "45-goz-yuvarlak-fide-viyolu",
+  "altinvadi-koy-tipi-domates-tohumu-5-gr"
+ ]
+}
