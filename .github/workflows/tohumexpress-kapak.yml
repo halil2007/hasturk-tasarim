@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['scripts/tohumexpress-kapak.json', 'scripts/tohumexpress-kapak-red.json']
+    paths: ['scripts/tohumexpress-kapak.json', 'scripts/tohumexpress-kapak-red.json', 'veri/tohumexpress/blog/kaynak-adresleri.json']
 
 permissions:
   contents: write
@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-package-lock sharp@0.33.5
+      - run: node scripts/tohumexpress-kaynak-kontrol.mjs
       - run: node scripts/tohumexpress-kapak.mjs
       - name: Dala ekle
         run: |
