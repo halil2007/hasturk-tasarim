@@ -12,7 +12,7 @@ K_GUB = 'Toprak & Gübre > Solucan Gübresi'
 def html(giris, icerik, kullanim, uygun):
     return (f'<p>{giris}</p><h3>İçinde ne var?</h3><ul>' + ''.join(f'<li>{x}</li>' for x in icerik) +
             '</ul><h3>Nasıl kullanılır?</h3><ul>' + ''.join(f'<li>{x}</li>' for x in kullanim) +
-            f'</ul><p><strong>Hangi tohumlarla?</strong> {uygun}</p>')
+            f'</ul><p><strong>Hangi bitkiler için?</strong> {uygun}</p>')
 
 URUNLER = [
  dict(slug='hg-premium-fide-topragi', kat=K_FIDE,
@@ -136,13 +136,20 @@ URUNLER = [
    'Fideler, sebzeler, çilek ve aromatik bitkiler.')),
 ]
 
+# Ek ürünler (torf, biyoçar, hümik asit, meyve ağacı ve özel bitki toprakları): metinler toprak-ek-aciklama.json'da, özgün yazıldı
+_ek = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'toprak-ek-aciklama.json')
+if os.path.exists(_ek):
+    for _s, _v in json.load(open(_ek, encoding='utf-8')).items():
+        URUNLER.append(dict(slug=_s, kat=_v['kat'], seo_baslik=_v['seo_baslik'], seo_aciklama=_v['seo_aciklama'],
+                            aciklama=html(_v['giris'], _v['icerik'], _v['kullanim'], _v['uygun'])))
+
 def main(csv_yolu):
     raw = open(csv_yolu, encoding='utf-8-sig').read()
     d = csv.Sniffer().sniff(raw[:5000]).delimiter
     rows = list(csv.DictReader(raw.splitlines(), delimiter=d))
     out_rows, site = [], {}
     for u in URUNLER:
-        vs = [r for r in rows if r['Slug'] == u['slug']]
+        vs = [r for r in rows if r['Slug'].strip() == u['slug'] and r.get('Silindi mi?') != 'true']
         assert vs, u['slug']
         for r in vs:
             r2 = dict(r)

@@ -151,5 +151,302 @@
   1,
   "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e77f2724-82e7-4ced-b71e-bf76ce94ff1f/image_540.webp",
   "Solucan Gübresi"
+ ],
+ "guzelbahce-ithal-torf-genel-kullanim": [
+  "Güzelbahçe İthal Torf Genel Kullanım",
+  "Güzelbahçe",
+  275.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/c0896760-829c-4491-9037-1b02b92ffe2b/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "hg-asidik-torf": [
+  "HG Asidik Torf",
+  "HG",
+  250.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/66528ac5-2dae-4680-9ed8-e065ca681083/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "hg-ham-torf": [
+  "HG Ham Torf",
+  "HG",
+  399.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4ba27ff5-cb84-471c-96ab-0c4862f5951e/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "qts-ithal-sphagnum-ham-torf-220-lt-0-25mm": [
+  "QTS İthal Sphagnum Ham Torf 220 Lt (0-25mm)",
+  "QTS",
+  2394.0,
+  3400.0,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/35d512fb-e989-4f0c-ae66-1f1171881f9d/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "biochar-mese-odunu-bazli-karbon-toprak-duzenleyici": [
+  "Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici",
+  "HG",
+  390.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/522394c9-e0c8-4f02-9eae-de70351691f2/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "hg-kil-bilyesi": [
+  "HG Kil Bilyesi",
+  "HG",
+  600.0,
+  750.0,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/ceb2a7bb-b8ec-4f64-bc91-af0434650279/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "kalin-tarim-perliti": [
+  "Kalın Tarım Perliti 1.0–3.0 mm",
+  "HG",
+  600.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/90625ae9-c46e-40c5-b403-66ea78f82404/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt": [
+  "HG Cocopeat Blok - Solucan Gübresi Emdirilmiş - 4-5 Kg / 65 Lt",
+  "HG",
+  845.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/895233f8-7094-43e3-9114-d512fbc72513/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt": [
+  "HG Cocopeat Blok - Hümik Asit Emdirilmiş - 4-5 Kg / 65 Lt",
+  "HG",
+  845.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/31c33a2d-110a-42c6-915d-fba04feac24e/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "4lu-sikistirilmis-cocopeat-kokopit-blok-20-kg-260-litre": [
+  "4'lü Sıkıştırılmış Cocopeat (Kokopit) Blok - 20 Kg (260 Litre)",
+  "HG",
+  2299.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b85b2019-a307-42eb-b1cc-58ee157d4a8b/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "coco-husk-chips-blok-5-kg": [
+  "HG Coco Husk Chips Blok 5 Kg",
+  "HG",
+  799.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6593e7f3-5761-4928-be64-536a5658fe17/image_540.webp",
+  "Toprak Düzenleyiciler"
+ ],
+ "hasturk-humix-sivi-humik-asit": [
+  "HasTürk Hümix Sıvı Hümik Asit",
+  "Hastürk Gübre",
+  315.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3cd80157-befe-4fa0-9912-48dffa710ad7/image_540.webp",
+  "Hümik Asit"
+ ],
+ "kati-solucan-gubresi-20-kg": [
+  "Hastürk Katı Solucan Gübresi 20 Kg",
+  "Hastürk Gübre",
+  1475.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b262a451-2436-41ea-b16c-a5c6a3317cb4/image_540.webp",
+  "Solucan Gübresi"
+ ],
+ "yaban-mersini-ve-ortanca-topragi": [
+  "Yaban Mersini ve Ortanca Toprağı – Asidik Bitkiler İçin Özel Karışım",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/2644c100-11a1-4b2a-b85b-db79a01320de/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-narenciye-topragi": [
+  "HG Narenciye Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/30e32a07-7245-4579-a74c-b31bb4ed7c76/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "limon-agaci-topragi-ozel-organik-karisim": [
+  "Limon Ağacı Toprağı - Özel Organik Karışım",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/f6fc8b73-0a53-4b6a-812b-d08f8a52529a/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "ortanca-bogurtlen-acelya-topragi": [
+  "HG Asit Seven Bikiler İçin Özel Karışım Organik Torf",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/76f93fc4-f3f5-445a-a0d9-b63f48b04dce/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "aronya-bitkisi-topragi-ozel-asidik-torf-karisimi": [
+  "HG Aronya Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/587eb4df-e412-465b-ab28-06592b1cb315/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-zeytin-agaci-topragi": [
+  "HG Zeytin Ağacı Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/7d50b44d-fb36-46ff-88e9-84c0e6e4ad8a/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-avokado-topragi-ozel-karisim": [
+  "HG Avokado Toprağı Özel Karışım",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/b4f4959c-0eb6-4aa6-818f-5e2bc726220d/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-kumkuat-kamkat-topragi-ozel-karisim": [
+  "HG Kumkuat (Kamkat) Toprağı Özel Karışım",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/fa763727-fd29-4671-a26f-bab138fcbc6d/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "trabzon-hurmasi-cennet-hurmasi-topragi": [
+  "HG Trabzon Hurması (Cennet Hurması) Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/9663eb5f-c6fb-4deb-95a1-c3295e6acccd/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-fidan-topragi": [
+  "HG Fidan Toprağı",
+  "HG",
+  299.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/42a775b7-c6a4-4f8d-8345-cf84b39a1d1a/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-gul-topragi-gullere-ozel-toprak-karisimi": [
+  "HG Gül Toprağı – Güllere Özel Toprak Karışımı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/67f0c48f-7ce3-40fc-9ab1-2b3576d69e6a/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "genel-saksi-topragi-ozel-karisim": [
+  "Genel Saksı Toprağı (Solucan Gübreli Özel Karışım)",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/828a9541-8867-44a5-bffa-5fde2838edf7/image_540.webp",
+  "Genel Kullanım ve Saksı Toprakları"
+ ],
+ "organik-toprak": [
+  "Organik Toprak | Solucan Gübreli ve Leonarditli",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/cc7020b9-6041-45c7-94cd-30b6509f5a35/image_540.webp",
+  "Genel Kullanım ve Saksı Toprakları"
+ ],
+ "dogal-orman-topragi-humuslu": [
+  "Doğal Orman Toprağı | %100 Organik ve Humuslu",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3ae1bbcf-3ad5-4973-9227-0e847afc9672/image_540.webp",
+  "Genel Kullanım ve Saksı Toprakları"
+ ],
+ "hg-cicek-topragi": [
+  "HG Çiçek Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/40c2bea4-edc6-486c-b6b1-65b82bcd4814/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "kaktus-ve-sukulent-topragi": [
+  "HG Kaktüs ve Sukulent Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/0e26c49b-2e58-4f7e-997a-aa648cd4c89b/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "akilli-toprak-organik-bitki-topragi": [
+  "HG Akıllı Bitki ve Saksı Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/4b4d4dcd-7d07-4454-b949-fc7d32004746/image_540.webp",
+  "Genel Kullanım ve Saksı Toprakları"
+ ],
+ "hg-safran-topragi": [
+  "HG Safran Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/6cdc3435-dfb5-452c-a41f-922c14defc8f/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "sardunya-pelargonium-cicegi-topragi": [
+  "HG Sardunya (Pelargonium) Çiçeği Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3f638455-0598-4608-89b6-f281b211784f/image_540.webp",
+  "Özel Bitki Toprakları"
+ ],
+ "hg-begonvil-topragi": [
+  "HG Begonvil Toprağı",
+  "HG",
+  249.0,
+  null,
+  1,
+  "dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e6f0c789-8e84-4022-9222-d6d8e1acf5d4/image_540.webp",
+  "Özel Bitki Toprakları"
  ]
 }

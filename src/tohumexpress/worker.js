@@ -101,6 +101,14 @@ export default {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];
       const sec = (o) => JSON.stringify(o[s] !== undefined ? { [s]: o[s] } : {}).replace(/</g, '\\u003c');
       govde = govde.replace('__YALL__', sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META)).replace('__METAB__', sec(URUN_PARCA.METAB));
+      // Başlık, açıklama ve kanonik adres sunucuda yazılır (arama motorları ilk HTML'de doğru ürünü görür)
+      const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const ad = (K && K[s] && K[s].ad) || (BASE.urun[s] && BASE.urun[s][0]);
+      if (ad) {
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + kc(String(URUN_PARCA.METAB[s] || ad).replace(/\s*\|\s*Tohum Express\s*$/i, '') + ' | Tohum Express') + '</title>');
+        if (URUN_PARCA.META[s]) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(URUN_PARCA.META[s]) + '">');
+        if (!/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="https://tohumexpress.com/' + encodeURI(s) + '">\n</head>');
+      }
     }
     return new Response(govde, { headers: { ...h, 'Content-Type': f[0] } });
   },

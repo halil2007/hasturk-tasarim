@@ -1,0 +1,928 @@
+{
+ "guzelbahce-ithal-torf-genel-kullanim": {
+  "giris": "Güzelbahçe İthal Torf Genel Kullanım, ithal torfun cocopeat ve perlitle karıştırılmasıyla hazırlanmış, torbadan çıktığı gibi kullanılan bir yetiştirme ortamıdır. İnce yapılıdır (0,10–0,30 mm), pH değeri 5,9–7,0 aralığındadır. 5, 10, 20 ve 40 litrelik ambalajlarda bulunur.",
+  "icerik": [
+   "İthal torf: kuru halde %85–90 organik madde içerir",
+   "Cocopeat: nemi tutar; üretici verisine göre hacminin yaklaşık 9 katı su tutabilir",
+   "Perlit: karışımın sıkışmasını önler, fazla suyun süzülmesini sağlar",
+   "Başlangıç besinleri: az miktarda nitrat, fosfor, potasyum, kalsiyum ve iz element (EC 0,50–1,00 mS/cm)"
+  ],
+  "kullanim": [
+   "Saksıyı ya da viyolü doldurun; ek bir karıştırma gerekmez",
+   "Ekim veya dikimden sonra toprağı iyice sulayın, kabın dibinden su süzüldüğünü görün",
+   "Başlangıç besini birkaç hafta yeter; bitki büyüdükçe düzenli gübreleme yapın"
+  ],
+  "uygun": "Sebze, meyve, fide ve fidan yetiştirme, saksı ve balkon çiçekleri, sera ve çim alanları için genel amaçlı bir torf karışımıdır.",
+  "seo_baslik": "Güzelbahçe İthal Torf | Cocopeat ve Perlitli | Tohum Express",
+  "seo_aciklama": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım. 5, 10, 20, 40 litre.",
+  "kul": [
+   "Fide yetiştirme",
+   "Saksıda sebze",
+   "Çiçek ve süs bitkisi",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "hg-asidik-torf": {
+  "giris": "HG Asidik Torf, pH değeri doğal olarak 3,5–4,5 aralığında olan organik bir toprak düzenleyicidir. Yaban mersini, böğürtlen ve ortanca gibi asidik toprak isteyen bitkilerin dikim çukuru ve saksı karışımında kullanılır. Taneli yapısı suyu tutarken kök bölgesinde hava boşluğu bırakır.",
+  "icerik": [
+   "Doğal asidik torf: pH 3,5–4,5, kimyasal katkı içermez",
+   "Yüksek organik madde: toprağın su tutma kapasitesini artırır",
+   "Taneli doku: kök bölgesinde hava ve nem dengesini korur"
+  ],
+  "kullanim": [
+   "Bahçede: dikim çukuru veya yatak toprağına %40–50 oranında karıştırın",
+   "Saksıda: karışımın yaklaşık %45'ini asidik torf yapın; kalanını cocopeat, perlit ve leonarditle tamamlayın",
+   "Dikimden önce alana serip toprakla karıştırın, ardından fideyi dikip sulayın"
+  ],
+  "uygun": "Yaban mersini, böğürtlen, ortanca ve asidik toprak isteyen diğer bitkilerin dikimi ve saksı karışımları için uygundur.",
+  "seo_baslik": "HG Asidik Torf | pH 3,5–4,5 Yaban Mersini Toprağı | Tohum Express",
+  "seo_aciklama": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır. 5, 10, 20, 40 litre seçenekleri.",
+  "kul": [
+   "Asidik bitkiler",
+   "Meyve ağacı",
+   "Toprak karışımı",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Torf"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "hg-ham-torf": {
+  "giris": "HG Ham Torf, katkısız doğal torftur ve toprağın su tutmasını artırıp yapısını hafifletmek için kullanılır. Killi, ağır topraklarda gevşeklik ve geçirgenlik kazandırır. Besin içeriği düşük olduğu için genellikle toprak veya başka katkılarla karıştırılarak kullanılır; 5, 10, 20, 40 ve 50 litrelik ambalajları vardır.",
+  "icerik": [
+   "Doğal ham torf: katkı ve gübre eklenmemiştir",
+   "Yüksek su tutma kapasitesi: nemin kök bölgesinde daha dengeli kalmasını sağlar",
+   "Hafif yapı: sıkışmış toprağı gevşetir, kök gelişimine yer açar"
+  ],
+  "kullanim": [
+   "Saksı ve bahçe toprağına %20–40 oranında karıştırın; nem seven bitkide oranı artırın",
+   "Kuru torfu önce nemlendirip karıştırın; tamamen kuru torf suyu ilk başta zor alır",
+   "Tek başına fide ortamı olarak kullanıyorsanız düzenli besleme yapın, su sevmeyen bitkilerde perlit ekleyin"
+  ],
+  "uygun": "Saksı, bahçe ve sera toprağını hafifletmek, killi toprağı iyileştirmek ve kendi fide karışımını hazırlamak isteyenler için uygundur.",
+  "seo_baslik": "HG Ham Torf | Katkısız Doğal Torf, 5–50 Litre | Tohum Express",
+  "seo_aciklama": "Katkısız doğal ham torf. Saksı ve bahçe toprağına %20–40 karıştırılır; su tutmayı artırır, killi toprağı gevşetir. 5, 10, 20, 40, 50 litre.",
+  "kul": [
+   "Toprak karışımı",
+   "Fide yetiştirme",
+   "Sera",
+   "Sebze bahçesi"
+  ],
+  "ic": [
+   "Torf"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "qts-ithal-sphagnum-ham-torf-220-lt-0-25mm": {
+  "giris": "QTS İthal Sphagnum Ham Torf 220 Lt (0-25mm), katkı içermeyen beyaz sphagnum torftur ve kendi yetiştirme karışımını hazırlayanlar için temel malzeme olarak kullanılır. Parça boyutu 0–25 mm, pH değeri 5,5–6,5 aralığındadır. 220 litrelik balya hâlinde gelir.",
+  "icerik": [
+   "Beyaz sphagnum torf: organik, kimyasal katkısız",
+   "0–25 mm kalibre: hafif ve havadar bir doku",
+   "pH 5,5–6,5: çoğu sebze ve süs bitkisinin istediği aralık",
+   "Süngerimsi yapı: suyu tutar, fazlasının süzülmesine izin verir"
+  ],
+  "kullanim": [
+   "Balyayı açıp torfu gevşetin, kuruysa azar azar su vererek nemlendirin",
+   "Perlit, vermikülit veya başka düzenleyicilerle istediğiniz oranda karıştırın",
+   "Torf besin içermediği için karışıma gübre ekleyin ya da dikimden sonra düzenli besleyin"
+  ],
+  "uygun": "Tohum ve fide üretimi, saksı ve iç mekân bitkileri, sera ve peyzaj işlerinde karışım tabanı olarak kullanılır.",
+  "seo_baslik": "QTS Sphagnum Ham Torf 220 Lt (0-25mm) | Tohum Express",
+  "seo_aciklama": "Beyaz sphagnum ham torf, 0–25 mm, pH 5,5–6,5. Perlit ve vermikülitle kendi fide ve saksı karışımını hazırlamak için 220 litrelik balya.",
+  "kul": [
+   "Fide yetiştirme",
+   "Tohum çimlendirme",
+   "Sera",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Torf"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "biochar-mese-odunu-bazli-karbon-toprak-duzenleyici": {
+  "giris": "Biochar Meşe Odunu Bazlı Karbon Toprak Düzenleyici, meşe odunu artıklarının oksijensiz ortamda ısıtılmasıyla (piroliz) elde edilen gözenekli bir karbondur. Toprağın su ve besin tutmasını artırmak, sıkışmış toprağı havalandırmak için kullanılır. Besin yüklemesi (şarj) yapılmamış saf formdadır; pH değeri 9,5'tir.",
+  "icerik": [
+   "Meşe odunu biyoçarı: %90 organik madde",
+   "Partikül boyutu 0–6 mm",
+   "Gözenekli yapı: suyu ve azot, fosfor, potasyum gibi besinleri tutar, yararlı mikroorganizmalara yaşam alanı sunar",
+   "Aktive edilmemiş: besin yüklenmemiş olarak gelir"
+  ],
+  "kullanim": [
+   "Kullanmadan önce kompost veya sıvı gübreyle nemlendirip bir süre bekleterek besinle yükleyin",
+   "Şarj edilmiş biyoçarı dikim çukuruna veya yatak toprağına karıştırın",
+   "pH değeri 9,5 olduğu için asidik toprak isteyen bitkilerde dikkatli ve az kullanın"
+  ],
+  "uygun": "Sebze ve meyve yetiştiriciliği, kompost yığınları, tarla ve sera toprakları, ağaç ve fidan dikimi için uygundur.",
+  "seo_baslik": "Biochar Meşe Odunu Toprak Düzenleyici | Tohum Express",
+  "seo_aciklama": "Meşe odunundan piroliz ile elde edilen biyoçar. %90 organik madde, 0–6 mm, pH 9,5; su ve besin tutar. Şarj edilmeden gelir. 1 ve 5 litre.",
+  "kul": [
+   "Sebze bahçesi",
+   "Meyve ağacı",
+   "Sera",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Biyoçar"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "hg-kil-bilyesi": {
+  "giris": "HG Kil Bilyesi, doğal kilin yüksek ısıda pişirilmesiyle üretilen gözenekli, hafif bir yetiştirme ortamıdır. Hidroponik sistemlerde ana ortam, saksı ve yükseltilmiş yataklarda taban drenajı olarak kullanılır. Zamanla dağılmaz; temizlenip yeniden kullanılabilir.",
+  "icerik": [
+   "Pişirilmiş doğal kil: pH nötr, düşük EC değerli",
+   "Gözenekli yapı: fazla suyu boşaltır, bir miktar nemi içinde tutar",
+   "Isıl işlem: üretimde mantar, bakteri ve nematoddan arındırılır"
+  ],
+  "kullanim": [
+   "Saksı veya yatak tabanına birkaç santimlik bir katman serin, üzerine toprağı doldurun",
+   "Hidroponikte kullanmadan önce yıkayıp tozunu alın ve suda bekletin",
+   "Kullanılmış bilyeleri yıkayıp dezenfekte ederek yeniden kullanın"
+  ],
+  "uygun": "Hidroponik ve akuaponik sistemler, büyük saksılar ve yükseltilmiş bahçe yatakları ile killi toprakların iyileştirilmesi için uygundur.",
+  "seo_baslik": "HG Kil Bilyesi | Hidroponik ve Saksı Drenajı | Tohum Express",
+  "seo_aciklama": "Pişirilmiş doğal kilden gözenekli kil bilyesi. pH nötr; hidroponik ortam, saksı ve bahçe yatağı tabanında drenaj için. 5, 10, 20 litre.",
+  "kul": [
+   "Bahçe yatağı",
+   "Çiçek ve süs bitkisi",
+   "Sera",
+   "Kaktüs ve sukulent"
+  ],
+  "ic": [
+   "Kil bilyesi"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "kalin-tarim-perliti": {
+  "giris": "Kalın Tarım Perliti 1.0–3.0 mm, iri taneli doğal bir mineraldir ve toprağın havalanmasını ve süzülmesini artırmak için kullanılır. Torf, cocopeat veya bahçe toprağına karıştırıldığında karışımın zamanla çökmesini ve sertleşmesini önler. 40 ve 200 litrelik ambalajlarda bulunur.",
+  "icerik": [
+   "Genleştirilmiş doğal perlit: 1,0–3,0 mm elenmiş tane",
+   "İri tane: toprakta kalıcı hava boşlukları oluşturur",
+   "Kimyasal katkı ve ot tohumu içermez"
+  ],
+  "kullanim": [
+   "Saksı ve bahçe karışımlarında torf veya cocopeat ile harmanlayın; drenaj ihtiyacı arttıkça perlit oranını artırın",
+   "Ağır killi toprağa dikim öncesi karıştırarak toprağı gevşetin",
+   "Perlit tozunu bastırmak için karıştırmadan önce hafifçe nemlendirin"
+  ],
+  "uygun": "Meyve ağacı ve fidan dikimi, çelikle üretim, drenaj isteyen büyük saksılar, hidroponik sistemler ve killi toprakların iyileştirilmesi için uygundur.",
+  "seo_baslik": "Kalın Tarım Perliti 1.0–3.0 mm | Tohum Express",
+  "seo_aciklama": "İri taneli 1–3 mm tarım perliti. Torf ve cocopeat karışımında havalanma ve drenaj sağlar, killi toprağı gevşetir. 40 ve 200 litre ambalaj.",
+  "kul": [
+   "Toprak karışımı",
+   "Meyve ağacı",
+   "Sera",
+   "Kaktüs ve sukulent"
+  ],
+  "ic": [
+   "Perlit"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt": {
+  "giris": "HG Cocopeat Blok - Solucan Gübresi Emdirilmiş - 4-5 Kg / 65 Lt, sıkıştırılmış hindistan cevizi lifine (cocopeat) blok başına 100 ml sıvı solucan gübresi verilerek hazırlanır. Su verildiğinde yaklaşık 60–65 litre kullanıma hazır yetiştirme ortamına açılır. Cocopeat nemi ve havayı tutar, solucan gübresi organik besin ve mikroorganizma katar.",
+  "icerik": [
+   "Sıkıştırılmış cocopeat: 4–5 kg blok, açıldığında yaklaşık 60–65 litre",
+   "100 ml sıvı solucan gübresi: azot, fosfor, potasyum ve eser element içeren organik destek",
+   "Sentetik gübre ve kimyasal katkı içermez"
+  ],
+  "kullanim": [
+   "Bloğu geniş bir kaba koyup üzerine azar azar su ekleyin",
+   "Lifler suyu emip dağılınca elle gevşetin ve karıştırın",
+   "Tek başına ya da toprakla karıştırarak saksı, viyol veya yatakta kullanın"
+  ],
+  "uygun": "Fide yetiştirme, saksı bitkileri, sebze bahçeleri ve hidroponik sistemlerde kullanılır.",
+  "seo_baslik": "Solucan Gübreli Cocopeat Blok 4-5 Kg / 65 Lt | Tohum Express",
+  "seo_aciklama": "Blok başına 100 ml sıvı solucan gübresi verilmiş cocopeat. 4–5 kg blok suyla yaklaşık 60–65 litreye açılır; fide, saksı ve sebze için.",
+  "kul": [
+   "Fide yetiştirme",
+   "Saksıda sebze",
+   "Sebze bahçesi",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Cocopeat",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt": {
+  "giris": "HG Cocopeat Blok - Hümik Asit Emdirilmiş - 4-5 Kg / 65 Lt, hümik asitle zenginleştirilmiş sıkıştırılmış hindistan cevizi lifidir. Cocopeat nemi uzun süre tutar ve kök çevresinde hava bırakır; hümik asit bitkinin besinlerden yararlanmasını destekler. Su verildiğinde yaklaşık 65 litreye açılır.",
+  "icerik": [
+   "Sıkıştırılmış cocopeat: 4–5 kg blok, yaklaşık 65 litre hacim",
+   "Hümik asit: kök bölgesinde besin alımını ve toprak yapısını destekler",
+   "Doğal içerik: organik tarımda kullanılabilir"
+  ],
+  "kullanim": [
+   "Bloğu geniş bir kapta suyla ıslatın ve tamamen açılmasını bekleyin",
+   "Açılan cocopeatı elle gevşetip tek başına ya da toprakla karıştırın",
+   "Saksı, sera veya yatakta kullanın; düzenli sulama ve beslemeyi sürdürün"
+  ],
+  "uygun": "Domates, biber, salatalık, patlıcan gibi sebzeler, çiçek ve süs bitkileri, meyve bitkileri ve sera yetiştiriciliği için uygundur.",
+  "seo_baslik": "Hümik Asitli Cocopeat Blok 4-5 Kg / 65 Lt | Tohum Express",
+  "seo_aciklama": "Hümik asit emdirilmiş sıkıştırılmış cocopeat. 4–5 kg blok yaklaşık 65 litreye açılır; sebze, çiçek, meyve ve sera yetiştiriciliği için.",
+  "kul": [
+   "Saksıda sebze",
+   "Sera",
+   "Çiçek ve süs bitkisi",
+   "Sebze bahçesi"
+  ],
+  "ic": [
+   "Cocopeat",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "4lu-sikistirilmis-cocopeat-kokopit-blok-20-kg-260-litre": {
+  "giris": "4'lü Sıkıştırılmış Cocopeat (Kokopit) Blok - 20 Kg (260 Litre), dört adet 30 x 30 x 10 cm sıkıştırılmış hindistan cevizi lifi bloğundan oluşur. Her blok 25–30 litre suyla yaklaşık 65 litreye, paketin tamamı yaklaşık 260 litreye açılır. pH değeri 5,8–6,8, EC değeri 0,6 mS/cm'nin altındadır.",
+  "icerik": [
+   "4 adet cocopeat blok: her biri 4–5 kg, toplam yaklaşık 20 kg",
+   "Yıkanmış lif: düşük tuz (EC < 0,6 mS/cm)",
+   "pH 5,8–6,8 ve 5:1 sıkıştırma oranı"
+  ],
+  "kullanim": [
+   "Bir bloğu geniş ve derin bir kaba koyup üzerine yavaşça 25–30 litre su ekleyin",
+   "10–15 dakika bekleyin, şişen lifleri elle dağıtın",
+   "Tek başına veya bahçe toprağına karıştırarak kullanın; cocopeat besin içermediği için gübreleme ekleyin"
+  ],
+  "uygun": "Hidroponik seralar, tohum çimlendirme ve çelik köklendirme tepsileri, saksı bitkileri ile meyve, sebze ve peyzaj yetiştiriciliği için uygundur.",
+  "seo_baslik": "4'lü Cocopeat (Kokopit) Blok 20 Kg / 260 Lt | Tohum Express",
+  "seo_aciklama": "Dört adet sıkıştırılmış cocopeat bloğu; her biri suyla yaklaşık 65 litreye açılır. pH 5,8–6,8, EC < 0,6; fide, sera ve saksı için 260 litre.",
+  "kul": [
+   "Tohum çimlendirme",
+   "Fide yetiştirme",
+   "Sera",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Cocopeat"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "coco-husk-chips-blok-5-kg": {
+  "giris": "HG Coco Husk Chips Blok 5 Kg, hindistan cevizi kabuğunun iri parçalar hâlinde sıkıştırılmasıyla elde edilen bir yetiştirme ortamıdır. Toz cocopeatten farklı olarak suyla fazla genleşmez ve çamurlaşmaz; köklerin çevresinde kalıcı hava boşluğu bırakır. Su verildiğinde yaklaşık 55 litreye açılır.",
+  "icerik": [
+   "Hindistan cevizi kabuğu parçaları (3/4 inçin altında)",
+   "pH 5,5–6,5, yıkanmış (EC < 1,5 mS/cm)",
+   "30 x 30 x 15 cm, 5 kg blok; ısıl işlemle fümige edilmiştir"
+  ],
+  "kullanim": [
+   "Bloğu geniş bir kaba koyup ılık su ekleyin, parçalar ayrılınca karıştırın",
+   "Orkide ve epifit bitkilerde tek başına kullanın",
+   "Saksı harcında torfa %30–50 oranında karıştırarak drenajı artırın"
+  ],
+  "uygun": "Orkide, sukulent ve tropikal bitkiler, sera ve saksı karışımları, hidroponik sistemler, malçlama ve kompost yığınları için uygundur.",
+  "seo_baslik": "HG Coco Husk Chips Blok 5 Kg | Orkide ve Drenaj | Tohum Express",
+  "seo_aciklama": "Hindistan cevizi kabuğu parçalarından 5 kg blok; suyla yaklaşık 55 litreye açılır. pH 5,5–6,5; orkide, saksı drenajı ve malç için kullanılır.",
+  "kul": [
+   "Çiçek ve süs bitkisi",
+   "Kaktüs ve sukulent",
+   "Toprak karışımı",
+   "Sera"
+  ],
+  "ic": [
+   "Cocopeat"
+  ],
+  "kat": "Toprak & Gübre > Toprak Düzenleyiciler"
+ },
+ "hasturk-humix-sivi-humik-asit": {
+  "giris": "HasTürk Hümix, toprağa uygulanan sıvı formda bir hümik asit ürünüdür. Hümik asit bir gübre değil, toprak düzenleyicidir: toprağın suyu, havayı ve besinleri daha dengeli kullanmasına, bitkinin de topraktaki besinlerden daha iyi yararlanmasına yardım eder. Yoğun üretimle yorulmuş, sıkışmış ya da organik maddesi azalmış topraklarda kök bölgesini destekler.",
+  "icerik": [
+   "Sıvı hümik asit: kök bölgesinde toprak yapısını ve canlılığını destekler",
+   "Sıvı form: suyla seyreltilip damla sulamayla ya da doğrudan toprağa verilir",
+   "250 ml ile 25 litre arasında ambalaj: saksıdan tarlaya kadar farklı ölçekler için"
+  ],
+  "kullanim": [
+   "Uygulama miktarını ürün etiketindeki talimata göre belirleyin; bitki türü, toprak yapısı ve dönem miktarı değiştirir",
+   "Seyrelterek damla sulama hattından verin ya da kök bölgesine toprak uygulaması yapın",
+   "Ekim öncesi hazırlıkta, fide dikiminde ve gelişim döneminde düzenli bakım programına ekleyin"
+  ],
+  "uygun": "Sebze, meyve ağacı, tarla bitkisi, sera, çim alanı ve saksı bitkilerinde toprağı desteklemek için kullanılır.",
+  "seo_baslik": "HasTürk Hümix Sıvı Hümik Asit | Toprak Desteği | Tohum Express",
+  "seo_aciklama": "Sıvı hümik asit nedir, nasıl kullanılır? Damla sulama ve toprak uygulamasına uygun Hümix; sebze, meyve, sera ve saksı için 250 ml–25 L.",
+  "kul": [
+   "Sebze bahçesi",
+   "Sera",
+   "Meyve ağacı",
+   "Çim"
+  ],
+  "ic": [
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Hümik Asit"
+ },
+ "kati-solucan-gubresi-20-kg": {
+  "giris": "Katı solucan gübresi, organik atıkların solucanların sindirim sürecinden geçmesiyle elde edilen doğal bir gübredir. Toprağa organik madde katar, faydalı mikroorganizma etkinliğini artırır ve toprağın su tutmasına yardım eder. 20 kg ambalaj bahçe, sera ve tarla gibi geniş alanlar için uygundur.",
+  "icerik": [
+   "%100 organik solucan gübresi (vermikompost)",
+   "Kötü koku yapmaz ve yabancı ot tohumu içermez",
+   "Katı form: toprağa eşit biçimde karıştırılır"
+  ],
+  "kullanim": [
+   "Dikim ya da ekim öncesinde toprağın üst katmanına eşit biçimde serpip karıştırın",
+   "Saksı ve yatak hazırlarken toprak karışımına katın",
+   "Yılın her mevsiminde uygulayabilirsiniz; uygulamadan sonra sulayın"
+  ],
+  "uygun": "Sebze bahçesi, sera, tarla, meyve ağacı ve saksı bitkilerinde toprağın organik maddesini artırmak için kullanılır.",
+  "seo_baslik": "Hastürk Katı Solucan Gübresi 20 Kg | Organik | Tohum Express",
+  "seo_aciklama": "Katı solucan gübresi toprağa organik madde katar, su tutmayı artırır. Koku yapmaz, ot tohumu içermez; bahçe, sera ve tarla için 20 kg.",
+  "kul": [
+   "Sebze bahçesi",
+   "Sera",
+   "Bahçe yatağı",
+   "Meyve ağacı"
+  ],
+  "ic": [
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Solucan Gübresi"
+ },
+ "yaban-mersini-ve-ortanca-topragi": {
+  "giris": "Yaban mersini ve ortanca, kökleri ancak asidik toprakta besin alabilen bitkilerdir. Bu karışımın ana gövdesi, ham pH değeri 4.8–5.2 olan asidik torftur; kök çevresinde bu iki bitkinin istediği düşük pH ortamını kurar. Ortancada mavi çiçek rengi de asidik toprakta ortaya çıkar.",
+  "icerik": [
+   "Asidik torf (ham pH 4.8–5.2): karışımın ana gövdesi, asidik kök ortamı",
+   "Cocopeat ve tarım perliti: sıkışmayı önler, suyun köklerde birikmesini engeller",
+   "Leonardit ve solucan gübresi: organik madde ve köklenme desteği",
+   "Sipariş üzerine taze harmanlanır"
+  ],
+  "kullanim": [
+   "Yaban mersini fidanını dibi delikli, geniş bir saksıya ya da bu toprakla doldurulmuş dikim çukuruna dikin",
+   "Mavi çiçek isteyen ortancada kök bölgesini tamamen bu karışımla doldurun",
+   "Kireçli musluk suyu pH değerini zamanla yükseltir; mümkünse yağmur suyu kullanın"
+  ],
+  "uygun": "Yaban mersini ve ortancanın yanı sıra açelya ve kamelya gibi asit seven bitkiler için uygundur.",
+  "seo_baslik": "Yaban Mersini ve Ortanca Toprağı | Asidik Torf | Tohum Express",
+  "seo_aciklama": "Yaban mersini ve mavi ortanca için asidik toprak: ham pH 4.8–5.2 torf, cocopeat, perlit, leonardit ve solucan gübresi. 5, 10, 20, 40 litre.",
+  "kul": [
+   "Asidik bitkiler",
+   "Meyve ağacı",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Leonardit",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-narenciye-topragi": {
+  "giris": "Portakal, mandalina, greyfurt ve kumkuat gibi tatlı meyveli narenciyeler, bol meyve için besin yönünden zengin ve havadar bir kök ortamı ister. HG Narenciye Toprağı, sphagnum torfla pH 6.0–6.5 aralığında hafif asidik bir ortam kurar. Leonardit, narenciyelerde sık görülen demir ve çinko eksikliğine karşı bu elementlerin köke ulaşmasına yardım eder.",
+  "icerik": [
+   "Sphagnum torf: hafif asidik (pH 6.0–6.5) ve stabil kök ortamı",
+   "Leonardit (hümik ve fulvik asit): demir, çinko gibi iz elementlerin alımını destekler",
+   "Solucan gübresi: meyve tutumu için organik azot",
+   "Perlit ve cocopeat: havalanma ile nem dengesi"
+  ],
+  "kullanim": [
+   "Balkonda bodur mandalina ya da portakal için dibi delikli, kök topundan bir boy büyük saksı seçin",
+   "Fidanı yerleştirip çevresini bu toprakla doldurun ve can suyu verin",
+   "Yıllık toprak değişiminde ve fide şaşırtmada ek karışım yapmadan kullanın"
+  ],
+  "uygun": "Saksıda ve bahçede portakal, mandalina, greyfurt ve kumkuat yetiştirmek için uygundur.",
+  "seo_baslik": "HG Narenciye Toprağı | Mandalina ve Portakal İçin | Tohum Express",
+  "seo_aciklama": "Mandalina, portakal ve greyfurt için pH 6.0–6.5 hafif asidik narenciye toprağı. Leonardit, solucan gübresi, perlit ve cocopeat içerir.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Torf",
+   "Leonardit",
+   "Solucan gübresi",
+   "Perlit",
+   "Cocopeat"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "limon-agaci-topragi-ozel-organik-karisim": {
+  "giris": "Saksıdaki limon ağacı en çok sürekli ıslak kalan toprakta zarar görür. Bu karışım fazla suyu hızla saksının dibinden atarken kökün ihtiyaç duyduğu nemi tutacak şekilde hazırlanmıştır. Hafif asidik yapısı limonun besin alımını kolaylaştırır.",
+  "icerik": [
+   "Sphagnum torf (0–15 mm) ve cocopeat: su tutma ile kök havalanmasını dengeler",
+   "Tarım perliti: fazla suyun tahliyesini sağlar, saksı dibinde su birikmesini önler",
+   "Solucan gübresi: doğal makro ve mikro besin",
+   "Leonardit: hümik ve fulvik asitle besin alımını destekler"
+  ],
+  "kullanim": [
+   "Altı delikli ve fidan boyutuna uygun bir saksı seçin, limonu bu toprakla dikin",
+   "Sulamalar arasında toprak yüzeyinin hafifçe kurumasını bekleyin",
+   "İlkbahar ve yazda organik sıvı meyve gübresiyle destekleyin; toprağı 2 yılda bir yenileyin"
+  ],
+  "uygun": "Balkon, teras, kış bahçesi ve iç avluda saksıda limon yetiştirmek için uygundur.",
+  "seo_baslik": "Limon Ağacı Toprağı | Saksıda Limon İçin | Tohum Express",
+  "seo_aciklama": "Saksıda limon ağacı hangi toprağı ister? Süzek, nem tutan, leonardit ve solucan gübreli organik karışım. 5, 10, 20 ve 40 litre seçenekleri.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Solucan gübresi",
+   "Leonardit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "ortanca-bogurtlen-acelya-topragi": {
+  "giris": "Bu karışım böğürtlenden gardenyaya kadar düşük pH isteyen farklı bitkiler için hazırlanmış genel amaçlı bir asidik topraktır. Asidik sphagnum torf (ham pH 4.8–5.2) ile cocopeat eşit oranda kullanıldığı için nemi uzun süre tutar. Kök bölgesindeki pH sulama suyuna ve gübreye göre değiştiğinden düzenli takip edilmelidir.",
+  "icerik": [
+   "%40 asidik sphagnum torf (ham pH 4.8–5.2)",
+   "%40 cocopeat: nemi dengeli tutar",
+   "%10 perlit: havalanma ve süzülme",
+   "%10 solucan gübresi / organik kompost"
+  ],
+  "kullanim": [
+   "Kullanmadan önce karışımı hafifçe nemlendirin",
+   "Sulama suyunun pH değeri tercihen 6.0 altında olsun; yağmur suyu uygundur",
+   "Saksıda süs bitkisi, bahçede ve serada fidan üretimi için doğrudan kullanın"
+  ],
+  "uygun": "Böğürtlen, yaban mersini, ortanca, açelya, gardenya, kamelya ve asit seven süs çalıları için uygundur.",
+  "seo_baslik": "Asit Seven Bitki Toprağı | Böğürtlen, Gardenya | Tohum Express",
+  "seo_aciklama": "Böğürtlen, gardenya, açelya ve kamelya için asidik torf karışımı: %40 sphagnum torf, %40 cocopeat, %10 perlit, %10 solucan gübresi.",
+  "kul": [
+   "Asidik bitkiler",
+   "Çiçek ve süs bitkisi",
+   "Fide yetiştirme"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "aronya-bitkisi-topragi-ozel-asidik-torf-karisimi": {
+  "giris": "Aronya (Aronia melanocarpa) için ideal toprak pH aralığı 5.0–6.5'tir. Alkali toprakta kökler demir ve manganezi alamaz; yapraklar sararır. HG Aronya Toprağı, ağırlığı %55 asidik torf olan bir karışımla bu aralığa uygun bir kök ortamı sağlar.",
+  "icerik": [
+   "%55 asidik torf (ham pH 4.8–5.2): asidik ortam ve nem tutma",
+   "%20 perlit: havalanma ve drenaj",
+   "%15 orman toprağı: doğal mineral ve mikroorganizma kaynağı",
+   "%10 solucan gübresi: organik besin"
+  ],
+  "kullanim": [
+   "Bahçede yaklaşık 50x50x50 cm çukur açın, en az yarısını bu karışımla, kalanını bahçe toprağıyla doldurun",
+   "Saksıda drenaj deliklerinin üzerine birkaç parmak çakıl koyup toprağı doldurun, dikimden sonra bol sulayın",
+   "Saksıdaki aronyanın üst 5 cm toprağını yılda bir kez bu karışımla yenileyin"
+  ],
+  "uygun": "Bahçede ve saksıda aronya yetiştirmek için, ayrıca yaban mersini, ortanca, açelya ve kamelya gibi asit seven bitkiler için uygundur.",
+  "seo_baslik": "HG Aronya Toprağı | Aronya İçin Asidik Karışım | Tohum Express",
+  "seo_aciklama": "Aronya pH 5.0–6.5 toprak ister. %55 asidik torf, %20 perlit, %15 orman toprağı, %10 solucan gübresi; bahçe çukuru ve saksı için.",
+  "kul": [
+   "Asidik bitkiler",
+   "Meyve ağacı"
+  ],
+  "ic": [
+   "Torf",
+   "Perlit",
+   "Orman toprağı",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-zeytin-agaci-topragi": {
+  "giris": "Zeytin (Olea europaea) güneşi ve kuru havayı sever, ama kökleri suda kalmaya dayanmaz. Saksıdaki zeytinin en sık kaybı suyu geç bırakan ağır topraktan gelir. HG Zeytin Ağacı Toprağı, iri taneli kırmızı pomza ve humuslu orman toprağıyla hem süzek hem besleyici bir yapı kurar.",
+  "icerik": [
+   "%35 longoz orman toprağı: doğal humus ve doku",
+   "%30 kırmızı pomza lav taşı: sulamadan sonra da hava boşluğu bırakır, fazla suyu akıtır",
+   "%20 sphagnum ham torf ve %10 cocopeat: nemi bir süre tutar, karışımı hafifletir",
+   "%5 solucan gübresi: organik besin"
+  ],
+  "kullanim": [
+   "Dibi delikli, kök topundan bir boy büyük saksı seçin; dibe birkaç santim iri malzeme koyabilirsiniz",
+   "Zeytini önceki derinliğinde yerleştirin, çevresini hafifçe bastırın ve fazla su akana kadar sulayın",
+   "Üst birkaç santim kuruyunca sulayın, saksı tabağında su bırakmayın; saksı değişimini ilkbaharda yapın"
+  ],
+  "uygun": "Balkon, teras ve avluda saksıda zeytin yetiştirmek ve bahçeye dikilecek fidanı önce saksıda büyütmek için uygundur.",
+  "seo_baslik": "HG Zeytin Ağacı Toprağı | Saksıda Zeytin İçin | Tohum Express",
+  "seo_aciklama": "Saksıda zeytin için süzek toprak: %35 orman toprağı, %30 kırmızı pomza, torf, cocopeat ve solucan gübresi. Kök çürümesini önlemeye yardım eder.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Orman toprağı",
+   "Torf",
+   "Cocopeat",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-avokado-topragi-ozel-karisim": {
+  "giris": "Avokado kökleri suda beklemeye çok duyarlıdır ve yüksek havalanma ister; kök çürümesi en sık sorundur. HG Avokado Toprağı, pomza ve perlitle suyu hızla tahliye eden, cocopeat ve torfla da hafif ve yumuşak kalan bir yapıda hazırlanmıştır. Çekirdekten filizlendirilen avokadoyu saksıya alırken de kullanılabilir.",
+  "icerik": [
+   "Pomza taşı ve perlit: saksıda su birikmesini önler, köklerin hava almasını sağlar",
+   "İthal torf: temiz ve dengeli bir ana yatak",
+   "Cocopeat: suyu tutup yavaş bırakır, toprağın taşlaşmasını önler",
+   "Solucan gübresi: yaprak gelişimi için organik azot ve mineral"
+  ],
+  "kullanim": [
+   "Altı çok delikli, mümkünse hava alan bir saksı seçin",
+   "Fidanı ya da filizlenmiş çekirdeği yerleştirin, toprağı fazla bastırmadan hava boşluklarını koruyarak doldurun",
+   "Yalnız toprağın üst yüzeyi kuruduğunda sulayın"
+  ],
+  "uygun": "Çekirdekten filizlenmiş avokado ve saksıda yetiştirilen avokado fidanları için uygundur.",
+  "seo_baslik": "HG Avokado Toprağı Özel Karışım | Saksı İçin | Tohum Express",
+  "seo_aciklama": "Avokado kök çürümesine duyarlıdır. Pomza, perlit, torf, cocopeat ve solucan gübreli süzek avokado toprağı; çekirdekten fidana saksı için.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Perlit",
+   "Torf",
+   "Cocopeat",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-kumkuat-kamkat-topragi-ozel-karisim": {
+  "giris": "Kumkuat (kamkat) küçük meyveli, saksıya iyi uyum sağlayan bir narenciyedir; meyve tutumu döneminde kök bölgesinin nemi dengeli kalmalıdır. HG Kumkuat Toprağı sekiz bileşenden oluşur: vermikülit ve cocopeat nemi tutar, pomza ve perlit fazla suyu atar. Orman toprağı ve leonardit küçük saksıda besin ve mineral desteği sağlar.",
+  "icerik": [
+   "Pomza, perlit ve vermikülit: drenaj ile hava-su dengesi",
+   "Cocopeat: meyve tutumu döneminde nem desteği",
+   "Leonardit ve solucan gübresi: demir ve mineral alımı, organik besin",
+   "İthal torf ve orman toprağı: hafif asidik, canlı taban"
+  ],
+  "kullanim": [
+   "Saksı değişiminde kökleri koparmadan eski toprağın bir kısmını uzaklaştırın",
+   "Alt kısmı delikli bir saksıya kumkuatı bu toprakla dikin",
+   "Dikimden sonra can suyu vererek toprağın köklere tam oturmasını sağlayın"
+  ],
+  "uygun": "Evde, balkonda ve serada saksıda kumkuat yetiştirmek için uygundur.",
+  "seo_baslik": "HG Kumkuat (Kamkat) Toprağı | Saksı Narenciyesi | Tohum Express",
+  "seo_aciklama": "Saksıda kumkuat için 8 bileşenli toprak: torf, orman toprağı, leonardit, solucan gübresi, cocopeat, pomza, perlit ve vermikülit.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Torf",
+   "Orman toprağı",
+   "Leonardit",
+   "Solucan gübresi",
+   "Cocopeat",
+   "Perlit",
+   "Vermikülit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "trabzon-hurmasi-cennet-hurmasi-topragi": {
+  "giris": "Trabzon hurması (Diospyros kaki) pH 6.0–7.0 aralığında, organik maddesi yüksek ve iyi drenajlı toprak ister. Bu karışımın %40'ı orman toprağıdır; %20 pomza fazla suyun kökte birikmesini önler. Hem saksıda yetiştiricilikte hem de bahçe dikiminde çukur dolgusu olarak kullanılır.",
+  "icerik": [
+   "%40 orman toprağı: humus ve mikroorganizma çeşitliliği",
+   "%20 torf ve %10 cocopeat: nem tutma ve hafiflik",
+   "%20 pomza (volkanik taş): drenaj ve havalanma",
+   "%10 solucan gübresi: organik besin"
+  ],
+  "kullanim": [
+   "En az 10 litrelik, dibi delikli saksı seçin; dibe 2–3 cm pomza ya da çakıl koyabilirsiniz",
+   "Aşı noktası toprak seviyesinin üstünde kalacak şekilde fidanı dikin ve 3–5 litre suyu yavaşça verin",
+   "İlk hafta yarı gölgede tutun, sonra bol güneşe alın; her ilkbahar üst 5 cm toprağı tazeleyin"
+  ],
+  "uygun": "Saksıda ve bahçede Trabzon hurması için, ayrıca benzer toprak isteyen incir, nar, dut ve kivi fidanları için uygundur.",
+  "seo_baslik": "HG Trabzon Hurması Toprağı | Cennet Hurması | Tohum Express",
+  "seo_aciklama": "Trabzon hurması pH 6.0–7.0, süzek toprak ister. %40 orman toprağı, torf, pomza, cocopeat ve solucan gübresi; saksı ve dikim çukuru için.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Orman toprağı",
+   "Torf",
+   "Cocopeat",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-fidan-topragi": {
+  "giris": "HG Fidan Toprağı, yeni dikilen fidanın ilk aylarında kullanılan bir dikim karışımıdır. Tüplü, açık köklü ya da tohumdan büyütülmüş fidanların kökü bu dönemde hem besin hem hava ister. Karışımın amacı dikim şokunu hafifletmek ve kökün yeni yerine tutunmasını kolaylaştırmaktır.",
+  "icerik": [
+   "Orman toprağı: karışımın ana gövdesi; dikim çukuruna organik madde ve canlı toprak yapısı taşır",
+   "Solucan gübresi: genç kökleri yakmadan yavaş çözülen organik besin verir",
+   "Leonardit: hümik ve fulvik asit içeriğiyle kökün besin almasına yardımcı olur",
+   "Pomza ve perlit: sıkışmayı önler, fazla suyu uzaklaştırarak kök boğulması riskini azaltır"
+  ],
+  "kullanim": [
+   "Dikim çukurunun ya da saksının tabanına bir kat HG Fidan Toprağı serin",
+   "Fidanı kök boğazı eski hizasında kalacak şekilde yerleştirin, çevresini karışımla doldurun",
+   "Toprağı ezmeden hafifçe bastırın ve bol can suyu verin"
+  ],
+  "uygun": "Meyve ve süs fidanlarının bahçeye ya da büyük saksıya dikimi için uygundur.",
+  "seo_baslik": "HG Fidan Toprağı | Fidan Dikim Karışımı | Tohum Express",
+  "seo_aciklama": "Fidan dikimi için orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren karışım. Kök tutunmasını destekler; 5, 10, 20 ve 40 litre.",
+  "kul": [
+   "Meyve ağacı",
+   "Toprak karışımı"
+  ],
+  "ic": [
+   "Orman toprağı",
+   "Solucan gübresi",
+   "Leonardit",
+   "Perlit",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-gul-topragi-gullere-ozel-toprak-karisimi": {
+  "giris": "HG Gül Toprağı, gül dikimi ve saksı değişimi için oranları belli beş bileşenle hazırlanmış bir karışımdır. Torf ve cocopeat nemi tutar, perlit kök bölgesini havadar bırakır, solucan gübresi ve leonardit organik içerik katar. Saksıda, balkonda, terasta ya da bahçede yetiştirilen güllerde kullanılır.",
+  "icerik": [
+   "%35 torf ve %20 cocopeat: kök bölgesinde nemi tutar",
+   "%20 perlit: toprağı gevşek ve hava alır halde tutar",
+   "%15 solucan gübresi: organik madde ve besin katkısı",
+   "%10 toz leonardit: doğal hümik madde kaynağı"
+  ],
+  "kullanim": [
+   "Gülü eski saksısından kök yumağını dağıtmadan çıkarın",
+   "Yeni saksının ya da dikim çukurunun tabanına HG Gül Toprağı koyup gülü ortalayın",
+   "Boşlukları karışımla doldurun, hafifçe bastırıp derin bir can suyu verin"
+  ],
+  "uygun": "Saksı gülleri, bahçe gülleri ve farklı gül çeşitlerinin dikimi ile saksı değişimi için uygundur.",
+  "seo_baslik": "HG Gül Toprağı | Gül Dikimi ve Saksı Karışımı | Tohum Express",
+  "seo_aciklama": "Güller için %35 torf, %20 cocopeat, %20 perlit, %15 solucan gübresi ve %10 leonardit içeren hazır toprak. Saksı ve bahçe güllerinde kullanılır.",
+  "kul": [
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Solucan gübresi",
+   "Leonardit",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "genel-saksi-topragi-ozel-karisim": {
+  "giris": "Genel Saksı Toprağı, evde farklı türde bitki yetiştirenlerin tek bir torbayla işini görmesi için hazırlanmış çok amaçlı bir karışımdır. Salon bitkisi, balkon çiçeği ve sebze fidesi aynı toprakla dikilebilir. Solucan gübresi içerdiği için saksı değişiminden sonra ayrıca karışım hazırlamak gerekmez.",
+  "icerik": [
+   "Solucan gübresi ve leonardit: organik besin ve hümik-fulvik asit katkısı",
+   "Orman toprağı: doğal humus ve faydalı mikroorganizma kaynağı",
+   "Cocopeat: nemi tutar, saksının çabuk kurumasını geciktirir",
+   "Perlit: toprağın sıkışıp sertleşmesini önler, fazla suyu süzer"
+  ],
+  "kullanim": [
+   "Saksı değişiminde eski toprağı köklerden nazikçe silkeleyin",
+   "Saksıyı Genel Saksı Toprağı ile doldurup bitkiyi yerleştirin",
+   "Can suyunu verin; sonraki sulamayı üst toprak kuruyunca yapın"
+  ],
+  "uygun": "Monstera, ficus, paşa kılıcı gibi salon bitkileri, sardunya ve petunya gibi balkon çiçekleri, sebze fideleri ve tohum çimlendirme için uygundur.",
+  "seo_baslik": "Genel Saksı Toprağı | Çok Amaçlı Karışım | Tohum Express",
+  "seo_aciklama": "Salon bitkisi, balkon çiçeği ve sebze fidesi için tek karışım. Solucan gübresi, leonardit, orman toprağı, cocopeat ve perlit içerir; 5–40 litre.",
+  "kul": [
+   "Saksıda sebze",
+   "Çiçek ve süs bitkisi",
+   "Fide yetiştirme",
+   "Tohum çimlendirme"
+  ],
+  "ic": [
+   "Solucan gübresi",
+   "Leonardit",
+   "Orman toprağı",
+   "Cocopeat",
+   "Perlit",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Genel Kullanım ve Saksı Toprakları"
+ },
+ "organik-toprak": {
+  "giris": "Organik Toprak yalnızca üç organik bileşenden oluşur: solucan gübresi, leonardit ve doğal orman toprağı. Torf, perlit gibi yapı malzemeleri içermediği için asıl işi besin ve organik madde katmaktır. Doğrudan dikimde ana toprak olarak ya da verimini yitirmiş eski toprağı yenilemek için kullanılır.",
+  "icerik": [
+   "Solucan gübresi (vermikompost): organik besin ve mikroorganizma katkısı",
+   "Leonardit: hümik madde kaynağı; besinlerin köke geçişini destekler",
+   "Doğal orman toprağı: köklerin tutunduğu humuslu taban",
+   "Sentetik katkı ve dolgu maddesi içermez"
+  ],
+  "kullanim": [
+   "Doğrudan dikim için saksıyı ya da yatağı doldurup tohum veya fideyi yerleştirin",
+   "Eski saksı ve bahçe toprağını yenilemek için mevcut toprağa karıştırın",
+   "Dikili saksılarda yüzeye 3–4 cm serpip hafifçe karıştırın; besinler sulamayla köke iner"
+  ],
+  "uygun": "Organik sebze, meyve ve çiçek saksıları, eski toprak yenileme ve fidan çukuru takviyesi için uygundur.",
+  "seo_baslik": "Organik Toprak | Solucan Gübreli, Leonarditli | Tohum Express",
+  "seo_aciklama": "Solucan gübresi, leonardit ve orman toprağından oluşan organik toprak. Ana toprak olarak ya da eski saksı toprağını yenilemek için kullanılır.",
+  "kul": [
+   "Toprak karışımı",
+   "Saksıda sebze",
+   "Sebze bahçesi"
+  ],
+  "ic": [
+   "Solucan gübresi",
+   "Leonardit",
+   "Orman toprağı",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Genel Kullanım ve Saksı Toprakları"
+ },
+ "dogal-orman-topragi-humuslu": {
+  "giris": "Doğal Orman Toprağı, Kırklareli'nin Istranca (Yıldız Dağları) ormanlarından alınan, yaprak çürümesiyle oluşmuş humuslu bir topraktır. Kimyasal gübre ve zirai ilaç katılmaz, fabrikada karıştırılmış bir ürün değildir. Bu nedenle içinde küçük kuru dal parçaları ve organik kalıntılar bulunabilir.",
+  "icerik": [
+   "Dökülen yaprakların doğal çürümesiyle oluşan yüksek humus içeriği",
+   "Gevşek yapı: su ve hava geçişine izin verir",
+   "Kimyasal gübre ve zirai ilaç içermez",
+   "Doğal formda olduğu için küçük dal ve bitki kalıntıları içerebilir"
+  ],
+  "kullanim": [
+   "Paketten çıktığı gibi saksı değişiminde kullanılabilir",
+   "Bahçe ve sebze yataklarında mevcut toprağa karıştırılarak organik madde artırılır",
+   "Çim alanlarında yüzeye ince serilerek toprak canlandırılır"
+  ],
+  "uygun": "Salon bitkileri, saksı çiçekleri, hobi bahçesinde sebze ve meyve, fidan dikimi, tohum çimlendirme ve çim alanları için uygundur.",
+  "seo_baslik": "Doğal Orman Toprağı | Istranca Humuslu Toprak | Tohum Express",
+  "seo_aciklama": "Kırklareli Istranca ormanlarından humuslu doğal orman toprağı. Kimyasal gübre içermez; saksı, bahçe ve çim alanında kullanılır. 5–40 litre.",
+  "kul": [
+   "Toprak karışımı",
+   "Sebze bahçesi",
+   "Çim",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Orman toprağı"
+  ],
+  "kat": "Toprak & Gübre > Genel Kullanım ve Saksı Toprakları"
+ },
+ "hg-cicek-topragi": {
+  "giris": "HG Çiçek Toprağı, iç mekan salon bitkileri ve dış mekan süs bitkilerinin saksı değişimi için hazırlanmış torf tabanlı bir karışımdır. Torf hafif ve temiz bir gövde oluşturur, cocopeat kaloriferli odalarda ve yaz sıcağında saksının çabuk kurumasını geciktirir. Kalıcı olarak saksıda yaşayan çiçekler için genel bir yetiştirme ortamıdır.",
+  "icerik": [
+   "Torf: karışımın hafif ve temiz ana gövdesi",
+   "Cocopeat: suyu ve besini tutup bitkiye yavaş verir",
+   "Perlit: saksı dibinde su birikmesini önler, kök çürümesi riskini azaltır",
+   "Solucan gübresi ve leonardit: yavaş çözülen organik besin ve hümik-fulvik asit"
+  ],
+  "kullanim": [
+   "Bitkiyi köklerine zarar vermeden eski toprağından ayırın",
+   "Yeni saksının tabanına bir miktar HG Çiçek Toprağı koyup bitkiyi ortalayın",
+   "Çevresini fazla sıkıştırmadan doldurun ve ilk can suyunu verin"
+  ],
+  "uygun": "Salon bitkileri, ofis bitkileri ve balkonda yetiştirilen saksı süs bitkileri için uygundur.",
+  "seo_baslik": "HG Çiçek Toprağı | Salon ve Süs Bitkisi Toprağı | Tohum Express",
+  "seo_aciklama": "Salon ve süs bitkileri için torf tabanlı çiçek toprağı. Cocopeat nemi tutar, perlit drenaj sağlar; solucan gübresi ve leonardit içerir.",
+  "kul": [
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Solucan gübresi",
+   "Leonardit",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "kaktus-ve-sukulent-topragi": {
+  "giris": "HG Kaktüs ve Sukulent Toprağı, suyu uzun süre tutmayan, pomza ağırlıklı ve hızlı kuruyan bir karışımdır. Kaktüs ve etli yapraklı bitkiler sürekli nemli toprakta kök çürümesine yatkındır; klasik torf ağırlıklı saksı toprakları bu yüzden onlara uymaz. Bu karışımda fazla su saksı tabanından çabuk süzülür, kök bölgesi havadar kalır.",
+  "icerik": [
+   "Pomza taşı: gözenekli yapısıyla drenajı ve havalanmayı sağlar",
+   "Perlit: karışımı hafifletir, sıkışmayı önler",
+   "Torf ve orman toprağı: köklerin tutunduğu hafif organik gövde",
+   "Leonardit ve solucan gübresi: hümik madde ve yakmayan organik besin"
+  ],
+  "kullanim": [
+   "Mutlaka altı delikli bir saksı kullanın; köklerdeki eski, sertleşmiş toprağı temizleyin",
+   "Bitkiyi yerleştirip çevresini sıkıştırmadan doldurun; ilk suyu 3–4 gün sonra verin",
+   "Sonraki sulamayı toprak tamamen kuruyunca yapın; parmakla 2–3 cm derinliği kontrol edin"
+  ],
+  "uygun": "Kaktüsler ile aloe vera, echeveria, haworthia, sedum, lithops, crassula, kalanchoe ve ZZ bitkisi gibi etli yapraklı türler için uygundur.",
+  "seo_baslik": "HG Kaktüs ve Sukulent Toprağı | Pomzalı Karışım | Tohum Express",
+  "seo_aciklama": "Kaktüs ve sukulentler için pomza ve perlit ağırlıklı, hızlı süzülen toprak. Kök çürümesi riskini azaltır; aloe, echeveria, haworthia için.",
+  "kul": [
+   "Kaktüs ve sukulent"
+  ],
+  "ic": [
+   "Perlit",
+   "Torf",
+   "Orman toprağı",
+   "Leonardit",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "akilli-toprak-organik-bitki-topragi": {
+  "giris": "HG Akıllı Bitki ve Saksı Toprağı, humuslu orman toprağı ile torfu bir arada kullanan organik bir bitki toprağıdır. Orman toprağı ve solucan gübresi besin tarafını, torf ve perlit ise nem ve drenaj dengesini üstlenir. Hem besin hem yapı isteyen, uzun süre aynı saksıda kalacak bitkiler için düşünülmüştür.",
+  "icerik": [
+   "Humuslu orman toprağı: karışımın ana gövdesi, organik madde kaynağı",
+   "Solucan gübresi ve leonardit: organik besin ile hümik ve fulvik asit",
+   "Torf: nemi tutarak sulamalar arasında kurumayı geciktirir",
+   "Perlit: sıkışmayı önler, fazla suyu süzer ve kökü havalandırır"
+  ],
+  "kullanim": [
+   "Saksının tabanına bir kat toprak koyup bitkiyi yerleştirin",
+   "Boşlukları doldurup hafifçe bastırın, suyun saksı dibinden akmasını bekleyin",
+   "Dikimden sonraki ilk dönemde ek gübre vermeden bitkinin gelişimini izleyin"
+  ],
+  "uygun": "İç mekan süs bitkileri, sebze fideleri, saksıdaki meyve ağaçları ve balkon çiçekleri için uygundur.",
+  "seo_baslik": "HG Akıllı Bitki ve Saksı Toprağı | Organik | Tohum Express",
+  "seo_aciklama": "Humuslu orman toprağı, solucan gübresi, leonardit, torf ve perlit içeren organik saksı toprağı. Süs bitkisi, sebze ve meyve ağacı için.",
+  "kul": [
+   "Saksıda sebze",
+   "Meyve ağacı",
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Orman toprağı",
+   "Solucan gübresi",
+   "Leonardit",
+   "Torf",
+   "Perlit",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Genel Kullanım ve Saksı Toprakları"
+ },
+ "hg-safran-topragi": {
+  "giris": "HG Safran Toprağı, safran (Crocus sativus) soğanlarını saksıda ya da bahçede yetiştirmek için hazırlanmış süzek bir karışımdır. Safran soğanı suyu tutan ağır toprakta çürür; bu yüzden karışımın yarıdan fazlası pomza ve perlitten oluşur. Çiçeklenme için gereken besini soğan kendisi depoladığından toprak orta düzeyde besinli tutulmuştur.",
+  "icerik": [
+   "%30 sphagnum ham torf: karışımı hafif ve gevşek tutar",
+   "%30 kırmızı pomza lav taşı ve %20 kalın perlit: fazla suyu hızla uzaklaştırır, soğan çevresinde hava boşluğu bırakır",
+   "%10 longoz orman toprağı: doğal humus ve doku",
+   "%10 solucan gübresi: organik besin katkısı"
+  ],
+  "kullanim": [
+   "Dibi delikli, derin bir saksı ya da yükseltilmiş yatak hazırlayıp toprağı doldurun",
+   "Soğanları ağustos–eylülde, sivri ucu yukarıda ve birbirine değmeden yaklaşık 10 cm derine dikin",
+   "Bir kez ölçülü sulayın, toprağı sürekli ıslak tutmayın; yazın uyku döneminde kuru bırakın"
+  ],
+  "uygun": "Safran soğanı ve hafif, süzek toprak isteyen diğer soğanlı çiçekler için uygundur.",
+  "seo_baslik": "HG Safran Toprağı | Safran Soğanı Dikim Toprağı | Tohum Express",
+  "seo_aciklama": "Safran soğanı için pomza, perlit ve torf ağırlıklı süzek toprak. Soğan çürümesi riskini azaltır; saksı ve yükseltilmiş yatakta kullanılır.",
+  "kul": [
+   "Çiçek ve süs bitkisi",
+   "Bahçe yatağı"
+  ],
+  "ic": [
+   "Torf",
+   "Perlit",
+   "Orman toprağı",
+   "Solucan gübresi"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "sardunya-pelargonium-cicegi-topragi": {
+  "giris": "HG Sardunya (Pelargonium) Çiçeği Toprağı, balkon ve pencere önü saksılarında yetiştirilen sardunyalar için hazırlanmış bir karışımdır. Sardunya kökleri sürekli ıslak kaldığında çürüyebilir; bu karışımda tarım perliti fazla suyu uzaklaştırır, sphagnum torf ve cocopeat ise saksının sulamalar arasında tamamen kurumasını geciktirir. Saksı değişimi sonrasında bitkinin yeni toprağa uyumunu kolaylaştırmak hedeflenmiştir.",
+  "icerik": [
+   "İthal sphagnum torf: nemi tutar, gözenekli yapısıyla kökün hava almasına izin verir",
+   "Cocopeat: toprağın sıkışıp sertleşmesini önler",
+   "Tarım perliti: fazla suyun saksıdan çabuk atılmasını sağlar",
+   "Solucan gübresi ve leonardit: organik besin ile hümik ve fulvik asit"
+  ],
+  "kullanim": [
+   "Drenaj delikli bir saksı ya da balkon kasası seçin",
+   "Sardunyayı kök yumağını bozmadan yerleştirip çevresini karışımla doldurun",
+   "Can suyundan sonra altlıkta su bırakmayın; üst toprak kuruyunca yeniden sulayın"
+  ],
+  "uygun": "Sardunya ve pelargonium türlerinin saksıya dikimi ile saksı değişimi için uygundur.",
+  "seo_baslik": "HG Sardunya (Pelargonium) Çiçeği Toprağı | Tohum Express",
+  "seo_aciklama": "Balkon sardunyaları için torf, cocopeat, perlit, solucan gübresi ve leonardit içeren toprak. Kök çürümesi riskini azaltan süzek yapıdadır.",
+  "kul": [
+   "Çiçek ve süs bitkisi"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Solucan gübresi",
+   "Leonardit",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ },
+ "hg-begonvil-topragi": {
+  "giris": "HG Begonvil Toprağı, güneşli balkon ve teraslarda saksıda yetiştirilen begonvil için hazırlanmış pomzalı, iri dokulu bir karışımdır. Begonvil suyu tutan ve sıkışan toprakta yaprak döker, çiçeği azalır ve kökleri çürüyebilir. Bu karışım hızlı drenaj, hafif asidik bir ortam (yaklaşık pH 5,5–6,5) ve düşük oranda besin verecek şekilde kurgulanmıştır.",
+  "icerik": [
+   "%30 ithal sphagnum torf ve %20 açılmış cocopeat: nemi dengeler, karışımı gevşek tutar",
+   "%20 kalın tarım perliti ve %15 pomza: kalıcı hava boşlukları açar, suyu hızla süzer",
+   "%10 leonardit: hümik madde kaynağı, kök gelişimini destekler",
+   "%5 solucan gübresi: aşırıya kaçmayan organik besin katkısı"
+  ],
+  "kullanim": [
+   "Drenaj delikli ve eski saksıdan yalnızca bir boy büyük bir saksı seçin",
+   "Hassas kök yumağını bozmadan yerleştirin, boşlukları doldurup hafifçe bastırın",
+   "Fazla su delikten akınca altlığı boşaltın; saksıyı günde en az 5–6 saat güneş alan yere koyun"
+  ],
+  "uygun": "Begonvil ile sardunya, lavanta, biberiye ve saksıda zeytin gibi güneşi ve süzek toprağı seven Akdeniz bitkileri için uygundur.",
+  "seo_baslik": "HG Begonvil Toprağı | Pomzalı Saksı Karışımı | Tohum Express",
+  "seo_aciklama": "Begonvil için pomza ve kalın perlitli, hafif asidik (pH 5,5–6,5) saksı toprağı. Sıkışmayan iri dokusu kök çürümesi riskini azaltır.",
+  "kul": [
+   "Çiçek ve süs bitkisi",
+   "Aromatik bitkiler"
+  ],
+  "ic": [
+   "Torf",
+   "Cocopeat",
+   "Perlit",
+   "Leonardit",
+   "Solucan gübresi",
+   "Hümik asit"
+  ],
+  "kat": "Toprak & Gübre > Özel Bitki Toprakları"
+ }
+}
