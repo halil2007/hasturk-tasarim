@@ -88,6 +88,23 @@ def ikas_cevir(h):
     h = h.replace("const CDN = 'https://cdn.myikas.com/images/'", "const CDN = '/g/'")
     return h.replace('https://cdn.myikas.com/images/', 'https://tohumexpress.com/g/').replace('https://cdn.myikas.com/videos/', 'https://tohumexpress.com/g/videos/')
 
+# Kalıcı sepet: sepet tarayıcıda (localStorage) 30 gün saklanır; sekme kapansa da kaybolmaz. Ziyaretçi yeni bir oturumda geri
+# geldiğinde sepette ürün varsa küçük bir hatırlatma çıkar. E-posta gönderilmez; sepet alışverişin zorunlu işlevidir.
+SEPET_HATIRLAT = """<script>/* KALICI_SEPET */(function(){try{var L=localStorage,S=sessionStorage,G=30*864e5,t=+L.getItem('teSepet_t')||0;
+if(!L.getItem('teSepet')&&S.getItem('teSepet'))L.setItem('teSepet',S.getItem('teSepet'));
+if(t&&Date.now()-t>G)L.removeItem('teSepet');var n=0;try{n=(JSON.parse(L.getItem('teSepet')||'[]')||[]).reduce(function(a,x){return a+(+x[1]||0)},0)}catch(e){}
+var simdi=Date.now(),uzak=t&&simdi-t>30*6e4,son=+L.getItem('teSepet_h')||0;if(n)L.setItem('teSepet_t',simdi);var yeni=!S.getItem('te_oturum');S.setItem('te_oturum','1');
+if(!yeni||!n||!uzak||simdi-son<6*36e5||/^\\/(sepet|odeme|giris|hesabim)/.test(location.pathname))return;
+L.setItem('teSepet_h',simdi);document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var d=document.createElement('div');d.id='teSepetHat';d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9998;background:#fff;color:#163a24;border:1px solid #dfe7dd;border-radius:14px;padding:12px 12px 12px 16px;display:flex;gap:12px;align-items:center;font:500 14.5px/1.35 inherit;box-shadow:0 12px 30px rgba(0,0,0,.14);max-width:calc(100vw - 32px)';
+d.innerHTML='<span>\\uD83D\\uDED2 Sepetinizde <b>'+n+' ürün</b> sizi bekliyor.</span><a href="/sepet" style="background:#1f7a3f;color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600;white-space:nowrap">Sepete git</a><button type="button" aria-label="Kapat" style="border:0;background:none;font-size:20px;line-height:1;color:#6b7a6e;cursor:pointer;padding:4px">\\u00D7</button>';
+d.querySelector('button').onclick=function(){d.remove()};var alt=12;['.tabbar','#teCerez'].forEach(function(q){var e=document.querySelector(q);if(e&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'){var r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight)alt=Math.max(alt,innerHeight-r.top+10)}});d.style.bottom=alt+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},15000)},1200)})}catch(e){}})();</script>"""
+
+def kalici_sepet(h):
+    h = h.replace("sessionStorage.getItem('teSepet')", "localStorage.getItem('teSepet')").replace("sessionStorage.setItem('teSepet'", "localStorage.setItem('teSepet'").replace("sessionStorage.removeItem('teSepet')", "localStorage.removeItem('teSepet')")
+    if 'teSepet' in h: h = h.replace('<head>', '<head>\n' + SEPET_HATIRLAT, 1)
+    return h
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
@@ -95,6 +112,7 @@ def dosyalar():
             h = open(os.path.join(TASLAK, f), encoding='utf-8').read()
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             h = ikas_cevir(temiz(h))
+            if not re.search(r'panel|eposta', f): h = kalici_sepet(h)
             out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')
     for f in sorted(os.listdir(foto)):
