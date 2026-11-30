@@ -41,7 +41,7 @@ async function hediyeEposta(env, h) {
 
 export async function siparisEkApi(req, env, p, j, kim) {
   if (!/^\/(gift-cards|order-drafts|order-tags)(\/|$)/.test(p)) return null;
-  let v = {}; if (['POST', 'PATCH', 'PUT'].includes(req.method)) { try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } }
+  let v = {}; if (['POST', 'PATCH', 'PUT'].includes(req.method)) { const t = await req.text(); if (t) { try { v = JSON.parse(t); } catch (e) { return j({ hata: 'biçim' }, 400); } } }
   const yapan = kim ? (kim.panel ? 'Panel' : (kim.ad || 'API')) : 'Panel';
   // ---- hediye kartları
   if (p === '/gift-cards' && req.method === 'GET') { const L = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'hediye:', cursor: c }); for (const k of r.keys) { const h = await env.SIPARIS.get(k.name, 'json'); if (h) L.push(hkDisa(h)); } c = r.list_complete ? null : r.cursor; } while (c && L.length < 3000); return j({ data: L.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))) }); }

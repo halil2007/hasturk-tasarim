@@ -15,7 +15,17 @@ export async function katalogOku(env) {
   if (!env || !env.SIPARIS) return {};
   return (await env.SIPARIS.get('katalog', { type: 'json' })) || {};
 }
-async function katalogYaz(env, K) { await env.SIPARIS.put('katalog', JSON.stringify(K)); }
+export async function katalogYaz(env, K) { await env.SIPARIS.put('katalog', JSON.stringify(K)); }
+// Stok ekle ya da eşitle (satın alma teslimi, stok sayımı): [[anahtar, adet]]; bilinmeyen stok 0'dan başlar. Değişenleri döner.
+export async function stokAyarla(env, BASE, kalemler, mod = 'ekle') {
+  const K = await katalogOku(env), out = [];
+  for (const [anahtar, n0] of kalemler) { const n = Math.max(0, parseInt(n0, 10) || 0), [slug, deger] = String(anahtar).split('|');
+    if (!Object.hasOwn(BASE.urun, slug) && !(K[slug] && K[slug].yeni)) continue; const c = K[slug] || (K[slug] = {});
+    if (deger) { if (!c.secenekler) { const S = secenekler(slug, BASE, c); if (!S) continue; c.secenekler = S.map((x) => ({ ...x })); } const x = c.secenekler.find((y) => y.deger === deger); if (!x) continue; const once = x.stok; x.stok = mod === 'esitle' ? n : (+x.stok || 0) + n; x.var = x.stok > 0; out.push({ anahtar, once, sonra: x.stok }); }
+    else { const once = c.stok; c.stok = mod === 'esitle' ? n : (+c.stok || 0) + n; out.push({ anahtar, once: once ?? null, sonra: c.stok }); }
+    c.guncelleme = new Date().toISOString(); }
+  if (out.length) await katalogYaz(env, K); return out;
+}
 const uuid = () => crypto.randomUUID();
 const resim = (x) => (!x ? null : /^https?:\/\//.test(x) ? x : CDN + x);
 const stoktaMi = (x) => (x.stok != null ? x.stok > 0 : !!x.var);
@@ -73,7 +83,7 @@ export function urunDisa(slug, BASE, K, detay) {
     slug, name: ad, brand: marka, category: c.kategori || null, subcategories: c.alt || [], active: aktif, image: resim(img), tax_rate: kdvOrani(slug, BASE, K), tax_rate_set: c.kdv != null,
     url: 'https://tohumexpress.com/' + slug, variant_type: S ? (c.secenekTip || (BASE.vary[slug] && BASE.vary[slug].t) || 'Paket boyutu') : null,
     bundle: paket ? paket.map(([k, n]) => ({ product: k, quantity: n })) : null,
-    variants, updated_at: c.guncelleme || null,
+    variants, updated_at: c.guncelleme || null, custom_fields: c.ozel || {}, tags: c.etiket || [], unit: c.birim ? { code: c.birim.k, amounts: c.birim.m || {} } : null, supplier: c.tedarikci || null,
     ...(detay ? { description: c.aciklama ?? (BASE.parca && BASE.parca.DESC[slug]) ?? null, meta_title: c.metab ?? (BASE.parca && BASE.parca.METAB[slug]) ?? null, meta_description: c.meta ?? (BASE.parca && BASE.parca.META[slug]) ?? null, images: (c.galeri && c.galeri.length ? c.galeri : [img]).map(resim).filter(Boolean) } : {}),
   };
 }
@@ -107,6 +117,11 @@ function alanlariUygula(c, v, BASE, slug, K) {
   if (v.name !== undefined) { const s = String(v.name).replace(/[<>`\u0000-\u001f]/g, '').trim(); if (s.length < 3) return 'name en az 3 karakter'; c.ad = s.slice(0, 200); }
   if (v.brand !== undefined) c.marka = String(v.brand).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 80);
   if (v.active !== undefined) c.aktif = !!v.active;
+  // Tanımlamalar: özel alanlar { alanId: değer }, iç etiketler, birim (birim fiyat için seçenek başına miktar), tedarikçi
+  if (v.custom_fields !== undefined) { const o = {}; for (const [k, x] of Object.entries(v.custom_fields || {})) { const kk = String(k).replace(/[^\w-]/g, '').slice(0, 30), d = Array.isArray(x) ? x.map((y) => String(y).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 80)).filter(Boolean).slice(0, 20) : String(x ?? '').replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 300); if (kk && (Array.isArray(d) ? d.length : d)) o[kk] = d; } c.ozel = o; }
+  if (v.tags !== undefined) c.etiket = (Array.isArray(v.tags) ? v.tags : []).map((x) => String(x).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 40)).filter(Boolean).slice(0, 30);
+  if (v.unit !== undefined) { const u = v.unit; c.birim = u && u.code ? { k: String(u.code).replace(/[^\wçğıöşüÇĞİÖŞÜ.]/g, '').slice(0, 10), m: Object.fromEntries(Object.entries(u.amounts || {}).map(([a, b]) => [String(a).slice(0, 80), Math.max(0, +String(b).replace(',', '.') || 0)]).filter((x) => x[1] > 0)) } : null; }
+  if (v.supplier !== undefined) c.tedarikci = String(v.supplier || '').replace(/[^\w-]/g, '').slice(0, 30) || null;
   if (v.bundle !== undefined) { const p = paketOku(v.bundle, slug, BASE, K); if (p.hata) return p.hata; if (p.paket.length && (v.variants || secenekler(slug, BASE, c))) return "seçenekli ürün paket olamaz; her seçenek için ayrı paket ürünü açın"; c.paket = p.paket; }
   if (v.tax_rate !== undefined) { if (v.tax_rate === null) delete c.kdv; else { const k = Number(v.tax_rate); if (!KDV_ORANLARI.includes(k)) return 'tax_rate şunlardan biri olmalı: ' + KDV_ORANLARI.join(', '); c.kdv = k; } }
   if (v.category !== undefined) { if (!KATEGORILER.includes(v.category)) return 'category şunlardan biri olmalı: ' + KATEGORILER.join(', '); c.kategori = v.category; }
@@ -289,8 +304,10 @@ function vitrinAlanlari(c, tam, V) {
   if (tam) { if (c.aciklama) o.aciklama = c.aciklama; if (c.galeri) o.galeri = c.galeri; }
   return o;
 }
-export function canliKatman(K, BASE, tam) {
+export function canliKatman(K, BASE, tam, T) {
   const O = {}; for (const s of Object.keys(K)) { const c = K[s]; if (c && typeof c === 'object') O[s] = vitrinAlanlari(c, s === tam, (BASE.vary || {})[s]); }
+  // Açık ürün: sayfada gösterilecek özel alanlar (Özellikler tablosu) ve birim fiyat için miktarlar
+  if (tam && K[tam] && T) { const c = K[tam], oz = (T.alanlar || []).filter((a) => a.goster !== false && c.ozel && c.ozel[a.id] != null).map((a) => { const d = c.ozel[a.id]; return [a.ad, a.tur === 'evet' ? (d === 'evet' || d === true ? 'Evet' : 'Hayır') : Array.isArray(d) ? d.join(', ') : String(d) + (a.birim ? ' ' + a.birim : '')]; }); if (oz.length) O[tam] = { ...(O[tam] || {}), oz }; if (c.birim && c.birim.k && Object.keys(c.birim.m || {}).length) O[tam] = { ...(O[tam] || {}), bf: { k: c.birim.k, m: c.birim.m } }; }
   const P = new Set([...Object.keys(BASE.paket || {}), ...Object.keys(K).filter((k) => K[k] && K[k].paket && K[k].paket.length)]);
   for (const s of P) { if (!paketi(s, BASE, K)) continue; const u = urunDisa(s, BASE, K); if (u) O[s] = { ...(O[s] || {}), stok: u.variants[0].in_stock ? 1 : 0 }; }
   return O;
