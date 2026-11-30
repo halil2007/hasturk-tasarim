@@ -758,6 +758,41 @@ label.f[hidden],.f[hidden],section [hidden]:not(.modal){display:none!important}#
 .mgK::after{content:'Düzenle ›';font-size:12.5px;color:var(--g);font-weight:600;margin-top:10px}
 @media (max-width:1000px){.oyS:not([data-i]){display:none!important}.oyS[data-i]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px 28px!important}.oyS[data-i]>[data-k=etiket]{grid-column:1/-1}.oyS[data-i]>[data-k=tur]{grid-column:1/3}.oyS[data-i]>[data-k=deger]{grid-column:3/5}.oyS[data-i]>span{grid-column:1/3}.oyS[data-i]>[data-k=renk]{grid-column:3/4}.oyS[data-i]>.x{grid-column:4/5}}
 @media (max-width:700px){#v-kategoriler .row span[style*="flex-wrap"]{flex-wrap:wrap!important}}
+</style><style>/* DROPISARET_PANEL */
+.dsR{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;line-height:18px;padding:0 8px;border-radius:999px;background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;white-space:nowrap;vertical-align:1px}
+.od-top .dsR,.sdH .dsR{margin-left:8px;align-self:center}
+tr[data-o] .dsR{margin-left:6px}
+.dsK .dsT{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.dsK .dsT:first-of-type{margin-top:0}
+.dsK .dsB{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dsK .dsB b{font-size:14px}
+.dsK ul{margin:8px 0;padding-left:18px;font-size:13px;color:#334155}
+.dsK dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:0;font-size:13px}
+.dsK dt{color:var(--muted)}.dsK dd{margin:0}
+.dsK .dsA{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dsK .dsA .btn{height:32px;font-size:13px}
+.dsK .dsU{color:#b54708;font-size:12.5px;margin-top:6px}
+</style><style>/* URUNMOBIL_PANEL */
+#ue fieldset{min-width:0;max-width:100%}
+#ue .ic.utG>*{min-width:0}
+#ue input,#ue select,#ue textarea{max-width:100%}
+@media (max-width:700px){
+ #ue .ic{overflow-x:clip}
+ #ue table:has(tr[data-vi]),#ue table:has(tr[data-vi]) tbody{display:block;width:100%}
+ #ue table:has(tr[data-vi]) tr:not([data-vi]){display:none}
+ #ue tr[data-vi]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+ #ue tr[data-vi]>td{display:grid;gap:4px;padding:0!important;border:0!important;min-width:0}
+ #ue tr[data-vi]>td:first-child{grid-column:1/-1;display:flex!important}
+ #ue tr[data-vi]>td:nth-child(2),#ue tr[data-vi]>td:nth-child(3),#ue tr[data-vi]>td:nth-child(4){grid-column:span 2}
+ #ue tr[data-vi]>td:nth-child(5),#ue tr[data-vi]>td:nth-child(6){grid-column:span 3}
+ #ue tr[data-vi]>td:nth-child(n+2)::before{font-size:12px;font-weight:600;color:var(--muted)}
+ #ue tr[data-vi]>td:nth-child(2)::before{content:'Fiyat (TL)'}
+ #ue tr[data-vi]>td:nth-child(3)::before{content:'Eski fiyat'}
+ #ue tr[data-vi]>td:nth-child(4)::before{content:'Stok'}
+ #ue tr[data-vi]>td:nth-child(5)::before{content:'SKU'}
+ #ue tr[data-vi]>td:nth-child(6)::before{content:'Barkod'}
+ #ue tr[data-vi] input{width:100%!important;height:44px;font-size:16px;padding:0 10px}
+}
 </style></head>
 <body>
 <div class="app">
@@ -5121,6 +5156,35 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
       const id = (k.querySelector('#xlSab,#xlDis,#xlDos') || {}).id; if (ACK[id]) h.insertAdjacentHTML('afterend', '<p class="xlA">' + ACK[id] + '</p>'); }); };
   const dene = () => { xl(); }; if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(dene, 400)); else setTimeout(dene, 400);
   addEventListener('hashchange', () => setTimeout(dene, 300));
+})();
+
+// ---------- DROPISARET_PANEL ----------
+(function () {
+  let TD = null; const tdAd = async () => { if (TD) return TD; try { TD = Object.fromEntries(((await sipApi('/suppliers', 'GET')) || []).map((t) => [t.id, t.ad])); } catch (e) { TD = {}; } return TD; };
+  const tr = (x) => (x ? new Date(x).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+  const DUR = { bekliyor: ['y', 'Tedarikçi gönderecek'], kargoda: ['g', 'Tedarikçi kargoladı'] };
+  const kart = async (o) => {
+    const g = o.ham, D = g.dropship; if (!D || !Object.keys(D).length) return;
+    const h2 = document.querySelector('.sdH .u h2'), top = h2 ? h2.parentElement : document.querySelector('.od-top'); if (top && !top.querySelector('.dsR')) (h2 || top.querySelector('.st-b')) && (h2 || top.querySelector('.st-b')).insertAdjacentHTML('afterend', '<span class="dsR" title="Bu siparişin ürünleri (tümü ya da bir kısmı) tedarikçi tarafından gönderilir">🏭 Tedarikçide</span>');
+    const pk = [...document.querySelectorAll('.od-c h4')].find((h) => /Paket 1/.test(h.textContent)); if (!pk || document.getElementById('dsK')) return;
+    const A = await tdAd(), L = g.items || [];
+    const html = Object.entries(D).map(([tid, t]) => { const [c, y] = DUR[t.durum] || ['y', t.durum]; const ur = L.filter((x) => (t.satirlar || []).includes(x.line_id));
+      const gec = t.durum === 'bekliyor' && Date.now() - Date.parse(t.t) > 48 * 3600e3;
+      return `<div class="dsT"><div class="dsB"><b>${esc(A[tid] || tid)}</b><span class="k2D ${c === 'g' ? 'a' : 'pl'}">${y}</span></div>
+        <ul>${ur.map((x) => `<li>${esc(x.product_name)}${x.variant_name ? ' – ' + esc(x.variant_name) : ''} × ${x.quantity}</li>`).join('') || '<li>Ürün satırı yok</li>'}</ul>
+        <dl><dt>İletildi</dt><dd>${tr(t.t)}</dd><dt>Tedarikçi açtı</dt><dd>${t.acildi ? tr(t.acildi) : 'Henüz açmadı'}</dd><dt>Kargo</dt><dd>${t.takip ? esc(t.takip.firma || 'Kargo') + ' · ' + esc(t.takip.no) : 'Takip numarası bekleniyor'}</dd></dl>
+        ${gec ? '<div class="dsU">48 saatten uzun süredir gönderilmedi; tedarikçiyle iletişime geçin.</div>' : ''}
+        ${t.durum === 'bekliyor' ? `<div class="dsA"><button class="btn" type="button" data-dsg="${esc(tid)}">Tedarikçiden geri al</button></div>` : ''}</div>`; }).join('');
+    pk.parentElement.insertAdjacentHTML('beforebegin', `<div class="od-c dsK" id="dsK"><h4>🏭 Tedarikçi gönderimi (dropshipping)</h4>${html}<p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">Bu ürünleri siz kargolamayın; tedarikçi gönderir. Takip numarasını tedarikçi girince müşteriye kargo bildirimi gider.</p></div>`);
+    document.getElementById('dsK').addEventListener('click', async (e) => { const b = e.target.closest('[data-dsg]'); if (!b) return;
+      if (!b.dataset.on) { b.dataset.on = 1; b.textContent = 'Emin misiniz? Ürünleri siz göndereceksiniz — tekrar basın'; return; }
+      b.disabled = true; try { await sipApi('/apps/dropship/forward', 'POST', { no: g.order_no, tid: b.dataset.dsg, geri: true }); sipYenile(o, await sipApi('/orders/' + g.order_no, 'GET')); sipDet(o.no); } catch (x) { b.disabled = false; b.textContent = x.message; } });
+  };
+  const eski = sipDetEk; sipDetEk = async function (o) { const r = await eski(o); try { await kart(o); } catch (e) {} return r; };
+  // Listede rozet
+  const isaretle = () => { document.querySelectorAll('tr[data-o]:not([data-ds])').forEach((r) => { r.dataset.ds = 1; const o = typeof sipBul === 'function' ? sipBul(r.dataset.o) : null;
+    if (o && o.ham && o.ham.dropship && Object.keys(o.ham.dropship).length) { const td = r.querySelector('td'); if (td) td.insertAdjacentHTML('beforeend', '<span class="dsR" title="Tedarikçi gönderir">🏭 Tedarikçi</span>'); } }); };
+  new MutationObserver(() => { clearTimeout(isaretle.z); isaretle.z = setTimeout(isaretle, 120); }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body>
