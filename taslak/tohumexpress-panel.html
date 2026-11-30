@@ -376,7 +376,65 @@ a[data-v="otomasyon"]{display:none!important}
 @media (max-width:860px){.ot2{grid-template-columns:1fr}
  .tkT tr:first-child{display:none}.tkT tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
  .tkT td{display:block;padding:0!important;border:0!important}.tkT td.tkS{grid-column:1/-1}.tkT td.num{text-align:right}}
-</style><style>/* KUPON_PANEL */.kpK{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.kpK .u{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.kpK b.kod{font-size:16px;letter-spacing:.5px}.kpK .d{font-size:13.5px;color:#475569;line-height:1.5}.kpK .s{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px}.kpK .s.on{background:#e8f5ec;color:#15803d}.kpK .s.off{background:#f1f5f9;color:#64748b}.kpK .b{display:flex;gap:6px;flex-wrap:wrap}.kpK .b button{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:600;cursor:pointer}.kpK .b button.sil{color:var(--red)}</style></head>
+</style><style>/* KUPON_PANEL */.kpK{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.kpK .u{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.kpK b.kod{font-size:16px;letter-spacing:.5px}.kpK .d{font-size:13.5px;color:#475569;line-height:1.5}.kpK .s{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px}.kpK .s.on{background:#e8f5ec;color:#15803d}.kpK .s.off{background:#f1f5f9;color:#64748b}.kpK .b{display:flex;gap:6px;flex-wrap:wrap}.kpK .b button{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:600;cursor:pointer}.kpK .b button.sil{color:var(--red)}</style><style>/* MOBIL_PANEL */
+.mOrtu{display:none}
+@media (max-width:860px){
+ .side{display:flex!important;position:fixed!important;left:0;top:0;bottom:0;height:100dvh!important;width:min(300px,84vw);z-index:1001;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto;box-shadow:0 0 40px rgba(0,0,0,.25);overscroll-behavior:contain}
+ body.mAcik .side{transform:none}
+ .mOrtu{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1000}
+ body.mAcik .mOrtu{display:block}
+ body.mAcik{overflow:hidden}
+ .hbar{gap:10px!important;position:sticky;top:0;z-index:50;background:var(--bg,#f5f7fb)}
+ .hbar .mn{display:grid!important;place-items:center;width:42px!important;height:42px!important;flex:none;border-radius:10px}
+ .hbar .mn:active{background:#e2e8f0}
+ .hbar h1{font-size:21px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+ .hbar a.add,.hbar .add{flex:none;width:40px!important;height:40px!important;border-radius:10px!important}
+ .hello h2{font-size:23px!important}.hello p{font-size:13.5px}
+ main{overflow-x:hidden}
+ table{max-width:100%}
+}
+</style><style>/* MOBIL2_PANEL */
+@media (max-width:860px){
+ main .top{flex-wrap:wrap;gap:10px}
+ main .top .r,main .r,main .acts,main .tb{flex-wrap:wrap!important;gap:8px}
+ main .top .r .btn,main .r .btn{height:40px}
+ main .two,main .uc,main .three,main .iki,main .form,main .g2,main .g3,main .g22,main .grid2{grid-template-columns:minmax(0,1fr)!important}
+ main .f,main label{min-width:0}
+ main input,main select,main textarea{max-width:100%;min-width:0;box-sizing:border-box}
+ main .card{max-width:100%;min-width:0}
+ /* genel: kutuya sığmayan tablo kutunun içinde yana kayar, sayfa taşmaz */
+ main table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ main table.t tbody{display:table;width:100%}
+ /* Ürünler: kart satırı */
+ #pList{overflow:visible}#pList tbody{display:block}
+ #pList tr:first-child{display:none}
+ #pList tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+ #pList td{display:block;padding:0!important;border:0!important;min-width:0}
+ #pList td:nth-child(1){grid-column:1/-1}
+ #pList td:nth-child(4),#pList td:nth-child(5),#pList td:nth-child(6),#pList td:nth-child(8){display:none}
+ #pList td:nth-child(3)::before{content:'Stok ';color:var(--muted);font-weight:400;font-size:12.5px}
+ #pList td:nth-child(7){text-align:right;font-weight:700}
+ #pList .pn span{white-space:normal}
+ /* Siparişler: kart satırı */
+ #oList{overflow:visible}#oList tbody{display:block}
+ #oList tr:first-child{display:none}
+ #oList tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no du" "mu mu" "ur ur" "tu ak";gap:8px 12px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+ #oList td{display:block;padding:0!important;border:0!important;min-width:0}
+ #oList td:nth-child(1),#oList td:nth-child(6){display:none}
+ #oList td:nth-child(2){grid-area:no}#oList td:nth-child(3){grid-area:mu}#oList td:nth-child(4){grid-area:ur}#oList td:nth-child(5){grid-area:tu;text-align:left}#oList td:nth-child(7){grid-area:du;justify-self:end}#oList td:nth-child(8){grid-area:ak;justify-self:end}
+ #oList .pn span{max-width:none!important}
+ /* Genel bakış son siparişler (kısa) */
+ #gOrders{overflow:visible}#gOrders tbody{display:block}
+ #gOrders tr:first-child{display:none}
+ #gOrders tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no du" "mu tu";gap:6px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+ #gOrders td{display:block;padding:0!important;border:0!important;min-width:0}
+ #gOrders td:nth-child(1){grid-area:no}#gOrders td:nth-child(2){grid-area:mu}#gOrders td:nth-child(3){grid-area:tu;text-align:right}#gOrders td:nth-child(4){grid-area:du;justify-self:end}
+ /* sekmeler yana kayar */
+ main .tabs{overflow-x:auto;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
+ main .tabs button{white-space:nowrap;flex:none}
+ .pg{flex-wrap:wrap;gap:8px}
+}
+</style></head>
 <body>
 <div class="app">
  <aside class="side">
@@ -407,7 +465,7 @@ a[data-v="otomasyon"]{display:none!important}
   <div class="foot"><b>Mağaza açık</b>tohumexpress.com yayında</div>
  </aside>
  <div class="content">
- <header class="hbar"><button class="mn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="pTitle">Genel Bakış</h1>
+ <div class="mOrtu" aria-hidden="true"></div><header class="hbar"><button class="mn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="pTitle">Genel Bakış</h1>
   <label class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Sipariş, ürün, müşteri veya SKU ara"></label>
   <button class="ib" title="Yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg></button><button class="ib" title="Yardım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></button><button class="ib" title="Bildirimler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><i></i></button>
   <a class="ib" href="/yonetim/cikis" title="Çıkış yap" aria-label="Çıkış yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg></a><a class="add" href="#urun-ekle">+ Ürün Ekle</a></header>
@@ -1398,7 +1456,9 @@ $('#iList').innerHTML = '<tr><th>Talep</th><th>Sipariş</th><th>Müşteri</th><t
 
 // Genel bakış
 const bugun = new Date(2026, 10, 29);
-$('#helloSub').textContent = '29 Kasım 2026 Pazar · bugün ' + SIPARIS.filter((o) => o.gun === 0).length + ' sipariş, ' + tl(SIPARIS.filter((o) => o.gun === 0).reduce((t, o) => t + o.tutar + o.kargo, 0));
+{ const bg = new Date(), gs = bg.toDateString(), B = ((window.GERCEK && GERCEK.siparisler) || []).filter((o) => new Date(o.created_at).toDateString() === gs && !['iptal', 'iade'].includes(o.status));
+  $('#helloSub').textContent = bg.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + ' · bugün ' + B.length + ' sipariş, ' + tl(B.reduce((t, o) => t + (+o.total || 0), 0));
+  const sa = bg.getHours(), h2 = document.querySelector('.hello h2'); if (h2) h2.textContent = (sa < 11 ? 'Günaydın' : sa < 18 ? 'İyi günler' : 'İyi akşamlar') + ', Yönetici'; } /* MOBIL_PANEL */
 let gTab = 'all';
 function gDraw() {
   $('#gTabs').innerHTML = [['all', 'Tümü'], ['yeni', 'Yeni'], ['haz', 'Hazırlanıyor'], ['kar', 'Kargoda']].map(([k, l]) => `<button data-k="${k}" class="${k === gTab ? 'on' : ''}">${l}</button>`).join('');
@@ -2262,6 +2322,21 @@ if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
     if (b.dataset.a === 'evet') { b.disabled = true; try { await sipApi('/coupons/' + encodeURIComponent(kod), 'DELETE'); if (duz === kod) bosalt(); await yukle(); } catch (e) { b.disabled = false; } }
   });
   yukle();
+})();
+
+// ---------- MOBIL_PANEL: telefonda menü çekmecesi ----------
+(function () {
+  const ac = (v) => document.body.classList.toggle('mAcik', v), dar = () => matchMedia('(max-width:860px)').matches;
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.hbar .mn')) { e.preventDefault(); ac(!document.body.classList.contains('mAcik')); return; }
+    if (e.target.closest('.mOrtu')) { ac(false); return; }
+    if (dar() && e.target.closest('.side a[href^="#"], .side [data-v]')) setTimeout(() => ac(false), 60);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') ac(false); });
+  addEventListener('hashchange', () => { if (dar()) ac(false); });
+  // parmakla sola kaydırınca kapanır
+  let x0 = null; document.addEventListener('touchstart', (e) => { x0 = document.body.classList.contains('mAcik') ? e.touches[0].clientX : null; }, { passive: true });
+  document.addEventListener('touchend', (e) => { if (x0 != null && x0 - e.changedTouches[0].clientX > 60) ac(false); x0 = null; }, { passive: true });
 })();
 </script>
 </body>
