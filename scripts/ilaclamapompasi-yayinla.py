@@ -33,6 +33,7 @@ def moduller(hedef):
         s = open(f, encoding='utf-8').read()
         s = s.replace('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', 'https://' + ALAN + '/tohumexpress-foto/ip-logo.webp')
         s = s.replace('/tohumexpress-foto/te-logo-menu.webp', '/tohumexpress-foto/ip-logo.webp')
+        if f.endswith('sms.js'): s = s.replace("MAGAZA = 'Tohum Express'", "MAGAZA = '" + ALAN + "'").replace("'Tohum Express: ", "'" + ALAN + ": ")  # SMS imzası alan adıyla (kullanıcı isteği)
         s = s.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('TohumExpress', 'IlaclamaPompasi')
         if f.endswith('gorsel.js'):  # ürün görselleri Tohum Express deposunda; burada yoksa oradan verilir
             s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);", "const eski = 'https://tohumexpress.com' + p;")
@@ -238,6 +239,9 @@ def dosyalar():
             h = arama_ekle(TE.tukeniyor(TE.kategoriler_dugme(TE.alt_bilgi_duzelt(h))))
             h = TE.yc_ekle(h, json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
             h = TE.hesap_cuzdan(TE.indirim_odeme(TE.kart_odeme(TE.stok_sinir(TE.saat_kaldir(h)), 'tohumexpress-' + f + '.html'), 'tohumexpress-' + f + '.html'), 'tohumexpress-' + f + '.html')
+            # Pompa logosu yatay ve ince: Tohum Express'in kırpan logo kutusu (cover + büyütme) logoyu kesiyordu; oranı korunur
+            h = (h.replace('.logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }', '.logo img { width: auto; height: 100%; max-width: 100%; object-fit: contain; transform: none; }')
+                  .replace('width: 190px; height: 64px; overflow: hidden;', 'width: auto; height: 60px; overflow: hidden;').replace('.logo { width: 132px; height: 46px; }', '.logo { width: auto; height: 42px; }'))
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')

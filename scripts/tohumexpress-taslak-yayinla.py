@@ -587,7 +587,8 @@ def kart_odeme(h, f):
     h = h.replace("  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", "  if (!$('input[name=od]:checked')) { alert('Lütfen ödeme yöntemini seçin: Havale/EFT ya da kredi/banka kartı.'); return; }\n  if (!eft && window.teKartAl) { window.__kart = window.teKartAl(); if (!window.__kart) return; }\n  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", 1)
     h = h.replace("  const veri = { odeme: eft ? 'eft' : 'kart',", "  const veri = { sid: (() => { try { return sessionStorage.getItem('teSid') || ''; } catch (e) { return ''; } })(), odeme: eft ? 'eft' : 'kart',", 1).replace('</body>', SEPET_IZ_JS + '</body>', 1)
     a = "  try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}\n  const kopya ="
-    if a not in h: return h
+    if a not in h: a = a.replace('sessionStorage', 'localStorage')  # pompa sitesinde sepet localStorage'da
+    if a not in h: raise SystemExit('kart_odeme: ödeme sayfasında beklenen satır yok (' + f + ')')
     h = h.replace(a, "  if (!eft && window.teKartOde) { $('#payBtn').textContent = 'Bankaya yönlendiriliyor…'; try { await window.teKartOde(no, '', window.__kart || null); window.__kart = null; } catch (err) { $('#payBtn').disabled = false; alert(err.message + ' Siparişiniz ' + no + ' numarasıyla kaydedildi; Siparişlerim sayfasından tekrar ödeme yapabilir ya da bizi arayabilirsiniz.'); } return; }\n" + a, 1)
     return h.replace('</body>', KART_JS + '</body>', 1)
 
