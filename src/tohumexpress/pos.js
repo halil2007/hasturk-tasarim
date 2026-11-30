@@ -13,7 +13,7 @@ import { siparisDisa } from './siparis-api.js';
 import { sepetSiparis } from './sepet-terk.js';
 import { teklifSatis } from './capraz.js';
 import { olcumSatis } from './olcum.js';
-import { smsSiparisSec, smsSiparisGonder } from './sms.js';
+import { smsSiparisSec, smsSiparisGonder, smsGonder } from './sms.js';
 
 const AYAR = 'ayar:pos', SITE = 'https://tohumexpress.com', MAGAZA = 'Tohum Express';
 const GW = { pay: 'https://vpos.ziraatkatilim.com.tr/MPI/Default.aspx', host: 'https://vpos.ziraatkatilim.com.tr/MPI/3DHost.aspx', api: 'https://vpos.ziraatkatilim.com.tr/Mpi/XMLGate.aspx' };
@@ -82,7 +82,7 @@ function sonucSayfasi(ok, no, mesaj, bekle, t, o) {
   if (ok && o) {
     const a = o.teslimat || {};
     ozet = `<div class="oz"><div class="oh"><span>Sipariş özeti</span><span>${(o.kalemler || []).reduce((x, y) => x + (+y.adet || 0), 0)} ürün</span></div>
-${(o.kalemler || []).map((x) => `<div class="ki">${x.gorsel ? `<img src="${esc(x.gorsel)}" alt="" width="52" height="52">` : '<span class="ph"></span>'}<div class="kn"><b>${esc(x.ad)}</b><small>${x.adet} adet × ${tlS(x.birim)}</small></div><b class="kt">${tlS(x.birim * x.adet)}</b></div>`).join('')}
+${(o.kalemler || []).map((x) => `<div class="ki">${x.gorsel ? `<img src="${esc(x.gorsel)}" alt="" width="52" height="52">` : '<span class="ph"></span>'}<div class="kn"><b>${esc(x.ad)}</b><small>${x.adet} adet × ${tlS(x.birim)}${x.onsiparis ? ' · <b style="color:#4338ca">Ön sipariş · tahmini gönderim ' + esc(x.onsiparis.gonderim) + '</b>' : ''}</small></div><b class="kt">${tlS(x.birim * x.adet)}</b></div>`).join('')}
 <div class="tr"><span>Ara toplam</span><span>${tlS(o.ara_toplam)}</span></div><div class="tr"><span>Kargo</span><span>${+o.kargo ? tlS(o.kargo) : 'Ücretsiz'}</span></div>${+o.indirim ? `<div class="tr"><span>İndirim</span><span>−${tlS(o.indirim)}</span></div>` : ''}${+o.puan_kullanilan ? `<div class="tr"><span>Mağaza puanı</span><span>−${tlS(o.puan_kullanilan)}</span></div>` : ''}<div class="tr tt"><span>Toplam</span><span>${tlS(o.toplam)}</span></div>
 ${a.adres ? `<div class="ad"><span>Teslimat adresi</span><b>${esc(a.ad || '')}</b><br>${esc([a.mahalle, a.adres].filter(Boolean).join(' '))}<br>${esc([a.ilce, a.il].filter(Boolean).join(' / '))}</div>` : ''}</div>`;
     const m = o.musteri || {};
@@ -124,7 +124,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     const a = await posAyar(env); if (!kartAcik(a)) return j({ hata: 'Kartla ödeme şu an kapalı.' }, 409);
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const no = parseInt(v.no, 10); const k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
-    if (!o || o.odeme !== 'kart' || String(v.t || '') !== (await odemeAnahtari(env, no))) return j({ hata: 'sipariş bulunamadı' }, 404);
+    if (!o || (o.odeme !== 'kart' && !v.link) || String(v.t || '') !== (await odemeAnahtari(env, no))) return j({ hata: 'sipariş bulunamadı' }, 404); // v.link: panelden gönderilen ödeme linki (havale/manuel siparişte de kartla ödeme)
     if (o.durum !== 'odeme_bekleniyor') return j({ hata: 'Bu siparişin ödemesi zaten alınmış ya da sipariş kapanmış.' }, 409);
     if ((o.pos_deneme || []).length >= 8) return j({ hata: 'Çok fazla ödeme denemesi yapıldı. Lütfen bizi arayın.' }, 429);
     const orderId = no + 'T' + Date.now().toString(36).toUpperCase(), r = rnd(), tutar = tutarStr(o.toplam);
@@ -133,7 +133,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
       OkUrl: donus, FailUrl: donus, OrderId: orderId, PurchAmount: tutar, Lang: 'TR', Rnd: r };
     if (a.formSifre) f.UserPass = a.sifre; // bankanın örnek formunda var; varsayılan kapalı (şifre tarayıcıda görünür olmasın), banka zorunlu tutarsa panelden açılır
     f.Hash = await sha1b64(f.MbrId + f.OrderId + f.PurchAmount + f.OkUrl + f.FailUrl + f.TxnType + f.InstallmentCount + f.Rnd + a.anahtar);
-    o.pos_deneme = [...(o.pos_deneme || []), { id: orderId, t: new Date().toISOString(), tutar }];
+    o.pos_deneme = [...(o.pos_deneme || []), { id: orderId, t: new Date().toISOString(), tutar, ...(v.link ? { link: true } : {}) }];
     await env.SIPARIS.put(k, JSON.stringify(o));
     return j({ gateway: v.pay ? GW.pay : GW.host, inputs: f }); // 3DPay: kart alanları (Pan, Expiry, Cvv2, CardHolderName) tarayıcıda forma eklenip doğrudan bankaya gider; sunucumuza gelmez
   }
@@ -156,12 +156,14 @@ export async function odemeIstek(req, env, p, j, ctx) {
     // Kabul: bankaya sorgu onayı ve tutar eşleşmesi; sorguya ulaşılamazsa bankanın geçerli imzalı "00" yanıtı (sipariş no bize ait, tutar başlatırken sabitlendi)
     const dogru = (s.ok && Math.abs(s.tutar - (+o.toplam || 0)) < 0.01) || (!s.kod && imza && banka.ProcReturnCode === '00' && (banka.OrderId || orderId) === orderId);
     if (dogru) {
-      const onceki = o.durum;
+      const onceki = o.durum, linkle = (o.pos_deneme || []).some((d) => d.id === orderId && d.link) && o.odeme !== 'kart'; // ödeme linkiyle ödenen havale/manuel sipariş
+      if (linkle) { o.odeme_once = o.odeme; o.odeme = 'kart'; }
       o.durum = 'yeni'; o.odeme_durum = 'odendi'; o.guncelleme = simdi;
       o.odeme_bilgi = { saglayici: 'Ziraat Katılım', islem: orderId, onay: s.onay || banka.AuthCode || null, ref: s.ref || banka.HostRefNum || null, kart: s.kart || banka.CardMask || null, taksit: +s.taksit || 0, dogrulama: s.ok ? 'sorgu' : 'imza', tarih: simdi };
       log('Kartla ödeme alındı (onay ' + (s.onay || '-') + ')');
       const sm = smsSiparisSec(o, null);
       await env.SIPARIS.put(k, JSON.stringify(o));
+      if (linkle) { log('Ödeme linkiyle kartla ödendi'); await env.SIPARIS.put(k, JSON.stringify(o)); const is2 = (async () => { try { await olayYay(env, ctx, 'order.paid', siparisDisa(o)); } catch (e) {} await epostaOlay(env, 'odeme_alindi', o); await epostaOlay(env, 'yeni_siparis', { ...o, not: 'Ödeme linkiyle kartla ödendi. ' + (o.not || '') }); })(); if (ctx && ctx.waitUntil) ctx.waitUntil(is2); else await is2; return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); }
       const is = (async () => { try { await olayYay(env, ctx, 'order.created', siparisDisa(o)); } catch (e) {} try { await olcumSatis(env, o, 'https://tohumexpress.com'); } catch (e) {} await sepetSiparis(env, o.sid, (o.musteri || {}).eposta, o); await teklifSatis(env, o); await epostaOlay(env, 'musteri_siparis', o); await epostaOlay(env, 'yeni_siparis', o); await smsSiparisGonder(env, o, sm); })();
       if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
       return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); // bankanın siteler arası POST'unda çerez gelmez; GET'te gelir
@@ -242,4 +244,38 @@ export async function posApi(req, env, p, j, kim) {
     const s = await sorgula(a, temiz(v.islem).slice(0, 40)); if (s.kod) delete s.ham; else if (s.ham) s.ham = s.ham.replace(/<UserPass>[^<]*/g, ''); return j({ data: s });
   }
   return null;
+}
+
+// ---------- Ödeme linki: panelden müşteriye gönderilen ya da panelde açılan kartla ödeme sayfası ----------
+// /ode/<no>/<anahtar>: sipariş özeti + "Kartla öde" (bankanın 3D sayfası; kart bilgisi sunucumuza gelmez)
+export async function odemeLinki(env, no, origin) { return (origin || SITE) + '/ode/' + no + '/' + (await odemeAnahtari(env, no)); }
+export async function odemeLinkiSayfa(req, env, p) {
+  const m = p.match(/^\/ode\/(\d{3,9})\/([a-f0-9]{24})$/); if (!m) return null;
+  const hd = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
+  const no = +m[1], o = await env.SIPARIS.get('siparis:' + no, 'json'), ok = o && m[2] === (await odemeAnahtari(env, no)), a = await posAyar(env);
+  const tl = (n) => (+n || 0).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
+  const kabuk = (ic) => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ödeme · ${MAGAZA}</title><style>body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f3;color:#17201a}main{max-width:520px;margin:0 auto;padding:28px 16px 60px}.k{background:#fff;border:1px solid #e2e6e3;border-radius:16px;padding:20px}h1{font-size:21px;margin:0 0 4px}.alt{color:#5b6660;margin:0 0 16px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-top:1px solid #eef1ee;vertical-align:top}td:last-child{text-align:right;white-space:nowrap}.t td{font-weight:700;font-size:16px}button{width:100%;height:52px;border:0;border-radius:12px;background:#1f6b3a;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:16px}button:disabled{opacity:.6}.g{display:flex;gap:8px;align-items:center;justify-content:center;color:#5b6660;font-size:12.5px;margin-top:12px}.h{color:#b42318;font-size:14px;margin-top:10px;min-height:18px}.ok{background:#eaf5ee;border:1px solid #bfe3c8;border-radius:12px;padding:14px;color:#1d6b34}</style></head><body><main><p style="font-weight:800;font-size:18px;margin:0 0 14px;color:#1f6b3a">${MAGAZA}</p><div class="k">${ic}</div></main></body></html>`;
+  if (!ok) return new Response(kabuk('<h1>Bağlantı geçersiz</h1><p class="alt">Bu ödeme bağlantısı geçersiz. Lütfen bize ulaşın.</p>'), { status: 404, headers: hd });
+  if (o.odeme_durum === 'odendi' || o.odeme_bilgi) return new Response(kabuk(`<h1>Ödeme alındı</h1><div class="ok">#${no} numaralı siparişinizin ödemesi alınmıştır. Teşekkür ederiz.</div>`), { headers: hd });
+  if (o.durum !== 'odeme_bekleniyor') return new Response(kabuk(`<h1>Ödeme alınamıyor</h1><p class="alt">#${no} numaralı sipariş ödeme beklemiyor (iptal edilmiş ya da kapanmış olabilir). Lütfen bize ulaşın.</p>`), { headers: hd });
+  if (!kartAcik(a)) return new Response(kabuk('<h1>Kartla ödeme şu an kapalı</h1><p class="alt">Lütfen daha sonra yeniden deneyin ya da bize ulaşın.</p>'), { headers: hd });
+  const L = (o.kalemler || []).filter((x) => (x.iptal || 0) + (x.iade || 0) < x.adet);
+  const ic = `<h1>Sipariş #${no} · ödeme</h1><p class="alt">${esc((o.musteri || {}).ad || '')} için hazırlanan siparişin tutarını kartla ödeyebilirsiniz.</p>
+<table>${L.map((x) => `<tr><td>${x.adet - (x.iptal || 0) - (x.iade || 0)} × ${esc(x.ad)}${x.onsiparis ? `<br><span style="display:inline-block;margin-top:4px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700">Ön sipariş · tahmini gönderim ${esc(x.onsiparis.gonderim)}</span>` : ''}</td><td>${tl(x.birim * (x.adet - (x.iptal || 0) - (x.iade || 0)))}</td></tr>`).join('')}<tr><td>Kargo</td><td>${o.kargo ? tl(o.kargo) : 'Ücretsiz'}</td></tr>${o.indirim ? `<tr><td>İndirim</td><td>−${tl(o.indirim)}</td></tr>` : ''}<tr class="t"><td>Ödenecek tutar</td><td>${tl(o.toplam)}</td></tr></table>
+<button type="button" id="b">Kartla öde · ${tl(o.toplam)}</button><div class="h" id="h"></div><div class="g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kart bilgileri bankanın güvenli 3D Secure sayfasında girilir; tek çekim.</div>
+<script>document.getElementById('b').onclick=function(){var b=this;b.disabled=true;document.getElementById('h').textContent='';fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:${no},t:'${m[2]}',link:true})}).then(function(r){return r.json()}).then(function(d){if(!d.gateway){b.disabled=false;document.getElementById('h').textContent=d.hata||'Ödeme başlatılamadı.';return}var f=document.createElement('form');f.method='POST';f.action=d.gateway;Object.keys(d.inputs).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.inputs[k];f.appendChild(i)});document.body.appendChild(f);f.submit()}).catch(function(){b.disabled=false;document.getElementById('h').textContent='Bağlantı sorunu; tekrar deneyin.'})};</script>`;
+  return new Response(kabuk(ic), { headers: hd });
+}
+// Panel: POST /orders/<no>/payment-link { gonder: 'eposta'|'sms'|null } → { url }
+export async function odemeLinkiApi(req, env, p, j) {
+  const m = p.match(/^\/orders\/(\d+)\/payment-link$/); if (!m) return null; if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  let v = {}; try { v = JSON.parse((await req.text()) || '{}'); } catch (e) {}
+  const no = +m[1], k = 'siparis:' + no, o = await env.SIPARIS.get(k, 'json'); if (!o) return j({ hata: 'Sipariş bulunamadı.' }, 404);
+  if (o.durum !== 'odeme_bekleniyor' || o.odeme_bilgi) return j({ hata: 'Bu sipariş ödeme beklemiyor.' }, 409);
+  if (!kartAcik(await posAyar(env))) return j({ hata: 'Kartla ödeme kapalı; önce Ayarlar › Ödeme’den sanal POS’u açın.' }, 409);
+  const url = await odemeLinki(env, no, new URL(req.url).origin.replace(/^http:\/\/localhost:\d+/, (x) => x)); let gitti = null;
+  if (v.gonder === 'eposta') { if (!(o.musteri || {}).eposta) return j({ hata: 'Siparişte müşterinin e-posta adresi yok.' }, 422); await epostaOlay(env, 'odeme_linki', { ...o, link: url }); gitti = 'e-posta'; }
+  if (v.gonder === 'sms') { const r = await smsGonder(env, (o.musteri || {}).tel, `${MAGAZA}: #${no} numaralı siparişinizin ödemesini kartla yapabilirsiniz: ${url}`, 'odeme_linki'); if (!r.ok) return j({ hata: 'SMS gönderilemedi: ' + (r.hata || '') }, 502); gitti = 'SMS'; }
+  if (gitti || v.gonder === 'kopya') { o.gecmis = [...(o.gecmis || []), { t: new Date().toISOString(), m: 'Ödeme linki ' + (gitti ? gitti + ' ile gönderildi' : 'oluşturuldu'), k: 'Panel' }]; await env.SIPARIS.put(k, JSON.stringify(o)); }
+  return j({ data: { url, gonderildi: gitti } });
 }

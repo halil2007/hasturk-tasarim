@@ -13,6 +13,8 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
+  odeme_linki: 'Panelden gönderilen kartla ödeme linki',
+  odeme_alindi: 'Ödeme linkiyle kartla ödeme alındığında müşteriye onay',
   onsiparis_stok: 'Ön sipariş verilen ürün stoğa girince müşteriye haber (Uygulamalar › Ön sipariş)',
   tedarikci_siparis: 'Dropshipping: tedarikçiye yeni sipariş ve günlük bekleyen siparişler e-postası',
   stok_tahmin: 'Stok tahmini özeti: tükenmek üzere olanlar ve önerilen sipariş adetleri (Uygulamalar › Stok tahmini)',
@@ -128,11 +130,13 @@ const adresMetni = (a) => [a.ad, [a.mahalle, a.adres].filter(Boolean).join(' '),
 function kalemTablosu(o) {
   const satir = (sol, sag, kalin) => `<tr><td style="padding:6px 0;${kalin ? 'font-weight:bold;' : ''}">${sol}</td><td align="right" style="padding:6px 0;white-space:nowrap;${kalin ? 'font-weight:bold;' : ''}">${sag}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;border-bottom:1px solid #e6eadf;margin:14px 0;font-size:14px">
-${o.kalemler.map((x) => { const g = /^https:\/\//.test(x.gorsel || '') ? x.gorsel : ''; return `<tr><td style="padding:8px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr>${g ? `<td style="padding-right:12px;vertical-align:middle"><img src="${esc(g)}" alt="" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:contain;border:1px solid #e6eadf;border-radius:8px;background:#ffffff"></td>` : ''}<td style="vertical-align:middle;font-size:14px;line-height:1.4">${esc(x.ad)}<br><span style="color:#66725f;font-size:13px">${x.adet} adet × ${tl(x.birim)}</span></td></tr></table></td><td align="right" style="padding:8px 0;white-space:nowrap;vertical-align:middle">${tl(x.birim * x.adet)}</td></tr>`; }).join('')}
+${o.kalemler.map((x) => { const g = /^https:\/\//.test(x.gorsel || '') ? x.gorsel : ''; return `<tr><td style="padding:8px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr>${g ? `<td style="padding-right:12px;vertical-align:middle"><img src="${esc(g)}" alt="" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:contain;border:1px solid #e6eadf;border-radius:8px;background:#ffffff"></td>` : ''}<td style="vertical-align:middle;font-size:14px;line-height:1.4">${esc(x.ad)}<br><span style="color:#66725f;font-size:13px">${x.adet} adet × ${tl(x.birim)}</span>${x.onsiparis ? `<br><span style="display:inline-block;margin-top:4px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:bold">Ön sipariş · tahmini gönderim ${esc(x.onsiparis.gonderim)}</span>` : ''}</td></tr></table></td><td align="right" style="padding:8px 0;white-space:nowrap;vertical-align:middle">${tl(x.birim * x.adet)}</td></tr>`; }).join('')}
 ${satir('Ara toplam', tl(o.ara_toplam))}${satir('Kargo', o.kargo ? tl(o.kargo) : 'Ücretsiz')}${o.indirim ? satir('İndirim', '−' + tl(o.indirim)) : ''}${satir('Toplam', tl(o.toplam), true)}</table>`;
 }
 const duzMetin = (html) => html.replace(/<head>[\s\S]*?<\/head>/i, '').replace(/<\/td>/gi, '  ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|tr|h\d|li)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n+/g, '\n\n').trim();
 
+// Ön sipariş ürünü olan siparişte açık bilgi kutusu (müşteri tahmini gönderim tarihini sipariş e-postasında da görür)
+const onsiparisKutu = (o) => { const L = (o.kalemler || []).filter((x) => x.onsiparis); return L.length ? `<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px;color:#1e1b4b"><b>Siparişinizde ön sipariş ürünü var</b><br>${L.map((x) => `${esc(x.ad)}: tahmini gönderim <b>${esc(x.onsiparis.gonderim)}</b>`).join('<br>')}<br><span style="color:#4338ca">Bu ürünler henüz stokta değil; belirtilen tarih aralığında kargoya verilir.</span></div>` : ''; };
 export const SABLON = {
   musteri_siparis(o) {
     const eft = o.odeme === 'eft', kargolu = !o.teslim || o.teslim === 'kargo';
@@ -140,7 +144,7 @@ export const SABLON = {
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
 <p style="margin:0">#${o.no} numaralı siparişiniz bize ulaştı. ${eft ? 'Ödemeniz hesabımıza geçtiğinde siparişinizi hazırlamaya başlayacağız.' : o.odeme === 'kapida' ? 'Ödemeyi teslimatta yapacaksınız; siparişinizi hazırlamaya başlıyoruz.' : 'Siparişinizi hazırlamaya başlıyoruz.'}${kargolu ? ' Kargoya verildiğinde takip numarasını ayrıca e-postayla göndereceğiz.' : ''}</p>
 ${eft ? `<div style="background:#fff8e6;border:1px solid #f3dfb0;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b><br>Tutar: <b>${tl(o.toplam)}</b><br>Açıklama kısmına sipariş numaranızı (<b>${o.no}</b>) yazın.</div>` : ''}
-${kalemTablosu(o)}
+${onsiparisKutu(o)}${kalemTablosu(o)}
 ${kargolu ? `<p style="margin:0 0 4px;font-weight:bold">Teslimat adresi</p><p style="margin:0;font-size:14px;color:#3b4a3c">${adresMetni(o.teslimat || {})}</p>` : ''}
 <p style="margin:18px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilir ya da WhatsApp'tan yazabilirsiniz.</p>`;
     return { konu: `Siparişiniz alındı (#${o.no})`, html: kabuk('Siparişiniz alındı', govde) };
@@ -182,6 +186,22 @@ ${kalemTablosu(o)}
 ${kalemTablosu(o)}
 <p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Ödemeniz bekleniyor (#${o.no})`, html: kabuk('Ödemeniz bekleniyor', govde) };
+  },
+  odeme_linki(o) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişinizin ödemesi</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0">#${o.no} numaralı siparişinizin ödemesini aşağıdaki güvenli bağlantıdan kartla yapabilirsiniz. Kart bilgileri bankanın 3D Secure sayfasında girilir.</p>
+${kalemTablosu(o)}
+${dugme(o.link, 'Kartla öde · ' + tl(o.toplam))}
+<p style="margin:12px 0 0;font-size:12.5px;color:#66725f">Bu bağlantı yalnız bu sipariş içindir; başkasıyla paylaşmayın.</p>`;
+    return { konu: `Ödeme bağlantınız (#${o.no})`, html: kabuk('Ödeme bağlantınız', govde) };
+  },
+  odeme_alindi(o) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ödemeniz alındı</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 14px">#${o.no} numaralı siparişinizin ${tl(o.toplam)} tutarındaki ödemesi kartınızdan alındı. Siparişinizi hazırlamaya başlıyoruz; kargoya verildiğinde takip numarasını ayrıca göndereceğiz.</p>
+${kalemTablosu(o)}`;
+    return { konu: `Ödemeniz alındı (#${o.no})`, html: kabuk('Ödemeniz alındı', govde) };
   },
   onsiparis_stok(o) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ürününüz stoğa girdi</h1>

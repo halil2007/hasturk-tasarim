@@ -93,3 +93,29 @@ var D={};var ciz=function(){var v=document.getElementById('vSec'),ad=v?v.textCon
  var h='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'+es((c.onm&&c.onm.b||'Tahmini gönderim: {tarih}').replace('{tarih}',m))+'</span>';
  if(k)k.innerHTML=h;else if(p)p.insertAdjacentHTML('afterend','<div class="teOn">'+h+'</div>')};
 addEventListener('DOMContentLoaded',function(){setTimeout(ciz,80);var v=document.getElementById('vSec');if(v)new MutationObserver(ciz).observe(v,{childList:true,characterData:true,subtree:true});var bx=document.querySelector('.buy');if(bx)bx.addEventListener('click',function(){setTimeout(ciz,30)})});if(document.readyState!=='loading')setTimeout(ciz,80)})();`;
+
+// Sepet, sepet çekmecesi ve ödeme sayfası: ön sipariş ürünü olan satıra rozet + uyarı; ödeme sayfasında ayrıca onay kutusu
+// (müşteri tahmini gönderim tarihini görmeden ödeme yapamaz)
+export const ONSIPARIS_SEPET_JS = `(function(){var C=window.CANLI||{};
+var es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]})};
+var bul=function(k){var b=String(k||'').split('~')[0].split('|'),c=C[b[0]];if(!c||!c.on)return null;var d=b.slice(1).join('|');return c.on[d]!=null?c.on[d]:(!d&&c.on['']!=null?c.on['']:null)};
+var sepet=function(){try{return(JSON.parse(sessionStorage.getItem('teSepet')||'[]')||[]).filter(function(x){return typeof URUN==='undefined'||URUN[x[0]]})}catch(e){return[]}};
+var st=document.createElement('style');st.textContent='.teOnB{display:inline-block;margin:4px 0 2px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;line-height:1.4}.teOnU{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;font-size:14px;line-height:1.5;color:#1e1b4b}.teOnU svg{flex:none;margin-top:2px}.teOnU ul{margin:4px 0 0;padding-left:18px}.teOnC{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;line-height:1.5}.teOnC input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#4338ca}.teOnC.hata{color:#b42318}';document.head.appendChild(st);
+var ik='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+var rozet=function(row,m){if(!row||row.querySelector('.teOnB'))return;var n=row.querySelector('.nm');if(n)n.insertAdjacentHTML('afterend','<span class="teOnB">Ön sipariş · tahmini gönderim '+es(m)+'</span>')};
+var ciz=function(){var S=sepet(),L=[];S.forEach(function(x){var m=bul(x[0]);if(m!=null)L.push([x[0],m])});
+ document.querySelectorAll('.row,.li').forEach(function(r){if(r.closest('.oItems'))return;var a=r.querySelector('a.pi,a.nm');if(!a)return;var u;try{var q=new URL(a.href,location.href);if(q.origin!==location.origin)return;u=q.searchParams.get('u')||decodeURIComponent(q.pathname.slice(1))}catch(e){return}var m=bul(u);if(m!=null)rozet(r,m)});
+ document.querySelectorAll('.oItems').forEach(function(o){var R=o.querySelectorAll(':scope>.li');if(R.length!==S.length)return;S.forEach(function(x,i){var m=bul(x[0]);if(m!=null)rozet(R[i],m)})});
+ var ad=function(k){var p=typeof URUN!=='undefined'&&URUN[k];return p?p[0]:String(k).split('~')[0].replace('|',' – ')};
+ var liste=L.map(function(x){return'<li>'+es(ad(x[0]))+': tahmini gönderim <b>'+es(x[1])+'</b></li>'}).join('');
+ var ca=document.getElementById('cartArea'),u=document.querySelector('.teOnU');
+ if(!L.length){document.querySelectorAll('.teOnU,.teOnC').forEach(function(e){e.remove()});return}
+ var h=ik+'<div><b>Sepetinizde ön sipariş ürünü var</b><br>Bu ürünler henüz stokta değil; belirtilen tarih aralığında kargoya verilir.<ul>'+liste+'</ul></div>';
+ if(ca&&ca.firstElementChild&&!ca.querySelector('.teOnU'))ca.insertAdjacentHTML('afterbegin','<div class="teOnU">'+h+'</div>');
+ var cf=document.querySelector('.confirm');if(cf){var x=document.getElementById('teOnUo');if(!x){cf.insertAdjacentHTML('beforebegin','<div class="teOnU" id="teOnUo">'+h+'</div>');cf.insertAdjacentHTML('beforeend','<label class="teOnC"><input type="checkbox" id="teOnOnay"><span>Ön sipariş ürünlerinin tahmini gönderim tarihini gördüm; bu ürünlerin belirtilen tarih aralığında kargoya verileceğini kabul ediyorum.</span></label>');kur()}else x.innerHTML=h}};
+var kur=function(){var on=document.getElementById('teOnOnay'),o=document.getElementById('onay'),b=document.getElementById('payBtn');if(!on||!b)return;
+ var g=function(){b.disabled=!((!o||o.checked)&&on.checked)};on.addEventListener('change',function(){on.closest('.teOnC').classList.remove('hata');g()});if(o)o.addEventListener('change',g);g();
+ b.addEventListener('click',function(e){if(document.getElementById('teOnOnay')&&!on.checked){e.preventDefault();e.stopImmediatePropagation();on.closest('.teOnC').classList.add('hata')}},true)};
+var t;var gec=function(){clearTimeout(t);t=setTimeout(ciz,60)};
+var bas=function(){ciz();new MutationObserver(function(M){for(var i=0;i<M.length;i++){var n=M[i].target;if(n.closest&&n.closest('.teOnU,.teOnC'))continue;return gec()}}).observe(document.body,{childList:true,subtree:true})};
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',bas);else bas()})();`;
