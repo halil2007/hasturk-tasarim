@@ -459,36 +459,51 @@ a[data-v="otomasyon"]{display:none!important}
 #v-kampanya-duz [hidden],#kpnModal [hidden],#v-kuponlar [hidden]{display:none!important}
 @media (max-width:860px){.kOz{grid-template-columns:1fr}.kSec4{grid-template-columns:1fr 1fr}.kSec4.iki{grid-template-columns:1fr 1fr}.kAlt{padding-left:0}.kVe{margin-left:0}.kSek{top:58px}
  .kT2 thead{display:none}.kT2,.kT2 tbody,.kT2 tr,.kT2 td{display:block;width:100%}.kT2 tr{padding:10px 14px;border-top:1px solid var(--line)}.kT2 td{border:0;padding:3px 0}}
+</style><style>/* MENU_GRUP */
+.nav .ng{display:block}.nav .nh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;cursor:pointer;color:#1e293b;padding:9px 12px;border-radius:10px;font:inherit;font-weight:500;font-size:14.5px;text-align:left}
+.nav .nh:hover{background:#f1f5f9;color:#0f172a}.nav .nh svg{width:20px;height:20px;color:#475569;flex:none}.nav .nh .nAd{flex:1}.nav .nh .ok{width:16px;height:16px;color:#94a3b8;transition:transform .15s}
+.nav .ng.acik .nh .ok{transform:rotate(90deg)}.nav .ng.etkin .nh{color:#0f172a;font-weight:600}.nav .ng.etkin .nh svg:first-child{color:var(--p,#2563eb)}
+.nav .nc{display:none;margin:2px 0 6px 22px;padding-left:12px;border-left:1px solid #e2e8f0}.nav .ng.acik .nc{display:block}
+.nav .nc a{padding:7px 10px!important;font-size:14px!important;gap:8px}.nav .nc a .bd{margin-left:auto}
+.nav .nh .bd{margin-left:auto}.nav .nh .bd.b{background:var(--p,#2563eb);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;line-height:18px}
+.nav a[hidden]{display:none!important}
 </style></head>
 <body>
 <div class="app">
  <aside class="side">
   <div class="brand"><img src="https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp" alt="Tohum Express"><span class="cl">‹</span></div>
-  <nav class="nav" id="nav">
+  <nav class="nav" id="nav"><!-- MENU_GRUP -->
    <a href="#genel" data-v="genel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Genel Bakış</a>
-   <div class="sep">SATIŞ</div>
-   <a href="#siparisler" data-v="siparisler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Siparişler<span class="bd b" id="bdYeni">4</span></a>
-   <a href="#manuel" data-v="manuel" class="sub">Manuel sipariş</a><a href="#terk" data-v="terk" class="sub">Terk edilen sepetler</a>
-   <a href="#iadeler" data-v="iadeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>İadeler<span class="bd" id="bdIade">0</span></a>
-   <div class="sep">ÜRÜNLER</div>
-   <a href="#urunler" data-v="urunler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Ürünler<span class="bd o" id="bdUrun">0</span></a>
-   <a href="#urun-ekle" data-v="urun-ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Ürün ekle</a>
-   <a href="#kategoriler" data-v="kategoriler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Kategoriler</a>
-   <div class="sep">İNDİRİMLER</div>
-   <a href="#kampanyalar" data-v="kampanyalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".6"/><circle cx="14.5" cy="14.5" r=".6"/></svg>Kampanyalar</a>
-   <a href="#kuponlar" data-v="kuponlar" class="sub">Kuponlar</a><a href="#teklifler" data-v="teklifler" class="sub">Kampanya teklifleri</a>
-   <div class="sep">MÜŞTERİLER</div>
-   <a href="#musteriler" data-v="musteriler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M16 4a4 4 0 0 1 0 8M22 21c-.5-3-2-5-4-5.6"/></svg>Müşteriler</a>
-   <a href="#yorumlar" data-v="yorumlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg>Yorumlar<span class="bd" id="bdYorum">0</span></a>
-   <a href="#blog" data-v="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Blog</a>
-   <div class="sep">ANALİZ VE RAPORLAR</div>
-   <a href="#analiz" data-v="analiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analizler</a>
-   <a href="#raporlar" data-v="raporlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/></svg>Raporlar</a>
-   <a href="#canli" data-v="canli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>Canlı görünüm</a>
-   <div class="sep">SİSTEM</div>
-   <a href="#otomasyon" data-v="otomasyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Bildirimler ve otomasyonlar</a>
-   <a href="#api" data-v="api"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>API ve entegrasyonlar</a>
+   <div class="ng" data-g="siparis" data-acik="1"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span class="nAd">Siparişler</span><span class="bd b" id="bdYeni">4</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
+    <a href="#siparisler" data-v="siparisler">Tüm siparişler</a>
+    <a href="#manuel" data-v="manuel">Manuel sipariş</a>
+    <a href="#terk" data-v="terk">Terk edilen sepetler</a>
+    <a href="#iadeler" data-v="iadeler">İadeler<span class="bd" id="bdIade">0</span></a>
+   </div></div>
+   <div class="ng" data-g="urun" data-acik="0"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span class="nAd">Ürünler</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
+    <a href="#urunler" data-v="urunler">Tüm ürünler<span class="bd o" id="bdUrun">0</span></a>
+    <a href="#urun-ekle" data-v="urun-ekle">Ürün ekle</a>
+    <a href="#kategoriler" data-v="kategoriler">Kategoriler</a>
+   </div></div>
+   <div class="ng" data-g="musteri" data-acik="0"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M16 4a4 4 0 0 1 0 8M22 21c-.5-3-2-5-4-5.6"/></svg><span class="nAd">Müşteriler</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
+    <a href="#musteriler" data-v="musteriler">Tüm müşteriler</a>
+    <a href="#yorumlar" data-v="yorumlar">Yorumlar<span class="bd" id="bdYorum">0</span></a>
+   </div></div>
+   <div class="ng" data-g="indirim" data-acik="1"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".6"/><circle cx="14.5" cy="14.5" r=".6"/></svg><span class="nAd">İndirimler</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
+    <a href="#kampanyalar" data-v="kampanyalar">Kampanyalar</a>
+    <a href="#kuponlar" data-v="kuponlar">Kuponlar</a>
+    <a href="#teklifler" data-v="teklifler">Kampanya teklifleri</a>
+   </div></div>
+   <div class="ng" data-g="icerik" data-acik="0"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="nAd">İçerik</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
+    <a href="#blog" data-v="blog">Blog yazıları</a>
+   </div></div>
+   <div class="ng" data-g="rapor" data-acik="0"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="nAd">Raporlar</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
+    <a href="#analiz" data-v="analiz">Analizler</a>
+    <a href="#raporlar" data-v="raporlar">Raporlar</a>
+    <a href="#canli" data-v="canli">Canlı görünüm</a>
+   </div></div>
    <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</a>
+   <a href="#otomasyon" data-v="otomasyon" hidden></a><a href="#api" data-v="api" hidden></a>
   </nav>
   <div class="foot"><b>Mağaza açık</b>tohumexpress.com yayında</div>
  </aside>
@@ -2571,6 +2586,22 @@ if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
     $e('tkOzet3').innerHTML = `<div><small>Teklif kullanılan sipariş (son 30 gün)</small><b>${G.length}</b></div><div><small>Sepete eklenen ürün</small><b>${G.length}</b></div><div class="vu"><small>Yaratılan ek ciro</small><b>${tl(ek)}</b></div>`; };
   const bak = () => { const h = location.hash; if (h === '#kampanyalar') yukle(); if (h === '#kuponlar') { yukle(); kpnYukle(); } if (h === '#teklifler') tkRapor(); };
   addEventListener('hashchange', bak); setTimeout(bak, 300); yukle();
+})();
+
+// ---------- MENU_GRUP: açılır menü grupları ----------
+(function () {
+  const G = [...document.querySelectorAll('#nav .ng')]; if (!G.length) return;
+  let acik = null; try { acik = JSON.parse(localStorage.getItem('pnMenu') || 'null'); } catch (e) {}
+  if (!acik) acik = G.filter((g) => g.dataset.acik === '1').map((g) => g.dataset.g);
+  const sakla = () => { try { localStorage.setItem('pnMenu', JSON.stringify(acik)); } catch (e) {} };
+  const ciz = () => { const v = (location.hash || '#genel').slice(1);
+    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`); if (icinde && !acik.includes(g.dataset.g)) acik.push(g.dataset.g); g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
+  G.forEach((g) => g.querySelector('.nh').addEventListener('click', () => {
+    const k = g.dataset.g, v = (location.hash || '#genel').slice(1), icinde = !!g.querySelector(`a[data-v="${v}"]`);
+    if (acik.includes(k) && icinde) acik = acik.filter((x) => x !== k); // açık ve içindeyse kapanır
+    else { if (!acik.includes(k)) acik.push(k); if (!icinde) location.hash = g.querySelector('.nc a').getAttribute('href'); } // değilse açılır ve ilk sayfasına gider
+    sakla(); ciz(); }));
+  addEventListener('hashchange', ciz); ciz();
 })();
 </script>
 </body>
