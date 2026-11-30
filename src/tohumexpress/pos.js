@@ -279,3 +279,91 @@ export async function odemeLinkiApi(req, env, p, j) {
   if (gitti || v.gonder === 'kopya') { o.gecmis = [...(o.gecmis || []), { t: new Date().toISOString(), m: 'Ödeme linki ' + (gitti ? gitti + ' ile gönderildi' : 'oluşturuldu'), k: 'Panel' }]; await env.SIPARIS.put(k, JSON.stringify(o)); }
   return j({ data: { url, gonderildi: gitti } });
 }
+
+// ---------- Özel tahsilat: siparişe bağlı olmayan, serbest tutarlı kartla çekim (Siparişler › Özel tahsilat) ----------
+// KV "tahsilat:<id>" { id, tutar, aciklama, ad, eposta, tel, durum: bekliyor|odendi|kontrol|iptal, t, deneme:[{id,t}], odeme_bilgi, gecmis }, "tahsilat-say", "tahsilat-liste" [id, …]
+// Müşteri sayfası /tahsil/<id>/<anahtar>; ödeme bankanın 3D Secure sayfasında (tek çekim); sonuç /tahsilat/sonuc, bankaya sorguyla doğrulanır.
+const thAnahtar = (env, id) => odemeAnahtari(env, 'tahsil-' + id);
+const thTl = (n) => (+n || 0).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
+const thKabuk = (ic) => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ödeme · ${MAGAZA}</title><style>body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f3;color:#17201a}main{max-width:480px;margin:0 auto;padding:28px 16px 60px}.k{background:#fff;border:1px solid #e2e6e3;border-radius:16px;padding:22px}h1{font-size:21px;margin:0 0 6px}.alt{color:#5b6660;margin:0 0 16px;font-size:14px}.t{font-size:32px;font-weight:800;margin:6px 0 18px;font-variant-numeric:tabular-nums}.a{background:#f6f8f6;border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:14px;white-space:pre-line}button{width:100%;height:52px;border:0;border-radius:12px;background:#1f6b3a;color:#fff;font-weight:700;font-size:16px;cursor:pointer}button:disabled{opacity:.6}.h{color:#b42318;font-size:14px;margin-top:10px}.g{display:flex;gap:6px;align-items:center;color:#5b6660;font-size:12.5px;margin-top:14px}.ok{background:#ecfdf3;border:1px solid #abefc6;color:#067647;border-radius:12px;padding:14px}.mg{font-weight:700;color:#1f6b3a;margin:0 0 14px;font-size:17px}</style></head><body><main><p class="mg">${MAGAZA}</p><div class="k">${ic}</div></main></body></html>`;
+const thHd = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
+export async function tahsilatLinki(env, id, origin) { return (origin || SITE) + '/tahsil/' + id + '/' + (await thAnahtar(env, id)); }
+
+export async function tahsilatIstek(req, env, p, j) {
+  let m = p.match(/^\/tahsil\/(\d{3,9})\/([a-f0-9]{24})$/);
+  if (m) {
+    const id = +m[1], x = await env.SIPARIS.get('tahsilat:' + id, 'json'), a = await posAyar(env);
+    if (!x || m[2] !== (await thAnahtar(env, id))) return new Response(thKabuk('<h1>Bağlantı geçersiz</h1><p class="alt">Bu ödeme bağlantısı geçersiz. Lütfen bize ulaşın.</p>'), { status: 404, headers: thHd });
+    if (x.durum === 'odendi') return new Response(thKabuk(`<h1>Ödeme alındı</h1><div class="ok">${thTl(x.tutar)} tutarındaki ödemeniz alınmıştır. Teşekkür ederiz.</div>`), { headers: thHd });
+    if (x.durum === 'kontrol') return new Response(thKabuk('<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Bankadan onay bekleniyor. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>'), { headers: thHd });
+    if (x.durum !== 'bekliyor') return new Response(thKabuk('<h1>Ödeme alınamıyor</h1><p class="alt">Bu ödeme bağlantısı kapatılmış. Lütfen bize ulaşın.</p>'), { headers: thHd });
+    if (!kartAcik(a)) return new Response(thKabuk('<h1>Kartla ödeme şu an kapalı</h1><p class="alt">Lütfen daha sonra yeniden deneyin ya da bize ulaşın.</p>'), { headers: thHd });
+    const ic = `<h1>Ödeme</h1>${x.ad ? `<p class="alt">${esc(x.ad)}</p>` : ''}<div class="t">${thTl(x.tutar)}</div>${x.aciklama ? `<div class="a">${esc(x.aciklama)}</div>` : ''}
+<button type="button" id="b">Kartla öde · ${thTl(x.tutar)}</button><div class="h" id="h"></div><div class="g"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kart bilgileri bankanın güvenli 3D Secure sayfasında girilir; tek çekim.</div>
+<script>document.getElementById('b').onclick=function(){var b=this;b.disabled=true;document.getElementById('h').textContent='';fetch('/api/tahsilat/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:${id},t:'${m[2]}'})}).then(function(r){return r.json()}).then(function(d){if(!d.gateway){b.disabled=false;document.getElementById('h').textContent=d.hata||'Ödeme başlatılamadı.';return}var f=document.createElement('form');f.method='POST';f.action=d.gateway;Object.keys(d.inputs).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.inputs[k];f.appendChild(i)});document.body.appendChild(f);f.submit()}).catch(function(){b.disabled=false;document.getElementById('h').textContent='Bağlantı sorunu; tekrar deneyin.'})}</script>`;
+    return new Response(thKabuk(ic), { headers: thHd });
+  }
+  if (p === '/api/tahsilat/baslat' && req.method === 'POST') {
+    const a = await posAyar(env); if (!kartAcik(a)) return j({ hata: 'Kartla ödeme şu an kapalı.' }, 409);
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const id = parseInt(v.id, 10), k = 'tahsilat:' + id, x = id ? await env.SIPARIS.get(k, 'json') : null;
+    if (!x || String(v.t || '') !== (await thAnahtar(env, id))) return j({ hata: 'Ödeme bulunamadı.' }, 404);
+    if (x.durum !== 'bekliyor') return j({ hata: 'Bu ödeme zaten alınmış ya da kapatılmış.' }, 409);
+    if ((x.deneme || []).length >= 10) return j({ hata: 'Çok fazla ödeme denemesi yapıldı. Lütfen bizi arayın.' }, 429);
+    const orderId = 'TH' + id + 'T' + Date.now().toString(36).toUpperCase(), r = rnd(), tutar = tutarStr(x.tutar), donus = new URL(req.url).origin + '/tahsilat/sonuc?n=' + encodeURIComponent(orderId);
+    const f = { MbrId: a.mbr, MerchantID: a.isyeri, UserCode: a.kullanici, SecureType: '3DHost', TxnType: 'Auth', InstallmentCount: '0', Currency: '949', OkUrl: donus, FailUrl: donus, OrderId: orderId, PurchAmount: tutar, Lang: 'TR', Rnd: r };
+    if (a.formSifre) f.UserPass = a.sifre;
+    f.Hash = await sha1b64(f.MbrId + f.OrderId + f.PurchAmount + f.OkUrl + f.FailUrl + f.TxnType + f.InstallmentCount + f.Rnd + a.anahtar);
+    x.deneme = [...(x.deneme || []), { id: orderId, t: new Date().toISOString() }]; await env.SIPARIS.put(k, JSON.stringify(x));
+    return j({ gateway: GW.host, inputs: f });
+  }
+  if (p === '/tahsilat/sonuc') {
+    const u = new URL(req.url), orderId = temiz(u.searchParams.get('n')).slice(0, 40), mm = orderId.match(/^TH(\d+)T/), id = mm ? +mm[1] : 0, k = 'tahsilat:' + id;
+    let banka = {}; if (req.method === 'POST') { try { const fd = await req.formData(); for (const [a2, b2] of fd) banka[a2] = temiz(b2).slice(0, 300); } catch (e) {} }
+    const x = id ? await env.SIPARIS.get(k, 'json') : null, sayfa = (h, s = 200) => new Response(thKabuk(h), { status: s, headers: thHd });
+    if (!x || !(x.deneme || []).some((d) => d.id === orderId)) return sayfa('<h1>Ödeme bulunamadı</h1>', 404);
+    if (x.durum === 'odendi') return sayfa(`<h1>Ödeme alındı</h1><div class="ok">${thTl(x.tutar)} tutarındaki ödemeniz alınmıştır. Teşekkür ederiz.</div>`);
+    if (x.durum !== 'bekliyor') return sayfa('<h1>Ödeme durumu değişmiş</h1><p class="alt">Lütfen bizimle iletişime geçin.</p>');
+    const a = await posAyar(env), s = await sorgula(a, orderId), simdi = new Date().toISOString();
+    const ib = [(banka.MerchantID || a.isyeri), a.anahtar, (banka.OrderId || orderId), (banka.AuthCode || ''), (banka.ProcReturnCode || '')];
+    const imza = !!(banka.ResponseHash && banka.ResponseRnd) && ((await sha1b64(ib.join('') + (banka['3DStatus'] || '') + banka.ResponseRnd + a.kullanici)) === banka.ResponseHash || (await sha1b64(ib.join('') + banka.ResponseRnd)) === banka.ResponseHash);
+    const log = (m2) => { x.gecmis = [...(x.gecmis || []), { t: simdi, m: m2 }]; };
+    const dogru = (s.ok && Math.abs(s.tutar - (+x.tutar || 0)) < 0.01) || (!s.kod && imza && banka.ProcReturnCode === '00' && (banka.OrderId || orderId) === orderId);
+    if (dogru) {
+      x.durum = 'odendi'; x.odeme_bilgi = { islem: orderId, onay: s.onay || banka.AuthCode || null, ref: s.ref || banka.HostRefNum || null, kart: s.kart || banka.CardMask || null, dogrulama: s.ok ? 'sorgu' : 'imza', tarih: simdi };
+      log('Kartla ödeme alındı (onay ' + (x.odeme_bilgi.onay || '-') + ')'); await env.SIPARIS.put(k, JSON.stringify(x));
+      return Response.redirect(u.origin + '/tahsilat/sonuc?n=' + encodeURIComponent(orderId), 303);
+    }
+    const imzaliRed = (banka.ProcReturnCode && banka.ProcReturnCode !== '00') || (!banka.ProcReturnCode && banka['3DStatus'] && !/^[1234]$/.test(banka['3DStatus']));
+    if (!imzaliRed && (s.ag || (!s.kod && banka.ProcReturnCode === '00'))) { x.durum = 'kontrol'; log('Ödeme doğrulanamadı: banka raporundan kontrol edin (' + orderId + ')'); await env.SIPARIS.put(k, JSON.stringify(x)); return sayfa('<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Bankadan onay bekleniyor. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>'); }
+    log('Kart ödemesi başarısız: ' + (banka.ProcReturnCode ? banka.ProcReturnCode + ' ' : '') + (banka.ErrMsg || s.mesaj || 'bilinmeyen')); await env.SIPARIS.put(k, JSON.stringify(x));
+    return sayfa(`<h1>Ödeme tamamlanamadı</h1><p class="alt">${esc(redMesaji(banka.ProcReturnCode, banka.ErrMsg) || 'Ödeme bankanız tarafından onaylanmadı.')} Kartınızdan çekim yapılmadı.</p><a href="/tahsil/${id}/${await thAnahtar(env, id)}" style="display:block;text-align:center;margin-top:14px;color:#1f6b3a;font-weight:700">Tekrar dene</a>`);
+  }
+  return null;
+}
+
+// Panel: GET /collections, POST /collections {tutar, aciklama?, ad?, eposta?, tel?, gonder?}, POST /collections/<id>/send {gonder}, POST /collections/<id>/cancel, POST /collections/<id>/paid (elle ödendi işaretle — "kontrol" durumunda)
+export async function tahsilatApi(req, env, p, j) {
+  if (!/^\/collections(\/|$)/.test(p)) return null;
+  const origin = new URL(req.url).origin, oku = async () => { try { return JSON.parse((await req.text()) || '{}'); } catch (e) { return {}; } };
+  const disa = async (x) => ({ ...x, deneme: undefined, deneme_sayi: (x.deneme || []).length, url: await tahsilatLinki(env, x.id, origin) });
+  const gonder = async (x, g) => { if (g === 'eposta') { if (!x.eposta) return 'E-posta adresi yazılmamış.'; await epostaOlay(env, 'tahsilat_linki', { ...x, musteri: { ad: x.ad || '', eposta: x.eposta }, link: await tahsilatLinki(env, x.id, origin) }); return null; }
+    if (g === 'sms') { if (!x.tel) return 'Telefon numarası yazılmamış.'; const r = await smsGonder(env, x.tel, `${MAGAZA}: ${thTl(x.tutar)} tutarındaki ödemenizi kartla yapabilirsiniz: ${await tahsilatLinki(env, x.id, origin)}`, 'odeme_linki'); return r.ok ? null : 'SMS gönderilemedi: ' + (r.hata || ''); } return null; };
+  if (p === '/collections' && req.method === 'GET') { const L = (await env.SIPARIS.get('tahsilat-liste', 'json')) || []; const X = (await Promise.all(L.slice(0, 200).map((id) => env.SIPARIS.get('tahsilat:' + id, 'json')))).filter(Boolean); return j({ data: await Promise.all(X.map(disa)), pos: kartAcik(await posAyar(env)) }); }
+  if (p === '/collections' && req.method === 'POST') {
+    const v = await oku(), tutar = Math.round(parseFloat(String(v.tutar || '').replace(/\./g, '').replace(',', '.')) * 100) / 100;
+    if (!(tutar >= 1 && tutar <= 1000000)) return j({ hata: 'Tutarı yazın (en az 1 TL).' }, 422);
+    if (!kartAcik(await posAyar(env))) return j({ hata: 'Kartla ödeme kapalı; önce Ayarlar › Ödeme’den sanal POS’u açın.' }, 409);
+    const id = (+(await env.SIPARIS.get('tahsilat-say')) || 1000) + 1; await env.SIPARIS.put('tahsilat-say', String(id));
+    const x = { id, tutar, aciklama: temiz(v.aciklama).slice(0, 500), ad: temiz(v.ad).slice(0, 120), eposta: temiz(v.eposta).slice(0, 160), tel: temiz(v.tel).slice(0, 20), durum: 'bekliyor', t: new Date().toISOString(), gecmis: [{ t: new Date().toISOString(), m: 'Oluşturuldu' }] };
+    await env.SIPARIS.put('tahsilat:' + id, JSON.stringify(x)); const L = (await env.SIPARIS.get('tahsilat-liste', 'json')) || []; L.unshift(id); await env.SIPARIS.put('tahsilat-liste', JSON.stringify(L.slice(0, 1000)));
+    const h = v.gonder ? await gonder(x, v.gonder) : null; if (v.gonder && !h) { x.gecmis.push({ t: new Date().toISOString(), m: 'Link ' + (v.gonder === 'sms' ? 'SMS' : 'e-posta') + ' ile gönderildi' }); await env.SIPARIS.put('tahsilat:' + id, JSON.stringify(x)); }
+    return j({ data: { ...(await disa(x)), uyari: h || undefined } }, 201);
+  }
+  const m = p.match(/^\/collections\/(\d+)\/(send|cancel|paid)$/); if (!m || req.method !== 'POST') return j({ hata: 'uç nokta bulunamadı' }, 404);
+  const k = 'tahsilat:' + m[1], x = await env.SIPARIS.get(k, 'json'); if (!x) return j({ hata: 'Tahsilat bulunamadı.' }, 404);
+  if (m[2] === 'send') { if (x.durum !== 'bekliyor') return j({ hata: 'Bu tahsilat ödeme beklemiyor.' }, 409); const v = await oku(), h = await gonder(x, v.gonder); if (h) return j({ hata: h }, 422); x.gecmis.push({ t: new Date().toISOString(), m: 'Link ' + (v.gonder === 'sms' ? 'SMS' : 'e-posta') + ' ile gönderildi' }); }
+  if (m[2] === 'cancel') { if (x.durum !== 'bekliyor') return j({ hata: 'Yalnız ödeme bekleyen tahsilat kapatılabilir.' }, 409); x.durum = 'iptal'; x.gecmis.push({ t: new Date().toISOString(), m: 'Link kapatıldı' }); }
+  if (m[2] === 'paid') { if (x.durum !== 'kontrol') return j({ hata: 'Yalnız kontrol bekleyen tahsilat elle onaylanabilir.' }, 409); x.durum = 'odendi'; x.gecmis.push({ t: new Date().toISOString(), m: 'Banka raporuna göre elle ödendi işaretlendi' }); }
+  await env.SIPARIS.put(k, JSON.stringify(x)); return j({ data: await disa(x) });
+}

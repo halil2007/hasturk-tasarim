@@ -14,6 +14,7 @@ export const OLAYLAR = {
   havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
   odeme_linki: 'Panelden gönderilen kartla ödeme linki',
+  tahsilat_linki: 'Özel tahsilat: serbest tutarlı kartla ödeme linki (Siparişler › Özel tahsilat)',
   odeme_alindi: 'Ödeme linkiyle kartla ödeme alındığında müşteriye onay',
   onsiparis_stok: 'Ön sipariş verilen ürün stoğa girince müşteriye haber (Uygulamalar › Ön sipariş)',
   tedarikci_siparis: 'Dropshipping: tedarikçiye yeni sipariş ve günlük bekleyen siparişler e-postası',
@@ -186,6 +187,14 @@ ${kalemTablosu(o)}
 ${kalemTablosu(o)}
 <p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Ödemeniz bekleniyor (#${o.no})`, html: kabuk('Ödemeniz bekleniyor', govde) };
+  },
+  tahsilat_linki(o) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ödeme bağlantınız</h1>
+${o.ad ? `<p style="margin:0 0 6px">Merhaba ${esc(String(o.ad).split(' ')[0])},</p>` : ''}<p style="margin:0">Aşağıdaki güvenli bağlantıdan <b>${tl(o.tutar)}</b> tutarındaki ödemenizi kartla yapabilirsiniz. Kart bilgileri bankanın 3D Secure sayfasında girilir.</p>
+${o.aciklama ? `<p style="margin:14px 0 0;background:#f6f8f6;border-radius:10px;padding:10px 12px;font-size:14px">${esc(o.aciklama)}</p>` : ''}
+${dugme(o.link, 'Kartla öde · ' + tl(o.tutar))}
+<p style="margin:12px 0 0;font-size:12.5px;color:#66725f">Bu bağlantıyı başkasıyla paylaşmayın.</p>`;
+    return { konu: 'Ödeme bağlantınız', html: kabuk('Ödeme bağlantınız', govde) };
   },
   odeme_linki(o) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişinizin ödemesi</h1>
