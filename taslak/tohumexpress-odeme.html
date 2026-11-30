@@ -786,7 +786,7 @@ if (/(^|\.)tohumexpress\.com$/.test(location.hostname)) { var g = document.creat
 gtag('js', new Date()); gtag('config', 'G-VXNYPX0TR6');
 window.teGA = function (ev, p) { try { gtag('event', ev, Object.assign({ currency: 'TRY' }, p)); } catch (e) {} };
 window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URUN !== 'undefined' ? URUN[k] : null); if (!u) return null; var p = String(k).split('|'); return { item_id: p[0], item_name: u[0], item_brand: u[1] || undefined, item_variant: p[1] || undefined, price: u[2], quantity: n || 1 }; };</script><!-- GA4_SON -->
-</head>
+<style>.f .istege{font-weight:400;color:#6b7280;font-size:.85em}.fg .fnot{grid-column:1/-1;margin:2px 0 0;font-size:13px;line-height:1.45;color:#6b7280}</style></head>
 <body>
 
 <header class="chead"><div class="wrap">
@@ -833,7 +833,8 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
      </div>
      <div class="fg bir">
       <label class="f"><span>Ad soyad</span><input name="fadsoyad" required><span class="msg">Ad soyad yazın.</span></label>
-      <label class="f"><span>T.C. kimlik no</span><input name="tckn" required inputmode="numeric" maxlength="11" placeholder="11 haneli"><span class="msg">11 haneli T.C. kimlik numaranızı yazın.</span></label>
+      <label class="f"><span>T.C. kimlik no <small class="istege">(isteğe bağlı)</small></span><input name="tckn" inputmode="numeric" maxlength="11" placeholder="11 haneli"><span class="msg">T.C. kimlik numarası 11 haneli olmalı.</span></label>
+      <p class="fnot full">Faturanızın doğru düzenlenebilmesi için bilgilerinizi eksiksiz ve doğru girmeniz önem arz etmektedir.</p>
      </div>
      <div class="fg kur">
       <label class="f full"><span>Firma unvanı</span><input name="unvan" required placeholder="Vergi levhasındaki tam unvan"><span class="msg">Firma unvanını yazın.</span></label>
@@ -1236,7 +1237,7 @@ function dogrula(stp) {
   $$('[required]', stp).filter(gorunur).forEach((i) => {
     let bad = !i.value.trim();
     if (i.name === 'eposta') bad = !/^\S+@\S+\.\S+$/.test(i.value);
-    if (i.name === 'tckn') bad = !/^\d{11}$/.test(i.value);
+    if (i.name === 'tckn') bad = !!i.value.trim() && !/^\d{11}$/.test(i.value.trim());
     if (i.name === 'tel' || i.name === 'ttel') bad = i.value.replace(/\D/g, '').replace(/^(90|0)/, '').length !== 10;
     if (i.name === 'vkn') bad = !/^\d{10}$/.test(i.value);
     i.closest('.f').classList.toggle('err', bad); if (bad) ok = false;
@@ -1273,7 +1274,7 @@ $('#payBtn').onclick = async () => {
   const parca = (p, ad, tel) => ({ ad, tel, il: v(p + 'il'), ilce: v(p + 'ilce'), mahalle: v(p + 'mah'), adres: v(p + 'adres'), posta_kodu: v(p + 'posta').replace(/\D/g, '').slice(0, 5) });
   const veri = { odeme: eft ? 'eft' : 'kart', tutar: g, kalemler: SEPET.map(([s, n]) => [s, n, URUN[s][0], URUN[s][2]]),
     musteri: { ad: (v('tad') + ' ' + v('tsoyad')).trim(), tel: v('tel'), eposta: v('eposta') }, teslimat: parca('t', (v('tad') + ' ' + v('tsoyad')).trim(), v('ttel') || v('tel')),
-    fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not'), iletisim_izni: !!(document.getElementById('izin') || {}).checked };
+    fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: (v('tckn') || '').replace(/\D/g, '') || '11111111111', adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not'), iletisim_izni: !!(document.getElementById('izin') || {}).checked };
   $('#payBtn').disabled = true;
   try { const r = await fetch('/api/siparis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) }); const d = await r.json(); if (!r.ok || !d.no) throw new Error(d.hata || 'kayıt'); no = String(d.no); window.teSonSiparis = { no: d.no, ad: veri.musteri.ad, eposta: veri.musteri.eposta, tel: veri.musteri.tel }; try { const L = SEPET.map(([s, n]) => window.teKalem && teKalem(s, n)).filter(Boolean); window.teCanli && teCanli('siparis', { tutar: d.toplam, no: d.no }); window.teGA && teGA('purchase', { transaction_id: no, value: d.toplam, shipping: Math.max(0, d.toplam - L.reduce((t, x) => t + x.price * x.quantity, 0)), items: L }); } catch (e) {} }
   catch (err) { $('#payBtn').disabled = false; alert(err && err.message && err.message !== 'kayıt' && !/fetch|network|JSON/i.test(err.message) ? err.message : 'Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0505 118 29 29 numarasından bize ulaşın.'); return; }
@@ -1331,7 +1332,7 @@ tutar();
     const f = (n, v) => { const el = document.querySelector(`[name="${n}"]`); if (el && !el.value && v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
     f('eposta', UYE.eposta); f('tel', String(UYE.tel || '').replace(/^\+?90/, '').replace(/^0/, '')); const p = String(UYE.ad || '').trim().split(/\s+/); f('tsoyad', p.length > 1 ? p.pop() : ''); f('tad', p.join(' '));
     const a = (UYE.adresler || []).find((x) => x.varsayilan) || (UYE.adresler || [])[0]; if (a) f('tadres', a.adres);
-    const fa = UYE.fatura; if (fa) { if (fa.tip === 'kurumsal') { f('unvan', fa.unvan); f('vd', fa.vd); f('vkn', fa.vkn); } else { f('tckn', fa.tckn); } }
+    const fa = UYE.fatura; if (fa) { if (fa.tip === 'kurumsal') { f('unvan', fa.unvan); f('vd', fa.vd); f('vkn', fa.vkn); } else { f('tckn', fa.tckn === '11111111111' ? '' : fa.tckn); } }
     const g = document.getElementById('odGiris'); if (g && g.parentElement) g.parentElement.innerHTML = `<b>${e(UYE.ad)}</b> olarak giriş yaptınız; siparişiniz hesabınıza kaydedilecek.`;
   }).catch(() => {});
   // Sipariş sonrası: üye değilse "hesap oluştur" önerisi (bilgiler siparişten gelir, yalnız şifre istenir)
