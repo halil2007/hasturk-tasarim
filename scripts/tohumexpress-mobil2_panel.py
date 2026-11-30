@@ -4,6 +4,7 @@ s = open(P, encoding='utf-8').read()
 if 'MOBIL2_PANEL' in s:
     print('zaten'); raise SystemExit
 CSS = """<style>/* MOBIL2_PANEL */
+.drawer:not(.on){box-shadow:none}
 @media (max-width:860px){
  main .top{flex-wrap:wrap;gap:10px}
  main .top .r,main .r,main .acts,main .tb{flex-wrap:wrap!important;gap:8px}
