@@ -11,7 +11,7 @@ import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 
 const AYAR = 'ayar:pos', SITE = 'https://tohumexpress.com', MAGAZA = 'Tohum Express';
-const GW = { host: 'https://vpos.ziraatkatilim.com.tr/MPI/3DHost.aspx', api: 'https://vpos.ziraatkatilim.com.tr/Mpi/XMLGate.aspx' };
+const GW = { pay: 'https://vpos.ziraatkatilim.com.tr/MPI/Default.aspx', host: 'https://vpos.ziraatkatilim.com.tr/MPI/3DHost.aspx', api: 'https://vpos.ziraatkatilim.com.tr/Mpi/XMLGate.aspx' };
 const temiz = (x) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim();
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -72,13 +72,13 @@ export async function odemeIstek(req, env, p, j, ctx) {
     if ((o.pos_deneme || []).length >= 8) return j({ hata: 'Çok fazla ödeme denemesi yapıldı. Lütfen bizi arayın.' }, 429);
     const orderId = no + 'T' + Date.now().toString(36).toUpperCase(), r = rnd(), tutar = tutarStr(o.toplam);
     const site = new URL(req.url).origin, donus = site + '/odeme/sonuc?n=' + encodeURIComponent(orderId);
-    const f = { MbrId: a.mbr, MerchantID: a.isyeri, UserCode: a.kullanici, SecureType: '3DHost', TxnType: 'Auth', InstallmentCount: '0', Currency: '949',
+    const f = { MbrId: a.mbr, MerchantID: a.isyeri, UserCode: a.kullanici, SecureType: v.pay ? '3DPay' : '3DHost', TxnType: 'Auth', InstallmentCount: '0', Currency: '949',
       OkUrl: donus, FailUrl: donus, OrderId: orderId, PurchAmount: tutar, Lang: 'TR', Rnd: r };
     if (a.formSifre) f.UserPass = a.sifre; // bankanın örnek formunda var; varsayılan kapalı (şifre tarayıcıda görünür olmasın), banka zorunlu tutarsa panelden açılır
     f.Hash = await sha1b64(f.MbrId + f.OrderId + f.PurchAmount + f.OkUrl + f.FailUrl + f.TxnType + f.InstallmentCount + f.Rnd + a.anahtar);
     o.pos_deneme = [...(o.pos_deneme || []), { id: orderId, t: new Date().toISOString(), tutar }];
     await env.SIPARIS.put(k, JSON.stringify(o));
-    return j({ gateway: GW.host, inputs: f });
+    return j({ gateway: v.pay ? GW.pay : GW.host, inputs: f }); // 3DPay: kart alanları (Pan, Expiry, Cvv2, CardHolderName) tarayıcıda forma eklenip doğrudan bankaya gider; sunucumuza gelmez
   }
   if (p === '/odeme/sonuc') {
     const u = new URL(req.url), orderId = temiz(u.searchParams.get('n')).slice(0, 40), no = parseInt(orderId, 10);

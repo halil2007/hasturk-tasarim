@@ -499,15 +499,20 @@ def saat_kaldir(h):
 KART_JS = """
 <script>/* KART_ODEME */
 (function(){
-  var gonder=function(no,t){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no,t:t||window.__odT||''})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.gateway)throw new Error(d.hata||'Ödeme başlatılamadı');var f=document.createElement('form');f.method='POST';f.action=d.gateway;Object.keys(d.inputs).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.inputs[k];f.appendChild(i)});document.body.appendChild(f);f.submit()})})};
+  var gonder=function(no,t,kart){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no,t:t||window.__odT||'',pay:!!kart})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.gateway)throw new Error(d.hata||'Ödeme başlatılamadı');var f=document.createElement('form');f.method='POST';f.action=d.gateway;var ek=function(k,v){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};Object.keys(d.inputs).forEach(function(k){ek(k,d.inputs[k])});if(kart){ek('CardHolderName',kart.ad);ek('Pan',kart.no);ek('Expiry',kart.skt);ek('Cvv2',kart.cvv)}document.body.appendChild(f);f.submit();setTimeout(function(){if(document.visibilityState==='visible'&&!document.hidden){var b=document.getElementById('payBtn');if(b&&/yönlendiriliyor/.test(b.textContent)){b.disabled=false;b.textContent='Bankaya git';b.onclick=function(e){e.preventDefault();f.submit()}}}},12000)})})};
   window.teKartOde=gonder;
   var qs=new URLSearchParams(location.search),q=qs.get('tekrar'),qt=qs.get('t')||'';
   if(q){document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:26px">Bankanın güvenli ödeme sayfasına yönlendiriliyorsunuz…</h1></div>';gonder(q,qt).catch(function(e){if(m)m.innerHTML='<div style="max-width:520px;margin:60px auto;text-align:center"><h1 class="serif" style="font-size:24px">Ödeme başlatılamadı</h1><p>'+String(e.message).replace(/</g,'&lt;')+'</p><a href="/hesabim#siparisler">Siparişlerim</a></div>'})})}
   fetch('/api/odeme/durum').then(function(r){return r.json()}).then(function(d){if(!d.kart)return;
     var k=document.querySelector('input[name=od][value=kart]');if(!k)return;var l=k.closest('label');k.disabled=false;l.style.opacity='';l.style.cursor='';
     var sm=l.querySelector('small');if(sm)sm.textContent='Visa, Mastercard, Troy · 3D Secure ile güvenli ödeme';
-    var cw=document.querySelector('.cardwrap');if(cw)cw.innerHTML='<div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--ink)"><b style="display:block;margin-bottom:4px">Bankanın güvenli ödeme sayfasında ödeyeceksiniz</b>Siparişi onayladığınızda Ziraat Katılım\\'ın 3D Secure ödeme sayfasına yönlendirilirsiniz. Kart bilgilerinizi orada girer, telefonunuza gelen şifreyle onaylarsınız. Kart bilgileriniz sitemizde saklanmaz.</div>';
-    k.checked=true;k.dispatchEvent(new Event('change'));
+    var cw=document.querySelector('.cardwrap');if(cw){var ins=cw.querySelector('.inst');if(ins)ins.remove();var cf=cw.querySelector('.cfields');if(cf)cf.insertAdjacentHTML('beforeend','<small id="kHata" style="grid-column:1/-1;color:#b42318;font-weight:600;font-size:13.5px"></small><small style="grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.5">Kart bilgileriniz doğrudan Ziraat Katılım\\'a iletilir, sitemizde saklanmaz. Ardından bankanın ekranında telefonunuza gelen şifreyle onaylarsınız.</small>')}
+    window.teKartAl=function(){var g=function(s){var x=document.querySelector(s);return x?(x.value||'').trim():''};var no=g('#kNo').replace(/\\D/g,''),sk=g('#kSkt').replace(/\\D/g,''),cv=g('input[autocomplete=cc-csc]').replace(/\\D/g,''),ad=g('#kAd'),h=document.getElementById('kHata'),hata='';
+      var luhn=function(n){var t=0,c=false;for(var i=n.length-1;i>=0;i--){var d=+n[i];if(c){d*=2;if(d>9)d-=9}t+=d;c=!c}return t%10===0};var ay=+sk.slice(0,2),yl=+sk.slice(2,4),now=new Date(),yy=now.getFullYear()%100;
+      if(ad.length<3)hata='Kart üzerindeki adı yazın.';else if(no.length<15||no.length>19||!luhn(no))hata='Kart numarasını kontrol edin.';else if(sk.length!==4||ay<1||ay>12||yl<yy||(yl===yy&&ay<now.getMonth()+1))hata='Son kullanma tarihini AA/YY biçiminde yazın.';else if(cv.length<3)hata='Güvenlik kodunu (CVV) yazın.';
+      if(h)h.textContent=hata;if(hata){var e0=document.getElementById(hata.indexOf('ad')>0&&hata.indexOf('Kart üzerindeki')===0?'kAd':hata.indexOf('numara')>0?'kNo':'kSkt');if(e0)e0.focus();return null}return {ad:ad.slice(0,50),no:no,skt:sk,cvv:cv}};
+    /* Havale/EFT üstte, kart altta */ var pb=document.getElementById('paybox'),e=document.querySelector('input[name=od][value=eft]'),el=e&&e.closest('label'),eb=pb&&pb.querySelector('.eftbox');
+    if(pb&&el&&eb&&cw){pb.insertBefore(eb,pb.firstChild);pb.insertBefore(el,eb);el.style.borderTop='';l.style.borderTop='1px solid var(--line)';pb.appendChild(l);pb.appendChild(cw)}
   }).catch(function(){});
 })();
 </script>"""
@@ -578,10 +583,11 @@ def hesap_cuzdan(h, f):
 
 def kart_odeme(h, f):
     if f != 'tohumexpress-odeme.html': return h
+    h = h.replace("  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", "  if (!eft && window.teKartAl) { window.__kart = window.teKartAl(); if (!window.__kart) return; }\n  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", 1)
     h = h.replace("  const veri = { odeme: eft ? 'eft' : 'kart',", "  const veri = { sid: (() => { try { return sessionStorage.getItem('teSid') || ''; } catch (e) { return ''; } })(), odeme: eft ? 'eft' : 'kart',", 1).replace('</body>', SEPET_IZ_JS + '</body>', 1)
     a = "  try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}\n  const kopya ="
     if a not in h: return h
-    h = h.replace(a, "  if (!eft && window.teKartOde) { $('#payBtn').textContent = 'Bankaya yönlendiriliyor…'; try { await window.teKartOde(no); } catch (err) { $('#payBtn').disabled = false; alert(err.message + ' Siparişiniz ' + no + ' numarasıyla kaydedildi; Siparişlerim sayfasından tekrar ödeme yapabilir ya da bizi arayabilirsiniz.'); } return; }\n" + a, 1)
+    h = h.replace(a, "  if (!eft && window.teKartOde) { $('#payBtn').textContent = 'Bankaya yönlendiriliyor…'; try { await window.teKartOde(no, '', window.__kart || null); window.__kart = null; } catch (err) { $('#payBtn').disabled = false; alert(err.message + ' Siparişiniz ' + no + ' numarasıyla kaydedildi; Siparişlerim sayfasından tekrar ödeme yapabilir ya da bizi arayabilirsiniz.'); } return; }\n" + a, 1)
     return h.replace('</body>', KART_JS + '</body>', 1)
 
 def marka_yorum(h):
