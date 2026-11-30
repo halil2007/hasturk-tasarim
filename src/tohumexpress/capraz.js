@@ -1,16 +1,37 @@
-// Çapraz satış teklifleri: ödeme sayfasında müşteriye süreli, indirimli bir ürün önerilir (kabul / ret).
-// KV "ayar:capraz" [{ id, aktif, urun (slug), oran (%), sure (dk), baslik, metin, min (TL), tetik [slug…], olusturma }]
+// Kampanya teklifleri (Cross Sell / Up Sell): müşteriye süreli, indirimli ürün teklifi.
+// KV "ayar:capraz" [{ id, aktif, ad, tur: 'cross'|'up', sayfa: 'odeme'|'sonra'|'urun',
+//    teklifler: [{ urun, kaynak (Up Sell: sepetteki ürün), baslik, metin, oranTur: 'yuzde'|'tutar', oran, fiyat: 'satis'|'indirimli', geri, sure, gizle }],
+//    kapsam: 'tum'|'belirli', kosul: { tip: 'kategori'|'urun', L: [...] }, min, max, bas, bit, olusturma }]
 //    "capraz-say:<id>" { g: gösterim, k: kabul, r: ret, s: siparişe dönüşen, ciro }
-// İndirim sunucuda hesaplanır: yalnız teklifteki ürünün 1 adedine, sipariş başına bir teklif.
-import { katalogOku, birimFiyat, urunDisa } from './katalog-api.js';
+// İndirim sunucuda hesaplanır: teklifteki ürünün yalnız 1 adedine, sipariş başına bir teklif.
+// Teklif sayfası: "odeme" ödeme sayfasında; "sonra" sipariş tamamlandıktan sonra (yeni sepete eklenir);
+// "urun" koşula uyan ürünün sayfasında. Up Sell: sepetteki ürünün yerine daha üst ürün önerilir.
+import { katalogOku, urunDisa } from './katalog-api.js';
 
 const AYAR = 'ayar:capraz';
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
-export async function teklifler(env) { return ((await env.SIPARIS.get(AYAR, 'json')) || []).filter((t) => t && t.id); }
+const sayi = (x) => +String(x == null ? '' : x).replace(',', '.') || 0;
+
+// Eski (tek ürünlü) kayıtları yeni yapıya çevirir
+function yeni(t) {
+  if (!t || t.teklifler) return t;
+  return { id: t.id, aktif: !!t.aktif, ad: t.baslik || 'Kampanya teklifi', tur: 'cross', sayfa: 'odeme',
+    teklifler: [{ urun: t.urun, baslik: t.baslik || '', metin: t.metin || '', oranTur: 'yuzde', oran: +t.oran || 0, fiyat: 'indirimli', geri: true, sure: +t.sure || 10, gizle: true }],
+    kapsam: t.tetik && t.tetik.length ? 'belirli' : 'tum', kosul: { tip: 'urun', L: t.tetik || [] }, min: +t.min || 0, max: 0, bas: null, bit: null, olusturma: t.olusturma || null };
+}
+export async function teklifler(env) { return ((await env.SIPARIS.get(AYAR, 'json')) || []).filter((t) => t && t.id).map(yeni); }
 async function sayac(env, id, alan, ek) {
   const k = 'capraz-say:' + id, s = (await env.SIPARIS.get(k, 'json')) || { g: 0, k: 0, r: 0, s: 0, ciro: 0 };
   s[alan] = (+s[alan] || 0) + 1; if (ek) s.ciro = yuv((+s.ciro || 0) + ek); await env.SIPARIS.put(k, JSON.stringify(s));
+}
+const tarihUygun = (t, n = Date.now()) => (!t.bas || Date.parse(t.bas) <= n) && (!t.bit || Date.parse(t.bit) >= n);
+
+// Teklif fiyatı: satış (liste) fiyatı ya da güncel (indirimli) fiyat üzerinden
+export function teklifFiyati(x, fiyat, eski) {
+  const taban = x.fiyat === 'satis' && eski > fiyat ? eski : fiyat;
+  const y = x.oranTur === 'tutar' ? taban - (+x.oran || 0) : taban * (100 - (+x.oran || 0)) / 100;
+  return yuv(Math.max(0, Math.min(fiyat, y)));
 }
 
 // Ürünün satılabilir seçenekleri (stokta olanlar)
@@ -19,10 +40,18 @@ function urunBilgi(slug, BASE, K) {
   const V = (x.variants || []).filter((v) => v.active !== false && v.in_stock !== false && !(v.stock != null && v.stock <= 0));
   if (!V.length) return null;
   const tek = (x.variants || []).length <= 1;
-  return { slug, ad: x.name, img: x.image || (V[0] && V[0].image) || '', tek, secenekler: V.map((v) => ({ ad: tek ? '' : v.variant_name, fiyat: v.price, stok: v.stock ?? null, img: v.image || '' })) };
+  return { slug, ad: x.name, img: x.image || (V[0] && V[0].image) || '', tek, secenekler: V.map((v) => ({ ad: tek ? '' : v.variant_name, fiyat: v.price, eski: v.list_price || null, stok: v.stock ?? null, img: v.image || '' })) };
+}
+// Koşul: ürün ya da kategori listesi (kategori "Ana" ya da "Ana › Alt")
+function kosulUyar(t, sluglar, BASE, K) {
+  if (t.kapsam !== 'belirli') return true;
+  const L = (t.kosul && t.kosul.L) || []; if (!L.length) return true;
+  if ((t.kosul.tip || 'urun') === 'urun') return sluglar.some((s) => L.includes(s));
+  return sluglar.some((s) => { const u = urunDisa(s, BASE, K); if (!u) return false;
+    return L.some((k) => { const [a, b] = String(k).split(' › '); return b ? u.category === a && (u.subcategories || []).includes(b) : u.category === a || (u.subcategories || []).includes(a); }); });
 }
 
-// Ödeme sayfası: GET /api/teklif?s=slug1,slug2&ara=123  → { teklif } ya da { teklif: null }
+// GET /api/teklif?s=slug1,slug2&ara=123&sayfa=odeme|sonra|urun&u=<ürün sayfası>  → { teklif } ya da { teklif: null }
 // POST /api/teklif { id, olay: 'g'|'k'|'r' } → sayaç
 export async function teklifIstek(req, env, BASE, j) {
   if (req.method === 'POST') {
@@ -34,14 +63,22 @@ export async function teklifIstek(req, env, BASE, j) {
     return j({ ok: true });
   }
   const u = new URL(req.url), sepet = String(u.searchParams.get('s') || '').split(',').map((x) => x.split('|')[0]).filter(Boolean).slice(0, 60), ara = +u.searchParams.get('ara') || 0;
-  if (!sepet.length) return j({ teklif: null });
-  const L = (await teklifler(env)).filter((t) => t.aktif), K = await katalogOku(env);
+  const sayfa = ['odeme', 'sonra', 'urun'].includes(u.searchParams.get('sayfa')) ? u.searchParams.get('sayfa') : 'odeme', acik = temiz(u.searchParams.get('u'), 120).split('|')[0];
+  const bakilan = sayfa === 'urun' ? (acik ? [acik] : []) : sepet; if (!bakilan.length) return j({ teklif: null });
+  const L = (await teklifler(env)).filter((t) => t.aktif && t.sayfa === sayfa && tarihUygun(t)), K = await katalogOku(env);
   for (const t of L) {
-    if (sepet.includes(t.urun)) continue;
-    if (+t.min > 0 && ara < +t.min) continue;
-    if (t.tetik && t.tetik.length && !t.tetik.some((x) => sepet.includes(x))) continue;
-    const b = urunBilgi(t.urun, BASE, K); if (!b) continue;
-    return j({ teklif: { id: t.id, baslik: t.baslik || '', metin: t.metin || '', oran: +t.oran, sure: +t.sure || 10, urun: b } });
+    if (+t.min > 0 && ara < +t.min && sayfa !== 'urun') continue;
+    if (+t.max > 0 && ara > +t.max && sayfa !== 'urun') continue;
+    if (!kosulUyar(t, bakilan, BASE, K)) continue;
+    for (let i = 0; i < t.teklifler.length; i++) {
+      const x = t.teklifler[i];
+      if (x.gizle !== false && sepet.includes(x.urun)) continue;
+      if (t.tur === 'up' && !(x.kaynak && (sayfa === 'urun' ? acik === x.kaynak : sepet.includes(x.kaynak)))) continue;
+      if (x.urun === acik && sayfa === 'urun') continue;
+      const b = urunBilgi(x.urun, BASE, K); if (!b) continue;
+      const kaynak = t.tur === 'up' && x.kaynak ? ((urunDisa(x.kaynak, BASE, K) || {}).name || '') : '';
+      return j({ teklif: { id: t.id, tid: i, tur: t.tur, sayfa, baslik: x.baslik || '', metin: x.metin || '', oranTur: x.oranTur || 'yuzde', oran: +x.oran, fiyat: x.fiyat || 'indirimli', sure: x.geri === false ? 0 : (+x.sure || 10), kaynak: t.tur === 'up' ? { slug: x.kaynak, ad: kaynak } : null, urun: b } });
+    }
   }
   return j({ teklif: null });
 }
@@ -50,29 +87,51 @@ export async function teklifIstek(req, env, BASE, j) {
 export async function teklifIndirimi(env, v, kalemler, BASE) {
   try {
     const id = temiz(v && v.teklif && v.teklif.id, 20); if (!id) return null;
-    const t = (await teklifler(env)).find((x) => x.id === id && x.aktif); if (!t) return null;
-    const k = kalemler.find((x) => String(x.anahtar).split('|')[0] === t.urun); if (!k) return null;
-    const ind = yuv(k.birim * (+t.oran || 0) / 100); if (!(ind > 0)) return null;
-    return { indirim: ind, kayit: { id: t.id, urun: k.anahtar, oran: +t.oran, indirim: ind } };
+    const t = (await teklifler(env)).find((x) => x.id === id && x.aktif && tarihUygun(x)); if (!t) return null;
+    const ara = kalemler.reduce((s, k) => s + k.birim * k.adet, 0);
+    const tid = Math.max(0, parseInt(v.teklif.tid, 10) || 0), x = t.teklifler[tid] || t.teklifler.find((y) => kalemler.some((k) => String(k.anahtar).split('|')[0] === y.urun)); if (!x) return null;
+    const k = kalemler.find((y) => String(y.anahtar).split('|')[0] === x.urun); if (!k) return null;
+    const digerAra = ara - k.birim * k.adet;
+    if (t.sayfa === 'odeme' && (+t.min > 0 && digerAra < +t.min || +t.max > 0 && digerAra > +t.max)) return null;
+    if (t.sayfa === 'odeme' && t.tur === 'cross') { const K = await katalogOku(env); if (!kosulUyar(t, kalemler.filter((y) => y !== k).map((y) => String(y.anahtar).split('|')[0]), BASE, K)) return null; }
+    let eski = null; try { const K = await katalogOku(env), u = urunDisa(x.urun, BASE, K), sec = String(k.anahtar).split('|')[1] || null; const vv = u && (u.variants || []).find((y) => (y.variant_name || null) === sec || (u.variants.length === 1)); eski = vv && vv.list_price; } catch (e) {}
+    const ind = yuv(k.birim - teklifFiyati(x, k.birim, eski)); if (!(ind > 0)) return null;
+    return { indirim: ind, kayit: { id: t.id, tid, tur: t.tur, urun: k.anahtar, oran: +x.oran, oranTur: x.oranTur || 'yuzde', indirim: ind } };
   } catch (e) { return null; }
 }
 export async function teklifSatis(env, o) { try { if (o && o.teklif && o.teklif.id) await sayac(env, o.teklif.id, 's', o.toplam); } catch (e) {} }
 
-// Panel: GET /cross-sell, POST /cross-sell, PATCH /cross-sell/:id, DELETE /cross-sell/:id
-const disa = (t, s) => ({ id: t.id, active: !!t.aktif, product: t.urun, percent: +t.oran, minutes: +t.sure || 10, title: t.baslik || '', text: t.metin || '', min_total: +t.min || 0, trigger_products: t.tetik || [], created_at: t.olusturma || null, stats: { shown: +(s && s.g) || 0, accepted: +(s && s.k) || 0, rejected: +(s && s.r) || 0, ordered: +(s && s.s) || 0, revenue: +(s && s.ciro) || 0 } });
-function al(v, eski) {
+// Panel: GET /cross-sell, POST /cross-sell, PATCH /cross-sell/:id, DELETE /cross-sell/:id, POST /cross-sell/:id/move
+const disa = (t, s) => ({ id: t.id, active: !!t.aktif, name: t.ad || '', type: t.tur || 'cross', page: t.sayfa || 'odeme',
+  offers: (t.teklifler || []).map((x) => ({ product: x.urun, source: x.kaynak || null, title: x.baslik || '', text: x.metin || '', discount_type: x.oranTur || 'yuzde', amount: +x.oran || 0, price_base: x.fiyat || 'indirimli', countdown: x.geri !== false, minutes: +x.sure || 10, hide_if_in_cart: x.gizle !== false })),
+  scope: t.kapsam || 'tum', condition: { type: (t.kosul && t.kosul.tip) || 'urun', values: (t.kosul && t.kosul.L) || [] }, min_total: +t.min || 0, max_total: +t.max || 0, starts_at: t.bas || null, ends_at: t.bit || null, created_at: t.olusturma || null,
+  stats: { shown: +(s && s.g) || 0, accepted: +(s && s.k) || 0, rejected: +(s && s.r) || 0, ordered: +(s && s.s) || 0, revenue: +(s && s.ciro) || 0 } });
+function al(v, eski, BASE, K) {
   const t = { ...(eski || {}) };
-  if (v.product != null) t.urun = temiz(v.product, 120).split('|')[0];
-  if (v.percent != null) t.oran = Math.round((+String(v.percent).replace(',', '.') || 0) * 10) / 10;
-  if (v.minutes != null) t.sure = Math.max(1, Math.min(120, parseInt(v.minutes, 10) || 10));
-  if (v.title != null) t.baslik = temiz(v.title, 90);
-  if (v.text != null) t.metin = temiz(v.text, 300);
-  if (v.min_total != null) t.min = Math.max(0, +String(v.min_total).replace(',', '.') || 0);
-  if (v.trigger_products != null) t.tetik = (Array.isArray(v.trigger_products) ? v.trigger_products : String(v.trigger_products).split(',')).map((x) => temiz(x, 120).split('|')[0]).filter(Boolean).slice(0, 50);
+  if (v.name != null) t.ad = temiz(v.name, 90);
+  if (v.type != null) t.tur = v.type === 'up' ? 'up' : 'cross';
+  if (v.page != null) t.sayfa = ['odeme', 'sonra', 'urun'].includes(v.page) ? v.page : 'odeme';
   if (v.active != null) t.aktif = !!v.active;
-  if (!t.urun) return { hata: 'Önerilecek ürünü seçin.' };
-  if (!(t.oran > 0 && t.oran <= 90)) return { hata: 'İndirim %1 ile %90 arasında olmalı.' };
-  if (!t.sure) t.sure = 10;
+  if (v.scope != null) t.kapsam = v.scope === 'belirli' ? 'belirli' : 'tum';
+  if (v.condition != null) t.kosul = { tip: v.condition.type === 'kategori' ? 'kategori' : 'urun', L: (Array.isArray(v.condition.values) ? v.condition.values : []).map((x) => temiz(x, 120).split('|')[0]).filter(Boolean).slice(0, 200) };
+  if (v.min_total != null) t.min = Math.max(0, sayi(v.min_total));
+  if (v.max_total != null) t.max = Math.max(0, sayi(v.max_total));
+  if (v.starts_at !== undefined) t.bas = v.starts_at && !isNaN(Date.parse(v.starts_at)) ? new Date(v.starts_at).toISOString() : null;
+  if (v.ends_at !== undefined) t.bit = v.ends_at && !isNaN(Date.parse(v.ends_at)) ? new Date(v.ends_at).toISOString() : null;
+  if (Array.isArray(v.offers)) t.teklifler = v.offers.slice(0, 10).map((x) => ({ urun: temiz(x.product, 120).split('|')[0], kaynak: x.source ? temiz(x.source, 120).split('|')[0] : null, baslik: temiz(x.title, 90), metin: temiz(x.text, 300),
+    oranTur: x.discount_type === 'tutar' ? 'tutar' : 'yuzde', oran: Math.round(sayi(x.amount) * 100) / 100, fiyat: x.price_base === 'satis' ? 'satis' : 'indirimli', geri: x.countdown !== false, sure: Math.max(1, Math.min(120, parseInt(x.minutes, 10) || 10)), gizle: x.hide_if_in_cart !== false }));
+  if (!t.ad) return { hata: 'Kampanya teklifi adını yazın.' };
+  if (!t.teklifler || !t.teklifler.length) return { hata: 'En az bir teklif ekleyin.' };
+  for (const [i, x] of t.teklifler.entries()) {
+    const n = (i + 1) + '. teklif: ';
+    if (!x.urun || !urunDisa(x.urun, BASE, K)) return { hata: n + 'önerilecek ürünü seçin.' };
+    if (t.tur === 'up' && (!x.kaynak || !urunDisa(x.kaynak, BASE, K))) return { hata: n + 'Up Sell için sepetteki (yükseltilecek) ürünü seçin.' };
+    if (!x.baslik) return { hata: n + 'teklif başlığını yazın.' };
+    if (x.oranTur === 'yuzde' ? !(x.oran > 0 && x.oran <= 90) : !(x.oran > 0)) return { hata: n + (x.oranTur === 'yuzde' ? 'indirim %1 ile %90 arasında olmalı.' : 'indirim tutarını yazın.') };
+  }
+  if (t.min && t.max && t.max < t.min) return { hata: 'En çok sepet tutarı en az tutardan küçük olamaz.' };
+  if (t.bas && t.bit && t.bit < t.bas) return { hata: 'Bitiş tarihi başlangıçtan önce olamaz.' };
+  t.tur = t.tur || 'cross'; t.sayfa = t.sayfa || 'odeme'; t.kapsam = t.kapsam || 'tum'; t.kosul = t.kosul || { tip: 'urun', L: [] };
   return { t };
 }
 export async function caprazApi(req, env, p, j, BASE) {
@@ -82,15 +141,43 @@ export async function caprazApi(req, env, p, j, BASE) {
   let v = {}; if (req.method === 'POST' || req.method === 'PATCH') { try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } }
   const K = await katalogOku(env);
   if (p === '/cross-sell' && req.method === 'POST') {
-    const r = al({ active: true, minutes: 10, ...v }); if (r.hata) return j({ hata: r.hata }, 422);
-    if (!urunDisa(r.t.urun, BASE, K)) return j({ hata: 'Ürün bulunamadı.' }, 422);
+    const r = al({ active: true, ...v }, null, BASE, K); if (r.hata) return j({ hata: r.hata }, 422);
     r.t.id = 'T' + Date.now().toString(36).toUpperCase(); r.t.olusturma = new Date().toISOString();
     L.push(r.t); await env.SIPARIS.put(AYAR, JSON.stringify(L.slice(-50))); return j({ data: disa(r.t) }, 201);
   }
   const m = p.match(/^\/cross-sell\/([A-Za-z0-9]{2,20})(\/move)?$/); if (!m) return j({ hata: 'uç nokta bulunamadı' }, 404);
   const i = L.findIndex((t) => t.id === m[1]); if (i < 0) return j({ hata: 'Teklif bulunamadı.' }, 404);
+  if (req.method === 'GET') return j({ data: disa(L[i], await env.SIPARIS.get('capraz-say:' + L[i].id, 'json')) });
   if (m[2] && req.method === 'POST') { const y = Math.max(0, Math.min(L.length - 1, i + (v.dir === 'up' ? -1 : 1))); const [x] = L.splice(i, 1); L.splice(y, 0, x); await env.SIPARIS.put(AYAR, JSON.stringify(L)); return j({ data: { ok: true } }); }
-  if (req.method === 'PATCH') { const r = al(v, L[i]); if (r.hata) return j({ hata: r.hata }, 422); if (!urunDisa(r.t.urun, BASE, K)) return j({ hata: 'Ürün bulunamadı.' }, 422); L[i] = r.t; await env.SIPARIS.put(AYAR, JSON.stringify(L)); return j({ data: disa(r.t) }); }
+  if (req.method === 'PATCH') { const r = al(v, L[i], BASE, K); if (r.hata) return j({ hata: r.hata }, 422); L[i] = r.t; await env.SIPARIS.put(AYAR, JSON.stringify(L)); return j({ data: disa(r.t) }); }
   if (req.method === 'DELETE') { L.splice(i, 1); await env.SIPARIS.put(AYAR, JSON.stringify(L)); return j({ data: { silindi: m[1] } }); }
   return j({ hata: 'yöntem' }, 405);
 }
+
+// Ödeme sonrası ve ürün sayfası teklifleri için küçük istemci betiği (/teklif.js)
+export const TEKLIF_JS = `(function(){
+var S=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}};
+var tl=function(n){return (+n||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'})},es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var olay=function(id,o){try{fetch('/api/teklif',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,olay:o}),keepalive:true})}catch(e){}};
+var fy=function(t,v){var b=t.fiyat==='satis'&&v.eski>v.fiyat?v.eski:v.fiyat,y=t.oranTur==='tutar'?b-t.oran:b*(100-t.oran)/100;return Math.round(Math.max(0,Math.min(v.fiyat,y))*100)/100};
+var et=function(t){return t.oranTur==='tutar'?tl(t.oran)+' İndirim':'%'+t.oran+' İndirim'};
+if(!document.getElementById('tkCss')){var st=document.createElement('style');st.id='tkCss';st.textContent='.tkK{border:1.5px solid #f0d9a8;background:#fffdf7;border-radius:18px;margin:16px 0;overflow:hidden;text-align:left;font-family:inherit}.tkK .ts{display:flex;justify-content:center;gap:8px;background:#fdeaea;font-size:14px;padding:8px;font-weight:600}.tkK .ts b{color:#d92d20;font-variant-numeric:tabular-nums}.tkK .ti{padding:16px 18px}.tkK h3{margin:0 0 6px;font-size:18px}.tkK p{margin:0 0 12px;color:#4b5a50;font-size:14.5px;line-height:1.5}.tkK .tu{display:flex;gap:14px;align-items:center}.tkK img{width:80px;height:80px;object-fit:cover;border-radius:12px;border:1px solid #ece7dc;background:#fff;flex:none}.tkK .ad{display:block;font-weight:700;margin-bottom:5px}.tkK .te{display:inline-block;background:#fdf0c2;color:#7a5200;font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:7px;margin-bottom:5px}.tkK s{color:#98a29c;margin-right:6px}.tkK select{margin-top:12px;width:100%;height:44px;border:1.5px solid #dfe3de;border-radius:10px;padding:0 10px;font:inherit;background:#fff}.tkK .tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tkK .tb button{height:48px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}.tkK .tr{border:1.5px solid #d8ddd9;background:#fff;color:#334155}.tkK .tk{border:0;background:#1f2a24;color:#fff}';document.head.appendChild(st)}
+// sayfa: 'sonra' (sipariş tamamlandı) ya da 'urun'; yer: kutunun ekleneceği öğe; s: sepet/sipariş ürünleri; u: ürün sayfası
+window.teTeklifGoster=function(sayfa,yer,s,ara,u){if(!yer)return;
+ fetch('/api/teklif?sayfa='+sayfa+'&s='+encodeURIComponent((s||[]).join(','))+'&ara='+(+ara||0)+(u?'&u='+encodeURIComponent(u):'')).then(function(r){return r.json()}).then(function(d){var t=d&&d.teklif;if(!t||S('teTeklifR:'+t.id))return;
+  var son=0;if(t.sure){son=+S('teTeklifG:'+t.id);if(!son){son=Date.now()+t.sure*60000;S('teTeklifG:'+t.id,String(son))}if(Date.now()>son)return}olay(t.id,'g');
+  var u2=t.urun,sec=u2.secenekler,v0=sec[0];
+  var h='<section class="tkK" aria-label="Size özel teklif">'+(t.sure?'<div class="ts">Teklif süresi: <b class="tkS">--:--</b></div>':'')+'<div class="ti">'+(t.baslik?'<h3>'+es(t.baslik)+'</h3>':'')+(t.metin?'<p>'+es(t.metin)+'</p>':'')+(t.kaynak?'<p style="font-size:13.5px">'+es(t.kaynak.ad)+' yerine:</p>':'')
+   +'<div class="tu"><img src="'+es(u2.img)+'" alt="" loading="lazy"><div><b class="ad">'+es(u2.ad)+'</b><span class="te">'+et(t)+'</span><div><s class="tkE">'+tl(v0.fiyat)+'</s><b class="tkY">'+tl(fy(t,v0))+'</b></div></div></div>'
+   +(u2.tek?'':'<select class="tkSec" aria-label="Seçenek">'+sec.map(function(v,i){return '<option value="'+i+'">'+es(v.ad)+'</option>'}).join('')+'</select>')
+   +'<div class="tb"><button type="button" class="tr">Teklifi Reddet</button><button type="button" class="tk">Sepete Ekle</button></div></div></section>';
+  yer.insertAdjacentHTML('beforeend',h);var k=yer.lastElementChild,sl=k.querySelector('.tkSec'),sv=function(){return sec[sl?+sl.value:0]};
+  if(sl)sl.onchange=function(){var v=sv();k.querySelector('.tkE').textContent=tl(v.fiyat);k.querySelector('.tkY').textContent=tl(fy(t,v))};
+  var z=t.sure?setInterval(function(){var r=Math.max(0,son-Date.now());var e=k.querySelector('.tkS');if(e)e.textContent=String(Math.floor(r/60000)).padStart(2,'0')+':'+String(Math.floor(r/1000)%60).padStart(2,'0');if(!r){clearInterval(z);k.remove()}},500):0;
+  k.querySelector('.tr').onclick=function(){S('teTeklifR:'+t.id,'1');olay(t.id,'r');clearInterval(z);k.remove()};
+  k.querySelector('.tk').onclick=function(){var v=sv(),an=u2.slug+(v.ad?'|'+v.ad:''),L=[];try{L=JSON.parse(S('teSepet')||'[]')||[]}catch(e){}
+   if(sayfa==='sonra')L=[];if(t.kaynak)L=L.filter(function(x){return String(x[0]).split('|')[0]!==t.kaynak.slug});if(!L.some(function(x){return x[0]===an}))L.push([an,1]);
+   S('teSepet',JSON.stringify(L));S('teTeklif',JSON.stringify({id:t.id,tid:t.tid,anahtar:an,oran:t.oran,oranTur:t.oranTur,fiyat:t.fiyat,eski:v.eski||null}));olay(t.id,'k');clearInterval(z);
+   location.href=sayfa==='sonra'?'/odeme':'/sepet'};
+ }).catch(function(){})};
+})();`;

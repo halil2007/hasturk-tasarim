@@ -6,6 +6,8 @@
 //   gerek:{minTutar,maxTutar,minAdet,maxAdet}, limit:{toplam,kisi,donemGun,donemAdet}, musteri:{tur:'hepsi'|'belirli', epostalar:[], sadeceUye},
 //   birlesir, baslangic, bitis, kullanim, kuponlar:[KOD], olusturma }
 import { katalogOku, urunDisa } from './katalog-api.js';
+import { segmentteMi } from './segment.js';
+// Ek: hediye:{ urun, oran } (sepete indirimli / ücretsiz ürün; ürün sepetteyse 1 adedine), musteri.tur 'segment' + segmentler:[id]
 
 const ANAHTAR = 'kampanyalar';
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
@@ -36,6 +38,7 @@ async function etki(env, c, ctx, kupon) {
   if (!tarihteMi(c, t)) return { hata: c.baslangic && Date.parse(c.baslangic) > t ? 'Bu kampanya henüz başlamadı.' : 'Bu kampanyanın süresi doldu.' };
   if (m.sadeceUye && !ctx.uye) return { hata: 'Bu kampanyadan yalnız üyeler yararlanabilir; giriş yapın.' };
   if (m.tur === 'belirli') { if (!e) return { hata: 'Kampanya için önce e-posta adresinizi yazın.' }; if (!(m.epostalar || []).map(ep).includes(e)) return { hata: 'Bu kampanya sizin için tanımlı değil.' }; }
+  if (m.tur === 'segment') { if (!e) return { hata: 'Kampanya için önce e-posta adresinizi yazın.' }; if (!(await segmentteMi(env, m.segmentler || [], e, ctx.BASE))) return { hata: 'Bu kampanya sizin için tanımlı değil.' }; }
   const adet = ctx.kalemler.reduce((s, x) => s + (+x.adet || 0), 0), ara = ctx.ara;
   if (+g.minTutar > 0 && ara < +g.minTutar) return { hata: 'Bu kampanya ' + yuv(g.minTutar).toLocaleString('tr-TR') + ' TL ve üzeri alışverişte geçerli.' };
   if (+g.maxTutar > 0 && ara > +g.maxTutar) return { hata: 'Bu kampanya ' + yuv(g.maxTutar).toLocaleString('tr-TR') + ' TL altındaki alışverişlerde geçerli.' };
@@ -51,9 +54,11 @@ async function etki(env, c, ctx, kupon) {
     if (+kupon.limit > 0 && (+kupon.kullanim || 0) >= +kupon.limit) return { hata: 'Bu kuponun kullanım hakkı doldu.' };
     if (+kupon.kisi > 0) { if (!e) return { hata: 'Kuponu kullanmak için önce e-posta adresinizi yazın.' }; if ((+(await env.SIPARIS.get('kpn-k:' + kupon.kod + ':' + e)) || 0) >= +kupon.kisi) return { hata: 'Bu kuponu kullanım hakkınızı doldurdunuz.' }; }
   }
-  const U = ctx.kalemler.filter((x) => kapsamda(c, x)), taban = yuv(U.reduce((s, x) => s + x.birim * x.adet, 0));
+  const hd = c.hediye && c.hediye.urun ? c.hediye : null, hk = hd ? ctx.kalemler.find((x) => x.slug === hd.urun) : null;
+  const U = ctx.kalemler.filter((x) => x !== hk && kapsamda(c, x)), taban = yuv(U.reduce((s, x) => s + x.birim * x.adet, 0));
   let tutar = 0, kargo = !!c.ekKargo;
   if (c.tur === 'kargo') kargo = true;
+  else if (c.tur === 'hediye') { if (!U.length && !hk) return { hata: 'Sepetinizde bu kampanyaya dahil ürün yok.' }; }
   else {
     if (!U.length) return { hata: 'Sepetinizde bu kampanyaya dahil ürün yok.' };
     if (c.tur === 'yuzde') tutar = taban * katliDeger(c, taban) / 100;
@@ -63,15 +68,17 @@ async function etki(env, c, ctx, kupon) {
       for (let i = 0; i + al + kz <= B.length; i += al + kz) for (let j = 0; j < kz; j++) tutar += B[i + al + j] * or / 100;
       if (!tutar) return { hata: 'Bu kampanya için ' + (al + kz) + ' adet uygun ürün gerekir.' }; }
   }
-  tutar = yuv(tutar); if (!(tutar > 0) && !kargo) return { hata: 'Bu kampanya sepetinize uygulanamadı.' };
-  return { id: c.id, baslik: c.baslik, tutar, kargo, birlesir: !!c.birlesir, kod: kupon ? kupon.kod : null };
+  if (hk) tutar += hk.birim * Math.min(100, Math.max(1, +hd.oran || 100)) / 100;
+  tutar = yuv(tutar); const oneri = hd && !hk ? { urun: hd.urun, oran: Math.min(100, Math.max(1, +hd.oran || 100)) } : null;
+  if (!(tutar > 0) && !kargo && !oneri) return { hata: 'Bu kampanya sepetinize uygulanamadı.' };
+  return { id: c.id, baslik: c.baslik, tutar, kargo, birlesir: !!c.birlesir, kod: kupon ? kupon.kod : null, oneri };
 }
 
 // Sepete uygulanacak kampanyalar: { indirim, kargoBedava, uygulanan:[{id,baslik,tutar,kargo,kod}], kupon_hata, kupon_ok }
 export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod }) {
   const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false };
   if (!L.length || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
-  const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye };
+  const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye, BASE };
   let kodR = null;
   if (kod) { const kp = await kampanyaKuponu(env, kod), c = kp && L.find((x) => x.id === kp.kampanya);
     if (!c) out.kupon_hata = 'Kupon kodu geçersiz.'; else { const r = await etki(env, c, ctx, kp); if (r.hata) out.kupon_hata = r.hata; else { kodR = r; out.kupon_ok = true; } } }
@@ -80,6 +87,7 @@ export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta,
   // Kuponla girilen kampanya önce; diğerleri yalnız ikisi de "birleştirilebilir" ise eklenir
   const S = kodR ? [kodR] : oto.length ? [oto.shift()] : [];
   if (S.length && S[0].birlesir) oto.forEach((r) => { if (r.birlesir && !S.some((z) => z.id === r.id)) S.push(r); });
+  out.oneriler = S.filter((r) => r.oneri).map((r) => ({ kampanya: r.baslik, ...r.oneri }));
   out.uygulanan = S; out.kargoBedava = S.some((r) => r.kargo); out.indirim = yuv(Math.min(ara, S.reduce((s, r) => s + r.tutar, 0)));
   return out;
 }
@@ -106,7 +114,7 @@ export async function kampanyaOnizle(req, env, BASE, j, uye, birimFiyat) {
   for (const x of (Array.isArray(v.kalemler) ? v.kalemler.slice(0, 60) : [])) { const b = birimFiyat(x[0], BASE, K); if (!b) continue; kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: Math.max(1, Math.min(999, parseInt(x[1], 10) || 1)), birim: b.price }); }
   const ara = yuv(kalemler.reduce((s, x) => s + x.birim * x.adet, 0));
   const r = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo: +v.kargo || 0, eposta: temiz(v.eposta, 160), uye, kod: v.kupon });
-  return j({ indirim: r.indirim, kargo_bedava: r.kargoBedava, satirlar: r.uygulanan.map((x) => ({ baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })), kupon_hata: r.kupon_hata, kupon_ok: r.kupon_ok });
+  return j({ indirim: r.indirim, kargo_bedava: r.kargoBedava, satirlar: r.uygulanan.map((x) => ({ baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })), kupon_hata: r.kupon_hata, kupon_ok: r.kupon_ok, hediye_oneri: (r.oneriler || []).map((x) => { const u = urunDisa(x.urun, BASE, K); if (!u || !u.active) return null; const vv = (u.variants || []).find((y) => y.in_stock) || null; return vv ? { kampanya: x.kampanya, urun: x.urun, ad: u.name, gorsel: u.image || '', oran: x.oran, secenek: u.variants.length > 1 ? vv.variant_name : null, fiyat: vv.price } : null; }).filter(Boolean) });
 }
 
 // ---------- Panel API: /campaigns, /campaigns/:id, /campaign-coupons ----------
@@ -115,7 +123,9 @@ function al(v, eski) {
   const c = { ...(eski || {}) }, H = (m) => ({ hata: m });
   if (!eski) { c.tip = v.tip === 'kod' ? 'kod' : 'otomatik'; c.kullanim = 0; c.kuponlar = []; c.olusturma = new Date().toISOString(); }
   if (v.baslik != null) c.baslik = temiz(v.baslik, 100); if (!c.baslik) return H('Kampanya başlığını yazın.');
-  if (v.tur != null) c.tur = ['yuzde', 'tutar', 'kargo', 'xaly'].includes(v.tur) ? v.tur : 'yuzde';
+  if (v.tur != null) c.tur = ['yuzde', 'tutar', 'kargo', 'xaly', 'hediye'].includes(v.tur) ? v.tur : 'yuzde';
+  if (v.hediye !== undefined) c.hediye = v.hediye && v.hediye.urun ? { urun: temiz(v.hediye.urun, 120).split('|')[0], oran: Math.min(100, Math.max(1, +String(v.hediye.oran).replace(',', '.') || 100)) } : null;
+  if (v.not !== undefined) c.not = temiz(v.not, 500);
   if (v.oran != null) c.oran = yuv(String(v.oran).replace(',', '.'));
   if (v.katli !== undefined) c.katli = Array.isArray(v.katli) && v.katli.length ? v.katli.slice(0, 10).map((x) => ({ esik: yuv(String(x.esik).replace(',', '.')), deger: yuv(String(x.deger).replace(',', '.')) })).filter((x) => x.esik >= 0 && x.deger > 0) : null;
   if (v.xaly != null) c.xaly = { al: Math.max(1, parseInt(v.xaly.al, 10) || 1), kazan: Math.max(1, parseInt(v.xaly.kazan, 10) || 1), oran: Math.min(100, Math.max(1, +v.xaly.oran || 100)) };
@@ -124,11 +134,13 @@ function al(v, eski) {
   const sayi = (x) => (x === '' || x == null ? 0 : Math.max(0, +String(x).replace(',', '.') || 0));
   if (v.gerek != null) c.gerek = { minTutar: sayi(v.gerek.minTutar), maxTutar: sayi(v.gerek.maxTutar), minAdet: sayi(v.gerek.minAdet), maxAdet: sayi(v.gerek.maxAdet) };
   if (v.limit != null) c.limit = { toplam: sayi(v.limit.toplam), kisi: sayi(v.limit.kisi), donemGun: sayi(v.limit.donemGun), donemAdet: sayi(v.limit.donemAdet) };
-  if (v.musteri != null) c.musteri = { tur: v.musteri.tur === 'belirli' ? 'belirli' : 'hepsi', epostalar: (v.musteri.epostalar || []).map(ep).filter((x) => /@/.test(x)).slice(0, 2000), sadeceUye: !!v.musteri.sadeceUye };
+  if (v.musteri != null) c.musteri = { segmentler: (Array.isArray(v.musteri.segmentler) ? v.musteri.segmentler : []).map((x) => temiz(x, 20)).slice(0, 20), tur: ['belirli', 'segment'].includes(v.musteri.tur) ? v.musteri.tur : 'hepsi', epostalar: (v.musteri.epostalar || []).map(ep).filter((x) => /@/.test(x)).slice(0, 2000), sadeceUye: !!v.musteri.sadeceUye };
   for (const [a, b] of [['baslangic', 'baslangic'], ['bitis', 'bitis']]) if (v[a] !== undefined) { if (!v[a]) c[b] = null; else { const t = Date.parse(v[a]); if (isNaN(t)) return H('Tarih biçimi hatalı.'); c[b] = new Date(t).toISOString(); } }
   if (c.baslangic && c.bitis && Date.parse(c.bitis) <= Date.parse(c.baslangic)) return H('Bitiş tarihi başlangıçtan sonra olmalı.');
   if (c.tur === 'yuzde' && !c.katli && !(c.oran > 0 && c.oran <= 100)) return H('İndirim oranı %1 ile %100 arasında olmalı.');
   if (c.tur === 'tutar' && !c.katli && !(c.oran > 0)) return H('İndirim tutarını yazın.');
+  if (c.tur === 'hediye' && !(c.hediye && c.hediye.urun)) return H('Sepete eklenecek ürünü seçin.');
+  if (c.musteri && c.musteri.tur === 'segment' && !c.musteri.segmentler.length) return H('En az bir müşteri segmenti seçin.');
   if (c.aktif == null) c.aktif = true;
   return { c };
 }

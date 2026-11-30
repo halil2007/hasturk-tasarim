@@ -214,7 +214,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
-            h = oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f))
+            h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -714,36 +714,37 @@ CAPRAZ_JS = """
   var olay=function(id,o){try{fetch('/api/teklif',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,olay:o}),keepalive:true})}catch(e){}};
   var yenile=function(){try{if(typeof tutar==='function')tutar()}catch(e){}};
   // Teklif indirimi özet ve toplamda (kabul edilmiş ve ürün sepette ise; 1 adet)
-  var tInd=function(){var b=bilgi();if(!b||typeof SEPET==='undefined')return 0;var x=SEPET.find(function(y){return y[0]===b.anahtar});if(!x||!URUN[b.anahtar])return 0;return Math.round(URUN[b.anahtar][2]*b.oran)/100};
-  window.teTeklifVeri=function(){var b=bilgi();return b&&tInd()>0?{id:b.id}:null};
+  var fyH=function(t,f,e){var b=t.fiyat==='satis'&&e>f?e:f,y=t.oranTur==='tutar'?b-t.oran:b*(100-t.oran)/100;return Math.round(Math.max(0,Math.min(f,y))*100)/100};
+  var tInd=function(){var b=bilgi();if(!b||typeof SEPET==='undefined')return 0;var x=SEPET.find(function(y){return y[0]===b.anahtar});if(!x||!URUN[b.anahtar])return 0;var f=URUN[b.anahtar][2];return Math.round((f-fyH(b,f,b.eski))*100)/100};
+  window.teTeklifVeri=function(){var b=bilgi();return b&&tInd()>0?{id:b.id,tid:b.tid||0}:null};
   var kur=function(){var eski=window.teIndHesap;window.teIndHesap=function(top){var d=eski?eski(top):0,t=tInd(),r=document.getElementById('indT');if(r){r.style.display=t?'':'none';var z=r.querySelector('.oTek');if(z)z.textContent='−'+tl(t)}return d+t};
     var k=document.getElementById('indK');if(k&&!document.getElementById('indT'))k.insertAdjacentHTML('beforebegin','<div class="r" id="indT" style="display:none"><span>Teklif indirimi</span><span class="oTek"></span></div>');yenile()};
   var goster=function(t){
-    var u=t.urun,son=+SS('teTeklifG:'+t.id);if(!son){son=Date.now()+t.sure*60000;SS('teTeklifG:'+t.id,String(son));olay(t.id,'g')}if(Date.now()>son)return;
+    var u=t.urun,son=+SS('teTeklifG:'+t.id);if(!son){son=Date.now()+(t.sure||600)*60000;SS('teTeklifG:'+t.id,String(son));olay(t.id,'g')}if(t.sure&&Date.now()>son)return;
     var yer=document.querySelector('main .stp')||document.querySelector('main');if(!yer)return;
-    var sec=u.secenekler,ilk=sec[0],fy=function(v){return Math.round(v.fiyat*(100-t.oran))/100};
-    var h='<section id="tkTeklif" aria-label="Size özel teklif"><div class="ts">Kalan süre: <b id="tkSure">--:--</b></div><div class="ti">'+(t.baslik?'<h3>'+es(t.baslik)+'</h3>':'')+(t.metin?'<p class="tm">'+es(t.metin)+'</p>':'')
-      +'<div class="tu"><img src="'+es(u.img)+'" alt="" loading="lazy"><div><b class="ad">'+es(u.ad)+'</b><span class="te">%'+es(t.oran)+' İndirim</span><div class="tf"><s id="tkE">'+tl(ilk.fiyat)+'</s><b id="tkY">'+tl(fy(ilk))+'</b></div></div></div>'
+    var sec=u.secenekler,ilk=sec[0],fy=function(v){return fyH(t,v.fiyat,v.eski)},etk=t.oranTur==='tutar'?tl(t.oran)+' İndirim':'%'+es(t.oran)+' İndirim';
+    var h='<section id="tkTeklif" aria-label="Size özel teklif">'+(t.sure?'<div class="ts">Teklif süresi: <b id="tkSure">--:--</b></div>':'')+'<div class="ti">'+(t.baslik?'<h3>'+es(t.baslik)+'</h3>':'')+(t.metin?'<p class="tm">'+es(t.metin)+'</p>':'')+(t.kaynak?'<p class="tm" style="margin-top:-6px">Sepetinizdeki <b>'+es(t.kaynak.ad)+'</b> yerine:</p>':'')
+      +'<div class="tu"><img src="'+es(u.img)+'" alt="" loading="lazy"><div><b class="ad">'+es(u.ad)+'</b><span class="te">'+etk+'</span><div class="tf"><s id="tkE">'+tl(ilk.fiyat)+'</s><b id="tkY">'+tl(fy(ilk))+'</b></div></div></div>'
       +(u.tek?'':'<select id="tkSec" aria-label="Seçenek">'+sec.map(function(v,i){return '<option value="'+i+'">'+es(v.ad)+'</option>'}).join('')+'</select>')
       +'<div class="tb"><button type="button" class="tr" id="tkRed">Teklifi Reddet</button><button type="button" class="tk" id="tkKab">Siparişime Ekle</button></div></div></section>';
     yer.insertAdjacentHTML('beforebegin',h);var kutu=document.getElementById('tkTeklif');
     var sv=function(){var sl=document.getElementById('tkSec');return sec[sl?+sl.value:0]};
     var sl=document.getElementById('tkSec');if(sl)sl.onchange=function(){var v=sv();document.getElementById('tkE').textContent=tl(v.fiyat);document.getElementById('tkY').textContent=tl(fy(v))};
-    var sayac=setInterval(function(){var k=Math.max(0,son-Date.now()),m=Math.floor(k/60000),s=Math.floor(k/1000)%60;var e=document.getElementById('tkSure');if(e)e.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(!k){clearInterval(sayac);if(kutu&&!kutu.classList.contains('ok'))kutu.remove()}},500);
+    var sayac=!t.sure?0:setInterval(function(){var k=Math.max(0,son-Date.now()),m=Math.floor(k/60000),s=Math.floor(k/1000)%60;var e=document.getElementById('tkSure');if(e)e.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(!k){clearInterval(sayac);if(kutu&&!kutu.classList.contains('ok'))kutu.remove()}},500);
     document.getElementById('tkRed').onclick=function(){SS('teTeklifR:'+t.id,'1');olay(t.id,'r');clearInterval(sayac);kutu.remove()};
     document.getElementById('tkKab').onclick=function(){var v=sv(),anahtar=u.slug+(v.ad?'|'+v.ad:'');
       if(typeof SEPET==='undefined'||typeof URUN==='undefined')return;
       if(!URUN[anahtar])try{Object.defineProperty(URUN,anahtar,{value:[u.ad+(v.ad?' – '+v.ad:''),'',v.fiyat,null,1,v.img||u.img],enumerable:false,configurable:true})}catch(e){}
-      if(!SEPET.some(function(x){return x[0]===anahtar}))SEPET.push([anahtar,1]);try{if(typeof kaydet==='function')kaydet()}catch(e){}
-      SS('teTeklif',JSON.stringify({id:t.id,anahtar:anahtar,oran:t.oran}));olay(t.id,'k');clearInterval(sayac);
-      kutu.classList.add('ok');kutu.innerHTML='<div class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'+es(u.ad)+(v.ad?' ('+es(v.ad)+')':'')+' siparişinize %'+es(t.oran)+' indirimle eklendi.</div>';
+      if(t.kaynak){for(var q=SEPET.length-1;q>=0;q--)if(String(SEPET[q][0]).split('|')[0]===t.kaynak.slug)SEPET.splice(q,1)}if(!SEPET.some(function(x){return x[0]===anahtar}))SEPET.push([anahtar,1]);try{if(typeof kaydet==='function')kaydet()}catch(e){}
+      SS('teTeklif',JSON.stringify({id:t.id,tid:t.tid||0,anahtar:anahtar,oran:t.oran,oranTur:t.oranTur,fiyat:t.fiyat,eski:v.eski||null}));olay(t.id,'k');clearInterval(sayac);
+      kutu.classList.add('ok');kutu.innerHTML='<div class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'+es(u.ad)+(v.ad?' ('+es(v.ad)+')':'')+' siparişinize '+(t.oranTur==='tutar'?tl(t.oran):'%'+es(t.oran))+' indirimle eklendi.</div>';
       ['ciz','cizSepet','sepetCiz'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});yenile()};
   };
   document.addEventListener('DOMContentLoaded',function(){
     kur();
     if(typeof SEPET==='undefined'||!SEPET.length)return;var b=bilgi();if(b&&SEPET.some(function(x){return x[0]===b.anahtar}))return; // zaten kabul edilmiş
     var q=SEPET.map(function(x){return x[0]}).join(','),a=0;try{a=typeof ara==='function'?ara():0}catch(e){}
-    fetch('/api/teklif?s='+encodeURIComponent(q)+'&ara='+a).then(function(r){return r.json()}).then(function(d){var t=d&&d.teklif;if(!t||SS('teTeklifR:'+t.id))return;goster(t)}).catch(function(){});
+    fetch('/api/teklif?sayfa=odeme&s='+encodeURIComponent(q)+'&ara='+a).then(function(r){return r.json()}).then(function(d){var t=d&&d.teklif;if(!t||SS('teTeklifR:'+t.id))return;goster(t)}).catch(function(){});
   });
 })();
 </script>"""
@@ -756,10 +757,13 @@ KAMPANYA_JS = """
   var kod=function(){return window.IND&&IND.kupon&&IND.kupon.kampanya?IND.kupon.kod:''};
   var ep=function(){var e=document.querySelector('[name=eposta]');return e?(e.value||'').trim():''};
   var ciz=function(){var yer=document.getElementById('indK');if(!yer)return;var k=document.getElementById('kmpSat');if(!k){yer.insertAdjacentHTML('beforebegin','<div id="kmpSat"></div>');k=document.getElementById('kmpSat')}
-    k.innerHTML=KMP.satirlar.filter(function(x){return x.tutar>0}).map(function(x){return '<div class="r"><span>'+es(x.baslik)+'</span><span>−'+tl(x.tutar)+'</span></div>'}).join('')};
+    k.innerHTML=KMP.satirlar.filter(function(x){return x.tutar>0}).map(function(x){return '<div class="r"><span>'+es(x.baslik)+'</span><span>−'+tl(x.tutar)+'</span></div>'}).join('')
+     +(KMP.oneri||[]).map(function(o,i){return '<div class="kmpHd" style="display:flex;gap:10px;align-items:center;border:1.5px dashed #c9a227;background:#fffbea;border-radius:12px;padding:10px 12px;margin:8px 0">'+(o.gorsel?'<img src="'+es(o.gorsel)+'" alt="" width="44" height="44" style="border-radius:8px;object-fit:cover;flex:none">':'')+'<div style="flex:1;min-width:0;font-size:13.5px;line-height:1.4"><b style="display:block">'+es(o.kampanya)+'</b>'+es(o.ad)+' · '+(o.oran>=100?'<b style="color:#1d6b34">Ücretsiz</b>':'%'+o.oran+' indirimli')+'</div><button type="button" data-hd="'+i+'" style="height:36px;border:0;border-radius:9px;background:#1f2a24;color:#fff;font-weight:700;padding:0 12px;cursor:pointer;flex:none">Sepete ekle</button></div>'}).join('');
+    k.querySelectorAll('[data-hd]').forEach(function(b){b.onclick=function(){var o=KMP.oneri[+b.dataset.hd],an=o.urun+(o.secenek?'|'+o.secenek:'');if(typeof URUN!=='undefined'&&!URUN[an])try{Object.defineProperty(URUN,an,{value:[o.ad+(o.secenek?' – '+o.secenek:''),'',o.fiyat,null,1,o.gorsel],enumerable:false,configurable:true})}catch(e){}
+      if(!SEPET.some(function(x){return x[0]===an}))SEPET.push([an,1]);try{if(typeof kaydet==='function')kaydet()}catch(e){}['ciz','cizSepet','sepetCiz'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});imza='';try{tutar()}catch(e){}}})};
   var sor=function(){if(typeof SEPET==='undefined')return;var L=SEPET.map(function(x){return [x[0],x[1]]}),s=JSON.stringify([L,ep(),kod()]);if(s===imza)return;imza=s;clearTimeout(bekle);
     bekle=setTimeout(function(){fetch('/api/kampanya',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kalemler:L,eposta:ep(),kupon:kod(),kargo:typeof KARGO!=='undefined'?KARGO:0})}).then(function(r){return r.json()}).then(function(d){
-      KMP={indirim:+d.indirim||0,kargo:!!d.kargo_bedava,satirlar:d.satirlar||[]};
+      KMP={indirim:+d.indirim||0,kargo:!!d.kargo_bedava,satirlar:d.satirlar||[],oneri:d.hediye_oneri||[]};
       var m=document.getElementById('kupMsj');if(kod()&&m){if(d.kupon_ok){var t=(d.satirlar||[]).find(function(x){return x.kod});m.style.color='var(--g)';m.textContent='✓ '+(t?t.baslik:'Kupon')+' uygulandı.'}else if(d.kupon_hata){m.style.color='#b42318';m.textContent=d.kupon_hata;IND.kupon=null}}
       ciz();esk()}).catch(function(){})},250)};
   var esk=null;
@@ -781,6 +785,16 @@ if(!o){var q=new URLSearchParams(location.search),m={};['source','medium','campa
 var L=o.s[o.s.length-1];if(!L||L.u!==u){o.s.push({u:u.slice(0,200),t:Date.now()});o.s=o.s.slice(-40)}sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}})();</script>"""
 def oturum_izle(h):
     return h.replace('</head>', OTURUM_JS + '</head>', 1) if '</head>' in h and 'OTURUM_JS' not in h else h
+
+# Kampanya teklifleri: ürün sayfasında (koşula uyan ürün) ve havale/EFT sipariş sonrası ekranında (/teklif.js)
+TEKLIF_SAYFA_JS = {
+ 'tohumexpress-urun.html': """<script src="/teklif.js" defer></script><script>/* TEKLIF_SAYFA */addEventListener('load',function(){try{var u=new URLSearchParams(location.search).get('u')||decodeURIComponent(location.pathname.slice(1));u=String(u).split('|')[0];var y=document.getElementById('ship');if(!y||!window.teTeklifGoster)return;var d=document.createElement('div');y.parentNode.insertBefore(d,y.nextSibling);var s=(typeof SEPET!=='undefined'?SEPET:[]),a=0;try{a=s.reduce(function(t,x){return t+URUN[x[0]][2]*x[1]},0)}catch(e){}teTeklifGoster('urun',d,s.map(function(x){return String(x[0]).split('|')[0]}),a,u)}catch(e){}});</script>""",
+ 'tohumexpress-odeme.html': """<script src="/teklif.js" defer></script><script>/* TEKLIF_SAYFA */(function(){var son=null,bitti=false;setInterval(function(){try{if(typeof SEPET!=='undefined'&&SEPET.length)son={s:SEPET.map(function(x){return String(x[0]).split('|')[0]}),a:SEPET.reduce(function(t,x){return t+URUN[x[0]][2]*x[1]},0)}}catch(e){}
+ var h=document.querySelector('main h1');if(!bitti&&son&&h&&/Siparişiniz alındı/.test(h.textContent)&&window.teTeklifGoster){bitti=true;var d=document.createElement('div');h.parentNode.appendChild(d);teTeklifGoster('sonra',d,son.s,son.a)}},700)})();</script>""",
+}
+def teklif_sayfa(h, f):
+    k = TEKLIF_SAYFA_JS.get(f)
+    return h.replace('</body>', k + '</body>', 1) if k and 'TEKLIF_SAYFA' not in h else h
 
 def capraz_odeme(h, f):
     if f != 'tohumexpress-odeme.html' or "  const veri = { kupon:" not in h: return h
