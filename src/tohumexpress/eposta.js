@@ -8,6 +8,8 @@ const LOGO = 'https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-72
 export const OLAYLAR = {
   musteri_siparis: 'Müşteriye "Siparişiniz alındı" e-postası',
   musteri_kargo: 'Müşteriye "Siparişiniz kargoya verildi" e-postası (takip numarasıyla)',
+  musteri_teslim: 'Müşteriye "Siparişiniz teslim edildi" e-postası (ürünleri değerlendirme bağlantısıyla)',
+  musteri_iptal: 'Müşteriye "Siparişiniz iptal edildi" e-postası',
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
@@ -149,6 +151,24 @@ ${kalemTablosu(o)}
 <p style="margin:0;font-size:14px">Teslimatta paketinizde hasar varsa kargo görevlisine tutanak tutturmanızı rica ederiz.</p>`;
     return { konu: `Siparişiniz kargoya verildi (#${o.no})`, html: kabuk('Siparişiniz kargoya verildi', govde) };
   },
+  musteri_teslim(o) {
+    const L = (o.kalemler || []).filter((x) => (x.iptal || 0) + (x.iade || 0) < x.adet);
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz teslim edildi</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 14px">#${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz.</p>
+<p style="margin:0 0 8px;font-weight:bold">Ürünlerinizi değerlendirir misiniz?</p><p style="margin:0 0 12px;font-size:14px">Deneyiminiz diğer müşterilere yol gösterir. Yorumunuz onaylandıktan sonra yayınlanır.</p>
+${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid #e3e9e1;border-radius:10px;padding:10px 12px;margin:0 0 8px">${x.gorsel ? `<img src="${esc(x.gorsel)}" width="48" height="48" alt="" style="border-radius:8px;object-fit:cover">` : ''}<div style="flex:1;font-size:14px">${esc(x.ad)}</div><a href="${SITE}/${esc(String(x.anahtar || '').split('|')[0])}#yorumlar" style="background:#1d6b34;color:#fff;text-decoration:none;font-weight:bold;font-size:13px;padding:8px 12px;border-radius:8px;white-space:nowrap">Değerlendir</a></div>`).join('')}
+<p style="margin:16px 0 0;font-size:14px">Bir sorun varsa bu e-postayı yanıtlayabilirsiniz.</p>`;
+    return { konu: `Siparişiniz teslim edildi (#${o.no})`, html: kabuk('Siparişiniz teslim edildi', govde) };
+  },
+  musteri_iptal(o) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz iptal edildi</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 14px">#${o.no} numaralı siparişiniz iptal edildi.${o.odeme === 'kart' && o.odeme_bilgi ? ' Kartınızdan çekilen tutar bankanızın süreçlerine göre kartınıza iade edilir.' : ''}</p>
+${kalemTablosu(o)}
+<p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
+    return { konu: `Siparişiniz iptal edildi (#${o.no})`, html: kabuk('Siparişiniz iptal edildi', govde) };
+  },
   yeni_siparis(o) {
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Yeni sipariş: #${o.no}</h1>
 <p style="margin:0">${esc(o.musteri.ad)} · ${esc(o.musteri.tel)}${o.musteri.eposta ? ' · ' + esc(o.musteri.eposta) : ''}<br>Ödeme: ${o.odeme === 'kart' ? 'Kart' : 'Havale / EFT (ödeme bekleniyor)'}</p>
@@ -221,7 +241,7 @@ ${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
 
 // Olay e-postası: ayar yoksa ya da olay kapalıysa sessizce geçer; sonuç günlüğe yazılır. ctx.waitUntil içinde çağrılır.
 // Siparişe bağlı e-posta kaydı (panelde sipariş zaman çizelgesi ve önizleme): "eposta-sip:<no>" [{ id, t, tur, konu, kime, ok }], "eposta-html:<no>:<id>"
-export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
+export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', musteri_teslim: 'Sipariş teslim edildi', musteri_iptal: 'Sipariş iptal edildi', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
 async function sipEpostaKaydet(env, no, k, html) {
   try { const id = Date.now().toString(36), key = 'eposta-sip:' + no, L = (await env.SIPARIS.get(key, 'json')) || [];
     L.push({ id, t: new Date().toISOString(), ...k }); await env.SIPARIS.put(key, JSON.stringify(L.slice(-60)), { expirationTtl: 400 * 86400 });

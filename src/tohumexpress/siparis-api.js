@@ -1,7 +1,7 @@
 // Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
-import { epostaOlay, sipEpostalari, sipEpostaHtml, EPOSTA_AD } from './eposta.js';
+import { epostaOlay, sipEpostalari, sipEpostaHtml, EPOSTA_AD, SABLON } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
 import { sepetSiparis, kartBekleyen } from './sepet-terk.js';
@@ -188,8 +188,14 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
     return j({ data: L.slice((sayfa - 1) * adet, sayfa * adet).map(siparisDisa), meta: { page: sayfa, per_page: adet, total: L.length } });
   }
   const me = p.match(/^\/orders\/(\d+)\/emails(?:\/([a-z0-9]{1,16}))?$/);
-  if (me && req.method === 'GET') { if (me[2]) { const h = await sipEpostaHtml(env, me[1], me[2]); return h ? new Response('<base target="_blank">' + h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'" } }) : j({ hata: 'bulunamadı' }, 404); }
-    return j({ data: (await sipEpostalari(env, me[1])).map((x) => ({ ...x, ad: EPOSTA_AD[x.tur] || x.tur })) }); }
+  if (me && req.method === 'GET') { if (me[2]) { let h = await sipEpostaHtml(env, me[1], me[2]); if (!h && /^s[a-z]+$/.test(me[2])) { const o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), tur = { smusterisiparis: 'musteri_siparis', smusterikargo: 'musteri_kargo', smusteriteslim: 'musteri_teslim', smusteriiptal: 'musteri_iptal' }[me[2]]; if (o2 && tur) h = SABLON[tur](o2).html; } return h ? new Response('<base target="_blank">' + h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'" } }) : j({ hata: 'bulunamadı' }, 404); }
+    const L = (await sipEpostalari(env, me[1])).map((x) => ({ ...x, ad: EPOSTA_AD[x.tur] || x.tur })), o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), var_ = new Set(L.map((x) => x.tur));
+    if (o2 && o2.musteri && o2.musteri.eposta && !(o2.odeme === 'kart' && !o2.odeme_bilgi)) { // e-posta kaydı başlamadan önceki siparişler: gönderilen e-postalar şablondan yeniden oluşturulur
+      const zaman = (re) => ((o2.gecmis || []).find((g) => re.test(g.m)) || {}).t;
+      const E = [['musteri_siparis', o2.tarih, true], ['musteri_kargo', zaman(/^Kargo:/), !!(o2.kargo_bilgi && o2.kargo_bilgi.tracking_number)], ['musteri_teslim', zaman(/teslim_edildi/), o2.durum === 'teslim_edildi'], ['musteri_iptal', zaman(/Durum: iptal/), o2.durum === 'iptal']];
+      for (const [tur, t, var2] of E) if (var2 && t && !var_.has(tur) && Date.parse(t) < Date.parse('2026-12-01T00:00:00Z')) { try { L.push({ id: 's' + tur.replace(/_/g, ''), t, tur, konu: SABLON[tur](o2).konu, kime: o2.musteri.eposta, ok: true, yeniden: true, ad: EPOSTA_AD[tur] }); } catch (e) {} }
+    }
+    return j({ data: L }); }
   const m = p.match(/^\/orders\/(\d+)$/); if (!m) return null;
   const k = 'siparis:' + m[1], o = await env.SIPARIS.get(k, 'json');
   if (!o) return j({ hata: 'sipariş bulunamadı' }, 404);
@@ -222,6 +228,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
   await env.SIPARIS.put(k, JSON.stringify(o));
   { const sm = smsSiparisGonder(env, o, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
+  for (const [d, tur] of [['teslim_edildi', 'musteri_teslim'], ['iptal', 'musteri_iptal']]) if (o.durum === d && oncekiDurum !== d && !(o.odeme === 'kart' && !o.odeme_bilgi)) { const ep = epostaOlay(env, tur, o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
   await olayYay(env, ctx, 'order.updated', siparisDisa(o));
   return j({ data: siparisDisa(o) });

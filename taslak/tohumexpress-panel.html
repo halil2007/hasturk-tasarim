@@ -498,6 +498,12 @@ a[data-v="otomasyon"]{display:none!important}
 #v-siparis .od-top{display:none}
 @media (max-width:1100px){.sdC{grid-template-columns:minmax(0,1fr)}.sdC .sdSag{position:static}.sdF{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.sdH{position:static;margin-top:0}.sdH h2{font-size:19px}.sdH .sag{margin-left:0;width:100%}.sdH .sag button{flex:1}.sdF{grid-template-columns:1fr 1fr}.sdF .ana{grid-column:1/-1}}
+</style><style>/* SIPSAYFA2 */
+.sdUr .sdTb{overflow-x:auto;margin:0 -16px}.sdUr table{width:100%;border-collapse:collapse;font-size:13.5px}.sdUr th{background:#f8fafc;text-align:left;font-weight:600;color:#475569;padding:9px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+.sdUr td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}.sdUr td:first-child{white-space:normal;min-width:260px}.sdUr th:first-child,.sdUr td:first-child{padding-left:16px}.sdUr th:last-child,.sdUr td:last-child{text-align:right;padding-right:16px}
+.sdUr .u{display:flex;gap:10px;align-items:center}.sdUr .u img{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid var(--line);flex:none;background:#f8fafc}.sdUr .u b{display:block;font-weight:600}.sdUr .u em{display:block;font-style:normal;color:#2563eb;font-size:12.5px}.sdUr .u small{display:block;color:var(--muted);font-size:12px}
+.sdUr tr.ipt td{opacity:.5;text-decoration:line-through}.sdUr tbody tr:last-child td{border-bottom:0}
+.sdOz .z{font-size:13.5px;margin-bottom:10px}.sdOz .z span{color:var(--muted)}.sdOz dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0;font-size:14px}.sdOz dt{color:var(--muted)}.sdOz dd{margin:0;text-align:right}.sdOz .t{border-top:1px solid var(--line);padding-top:10px;font-weight:700;color:#0f172a;font-size:15.5px}
 </style></head>
 <body>
 <div class="app">
@@ -1523,13 +1529,13 @@ function sipDet(no) {
       <button class="full" onclick="const z=document.getElementById('zcYaz');if(z){z.scrollIntoView({behavior:'smooth',block:'center'});z.focus()}">+ Not / yorum ekle</button>
       ${['yeni', 'odeme_bekleniyor', 'hazirlaniyor'].includes(g.status) ? `<button class="full" style="color:var(--red)" onclick="if(!this.dataset.on){this.dataset.on=1;this.textContent='İptal edilsin mi? Ürünler stoğa döner — onay için tekrar basın';return}sipIsle('${o.no}',{status:'iptal'},this)">Siparişi iptal et</button>` : ''}</div></div>
     ${g.payment_method === 'card' ? posKart(o.no, g) : ''}<div class="od-c"><h4>📦 Paket 1 <span style="color:var(--muted);font-weight:400;font-size:13px">• ${g.items.length} ürün</span><span class="r"><span class="pkg-st${i >= 2 ? ' ok' : ''}">${i >= 2 ? 'Kargoda' : kg ? 'Kargonomi: ' + esc(kg.durum_ad || kg.durum || 'taslak') : 'Paketlenmedi'}</span></span></h4>
-     ${g.items.map((x, j) => `<div class="od-it" style="grid-template-columns:44px minmax(0,1fr) auto"><img src="${URUN[o.urun[j]] ? IMG(URUN[o.urun[j]][5]) : ''}" alt="" style="width:44px;height:44px"><div><b style="font-size:13.5px">${esc(x.product_name)}</b></div><b>×${x.quantity}</b></div>`).join('')}
+     <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">${g.items.reduce((t, x) => t + x.quantity, 0)} adet ürün bu pakette (liste yukarıdaki Ürünler tablosunda).</p>
      <dl class="kv" style="grid-template-columns:110px 1fr;margin-top:10px"><dt>Kargo</dt><dd>${g.shipment ? esc(g.shipment.carrier) + ' · ' + esc(g.shipment.tracking_number) : kg ? kgSatir : 'Henüz kargo bilgisi yok'}</dd><dt>Desi</dt><dd>${kg && kg.desi ? kg.desi : kgDesi(o)} desi <small style="color:var(--muted)">(paket boyutlarından)</small></dd></dl>
      <div class="kg" id="kgBox" data-no="${esc(o.no)}" data-sn="${g.order_no}" data-desi="${kgDesi(o)}"></div>
      <div class="trk" id="trk" style="display:none"><select id="trkF"><option>Sürat Kargo</option><option>Yurtiçi Kargo</option><option>Aras Kargo</option><option>MNG Kargo</option><option>PTT Kargo</option><option>Hepsijet</option><option>Kolay Gelsin</option><option>UPS Kargo</option></select><input id="trkN" placeholder="Takip numarası"><button class="act" style="grid-column:1/-1;justify-content:center" onclick="const n=document.getElementById('trkN').value.trim();if(!n){alert('Takip numarası girin');return;}sipIsle('${o.no}',{shipment:{carrier:document.getElementById('trkF').value,tracking_number:n}},this)">Kaydet → Kargoda</button></div></div>
-    <div class="od-c"><h4>Ürünler <span class="r">${g.items.reduce((t, x) => t + x.quantity, 0)} adet</span></h4>
-     ${g.items.map((x, j) => `<div class="od-it"><img src="${URUN[o.urun[j]] ? IMG(URUN[o.urun[j]][5]) : ''}" alt=""><div><b>${esc(x.product_name)}</b><small>${esc(x.sku || '')}${x.barcode ? ' · ' + esc(x.barcode) : ''}${x.cancelled_quantity ? ' · <span style="color:var(--red)">' + x.cancelled_quantity + ' iptal</span>' : ''}</small></div><div class="pr">${x.quantity} × ${tl(x.unit_price, 2)}<small>${tl(x.line_total, 2)}</small></div></div>`).join('')}
-     <dl class="kv" style="grid-template-columns:1fr auto;border-top:1px solid var(--line);padding-top:10px"><dt>Ara toplam</dt><dd>${tl(g.subtotal, 2)}</dd><dt>Kargo</dt><dd>${g.shipping_fee ? tl(g.shipping_fee, 2) : 'Ücretsiz'}</dd><dt><b>Toplam</b></dt><dd><b>${tl(g.total, 2)}</b></dd></dl></div>
+    <div class="od-c sdUr"><h4>Ürünler <span class="r">${g.items.length} kalem · ${g.items.reduce((t, x) => t + x.quantity, 0)} adet</span></h4>
+     <div class="sdTb"><table><thead><tr><th>Ürün</th><th>Adet</th><th>Birim fiyat</th><th>Toplam</th></tr></thead><tbody>${g.items.map((x, j) => `<tr${x.cancelled_quantity >= x.quantity ? ' class="ipt"' : ''}><td><div class="u"><img src="${URUN[o.urun[j]] ? IMG(URUN[o.urun[j]][5]) : ''}" alt="" loading="lazy"><div><b>${esc(x.product_name)}</b>${x.variant_name ? `<em>${esc(x.variant_name)}</em>` : ''}<small>${esc(x.sku || '')}${x.barcode ? ' · ' + esc(x.barcode) : ''}${x.cancelled_quantity ? ' · <span style="color:var(--red)">' + x.cancelled_quantity + ' iptal</span>' : ''}${x.returned_quantity ? ' · <span style="color:var(--red)">' + x.returned_quantity + ' iade</span>' : ''}</small></div></div></td><td>${x.quantity}</td><td>${tl(x.unit_price, 2)}</td><td><b>${tl(x.line_total, 2)}</b></td></tr>`).join('')}</tbody></table></div>
+</div>
     <div class="od-c"><h4>Fatura <span class="r"><span class="tag">${f.type === 'corporate' ? 'Kurumsal' : 'Bireysel'}</span></span></h4>
      <div class="addr"><b>${esc(f.type === 'corporate' ? f.company || '' : f.name || g.customer.name)}</b>${f.type === 'corporate' ? `<span class="mut">Vergi dairesi:</span> ${esc(f.tax_office || '')} · <span class="mut">VKN:</span> ${esc(f.tax_number || '')}` : f.national_id ? `<span class="mut">T.C. kimlik no:</span> ${esc(f.national_id)}` : ''}<br>${fa.address ? adr(fa) : '<span class="mut">Fatura adresi teslimat adresiyle aynı</span>'}<br><span class="mut">Fatura bağlantısı:</span> ${f.url ? `<a href="${esc(gBag(f.url))}" target="_blank" rel="noopener">aç ↗</a>` : `<a href="#" onclick="event.preventDefault();const u=prompt('Fatura bağlantısı (https://…)');if(u)sipIsle('${o.no}',{invoice_url:u.trim()})">ekle</a>`}</div></div>
     <div class="od-c"><h4>Alıcı <button class="cp" data-kopya="${esc(kopya)}" onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.kopya)">⧉ Kopyala</button></h4>
@@ -2628,14 +2634,11 @@ if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
   let acik = null; try { acik = JSON.parse(localStorage.getItem('pnMenu') || 'null'); } catch (e) {}
   if (!acik) acik = G.filter((g) => g.dataset.acik === '1').map((g) => g.dataset.g);
   const sakla = () => { try { localStorage.setItem('pnMenu', JSON.stringify(acik)); } catch (e) {} };
-  const ciz = () => { let v = (location.hash || '#genel').slice(1).split('/')[0]; if (v === 'siparis') v = 'siparisler';
-    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`); if (icinde && !acik.includes(g.dataset.g)) acik.push(g.dataset.g); g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
-  G.forEach((g) => g.querySelector('.nh').addEventListener('click', () => {
-    const k = g.dataset.g, v = (location.hash || '#genel').slice(1), icinde = !!g.querySelector(`a[data-v="${v}"]`);
-    if (acik.includes(k) && icinde) acik = acik.filter((x) => x !== k); // açık ve içindeyse kapanır
-    else { if (!acik.includes(k)) acik.push(k); if (!icinde) location.hash = g.querySelector('.nc a').getAttribute('href'); } // değilse açılır ve ilk sayfasına gider
-    sakla(); ciz(); }));
-  addEventListener('hashchange', ciz); ciz();
+  const ciz = (ac) => { let v = (location.hash || '#genel').slice(1).split('/')[0]; if (v === 'siparis') v = 'siparisler';
+    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`); if (ac && icinde && !acik.includes(g.dataset.g)) acik.push(g.dataset.g); g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
+  G.forEach((g) => g.querySelector('.nh').addEventListener('click', (e) => { e.preventDefault(); /* SIPSAYFA2: yalnız aç / kapa */
+    const k = g.dataset.g; acik = acik.includes(k) ? acik.filter((x) => x !== k) : [...acik, k]; sakla(); ciz(false); }));
+  addEventListener('hashchange', () => ciz(true)); ciz(true);
 })();
 
 // ---------- SIPDET_PANEL ----------
@@ -2698,11 +2701,15 @@ function sdSayfa(o, html) {
     <div class="sdF"><div class="ana"><small>Toplam</small><b>${tl(g.total, 2)}</b></div><div><small>Ödeme</small><b>${ode}</b></div><div><small>Kargo</small><b>${kargo}</b></div><div><small>Müşteri</small><b>${esc(m.ad || g.customer.name || '')}</b></div><div><small>Müşterinin</small><b>${o.sira || 1}. siparişi</b></div></div>
     <div class="sdC"><div class="sdSol"></div><div class="sdSag"></div></div><div id="sdTmp" hidden>${html}</div>`;
   const sol = $('#sdS .sdSol'), sag = $('#sdS .sdSag');
-  const SOL = /^(Sipariş işlemleri|📦|Alıcı|Müşteri notu|Müşteri|Zaman çizelgesi)/;
+  const SOL = /^(Ürünler|Sipariş işlemleri|📦|Alıcı|Müşteri notu|Müşteri|Zaman çizelgesi)/;
   [...document.querySelectorAll('#sdTmp .od-c')].forEach((c) => { const t = ((c.querySelector('h4') || {}).textContent || '').trim(); (SOL.test(t) ? sol : sag).appendChild(c); });
   // Sağ sütun sırası: Ürünler (özet) → ödeme → fatura → dönüşüm → etiketler
   const sira = ['Ürünler', '💳', 'Fatura', 'Dönüşüm', 'Etiketler']; [...sag.children].sort((a, b) => { const x = (e) => { const t = (e.querySelector('h4') || {}).textContent || ''; const k = sira.findIndex((y) => t.trim().startsWith(y)); return k < 0 ? 99 : k; }; return x(a) - x(b); }).forEach((c) => sag.appendChild(c));
   const zc = [...sol.children].find((c) => /^Zaman/.test((c.querySelector('h4') || {}).textContent || '')); if (zc) sol.appendChild(zc);
+  const ur = sol.querySelector('.sdUr'); if (ur) sol.prepend(ur);
+  const ind = (+g.discount || 0), kdv = g.items.reduce((t, x) => t + (x.tax_rate ? x.line_total - x.line_total / (1 + x.tax_rate / 100) : 0), 0);
+  sag.insertAdjacentHTML('afterbegin', `<div class="od-c sdOz"><h4>Sipariş özeti</h4><div class="z">${esc(new Date(g.created_at).toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' }))}<br><span>🌐 ${g.channel === 'web' || !g.channel ? location.hostname.replace(/^www\./, '') : esc(g.channel)}</span></div>
+    <dl><dt>Ara toplam</dt><dd>${tl(g.subtotal, 2)}</dd>${ind ? `<dt>İndirim${g.coupon_code ? ' (' + esc(g.coupon_code) + ')' : ''}</dt><dd style="color:#15803d">−${tl(ind, 2)}</dd>` : ''}<dt>Kargo</dt><dd>${g.shipping_fee ? tl(g.shipping_fee, 2) : 'Ücretsiz'}</dd>${kdv ? `<dt>Dahil KDV</dt><dd>${tl(kdv, 2)}</dd>` : ''}<dt class="t">Toplam</dt><dd class="t">${tl(g.total, 2)}</dd></dl></div>`);
   $('#sdTmp').remove(); SD_NO = no;
   if (location.hash !== '#siparis/' + no) { history.pushState(null, '', '#siparis/' + no); go(); }
   scrollTo(0, 0);
