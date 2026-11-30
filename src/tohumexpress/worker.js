@@ -20,6 +20,7 @@ import { oyunIstek, oyunApi, oyunAyar, oyunAcik, OYUN_JS } from './oyun.js';
 import { stokTahminApi, stokTahminOzet } from './stok-tahmin.js';
 import { dropApi, dropDagit, dropGunluk, xmlZamanla, tedarikciSayfa } from './dropship.js';
 import { onsiparisKatman, onsiparisApi, onsiparisKontrol, ONSIPARIS_JS } from './onsiparis.js';
+import { sayacListe, SAYAC_JS } from './kampanya.js';
 import { otomasyonApi, havaleKontrol, dusukStokKontrol } from './otomasyon.js';
 import { siparisEkApi } from './siparis-ek.js';
 import { sepetGeri } from './sepet-terk.js';
@@ -239,6 +240,8 @@ async function isle(req, env, ctx) {
     if (p === '/api/fav') return favIstek(req, env, BASE);
     if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);
     if (p.startsWith('/tedarikci/') && env.SIPARIS) { const r = await tedarikciSayfa(req, env, p, (no, govde, ad) => siparisApi(new Request(url.origin + '/api/v1/orders/' + no, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }), env, '/orders/' + no, BASE, json, ctx, { ad })); if (r) return r; } // dropshipping: tedarikçinin sipariş sayfası
+    if (p === '/api/sayac' && env.SIPARIS) return new Response(JSON.stringify({ data: await sayacListe(env) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+    if (p === '/sayac.js') return new Response(SAYAC_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/onsiparis.js') return new Response(ONSIPARIS_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/oyun.js') return new Response(OYUN_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/popup.js') return new Response(POPUP_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
@@ -344,7 +347,7 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; const CK = canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null); await onsiparisKatman(env, CK, K, BASE); govde = govde.replace('<head>', '<head>\n' + canliBetik(CK) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>' + (Object.values(CK).some((x) => x && x.on) ? '<script src="/onsiparis.js" defer></script>' : ''));
+    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; const CK = canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null); await onsiparisKatman(env, CK, K, BASE); govde = govde.replace('<head>', '<head>\n' + canliBetik(CK) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>' + (Object.values(CK).some((x) => x && x.on) ? '<script src="/onsiparis.js" defer></script>' : '') + ((await sayacListe(env)).length ? '<script src="/sayac.js" defer></script>' : ''));
       // Şablondaki örnek ana görsel yerine bu ürünün görseli (yoksa boş): tarayıcı yanlış görseli indirmez
       if (acik) { const b = anaGorsel(K, acik), ad = (BASE.urun[acik] || [])[0] || ''; govde = govde.replace(/<img id="mainImg" src="[^"]*" alt="[^"]*">/, `<img id="mainImg" ${b ? `src="${b}" ` : ''}alt="${String(ad).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}" fetchpriority="high">`); } }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
