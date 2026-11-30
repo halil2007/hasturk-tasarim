@@ -23,8 +23,12 @@ import { onsiparisKatman, onsiparisApi, onsiparisKontrol, ONSIPARIS_JS, ONSIPARI
 import { sayacListe, SAYAC_JS, adetListe } from './kampanya.js';
 import { odemeLinkiSayfa, odemeLinkiApi, tahsilatIstek, tahsilatApi } from './pos.js';
 import { sablonApi } from './mesaj-api.js';
-import { uyg2Public, uyg2Panel, uyg2Durum } from './uygulama-ek.js';
-import { UYG2_JS, BAYI_SAYFA } from './uygulama-ek-site.js';
+import { baskiPublic, baskiPanel, baskiKatman, BASKI_TANIM } from './baski.js';
+import { modaPublic, modaPanel, modaStokBildir, modaAyar, MODA_TANIM } from './moda.js';
+import { MODA_JS } from './moda-site.js';
+import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
+import { uyg2Public, uyg2Panel, uyg2Durum, bayilikAcik, bayilikIcerik, adetAyar, sssAcik, sssIcerik, soruLd, tanimEkle } from './uygulama-ek.js';
+import { UYG2_JS } from './uygulama-ek-site.js';
 import { magazaApi, magazaAyar, magazaUygula } from './magaza.js';
 import { otomasyonApi, havaleKontrol, dusukStokKontrol } from './otomasyon.js';
 import { siparisEkApi } from './siparis-ek.js';
@@ -47,6 +51,7 @@ export { Canli, Gorsel };
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
 const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
+tanimEkle(BASKI_TANIM, MODA_TANIM, URUNBUL_TANIM); // Uygulama pazarı: modüllerin kendi tanımları
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
@@ -78,9 +83,9 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    if (p === '/apps' && req.method === 'GET') { const g = async (k) => (await env.SIPARIS.get(k, 'json')) || {}; const [o, st, d, on] = await Promise.all([g('app:oyun'), g('app:stok'), g('app:drop'), g('app:onsiparis')]); return json({ data: { oyun: !!o.aktif, stok: !!st.aktif, drop: !!d.aktif, onsiparis: !!on.aktif, ...(await uyg2Durum(env)) } }); }
+    if (p === '/apps' && req.method === 'GET') { const g = async (k) => (await env.SIPARIS.get(k, 'json')) || {}; const [o, st, d, on] = await Promise.all([g('app:oyun'), g('app:stok'), g('app:drop'), g('app:onsiparis')]); return json({ data: { oyun: !!o.aktif, stok: !!st.aktif, drop: !!d.aktif, onsiparis: !!on.aktif, ...(await uyg2Durum(env)), moda: !!(await modaAyar(env)).aktif, baski: !!(((await env.SIPARIS.get('app:baski', 'json')) || {}).aktif) } }); }
     if (p === '/activity' && req.method === 'GET') return json({ data: (await env.SIPARIS.get('etkinlik', 'json')) || [] });
-    const yanit = (p === '/products/categories' && req.method === 'GET' ? json({ data: KATEGORILER }) : null) || (await magazaApi(req, env, p, json)) || (await sablonApi(req, env, p, json)) || (await uyg2Panel(req, env, p, json)) || (await tahsilatApi(req, env, p, json)) || (await odemeLinkiApi(req, env, p, json)) || (await yonlendirmeApi(req, env, p, json)) || (await oyunApi(req, env, p, json)) || (await stokTahminApi(req, env, p, json, BASE, URUNLER)) || (await dropApi(req, env, p, json, BASE, URUNLER)) || (await onsiparisApi(req, env, p, json, BASE)) || (await olcumApi(req, env, p, json, 'https://tohumexpress.com')) || (await otomasyonApi(req, env, p, json, BASE, URUNLER)) || (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (p.startsWith('/personalizations') ? await kisiselApi(req, env, p, json, BASE, await katalogOku(env), katalogYaz) : null) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (p === '/products/categories' && req.method === 'GET' ? json({ data: KATEGORILER }) : null) || (await magazaApi(req, env, p, json)) || (await urunbulApi(req, env, p, json, { menu: F['/urunbul/menu.json'] && F['/urunbul/menu.json'][2], urunler: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] })) || (await sablonApi(req, env, p, json)) || (await baskiPanel(req, env, p, json, BASE, () => katalogOku(env))) || (await uyg2Panel(req, env, p, json)) || (await modaPanel(req, env, p, json, BASE)) || (await tahsilatApi(req, env, p, json)) || (await odemeLinkiApi(req, env, p, json)) || (await yonlendirmeApi(req, env, p, json)) || (await oyunApi(req, env, p, json)) || (await stokTahminApi(req, env, p, json, BASE, URUNLER)) || (await dropApi(req, env, p, json, BASE, URUNLER)) || (await onsiparisApi(req, env, p, json, BASE)) || (await olcumApi(req, env, p, json, 'https://tohumexpress.com')) || (await otomasyonApi(req, env, p, json, BASE, URUNLER)) || (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (p.startsWith('/personalizations') ? await kisiselApi(req, env, p, json, BASE, await katalogOku(env), katalogYaz) : null) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
     if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
       ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];
@@ -178,7 +183,9 @@ export default {
     // Teslimattan sonra müşteriye özel kupon; siparişin devamı olarak her müşteriye gönderilir (işletme kararı, 30 Kasım 2026)
     ctx.waitUntil(kuponZamanla(env, async (o, k) => { const e = String((o.musteri && o.musteri.eposta) || '').toLowerCase(); if (!e) return;
       await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: (await sadakatAyar(env)).yorum }); }));
-    if (ev.cron === '5 6 * * *') ctx.waitUntil(dusukStokKontrol(env, BASE, URUNLER)); // günlük düşük stok uyarısı
+    ctx.waitUntil(modaStokBildir(env, BASE).catch(() => 0)); // Moda: bedene göre gelince haber ver (özellik açıkken)
+    if (ev.cron === '5 6 * * *') ctx.waitUntil(dusukStokKontrol(env, BASE, URUNLER));
+    if (ev.cron === '5 6 * * *') ctx.waitUntil((async () => { try { const ub = await urunbulAyar(env, true); if (ub && ub.aktif !== false && ub.capraz && (ub.capraz.mod !== 'kural' || ub.capraz.cokSatan === 'otomatik')) await urunbulVeriHesapla(env); } catch (e) {} })()); // günlük düşük stok uyarısı
     if (ev.cron === '5 6 * * *') ctx.waitUntil(stokTahminOzet(env, BASE, URUNLER)); // stok tahmini özeti (günlük/haftalık)
     if (ev.cron === '5 6 * * *') ctx.waitUntil(ekimHatirlatma(env, BASE)); // aylık ekim e-postası (günlük denetim)
     else ctx.waitUntil(blogYeniAcilan(env).then((L) => L.length ? indexNowBildir(env, [...L, 'https://tohumexpress.com/blog'], 'zamanlı blog yazısı') : null)); // saatlik: yayın anı gelen yazılar
@@ -232,14 +239,16 @@ async function isle(req, env, ctx) {
     { const am = p.match(/^\/adres\/(iller|\d{2})\.json$/); if (am && env.SIPARIS) { const v = await env.SIPARIS.get('adres:' + am[1]); return v ? new Response(v, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }) : json({ hata: 'yok' }, 404); } }
     // Bot taraması: sayfa ve site haritası istekleri (varlık dosyaları ve API hariç)
     if (req.method === 'GET' && !/^\/(api|tohumexpress-foto|urunbul|gorsel|adres|kargonomi)\//.test(p) && !/\.(png|webp|jpg|js|ico)$/.test(p)) botKaydet(env, ctx, req.headers.get('user-agent'), url.pathname + url.search, 200);
-    if (p === '/api/soru' || p === '/api/uye/davet' || p === '/api/bayi' || p === '/api/bayi/basvuru') { const r = await uyg2Public(req, env, p, json, url, p === '/api/soru' && req.method === 'POST' ? await katalogOku(env) : null); if (r) return r; }
+    if (p === '/baski.js' || p === '/teklif-iste' || p.startsWith('/api/baski/') || p.startsWith('/baski/')) { const r = await baskiPublic(req, env, p, json, url, BASE, () => katalogOku(env)); if (r) return r; }
+    if (p.startsWith('/api/moda/')) { const r = await modaPublic(req, env, p, json, url, BASE, null); if (r) return r; }
+    if (p === '/moda.js') return new Response(MODA_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+    if (p === '/api/soru' || p === '/api/soru/benim' || p === '/api/uye/davet' || p === '/api/bayi' || p === '/api/bayi/basvuru') { const r = await uyg2Public(req, env, p, json, url, p === '/api/soru' && req.method === 'POST' ? await katalogOku(env) : null); if (r) return r; }
     if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
     if (p === '/api/abone') return aboneApi(req, env, json);
     if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p === '/api/sepet-iz') return sepetIzle(req, env, BASE, json);
     if (p === '/uygulama.js') return new Response(UYG2_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
-    if (p === '/bayi-basvuru') return new Response(BAYI_SAYFA, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     if (p === '/api/kampanya') return kampanyaOnizle(req, env, BASE, json, await uyeOturum(req, env), birimFiyat);
     if (p === '/api/teklif') return teklifIstek(req, env, BASE, json);
     if (p.startsWith('/api/popup')) { const r = await popupIstek(req, env, p, json); if (r) return r; }
@@ -250,7 +259,10 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/ode/') && env.SIPARIS) { const r = await odemeLinkiSayfa(req, env, p); if (r) return r; } // panelden gönderilen ödeme linki
     if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);
     if (p.startsWith('/tedarikci/') && env.SIPARIS) { const r = await tedarikciSayfa(req, env, p, (no, govde, ad) => siparisApi(new Request(url.origin + '/api/v1/orders/' + no, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }), env, '/orders/' + no, BASE, json, ctx, { ad })); if (r) return r; } // dropshipping: tedarikçinin sipariş sayfası
-    if (p === '/api/sayac' && env.SIPARIS) return new Response(JSON.stringify({ data: await sayacListe(env), adet: await adetListe(env) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+    if (p === '/api/sayac' && env.SIPARIS) return new Response(JSON.stringify({ data: await sayacListe(env), adet: await adetListe(env), adet_ayar: await adetAyar(env) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+    if (p === '/urunbul/ozel.js') return new Response(URUNBUL_OZEL_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
+    if (p === '/urunbul/onizleme') return new Response(urunbulOnizleme(url), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+    if (p === '/urunbul/onizleme/menu.json' || p === '/urunbul/onizleme/products.json') { const q = p.replace('/onizleme', ''); return urunbulYanit(env, q, F[q] && F[q][2], {}, { taslak: true, urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] }); }
     if (p === '/sayac.js') return new Response(SAYAC_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/onsiparis.js') return new Response(ONSIPARIS_JS + '\n' + ONSIPARIS_SEPET_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/oyun.js') return new Response(OYUN_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
@@ -290,6 +302,9 @@ async function isle(req, env, ctx) {
       else y = '/' + hm[1];
       const qs = q.toString(); return Response.redirect(url.origin + encodeURI(y) + (qs ? '?' + qs : ''), 301);
     }
+    let bayiSayfa = null; // Uygulamalar › Bayi: /bayilik sayfası (uygulama ve sayfa özelliği açıkken), kurumsal sayfa tasarımıyla
+    let sssSayfa = null; if (p === '/sorular' && env.SIPARIS) { sssSayfa = await sssAcik(env); if (sssSayfa) p = '/tohumexpress-hakkimizda.html'; }
+    if ((p === '/bayilik' || p === '/bayi-basvuru') && env.SIPARIS) { bayiSayfa = await bayilikAcik(env); if (bayiSayfa && p === '/bayi-basvuru') return Response.redirect(url.origin + '/bayilik', 301); if (bayiSayfa) p = '/tohumexpress-hakkimizda.html'; }
     if (TEMIZ.has(p.slice(1))) p = '/tohumexpress-' + p.slice(1) + '.html';
     const bulunamadi = () => new Response(F['/tohumexpress-bulunamadi.html'] ? F['/tohumexpress-bulunamadi.html'][2] : 'Sayfa bulunamadı', { status: 404, headers: { 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
     // Canlı alan adında henüz açılmayan sayfalar (panel girişi ve üyelik kurulana kadar); test adresinde açık
@@ -317,12 +332,17 @@ async function isle(req, env, ctx) {
     const foto = p.startsWith('/tohumexpress-foto/') || /^\/tv-[a-f0-9]{12}\.js$/.test(p); // ortak veri dosyası adı içeriğe göre değişir: uzun önbellek
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
+    if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') return urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] });
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
     if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);
     if (p === '/tohumexpress-ana-sayfa.html') { const dg = await dogrulamaEtiketleri(env); if (dg) govde = govde.replace('</head>', dg + '\n</head>'); }
     // Kurumsal sayfalar: panelden düzenlenen içerik (KV "sayfa:<ad>") varsa o gösterilir
     { const ka = p.match(/^\/tohumexpress-([a-z-]+)\.html$/); if (ka && KURUM.includes(ka[1]) && env.SIPARIS) { const kv = await env.SIPARIS.get('sayfa:' + ka[1]); if (kv) govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + kv + '<!--/SAYFA-->'); } }
+    if (sssSayfa) { const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + (await sssIcerik(env, sssSayfa)) + '<!--/SAYFA-->').replace(/<title>[^<]*<\/title>/, '<title>' + kc(sssSayfa.sss.baslik) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(String(sssSayfa.sss.giris || '').slice(0, 155)) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://tohumexpress.com/sorular">'); }
+    if (bayiSayfa) { const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + bayilikIcerik(bayiSayfa) + '<!--/SAYFA-->').replace(/<title>[^<]*<\/title>/, '<title>' + kc(bayiSayfa.sayfa.baslik) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(String(bayiSayfa.sayfa.giris || '').slice(0, 155)) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://tohumexpress.com/bayilik">'); }
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
     if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {
       const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', altAd = url.searchParams.get('alt') || '';
@@ -357,13 +377,14 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; const CK = canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null); await onsiparisKatman(env, CK, K, BASE); govde = govde.replace('<head>', '<head>\n' + canliBetik(CK) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>' + (Object.values(CK).some((x) => x && x.on) ? '<script src="/onsiparis.js" defer></script>' : '') + (!/panel/.test(p) && ((await sayacListe(env)).length || (await adetListe(env)).length) ? '<script src="/sayac.js" defer></script>' : '') + (!/panel/.test(p) && Object.entries(await uyg2Durum(env)).some(([k, v]) => v && k !== 'adet') ? '<script src="/uygulama.js" defer></script>' : ''));
+    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; const CK = canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null); await onsiparisKatman(env, CK, K, BASE); govde = govde.replace('<head>', '<head>\n' + canliBetik(CK) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>' + (await baskiKatman(env, p, acik)) + (Object.values(CK).some((x) => x && x.on) ? '<script src="/onsiparis.js" defer></script>' : '') + (!/panel/.test(p) && ((await sayacListe(env)).length || (await adetListe(env)).length) ? '<script src="/sayac.js" defer></script>' : '') + (!/panel/.test(p) && Object.entries(await uyg2Durum(env)).some(([k, v]) => v && k !== 'adet') ? '<script src="/uygulama.js" defer></script>' : '') + (!/panel/.test(p) && (await modaAyar(env)).aktif ? '<script src="/moda.js" defer></script>' : ''));
       // Şablondaki örnek ana görsel yerine bu ürünün görseli (yoksa boş): tarayıcı yanlış görseli indirmez
       if (acik) { const b = anaGorsel(K, acik), ad = (BASE.urun[acik] || [])[0] || ''; govde = govde.replace(/<img id="mainImg" src="[^"]*" alt="[^"]*">/, `<img id="mainImg" ${b ? `src="${b}" ` : ''}alt="${String(ad).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}" fetchpriority="high">`); } }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
     if (p === '/tohumexpress-urun.html') {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];
       const sec = (o, alan) => { const v = K && K[s] && alan && K[s][alan] ? K[s][alan] : o[s]; return JSON.stringify(v !== undefined ? { [s]: v } : {}).replace(/</g, '\\u003c'); };
+      { const ld = await soruLd(env, s); if (ld) govde = govde.replace('</head>', ld + '\n</head>'); } // Soru-cevap: FAQPage yapılandırılmış veri
       const yy = await urunYorumlari(env, s); // sitede yazılıp onaylanan yorumlar önce
       govde = govde.replace('__YALL__', yy.length ? JSON.stringify({ [s]: [...yy, ...(URUN_PARCA.YALL[s] || [])] }).replace(/</g, '\\u003c') : sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META, 'meta')).replace('__METAB__', sec(URUN_PARCA.METAB, 'metab'));
       // Başlık, açıklama ve kanonik adres sunucuda yazılır (arama motorları ilk HTML'de doğru ürünü görür)
@@ -381,7 +402,8 @@ async function isle(req, env, ctx) {
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda
     if (env.SIPARIS && /html/.test(f[0]) && !/panel/.test(p) && govde.includes('</head>')) { const ob = await olcumBetik(env); if (ob) govde = govde.replace('</head>', ob + '</head>'); }
     if (env.SIPARIS && p === '/tohumexpress-sepet.html' && oyunAcik(await oyunAyar(env))) govde = govde.replace('</body>', '<script src="/oyun.js" defer></script></body>'); // Uygulamalar › Oyunla indirim
-    if (env.SIPARIS && /html/.test(f[0])) govde = magazaUygula(govde, await magazaAyar(env)); // Ayarlar › Mağaza bilgileri ve Kargo: değişen telefon, adres, kargo eşiği/ücreti
+    if (env.SIPARIS && /html/.test(f[0])) govde = magazaUygula(govde, await magazaAyar(env));
+    if (env.SIPARIS && /html/.test(f[0])) govde = await urunbulHtml(env, govde); // Uygulamalar › Ürün Bul menüsü // Ayarlar › Mağaza bilgileri ve Kargo: değişen telefon, adres, kargo eşiği/ücreti
     return new Response(govde, { headers: { ...h, 'Content-Type': f[0] } });
   }
 }

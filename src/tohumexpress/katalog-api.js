@@ -142,7 +142,7 @@ function alanlariUygula(c, v, BASE, slug, K) {
   if (v.images !== undefined) { if (!Array.isArray(v.images) || !v.images.length) return 'images en az bir https adresi içeren dizi olmalı'; const G = v.images.slice(0, 12).map(gorselYolu); if (G.some((x) => !x)) return 'images yalnız https:// adresleri içermeli'; c.img = G[0]; c.galeri = G; }
   if (v.variant_type !== undefined) c.secenekTip = String(v.variant_type).slice(0, 40);
   if (v.variants !== undefined) {
-    if (!Array.isArray(v.variants) || !v.variants.length || v.variants.length > 30) return 'variants 1–30 öğeli dizi olmalı';
+    if (!Array.isArray(v.variants) || !v.variants.length || v.variants.length > 100) return 'variants 1–100 öğeli dizi olmalı';
     const eski = secenekler(slug, BASE, c) || [], S = [];
     for (const x of v.variants) {
       const d = String(x.variant_name || x.value || '').trim(); if (!d) return 'her seçenekte variant_name gerekli';

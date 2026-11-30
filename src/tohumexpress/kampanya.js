@@ -8,7 +8,8 @@
 import { katalogOku, urunDisa } from './katalog-api.js';
 import { segmentteMi } from './segment.js';
 import { teklifIndirimi } from './capraz.js';
-import { appAyar, bayiHesap } from './uygulama-ek.js';
+import { appAyar, bayiHesap, davetKampanyaId, davetKontrol } from './uygulama-ek.js';
+import { asortiHesap } from './moda.js';
 // Ek: adet:{ hesap:'urun'|'toplam', deger:'yuzde'|'tutar', kademeler:[{adet, deger}] } (adede göre indirim: aynı üründen ya da kapsamdaki toplam adet kademesi)
 // Ek: hediye:{ urun, oran } (sepete indirimli / ücretsiz ürün; ürün sepetteyse 1 adedine), musteri.tur 'segment' + segmentler:[id]
 
@@ -21,7 +22,7 @@ export async function kampanyalar(env) { return ((await env.SIPARIS.get(ANAHTAR,
 const kaydet = (env, L) => env.SIPARIS.put(ANAHTAR, JSON.stringify(L.slice(0, 300)));
 
 // Kampanya bir koda bağlı kupon mu? (eski "genel" kuponlar cuzdan.js'te kalır)
-export async function kampanyaKuponu(env, kod) { const K = kodTemiz(kod); if (!K) return null; const k = await env.SIPARIS.get('kupon:' + K, 'json'); return k && k.kampanya ? k : null; }
+export async function kampanyaKuponu(env, kod) { const K = kodTemiz(kod); if (!K) return null; const k = await env.SIPARIS.get('kupon:' + K, 'json'); if (k && k.davet) { const id = await davetKampanyaId(env); return id ? { ...k, kampanya: id } : null; } return k && k.kampanya ? k : null; } // davet kodu: Arkadaşını getir › arkadaşa kampanya
 
 const tarihteMi = (c, t) => (!c.baslangic || Date.parse(c.baslangic) <= t) && (!c.bitis || Date.parse(c.bitis) >= t);
 const katliDeger = (c, taban) => { if (!c.katli || !c.katli.length) return +c.oran || 0; let d = 0; [...c.katli].sort((a, b) => a.esik - b.esik).forEach((x) => { if (taban >= +x.esik) d = +x.deger; }); return d; };
@@ -87,14 +88,16 @@ async function etki(env, c, ctx, kupon) {
 // haric: çapraz satış teklifiyle zaten indirimli eklenen satır (kampanya indirimi ona ikinci kez uygulanmaz)
 export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod, haric }) {
   const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false };
-  const by = uye && kalemler.length ? await bayiHesap(env, uye, kalemler, ara) : null; // Uygulamalar › Bayi / toptan fiyat
+  const by = uye && kalemler.length ? await bayiHesap(env, uye, zengin(kalemler, BASE, await katalogOku(env)), ara) : null; // Uygulamalar › Bayi / toptan fiyat (kategori kuralları için kalemler zenginleştirilir)
   if (by && by.hata) out.bayi_hata = by.hata;
   if (by && !by.birlesir) { if (kod) out.kupon_hata = 'Bayi fiyatıyla verilen siparişlerde kupon ve kampanya kullanılamaz.'; if (by.tutar > 0) { out.uygulanan = [by]; out.indirim = yuv(Math.min(ara, by.tutar)); } out.bayi = true; out.bayiTek = true; return out; }
-  if ((!L.length && !by) || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
+  const asr = kalemler.length ? await asortiHesap(env, kalemler, BASE) : null; // Uygulamalar › Moda: tam seri indirimi
+  if ((!L.length && !by && !asr) || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
   const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye, BASE, haric: haric || null };
   let kodR = null;
   if (kod) { const kp = await kampanyaKuponu(env, kod), c = kp && L.find((x) => x.id === kp.kampanya);
-    if (!c) out.kupon_hata = 'Kupon kodu geçersiz.'; else { const r = await etki(env, c, ctx, kp); if (r.hata) out.kupon_hata = r.hata; else { kodR = r; out.kupon_ok = true; } } }
+    const dk = kp && kp.davet ? await davetKontrol(env, kp, ctx.eposta, ara) : null;
+    if (dk && dk.hata) out.kupon_hata = dk.hata; else if (!c) out.kupon_hata = 'Kupon kodu geçersiz.'; else { const r = await etki(env, c, ctx, kp); if (r.hata) out.kupon_hata = r.hata; else { kodR = r; out.kupon_ok = true; } } }
   const adetAcik = (await appAyar(env, 'adet')).aktif !== false; // Uygulamalar › Adede göre indirim kapalıysa bu tür uygulanmaz
   const oto = []; for (const c of L.filter((x) => x.tip !== 'kod' && (adetAcik || x.tur !== 'adet'))) { const r = await etki(env, c, ctx, null); if (!r.hata) oto.push(r); }
   const deger = (r) => r.tutar + (r.kargo ? +kargo || 0 : 0); oto.sort((a, b) => deger(b) - deger(a));
@@ -103,6 +106,7 @@ export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta,
   if (S.length && S[0].birlesir) oto.forEach((r) => { if (r.birlesir && !S.some((z) => z.id === r.id)) S.push(r); });
   out.oneriler = S.filter((r) => r.oneri).map((r) => ({ kampanya: r.baslik, ...r.oneri }));
   if (by && by.tutar > 0) { S.push(by); out.bayi = true; }
+  if (asr) S.push(asr);
   out.uygulanan = S; out.kargoBedava = S.some((r) => r.kargo); out.indirim = yuv(Math.min(ara, S.reduce((s, r) => s + r.tutar, 0)));
   return out;
 }
@@ -213,11 +217,18 @@ var yer=[];L.forEach(function(c){var y=c.s.yerler||[];if(y.indexOf('serit')>=0&&
  if(!urun&&!sepet&&kat&&y.indexOf('kategori')>=0&&!document.querySelector('main .teSy:not(.teSyB)')){var h2=document.querySelector('main h1');if(h2){var w=kutu(c);h2.parentNode.insertBefore(w,h2.nextSibling);yer.push(w)}}});
 var p2=function(n){return String(n).padStart(2,'0')},tik=function(){yer.forEach(function(e){var t=e.querySelector('.t'),k=Math.max(0,Date.parse(t.getAttribute('data-b'))-Date.now());if(!k){e.remove();return}var g=Math.floor(k/864e5),s=Math.floor(k/36e5)%24,d=Math.floor(k/6e4)%60,sn=Math.floor(k/1e3)%60;
  t.innerHTML=(g?'<span>'+g+'<small>gün</small></span>':'')+'<span>'+p2(s)+'<small>saat</small></span><span>'+p2(d)+'<small>dk</small></span><span>'+p2(sn)+'<small>sn</small></span>'})};tik();setInterval(tik,1000)}).catch(function(){})})();
-(function(){if(!document.querySelector('.buy .price'))return;fetch('/api/sayac').then(function(r){return r.json()}).then(function(d){var L=(d&&d.adet)||[];if(!L.length)return;
+(function(){if(!document.querySelector('.buy .price'))return;fetch('/api/sayac').then(function(r){return r.json()}).then(function(d){var L=(d&&d.adet)||[],d0=(d&&d.adet_ayar)||{};if(!L.length||d0.goster===false)return;
 var yol=decodeURIComponent(location.pathname),sl=String(new URLSearchParams(location.search).get('u')||yol.slice(1)).split('|')[0],C=(window.CANLI||{})[sl]||{};
 var kapsar=function(c){var k=c.kapsam||{};if(k.tur!=='belirli')return true;if((k.urunler||[]).some(function(u){return String(u).split('|')[0]===sl}))return true;var kt=[C.kategori].concat(C.alt||[]).filter(Boolean).map(function(x){return String(x).toLowerCase()});return (k.kategoriler||[]).some(function(x){return kt.indexOf(String(x).toLowerCase())>=0})};
 var es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]})};
-var c=L.filter(kapsar)[0];if(!c)return;var K=(c.a.kademeler||[]).slice().sort(function(a,b){return a.adet-b.adet}),tl=c.a.deger==='tutar';
-var st=document.createElement('style');st.textContent='.teAd{border:1px solid #cfe8d6;background:#f3faf5;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:13.5px;line-height:1.4}.teAd b{display:block;margin-bottom:6px;color:#1d6b34}.teAd ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.teAd li{background:#fff;border:1px solid #cfe8d6;border-radius:999px;padding:3px 10px;font-weight:600}.teAd small{display:block;margin-top:6px;color:#5f6b62}';document.head.appendChild(st);
-var box=document.createElement('div');box.className='teAd';box.innerHTML='<b>'+es(c.baslik||'Adede göre indirim')+'</b><ul>'+K.map(function(k){return '<li>'+k.adet+'+ adet: '+(tl?String(k.deger).replace('.',',')+' TL/adet':'%'+String(k.deger).replace('.',','))+'</li>'}).join('')+'</ul><small>'+(c.a.hesap==='toplam'?'Kampanyadaki ürünlerin toplam adedine göre; ':'Aynı üründen alınan adede göre; ')+'indirim ödeme sayfasında uygulanır.'+(c.uye?' Yalnız üyeler için.':'')+'</small>';
-var p=document.querySelector('.buy .price');(p.parentElement||p).insertAdjacentElement('afterend',box)})['catch'](function(){})})();`;
+var c=L.filter(kapsar)[0];if(!c)return;var K=(c.a.kademeler||[]).slice().sort(function(a,b){return a.adet-b.adet}),tl=c.a.deger==='tutar',tek=d0.tek!==false;
+var st=document.createElement('style');st.textContent='.teAd{border:1px solid #d9e7dc;background:#f7fbf8;border-radius:14px;padding:12px;margin:12px 0}.teAd>b{display:block;margin:0 0 8px;color:#1d6b34;font-size:14.5px}.teAd .ak{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.teAd button.k{display:grid;gap:2px;text-align:left;border:1.5px solid #dfe8e1;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;position:relative}.teAd button.k.on{border-color:#1d6b34;box-shadow:0 0 0 3px rgba(29,107,52,.12)}.teAd button.k i{font-style:normal;font-weight:800;font-size:14px}.teAd button.k s{color:#8a948d;font-size:12px}.teAd button.k span{font-size:15px;font-weight:700}.teAd button.k em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#1d6b34;border-radius:999px;padding:1px 7px;position:absolute;top:-8px;right:8px}.teAd button.k small{color:#5f6b62;font-size:12px}.teAd .ae{margin-top:10px;width:100%;height:46px;border:0;border-radius:12px;background:#1d6b34;color:#fff;font-weight:700;font-size:15px;cursor:pointer}.teAd .an{display:block;margin-top:8px;color:#5f6b62;font-size:12.5px}';document.head.appendChild(st);
+var fiyat=function(){var p=document.querySelector('.buy .price'),m=((p&&p.textContent)||'').replace(/\s/g,'').match(/(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?/);return m?+(m[1].replace(/\./g,'')+'.'+(m[2]||'0')):0};
+var fm=function(n){return '₺'+n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var box=document.createElement('div');box.className='teAd';var pEl=document.querySelector('.buy .price'),yer=document.querySelector('.vary')||pEl;yer.insertAdjacentElement('afterend',box);
+var q=document.querySelector('.qty input'),sec=1;
+var ciz=function(){var p=fiyat();if(!p){box.style.display='none';return}box.style.display='';var S=[{adet:1,b:p,o:0}].concat(K.map(function(k){var b=tl?Math.max(0,p-k.deger):p*(1-Math.min(100,k.deger)/100);return {adet:+k.adet,b:b,o:tl?Math.round(k.deger/p*100):k.deger}}));var n=Math.max(1,+(q&&q.value)||1),aktif=1;S.forEach(function(x){if(n>=x.adet)aktif=x.adet});
+ box.innerHTML='<b>'+es(c.baslik||'Çok al, az öde')+'</b><div class="ak">'+S.map(function(x){return '<button type="button" class="k'+(x.adet===aktif?' on':'')+'" data-a="'+x.adet+'">'+(x.o?'<em>%'+String(Math.round(x.o*10)/10).replace('.',',')+'</em>':'')+'<i>'+x.adet+(x.adet>1?'+':'')+' adet</i><span>'+fm(x.b)+'</span>'+(x.o?'<s>'+fm(p)+'</s>':'<small>birim fiyat</small>')+'</button>'}).join('')+'</div>'+(tek?'<button type="button" class="ae">'+(aktif>1?aktif+' adet sepete ekle · '+fm(S.filter(function(x){return x.adet===aktif})[0].b*aktif):'Sepete ekle')+'</button>':'')+'<small class="an">'+(c.a.hesap==='toplam'?'Kampanyadaki ürünlerin toplam adedine göre; ':'Aynı üründen alınan adede göre; ')+'indirim ödeme sayfasında uygulanır.'+(c.uye?' Yalnız üyeler için.':'')+'</small>'};
+box.addEventListener('click',function(e){var b=e.target.closest('button.k');if(b&&q){q.value=b.dataset.a;q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}));ciz();return}if(e.target.closest('.ae')){var a=document.querySelector('.add2');if(a)a.click()}});
+if(q){q.addEventListener('input',ciz);q.addEventListener('change',ciz);[].forEach.call(document.querySelectorAll('.qty button'),function(b){b.addEventListener('click',function(){setTimeout(ciz,0)})})}
+ciz();try{new MutationObserver(function(){ciz()}).observe(pEl,{childList:true,subtree:true,characterData:true})}catch(e){}})['catch'](function(){})})();`;
