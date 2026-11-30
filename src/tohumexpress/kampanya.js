@@ -8,6 +8,8 @@
 import { katalogOku, urunDisa } from './katalog-api.js';
 import { segmentteMi } from './segment.js';
 import { teklifIndirimi } from './capraz.js';
+import { appAyar, bayiHesap } from './uygulama-ek.js';
+// Ek: adet:{ hesap:'urun'|'toplam', deger:'yuzde'|'tutar', kademeler:[{adet, deger}] } (adede göre indirim: aynı üründen ya da kapsamdaki toplam adet kademesi)
 // Ek: hediye:{ urun, oran } (sepete indirimli / ücretsiz ürün; ürün sepetteyse 1 adedine), musteri.tur 'segment' + segmentler:[id]
 
 const ANAHTAR = 'kampanyalar';
@@ -64,6 +66,12 @@ async function etki(env, c, ctx, kupon) {
     if (!U.length) return { hata: 'Sepetinizde bu kampanyaya dahil ürün yok.' };
     if (c.tur === 'yuzde') tutar = taban * katliDeger(c, taban) / 100;
     else if (c.tur === 'tutar') tutar = Math.min(katliDeger(c, taban), taban);
+    else if (c.tur === 'adet') { const A = c.adet || {}, Kd = [...(A.kademeler || [])].filter((k) => +k.adet > 0 && +k.deger > 0).sort((a, b) => a.adet - b.adet);
+      const kad = (n) => { let d = 0; Kd.forEach((k) => { if (n >= +k.adet) d = +k.deger; }); return d; };
+      const sat = (y, d) => (A.deger === 'tutar' ? Math.min(d, y.birim) * y.adet : y.birim * y.adet * Math.min(d, 100) / 100);
+      if (A.hesap === 'toplam') { const n = U.reduce((t, y) => t + (+y.adet || 0), 0), d = kad(n); if (d) U.forEach((y) => { tutar += sat(y, d); }); }
+      else { const G = {}; U.forEach((y) => { (G[y.slug] = G[y.slug] || []).push(y); }); Object.values(G).forEach((L) => { const d = kad(L.reduce((t, y) => t + (+y.adet || 0), 0)); if (d) L.forEach((y) => { tutar += sat(y, d); }); }); }
+      if (!tutar) { const ilk = Kd[0]; return { hata: ilk ? (A.hesap === 'toplam' ? 'Bu kampanya kapsamdaki ürünlerden toplam ' : 'Bu kampanya aynı üründen ') + ilk.adet + ' adet ve üzeri alımda geçerli.' : 'Bu kampanya sepetinize uygulanamadı.' }; } }
     else if (c.tur === 'xaly') { const x = c.xaly || {}, al = Math.max(1, +x.al || 1), kz = Math.max(1, +x.kazan || 1), or = Math.min(100, Math.max(1, +x.oran || 100));
       const B = []; U.forEach((y) => { for (let i = 0; i < Math.min(+y.adet, 200); i++) B.push(y.birim); }); B.sort((a, b) => b - a);
       for (let i = 0; i + al + kz <= B.length; i += al + kz) for (let j = 0; j < kz; j++) tutar += B[i + al + j] * or / 100;
@@ -79,17 +87,22 @@ async function etki(env, c, ctx, kupon) {
 // haric: çapraz satış teklifiyle zaten indirimli eklenen satır (kampanya indirimi ona ikinci kez uygulanmaz)
 export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod, haric }) {
   const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false };
-  if (!L.length || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
+  const by = uye && kalemler.length ? await bayiHesap(env, uye, kalemler, ara) : null; // Uygulamalar › Bayi / toptan fiyat
+  if (by && by.hata) out.bayi_hata = by.hata;
+  if (by && !by.birlesir) { if (kod) out.kupon_hata = 'Bayi fiyatıyla verilen siparişlerde kupon ve kampanya kullanılamaz.'; if (by.tutar > 0) { out.uygulanan = [by]; out.indirim = yuv(Math.min(ara, by.tutar)); } out.bayi = true; out.bayiTek = true; return out; }
+  if ((!L.length && !by) || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
   const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye, BASE, haric: haric || null };
   let kodR = null;
   if (kod) { const kp = await kampanyaKuponu(env, kod), c = kp && L.find((x) => x.id === kp.kampanya);
     if (!c) out.kupon_hata = 'Kupon kodu geçersiz.'; else { const r = await etki(env, c, ctx, kp); if (r.hata) out.kupon_hata = r.hata; else { kodR = r; out.kupon_ok = true; } } }
-  const oto = []; for (const c of L.filter((x) => x.tip !== 'kod')) { const r = await etki(env, c, ctx, null); if (!r.hata) oto.push(r); }
+  const adetAcik = (await appAyar(env, 'adet')).aktif !== false; // Uygulamalar › Adede göre indirim kapalıysa bu tür uygulanmaz
+  const oto = []; for (const c of L.filter((x) => x.tip !== 'kod' && (adetAcik || x.tur !== 'adet'))) { const r = await etki(env, c, ctx, null); if (!r.hata) oto.push(r); }
   const deger = (r) => r.tutar + (r.kargo ? +kargo || 0 : 0); oto.sort((a, b) => deger(b) - deger(a));
   // Kuponla girilen kampanya önce; diğerleri yalnız ikisi de "birleştirilebilir" ise eklenir
   const S = kodR ? [kodR] : oto.length ? [oto.shift()] : [];
   if (S.length && S[0].birlesir) oto.forEach((r) => { if (r.birlesir && !S.some((z) => z.id === r.id)) S.push(r); });
   out.oneriler = S.filter((r) => r.oneri).map((r) => ({ kampanya: r.baslik, ...r.oneri }));
+  if (by && by.tutar > 0) { S.push(by); out.bayi = true; }
   out.uygulanan = S; out.kargoBedava = S.some((r) => r.kargo); out.indirim = yuv(Math.min(ara, S.reduce((s, r) => s + r.tutar, 0)));
   return out;
 }
@@ -117,7 +130,7 @@ export async function kampanyaOnizle(req, env, BASE, j, uye, birimFiyat) {
   const ara = yuv(kalemler.reduce((s, x) => s + x.birim * x.adet, 0));
   const tkl = v.teklif ? await teklifIndirimi(env, v, kalemler, BASE) : null;
   const r = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo: +v.kargo || 0, eposta: temiz(v.eposta, 160), uye, kod: v.kupon, haric: tkl ? tkl.kayit.urun : null });
-  return j({ indirim: r.indirim, kargo_bedava: r.kargoBedava, satirlar: r.uygulanan.map((x) => ({ baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })), kupon_hata: r.kupon_hata, kupon_ok: r.kupon_ok, hediye_oneri: (r.oneriler || []).map((x) => { const u = urunDisa(x.urun, BASE, K); if (!u || !u.active) return null; const vv = (u.variants || []).find((y) => y.in_stock) || null; return vv ? { kampanya: x.kampanya, urun: x.urun, ad: u.name, gorsel: u.image || '', oran: x.oran, secenek: u.variants.length > 1 ? vv.variant_name : null, fiyat: vv.price } : null; }).filter(Boolean) });
+  return j({ indirim: r.indirim, kargo_bedava: r.kargoBedava, satirlar: r.uygulanan.map((x) => ({ baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })), kupon_hata: r.kupon_hata || (r.bayiTek && v.kupon ? 'Bayi fiyatıyla verilen siparişlerde kupon kullanılamaz.' : null), kupon_ok: r.kupon_ok, bayi_hata: r.bayi_hata || null, bayi: !!r.bayi, hediye_oneri: (r.oneriler || []).map((x) => { const u = urunDisa(x.urun, BASE, K); if (!u || !u.active) return null; const vv = (u.variants || []).find((y) => y.in_stock) || null; return vv ? { kampanya: x.kampanya, urun: x.urun, ad: u.name, gorsel: u.image || '', oran: x.oran, secenek: u.variants.length > 1 ? vv.variant_name : null, fiyat: vv.price } : null; }).filter(Boolean) });
 }
 
 // ---------- Panel API: /campaigns, /campaigns/:id, /campaign-coupons ----------
@@ -126,11 +139,12 @@ function al(v, eski) {
   const c = { ...(eski || {}) }, H = (m) => ({ hata: m });
   if (!eski) { c.tip = v.tip === 'kod' ? 'kod' : 'otomatik'; c.kullanim = 0; c.kuponlar = []; c.olusturma = new Date().toISOString(); }
   if (v.baslik != null) c.baslik = temiz(v.baslik, 100); if (!c.baslik) return H('Kampanya başlığını yazın.');
-  if (v.tur != null) c.tur = ['yuzde', 'tutar', 'kargo', 'xaly', 'hediye'].includes(v.tur) ? v.tur : 'yuzde';
+  if (v.tur != null) c.tur = ['yuzde', 'tutar', 'kargo', 'xaly', 'hediye', 'adet'].includes(v.tur) ? v.tur : 'yuzde';
   if (v.hediye !== undefined) c.hediye = v.hediye && v.hediye.urun ? { urun: temiz(v.hediye.urun, 120).split('|')[0], oran: Math.min(100, Math.max(1, +String(v.hediye.oran).replace(',', '.') || 100)) } : null;
   if (v.not !== undefined) c.not = temiz(v.not, 500);
   if (v.oran != null) c.oran = yuv(String(v.oran).replace(',', '.'));
   if (v.katli !== undefined) c.katli = Array.isArray(v.katli) && v.katli.length ? v.katli.slice(0, 10).map((x) => ({ esik: yuv(String(x.esik).replace(',', '.')), deger: yuv(String(x.deger).replace(',', '.')) })).filter((x) => x.esik >= 0 && x.deger > 0) : null;
+  if (v.adet != null) c.adet = { hesap: v.adet.hesap === 'toplam' ? 'toplam' : 'urun', deger: v.adet.deger === 'tutar' ? 'tutar' : 'yuzde', kademeler: (Array.isArray(v.adet.kademeler) ? v.adet.kademeler : []).slice(0, 10).map((k) => ({ adet: Math.max(1, parseInt(k.adet, 10) || 0), deger: Math.max(0, Math.min(v.adet.deger === 'tutar' ? 1e6 : 100, +String(k.deger).replace(',', '.') || 0)) })).filter((k) => k.adet > 0 && k.deger > 0) };
   if (v.xaly != null) c.xaly = { al: Math.max(1, parseInt(v.xaly.al, 10) || 1), kazan: Math.max(1, parseInt(v.xaly.kazan, 10) || 1), oran: Math.min(100, Math.max(1, +v.xaly.oran || 100)) };
   for (const k of ['ekKargo', 'indirimliDahil', 'birlesir', 'aktif']) if (v[k] != null) c[k] = !!v[k];
   if (v.kapsam != null) c.kapsam = { tur: v.kapsam.tur === 'belirli' ? 'belirli' : 'tum', urunler: (v.kapsam.urunler || []).map((x) => temiz(x, 120)).slice(0, 300), kategoriler: (v.kapsam.kategoriler || []).map((x) => temiz(x, 80)).slice(0, 100) };
@@ -146,6 +160,7 @@ function al(v, eski) {
   if (c.tur === 'yuzde' && !c.katli && !(c.oran > 0 && c.oran <= 100)) return H('İndirim oranı %1 ile %100 arasında olmalı.');
   if (c.tur === 'tutar' && !c.katli && !(c.oran > 0)) return H('İndirim tutarını yazın.');
   if (c.tur === 'hediye' && !(c.hediye && c.hediye.urun)) return H('Sepete eklenecek ürünü seçin.');
+  if (c.tur === 'adet' && !(c.adet && c.adet.kademeler && c.adet.kademeler.length)) return H('En az bir adet kademesi girin (ör. 10 adet ve üzeri %5).');
   if (c.musteri && c.musteri.tur === 'segment' && !c.musteri.segmentler.length) return H('En az bir müşteri segmenti seçin.');
   if (c.aktif == null) c.aktif = true;
   return { c };
@@ -184,6 +199,8 @@ export async function kampanyaApi(req, env, p, j) {
 // Site: GET /api/sayac → süren ve sayacı açık kampanyalar (yalnız gösterim için gereken alanlar)
 let SAY = null, SAY_T = 0;
 export async function sayacListe(env) { if (SAY && Date.now() - SAY_T < 60e3) return SAY; const t = Date.now(); SAY = (await kampanyalar(env)).filter((c) => c.aktif !== false && c.sayac && c.sayac.aktif && c.bitis && tarihteMi(c, t)).map((c) => ({ id: c.id, baslik: c.baslik, bitis: c.bitis, s: c.sayac, kapsam: c.kapsam || { tur: 'tum' } })); SAY_T = Date.now(); return SAY; }
+// Ürün sayfası bilgi kutusu için: otomatik, yürürlükteki "adede göre" kampanyalar
+export async function adetListe(env) { const t = Date.now(); return (await kampanyalar(env)).filter((c) => c.aktif !== false && c.tip !== 'kod' && c.tur === 'adet' && c.adet && (c.adet.kademeler || []).length && tarihteMi(c, t)).map((c) => ({ baslik: c.baslik, a: c.adet, kapsam: c.kapsam || { tur: 'tum' }, uye: !!(c.musteri && c.musteri.sadeceUye), ozel: !!(c.musteri && c.musteri.tur && c.musteri.tur !== 'hepsi') })).filter((c) => !c.ozel); }
 export const SAYAC_JS = `(function(){fetch('/api/sayac').then(function(r){return r.json()}).then(function(d){var L=(d&&d.data)||[];if(!L.length)return;
 var es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]})};
 var st=document.createElement('style');st.textContent='.teSy{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14px;font-weight:600;line-height:1.3}.teSy .t{display:flex;gap:5px}.teSy .t span{display:grid;place-items:center;min-width:42px;padding:4px 6px;border-radius:8px;background:rgba(255,255,255,.18);font-variant-numeric:tabular-nums;font-size:16px;font-weight:800;line-height:1.1}.teSy .t small{display:block;font-size:10px;font-weight:600;opacity:.85}.teSy.sade{background:none!important;padding:6px 0;justify-content:flex-start}.teSy.sade .t span{background:rgba(0,0,0,.06)}.teSyB{margin:0;border-radius:0;padding:7px 12px;font-size:13.5px}.teSyB .t span{min-width:34px;font-size:14px;padding:2px 5px}';document.head.appendChild(st);
@@ -195,4 +212,12 @@ var yer=[];L.forEach(function(c){var y=c.s.yerler||[];if(y.indexOf('serit')>=0&&
  if(sepet&&y.indexOf('sepet')>=0&&!document.querySelector('main .teSy:not(.teSyB)')){var h=document.querySelector('main h1');if(h){var z=kutu(c),t=h.parentNode&&/ptitle|flex/.test(h.parentNode.className+' '+getComputedStyle(h.parentNode).display)?h.parentNode:h;t.parentNode.insertBefore(z,t.nextSibling);yer.push(z)}}
  if(!urun&&!sepet&&kat&&y.indexOf('kategori')>=0&&!document.querySelector('main .teSy:not(.teSyB)')){var h2=document.querySelector('main h1');if(h2){var w=kutu(c);h2.parentNode.insertBefore(w,h2.nextSibling);yer.push(w)}}});
 var p2=function(n){return String(n).padStart(2,'0')},tik=function(){yer.forEach(function(e){var t=e.querySelector('.t'),k=Math.max(0,Date.parse(t.getAttribute('data-b'))-Date.now());if(!k){e.remove();return}var g=Math.floor(k/864e5),s=Math.floor(k/36e5)%24,d=Math.floor(k/6e4)%60,sn=Math.floor(k/1e3)%60;
- t.innerHTML=(g?'<span>'+g+'<small>gün</small></span>':'')+'<span>'+p2(s)+'<small>saat</small></span><span>'+p2(d)+'<small>dk</small></span><span>'+p2(sn)+'<small>sn</small></span>'})};tik();setInterval(tik,1000)}).catch(function(){})})();`;
+ t.innerHTML=(g?'<span>'+g+'<small>gün</small></span>':'')+'<span>'+p2(s)+'<small>saat</small></span><span>'+p2(d)+'<small>dk</small></span><span>'+p2(sn)+'<small>sn</small></span>'})};tik();setInterval(tik,1000)}).catch(function(){})})();
+(function(){if(!document.querySelector('.buy .price'))return;fetch('/api/sayac').then(function(r){return r.json()}).then(function(d){var L=(d&&d.adet)||[];if(!L.length)return;
+var yol=decodeURIComponent(location.pathname),sl=String(new URLSearchParams(location.search).get('u')||yol.slice(1)).split('|')[0],C=(window.CANLI||{})[sl]||{};
+var kapsar=function(c){var k=c.kapsam||{};if(k.tur!=='belirli')return true;if((k.urunler||[]).some(function(u){return String(u).split('|')[0]===sl}))return true;var kt=[C.kategori].concat(C.alt||[]).filter(Boolean).map(function(x){return String(x).toLowerCase()});return (k.kategoriler||[]).some(function(x){return kt.indexOf(String(x).toLowerCase())>=0})};
+var es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]})};
+var c=L.filter(kapsar)[0];if(!c)return;var K=(c.a.kademeler||[]).slice().sort(function(a,b){return a.adet-b.adet}),tl=c.a.deger==='tutar';
+var st=document.createElement('style');st.textContent='.teAd{border:1px solid #cfe8d6;background:#f3faf5;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:13.5px;line-height:1.4}.teAd b{display:block;margin-bottom:6px;color:#1d6b34}.teAd ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.teAd li{background:#fff;border:1px solid #cfe8d6;border-radius:999px;padding:3px 10px;font-weight:600}.teAd small{display:block;margin-top:6px;color:#5f6b62}';document.head.appendChild(st);
+var box=document.createElement('div');box.className='teAd';box.innerHTML='<b>'+es(c.baslik||'Adede göre indirim')+'</b><ul>'+K.map(function(k){return '<li>'+k.adet+'+ adet: '+(tl?String(k.deger).replace('.',',')+' TL/adet':'%'+String(k.deger).replace('.',','))+'</li>'}).join('')+'</ul><small>'+(c.a.hesap==='toplam'?'Kampanyadaki ürünlerin toplam adedine göre; ':'Aynı üründen alınan adede göre; ')+'indirim ödeme sayfasında uygulanır.'+(c.uye?' Yalnız üyeler için.':'')+'</small>';
+var p=document.querySelector('.buy .price');(p.parentElement||p).insertAdjacentElement('afterend',box)})['catch'](function(){})})();`;

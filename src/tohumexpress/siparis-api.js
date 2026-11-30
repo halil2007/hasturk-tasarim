@@ -66,6 +66,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const tkl = await teklifIndirimi(env, v, kalemler, BASE); // çapraz satış teklifi (yalnız 1 adede); bu satıra kampanya indirimi uygulanmaz
   const kmp = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye: await uyeOturum(req, env), kod: kmpKod, haric: tkl ? tkl.kayit.urun : null });
   if (kmpKod && kmp.kupon_hata) return j({ hata: kmp.kupon_hata }, 422);
+  if (kmp.bayi_hata) return j({ hata: kmp.bayi_hata }, 422);
+  if (kmp.bayiTek && v.kupon) return j({ hata: 'Bayi fiyatıyla verilen siparişlerde kupon kullanılamaz.' }, 422);
   if (kmp.kargoBedava) kargo = 0;
   // Kupon (müşterinin e-postasına özel) ve mağaza puanı (yalnız giriş yapmış üye, kendi cüzdanı); tutarlar sunucuda hesaplanır
   const uye = v.puan_kullan ? await uyeOturum(req, env) : null;

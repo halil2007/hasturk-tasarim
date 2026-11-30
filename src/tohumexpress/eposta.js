@@ -8,6 +8,10 @@ import { connect } from 'cloudflare:sockets';
 const AYAR = 'ayar:eposta', GUNLUK = 'eposta:gunluk', SITE = 'https://tohumexpress.com';
 const LOGO = 'https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp';
 export const OLAYLAR = {
+  soru_yeni: 'Mağazaya "Yeni ürün sorusu" bildirimi (Ürün soru-cevap)',
+  soru_cevap: 'Müşteriye "Sorunuz yanıtlandı" e-postası (Ürün soru-cevap)',
+  bayi_basvuru: 'Mağazaya "Yeni bayi başvurusu" bildirimi',
+  bayi_onay: 'Müşteriye "Bayi başvurunuz onaylandı" e-postası',
   musteri_siparis: 'Müşteriye "Siparişiniz alındı" e-postası',
   musteri_kargo: 'Müşteriye "Siparişiniz kargoya verildi" e-postası (takip numarasıyla)',
   musteri_teslim: 'Müşteriye "Siparişiniz teslim edildi" e-postası (ürünleri değerlendirme bağlantısıyla)',
@@ -297,13 +301,44 @@ ${dugme(SITE + '/hesabim', 'Hesabıma git')}
   },
   puan(v) {
     const ad = esc(String(v.ad || '').split(' ')[0]);
-    const gir = v.tip === 'sadakat' ? `#${esc(v.no)} numaralı siparişiniz teslim edildi, bizi tercih ettiğiniz için teşekkür ederiz. Siparişinizin %${esc(v.oran)}'si kadar` : `Yorumunuz yayınlandı, teşekkür ederiz. ${esc(v.neden || '')}`;
+    const gir = v.tip === 'davet' ? `Davet ettiğiniz arkadaşınızın ilk siparişi teslim edildi, teşekkür ederiz. Davet ödülü olarak` : v.tip === 'sadakat' ? `#${esc(v.no)} numaralı siparişiniz teslim edildi, bizi tercih ettiğiniz için teşekkür ederiz. Siparişinizin %${esc(v.oran)}'si kadar` : `Yorumunuz yayınlandı, teşekkür ederiz. ${esc(v.neden || '')}`;
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">${tl(v.tutar)} mağaza puanı kazandınız</h1>
 <p style="margin:0 0 6px">Merhaba ${ad},</p>
 <p style="margin:0">${gir} hesabınıza <b>${tl(v.tutar)}</b> mağaza puanı tanımlandı. Güncel puanınız: <b>${tl(v.bakiye)}</b>.</p>
 <p style="margin:12px 0 0">Puanınızı bir sonraki siparişinizde, hesabınıza giriş yaptıktan sonra ödeme sayfasında "Mağaza puanımı kullan" seçeneğiyle kullanabilirsiniz. Hesabınız yoksa bu e-posta adresiyle üye olmanız yeterli.</p>
 ${dugme(SITE + '/hesabim', 'Puanımı gör')}`;
     return { konu: 'Hesabınıza ' + tl(v.tutar) + ' mağaza puanı tanımlandı', html: kabuk('Mağaza puanı', govde) };
+  },
+  soru_yeni(v) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Yeni ürün sorusu</h1>
+<p style="margin:0 0 6px"><b>${esc(v.urun_ad || v.slug)}</b></p>
+<p style="margin:0 0 12px;padding:12px 14px;background:#f4f6f3;border-radius:10px">${esc(v.soru)}</p>
+<p style="margin:0;font-size:14px;color:#4a5560">${esc(v.ad || 'Ad belirtilmedi')}${v.eposta ? ' · ' + esc(v.eposta) : ''}${v.tel ? ' · ' + esc(v.tel) : ''}</p>
+${dugme(SITE + '/yonetim#soru-cevap', 'Panelde yanıtla')}`;
+    return { konu: 'Yeni ürün sorusu: ' + String(v.urun_ad || v.slug).slice(0, 60), html: kabuk('Ürün sorusu', govde), yanit: v.eposta || undefined };
+  },
+  soru_cevap(v) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Sorunuz yanıtlandı</h1>
+<p style="margin:0 0 6px">Merhaba ${esc(String(v.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 12px"><b>${esc(v.urun_ad || '')}</b> hakkında sorduğunuz soruyu yanıtladık.</p>
+<p style="margin:0 0 4px;font-size:13px;color:#66725f">Sorunuz</p><p style="margin:0 0 12px;padding:12px 14px;background:#f4f6f3;border-radius:10px">${esc(v.soru)}</p>
+<p style="margin:0 0 4px;font-size:13px;color:#66725f">Yanıtımız</p><p style="margin:0 0 4px;padding:12px 14px;background:#ecf7ef;border-radius:10px">${esc(v.cevap).replace(/\n/g, '<br>')}</p>
+${dugme(SITE + '/' + encodeURI(v.slug || ''), 'Ürünü görüntüle')}`;
+    return { konu: 'Sorunuz yanıtlandı: ' + String(v.urun_ad || '').slice(0, 60), html: kabuk('Sorunuz yanıtlandı', govde) };
+  },
+  bayi_basvuru(v) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Yeni bayi başvurusu</h1>
+<p style="margin:0">${esc(v.firma)} · ${esc(v.ad)} · ${esc(v.eposta)} · ${esc(v.tel || '')} · ${esc(v.il || '')}</p>${v.not ? `<p style="margin:10px 0 0;padding:12px 14px;background:#f4f6f3;border-radius:10px">${esc(v.not)}</p>` : ''}
+${dugme(SITE + '/yonetim#bayi', 'Başvuruyu incele')}`;
+    return { konu: 'Yeni bayi başvurusu: ' + String(v.firma || '').slice(0, 60), html: kabuk('Bayi başvurusu', govde), yanit: v.eposta || undefined };
+  },
+  bayi_onay(v) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Bayi hesabınız açıldı</h1>
+<p style="margin:0 0 6px">Merhaba ${esc(String(v.ad || '').split(' ')[0])},</p>
+<p style="margin:0">${esc(v.firma || '')} için bayi başvurunuz onaylandı. Bu e-posta adresiyle giriş yaptığınızda ürün sayfalarında bayi fiyatınızı görürsünüz; indiriminiz ödeme sayfasında uygulanır.${+v.min ? ` Bayi siparişlerinde en az sipariş tutarı ${tl(v.min)}'dir.` : ''}</p>
+<p style="margin:12px 0 0;font-size:14px;color:#4a5560">Hesabınız yoksa bu e-posta adresiyle üye olmanız yeterlidir.</p>
+${dugme(SITE + '/giris', 'Giriş yap')}`;
+    return { konu: 'Bayi hesabınız açıldı', html: kabuk('Bayi hesabı', govde) };
   },
   kupon(v) {
     const son = new Date(v.son).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -345,7 +380,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok', 'stok_tahmin'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri

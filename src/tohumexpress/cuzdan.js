@@ -100,6 +100,7 @@ export async function teslimSonrasi(env, o) {
     const tutar = yuv(Math.max(0, (+o.ara_toplam || 0) - (+o.indirim || 0) - (+o.puan_kullanilan || 0)) * kalanOran(o)), puan = yuv(tutar * a.oran / 100);
     if (puan > 0) { const once = (await cuzdan(env, e)).hareket.some((h) => h.ref === 'sadakat:' + o.no); const c = await cuzdanHareket(env, e, puan, 'Sipariş ' + o.no + ' için %' + a.oran + ' sadakat puanı', 'sadakat:' + o.no);
       if (c && !once) await puanEposta(env, { tip: 'sadakat', eposta: e, ad: o.musteri.ad, no: o.no, oran: a.oran, tutar: puan, bakiye: c.bakiye }); }
+    try { const { davetOdul } = await import('./uygulama-ek.js'); await davetOdul(env, o); } catch (x) {} // Arkadaşını getir: getirene ödül
     const L = (await env.SIPARIS.get('kupon-bekleyen', 'json')) || [];
     if (!L.some((x) => x.no === o.no)) { L.push({ no: o.no, t: new Date().toISOString() }); await env.SIPARIS.put('kupon-bekleyen', JSON.stringify(L.slice(-2000))); }
   } catch (e) {}
@@ -108,6 +109,7 @@ export async function teslimSonrasi(env, o) {
 // Bakiye yetmezse (puan harcanmışsa) bakiye kadarı düşülür.
 export async function puanGeriAl(env, o) {
   try {
+    try { const { davetGeriAl } = await import('./uygulama-ek.js'); await davetGeriAl(env, o); } catch (x) {} // davet ödülü
     const e = ep(o.musteri && o.musteri.eposta); if (!e) return null;
     const c0 = await cuzdan(env, e), H = c0.hareket, L = [];
     const kaz = H.find((h) => h.ref === 'sadakat:' + o.no);
@@ -202,6 +204,7 @@ export const indirimTutari = (k, ara) => k.genel && k.tip === 'kargo' ? (ara < A
 const tlY = (n) => (+n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL';
 async function genelKuponDogrula(env, k, eposta, ara) {
   const simdi = Date.now(), e = ep(eposta);
+  if (k.davet) { const { davetKontrol } = await import('./uygulama-ek.js'); const r = await davetKontrol(env, k, e, ara); if (r.hata) return r; k = r.k; } // Uygulamalar › Arkadaşını getir
   if (!k.aktif) return { hata: 'Bu kupon şu an geçerli değil.' };
   if (k.baslangic && Date.parse(k.baslangic) > simdi) return { hata: 'Bu kupon ' + new Date(k.baslangic).toLocaleDateString('tr-TR') + ' tarihinde başlıyor.' };
   if (k.son && Date.parse(k.son) < simdi) return { hata: 'Bu kuponun süresi dolmuş.' };
