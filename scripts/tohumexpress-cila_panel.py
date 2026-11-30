@@ -16,6 +16,7 @@ CSS = '''<style>/* CILA_PANEL */
 #stL td:first-child,#stL th:first-child{min-width:220px}#stL td{vertical-align:middle}
 .ayGeri{padding:10px 0!important;margin:-6px 0 4px!important;min-height:40px}
 table.t td,table.t th{font-variant-numeric:tabular-nums}
+body{overflow-x:clip}.app,main{min-width:0;max-width:100%}.kSec4+div,.kSec4+label,.kSec4+.f,.kSec4+[id]{margin-top:14px}.kSec4{margin-bottom:4px}
 .nav a .bd.o{background:#b45309!important}.months span.t{background:#3f7d1f!important}:root{--muted:#56627a}
 label.f[hidden],.f[hidden],section [hidden]:not(.modal){display:none!important}#onGw span input{min-width:0;width:auto!important;flex:1 1 0}
 @media(max-width:860px){.k2Ust .sg{justify-content:flex-end}.k2Ust .sg .btn{flex:0 0 auto;min-width:96px;justify-content:center}}

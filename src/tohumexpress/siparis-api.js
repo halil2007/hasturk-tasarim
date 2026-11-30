@@ -1,4 +1,5 @@
 // Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
+import { magazaAyar } from './magaza.js';
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
 import { pzKaynak } from './pazarlama.js';
@@ -57,7 +58,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     if (!on && b.stock != null && topAdet > b.stock) return j({ hata: `Bu üründen stokta ${b.stock} adet var: ` + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') + '. Lütfen sepetinizdeki adedi azaltın.' }, 409);
     kalemler.push({ gorsel: b.image || null, anahtar: String(x[0]).split('~')[0].slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') + (kis && kis.ozet ? ' (' + kis.ozet + ')' : ''), birim: yuvarla(b.price + (kis ? kis.ek : 0)), onsiparis: on ? { gonderim: on.metin, anahtar: on.anahtar } : undefined, kisisel: kis && kis.satir.length ? kis.satir : undefined, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
-  const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)); let kargo = ara >= ESIK ? 0 : KARGO;
+  const MZ = await magazaAyar(env); // Ayarlar › Kargo: ücretsiz kargo eşiği ve ücreti
+  const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)); let kargo = ara >= MZ.esik ? 0 : MZ.kargo;
   // Kampanyalar (otomatik indirimler ve kampanyaya bağlı kupon kodu); eski müşteriye özel / genel kuponlar cuzdan.js'te
   const hk = v.kupon ? await hediyeKarti(env, v.kupon) : null; if (hk && hk.hata) return j({ hata: hk.hata }, 422); if (hk) v = { ...v, kupon: '' }; // hediye kartı
   const kmpKod = v.kupon && (await kampanyaKuponu(env, v.kupon)) ? v.kupon : null; if (kmpKod) v = { ...v, kupon: '' };
@@ -166,7 +168,7 @@ async function manuelSiparis(req, env, BASE, j, ctx) {
     kalemler.push({ gorsel: b.image || null, anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: bf, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
   const ara = yuvarla(kalemler.reduce((s, x) => s + x.birim * x.adet, 0)), indirim = Math.min(ara, Math.max(0, yuvarla(+v.indirim || 0)));
-  const kargo = teslim !== 'kargo' ? 0 : v.kargo === 'auto' || v.kargo === undefined ? (ara - indirim >= ESIK ? 0 : KARGO) : Math.max(0, yuvarla(+v.kargo || 0));
+  const kargo = teslim !== 'kargo' ? 0 : v.kargo === 'auto' || v.kargo === undefined ? (ara - indirim >= (await magazaAyar(env)).esik ? 0 : (await magazaAyar(env)).kargo) : Math.max(0, yuvarla(+v.kargo || 0));
   const [odeme, durum0] = ODEME[v.odeme] || ODEME.eft, durum = teslim === 'elden' && v.odeme === 'odendi' ? 'teslim_edildi' : durum0;
   const taban = parseInt(await env.SIPARIS.get('sayac'), 10) || 10500;
   let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;

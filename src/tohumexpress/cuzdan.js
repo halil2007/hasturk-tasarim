@@ -1,3 +1,4 @@
+import { AKTIF } from './magaza.js';
 import { hediyeKarti, hediyeIade } from './siparis-ek.js';
 // Mağaza puanı (cüzdan) ve müşteriye özel kuponlar.
 //  • Yorum ödülü: üyenin teslim edilmiş siparişine yazdığı yorum panelden onaylanınca sipariş başına bir kez (varsayılan 50 TL).
@@ -167,7 +168,7 @@ export async function indirimOnizle(req, env, j, uye) {
 // KV "kupon:<KOD>" { genel: true, kod, tip: 'yuzde'|'tutar', deger, min_tutar, baslangic, son, limit, kisi_basi, aktif, aciklama, kullanim, olusturma }
 //    "kupon-k:<KOD>:<eposta>" → sipariş no (kişi başı bir kez), "kupon-genel" [KOD…] (liste)
 // tip 'kargo': ücretsiz kargo kuponu (oyun ödülü) — eşik altı sepette kargo ücreti kadar indirim (siparis-api ESIK/KARGO ile aynı)
-export const indirimTutari = (k, ara) => k.genel && k.tip === 'kargo' ? (ara < 975 ? 110 : 0) : yuv(Math.max(0, Math.min(ara, k.genel ? (k.tip === 'tutar' ? +k.deger : ara * k.deger / 100) : ara * k.oran / 100)));
+export const indirimTutari = (k, ara) => k.genel && k.tip === 'kargo' ? (ara < AKTIF.esik ? AKTIF.kargo : 0) : yuv(Math.max(0, Math.min(ara, k.genel ? (k.tip === 'tutar' ? +k.deger : ara * k.deger / 100) : ara * k.oran / 100)));
 const tlY = (n) => (+n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL';
 async function genelKuponDogrula(env, k, eposta, ara) {
   const simdi = Date.now(), e = ep(eposta);

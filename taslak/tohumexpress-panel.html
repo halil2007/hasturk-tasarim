@@ -611,12 +611,26 @@ a[data-v="otomasyon"]{display:none!important}
 #yK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}#yK .seg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}#yK .seg small{color:var(--muted);font-size:12.5px}#yK .seg b{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
 #stL td:first-child,#stL th:first-child{min-width:220px}#stL td{vertical-align:middle}
 .ayGeri{padding:10px 0!important;margin:-6px 0 4px!important;min-height:40px}
-table.t td,table.t th{font-variant-numeric:tabular-nums}
+table.t td,table.t th{font-variant-numeric:tabular-nums}#v-urunler>.top{display:none}
+body{overflow-x:clip}.app,main{min-width:0;max-width:100%}.kSec4+div,.kSec4+label,.kSec4+.f,.kSec4+[id]{margin-top:14px}.kSec4{margin-bottom:4px}
 .nav a .bd.o{background:#b45309!important}.months span.t{background:#3f7d1f!important}:root{--muted:#56627a}
 label.f[hidden],.f[hidden],section [hidden]:not(.modal){display:none!important}#onGw span input{min-width:0;width:auto!important;flex:1 1 0}
 @media(max-width:860px){.k2Ust .sg{justify-content:flex-end}.k2Ust .sg .btn{flex:0 0 auto;min-width:96px;justify-content:center}}
 @media(max-width:700px){#yK{grid-template-columns:1fr 1fr}#kaL .sw{flex-direction:column;align-items:stretch!important;gap:10px}#kaL .sw>span:last-child{justify-content:flex-start}
  .card .hd{flex-wrap:wrap}}
+</style><style>/* MAGAZA_PANEL */.mgAlt{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mgAlt .kMsj{margin-right:auto}</style><style>/* HBAR_PANEL */
+.hbP{position:fixed;z-index:1200;width:min(380px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px -12px rgba(15,23,42,.28);padding:6px 0;max-height:min(70vh,560px);overflow:auto}
+.hbP[hidden]{display:none}.hbP h4{margin:0;padding:12px 16px 8px;font-size:14px}.hbP .bos{padding:18px 16px 22px;color:var(--muted);font-size:13.5px}
+.hbP a.it{display:flex;gap:12px;align-items:center;padding:10px 16px;color:inherit;text-decoration:none;font-size:13.5px;line-height:1.35}.hbP a.it:hover{background:#f6f7fb}
+.hbP a.it i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:#eef2ff;color:#3730a3}
+.hbP a.it i.o{background:#fff4e5;color:#b45309}.hbP a.it i.r{background:#fef2f2;color:#b42318}.hbP a.it i.g{background:#ecfdf3;color:#067647}
+.hbP a.it b{display:block;font-weight:600}.hbP a.it small{color:var(--muted)}
+.hbP .ys{padding:4px 16px 12px;font-size:13.5px;line-height:1.55;color:#334155;border-bottom:1px solid var(--line);margin-bottom:6px}
+.hbP kbd{font:600 11.5px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#f8fafc}
+.hbP .ks{display:flex;justify-content:space-between;padding:6px 16px;font-size:13px}
+.hbar .ib i.hbS{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:9px;background:#dc2626;color:#fff;font:700 10.5px/17px system-ui;text-align:center;padding:0 4px;font-style:normal}
+.hbar .ib.don svg{animation:hbD .7s linear infinite}@keyframes hbD{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hbar .ib.don svg{animation:none;opacity:.5}}
 </style></head>
 <body>
 <div class="app">
@@ -837,11 +851,11 @@ label.f[hidden],.f[hidden],section [hidden]:not(.modal){display:none!important}#
 
   <!-- ================= ÜRÜNLER ================= -->
   <section id="v-urunler">
-   <div class="top"><h1>Ürünler</h1><div class="r"><a class="btn" href="#urun-excel">Excel ile aktar</a></div></div>
+   <div class="top"><h1>Ürünler</h1></div>
    <div class="pfBar"><!-- FILTRE_PANEL --><label class="pfAra"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pQ" placeholder="Ürün adı, marka, SKU ya da barkod ara" autocomplete="off"><kbd>/</kbd></label>
     <div class="pfW"><button type="button" class="pfB" id="pfB"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtre<span class="pfN" id="pfN" hidden></span><kbd>F</kbd></button><div class="pfM" id="pfM" hidden></div></div>
     
-    <select class="chip" id="pPer"><option value="20">Sayfada 20</option><option value="50" selected>Sayfada 50</option><option value="100">Sayfada 100</option></select><select id="catF" hidden><option value="">Kategori: tümü</option></select></div>
+    <select class="chip" id="pPer" style="margin-left:auto"><option value="20">Sayfada 20</option><option value="50" selected>Sayfada 50</option><option value="100">Sayfada 100</option></select><select id="catF" hidden><option value="">Kategori: tümü</option></select><a class="btn" href="#urun-excel" style="height:42px">Excel ile aktar</a></div>
    <div class="pfE" id="pfE" hidden></div>
    <div class="card" style="padding:0"><table class="t" id="pList"></table></div>
    <div id="pPg" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px"></div>
@@ -3166,13 +3180,12 @@ if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
 // ---------- MENU_GRUP: açılır menü grupları ----------
 (function () {
   const G = [...document.querySelectorAll('#nav .ng')]; if (!G.length) return;
-  let acik = null; try { acik = JSON.parse(localStorage.getItem('pnMenu') || 'null'); } catch (e) {}
-  if (!acik) acik = G.filter((g) => g.dataset.acik === '1').map((g) => g.dataset.g); acik = acik.slice(-2);
+  let acik = []; /* MENU_KAPALI (kullanıcı isteği 30 Kasım 2026): açılışta tüm gruplar kapalı; aynı anda yalnız bir grup açık; sayfa değişince menüye karışılmaz */
   const sakla = () => { try { localStorage.setItem('pnMenu', JSON.stringify(acik)); } catch (e) {} };
   const ciz = (ac) => { let v = (location.hash || '#genel').slice(1).split('/')[0]; v = (window.NAV_ES || {})[v] || v;
-    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`); if (ac && icinde && !acik.includes(g.dataset.g)) { acik.push(g.dataset.g); acik = acik.slice(-2); } g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
+    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`);  g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
   G.forEach((g) => g.querySelector('.nh').addEventListener('click', (e) => { e.preventDefault(); /* SIPSAYFA2: yalnız aç / kapa */
-    const k = g.dataset.g; acik = acik.includes(k) ? acik.filter((x) => x !== k) : [...acik, k].slice(-2); /* MENU3 */ sakla(); ciz(false); }));
+    const k = g.dataset.g; acik = acik.includes(k) ? [] : [k]; sakla(); ciz(false); }));
   addEventListener('hashchange', () => ciz(true)); ciz(true);
 })();
 
@@ -4350,9 +4363,9 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
   { const au = $e('ay-urun'); if (au) { [...au.querySelectorAll('label.f')].forEach((l) => { if (/Az stok uyarısı/.test(l.textContent)) l.outerHTML = '<div class="f">Az stok uyarısı<small class="kN" style="display:block;margin-top:6px">Ayarlar › <a href="#" onclick="ayAc(\'oto\');return false">Otomasyonlar</a> sayfasında</small></div>'; if (/Stok bitince/.test(l.textContent)) l.querySelectorAll('select').forEach((x) => { x.disabled = true; x.style.background = '#f8fafc'; }); }); } }
   document.querySelectorAll('.ay-p .card').forEach((c) => { if (!c.querySelector('.sw,label,input,table,select,button,[id]') && c.textContent.trim().length < 60) c.remove(); });
   // Koda bağlı değerler salt okunur: kargo eşiği, mağaza bilgileri
-  const kargoK = [...document.querySelectorAll('#ay-kargo .card')].find((c) => /Kargo ücreti/.test(c.textContent)); if (kargoK) kargoK.querySelectorAll('.two input').forEach((i) => { i.readOnly = true; i.style.background = '#f8fafc'; });
-  const mg = $e('ay-magaza'); if (mg) { mg.querySelectorAll('input,select').forEach((i) => { i.disabled = true; i.style.background = '#f8fafc'; }); [...mg.querySelectorAll('.card')].forEach((c) => { if (/Logo ve görünüm|Sosyal medya/.test(c.querySelector('h3') ? c.querySelector('h3').textContent : '')) c.remove(); });
-    mg.insertAdjacentHTML('beforeend', '<p class="pzNot">Mağaza adı, iletişim bilgileri, adres ve kargo ücretleri sitenin sayfalarına, e-postalara ve yasal metinlere işlenmiştir; değiştirilmesi gerektiğinde site dosyalarında birlikte güncellenir.</p>'); if (window.yardimDonustur) yardimDonustur(mg.parentNode); }
+  const kargoK = null; /* MAGAZA_PANEL: kargo eşiği artık düzenlenebilir */
+  const mg = $e('ay-magaza'); if (mg) { mg.querySelectorAll('select').forEach((i) => { i.disabled = true; }); [...mg.querySelectorAll('.card')].forEach((c) => { if (/Logo ve görünüm|Sosyal medya/.test(c.querySelector('h3') ? c.querySelector('h3').textContent : '')) c.remove(); });
+    mg.insertAdjacentHTML('beforeend', '<p class="pzNot">Buradaki telefon, WhatsApp, e-posta, adres ve çalışma saatleri sitenin tüm sayfalarında, yasal metinlerde, e-postalarda ve SMS’lerde kullanılır. Kaydettiğiniz an sitede güncellenir.</p>'); if (window.yardimDonustur) yardimDonustur(mg.parentNode); }
   if (kargoK && window.yardimDonustur) { const ay = $e('ay-kargo'); ay.insertAdjacentHTML('beforeend', '<p class="pzNot">Ücretsiz kargo eşiği ve kargo ücreti sepet, ödeme ve sipariş hesabında sabit tanımlıdır (975 TL ve üzeri ücretsiz, altında 110 TL); değişiklik sitenin tüm sayfalarında birlikte yapılır.</p>'); yardimDonustur(ay.parentNode); }
   // Göstermelik "Değişiklikler kaydedilmedi" çubukları
   document.querySelectorAll('.ay-p .savebar, #v-ayarlar .savebar').forEach((x) => x.remove());
@@ -4634,6 +4647,60 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
 
 // URUNSEO_PANEL: Google ürün kategorileri [kimlik, ad, yol]
 window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & Seed Tape"], ["543561", "Soğan ve yumru (çiçek soğanı)", "Home & Garden > Plants > Seeds > Plant & Flower Bulbs"], ["2802", "Tohumlar (genel)", "Home & Garden > Plants > Seeds"], ["543560", "Bahçe bitkileri / fide", "Home & Garden > Plants > Indoor & Outdoor Plants > Landscaping & Garden Plants"], ["543558", "Saksı bitkisi (ev bitkisi)", "Home & Garden > Plants > Indoor & Outdoor Plants > Potted Houseplants"], ["984", "Çiçek", "Home & Garden > Plants > Flowers"], ["1684", "Ağaç / fidan", "Home & Garden > Plants > Trees"], ["505285", "Bitki yetiştirme seti", "Home & Garden > Plants > Plant & Herb Growing Kits"], ["113", "Gübre", "Home & Garden > Lawn & Garden > Gardening > Fertilizers"], ["690", "Kompost", "Home & Garden > Lawn & Garden > Gardening > Composting > Compost"], ["4085", "Kompostlama", "Home & Garden > Lawn & Garden > Gardening > Composting"], ["543678", "Toprak", "Home & Garden > Lawn & Garden > Gardening > Sands & Soils > Soil"], ["1794", "Kum ve toprak", "Home & Garden > Lawn & Garden > Gardening > Sands & Soils"], ["2988", "Malç", "Home & Garden > Lawn & Garden > Gardening > Mulch"], ["721", "Saksı ve yükseltilmiş yatak", "Home & Garden > Lawn & Garden > Gardening > Pots & Planters"], ["500033", "Saksı altlığı", "Home & Garden > Lawn & Garden > Gardening > Garden Pot Saucers & Trays"], ["499962", "Saksı astarı", "Home & Garden > Lawn & Garden > Gardening > Pot & Planter Liners"], ["6428", "Bitki standı", "Home & Garden > Lawn & Garden > Gardening > Plant Stands"], ["499894", "Bitki destek / kafes", "Home & Garden > Lawn & Garden > Gardening > Plant Cages & Supports"], ["693", "Sera", "Home & Garden > Lawn & Garden > Gardening > Greenhouses"], ["3173", "Bahçe aletleri", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools"], ["1967", "İlaçlama pompası / bahçe püskürtücü", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Lawn & Garden Sprayers"], ["3841", "Budama makası", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Pruning Shears"], ["3644", "Bahçe küreği (mala)", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Gardening Trowels"], ["4000", "Çapa / toprak işleme aleti", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Cultivating Tools"], ["2147", "Kürek ve bel", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Shovels & Spades"], ["3388", "Tırmık", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Rakes"], ["3828", "Gübre serpme aleti", "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Spreaders"], ["505326", "Bahçe aleti yedek parçası", "Home & Garden > Lawn & Garden > Gardening > Gardening Tool Accessories"], ["691", "Hastalık kontrolü", "Home & Garden > Lawn & Garden > Gardening > Disease Control"], ["3103", "Yabancı ot ilacı", "Home & Garden > Lawn & Garden > Gardening > Herbicides"], ["2869", "Böcek ilacı (pestisit)", "Home & Garden > Household Supplies > Pest Control > Pesticides"], ["2631", "Haşere tuzağı", "Home & Garden > Household Supplies > Pest Control > Pest Control Traps"], ["2865", "Kovucu", "Home & Garden > Household Supplies > Pest Control > Repellents"], ["3568", "Sulama", "Home & Garden > Lawn & Garden > Watering & Irrigation"], ["2313", "Bahçe hortumu", "Home & Garden > Lawn & Garden > Watering & Irrigation > Garden Hoses"], ["4718", "Hortum bağlantı ve vanaları", "Home & Garden > Lawn & Garden > Watering & Irrigation > Garden Hose Fittings & Valves"], ["4201", "Hortum püskürtme başlığı", "Home & Garden > Lawn & Garden > Watering & Irrigation > Garden Hose Spray Nozzles"], ["7561", "Fıskiye", "Home & Garden > Lawn & Garden > Watering & Irrigation > Sprinklers & Sprinkler Heads"], ["6318", "Sulama kabı", "Home & Garden > Lawn & Garden > Watering & Irrigation > Watering Cans"], ["6381", "Bahçe örtüsü (malç örtüsü)", "Home & Garden > Lawn & Garden > Gardening > Landscape Fabric"], ["2962", "Bahçecilik (genel)", "Home & Garden > Lawn & Garden > Gardening"], ["112", "Tarım (genel)", "Business & Industrial > Agriculture"]];
+
+// ---------- MAGAZA_PANEL ----------
+(function () {
+  const $e = (x) => document.getElementById(x), mg = $e('ay-magaza'), kg = $e('ay-kargo'); if (!mg || !kg) return;
+  const lab = (kok, re) => [...kok.querySelectorAll('label.f')].find((l) => re.test(l.childNodes[0] ? l.childNodes[0].textContent : l.textContent));
+  const ALAN = [[mg, /^Telefon/, 'tel'], [mg, /^WhatsApp/, 'wa'], [mg, /^E-posta/, 'eposta'], [mg, /^Adres/, 'adres'], [mg, /^Çalışma saatleri/, 'calisma'], [kg, /^Ücretsiz kargo eşiği/, 'esik'], [kg, /^Eşik altı kargo ücreti/, 'kargo']];
+  const kur = () => { if ($e('mgKyd')) return true; const I = {};
+    for (const [kok, re, k] of ALAN) { const l = lab(kok, re); if (!l) return false; const i = l.querySelector('input'); i.disabled = false; i.readOnly = false; i.style.background = ''; i.id = 'mg_' + k; I[k] = i; if (k === 'esik' || k === 'kargo') i.inputMode = 'decimal'; }
+    const ad = lab(mg, /^Mağaza adı/); if (ad) { const i = ad.querySelector('input'); i.readOnly = true; i.title = 'Mağaza adı logoda ve marka metinlerinde kullanılır'; }
+    const al = lab(mg, /^Alan adı/); if (al) al.querySelector('input').readOnly = true;
+    const k1 = I.tel.closest('.card'); k1.insertAdjacentHTML('beforeend', '<div class="mgAlt"><span class="kMsj" id="mgM"></span><button class="btn pri" type="button" id="mgKyd">Kaydet</button></div>');
+    const k2 = I.esik.closest('.card'); k2.insertAdjacentHTML('beforeend', '<div class="mgAlt"><span class="kMsj" id="mgM2"></span><button class="btn pri" type="button" id="mgKyd2">Kaydet</button></div>');
+    const yukle = async () => { const d = await sipApi('/settings/store', 'GET'); for (const k of Object.keys(I)) I[k].value = d[k] == null ? '' : String(d[k]); };
+    const kaydet = async (alanlar, m) => { const v = {}; alanlar.forEach((k) => { v[k] = I[k].value; }); $e(m).textContent = 'Kaydediliyor…';
+      try { await sipApi('/settings/store', 'PUT', v); await yukle(); $e(m).innerHTML = '<span style="color:var(--g)">✓ Kaydedildi; sitede güncellendi.</span>'; } catch (x) { $e(m).innerHTML = '<span style="color:var(--red)">' + esc(x.message) + '</span>'; } };
+    $e('mgKyd').onclick = () => kaydet(['tel', 'wa', 'eposta', 'adres', 'calisma'], 'mgM'); $e('mgKyd2').onclick = () => kaydet(['esik', 'kargo'], 'mgM2');
+    yukle().catch(() => {}); return true; };
+  const dene = () => { if (!kur()) setTimeout(dene, 600); }; if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(dene, 500)); else setTimeout(dene, 500);
+})();
+
+// ---------- HBAR_PANEL ----------
+(function () {
+  const hb = document.querySelector('.hbar'); if (!hb) return;
+  const B = (t) => hb.querySelector('.ib[title="' + t + '"]'), by = B('Yenile'), bh = B('Yardım'), bn = B('Bildirimler'); if (!by || !bh || !bn) return;
+  bn.style.position = 'relative'; const nokta = bn.querySelector('i'); if (nokta) nokta.remove();
+  const pan = document.createElement('div'); pan.className = 'hbP'; pan.hidden = true; pan.setAttribute('role', 'dialog'); document.body.appendChild(pan); let kim = null;
+  const ac = (btn, html) => { if (!pan.hidden && kim === btn) { pan.hidden = true; kim = null; return; } pan.innerHTML = html; const r = btn.getBoundingClientRect(); pan.style.top = Math.round(r.bottom + 8) + 'px'; pan.style.right = Math.max(12, Math.round(innerWidth - r.right - 4)) + 'px'; pan.hidden = false; kim = btn; };
+  document.addEventListener('click', (e) => { if (!pan.hidden && !pan.contains(e.target) && !e.target.closest('.hbar .ib')) { pan.hidden = true; kim = null; } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pan.hidden) { pan.hidden = true; kim = null; } });
+  addEventListener('hashchange', () => { pan.hidden = true; kim = null; });
+  pan.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) { pan.hidden = true; kim = null; } });
+  // Yenile
+  by.addEventListener('click', () => { by.classList.add('don'); by.disabled = true; try { sessionStorage.setItem('pnYenileY', String(scrollY)); } catch (e) {} setTimeout(() => location.reload(), 150); });
+  try { const y = +sessionStorage.getItem('pnYenileY'); if (y) { sessionStorage.removeItem('pnYenileY'); addEventListener('load', () => setTimeout(() => scrollTo(0, y), 400)); } } catch (e) {}
+  // Yardım
+  bh.addEventListener('click', () => { const sec = document.querySelector('.views > section.on'), y = (sec && sec.dataset.yardim) || '', bas = (document.getElementById('pTitle') || {}).textContent || 'Bu sayfa';
+    ac(bh, `<h4>${esc(bas)}</h4>${y ? `<div class="ys">${y}</div>` : '<div class="ys">Bu sayfanın ayrı bir açıklaması yok. Alanların yanındaki <b>?</b> işaretleri ayrıntı verir.</div>'}
+      <h4>Kısayollar</h4><div class="ks"><span>Ürünlerde arama</span><kbd>/</kbd></div><div class="ks"><span>Ürünlerde filtre</span><kbd>F</kbd></div><div class="ks"><span>Açık pencereyi kapat</span><kbd>Esc</kbd></div>
+      <h4>Hızlı geçiş</h4><a class="it" href="#siparisler"><i>S</i><span><b>Siparişler</b><small>Yeni ve hazırlanacak siparişler</small></span></a><a class="it" href="#urunler"><i class="g">Ü</i><span><b>Ürünler</b><small>Fiyat, stok, ürün ekleme</small></span></a><a class="it" href="#ayarlar"><i class="o">A</i><span><b>Ayarlar</b><small>Mağaza, kargo, ödeme, e-posta, SMS</small></span></a>`); });
+  // Bildirimler
+  let BL = [];
+  const topla = async () => { const L = []; const S = (window.GERCEK && GERCEK.siparisler) || [], gun = Date.now() - 864e5;
+    const yeni = S.filter((o) => o.status === 'yeni' || o.status === 'odendi'), ob = S.filter((o) => o.status === 'odeme_bekleniyor'), son = S.filter((o) => Date.parse(o.created_at) > gun);
+    if (yeni.length) L.push(['#siparisler', '', yeni.length, 'Hazırlanacak sipariş', son.length ? 'Son 24 saatte ' + son.length + ' sipariş' : 'İşleme almayı bekliyor']);
+    if (ob.length) L.push(['#siparisler', 'o', ob.length, 'Ödeme bekleyen sipariş', 'Havale/EFT ya da kart ödemesi tamamlanmadı']);
+    const [m, y, st] = await Promise.all([sipApi('/messages', 'GET').catch(() => null), sipApi('/reviews', 'GET').catch(() => null), sipApi('/automations/low-stock', 'GET').catch(() => null)]);
+    const mL = Array.isArray(m) ? m : (m && m.mesajlar) || []; const ok = mL.filter((x) => !x.okundu); if (ok.length) L.push(['#musteriler', 'g', ok.length, 'Okunmamış mesaj', 'İletişim formundan']);
+    const yL = Array.isArray(y) ? y : (y && (y.yorumlar || y.liste)) || []; const yb = yL.filter((x) => x.durum === 'bekliyor'); if (yb.length) L.push(['#yorumlar', '', yb.length, 'Onay bekleyen yorum', 'Yayınlanmadan önce onayınız gerekir']);
+    const sL = st && (st.urunler || st.liste || (Array.isArray(st) ? st : null)); if (sL && sL.length) L.push(['#stok-tahmini', 'r', sL.length, 'Azalan ya da tükenen ürün', 'Stok eşiğinin altında']);
+    BL = L; const n = L.reduce((t, x) => t + x[2], 0); let r = bn.querySelector('.hbS'); if (n) { if (!r) { r = document.createElement('i'); r.className = 'hbS'; bn.appendChild(r); } r.textContent = n > 99 ? '99+' : n; bn.setAttribute('aria-label', 'Bildirimler: ' + n); } else if (r) r.remove(); };
+  bn.addEventListener('click', async () => { if (!BL.length) await topla().catch(() => {});
+    ac(bn, '<h4>Bildirimler</h4>' + (BL.length ? BL.map(([h, c, n, b, a]) => `<a class="it" href="${h}"><i class="${c}">${n > 99 ? '99+' : n}</i><span><b>${esc(b)}</b><small>${esc(a)}</small></span></a>`).join('') : '<div class="bos">Bekleyen iş yok. Yeni sipariş, mesaj ya da yorum gelince burada görünür.</div>')); });
+  setTimeout(() => topla().catch(() => {}), 2500); setInterval(() => topla().catch(() => {}), 120000);
+})();
 </script>
 </body>
 </html>
