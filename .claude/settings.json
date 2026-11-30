@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [
+        { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/impeccable-kur.sh\" >/dev/null 2>&1 || true", "timeout": 120 },
+        { "type": "command", "command": "[ ! -f \"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\" ] || sh \"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\" hook || true", "env": { "IMPECCABLE_HOOK_HARNESS": "claude" }, "timeout": 5, "statusMessage": "Impeccable hazırlanıyor" }
+      ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write", "hooks": [
+        { "type": "command", "command": "[ ! -f \"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\" ] || sh \"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\" hook || true", "env": { "IMPECCABLE_HOOK_HARNESS": "claude" }, "timeout": 5, "statusMessage": "Tasarım denetimi (Impeccable)" }
+      ] }
+    ],
+    "Stop": [
+      { "hooks": [
+        { "type": "command", "command": "[ ! -f \"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\" ] || sh \"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\" hook || true", "env": { "IMPECCABLE_HOOK_HARNESS": "claude" }, "timeout": 30, "statusMessage": "Tasarım son kontrolü (Impeccable)" }
+      ] }
+    ]
+  }
+}
