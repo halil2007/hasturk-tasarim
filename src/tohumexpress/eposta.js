@@ -249,6 +249,13 @@ async function sipEpostaKaydet(env, no, k, html) {
 }
 export async function sipEpostalari(env, no) { return (await env.SIPARIS.get('eposta-sip:' + no, 'json')) || []; }
 export async function sipEpostaHtml(env, no, id) { return env.SIPARIS.get('eposta-html:' + no + ':' + String(id).replace(/[^a-z0-9]/g, '')); }
+// Pazarlama e-postası (kampanya / otomasyon): mağaza kabuğu + ayrılma bağlantısı; { ok, hata }
+export async function pazarlamaEpostasi(env, { kime, konu, govde, alt }) {
+  const a = await ayarOku(env); if (!hazir(a)) return { ok: false, hata: 'E-posta (SMTP) ayarı yapılmamış' };
+  const html = kabuk(konu, govde, alt);
+  try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); return { ok: true, html }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
+}
+export const epostaDugme = (href, yazi) => dugme(href, yazi);
 export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;

@@ -29,7 +29,7 @@ async function gunluge(env, k) {
 }
 
 // SMS gönderir; { ok, jobid } ya da { ok:false, hata } döner (hata fırlatmaz: sipariş akışını bozmasın)
-export async function smsGonder(env, no, metin, tur = 'genel', a = null) {
+export async function smsGonder(env, no, metin, tur = 'genel', a = null, iys = '0') {
   a = a || (await smsAyar(env));
   const n = numara(no), m = temiz(metin).slice(0, 900);
   if (!hazir(a)) return { ok: false, hata: 'SMS ayarı yapılmamış' };
@@ -43,7 +43,7 @@ export async function smsGonder(env, no, metin, tur = 'genel', a = null) {
   let d = {};
   try {
     const r = await fetch(API + '/sms/rest/v2/send', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: kimlik(a) },
-      body: JSON.stringify({ msgheader: a.baslik, encoding: 'TR', iysfilter: '0', messages: [{ msg: m, no: n }] }) });
+      body: JSON.stringify({ msgheader: a.baslik, encoding: 'TR', iysfilter: iys === '11' ? '11' : '0', messages: [{ msg: m, no: n }] }) });
     try { d = await r.json(); } catch (e) { d = { code: String(r.status), description: 'Yanıt okunamadı (HTTP ' + r.status + ')' }; }
   } catch (e) { d = { code: 'ag', description: 'NetGSM sunucusuna ulaşılamadı' }; }
   const ok = String(d.code) === '00';
