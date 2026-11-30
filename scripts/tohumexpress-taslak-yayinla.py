@@ -783,7 +783,10 @@ KAMPANYA_JS = """
 OTURUM_JS = """<script>/* OTURUM_JS */(function(){try{var k='teOt',o=JSON.parse(sessionStorage.getItem(k)||'null'),u=location.pathname+location.search,r=document.referrer||'',ic=r&&r.indexOf(location.origin)===0;
 if(!o){var q=new URLSearchParams(location.search),m={};['source','medium','campaign','term','content'].forEach(function(x){var v=q.get('utm_'+x);if(v)m[x]=v.slice(0,120)});o={b:Date.now(),ilk:location.href.slice(0,300),ref:ic?'':r.slice(0,300),utm:m,s:[]}}
 var L=o.s[o.s.length-1];if(!L||L.u!==u){o.s.push({u:u.slice(0,200),t:Date.now()});o.s=o.s.slice(-40)}sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}})();</script>"""
+FAV_ESKI = "try { localStorage.setItem(FAV_K, JSON.stringify(on ? [s, ...L] : L.filter((x) => x !== s))); } catch (err) {}"
 def oturum_izle(h):
+    # favori sayacı (Raporlar › Favori ürünler): ekleme/çıkarma sunucuya bildirilir (kişisel veri yok)
+    if FAV_ESKI in h and '/api/fav' not in h: h = h.replace(FAV_ESKI, FAV_ESKI + " try { navigator.sendBeacon('/api/fav', JSON.stringify({ s: s, on: !!on })); } catch (err) {}", 1)
     return h.replace('</head>', OTURUM_JS + '</head>', 1) if '</head>' in h and 'OTURUM_JS' not in h else h
 
 # Kampanya teklifleri: ürün sayfasında (koşula uyan ürün) ve havale/EFT sipariş sonrası ekranında (/teklif.js)

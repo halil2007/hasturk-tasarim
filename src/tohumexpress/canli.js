@@ -61,6 +61,7 @@ export class Canli {
       if (v.tur === 'siparis') { const no = parseInt(v.no, 10), k = 'sayilan:' + this.gun; this.sayilan = this.sayilan && this.sayilan.g === this.gun ? this.sayilan : { g: this.gun, L: (await this.ctx.storage.get(k)) || [] }; const o = no && !this.sayilan.L.includes(no) && this.env.SIPARIS ? await this.env.SIPARIS.get('siparis:' + no, 'json') : null; if (o && Date.now() - Date.parse(o.tarih) < 30 * 60e3) { this.sayilan.L.push(no); await this.ctx.storage.put(k, this.sayilan.L.slice(-2000)); v.tutar = o.toplam; } else { v.tur = 'gor_yok'; v.tutar = 0; } } else v.tutar = 0;
       const n = Date.now(), yeni = !this.O.has(sid);
       const o = this.O.get(sid) || { ilk: n, sayfaSay: 0 };
+      if (!yeni && o.son && n - o.son < 30 * 60e3) this.say.sure = (+this.say.sure || 0) + Math.round((n - o.son) / 1000); // ortalama oturum süresi için
       Object.assign(o, { sid, son: n, sayfa: v.sayfa, baslik: guvenliMetin(v.baslik, 120), sehir: v.geo.sehir, ulke: v.geo.ulke, lat: v.geo.lat, lon: v.geo.lon, cihaz: v.cihaz === 'mobil' ? 'mobil' : 'masaustu', sepet: +v.sepet || 0, sepetTutar: +v.sepetTutar || 0 });
       if (yeni && v.ref) o.kaynak = guvenliMetin(v.ref, 120);
       if (v.tur === 'gor') { o.sayfaSay++; this.say.sayfa++; }
@@ -104,6 +105,9 @@ export class Canli {
       if (durum === 'basari') G.delete('ag:' + ag);
       return Response.json({ kilit: a.s >= 8 || t.s >= 40 });
     }
+    if (u.pathname === '/gunluk') { // günlük sayılar (dönüşüm raporu): ?bas=YYYY-MM-DD&bit=YYYY-MM-DD
+      const bas = u.searchParams.get('bas') || '0', bit = u.searchParams.get('bit') || '9', L = await this.ctx.storage.list({ prefix: 'say:', start: 'say:' + bas, end: 'say:' + bit + '~' }), out = [];
+      for (const [k, v] of L) out.push({ gun: k.slice(4), ...(k.slice(4) === this.gun ? this.say : v) }); return Response.json(out); }
     if (u.pathname === '/botlar') { await this.botYukle(); return Response.json(this.B); }
     if (u.pathname === '/durum') {
       this.temizle();
@@ -168,4 +172,10 @@ export async function botOzet(env, urller) {
     sayfalar: yollar.map((y) => ({ yol: y, google: g(y).Googlebot || null, bing: g(y).Bingbot || null, ai: Math.max(0, ...['GPTBot (OpenAI)', 'ClaudeBot (Anthropic)', 'PerplexityBot'].map((b) => g(y)[b] || 0)) || null, son: Math.max(0, ...Object.values(g(y))) || null })),
     taranmayan: yollar.filter((y) => !g(y).Googlebot).length, toplam: yollar.length,
   };
+}
+
+export async function canliGunluk(env, bas, bit) {
+  if (!env.CANLI) return [];
+  const r = await env.CANLI.get(env.CANLI.idFromName('tohumexpress')).fetch('https://canli/gunluk?bas=' + encodeURIComponent(bas || '') + '&bit=' + encodeURIComponent(bit || ''));
+  return r.json();
 }
