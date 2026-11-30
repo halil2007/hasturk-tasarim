@@ -543,18 +543,17 @@ IND_HTML = ('<div class="indKutu" style="margin:10px 0;padding:12px 0;border-top
 IND_JS = """
 <script>/* INDIRIM_ODEME */
 window.IND={kupon:null,puan:0,puanAcik:false};
-window.teIndHesap=function(top){var I=window.IND,k=I.kupon?Math.round(top*I.kupon.oran)/100:0,p=I.puanAcik&&I.puan?Math.min(I.puan,Math.max(0,top-k)):0;k=Math.round(k*100)/100;p=Math.round(p*100)/100;
+window.teIndHesap=function(top){var I=window.IND,k=I.kupon?(I.kupon.min&&top<I.kupon.min?0:(I.kupon.tutar?Math.min(I.kupon.tutar,top):Math.round(top*I.kupon.oran)/100)):0,p=I.puanAcik&&I.puan?Math.min(I.puan,Math.max(0,top-k)):0;k=Math.round(k*100)/100;p=Math.round(p*100)/100;
  var fy=function(n){return '−'+n.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})};var a=document.getElementById('indK'),b=document.getElementById('indP');
  if(a){a.style.display=k?'':'none';var x=a.querySelector('.oKupon');if(x)x.textContent=fy(k)}if(b){b.style.display=p?'':'none';var y=b.querySelector('.oPuan');if(y)y.textContent=fy(p)}return k+p};
 (function(){var $i=function(i){return document.getElementById(i)};var ep=function(){var e=document.querySelector('[name=eposta]');return e?(e.value||'').trim():''};
- var sor=function(kup){return fetch('/api/indirim',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kupon:kup||'',eposta:ep()})}).then(function(r){return r.json()})};
+ var sor=function(kup){return fetch('/api/indirim',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kupon:kup||'',eposta:ep(),ara:(function(){try{return typeof ara==='function'?ara():0}catch(e){return 0}})()})}).then(function(r){return r.json()})};
  var yenile=function(){try{if(typeof tutar==='function')tutar()}catch(e){}};
  document.addEventListener('DOMContentLoaded',function(){
   sor('').then(function(d){if(!d.puan_acik)return;if(d.dogrulanmadi){var g=$i('puanGir');g.hidden=false;g.textContent='Mağaza puanınızı kullanmak için üyelik e-postanızdaki doğrulama bağlantısına tıklayın.';return}if(d.uye&&d.puan>0){IND.puan=d.puan;$i('puanSat').hidden=false;$i('puanBak').textContent='('+d.puan.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+')'}else if(!d.uye){$i('puanGir').hidden=false}}).catch(function(){});
   $i('puanKul')&&($i('puanKul').onchange=function(e){IND.puanAcik=e.target.checked;yenile()});
   $i('kupUy')&&($i('kupUy').onclick=function(){var k=($i('kupKod').value||'').trim(),m=$i('kupMsj');if(!k){IND.kupon=null;m.textContent='';yenile();return}
-   if(!ep()){m.style.color='#b42318';m.textContent='Önce e-posta adresinizi yazın; kupon e-postanıza tanımlıdır.';return}
-   m.style.color='var(--muted)';m.textContent='Kontrol ediliyor…';sor(k).then(function(d){if(d.kupon){IND.kupon=d.kupon;m.style.color='var(--g)';m.textContent='✓ %'+d.kupon.oran+' indirim uygulandı.'}else{IND.kupon=null;m.style.color='#b42318';m.textContent=d.kupon_hata||'Kupon geçersiz.'}yenile()}).catch(function(){m.textContent='Kontrol edilemedi, tekrar deneyin.'})});
+   m.style.color='var(--muted)';m.textContent='Kontrol ediliyor…';sor(k).then(function(d){if(d.kupon){IND.kupon=d.kupon;m.style.color='var(--g)';m.textContent='✓ '+(d.kupon.tutar?d.kupon.tutar.toLocaleString('tr-TR',{style:'currency',currency:'TRY'}):'%'+d.kupon.oran)+' indirim uygulandı.'+(d.kupon.min?' (en az '+d.kupon.min.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+' alışverişte)':'')}else{IND.kupon=null;m.style.color='#b42318';m.textContent=d.kupon_hata||'Kupon geçersiz.'}yenile()}).catch(function(){m.textContent='Kontrol edilemedi, tekrar deneyin.'})});
  });})();
 </script>"""
 def indirim_odeme(h, f):

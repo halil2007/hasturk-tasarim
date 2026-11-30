@@ -293,6 +293,7 @@ function dogrula(stp) {
     let bad = !i.value.trim();
     if (i.name === 'eposta') bad = !/^\S+@\S+\.\S+$/.test(i.value);
     if (i.name === 'tckn') bad = !/^\d{11}$/.test(i.value);
+    if (i.name === 'tel' || i.name === 'ttel') bad = i.value.replace(/\D/g, '').replace(/^(90|0)/, '').length !== 10;
     if (i.name === 'vkn') bad = !/^\d{10}$/.test(i.value);
     i.closest('.f').classList.toggle('err', bad); if (bad) ok = false;
   });

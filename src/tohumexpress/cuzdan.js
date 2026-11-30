@@ -32,9 +32,10 @@ export async function kuponOlustur(env, eposta, oran, gun, kaynak) {
   return k;
 }
 // Ödeme sayfası ve sipariş kaydı: kupon bu e-postaya ait, kullanılmamış ve süresi geçmemiş olmalı
-export async function kuponDogrula(env, kod, eposta) {
+export async function kuponDogrula(env, kod, eposta, ara) {
   const K = String(kod || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24); if (!K) return { hata: 'Kupon kodu yazın.' };
   const k = await env.SIPARIS.get('kupon:' + K, 'json');
+  if (k && k.genel) return genelKuponDogrula(env, k, eposta, ara);
   if (!k || k.eposta !== ep(eposta)) return { hata: 'Bu kupon kodu geçersiz ya da bu e-posta adresine tanımlı değil.' };
   if (k.kullanildi) return { hata: 'Bu kupon daha önce kullanılmış.' };
   if (Date.parse(k.son) < Date.now()) return { hata: 'Bu kuponun süresi dolmuş.' };
@@ -44,7 +45,7 @@ export async function kuponDogrula(env, kod, eposta) {
 // Sipariş kaydında: indirim ve puan hesaplanır (fiyatlar sunucuda). Dönen değerler siparişe yazılır.
 export async function indirimHesapla(env, { kupon, puanKullan, eposta, uye, ara }) {
   const a = await sadakatAyar(env); let indirim = 0, kuponKod = null, puan = 0, hata = null;
-  if (kupon) { const d = await kuponDogrula(env, kupon, eposta); if (d.hata) hata = d.hata; else { kuponKod = d.kupon.kod; indirim = yuv(ara * d.kupon.oran / 100); } }
+  if (kupon) { const d = await kuponDogrula(env, kupon, eposta, ara); if (d.hata) hata = d.hata; else { kuponKod = d.kupon.kod; indirim = indirimTutari(d.kupon, ara); } }
   if (puanKullan && a.aktif) {
     if (!uye) hata = hata || 'Mağaza puanını kullanmak için giriş yapın.';
     else if (uye.dogrulandi === false) hata = hata || 'Mağaza puanını kullanmak için önce e-posta adresinizi doğrulayın (üyelik e-postanızdaki bağlantı).';
@@ -60,6 +61,10 @@ export async function indirimAyir(env, o, uyeEposta) {
   }
   if (o.kupon) {
     const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json');
+    if (k && k.genel) { const e = ep((o.musteri || {}).eposta), d = await genelKuponDogrula(env, k, e, null);
+      if (d.hata) { if (o.puan_kullanilan > 0) await cuzdanHareket(env, uyeEposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' oluşmadı, puan iade', 'iade:' + o.no); return d.hata; }
+      k.kullanim = (+k.kullanim || 0) + 1; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); if (e) await env.SIPARIS.put('kupon-k:' + o.kupon + ':' + e, String(o.no), { expirationTtl: 3 * 365 * 86400 });
+      return null; }
     if (!k || k.kullanildi) { if (o.puan_kullanilan > 0) await cuzdanHareket(env, uyeEposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' oluşmadı, puan iade', 'iade:' + o.no); return 'Bu kupon daha önce kullanılmış.'; }
     k.kullanildi = o.no; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k));
   }
@@ -73,7 +78,7 @@ export async function indirimUygula(env, o, uyeEposta) {
 // Sipariş iptal edilince: kupon ve harcanan puan geri
 export async function indirimGeriAl(env, o) {
   try {
-    if (o.kupon) { const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json'); if (k && k.kullanildi === o.no) { k.kullanildi = null; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } }
+    if (o.kupon) { const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json'); if (k && k.genel) { const e = ep((o.musteri || {}).eposta), kk = 'kupon-k:' + o.kupon + ':' + e; if (e && (await env.SIPARIS.get(kk)) === String(o.no)) { await env.SIPARIS.delete(kk); k.kullanim = Math.max(0, (+k.kullanim || 0) - 1); await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } } else if (k && k.kullanildi === o.no) { k.kullanildi = null; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } }
     if (o.puan_kullanilan > 0 && o.puan_eposta && (await cuzdan(env, o.puan_eposta)).hareket.some((h) => h.ref === 'harca:' + o.no)) await cuzdanHareket(env, o.puan_eposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' iptal edildi, puan iade', 'iade:' + o.no); // yalnız gerçekten düşülmüşse
   } catch (e) {}
 }
@@ -151,7 +156,59 @@ export async function indirimOnizle(req, env, j, uye) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const a = await sadakatAyar(env), out = { puan: 0, puan_acik: !!a.aktif, uye: !!uye };
-  if (v.kupon) { const d = await kuponDogrula(env, v.kupon, v.eposta); if (d.hata) out.kupon_hata = d.hata; else out.kupon = { kod: d.kupon.kod, oran: d.kupon.oran }; }
+  if (v.kupon) { const d = await kuponDogrula(env, v.kupon, v.eposta, +v.ara > 0 ? +v.ara : null); if (d.hata) out.kupon_hata = d.hata; else out.kupon = d.kupon.genel ? { kod: d.kupon.kod, oran: d.kupon.tip === 'tutar' ? 0 : d.kupon.deger, tutar: d.kupon.tip === 'tutar' ? d.kupon.deger : 0, min: d.kupon.min_tutar || 0 } : { kod: d.kupon.kod, oran: d.kupon.oran }; }
   if (uye && a.aktif) { if (uye.dogrulandi === false) out.dogrulanmadi = true; else out.puan = (await cuzdan(env, uye.eposta)).bakiye; }
   return j(out);
+}
+
+// ---------- Genel indirim kuponları (panelden tanımlanır) ----------
+// KV "kupon:<KOD>" { genel: true, kod, tip: 'yuzde'|'tutar', deger, min_tutar, baslangic, son, limit, kisi_basi, aktif, aciklama, kullanim, olusturma }
+//    "kupon-k:<KOD>:<eposta>" → sipariş no (kişi başı bir kez), "kupon-genel" [KOD…] (liste)
+export const indirimTutari = (k, ara) => yuv(Math.max(0, Math.min(ara, k.genel ? (k.tip === 'tutar' ? +k.deger : ara * k.deger / 100) : ara * k.oran / 100)));
+const tlY = (n) => (+n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL';
+async function genelKuponDogrula(env, k, eposta, ara) {
+  const simdi = Date.now(), e = ep(eposta);
+  if (!k.aktif) return { hata: 'Bu kupon şu an geçerli değil.' };
+  if (k.baslangic && Date.parse(k.baslangic) > simdi) return { hata: 'Bu kupon ' + new Date(k.baslangic).toLocaleDateString('tr-TR') + ' tarihinde başlıyor.' };
+  if (k.son && Date.parse(k.son) < simdi) return { hata: 'Bu kuponun süresi dolmuş.' };
+  if (+k.limit > 0 && (+k.kullanim || 0) >= +k.limit) return { hata: 'Bu kuponun kullanım hakkı dolmuş.' };
+  if (ara != null && +k.min_tutar > 0 && ara < +k.min_tutar) return { hata: 'Bu kupon ' + tlY(k.min_tutar) + ' ve üzeri alışverişte geçerli.' };
+  if (k.kisi_basi) { if (!e) return { hata: 'Kuponu kullanmak için önce e-posta adresinizi yazın.' }; if (await env.SIPARIS.get('kupon-k:' + k.kod + ':' + e)) return { hata: 'Bu kuponu daha önce kullandınız.' }; }
+  return { kupon: k };
+}
+const genelDisa = (k) => ({ code: k.kod, type: k.tip === 'tutar' ? 'amount' : 'percent', value: +k.deger, min_total: +k.min_tutar || 0, starts_at: k.baslangic || null, ends_at: k.son || null, usage_limit: +k.limit || 0, once_per_customer: !!k.kisi_basi, active: !!k.aktif, description: k.aciklama || '', used: +k.kullanim || 0, created_at: k.olusturma || null });
+function genelAl(v, eski) {
+  const k = { ...(eski || {}) }, H = (m) => ({ hata: m });
+  if (!eski) { const kod = String(v.code || '').trim().toUpperCase(); if (!/^[A-Z0-9-]{3,24}$/.test(kod)) return H('Kupon kodu 3–24 karakter olmalı; yalnız harf, rakam ve tire.'); k.kod = kod; k.genel = true; k.kullanim = 0; k.olusturma = new Date().toISOString(); }
+  if (v.type != null) k.tip = v.type === 'amount' ? 'tutar' : 'yuzde';
+  if (v.value != null) k.deger = Math.round((+String(v.value).replace(',', '.') || 0) * 100) / 100;
+  if (!(k.deger > 0)) return H('İndirim değeri 0\'dan büyük olmalı.'); if (k.tip !== 'tutar' && k.deger > 90) return H('Yüzde indirim en çok %90 olabilir.');
+  if (v.min_total != null) k.min_tutar = Math.max(0, Math.round((+String(v.min_total).replace(',', '.') || 0) * 100) / 100);
+  for (const [a, b] of [['starts_at', 'baslangic'], ['ends_at', 'son']]) if (v[a] !== undefined) { if (!v[a]) k[b] = null; else { const t = Date.parse(v[a]); if (isNaN(t)) return H('Tarih biçimi hatalı.'); k[b] = new Date(t).toISOString(); } }
+  if (k.baslangic && k.son && Date.parse(k.son) <= Date.parse(k.baslangic)) return H('Bitiş tarihi başlangıçtan sonra olmalı.');
+  if (v.usage_limit != null) k.limit = Math.max(0, parseInt(v.usage_limit, 10) || 0);
+  if (v.once_per_customer != null) k.kisi_basi = !!v.once_per_customer;
+  if (v.active != null) k.aktif = !!v.active;
+  if (v.description != null) k.aciklama = String(v.description).replace(/[\u0000-\u001f<>]/g, '').slice(0, 120);
+  if (!k.tip) k.tip = 'yuzde';
+  return { k };
+}
+// Panel: GET /coupons, POST /coupons, PATCH /coupons/:kod, DELETE /coupons/:kod
+export async function kuponApi(req, env, p, j) {
+  if (p !== '/coupons' && !p.startsWith('/coupons/')) return null;
+  const L = (await env.SIPARIS.get('kupon-genel', 'json')) || [];
+  if (p === '/coupons' && req.method === 'GET') { const K = (await Promise.all(L.map((x) => env.SIPARIS.get('kupon:' + x, 'json')))).filter(Boolean); return j({ data: K.map(genelDisa) }); }
+  let v = {}; if (req.method === 'POST' || req.method === 'PATCH') { try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } }
+  if (p === '/coupons' && req.method === 'POST') {
+    const r = genelAl({ active: true, type: 'percent', ...v }); if (r.hata) return j({ hata: r.hata }, 422);
+    if (await env.SIPARIS.get('kupon:' + r.k.kod)) return j({ hata: 'Bu kupon kodu zaten var.' }, 409);
+    await env.SIPARIS.put('kupon:' + r.k.kod, JSON.stringify(r.k)); L.unshift(r.k.kod); await env.SIPARIS.put('kupon-genel', JSON.stringify(L.slice(0, 500)));
+    return j({ data: genelDisa(r.k) }, 201);
+  }
+  const m = p.match(/^\/coupons\/([A-Za-z0-9-]{1,24})$/); if (!m) return j({ hata: 'uç nokta bulunamadı' }, 404);
+  const kod = m[1].toUpperCase(), eski = await env.SIPARIS.get('kupon:' + kod, 'json'); if (!eski || !eski.genel) return j({ hata: 'Kupon bulunamadı.' }, 404);
+  if (req.method === 'GET') return j({ data: genelDisa(eski) });
+  if (req.method === 'PATCH') { const r = genelAl(v, eski); if (r.hata) return j({ hata: r.hata }, 422); await env.SIPARIS.put('kupon:' + kod, JSON.stringify(r.k)); return j({ data: genelDisa(r.k) }); }
+  if (req.method === 'DELETE') { await env.SIPARIS.delete('kupon:' + kod); await env.SIPARIS.put('kupon-genel', JSON.stringify(L.filter((x) => x !== kod))); return j({ data: { silindi: kod } }); }
+  return j({ hata: 'yöntem' }, 405);
 }

@@ -30,6 +30,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
   const ham_kalemler = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
   if (!ham_kalemler.length || metin(m.ad, 120).length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
+  { const f0 = v.fatura || {}; if (f0.tip === 'kurumsal' ? !/^\d{10}$/.test(String(f0.vkn || '').replace(/\D/g, '')) : !/^\d{11}$/.test(String(f0.tckn || '').replace(/\D/g, ''))) return j({ hata: f0.tip === 'kurumsal' ? 'Vergi numarasını yazın.' : 'T.C. kimlik numaranızı yazın.' }, 422); } // yalnız 11 hane aranır, kimlik doğrulaması yapılmaz
   const eposta = String(m.eposta || '').trim().slice(0, 160); if (eposta && !EPOSTA.test(eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
   if (!(await hizSiniri(env, req, 'siparis-ip', 12))) return j({ hata: 'Kısa sürede çok fazla sipariş denemesi yapıldı. Lütfen biraz sonra tekrar deneyin ya da bizi arayın.' }, 429);
   const kalemler = [];
