@@ -16,6 +16,9 @@ import { segmentApi } from './segment.js';
 import { kisiselApi, kisiselSetler } from './kisisel.js';
 import { tanimApi, tanimOku, sepetLinki } from './tanim.js';
 import { olcumApi, olcumBetik } from './olcum.js';
+import { oyunIstek, oyunApi, oyunAyar, oyunAcik, OYUN_JS } from './oyun.js';
+import { stokTahminApi, stokTahminOzet } from './stok-tahmin.js';
+import { dropApi, dropDagit, dropGunluk, xmlZamanla, tedarikciSayfa } from './dropship.js';
 import { otomasyonApi, havaleKontrol, dusukStokKontrol } from './otomasyon.js';
 import { siparisEkApi } from './siparis-ek.js';
 import { sepetGeri } from './sepet-terk.js';
@@ -68,8 +71,9 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
+    if (p === '/apps' && req.method === 'GET') { const g = async (k) => (await env.SIPARIS.get(k, 'json')) || {}; const [o, st, d, on] = await Promise.all([g('app:oyun'), g('app:stok'), g('app:drop'), g('app:onsiparis')]); return json({ data: { oyun: !!o.aktif, stok: !!st.aktif, drop: !!d.aktif, onsiparis: !!on.aktif } }); }
     if (p === '/activity' && req.method === 'GET') return json({ data: (await env.SIPARIS.get('etkinlik', 'json')) || [] });
-    const yanit = (await yonlendirmeApi(req, env, p, json)) || (await olcumApi(req, env, p, json, 'https://tohumexpress.com')) || (await otomasyonApi(req, env, p, json, BASE, URUNLER)) || (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (p.startsWith('/personalizations') ? await kisiselApi(req, env, p, json, BASE, await katalogOku(env), katalogYaz) : null) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (await yonlendirmeApi(req, env, p, json)) || (await oyunApi(req, env, p, json)) || (await stokTahminApi(req, env, p, json, BASE, URUNLER)) || (await dropApi(req, env, p, json, BASE, URUNLER)) || (await olcumApi(req, env, p, json, 'https://tohumexpress.com')) || (await otomasyonApi(req, env, p, json, BASE, URUNLER)) || (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (p.startsWith('/personalizations') ? await kisiselApi(req, env, p, json, BASE, await katalogOku(env), katalogYaz) : null) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
     if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
       ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];
@@ -159,12 +163,15 @@ export default {
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
     ctx.waitUntil(odenmeyenKartIptal(env, BASE));
-    ctx.waitUntil(havaleKontrol(env, BASE)); // havale hatırlatma ve süresi geçen havaleyi iptal (Ayarlar › Otomasyonlar)
+    ctx.waitUntil(havaleKontrol(env, BASE));
+    ctx.waitUntil(dropDagit(env, BASE).then(() => dropGunluk(env))); // dropshipping: ödenmiş siparişleri tedarikçiye ilet, günlük özet
+    ctx.waitUntil(xmlZamanla(env, BASE, URUNLER)); // tedarikçi XML stok/fiyat eşitleme // havale hatırlatma ve süresi geçen havaleyi iptal (Ayarlar › Otomasyonlar)
     ctx.waitUntil(pazarlamaZamanla(env, BASE)); // planlı e-posta/SMS kampanyaları, süren gönderimler, geri kazanım
     // Teslimattan sonra müşteriye özel kupon; siparişin devamı olarak her müşteriye gönderilir (işletme kararı, 30 Kasım 2026)
     ctx.waitUntil(kuponZamanla(env, async (o, k) => { const e = String((o.musteri && o.musteri.eposta) || '').toLowerCase(); if (!e) return;
       await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: (await sadakatAyar(env)).yorum }); }));
     if (ev.cron === '5 6 * * *') ctx.waitUntil(dusukStokKontrol(env, BASE, URUNLER)); // günlük düşük stok uyarısı
+    if (ev.cron === '5 6 * * *') ctx.waitUntil(stokTahminOzet(env, BASE, URUNLER)); // stok tahmini özeti (günlük/haftalık)
     if (ev.cron === '5 6 * * *') ctx.waitUntil(ekimHatirlatma(env, BASE)); // aylık ekim e-postası (günlük denetim)
     else ctx.waitUntil(blogYeniAcilan(env).then((L) => L.length ? indexNowBildir(env, [...L, 'https://tohumexpress.com/blog'], 'zamanlı blog yazısı') : null)); // saatlik: yayın anı gelen yazılar
   },
@@ -173,7 +180,7 @@ export default {
 // Etkinlik geçmişi (Panel › Ayarlar › Etkinlik geçmişi): panelde ve API'de yapılan her değişiklik (kim, ne zaman, ne)
 const ETK = [[/^\/products\/bulk|^\/products\/(stock|prices?)$/, 'Ürün', 'Toplu ürün güncellemesi'], [/^\/products\/([a-z0-9-]+)$/, 'Ürün'], [/^\/products$/, 'Ürün', 'Yeni ürün'], [/^\/orders\/(\d+)/, 'Sipariş'], [/^\/campaigns/, 'Kampanya'], [/^\/coupons|^\/campaign-coupons/, 'Kupon'],
   [/^\/cross-sell|^\/upsell|^\/offers/, 'Teklif'], [/^\/marketing|^\/popups|^\/segments/, 'Pazarlama'], [/^\/blog/, 'Blog'], [/^\/pages/, 'Sayfa'], [/^\/product-definitions|^\/personalizations|^\/catalog-links|^\/suppliers|^\/purchases|^\/stock-counts/, 'Tanımlama'],
-  [/^\/gift-cards|^\/order-drafts|^\/order-tags/, 'Sipariş'], [/^\/reviews/, 'Yorum'], [/^\/keys|^\/webhooks/, 'API'], [/^\/redirects|^\/eposta|^\/sms|^\/pos|^\/kargonomi|^\/seo|^\/measurement|^\/automations|^\/loyalty|^\/settings/, 'Ayar'], [/^\/abandoned-carts/, 'Terk edilen sepet']];
+  [/^\/gift-cards|^\/order-drafts|^\/order-tags/, 'Sipariş'], [/^\/reviews/, 'Yorum'], [/^\/keys|^\/webhooks/, 'API'], [/^\/apps/, 'Uygulama'], [/^\/redirects|^\/eposta|^\/sms|^\/pos|^\/kargonomi|^\/seo|^\/measurement|^\/automations|^\/loyalty|^\/settings/, 'Ayar'], [/^\/abandoned-carts/, 'Terk edilen sepet']];
 // 301 yönlendirmeleri (Panel › Ayarlar › SEO ve yönlendirmeler): KV "yonlendir" { "/eski": "/yeni" }; 60 sn bellekte
 let YON = null, YON_T = 0;
 async function yonlendirmeler(env, taze) { if (!taze && YON && Date.now() - YON_T < 60e3) return YON; YON = (await env.SIPARIS.get('yonlendir', 'json')) || {}; YON_T = Date.now(); return YON; }
@@ -228,6 +235,9 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/sepet/geri/') && env.SIPARIS) return sepetGeri(req, env, p);
     if (p === '/sepet/l') return sepetLinki(req, env);
     if (p === '/api/fav') return favIstek(req, env, BASE);
+    if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);
+    if (p.startsWith('/tedarikci/') && env.SIPARIS) { const r = await tedarikciSayfa(req, env, p, (no, govde, ad) => siparisApi(new Request(url.origin + '/api/v1/orders/' + no, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }), env, '/orders/' + no, BASE, json, ctx, { ad })); if (r) return r; } // dropshipping: tedarikçinin sipariş sayfası
+    if (p === '/oyun.js') return new Response(OYUN_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/popup.js') return new Response(POPUP_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/teklif.js') return new Response(TEKLIF_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/api/indirim') return indirimOnizle(req, env, json, await uyeOturum(req, env));
@@ -351,6 +361,7 @@ async function isle(req, env, ctx) {
     }
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda
     if (env.SIPARIS && /html/.test(f[0]) && !/panel/.test(p) && govde.includes('</head>')) { const ob = await olcumBetik(env); if (ob) govde = govde.replace('</head>', ob + '</head>'); }
+    if (env.SIPARIS && p === '/tohumexpress-sepet.html' && oyunAcik(await oyunAyar(env))) govde = govde.replace('</body>', '<script src="/oyun.js" defer></script></body>'); // Uygulamalar › Oyunla indirim
     return new Response(govde, { headers: { ...h, 'Content-Type': f[0] } });
   }
 }

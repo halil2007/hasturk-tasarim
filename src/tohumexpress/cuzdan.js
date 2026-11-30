@@ -158,7 +158,7 @@ export async function indirimOnizle(req, env, j, uye) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const a = await sadakatAyar(env), out = { puan: 0, puan_acik: !!a.aktif, uye: !!uye };
-  if (v.kupon) { const hk = await hediyeKarti(env, v.kupon); if (hk && !hk.hata) { out.kupon = { kod: hk.kod, tutar: +hk.bakiye, oran: 0, hediye: true }; return j(out); } if (hk && hk.hata) { out.kupon_hata = hk.hata; return j(out); } const kk = await env.SIPARIS.get('kupon:' + String(v.kupon).trim().toUpperCase().replace(/[^A-Z0-9-]/g, ''), 'json'); if (kk && kk.kampanya) { out.kupon = { kod: kk.kod, oran: 0, kampanya: true }; } else { const d = await kuponDogrula(env, v.kupon, v.eposta, +v.ara > 0 ? +v.ara : null); if (d.hata) out.kupon_hata = d.hata; else out.kupon = d.kupon.genel ? { kod: d.kupon.kod, oran: d.kupon.tip === 'tutar' ? 0 : d.kupon.deger, tutar: d.kupon.tip === 'tutar' ? d.kupon.deger : 0, min: d.kupon.min_tutar || 0 } : { kod: d.kupon.kod, oran: d.kupon.oran }; } }
+  if (v.kupon) { const hk = await hediyeKarti(env, v.kupon); if (hk && !hk.hata) { out.kupon = { kod: hk.kod, tutar: +hk.bakiye, oran: 0, hediye: true }; return j(out); } if (hk && hk.hata) { out.kupon_hata = hk.hata; return j(out); } const kk = await env.SIPARIS.get('kupon:' + String(v.kupon).trim().toUpperCase().replace(/[^A-Z0-9-]/g, ''), 'json'); if (kk && kk.kampanya) { out.kupon = { kod: kk.kod, oran: 0, kampanya: true }; } else { const d = await kuponDogrula(env, v.kupon, v.eposta, +v.ara > 0 ? +v.ara : null); if (d.hata) out.kupon_hata = d.hata; else out.kupon = d.kupon.genel ? { kod: d.kupon.kod, oran: ['tutar', 'kargo'].includes(d.kupon.tip) ? 0 : d.kupon.deger, tutar: d.kupon.tip === 'tutar' ? d.kupon.deger : 0, kargo: d.kupon.tip === 'kargo', min: d.kupon.min_tutar || 0 } : { kod: d.kupon.kod, oran: d.kupon.oran }; } }
   if (uye && a.aktif) { if (uye.dogrulandi === false) out.dogrulanmadi = true; else out.puan = (await cuzdan(env, uye.eposta)).bakiye; }
   return j(out);
 }
@@ -166,7 +166,8 @@ export async function indirimOnizle(req, env, j, uye) {
 // ---------- Genel indirim kuponları (panelden tanımlanır) ----------
 // KV "kupon:<KOD>" { genel: true, kod, tip: 'yuzde'|'tutar', deger, min_tutar, baslangic, son, limit, kisi_basi, aktif, aciklama, kullanim, olusturma }
 //    "kupon-k:<KOD>:<eposta>" → sipariş no (kişi başı bir kez), "kupon-genel" [KOD…] (liste)
-export const indirimTutari = (k, ara) => yuv(Math.max(0, Math.min(ara, k.genel ? (k.tip === 'tutar' ? +k.deger : ara * k.deger / 100) : ara * k.oran / 100)));
+// tip 'kargo': ücretsiz kargo kuponu (oyun ödülü) — eşik altı sepette kargo ücreti kadar indirim (siparis-api ESIK/KARGO ile aynı)
+export const indirimTutari = (k, ara) => k.genel && k.tip === 'kargo' ? (ara < 975 ? 110 : 0) : yuv(Math.max(0, Math.min(ara, k.genel ? (k.tip === 'tutar' ? +k.deger : ara * k.deger / 100) : ara * k.oran / 100)));
 const tlY = (n) => (+n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL';
 async function genelKuponDogrula(env, k, eposta, ara) {
   const simdi = Date.now(), e = ep(eposta);

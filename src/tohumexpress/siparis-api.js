@@ -129,7 +129,7 @@ export const siparisDisa = (o) => ({
     : { type: 'individual', name: o.fatura.ad || o.musteri.ad, national_id: o.fatura.tckn || null, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null },
   items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, tax_rate: x.kdv ?? null, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0, personalization: x.kisisel || null })),
   customer_note: o.not || null,
-  note: o.odeme === 'eft' ? 'Havale/EFT ile sipariş verildi; ödemeyi kontrol ediniz.' + (o.not ? ' Müşteri notu: ' + o.not : '') : (o.not || null), shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m, by: g.k || null, type: g.tur || null })), session: o.oturum || null, tags: o.etiketler || [], marketing: o.pazarlama || null,
+  note: o.odeme === 'eft' ? 'Havale/EFT ile sipariş verildi; ödemeyi kontrol ediniz.' + (o.not ? ' Müşteri notu: ' + o.not : '') : (o.not || null), shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m, by: g.k || null, type: g.tur || null })), session: o.oturum || null, dropship: o.tedarik || null, tags: o.etiketler || [], marketing: o.pazarlama || null,
 });
 
 // Sipariş kargoya geçtiğinde müşteriye bir kez e-posta (takip numarası varsa). Bayrak kayda yazılır.

@@ -157,7 +157,7 @@ function alanlariUygula(c, v, BASE, slug, K) {
 }
 
 // variant_id / SKU / barkod / slug(+variant_name) → { slug, deger|null }
-function bul(x, BASE, K) {
+export function bul(x, BASE, K) {
   const ara = (alan, deger) => {
     const d = String(deger || '').trim().toLowerCase(); if (!d) return null;
     for (const [slug, c] of Object.entries(K)) {
@@ -175,7 +175,7 @@ function bul(x, BASE, K) {
   return null;
 }
 
-function tekGuncelle(K, BASE, hedef, alan) {
+export function tekGuncelle(K, BASE, hedef, alan) {
   const { slug, deger } = hedef;
   if (!BASE.urun[slug] && !(K[slug] && K[slug].yeni)) return 'ürün bulunamadı';
   const c = K[slug] || (K[slug] = {});

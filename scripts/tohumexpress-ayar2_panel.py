@@ -47,7 +47,7 @@ SAYFA = """<div class="ay-p" id="ay-oto" hidden><!-- AYAR2_PANEL --><h2 class="a
 <div class="card" style="margin-bottom:14px"><div id="kaL"></div></div></div>
 <div class="ay-p" id="ay-etkinlik" hidden><h2 class="ay-h">Etkinlik geçmişi</h2>
 <p class="pzNot">Panelde ve API ile yapılan her değişiklik (ürün, sipariş, kampanya, kupon, tanımlama, ayar) zaman, kişi ve işlemle kaydedilir. Son 3000 işlem saklanır. Müşteriye giden e-postalar siparişin kendi sayfasında görünür.</p>
-<div class="t2Bar"><input id="etQ" placeholder="Ara: ürün adresi, sipariş no, işlem"><select id="etT"><option value="">Tüm türler</option></select><select id="etK"><option value="">Herkes</option></select><input type="date" id="etB"><input type="date" id="etS"></div>
+<div class="t2Bar"><input id="etQ" placeholder="Ara: ürün adresi, sipariş no, işlem"><select id="etT"><option value="">Tüm türler</option></select><select id="etKs"><option value="">Herkes</option></select><input type="date" id="etB"><input type="date" id="etS"></div>
 <div class="card" style="padding:0"><div style="overflow-x:auto"><table class="t k2T" id="etL"></table></div></div><div style="margin-top:10px"><button class="btn" type="button" id="etD" hidden>Daha fazla göster</button></div></div>
 """
 a = '<div class="ay-p" id="ay-yedek" hidden>'
@@ -85,13 +85,13 @@ JS = r"""
     $e('kaL').onclick = async (e) => { const b = e.target.closest('[data-kop]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.kop); b.textContent = '✓ Kopyalandı'; setTimeout(() => (b.textContent = 'Kopyala'), 1500); } catch (x) {} }; });
   // Etkinlik geçmişi
   let ET = [], etN = 100; const YON = { POST: 'Ekledi / çalıştırdı', PUT: 'Kaydetti', PATCH: 'Güncelledi', DELETE: 'Sildi' };
-  const etCiz = () => { const q = $e('etQ').value.trim().toLocaleLowerCase('tr'), t = $e('etT').value, k = $e('etK').value, b = $e('etB').value, s2 = $e('etS').value;
+  const etCiz = () => { const q = $e('etQ').value.trim().toLocaleLowerCase('tr'), t = $e('etT').value, k = $e('etKs').value, b = $e('etB').value, s2 = $e('etS').value;
     const L = ET.filter((x) => (!t || x.tur === t) && (!k || x.kim === k) && (!b || x.t.slice(0, 10) >= b) && (!s2 || x.t.slice(0, 10) <= s2) && (!q || (x.p + ' ' + (x.nesne || '') + ' ' + x.tur).toLocaleLowerCase('tr').includes(q)));
     $e('etL').innerHTML = '<tr><th>Zaman</th><th>Kim</th><th>Tür</th><th>İşlem</th><th>Ayrıntı</th></tr>' + (L.slice(0, etN).map((x) => `<tr><td style="white-space:nowrap">${tarih(x.t)}</td><td>${esc(x.kim)}</td><td><span class="k2D p">${esc(x.tur)}</span></td><td>${YON[x.y] || x.y}${x.nesne ? ' · <b>' + esc(x.nesne) + '</b>' : ''}</td><td style="font-size:12.5px;color:var(--muted)"><code>${esc(x.p)}</code></td></tr>`).join('') || '<tr><td colspan="5" style="padding:20px;color:var(--muted)">Kayıt yok. Bundan sonra yapılan değişiklikler burada görünür.</td></tr>');
     $e('etD').hidden = L.length <= etN; };
   goster('etkinlik', async () => { const r = await sipApi('/activity', 'GET'); ET = (Array.isArray(r) ? r : []).slice().reverse();
-    $e('etT').innerHTML = '<option value="">Tüm türler</option>' + [...new Set(ET.map((x) => x.tur))].sort().map((x) => `<option>${esc(x)}</option>`).join(''); $e('etK').innerHTML = '<option value="">Herkes</option>' + [...new Set(ET.map((x) => x.kim))].map((x) => `<option>${esc(x)}</option>`).join(''); etCiz(); });
-  ['etQ', 'etT', 'etK', 'etB', 'etS'].forEach((x) => $e(x).addEventListener(x === 'etQ' ? 'input' : 'change', () => { etN = 100; etCiz(); })); $e('etD').onclick = () => { etN += 200; etCiz(); };
+    $e('etT').innerHTML = '<option value="">Tüm türler</option>' + [...new Set(ET.map((x) => x.tur))].sort().map((x) => `<option>${esc(x)}</option>`).join(''); $e('etKs').innerHTML = '<option value="">Herkes</option>' + [...new Set(ET.map((x) => x.kim))].map((x) => `<option>${esc(x)}</option>`).join(''); etCiz(); });
+  ['etQ', 'etT', 'etKs', 'etB', 'etS'].forEach((x) => $e(x).addEventListener(x === 'etQ' ? 'input' : 'change', () => { etN = 100; etCiz(); })); $e('etD').onclick = () => { etN += 200; etCiz(); };
 
   // SEO: gerçek 301 yönlendirmeleri (örnek satırlar yerine)
   const seo = $e('ay-seo');

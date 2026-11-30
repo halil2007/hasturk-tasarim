@@ -13,6 +13,8 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
+  tedarikci_siparis: 'Dropshipping: tedarikçiye yeni sipariş ve günlük bekleyen siparişler e-postası',
+  stok_tahmin: 'Stok tahmini özeti: tükenmek üzere olanlar ve önerilen sipariş adetleri (Uygulamalar › Stok tahmini)',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
   puan: 'Müşteriye "Mağaza puanı kazandınız" e-postası (yorum ödülü)',
@@ -180,6 +182,23 @@ ${kalemTablosu(o)}
 <p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Ödemeniz bekleniyor (#${o.no})`, html: kabuk('Ödemeniz bekleniyor', govde) };
   },
+  tedarikci_siparis(v) {
+    const L = v.siparisler || [];
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">${v.yeni ? 'Yeni sipariş' : 'Bugün hazırlanacak siparişler'}</h1>
+<p style="margin:0 0 12px">Merhaba ${esc(v.tedarikci)}, ${v.yeni ? 'size iletilen yeni bir sipariş var.' : `hazırlanmayı bekleyen ${L.length} siparişiniz var.`} Kargoya verdiğinizde takip numarasını aşağıdaki sayfanızdan girin.</p>
+${L.map((x) => `<div style="border:1px solid #e3e9e1;border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:14px"><b>Sipariş #${x.no}</b> · ${new Date(x.tarih).toLocaleDateString('tr-TR')}<br>${x.kalemler.map((k) => `${k.adet} × ${esc(k.ad)}${k.sku ? ' (' + esc(k.sku) + ')' : ''}`).join('<br>')}<div style="background:#f7f8f4;border-radius:8px;padding:8px 10px;margin-top:8px"><b>${esc(x.alici.ad)}</b> · ${esc(x.alici.tel)}<br>${esc(x.alici.adres)}<br>${esc(x.alici.ilce)} / ${esc(x.alici.il)}${x.not ? `<br><i>Not: ${esc(x.not)}</i>` : ''}</div></div>`).join('')}
+${dugme(v.link, 'Siparişlerimi aç ve takip numarası gir')}
+<p style="margin:12px 0 0;font-size:12.5px;color:#66725f">Bu bağlantı size özeldir; başkasıyla paylaşmayın.</p>`;
+    return { konu: v.yeni ? `Yeni sipariş #${L[0] && L[0].no}` : `Bugün hazırlanacak ${L.length} sipariş`, html: kabuk('Siparişler', govde) };
+  },
+  stok_tahmin(v) {
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Stok tahmini: sipariş verilmesi gerekenler</h1>
+<p style="margin:0 0 12px">Satış hızına göre tükenmek üzere olan ${v.liste.length} ürün. Önerilen adet; tedarik süresi, güvenlik stoğu ve kapsama gününe göre hesaplandı.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13.5px;border-top:1px solid #e6eadf"><tr><td style="padding:6px 0;color:#7a857b">Ürün</td><td align="right" style="color:#7a857b">Stok</td><td align="right" style="color:#7a857b">Kalan gün</td><td align="right" style="color:#7a857b">Önerilen</td></tr>
+${v.liste.map((x) => `<tr><td style="padding:7px 0;border-top:1px solid #eef1ea">${esc(x.ad)}</td><td align="right" style="border-top:1px solid #eef1ea">${x.stok}</td><td align="right" style="border-top:1px solid #eef1ea;color:${x.durum === 'acil' ? '#b42318' : '#7a5200'};font-weight:bold">${x.kalan_gun ?? '–'}</td><td align="right" style="border-top:1px solid #eef1ea;font-weight:bold">${x.oneri || '–'}</td></tr>`).join('')}</table>
+${dugme(SITE + '/yonetim#stok-tahmini', 'Panelde stok tahminini aç')}`;
+    return { konu: `Stok tahmini: ${v.liste.length} ürün için sipariş zamanı`, html: kabuk('Stok tahmini', govde) };
+  },
   dusuk_stok(v) {
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Stoğu azalan ürünler</h1>
 <p style="margin:0 0 12px">Stoğu ${v.esik} adet ve altında olan yayındaki ürünler (${v.liste.length}):</p>
@@ -278,7 +297,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok', 'stok_tahmin'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
     let ok = true, hata = null;
