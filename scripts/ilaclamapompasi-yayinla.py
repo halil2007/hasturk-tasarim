@@ -68,6 +68,7 @@ def veri_bosalt(h):
         try: deger, j = dec.raw_decode(h, i)
         except ValueError: continue
         if j - i < 400: continue
+        if re.search(r'\b(ILLER|ILCELER|MAHALLELER)\s*=\s*$', m.group(1)): continue  # il/ilçe/mahalle listesi ödeme ve manuel siparişte gerekir
         out.append(h[son:i] + ('[]' if isinstance(deger, list) else '{}')); son = j
     return ''.join(out) + h[son:]
 
