@@ -58,6 +58,16 @@ async function sorgula(a, orderId) {
   return { ok: false, mesaj: 'Banka sorgu yanıtı anlaşılamadı', ham: son.slice(0, 300) };
 }
 
+// Bankanın ret kodları müşteriye Türkçe ve anlaşılır biçimde (PayFor / kart şeması kodları)
+const RED = {
+  MR15: 'Ödeme, bankanızın doğrulama ekranında iptal edildi.', '05': 'Ödeme bankanız tarafından onaylanmadı.', '51': 'Kartınızın bakiyesi ya da limiti yetersiz.',
+  '54': 'Kartınızın son kullanma tarihi geçmiş.', '57': 'Kartınız internet alışverişine kapalı olabilir; bankanızla görüşün.', '58': 'Kartınız bu işleme kapalı; bankanızla görüşün.',
+  '14': 'Kart numarası geçersiz.', '12': 'İşlem bankanız tarafından reddedildi.', '41': 'Kart kayıp olarak bildirilmiş; bankanızla görüşün.', '43': 'Kart çalıntı olarak bildirilmiş; bankanızla görüşün.',
+  '62': 'Kartınız kısıtlı; bankanızla görüşün.', '65': 'Kartınızın günlük işlem sınırı dolmuş.', '82': 'Güvenlik kodu (CVV) hatalı.', 'N7': 'Güvenlik kodu (CVV) hatalı.',
+  '91': 'Bankanıza şu an ulaşılamıyor; biraz sonra tekrar deneyin.', '96': 'Banka sisteminde geçici bir sorun var; biraz sonra tekrar deneyin.', '99': 'Ödeme tamamlanamadı.',
+};
+const redMesaji = (kod, msj) => { const k = String(kod || '').toUpperCase(); if (RED[k]) return RED[k]; if (/^MR/.test(k)) return '3D Secure doğrulaması tamamlanamadı (kartınız internet alışverişine kapalı olabilir ya da doğrulama iptal edildi).'; const m = String(msj || '').trim(); return m && !/^[\x00-\x7f]*$/.test(m) ? m : 'Ödeme bankanız tarafından onaylanmadı.'; };
+
 // Ödeme sonucu sayfası (bankadan dönüşte gösterilir). Başarıda sipariş özeti ve (üye değilse) tek şifreyle hesap oluşturma.
 const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
 function sonucSayfasi(ok, no, mesaj, bekle, t, o) {
@@ -153,17 +163,17 @@ export async function odemeIstek(req, env, p, j, ctx) {
       if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
       return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); // bankanın siteler arası POST'unda çerez gelmez; GET'te gelir
     }
-    const imzaliRed = !dogru && imza && banka.ProcReturnCode && banka.ProcReturnCode !== '00';
+    const imzaliRed = !dogru && ((banka.ProcReturnCode && banka.ProcReturnCode !== '00') || (!banka.ProcReturnCode && banka['3DStatus'] && !/^[1234]$/.test(banka['3DStatus']))); // ad korunur: bankanın RET bildirimi
     if (!imzaliRed && (s.ag || (!s.kod && banka.ProcReturnCode === '00'))) { // banka sorgusuna ulaşılamadı ama banka başarılı dedi: elle kontrol
       o.odeme_durum = 'kontrol'; o.guncelleme = simdi; o.pos_son = { islem: orderId, banka_kod: banka.ProcReturnCode || null, banka_mesaj: banka.ErrMsg || null, sorgu: s.mesaj || null };
       log('Kart ödemesi doğrulanamadı: banka raporundan kontrol edin (' + orderId + ')');
       await env.SIPARIS.put(k, JSON.stringify(o));
       return sonucSayfasi(false, no, '', true);
     }
-    o.pos_son = { islem: orderId, kod: s.kod || banka.ProcReturnCode || null, mesaj: s.mesaj || banka.ErrMsg || null, t: simdi };
-    log('Kart ödemesi başarısız: ' + (s.mesaj || banka.ErrMsg || s.kod || 'bilinmeyen'));
+    o.pos_son = { islem: orderId, kod: banka.ProcReturnCode || s.kod || null, mesaj: banka.ErrMsg || s.mesaj || null, t: simdi };
+    log('Kart ödemesi başarısız: ' + (banka.ProcReturnCode ? banka.ProcReturnCode + ' ' : '') + (banka.ErrMsg || s.mesaj || 'bilinmeyen'));
     await env.SIPARIS.put(k, JSON.stringify(o));
-    return sonucSayfasi(false, no, banka.ErrMsg || (s.ag ? '' : s.mesaj), false, await odemeAnahtari(env, no));
+    return sonucSayfasi(false, no, redMesaji(banka.ProcReturnCode, banka.ErrMsg) || (s.ag ? '' : s.mesaj), false, await odemeAnahtari(env, no));
   }
   return null;
 }

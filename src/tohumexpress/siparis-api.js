@@ -149,7 +149,7 @@ async function manuelSiparis(req, env, BASE, j, ctx) {
 }
 
 // Kartla verilip ödemesi hiç alınmamış sipariş (ödeme sayfasında yarıda bırakılmış): sipariş listesinde ve entegrasyonlarda görünmez; Terk edilen sepetler'de listelenir
-export const odenmemisKart = (o) => o.odeme === 'kart' && !o.odeme_bilgi && (o.durum === 'odeme_bekleniyor' || o.durum === 'iptal');
+export const odenmemisKart = (o) => o.odeme === 'kart' && !o.odeme_bilgi && o.odeme_durum !== 'kontrol' && (o.durum === 'odeme_bekleniyor' || o.durum === 'iptal'); // banka "başarılı" deyip doğrulanamayan (kontrol) panelde görünür
 export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
   if (p === '/orders' && req.method === 'POST') return manuelSiparis(req, env, BASE, j, ctx);
   if (p === '/orders' && req.method === 'GET') {
