@@ -13,6 +13,7 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
+  onsiparis_stok: 'Ön sipariş verilen ürün stoğa girince müşteriye haber (Uygulamalar › Ön sipariş)',
   tedarikci_siparis: 'Dropshipping: tedarikçiye yeni sipariş ve günlük bekleyen siparişler e-postası',
   stok_tahmin: 'Stok tahmini özeti: tükenmek üzere olanlar ve önerilen sipariş adetleri (Uygulamalar › Stok tahmini)',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
@@ -181,6 +182,14 @@ ${kalemTablosu(o)}
 ${kalemTablosu(o)}
 <p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Ödemeniz bekleniyor (#${o.no})`, html: kabuk('Ödemeniz bekleniyor', govde) };
+  },
+  onsiparis_stok(o) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ürününüz stoğa girdi</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 14px">#${o.no} numaralı ön siparişinizdeki <b>${esc(o.urun)}</b> stoğumuza girdi. Siparişinizi hazırlayıp en kısa sürede kargoya vereceğiz; kargo takip numarası ayrıca e-postayla gelecek.</p>
+${kalemTablosu(o)}
+<p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
+    return { konu: `Ürününüz stoğa girdi (#${o.no})`, html: kabuk('Ürününüz stoğa girdi', govde) };
   },
   tedarikci_siparis(v) {
     const L = v.siparisler || [];
