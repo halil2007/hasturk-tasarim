@@ -857,7 +857,7 @@ def teklif_sayfa(h, f):
 
 def capraz_odeme(h, f):
     if f != 'tohumexpress-odeme.html' or "  const veri = { kupon:" not in h: return h
-    h = h.replace("  const veri = { kupon:", "  const veri = { kisisel: (() => { try { const M = JSON.parse(sessionStorage.getItem('teKis') || '{}'), o = {}; SEPET.forEach((x) => { if (M[x[0]]) o[x[0]] = M[x[0]]; }); return o; } catch (e) { return {}; } })(), kurtar: (() => { try { return sessionStorage.getItem('teKurtar') || ''; } catch (e) { return ''; } })(), oturum: (() => { try { return JSON.parse(sessionStorage.getItem('teOt') || 'null'); } catch (e) { return null; } })(), teklif: (window.teTeklifVeri ? window.teTeklifVeri() : null), kupon:", 1)
+    h = h.replace("  const veri = { kupon:", "  const veri = { cerez: (() => { try { return localStorage.getItem('te_cerez'); } catch (e) { return null; } })(), kisisel: (() => { try { const M = JSON.parse(sessionStorage.getItem('teKis') || '{}'), o = {}; SEPET.forEach((x) => { if (M[x[0]]) o[x[0]] = M[x[0]]; }); return o; } catch (e) { return {}; } })(), kurtar: (() => { try { return sessionStorage.getItem('teKurtar') || ''; } catch (e) { return ''; } })(), oturum: (() => { try { return JSON.parse(sessionStorage.getItem('teOt') || 'null'); } catch (e) { return null; } })(), teklif: (window.teTeklifVeri ? window.teTeklifVeri() : null), kupon:", 1)
     return h.replace('</body>', CAPRAZ_JS + KAMPANYA_JS + '</body>', 1)
 
 def kart_odeme(h, f):

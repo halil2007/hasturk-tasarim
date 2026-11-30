@@ -11,6 +11,8 @@ export const OLAYLAR = {
   musteri_teslim: 'Müşteriye "Siparişiniz teslim edildi" e-postası (ürünleri değerlendirme bağlantısıyla)',
   musteri_iptal: 'Müşteriye "Siparişiniz iptal edildi" e-postası',
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
+  havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
+  dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
   puan: 'Müşteriye "Mağaza puanı kazandınız" e-postası (yorum ödülü)',
@@ -164,10 +166,26 @@ ${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px 
   musteri_iptal(o) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz iptal edildi</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
-<p style="margin:0 0 14px">#${o.no} numaralı siparişiniz iptal edildi.${o.odeme === 'kart' && o.odeme_bilgi ? ' Kartınızdan çekilen tutar bankanızın süreçlerine göre kartınıza iade edilir.' : ''}</p>
+<p style="margin:0 0 14px">#${o.no} numaralı siparişiniz iptal edildi.${o.odeme === 'kart' && o.odeme_bilgi ? ' Kartınızdan çekilen tutar bankanızın süreçlerine göre kartınıza iade edilir.' : ''}${o.iptal_neden ? ' ' + esc(o.iptal_neden) : ''}</p>
 ${kalemTablosu(o)}
 <p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Siparişiniz iptal edildi (#${o.no})`, html: kabuk('Siparişiniz iptal edildi', govde) };
+  },
+  havale_hatirlat(o) {
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ödemeniz bekleniyor</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0">#${o.no} numaralı siparişinizin havale/EFT ödemesi henüz hesabımıza ulaşmadı. Ödemeyi yaptıysanız bu e-postayı dikkate almayın; ödeme geçtiğinde siparişinizi hazırlamaya başlayacağız.${o.iptal_saat ? ` Ödenmeyen siparişler ${o.iptal_saat} saat sonunda iptal edilir.` : ''}</p>
+<div style="background:#fff8e6;border:1px solid #f3dfb0;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b><br>Tutar: <b>${tl(o.toplam)}</b><br>Açıklama kısmına sipariş numaranızı (<b>${o.no}</b>) yazın.</div>
+${kalemTablosu(o)}
+<p style="margin:16px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilirsiniz.</p>`;
+    return { konu: `Ödemeniz bekleniyor (#${o.no})`, html: kabuk('Ödemeniz bekleniyor', govde) };
+  },
+  dusuk_stok(v) {
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Stoğu azalan ürünler</h1>
+<p style="margin:0 0 12px">Stoğu ${v.esik} adet ve altında olan yayındaki ürünler (${v.liste.length}):</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${v.liste.slice(0, 200).map((x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad)}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0;border-bottom:1px solid #eef1ea;font-weight:bold;color:${x.stok <= 0 ? '#b42318' : '#7a5200'}">${x.stok <= 0 ? 'Tükendi' : x.stok + ' adet'}</td></tr>`).join('')}</table>
+${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
+    return { konu: `Stok uyarısı: ${v.liste.length} ürün azaldı`, html: kabuk('Stok uyarısı', govde) };
   },
   yeni_siparis(o) {
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Yeni sipariş: #${o.no}</h1>
@@ -241,7 +259,7 @@ ${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
 
 // Olay e-postası: ayar yoksa ya da olay kapalıysa sessizce geçer; sonuç günlüğe yazılır. ctx.waitUntil içinde çağrılır.
 // Siparişe bağlı e-posta kaydı (panelde sipariş zaman çizelgesi ve önizleme): "eposta-sip:<no>" [{ id, t, tur, konu, kime, ok }], "eposta-html:<no>:<id>"
-export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', musteri_teslim: 'Sipariş teslim edildi', musteri_iptal: 'Sipariş iptal edildi', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
+export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', musteri_teslim: 'Sipariş teslim edildi', musteri_iptal: 'Sipariş iptal edildi', havale_hatirlat: 'Havale ödeme hatırlatması', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
 async function sipEpostaKaydet(env, no, k, html) {
   try { const id = Date.now().toString(36), key = 'eposta-sip:' + no, L = (await env.SIPARIS.get(key, 'json')) || [];
     L.push({ id, t: new Date().toISOString(), ...k }); await env.SIPARIS.put(key, JSON.stringify(L.slice(-60)), { expirationTtl: 400 * 86400 });
@@ -260,7 +278,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
     let ok = true, hata = null;
