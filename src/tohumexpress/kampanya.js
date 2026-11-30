@@ -125,6 +125,27 @@ export async function kampanyaKullan(env, o, yon = 1) {
   } catch (e) {}
 }
 
+// Sepet: "bir sonraki kademe" ilerlemesi — POST /api/adet-ilerleme { kalemler:[[anahtar,adet]] }
+// Her otomatik "adede göre" kampanya için (ürün bazlı hesapta her ürün grubu ayrı): şu anki adet, ulaşılan ve sonraki kademe
+export async function adetIlerleme(req, env, BASE, j, birimFiyat) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  if (!(await appAyar(env, 'adet')).aktif) return j({ liste: [] });
+  let v; try { v = JSON.parse((await req.text()).slice(0, 8000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const C = await adetListe(env); if (!C.length) return j({ liste: [] });
+  const K = await katalogOku(env), kalemler = [];
+  for (const x of (Array.isArray(v.kalemler) ? v.kalemler.slice(0, 60) : [])) { const b = birimFiyat(x[0], BASE, K); if (!b) continue; kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: Math.max(1, Math.min(999, parseInt(x[1], 10) || 1)), birim: b.price }); }
+  const Z = zengin(kalemler, BASE, K), T = (await kampanyalar(env)).filter((c) => c.tur === 'adet'), out = [];
+  for (const c0 of C) { const c = T.find((y) => y.baslik === c0.baslik && JSON.stringify(y.adet) === JSON.stringify(c0.a)); if (!c) continue;
+    const A = c.adet || {}, Kd = [...(A.kademeler || [])].filter((k) => +k.adet > 0 && +k.deger > 0).sort((a, b) => a.adet - b.adet); if (!Kd.length) continue;
+    const U = Z.filter((x) => kapsamda(c, x)); if (!U.length) continue;
+    const gr = A.hesap === 'toplam' ? [[null, U]] : Object.entries(U.reduce((G, y) => { (G[y.slug] = G[y.slug] || []).push(y); return G; }, {}));
+    for (const [sl, L] of gr) { const n = L.reduce((t, y) => t + y.adet, 0), simdi = [...Kd].reverse().find((k) => n >= +k.adet) || null, sonra = Kd.find((k) => n < +k.adet) || null;
+      const u = sl ? urunDisa(sl, BASE, K) : null;
+      out.push({ baslik: c.baslik, tur: A.deger === 'tutar' ? 'tutar' : 'yuzde', adet: n, simdi: simdi ? +simdi.deger : 0, simdi_adet: simdi ? +simdi.adet : 0, sonraki: sonra ? { adet: +sonra.adet, deger: +sonra.deger, eksik: +sonra.adet - n } : null, en_ust: +Kd[Kd.length - 1].adet, urun: u ? u.name : null, toplam: A.hesap === 'toplam' }); } }
+  out.sort((a, b) => (a.sonraki ? a.sonraki.eksik : 1e9) - (b.sonraki ? b.sonraki.eksik : 1e9));
+  return j({ liste: out.slice(0, 3) });
+}
+
 // Ödeme sayfası önizleme: POST /api/kampanya { kalemler:[[anahtar,adet]], eposta, kupon }
 export async function kampanyaOnizle(req, env, BASE, j, uye, birimFiyat) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
@@ -231,4 +252,13 @@ var ciz=function(){var p=fiyat();if(!p){box.style.display='none';return}box.styl
  box.innerHTML='<b>'+es(c.baslik||'Çok al, az öde')+'</b><div class="ak">'+S.map(function(x){return '<button type="button" class="k'+(x.adet===aktif?' on':'')+'" data-a="'+x.adet+'">'+(x.o?'<em>%'+String(Math.round(x.o*10)/10).replace('.',',')+'</em>':'')+'<i>'+x.adet+(x.adet>1?'+':'')+' adet</i><span>'+fm(x.b)+'</span>'+(x.o?'<s>'+fm(p)+'</s>':'<small>birim fiyat</small>')+'</button>'}).join('')+'</div>'+(tek?'<button type="button" class="ae">'+(aktif>1?aktif+' adet sepete ekle · '+fm(S.filter(function(x){return x.adet===aktif})[0].b*aktif):'Sepete ekle')+'</button>':'')+'<small class="an">'+(c.a.hesap==='toplam'?'Kampanyadaki ürünlerin toplam adedine göre; ':'Aynı üründen alınan adede göre; ')+'indirim ödeme sayfasında uygulanır.'+(c.uye?' Yalnız üyeler için.':'')+'</small>'};
 box.addEventListener('click',function(e){var b=e.target.closest('button.k');if(b&&q){q.value=b.dataset.a;q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}));ciz();return}if(e.target.closest('.ae')){var a=document.querySelector('.add2');if(a)a.click()}});
 if(q){q.addEventListener('input',ciz);q.addEventListener('change',ciz);[].forEach.call(document.querySelectorAll('.qty button'),function(b){b.addEventListener('click',function(){setTimeout(ciz,0)})})}
-ciz();try{new MutationObserver(function(){ciz()}).observe(pEl,{childList:true,subtree:true,characterData:true})}catch(e){}})['catch'](function(){})})();`;
+ciz();try{new MutationObserver(function(){ciz()}).observe(pEl,{childList:true,subtree:true,characterData:true})}catch(e){}})['catch'](function(){})})();
+(function(){if(decodeURIComponent(location.pathname).indexOf('/sepet')!==0)return;var es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]})};
+var st=document.createElement('style');st.textContent='.teAi{border:1px solid #d9e7dc;background:#f7fbf8;border-radius:14px;padding:12px 14px;margin:12px 0;display:grid;gap:10px}.teAi .r{display:grid;gap:6px}.teAi p{margin:0;font-size:14.5px;line-height:1.4;color:#1f2a22}.teAi p b{color:#1d6b34}.teAi .c{height:8px;border-radius:999px;background:#e3ece5;overflow:hidden}.teAi .c i{display:block;height:100%;background:#1d6b34;border-radius:999px;transition:width .3s}.teAi small{color:#5f6b62;font-size:12.5px}';document.head.appendChild(st);
+var box=null,son='',t0=0,yaz=function(L){if(!L.length){if(box)box.remove();box=null;return}if(!box||!box.isConnected){box=document.createElement('div');box.className='teAi';var h=document.querySelector('main h1');if(!h)return;var t=h.parentNode&&/ptitle|flex/.test(h.parentNode.className+' '+getComputedStyle(h.parentNode).display)?h.parentNode:h;t.parentNode.insertBefore(box,t.nextSibling)}
+ var d=function(x,v){return x.tur==='tutar'?'adet başına '+v.toLocaleString('tr-TR')+' TL':'%'+String(v).replace('.',',')};
+ box.innerHTML=L.map(function(x){var ad=x.toplam?'kampanyadaki ürünlerden':(x.urun?'<b style="color:inherit">'+es(x.urun)+'</b> ürününden':'bu üründen'),y=x.sonraki?Math.min(100,Math.round(x.adet/x.sonraki.adet*100)):100;
+  return '<div class="r"><p>'+(x.sonraki?ad+' <b>'+x.sonraki.eksik+' adet daha</b> eklerseniz <b>'+d(x,x.sonraki.deger)+' indirim</b>'+(x.simdi?' (şu an '+d(x,x.simdi)+')':''):'<b>'+d(x,x.simdi)+' indirim</b> kazandınız: '+ad+' en üst kademedesiniz.')+'</p><div class="c"><i style="width:'+y+'%"></i></div><small>'+es(x.baslik)+' · indirim ödeme sayfasında uygulanır</small></div>'}).join('')};
+var kontrol=function(){var S=[];try{S=JSON.parse(localStorage.getItem('teSepet')||'[]')||[]}catch(e){}var k=JSON.stringify(S);if(k===son)return;son=k;if(!S.length){yaz([]);return}
+ fetch('/api/adet-ilerleme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kalemler:S.map(function(x){return[x[0],x[1]]})})}).then(function(r){return r.json()}).then(function(d){yaz((d&&d.liste)||[])})['catch'](function(){})};
+kontrol();setInterval(kontrol,1200);addEventListener('storage',kontrol)})();`;

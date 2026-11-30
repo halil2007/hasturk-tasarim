@@ -35,7 +35,7 @@ import { siparisEkApi } from './siparis-ek.js';
 import { sepetGeri } from './sepet-terk.js';
 import { raporApi, favIstek } from './rapor.js';
 import { pazarlamaApi, popupIstek, POPUP_JS, pzTiklama, pazarlamaZamanla } from './pazarlama.js';
-import { kampanyaOnizle, kampanyaApi } from './kampanya.js';
+import { kampanyaOnizle, kampanyaApi, adetIlerleme } from './kampanya.js';
 import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle, kuponApi } from './cuzdan.js';
 import { epostaOlay } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
@@ -51,7 +51,7 @@ export { Canli, Gorsel };
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
 const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
-tanimEkle(BASKI_TANIM, MODA_TANIM, URUNBUL_TANIM); // Uygulama pazarı: modüllerin kendi tanımları
+tanimEkle(BASKI_TANIM, MODA_TANIM, ...(F['/urunbul/menu.json'] ? [URUNBUL_TANIM] : [])); // Ürün Bul yalnız menüsü olan sitede // Uygulama pazarı: modüllerin kendi tanımları
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
 const bin = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
@@ -249,6 +249,7 @@ async function isle(req, env, ctx) {
     if (p === '/api/siparis') return siparisKaydet(req, env, BASE, json, ctx);
     if (p === '/api/sepet-iz') return sepetIzle(req, env, BASE, json);
     if (p === '/uygulama.js') return new Response(UYG2_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+    if (p === '/api/adet-ilerleme') return adetIlerleme(req, env, BASE, json, birimFiyat);
     if (p === '/api/kampanya') return kampanyaOnizle(req, env, BASE, json, await uyeOturum(req, env), birimFiyat);
     if (p === '/api/teklif') return teklifIstek(req, env, BASE, json);
     if (p.startsWith('/api/popup')) { const r = await popupIstek(req, env, p, json); if (r) return r; }
