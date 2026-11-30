@@ -1,6 +1,7 @@
 // Tohum Express Worker: sayfalar, yönlendirmeler, sipariş kaydı ve API.
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) bu dosyanın başına sayfaları, ürün temelini ve yönlendirmeleri ekler:
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
+import { katalogYaz } from './katalog-api.js';
 import { urunApi, katalogOku, canliBetik, canliKatman, merchantAkisi, birimFiyat } from './katalog-api.js';
 import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe, iletisimKaydet, mesajApi, odenmeyenKartIptal, odenmemisKart } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
@@ -12,6 +13,7 @@ import { odemeIstek, posApi } from './pos.js';
 import { sepetIzle, terkApi } from './sepet-terk.js';
 import { teklifIstek, caprazApi, TEKLIF_JS } from './capraz.js';
 import { segmentApi } from './segment.js';
+import { kisiselApi, kisiselSetler } from './kisisel.js';
 import { tanimApi, tanimOku, sepetLinki } from './tanim.js';
 import { siparisEkApi } from './siparis-ek.js';
 import { sepetGeri } from './sepet-terk.js';
@@ -64,7 +66,7 @@ async function api(req, env, yol, ctx) {
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
     if (p === '/stock-alerts' && req.method === 'GET') return json({ data: await stokBildirimListe(env) });
-    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
+    const yanit = (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (p.startsWith('/personalizations') ? await kisiselApi(req, env, p, json, BASE, await katalogOku(env), katalogYaz) : null) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
     if (req.method !== 'GET' && yanit.status < 300 && ctx && (/^\/(products|variants)/.test(p) || /^\/blog\//.test(p))) {
       ctx.waitUntil((async () => { try { const d = await yanit.clone().json(), x = d && d.data; const L = [];
@@ -191,7 +193,7 @@ async function isle(req, env, ctx) {
     if (p === '/api/teklif') return teklifIstek(req, env, BASE, json);
     if (p.startsWith('/api/popup')) { const r = await popupIstek(req, env, p, json); if (r) return r; }
     if (p.startsWith('/sepet/geri/') && env.SIPARIS) return sepetGeri(req, env, p);
-    if (p === '/sepet/l') return sepetLinki(req);
+    if (p === '/sepet/l') return sepetLinki(req, env);
     if (p === '/api/fav') return favIstek(req, env, BASE);
     if (p === '/popup.js') return new Response(POPUP_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/teklif.js') return new Response(TEKLIF_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
@@ -295,7 +297,7 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE, acik, acik ? await tanimOku(env) : null)) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>');
+    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; govde = govde.replace('<head>', '<head>\n' + canliBetik(canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null)) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>');
       // Şablondaki örnek ana görsel yerine bu ürünün görseli (yoksa boş): tarayıcı yanlış görseli indirmez
       if (acik) { const b = anaGorsel(K, acik), ad = (BASE.urun[acik] || [])[0] || ''; govde = govde.replace(/<img id="mainImg" src="[^"]*" alt="[^"]*">/, `<img id="mainImg" ${b ? `src="${b}" ` : ''}alt="${String(ad).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}" fetchpriority="high">`); } }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)

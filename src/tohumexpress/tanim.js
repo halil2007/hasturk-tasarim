@@ -4,13 +4,14 @@
 //    "satinalma" [{ id, no, tedarikci, ref, durum:'taslak'|'onayli'|'kismi'|'teslim'|'iptal', kalemler:[{ anahtar, ad, adet, fiyat, kdv, teslim }], kargo:{ firma, takip, tarih }, not, tarih, gecmis:[] }]
 //    "stok-sayim" [{ id, ad, yontem:'sayarak'|'filtre', filtre:{}, sifirla, kalemler:[{ anahtar, ad, beklenen, sayilan }], durum:'acik'|'tamam', tarih, tamam }]
 // Alış fiyatları yalnız KV'de tutulur (depoya yazılmaz).
-import { katalogOku, urunDisa, stokAyarla } from './katalog-api.js';
+import { katalogOku, katalogYaz, urunDisa, stokAyarla } from './katalog-api.js';
 
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
 const kimlik = (on) => on + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
 const VARS_BIRIM = [{ k: 'Lt', ad: 'Litre' }, { k: 'Kg', ad: 'Kilogram' }, { k: 'Gr', ad: 'Gram' }, { k: 'Adet', ad: 'Adet' }, { k: 'm', ad: 'Metre' }];
-export async function tanimOku(env) { const t = (await env.SIPARIS.get('urun-tanim', 'json')) || {}; return { alanlar: t.alanlar || [], etiketler: t.etiketler || [], birimler: t.birimler && t.birimler.length ? t.birimler : VARS_BIRIM, markalar: t.markalar || {} }; }
+// varyantlar: [{ id, ad, gorunum:'dugme'|'renk'|'liste', degerler:[{ ad, renk }] }]; gruplar: [{ id, ad, baslik, urunler:[{ slug, etiket, renk }] }]
+export async function tanimOku(env) { const t = (await env.SIPARIS.get('urun-tanim', 'json')) || {}; return { alanlar: t.alanlar || [], etiketler: t.etiketler || [], birimler: t.birimler && t.birimler.length ? t.birimler : VARS_BIRIM, markalar: t.markalar || {}, varyantlar: t.varyantlar || [], gruplar: t.gruplar || [] }; }
 
 // Katalogdaki tüm ürün + seçenek anahtarları (sayım ve satın alma için)
 function kalemListesi(BASE, K, f) {
@@ -22,16 +23,17 @@ function kalemListesi(BASE, K, f) {
 }
 
 // Site: /sepet/l?u=slug:adet,slug|seçenek:adet&k=KUPON  → sepeti doldurur ve ödeme sayfasına götürür (kaynak: sepet linki)
-export function sepetLinki(req) {
+export async function sepetLinki(req, env) {
   const u = new URL(req.url), L = String(u.searchParams.get('u') || '').split(',').map((x) => { const i = x.lastIndexOf(':'); return i > 0 ? [decodeURIComponent(x.slice(0, i)).slice(0, 200), Math.max(1, Math.min(999, parseInt(x.slice(i + 1), 10) || 1))] : [decodeURIComponent(x).slice(0, 200), 1]; }).filter((x) => /^[\w-]+(\|.+)?$/.test(x[0])).slice(0, 30);
   const k = String(u.searchParams.get('k') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24), kay = String(u.searchParams.get('s') || 'sepet_linki').replace(/[^\w-]/g, '').slice(0, 40);
+  const lid = String(u.searchParams.get('l') || '').replace(/[^\w]/g, '').slice(0, 20); if (lid && env && env.SIPARIS) { try { const ip = (req.headers.get('cf-connecting-ip') || '0').split(':').slice(0, 4).join(':'), hk = 'sl-ip:' + lid + ':' + ip; if (!(await env.SIPARIS.get(hk))) { await env.SIPARIS.put(hk, '1', { expirationTtl: 86400 }); await env.SIPARIS.put('sl-tik:' + lid, String((+(await env.SIPARIS.get('sl-tik:' + lid)) || 0) + 1)); } } catch (e) {} }
   const v = JSON.stringify({ L, k }).replace(/</g, '\\u003c');
   return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepetiniz hazırlanıyor</title></head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#334">Sepetiniz hazırlanıyor…
-<script>(function(){var v=${v};try{if(v.L.length)sessionStorage.setItem('teSepet',JSON.stringify(v.L));if(v.k)sessionStorage.setItem('teKuponOn',v.k)}catch(e){}location.replace('/odeme?utm_source=${kay}&utm_medium=cart_link')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+<script>(function(){var v=${v};try{if(v.L.length)sessionStorage.setItem('teSepet',JSON.stringify(v.L));if(v.k)sessionStorage.setItem('teKuponOn',v.k)}catch(e){}location.replace('/odeme?utm_source=${kay}&utm_medium=cart_link${lid ? '&utm_campaign=' + lid : ''}')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
 export async function tanimApi(req, env, p, j, BASE, kim) {
-  if (!/^\/(product-definitions|suppliers|purchases|stock-counts|catalog-items)(\/|$)/.test(p)) return null;
+  if (!/^\/(product-definitions|suppliers|purchases|stock-counts|catalog-items|catalog-links)(\/|$)/.test(p)) return null;
   let v = {}; if (['POST', 'PATCH', 'PUT'].includes(req.method)) { const t = await req.text(); if (t) { try { v = JSON.parse(t); } catch (e) { return j({ hata: 'biçim' }, 400); } } }
   const yapan = kim ? (kim.panel ? 'Panel' : (kim.ad || 'API')) : 'Panel', simdi = new Date().toISOString();
   // ---- tanımlamalar
@@ -41,9 +43,19 @@ export async function tanimApi(req, env, p, j, BASE, kim) {
     if (Array.isArray(v.alanlar)) T.alanlar = v.alanlar.slice(0, 40).map((a) => ({ id: String(a.id || '').replace(/[^\w-]/g, '').slice(0, 30) || kimlik('A'), ad: temiz(a.ad, 60), tur: ['metin', 'sayi', 'secim', 'coklu', 'evet'].includes(a.tur) ? a.tur : 'metin', secenekler: (Array.isArray(a.secenekler) ? a.secenekler : []).map((x) => temiz(x, 60)).filter(Boolean).slice(0, 40), birim: temiz(a.birim, 12), goster: a.goster !== false, filtre: !!a.filtre })).filter((a) => a.ad);
     if (Array.isArray(v.etiketler)) T.etiketler = v.etiketler.slice(0, 80).map((x) => ({ ad: temiz(x.ad, 40), renk: /^#[0-9a-f]{6}$/i.test(x.renk || '') ? x.renk : '#64748b' })).filter((x) => x.ad);
     if (Array.isArray(v.birimler)) T.birimler = v.birimler.slice(0, 20).map((x) => ({ k: temiz(x.k, 10), ad: temiz(x.ad, 30) })).filter((x) => x.k);
+    if (Array.isArray(v.varyantlar)) T.varyantlar = v.varyantlar.slice(0, 80).map((x) => ({ id: String(x.id || '').replace(/[^\w-]/g, '').slice(0, 30) || kimlik('V'), ad: temiz(x.ad, 60), gorunum: ['dugme', 'renk', 'liste'].includes(x.gorunum) ? x.gorunum : 'dugme', degerler: (Array.isArray(x.degerler) ? x.degerler : []).slice(0, 100).map((d) => ({ ad: temiz(d.ad, 40), renk: /^#[0-9a-f]{6}$/i.test(d.renk || '') ? d.renk : undefined })).filter((d) => d.ad) })).filter((x) => x.ad);
+    if (Array.isArray(v.gruplar)) T.gruplar = v.gruplar.slice(0, 200).map((x) => ({ id: String(x.id || '').replace(/[^\w-]/g, '').slice(0, 30) || kimlik('G'), ad: temiz(x.ad, 80), baslik: temiz(x.baslik, 40) || 'Diğer seçenekler', urunler: (Array.isArray(x.urunler) ? x.urunler : []).slice(0, 30).map((u) => ({ slug: String(u.slug || '').replace(/[^\w-]/g, '').slice(0, 120), etiket: temiz(u.etiket, 40), renk: /^#[0-9a-f]{6}$/i.test(u.renk || '') ? u.renk : undefined })).filter((u) => u.slug) })).filter((x) => x.ad && x.urunler.length);
     if (v.markalar && typeof v.markalar === 'object') T.markalar = Object.fromEntries(Object.entries(v.markalar).slice(0, 300).map(([a, b]) => [temiz(a, 80), { not: temiz(b && b.not, 300), web: temiz(b && b.web, 200) }]));
     await env.SIPARIS.put('urun-tanim', JSON.stringify(T)); return j({ data: T });
   }
+  if (p === '/product-definitions/brand-rename' && req.method === 'POST') { const eski = temiz(v.from, 80), yeni = temiz(v.to, 80); if (!eski || !yeni) return j({ hata: 'Eski ve yeni marka adını yazın.' }, 422); const K = await katalogOku(env); let n = 0;
+    for (const s of [...new Set([...Object.keys(BASE.urun), ...Object.keys(K)])]) { const u = urunDisa(s, BASE, K); if (u && u.brand === eski) { (K[s] = K[s] || {}).marka = yeni; K[s].guncelleme = simdi; n++; } } if (n) await katalogYaz(env, K);
+    const T = await tanimOku(env); if (T.markalar[eski]) { T.markalar[yeni] = T.markalar[eski]; delete T.markalar[eski]; await env.SIPARIS.put('urun-tanim', JSON.stringify(T)); } return j({ data: { degisen: n } }); }
+  // ---- kayıtlı sepet linkleri: [{ id, ad, kalemler:[[anahtar, adet]], kupon, kaynak, olusturma, tik }]
+  if (p === '/catalog-links' && req.method === 'GET') { const L = (await env.SIPARIS.get('sepet-linkleri', 'json')) || []; const S = await Promise.all(L.map((x) => env.SIPARIS.get('sl-tik:' + x.id))); return j({ data: L.map((x, i) => ({ ...x, tik: +S[i] || 0 })).reverse() }); }
+  if (p === '/catalog-links' && req.method === 'POST') { const L = (await env.SIPARIS.get('sepet-linkleri', 'json')) || []; const x = { id: 'L' + Date.now().toString(36), ad: temiz(v.ad, 80) || 'Sepet linki', kalemler: (Array.isArray(v.kalemler) ? v.kalemler : []).slice(0, 30).map((k) => [temiz(k[0], 200), Math.max(1, Math.min(999, parseInt(k[1], 10) || 1))]).filter((k) => k[0]), kupon: temiz(v.kupon, 24).toUpperCase(), kaynak: String(v.kaynak || 'sepet_linki').replace(/[^\w-]/g, '').slice(0, 40) || 'sepet_linki', olusturma: simdi, yapan };
+    if (!x.kalemler.length) return j({ hata: 'En az bir ürün ekleyin.' }, 422); L.push(x); await env.SIPARIS.put('sepet-linkleri', JSON.stringify(L.slice(-300))); return j({ data: x }, 201); }
+  { const ml = p.match(/^\/catalog-links\/(L[\w]{2,20})$/); if (ml && req.method === 'DELETE') { const L = ((await env.SIPARIS.get('sepet-linkleri', 'json')) || []).filter((x) => x.id !== ml[1]); await env.SIPARIS.put('sepet-linkleri', JSON.stringify(L)); return j({ data: { silindi: ml[1] } }); } }
   if (p === '/catalog-items' && req.method === 'GET') { const u = new URL(req.url), K = await katalogOku(env), f = {}; for (const k of ['kategori', 'marka', 'etiket', 'tedarikci']) if (u.searchParams.get(k)) f[k] = u.searchParams.get(k); return j({ data: kalemListesi(BASE, K, Object.keys(f).length ? f : null) }); }
   // ---- tedarikçiler
   const TD = (await env.SIPARIS.get('tedarikciler', 'json')) || [];

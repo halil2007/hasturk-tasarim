@@ -2,6 +2,7 @@
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
 import { pzKaynak } from './pazarlama.js';
+import { kisiselSetler, kisiselHesapla } from './kisisel.js';
 import { hediyeKarti, hediyeDus } from './siparis-ek.js';
 import { epostaOlay, sipEpostalari, sipEpostaHtml, EPOSTA_AD, SABLON } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
@@ -38,13 +39,15 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const eposta = String(m.eposta || '').trim().slice(0, 160); if (eposta && !EPOSTA.test(eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
   if (!(await hizSiniri(env, req, 'siparis-ip', 12))) return j({ hata: 'Kısa sürede çok fazla sipariş denemesi yapıldı. Lütfen biraz sonra tekrar deneyin ya da bizi arayın.' }, 429);
   const kalemler = [];
+  const KS = String(JSON.stringify(v.kisisel || {})).length < 40000 && v.kisisel && typeof v.kisisel === 'object' ? v.kisisel : {}, SETLER = ham_kalemler.some((x) => String(x[0]).includes('~')) ? await kisiselSetler(env) : [];
   for (const x of ham_kalemler) {
     const b = birimFiyat(x[0], BASE, K), n = Math.max(1, Math.min(999, parseInt(x[1], 10) || 1));
+    let kis = null; if (String(x[0]).includes('~')) { const sl = String(x[0]).split('~')[0].split('|')[0], set = SETLER.find((y) => y.id === (K[sl] || {}).kisisel), k0 = KS[x[0]]; if (!set || !k0) return j({ hata: 'Kişiselleştirilmiş ürünün seçimleri bulunamadı; ürünü sepete yeniden ekleyin.' }, 409); kis = kisiselHesapla(set, k0.secim); if (kis.hata) return j({ hata: kis.hata }, 422); }
     if (!b || !b.aktif) return j({ hata: 'ürün satışta değil: ' + metin(x[2] || x[0], 80) }, 409);
     if (!b.in_stock) return j({ hata: 'stokta yok: ' + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);
-    const topAdet = (kalemler.filter((y) => y.anahtar === String(x[0]).slice(0, 200)).reduce((s, y) => s + y.adet, 0)) + n; // aynı ürün birden çok satırda gelirse toplamı
+    const topAdet = (kalemler.filter((y) => y.anahtar === String(x[0]).split('~')[0].slice(0, 200)).reduce((s, y) => s + y.adet, 0)) + n; // aynı ürün birden çok satırda gelirse toplamı
     if (b.stock != null && topAdet > b.stock) return j({ hata: `Bu üründen stokta ${b.stock} adet var: ` + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') + '. Lütfen sepetinizdeki adedi azaltın.' }, 409);
-    kalemler.push({ gorsel: b.image || null, anahtar: String(x[0]).slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), birim: b.price, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
+    kalemler.push({ gorsel: b.image || null, anahtar: String(x[0]).split('~')[0].slice(0, 200), adet: n, ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') + (kis && kis.ozet ? ' (' + kis.ozet + ')' : ''), birim: yuvarla(b.price + (kis ? kis.ek : 0)), kisisel: kis && kis.satir.length ? kis.satir : undefined, kdv: b.tax_rate, urun_id: b.product_id, varyant_id: b.variant_id, sku: b.sku, barkod: b.barcode, slug: b.slug, secenek: b.variant_name });
   }
   const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)); let kargo = ara >= ESIK ? 0 : KARGO;
   // Kampanyalar (otomatik indirimler ve kampanyaya bağlı kupon kodu); eski müşteriye özel / genel kuponlar cuzdan.js'te
@@ -122,7 +125,7 @@ export const siparisDisa = (o) => ({
   invoice: o.fatura.tip === 'kurumsal'
     ? { type: 'corporate', company: o.fatura.unvan, tax_number: o.fatura.vkn, tax_office: o.fatura.vd, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null }
     : { type: 'individual', name: o.fatura.ad || o.musteri.ad, national_id: o.fatura.tckn || null, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null },
-  items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, tax_rate: x.kdv ?? null, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
+  items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, tax_rate: x.kdv ?? null, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0, personalization: x.kisisel || null })),
   customer_note: o.not || null,
   note: o.odeme === 'eft' ? 'Havale/EFT ile sipariş verildi; ödemeyi kontrol ediniz.' + (o.not ? ' Müşteri notu: ' + o.not : '') : (o.not || null), shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m, by: g.k || null, type: g.tur || null })), session: o.oturum || null, tags: o.etiketler || [], marketing: o.pazarlama || null,
 });

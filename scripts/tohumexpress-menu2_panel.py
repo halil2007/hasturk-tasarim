@@ -19,7 +19,7 @@ for g, ad, ik, once, alt in YENI:
 # var olan gruplara eklenecek alt sayfalar: (grup, sayfa, ad, hangi sayfadan sonra)
 EK = [('urun', 'urun-tanim', 'Tanımlamalar', 'kategoriler'), ('urun', 'tedarikciler', 'Tedarikçiler', 'urun-tanim'), ('urun', 'satin-alma', 'Satın alma', 'tedarikciler'), ('urun', 'stok-sayim', 'Stok sayımı', 'satin-alma'), ('siparis', 'taslaklar', 'Taslaklar', 'manuel'), ('siparis', 'siparis-etiketleri', 'Etiketler', 'iadeler'), ('siparis', 'hediye-kartlari', 'Hediye kartları', 'siparis-etiketleri'),
       ('musteri', 'musteri-gruplari', 'Müşteri grupları', 'musteriler'),
-      ('rapor', 'satis-raporlari', 'Satış raporları', 'canli'), ('rapor', 'donusum-raporlari', 'Dönüşüm raporları', 'satis-raporlari'), ('rapor', 'birlikte-alinanlar', 'Birlikte satın alınanlar', 'donusum-raporlari'), ('rapor', 'favori-urunler', 'Favori ürünler', 'birlikte-alinanlar'), ('rapor', 'crawler', 'Crawler raporları', 'favori-urunler')]
+      ('rapor', 'satis-raporlari', 'Satış raporları', 'canli'), ('rapor', 'satis-kaynaklari', 'Satış kaynakları', 'satis-raporlari'), ('rapor', 'donusum-raporlari', 'Dönüşüm raporları', 'satis-kaynaklari'), ('rapor', 'birlikte-alinanlar', 'Birlikte satın alınanlar', 'donusum-raporlari'), ('rapor', 'favori-urunler', 'Favori ürünler', 'birlikte-alinanlar'), ('rapor', 'crawler', 'Crawler raporları', 'favori-urunler')]
 for g, v, ad, sonra in EK:
     if not var(v) or f'data-v="{v}"' in s: continue
     m = re.search(r'(<a href="#' + re.escape(sonra) + r'" data-v="' + re.escape(sonra) + r'">.*?</a>)', s)
