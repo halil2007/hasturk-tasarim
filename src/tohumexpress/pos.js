@@ -150,7 +150,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     // Gerçek PayFor yanıtlarında imzaya 3DStatus ve kullanıcı kodu da girer (dokümandaki kısa formül örnek yanıtlarla tutmuyor); ikisi de denenir
     const ib = [(banka.MerchantID || a.isyeri), a.anahtar, (banka.OrderId || orderId), (banka.AuthCode || ''), (banka.ProcReturnCode || '')];
     const imza = !!(banka.ResponseHash && banka.ResponseRnd) && ((await sha1b64(ib.join('') + (banka['3DStatus'] || '') + banka.ResponseRnd + a.kullanici)) === banka.ResponseHash || (await sha1b64(ib.join('') + banka.ResponseRnd)) === banka.ResponseHash);
-    const log = (m) => { o.gecmis = [...(o.gecmis || []), { t: simdi, m }]; };
+    const log = (m) => { o.gecmis = [...(o.gecmis || []), { t: simdi, m, k: 'Ziraat Katılım', tur: 'odeme' }]; };
     // Kabul: bankaya sorgu onayı ve tutar eşleşmesi; sorguya ulaşılamazsa bankanın geçerli imzalı "00" yanıtı (sipariş no bize ait, tutar başlatırken sabitlendi)
     const dogru = (s.ok && Math.abs(s.tutar - (+o.toplam || 0)) < 0.01) || (!s.kod && imza && banka.ProcReturnCode === '00' && (banka.OrderId || orderId) === orderId);
     if (dogru) {

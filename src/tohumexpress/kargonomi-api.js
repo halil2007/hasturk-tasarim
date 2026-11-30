@@ -71,7 +71,7 @@ export async function kargonomiApi(req, env, p, j, ctx) {
       if (v.desi > 0) sh.packages[0].desi = Number(v.desi);
       const g = await k.olustur(sh), id = (g.data || g).id;
       kayit.kargonomi = { id, desi: sh.packages[0].desi, durum: 'draft' };
-      (kayit.gecmis = kayit.gecmis || []).push({ t: new Date().toISOString(), m: 'Kargonomi gönderisi oluşturuldu (taslak #' + id + ')' });
+      (kayit.gecmis = kayit.gecmis || []).push({ k: 'Kargonomi', tur: 'kargo', t: new Date().toISOString(), m: 'Kargonomi gönderisi oluşturuldu (taslak #' + id + ')' });
       await env.SIPARIS.put('siparis:' + kayit.no, JSON.stringify(kayit));
       const f = await k.fiyatlar(id);
       return j({ data: { shipment_id: id, desi: sh.packages[0].desi, firmalar: fiyatListesi(f) } });
@@ -106,7 +106,7 @@ async function durumYaz(env, k, kayit, ctx) {
   const g = await k.gonderi(kayit.kargonomi.id), s = (g && g.data) || g || {}, d = durumEsle(s.status), simdi = new Date().toISOString();
   kayit.kargonomi = { ...kayit.kargonomi, durum: s.status, durum_ad: s.status_label || d.ad, firma: s.shipping_provider_name || null, takip: s.shipping_webservice_tracking_code || null, takip_url: s.tracking_url || null };
   if (s.shipping_webservice_tracking_code) kayit.kargo_bilgi = { carrier: (s.shipping_provider_name || 'Kargonomi'), tracking_number: s.shipping_webservice_tracking_code, tracking_url: s.tracking_url || null };
-  if (d.siparis && !['iptal', 'iade', 'teslim_edildi'].includes(kayit.durum) && kayit.durum !== d.siparis && ['hazirlaniyor', 'kargoda', 'teslim_edildi'].includes(d.siparis)) { kayit.durum = d.siparis; (kayit.gecmis = kayit.gecmis || []).push({ t: simdi, m: 'Kargonomi: ' + (s.status_label || d.ad) }); }
+  if (d.siparis && !['iptal', 'iade', 'teslim_edildi'].includes(kayit.durum) && kayit.durum !== d.siparis && ['hazirlaniyor', 'kargoda', 'teslim_edildi'].includes(d.siparis)) { kayit.durum = d.siparis; (kayit.gecmis = kayit.gecmis || []).push({ k: 'Kargonomi', tur: 'kargo', t: simdi, m: 'Kargonomi: ' + (s.status_label || d.ad) }); }
   kayit.guncelleme = simdi;
   const kargoEposta = kargoEpostasiGerekli(kayit, onceki), smsOlay = smsSiparisSec(kayit, onceki);
   await env.SIPARIS.put('siparis:' + kayit.no, JSON.stringify(kayit));

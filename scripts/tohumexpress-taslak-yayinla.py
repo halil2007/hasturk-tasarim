@@ -214,7 +214,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
-            h = hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)
+            h = oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f))
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -774,9 +774,17 @@ KAMPANYA_JS = """
 })();
 </script>"""
 
+# Oturum izi (sipariş detayındaki "Dönüşüm detayları" için): ilk sayfa, yönlendiren, UTM, gezilen sayfalar, başlangıç zamanı.
+# Yalnız bu sekmenin sessionStorage'ında tutulur; dışarı gönderilmez; yalnız sipariş verilirse siparişle sunucuya gider.
+OTURUM_JS = """<script>/* OTURUM_JS */(function(){try{var k='teOt',o=JSON.parse(sessionStorage.getItem(k)||'null'),u=location.pathname+location.search,r=document.referrer||'',ic=r&&r.indexOf(location.origin)===0;
+if(!o){var q=new URLSearchParams(location.search),m={};['source','medium','campaign','term','content'].forEach(function(x){var v=q.get('utm_'+x);if(v)m[x]=v.slice(0,120)});o={b:Date.now(),ilk:location.href.slice(0,300),ref:ic?'':r.slice(0,300),utm:m,s:[]}}
+var L=o.s[o.s.length-1];if(!L||L.u!==u){o.s.push({u:u.slice(0,200),t:Date.now()});o.s=o.s.slice(-40)}sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}})();</script>"""
+def oturum_izle(h):
+    return h.replace('</head>', OTURUM_JS + '</head>', 1) if '</head>' in h and 'OTURUM_JS' not in h else h
+
 def capraz_odeme(h, f):
     if f != 'tohumexpress-odeme.html' or "  const veri = { kupon:" not in h: return h
-    h = h.replace("  const veri = { kupon:", "  const veri = { teklif: (window.teTeklifVeri ? window.teTeklifVeri() : null), kupon:", 1)
+    h = h.replace("  const veri = { kupon:", "  const veri = { oturum: (() => { try { return JSON.parse(sessionStorage.getItem('teOt') || 'null'); } catch (e) { return null; } })(), teklif: (window.teTeklifVeri ? window.teTeklifVeri() : null), kupon:", 1)
     return h.replace('</body>', CAPRAZ_JS + KAMPANYA_JS + '</body>', 1)
 
 def kart_odeme(h, f):

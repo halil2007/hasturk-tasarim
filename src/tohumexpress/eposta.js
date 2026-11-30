@@ -220,6 +220,15 @@ ${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
 };
 
 // Olay e-postası: ayar yoksa ya da olay kapalıysa sessizce geçer; sonuç günlüğe yazılır. ctx.waitUntil içinde çağrılır.
+// Siparişe bağlı e-posta kaydı (panelde sipariş zaman çizelgesi ve önizleme): "eposta-sip:<no>" [{ id, t, tur, konu, kime, ok }], "eposta-html:<no>:<id>"
+export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
+async function sipEpostaKaydet(env, no, k, html) {
+  try { const id = Date.now().toString(36), key = 'eposta-sip:' + no, L = (await env.SIPARIS.get(key, 'json')) || [];
+    L.push({ id, t: new Date().toISOString(), ...k }); await env.SIPARIS.put(key, JSON.stringify(L.slice(-60)), { expirationTtl: 400 * 86400 });
+    await env.SIPARIS.put('eposta-html:' + no + ':' + id, String(html || '').slice(0, 400000), { expirationTtl: 400 * 86400 }); } catch (e) {}
+}
+export async function sipEpostalari(env, no) { return (await env.SIPARIS.get('eposta-sip:' + no, 'json')) || []; }
+export async function sipEpostaHtml(env, no, id) { return env.SIPARIS.get('eposta-html:' + no + ':' + String(id).replace(/[^a-z0-9]/g, '')); }
 export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
@@ -227,8 +236,10 @@ export async function epostaOlay(env, tur, veri) {
     const kime = ['yeni_siparis', 'iletisim'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     const s = SABLON[tur](veri);
+    let ok = true, hata = null;
     try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
-    catch (e) { await gunluge(env, { tur, kime, ok: false, hata: String(e.message || e).slice(0, 300), ref: veri.no || null }); }
+    catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null }); }
+    if (veri.no) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata }, s.html);
   } catch (e) { /* e-posta hatası siparişi etkilemez */ }
 }
 
