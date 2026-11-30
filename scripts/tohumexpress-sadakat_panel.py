@@ -10,7 +10,7 @@ SAY = """<div class="ay-p" id="ay-sadakat" hidden><h2 class="ay-h">Mağaza puan�
   <label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sdAktif" style="width:18px;height:18px;accent-color:var(--g)"> Mağaza puanı ve kuponlar açık</label>
   <div class="two">
    <label class="f">Yorum ödülü (TL, sipariş başına bir kez)<input id="sdYorum" type="number" min="0" max="1000" step="1"></label>
-   <label class="f">Sadakat puanı (% , ilk sipariş hariç her teslim edilen sipariş)<input id="sdOran" type="number" min="0" max="20" step="0.5"></label>
+   <label class="f">Sadakat puanı (%, ilk sipariş dahil her teslim edilen sipariş; iptal/iadede geri alınır)<input id="sdOran" type="number" min="0" max="20" step="0.5"></label>
    <label class="f">Teslimat sonrası kupon (% indirim)<input id="sdKOran" type="number" min="0" max="50" step="1"></label>
    <label class="f">Kupon teslimattan kaç gün sonra tanımlansın<input id="sdKGun" type="number" min="0" max="60" step="1"></label>
    <label class="f">Kupon geçerlilik süresi (gün)<input id="sdKSure" type="number" min="1" max="365" step="1"></label>

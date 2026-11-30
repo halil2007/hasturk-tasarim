@@ -6,6 +6,7 @@
 import { katalogOku, birimFiyat } from './katalog-api.js';
 import { pazarlamaEpostasi, epostaDugme } from './eposta.js';
 import { smsGonder } from './sms.js';
+import { magazaAyar } from './magaza.js';
 import { izinler } from './segment.js';
 import { ayrilmaBaglantisi } from './uye-api.js';
 
@@ -93,7 +94,9 @@ export async function kurtarmaGonder(env, t, kanal, elle = false) {
   if (kanal === 'sms') {
     if (!t.tel) return { ok: false, hata: 'Müşterinin telefon numarası yok.' };
     if (!iz.sms) return { ok: false, hata: 'Müşterinin SMS izni yok; ticari SMS gönderilemez.' };
-    const r = await smsGonder(env, t.tel, `Sepetinizdeki ürünler sizi bekliyor. Siparişinizi tamamlamak için: ${link}`, elle ? 'sepet' : 'pazarlama', null, elle ? '0' : '11');
+    const ad0 = String(t.ad || '').trim().split(/\s+/)[0], adet = (t.kalemler || []).reduce((x, y) => x + (+y.adet || 0), 0), tel0 = (await magazaAyar(env)).tel;
+    const metin = `${ad0 ? 'Merhaba ' + ad0 + ', ' : 'Merhaba, '}Tohum Express sepetinizde bıraktığınız ${adet > 1 ? adet + ' ürünü' : 'ürünü'} sizin için sakladık. Siparişinizi kaldığınız yerden tamamlamak için: ${link}${tel0 ? ' Sorunuz için: ' + tel0 : ''}`;
+    const r = await smsGonder(env, t.tel, metin, elle ? 'sepet' : 'pazarlama', null, elle ? '0' : '11');
     t.sms_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null };
   } else {
     if (!iz.eposta) return { ok: false, hata: 'Müşterinin e-posta izni yok; ticari e-posta gönderilemez. Bağlantıyı kopyalayıp müşteriyle kendi yazışmanızda paylaşabilirsiniz.' };

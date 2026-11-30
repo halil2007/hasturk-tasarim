@@ -147,7 +147,7 @@ export const SABLON = {
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
 <p style="margin:0">#${o.no} numaralı siparişiniz bize ulaştı. ${eft ? 'Ödemeniz hesabımıza geçtiğinde siparişinizi hazırlamaya başlayacağız.' : o.odeme === 'kapida' ? 'Ödemeyi teslimatta yapacaksınız; siparişinizi hazırlamaya başlıyoruz.' : 'Siparişinizi hazırlamaya başlıyoruz.'}${kargolu ? ' Kargoya verildiğinde takip numarasını ayrıca e-postayla göndereceğiz.' : ''}</p>
 ${eft ? `<div style="background:#fff8e6;border:1px solid #f3dfb0;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px"><b>Havale / EFT bilgileri</b><br>Hesap adı: Hastürk Gübre Sanayi Ticaret Limited Şirketi<br>IBAN: <b>TR63 0020 9000 0207 5858 0000 01</b><br>Tutar: <b>${tl(o.toplam)}</b><br>Açıklama kısmına sipariş numaranızı (<b>${o.no}</b>) yazın.</div>` : ''}
-${onsiparisKutu(o)}${kalemTablosu(o)}
+${+o.puan_kazanilacak ? `<div style="background:#ecf7ef;border:1px solid #cfe8d6;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px">Bu siparişle <b>${tl(o.puan_kazanilacak)} mağaza puanı</b> kazanacaksınız. Puan, siparişiniz teslim edildiğinde hesabınıza tanımlanır ve bir sonraki siparişinizde kullanılabilir.</div>` : ''}${onsiparisKutu(o)}${kalemTablosu(o)}
 ${kargolu ? `<p style="margin:0 0 4px;font-weight:bold">Teslimat adresi</p><p style="margin:0;font-size:14px;color:#3b4a3c">${adresMetni(o.teslimat || {})}</p>` : ''}
 <p style="margin:18px 0 0;font-size:14px">Sorunuz olursa bu e-postayı yanıtlayabilir ya da WhatsApp'tan yazabilirsiniz.</p>`;
     return { konu: `Siparişiniz alındı (#${o.no})`, html: kabuk('Siparişiniz alındı', govde) };
@@ -296,10 +296,12 @@ ${dugme(SITE + '/hesabim', 'Hesabıma git')}
     return { konu: "Tohum Express'e hoş geldiniz", html: kabuk('Hoş geldiniz', govde, 'Bu e-postayı tohumexpress.com\'da üyelik oluşturduğunuz için aldınız.<br>') };
   },
   puan(v) {
+    const ad = esc(String(v.ad || '').split(' ')[0]);
+    const gir = v.tip === 'sadakat' ? `#${esc(v.no)} numaralı siparişiniz teslim edildi, bizi tercih ettiğiniz için teşekkür ederiz. Siparişinizin %${esc(v.oran)}'si kadar` : `Yorumunuz yayınlandı, teşekkür ederiz. ${esc(v.neden || '')}`;
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">${tl(v.tutar)} mağaza puanı kazandınız</h1>
-<p style="margin:0 0 6px">Merhaba ${esc(String(v.ad || '').split(' ')[0])},</p>
-<p style="margin:0">Yorumunuz yayınlandı, teşekkür ederiz. ${esc(v.neden || '')} hesabınıza <b>${tl(v.tutar)}</b> mağaza puanı tanımlandı. Güncel puanınız: <b>${tl(v.bakiye)}</b>.</p>
-<p style="margin:12px 0 0">Puanınızı bir sonraki siparişinizde, hesabınıza giriş yaptıktan sonra ödeme sayfasında "Mağaza puanımı kullan" seçeneğiyle kullanabilirsiniz.</p>
+<p style="margin:0 0 6px">Merhaba ${ad},</p>
+<p style="margin:0">${gir} hesabınıza <b>${tl(v.tutar)}</b> mağaza puanı tanımlandı. Güncel puanınız: <b>${tl(v.bakiye)}</b>.</p>
+<p style="margin:12px 0 0">Puanınızı bir sonraki siparişinizde, hesabınıza giriş yaptıktan sonra ödeme sayfasında "Mağaza puanımı kullan" seçeneğiyle kullanabilirsiniz. Hesabınız yoksa bu e-posta adresiyle üye olmanız yeterli.</p>
 ${dugme(SITE + '/hesabim', 'Puanımı gör')}`;
     return { konu: 'Hesabınıza ' + tl(v.tutar) + ' mağaza puanı tanımlandı', html: kabuk('Mağaza puanı', govde) };
   },

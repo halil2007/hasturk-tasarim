@@ -16,7 +16,7 @@ import { kampanyaHesapla, kampanyaKuponu, kampanyaKullan } from './kampanya.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
-import { indirimHesapla, indirimAyir, indirimGeriAl, teslimSonrasi, musteriSiparisEkle } from './cuzdan.js';
+import { indirimHesapla, indirimAyir, indirimGeriAl, teslimSonrasi, musteriSiparisEkle, puanGeriAl, kazanilacakPuan } from './cuzdan.js';
 
 export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
 export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
@@ -90,6 +90,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (kayit.puan_kullanilan > 0 || kayit.kupon) { const h = await indirimAyir(env, kayit, kayit.puan_eposta); if (h) return j({ hata: h }, 409); }
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   { const OS = kayit.kalemler.filter((y) => y.onsiparis); if (OS.length) { const et = (await onsiparisBul(env, OS[0].onsiparis.anahtar) || {}).etiket || 'Ön sipariş'; kayit.etiketler = [...new Set([...(kayit.etiketler || []), et])]; kayit.gecmis.push({ t: simdi, m: 'Ön sipariş: ' + OS.map((y) => y.ad + ' · tahmini gönderim ' + y.onsiparis.gonderim).join('; '), k: 'Sistem (ön sipariş)' }); } }
+  try { const kp = await kazanilacakPuan(env, kayit); if (kp > 0) kayit.puan_kazanilacak = kp; } catch (e) {}
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   if (kartla) kayit.sid = String(v.sid || '').slice(0, 40);
   { const kt = String(v.kurtar || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40); if (kt && kt !== String(v.sid || '').toLowerCase()) { const k2 = sepetSiparis(env, kt, '', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(k2); else await k2; } // kurtarma bağlantısından gelen sepet
@@ -109,7 +110,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
   // Siparişi veren tarayıcıya imzalı iz (hemen ardından açılan hesaba yalnız bu siparişler bağlanır; e-posta doğrulaması beklenmez)
   const iz = [...String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(',').filter((x) => /^\d+\.[0-9a-f]{24}$/.test(x)), n + '.' + (await odemeAnahtari(env, n))].slice(-5).join(',');
-  const yanit = j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined });
+  const yanit = j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, puan_kazanilacak: kayit.puan_kazanilacak || 0, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined });
   yanit.headers.append('Set-Cookie', 'te_sip=' + iz + '; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax');
   return yanit;
 }
@@ -252,6 +253,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
   if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   for (const [d, tur] of [['teslim_edildi', 'musteri_teslim'], ['iptal', 'musteri_iptal']]) if (o.durum === d && oncekiDurum !== d && !(o.odeme === 'kart' && !o.odeme_bilgi)) { const ep = epostaOlay(env, tur, o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
+  if (['iptal', 'iade'].includes(o.durum) || (o.kalemler || []).some((y) => (y.iptal || 0) + (y.iade || 0) > 0)) { const pg = puanGeriAl(env, o); if (ctx && ctx.waitUntil) ctx.waitUntil(pg); else await pg; } // kazanılmış puanın iptal/iade payı geri alınır
   await olayYay(env, ctx, 'order.updated', siparisDisa(o));
   return j({ data: siparisDisa(o) });
 }
