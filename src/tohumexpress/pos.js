@@ -31,22 +31,30 @@ const tutarStr = (n) => (Math.round((+n || 0) * 100) / 100).toFixed(2);
 
 async function sha1b64(s) { const h = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)); return btoa(String.fromCharCode(...new Uint8Array(h))); }
 const rnd = () => String(Date.now()) + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => String(b % 10)).join(''); // alan tablosunda Rnd sayısal
-const xmlAl = (x, ad) => { const m = String(x).match(new RegExp('<' + ad + '>([\\s\\S]*?)</' + ad + '>')); return m ? m[1].trim() : ''; };
+const xmlAl = (x, ad) => { const m = String(x).match(new RegExp('<' + ad + '>([\\s\\S]*?)</' + ad + '>')) || String(x).match(new RegExp('(?:^|;;)\\s*' + ad + '=([^;]*)')); return m ? m[1].trim() : ''; }; // banka yanıtı XML ya da "Alan=Değer;;" biçiminde
 const xmlEsc = (x) => String(x ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+// Bankanın XML servisine sunucudan istek. Not: banka isteği gönderen IP'yi en çok 15 karakter (IPv4) bekliyor; Cloudflare
+// Worker'ları IPv6'dan çıktığı için banka "M025 RequestIp alanı hatalı uzunlukta" diyebilir (bankanın düzeltmesi gerekir).
+async function bankaPost(xml) {
+  const r = await fetch(GW.api, { method: 'POST', headers: { 'Content-Type': 'text/xml; charset=UTF-8' }, body: xml }); return await r.text();
+}
+const IPV6_UYARI = 'Banka, sunucumuzun IPv6 adresini kabul etmiyor (M025). Banka bu ayarı düzeltene kadar iptal ve iadeyi vpos.ziraatkatilim.com.tr panelinden yapın.';
 
 // Bankaya sipariş sorgusu (sunucudan sunucuya): { ok, kod, mesaj, tutar, onay, ref, kart, tip, iptal }
 async function sorgula(a, orderId) {
   const xml = (alan) => `<?xml version="1.0" encoding="UTF-8"?><PayforRequest><MbrId>${xmlEsc(a.mbr)}</MbrId><MerchantID>${xmlEsc(a.isyeri)}</MerchantID><UserCode>${xmlEsc(a.kullanici)}</UserCode><UserPass>${xmlEsc(a.sifre)}</UserPass><${alan}>${xmlEsc(orderId)}</${alan}><SecureType>Inquiry</SecureType><TxnType>OrderInquiry</TxnType><Currency>949</Currency><Lang>TR</Lang></PayforRequest>`;
+  let son = '';
   for (const alan of ['OrderId', 'OrgOrderId']) {
     let t;
-    try { const r = await fetch(GW.api, { method: 'POST', headers: { 'Content-Type': 'text/xml; charset=UTF-8' }, body: xml(alan) }); t = await r.text(); }
+    try { t = await bankaPost(xml(alan)); }
     catch (e) { return { ok: false, ag: true, mesaj: 'Bankaya ulaşılamadı' }; }
-    const kod = xmlAl(t, 'ProcReturnCode'), tip = xmlAl(t, 'TxnType');
+    son = t; const kod = xmlAl(t, 'ProcReturnCode'), tip = xmlAl(t, 'TxnType');
     const s = { ok: kod === '00' && /^(Auth|InstallmentAuth)$/i.test(tip) && !(+xmlAl(t, 'VoidDate') > 0), kod, tip, mesaj: xmlAl(t, 'ErrMsg') || xmlAl(t, 'ErrorMessage'),
       tutar: +String(xmlAl(t, 'PurchAmount')).replace(',', '.') || 0, onay: xmlAl(t, 'AuthCode'), ref: xmlAl(t, 'HostRefNum'), kart: xmlAl(t, 'CardMask'), taksit: xmlAl(t, 'InstallmentCount'), ham: t.slice(0, 2000) };
     if (s.ok || kod) return s;
   }
-  return { ok: false, mesaj: 'Banka sorgu yanıtı anlaşılamadı' };
+  return { ok: false, mesaj: 'Banka sorgu yanıtı anlaşılamadı', ham: son.slice(0, 300) };
 }
 
 // Ödeme sonucu sayfası (bankadan dönüşte gösterilir). Başarıda sipariş özeti ve (üye değilse) tek şifreyle hesap oluşturma.
@@ -161,7 +169,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
 // Bankaya iptal (Void, aynı gün) ya da iade (Refund, sonraki günler; kısmi tutar olabilir)
 async function bankaIslem(a, tip, orgOrderId, tutar) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?><PayforRequest><MbrId>${xmlEsc(a.mbr)}</MbrId><MerchantID>${xmlEsc(a.isyeri)}</MerchantID><UserCode>${xmlEsc(a.kullanici)}</UserCode><UserPass>${xmlEsc(a.sifre)}</UserPass><OrgOrderId>${xmlEsc(orgOrderId)}</OrgOrderId><SecureType>NonSecure</SecureType><TxnType>${tip}</TxnType>${tip === 'Refund' ? `<PurchAmount>${xmlEsc(tutar)}</PurchAmount>` : ''}<Currency>949</Currency><Lang>TR</Lang></PayforRequest>`;
-  let t; try { const r = await fetch(GW.api, { method: 'POST', headers: { 'Content-Type': 'text/xml; charset=UTF-8' }, body: xml }); t = await r.text(); } catch (e) { return { ok: false, mesaj: 'Bankaya ulaşılamadı' }; }
+  let t; try { t = await bankaPost(xml); } catch (e) { return { ok: false, mesaj: 'Bankaya ulaşılamadı' }; }
   const kod = xmlAl(t, 'ProcReturnCode'); return { ok: kod === '00', kod, mesaj: xmlAl(t, 'ErrMsg') || xmlAl(t, 'ErrorMessage') || (kod ? '' : 'Banka yanıtı anlaşılamadı'), onay: xmlAl(t, 'AuthCode') };
 }
 
@@ -185,7 +193,21 @@ export async function posApi(req, env, p, j, kim) {
     o.gecmis = [...(o.gecmis || []), { t: simdi, m: (iptal ? 'Kart ödemesi iptal' : 'Kart iadesi ' + tutar.toFixed(2) + ' TL') + (s.ok ? ' yapıldı' : ' başarısız: ' + (s.mesaj || s.kod)) }];
     if (s.ok) { o.pos_iade = [...(o.pos_iade || []), { tip: iptal ? 'iptal' : 'iade', tutar, t: simdi, onay: s.onay || null }]; if (iptal || tutar >= kalan) o.odeme_durum = iptal ? 'iptal' : 'iade'; }
     o.guncelleme = simdi; await env.SIPARIS.put(k, JSON.stringify(o));
+    if (!s.ok && s.kod === 'M025') return j({ hata: IPV6_UYARI, banka_panel: true }, 502);
     if (!s.ok) return j({ hata: (iptal ? 'İptal' : 'İade') + ' bankada başarısız: ' + (s.mesaj || 'kod ' + s.kod) + (iptal && /batch|gün|V0/i.test(s.mesaj + s.kod) ? ' — gün sonu geçtiyse iade kullanın.' : '') }, 502);
+    return j({ data: { tamam: true, tip: iptal ? 'iptal' : 'iade', tutar, kalan: Math.round((kalan - tutar) * 100) / 100 } });
+  }
+  if (p === '/pos/elle' && req.method === 'POST') { // banka panelinden yapılmış iptal/iade siparişe işlenir; bankaya istek gitmez
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const no = parseInt(String(v.no || '').replace(/\D/g, ''), 10), k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
+    if (!o || o.odeme !== 'kart' || o.odeme_durum !== 'odendi' || !o.odeme_bilgi) return j({ hata: 'Bu siparişte alınmış bir kart ödemesi yok.' }, 404);
+    const iadeli = (o.pos_iade || []).reduce((x, y) => x + (+y.tutar || 0), 0), kalan = Math.round(((+o.toplam || 0) - iadeli) * 100) / 100;
+    const iptal = v.tip === 'iptal', tutar = iptal ? kalan : Math.round((+String(v.tutar || '').replace(',', '.') || 0) * 100) / 100;
+    if (!(tutar > 0 && tutar <= kalan)) return j({ hata: 'Tutar 0 ile ' + kalan.toFixed(2) + ' TL arasında olmalı.' }, 422);
+    const simdi = new Date().toISOString();
+    o.pos_iade = [...(o.pos_iade || []), { tip: iptal ? 'iptal' : 'iade', tutar, t: simdi, onay: null, elle: true }]; if (iptal || tutar >= kalan) o.odeme_durum = iptal ? 'iptal' : 'iade';
+    o.gecmis = [...(o.gecmis || []), { t: simdi, m: (iptal ? 'Kart ödemesi iptali' : 'Kart iadesi ' + tutar.toFixed(2) + ' TL') + ' banka panelinden yapıldı (elle işlendi)' }];
+    o.guncelleme = simdi; await env.SIPARIS.put(k, JSON.stringify(o));
     return j({ data: { tamam: true, tip: iptal ? 'iptal' : 'iade', tutar, kalan: Math.round((kalan - tutar) * 100) / 100 } });
   }
   if (p === '/pos/ayar' && req.method === 'GET') return j({ data: disa(a) });
@@ -202,7 +224,7 @@ export async function posApi(req, env, p, j, kim) {
   if (p === '/pos/sorgu' && req.method === 'POST') {
     let v; try { v = await req.json(); } catch (e) { v = {}; }
     if (!hazir(a)) return j({ hata: 'Önce POS bilgilerini kaydedin.' }, 412);
-    const s = await sorgula(a, temiz(v.islem).slice(0, 40)); delete s.ham; return j({ data: s });
+    const s = await sorgula(a, temiz(v.islem).slice(0, 40)); if (s.kod) delete s.ham; else if (s.ham) s.ham = s.ham.replace(/<UserPass>[^<]*/g, ''); return j({ data: s });
   }
   return null;
 }
