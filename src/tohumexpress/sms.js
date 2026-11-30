@@ -96,7 +96,9 @@ const VARSAYILAN = { olustu: true, hazir: true, kargo: true, teslim: false, ipta
 const SITE = 'tohumexpress.com', MAGAZA = 'Tohum Express';
 const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const SABLON = {
-  olustu: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Siparişinizi ${SITE}/hesabim adresinden takip edebilirsiniz. ${MAGAZA}`,
+  olustu: (o) => o.odeme === 'eft' && o.durum === 'odeme_bekleniyor'
+    ? `Değerli müşterimiz, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Havale/EFT bilgileri: Hastürk Gübre San. ve Tic. Ltd. Şti. IBAN: TR63 0020 9000 0207 5858 0000 01. Açıklamaya sipariş numaranızı (${o.no}) yazın. ${MAGAZA}`
+    : `Değerli müşterimiz, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Siparişinizi ${SITE}/hesabim adresinden takip edebilirsiniz. ${MAGAZA}`,
   hazir: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz hazırlanıyor, kısa süre içinde kargoya verilecek. ${MAGAZA}`,
   kargo: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz ${o.kargo ? o.kargo + ' ile ' : ''}kargoya verildi.${o.takip ? ' Takip no: ' + o.takip + '.' : ''}${o.url ? ' ' + o.url : ''} ${MAGAZA}`,
   teslim: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz. ${MAGAZA}`,
