@@ -53,14 +53,14 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   // Kampanyalar (otomatik indirimler ve kampanyaya bağlı kupon kodu); eski müşteriye özel / genel kuponlar cuzdan.js'te
   const hk = v.kupon ? await hediyeKarti(env, v.kupon) : null; if (hk && hk.hata) return j({ hata: hk.hata }, 422); if (hk) v = { ...v, kupon: '' }; // hediye kartı
   const kmpKod = v.kupon && (await kampanyaKuponu(env, v.kupon)) ? v.kupon : null; if (kmpKod) v = { ...v, kupon: '' };
-  const kmp = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye: await uyeOturum(req, env), kod: kmpKod });
+  const tkl = await teklifIndirimi(env, v, kalemler, BASE); // çapraz satış teklifi (yalnız 1 adede); bu satıra kampanya indirimi uygulanmaz
+  const kmp = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye: await uyeOturum(req, env), kod: kmpKod, haric: tkl ? tkl.kayit.urun : null });
   if (kmpKod && kmp.kupon_hata) return j({ hata: kmp.kupon_hata }, 422);
   if (kmp.kargoBedava) kargo = 0;
   // Kupon (müşterinin e-postasına özel) ve mağaza puanı (yalnız giriş yapmış üye, kendi cüzdanı); tutarlar sunucuda hesaplanır
   const uye = v.puan_kullan ? await uyeOturum(req, env) : null;
   const ind = (v.kupon || v.puan_kullan) ? await indirimHesapla(env, { kupon: v.kupon, puanKullan: !!v.puan_kullan, eposta, uye, ara }) : { indirim: 0, puan: 0 };
   if (ind.hata) return j({ hata: ind.hata }, 422);
-  const tkl = await teklifIndirimi(env, v, kalemler, BASE); // çapraz satış teklifi (yalnız 1 adede)
   const indirim = yuvarla(Math.min(ara, (ind.indirim || 0) + (tkl ? tkl.indirim : 0) + (kmp.indirim || 0))), puanK = Math.min(ind.puan || 0, Math.max(0, ara - indirim));
   // Numara Durable Object'ten (atomik); kayıt yalnız boş numaraya yazılır
   const taban = parseInt(await env.SIPARIS.get('sayac'), 10) || 10500;

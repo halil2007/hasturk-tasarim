@@ -694,18 +694,19 @@ ODEME_PRO = """
 # İndirim sunucuda yeniden hesaplanır (src/tohumexpress/capraz.js). Panel: Ayarlar › Çapraz satış teklifleri.
 CAPRAZ_JS = """
 <style>/* CAPRAZ */
-#tkTeklif{border:1.5px solid #f0d9a8;background:#fffdf7;border-radius:18px;margin:0 0 14px;overflow:hidden;box-shadow:0 6px 20px rgba(120,80,0,.06)}
-#tkTeklif .ts{display:flex;justify-content:center;align-items:center;gap:8px;background:#fdeaea;color:#3b2a2a;font-size:14.5px;padding:9px 12px;font-weight:600}
-#tkTeklif .ts b{color:#d92d20;font-variant-numeric:tabular-nums;font-size:16px;letter-spacing:.02em}
-#tkTeklif .ti{padding:16px 18px 18px}#tkTeklif h3{margin:0 0 6px;font-size:18px;line-height:1.3}#tkTeklif .tm{margin:0 0 14px;color:#4b5a50;font-size:14.5px;line-height:1.55}
-#tkTeklif .tu{display:flex;gap:14px;align-items:center}#tkTeklif .tu img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid #ece7dc;background:#fff;flex:none}
-#tkTeklif .tu b.ad{display:block;font-size:15.5px;line-height:1.35;margin-bottom:6px}#tkTeklif .te{display:inline-block;background:#fdf0c2;color:#7a5200;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:7px;margin-bottom:6px}
-#tkTeklif .tf s{color:#98a29c;font-size:14px;margin-right:6px}#tkTeklif .tf b{font-size:17px;color:#17201a}
-#tkTeklif select{margin-top:12px;width:100%;height:46px;border:1.5px solid #dfe3de;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff}
-#tkTeklif .tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#tkTeklif .tb button{height:50px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
-#tkTeklif .tr{border:1.5px solid #d8ddd9;background:#fff;color:#334155}#tkTeklif .tk{border:0;background:#1f2a24;color:#fff}#tkTeklif .tk:disabled{opacity:.6}
-#tkTeklif.ok{border-color:#bfe3c8;background:#f3faf4}#tkTeklif.ok .ti{display:flex;gap:10px;align-items:center;padding:12px 16px;font-size:14.5px;color:#1d6b34;font-weight:600}
-@media(max-width:520px){#tkTeklif .tu img{width:72px;height:72px}#tkTeklif h3{font-size:17px}}
+.tkX{border:1px solid var(--line,#e2e6e3);border-radius:14px;background:#fff;padding:14px 16px;margin:12px 0 0}
+.tkX .tH{display:flex;align-items:center;gap:8px;margin:0 0 10px}.tkX .tH b{flex:1;min-width:0;font-size:14px;color:#17201a}.tkX .tH .ty{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b6660;margin-right:2px}
+.tkX .tH button{width:28px;height:28px;flex:none;border:0;border-radius:50%;background:#f2f4f2;color:#5b6660;cursor:pointer;display:grid;place-items:center;padding:0}.tkX .tH button:hover{background:#e6e9e6;color:#17201a}
+.tkX .tm{margin:-4px 0 10px;color:#5b6660;font-size:13px;line-height:1.45}
+.tkX .tR{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.tkX .tI{width:56px;height:56px;border-radius:10px;border:1px solid #eceeec;background:#f7f8f6;object-fit:contain;display:block}.tkX .tI.yok{display:block;background:#f2f4f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23a3aca6' stroke-width='1.6'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E") center/22px no-repeat}
+.tkX .tA{font-size:13.5px;line-height:1.35;color:#17201a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tkX .tF{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:3px}.tkX .tF b{font-size:14.5px;color:#17201a}.tkX .tF s{font-size:12.5px;color:#98a29c}.tkX .tF i{font-style:normal;font-size:11.5px;font-weight:700;color:#1d6b34;background:#eaf5ee;border-radius:6px;padding:1px 6px}
+.tkX .tE{height:36px;border:1.5px solid var(--g,#1f6b3a);background:var(--g,#1f6b3a);color:#fff;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}.tkX .tE:hover{filter:brightness(1.08)}.tkX .tE.o{background:#fff;color:var(--g,#1f6b3a)}
+.tkX select{margin-top:10px;width:100%;height:38px;border:1px solid var(--line,#e2e6e3);border-radius:9px;padding:0 10px;font:inherit;font-size:13.5px;background:#fff}
+.tkX .tS{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:#5b6660}.tkX .tS b{font-variant-numeric:tabular-nums;color:#17201a}
+.tkX .tOk{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#1d6b34}
+@media(max-width:520px){.tkX{padding:12px 14px}.tkX .tR{grid-template-columns:48px minmax(0,1fr) auto}.tkX .tI{width:48px;height:48px}}
 </style>
 <script>/* CAPRAZ */
 (function(){
@@ -720,15 +721,20 @@ CAPRAZ_JS = """
   window.teTeklifVeri=function(){var b=bilgi();return b&&tInd()>0?{id:b.id,tid:b.tid||0}:null};
   var kur=function(){var eski=window.teIndHesap;window.teIndHesap=function(top){var d=eski?eski(top):0,t=tInd(),r=document.getElementById('indT');if(r){r.style.display=t?'':'none';var z=r.querySelector('.oTek');if(z)z.textContent='−'+tl(t)}return d+t};
     var k=document.getElementById('indK');if(k&&!document.getElementById('indT'))k.insertAdjacentHTML('beforebegin','<div class="r" id="indT" style="display:none"><span>Teklif indirimi</span><span class="oTek"></span></div>');yenile()};
+  var gorsel=function(u){return u?'<img class="tI" src="'+es(u)+'" alt="" loading="lazy">':'<span class="tI yok"></span>'};
+  window.teYok=function(m){var y=document.createElement('span');y.className='tI yok';m.replaceWith(y)};
+  window.teGorselYedek=function(k){if(k)k.querySelectorAll('img.tI').forEach(function(m){if(m.complete&&m.src&&!m.naturalWidth)teYok(m)})};
+  document.addEventListener('error',function(e){var m=e.target;if(m&&m.tagName==='IMG'&&m.classList.contains('tI'))teYok(m)},true);
+  var KAPAT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',SAAT='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',TIK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var goster=function(t){
     var u=t.urun,son=+SS('teTeklifG:'+t.id);if(!son){son=Date.now()+(t.sure||600)*60000;SS('teTeklifG:'+t.id,String(son));olay(t.id,'g')}if(t.sure&&Date.now()>son)return;
-    var yer=document.querySelector('main .stp')||document.querySelector('main');if(!yer)return;
+    var yer=document.querySelector('.osum .obox.items')||document.querySelector('.osum .obox');if(!yer)return;
     var sec=u.secenekler,ilk=sec[0],fy=function(v){return fyH(t,v.fiyat,v.eski)},etk=t.oranTur==='tutar'?tl(t.oran)+' İndirim':'%'+es(t.oran)+' İndirim';
-    var h='<section id="tkTeklif" aria-label="Size özel teklif">'+(t.sure?'<div class="ts">Teklif süresi: <b id="tkSure">--:--</b></div>':'')+'<div class="ti">'+(t.baslik?'<h3>'+es(t.baslik)+'</h3>':'')+(t.metin?'<p class="tm">'+es(t.metin)+'</p>':'')+(t.kaynak?'<p class="tm" style="margin-top:-6px">Sepetinizdeki <b>'+es(t.kaynak.ad)+'</b> yerine:</p>':'')
-      +'<div class="tu"><img src="'+es(u.img)+'" alt="" loading="lazy"><div><b class="ad">'+es(u.ad)+'</b><span class="te">'+etk+'</span><div class="tf"><s id="tkE">'+tl(ilk.fiyat)+'</s><b id="tkY">'+tl(fy(ilk))+'</b></div></div></div>'
+    var h='<section id="tkTeklif" class="tkX" aria-label="Siparişinize ekleyebileceğiniz ürün"><div class="tH"><b><span class="ty">Öneri</span> '+es(t.baslik||'Siparişinize ekleyin')+'</b><button type="button" id="tkRed" aria-label="Öneriyi kapat">'+KAPAT+'</button></div>'+(t.metin?'<p class="tm">'+es(t.metin)+'</p>':'')+(t.kaynak?'<p class="tm">Sepetinizdeki '+es(t.kaynak.ad)+' yerine</p>':'')
+      +'<div class="tR">'+gorsel(u.img)+'<div style="min-width:0"><span class="tA">'+es(u.ad)+'</span><div class="tF"><b id="tkY">'+tl(fy(ilk))+'</b><s id="tkE">'+tl(ilk.fiyat)+'</s><i>'+(t.oranTur==='tutar'?'−'+tl(t.oran):'%'+es(t.oran))+'</i></div></div><span id="tkSag"><button type="button" class="tE" id="tkKab">Ekle</button></span></div>'
       +(u.tek?'':'<select id="tkSec" aria-label="Seçenek">'+sec.map(function(v,i){return '<option value="'+i+'">'+es(v.ad)+'</option>'}).join('')+'</select>')
-      +'<div class="tb"><button type="button" class="tr" id="tkRed">Teklifi Reddet</button><button type="button" class="tk" id="tkKab">Siparişime Ekle</button></div></div></section>';
-    yer.insertAdjacentHTML('beforebegin',h);var kutu=document.getElementById('tkTeklif');
+      +(t.sure?'<div class="tS">'+SAAT+'Bu fiyat <b id="tkSure">--:--</b> boyunca geçerli</div>':'')+'</section>';
+    yer.insertAdjacentHTML('afterend',h);var kutu=document.getElementById('tkTeklif');teGorselYedek(kutu);
     var sv=function(){var sl=document.getElementById('tkSec');return sec[sl?+sl.value:0]};
     var sl=document.getElementById('tkSec');if(sl)sl.onchange=function(){var v=sv();document.getElementById('tkE').textContent=tl(v.fiyat);document.getElementById('tkY').textContent=tl(fy(v))};
     var sayac=!t.sure?0:setInterval(function(){var k=Math.max(0,son-Date.now()),m=Math.floor(k/60000),s=Math.floor(k/1000)%60;var e=document.getElementById('tkSure');if(e)e.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(!k){clearInterval(sayac);if(kutu&&!kutu.classList.contains('ok'))kutu.remove()}},500);
@@ -738,7 +744,7 @@ CAPRAZ_JS = """
       if(!URUN[anahtar])try{Object.defineProperty(URUN,anahtar,{value:[u.ad+(v.ad?' – '+v.ad:''),'',v.fiyat,null,1,v.img||u.img],enumerable:false,configurable:true})}catch(e){}
       if(t.kaynak){for(var q=SEPET.length-1;q>=0;q--)if(String(SEPET[q][0]).split('|')[0]===t.kaynak.slug)SEPET.splice(q,1)}if(!SEPET.some(function(x){return x[0]===anahtar}))SEPET.push([anahtar,1]);try{if(typeof kaydet==='function')kaydet()}catch(e){}
       SS('teTeklif',JSON.stringify({id:t.id,tid:t.tid||0,anahtar:anahtar,oran:t.oran,oranTur:t.oranTur,fiyat:t.fiyat,eski:v.eski||null}));olay(t.id,'k');clearInterval(sayac);
-      kutu.classList.add('ok');kutu.innerHTML='<div class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'+es(u.ad)+(v.ad?' ('+es(v.ad)+')':'')+' siparişinize '+(t.oranTur==='tutar'?tl(t.oran):'%'+es(t.oran))+' indirimle eklendi.</div>';
+      kutu.classList.add('ok');document.getElementById('tkSag').innerHTML='<span class="tOk">'+TIK+'Eklendi</span>';var x1=document.getElementById('tkSec');if(x1)x1.disabled=true;var x2=kutu.querySelector('.tS');if(x2)x2.remove();var x3=document.getElementById('tkRed');if(x3)x3.remove();
       ['ciz','cizSepet','sepetCiz'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});yenile()};
   };
   document.addEventListener('DOMContentLoaded',function(){
@@ -759,11 +765,15 @@ KAMPANYA_JS = """
   var ep=function(){var e=document.querySelector('[name=eposta]');return e?(e.value||'').trim():''};
   var ciz=function(){var yer=document.getElementById('indK');if(!yer)return;var k=document.getElementById('kmpSat');if(!k){yer.insertAdjacentHTML('beforebegin','<div id="kmpSat"></div>');k=document.getElementById('kmpSat')}
     k.innerHTML=KMP.satirlar.filter(function(x){return x.tutar>0}).map(function(x){return '<div class="r"><span>'+es(x.baslik)+'</span><span>−'+tl(x.tutar)+'</span></div>'}).join('')
-     +(KMP.oneri||[]).map(function(o,i){return '<div class="kmpHd" style="display:flex;gap:10px;align-items:center;border:1.5px dashed #c9a227;background:#fffbea;border-radius:12px;padding:10px 12px;margin:8px 0">'+(o.gorsel?'<img src="'+es(o.gorsel)+'" alt="" width="44" height="44" style="border-radius:8px;object-fit:cover;flex:none">':'')+'<div style="flex:1;min-width:0;font-size:13.5px;line-height:1.4"><b style="display:block">'+es(o.kampanya)+'</b>'+es(o.ad)+' · '+(o.oran>=100?'<b style="color:#1d6b34">Ücretsiz</b>':'%'+o.oran+' indirimli')+'</div><button type="button" data-hd="'+i+'" style="height:36px;border:0;border-radius:9px;background:#1f2a24;color:#fff;font-weight:700;padding:0 12px;cursor:pointer;flex:none">Sepete ekle</button></div>'}).join('');
-    k.querySelectorAll('[data-hd]').forEach(function(b){b.onclick=function(){var o=KMP.oneri[+b.dataset.hd],an=o.urun+(o.secenek?'|'+o.secenek:'');if(typeof URUN!=='undefined'&&!URUN[an])try{Object.defineProperty(URUN,an,{value:[o.ad+(o.secenek?' – '+o.secenek:''),'',o.fiyat,null,1,o.gorsel],enumerable:false,configurable:true})}catch(e){}
+;
+    var hy=document.getElementById('kmpOneri'),ib=document.querySelector('.osum .obox.items');if(!hy&&ib){ib.insertAdjacentHTML('afterend','<div id="kmpOneri"></div>');hy=document.getElementById('kmpOneri')}
+    var gr=function(u){return u?'<img class="tI" src="'+es(u)+'" alt="" loading="lazy">':'<span class="tI yok"></span>'};
+    if(hy)hy.innerHTML=(KMP.oneri||[]).map(function(o,i){return '<section class="tkX kmpHd" aria-label="Kampanya hediyesi"><div class="tH"><b><span class="ty">'+(o.oran>=100?'Hediye':'Kampanya')+'</span> '+es(o.kampanya)+'</b></div><div class="tR">'+gr(o.gorsel)+'<div style="min-width:0"><span class="tA">'+es(o.ad)+(o.secenek?' – '+es(o.secenek):'')+'</span><div class="tF">'+(o.oran>=100?'<b style="color:#1d6b34">Ücretsiz</b><s>'+tl(o.fiyat)+'</s>':'<b>'+tl(Math.round(o.fiyat*(100-o.oran))/100)+'</b><s>'+tl(o.fiyat)+'</s><i>%'+o.oran+'</i>')+'</div></div><button type="button" class="tE o" data-hd="'+i+'">Ekle</button></div></section>'}).join('');
+    if(window.teGorselYedek)teGorselYedek(hy);
+    (hy||k).querySelectorAll('[data-hd]').forEach(function(b){b.onclick=function(){var o=KMP.oneri[+b.dataset.hd],an=o.urun+(o.secenek?'|'+o.secenek:'');if(typeof URUN!=='undefined'&&!URUN[an])try{Object.defineProperty(URUN,an,{value:[o.ad+(o.secenek?' – '+o.secenek:''),'',o.fiyat,null,1,o.gorsel],enumerable:false,configurable:true})}catch(e){}
       if(!SEPET.some(function(x){return x[0]===an}))SEPET.push([an,1]);try{if(typeof kaydet==='function')kaydet()}catch(e){}['ciz','cizSepet','sepetCiz'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});imza='';try{tutar()}catch(e){}}})};
-  var sor=function(){if(typeof SEPET==='undefined')return;var L=SEPET.map(function(x){return [x[0],x[1]]}),s=JSON.stringify([L,ep(),kod()]);if(s===imza)return;imza=s;clearTimeout(bekle);
-    bekle=setTimeout(function(){fetch('/api/kampanya',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kalemler:L,eposta:ep(),kupon:kod(),kargo:typeof KARGO!=='undefined'?KARGO:0})}).then(function(r){return r.json()}).then(function(d){
+  var sor=function(){if(typeof SEPET==='undefined')return;var L=SEPET.map(function(x){return [x[0],x[1]]}),tk=window.teTeklifVeri?teTeklifVeri():null,s=JSON.stringify([L,ep(),kod(),tk]);if(s===imza)return;imza=s;clearTimeout(bekle);
+    bekle=setTimeout(function(){fetch('/api/kampanya',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kalemler:L,eposta:ep(),kupon:kod(),teklif:tk,kargo:typeof KARGO!=='undefined'?KARGO:0})}).then(function(r){return r.json()}).then(function(d){
       KMP={indirim:+d.indirim||0,kargo:!!d.kargo_bedava,satirlar:d.satirlar||[],oneri:d.hediye_oneri||[]};
       var m=document.getElementById('kupMsj');if(kod()&&m){if(d.kupon_ok){var t=(d.satirlar||[]).find(function(x){return x.kod});m.style.color='var(--g)';m.textContent='✓ '+(t?t.baslik:'Kupon')+' uygulandı.'}else if(d.kupon_hata){m.style.color='#b42318';m.textContent=d.kupon_hata;IND.kupon=null}}
       ciz();esk()}).catch(function(){})},250)};

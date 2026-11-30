@@ -7,6 +7,7 @@
 //   birlesir, baslangic, bitis, kullanim, kuponlar:[KOD], olusturma }
 import { katalogOku, urunDisa } from './katalog-api.js';
 import { segmentteMi } from './segment.js';
+import { teklifIndirimi } from './capraz.js';
 // Ek: hediye:{ urun, oran } (sepete indirimli / ücretsiz ürün; ürün sepetteyse 1 adedine), musteri.tur 'segment' + segmentler:[id]
 
 const ANAHTAR = 'kampanyalar';
@@ -55,7 +56,7 @@ async function etki(env, c, ctx, kupon) {
     if (+kupon.kisi > 0) { if (!e) return { hata: 'Kuponu kullanmak için önce e-posta adresinizi yazın.' }; if ((+(await env.SIPARIS.get('kpn-k:' + kupon.kod + ':' + e)) || 0) >= +kupon.kisi) return { hata: 'Bu kuponu kullanım hakkınızı doldurdunuz.' }; }
   }
   const hd = c.hediye && c.hediye.urun ? c.hediye : null, hk = hd ? ctx.kalemler.find((x) => x.slug === hd.urun) : null;
-  const U = ctx.kalemler.filter((x) => x !== hk && kapsamda(c, x)), taban = yuv(U.reduce((s, x) => s + x.birim * x.adet, 0));
+  const U = ctx.kalemler.filter((x) => x !== hk && kapsamda(c, x) && !(ctx.haric && x.anahtar === ctx.haric)), taban = yuv(U.reduce((s, x) => s + x.birim * x.adet, 0));
   let tutar = 0, kargo = !!c.ekKargo;
   if (c.tur === 'kargo') kargo = true;
   else if (c.tur === 'hediye') { if (!U.length && !hk) return { hata: 'Sepetinizde bu kampanyaya dahil ürün yok.' }; }
@@ -75,10 +76,11 @@ async function etki(env, c, ctx, kupon) {
 }
 
 // Sepete uygulanacak kampanyalar: { indirim, kargoBedava, uygulanan:[{id,baslik,tutar,kargo,kod}], kupon_hata, kupon_ok }
-export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod }) {
+// haric: çapraz satış teklifiyle zaten indirimli eklenen satır (kampanya indirimi ona ikinci kez uygulanmaz)
+export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod, haric }) {
   const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false };
   if (!L.length || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
-  const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye, BASE };
+  const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye, BASE, haric: haric || null };
   let kodR = null;
   if (kod) { const kp = await kampanyaKuponu(env, kod), c = kp && L.find((x) => x.id === kp.kampanya);
     if (!c) out.kupon_hata = 'Kupon kodu geçersiz.'; else { const r = await etki(env, c, ctx, kp); if (r.hata) out.kupon_hata = r.hata; else { kodR = r; out.kupon_ok = true; } } }
@@ -113,7 +115,8 @@ export async function kampanyaOnizle(req, env, BASE, j, uye, birimFiyat) {
   const K = await katalogOku(env), kalemler = [];
   for (const x of (Array.isArray(v.kalemler) ? v.kalemler.slice(0, 60) : [])) { const b = birimFiyat(x[0], BASE, K); if (!b) continue; kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: Math.max(1, Math.min(999, parseInt(x[1], 10) || 1)), birim: b.price }); }
   const ara = yuv(kalemler.reduce((s, x) => s + x.birim * x.adet, 0));
-  const r = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo: +v.kargo || 0, eposta: temiz(v.eposta, 160), uye, kod: v.kupon });
+  const tkl = v.teklif ? await teklifIndirimi(env, v, kalemler, BASE) : null;
+  const r = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo: +v.kargo || 0, eposta: temiz(v.eposta, 160), uye, kod: v.kupon, haric: tkl ? tkl.kayit.urun : null });
   return j({ indirim: r.indirim, kargo_bedava: r.kargoBedava, satirlar: r.uygulanan.map((x) => ({ baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })), kupon_hata: r.kupon_hata, kupon_ok: r.kupon_ok, hediye_oneri: (r.oneriler || []).map((x) => { const u = urunDisa(x.urun, BASE, K); if (!u || !u.active) return null; const vv = (u.variants || []).find((y) => y.in_stock) || null; return vv ? { kampanya: x.kampanya, urun: x.urun, ad: u.name, gorsel: u.image || '', oran: x.oran, secenek: u.variants.length > 1 ? vv.variant_name : null, fiyat: vv.price } : null; }).filter(Boolean) });
 }
 
