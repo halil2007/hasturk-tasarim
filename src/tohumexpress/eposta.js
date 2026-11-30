@@ -1,6 +1,8 @@
 // Tohum Express e-postaları: cPanel (ya da başka) SMTP sunucusu üzerinden gönderim.
 // Ayar KV'de "ayar:eposta": { host, port, guvenlik: 'ssl'|'starttls', kullanici, sifre, gonderen_ad, gonderen, yanit, bildirim, olay: {...} }
 // Şifre hiçbir yanıtta geri verilmez. Son 60 gönderimin sonucu "eposta:gunluk" anahtarında tutulur (panelde görünür).
+import { mesajAyar, epostaUygula, degiskenler } from './mesaj.js';
+import { magazaAyar, magazaUygula } from './magaza.js';
 import { connect } from 'cloudflare:sockets';
 
 const AYAR = 'ayar:eposta', GUNLUK = 'eposta:gunluk', SITE = 'https://tohumexpress.com';
@@ -331,13 +333,20 @@ export async function pazarlamaEpostasi(env, { kime, konu, govde, alt }) {
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); return { ok: true, html }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
 export const epostaDugme = (href, yazi) => dugme(href, yazi);
+// Şablon testi (panel › Mesaj şablonları): hazır HTML'i verilen adrese gönderir; { ok, hata }
+export async function testEpostasi(env, kime, konu, html) {
+  const a = await ayarOku(env); if (!hazir(a)) return { ok: false, hata: 'E-posta (SMTP) ayarı yapılmamış' };
+  kime = kime || a.bildirim || a.gonderen || a.kullanici; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime || '')) return { ok: false, hata: 'Geçerli bir e-posta adresi girin' };
+  try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
+}
 export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
     const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok', 'stok_tahmin'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
-    const s = SABLON[tur](veri);
+    let s = SABLON[tur](veri);
+    { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
     let ok = true, hata = null;
     try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
     catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null }); }

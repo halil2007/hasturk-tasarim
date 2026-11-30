@@ -1,3 +1,5 @@
+import { mesajAyar, doldur, degiskenler } from './mesaj.js';
+import { magazaAyar } from './magaza.js';
 // NetGSM SMS entegrasyonu (REST v2: https://api.netgsm.com.tr/sms/rest/v2/send, Basic kimlik doğrulama).
 // Ayar KV'de "ayar:sms": { kullanici, sifre, baslik } — panelden girilir, şifre bir daha gösterilmez.
 // Sipariş SMS'leri: smsSiparisSec (kayıttan önce) + smsSiparisGonder (kayıttan sonra); başka modüller smsGonder(env, no, metin, tur) ile gönderir.
@@ -95,7 +97,7 @@ export const SMS_OLAYLAR = { olustu: 'Sipariş oluşturuldu', hazir: 'Sipariş k
 const VARSAYILAN = { olustu: true, hazir: true, kargo: true, teslim: false, iptal: false, iade: true };
 const SITE = 'tohumexpress.com', MAGAZA = 'Tohum Express';
 const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const SABLON = {
+export const SMS_SABLON = {
   olustu: (o) => o.odeme === 'eft' && o.durum === 'odeme_bekleniyor'
     ? `Değerli müşterimiz, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Havale/EFT bilgileri: Hastürk Gübre San. ve Tic. Ltd. Şti. IBAN: TR63 0020 9000 0207 5858 0000 01. Açıklamaya sipariş numaranızı (${o.no}) yazın. ${MAGAZA}`
     : `Değerli müşterimiz, ${o.no} numaralı siparişiniz alındı. Tutar: ${tl(o.toplam)} TL. Siparişinizi ${SITE}/hesabim adresinden takip edebilirsiniz. ${MAGAZA}`,
@@ -125,7 +127,9 @@ export async function smsSiparisGonder(env, o, olay) {
     const acik = { ...VARSAYILAN, ...(a.olay || {}) }; if (!acik[olay]) return;
     const no = (o.musteri && o.musteri.tel) || (o.teslimat && o.teslimat.tel); if (!numara(no)) return;
     const ad = String((o.musteri && o.musteri.ad) || '').trim().split(/\s+/)[0] || 'Müşterimiz', kb = o.kargo_bilgi || {};
-    await smsGonder(env, no, SABLON[olay]({ ad, no: o.no, toplam: o.toplam, kargo: kb.carrier, takip: kb.tracking_number, url: kb.tracking_url }), 'siparis_' + olay, a);
+    const MA = await mesajAyar(env), ozel = MA.sms[olay]; // Ayarlar › Mesaj şablonları
+    const metin = ozel ? doldur(ozel, degiskenler(o, (await magazaAyar(env)).tel)) : SMS_SABLON[olay]({ ad, no: o.no, toplam: o.toplam, kargo: kb.carrier, takip: kb.tracking_number, url: kb.tracking_url, odeme: o.odeme, durum: o.durum });
+    await smsGonder(env, no, metin, 'siparis_' + olay, a);
   } catch (e) { /* SMS hatası siparişi etkilemez */ }
 }
 
