@@ -2923,12 +2923,12 @@ if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
 (function () {
   const G = [...document.querySelectorAll('#nav .ng')]; if (!G.length) return;
   let acik = null; try { acik = JSON.parse(localStorage.getItem('pnMenu') || 'null'); } catch (e) {}
-  if (!acik) acik = G.filter((g) => g.dataset.acik === '1').map((g) => g.dataset.g);
+  if (!acik) acik = G.filter((g) => g.dataset.acik === '1').map((g) => g.dataset.g); acik = acik.slice(-2);
   const sakla = () => { try { localStorage.setItem('pnMenu', JSON.stringify(acik)); } catch (e) {} };
   const ciz = (ac) => { let v = (location.hash || '#genel').slice(1).split('/')[0]; v = (window.NAV_ES || {})[v] || v;
-    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`); if (ac && icinde && !acik.includes(g.dataset.g)) acik.push(g.dataset.g); g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
+    G.forEach((g) => { const icinde = !!g.querySelector(`a[data-v="${v}"]`); if (ac && icinde && !acik.includes(g.dataset.g)) { acik.push(g.dataset.g); acik = acik.slice(-2); } g.classList.toggle('etkin', icinde); g.classList.toggle('acik', acik.includes(g.dataset.g)); }); };
   G.forEach((g) => g.querySelector('.nh').addEventListener('click', (e) => { e.preventDefault(); /* SIPSAYFA2: yalnız aç / kapa */
-    const k = g.dataset.g; acik = acik.includes(k) ? acik.filter((x) => x !== k) : [...acik, k]; sakla(); ciz(false); }));
+    const k = g.dataset.g; acik = acik.includes(k) ? acik.filter((x) => x !== k) : [...acik, k].slice(-2); /* MENU3 */ sakla(); ciz(false); }));
   addEventListener('hashchange', () => ciz(true)); ciz(true);
 })();
 
@@ -3397,9 +3397,9 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
     const epB = t.eposta_durum ? (t.eposta_durum.ok ? `✓ Kurtarma e-postası gönderildi · ${trh(t.eposta_durum.t)}` : `✕ Kurtarma e-postası gönderilemedi: ${esc(t.eposta_durum.hata || '')}`) : 'Kurtarma e-postası gönderilmedi';
     $e('tdtIc').innerHTML = `<div class="tdtB"><h2>${t.eposta_durum && t.eposta_durum.ok ? '<span style="color:#15803d">✓</span>' : '<span style="color:#b42318">✕</span>'} ${epB}</h2>
       <p class="kN" style="margin:0">Bu bağlantı müşterinin sepetini (ürünler ve iletişim bilgileri dolu) açar ve doğrudan ödeme sayfasına götürür. Müşteri bağlantıyla sipariş verirse sepet “Kurtarıldı” olur.</p>
-      <div class="tdtL"><input readonly value="${esc(t.link)}" aria-label="Kurtarma bağlantısı"><button type="button" id="tdtKop">Kopyala</button><button type="button" onclick="window.open(document.querySelector('.tdtL input').value,'_blank','noopener')">Aç ↗</button></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" id="tdtEp"${t.izin.eposta && t.durum !== 'kurtarildi' ? '' : ' disabled'}>✉ Kurtarma e-postası gönder</button><button class="btn" type="button" id="tdtSms"${t.izin.sms && t.tel && t.durum !== 'kurtarildi' ? '' : ' disabled'}>💬 Kurtarma SMS'i gönder</button>
-       <small class="kN" style="align-self:center">${t.izin.eposta ? 'E-posta izni var.' : 'E-posta izni yok (ticari ileti gönderilemez).'} ${t.izin.sms ? 'SMS izni var.' : 'SMS izni yok.'}</small></div>${t.sms_durum ? `<small class="kN">SMS: ${t.sms_durum.ok ? '✓ gönderildi' : '✕ ' + esc(t.sms_durum.hata || '')} · ${trh(t.sms_durum.t)}</small>` : ''}</div>
+      <div class="tdtL"><input readonly value="${esc(t.link)}" aria-label="Kurtarma bağlantısı"><button type="button" id="tdtKop">Kopyala</button><button type="button" onclick="window.open(document.querySelector('.tdtL input').value+'?onizle=1','_blank','noopener')" title="Sizin sepetinizi değiştirmeden müşterinin göreceği sepeti gösterir">Önizle ↗</button><!-- TERK3_PANEL --></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" id="tdtEp"${t.eposta && t.durum !== 'kurtarildi' ? '' : ' disabled'}>✉ Kurtarma e-postası gönder</button><button class="btn" type="button" id="tdtSms"${t.tel && t.durum !== 'kurtarildi' ? '' : ' disabled'}>💬 Kurtarma SMS'i gönder</button>
+       <small class="kN" style="align-self:center">Elle gönderim: düğmeye bastığınızda gider. ${t.izin.eposta ? 'E-posta izni var.' : 'E-posta izni yok.'} ${t.izin.sms ? 'SMS izni var.' : 'SMS izni yok.'} Otomatik e-posta yalnız izinlilere gider.</small></div>${t.sms_durum ? `<small class="kN">SMS: ${t.sms_durum.ok ? '✓ gönderildi' : '✕ ' + esc(t.sms_durum.hata || '')} · ${trh(t.sms_durum.t)}</small>` : ''}</div>
       <div class="tdtG"><div><div class="card od-c sdUr"><h4>Sepetteki ürünler <span class="r">${t.kalemler.length} kalem · ${ad} adet</span></h4><div class="sdTb"><table><thead><tr><th>Ürün</th><th>Adet</th><th>Fiyat</th><th>Toplam</th></tr></thead><tbody>${t.kalemler.map((x) => { const u = (typeof URUN !== 'undefined' && URUN[x.anahtar]) || (typeof URUN !== 'undefined' && URUN[x.slug]);
           return `<tr><td><div class="u"><img src="${u ? IMG(u[5]) : ''}" alt="" loading="lazy"><div><b>${esc(x.ad)}</b><small>${esc(x.slug || '')}</small></div></div></td><td>${x.adet}</td><td>${tlx(x.birim)}</td><td><b>${tlx(x.birim * x.adet)}</b></td></tr>`; }).join('')}</tbody></table></div></div>
         <div class="card"><div class="hd"><h3>Müşteri</h3></div><div class="tdtM"><div><b>${esc(t.ad || 'İsimsiz')}</b>${t.uye ? '✓ Üyeliği var' : '✕ Üyeliği yok'}<br>${t.eposta ? `<a href="mailto:${esc(t.eposta)}">${esc(t.eposta)}</a>` : ''}<br>${t.tel ? `<a href="tel:${esc(t.tel)}">${esc(t.tel)}</a>` : ''}</div>

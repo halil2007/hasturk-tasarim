@@ -76,25 +76,31 @@ const SITE = 'https://tohumexpress.com';
 // GET /sepet/geri/<anahtar>: sepeti bu tarayıcıya geri yükler ve ödeme sayfasına götürür
 export async function sepetGeri(req, env, p) {
   const k = String(p.split('/')[3] || '').replace(/[^a-z0-9]/g, '').slice(0, 30), sid = k && (await env.SIPARIS.get('terk-l:' + k)), t = sid && (await env.SIPARIS.get('terk:' + sid, 'json'));
+  if (new URL(req.url).searchParams.get('onizle') === '1') { // panelden önizleme: tarayıcıdaki sepete ve kayda dokunmaz
+    const sat = t ? (t.kalemler || []).map((x) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">${x.adet} × ${String(x.ad).replace(/[<>&]/g, '')}</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right">${tlS(x.birim * x.adet)}</td></tr>`).join('') : '';
+    return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepet önizleme</title></head><body style="font-family:system-ui,sans-serif;max-width:560px;margin:30px auto;padding:0 16px;color:#1d2b1f"><p style="background:#fff7e6;border:1px solid #f5d9a8;border-radius:10px;padding:10px 12px;font-size:14px">Önizleme: müşterinin bağlantıyı açınca göreceği sepet. Bu sayfa sizin sepetinizi değiştirmez.</p>${t ? `<h2 style="margin:16px 0 6px">${String(t.ad || 'Müşteri').replace(/[<>&]/g, '')} sepeti</h2><table style="width:100%;border-collapse:collapse;font-size:15px">${sat}<tr><td style="padding:10px 0;font-weight:700">Toplam</td><td style="padding:10px 0;font-weight:700;text-align:right">${tlS(t.toplam)}</td></tr></table>` : '<p>Bağlantı bulunamadı ya da süresi doldu.</p>'}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
   const veri = t ? { sid: t.sid, sepet: (t.kalemler || []).map((x) => [x.anahtar, x.adet]), on: { eposta: t.eposta, ad: t.ad, tel: t.tel } } : null;
   if (t && !t.acildi) { t.acildi = new Date().toISOString(); await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); }
   return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepetiniz</title></head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#334">${veri ? 'Sepetiniz hazırlanıyor…' : 'Bu bağlantının süresi dolmuş. <a href="/">Mağazaya dön</a>'}
-<script>(function(){var v=${JSON.stringify(veri).replace(/</g, '\\u003c')};if(!v)return;try{sessionStorage.setItem('teSepet',JSON.stringify(v.sepet));sessionStorage.setItem('teSid',v.sid);sessionStorage.setItem('teOnDoldur',JSON.stringify(v.on))}catch(e){}location.replace('/odeme?pz=o-sepet')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+<script>(function(){var v=${JSON.stringify(veri).replace(/</g, '\\u003c')};if(!v)return;try{sessionStorage.setItem('teSepet',JSON.stringify(v.sepet));sessionStorage.setItem('teKurtar',v.sid);sessionStorage.setItem('teOnDoldur',JSON.stringify(v.on))}catch(e){}location.replace('/odeme?pz=o-sepet')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
 // Kurtarma e-postası / SMS'i (ticari ileti: yalnız izinli kişilere)
-export async function kurtarmaGonder(env, t, kanal) {
-  const iz = await izinler(env, t.eposta, t.tel), link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t));
+// elle = panelden elle gönderim (işletmenin kararı: izin aranmaz); otomatik gönderim yalnız izinli kişilere
+export async function kurtarmaGonder(env, t, kanal, elle = false) {
+  const iz = elle ? { eposta: true, sms: true } : await izinler(env, t.eposta, t.tel), link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t));
   if (kanal === 'sms') {
+    if (!t.tel) return { ok: false, hata: 'Müşterinin telefon numarası yok.' };
     if (!iz.sms) return { ok: false, hata: 'Müşterinin SMS izni yok; ticari SMS gönderilemez.' };
-    const r = await smsGonder(env, t.tel, `Sepetinizdeki ürünler sizi bekliyor. Siparişinizi tamamlamak için: ${link}`, 'pazarlama', null, '11');
+    const r = await smsGonder(env, t.tel, `Sepetinizdeki ürünler sizi bekliyor. Siparişinizi tamamlamak için: ${link}`, elle ? 'sepet' : 'pazarlama', null, elle ? '0' : '11');
     t.sms_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null };
   } else {
     if (!iz.eposta) return { ok: false, hata: 'Müşterinin e-posta izni yok; ticari e-posta gönderilemez. Bağlantıyı kopyalayıp müşteriyle kendi yazışmanızda paylaşabilirsiniz.' };
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Sepetiniz sizi bekliyor</h1><p style="margin:0 0 14px">Merhaba ${String(t.ad || '').split(' ')[0] || ''}, ödeme sayfasında bıraktığınız ürünleri sizin için sakladık.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;margin:10px 0">${(t.kalemler || []).map((x) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eef0ea">${x.adet} × ${String(x.ad).replace(/[<>&]/g, '')}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #eef0ea;white-space:nowrap">${tlS(x.birim * x.adet)}</td></tr>`).join('')}<tr><td style="padding:8px 0;font-weight:bold">Toplam</td><td align="right" style="padding:8px 0;font-weight:bold">${tlS(t.toplam)}</td></tr></table>
 ${epostaDugme(link, 'Siparişimi tamamla')}`;
-    const r = await pazarlamaEpostasi(env, { kime: t.eposta, konu: 'Sepetinizdeki ürünler sizi bekliyor', govde, alt: `Bu e-postayı ticari ileti onayı verdiğiniz için aldınız. <a href="${await ayrilmaBaglantisi(env, t.eposta)}" style="color:#66725f">Listeden ayrıl</a><br>` });
+    const r = await pazarlamaEpostasi(env, { kime: t.eposta, konu: 'Sepetinizdeki ürünler sizi bekliyor', govde, alt: elle ? '' : `Bu e-postayı ticari ileti onayı verdiğiniz için aldınız. <a href="${await ayrilmaBaglantisi(env, t.eposta)}" style="color:#66725f">Listeden ayrıl</a><br>` });
     t.eposta_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null };
   }
   await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL });
@@ -115,7 +121,7 @@ export async function terkOtomatik(env, ayar) {
 export async function terkApi(req, env, p, j) {
   const md = p.match(/^\/abandoned-carts\/([a-z0-9]{8,40})(\/(email|sms))?$/);
   if (md) { const t = await env.SIPARIS.get('terk:' + md[1], 'json'); if (!t) return j({ hata: 'Sepet bulunamadı.' }, 404);
-    if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta'); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
+    if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta', true); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
     if (req.method === 'GET') { const link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t)), iz = await izinler(env, t.eposta, t.tel), uye = !!(await env.SIPARIS.get('uye:' + String(t.eposta || '').toLowerCase()));
       const durum = t.durum === 'acik' ? (Date.now() - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
       return j({ data: { ...t, durum, link, izin: iz, uye } }); }

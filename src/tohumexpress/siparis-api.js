@@ -78,7 +78,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
   if (kartla) kayit.sid = String(v.sid || '').slice(0, 40);
-  { const ts = kartla ? kartBekleyen(env, kayit) : sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
+  { const kt = String(v.kurtar || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40); if (kt && kt !== String(v.sid || '').toLowerCase()) { const k2 = sepetSiparis(env, kt, '', kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(k2); else await k2; } // kurtarma bağlantısından gelen sepet
+  const ts = kartla ? kartBekleyen(env, kayit) : sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
   await musteriSiparisEkle(env, eposta, n);
   if (kayit.kampanyalar) await kampanyaKullan(env, kayit, 1);
   if (kayit.hediye_karti) await hediyeDus(env, kayit);
