@@ -52,6 +52,7 @@ async function sorgula(a, orderId) {
     son = t; const kod = xmlAl(t, 'ProcReturnCode'), tip = xmlAl(t, 'TxnType');
     const s = { ok: kod === '00' && /^(Auth|InstallmentAuth)$/i.test(tip) && !(+xmlAl(t, 'VoidDate') > 0), kod, tip, mesaj: xmlAl(t, 'ErrMsg') || xmlAl(t, 'ErrorMessage'),
       tutar: +String(xmlAl(t, 'PurchAmount')).replace(',', '.') || 0, onay: xmlAl(t, 'AuthCode'), ref: xmlAl(t, 'HostRefNum'), kart: xmlAl(t, 'CardMask'), taksit: xmlAl(t, 'InstallmentCount'), ham: t.slice(0, 2000) };
+    if (/^M\d+/i.test(kod)) return { ok: false, ag: true, sorgu_kod: kod, mesaj: s.mesaj || 'Banka sorgusu yapılamadı' }; // istek hatası (ör. M025 IPv6): sipariş hakkında bilgi değil
     if (s.ok || kod) return s;
   }
   return { ok: false, mesaj: 'Banka sorgu yanıtı anlaşılamadı', ham: son.slice(0, 300) };
@@ -152,7 +153,8 @@ export async function odemeIstek(req, env, p, j, ctx) {
       if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
       return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); // bankanın siteler arası POST'unda çerez gelmez; GET'te gelir
     }
-    if (s.ag || (!s.kod && banka.ProcReturnCode === '00')) { // banka sorgusuna ulaşılamadı ama banka başarılı dedi: elle kontrol
+    const imzaliRed = !dogru && imza && banka.ProcReturnCode && banka.ProcReturnCode !== '00';
+    if (!imzaliRed && (s.ag || (!s.kod && banka.ProcReturnCode === '00'))) { // banka sorgusuna ulaşılamadı ama banka başarılı dedi: elle kontrol
       o.odeme_durum = 'kontrol'; o.guncelleme = simdi; o.pos_son = { islem: orderId, banka_kod: banka.ProcReturnCode || null, banka_mesaj: banka.ErrMsg || null, sorgu: s.mesaj || null };
       log('Kart ödemesi doğrulanamadı: banka raporundan kontrol edin (' + orderId + ')');
       await env.SIPARIS.put(k, JSON.stringify(o));
@@ -161,7 +163,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
     o.pos_son = { islem: orderId, kod: s.kod || banka.ProcReturnCode || null, mesaj: s.mesaj || banka.ErrMsg || null, t: simdi };
     log('Kart ödemesi başarısız: ' + (s.mesaj || banka.ErrMsg || s.kod || 'bilinmeyen'));
     await env.SIPARIS.put(k, JSON.stringify(o));
-    return sonucSayfasi(false, no, s.mesaj || banka.ErrMsg, false, await odemeAnahtari(env, no));
+    return sonucSayfasi(false, no, banka.ErrMsg || (s.ag ? '' : s.mesaj), false, await odemeAnahtari(env, no));
   }
   return null;
 }
