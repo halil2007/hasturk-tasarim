@@ -1,0 +1,164 @@
+// Kampanyalar (ikas "İndirimler › Kampanyalar / Kuponlar" karşılığı). Hesap her zaman sunucuda yapılır.
+// KV "kampanyalar" [kampanya…]; "kupon:<KOD>" { kod, kampanya, kullanim, limit, kisi, olusturma } (kampanyaya bağlı kupon);
+//    "kmp-k:<id>:<eposta>" [zaman…] (kişi/dönem limiti); "kpn-k:<KOD>:<eposta>" sayı (kupon müşteri limiti)
+// Kampanya: { id, tip:'otomatik'|'kod', baslik, aktif, tur:'yuzde'|'tutar'|'kargo'|'xaly', oran, katli:[{esik,deger}]|null,
+//   xaly:{al,kazan,oran}, ekKargo, kapsam:{tur:'tum'|'belirli', urunler:[], kategoriler:[]}, indirimliDahil,
+//   gerek:{minTutar,maxTutar,minAdet,maxAdet}, limit:{toplam,kisi,donemGun,donemAdet}, musteri:{tur:'hepsi'|'belirli', epostalar:[], sadeceUye},
+//   birlesir, baslangic, bitis, kullanim, kuponlar:[KOD], olusturma }
+import { katalogOku, urunDisa } from './katalog-api.js';
+
+const ANAHTAR = 'kampanyalar';
+const yuv = (n) => Math.round((+n || 0) * 100) / 100;
+const ep = (e) => String(e || '').trim().toLowerCase();
+const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+const kodTemiz = (k) => String(k || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+export async function kampanyalar(env) { return ((await env.SIPARIS.get(ANAHTAR, 'json')) || []).filter((k) => k && k.id); }
+const kaydet = (env, L) => env.SIPARIS.put(ANAHTAR, JSON.stringify(L.slice(0, 300)));
+
+// Kampanya bir koda bağlı kupon mu? (eski "genel" kuponlar cuzdan.js'te kalır)
+export async function kampanyaKuponu(env, kod) { const K = kodTemiz(kod); if (!K) return null; const k = await env.SIPARIS.get('kupon:' + K, 'json'); return k && k.kampanya ? k : null; }
+
+const tarihteMi = (c, t) => (!c.baslangic || Date.parse(c.baslangic) <= t) && (!c.bitis || Date.parse(c.bitis) >= t);
+const katliDeger = (c, taban) => { if (!c.katli || !c.katli.length) return +c.oran || 0; let d = 0; [...c.katli].sort((a, b) => a.esik - b.esik).forEach((x) => { if (taban >= +x.esik) d = +x.deger; }); return d; };
+
+// Sepet satırlarını katalogla zenginleştir: kategori, alt kategoriler, indirimli mi
+function zengin(kalemler, BASE, K) {
+  return kalemler.map((x) => { const slug = String(x.anahtar).split('|')[0], u = urunDisa(slug, BASE, K) || {}; const v = (u.variants || []).find((y) => String(x.anahtar).includes('|') ? y.variant_name === String(x.anahtar).split('|')[1] : true) || {};
+    return { ...x, slug, kat: [u.category, ...(u.subcategories || [])].filter(Boolean).map((k) => String(k).toLowerCase()), indirimli: !!(v.list_price && v.list_price > v.price) }; });
+}
+const kapsamda = (c, x) => { if (!c.indirimliDahil && x.indirimli) return false; const k = c.kapsam || {}; if (k.tur !== 'belirli') return true;
+  return (k.urunler || []).includes(x.slug) || (k.kategoriler || []).some((kt) => x.kat.includes(String(kt).toLowerCase())); };
+
+// Tek kampanyanın bu sepete etkisi; uygun değilse { hata } döner
+async function etki(env, c, ctx, kupon) {
+  const t = Date.now(), e = ep(ctx.eposta), g = c.gerek || {}, l = c.limit || {}, m = c.musteri || {};
+  if (!c.aktif) return { hata: 'Bu kampanya şu an geçerli değil.' };
+  if (!tarihteMi(c, t)) return { hata: c.baslangic && Date.parse(c.baslangic) > t ? 'Bu kampanya henüz başlamadı.' : 'Bu kampanyanın süresi doldu.' };
+  if (m.sadeceUye && !ctx.uye) return { hata: 'Bu kampanyadan yalnız üyeler yararlanabilir; giriş yapın.' };
+  if (m.tur === 'belirli') { if (!e) return { hata: 'Kampanya için önce e-posta adresinizi yazın.' }; if (!(m.epostalar || []).map(ep).includes(e)) return { hata: 'Bu kampanya sizin için tanımlı değil.' }; }
+  const adet = ctx.kalemler.reduce((s, x) => s + (+x.adet || 0), 0), ara = ctx.ara;
+  if (+g.minTutar > 0 && ara < +g.minTutar) return { hata: 'Bu kampanya ' + yuv(g.minTutar).toLocaleString('tr-TR') + ' TL ve üzeri alışverişte geçerli.' };
+  if (+g.maxTutar > 0 && ara > +g.maxTutar) return { hata: 'Bu kampanya ' + yuv(g.maxTutar).toLocaleString('tr-TR') + ' TL altındaki alışverişlerde geçerli.' };
+  if (+g.minAdet > 0 && adet < +g.minAdet) return { hata: 'Bu kampanya için sepette en az ' + g.minAdet + ' ürün olmalı.' };
+  if (+g.maxAdet > 0 && adet > +g.maxAdet) return { hata: 'Bu kampanya en çok ' + g.maxAdet + ' ürünlük sepetlerde geçerli.' };
+  if (+l.toplam > 0 && (+c.kullanim || 0) >= +l.toplam) return { hata: 'Bu kampanyanın kullanım hakkı doldu.' };
+  if ((+l.kisi > 0 || +l.donemAdet > 0) && e) {
+    const Z = (await env.SIPARIS.get('kmp-k:' + c.id + ':' + e, 'json')) || [];
+    if (+l.kisi > 0 && Z.length >= +l.kisi) return { hata: 'Bu kampanyayı kullanım hakkınızı doldurdunuz.' };
+    if (+l.donemAdet > 0 && Z.filter((z) => t - z < (+l.donemGun || 30) * 864e5).length >= +l.donemAdet) return { hata: 'Bu kampanyayı bu dönem için kullandınız; daha sonra tekrar deneyin.' };
+  }
+  if (kupon) {
+    if (+kupon.limit > 0 && (+kupon.kullanim || 0) >= +kupon.limit) return { hata: 'Bu kuponun kullanım hakkı doldu.' };
+    if (+kupon.kisi > 0) { if (!e) return { hata: 'Kuponu kullanmak için önce e-posta adresinizi yazın.' }; if ((+(await env.SIPARIS.get('kpn-k:' + kupon.kod + ':' + e)) || 0) >= +kupon.kisi) return { hata: 'Bu kuponu kullanım hakkınızı doldurdunuz.' }; }
+  }
+  const U = ctx.kalemler.filter((x) => kapsamda(c, x)), taban = yuv(U.reduce((s, x) => s + x.birim * x.adet, 0));
+  let tutar = 0, kargo = !!c.ekKargo;
+  if (c.tur === 'kargo') kargo = true;
+  else {
+    if (!U.length) return { hata: 'Sepetinizde bu kampanyaya dahil ürün yok.' };
+    if (c.tur === 'yuzde') tutar = taban * katliDeger(c, taban) / 100;
+    else if (c.tur === 'tutar') tutar = Math.min(katliDeger(c, taban), taban);
+    else if (c.tur === 'xaly') { const x = c.xaly || {}, al = Math.max(1, +x.al || 1), kz = Math.max(1, +x.kazan || 1), or = Math.min(100, Math.max(1, +x.oran || 100));
+      const B = []; U.forEach((y) => { for (let i = 0; i < Math.min(+y.adet, 200); i++) B.push(y.birim); }); B.sort((a, b) => b - a);
+      for (let i = 0; i + al + kz <= B.length; i += al + kz) for (let j = 0; j < kz; j++) tutar += B[i + al + j] * or / 100;
+      if (!tutar) return { hata: 'Bu kampanya için ' + (al + kz) + ' adet uygun ürün gerekir.' }; }
+  }
+  tutar = yuv(tutar); if (!(tutar > 0) && !kargo) return { hata: 'Bu kampanya sepetinize uygulanamadı.' };
+  return { id: c.id, baslik: c.baslik, tutar, kargo, birlesir: !!c.birlesir, kod: kupon ? kupon.kod : null };
+}
+
+// Sepete uygulanacak kampanyalar: { indirim, kargoBedava, uygulanan:[{id,baslik,tutar,kargo,kod}], kupon_hata, kupon_ok }
+export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod }) {
+  const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false };
+  if (!L.length || !kalemler.length) { if (kod) out.kupon_hata = 'Kupon kodu geçersiz.'; return out; }
+  const K = await katalogOku(env), ctx = { kalemler: zengin(kalemler, BASE, K), ara, eposta, uye };
+  let kodR = null;
+  if (kod) { const kp = await kampanyaKuponu(env, kod), c = kp && L.find((x) => x.id === kp.kampanya);
+    if (!c) out.kupon_hata = 'Kupon kodu geçersiz.'; else { const r = await etki(env, c, ctx, kp); if (r.hata) out.kupon_hata = r.hata; else { kodR = r; out.kupon_ok = true; } } }
+  const oto = []; for (const c of L.filter((x) => x.tip !== 'kod')) { const r = await etki(env, c, ctx, null); if (!r.hata) oto.push(r); }
+  const deger = (r) => r.tutar + (r.kargo ? +kargo || 0 : 0); oto.sort((a, b) => deger(b) - deger(a));
+  // Kuponla girilen kampanya önce; diğerleri yalnız ikisi de "birleştirilebilir" ise eklenir
+  const S = kodR ? [kodR] : oto.length ? [oto.shift()] : [];
+  if (S.length && S[0].birlesir) oto.forEach((r) => { if (r.birlesir && !S.some((z) => z.id === r.id)) S.push(r); });
+  out.uygulanan = S; out.kargoBedava = S.some((r) => r.kargo); out.indirim = yuv(Math.min(ara, S.reduce((s, r) => s + r.tutar, 0)));
+  return out;
+}
+
+// Sipariş kaydında kullanım sayılır; iptalde geri alınır
+export async function kampanyaKullan(env, o, yon = 1) {
+  try {
+    const R = o.kampanyalar || []; if (!R.length) return; const e = ep(o.musteri && o.musteri.eposta), L = await kampanyalar(env); let d = false;
+    for (const r of R) {
+      const c = L.find((x) => x.id === r.id); if (c) { c.kullanim = Math.max(0, (+c.kullanim || 0) + yon); d = true; }
+      if (e) { const k = 'kmp-k:' + r.id + ':' + e, Z = (await env.SIPARIS.get(k, 'json')) || []; if (yon > 0) Z.push(Date.now()); else Z.pop(); await env.SIPARIS.put(k, JSON.stringify(Z.slice(-100)), { expirationTtl: 3 * 365 * 86400 }); }
+      if (r.kod) { const kp = await env.SIPARIS.get('kupon:' + r.kod, 'json'); if (kp) { kp.kullanim = Math.max(0, (+kp.kullanim || 0) + yon); await env.SIPARIS.put('kupon:' + r.kod, JSON.stringify(kp)); }
+        if (e) { const k = 'kpn-k:' + r.kod + ':' + e; await env.SIPARIS.put(k, String(Math.max(0, (+(await env.SIPARIS.get(k)) || 0) + yon)), { expirationTtl: 3 * 365 * 86400 }); } }
+    }
+    if (d) await kaydet(env, L);
+  } catch (e) {}
+}
+
+// Ödeme sayfası önizleme: POST /api/kampanya { kalemler:[[anahtar,adet]], eposta, kupon }
+export async function kampanyaOnizle(req, env, BASE, j, uye, birimFiyat) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  let v; try { v = JSON.parse((await req.text()).slice(0, 8000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const K = await katalogOku(env), kalemler = [];
+  for (const x of (Array.isArray(v.kalemler) ? v.kalemler.slice(0, 60) : [])) { const b = birimFiyat(x[0], BASE, K); if (!b) continue; kalemler.push({ anahtar: String(x[0]).slice(0, 200), adet: Math.max(1, Math.min(999, parseInt(x[1], 10) || 1)), birim: b.price }); }
+  const ara = yuv(kalemler.reduce((s, x) => s + x.birim * x.adet, 0));
+  const r = await kampanyaHesapla(env, BASE, { kalemler, ara, kargo: +v.kargo || 0, eposta: temiz(v.eposta, 160), uye, kod: v.kupon });
+  return j({ indirim: r.indirim, kargo_bedava: r.kargoBedava, satirlar: r.uygulanan.map((x) => ({ baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })), kupon_hata: r.kupon_hata, kupon_ok: r.kupon_ok });
+}
+
+// ---------- Panel API: /campaigns, /campaigns/:id, /campaign-coupons ----------
+const disa = (c) => ({ ...c, kupon_sayisi: (c.kuponlar || []).length });
+function al(v, eski) {
+  const c = { ...(eski || {}) }, H = (m) => ({ hata: m });
+  if (!eski) { c.tip = v.tip === 'kod' ? 'kod' : 'otomatik'; c.kullanim = 0; c.kuponlar = []; c.olusturma = new Date().toISOString(); }
+  if (v.baslik != null) c.baslik = temiz(v.baslik, 100); if (!c.baslik) return H('Kampanya başlığını yazın.');
+  if (v.tur != null) c.tur = ['yuzde', 'tutar', 'kargo', 'xaly'].includes(v.tur) ? v.tur : 'yuzde';
+  if (v.oran != null) c.oran = yuv(String(v.oran).replace(',', '.'));
+  if (v.katli !== undefined) c.katli = Array.isArray(v.katli) && v.katli.length ? v.katli.slice(0, 10).map((x) => ({ esik: yuv(String(x.esik).replace(',', '.')), deger: yuv(String(x.deger).replace(',', '.')) })).filter((x) => x.esik >= 0 && x.deger > 0) : null;
+  if (v.xaly != null) c.xaly = { al: Math.max(1, parseInt(v.xaly.al, 10) || 1), kazan: Math.max(1, parseInt(v.xaly.kazan, 10) || 1), oran: Math.min(100, Math.max(1, +v.xaly.oran || 100)) };
+  for (const k of ['ekKargo', 'indirimliDahil', 'birlesir', 'aktif']) if (v[k] != null) c[k] = !!v[k];
+  if (v.kapsam != null) c.kapsam = { tur: v.kapsam.tur === 'belirli' ? 'belirli' : 'tum', urunler: (v.kapsam.urunler || []).map((x) => temiz(x, 120)).slice(0, 300), kategoriler: (v.kapsam.kategoriler || []).map((x) => temiz(x, 80)).slice(0, 100) };
+  const sayi = (x) => (x === '' || x == null ? 0 : Math.max(0, +String(x).replace(',', '.') || 0));
+  if (v.gerek != null) c.gerek = { minTutar: sayi(v.gerek.minTutar), maxTutar: sayi(v.gerek.maxTutar), minAdet: sayi(v.gerek.minAdet), maxAdet: sayi(v.gerek.maxAdet) };
+  if (v.limit != null) c.limit = { toplam: sayi(v.limit.toplam), kisi: sayi(v.limit.kisi), donemGun: sayi(v.limit.donemGun), donemAdet: sayi(v.limit.donemAdet) };
+  if (v.musteri != null) c.musteri = { tur: v.musteri.tur === 'belirli' ? 'belirli' : 'hepsi', epostalar: (v.musteri.epostalar || []).map(ep).filter((x) => /@/.test(x)).slice(0, 2000), sadeceUye: !!v.musteri.sadeceUye };
+  for (const [a, b] of [['baslangic', 'baslangic'], ['bitis', 'bitis']]) if (v[a] !== undefined) { if (!v[a]) c[b] = null; else { const t = Date.parse(v[a]); if (isNaN(t)) return H('Tarih biçimi hatalı.'); c[b] = new Date(t).toISOString(); } }
+  if (c.baslangic && c.bitis && Date.parse(c.bitis) <= Date.parse(c.baslangic)) return H('Bitiş tarihi başlangıçtan sonra olmalı.');
+  if (c.tur === 'yuzde' && !c.katli && !(c.oran > 0 && c.oran <= 100)) return H('İndirim oranı %1 ile %100 arasında olmalı.');
+  if (c.tur === 'tutar' && !c.katli && !(c.oran > 0)) return H('İndirim tutarını yazın.');
+  if (c.aktif == null) c.aktif = true;
+  return { c };
+}
+export async function kampanyaApi(req, env, p, j) {
+  if (!/^\/(campaigns|campaign-coupons)(\/|$)/.test(p)) return null;
+  const L = await kampanyalar(env);
+  let v = {}; if (['POST', 'PATCH'].includes(req.method)) { try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } }
+  if (p === '/campaigns' && req.method === 'GET') return j({ data: L.map(disa) });
+  if (p === '/campaigns' && req.method === 'POST') { const r = al(v); if (r.hata) return j({ hata: r.hata }, 422); r.c.id = 'K' + Date.now().toString(36).toUpperCase(); L.unshift(r.c); await kaydet(env, L); return j({ data: disa(r.c) }, 201); }
+  // Kuponlar: GET /campaign-coupons (hepsi), POST /campaign-coupons { kampanya, kodlar:[…] | adet, onek, limit, kisi }, DELETE /campaign-coupons/:KOD
+  if (p === '/campaign-coupons' && req.method === 'GET') {
+    const kodlar = L.flatMap((c) => (c.kuponlar || []).map((k) => [k, c])); const D = await Promise.all(kodlar.map(([k]) => env.SIPARIS.get('kupon:' + k, 'json')));
+    return j({ data: kodlar.map(([k, c], i) => ({ kod: k, kampanya: c.id, kampanya_baslik: c.baslik, kullanim: +(D[i] && D[i].kullanim) || 0, limit: +(D[i] && D[i].limit) || 0, kisi: +(D[i] && D[i].kisi) || 0 })).filter((x, i) => D[i]) });
+  }
+  if (p === '/campaign-coupons' && req.method === 'POST') {
+    const c = L.find((x) => x.id === v.kampanya); if (!c || c.tip !== 'kod') return j({ hata: 'İndirim kodu türünde bir kampanya seçin.' }, 422);
+    let kodlar = (Array.isArray(v.kodlar) ? v.kodlar : []).map(kodTemiz).filter((k) => k.length >= 3);
+    if (!kodlar.length && +v.adet > 0) { const H = 'ABCDEFGHJKLMNPRSTUVYZ23456789', on = kodTemiz(v.onek || ''); for (let i = 0; i < Math.min(500, +v.adet); i++) kodlar.push(on + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => H[b % H.length]).join('')); }
+    if (!kodlar.length) return j({ hata: 'Kupon kodu yazın (en az 3 karakter; harf, rakam, tire).' }, 422);
+    const ok = [], var_ = [];
+    for (const k of [...new Set(kodlar)]) { if (await env.SIPARIS.get('kupon:' + k)) { var_.push(k); continue; } await env.SIPARIS.put('kupon:' + k, JSON.stringify({ kod: k, kampanya: c.id, kullanim: 0, limit: Math.max(0, parseInt(v.limit, 10) || 0), kisi: Math.max(0, parseInt(v.kisi, 10) || 0), olusturma: new Date().toISOString() })); ok.push(k); }
+    c.kuponlar = [...(c.kuponlar || []), ...ok].slice(-2000); await kaydet(env, L);
+    return j({ data: { eklenen: ok, zaten_var: var_ } }, 201);
+  }
+  const mk = p.match(/^\/campaign-coupons\/([A-Za-z0-9-]{1,24})$/);
+  if (mk && req.method === 'DELETE') { const k = kodTemiz(mk[1]), kp = await env.SIPARIS.get('kupon:' + k, 'json'); if (!kp || !kp.kampanya) return j({ hata: 'Kupon bulunamadı.' }, 404); await env.SIPARIS.delete('kupon:' + k); const c = L.find((x) => x.id === kp.kampanya); if (c) { c.kuponlar = (c.kuponlar || []).filter((x) => x !== k); await kaydet(env, L); } return j({ data: { silindi: k } }); }
+  const m = p.match(/^\/campaigns\/([A-Za-z0-9]{2,20})$/); if (!m) return j({ hata: 'uç nokta bulunamadı' }, 404);
+  const i = L.findIndex((x) => x.id === m[1]); if (i < 0) return j({ hata: 'Kampanya bulunamadı.' }, 404);
+  if (req.method === 'GET') return j({ data: disa(L[i]) });
+  if (req.method === 'PATCH') { const r = al(v, L[i]); if (r.hata) return j({ hata: r.hata }, 422); L[i] = r.c; await kaydet(env, L); return j({ data: disa(r.c) }); }
+  if (req.method === 'DELETE') { for (const k of L[i].kuponlar || []) await env.SIPARIS.delete('kupon:' + k); L.splice(i, 1); await kaydet(env, L); return j({ data: { silindi: m[1] } }); }
+  return j({ hata: 'yöntem' }, 405);
+}

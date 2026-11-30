@@ -564,7 +564,7 @@ window.teIndHesap=function(top){var I=window.IND,k=I.kupon?(I.kupon.min&&top<I.k
   sor('').then(function(d){if(!d.puan_acik)return;if(d.dogrulanmadi){var g=$i('puanGir');g.hidden=false;g.textContent='Mağaza puanınızı kullanmak için üyelik e-postanızdaki doğrulama bağlantısına tıklayın.';return}if(d.uye&&d.puan>0){IND.puan=d.puan;$i('puanSat').hidden=false;$i('puanBak').textContent='('+d.puan.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+')'}else if(!d.uye){$i('puanGir').hidden=false}}).catch(function(){});
   $i('puanKul')&&($i('puanKul').onchange=function(e){IND.puanAcik=e.target.checked;yenile()});
   $i('kupUy')&&($i('kupUy').onclick=function(){var k=($i('kupKod').value||'').trim(),m=$i('kupMsj');if(!k){IND.kupon=null;m.textContent='';yenile();return}
-   m.style.color='var(--muted)';m.textContent='Kontrol ediliyor…';sor(k).then(function(d){if(d.kupon){IND.kupon=d.kupon;m.style.color='var(--g)';m.textContent='✓ '+(d.kupon.tutar?d.kupon.tutar.toLocaleString('tr-TR',{style:'currency',currency:'TRY'}):'%'+d.kupon.oran)+' indirim uygulandı.'+(d.kupon.min?' (en az '+d.kupon.min.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+' alışverişte)':'')}else{IND.kupon=null;m.style.color='#b42318';m.textContent=d.kupon_hata||'Kupon geçersiz.'}yenile()}).catch(function(){m.textContent='Kontrol edilemedi, tekrar deneyin.'})});
+   m.style.color='var(--muted)';m.textContent='Kontrol ediliyor…';sor(k).then(function(d){if(d.kupon&&d.kupon.kampanya){IND.kupon=d.kupon;m.style.color='var(--muted)';m.textContent='Kontrol ediliyor…';yenile();return}if(d.kupon){IND.kupon=d.kupon;m.style.color='var(--g)';m.textContent='✓ '+(d.kupon.tutar?d.kupon.tutar.toLocaleString('tr-TR',{style:'currency',currency:'TRY'}):'%'+d.kupon.oran)+' indirim uygulandı.'+(d.kupon.min?' (en az '+d.kupon.min.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})+' alışverişte)':'')}else{IND.kupon=null;m.style.color='#b42318';m.textContent=d.kupon_hata||'Kupon geçersiz.'}yenile()}).catch(function(){m.textContent='Kontrol edilemedi, tekrar deneyin.'})});
  });})();
 </script>"""
 def indirim_odeme(h, f):
@@ -747,10 +747,37 @@ CAPRAZ_JS = """
   });
 })();
 </script>"""
+# Kampanyalar (otomatik indirim, kampanya kuponu, ücretsiz kargo): ödeme sayfası özetinde gösterilir; hesap sunucuda (/api/kampanya)
+KAMPANYA_JS = """
+<script>/* KAMPANYA_JS */
+(function(){
+  window.KMP={indirim:0,kargo:false,satirlar:[]};var imza='',bekle=null;
+  var tl=function(n){return (+n||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'})},es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var kod=function(){return window.IND&&IND.kupon&&IND.kupon.kampanya?IND.kupon.kod:''};
+  var ep=function(){var e=document.querySelector('[name=eposta]');return e?(e.value||'').trim():''};
+  var ciz=function(){var yer=document.getElementById('indK');if(!yer)return;var k=document.getElementById('kmpSat');if(!k){yer.insertAdjacentHTML('beforebegin','<div id="kmpSat"></div>');k=document.getElementById('kmpSat')}
+    k.innerHTML=KMP.satirlar.filter(function(x){return x.tutar>0}).map(function(x){return '<div class="r"><span>'+es(x.baslik)+'</span><span>−'+tl(x.tutar)+'</span></div>'}).join('')};
+  var sor=function(){if(typeof SEPET==='undefined')return;var L=SEPET.map(function(x){return [x[0],x[1]]}),s=JSON.stringify([L,ep(),kod()]);if(s===imza)return;imza=s;clearTimeout(bekle);
+    bekle=setTimeout(function(){fetch('/api/kampanya',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kalemler:L,eposta:ep(),kupon:kod(),kargo:typeof KARGO!=='undefined'?KARGO:0})}).then(function(r){return r.json()}).then(function(d){
+      KMP={indirim:+d.indirim||0,kargo:!!d.kargo_bedava,satirlar:d.satirlar||[]};
+      var m=document.getElementById('kupMsj');if(kod()&&m){if(d.kupon_ok){var t=(d.satirlar||[]).find(function(x){return x.kod});m.style.color='var(--g)';m.textContent='✓ '+(t?t.baslik:'Kupon')+' uygulandı.'}else if(d.kupon_hata){m.style.color='#b42318';m.textContent=d.kupon_hata;IND.kupon=null}}
+      ciz();esk()}).catch(function(){})},250)};
+  var esk=null;
+  document.addEventListener('DOMContentLoaded',function(){
+    if(typeof tutar!=='function')return;esk=tutar;
+    var eskiH=window.teIndHesap;window.teIndHesap=function(top){var d=eskiH?eskiH(top):0,kg=KMP.kargo&&typeof ESIK!=='undefined'&&top<ESIK?KARGO:0;return d+(+KMP.indirim||0)+kg};
+    tutar=function(){esk();if(KMP.kargo){document.querySelectorAll('.oKargo,.kgF').forEach(function(el){el.innerHTML='<span class="free">Ücretsiz</span>'})}sor()};
+    esk=(function(f){return function(){f();if(KMP.kargo)document.querySelectorAll('.oKargo,.kgF').forEach(function(el){el.innerHTML='<span class="free">Ücretsiz</span>'})}})(esk);
+    document.addEventListener('change',function(e){if(e.target&&e.target.name==='eposta')sor()});
+    tutar();
+  });
+})();
+</script>"""
+
 def capraz_odeme(h, f):
     if f != 'tohumexpress-odeme.html' or "  const veri = { kupon:" not in h: return h
     h = h.replace("  const veri = { kupon:", "  const veri = { teklif: (window.teTeklifVeri ? window.teTeklifVeri() : null), kupon:", 1)
-    return h.replace('</body>', CAPRAZ_JS + '</body>', 1)
+    return h.replace('</body>', CAPRAZ_JS + KAMPANYA_JS + '</body>', 1)
 
 def kart_odeme(h, f):
     if f != 'tohumexpress-odeme.html': return h

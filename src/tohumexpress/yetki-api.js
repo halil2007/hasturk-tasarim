@@ -46,6 +46,7 @@ export function gerekenIzin(yol, yontem) {
   if (yol.startsWith('/sms/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol.startsWith('/pos/')) return 'ana';
   if (yol === '/abandoned-carts') return 'orders:read';
+  if (/^\/(campaigns|campaign-coupons)(\/|$)/.test(yol)) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol === '/cross-sell' || yol.startsWith('/cross-sell/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol === '/coupons' || yol.startsWith('/coupons/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol.startsWith('/loyalty/')) return yontem === 'GET' && !yol.startsWith('/loyalty/wallet') ? 'orders:read' : 'ana'; // müşteri cüzdanı (kupon kodları) yalnız ana yetki
