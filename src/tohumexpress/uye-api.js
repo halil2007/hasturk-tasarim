@@ -7,6 +7,7 @@ import { epostaOlay } from './eposta.js';
 import { ipAgi } from './canli.js';
 import { yorumOdulu, uyeCuzdan } from './cuzdan.js';
 import { odemeAnahtari } from './pos.js';
+import { smsGonder, smsAyar } from './sms.js';
 
 const CEREZ = 'te_uye', SURE = 30 * 86400, ITER = 100000;
 const EPOSTA = /^[^\s@<>"'`,;()]+@[^\s@<>"'`,;()]+\.[a-zA-Z]{2,}$/;
@@ -41,7 +42,7 @@ export async function uyeOturum(req, env) {
   const u = await env.SIPARIS.get('uye:' + e, 'json'); if (!u || String(u.surum || 1) !== surum) return null;
   return u;
 }
-const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, bulten: !!u.bulten, ekim_hatirlatma: (u.ekim_hatirlatma ?? !!u.bulten) === true, adresler: u.adresler || [], fatura: u.fatura || null, favoriler: u.favoriler || [], olusturma: u.olusturma });
+const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, tel_dogrulandi: !!u.tel_dogrulandi, sifresiz: !!u.sifresiz, bulten: !!u.bulten, ekim_hatirlatma: (u.ekim_hatirlatma ?? !!u.bulten) === true, adresler: u.adresler || [], fatura: u.fatura || null, favoriler: u.favoriler || [], olusturma: u.olusturma });
 const faturaAl = (f) => f && f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: guvenliMetin(f.unvan, 200), vd: guvenliMetin(f.vd, 80), vkn: String(f.vkn || '').replace(/\D/g, '').slice(0, 11) } : { tip: 'bireysel', ad: guvenliMetin(f && f.ad, 120), tckn: String((f && f.tckn) || '').replace(/\D/g, '').slice(0, 11) };
 const metin = (x, n) => guvenliMetin(x, n);
 const adresAl = (a) => ({ id: String((a && a.id) || crypto.randomUUID().slice(0, 8)).replace(/[^\w-]/g, '').slice(0, 12), baslik: metin(a && a.baslik, 30) || 'Adres', ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).replace(/[^\d+]/g, ''), il: metin(a && a.il, 40), ilce: metin(a && a.ilce, 60), mahalle: metin(a && a.mahalle, 120), adres: metin(a && a.adres, 400), varsayilan: !!(a && a.varsayilan) });
@@ -67,6 +68,30 @@ export async function siparisiUyeyeBagla(env, req, kayit) {
 
 const siparisOzet = (o) => ({ no: o.no, tarih: o.tarih, durum: o.durum, odeme: o.odeme, toplam: o.toplam, kargo: o.kargo, ara_toplam: o.ara_toplam, kalemler: o.kalemler.map((x) => ({ ad: x.ad, adet: x.adet, birim: x.birim, slug: x.slug, iptal: x.iptal || 0, iade: x.iade || 0 })), kargo_bilgi: o.kargo_bilgi || null, teslimat: { il: o.teslimat && o.teslimat.il, ilce: o.teslimat && o.teslimat.ilce } });
 
+
+// ---------- SMS ile giriş / kayıt (NetGSM, tek kullanımlık kod) ----------
+// KV "otp:<amac>:<tel>" {h, d (deneme), n (gönderim)} 5 dk; "uye-tel:<5xxxxxxxxx>" → e-posta (yalnız SMS koduyla doğrulanmış numara); "otp-ok:<jeton>" → tel (15 dk, kayıt formu için)
+const OTP_SURE = 300;
+const smsAcik = async (env) => { const a = await smsAyar(env); return !!(a.kullanici && a.sifre && a.baslik); };
+const siteAdi = (req) => /ilaclamapompasi/.test(new URL(req.url).hostname) ? 'İlaçlama Pompası' : 'Tohum Express';
+async function otpGonder(env, req, tel, amac) {
+  const k = 'otp:' + amac + ':' + tel, onceki = (await env.SIPARIS.get(k, 'json')) || null;
+  if (onceki && Date.now() - onceki.t < 60e3) return { hata: 'Yeni kod için ' + Math.ceil((60e3 - (Date.now() - onceki.t)) / 1000) + ' saniye bekleyin.', s: 429 };
+  if (onceki && onceki.n >= 4) return { hata: 'Bu numaraya çok fazla kod gönderildi; birkaç dakika sonra tekrar deneyin.', s: 429 };
+  const kod = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+  const r = await smsGonder(env, tel, `${siteAdi(req)} ${amac === 'kayit' ? 'üyelik' : amac === 'bagla' ? 'telefon doğrulama' : 'giriş'} kodunuz: ${kod}. Kod 5 dakika geçerlidir; kimseyle paylaşmayın.`, 'otp');
+  if (!r.ok) return { hata: /çok fazla/.test(r.hata || '') ? 'Bu numaraya bugün çok fazla SMS gönderildi; e-postayla devam edin.' : 'SMS gönderilemedi; biraz sonra tekrar deneyin ya da e-postayla devam edin.', s: 502 };
+  await env.SIPARIS.put(k, JSON.stringify({ h: await sifreOzet(kod, k), d: 0, n: (onceki ? onceki.n : 0) + 1, t: Date.now() }), { expirationTtl: OTP_SURE });
+  return { ok: true };
+}
+async function otpDogrula(env, tel, amac, kod) {
+  const k = 'otp:' + amac + ':' + tel, x = await env.SIPARIS.get(k, 'json');
+  if (!x || Date.now() - x.t > OTP_SURE * 1000) return 'Kodun süresi doldu; yeni kod isteyin.';
+  if (x.d >= 5) { await env.SIPARIS.delete(k); return 'Çok fazla hatalı deneme; yeni kod isteyin.'; }
+  if (!/^\d{6}$/.test(kod) || !esit(await sifreOzet(kod, k), x.h)) { x.d++; await env.SIPARIS.put(k, JSON.stringify(x), { expirationTtl: OTP_SURE }); return 'Kod hatalı.'; }
+  await env.SIPARIS.delete(k); return null;
+}
+const telUye = async (env, tel) => { const e = await env.SIPARIS.get('uye-tel:' + tel); if (!e) return null; const u = await env.SIPARIS.get('uye:' + e, 'json'); return u && u.tel_dogrulandi && normT(u.tel) === tel ? u : null; };
 export async function uyeApi(req, env, p, j) {
   if (!p.startsWith('/api/uye/')) return null;
   if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
@@ -89,9 +114,32 @@ export async function uyeApi(req, env, p, j) {
   const yol = p.slice(9), oku = async () => { try { return JSON.parse((await req.text()).slice(0, 20000)); } catch (e) { return null; } };
   const jc = (d, s, cerez) => { const r = j(d, s); const y = new Response(r.body, r); y.headers.append('Set-Cookie', cerez); y.headers.set('Cache-Control', 'no-store'); return y; };
 
+  if (yol === 'sms-durum' && req.method === 'GET') return j({ data: { acik: await smsAcik(env) } });
+  if (yol === 'sms-kod' && req.method === 'POST') {
+    const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
+    const tel = normT(v.tel), amac = v.amac === 'kayit' ? 'kayit' : 'giris';
+    if (!/^5\d{9}$/.test(tel)) return j({ hata: 'Cep telefonu numaranızı 5XX XXX XX XX biçiminde yazın.' }, 422);
+    if (!(await smsAcik(env))) return j({ hata: 'SMS ile giriş şu an kullanılamıyor; e-postayla devam edin.' }, 503);
+    if (!(await sinir(env, req, 'uye-otp', 8))) return j({ hata: 'Kısa sürede çok fazla kod istendi; biraz sonra tekrar deneyin.' }, 429);
+    const var_ = await telUye(env, tel);
+    if (amac === 'giris' && !var_) return j({ hata: 'Bu numarayla doğrulanmış bir üyelik yok. Üye olun ya da e-postayla giriş yapın.', yok: true }, 404);
+    if (amac === 'kayit' && var_) return j({ hata: 'Bu numarayla bir üyelik var; SMS ile giriş yapın.', var: true }, 409);
+    const r = await otpGonder(env, req, tel, amac); return r.ok ? j({ ok: true, sure: OTP_SURE }) : j({ hata: r.hata }, r.s);
+  }
+  if (yol === 'sms-dogrula' && req.method === 'POST') {
+    const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
+    const tel = normT(v.tel), amac = v.amac === 'kayit' ? 'kayit' : 'giris';
+    if (!(await sinir(env, req, 'uye-otp-d', 30, 900))) return j({ hata: 'Çok fazla deneme; 15 dakika sonra tekrar deneyin.' }, 429);
+    const h = await otpDogrula(env, tel, amac, String(v.kod || '').replace(/\D/g, '')); if (h) return j({ hata: h }, 422);
+    if (amac === 'kayit') { const t = hex(crypto.getRandomValues(new Uint8Array(18))); await env.SIPARIS.put('otp-ok:' + t, tel, { expirationTtl: 900 }); return j({ data: { jeton: t, tel } }); }
+    const u = await telUye(env, tel); if (!u) return j({ hata: 'Üyelik bulunamadı.' }, 404);
+    u.son_giris = new Date().toISOString(); await env.SIPARIS.put('uye:' + u.eposta, JSON.stringify(u));
+    return jc({ data: disa(u) }, 200, await oturumCerezi(env, u));
+  }
   if (yol === 'kayit' && req.method === 'POST') {
     const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
-    const e = normE(v.eposta), ad = metin(v.ad, 120), tel = metin(v.tel, 20).replace(/[^\d+]/g, ''), sifre = String(v.sifre || '');
+    const jt = /^[0-9a-f]{36}$/.test(String(v.tel_jeton || '')) ? await env.SIPARIS.get('otp-ok:' + v.tel_jeton) : null; if (v.tel_jeton && !jt) return j({ hata: 'Telefon doğrulamasının süresi doldu; kodu yeniden isteyin.' }, 422);
+    const e = normE(v.eposta), ad = metin(v.ad, 120), tel = jt || metin(v.tel, 20).replace(/[^\d+]/g, ''), sifre = jt && !v.sifre ? hex(crypto.getRandomValues(new Uint8Array(24))) : String(v.sifre || '');
     if (ad.length < 3) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422);
     if (!EPOSTA.test(e)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
     if (tel && normT(tel).length !== 10) return j({ hata: 'Telefon numarasını 10 haneli yazın (5XX XXX XX XX).' }, 422);
@@ -101,6 +149,7 @@ export async function uyeApi(req, env, p, j) {
     if (await env.SIPARIS.get('uye:' + e)) return j({ hata: 'Bu e-posta adresiyle zaten bir hesap var. Giriş yapın ya da şifrenizi sıfırlayın.', var: true }, 409);
     const tuz = crypto.randomUUID(), simdi = new Date().toISOString();
     const u = { id: crypto.randomUUID(), ad, eposta: e, tel, tuz, sifre: await sifreOzet(sifre, tuz), surum: 1, olusturma: simdi, bulten: v.bulten === true, kvkk: { t: simdi, ip_ag: ipAgi(req), metin: 'Üyelik Sözleşmesi ve KVKK Aydınlatma Metni onaylandı' }, adresler: [], kaynak: v.siparis_no ? 'siparis-sonrasi' : 'kayit' };
+    if (jt) { if (await telUye(env, jt)) return j({ hata: 'Bu numarayla bir üyelik var; SMS ile giriş yapın.', var: true }, 409); u.tel_dogrulandi = true; u.sifresiz = !v.sifre; await env.SIPARIS.put('uye-tel:' + jt, e); await env.SIPARIS.delete('otp-ok:' + v.tel_jeton); }
     u.dogrulandi = false; // e-posta doğrulanana kadar eski siparişler bağlanmaz, puan/kupon görünmez
     await env.SIPARIS.put('uye:' + e, JSON.stringify(u));
     try { // bu tarayıcıdan az önce verilmiş (imzalı izi olan) ve aynı e-postalı siparişler hemen bağlanır
@@ -145,14 +194,14 @@ export async function uyeApi(req, env, p, j) {
   if (yol === 'ben' && req.method === 'PUT') {
     const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
     if (v.ad !== undefined) { const a = metin(v.ad, 120); if (a.length < 3) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422); u.ad = a; }
-    if (v.tel !== undefined) { const t = metin(v.tel, 20).replace(/[^\d+]/g, ''); if (t && normT(t).length !== 10) return j({ hata: 'Telefon numarası 10 haneli olmalı.' }, 422); u.tel = t; }
+    if (v.tel !== undefined) { const t = metin(v.tel, 20).replace(/[^\d+]/g, ''); if (t && normT(t).length !== 10) return j({ hata: 'Telefon numarası 10 haneli olmalı.' }, 422); if (normT(t) !== normT(u.tel) && u.tel_dogrulandi) { u.tel_dogrulandi = false; if ((await env.SIPARIS.get('uye-tel:' + normT(u.tel))) === u.eposta) await env.SIPARIS.delete('uye-tel:' + normT(u.tel)); } u.tel = t; }
     if (v.bulten !== undefined) u.bulten = !!v.bulten;
     if (v.ekim_hatirlatma !== undefined) u.ekim_hatirlatma = !!v.ekim_hatirlatma;
     if (v.fatura !== undefined) u.fatura = v.fatura ? faturaAl(v.fatura) : null;
     if (v.favoriler !== undefined) { if (!Array.isArray(v.favoriler)) return j({ hata: 'favoriler dizi olmalı' }, 422); u.favoriler = [...new Set(v.favoriler.map((x) => String(x).replace(/[^a-z0-9-]/g, '').slice(0, 120)).filter(Boolean))].slice(0, 200); }
     if (v.adresler !== undefined) { if (!Array.isArray(v.adresler) || v.adresler.length > 10) return j({ hata: 'En çok 10 adres kaydedilebilir.' }, 422); u.adresler = v.adresler.map(adresAl); if (u.adresler.length && !u.adresler.some((a) => a.varsayilan)) u.adresler[0].varsayilan = true; }
     if (v.yeni_sifre !== undefined) {
-      if (!esit(await sifreOzet(String(v.eski_sifre || ''), u.tuz), u.sifre)) return j({ hata: 'Mevcut şifre hatalı.' }, 422);
+      if (!u.sifresiz && !esit(await sifreOzet(String(v.eski_sifre || ''), u.tuz), u.sifre)) return j({ hata: 'Mevcut şifre hatalı.' }, 422); delete u.sifresiz;
       if (String(v.yeni_sifre).length < 8) return j({ hata: 'Yeni şifre en az 8 karakter olmalı.' }, 422);
       u.tuz = crypto.randomUUID(); u.sifre = await sifreOzet(String(v.yeni_sifre), u.tuz); u.surum = (u.surum || 1) + 1;
       await env.SIPARIS.put('uye:' + u.eposta, JSON.stringify(u)); return jc({ data: disa(u) }, 200, await oturumCerezi(env, u));
@@ -205,8 +254,15 @@ export async function uyeApi(req, env, p, j) {
     await env.SIPARIS.put('yorum:' + id, JSON.stringify(y)); yaz.unshift(id); await env.SIPARIS.put('uye-yorum:' + u.eposta, JSON.stringify(yaz.slice(0, 500)));
     return j({ data: { id, durum: 'bekliyor' } }, 201);
   }
+  if (yol === 'tel-kod' && req.method === 'POST') { const tel = normT(u.tel); if (!/^5\d{9}$/.test(tel)) return j({ hata: 'Önce geçerli bir cep telefonu kaydedin.' }, 422); if (!(await smsAcik(env))) return j({ hata: 'SMS şu an kullanılamıyor.' }, 503);
+    if (!(await sinir(env, req, 'uye-otp', 8))) return j({ hata: 'Kısa sürede çok fazla kod istendi.' }, 429); const o = await telUye(env, tel); if (o && o.eposta !== u.eposta) return j({ hata: 'Bu numara başka bir üyelikte doğrulanmış.' }, 409);
+    const r = await otpGonder(env, req, tel, 'bagla'); return r.ok ? j({ ok: true }) : j({ hata: r.hata }, r.s); }
+  if (yol === 'tel-dogrula' && req.method === 'POST') { const v = await oku() || {}, tel = normT(u.tel); if (!(await sinir(env, req, 'uye-otp-d', 30, 900))) return j({ hata: 'Çok fazla deneme.' }, 429);
+    const h = await otpDogrula(env, tel, 'bagla', String(v.kod || '').replace(/\D/g, '')); if (h) return j({ hata: h }, 422);
+    u.tel_dogrulandi = true; await env.SIPARIS.put('uye:' + u.eposta, JSON.stringify(u)); await env.SIPARIS.put('uye-tel:' + tel, u.eposta); return j({ data: disa(u) }); }
   if (yol === 'hesap-sil' && req.method === 'POST') {
-    const v = await oku(); if (!v || !esit(await sifreOzet(String(v.sifre || ''), u.tuz), u.sifre)) return j({ hata: 'Şifre hatalı.' }, 422);
+    const v = await oku(); if (!v || (!u.sifresiz && !esit(await sifreOzet(String(v.sifre || ''), u.tuz), u.sifre))) return j({ hata: 'Şifre hatalı.' }, 422);
+    if (u.tel_dogrulandi && (await env.SIPARIS.get('uye-tel:' + normT(u.tel))) === u.eposta) await env.SIPARIS.delete('uye-tel:' + normT(u.tel));
     await env.SIPARIS.delete('uye:' + u.eposta); await env.SIPARIS.delete('uye-sip:' + u.eposta);
     return jc({ ok: true }, 200, cikisCerezi);
   }
