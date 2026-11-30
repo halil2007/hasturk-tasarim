@@ -81,7 +81,7 @@ JS = r"""
     // Bölüm menüsü ve kaydırırken vurgu
     function navCiz() { const F = [...govde.querySelectorAll(':scope > fieldset')].filter((f) => !f.hidden);
       F.forEach((f, i) => { if (!f.id) f.id = 'utB' + i; });
-      nav.innerHTML = tipKart() + '<nav class="utL">' + F.map((f) => `<a href="#" data-b="${f.id}"><i></i>${esc((f.querySelector('legend') || {}).textContent || '')}</a>`).join('') + '</nav>';
+      nav.innerHTML = tipKart() + '<nav class="utL">' + F.map((f) => `<a href="#" data-b="${f.id}"><i></i>${esc(((f.querySelector('legend') || {}).firstChild || {}).textContent || '')}</a>`).join('') + '</nav>';
       const g = nav.querySelector('#utVyGec'); if (g) g.onclick = (e) => { e.preventDefault(); const t = $u('#ueVy'); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.click(); } };
       isaret(); }
     nav.addEventListener('click', (e) => { const a = e.target.closest('[data-b]'); if (!a) return; e.preventDefault(); const f = document.getElementById(a.dataset.b); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); });

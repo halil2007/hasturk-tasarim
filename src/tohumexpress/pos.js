@@ -311,11 +311,11 @@ export async function tahsilatIstek(req, env, p, j) {
     if (x.durum !== 'bekliyor') return j({ hata: 'Bu ödeme zaten alınmış ya da kapatılmış.' }, 409);
     if ((x.deneme || []).length >= 10) return j({ hata: 'Çok fazla ödeme denemesi yapıldı. Lütfen bizi arayın.' }, 429);
     const orderId = 'TH' + id + 'T' + Date.now().toString(36).toUpperCase(), r = rnd(), tutar = tutarStr(x.tutar), donus = new URL(req.url).origin + '/tahsilat/sonuc?n=' + encodeURIComponent(orderId);
-    const f = { MbrId: a.mbr, MerchantID: a.isyeri, UserCode: a.kullanici, SecureType: '3DHost', TxnType: 'Auth', InstallmentCount: '0', Currency: '949', OkUrl: donus, FailUrl: donus, OrderId: orderId, PurchAmount: tutar, Lang: 'TR', Rnd: r };
+    const f = { MbrId: a.mbr, MerchantID: a.isyeri, UserCode: a.kullanici, SecureType: v.pay ? '3DPay' : '3DHost', TxnType: 'Auth', InstallmentCount: '0', Currency: '949', OkUrl: donus, FailUrl: donus, OrderId: orderId, PurchAmount: tutar, Lang: 'TR', Rnd: r }; // v.pay: kart panelde girilir, kart alanları tarayıcıdan doğrudan bankaya gider
     if (a.formSifre) f.UserPass = a.sifre;
     f.Hash = await sha1b64(f.MbrId + f.OrderId + f.PurchAmount + f.OkUrl + f.FailUrl + f.TxnType + f.InstallmentCount + f.Rnd + a.anahtar);
     x.deneme = [...(x.deneme || []), { id: orderId, t: new Date().toISOString() }]; await env.SIPARIS.put(k, JSON.stringify(x));
-    return j({ gateway: GW.host, inputs: f });
+    return j({ gateway: v.pay ? GW.pay : GW.host, inputs: f });
   }
   if (p === '/tahsilat/sonuc') {
     const u = new URL(req.url), orderId = temiz(u.searchParams.get('n')).slice(0, 40), mm = orderId.match(/^TH(\d+)T/), id = mm ? +mm[1] : 0, k = 'tahsilat:' + id;
