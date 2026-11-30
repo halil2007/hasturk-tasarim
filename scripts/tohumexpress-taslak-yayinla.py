@@ -513,6 +513,8 @@ KART_JS = """
       if(h)h.textContent=hata;if(hata){var e0=document.getElementById(hata.indexOf('ad')>0&&hata.indexOf('Kart üzerindeki')===0?'kAd':hata.indexOf('numara')>0?'kNo':'kSkt');if(e0)e0.focus();return null}return {ad:ad.slice(0,50),no:no,skt:sk,cvv:cv}};
     /* Havale/EFT üstte, kart altta */ var pb=document.getElementById('paybox'),e=document.querySelector('input[name=od][value=eft]'),el=e&&e.closest('label'),eb=pb&&pb.querySelector('.eftbox');
     if(pb&&el&&eb&&cw){pb.insertBefore(eb,pb.firstChild);pb.insertBefore(el,eb);el.style.borderTop='';l.style.borderTop='1px solid var(--line)';pb.appendChild(l);pb.appendChild(cw)}
+    /* Hiçbiri seçili gelmez; müşteri seçince ilgili alan açılır */ if(pb&&e){e.checked=false;k.checked=false;pb.classList.remove('eft');pb.classList.add('secYok');var st=document.createElement('style');st.textContent='.paybox.secYok .cardwrap,.paybox.secYok .eftbox{display:none!important}';document.head.appendChild(st);
+      [e,k].forEach(function(r){r.addEventListener('change',function(){pb.classList.remove('secYok')})});var tx=document.getElementById('payTx');if(tx)tx.textContent='Ödeme yöntemini seçin'}
   }).catch(function(){});
 })();
 </script>"""
@@ -583,7 +585,7 @@ def hesap_cuzdan(h, f):
 
 def kart_odeme(h, f):
     if f != 'tohumexpress-odeme.html': return h
-    h = h.replace("  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", "  if (!eft && window.teKartAl) { window.__kart = window.teKartAl(); if (!window.__kart) return; }\n  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", 1)
+    h = h.replace("  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", "  if (!$('input[name=od]:checked')) { alert('Lütfen ödeme yöntemini seçin: Havale/EFT ya da kredi/banka kartı.'); return; }\n  if (!eft && window.teKartAl) { window.__kart = window.teKartAl(); if (!window.__kart) return; }\n  /* SIPARIS_KAYIT: sipariş sunucuya kaydedilir */", 1)
     h = h.replace("  const veri = { odeme: eft ? 'eft' : 'kart',", "  const veri = { sid: (() => { try { return sessionStorage.getItem('teSid') || ''; } catch (e) { return ''; } })(), odeme: eft ? 'eft' : 'kart',", 1).replace('</body>', SEPET_IZ_JS + '</body>', 1)
     a = "  try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}\n  const kopya ="
     if a not in h: return h

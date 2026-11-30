@@ -33,6 +33,19 @@ export async function sepetIzle(req, env, BASE, j) {
   return j({ ok: true });
 }
 
+// Kartla verilen sipariş ödeme sayfasına gidince: ödeme tamamlanana dek sepet "açık" kalır (30 dk sonra terk edilmiş sayılır)
+export async function kartBekleyen(env, o) {
+  try {
+    const eposta = String((o.musteri || {}).eposta || '').toLowerCase(), sid = oturum(o.sid) || ('k' + o.no + 'kart').toLowerCase(), k = 'terk:' + sid, simdi = new Date().toISOString();
+    const eski = (await env.SIPARIS.get(k, 'json')) || {};
+    const kayit = { sid, eposta, ad: temiz((o.musteri || {}).ad, 120), tel: temiz((o.musteri || {}).tel, 20).replace(/[^\d+]/g, ''),
+      kalemler: (o.kalemler || []).map((x) => ({ anahtar: x.anahtar, ad: x.ad, adet: x.adet, birim: x.birim, slug: x.slug })),
+      toplam: o.toplam, ilk: eski.ilk || simdi, son: simdi, durum: 'acik', kart_siparis: o.no, not: 'Kart ödeme sayfasına geçti, ödemeyi tamamlamadı' };
+    await env.SIPARIS.put(k, JSON.stringify(kayit), { expirationTtl: TTL });
+    if (EPOSTA.test(eposta)) await env.SIPARIS.put(await epAnahtar(eposta), sid, { expirationTtl: TTL });
+  } catch (e) { /* sepet takibi siparişi etkilemez */ }
+}
+
 // Sipariş kaydında çağrılır: aynı oturumun ya da aynı e-postanın açık sepeti kapatılır
 export async function sepetSiparis(env, sid, eposta, siparis) {
   try {

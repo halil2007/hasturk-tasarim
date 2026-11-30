@@ -2029,7 +2029,7 @@ async function posIslem(no, tip, kalan, btn) {
   if (tip === 'iade') { const t = prompt('İade edilecek tutar (TL). En çok ' + kalan.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL:', String(kalan).replace('.', ',')); if (t === null) return; tutar = +String(t).replace(/\./g, '').replace(',', '.'); if (!(tutar > 0 && tutar <= kalan)) { alert('Geçersiz tutar.'); return; } }
   if (!confirm((tip === 'iptal' ? 'Kart ödemesinin tamamı bankada İPTAL edilecek' : tutar.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL müşterinin kartına İADE edilecek') + '. Bu işlem geri alınamaz. Devam edilsin mi?')) return;
   btn.disabled = true; const eski = btn.textContent; btn.textContent = 'Bankaya gönderiliyor…';
-  try { await sipApi('/pos/' + tip, 'POST', { no, tutar }); alert(tip === 'iptal' ? 'Ödeme iptal edildi.' : 'İade yapıldı.'); if (typeof sipYenile === 'function') sipYenile(no); else location.reload(); }
+  try { await sipApi('/pos/' + tip, 'POST', { no, tutar }); alert(tip === 'iptal' ? 'Ödeme iptal edildi.' : 'İade yapıldı.'); location.reload(); }
   catch (e) { alert(e.message); btn.disabled = false; btn.textContent = eski; }
 }
 

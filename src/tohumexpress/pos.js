@@ -8,6 +8,9 @@
 // Yanıt imzası: base64(sha1(MerchantID + MerchantPass + OrderId + AuthCode + ProcReturnCode + ResponseRnd)).
 // Hash (dokümana göre): base64(sha1(MbrId + OrderId + PurchAmount + OkUrl + FailUrl + TxnType + InstallmentCount + Rnd + MerchantPass))
 import { epostaOlay } from './eposta.js';
+import { olayYay } from './yetki-api.js';
+import { siparisDisa } from './siparis-api.js';
+import { sepetSiparis } from './sepet-terk.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 
 const AYAR = 'ayar:pos', SITE = 'https://tohumexpress.com', MAGAZA = 'Tohum Express';
@@ -46,18 +49,50 @@ async function sorgula(a, orderId) {
   return { ok: false, mesaj: 'Banka sorgu yanıtı anlaşılamadı' };
 }
 
-// Ödeme sonucu sayfası (bankadan dönüşte gösterilir)
-function sonucSayfasi(ok, no, mesaj, bekle, t) {
+// Ödeme sonucu sayfası (bankadan dönüşte gösterilir). Başarıda sipariş özeti ve (üye değilse) tek şifreyle hesap oluşturma.
+const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
+function sonucSayfasi(ok, no, mesaj, bekle, t, o) {
   const renk = ok ? '#1d6b34' : bekle ? '#b26a00' : '#b42318';
-  const baslik = ok ? 'Ödemeniz alındı' : bekle ? 'Ödemeniz kontrol ediliyor' : 'Ödeme tamamlanamadı';
-  const metin = ok ? `Sipariş numaranız <b>${esc(no)}</b>. Siparişiniz hazırlanmaya başladığında ve kargoya verildiğinde size haber vereceğiz.`
+  const baslik = ok ? 'Siparişiniz alındı, teşekkür ederiz' : bekle ? 'Ödemeniz kontrol ediliyor' : 'Ödeme tamamlanamadı';
+  const metin = ok ? `Kartla ödemeniz onaylandı. Sipariş numaranız <b>${esc(no)}</b>.${o && o.musteri && o.musteri.eposta ? ` Sipariş özetini <b>${esc(o.musteri.eposta)}</b> adresine gönderdik.` : ''} Siparişiniz hazırlanmaya başladığında ve kargoya verildiğinde size haber vereceğiz.`
     : bekle ? `Sipariş numaranız <b>${esc(no)}</b>. Bankadan onay bekleniyor; kontrol tamamlanınca size bilgi vereceğiz. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.`
     : `${esc(mesaj || 'Ödeme bankanız tarafından onaylanmadı.')} Kartınızdan çekim yapılmadı. Tekrar deneyebilir ya da 0505 118 29 29 numarasından bize ulaşabilirsiniz.`;
-  return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${baslik} | ${MAGAZA}</title>
-<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f7f4;color:#17201a;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}.k{max-width:520px;width:100%;background:#fff;border-radius:22px;padding:32px 28px;box-shadow:0 20px 50px rgba(0,0,0,.08);text-align:center}.i{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:${renk}}h1{margin:0 0 10px;font-size:26px}p{color:#4a5560;line-height:1.6;margin:0 0 22px}a{display:inline-block;margin:4px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}.a1{background:${renk};color:#fff}.a2{border:1.5px solid #d9dfd6;color:#17201a}</style></head>
-<body><div class="k"><div class="i">${ok ? '✓' : bekle ? '…' : '!'}</div><h1>${baslik}</h1><p>${metin}</p>
-${ok || bekle ? `<a class="a1" href="/hesabim#siparisler">Siparişlerim</a><a class="a2" href="/">Alışverişe devam et</a>` : `<a class="a1" href="/odeme?tekrar=${encodeURIComponent(no)}&t=${encodeURIComponent(t || '')}">Tekrar dene</a><a class="a2" href="/sepet">Sepete dön</a>`}
-</div>${ok ? '<script>try{localStorage.setItem("teSepet","[]");sessionStorage.setItem("teSepet","[]")}catch(e){}</script>' : ''}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+  let ozet = '', hesap = '';
+  if (ok && o) {
+    const a = o.teslimat || {};
+    ozet = `<div class="oz"><div class="oh"><span>Sipariş özeti</span><span>${(o.kalemler || []).reduce((x, y) => x + (+y.adet || 0), 0)} ürün</span></div>
+${(o.kalemler || []).map((x) => `<div class="ki">${x.gorsel ? `<img src="${esc(x.gorsel)}" alt="" width="52" height="52">` : '<span class="ph"></span>'}<div class="kn"><b>${esc(x.ad)}</b><small>${x.adet} adet × ${tlS(x.birim)}</small></div><b class="kt">${tlS(x.birim * x.adet)}</b></div>`).join('')}
+<div class="tr"><span>Ara toplam</span><span>${tlS(o.ara_toplam)}</span></div><div class="tr"><span>Kargo</span><span>${+o.kargo ? tlS(o.kargo) : 'Ücretsiz'}</span></div>${+o.indirim ? `<div class="tr"><span>İndirim</span><span>−${tlS(o.indirim)}</span></div>` : ''}${+o.puan_kullanilan ? `<div class="tr"><span>Mağaza puanı</span><span>−${tlS(o.puan_kullanilan)}</span></div>` : ''}<div class="tr tt"><span>Toplam</span><span>${tlS(o.toplam)}</span></div>
+${a.adres ? `<div class="ad"><span>Teslimat adresi</span><b>${esc(a.ad || '')}</b><br>${esc([a.mahalle, a.adres].filter(Boolean).join(' '))}<br>${esc([a.ilce, a.il].filter(Boolean).join(' / '))}</div>` : ''}</div>`;
+    const m = o.musteri || {};
+    if (m.eposta) hesap = `<div class="hs" id="hs" hidden><b class="hb">Hesap oluşturun, siparişinizi takip edin</b><p>Yalnız bir şifre belirleyin. Bu sipariş hesabınıza kaydedilir; kargo durumunu takip eder, sonraki siparişlerde adresinizi yeniden yazmazsınız, mağaza puanı kazanırsınız.</p>
+<div class="hf"><div class="he">E-posta: <b>${esc(m.eposta)}</b></div><input type="password" id="hsS" placeholder="Şifre belirleyin (en az 8 karakter)" autocomplete="new-password">
+<label class="hk"><input type="checkbox" id="hsK"><span><a href="/gizlilik-politikasi" target="_blank">Gizlilik Politikası</a>'nı ve KVKK aydınlatma metnini okudum; hesabımın oluşturulmasını kabul ediyorum.</span></label>
+<p class="hh" id="hsH"></p><button type="button" id="hsG">Hesabımı oluştur</button></div></div>
+<script>(function(){var V=${JSON.stringify({ ad: m.ad || '', eposta: m.eposta, tel: m.tel || '', no: o.no }).replace(/</g, '\\u003c')};var hs=document.getElementById('hs');
+fetch('/api/uye/ben',{credentials:'same-origin'}).then(function(r){if(!r.ok)hs.hidden=false}).catch(function(){hs.hidden=false});
+var H=function(x){var e=document.getElementById('hsH');e.textContent=x;e.style.display=x?'block':'none'};
+document.getElementById('hsG').onclick=function(){H('');if(!document.getElementById('hsK').checked)return H('Devam etmek için onay kutusunu işaretleyin.');var s=document.getElementById('hsS').value;if(s.length<8)return H('Şifre en az 8 karakter olmalı.');var b=this;b.disabled=true;
+fetch('/api/uye/kayit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({ad:V.ad,eposta:V.eposta,tel:V.tel,sifre:s,kvkk:true,siparis_no:V.no})}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+if(r.status===409){hs.innerHTML='<b class="hb">Bu e-postayla zaten bir hesabınız var</b><p>Siparişinizi görmek için giriş yapın.</p><a class="a1" href="/giris?don=/hesabim">Giriş yap</a>';return}
+if(!r.ok)throw new Error(d.hata||'Hesap oluşturulamadı.');hs.innerHTML='<b class="hb">✓ Hesabınız oluşturuldu</b><p>Siparişiniz hesabınıza kaydedildi. E-postanıza gelen doğrulama bağlantısına tıklamayı unutmayın.</p><a class="a1" href="/hesabim">Hesabıma git</a>'})}).catch(function(e){H(e.message);b.disabled=false})}})();</script>`;
+  }
+  return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${baslik} | ${MAGAZA}</title><link rel="icon" href="/tohumexpress-foto/favicon-32.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f7f4;color:#17201a;padding:28px 16px}.k{max-width:620px;margin:0 auto;background:#fff;border-radius:22px;padding:30px 28px;box-shadow:0 20px 50px rgba(0,0,0,.07)}
+.lg{display:block;text-align:center;margin:0 auto 18px}.lg img{height:40px}.top{text-align:center}.i{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:${renk}}
+h1{font-size:24px;margin:0 0 8px;line-height:1.25}.top p{margin:0 auto;color:#4b5a50;line-height:1.6;max-width:500px}.bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.a1,.a2{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none}.a1{background:#1d6b34;color:#fff}.a2{border:1.5px solid #dfe5dc;color:#17201a}
+.oz{margin-top:24px;border:1px solid #e3e9e0;border-radius:16px;padding:16px 18px}.oh{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}.oh span+span{color:#6b7a70;font-weight:600;font-size:14px}
+.ki{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eef2ec}.ki img,.ph{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f1f4ef;flex:none}.kn{flex:1;min-width:0}.kn b{display:block;font-size:14.5px;line-height:1.35}.kn small{color:#6b7a70}.kt{font-size:14.5px;white-space:nowrap}
+.tr{display:flex;justify-content:space-between;font-size:14.5px;padding:4px 0;color:#4b5a50}.tr:first-of-type{border-top:1px solid #eef2ec;margin-top:4px;padding-top:10px}.tt{font-size:17px;font-weight:800;color:#17201a;padding-top:8px}
+.ad{margin-top:12px;padding-top:12px;border-top:1px solid #eef2ec;font-size:14px;line-height:1.55;color:#4b5a50}.ad span{display:block;font-size:12.5px;color:#6b7a70;margin-bottom:2px}.ad b{color:#17201a}
+.hs{margin-top:20px;border:1.5px solid #1d6b34;border-radius:16px;padding:18px 20px;background:#f3f9f2}.hb{display:block;font-size:17px;margin-bottom:4px}.hs p{margin:0 0 12px;color:#4b5a50;font-size:14.5px;line-height:1.55}
+.hf{display:grid;gap:10px}.he{font-size:14px}.hf input[type=password]{height:48px;border:1.5px solid #dfe5dc;border-radius:12px;padding:0 14px;font:inherit;font-size:15px}.hk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5}.hk input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#1d6b34}.hk a{color:#1d6b34}
+.hh{display:none;background:#fef3f2;border:1px solid #fecdca;color:#b42318;border-radius:10px;padding:9px 12px;font-size:14px;margin:0}#hsG{height:48px;border:0;border-radius:12px;background:#1d6b34;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+@media(max-width:520px){.k{padding:24px 18px}h1{font-size:21px}}</style></head>
+<body><div class="k"><a class="lg" href="/"><img src="/tohumexpress-foto/te-logo-menu.webp" alt="${MAGAZA}" onerror="this.parentNode.textContent='${MAGAZA}'"></a><div class="top"><div class="i">${ok ? '✓' : bekle ? '…' : '!'}</div><h1>${baslik}</h1><p>${metin}</p>
+<div class="bt">${ok || bekle ? `<a class="a1" href="/">Alışverişe devam et</a><a class="a2" href="/hesabim#siparisler">Siparişlerim</a>` : `<a class="a1" href="/odeme?tekrar=${encodeURIComponent(no)}&t=${encodeURIComponent(t || '')}">Tekrar dene</a><a class="a2" href="/sepet">Sepete dön</a>`}</div></div>
+${ozet}${hesap}</div>${ok ? '<script>try{localStorage.setItem("teSepet","[]");sessionStorage.setItem("teSepet","[]")}catch(e){}</script>' : ''}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
 // Halka açık uçlar: /api/odeme/durum, /api/odeme/baslat, /odeme/sonuc
@@ -85,7 +120,10 @@ export async function odemeIstek(req, env, p, j, ctx) {
     let banka = {}; if (req.method === 'POST') { try { const fd = await req.formData(); for (const [x, y] of fd) banka[x] = temiz(y).slice(0, 300); } catch (e) {} }
     const k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
     if (!o || !(o.pos_deneme || []).some((d) => d.id === orderId)) return sonucSayfasi(false, no || '', 'Sipariş bulunamadı.');
-    if (o.odeme_durum === 'odendi') return sonucSayfasi(true, no);
+    if (o.odeme_durum === 'odendi') { // sipariş özeti ve adres yalnız siparişi veren tarayıcıya (te_sip çerezi) gösterilir
+      const iz = String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(','), benim = iz.includes(no + '.' + (await odemeAnahtari(env, no)));
+      return sonucSayfasi(true, no, '', false, '', benim ? o : null);
+    }
     if (o.durum !== 'odeme_bekleniyor' || ['iade', 'iptal'].includes(o.odeme_durum)) return sonucSayfasi(false, no, 'Bu siparişin ödeme durumu değişmiş; lütfen bizimle iletişime geçin.'); // eski sonucun yeniden gönderilmesine karşı
     const a = await posAyar(env), s = await sorgula(a, orderId), simdi = new Date().toISOString();
     // Bankanın imzası (3DHost dokümanı): base64(sha1(MerchantID + MerchantPass + OrderId + AuthCode + ProcReturnCode + ResponseRnd))
@@ -102,9 +140,9 @@ export async function odemeIstek(req, env, p, j, ctx) {
       log('Kartla ödeme alındı (onay ' + (s.onay || '-') + ')');
       const sm = smsSiparisSec(o, null);
       await env.SIPARIS.put(k, JSON.stringify(o));
-      const is = (async () => { await epostaOlay(env, 'musteri_siparis', o); await epostaOlay(env, 'yeni_siparis', o); await smsSiparisGonder(env, o, sm); })();
+      const is = (async () => { try { await olayYay(env, ctx, 'order.created', siparisDisa(o)); } catch (e) {} await sepetSiparis(env, o.sid, (o.musteri || {}).eposta, o); await epostaOlay(env, 'musteri_siparis', o); await epostaOlay(env, 'yeni_siparis', o); await smsSiparisGonder(env, o, sm); })();
       if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
-      return sonucSayfasi(true, no);
+      return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); // bankanın siteler arası POST'unda çerez gelmez; GET'te gelir
     }
     if (s.ag || (!s.kod && banka.ProcReturnCode === '00')) { // banka sorgusuna ulaşılamadı ama banka başarılı dedi: elle kontrol
       o.odeme_durum = 'kontrol'; o.guncelleme = simdi; o.pos_son = { islem: orderId, banka_kod: banka.ProcReturnCode || null, banka_mesaj: banka.ErrMsg || null, sorgu: s.mesaj || null };
@@ -136,7 +174,7 @@ export async function posApi(req, env, p, j, kim) {
   if ((p === '/pos/iptal' || p === '/pos/iade') && req.method === 'POST') {
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     if (!hazir(a)) return j({ hata: 'POS bilgileri eksik (API şifresi dahil).' }, 412);
-    const no = parseInt(v.no, 10), k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
+    const no = parseInt(String(v.no || '').replace(/\D/g, ''), 10), k = 'siparis:' + no, o = no ? await env.SIPARIS.get(k, 'json') : null;
     if (!o || o.odeme !== 'kart' || o.odeme_durum !== 'odendi' || !o.odeme_bilgi) return j({ hata: 'Bu siparişte alınmış bir kart ödemesi yok.' }, 404);
     const iadeli = (o.pos_iade || []).reduce((s, x) => s + (+x.tutar || 0), 0), kalan = Math.round(((+o.toplam || 0) - iadeli) * 100) / 100;
     if (kalan <= 0) return j({ hata: 'Bu ödemenin tamamı zaten iade/iptal edilmiş.' }, 409);

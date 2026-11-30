@@ -4,7 +4,7 @@ import { olayYay } from './yetki-api.js';
 import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
-import { sepetSiparis } from './sepet-terk.js';
+import { sepetSiparis, kartBekleyen } from './sepet-terk.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
@@ -64,10 +64,11 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (kayit.puan_kullanilan > 0 || kayit.kupon) { const h = await indirimAyir(env, kayit, kayit.puan_eposta); if (h) return j({ hata: h }, 409); }
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
-  { const ts = sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
+  if (kartla) kayit.sid = String(v.sid || '').slice(0, 40);
+  { const ts = kartla ? kartBekleyen(env, kayit) : sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
   await musteriSiparisEkle(env, eposta, n);
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
-  await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  if (!kartla) await olayYay(env, ctx, 'order.created', siparisDisa(kayit)); // kartla siparişler entegrasyonlara ödeme onaylanınca gider (pos.js)
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   await siparisiUyeyeBagla(env, req, kayit);
   if (v.iletisim_izni === true && eposta) { kayit.iletisim_izni = true; await aboneKaydet(env, req, eposta, 'siparis #' + n); await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); }
@@ -92,7 +93,7 @@ export const siparisDisa = (o) => ({
     ? { type: 'corporate', company: o.fatura.unvan, tax_number: o.fatura.vkn, tax_office: o.fatura.vd, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null }
     : { type: 'individual', name: o.fatura.ad || o.musteri.ad, national_id: o.fatura.tckn || null, address: adresDisa(o.fatura.adres || {}), url: o.fatura_url || null },
   items: o.kalemler.map((x) => ({ line_id: x.satir, product_id: x.urun_id || null, variant_id: x.varyant_id || null, sku: x.sku || null, barcode: x.barkod || null, slug: x.slug, product_name: x.ad, variant_name: x.secenek || null, quantity: x.adet, unit_price: x.birim, tax_rate: x.kdv ?? null, line_total: yuvarla(x.birim * x.adet), cancelled_quantity: x.iptal || 0, returned_quantity: x.iade || 0 })),
-  note: o.not || null, shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
+  note: o.odeme === 'eft' ? 'Havale/EFT ile sipariş verildi; ödemeyi kontrol ediniz.' + (o.not ? ' Müşteri notu: ' + o.not : '') : (o.not || null), shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m })),
 });
 
 // Sipariş kargoya geçtiğinde müşteriye bir kez e-posta (takip numarası varsa). Bayrak kayda yazılır.
@@ -146,7 +147,9 @@ async function manuelSiparis(req, env, BASE, j, ctx) {
   return j({ data: siparisDisa(kayit) }, 201);
 }
 
-export async function siparisApi(req, env, p, BASE, j, ctx) {
+// Kartla verilip ödemesi hiç alınmamış sipariş (ödeme sayfasında yarıda bırakılmış): sipariş listesinde ve entegrasyonlarda görünmez; Terk edilen sepetler'de listelenir
+export const odenmemisKart = (o) => o.odeme === 'kart' && !o.odeme_bilgi && (o.durum === 'odeme_bekleniyor' || o.durum === 'iptal');
+export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
   if (p === '/orders' && req.method === 'POST') return manuelSiparis(req, env, BASE, j, ctx);
   if (p === '/orders' && req.method === 'GET') {
     const u = new URL(req.url), durum = u.searchParams.get('status'), since = u.searchParams.get('since');
@@ -154,6 +157,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx) {
     const anahtarlar = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); anahtarlar.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c);
     anahtarlar.sort((a, b) => +b.split(':')[1] - +a.split(':')[1]);
     let L = (await Promise.all(anahtarlar.map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean);
+    L = L.filter((x) => !odenmemisKart(x)); // panelde de görünmez: Terk edilen sepetler'de durur
     if (durum) L = L.filter((x) => x.durum === durum);
     if (since) L = L.filter((x) => (x.guncelleme || x.tarih) > since);
     return j({ data: L.slice((sayfa - 1) * adet, sayfa * adet).map(siparisDisa), meta: { page: sayfa, per_page: adet, total: L.length } });
@@ -161,6 +165,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx) {
   const m = p.match(/^\/orders\/(\d+)$/); if (!m) return null;
   const k = 'siparis:' + m[1], o = await env.SIPARIS.get(k, 'json');
   if (!o) return j({ hata: 'sipariş bulunamadı' }, 404);
+  if (!(kim && kim.panel) && odenmemisKart(o)) return j({ hata: 'sipariş bulunamadı' }, 404);
   if (req.method === 'GET') return j({ data: siparisDisa(o) });
   if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
   let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }

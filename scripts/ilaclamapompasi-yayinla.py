@@ -32,6 +32,7 @@ def moduller(hedef):
     for f in glob.glob(os.path.join(TE.SRC, '*.js')):
         s = open(f, encoding='utf-8').read()
         s = s.replace('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', 'https://' + ALAN + '/tohumexpress-foto/ip-logo.webp')
+        s = s.replace('/tohumexpress-foto/te-logo-menu.webp', '/tohumexpress-foto/ip-logo.webp')
         s = s.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('TohumExpress', 'IlaclamaPompasi')
         if f.endswith('gorsel.js'):  # ürün görselleri Tohum Express deposunda; burada yoksa oradan verilir
             s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);", "const eski = 'https://tohumexpress.com' + p;")

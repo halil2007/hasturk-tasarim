@@ -1,6 +1,7 @@
 // Tohum Express üyelik: kayıt, giriş, çıkış, şifre sıfırlama, hesabım (bilgiler, adresler, siparişler).
 // KV: "uye:<eposta>" üye kaydı (şifre PBKDF2-SHA256 ile), "uye-sip:<eposta>" sipariş numaraları, "uye-sifirla:<jeton>" (1 saat).
 // Oturum: imzalı, HttpOnly "te_uye" çerezi (30 gün). Üyelik isteğe bağlıdır; üye olmadan sipariş verilebilir.
+import { odenmemisKart } from './siparis-api.js';
 import { guvenliMetin } from './temizlik.js';
 import { epostaOlay } from './eposta.js';
 import { ipAgi } from './canli.js';
@@ -167,7 +168,7 @@ export async function uyeApi(req, env, p, j) {
   }
   if (yol === 'siparisler' && req.method === 'GET') {
     const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || [];
-    const S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean).map(siparisOzet);
+    const S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean).filter((o) => !odenmemisKart(o)).map(siparisOzet);
     return j({ data: S });
   }
   // Gelince haber ver: üyenin e-postasıyla verilmiş talepler
@@ -182,7 +183,7 @@ export async function uyeApi(req, env, p, j) {
   }
   // Yorumlar: yalnız teslim edilmiş siparişlerdeki ürünlere, ürün başına bir yorum
   if (yol === 'yorumlar' && req.method === 'GET') {
-    const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || [], S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean);
+    const L = (await env.SIPARIS.get('uye-sip:' + u.eposta, 'json')) || [], S = (await Promise.all(L.slice(0, 100).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean).filter((o) => !odenmemisKart(o));
     const yaz = (await env.SIPARIS.get('uye-yorum:' + u.eposta, 'json')) || [], yazilan = (await Promise.all(yaz.map((id) => env.SIPARIS.get('yorum:' + id, 'json')))).filter(Boolean);
     const yazSlug = new Set(yazilan.map((x) => x.slug)), bek = new Map();
     S.filter((o) => o.durum === 'teslim_edildi').forEach((o) => o.kalemler.forEach((x) => { const s = String(x.slug || '').split('|')[0]; if (s && !yazSlug.has(s) && x.adet > (x.iptal || 0) + (x.iade || 0) && !bek.has(s)) bek.set(s, { slug: s, ad: x.ad, siparis_no: o.no, tarih: o.guncelleme || o.tarih }); }));
