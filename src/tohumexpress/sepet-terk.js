@@ -2,7 +2,12 @@
 // Son işlemden 30 dakika sonra sipariş gelmediyse sepet "terk edilmiş" sayılır. Aynı oturumdan ya da aynı e-postayla
 // sonradan sipariş gelirse "kurtarıldı" olur (sipariş no, ciro, ürün adedi işlenir). Müşteriye otomatik e-posta GÖNDERİLMEZ
 // (ticari ileti izni gerektirir); panelde liste ve özet görünür. Kayıtlar 120 gün tutulur.
+// Kurtarma: her sepete gizli bir bağlantı (/sepet/geri/<anahtar>) verilir; panelden ya da (izinli kişilere) otomatik e-posta/SMS ile gönderilir.
 import { katalogOku, birimFiyat } from './katalog-api.js';
+import { pazarlamaEpostasi, epostaDugme } from './eposta.js';
+import { smsGonder } from './sms.js';
+import { izinler } from './segment.js';
+import { ayrilmaBaglantisi } from './uye-api.js';
 
 const TTL = 120 * 86400, TERK_DK = 30;
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>`"']/g, '').trim().slice(0, n);
@@ -26,7 +31,8 @@ export async function sepetIzle(req, env, BASE, j) {
   if (!L.length) return j({ ok: false });
   const k = 'terk:' + sid, eski = (await env.SIPARIS.get(k, 'json')) || {}, simdi = new Date().toISOString();
   if (eski.durum === 'kurtarildi' || eski.durum === 'tamamlandi') return j({ ok: true });
-  const kayit = { sid, eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L,
+  const a = v.adres && typeof v.adres === 'object' ? v.adres : {}, adres = { il: temiz(a.il, 40), ilce: temiz(a.ilce, 60), mahalle: temiz(a.mahalle, 80), adres: temiz(a.adres, 300) };
+  const kayit = { ...eski, sid, eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L, adres: adres.il || adres.adres ? adres : eski.adres || null, tckn: String(v.tckn || '').replace(/\D/g, '').slice(0, 11) || eski.tckn || '',
     toplam: Math.round(L.reduce((t, x) => t + x.birim * x.adet, 0) * 100) / 100, ilk: eski.ilk || simdi, son: simdi, durum: 'acik' };
   await env.SIPARIS.put(k, JSON.stringify(kayit), { expirationTtl: TTL });
   await env.SIPARIS.put(await epAnahtar(eposta), sid, { expirationTtl: TTL });
@@ -59,8 +65,61 @@ export async function sepetSiparis(env, sid, eposta, siparis) {
   } catch (e) { /* sepet takibi siparişi etkilemez */ }
 }
 
+// Kurtarma bağlantısı (sepet başına tek; 60 gün)
+async function kurtarmaAnahtari(env, t) {
+  if (t.kurtar) return t.kurtar;
+  t.kurtar = Array.from(crypto.getRandomValues(new Uint8Array(15)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 24);
+  await env.SIPARIS.put('terk-l:' + t.kurtar, t.sid, { expirationTtl: 60 * 86400 }); await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL });
+  return t.kurtar;
+}
+const SITE = 'https://tohumexpress.com';
+// GET /sepet/geri/<anahtar>: sepeti bu tarayıcıya geri yükler ve ödeme sayfasına götürür
+export async function sepetGeri(req, env, p) {
+  const k = String(p.split('/')[3] || '').replace(/[^a-z0-9]/g, '').slice(0, 30), sid = k && (await env.SIPARIS.get('terk-l:' + k)), t = sid && (await env.SIPARIS.get('terk:' + sid, 'json'));
+  const veri = t ? { sid: t.sid, sepet: (t.kalemler || []).map((x) => [x.anahtar, x.adet]), on: { eposta: t.eposta, ad: t.ad, tel: t.tel } } : null;
+  if (t && !t.acildi) { t.acildi = new Date().toISOString(); await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); }
+  return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepetiniz</title></head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#334">${veri ? 'Sepetiniz hazırlanıyor…' : 'Bu bağlantının süresi dolmuş. <a href="/">Mağazaya dön</a>'}
+<script>(function(){var v=${JSON.stringify(veri).replace(/</g, '\\u003c')};if(!v)return;try{sessionStorage.setItem('teSepet',JSON.stringify(v.sepet));sessionStorage.setItem('teSid',v.sid);sessionStorage.setItem('teOnDoldur',JSON.stringify(v.on))}catch(e){}location.replace('/odeme?pz=o-sepet')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+// Kurtarma e-postası / SMS'i (ticari ileti: yalnız izinli kişilere)
+export async function kurtarmaGonder(env, t, kanal) {
+  const iz = await izinler(env, t.eposta, t.tel), link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t));
+  if (kanal === 'sms') {
+    if (!iz.sms) return { ok: false, hata: 'Müşterinin SMS izni yok; ticari SMS gönderilemez.' };
+    const r = await smsGonder(env, t.tel, `Sepetinizdeki ürünler sizi bekliyor. Siparişinizi tamamlamak için: ${link}`, 'pazarlama', null, '11');
+    t.sms_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null };
+  } else {
+    if (!iz.eposta) return { ok: false, hata: 'Müşterinin e-posta izni yok; ticari e-posta gönderilemez. Bağlantıyı kopyalayıp müşteriyle kendi yazışmanızda paylaşabilirsiniz.' };
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Sepetiniz sizi bekliyor</h1><p style="margin:0 0 14px">Merhaba ${String(t.ad || '').split(' ')[0] || ''}, ödeme sayfasında bıraktığınız ürünleri sizin için sakladık.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;margin:10px 0">${(t.kalemler || []).map((x) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eef0ea">${x.adet} × ${String(x.ad).replace(/[<>&]/g, '')}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #eef0ea;white-space:nowrap">${tlS(x.birim * x.adet)}</td></tr>`).join('')}<tr><td style="padding:8px 0;font-weight:bold">Toplam</td><td align="right" style="padding:8px 0;font-weight:bold">${tlS(t.toplam)}</td></tr></table>
+${epostaDugme(link, 'Siparişimi tamamla')}`;
+    const r = await pazarlamaEpostasi(env, { kime: t.eposta, konu: 'Sepetinizdeki ürünler sizi bekliyor', govde, alt: `Bu e-postayı ticari ileti onayı verdiğiniz için aldınız. <a href="${await ayrilmaBaglantisi(env, t.eposta)}" style="color:#66725f">Listeden ayrıl</a><br>` });
+    t.eposta_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null };
+  }
+  await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL });
+  const d = kanal === 'sms' ? t.sms_durum : t.eposta_durum; return d.ok ? { ok: true } : { ok: false, hata: d.hata };
+}
+// Zamanlanmış: izinli müşterilere terk edildikten belirli süre sonra bir kez kurtarma e-postası (ayar: pz:ayar.terk_oto)
+export async function terkOtomatik(env, ayar) {
+  const a = ayar || {}; if (!a.aktif) return; const sa = Math.max(1, Math.min(72, +a.saat || 2)) * 3600e3;
+  const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'terk:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
+  let n = 0;
+  for (const k of ad) { if (n >= 40) break; const t = await env.SIPARIS.get(k, 'json'); if (!t || t.durum !== 'acik' || t.eposta_durum || t.oto_denendi) continue;
+    const yas = Date.now() - Date.parse(t.son); if (yas < sa || yas > 7 * 864e5) continue;
+    t.oto_denendi = new Date().toISOString(); const r = await kurtarmaGonder(env, t, 'eposta'); if (!r.ok) await env.SIPARIS.put(k, JSON.stringify(t), { expirationTtl: TTL }); n++; }
+}
+
 // Panel: GET /abandoned-carts → { data: [...], ozet: { ay: { terk, kurtarilan, oran, ciro, urun } } }
+// GET /abandoned-carts/:sid (ayrıntı + kurtarma bağlantısı + izinler), POST /abandoned-carts/:sid/email|sms
 export async function terkApi(req, env, p, j) {
+  const md = p.match(/^\/abandoned-carts\/([a-z0-9]{8,40})(\/(email|sms))?$/);
+  if (md) { const t = await env.SIPARIS.get('terk:' + md[1], 'json'); if (!t) return j({ hata: 'Sepet bulunamadı.' }, 404);
+    if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta'); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
+    if (req.method === 'GET') { const link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t)), iz = await izinler(env, t.eposta, t.tel), uye = !!(await env.SIPARIS.get('uye:' + String(t.eposta || '').toLowerCase()));
+      const durum = t.durum === 'acik' ? (Date.now() - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
+      return j({ data: { ...t, durum, link, izin: iz, uye } }); }
+    return j({ hata: 'yöntem' }, 405); }
   if (p !== '/abandoned-carts' || req.method !== 'GET') return null;
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'terk:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   const L = []; for (let i = 0; i < Math.min(ad.length, 900); i += 50) L.push(...(await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean)); const simdi = Date.now();

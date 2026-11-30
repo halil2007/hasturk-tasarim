@@ -1,3 +1,4 @@
+import { hediyeKarti, hediyeIade } from './siparis-ek.js';
 // Mağaza puanı (cüzdan) ve müşteriye özel kuponlar.
 //  • Yorum ödülü: üyenin teslim edilmiş siparişine yazdığı yorum panelden onaylanınca sipariş başına bir kez (varsayılan 50 TL).
 //  • Sadakat: müşterinin ilk siparişi hariç, sonraki her sipariş teslim edilince ödenen ürün tutarının %2'si.
@@ -77,6 +78,7 @@ export async function indirimUygula(env, o, uyeEposta) {
 }
 // Sipariş iptal edilince: kupon ve harcanan puan geri
 export async function indirimGeriAl(env, o) {
+  try { await hediyeIade(env, o); } catch (e) {}
   try {
     if (o.kupon) { const k = await env.SIPARIS.get('kupon:' + o.kupon, 'json'); if (k && k.genel) { const e = ep((o.musteri || {}).eposta), kk = 'kupon-k:' + o.kupon + ':' + e; if (e && (await env.SIPARIS.get(kk)) === String(o.no)) { await env.SIPARIS.delete(kk); k.kullanim = Math.max(0, (+k.kullanim || 0) - 1); await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } } else if (k && k.kullanildi === o.no) { k.kullanildi = null; await env.SIPARIS.put('kupon:' + o.kupon, JSON.stringify(k)); } }
     if (o.puan_kullanilan > 0 && o.puan_eposta && (await cuzdan(env, o.puan_eposta)).hareket.some((h) => h.ref === 'harca:' + o.no)) await cuzdanHareket(env, o.puan_eposta, o.puan_kullanilan, 'Sipariş ' + o.no + ' iptal edildi, puan iade', 'iade:' + o.no); // yalnız gerçekten düşülmüşse
@@ -156,7 +158,7 @@ export async function indirimOnizle(req, env, j, uye) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const a = await sadakatAyar(env), out = { puan: 0, puan_acik: !!a.aktif, uye: !!uye };
-  if (v.kupon) { const kk = await env.SIPARIS.get('kupon:' + String(v.kupon).trim().toUpperCase().replace(/[^A-Z0-9-]/g, ''), 'json'); if (kk && kk.kampanya) { out.kupon = { kod: kk.kod, oran: 0, kampanya: true }; } else { const d = await kuponDogrula(env, v.kupon, v.eposta, +v.ara > 0 ? +v.ara : null); if (d.hata) out.kupon_hata = d.hata; else out.kupon = d.kupon.genel ? { kod: d.kupon.kod, oran: d.kupon.tip === 'tutar' ? 0 : d.kupon.deger, tutar: d.kupon.tip === 'tutar' ? d.kupon.deger : 0, min: d.kupon.min_tutar || 0 } : { kod: d.kupon.kod, oran: d.kupon.oran }; } }
+  if (v.kupon) { const hk = await hediyeKarti(env, v.kupon); if (hk && !hk.hata) { out.kupon = { kod: hk.kod, tutar: +hk.bakiye, oran: 0, hediye: true }; return j(out); } if (hk && hk.hata) { out.kupon_hata = hk.hata; return j(out); } const kk = await env.SIPARIS.get('kupon:' + String(v.kupon).trim().toUpperCase().replace(/[^A-Z0-9-]/g, ''), 'json'); if (kk && kk.kampanya) { out.kupon = { kod: kk.kod, oran: 0, kampanya: true }; } else { const d = await kuponDogrula(env, v.kupon, v.eposta, +v.ara > 0 ? +v.ara : null); if (d.hata) out.kupon_hata = d.hata; else out.kupon = d.kupon.genel ? { kod: d.kupon.kod, oran: d.kupon.tip === 'tutar' ? 0 : d.kupon.deger, tutar: d.kupon.tip === 'tutar' ? d.kupon.deger : 0, min: d.kupon.min_tutar || 0 } : { kod: d.kupon.kod, oran: d.kupon.oran }; } }
   if (uye && a.aktif) { if (uye.dogrulandi === false) out.dogrulanmadi = true; else out.puan = (await cuzdan(env, uye.eposta)).bakiye; }
   return j(out);
 }

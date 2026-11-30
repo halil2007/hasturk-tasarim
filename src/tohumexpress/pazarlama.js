@@ -8,6 +8,7 @@ import { pazarlamaEpostasi, epostaDugme } from './eposta.js';
 import { smsGonder } from './sms.js';
 import { ayrilmaBaglantisi } from './uye-api.js';
 import { segmentler, segmentUyeleri, musteriTablosu, izinler } from './segment.js';
+import { terkOtomatik } from './sepet-terk.js';
 
 const SITE = 'https://tohumexpress.com';
 const ep = (e) => String(e || '').trim().toLowerCase();
@@ -21,7 +22,7 @@ const ipAg = (req) => { const ip = req.headers.get('cf-connecting-ip') || 'x'; r
 const oku = async (env, k, v) => (await env.SIPARIS.get(k, 'json')) || v;
 
 // ================= Ayarlar =================
-const AYAR_V = { popup_acik: true, alt_bilgi: '', sms_ret: '', winback: { aktif: false, gun: 60, kampanya: '', konu: 'Sizi özledik', metin: 'Bahçeniz için yeni ürünlerimiz ve size özel indiriminiz sizi bekliyor.' } };
+const AYAR_V = { terk_oto: { aktif: false, saat: 2 }, popup_acik: true, alt_bilgi: '', sms_ret: '', winback: { aktif: false, gun: 60, kampanya: '', konu: 'Sizi özledik', metin: 'Bahçeniz için yeni ürünlerimiz ve size özel indiriminiz sizi bekliyor.' } };
 export async function pzAyar(env) { const a = await oku(env, 'pz:ayar', {}); return { ...AYAR_V, ...a, winback: { ...AYAR_V.winback, ...(a.winback || {}) } }; }
 
 // ================= Kaynak izleme =================
@@ -201,6 +202,7 @@ export async function pazarlamaZamanla(env, BASE) {
     for (const x of L.filter((y) => y.durum === 'planli' && y.plan && Date.parse(y.plan) <= n)) await baslat(env, BASE, x.id);
     for (const x of (await pzKampanyalar(env)).filter((y) => y.durum === 'gonderiliyor')) await kampanyaIsle(env, BASE, x.id, 150);
     await geriKazanim(env, BASE);
+    await terkOtomatik(env, (await pzAyar(env)).terk_oto);
   } catch (e) {}
 }
 async function baslat(env, BASE, id) {
@@ -251,7 +253,7 @@ export async function pazarlamaApi(req, env, p, j, BASE, ctx) {
     if (req.method === 'DELETE') { L.splice(i, 1); await env.SIPARIS.put('popuplar', JSON.stringify(L)); return j({ data: { silindi: m[1] } }); } }
   // ---- ayarlar
   if (p === '/marketing/settings') { if (req.method === 'GET') return j({ data: await pzAyar(env) });
-    if (req.method === 'PATCH') { const a = await pzAyar(env); if (v.popup_acik != null) a.popup_acik = !!v.popup_acik; if (v.alt_bilgi != null) a.alt_bilgi = temiz(v.alt_bilgi, 300); if (v.sms_ret != null) a.sms_ret = temiz(v.sms_ret, 80);
+    if (req.method === 'PATCH') { const a = await pzAyar(env); if (v.popup_acik != null) a.popup_acik = !!v.popup_acik; if (v.alt_bilgi != null) a.alt_bilgi = temiz(v.alt_bilgi, 300); if (v.sms_ret != null) a.sms_ret = temiz(v.sms_ret, 80); if (v.terk_oto) a.terk_oto = { aktif: !!v.terk_oto.aktif, saat: Math.max(1, Math.min(72, parseInt(v.terk_oto.saat, 10) || 2)) };
       if (v.winback) { const w = v.winback; a.winback = { aktif: !!w.aktif, gun: Math.max(14, Math.min(365, parseInt(w.gun, 10) || 60)), kampanya: temiz(w.kampanya, 20), konu: temiz(w.konu, 150) || AYAR_V.winback.konu, metin: temiz(w.metin, 2000) || AYAR_V.winback.metin }; }
       await env.SIPARIS.put('pz:ayar', JSON.stringify(a)); return j({ data: a }); } }
   // ---- aboneler (izinli kişiler)
