@@ -20,7 +20,7 @@ export async function havaleKontrol(env, BASE) {
       const o = await env.SIPARIS.get(k, 'json');
       if (!o || o.odeme !== 'eft' || o.durum !== 'odeme_bekleniyor' || ['odendi', 'kontrol'].includes(o.odeme_durum)) continue;
       const saat = (Date.now() - Date.parse(o.tarih)) / 3600e3;
-      if (a.havale_iptal && saat >= +a.havale_iptal_saat) {
+      if (a.havale_iptal && saat >= +a.havale_iptal_saat && Date.parse(o.tarih) >= Date.parse(a.havale_iptal_t || 0)) { // açılmadan önceki siparişlere dokunulmaz
         await siparisOtoIptal(env, BASE, k, o, `Havale/EFT ödemesi ${a.havale_iptal_saat} saat içinde gelmediği için otomatik iptal`);
         await epostaOlay(env, 'musteri_iptal', { ...o, iptal_neden: `Ödemeniz ${a.havale_iptal_saat} saat içinde hesabımıza ulaşmadığı için siparişiniz iptal edildi. Ödeme yaptıysanız bu e-postayı yanıtlayın; siparişinizi yeniden açalım.` }); ip++; continue;
       }
@@ -56,7 +56,9 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
   if (p === '/automations' && req.method === 'PUT') {
     let v = {}; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const a = await otoAyar(env);
+    const iptalOnce = !!a.havale_iptal;
     for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok']) if (v[k] !== undefined) a[k] = !!v[k];
+    if (a.havale_iptal && !iptalOnce) a.havale_iptal_t = new Date().toISOString(); // açılış anı: yalnız bundan sonra gelen siparişler otomatik iptal edilir
     const sayi = (k, min, max, ad) => { if (v[k] === undefined) return null; const n = parseInt(v[k], 10); if (!(n >= min && n <= max)) return ad + ` ${min}–${max} arasında olmalı.`; a[k] = n; return null; };
     const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği');
     if (h) return j({ hata: h }, 422);
@@ -68,6 +70,11 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
     for (const s of [...new Set([...URUNLER, ...Object.keys(K).filter((x) => K[x] && K[x].yeni)])]) { const u = urunDisa(s, BASE, K); if (!u || !u.active || u.bundle) continue; u.variants.forEach((v) => { if (v.stock != null && v.stock <= esik) L.push({ slug: s, ad: u.name + (v.variant_name ? ' – ' + v.variant_name : ''), stok: v.stock }); }); }
     return j({ data: L.sort((x, y) => x.stok - y.stok), esik });
   }
+  if (p === '/automations/havale-preview' && req.method === 'GET') { // açıkken / açılırsa etkilenecek siparişler (önizleme, hiçbir şey değiştirmez)
+    const a = await otoAyar(env), L = []; for (const k of await sonSiparisler(env, 400)) { const o = await env.SIPARIS.get(k, 'json'); if (!o || o.odeme !== 'eft' || o.durum !== 'odeme_bekleniyor' || ['odendi', 'kontrol'].includes(o.odeme_durum)) continue;
+      const saat = (Date.now() - Date.parse(o.tarih)) / 3600e3, kapsam = a.havale_iptal && Date.parse(o.tarih) >= Date.parse(a.havale_iptal_t || 0);
+      L.push({ no: o.no, tarih: o.tarih, toplam: o.toplam, ad: (o.musteri || {}).ad || '', saat: Math.floor(saat), iptal_kalan: kapsam ? Math.max(0, Math.ceil(+a.havale_iptal_saat - saat)) : null, kapsam_disi: !kapsam }); }
+    return j({ data: { liste: L.sort((x, y) => y.saat - x.saat).slice(0, 50), acik: !!a.havale_iptal, acilis: a.havale_iptal_t || null, sure: +a.havale_iptal_saat } }); }
   if (p === '/automations/run' && req.method === 'POST') { let v = {}; try { v = await req.json(); } catch (e) {} if (v.tur === 'dusuk_stok') return j({ data: await dusukStokKontrol(env, BASE, URUNLER, true) }); if (v.tur === 'havale') return j({ data: await havaleKontrol(env, BASE) }); return j({ hata: 'tur' }, 422); }
   return j({ hata: 'uç nokta bulunamadı' }, 404);
 }
