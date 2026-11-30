@@ -238,7 +238,7 @@ def dosyalar():
             h = TE.marka_yorum(sayfa_cevir(h, f))
             h = arama_ekle(TE.tukeniyor(TE.kategoriler_dugme(TE.alt_bilgi_duzelt(h))))
             h = TE.yc_ekle(h, json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')))  # kartlarda yıldız ve değerlendirme sayısı
-            h = TE.hesap_cuzdan(TE.indirim_odeme(TE.kart_odeme(TE.stok_sinir(TE.saat_kaldir(h)), 'tohumexpress-' + f + '.html'), 'tohumexpress-' + f + '.html'), 'tohumexpress-' + f + '.html')
+            F = 'tohumexpress-' + f + '.html'; h = TE.hesap_cuzdan(TE.capraz_odeme(TE.indirim_odeme(TE.kart_odeme(TE.stok_sinir(TE.saat_kaldir(h)), F), F), F), F)
             # Pompa logosu yatay ve ince: Tohum Express'in kırpan logo kutusu (cover + büyütme) logoyu kesiyordu; oranı korunur
             h = (h.replace('.logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }', '.logo img { width: auto; height: 100%; max-width: 100%; object-fit: contain; transform: none; }')
                   .replace('width: 190px; height: 64px; overflow: hidden;', 'width: auto; height: 60px; overflow: hidden;').replace('.logo { width: 132px; height: 46px; }', '.logo { width: auto; height: 42px; }'))

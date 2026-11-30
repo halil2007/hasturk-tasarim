@@ -5,6 +5,7 @@ import { epostaOlay } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
 import { sepetSiparis, kartBekleyen } from './sepet-terk.js';
+import { teklifIndirimi, teklifSatis } from './capraz.js';
 import { guvenliMetin } from './temizlik.js';
 import { siparisNo, ipAgi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
@@ -47,7 +48,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const uye = v.puan_kullan ? await uyeOturum(req, env) : null;
   const ind = (v.kupon || v.puan_kullan) ? await indirimHesapla(env, { kupon: v.kupon, puanKullan: !!v.puan_kullan, eposta, uye, ara }) : { indirim: 0, puan: 0 };
   if (ind.hata) return j({ hata: ind.hata }, 422);
-  const indirim = ind.indirim, puanK = ind.puan || 0;
+  const tkl = await teklifIndirimi(env, v, kalemler, BASE); // çapraz satış teklifi (yalnız 1 adede)
+  const indirim = yuvarla((ind.indirim || 0) + (tkl ? tkl.indirim : 0)), puanK = Math.min(ind.puan || 0, Math.max(0, ara - indirim));
   // Numara Durable Object'ten (atomik); kayıt yalnız boş numaraya yazılır
   const taban = parseInt(await env.SIPARIS.get('sayac'), 10) || 10500;
   let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;
@@ -56,7 +58,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = v.odeme === 'kart' && kartAcik(await posAyar(env));
   const kayit = {
     no: n, tarih: simdi, guncelleme: simdi, durum: 'odeme_bekleniyor', odeme: kartla ? 'kart' : 'eft', // kartta banka onayıyla 'yeni' olur (pos.js)
-    ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim - puanK), para: 'TRY', kupon: ind.kuponKod || null, puan_kullanilan: puanK, puan_eposta: puanK ? uye.eposta : null,
+    ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim - puanK), para: 'TRY', kupon: ind.kuponKod || null, teklif: tkl ? tkl.kayit : null, puan_kullanilan: puanK, puan_eposta: puanK ? uye.eposta : null,
     musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta },
     teslimat: adresAl(v.teslimat),
     fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
@@ -69,7 +71,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   { const ts = kartla ? kartBekleyen(env, kayit) : sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
   await musteriSiparisEkle(env, eposta, n);
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
-  if (!kartla) await olayYay(env, ctx, 'order.created', siparisDisa(kayit)); // kartla siparişler entegrasyonlara ödeme onaylanınca gider (pos.js)
+  if (!kartla) await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
+  if (!kartla && kayit.teklif) await teklifSatis(env, kayit); // kartla siparişler entegrasyonlara ödeme onaylanınca gider (pos.js)
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   await siparisiUyeyeBagla(env, req, kayit);
   if (v.iletisim_izni === true && eposta) { kayit.iletisim_izni = true; await aboneKaydet(env, req, eposta, 'siparis #' + n); await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); }

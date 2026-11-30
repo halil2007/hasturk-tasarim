@@ -11,6 +11,7 @@ import { epostaOlay } from './eposta.js';
 import { olayYay } from './yetki-api.js';
 import { siparisDisa } from './siparis-api.js';
 import { sepetSiparis } from './sepet-terk.js';
+import { teklifSatis } from './capraz.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 
 const AYAR = 'ayar:pos', SITE = 'https://tohumexpress.com', MAGAZA = 'Tohum Express';
@@ -75,7 +76,7 @@ function sonucSayfasi(ok, no, mesaj, bekle, t, o) {
   const baslik = ok ? 'Siparişiniz alındı, teşekkür ederiz' : bekle ? 'Ödemeniz kontrol ediliyor' : 'Ödeme tamamlanamadı';
   const metin = ok ? `Kartla ödemeniz onaylandı. Sipariş numaranız <b>${esc(no)}</b>.${o && o.musteri && o.musteri.eposta ? ` Sipariş özetini <b>${esc(o.musteri.eposta)}</b> adresine gönderdik.` : ''} Siparişiniz hazırlanmaya başladığında ve kargoya verildiğinde size haber vereceğiz.`
     : bekle ? `Sipariş numaranız <b>${esc(no)}</b>. Bankadan onay bekleniyor; kontrol tamamlanınca size bilgi vereceğiz. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.`
-    : `${esc(mesaj || 'Ödeme bankanız tarafından onaylanmadı.')} Kartınızdan çekim yapılmadı. Tekrar deneyebilir ya da 0505 118 29 29 numarasından bize ulaşabilirsiniz.`;
+    : `${esc(mesaj || 'Ödeme bankanız tarafından onaylanmadı.')} Kartınızdan çekim yapılmadı. Bilgilerinizi kontrol edip tekrar deneyebilirsiniz.`;
   let ozet = '', hesap = '';
   if (ok && o) {
     const a = o.teslimat || {};
@@ -159,7 +160,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
       log('Kartla ödeme alındı (onay ' + (s.onay || '-') + ')');
       const sm = smsSiparisSec(o, null);
       await env.SIPARIS.put(k, JSON.stringify(o));
-      const is = (async () => { try { await olayYay(env, ctx, 'order.created', siparisDisa(o)); } catch (e) {} await sepetSiparis(env, o.sid, (o.musteri || {}).eposta, o); await epostaOlay(env, 'musteri_siparis', o); await epostaOlay(env, 'yeni_siparis', o); await smsSiparisGonder(env, o, sm); })();
+      const is = (async () => { try { await olayYay(env, ctx, 'order.created', siparisDisa(o)); } catch (e) {} await sepetSiparis(env, o.sid, (o.musteri || {}).eposta, o); await teklifSatis(env, o); await epostaOlay(env, 'musteri_siparis', o); await epostaOlay(env, 'yeni_siparis', o); await smsSiparisGonder(env, o, sm); })();
       if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
       return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); // bankanın siteler arası POST'unda çerez gelmez; GET'te gelir
     }

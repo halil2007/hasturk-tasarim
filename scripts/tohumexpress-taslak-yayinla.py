@@ -214,7 +214,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = urun_sayfasi_ayir(h)
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
-            h = hesap_cuzdan(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f)
+            h = hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
@@ -625,6 +625,19 @@ ODEME_PRO = """
 .badges .pil svg{width:14px;height:14px;color:var(--g)}
 .paybtn:disabled{background:#e7ebe8!important;color:#7b8a80!important;box-shadow:none!important}
 #odOnayIp{text-align:center;font-size:12.5px;color:#7b8a80;margin:8px 0 0}
+.tkSec{grid-column:1/-1;margin-top:4px}.tkB{font-size:13px;font-weight:600;color:#334155;margin:0 0 8px}
+.tkR{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--g);border-radius:12px;padding:14px 16px}
+.tkC{width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}.tkC svg{width:14px;height:14px}
+.tkR b{font-size:15.5px;font-weight:600;color:#17201a}.tkT{margin-left:auto;font-weight:800;font-size:16px;color:#17201a;font-variant-numeric:tabular-nums}
+.odGuv{display:flex;align-items:center;justify-content:center;gap:7px;color:#7b8a80;font-size:13.5px;margin:14px 0 0}.odGuv svg{width:15px;height:15px;color:#9aa6a0}
+.odYasal{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin:18px 0 4px;font-size:12.5px;color:#8a968f}
+.odYasal a{color:#8a968f;text-decoration:none}.odYasal a:hover{text-decoration:underline}.odYasal i{font-style:normal;color:#c2cac5}
+#odSoz{position:fixed;inset:0;z-index:2147483600;display:none;background:rgba(15,23,42,.5)}#odSoz.on{display:flex;align-items:flex-end;justify-content:center}
+#odSoz .ks{background:#fff;width:100%;max-width:760px;height:92dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+@media(min-width:760px){#odSoz.on{align-items:center}#odSoz .ks{height:86vh;border-radius:18px}}
+#odSoz .kh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #e5e9e6}#odSoz .kh b{font-size:16px}
+#odSoz .kx{width:40px;height:40px;border:0;background:#f1f4f2;border-radius:10px;font-size:22px;line-height:1;cursor:pointer;color:#334155}
+#odSoz .kb{overflow-y:auto;padding:18px 22px 30px;font-size:14.5px;line-height:1.65;color:#334155;-webkit-overflow-scrolling:touch}#odSoz .kb h1{font-size:21px;line-height:1.3}#odSoz .kb h2{font-size:17px}
 @media(max-width:560px){.paybox .opt{flex-wrap:wrap}.opt .odLogo{order:3;width:100%;margin:8px 0 0 34px;gap:5px}.opt .odLogo svg{height:22px}}
 </style>
 <script>/* ODEME_PRO */
@@ -639,10 +652,16 @@ ODEME_PRO = """
   var $=function(s){return document.querySelector(s)};
   // Sabit kısımlar: alt rozetler, ödeme düğmesi ipucu
   document.addEventListener('DOMContentLoaded',function(){
-    var bd=$('.badges');if(bd)bd.innerHTML='<span class="lg">'+L.visa+L.mc+L.troy+'</span><span class="pil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>3D Secure</span><span class="pil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>256-bit SSL</span>';
+    var bd=$('.badges');if(bd){bd.innerHTML='<span class="lg">'+L.visa+L.mc+L.troy+'</span>';bd.insertAdjacentHTML('beforebegin','<p class="odGuv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10V7A5 5 0 0 0 7 7v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-8-3a3 3 0 0 1 6 0v3H9z"/></svg>Ödemeler güvenli ve şifrelidir</p>');bd.insertAdjacentHTML('afterend','<nav class="odYasal" aria-label="Sözleşmeler"><a href="/teslimat-ve-iade" data-soz>İade Politikası</a><i>•</i><a href="/gizlilik-politikasi" data-soz>Gizlilik Politikası</a><i>•</i><a href="/mesafeli-satis-sozlesmesi" data-soz>Satış Sözleşmesi</a></nav>')}
     var pb=$('#payBtn'),on=$('#onay');if(pb&&on){var ip=document.createElement('p');ip.id='odOnayIp';pb.after(ip);var g=function(){ip.textContent=on.checked?'':'Ödemeye geçmek için yukarıdaki sözleşme onayını işaretleyin.'};on.addEventListener('change',g);g()}
     var e=document.querySelector('input[name=od][value=eft]'),el=e&&e.closest('label');if(el&&!el.querySelector('.odBank'))el.insertAdjacentHTML('beforeend','<span class="odBank" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z"/></svg></span>');
   });
+  // Sözleşme penceresi: müşteri ödeme sayfasından ayrılmaz
+  var SOZ={};document.addEventListener('click',function(e){var a=e.target.closest('.confirm a[href], .odYasal a[href]');if(!a)return;var u=a.getAttribute('href');if(!/^\\/[a-z-]+$/.test(u))return;e.preventDefault();
+    var m=document.getElementById('odSoz');if(!m){document.body.insertAdjacentHTML('beforeend','<div id="odSoz" role="dialog" aria-modal="true"><div class="ks"><div class="kh"><b></b><button type="button" class="kx" aria-label="Kapat">×</button></div><div class="kb"></div></div></div>');m=document.getElementById('odSoz');
+      var kap=function(){m.classList.remove('on');document.body.style.overflow=''};m.addEventListener('click',function(x){if(x.target===m||x.target.closest('.kx'))kap()});addEventListener('keydown',function(x){if(x.key==='Escape')kap()})}
+    m.querySelector('.kh b').textContent=a.textContent.trim();var kb=m.querySelector('.kb');kb.innerHTML='<p style="color:#8a968f">Yükleniyor…</p>';kb.scrollTop=0;m.classList.add('on');document.body.style.overflow='hidden';
+    (SOZ[u]?Promise.resolve(SOZ[u]):fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html'),x=d.querySelector('article.metin')||d.querySelector('main');if(!x)throw 0;x.querySelectorAll('script,style,iframe').forEach(function(z){z.remove()});return SOZ[u]=x.innerHTML})).then(function(h){kb.innerHTML=h}).catch(function(){kb.innerHTML='<p>Metin yüklenemedi. <a href="'+u+'" target="_blank" rel="noopener">Yeni sekmede açın</a>.</p>'})});
   // Kart açıldığında: logolar, kart türü, alan bazında hata
   window.addEventListener('teKartHazir',function(){
     var k=document.querySelector('input[name=od][value=kart]'),kl=k&&k.closest('label');if(kl&&!kl.querySelector('.odLogo')){kl.insertAdjacentHTML('beforeend','<span class="odLogo">'+L.visa+L.mc+L.troy+'</span>');var sm=kl.querySelector('small');if(sm)sm.textContent='Tek çekim · 3D Secure ile güvenli ödeme'}
@@ -651,7 +670,9 @@ ODEME_PRO = """
     var lb=no.closest('.f');if(lb&&!lb.querySelector('.kBrand')){var wr=document.createElement('span');wr.className='kWrap';no.parentNode.insertBefore(wr,no);wr.appendChild(no);wr.insertAdjacentHTML('beforeend','<span class="kBrand">'+KILIT+'</span>')}
     var cl=cv&&cv.closest('.f');if(cl){var t=cl.querySelector('span');if(t&&!t.querySelector('.kCvvY'))t.insertAdjacentHTML('beforeend','<i class="kCvvY" title="Kartınızın arka yüzündeki 3 haneli kod">?</i>')}
     [ad,no,sk,cv].forEach(function(i){if(!i)return;var f=i.closest('.f');if(f&&!f.querySelector('.kMsj'))f.insertAdjacentHTML('beforeend','<span class="kMsj"></span>');i.addEventListener('input',function(){f.classList.remove('kErr')})});
-    var kg=document.querySelector('.cardwrap .kGuven');if(!kg){var cf=document.querySelector('.cardwrap .cfields');if(cf)cf.insertAdjacentHTML('beforeend','<div class="kGuven"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>Kart bilgileriniz saklanmaz.</b> Bilgiler şifreli bağlantıyla doğrudan Ziraat Katılım\\'a iletilir; ödemeyi bankanızın 3D Secure ekranında, telefonunuza gelen şifreyle onaylarsınız.</span></div>')}
+    var cf=document.querySelector('.cardwrap .cfields');if(cf&&!cf.querySelector('.tkSec'))cf.insertAdjacentHTML('beforeend','<div class="tkSec" hidden><div class="tkB">Taksit Seçenekleri</div><div class="tkR"><span class="tkC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Tek Çekim</b><span class="tkT"></span></div></div>');
+    var tk=cf&&cf.querySelector('.tkSec'),tkT=tk&&tk.querySelector('.tkT'),tkG=function(){if(!tk)return;var n=no.value.replace(/\\D/g,'');tk.hidden=!(n.length>=15&&luhn(n));var g=document.querySelector('.gTop');if(tkT&&g)tkT.textContent=g.textContent};
+    no.addEventListener('input',tkG);var gt=document.querySelector('.gTop');if(gt&&window.MutationObserver)new MutationObserver(tkG).observe(gt,{childList:true,characterData:true,subtree:true});tkG();
     var kb=lb&&lb.querySelector('.kBrand');
     no.addEventListener('input',function(){var n=no.value.replace(/\\D/g,''),t=tur(n);if(kb)kb.innerHTML=t?L[t]:KILIT;if(n.length===16&&luhn(n)&&sk&&!sk.value)sk.focus()});
     if(sk)sk.addEventListener('input',function(){if(sk.value.replace(/\\D/g,'').length===4&&cv&&!cv.value)cv.focus()});
@@ -667,6 +688,69 @@ ODEME_PRO = """
   });
 })();
 </script>"""
+
+# Çapraz satış teklifi (ödeme sayfası): sepette olmayan bir ürün süreli indirimle önerilir; kabul edilirse sepete eklenir.
+# İndirim sunucuda yeniden hesaplanır (src/tohumexpress/capraz.js). Panel: Ayarlar › Çapraz satış teklifleri.
+CAPRAZ_JS = """
+<style>/* CAPRAZ */
+#tkTeklif{border:1.5px solid #f0d9a8;background:#fffdf7;border-radius:18px;margin:0 0 14px;overflow:hidden;box-shadow:0 6px 20px rgba(120,80,0,.06)}
+#tkTeklif .ts{display:flex;justify-content:center;align-items:center;gap:8px;background:#fdeaea;color:#3b2a2a;font-size:14.5px;padding:9px 12px;font-weight:600}
+#tkTeklif .ts b{color:#d92d20;font-variant-numeric:tabular-nums;font-size:16px;letter-spacing:.02em}
+#tkTeklif .ti{padding:16px 18px 18px}#tkTeklif h3{margin:0 0 6px;font-size:18px;line-height:1.3}#tkTeklif .tm{margin:0 0 14px;color:#4b5a50;font-size:14.5px;line-height:1.55}
+#tkTeklif .tu{display:flex;gap:14px;align-items:center}#tkTeklif .tu img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid #ece7dc;background:#fff;flex:none}
+#tkTeklif .tu b.ad{display:block;font-size:15.5px;line-height:1.35;margin-bottom:6px}#tkTeklif .te{display:inline-block;background:#fdf0c2;color:#7a5200;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:7px;margin-bottom:6px}
+#tkTeklif .tf s{color:#98a29c;font-size:14px;margin-right:6px}#tkTeklif .tf b{font-size:17px;color:#17201a}
+#tkTeklif select{margin-top:12px;width:100%;height:46px;border:1.5px solid #dfe3de;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff}
+#tkTeklif .tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#tkTeklif .tb button{height:50px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+#tkTeklif .tr{border:1.5px solid #d8ddd9;background:#fff;color:#334155}#tkTeklif .tk{border:0;background:#1f2a24;color:#fff}#tkTeklif .tk:disabled{opacity:.6}
+#tkTeklif.ok{border-color:#bfe3c8;background:#f3faf4}#tkTeklif.ok .ti{display:flex;gap:10px;align-items:center;padding:12px 16px;font-size:14.5px;color:#1d6b34;font-weight:600}
+@media(max-width:520px){#tkTeklif .tu img{width:72px;height:72px}#tkTeklif h3{font-size:17px}}
+</style>
+<script>/* CAPRAZ */
+(function(){
+  var SS=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}};
+  var tl=function(n){return (+n||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'})},es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var bilgi=function(){try{return JSON.parse(SS('teTeklif')||'null')}catch(e){return null}};
+  var olay=function(id,o){try{fetch('/api/teklif',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,olay:o}),keepalive:true})}catch(e){}};
+  var yenile=function(){try{if(typeof tutar==='function')tutar()}catch(e){}};
+  // Teklif indirimi özet ve toplamda (kabul edilmiş ve ürün sepette ise; 1 adet)
+  var tInd=function(){var b=bilgi();if(!b||typeof SEPET==='undefined')return 0;var x=SEPET.find(function(y){return y[0]===b.anahtar});if(!x||!URUN[b.anahtar])return 0;return Math.round(URUN[b.anahtar][2]*b.oran)/100};
+  window.teTeklifVeri=function(){var b=bilgi();return b&&tInd()>0?{id:b.id}:null};
+  var kur=function(){var eski=window.teIndHesap;window.teIndHesap=function(top){var d=eski?eski(top):0,t=tInd(),r=document.getElementById('indT');if(r){r.style.display=t?'':'none';var z=r.querySelector('.oTek');if(z)z.textContent='−'+tl(t)}return d+t};
+    var k=document.getElementById('indK');if(k&&!document.getElementById('indT'))k.insertAdjacentHTML('beforebegin','<div class="r" id="indT" style="display:none"><span>Teklif indirimi</span><span class="oTek"></span></div>');yenile()};
+  var goster=function(t){
+    var u=t.urun,son=+SS('teTeklifG:'+t.id);if(!son){son=Date.now()+t.sure*60000;SS('teTeklifG:'+t.id,String(son));olay(t.id,'g')}if(Date.now()>son)return;
+    var yer=document.querySelector('main .stp')||document.querySelector('main');if(!yer)return;
+    var sec=u.secenekler,ilk=sec[0],fy=function(v){return Math.round(v.fiyat*(100-t.oran))/100};
+    var h='<section id="tkTeklif" aria-label="Size özel teklif"><div class="ts">Kalan süre: <b id="tkSure">--:--</b></div><div class="ti">'+(t.baslik?'<h3>'+es(t.baslik)+'</h3>':'')+(t.metin?'<p class="tm">'+es(t.metin)+'</p>':'')
+      +'<div class="tu"><img src="'+es(u.img)+'" alt="" loading="lazy"><div><b class="ad">'+es(u.ad)+'</b><span class="te">%'+es(t.oran)+' İndirim</span><div class="tf"><s id="tkE">'+tl(ilk.fiyat)+'</s><b id="tkY">'+tl(fy(ilk))+'</b></div></div></div>'
+      +(u.tek?'':'<select id="tkSec" aria-label="Seçenek">'+sec.map(function(v,i){return '<option value="'+i+'">'+es(v.ad)+'</option>'}).join('')+'</select>')
+      +'<div class="tb"><button type="button" class="tr" id="tkRed">Teklifi Reddet</button><button type="button" class="tk" id="tkKab">Siparişime Ekle</button></div></div></section>';
+    yer.insertAdjacentHTML('beforebegin',h);var kutu=document.getElementById('tkTeklif');
+    var sv=function(){var sl=document.getElementById('tkSec');return sec[sl?+sl.value:0]};
+    var sl=document.getElementById('tkSec');if(sl)sl.onchange=function(){var v=sv();document.getElementById('tkE').textContent=tl(v.fiyat);document.getElementById('tkY').textContent=tl(fy(v))};
+    var sayac=setInterval(function(){var k=Math.max(0,son-Date.now()),m=Math.floor(k/60000),s=Math.floor(k/1000)%60;var e=document.getElementById('tkSure');if(e)e.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(!k){clearInterval(sayac);if(kutu&&!kutu.classList.contains('ok'))kutu.remove()}},500);
+    document.getElementById('tkRed').onclick=function(){SS('teTeklifR:'+t.id,'1');olay(t.id,'r');clearInterval(sayac);kutu.remove()};
+    document.getElementById('tkKab').onclick=function(){var v=sv(),anahtar=u.slug+(v.ad?'|'+v.ad:'');
+      if(typeof SEPET==='undefined'||typeof URUN==='undefined')return;
+      if(!URUN[anahtar])try{Object.defineProperty(URUN,anahtar,{value:[u.ad+(v.ad?' – '+v.ad:''),'',v.fiyat,null,1,v.img||u.img],enumerable:false,configurable:true})}catch(e){}
+      if(!SEPET.some(function(x){return x[0]===anahtar}))SEPET.push([anahtar,1]);try{if(typeof kaydet==='function')kaydet()}catch(e){}
+      SS('teTeklif',JSON.stringify({id:t.id,anahtar:anahtar,oran:t.oran}));olay(t.id,'k');clearInterval(sayac);
+      kutu.classList.add('ok');kutu.innerHTML='<div class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'+es(u.ad)+(v.ad?' ('+es(v.ad)+')':'')+' siparişinize %'+es(t.oran)+' indirimle eklendi.</div>';
+      ['ciz','cizSepet','sepetCiz'].forEach(function(f){try{if(typeof window[f]==='function')window[f]()}catch(e){}});yenile()};
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    kur();
+    if(typeof SEPET==='undefined'||!SEPET.length)return;var b=bilgi();if(b&&SEPET.some(function(x){return x[0]===b.anahtar}))return; // zaten kabul edilmiş
+    var q=SEPET.map(function(x){return x[0]}).join(','),a=0;try{a=typeof ara==='function'?ara():0}catch(e){}
+    fetch('/api/teklif?s='+encodeURIComponent(q)+'&ara='+a).then(function(r){return r.json()}).then(function(d){var t=d&&d.teklif;if(!t||SS('teTeklifR:'+t.id))return;goster(t)}).catch(function(){});
+  });
+})();
+</script>"""
+def capraz_odeme(h, f):
+    if f != 'tohumexpress-odeme.html' or "  const veri = { kupon:" not in h: return h
+    h = h.replace("  const veri = { kupon:", "  const veri = { teklif: (window.teTeklifVeri ? window.teTeklifVeri() : null), kupon:", 1)
+    return h.replace('</body>', CAPRAZ_JS + '</body>', 1)
 
 def kart_odeme(h, f):
     if f != 'tohumexpress-odeme.html': return h
