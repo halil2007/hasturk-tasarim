@@ -905,7 +905,7 @@ const KAT_C = {}, ACK_C = {};
     if (c.v) { const eg = {}; ((VARY[s] && VARY[s].v) || []).forEach((r) => { eg[r[0]] = r[4]; }); VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.v.map((x) => [x[0], +x[1], x[2] == null ? null : +x[2], x[3] ? 1 : 0, x[4] || eg[x[0]] || u[5], x[5] || '']) }; }
     else if (c.secenekler) { VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.secenekler.map((x) => [x.deger, +x.fiyat, x.eski == null ? null : +x.eski, (x.stok != null ? x.stok > 0 : x.var) ? 1 : 0, x.img || u[5], x.sku || '']) }; }
     if (c.galeri && c.galeri.length) GAL[s] = c.galeri;
-    if (c.kategori) KAT_C[s] = c.kategori;
+    if (c.kategori) KAT_C[s] = c.kategori; if (c.gizle) (window.GIZLI_U = window.GIZLI_U || {})[s] = 1; /* LISTE_GIZLE: yalnız linkle ulaşılır */
     if (c.aciklama) ACK_C[s] = c.aciklama;
   });
 })();
@@ -1026,7 +1026,7 @@ const turTespit = (s) => {
   if (/biberiye|nane|reyhan|feslegen|kekik|tarhun|maydanoz|dereotu|dere-otu|tere|roka/.test(s)) return 'aroma';
   return FIDELI.test(ad) ? 'sebze-fideli' : 'sebze-dogrudan';
 };
-const tohumlar = (f) => Object.keys(URUN).filter((x) => !TPS.has(x) && !FALT[x] && f(turTespit(x), x)).sort((a, b) => (URUN[b][4] - URUN[a][4]) || (sezon(b) - sezon(a)));
+const tohumlar = (f) => Object.keys(URUN).filter((x) => !(window.GIZLI_U || {})[x] && !TPS.has(x) && !FALT[x] && f(turTespit(x), x)).sort((a, b) => (URUN[b][4] - URUN[a][4]) || (sezon(b) - sezon(a)));
 const fideler = (re) => Object.keys(FALT).filter((x) => URUN[x] && re.test(FALT[x])).sort((a, b) => URUN[b][4] - URUN[a][4]);
 const TK = (...k) => k.map((x) => TP[x]);
 function TAMAMLA(s) {
@@ -1249,7 +1249,7 @@ const KATL = { fide: ['Fideler', 'Kök topaklı, tüplü sebze, yeşillik, aroma
 const katOf2 = (s) => KAT_C[s] || katOf2_(s);
 const katOf2_ = (s) => FDALT[s] ? 'fide' : PA[s] ? 'toprak' : /ayi-sebze/.test(s) ? 'set' : /ata-tohumu/.test(s) ? 'ata' : /cim|yonca|ucgul/.test(s) ? 'cim' : /cicek|lavanta|kadife|karagoz|menekse|nergis|papatya|petunya|karanfil|zinya|gazanya|sebboy|gelincik/.test(s) ? 'cicek' : /cilek/.test(s) ? 'meyve' : /biberiye|nane|reyhan|feslegen|kekik|tarhun|maydanoz|dereotu|dere-otu|tere|roka/.test(s) ? 'aroma' : 'sebze';
 const nrm = (t) => t.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
-const GSL = Object.keys(URUN).filter((s) => KK === 'marka' ? (URUN[s][1] || '') === QM : KK === 'ara' ? nrm(URUN[s][0] + ' ' + URUN[s][1]).includes(nrm(QQ)) : katOf2(s) === KK);
+const GSL = Object.keys(URUN).filter((s) => !(window.GIZLI_U || {})[s]).filter((s) => KK === 'marka' ? (URUN[s][1] || '') === QM : KK === 'ara' ? nrm(URUN[s][0] + ' ' + URUN[s][1]).includes(nrm(QQ)) : katOf2(s) === KK);
 const AYN2 = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const AYS = new Date().getMonth() + 1, AYS2 = AYS % 12 + 1;
 const paket = (s) => /\d+\s*gr/i.test(URUN[s][0]) ? 'Gram paket' : /adet/i.test(URUN[s][0]) ? 'Adetli paket' : /kg/i.test(URUN[s][0]) ? 'Kilogram' : 'Diğer';

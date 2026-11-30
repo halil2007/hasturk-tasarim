@@ -1,5 +1,6 @@
 import { setDisa } from './kisisel.js';
 // Tohum Express ürün kataloğu: canlı katman (Cloudflare KV, anahtar "katalog") ve ürün API'si.
+import { gkatBul, gkatVarsayilan } from './google-kategori.js';
 import { guvenliHtml } from './temizlik.js';
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) BASE'i (sayfalara gömülü ürünler, seçenekler, paketler, ikas kimlikleri) Worker'a gömer.
 //
@@ -84,7 +85,7 @@ export function urunDisa(slug, BASE, K, detay) {
     slug, name: ad, brand: marka, category: c.kategori || null, subcategories: c.alt || [], active: aktif, image: resim(img), tax_rate: kdvOrani(slug, BASE, K), tax_rate_set: c.kdv != null,
     url: 'https://tohumexpress.com/' + slug, variant_type: S ? (c.secenekTip || (BASE.vary[slug] && BASE.vary[slug].t) || 'Paket boyutu') : null,
     bundle: paket ? paket.map(([k, n]) => ({ product: k, quantity: n })) : null,
-    variants, updated_at: c.guncelleme || null, custom_fields: c.ozel || {}, tags: c.etiket || [], unit: c.birim ? { code: c.birim.k, amounts: c.birim.m || {} } : null, supplier: c.tedarikci || null, personalization: c.kisisel || null,
+    variants, updated_at: c.guncelleme || null, custom_fields: c.ozel || {}, tags: c.etiket || [], google_category: (() => { const id = c.gkat || gkatVarsayilan(c.kategori || null, ad), g = gkatBul(id); return id ? { id, name: g ? g[1] : null, path: g ? g[2] : null, auto: !c.gkat } : null; })(), seo: { noindex: !!c.noindex, canonical: c.kanon || null }, min_qty: c.minA || null, max_qty: c.maxA || null, hide_in_listing: !!c.gizle, unit: c.birim ? { code: c.birim.k, amounts: c.birim.m || {} } : null, supplier: c.tedarikci || null, personalization: c.kisisel || null,
     ...(detay ? { description: c.aciklama ?? (BASE.parca && BASE.parca.DESC[slug]) ?? null, meta_title: c.metab ?? (BASE.parca && BASE.parca.METAB[slug]) ?? null, meta_description: c.meta ?? (BASE.parca && BASE.parca.META[slug]) ?? null, images: (c.galeri && c.galeri.length ? c.galeri : [img]).map(resim).filter(Boolean) } : {}),
   };
 }
@@ -120,6 +121,13 @@ function alanlariUygula(c, v, BASE, slug, K) {
   if (v.active !== undefined) c.aktif = !!v.active;
   // Tanımlamalar: özel alanlar { alanId: değer }, iç etiketler, birim (birim fiyat için seçenek başına miktar), tedarikçi
   if (v.custom_fields !== undefined) { const o = {}; for (const [k, x] of Object.entries(v.custom_fields || {})) { const kk = String(k).replace(/[^\w-]/g, '').slice(0, 30), d = Array.isArray(x) ? x.map((y) => String(y).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 80)).filter(Boolean).slice(0, 20) : String(x ?? '').replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 300); if (kk && (Array.isArray(d) ? d.length : d)) o[kk] = d; } c.ozel = o; }
+  // ikas Ürün formu: Google ürün kategorisi, gelişmiş SEO (noindex, canonical), sepet başına en az/en çok adet, arama ve kategori sayfalarında gizle
+  if (v.google_category !== undefined) { const id = v.google_category && typeof v.google_category === 'object' ? v.google_category.id : v.google_category; if (!id) delete c.gkat; else { if (!/^\d{1,7}$/.test(String(id))) return 'google_category Google taksonomi kimliği (sayı) olmalı'; c.gkat = String(id); } }
+  if (v.seo !== undefined && v.seo && typeof v.seo === 'object') { if (v.seo.noindex !== undefined) { if (v.seo.noindex) c.noindex = true; else delete c.noindex; } if (v.seo.canonical !== undefined) { const u = String(v.seo.canonical || '').trim(); if (!u) delete c.kanon; else { if (!/^https:\/\/[^\s<>"]{4,300}$/.test(u)) return 'seo.canonical https:// ile başlayan bir adres olmalı'; c.kanon = u; } } }
+  if (v.min_qty !== undefined) { const n = parseInt(v.min_qty, 10); if (!v.min_qty || n <= 1) delete c.minA; else if (!(n <= 9999)) return 'min_qty 1–9999 olmalı'; else c.minA = n; }
+  if (v.max_qty !== undefined) { const n = parseInt(v.max_qty, 10); if (!v.max_qty) delete c.maxA; else if (!(n >= 1 && n <= 9999)) return 'max_qty 1–9999 olmalı'; else c.maxA = n; }
+  if (c.minA && c.maxA && c.maxA < c.minA) return 'en çok adet, en az adetten küçük olamaz';
+  if (v.hide_in_listing !== undefined) { if (v.hide_in_listing) c.gizle = true; else delete c.gizle; }
   if (v.tags !== undefined) c.etiket = (Array.isArray(v.tags) ? v.tags : []).map((x) => String(x).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 40)).filter(Boolean).slice(0, 30);
   if (v.unit !== undefined) { const u = v.unit; c.birim = u && u.code ? { k: String(u.code).replace(/[^\wçğıöşüÇĞİÖŞÜ.]/g, '').slice(0, 10), m: Object.fromEntries(Object.entries(u.amounts || {}).map(([a, b]) => [String(a).slice(0, 80), Math.max(0, +String(b).replace(',', '.') || 0)]).filter((x) => x[1] > 0)) } : null; }
   if (v.personalization !== undefined) { if (v.personalization) c.kisisel = String(v.personalization).replace(/[^\w-]/g, '').slice(0, 30); else delete c.kisisel; }
@@ -289,7 +297,7 @@ export async function stokDus(env, kalemler, BASE, yon = -1) {
 // Sayfaya eklenecek canlı katman
 // Sayfaya giden katman: paket ürünlerin stoğu içindekilerden hesaplanıp eklenir (vitrin ile ödeme aynı durumu görür)
 // Sayfa hızı: sayfaya yalnız vitrinin kullandığı alanlar gider; açıklama ve galeri yalnız açık olan ürün sayfasında (tam = slug)
-const VITRIN = ['ad', 'marka', 'fiyat', 'eski', 'stok', 'img', 'kategori', 'alt', 'aktif', 'yeni', 'secenekTip'];
+const VITRIN = ['ad', 'marka', 'fiyat', 'eski', 'stok', 'img', 'kategori', 'alt', 'aktif', 'yeni', 'secenekTip', 'gizle', 'minA', 'maxA'];
 // Seçenekler sıkıştırılır: [değer, fiyat, eski, var(1/0), görsel, sku]; sayfadaki (VARY) görselle aynıysa görsel gönderilmez, boş sonlar kırpılır.
 function vitrinAlanlari(c, tam, V) {
   const o = {}; for (const k of VITRIN) if (c[k] !== undefined) o[k] = c[k];
@@ -340,7 +348,7 @@ export function merchantAkisi(BASE, K, URUNLER) {
       if (String(id).length > 50) { let h = 5381; for (const ch of String(id)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; id = String(id).slice(0, 38) + '-' + h.toString(36); } // Google: en çok 50 karakter
       const indirim = v.list_price != null && +v.list_price > +v.price;
       const gtin = /^\d{8}$|^\d{12,14}$/.test(String(v.barcode || '')) ? v.barcode : null;
-      out.push(`<item><g:id>${x(id)}</g:id>${cok ? `<g:item_group_id>${x(u.product_id || slug)}</g:item_group_id>` : ''}<title>${x((u.name + (v.variant_name ? ' – ' + v.variant_name : '')).slice(0, 150))}</title><description>${x(ac)}</description><link>${x(u.url)}</link><g:image_link>${x(buyuk(v.image || u.image))}</g:image_link>${ekler.map((e) => `<g:additional_image_link>${x(e)}</g:additional_image_link>`).join('')}<g:availability>${v.in_stock ? 'in_stock' : 'out_of_stock'}</g:availability><g:price>${tl(indirim ? v.list_price : v.price)}</g:price>${indirim ? `<g:sale_price>${tl(v.price)}</g:sale_price>` : ''}<g:brand>${x(u.brand || 'Tohum Express')}</g:brand><g:condition>new</g:condition>${gtin ? `<g:gtin>${gtin}</g:gtin>` : '<g:identifier_exists>no</g:identifier_exists>'}${v.sku ? `<g:mpn>${x(v.sku)}</g:mpn>` : ''}${u.category ? `<g:product_type>${x(u.category)}</g:product_type>` : ''}${cok && u.variant_type ? `<g:size>${x(v.variant_name)}</g:size>` : ''}</item>`);
+      out.push(`<item><g:id>${x(id)}</g:id>${cok ? `<g:item_group_id>${x(u.product_id || slug)}</g:item_group_id>` : ''}<title>${x((u.name + (v.variant_name ? ' – ' + v.variant_name : '')).slice(0, 150))}</title><description>${x(ac)}</description><link>${x(u.url)}</link><g:image_link>${x(buyuk(v.image || u.image))}</g:image_link>${ekler.map((e) => `<g:additional_image_link>${x(e)}</g:additional_image_link>`).join('')}<g:availability>${v.in_stock ? 'in_stock' : 'out_of_stock'}</g:availability><g:price>${tl(indirim ? v.list_price : v.price)}</g:price>${indirim ? `<g:sale_price>${tl(v.price)}</g:sale_price>` : ''}<g:brand>${x(u.brand || 'Tohum Express')}</g:brand><g:condition>new</g:condition>${gtin ? `<g:gtin>${gtin}</g:gtin>` : '<g:identifier_exists>no</g:identifier_exists>'}${v.sku ? `<g:mpn>${x(v.sku)}</g:mpn>` : ''}${u.google_category ? `<g:google_product_category>${x(u.google_category.id)}</g:google_product_category>` : ''}${u.category ? `<g:product_type>${x(u.category)}</g:product_type>` : ''}${cok && u.variant_type ? `<g:size>${x(v.variant_name)}</g:size>` : ''}</item>`);
     });
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Tohum Express</title><link>https://tohumexpress.com</link><description>Tohum Express ürünleri</description>\n${out.join('\n')}\n</channel></rss>`;

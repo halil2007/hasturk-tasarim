@@ -127,7 +127,7 @@ async function llmsMetni(env) {
 
 async function siteHaritasiUrller(env) {
   const K = await katalogOku(env);
-  const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false);
+  const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false || K[s].noindex)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false && !K[s].noindex);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'], A = 'https://tohumexpress.com';
   const bh = await blogSiteHaritasi(env);
   const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`);
@@ -365,7 +365,10 @@ async function isle(req, env, ctx) {
       if (ad) {
         govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + kc(String((K && K[s] && K[s].metab) || URUN_PARCA.METAB[s] || ad).replace(/\s*\|\s*Tohum Express\s*$/i, '') + ' | Tohum Express') + '</title>');
         { const md = (K && K[s] && K[s].meta) || URUN_PARCA.META[s]; if (md) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(md) + '">'); }
-        if (!/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="https://tohumexpress.com/' + encodeURI(s) + '">\n</head>');
+        const ks = K && K[s] ? K[s] : {}; // Ürün › SEO: özel canonical adres ve "arama motorlarının taramasını engelle"
+        if (ks.kanon) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/, '');
+        if (!/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="' + (ks.kanon ? kc(ks.kanon) : 'https://tohumexpress.com/' + encodeURI(s)) + '">\n</head>');
+        if (ks.noindex) { govde = govde.replace(/<meta name="robots"[^>]*>/, '').replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'); }
       }
     }
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda

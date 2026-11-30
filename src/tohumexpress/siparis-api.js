@@ -46,6 +46,10 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     const b = birimFiyat(x[0], BASE, K), n = Math.max(1, Math.min(999, parseInt(x[1], 10) || 1));
     let kis = null; if (String(x[0]).includes('~')) { const sl = String(x[0]).split('~')[0].split('|')[0], set = SETLER.find((y) => y.id === (K[sl] || {}).kisisel), k0 = KS[x[0]]; if (!set || !k0) return j({ hata: 'Kişiselleştirilmiş ürünün seçimleri bulunamadı; ürünü sepete yeniden ekleyin.' }, 409); kis = kisiselHesapla(set, k0.secim); if (kis.hata) return j({ hata: kis.hata }, 422); }
     if (!b || !b.aktif) return j({ hata: 'ürün satışta değil: ' + metin(x[2] || x[0], 80) }, 409);
+    { const sl = String(x[0]).split('~')[0].split('|')[0], ku = K[sl] || {}; // Ürün › sepet başına en az / en çok adet (ürünün tüm seçenekleri birlikte)
+      if (ku.minA || ku.maxA) { const top = ham_kalemler.filter((y) => String(y[0]).split('~')[0].split('|')[0] === sl).reduce((t, y) => t + Math.max(1, Math.min(999, parseInt(y[1], 10) || 1)), 0);
+        if (ku.minA && top < ku.minA) return j({ hata: `${b.product_name} için en az ${ku.minA} adet alınabilir. Lütfen sepetinizdeki adedi artırın.` }, 409);
+        if (ku.maxA && top > ku.maxA) return j({ hata: `${b.product_name} için sepet başına en çok ${ku.maxA} adet alınabilir. Lütfen sepetinizdeki adedi azaltın.` }, 409); } }
     const topAdet = (kalemler.filter((y) => y.anahtar === String(x[0]).split('~')[0].slice(0, 200)).reduce((s, y) => s + y.adet, 0)) + n; // aynı ürün birden çok satırda gelirse toplamı
     const on = (!b.in_stock || (b.stock != null && topAdet > b.stock)) ? await onsiparisBul(env, String(x[0]).split('~')[0]) : null; // Uygulamalar › Ön sipariş
     if (on && topAdet > on.kalan) return j({ hata: `Bu ürün için kalan ön sipariş adedi ${on.kalan}: ` + b.product_name + (b.variant_name ? ' – ' + b.variant_name : '') }, 409);

@@ -957,7 +957,7 @@ const KAT_C = {}, ACK_C = {};
     if (c.v) { const eg = {}; ((VARY[s] && VARY[s].v) || []).forEach((r) => { eg[r[0]] = r[4]; }); VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.v.map((x) => [x[0], +x[1], x[2] == null ? null : +x[2], x[3] ? 1 : 0, x[4] || eg[x[0]] || u[5], x[5] || '']) }; }
     else if (c.secenekler) { VARY[s] = { t: c.secenekTip || (VARY[s] && VARY[s].t) || 'Paket boyutu', v: c.secenekler.map((x) => [x.deger, +x.fiyat, x.eski == null ? null : +x.eski, (x.stok != null ? x.stok > 0 : x.var) ? 1 : 0, x.img || u[5], x.sku || '']) }; }
     if (c.galeri && c.galeri.length) GAL[s] = c.galeri;
-    if (c.kategori) KAT_C[s] = c.kategori;
+    if (c.kategori) KAT_C[s] = c.kategori; if (c.gizle) (window.GIZLI_U = window.GIZLI_U || {})[s] = 1; /* LISTE_GIZLE: yalnız linkle ulaşılır */
     if (c.aciklama) ACK_C[s] = c.aciklama;
   });
 })();
@@ -1276,7 +1276,7 @@ $('#payBtn').onclick = async () => {
     fatura: fatTip() === 'kurumsal' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: v('tckn'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not'), iletisim_izni: !!(document.getElementById('izin') || {}).checked };
   $('#payBtn').disabled = true;
   try { const r = await fetch('/api/siparis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) }); const d = await r.json(); if (!r.ok || !d.no) throw new Error(d.hata || 'kayıt'); no = String(d.no); window.teSonSiparis = { no: d.no, ad: veri.musteri.ad, eposta: veri.musteri.eposta, tel: veri.musteri.tel }; try { const L = SEPET.map(([s, n]) => window.teKalem && teKalem(s, n)).filter(Boolean); window.teCanli && teCanli('siparis', { tutar: d.toplam, no: d.no }); window.teGA && teGA('purchase', { transaction_id: no, value: d.toplam, shipping: Math.max(0, d.toplam - L.reduce((t, x) => t + x.price * x.quantity, 0)), items: L }); } catch (e) {} }
-  catch (err) { $('#payBtn').disabled = false; alert('Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0505 118 29 29 numarasından bize ulaşın.'); return; }
+  catch (err) { $('#payBtn').disabled = false; alert(err && err.message && err.message !== 'kayıt' && !/fetch|network|JSON/i.test(err.message) ? err.message : 'Siparişiniz iletilemedi. Lütfen tekrar deneyin ya da 0505 118 29 29 numarasından bize ulaşın.'); return; }
   try { sessionStorage.setItem('teSepet', '[]'); } catch (e) {}
   const kopya = (v, l) => `<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${v}');this.textContent='Kopyalandı ✓'" style="border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;flex:none">${l}</button>`;
   const satir = (b, d, k) => `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)"><div style="min-width:0"><small style="display:block;color:var(--muted);font-size:12.5px">${b}</small><b style="font-size:15.5px;word-break:break-all">${d}</b></div>${k || ''}</div>`;
