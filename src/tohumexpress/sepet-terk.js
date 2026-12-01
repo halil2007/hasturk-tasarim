@@ -35,7 +35,7 @@ export async function sepetIzle(req, env, BASE, j) {
   const K = await katalogOku(env), L = [];
   for (const x of (Array.isArray(v.kalemler) ? v.kalemler.slice(0, 50) : [])) {
     const b = birimFiyat(x[0], BASE, K); if (!b) continue; const n = Math.max(1, Math.min(999, parseInt(x[1], 10) || 1));
-    L.push({ anahtar: String(x[0]).slice(0, 200), ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), adet: n, birim: b.price, slug: b.slug });
+    L.push({ anahtar: String(x[0]).slice(0, 200), ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), adet: n, birim: b.price, slug: b.slug, gorsel: /^https:\/\//.test(b.image || '') ? b.image : null });
   }
   if (!L.length) return j({ ok: false });
   const tel0 = temiz(v.tel, 20).replace(/[^\d+]/g, ''), oz = await env.SIPARIS.get('terk-s:' + sid), kendi = (await env.SIPARIS.get('terk:' + sid, 'json')) || null;
@@ -123,7 +123,7 @@ const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2,
 const iletisimEkle = (t, x) => { t.iletisim = [{ t: new Date().toISOString(), ...x }, ...(t.iletisim || [])].slice(0, 30); };
 // Kurtarma e-postası / SMS'i (ticari ileti: yalnız izinli kişilere)
 // elle = panelden elle gönderim (işletmenin kararı: izin aranmaz); otomatik gönderim yalnız izinli kişilere
-export async function kurtarmaGonder(env, t, kanal, elle = false) {
+export async function kurtarmaGonder(env, t, kanal, elle = false, BASE = null) {
   const iz = elle ? { eposta: true, sms: true } : await izinler(env, t.eposta, t.tel), link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t));
   if (kanal === 'sms') {
     if (!t.tel) return { ok: false, hata: 'Müşterinin telefon numarası yok.' };
@@ -134,11 +134,32 @@ export async function kurtarmaGonder(env, t, kanal, elle = false) {
     t.sms_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null }; iletisimEkle(t, { kanal: 'sms', ok: !!r.ok, hata: r.hata || null, kime: t.tel, metin, elle: !!elle });
   } else {
     if (!iz.eposta) return { ok: false, hata: 'Müşterinin e-posta izni yok; ticari e-posta gönderilemez. Bağlantıyı kopyalayıp müşteriyle kendi yazışmanızda paylaşabilirsiniz.' };
-    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Sepetiniz sizi bekliyor</h1><p style="margin:0 0 14px">Merhaba ${String(t.ad || '').split(' ')[0] || ''}, ödeme sayfasında bıraktığınız ürünleri sizin için sakladık.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;margin:10px 0">${(t.kalemler || []).map((x) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eef0ea">${x.adet} × ${String(x.ad).replace(/[<>&]/g, '')}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #eef0ea;white-space:nowrap">${tlS(x.birim * x.adet)}</td></tr>`).join('')}<tr><td style="padding:8px 0;font-weight:bold">Toplam</td><td align="right" style="padding:8px 0;font-weight:bold">${tlS(t.toplam)}</td></tr></table>
-${epostaDugme(link, 'Siparişimi tamamla')}`;
-    const r = await pazarlamaEpostasi(env, { kime: t.eposta, konu: 'Sepetinizdeki ürünler sizi bekliyor', govde, alt: elle ? '' : `Bu e-postayı ticari ileti onayı verdiğiniz için aldınız. <a href="${await ayrilmaBaglantisi(env, t.eposta)}" style="color:#66725f">Listeden ayrıl</a><br>` });
-    t.eposta_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null }; iletisimEkle(t, { kanal: 'eposta', ok: !!r.ok, hata: r.hata || null, kime: t.eposta, konu: 'Sepetinizdeki ürünler sizi bekliyor', govde: govde.slice(0, 12000), elle: !!elle });
+    if (BASE && (t.kalemler || []).some((x) => !x.gorsel)) { try { const K = await katalogOku(env); for (const x of t.kalemler) if (!x.gorsel) { const b = birimFiyat(x.anahtar, BASE, K); if (b && /^https:\/\//.test(b.image || '')) x.gorsel = b.image; } } catch (e) {} }
+    const MZ = await magazaAyar(env), ad0 = String(t.ad || '').trim().split(/\s+/)[0], K0 = t.kalemler || [], adet = K0.reduce((a, x) => a + (+x.adet || 0), 0), ara = Math.round(K0.reduce((a, x) => a + x.birim * x.adet, 0) * 100) / 100;
+    const esik = +MZ.esik || 0, kalan = esik ? Math.max(0, Math.round((esik - ara) * 100) / 100) : 0, kargoBedava = !esik || kalan === 0;
+    const hs = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const urunler = K0.map((x) => `<tr><td style="padding:12px 0;border-bottom:1px solid #eef1ea"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
+<td width="72" style="padding-right:14px;vertical-align:middle">${x.gorsel ? `<img src="${hs(x.gorsel)}" alt="" width="64" height="64" style="display:block;width:64px;height:64px;object-fit:contain;border:1px solid #e6eadf;border-radius:10px;background:#fff">` : '<div style="width:64px;height:64px;border-radius:10px;background:#f1f4ee"></div>'}</td>
+<td style="vertical-align:middle;font-size:15px;line-height:1.4;color:#1d2b1f"><b style="font-weight:600">${hs(x.ad)}</b><br><span style="color:#66725f;font-size:13px">${x.adet} adet × ${tlS(x.birim)}</span></td>
+<td align="right" style="vertical-align:middle;white-space:nowrap;padding-left:12px;font-size:15px;font-weight:bold;color:#1d2b1f">${tlS(x.birim * x.adet)}</td></tr></table></td></tr>`).join('');
+    const guven = [['🔒', 'Güvenli ödeme', '3D Secure ile kart, havale/EFT'], ['🚚', kargoBedava ? 'Kargo ücretsiz' : 'Hızlı kargo', kargoBedava ? 'Bu sepette kargo ücreti yok' : `${tlS(esik)} ve üzeri ücretsiz`], ['↩', '14 gün iade', 'Teslimattan itibaren cayma hakkı']];
+    const govde = `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${hs(ad0 ? ad0 + ', ' : '')}sepetinizdeki ${adet > 1 ? adet + ' ürün' : 'ürün'} sizin için ayrıldı; kaldığınız yerden tamamlayabilirsiniz.</div>
+<p style="margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1f6b3a;font-weight:bold">Sepetiniz hazır</p>
+<h1 style="font-size:24px;line-height:1.3;margin:0 0 12px;color:#1d2b1f">${ad0 ? hs(ad0) + ', ü' : 'Ü'}rünleriniz sizi bekliyor</h1>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#3c4a3e">Ödeme adımında bıraktığınız ürünleri sizin için sakladık. Aşağıdaki düğmeyle sepetiniz ve bilgileriniz dolu olarak açılır; siparişinizi birkaç dokunuşla tamamlayabilirsiniz.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #eef1ea">${urunler}</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 4px;font-size:15px">
+<tr><td style="padding:4px 0;color:#3c4a3e">Ara toplam</td><td align="right" style="padding:4px 0">${tlS(ara)}</td></tr>
+<tr><td style="padding:4px 0;color:#3c4a3e">Kargo</td><td align="right" style="padding:4px 0;color:${kargoBedava ? '#1f6b3a' : '#3c4a3e'}">${kargoBedava ? 'Ücretsiz' : tlS(MZ.kargo)}</td></tr>
+<tr><td style="padding:10px 0 0;font-weight:bold;font-size:17px;border-top:1px solid #e6eadf">Toplam</td><td align="right" style="padding:10px 0 0;font-weight:bold;font-size:17px;border-top:1px solid #e6eadf">${tlS(ara + (kargoBedava ? 0 : +MZ.kargo || 0))}</td></tr></table>
+${!kargoBedava && kalan > 0 ? `<p style="margin:12px 0 0;padding:10px 14px;background:#f3faf5;border:1px solid #d9eedf;border-radius:10px;font-size:14px;color:#1f6b3a">Sepetinize ${tlS(kalan)} tutarında ürün eklerseniz kargo ücretsiz olur.</p>` : ''}
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0 8px"><tr><td align="center"><a href="${link}" style="display:block;background:#1f6b3a;color:#ffffff;text-decoration:none;font-weight:bold;font-size:17px;padding:16px 22px;border-radius:12px;text-align:center">Siparişimi tamamla</a></td></tr></table>
+<p style="margin:0 0 22px;text-align:center;font-size:13px;color:#66725f">Düğme çalışmazsa bu adresi tarayıcınıza yapıştırın:<br><a href="${link}" style="color:#1f6b3a;word-break:break-all">${link}</a></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f9f5;border-radius:12px"><tr>${guven.map(([i, b, k]) => `<td width="33%" valign="top" style="padding:14px 10px;text-align:center;font-size:13px;line-height:1.4;color:#3c4a3e"><div style="font-size:20px;line-height:1">${i}</div><b style="display:block;margin:6px 0 2px;color:#1d2b1f">${b}</b>${k}</td>`).join('')}</tr></table>
+<p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:#3c4a3e">Ürünlerle ilgili sorunuz varsa bu e-postaya yanıt verebilir${MZ.tel ? ` ya da <a href="tel:${hs(String(MZ.tel).replace(/\s/g, ''))}" style="color:#1f6b3a;font-weight:bold">${hs(MZ.tel)}</a> numarasından bize ulaşabilir` : ''}siniz.</p>
+<p style="margin:14px 0 0;font-size:12px;line-height:1.5;color:#8a948d">Bağlantı 60 gün geçerlidir. Fiyat ve stok bilgisi sipariş anında güncellenir.</p>`;
+    const r = await pazarlamaEpostasi(env, { kime: t.eposta, konu: (ad0 ? ad0 + ', s' : 'S') + 'epetinizdeki ürünler sizi bekliyor', govde, alt: elle ? '' : `Bu e-postayı ticari ileti onayı verdiğiniz için aldınız. <a href="${await ayrilmaBaglantisi(env, t.eposta)}" style="color:#66725f">Listeden ayrıl</a><br>` });
+    t.eposta_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null }; iletisimEkle(t, { kanal: 'eposta', ok: !!r.ok, hata: r.hata || null, kime: t.eposta, konu: (ad0 ? ad0 + ', s' : 'S') + 'epetinizdeki ürünler sizi bekliyor', govde: govde.slice(0, 12000), elle: !!elle });
   }
   await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL });
   const d = kanal === 'sms' ? t.sms_durum : t.eposta_durum; return d.ok ? { ok: true } : { ok: false, hata: d.hata };
@@ -155,14 +176,14 @@ export async function terkOtomatik(env, ayar) {
 
 // Panel: GET /abandoned-carts → { data: [...], ozet: { ay: { terk, kurtarilan, oran, ciro, urun } } }
 // GET /abandoned-carts/:sid (ayrıntı + kurtarma bağlantısı + izinler), POST /abandoned-carts/:sid/email|sms
-export async function terkApi(req, env, p, j) {
+export async function terkApi(req, env, p, j, BASE) {
   const md = p.match(/^\/abandoned-carts\/([a-z0-9]{8,40})(\/(email|sms|whatsapp|not))?$/);
   if (md) { const t = await env.SIPARIS.get('terk:' + md[1], 'json'); if (!t) return j({ hata: 'Sepet bulunamadı.' }, 404);
     if (md[3] === 'not' && req.method === 'POST') { let v = {}; try { v = await req.json(); } catch (e) {} const m = String(v.metin || '').replace(/[\u0000-\u0008<>]/g, '').trim().slice(0, 1000); if (!m) return j({ hata: 'Yorum yazın.' }, 422);
       t.yorumlar = [{ t: new Date().toISOString(), metin: m, kim: temiz(v.kim, 60) || 'Personel' }, ...(t.yorumlar || [])].slice(0, 100); await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); return j({ data: t.yorumlar }); }
     if (md[3] === 'whatsapp' && req.method === 'POST') { let v = {}; try { v = await req.json(); } catch (e) {} // panelden WhatsApp açıldı: mesaj metni kayda geçer
       iletisimEkle(t, { kanal: 'whatsapp', ok: true, kime: t.tel, metin: String(v.metin || '').slice(0, 2000), elle: true }); t.wa_durum = { t: new Date().toISOString(), ok: true }; await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); return j({ data: { kaydedildi: true } }); }
-    if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta', true); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
+    if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta', true, BASE); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
     if (req.method === 'GET') { const link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t)), iz = await izinler(env, t.eposta, t.tel), uye = !!(await env.SIPARIS.get('uye:' + String(t.eposta || '').toLowerCase()));
       const durum = t.durum === 'acik' ? (Date.now() - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
       return j({ data: { ...t, durum, link, izin: iz, uye } }); }

@@ -74,7 +74,18 @@ class Hat {
   }
 }
 
-async function smtpGonder(a, { kime, konu, html, metin, yanit }) {
+// Geçici bağlantı kopmalarında (ör. "Stream was cancelled", bağlantı sıfırlandı, zaman aşımı) ileti henüz gönderilmediyse 3 kez denenir
+async function smtpGonder(a, x) {
+  let son;
+  for (let n = 0; n < 3; n++) { const D = { veri: false };
+    try { return await smtpDene(a, x, D); } catch (e) { son = e; const m = String(e && e.message || e);
+      if (D.veri || !/stream|cancel|reset|closed|kapattı|network|socket|yanıt vermedi|timed? ?out|EOF|aborted|bağlanılamadı/i.test(m) || /SMTP (giriş|kullanıcı|MAIL|RCPT|karşılama)|certificate|STARTTLS desteklemiyor/i.test(m)) break;
+      await new Promise((ok) => setTimeout(ok, n ? 4000 : 1500)); } }
+  const m = String(son && son.message || son);
+  if (/stream was cancelled|cancel|reset/i.test(m)) throw new Error('E-posta sunucusuyla bağlantı koptu (3 deneme). Sunucu geçici olarak yanıt vermemiş olabilir; tekrar deneyin. Sürerse cPanel e-posta sunucusunun saatlik gönderim sınırını kontrol edin.');
+  throw son;
+}
+async function smtpDene(a, { kime, konu, html, metin, yanit }, D) {
   const port = +a.port || 465, ssl = a.guvenlik ? a.guvenlik === 'ssl' : port === 465, duz = a.guvenlik === 'yok'; // 'yok' yalnız yerel testte (API bu değeri kabul etmez)
   if (port === 25) throw new Error('25 numaralı port Cloudflare tarafından kapalı; 465 (SSL) ya da 587 (STARTTLS) kullanın');
   const gonderen = temiz(a.gonderen || a.kullanici), alici = temiz(kime);
@@ -103,7 +114,7 @@ async function smtpGonder(a, { kime, konu, html, metin, yanit }) {
     else { await h.komut('AUTH LOGIN', [334]); await h.komut(b64(a.kullanici), [334], 'kullanıcı adı'); await h.komut(b64(a.sifre), [235], 'giriş (kullanıcı adı ya da şifre)'); }
     await h.komut(`MAIL FROM:<${gonderen}>`, [250]);
     await h.komut(`RCPT TO:<${alici}>`, [250, 251]);
-    await h.komut('DATA', [354]);
+    D.veri = true; await h.komut('DATA', [354]); // bu noktadan sonra ileti sunucuya geçmiş olabilir: tekrar denenmez (çift e-posta olmasın)
     await h.yaz(ileti); await h.komut('.', [250], 'ileti');
     try { await h.yaz('QUIT\r\n'); } catch (e) {}
   })();
