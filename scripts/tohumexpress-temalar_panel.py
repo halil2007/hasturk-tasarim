@@ -71,6 +71,7 @@ CSS = """<style>/* TEMALAR_PANEL2 */
 .tlT.on{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .tlRk{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;height:64px}
 .tlPv{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f1f5f9;border-bottom:1px solid var(--line,#e5e7eb)}.tlPvF{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.tlYak{font-size:12.5px;color:#64748b;background:#f8fafc;border:1px dashed var(--line,#e5e7eb);border-radius:10px;padding:9px 12px;line-height:1.45}
 .tlPvY{display:grid;grid-template-rows:auto 1fr;background:#f8fafc}.tlPvY .tlRk{height:44px}.tlPvY span{align-self:center;padding:0 18px;color:#64748b;font-size:13px;line-height:1.5;text-align:center}.tlRk i{display:block}
 .tlTi{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tlTi h4{margin:0;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -118,7 +119,7 @@ JS = r"""
     const adG = !t.aktif && t.durum !== 'secilebilir' ? ({ tohum: 'Tohum ve Bahçe', pompa: 'Teknik Ekipman' }[t.id] || t.ad) : t.ad; // başka sitenin teması: marka adı değil tema adı
     const pvSrc = t.aktif ? '/?tl=1' : t.durum === 'secilebilir' ? '/?tema-onizle=' + encodeURIComponent(t.id) : '';
     const pv = pvSrc ? `<div class="tlPv"><iframe class="tlPvF" loading="lazy" tabindex="-1" aria-hidden="true" title="${esc(adG)} önizlemesi" src="${pvSrc}"></iframe></div>` : `<div class="tlPv tlPvY"><div class="tlRk">${t.renkler.map((r) => `<i style="background:${esc(r)}"></i>`).join('')}</div><span>Bu tema bu sitede seçilebilir olduğunda canlı önizlemesi burada görünür.</span></div>`;
-    const kullan = !t.aktif && t.durum === 'secilebilir' ? `<button type="button" class="btn pri" data-kullan="${esc(t.id)}">Bu temayı kullan</button>` : '';
+    const kullan = !t.aktif && t.durum === 'secilebilir' ? `<button type="button" class="btn pri" data-kullan="${esc(t.id)}">Bu temayı kullan</button>` : t.aktif ? '<a class="btn pri" href="#tema">Temayı düzenle</a><a class="btn" href="/" target="_blank" rel="noopener">Siteyi gör ↗</a>' : '<span class="tlYak">Bu sitede seçilebilir olduğunda buradan etkinleştirebilirsiniz.</span>';
     const on = onay === t.id ? `<div class="tlOn2"><p class="tlUyari"><b>${esc(t.ad)}</b> etkinleştirilecek. Siteniz bu temayla görünür; ürünleriniz, siparişleriniz ve ayarlarınız değişmez. Dilediğiniz an geri alabilirsiniz.</p>
       ${t.gerekli.map((u) => `<label><input type="checkbox" checked disabled> ${esc(u.ad)} <small>(gerekli${u.acik ? ', zaten açık' : '; kurulur ve açılır'})</small></label>`).join('')}
       ${t.onerilen.map((u) => `<label><input type="checkbox" data-oneri="${esc(u.key)}" ${u.acik ? 'checked disabled' : 'checked'}> ${esc(u.ad)} <small>(önerilen${u.acik ? ', zaten açık' : ''})</small></label>`).join('')}

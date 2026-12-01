@@ -176,6 +176,73 @@ STIL = ('<style id="mtStil">'
         '@media (max-width:860px){.mtLogo b{font-size:18px}.mt-ub{display:none}}'
         '</style>')
 
+
+# ---------- son katman (tasarım denetimi düzeltmeleri): tüm matbaa sayfalarında ----------
+# Renk: TE/İP'den kalan yeşil tonlar matbaa paletine çevrilir (yalnız matbaa kopyasında; diğer sitelere dokunmaz)
+HEX = [('#1f6b3a', '#1F6FEB'), ('#1d6b34', '#1F6FEB'), ('#93ad93', '#98A2B3'), ('#163a24', '#16202E'), ('#f1f3ef', '#F2F4F7'), ('#f0f2ef', '#EEF1F5'),
+       ('#eef1ec', '#EEF1F5'), ('#f7f9f6', '#F7F8FA'), ('#384239', '#344054'), ('#17201a', '#16202E'), ('#dfe5dc', '#E3E8EF'), ('#dfe3de', '#E3E8EF'),
+       ('#dfe4dd', '#E3E8EF'), ('#e4e8e3', '#E3E8EF'), ('#5b6660', '#5B6678'), ('#6b7a6e', '#667085'), ('#5f6b62', '#5B6678'), ('#cfdcc6', '#C7D7F5'), ('#3b4a3c', '#344054'),
+       ('#eef7f0', '#E8F0FE'), ('#f3faf5', '#F2F6FE'), ('#f1f4ef', '#F2F4F7'), ('#1f3b2a', '#16202E'),
+       ('rgba(17,32,22,.55)', 'rgba(16,24,40,.55)'), ('rgba(6,30,14,.82)', 'rgba(16,24,40,.82)'), ('rgba(6,30,14,.15)', 'rgba(16,24,40,.15)'), ('rgba(16,40,24,.14)', 'rgba(16,24,40,.14)'),
+       ('rgba(16, 40, 22, .12)', 'rgba(16,24,40,.12)'), ('rgba(15,66,32,.16)', 'rgba(22,32,46,.16)'), ('rgba(15,66,32,.07)', 'rgba(22,32,46,.07)'), ('rgba(111,174,60,.28)', 'rgba(31,111,235,.22)'),
+       ('rgba(10, 20, 12, .45)', 'rgba(16,24,40,.45)'), ('rgba(10,30,16,.45)', 'rgba(16,24,40,.45)'), ('rgba(23,32,26,.08)', 'rgba(16,24,40,.08)')]
+SON_CSS = ('<style id="mtSon">'
+    # kapalı çekmeceler kenara gölge bırakmasın
+    '.mmenu .pan{box-shadow:none!important;visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s!important}.mmenu.on .pan{box-shadow:8px 0 30px rgba(16,24,40,.14)!important;visibility:visible;transition:transform .25s ease,visibility 0s!important}'
+    '.drawer{box-shadow:none!important;visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s!important}body.dopen .drawer{box-shadow:-20px 0 40px rgba(16,24,40,.14)!important;visibility:visible;transition:transform .3s ease,visibility 0s!important}'
+    # marka/örnek etiketleri nötr; çerez bandı tema renginde ve 44px
+    '.info .brand,.br2,.card .br{color:var(--muted)!important}'
+    '#teCerez .tc-ic{border-color:var(--line)!important;color:#344054!important}#teCerez a{color:var(--g)!important}#teCerez button{height:44px!important;min-width:44px;border-color:var(--g)!important;color:var(--g)!important;border-radius:10px!important}#teCerez .tc-k{background:var(--g)!important;color:#fff!important}'
+    # kenar boşlukları ve hizalar
+    '.hk{padding-left:24px!important;padding-right:24px!important}footer .fgrid{padding-left:24px!important;padding-right:24px!important}'
+    '@media (max-width:860px){.hk,footer .fgrid{padding-left:16px!important;padding-right:16px!important}}'
+    # ürün sayfası
+    '.info h1{text-wrap:balance;font-size:clamp(26px,2.3vw,34px)!important;line-height:1.15!important}'
+    'body.mtBaski .pd>.buy .stock,body.mtBaski .info>.buy .stock,body.mtBaski .buy .ship{display:none!important}'
+    '.buy .minis{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.buy .minis>div{font-size:12.5px!important;color:var(--muted)!important;line-height:1.35}.buy .minis>div b{display:block;color:var(--g-dd);font-weight:700;font-size:13px}'
+    '@media (max-width:1099px){body.mtBaski .info>.buy{display:none!important}}'
+    '@media (max-width:860px){body.mtBaski .tabbar{display:none!important}body.mtBaski .stickybuy{bottom:0!important}}'
+    '.blk.about>div{min-width:0}.mtTab{margin:18px 0 0;min-width:0;max-width:100%}.mtTab [role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.mtTab [role=tablist]::-webkit-scrollbar{display:none}'
+    '.mtTab [role=tab]{flex:none;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);padding:12px 14px;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}'
+    '.mtTab [role=tab][aria-selected=true]{color:var(--g-dd);border-bottom-color:var(--g)}.mtTab [role=tabpanel]{padding:16px 0 0;color:#344054;font-size:15px;line-height:1.65}.mtTab [role=tabpanel] ol,.mtTab [role=tabpanel] ul{margin:0;padding-left:20px;display:grid;gap:6px}'
+    '.mtTab details{border-bottom:1px solid var(--line);padding:10px 0}.mtTab summary{cursor:pointer;font-weight:700;color:var(--g-dd);min-height:32px;display:flex;align-items:center}.mtTab details p{margin:6px 0 0}'
+    '#benzer.mtAz{grid-auto-flow:row!important;grid-template-columns:repeat(var(--n),minmax(0,240px))!important}'
+    # sepet: baskı kalemi
+    '.mtSec{margin-top:4px;font-size:12px;line-height:1.45;color:var(--muted);font-weight:400;min-width:0;overflow-wrap:anywhere;white-space:normal}.mtSec span+span::before{content:" · "}'
+    '.sug.mtBos,.near.mtBos{display:none!important}'
+    # kategori sayfası
+    '@media (min-width:861px){#flt{position:static!important;max-height:none!important;overflow:visible!important}}'
+    '@media (max-width:860px){.mt-agac li a{min-height:44px;display:flex;align-items:center}#flt label{min-height:44px}}'
+    # dokunma hedefleri
+    '.card .fav{width:44px!important;height:44px!important}.tbI{position:relative}.tbI::before{content:"";position:absolute;inset:-12px}'
+    'label:has(#tbKdv){min-height:44px;display:flex!important;align-items:center;gap:10px}'
+    '@media (max-width:860px){footer li a{display:inline-flex;align-items:center;min-height:40px}.rail{scroll-padding-inline:16px}}'
+    '</style>')
+SON_JS = r"""<script>/* MT_SON */(function(){
+var of=window.fetch;if(of){window.fetch=function(u,o){var s=String(u&&u.url||u||''),m=((o&&o.method)||'GET').toUpperCase();if(m==='GET'&&/\/api\/uye\/ben(\?|$)/.test(s)){return of('/api/uye/durum',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{giris:true}}).then(function(d){return d&&d.giris?of(u,o):new Response('{"hata":"Giriş yapılmadı."}',{status:401,headers:{'Content-Type':'application/json'}})})['catch'](function(){return of(u,o)})}return of.apply(this,arguments)}}
+var d=document,es=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var kis=function(){try{return JSON.parse(sessionStorage.getItem('teKis')||'{}')}catch(e){return {}}};
+function sepet(){var M=kis(),K=Object.keys(M).filter(function(k){return /~p/.test(k)&&M[k]&&M[k].o});if(K.length)d.querySelectorAll('.nm:not([data-mts])').forEach(function(n){var t=n.textContent;for(var i=0;i<K.length;i++){var x=M[K[i]],e=' ('+x.o+')';if(t.slice(-e.length)!==e)continue;n.dataset.mts=1;var ad=t.slice(0,t.length-e.length);if(n.tagName==='A'){n.textContent=ad}else n.textContent=ad;
+  var L=(x.l&&x.l.length?x.l:x.o.split(' · ').map(function(v){return ['',v]})).filter(function(r){return r[1]&&r[1]!=='Yok'||r[0]});var sc=d.createElement('div');sc.className='mtSec';sc.innerHTML=L.map(function(r){return '<span>'+(r[0]?es(r[0])+': ':'')+es(r[1])+'</span>'}).join('');n.insertAdjacentElement('afterend',sc);
+  var up=n.parentElement&&n.parentElement.querySelector('.up');if(up)up.textContent='1 iş'+(x.q?' · '+(+x.q).toLocaleString('tr-TR')+' '+(x.ba||'adet'):'');break}});
+ d.querySelectorAll('.sug').forEach(function(g){g.classList.toggle('mtBos',!g.querySelector('a,img,button'))});d.querySelectorAll('.near').forEach(function(g){var ng=g.querySelector('.ng');g.classList.toggle('mtBos',!!ng&&!ng.children.length)})}
+function urun(){var V=window.TE_BASKI;if(!V)return;d.body.classList.add('mtBaski');
+ var sb=d.querySelector('.side-box dl');if(sb&&!sb.dataset.mt){sb.dataset.mt=1;var MK=(window.MT_KADEME||{})[V.s];[].forEach.call(sb.querySelectorAll('dt'),function(dt){var dd=dt.nextElementSibling,t=dt.textContent.trim();if(!dd)return;
+  if(t==='Marka'&&/Örnek ürün/.test(dd.textContent)){dt.remove();dd.remove()}
+  else if(t==='Fiyat'){if(MK&&MK[1]!=null){dd.textContent=MK[0].toLocaleString('tr-TR')+' adet için '+(window.mtTl?mtTl(MK[1]):MK[1])+"'den başlar"}else{dt.remove();dd.remove()}}})}
+ var mi=d.querySelectorAll('.buy .minis>div');if(mi.length===2&&!mi[0].dataset.mt){mi[0].dataset.mt=1;mi[0].innerHTML='<b>Güvenli ödeme</b>3D Secure ile kart ve havale';mi[1].innerHTML='<b>Sorunuz mu var?</b>Dosya ve baskı desteği'}
+ var bz=d.getElementById('benzer');if(bz){var n=bz.children.length;bz.classList.toggle('mtAz',n>0&&n<5&&innerWidth>860);bz.style.setProperty('--n',n)}
+ var ab=d.querySelector('.blk.about > div'),ri=d.getElementById('rich');if(ab&&ri&&!d.querySelector('.mtTab')){var T=[['Ürün hakkında',null],['Sipariş süreci','<ol><li>Baskı tekniğini, ölçüyü, kâğıdı ve adedi seçin; fiyat ve kargo günü anında görünür.</li><li>Siparişinizi tamamlayıp ödemeyi yapın.</li><li>Baskı dosyanızı sipariş e-postasındaki bağlantıdan ya da Hesabım › Baskı işlerim bölümünden yükleyin; tasarım hizmeti seçtiyseniz tasarımınızı biz hazırlarız.</li><li>Dosyanız ölçü ve çözünürlük açısından kontrol edilir, onayınıza sunulur.</li><li>Onaydan sonra üretim başlar ve siparişiniz kargoya verilir.</li></ol>'],['Ödeme ve iade','<p>Kredi ve banka kartıyla (3D Secure) ya da havale/EFT ile ödeyebilirsiniz.</p><p>Size özel üretilen baskı ürünlerinde, Mesafeli Sözleşmeler Yönetmeliği gereği cayma hakkı kullanılamaz. Üretimden kaynaklanan bir sorunda koşullar <a href="/teslimat-ve-iade">Teslimat ve İade</a> sayfasında yer alır.</p>'],['Dosya hazırlama','<ul><li>Her kenardan 3 mm taşma payı bırakın.</li><li>Yazı ve önemli öğeleri kesim çizgisinden en az 3 mm içeride tutun.</li><li>Renk modu CMYK, çözünürlük en az 300 dpi olsun.</li><li>Yazı tiplerini eğriye çevirin ya da PDF içine gömün.</li></ul>'],['Sık sorulanlar','<details><summary>Tasarımım yoksa ne yapmalıyım?</summary><p>Seçeneklerde “Tasarım istiyorum”u işaretleyin; tasarımınızı hazırlayıp onayınıza sunarız.</p></details><details><summary>Dosyamı ne zaman yüklerim?</summary><p>Ödemeden sonra; sipariş e-postanızdaki bağlantıdan ya da Hesabım sayfasından.</p></details><details><summary>Listede olmayan adet ya da ölçü istiyorum.</summary><p><a href="/teklif-iste">Teklif isteyin</a>; size özel fiyat ve süre bildirelim.</p></details>']];
+  var w=d.createElement('div');w.className='mtTab';w.innerHTML='<div role="tablist" aria-label="Ürün bilgileri">'+T.map(function(t,i){return '<button type="button" role="tab" id="mtT'+i+'" aria-controls="mtP'+i+'" aria-selected="'+(i?'false':'true')+'" tabindex="'+(i?-1:0)+'">'+t[0]+'</button>'}).join('')+'</div>'+T.map(function(t,i){return '<div role="tabpanel" id="mtP'+i+'" aria-labelledby="mtT'+i+'"'+(i?' hidden':'')+'>'+(t[1]||'')+'</div>'}).join('');
+  ri.insertAdjacentElement('beforebegin',w);var p0=d.getElementById('mtP0');p0.appendChild(ri);var mb=d.getElementById('moreb');if(mb)p0.appendChild(mb);
+  var sec=function(i){[].forEach.call(w.querySelectorAll('[role=tab]'),function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;d.getElementById('mtP'+j).hidden=j!==i})};
+  w.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b)sec(+b.id.slice(3))});w.addEventListener('keydown',function(e){var b=e.target.closest('[role=tab]');if(!b)return;var i=+b.id.slice(3),n=T.length;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();i=(i+(e.key==='ArrowRight'?1:n-1))%n;sec(i);d.getElementById('mtT'+i).focus()}})}}
+function kategori(){var q=new URLSearchParams(location.search),k=q.get('k'),qq=q.get('q');if(d.getElementById('kH')&&!k&&!qq){var c=d.getElementById('kC');if(c&&c.textContent!=='Tüm ürünler')c.textContent='Tüm ürünler'}
+ if(!k){var fb=d.getElementById('fBox');if(fb)[].forEach.call(fb.children,function(g){var h=g.querySelector('b,h4,summary,.gh');if(h&&/^Alt kategori/.test(h.textContent.trim()))g.style.display='none'})}}
+var t=0,calis=function(){clearTimeout(t);t=setTimeout(function(){try{sepet()}catch(e){}try{urun()}catch(e){}try{kategori()}catch(e){}},60)};
+addEventListener('DOMContentLoaded',function(){calis();new MutationObserver(calis).observe(d.body,{childList:true,subtree:true})});
+})();</script>"""
+
 def donustur(h, f):
     # yazı tipi: başlıklar grotesk (Plus Jakarta Sans), gövde Inter
     h = h.replace('family=Fraunces:opsz,wght@9..144,600;9..144,700&', 'family=Plus+Jakarta+Sans:wght@600;700;800&').replace('Fraunces, Georgia, serif', '"Plus Jakarta Sans", Inter, system-ui, sans-serif')
@@ -211,6 +278,10 @@ def donustur(h, f):
     if f == 'ana-sayfa':
         h = re.sub(r'<title>[^<]*</title>', '<title>' + AD_YER + ': Kartvizit, Broşür, Etiket ve Promosyon Baskı</title>', h, count=1)
         h = re.sub(r'(<meta name="description" content=")[^"]*(")', r'\1Kartvizit, broşür, etiket, afiş, bayrak, promosyon ve tekstil baskı: ölçü, malzeme ve adet seçin, fiyatı ve kargo gününü sipariş öncesi görün.\2', h, count=1)
+    for x, y in HEX: h = h.replace(x, y).replace(x.upper(), y)
+    h = h.replace('</head>', SON_CSS + SON_JS + '</head>', 1)
+    BAS = {'sepet': 'Sepetim', 'odeme': 'Ödeme', 'hesabim': 'Hesabım', 'giris': 'Giriş yap', 'hakkimizda': 'Hakkımızda', 'iletisim': 'İletişim'}
+    if f in BAS: h = re.sub(r'<title>[^<]*</title>', '<title>' + BAS[f] + ' · ' + AD_YER + '</title>', h, count=1)
     for x, y in (('İlaçlama pompası', 'Baskı ürünü'), ('ilaçlama pompası', 'baskı ürünü'), ('İlaçlama Pompaları', 'Baskı ürünleri'), ('ilaçlama pompaları', 'baskı ürünleri'),
                  ('İlaçlama rehberi', 'Baskı rehberi'), ('İlaçlama Rehberi', 'Baskı Rehberi'), ('Pompaları incele', 'Ürünleri incele'), ('Pompa ara…', 'Ürün ara…')):
         h = h.replace(x, y)

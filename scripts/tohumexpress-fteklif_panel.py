@@ -26,7 +26,7 @@ degistir('<section id="v-ozel-tahsilat">', """<section id="v-fiyat-teklifleri"><
 CSS = """<style>/* FTEKLIF_PANEL */
 .fqBas{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:0 0 16px}.fqAcik{margin:0;color:#475569;font-size:14px;line-height:1.55;max-width:660px;flex:1 1 360px}.fqYeni h3{margin:0 0 14px;font-size:16px}
 .fqHata{padding:22px;display:grid;gap:8px;max-width:640px}.fqHata b{font-size:16px;color:#0f172a}.fqHata p{margin:0;color:#475569;font-size:14px}
-.fqIs .btn{justify-content:center;text-align:center;display:inline-flex;align-items:center}.fqIs .fqM:empty{display:none}.fqIs .fqM{margin:4px 0 0}.fqMu label:has([data-m="eposta"]){grid-column:1/-1}
+.fqIs .btn{justify-content:center;text-align:center;display:inline-flex;align-items:center}.fqIs .fqM:empty{display:none}.fqIs .fqM{margin:4px 0 0}.fqMu label:has([data-m="eposta"]),.fqMu label:has([data-m="tel"]){grid-column:1/-1}
 .fqNb{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#2563eb;color:#fff;font-size:11px;font-weight:700;margin-left:6px}
 .fqUB{display:flex;gap:8px;flex-wrap:wrap}.fqYeni{margin-bottom:14px}.fqUc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fqSek{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}.fqSek button{flex:none;border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:#334155}.fqSek button b{color:#64748b;font-weight:600;margin-left:2px}.fqSek button.on{background:#0f172a;color:#fff;border-color:#0f172a}.fqSek button.on b{color:#cbd5e1}
