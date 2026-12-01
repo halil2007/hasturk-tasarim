@@ -16,6 +16,14 @@ const EPOSTA = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 const oturum = (x) => (/^[a-z0-9]{8,40}$/i.test(String(x || '')) ? String(x).toLowerCase() : '');
 const epAnahtar = async (e) => 'terk-e:' + Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(e.toLowerCase()))).slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join('');
 
+const telNo = (t) => { const d = String(t || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : ''; };
+const telAnahtar = async (t) => 'terk-t:' + Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))).slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join('');
+// Aynı kişinin (e-posta ya da telefon) açık sepeti tek kayıtta tutulur: farklı oturum/cihazdan gelen sepet, o kaydı günceller
+async function acikHedef(env, sid, eposta, tel) {
+  const adaylar = [await env.SIPARIS.get(await epAnahtar(eposta))]; const tn = telNo(tel); if (tn) adaylar.push(await env.SIPARIS.get(await telAnahtar(tn)));
+  for (const s of adaylar) { if (!s || s === sid) continue; const t = await env.SIPARIS.get('terk:' + s, 'json'); if (t && t.durum === 'acik') return s; }
+  return sid;
+}
 // POST /api/sepet-iz { sid, eposta, ad, tel, kalemler: [[anahtar, adet], …] }
 export async function sepetIzle(req, env, BASE, j) {
   if (req.method !== 'POST' || !env.SIPARIS) return j({ hata: 'yöntem' }, 405);
@@ -30,13 +38,17 @@ export async function sepetIzle(req, env, BASE, j) {
     L.push({ anahtar: String(x[0]).slice(0, 200), ad: b.product_name + (b.variant_name ? ' – ' + b.variant_name : ''), adet: n, birim: b.price, slug: b.slug });
   }
   if (!L.length) return j({ ok: false });
-  const k = 'terk:' + sid, eski = (await env.SIPARIS.get(k, 'json')) || {}, simdi = new Date().toISOString();
+  const tel0 = temiz(v.tel, 20).replace(/[^\d+]/g, ''), oz = await env.SIPARIS.get('terk-s:' + sid), kendi = (await env.SIPARIS.get('terk:' + sid, 'json')) || null;
+  const hedef = oz || (kendi && kendi.durum !== 'acik' ? sid : await acikHedef(env, sid, eposta, tel0 || (kendi && kendi.tel)));
+  const k = 'terk:' + hedef, eski = (await env.SIPARIS.get(k, 'json')) || {}, simdi = new Date().toISOString();
   if (eski.durum === 'kurtarildi' || eski.durum === 'tamamlandi') return j({ ok: true });
+  if (hedef !== sid) { await env.SIPARIS.put('terk-s:' + sid, hedef, { expirationTtl: TTL }); // bu oturum artık birleşik sepete yazar
+    if (kendi && kendi.durum === 'acik') { await env.SIPARIS.delete('terk:' + sid); eski.ilk = [eski.ilk, kendi.ilk].filter(Boolean).sort()[0]; } }
   const a = v.adres && typeof v.adres === 'object' ? v.adres : {}, adres = { il: temiz(a.il, 40), ilce: temiz(a.ilce, 60), mahalle: temiz(a.mahalle, 80), adres: temiz(a.adres, 300) };
-  const kayit = { ...eski, sid, eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L, adres: adres.il || adres.adres ? adres : eski.adres || null, tckn: String(v.tckn || '').replace(/\D/g, '').slice(0, 11) || eski.tckn || '',
+  const kayit = { ...eski, sid: hedef, oturumlar: [...new Set([...(eski.oturumlar || [hedef]), sid])].slice(-20), eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L, adres: adres.il || adres.adres ? adres : eski.adres || null, tckn: String(v.tckn || '').replace(/\D/g, '').slice(0, 11) || eski.tckn || '',
     toplam: Math.round(L.reduce((t, x) => t + x.birim * x.adet, 0) * 100) / 100, ilk: eski.ilk || simdi, son: simdi, durum: 'acik' };
   await env.SIPARIS.put(k, JSON.stringify(kayit), { expirationTtl: TTL });
-  await env.SIPARIS.put(await epAnahtar(eposta), sid, { expirationTtl: TTL });
+  await env.SIPARIS.put(await epAnahtar(eposta), hedef, { expirationTtl: TTL }); if (telNo(kayit.tel)) await env.SIPARIS.put(await telAnahtar(telNo(kayit.tel)), hedef, { expirationTtl: TTL });
   return j({ ok: true });
 }
 
@@ -56,8 +68,8 @@ export async function kartBekleyen(env, o) {
 // Sipariş kaydında çağrılır: aynı oturumun ya da aynı e-postanın açık sepeti kapatılır
 export async function sepetSiparis(env, sid, eposta, siparis) {
   try {
-    const s1 = oturum(sid), s2 = eposta && EPOSTA.test(eposta) ? await env.SIPARIS.get(await epAnahtar(eposta)) : null;
-    for (const s of [...new Set([s1, s2].filter(Boolean))]) {
+    const s1 = oturum(sid), s2 = eposta && EPOSTA.test(eposta) ? await env.SIPARIS.get(await epAnahtar(eposta)) : null, s3 = s1 ? await env.SIPARIS.get('terk-s:' + s1) : null;
+    for (const s of [...new Set([s1, s2, s3].filter(Boolean))]) {
       const k = 'terk:' + s, t = await env.SIPARIS.get(k, 'json'); if (!t || t.durum !== 'acik') continue;
       const gec = Date.now() - Date.parse(t.son) > TERK_DK * 60000;
       t.durum = gec ? 'kurtarildi' : 'tamamlandi'; t.siparis = siparis.no; t.ciro = siparis.toplam; t.adet = (siparis.kalemler || []).reduce((x, y) => x + (+y.adet || 0), 0); t.kapanis = new Date().toISOString();
@@ -133,7 +145,10 @@ export async function terkApi(req, env, p, j) {
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'terk:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   const L = []; for (let i = 0; i < Math.min(ad.length, 900); i += 50) L.push(...(await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean)); const simdi = Date.now();
   const durum = (t) => t.durum === 'acik' ? (simdi - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
-  const data = L.map((t) => ({ ...t, durum: durum(t) })).filter((t) => t.durum !== 'tamamlandi').sort((a, b) => String(b.son).localeCompare(String(a.son)));
+  const ham = L.map((t) => ({ ...t, durum: durum(t) })).filter((t) => t.durum !== 'tamamlandi').sort((a, b) => String(b.son).localeCompare(String(a.son)));
+  const gor = new Map(), data = []; // en yeni kayıt kalır; aynı e-posta ya da telefonun daha eski açık sepetleri ona katılır
+  for (const t of ham) { if (t.durum === 'kurtarildi') { data.push(t); continue; } const ks = [String(t.eposta || '').toLowerCase(), telNo(t.tel) && 't' + telNo(t.tel)].filter(Boolean), v0 = ks.map((x) => gor.get(x)).find(Boolean);
+    if (v0) { v0.birlesen = (v0.birlesen || 1) + 1; if (String(t.ilk) < String(v0.ilk)) v0.ilk = t.ilk; ks.forEach((x) => gor.set(x, v0)); continue; } ks.forEach((x) => gor.set(x, t)); data.push(t); }
   const ay0 = new Date(); ay0.setDate(1); ay0.setHours(0, 0, 0, 0);
   const A = data.filter((t) => Date.parse(t.ilk) >= +ay0 && t.durum !== 'odemede'), K = A.filter((t) => t.durum === 'kurtarildi');
   const ozet = { terk: A.length, kurtarilan: K.length, oran: A.length ? Math.round(K.length / A.length * 1000) / 10 : 0, ciro: Math.round(K.reduce((s, t) => s + (+t.ciro || 0), 0) * 100) / 100, urun: K.reduce((s, t) => s + (+t.adet || 0), 0), bekleyen_tutar: Math.round(A.filter((t) => t.durum === 'terk').reduce((s, t) => s + (+t.toplam || 0), 0) * 100) / 100 };
