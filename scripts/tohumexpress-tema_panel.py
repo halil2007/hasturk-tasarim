@@ -137,7 +137,7 @@ JS = r"""
   const STIL = (yeni) => [['bg', 'renk', 'Arka plan rengi'], ...(yeni ? [['yazi', 'renk', 'Yazı rengi'], ['pad', 'secim', 'Üst-alt boşluk', [['yok', 'Yok'], ['az', 'Az'], ['orta', 'Orta'], ['cok', 'Çok']]], ['gen', 'secim', 'Genişlik', [['dar', 'Dar'], ['normal', 'Normal'], ['tam', 'Tam ekran']]]] : []), ['gm', 'onay', 'Telefonda gizle'], ['gd', 'onay', 'Masaüstünde gizle']];
   const KATS = [['fide', 'Fideler'], ['sebze', 'Sebze tohumları'], ['ata', 'Ata tohumları'], ['aroma', 'Aromatik'], ['cicek', 'Çiçek'], ['cim', 'Çim'], ['meyve', 'Meyve'], ['set', 'Setler'], ['toprak', 'Topraklar'], ['gubre', 'Gübreler'], ['yatak', 'Bahçe yatakları'], ['saksi', 'Saksılar'], ['ekipman', 'Ekipman'], ['hasere', 'Haşere']];
 
-  let D = null, T = null, sek = 'bolum', sel = null, form = null, cihaz = 'd', kayitZ = null, kayitV = 0, son = '', UR = {};
+  let bekleK = false, D = null, T = null, sek = 'bolum', sel = null, form = null, cihaz = 'd', kayitZ = null, kayitV = 0, son = '', UR = {};
   const yapi = (id) => (D.yapi || []).find((x) => x.id === id);
   const blok = (id) => T.bloklar.find((x) => x.id === id);
   const adi = (b) => b.id[0] === 'b' ? ((yapi(b.id) || {}).ad || b.id) : ((b.ayar && (b.ayar.baslik || b.ayar.metin)) ? String(b.ayar.baslik || b.ayar.metin).slice(0, 48) : (TUR[b.tur] || {}).ad || b.tur);
@@ -153,7 +153,7 @@ JS = r"""
   const olcu = () => { const c = $e('tmCer'), f = fr(); if (!c || !f) return; c.className = 'tmCer ' + cihaz; const W = c.clientWidth, H = c.clientHeight; const gen = cihaz === 'd' ? 1280 : cihaz === 't' ? 820 : 390;
     const k = cihaz === 'd' ? Math.min(1, W / gen) : Math.min(1, (W - 24) / gen); f.style.width = gen + 'px'; f.style.height = ((cihaz === 'd' ? H : H - 24) / k) + 'px'; f.style.transform = k < 1 ? `scale(${k})` : ''; f.style.marginLeft = cihaz === 'd' ? '0' : ''; c.style.justifyContent = cihaz === 'd' ? 'flex-start' : 'center'; if (k < 1 && cihaz !== 'd') { f.style.marginLeft = ((W - gen * k) / 2) + 'px'; c.style.justifyContent = 'flex-start'; } };
   const vurgula = (kaydir) => { try { fr().contentWindow.postMessage({ tema: 'vurgula', id: sel, kaydir }, location.origin); } catch (z) {} };
-  addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data || !e.data.tema || !T) return; if (e.data.tema === 'sec' && e.data.id && blok(e.data.id)) { sek = 'bolum'; sekCiz(); ac(e.data.id, false); } if (e.data.tema === 'hazir') vurgula(false); });
+  addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data || !e.data.tema || !T) return; if (e.data.tema === 'sec' && e.data.id && blok(e.data.id)) { sek = 'bolum'; sekCiz(); ac(e.data.id, false); } if (e.data.tema === 'hazir') { vurgula(bekleK); bekleK = false; } });
   addEventListener('resize', () => { if (location.hash === '#tema') olcu(); });
   // ---- sol: liste ----
   const sekCiz = () => document.querySelectorAll('#v-tema .tmSek button').forEach((b) => b.classList.toggle('on', b.dataset.sek === sek));
@@ -193,7 +193,7 @@ JS = r"""
   const semaHtml = (S, kok, nesne) => S.map(([k, tur, et, sec, kosul]) => { if (kosul && !kosul(nesne || {})) return '';
     if (tur === 'liste') { const L = (nesne && nesne[k]) || []; return `<h4>${E(et)}</h4>${L.map((o, i) => `<div class="tmOg"><div class="tmOgU"><b>${E(sec.ad)} ${i + 1}</b><button type="button" data-og="yuk" data-y="${kok}${k}" data-i="${i}" aria-label="Yukarı"${i ? '' : ' disabled'}>↑</button><button type="button" data-og="asa" data-y="${kok}${k}" data-i="${i}" aria-label="Aşağı"${i < L.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-og="sil" data-y="${kok}${k}" data-i="${i}" aria-label="Sil">×</button></div>${semaHtml(sec.alan, kok + k + '.' + i + '.', o)}</div>`).join('')}${L.length < sec.en ? `<button type="button" class="tmOgE" data-og="ekle" data-y="${kok}${k}">+ ${E(sec.ad)} ekle</button>` : ''}`; }
     return alanHtml(k, tur, et, sec, kok); }).join('');
-  const ac = (id, kaydir) => { const b = blok(id); if (!b) return; sel = id; T_SEC = b; form = id;
+  const ac = (id, kaydir) => { const b = blok(id); if (!b) return; sel = id; T_SEC = b; form = id; if (kaydir !== false) bekleK = true;
     let h = `<div class="tmFb"><button type="button" id="tmGeri2">← Bölümler</button><b>${E(adi(b))}</b></div><div class="tmF" id="tmF">`;
     if (b.id[0] === 'b') { const Y = yapi(b.id), A = (Y && Y.alanlar) || [];
       h += A.length ? '<h4>Metinler ve görseller</h4>' : '<p class="tmBil">Bu bölümün içeriği sayfadaki ürün ve takvim verisinden oluşur; sırasını değiştirebilir, gizleyebilir ya da arka planını değiştirebilirsiniz.</p>';
