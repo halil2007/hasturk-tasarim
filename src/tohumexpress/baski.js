@@ -3,10 +3,14 @@
 //     tatil:[YYYY-MM-DD], prova_metni, tasma_notu, teklif_baslik, teklif_metni }
 //    "baski-sablon" { <slug>: şablon }  şablon: { mod:'kademe'|'m2', kademeler:[{adet,fiyat}], m2:{fiyat,min_ucret,en_min,en_max,boy_min,boy_max,adet_max},
 //       secenekler:[{id,baslik,aciklama,zorunlu,degerler:[{ad,tip:'yuzde'|'birim'|'sabit'|'m2',deger}]}], dosya:'zorunlu'|'istege'|'yok',
-//       olcu:{en,boy} (cm, DPI uyarısı), sure_gun, acil, not_alani, birim_ad, aciklama }
+//       olcu:{en,boy} (cm, DPI uyarısı), sure_gun, acil, not_alani, birim_ad, aciklama,
+//       P1: kademeler[].fiyat null = fiyatı girilmemiş (satışa kapalı, teklif), secenekler[].kosul / degerler[].kosul {grupId:[değer]} (kural motoru),
+//       degerler[].gun (üretim iş günü), degerler[].uyari, degerler[].olcu [en,boy], fiyat_tablosu {gruplar:[grupId], satirlar:{'d1|d2':[{adet,fiyat}]}},
+//       akis 'sepette'|'once_odeme' (yoksa 'sepette' = eski davranış), tasarim {acik,tip:'sabit'|'yuzde',ucret,aciklama}, doviz 'USD'… (kur-uygulanan ile TL), kdv }
 //    "baski-dosya:<id>" (ikili dosya), "baski-dosya-m:<id>" { ad, boyut, tip, t, kaynak, no? }
 //    "baski-isler" [sipariş no], sipariş kaydında o.baski { durum, token, provalar:[{id,dosya,ad,not,t}], revizeler:[{t,not}], onay:{t,ip,ad}, ek_dosyalar, gecmis }
 //    "baski-teklifler" [{ id, ad, eposta, tel, urun, adet, olcu, aciklama, dosyalar, t, durum, yanit:{fiyat,not,link,t} }]
+//    P1 ayar: kesim_saat (TSİ, boş=eski davranış), kdv_gosterim 'dahil'|'haric', kdv_anahtar, kdv_orani, hatirlatma (dosya bekleyen işe 24 ve 72 saatte e-posta)
 // Sepet: kişiselleştirme altyapısı ("slug|seçenek~p<iz>", seçimler ödemede kisisel[anahtar].secim.baski); fiyat her zaman sunucuda yeniden hesaplanır.
 import { pazarlamaEpostasi, epostaDugme, ayarOku } from './eposta.js';
 import { uyeOturum } from './uye-api.js';
@@ -14,6 +18,9 @@ import { ipAgi } from './canli.js';
 import { guvenliMetin } from './temizlik.js';
 import { urunDisa, birimFiyat } from './katalog-api.js';
 import { BASKI_JS, BASKI_IS_SAYFA, TEKLIF_SAYFA } from './baski-site.js';
+import { baskiMotor, baskiDurum, baskiTeslim, baskiDosyaUyari } from './baski-cekirdek.js';
+import { HAZIR, hazirOzet } from './baski-hazir.js';
+export { HAZIR };
 
 const SITE = 'https://tohumexpress.com';
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
@@ -30,7 +37,7 @@ async function hiz(env, req, ad, n, sn = 3600, artis = 1) { const k = ad + ':' +
 
 export const BASKI_TANIM = {
   key: 'baski', ad: 'Baskı ve Promosyon Stüdyosu', kisa: 'Matbaa ve promosyon ürünlerinde seçenekli fiyat, dosya yükleme, prova onayı ve teklif.',
-  faydalar: ['Kâğıt, gramaj, baskı yüzü, selefon, baskı yeri ve tekniğine göre fiyat ürün sayfasında anında hesaplanır', 'Adet kademeleri (100, 250, 500…) ya da m² ile fiyatlandırma; özel ölçü sınırları', 'Müşteri baskı dosyasını yükler; düşük çözünürlük ve taşma payı için uyarı alır', 'Prova onayı: onaylanmayan iş baskıya girmez, onay zamanı ve kişisi kaydedilir', 'Standart dışı işler için teklif iste; tekliften ödeme linkiyle satış', 'Tahmini teslim tarihi, ücretli acil üretim ve tek tıkla tekrar sipariş'],
+  faydalar: ['Kâğıt, gramaj, baskı yüzü, selefon, baskı yeri ve tekniğine göre fiyat ürün sayfasında anında hesaplanır', '26 hazır ürün şablonu (kartvizit, broşür, sticker, bayrak, kupa, tekstil…): tek tıkla uygulayın, fiyatlarınızı girin', 'Seçenekler arası kurallar (ofset seçilince ebat daralır, yön seçilince renk belirlenir) ve kombinasyon fiyat tablosu (CSV ile yükle/indir)', 'Adet kademeleri (100, 250, 500…) ya da m² ile fiyatlandırma; özel ölçü sınırları', 'Müşteri baskı dosyasını yükler; düşük çözünürlük ve taşma payı için uyarı alır', 'Prova onayı: onaylanmayan iş baskıya girmez, onay zamanı ve kişisi kaydedilir', 'Standart dışı işler için teklif iste; tekliften ödeme linkiyle satış', 'Tahmini teslim tarihi, ücretli acil üretim ve tek tıkla tekrar sipariş'],
   ozellikler: [
     { k: 'yapilandirici', ad: 'Ürün yapılandırıcı', aciklama: 'Ürün sayfasında seçenekler, adet kademeleri ve anlık fiyat. Kapalıyken şablonlu ürünler normal ürün gibi satılır.', varsayilan: true },
     { k: 'dosya', ad: 'Dosya yükleme', aciklama: 'Müşteri sipariş verirken baskı dosyasını yükler; eksik dosya sonradan iş sayfasından tamamlanır.', varsayilan: true },
@@ -45,6 +52,7 @@ export const BASKI_TANIM = {
 export const VARS = {
   aktif: false, ozellik: { yapilandirici: true, dosya: true, prova: true, teklif: true, teslim: true, acil: true, tekrar: true },
   sure_gun: 3, acil_yuzde: 30, acil_gun: 1, dosya_max_mb: 20, tatil: [],
+  kesim_saat: null, kdv_gosterim: 'dahil', kdv_anahtar: false, kdv_orani: 20, hatirlatma: true,
   prova_metni: 'Provadaki yazım, renk, ölçü ve yerleşimi dikkatle kontrol ettim. Onayladığım prova baskıya gönderilir; onaydan sonra fark edilen hatalardan sorumluluğun bana ait olduğunu kabul ediyorum.',
   tasma_notu: 'Dosyanızda her kenardan 3 mm taşma payı bırakın; yazı ve önemli öğeleri kesim çizgisinden en az 3 mm içeride tutun. Renkler CMYK, çözünürlük en az 300 dpi olmalı.',
   teklif_baslik: 'Özel iş için teklif isteyin', teklif_metni: 'Ölçüsü, adedi ya da malzemesi listede olmayan işler için bilgileri yazın; size en kısa sürede fiyat teklifi gönderelim.',
@@ -61,92 +69,69 @@ export async function baskiAyar(env, taze) {
 const ozAcik = (A, k) => A.aktif && A.ozellik[k] !== false;
 async function sablonlar(env) { return (await env.SIPARIS.get('baski-sablon', 'json')) || {}; }
 
-// ---------- Hazır şablonlar ----------
-const D = (ad, tip, deger) => ({ ad, tip, deger });
-export const HAZIR = {
-  kartvizit: { ad: 'Kartvizit', s: { mod: 'kademe', birim_ad: 'adet', olcu: { en: 8.5, boy: 5.5 }, dosya: 'istege', acil: true, not_alani: true, aciklama: '85×55 mm kartvizit',
-    kademeler: [{ adet: 100, fiyat: 250 }, { adet: 250, fiyat: 350 }, { adet: 500, fiyat: 450 }, { adet: 1000, fiyat: 650 }],
-    secenekler: [{ id: 'kagit', baslik: 'Kâğıt', zorunlu: true, degerler: [D('350 gr mat kuşe', 'yuzde', 0), D('350 gr parlak kuşe', 'yuzde', 0), D('Tekstürlü özel kâğıt', 'yuzde', 40)] },
-      { id: 'yuz', baslik: 'Baskı yüzü', zorunlu: true, degerler: [D('Tek yüz (4+0)', 'yuzde', 0), D('Çift yüz (4+4)', 'yuzde', 35)] },
-      { id: 'selefon', baslik: 'Selefon', zorunlu: true, degerler: [D('Yok', 'sabit', 0), D('Mat selefon', 'yuzde', 15), D('Parlak selefon', 'yuzde', 15)] },
-      { id: 'kose', baslik: 'Köşe', zorunlu: false, degerler: [D('Düz köşe', 'sabit', 0), D('Yuvarlak köşe', 'sabit', 60)] }] } },
-  brosur: { ad: 'Broşür / El ilanı', s: { mod: 'kademe', birim_ad: 'adet', olcu: { en: 14.8, boy: 21 }, dosya: 'istege', acil: true, not_alani: true, aciklama: 'A5 el ilanı / broşür',
-    kademeler: [{ adet: 500, fiyat: 900 }, { adet: 1000, fiyat: 1300 }, { adet: 2500, fiyat: 2400 }, { adet: 5000, fiyat: 3900 }],
-    secenekler: [{ id: 'ebat', baslik: 'Ebat', zorunlu: true, degerler: [D('A5 (14,8×21 cm)', 'yuzde', 0), D('A4 (21×29,7 cm)', 'yuzde', 80)] },
-      { id: 'kagit', baslik: 'Kâğıt', zorunlu: true, degerler: [D('115 gr kuşe', 'yuzde', 0), D('170 gr kuşe', 'yuzde', 25)] },
-      { id: 'yuz', baslik: 'Baskı yüzü', zorunlu: true, degerler: [D('Tek yüz', 'yuzde', 0), D('Çift yüz', 'yuzde', 30)] },
-      { id: 'katlama', baslik: 'Katlama', zorunlu: false, degerler: [D('Katlamasız', 'sabit', 0), D('İki kırım', 'birim', 0.15), D('Üç kırım (zarf)', 'birim', 0.2)] }] } },
-  branda: { ad: 'Branda / Afiş (m²)', s: { mod: 'm2', birim_ad: 'adet', dosya: 'istege', acil: true, not_alani: true, aciklama: 'Özel ölçü dijital baskı',
-    m2: { fiyat: 180, min_ucret: 250, en_min: 20, en_max: 500, boy_min: 20, boy_max: 1000, adet_max: 50 }, kademeler: [],
-    secenekler: [{ id: 'malzeme', baslik: 'Malzeme', zorunlu: true, degerler: [D('Vinil branda', 'm2', 0), D('Mesh (delikli) branda', 'm2', 40), D('Kâğıt afiş', 'm2', -60)] },
-      { id: 'kenar', baslik: 'Kenar işlemi', zorunlu: true, degerler: [D('İşlemsiz', 'sabit', 0), D('Kuşgözü (köşelere)', 'birim', 20), D('Kenar dikiş + kuşgözü', 'm2', 35)] }] } },
-  promosyon: { ad: 'Logo baskılı promosyon ürünü', s: { mod: 'kademe', birim_ad: 'adet', dosya: 'zorunlu', acil: false, not_alani: true, aciklama: 'Kalem, kupa, çanta, tişört vb. logo baskısı',
-    kademeler: [{ adet: 50, fiyat: 1750 }, { adet: 100, fiyat: 3000 }, { adet: 250, fiyat: 6750 }, { adet: 500, fiyat: 12500 }],
-    secenekler: [{ id: 'yer', baslik: 'Baskı yeri', zorunlu: true, degerler: [D('Tek yer (ön)', 'birim', 0), D('İki yer (ön + arka)', 'birim', 8)] },
-      { id: 'teknik', baslik: 'Baskı tekniği', zorunlu: true, degerler: [D('Serigrafi', 'birim', 0), D('UV baskı', 'birim', 4), D('Lazer kazıma', 'birim', 6), D('Nakış', 'birim', 12)] },
-      { id: 'renk', baslik: 'Renk sayısı', zorunlu: true, degerler: [D('1 renk', 'birim', 0), D('2 renk', 'birim', 3), D('Tam renk', 'birim', 7)] },
-      { id: 'kalip', baslik: 'Kalıp / film', zorunlu: true, degerler: [D('İlk sipariş (kalıp ücreti)', 'sabit', 350), D('Tekrar sipariş (kalıp hazır)', 'sabit', 0)] }] } },
-};
+// ---------- Hazır şablonlar: baski-hazir.js ----------
+// Döviz şablonu: tutarlar dövizdir; kur uygulamasının son uyguladığı etkin kurla (kur-uygulanan) TL'ye çevrilir. Kur uygulaması kapalıysa ya da kur yoksa satılmaz.
+export async function baskiOran(env, sab) {
+  if (!sab || !sab.doviz) return 1;
+  try { const a = (await env.SIPARIS.get('app:kur', 'json')) || {}; if (!a.aktif) return null; const U = (await env.SIPARIS.get('kur-uygulanan', 'json')) || {}; const v = +(U.kurlar || {})[sab.doviz]; return v > 0 ? v : null; } catch (e) { return null; }
+}
 
 // ---------- Şablon doğrulama ----------
 export function sablonAl(v) {
-  const s = {}, H = (m) => ({ hata: m });
+  const s = {}, H = (m) => ({ hata: m }), fy = (x) => (x === '' || x == null || !(sayi(x) > 0) ? null : yuv(sayi(x)));
   s.mod = v.mod === 'm2' ? 'm2' : 'kademe';
   s.aciklama = metin(v.aciklama, 160); s.birim_ad = metin(v.birim_ad, 20) || 'adet';
-  s.kademeler = (Array.isArray(v.kademeler) ? v.kademeler : []).slice(0, 20).map((k) => ({ adet: Math.round(sayi(k.adet)), fiyat: yuv(sayi(k.fiyat)) })).filter((k) => k.adet > 0 && k.fiyat > 0);
+  s.kademeler = (Array.isArray(v.kademeler) ? v.kademeler : []).slice(0, 20).map((k) => ({ adet: Math.round(sayi(k.adet)), fiyat: fy(k.fiyat) })).filter((k) => k.adet > 0);
   s.kademeler = [...new Map(s.kademeler.map((k) => [k.adet, k])).values()].sort((a, b) => a.adet - b.adet);
-  if (s.mod === 'kademe' && !s.kademeler.length) return H('En az bir adet kademesi girin (ör. 100 adet – 250 TL).');
   if (s.mod === 'm2') { const m = v.m2 || {};
-    s.m2 = { fiyat: yuv(sayi(m.fiyat)), min_ucret: yuv(Math.max(0, sayi(m.min_ucret))), en_min: Math.max(1, sayi(m.en_min) || 10), en_max: Math.max(1, sayi(m.en_max) || 300), boy_min: Math.max(1, sayi(m.boy_min) || 10), boy_max: Math.max(1, sayi(m.boy_max) || 300), adet_max: Math.max(1, Math.min(1000, Math.round(sayi(m.adet_max)) || 50)) };
-    if (!(s.m2.fiyat > 0)) return H('m² fiyatını girin.'); if (s.m2.en_min > s.m2.en_max || s.m2.boy_min > s.m2.boy_max) return H('En az ölçü en çok ölçüden büyük olamaz.'); }
+    s.m2 = { fiyat: fy(m.fiyat), min_ucret: yuv(Math.max(0, sayi(m.min_ucret))), en_min: Math.max(1, sayi(m.en_min) || 10), en_max: Math.max(1, sayi(m.en_max) || 300), boy_min: Math.max(1, sayi(m.boy_min) || 10), boy_max: Math.max(1, sayi(m.boy_max) || 300), adet_max: Math.max(1, Math.min(1000, Math.round(sayi(m.adet_max)) || 50)) };
+    if (s.m2.en_min > s.m2.en_max || s.m2.boy_min > s.m2.boy_max) return H('En az ölçü en çok ölçüden büyük olamaz.'); }
   s.secenekler = (Array.isArray(v.secenekler) ? v.secenekler : []).slice(0, 20).map((g, i) => ({
-    id: String(g.id || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'g' + i + hex(2), baslik: metin(g.baslik, 60), aciklama: metin(g.aciklama, 160), zorunlu: g.zorunlu !== false,
-    degerler: (Array.isArray(g.degerler) ? g.degerler : []).slice(0, 40).map((d) => ({ ad: metin(d.ad, 60), tip: ['yuzde', 'birim', 'sabit', 'm2'].includes(d.tip) ? d.tip : 'sabit', deger: yuv(sayi(d.deger)) })).filter((d) => d.ad),
+    id: String(g.id || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'g' + i + hex(2), baslik: metin(g.baslik, 60), aciklama: metin(g.aciklama, 160), zorunlu: g.zorunlu !== false, _kosul: g.kosul,
+    degerler: (Array.isArray(g.degerler) ? g.degerler : []).slice(0, 40).map((d) => { const x = { ad: metin(d.ad, 60), tip: ['yuzde', 'birim', 'sabit', 'm2'].includes(d.tip) ? d.tip : 'sabit', deger: yuv(sayi(d.deger)) };
+      if (d.gun !== '' && d.gun != null && sayi(d.gun) >= 0) x.gun = Math.min(90, Math.round(sayi(d.gun))); const u = metin(d.uyari, 200).trim(); if (u) x.uyari = u;
+      if (Array.isArray(d.olcu) && sayi(d.olcu[0]) > 0 && sayi(d.olcu[1]) > 0) x.olcu = [yuv(sayi(d.olcu[0])), yuv(sayi(d.olcu[1]))]; if (d.kosul) x._kosul = d.kosul; return x; }).filter((d) => d.ad),
   })).filter((g) => g.baslik && g.degerler.length);
   if (new Set(s.secenekler.map((g) => g.id)).size !== s.secenekler.length) s.secenekler.forEach((g, i) => { g.id = g.id + '_' + i; });
   for (const g of s.secenekler) { if (new Set(g.degerler.map((d) => d.ad)).size !== g.degerler.length) return H(`“${g.baslik}” grubunda aynı adlı değer var.`);
     if (s.mod !== 'm2' && g.degerler.some((d) => d.tip === 'm2')) return H(`“${g.baslik}”: m² başına ek ücret yalnız m² ile fiyatlanan ürünlerde kullanılabilir.`);
     if (g.degerler.some((d) => d.tip === 'yuzde' && (d.deger < -90 || d.deger > 500))) return H(`“${g.baslik}”: yüzde ek ücret −90 ile 500 arasında olmalı.`); }
+  // Kurallar: yalnız var olan grup ve değerlere; kendine bağlı koşul olmaz
+  const GD = Object.fromEntries(s.secenekler.map((g) => [g.id, new Set(g.degerler.map((d) => d.ad))]));
+  const kos = (k, oz) => { if (!k || typeof k !== 'object') return null; const o = {}; for (const [gid, L] of Object.entries(k).slice(0, 6)) { if (gid === oz || !GD[gid] || !Array.isArray(L)) continue; const l = [...new Set(L.map((x) => metin(x, 60)).filter((x) => GD[gid].has(x)))].slice(0, 40); if (l.length) o[gid] = l; } return Object.keys(o).length ? o : null; };
+  for (const g of s.secenekler) { const k = kos(g._kosul, g.id); delete g._kosul; if (k) g.kosul = k; for (const d of g.degerler) { const kd = kos(d._kosul, g.id); delete d._kosul; if (kd) d.kosul = kd; } }
+  // Kombinasyon fiyat tablosu
+  const ft = v.fiyat_tablosu;
+  if (ft && Array.isArray(ft.gruplar) && ft.gruplar.length && s.mod !== 'm2') { const gr = [...new Set(ft.gruplar.map(String))].filter((x) => GD[x]).slice(0, 4);
+    if (gr.length) { const sat = {}; let n = 0;
+      for (const [an, L] of Object.entries(ft.satirlar || {})) { if (n >= 3000) break; const p = String(an).split('|'); if (p.length !== gr.length || p.some((x, i) => !GD[gr[i]].has(x))) continue;
+        const rows = [...new Map((Array.isArray(L) ? L : []).slice(0, 20).map((k) => ({ adet: Math.round(sayi(k.adet)), fiyat: fy(k.fiyat) })).filter((k) => k.adet > 0).map((k) => [k.adet, k])).values()].sort((a, b) => a.adet - b.adet);
+        if (rows.length) { sat[p.join('|')] = rows; n++; } }
+      if (n) s.fiyat_tablosu = { gruplar: gr, satirlar: sat }; } }
+  if (s.mod === 'kademe' && !s.kademeler.length && !s.fiyat_tablosu) return H('En az bir adet kademesi girin (ör. 100 adet – 250 TL) ya da fiyat tablosu oluşturun.');
   s.dosya = ['zorunlu', 'istege', 'yok'].includes(v.dosya) ? v.dosya : 'istege';
+  s.akis = v.akis === 'once_odeme' ? 'once_odeme' : 'sepette';
   const o = v.olcu || {}; s.olcu = sayi(o.en) > 0 && sayi(o.boy) > 0 ? { en: yuv(sayi(o.en)), boy: yuv(sayi(o.boy)) } : null;
   s.sure_gun = v.sure_gun === '' || v.sure_gun == null ? null : Math.max(0, Math.min(90, Math.round(sayi(v.sure_gun))));
   s.acil = !!v.acil; s.not_alani = v.not_alani !== false;
+  const t = v.tasarim || {}; s.tasarim = { acik: !!t.acik, tip: t.tip === 'yuzde' ? 'yuzde' : 'sabit', ucret: t.ucret === '' || t.ucret == null ? null : Math.max(0, yuv(sayi(t.ucret))), aciklama: metin(t.aciklama, 200) };
+  if (s.tasarim.acik && s.tasarim.ucret == null) return H('Tasarım hizmeti açıkken ücretini girin (ücretsizse 0 yazın).');
+  s.doviz = /^[A-Z]{3}$/.test(String(v.doviz || '')) && v.doviz !== 'TRY' ? String(v.doviz) : null;
+  s.kdv = v.kdv === '' || v.kdv == null ? null : Math.max(0, Math.min(30, Math.round(sayi(v.kdv))));
   return { s };
 }
+// Fiyatı girilmemiş yerler (panel uyarısı; satış bunlarda kapalıdır)
+export function fiyatsizlar(s) { const L = []; if (s.mod === 'm2') { if (!(s.m2 && s.m2.fiyat > 0)) L.push('m² fiyatı'); return L; }
+  if (s.fiyat_tablosu) { for (const [an, R] of Object.entries(s.fiyat_tablosu.satirlar)) for (const k of R) if (!(k.fiyat > 0)) L.push(an + ' · ' + k.adet); }
+  else for (const k of s.kademeler) if (!(k.fiyat > 0)) L.push(k.adet + ' ' + (s.birim_ad || 'adet')); return L; }
 
 // ---------- Fiyat (saf; sitede aynı algoritma çalışır, sunucu sonucu geçerlidir) ----------
-export function baskiFiyat(sab, A, sec) {
-  sec = sec && typeof sec === 'object' ? sec : {}; A = A || VARS; const O = A.ozellik || {};
-  let qty, base, alan = 0; const satir = [];
-  if (sab.mod === 'm2') {
-    const m = sab.m2, en = yuv(sayi(sec.en)), boy = yuv(sayi(sec.boy)); qty = Math.round(sayi(sec.adet)) || 1;
-    if (!(en >= m.en_min && en <= m.en_max)) return { hata: `En ${m.en_min}–${m.en_max} cm arasında olmalı.` };
-    if (!(boy >= m.boy_min && boy <= m.boy_max)) return { hata: `Boy ${m.boy_min}–${m.boy_max} cm arasında olmalı.` };
-    if (!(qty >= 1 && qty <= m.adet_max)) return { hata: `Adet 1–${m.adet_max} arasında olmalı.` };
-    alan = en * boy / 10000; base = Math.max(m.min_ucret || 0, alan * qty * m.fiyat);
-    satir.push({ baslik: 'Ölçü', deger: `${String(en).replace('.', ',')} × ${String(boy).replace('.', ',')} cm, ${qty} ${sab.birim_ad || 'adet'} (${(alan * qty).toFixed(2).replace('.', ',')} m²)`, fiyat: yuv(base) });
-  } else {
-    const k = (sab.kademeler || []).find((x) => x.adet === Math.round(sayi(sec.adet))); if (!k) return { hata: 'Lütfen listedeki adetlerden birini seçin.' };
-    qty = k.adet; base = k.fiyat; satir.push({ baslik: 'Adet', deger: qty.toLocaleString('tr-TR') + ' ' + (sab.birim_ad || 'adet'), fiyat: yuv(base) });
-  }
-  let ek = 0; const secim = {};
-  for (const g of sab.secenekler || []) {
-    const v = sec.secim && sec.secim[g.id]; if (v == null || v === '') { if (g.zorunlu !== false) return { hata: `“${g.baslik}” seçin.` }; continue; }
-    const d = g.degerler.find((x) => x.ad === String(v)); if (!d) return { hata: `“${g.baslik}” için geçersiz seçim.` };
-    const f = d.tip === 'yuzde' ? base * d.deger / 100 : d.tip === 'birim' ? d.deger * qty : d.tip === 'm2' ? d.deger * alan * qty : d.deger;
-    ek += f; secim[g.id] = d.ad; satir.push({ baslik: g.baslik, deger: d.ad, fiyat: yuv(f) });
-  }
-  let toplam = Math.max(0, base + ek); const acil = !!(A.aktif !== false && O.acil !== false && sab.acil && sec.acil);
-  if (acil) { const af = toplam * (+A.acil_yuzde || 0) / 100; toplam += af; satir.push({ baslik: 'Acil üretim', deger: 'Evet', fiyat: yuv(af) }); }
-  const not = sab.not_alani !== false ? metinCok(sec.not, 500).trim() : ''; if (not) satir.push({ baslik: 'Not', deger: not, fiyat: 0 });
-  toplam = yuv(toplam); if (!(toplam > 0)) return { hata: 'Bu seçimlerle fiyat hesaplanamadı.' };
-  const ozet = satir.filter((x) => x.baslik !== 'Not').map((x) => x.deger).join(' · ').slice(0, 300);
-  return { toplam, qty, alan, acil, secim, not, satir, ozet, birim: yuv(toplam / qty) };
+export function baskiFiyat(sab, A, sec, oran = 1) {
+  sec = sec && typeof sec === 'object' ? { ...sec } : {}; sec.not = metinCok(sec.not, 500).trim(); A = A || VARS;
+  return baskiMotor(sab, A, sec, oran);
 }
 // İş günü ekle (hafta sonu ve tatil atlanır)
-export function isGunu(gun, tatil, bas) { const d = new Date(bas || Date.now()); d.setUTCHours(12, 0, 0, 0); let n = Math.max(0, gun | 0); const T = new Set(tatil || []);
-  const tamam = () => { const w = d.getUTCDay(); return w !== 0 && w !== 6 && !T.has(d.toISOString().slice(0, 10)); };
-  while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (tamam()) n--; } while (!tamam()) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
+export function isGunu(gun, tatil, bas, kesim = null) { return baskiTeslim(gun, tatil, kesim, bas); }
 
 // Sipariş kaydı (siparis-api.js): '~' anahtarlı satırda kişiselleştirme seti yoksa çağrılır. b = birimFiyat(anahtar) (taban fiyat)
 export async function baskiHesapla(env, anahtar, secim, b) {
