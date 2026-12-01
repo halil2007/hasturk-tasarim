@@ -37,6 +37,13 @@ var uygula=function(A){if(!A)return;window.TE_ODEME=A;var q=function(s){return d
  if(A.not_alani===false){var nl=lab('not');gizle(nl);var na=q('[name=not]');if(na)na.value=''}
  if(A.kurumsal===false){var b=q('input[name=ft][value=b]');if(b){b.checked=true;b.dispatchEvent(new Event('change',{bubbles:true}))}var sg=b&&b.closest('.seg');gizle(sg)}
  if(A.fatura_adresi===false){var fk=q('#farkli');if(fk){fk.checked=false;fk.dispatchEvent(new Event('change',{bubbles:true}));gizle(fk.closest('label'));var fa=q('#faddr');gizle(fa)}}
+ // Mesafeli satış sözleşmesi onay kutusu: "onayli" seçilmişse işaretli gelir
+ if(A.sozlesme==='onayli'){var on=q('#onay');if(on&&!on.checked){on.checked=true;on.dispatchEvent(new Event('change',{bubbles:true}))}}
+ // Üyeliksiz alışveriş kapalıysa: giriş yapmamış ziyaretçi sipariş veremez (sunucu da reddeder)
+ if(A.uyeliksiz===false){fetch('/api/uye/ben',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.data)return;var s1=q('section.stp[data-k="1"] .sb');if(!s1||q('#uyeSart'))return;
+  var k=document.createElement('div');k.id='uyeSart';k.style.cssText='border:1.5px solid var(--g);background:var(--g-s,#f3faf5);border-radius:14px;padding:14px 16px;margin:0 0 14px;display:grid;gap:10px';
+  k.innerHTML='<b style="font-size:16px">Sipariş vermek için giriş yapın</b><span style="color:var(--muted);font-size:14px">Bu mağazada siparişler üye hesabıyla verilir. Giriş yaptıktan sonra bu sayfaya geri dönersiniz; sepetiniz korunur.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="/giris?don=/odeme" style="background:var(--g);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">Giriş yap</a><span style="align-self:center;color:var(--muted);font-size:13.5px">Hesabınız yoksa giriş sayfasından birkaç adımda üye olabilirsiniz.</span></div>';
+  s1.insertBefore(k,s1.firstChild);qa('.stp .nx').forEach(function(b){b.disabled=true;b.style.opacity='.5'});var pb=q('#payBtn');if(pb){pb.disabled=true;var o2=q('#onay');if(o2)o2.addEventListener('change',function(){pb.disabled=true})}})['catch'](function(){})}
  // Sipariş sonrası hızlı üyelik
  if(A.hizli_uyelik===false){var kap=function(){window.teHesapTeklif=function(){}};kap();addEventListener('load',kap)}
  // Kupon kutusu

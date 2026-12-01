@@ -6,7 +6,8 @@
 //   adres: { aktif, min, max, emoji, yasak }  — açık adres karakter kuralları
 //   kupon: { goster, gorunum: 'acik' | 'standart' }, hediye: { goster, ucret, not }, not_alani, kurumsal, fatura_adresi
 //   hizli_uyelik (sipariş sonrası hesap oluştur), eposta_dogrulama (girişte doğrulama şartı), iade_puan, sms_giris
-// Üyeliksiz alışveriş her zaman açıktır (mağaza kuralı): ayar olarak sunulmaz.
+//   uyeliksiz: true (varsayılan) — false ise sipariş için üye girişi şart (sunucu da reddeder)
+//   sozlesme: 'onaysiz' (varsayılan; müşteri işaretler) | 'onayli' (kutu işaretli gelir)
 import { cuzdanHareket } from './cuzdan.js';
 
 const KEY = 'odeme-ayar';
@@ -17,6 +18,7 @@ export const VARS = {
   hediye: { goster: false, ucret: 0, not: true },
   not_alani: true, kurumsal: true, fatura_adresi: true,
   hizli_uyelik: true, eposta_dogrulama: false, iade_puan: false, sms_giris: true,
+  uyeliksiz: true, sozlesme: 'onaysiz',
 };
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
 const birles = (v) => { const r = { ...VARS, ...(v || {}) }; for (const k of ['adres', 'kupon', 'hediye']) r[k] = { ...VARS[k], ...((v || {})[k] || {}) }; return r; };
@@ -37,11 +39,12 @@ export function ayarTemizle(v, eski) {
   Y.adres = { aktif: evet(ad.aktif, E.adres.aktif), min: Math.min(min, max), max, emoji: evet(ad.emoji, E.adres.emoji), yasak: String(ad.yasak ?? E.adres.yasak).replace(/[\s\u0000-\u001f]/g, '').slice(0, 40) };
   const ku = a.kupon || {}; Y.kupon = { goster: evet(ku.goster, E.kupon.goster), gorunum: sec(ku.gorunum, ['acik', 'standart'], E.kupon.gorunum) };
   const hd = a.hediye || {}; Y.hediye = { goster: evet(hd.goster, E.hediye.goster), ucret: Math.max(0, Math.min(10000, yuv(String(hd.ucret ?? E.hediye.ucret).replace(',', '.')))), not: evet(hd.not, E.hediye.not) };
-  for (const k of ['not_alani', 'kurumsal', 'fatura_adresi', 'hizli_uyelik', 'eposta_dogrulama', 'iade_puan', 'sms_giris']) Y[k] = evet(a[k], E[k]);
+  for (const k of ['not_alani', 'kurumsal', 'fatura_adresi', 'hizli_uyelik', 'eposta_dogrulama', 'iade_puan', 'sms_giris', 'uyeliksiz']) Y[k] = evet(a[k], E[k]);
+  Y.sozlesme = sec(a.sozlesme, ['onaysiz', 'onayli'], E.sozlesme);
   return Y;
 }
 // Ödeme sayfasına gönderilen hafif ayar (kişisel veri yok)
-export function istemciAyar(A) { return { tckn: A.tckn, tel: A.tel, posta: A.posta, adres: A.adres, kupon: A.kupon, hediye: A.hediye, not_alani: A.not_alani, kurumsal: A.kurumsal, fatura_adresi: A.fatura_adresi, hizli_uyelik: A.hizli_uyelik }; }
+export function istemciAyar(A) { return { tckn: A.tckn, tel: A.tel, posta: A.posta, adres: A.adres, kupon: A.kupon, hediye: A.hediye, not_alani: A.not_alani, kurumsal: A.kurumsal, fatura_adresi: A.fatura_adresi, hizli_uyelik: A.hizli_uyelik, uyeliksiz: A.uyeliksiz, sozlesme: A.sozlesme }; }
 export async function odemeKatman(env) { const A = await odemeAyar(env); return '<script>window.TE_ODEME=' + JSON.stringify(istemciAyar(A)).replace(/</g, '\\u003c') + '</script>'; }
 
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}]/u;
@@ -54,9 +57,11 @@ export function adresHata(A, s) {
   return null;
 }
 // Sipariş doğrulama ve düzeltme: siparis-api.js siparisKaydet içinde, ilk kontrollerden ÖNCE çağrılır (v'yi yerinde düzeltir).
-// Dönüş: { hata } ya da { hediye: { ucret, not } | null }
-export function odemeDogrula(A, v) {
+// uye: siparişi veren üyenin oturumu (uyeOturum) — üyeliksiz alışveriş kapalıysa gerekir.
+// Dönüş: { hata, giris? } ya da { hediye: { ucret, not } | null }
+export function odemeDogrula(A, v, uye) {
   if (!v || typeof v !== 'object') return { hata: 'biçim' };
+  if (A.uyeliksiz === false && !uye) return { hata: 'Sipariş vermek için giriş yapın ya da üye olun.', giris: true };
   const m = (v.musteri = v.musteri && typeof v.musteri === 'object' ? v.musteri : {}), t = v.teslimat && typeof v.teslimat === 'object' ? v.teslimat : {};
   const rakam = (x) => String(x || '').replace(/\D/g, '');
   // İletişim telefonu isteğe bağlıysa ve boşsa teslimattaki alıcı telefonu kullanılır (kargo için o her zaman zorunlu)
