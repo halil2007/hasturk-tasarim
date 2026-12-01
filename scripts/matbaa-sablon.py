@@ -10,6 +10,7 @@
 #
 #   python3 scripts/matbaa-sablon.py --olc     # sayfa boyutlarını yazdırır
 import html as H, importlib.util, io, base64, json, os, re, sys
+from urllib.parse import quote
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ON = '/~matbaa'
@@ -20,17 +21,14 @@ def _ip():
     spec = importlib.util.spec_from_file_location('ip_matbaa', os.path.join(KOK, 'scripts', 'ilaclamapompasi-yayinla.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
-GRUP = [('Kartvizit', 'kartvizit', 'Standart, kabartma lak, yaldız ve özel kesim kartlar.'),
-        ('Broşür ve El İlanı', 'brosur', 'Tek sayfa, iki ve üç kırımlı broşürler, el ilanları ve kataloglar.'),
-        ('Etiket ve Sticker', 'sticker', 'Rulo etiket, kuşe, şeffaf ve kraft etiketler.'),
-        ('Afiş ve Poster', 'afis', 'İç ve dış mekân afiş ve poster baskıları.'),
-        ('Bayrak ve Branda', 'bayrak', 'Masa, gönder ve yelken bayrak; vinil branda.'),
-        ('Promosyon', 'promosyon', 'Kupa, kalem, ajanda, takvim ve anahtarlık.'),
-        ('Tekstil Baskı', 'tekstil', 'Tişört, sweatshirt, şapka ve önlük baskısı.'),
-        ('Ambalaj ve Kutu', 'ambalaj', 'Kutu, çanta, kargo etiketi ve teşekkür kartı.')]
-ARAMA = {'Kartvizit': 'Kartvizit', 'Broşür ve El İlanı': 'Broşür', 'Etiket ve Sticker': 'Etiket', 'Reklam Ürünleri': 'Afiş', 'Afiş ve Poster': 'Afiş', 'Bayrak ve Branda': 'Bayrak',
-         'Promosyon': 'Kupa', 'Tekstil Baskı': 'Tişört', 'Ambalaj ve Kutu': 'Kutu'}
-LINK = lambda ad: '/kategori?q=' + ARAMA.get(ad, ad).replace(' ', '%20')
+# Kategori ağacı (veri/matbaa/kategoriler.json): menü, alt bilgi, ana sayfa grupları ve kategori sayfası aynı ağaçtan
+AGAC = [a for a in json.load(open(os.path.join(KOK, 'veri', 'matbaa', 'kategoriler.json'), encoding='utf-8'))['agac'] if a.get('menude', True)]
+KLINK = lambda a, b=None: '/kategori?k=' + a['slug'] + ('&alt=' + quote(b['ad']) if b else '')
+GRUP = [(a['ad'], a['slug'], a.get('kisa', '')) for a in AGAC]
+ARAMA = {}
+LINK = lambda ad: next((KLINK(a) for a in AGAC if a['ad'] == ad), '/kategori')
+# kategori sayfası için ad ve açıklamalar (KATL), alt kategori adları
+MT_KAT = {a['slug']: [a['ad'], a.get('kisa', ''), [b['ad'] for b in a.get('alt', [])]] for a in AGAC}
 
 # Özgün palet (matbaa-analiz.md 6.3): TE değişkenleri → matbaa değerleri
 RENK = {'--g: #1d6b34': '--g: #1F6FEB', '--g-d: #0f4220': '--g-d: #1557C0', '--g-dd: #0a2e16': '--g-dd: #16202E', '--g-l: #6fae3c': '--g-l: #12A15A',
@@ -56,25 +54,18 @@ METIN = [
     ('>Ekim rehberi<', '>Baskı rehberi<'), (' | Sebze, Çiçek ve Ata Tohumları', ' | Matbaa, Reklam ve Promosyon Baskı'),
 ]
 
-MEGA = [('Kartvizit', ['Standart kartvizit', 'Kabartma lak kartvizit', 'Kraft kartvizit', 'Şeffaf kartvizit', 'Oval kesim kartvizit', 'Katlamalı kartvizit']),
-        ('Broşür ve El İlanı', ['El ilanı', 'İki kırımlı broşür', 'Üç kırımlı broşür', 'Katalog', 'Menü', 'Davetiye']),
-        ('Etiket ve Sticker', ['Kuşe etiket', 'Şeffaf etiket', 'Kraft etiket', 'Rulo etiket', 'Kavanoz etiketi', 'Kargo etiketi']),
-        ('Reklam Ürünleri', ['Afiş', 'Poster', 'Masa bayrağı', 'Gönder bayrağı', 'Yelken bayrak', 'Vinil branda', 'Roll-up']),
-        ('Promosyon', ['Kupa', 'Kalem', 'Ajanda', 'Takvim', 'Anahtarlık', 'Magnet']),
-        ('Tekstil Baskı', ['Tişört', 'Sweatshirt', 'Şapka', 'Önlük', 'Bez çanta']),
-        ('Ambalaj ve Kutu', ['Karton kutu', 'Karton çanta', 'Kargo poşeti', 'Teşekkür kartı', 'Islak mendil'])]
-Q = lambda t: '/kategori?q=' + t.replace(' ', '%20')
+NAV = ['kartvizitler', 'el-ilani-brosur', 'sticker-etiket', 'promosyon', 'tekstil', 'buyuk-format', 'ambalaj']  # menü satırındaki kısayollar
 OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 YAN = ('<div class="mcs"><span class="mt">Size özel</span><p class="mt-mp">Listede olmayan ölçü, adet ya da malzeme için ihtiyacınızı yazın; fiyat ve süre bildirelim.</p>'
        '<a class="mtum" href="/teklif-iste">Teklif iste ›</a></div>')
 def menu_html():
-    def mega(bas, link, ul):
-        return f'<div class="mega"><div class="wrap mg"><div class="ms"><div class="mh"><b>{H.escape(bas)}</b><a href="{link}">Tümünü gör ›</a></div><ul>{ul}</ul></div>{YAN}</div></div>'
-    tum = ''.join(f'<li class="gb"><a href="{Q(ARAMA.get(g, g.split()[0]))}">{H.escape(g)}</a></li>' + ''.join(f'<li><a href="{Q(x)}">{H.escape(x)}</a></li>' for x in L) for g, L in MEGA)
-    li = f'<li class="md mt-tum"><a href="/kategori" class="mdl"><span class="mt-hb" aria-hidden="true">☰</span> Tüm Ürünler{OK}</a>' + mega('Tüm ürünler', '/kategori', tum).replace('<div class="ms">', '<div class="ms mt-ms4">') + '</li>'
-    for g, L in MEGA:
-        ln = Q(ARAMA.get(g, L[0]))
-        li += f'<li class="md"><a href="{ln}" class="mdl">{H.escape(g)}{OK}</a>' + mega(g, ln, ''.join(f'<li><a href="{Q(x)}">{H.escape(x)}</a></li>' for x in L)) + '</li>'
+    def mega(bas, link, ul, ms=''):
+        return f'<div class="mega"><div class="wrap mg"><div class="ms{ms}"><div class="mh"><b>{H.escape(bas)}</b><a href="{link}">Tümünü gör ›</a></div><ul>{ul}</ul></div>{YAN}</div></div>'
+    alt = lambda a: ''.join(f'<li><a href="{KLINK(a, b)}">{H.escape(b["ad"])}</a></li>' for b in a.get('alt', []))
+    tum = ''.join(f'<li class="gb"><a href="{KLINK(a)}">{H.escape(a["ad"])}</a></li>' + alt(a) for a in AGAC)
+    li = f'<li class="md mt-tum"><a href="/kategori" class="mdl"><span class="mt-hb" aria-hidden="true">☰</span> Tüm Ürünler{OK}</a>' + mega('Tüm ürünler', '/kategori', tum, ' mt-ms4') + '</li>'
+    for a in [x for k in NAV for x in AGAC if x['slug'] == k]:
+        li += f'<li class="md"><a href="{KLINK(a)}" class="mdl">{H.escape(a["ad"])}{OK}</a>' + mega(a['ad'], KLINK(a), alt(a)) + '</li>'
     li += '<li class="md hl"><a href="/teklif-iste" class="mdl">Teklif iste</a></li>'
     return '<nav class="ust-nav" aria-label="Kategoriler"><ul>' + li + '</ul></nav>'
 
