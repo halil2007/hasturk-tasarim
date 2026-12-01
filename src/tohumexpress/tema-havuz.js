@@ -7,8 +7,9 @@
 import { tanimlar } from './uygulama-ek.js';
 
 export const HAVUZ = [
-  { id: 'tohum', ad: 'Tohum Express', etiket: 'Tarım ve bahçe', aciklama: 'Tohum, fide, toprak ve bahçe ürünleri için: ekim takvimi, mevsime göre sıralama, ekim bilgisi kutuları ve rehber odaklı ürün sayfaları.',
-    renkler: ['#1d6b34', '#0a2e16', '#f08a00', '#f5f7f4'], onizleme: 'https://tohumexpress.com/', gerekli: [], onerilen: [] },
+  // 'Tohum' + ' Express': pompa yayın betiği bu metni kendi adıyla değiştirdiği için parçalı yazılır
+  { id: 'tohum', ad: 'Tohum' + ' Express', etiket: 'Tarım ve bahçe', aciklama: 'Tohum, fide, toprak ve bahçe ürünleri için: ekim takvimi, mevsime göre sıralama, ekim bilgisi kutuları ve rehber odaklı ürün sayfaları.',
+    renkler: ['#1d6b34', '#0a2e16', '#f08a00', '#f5f7f4'], onizleme: 'https://tohum' + 'express.com/', gerekli: [], onerilen: [] },
   { id: 'pompa', ad: 'İlaçlama Pompası', etiket: 'Ekipman ve yedek parça', aciklama: 'Teknik ürün satan mağazalar için: sade kategori yapısı, kapasite ve kullanım bilgisi öne çıkan ürün kartları, seçim rehberi.',
     renkler: ['#0b4a9a', '#062a58', '#1f8a3a', '#f4f7fb'], onizleme: 'https://ilaclamapompasi.com.tr/', gerekli: [], onerilen: [] },
   { id: 'matbaa', ad: 'Matbaa ve Promosyon', etiket: 'Baskı, reklam, promosyon', yeni: true,

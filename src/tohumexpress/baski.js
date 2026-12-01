@@ -18,7 +18,7 @@ import { ipAgi } from './canli.js';
 import { guvenliMetin } from './temizlik.js';
 import { urunDisa, birimFiyat } from './katalog-api.js';
 import { BASKI_JS, BASKI_IS_SAYFA, TEKLIF_SAYFA } from './baski-site.js';
-import { baskiMotor, baskiDurum, baskiTeslim, baskiDosyaUyari } from './baski-cekirdek.js';
+import { baskiMotor, baskiDurum, baskiKademeler, baskiTeslim, baskiDosyaUyari } from './baski-cekirdek.js';
 import { HAZIR, hazirOzet } from './baski-hazir.js';
 export { HAZIR };
 
@@ -332,7 +332,9 @@ export async function baskiPanel(req, env, p, j, BASE, katalog) {
   let m = p.match(/^\/apps\/print\/templates\/([a-z0-9-]{2,160})$/);
   if (m && req.method === 'DELETE') { const S = await sablonlar(env); delete S[m[1]]; await env.SIPARIS.put('baski-sablon', JSON.stringify(S)); return j({ data: { silindi: true } }); }
   if (p === '/apps/print/preview' && req.method === 'POST') { const r = sablonAl(v.sablon || {}); if (r.hata) return j({ hata: r.hata }, 422); const oran = await baskiOran(env, r.s); if (r.s.doviz && !oran) return j({ hata: 'Önizleme için ' + r.s.doviz + ' kuru yok: Kur endeksli fiyat uygulamasını açıp kuru çekin.' }, 422);
-    const f = baskiFiyat(r.s, { ...A, aktif: true }, v.secim || {}, oran || 1); return f.hata ? j({ hata: f.hata, fiyatsiz: f.fiyatsiz }, 422) : j({ data: { ...f, durum: baskiDurum(r.s, (v.secim || {}).secim || {}, true), oran } }); }
+    const D = baskiDurum(r.s, (v.secim || {}).secim || {}, true), adetler = baskiKademeler(r.s, D.secim).map((k) => k.adet), sec = { ...(v.secim || {}), secim: D.secim };
+    if (r.s.mod !== 'm2' && adetler.length && !adetler.includes(Math.round(sayi(sec.adet)))) sec.adet = adetler[0];
+    const f = baskiFiyat(r.s, { ...A, aktif: true }, sec, oran || 1); return j({ data: { ...f, durum: D, adetler, adet: sec.adet, oran } }); } // hata da 200 ile döner: panel kuralları yine de gösterir
   if (p === '/apps/print/files' && req.method === 'POST') { const r = await dosyaYukle(req, env, 'magaza', 20); return r.hata ? j({ hata: r.hata }, r.s || 422) : j({ data: r }); }
   m = p.match(/^\/apps\/print\/files\/([a-f0-9]{32})$/); if (m && req.method === 'GET') return dosyaGonder(env, m[1], new URL(req.url).searchParams.get('indir') === '1');
   if (p === '/apps/print/jobs' && req.method === 'GET') { const L = ((await env.SIPARIS.get('baski-isler', 'json')) || []).slice(0, 300), out = [];

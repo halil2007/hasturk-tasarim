@@ -5,7 +5,7 @@
 import { baskiKosul, baskiDurum, baskiKademeler, baskiMotor, baskiTeslim, baskiDosyaUyari } from './baski-cekirdek.js';
 // Fiyat ve kural hesabı sunucuyla AYNI koddan gömülür (baski-cekirdek.js); sunucu sonucu her zaman geçerlidir.
 export const BASKI_JS = String.raw`(function(){
-var baskiKosul=${baskiKosul};var baskiDurum=${baskiDurum};var baskiKademeler=${baskiKademeler};var baskiMotor=${baskiMotor};var baskiTeslim=${baskiTeslim};var baskiDosyaUyari=${baskiDosyaUyari};
+var __name=function(f){return f};/* paketleyici (esbuild keepNames) gömülü işlevlere __name ekler */var baskiKosul=${baskiKosul};var baskiDurum=${baskiDurum};var baskiKademeler=${baskiKademeler};var baskiMotor=${baskiMotor};var baskiTeslim=${baskiTeslim};var baskiDosyaUyari=${baskiDosyaUyari};
 var d=document,V=window.TE_BASKI,yol=decodeURIComponent(location.pathname);
 var es=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]})};
 var tl=function(n){return '₺'+(+n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})};
