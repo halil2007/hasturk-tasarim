@@ -27,7 +27,7 @@ JS = r"""
         <small class="kN">PNG, JPG ya da WebP · en çok 4 MB · yatay logo önerilir (ör. 480×160).</small></div></div></div></div>
       <div class="mmAlt"><span class="kMsj" id="mmM"></span><button class="btn pri" type="button" id="mmKyd">Kaydet</button></div></div>`;
     const ilk = mg.querySelector('.card'); if (ilk) ilk.insertAdjacentHTML('beforebegin', h); else mg.insertAdjacentHTML('beforeend', h);
-    const on = () => { const v = $e('mmLogo').value.trim(); $e('mmOn').innerHTML = /^(https:\/\/|\/)/.test(v) ? '<img alt="Logo önizleme" src="' + esc(v) + '">' : esc($e('mmAd').value.trim() || 'Logo yok'); };
+    const on = () => { const v = $e('mmLogo').value.trim(), vs = document.querySelector('.side .brand img'); $e('mmOn').innerHTML = /^(https:\/\/|\/)/.test(v) ? '<img alt="Logo önizleme" src="' + esc(v) + '">' : vs ? '<img alt="Şu an kullanılan logo" src="' + esc(vs.getAttribute('src')) + '"><small class="mmVs">Varsayılan logo</small>' : esc($e('mmAd').value.trim() || 'Logo yok'); };
     const yaz = (t, h) => { $e('mmM').innerHTML = h ? '<span style="color:var(--red)">' + esc(t) + '</span>' : '<span style="color:var(--g)">' + esc(t) + '</span>'; };
     sipApi('/settings/store', 'GET').then((d) => { $e('mmAd').value = d.ad || ''; $e('mmLogo').value = d.logo || ''; on(); }).catch(() => {});
     $e('mmLogo').addEventListener('input', on); $e('mmAd').addEventListener('input', on);

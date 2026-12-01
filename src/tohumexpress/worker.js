@@ -251,7 +251,7 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/g/')) return gorselVer(req, env, ctx, p);
     if (p === '/api/gorsel') return gorselYukleApi(req, env);
     if (p === '/kargonomi/webhook' && req.method === 'POST' && env.SIPARIS) return kargonomiWebhook(req, env, ctx);
-    if (p === '/api/canli') return canliOlay(req, env);
+    if (p === '/api/canli') { if (/[?&](tl|tema-onizle)=/.test(req.headers.get('referer') || '')) return new Response(null, { status: 204 }); return canliOlay(req, env); } // panel önizlemeleri canlı ziyaretçi sayılmaz
     if (p === '/api/stok-bildirim') return stokBildirim(req, env, json, BASE);
     if (p === '/api/iletisim') return iletisimKaydet(req, env, json, ctx);
     // Türkiye il/ilçe/mahalle listesi (ödeme sayfası): KV "adres:<plaka>" ve "adres:iller"

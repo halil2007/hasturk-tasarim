@@ -16,7 +16,7 @@ const KA = 'fteklif-ayar', KL = 'fteklif-liste', KDZ = 'fteklif-i:', K = (no) =>
 export const FT_VARS = {
   aktif: false, baslik: 'Teklif isteyin', // varsayılan kapalı: Matbaa teması etkinleştirilince ya da panelden açılınca açılır metin: 'Ölçüsü, adedi ya da malzemesi listede olmayan işler ve toplu siparişler için bilgileri yazın; size en kısa sürede kalem kalem fiyat teklifi gönderelim.',
   gecerlilik_gun: 15, kdv: 20, dosya_mb: 15,
-  sartlar: 'Fiyatlara KDV ayrıca gösterilmiştir. Üretim, tasarım dosyası onayından sonra başlar. Teklif, geçerlilik tarihine kadar geçerlidir.',
+  sartlar: 'Fiyatlara KDV ayrıca gösterilmiştir. Hazırlık ya da üretim, sipariş onayından (gerekiyorsa dosya onayından) sonra başlar. Teklif, geçerlilik tarihine kadar geçerlidir.',
 };
 const DURUM = { yeni: 'Yeni', hazirlaniyor: 'Hazırlanıyor', gonderildi: 'Gönderildi', kabul: 'Kabul edildi', ret: 'Reddedildi', suresi_doldu: 'Süresi doldu' };
 const UZ = ['pdf', 'ai', 'eps', 'psd', 'cdr', 'indd', 'svg', 'png', 'jpg', 'jpeg', 'tif', 'tiff', 'webp', 'heic', 'zip', 'rar', '7z', 'doc', 'docx', 'xls', 'xlsx', 'txt'];
@@ -96,13 +96,13 @@ function kabuk(sablon, { baslik, icerik, noindex, canonical }) {
     // kurumsal sayfa kenar menüsü ve hakkımızda iç düzeni sayfaya karışmasın
     return h;
   }
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(baslik)}</title>${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}${st}<style>body{margin:0;background:#f6f7f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16202e}</style></head><body><div class="ftS">${icerik}</div></body></html>`;
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(baslik)}</title>${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}${st}<style>body{margin:0;background:#f6f7f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16202e}.ftS{max-width:1080px;margin:0 auto;padding:28px 16px 56px}</style></head><body><div class="ftS">${icerik}</div></body></html>`;
 }
 const HD = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
 // Tema önizlemesi (/matbaa-demo/teklif-iste): aynı form, sitenin kurumsal şablonunda; gönderimi demo katmanı engeller
 export function teklifDemoSayfa(sablon, mz, ad) { return kabuk(sablon, { baslik: 'Teklif iste · ' + ad, icerik: formHtml({ ...FT_VARS, aktif: true, baslik: 'Teklif iste' }, [], mz || {}), noindex: true }); }
 
-const CSS = `.ftS{--ftA:var(--g,#1f6feb);--ftAk:var(--g-d,#1658c2);--ftI:#16202e;--ftM:#5b6676;--ftL:#e3e7ee;--ftB:#f7f8fa;max-width:1080px;margin:0 auto;padding:28px 16px 56px;color:var(--ftI);font-size:15px;line-height:1.55;box-sizing:border-box}
+const CSS = `.ftS{--ftA:var(--g,#1f6feb);--ftAk:var(--g-d,#1658c2);--ftI:#16202e;--ftM:#5b6676;--ftL:#e3e7ee;--ftB:#f7f8fa;max-width:none;margin:0;padding:28px 0 56px;color:var(--ftI);font-size:15px;line-height:1.55;box-sizing:border-box}
 .ftS *{box-sizing:border-box}.ftS h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}.ftS h2{font-size:18px;margin:0 0 12px}.ftS .ftG{color:var(--ftM);margin:0 0 22px;max-width:760px}
 .ftKart{background:#fff;border:1px solid var(--ftL);border-radius:16px;padding:20px;margin-bottom:16px}
 .ftIz{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}.ftYan{position:sticky;top:90px}
@@ -111,7 +111,7 @@ const CSS = `.ftS{--ftA:var(--g,#1f6feb);--ftAk:var(--g-d,#1658c2);--ftI:#16202e
 .ftS input:focus,.ftS textarea:focus,.ftS select:focus{outline:none;border-color:var(--ftA);box-shadow:0 0 0 3px rgba(31,111,235,.14)}
 .ftS textarea{min-height:84px;resize:vertical}.ftIki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ftUc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ftKl{border:1px solid var(--ftL);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--ftB);display:grid;gap:10px;position:relative}
-.ftKl .ftKb{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}.ftKl .ftX{border:0;background:none;color:#b42318;font-weight:600;cursor:pointer;font:inherit;font-size:13px}
+.ftKl .ftKb{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}.ftKl .ftX{border:0;background:none;color:#b42318;font-weight:600;cursor:pointer;font:inherit;font-size:13px;min-height:44px;min-width:44px;padding:0 10px}.ftX[hidden]{display:none}
 .ftKlG{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr);gap:10px}
 .ftDg{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;background:var(--ftA);color:#fff}
 .ftDg:hover{background:var(--ftAk)}.ftDg.ik{background:#fff;color:var(--ftI);border:1.5px solid var(--ftL)}.ftDg.ik:hover{border-color:#b6c0ce;background:#fff}.ftDg[disabled]{opacity:.6;cursor:wait}
@@ -128,7 +128,7 @@ const CSS = `.ftS{--ftA:var(--g,#1f6feb);--ftAk:var(--g-d,#1658c2);--ftI:#16202e
 .ftNot{background:var(--ftB);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:14px;color:#334155}.ftDgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .ftBos{color:var(--ftM);font-size:14px}.ftAdim{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}.ftAdim li{font-size:12.5px;font-weight:700;color:var(--ftM);background:#fff;border:1px solid var(--ftL);border-radius:999px;padding:5px 12px}.ftAdim li.on{color:#fff;background:var(--ftA);border-color:var(--ftA)}
 @media(max-width:900px){.ftIz{grid-template-columns:minmax(0,1fr)}.ftYan{position:static}}
-@media(max-width:640px){.ftS{padding:18px 12px 40px}.ftS h1{font-size:24px}.ftIki,.ftUc,.ftKlG{grid-template-columns:minmax(0,1fr)}.ftKart{padding:16px;border-radius:14px}.ftDg{width:100%}.ftT thead{display:none}.ftT tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #eef1f5;padding:8px 0}.ftT td{border:0;padding:2px 0}.ftT td.gz{display:none}}`;
+@media(max-width:640px){.ftS{padding-top:18px;padding-bottom:40px}.ftS h1{font-size:24px}.ftIki,.ftUc,.ftKlG{grid-template-columns:minmax(0,1fr)}.ftKart{padding:16px;border-radius:14px}.ftDg{width:100%}.ftT thead{display:none}.ftT tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #eef1f5;padding:8px 0}.ftT td{border:0;padding:2px 0}.ftT td.gz{display:none}}`;
 
 // ---------- Müşteri: teklif formu ----------
 // Kalem yer tutucuları siteye/temaya göre

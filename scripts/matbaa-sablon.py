@@ -123,7 +123,16 @@ addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(locatio
  var b2=document.querySelector('.bar2');if(b2){var et=document.createElement('div');et.className='mt-et';et.innerHTML=ET.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x[0]+'</button>'}).join('');b2.insertAdjacentElement('afterend',et);
   et.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.dataset.i;if(sec[i])delete sec[i];else sec[i]=1;b.classList.toggle('on');uyg()})}
  var uyg=function(){var g=document.getElementById('grid');if(!g)return;var L=Object.keys(sec);g.querySelectorAll('.card').forEach(function(c){var t=(c.querySelector('h3')||c).textContent;c.classList.toggle('mt-gz',L.length>0&&!L.some(function(i){return ET[i][1].test(t)}))});
-  mtKart(g)};
+  mtKart(g);duzen()};
+ // matbaaya uymayan filtreler gizli (puan, stok, tek değerli marka); çipler yalnız bu listede karşılığı varsa
+ var duzen=function(){var g=document.getElementById('grid');if(fb)[].forEach.call(fb.children,function(x){var sm=x.querySelector('summary'),t=(sm?sm.textContent:x.textContent).trim();
+   if(/^Puan/.test(t)||/Yalnız stoktakiler/.test(x.textContent)||(/^Marka/.test(t)&&x.querySelectorAll('input').length<2))x.style.display='none';
+   if(/^Alt kategori/.test(t)&&k&&K[k]){var op=x.querySelector('.op'),V=[].map.call(x.querySelectorAll('input[data-gk="alt"]'),function(i){return i.value});if(op)K[k][2].forEach(function(b){if(V.indexOf(b)<0&&!op.querySelector('[data-mt0="'+b.replace(/"/g,'')+'"]'))op.insertAdjacentHTML('beforeend','<label class="mt-0" data-mt0="'+es(b)+'"><input type="checkbox" disabled>'+es(b)+'<em>0</em></label>')})}});
+  var et=document.querySelector('.mt-et');if(et&&g){var T=[].map.call(g.querySelectorAll('.card'),function(c){return (c.querySelector('h3')||c).textContent});[].forEach.call(et.querySelectorAll('button'),function(b){b.hidden=!b.classList.contains('on')&&!T.some(function(t){return ET[b.dataset.i][1].test(t)})});et.hidden=![].some.call(et.querySelectorAll('button'),function(b){return !b.hidden})}
+  // alt kategori: başlık ve yol alt kategori adıyla; ürünü yoksa boş durum (tüm ürünler gösterilmez)
+  if(alt&&k&&K[k]&&K[k][2].indexOf(alt)>=0){var kh=document.getElementById('kH'),kc=document.getElementById('kC');if(kh&&kh.textContent!==alt)kh.textContent=alt;if(kc&&kc.textContent!==alt)kc.innerHTML='<a href="/kategori?k='+k+'">'+es(K[k][0])+'</a> / '+es(alt);
+   var var0=fb&&[].some.call(fb.querySelectorAll('input[data-gk="alt"]'),function(i){return i.value===alt});
+   if(!var0&&g&&!document.querySelector('.mt-bos')){g.hidden=true;var pg=document.querySelector('.pager,.pg,#pager');if(pg)pg.hidden=true;g.insertAdjacentHTML('afterend','<div class="mt-bos"><b>Bu alt kategoride henüz ürün yok.</b><p>'+es(K[k][0])+' kategorisindeki diğer ürünlere göz atabilir ya da ihtiyacınız için teklif isteyebilirsiniz.</p><a href="/kategori?k='+k+'">Tüm '+es(K[k][0].toLocaleLowerCase('tr'))+' ›</a><a href="/teklif-iste">Teklif iste ›</a></div>')}}};
  var g=document.getElementById('grid');if(g){new MutationObserver(uyg).observe(g,{childList:true});uyg()}});
 </script>"""
 
@@ -219,6 +228,16 @@ SON_CSS = ('<style id="mtSon">'
     '.card .fav{width:44px!important;height:44px!important}.tbI{position:relative}.tbI::before{content:"";position:absolute;inset:-12px}'
     'label:has(#tbKdv){min-height:44px;display:flex!important;align-items:center;gap:10px}'
     '@media (max-width:860px){footer li a{display:inline-flex;align-items:center;min-height:40px}.rail{scroll-padding-inline:16px}}'
+    # mega menü: ekran yüksekliğini aşmaz, gruplar sütunlar arasında bölünmez
+    '.ust-nav .mega{max-height:calc(100vh - 250px);overflow-y:auto;overscroll-behavior:contain}'
+    '.ust-nav .mt-ms4>ul>li.mt-grp{display:block;break-inside:avoid;page-break-inside:avoid;margin:0 0 16px}'
+    '.ust-nav .mt-ms4 .mt-grp ul{columns:1!important;list-style:none;margin:4px 0 0;padding:0}.ust-nav .mt-ms4 .mt-gb{font-weight:700;color:var(--g-dd)}'
+    # telefon menüsü: baş harf kutuları yerine sade liste ve ok
+    '.mmenu .kl a.mt-ml{display:flex!important;align-items:center;justify-content:space-between;gap:10px;min-height:48px}.mt-ok{width:18px;height:18px;color:#98A2B3;flex:none}.mmenu .kl a.mt-mlt{font-weight:700}'
+    # kategori: boş alt kategori ve sıfır sayılı seçenek
+    '#fBox .mt-0{opacity:.55;cursor:default}.mt-bos{border:1px dashed var(--line);border-radius:14px;padding:28px 24px;text-align:center;background:#fff;margin:8px 0 24px}'
+    '.mt-bos b{display:block;font-size:17px;color:var(--g-dd);margin-bottom:6px}.mt-bos p{margin:0 0 14px;color:var(--muted)}.mt-bos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;color:var(--g)}'
+    '.mt-et button[hidden]{display:none!important}.mt-et[hidden]{display:none!important}'
     '</style>')
 SON_JS = r"""<script>/* MT_SON */(function(){
 var of=window.fetch;if(of&&!window.__uyeD){window.__uyeD=1;window.fetch=function(u,o){var s=String(u&&u.url||u||''),m=((o&&o.method)||'GET').toUpperCase();if(m==='GET'&&/\/api\/uye\/ben(\?|$)/.test(s)){return of('/api/uye/durum',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{giris:true}}).then(function(d){return d&&d.giris?of(u,o):new Response('{"hata":"Giriş yapılmadı."}',{status:401,headers:{'Content-Type':'application/json'}})})['catch'](function(){return of(u,o)})}return of.apply(this,arguments)}}
@@ -284,6 +303,8 @@ def donustur(h, f):
     h = h.replace('</head>', SON_CSS + SON_JS + '</head>', 1)
     BAS = {'sepet': 'Sepetim', 'odeme': 'Ödeme', 'hesabim': 'Hesabım', 'giris': 'Giriş yap', 'hakkimizda': 'Hakkımızda', 'iletisim': 'İletişim'}
     if f in BAS: h = re.sub(r'<title>[^<]*</title>', '<title>' + BAS[f] + ' · ' + AD_YER + '</title>', h, count=1)
+    # gizli WhatsApp kısayolu (telefonda alt çubuk): matbaa temasında basılmaz; numara mağaza ayarından gelmediği sürece gerçek numaraya gitmesin
+    h = re.sub(r'<a class="wa3"[^>]*>.*?</a>', '', h, flags=re.S)
     h = h.replace('Pompanızla birlikte sık tercih edilenler.', 'Bu ürünlerle birlikte sık tercih edilenler.').replace('Sepetim | İlaçlama Pompası', 'Sepetim · ' + AD_YER).replace('Ödeme | İlaçlama Pompası', 'Ödeme · ' + AD_YER)
     # pompa sitesinin "Hangi pompa size uygun?" rehber kutusu (iletişim/kurumsal sayfalar) matbaaya uygun içerikle
     h = re.sub(r'<div class="vurgu"><span class="ust-et">Rehber</span>.*?</div>', '<div class="vurgu"><span class="ust-et">Teklif</span><h3>Özel iş mi düşünüyorsunuz?</h3><p>Ölçü, malzeme ve adet bilgisini yazın; dosyanızı ekleyin. Fiyatlandırıp aynı gün teklif bağlantınızı gönderelim.</p><a href="/teklif-iste">Teklif iste →</a></div>', h, flags=re.S)

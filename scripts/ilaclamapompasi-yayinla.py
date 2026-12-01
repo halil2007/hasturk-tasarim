@@ -183,6 +183,7 @@ IP_SON_CSS = ('<style>/* IP_SON */'
     '.near:has(.ng:empty){display:none}'  # boş öneri bölümü gizli
     '@media (max-width:900px){.toD{bottom:calc(74px + env(safe-area-inset-bottom))!important}}'  # "Sürpriz indirim" alt menünün üstünde
     '#teCerez button,#teCerez a.b{min-height:44px}'
+    'main.wrap.hk:has(>.ftS){padding-left:24px;padding-right:24px}@media (max-width:860px){main.wrap.hk:has(>.ftS){padding-left:16px;padding-right:16px}}'  # teklif formu logo hizasında
     'main.wrap>.ckg{max-width:none}'  # ödeme: üst bilgiyle aynı kapsayıcı genişliği
     '.ckg a[href$="sepet"],.ckg a[href*="sepet."]{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}'
     '</style>')
@@ -191,7 +192,7 @@ if(!window.__uyeD&&window.fetch){window.__uyeD=1;var of=window.fetch;window.fetc
 var on=function(){var t=document.querySelector('.tabbar');if(!t)return;var p=location.pathname.replace(/^\/matbaa-demo/,'').replace(/\/+$/,'')||'/';
  t.querySelectorAll('a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^\/matbaa-demo/,'').split(/[?#]/)[0].replace(/\.html$/,'').replace(/\/+$/,'')||'/';var e=h==='/'?p==='/':(p===h||p.indexOf(h+'/')===0||(h==='/hesabim'&&p==='/giris'));a.classList.toggle('on',e);if(e)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',on);else on();
-if(/\/odeme$/.test(location.pathname.replace(/\/+$/,''))&&!location.search){try{var S=JSON.parse(localStorage.getItem('teSepet')||'[]');if(!S||!S.length)location.replace(location.pathname.replace(/odeme\/?$/,'sepet'))}catch(e){}}
+if(/\/odeme$/.test(location.pathname.replace(/\/+$/,''))&&!location.search){try{var S=JSON.parse(localStorage.getItem('teSepet')||'[]');if(!S||!S.length)location.replace(location.href.split(/[?#]/)[0].replace(/odeme\/?$/,'sepet'))}catch(e){}}
 })();</script>"""
 def ip_son(h, f):
     # şablonda iki kez basılan alt menü: yalnız ilki kalır

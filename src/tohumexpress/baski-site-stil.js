@@ -124,6 +124,11 @@ export const BASKI_STIL = `
  .tb>.tbTk{margin:12px 14px 14px}
 }
 @media (prefers-reduced-motion:reduce){.tb *{transition:none!important}}
+/* adet tablosu: satırlar kendini açıklıyor (adet · birim · toplam); ayrı başlık satırı sütunlarla kayıyordu */
+.tbKh{display:none!important}
+.tbI{position:relative}.tbI::after{content:"";position:absolute;inset:-12px}
+/* "En avantajlı" rozeti satır yüksekliğini değiştirmez: satırın üst kenarında durur */
+.tbKr{position:relative}.tbKr mark{position:absolute;top:-9px;right:12px;margin:0;line-height:16px}
 `;
 
 // Seçenek adına göre bir satırlık açıklama (yalnız genel, doğru bilgi; şablonda değer açıklaması varsa o kullanılır)
