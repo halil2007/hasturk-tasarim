@@ -125,7 +125,7 @@ const DEMO_CSS = '.mtDemoBant{position:sticky;top:0;z-index:60;background:#FF6B4
   + '.mtDemoUy{background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18;border-radius:12px;padding:14px 16px;font-weight:700;text-align:center;margin-top:12px}'
   + '.buy .price::after{content:"Örnek fiyat";display:inline-block;margin-left:8px;vertical-align:middle;font-size:11.5px;font-weight:800;color:#9a2f18;background:#FFF0EC;border-radius:6px;padding:3px 7px}'
   + '.tb::before{content:"Örnek fiyatlar — gerçek fiyatları mağaza girer";display:block;font-size:12.5px;font-weight:700;color:#9a2f18;background:#FFF0EC;border-radius:8px;padding:7px 10px}'
-  + '.stickybuy b{visibility:hidden}#waBtn,.ship,#ship{display:none!important}';
+  + '#waBtn,.ship,#ship{display:none!important}';
 // demo içindeki bağlantılar /matbaa-demo altında kalır (varlık, /g/ ve /api/ yolları olduğu gibi)
 function demoYol(h) {
   return h.replace(/href="\/(?!matbaa-demo|g\/|api\/|tohumexpress-foto\/|urunbul\/|tv-|[A-Za-z0-9_.-]+\.(?:js|css|png|webp|jpg|svg|json|xml|txt|ico)")/g, 'href="' + DEMO + '/')

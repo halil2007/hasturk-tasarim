@@ -131,11 +131,16 @@ URUN_EK = '<style>' + (
     '.pd>.info{min-width:0}.gal{top:132px!important}}'
     '.pd>.buy{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px -18px rgba(22,32,46,.25)}'
     '.mt-ozb{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}'
+    '.stickybuy .wa3{display:none!important}.stickybuy.gizli{transform:none!important}.stickybuy.mtGiz{transform:translateY(140%)!important}.stickybuy b{display:grid;line-height:1.15;font-size:19px}.stickybuy b small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}'
     '.info .tb{margin-top:18px}.mt-tes2{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:700;color:#12A15A}') + '</style><script>' + ORTAK_JS + r"""
 addEventListener('DOMContentLoaded',function(){var pd=document.querySelector('.pd'),buy=document.querySelector('.buy'),info=document.querySelector('.pd>.info');if(!pd||!buy||!info)return;
  if(!buy.querySelector('.mt-ozb'))buy.insertAdjacentHTML('afterbegin','<div class="mt-ozb">Toplam fiyat</div>');
  var yerles=function(){if(matchMedia('(min-width:1100px)').matches){if(buy.parentNode!==pd)pd.appendChild(buy)}else if(buy.parentNode!==info){var q=info.querySelector('.qlinks');info.insertBefore(buy,q||null)}
   var tb=document.getElementById('tb');if(tb&&tb.parentNode!==info){var sub=info.querySelector('.sub');(sub||info.querySelector('h1')).insertAdjacentElement('afterend',tb)}};
+ // telefonda alt sabit çubuk: seçimlerle güncellenen toplam fiyat + Sepete ekle; satın al kutusu ekrandayken gizlenir
+ var sb=document.querySelector('.stickybuy'),pr=buy.querySelector('.price');if(sb&&pr){var sbB=sb.querySelector('b'),es=function(){var t=(pr.firstChild&&pr.firstChild.nodeType===3?pr.firstChild.textContent:pr.textContent.replace(/KDV.*$/,'')).trim();if(sbB&&t)sbB.innerHTML='<small>Toplam fiyat</small>'+t};es();new MutationObserver(es).observe(pr,{childList:true,characterData:true,subtree:true});
+  var bt=sb.querySelector('button');if(bt){var b2=bt.cloneNode(false);b2.textContent='Sepete ekle';b2.onclick=function(){var a=buy.querySelector('.add2');if(a)a.click()};bt.replaceWith(b2)}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(E){E.forEach(function(e){sb.classList.toggle('mtGiz',e.isIntersecting)})}).observe(buy)}
  yerles();addEventListener('resize',yerles);var n=0,t=setInterval(function(){yerles();if(document.getElementById('tb')||++n>40)clearInterval(t)},150);
  var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">● Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr')+'</div>')}});
 </script>"""
