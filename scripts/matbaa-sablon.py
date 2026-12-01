@@ -148,6 +148,8 @@ addEventListener('DOMContentLoaded',function(){var pd=document.querySelector('.p
 
 LOGO = '<span class="mtLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i></span>'
 STIL = ('<style id="mtStil">'
+        # yapılandırıcı (baski-site.js) için açık renk değişkenleri; tema renkleri değişince bunlar da izler
+        ':root{--mb-ana:var(--g);--mb-ana-koyu:var(--g-d);--mb-ana-acik:var(--g-s);--mb-metin:var(--ink);--mb-baslik:var(--g-dd);--mb-soluk:var(--muted);--mb-cizgi:var(--line);--mb-zemin:var(--sand);--mb-vurgu:var(--o);--mb-vurgu-koyu:var(--o-d);--mb-vurgu-acik:var(--o-s);--mb-basari:var(--g-l);--mb-kart:#fff;--mb-radius:14px}'
         '.mtTes{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#12A15A;background:#E8F7EF;border-radius:6px;padding:2px 8px}'
         '.card .pr .mtAd{font-weight:800;color:var(--g-dd)}.card .pr .mtOr{font-size:11.5px;font-weight:600;color:#9a2f18;margin-left:4px}'
         '.mtLogo{display:inline-flex;align-items:center;gap:8px;height:100%;white-space:nowrap}'
