@@ -50,7 +50,7 @@ export function gerekenIzin(yol, yontem) {
   if (/^\/(campaigns|campaign-coupons)(\/|$)/.test(yol)) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol === '/cross-sell' || yol.startsWith('/cross-sell/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (/^\/(measurement|automations|activity|redirects|apps|collections|extensions|settings\/store|settings\/messages)(\/|$)/.test(yol)) return 'ana'; // ölçüm anahtarları, otomasyonlar ve etkinlik geçmişi yalnız yönetici
-  if (/^\/(product-definitions|suppliers|purchases|stock-counts|catalog-items|catalog-links|personalizations)(\/|$)/.test(yol)) return yontem === 'GET' ? 'products:read' : 'ana';
+  if (/^\/(product-definitions|suppliers|purchases|stock-counts|catalog-items|catalog-links|personalizations|warehouses|transfers)(\/|$)/.test(yol)) return yontem === 'GET' ? 'products:read' : 'ana';
   if (/^\/(segments|marketing|popups|reports|gift-cards|order-drafts|order-tags)(\/|$)/.test(yol)) return yontem === 'GET' || yol === '/segments/preview' ? 'orders:read' : 'ana';
   if (yol === '/coupons' || yol.startsWith('/coupons/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol.startsWith('/loyalty/')) return yontem === 'GET' && !yol.startsWith('/loyalty/wallet') ? 'orders:read' : 'ana'; // müşteri cüzdanı (kupon kodları) yalnız ana yetki

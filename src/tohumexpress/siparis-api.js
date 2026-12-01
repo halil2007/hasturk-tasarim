@@ -1,4 +1,5 @@
 // Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
+import { depoSiparisDus, depoSiparisGeriAl } from './depo.js';
 import { magazaAyar } from './magaza.js';
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
 import { olayYay } from './yetki-api.js';
@@ -107,6 +108,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   await musteriSiparisEkle(env, eposta, n);
   if (kayit.kampanyalar) await kampanyaKullan(env, kayit, 1);
   if (kayit.hediye_karti) await hediyeDus(env, kayit);
+  await depoSiparisDus(env, BASE, kayit); // çoklu depo: sevk önceliğiyle düş (stokDus'tan önce)
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await onsiparisSatis(env, n, kayit.kalemler.filter((y) => y.onsiparis).map((y) => [y.onsiparis.anahtar, y.adet]));
   if (!kartla) await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
@@ -197,6 +199,7 @@ async function manuelSiparis(req, env, BASE, j, ctx) {
   const smsOlay = smsSiparisSec(kayit, null);
   await musteriSiparisEkle(env, eposta, n);
   await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit));
+  await depoSiparisDus(env, BASE, kayit);
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
   { const sm = smsSiparisGonder(env, kayit, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
@@ -261,7 +264,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
   { const sm = smsSiparisGonder(env, o, smsOlay); if (ctx && ctx.waitUntil) ctx.waitUntil(sm); else await sm; }
   if (kargoEposta) { const ep = epostaOlay(env, 'musteri_kargo', o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
   for (const [d, tur] of [['teslim_edildi', 'musteri_teslim'], ['iptal', 'musteri_iptal']]) if (o.durum === d && oncekiDurum !== d && !(o.odeme === 'kart' && !o.odeme_bilgi)) { const ep = epostaOlay(env, tur, o); if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep; }
-  if (geri.length) await stokDus(env, geri, BASE, +1); // iptal edilen adet stoğa geri döner
+  if (geri.length) { await depoSiparisGeriAl(env, BASE, o, geri); await stokDus(env, geri, BASE, +1); } // iptal edilen adet stoğa (düşüldüğü depoya) geri döner
   if (o.odeme === 'cari' && (['iptal', 'iade'].includes(o.durum) || (o.kalemler || []).some((y) => (y.iptal || 0) + (y.iade || 0) > 0))) await cariGeriAl(env, o); // bayi cari: iptal/iade alacak
   if (['iptal', 'iade'].includes(o.durum) || (o.kalemler || []).some((y) => (y.iptal || 0) + (y.iade || 0) > 0)) { const pg = puanGeriAl(env, o); if (ctx && ctx.waitUntil) ctx.waitUntil(pg); else await pg; } // kazanılmış puanın iptal/iade payı geri alınır
   await olayYay(env, ctx, 'order.updated', siparisDisa(o));
@@ -325,7 +328,7 @@ export async function mesajApi(req, env, p, j) {
 export async function siparisOtoIptal(env, BASE, k, o, mesaj) {
   const geri = []; o.kalemler.forEach((y) => { const kalan = y.adet - (y.iptal || 0) - (y.iade || 0); if (kalan > 0) { y.iptal = (y.iptal || 0) + kalan; geri.push([y.anahtar, kalan]); } });
   o.durum = 'iptal'; o.guncelleme = new Date().toISOString(); o.gecmis = [...(o.gecmis || []), { t: o.guncelleme, m: mesaj, k: 'Sistem (otomasyon)' }];
-  await env.SIPARIS.put(k, JSON.stringify(o)); if (geri.length) await stokDus(env, geri, BASE, +1); await indirimGeriAl(env, o); if (o.kampanyalar && !o.kampanya_geri) { o.kampanya_geri = true; await kampanyaKullan(env, o, -1); await env.SIPARIS.put('siparis:' + o.no, JSON.stringify(o)); }
+  await env.SIPARIS.put(k, JSON.stringify(o)); if (geri.length) { await depoSiparisGeriAl(env, BASE, o, geri); await stokDus(env, geri, BASE, +1); } await indirimGeriAl(env, o); if (o.kampanyalar && !o.kampanya_geri) { o.kampanya_geri = true; await kampanyaKullan(env, o, -1); await env.SIPARIS.put('siparis:' + o.no, JSON.stringify(o)); }
 }
 export async function odenmeyenKartIptal(env, BASE) {
   try {

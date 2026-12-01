@@ -5,6 +5,7 @@
 //    "stok-sayim" [{ id, ad, yontem:'sayarak'|'filtre', filtre:{}, sifirla, kalemler:[{ anahtar, ad, beklenen, sayilan }], durum:'acik'|'tamam', tarih, tamam }]
 // Alış fiyatları yalnız KV'de tutulur (depoya yazılmaz).
 import { katalogOku, katalogYaz, urunDisa, stokAyarla } from './katalog-api.js';
+import { depoStokEkle, depoSayim } from './depo.js';
 
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
@@ -87,7 +88,7 @@ export async function tanimApi(req, env, p, j, BASE, kim) {
     if (m[3] === 'receive' && req.method === 'POST') { if (!['onayli', 'kismi'].includes(s.durum)) return j({ hata: 'Önce satın almayı onaylayın.' }, 422);
       const G = []; for (const x of Array.isArray(v.kalemler) ? v.kalemler : []) { const k = s.kalemler.find((y) => y.anahtar === x.anahtar); const n = Math.max(0, Math.min(k ? k.adet - k.teslim : 0, parseInt(x.adet, 10) || 0)); if (k && n) { k.teslim += n; G.push([k.anahtar, n]); } }
       if (!G.length) return j({ hata: 'Teslim alınacak adet girin.' }, 422);
-      await stokAyarla(env, BASE, G, 'ekle'); s.durum = s.kalemler.every((k) => k.teslim >= k.adet) ? 'teslim' : 'kismi';
+      await depoStokEkle(env, BASE, G, v.depo ? temiz(v.depo, 30) : null, { tur: 'satin_alma', ref: s.no || s.id, kim: yapan }); s.durum = s.kalemler.every((k) => k.teslim >= k.adet) ? 'teslim' : 'kismi';
       s.gecmis.push({ t: simdi, m: 'Teslim alındı: ' + G.map(([a, n]) => n + ' × ' + ((s.kalemler.find((y) => y.anahtar === a) || {}).ad || a)).join(', ') + ' (stoğa eklendi)', k: yapan }); await saKaydet(); return j({ data: s }); } }
   // ---- stok sayımı
   const SS = (await env.SIPARIS.get('stok-sayim', 'json')) || [];
@@ -96,7 +97,7 @@ export async function tanimApi(req, env, p, j, BASE, kim) {
   if (p === '/stock-counts' && req.method === 'POST') { const K = await katalogOku(env), yon = v.yontem === 'filtre' ? 'filtre' : 'sayarak', f = {}; if (v.filtre) for (const k of ['kategori', 'marka', 'etiket', 'tedarikci']) if (v.filtre[k]) f[k] = temiz(v.filtre[k], 80);
     const L = yon === 'filtre' ? kalemListesi(BASE, K, { ...f, yalniz_aktif: false }).map((x) => ({ anahtar: x.anahtar, ad: x.ad, barkod: x.barkod, beklenen: x.stok, sayilan: null })) : [];
     if (yon === 'filtre' && !L.length) return j({ hata: 'Filtreye uyan ürün yok.' }, 422);
-    const x = { id: kimlik('C'), ad: temiz(v.ad, 120) || 'Stok sayımı – ' + new Date().toLocaleDateString('tr-TR'), yontem: yon, filtre: f, sifirla: !!v.sifirla, kalemler: L, durum: 'acik', tarih: simdi, yapan }; SS.push(x); await ssKaydet(); return j({ data: x }, 201); }
+    const x = { id: kimlik('C'), ad: temiz(v.ad, 120) || 'Stok sayımı – ' + new Date().toLocaleDateString('tr-TR'), yontem: yon, filtre: f, sifirla: !!v.sifirla, depo: v.depo ? temiz(v.depo, 30) : null, kalemler: L, durum: 'acik', tarih: simdi, yapan }; SS.push(x); await ssKaydet(); return j({ data: x }, 201); }
   m = p.match(/^\/stock-counts\/([\w-]{2,30})(\/(complete))?$/);
   if (m) { const x = SS.find((y) => y.id === m[1]); if (!x) return j({ hata: 'Sayım bulunamadı.' }, 404);
     if (!m[3] && req.method === 'GET') return j({ data: x });
@@ -107,6 +108,6 @@ export async function tanimApi(req, env, p, j, BASE, kim) {
     if (!m[3] && req.method === 'DELETE') { if (x.durum !== 'acik') return j({ hata: 'Tamamlanan sayım silinemez.' }, 422); SS.splice(SS.indexOf(x), 1); await ssKaydet(); return j({ data: { silindi: x.id } }); }
     if (m[3] === 'complete' && req.method === 'POST') { if (x.durum !== 'acik') return j({ hata: 'Sayım zaten tamamlandı.' }, 422);
       const G = x.kalemler.filter((k) => k.sayilan != null || (x.sifirla && x.yontem === 'filtre')).map((k) => [k.anahtar, k.sayilan ?? 0]); if (!G.length) return j({ hata: 'Sayılan ürün yok.' }, 422);
-      const R = await stokAyarla(env, BASE, G, 'esitle'); x.durum = 'tamam'; x.tamam = simdi; x.sonuc = { guncellenen: R.length, fark: R.filter((r) => (r.once ?? null) !== r.sonra).length }; await ssKaydet(); return j({ data: x }); } }
+      const R = await depoSayim(env, BASE, G, x.depo, { ref: x.id, kim: yapan }); x.durum = 'tamam'; x.tamam = simdi; x.sonuc = { guncellenen: R.length, fark: R.filter((r) => (r.once ?? null) !== r.sonra).length }; await ssKaydet(); return j({ data: x }); } }
   return j({ hata: 'uç nokta bulunamadı' }, 404);
 }
