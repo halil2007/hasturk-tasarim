@@ -1094,7 +1094,7 @@ tr[data-o] .dsR{margin-left:6px}
 .djC .djI{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}.djC .djI b{font-size:14.5px}.djC code{display:inline-block;margin:4px 6px 0 0;padding:4px 8px;background:#f7f9f5;border:1px dashed #b9c8b5;border-radius:8px;font-size:13px}
 .djC .djA{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.djC .djR{font-size:12.5px;color:var(--muted)}
 @media (max-width:700px){.djFs .djTur,.djS{grid-template-columns:1fr}}
-</style></head>
+</style><style>/* TANIMSTOK_PANEL */.t2K .n:empty{display:none}</style></head>
 <body>
 <div class="app">
  <aside class="side">
@@ -1113,8 +1113,8 @@ tr[data-o] .dsR{margin-left:6px}
    </div></div>
    <div class="ng" data-g="urun" data-acik="0"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span class="nAd">Ürünler</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
     <a href="#urunler" data-v="urunler">Tüm ürünler<span class="bd o" id="bdUrun">0</span></a>
-    <a href="#satin-alma" data-v="satin-alma">Satın alma</a><a href="#depolar" data-v="depolar">Depolar</a><a href="#transferler" data-v="transferler">Transferler</a>
-    <a href="#stok-sayim" data-v="stok-sayim">Stok sayımı</a>
+    <a href="#satin-alma" data-v="satin-alma">Satın alma</a><a href="#depolar" data-v="depolar" hidden>Depolar</a><a href="#transferler" data-v="transferler" hidden>Transferler</a>
+    <a href="#stok-sayim" data-v="stok-sayim" hidden>Stok sayımı</a>
     <a href="#urun-tanim" data-v="urun-tanim">Tanımlamalar</a><!-- MENU2_PANEL -->
     <a href="#urun-ekle" data-v="urun-ekle" hidden></a><a href="#kategoriler" data-v="kategoriler" hidden></a><a href="#tedarikciler" data-v="tedarikciler" hidden></a>
     <a href="#stok-tahmini" data-v="stok-tahmini">Stok tahmini</a>
@@ -4578,10 +4578,13 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
     ['kisisellestirmeler', 'Ürün kişiselleştirmeleri', 'Müşteri sipariş verirken seçim yapar, yazı yazar; seçimler fiyata eklenir.', SVG('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/>')],
     ['etiketler', 'Etiketler', 'Müşterinin görmediği iç işaretler; filtre ve toplu işlemler için.', SVG('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>')],
     ['birimler', 'Ürün birimleri', 'Litre, kg gibi birimlerle ürün sayfasında birim fiyat (₺/Lt).', SVG('<path d="M7 3h10l-1 6H8zM8 9l-3 12h14L16 9"/>')],
-    ['sepet-linki', 'Sepet linki', 'Seçtiğiniz ürünlerle dolu sepete götüren hazır bağlantı.', SVG('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>')]];
+    ['sepet-linki', 'Sepet linki', 'Seçtiğiniz ürünlerle dolu sepete götüren hazır bağlantı.', SVG('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>')],
+    ['depolar', 'Depolar', 'Ürünlerin tutulduğu depolar, adresleri ve depo bazında stok.', SVG('<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/>'), '#depolar'],
+    ['transferler', 'Depolar arası transfer', 'Ürünleri bir depodan diğerine gönderin, teslim alın.', SVG('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'), '#transferler'],
+    ['stok-sayim', 'Stok sayımı', 'Raftaki adetleri sayın, sistemdeki stoğu düzeltin.', SVG('<path d="M9 5h11M9 12h11M9 19h11"/><path d="m3 5 1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/>'), '#stok-sayim']];
   // ===== Ana ekran =====
   const hub = async () => { const [t, P, K] = await Promise.all([tanim(true), urunler(), setler(true)]); TD = await sipApi('/suppliers', 'GET').catch(() => []); let L = []; try { L = await sipApi('/catalog-links', 'GET'); } catch (e) {}
-    const n = { kategoriler: new Set(P.map((p) => p.category).filter(Boolean)).size, markalar: new Set(P.map((p) => p.brand).filter(Boolean)).size, 'ozel-alanlar': t.alanlar.length, 'varyant-turleri': t.varyantlar.length, 'urun-gruplari': t.gruplar.length, tedarikciler: TD.length, kisisellestirmeler: K.length, etiketler: new Set([...t.etiketler.map((x) => x.ad), ...P.flatMap((p) => p.tags || [])]).size, birimler: P.filter((p) => p.unit).length, 'sepet-linki': L.length };
+    const n = { kategoriler: new Set(P.map((p) => p.category).filter(Boolean)).size, markalar: new Set(P.map((p) => p.brand).filter(Boolean)).size, 'ozel-alanlar': t.alanlar.length, 'varyant-turleri': t.varyantlar.length, 'urun-gruplari': t.gruplar.length, tedarikciler: TD.length, kisisellestirmeler: K.length, etiketler: new Set([...t.etiketler.map((x) => x.ad), ...P.flatMap((p) => p.tags || [])]).size, birimler: P.filter((p) => p.unit).length, 'sepet-linki': L.length, depolar: '', transferler: '', 'stok-sayim': '' }; // TANIMSTOK_PANEL
     const alt = { birimler: 'ürün', kategoriler: 'kategori' };
     $e('t2Hub').innerHTML = KART.map(([k, ad, a, ik, href]) => `<a class="t2K" href="${href || '#tanim/' + k}"><span class="ik">${ik}</span><span><b>${ad}<span class="n${n[k] ? '' : ' z'}">${n[k]}${alt[k] ? ' ' + alt[k] : ''}</span></b><small>${a}</small></span></a>`).join(''); };
 
@@ -6753,8 +6756,8 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
 
 // ---------- MENU2_PANEL: Tanımlamalar alt sayfaları ----------
 (function () {
-  const ALT = { kategoriler: 'Kategoriler', tedarikciler: 'Tedarikçiler', tanim: '' };
-  const ekle = () => ['kategoriler', 'tedarikciler'].forEach((v) => { const sct = document.getElementById('v-' + v); if (!sct || sct.querySelector('.m2Geri')) return; const a = document.createElement('a'); a.href = '#urun-tanim'; a.className = 'm2Geri'; a.textContent = '← Tanımlamalar'; sct.insertBefore(a, sct.firstChild); });
+  const ALT = { kategoriler: 'Kategoriler', tedarikciler: 'Tedarikçiler', tanim: '', depolar: '', transferler: '', 'stok-sayim': '' };
+  const ekle = () => ['kategoriler', 'tedarikciler', 'depolar', 'transferler', 'stok-sayim'].forEach((v) => { const sct = document.getElementById('v-' + v); if (!sct || sct.querySelector('.m2Geri')) return; const a = document.createElement('a'); a.href = '#urun-tanim'; a.className = 'm2Geri'; a.textContent = '← Tanımlamalar'; sct.insertBefore(a, sct.firstChild); });
   const isaret = () => { const v = (location.hash || '').slice(1).split('/')[0]; if (!(v in ALT)) return; const a = document.querySelector('#nav a[data-v="urun-tanim"]'); if (!a) return;
     setTimeout(() => { document.querySelectorAll('#nav a.on').forEach((x) => x.classList.remove('on')); a.classList.add('on'); const g = a.closest('.ng'); if (g && g.dataset.acik !== '1') { const b = g.querySelector('.nh'); b && b.click(); } }, 0); };
   addEventListener('hashchange', isaret); const ilk = () => { ekle(); isaret(); }; if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ilk); else ilk();
