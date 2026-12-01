@@ -356,7 +356,9 @@ function sayfaAyarUygula(h, sayfa, A) {
 }
 
 // ---------- site geneli (üst bilgi, menüler, alt bilgi) ----------
-const hrefAl = (a) => { const m = a.match(/\bhref="([^"]*)"/i); return m ? m[1].replace(/&amp;/g, '&') : ''; };
+const hrefHam = (a) => { const m = a.match(/\bhref="([^"]*)"/i); return m ? m[1].replace(/&amp;/g, '&') : ''; };
+// eşleştirme anahtarı: sayfadan sayfaya yazımı değişen bağlantılar aynı sayılır (ana sayfada "#planla", diğerlerinde "/#planla")
+const hrefAl = (a) => hrefHam(a).replace(/^\/(?=#)/, '');
 // Bir listenin (<ul>…</ul>) üst düzey <li> öğeleri → [{h, ad, html}]; anahtar h (aynı adres ikinciyse "~2")
 function liListe(h, ulS) {
   const ulE = ogeSonu(h, ulS); if (ulE < 0) return null; const a = icBas(h, ulS), e = icSon(h, ulE), say = {};
@@ -400,7 +402,7 @@ function ustLiUygula(li, m) {
   if (typeof m.vurgu === 'boolean') li = sinifAyarla(li, 'hl', m.vurgu);
   if (Array.isArray(m.alt) && m.alt.length) { const u = altUlBul(li);
     if (u >= 0) li = listeUygula(li, u, m.alt, yeniAltLi);
-    else { const A = altGor(m.alt).filter((x) => x.yeni); if (A.length) { const h = hrefAl((li.match(/<a\b[^>]*>/) || [''])[0]); li = sinifAyarla(li, 'md', true).replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/, (a0, a, ic, b) => (/class="/.test(a) ? a : a.replace('<a', '<a class="mdl"')) + ic.replace(/<svg[\s\S]*?<\/svg>/, '') + CHEV + b); li = li.replace(/<\/li>$/, megaHtml(m.ad || duzMetin(li), h, A) + '</li>'); } } }
+    else { const A = altGor(m.alt).filter((x) => x.yeni); if (A.length) { const h = hrefHam((li.match(/<a\b[^>]*>/) || [''])[0]); li = sinifAyarla(li, 'md', true).replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/, (a0, a, ic, b) => (/class="/.test(a) ? a : a.replace('<a', '<a class="mdl"')) + ic.replace(/<svg[\s\S]*?<\/svg>/, '') + CHEV + b); li = li.replace(/<\/li>$/, megaHtml(m.ad || duzMetin(li), h, A) + '</li>'); } } }
   return li;
 }
 const yeniUstLi = (m) => { const A = altGor(m.alt); return `<li class="md${m.vurgu ? ' hl' : ''}"><a href="${esc(m.link)}" class="mdl">${esc(m.ad)}${A.length ? CHEV : ''}</a>${A.length ? megaHtml(m.ad, m.link, A) : ''}</li>`; };

@@ -106,6 +106,8 @@ CSS = """<style>/* TEMA_PANEL3 */
 .tmMTr input,.tmLk input{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;background:#fff}
 .tmMTr input:focus,.tmLk input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .tmMAd{font-weight:600}
+.tmUM .tmMTr{flex-wrap:wrap;row-gap:4px}.tmUM .tmMTr>input{flex:1 1 calc(100% - 34px)}.tmUM .tmMS>.tmMTr>input{flex-basis:100%}.tmUM .tmMTr>.tmMB{margin-left:auto}
+.tmMT>.tmMTr .tmTut{align-self:center}
 .tmMB button.on{color:#d97706;background:#fff7ed}
 .tmMTb{display:grid;gap:6px}
 .tmMk{display:grid;gap:4px;font-size:11.5px;color:var(--muted);font-weight:600}
