@@ -35,7 +35,7 @@
 
   // ---- Özel alan düzenleyici (soru formu, bayi başvurusu) ----
   const ALTUR = [['metin', 'Kısa metin'], ['uzun', 'Uzun metin'], ['secim', 'Listeden seçim'], ['onay', 'Onay kutusu'], ['tarih', 'Tarih'], ['sayi', 'Sayı']];
-  const alanSatir = (a = {}) => `<div class="u3Al" data-id="${esc(a.id || '')}"><label>Alan adı<input class="aA" value="${esc(a.ad || '')}" maxlength="80" placeholder="ör. Sipariş numarası"></label><label>Tür<select class="aT">${ALTUR.map(([k, t]) => `<option value="${k}"${a.tur === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+  const alanSatir = (a = {}) => `<div class="u3Al" data-id="${esc(a.id || '')}"><label>Alan adı<input class="aA" value="${esc(a.ad || '')}" maxlength="80" placeholder="ör. Kullanım alanı"></label><label>Tür<select class="aT">${ALTUR.map(([k, t]) => `<option value="${k}"${a.tur === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
     <label class="aSw"${a.tur === 'secim' ? '' : ' hidden'}>Seçenekler <small>(virgülle)</small><input class="aS" value="${esc((a.secenekler || []).join(', '))}" placeholder="Bahçe, Sera, Tarla"></label><label class="z"><input type="checkbox" class="aZ"${a.zorunlu ? ' checked' : ''}> Zorunlu</label><button type="button" class="btn aX" style="color:var(--red)">Sil</button></div>`;
   const alanEditor = (id, L) => { const el = $e(id); el.innerHTML = `<div class="aL">${(L || []).map(alanSatir).join('') || ''}</div><button type="button" class="btn aE">+ Alan ekle</button>`;
     if (el.dataset.b) return; el.dataset.b = 1;
