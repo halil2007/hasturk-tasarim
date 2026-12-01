@@ -1,6 +1,7 @@
 // Tohum Express üyelik: kayıt, giriş, çıkış, şifre sıfırlama, hesabım (bilgiler, adresler, siparişler).
 // KV: "uye:<eposta>" üye kaydı (şifre PBKDF2-SHA256 ile), "uye-sip:<eposta>" sipariş numaraları, "uye-sifirla:<jeton>" (1 saat).
 // Oturum: imzalı, HttpOnly "te_uye" çerezi (30 gün). Üyelik isteğe bağlıdır; üye olmadan sipariş verilebilir.
+import { odemeAyar } from './odemeayar.js';
 import { odenmemisKart } from './siparis-api.js';
 import { guvenliMetin } from './temizlik.js';
 import { epostaOlay } from './eposta.js';
@@ -72,7 +73,7 @@ const siparisOzet = (o) => ({ no: o.no, tarih: o.tarih, durum: o.durum, odeme: o
 // ---------- SMS ile giriş / kayıt (NetGSM, tek kullanımlık kod) ----------
 // KV "otp:<amac>:<tel>" {h, d (deneme), n (gönderim)} 5 dk; "uye-tel:<5xxxxxxxxx>" → e-posta (yalnız SMS koduyla doğrulanmış numara); "otp-ok:<jeton>" → tel (15 dk, kayıt formu için)
 const OTP_SURE = 300;
-const smsAcik = async (env) => { const a = await smsAyar(env); return !!(a.kullanici && a.sifre && a.baslik); };
+const smsAcik = async (env) => { const a = await smsAyar(env); return !!(a.kullanici && a.sifre && a.baslik) && (await odemeAyar(env)).sms_giris !== false; };
 const siteAdi = (req) => /ilaclamapompasi/.test(new URL(req.url).hostname) ? 'İlaçlama Pompası' : 'Tohum Express';
 async function otpGonder(env, req, tel, amac) {
   const k = 'otp:' + amac + ':' + tel, onceki = (await env.SIPARIS.get(k, 'json')) || null;
@@ -167,6 +168,7 @@ export async function uyeApi(req, env, p, j) {
     const u = EPOSTA.test(e) ? await env.SIPARIS.get('uye:' + e, 'json') : null;
     const ozet = await sifreOzet(String(v.sifre || ''), u ? u.tuz : 'yok');
     if (!u || !esit(ozet, u.sifre)) return j({ hata: 'E-posta adresi ya da şifre hatalı.' }, 401);
+    if (u.dogrulandi === false && (await odemeAyar(env)).eposta_dogrulama) return j({ hata: 'Giriş için e-posta adresinizi doğrulayın: size gönderdiğimiz bağlantıyı açın.', dogrulama: true }, 403);
     u.son_giris = new Date().toISOString(); await env.SIPARIS.put('uye:' + e, JSON.stringify(u));
     return jc({ data: disa(u) }, 200, await oturumCerezi(env, u));
   }

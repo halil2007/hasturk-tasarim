@@ -1,4 +1,5 @@
 // Tohum Express siparişleri: kayıt (ödeme sayfasından) ve sipariş API'si. Kayıt alanı: Cloudflare KV (SIPARIS), "siparis:<no>".
+import { odemeAyar, odemeDogrula } from './odemeayar.js';
 import { depoSiparisDus, depoSiparisGeriAl } from './depo.js';
 import { magazaAyar } from './magaza.js';
 import { katalogOku, birimFiyat, stokDus } from './katalog-api.js';
@@ -39,6 +40,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   const ham = await req.text(); if (ham.length > 60000) return j({ hata: 'çok büyük' }, 413);
   let v; try { v = JSON.parse(ham); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const OD = odemeDogrula(await odemeAyar(env), v, await uyeOturum(req, env)); if (OD.hata) return j({ hata: OD.hata, giris: OD.giris || undefined }, OD.giris ? 401 : 422); // Ayarlar › Ödeme sayfası ve müşteri
   const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
   const ham_kalemler = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
   if (!ham_kalemler.length || metin(m.ad, 120).length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
@@ -84,17 +86,19 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;
   for (let d = 0; d < 5 && (await env.SIPARIS.get('siparis:' + n)); d++) n = env.CANLI ? await siparisNo(env, n) : n + 1;
   await env.SIPARIS.put('sayac', String(n));
-  const hTut = hk ? yuvarla(Math.max(0, Math.min(+hk.bakiye || 0, ara - indirim - puanK))) : 0, tamHediye = hk && yuvarla(ara + kargo - indirim - puanK - hTut) <= 0;
+  const hdU = OD.hediye ? +OD.hediye.ucret || 0 : 0; // hediye paketi ücreti
+  const hTut = hk ? yuvarla(Math.max(0, Math.min(+hk.bakiye || 0, ara + hdU - indirim - puanK))) : 0, tamHediye = hk && yuvarla(ara + kargo + hdU - indirim - puanK - hTut) <= 0;
   const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = !tamHediye && v.odeme === 'kart' && kartAcik(await posAyar(env));
-  let cariB = null; if (!tamHediye && v.odeme === 'cari') { const cr = await cariKontrol(env, await uyeOturum(req, env), yuvarla(ara + kargo - indirim - puanK - hTut)); if (cr.hata) return j({ hata: cr.hata }, 422); cariB = cr.b; } // Bayi: açık hesap (cari)
+  let cariB = null; if (!tamHediye && v.odeme === 'cari') { const cr = await cariKontrol(env, await uyeOturum(req, env), yuvarla(ara + kargo + hdU - indirim - puanK - hTut)); if (cr.hata) return j({ hata: cr.hata }, 422); cariB = cr.b; } // Bayi: açık hesap (cari)
   const kayit = {
     no: n, tarih: simdi, guncelleme: simdi, durum: tamHediye || cariB ? 'yeni' : 'odeme_bekleniyor', odeme: tamHediye ? 'hediye_karti' : cariB ? 'cari' : kartla ? 'kart' : 'eft', hediye_karti: hk ? { kod: hk.kod, tutar: hTut } : undefined, // kartta banka onayıyla 'yeni' olur (pos.js)
-    ara_toplam: ara, kargo, indirim, toplam: yuvarla(ara + kargo - indirim - puanK - hTut), para: 'TRY', kupon: ind.kuponKod || null, teklif: tkl ? tkl.kayit : null, kampanyalar: kmp.uygulanan.length ? kmp.uygulanan.map((x) => ({ id: x.id, baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })) : undefined, puan_kullanilan: puanK, puan_eposta: puanK ? uye.eposta : null,
+    ara_toplam: ara, kargo, indirim, hediye_paketi: OD.hediye || undefined, toplam: yuvarla(ara + kargo + hdU - indirim - puanK - hTut), para: 'TRY', kupon: ind.kuponKod || null, teklif: tkl ? tkl.kayit : null, kampanyalar: kmp.uygulanan.length ? kmp.uygulanan.map((x) => ({ id: x.id, baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })) : undefined, puan_kullanilan: puanK, puan_eposta: puanK ? uye.eposta : null,
     musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta },
     teslimat: adresAl(v.teslimat),
     fatura: f.tip === 'kurumsal' ? { tip: 'kurumsal', unvan: metin(f.unvan, 200), vkn: metin(f.vkn, 11).replace(/\D/g, ''), vd: metin(f.vd, 80), adres: adresAl(f.adres) } : { tip: 'bireysel', ad: metin(f.ad, 120), tckn: metin(f.tckn, 11).replace(/\D/g, ''), adres: adresAl(f.adres) },
     not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu', k: 'Müşteri (site)' }], oturum: oturumAl(v.oturum, req), olcum: olcumIz(req, v), pazarlama: pzKaynak(req),
   };
+  if (OD.hediye) { kayit.not = ('🎁 Hediye paketi' + (OD.hediye.ucret ? ' (' + OD.hediye.ucret.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL)' : '') + (OD.hediye.not ? ' · Not: ' + OD.hediye.not : '') + (kayit.not ? '\n' + kayit.not : '')).slice(0, 1400); kayit.gecmis.push({ t: simdi, m: 'Müşteri hediye paketi istedi', k: 'Müşteri (site)' }); }
   if (kayit.puan_kullanilan > 0 || kayit.kupon) { const h = await indirimAyir(env, kayit, kayit.puan_eposta); if (h) return j({ hata: h }, 409); }
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   { const OS = kayit.kalemler.filter((y) => y.onsiparis); if (OS.length) { const et = (await onsiparisBul(env, OS[0].onsiparis.anahtar) || {}).etiket || 'Ön sipariş'; kayit.etiketler = [...new Set([...(kayit.etiketler || []), et])]; kayit.gecmis.push({ t: simdi, m: 'Ön sipariş: ' + OS.map((y) => y.ad + ' · tahmini gönderim ' + y.onsiparis.gonderim).join('; '), k: 'Sistem (ön sipariş)' }); } }
