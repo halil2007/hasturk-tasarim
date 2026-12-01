@@ -3815,7 +3815,7 @@ function sdOturum(no) {
   if (!m) { document.body.insertAdjacentHTML('beforeend', '<div id="otOn"><div class="k"><div class="h"><b>Sipariş oturum ayrıntıları</b><button type="button" aria-label="Kapat">×</button></div><div class="b"></div></div></div>'); m = document.getElementById('otOn'); m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.h button')) m.classList.remove('on'); }); }
   { const h = m.querySelector('.h b'); if (h) h.textContent = 'Sipariş oturum ayrıntıları'; } // TERKDONUSUM_PANEL ortak pencere
   const u = s.utm || {}, b0 = (s.sayfalar[0] || {}).t || 0;
-  m.querySelector('.b').innerHTML = `<div class="s">🧭 Sipariş <b>${sdKaynak(s)}</b> ile oluşturulmuştur.<br>🌐 Yönlendiren: ${s.ref ? `<a href="${esc(s.ref)}" target="_blank" rel="noopener">${esc(s.ref)}</a>` : '—'}<br>🖥 Cihaz: ${esc(s.cihaz)} - ${esc(s.os)} - ${esc(s.tarayici)}<br>⏳ Oturum süresi: ${sdSure(s.sure)}<br>🔗 Başlangıç sayfası: ${s.ilk ? `<a href="${esc(s.ilk)}" target="_blank" rel="noopener">${esc(s.ilk)}</a>` : '—'}</div>
+  m.querySelector('.b').innerHTML = `<div class="s">🧭 Sipariş <b>${sdKaynak(s)}</b> ile oluşturulmuştur.<br>🌐 Yönlendiren: ${s.ref ? `<a href="${esc(guvUrl(s.ref))}" target="_blank" rel="noopener">${esc(s.ref)}</a>` : '—'}<br>🖥 Cihaz: ${esc(s.cihaz)} - ${esc(s.os)} - ${esc(s.tarayici)}<br>⏳ Oturum süresi: ${sdSure(s.sure)}<br>🔗 Başlangıç sayfası: ${s.ilk ? `<a href="${esc(guvUrl(s.ilk))}" target="_blank" rel="noopener">${esc(s.ilk)}</a>` : '—'}</div>
     <b>UTM bilgileri</b><div style="color:var(--muted);margin-bottom:12px">${Object.keys(u).length ? Object.entries(u).map(([k, v]) => `utm_${esc(k)}: <b style="color:#0f172a">${esc(v)}</b>`).join('<br>') : 'UTM bilgisi bulunamadı.'}</div>
     <b>Gezilen sayfalar (${s.sayfalar.length})</b><ol>${s.sayfalar.map((x) => `<li>${esc(x.u)} <span style="color:var(--muted)">+${sdSure(Math.round((x.t - b0) / 1000))}</span></li>`).join('')}</ol>`;
   m.classList.add('on');
@@ -4289,7 +4289,7 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
     // ziyaretler: 30 dk içindeki sayfalar tek ziyaret
     const Z = [...(t.ziyaret || [])].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)), G = [];
     Z.forEach((x) => { const z = Date.parse(x.t), g = G[G.length - 1]; if (g && z - g.son < 30 * 6e4) { g.L.push(x); g.son = z; } else G.push({ bas: z, son: z, L: [x] }); });
-    G.forEach((g) => { const dk = Math.max(1, Math.round((g.son - g.bas) / 6e4)); L.push({ z: g.bas, ic: '👀', h: `Müşteri siteye geri döndü · <b>${g.L.length} sayfa</b>${g.L.length > 1 ? ', ~' + dk + ' dk' : ''}<div class="tzD tzS">${g.L.map((x) => `<span><time>${tzSa(Date.parse(x.t))}</time><a href="${esc(x.y)}" target="_blank" rel="noopener">${esc(tzSayfa(x.y, x.b))}</a></span>`).join('')}</div>` }); });
+    G.forEach((g) => { const dk = Math.max(1, Math.round((g.son - g.bas) / 6e4)); L.push({ z: g.bas, ic: '👀', h: `Müşteri siteye geri döndü · <b>${g.L.length} sayfa</b>${g.L.length > 1 ? ', ~' + dk + ' dk' : ''}<div class="tzD tzS">${g.L.map((x) => `<span><time>${tzSa(Date.parse(x.t))}</time><a href="${esc(guvUrl(x.y))}" target="_blank" rel="noopener">${esc(tzSayfa(x.y, x.b))}</a></span>`).join('')}</div>` }); });
     if (t.siparis) L.push({ z: Date.parse(t.kapanis || t.son), ic: '✅', h: `Sipariş verildi: <a href="#siparis/${esc(t.siparis)}">#${esc(t.siparis)}</a> · ${tlx(t.ciro)}` });
     (t.yorumlar || []).forEach((x) => L.push({ z: Date.parse(x.t), ic: '💬', y: 1, h: `<b class="by">${esc(x.kim || 'Personel')} <em>personel</em></b><div class="tzY">${esc(x.metin)}</div>` }));
     L.sort((a, b) => b.z - a.z); let son = '';
@@ -4304,7 +4304,7 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
   window.terkOturum = () => { const s0 = TZ && TZ.oturum; if (!s0) return; let m = document.getElementById('otOn');
     if (!m) { document.body.insertAdjacentHTML('beforeend', '<div id="otOn"><div class="k"><div class="h"><b>Sepet oturum ayrıntıları</b><button type="button" aria-label="Kapat">×</button></div><div class="b"></div></div></div>'); m = document.getElementById('otOn'); m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.h button')) m.classList.remove('on'); }); }
     const h = m.querySelector('.h b'); if (h) h.textContent = 'Sepet oturum ayrıntıları'; const u = s0.utm || {}, S = s0.sayfalar || [], b0 = (S[0] || {}).t || 0;
-    m.querySelector('.b').innerHTML = `<div class="s">🧭 Sepet <b>${sdKaynak(s0)}</b> ile oluşturulmuştur.<br>🌐 Yönlendiren: ${s0.ref ? `<a href="${esc(s0.ref)}" target="_blank" rel="noopener">${esc(s0.ref)}</a>` : '—'}<br>🖥 Cihaz: ${esc(s0.cihaz || '')} - ${esc(s0.os || '')} - ${esc(s0.tarayici || '')}<br>⏳ Oturum süresi: ${sdSure(s0.sure)}<br>🔗 Başlangıç sayfası: ${s0.ilk ? `<a href="${esc(s0.ilk)}" target="_blank" rel="noopener">${esc(s0.ilk)}</a>` : '—'}</div>
+    m.querySelector('.b').innerHTML = `<div class="s">🧭 Sepet <b>${sdKaynak(s0)}</b> ile oluşturulmuştur.<br>🌐 Yönlendiren: ${s0.ref ? `<a href="${esc(guvUrl(s0.ref))}" target="_blank" rel="noopener">${esc(s0.ref)}</a>` : '—'}<br>🖥 Cihaz: ${esc(s0.cihaz || '')} - ${esc(s0.os || '')} - ${esc(s0.tarayici || '')}<br>⏳ Oturum süresi: ${sdSure(s0.sure)}<br>🔗 Başlangıç sayfası: ${s0.ilk ? `<a href="${esc(guvUrl(s0.ilk))}" target="_blank" rel="noopener">${esc(s0.ilk)}</a>` : '—'}</div>
       <b>UTM bilgileri</b><div style="color:var(--muted);margin-bottom:12px">${Object.keys(u).length ? Object.entries(u).map(([k, v]) => `utm_${esc(k)}: <b style="color:#0f172a">${esc(v)}</b>`).join('<br>') : 'UTM bilgisi bulunamadı.'}</div>
       <b>Gezilen sayfalar (${S.length})</b><ol>${S.map((x) => `<li>${esc(x.u)} <span style="color:var(--muted)">+${sdSure(Math.round((x.t - b0) / 1000))}</span></li>`).join('')}</ol>`;
     m.classList.add('on'); };
@@ -5022,14 +5022,14 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
   }
 
   // Göstermelik düğmeler: gerçek duruma göre
-  const ACIK = ['Üst duyuru şeridinde eşiği göster', 'Ürün sayfası, açılır sepet ve sepette', 'Kredi / banka kartı (3D Secure)', 'Havale / EFT', 'Ödeme sayfasında bireysel / kurumsal fatura seçimi', 'Bireysel faturada T.C. kimlik no zorunlu', 'Kurumsal faturada vergi dairesi ve vergi no zorunlu', 'Stok tükenen ürünü listelerin sonuna al', 'Paket ürünlerde (setlerde) stok içerikten', 'Ekim bilgisi kutularını göster', 'Uzun açıklamalarda', 'WhatsApp ile sipariş düğmesi', '“Hemen al” düğmesi', 'Birlikte iyi gider önerileri', 'Ürün listelerinde o ay ekilen tohumları öne al', 'Bir sonraki ayın tohumlarını da öne al', 'Ana sayfada “Bu ay ne ekilir?”', 'Site haritası (sitemap.xml) otomatik', 'Ürün yapılandırılmış verisi', 'Çerez bandı göster', 'Kargo durumu değişince siparişi'];
+  const ACIK = ['Üst duyuru şeridinde eşiği göster', 'Ürün sayfası, açılır sepet ve sepette', 'Kredi / banka kartı (3D Secure)', 'Havale / EFT', 'Ödeme sayfasında bireysel / kurumsal fatura seçimi', 'Bireysel faturada T.C. kimlik no zorunlu', 'Kurumsal faturada vergi dairesi ve vergi no zorunlu', 'Ürün listelerinde o ay ekilen tohumları öne al', 'Bir sonraki ayın tohumlarını da öne al', 'Ana sayfada “Bu ay ne ekilir?”', 'Site haritası (sitemap.xml) otomatik', 'Ürün yapılandırılmış verisi', 'Çerez bandı göster', 'Kargo durumu değişince siparişi'];
   const SIL = ['Tüm personel için iki adımlı doğrulama', 'Personel işlemleri kayıt altına alınsın', 'Mesai dışı girişte', 'Etikette paket içeriğini göster', 'Etikette uyarıları göster', 'Etikette sipariş numarasını göster', 'Ağır ürünlerde', 'Kapıda ödeme', 'Mağazadan teslim alma', 'Canlı fide ve fidelerde', 'Ödeme linki ile ödeme', 'Stoğa giren ürün için', 'Alış fiyatı ve kâr oranını', 'Aylık tohum seti varsa', 'İki adımlı doğrulama zorunlu', 'Yorum yıldızları: yalnız bu sitede'];
   const DEG = { '5 hatalı girişte hesabı 15 dakika kilitle': 'Hatalı girişte geçici kilit (aynı ağdan 8 hatalı denemede 15 dakika)', 'Panel oturumu 8 saat sonra kapansın': 'Panel oturumu 12 saat sonra kendiliğinden kapanır' };
   document.querySelectorAll('.ay-p .sw').forEach((sw) => { const sp = sw.querySelector('span'), tg = sw.querySelector('button.tg'); if (!sp || !tg) return; const t = sp.textContent.trim();
     if (SIL.some((x) => t.startsWith(x))) { sw.remove(); return; }
     const d = Object.keys(DEG).find((x) => t.startsWith(x)); if (d) { sp.firstChild.textContent = DEG[d]; tg.outerHTML = '<span class="k2D a" title="Sistemde her zaman açık">Açık</span>'; return; }
     if (ACIK.some((x) => t.startsWith(x))) tg.outerHTML = '<span class="k2D a" title="Sistemde her zaman açık">Açık</span>'; });
-  { const au = $e('ay-urun'); if (au) { [...au.querySelectorAll('label.f')].forEach((l) => { if (/Az stok uyarısı/.test(l.textContent)) l.outerHTML = '<div class="f">Az stok uyarısı<small class="kN" style="display:block;margin-top:6px">Ayarlar › <a href="#" onclick="ayAc(\'oto\');return false">Otomasyonlar</a> sayfasında</small></div>'; if (/Stok bitince/.test(l.textContent)) l.querySelectorAll('select').forEach((x) => { x.disabled = true; x.style.background = '#f8fafc'; }); }); } }
+  { const au = $e('ay-urun'); if (au) { [...au.querySelectorAll('label.f')].forEach((l) => { if (/Az stok uyarısı/.test(l.textContent)) l.outerHTML = '<div class="f">Az stok uyarısı<small class="kN" style="display:block;margin-top:6px">Ayarlar › <a href="#" onclick="ayAc(\'oto\');return false">Otomasyonlar</a> sayfasında</small></div>'; }); } }
   document.querySelectorAll('.ay-p .card').forEach((c) => { if (!c.querySelector('.sw,label,input,table,select,button,[id]') && c.textContent.trim().length < 60) c.remove(); });
   // Koda bağlı değerler salt okunur: kargo eşiği, mağaza bilgileri
   const kargoK = null; /* MAGAZA_PANEL: kargo eşiği artık düzenlenebilir */
@@ -7172,6 +7172,27 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
       const b = e.target.closest('[data-dx]'); if (!b) return; iki(b, async () => { b.disabled = true; try { const r = await sipApi('/digital/orders/' + no + '/' + b.dataset.dx, 'POST'); document.getElementById('djCm').innerHTML = `<span style="color:var(--g)">✓ ${b.dataset.dx === 'deliver' ? 'Teslim edildi' : b.dataset.dx === 'renew' ? 'Bağlantılar yenilendi ve gönderildi' : 'Gönderildi'}${r && r.eposta && !r.eposta.ok ? ' (e-posta gönderilemedi: ' + esc(r.eposta.hata || '') + ')' : ''}</span>`; setTimeout(() => kart(o), 800); } catch (z) { b.disabled = false; document.getElementById('djCm').innerHTML = `<span style="color:var(--red)">${esc(z.message)}</span>`; } }); });
   };
 })();
+
+// URUNAYAR_PANEL: Ayarlar › Ürün ve stok
+(function () {
+  const el = document.getElementById('ay-urun'); if (!el) return;
+  const ESL = [['Stok tükenen ürünü listelerin sonuna al', 'stok_sona'], ['Paket ürünlerde (setlerde) stok içerikten', 'set_stok'], ['Ekim bilgisi kutularını göster', 'ekim_kutu'], ['Uzun açıklamalarda', 'devamini_gor'], ['WhatsApp ile sipariş düğmesi', 'whatsapp'], ['“Hemen al” düğmesi', 'hemen_al'], ['Birlikte iyi gider önerileri', 'birlikte']];
+  el.querySelectorAll('.sw').forEach((sw) => { const sp = sw.querySelector('span'), tg = sw.querySelector('button.tg'); if (!sp || !tg) return; const e = ESL.find(([t]) => sp.textContent.trim().startsWith(t)); if (e) { tg.dataset.ua = e[1]; tg.type = 'button'; tg.setAttribute('role', 'switch'); tg.setAttribute('aria-label', sp.firstChild.textContent.trim()); } });
+  const sel = [...el.querySelectorAll('label.f')].map((l) => /Stok bitince/.test(l.textContent) && l.querySelector('select')).find(Boolean);
+  if (sel) { sel.innerHTML = '<option value="haber">Ürün görünsün, “Gelince haber ver” çıksın</option><option value="gizle">Kategori listelerinde gizlensin (ürün sayfası açık kalır)</option>'; sel.disabled = true; sel.dataset.ua = 'stok_bitince'; }
+  const m = document.createElement('p'); m.className = 'kN'; m.id = 'uaM'; m.style.cssText = 'margin:2px 0 0;min-height:18px'; el.querySelector('.ay-h').after(m);
+  const yaz = (t, h) => { m.textContent = t; m.style.color = h ? '#b42318' : '#067647'; };
+  let A = null;
+  const ciz = () => { el.querySelectorAll('button[data-ua]').forEach((b) => { const on = A[b.dataset.ua] !== false; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); b.disabled = false; }); if (sel) { sel.value = A.stok_bitince || 'haber'; sel.disabled = false; sel.style.background = ''; } };
+  const kaydet = async (deg) => { try { const r = await sipApi('/settings/product', 'PUT', { data: deg }); A = r && r.data ? r.data : r; ciz(); yaz('✓ Kaydedildi; sitede bir dakika içinde geçerli.'); } catch (e) { yaz(e.message || 'Kaydedilemedi', true); if (A) ciz(); } };
+  el.addEventListener('click', (e) => { const b = e.target.closest('button[data-ua]'); if (!b || !A) return; e.preventDefault(); e.stopImmediatePropagation(); b.disabled = true; kaydet({ [b.dataset.ua]: !b.classList.contains('on') }); }, true);
+  if (sel) sel.addEventListener('change', () => kaydet({ stok_bitince: sel.value }));
+  el.querySelectorAll('button[data-ua]').forEach((b) => { b.disabled = true; });
+  let yk = 0; new MutationObserver(() => { if (!el.hidden && !yk) { yk = 1; sipApi('/settings/product', 'GET').then((r) => { A = r && r.data ? r.data : r; ciz(); }).catch((e) => { yk = 0; yaz(e.message || 'Ayarlar okunamadı', true); }); } }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+})();
+
+// Kayıtlı bağlantılarda yalnız http(s) ve site içi yol (javascript: vb. çalışmaz)
+window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test(u) || /^\/(?![\/\\])/.test(u) ? u : '#'; };
 </script>
 </body>
 </html>

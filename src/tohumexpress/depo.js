@@ -8,7 +8,7 @@
 // varsayılan depoya (sevk önceliği en yüksek satışa açık depo) yazılır; böylece toplam her zaman tutarlı kalır.
 // Sipariş: siparis-api.js stokDus'tan ÖNCE depoSiparisDus çağrılır (sevk önceliğiyle depolardan düşer, dağılım siparişe yazılır);
 // iptalde stokDus(+1)'den ÖNCE depoSiparisGeriAl (aynı depolara geri). Depo kurulmamışsa (KV "depolar" yok) hiçbir şey yapmaz.
-import { katalogOku, stokAyarla, urunDisa, paketi } from './katalog-api.js';
+import { katalogOku, stokAyarla, urunDisa, paketStok as paketi } from './katalog-api.js';
 
 const HMAX = 3000, TMAX = 1000;
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>`]/g, '').trim().slice(0, n);

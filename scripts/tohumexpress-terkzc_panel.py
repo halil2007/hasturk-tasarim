@@ -25,7 +25,7 @@ FN = r"""  // TERKZC_PANEL: zaman çizelgesi
     // ziyaretler: 30 dk içindeki sayfalar tek ziyaret
     const Z = [...(t.ziyaret || [])].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)), G = [];
     Z.forEach((x) => { const z = Date.parse(x.t), g = G[G.length - 1]; if (g && z - g.son < 30 * 6e4) { g.L.push(x); g.son = z; } else G.push({ bas: z, son: z, L: [x] }); });
-    G.forEach((g) => { const dk = Math.max(1, Math.round((g.son - g.bas) / 6e4)); L.push({ z: g.bas, ic: '👀', h: `Müşteri siteye geri döndü · <b>${g.L.length} sayfa</b>${g.L.length > 1 ? ', ~' + dk + ' dk' : ''}<div class="tzD tzS">${g.L.map((x) => `<span><time>${tzSa(Date.parse(x.t))}</time><a href="${esc(x.y)}" target="_blank" rel="noopener">${esc(tzSayfa(x.y, x.b))}</a></span>`).join('')}</div>` }); });
+    G.forEach((g) => { const dk = Math.max(1, Math.round((g.son - g.bas) / 6e4)); L.push({ z: g.bas, ic: '👀', h: `Müşteri siteye geri döndü · <b>${g.L.length} sayfa</b>${g.L.length > 1 ? ', ~' + dk + ' dk' : ''}<div class="tzD tzS">${g.L.map((x) => `<span><time>${tzSa(Date.parse(x.t))}</time><a href="${esc(guvUrl(x.y))}" target="_blank" rel="noopener">${esc(tzSayfa(x.y, x.b))}</a></span>`).join('')}</div>` }); });
     if (t.siparis) L.push({ z: Date.parse(t.kapanis || t.son), ic: '✅', h: `Sipariş verildi: <a href="#siparis/${esc(t.siparis)}">#${esc(t.siparis)}</a> · ${tlx(t.ciro)}` });
     (t.yorumlar || []).forEach((x) => L.push({ z: Date.parse(x.t), ic: '💬', y: 1, h: `<b class="by">${esc(x.kim || 'Personel')} <em>personel</em></b><div class="tzY">${esc(x.metin)}</div>` }));
     L.sort((a, b) => b.z - a.z); let son = '';

@@ -92,7 +92,7 @@ async function soruPublic(req, env, j, url, K) {
   return j({ ok: true });
 }
 // Hesabım › Sorularım (üyenin e-postasıyla sorduğu sorular)
-async function soruBenim(req, env, j) { const A = await appAyar(env, 'soru'); if (!A.aktif || !A.yerler.hesabim) return j({ aktif: false }); const u = await uyeOturum(req, env); if (!u) return j({ hata: 'Giriş yapın.' }, 401);
+async function soruBenim(req, env, j) { const A = await appAyar(env, 'soru'); if (!A.aktif || !A.yerler.hesabim) return j({ aktif: false }); const u = await uyeOturum(req, env); if (!u) return j({ hata: 'Giriş yapın.' }, 401); if (u.dogrulandi === false) return j({ aktif: true, liste: [], dogrulanmadi: true });
   const e = ep(u.eposta), L = (await env.SIPARIS.get('soru-liste', 'json')) || [], Q = [];
   for (let i = 0; i < Math.min(L.length, 600) && Q.length < 50; i += 50) for (const q of (await Promise.all(L.slice(i, i + 50).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean)) if (q.eposta === e) Q.push({ slug: q.slug, urun_ad: q.urun_ad, soru: q.soru, cevap: q.durum === 'gizli' ? null : q.cevap || null, t: q.t, durum: q.durum });
   return j({ aktif: true, liste: Q }); }
@@ -193,6 +193,7 @@ async function davetUye(req, env, j) {
   if (!A.aktif) return j({ aktif: false });
   if (A.ozellik.hesabim === false) return j({ aktif: false });
   if (A.bitis && Date.parse(A.bitis) < Date.now()) return j({ aktif: false });
+  if (u.dogrulandi === false) return j({ aktif: true, uygun: false, metin: A.metin, dogrulanmadi: true }); // doğrulanmamış hesap o adresin davet kodunu/geçmişini görmez
   const e = ep(u.eposta); if (A.getiren_siparis && !(await teslimliSiparisVar(env, e))) return j({ aktif: true, uygun: false, metin: A.metin });
   const kod = await davetKodu(env, e, u.ad), L = ((await env.SIPARIS.get('davet-log', 'json')) || []).filter((x) => x.getiren === e);
   return j({ aktif: true, uygun: true, kod, link: SITE + '/?davet=' + encodeURIComponent(kod), gelen: A.gelen, getiren: A.getiren, ilk_siparis: A.ilk_siparis !== false, sinir: +A.sinir || 0, bitis: A.bitis || null, metin: A.metin, whatsapp: A.ozellik.whatsapp !== false, sayi: L.filter((x) => x.olay === 'odul').length, kazanc: yuv(L.reduce((t, x) => t + (+x.odul || 0), 0)) });
@@ -240,7 +241,7 @@ export function bayiBirim(x, b, F) {
 }
 // kampanya.js › kampanyaHesapla: giriş yapmış bayiye indirim satırı (kalemler kategori bilgisiyle gelir)
 export async function bayiHesap(env, uye, kalemler, ara) {
-  if (!uye || !uye.eposta) return null; const b = await bayiBul(env, uye.eposta); if (!b) return null;
+  if (!uye || !uye.eposta || uye.dogrulandi === false) return null; const b = await bayiBul(env, uye.eposta); if (!b) return null; // doğrulanmamış hesap bayi fiyatı görmez
   const A0 = await appAyar(env, 'bayi'), F = A0.ozellik.urun_fiyat !== false ? ((await env.SIPARIS.get('bayi-fiyat', 'json')) || {})[b.seviye] || {} : {}; let tutar = 0;
   for (const x of kalemler) tutar += Math.max(0, x.birim - bayiBirim(x, b, F)) * x.adet;
   tutar = yuv(Math.min(tutar, ara)); const min = +b.sv.min || 0;
@@ -256,7 +257,7 @@ export function cariOzet(c, cari) { const simdi = Date.now(); let gec = 0, acikB
   for (const h of [...c.hareket].reverse()) { if (!(h.tutar > 0)) continue; const kalan = Math.max(0, h.tutar - odenen); odenen = Math.max(0, odenen - h.tutar); acikBorc += kalan; if (kalan > 0 && h.vade && Date.parse(h.vade) < simdi) gec += kalan; }
   return { bakiye: yuv(c.bakiye), limit: cari.limit, kullanilabilir: cari.limit ? yuv(Math.max(0, cari.limit - c.bakiye)) : null, vadesi_gecen: yuv(gec), vade: cari.vade, acik: cari.acik }; }
 // Sipariş: ödeme yöntemi "cari" — açık hesabı olan bayi, limit ve vadesi geçmiş borç kontrolü
-export async function cariKontrol(env, uye, toplam) { if (!uye || !uye.eposta) return { hata: 'Açık hesapla sipariş için giriş yapın.' }; const b = await bayiBul(env, uye.eposta);
+export async function cariKontrol(env, uye, toplam) { if (!uye || !uye.eposta) return { hata: 'Açık hesapla sipariş için giriş yapın.' }; if (uye.dogrulandi === false) return { hata: 'Açık hesapla sipariş için önce e-posta adresinizi doğrulayın.' }; const b = await bayiBul(env, uye.eposta);
   if (!b || !b.cari.acik) return { hata: 'Hesabınız açık hesapla (cari) sipariş vermeye tanımlı değil.' }; const o = cariOzet(await cariOku(env, uye.eposta), b.cari);
   if (o.vadesi_gecen > 0 && (await appAyar(env, 'bayi')).cari_vade_engel !== false) return { hata: `Vadesi geçmiş ${yuv(o.vadesi_gecen).toLocaleString('tr-TR')} TL borcunuz var; ödeme yapınca açık hesapla sipariş verebilirsiniz.` };
   if (b.cari.limit && o.bakiye + toplam > b.cari.limit + 0.009) return { hata: `Açık hesap limitiniz yetersiz (kullanılabilir: ${yuv(Math.max(0, b.cari.limit - o.bakiye)).toLocaleString('tr-TR')} TL).` };
@@ -268,7 +269,7 @@ export async function cariGeriAl(env, o) { try { if (o.odeme !== 'cari') return;
   const fark = yuv(hedef - yazilan); if (fark > 0.009) await cariYaz(env, e, { tur: 'iade', tutar: -fark, no: o.no, aciklama: 'Sipariş #' + o.no + ' iptal/iade', ref: 'iade:' + o.no + ':' + Date.now().toString(36) }); } catch (x) {} }
 async function bayiPublic(req, env, j, p) {
   const A = await appAyar(env, 'bayi');
-  if (p === '/api/bayi' && req.method === 'GET') { if (!A.aktif) return j({ aktif: false }); const u = await uyeOturum(req, env), b = u ? await bayiBul(env, u.eposta) : null;
+  if (p === '/api/bayi' && req.method === 'GET') { if (!A.aktif) return j({ aktif: false }); const u = await uyeOturum(req, env), b = u && u.dogrulandi !== false ? await bayiBul(env, u.eposta) : null;
     const sy = { sayfa: acik(A, 'bayilik_sayfasi') && acik(A, 'basvuru') && !!A.basvuru, alt_link: !!A.sayfa.alt_link, alt_link_ad: A.sayfa.alt_link_ad || 'Bayilik', urun_sayfasi: A.ozellik.urun_sayfasi !== false, hesabim: A.ozellik.hesabim !== false };
     if (!b) return j({ aktif: true, bayi: false, basvuru: sy.sayfa, ...sy });
     return j({ aktif: true, bayi: true, ...sy, seviye: b.sv.ad, oran: b.liste ? 0 : iskonto(b.sv.oran), min: +b.sv.min || 0, birlesir: !!A.birlesir, liste: b.liste ? { ad: b.liste.ad, genel: iskonto(b.liste.genel), kategori: (b.liste.kategori || []).map((r) => ({ kat: r.kat, deger: iskonto(r.deger) })), urun: (b.liste.urun || []).map((r) => ({ anahtar: r.anahtar, tur: r.tur, deger: r.tur === 'yuzde' ? iskonto(r.deger) : +r.deger })) } : null, fiyat: A.ozellik.urun_fiyat !== false ? ((await env.SIPARIS.get('bayi-fiyat', 'json')) || {})[b.seviye] || {} : {}, cari: b.cari.acik ? cariOzet(await cariOku(env, b.eposta), b.cari) : null }); }

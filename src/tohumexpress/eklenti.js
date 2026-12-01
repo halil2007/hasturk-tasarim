@@ -9,7 +9,8 @@ const SK = 'eklenti-script', DK = 'eklenti-dosya', DOSYA_MAX = 512 * 1024, KOD_M
 const SAYFALAR = ['tum', 'ana', 'kategori', 'urun', 'sepet', 'odeme', 'hesabim', 'blog', 'diger'];
 const UZANTI = { html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8', txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', js: 'application/javascript; charset=utf-8', json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json; charset=utf-8' };
 const OZEL_AD = { 'apple-developer-merchantid-domain-association': 'text/plain; charset=utf-8' };
-const SITE_AYRILMIS = new Set(['robots.txt', 'sitemap.xml', 'google-urunler.xml', 'favicon.ico', 'manifest.json']);
+const SITE_AYRILMIS = new Set(['robots.txt', 'sitemap.xml', 'google-urunler.xml', 'favicon.ico', 'manifest.json', 'llms.txt', // sitenin kendi (dinamik) dosyaları da
+  'sozlesme.js', 'kur.js', 'baski.js', 'moda.js', 'uygulama.js', 'dijital.js', 'sayac.js', 'onsiparis.js', 'oyun.js', 'popup.js', 'teklif.js', 'urunbul.js', 'sw.js']);
 const kimlik = () => Date.now().toString(36) + crypto.randomUUID().replace(/-/g, '').slice(0, 6);
 const metin = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 
@@ -63,9 +64,10 @@ export async function dosyaYanit(env, p) {
   const ad = String(p || '').slice(1);
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(ad) || (!ad.includes('.') && !OZEL_AD[ad])) return null; // ürün adresleri (nokta içermez) hiç KV'ye gitmez
   let L = []; try { L = await dosyalar(env); } catch (e) { return null; }
+  if (SITE_AYRILMIS.has(ad.toLowerCase())) return null; // eskiden yüklenmiş olsa bile sitenin dosyasını gölgelemesin
   const d = L.find((x) => x.ad === ad && x.aktif !== false); if (!d) return null;
   const icerik = await env.SIPARIS.get(DK + ':' + ad); if (icerik == null) return null;
-  return new Response(icerik, { headers: { 'Content-Type': d.tur || 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' } });
+  return new Response(icerik, { headers: { 'Content-Type': d.tur || 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff', ...(/html/i.test(d.tur || '') ? { 'Content-Security-Policy': 'sandbox' } : {}) } });
 }
 
 // ---------- Panel API ----------

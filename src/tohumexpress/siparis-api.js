@@ -41,7 +41,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   const ham = await req.text(); if (ham.length > 60000) return j({ hata: 'çok büyük' }, 413);
   let v; try { v = JSON.parse(ham); } catch (e) { return j({ hata: 'biçim' }, 400); }
-  const OD = odemeDogrula(dijitalOdemeAyar(await odemeAyar(env), (await dijitalSepet(env, Array.isArray(v.kalemler) ? v.kalemler : [])).tam), v, await uyeOturum(req, env)); // yalnız dijital sepette adres kuralı yok if (OD.hata) return j({ hata: OD.hata, giris: OD.giris || undefined }, OD.giris ? 401 : 422); // Ayarlar › Ödeme sayfası ve müşteri
+  const OD = odemeDogrula(dijitalOdemeAyar(await odemeAyar(env), (await dijitalSepet(env, Array.isArray(v.kalemler) ? v.kalemler : [])).tam), v, await uyeOturum(req, env)); // yalnız dijital sepette adres kuralı yok
+  if (OD.hata) return j({ hata: OD.hata, giris: OD.giris || undefined }, OD.giris ? 401 : 422); // Ayarlar › Ödeme sayfası ve müşteri
   const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
   const ham_kalemler = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
   if (!ham_kalemler.length || metin(m.ad, 120).length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
@@ -142,9 +143,10 @@ export function oturumAl(x, req) {
     const os = /Windows/i.test(ua) ? 'Windows' : /iPhone|iPad|iOS/i.test(ua) ? 'iOS' : /Android/i.test(ua) ? 'Android' : /Mac OS/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'GNU/Linux' : 'Diğer';
     const tar = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox\//.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Diğer';
     x = x && typeof x === 'object' ? x : {}; const u = x.utm && typeof x.utm === 'object' ? x.utm : {};
-    return { cihaz, os, tarayici: tar, ref: t(x.ref, 300), ilk: t(x.ilk, 300), sure: Math.max(0, Math.min(86400, Math.round((Date.now() - (+x.b || Date.now())) / 1000))),
+    const url = (y, n) => { const v = t(y, n).trim(); return /^https?:\/\//i.test(v) || /^\/(?![\/\\])/.test(v) ? v : ''; }; // javascript: vb. şemalar panelde bağlantı olmasın
+    return { cihaz, os, tarayici: tar, ref: url(x.ref, 300), ilk: url(x.ilk, 300), sure: Math.max(0, Math.min(86400, Math.round((Date.now() - (+x.b || Date.now())) / 1000))),
       utm: Object.fromEntries(['source', 'medium', 'campaign', 'term', 'content'].map((k) => [k, t(u[k], 120)]).filter((y) => y[1])),
-      sayfalar: (Array.isArray(x.s) ? x.s : []).slice(-40).map((y) => ({ u: t(y && y.u, 200), t: +(y && y.t) || 0 })) };
+      sayfalar: (Array.isArray(x.s) ? x.s : []).slice(-40).map((y) => ({ u: url(y && y.u, 200), t: +(y && y.t) || 0 })) };
   } catch (e) { return null; }
 }
 const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });

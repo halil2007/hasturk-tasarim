@@ -40,6 +40,9 @@ function secenekler(slug, BASE, c) {
 }
 
 // Paket ürün içeriği: panelden girilen (K[slug].paket; boş dizi = paket değil) yoksa yayındaki tanım
+// Ayarlar › Ürün ve stok: set_stok kapalıysa paket stoğu içerikten hesaplanmaz/düşülmez (urunayar.js her istekte günceller)
+export const URUN_AYAR = { set: true };
+export const paketStok = (slug, BASE, K) => URUN_AYAR.set === false ? null : paketi(slug, BASE, K);
 export function paketi(slug, BASE, K) {
   const c = Object.hasOwn(K, slug) ? K[slug] : null, p = c && c.paket !== undefined ? c.paket : Object.hasOwn(BASE.paket, slug) ? BASE.paket[slug] : null;
   return p && p.length ? p : null;
@@ -77,7 +80,7 @@ export function urunDisa(slug, BASE, K, detay) {
     variant_id: x.id || null, sku: x.sku || null, barcode: x.barkod || null,
     product_name: ad, variant_name: tek ? null : x.deger,
     price: x.fiyat, list_price: x.eski ?? null, stock: x.stok ?? null,
-    in_stock: aktif && (paket ? paketVar() : stoktaMi(x)), active: aktif, image: resim(x.img || img),
+    in_stock: aktif && (paket && URUN_AYAR.set !== false ? paketVar() : stoktaMi(x)), active: aktif, image: resim(x.img || img),
   });
   const variants = S ? S.map((x) => satir(x, false)) : [satir({ id: c.id || kim.id, sku: c.sku ?? kim.sku, barkod: c.barkod ?? kim.barkod, fiyat: c.fiyat ?? (b ? b[2] : null), eski: c.eski !== undefined ? c.eski : (b ? b[3] : null), stok: c.stok ?? null, var: b ? !!b[4] : false }, true)];
   return {
@@ -290,7 +293,7 @@ export async function stokDus(env, kalemler, BASE, yon = -1) {
     else if (!deger && c.stok != null) { c.stok = Math.max(0, c.stok + yon * n); degisti = true; }
     if (degisti) c.guncelleme = new Date().toISOString();
   };
-  for (const [k, n] of kalemler) { const pk = paketi(String(k).split('|')[0], BASE, K); if (pk) pk.forEach(([kk, nn]) => dus(kk, nn * n)); else dus(k, n); }
+  for (const [k, n] of kalemler) { const pk = paketStok(String(k).split('|')[0], BASE, K); if (pk) pk.forEach(([kk, nn]) => dus(kk, nn * n)); else dus(k, n); }
   if (degisti) await katalogYaz(env, K);
 }
 
@@ -321,7 +324,7 @@ export function canliKatman(K, BASE, tam, T) {
     const g = (T.gruplar || []).find((x) => (x.urunler || []).some((y) => y.slug === tam)); if (g) O[tam] = { ...(O[tam] || {}), grp: { b: g.baslik || 'Diğer seçenekler', u: g.urunler.map((y) => { const u = urunDisa(y.slug, BASE, K); return u && u.active ? [y.slug, y.etiket || u.name, u.image || '', y.renk || ''] : null; }).filter(Boolean) } }; }
   if (tam && K[tam] && T) { const c = K[tam], oz = (T.alanlar || []).filter((a) => a.goster !== false && c.ozel && c.ozel[a.id] != null).map((a) => { const d = c.ozel[a.id]; return [a.ad, a.tur === 'evet' ? (d === 'evet' || d === true ? 'Evet' : 'Hayır') : Array.isArray(d) ? d.join(', ') : String(d) + (a.birim ? ' ' + a.birim : '')]; }); if (oz.length) O[tam] = { ...(O[tam] || {}), oz }; if (c.birim && c.birim.k && Object.keys(c.birim.m || {}).length) O[tam] = { ...(O[tam] || {}), bf: { k: c.birim.k, m: c.birim.m } }; }
   const P = new Set([...Object.keys(BASE.paket || {}), ...Object.keys(K).filter((k) => K[k] && K[k].paket && K[k].paket.length)]);
-  for (const s of P) { if (!paketi(s, BASE, K)) continue; const u = urunDisa(s, BASE, K); if (u) O[s] = { ...(O[s] || {}), stok: u.variants[0].in_stock ? 1 : 0 }; }
+  for (const s of P) { if (!paketStok(s, BASE, K)) continue; const u = urunDisa(s, BASE, K); if (u) O[s] = { ...(O[s] || {}), stok: u.variants[0].in_stock ? 1 : 0 }; }
   return O;
 }
 export const canliBetik = (K) => '<script>window.CANLI=' + JSON.stringify(K).replace(/</g, '\\u003c') + ';</script>';

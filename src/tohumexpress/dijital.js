@@ -164,6 +164,7 @@ export async function dijitalPublic(req, env, p, j) {
   if (p === '/api/dijital/liste') { const L = await dijitalListe(env); return new Response(JSON.stringify({ data: Object.fromEntries(Object.entries(L).map(([s, c]) => [s, c.tur])), onay: DIJITAL_ONAY_METNI }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } }); }
   if (p === '/api/dijital/benim') { // Hesabım › Dijital ürünlerim (üyenin e-postasıyla verilmiş siparişler)
     const u = await uyeOturum(req, env); if (!u) return j({ hata: 'Giriş yapın.' }, 401);
+    if (u.dogrulandi === false) return j({ data: [], dogrulanmadi: true }); // e-posta doğrulanmadan o adrese verilmiş siparişler gösterilmez
     const N = ((await env.SIPARIS.get('musteri-sip:' + String(u.eposta || '').toLowerCase(), 'json')) || []).slice(0, 100), out = [];
     for (let i = 0; i < N.length; i += 25) for (const o of (await Promise.all(N.slice(i, i + 25).map((n) => env.SIPARIS.get('siparis:' + n, 'json')))).filter(Boolean)) {
       if (!o.dijital) continue; out.push({ no: o.no, tarih: o.tarih, durum: o.dijital.durum, kalemler: o.dijital.kalemler.map((x) => ({ ad: x.ad, tur: x.tur, adet: x.teslim_adet ?? x.adet, kodlar: o.dijital.durum === 'teslim' ? x.kodlar || [] : [], baglanti: o.dijital.durum === 'teslim' ? x.baglanti || '' : '', metin: o.dijital.durum === 'teslim' ? x.metin || '' : '', dosyalar: o.dijital.durum === 'teslim' ? (x.baglantilar || []).filter((b) => !b.iptal).map((b) => ({ ad: b.ad, url: '/dijital/' + b.token, son: b.son })) : [] })) }); }

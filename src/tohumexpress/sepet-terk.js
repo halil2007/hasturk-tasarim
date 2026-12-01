@@ -21,7 +21,8 @@ const telAnahtar = async (t) => 'terk-t:' + Array.from(new Uint8Array(await cryp
 // Aynı kişinin (e-posta ya da telefon) açık sepeti tek kayıtta tutulur: farklı oturum/cihazdan gelen sepet, o kaydı günceller
 async function acikHedef(env, sid, eposta, tel) {
   const adaylar = [await env.SIPARIS.get(await epAnahtar(eposta))]; const tn = telNo(tel); if (tn) adaylar.push(await env.SIPARIS.get(await telAnahtar(tn)));
-  for (const s of adaylar) { if (!s || s === sid) continue; const t = await env.SIPARIS.get('terk:' + s, 'json'); if (t && t.durum === 'acik') return s; }
+  // Birleştirme yalnız e-posta da aynıysa: başkasının telefonunu yazan ziyaretçi o kişinin sepetine yazamaz
+  for (const s of adaylar) { if (!s || s === sid) continue; const t = await env.SIPARIS.get('terk:' + s, 'json'); if (t && t.durum === 'acik' && String(t.eposta || '').toLowerCase() === eposta && (!t.tel || !telNo(tel) || telNo(t.tel) === telNo(tel))) return s; }
   return sid;
 }
 // POST /api/sepet-iz { sid, eposta, ad, tel, kalemler: [[anahtar, adet], …] }
@@ -55,21 +56,22 @@ export async function sepetIzle(req, env, BASE, j) {
     else if (d.length) kayit.olaylar = [{ t: simdi, tur: 'sepet', metin: d.join(' · ').slice(0, 600), cihaz: hedef !== sid ? 'başka oturum' : null }, ...(eski.olaylar || [])].slice(0, 60); }
   await env.SIPARIS.put(k, JSON.stringify(kayit), { expirationTtl: TTL });
   await env.SIPARIS.put(await epAnahtar(eposta), hedef, { expirationTtl: TTL }); if (telNo(kayit.tel)) await env.SIPARIS.put(await telAnahtar(telNo(kayit.tel)), hedef, { expirationTtl: TTL });
-  return j({ ok: true, s: hedef });
+  return j({ ok: true, s: sid }); // birleşik kaydın kimliği dışarı verilmez; ziyaret takibi terk-s eşlemesiyle çözülür
 }
 
 // POST /api/terk-ziyaret { s, y, b }: sepeti terk eden ziyaretçi (aynı tarayıcı) siteye döndüğünde gezdiği sayfalar sepetin zaman çizelgesine yazılır
 export async function terkZiyaret(req, env, j) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   let v = {}; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ ok: false }, 400); }
-  const s = oturum(v.s); if (!s) return j({ bitti: 1 });
-  const hk = 'terk-zz:' + s, n = +(await env.SIPARIS.get(hk)) || 0; if (n >= 120) return j({ ok: false }); await env.SIPARIS.put(hk, String(n + 1), { expirationTtl: 3600 });
-  const t = await env.SIPARIS.get('terk:' + s, 'json'); if (!t) return j({ bitti: 1 });
+  const s0id = oturum(v.s); if (!s0id) return j({ bitti: 1 });
+  const s = (await env.SIPARIS.get('terk-s:' + s0id)) || s0id; // birleşmiş sepet: bu oturumun yazdığı kayıt
+  const t = await env.SIPARIS.get('terk:' + s, 'json'); if (!t) return j({ bitti: 1 }); // kayıt yoksa hiçbir şey yazılmaz
+  { const sa = Math.floor(Date.now() / 3600e3); if (t.zzS !== sa) { t.zzS = sa; t.zzN = 0; } if (t.zzN >= 120) return j({ ok: false }); } // kayıt başına saatte en çok 120 ziyaret
   if (t.durum !== 'acik') return j({ bitti: 1 }); // sipariş geldiyse takip biter
   if (Date.now() - Date.parse(t.son) < TERK_DK * 60000) return j({ ok: true }); // hâlâ aynı alışveriş oturumu
-  const yol = temiz(v.y, 200), bas = temiz(v.b, 140), Z = t.ziyaret || [], s0 = Z[0];
+  const y0 = temiz(v.y, 200), yol = /^\/(?![\/\\])/.test(y0) ? y0 : '/', bas = temiz(v.b, 140), Z = t.ziyaret || [], s0 = Z[0]; // yalnız site içi yol
   if (s0 && s0.y === yol && Date.now() - Date.parse(s0.t) < 60000) return j({ ok: true });
-  t.ziyaret = [{ t: new Date().toISOString(), y: yol, b: bas }, ...Z].slice(0, 150);
+  t.ziyaret = [{ t: new Date().toISOString(), y: yol, b: bas }, ...Z].slice(0, 150); t.zzN = (t.zzN || 0) + 1;
   await env.SIPARIS.put('terk:' + s, JSON.stringify(t), { expirationTtl: TTL }); return j({ ok: true });
 }
 
