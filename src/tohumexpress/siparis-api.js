@@ -131,7 +131,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
 }
 
 // Ödeme sayfasından gelen oturum bilgisi (cihaz sunucuda User-Agent'tan çıkarılır)
-function oturumAl(x, req) {
+export function oturumAl(x, req) {
   try {
     const ua = String(req.headers.get('user-agent') || ''), t = (y, n) => String(y == null ? '' : y).replace(/[\u0000-\u001f<>]/g, '').slice(0, n);
     const cihaz = /iPad|Tablet/i.test(ua) ? 'Tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobil' : 'Bilgisayar';

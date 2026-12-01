@@ -47,6 +47,7 @@ export async function sepetIzle(req, env, BASE, j) {
   const a = v.adres && typeof v.adres === 'object' ? v.adres : {}, adres = { il: temiz(a.il, 40), ilce: temiz(a.ilce, 60), mahalle: temiz(a.mahalle, 80), adres: temiz(a.adres, 300) };
   const kayit = { ...eski, sid: hedef, oturumlar: [...new Set([...(eski.oturumlar || [hedef]), sid])].slice(-20), eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L, adres: adres.il || adres.adres ? adres : eski.adres || null, tckn: String(v.tckn || '').replace(/\D/g, '').slice(0, 11) || eski.tckn || '',
     toplam: Math.round(L.reduce((t, x) => t + x.birim * x.adet, 0) * 100) / 100, ilk: eski.ilk || simdi, son: simdi, durum: 'acik' };
+  if (v.oturum && typeof v.oturum === 'object') { try { const { oturumAl } = await import('./siparis-api.js'); const o = oturumAl(v.oturum, req); if (o) kayit.oturum = o; } catch (e) {} } // dönüşüm detayları (kaynak, cihaz, gezilen sayfalar)
   { const ozet = (Lx) => Object.fromEntries((Lx || []).map((x) => [x.anahtar, x.adet])), A0 = ozet(eski.kalemler), A1 = ozet(L), d = [];
     for (const x of L) { if (!(x.anahtar in A0)) d.push('+ ' + x.adet + ' × ' + x.ad); else if (A0[x.anahtar] !== x.adet) d.push(x.ad + ': ' + A0[x.anahtar] + ' → ' + x.adet + ' adet'); }
     for (const x of eski.kalemler || []) if (!(x.anahtar in A1)) d.push('− ' + x.ad);
