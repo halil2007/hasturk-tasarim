@@ -183,6 +183,7 @@ export async function terkApi(req, env, p, j, BASE) {
     if (md[3] === 'whatsapp' && req.method === 'POST') { let v = {}; try { v = await req.json(); } catch (e) {} // panelden WhatsApp açıldı: mesaj metni kayda geçer
       iletisimEkle(t, { kanal: 'whatsapp', ok: true, kime: t.tel, metin: String(v.metin || '').slice(0, 2000), elle: true }); t.wa_durum = { t: new Date().toISOString(), ok: true }; await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); return j({ data: { kaydedildi: true } }); }
     if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta', true, BASE); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
+    if (req.method === 'GET' && BASE && (t.kalemler || []).some((x) => !x.gorsel)) { try { const K = await katalogOku(env); for (const x of t.kalemler) if (!x.gorsel) { const b = birimFiyat(x.anahtar, BASE, K); if (b && b.image) x.gorsel = b.image; } } catch (e) {} } // görseli olmayan eski kayıtlar
     if (req.method === 'GET') { const link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t)), iz = await izinler(env, t.eposta, t.tel), uye = !!(await env.SIPARIS.get('uye:' + String(t.eposta || '').toLowerCase()));
       const durum = t.durum === 'acik' ? (Date.now() - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
       return j({ data: { ...t, durum, link, izin: iz, uye } }); }
