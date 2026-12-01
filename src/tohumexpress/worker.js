@@ -72,10 +72,10 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 // İstek sınırı: anahtar başına dakikada 120 istek (her sunucu örneğinde ayrı sayılır; yaklaşık sınır)
 const SAYAC = new Map();
-function sinirAsildi(anahtar) {
+function sinirAsildi(anahtar, sinir = 120) {
   const dk = Math.floor(Date.now() / 60000), k = String(anahtar).slice(-12) + ':' + dk, n = (SAYAC.get(k) || 0) + 1;
   SAYAC.set(k, n); if (SAYAC.size > 1000) SAYAC.clear();
-  return n > 120;
+  return n > sinir;
 }
 
 async function api(req, env, yol, ctx) {
@@ -84,7 +84,7 @@ async function api(req, env, yol, ctx) {
   // Panelde oturum açmış yönetici: ana anahtar yetkisi (yalnız aynı siteden gelen isteklerde)
   if (!kim && !req.headers.get('authorization')?.replace(/^Bearer\s*/i, '').trim() && (await paneldenApi(req, env))) kim = { ad: 'Panel oturumu', izinler: Object.keys(IZINLER), ana: true, panel: true };
   if (!kim) return json({ hata: 'yetkisiz' }, 401);
-  if (sinirAsildi(kim.id || 'ana')) return new Response(JSON.stringify({ hata: 'istek sınırı aşıldı (dakikada 120)' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60' } });
+  if (sinirAsildi(kim.id || (kim.panel ? 'panel' : 'ana'), kim.panel ? 300 : 120)) return new Response(JSON.stringify({ hata: 'Kısa sürede çok fazla işlem yapıldı. Birkaç saniye sonra yeniden deneyin.' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60' } });
   const p = yol.replace(/^\/api\/v1/, ''), iz = gerekenIzin(p, req.method) || 'ana'; // eşlenmemiş uçlar varsayılan olarak yalnız ana yetki
   if (iz === 'ana' ? !kim.ana : iz && !kim.izinler.includes(iz)) return json({ hata: 'bu anahtarın izni yok: ' + (iz === 'ana' ? 'yalnız ana anahtar' : iz) }, 403);
   try {

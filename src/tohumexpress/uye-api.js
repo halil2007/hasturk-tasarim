@@ -191,6 +191,7 @@ export async function uyeApi(req, env, p, j) {
   }
   // Oturum gerektirenler
   const u = await uyeOturum(req, env);
+  if (yol === 'durum' && req.method === 'GET') return j({ giris: !!u }); // oturum var mı (401 üretmeden): tema katmanı /api/uye/ben çağrısını buna göre atlar
   if (!u) return j({ hata: 'Giriş yapmanız gerekiyor.' }, 401);
   if (yol === 'ben' && req.method === 'GET') return j({ data: disa(u) });
   if (yol === 'ben' && req.method === 'PUT') {

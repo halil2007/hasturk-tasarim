@@ -14,12 +14,18 @@
   const yer = () => S.querySelector('#fqYer');
   const mesaj = (id, t, h) => { const m = S.querySelector('#' + id); if (m) { m.textContent = t || ''; m.className = 'fqM' + (h ? ' h' : t ? ' o' : ''); } };
   const nb = () => { const b = document.getElementById('fqNb'); if (b) { const n = SAY.yeni || 0; b.textContent = n; b.hidden = !n; } };
+  let LT = 0; // liste önbelleği zamanı (gereksiz istekleri önler)
+  const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+  const listeAl = async () => { let r = await fetch('/api/v1/quotes', { credentials: 'same-origin' }); if (r.status === 429) { await bekle(1500); r = await fetch('/api/v1/quotes', { credentials: 'same-origin' }); } const d = await r.json().catch(() => ({})); if (!r.ok || d.hata) throw new Error(r.status === 429 ? 'Kısa sürede çok fazla işlem yapıldı. Birkaç saniye sonra yeniden deneyin.' : (d.hata || 'Liste okunamadı')); L = d.data || []; SAY = d.say || {}; FORM = d.form || FORM; POS = !!d.pos; LT = Date.now(); nb(); return d; };
+  const hataK = (m, geri) => `<div class="card fqHata" role="alert"><b>Bilgiler yüklenemedi</b><p>${e(m || 'Bağlantı sorunu oluştu.')}</p><div class="fqAyD"><button type="button" class="btn pri" data-yeniden>Tekrar dene</button>${geri ? '<a class="btn" href="#fiyat-teklifleri">← Fiyat teklifleri</a>' : ''}</div></div>`;
+  const hataGoster = (m, geri) => { yer().innerHTML = hataK(m, geri); const b = yer().querySelector('[data-yeniden]'); if (b) b.onclick = () => { LT = 0; bak(); }; };
 
   // ---------- Liste ----------
   async function liste() {
+    if (LT && Date.now() - LT < 15000) { listeCiz(); return; } // 15 sn içinde yeniden istek atma
     yer().innerHTML = '<p class="fqBos">Yükleniyor…</p>';
-    try { const r = await fetch('/api/v1/quotes', { credentials: 'same-origin' }).then((x) => x.json()); if (r.hata) throw new Error(r.hata); L = r.data || []; SAY = r.say || {}; FORM = r.form || FORM; POS = !!r.pos; nb(); listeCiz(); }
-    catch (x) { yer().innerHTML = `<p class="fqBos">${e(x.message || 'Liste okunamadı')}</p>`; }
+    try { await listeAl(); listeCiz(); }
+    catch (x) { hataGoster(x.message); }
   }
   function listeCiz() {
     const top = L.length, sek = [['', 'Tümü', top], ...Object.keys(DUR).map((k) => [k, DUR[k][0], SAY[k] || 0])];
@@ -45,7 +51,7 @@
   }
   async function detay(no) {
     yer().innerHTML = '<p class="fqBos">Yükleniyor…</p>';
-    try { X = await api('/quotes/' + no, 'GET'); detayCiz(); } catch (x) { yer().innerHTML = `<p class="fqBos">${e(x.message)}</p><p><a href="#fiyat-teklifleri">← Fiyat teklifleri</a></p>`; }
+    try { X = await api('/quotes/' + no, 'GET'); detayCiz(); } catch (x) { hataGoster(x.message, 1); }
   }
   function topla() { // formdan X'e
     const R = [...yer().querySelectorAll('.fqKr')]; X.kalemler = R.map((r) => { const o = { id: r.dataset.id }; r.querySelectorAll('[data-k]').forEach((i) => { o[i.dataset.k] = i.value; }); return o; });
@@ -64,7 +70,7 @@
       <div class="fqDA">${['gonderildi', 'kabul', 'ret', 'suresi_doldu'].includes(d) ? `<a class="btn" href="${e(x.url)}/yazdir" target="_blank" rel="noopener">Yazdır / PDF</a>` : ''}<button type="button" class="btn" id="fqKop">Müşteri bağlantısını kopyala</button></div></div>
     <div class="fqIz"><div>
      <div class="card"><div class="fqKH"><h3>Kalemler ve fiyat</h3>${kl ? '<small>Onaylanan teklif değiştirilemez</small>' : '<small>Birim fiyatlar KDV hariç girilir</small>'}</div><div id="fqKL">${x.kalemler.map((k) => kalemSatir(k, kl)).join('')}</div>${kl ? '' : '<button type="button" class="fqEk" id="fqKE">+ Kalem ekle</button>'}
-      <div class="fqAlt"><div class="fqAy"><label class="f">İndirim (₺)<input class="kIn" id="fqInd" value="${e(String(T.indirim || '').replace('.', ','))}" inputmode="decimal" placeholder="0" ${kl}></label><label class="f">Kargo (₺) <small class="kN">KDV dahil</small><input class="kIn" id="fqKar" value="${e(String(T.kargo || '').replace('.', ','))}" inputmode="decimal" placeholder="0" ${kl}></label></div><div class="fqTop" id="fqTop"></div></div></div>
+      <div class="fqAlt"><div class="fqAy"><label class="f">İndirim (₺)<input class="kIn" id="fqInd" value="${e(String(T.indirim || '').replace('.', ','))}" inputmode="decimal" placeholder="0" ${kl}></label><label class="f">Kargo (₺, KDV dahil)<input class="kIn" id="fqKar" value="${e(String(T.kargo || '').replace('.', ','))}" inputmode="decimal" placeholder="0" ${kl}></label></div><div class="fqTop" id="fqTop"></div></div></div>
      <div class="card"><h3>Teklif bilgileri</h3><div class="two"><label class="f">Geçerlilik tarihi<input type="date" class="kIn" id="fqGec" value="${e(T.gecerlilik || '')}" ${kl}><small class="kN">Boşsa gönderirken ayarlardaki gün sayısıyla dolar</small></label><div></div></div>
       <label class="f">Müşteriye not <small class="kN">(teklifte ve e-postada görünür)</small><textarea class="kIn fqTa" id="fqNot" maxlength="2000" rows="3" ${kl}>${e(T.not || '')}</textarea></label>
       <label class="f">Teklif şartları<textarea class="kIn fqTa" id="fqSar" maxlength="1500" rows="3" ${kl}>${e(T.sartlar || '')}</textarea></label></div>
@@ -73,7 +79,7 @@
      <div class="card fqIs"><h3>İşlemler</h3>
       ${kl ? '' : `<button type="button" class="btn" id="fqKay">Kaydet</button><label class="fqCb"><input type="checkbox" id="fqEp" ${m.eposta ? 'checked' : 'disabled'}> Müşteriye e-postayla gönder</label><button type="button" class="btn pri" id="fqGon">${d === 'gonderildi' || d === 'suresi_doldu' ? 'Güncelle ve yeniden gönder' : 'Kaydet ve müşteriye gönder'}</button>`}
       ${d === 'kabul' ? (x.tahsilat && x.tahsilat.url ? `<div class="fqOd"><small>Ödeme linki${x.odendi ? ' · ödendi' : ''}</small><div class="fqOdS"><input class="kIn" readonly value="${e(x.tahsilat.url)}"><button type="button" class="btn" id="fqOdK">Kopyala</button></div></div>` : `<button type="button" class="btn pri" id="fqOdO" ${x.pos ? '' : 'disabled'}>Ödeme linki oluştur</button>${x.pos ? '' : '<small class="kN">Kartla ödeme kapalı (Ayarlar › Ödeme)</small>'}`) : ''}
-      <div class="fqIk">${!kl && d !== 'hazirlaniyor' && d !== 'gonderildi' ? '<button type="button" class="btn" data-dur="hazirlaniyor">Hazırlanıyor</button>' : ''}${!kl && d !== 'ret' ? '<button type="button" class="btn" data-dur="ret">Reddedildi</button>' : ''}<button type="button" class="btn fqSilD" id="fqSil">Sil</button></div>
+      <div class="fqIk">${!kl && d !== 'hazirlaniyor' && d !== 'gonderildi' ? '<button type="button" class="btn" data-dur="hazirlaniyor">Hazırlanıyor</button>' : ''}${!kl && d !== 'ret' ? '<button type="button" class="btn" data-dur="ret">Reddet</button>' : ''}<button type="button" class="btn fqSilD" id="fqSil">Sil</button></div>
       <p class="fqM" id="fqDM" role="status"></p></div>
      <div class="card"><h3>Müşteri</h3><div class="fqMu">
       <label class="f">Ad soyad<input class="kIn" data-m="ad" value="${e(m.ad || '')}" maxlength="120"></label><label class="f">Firma<input class="kIn" data-m="firma" value="${e(m.firma || '')}" maxlength="120"></label>
@@ -94,7 +100,7 @@
     const kb = Y.querySelector('#fqKay'); if (kb) kb.onclick = async () => { kb.disabled = true; try { await kaydet(); detayCiz(); mesaj('fqDM', '✓ Kaydedildi'); } catch (x) { mesaj('fqDM', x.message, 1); kb.disabled = false; } };
     const gb = Y.querySelector('#fqGon'); if (gb) { let iki = 0; gb.onclick = async () => { if (!iki) { iki = 1; const ep = Y.querySelector('#fqEp').checked; gb.textContent = ep ? 'Onayla: e-postayla gönder' : 'Onayla: bağlantıyı hazırla'; gb.classList.add('fqOnay'); setTimeout(() => { if (iki === 1) { iki = 0; gb.textContent = 'Kaydet ve müşteriye gönder'; gb.classList.remove('fqOnay'); } }, 6000); return; }
       iki = 2; gb.disabled = true; try { await kaydet(); const r = await api('/quotes/' + X.no + '/send', 'POST', { eposta: Y.querySelector('#fqEp').checked }); X = r; detayCiz(); mesaj('fqDM', r.uyari || '✓ Teklif gönderildi', !!r.uyari); liste0(); } catch (x) { mesaj('fqDM', x.message, 1); gb.disabled = false; iki = 0; gb.textContent = 'Kaydet ve müşteriye gönder'; gb.classList.remove('fqOnay'); } }; }
-    Y.querySelectorAll('[data-dur]').forEach((b) => { let iki = 0; b.onclick = async () => { if (b.dataset.dur === 'ret' && !iki) { iki = 1; b.textContent = 'Onayla: reddedildi'; return; } b.disabled = true; try { X = await api('/quotes/' + X.no, 'PUT', { ...govde(), durum: b.dataset.dur, kaydet_olay: false }); detayCiz(); mesaj('fqDM', '✓ Durum güncellendi'); liste0(); } catch (x) { mesaj('fqDM', x.message, 1); b.disabled = false; } }; });
+    Y.querySelectorAll('[data-dur]').forEach((b) => { let iki = 0; b.onclick = async () => { if (b.dataset.dur === 'ret' && !iki) { iki = 1; b.textContent = 'Onayla: reddet'; return; } b.disabled = true; try { X = await api('/quotes/' + X.no, 'PUT', { ...govde(), durum: b.dataset.dur, kaydet_olay: false }); detayCiz(); mesaj('fqDM', '✓ Durum güncellendi'); liste0(); } catch (x) { mesaj('fqDM', x.message, 1); b.disabled = false; } }; });
     { const s = Y.querySelector('#fqSil'); let iki = 0; s.onclick = async () => { if (!iki) { iki = 1; s.textContent = 'Onayla: kalıcı olarak sil'; return; } s.disabled = true; try { await api('/quotes/' + X.no, 'DELETE'); location.hash = '#fiyat-teklifleri'; } catch (x) { mesaj('fqDM', x.message, 1); s.disabled = false; } }; }
     const kop = (t, ok) => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => mesaj('fqDM', ok)).catch(() => mesaj('fqDM', t)); };
     Y.querySelector('#fqKop').onclick = () => kop(X.url, '✓ Müşteri bağlantısı kopyalandı');
@@ -102,12 +108,12 @@
     const oo = Y.querySelector('#fqOdO'); if (oo) oo.onclick = async () => { oo.disabled = true; try { X = await api('/quotes/' + X.no + '/payment-link', 'POST', {}); detayCiz(); mesaj('fqDM', '✓ Ödeme linki oluşturuldu'); } catch (x) { mesaj('fqDM', x.message, 1); oo.disabled = false; } };
     const nk = Y.querySelector('#fqNk'), ni = Y.querySelector('#fqNi'); nk.onclick = async () => { if (!ni.value.trim()) return; nk.disabled = true; try { X = await api('/quotes/' + X.no + '/note', 'POST', { not: ni.value }); detayCiz(); } catch (x) { mesaj('fqDM', x.message, 1); nk.disabled = false; } }; ni.onkeydown = (ev) => { if (ev.key === 'Enter') nk.click(); };
   }
-  const liste0 = () => fetch('/api/v1/quotes', { credentials: 'same-origin' }).then((x) => x.json()).then((r) => { if (r.data) { L = r.data; SAY = r.say || {}; nb(); } }).catch(() => {});
+  const liste0 = () => { LT = 0; return listeAl().catch(() => {}); }; // değişiklikten sonra listeyi tazele (rozet sayısı)
 
   // ---------- Ayarlar ----------
   async function ayarlar() {
     yer().innerHTML = '<p class="fqBos">Yükleniyor…</p>'; let A;
-    try { A = await api('/quotes/settings', 'GET'); } catch (x) { yer().innerHTML = `<p class="fqBos">${e(x.message)}</p>`; return; }
+    try { A = await api('/quotes/settings', 'GET'); } catch (x) { hataGoster(x.message, 1); return; }
     yer().innerHTML = `<div class="fqDB"><a href="#fiyat-teklifleri" class="fqGeri">← Fiyat teklifleri</a><div class="fqDT"><h2>Teklif ayarları</h2></div></div>
     <div class="card fqAyK"><label class="f">Teklif formu<select class="kIn" id="fqAk"><option value="1" ${A.aktif ? 'selected' : ''}>Açık: /teklif-iste sayfası müşterilere açık</option><option value="0" ${A.aktif ? '' : 'selected'}>Kapalı</option></select></label>
      <label class="f">Form başlığı<input class="kIn" id="fqAb" maxlength="80" value="${e(A.baslik)}"></label><label class="f">Form açıklaması<textarea class="kIn fqTa" id="fqAm" maxlength="400" rows="3">${e(A.metin)}</textarea></label>
@@ -120,11 +126,12 @@
   // ---------- Yönlendirme ----------
   function bak() {
     const h = (location.hash || '').slice(1); if (h.split('/')[0] !== 'fiyat-teklifleri') return; const alt = h.split('/')[1] || '';
+    { const t = document.getElementById('pTitle'); if (t) t.textContent = 'Fiyat teklifleri'; }
     S.querySelector('#fqUst').hidden = !!alt;
     if (alt === 'ayarlar') ayarlar(); else if (/^\d+$/.test(alt)) detay(alt); else { X = null; liste(); }
   }
   S.querySelector('#fqYB').onclick = yeniForm; S.querySelector('#fqYV').onclick = () => { S.querySelector('#fqYeni').hidden = true; };
   S.querySelector('#fqYO').onclick = async () => { const g = (i) => S.querySelector('#' + i).value; try { const r = await api('/quotes', 'POST', { ad: g('fqYa'), firma: g('fqYf'), eposta: g('fqYe'), tel: g('fqYt'), kalem: g('fqYk'), aciklama: '' }); S.querySelector('#fqYeni').hidden = true; S.querySelectorAll('#fqYeni input').forEach((i) => { i.value = ''; }); location.hash = '#fiyat-teklifleri/' + r.no; } catch (x) { mesaj('fqYM', x.message, 1); } };
   S.querySelector('#fqFA').onclick = () => window.open(FORM, '_blank', 'noopener');
-  addEventListener('hashchange', bak); bak(); liste0();
+  addEventListener('hashchange', bak); bak(); if (!(location.hash || '').startsWith('#fiyat-teklifleri')) listeAl().catch(() => {}); // menü rozeti için tek istek
 })();

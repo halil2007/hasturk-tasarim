@@ -93,7 +93,8 @@ export function baskiTeslim(gun, tatil, kesim, simdi) {
   for (i = 0; i < (tatil || []).length; i++) T[tatil[i]] = 1;
   var d = new Date(Date.UTC(tr.getUTCFullYear(), tr.getUTCMonth(), tr.getUTCDate(), 12));
   var isg = function () { var w = d.getUTCDay(); return w !== 0 && w !== 6 && !T[d.toISOString().slice(0, 10)]; };
-  if (kesim != null && kesim !== '' && (!isg() || tr.getUTCHours() + tr.getUTCMinutes() / 60 >= +kesim)) { do { d.setUTCDate(d.getUTCDate() + 1); } while (!isg()); }
+  var km = typeof kesim === 'string' ? /^(\d{1,2})[:.](\d{2})$/.exec(kesim.trim()) : null, ks = km ? +km[1] + km[2] / 60 : kesim == null || kesim === '' ? null : +kesim; // "14:00" ya da 14
+  if (ks != null && isFinite(ks) && (!isg() || tr.getUTCHours() + tr.getUTCMinutes() / 60 >= ks)) { do { d.setUTCDate(d.getUTCDate() + 1); } while (!isg()); }
   var g = Math.max(0, gun | 0);
   while (g > 0) { d.setUTCDate(d.getUTCDate() + 1); if (isg()) g--; }
   while (!isg()) d.setUTCDate(d.getUTCDate() + 1);

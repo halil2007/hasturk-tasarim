@@ -335,7 +335,7 @@ export async function baskiPanel(req, env, p, j, BASE, katalog) {
     if (v.dosya_max_mb !== undefined) Y.dosya_max_mb = Math.max(1, Math.min(20, Math.round(sayi(v.dosya_max_mb))));
     if (v.tatil !== undefined) Y.tatil = String(Array.isArray(v.tatil) ? v.tatil.join(' ') : v.tatil).match(/\d{4}-\d{2}-\d{2}/g) || [];
     for (const [k, n] of [['prova_metni', 600], ['tasma_notu', 400], ['teklif_baslik', 80], ['teklif_metni', 400]]) if (v[k] !== undefined) Y[k] = metinCok(v[k], n).trim() || VARS[k];
-    if (v.kesim_saat !== undefined) Y.kesim_saat = v.kesim_saat === '' || v.kesim_saat == null ? null : Math.max(0, Math.min(23.99, sayi(v.kesim_saat)));
+    if (v.kesim_saat !== undefined) Y.kesim_saat = v.kesim_saat === '' || v.kesim_saat == null ? null : (() => { const m = /^(\d{1,2})[:.](\d{2})$/.exec(String(v.kesim_saat).trim()); return Math.max(0, Math.min(23.99, m ? +m[1] + +m[2] / 60 : sayi(v.kesim_saat))); })(); // panel saat alanı "17:00" gönderir
     if (v.kdv_gosterim !== undefined) Y.kdv_gosterim = v.kdv_gosterim === 'haric' ? 'haric' : 'dahil';
     if (v.kdv_anahtar !== undefined) Y.kdv_anahtar = !!v.kdv_anahtar; if (v.hatirlatma !== undefined) Y.hatirlatma = !!v.hatirlatma;
     if (v.kdv_orani !== undefined) Y.kdv_orani = Math.max(0, Math.min(30, Math.round(sayi(v.kdv_orani))));

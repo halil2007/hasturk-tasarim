@@ -93,6 +93,8 @@ function kabuk(sablon, { baslik, icerik, noindex, canonical }) {
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(baslik)}</title>${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}${st}<style>body{margin:0;background:#f6f7f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16202e}</style></head><body><div class="ftS">${icerik}</div></body></html>`;
 }
 const HD = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+// Tema önizlemesi (/matbaa-demo/teklif-iste): aynı form, sitenin kurumsal şablonunda; gönderimi demo katmanı engeller
+export function teklifDemoSayfa(sablon, mz, ad) { return kabuk(sablon, { baslik: 'Teklif iste · ' + ad, icerik: formHtml({ ...FT_VARS, aktif: true, baslik: 'Teklif iste' }, [], mz || {}), noindex: true }); }
 
 const CSS = `.ftS{--ftA:#1f6feb;--ftAk:#1658c2;--ftI:#16202e;--ftM:#5b6676;--ftL:#e3e7ee;--ftB:#f7f8fa;max-width:1080px;margin:0 auto;padding:28px 16px 56px;color:var(--ftI);font-size:15px;line-height:1.55;box-sizing:border-box}
 .ftS *{box-sizing:border-box}.ftS h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}.ftS h2{font-size:18px;margin:0 0 12px}.ftS .ftG{color:var(--ftM);margin:0 0 22px;max-width:760px}

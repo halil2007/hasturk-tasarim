@@ -92,10 +92,11 @@ def gorseller(out):
         b = io.BytesIO(); im.save(b, 'PNG'); out['/tohumexpress-foto/' + n] = ['image/png', 1, base64.b64encode(b.getvalue()).decode()]
     # nötr fotoğraf yer tutucusu (çizim değil): ürün görseli eklenmemiş örnek ürünler için
     from PIL import ImageFont
-    im = Image.new('RGB', (800, 800), (238, 241, 245)); d = ImageDraw.Draw(im)
-    try: f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf', 34)
+    im = Image.new('RGB', (800, 800), (241, 243, 246)); d = ImageDraw.Draw(im)  # sitenin diğer yer tutucularıyla aynı: düz zemin, ince görsel simgesi, küçük yazı
+    try: f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf', 28)
     except Exception: f = ImageFont.load_default()
-    t = 'Görsel eklenecek'; w = d.textlength(t, font=f); d.text(((800 - w) / 2, 383), t, fill=(102, 112, 133), font=f)
+    c = (152, 162, 179); d.rounded_rectangle((350, 300, 450, 380), radius=8, outline=c, width=4); d.ellipse((370, 318, 386, 334), outline=c, width=4); d.line((450, 360, 420, 332, 375, 380), fill=c, width=4, joint='curve')
+    t = 'Görsel eklenecek'; w = d.textlength(t, font=f); d.text(((800 - w) / 2, 410), t, fill=(102, 112, 133), font=f)
     b = io.BytesIO(); im.save(b, 'WEBP', quality=80); out['/tohumexpress-foto/mt-yer.webp'] = ['image/webp', 1, base64.b64encode(b.getvalue()).decode()]
 
 
@@ -104,7 +105,7 @@ def gorseller(out):
 ORTAK_JS = r"""window.mtTes=function(g){var x=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));if(x.getHours()>=14)x.setDate(x.getDate()+1);var n=Math.max(0,g|0),ok=function(){var w=x.getDay();return w&&w<6};while(!ok())x.setDate(x.getDate()+1);while(n>0){x.setDate(x.getDate()+1);if(ok())n--}var b=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));b.setHours(0,0,0,0);var y=new Date(x);y.setHours(0,0,0,0);var f=Math.round((y-b)/864e5);return f===0?'Bugün kargoda':f===1?'Yarın kargoda':x.toLocaleDateString('tr-TR',{weekday:'long'})+' kargoda'};
 window.mtTl=function(n){return '₺'+(+n).toLocaleString('tr-TR',{maximumFractionDigits:0})};
 window.mtKart=function(g){var M=window.MT_KADEME||{};g.querySelectorAll('a.card').forEach(function(c){if(c.dataset.mt)return;c.dataset.mt=1;var s=decodeURIComponent((c.getAttribute('href')||'').split('?')[0].split('/').pop()),m=M[s],pr=c.querySelector('.pr'),bd=c.querySelector('.bd');if(!m||!pr)return;
-   pr.innerHTML=m[1]!=null?'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adet · '+mtTl(m[1])+"'den</b>"+(m[3]?'<span class="mtOr">örnek fiyat</span>':''):'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adetten başlayan</b>';
+   pr.innerHTML=m[1]!=null?'<span class="mtAdA">'+m[0].toLocaleString('tr-TR')+' adet için</span><b class="mtAd">'+mtTl(m[1])+'</b>':'<span class="mtAdA">Fiyat seçimlere göre</span><b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adetten başlar</b>';
    if(m[2]!=null&&bd)pr.insertAdjacentHTML('afterend','<span class="mtTes">'+mtTes(m[2])+'</span>')})};"""
 KAT_EK = '<style>' + (
     '.mt-agac{border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 14px}.mt-agac>b{display:block;font-size:15px;color:var(--g-dd);margin:2px 0 10px}'
@@ -132,26 +133,26 @@ URUN_EK = '<style>' + (
     '.pd>.buy{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px -18px rgba(22,32,46,.25)}'
     '.mt-ozb{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}'
     '.stickybuy .wa3{display:none!important}.stickybuy.gizli{transform:none!important}.stickybuy.mtGiz{transform:translateY(140%)!important}.stickybuy b{display:grid;line-height:1.15;font-size:19px}.stickybuy b small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}'
-    '.info .tb{margin-top:18px}.mt-tes2{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:700;color:#12A15A}') + '</style><script>' + ORTAK_JS + r"""
+    '.info .tb{margin-top:18px}.mt-tes2{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:700;color:var(--g-d)}.mt-tes2::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--g)}') + '</style><script>' + ORTAK_JS + r"""
 addEventListener('DOMContentLoaded',function(){var pd=document.querySelector('.pd'),buy=document.querySelector('.buy'),info=document.querySelector('.pd>.info');if(!pd||!buy||!info)return;
  if(!buy.querySelector('.mt-ozb'))buy.insertAdjacentHTML('afterbegin','<div class="mt-ozb">Toplam fiyat</div>');
  var yerles=function(){if(matchMedia('(min-width:1100px)').matches){if(buy.parentNode!==pd)pd.appendChild(buy)}else if(buy.parentNode!==info){var q=info.querySelector('.qlinks');info.insertBefore(buy,q||null)}
   var tb=document.getElementById('tb');if(tb&&tb.parentNode!==info){var sub=info.querySelector('.sub');(sub||info.querySelector('h1')).insertAdjacentElement('afterend',tb)}};
  // telefonda alt sabit çubuk: seçimlerle güncellenen toplam fiyat + Sepete ekle; satın al kutusu ekrandayken gizlenir
- var sb=document.querySelector('.stickybuy'),pr=buy.querySelector('.price');if(sb&&pr){var sbB=sb.querySelector('b'),es=function(){var t=(pr.firstChild&&pr.firstChild.nodeType===3?pr.firstChild.textContent:pr.textContent.replace(/KDV.*$/,'')).trim();if(sbB&&t)sbB.innerHTML='<small>Toplam fiyat</small>'+t};es();new MutationObserver(es).observe(pr,{childList:true,characterData:true,subtree:true});
+ var sb=document.querySelector('.stickybuy'),pr=buy.querySelector('.price');if(sb&&pr){var sbB=sb.querySelector('b'),es=function(){var t=(pr.firstChild&&pr.firstChild.nodeType===3?pr.firstChild.textContent:pr.textContent.replace(/KDV.*$/,'')).trim();if(sbB&&t){var ka=document.querySelector('.tbKr.on>b'),an=ka&&ka.firstChild&&ka.firstChild.nodeType===3?ka.firstChild.textContent.trim():'';sbB.innerHTML='<small>'+(an?an.replace(/[<>&]/g,'')+' · toplam':'Toplam fiyat')+'</small>'+t}};es();new MutationObserver(es).observe(pr,{childList:true,characterData:true,subtree:true});
   var bt=sb.querySelector('button');if(bt){var b2=bt.cloneNode(false);b2.textContent='Sepete ekle';b2.onclick=function(){var a=buy.querySelector('.add2');if(a)a.click()};bt.replaceWith(b2)}
   if('IntersectionObserver' in window)new IntersectionObserver(function(E){E.forEach(function(e){sb.classList.toggle('mtGiz',e.isIntersecting)})}).observe(buy)}
  [300,1500].forEach(function(t){setTimeout(function(){mtKart(document)},t)});
  yerles();addEventListener('resize',yerles);var n=0,t=setInterval(function(){yerles();if(document.getElementById('tb')||++n>40)clearInterval(t)},150);
- var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">● Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr')+'</div>')}});
+ var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr')+'</div>')}});
 </script>"""
 
 LOGO = '<span class="mtLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i></span>'
 STIL = ('<style id="mtStil">'
         # yapılandırıcı (baski-site.js) için açık renk değişkenleri; tema renkleri değişince bunlar da izler
         ':root{--mb-ana:var(--g);--mb-ana-koyu:var(--g-d);--mb-ana-acik:var(--g-s);--mb-metin:var(--ink);--mb-baslik:var(--g-dd);--mb-soluk:var(--muted);--mb-cizgi:var(--line);--mb-zemin:var(--sand);--mb-vurgu:var(--o);--mb-vurgu-koyu:var(--o-d);--mb-vurgu-acik:var(--o-s);--mb-basari:var(--g-l);--mb-kart:#fff;--mb-radius:14px}'
-        '.mtTes{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#12A15A;background:#E8F7EF;border-radius:6px;padding:2px 8px}'
-        '.card .pr .mtAd{font-weight:800;color:var(--g-dd)}.card .pr .mtOr{font-size:11.5px;font-weight:600;color:#9a2f18;margin-left:4px}'
+        '.mtTes{display:inline-block;margin:6px 0 10px;font-size:12px;font-weight:700;color:var(--g-d);background:var(--g-s);border-radius:6px;padding:3px 8px}'
+        '.card .pr{display:grid;gap:1px}.card .pr .mtAdA{font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.3}.card .pr .mtAd{font-weight:800;font-size:17px;color:var(--g-dd);white-space:nowrap;line-height:1.25}.card .pr .mtOr{display:none}'
         '.mtLogo{display:inline-flex;align-items:center;gap:8px;height:100%;white-space:nowrap}'
         '.mtLogo b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--g-dd)}'
         '.mtLogo i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--g);border-radius:6px;padding:3px 6px}'

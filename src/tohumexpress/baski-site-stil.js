@@ -21,7 +21,7 @@ export const BASKI_STIL = `
 .tb .tbG>.tbN{font-size:12.5px;color:var(--tbS);margin:-4px 0 0 34px;line-height:1.45}
 .tb .tbC{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-left:34px}
 .tb .tbC.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tb .tbC.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tb .tbC.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tb .tbC.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tb .tbC button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:11px 12px 11px 12px;border:1.5px solid var(--tbC);border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--tbM);text-align:left;line-height:1.3;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;text-decoration:none}
 .tb .tbC button:hover:not(:disabled){border-color:color-mix(in srgb,var(--tbA) 55%,var(--tbC))}
@@ -67,9 +67,9 @@ export const BASKI_STIL = `
 .tb .tbG select:focus-visible{outline:none;border-color:var(--tbA);box-shadow:0 0 0 3px var(--tbO)}
 .tb .tbU{margin-left:34px}
 .tb .tbK{display:grid;grid-template-columns:none;gap:6px;margin-left:34px}
-.tb .tbKh{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:10px;padding:0 12px 2px;font-size:11.5px;font-weight:700;color:var(--tbS);text-transform:uppercase;letter-spacing:.04em}
+.tb .tbKh{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 92px;gap:10px;padding:0 12px 2px;font-size:11.5px;font-weight:700;color:var(--tbS);text-transform:uppercase;letter-spacing:.04em}
 .tb .tbKh span:nth-child(4){text-align:right}
-.tb .tbK button.tbKr{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 52px;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid var(--tbC);border-radius:12px;background:#fff;font:inherit;color:var(--tbM);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.tb .tbK button.tbKr{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 92px;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid var(--tbC);border-radius:12px;background:#fff;font:inherit;color:var(--tbM);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
 .tb .tbK button.tbKr:hover{border-color:color-mix(in srgb,var(--tbA) 55%,var(--tbC))}
 .tb .tbK button.tbKr:focus-visible{outline:none;box-shadow:0 0 0 3px var(--tbO)}
 .tb .tbK button.tbKr .r{width:18px;height:18px;border-radius:50%;border:2px solid #c3cad3;background:#fff}
@@ -80,7 +80,7 @@ export const BASKI_STIL = `
 .tb .tbK button.tbKr .tp{font-size:15px;font-weight:800;text-align:right}
 .tb .tbK button.tbKr .av{justify-self:end;display:flex;gap:4px;align-items:center}
 .tb .tbK button.tbKr em{font-style:normal;font-size:11.5px;font-weight:800;color:#067647;background:#ecfdf3;border:1px solid #abefc6;border-radius:999px;padding:1px 7px;margin:0}
-.tb .tbK button.tbKr mark{font-size:10.5px;font-weight:800;color:#fff;background:var(--mb-vurgu,#e8590c);border-radius:999px;padding:2px 7px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.tb .tbK button.tbKr>b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.25}.tb>h3{display:none}.tb .tbK button.tbKr mark{line-height:1.5;display:inline-block;vertical-align:middle;font-size:10.5px;font-weight:800;color:#fff;background:var(--mb-vurgu,#e8590c);border-radius:999px;padding:2px 7px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 .tb .tbK a.tbKf,.tb .tbK a.tbKm{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 12px 10px 44px;border:1.5px dashed #d0d5dd;border-radius:12px;background:var(--tbZ);text-decoration:none;color:var(--tbM);font-size:14px}
 .tb .tbK a.tbKf b,.tb .tbK a.tbKm b{font-size:14.5px}
 .tb .tbK a.tbKf small,.tb .tbK a.tbKm small{color:var(--tbA);font-weight:700;font-size:13px}
