@@ -24,7 +24,7 @@ import { sayacListe, SAYAC_JS, adetListe } from './kampanya.js';
 import { odemeLinkiSayfa, odemeLinkiApi, tahsilatIstek, tahsilatApi } from './pos.js';
 import { sablonApi } from './mesaj-api.js';
 import { eklentiApi, scriptKatman, dosyaYanit } from './eklenti.js';
-import { baskiPublic, baskiPanel, baskiKatman, BASKI_TANIM } from './baski.js';
+import { baskiPublic, baskiPanel, baskiKatman, BASKI_TANIM, baskiHatirlat } from './baski.js';
 import { kurPanel, kurZamanla, kurKatman, kurDurum, KUR_TANIM } from './kur.js';
 import { depoApi } from './depo.js';
 import { SOZLESME_JS } from './sozlesme-site.js';
@@ -185,7 +185,8 @@ export default {
   // Zamanlanmış görev (her gün 09.05 TSİ): ekim zamanı hatırlatmaları
   async scheduled(ev, env, ctx) {
     if (env.SIPARIS) await urunAyar(env).catch(() => 0);
-    if (ev.cron === '12 * * * *') ctx.waitUntil(kurZamanla(env, BASE).catch(() => 0)); // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
+    if (ev.cron === '12 * * * *') ctx.waitUntil(kurZamanla(env, BASE).catch(() => 0));
+    if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
     ctx.waitUntil(odenmeyenKartIptal(env, BASE));

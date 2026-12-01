@@ -99,6 +99,13 @@ def gorseller(out):
         im = Image.new('RGB', (s, s), (31, 111, 235)); d = ImageDraw.Draw(im)
         r = s // 5; d.rectangle((r, r, s - r, s - r), outline=(255, 255, 255), width=max(2, s // 14)); d.rectangle((s // 2 - s // 10, s // 2 - s // 10, s // 2 + s // 10, s // 2 + s // 10), fill=(255, 107, 74))
         b = io.BytesIO(); im.save(b, 'PNG'); out['/tohumexpress-foto/' + n] = ['image/png', 1, base64.b64encode(b.getvalue()).decode()]
+    # nötr fotoğraf yer tutucusu (çizim değil): ürün görseli eklenmemiş örnek ürünler için
+    from PIL import ImageFont
+    im = Image.new('RGB', (800, 800), (238, 241, 245)); d = ImageDraw.Draw(im)
+    try: f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf', 34)
+    except Exception: f = ImageFont.load_default()
+    t = 'Görsel eklenecek'; w = d.textlength(t, font=f); d.text(((800 - w) / 2, 383), t, fill=(102, 112, 133), font=f)
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=80); out['/tohumexpress-foto/mt-yer.webp'] = ['image/webp', 1, base64.b64encode(b.getvalue()).decode()]
 
 LOGO = '<span class="mtLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i></span>'
 STIL = ('<style id="mtStil">'
@@ -166,6 +173,9 @@ def dosyalar():
             out[ON + yol] = [v[0], v[1], donustur(v[2], f)]
         elif yol.startswith('/tv-') or '/mt-' in yol:
             out[yol] = v
+    # /matbaa-demo için örnek ürün YAPILARI (fiyat/görsel yok; tema-havuz.js demoYanit kullanır)
+    p = os.path.join(KOK, 'veri', 'matbaa', 'urunler-ornek.json')
+    if os.path.exists(p): out[ON + '/ornek-urunler.json'] = ['application/json; charset=utf-8', 0, json.dumps(json.load(open(p, encoding='utf-8')).get('urunler', []), ensure_ascii=False)]
     return out
 
 if __name__ == '__main__':
