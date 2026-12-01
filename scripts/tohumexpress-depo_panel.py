@@ -37,7 +37,7 @@ CSS = """<style>/* DEPO_PANEL */
 .dpK{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .dpC{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;cursor:pointer;text-align:left;font:inherit;color:inherit}.dpC:hover{border-color:#94a3b8}
 .dpC .u{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.dpC h4{margin:0;font-size:15.5px}.dpC small{color:var(--muted);font-size:12.5px;line-height:1.4}
-.dpC .s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dpC .s div{background:#f8fafc;border-radius:10px;padding:6px 8px}.dpC .s b{display:block;font-size:15px}.dpC .s small{font-size:11.5px}
+.dpC .s{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px}.dpC .s div{background:#f8fafc;border-radius:10px;padding:6px 8px}.dpC .s b{display:block;font-size:15px}.dpC .s small{font-size:11.5px}
 .dpC .r{display:flex;gap:6px;flex-wrap:wrap}.dpC .r span{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:#f1f5f9;color:#475569}.dpC .r span.ok{background:#dcfce7;color:#166534}.dpC .r span.no{background:#fee2e2;color:#991b1b}
 .dpT th,.dpT td{white-space:nowrap}.dpT td.n{text-align:right;font-variant-numeric:tabular-nums}.dpT td.z{color:#cbd5e1}
 .dpPz{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:85;display:grid;place-items:center;padding:16px}.dpPz[hidden]{display:none}.dpPz>div{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:20px}
@@ -47,7 +47,7 @@ CSS = """<style>/* DEPO_PANEL */
 .trK small{color:var(--muted)}.trK .m{font-size:12.5px;color:var(--muted)}.trK .m.az{color:var(--red);font-weight:600}
 .trZ{display:grid;gap:8px}.trZ div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:13.5px}.trZ time{color:var(--muted);font-size:12.5px}
 .dpUe{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8fafc}.dpUe b{font-size:13.5px}.dpUe table{width:100%;font-size:13px;margin-top:6px;border-collapse:collapse}.dpUe td{padding:4px 0;border-top:1px solid var(--line)}.dpUe td.n{text-align:right}.dpUe input{width:80px;height:32px;border:1px solid var(--line);border-radius:7px;padding:0 6px;text-align:right}
-@media (max-width:700px){.trK{grid-template-columns:1fr 1fr}.trK>:first-child{grid-column:1/-1}.trZ div{grid-template-columns:1fr}}
+@media (max-width:700px){#trDet .k2Ust .sg,#dpDet .k2Ust .sg{flex-wrap:wrap;justify-content:flex-start}#trDet .k2Ust .sg .btn,#dpDet .k2Ust .sg .btn{padding:0 12px}.trK{grid-template-columns:1fr 1fr}.trK>:first-child{grid-column:1/-1}.trZ div{grid-template-columns:1fr}}
 </style></head>"""
 s = s.replace('</head>', CSS, 1)
 JS = r"""
