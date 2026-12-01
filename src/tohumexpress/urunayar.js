@@ -39,7 +39,7 @@ export async function urunAyarKatman(env, p) {
   if (urun) {
     if (A.ekim_kutu === false) css += '.facts{display:none!important}';
     if (A.devamini_gor === false) css += '.rich.clamp{max-height:none!important;overflow:visible!important}.rich.clamp::after{display:none!important}#moreb{display:none!important}';
-    if (A.whatsapp === false) css += '#waBtn{display:none!important}';
+    if (A.whatsapp === false) css += '#waBtn,.stickybuy .wa3{display:none!important}';
     if (A.hemen_al === false) css += '.now2{display:none!important}';
     if (A.whatsapp === false && A.hemen_al === false) css += '.row2{display:none!important}';
     if (A.birlikte === false) css += '.blk:has(#birlikte){display:none!important}';

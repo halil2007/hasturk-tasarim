@@ -42,12 +42,12 @@ function ustOgeler(h, a, e) { // [a,e) aralığındaki üst düzey öğeler: [{s
 }
 const duzMetin = (x) => String(x).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 const BILINEN = [ // kategori/ürün şablonunun bölümleri (içerik her sayfada değiştiği için başlık yerine görevine göre adlandırılır)
-  [/^<nav class="crumb"/, 'Sayfa yolu'], [/^<div class="pd"/, 'Ürün görseli ve satın alma kutusu'], [/^<section class="blk" id="ekim"/, 'Ekim / kullanım rehberi'], [/^<section class="blk about"/, 'Ürün açıklaması ve özeti'],
+  [/^<nav class="crumb"/, 'Sayfa yolu'], [/^<div class="pd"/, 'Ürün görseli ve satın alma kutusu'], [/^<section class="blk" id="ekim"/, (h) => (/ekim|tohum|fide|çimlen/i.test(duzMetin(h.slice(0, 1500))) ? 'Ekim rehberi' : 'Kullanım rehberi')], [/^<section class="blk about"/, 'Ürün açıklaması ve özeti'],
   [/id="birlikte"/, 'Birlikte iyi gider'], [/id="benzer"/, 'Benzer ürünler'], [/^<section class="blk" id="yorumlar"/, 'Müşteri yorumları'], [/^<section class="blk faq"/, 'Sık sorulanlar'],
   [/^<div class="kt-h"/, 'Kategori başlığı ve alt kategoriler'], [/^<div class="kt"/, 'Filtre ve ürün ızgarası'], [/^<section class="katbilgi"/, 'Kategori bilgi metni'],
 ];
 function bolumAdi(html, i) {
-  for (const [re, ad] of BILINEN) if (re.test(re.source[0] === '^' ? html.slice(0, 200) : html)) return ad;
+  for (const [re, ad] of BILINEN) if (re.test(re.source[0] === '^' ? html.slice(0, 200) : html)) return typeof ad === 'function' ? ad(html) : ad;
   const h = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
   if (/class="[^"]*\bhero\b/.test(html.slice(0, 200)) || /class="[^"]*-hero\b/.test(html.slice(0, 200))) return 'Giriş (hero)';
   if (/class="[^"]*\btrust\b/.test(html.slice(0, 200))) return 'Güven şeridi';

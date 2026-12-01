@@ -8007,7 +8007,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   const olc = () => { const c = document.querySelector('.tlCer'), i = $t('tlIf'); if (c && i) i.style.transform = 'scale(' + (c.clientWidth / 1440) + ')'; };
   addEventListener('resize', olc);
   const veri = (r) => (r && r.data !== undefined && r.temalar === undefined && r.taslak === undefined ? r.data : r) || {};
-  let H = null, onay = null, geriAdim = 0;
+  let H = null, onay = null, geriAdim = 0, MRK = null; // MRK: mağaza adı/logo (onay ekranındaki uyarı için)
   const ad = (id) => ((H && H.temalar.find((t) => t.id === id)) || { ad: id }).ad;
   const sonuc = (html, hata) => { $t('tlSonuc').innerHTML = html ? `<div class="tlMsj${hata ? ' h' : ''}">${html}</div>` : ''; };
   const kart = (t) => {
@@ -8019,6 +8019,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
     const pv = pvSrc ? `<div class="tlPv"><iframe class="tlPvF" loading="lazy" tabindex="-1" aria-hidden="true" title="${esc(adG)} önizlemesi" src="${pvSrc}"></iframe></div>` : `<div class="tlPv tlPvY"><div class="tlRk">${t.renkler.map((r) => `<i style="background:${esc(r)}"></i>`).join('')}</div><span>Bu tema bu sitede seçilebilir olduğunda canlı önizlemesi burada görünür.</span></div>`;
     const kullan = !t.aktif && t.durum === 'secilebilir' ? `<button type="button" class="btn pri" data-kullan="${esc(t.id)}">Bu temayı kullan</button>` : t.aktif ? '<a class="btn pri" href="#tema">Temayı düzenle</a><a class="btn" href="/" target="_blank" rel="noopener">Siteyi gör ↗</a>' : '<span class="tlYak">Bu sitede seçilebilir olduğunda buradan etkinleştirebilirsiniz.</span>';
     const on = onay === t.id ? `<div class="tlOn2"><p class="tlUyari"><b>${esc(t.ad)}</b> etkinleştirilecek. Siteniz bu temayla görünür; ürünleriniz, siparişleriniz ve ayarlarınız değişmez. Dilediğiniz an geri alabilirsiniz.</p>
+      ${t.id === 'matbaa' ? `${MRK && (!MRK.ad || !MRK.logo) ? `<p class="tlUyari" style="border-color:#fedf89;background:#fffaeb"><b>Mağaza ${!MRK.ad && !MRK.logo ? 'adı ve logosu' : !MRK.ad ? 'adı' : 'logosu'} boş.</b> Tema bu alanlarda yer tutucu (“Firma Adı / LOGO”) gösterir. <a href="#ayarlar" onclick="if(window.ayAc){ayAc('magaza');return false}">Ayarlar › Mağaza bilgileri</a> sayfasından ekleyin.</p>` : ''}<p class="tlUyari">Bu tema matbaa kategori yapısını (kartvizit, broşür, etiket, promosyon…) kullanır; ürünlerinizi bu kategorilere atamanız gerekir.</p>` : ''}
       ${t.gerekli.map((u) => `<label><input type="checkbox" checked disabled> ${esc(u.ad)} <small>(gerekli${u.acik ? ', zaten açık' : '; kurulur ve açılır'})</small></label>`).join('')}
       ${t.onerilen.map((u) => `<label><input type="checkbox" data-oneri="${esc(u.key)}" ${u.acik ? 'checked disabled' : 'checked'}> ${esc(u.ad)} <small>(önerilen${u.acik ? ', zaten açık' : ''})</small></label>`).join('')}
       <div class="tlTd"><button type="button" class="btn pri" data-onayla="${esc(t.id)}">Onayla ve etkinleştir</button><button type="button" class="btn" data-vazgec>Vazgeç</button></div></div>` : '';
@@ -8044,7 +8045,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   };
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('#v-temalar [data-kullan],#v-temalar [data-onayla],#v-temalar [data-vazgec],#v-temalar [data-geri],#v-temalar [data-kapat],#v-temalar [data-kalsin]'); if (!b) return;
-    if (b.dataset.kullan) { onay = b.dataset.kullan; sonuc(''); ciz(); return; }
+    if (b.dataset.kullan) { onay = b.dataset.kullan; sonuc(''); ciz(); if (onay === 'matbaa' && !MRK) { try { const d = veri(await sipApi('/settings/store', 'GET')); MRK = { ad: (d && d.ad) || '', logo: (d && d.logo) || '' }; if (onay === 'matbaa') ciz(); } catch (x) {} } return; }
     if (b.dataset.vazgec !== undefined) { onay = null; ciz(); return; }
     if (b.dataset.onayla) { b.disabled = true; const kart = b.closest('.tlT'), on = [...kart.querySelectorAll('[data-oneri]:not(:disabled)')].filter((x) => x.checked).map((x) => x.dataset.oneri);
       try { const r = veri(await sipApi('/themes/activate', 'POST', { id: b.dataset.onayla, onerilen: on })); onay = null;

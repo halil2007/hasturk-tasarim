@@ -144,7 +144,7 @@ addEventListener('DOMContentLoaded',function(){var pd=document.querySelector('.p
   if('IntersectionObserver' in window)new IntersectionObserver(function(E){E.forEach(function(e){sb.classList.toggle('mtGiz',e.isIntersecting)})}).observe(buy)}
  [300,1500].forEach(function(t){setTimeout(function(){mtKart(document)},t)});
  yerles();addEventListener('resize',yerles);var n=0,t=setInterval(function(){yerles();if(document.getElementById('tb')||++n>40)clearInterval(t)},150);
- var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr')+'</div>')}});
+ var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">'+(window.__bTes?'Bu seçimlerle tahmini kargoya teslim: <b>'+window.__bTes+'</b>':'Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr'))+'</div>')}});
 </script>"""
 
 LOGO = '<span class="mtLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i></span>'
@@ -187,6 +187,7 @@ HEX = [('#1f6b3a', '#1F6FEB'), ('#1d6b34', '#1F6FEB'), ('#93ad93', '#98A2B3'), (
        ('rgba(16, 40, 22, .12)', 'rgba(16,24,40,.12)'), ('rgba(15,66,32,.16)', 'rgba(22,32,46,.16)'), ('rgba(15,66,32,.07)', 'rgba(22,32,46,.07)'), ('rgba(111,174,60,.28)', 'rgba(31,111,235,.22)'),
        ('rgba(10, 20, 12, .45)', 'rgba(16,24,40,.45)'), ('rgba(10,30,16,.45)', 'rgba(16,24,40,.45)'), ('rgba(23,32,26,.08)', 'rgba(16,24,40,.08)')]
 SON_CSS = ('<style id="mtSon">'
+           'footer .ct svg{color:#8DB8FF!important;stroke:currentColor}footer .soc,footer .soc svg,footer .pl{color:#CBD5E1!important}footer .soc:hover{color:#fff!important}' # alt bilgi simgeleri: matbaa mavisi / nötr (tohum yeşili kalmasın)
     # kapalı çekmeceler kenara gölge bırakmasın
     '.mmenu .pan{box-shadow:none!important;visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s!important}.mmenu.on .pan{box-shadow:8px 0 30px rgba(16,24,40,.14)!important;visibility:visible;transition:transform .25s ease,visibility 0s!important}'
     '.drawer{box-shadow:none!important;visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s!important}body.dopen .drawer{box-shadow:-20px 0 40px rgba(16,24,40,.14)!important;visibility:visible;transition:transform .3s ease,visibility 0s!important}'
