@@ -1,6 +1,6 @@
 import { setDisa } from './kisisel.js';
 // Tohum Express ürün kataloğu: canlı katman (Cloudflare KV, anahtar "katalog") ve ürün API'si.
-import { gkatBul, gkatVarsayilan } from './google-kategori.js';
+import { gkatBul, gkatVar, gkatVarsayilan } from './google-kategori.js';
 import { guvenliHtml } from './temizlik.js';
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) BASE'i (sayfalara gömülü ürünler, seçenekler, paketler, ikas kimlikleri) Worker'a gömer.
 //
@@ -125,7 +125,7 @@ function alanlariUygula(c, v, BASE, slug, K) {
   // Tanımlamalar: özel alanlar { alanId: değer }, iç etiketler, birim (birim fiyat için seçenek başına miktar), tedarikçi
   if (v.custom_fields !== undefined) { const o = {}; for (const [k, x] of Object.entries(v.custom_fields || {})) { const kk = String(k).replace(/[^\w-]/g, '').slice(0, 30), d = Array.isArray(x) ? x.map((y) => String(y).replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 80)).filter(Boolean).slice(0, 20) : String(x ?? '').replace(/[<>`\u0000-\u001f]/g, '').trim().slice(0, 300); if (kk && (Array.isArray(d) ? d.length : d)) o[kk] = d; } c.ozel = o; }
   // ikas Ürün formu: Google ürün kategorisi, gelişmiş SEO (noindex, canonical), sepet başına en az/en çok adet, arama ve kategori sayfalarında gizle
-  if (v.google_category !== undefined) { const id = v.google_category && typeof v.google_category === 'object' ? v.google_category.id : v.google_category; if (!id) delete c.gkat; else { if (!/^\d{1,7}$/.test(String(id))) return 'google_category Google taksonomi kimliği (sayı) olmalı'; c.gkat = String(id); } }
+  if (v.google_category !== undefined) { const id = v.google_category && typeof v.google_category === 'object' ? v.google_category.id : v.google_category; if (!id) delete c.gkat; else { if (!/^\d{1,7}$/.test(String(id))) return 'google_category Google taksonomi kimliği (sayı) olmalı'; if (!gkatVar(id)) return 'google_category: bu kimlik Google ürün taksonomisinde yok'; c.gkat = String(id); } }
   if (v.seo !== undefined && v.seo && typeof v.seo === 'object') { if (v.seo.noindex !== undefined) { if (v.seo.noindex) c.noindex = true; else delete c.noindex; } if (v.seo.canonical !== undefined) { const u = String(v.seo.canonical || '').trim(); if (!u) delete c.kanon; else { if (!/^https:\/\/[^\s<>"]{4,300}$/.test(u)) return 'seo.canonical https:// ile başlayan bir adres olmalı'; c.kanon = u; } } }
   if (v.min_qty !== undefined) { const n = parseInt(v.min_qty, 10); if (!v.min_qty || n <= 1) delete c.minA; else if (!(n <= 9999)) return 'min_qty 1–9999 olmalı'; else c.minA = n; }
   if (v.max_qty !== undefined) { const n = parseInt(v.max_qty, 10); if (!v.max_qty) delete c.maxA; else if (!(n >= 1 && n <= 9999)) return 'max_qty 1–9999 olmalı'; else c.maxA = n; }
