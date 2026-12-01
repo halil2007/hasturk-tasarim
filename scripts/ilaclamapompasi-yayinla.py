@@ -206,6 +206,7 @@ def ip_son(h, f):
     if f == 'odeme':
         h = re.sub(r'<title>[^<]*</title>', '<title>Ödeme | İlaçlama Pompası</title>', h, count=1)
         h = re.sub(r'(<main[^>]*>)', r'\1<h1 class="sr-only">Ödeme</h1>', h, count=1)
+    h = h.replace('url(tohumexpress-foto/hero-fide.webp) center/cover', 'linear-gradient(150deg,#0b2545 0%,#13406f 55%,#1d5c96 100%)')  # giriş: Tohum fide görseli yerine pompa laciverti
     return h.replace('</head>', IP_SON_CSS + IP_SON_JS + '</head>', 1)
 
 def gorseller(out):
