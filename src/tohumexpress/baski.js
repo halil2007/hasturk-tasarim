@@ -221,7 +221,7 @@ export function dosyaOlcum(b, uz) {
     if (uz === 'jpg' || uz === 'jpeg') { let i = 2; while (i + 9 < b.length && i < 2e6) { if (b[i] !== 0xff) { i++; continue; } const mk = b[i + 1], ln = b[i + 2] << 8 | b[i + 3];
         if (mk >= 0xc0 && mk <= 0xcf && mk !== 0xc4 && mk !== 0xc8 && mk !== 0xcc) return { px: [b[i + 7] << 8 | b[i + 8], b[i + 5] << 8 | b[i + 6]], renk: b[i + 9] === 4 ? 'CMYK' : b[i + 9] === 1 ? 'GRİ' : 'RGB' };
         if (mk === 0xd8 || (mk >= 0xd0 && mk <= 0xd7)) { i += 2; continue; } i += 2 + ln; } return null; }
-    if (uz === 'pdf') { const t = new TextDecoder('latin1').decode(b.subarray(0, Math.min(b.length, 4e6)));
+    if (uz === 'pdf') { const n = Math.min(b.length, 4e6); let t = ''; for (let i = 0; i < n; i += 32768) t += String.fromCharCode.apply(null, b.subarray(i, Math.min(n, i + 32768)));
       const m = t.match(/\/MediaBox\s*\[\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\]/), sy = (t.match(/\/Type\s*\/Page(?!s)/g) || []).length;
       const o = {}; if (m) { const w = Math.abs(+m[3] - +m[1]), h = Math.abs(+m[4] - +m[2]); if (w > 0 && h > 0) o.mm = [Math.round(w * 25.4 / 72 * 10) / 10, Math.round(h * 25.4 / 72 * 10) / 10]; } if (sy) o.sayfa = sy; return Object.keys(o).length ? o : null; }
   } catch (e) {}

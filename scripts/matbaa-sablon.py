@@ -121,7 +121,7 @@ STIL = ('<style id="mtStil">'
         '.ust-nav .mt-ms4 ul{columns:4!important}.ust-nav .mt-ms4 li.gb{break-before:auto!important;margin-top:12px}.ust-nav .mt-ms4 li.gb:first-child{margin-top:0}.ust-nav .mt-ms4 li{break-inside:avoid}.ust-nav .mt-mp{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}'
         '.ust-nav .mh b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}'
         '.facts,.yearbar{display:none!important}'
-        '@media (max-width:860px){.mtLogo b{font-size:18px}}'
+        '@media (max-width:860px){.mtLogo b{font-size:18px}.mt-ub{display:none}}'
         '</style>')
 
 def donustur(h, f):
