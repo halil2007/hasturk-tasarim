@@ -175,5 +175,6 @@ addEventListener('DOMContentLoaded', function () {
   var ok = K.filter(function (s) { return U[s][4]; }).slice(0, 10), h = '';
   try { h = typeof card === 'function' ? ok.map(function (s) { return card(s); }).join('') : ''; } catch (e) { h = ''; }
   R.innerHTML = h || [1, 2, 3, 4, 5].map(function () { return '<div class="mt-bk"><span class="ft"></span><div><b>Ürün adı</b><small>Ürün eklendiğinde burada görünür</small></div></div>'; }).join('');
+  if (h && window.mtKart) mtKart(R);
 });
 </script>

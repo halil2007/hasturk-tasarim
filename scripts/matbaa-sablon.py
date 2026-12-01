@@ -102,15 +102,17 @@ def gorseller(out):
 # ---------- kategori sayfası: sol kategori ağacı, etiket filtreleri, kart rozetleri (adet · fiyat, kargo günü) ----------
 # window.MT_KADEME = { slug: [en düşük adet, o adedin fiyatı | null, en kısa üretim günü, örnek?] } sayfaya verilirse kartlar "100 adet · ₺X'den" ve "Perşembe kargoda" gösterir.
 ORTAK_JS = r"""window.mtTes=function(g){var x=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));if(x.getHours()>=14)x.setDate(x.getDate()+1);var n=Math.max(0,g|0),ok=function(){var w=x.getDay();return w&&w<6};while(!ok())x.setDate(x.getDate()+1);while(n>0){x.setDate(x.getDate()+1);if(ok())n--}var b=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));b.setHours(0,0,0,0);var y=new Date(x);y.setHours(0,0,0,0);var f=Math.round((y-b)/864e5);return f===0?'Bugün kargoda':f===1?'Yarın kargoda':x.toLocaleDateString('tr-TR',{weekday:'long'})+' kargoda'};
-window.mtTl=function(n){return '₺'+(+n).toLocaleString('tr-TR',{maximumFractionDigits:0})};"""
+window.mtTl=function(n){return '₺'+(+n).toLocaleString('tr-TR',{maximumFractionDigits:0})};
+window.mtKart=function(g){var M=window.MT_KADEME||{};g.querySelectorAll('a.card').forEach(function(c){if(c.dataset.mt)return;c.dataset.mt=1;var s=decodeURIComponent((c.getAttribute('href')||'').split('?')[0].split('/').pop()),m=M[s],pr=c.querySelector('.pr'),bd=c.querySelector('.bd');if(!m||!pr)return;
+   pr.innerHTML=m[1]!=null?'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adet · '+mtTl(m[1])+"'den</b>"+(m[3]?'<span class="mtOr">örnek fiyat</span>':''):'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adetten başlayan</b>';
+   if(m[2]!=null&&bd)pr.insertAdjacentHTML('afterend','<span class="mtTes">'+mtTes(m[2])+'</span>')})};"""
 KAT_EK = '<style>' + (
     '.mt-agac{border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 14px}.mt-agac>b{display:block;font-size:15px;color:var(--g-dd);margin:2px 0 10px}'
     '.mt-agac ul{list-style:none;margin:0;padding:0}.mt-agac li a{display:block;padding:6px 8px;border-radius:8px;font-size:14px;color:#344054}.mt-agac li a:hover{background:var(--sand)}'
     '.mt-agac li.on>a{background:var(--g-s);color:var(--g);font-weight:700}.mt-agac ul ul{margin:2px 0 6px 10px;border-left:2px solid var(--line);padding-left:6px}.mt-agac ul ul a{font-size:13.5px;padding:5px 8px}'
     '.mt-et{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mt-et button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;color:#344054;cursor:pointer}'
     '.mt-et button.on{border-color:var(--g);background:var(--g-s);color:var(--g)}.card.mt-gz{display:none!important}'
-    '.mtTes{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#12A15A;background:#E8F7EF;border-radius:6px;padding:2px 8px}'
-    '.card .pr .mtAd{font-weight:800;color:var(--g-dd)}.card .pr .mtOr{font-size:11.5px;font-weight:600;color:#9a2f18;margin-left:4px}') + '</style><script>' + ORTAK_JS + r"""
+    '') + '</style><script>' + ORTAK_JS + r"""
 addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search),k=q.get('k')||'',alt=q.get('alt')||'',K=window.MT_KAT||{},f=document.getElementById('flt'),fb=document.getElementById('fBox');
  if(f&&fb&&Object.keys(K).length){var es=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var h='<div class="mt-agac"><b>Kategoriler</b><ul><li class="'+(k?'':'on')+'"><a href="/kategori">Tüm ürünler</a></li>'+Object.keys(K).map(function(s){var a=K[s],on=s===k;return '<li class="'+(on&&!alt?'on':'')+'"><a href="/kategori?k='+s+'">'+es(a[0])+'</a>'+(on&&a[2].length?'<ul>'+a[2].map(function(b){return '<li class="'+(b===alt?'on':'')+'"><a href="/kategori?k='+s+'&alt='+encodeURIComponent(b)+'">'+es(b)+'</a></li>'}).join('')+'</ul>':'')+'</li>'}).join('')+'</ul></div>';
@@ -119,9 +121,7 @@ addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(locatio
  var b2=document.querySelector('.bar2');if(b2){var et=document.createElement('div');et.className='mt-et';et.innerHTML=ET.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x[0]+'</button>'}).join('');b2.insertAdjacentElement('afterend',et);
   et.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.dataset.i;if(sec[i])delete sec[i];else sec[i]=1;b.classList.toggle('on');uyg()})}
  var uyg=function(){var g=document.getElementById('grid');if(!g)return;var L=Object.keys(sec);g.querySelectorAll('.card').forEach(function(c){var t=(c.querySelector('h3')||c).textContent;c.classList.toggle('mt-gz',L.length>0&&!L.some(function(i){return ET[i][1].test(t)}))});
-  var M=window.MT_KADEME||{};g.querySelectorAll('a.card').forEach(function(c){if(c.dataset.mt)return;c.dataset.mt=1;var s=decodeURIComponent((c.getAttribute('href')||'').split('?')[0].split('/').pop()),m=M[s],pr=c.querySelector('.pr'),bd=c.querySelector('.bd');if(!m||!pr)return;
-   pr.innerHTML=m[1]!=null?'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adet · '+mtTl(m[1])+"'den</b>"+(m[3]?'<span class="mtOr">örnek fiyat</span>':''):'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adetten başlayan</b>';
-   if(m[2]!=null&&bd)pr.insertAdjacentHTML('afterend','<span class="mtTes">'+mtTes(m[2])+'</span>')})};
+  mtKart(g)};
  var g=document.getElementById('grid');if(g){new MutationObserver(uyg).observe(g,{childList:true});uyg()}});
 </script>"""
 
@@ -141,12 +141,15 @@ addEventListener('DOMContentLoaded',function(){var pd=document.querySelector('.p
  var sb=document.querySelector('.stickybuy'),pr=buy.querySelector('.price');if(sb&&pr){var sbB=sb.querySelector('b'),es=function(){var t=(pr.firstChild&&pr.firstChild.nodeType===3?pr.firstChild.textContent:pr.textContent.replace(/KDV.*$/,'')).trim();if(sbB&&t)sbB.innerHTML='<small>Toplam fiyat</small>'+t};es();new MutationObserver(es).observe(pr,{childList:true,characterData:true,subtree:true});
   var bt=sb.querySelector('button');if(bt){var b2=bt.cloneNode(false);b2.textContent='Sepete ekle';b2.onclick=function(){var a=buy.querySelector('.add2');if(a)a.click()};bt.replaceWith(b2)}
   if('IntersectionObserver' in window)new IntersectionObserver(function(E){E.forEach(function(e){sb.classList.toggle('mtGiz',e.isIntersecting)})}).observe(buy)}
+ [300,1500].forEach(function(t){setTimeout(function(){mtKart(document)},t)});
  yerles();addEventListener('resize',yerles);var n=0,t=setInterval(function(){yerles();if(document.getElementById('tb')||++n>40)clearInterval(t)},150);
  var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">● Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr')+'</div>')}});
 </script>"""
 
 LOGO = '<span class="mtLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i></span>'
 STIL = ('<style id="mtStil">'
+        '.mtTes{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#12A15A;background:#E8F7EF;border-radius:6px;padding:2px 8px}'
+        '.card .pr .mtAd{font-weight:800;color:var(--g-dd)}.card .pr .mtOr{font-size:11.5px;font-weight:600;color:#9a2f18;margin-left:4px}'
         '.mtLogo{display:inline-flex;align-items:center;gap:8px;height:100%;white-space:nowrap}'
         '.mtLogo b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--g-dd)}'
         '.mtLogo i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--g);border-radius:6px;padding:3px 6px}'
@@ -184,7 +187,7 @@ def donustur(h, f):
         h = h.replace("|| 'pompa'", "|| 'ara'").replace("? 'ara' : 'pompa')", "? 'ara' : 'ara')")
         h = h.replace("KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas", "KK === 'ara' ? (QQ ? '“' + QQ + '” için sonuçlar' : 'Tüm ürünler') : bas")
         h = h.replace("(KK === 'ara' ? '“' + QQ + '” araması' : bas)", "(KK === 'ara' ? (QQ ? '“' + QQ + '” araması' : 'Tüm ürünler') : bas)")
-    h = h.replace('</head>', STIL + '</head>', 1)
+    h = h.replace('</head>', STIL + '<script>' + ORTAK_JS + '</script></head>', 1)
     # ürün sayfasında alt menü iki kez yer alıyor: yalnız ilki kalsın
     _tb = list(re.finditer(r'\n*<nav class="tabbar"[^>]*>(?:(?!</nav>).)*</nav>', h, flags=re.S))
     for _m in reversed(_tb[1:]): h = h[:_m.start()] + h[_m.end():]
