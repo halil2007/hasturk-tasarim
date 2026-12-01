@@ -6,7 +6,7 @@
 .mt .bas a{font-weight:700;color:var(--g);white-space:nowrap;font-size:14.5px}
 /* banner slaytı */
 .mt-sl{padding:18px 0 0!important}
-.mt-sly{position:relative;border-radius:18px;overflow:hidden;height:360px;background:var(--g-dd)}
+.mt-sly{position:relative;border-radius:18px;overflow:hidden;height:400px;background:var(--g-dd)}
 .mt-sl .sl{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .mt-sl .sl.on{opacity:1;visibility:visible}
 .mt-sl .sl .tx{position:relative;z-index:1;padding:44px 52px 44px 76px;display:flex;flex-direction:column;justify-content:center;color:#fff}
@@ -15,7 +15,7 @@
 .mt-sl .sl p{margin:0 0 22px;font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.86);max-width:520px}
 .mt-sl .sl .bt{align-self:flex-start;background:#fff;color:var(--g-dd);border-radius:12px;padding:13px 22px;font-weight:800;font-size:15px}
 .mt-sl .sl .bt:hover{background:#f1f5fb}
-.mt-sl .sl .gr{position:relative;margin:22px 22px 22px 0;border-radius:14px;background:rgba(255,255,255,.1);overflow:hidden}
+.mt-sl .sl .gr{position:relative;margin:20px 20px 20px 0;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);overflow:hidden}.mt-sl .sl .gr::after{content:"Banner görseli · önerilen 1200×700";position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}.mt-sl .sl .gr.var::after{display:none}
 .mt-sl .sl .gr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mt-sl .s1{background:linear-gradient(110deg,#1F6FEB 0%,#1557C0 100%)}
 .mt-sl .s2{background:linear-gradient(110deg,#16202E 0%,#253247 100%)}
@@ -37,10 +37,10 @@
 .mt-kk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .mt-kk a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .15s,border-color .15s}
 .mt-kk a:hover{border-color:#c9d3e2;box-shadow:0 12px 26px rgba(22,32,46,.08)}
-.ft{position:relative;display:block;aspect-ratio:16/11;background:#EEF1F5;overflow:hidden}
+.ft{position:relative;display:block;aspect-ratio:4/3;background:linear-gradient(180deg,#F4F6F9,#ECEFF3);overflow:hidden;border-bottom:1px solid var(--line)}
 .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:10px;opacity:0;transition:opacity .2s}
 .ft.var img{opacity:1}
-.ft:not(.var)::after{content:"Görsel eklenecek";position:absolute;inset:0;display:grid;place-items:center;color:#5b6678;font-size:13px;font-weight:600}
+.ft:not(.var)::before{content:"";position:absolute;inset:14px;border:1px solid #D9DEE6;border-radius:10px}.ft:not(.var)::after{content:attr(data-ad) " · görsel eklenecek";position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#667085;font-size:12px;font-weight:600;letter-spacing:.01em}
 .mt-kk .mi{padding:12px 14px 14px}.mt-kk b{display:block;color:var(--g-dd);font-size:15.5px}.mt-kk small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
 /* ürün rafı */
 .mt-raf .rail{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -100,14 +100,14 @@
 <section><div class="wrap">
  <div class="bas"><div><h2 class="serif">Ürün grupları</h2><p>Ebat, malzeme, yüzey ve adet seçenekleriyle tüm baskı ürünleri.</p></div><a href="/kategori">Tüm ürünler →</a></div>
  <div class="mt-kk" id="mtKk">
-  <a href="/kategori?q=Kartvizit" data-q="kartvizit"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Kartvizit" loading="lazy"></span><span class="mi"><b>Kartvizit</b><small>Standart, kabartma lak, kraft, özel kesim</small></span></a>
-  <a href="/kategori?q=Bro%C5%9F%C3%BCr" data-q="broşür|el ilanı|katalog"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Broşür ve el ilanı" loading="lazy"></span><span class="mi"><b>Broşür ve el ilanı</b><small>Tek sayfa, iki ve üç kırımlı, katalog</small></span></a>
-  <a href="/kategori?q=Etiket" data-q="etiket|sticker"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Etiket ve sticker" loading="lazy"></span><span class="mi"><b>Etiket ve sticker</b><small>Kuşe, şeffaf, opak, kraft, rulo</small></span></a>
-  <a href="/kategori?q=Afi%C5%9F" data-q="afiş|poster"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Afiş ve poster" loading="lazy"></span><span class="mi"><b>Afiş ve poster</b><small>A3'ten büyük ebatlara</small></span></a>
-  <a href="/kategori?q=Bayrak" data-q="bayrak|branda|roll"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bayrak ve branda" loading="lazy"></span><span class="mi"><b>Bayrak ve branda</b><small>Masa, gönder, yelken bayrak; branda</small></span></a>
-  <a href="/kategori?q=Promosyon" data-q="kupa|kalem|ajanda|promosyon|anahtarlık"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Promosyon ürünleri" loading="lazy"></span><span class="mi"><b>Promosyon ürünleri</b><small>Kupa, kalem, ajanda, takvim</small></span></a>
-  <a href="/kategori?q=Ti%C5%9F%C3%B6rt" data-q="tişört|sweatshirt|şapka|tekstil"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Tekstil baskı" loading="lazy"></span><span class="mi"><b>Tekstil baskı</b><small>Tişört, sweatshirt, şapka, önlük</small></span></a>
-  <a href="/kategori?q=Kutu" data-q="kutu|çanta|ambalaj|poşet"><span class="ft"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Ambalaj ve kutu" loading="lazy"></span><span class="mi"><b>Ambalaj ve kutu</b><small>Kutu, çanta, kargo etiketi</small></span></a>
+  <a href="/kategori?k=kartvizitler" data-q="kartvizit"><span class="ft" data-ad="Kartvizit"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Kartvizit" loading="lazy"></span><span class="mi"><b>Kartvizit</b><small>Standart, kabartma lak, kraft, özel kesim</small></span></a>
+  <a href="/kategori?k=el-ilani-brosur" data-q="broşür|el ilanı|katalog"><span class="ft" data-ad="Broşür ve el ilanı"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Broşür ve el ilanı" loading="lazy"></span><span class="mi"><b>Broşür ve el ilanı</b><small>Tek sayfa, iki ve üç kırımlı, katalog</small></span></a>
+  <a href="/kategori?k=sticker-etiket" data-q="etiket|sticker"><span class="ft" data-ad="Etiket ve sticker"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Etiket ve sticker" loading="lazy"></span><span class="mi"><b>Etiket ve sticker</b><small>Kuşe, şeffaf, opak, kraft, rulo</small></span></a>
+  <a href="/kategori?k=buyuk-format&amp;alt=Afi%C5%9F%20ve%20poster" data-q="afiş|poster"><span class="ft" data-ad="Afiş ve poster"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Afiş ve poster" loading="lazy"></span><span class="mi"><b>Afiş ve poster</b><small>A3'ten büyük ebatlara</small></span></a>
+  <a href="/kategori?k=buyuk-format&amp;alt=Bayrak" data-q="bayrak|branda|roll"><span class="ft" data-ad="Bayrak ve branda"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bayrak ve branda" loading="lazy"></span><span class="mi"><b>Bayrak ve branda</b><small>Masa, gönder, yelken bayrak; branda</small></span></a>
+  <a href="/kategori?k=promosyon" data-q="kupa|kalem|ajanda|promosyon|anahtarlık"><span class="ft" data-ad="Promosyon ürünleri"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Promosyon ürünleri" loading="lazy"></span><span class="mi"><b>Promosyon ürünleri</b><small>Kupa, kalem, ajanda, takvim</small></span></a>
+  <a href="/kategori?k=tekstil" data-q="tişört|sweatshirt|şapka|tekstil"><span class="ft" data-ad="Tekstil baskı"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Tekstil baskı" loading="lazy"></span><span class="mi"><b>Tekstil baskı</b><small>Tişört, sweatshirt, şapka, önlük</small></span></a>
+  <a href="/kategori?k=ambalaj" data-q="kutu|çanta|ambalaj|poşet"><span class="ft" data-ad="Ambalaj ve kutu"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Ambalaj ve kutu" loading="lazy"></span><span class="mi"><b>Ambalaj ve kutu</b><small>Kutu, çanta, kargo etiketi</small></span></a>
  </div>
 </div></section>
 
@@ -165,11 +165,11 @@ addEventListener('DOMContentLoaded', function () {
     var oto = function () { clearInterval(t); t = setInterval(function () { git(i + 1); }, 7000); };
     S.querySelector('.ok.l').onclick = function () { git(i - 1); oto(); }; S.querySelector('.ok.r').onclick = function () { git(i + 1); oto(); };
     B.forEach(function (b, k) { b.onclick = function () { git(k); oto(); }; }); oto();
-    S.querySelectorAll('.gr img').forEach(function (g) { if (!/^data:/.test(g.getAttribute('src') || '')) g.closest('.gr').style.background = '#fff'; }); }
+    S.querySelectorAll('.gr img').forEach(function (g) { if (!/^data:/.test(g.getAttribute('src') || '')) { g.closest('.gr').style.background = '#fff'; g.closest('.gr').classList.add('var'); } }); }
   // katalogdan: grup kartı fotoğrafı ve öne çıkan ürünler (katalog boşsa fotoğraf yer tutucusu)
   var U = typeof URUN !== 'undefined' ? URUN : {}, K = Object.keys(U), img = typeof IMG === 'function' ? IMG : function (x) { return x; };
   var nrm = function (s) { return String(s || '').toLocaleLowerCase('tr'); };
-  document.querySelectorAll('#mtKk a').forEach(function (a) { var q = a.dataset.q.split('|'), s = K.find(function (k) { return U[k][5] && q.some(function (w) { return nrm(U[k][0]).indexOf(w) >= 0; }); }); var ft = a.querySelector('.ft'), im = ft.querySelector('img');
+  document.querySelectorAll('#mtKk a').forEach(function (a) { var q = (a.dataset.q || '').split('|').filter(Boolean), kk = (new URL(a.href, location.href)).searchParams.get('k'), KC = typeof KAT_C !== 'undefined' ? KAT_C : {}, s = K.find(function (k) { return U[k][5] && !/mt-yer/.test(U[k][5]) && ((kk && KC[k] === kk) || q.some(function (w) { return nrm(U[k][0]).indexOf(w) >= 0; })); }); var ft = a.querySelector('.ft'), im = ft.querySelector('img');
     if (s) { im.onload = function () { ft.classList.add('var'); }; im.src = img(U[s][5]); } });
   var R = document.getElementById('mtRaf'); if (!R) return;
   var ok = K.filter(function (s) { return U[s][4]; }).slice(0, 10), h = '';

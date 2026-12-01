@@ -211,7 +211,12 @@ def dosyalar():
             out[yol] = v
     # /matbaa-demo için örnek ürün YAPILARI (fiyat/görsel yok; tema-havuz.js demoYanit kullanır)
     p = os.path.join(KOK, 'veri', 'matbaa', 'urunler-ornek.json')
-    if os.path.exists(p): out[ON + '/ornek-urunler.json'] = ['application/json; charset=utf-8', 0, json.dumps(json.load(open(p, encoding='utf-8')).get('urunler', []), ensure_ascii=False)]
+    if os.path.exists(p):
+        AD2 = {b['slug']: b['ad'] for a in AGAC for b in a.get('alt', [])}
+        L = json.load(open(p, encoding='utf-8')).get('urunler', [])
+        for u in L:  # kategori sayfası: ana grup anahtarı ve alt kategori adı
+            y = u.get('kategori_yolu') or []; u['kat'] = y[0] if y else ''; u['alt_ad'] = AD2.get(y[1], '') if len(y) > 1 else ''
+        out[ON + '/ornek-urunler.json'] = ['application/json; charset=utf-8', 0, json.dumps(L, ensure_ascii=False)]
     return out
 
 if __name__ == '__main__':

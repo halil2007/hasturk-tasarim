@@ -40,6 +40,9 @@ export async function magazaApi(req, env, p, j) {
   if (v.esik !== undefined) { const n = Math.round(+String(v.esik).replace(',', '.') * 100) / 100; if (!(n >= 0 && n <= 100000)) return j({ hata: 'Ücretsiz kargo eşiği 0–100.000 TL olmalı.' }, 422); a.esik = n; }
   if (v.kargo !== undefined) { const n = Math.round(+String(v.kargo).replace(',', '.') * 100) / 100; if (!(n >= 0 && n <= 10000)) return j({ hata: 'Kargo ücreti 0–10.000 TL olmalı.' }, 422); a.kargo = n; }
   for (const [k, n] of [['tel', 30], ['wa', 30], ['eposta', 120], ['adres', 300], ['calisma', 120], ['instagram', 200], ['facebook', 200], ['youtube', 200], ['tiktok', 200]]) if (v[k] !== undefined) a[k] = temiz(v[k], n);
+  // Mağaza adı ve logo (tema havuzu temalarında metin logo / logo görseli; boşsa temanın yer tutucusu)
+  if (v.ad !== undefined) a.ad = temiz(v.ad, 60);
+  if (v.logo !== undefined) { const l = temiz(v.logo, 300); if (l && !/^(https:\/\/[^\s"'<>]+|\/(?:gorsel|g|tohumexpress-foto)\/[^\s"'<>]+)$/.test(l)) return j({ hata: 'Logo adresi https:// ile ya da yüklenen görselin adresiyle başlamalı.' }, 422); a.logo = l; }
   if (a.tel !== undefined && a.tel && telRakam(a.tel).length !== 10) return j({ hata: 'Telefonu 10 haneli yazın (0XXX XXX XX XX).' }, 422);
   if (a.wa !== undefined && a.wa && telRakam(a.wa).length !== 10) return j({ hata: 'WhatsApp numarasını 10 haneli yazın.' }, 422);
   if (a.eposta && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(a.eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
