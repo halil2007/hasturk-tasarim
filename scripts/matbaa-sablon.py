@@ -98,6 +98,48 @@ def gorseller(out):
     t = 'Görsel eklenecek'; w = d.textlength(t, font=f); d.text(((800 - w) / 2, 383), t, fill=(102, 112, 133), font=f)
     b = io.BytesIO(); im.save(b, 'WEBP', quality=80); out['/tohumexpress-foto/mt-yer.webp'] = ['image/webp', 1, base64.b64encode(b.getvalue()).decode()]
 
+
+# ---------- kategori sayfası: sol kategori ağacı, etiket filtreleri, kart rozetleri (adet · fiyat, kargo günü) ----------
+# window.MT_KADEME = { slug: [en düşük adet, o adedin fiyatı | null, en kısa üretim günü, örnek?] } sayfaya verilirse kartlar "100 adet · ₺X'den" ve "Perşembe kargoda" gösterir.
+ORTAK_JS = r"""window.mtTes=function(g){var x=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));if(x.getHours()>=14)x.setDate(x.getDate()+1);var n=Math.max(0,g|0),ok=function(){var w=x.getDay();return w&&w<6};while(!ok())x.setDate(x.getDate()+1);while(n>0){x.setDate(x.getDate()+1);if(ok())n--}var b=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Istanbul'}));b.setHours(0,0,0,0);var y=new Date(x);y.setHours(0,0,0,0);var f=Math.round((y-b)/864e5);return f===0?'Bugün kargoda':f===1?'Yarın kargoda':x.toLocaleDateString('tr-TR',{weekday:'long'})+' kargoda'};
+window.mtTl=function(n){return '₺'+(+n).toLocaleString('tr-TR',{maximumFractionDigits:0})};"""
+KAT_EK = '<style>' + (
+    '.mt-agac{border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 14px}.mt-agac>b{display:block;font-size:15px;color:var(--g-dd);margin:2px 0 10px}'
+    '.mt-agac ul{list-style:none;margin:0;padding:0}.mt-agac li a{display:block;padding:6px 8px;border-radius:8px;font-size:14px;color:#344054}.mt-agac li a:hover{background:var(--sand)}'
+    '.mt-agac li.on>a{background:var(--g-s);color:var(--g);font-weight:700}.mt-agac ul ul{margin:2px 0 6px 10px;border-left:2px solid var(--line);padding-left:6px}.mt-agac ul ul a{font-size:13.5px;padding:5px 8px}'
+    '.mt-et{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mt-et button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;color:#344054;cursor:pointer}'
+    '.mt-et button.on{border-color:var(--g);background:var(--g-s);color:var(--g)}.card.mt-gz{display:none!important}'
+    '.mtTes{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#12A15A;background:#E8F7EF;border-radius:6px;padding:2px 8px}'
+    '.card .pr .mtAd{font-weight:800;color:var(--g-dd)}.card .pr .mtOr{font-size:11.5px;font-weight:600;color:#9a2f18;margin-left:4px}') + '</style><script>' + ORTAK_JS + r"""
+addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search),k=q.get('k')||'',alt=q.get('alt')||'',K=window.MT_KAT||{},f=document.getElementById('flt'),fb=document.getElementById('fBox');
+ if(f&&fb&&Object.keys(K).length){var es=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var h='<div class="mt-agac"><b>Kategoriler</b><ul><li class="'+(k?'':'on')+'"><a href="/kategori">Tüm ürünler</a></li>'+Object.keys(K).map(function(s){var a=K[s],on=s===k;return '<li class="'+(on&&!alt?'on':'')+'"><a href="/kategori?k='+s+'">'+es(a[0])+'</a>'+(on&&a[2].length?'<ul>'+a[2].map(function(b){return '<li class="'+(b===alt?'on':'')+'"><a href="/kategori?k='+s+'&alt='+encodeURIComponent(b)+'">'+es(b)+'</a></li>'}).join('')+'</ul>':'')+'</li>'}).join('')+'</ul></div>';
+  fb.insertAdjacentHTML('beforebegin',h)}
+ var ET=[['Ekspres üretim',/ekspres|hızlı|1 iş günü/i],['Premium yüzey',/premium|kabartma|lak|sıvama|soft|yaldız|sedef/i],['Kraft ve doğal',/kraft|doğal|geri dönüşüm/i],['Şeffaf',/şeffaf/i],['Kurumsal',/antetli|zarf|kartvizit|makbuz|kaşe|bloknot|dosya/i],['Büyük format',/afiş|poster|branda|bayrak|roll|foreks|pano/i]],sec={};
+ var b2=document.querySelector('.bar2');if(b2){var et=document.createElement('div');et.className='mt-et';et.innerHTML=ET.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x[0]+'</button>'}).join('');b2.insertAdjacentElement('afterend',et);
+  et.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.dataset.i;if(sec[i])delete sec[i];else sec[i]=1;b.classList.toggle('on');uyg()})}
+ var uyg=function(){var g=document.getElementById('grid');if(!g)return;var L=Object.keys(sec);g.querySelectorAll('.card').forEach(function(c){var t=(c.querySelector('h3')||c).textContent;c.classList.toggle('mt-gz',L.length>0&&!L.some(function(i){return ET[i][1].test(t)}))});
+  var M=window.MT_KADEME||{};g.querySelectorAll('a.card').forEach(function(c){if(c.dataset.mt)return;c.dataset.mt=1;var s=decodeURIComponent((c.getAttribute('href')||'').split('?')[0].split('/').pop()),m=M[s],pr=c.querySelector('.pr'),bd=c.querySelector('.bd');if(!m||!pr)return;
+   pr.innerHTML=m[1]!=null?'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adet · '+mtTl(m[1])+"'den</b>"+(m[3]?'<span class="mtOr">örnek fiyat</span>':''):'<b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adetten başlayan</b>';
+   if(m[2]!=null&&bd)pr.insertAdjacentHTML('afterend','<span class="mtTes">'+mtTes(m[2])+'</span>')})};
+ var g=document.getElementById('grid');if(g){new MutationObserver(uyg).observe(g,{childList:true});uyg()}});
+</script>"""
+
+# ---------- ürün sayfası: galeri | seçenekler (baskı yapılandırıcısı) | sabit fiyat ve sepet kutusu ----------
+URUN_EK = '<style>' + (
+    '@media (min-width:1100px){.pd{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) 330px!important;gap:28px!important}.pd>.buy{position:sticky;top:132px;align-self:start;margin:0}'
+    '.pd>.info{min-width:0}.gal{top:132px!important}}'
+    '.pd>.buy{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px -18px rgba(22,32,46,.25)}'
+    '.mt-ozb{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}'
+    '.info .tb{margin-top:18px}.mt-tes2{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:700;color:#12A15A}') + '</style><script>' + ORTAK_JS + r"""
+addEventListener('DOMContentLoaded',function(){var pd=document.querySelector('.pd'),buy=document.querySelector('.buy'),info=document.querySelector('.pd>.info');if(!pd||!buy||!info)return;
+ if(!buy.querySelector('.mt-ozb'))buy.insertAdjacentHTML('afterbegin','<div class="mt-ozb">Toplam fiyat</div>');
+ var yerles=function(){if(matchMedia('(min-width:1100px)').matches){if(buy.parentNode!==pd)pd.appendChild(buy)}else if(buy.parentNode!==info){var q=info.querySelector('.qlinks');info.insertBefore(buy,q||null)}
+  var tb=document.getElementById('tb');if(tb&&tb.parentNode!==info){var sub=info.querySelector('.sub');(sub||info.querySelector('h1')).insertAdjacentElement('afterend',tb)}};
+ yerles();addEventListener('resize',yerles);var n=0,t=setInterval(function(){yerles();if(document.getElementById('tb')||++n>40)clearInterval(t)},150);
+ var K=window.TE_BASKI;if(K&&K.sab&&!buy.querySelector('.mt-tes2')){var g=Math.min.apply(null,((K.sab.secenekler||[]).filter(function(x){return x.id==='sure'})[0]||{degerler:[{gun:K.sure||3}]}).degerler.map(function(d){return d.gun==null?(K.sure||3):d.gun}));buy.insertAdjacentHTML('beforeend','<div class="mt-tes2">● Şimdi sipariş verirseniz '+mtTes(g).toLocaleLowerCase('tr')+'</div>')}});
+</script>"""
+
 LOGO = '<span class="mtLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i></span>'
 STIL = ('<style id="mtStil">'
         '.mtLogo{display:inline-flex;align-items:center;gap:8px;height:100%;white-space:nowrap}'
@@ -118,7 +160,7 @@ STIL = ('<style id="mtStil">'
         'header.top .ust-nav .hl{margin-left:auto}header.top .ust-nav .hl .mdl{color:var(--o-d,#E2553A)}}'
         '.ust-nav .mt-ms4 ul{columns:4!important}.ust-nav .mt-ms4 li.gb{break-before:auto!important;margin-top:12px}.ust-nav .mt-ms4 li.gb:first-child{margin-top:0}.ust-nav .mt-ms4 li{break-inside:avoid}.ust-nav .mt-mp{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}'
         '.ust-nav .mh b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}'
-        '.facts,.yearbar{display:none!important}'
+        '.facts,.yearbar,.upsell,.tpBar,.tpO,.tpP,.teSy{display:none!important}'
         '@media (max-width:860px){.mtLogo b{font-size:18px}.mt-ub{display:none}}'
         '</style>')
 
@@ -131,12 +173,14 @@ def donustur(h, f):
     # kategori sayfası: tek "pompa" anahtarı yerine her kategori anahtarı çalışır; adres boşsa tüm ürünler
     if f in ('kategori', 'ana-sayfa'):
         h = re.sub(r"const KATL = \{ pompa: \[.*?\] \};",
-                   "const KATL = new Proxy({ ara: ['Arama sonuçları', '', ''], sebze: ['Ürünler', '', ''] }, { get: (o, k) => o[k] || (typeof k === 'string' ? [typeof KAT_AD === 'object' && KAT_AD[k] || (k.charAt(0).toLocaleUpperCase('tr') + k.slice(1)), '', ''] : undefined) });",
+                   "const KATL = new Proxy({ ara: ['Arama sonuçları', '', ''], sebze: ['Ürünler', '', ''] }, { get: (o, k) => o[k] || (typeof k === 'string' ? (window.MT_KAT && MT_KAT[k] ? [MT_KAT[k][0], MT_KAT[k][1], ''] : [k.charAt(0).toLocaleUpperCase('tr') + k.slice(1), '', '']) : undefined) });",
                    h, count=1, flags=re.S)
         h = h.replace("|| 'pompa'", "|| 'ara'").replace("? 'ara' : 'pompa')", "? 'ara' : 'ara')")
         h = h.replace("KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas", "KK === 'ara' ? (QQ ? '“' + QQ + '” için sonuçlar' : 'Tüm ürünler') : bas")
         h = h.replace("(KK === 'ara' ? '“' + QQ + '” araması' : bas)", "(KK === 'ara' ? (QQ ? '“' + QQ + '” araması' : 'Tüm ürünler') : bas)")
     h = h.replace('</head>', STIL + '</head>', 1)
+    if f == 'kategori': h = h.replace('</head>', '<script>window.MT_KAT=' + json.dumps(MT_KAT, ensure_ascii=False).replace('</', '<\\/') + ';</script>' + KAT_EK + '</head>', 1)
+    if f == 'urun': h = h.replace('</head>', URUN_EK + '</head>', 1)
     h = h.replace('return t.length>0&&t.every(', 'return t.every(')  # boş aramada tüm ürünler
     h = h.replace('placeholder="Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…"', 'placeholder="Ne bastırmak istersiniz? Kartvizit, sticker, afiş…"')
     h = h.replace('href="/kategori?k=pompa"', 'href="/kategori"')
