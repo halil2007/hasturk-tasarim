@@ -7,7 +7,7 @@ import { guvenliMetin } from './temizlik.js';
 import { epostaOlay } from './eposta.js';
 import { ipAgi } from './canli.js';
 import { yorumOdulu, uyeCuzdan } from './cuzdan.js';
-import { odemeAnahtari } from './pos.js';
+import { odemeAnahtari, esitMi } from './pos.js';
 import { smsGonder, smsAyar } from './sms.js';
 
 const CEREZ = 'te_uye', SURE = 30 * 86400, ITER = 100000;
@@ -155,7 +155,7 @@ export async function uyeApi(req, env, p, j) {
     await env.SIPARIS.put('uye:' + e, JSON.stringify(u));
     try { // bu tarayıcıdan az önce verilmiş (imzalı izi olan) ve aynı e-postalı siparişler hemen bağlanır
       const iz = String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(','), L = [];
-      for (const x of iz.slice(-5)) { const [no, t] = x.split('.'); if (!/^\d+$/.test(no) || t !== (await odemeAnahtari(env, +no))) continue; const o = await env.SIPARIS.get('siparis:' + no, 'json'); if (o && normE(o.musteri && o.musteri.eposta) === e) L.push(+no); }
+      for (const x of iz.slice(-5)) { const [no, t] = x.split('.'); if (!/^\d+$/.test(no) || !esitMi(t, await odemeAnahtari(env, +no))) continue; const o = await env.SIPARIS.get('siparis:' + no, 'json'); if (o && normE(o.musteri && o.musteri.eposta) === e) L.push(+no); }
       if (L.length) await env.SIPARIS.put('uye-sip:' + e, JSON.stringify(L.sort((a, b) => b - a)));
     } catch (x) {}
     await epostaOlay(env, 'dogrula', { ad: u.ad, eposta: u.eposta, baglanti: new URL(req.url).origin + '/api/uye/dogrula?e=' + encodeURIComponent(e) + '&t=' + (await imza(env, 'dogrula|' + e)).slice(0, 32) });

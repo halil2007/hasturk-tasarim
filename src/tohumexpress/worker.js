@@ -169,7 +169,7 @@ function basliklar(r, req) {
   const y = new Response(r.body, r), h = y.headers, yol = new URL(req.url).pathname;
   h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   h.set('X-Content-Type-Options', 'nosniff');
-  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  if (!h.has('Referrer-Policy')) h.set('Referrer-Policy', 'strict-origin-when-cross-origin'); // imzalı bağlantı sayfaları no-referrer verir; ezilmesin
   h.set('Permissions-Policy', 'camera=(), microphone=(), payment=(), usb=()');
   const html = /text\/html/.test(h.get('Content-Type') || '');
   if (yol === '/yonetim' || yol.startsWith('/yonetim/')) { h.set('Content-Security-Policy', CSP_PANEL); h.set('X-Frame-Options', 'DENY'); h.set('Cross-Origin-Opener-Policy', 'same-origin'); }
