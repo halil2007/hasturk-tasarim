@@ -546,7 +546,7 @@ window.addEventListener('pagehide',gonder);})();
 </script>"""
 
 # Ödeme sayfası: müşteriye özel indirim kuponu ve mağaza puanı (giriş yapmış üye). Tutarlar sunucuda yeniden hesaplanır.
-IND_HTML = ('<div class="indKutu" style="margin:10px 0;padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px">'
+IND_HTML = ('<div class="indKutu" style="margin:10px 0;padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:8px">'
             '<div style="display:flex;gap:8px"><input id="kupKod" placeholder="İndirim kuponu" autocomplete="off" style="flex:1;min-width:0;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;text-transform:uppercase">'
             '<button type="button" id="kupUy" style="height:42px;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer">Uygula</button></div>'
             '<small id="kupMsj" style="font-size:12.5px"></small>'
