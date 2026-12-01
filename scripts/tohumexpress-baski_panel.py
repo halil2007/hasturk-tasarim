@@ -175,7 +175,34 @@ JS = r"""
   const csvOku = (t) => { const L = []; for (const ham of String(t).replace(/^﻿/, '').split(/\r?\n/)) { if (!ham.trim()) continue; const p = []; let c = '', q = false;
       for (let i = 0; i < ham.length; i++) { const ch = ham[i]; if (q) { if (ch === '"' && ham[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; } else if (ch === '"') q = true; else if (ch === ';' || ch === ',' && !/;/.test(ham)) { p.push(c); c = ''; } else c += ch; }
       p.push(c); L.push(p.map((x) => x.trim())); } if (L.length && /kombinasyon/i.test(L[0][0])) L.shift(); return L; };
-  const sablonAc = (slug) => { const x = (A.sablonlar || []).find((y) => y.slug === slug); Eslug = slug; E = x ? JSON.parse(JSON.stringify(x.sablon)) : bos(); if (!E.m2) E.m2 = bos().m2; onSec = {}; edCiz(); };
+  const edBagla = () => { const r = $e('bsIc');
+    r.oninput = (e) => { if (!e.target.closest('#bsOs')) onIzle(); };
+    r.onchange = (e) => { const t = e.target; if (t.closest('#bsOs')) return;
+      if (t.matches('[data-kog]') || t.id === 'bsTa' || t.id === 'bsFtA' || t.matches('[data-k="doviz"]')) { edTopla(); if (t.id === 'bsFtA') { if (t.checked) { const g0 = E.secenekler.find((g) => g.baslik); E.fiyat_tablosu = { gruplar: g0 ? [g0.id] : [], satirlar: {} }; } else { const ilk = Object.values((E.fiyat_tablosu || {}).satirlar || {})[0]; if (ilk && ilk.length) E.kademeler = ilk; delete E.fiyat_tablosu; } } edCiz(); return; }
+      if (t.id === 'bsFtY' && t.files[0]) { const f = t.files[0]; f.text().then((tx) => { edTopla(); const ft = E.fiyat_tablosu, L = csvOku(tx), sat = {}; let n = 0, atla = 0;
+        for (const [an, ad, fy] of L) { const k = String(an || '').split('|').map((x) => x.trim()).join('|'); if (!k || !(+ad > 0)) { atla++; continue; } (sat[k] = sat[k] || []).push({ adet: +ad, fiyat: String(fy || '').replace(/\s/g, '').replace(',', '.') }); n++; }
+        const gecerli = new Set(kombinasyonlar(ft.gruplar)); for (const k of Object.keys(sat)) if (!gecerli.has(k)) { atla += sat[k].length; n -= sat[k].length; delete sat[k]; }
+        ft.satirlar = { ...ft.satirlar, ...sat }; edCiz(); $e('bsSm').innerHTML = `<span style="color:var(--g)">CSV’den ${n} satır okundu${atla ? ', ' + atla + ' satır atlandı (kombinasyon tabloda yok ya da adet geçersiz)' : ''}. Kaydetmeyi unutmayın.</span>`; }); return; }
+      onIzle(); };
+    r.onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+      if (b.closest('#bsMod')) { edTopla(); E.mod = b.dataset.v; if (E.mod === 'm2' && !E.m2) E.m2 = bos().m2; if (E.mod === 'm2') delete E.fiyat_tablosu; edCiz(); return; }
+      if (b.closest('#bsDs')) { edTopla(); E.dosya = b.dataset.v; b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); return; }
+      if (b.closest('#bsAk2')) { edTopla(); E.akis = b.dataset.v; edCiz(); return; }
+      if (b.dataset.ke != null) { edTopla(); const y = b.dataset.ke; if (y === 'k') E.kademeler.push({ adet: '', fiyat: '' }); else (E.fiyat_tablosu.satirlar[y.slice(3)] = E.fiyat_tablosu.satirlar[y.slice(3)] || []).push({ adet: '', fiyat: '' }); edCiz(); return; }
+      if (b.dataset.kx != null) { edTopla(); const y = b.dataset.yol; if (y === 'k') E.kademeler.splice(+b.dataset.kx, 1); else E.fiyat_tablosu.satirlar[y.slice(3)].splice(+b.dataset.kx, 1); edCiz(); return; }
+      if (b.id === 'bsFtO') { edTopla(); const ft = E.fiyat_tablosu; if (!ft.gruplar.length) { $e('bsSm').innerHTML = '<span style="color:var(--red)">Tabloyu belirleyecek en az bir grup seçin.</span>'; return; }
+        const K = kombinasyonlar(ft.gruplar); if (K.length > 300) { $e('bsSm').innerHTML = '<span style="color:var(--red)">300’den fazla kombinasyon çıktı; daha az grup seçin.</span>'; return; }
+        const ornek = Object.values(ft.satirlar)[0] || E.kademeler || [], yeni = {}; for (const k of K) yeni[k] = ft.satirlar[k] || ornek.map((x) => ({ adet: x.adet, fiyat: '' })); ft.satirlar = yeni; edCiz(); return; }
+      if (b.id === 'bsFtI') { csvIndir(); return; }
+      if (b.id === 'bsGe') { edTopla(); E.secenekler.push({ id: gid(), baslik: '', aciklama: '', zorunlu: true, degerler: [{ ad: '', tip: 'sabit', deger: 0 }] }); edCiz(); return; }
+      if (b.dataset.de != null) { edTopla(); E.secenekler[+b.dataset.de].degerler.push({ ad: '', tip: 'sabit', deger: 0 }); edCiz(); return; }
+      if (b.dataset.dx != null) { edTopla(); const g = +b.closest('.bsS').dataset.g; E.secenekler[g].degerler.splice(+b.dataset.dx, 1); edCiz(); return; }
+      if (b.dataset.gx != null) { iki(b, () => { edTopla(); E.secenekler.splice(+b.dataset.gx, 1); edCiz(); }); return; }
+      if (b.id === 'bsSk') { const s = edTopla(); b.disabled = true; $e('bsSm').textContent = 'Kaydediliyor…';
+        sipApi('/apps/print/templates', 'PUT', { slug: Eslug, sablon: s }).then((x) => { E = JSON.parse(JSON.stringify(x.sablon)); if (!E.m2) E.m2 = bos().m2; if (!E.tasarim) E.tasarim = bos().tasarim; const fz = (x.fiyatsiz || []).length, i = A.sablonlar.findIndex((y) => y.slug === Eslug), kay = { slug: Eslug, ad: ((URL_ || []).find((u) => u.slug === Eslug) || {}).name || Eslug, sablon: x.sablon, fiyatsiz: fz }; if (i >= 0) A.sablonlar[i] = kay; else A.sablonlar.push(kay); edCiz();
+          $e('bsSm').innerHTML = fz ? `<span style="color:#b54708">✓ Kaydedildi. ${fz} fiyat boş; o adetler sitede satılmaz.</span>` : '<span style="color:var(--g)">✓ Kaydedildi; sitede güncellendi.</span>'; })
+          .catch((z) => { b.disabled = false; $e('bsSm').innerHTML = `<span style="color:var(--red)">${esc(z.message)}</span>`; }); } }; };
+  const sablonAc = (slug) => { const x = (A.sablonlar || []).find((y) => y.slug === slug); Eslug = slug; E = x ? JSON.parse(JSON.stringify(x.sablon)) : bos(); if (!E.m2) E.m2 = bos().m2; if (!E.tasarim) E.tasarim = bos().tasarim; if (!E.akis) E.akis = 'sepette'; onSec = {}; edCiz(); };
   // ================= Teklifler =================
   const teklifListe = () => { const L = Q || [], D = { yeni: 'Yeni', yanitlandi: 'Yanıtlandı', kabul: 'Kabul edildi', kapandi: 'Kapandı' };
     return `<div class="card kK"><p class="kN" style="margin:0 0 10px">Teklif formu: <a href="/teklif-iste" target="_blank" rel="noopener">/teklif-iste</a>${ozAcik('teklif') ? '' : ' (Teklif özelliği kapalı)'}</p>${L.length ? `<table class="t"><tr><th>Tarih</th><th>Müşteri</th><th>İş</th><th>Adet / ölçü</th><th>Durum</th></tr>${L.map((x) => `<tr data-q="${x.id}" style="cursor:pointer"><td>${tr(x.t)}</td><td>${esc(x.ad)}<br><small class="kN">${esc(x.eposta)}</small></td><td>${esc(x.urun || '—')}</td><td>${esc([x.adet, x.olcu].filter(Boolean).join(' · '))}</td><td><span class="bsD ${x.durum === 'yeni' ? 'dosya_bekleniyor' : x.durum === 'kapandi' ? 'iptal' : 'onaylandi'}">${D[x.durum] || x.durum}</span></td></tr>`).join('')}</table>` : '<p class="kN" style="margin:0">Henüz teklif isteği yok.</p>'}</div>`; };
