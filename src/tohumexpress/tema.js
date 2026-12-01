@@ -6,7 +6,9 @@
 // İleride kategori/ürün sayfası için SAYFALAR'a yeni giriş eklemek yeterli olacak şekilde yazıldı.
 import { katalogOku, urunDisa } from './katalog-api.js';
 
-export const SAYFALAR = { '/tohumexpress-ana-sayfa.html': 'ana' };
+export const SAYFALAR = { '/tohumexpress-ana-sayfa.html': 'ana', '/tohumexpress-kategori.html': 'kategori', '/tohumexpress-urun.html': 'urun' };
+const SAYFA_YOL = { ana: '/tohumexpress-ana-sayfa.html', kategori: '/tohumexpress-kategori.html', urun: '/tohumexpress-urun.html', genel: '/tohumexpress-ana-sayfa.html' };
+const SAYFA_AD = ['ana', 'kategori', 'urun', 'genel'];
 const KY = (s) => 'tema:' + s, KT = (s) => 'tema:' + s + ':taslak', KG = (s) => 'tema:' + s + ':gecmis';
 const BLOK_TUR = ['banner', 'urun', 'kategori', 'gorselmetin', 'metin', 'duyuru', 'video', 'sss', 'rozet', 'bosluk'];
 const MAX_BLOK = 60;
@@ -37,7 +39,13 @@ function ustOgeler(h, a, e) { // [a,e) aralığındaki üst düzey öğeler: [{s
   return L;
 }
 const duzMetin = (x) => String(x).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+const BILINEN = [ // kategori/ürün şablonunun bölümleri (içerik her sayfada değiştiği için başlık yerine görevine göre adlandırılır)
+  [/^<nav class="crumb"/, 'Sayfa yolu'], [/^<div class="pd"/, 'Ürün görseli ve satın alma kutusu'], [/^<section class="blk" id="ekim"/, 'Ekim / kullanım rehberi'], [/^<section class="blk about"/, 'Ürün açıklaması ve özeti'],
+  [/id="birlikte"/, 'Birlikte iyi gider'], [/id="benzer"/, 'Benzer ürünler'], [/^<section class="blk" id="yorumlar"/, 'Müşteri yorumları'], [/^<section class="blk faq"/, 'Sık sorulanlar'],
+  [/^<div class="kt-h"/, 'Kategori başlığı ve alt kategoriler'], [/^<div class="kt"/, 'Filtre ve ürün ızgarası'], [/^<section class="katbilgi"/, 'Kategori bilgi metni'],
+];
 function bolumAdi(html, i) {
+  for (const [re, ad] of BILINEN) if (re.test(re.source[0] === '^' ? html.slice(0, 200) : html)) return ad;
   const h = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
   if (/class="[^"]*\bhero\b/.test(html.slice(0, 200)) || /class="[^"]*-hero\b/.test(html.slice(0, 200))) return 'Giriş (hero)';
   if (/class="[^"]*\btrust\b/.test(html.slice(0, 200))) return 'Güven şeridi';
@@ -136,7 +144,7 @@ const AYAR = {
   bosluk: (a) => ({ yukseklik: sayi(a.yukseklik, 0, 200, 40), cizgi: !!a.cizgi }),
 };
 const alanTemizle = (D) => { const o = {}; for (const [k, v] of Object.entries(D || {}).slice(0, 200)) { if (!/^(h1|h2|h3|h4|p|b|small|figcaption|span|a|img):\d{1,3}$/.test(k) || !v || typeof v !== 'object') continue; const x = {}; if (typeof v.t === 'string') x.t = metin(v.t, 2000); if (typeof v.h === 'string' && guvUrl(v.h)) x.h = guvUrl(v.h); if (typeof v.s === 'string' && guvUrl(v.s)) x.s = guvUrl(v.s); if (typeof v.a === 'string') x.a = metin(v.a, 200); if (Object.keys(x).length) o[k] = x; } return o; };
-export function temizle(t) {
+export function temizle(t, sayfa = 'ana') {
   t = t && typeof t === 'object' ? t : {}; const g = t.genel || {};
   const genel = {}; for (const k of ['ana', 'vurgu', 'koyu']) if (renk(g[k])) genel[k] = renk(g[k]);
   if (g.kose != null && g.kose !== '') genel.kose = sayi(g.kose, 0, 32, 18);
@@ -148,9 +156,31 @@ export function temizle(t) {
     if (!b || typeof b !== 'object') continue; const id = String(b.id || ''); if (!/^(b\d{1,3}|n[a-z0-9]{4,16})$/.test(id) || goruldu.has(id)) continue; goruldu.add(id);
     if (id[0] === 'b') { bloklar.push({ id, tur: 'mevcut', ...BG_PAD(false, b), alanlar: alanTemizle(b.alanlar) }); continue; }
     if (!BLOK_TUR.includes(b.tur)) continue;
-    bloklar.push({ id, tur: b.tur, ...BG_PAD(true, b), ayar: AYAR[b.tur](b.ayar || {}) });
+    const o = { id, tur: b.tur, ...BG_PAD(true, b), ayar: AYAR[b.tur](b.ayar || {}) };
+    if (sayfa === 'kategori' || sayfa === 'urun') { const k = kosulTemizle(b.kosul); if (k) o.kosul = k; if (sayfa === 'urun' && b.yer === 'buy') o.yer = 'buy'; }
+    bloklar.push(o);
   }
-  return { surum: 1, genel, bloklar, not: metin(t.not, 80) || undefined };
+  const r = { surum: 1, genel, bloklar, not: metin(t.not, 80) || undefined };
+  if (sayfa === 'kategori' || sayfa === 'urun') { const sa = sayfaAyarTemizle(sayfa, t.sayfa); if (sa) r.sayfa = sa; }
+  return r;
+}
+// Blok koşulu (kategori/ürün sayfası): tüm sayfalarda ya da seçilen kategori(ler)de / ürün(ler)de
+const katAnahtar = (x) => String(x || '').replace(/[\u0000-\u001f<>"]/g, '').slice(0, 120);
+function kosulTemizle(k) {
+  if (!k || typeof k !== 'object' || !['kategori', 'urun'].includes(k.tur)) return null;
+  const kat = (Array.isArray(k.kat) ? k.kat : []).map(katAnahtar).filter(Boolean).slice(0, 40), urun = (Array.isArray(k.urun) ? k.urun : []).map((x) => String(x).replace(/[^a-z0-9-]/g, '').slice(0, 160)).filter(Boolean).slice(0, 40);
+  return k.tur === 'kategori' ? (kat.length ? { tur: 'kategori', kat } : null) : (urun.length || kat.length ? { tur: 'urun', urun, kat } : null);
+}
+const KAT_SIRA = ['oner', 'cok', 'puan', 'ucuz', 'pahali'];
+function sayfaAyarTemizle(sayfa, a) {
+  a = a && typeof a === 'object' ? a : {}; const o = {};
+  if (sayfa === 'kategori') { if ([3, 4, 5].includes(+a.masa)) o.masa = +a.masa; if ([1, 2].includes(+a.tel)) o.tel = +a.tel; if ([20, 24, 36, 48].includes(+a.adet)) o.adet = +a.adet; if (KAT_SIRA.includes(a.sira)) o.sira = a.sira; }
+  if (sayfa === 'urun') {
+    if (Array.isArray(a.minis)) o.minis = a.minis.slice(0, 4).map((x) => ({ b: metin(x && x.b, 40), t: metin(x && x.t, 80) })).filter((x) => x.b || x.t);
+    if (a.minis_gizli) o.minis_gizli = true;
+  }
+  if (a.sabit && typeof a.sabit === 'object') { const L = SABIT[sayfa] || [], S = {}; for (const d of L) if (typeof a.sabit[d.k] === 'string' && a.sabit[d.k].trim()) S[d.k] = metin(a.sabit[d.k], d.n || 120); if (Object.keys(S).length) o.sabit = S; }
+  return Object.keys(o).length ? o : null;
 }
 
 // ---------- blok çizimi ----------
@@ -280,6 +310,139 @@ const hex = (r) => '#' + r.map((x) => Math.max(0, Math.min(255, Math.round(x))).
 const koyulas = (h, k) => hex(hx(h).map((x) => x * (1 - k)));
 const acilas = (h, k) => hex(hx(h).map((x) => x + (255 - x) * k));
 
+// ---------- sabit yazılar (kategori/ürün şablonundaki, sayfa betiğinin değiştirmediği yazılar) ----------
+// bag: yazının bulunduğu bölgeyi gösteren benzersiz parça; re: yazıyı yakalayan ifade (1. grup = yazı). Sayfada bulunmayan tanım panelde gösterilmez.
+const SABIT = {
+  urun: [
+    { k: 'hemen', ad: '“Hemen al” düğmesi', bag: 'class="row2"', re: /<button class="now2">([^<]{1,60})<\/button>/, n: 40 },
+    { k: 'more2', ad: 'Rehbere inen bağlantı yazısı', bag: 'class="qlinks"', re: /<a class="more2"[^>]*>([^<]{1,120})<\/a>/ },
+    { k: 'eyb_ekim', ad: 'Rehber bölümünün üst yazısı', bag: 'id="ekim"', re: /<span class="eyb"[^>]*>([^<]{1,60})<\/span>/, n: 60 },
+    { k: 'eyb_about', ad: '“Ürün hakkında” üst yazısı', bag: 'class="blk about"', re: /<span class="eyb"[^>]*>([^<]{1,60})<\/span>/, n: 60 },
+    { k: 'ozet', ad: 'Ürün özeti kutusu başlığı', bag: 'class="side-box"', re: /<h3>([^<]{1,60})<\/h3>/, n: 60 },
+    { k: 'faq_h2', ad: 'Sık sorulanlar başlığı', bag: 'class="blk faq"', re: /<h2 class="serif">([^<]{1,80})<\/h2>/, n: 80 },
+    { k: 'faq_p', ad: 'Sık sorulanlar açıklaması', bag: 'class="blk faq"', re: /<\/h2><p>([^<]{1,240})<\/p>/, n: 240 },
+  ],
+  kategori: [
+    { k: 'filtre', ad: 'Filtre paneli başlığı', bag: 'class="fhead"', re: /<b>([^<]{1,40})<\/b>/, n: 40 },
+    { k: 's_oner', ad: 'Sıralama: Önerilen', bag: 'id="sort"', re: /<option value="oner">([^<]{1,40})<\/option>/, n: 40 },
+    { k: 's_cok', ad: 'Sıralama: Çok satanlar', bag: 'id="sort"', re: /<option value="cok">([^<]{1,40})<\/option>/, n: 40 },
+    { k: 's_puan', ad: 'Sıralama: En yüksek puan', bag: 'id="sort"', re: /<option value="puan">([^<]{1,40})<\/option>/, n: 40 },
+    { k: 's_ucuz', ad: 'Sıralama: Fiyat artan', bag: 'id="sort"', re: /<option value="ucuz">([^<]{1,40})<\/option>/, n: 40 },
+    { k: 's_pahali', ad: 'Sıralama: Fiyat azalan', bag: 'id="sort"', re: /<option value="pahali">([^<]{1,40})<\/option>/, n: 40 },
+  ],
+};
+function sabitBul(html, d) { const i = html.indexOf(d.bag); if (i < 0) return null; const p = html.slice(i, i + 6000), m = p.match(d.re); if (!m) return null; const s = i + m.index + m[0].indexOf(m[1]); return { s, e: s + m[1].length, deger: duzMetin(m[1]) }; }
+export const sabitlerDisa = (html, sayfa) => (SABIT[sayfa] || []).map((d) => { const x = sabitBul(html, d); return x ? { k: d.k, ad: d.ad, deger: x.deger, n: d.n || 120 } : null; }).filter(Boolean);
+// Bir öğenin bitişini bul (i: açılış etiketinin başı) → kapanış etiketinin sonu
+function ogeSonu(h, i) { const re = TAGRE(); re.lastIndex = i; let d = 0, m; while ((m = re.exec(h))) { if (!m[2]) continue; const ad = m[2].toLowerCase(); if (BOS.has(ad) || m[3]) { if (d === 0) return m.index + m[0].length; continue; } if (!m[1]) d++; else { d--; if (d <= 0) return m.index + m[0].length; } } return -1; }
+const icBas = (h, i) => h.indexOf('>', i) + 1; // açılış etiketinin hemen sonrası
+const icSon = (h, e) => h.lastIndexOf('</', e - 1); // kapanış etiketinin başı
+function sayfaAyarUygula(h, sayfa, A) {
+  if (!A) return h;
+  if (A.sabit) { const E = []; for (const d of SABIT[sayfa] || []) { if (!A.sabit[d.k]) continue; const x = sabitBul(h, d); if (x) E.push([x.s, x.e, esc(A.sabit[d.k])]); } E.sort((a, b) => b[0] - a[0]); for (const [a, b, y] of E) h = h.slice(0, a) + y + h.slice(b); }
+  if (sayfa === 'kategori') {
+    let css = '';
+    if (A.masa) css += `@media(min-width:1101px){#grid.grid3{grid-template-columns:repeat(${A.masa},minmax(0,1fr))!important}}`;
+    if (A.tel) css += `@media(max-width:860px){#grid.grid3{grid-template-columns:repeat(${A.tel},minmax(0,1fr))!important}}`;
+    if (css) h = h.replace('</head>', `<style id="temaKat">${css}</style>\n</head>`);
+    if (A.adet) h = h.replace('const ADET = 20;', 'const ADET = ' + A.adet + ';');
+    if (A.sira && A.sira !== 'oner') h = h.replace(new RegExp('(<select id="sort"[^>]*>[\\s\\S]{0,600}?)<option value="' + A.sira + '">'), '$1<option value="' + A.sira + '" selected>');
+  }
+  if (sayfa === 'urun' && (A.minis || A.minis_gizli)) {
+    const i = h.indexOf('<div class="minis">'); const e = i >= 0 ? ogeSonu(h, i) : -1;
+    if (e > 0) h = h.slice(0, i) + (A.minis_gizli || !A.minis.length ? '' : `<div class="minis">${A.minis.map((x) => `<div>${x.b ? `<b>${esc(x.b)}</b> ` : ''}${esc(x.t)}</div>`).join('')}</div>`) + h.slice(e);
+  }
+  return h;
+}
+
+// ---------- site geneli (üst bilgi, menüler, alt bilgi) ----------
+const hrefAl = (a) => { const m = a.match(/\bhref="([^"]*)"/i); return m ? m[1].replace(/&amp;/g, '&') : ''; };
+// Bir listenin (<ul>…</ul>) üst düzey <li> öğeleri → [{h, ad, html}]; anahtar h (aynı adres ikinciyse "~2")
+function liListe(h, ulS) {
+  const ulE = ogeSonu(h, ulS); if (ulE < 0) return null; const a = icBas(h, ulS), e = icSon(h, ulE), say = {};
+  const L = ustOgeler(h, a, e).filter((x) => x.ad === 'li').map((x) => { const li = h.slice(x.s, x.e), am = li.match(/<a\b[^>]*>([\s\S]*?)(?:<svg|<\/a>)/i); let k = am ? hrefAl(am[0]) : ''; say[k] = (say[k] || 0) + 1; if (say[k] > 1) k += '~' + say[k]; return { h: k, ad: am ? duzMetin(am[1]) : duzMetin(li), html: li }; });
+  return { L, a, e, ulE };
+}
+const liAdDegis = (li, ad) => li.replace(/(<a\b[^>]*>)([\s\S]*?)(<svg|<\/a>)/i, (m0, a, ic, son) => a + esc(ad) + son);
+function listeUygula(h, ulS, M, yeniLi) { // M: [{h, ad, gizli, yeni, link}] istenen sıra
+  const R = liListe(h, ulS); if (!R || !Array.isArray(M) || !M.length) return h;
+  const P = new Map(R.L.map((x) => [x.h, x])), gor = new Set(), out = [];
+  for (const m of M) { if (m.yeni) { if (!m.gizli && m.ad && m.link) out.push(yeniLi(m)); continue; } const x = P.get(m.h); if (!x || gor.has(m.h)) continue; gor.add(m.h); if (m.gizli) continue; out.push(m.ad && m.ad !== x.ad ? liAdDegis(x.html, m.ad) : x.html); }
+  R.L.forEach((x) => { if (!gor.has(x.h)) out.push(x.html); }); // sonradan eklenen (kayıtta olmayan) öğeler sona
+  return h.slice(0, R.a) + out.join('') + h.slice(R.e);
+}
+const ulBul = (h, navRe) => { const m = h.match(navRe); if (!m) return -1; return h.indexOf('<ul', m.index); };
+const NAV_UST = /<nav class="ust-nav"[^>]*>/, NAV_SERIT = /<nav class="cats\b[^"]*"[^>]*>/;
+function footerYapi(h) {
+  const fs = h.lastIndexOf('<footer'); if (fs < 0) return null; const o = {};
+  const fn = h.indexOf('<div class="fnews"', fs);
+  if (fn > 0) { const p = h.slice(fn, fn + 3000); const g = (re) => { const m = p.match(re); return m ? duzMetin(m[1]) : null; }; o.abone = { baslik: g(/<h3[^>]*>([^<]*)<\/h3>/), metin: g(/<\/h3><p>([^<]*)<\/p>/), dugme: g(/<button>([^<]*)<\/button>/), onay: g(/<small class="te-abone-n"[^>]*>([^<]*)<\/small>/) }; }
+  const fg = h.indexOf('<div class="wrap fgrid">', fs);
+  if (fg > 0) { const fe = ogeSonu(h, fg); const C = ustOgeler(h, icBas(h, fg), icSon(h, fe)); o.sutunlar = [];
+    C.forEach((c, i) => { const ch = h.slice(c.s, c.e); if (i === 0) { const m = ch.match(/<\/div><p>([^<]*)<\/p>/); o.aciklama = m ? duzMetin(m[1]) : null; return; } const t = ch.match(/<h4>([^<]*)<\/h4>/); if (!t) return; const ct = /<ul class="ct"/.test(ch); const ul = c.s + ch.indexOf('<ul'); const R = liListe(h, ul); o.sutunlar.push({ baslik: duzMetin(t[1]), iletisim: ct, linkler: ct || !R ? [] : R.L.map((x) => ({ h: x.h, ad: x.ad })) }); }); }
+  return o;
+}
+function tabYapi(h) { const i = h.indexOf('<nav class="tabbar"'); if (i < 0) return null; const e = ogeSonu(h, i), p = h.slice(i, e), L = [], re = /<a\b[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]*)/gi; let m; while ((m = re.exec(p))) L.push({ h: hrefAl(m[0]), ad: duzMetin(m[1]) }); return L; }
+export function genelYapi(h) {
+  const o = {};
+  const an = h.match(/<div class="announce"[^>]*>\s*<div class="wrap"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/); if (an) o.duyuru = [...an[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map((m) => ({ metin: bicimeCevir(m[1].replace(/<a\b[^>]*>|<\/a>/g, '')), link: (m[1].match(/href="([^"]*)"/) || [])[1] || '' }));
+  const ar = h.match(/<header[\s\S]*?<input type="search" placeholder="([^"]*)"/); if (ar) o.arama = ar[1];
+  const ms = h.match(/<div class="msearch">[\s\S]*?<input type="search" placeholder="([^"]*)"/); if (ms) o.arama_m = ms[1];
+  for (const [k, re] of [['ust', NAV_UST], ['serit', NAV_SERIT]]) { const u = ulBul(h, re); const R = u > 0 ? liListe(h, u) : null; if (R) o[k] = R.L.map((x) => ({ h: x.h, ad: x.ad })); }
+  Object.assign(o, footerYapi(h) || {}); const t = tabYapi(h); if (t) o.tab = t;
+  return o;
+}
+const ogeT = (x) => ({ h: metin(x && x.h, 300), ad: metin(x && x.ad, 60), gizli: !!(x && x.gizli), ...(x && x.yeni ? { yeni: true, link: guvUrl(x.link) } : {}) });
+const listeT = (L, n = 30) => Array.isArray(L) ? L.slice(0, n).map(ogeT).filter((x) => x.h || x.yeni) : undefined;
+export function genelTemizle(t) {
+  t = t && typeof t === 'object' ? t : {}; const o = { surum: 1, tur: 'genel' };
+  const g = t.renk || {}, r = {}; for (const k of ['ana', 'vurgu', 'koyu']) if (renk(g[k])) r[k] = renk(g[k]);
+  if (g.kose != null && g.kose !== '') r.kose = sayi(g.kose, 0, 32, 18); if (g.font) r.font = sec(g.font, ['inter', 'sistem', 'georgia'], 'inter'); if (g.bfont) r.bfont = sec(g.bfont, ['fraunces', 'inter', 'sistem', 'georgia'], 'fraunces');
+  if (Object.keys(r).length) o.renk = r;
+  if (Array.isArray(t.duyuru)) { const d = t.duyuru.slice(0, 4).map((x) => ({ metin: metin(x && x.metin, 160), link: guvUrl(x && x.link) })).filter((x) => x.metin); if (d.length || t.duyuru_gizli) o.duyuru = d; }
+  if (t.duyuru_gizli) o.duyuru_gizli = true;
+  for (const k of ['arama', 'arama_m']) if (typeof t[k] === 'string' && t[k].trim()) o[k] = metin(t[k], 80);
+  for (const k of ['ust', 'serit']) { const L = listeT(t[k]); if (L && L.length) o[k] = L; }
+  if (t.abone && typeof t.abone === 'object') { const a = {}; for (const [k, n] of [['baslik', 120], ['metin', 240], ['dugme', 30], ['onay', 300]]) if (typeof t.abone[k] === 'string' && t.abone[k].trim()) a[k] = metin(t.abone[k], n); if (t.abone.gizli) a.gizli = true; if (Object.keys(a).length) o.abone = a; }
+  if (typeof t.aciklama === 'string' && t.aciklama.trim()) o.aciklama = metin(t.aciklama, 300);
+  if (Array.isArray(t.sutunlar)) { const S = t.sutunlar.slice(0, 8).map((c) => ({ baslik: metin(c && c.baslik, 60), ad: metin(c && c.ad, 60), gizli: !!(c && c.gizli), linkler: listeT(c && c.linkler) || [] })).filter((c) => c.baslik); if (S.length) o.sutunlar = S; }
+  if (Array.isArray(t.tab)) { const L = t.tab.slice(0, 6).map((x) => ({ h: metin(x && x.h, 300), ad: metin(x && x.ad, 20) })).filter((x) => x.h && x.ad); if (L.length) o.tab = L; }
+  return o;
+}
+export function genelHtml(h, G, opt = {}) {
+  if (!G) return h;
+  const css = genelCss(G.renk); if (css) h = h.replace('</head>', `<style id="temaGenel">${css}</style>\n</head>`);
+  if (G.duyuru_gizli) h = h.replace(/<div class="announce"/, '<div class="announce" hidden style="display:none"');
+  else if (G.duyuru && G.duyuru.length) h = h.replace(/(<div class="announce"[^>]*>\s*<div class="wrap"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>)/, (m0, a, b) => a + G.duyuru.map((x) => x.link ? `<span><a href="${esc(x.link)}">${bicim(x.metin)}</a></span>` : `<span>${bicim(x.metin)}</span>`).join('') + b);
+  if (G.arama) h = h.replace(/(<header[\s\S]*?<input type="search" placeholder=")[^"]*(")/, (m0, a, b) => a + esc(G.arama) + b);
+  if (G.arama_m) h = h.replace(/(<div class="msearch">[\s\S]*?<input type="search" placeholder=")[^"]*(")/, (m0, a, b) => a + esc(G.arama_m) + b);
+  if (G.ust) { const u = ulBul(h, NAV_UST); if (u > 0) h = listeUygula(h, u, G.ust, (m) => `<li class="md"><a href="${esc(m.link)}" class="mdl">${esc(m.ad)}</a></li>`); }
+  if (G.serit) { const u = ulBul(h, NAV_SERIT); if (u > 0) h = listeUygula(h, u, G.serit, (m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`); }
+  const fs = h.lastIndexOf('<footer');
+  if (fs > 0 && G.abone) { const fn = h.indexOf('<div class="fnews"', fs); if (fn > 0) { const fe = ogeSonu(h, fn); let p = h.slice(fn, fe); const A = G.abone;
+    if (A.gizli) p = p.replace('<div class="fnews"', '<div class="fnews" hidden style="display:none"');
+    if (A.baslik) p = p.replace(/(<h3[^>]*>)[^<]*(<\/h3>)/, (m0, a, b) => a + esc(A.baslik) + b); if (A.metin) p = p.replace(/(<\/h3><p>)[^<]*(<\/p>)/, (m0, a, b) => a + esc(A.metin) + b);
+    if (A.dugme) p = p.replace(/(<button>)[^<]*(<\/button>)/, (m0, a, b) => a + esc(A.dugme) + b); if (A.onay) p = p.replace(/(<small class="te-abone-n"[^>]*>)[^<]*(<\/small>)/, (m0, a, b) => a + esc(A.onay) + b);
+    h = h.slice(0, fn) + p + h.slice(fe); } }
+  if (fs > 0 && G.aciklama) { const fg = h.indexOf('<div class="wrap fgrid">', fs); if (fg > 0) h = h.slice(0, fg) + h.slice(fg).replace(/(<div class="flogo">[\s\S]*?<\/div><p>)[^<]*(<\/p>)/, (m0, a, b) => a + esc(G.aciklama) + b); }
+  if (fs > 0 && G.sutunlar) { const fg = h.indexOf('<div class="wrap fgrid">', h.lastIndexOf('<footer')); if (fg > 0) { const fe = ogeSonu(h, fg); const C = ustOgeler(h, icBas(h, fg), icSon(h, fe));
+    for (let i = C.length - 1; i >= 1; i--) { const c = C[i]; let ch = h.slice(c.s, c.e); const t = ch.match(/<h4>([^<]*)<\/h4>/); if (!t) continue; const S = G.sutunlar.find((x) => x.baslik === duzMetin(t[1])); if (!S) continue;
+      if (S.gizli) { ch = ''; } else { if (S.ad && S.ad !== S.baslik) ch = ch.replace(/(<h4>)[^<]*(<\/h4>)/, (m0, a, b) => a + esc(S.ad) + b); if (S.linkler && S.linkler.length && !/<ul class="ct"/.test(ch)) { const u = ch.indexOf('<ul'); if (u >= 0) ch = listeUygula(ch, u, S.linkler, (m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`); } }
+      h = h.slice(0, c.s) + ch + h.slice(c.e); } } }
+  if (G.tab) { const i = h.indexOf('<nav class="tabbar"'); if (i > 0) { const e = ogeSonu(h, i); let p = h.slice(i, e); const say = {}; p = p.replace(/(<a\b[^>]*>(?:<svg[\s\S]*?<\/svg>)?)([^<]*)/gi, (m0, a, ad) => { const x = G.tab.find((y) => y.h === hrefAl(a)); return x ? a + esc(x.ad) : m0; }); h = h.slice(0, i) + p + h.slice(e); } }
+  if (opt.onizle) { // önizlemede bölgeler seçilebilir
+    h = h.replace(/<div class="announce"/, '<div data-tb="g-duyuru" class="announce"').replace(/<header class="top"/, '<header data-tb="g-ust" class="top"');
+    const f2 = h.lastIndexOf('<footer'); if (f2 > 0) h = h.slice(0, f2) + '<footer data-tb="g-alt"' + h.slice(f2 + 7);
+    h = h.replace(/<nav class="tabbar"/, '<nav data-tb="g-tab" class="tabbar"');
+  }
+  return h;
+}
+
+// Koşul eşleşmesi: ctx = { kat: Set(kategori anahtarları: "k", "k|alt", sayfa yolu), urun: ürün adresi }
+export function kosulUyar(k, ctx) { if (!k) return true; if (!ctx) return false; const K = ctx.kat || new Set();
+  if (k.tur === 'kategori') return (k.kat || []).some((x) => K.has(x));
+  if (k.tur === 'urun') return (k.urun || []).includes(ctx.urun) || (k.kat || []).some((x) => K.has(x));
+  return true; }
 // ---------- sayfaya uygula ----------
 let C = {}, CT = {};
 export async function temaOku(env, sayfa, taslak) {
@@ -299,56 +462,92 @@ export function temaHtml(html, T, opt = {}) { // saf işlev (test edilebilir): h
   (T.bloklar || []).forEach((b) => S.set(b.id, b));
   R.parcalar.forEach((p, i) => { if (S.has(p.id)) return; const onceki = i ? R.parcalar[i - 1].id : null, j = onceki ? sira.findIndex((x) => x.id === onceki) : -1; sira.splice(j + 1, 0, { id: p.id, tur: 'mevcut' }); S.set(p.id, sira[j + 1]); });
   const ADLAR = { banner: 'Banner', urun: 'Ürün rafı', kategori: 'Kategori kartları', gorselmetin: 'Görsel + metin', metin: 'Metin', duyuru: 'Duyuru şeridi', video: 'Video', sss: 'Sık sorulanlar', rozet: 'Güven rozetleri', bosluk: 'Boşluk' };
-  const govde = sira.map((b) => { if (b.gizli) return ''; if (b.id[0] === 'b') return mevcutCiz(P[b.id], b); const x = blokCiz(b, opt.BASE, opt.K); return x || (opt.onizle ? `<section class="tm-b tm-p-az" data-tb="${b.id}"><div class="tm-w"><div class="tm-yer">${ADLAR[b.tur] || 'Blok'}: içerik eklenince burada görünür (yalnız önizlemede)</div></div></section>` : ''); }).join('\n');
+  const sayfa = opt.sayfa || 'ana', yumusak = sayfa !== 'ana'; // kategori/ürün: sayfa betiği bölümlere kimlikleriyle eriştiği için gizlenen bölüm DOM'da kalır
+  const uygun = (b) => !b.kosul || kosulUyar(b.kosul, opt.ctx);
+  const yer = (b, x) => x || (opt.onizle ? `<section class="tm-b tm-p-az" data-tb="${b.id}"><div class="tm-w"><div class="tm-yer">${ADLAR[b.tur] || 'Blok'}: ${b.kosul && !uygun(b) ? 'bu sayfada gösterilmiyor (koşul: seçilen ' + (b.kosul.tur === 'urun' ? 'ürünler' : 'kategoriler') + ')' : 'içerik eklenince burada görünür'} (yalnız önizlemede)</div></div></section>` : '');
+  const govde = sira.map((b) => { if (b.id[0] === 'b') { if (b.gizli && !yumusak) return ''; const x = mevcutCiz(P[b.id], b, yumusak); return b.gizli ? x.replace(/^<([a-zA-Z0-9-]+)\b([^>]*?)class="/, '<$1$2class="tm-gizli ').replace(/^<([a-zA-Z0-9-]+)\b(?![^>]*class=)/, '<$1 class="tm-gizli"') : x; }
+    if (b.gizli || b.yer === 'buy') return ''; if (!uygun(b)) return opt.onizle ? yer(b, '') : ''; return yer(b, blokCiz(b, opt.BASE, opt.K)); }).join('\n');
   let h = html.slice(0, R.a) + govde + (R.betikler.length ? '\n' + R.betikler.join('\n') : '') + html.slice(R.e);
+  // ürün sayfası: satın alma kutusunun içine (düğmelerin altına) yerleşen bloklar
+  const buy = sira.filter((b) => b.yer === 'buy' && !b.gizli && uygun(b)); if (buy.length) { const i = h.indexOf('<div class="buy">'), e = i >= 0 ? ogeSonu(h, i) : -1; if (e > 0) { const ic = buy.map((b) => blokCiz({ ...b, pad: 'yok', gen: 'tam' }, opt.BASE, opt.K).replace('<section class="tm-b', '<div class="tm-buy tm-b').replace(/<\/section>$/, '</div>')).join(''); const k = icSon(h, e); h = h.slice(0, k) + ic + h.slice(k); } }
+  if (sayfa !== 'ana') h = sayfaAyarUygula(h, sayfa, T.sayfa);
   // genel görünüm
   const g = T.genel || {}; let css = genelCss(g);
-  const yeni = sira.some((b) => b.id[0] === 'n' && !b.gizli);
-  if (yeni) css += CSS + SITE_CSS2; else css += '@media(max-width:700px){.tm-gm-m{display:none!important}}@media(min-width:701px){.tm-gm-d{display:none!important}}';
+  const yeni = sira.some((b) => b.id[0] === 'n' && !b.gizli && (uygun(b) || opt.onizle));
+  if (yeni) css += CSS + SITE_CSS2 + '.tm-buy{margin-top:14px}.tm-buy .tm-w{padding:0}.tm-buy .tm-hd{margin-bottom:10px}.tm-buy .tm-hd h2{font-size:20px}'; else css += '@media(max-width:700px){.tm-gm-m{display:none!important}}@media(min-width:701px){.tm-gm-d{display:none!important}}';
+  if (yumusak && sira.some((b) => b.gizli && b.id[0] === 'b')) css += '.tm-gizli{display:none!important}';
   if (css) h = h.replace('</head>', `<style id="temaCss">${css}</style>\n</head>`);
   if (g.duyuru && g.duyuru.length) h = h.replace(/(<div class="announce"[^>]*>\s*<div class="wrap"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>)/, (m0, a, b) => a + g.duyuru.map((x) => x.link ? `<span><a href="${esc(x.link)}">${esc(x.metin)}</a></span>` : `<span>${esc(x.metin)}</span>`).join('') + b);
   if (yeni) h = h.replace('</body>', `<script>${SITE_JS}</script>\n</body>`);
   if (opt.onizle) h = h.replace('</body>', `<script>${ONIZLE_JS}</script>\n</body>`);
   return h;
 }
-// worker: ana sayfa gövdesi → temalı gövde. onizle: panel oturumu + ?tema-onizle (taslağı gösterir)
+// worker: sayfa gövdesi → temalı gövde. onizle: panel oturumu + ?tema-onizle (taslağı gösterir).
+// opt: { onizle, BASE, url } — url: kategori/ürün koşulları için (k, alt parametreleri; ürün adresi)
+const PANEL_DISI = (p) => /\.html$/.test(p) && !/panel|eposta-/.test(p);
+async function baglam(env, sayfa, url, BASE, K) {
+  if (!url || (sayfa !== 'kategori' && sayfa !== 'urun')) return null;
+  const kat = new Set();
+  if (sayfa === 'kategori') { const k = url.searchParams.get('k') || '', alt = url.searchParams.get('alt') || ''; if (k) kat.add(k); if (k && alt) kat.add(k + '|' + alt); kat.add(decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/'); return { kat }; }
+  const slug = String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0].replace(/[^a-z0-9-]/g, '');
+  let u = null; try { u = BASE && K ? urunDisa(slug, BASE, K) : null; } catch (e) {}
+  if (u && u.category) { kat.add(u.category); (u.subcategories || []).forEach((a) => kat.add(u.category + '|' + a)); }
+  return { kat, urun: slug };
+}
 export async function temaUygula(env, p, govde, opt = {}) {
-  const sayfa = SAYFALAR[p]; if (!sayfa || !env || !env.SIPARIS) return govde;
-  const T = await temaOku(env, sayfa, !!opt.onizle); if (!T && !opt.onizle) return govde;
-  const t = T ? temizle(T) : VARSAYILAN();
-  const ihtiyac = t.bloklar.some((b) => b.tur === 'urun' && !b.gizli);
+  if (!env || !env.SIPARIS || !PANEL_DISI(p)) return govde;
+  const sayfa = SAYFALAR[p]; let h = govde;
+  try {
+    const G = await temaOku(env, 'genel', !!opt.onizle);
+    if (G || opt.onizle) h = genelHtml(h, G ? genelTemizle(G) : null, opt);
+  } catch (e) { h = govde; }
+  if (!sayfa) return h;
+  const T = await temaOku(env, sayfa, !!opt.onizle); if (!T && !opt.onizle) return h;
+  const t = T ? temizle(T, sayfa) : VARSAYILAN();
+  const ihtiyac = t.bloklar.some((b) => b.tur === 'urun' && !b.gizli) || (sayfa === 'urun' && t.bloklar.some((b) => b.kosul));
   const K = ihtiyac ? await katalogOku(env).catch(() => ({})) : null;
-  try { return temaHtml(govde, t, { ...opt, K }); } catch (e) { return govde; }
+  const ctx = await baglam(env, sayfa, opt.url, opt.BASE, K);
+  try { return temaHtml(h, t, { ...opt, K, sayfa, ctx }); } catch (e) { return h; }
 }
 
 // ---------- panel API (yalnız 'ana' yetki: /theme) ----------
 // opt: { html: (p) => özgün sayfa HTML'i, BASE }
 export async function temaApi(req, env, p, j, opt = {}) {
   const m = p.match(/^\/theme(?:\/([a-z]+))?(?:\/([a-z]+))?$/); if (!m) return null;
-  const sayfa = 'ana', yol = '/tohumexpress-ana-sayfa.html', alt = m[1] || '', alt2 = m[2] || '';
+  const U = new URL(req.url), sayfa = SAYFA_AD.includes(U.searchParams.get('sayfa')) ? U.searchParams.get('sayfa') : 'ana', yol = SAYFA_YOL[sayfa], alt = m[1] || '';
+  const tem = (x) => sayfa === 'genel' ? genelTemizle(x) : temizle(x, sayfa), bos = () => sayfa === 'genel' ? { surum: 1, tur: 'genel' } : VARSAYILAN();
   const yayin = async () => (await env.SIPARIS.get(KY(sayfa), 'json')) || null;
-  const taslak = async () => (await env.SIPARIS.get(KT(sayfa), 'json')) || (await yayin()) || VARSAYILAN();
+  const taslak = async () => (await env.SIPARIS.get(KT(sayfa), 'json')) || (await yayin()) || bos();
   const gecmis = async () => (await env.SIPARIS.get(KG(sayfa), 'json')) || [];
   const gov = async (b) => { try { return await req.json(); } catch (e) { return b; } };
   const yaz = async (k, v) => env.SIPARIS.put(k, JSON.stringify(v));
   if (!alt && req.method === 'GET') {
-    const html = opt.html ? opt.html(yol) : null, R = html ? ayristir(html) : null;
-    const t = temizle(await taslak()), y = await yayin(), G = await gecmis();
-    return j({ data: { taslak: t, yayinda: !!y, degisti: JSON.stringify(t) !== JSON.stringify(y ? temizle(y) : VARSAYILAN()), gecmis: G.map((x, i) => ({ i, t: x.t, not: x.not || '', blok: (x.tema.bloklar || []).length })), yapi: R ? R.parcalar.map((x) => ({ id: x.id, ad: x.ad, alanlar: alanlarDisa(x.html) })) : [], turler: BLOK_TUR } });
+    const html = opt.html ? opt.html(yol) : null;
+    const t = tem(await taslak()), y = await yayin(), G = await gecmis();
+    const d = { sayfa, taslak: t, yayinda: !!y, degisti: JSON.stringify(t) !== JSON.stringify(y ? tem(y) : bos()), gecmis: G.map((x, i) => ({ i, t: x.t, not: x.not || '', blok: (x.tema.bloklar || []).length })), turler: BLOK_TUR };
+    if (sayfa === 'genel') d.yapi = html ? genelYapi(html) : {};
+    else { const R = html ? ayristir(html) : null; d.yapi = R ? R.parcalar.map((x) => ({ id: x.id, ad: x.ad, alanlar: sayfa === 'ana' ? alanlarDisa(x.html) : [] })) : []; if (sayfa !== 'ana' && html) d.sabit = sabitlerDisa(html, sayfa);
+      if (sayfa === 'urun' && html) { const i = html.indexOf('<div class="minis">'); d.minis = i >= 0 ? [...html.slice(i, ogeSonu(html, i)).matchAll(/<div><b>([^<]*)<\/b>\s*([^<]*)<\/div>/g)].map((m) => ({ b: duzMetin(m[1]), t: duzMetin(m[2]) })) : []; } }
+    if (sayfa !== 'ana' && opt.html) { const g = genelYapi(opt.html(SAYFA_YOL.genel)), K = new Map(); // kategori seçenekleri: menü ve alt bilgi bağlantıları
+      const ekle = (h, ad) => { if (!h) return; let v = null; try { const x = new URL(h, 'https://x'); if (x.pathname === '/kategori' && x.searchParams.get('k')) v = x.searchParams.get('k') + (x.searchParams.get('alt') ? '|' + x.searchParams.get('alt') : ''); else if (/^\/[a-z0-9-]+$/.test(x.pathname) && !/^\/(hesabim|sepet|blog|iletisim|hakkimizda|kategori)$/.test(x.pathname)) v = x.pathname; } catch (e) {} if (v && !K.has(v)) K.set(v, ad); };
+      [...(g.ust || []), ...(g.serit || []), ...((g.sutunlar || []).find((c) => /kategori/i.test(c.baslik)) || { linkler: [] }).linkler].forEach((x) => ekle(x.h, x.ad));
+      const html0 = opt.html(SAYFA_YOL.genel) || ''; [...html0.matchAll(/<a href="(\/kategori\?k=[^"]+)">([^<]{1,60})<\/a>/g)].forEach((m) => ekle(m[1].replace(/&amp;/g, '&'), duzMetin(m[2])));
+      d.kategoriler = [...K].map(([v, ad]) => ({ v, ad })); }
+    return j({ data: d });
   }
-  if (!alt && req.method === 'PUT') { const b = await gov({}); const t = temizle(b.data || b); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); }
+  if (!alt && req.method === 'PUT') { const b = await gov({}); const t = tem(b.data || b); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); }
   if (alt === 'publish' && req.method === 'POST') {
-    const t = temizle(await taslak()), y = await yayin(), G = await gecmis(), b = await gov({});
+    const t = tem(await taslak()), y = await yayin(), G = await gecmis(), b = await gov({});
     if (y) G.unshift({ t: y.yayin || y.guncelleme || new Date().toISOString(), not: y.not || '', tema: y });
     t.yayin = new Date().toISOString(); if (b && b.not) t.not = metin(b.not, 80);
     await yaz(KY(sayfa), t); await yaz(KG(sayfa), G.slice(0, 10)); await env.SIPARIS.delete(KT(sayfa)); C = {}; CT = {};
     return j({ data: { ok: true, yayin: t.yayin } });
   }
   if (alt === 'discard' && req.method === 'POST') { await env.SIPARIS.delete(KT(sayfa)); return j({ data: { ok: true } }); }
-  if (alt === 'reset' && req.method === 'POST') { const t = VARSAYILAN(); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); } // taslak = bugünkü özgün sayfa (yayınlamadan önce görülür)
-  if (alt === 'restore' && req.method === 'POST') { const b = await gov({}), G = await gecmis(), x = G[sayi(b.i, 0, 9, -1)]; if (!x) return j({ hata: 'Sürüm bulunamadı.' }, 404); const t = temizle(x.tema); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); }
+  if (alt === 'reset' && req.method === 'POST') { const t = bos(); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); } // taslak = bugünkü özgün sayfa (yayınlamadan önce görülür)
+  if (alt === 'restore' && req.method === 'POST') { const b = await gov({}), G = await gecmis(), x = G[sayi(b.i, 0, 9, -1)]; if (!x) return j({ hata: 'Sürüm bulunamadı.' }, 404); const t = tem(x.tema); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); }
   if (alt === 'products' && req.method === 'GET') { // ürün seçici: ad/adres araması
-    const BASE = opt.BASE || { urun: {} }, K = await katalogOku(env), q = (new URL(req.url).searchParams.get('q') || '').toLocaleLowerCase('tr').trim(), sl = (new URL(req.url).searchParams.get('s') || '').split(',').filter(Boolean).slice(0, 30);
+    const BASE = opt.BASE || { urun: {} }, K = await katalogOku(env), q = (U.searchParams.get('q') || '').toLocaleLowerCase('tr').trim(), sl = (U.searchParams.get('s') || '').split(',').filter(Boolean).slice(0, 40);
     const L = sl.length ? sl : [...new Set([...Object.keys(BASE.urun || {}), ...Object.keys(K).filter((s) => K[s] && K[s].yeni)])];
     const out = []; for (const s of L) { const u = urunDisa(s, BASE, K); if (!u) continue; if (q && !(u.name + ' ' + s).toLocaleLowerCase('tr').includes(q)) continue; const v = u.variants && u.variants[0]; out.push({ slug: s, ad: u.name, gorsel: u.image, fiyat: v ? v.price : null, aktif: u.active, stok: u.variants ? u.variants.some((x) => x.in_stock) : false, kategori: u.category }); if (out.length >= 40) break; }
     return j({ data: out });

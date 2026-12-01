@@ -361,7 +361,7 @@ async function isle(req, env, ctx) {
     let govde = f[2];
     if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);
     if (p === '/tohumexpress-ana-sayfa.html') { const dg = await dogrulamaEtiketleri(env); if (dg) govde = govde.replace('</head>', dg + '\n</head>'); }
-    if (p === '/tohumexpress-ana-sayfa.html' && env.SIPARIS) { const onz = url.searchParams.has('tema-onizle') && (await oturumVar(req, env)); govde = await temaUygula(env, p, govde, { onizle: onz, BASE }); if (onz) h['Cache-Control'] = 'no-store'; } // Ayarlar › Tema
+    if (env.SIPARIS && /\.html$/.test(p) && !/panel|eposta-/.test(p)) { const onz = url.searchParams.has('tema-onizle') && (await oturumVar(req, env)); govde = await temaUygula(env, p, govde, { onizle: onz, BASE, url }); if (onz) h['Cache-Control'] = 'no-store'; } // Ayarlar › Tema (ana, kategori, ürün, site geneli)
     if (/\.html$/.test(p) && !/panel/.test(p)) govde = govde.replace('</head>', '<script src="/sozlesme.js" defer></script>\n</head>'); // sözleşmeler açılır pencerede
     if (env.SIPARIS) { const ua = await urunAyarKatman(env, p); if (ua) govde = govde.replace('</head>', ua + '\n</head>'); } // Ayarlar › Ürün ve stok
     if (env.SIPARIS && /\.html$/.test(p)) { const ek = await scriptKatman(env, p); if (ek.head) govde = govde.replace('</head>', ek.head + '\n</head>'); if (ek.body) govde = govde.replace('</body>', ek.body + '\n</body>'); } // Ayarlar › Eklentiler › Scriptler
