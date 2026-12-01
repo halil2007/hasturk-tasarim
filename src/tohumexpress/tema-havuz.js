@@ -81,8 +81,9 @@ export async function havuzApi(req, env, p, j, opt = {}) {
     const ac = [...new Set([...t.gerekli, ...(Array.isArray(b.onerilen) ? b.onerilen.filter((k) => t.onerilen.includes(k)) : [])])], apps = {}, acilan = [];
     for (const k of ac) { const d = await appDurum(env, k); if (appAcik(d)) continue; apps[k] = d; // kullanıcı ayarları korunur; yalnız kurulum/aktiflik
       await env.SIPARIS.put('app:' + k, JSON.stringify({ ...(d || {}), kurulu: (d && d.kurulu) || new Date().toISOString(), aktif: true, kaldirildi: false })); acilan.push(k); }
+    let ftOnceki; if (t.id === 'matbaa') { ftOnceki = await env.SIPARIS.get('fteklif-ayar', 'json'); if (!(ftOnceki && ftOnceki.aktif === true)) await env.SIPARIS.put('fteklif-ayar', JSON.stringify({ ...(ftOnceki || {}), aktif: true })); } // Matbaa teması: Fiyat teklifi formu (varsayılan kapalı) açılır
     if (t.id === yerel) await env.SIPARIS.delete('site-tema'); else await env.SIPARIS.put('site-tema', t.id);
-    const L = await log(); L.unshift({ t: new Date().toISOString(), onceki, yeni: t.id, apps, acilan }); await env.SIPARIS.put('site-tema-log', JSON.stringify(L.slice(0, 20)));
+    const L = await log(); L.unshift({ t: new Date().toISOString(), onceki, yeni: t.id, apps, acilan, ...(ftOnceki !== undefined ? { ftOnceki } : {}) }); await env.SIPARIS.put('site-tema-log', JSON.stringify(L.slice(0, 20)));
     C = null;
     // önceki temanın açtığı ve yeni temanın gerektirmediği uygulamalar kapatılmaz; kullanıcıya sorulur
     const eskiAcilan = [...new Set(L.slice(1).filter((x) => x.yeni === onceki).flatMap((x) => x.acilan || []))].filter((k) => !ac.includes(k) && !t.gerekli.includes(k));
@@ -94,6 +95,7 @@ export async function havuzApi(req, env, p, j, opt = {}) {
     if (x.onceki === yerel) await env.SIPARIS.delete('site-tema'); else await env.SIPARIS.put('site-tema', x.onceki);
     const geri = [];
     if (b.uygulamalar) for (const [k, d] of Object.entries(x.apps || {})) { if (d) await env.SIPARIS.put('app:' + k, JSON.stringify(d)); else await env.SIPARIS.delete('app:' + k); geri.push({ key: k, ad: appAd(k) }); }
+    if (b.uygulamalar && 'ftOnceki' in x) { if (x.ftOnceki) await env.SIPARIS.put('fteklif-ayar', JSON.stringify(x.ftOnceki)); else await env.SIPARIS.delete('fteklif-ayar'); geri.push({ key: 'fteklif', ad: 'Fiyat teklifi formu' }); }
     L.shift(); await env.SIPARIS.put('site-tema-log', JSON.stringify(L)); C = null;
     return j({ data: { aktif: x.onceki, geri } });
   }
@@ -118,6 +120,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 document.addEventListener('submit',function(e){var f=e.target,m=(f.getAttribute('method')||'get').toLowerCase();if(m!=='get'){e.preventDefault();if(!f.querySelector('.mtDemoUy')){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — form gönderilmez.';f.appendChild(n)}return}var y=ic(f.getAttribute('action')||location.pathname);if(y){e.preventDefault();var q=new URLSearchParams(new FormData(f)).toString();location.href=y.split('?')[0]+(q?'?'+q:'')}},true);
 var of=window.fetch;window.fetch=function(u,o){var m=((o&&o.method)||'GET').toUpperCase(),s=String(u&&u.url||u);if(m==='GET'&&/\\/api\\/(teklif|popup|oyun|kampanya)/.test(s))return Promise.resolve(new Response('{"aktif":false}',{status:200,headers:{'Content-Type':'application/json'}}));if(m!=='GET'&&/\\/api\\//.test(s))return Promise.resolve(new Response(JSON.stringify({hata:'Demo — sipariş alınmaz, form gönderilmez.'}),{status:403,headers:{'Content-Type':'application/json'}}));return of.apply(this,arguments)};
 if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};
+(function(){var X=XMLHttpRequest.prototype,oo=X.open,os=X.send;X.open=function(m,u){this.__d=String(m||'GET').toUpperCase()!=='GET'&&/\\/api\\//.test(String(u||''));return oo.apply(this,arguments)};X.send=function(){if(this.__d){var x=this;setTimeout(function(){Object.defineProperty(x,'status',{value:403});Object.defineProperty(x,'readyState',{value:4});Object.defineProperty(x,'responseText',{value:JSON.stringify({hata:'Demo — dosya yüklenmez.'})});if(x.onerror)x.onerror();if(x.onloadend)x.onloadend();try{x.dispatchEvent(new Event('error'))}catch(e){}},0);return}return os.apply(this,arguments)}})(); // demo: dosya yüklemesi (XHR) de gerçek uca gitmez
 addEventListener('DOMContentLoaded',function(){var b=document.getElementById('payBtn');if(b){var u=document.createElement('div');u.className='mtDemoUy';u.style.margin='0 0 14px';u.textContent='Demo — bu ödeme sayfası yalnız tasarımı gösterir; sipariş ve ödeme alınmaz.';var mm=document.querySelector('main')||document.body;mm.insertBefore(u,mm.firstChild)}if(b){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — sipariş alınmaz. Bu sayfa yalnız tasarımı göstermek içindir.';b.replaceWith(n)}
 document.querySelectorAll('.now2,.add2').forEach(function(x){if(x.classList.contains('now2'))x.style.display='none'})});
 })();`;

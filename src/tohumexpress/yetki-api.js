@@ -51,6 +51,7 @@ export function gerekenIzin(yol, yontem) {
   if (yol === '/cross-sell' || yol.startsWith('/cross-sell/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (/^\/(measurement|automations|activity|redirects|apps|collections|extensions|settings\/store|settings\/messages|settings\/checkout|settings\/product|theme)(\/|$)/.test(yol)) return 'ana'; // ölçüm anahtarları, otomasyonlar ve etkinlik geçmişi yalnız yönetici
   if (/^\/quotes\/(settings|\d+\/payment-link)$/.test(yol)) return yontem === 'GET' ? 'orders:read' : 'ana'; // fiyat teklifi: ayarlar ve ödeme linki yalnız yönetici
+  if (/^\/quotes\/\d+$/.test(yol) && yontem === 'DELETE') return 'ana'; // teklif silme (dosyalarıyla, geri alınamaz) yalnız yönetici
   if (yol === '/quotes' || yol.startsWith('/quotes/')) return yontem === 'GET' ? 'orders:read' : 'orders:write'; // Siparişler › Fiyat teklifleri
   if (yol.startsWith('/digital/orders')) return 'ana'; // teslim edilmiş kodlar ve indirme bağlantıları
   if (/^\/(product-definitions|suppliers|purchases|stock-counts|catalog-items|catalog-links|personalizations|warehouses|transfers|digital)(\/|$)/.test(yol)) return yontem === 'GET' ? 'products:read' : 'ana';

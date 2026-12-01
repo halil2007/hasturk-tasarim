@@ -22,13 +22,15 @@ export function magazaUygula(h, m) {
   if (+m.kargo !== V.kargo) {
     h = h.replace(/KARGO = 110\b/g, 'KARGO = ' + (+m.kargo)).replace(/\?\s*110\s*:\s*0\b/g, '? ' + (+m.kargo) + ' : 0').replace(/\?\s*0\s*:\s*110\b/g, '? 0 : ' + (+m.kargo)).replace(/\b110(\s*TL)/g, tlS(m.kargo) + '$1').replace(/value="110"/g, 'value="' + (+m.kargo) + '"');
   }
-  if (m.tel && m.tel !== V.tel) { const r = telRakam(m.tel); h = h.replace(new RegExp(rx(V.tel), 'g'), m.tel).replace(/tel:\+?9?0?5051182929/g, 'tel:+90' + r).replace(/05051182929/g, '0' + r); }
+  if (m.tel && m.tel !== V.tel) { const r = telRakam(m.tel); h = h.replace(new RegExp(rx(V.tel), 'g'), () => gv(m.tel)).replace(/tel:\+?9?0?5051182929/g, 'tel:+90' + r).replace(/05051182929/g, '0' + r); }
   if (m.wa && m.wa !== V.wa) { const r = telRakam(m.wa); h = h.replace(/wa\.me\/905051182929/g, 'wa.me/90' + r).replace(/905051182929/g, '90' + r); }
-  if (m.eposta && m.eposta !== V.eposta) h = h.replace(new RegExp(rx(V.eposta), 'g'), m.eposta);
-  if (m.adres && m.adres !== V.adres) h = h.replace(new RegExp(rx(V.adres), 'g'), m.adres).replace(/Kızılcaali Mahallesi Karakoçan Çıkmazı Sk\. No:7\/1 34540 Çatalca \/ İstanbul/g, m.adres).replace(/Kızılcaali Mah\. Karakoçan Çıkmazı Sk\. No:7\/1, Çatalca \/ İstanbul/g, m.adres);
-  if (m.calisma && m.calisma !== V.calisma) h = h.replace(new RegExp(rx(V.calisma), 'g'), m.calisma);
+  if (m.eposta && m.eposta !== V.eposta) h = h.replace(new RegExp(rx(V.eposta), 'g'), () => gv(m.eposta));
+  if (m.adres && m.adres !== V.adres) h = h.replace(new RegExp(rx(V.adres), 'g'), () => gv(m.adres)).replace(/Kızılcaali Mahallesi Karakoçan Çıkmazı Sk\. No:7\/1 34540 Çatalca \/ İstanbul/g, () => gv(m.adres)).replace(/Kızılcaali Mah\. Karakoçan Çıkmazı Sk\. No:7\/1, Çatalca \/ İstanbul/g, () => gv(m.adres));
+  if (m.calisma && m.calisma !== V.calisma) h = h.replace(new RegExp(rx(V.calisma), 'g'), () => gv(m.calisma));
   return h;
 }
+// Sayfaya (HTML ve betik dizgeleri) yerleşen mağaza bilgisi: $ desenleri işlenmez (fonksiyonlu değiştirme), ' \ & kaldırılır
+const gv = (x) => String(x == null ? '' : x).replace(/['\\&]/g, '');
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[<>"`\u0000-\u001f]/g, '').trim().slice(0, n);
 // Panel: GET/PUT /settings/store
 export async function magazaApi(req, env, p, j) {

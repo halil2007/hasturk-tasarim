@@ -22,7 +22,7 @@ import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
 import { indirimHesapla, indirimAyir, indirimGeriAl, teslimSonrasi, musteriSiparisEkle, puanGeriAl, kazanilacakPuan } from './cuzdan.js';
 import { cariKontrol, cariSiparis, cariGeriAl } from './uygulama-ek.js';
 import { asortiKontrol } from './moda.js';
-import { baskiHesapla, baskiSiparis } from './baski.js';
+import { baskiHesapla, baskiSiparis, baskiZorunlu } from './baski.js';
 
 export const DURUMLAR = ['yeni', 'odeme_bekleniyor', 'hazirlaniyor', 'kargoda', 'teslim_edildi', 'iptal', 'iade'];
 export const ESIK = 975, KARGO = 110; // ücretsiz kargo eşiği ve eşik altı kargo ücreti (panel › Ayarlar › Kargo ile aynı)
@@ -53,7 +53,9 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const KS = String(JSON.stringify(v.kisisel || {})).length < 40000 && v.kisisel && typeof v.kisisel === 'object' ? v.kisisel : {}, SETLER = ham_kalemler.some((x) => String(x[0]).includes('~')) ? await kisiselSetler(env) : [];
   for (const x of ham_kalemler) {
     const b = birimFiyat(x[0], BASE, K), n = Math.max(1, Math.min(999, parseInt(x[1], 10) || 1));
-    let kis = null; if (String(x[0]).includes('~')) { const sl = String(x[0]).split('~')[0].split('|')[0], set = SETLER.find((y) => y.id === (K[sl] || {}).kisisel), k0 = KS[x[0]]; if (!k0) return j({ hata: 'Kişiselleştirilmiş ürünün seçimleri bulunamadı; ürünü sepete yeniden ekleyin.' }, 409); kis = set && !(k0.secim && k0.secim.baski) ? kisiselHesapla(set, k0.secim) : await baskiHesapla(env, x[0], k0.secim, b); if (kis.hata) return j({ hata: kis.hata }, 422); } // set yoksa: Uygulamalar › Baskı ve Promosyon Stüdyosu
+    const bz = await baskiZorunlu(env, String(x[0]).split('~')[0].split('|')[0]); // baskı şablonlu ürün yalnız yapılandırıcı seçimleriyle (fiyat sunucuda) satılır
+    if (bz && !String(x[0]).includes('~')) return j({ hata: 'Baskı ürününün seçimleri bulunamadı; ürünü sepete yeniden ekleyin: ' + metin(x[2] || x[0], 80) }, 409);
+    let kis = null; if (String(x[0]).includes('~')) { const sl = String(x[0]).split('~')[0].split('|')[0], set = SETLER.find((y) => y.id === (K[sl] || {}).kisisel), k0 = KS[x[0]]; if (!k0) return j({ hata: 'Kişiselleştirilmiş ürünün seçimleri bulunamadı; ürünü sepete yeniden ekleyin.' }, 409); kis = set && !bz && !(k0.secim && k0.secim.baski) ? kisiselHesapla(set, k0.secim) : await baskiHesapla(env, x[0], k0.secim, b); if (kis.hata) return j({ hata: kis.hata }, 422); } // set yoksa: Uygulamalar › Baskı ve Promosyon Stüdyosu
     if (!b || !b.aktif) return j({ hata: 'ürün satışta değil: ' + metin(x[2] || x[0], 80) }, 409);
     { const sl = String(x[0]).split('~')[0].split('|')[0], ku = K[sl] || {}; // Ürün › sepet başına en az / en çok adet (ürünün tüm seçenekleri birlikte)
       if (ku.minA || ku.maxA) { const top = ham_kalemler.filter((y) => String(y[0]).split('~')[0].split('|')[0] === sl).reduce((t, y) => t + Math.max(1, Math.min(999, parseInt(y[1], 10) || 1)), 0);

@@ -27,8 +27,26 @@ export const kartAcik = (a) => !!(a.aktif && hazir(a));
 const disa = (a) => ({ formSifre: !!a.formSifre, aktif: !!a.aktif, mbr: a.mbr || '', isyeri: a.isyeri || '', kullanici: a.kullanici || '', sifre_var: !!a.sifre, anahtar_var: !!a.anahtar, hazir: hazir(a), acik: kartAcik(a) });
 // Siparişe özel ödeme anahtarı: yalnız siparişi oluşturan tarayıcı ödeme başlatabilir (sıralı sipariş numarasıyla başkası deneme hakkını tüketemesin)
 export async function odemeAnahtari(env, no) {
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('odeme|' + (env.API_ANAHTARI || env.PANEL_SIFRE || 'te')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const gz = env.API_ANAHTARI || env.PANEL_SIFRE; if (!gz) throw new Error('Gizli anahtar (API_ANAHTARI ya da PANEL_SIFRE) tanımlı değil; imzalı bağlantılar üretilemez.'); // tahmin edilebilir sabit anahtar kullanılmaz
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('odeme|' + gz), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(String(no)))).slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+// Sabit zamanlı karşılaştırma (imza/anahtar doğrulama)
+export const esitMi = (a, b) => { a = String(a ?? ''); b = String(b ?? ''); if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
+// Çakışmasız numara: KV'de atomik sayaç olmadığından rastgele numara seçilir, kayıt anahtarı boş mu bakılır,
+// kısa ömürlü bir kilit anahtarına rastgele belirteç yazılıp geri okunur; yarışı kaybeden başka numarayla yeniden dener.
+export async function benzersizNo(env, kayitOnEk, basamak = 7) {
+  const alt = 10 ** (basamak - 1), ust = 10 ** basamak - 1;
+  for (let i = 0; i < 8; i++) {
+    const r = crypto.getRandomValues(new Uint32Array(1))[0], no = alt + (r % (ust - alt + 1));
+    if (await env.SIPARIS.get(kayitOnEk + no)) continue;
+    const kk = 'no-kilit:' + kayitOnEk + no, bel = crypto.randomUUID();
+    if (await env.SIPARIS.get(kk)) continue;
+    await env.SIPARIS.put(kk, bel, { expirationTtl: 3600 });
+    if ((await env.SIPARIS.get(kk)) !== bel || (await env.SIPARIS.get(kayitOnEk + no))) continue;
+    return no;
+  }
+  throw new Error('Benzersiz numara üretilemedi.');
 }
 const tutarStr = (n) => (Math.round((+n || 0) * 100) / 100).toFixed(2);
 
@@ -294,18 +312,20 @@ export async function tahsilatLinki(env, id, origin) { return (origin || SITE) +
 export async function tahsilatOlustur(env, { tutar, aciklama = '', ad = '', eposta = '', tel = '', ref = null }, origin) {
   tutar = Math.round((+tutar || 0) * 100) / 100; if (!(tutar >= 1 && tutar <= 1000000)) return { hata: 'Tutar 1 TL ile 1.000.000 TL arasında olmalı.' };
   if (!kartAcik(await posAyar(env))) return { hata: 'Kartla ödeme kapalı (Ayarlar › Ödeme › sanal POS).' };
-  const id = (+(await env.SIPARIS.get('tahsilat-say')) || 1000) + 1; await env.SIPARIS.put('tahsilat-say', String(id));
+  const id = await benzersizNo(env, 'tahsilat:', 7); // sıralı sayaç eşzamanlı isteklerde çakışıyordu
   const t = new Date().toISOString(), x = { id, tutar, aciklama: temiz(aciklama).slice(0, 500), ad: temiz(ad).slice(0, 120), eposta: temiz(eposta).slice(0, 160), tel: temiz(tel).slice(0, 20), durum: 'bekliyor', t, ref: ref || undefined, gecmis: [{ t, m: 'Oluşturuldu' + (ref ? ' (' + temiz(ref).slice(0, 60) + ')' : '') }] };
   await env.SIPARIS.put('tahsilat:' + id, JSON.stringify(x)); const L = (await env.SIPARIS.get('tahsilat-liste', 'json')) || []; L.unshift(id); await env.SIPARIS.put('tahsilat-liste', JSON.stringify(L.slice(0, 1000)));
   return { id, url: await tahsilatLinki(env, id, origin) };
 }
-export async function tahsilatDurum(env, id) { const x = id ? await env.SIPARIS.get('tahsilat:' + id, 'json') : null; return x ? x.durum : null; }
+// beklenen { ref, tutar } verilirse tahsilat kaydı ona ait değilse (başka teklifin/ödemenin kaydı) durum döndürülmez
+export async function tahsilatDurum(env, id, beklenen = null) { const x = id ? await env.SIPARIS.get('tahsilat:' + id, 'json') : null; if (!x) return null;
+  if (beklenen && (x.ref !== beklenen.ref || (beklenen.tutar != null && Math.abs((+x.tutar || 0) - (+beklenen.tutar || 0)) >= 0.01))) return null; return x.durum; }
 
 export async function tahsilatIstek(req, env, p, j) {
   let m = p.match(/^\/tahsil\/(\d{3,9})\/([a-f0-9]{24})$/);
   if (m) {
     const id = +m[1], x = await env.SIPARIS.get('tahsilat:' + id, 'json'), a = await posAyar(env);
-    if (!x || m[2] !== (await thAnahtar(env, id))) return new Response(thKabuk('<h1>Bağlantı geçersiz</h1><p class="alt">Bu ödeme bağlantısı geçersiz. Lütfen bize ulaşın.</p>'), { status: 404, headers: thHd });
+    if (!x || !esitMi(m[2], await thAnahtar(env, id))) return new Response(thKabuk('<h1>Bağlantı geçersiz</h1><p class="alt">Bu ödeme bağlantısı geçersiz. Lütfen bize ulaşın.</p>'), { status: 404, headers: thHd });
     if (x.durum === 'odendi') return new Response(thKabuk(`<h1>Ödeme alındı</h1><div class="ok">${thTl(x.tutar)} tutarındaki ödemeniz alınmıştır. Teşekkür ederiz.</div>`), { headers: thHd });
     if (x.durum === 'kontrol') return new Response(thKabuk('<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Bankadan onay bekleniyor. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>'), { headers: thHd });
     if (x.durum !== 'bekliyor') return new Response(thKabuk('<h1>Ödeme alınamıyor</h1><p class="alt">Bu ödeme bağlantısı kapatılmış. Lütfen bize ulaşın.</p>'), { headers: thHd });
@@ -319,7 +339,7 @@ export async function tahsilatIstek(req, env, p, j) {
     const a = await posAyar(env); if (!kartAcik(a)) return j({ hata: 'Kartla ödeme şu an kapalı.' }, 409);
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const id = parseInt(v.id, 10), k = 'tahsilat:' + id, x = id ? await env.SIPARIS.get(k, 'json') : null;
-    if (!x || String(v.t || '') !== (await thAnahtar(env, id))) return j({ hata: 'Ödeme bulunamadı.' }, 404);
+    if (!x || !esitMi(String(v.t || ''), await thAnahtar(env, id))) return j({ hata: 'Ödeme bulunamadı.' }, 404);
     if (x.durum !== 'bekliyor') return j({ hata: 'Bu ödeme zaten alınmış ya da kapatılmış.' }, 409);
     if ((x.deneme || []).length >= 10) return j({ hata: 'Çok fazla ödeme denemesi yapıldı. Lütfen bizi arayın.' }, 429);
     const orderId = 'TH' + id + 'T' + Date.now().toString(36).toUpperCase(), r = rnd(), tutar = tutarStr(x.tutar), donus = new URL(req.url).origin + '/tahsilat/sonuc?n=' + encodeURIComponent(orderId);
@@ -366,7 +386,7 @@ export async function tahsilatApi(req, env, p, j) {
     const v = await oku(), tutar = Math.round(parseFloat(String(v.tutar || '').replace(/\./g, '').replace(',', '.')) * 100) / 100;
     if (!(tutar >= 1 && tutar <= 1000000)) return j({ hata: 'Tutarı yazın (en az 1 TL).' }, 422);
     if (!kartAcik(await posAyar(env))) return j({ hata: 'Kartla ödeme kapalı; önce Ayarlar › Ödeme’den sanal POS’u açın.' }, 409);
-    const id = (+(await env.SIPARIS.get('tahsilat-say')) || 1000) + 1; await env.SIPARIS.put('tahsilat-say', String(id));
+    const id = await benzersizNo(env, 'tahsilat:', 7);
     const x = { id, tutar, aciklama: temiz(v.aciklama).slice(0, 500), ad: temiz(v.ad).slice(0, 120), eposta: temiz(v.eposta).slice(0, 160), tel: temiz(v.tel).slice(0, 20), durum: 'bekliyor', t: new Date().toISOString(), gecmis: [{ t: new Date().toISOString(), m: 'Oluşturuldu' }] };
     await env.SIPARIS.put('tahsilat:' + id, JSON.stringify(x)); const L = (await env.SIPARIS.get('tahsilat-liste', 'json')) || []; L.unshift(id); await env.SIPARIS.put('tahsilat-liste', JSON.stringify(L.slice(0, 1000)));
     const h = v.gonder ? await gonder(x, v.gonder) : null; if (v.gonder && !h) { x.gecmis.push({ t: new Date().toISOString(), m: 'Link ' + (v.gonder === 'sms' ? 'SMS' : 'e-posta') + ' ile gönderildi' }); await env.SIPARIS.put('tahsilat:' + id, JSON.stringify(x)); }
