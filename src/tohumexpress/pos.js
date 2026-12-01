@@ -8,6 +8,7 @@
 // Yanıt imzası: base64(sha1(MerchantID + MerchantPass + OrderId + AuthCode + ProcReturnCode + ResponseRnd)).
 // Hash (dokümana göre): base64(sha1(MbrId + OrderId + PurchAmount + OkUrl + FailUrl + TxnType + InstallmentCount + Rnd + MerchantPass))
 import { epostaOlay } from './eposta.js';
+import { dijitalTeslimKontrol } from './dijital.js';
 import { olayYay } from './yetki-api.js';
 import { siparisDisa } from './siparis-api.js';
 import { sepetSiparis } from './sepet-terk.js';
@@ -163,6 +164,7 @@ export async function odemeIstek(req, env, p, j, ctx) {
       log('Kartla ödeme alındı (onay ' + (s.onay || '-') + ')');
       const sm = smsSiparisSec(o, null);
       await env.SIPARIS.put(k, JSON.stringify(o));
+      try { await dijitalTeslimKontrol(env, null, o); } catch (e) {} // kartla ödendi: dijital ürünler e-postayla teslim
       if (linkle) { log('Ödeme linkiyle kartla ödendi'); await env.SIPARIS.put(k, JSON.stringify(o)); const is2 = (async () => { try { await olayYay(env, ctx, 'order.paid', siparisDisa(o)); } catch (e) {} await epostaOlay(env, 'odeme_alindi', o); await epostaOlay(env, 'yeni_siparis', { ...o, not: 'Ödeme linkiyle kartla ödendi. ' + (o.not || '') }); })(); if (ctx && ctx.waitUntil) ctx.waitUntil(is2); else await is2; return Response.redirect(u.origin + '/odeme/sonuc?n=' + encodeURIComponent(orderId), 303); }
       const is = (async () => { try { await olayYay(env, ctx, 'order.created', siparisDisa(o)); } catch (e) {} try { await olcumSatis(env, o, 'https://tohumexpress.com'); } catch (e) {} await sepetSiparis(env, o.sid, (o.musteri || {}).eposta, o); await teklifSatis(env, o); await epostaOlay(env, 'musteri_siparis', o); await epostaOlay(env, 'yeni_siparis', o); await smsSiparisGonder(env, o, sm); })();
       if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;

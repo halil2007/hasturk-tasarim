@@ -1183,6 +1183,7 @@ const ara = () => SEPET.reduce((t, [s, n]) => t + URUN[s][2] * n, 0);
 const adet = () => SEPET.reduce((t, [, n]) => t + n, 0);
 const para = (n) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function kargoHtml(top) {
+  if ((window.teDijTam && window.teDijTam())) return '';
   const k = ESIK - top;
   return `<div class="ship${k <= 0 ? ' ok' : ''}"><div class="st"><span>${k > 0 ? `Ücretsiz kargo için <b>${para(k)}</b>'lik daha ürün ekleyin.` : '<b>Kargonuz ücretsiz!</b>'}</span></div><div class="bar"><i style="width:${Math.min(100, top / ESIK * 100)}%"></i></div></div>`;
 }
@@ -1249,7 +1250,7 @@ function ozet(k) {
   if (k === 1) return v('eposta') + ' · +90 ' + v('tel');
   if (k === 2) return v('tad') + ' ' + v('tsoyad') + ' · ' + adresYaz('t');
   if (k === 3) return (fatTip() === 'k' ? v('unvan') + ' · VKN ' + v('vkn') : v('fadsoyad') + ' · Bireysel') + ($('#farkli').checked ? ' · ayrı fatura adresi' : ' · teslimat adresine');
-  if (k === 4) return 'Standart kargo · ' + (ara() >= ESIK ? 'Ücretsiz' : para(KARGO));
+  if (k === 4) return (window.teDijTam && window.teDijTam()) ? 'Dijital teslim · e-posta ile' : 'Standart kargo · ' + (ara() >= ESIK ? 'Ücretsiz' : para(KARGO));
 }
 const fatTip = () => $('input[name=ft]:checked').value;
 function git(k) {
@@ -1274,7 +1275,7 @@ $('#payBtn').onclick = async () => {
   const parca = (p, ad, tel) => ({ ad, tel, il: v(p + 'il'), ilce: v(p + 'ilce'), mahalle: v(p + 'mah'), adres: v(p + 'adres'), posta_kodu: v(p + 'posta').replace(/\D/g, '').slice(0, 5) });
   const veri = { odeme: eft ? 'eft' : 'kart', tutar: g, kalemler: SEPET.map(([s, n]) => [s, n, URUN[s][0], URUN[s][2]]),
     musteri: { ad: (v('tad') + ' ' + v('tsoyad')).trim(), tel: v('tel'), eposta: v('eposta') }, teslimat: parca('t', (v('tad') + ' ' + v('tsoyad')).trim(), v('ttel') || v('tel')),
-    fatura: fatTip() === 'k' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: (v('tckn') || '').replace(/\D/g, '') || '11111111111', adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not'), hediye_paketi: window.teHediye ? window.teHediye() : undefined, iletisim_izni: !!(document.getElementById('izin') || {}).checked };
+    fatura: fatTip() === 'k' ? { tip: 'kurumsal', unvan: v('unvan'), vkn: v('vkn'), vd: v('vd'), adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') } : { tip: 'bireysel', ad: v('fadsoyad'), tckn: (v('tckn') || '').replace(/\D/g, '') || '11111111111', adres: $('#farkli') && $('#farkli').checked ? parca('f', v('fadsoyad') || (v('fad') + ' ' + v('fsoyad')).trim(), '') : parca('t', '', '') }, not: v('not'), hediye_paketi: window.teHediye ? window.teHediye() : undefined, dijital_onay: window.teDijitalOnay ? window.teDijitalOnay() : undefined, /* DIJITAL_ODEME */ iletisim_izni: !!(document.getElementById('izin') || {}).checked };
   window.teCari = (($('input[name=od]:checked') || {}).value === 'cari'); if (window.teCari) veri.odeme = 'cari'; /* Bayi: açık hesap */
   $('#payBtn').disabled = true;
   try { const r = await fetch('/api/siparis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) }); const d = await r.json(); if (!r.ok || !d.no) throw new Error(d.hata || 'kayıt'); no = String(d.no); window.tePuanK = +d.puan_kazanilacak || 0; window.teSonSiparis = { no: d.no, ad: veri.musteri.ad, eposta: veri.musteri.eposta, tel: veri.musteri.tel }; try { const L = SEPET.map(([s, n]) => window.teKalem && teKalem(s, n)).filter(Boolean); window.teCanli && teCanli('siparis', { tutar: d.toplam, no: d.no }); window.teGA && teGA('purchase', { transaction_id: no, value: d.toplam, shipping: Math.max(0, d.toplam - L.reduce((t, x) => t + x.price * x.quantity, 0)), items: L }); } catch (e) {} }
@@ -1305,9 +1306,9 @@ $('#kSkt').oninput = (e) => { const d = e.target.value.replace(/\D/g, '').slice(
 $('#onay').onchange = (e) => $('#payBtn').disabled = !e.target.checked;
 /* KART_KAPALI */ (() => { const k = $('input[name=od][value=kart]'); const l = k && k.closest('label'); if (l) { l.style.opacity = '.55'; l.style.cursor = 'not-allowed'; const sm = l.querySelector('small'); if (sm) sm.textContent = 'Kart ile ödeme çok yakında açılacak.'; } $('#paybox').classList.add('eft'); })();
 function tutar() {
-  const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;
+  const top = ara(), k = (window.teDijTam && window.teDijTam()) ? 0 : (top < ESIK ? KARGO : 0), g = top + k;
   $$('.oItems').forEach((el) => el.innerHTML = SEPET.map(([s, n]) => { const p = P(s); return `<div class="li"><span class="pi"><img src="${p.img}" alt=""><i>${n}</i></span><div class="nm">${esc(p.ad)}</div><span class="lt">${para(p.fiyat * n)}</span></div>`; }).join(''));
-  $('.oShip').innerHTML = kargoHtml(top);
+  $('.oShip').innerHTML = (window.teDijTam && window.teDijTam()) ? '' : kargoHtml(top);
   $('.oAra').textContent = para(top);
   $('.oKargo').innerHTML = $('.kgF').innerHTML = k ? para(k) : '<span class="free">Ücretsiz</span>';
   $$('.gTop').forEach((el) => el.textContent = para(g));
