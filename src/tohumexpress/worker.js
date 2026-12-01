@@ -31,6 +31,7 @@ import { SOZLESME_JS } from './sozlesme-site.js';
 import { odemeAyarApi, odemeAyarPublic, odemeKatman } from './odemeayar.js';
 import { urunAyar, urunAyarApi, urunAyarKatman } from './urunayar.js';
 import { temaApi, temaUygula } from './tema.js';
+import { gkatJson } from './google-kategori.js';
 import { dijitalPanel, dijitalPublic, dijitalIndir, dijitalListe } from './dijital.js';
 import { DIJITAL_JS } from './dijital-site.js';
 import { KUR_JS } from './kur-site.js';
@@ -253,6 +254,7 @@ async function isle(req, env, ctx) {
     // Bot taraması: sayfa ve site haritası istekleri (varlık dosyaları ve API hariç)
     if (req.method === 'GET' && !/^\/(api|tohumexpress-foto|urunbul|gorsel|adres|kargonomi)\//.test(p) && !/\.(png|webp|jpg|js|ico)$/.test(p)) botKaydet(env, ctx, req.headers.get('user-agent'), url.pathname + url.search, 200);
     if (p === '/sozlesme.js') return new Response(SOZLESME_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
+    if (p === '/gkat.json') return new Response(gkatJson(), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }); // panel: Google ürün kategorisi seçici
     if (p === '/kur.js') return new Response(KUR_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/baski.js' || p === '/teklif-iste' || p.startsWith('/api/baski/') || p.startsWith('/baski/')) { const r = await baskiPublic(req, env, p, json, url, BASE, () => katalogOku(env)); if (r) return r; }
     if (p.startsWith('/api/moda/')) { const r = await modaPublic(req, env, p, json, url, BASE, null); if (r) return r; }

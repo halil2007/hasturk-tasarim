@@ -10,7 +10,7 @@ const SAYFALAR = ['tum', 'ana', 'kategori', 'urun', 'sepet', 'odeme', 'hesabim',
 const UZANTI = { html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8', txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', js: 'application/javascript; charset=utf-8', json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json; charset=utf-8' };
 const OZEL_AD = { 'apple-developer-merchantid-domain-association': 'text/plain; charset=utf-8' };
 const SITE_AYRILMIS = new Set(['robots.txt', 'sitemap.xml', 'google-urunler.xml', 'favicon.ico', 'manifest.json', 'llms.txt', // sitenin kendi (dinamik) dosyaları da
-  'sozlesme.js', 'kur.js', 'baski.js', 'moda.js', 'uygulama.js', 'dijital.js', 'sayac.js', 'onsiparis.js', 'oyun.js', 'popup.js', 'teklif.js', 'urunbul.js', 'sw.js']);
+  'sozlesme.js', 'kur.js', 'baski.js', 'moda.js', 'uygulama.js', 'dijital.js', 'sayac.js', 'onsiparis.js', 'oyun.js', 'popup.js', 'teklif.js', 'urunbul.js', 'sw.js', 'gkat.json']);
 const kimlik = () => Date.now().toString(36) + crypto.randomUUID().replace(/-/g, '').slice(0, 6);
 const metin = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 
