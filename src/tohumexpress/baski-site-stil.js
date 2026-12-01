@@ -3,7 +3,7 @@
 // matbaa teması --mb-ana/--mb-vurgu/--mb-metin, diğer siteler --g/--g-dd; yoksa koyu yeşil.
 export const BASKI_STIL = `
 .tb{--tbA:var(--mb-ana,var(--g,#1d6b34));--tbM:var(--mb-metin,#16202e);--tbS:#64707d;--tbC:#e3e7ec;--tbZ:#f7f8fa;--tbT:color-mix(in srgb,var(--tbA) 7%,#fff);--tbO:color-mix(in srgb,var(--tbA) 28%,transparent);
- margin:16px 0 8px;border:1px solid var(--tbC);border-radius:18px;padding:0;background:#fff;display:grid;gap:0;color:var(--tbM);overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+ margin:16px 0 8px;min-width:0;max-width:100%;border:1px solid var(--tbC);border-radius:18px;padding:0;background:#fff;display:grid;gap:0;color:var(--tbM);overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .tb>h3{margin:0;padding:16px 18px 14px;font-size:16.5px;letter-spacing:-.01em;border-bottom:1px solid var(--tbC);background:linear-gradient(180deg,#fff,var(--tbZ));display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .tb>h3 small{font-size:12.5px;font-weight:500;color:var(--tbS)}
 .tb>.tbG,.tb>.tbO,.tb>.tbIn{margin:0 18px}
@@ -15,14 +15,14 @@ export const BASKI_STIL = `
 .tb .tbG.tm .tbNo{background:var(--tbA);color:#fff;font-size:0}
 .tb .tbG.tm .tbNo::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);display:block}
 .tb .tbBs{flex:none}
-.tb .tbSc{margin-left:auto;font-size:13px;font-weight:600;color:var(--tbA);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.tb .tbSc{flex:1 1 0;width:0;margin-left:auto;font-size:13px;font-weight:600;color:var(--tbA);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb .tbI{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid #cfd5dd;background:#fff;color:#667085;font:italic 700 11.5px/1 Georgia,serif;cursor:help;padding:0;display:grid;place-items:center}
 .tb .tbI:focus-visible{outline:2px solid var(--tbA);outline-offset:2px}
 .tb .tbG>.tbN{font-size:12.5px;color:var(--tbS);margin:-4px 0 0 34px;line-height:1.45}
 .tb .tbC{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-left:34px}
 .tb .tbC.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tb .tbC.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tb .tbC.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb .tbC.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tb .tbC button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:11px 12px 11px 12px;border:1.5px solid var(--tbC);border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--tbM);text-align:left;line-height:1.3;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;text-decoration:none}
 .tb .tbC button:hover:not(:disabled){border-color:color-mix(in srgb,var(--tbA) 55%,var(--tbC))}
 .tb .tbC button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--tbO)}
@@ -44,7 +44,7 @@ export const BASKI_STIL = `
 .tb .tbOl{flex:none;width:48px;height:48px;display:grid;place-items:center;background:var(--tbZ);border-radius:8px}
 .tb .tbOl i{display:block;border:1.5px solid color-mix(in srgb,var(--tbM) 55%,#fff);background:#fff;border-radius:2px;box-shadow:1px 1px 0 rgba(16,24,40,.08)}
 .tb .tbC button.on .tbOl i{border-color:var(--tbA)}
-.tb .tbC.k-kagit button{flex-direction:row;align-items:center;gap:12px}
+.tb .tbC.k-kagit{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.tb .tbC.k-ebat{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.tb .tbC.k-kagit button{flex-direction:row;align-items:center;gap:12px}
 .tb .tbC.k-kagit button>span.t{display:flex;flex-direction:column;gap:1px;min-width:0}
 .tb .tbC.k-kagit button>span.t b{font-size:14px;padding-right:22px;font-weight:700}
 .tb .tbC.k-kagit button>span.t small{font-size:12px;color:var(--tbS)}
@@ -67,15 +67,15 @@ export const BASKI_STIL = `
 .tb .tbG select:focus-visible{outline:none;border-color:var(--tbA);box-shadow:0 0 0 3px var(--tbO)}
 .tb .tbU{margin-left:34px}
 .tb .tbK{display:grid;grid-template-columns:none;gap:6px;margin-left:34px}
-.tb .tbKh{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 96px;gap:10px;padding:0 12px 2px;font-size:11.5px;font-weight:700;color:var(--tbS);text-transform:uppercase;letter-spacing:.04em}
+.tb .tbKh{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:10px;padding:0 12px 2px;font-size:11.5px;font-weight:700;color:var(--tbS);text-transform:uppercase;letter-spacing:.04em}
 .tb .tbKh span:nth-child(4){text-align:right}
-.tb .tbK button.tbKr{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 96px;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid var(--tbC);border-radius:12px;background:#fff;font:inherit;color:var(--tbM);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.tb .tbK button.tbKr{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 52px;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid var(--tbC);border-radius:12px;background:#fff;font:inherit;color:var(--tbM);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
 .tb .tbK button.tbKr:hover{border-color:color-mix(in srgb,var(--tbA) 55%,var(--tbC))}
 .tb .tbK button.tbKr:focus-visible{outline:none;box-shadow:0 0 0 3px var(--tbO)}
 .tb .tbK button.tbKr .r{width:18px;height:18px;border-radius:50%;border:2px solid #c3cad3;background:#fff}
 .tb .tbK button.tbKr.on{border-color:var(--tbA);background:var(--tbT);box-shadow:inset 0 0 0 1px var(--tbA)}
 .tb .tbK button.tbKr.on .r{border-color:var(--tbA);box-shadow:inset 0 0 0 4px #fff;background:var(--tbA)}
-.tb .tbK button.tbKr b{font-size:15px;font-weight:700}
+.tb .tbK button.tbKr b{font-size:15px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .tb .tbK button.tbKr .bf{font-size:13px;color:var(--tbS)}
 .tb .tbK button.tbKr .tp{font-size:15px;font-weight:800;text-align:right}
 .tb .tbK button.tbKr .av{justify-self:end;display:flex;gap:4px;align-items:center}
@@ -84,8 +84,8 @@ export const BASKI_STIL = `
 .tb .tbK a.tbKf,.tb .tbK a.tbKm{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 12px 10px 44px;border:1.5px dashed #d0d5dd;border-radius:12px;background:var(--tbZ);text-decoration:none;color:var(--tbM);font-size:14px}
 .tb .tbK a.tbKf b,.tb .tbK a.tbKm b{font-size:14.5px}
 .tb .tbK a.tbKf small,.tb .tbK a.tbKm small{color:var(--tbA);font-weight:700;font-size:13px}
-.tb>.tbIn{margin-top:14px;margin-bottom:2px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:#1d3557;background:#f2f7ff;border:1px solid #d5e4fa;border-radius:12px;padding:12px 14px}
-.tb>.tbIn::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;background:#2e6bd6;color:#fff;font:italic 700 12px/20px Georgia,serif;text-align:center;margin-top:1px}
+.tb>.tbIn{margin-top:14px;margin-bottom:2px;display:block;position:relative;padding-left:44px!important;font-size:13.5px;line-height:1.55;color:#1d3557;background:#f2f7ff;border:1px solid #d5e4fa;border-radius:12px;padding:12px 14px}
+.tb>.tbIn::before{content:"i";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:#2e6bd6;color:#fff;font:italic 700 12px/20px Georgia,serif;text-align:center}
 .tb>.tbO{padding:14px 0;border-bottom:1px solid #eef1f4}
 .tb .tbT{margin:0;padding:16px 18px;background:var(--tbZ);border-top:1px solid var(--tbC);gap:5px}
 .tb .tbT .a span{font-size:13px;font-weight:700;color:var(--tbS);text-transform:uppercase;letter-spacing:.05em}
@@ -119,7 +119,6 @@ export const BASKI_STIL = `
  .tb .tbK button.tbKr .tp{grid-area:t}
  .tb .tbK button.tbKr .av{grid-area:v}
  .tb .tbK a.tbKf,.tb .tbK a.tbKm{padding-left:12px}
- .tb .tbSc{max-width:45%}
  .tb .tbT{padding:14px}
  .tb .tbH{margin:0 14px}
  .tb>.tbTk{margin:12px 14px 14px}
