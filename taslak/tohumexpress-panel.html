@@ -999,7 +999,7 @@ tr[data-o] .dsR{margin-left:6px}
 .tzPz{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:90;display:grid;place-items:center;padding:16px}.tzPz>div{background:#fff;border-radius:16px;width:100%;max-width:680px;max-height:90vh;overflow:auto}
 .tzPz .u{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}.tzPz .u small{color:var(--muted)}.tzPz .u button{margin-left:auto;border:0;background:#f1f5f9;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer}
 .tzPz iframe{display:block;width:100%;height:60vh;border:0}.tzPz pre{white-space:pre-wrap;margin:0;padding:16px;font:inherit;font-size:14px;line-height:1.55;background:#f8fafc!important;color:#1f2937!important}.tzPz .k{padding:10px 16px;margin:0;font-size:13.5px;color:#475569}.tzPz .h{color:var(--red);padding:10px 16px;margin:0}
-</style></head>
+</style><style>/* MENU2_PANEL */.m2Geri{display:inline-flex;gap:6px;align-items:center;color:#1d4ed8;font-weight:600;font-size:14px;text-decoration:none;margin:0 0 8px}</style></head>
 <body>
 <div class="app">
  <aside class="side">
@@ -1018,12 +1018,10 @@ tr[data-o] .dsR{margin-left:6px}
    </div></div>
    <div class="ng" data-g="urun" data-acik="0"><button type="button" class="nh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span class="nAd">Ürünler</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="nc">
     <a href="#urunler" data-v="urunler">Tüm ürünler<span class="bd o" id="bdUrun">0</span></a>
-    <a href="#urun-ekle" data-v="urun-ekle">Ürün ekle</a>
-    <a href="#kategoriler" data-v="kategoriler">Kategoriler</a>
-    <a href="#urun-tanim" data-v="urun-tanim">Tanımlamalar</a>
-    <a href="#tedarikciler" data-v="tedarikciler">Tedarikçiler</a>
     <a href="#satin-alma" data-v="satin-alma">Satın alma</a>
     <a href="#stok-sayim" data-v="stok-sayim">Stok sayımı</a>
+    <a href="#urun-tanim" data-v="urun-tanim">Tanımlamalar</a><!-- MENU2_PANEL -->
+    <a href="#urun-ekle" data-v="urun-ekle" hidden></a><a href="#kategoriler" data-v="kategoriler" hidden></a><a href="#tedarikciler" data-v="tedarikciler" hidden></a>
     <a href="#stok-tahmini" data-v="stok-tahmini">Stok tahmini</a>
     <a href="#dropshipping" data-v="dropshipping">Dropshipping</a>
     <a href="#on-siparis" data-v="on-siparis">Ön sipariş</a><a href="#kur" data-v="kur" style="display:none">Kur endeksli fiyat</a><a href="#moda" data-v="moda" style="display:none">Moda ve beden</a><a href="#soru-cevap" data-v="soru-cevap" style="display:none">Soru-cevap</a>
@@ -6619,6 +6617,15 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
   const ac = () => { if ((location.hash || '').slice(1).split('/')[0] === 'kur') { yukle(); FY = null; } };
   addEventListener('hashchange', ac); ac();
   sipApi('/apps/currency', 'GET').then((d) => document.querySelectorAll('a[data-v="kur"]').forEach((x) => { x.style.display = d.ayar.aktif ? '' : 'none'; })).catch(() => {});
+})();
+
+// ---------- MENU2_PANEL: Tanımlamalar alt sayfaları ----------
+(function () {
+  const ALT = { kategoriler: 'Kategoriler', tedarikciler: 'Tedarikçiler', tanim: '' };
+  const ekle = () => ['kategoriler', 'tedarikciler'].forEach((v) => { const sct = document.getElementById('v-' + v); if (!sct || sct.querySelector('.m2Geri')) return; const a = document.createElement('a'); a.href = '#urun-tanim'; a.className = 'm2Geri'; a.textContent = '← Tanımlamalar'; sct.insertBefore(a, sct.firstChild); });
+  const isaret = () => { const v = (location.hash || '').slice(1).split('/')[0]; if (!(v in ALT)) return; const a = document.querySelector('#nav a[data-v="urun-tanim"]'); if (!a) return;
+    setTimeout(() => { document.querySelectorAll('#nav a.on').forEach((x) => x.classList.remove('on')); a.classList.add('on'); const g = a.closest('.ng'); if (g && g.dataset.acik !== '1') { const b = g.querySelector('.nh'); b && b.click(); } }, 0); };
+  addEventListener('hashchange', isaret); const ilk = () => { ekle(); isaret(); }; if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ilk); else ilk();
 })();
 </script>
 </body>
