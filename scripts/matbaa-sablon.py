@@ -54,7 +54,7 @@ METIN = [
     ('>Ekim rehberi<', '>Baskı rehberi<'), (' | Sebze, Çiçek ve Ata Tohumları', ' | Matbaa, Reklam ve Promosyon Baskı'),
 ]
 
-NAV = ['kartvizitler', 'el-ilani-brosur', 'sticker-etiket', 'promosyon', 'tekstil', 'buyuk-format', 'ambalaj']  # menü satırındaki kısayollar
+NAV = ['kartvizitler', 'el-ilani-brosur', 'sticker-etiket', 'promosyon', 'tekstil', 'buyuk-format']  # menü satırındaki kısayollar
 OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 YAN = ('<div class="mcs"><span class="mt">Size özel</span><p class="mt-mp">Listede olmayan ölçü, adet ya da malzeme için ihtiyacınızı yazın; fiyat ve süre bildirelim.</p>'
        '<a class="mtum" href="/teklif-iste">Teklif iste ›</a></div>')
@@ -155,12 +155,13 @@ STIL = ('<style id="mtStil">'
         'header.top .bar>form.search button{border-radius:9px;height:36px;background:var(--g);font-weight:700}header.top .bar>form.search:focus-within{background:#fff;border-color:var(--g)}'
         'header.top .acts{grid-area:akt}header.top .ara-ac{display:none!important}header.top .acts a span{display:inline!important;font-weight:600}header.top .acts a{width:auto!important;height:44px;padding:0 12px;border-radius:12px;display:flex!important;gap:8px}'
         'header.top .acts .cnt{left:22px;right:auto}header.top .bar .ust-nav{grid-area:nav;display:block!important;margin-top:12px;border-top:1px solid var(--line)}'
-        'header.top .ust-nav>ul{justify-content:flex-start;gap:0}header.top .ust-nav .mdl{height:48px;font-size:14px;padding:0 12px}'
+        'header.top .ust-nav>ul{justify-content:flex-start;gap:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;scrollbar-width:none}header.top .ust-nav>ul::-webkit-scrollbar{display:none}header.top .ust-nav .mdl{height:48px;font-size:13.5px;padding:0 10px}'
         'header.top .ust-nav .mt-tum .mdl{background:var(--g);color:#fff;border-radius:10px;height:38px;margin:5px 10px 5px 0;border:0}header.top .ust-nav .mt-tum .mdl svg{color:#fff}'
         'header.top .ust-nav .hl{margin-left:auto}header.top .ust-nav .hl .mdl{color:var(--o-d,#E2553A)}}'
         '.ust-nav .mt-ms4 ul{columns:4!important}.ust-nav .mt-ms4 li.gb{break-before:auto!important;margin-top:12px}.ust-nav .mt-ms4 li.gb:first-child{margin-top:0}.ust-nav .mt-ms4 li{break-inside:avoid}.ust-nav .mt-mp{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}'
         '.ust-nav .mh b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}'
         '.facts,.yearbar,.upsell,.tpBar,.tpO,.tpP,.teSy{display:none!important}'
+        '.tabbar{grid-template-columns:repeat(5,1fr)!important}.tabbar a.mt-tk2{color:var(--o-d,#E2553A)}.tabbar a.mt-tk2 svg{background:var(--o-s,#FFF0EC);border-radius:9px;padding:3px;box-sizing:content-box;width:20px;height:20px}'
         '@media (max-width:860px){.mtLogo b{font-size:18px}.mt-ub{display:none}}'
         '</style>')
 
@@ -179,8 +180,18 @@ def donustur(h, f):
         h = h.replace("KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas", "KK === 'ara' ? (QQ ? '“' + QQ + '” için sonuçlar' : 'Tüm ürünler') : bas")
         h = h.replace("(KK === 'ara' ? '“' + QQ + '” araması' : bas)", "(KK === 'ara' ? (QQ ? '“' + QQ + '” araması' : 'Tüm ürünler') : bas)")
     h = h.replace('</head>', STIL + '</head>', 1)
+    # ürün sayfasında alt menü iki kez yer alıyor: yalnız ilki kalsın
+    _tb = list(re.finditer(r'\n*<nav class="tabbar"[^>]*>(?:(?!</nav>).)*</nav>', h, flags=re.S))
+    for _m in reversed(_tb[1:]): h = h[:_m.start()] + h[_m.end():]
+    # telefon alt menüsü: Ana sayfa · Kategoriler · Teklif iste · Sepetim · Hesabım (tema düzenleyicisinde düzenlenebilir); alt bilgide de Teklif iste
+    h = re.sub(r'<a href="/blog"><svg[^>]*>(?:(?!</svg>).)*</svg>Rehber</a>', '<a href="/teklif-iste" class="mt-tk2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Teklif iste</a>', h, count=1, flags=re.S)
+    h = re.sub(r'(<nav class="tabbar"[^>]*>(?:(?!</nav>).)*<a href="/sepet">(?:(?!</a>).)*</a>)', lambda m: m.group(1) + '<a href="/hesabim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hesabım</a>', h, count=1, flags=re.S)
+    h = h.replace('<div><h4>Kurumsal</h4><ul>', '<div><h4>Kurumsal</h4><ul><li><a href="/teklif-iste">Teklif iste</a></li>', 1)
     if f == 'kategori': h = h.replace('</head>', '<script>window.MT_KAT=' + json.dumps(MT_KAT, ensure_ascii=False).replace('</', '<\\/') + ';</script>' + KAT_EK + '</head>', 1)
-    if f == 'urun': h = h.replace('</head>', URUN_EK + '</head>', 1)
+    if f == 'urun':
+        h = h.replace('</head>', '<script>window.MT_KAT=' + json.dumps(MT_KAT, ensure_ascii=False).replace('</', '<\\/') + ';</script>' + URUN_EK + '</head>', 1)
+        h = h.replace("KAT_C[s] ? KATN[KAT_C[s]] :", "KAT_C[s] ? (KATN[KAT_C[s]] || (window.MT_KAT && MT_KAT[KAT_C[s]] ? MT_KAT[KAT_C[s]][0] : 'Ürünler')) :")
+        h = h.replace("KATK[kat]", "(KATK[kat] || (window.MT_KAT ? Object.keys(MT_KAT).find(function (k) { return MT_KAT[k][0] === kat; }) : '') || '')")
     h = h.replace('return t.length>0&&t.every(', 'return t.every(')  # boş aramada tüm ürünler
     h = h.replace('placeholder="Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…"', 'placeholder="Ne bastırmak istersiniz? Kartvizit, sticker, afiş…"')
     h = h.replace('href="/kategori?k=pompa"', 'href="/kategori"')
