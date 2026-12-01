@@ -9,7 +9,9 @@ import { katalogOku, urunDisa } from './katalog-api.js';
 export const SAYFALAR = { '/tohumexpress-ana-sayfa.html': 'ana', '/tohumexpress-kategori.html': 'kategori', '/tohumexpress-urun.html': 'urun' };
 const SAYFA_YOL = { ana: '/tohumexpress-ana-sayfa.html', kategori: '/tohumexpress-kategori.html', urun: '/tohumexpress-urun.html', genel: '/tohumexpress-ana-sayfa.html' };
 const SAYFA_AD = ['ana', 'kategori', 'urun', 'genel'];
-const KY = (s) => 'tema:' + s, KT = (s) => 'tema:' + s + ':taslak', KG = (s) => 'tema:' + s + ':gecmis';
+// ns: tema havuzunda sitenin kendi teması dışındaki tema (ör. 'matbaa'); kendi temasında boş → eski anahtarlar aynen
+const NS = (ns) => ns && /^[a-z0-9-]{2,30}$/.test(ns) ? ns + ':' : '';
+const KY = (s, ns) => 'tema:' + NS(ns) + s, KT = (s, ns) => 'tema:' + NS(ns) + s + ':taslak', KG = (s, ns) => 'tema:' + NS(ns) + s + ':gecmis';
 const BLOK_TUR = ['banner', 'urun', 'kategori', 'gorselmetin', 'metin', 'duyuru', 'video', 'sss', 'rozet', 'bosluk'];
 const MAX_BLOK = 60;
 
@@ -541,11 +543,11 @@ export function kosulUyar(k, ctx) { if (!k) return true; if (!ctx) return false;
   return true; }
 // ---------- sayfaya uygula ----------
 let C = {}, CT = {};
-export async function temaOku(env, sayfa, taslak) {
-  const k = taslak ? KT(sayfa) : KY(sayfa);
+export async function temaOku(env, sayfa, taslak, ns) {
+  const k = taslak ? KT(sayfa, ns) : KY(sayfa, ns);
   if (!taslak && C[k] !== undefined && Date.now() - CT[k] < 30e3) return C[k];
   let v = null; try { v = await env.SIPARIS.get(k, 'json'); } catch (e) {}
-  if (taslak && !v) v = await temaOku(env, sayfa, false);
+  if (taslak && !v) v = await temaOku(env, sayfa, false, ns);
   if (!taslak) { C[k] = v; CT[k] = Date.now(); }
   return v;
 }
@@ -594,11 +596,11 @@ export async function temaUygula(env, p, govde, opt = {}) {
   if (!env || !env.SIPARIS || !PANEL_DISI(p)) return govde;
   const sayfa = SAYFALAR[p]; let h = govde;
   try {
-    const G = await temaOku(env, 'genel', !!opt.onizle);
+    const G = await temaOku(env, 'genel', !!opt.onizle, opt.ns);
     if (G || opt.onizle) h = genelHtml(h, G ? genelTemizle(G) : null, opt);
   } catch (e) { h = govde; }
   if (!sayfa) return h;
-  const T = await temaOku(env, sayfa, !!opt.onizle); if (!T && !opt.onizle) return h;
+  const T = await temaOku(env, sayfa, !!opt.onizle, opt.ns); if (!T && !opt.onizle) return h;
   const t = T ? temizle(T, sayfa) : VARSAYILAN();
   const ihtiyac = t.bloklar.some((b) => b.tur === 'urun' && !b.gizli) || (sayfa === 'urun' && t.bloklar.some((b) => b.kosul));
   const K = ihtiyac ? await katalogOku(env).catch(() => ({})) : null;
@@ -610,17 +612,18 @@ export async function temaUygula(env, p, govde, opt = {}) {
 // opt: { html: (p) => özgün sayfa HTML'i, BASE }
 export async function temaApi(req, env, p, j, opt = {}) {
   const m = p.match(/^\/theme(?:\/([a-z]+))?(?:\/([a-z]+))?$/); if (!m) return null;
+  const ns = typeof opt.ns === 'function' ? await opt.ns(req) : opt.ns || null; // tema havuzu: düzenlenen tema
   const U = new URL(req.url), sayfa = SAYFA_AD.includes(U.searchParams.get('sayfa')) ? U.searchParams.get('sayfa') : 'ana', yol = SAYFA_YOL[sayfa], alt = m[1] || '';
   const tem = (x) => sayfa === 'genel' ? genelTemizle(x) : temizle(x, sayfa), bos = () => sayfa === 'genel' ? { surum: 1, tur: 'genel' } : VARSAYILAN();
-  const yayin = async () => (await env.SIPARIS.get(KY(sayfa), 'json')) || null;
-  const taslak = async () => (await env.SIPARIS.get(KT(sayfa), 'json')) || (await yayin()) || bos();
-  const gecmis = async () => (await env.SIPARIS.get(KG(sayfa), 'json')) || [];
+  const yayin = async () => (await env.SIPARIS.get(KY(sayfa, ns), 'json')) || null;
+  const taslak = async () => (await env.SIPARIS.get(KT(sayfa, ns), 'json')) || (await yayin()) || bos();
+  const gecmis = async () => (await env.SIPARIS.get(KG(sayfa, ns), 'json')) || [];
   const gov = async (b) => { try { return await req.json(); } catch (e) { return b; } };
   const yaz = async (k, v) => env.SIPARIS.put(k, JSON.stringify(v));
   if (!alt && req.method === 'GET') {
     const html = opt.html ? opt.html(yol) : null;
     const t = tem(await taslak()), y = await yayin(), G = await gecmis();
-    const d = { sayfa, taslak: t, yayinda: !!y, degisti: JSON.stringify(t) !== JSON.stringify(y ? tem(y) : bos()), gecmis: G.map((x, i) => ({ i, t: x.t, not: x.not || '', blok: (x.tema.bloklar || []).length })), turler: BLOK_TUR };
+    const d = { sayfa, tema: ns, taslak: t, yayinda: !!y, degisti: JSON.stringify(t) !== JSON.stringify(y ? tem(y) : bos()), gecmis: G.map((x, i) => ({ i, t: x.t, not: x.not || '', blok: (x.tema.bloklar || []).length })), turler: BLOK_TUR };
     if (sayfa === 'genel') d.yapi = html ? genelYapi(html) : {};
     else { const R = html ? ayristir(html) : null; d.yapi = R ? R.parcalar.map((x) => ({ id: x.id, ad: x.ad, alanlar: sayfa === 'ana' ? alanlarDisa(x.html) : [] })) : []; if (sayfa !== 'ana' && html) d.sabit = sabitlerDisa(html, sayfa);
       if (sayfa === 'urun' && html) { const i = html.indexOf('<div class="minis">'); d.minis = i >= 0 ? [...html.slice(i, ogeSonu(html, i)).matchAll(/<div><b>([^<]*)<\/b>\s*([^<]*)<\/div>/g)].map((m) => ({ b: duzMetin(m[1]), t: duzMetin(m[2]) })) : []; } }
@@ -631,17 +634,17 @@ export async function temaApi(req, env, p, j, opt = {}) {
       d.kategoriler = [...K].map(([v, ad]) => ({ v, ad })); }
     return j({ data: d });
   }
-  if (!alt && req.method === 'PUT') { const b = await gov({}); const t = tem(b.data || b); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); }
+  if (!alt && req.method === 'PUT') { const b = await gov({}); const t = tem(b.data || b); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa, ns), t); return j({ data: t }); }
   if (alt === 'publish' && req.method === 'POST') {
     const t = tem(await taslak()), y = await yayin(), G = await gecmis(), b = await gov({});
     if (y) G.unshift({ t: y.yayin || y.guncelleme || new Date().toISOString(), not: y.not || '', tema: y });
     t.yayin = new Date().toISOString(); if (b && b.not) t.not = metin(b.not, 80);
-    await yaz(KY(sayfa), t); await yaz(KG(sayfa), G.slice(0, 10)); await env.SIPARIS.delete(KT(sayfa)); C = {}; CT = {};
+    await yaz(KY(sayfa, ns), t); await yaz(KG(sayfa, ns), G.slice(0, 10)); await env.SIPARIS.delete(KT(sayfa, ns)); C = {}; CT = {};
     return j({ data: { ok: true, yayin: t.yayin } });
   }
-  if (alt === 'discard' && req.method === 'POST') { await env.SIPARIS.delete(KT(sayfa)); return j({ data: { ok: true } }); }
-  if (alt === 'reset' && req.method === 'POST') { const t = bos(); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); } // taslak = bugünkü özgün sayfa (yayınlamadan önce görülür)
-  if (alt === 'restore' && req.method === 'POST') { const b = await gov({}), G = await gecmis(), x = G[sayi(b.i, 0, 9, -1)]; if (!x) return j({ hata: 'Sürüm bulunamadı.' }, 404); const t = tem(x.tema); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa), t); return j({ data: t }); }
+  if (alt === 'discard' && req.method === 'POST') { await env.SIPARIS.delete(KT(sayfa, ns)); return j({ data: { ok: true } }); }
+  if (alt === 'reset' && req.method === 'POST') { const t = bos(); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa, ns), t); return j({ data: t }); } // taslak = bugünkü özgün sayfa (yayınlamadan önce görülür)
+  if (alt === 'restore' && req.method === 'POST') { const b = await gov({}), G = await gecmis(), x = G[sayi(b.i, 0, 9, -1)]; if (!x) return j({ hata: 'Sürüm bulunamadı.' }, 404); const t = tem(x.tema); t.guncelleme = new Date().toISOString(); await yaz(KT(sayfa, ns), t); return j({ data: t }); }
   if (alt === 'products' && req.method === 'GET') { // ürün seçici: ad/adres araması
     const BASE = opt.BASE || { urun: {} }, K = await katalogOku(env), q = (U.searchParams.get('q') || '').toLocaleLowerCase('tr').trim(), sl = (U.searchParams.get('s') || '').split(',').filter(Boolean).slice(0, 40);
     const L = sl.length ? sl : [...new Set([...Object.keys(BASE.urun || {}), ...Object.keys(K).filter((s) => K[s] && K[s].yeni)])];

@@ -290,6 +290,16 @@ const thTl = (n) => (+n || 0).toLocaleString('tr-TR', { style: 'currency', curre
 const thKabuk = (ic) => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ödeme · ${MAGAZA}</title><style>body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f3;color:#17201a}main{max-width:480px;margin:0 auto;padding:28px 16px 60px}.k{background:#fff;border:1px solid #e2e6e3;border-radius:16px;padding:22px}h1{font-size:21px;margin:0 0 6px}.alt{color:#5b6660;margin:0 0 16px;font-size:14px}.t{font-size:32px;font-weight:800;margin:6px 0 18px;font-variant-numeric:tabular-nums}.a{background:#f6f8f6;border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:14px;white-space:pre-line}button{width:100%;height:52px;border:0;border-radius:12px;background:#1f6b3a;color:#fff;font-weight:700;font-size:16px;cursor:pointer}button:disabled{opacity:.6}.h{color:#b42318;font-size:14px;margin-top:10px}.g{display:flex;gap:6px;align-items:center;color:#5b6660;font-size:12.5px;margin-top:14px}.ok{background:#ecfdf3;border:1px solid #abefc6;color:#067647;border-radius:12px;padding:14px}.mg{font-weight:700;color:#1f6b3a;margin:0 0 14px;font-size:17px}</style></head><body><main><p class="mg">${MAGAZA}</p><div class="k">${ic}</div></main></body></html>`;
 const thHd = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
 export async function tahsilatLinki(env, id, origin) { return (origin || SITE) + '/tahsil/' + id + '/' + (await thAnahtar(env, id)); }
+// Başka modüllerin (Fiyat teklifleri) serbest tutarlı tahsilat linki oluşturması; kayıt biçimi /collections ile aynı. { id, url } ya da { hata }
+export async function tahsilatOlustur(env, { tutar, aciklama = '', ad = '', eposta = '', tel = '', ref = null }, origin) {
+  tutar = Math.round((+tutar || 0) * 100) / 100; if (!(tutar >= 1 && tutar <= 1000000)) return { hata: 'Tutar 1 TL ile 1.000.000 TL arasında olmalı.' };
+  if (!kartAcik(await posAyar(env))) return { hata: 'Kartla ödeme kapalı (Ayarlar › Ödeme › sanal POS).' };
+  const id = (+(await env.SIPARIS.get('tahsilat-say')) || 1000) + 1; await env.SIPARIS.put('tahsilat-say', String(id));
+  const t = new Date().toISOString(), x = { id, tutar, aciklama: temiz(aciklama).slice(0, 500), ad: temiz(ad).slice(0, 120), eposta: temiz(eposta).slice(0, 160), tel: temiz(tel).slice(0, 20), durum: 'bekliyor', t, ref: ref || undefined, gecmis: [{ t, m: 'Oluşturuldu' + (ref ? ' (' + temiz(ref).slice(0, 60) + ')' : '') }] };
+  await env.SIPARIS.put('tahsilat:' + id, JSON.stringify(x)); const L = (await env.SIPARIS.get('tahsilat-liste', 'json')) || []; L.unshift(id); await env.SIPARIS.put('tahsilat-liste', JSON.stringify(L.slice(0, 1000)));
+  return { id, url: await tahsilatLinki(env, id, origin) };
+}
+export async function tahsilatDurum(env, id) { const x = id ? await env.SIPARIS.get('tahsilat:' + id, 'json') : null; return x ? x.durum : null; }
 
 export async function tahsilatIstek(req, env, p, j) {
   let m = p.match(/^\/tahsil\/(\d{3,9})\/([a-f0-9]{24})$/);

@@ -138,24 +138,42 @@ export async function baskiHesapla(env, anahtar, secim, b) {
   const A = await baskiAyar(env); if (!ozAcik(A, 'yapilandirici')) return { hata: 'Baskı siparişi şu an alınamıyor; ürünü sepetten çıkarıp yeniden ekleyin.' };
   if (!b) return { hata: 'Ürün satışta değil.' };
   const slug = String(anahtar).split('~')[0].split('|')[0], sab = (await sablonlar(env))[slug]; if (!sab) return { hata: 'Kişiselleştirilmiş ürünün seçimleri bulunamadı; ürünü sepete yeniden ekleyin.' };
-  const s = (secim && secim.baski) || secim || {}, r = baskiFiyat(sab, A, s); if (r.hata) return r;
+  const oran = await baskiOran(env, sab); if (sab.doviz && !oran) return { hata: 'Ürünün kur bilgisi şu an alınamıyor; lütfen biraz sonra tekrar deneyin.' };
+  const s = (secim && secim.baski) || secim || {}, r = baskiFiyat(sab, A, s, oran || 1); if (r.hata) return r;
   const dosyaVar = ozAcik(A, 'dosya') && sab.dosya !== 'yok', ids = dosyaVar ? [...new Set((Array.isArray(s.dosyalar) ? s.dosyalar : []).map((x) => String(x && x.id || x)).filter((x) => /^[a-f0-9]{32}$/.test(x)))].slice(0, 10) : [];
-  const dosyalar = []; for (const id of ids) { const m = await env.SIPARIS.get('baski-dosya-m:' + id, 'json'); if (m) dosyalar.push({ id, ad: m.ad, boyut: m.boyut }); }
-  if (dosyaVar && sab.dosya === 'zorunlu' && !dosyalar.length) return { hata: 'Baskı dosyanızı yükleyin.' };
-  const sonra = dosyaVar && !dosyalar.length;
+  const dosyalar = []; for (const id of ids) { const m = await env.SIPARIS.get('baski-dosya-m:' + id, 'json'); if (m) dosyalar.push({ id, ad: m.ad, boyut: m.boyut, uyari: baskiDosyaUyari(m.olcum, r.olcu) }); }
+  // Tasarım hizmeti istenirse müşteri dosyası beklenmez (logo / örnek isteğe bağlı); "önce ödeme" akışında dosya ödemeden sonra iş sayfasından gelir
+  const gerek = dosyaVar && !r.tasarim, onceOdeme = sab.akis === 'once_odeme';
+  if (gerek && !onceOdeme && sab.dosya === 'zorunlu' && !dosyalar.length) return { hata: 'Baskı dosyanızı yükleyin.' };
+  const sonra = gerek && !dosyalar.length;
   const satir = r.satir.map((x) => ({ baslik: x.baslik, deger: x.deger, fiyat: x.fiyat }));
-  if (dosyalar.length) satir.push({ baslik: 'Dosya', deger: dosyalar.map((d) => d.ad).join(', ').slice(0, 300), fiyat: 0 }); else if (sonra) satir.push({ baslik: 'Dosya', deger: 'Sonra gönderilecek', fiyat: 0 });
-  const sure = r.acil ? +A.acil_gun || 1 : sab.sure_gun ?? A.sure_gun;
+  if (dosyalar.length) satir.push({ baslik: 'Dosya', deger: dosyalar.map((d) => d.ad).join(', ').slice(0, 300), fiyat: 0 }); else if (sonra) satir.push({ baslik: 'Dosya', deger: onceOdeme ? 'Ödemeden sonra yüklenecek' : 'Sonra gönderilecek', fiyat: 0 });
+  const sure = r.acil ? +A.acil_gun || 1 : r.gun != null ? r.gun : sab.sure_gun ?? A.sure_gun;
   return { toplam: r.toplam, ek: yuv(r.toplam - b.price), ozet: r.ozet, satir,
-    baski: { slug, mod: sab.mod, adet: r.qty, en: sab.mod === 'm2' ? yuv(sayi(s.en)) : undefined, boy: sab.mod === 'm2' ? yuv(sayi(s.boy)) : undefined, secim: r.secim, acil: r.acil, not: r.not, dosyalar, dosya_gerek: dosyaVar, dosya_sonra: sonra, toplam: r.toplam, sure_gun: sure } };
+    baski: { slug, mod: sab.mod, adet: r.qty, en: sab.mod === 'm2' ? yuv(sayi(s.en)) : undefined, boy: sab.mod === 'm2' ? yuv(sayi(s.boy)) : undefined, secim: r.secim, acil: r.acil, not: r.not, dosyalar, dosya_gerek: gerek, dosya_sonra: sonra, toplam: r.toplam, sure_gun: sure,
+      tasarim: r.tasarim || undefined, akis: sab.akis || 'sepette', olcu: r.olcu || undefined, uyarilar: r.uyarilar && r.uyarilar.length ? r.uyarilar : undefined, doviz: sab.doviz ? { kod: sab.doviz, oran } : undefined } };
 }
+// Bir kalemin dosyası tamam mı (sepette yüklenen, iş sayfasından o kaleme ya da kalem belirtmeden eklenen)
+const kalemTamam = (o, x, i) => !x.baski.dosya_gerek || (x.baski.dosyalar || []).length || (o.baski.ek_dosyalar || []).some((d) => d.kalem == null || d.kalem === i);
 // Sipariş KV'ye yazılmadan hemen önce (siparis-api.js): iş kaydı ve dizin
 export async function baskiSiparis(env, kayit) {
   const B = (kayit.kalemler || []).filter((x) => x.baski); if (!B.length) return;
-  const A = await baskiAyar(env), eksik = B.some((x) => x.baski.dosya_gerek && !x.baski.dosyalar.length), t = new Date().toISOString();
+  const A = await baskiAyar(env), eksik = B.some((x) => x.baski.dosya_gerek && !x.baski.dosyalar.length), t = new Date().toISOString(), tasarim = B.some((x) => x.baski.tasarim);
   const durum = eksik ? 'dosya_bekleniyor' : ozAcik(A, 'prova') ? 'prova_hazirlaniyor' : 'onaylandi', sure = Math.max(...B.map((x) => +x.baski.sure_gun || 0));
-  kayit.baski = { durum, token: hex(16), provalar: [], revizeler: [], onay: null, ek_dosyalar: [], teslim: isGunu(sure, A.tatil), gecmis: [{ t, m: 'İş oluşturuldu: ' + DURUM[durum] }] };
+  kayit.baski = { durum, token: hex(16), provalar: [], revizeler: [], onay: null, ek_dosyalar: [], teslim: baskiTeslim(sure, A.tatil, A.kesim_saat), tasarim: tasarim || undefined, gecmis: [{ t, m: 'İş oluşturuldu: ' + DURUM[durum] + (tasarim ? ' · tasarım hizmeti istendi' : '') }] };
   const L = (await env.SIPARIS.get('baski-isler', 'json')) || []; if (!L.includes(kayit.no)) { L.unshift(kayit.no); await env.SIPARIS.put('baski-isler', JSON.stringify(L.slice(0, 3000))); }
+}
+// Zamanlanmış görev (saatlik): dosyası gelmeyen işlere hatırlatma (24 ve 72 saat). İşlem e-postasıdır; en çok 2 kez, iptal/ödenmemiş işe gitmez.
+export async function baskiHatirlat(env, simdi = Date.now()) {
+  const A = await baskiAyar(env, true); if (!ozAcik(A, 'dosya') || A.hatirlatma === false) return 0;
+  const L = ((await env.SIPARIS.get('baski-isler', 'json')) || []).slice(0, 400); let n = 0;
+  for (const no of L) { if (n >= 20) break; const k = 'siparis:' + no, o = await env.SIPARIS.get(k, 'json'); if (!o || !o.baski || o.baski.durum !== 'dosya_bekleniyor') continue;
+    if (['iptal', 'iade', 'odeme_bekleniyor'].includes(o.durum)) continue; const B = o.baski, sayac = +B.hatirlatma || 0; if (sayac >= 2) continue;
+    const gecen = (simdi - Date.parse(B.gecmis && B.gecmis[0] ? B.gecmis[0].t : o.tarih)) / 3600e3; if (gecen < (sayac ? 72 : 24)) continue;
+    const r = await musteriyeYaz(env, o, 'Baskı dosyanızı bekliyoruz (#' + o.no + ')', `<h1 style="font-size:21px;margin:0 0 10px">Baskı dosyanızı bekliyoruz</h1><p style="margin:0 0 6px">Merhaba ${ad1(o)},</p><p style="margin:0 0 10px">#${o.no} numaralı siparişinizin üretimine başlayabilmemiz için baskı dosyanız gerekiyor. Dosyanızı aşağıdaki bağlantıdan birkaç dakikada yükleyebilirsiniz; tahmini kargo tarihi dosyanız onaylandıktan sonra kesinleşir.</p><ul style="margin:0 0 10px;padding-left:18px">${isOzet(o)}</ul>${epostaDugme(isLinki(o), 'Dosyamı yükle')}<p style="margin:12px 0 0;font-size:13px;color:#4a5560">Dosyanız hazır değilse bu e-postayı yanıtlayarak bize yazabilirsiniz.</p>`);
+    B.hatirlatma = sayac + 1; B.gecmis.push({ t: new Date(simdi).toISOString(), m: 'Dosya hatırlatması gönderildi (' + B.hatirlatma + '. kez)' + (r && r.ok ? '' : ' (gönderilemedi)') });
+    await env.SIPARIS.put(k, JSON.stringify(o)); n++; }
+  return n;
 }
 
 // ---------- E-posta ----------
@@ -173,7 +191,9 @@ export async function baskiKatman(env, p, slug) {
     if (p === '/tohumexpress-hesabim.html') return ozAcik(A, 'tekrar') ? '<script src="/baski.js" defer></script>' : '';
     if (p !== '/tohumexpress-urun.html' || !slug) return '';
     const sab = (await sablonlar(env))[slug]; if (!sab && !ozAcik(A, 'teklif')) return '';
-    const V = { s: slug, sab: sab && ozAcik(A, 'yapilandirici') ? sab : null, o: A.ozellik, acil_yuzde: A.acil_yuzde, acil_gun: A.acil_gun, sure: A.sure_gun, tatil: A.tatil, max: Math.min(20, +A.dosya_max_mb || 20), tasma: A.tasma_notu, tb: A.teklif_baslik };
+    const oran = sab ? await baskiOran(env, sab) : 1;
+    const V = { s: slug, sab: sab && ozAcik(A, 'yapilandirici') ? sab : null, o: A.ozellik, acil_yuzde: A.acil_yuzde, acil_gun: A.acil_gun, sure: A.sure_gun, tatil: A.tatil, max: Math.min(20, +A.dosya_max_mb || 20), tasma: A.tasma_notu, tb: A.teklif_baslik,
+      kesim: A.kesim_saat, kdv: { g: A.kdv_gosterim === 'haric' ? 'haric' : 'dahil', anahtar: !!A.kdv_anahtar, oran: sab && sab.kdv != null ? sab.kdv : +A.kdv_orani || 0 }, oran: oran || 0 };
     if (!V.sab && !ozAcik(A, 'teklif')) return '';
     return '<script>window.TE_BASKI=' + JSON.stringify(V).replace(/</g, '\\u003c') + ';</script><script src="/baski.js" defer></script>';
   } catch (e) { return ''; }
@@ -190,9 +210,22 @@ async function dosyaYukle(req, env, kaynak, max) {
   if ((uz === 'jpg' || uz === 'jpeg') && !(b[0] === 0xff && b[1] === 0xd8)) return { hata: 'Dosya geçerli bir JPG değil.', s: 422 };
   if (uz === 'zip' && !(b[0] === 0x50 && b[1] === 0x4b)) return { hata: 'Dosya geçerli bir ZIP değil.', s: 422 };
   const id = hex(16), tip = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webp: 'image/webp', zip: 'application/zip', tif: 'image/tiff', tiff: 'image/tiff' }[uz] || 'application/octet-stream';
-  const m = { ad, boyut: buf.byteLength, tip, t: new Date().toISOString(), kaynak };
+  const olcum = dosyaOlcum(new Uint8Array(buf), uz), m = { ad, boyut: buf.byteLength, tip, t: new Date().toISOString(), kaynak, olcum: olcum || undefined };
   await env.SIPARIS.put('baski-dosya:' + id, buf, { expirationTtl: 400 * 86400, metadata: { ad, tip } }); await env.SIPARIS.put('baski-dosya-m:' + id, JSON.stringify(m), { expirationTtl: 400 * 86400 });
-  return { id, ad, boyut: buf.byteLength, tip };
+  return { id, ad, boyut: buf.byteLength, tip, olcum };
+}
+// Abartısız ön kontrol: görselde piksel ve renk modu, PDF'te ilk sayfa ölçüsü (MediaBox, mm) ve sayfa sayısı. Düzeltme yapılmaz, yalnız uyarı üretilir.
+export function dosyaOlcum(b, uz) {
+  try {
+    if (uz === 'png' && b.length > 24) return { px: [(b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19]) >>> 0, (b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23]) >>> 0], renk: 'RGB' };
+    if (uz === 'jpg' || uz === 'jpeg') { let i = 2; while (i + 9 < b.length && i < 2e6) { if (b[i] !== 0xff) { i++; continue; } const mk = b[i + 1], ln = b[i + 2] << 8 | b[i + 3];
+        if (mk >= 0xc0 && mk <= 0xcf && mk !== 0xc4 && mk !== 0xc8 && mk !== 0xcc) return { px: [b[i + 7] << 8 | b[i + 8], b[i + 5] << 8 | b[i + 6]], renk: b[i + 9] === 4 ? 'CMYK' : b[i + 9] === 1 ? 'GRİ' : 'RGB' };
+        if (mk === 0xd8 || (mk >= 0xd0 && mk <= 0xd7)) { i += 2; continue; } i += 2 + ln; } return null; }
+    if (uz === 'pdf') { const t = new TextDecoder('latin1').decode(b.subarray(0, Math.min(b.length, 4e6)));
+      const m = t.match(/\/MediaBox\s*\[\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\]/), sy = (t.match(/\/Type\s*\/Page(?!s)/g) || []).length;
+      const o = {}; if (m) { const w = Math.abs(+m[3] - +m[1]), h = Math.abs(+m[4] - +m[2]); if (w > 0 && h > 0) o.mm = [Math.round(w * 25.4 / 72 * 10) / 10, Math.round(h * 25.4 / 72 * 10) / 10]; } if (sy) o.sayfa = sy; return Object.keys(o).length ? o : null; }
+  } catch (e) {}
+  return null;
 }
 async function dosyaGonder(env, id, indir) {
   if (!/^[a-f0-9]{32}$/.test(id || '')) return new Response('Bulunamadı', { status: 404 });
@@ -201,7 +234,7 @@ async function dosyaGonder(env, id, indir) {
   return new Response(r.value, { headers: { 'Content-Type': tip, 'Content-Disposition': (gor ? 'inline' : 'attachment') + "; filename*=UTF-8''" + encodeURIComponent(md.ad || 'dosya'), 'Cache-Control': 'private, max-age=0', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox" } });
 }
 const isDisa = (o, A) => ({ no: o.no, tarih: o.tarih, durum: o.baski.durum, durum_ad: DURUM[o.baski.durum] || o.baski.durum, siparis_durum: o.durum, teslim: o.baski.teslim,
-  kalemler: (o.kalemler || []).filter((x) => x.baski).map((x) => ({ ad: x.ad, adet: x.adet, satir: x.kisisel || [], dosyalar: x.baski.dosyalar || [] })), ek_dosyalar: o.baski.ek_dosyalar || [],
+  kalemler: (o.kalemler || []).filter((x) => x.baski).map((x, i) => ({ i, ad: x.ad, adet: x.adet, satir: x.kisisel || [], dosyalar: x.baski.dosyalar || [], dosya_gerek: !!x.baski.dosya_gerek, tamam: !!kalemTamam(o, x, i), tasarim: !!x.baski.tasarim, uyarilar: x.baski.uyarilar || [] })), ek_dosyalar: o.baski.ek_dosyalar || [], tasarim: !!o.baski.tasarim,
   provalar: (o.baski.provalar || []).map((p) => ({ id: p.dosya, ad: p.ad, not: p.not, t: p.t })), revizeler: o.baski.revizeler || [], onay: o.baski.onay ? { t: o.baski.onay.t, ad: o.baski.onay.ad } : null,
   prova_acik: ozAcik(A, 'prova'), dosya_acik: ozAcik(A, 'dosya'), prova_metni: A.prova_metni, tasma: A.tasma_notu, max: Math.min(20, +A.dosya_max_mb || 20) });
 async function isBul(env, no, token) { const n = String(no).replace(/\D/g, ''), o = n ? await env.SIPARIS.get('siparis:' + n, 'json') : null; if (!o || !o.baski || !token || o.baski.token !== String(token)) return null; return o; }
@@ -219,7 +252,8 @@ export async function baskiPublic(req, env, p, j, url, BASE, katalog) {
   if (p === '/api/baski/fiyat' && req.method === 'POST') { if (!ozAcik(A, 'yapilandirici')) return kapali(); let v; try { v = JSON.parse((await req.text()).slice(0, 8000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const an = metin(v.anahtar, 200).split('~')[0], slug = an.split('|')[0], sab = (await sablonlar(env))[slug]; if (!sab) return j({ hata: 'Bu ürün için baskı seçenekleri tanımlı değil.' }, 404);
     const K = await katalog(), b = birimFiyat(an, BASE, K); if (!b || !b.aktif) return j({ hata: 'Ürün satışta değil.' }, 409);
-    const r = baskiFiyat(sab, A, (v.secim && v.secim.baski) || v.secim || {}); if (r.hata) return j({ hata: r.hata }, 422); return j({ data: { toplam: r.toplam, taban: b.price, ozet: r.ozet, birim: r.birim } }); }
+    const oran = await baskiOran(env, sab); if (sab.doviz && !oran) return j({ hata: 'Kur bilgisi şu an alınamıyor.' }, 503);
+    const r = baskiFiyat(sab, A, (v.secim && v.secim.baski) || v.secim || {}, oran || 1); if (r.hata) return j({ hata: r.hata }, 422); return j({ data: { toplam: r.toplam, taban: b.price, ozet: r.ozet, birim: r.birim } }); }
   if (p === '/api/baski/teklif' && req.method === 'POST') { if (!ozAcik(A, 'teklif')) return kapali(); let v; try { v = JSON.parse((await req.text()).slice(0, 10000)); } catch (e) { return j({ hata: 'biçim' }, 400); } if (v.web) return j({ ok: true });
     const x = { id: kimlik(), ad: metin(v.ad, 80), eposta: metin(v.eposta, 160).toLowerCase(), tel: metin(v.tel, 20).replace(/[^\d+]/g, ''), firma: metin(v.firma, 120), urun: metin(v.urun, 160), adet: metin(v.adet, 40), olcu: metin(v.olcu, 80), tarih: metin(v.tarih, 20), aciklama: metinCok(v.aciklama, 2000).trim(), dosyalar: [], t: new Date().toISOString(), durum: 'yeni' };
     if (x.ad.length < 3) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422); if (!EPOSTA.test(x.eposta)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
@@ -249,9 +283,13 @@ export async function baskiPublic(req, env, p, j, url, BASE, katalog) {
     const B = o.baski, t = new Date().toISOString(), son = ['onaylandi', 'baskida', 'tamamlandi', 'iptal'].includes(B.durum);
     if (o.durum === 'iptal' || o.durum === 'iade') return j({ hata: 'Bu sipariş iptal edilmiş.' }, 409);
     if (v.islem === 'dosya') { if (!ozAcik(A, 'dosya')) return kapali(); if (son) return j({ hata: 'İş onaylandıktan sonra dosya eklenemez; bizimle iletişime geçin.' }, 409);
-      let n = 0; for (const id of (Array.isArray(v.dosyalar) ? v.dosyalar : []).slice(0, 10)) { const s = String(id && id.id || id); if (!/^[a-f0-9]{32}$/.test(s) || (B.ek_dosyalar || []).some((x) => x.id === s)) continue; const md = await env.SIPARIS.get('baski-dosya-m:' + s, 'json'); if (md) { (B.ek_dosyalar = B.ek_dosyalar || []).push({ id: s, ad: md.ad, boyut: md.boyut, t }); n++; } }
+      const BK = (o.kalemler || []).filter((x) => x.baski), ki = v.kalem === '' || v.kalem == null ? null : Math.round(sayi(v.kalem));
+      if (ki != null && !(ki >= 0 && ki < BK.length)) return j({ hata: 'Ürün bulunamadı.' }, 422);
+      let n = 0; for (const id of (Array.isArray(v.dosyalar) ? v.dosyalar : []).slice(0, 10)) { const s = String(id && id.id || id); if (!/^[a-f0-9]{32}$/.test(s) || (B.ek_dosyalar || []).some((x) => x.id === s)) continue; const md = await env.SIPARIS.get('baski-dosya-m:' + s, 'json');
+        if (md) { const ol = ki != null ? BK[ki].baski.olcu : BK.length === 1 ? BK[0].baski.olcu : null; (B.ek_dosyalar = B.ek_dosyalar || []).push({ id: s, ad: md.ad, boyut: md.boyut, t, kalem: ki ?? undefined, uyari: baskiDosyaUyari(md.olcum, ol) }); n++; } }
       if (!n) return j({ hata: 'Önce dosya yükleyin.' }, 422);
-      B.gecmis.push({ t, m: 'Müşteri ' + n + ' dosya ekledi' }); if (B.durum === 'dosya_bekleniyor') { B.durum = ozAcik(A, 'prova') ? 'prova_hazirlaniyor' : 'onaylandi'; B.gecmis.push({ t, m: 'Durum: ' + DURUM[B.durum] }); }
+      B.gecmis.push({ t, m: 'Müşteri ' + n + ' dosya ekledi' + (ki != null ? ' (' + String(BK[ki].ad).slice(0, 60) + ')' : '') });
+      if (B.durum === 'dosya_bekleniyor' && BK.every((x, i) => kalemTamam(o, x, i))) { B.durum = ozAcik(A, 'prova') ? 'prova_hazirlaniyor' : 'onaylandi'; B.gecmis.push({ t, m: 'Durum: ' + DURUM[B.durum] }); }
       await env.SIPARIS.put('siparis:' + o.no, JSON.stringify(o));
       await magazayaYaz(env, 'Baskı dosyası geldi (#' + o.no + ')', `<h1 style="font-size:21px;margin:0 0 10px">Baskı dosyası yüklendi</h1><p style="margin:0">#${o.no} numaralı siparişe müşteri ${n} dosya ekledi.</p>${epostaDugme(SITE + '/yonetim#baski/is/' + o.no, 'İşi aç')}`);
       return j({ data: isDisa(o, A) }); }
@@ -272,7 +310,7 @@ export async function baskiPanel(req, env, p, j, BASE, katalog) {
   const A = await baskiAyar(env, true); let v = {};
   if (['POST', 'PUT', 'PATCH'].includes(req.method) && p !== '/apps/print/files') { try { const t = await req.text(); v = t ? JSON.parse(t) : {}; } catch (e) { return j({ hata: 'biçim' }, 400); } }
   if (p === '/apps/print' && req.method === 'GET') { const S = await sablonlar(env), K = await katalog();
-    return j({ data: { ayar: A, tanim: BASKI_TANIM, sablonlar: Object.entries(S).map(([slug, s]) => ({ slug, ad: (urunDisa(slug, BASE, K) || {}).name || slug, sablon: s })), hazir: Object.fromEntries(Object.entries(HAZIR).map(([k, x]) => [k, x.ad])), durumlar: DURUM } }); }
+    return j({ data: { ayar: A, tanim: BASKI_TANIM, sablonlar: Object.entries(S).map(([slug, s]) => ({ slug, ad: (urunDisa(slug, BASE, K) || {}).name || slug, sablon: s, fiyatsiz: fiyatsizlar(s).length })), hazir: hazirOzet(), durumlar: DURUM } }); }
   if (p === '/apps/print' && req.method === 'PUT') { const Y = { ...A, ozellik: { ...A.ozellik } };
     if (v.aktif !== undefined) { Y.aktif = !!v.aktif; if (Y.aktif && !Y.kurulu) Y.kurulu = new Date().toISOString(); }
     if (v.ozellik) for (const k of Object.keys(VARS.ozellik)) if (v.ozellik[k] !== undefined) Y.ozellik[k] = !!v.ozellik[k];
@@ -282,14 +320,19 @@ export async function baskiPanel(req, env, p, j, BASE, katalog) {
     if (v.dosya_max_mb !== undefined) Y.dosya_max_mb = Math.max(1, Math.min(20, Math.round(sayi(v.dosya_max_mb))));
     if (v.tatil !== undefined) Y.tatil = String(Array.isArray(v.tatil) ? v.tatil.join(' ') : v.tatil).match(/\d{4}-\d{2}-\d{2}/g) || [];
     for (const [k, n] of [['prova_metni', 600], ['tasma_notu', 400], ['teklif_baslik', 80], ['teklif_metni', 400]]) if (v[k] !== undefined) Y[k] = metinCok(v[k], n).trim() || VARS[k];
-    const { aktif, kurulu, ozellik, sure_gun, acil_yuzde, acil_gun, dosya_max_mb, tatil, prova_metni, tasma_notu, teklif_baslik, teklif_metni } = Y;
-    await env.SIPARIS.put('app:baski', JSON.stringify({ aktif, kurulu, ozellik, sure_gun, acil_yuzde, acil_gun, dosya_max_mb, tatil, prova_metni, tasma_notu, teklif_baslik, teklif_metni })); return j({ data: await baskiAyar(env, true) }); }
+    if (v.kesim_saat !== undefined) Y.kesim_saat = v.kesim_saat === '' || v.kesim_saat == null ? null : Math.max(0, Math.min(23.99, sayi(v.kesim_saat)));
+    if (v.kdv_gosterim !== undefined) Y.kdv_gosterim = v.kdv_gosterim === 'haric' ? 'haric' : 'dahil';
+    if (v.kdv_anahtar !== undefined) Y.kdv_anahtar = !!v.kdv_anahtar; if (v.hatirlatma !== undefined) Y.hatirlatma = !!v.hatirlatma;
+    if (v.kdv_orani !== undefined) Y.kdv_orani = Math.max(0, Math.min(30, Math.round(sayi(v.kdv_orani))));
+    const { aktif, kurulu, ozellik, sure_gun, acil_yuzde, acil_gun, dosya_max_mb, tatil, prova_metni, tasma_notu, teklif_baslik, teklif_metni, kesim_saat, kdv_gosterim, kdv_anahtar, kdv_orani, hatirlatma } = Y;
+    await env.SIPARIS.put('app:baski', JSON.stringify({ aktif, kurulu, ozellik, sure_gun, acil_yuzde, acil_gun, dosya_max_mb, tatil, prova_metni, tasma_notu, teklif_baslik, teklif_metni, kesim_saat, kdv_gosterim, kdv_anahtar, kdv_orani, hatirlatma })); return j({ data: await baskiAyar(env, true) }); }
   if (p === '/apps/print/templates' && req.method === 'PUT') { const slug = metin(v.slug, 160); const K = await katalog(); if (!urunDisa(slug, BASE, K)) return j({ hata: 'Ürün bulunamadı.' }, 404);
-    const r = v.hazir ? (HAZIR[v.hazir] ? { s: sablonAl(HAZIR[v.hazir].s).s } : { hata: 'Hazır şablon bulunamadı.' }) : sablonAl(v.sablon || {}); if (r.hata) return j({ hata: r.hata }, 422);
-    const S = await sablonlar(env); S[slug] = r.s; await env.SIPARIS.put('baski-sablon', JSON.stringify(S)); return j({ data: { slug, sablon: r.s } }); }
+    const r = v.hazir ? (HAZIR[v.hazir] ? sablonAl(JSON.parse(JSON.stringify(HAZIR[v.hazir].s))) : { hata: 'Hazır şablon bulunamadı.' }) : sablonAl(v.sablon || {}); if (r.hata) return j({ hata: r.hata }, 422);
+    const S = await sablonlar(env); S[slug] = r.s; await env.SIPARIS.put('baski-sablon', JSON.stringify(S)); return j({ data: { slug, sablon: r.s, fiyatsiz: fiyatsizlar(r.s) } }); }
   let m = p.match(/^\/apps\/print\/templates\/([a-z0-9-]{2,160})$/);
   if (m && req.method === 'DELETE') { const S = await sablonlar(env); delete S[m[1]]; await env.SIPARIS.put('baski-sablon', JSON.stringify(S)); return j({ data: { silindi: true } }); }
-  if (p === '/apps/print/preview' && req.method === 'POST') { const r = sablonAl(v.sablon || {}); if (r.hata) return j({ hata: r.hata }, 422); const f = baskiFiyat(r.s, { ...A, aktif: true }, v.secim || {}); return f.hata ? j({ hata: f.hata }, 422) : j({ data: f }); }
+  if (p === '/apps/print/preview' && req.method === 'POST') { const r = sablonAl(v.sablon || {}); if (r.hata) return j({ hata: r.hata }, 422); const oran = await baskiOran(env, r.s); if (r.s.doviz && !oran) return j({ hata: 'Önizleme için ' + r.s.doviz + ' kuru yok: Kur endeksli fiyat uygulamasını açıp kuru çekin.' }, 422);
+    const f = baskiFiyat(r.s, { ...A, aktif: true }, v.secim || {}, oran || 1); return f.hata ? j({ hata: f.hata, fiyatsiz: f.fiyatsiz }, 422) : j({ data: { ...f, durum: baskiDurum(r.s, (v.secim || {}).secim || {}, true), oran } }); }
   if (p === '/apps/print/files' && req.method === 'POST') { const r = await dosyaYukle(req, env, 'magaza', 20); return r.hata ? j({ hata: r.hata }, r.s || 422) : j({ data: r }); }
   m = p.match(/^\/apps\/print\/files\/([a-f0-9]{32})$/); if (m && req.method === 'GET') return dosyaGonder(env, m[1], new URL(req.url).searchParams.get('indir') === '1');
   if (p === '/apps/print/jobs' && req.method === 'GET') { const L = ((await env.SIPARIS.get('baski-isler', 'json')) || []).slice(0, 300), out = [];
