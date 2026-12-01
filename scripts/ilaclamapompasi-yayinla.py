@@ -263,8 +263,14 @@ def hakkimizda(h):
     return h.replace(m.group(0), '<!--SAYFA-->' + metin + '<!--/SAYFA-->') if m and metin else h
 
 # ---------------------------------------------------------------- Worker
+def _matbaa():  # Tema havuzu: Matbaa ve Promosyon şablon seti (/~matbaa/…)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('matbaa_sablon', os.path.join(KOK, 'scripts', 'matbaa-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def worker_kodu(src):
     F = dosyalar()
+    F.update(_matbaa())
     KM = json.load(open(os.path.join(V, 'kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'kategori-metin.json')) else {}
     AM = json.load(open(os.path.join(V, 'alt-kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'alt-kategori-metin.json')) else {}
     yor = json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'yorumlar.json')) else {}

@@ -875,9 +875,15 @@ def kart_odeme(h, f):
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
 
+def _matbaa():  # Tema havuzu: Matbaa ve Promosyon şablon seti (/~matbaa/…)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('matbaa_sablon', os.path.join(KOK, 'scripts', 'matbaa-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def worker_kodu():
     U = urunler()
     F = dosyalar()
+    F.update(_matbaa())
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',

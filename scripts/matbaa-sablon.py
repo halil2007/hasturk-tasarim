@@ -146,6 +146,7 @@ def donustur(h, f):
         h = h.replace("KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas", "KK === 'ara' ? (QQ ? '“' + QQ + '” için sonuçlar' : 'Tüm ürünler') : bas")
         h = h.replace("(KK === 'ara' ? '“' + QQ + '” araması' : bas)", "(KK === 'ara' ? (QQ ? '“' + QQ + '” araması' : 'Tüm ürünler') : bas)")
     h = h.replace('</head>', STIL + '</head>', 1)
+    h = h.replace('return t.length>0&&t.every(', 'return t.every(')  # boş aramada tüm ürünler
     h = h.replace('placeholder="Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…"', 'placeholder="Ne bastırmak istersiniz? Kartvizit, sticker, afiş…"')
     h = h.replace('href="/kategori?k=pompa"', 'href="/kategori"')
     h = h.replace("'?q='+encodeURIComponent(v):'?k=sebze')", "'?q='+encodeURIComponent(v):'')")

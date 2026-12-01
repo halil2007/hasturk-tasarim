@@ -47,7 +47,7 @@ export async function havuzNs(env, req, F) {
 // Havuz teması sayfalarında marka ve alan adı yer tutucuları (yayın anında yazılmaz; her sitede o sitenin bilgisi)
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export function markaDoldur(h, url, m = {}) {
-  h = h.split('matbaa-alan.invalid').join(url.host);
+  h = h.split(' | matbaa-alan.invalid').join(' | Firma Adı').split('matbaa-alan.invalid').join(url.host);
   const ad = String(m.ad || m.magaza_adi || '').trim().slice(0, 60);
   if (ad) h = h.split('Firma Adı').join(esc(ad));
   if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo"><b data-marka>[^<]*<\/b><i>LOGO<\/i><\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
@@ -101,4 +101,57 @@ export async function havuzApi(req, env, p, j, opt = {}) {
     return j({ data: { kapandi } });
   }
   return j({ hata: 'bilinmeyen tema işlemi' }, 404);
+}
+
+// ---------- GEÇİCİ DEMO: /matbaa-demo ve /matbaa-demo/... (aktif temadan bağımsız, yalnız GET) ----------
+// Matbaa şablon setini örnek ürün yapılarıyla gösterir. Hiçbir KV yazılmaz; sipariş/ödeme/form gönderimi istemcide engellenir,
+// ödeme düğmesi yerine uyarı çıkar. Tüm sayfalar noindex. Kaldırmak için worker'daki tek satır silinir.
+const DEMO = '/matbaa-demo';
+const DEMO_SAYFA = { '': 'ana-sayfa', kategori: 'kategori', sepet: 'sepet', odeme: 'odeme', hesabim: 'hesabim', giris: 'giris', iletisim: 'iletisim', hakkimizda: 'hakkimizda',
+  blog: 'blog', 'teslimat-ve-iade': 'teslimat-ve-iade', 'mesafeli-satis-sozlesmesi': 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi': 'gizlilik-politikasi',
+  'on-bilgilendirme-formu': 'on-bilgilendirme-formu', 'teklif-iste': 'iletisim', urun: 'urun' };
+const DEMO_JS = `(function(){var D='${DEMO}';
+var ic=function(h){try{var u=new URL(h,location.href);if(u.origin!==location.origin)return null;var p=u.pathname;if(p===D||p.indexOf(D+'/')===0||/^\\/(g|api|tohumexpress-foto|urunbul)\\//.test(p)||/\\.(js|css|png|webp|jpg|svg|json|xml|txt|ico)$/.test(p))return null;return D+(p==='/'?'':p)+u.search+u.hash}catch(e){return null}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;var y=ic(a.getAttribute('href'));if(y){e.preventDefault();location.href=y}},true);
+document.addEventListener('submit',function(e){var f=e.target,m=(f.getAttribute('method')||'get').toLowerCase();if(m!=='get'){e.preventDefault();if(!f.querySelector('.mtDemoUy')){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — form gönderilmez.';f.appendChild(n)}return}var y=ic(f.getAttribute('action')||location.pathname);if(y){e.preventDefault();var q=new URLSearchParams(new FormData(f)).toString();location.href=y.split('?')[0]+(q?'?'+q:'')}},true);
+var of=window.fetch;window.fetch=function(u,o){var m=((o&&o.method)||'GET').toUpperCase(),s=String(u&&u.url||u);if(m==='GET'&&/\\/api\\/(teklif|popup|oyun|kampanya)/.test(s))return Promise.resolve(new Response('{"aktif":false}',{status:200,headers:{'Content-Type':'application/json'}}));if(m!=='GET'&&/\\/api\\//.test(s))return Promise.resolve(new Response(JSON.stringify({hata:'Demo — sipariş alınmaz, form gönderilmez.'}),{status:403,headers:{'Content-Type':'application/json'}}));return of.apply(this,arguments)};
+if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};
+addEventListener('DOMContentLoaded',function(){var b=document.getElementById('payBtn');if(b){var u=document.createElement('div');u.className='mtDemoUy';u.style.margin='0 0 14px';u.textContent='Demo — bu ödeme sayfası yalnız tasarımı gösterir; sipariş ve ödeme alınmaz.';var mm=document.querySelector('main')||document.body;mm.insertBefore(u,mm.firstChild)}if(b){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — sipariş alınmaz. Bu sayfa yalnız tasarımı göstermek içindir.';b.replaceWith(n)}
+document.querySelectorAll('.now2,.add2').forEach(function(x){if(x.classList.contains('now2'))x.style.display='none'})});
+})();`;
+const DEMO_CSS = '.mtDemoBant{position:sticky;top:0;z-index:60;background:#FF6B4A;color:#fff;text-align:center;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:7px 12px}'
+  + '.mtDemoUy{background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18;border-radius:12px;padding:14px 16px;font-weight:700;text-align:center;margin-top:12px}'
+  + '.card .pr{font-size:0!important}.card .pr>*{display:none!important}.card .pr::before{content:"Örnek ürün";font-size:13px;font-weight:700;color:#5B6678;background:#F2F5F9;border-radius:6px;padding:3px 8px}'
+  + '.buy .price{font-size:0!important}.buy .price>*{display:none!important}.buy .price::before{content:"Örnek ürün · fiyat bilgisi eklenecek";font-size:18px;font-weight:700;color:#5B6678}'
+  + '.stickybuy b{visibility:hidden}#waBtn,.ship,#ship{display:none!important}';
+export async function demoYanit(req, env, url, F, opt = {}) {
+  const yol = decodeURIComponent(url.pathname).replace(/\/+$/, '');
+  if (yol !== DEMO && !yol.startsWith(DEMO + '/')) return null;
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Demo: yalnız görüntüleme', { status: 405 });
+  const alt = yol.slice(DEMO.length + 1), ilk = alt.split('/')[0];
+  let sayfa = Object.hasOwn(DEMO_SAYFA, ilk) ? DEMO_SAYFA[ilk] : /^[a-z0-9-]{2,120}$/.test(ilk) ? 'urun' : null;
+  const f = sayfa && F['/~matbaa/tohumexpress-' + sayfa + '.html'];
+  const bas = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (!f) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo sayfası bulunamadı. <a href="' + DEMO + '">Demo ana sayfa</a></p>', { status: 404, headers: bas });
+  let h = f[2];
+  // örnek ürün yapıları (fiyat/görsel yok): sayfanın canlı katman biçiminde
+  let L = []; try { L = JSON.parse((F['/~matbaa/ornek-urunler.json'] || [])[2] || '[]'); } catch (e) {}
+  const yer = url.origin + '/tohumexpress-foto/mt-yer.webp', C = {};
+  for (const u of L) if (u && /^[a-z0-9-]{2,120}$/.test(u.slug || '')) C[u.slug] = { yeni: true, ad: String(u.ad || u.slug).slice(0, 140), marka: 'Örnek ürün', fiyat: 0, stok: 1, img: yer, kategori: 'pompa', // iç kategori anahtarı (şablonun tek ana kategorisi); görünen ad 'Baskı ürünleri'
+       aciklama: esc(String(u.kisa || '')).slice(0, 400) };
+  if (sayfa === 'urun') { const sl = String(ilk === 'urun' ? url.searchParams.get('u') || '' : ilk).split('|')[0]; if (!C[sl]) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo ürünü bulunamadı. <a href="' + DEMO + '/kategori">Örnek ürünler</a></p>', { status: 404, headers: bas }); }
+  h = h.replace(/<script>window\.CANLI=[\s\S]*?<\/script>/g, '');
+  // bağlantılar demo altında kalsın (sepet/ödeme dahil); varlık ve API yolları olduğu gibi
+  h = h.replace(/href="\/(?!matbaa-demo|g\/|api\/|tohumexpress-foto\/|urunbul\/|tv-|[A-Za-z0-9_.-]+\.(?:js|css|png|webp|jpg|svg|json|xml|txt|ico)")/g, 'href="' + DEMO + '/')
+       .replace(/href="tohumexpress-urun\.html\?u=/g, 'href="' + DEMO + '/urun?u=').replace(/href="tohumexpress-ana-sayfa\.html"/g, 'href="' + DEMO + '"').replace(/href="tohumexpress-([a-z-]+)\.html/g, 'href="' + DEMO + '/$1')
+       .replace(/(['"`])\/(kategori|sepet|odeme|hesabim|giris|iletisim|hakkimizda|blog|teklif-iste)(?=[?'"`#\/])/g, '$1' + DEMO + '/$2')
+       .replace(/location\.pathname/g, '__dp');
+  const DS = {}, MS = {}, MB = {}; for (const [k, v] of Object.entries(C)) { DS[k] = '<p>' + v.aciklama + '</p><p>Bu bir örnek üründür; ebat, malzeme, adet ve fiyat bilgileri mağaza tarafından eklenecektir.</p>'; MS[k] = v.aciklama; MB[k] = v.ad; }
+  const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+  h = h.replace('__YALL__', '{}').replace('__DESC__', js(DS)).replace('__METAB__', js(MB)).replace('__META__', js(MS));
+  h = markaDoldur(h, url, opt.magaza || {});
+  const ek = '<meta name="robots" content="noindex,nofollow"><script>var __dp=location.pathname.replace(/^\\/matbaa-demo(?=\\/|$)/,"")||"/";window.CANLI=' + JSON.stringify(C).replace(/</g, '\\u003c') + ';' + DEMO_JS + '</script><style>' + DEMO_CSS + '</style>';
+  h = h.replace(/<meta name="robots"[^>]*>/gi, '').replace('<head>', '<head>' + ek);
+  h = h.replace(/<body([^>]*)>/, '<body$1><div class="mtDemoBant">Matbaa ve Promosyon teması · tasarım önizlemesi (demo) — sipariş alınmaz</div>');
+  return new Response(req.method === 'HEAD' ? null : h, { headers: bas });
 }
