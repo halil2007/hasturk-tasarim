@@ -1139,7 +1139,15 @@ tr[data-o] .dsR{margin-left:6px}
 body.tmTam .side,body.tmTam .hbar,body.tmTam .mOrtu{display:none!important}
 body.tmTam #v-tema{position:fixed;inset:0;z-index:1000;background:#f4f6f8;overflow:auto;padding:12px 14px;margin:0}
 body.tmTam{overflow:hidden}
-</style><style>/* TEMA_PANEL2 */
+</style><style>/* TEMADUZEN_PANEL */
+body.tmTam #v-tema{display:flex;flex-direction:column;padding:10px 12px;overflow:hidden}
+body.tmTam #v-tema .tmE{flex:1 1 auto;min-height:0;height:100%;gap:10px}
+body.tmTam #v-tema .tmGv{grid-template-columns:292px minmax(0,1fr);grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-height:0;height:100%}
+body.tmTam #v-tema .tmSol{position:static;max-height:none;height:100%;min-height:0}
+body.tmTam #v-tema .tmCer{position:static;height:100%;min-height:0}
+@media(max-width:1280px){body.tmTam #v-tema .tmGv{grid-template-columns:268px minmax(0,1fr)}}
+@media(max-width:900px){body.tmTam #v-tema{overflow:auto}body.tmTam #v-tema .tmGv{grid-template-columns:minmax(0,1fr);height:auto}body.tmTam #v-tema .tmSol{height:auto;max-height:none}body.tmTam #v-tema .tmCer{height:72vh}}
+</style><style>/* TEMA_PANEL3 */
 #v-tema .tmE{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 140px)}
 .tmUst{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .tmUs{display:flex;align-items:center;gap:10px;min-width:0}.tmUs b{display:block;font-size:16px}.tmUs small{display:block;color:var(--muted);font-size:12.5px}.tmUs small.d{color:#b45309}.tmUs small.k{color:#047857}
@@ -1191,14 +1199,33 @@ body.tmTam{overflow:hidden}
 @media (max-width:860px){.tmSy button{flex:1 1 40%;padding:8px 6px}}
 @media (max-width:1100px){.tmGv{grid-template-columns:300px minmax(0,1fr)}}
 @media (max-width:860px){.tmGv{grid-template-columns:1fr}.tmSol{position:static;max-height:none}.tmCer{position:static;height:72vh}.tmUa{width:100%}.tmUa .btn.pri{margin-left:auto}#v-tema .tmE{min-height:0}}
-</style><style>/* TEMADUZEN_PANEL */
-body.tmTam #v-tema{display:flex;flex-direction:column;padding:10px 12px;overflow:hidden}
-body.tmTam #v-tema .tmE{flex:1 1 auto;min-height:0;height:100%;gap:10px}
-body.tmTam #v-tema .tmGv{grid-template-columns:292px minmax(0,1fr);grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-height:0;height:100%}
-body.tmTam #v-tema .tmSol{position:static;max-height:none;height:100%;min-height:0}
-body.tmTam #v-tema .tmCer{position:static;height:100%;min-height:0}
-@media(max-width:1280px){body.tmTam #v-tema .tmGv{grid-template-columns:268px minmax(0,1fr)}}
-@media(max-width:900px){body.tmTam #v-tema{overflow:auto}body.tmTam #v-tema .tmGv{grid-template-columns:minmax(0,1fr);height:auto}body.tmTam #v-tema .tmSol{height:auto;max-height:none}body.tmTam #v-tema .tmCer{height:72vh}}
+
+.tmRs{display:grid;grid-template-columns:30px minmax(0,1fr) 14px;gap:9px;align-items:center;width:100%;text-align:left;border:1px dashed #a5b4fc;background:#f5f7ff;border-radius:11px;padding:9px 10px;font:inherit;cursor:pointer;color:inherit;margin:0 0 8px}
+.tmRs:last-of-type{margin:10px 0 0}.tmRs:hover{border-style:solid;border-color:#6366f1;background:#eef2ff}.tmRs .tmRa small{color:#4f46e5}
+.tmRsI{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;display:grid;place-items:center;color:#4f46e5}.tmRsI svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tmRsO{color:#6366f1;font-size:18px;line-height:1}
+.tmOrt{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3!important;border-radius:9px;padding:8px 10px;margin:0 0 10px!important}
+.tmUM{display:grid;gap:8px}
+.tmMT{border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px;display:grid;gap:7px}.tmMT.gz>.tmMTr .tmMAd,.tmMT.gz>.tmMTb{opacity:.45}.tmMT.drag{opacity:.4}.tmMT.ust{box-shadow:0 -3px 0 #2563eb}.tmMT.alt{box-shadow:0 3px 0 #2563eb}
+.tmMTr{display:flex;align-items:center;gap:6px;min-width:0}.tmMTr .tmTut{cursor:grab;padding:4px 2px}
+.tmMTr input,.tmLk input{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;background:#fff}
+.tmMTr input:focus,.tmLk input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.tmMAd{font-weight:600}
+.tmUM .tmMTr{flex-wrap:wrap;row-gap:4px}.tmUM .tmMTr>input{flex:1 1 calc(100% - 34px)}.tmUM .tmMS>.tmMTr>input{flex-basis:100%}.tmUM .tmMTr>.tmMB{margin-left:auto}
+.tmMT>.tmMTr .tmTut{align-self:center}
+.tmMB button.on{color:#d97706;background:#fff7ed}
+.tmMTb{display:grid;gap:6px}
+.tmMk{display:grid;gap:4px;font-size:11.5px;color:var(--muted);font-weight:600}
+.tmLk{display:flex;gap:5px;min-width:0}.tmLk button{flex:none;border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:0 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:#1d4ed8}.tmLk button:hover{background:#eff6ff}
+.tmAcK{justify-self:start;border:0;background:none;padding:3px 2px;font:inherit;font-size:12.5px;font-weight:600;color:#1d4ed8;cursor:pointer}
+.tmMAlt{display:grid;gap:6px;border-left:2px solid #e2e8f0;margin-left:4px;padding-left:9px}
+.tmMS{display:grid;gap:5px;border:1px solid #eef1f4;border-radius:9px;padding:6px;background:#fafbfc}.tmMS.gz>.tmMTr input,.tmMS.gz>.tmLk{opacity:.45}
+.tmMEk{justify-self:start;border:1px dashed #93c5fd;background:#f8fbff;color:#1d4ed8;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.tmLP{border:1px solid #c7d2fe;border-radius:10px;background:#fff;box-shadow:0 12px 30px -14px rgba(15,23,42,.35);padding:8px;display:grid;gap:6px}
+.tmLP>input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px}
+.tmLPL{max-height:240px;overflow:auto;display:grid;gap:1px}.tmLPL h5{margin:6px 6px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+.tmLPL button{border:0;background:none;text-align:left;padding:6px 8px;border-radius:7px;cursor:pointer;font:inherit;display:grid;gap:1px}.tmLPL button:hover{background:#eff6ff}.tmLPL b{font-size:13px;font-weight:600}.tmLPL small{font-size:11px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmLPA{display:flex;justify-content:flex-end}.tmLPA button{border:0;background:none;color:#475569;font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px}
 </style></head>
 <body>
 <div class="app">
@@ -1927,7 +1954,7 @@ body.tmTam #v-tema .tmCer{position:static;height:100%;min-height:0}
  </div>
  <div class="tlKart tlGec"><h3>Yayın geçmişi</h3><div id="tlGecL"><p class="tlBos">Henüz tema yayınlanmadı; site özgün tasarımıyla görünüyor.</p></div></div>
 </div></section>
-<section id="v-tema"><!-- TEMA_PANEL2 --><div class="tmE">
+<section id="v-tema"><!-- TEMA_PANEL3 --><div class="tmE">
  <div class="tmUst"><div class="tmUs"><a href="#ayarlar" class="tmGeri" aria-label="Geri">←</a><div><b>Tema</b><small id="tmDurum">Yükleniyor…</small></div></div>
   <div class="tmSy" id="tmSy" role="tablist" aria-label="Düzenlenen sayfa"><button type="button" data-tmsy="ana" class="on">Ana sayfa</button><button type="button" data-tmsy="kategori">Kategori sayfası</button><button type="button" data-tmsy="urun">Ürün sayfası</button><button type="button" data-tmsy="genel">Site geneli</button></div>
   <div class="tmUa"><div class="tmCh" role="group" aria-label="Önizleme genişliği"><button type="button" data-cihaz="d" class="on" title="Masaüstü"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-cihaz="t" title="Tablet"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg></button><button type="button" data-cihaz="m" title="Telefon"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button></div>
@@ -7421,7 +7448,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   addEventListener('hashchange', bak); bak();
 })();
 
-// TEMA_PANEL2: Ayarlar › Tema — ana sayfa, kategori sayfası, ürün sayfası ve site geneli (menü, alt bilgi) için kodsuz düzenleyici
+// TEMA_PANEL3: Ayarlar › Tema — ana sayfa, kategori sayfası, ürün sayfası ve site geneli (menü, alt bilgi) için kodsuz düzenleyici
 (function () {
   const $e = (i) => document.getElementById(i), E = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const TUR = {
@@ -7483,9 +7510,11 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
 
   let bekleK = false, D = null, T = null, sek = 'bolum', sel = null, form = null, cihaz = 'd', kayitZ = null, kayitV = 0, son = '', UR = {};
   let sayfa = 'ana', onzK = '', onzU = '', DEG = {};
+  let gm = null, GS = null, bekle = false; // gm: başka bir sayfanın editöründen açılan site geneli bölgesi ('ust' | 'alt'); GS: o sayfanın durumu
   const SAYFA_AD = { ana: 'Ana sayfa', kategori: 'Kategori sayfası', urun: 'Ürün sayfası', genel: 'Site geneli' };
-  const api = (y, m, b) => sipApi(y + (y.includes('?') ? '&' : '?') + 'sayfa=' + sayfa, m, b);
-  const bloklu = () => sayfa !== 'genel';
+  const sk = () => gm ? 'genel' : sayfa;
+  const api = (y, m, b) => sipApi(y + (y.includes('?') ? '&' : '?') + 'sayfa=' + sk(), m, b);
+  const bloklu = () => sayfa !== 'genel' && !gm;
   const yapi = (id) => (D.yapi || []).find((x) => x.id === id);
   const blok = (id) => (T.bloklar || []).find((x) => x.id === id);
   const adi = (b) => b.id[0] === 'b' ? ((yapi(b.id) || {}).ad || b.id) : ((b.ayar && (b.ayar.baslik || b.ayar.metin)) ? String(b.ayar.baslik || b.ayar.metin).slice(0, 48) : (TUR[b.tur] || {}).ad || b.tur);
@@ -7493,22 +7522,31 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   const yeniId = () => 'n' + Math.random().toString(36).slice(2, 10);
   // Tüm özgün bölümler listede olsun (sunucudaki sıralama kuralıyla aynı)
   const tamamla = () => { if (!bloklu()) return; const S = new Set(T.bloklar.map((b) => b.id)); (D.yapi || []).forEach((p, i) => { if (S.has(p.id)) return; const on = i ? D.yapi[i - 1].id : null, j = on ? T.bloklar.findIndex((x) => x.id === on) : -1; T.bloklar.splice(j + 1, 0, { id: p.id, tur: 'mevcut' }); S.add(p.id); }); const Y = new Set((D.yapi || []).map((p) => p.id)); T.bloklar = T.bloklar.filter((b) => b.id[0] !== 'b' || Y.has(b.id)); };
-  const durumYaz = () => { if (!D) return; DEG[sayfa] = !!D.degisti; sayfaSecCiz(); durum(SAYFA_AD[sayfa] + ' · ' + (D.degisti ? 'Yayınlanmamış değişiklikler var · taslak kaydedildi' : (D.yayinda ? 'Yayındaki tema ile aynı' : 'özgün hâli (henüz tema yayınlanmadı)')), D.degisti ? 'd' : 'k'); };
+  const durumYaz = () => { if (!D) return; DEG[sk()] = !!D.degisti; sayfaSecCiz(); durum((gm ? 'Site geneli (tüm sayfalarda ortak)' : SAYFA_AD[sayfa]) + ' · ' + (D.degisti ? 'Yayınlanmamış değişiklikler var · taslak kaydedildi' : (D.yayinda ? 'Yayındaki tema ile aynı' : 'özgün hâli (henüz tema yayınlanmadı)')), D.degisti ? 'd' : 'k'); };
   const sayfaSecCiz = () => document.querySelectorAll('#tmSy [data-tmsy]').forEach((b) => { b.classList.toggle('on', b.dataset.tmsy === sayfa); b.classList.toggle('dg', !!DEG[b.dataset.tmsy]); });
   // ---- kaydetme (taslak) ve önizleme ----
-  const kaydet = (hemen) => { clearTimeout(kayitZ); durum('Kaydediliyor…'); kayitZ = setTimeout(async () => { const v = ++kayitV; try { await api('/theme', 'PUT', { data: T }); if (v !== kayitV) return; D.degisti = true; durumYaz(); yenile(); } catch (z) { durum('Kaydedilemedi: ' + z.message, 'd'); } }, hemen ? 0 : 700); };
+  const kaydet = (hemen) => { clearTimeout(kayitZ); bekle = true; durum('Kaydediliyor…'); kayitZ = setTimeout(async () => { bekle = false; const v = ++kayitV; try { await api('/theme', 'PUT', { data: T }); if (v !== kayitV) return; D.degisti = true; durumYaz(); yenile(); } catch (z) { durum('Kaydedilemedi: ' + z.message, 'd'); } }, hemen ? 0 : 700); };
+  const kaydetHemen = async () => { if (!bekle) return; clearTimeout(kayitZ); bekle = false; ++kayitV; try { await api('/theme', 'PUT', { data: T }); D.degisti = true; DEG[sk()] = true; } catch (z) { durum('Kaydedilemedi: ' + z.message, 'd'); } };
+  // editörden çıkarken (Geri, başka panel sayfası, sekme kapanışı) bekleyen kayıt kaybolmasın
+  const cikisKaydi = () => { if (!bekle || !T) return; clearTimeout(kayitZ); bekle = false; try { fetch('/api/v1/theme?sayfa=' + sk(), { method: 'PUT', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: T }) }).catch(() => {}); } catch (z) {} };
+  addEventListener('hashchange', () => { if ((location.hash || '').split('/')[0] !== '#tema') cikisKaydi(); }); addEventListener('pagehide', cikisKaydi);
+  // ---- site geneli: başka bir sayfanın editöründen üst bilgi / alt bilgi ----
+  const BOLGE = { ust: ['g-duyuru', 'g-arama', 'g-ust', 'g-serit'], alt: ['g-alt', 'g-sutun', 'g-fbot', 'g-tab'] };
+  const genelAc = async (bolge, grup) => { await kaydetHemen(); if (!gm) GS = { D, T, sel, form }; gm = bolge; BOLGE[bolge].forEach((g) => acikG.add(g)); if (grup) acikG.add(grup); sekCiz(); $e('tmIc').innerHTML = '<p class="kN">Yükleniyor…</p>';
+    try { const d = await api('/theme', 'GET'); D = d; T = d.taslak || { surum: 1, tur: 'genel' }; siteCiz(); durumYaz(); if (grup) { const g = $e('tmGr-' + grup); if (g) g.scrollIntoView({ block: 'start' }); } } catch (z) { await genelKapat(); listeCiz(); durum(z.message, 'd'); } };
+  const genelKapat = async () => { if (!gm) return; await kaydetHemen(); const dg = DEG.genel; D = GS.D; T = GS.T; sel = GS.sel; gm = null; GS = null; DEG.genel = dg; sekCiz(); durumYaz(); };
   const fr = () => $e('tmFr');
   const onzYol = () => { if (sayfa === 'kategori') { const v = onzK || ((D && D.kategoriler && D.kategoriler[0]) || {}).v || ''; if (v[0] === '/') return v + '?tema-onizle=1'; const [k, a] = v.split('|'); return '/kategori?k=' + encodeURIComponent(k || '') + (a ? '&alt=' + encodeURIComponent(a) : '') + '&tema-onizle=1'; } if (sayfa === 'urun' && onzU) return '/' + onzU + '?tema-onizle=1'; return '/?tema-onizle=1'; };
-  const yenile = () => { const f = fr(); if (!f) return; const y = onzYol(); let su = ''; try { const u = new URL(f.src, location.href); su = u.pathname + u.search; } catch (z) {} if (!f.src || su !== y) f.src = y; else try { f.contentWindow.location.reload(); } catch (z) { f.src = y + '&r=' + Date.now(); } };
+  const yenile = () => { const f = fr(); if (!f) return; const y = onzYol(); let su = ''; try { const u = new URL(f.src, location.href); su = u.pathname + u.search; } catch (z) {} let ic = ''; try { ic = f.contentWindow.location.href; } catch (z) {} if (!f.src || su.replace(/&r=\d+$/, '') !== y) f.src = y; else if (/tema-onizle/.test(ic)) try { f.contentWindow.location.reload(); } catch (z) { f.src = y + '&r=' + Date.now(); } else f.src = y + '&r=' + Date.now(); }; // sayfa betiği adresi değiştirmiş olabilir (ör. ürün seçeneği ?s=): önizleme işareti kaybolmasın
   const olcu = () => { const c = $e('tmCer'), f = fr(); if (!c || !f) return; c.className = 'tmCer ' + cihaz; const W = c.clientWidth, H = c.clientHeight; const gen = cihaz === 'd' ? 1280 : cihaz === 't' ? 820 : 390;
     const k = cihaz === 'd' ? Math.min(1, W / gen) : Math.min(1, (W - 24) / gen); f.style.width = gen + 'px'; f.style.height = ((cihaz === 'd' ? H : H - 24) / k) + 'px'; f.style.transform = k < 1 ? `scale(${k})` : ''; f.style.marginLeft = cihaz === 'd' ? '0' : ''; c.style.justifyContent = cihaz === 'd' ? 'flex-start' : 'center'; if (k < 1 && cihaz !== 'd') { f.style.marginLeft = ((W - gen * k) / 2) + 'px'; c.style.justifyContent = 'flex-start'; } };
   const vurgula = (kaydir) => { try { fr().contentWindow.postMessage({ tema: 'vurgula', id: sel, kaydir }, location.origin); } catch (z) {} };
-  addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data || !e.data.tema || !T) return; if (e.data.tema === 'sec' && e.data.id && /^g-/.test(e.data.id)) { if (sayfa === 'genel') { const g = $e('tmGr-' + e.data.id); if (g) { g.open = true; g.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } else durum('Bu alan (üst bilgi, menü, alt bilgi) “Site geneli” sayfasından düzenlenir.', 'd'); return; } if (e.data.tema === 'sec' && e.data.id && blok(e.data.id)) { sek = 'bolum'; sekCiz(); ac(e.data.id, false); } if (e.data.tema === 'hazir') { vurgula(bekleK); bekleK = false; } });
+  addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data || !e.data.tema || !T) return; if (e.data.tema === 'sec' && e.data.id && /^g-/.test(e.data.id)) { const gi = e.data.id === 'g-alt' ? 'g-sutun' : e.data.id, bo = /^g-(alt|tab)$/.test(e.data.id) ? 'alt' : 'ust'; if (sayfa === 'genel' || gm === bo) { const g = $e('tmGr-' + gi); if (g) { g.open = true; acikG.add(gi); g.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } else genelAc(bo, gi); return; } if (e.data.tema === 'sec' && e.data.id && !gm && bloklu() && blok(e.data.id)) { sek = 'bolum'; sekCiz(); ac(e.data.id, false); } if (e.data.tema === 'hazir') { vurgula(bekleK); bekleK = false; } });
   addEventListener('resize', () => { if (location.hash === '#tema') olcu(); });
   // ---- sol: liste ----
   const sekCiz = () => { const K = document.querySelector('#v-tema .tmSek'); if (K) { K.hidden = !bloklu(); const g = K.querySelector('[data-sek="genel"]'); if (g) g.textContent = sayfa === 'ana' ? 'Sayfa görünümü' : 'Sayfa ayarları'; } document.querySelectorAll('#v-tema .tmSek button').forEach((b) => b.classList.toggle('on', b.dataset.sek === sek)); };
   const listeCiz = () => { form = null;
-    $e('tmIc').innerHTML = `<div class="tmL" id="tmL">${T.bloklar.map((b, i) => `<div class="tmR${b.gizli ? ' gz' : ''}${b.id === sel ? ' sec' : ''}" draggable="true" data-id="${b.id}" data-i="${i}"><span class="tmTut" aria-hidden="true">⋮⋮</span><span class="tmRa"><b>${E(adi(b))}</b><small>${b.id[0] === 'b' ? 'Sayfadaki bölüm' + (b.alanlar && Object.keys(b.alanlar).length ? ' · düzenlendi' : '') : E((TUR[b.tur] || {}).ad || b.tur)}${b.kosul ? (b.kosul.tur === 'urun' ? ' · seçili ürünlerde' : ' · seçili kategorilerde') : ''}${b.yer === 'buy' ? ' · satın alma kutusunda' : ''}${b.gm ? ' · telefonda gizli' : ''}${b.gd ? ' · masaüstünde gizli' : ''}</small></span><button type="button" data-goz title="${b.gizli ? 'Göster' : 'Gizle'}" aria-label="${b.gizli ? 'Göster' : 'Gizle'}">${b.gizli ? '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.9 3.4M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-.9"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'}</button><button type="button" data-men aria-label="Diğer işlemler">⋯</button></div>`).join('')}</div><button type="button" class="tmEk" id="tmEkle">+ Blok ekle</button><p class="kN" style="margin:10px 2px 0;font-size:12px">Sürükleyerek sıralayın; önizlemede bir bölüme tıklayınca ayarları açılır. Değişiklikler taslağa kaydedilir, “Yayınla” deyince sitede görünür.${sayfa !== 'ana' ? ' Bu sayfadaki bölümler her ' + (sayfa === 'urun' ? 'ürün' : 'kategori') + ' için ortaktır; gizlenen bölüm bu sayfa türünün tümünde gizlenir.' : ''}</p>`;
+    $e('tmIc').innerHTML = `<button type="button" class="tmRs" data-gbolge="ust"><span class="tmRsI" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><span class="tmRa"><b>Üst bilgi ve menü</b><small>Tüm sayfalarda ortak · duyuru, arama, menüler</small></span><span class="tmRsO" aria-hidden="true">›</span></button><div class="tmL" id="tmL">${T.bloklar.map((b, i) => `<div class="tmR${b.gizli ? ' gz' : ''}${b.id === sel ? ' sec' : ''}" draggable="true" data-id="${b.id}" data-i="${i}"><span class="tmTut" aria-hidden="true">⋮⋮</span><span class="tmRa"><b>${E(adi(b))}</b><small>${b.id[0] === 'b' ? 'Sayfadaki bölüm' + (b.alanlar && Object.keys(b.alanlar).length ? ' · düzenlendi' : '') : E((TUR[b.tur] || {}).ad || b.tur)}${b.kosul ? (b.kosul.tur === 'urun' ? ' · seçili ürünlerde' : ' · seçili kategorilerde') : ''}${b.yer === 'buy' ? ' · satın alma kutusunda' : ''}${b.gm ? ' · telefonda gizli' : ''}${b.gd ? ' · masaüstünde gizli' : ''}</small></span><button type="button" data-goz title="${b.gizli ? 'Göster' : 'Gizle'}" aria-label="${b.gizli ? 'Göster' : 'Gizle'}">${b.gizli ? '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.9 3.4M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-.9"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'}</button><button type="button" data-men aria-label="Diğer işlemler">⋯</button></div>`).join('')}</div><button type="button" class="tmEk" id="tmEkle">+ Blok ekle</button><button type="button" class="tmRs" data-gbolge="alt"><span class="tmRsI" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18M7 17.5h4M14 17.5h3"/></svg></span><span class="tmRa"><b>Alt bilgi (footer)</b><small>Tüm sayfalarda ortak · sütunlar, sosyal medya, telefon menüsü</small></span><span class="tmRsO" aria-hidden="true">›</span></button><p class="kN" style="margin:10px 2px 0;font-size:12px">Sürükleyerek sıralayın; önizlemede bir bölüme tıklayınca ayarları açılır. Değişiklikler taslağa kaydedilir, “Yayınla” deyince sitede görünür.${sayfa !== 'ana' ? ' Bu sayfadaki bölümler her ' + (sayfa === 'urun' ? 'ürün' : 'kategori') + ' için ortaktır; gizlenen bölüm bu sayfa türünün tümünde gizlenir.' : ''}</p>`;
   };
   const tasi = (i, j) => { if (j < 0 || j >= T.bloklar.length || i === j) return; const [x] = T.bloklar.splice(i, 1); T.bloklar.splice(j, 0, x); };
   const menu = (btn, b) => { kapatMn(); const i = T.bloklar.indexOf(b), m = document.createElement('div'); m.className = 'tmMn'; m.id = 'tmRm'; m.style.cssText = 'right:6px;top:auto;min-width:190px';
@@ -7612,26 +7650,123 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
     return `<div class="tmML">${L.map((x, i) => `<div class="tmMR${x.gizli ? ' gz' : ''}"><span class="tmMB"><button type="button" data-ma="yuk" ${at(i)}${i ? '' : ' disabled'} aria-label="Yukarı taşı">↑</button><button type="button" data-ma="asa" ${at(i)}${i < L.length - 1 ? '' : ' disabled'} aria-label="Aşağı taşı">↓</button></span>`
       + (x.yeni ? `<span class="tmMI"><input type="text" data-mad ${at(i)} value="${E(x.ad || '')}" placeholder="Bağlantı adı" maxlength="60"><input type="text" data-mlink ${at(i)} value="${E(x.link || '')}" placeholder="/kategori?k=… ya da https://…" spellcheck="false" inputmode="url"></span>` : `<span class="tmMI"><input type="text" data-mad ${at(i)} value="${E(x.ad || B[x.h] || '')}" placeholder="${E(B[x.h] || '')}" maxlength="60" aria-label="${E(B[x.h] || '')}"><small>${E(x.h)}</small></span>`)
       + `<span class="tmMB"><button type="button" data-ma="goz" ${at(i)} title="${x.gizli ? 'Göster' : 'Gizle'}" aria-label="${x.gizli ? 'Göster' : 'Gizle'}">${x.gizli ? GOZ_K : GOZ_A}</button>${x.yeni ? `<button type="button" data-ma="sil" ${at(i)} aria-label="Sil">×</button>` : ''}</span></div>`).join('')}<button type="button" class="tmOgE" data-ma="ekle" data-ml="${key}">+ Bağlantı ekle</button></div>`; };
+
+  // ---- bağlantı alanı + seçici (kategori, sayfa, ürün, özel adres) ----
+  const linkAlan = (at, deger, oz) => `<span class="tmLk"><input type="text" ${at} value="${E(deger || '')}" placeholder="${E(oz || '/kategori?k=… ya da https://…')}" spellcheck="false" aria-label="Bağlantı"><button type="button" data-lsec title="Bağlantı seç">Seç</button></span>`;
+  const katLink = (v) => v[0] === '/' ? v : (() => { const [k, a] = v.split('|'); return '/kategori?k=' + encodeURIComponent(k) + (a ? '&alt=' + encodeURIComponent(a) : ''); })();
+  const sayfaLinkleri = () => { const Y = (gm || sayfa === 'genel') ? (D.yapi || {}) : {}, M = new Map([['/', 'Ana sayfa'], ['/blog', 'Blog']]);
+    (Y.sutunlar || []).forEach((c) => (c.linkler || []).forEach((x) => { const h = x.h.replace(/~\d+$/, ''); if (!/[?&]k=/.test(h) && !M.has(h)) M.set(h, x.ad); }));
+    (Y.tab || []).forEach((x) => { if (!M.has(x.h)) M.set(x.h, x.ad); }); (Y.ust || []).forEach((x) => { const h = x.h.replace(/~\d+$/, ''); if (!/[?&]k=/.test(h) && !M.has(h)) M.set(h, x.ad); }); return [...M]; };
+  let lpZ = null;
+  const lpAc = (btn) => { lpKapat(); const sp = btn.closest('.tmLk'), inp = sp.querySelector('input'), d = document.createElement('div'); d.className = 'tmLP'; d.id = 'tmLP';
+    d.innerHTML = `<input type="text" data-lpara placeholder="Ara: kategori, sayfa ya da ürün adı…" aria-label="Bağlantı ara"><div class="tmLPL" id="tmLPL"></div><div class="tmLPA"><button type="button" data-lpkapat>Kapat</button></div>`;
+    sp.after(d); d._inp = inp; lpCiz(''); d.querySelector('[data-lpara]').focus(); };
+  const lpKapat = () => { const d = $e('tmLP'); if (d) d.remove(); };
+  const lpCiz = (q, urunler) => { const L = $e('tmLPL'); if (!L) return; q = (q || '').toLocaleLowerCase('tr'); const uy = (t) => !q || String(t).toLocaleLowerCase('tr').includes(q);
+    const K = ((D && D.kategoriler) || []).filter((x) => uy(x.ad)), S = sayfaLinkleri().filter(([h, ad]) => uy(ad) || uy(h));
+    const sat = (h, ad, alt) => `<button type="button" data-lpsec="${E(h)}"><b>${E(ad)}</b><small>${E(alt || h)}</small></button>`;
+    L.innerHTML = (K.length ? '<h5>Kategoriler</h5>' + K.slice(0, 40).map((x) => sat(katLink(x.v), x.ad)).join('') : '') + (S.length ? '<h5>Sayfalar</h5>' + S.map(([h, ad]) => sat(h, ad)).join('') : '')
+      + (urunler && urunler.length ? '<h5>Ürünler</h5>' + urunler.slice(0, 12).map((u) => sat('/' + u.slug, u.ad, '/' + u.slug)).join('') : q.length >= 2 ? '<h5>Ürünler</h5><p class="kN" style="margin:4px 8px">Aranıyor…</p>' : '<p class="kN" style="margin:8px">Ürün bağlantısı için ürün adını yazın. Başka bir adres için alana doğrudan yazabilirsiniz.</p>');
+    if (q.length >= 2 && !urunler) { clearTimeout(lpZ); lpZ = setTimeout(async () => { try { const U = await sipApi('/theme/products?q=' + encodeURIComponent(q), 'GET'); const a = $e('tmLP') && $e('tmLP').querySelector('[data-lpara]'); if (a && a.value.toLocaleLowerCase('tr') === q) lpCiz(q, U || []); } catch (z) {} }, 300); } };
+  // ---- üst menü (ağaç): üst öğeler + açılır menü alt bağlantıları; masaüstü, açılır menü ve telefon menüsü birlikte ----
+  const acikM = new Set();
+  const ustBase = () => (D.yapi && D.yapi.ust) || [];
+  const ustRef = () => { T.ust = mlEtkin(ustBase(), T.ust); return T.ust; };
+  const ustB = (x) => ustBase().find((b) => b.h === x.h) || null;
+  const altRef = (x) => { const b = ustB(x); x.alt = mlEtkin((b && b.alt) || [], x.alt); return x.alt; };
+  const GOZ = (g) => g ? GOZ_K : GOZ_A;
+  const ustEd = () => { const L = mlEtkin(ustBase(), T.ust), Y = (D.yapi || {}); const ok = (a, i, d, et, ic) => `<button type="button" data-ua="${a}" data-ui="${i}"${d ? ' disabled' : ''} title="${et}" aria-label="${et}">${ic}</button>`;
+    return `<div class="tmUM">${L.map((x, i) => { const b = ustB(x), ad = x.ad ?? (b ? b.ad : ''), vur = x.vurgu ?? (b ? b.vurgu : false), A = mlEtkin((b && b.alt) || [], x.alt), ac = acikM.has(x.h);
+      return `<div class="tmMT${x.gizli ? ' gz' : ''}" data-ui="${i}"><div class="tmMTr"><span class="tmTut" draggable="true" data-udrag="${i}" title="Sürükleyerek taşıyın" aria-hidden="true">⋮⋮</span>`
+        + `<input type="text" class="tmMAd" data-uad="${i}" value="${E(ad)}" placeholder="${E(b ? b.ad : 'Menü adı')}" maxlength="60" aria-label="Menü adı">`
+        + `<span class="tmMB">${ok('yuk', i, !i, 'Yukarı taşı', '↑')}${ok('asa', i, i === L.length - 1, 'Aşağı taşı', '↓')}<button type="button" data-ua="vur" data-ui="${i}" class="${vur ? 'on' : ''}" title="${vur ? 'Vurguyu kaldır' : 'Vurgulu göster (renkli)'}" aria-pressed="${vur}">★</button>${ok('goz', i, false, x.gizli ? 'Göster' : 'Gizle', GOZ(x.gizli))}${x.yeni ? ok('sil', i, false, 'Sil', '×') : ''}</span></div>`
+        + `<div class="tmMTb"><label class="tmMk">Bağlantı ${linkAlan(`data-ulink="${i}"`, x.yeni ? x.link : x.link || '', b ? b.h : '')}</label>`
+        + `<button type="button" class="tmAcK" data-ua="ac" data-ui="${i}" aria-expanded="${ac}">${ac ? '▾' : '▸'} Açılır menü ${A.length ? `(${A.filter((y) => !y.gizli).length} bağlantı)` : '(yok)'}</button>`
+        + (ac ? `<div class="tmMAlt">${A.length ? '' : '<p class="tmBil">Bu öğenin açılır menüsü yok. Bağlantı ekleyince masaüstünde açılır menü, telefonda açılır liste olur.</p>'}${A.map((y, j) => { const bb = ((b && b.alt) || []).find((z) => z.h === y.h), at = (a, d, et, ic) => `<button type="button" data-ua="${a}" data-ui="${i}" data-uj="${j}"${d ? ' disabled' : ''} title="${et}" aria-label="${et}">${ic}</button>`;
+            return `<div class="tmMS${y.gizli ? ' gz' : ''}"><div class="tmMTr"><input type="text" data-uaad="${i}.${j}" value="${E(y.ad ?? (bb ? bb.ad : ''))}" placeholder="${E(bb ? bb.ad : 'Bağlantı adı')}" maxlength="60" aria-label="Alt bağlantı adı"><span class="tmMB">${at('ayuk', !j, 'Yukarı taşı', '↑')}${at('aasa', j === A.length - 1, 'Aşağı taşı', '↓')}${at('agoz', false, y.gizli ? 'Göster' : 'Gizle', GOZ(y.gizli))}${y.yeni ? at('asil', false, 'Sil', '×') : ''}</span></div>${linkAlan(`data-ualink="${i}.${j}"`, y.link || '', bb ? bb.h : '')}</div>`; }).join('')}<button type="button" class="tmMEk" data-ua="altekle" data-ui="${i}">+ Alt bağlantı ekle</button></div>` : '')
+        + `</div></div>`; }).join('')}</div><button type="button" class="tmEk" data-ua="ekle">+ Menü öğesi ekle</button>${L.filter((x) => !x.gizli && (!x.yeni || (x.ad && x.link))).length > ustBase().length ? '<p class="tmBil tmUy" style="margin-top:8px">Menüde özgün hâlinden fazla öğe var: masaüstünde yazılar biraz küçülür, uzun adlar iki satıra inebilir. Önizlemede kontrol edin.</p>' : ''}${Y.pan ? '<p class="tmBil" style="margin-top:8px">Telefondaki yan menü bu listeyi izler: adlar, sıra, gizlenen öğeler ve alt bağlantılar orada da uygulanır.</p>' : ''}`; };
+  const ustIslem = (b) => { const k = b.dataset.ua, L = ustRef(), i = +b.dataset.ui, j = +b.dataset.uj, x = L[i];
+    if (k === 'ekle') { if (L.length >= 30) return; const n = { yeni: true, h: 'n' + Math.random().toString(36).slice(2, 9), ad: '', link: '' }; L.push(n); acikM.add(n.h); }
+    if (k === 'ac') { if (acikM.has(x.h)) acikM.delete(x.h); else acikM.add(x.h); }
+    if (k === 'yuk' && i) L.splice(i - 1, 0, L.splice(i, 1)[0]); if (k === 'asa' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]);
+    if (k === 'goz') x.gizli = !x.gizli; if (k === 'sil') L.splice(i, 1);
+    if (k === 'vur') { const bb = ustB(x), simdi = x.vurgu ?? (bb ? bb.vurgu : false); x.vurgu = !simdi; if (bb && x.vurgu === bb.vurgu) delete x.vurgu; }
+    if (/^a/.test(k) && k !== 'ac') { const A = altRef(x);
+      if (k === 'altekle') { if (A.length >= 40) return; A.push({ yeni: true, h: 'n' + Math.random().toString(36).slice(2, 9), ad: '', link: '' }); }
+      if (k === 'ayuk' && j) A.splice(j - 1, 0, A.splice(j, 1)[0]); if (k === 'aasa' && j < A.length - 1) A.splice(j + 1, 0, A.splice(j, 1)[0]);
+      if (k === 'agoz') A[j].gizli = !A[j].gizli; if (k === 'asil') A.splice(j, 1); }
+    const yer = $e('tmIc').scrollTop; siteCiz(); $e('tmIc').scrollTop = yer;
+    if (k === 'ekle') { const q = $e('tmIc').querySelectorAll('[data-uad]'); if (q.length) q[q.length - 1].focus(); } if (k === 'altekle') { const q = $e('tmIc').querySelectorAll(`[data-uaad^="${i}."]`); if (q.length) q[q.length - 1].focus(); }
+    if (k !== 'ac') kaydet(); };
+  const ustYaz = (el) => { const L = ustRef();
+    if (el.dataset.uad !== undefined) { const x = L[+el.dataset.uad], b = ustB(x), v = el.value.trim(); if (x.yeni) x.ad = el.value; else if (!v || (b && v === b.ad)) delete x.ad; else x.ad = el.value; }
+    else if (el.dataset.ulink !== undefined) { const x = L[+el.dataset.ulink], b = ustB(x), v = el.value.trim(); if (x.yeni) x.link = v; else if (!v || (b && v === b.h)) delete x.link; else x.link = v; }
+    else { const [i, j] = (el.dataset.uaad ?? el.dataset.ualink).split('.').map(Number), x = L[i], A = altRef(x), y = A[j], bb = ((ustB(x) || {}).alt || []).find((z) => z.h === y.h), v = el.value.trim();
+      if (el.dataset.uaad !== undefined) { if (y.yeni) y.ad = el.value; else if (!v || (bb && v === bb.ad)) delete y.ad; else y.ad = el.value; } else { if (y.yeni) y.link = v; else if (!v || (bb && v === bb.h)) delete y.link; else y.link = v; } }
+    kaydet(); };
+  // ---- alt bilgi sütunları ----
+  const sutBase = () => (D.yapi && D.yapi.sutunlar) || [];
+  const sutEtkin = (kayit) => { const B = sutBase(); if (!Array.isArray(kayit) || !kayit.length) return B.map((c) => ({ baslik: c.baslik })); const S = new Set(B.map((c) => c.baslik)), L = kayit.filter((c) => c.yeni || S.has(c.baslik)), V = new Set(L.map((c) => c.baslik)); B.forEach((c) => { if (!V.has(c.baslik)) L.push({ baslik: c.baslik }); }); return L; };
+  const sutRef2 = () => { T.sutunlar = sutEtkin(T.sutunlar); return T.sutunlar; };
+  const sutB = (c) => sutBase().find((b) => b.baslik === c.baslik) || null;
+  const acikS = new Set();
+  const sutEd = () => { const L = sutEtkin(T.sutunlar); const ok = (a, i, d, et, ic, j) => `<button type="button" data-sa="${a}" data-si="${i}"${j != null ? ` data-sj="${j}"` : ''}${d ? ' disabled' : ''} title="${et}" aria-label="${et}">${ic}</button>`;
+    return `<div class="tmUM">${L.map((c, i) => { const b = sutB(c), ac = acikS.has(c.baslik), ilet = b && b.iletisim, LK = ilet ? [] : mlEtkin((b && b.linkler) || [], c.linkler);
+      return `<div class="tmMT${c.gizli ? ' gz' : ''}"><div class="tmMTr"><input type="text" class="tmMAd" data-sad="${i}" value="${E(c.ad ?? (b ? b.baslik : ''))}" placeholder="${E(b ? b.baslik : 'Sütun başlığı')}" maxlength="60" aria-label="Sütun başlığı">`
+        + `<span class="tmMB">${ok('yuk', i, !i, 'Sola taşı', '↑')}${ok('asa', i, i === L.length - 1, 'Sağa taşı', '↓')}${ok('goz', i, false, c.gizli ? 'Göster' : 'Gizle', GOZ(c.gizli))}${c.yeni ? ok('sil', i, false, 'Sütunu sil', '×') : ''}</span></div>`
+        + (ilet ? '<p class="tmBil" style="margin:6px 0 0">Adres, telefon ve e-posta <a href="#" data-magaza>Ayarlar › Mağaza</a> sayfasından gelir.</p>' : `<div class="tmMTb"><button type="button" class="tmAcK" data-sa="ac" data-si="${i}" aria-expanded="${ac}">${ac ? '▾' : '▸'} Bağlantılar (${LK.filter((y) => !y.gizli).length})</button>`
+          + (ac ? `<div class="tmMAlt">${LK.map((y, j) => { const bb = ((b && b.linkler) || []).find((z) => z.h === y.h); return `<div class="tmMS${y.gizli ? ' gz' : ''}"><div class="tmMTr"><input type="text" data-slad="${i}.${j}" value="${E(y.ad ?? (bb ? bb.ad : ''))}" placeholder="${E(bb ? bb.ad : 'Bağlantı adı')}" maxlength="60" aria-label="Bağlantı adı"><span class="tmMB">${ok('lyuk', i, !j, 'Yukarı taşı', '↑', j)}${ok('lasa', i, j === LK.length - 1, 'Aşağı taşı', '↓', j)}${ok('lgoz', i, false, y.gizli ? 'Göster' : 'Gizle', GOZ(y.gizli), j)}${y.yeni ? ok('lsil', i, false, 'Sil', '×', j) : ''}</span></div>${linkAlan(`data-sllink="${i}.${j}"`, y.link || '', bb ? bb.h : '')}</div>`; }).join('')}<button type="button" class="tmMEk" data-sa="lekle" data-si="${i}">+ Bağlantı ekle</button></div>` : '') + '</div>')
+        + '</div>'; }).join('')}</div><button type="button" class="tmEk" data-sa="ekle"${L.length >= 8 ? ' disabled' : ''}>+ Sütun ekle</button>`; };
+  const sutIslem = (b) => { const k = b.dataset.sa, L = sutRef2(), i = +b.dataset.si, j = +b.dataset.sj, c = L[i];
+    if (k === 'ekle') { if (L.length >= 8) return; const n = { yeni: true, baslik: 'n' + Math.random().toString(36).slice(2, 9), ad: 'Yeni sütun', linkler: [] }; L.push(n); acikS.add(n.baslik); }
+    if (k === 'ac') { if (acikS.has(c.baslik)) acikS.delete(c.baslik); else acikS.add(c.baslik); }
+    if (k === 'yuk' && i) L.splice(i - 1, 0, L.splice(i, 1)[0]); if (k === 'asa' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]);
+    if (k === 'goz') c.gizli = !c.gizli; if (k === 'sil') L.splice(i, 1);
+    if (/^l/.test(k)) { const bb = sutB(c); c.linkler = mlEtkin((bb && bb.linkler) || [], c.linkler); const A = c.linkler;
+      if (k === 'lekle') { if (A.length >= 30) return; A.push({ yeni: true, h: 'n' + Math.random().toString(36).slice(2, 9), ad: '', link: '' }); }
+      if (k === 'lyuk' && j) A.splice(j - 1, 0, A.splice(j, 1)[0]); if (k === 'lasa' && j < A.length - 1) A.splice(j + 1, 0, A.splice(j, 1)[0]);
+      if (k === 'lgoz') A[j].gizli = !A[j].gizli; if (k === 'lsil') A.splice(j, 1); }
+    const yer = $e('tmIc').scrollTop; siteCiz(); $e('tmIc').scrollTop = yer; if (k === 'lekle') { const q = $e('tmIc').querySelectorAll(`[data-slad^="${i}."]`); if (q.length) q[q.length - 1].focus(); }
+    if (k !== 'ac') kaydet(); };
+  const sutYaz = (el) => { const L = sutRef2();
+    if (el.dataset.sad !== undefined) { const c = L[+el.dataset.sad], b = sutB(c), v = el.value.trim(); if (c.yeni) c.ad = el.value; else if (!v || (b && v === b.baslik)) delete c.ad; else c.ad = el.value; }
+    else { const [i, j] = (el.dataset.slad ?? el.dataset.sllink).split('.').map(Number), c = L[i], bb0 = sutB(c); c.linkler = mlEtkin((bb0 && bb0.linkler) || [], c.linkler); const y = c.linkler[j], bb = ((bb0 && bb0.linkler) || []).find((z) => z.h === y.h), v = el.value.trim();
+      if (el.dataset.slad !== undefined) { if (y.yeni) y.ad = el.value; else if (!v || (bb && v === bb.ad)) delete y.ad; else y.ad = el.value; } else { if (y.yeni) y.link = v; else if (!v || (bb && v === bb.h)) delete y.link; else y.link = v; } }
+    kaydet(); };
+  // ---- telefon alt menüsü ----
+  const tabBase = () => (D.yapi && D.yapi.tab) || [];
+  const tabEd = () => { const L = mlEtkin(tabBase(), T.tab); const ok = (a, i, d, et, ic) => `<button type="button" data-ta="${a}" data-ti="${i}"${d ? ' disabled' : ''} title="${et}" aria-label="${et}">${ic}</button>`;
+    return `<p class="tmBil">Telefonda ekranın altında sabit duran menü. Simgeler değişmez; ad, sıra ve bağlantı değiştirilebilir.</p><div class="tmUM">${L.map((x, i) => { const b = tabBase().find((y) => y.h === x.h);
+      return `<div class="tmMT${x.gizli ? ' gz' : ''}"><div class="tmMTr"><input type="text" class="tmMAd" data-tad="${i}" value="${E(x.ad ?? (b ? b.ad : ''))}" placeholder="${E(b ? b.ad : '')}" maxlength="20" aria-label="Menü adı"><span class="tmMB">${ok('yuk', i, !i, 'Sola taşı', '↑')}${ok('asa', i, i === L.length - 1, 'Sağa taşı', '↓')}${ok('goz', i, false, x.gizli ? 'Göster' : 'Gizle', GOZ(x.gizli))}</span></div><label class="tmMk">Bağlantı ${linkAlan(`data-tlink="${i}"`, x.link || '', b ? b.h : '')}</label></div>`; }).join('')}</div>`; };
+  const tabIslem = (b) => { const k = b.dataset.ta, i = +b.dataset.ti, L = (T.tab = mlEtkin(tabBase(), T.tab));
+    if (k === 'yuk' && i) L.splice(i - 1, 0, L.splice(i, 1)[0]); if (k === 'asa' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]); if (k === 'goz') L[i].gizli = !L[i].gizli;
+    const yer = $e('tmIc').scrollTop; siteCiz(); $e('tmIc').scrollTop = yer; kaydet(); };
+  const tabYaz = (el) => { const L = (T.tab = mlEtkin(tabBase(), T.tab)), x = L[+(el.dataset.tad ?? el.dataset.tlink)], b = tabBase().find((y) => y.h === x.h), v = el.value.trim();
+    if (el.dataset.tad !== undefined) { if (!v || (b && v === b.ad)) delete x.ad; else x.ad = el.value; } else { if (!v || (b && v === b.h)) delete x.link; else x.link = v; } kaydet(); };
+  // ---- sosyal medya, telif, ödeme logoları ----
+  const sosEd = () => { const Y = D.yapi || {}, TR = Y.sosyal_turler || [], so = T.sosyal || Object.fromEntries((Y.sosyal || []).map((x) => [x.ag, x.h]));
+    return '<p class="tmBil">Adresi boş bırakılan hesap gösterilmez.</p>' + TR.map((t) => `<label class="a">${E(t.ad)}<input type="text" data-sos="${t.k}" value="${E(so[t.k] || '')}" placeholder="https://…" spellcheck="false"></label>`).join(''); };
+  const sosYaz = (el) => { const Y = D.yapi || {}; if (!T.sosyal) T.sosyal = Object.fromEntries((Y.sosyal || []).map((x) => [x.ag, x.h])); T.sosyal[el.dataset.sos] = el.value.trim(); kaydet(); };
   const acikG = new Set(['g-renk']);
   const siteCiz = () => { form = null; T_SEC = T; const Y = D.yapi || {}; T.renk = T.renk || {}; const r = T.renk;
-    const grup = (id, bas, ic) => `<details class="tmGr" id="tmGr-${id}" data-g="${id}"${acikG.has(id) ? ' open' : ''}><summary>${E(bas)}</summary><div class="tmF">${ic}</div></details>`;
+    const grup = (id, bas, ic) => gm && !BOLGE[gm].includes(id) ? '' : `<details class="tmGr" id="tmGr-${id}" data-g="${id}"${acikG.has(id) ? ' open' : ''}><summary>${E(bas)}</summary><div class="tmF">${ic}</div></details>`;
     const inp = (y, et, oz, n = 120) => `<label class="a">${E(et)}<input type="text" data-y="${y}" data-t="metin" data-oz="${E(oz || '')}" value="${E(yolAl(T, y) ?? oz ?? '')}" placeholder="${E(oz || '')}" maxlength="${n}"></label>`;
-    let h = '<p class="tmBil" style="margin:0 0 10px">Bu ayarlar sitenin tüm sayfalarına uygulanır. Önizlemede üst bilgiye ya da alt bilgiye tıklayınca ilgili bölüm açılır.</p>';
+    let h = gm ? `<div class="tmFb"><button type="button" id="tmGeri3">← Bölümler</button><b>${gm === 'ust' ? 'Üst bilgi ve menü' : 'Alt bilgi (footer)'}</b></div><p class="tmBil tmOrt">Tüm sayfalarda ortaktır: burada yaptığınız değişiklik ana sayfa, kategori ve ürün sayfalarının hepsinde görünür. “Yayınla” ile birlikte yayınlanır.</p>` : '<p class="tmBil" style="margin:0 0 10px">Bu ayarlar sitenin tüm sayfalarına uygulanır. Önizlemede üst bilgiye ya da alt bilgiye tıklayınca ilgili bölüm açılır.</p>';
     h += grup('g-renk', 'Renkler ve yazı tipi', alanHtml('renk.ana', 'renk', 'Ana renk (düğmeler, bağlantılar)', null, '') + alanHtml('renk.vurgu', 'renk', 'Vurgu rengi (indirim, etiket)', null, '') + alanHtml('renk.koyu', 'renk', 'Başlık rengi', null, '')
       + `<label class="a">Köşe yuvarlaklığı <small>${r.kose ?? 'varsayılan (18 px)'}</small><input type="range" min="0" max="32" step="2" value="${r.kose ?? 18}" data-y="renk.kose" data-t="sayi"></label>`
       + alanHtml('renk.font', 'secim', 'Yazı tipi', [['inter', 'Inter (varsayılan)'], ['sistem', 'Cihazın yazı tipi'], ['georgia', 'Georgia (tırnaklı)']], '') + alanHtml('renk.bfont', 'secim', 'Başlık yazı tipi', [['fraunces', 'Fraunces (varsayılan)'], ['inter', 'Inter'], ['sistem', 'Cihazın yazı tipi'], ['georgia', 'Georgia']], ''));
     h += grup('g-duyuru', 'Üst duyuru şeridi', alanHtml('duyuru_gizli', 'onay', 'Duyuru şeridini gösterme', null, '') + (T.duyuru_gizli ? '' : `<p class="tmBil">Şu an: ${(Y.duyuru || []).map((x) => E(x.metin)).join(' · ') || '—'}. Aşağıya duyuru eklerseniz bunların yerine geçer (en çok 4).</p>` + semaHtml([['duyuru', 'liste', 'Duyurular', { en: 4, ad: 'Duyuru', yeni: {}, alan: [['metin', 'metin', 'Metin (**kalın** yazılabilir)'], ['link', 'url', 'Bağlantı (isteğe bağlı)']] }]], '', T)));
     if (Y.arama != null) h += grup('g-arama', 'Arama kutusu', inp('arama', 'Arama kutusundaki yazı', Y.arama, 80) + (Y.arama_m != null ? inp('arama_m', 'Telefonda arama kutusundaki yazı', Y.arama_m, 80) : ''));
-    if (Y.ust) h += grup('g-ust', 'Üst menü', '<p class="tmBil">Sıralayın, yeniden adlandırın ya da gizleyin. Açılır menülerin içeriği kategorilerden gelir.</p>' + menuEd('ust'));
+    if (Y.ust) h += grup('g-ust', 'Üst menü', '<p class="tmBil">Adı değiştirmek için yazın; ↑↓ ya da ⋮⋮ ile sıralayın; ★ öğeyi renkli gösterir. “Açılır menü” ile alt bağlantıları düzenleyin.</p>' + ustEd());
     if (Y.serit) h += grup('g-serit', 'Kategori şeridi', '<p class="tmBil">Üst bilginin altındaki kategori bağlantıları (telefonda kaydırılan şerit).</p>' + menuEd('serit'));
     let alt = '';
     if (Y.abone) { const A = T.abone || {}; alt += '<h4>Bülten (abone) alanı</h4>' + `<label class="ck"><input type="checkbox" data-y="abone.gizli" data-t="onay"${A.gizli ? ' checked' : ''}> Bülten alanını gösterme</label>` + (A.gizli ? '' : inp('abone.baslik', 'Başlık', Y.abone.baslik) + inp('abone.metin', 'Açıklama', Y.abone.metin, 240) + inp('abone.dugme', 'Düğme yazısı', Y.abone.dugme, 30) + inp('abone.onay', 'Onay metni (düğmenin altında)', Y.abone.onay, 300)); }
     if (Y.aciklama != null) alt += '<h4>Logo altındaki açıklama</h4>' + inp('aciklama', 'Açıklama', Y.aciklama, 300);
-    (Y.sutunlar || []).forEach((c, i) => { alt += `<h4>Sütun: ${E(c.baslik)}</h4>`; if (c.iletisim) { alt += '<p class="tmBil">Adres, telefon ve e-posta <a href="#" data-magaza>Ayarlar › Mağaza</a> sayfasından yönetilir.</p>'; return; } const S = (T.sutunlar || []).find((x) => x.baslik === c.baslik) || {};
-      alt += `<label class="a">Sütun başlığı<input type="text" data-sb="${i}" value="${E(S.ad || c.baslik)}" placeholder="${E(c.baslik)}" maxlength="60"></label><label class="ck"><input type="checkbox" data-sg="${i}"${S.gizli ? ' checked' : ''}> Bu sütunu gösterme</label>${S.gizli ? '' : menuEd('sut:' + i)}`; });
-    if (alt) h += grup('g-alt', 'Alt bilgi (footer)', alt + '<p class="tmBil">Telif satırı ve firma unvanı sabittir.</p>');
-    if (Y.tab && Y.tab.length) h += grup('g-tab', 'Telefon alt menüsü', Y.tab.map((x, i) => `<label class="a">${E(x.ad)} <small>${E(x.h)}</small><input type="text" data-tab="${i}" value="${E(((T.tab || []).find((t) => t.h === x.h) || {}).ad || x.ad)}" placeholder="${E(x.ad)}" maxlength="20"></label>`).join(''));
-    h += '<button type="button" class="tmSf" data-genelsifir style="margin-top:12px">Site genelini özgün hâline döndür</button>';
+    if (alt) h += grup('g-alt', 'Alt bilgi: bülten ve açıklama', alt);
+    if ((Y.sutunlar || []).length) h += grup('g-sutun', 'Alt bilgi: sütunlar ve bağlantılar', '<p class="tmBil">Sütun başlığını yazarak değiştirin; ↑↓ ile sıralayın. “Bağlantılar”a tıklayıp bağlantıları düzenleyin ya da yeni bağlantı ekleyin.</p>' + sutEd());
+    if (Y.telif != null || (Y.sosyal_turler || []).length) h += grup('g-fbot', 'Alt bilgi: telif, sosyal medya, ödeme', (Y.telif != null ? inp('telif', 'Telif satırı', Y.telif, 160) : '') + ((Y.sosyal_turler || []).length ? '<h4>Sosyal medya</h4>' + sosEd() : '') + (Y.odeme ? `<h4>Ödeme logoları</h4><label class="ck"><input type="checkbox" data-y="odeme_gizli" data-t="onay"${T.odeme_gizli ? ' checked' : ''}> Ödeme logolarını (VISA, Mastercard, TROY) gösterme</label>` : ''));
+    if (Y.tab && Y.tab.length) h += grup('g-tab', 'Telefon alt menüsü', tabEd());
+    if (!gm) h += '<button type="button" class="tmSf" data-genelsifir style="margin-top:12px">Site genelini özgün hâline döndür</button>';
     $e('tmIc').innerHTML = h; };
   const menuIslem = (b) => { const k = b.dataset.ma, { L } = mlRef(b.dataset.ml), i = +b.dataset.i;
     if (k === 'ekle') { if (L.length >= 30) return; L.push({ yeni: true, h: 'n' + Math.random().toString(36).slice(2, 9), ad: '', link: '' }); }
@@ -7653,13 +7788,21 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   // ---- olaylar ----
   const kur = () => { const V = $e('v-tema'); if (!V || V.dataset.kur) return; V.dataset.kur = '1';
     V.addEventListener('click', async (e) => {
-      const sk = e.target.closest('.tmSek button'); if (sk) { sek = sk.dataset.sek; sekCiz(); if (sek === 'genel') (sayfa === 'ana' ? genelCiz : sayfaCiz)(); else listeCiz(); return; }
-      const sy = e.target.closest('[data-tmsy]'); if (sy) { if (sy.dataset.tmsy === sayfa) return; clearTimeout(kayitZ); sayfa = sy.dataset.tmsy; sel = null; form = null; sek = 'bolum'; sayfaSecCiz(); $e('tmIc').innerHTML = '<p class="kN">Yükleniyor…</p>'; try { await yukle(); yenile(); } catch (z) { durum(z.message, 'd'); } return; }
+      const skb = e.target.closest('.tmSek button'); if (skb) { await kaydetHemen(); sek = skb.dataset.sek; sekCiz(); if (sek === 'genel') (sayfa === 'ana' ? genelCiz : sayfaCiz)(); else listeCiz(); return; }
+      const sy = e.target.closest('[data-tmsy]'); if (sy) { if (sy.dataset.tmsy === sayfa && !gm) return; await kaydetHemen(); if (gm) { await genelKapat(); } sayfa = sy.dataset.tmsy; sel = null; form = null; sek = 'bolum'; sayfaSecCiz(); $e('tmIc').innerHTML = '<p class="kN">Yükleniyor…</p>'; try { await yukle(); yenile(); } catch (z) { durum(z.message, 'd'); } return; }
       if (e.target.closest('[data-minikopya]')) { T.sayfa = T.sayfa || {}; T.sayfa.minis = JSON.parse(JSON.stringify((D && D.minis) || [])); if (!T.sayfa.minis.length) T.sayfa.minis.push({}); sayfaCiz(); kaydet(); return; }
       if (e.target.closest('[data-minisifir]')) { delete T.sayfa.minis; sayfaCiz(); kaydet(); return; }
       if (e.target.closest('[data-urunayar]')) { e.preventDefault(); if (window.ayAc) ayAc('urun'); return; }
       if (e.target.closest('[data-magaza]')) { e.preventDefault(); if (window.ayAc) ayAc('magaza'); return; }
       const ma = e.target.closest('[data-ma]'); if (ma) { menuIslem(ma); return; }
+      const gb = e.target.closest('[data-gbolge]'); if (gb) { genelAc(gb.dataset.gbolge); return; }
+      if (e.target.id === 'tmGeri3') { await genelKapat(); listeCiz(); return; }
+      const ls = e.target.closest('[data-lsec]'); if (ls) { if ($e('tmLP') && $e('tmLP').previousElementSibling === ls.closest('.tmLk')) lpKapat(); else lpAc(ls); return; }
+      const lp = e.target.closest('[data-lpsec]'); if (lp) { const d = $e('tmLP'), inp = d && d._inp; if (inp) { inp.value = lp.dataset.lpsec; inp.dispatchEvent(new Event('input', { bubbles: true })); } lpKapat(); return; }
+      if (e.target.closest('[data-lpkapat]')) { lpKapat(); return; }
+      const ua = e.target.closest('[data-ua]'); if (ua && !ua.disabled) { ustIslem(ua); return; }
+      const sa = e.target.closest('[data-sa]'); if (sa && !sa.disabled) { sutIslem(sa); return; }
+      const ta = e.target.closest('[data-ta]'); if (ta && !ta.disabled) { tabIslem(ta); return; }
       const ch = e.target.closest('[data-cihaz]'); if (ch) { cihaz = ch.dataset.cihaz; V.querySelectorAll('[data-cihaz]').forEach((x) => x.classList.toggle('on', x === ch)); olcu(); return; }
       if (e.target.id === 'tmGeri2') { listeCiz(); return; }
       if (e.target.id === 'tmEkle') { kutAc(); return; }
@@ -7681,20 +7824,36 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
       if (!e.target.closest('#tmDahaM')) $e('tmDahaM').hidden = true;
       const dd = e.target.closest('[data-d]'); if (dd && !dd.disabled) { const k = dd.dataset.d; if (dd.dataset.onay !== '1') { dd.dataset.onay = '1'; dd.firstChild.textContent = k === 'at' ? 'Onayla: taslağı at' : k === 'ozgun' ? 'Onayla: özgün hâli yükle' : 'Onayla: bu sürümü taslağa yükle'; return; }
         try { if (k === 'at') await api('/theme/discard', 'POST'); if (k === 'ozgun') await api('/theme/reset', 'POST'); if (k === 'geri') await api('/theme/restore', 'POST', { i: +dd.dataset.i }); $e('tmDahaM').hidden = true; await yukle(); yenile(); } catch (z) { durum(z.message, 'd'); } return; }
-      if (e.target.id === 'tmYay') { const b = e.target; if (b.dataset.onay !== '1') { b.dataset.onay = '1'; b.textContent = 'Yayınlamayı onayla'; setTimeout(() => { if (b.dataset.onay === '1') { b.dataset.onay = ''; b.textContent = 'Yayınla'; } }, 5000); return; }
-        b.dataset.onay = ''; b.disabled = true; b.textContent = 'Yayınlanıyor…'; try { clearTimeout(kayitZ); await api('/theme', 'PUT', { data: T }); await api('/theme/publish', 'POST'); await yukle(); durum('✓ ' + SAYFA_AD[sayfa] + ' yayınlandı; site en geç 30 sn içinde güncellenir', 'k'); } catch (z) { durum('Yayınlanamadı: ' + z.message, 'd'); } b.disabled = false; b.textContent = 'Yayınla'; return; }
+      if (e.target.id === 'tmYay') { const b = e.target; if (b.disabled) return;
+        if (b.dataset.onay !== '1') { b.disabled = true; b.textContent = 'Kontrol ediliyor…'; await kaydetHemen(); const L = [];
+          for (const sy of ['ana', 'kategori', 'urun', 'genel']) { if (sy === sk() ? D.degisti : true) { try { const d = sy === sk() ? D : await sipApi('/theme?sayfa=' + sy, 'GET'); if (d && d.degisti) L.push(sy); } catch (z) {} } }
+          b.disabled = false; if (!L.length) { b.textContent = 'Yayınla'; durum('Yayınlanacak değişiklik yok; site güncel.', 'k'); return; }
+          b.dataset.onay = '1'; b.dataset.liste = L.join(','); b.textContent = 'Onayla: ' + L.map((x) => SAYFA_AD[x]).join(' + '); b.title = 'Taslaktaki değişiklikler bu sayfalarda yayınlanacak';
+          setTimeout(() => { if (b.dataset.onay === '1') { b.dataset.onay = ''; b.textContent = 'Yayınla'; b.title = ''; } }, 8000); return; }
+        const L = (b.dataset.liste || '').split(',').filter(Boolean); b.dataset.onay = ''; b.title = ''; b.disabled = true; b.textContent = 'Yayınlanıyor…'; const eskiGm = gm;
+        try { await kaydetHemen(); for (const sy of L) await sipApi('/theme/publish?sayfa=' + sy, 'POST'); L.forEach((x) => { DEG[x] = false; }); if (gm) await genelKapat(); await yukle(); if (eskiGm) await genelAc(eskiGm); durum('✓ Yayınlandı: ' + L.map((x) => SAYFA_AD[x]).join(', ') + '. Site en geç 30 sn içinde güncellenir.', 'k'); yenile(); } catch (z) { durum('Yayınlanamadı: ' + z.message, 'd'); }
+        b.disabled = false; b.textContent = 'Yayınla'; return; }
     });
-    V.addEventListener('input', (e) => { const el = e.target; if (el.dataset.urara !== undefined) { urAra(el); return; } if (el.dataset.mad !== undefined || el.dataset.mlink !== undefined) { menuYaz(el); return; } if (el.dataset.katara !== undefined) { const q = el.value.toLocaleLowerCase('tr'); el.parentNode.querySelectorAll('[data-kl]').forEach((x) => { x.hidden = q && !x.textContent.toLocaleLowerCase('tr').includes(q); }); return; }
+    V.addEventListener('input', (e) => { const el = e.target; if (el.dataset.urara !== undefined) { urAra(el); return; } if (el.dataset.mad !== undefined || el.dataset.mlink !== undefined) { menuYaz(el); return; }
+      if (el.dataset.uad !== undefined || el.dataset.ulink !== undefined || el.dataset.uaad !== undefined || el.dataset.ualink !== undefined) { ustYaz(el); return; }
+      if (el.dataset.sad !== undefined || el.dataset.slad !== undefined || el.dataset.sllink !== undefined) { sutYaz(el); return; }
+      if (el.dataset.tad !== undefined || el.dataset.tlink !== undefined) { tabYaz(el); return; }
+      if (el.dataset.sos !== undefined) { sosYaz(el); return; }
+      if (el.dataset.lpara !== undefined) { lpCiz(el.value.trim()); return; } if (el.dataset.katara !== undefined) { const q = el.value.toLocaleLowerCase('tr'); el.parentNode.querySelectorAll('[data-kl]').forEach((x) => { x.hidden = q && !x.textContent.toLocaleLowerCase('tr').includes(q); }); return; }
       if (el.dataset.sb !== undefined) { const c = sutRef(+el.dataset.sb), v = el.value.trim(); if (!v || v === c.baslik) delete c.ad; else c.ad = el.value; kaydet(); return; }
       if (el.dataset.tab !== undefined) { const x = D.yapi.tab[+el.dataset.tab], L = (T.tab = (T.tab || []).filter((t) => t.h !== x.h)), v = el.value.trim(); if (v && v !== x.ad) L.push({ h: x.h, ad: v }); kaydet(); return; } if (el.dataset.y && el.dataset.t !== 'secim' && el.dataset.t !== 'onay') degis(el); });
     V.addEventListener('change', async (e) => { const el = e.target; if (el.dataset.yukle) { await yukleGorsel(el); return; } if (el.dataset.kv !== undefined && el.type === 'checkbox') { const L = (T_SEC.kosul.kat = T_SEC.kosul.kat || []), v = el.dataset.kv, i = L.indexOf(v); if (el.checked && i < 0) L.push(v); if (!el.checked && i >= 0) L.splice(i, 1); kaydet(); return; } if (el.id === 'tmOnzK') { onzK = el.value; yenile(); return; } if (el.dataset.sg !== undefined) { const c = sutRef(+el.dataset.sg); c.gizli = el.checked; const yer = $e('tmIc').scrollTop; siteCiz(); $e('tmIc').scrollTop = yer; kaydet(); return; } if (el.dataset.y && (el.dataset.t === 'secim' || el.dataset.t === 'onay')) degis(el); });
     V.addEventListener('toggle', (e) => { const d = e.target; if (d.classList && d.classList.contains('tmGr')) { if (d.open) acikG.add(d.dataset.g); else acikG.delete(d.dataset.g); } }, true);
-    V.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$e('tmKt').hidden) kutKapat(); kapatMn(); $e('tmDahaM').hidden = true; } });
+    V.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if ($e('tmLP')) { lpKapat(); return; } if (!$e('tmKt').hidden) kutKapat(); kapatMn(); $e('tmDahaM').hidden = true; } });
     // sürükle-bırak
     let sur = null; V.addEventListener('dragstart', (e) => { const r = e.target.closest && e.target.closest('.tmR'); if (!r) return; sur = +r.dataset.i; r.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', r.dataset.id); } catch (z) {} });
     V.addEventListener('dragover', (e) => { const r = e.target.closest && e.target.closest('.tmR'); if (sur == null || !r) return; e.preventDefault(); V.querySelectorAll('.tmR.ust,.tmR.alt').forEach((x) => x.classList.remove('ust', 'alt')); const bx = r.getBoundingClientRect(); r.classList.add(e.clientY < bx.top + bx.height / 2 ? 'ust' : 'alt'); });
     V.addEventListener('drop', (e) => { const r = e.target.closest && e.target.closest('.tmR'); if (sur == null || !r) return; e.preventDefault(); let j = +r.dataset.i; if (r.classList.contains('alt')) j++; if (j > sur) j--; tasi(sur, j); sur = null; listeCiz(); kaydet(true); });
     V.addEventListener('dragend', () => { sur = null; V.querySelectorAll('.tmR').forEach((x) => x.classList.remove('drag', 'ust', 'alt')); });
+    let usur = null; V.addEventListener('dragstart', (e) => { const t = e.target.closest && e.target.closest('[data-udrag]'); if (!t) return; usur = +t.dataset.udrag; t.closest('.tmMT').classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'm' + usur); e.dataTransfer.setDragImage(t.closest('.tmMT'), 12, 12); } catch (z) {} });
+    V.addEventListener('dragover', (e) => { if (usur == null) return; const r = e.target.closest && e.target.closest('.tmUM > .tmMT'); if (!r) return; e.preventDefault(); V.querySelectorAll('.tmMT.ust,.tmMT.alt').forEach((x) => x.classList.remove('ust', 'alt')); const bx = r.getBoundingClientRect(); r.classList.add(e.clientY < bx.top + bx.height / 2 ? 'ust' : 'alt'); });
+    V.addEventListener('drop', (e) => { if (usur == null) return; const r = e.target.closest && e.target.closest('.tmUM > .tmMT'); if (!r) return; e.preventDefault(); const L = ustRef(); let j = +r.dataset.ui; if (r.classList.contains('alt')) j++; if (j > usur) j--; if (j !== usur) L.splice(j, 0, L.splice(usur, 1)[0]); usur = null; const yer = $e('tmIc').scrollTop; siteCiz(); $e('tmIc').scrollTop = yer; kaydet(); });
+    V.addEventListener('dragend', () => { usur = null; V.querySelectorAll('.tmMT').forEach((x) => x.classList.remove('drag', 'ust', 'alt')); });
     fr().addEventListener('load', () => vurgula(false));
   };
   let araZ = null; const urAra = (el) => { clearTimeout(araZ); const kutu = el.parentNode.querySelector('[data-urb]'), q = el.value.trim(); if (!q) { kutu.hidden = true; return; }
@@ -7704,7 +7863,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
     try { if (f.size > 4 * 1024 * 1024) throw new Error('Görsel en çok 4 MB olmalı'); const r = await fetch('/api/v1/images', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': f.type }, body: f }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.hata || 'Yüklenemedi');
       let u = d.data && d.data.url; try { const U = new URL(u); if (U.origin === location.origin) u = U.pathname; } catch (z) {}
       const tx = $e('tmIc').querySelector(`[data-y="${y}"][data-t="url"]`); if (tx) { tx.value = u; degis(tx); } } catch (z) { durum(z.message, 'd'); } lb.firstChild.textContent = eski; inp.value = ''; };
-  const yukle = async () => { D = await api('/theme', 'GET'); if (sayfa === 'urun' && !onzU) { try { const L = await sipApi('/theme/products', 'GET'); const u = (L || []).find((x) => x.aktif && x.stok) || (L || [])[0]; if (u) { onzU = u.slug; UR[u.slug] = u; } } catch (z) {} } if (bloklu()) { T = D.taslak || { genel: {}, bloklar: [] }; T.genel = T.genel || {}; T.bloklar = T.bloklar || []; } else T = D.taslak || { surum: 1, tur: 'genel' }; tamamla(); durumYaz(); sekCiz(); onzCiz();
+  const yukle = async () => { if (gm) { gm = null; GS = null; } D = await api('/theme', 'GET'); if (sayfa === 'urun' && !onzU) { try { const L = await sipApi('/theme/products', 'GET'); const u = (L || []).find((x) => x.aktif && x.stok) || (L || [])[0]; if (u) { onzU = u.slug; UR[u.slug] = u; } } catch (z) {} } if (bloklu()) { T = D.taslak || { genel: {}, bloklar: [] }; T.genel = T.genel || {}; T.bloklar = T.bloklar || []; } else T = D.taslak || { surum: 1, tur: 'genel' }; tamamla(); durumYaz(); sekCiz(); onzCiz();
     if (!bloklu()) siteCiz(); else if (sek === 'genel') (sayfa === 'ana' ? genelCiz : sayfaCiz)(); else if (form && blok(form)) ac(form, false); else listeCiz(); };
   const formYenile = () => { if (!bloklu()) siteCiz(); else if (form && blok(form)) ac(form, false); else if (sek === 'genel') (sayfa === 'ana' ? genelCiz : sayfaCiz)(); else listeCiz(); };
   // ---- Ayarlar ana sayfasında "Tema" kartı ----

@@ -412,8 +412,9 @@ function ustUygula(h, M) {
   for (const m of M) { if (m.yeni) { if (!m.gizli && m.ad && m.link) out.push(yeniUstLi(m)); continue; } const x = P.get(m.h); if (!x || gor.has(m.h)) continue; gor.add(m.h); if (m.gizli) continue; out.push(ustLiUygula(x.html, m)); }
   R.L.forEach((x) => { if (!gor.has(x.h)) out.push(x.html); });
   h = h.slice(0, R.a) + out.join('') + h.slice(R.e);
-  // özgün sayıdan çok öğe: masaüstünde menü sıkışır (yazı küçülür, uzun adlar iki satıra iner), logo ve simgelerin üstüne taşmaz
-  if (out.length > R.L.length) h = h.replace('</head>', `<style id="temaUst">@media(min-width:861px){.ust-nav>ul{justify-content:safe center;gap:0}.ust-nav .mdl{padding:0 6px;font-size:13.5px;white-space:normal;line-height:1.15;text-align:center;max-width:${out.length > R.L.length + 2 ? 110 : 140}px}}@media(min-width:861px) and (max-width:1400px){.ust-nav .mdl{font-size:13px;padding:0 4px}}</style>\n</head>`);
+  // menü özgün hâlinden belirgin uzunsa (yazı + öğe başına boşluk) masaüstünde kademeli sıkışır: önce yazı/boşluk küçülür, gerekirse uzun adlar iki satıra iner; logo ve simgelerin üstüne taşmaz
+  const uz = (L) => L.reduce((t, x) => t + duzMetin(x).length + 4, 0), o0 = uz(R.L.map((x) => x.html.match(/<a\b[^>]*>([\s\S]*?)(?:<svg|<\/a>)/i)?.[1] || '')), o1 = uz(out.map((x) => x.match(/<a\b[^>]*>([\s\S]*?)(?:<svg|<\/a>)/i)?.[1] || '')), r = o0 ? o1 / o0 : 1;
+  if (r > 1.06) h = h.replace('</head>', `<style id="temaUst">@media(min-width:861px){.ust-nav>ul{justify-content:safe center;gap:0}.ust-nav .mdl{padding:0 ${r > 1.2 ? 5 : 7}px;font-size:${r > 1.2 ? 13 : 13.5}px}}${r > 1.2 ? `@media(min-width:861px) and (max-width:1499px){.ust-nav .mdl{white-space:normal;line-height:1.15;text-align:center;max-width:${r > 1.4 ? 112 : 150}px}}` : ''}</style>\n</head>`);
   return h;
 }
 // Doğrudan <a> çocuklarından oluşan kap (telefon menüsünün alt listesi) → sıra/gizle/ad/yeni
