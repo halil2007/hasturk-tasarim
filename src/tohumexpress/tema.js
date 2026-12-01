@@ -621,16 +621,16 @@ export async function temaApi(req, env, p, j, opt = {}) {
   const gov = async (b) => { try { return await req.json(); } catch (e) { return b; } };
   const yaz = async (k, v) => env.SIPARIS.put(k, JSON.stringify(v));
   if (!alt && req.method === 'GET') {
-    const html = opt.html ? opt.html(yol) : null;
+    const html = opt.html ? opt.html(yol, ns) : null;
     const t = tem(await taslak()), y = await yayin(), G = await gecmis();
     const d = { sayfa, tema: ns, taslak: t, yayinda: !!y, degisti: JSON.stringify(t) !== JSON.stringify(y ? tem(y) : bos()), gecmis: G.map((x, i) => ({ i, t: x.t, not: x.not || '', blok: (x.tema.bloklar || []).length })), turler: BLOK_TUR };
     if (sayfa === 'genel') d.yapi = html ? genelYapi(html) : {};
     else { const R = html ? ayristir(html) : null; d.yapi = R ? R.parcalar.map((x) => ({ id: x.id, ad: x.ad, alanlar: sayfa === 'ana' ? alanlarDisa(x.html) : [] })) : []; if (sayfa !== 'ana' && html) d.sabit = sabitlerDisa(html, sayfa);
       if (sayfa === 'urun' && html) { const i = html.indexOf('<div class="minis">'); d.minis = i >= 0 ? [...html.slice(i, ogeSonu(html, i)).matchAll(/<div><b>([^<]*)<\/b>\s*([^<]*)<\/div>/g)].map((m) => ({ b: duzMetin(m[1]), t: duzMetin(m[2]) })) : []; } }
-    if (sayfa !== 'ana' && opt.html) { const g = genelYapi(opt.html(SAYFA_YOL.genel)), K = new Map(); // kategori seçenekleri: menü ve alt bilgi bağlantıları
+    if (sayfa !== 'ana' && opt.html) { const g = genelYapi(opt.html(SAYFA_YOL.genel, ns)), K = new Map(); // kategori seçenekleri: menü ve alt bilgi bağlantıları
       const ekle = (h, ad) => { if (!h) return; let v = null; try { const x = new URL(h, 'https://x'); if (x.pathname === '/kategori' && x.searchParams.get('k')) v = x.searchParams.get('k') + (x.searchParams.get('alt') ? '|' + x.searchParams.get('alt') : ''); else if (/^\/[a-z0-9-]+$/.test(x.pathname) && !/^\/(hesabim|sepet|blog|iletisim|hakkimizda|kategori)$/.test(x.pathname)) v = x.pathname; } catch (e) {} if (v && !K.has(v)) K.set(v, ad); };
       [...(g.ust || []), ...(g.serit || []), ...((g.sutunlar || []).find((c) => /kategori/i.test(c.baslik)) || { linkler: [] }).linkler].forEach((x) => ekle(x.h, x.ad));
-      const html0 = opt.html(SAYFA_YOL.genel) || ''; [...html0.matchAll(/<a href="(\/kategori\?k=[^"]+)">([^<]{1,60})<\/a>/g)].forEach((m) => ekle(m[1].replace(/&amp;/g, '&'), duzMetin(m[2])));
+      const html0 = opt.html(SAYFA_YOL.genel, ns) || ''; [...html0.matchAll(/<a href="(\/kategori\?k=[^"]+)">([^<]{1,60})<\/a>/g)].forEach((m) => ekle(m[1].replace(/&amp;/g, '&'), duzMetin(m[2])));
       d.kategoriler = [...K].map(([v, ad]) => ({ v, ad })); }
     return j({ data: d });
   }

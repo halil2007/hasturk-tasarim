@@ -1,0 +1,513 @@
+{
+ "surum": 1,
+ "aciklama": "Örnek ürün YAPILARI. Fiyat, görsel ve marka yok; ornek=true kayıtlar yayına alınmadan önce düzenlenmelidir. sablon = src/tohumexpress/baski-hazir.js HAZIR anahtarı.",
+ "urunler": [
+  {
+   "slug": "standart-kartvizit-8x5",
+   "ad": "Standart kartvizit (8,2 × 5 cm)",
+   "kategori": "standart-kartvizit",
+   "kategori_yolu": [
+    "kartvizitler",
+    "standart-kartvizit"
+   ],
+   "kisa": "Mat kuşe ya da bristol kâğıtta, tek ya da çift yön baskılı kartvizit.",
+   "sablon": "kartvizit",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kraft-kartvizit",
+   "ad": "Kraft kartvizit",
+   "kategori": "kraft-kartvizit",
+   "kategori_yolu": [
+    "kartvizitler",
+    "ozel-kagit-kartvizit",
+    "kraft-kartvizit"
+   ],
+   "kisa": "Kahverengi kraft kâğıtta kartvizit; açık renkler kâğıt tonundan etkilenir.",
+   "sablon": "kartvizit",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kabartma-lakli-kartvizit",
+   "ad": "Kabartma laklı kartvizit",
+   "kategori": "kabartma-lakli-kartvizit",
+   "kategori_yolu": [
+    "kartvizitler",
+    "premium-kartvizitler",
+    "kabartma-lakli-kartvizit"
+   ],
+   "kisa": "Selefonlu kartvizitte seçili alanlara dokunulabilir kabartma lak.",
+   "sablon": "premium-kartvizit",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "el-ilani-a5",
+   "ad": "El ilanı",
+   "kategori": "el-ilani",
+   "kategori_yolu": [
+    "el-ilani-brosur",
+    "el-ilani"
+   ],
+   "kisa": "A7, A6, A5 ve A4 ebatlarda kuşe kâğıda tek ya da çift yön el ilanı.",
+   "sablon": "el-ilani",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "brosur-a4-tek-kirim",
+   "ad": "Katlamalı broşür",
+   "kategori": "brosur",
+   "kategori_yolu": [
+    "el-ilani-brosur",
+    "brosur"
+   ],
+   "kisa": "A4 ya da A3 açık ebatta, tek, Z veya içe kırımlı broşür.",
+   "sablon": "brosur",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kapi-askisi",
+   "ad": "Kapı askısı",
+   "kategori": "kapi-askisi",
+   "kategori_yolu": [
+    "el-ilani-brosur",
+    "kapi-askisi"
+   ],
+   "kisa": "Kapı koluna takılacak şekilde kesilmiş tanıtım kartı.",
+   "sablon": "el-ilani",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "dugun-davetiyesi",
+   "ad": "Davetiye",
+   "kategori": "davetiye",
+   "kategori_yolu": [
+    "davetiye-ozel-gun",
+    "davetiye"
+   ],
+   "kisa": "Farklı kâğıt ve kesim seçenekli davetiye; zarf ayrıca eklenebilir.",
+   "sablon": "davetiye",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "davetiye-zarfi",
+   "ad": "Davetiye zarfı",
+   "kategori": "davetiye-zarfi",
+   "kategori_yolu": [
+    "davetiye-ozel-gun",
+    "davetiye-zarfi"
+   ],
+   "kisa": "Davetiye ölçüsüne uygun baskılı zarf.",
+   "sablon": "antetli-zarf",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "antetli-kagit-a4",
+   "ad": "Antetli kâğıt (A4)",
+   "kategori": "antetli-kagit",
+   "kategori_yolu": [
+    "kurumsal-kirtasiye",
+    "antetli-kagit"
+   ],
+   "kisa": "Yazıcıda kullanılabilen 1. hamur kâğıda logolu antet.",
+   "sablon": "antetli-zarf",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "diplomat-zarf",
+   "ad": "Diplomat zarf",
+   "kategori": "kurumsal-zarf",
+   "kategori_yolu": [
+    "kurumsal-kirtasiye",
+    "kurumsal-zarf"
+   ],
+   "kisa": "Pencereli ya da penceresiz, logolu diplomat zarf.",
+   "sablon": "antetli-zarf",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "otokopili-form",
+   "ad": "Otokopili form",
+   "kategori": "makbuz-form",
+   "kategori_yolu": [
+    "kurumsal-kirtasiye",
+    "makbuz-form"
+   ],
+   "kisa": "İki ya da üç nüshalı, istenirse numaralı cilt halinde form.",
+   "sablon": "makbuz-form",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "otomatik-kase",
+   "ad": "Otomatik kaşe",
+   "kategori": "kase",
+   "kategori_yolu": [
+    "kurumsal-kirtasiye",
+    "kase"
+   ],
+   "kisa": "Firma bilgili otomatik kaşe; mürekkep rengi seçilebilir.",
+   "sablon": "kase",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "urun-katalogu",
+   "ad": "Ürün kataloğu",
+   "kategori": "katalog",
+   "kategori_yolu": [
+    "katalog-dergi",
+    "katalog"
+   ],
+   "kisa": "Sayfa sayısı, iç ve kapak kâğıdı ayrı seçilen katalog.",
+   "sablon": "katalog",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kurum-dergisi",
+   "ad": "Kurum dergisi",
+   "kategori": "dergi-kitapcik",
+   "kategori_yolu": [
+    "katalog-dergi",
+    "dergi-kitapcik"
+   ],
+   "kisa": "Tel dikiş ya da Amerikan ciltli dergi ve kitapçık.",
+   "sablon": "katalog",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kuse-sticker",
+   "ad": "Kuşe sticker",
+   "kategori": "sticker",
+   "kategori_yolu": [
+    "sticker-etiket",
+    "sticker"
+   ],
+   "kisa": "Tabaka halinde, şekline göre kesimli kuşe etiket.",
+   "sablon": "sticker",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "seffaf-sticker",
+   "ad": "Şeffaf sticker",
+   "kategori": "seffaf-sticker",
+   "kategori_yolu": [
+    "sticker-etiket",
+    "sticker",
+    "seffaf-sticker"
+   ],
+   "kisa": "Şeffaf zeminli etiket; beyaz mürekkep seçeneği ürüne göre değişir.",
+   "sablon": "sticker",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "rulo-etiket",
+   "ad": "Rulo etiket",
+   "kategori": "rulo-etiket",
+   "kategori_yolu": [
+    "sticker-etiket",
+    "rulo-etiket"
+   ],
+   "kisa": "Etiket makinesine uygun çekirdek ve sarım yönüyle rulo etiket.",
+   "sablon": "rulo-etiket",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "plastik-kalem",
+   "ad": "Baskılı plastik kalem",
+   "kategori": "kalem",
+   "kategori_yolu": [
+    "promosyon",
+    "kalem"
+   ],
+   "kisa": "Gövde ya da klipsine logo basılan tükenmez kalem.",
+   "sablon": "kalem",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "seramik-kupa",
+   "ad": "Baskılı seramik kupa",
+   "kategori": "kupa-termos",
+   "kategori_yolu": [
+    "promosyon",
+    "kupa-termos"
+   ],
+   "kisa": "Beyaz ya da renkli seramik kupaya baskı.",
+   "sablon": "kupa",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "buzdolabi-magneti",
+   "ad": "Buzdolabı magneti",
+   "kategori": "magnet",
+   "kategori_yolu": [
+    "promosyon",
+    "magnet"
+   ],
+   "kisa": "Kesimli mıknatıslı tanıtım ürünü.",
+   "sablon": "magnet",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "baskili-tisort",
+   "ad": "Baskılı tişört",
+   "kategori": "tisort",
+   "kategori_yolu": [
+    "tekstil",
+    "tisort"
+   ],
+   "kisa": "Ön, arka ya da iki yüze baskılı tişört; beden dağılımı siparişte girilir.",
+   "sablon": "tekstil",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "baskili-sweatshirt",
+   "ad": "Baskılı sweatshirt",
+   "kategori": "sweatshirt",
+   "kategori_yolu": [
+    "tekstil",
+    "sweatshirt"
+   ],
+   "kisa": "Kapüşonlu ya da bisiklet yaka baskılı sweatshirt.",
+   "sablon": "tekstil",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "ham-bez-canta",
+   "ad": "Baskılı ham bez çanta",
+   "kategori": "bez-canta",
+   "kategori_yolu": [
+    "tekstil",
+    "bez-canta"
+   ],
+   "kisa": "Tek ya da iki yüzüne baskılı ham bez çanta.",
+   "sablon": "canta",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "duvar-takvimi",
+   "ad": "Duvar takvimi",
+   "kategori": "duvar-takvimi",
+   "kategori_yolu": [
+    "takvim",
+    "duvar-takvimi"
+   ],
+   "kisa": "Tek yaprak ya da spiralli, 12 aylık duvar takvimi.",
+   "sablon": "takvim",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "gemici-takvim",
+   "ad": "Gemici takvim",
+   "kategori": "gemici-takvim",
+   "kategori_yolu": [
+    "takvim",
+    "gemici-takvim"
+   ],
+   "kisa": "Üç ayı birlikte gösteren spiralli takvim.",
+   "sablon": "takvim",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "pvc-kapli-menu",
+   "ad": "PVC kaplı menü",
+   "kategori": "menu",
+   "kategori_yolu": [
+    "restoran-kafe",
+    "menu"
+   ],
+   "kisa": "Silinebilir yüzeyli tek sayfa ya da katlamalı menü.",
+   "sablon": "menu",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kagit-amerikan-servis",
+   "ad": "Kâğıt amerikan servis",
+   "kategori": "amerikan-servis",
+   "kategori_yolu": [
+    "restoran-kafe",
+    "amerikan-servis"
+   ],
+   "kisa": "Tek kullanımlık baskılı masa örtüsü.",
+   "sablon": "amerikan-servis",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "logolu-islak-mendil",
+   "ad": "Logolu ıslak mendil",
+   "kategori": "logolu-dolum",
+   "kategori_yolu": [
+    "restoran-kafe",
+    "logolu-dolum"
+   ],
+   "kisa": "Kolonyalı ya da kokulu, baskılı paket ıslak mendil.",
+   "sablon": "dolum-urun",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "afis-50x70",
+   "ad": "Afiş",
+   "kategori": "afis-poster",
+   "kategori_yolu": [
+    "buyuk-format",
+    "afis-poster"
+   ],
+   "kisa": "İç mekân için standart ebatlarda afiş baskısı.",
+   "sablon": "afis-poster",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "branda-baski",
+   "ad": "Branda baskı",
+   "kategori": "branda",
+   "kategori_yolu": [
+    "buyuk-format",
+    "branda"
+   ],
+   "kisa": "Metrekare ölçüyle, kuş gözü ve kenar dikişi seçenekli branda.",
+   "sablon": "branda",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "roll-up-85x200",
+   "ad": "Roll-up",
+   "kategori": "roll-up",
+   "kategori_yolu": [
+    "buyuk-format",
+    "roll-up"
+   ],
+   "kisa": "Mekanizma ve baskı birlikte ya da yalnız baskı olarak roll-up.",
+   "sablon": "roll-up",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "gonder-bayragi",
+   "ad": "Gönder bayrağı",
+   "kategori": "bayrak",
+   "kategori_yolu": [
+    "buyuk-format",
+    "bayrak"
+   ],
+   "kisa": "Direğe takılan kurumsal bayrak; ebat ve kumaş seçilir.",
+   "sablon": "bayrak",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "karton-canta",
+   "ad": "Baskılı karton çanta",
+   "kategori": "karton-canta",
+   "kategori_yolu": [
+    "ambalaj",
+    "karton-canta"
+   ],
+   "kisa": "Bristol ya da kraft, sap tipi seçilebilen mağaza çantası.",
+   "sablon": "canta",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kraft-kagit-poset",
+   "ad": "Kraft kâğıt poşet",
+   "kategori": "kagit-poset",
+   "kategori_yolu": [
+    "ambalaj",
+    "kagit-poset"
+   ],
+   "kisa": "Burgu ya da yassı saplı kraft poşet.",
+   "sablon": "canta",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "foto-kart-paket",
+   "ad": "Fotoğraf kartı paketi",
+   "kategori": "foto-kart",
+   "kategori_yolu": [
+    "foto-baski",
+    "foto-kart"
+   ],
+   "kisa": "Adet paketleri halinde fotoğraf baskısı.",
+   "sablon": "foto-baski",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  },
+  {
+   "slug": "kanvas-tablo",
+   "ad": "Kanvas tablo",
+   "kategori": "kanvas-tablo",
+   "kategori_yolu": [
+    "foto-baski",
+    "kanvas-tablo"
+   ],
+   "kisa": "Ahşap şaseye gerili kanvas fotoğraf baskısı.",
+   "sablon": "foto-baski",
+   "fiyat": null,
+   "gorsel": null,
+   "ornek": true
+  }
+ ]
+}

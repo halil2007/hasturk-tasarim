@@ -1,0 +1,192 @@
+{
+ "surum": 1,
+ "hero": [
+  {
+   "baslik": "Baskı işinizi seçeneklerden kargoya tek ekranda yönetin",
+   "alt": "Ebatı, kâğıdı ve adedi seçin; fiyatı ve kargoya veriliş tarihini sipariş vermeden görün.",
+   "dugme": "Ürünleri incele",
+   "dugme2": "Teklif iste"
+  },
+  {
+   "baslik": "Kartvizitten brandaya, işletmenizin bütün baskıları",
+   "alt": "Kâğıt, kaplama ve üretim süresini kendiniz belirleyin. Dosyanız baskıdan önce kontrol edilir.",
+   "dugme": "Kategorilere göz at",
+   "dugme2": "Dosya hazırlama rehberi"
+  },
+  {
+   "baslik": "Ne bastıracağınızı seçin, gerisini adım adım ilerletin",
+   "alt": "Seçenekleri karşılaştırın, tasarımınızı yükleyin ya da tasarımı bize bırakın; siparişinizi her aşamada takip edin.",
+   "dugme": "Hemen başla",
+   "dugme2": "Nasıl çalışır?"
+  }
+ ],
+ "arama_ipucu": "Ne bastırmak istiyorsunuz? Örn. kartvizit, sticker, roll-up",
+ "guven": [
+  {
+   "simge": "takvim",
+   "baslik": "Kargo tarihi önceden belli",
+   "metin": "Seçtiğiniz üretim süresine göre tarih ürün sayfasında görünür."
+  },
+  {
+   "simge": "dosya",
+   "baslik": "Baskı öncesi dosya kontrolü",
+   "metin": "Ölçü, taşma payı ve çözünürlük kontrol edilir."
+  },
+  {
+   "simge": "kalem",
+   "baslik": "Tasarım desteği",
+   "metin": "Hazır tasarımınız yoksa ekibimiz hazırlar."
+  },
+  {
+   "simge": "kilit",
+   "baslik": "Güvenli ödeme",
+   "metin": "3D Secure ile kartla ödeme."
+  },
+  {
+   "simge": "fatura",
+   "baslik": "Bireysel ve kurumsal fatura",
+   "metin": "Fatura bilgilerinizi ödeme sırasında seçin."
+  }
+ ],
+ "nasil_calisir": [
+  {
+   "adim": 1,
+   "baslik": "Ürünü ve seçenekleri belirleyin",
+   "metin": "Ebat, kâğıt, kaplama ve adedi seçin; fiyat ve kargo tarihi anında güncellenir."
+  },
+  {
+   "adim": 2,
+   "baslik": "Ödemeyi tamamlayın",
+   "metin": "Sepetinizi onaylayın, bireysel ya da kurumsal faturayla ödeyin."
+  },
+  {
+   "adim": 3,
+   "baslik": "Tasarımınızı yükleyin",
+   "metin": "Dosyanızı sipariş sayfanızdan yükleyin ya da tasarım hizmetini seçin. Dosya kontrol edilip onaya sunulur."
+  },
+  {
+   "adim": 4,
+   "baslik": "Üretim ve kargo",
+   "metin": "Onaylanan iş üretime girer; kargoya verildiğinde takip numarası iletilir."
+  }
+ ],
+ "sektorler": [
+  {
+   "slug": "restoran-kafe",
+   "baslik": "Restoran ve kafe",
+   "metin": "Menü, amerikan servis, QR masa kartı ve logolu ıslak mendil.",
+   "kategoriler": [
+    "menu",
+    "amerikan-servis",
+    "masa-karti",
+    "logolu-dolum"
+   ]
+  },
+  {
+   "slug": "emlak",
+   "baslik": "Emlak ofisleri",
+   "metin": "Kartvizit, el ilanı, \"Satılık/Kiralık\" brandası ve kapı askısı.",
+   "kategoriler": [
+    "standart-kartvizit",
+    "el-ilani",
+    "branda",
+    "kapi-askisi"
+   ]
+  },
+  {
+   "slug": "egitim",
+   "baslik": "Okul ve kurslar",
+   "metin": "Broşür, sertifika, katalog, roll-up ve baskılı tişört.",
+   "kategoriler": [
+    "brosur",
+    "dergi-kitapcik",
+    "roll-up",
+    "tisort"
+   ]
+  },
+  {
+   "slug": "etkinlik",
+   "baslik": "Etkinlik ve organizasyon",
+   "metin": "Davetiye, afiş, roll-up, yaka kartı ve bayrak.",
+   "kategoriler": [
+    "davetiye",
+    "afis-poster",
+    "roll-up",
+    "bayrak"
+   ]
+  },
+  {
+   "slug": "kurumsal",
+   "baslik": "Kurumsal firmalar",
+   "metin": "Antetli kâğıt, zarf, katalog, ajanda ve promosyon ürünleri.",
+   "kategoriler": [
+    "antetli-kagit",
+    "kurumsal-zarf",
+    "katalog",
+    "defter-ajanda"
+   ]
+  },
+  {
+   "slug": "e-ticaret",
+   "baslik": "E-ticaret ve butikler",
+   "metin": "Ürün etiketi, teşekkür kartı, karton çanta ve kutu.",
+   "kategoriler": [
+    "sticker",
+    "tesekkur-karti",
+    "karton-canta",
+    "kutu"
+   ]
+  },
+  {
+   "slug": "saglik",
+   "baslik": "Klinik ve eczaneler",
+   "metin": "Randevu kartı, reçete bloknotu, kâğıt poşet ve form.",
+   "kategoriler": [
+    "standart-kartvizit",
+    "bloknot",
+    "kagit-poset",
+    "makbuz-form"
+   ]
+  }
+ ],
+ "bolum_basliklari": {
+  "kategoriler": {
+   "baslik": "Ne bastırmak istiyorsunuz?",
+   "alt": "Ürün grubunu seçin, seçenekleri ürün sayfasında belirleyin."
+  },
+  "one_cikan": {
+   "baslik": "En çok tercih edilenler",
+   "alt": "İşletmelerin en sık sipariş ettiği ürünler."
+  },
+  "sektorler": {
+   "baslik": "Sektörünüze göre",
+   "alt": "İşletmenize uygun ürünleri bir arada görün."
+  },
+  "malzeme": {
+   "baslik": "Kâğıt ve kaplamaları karşılaştırın",
+   "alt": "Hangi kâğıdın, hangi kaplamanın ne işe yaradığını malzeme kütüphanesinde inceleyin.",
+   "dugme": "Malzeme kütüphanesi"
+  },
+  "dosya": {
+   "baslik": "Dosyanızı baskıya hazırlayın",
+   "alt": "Taşma payı, çözünürlük ve renk modu: üç kural, kısa rehber.",
+   "dugme": "Dosya hazırlama rehberi"
+  },
+  "teklif": {
+   "baslik": "Listede olmayan bir ölçü ya da yüksek adet mi?",
+   "alt": "Ölçü, malzeme ve adedi yazın; size özel fiyat hazırlayalım.",
+   "dugme": "Teklif iste"
+  },
+  "bulten": {
+   "baslik": "Yeni ürün ve kampanyalardan haberdar olun",
+   "alt": "Ayda birkaç e-posta; istediğiniz zaman abonelikten çıkabilirsiniz."
+  }
+ },
+ "yer_tutucular": {
+  "firma_adi": "Firma Adı",
+  "logo": "LOGO",
+  "telefon": "[Telefon]",
+  "eposta": "[E-posta]",
+  "adres": "[Adres]"
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "surum": 1,
+ "kategoriler": {
+  "kartvizitler": {
+   "baslik": "Kartvizit baskısı",
+   "meta": "Kartvizit baskısında ebat, kâğıt, selefon ve kesim seçenekleri; dijital ve ofset baskı farkı, dosya hazırlama ve teslim süresi.",
+   "aciklama": "Kartvizit, ilk görüşmede bırakılan ve uzun süre saklanan basılı üründür. Standart ölçü 8,2 × 5 cm'dir; 9 × 5 cm ve kare ölçüler de kullanılır. Kâğıt seçiminde en yaygın tercih mat kuşedir; daha doğal bir görünüm için kraft, dokulu bir yüzey için tuale ya da sedefli kâğıtlar seçilebilir.\n\nAz adetli siparişlerde dijital baskı hızlı ve ekonomiktir. Adet yükseldikçe ofset baskı birim maliyette avantaj sağlar; ancak ofsette ebat ve kâğıt seçenekleri daha sınırlıdır. Selefon (ince plastik kaplama) kartviziti çizilmeye ve neme karşı korur: mat selefon sade, parlak selefon canlı, soft touch kadifemsi bir dokunuş verir. Kabartma lak logoyu dokunulabilir hale getirir.\n\nBaskıya göndermeden önce dosyanın kesim çizgisinden her kenarda 2–3 mm taşacak şekilde hazırlanması ve önemli yazıların kenardan en az 3 mm içeride tutulması gerekir. Teslim süresi seçilen baskı tekniğine ve üretim süresine göre ürün sayfasında gösterilir.",
+   "paragraflar": [
+    "Kartvizit, ilk görüşmede bırakılan ve uzun süre saklanan basılı üründür. Standart ölçü 8,2 × 5 cm'dir; 9 × 5 cm ve kare ölçüler de kullanılır. Kâğıt seçiminde en yaygın tercih mat kuşedir; daha doğal bir görünüm için kraft, dokulu bir yüzey için tuale ya da sedefli kâğıtlar seçilebilir.",
+    "Az adetli siparişlerde dijital baskı hızlı ve ekonomiktir. Adet yükseldikçe ofset baskı birim maliyette avantaj sağlar; ancak ofsette ebat ve kâğıt seçenekleri daha sınırlıdır. Selefon (ince plastik kaplama) kartviziti çizilmeye ve neme karşı korur: mat selefon sade, parlak selefon canlı, soft touch kadifemsi bir dokunuş verir. Kabartma lak logoyu dokunulabilir hale getirir.",
+    "Baskıya göndermeden önce dosyanın kesim çizgisinden her kenarda 2–3 mm taşacak şekilde hazırlanması ve önemli yazıların kenardan en az 3 mm içeride tutulması gerekir. Teslim süresi seçilen baskı tekniğine ve üretim süresine göre ürün sayfasında gösterilir."
+   ],
+   "sss": [
+    {
+     "soru": "Standart kartvizit ölçüsü nedir?",
+     "cevap": "Türkiye'de en yaygın ölçü 8,2 × 5 cm'dir. 9 × 5 cm ve 5,5 × 5,5 cm gibi kare ölçüler de kullanılır."
+    },
+    {
+     "soru": "Dijital mi, ofset mi seçmeliyim?",
+     "cevap": "Birkaç yüz adede kadar dijital baskı genellikle daha uygundur. Binlerce adette ofset birim maliyeti düşürür; ofsette seçenekler daha sınırlı olabilir."
+    },
+    {
+     "soru": "Selefon gerekli mi?",
+     "cevap": "Zorunlu değildir; ancak kartvizit cüzdanda ve masada uzun süre kullanılacaksa selefon yüzeyi çizilmeye ve neme karşı korur."
+    },
+    {
+     "soru": "Kraft kâğıda beyaz yazı basılır mı?",
+     "cevap": "Standart dört renk baskıda beyaz mürekkep yoktur; kraft üzerinde açık renkler kâğıt tonunu alır. Koyu renkli yazı ve logo tercih edilmelidir."
+    },
+    {
+     "soru": "Dosyamı nasıl hazırlamalıyım?",
+     "cevap": "Her kenarda 2–3 mm taşma payı bırakın, 300 dpi çözünürlük ve CMYK renk modu kullanın, yazıları eğriye çevirin ya da PDF içine gömün."
+    }
+   ],
+   "kelime": 136
+  },
+  "el-ilani-brosur": {
+   "baslik": "El ilanı ve broşür baskısı",
+   "meta": "El ilanı ve broşür baskısında A7–A3 ebatlar, kuşe kâğıt gramajları, kırım türleri ve dosya hazırlama bilgisi.",
+   "aciklama": "El ilanı, kampanya ya da açılış duyurusunu kısa sürede çok kişiye ulaştırmak için kullanılır. A6 ve A5 en çok tercih edilen ebatlardır; daha fazla bilgi gereken durumlarda A4 kullanılır. El ilanında genellikle parlak kuşe kâğıt tercih edilir; gramaj yükseldikçe kâğıt kalınlaşır ve elde daha dayanıklı durur.\n\nBroşür ise katlanarak sayfalara bölünen tanıtım ürünüdür. Tek kırım (ikiye katlama), Z kırım (akordeon) ve içe kırım (üç bölmeli, iç içe) en yaygın türlerdir. Kırım türü, metnin ve görsellerin hangi sırayla okunacağını belirler; bu yüzden tasarım kırım çizgilerine göre bölünmelidir.\n\nKapı askısı, kapı koluna takılacak şekilde özel kesilmiş bir ilan türüdür ve konut bölgelerinde dağıtım için kullanılır. Tüm ürünlerde baskı yönü (tek ya da çift yön), kâğıt türü ve adet seçilerek fiyat ve teslim tarihi görülür.\n\nDağıtım yapılacak ürünlerde kâğıt gramajı, el ilanının elde bükülüp bükülmemesini doğrudan etkiler.",
+   "paragraflar": [
+    "El ilanı, kampanya ya da açılış duyurusunu kısa sürede çok kişiye ulaştırmak için kullanılır. A6 ve A5 en çok tercih edilen ebatlardır; daha fazla bilgi gereken durumlarda A4 kullanılır. El ilanında genellikle parlak kuşe kâğıt tercih edilir; gramaj yükseldikçe kâğıt kalınlaşır ve elde daha dayanıklı durur.",
+    "Broşür ise katlanarak sayfalara bölünen tanıtım ürünüdür. Tek kırım (ikiye katlama), Z kırım (akordeon) ve içe kırım (üç bölmeli, iç içe) en yaygın türlerdir. Kırım türü, metnin ve görsellerin hangi sırayla okunacağını belirler; bu yüzden tasarım kırım çizgilerine göre bölünmelidir.",
+    "Kapı askısı, kapı koluna takılacak şekilde özel kesilmiş bir ilan türüdür ve konut bölgelerinde dağıtım için kullanılır. Tüm ürünlerde baskı yönü (tek ya da çift yön), kâğıt türü ve adet seçilerek fiyat ve teslim tarihi görülür.",
+    "Dağıtım yapılacak ürünlerde kâğıt gramajı, el ilanının elde bükülüp bükülmemesini doğrudan etkiler."
+   ],
+   "sss": [
+    {
+     "soru": "El ilanı için hangi ebat uygun?",
+     "cevap": "Kısa duyurular için A6, menü, kampanya listesi gibi daha fazla bilgi için A5 ya da A4 uygundur."
+    },
+    {
+     "soru": "Broşürde kırım türünü nasıl seçerim?",
+     "cevap": "İki sayfalık bilgi için tek kırım, adım adım anlatım için Z kırım, kapağı olan üç bölmeli tanıtım için içe kırım tercih edilir."
+    },
+    {
+     "soru": "Gramaj ne demek?",
+     "cevap": "Kâğıdın metrekare başına ağırlığıdır (gr/m²). Gramaj arttıkça kâğıt kalınlaşır ve sertleşir."
+    },
+    {
+     "soru": "Çift yön baskı ne demek?",
+     "cevap": "Kâğıdın iki yüzüne de baskı yapılmasıdır. Tek yön baskıda arka yüz boş kalır."
+    },
+    {
+     "soru": "Broşür tasarımında kırım payı gerekir mi?",
+     "cevap": "Evet. Metinlerin kırım çizgisine denk gelmemesi için her panelde kırımdan birkaç milimetre içeride kalınmalıdır."
+    }
+   ],
+   "kelime": 134
+  },
+  "davetiye-ozel-gun": {
+   "baslik": "Davetiye ve özel gün baskıları",
+   "meta": "Düğün, nişan ve kurumsal davetiye baskısında kâğıt, ebat, kesim ve zarf seçenekleri; dosya ve teslim bilgisi.",
+   "aciklama": "Davetiye, etkinliğin tarzını konuklara ilk gösteren basılı üründür. Düğün, nişan, sünnet, açılış ve kurumsal etkinlik davetiyelerinde kâğıt seçimi belirleyicidir: kraft doğal ve sade, tuale ve keten dokulu kâğıtlar klasik, sedefli kâğıtlar ışıkta hafif parlayan bir görünüm verir.\n\nDavetiyeler düz kesim, oval köşe ya da katlamalı olarak hazırlanabilir. Zarf, davetiye ölçüsüne uygun seçilmeli ve isterseniz aynı tasarım diliyle basılmalıdır. Davetiyeyle birlikte masa kartı, teşekkür kartı ve hediye etiketi gibi tamamlayıcı ürünler de aynı kâğıt ve renklerle hazırlanabilir.\n\nDavetiyelerde isim, tarih ve adres bilgilerinin baskıdan önce dikkatle kontrol edilmesi gerekir; kişiye özel üretildikleri için onay sonrası değişiklik mümkün olmayabilir. Teslim süresi kâğıt ve kesim seçimine göre ürün sayfasında gösterilir.\n\nDavetiye metninde etkinlik saati, adres ve iletişim için bir telefon numarası bulunması konukların işini kolaylaştırır. Yerleşim düzeni ve yazı tipi seçiminde okunabilirlik, süslemeden önce gelmelidir.",
+   "paragraflar": [
+    "Davetiye, etkinliğin tarzını konuklara ilk gösteren basılı üründür. Düğün, nişan, sünnet, açılış ve kurumsal etkinlik davetiyelerinde kâğıt seçimi belirleyicidir: kraft doğal ve sade, tuale ve keten dokulu kâğıtlar klasik, sedefli kâğıtlar ışıkta hafif parlayan bir görünüm verir.",
+    "Davetiyeler düz kesim, oval köşe ya da katlamalı olarak hazırlanabilir. Zarf, davetiye ölçüsüne uygun seçilmeli ve isterseniz aynı tasarım diliyle basılmalıdır. Davetiyeyle birlikte masa kartı, teşekkür kartı ve hediye etiketi gibi tamamlayıcı ürünler de aynı kâğıt ve renklerle hazırlanabilir.",
+    "Davetiyelerde isim, tarih ve adres bilgilerinin baskıdan önce dikkatle kontrol edilmesi gerekir; kişiye özel üretildikleri için onay sonrası değişiklik mümkün olmayabilir. Teslim süresi kâğıt ve kesim seçimine göre ürün sayfasında gösterilir.",
+    "Davetiye metninde etkinlik saati, adres ve iletişim için bir telefon numarası bulunması konukların işini kolaylaştırır. Yerleşim düzeni ve yazı tipi seçiminde okunabilirlik, süslemeden önce gelmelidir."
+   ],
+   "sss": [
+    {
+     "soru": "Davetiye kaç gün önce sipariş edilmeli?",
+     "cevap": "Konuklara dağıtım süresi de düşünülerek etkinlikten en az 4–6 hafta önce sipariş verilmesi önerilir."
+    },
+    {
+     "soru": "Zarf ayrıca mı seçiliyor?",
+     "cevap": "Evet, zarf ayrı bir seçenek ya da ürün olarak eklenir; ölçüsü davetiyeye uygun seçilmelidir."
+    },
+    {
+     "soru": "Baskı öncesi prova görebilir miyim?",
+     "cevap": "Dosyanız onaya gönderildiğinde dijital prova paylaşılır; onayınızdan sonra üretime geçilir."
+    },
+    {
+     "soru": "Davetiye iade edilebilir mi?",
+     "cevap": "Kişiye özel üretildiği için cayma hakkı kapsamı dışındadır. Üretim hatalarında ise yasal haklarınız saklıdır."
+    }
+   ],
+   "kelime": 132
+  },
+  "kurumsal-kirtasiye": {
+   "baslik": "Kurumsal kırtasiye baskısı",
+   "meta": "Antetli kâğıt, zarf, otokopili form, bloknot, cepli dosya ve kaşe; kurumsal kırtasiye için kâğıt ve ebat bilgisi.",
+   "aciklama": "Kurumsal kırtasiye, firmanın yazışmalarda ve evrak sunumunda kullandığı basılı ürünlerin bütünüdür. Antetli kâğıt genellikle 1. hamur (ofset) kâğıda basılır; bu kâğıt ofis yazıcısında sorunsuz kullanılabilir. Zarf seçiminde diplomat zarf mektup ve fatura gönderimi için, torba zarf ise A5–A3 evrak için uygundur; pencereli zarfta adres bilgisi içteki belgeden görünür.\n\nOtokopili (karbonsuz) formlar, makbuz, irsaliye ve sipariş formu gibi belgelerin iki ya da üç nüsha halinde doldurulmasını sağlar. Formlar cilt halinde hazırlanır ve istenirse sıra numarası (numaratör) basılır. Bloknot ve cepli dosya, toplantı ve teklif sunumlarında kurum kimliğini tamamlar.\n\nKaşelerde otomatik kaşe gövdesi, ölçüsü ve mürekkep rengi seçilir; firma unvanı, adres ve vergi bilgileri dosyada hatasız yazılmalıdır. Tüm kırtasiye ürünlerinde aynı logo, renk ve yazı tipinin kullanılması kurumsal görünümü tutarlı kılar.\n\nSiparişte vergi ve iletişim bilgilerinin güncel olduğundan emin olun.",
+   "paragraflar": [
+    "Kurumsal kırtasiye, firmanın yazışmalarda ve evrak sunumunda kullandığı basılı ürünlerin bütünüdür. Antetli kâğıt genellikle 1. hamur (ofset) kâğıda basılır; bu kâğıt ofis yazıcısında sorunsuz kullanılabilir. Zarf seçiminde diplomat zarf mektup ve fatura gönderimi için, torba zarf ise A5–A3 evrak için uygundur; pencereli zarfta adres bilgisi içteki belgeden görünür.",
+    "Otokopili (karbonsuz) formlar, makbuz, irsaliye ve sipariş formu gibi belgelerin iki ya da üç nüsha halinde doldurulmasını sağlar. Formlar cilt halinde hazırlanır ve istenirse sıra numarası (numaratör) basılır. Bloknot ve cepli dosya, toplantı ve teklif sunumlarında kurum kimliğini tamamlar.",
+    "Kaşelerde otomatik kaşe gövdesi, ölçüsü ve mürekkep rengi seçilir; firma unvanı, adres ve vergi bilgileri dosyada hatasız yazılmalıdır. Tüm kırtasiye ürünlerinde aynı logo, renk ve yazı tipinin kullanılması kurumsal görünümü tutarlı kılar.",
+    "Siparişte vergi ve iletişim bilgilerinin güncel olduğundan emin olun."
+   ],
+   "sss": [
+    {
+     "soru": "Antetli kâğıt yazıcıda kullanılabilir mi?",
+     "cevap": "Evet. 1. hamur kâğıda basılan antetli kâğıtlar ofis lazer ve mürekkep püskürtmeli yazıcılarda kullanılabilir."
+    },
+    {
+     "soru": "Otokopili form nedir?",
+     "cevap": "Üst nüshaya yazılan bilginin alttaki nüshalara karbon kâğıdı gerekmeden geçtiği, kimyasal kaplamalı form kâğıdıdır."
+    },
+    {
+     "soru": "Numaratör ne işe yarar?",
+     "cevap": "Her forma sıra numarası basar; makbuz ve irsaliye gibi takip gerektiren belgelerde kullanılır."
+    },
+    {
+     "soru": "Pencereli zarf hangi durumda seçilir?",
+     "cevap": "İçteki belgede alıcı adresi basılıysa pencereli zarf, adresin ayrıca yazılmasını gereksiz kılar."
+    },
+    {
+     "soru": "Kaşe için hangi bilgileri vermeliyim?",
+     "cevap": "Kaşede görünecek unvan, adres, vergi dairesi ve numarası gibi bilgileri satır satır, yazım hatası olmadan iletmelisiniz."
+    }
+   ],
+   "kelime": 128
+  },
+  "katalog-dergi": {
+   "baslik": "Katalog ve dergi baskısı",
+   "meta": "Katalog, dergi ve kitapçık baskısında sayfa sayısı, iç ve kapak kâğıdı, tel dikiş ve Amerikan cilt seçenekleri.",
+   "aciklama": "Katalog ve dergiler çok sayfalı basılı ürünlerdir; seçeneklerin çoğu iç sayfalar ve kapak için ayrı ayrı belirlenir. İç sayfalarda daha ince, kapakta daha kalın kâğıt kullanmak yaygındır; kapağa selefon ya da lak uygulanarak dayanıklılık artırılır.\n\nCilt türü sayfa sayısına göre seçilir. Tel dikiş, ortadan katlanan sayfaların sırtından tel ile tutturulmasıdır; ince katalog ve dergilerde ekonomik bir çözümdür. Tel dikişte toplam sayfa sayısının 4'ün katı olması gerekir. Amerikan cilt (sıcak tutkal ile sırt yapıştırma) daha kalın yayınlarda kullanılır ve sırta yazı basılabilir.\n\nSayfa sayısı genellikle \"iç sayfa + kapak\" olarak ifade edilir (örneğin 16+4). Dosya hazırlanırken her sayfa için taşma payı bırakılmalı, sayfalar baskı sırasına göre değil okuma sırasına göre tek PDF olarak gönderilmelidir. Teslim süresi sayfa sayısı ve cilt türüne göre değişir.\n\nFotoğrafların yoğun olduğu kataloglarda kuşe kâğıt, metin ağırlıklı yayınlarda 1. hamur kâğıt tercih edilir.",
+   "paragraflar": [
+    "Katalog ve dergiler çok sayfalı basılı ürünlerdir; seçeneklerin çoğu iç sayfalar ve kapak için ayrı ayrı belirlenir. İç sayfalarda daha ince, kapakta daha kalın kâğıt kullanmak yaygındır; kapağa selefon ya da lak uygulanarak dayanıklılık artırılır.",
+    "Cilt türü sayfa sayısına göre seçilir. Tel dikiş, ortadan katlanan sayfaların sırtından tel ile tutturulmasıdır; ince katalog ve dergilerde ekonomik bir çözümdür. Tel dikişte toplam sayfa sayısının 4'ün katı olması gerekir. Amerikan cilt (sıcak tutkal ile sırt yapıştırma) daha kalın yayınlarda kullanılır ve sırta yazı basılabilir.",
+    "Sayfa sayısı genellikle \"iç sayfa + kapak\" olarak ifade edilir (örneğin 16+4). Dosya hazırlanırken her sayfa için taşma payı bırakılmalı, sayfalar baskı sırasına göre değil okuma sırasına göre tek PDF olarak gönderilmelidir. Teslim süresi sayfa sayısı ve cilt türüne göre değişir.",
+    "Fotoğrafların yoğun olduğu kataloglarda kuşe kâğıt, metin ağırlıklı yayınlarda 1. hamur kâğıt tercih edilir."
+   ],
+   "sss": [
+    {
+     "soru": "Tel dikişte sayfa sayısı neden 4'ün katı olmalı?",
+     "cevap": "Her kâğıt yaprağı ortadan katlandığında 4 sayfa oluşturur; bu yüzden toplam sayfa sayısı 4'ün katı olmalıdır."
+    },
+    {
+     "soru": "16+4 ne demek?",
+     "cevap": "16 iç sayfa ve 4 sayfalık kapak (dış ve iç kapak yüzleri) anlamına gelir."
+    },
+    {
+     "soru": "Hangi cilt türünü seçmeliyim?",
+     "cevap": "İnce yayınlarda tel dikiş, kalın ve sırtı yazılı olması istenen yayınlarda Amerikan cilt uygundur."
+    },
+    {
+     "soru": "Dosyayı nasıl göndermeliyim?",
+     "cevap": "Tüm sayfaları okuma sırasıyla, taşma paylı ve tek PDF dosyası olarak göndermeniz önerilir."
+    }
+   ],
+   "kelime": 136
+  },
+  "sticker-etiket": {
+   "baslik": "Sticker ve etiket baskısı",
+   "meta": "Kuşe, şeffaf, kraft ve metalize sticker; rulo etiket, cam ve zemin sticker baskısında malzeme ve kesim seçenekleri.",
+   "aciklama": "Sticker ve etiketler ambalaj, ürün tanıtımı, kampanya ve yönlendirme için kullanılır. Malzeme seçimi kullanım yerine göre yapılır: kuşe etiket kâğıt tabanlıdır ve iç mekânda, kuru yüzeylerde uygundur; opak ve şeffaf plastik (PP) etiketler neme karşı daha dayanıklıdır. Şeffaf etikette zemin görünür, bu yüzden tasarımdaki açık renkler yüzeyin rengini alır. Kraft etiket doğal ürün ambalajlarında, metalize etiket ise altın ya da gümüş görünüm istenen ürünlerde tercih edilir.\n\nTabaka sticker, bir yaprak üzerine çok sayıda etiketin dizildiği ve elle uygulanan türdür. Rulo etiket ise etiket makinesine takılır; siparişte rulo çekirdek çapı ve sarım yönü makineye göre belirtilmelidir.\n\nKesim şekli (kare, yuvarlak, oval ya da özel kontur) tasarımla birlikte belirlenir. Özel kesimde, kesim çizgisi tasarım dosyasında ayrı bir katman olarak gönderilmelidir.\n\nEtiketin yapışacağı yüzeyin temiz ve kuru olması, yapışmanın kalıcılığını artırır. Soğuk ortamda kullanılacak etiketlerde bu durum ayrıca belirtilmelidir.",
+   "paragraflar": [
+    "Sticker ve etiketler ambalaj, ürün tanıtımı, kampanya ve yönlendirme için kullanılır. Malzeme seçimi kullanım yerine göre yapılır: kuşe etiket kâğıt tabanlıdır ve iç mekânda, kuru yüzeylerde uygundur; opak ve şeffaf plastik (PP) etiketler neme karşı daha dayanıklıdır. Şeffaf etikette zemin görünür, bu yüzden tasarımdaki açık renkler yüzeyin rengini alır. Kraft etiket doğal ürün ambalajlarında, metalize etiket ise altın ya da gümüş görünüm istenen ürünlerde tercih edilir.",
+    "Tabaka sticker, bir yaprak üzerine çok sayıda etiketin dizildiği ve elle uygulanan türdür. Rulo etiket ise etiket makinesine takılır; siparişte rulo çekirdek çapı ve sarım yönü makineye göre belirtilmelidir.",
+    "Kesim şekli (kare, yuvarlak, oval ya da özel kontur) tasarımla birlikte belirlenir. Özel kesimde, kesim çizgisi tasarım dosyasında ayrı bir katman olarak gönderilmelidir.",
+    "Etiketin yapışacağı yüzeyin temiz ve kuru olması, yapışmanın kalıcılığını artırır. Soğuk ortamda kullanılacak etiketlerde bu durum ayrıca belirtilmelidir."
+   ],
+   "sss": [
+    {
+     "soru": "Sticker suya dayanıklı mı?",
+     "cevap": "Kâğıt tabanlı kuşe etiket suya dayanıklı değildir. Nemli ortam için plastik (PP) etiket ve selefon seçilmelidir."
+    },
+    {
+     "soru": "Şeffaf stickerda beyaz basılır mı?",
+     "cevap": "Standart dört renk baskıda beyaz mürekkep yoktur; beyaz alanlar şeffaf kalır. Beyaz baskı seçeneği ürüne ve baskı tekniğine göre ayrıca belirtilir."
+    },
+    {
+     "soru": "Tabaka ile rulo etiket farkı nedir?",
+     "cevap": "Tabaka etiket elle uygulanır; rulo etiket etiket makinesiyle uygulanır ve çok adetli kullanım içindir."
+    },
+    {
+     "soru": "Özel kesim için ne göndermeliyim?",
+     "cevap": "Kesim çizgisini tasarım dosyasında ayrı katman ve vektör olarak göndermelisiniz."
+    },
+    {
+     "soru": "Rulo etikette sarım yönü neden önemli?",
+     "cevap": "Etiket makinesi etiketi belirli bir yönde besler; yanlış sarım yönü etiketin ters ya da yan uygulanmasına yol açar."
+    }
+   ],
+   "kelime": 136
+  },
+  "promosyon": {
+   "baslik": "Promosyon ürünleri",
+   "meta": "Logolu kalem, kupa, termos, magnet, defter ve masa ürünlerinde baskı teknikleri, baskı alanı ve adet bilgisi.",
+   "aciklama": "Promosyon ürünleri, firmanın adını günlük kullanılan eşyalar üzerinde taşır. Her ürün grubunda kullanılan baskı tekniği malzemeye göre değişir. Plastik kalemlerde genellikle tampon baskı ya da serigrafi, metal kalemlerde lazer kazıma kullanılır. Seramik kupalarda süblimasyon ile tam renkli baskı yapılabilir; bunun için kupanın özel kaplamalı olması gerekir.\n\nMagnetler mıknatıslı tabana yapıştırılmış basılı yüzeyden oluşur ve şekline göre kesilir. Defter, ajanda, mouse pad ve bardak altlığı gibi masa ürünleri kurum kimliğini ofis ortamında görünür kılar.\n\nBaskı alanı her üründe sınırlıdır; logonun okunabilir kalması için ince çizgi ve küçük yazıdan kaçınılmalıdır. Tek renk baskılarda Pantone renk kodu belirtmek rengin tutarlı çıkmasına yardımcı olur. Asgari sipariş adedi ve üretim süresi ürüne ve tekniğe göre ürün sayfasında gösterilir.\n\nPromosyon ürünü seçerken ürünün hedef kitlenin günlük hayatında ne kadar kullanılacağı göz önünde bulundurulmalıdır. Masada ve çantada taşınan ürünler, logonun daha sık görülmesini sağlar.",
+   "paragraflar": [
+    "Promosyon ürünleri, firmanın adını günlük kullanılan eşyalar üzerinde taşır. Her ürün grubunda kullanılan baskı tekniği malzemeye göre değişir. Plastik kalemlerde genellikle tampon baskı ya da serigrafi, metal kalemlerde lazer kazıma kullanılır. Seramik kupalarda süblimasyon ile tam renkli baskı yapılabilir; bunun için kupanın özel kaplamalı olması gerekir.",
+    "Magnetler mıknatıslı tabana yapıştırılmış basılı yüzeyden oluşur ve şekline göre kesilir. Defter, ajanda, mouse pad ve bardak altlığı gibi masa ürünleri kurum kimliğini ofis ortamında görünür kılar.",
+    "Baskı alanı her üründe sınırlıdır; logonun okunabilir kalması için ince çizgi ve küçük yazıdan kaçınılmalıdır. Tek renk baskılarda Pantone renk kodu belirtmek rengin tutarlı çıkmasına yardımcı olur. Asgari sipariş adedi ve üretim süresi ürüne ve tekniğe göre ürün sayfasında gösterilir.",
+    "Promosyon ürünü seçerken ürünün hedef kitlenin günlük hayatında ne kadar kullanılacağı göz önünde bulundurulmalıdır. Masada ve çantada taşınan ürünler, logonun daha sık görülmesini sağlar."
+   ],
+   "sss": [
+    {
+     "soru": "Kalemde logo nereye basılır?",
+     "cevap": "Model izin veriyorsa gövde, klips ya da tepe kısmına basılabilir; baskı alanı ürüne göre değişir."
+    },
+    {
+     "soru": "Kupa baskısı bulaşık makinesine dayanıklı mı?",
+     "cevap": "Dayanıklılık baskı tekniğine ve kupa kaplamasına bağlıdır; ürün sayfasında belirtilen kullanım önerilerine bakın."
+    },
+    {
+     "soru": "Pantone kodu vermem gerekir mi?",
+     "cevap": "Tek renk baskılarda rengin tutarlı çıkması için önerilir; vermezseniz tasarımdaki renge en yakın ton kullanılır."
+    },
+    {
+     "soru": "Az adet sipariş verebilir miyim?",
+     "cevap": "Asgari adet ürüne ve baskı tekniğine göre değişir; adet seçenekleri ürün sayfasında gösterilir."
+    }
+   ],
+   "kelime": 137
+  },
+  "tekstil": {
+   "baslik": "Baskılı tekstil",
+   "meta": "Tişört, sweatshirt, şapka ve bez çanta baskısında DTF, süblimasyon ve serigrafi farkları; beden ve baskı yeri seçimi.",
+   "aciklama": "Baskılı tekstil ürünleri ekip kıyafeti, etkinlik ve kurumsal tanıtım için kullanılır. Baskı tekniği kumaş türüne ve renge göre seçilir. DTF (filmden transfer) pamuklu ve karışık kumaşlarda, açık ve koyu renk üzerinde tam renkli baskı sağlar. Süblimasyon yalnız polyester ve açık renkli kumaşlarda uygundur; mürekkep kumaşa nüfuz ettiği için dokunuşu değiştirmez. Serigrafi (elek baskı) yüksek adetli ve az renkli tasarımlarda ekonomiktir.\n\nSiparişte ürün modeli, kumaş rengi, baskı yeri (ön, arka ya da iki yüz) ve beden dağılımı belirtilir. Beden dağılımı, toplam adedin hangi bedenlerden kaç adet olacağını gösterir ve siparişle birlikte girilmelidir.\n\nBaskılı tekstilin ömrünü uzatmak için ürünün ters çevrilerek düşük ısıda yıkanması ve baskı üzerine doğrudan ütü yapılmaması önerilir. Kişiye özel üretildiği için beden seçimi siparişten önce kontrol edilmelidir.\n\nToplu siparişlerde numune ya da tek adetli deneme baskısı, renk ve beden uyumunu önceden görmenizi sağlar.",
+   "paragraflar": [
+    "Baskılı tekstil ürünleri ekip kıyafeti, etkinlik ve kurumsal tanıtım için kullanılır. Baskı tekniği kumaş türüne ve renge göre seçilir. DTF (filmden transfer) pamuklu ve karışık kumaşlarda, açık ve koyu renk üzerinde tam renkli baskı sağlar. Süblimasyon yalnız polyester ve açık renkli kumaşlarda uygundur; mürekkep kumaşa nüfuz ettiği için dokunuşu değiştirmez. Serigrafi (elek baskı) yüksek adetli ve az renkli tasarımlarda ekonomiktir.",
+    "Siparişte ürün modeli, kumaş rengi, baskı yeri (ön, arka ya da iki yüz) ve beden dağılımı belirtilir. Beden dağılımı, toplam adedin hangi bedenlerden kaç adet olacağını gösterir ve siparişle birlikte girilmelidir.",
+    "Baskılı tekstilin ömrünü uzatmak için ürünün ters çevrilerek düşük ısıda yıkanması ve baskı üzerine doğrudan ütü yapılmaması önerilir. Kişiye özel üretildiği için beden seçimi siparişten önce kontrol edilmelidir.",
+    "Toplu siparişlerde numune ya da tek adetli deneme baskısı, renk ve beden uyumunu önceden görmenizi sağlar."
+   ],
+   "sss": [
+    {
+     "soru": "DTF ile süblimasyon farkı nedir?",
+     "cevap": "DTF pamuklu ve koyu renk kumaşlarda kullanılabilir; süblimasyon yalnız polyester ve açık renkli kumaşlarda uygundur."
+    },
+    {
+     "soru": "Beden dağılımını nasıl gireceğim?",
+     "cevap": "Siparişte her bedenden kaç adet istediğinizi ayrı ayrı yazarsınız; toplam adet bu dağılımdan oluşur."
+    },
+    {
+     "soru": "Baskı yıkamada çıkar mı?",
+     "cevap": "Ters yüz ve düşük ısıda yıkama, baskının ömrünü uzatır. Baskı üzerine doğrudan ütü yapılmamalıdır."
+    },
+    {
+     "soru": "Beden değişimi yapılabilir mi?",
+     "cevap": "Kişiye özel baskılı ürünlerde beden değişimi yapılamaz; sipariş öncesi beden tablosunu kontrol edin."
+    }
+   ],
+   "kelime": 135
+  },
+  "takvim": {
+   "baslik": "Takvim baskısı",
+   "meta": "Duvar, masa, gemici ve cetvel takvim baskısında ebat, kâğıt ve spiral seçenekleri; yeni yıl siparişi için zamanlama.",
+   "aciklama": "Takvimler yıl boyunca masada ya da duvarda kalan tanıtım ürünleridir. Duvar takvimleri tek yaprak (yılın tamamı bir sayfada) ya da spiralli (her ay ayrı sayfa) olarak hazırlanır. Masa takvimleri genellikle piramit biçimli karton bir tabana spiralle tutturulur.\n\nGemici takvim, üst kısmında firma tanıtım alanı ve altında üç ayı birlikte gösteren takvim blokları bulunan büyük boy bir duvar takvimidir; geçen, içinde bulunulan ve gelecek ayı aynı anda gösterdiği için ofis ve işyerlerinde tercih edilir.\n\nTakvim siparişlerinde resmî tatillerin ve yılın doğru olduğunu tasarım aşamasında kontrol etmek gerekir. Yılsonuna doğru talep yoğunlaştığı için dağıtım planına göre siparişin erken verilmesi, teslim süresinin uzamasını önler.\n\nDuvar takvimlerinde not almak için gün kutularının yeterli büyüklükte olması ve kâğıdın yazmaya uygun seçilmesi kullanım kolaylığı sağlar. Masa takvimlerinde tabanın dengeli durması için karton kalınlığı önemlidir.",
+   "paragraflar": [
+    "Takvimler yıl boyunca masada ya da duvarda kalan tanıtım ürünleridir. Duvar takvimleri tek yaprak (yılın tamamı bir sayfada) ya da spiralli (her ay ayrı sayfa) olarak hazırlanır. Masa takvimleri genellikle piramit biçimli karton bir tabana spiralle tutturulur.",
+    "Gemici takvim, üst kısmında firma tanıtım alanı ve altında üç ayı birlikte gösteren takvim blokları bulunan büyük boy bir duvar takvimidir; geçen, içinde bulunulan ve gelecek ayı aynı anda gösterdiği için ofis ve işyerlerinde tercih edilir.",
+    "Takvim siparişlerinde resmî tatillerin ve yılın doğru olduğunu tasarım aşamasında kontrol etmek gerekir. Yılsonuna doğru talep yoğunlaştığı için dağıtım planına göre siparişin erken verilmesi, teslim süresinin uzamasını önler.",
+    "Duvar takvimlerinde not almak için gün kutularının yeterli büyüklükte olması ve kâğıdın yazmaya uygun seçilmesi kullanım kolaylığı sağlar. Masa takvimlerinde tabanın dengeli durması için karton kalınlığı önemlidir."
+   ],
+   "sss": [
+    {
+     "soru": "Gemici takvim nedir?",
+     "cevap": "Üç ayı birlikte gösteren, üstünde firma tanıtım alanı bulunan büyük boy duvar takvimidir."
+    },
+    {
+     "soru": "Resmî tatiller takvimde yer alıyor mu?",
+     "cevap": "Hazır takvim şablonlarında yer alır; kendi tasarımınızda resmî tatilleri kontrol etmeniz önerilir."
+    },
+    {
+     "soru": "Takvim siparişi ne zaman verilmeli?",
+     "cevap": "Yılsonu yoğunluğu nedeniyle dağıtımdan birkaç hafta önce, mümkünse kasım ayı içinde sipariş verilmesi önerilir."
+    },
+    {
+     "soru": "Masa takviminde kaç sayfa olur?",
+     "cevap": "Genellikle 12 ay için 12 ya da kapakla birlikte 13–14 sayfadır; ürün seçeneklerinde belirtilir."
+    }
+   ],
+   "kelime": 128
+  },
+  "restoran-kafe": {
+   "baslik": "Restoran ve kafe baskıları",
+   "meta": "Menü, amerikan servis, masa kartı, QR menü ve logolu dolum ürünlerinde malzeme ve dayanıklılık bilgisi.",
+   "aciklama": "Restoran ve kafelerde basılı ürünler hem müşteri deneyiminin hem de işletme kimliğinin parçasıdır. Menülerde dayanıklılık önceliklidir: PVC kaplı menüler silinebilir yüzeyleri sayesinde uzun süre kullanılır; foreks menüler sert ve hafiftir; spiralli ve katlamalı menüler çok ürünlü listeler için uygundur.\n\nAmerikan servis, masaya serilen tek kullanımlık baskılı kâğıttır ve kampanya, sosyal medya hesabı ya da QR kod duyurmak için kullanılabilir. Masa kartları ve QR menü kartları masa numarası ve dijital menü bağlantısını gösterir; QR kodun okunabilmesi için yeterli büyüklükte ve kontrastlı basılması gerekir.\n\nLogolu ıslak mendil, şeker, tuz ve sos paketleri gibi dolum ürünleri yüksek adetle üretilir ve üretim süresi diğer baskı ürünlerinden uzundur. Gıdayla temas eden ürünlerde ambalajın gıdaya uygun malzemeden üretilmesi gerekir.\n\nMenü fiyatlarının sık değiştiği işletmelerde fiyatların QR menüde tutulması, basılı menünün daha uzun süre kullanılmasını sağlar.",
+   "paragraflar": [
+    "Restoran ve kafelerde basılı ürünler hem müşteri deneyiminin hem de işletme kimliğinin parçasıdır. Menülerde dayanıklılık önceliklidir: PVC kaplı menüler silinebilir yüzeyleri sayesinde uzun süre kullanılır; foreks menüler sert ve hafiftir; spiralli ve katlamalı menüler çok ürünlü listeler için uygundur.",
+    "Amerikan servis, masaya serilen tek kullanımlık baskılı kâğıttır ve kampanya, sosyal medya hesabı ya da QR kod duyurmak için kullanılabilir. Masa kartları ve QR menü kartları masa numarası ve dijital menü bağlantısını gösterir; QR kodun okunabilmesi için yeterli büyüklükte ve kontrastlı basılması gerekir.",
+    "Logolu ıslak mendil, şeker, tuz ve sos paketleri gibi dolum ürünleri yüksek adetle üretilir ve üretim süresi diğer baskı ürünlerinden uzundur. Gıdayla temas eden ürünlerde ambalajın gıdaya uygun malzemeden üretilmesi gerekir.",
+    "Menü fiyatlarının sık değiştiği işletmelerde fiyatların QR menüde tutulması, basılı menünün daha uzun süre kullanılmasını sağlar."
+   ],
+   "sss": [
+    {
+     "soru": "PVC kaplı menü nedir?",
+     "cevap": "Basılı menünün iki yüzünün plastikle kaplanmasıdır; su ve lekeye karşı korur, silinerek temizlenir."
+    },
+    {
+     "soru": "QR kod ne büyüklükte basılmalı?",
+     "cevap": "Masa mesafesinden rahat okunması için en az 2,5–3 cm kenar uzunluğu ve beyaz zemin üzerinde koyu renk önerilir."
+    },
+    {
+     "soru": "Dolum ürünlerinde asgari adet neden yüksek?",
+     "cevap": "Bu ürünler makineyle paketlenir; makine hazırlığı nedeniyle yüksek adetlerde üretilir."
+    },
+    {
+     "soru": "Amerikan servise ne basılabilir?",
+     "cevap": "Logo, menüden öne çıkanlar, kampanyalar, sosyal medya hesapları ya da QR kod basılabilir."
+    }
+   ],
+   "kelime": 129
+  },
+  "buyuk-format": {
+   "baslik": "Büyük format baskı ve tabela",
+   "meta": "Afiş, branda, roll-up, bayrak ve foreks pano baskısında malzeme, ölçü, iç ve dış mekân kullanımı.",
+   "aciklama": "Büyük format baskı, standart kâğıt ebatlarını aşan tanıtım ürünlerini kapsar. Afiş ve posterler iç mekânda duyuru ve dekorasyon için kullanılır. Branda (vinil) dış mekâna dayanıklıdır; metrekare ölçüsüyle fiyatlanır ve asmak için kenarlarına kuş gözü (metal halka) takılır, kenar dikişi ile dayanıklılığı artırılır.\n\nRoll-up, taşınabilir bir mekanizmaya sarılan dikey bannerdır; fuar, mağaza girişi ve etkinliklerde kısa sürede kurulur. X-banner daha hafif ve ekonomik bir alternatiftir. Bayraklar gönder, masa, kırlangıç ve yelken gibi tiplerde üretilir; dış mekân kullanımında kumaş seçimi rüzgâr ve güneşe dayanımı belirler.\n\nForeks (sert PVC levha) iç mekân yönlendirme ve tabelalarda kullanılır. Büyük format dosyalarda çözünürlük, izlenme mesafesine göre belirlenir: uzaktan bakılan ürünlerde daha düşük dpi yeterli olabilir, ancak dosya gerçek ölçüsünde hazırlanmalıdır.\n\nDış mekânda kullanılacak ürünlerde asılacağı yerin ölçüsü, rüzgâr durumu ve montaj şekli sipariş öncesinde belirlenmelidir.",
+   "paragraflar": [
+    "Büyük format baskı, standart kâğıt ebatlarını aşan tanıtım ürünlerini kapsar. Afiş ve posterler iç mekânda duyuru ve dekorasyon için kullanılır. Branda (vinil) dış mekâna dayanıklıdır; metrekare ölçüsüyle fiyatlanır ve asmak için kenarlarına kuş gözü (metal halka) takılır, kenar dikişi ile dayanıklılığı artırılır.",
+    "Roll-up, taşınabilir bir mekanizmaya sarılan dikey bannerdır; fuar, mağaza girişi ve etkinliklerde kısa sürede kurulur. X-banner daha hafif ve ekonomik bir alternatiftir. Bayraklar gönder, masa, kırlangıç ve yelken gibi tiplerde üretilir; dış mekân kullanımında kumaş seçimi rüzgâr ve güneşe dayanımı belirler.",
+    "Foreks (sert PVC levha) iç mekân yönlendirme ve tabelalarda kullanılır. Büyük format dosyalarda çözünürlük, izlenme mesafesine göre belirlenir: uzaktan bakılan ürünlerde daha düşük dpi yeterli olabilir, ancak dosya gerçek ölçüsünde hazırlanmalıdır.",
+    "Dış mekânda kullanılacak ürünlerde asılacağı yerin ölçüsü, rüzgâr durumu ve montaj şekli sipariş öncesinde belirlenmelidir."
+   ],
+   "sss": [
+    {
+     "soru": "Branda dış mekâna dayanıklı mı?",
+     "cevap": "Evet, vinil branda dış mekân kullanımı için üretilir; asma şekline göre kuş gözü ve kenar dikişi önerilir."
+    },
+    {
+     "soru": "Roll-up ile X-banner farkı nedir?",
+     "cevap": "Roll-up'ta baskı bir kasete sarılır ve hızla açılır; X-banner daha hafif bir çerçeveye köşelerden takılır."
+    },
+    {
+     "soru": "Büyük baskıda kaç dpi gerekir?",
+     "cevap": "Yakından bakılan ürünlerde 150 dpi ve üzeri, uzaktan bakılan branda gibi ürünlerde daha düşük çözünürlük yeterli olabilir; dosya gerçek ölçüde hazırlanmalıdır."
+    },
+    {
+     "soru": "Kuş gözü ne işe yarar?",
+     "cevap": "Brandanın kenarına takılan metal halkalardır; ip ya da kelepçe ile asmayı sağlar."
+    }
+   ],
+   "kelime": 129
+  },
+  "ambalaj": {
+   "baslik": "Ambalaj ve paketleme",
+   "meta": "Baskılı karton çanta, kraft kâğıt poşet ve kutu; malzeme, sap tipi ve ebat seçimi.",
+   "aciklama": "Baskılı ambalaj, ürünü korurken markanın müşteriyle birlikte dolaşmasını sağlar. Karton çantalar bristol ya da kraft kâğıttan üretilir. Bristol çanta pürüzsüz yüzeyi sayesinde canlı renkli baskıya uygundur; kraft çanta doğal görünümlüdür ve açık renkler kâğıt tonundan etkilenir. Çanta sapı burgu kâğıt, yassı kâğıt ya da kurdele olarak seçilebilir.\n\nKâğıt poşetler yemek servisi, eczane ve mağazalarda kullanılır; taşınacak ürünün ağırlığına göre kâğıt gramajı ve sap tipi seçilmelidir. Kutular ürün ve hediye paketlemesinde kullanılır; ölçüleri içine konacak ürüne göre milimetrik belirlenir.\n\nAmbalaj siparişlerinde ölçü, taşınacak yük ve baskı alanı birlikte değerlendirilmelidir. Gıdayla doğrudan temas edecek ambalajlarda malzemenin gıdaya uygunluğu ayrıca sorulmalıdır.\n\nÇanta ve poşetlerde logonun ön ve arka yüzde nasıl görüneceği, ürün katlanmış ve açık haldeyken ayrı ayrı düşünülmelidir. Yan körükler de baskı alanı olarak kullanılabilir. Ambalaj siparişinden önce tek adetli numune ya da ölçülü çizim istemek, ölçü hatalarını önler.",
+   "paragraflar": [
+    "Baskılı ambalaj, ürünü korurken markanın müşteriyle birlikte dolaşmasını sağlar. Karton çantalar bristol ya da kraft kâğıttan üretilir. Bristol çanta pürüzsüz yüzeyi sayesinde canlı renkli baskıya uygundur; kraft çanta doğal görünümlüdür ve açık renkler kâğıt tonundan etkilenir. Çanta sapı burgu kâğıt, yassı kâğıt ya da kurdele olarak seçilebilir.",
+    "Kâğıt poşetler yemek servisi, eczane ve mağazalarda kullanılır; taşınacak ürünün ağırlığına göre kâğıt gramajı ve sap tipi seçilmelidir. Kutular ürün ve hediye paketlemesinde kullanılır; ölçüleri içine konacak ürüne göre milimetrik belirlenir.",
+    "Ambalaj siparişlerinde ölçü, taşınacak yük ve baskı alanı birlikte değerlendirilmelidir. Gıdayla doğrudan temas edecek ambalajlarda malzemenin gıdaya uygunluğu ayrıca sorulmalıdır.",
+    "Çanta ve poşetlerde logonun ön ve arka yüzde nasıl görüneceği, ürün katlanmış ve açık haldeyken ayrı ayrı düşünülmelidir. Yan körükler de baskı alanı olarak kullanılabilir. Ambalaj siparişinden önce tek adetli numune ya da ölçülü çizim istemek, ölçü hatalarını önler."
+   ],
+   "sss": [
+    {
+     "soru": "Bristol mü, kraft mı seçmeliyim?",
+     "cevap": "Canlı renkli tasarımlar için bristol, doğal ve sade görünüm için kraft uygundur."
+    },
+    {
+     "soru": "Çanta kaç kilo taşır?",
+     "cevap": "Taşıma kapasitesi kâğıt gramajına, ölçüye ve sap tipine bağlıdır; ürün sayfasındaki bilgiye bakın."
+    },
+    {
+     "soru": "Çantanın iki yüzüne de baskı yapılır mı?",
+     "cevap": "Evet, baskı yönü seçeneğinden tek ya da çift yüz seçilebilir."
+    },
+    {
+     "soru": "Kutu ölçüsünü nasıl belirlerim?",
+     "cevap": "İçine konacak ürünün en, boy ve yüksekliğini ölçüp birkaç milimetre pay ekleyerek belirlemeniz önerilir."
+    }
+   ],
+   "kelime": 137
+  },
+  "foto-baski": {
+   "baslik": "Fotoğraf baskı",
+   "meta": "Fotoğraf kartı, polaroid görünümlü kart ve kanvas tablo baskısında ölçü, çözünürlük ve paket seçenekleri.",
+   "aciklama": "Fotoğraf baskı ürünleri anıların ve kişisel görsellerin basılı halidir. Fotoğraf kartları adet paketleri halinde sunulur; polaroid görünümlü kartlarda fotoğrafın altında not yazmaya uygun beyaz bir alan bulunur.\n\nKanvas tablo, fotoğrafın kanvas kumaşa basılıp ahşap bir şaseye gerilmesiyle hazırlanır; kenarlarda görselin şasenin yan yüzlerine dönmesi için kenar payı bırakılır. Bu yüzden fotoğrafın önemli kısımlarının kenarlara çok yakın olmaması gerekir.\n\nFotoğraf baskısında çözünürlük kaliteyi doğrudan etkiler. Telefonla çekilmiş fotoğraflar küçük ve orta boy baskılar için çoğunlukla yeterlidir; büyük boy kanvas için yüksek çözünürlüklü görsel tercih edilmelidir. Yüklenen fotoğrafın çözünürlüğü baskı ölçüsü için düşükse sipariş sırasında uyarı gösterilir.\n\nFotoğraf baskısında parlak ve mat yüzey seçeneği görünümü değiştirir: parlak yüzey renkleri canlı gösterir, mat yüzey yansımayı azaltır ve parmak izini daha az gösterir. Hediye olarak hazırlanacak baskılarda paketleme seçeneği ürün sayfasında belirtilir.",
+   "paragraflar": [
+    "Fotoğraf baskı ürünleri anıların ve kişisel görsellerin basılı halidir. Fotoğraf kartları adet paketleri halinde sunulur; polaroid görünümlü kartlarda fotoğrafın altında not yazmaya uygun beyaz bir alan bulunur.",
+    "Kanvas tablo, fotoğrafın kanvas kumaşa basılıp ahşap bir şaseye gerilmesiyle hazırlanır; kenarlarda görselin şasenin yan yüzlerine dönmesi için kenar payı bırakılır. Bu yüzden fotoğrafın önemli kısımlarının kenarlara çok yakın olmaması gerekir.",
+    "Fotoğraf baskısında çözünürlük kaliteyi doğrudan etkiler. Telefonla çekilmiş fotoğraflar küçük ve orta boy baskılar için çoğunlukla yeterlidir; büyük boy kanvas için yüksek çözünürlüklü görsel tercih edilmelidir. Yüklenen fotoğrafın çözünürlüğü baskı ölçüsü için düşükse sipariş sırasında uyarı gösterilir.",
+    "Fotoğraf baskısında parlak ve mat yüzey seçeneği görünümü değiştirir: parlak yüzey renkleri canlı gösterir, mat yüzey yansımayı azaltır ve parmak izini daha az gösterir. Hediye olarak hazırlanacak baskılarda paketleme seçeneği ürün sayfasında belirtilir."
+   ],
+   "sss": [
+    {
+     "soru": "Telefon fotoğrafı baskıya uygun mu?",
+     "cevap": "Küçük ve orta boy baskılar için çoğu telefon fotoğrafı yeterlidir; büyük boy baskıda yüksek çözünürlük önerilir."
+    },
+    {
+     "soru": "Kanvasta kenar payı neden gerekir?",
+     "cevap": "Görsel şasenin yan yüzlerine döndüğü için kenarlardan bir kısım öne görünmez; önemli öğeler kenardan uzak tutulmalıdır."
+    },
+    {
+     "soru": "Fotoğraflarım kırpılır mı?",
+     "cevap": "Fotoğraf oranı baskı ölçüsünden farklıysa kırpma gerekir; yükleme sırasında kırpma alanı gösterilir."
+    },
+    {
+     "soru": "Paket adetleri nasıl seçilir?",
+     "cevap": "Fotoğraf kartları sabit adetli paketlerle sunulur; paket seçimi ürün sayfasından yapılır."
+    }
+   ],
+   "kelime": 128
+  }
+ }
+}

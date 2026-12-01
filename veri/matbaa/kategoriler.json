@@ -1,0 +1,1570 @@
+{
+ "surum": 1,
+ "aciklama": "Matbaa ve Promosyon teması kategori ağacı (3 seviye). Düz liste + ağaç; simge anahtarları ikon setiyle eşleşir.",
+ "simgeler": [
+  "kartvizit",
+  "brosur",
+  "el-ilani",
+  "davetiye",
+  "zarf",
+  "kurumsal-kirtasiye",
+  "form",
+  "kase",
+  "katalog",
+  "sticker",
+  "etiket",
+  "promosyon",
+  "kalem",
+  "kupa",
+  "magnet",
+  "tekstil",
+  "takvim",
+  "restoran",
+  "menu",
+  "buyuk-format",
+  "bayrak",
+  "roll-up",
+  "ambalaj",
+  "canta",
+  "kutu",
+  "foto-baski"
+ ],
+ "liste": [
+  {
+   "slug": "kartvizitler",
+   "ad": "Kartvizitler",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Standart, özel kâğıtlı ve özel kesimli kartvizitler",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "standart-kartvizit",
+   "ad": "Standart kartvizit",
+   "ust": "kartvizitler",
+   "seviye": 2,
+   "kisa": "Mat kuşe ve bristol kâğıtta günlük kullanım kartviziti",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "ozel-kagit-kartvizit",
+   "ad": "Özel kâğıtlı kartvizit",
+   "ust": "kartvizitler",
+   "seviye": 2,
+   "kisa": "Kraft, tuale, sedefli ve dokulu kâğıtlar",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kraft-kartvizit",
+   "ad": "Kraft kartvizit",
+   "ust": "ozel-kagit-kartvizit",
+   "seviye": 3,
+   "kisa": "Doğal görünümlü, kahverengi kraft kâğıt",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "tuale-kartvizit",
+   "ad": "Tuale ve dokulu kartvizit",
+   "ust": "ozel-kagit-kartvizit",
+   "seviye": 3,
+   "kisa": "Kumaş ya da keten dokulu fantezi kâğıt",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "sedefli-kartvizit",
+   "ad": "Sedefli kartvizit",
+   "ust": "ozel-kagit-kartvizit",
+   "seviye": 3,
+   "kisa": "Işıkta hafif parlayan sedef yüzey",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "premium-kartvizitler",
+   "ad": "Premium kartvizit",
+   "ust": "kartvizitler",
+   "seviye": 2,
+   "kisa": "Kabartma lak, soft touch, sıvama ve PVC uygulamalar",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "premium-kartvizit",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kabartma-lakli-kartvizit",
+   "ad": "Kabartma laklı kartvizit",
+   "ust": "premium-kartvizitler",
+   "seviye": 3,
+   "kisa": "Logoda dokunulabilir parlak kabartma",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "premium-kartvizit",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "soft-touch-kartvizit",
+   "ad": "Soft touch kartvizit",
+   "ust": "premium-kartvizitler",
+   "seviye": 3,
+   "kisa": "Kadifemsi dokunuşlu selefon",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "premium-kartvizit",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "pvc-kartvizit",
+   "ad": "PVC ve şeffaf kartvizit",
+   "ust": "premium-kartvizitler",
+   "seviye": 3,
+   "kisa": "Plastik, buzlu ya da şeffaf malzeme",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "premium-kartvizit",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "ozel-kesim-kartvizit",
+   "ad": "Özel kesimli kartvizit",
+   "ust": "kartvizitler",
+   "seviye": 2,
+   "kisa": "Oval köşe, kare, mini ve katlamalı modeller",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "el-ilani-brosur",
+   "ad": "El İlanı ve Broşür",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Tanıtım için el ilanı, broşür ve kapı askısı",
+   "simge": "brosur",
+   "varsayilan_sablon": "el-ilani",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "el-ilani",
+   "ad": "El ilanı",
+   "ust": "el-ilani-brosur",
+   "seviye": 2,
+   "kisa": "A7–A4 ebatlarda tek ya da çift yön",
+   "simge": "el-ilani",
+   "varsayilan_sablon": "el-ilani",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "brosur",
+   "ad": "Katlamalı broşür",
+   "ust": "el-ilani-brosur",
+   "seviye": 2,
+   "kisa": "Tek kırım, Z kırım ve içe kırım",
+   "simge": "brosur",
+   "varsayilan_sablon": "brosur",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kapi-askisi",
+   "ad": "Kapı askısı",
+   "ust": "el-ilani-brosur",
+   "seviye": 2,
+   "kisa": "Kapı koluna takılan kesimli ilan",
+   "simge": "el-ilani",
+   "varsayilan_sablon": "el-ilani",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "davetiye-ozel-gun",
+   "ad": "Davetiye ve Özel Gün",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Düğün, nişan, açılış davetiyeleri ve tamamlayıcıları",
+   "simge": "davetiye",
+   "varsayilan_sablon": "davetiye",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "davetiye",
+   "ad": "Davetiye",
+   "ust": "davetiye-ozel-gun",
+   "seviye": 2,
+   "kisa": "Düğün, nişan, sünnet ve kurumsal davetiye",
+   "simge": "davetiye",
+   "varsayilan_sablon": "davetiye",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "davetiye-zarfi",
+   "ad": "Davetiye zarfı",
+   "ust": "davetiye-ozel-gun",
+   "seviye": 2,
+   "kisa": "Davetiyeyle uyumlu baskılı zarf",
+   "simge": "zarf",
+   "varsayilan_sablon": "antetli-zarf",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "tesekkur-karti",
+   "ad": "Teşekkür kartı",
+   "ust": "davetiye-ozel-gun",
+   "seviye": 2,
+   "kisa": "Sipariş paketine ya da etkinliğe not kartı",
+   "simge": "davetiye",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kurumsal-kirtasiye",
+   "ad": "Kurumsal Kırtasiye",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Antetli kâğıt, zarf, form, bloknot ve kaşe",
+   "simge": "kurumsal-kirtasiye",
+   "varsayilan_sablon": "antetli-zarf",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "antetli-kagit",
+   "ad": "Antetli kâğıt",
+   "ust": "kurumsal-kirtasiye",
+   "seviye": 2,
+   "kisa": "Resmî yazışma için logolu A4",
+   "simge": "kurumsal-kirtasiye",
+   "varsayilan_sablon": "antetli-zarf",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kurumsal-zarf",
+   "ad": "Kurumsal zarf",
+   "ust": "kurumsal-kirtasiye",
+   "seviye": 2,
+   "kisa": "Diplomat ve torba zarf, pencereli ya da penceresiz",
+   "simge": "zarf",
+   "varsayilan_sablon": "antetli-zarf",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "makbuz-form",
+   "ad": "Makbuz ve form",
+   "ust": "kurumsal-kirtasiye",
+   "seviye": 2,
+   "kisa": "Otokopili, nüshalı ve numaralı formlar",
+   "simge": "form",
+   "varsayilan_sablon": "makbuz-form",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "bloknot",
+   "ad": "Bloknot",
+   "ust": "kurumsal-kirtasiye",
+   "seviye": 2,
+   "kisa": "Tutkallı ya da spiralli logolu not kâğıdı",
+   "simge": "kurumsal-kirtasiye",
+   "varsayilan_sablon": "el-ilani",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "cepli-dosya",
+   "ad": "Cepli dosya",
+   "ust": "kurumsal-kirtasiye",
+   "seviye": 2,
+   "kisa": "Teklif ve evrak sunumu için dosya",
+   "simge": "kurumsal-kirtasiye",
+   "varsayilan_sablon": "brosur",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kase",
+   "ad": "Kaşe",
+   "ust": "kurumsal-kirtasiye",
+   "seviye": 2,
+   "kisa": "Otomatik ve tarihli kaşe, yedek mürekkep",
+   "simge": "kase",
+   "varsayilan_sablon": "kase",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "katalog-dergi",
+   "ad": "Katalog ve Dergi",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Ürün kataloğu, dergi, kitapçık ve menü kitapçığı",
+   "simge": "katalog",
+   "varsayilan_sablon": "katalog",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "katalog",
+   "ad": "Ürün kataloğu",
+   "ust": "katalog-dergi",
+   "seviye": 2,
+   "kisa": "Tel dikiş ya da Amerikan cilt",
+   "simge": "katalog",
+   "varsayilan_sablon": "katalog",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "dergi-kitapcik",
+   "ad": "Dergi ve kitapçık",
+   "ust": "katalog-dergi",
+   "seviye": 2,
+   "kisa": "Kurum dergisi, kılavuz, şartname",
+   "simge": "katalog",
+   "varsayilan_sablon": "katalog",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "sticker-etiket",
+   "ad": "Sticker ve Etiket",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Tabaka sticker, rulo etiket ve özel yüzey etiketleri",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "sticker",
+   "ad": "Sticker",
+   "ust": "sticker-etiket",
+   "seviye": 2,
+   "kisa": "Kuşe, şeffaf, kraft ve metalize tabaka sticker",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "seffaf-sticker",
+   "ad": "Şeffaf sticker",
+   "ust": "sticker",
+   "seviye": 3,
+   "kisa": "Cam ve ambalaj üzerinde zemin görünür",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kraft-sticker",
+   "ad": "Kraft sticker",
+   "ust": "sticker",
+   "seviye": 3,
+   "kisa": "Doğal görünümlü ambalaj etiketi",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "metalize-sticker",
+   "ad": "Metalize sticker",
+   "ust": "sticker",
+   "seviye": 3,
+   "kisa": "Altın ya da gümüş görünümlü yüzey",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "rulo-etiket",
+   "ad": "Rulo etiket",
+   "ust": "sticker-etiket",
+   "seviye": 2,
+   "kisa": "Etiket makinesine uygun rulo sarım",
+   "simge": "etiket",
+   "varsayilan_sablon": "rulo-etiket",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "cam-zemin-sticker",
+   "ad": "Cam ve zemin sticker",
+   "ust": "sticker-etiket",
+   "seviye": 2,
+   "kisa": "Vitrin, kapı ve zemin yönlendirme",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "promosyon",
+   "ad": "Promosyon Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Logolu kalem, kupa, magnet, defter ve masa ürünleri",
+   "simge": "promosyon",
+   "varsayilan_sablon": "kalem",
+   "menude": true,
+   "sira": 7
+  },
+  {
+   "slug": "kalem",
+   "ad": "Baskılı kalem",
+   "ust": "promosyon",
+   "seviye": 2,
+   "kisa": "Plastik, metal ve tükenmez kalemler",
+   "simge": "kalem",
+   "varsayilan_sablon": "kalem",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kupa-termos",
+   "ad": "Kupa ve termos",
+   "ust": "promosyon",
+   "seviye": 2,
+   "kisa": "Seramik kupa, termos ve matara",
+   "simge": "kupa",
+   "varsayilan_sablon": "kupa",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "magnet",
+   "ad": "Magnet",
+   "ust": "promosyon",
+   "seviye": 2,
+   "kisa": "Buzdolabı magneti, takvimli magnet",
+   "simge": "magnet",
+   "varsayilan_sablon": "magnet",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "defter-ajanda",
+   "ad": "Defter ve ajanda",
+   "ust": "promosyon",
+   "seviye": 2,
+   "kisa": "Logolu kapaklı defter ve ajandalar",
+   "simge": "promosyon",
+   "varsayilan_sablon": "katalog",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "masa-urunleri",
+   "ad": "Masa ürünleri",
+   "ust": "promosyon",
+   "seviye": 2,
+   "kisa": "Mouse pad, bardak altlığı, kalemlik",
+   "simge": "promosyon",
+   "varsayilan_sablon": "kupa",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "tekstil",
+   "ad": "Baskılı Tekstil",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Tişört, sweatshirt, şapka ve bez çanta baskısı",
+   "simge": "tekstil",
+   "varsayilan_sablon": "tekstil",
+   "menude": true,
+   "sira": 8
+  },
+  {
+   "slug": "tisort",
+   "ad": "Tişört",
+   "ust": "tekstil",
+   "seviye": 2,
+   "kisa": "Ekip, etkinlik ve kurumsal tişört",
+   "simge": "tekstil",
+   "varsayilan_sablon": "tekstil",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "sweatshirt",
+   "ad": "Sweatshirt ve hırka",
+   "ust": "tekstil",
+   "seviye": 2,
+   "kisa": "Kışlık baskılı üst giyim",
+   "simge": "tekstil",
+   "varsayilan_sablon": "tekstil",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "sapka",
+   "ad": "Şapka",
+   "ust": "tekstil",
+   "seviye": 2,
+   "kisa": "Nakış ya da baskılı şapka",
+   "simge": "tekstil",
+   "varsayilan_sablon": "tekstil",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "bez-canta",
+   "ad": "Bez çanta",
+   "ust": "tekstil",
+   "seviye": 2,
+   "kisa": "Ham bez ve kanvas çanta",
+   "simge": "canta",
+   "varsayilan_sablon": "canta",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "takvim",
+   "ad": "Takvim",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Duvar, masa, gemici ve cetvel takvimler",
+   "simge": "takvim",
+   "varsayilan_sablon": "takvim",
+   "menude": true,
+   "sira": 9
+  },
+  {
+   "slug": "duvar-takvimi",
+   "ad": "Duvar takvimi",
+   "ust": "takvim",
+   "seviye": 2,
+   "kisa": "Tek yaprak ya da spiralli duvar takvimi",
+   "simge": "takvim",
+   "varsayilan_sablon": "takvim",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "masa-takvimi",
+   "ad": "Masa takvimi",
+   "ust": "takvim",
+   "seviye": 2,
+   "kisa": "Piramit ve spiralli masa takvimi",
+   "simge": "takvim",
+   "varsayilan_sablon": "takvim",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "gemici-takvim",
+   "ad": "Gemici takvim",
+   "ust": "takvim",
+   "seviye": 2,
+   "kisa": "Üç bölmeli, ay görünümlü takvim",
+   "simge": "takvim",
+   "varsayilan_sablon": "takvim",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "restoran-kafe",
+   "ad": "Restoran ve Kafe",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Menü, amerikan servis, peçete ve logolu dolum ürünleri",
+   "simge": "restoran",
+   "varsayilan_sablon": "menu",
+   "menude": true,
+   "sira": 10
+  },
+  {
+   "slug": "menu",
+   "ad": "Menü",
+   "ust": "restoran-kafe",
+   "seviye": 2,
+   "kisa": "PVC kaplı, foreks, spiralli ve katlamalı menü",
+   "simge": "menu",
+   "varsayilan_sablon": "menu",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "amerikan-servis",
+   "ad": "Amerikan servis",
+   "ust": "restoran-kafe",
+   "seviye": 2,
+   "kisa": "Kâğıt ya da PVC kaplı masa örtüsü",
+   "simge": "restoran",
+   "varsayilan_sablon": "amerikan-servis",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "logolu-dolum",
+   "ad": "Logolu dolum ürünleri",
+   "ust": "restoran-kafe",
+   "seviye": 2,
+   "kisa": "Islak mendil, şeker, tuz ve sos paketleri",
+   "simge": "restoran",
+   "varsayilan_sablon": "dolum-urun",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "masa-karti",
+   "ad": "Masa kartı ve QR menü",
+   "ust": "restoran-kafe",
+   "seviye": 2,
+   "kisa": "Masa numarası ve QR kod kartları",
+   "simge": "menu",
+   "varsayilan_sablon": "foreks-pano",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "buyuk-format",
+   "ad": "Büyük Format ve Tabela",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Afiş, branda, roll-up, bayrak ve pano",
+   "simge": "buyuk-format",
+   "varsayilan_sablon": "afis-poster",
+   "menude": true,
+   "sira": 11
+  },
+  {
+   "slug": "afis-poster",
+   "ad": "Afiş ve poster",
+   "ust": "buyuk-format",
+   "seviye": 2,
+   "kisa": "İç mekân duyuru ve tanıtım afişi",
+   "simge": "buyuk-format",
+   "varsayilan_sablon": "afis-poster",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "branda",
+   "ad": "Branda ve vinil",
+   "ust": "buyuk-format",
+   "seviye": 2,
+   "kisa": "Metrekare ölçülü dış mekân baskı",
+   "simge": "buyuk-format",
+   "varsayilan_sablon": "branda",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "roll-up",
+   "ad": "Roll-up ve X-banner",
+   "ust": "buyuk-format",
+   "seviye": 2,
+   "kisa": "Taşınabilir stant sistemleri",
+   "simge": "roll-up",
+   "varsayilan_sablon": "roll-up",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "bayrak",
+   "ad": "Bayrak",
+   "ust": "buyuk-format",
+   "seviye": 2,
+   "kisa": "Gönder, masa, kırlangıç ve yelken bayrak",
+   "simge": "bayrak",
+   "varsayilan_sablon": "bayrak",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "foreks-pano",
+   "ad": "Foreks ve pano",
+   "ust": "buyuk-format",
+   "seviye": 2,
+   "kisa": "Sert PVC levhaya baskı",
+   "simge": "buyuk-format",
+   "varsayilan_sablon": "foreks-pano",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "ambalaj",
+   "ad": "Ambalaj ve Paketleme",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Karton çanta, kâğıt poşet ve kutu",
+   "simge": "ambalaj",
+   "varsayilan_sablon": "canta",
+   "menude": true,
+   "sira": 12
+  },
+  {
+   "slug": "karton-canta",
+   "ad": "Karton çanta",
+   "ust": "ambalaj",
+   "seviye": 2,
+   "kisa": "Bristol ve kraft, burgu ya da kurdele saplı",
+   "simge": "canta",
+   "varsayilan_sablon": "canta",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kagit-poset",
+   "ad": "Kâğıt poşet",
+   "ust": "ambalaj",
+   "seviye": 2,
+   "kisa": "Yemek, eczane ve mağaza poşetleri",
+   "simge": "canta",
+   "varsayilan_sablon": "canta",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kutu",
+   "ad": "Kutu",
+   "ust": "ambalaj",
+   "seviye": 2,
+   "kisa": "Ürün ve hediye kutusu",
+   "simge": "kutu",
+   "varsayilan_sablon": null,
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "foto-baski",
+   "ad": "Fotoğraf Baskı",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Fotoğraf kartı, polaroid görünümlü kart ve kanvas",
+   "simge": "foto-baski",
+   "varsayilan_sablon": "foto-baski",
+   "menude": true,
+   "sira": 13
+  },
+  {
+   "slug": "foto-kart",
+   "ad": "Fotoğraf kartı",
+   "ust": "foto-baski",
+   "seviye": 2,
+   "kisa": "Paket adetli fotoğraf baskıları",
+   "simge": "foto-baski",
+   "varsayilan_sablon": "foto-baski",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kanvas-tablo",
+   "ad": "Kanvas tablo",
+   "ust": "foto-baski",
+   "seviye": 2,
+   "kisa": "Şaseye gerili kanvas baskı",
+   "simge": "foto-baski",
+   "varsayilan_sablon": "foto-baski",
+   "menude": true,
+   "sira": 2
+  }
+ ],
+ "agac": [
+  {
+   "slug": "kartvizitler",
+   "ad": "Kartvizitler",
+   "seviye": 1,
+   "kisa": "Standart, özel kâğıtlı ve özel kesimli kartvizitler",
+   "simge": "kartvizit",
+   "varsayilan_sablon": "kartvizit",
+   "menude": true,
+   "sira": 1,
+   "alt": [
+    {
+     "slug": "standart-kartvizit",
+     "ad": "Standart kartvizit",
+     "seviye": 2,
+     "kisa": "Mat kuşe ve bristol kâğıtta günlük kullanım kartviziti",
+     "simge": "kartvizit",
+     "varsayilan_sablon": "kartvizit",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "ozel-kagit-kartvizit",
+     "ad": "Özel kâğıtlı kartvizit",
+     "seviye": 2,
+     "kisa": "Kraft, tuale, sedefli ve dokulu kâğıtlar",
+     "simge": "kartvizit",
+     "varsayilan_sablon": "kartvizit",
+     "menude": true,
+     "sira": 2,
+     "alt": [
+      {
+       "slug": "kraft-kartvizit",
+       "ad": "Kraft kartvizit",
+       "seviye": 3,
+       "kisa": "Doğal görünümlü, kahverengi kraft kâğıt",
+       "simge": "kartvizit",
+       "varsayilan_sablon": "kartvizit",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "tuale-kartvizit",
+       "ad": "Tuale ve dokulu kartvizit",
+       "seviye": 3,
+       "kisa": "Kumaş ya da keten dokulu fantezi kâğıt",
+       "simge": "kartvizit",
+       "varsayilan_sablon": "kartvizit",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "sedefli-kartvizit",
+       "ad": "Sedefli kartvizit",
+       "seviye": 3,
+       "kisa": "Işıkta hafif parlayan sedef yüzey",
+       "simge": "kartvizit",
+       "varsayilan_sablon": "kartvizit",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "premium-kartvizitler",
+     "ad": "Premium kartvizit",
+     "seviye": 2,
+     "kisa": "Kabartma lak, soft touch, sıvama ve PVC uygulamalar",
+     "simge": "kartvizit",
+     "varsayilan_sablon": "premium-kartvizit",
+     "menude": true,
+     "sira": 3,
+     "alt": [
+      {
+       "slug": "kabartma-lakli-kartvizit",
+       "ad": "Kabartma laklı kartvizit",
+       "seviye": 3,
+       "kisa": "Logoda dokunulabilir parlak kabartma",
+       "simge": "kartvizit",
+       "varsayilan_sablon": "premium-kartvizit",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "soft-touch-kartvizit",
+       "ad": "Soft touch kartvizit",
+       "seviye": 3,
+       "kisa": "Kadifemsi dokunuşlu selefon",
+       "simge": "kartvizit",
+       "varsayilan_sablon": "premium-kartvizit",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "pvc-kartvizit",
+       "ad": "PVC ve şeffaf kartvizit",
+       "seviye": 3,
+       "kisa": "Plastik, buzlu ya da şeffaf malzeme",
+       "simge": "kartvizit",
+       "varsayilan_sablon": "premium-kartvizit",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "ozel-kesim-kartvizit",
+     "ad": "Özel kesimli kartvizit",
+     "seviye": 2,
+     "kisa": "Oval köşe, kare, mini ve katlamalı modeller",
+     "simge": "kartvizit",
+     "varsayilan_sablon": "kartvizit",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "el-ilani-brosur",
+   "ad": "El İlanı ve Broşür",
+   "seviye": 1,
+   "kisa": "Tanıtım için el ilanı, broşür ve kapı askısı",
+   "simge": "brosur",
+   "varsayilan_sablon": "el-ilani",
+   "menude": true,
+   "sira": 2,
+   "alt": [
+    {
+     "slug": "el-ilani",
+     "ad": "El ilanı",
+     "seviye": 2,
+     "kisa": "A7–A4 ebatlarda tek ya da çift yön",
+     "simge": "el-ilani",
+     "varsayilan_sablon": "el-ilani",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "brosur",
+     "ad": "Katlamalı broşür",
+     "seviye": 2,
+     "kisa": "Tek kırım, Z kırım ve içe kırım",
+     "simge": "brosur",
+     "varsayilan_sablon": "brosur",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "kapi-askisi",
+     "ad": "Kapı askısı",
+     "seviye": 2,
+     "kisa": "Kapı koluna takılan kesimli ilan",
+     "simge": "el-ilani",
+     "varsayilan_sablon": "el-ilani",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "davetiye-ozel-gun",
+   "ad": "Davetiye ve Özel Gün",
+   "seviye": 1,
+   "kisa": "Düğün, nişan, açılış davetiyeleri ve tamamlayıcıları",
+   "simge": "davetiye",
+   "varsayilan_sablon": "davetiye",
+   "menude": true,
+   "sira": 3,
+   "alt": [
+    {
+     "slug": "davetiye",
+     "ad": "Davetiye",
+     "seviye": 2,
+     "kisa": "Düğün, nişan, sünnet ve kurumsal davetiye",
+     "simge": "davetiye",
+     "varsayilan_sablon": "davetiye",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "davetiye-zarfi",
+     "ad": "Davetiye zarfı",
+     "seviye": 2,
+     "kisa": "Davetiyeyle uyumlu baskılı zarf",
+     "simge": "zarf",
+     "varsayilan_sablon": "antetli-zarf",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "tesekkur-karti",
+     "ad": "Teşekkür kartı",
+     "seviye": 2,
+     "kisa": "Sipariş paketine ya da etkinliğe not kartı",
+     "simge": "davetiye",
+     "varsayilan_sablon": "kartvizit",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "kurumsal-kirtasiye",
+   "ad": "Kurumsal Kırtasiye",
+   "seviye": 1,
+   "kisa": "Antetli kâğıt, zarf, form, bloknot ve kaşe",
+   "simge": "kurumsal-kirtasiye",
+   "varsayilan_sablon": "antetli-zarf",
+   "menude": true,
+   "sira": 4,
+   "alt": [
+    {
+     "slug": "antetli-kagit",
+     "ad": "Antetli kâğıt",
+     "seviye": 2,
+     "kisa": "Resmî yazışma için logolu A4",
+     "simge": "kurumsal-kirtasiye",
+     "varsayilan_sablon": "antetli-zarf",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "kurumsal-zarf",
+     "ad": "Kurumsal zarf",
+     "seviye": 2,
+     "kisa": "Diplomat ve torba zarf, pencereli ya da penceresiz",
+     "simge": "zarf",
+     "varsayilan_sablon": "antetli-zarf",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "makbuz-form",
+     "ad": "Makbuz ve form",
+     "seviye": 2,
+     "kisa": "Otokopili, nüshalı ve numaralı formlar",
+     "simge": "form",
+     "varsayilan_sablon": "makbuz-form",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "bloknot",
+     "ad": "Bloknot",
+     "seviye": 2,
+     "kisa": "Tutkallı ya da spiralli logolu not kâğıdı",
+     "simge": "kurumsal-kirtasiye",
+     "varsayilan_sablon": "el-ilani",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    },
+    {
+     "slug": "cepli-dosya",
+     "ad": "Cepli dosya",
+     "seviye": 2,
+     "kisa": "Teklif ve evrak sunumu için dosya",
+     "simge": "kurumsal-kirtasiye",
+     "varsayilan_sablon": "brosur",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    },
+    {
+     "slug": "kase",
+     "ad": "Kaşe",
+     "seviye": 2,
+     "kisa": "Otomatik ve tarihli kaşe, yedek mürekkep",
+     "simge": "kase",
+     "varsayilan_sablon": "kase",
+     "menude": true,
+     "sira": 6,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "katalog-dergi",
+   "ad": "Katalog ve Dergi",
+   "seviye": 1,
+   "kisa": "Ürün kataloğu, dergi, kitapçık ve menü kitapçığı",
+   "simge": "katalog",
+   "varsayilan_sablon": "katalog",
+   "menude": true,
+   "sira": 5,
+   "alt": [
+    {
+     "slug": "katalog",
+     "ad": "Ürün kataloğu",
+     "seviye": 2,
+     "kisa": "Tel dikiş ya da Amerikan cilt",
+     "simge": "katalog",
+     "varsayilan_sablon": "katalog",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "dergi-kitapcik",
+     "ad": "Dergi ve kitapçık",
+     "seviye": 2,
+     "kisa": "Kurum dergisi, kılavuz, şartname",
+     "simge": "katalog",
+     "varsayilan_sablon": "katalog",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "sticker-etiket",
+   "ad": "Sticker ve Etiket",
+   "seviye": 1,
+   "kisa": "Tabaka sticker, rulo etiket ve özel yüzey etiketleri",
+   "simge": "sticker",
+   "varsayilan_sablon": "sticker",
+   "menude": true,
+   "sira": 6,
+   "alt": [
+    {
+     "slug": "sticker",
+     "ad": "Sticker",
+     "seviye": 2,
+     "kisa": "Kuşe, şeffaf, kraft ve metalize tabaka sticker",
+     "simge": "sticker",
+     "varsayilan_sablon": "sticker",
+     "menude": true,
+     "sira": 1,
+     "alt": [
+      {
+       "slug": "seffaf-sticker",
+       "ad": "Şeffaf sticker",
+       "seviye": 3,
+       "kisa": "Cam ve ambalaj üzerinde zemin görünür",
+       "simge": "sticker",
+       "varsayilan_sablon": "sticker",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "kraft-sticker",
+       "ad": "Kraft sticker",
+       "seviye": 3,
+       "kisa": "Doğal görünümlü ambalaj etiketi",
+       "simge": "sticker",
+       "varsayilan_sablon": "sticker",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "metalize-sticker",
+       "ad": "Metalize sticker",
+       "seviye": 3,
+       "kisa": "Altın ya da gümüş görünümlü yüzey",
+       "simge": "sticker",
+       "varsayilan_sablon": "sticker",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "rulo-etiket",
+     "ad": "Rulo etiket",
+     "seviye": 2,
+     "kisa": "Etiket makinesine uygun rulo sarım",
+     "simge": "etiket",
+     "varsayilan_sablon": "rulo-etiket",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "cam-zemin-sticker",
+     "ad": "Cam ve zemin sticker",
+     "seviye": 2,
+     "kisa": "Vitrin, kapı ve zemin yönlendirme",
+     "simge": "sticker",
+     "varsayilan_sablon": "sticker",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "promosyon",
+   "ad": "Promosyon Ürünleri",
+   "seviye": 1,
+   "kisa": "Logolu kalem, kupa, magnet, defter ve masa ürünleri",
+   "simge": "promosyon",
+   "varsayilan_sablon": "kalem",
+   "menude": true,
+   "sira": 7,
+   "alt": [
+    {
+     "slug": "kalem",
+     "ad": "Baskılı kalem",
+     "seviye": 2,
+     "kisa": "Plastik, metal ve tükenmez kalemler",
+     "simge": "kalem",
+     "varsayilan_sablon": "kalem",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "kupa-termos",
+     "ad": "Kupa ve termos",
+     "seviye": 2,
+     "kisa": "Seramik kupa, termos ve matara",
+     "simge": "kupa",
+     "varsayilan_sablon": "kupa",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "magnet",
+     "ad": "Magnet",
+     "seviye": 2,
+     "kisa": "Buzdolabı magneti, takvimli magnet",
+     "simge": "magnet",
+     "varsayilan_sablon": "magnet",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "defter-ajanda",
+     "ad": "Defter ve ajanda",
+     "seviye": 2,
+     "kisa": "Logolu kapaklı defter ve ajandalar",
+     "simge": "promosyon",
+     "varsayilan_sablon": "katalog",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    },
+    {
+     "slug": "masa-urunleri",
+     "ad": "Masa ürünleri",
+     "seviye": 2,
+     "kisa": "Mouse pad, bardak altlığı, kalemlik",
+     "simge": "promosyon",
+     "varsayilan_sablon": "kupa",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "tekstil",
+   "ad": "Baskılı Tekstil",
+   "seviye": 1,
+   "kisa": "Tişört, sweatshirt, şapka ve bez çanta baskısı",
+   "simge": "tekstil",
+   "varsayilan_sablon": "tekstil",
+   "menude": true,
+   "sira": 8,
+   "alt": [
+    {
+     "slug": "tisort",
+     "ad": "Tişört",
+     "seviye": 2,
+     "kisa": "Ekip, etkinlik ve kurumsal tişört",
+     "simge": "tekstil",
+     "varsayilan_sablon": "tekstil",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "sweatshirt",
+     "ad": "Sweatshirt ve hırka",
+     "seviye": 2,
+     "kisa": "Kışlık baskılı üst giyim",
+     "simge": "tekstil",
+     "varsayilan_sablon": "tekstil",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "sapka",
+     "ad": "Şapka",
+     "seviye": 2,
+     "kisa": "Nakış ya da baskılı şapka",
+     "simge": "tekstil",
+     "varsayilan_sablon": "tekstil",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "bez-canta",
+     "ad": "Bez çanta",
+     "seviye": 2,
+     "kisa": "Ham bez ve kanvas çanta",
+     "simge": "canta",
+     "varsayilan_sablon": "canta",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "takvim",
+   "ad": "Takvim",
+   "seviye": 1,
+   "kisa": "Duvar, masa, gemici ve cetvel takvimler",
+   "simge": "takvim",
+   "varsayilan_sablon": "takvim",
+   "menude": true,
+   "sira": 9,
+   "alt": [
+    {
+     "slug": "duvar-takvimi",
+     "ad": "Duvar takvimi",
+     "seviye": 2,
+     "kisa": "Tek yaprak ya da spiralli duvar takvimi",
+     "simge": "takvim",
+     "varsayilan_sablon": "takvim",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "masa-takvimi",
+     "ad": "Masa takvimi",
+     "seviye": 2,
+     "kisa": "Piramit ve spiralli masa takvimi",
+     "simge": "takvim",
+     "varsayilan_sablon": "takvim",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "gemici-takvim",
+     "ad": "Gemici takvim",
+     "seviye": 2,
+     "kisa": "Üç bölmeli, ay görünümlü takvim",
+     "simge": "takvim",
+     "varsayilan_sablon": "takvim",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "restoran-kafe",
+   "ad": "Restoran ve Kafe",
+   "seviye": 1,
+   "kisa": "Menü, amerikan servis, peçete ve logolu dolum ürünleri",
+   "simge": "restoran",
+   "varsayilan_sablon": "menu",
+   "menude": true,
+   "sira": 10,
+   "alt": [
+    {
+     "slug": "menu",
+     "ad": "Menü",
+     "seviye": 2,
+     "kisa": "PVC kaplı, foreks, spiralli ve katlamalı menü",
+     "simge": "menu",
+     "varsayilan_sablon": "menu",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "amerikan-servis",
+     "ad": "Amerikan servis",
+     "seviye": 2,
+     "kisa": "Kâğıt ya da PVC kaplı masa örtüsü",
+     "simge": "restoran",
+     "varsayilan_sablon": "amerikan-servis",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "logolu-dolum",
+     "ad": "Logolu dolum ürünleri",
+     "seviye": 2,
+     "kisa": "Islak mendil, şeker, tuz ve sos paketleri",
+     "simge": "restoran",
+     "varsayilan_sablon": "dolum-urun",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "masa-karti",
+     "ad": "Masa kartı ve QR menü",
+     "seviye": 2,
+     "kisa": "Masa numarası ve QR kod kartları",
+     "simge": "menu",
+     "varsayilan_sablon": "foreks-pano",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "buyuk-format",
+   "ad": "Büyük Format ve Tabela",
+   "seviye": 1,
+   "kisa": "Afiş, branda, roll-up, bayrak ve pano",
+   "simge": "buyuk-format",
+   "varsayilan_sablon": "afis-poster",
+   "menude": true,
+   "sira": 11,
+   "alt": [
+    {
+     "slug": "afis-poster",
+     "ad": "Afiş ve poster",
+     "seviye": 2,
+     "kisa": "İç mekân duyuru ve tanıtım afişi",
+     "simge": "buyuk-format",
+     "varsayilan_sablon": "afis-poster",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "branda",
+     "ad": "Branda ve vinil",
+     "seviye": 2,
+     "kisa": "Metrekare ölçülü dış mekân baskı",
+     "simge": "buyuk-format",
+     "varsayilan_sablon": "branda",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "roll-up",
+     "ad": "Roll-up ve X-banner",
+     "seviye": 2,
+     "kisa": "Taşınabilir stant sistemleri",
+     "simge": "roll-up",
+     "varsayilan_sablon": "roll-up",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "bayrak",
+     "ad": "Bayrak",
+     "seviye": 2,
+     "kisa": "Gönder, masa, kırlangıç ve yelken bayrak",
+     "simge": "bayrak",
+     "varsayilan_sablon": "bayrak",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    },
+    {
+     "slug": "foreks-pano",
+     "ad": "Foreks ve pano",
+     "seviye": 2,
+     "kisa": "Sert PVC levhaya baskı",
+     "simge": "buyuk-format",
+     "varsayilan_sablon": "foreks-pano",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "ambalaj",
+   "ad": "Ambalaj ve Paketleme",
+   "seviye": 1,
+   "kisa": "Karton çanta, kâğıt poşet ve kutu",
+   "simge": "ambalaj",
+   "varsayilan_sablon": "canta",
+   "menude": true,
+   "sira": 12,
+   "alt": [
+    {
+     "slug": "karton-canta",
+     "ad": "Karton çanta",
+     "seviye": 2,
+     "kisa": "Bristol ve kraft, burgu ya da kurdele saplı",
+     "simge": "canta",
+     "varsayilan_sablon": "canta",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "kagit-poset",
+     "ad": "Kâğıt poşet",
+     "seviye": 2,
+     "kisa": "Yemek, eczane ve mağaza poşetleri",
+     "simge": "canta",
+     "varsayilan_sablon": "canta",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "kutu",
+     "ad": "Kutu",
+     "seviye": 2,
+     "kisa": "Ürün ve hediye kutusu",
+     "simge": "kutu",
+     "varsayilan_sablon": null,
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "foto-baski",
+   "ad": "Fotoğraf Baskı",
+   "seviye": 1,
+   "kisa": "Fotoğraf kartı, polaroid görünümlü kart ve kanvas",
+   "simge": "foto-baski",
+   "varsayilan_sablon": "foto-baski",
+   "menude": true,
+   "sira": 13,
+   "alt": [
+    {
+     "slug": "foto-kart",
+     "ad": "Fotoğraf kartı",
+     "seviye": 2,
+     "kisa": "Paket adetli fotoğraf baskıları",
+     "simge": "foto-baski",
+     "varsayilan_sablon": "foto-baski",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "kanvas-tablo",
+     "ad": "Kanvas tablo",
+     "seviye": 2,
+     "kisa": "Şaseye gerili kanvas baskı",
+     "simge": "foto-baski",
+     "varsayilan_sablon": "foto-baski",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    }
+   ]
+  }
+ ]
+}

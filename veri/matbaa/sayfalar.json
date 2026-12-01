@@ -1,0 +1,52 @@
+{
+ "surum": 1,
+ "sayfalar": [
+  {
+   "dosya": "sayfalar/dosya-hazirlama-rehberi.md",
+   "baslik": "Dosya hazırlama rehberi",
+   "meta": "Baskı dosyası hazırlarken taşma payı, güvenli alan, 300 dpi çözünürlük, CMYK renk modu, fontların eğriye çevrilmesi ve PDF kaydı.",
+   "slug": "dosya-hazirlama-rehberi"
+  },
+  {
+   "dosya": "sayfalar/hakkimizda.md",
+   "baslik": "Hakkımızda",
+   "meta": "Firma Adı; kartvizitten büyük formata baskı ve promosyon ürünlerini çevrim içi sipariş, dosya kontrolü ve kargo ile sunan matbaa.",
+   "slug": "hakkimizda"
+  },
+  {
+   "dosya": "sayfalar/iade-kosullari.md",
+   "baslik": "İade ve değişim koşulları",
+   "meta": "Kişiye özel üretilen baskı ürünlerinde cayma hakkı istisnası, üretim hatası durumunda yeniden basım ya da iade süreci.",
+   "slug": "iade-kosullari"
+  },
+  {
+   "dosya": "sayfalar/iletisim.md",
+   "baslik": "İletişim",
+   "meta": "Firma Adı iletişim bilgileri; telefon, e-posta, adres ve çalışma saatleri. Sipariş, dosya ve teklif soruları için bize ulaşın.",
+   "slug": "iletisim"
+  },
+  {
+   "dosya": "sayfalar/sik-sorulanlar.md",
+   "baslik": "Sık sorulan sorular",
+   "meta": "Baskı siparişi, ödeme, tasarım dosyası, üretim süresi, kargo, fatura ve iade hakkında sık sorulan sorular.",
+   "slug": "sik-sorulanlar"
+  },
+  {
+   "dosya": "sayfalar/siparis-nasil-verilir.md",
+   "baslik": "Sipariş nasıl verilir?",
+   "meta": "Ürün seçimi, seçeneklerin belirlenmesi, ödeme, tasarım dosyası yükleme, onay, üretim ve kargo adımlarıyla baskı siparişi süreci.",
+   "slug": "siparis-nasil-verilir"
+  },
+  {
+   "dosya": "sayfalar/teslimat-ve-kargo.md",
+   "baslik": "Teslimat ve kargo",
+   "meta": "Baskı siparişlerinde üretim süresi, sipariş kesim saati, iş günü hesabı, kargo süresi, kargo ücreti ve takip bilgileri.",
+   "slug": "teslimat-ve-kargo"
+  },
+  {
+   "dosya": "malzeme-kutuphanesi.md",
+   "baslik": "Malzeme kütüphanesi",
+   "slug": "malzeme-kutuphanesi"
+  }
+ ]
+}
