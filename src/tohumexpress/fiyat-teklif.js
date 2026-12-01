@@ -102,11 +102,11 @@ const HD = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-st
 // Tema önizlemesi (/matbaa-demo/teklif-iste): aynı form, sitenin kurumsal şablonunda; gönderimi demo katmanı engeller
 export function teklifDemoSayfa(sablon, mz, ad) { return kabuk(sablon, { baslik: 'Teklif iste · ' + ad, icerik: formHtml({ ...FT_VARS, aktif: true, baslik: 'Teklif iste' }, [], mz || {}), noindex: true }); }
 
-const CSS = `.ftS{--ftA:#1f6feb;--ftAk:#1658c2;--ftI:#16202e;--ftM:#5b6676;--ftL:#e3e7ee;--ftB:#f7f8fa;max-width:1080px;margin:0 auto;padding:28px 16px 56px;color:var(--ftI);font-size:15px;line-height:1.55;box-sizing:border-box}
+const CSS = `.ftS{--ftA:var(--g,#1f6feb);--ftAk:var(--g-d,#1658c2);--ftI:#16202e;--ftM:#5b6676;--ftL:#e3e7ee;--ftB:#f7f8fa;max-width:1080px;margin:0 auto;padding:28px 16px 56px;color:var(--ftI);font-size:15px;line-height:1.55;box-sizing:border-box}
 .ftS *{box-sizing:border-box}.ftS h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}.ftS h2{font-size:18px;margin:0 0 12px}.ftS .ftG{color:var(--ftM);margin:0 0 22px;max-width:760px}
 .ftKart{background:#fff;border:1px solid var(--ftL);border-radius:16px;padding:20px;margin-bottom:16px}
 .ftIz{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}.ftYan{position:sticky;top:90px}
-.ftS label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#334155}.ftS label small{font-weight:400;color:var(--ftM)}.ftS .ftEt{display:block}.ftS .ftOk a{color:var(--ftA);text-decoration:underline}.ftS .ftEt small{font-size:12px}
+.ftS label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#334155}.ftS label small{font-weight:400;color:var(--ftM)}.ftS .ftEt{display:block;min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ftEt small{font-size:12px}.ftS .ftOk a{color:var(--ftA);text-decoration:underline}.ftS .ftEt small{font-size:12px}
 .ftS input,.ftS textarea,.ftS select{width:100%;min-width:0;border:1.5px solid var(--ftL);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;color:inherit}
 .ftS input:focus,.ftS textarea:focus,.ftS select:focus{outline:none;border-color:var(--ftA);box-shadow:0 0 0 3px rgba(31,111,235,.14)}
 .ftS textarea{min-height:84px;resize:vertical}.ftIki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ftUc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -131,8 +131,14 @@ const CSS = `.ftS{--ftA:#1f6feb;--ftAk:#1658c2;--ftI:#16202e;--ftM:#5b6676;--ftL
 @media(max-width:640px){.ftS{padding:18px 12px 40px}.ftS h1{font-size:24px}.ftIki,.ftUc,.ftKlG{grid-template-columns:minmax(0,1fr)}.ftKart{padding:16px;border-radius:14px}.ftDg{width:100%}.ftT thead{display:none}.ftT tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #eef1f5;padding:8px 0}.ftT td{border:0;padding:2px 0}.ftT td.gz{display:none}}`;
 
 // ---------- Müşteri: teklif formu ----------
+// Kalem yer tutucuları siteye/temaya göre
+const YT = {
+  matbaa: { urun: 'Ör. Kartvizit, branda, baskılı kupa', adet: 'Ör. 1000', olcu: 'Ör. 8,5 × 5,5 cm', secim: 'Ör. 350 gr mat kuşe, çift yön, mat selefon' },
+  pompa: { urun: 'Ör. 20 lt sırt pompası', adet: 'Ör. 50', olcu: 'Ör. 20 litre', secim: 'Ör. akülü, yedek nozul seti' },
+  tohum: { urun: 'Ör. domates tohumu, yaprak gübresi', adet: 'Ör. 100', olcu: 'Ör. 1 kg paket', secim: 'Ör. çeşit, ambalaj boyutu' },
+};
 function formHtml(A, on, mz) {
-  const V = JSON.stringify({ on, mb: Math.min(20, +A.dosya_mb || 15), uz: UZ, ts: Date.now() }).replace(/</g, '\\u003c');
+  const V = JSON.stringify({ on, mb: Math.min(20, +A.dosya_mb || 15), uz: UZ, ts: Date.now(), yt: YT[A.sektor] || YT.matbaa }).replace(/</g, '\\u003c');
   return `<h1>${esc(A.baslik)}</h1><p class="ftG">${esc(A.metin)}</p>
 <ol class="ftAdim" aria-label="Süreç"><li class="on">1 · İsteğinizi gönderin</li><li>2 · Fiyatlandıralım</li><li>3 · Teklifi onaylayın ve ödeyin</li></ol>
 <form id="ftF" class="ftIz" novalidate>
@@ -157,11 +163,11 @@ function formHtml(A, on, mz) {
 </form>
 <script>window.FT=${V};</script><script>${FORM_JS}</script>`;
 }
-const FORM_JS = `(function(){var V=window.FT,d=document,L=d.getElementById('ftKL'),F=d.getElementById('ftF'),M=d.getElementById('ftM'),D=[],sayac=0;
+const FORM_JS = `(function(){var V=window.FT,Y=V.yt||{},d=document,L=d.getElementById('ftKL'),F=d.getElementById('ftF'),M=d.getElementById('ftM'),D=[],sayac=0;
 function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function kalem(k){k=k||{};sayac++;var w=d.createElement('div');w.className='ftKl';w.innerHTML='<div class="ftKb"><span>Kalem '+(L.children.length+1)+'</span><button type="button" class="ftX">Kaldır</button></div><div class="ftKlG"><label><span class="ftEt">Ürün / iş</span><input data-k="ad" maxlength="160" placeholder="Ör. Kartvizit, branda, baskılı kupa" value="'+e(k.ad)+'"></label><label><span class="ftEt">Adet</span><input data-k="adet" inputmode="numeric" maxlength="9" value="'+e(k.adet||'')+'" placeholder="Ör. 1000"></label><label><span class="ftEt">Ölçü <small>(isteğe bağlı)</small></span><input data-k="olcu" maxlength="80" placeholder="Ör. 8,5 × 5,5 cm" value="'+e(k.olcu)+'"></label></div><label><span class="ftEt">Seçimler / malzeme <small>(isteğe bağlı)</small></span><input data-k="secim" maxlength="500" placeholder="Ör. 350 gr mat kuşe, çift yön, mat selefon" value="'+e(k.secim)+'"></label><label><span class="ftEt">Not <small>(isteğe bağlı)</small></span><input data-k="aciklama" maxlength="1000" value="'+e(k.aciklama)+'"></label>'+(k.slug?'<input type="hidden" data-k="slug" value="'+e(k.slug)+'">':'');
+function kalem(k){k=k||{};sayac++;var w=d.createElement('div');w.className='ftKl';w.innerHTML='<div class="ftKb"><span>Kalem '+(L.children.length+1)+'</span><button type="button" class="ftX">Kaldır</button></div><div class="ftKlG"><label><span class="ftEt">Ürün / iş</span><input data-k="ad" maxlength="160" placeholder="'+e(Y.urun)+'" value="'+e(k.ad)+'"></label><label><span class="ftEt">Adet</span><input data-k="adet" inputmode="numeric" maxlength="9" value="'+e(k.adet||'')+'" placeholder="'+e(Y.adet)+'"></label><label><span class="ftEt">Ölçü <small>(isteğe bağlı)</small></span><input data-k="olcu" maxlength="80" placeholder="'+e(Y.olcu)+'" value="'+e(k.olcu)+'"></label></div><label><span class="ftEt">Seçimler / malzeme <small>(isteğe bağlı)</small></span><input data-k="secim" maxlength="500" placeholder="'+e(Y.secim)+'" value="'+e(k.secim)+'"></label><label><span class="ftEt">Not <small>(isteğe bağlı)</small></span><input data-k="aciklama" maxlength="1000" value="'+e(k.aciklama)+'"></label>'+(k.slug?'<input type="hidden" data-k="slug" value="'+e(k.slug)+'">':'');
  w.querySelector('.ftX').onclick=function(){if(L.children.length>1){w.remove();no()}else{w.querySelectorAll('input').forEach(function(i){if(i.type!=='hidden')i.value=''})}};L.appendChild(w);no();}
-function no(){[].forEach.call(L.children,function(c,i){c.querySelector('.ftKb span').textContent='Kalem '+(i+1)})}
+function no(){[].forEach.call(L.children,function(c,i){c.querySelector('.ftKb span').textContent='Kalem '+(i+1);c.querySelector('.ftX').hidden=L.children.length<2})}
 d.getElementById('ftKE').onclick=function(){if(L.children.length>=20)return;kalem();L.lastChild.querySelector('input').focus()};
 (V.on&&V.on.length?V.on:[{}]).forEach(kalem);
 var DZ=d.getElementById('ftDZ'),DI=d.getElementById('ftDI'),DL=d.getElementById('ftDL');
@@ -232,8 +238,11 @@ async function odemeKontrol(env, x) {
 export async function fiyatTeklifPublic(req, env, p, j, url, ctx = {}) {
   if (!(p === '/teklif-iste' || p === '/api/fiyat-teklifi' || p.startsWith('/fiyat-teklifi/') || p.startsWith('/api/fiyat-teklifi/'))) return null;
   const A = await ftAyar(env), mz = await magazaAyar(env), ad = magazaAdi(url.hostname), sablon = ctx.sablon ? ctx.sablon() : null, origin = url.origin;
+  // Baskı uygulamasının "Teklif iste" özelliği açıksa da bu (yeni, temalı) form kullanılır; eski tek kalemli Baskı formu gösterilmez
+  if (!A.aktif && (p === '/teklif-iste' || p === '/api/fiyat-teklifi') && ctx.baskiTeklif) { try { if (await ctx.baskiTeklif()) A.aktif = true; } catch (e) {} }
+  A.sektor = (ctx.sektor ? await ctx.sektor() : null) || 'matbaa';
   if (p === '/teklif-iste' && req.method === 'GET') {
-    if (!A.aktif) return null; // kapalıyken eski Baskı uygulaması formu (varsa) devreye girer
+    if (!A.aktif) return null; // form ve Baskı teklif özelliği kapalıysa /teklif-iste bulunamaz (Baskı katmanı 404 döner)
     const on = []; const sl = metin(url.searchParams.get('urun'), 120).replace(/[^\w\-|.]/g, '');
     if (sl || url.searchParams.get('adet') || url.searchParams.get('secim')) { let uad = null; try { uad = ctx.urunAd ? await ctx.urunAd(sl) : null; } catch (e) {} on.push({ slug: uad ? sl : '', ad: uad || metin(url.searchParams.get('ad'), 160), adet: String(Math.max(0, parseInt(url.searchParams.get('adet'), 10) || 0) || ''), secim: secimMetni(url.searchParams.get('secim')), olcu: metin(url.searchParams.get('olcu'), 80) }); }
     return new Response(kabuk(sablon, { baslik: A.baslik + ' · ' + ad, icerik: formHtml(A, on, mz), canonical: origin + '/teklif-iste' }), { headers: { ...HD, 'Cache-Control': 'no-store' } });

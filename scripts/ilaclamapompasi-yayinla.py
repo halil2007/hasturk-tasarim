@@ -174,7 +174,38 @@ def sayfa_cevir(h, f):
     h = h.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('tohumExpress', 'ilaclamapompasi')
     h = re.sub(r'(<meta name="description" content=")[^"]*(">)', r'\1Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçaları: kapasite, basınç ve kullanım alanına göre doğru pompayı seçin.\2', h, count=1) if f == 'ana-sayfa' else h
     if f == 'ana-sayfa': h = re.sub(r'<title>[^<]*</title>', '<title>İlaçlama Pompası: Manuel, Akülü ve El Tipi Pompalar | ilaclamapompasi.com.tr</title>', h, count=1)
-    return veri_bosalt(h)
+    return veri_bosalt(ip_son(h, f))
+
+
+# IP_SON: pompa sitesine (ve ondan türeyen temalara) özgü son düzeltmeler; Tohum Express çıktısı değişmez
+IP_SON_CSS = ('<style>/* IP_SON */'
+    '.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}'
+    '.near:has(.ng:empty){display:none}'  # boş öneri bölümü gizli
+    '@media (max-width:900px){.toD{bottom:calc(74px + env(safe-area-inset-bottom))!important}}'  # "Sürpriz indirim" alt menünün üstünde
+    '#teCerez button,#teCerez a.b{min-height:44px}'
+    'main.wrap>.ckg{max-width:none}'  # ödeme: üst bilgiyle aynı kapsayıcı genişliği
+    '.ckg a[href$="sepet"],.ckg a[href*="sepet."]{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}'
+    '</style>')
+IP_SON_JS = r"""<script>/* IP_SON */(function(){
+if(!window.__uyeD&&window.fetch){window.__uyeD=1;var of=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u||''),m=((o&&o.method)||'GET').toUpperCase();if(m==='GET'&&/\/api\/uye\/ben(\?|$)/.test(s)){return of('/api/uye/durum',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{giris:true}}).then(function(d){return d&&d.giris?of(u,o):new Response('{"hata":"Giriş yapılmadı."}',{status:401,headers:{'Content-Type':'application/json'}})})['catch'](function(){return of(u,o)})}return of.apply(this,arguments)}}
+var on=function(){var t=document.querySelector('.tabbar');if(!t)return;var p=location.pathname.replace(/^\/matbaa-demo/,'').replace(/\/+$/,'')||'/';
+ t.querySelectorAll('a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^\/matbaa-demo/,'').split(/[?#]/)[0].replace(/\.html$/,'').replace(/\/+$/,'')||'/';var e=h==='/'?p==='/':(p===h||p.indexOf(h+'/')===0||(h==='/hesabim'&&p==='/giris'));a.classList.toggle('on',e);if(e)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',on);else on();
+if(/\/odeme$/.test(location.pathname.replace(/\/+$/,''))&&!location.search){try{var S=JSON.parse(localStorage.getItem('teSepet')||'[]');if(!S||!S.length)location.replace(location.pathname.replace(/odeme\/?$/,'sepet'))}catch(e){}}
+})();</script>"""
+def ip_son(h, f):
+    # şablonda iki kez basılan alt menü: yalnız ilki kalır
+    i = h.find('<nav class="tabbar"')
+    if i >= 0:
+        j = h.find('</nav>', i) + 6
+        h = h[:j] + re.sub(r'<nav class="tabbar".*?</nav>', '', h[j:], flags=re.S)
+    if f == 'sepet':
+        h = h.replace("'Tohumla birlikte en çok alınanlar.'", "'Pompanızla birlikte sık tercih edilenler.'")
+        h = re.sub(r'<title>[^<]*</title>', '<title>Sepetim | İlaçlama Pompası</title>', h, count=1)
+    if f == 'odeme':
+        h = re.sub(r'<title>[^<]*</title>', '<title>Ödeme | İlaçlama Pompası</title>', h, count=1)
+        h = re.sub(r'(<main[^>]*>)', r'\1<h1 class="sr-only">Ödeme</h1>', h, count=1)
+    return h.replace('</head>', IP_SON_CSS + IP_SON_JS + '</head>', 1)
 
 def gorseller(out):
     """Logo, simge ve kategori görselleri (ürün fotoğraflarından)."""

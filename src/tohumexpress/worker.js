@@ -33,7 +33,7 @@ import { SOZLESME_JS } from './sozlesme-site.js';
 import { odemeAyarApi, odemeAyarPublic, odemeKatman } from './odemeayar.js';
 import { urunAyar, urunAyarApi, urunAyarKatman } from './urunayar.js';
 import { temaApi, temaUygula } from './tema.js';
-import { havuzSec, havuzApi, havuzNs, markaDoldur, demoYanit } from './tema-havuz.js';
+import { havuzSec, havuzApi, havuzNs, markaDoldur, demoYanit, aktifTema, yerelTema } from './tema-havuz.js';
 import { gkatJson } from './google-kategori.js';
 import { dijitalPanel, dijitalPublic, dijitalIndir, dijitalListe } from './dijital.js';
 import { DIJITAL_JS } from './dijital-site.js';
@@ -261,7 +261,7 @@ async function isle(req, env, ctx) {
     if (p === '/sozlesme.js') return new Response(SOZLESME_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
     if (p === '/gkat.json') return new Response(gkatJson(), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }); // panel: Google ürün kategorisi seçici
     if (p === '/kur.js') return new Response(KUR_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
-    if (p === '/teklif-iste' || p === '/api/fiyat-teklifi' || p.startsWith('/fiyat-teklifi/') || p.startsWith('/api/fiyat-teklifi/')) { const r = await fiyatTeklifPublic(req, env, p, json, url, { urunAd: async (s) => { if (!s) return null; const u = urunDisa(s, BASE, await katalogOku(env)); return u ? u.name : null; }, sablon: () => F['/tohumexpress-hakkimizda.html'] && F['/tohumexpress-hakkimizda.html'][2] }); if (r) return r; } // Siparişler › Fiyat teklifleri
+    if (p === '/teklif-iste' || p === '/api/fiyat-teklifi' || p.startsWith('/fiyat-teklifi/') || p.startsWith('/api/fiyat-teklifi/')) { const r = await fiyatTeklifPublic(req, env, p, json, url, { urunAd: async (s) => { if (!s) return null; const u = urunDisa(s, BASE, await katalogOku(env)); return u ? u.name : null; }, sablon: () => F['/tohumexpress-hakkimizda.html'] && F['/tohumexpress-hakkimizda.html'][2], baskiTeklif: async () => { const b = await env.SIPARIS.get('app:baski', 'json'); return !!(b && b.aktif && !(b.ozellik && b.ozellik.teklif === false)); }, sektor: async () => { const t = (await aktifTema(env)) || yerelTema(F); return t === 'matbaa' ? 'matbaa' : t === 'pompa' ? 'pompa' : 'tohum'; } }); if (r) return r; } // Siparişler › Fiyat teklifleri
     if (p === '/baski.js' || p === '/teklif-iste' || p.startsWith('/api/baski/') || p.startsWith('/baski/')) { const r = await baskiPublic(req, env, p, json, url, BASE, () => katalogOku(env)); if (r) return r; }
     if (p.startsWith('/api/moda/')) { const r = await modaPublic(req, env, p, json, url, BASE, null); if (r) return r; }
     if (p === '/moda.js') return new Response(MODA_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });

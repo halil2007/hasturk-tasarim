@@ -126,7 +126,7 @@ addEventListener('DOMContentLoaded',function(){var b=document.getElementById('pa
 document.querySelectorAll('.now2,.add2').forEach(function(x){if(x.classList.contains('now2'))x.style.display='none'})});
 })();`;
 const DEMO_CSS = '.mtDemoBant{position:sticky;top:0;z-index:60;background:#FF6B4A;color:#fff;text-align:center;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:7px 12px}'
-  + '.mtDemoUy{background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18;border-radius:12px;padding:14px 16px;font-weight:700;text-align:center;margin-top:12px}'
+  + '.mtDemoUy{background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18;border-radius:12px;padding:14px 16px;font-weight:700;text-align:center;margin-top:16px;max-width:none}'
   + 'main>.mtDemoUy:first-child{max-width:1140px;margin:16px auto 14px}.card .pr .mtOr{display:none!important}'
   + '#waBtn,.ship,#ship{display:none!important}';
 // demo içindeki bağlantılar /matbaa-demo altında kalır (varlık, /g/ ve /api/ yolları olduğu gibi)

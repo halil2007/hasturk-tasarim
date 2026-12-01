@@ -62,7 +62,7 @@ def menu_html():
     def mega(bas, link, ul, ms=''):
         return f'<div class="mega"><div class="wrap mg"><div class="ms{ms}"><div class="mh"><b>{H.escape(bas)}</b><a href="{link}">Tümünü gör ›</a></div><ul>{ul}</ul></div>{YAN}</div></div>'
     alt = lambda a: ''.join(f'<li><a href="{KLINK(a, b)}">{H.escape(b["ad"])}</a></li>' for b in a.get('alt', []))
-    tum = ''.join(f'<li class="gb"><a href="{KLINK(a)}">{H.escape(a["ad"])}</a></li>' + alt(a) for a in AGAC)
+    tum = ''.join(f'<li class="mt-grp"><a class="mt-gb" href="{KLINK(a)}">{H.escape(a["ad"])}</a><ul>{alt(a)}</ul></li>' for a in AGAC)  # grup bölünmesin (break-inside)
     li = f'<li class="md mt-tum"><a href="/kategori" class="mdl"><span class="mt-hb" aria-hidden="true">☰</span> Tüm Ürünler{OK}</a>' + mega('Tüm ürünler', '/kategori', tum, ' mt-ms4') + '</li>'
     for a in [x for k in NAV for x in AGAC if x['slug'] == k]:
         li += f'<li class="md"><a href="{KLINK(a)}" class="mdl">{H.escape(a["ad"])}{OK}</a>' + mega(a['ad'], KLINK(a), alt(a)) + '</li>'
@@ -73,8 +73,9 @@ UB = ('<div class="mt-ub"><div class="wrap"><nav aria-label="Yardım"><a href="/
       '<nav aria-label="Hesap"><a href="/hesabim">Siparişlerim</a><a href="/iletisim">Yardım ve iletişim</a><a href="/blog">Blog</a></nav></div></div>')
 
 def mobil_menu():
-    k = ''.join(f'<a href="{LINK(a)}"><span class="mt-mi">{H.escape(a[:1])}</span>{H.escape(a)}</a>' for a, _, _ in GRUP)
-    return f'<div class="kl">\n   <a href="/kategori"><span class="mt-mi">★</span>Tüm ürünler</a>\n   {k}\n  </div>'
+    ok = '<svg class="mt-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    k = ''.join(f'<a class="mt-ml" href="{LINK(a)}">{H.escape(a)}{ok}</a>' for a, _, _ in GRUP)
+    return f'<div class="kl">\n   <a class="mt-ml mt-mlt" href="/kategori">Tüm ürünler{ok}</a>\n   {k}\n  </div>'
 
 def ana_sayfa(IP):
     def f(h):
@@ -106,7 +107,7 @@ ORTAK_JS = r"""window.mtTes=function(g){var x=new Date(new Date().toLocaleString
 window.mtTl=function(n){return '₺'+(+n).toLocaleString('tr-TR',{maximumFractionDigits:0})};
 window.mtKart=function(g){var M=window.MT_KADEME||{};g.querySelectorAll('a.card').forEach(function(c){if(c.dataset.mt)return;c.dataset.mt=1;var s=decodeURIComponent((c.getAttribute('href')||'').split('?')[0].split('/').pop()),m=M[s],pr=c.querySelector('.pr'),bd=c.querySelector('.bd');if(!m||!pr)return;
    pr.innerHTML=m[1]!=null?'<span class="mtAdA">'+m[0].toLocaleString('tr-TR')+' adet için</span><b class="mtAd">'+mtTl(m[1])+'</b>':'<span class="mtAdA">Fiyat seçimlere göre</span><b class="mtAd">'+m[0].toLocaleString('tr-TR')+' adetten başlar</b>';
-   if(m[2]!=null&&bd)pr.insertAdjacentHTML('afterend','<span class="mtTes">'+mtTes(m[2])+'</span>')})};"""
+   if(m[2]!=null&&bd)pr.insertAdjacentHTML('afterend','<span class="mtTes">En erken '+mtTes(m[2]).toLocaleLowerCase('tr')+'</span>')})};"""
 KAT_EK = '<style>' + (
     '.mt-agac{border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 14px}.mt-agac>b{display:block;font-size:15px;color:var(--g-dd);margin:2px 0 10px}'
     '.mt-agac ul{list-style:none;margin:0;padding:0}.mt-agac li a{display:block;padding:6px 8px;border-radius:8px;font-size:14px;color:#344054}.mt-agac li a:hover{background:var(--sand)}'
@@ -172,7 +173,7 @@ STIL = ('<style id="mtStil">'
         '.ust-nav .mt-ms4 ul{columns:4!important}.ust-nav .mt-ms4 li.gb{break-before:auto!important;margin-top:12px}.ust-nav .mt-ms4 li.gb:first-child{margin-top:0}.ust-nav .mt-ms4 li{break-inside:avoid}.ust-nav .mt-mp{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}'
         '.ust-nav .mh b{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}'
         '.facts,.yearbar,.upsell,.tpBar,.tpO,.tpP,.teSy{display:none!important}'
-        '.tabbar{grid-template-columns:repeat(5,1fr)!important}.tabbar a.mt-tk2{color:var(--o-d,#E2553A)}.tabbar a.mt-tk2 svg{background:var(--o-s,#FFF0EC);border-radius:9px;padding:3px;box-sizing:content-box;width:20px;height:20px}'
+        '.tabbar{grid-template-columns:repeat(5,1fr)!important}.tabbar a.mt-tk2 svg{color:var(--o-d,#E2553A)}.tabbar a.mt-tk2 svg{background:var(--o-s,#FFF0EC);border-radius:9px;padding:3px;box-sizing:content-box;width:20px;height:20px}'
         '@media (max-width:860px){.mtLogo b{font-size:18px}.mt-ub{display:none}}'
         '</style>')
 
@@ -220,7 +221,7 @@ SON_CSS = ('<style id="mtSon">'
     '@media (max-width:860px){footer li a{display:inline-flex;align-items:center;min-height:40px}.rail{scroll-padding-inline:16px}}'
     '</style>')
 SON_JS = r"""<script>/* MT_SON */(function(){
-var of=window.fetch;if(of){window.fetch=function(u,o){var s=String(u&&u.url||u||''),m=((o&&o.method)||'GET').toUpperCase();if(m==='GET'&&/\/api\/uye\/ben(\?|$)/.test(s)){return of('/api/uye/durum',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{giris:true}}).then(function(d){return d&&d.giris?of(u,o):new Response('{"hata":"Giriş yapılmadı."}',{status:401,headers:{'Content-Type':'application/json'}})})['catch'](function(){return of(u,o)})}return of.apply(this,arguments)}}
+var of=window.fetch;if(of&&!window.__uyeD){window.__uyeD=1;window.fetch=function(u,o){var s=String(u&&u.url||u||''),m=((o&&o.method)||'GET').toUpperCase();if(m==='GET'&&/\/api\/uye\/ben(\?|$)/.test(s)){return of('/api/uye/durum',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{giris:true}}).then(function(d){return d&&d.giris?of(u,o):new Response('{"hata":"Giriş yapılmadı."}',{status:401,headers:{'Content-Type':'application/json'}})})['catch'](function(){return of(u,o)})}return of.apply(this,arguments)}}
 var d=document,es=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var kis=function(){try{return JSON.parse(sessionStorage.getItem('teKis')||'{}')}catch(e){return {}}};
 function sepet(){var M=kis(),K=Object.keys(M).filter(function(k){return /~p/.test(k)&&M[k]&&M[k].o});if(K.length)d.querySelectorAll('.nm:not([data-mts])').forEach(function(n){var t=n.textContent;for(var i=0;i<K.length;i++){var x=M[K[i]],e=' ('+x.o+')';if(t.slice(-e.length)!==e)continue;n.dataset.mts=1;var ad=t.slice(0,t.length-e.length);if(n.tagName==='A'){n.textContent=ad}else n.textContent=ad;
@@ -283,6 +284,9 @@ def donustur(h, f):
     h = h.replace('</head>', SON_CSS + SON_JS + '</head>', 1)
     BAS = {'sepet': 'Sepetim', 'odeme': 'Ödeme', 'hesabim': 'Hesabım', 'giris': 'Giriş yap', 'hakkimizda': 'Hakkımızda', 'iletisim': 'İletişim'}
     if f in BAS: h = re.sub(r'<title>[^<]*</title>', '<title>' + BAS[f] + ' · ' + AD_YER + '</title>', h, count=1)
+    h = h.replace('Pompanızla birlikte sık tercih edilenler.', 'Bu ürünlerle birlikte sık tercih edilenler.').replace('Sepetim | İlaçlama Pompası', 'Sepetim · ' + AD_YER).replace('Ödeme | İlaçlama Pompası', 'Ödeme · ' + AD_YER)
+    # pompa sitesinin "Hangi pompa size uygun?" rehber kutusu (iletişim/kurumsal sayfalar) matbaaya uygun içerikle
+    h = re.sub(r'<div class="vurgu"><span class="ust-et">Rehber</span>.*?</div>', '<div class="vurgu"><span class="ust-et">Teklif</span><h3>Özel iş mi düşünüyorsunuz?</h3><p>Ölçü, malzeme ve adet bilgisini yazın; dosyanızı ekleyin. Fiyatlandırıp aynı gün teklif bağlantınızı gönderelim.</p><a href="/teklif-iste">Teklif iste →</a></div>', h, flags=re.S)
     for x, y in (('İlaçlama pompası', 'Baskı ürünü'), ('ilaçlama pompası', 'baskı ürünü'), ('İlaçlama Pompaları', 'Baskı ürünleri'), ('ilaçlama pompaları', 'baskı ürünleri'),
                  ('İlaçlama rehberi', 'Baskı rehberi'), ('İlaçlama Rehberi', 'Baskı Rehberi'), ('Pompaları incele', 'Ürünleri incele'), ('Pompa ara…', 'Ürün ara…')):
         h = h.replace(x, y)
