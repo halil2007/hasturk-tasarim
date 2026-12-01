@@ -1,4 +1,4 @@
-# Ayarlar › Tema (TEMA_PANEL2): ana sayfa, kategori sayfası, ürün sayfası ve site geneli için kodsuz düzenleyici.
+# Ayarlar › Tema (TEMA_PANEL3): ana sayfa, kategori sayfası, ürün sayfası ve site geneli için kodsuz düzenleyici.
 #  Üstte sayfa seçici (Ana sayfa · Kategori sayfası · Ürün sayfası · Site geneli); her biri ayrı taslak/yayın (/theme?sayfa=…).
 #  Panelde eski sürüm (TEMA_PANEL) kuruluysa önce kaldırılır, sonra bu sürüm kurulur. JS: scripts/tohumexpress-tema_panel.js
 #  Solda bölüm/blok listesi (sürükle-bırak, göz, ⋯ menü: yukarı/aşağı, kopyala, sil), "+ Blok ekle" kütüphanesi (çizimli),
@@ -10,15 +10,19 @@ import sys
 P = sys.argv[1] if len(sys.argv) > 1 else '/home/user/hasturk-tasarim/taslak/tohumexpress-panel.html'
 s = open(P, encoding='utf-8').read()
 import os, re
-if 'TEMA_PANEL2' in s:
+if 'TEMA_PANEL3' in s:
     print('tema zaten'); raise SystemExit
-if 'TEMA_PANEL' in s:  # v1'i kaldır (bölüm, stil, betik); BASLIK.tema kalır
+if 'TEMA_PANEL2' in s:  # v2'yi kaldır (bölüm, stil, betik); BASLIK.tema ve diğer betiklerin eklediği bölümler kalır
+    a = s.index('<section id="v-tema"><!-- TEMA_PANEL' + '2 -->'); b = s.index('</section>', a) + len('</section>'); s = s[:a] + s[b:].lstrip('\n')
+    a = s.index('<style>/* TEMA_PANEL2' + ' */'); b = s.index('</style>', a) + len('</style>'); s = s[:a] + s[b:]
+    a = s.index('\n// TEMA_PANEL2: Ayarlar › Tema'); son = "if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ilk); else ilk();\n})();\n"; b = s.index(son, a) + len(son); s = s[:a] + s[b:]
+if '<!-- TEMA_PANEL -->' in s:  # v1'i kaldır (bölüm, stil, betik); BASLIK.tema kalır
     a = s.index('<section id="v-tema"><!-- TEMA_PANEL -->'); b = s.index('</div></section>', a) + len('</div></section>'); s = s[:a] + s[b:].lstrip('\n')
     a = s.index('<style>/* TEMA_PANEL' + ' */'); b = s.index('</style>', a) + len('</style>'); s = s[:a] + s[b:]
     a = s.index('\n// TEMA_PANEL: Ayarlar › Tema'); son = "if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ilk); else ilk();\n})();\n"; b = s.index(son, a) + len(son); s = s[:a] + s[b:]
     s = s.replace("const BASLIK = { tema: 'Tema', ", 'const BASLIK = { ', 1)
 
-SEC = """<section id="v-tema"><!-- TEMA_PANEL2 --><div class="tmE">
+SEC = """<section id="v-tema"><!-- TEMA_PANEL3 --><div class="tmE">
  <div class="tmUst"><div class="tmUs"><a href="#ayarlar" class="tmGeri" aria-label="Geri">←</a><div><b>Tema</b><small id="tmDurum">Yükleniyor…</small></div></div>
   <div class="tmSy" id="tmSy" role="tablist" aria-label="Düzenlenen sayfa"><button type="button" data-tmsy="ana" class="on">Ana sayfa</button><button type="button" data-tmsy="kategori">Kategori sayfası</button><button type="button" data-tmsy="urun">Ürün sayfası</button><button type="button" data-tmsy="genel">Site geneli</button></div>
   <div class="tmUa"><div class="tmCh" role="group" aria-label="Önizleme genişliği"><button type="button" data-cihaz="d" class="on" title="Masaüstü"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-cihaz="t" title="Tablet"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg></button><button type="button" data-cihaz="m" title="Telefon"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button></div>
@@ -36,9 +40,9 @@ assert s.count(a) == 1
 s = s.replace(a, SEC + a, 1)
 a = 'const BASLIK = { '
 assert a in s
-s = s.replace(a, "const BASLIK = { tema: 'Tema', ", 1)
+if "const BASLIK = { tema: 'Tema', " not in s: s = s.replace(a, "const BASLIK = { tema: 'Tema', ", 1)
 
-CSS = """<style>/* TEMA_PANEL2 */
+CSS = """<style>/* TEMA_PANEL3 */
 #v-tema .tmE{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 140px)}
 .tmUst{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .tmUs{display:flex;align-items:center;gap:10px;min-width:0}.tmUs b{display:block;font-size:16px}.tmUs small{display:block;color:var(--muted);font-size:12.5px}.tmUs small.d{color:#b45309}.tmUs small.k{color:#047857}
@@ -90,9 +94,34 @@ CSS = """<style>/* TEMA_PANEL2 */
 @media (max-width:860px){.tmSy button{flex:1 1 40%;padding:8px 6px}}
 @media (max-width:1100px){.tmGv{grid-template-columns:300px minmax(0,1fr)}}
 @media (max-width:860px){.tmGv{grid-template-columns:1fr}.tmSol{position:static;max-height:none}.tmCer{position:static;height:72vh}.tmUa{width:100%}.tmUa .btn.pri{margin-left:auto}#v-tema .tmE{min-height:0}}
+
+.tmRs{display:grid;grid-template-columns:30px minmax(0,1fr) 14px;gap:9px;align-items:center;width:100%;text-align:left;border:1px dashed #a5b4fc;background:#f5f7ff;border-radius:11px;padding:9px 10px;font:inherit;cursor:pointer;color:inherit;margin:0 0 8px}
+.tmRs:last-of-type{margin:10px 0 0}.tmRs:hover{border-style:solid;border-color:#6366f1;background:#eef2ff}.tmRs .tmRa small{color:#4f46e5}
+.tmRsI{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid #c7d2fe;display:grid;place-items:center;color:#4f46e5}.tmRsI svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tmRsO{color:#6366f1;font-size:18px;line-height:1}
+.tmOrt{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3!important;border-radius:9px;padding:8px 10px;margin:0 0 10px!important}
+.tmUM{display:grid;gap:8px}
+.tmMT{border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px;display:grid;gap:7px}.tmMT.gz>.tmMTr .tmMAd,.tmMT.gz>.tmMTb{opacity:.45}.tmMT.drag{opacity:.4}.tmMT.ust{box-shadow:0 -3px 0 #2563eb}.tmMT.alt{box-shadow:0 3px 0 #2563eb}
+.tmMTr{display:flex;align-items:center;gap:6px;min-width:0}.tmMTr .tmTut{cursor:grab;padding:4px 2px}
+.tmMTr input,.tmLk input{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;background:#fff}
+.tmMTr input:focus,.tmLk input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.tmMAd{font-weight:600}
+.tmMB button.on{color:#d97706;background:#fff7ed}
+.tmMTb{display:grid;gap:6px}
+.tmMk{display:grid;gap:4px;font-size:11.5px;color:var(--muted);font-weight:600}
+.tmLk{display:flex;gap:5px;min-width:0}.tmLk button{flex:none;border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:0 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:#1d4ed8}.tmLk button:hover{background:#eff6ff}
+.tmAcK{justify-self:start;border:0;background:none;padding:3px 2px;font:inherit;font-size:12.5px;font-weight:600;color:#1d4ed8;cursor:pointer}
+.tmMAlt{display:grid;gap:6px;border-left:2px solid #e2e8f0;margin-left:4px;padding-left:9px}
+.tmMS{display:grid;gap:5px;border:1px solid #eef1f4;border-radius:9px;padding:6px;background:#fafbfc}.tmMS.gz>.tmMTr input,.tmMS.gz>.tmLk{opacity:.45}
+.tmMEk{justify-self:start;border:1px dashed #93c5fd;background:#f8fbff;color:#1d4ed8;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.tmLP{border:1px solid #c7d2fe;border-radius:10px;background:#fff;box-shadow:0 12px 30px -14px rgba(15,23,42,.35);padding:8px;display:grid;gap:6px}
+.tmLP>input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px}
+.tmLPL{max-height:240px;overflow:auto;display:grid;gap:1px}.tmLPL h5{margin:6px 6px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+.tmLPL button{border:0;background:none;text-align:left;padding:6px 8px;border-radius:7px;cursor:pointer;font:inherit;display:grid;gap:1px}.tmLPL button:hover{background:#eff6ff}.tmLPL b{font-size:13px;font-weight:600}.tmLPL small{font-size:11px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmLPA{display:flex;justify-content:flex-end}.tmLPA button{border:0;background:none;color:#475569;font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px}
 </style></head>"""
 s = s.replace('</head>', CSS, 1)
 
 JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tohumexpress-tema_panel.js'), encoding='utf-8').read()
 k = s.rindex('</script>'); s = s[:k] + JS + s[k:]
-open(P, 'w', encoding='utf-8').write(s); print('tema ok (v2)')
+open(P, 'w', encoding='utf-8').write(s); print('tema ok (v3)')

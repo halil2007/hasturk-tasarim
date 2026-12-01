@@ -363,11 +363,12 @@ function liListe(h, ulS) {
   const L = ustOgeler(h, a, e).filter((x) => x.ad === 'li').map((x) => { const li = h.slice(x.s, x.e), am = li.match(/<a\b[^>]*>([\s\S]*?)(?:<svg|<\/a>)/i); let k = am ? hrefAl(am[0]) : ''; say[k] = (say[k] || 0) + 1; if (say[k] > 1) k += '~' + say[k]; return { h: k, ad: am ? duzMetin(am[1]) : duzMetin(li), html: li }; });
   return { L, a, e, ulE };
 }
+const hrefDegis = (t, link) => link ? t.replace(/(<a\b[^>]*?\bhref=")[^"]*(")/, (m0, a, b) => a + esc(link) + b) : t;
 const liAdDegis = (li, ad) => li.replace(/(<a\b[^>]*>)([\s\S]*?)(<svg|<\/a>)/i, (m0, a, ic, son) => a + esc(ad) + son);
 function listeUygula(h, ulS, M, yeniLi) { // M: [{h, ad, gizli, yeni, link}] istenen sıra
   const R = liListe(h, ulS); if (!R || !Array.isArray(M) || !M.length) return h;
   const P = new Map(R.L.map((x) => [x.h, x])), gor = new Set(), out = [];
-  for (const m of M) { if (m.yeni) { if (!m.gizli && m.ad && m.link) out.push(yeniLi(m)); continue; } const x = P.get(m.h); if (!x || gor.has(m.h)) continue; gor.add(m.h); if (m.gizli) continue; out.push(m.ad && m.ad !== x.ad ? liAdDegis(x.html, m.ad) : x.html); }
+  for (const m of M) { if (m.yeni) { if (!m.gizli && m.ad && m.link) out.push(yeniLi(m)); continue; } const x = P.get(m.h); if (!x || gor.has(m.h)) continue; gor.add(m.h); if (m.gizli) continue; out.push(hrefDegis(m.ad && m.ad !== x.ad ? liAdDegis(x.html, m.ad) : x.html, m.link)); }
   R.L.forEach((x) => { if (!gor.has(x.h)) out.push(x.html); }); // sonradan eklenen (kayıtta olmayan) öğeler sona
   return h.slice(0, R.a) + out.join('') + h.slice(R.e);
 }
@@ -383,17 +384,93 @@ function footerYapi(h) {
   return o;
 }
 function tabYapi(h) { const i = h.indexOf('<nav class="tabbar"'); if (i < 0) return null; const e = ogeSonu(h, i), p = h.slice(i, e), L = [], re = /<a\b[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]*)/gi; let m; while ((m = re.exec(p))) L.push({ h: hrefAl(m[0]), ad: duzMetin(m[1]) }); return L; }
+
+// ---------- üst menü: açılır (mega) menü alt bağlantıları, telefon yan menüsü ----------
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const altUlBul = (li) => { const m = li.indexOf('<div class="ms"'); return m < 0 ? -1 : li.indexOf('<ul', m); };
+const ustLiYapi = (li) => { const ac = (li.match(/^<li\b[^>]*>/) || [''])[0], u = altUlBul(li), R = u >= 0 ? liListe(li, u) : null;
+  return { vurgu: /\bclass="[^"]*\bhl\b/.test(ac), mega: li.includes('<div class="mega"'), alt: R ? R.L.map((x) => ({ h: x.h, ad: x.ad })) : [] }; };
+const yeniAltLi = (m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`;
+const altGor = (A) => (A || []).filter((x) => !x.gizli && (!x.yeni || (x.ad && x.link)));
+const megaHtml = (ad, link, A) => `<div class="mega"><div class="wrap mg"><div class="ms"><div class="mh"><b>${esc(ad)}</b>${link ? `<a href="${esc(link)}">Tümünü gör ›</a>` : ''}</div><ul>${A.map(yeniAltLi).join('')}</ul></div></div></div>`;
+const sinifAyarla = (li, k, var_) => li.replace(/^<li\b([^>]*)>/, (m0, at) => { let c = (at.match(/\bclass="([^"]*)"/) || [, ''])[1].split(/\s+/).filter(Boolean); c = c.filter((x) => x !== k); if (var_) c.push(k); const yeni = c.length ? ` class="${c.join(' ')}"` : ''; return '<li' + (/\bclass="/.test(at) ? at.replace(/\s*\bclass="[^"]*"/, yeni) : at + yeni) + '>'; });
+function ustLiUygula(li, m) {
+  if (m.link) li = hrefDegis(li, m.link);
+  if (m.ad) { li = liAdDegis(li, m.ad); li = li.replace(/(<div class="mh"><b>)[^<]*(<\/b>)/, (a0, a, b) => a + esc(m.ad) + b); }
+  if (typeof m.vurgu === 'boolean') li = sinifAyarla(li, 'hl', m.vurgu);
+  if (Array.isArray(m.alt) && m.alt.length) { const u = altUlBul(li);
+    if (u >= 0) li = listeUygula(li, u, m.alt, yeniAltLi);
+    else { const A = altGor(m.alt).filter((x) => x.yeni); if (A.length) { const h = hrefAl((li.match(/<a\b[^>]*>/) || [''])[0]); li = sinifAyarla(li, 'md', true).replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/, (a0, a, ic, b) => (/class="/.test(a) ? a : a.replace('<a', '<a class="mdl"')) + ic.replace(/<svg[\s\S]*?<\/svg>/, '') + CHEV + b); li = li.replace(/<\/li>$/, megaHtml(m.ad || duzMetin(li), h, A) + '</li>'); } } }
+  return li;
+}
+const yeniUstLi = (m) => { const A = altGor(m.alt); return `<li class="md${m.vurgu ? ' hl' : ''}"><a href="${esc(m.link)}" class="mdl">${esc(m.ad)}${A.length ? CHEV : ''}</a>${A.length ? megaHtml(m.ad, m.link, A) : ''}</li>`; };
+function ustUygula(h, M) {
+  const u = ulBul(h, NAV_UST); const R = u > 0 ? liListe(h, u) : null; if (!R || !Array.isArray(M) || !M.length) return h;
+  const P = new Map(R.L.map((x) => [x.h, x])), gor = new Set(), out = [];
+  for (const m of M) { if (m.yeni) { if (!m.gizli && m.ad && m.link) out.push(yeniUstLi(m)); continue; } const x = P.get(m.h); if (!x || gor.has(m.h)) continue; gor.add(m.h); if (m.gizli) continue; out.push(ustLiUygula(x.html, m)); }
+  R.L.forEach((x) => { if (!gor.has(x.h)) out.push(x.html); });
+  h = h.slice(0, R.a) + out.join('') + h.slice(R.e);
+  // özgün sayıdan çok öğe: masaüstünde menü sıkışır (yazı küçülür, uzun adlar iki satıra iner), logo ve simgelerin üstüne taşmaz
+  if (out.length > R.L.length) h = h.replace('</head>', `<style id="temaUst">@media(min-width:861px){.ust-nav>ul{justify-content:safe center;gap:0}.ust-nav .mdl{padding:0 6px;font-size:13.5px;white-space:normal;line-height:1.15;text-align:center;max-width:${out.length > R.L.length + 2 ? 110 : 140}px}}@media(min-width:861px) and (max-width:1400px){.ust-nav .mdl{font-size:13px;padding:0 4px}}</style>\n</head>`);
+  return h;
+}
+// Doğrudan <a> çocuklarından oluşan kap (telefon menüsünün alt listesi) → sıra/gizle/ad/yeni
+function aListeUygula(ic, M) { const say = {}, A = [...ic.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => { let k = hrefAl(m[0]); say[k] = (say[k] || 0) + 1; if (say[k] > 1) k += '~' + say[k]; return { h: k, html: m[0] }; });
+  if (!A.length && !M.some((x) => x.yeni)) return ic; const P = new Map(A.map((x) => [x.h, x])), gor = new Set(), out = [];
+  for (const m of M) { if (m.yeni) { if (!m.gizli && m.ad && m.link) out.push(`<a href="${esc(m.link)}">${esc(m.ad)}</a>`); continue; } const x = P.get(m.h); if (!x || gor.has(m.h)) continue; gor.add(m.h); if (m.gizli) continue; out.push(hrefDegis(m.ad ? x.html.replace(/(<a\b[^>]*>(?:<img[^>]*>)?)[\s\S]*?(<\/a>)$/, (a0, a, b) => a + esc(m.ad) + b) : x.html, m.link)); }
+  A.forEach((x) => { if (!gor.has(x.h)) out.push(x.html); }); return out.join(''); }
+const hKok = (h) => String(h || '').replace(/~\d+$/, '');
+const onEk = (t) => (String(t).match(/^[^\p{L}\p{N}]+/u) || [''])[0];
+function panUygula(h, M, O) { // O: özgün üst menü yapısı [{h, ad, alt}]
+  const ps = h.indexOf('<nav class="pan"'); if (ps < 0 || !Array.isArray(M) || !M.length) return h; const pe = ogeSonu(h, ps); if (pe < 0) return h;
+  let p = h.slice(ps, pe); const OM = new Map((O || []).map((x) => [x.h, x]));
+  const kl = p.indexOf('<div class="kl">');
+  if (kl >= 0) { const ke = ogeSonu(p, kl), a = icBas(p, kl), e = icSon(p, ke), C = ustOgeler(p, a, e).filter((c) => c.ad === 'a' || c.ad === 'details');
+    const es = new Map(); // üst menü anahtarı → çocuk sırası
+    C.forEach((c, i) => { const ch = p.slice(c.s, c.e); let k = null;
+      if (c.ad === 'a') { const hh = hrefAl(ch); k = [...OM.keys()].find((x) => hKok(x) === hh) || null; }
+      else { const sm = ch.match(/<summary>([\s\S]*?)<\/summary>/), ad = sm ? duzMetin(sm[1]) : '', ih = [...ch.matchAll(/<a\b[^>]*>/g)].map((m) => hrefAl(m[0]));
+        k = [...OM.values()].find((o) => o.ad === ad)?.h || [...OM.values()].find((o) => ih.includes(hKok(o.h)) || (o.alt || []).some((s) => ih.includes(hKok(s.h))))?.h || null; }
+      if (k && !es.has(k)) es.set(k, i); });
+    const grup = []; let ilk = -1;
+    for (const m of M) { if (m.yeni) { if (m.gizli || !m.ad || !m.link || m.vurgu) continue; const A = altGor(m.alt); grup.push(A.length ? `<details class="ac"><summary>${esc(m.ad)}</summary><div class="alt"><a href="${esc(m.link)}">Tümünü gör</a>${A.map((x) => `<a href="${esc(x.link)}">${esc(x.ad)}</a>`).join('')}</div></details>` : `<a href="${esc(m.link)}">${esc(m.ad)}</a>`); continue; }
+      if (!es.has(m.h)) continue; const i = es.get(m.h); if (ilk < 0 || i < ilk) ilk = i; if (m.gizli) continue; const c = C[i]; let ch = p.slice(c.s, c.e);
+      if (c.ad === 'a') { if (m.link) ch = hrefDegis(ch, m.link); if (m.ad) ch = ch.replace(/(<a\b[^>]*>(?:\s*<img[^>]*>)?)[\s\S]*?(<\/a>)$/, (a0, a, b) => a + esc(m.ad) + b); const A = altGor(m.alt).filter((x) => x.yeni); if (A.length) { const im = (ch.match(/<img[^>]*>/) || [''])[0]; ch = `<details class="ac"><summary>${im}${esc(m.ad || duzMetin(ch))}</summary><div class="alt"><a href="${esc(hrefAl(ch))}">Tümünü gör</a>${A.map((x) => `<a href="${esc(x.link)}">${esc(x.ad)}</a>`).join('')}</div></details>`; } }
+      else { if (m.ad) ch = ch.replace(/(<summary>(?:\s*<img[^>]*>)?)[\s\S]*?(<\/summary>)/, (a0, a, b) => a + esc(m.ad) + b); if (Array.isArray(m.alt) && m.alt.length) { const ai = ch.indexOf('<div class="alt">'); if (ai >= 0) { const ae = ogeSonu(ch, ai), aa = icBas(ch, ai), az = icSon(ch, ae); ch = ch.slice(0, aa) + aListeUygula(ch.slice(aa, az), m.alt) + ch.slice(az); } } }
+      grup.push(ch); }
+    const MK = new Set(M.filter((m) => !m.yeni).map((m) => m.h)); [...es].filter(([k]) => !MK.has(k)).sort((x, y) => x[1] - y[1]).forEach(([, i]) => { if (ilk < 0 || i < ilk) ilk = i; grup.push(p.slice(C[i].s, C[i].e)); }); // kayıtta olmayan öğeler sona
+    if (ilk >= 0 || grup.length) { const out = []; let kondu = false; C.forEach((c, i) => { const eslesti = [...es.values()].includes(i); if (eslesti) { if (!kondu && i === ilk) { out.push(...grup); kondu = true; } return; } out.push(p.slice(c.s, c.e)); }); if (!kondu) out.push(...grup);
+      p = p.slice(0, a) + '\n   ' + out.join('\n   ') + '\n  ' + p.slice(e); } }
+  // vurgulu bağlantılar (ör. “Bu ay ne ekilir?”) telefon menüsünde ayrı kutuda
+  const vi = p.indexOf('<div class="vurgu">');
+  if (vi >= 0) { const ve = ogeSonu(p, vi), va = icBas(p, vi), vz = icSon(p, ve); let ic = p.slice(va, vz);
+    ic = ic.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, (t) => { const hh = hrefAl(t), m = M.find((x) => !x.yeni && hKok(x.h) === hh && OM.get(x.h) && OM.get(x.h).vurgu); if (!m) return t; if (m.gizli) return ''; t = hrefDegis(t, m.link); if (!m.ad) return t; const eski = duzMetin(t); return t.replace(/(<a\b[^>]*>)[\s\S]*?(<\/a>)/, (a0, a, b) => a + esc(onEk(eski)) + esc(m.ad) + b); });
+    ic += M.filter((m) => m.yeni && m.vurgu && !m.gizli && m.ad && m.link).map((m) => `<a class="hl" href="${esc(m.link)}">${esc(m.ad)}</a>`).join('');
+    p = p.slice(0, va) + ic + p.slice(vz); }
+  return h.slice(0, ps) + p + h.slice(pe);
+}
+// ---------- alt bilgi: sosyal medya ----------
+const SOSYAL = { instagram: ['Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'],
+  facebook: ['Facebook', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>'],
+  youtube: ['YouTube', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2-2C18 5.7 12 5.7 12 5.7s-6 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2 2c2 .5 8 .5 8 .5s6 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5 3z"/></svg>'],
+  tiktok: ['TikTok', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v3.1a7 7 0 0 1-3.8-1.2v6.2A5.9 5.9 0 1 1 10.6 9v3.2a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>'],
+  x: ['X', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>'],
+  whatsapp: ['WhatsApp', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>'] };
+const SOSYAL_K = Object.keys(SOSYAL);
+const sosyalTur = (ar) => { const a = String(ar || '').toLowerCase(); return SOSYAL_K.find((k) => a.includes(k === 'x' ? 'twitter' : k)) || (a === 'x' ? 'x' : null); };
 export function genelYapi(h) {
   const o = {};
   const an = h.match(/<div class="announce"[^>]*>\s*<div class="wrap"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/); if (an) o.duyuru = [...an[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map((m) => ({ metin: bicimeCevir(m[1].replace(/<a\b[^>]*>|<\/a>/g, '')), link: (m[1].match(/href="([^"]*)"/) || [])[1] || '' }));
   const ar = h.match(/<header[\s\S]*?<input type="search" placeholder="([^"]*)"/); if (ar) o.arama = ar[1];
   const ms = h.match(/<div class="msearch">[\s\S]*?<input type="search" placeholder="([^"]*)"/); if (ms) o.arama_m = ms[1];
-  for (const [k, re] of [['ust', NAV_UST], ['serit', NAV_SERIT]]) { const u = ulBul(h, re); const R = u > 0 ? liListe(h, u) : null; if (R) o[k] = R.L.map((x) => ({ h: x.h, ad: x.ad })); }
+  for (const [k, re] of [['ust', NAV_UST], ['serit', NAV_SERIT]]) { const u = ulBul(h, re); const R = u > 0 ? liListe(h, u) : null; if (R) o[k] = R.L.map((x) => k === 'ust' ? { h: x.h, ad: x.ad, ...ustLiYapi(x.html) } : { h: x.h, ad: x.ad }); }
+  o.pan = h.includes('<nav class="pan"');
   Object.assign(o, footerYapi(h) || {}); const t = tabYapi(h); if (t) o.tab = t;
+  const fb = h.indexOf('<div class="fbot"'); if (fb > 0) { const p = h.slice(fb, ogeSonu(h, fb)); const tm = p.match(/<div class="wrap">\s*<span>([^<]*)<\/span>/); if (tm) o.telif = duzMetin(tm[1]); const sc = p.match(/<div class="soc">([\s\S]*?)<\/div>/); if (sc) o.sosyal = [...sc[1].matchAll(/<a\b[^>]*>/g)].map((m) => ({ ag: sosyalTur((m[0].match(/aria-label="([^"]*)"/) || [])[1]), h: hrefAl(m[0]) })).filter((x) => x.ag); o.odeme = /<div class="pay"/.test(p); o.sosyal_turler = SOSYAL_K.map((k) => ({ k, ad: SOSYAL[k][0] })); }
   return o;
 }
-const ogeT = (x) => ({ h: metin(x && x.h, 300), ad: metin(x && x.ad, 60), gizli: !!(x && x.gizli), ...(x && x.yeni ? { yeni: true, link: guvUrl(x.link) } : {}) });
-const listeT = (L, n = 30) => Array.isArray(L) ? L.slice(0, n).map(ogeT).filter((x) => x.h || x.yeni) : undefined;
+const ogeT = (x, alt) => ({ h: metin(x && x.h, 300), ad: metin(x && x.ad, 60), gizli: !!(x && x.gizli), ...(x && x.yeni ? { yeni: true, link: guvUrl(x.link) } : (x && x.link && guvUrl(x.link) ? { link: guvUrl(x.link) } : {})), ...(alt && x && typeof x.vurgu === 'boolean' ? { vurgu: x.vurgu } : {}), ...(alt && x && Array.isArray(x.alt) && x.alt.length ? { alt: x.alt.slice(0, 40).map((y) => ogeT(y)).filter((y) => y.h || y.yeni) } : {}) });
+const listeT = (L, n = 30, alt) => Array.isArray(L) ? L.slice(0, n).map((x) => ogeT(x, alt)).filter((x) => x.h || x.yeni) : undefined;
 export function genelTemizle(t) {
   t = t && typeof t === 'object' ? t : {}; const o = { surum: 1, tur: 'genel' };
   const g = t.renk || {}, r = {}; for (const k of ['ana', 'vurgu', 'koyu']) if (renk(g[k])) r[k] = renk(g[k]);
@@ -402,11 +479,14 @@ export function genelTemizle(t) {
   if (Array.isArray(t.duyuru)) { const d = t.duyuru.slice(0, 4).map((x) => ({ metin: metin(x && x.metin, 160), link: guvUrl(x && x.link) })).filter((x) => x.metin); if (d.length || t.duyuru_gizli) o.duyuru = d; }
   if (t.duyuru_gizli) o.duyuru_gizli = true;
   for (const k of ['arama', 'arama_m']) if (typeof t[k] === 'string' && t[k].trim()) o[k] = metin(t[k], 80);
-  for (const k of ['ust', 'serit']) { const L = listeT(t[k]); if (L && L.length) o[k] = L; }
+  { const L = listeT(t.ust, 30, true); if (L && L.length) o.ust = L; } { const L = listeT(t.serit); if (L && L.length) o.serit = L; }
   if (t.abone && typeof t.abone === 'object') { const a = {}; for (const [k, n] of [['baslik', 120], ['metin', 240], ['dugme', 30], ['onay', 300]]) if (typeof t.abone[k] === 'string' && t.abone[k].trim()) a[k] = metin(t.abone[k], n); if (t.abone.gizli) a.gizli = true; if (Object.keys(a).length) o.abone = a; }
   if (typeof t.aciklama === 'string' && t.aciklama.trim()) o.aciklama = metin(t.aciklama, 300);
-  if (Array.isArray(t.sutunlar)) { const S = t.sutunlar.slice(0, 8).map((c) => ({ baslik: metin(c && c.baslik, 60), ad: metin(c && c.ad, 60), gizli: !!(c && c.gizli), linkler: listeT(c && c.linkler) || [] })).filter((c) => c.baslik); if (S.length) o.sutunlar = S; }
-  if (Array.isArray(t.tab)) { const L = t.tab.slice(0, 6).map((x) => ({ h: metin(x && x.h, 300), ad: metin(x && x.ad, 20) })).filter((x) => x.h && x.ad); if (L.length) o.tab = L; }
+  if (Array.isArray(t.sutunlar)) { const S = t.sutunlar.slice(0, 8).map((c) => ({ baslik: metin(c && c.baslik, 60), ad: metin(c && c.ad, 60), gizli: !!(c && c.gizli), ...(c && c.yeni ? { yeni: true } : {}), linkler: listeT(c && c.linkler) || [] })).filter((c) => c.baslik && (!c.yeni || c.ad)); if (S.length) o.sutunlar = S; }
+  if (typeof t.telif === 'string' && t.telif.trim()) o.telif = metin(t.telif, 160);
+  if (t.sosyal && typeof t.sosyal === 'object') { const so = {}; for (const k of SOSYAL_K) if (typeof t.sosyal[k] === 'string') so[k] = guvUrl(t.sosyal[k]); o.sosyal = so; }
+  if (t.odeme_gizli) o.odeme_gizli = true;
+  if (Array.isArray(t.tab)) { const L = t.tab.slice(0, 6).map((x) => ({ h: metin(x && x.h, 300), ad: metin(x && x.ad, 20), ...(x && x.gizli ? { gizli: true } : {}), ...(x && x.link ? { link: guvUrl(x.link) } : {}) })).filter((x) => x.h); if (L.length) o.tab = L; }
   return o;
 }
 export function genelHtml(h, G, opt = {}) {
@@ -416,7 +496,7 @@ export function genelHtml(h, G, opt = {}) {
   else if (G.duyuru && G.duyuru.length) h = h.replace(/(<div class="announce"[^>]*>\s*<div class="wrap"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>)/, (m0, a, b) => a + G.duyuru.map((x) => x.link ? `<span><a href="${esc(x.link)}">${bicim(x.metin)}</a></span>` : `<span>${bicim(x.metin)}</span>`).join('') + b);
   if (G.arama) h = h.replace(/(<header[\s\S]*?<input type="search" placeholder=")[^"]*(")/, (m0, a, b) => a + esc(G.arama) + b);
   if (G.arama_m) h = h.replace(/(<div class="msearch">[\s\S]*?<input type="search" placeholder=")[^"]*(")/, (m0, a, b) => a + esc(G.arama_m) + b);
-  if (G.ust) { const u = ulBul(h, NAV_UST); if (u > 0) h = listeUygula(h, u, G.ust, (m) => `<li class="md"><a href="${esc(m.link)}" class="mdl">${esc(m.ad)}</a></li>`); }
+  if (G.ust) { const O = (genelYapi(h).ust || []); h = ustUygula(h, G.ust); h = panUygula(h, G.ust, O); }
   if (G.serit) { const u = ulBul(h, NAV_SERIT); if (u > 0) h = listeUygula(h, u, G.serit, (m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`); }
   const fs = h.lastIndexOf('<footer');
   if (fs > 0 && G.abone) { const fn = h.indexOf('<div class="fnews"', fs); if (fn > 0) { const fe = ogeSonu(h, fn); let p = h.slice(fn, fe); const A = G.abone;
@@ -425,11 +505,24 @@ export function genelHtml(h, G, opt = {}) {
     if (A.dugme) p = p.replace(/(<button>)[^<]*(<\/button>)/, (m0, a, b) => a + esc(A.dugme) + b); if (A.onay) p = p.replace(/(<small class="te-abone-n"[^>]*>)[^<]*(<\/small>)/, (m0, a, b) => a + esc(A.onay) + b);
     h = h.slice(0, fn) + p + h.slice(fe); } }
   if (fs > 0 && G.aciklama) { const fg = h.indexOf('<div class="wrap fgrid">', fs); if (fg > 0) h = h.slice(0, fg) + h.slice(fg).replace(/(<div class="flogo">[\s\S]*?<\/div><p>)[^<]*(<\/p>)/, (m0, a, b) => a + esc(G.aciklama) + b); }
-  if (fs > 0 && G.sutunlar) { const fg = h.indexOf('<div class="wrap fgrid">', h.lastIndexOf('<footer')); if (fg > 0) { const fe = ogeSonu(h, fg); const C = ustOgeler(h, icBas(h, fg), icSon(h, fe));
-    for (let i = C.length - 1; i >= 1; i--) { const c = C[i]; let ch = h.slice(c.s, c.e); const t = ch.match(/<h4>([^<]*)<\/h4>/); if (!t) continue; const S = G.sutunlar.find((x) => x.baslik === duzMetin(t[1])); if (!S) continue;
-      if (S.gizli) { ch = ''; } else { if (S.ad && S.ad !== S.baslik) ch = ch.replace(/(<h4>)[^<]*(<\/h4>)/, (m0, a, b) => a + esc(S.ad) + b); if (S.linkler && S.linkler.length && !/<ul class="ct"/.test(ch)) { const u = ch.indexOf('<ul'); if (u >= 0) ch = listeUygula(ch, u, S.linkler, (m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`); } }
-      h = h.slice(0, c.s) + ch + h.slice(c.e); } } }
-  if (G.tab) { const i = h.indexOf('<nav class="tabbar"'); if (i > 0) { const e = ogeSonu(h, i); let p = h.slice(i, e); const say = {}; p = p.replace(/(<a\b[^>]*>(?:<svg[\s\S]*?<\/svg>)?)([^<]*)/gi, (m0, a, ad) => { const x = G.tab.find((y) => y.h === hrefAl(a)); return x ? a + esc(x.ad) : m0; }); h = h.slice(0, i) + p + h.slice(e); } }
+  if (fs > 0 && G.sutunlar) { const fg = h.indexOf('<div class="wrap fgrid">', h.lastIndexOf('<footer')); if (fg > 0) { const fe = ogeSonu(h, fg), a = icBas(h, fg), e = icSon(h, fe), C = ustOgeler(h, a, e);
+    const ilk = C[0] ? h.slice(C[0].s, C[0].e) : '', O = C.slice(1).map((c) => { const ch = h.slice(c.s, c.e), t = ch.match(/<h4>([^<]*)<\/h4>/); return { ch, b: t ? duzMetin(t[1]) : null }; }), gor = new Set(), out = [];
+    const sutun = (S, ch) => { if (S.ad && S.ad !== S.baslik) ch = ch.replace(/(<h4>)[^<]*(<\/h4>)/, (m0, x, y) => x + esc(S.ad) + y); if (S.linkler && S.linkler.length && !/<ul class="ct"/.test(ch)) { const u = ch.indexOf('<ul'); if (u >= 0) ch = listeUygula(ch, u, S.linkler, (m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`); } return ch; };
+    for (const S of G.sutunlar) { if (S.yeni) { if (S.gizli) continue; const L = (S.linkler || []).filter((x) => x.yeni && !x.gizli && x.ad && x.link); out.push(`<div><h4>${esc(S.ad)}</h4><ul>${L.map((m) => `<li><a href="${esc(m.link)}">${esc(m.ad)}</a></li>`).join('')}</ul></div>`); continue; }
+      const k = O.findIndex((x, i) => !gor.has(i) && x.b === S.baslik); if (k < 0) continue; gor.add(k); if (S.gizli) continue; out.push(sutun(S, O[k].ch)); }
+    O.forEach((x, i) => { if (!gor.has(i)) out.push(x.ch); });
+    h = h.slice(0, a) + '\n    ' + [ilk, ...out].filter(Boolean).join('\n    ') + '\n  ' + h.slice(e);
+    const n = out.length; if (n !== O.length) h = h.replace('</head>', `<style id="temaAlt">@media(min-width:1101px){footer .fgrid{grid-template-columns:1.4fr repeat(${Math.max(1, n)},minmax(0,1fr))!important}}</style>\n</head>`); } }
+  { const fb = h.indexOf('<div class="fbot"', Math.max(0, h.lastIndexOf('<footer'))); if (fb > 0 && (G.telif || G.sosyal || G.odeme_gizli)) { const fe = ogeSonu(h, fb); let p = h.slice(fb, fe);
+    if (G.telif) p = p.replace(/(<div class="wrap">\s*<span>)[^<]*(<\/span>)/, (m0, a, b) => a + esc(G.telif) + b);
+    if (G.sosyal) { const so = G.sosyal, L = SOSYAL_K.filter((k) => so[k]).map((k) => `<a href="${esc(so[k])}" aria-label="${SOSYAL[k][0]}" target="_blank" rel="noopener">${SOSYAL[k][1]}</a>`).join('');
+      p = /<div class="soc">/.test(p) ? p.replace(/<div class="soc">[\s\S]*?<\/div>/, L ? `<div class="soc">${L}</div>` : '') : (L ? p.replace(/(<div class="wrap">\s*<span>[^<]*<\/span>)/, `$1<div class="soc">${L}</div>`) : p); }
+    if (G.odeme_gizli) p = p.replace(/<div class="pay">[\s\S]*?<\/div>/, '');
+    h = h.slice(0, fb) + p + h.slice(fe); } }
+  if (G.tab) { let bas = 0; for (;;) { const i = h.indexOf('<nav class="tabbar"', bas); if (i < 0) break; const e = ogeSonu(h, i); if (e < 0) break; let p = h.slice(i, e); const a0 = icBas(p, 0), z0 = icSon(p, p.length), A = [...p.slice(a0, z0).matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]), gor = new Set(), out = [];
+    const isle = (t, x) => { if (x.link && x.link !== hrefAl(t)) t = t.replace(/\bhref="[^"]*"/, `href="${esc(x.link)}"`).replace(/\s*onclick="[^"]*"/, ''); if (x.ad) t = t.replace(/(<a\b[^>]*>(?:\s*<svg[\s\S]*?<\/svg>)?)[^<]*(<\/a>)$/, (m0, a, b) => a + esc(x.ad) + b); return t; };
+    for (const x of G.tab) { const k = A.findIndex((t, j) => !gor.has(j) && hrefAl(t) === x.h); if (k < 0) continue; gor.add(k); if (x.gizli) continue; out.push(isle(A[k], x)); } A.forEach((t, j) => { if (!gor.has(j)) out.push(t); });
+    p = p.slice(0, a0) + '\n  ' + out.join('\n  ') + '\n' + p.slice(z0); h = h.slice(0, i) + p + h.slice(e); bas = i + p.length; } }
   if (opt.onizle) { // önizlemede bölgeler seçilebilir
     h = h.replace(/<div class="announce"/, '<div data-tb="g-duyuru" class="announce"').replace(/<header class="top"/, '<header data-tb="g-ust" class="top"');
     const f2 = h.lastIndexOf('<footer'); if (f2 > 0) h = h.slice(0, f2) + '<footer data-tb="g-alt"' + h.slice(f2 + 7);
