@@ -60,6 +60,7 @@ import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
 import { googleApi } from './google.js';
 import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
+import { urunSayfasi, kategoriSayfasi, ogGenel, KAT_AD } from './seo-sunucu.js';
 export { Canli, Gorsel };
 
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
@@ -142,24 +143,38 @@ async function llmsMetni(env) {
   const urunler = Object.entries(BASE.urun).filter(([s]) => !(K[s] && K[s].aktif === false)).map(([s, u]) => `- [${(K[s] && K[s].ad) || u[0]}](${A}/${s})`);
   Object.entries(K).filter(([, c]) => c.yeni && c.aktif !== false).forEach(([s, c]) => urunler.push(`- [${c.ad}](${A}/${s})`));
   return ['# Tohum Express', '', '> Türkiye merkezli çevrim içi tohum, fide, toprak-gübre, modüler sebze yatağı ve saksı mağazası. Her tohum sayfasında ekim zamanı, ekim derinliği, çimlenme süresi ve hasat bilgisi bulunur.', '',
-    'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: havale/EFT. İletişim: 0505 118 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
+    'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: kredi/banka kartı (tek çekim, 3D Secure) veya havale/EFT. İletişim: 0505 118 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',
     '## Kategoriler', ...kat.map(([k, a]) => `- [${a}](${A}/kategori?k=${k})`), '',
     '## Bilgi', `- [Bu ay ne ekilir? Ekim takvimi](${A}/#planla)`, `- [Hakkımızda](${A}/hakkimizda)`, `- [İletişim](${A}/iletisim)`, `- [Teslimat ve iade koşulları](${A}/teslimat-ve-iade)`, `- [Mesafeli satış sözleşmesi](${A}/mesafeli-satis-sozlesmesi)`, `- [Gizlilik politikası ve KVKK](${A}/gizlilik-politikasi)`, `- [Blog](${A}/blog)`, '',
     '## Ürünler', ...urunler, ''].join('\n');
 }
 
+// robots.txt: arama motorları ve yapay zekâ arama/alıntı tarayıcıları açıkça izinli; yalnız hesap, sepet, ödeme ve panel kapalı
+const ROBOT_KAPALI = ['/panel', '/hesabim', '/odeme', '/sepet', '/tohumexpress-panel', '/tohumexpress-hesabim', '/api/', '/yonetim'];
+const AI_BOTLAR = ['Googlebot', 'Bingbot', 'YandexBot', 'Applebot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Meta-ExternalAgent', 'DuckAssistBot', 'MistralAI-User'];
+function robotsMetni() {
+  const kapali = ROBOT_KAPALI.map((x) => 'Disallow: ' + x).join('\n');
+  return 'User-agent: *\n' + kapali + '\nAllow: /\n\n' + AI_BOTLAR.map((b) => 'User-agent: ' + b).join('\n') + '\n' + kapali + '\nAllow: /\n\nSitemap: https://tohumexpress.com/sitemap.xml\n';
+}
+
 async function siteHaritasiUrller(env) {
   const K = await katalogOku(env);
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false || K[s].noindex)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false && !K[s].noindex);
-  const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi'], A = 'https://tohumexpress.com';
+  const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'], A = 'https://tohumexpress.com';
   const bh = await blogSiteHaritasi(env);
   const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`);
   const L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-') && k !== '/tohumexpress-blog-sablon.html' && !bh.gizli.includes(k.slice(19, -5))).map((k) => A + '/blog/' + k.slice(19, -5)), ...bh.ek];
   return L;
 }
 async function siteHaritasi(env) {
-  const L = await siteHaritasiUrller(env);
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + L.map((u) => `<url><loc>${u.replace(/&/g, '&amp;')}</loc></url>\n`).join('') + '</urlset>\n';
+  const L = await siteHaritasiUrller(env), K = await katalogOku(env), A = 'https://tohumexpress.com/';
+  const x = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  // Ürünlerde son güncelleme tarihi ve ana görsel (Google görsel araması)
+  const ek = (u) => { if (!u.startsWith(A)) return ''; const sl = u.slice(A.length); if (!sl || /[?/]/.test(sl)) return ''; const c = K[sl] || {}, b = BASE.urun[sl];
+    const lm = c.guncelleme && /^\d{4}-\d\d-\d\d/.test(c.guncelleme) ? `<lastmod>${c.guncelleme.slice(0, 10)}</lastmod>` : '';
+    const g = anaGorsel(K, sl), ad = c.ad || (b && b[0]);
+    return lm + (g ? `<image:image><image:loc>${x('https://tohumexpress.com' + g)}</image:loc>${ad ? `<image:title>${x(ad)}</image:title>` : ''}</image:image>` : ''); };
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + L.map((u) => `<url><loc>${x(u)}</loc>${ek(u)}</url>\n`).join('') + '</urlset>\n';
 }
 
 // Güvenlik başlıkları: her yanıta (HSTS, nosniff, referrer, çerçeveleme); panelde sıkı CSP
@@ -184,6 +199,7 @@ function baslikEk(b) { b = String(b || '').replace(/\s*\|\s*(Tohum Express|tohum
 export default {
   async fetch(req, env, ctx) {
     let r;
+    { const u0 = new URL(req.url); if (u0.protocol === 'http:' && u0.hostname.includes('.') && !/^(127\.|10\.|192\.168\.)/.test(u0.hostname)) { u0.protocol = 'https:'; return Response.redirect(u0.toString(), 301); } } // tek adres: http → https (yinelenen içerik olmasın)
     if (env.SIPARIS) await urunAyar(env).catch(() => 0); // paket stok ayarı (30 sn bellekte)
     try { r = await isle(req, env, ctx); }
     catch (e) { if (e instanceof URIError) r = new Response('Geçersiz adres', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); else throw e; }
@@ -306,7 +322,7 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/api/odeme/') || p === '/odeme/sonuc') { const r = await odemeIstek(req, env, p, json, ctx); if (r) return r; }
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
-    if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /panel\nDisallow: /hesabim\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /tohumexpress-panel\nDisallow: /tohumexpress-hesabim\nDisallow: /api/\nSitemap: https://tohumexpress.com/sitemap.xml\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : robotsMetni(), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (p === '/llms.txt') return new Response(magazaUygula(await llmsMetni(env), await magazaAyar(env)), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
     if (p === '/marka-yorumlari') { // marka sayfasının altındaki "Marka yorumları" bölümü: markanın tüm ürünlerine yapılmış değerlendirmeler
       const m = (url.searchParams.get('m') || '').trim().slice(0, 80), K = await katalogOku(env), L = [];
@@ -410,6 +426,8 @@ async function isle(req, env, ctx) {
         govde = govde.replace('<!--KAT_METIN-->', `<div class="km"><h2>${e(km.baslik)}</h2>${km.html}</div>${sss ? `<aside class="sss"><h2>Sık sorulanlar</h2>${sss}</aside>` : ''}`);
         if (km.sss && km.sss.length) govde = govde.replace('</head>', '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: km.sss.map((x) => ({ '@type': 'Question', name: x.soru, acceptedAnswer: { '@type': 'Answer', text: x.cevap } })) }).replace(/</g, '\\u003c') + '</script></head>');
       }
+      // Sunucuda kategori başlığı, girişi, ilk 20 ürün ve ItemList/BreadcrumbList (filtre/arama sayfaları hariç)
+      if (kk) { try { K = K || (await katalogOku(env)); govde = kategoriSayfasi(govde, { kk, altAd: am ? altAd : '', BASE, K, ubStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], h1: am ? null : undefined, giris: am ? am.giris : (typeof KAT_SEO !== 'undefined' && KAT_SEO[kk] && KAT_SEO[kk][1]) || null }); } catch (e) {} }
     }
     // Oturum açık panel: gerçek siparişler (en yeni 500) sayfaya eklenir; örnek veri yok
     if (panelAcik && p === '/tohumexpress-panel.html' && env.SIPARIS) {
@@ -439,6 +457,8 @@ async function isle(req, env, ctx) {
         if (ks.kanon) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/, '');
         if (!/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="' + (ks.kanon ? kc(ks.kanon) : 'https://tohumexpress.com/' + encodeURI(s)) + '">\n</head>');
         if (ks.noindex) { govde = govde.replace(/<meta name="robots"[^>]*>/, '').replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'); }
+        // Sunucuda doğru ürün içeriği + Product/BreadcrumbList + Open Graph (JavaScript çalıştırmayan tarayıcılar için)
+        try { const M = env.SIPARIS ? await magazaAyar(env) : {}; govde = urunSayfasi(govde, s, BASE, K || {}, { yorumlar: [...yy, ...(URUN_PARCA.YALL[s] || [])], esik: M.esik ?? 975, kargo: M.kargo ?? 110, ubStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] }); } catch (e) {}
       }
     }
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda
@@ -446,6 +466,12 @@ async function isle(req, env, ctx) {
     if (env.SIPARIS && p === '/tohumexpress-sepet.html' && oyunAcik(await oyunAyar(env))) govde = govde.replace('</body>', '<script src="/oyun.js" defer></script></body>'); // Uygulamalar › Oyunla indirim
     if (env.SIPARIS && /html/.test(f[0])) govde = magazaUygula(govde, await magazaAyar(env));
     if (env.SIPARIS && /html/.test(f[0])) govde = await urunbulHtml(env, govde); // Uygulamalar › Ürün Bul menüsü // Ayarlar › Mağaza bilgileri ve Kargo: değişen telefon, adres, kargo eşiği/ücreti
+    if (/html/.test(f[0]) && /\.html$/.test(p) && !/panel|eposta-/.test(p)) { // SEO son katman: ana sayfa kanonik adresi, menü görsellerinde alt metni, Open Graph / Twitter
+      if (p === '/tohumexpress-ana-sayfa.html' && !/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="https://tohumexpress.com/">\n</head>');
+      govde = govde.replace(/<img data-u="([a-z0-9-]+)" alt=""/g, (m, sl) => { const ad = (K && K[sl] && K[sl].ad) || (BASE.urun[sl] && BASE.urun[sl][0]); return ad ? `<img data-u="${sl}" alt="${String(ad).replace(/&amp;/g, '&').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}"` : m; });
+      govde = govde.replace(/(<img src="tohumexpress-foto\/kat-([a-z]+)\.webp"[^>]*?) alt=""/g, (m, a, k) => (KAT_AD[k] ? `${a} alt="${KAT_AD[k]}"` : m)); // menü kategori görselleri
+      govde = ogGenel(govde, 'https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp');
+    }
     return new Response(govde, { headers: { ...h, 'Content-Type': f[0] } });
   }
 }

@@ -191,7 +191,7 @@ def isle(s, ad):
   sc.textContent = JSON.stringify(d);
   const b = document.createElement('script'); b.type = 'application/ld+json';
   b.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: 'https://tohumexpress.com/' }, { '@type': 'ListItem', position: 2, name: kat, item: 'https://tohumexpress.com/tohumexpress-kategori.html?k=' + (KATK[kat] || 'sebze') }, { '@type': 'ListItem', position: 3, name: p[0], item: url }] });
-  document.head.appendChild(b);
+  if (![...document.querySelectorAll('script[type="application/ld+json"]')].some((x) => /"BreadcrumbList"/.test(x.textContent))) document.head.appendChild(b); // sunucuda yazıldıysa ikinci kez eklenmez
 })();</script>
 </body>""", 1)
     if ad == URN and 'KANONIK' not in s:

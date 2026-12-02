@@ -37,6 +37,8 @@ def moduller(hedef):
         s = s.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('TohumExpress', 'IlaclamaPompasi')
         if f.endswith('gorsel.js'):  # ürün görselleri Tohum Express deposunda; burada yoksa oradan verilir
             s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);", "const eski = 'https://tohumexpress.com' + p;")
+        if f.endswith('seo-sunucu.js'):  # dört ana başlığın kendi adresi (sayfa yolu ve yapılandırılmış veri)
+            s = s.replace('export const ALT_ADRES = {};', 'export const ALT_ADRES = ' + json.dumps(ADRES, ensure_ascii=False) + ';')
         if f.endswith('katalog-api.js'):  # bu sitede tek ana kategori var
             s = s.replace("export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'];", "export const KATEGORILER = ['pompa'];")
         if f.endswith('worker.js'):
@@ -49,6 +51,11 @@ def moduller(hedef):
             harita = json.dumps({v: k for k, v in ADRES.items()}, ensure_ascii=False)
             s = s.replace("    let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';",
                           "    let p = decodeURIComponent(url.pathname).replace(/\\/+$/, '') || '/';\n    const IPK = " + harita + ";\n    if (Object.hasOwn(IPK, p)) { url.searchParams.set('k', 'pompa'); url.searchParams.set('alt', IPK[p]); p = '/kategori'; }\n    if ((p === '/kategori' || p === '/tohumexpress-kategori.html') && url.searchParams.get('k') && url.searchParams.get('k') !== 'pompa') return Response.redirect(url.origin + '/kategori', 301); // bu sitede tek ana kategori var", 1)
+            s = s.replace("      if (kk) { try { K = K || (await katalogOku(env)); govde = kategoriSayfasi", "      if (kk && !anaS) { try { K = K || (await katalogOku(env)); govde = kategoriSayfasi", 1)  # ana sayfada kategori sayfa yolu/listesi yazılmaz
+            # Site haritası: yalnız pompa kategorisi ve kendi adresli alt kategoriler (Tohum kategorileri bu sitede yönlendirilir)
+            s = s.replace("const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'], A =", "const kat = ['pompa'], A =", 1)
+            s = s.replace("Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`)",
+                          "Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => (" + json.dumps(ADRES, ensure_ascii=False) + ")[k.split('|')[1]] ? A + (" + json.dumps(ADRES, ensure_ascii=False) + ")[k.split('|')[1]] : `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`)", 1)
             s = s.replace("const kan = 'https://" + ALAN + "/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');",
                           "const IPA = " + json.dumps(ADRES, ensure_ascii=False) + "; const kan = am && IPA[altAd] ? 'https://" + ALAN + "' + IPA[altAd] : 'https://" + ALAN + "/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');", 1)
         open(os.path.join(hedef, os.path.basename(f)), 'w', encoding='utf-8').write(s)

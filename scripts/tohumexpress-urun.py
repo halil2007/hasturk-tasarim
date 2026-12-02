@@ -439,7 +439,7 @@ const AYK2 = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağust
   const yerel = L.filter((x) => !x.a);
   const ld = {{ '@context': 'https://schema.org', '@type': 'Product', name: document.querySelector('.info h1').textContent, brand: {{ '@type': 'Brand', name: (URUN[UU][1] || 'Tohum Express') }}, offers: {{ '@type': 'Offer', priceCurrency: 'TRY', price: FIYAT_U, availability: 'https://schema.org/InStock' }} }};
   if (yerel.length) {{ ld.aggregateRating = {{ '@type': 'AggregateRating', ratingValue: (yerel.reduce((t, x) => t + x.y, 0) / yerel.length).toFixed(1), reviewCount: yerel.length }}; ld.review = yerel.filter((x) => x.m).slice(0, 5).map((x) => ({{ '@type': 'Review', reviewRating: {{ '@type': 'Rating', ratingValue: x.y }}, author: {{ '@type': 'Person', name: x.k }}, reviewBody: x.m, datePublished: x.t }})); }}
-  const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
+  const ev = [...document.querySelectorAll('script[type="application/ld+json"]')].find((x) => /"Product"/.test(x.textContent)); /* sunucudaki ürün verisi varsa ikinci Product eklenmez, puan ona işlenir */ if (ev) {{ try {{ const d = JSON.parse(ev.textContent); if (ld.aggregateRating) {{ d.aggregateRating = ld.aggregateRating; d.review = ld.review; }} ev.textContent = JSON.stringify(d); }} catch (e) {{}} }} else {{ const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc); }}
 }})();
 // Açıklama: uzunsa "Devamını gör"
 const rich = document.getElementById('rich'), moreb = document.getElementById('moreb');
