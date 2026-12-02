@@ -370,6 +370,9 @@ async function isle(req, env, ctx) {
     if (p === '/tohumexpress-ana-sayfa.html') { const dg = await dogrulamaEtiketleri(env); if (dg) govde = govde.replace('</head>', dg + '\n</head>'); }
     if (env.SIPARIS && /\.html$/.test(p) && !/panel|eposta-/.test(p)) { const onz = TS ? TS.onizle : false; govde = await temaUygula(env, p, govde, { onizle: onz, BASE, url, ns: TS && TS.ns }); if (onz) h['Cache-Control'] = 'no-store'; if (TS && TS.ns) govde = markaDoldur(govde, url, await magazaAyar(env)); } // Ayarlar › Tema (ana, kategori, ürün, site geneli)
     if (/\.html$/.test(p) && !/panel/.test(p)) govde = govde.replace('</head>', '<script src="/sozlesme.js" defer></script>\n</head>'); // sözleşmeler açılır pencerede
+    // Site adı: Google arama sonucunda başlığın sonuna kendi tahminini (ör. "Ata Tohumları") eklemesin diye açık site adı
+    if (/\.html$/.test(p) && !/panel|eposta-/.test(p) && !/og:site_name/.test(govde)) govde = govde.replace('</head>', '<meta property="og:site_name" content="Tohum Express">\n</head>');
+    if (p === '/tohumexpress-ana-sayfa.html' && !/"WebSite"/.test(govde)) govde = govde.replace('</head>', '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tohum Express', alternateName: ['TohumExpress', 'tohumexpress.com'], url: 'https://tohumexpress.com/' }) + '</script>\n</head>');
     if (env.SIPARIS) { const ua = await urunAyarKatman(env, p); if (ua) govde = govde.replace('</head>', ua + '\n</head>'); } // Ayarlar › Ürün ve stok
     if (env.SIPARIS && /\.html$/.test(p)) { const ek = await scriptKatman(env, p); if (ek.head) govde = govde.replace('</head>', ek.head + '\n</head>'); if (ek.body) govde = govde.replace('</body>', ek.body + '\n</body>'); } // Ayarlar › Eklentiler › Scriptler
     // Kurumsal sayfalar: panelden düzenlenen içerik (KV "sayfa:<ad>") varsa o gösterilir
