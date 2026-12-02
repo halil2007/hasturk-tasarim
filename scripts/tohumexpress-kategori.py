@@ -293,7 +293,7 @@ function gCiz() {
 }
 if (KK !== 'toprak' && KK !== 'gubre') {
   const [bas, acik, img] = KK === 'marka' ? [QM, MARKA_BILGI[QM] || `${QM} markasının Tohum Express'teki ürünleri.`, ''] : KATL[KK] || KATL.sebze;
-  document.title = (KK === 'ara' ? '“' + QQ + '” araması' : bas) + ' | Tohum Express';
+  { const b0 = (KK === 'ara' ? '“' + QQ + '” araması' : bas), e0 = ' | Tohum Express'; document.title = (b0 + e0).length <= 60 ? b0 + e0 : b0; }
   $('#kH').textContent = KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas; $('#kC').textContent = KK === 'ara' ? 'Arama' : KK === 'marka' ? 'Marka: ' + bas : bas; $('#kP').textContent = acik;
   const KSAY = (k) => k === 'toprak' ? SL.length : Object.keys(URUN).filter((s) => katOf2(s) === k).length;
   if (KK === 'marka') { const MK = [...new Set(Object.values(URUN).map((u) => u[1]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr')); $('#subs').innerHTML = MK.map((m) => `<a class="${m === QM ? 'on' : ''}" href="tohumexpress-kategori.html?m=${encodeURIComponent(m)}">${esc(m)}<small>${Object.values(URUN).filter((u) => u[1] === m).length}</small></a>`).join(''); } else { $('#subs').innerHTML = ''; $('#subs').style.display = 'none'; /* SERIT_YOK */ } if (0) $('#subs').innerHTML = [...Object.entries(KATL).filter(([k]) => k !== 'ara').map(([k, [b]]) => [k, b]), ['toprak', 'Toprak &amp; Gübre']].map(([k, b]) => `<a class="${k === KK ? 'on' : ''}" href="tohumexpress-kategori.html?k=${k}">${b}<small>${KSAY(k)}</small></a>`).join('');

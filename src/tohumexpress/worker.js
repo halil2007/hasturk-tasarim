@@ -177,6 +177,10 @@ function basliklar(r, req) {
   return y;
 }
 
+// Meta başlık: site adı yalnız sığarsa (≤60 karakter) eklenir; uzun başlıkta anahtar kelimeler kesilmesin diye atlanır
+const SITE_EK = ' | Tohum Express';
+function baslikEk(b) { b = String(b || '').replace(/\s*\|\s*(Tohum Express|tohumexpress\.com)\s*$/i, '').trim(); return (b + SITE_EK).length <= 60 ? b + SITE_EK : b; }
+
 export default {
   async fetch(req, env, ctx) {
     let r;
@@ -378,9 +382,9 @@ async function isle(req, env, ctx) {
     // Kurumsal sayfalar: panelden düzenlenen içerik (KV "sayfa:<ad>") varsa o gösterilir
     { const ka = p.match(/^\/tohumexpress-([a-z-]+)\.html$/); if (ka && KURUM.includes(ka[1]) && env.SIPARIS) { const kv = await env.SIPARIS.get('sayfa:' + ka[1]); if (kv) govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + kv + '<!--/SAYFA-->'); } }
     if (sssSayfa) { const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-      govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + (await sssIcerik(env, sssSayfa)) + '<!--/SAYFA-->').replace(/<title>[^<]*<\/title>/, '<title>' + kc(sssSayfa.sss.baslik) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(String(sssSayfa.sss.giris || '').slice(0, 155)) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://tohumexpress.com/sorular">'); }
+      govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + (await sssIcerik(env, sssSayfa)) + '<!--/SAYFA-->').replace(/<title>[^<]*<\/title>/, '<title>' + kc(baslikEk(sssSayfa.sss.baslik)) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(String(sssSayfa.sss.giris || '').slice(0, 155)) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://tohumexpress.com/sorular">'); }
     if (bayiSayfa) { const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-      govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + bayilikIcerik(bayiSayfa) + '<!--/SAYFA-->').replace(/<title>[^<]*<\/title>/, '<title>' + kc(bayiSayfa.sayfa.baslik) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(String(bayiSayfa.sayfa.giris || '').slice(0, 155)) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://tohumexpress.com/bayilik">'); }
+      govde = govde.replace(/<!--SAYFA-->[\s\S]*?<!--\/SAYFA-->/, '<!--SAYFA-->' + bayilikIcerik(bayiSayfa) + '<!--/SAYFA-->').replace(/<title>[^<]*<\/title>/, '<title>' + kc(baslikEk(bayiSayfa.sayfa.baslik)) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(String(bayiSayfa.sayfa.giris || '').slice(0, 155)) + '">').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://tohumexpress.com/bayilik">'); }
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
     if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {
       const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', altAd = url.searchParams.get('alt') || '';
@@ -392,13 +396,13 @@ async function isle(req, env, ctx) {
       }
       if (!am && kk && typeof KAT_SEO !== 'undefined' && KAT_SEO[kk]) { // ana kategori: kendi başlığı ve açıklaması
         const e1 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e1(KAT_SEO[kk][0]) + ' | Tohum Express</title>');
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e1(baslikEk(KAT_SEO[kk][0])) + '</title>');
         if (KAT_SEO[kk][1]) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e1(KAT_SEO[kk][1]) + '">');
       }
       if (am) { // alt kategori sayfası: başlık, açıklama, H1 ve giriş sunucuda
         const e0 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e0(am.metab) + ' | Tohum Express</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e0(am.meta) + '">').replace(/<h1 id="kH">[^<]*<\/h1>/, '<h1 id="kH">' + e0(am.h1) + '</h1>');
-        govde = govde.replace('</body>', '<script>window.ALT_SAYFA=' + JSON.stringify({ h1: am.h1, giris: am.giris, baslik: am.metab + ' | Tohum Express', meta: am.meta }).replace(/</g, '\\u003c') + ';(function(){var A=window.ALT_SAYFA,u=function(){var h=document.getElementById("kH"),p=document.getElementById("kP");if(h)h.textContent=A.h1;if(p)p.textContent=A.giris;document.title=A.baslik;var m=document.querySelector("meta[name=description]");if(m)m.setAttribute("content",A.meta);};if(document.readyState!=="loading")setTimeout(u,0);else addEventListener("DOMContentLoaded",function(){setTimeout(u,0);});})();</script>\n</body>');
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e0(baslikEk(am.metab)) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e0(am.meta) + '">').replace(/<h1 id="kH">[^<]*<\/h1>/, '<h1 id="kH">' + e0(am.h1) + '</h1>');
+        govde = govde.replace('</body>', '<script>window.ALT_SAYFA=' + JSON.stringify({ h1: am.h1, giris: am.giris, baslik: baslikEk(am.metab), meta: am.meta }).replace(/</g, '\\u003c') + ';(function(){var A=window.ALT_SAYFA,u=function(){var h=document.getElementById("kH"),p=document.getElementById("kP");if(h)h.textContent=A.h1;if(p)p.textContent=A.giris;document.title=A.baslik;var m=document.querySelector("meta[name=description]");if(m)m.setAttribute("content",A.meta);};if(document.readyState!=="loading")setTimeout(u,0);else addEventListener("DOMContentLoaded",function(){setTimeout(u,0);});})();</script>\n</body>');
       }
       if (km) {
         const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -429,7 +433,7 @@ async function isle(req, env, ctx) {
       const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const ad = (K && K[s] && K[s].ad) || (BASE.urun[s] && BASE.urun[s][0]);
       if (ad) {
-        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + kc(String((K && K[s] && K[s].metab) || URUN_PARCA.METAB[s] || ad).replace(/\s*\|\s*Tohum Express\s*$/i, '') + ' | Tohum Express') + '</title>');
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + kc(baslikEk((K && K[s] && K[s].metab) || URUN_PARCA.METAB[s] || ad)) + '</title>');
         { const md = (K && K[s] && K[s].meta) || URUN_PARCA.META[s]; if (md) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + kc(md) + '">'); }
         const ks = K && K[s] ? K[s] : {}; // Ürün › SEO: özel canonical adres ve "arama motorlarının taramasını engelle"
         if (ks.kanon) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/, '');

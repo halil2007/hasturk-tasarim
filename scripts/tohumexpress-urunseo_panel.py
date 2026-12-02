@@ -32,7 +32,7 @@ assert s.count(a) == 1
 s = s.replace(a, '''  { const GK = window.GKAT || [], g = u.google_category, oto = g && g.auto ? g : null; /* URUNSEO_PANEL: Google kategorisi ve sonuç önizlemesi */
     $u('#usGk').innerHTML = `<option value="">${oto ? 'Otomatik: ' + esc(oto.name || oto.id) : 'Seçilmedi'}</option>` + GK.map((x) => `<option value="${x[0]}"${g && !g.auto && g.id === x[0] ? ' selected' : ''} title="${esc(x[2])}">${esc(x[1])}</option>`).join('');
     const gy = () => { const x = GK.find((y) => y[0] === ($u('#usGk').value || (oto && oto.id))); $u('#usGkY').textContent = x ? x[0] + ' · ' + x[2] : 'Merchant Center ürünü kategorisiz gönderir.'; }; $u('#usGk').onchange = gy; gy();
-    const on = () => { const t = $u('#ueMb').value.trim() || ($u('#ueAd').value.trim() + ' | Tohum Express'), d = $u('#ueMa').value.trim() || 'Açıklama boşsa Google sayfadan bir bölüm seçer.';
+    const on = () => { const t = $u('#ueMb').value.trim() || (($u('#ueAd').value.trim() + ' | Tohum Express').length <= 60 ? $u('#ueAd').value.trim() + ' | Tohum Express' : $u('#ueAd').value.trim()), d = $u('#ueMa').value.trim() || 'Açıklama boşsa Google sayfadan bir bölüm seçer.';
       $u('#usOn').innerHTML = `<small class="sy">Google önizlemesi</small><div class="usG"><span class="u">tohumexpress.com › ${esc(u.slug || 'urun-adresi')}</span><b>${esc(t.length > 62 ? t.slice(0, 60) + '…' : t)}</b><p>${esc(d.length > 160 ? d.slice(0, 157) + '…' : d)}</p>${$u('#usNi').checked ? '<em>Google\\'da listelenmez (noindex)</em>' : ''}</div>`; };
     ['#ueMb', '#ueMa', '#ueAd'].forEach((x) => $u(x).addEventListener('input', on)); $u('#usNi').addEventListener('change', on); on(); }
 ''' + a, 1)

@@ -1420,7 +1420,7 @@ if (UU !== 'altinvadi-koy-tipi-domates-tohumu-5-gr') {
   const p = URUN[UU], ad = p[0], tur = TURALL[TURU[UU]], kat = KATAD(UU);
   const big = IMG(p[5]).replace('/image_540.webp', '/image_1080.webp').replace(/\/540\//, '/1080/');
   IM = [big]; FIYAT_U = p[2];
-  document.title = String(METAB[UU] || ad).replace(/\s*\|\s*Tohum Express\s*$/i, '') + ' | Tohum Express'; { let md = document.querySelector('meta[name=description]'); if (md && META[UU]) md.setAttribute('content', META[UU]); }
+  { let b = String(METAB[UU] || ad).replace(/\s*\|\s*(Tohum Express|tohumexpress\.com)\s*$/i, '').trim(), e = ' | Tohum Express'; document.title = (b + e).length <= 60 ? b + e : b; } { let md = document.querySelector('meta[name=description]'); if (md && META[UU]) md.setAttribute('content', META[UU]); }
   document.querySelector('.info h1').textContent = ad;
   document.querySelector('.info .brand').textContent = p[1] || 'Tohum Express';
   document.querySelector('.crumb').innerHTML = `<a href="tohumexpress-ana-sayfa.html">Ana sayfa</a><span>/</span><a href="tohumexpress-kategori.html?k=${KATK[kat]}">${kat}</a><span>/</span>${esc(ad)}`;
