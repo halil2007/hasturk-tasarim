@@ -6,7 +6,7 @@ Rapor: satış durumu farkları, fiyat farkları, yalnız bir tarafta olan ürü
 
 Kullanım: python3 scripts/fide-karsilastir.py [--json cikti.json]
 """
-import json, re, sys, html, urllib.request
+import json, re, sys, html, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HG = 'https://hasturkgubre.com.tr'
@@ -89,8 +89,10 @@ def hasturk():
         if 'fide' in u.lower():
             adaylar.add(u.strip())
 
+    t = str(int(time.time()))
+
     def urun(url):
-        st, s = al(url)
+        st, s = al(url + ('&' if '?' in url else '?') + 't=' + t)  # önbellek atlatma: güncel stok
         if st != 200:
             return None
         nd = next_data(s)
@@ -119,16 +121,22 @@ def hasturk():
         return [r for r in ex.map(urun, sorted(adaylar)) if r]
 
 
+def kod(sku):
+    # Perlit kodları PF-0002, bizimkiler HG-0002 olabilir: harf öneki atılıp numarayla eşleşir
+    m = re.search(r'(\d+)\s*$', sku or '')
+    return str(int(m.group(1))) if m else None
+
+
 def tl(x):
     return '-' if x is None else (f'{x:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.').replace(',00', '') + ' TL')
 
 
 def main():
     P, H = perlit(), hasturk()
-    pm = {u['sku']: u for u in P if u['sku']}
-    hg = {u['sku']: u for u in H if u['sku']}
+    pm = {kod(u['sku']): u for u in P if kod(u['sku'])}
+    hg = {kod(u['sku']): u for u in H if kod(u['sku'])}
     r = {'kapat': [], 'ac': [], 'fiyat': [], 'yalniz_perlit': [], 'yalniz_hasturk': []}
-    for sku in sorted(set(pm) | set(hg)):
+    for sku in sorted(set(pm) | set(hg), key=int):
         a, b = hg.get(sku), pm.get(sku)
         if a and not b:
             r['yalniz_hasturk'].append(a)
