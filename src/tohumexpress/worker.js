@@ -53,6 +53,7 @@ import { kampanyaOnizle, kampanyaApi, adetIlerleme } from './kampanya.js';
 import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle, kuponApi } from './cuzdan.js';
 import { epostaOlay } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
+import { psBlogListe, psBlogSayfa, psBlogKv } from './petshop-blog.js';
 import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi } from './uye-api.js';
 import { ekimHatirlatma } from './hatirlatma.js';
 import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
@@ -366,14 +367,15 @@ async function isle(req, env, ctx) {
     // Hesabım: yalnız giriş yapmış üyeye; değilse giriş sayfasına
     if (/^\/tohumexpress-hesabim(\.html)?$/.test(p) && !(await uyeOturum(req, env))) return new Response(null, { status: 302, headers: { Location: url.origin + '/giris?don=/hesabim', 'Cache-Control': 'no-store' } });
     if (!taslak && !panelAcik && KAPALI.has(p.replace(/\.html$/, '') + '.html')) return p.startsWith('/tohumexpress-hesabim') ? Response.redirect(url.origin + '/giris', 302) : bulunamadi();
-    let K = null;
+    let K = null, psYazi = null;
     if (p === '/blog') p = '/tohumexpress-blog.html';
     else if (p.startsWith('/blog/')) {
       const bs = p.slice(6); if (bs === 'sablon') return bulunamadi();
       const by = await blogYazi(env, bs); // panelden yazılan/düzenlenen yazı
       if (by === null) return bulunamadi();
-      if (by && F['/tohumexpress-blog-sablon.html']) return new Response(blogSayfa(F['/tohumexpress-blog-sablon.html'][2], by), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
-      p = '/tohumexpress-blog-' + bs + '.html';
+      if (by && F['/~petshop/tohumexpress-blog-sablon.html'] && (await havuzSec(env, url, '/tohumexpress-blog-sablon.html', F, { oturum: () => oturumVar(req, env) })).ns === 'petshop') psYazi = by; // Pet Shop teması: kendi yazı şablonu (aşağıda, tema katmanlarıyla)
+      else if (by && F['/tohumexpress-blog-sablon.html']) return new Response(blogSayfa(F['/tohumexpress-blog-sablon.html'][2], by), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
+      p = psYazi ? '/tohumexpress-blog-sablon.html' : '/tohumexpress-blog-' + bs + '.html';
     }
     if (p === '/') p = '/tohumexpress-ana-sayfa.html';
     else if (p === '/favicon.ico') p = '/tohumexpress-foto/favicon-32.png';
@@ -388,7 +390,9 @@ async function isle(req, env, ctx) {
     if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') return urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] });
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
-    if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);
+    if (p === '/tohumexpress-blog.html' && TS && TS.ns === 'petshop' && TS.f) govde = psBlogListe(govde, await psBlogKv(env), { origin: url.origin }); // Pet Shop teması: dergi düzeni
+    else if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);
+    if (psYazi) govde = psBlogSayfa(govde, psYazi, { origin: url.origin, ilgili: await psBlogKv(env, 24) });
     if (p === '/tohumexpress-ana-sayfa.html') { const dg = await dogrulamaEtiketleri(env); if (dg) govde = govde.replace('</head>', dg + '\n</head>'); }
     if (env.SIPARIS && /\.html$/.test(p) && !/panel|eposta-/.test(p)) { const onz = TS ? TS.onizle : false; govde = await temaUygula(env, p, govde, { onizle: onz, BASE, url, ns: TS && TS.ns }); if (onz) h['Cache-Control'] = 'no-store'; if (TS && TS.ns) govde = markaDoldur(govde, url, await magazaAyar(env)); } // Ayarlar › Tema (ana, kategori, ürün, site geneli)
     if (/\.html$/.test(p) && !/panel/.test(p)) govde = govde.replace('</head>', '<script src="/sozlesme.js" defer></script>\n</head>'); // sözleşmeler açılır pencerede
@@ -458,7 +462,7 @@ async function isle(req, env, ctx) {
       govde = govde.replace('<head>', '<head>\n<script>window.GERCEK = ' + JSON.stringify({ siparisler: L }).replace(/</g, '\\u003c') + ';</script>');
     }
     // Güncel stok, fiyat ve yeni ürünler sayfaya eklenir
-    if (CANLI_SAYFA.has(p)) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; const CK = canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null); await onsiparisKatman(env, CK, K, BASE); govde = govde.replace('<head>', '<head>\n' + canliBetik(CK) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>' + (p === '/tohumexpress-odeme.html' ? await odemeKatman(env) : '') + (Object.keys(await dijitalListe(env)).length && !/panel/.test(p) ? '<script src="/dijital.js" defer></script>' : '') + '<script>addEventListener("load",function(){try{var s=localStorage.getItem("teTerk");if(!s||/^\\/(odeme|yonetim)/.test(location.pathname))return;fetch("/api/terk-ziyaret",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({s:s,y:location.pathname+location.search,b:document.title}),keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&d.bitti)localStorage.removeItem("teTerk")})["catch"](function(){})}catch(e){}})</script>' + (await baskiKatman(env, p, acik, { BASE, K })) + (p === '/tohumexpress-urun.html' ? await kurKatman(env, BASE, acik) : '') + (Object.values(CK).some((x) => x && x.on) ? '<script src="/onsiparis.js" defer></script>' : '') + (!/panel/.test(p) && ((await sayacListe(env)).length || (await adetListe(env)).length) ? '<script src="/sayac.js" defer></script>' : '') + (!/panel/.test(p) && Object.entries(await uyg2Durum(env)).some(([k, v]) => v && k !== 'adet') ? '<script src="/uygulama.js" defer></script>' : '') + (!/panel/.test(p) && (await modaAyar(env)).aktif ? '<script src="/moda.js" defer></script>' : ''));
+    if (CANLI_SAYFA.has(p) || psYazi) { K = K || (await katalogOku(env)); const acik = p === '/tohumexpress-urun.html' ? String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0] : null; const CK = canliKatman(K, BASE, acik, acik ? { ...(await tanimOku(env)), kisisel: await kisiselSetler(env) } : null); await onsiparisKatman(env, CK, K, BASE); govde = govde.replace('<head>', '<head>\n' + canliBetik(CK) + anaGorselOnyukle(K, acik) + '<script src="/popup.js" defer></script>' + (p === '/tohumexpress-odeme.html' ? await odemeKatman(env) : '') + (Object.keys(await dijitalListe(env)).length && !/panel/.test(p) ? '<script src="/dijital.js" defer></script>' : '') + '<script>addEventListener("load",function(){try{var s=localStorage.getItem("teTerk");if(!s||/^\\/(odeme|yonetim)/.test(location.pathname))return;fetch("/api/terk-ziyaret",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({s:s,y:location.pathname+location.search,b:document.title}),keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&d.bitti)localStorage.removeItem("teTerk")})["catch"](function(){})}catch(e){}})</script>' + (await baskiKatman(env, p, acik, { BASE, K })) + (p === '/tohumexpress-urun.html' ? await kurKatman(env, BASE, acik) : '') + (Object.values(CK).some((x) => x && x.on) ? '<script src="/onsiparis.js" defer></script>' : '') + (!/panel/.test(p) && ((await sayacListe(env)).length || (await adetListe(env)).length) ? '<script src="/sayac.js" defer></script>' : '') + (!/panel/.test(p) && Object.entries(await uyg2Durum(env)).some(([k, v]) => v && k !== 'adet') ? '<script src="/uygulama.js" defer></script>' : '') + (!/panel/.test(p) && (await modaAyar(env)).aktif ? '<script src="/moda.js" defer></script>' : ''));
       // Şablondaki örnek ana görsel yerine bu ürünün görseli (yoksa boş): tarayıcı yanlış görseli indirmez
       if (acik) { const b = anaGorsel(K, acik), ad = (BASE.urun[acik] || [])[0] || ''; govde = govde.replace(/<img id="mainImg" src="[^"]*" alt="[^"]*">/, `<img id="mainImg" ${b ? `src="${b}" ` : ''}alt="${String(ad).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}" fetchpriority="high">`); } }
     // Ürün sayfası: yalnız açılan ürünün açıklaması ve yorumları gönderilir (sayfa küçülür, geçiş hızlanır)
