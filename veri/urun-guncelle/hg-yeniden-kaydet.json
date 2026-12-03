@@ -1,10 +1,34 @@
 {
- "not": "Deney: HasTürk HG Saf/Ham Sphagnum Torf yeniden kaydedilir (alan değişmez)",
+ "not": "API ile eklenen yeni ürünler ilk kayıtta siteye açılmıyor; ikinci kayıtla açılıyor (Saf/Ham HasTürk ile doğrulandı). Diğer ürünler olduğu gibi yeniden kaydedilir.",
  "urunler": [
   {
    "site": "hasturk",
-   "slug": "hg-saf-ham-sphagnum-torf-70-lt",
+   "slug": "hg-asidik-sphagnum-torfu-70-lt",
+   "ad": "HG Asidik Sphagnum Torfu 70 Lt",
+   "yenidenKaydet": true
+  },
+  {
+   "site": "hasturk",
+   "slug": "hg-guclendirilmis-premium-torf-70-lt",
+   "ad": "HG Güçlendirilmiş Premium Torf 70 Lt",
+   "yenidenKaydet": true
+  },
+  {
+   "site": "tarim",
+   "slug": "hg-asidik-sphagnum-torfu-70-litre",
+   "ad": "HG Asidik Sphagnum Torfu 70 Lt",
+   "yenidenKaydet": true
+  },
+  {
+   "site": "tarim",
+   "slug": "hg-saf-ham-sphagnum-torf-70-litre",
    "ad": "HG Saf/Ham Sphagnum Torf 70 Lt",
+   "yenidenKaydet": true
+  },
+  {
+   "site": "tarim",
+   "slug": "hg-guclendirilmis-premium-torf-70-litre",
+   "ad": "HG Güçlendirilmiş Premium Torf 70 Lt",
    "yenidenKaydet": true
   }
  ]
