@@ -104,6 +104,7 @@ VARS_METIN = {
         {'soru': 'Hangi mamayı seçeceğimden emin değilim.', 'cevap': 'Evcil hayvanınızın türünü, yaşını ve varsa özel durumunu yazın; uygun seçenekleri birlikte değerlendirelim. Sağlık sorunlarında veterinerinize danışın.'},
         {'soru': 'Kargo ücreti ne kadar?', 'cevap': '{kargo_esik} TL ve üzeri siparişlerde kargo ücretsizdir; altındaki siparişlerde sabit kargo ücreti sepette gösterilir.'}],
     'bulten': {'baslik': 'Kampanya ve yeni ürünlerden haberdar olun', 'metin': 'Ayda en fazla bir e-posta: yeni ürünler, kampanyalar ve bakım önerileri.'},
+    'hakkimizda': 'Evcil hayvanlarınızın günlük ihtiyaçlarını tek yerden karşılayabilmeniz için kedi, köpek, kuş, akvaryum ve kemirgen ürünlerini çevrim içi satıyoruz. Ürünleri türüne ve yaşına göre düzenliyor, ürün sayfalarında içerik ve kullanım bilgisini açıkça paylaşıyoruz.',
     'alt_bilgi': 'Kedi, köpek, kuş, akvaryum ve kemirgen ürünleri. Mama, kum, ödül maması ve aksesuarları türüne göre düzenlenmiş kategorilerde bulun.',
     'seo': {'title': AD_YER + ': Kedi ve Köpek Maması, Kum ve Evcil Hayvan Ürünleri', 'description': 'Kedi ve köpek maması, konserve, ödül maması, kedi kumu, kuş, akvaryum ve kemirgen ürünleri. Türüne ve yaşına göre ürün seçin, fiyatları karşılaştırın.'},
 }
@@ -244,6 +245,20 @@ def gorseller(out):
             if len(veri) > 450_000:  # Worker paketine gömülür: büyük dosyalar küçültülür
                 im = Image.open(p).convert('RGB'); im.thumbnail((1600, 1600)); bb = io.BytesIO(); im.save(bb, 'WEBP', quality=78); veri = bb.getvalue()
             out['/tohumexpress-foto/ps-' + k + '.webp'] = ['image/webp', 1, base64.b64encode(veri).decode()]
+
+def kaynak_html():  # atıf gerektiren (CC BY…) fotoğrafların kaynak notu: Hakkımızda sayfasının altında
+    L = []
+    for k, x in (FJ.items() if isinstance(FJ, dict) else []):
+        if not isinstance(x, dict) or not foto_var(k): continue
+        lis = str(x.get('lisans') or '')
+        if not re.search(r'\bBY\b', lis, re.I): continue
+        yz = H.escape(str(x.get('yazar') or 'Bilinmiyor')); kn = str(x.get('kaynak') or '')
+        kl = f'<a href="{H.escape(kn)}" rel="nofollow noopener" target="_blank">kaynak</a>' if re.match(r'^https://', kn) else H.escape(kn)
+        L.append(f'<li>{H.escape(str(x.get("alt") or k))}: {yz} · {H.escape(lis)} · {kl}</li>')
+    if not L: return ''
+    return ('<details class="ps-kay"><summary>Görsel kaynakları</summary><p>Sitede kullanılan bazı fotoğraflar Creative Commons lisansıyla paylaşılmıştır:</p><ul>' + ''.join(L) + '</ul></details>'
+            '<style>.ps-kay{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px}.ps-kay summary{cursor:pointer;font-weight:700;color:var(--g-dd);min-height:52px;display:flex;align-items:center}'
+            '.ps-kay p{margin:0 0 8px;color:var(--muted);font-size:14px}.ps-kay ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}.ps-kay a{color:var(--g);text-decoration:underline}</style>')
 
 # ---------- kategori sayfası: sol kategori ağacı, tür etiketleri, sıralama ----------
 KAT_EK = '<style>' + (
@@ -425,6 +440,7 @@ def donustur(h, f):
         seo = M('seo') or {}
         h = re.sub(r'<title>[^<]*</title>', '<title>' + H.escape(T(seo.get('title'))) + '</title>', h, count=1)
         h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + H.escape(T(seo.get('description'))) + m.group(2), h, count=1)
+    if f == 'hakkimizda': h = h.replace('__HAKKIMIZDA__', H.escape(T(M('hakkimizda')))).replace('__KAYNAK__', kaynak_html())
     for x, y in HEX: h = h.replace(x, y).replace(x.upper(), y)
     h = h.replace('</head>', SON_CSS + SON_JS + '</head>', 1)
     BAS = {'sepet': 'Sepetim', 'odeme': 'Ödeme', 'hesabim': 'Hesabım', 'giris': 'Giriş yap', 'hakkimizda': 'Hakkımızda', 'iletisim': 'İletişim'}
