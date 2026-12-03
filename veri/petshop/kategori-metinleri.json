@@ -1,0 +1,624 @@
+{
+ "surum": 1,
+ "aciklama": "Pet Shop teması kategori giriş metinleri. Her ana ve alt kategori için kısa giriş; ana kategorilerde meta başlık, meta açıklama ve kaynaklı 3 SSS. Bilgiler geneldir, tıbbi öneri yerine geçmez.",
+ "kategoriler": {
+  "kedi": {
+   "baslik": "Kedi Ürünleri",
+   "seviye": 1,
+   "ust": null,
+   "aciklama": "Kedi maması, konserve mama, ödül, kedi kumu, aksesuarlar ve ek besinler bu bölümde. Ürünler kedinin yaşına, kısırlaştırılıp kısırlaştırılmadığına ve yaşam alanına göre ayrılmıştır.",
+   "meta_baslik": "Kedi Ürünleri: Mama, Kum ve Aksesuar | Firma Adı",
+   "meta": "Yetişkin, yavru ve kısırlaştırılmış kedi maması, konserve mama, kedi kumu, aksesuar ve ek besinler. Kediniz için yaşına uygun ürünü seçin.",
+   "sss": [
+    {
+     "soru": "Kedinin mamasını değiştirirken nasıl geçiş yapılır?",
+     "cevap": "Yeni mama 7–10 gün içinde kademeli olarak verilir: ilk günlerde eski mamanın yaklaşık dörtte biri yeni mamayla değiştirilir, oran birkaç günde bir artırılır. Ani değişiklik kusma ve ishale yol açabilir; bu belirtiler sürerse veteriner hekime başvurulmalıdır.",
+     "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+    },
+    {
+     "soru": "Evde kaç kum kabı bulunmalı?",
+     "cevap": "Yaygın öneri, kedi sayısından bir fazla kum kabı bulundurmaktır; tek kedili evde iki kap gibi. Kaplar mama ve su kabından uzakta, sessiz ve kolay ulaşılır yerlere konmalı, topaklar her gün alınmalıdır.",
+     "kaynak": "International Cat Care (icatcare.org)"
+    },
+    {
+     "soru": "Yavru kedi maması ne zamana kadar verilir?",
+     "cevap": "Yavru mamaları genellikle 12 aylığa kadar kullanılır. Kısırlaştırma bu süreden önce yapıldıysa enerji ihtiyacı azalacağından mama ve miktar veteriner hekimle birlikte gözden geçirilmelidir.",
+     "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+    }
+   ]
+  },
+  "kedi-mamasi": {
+   "baslik": "Kedi Maması",
+   "seviye": 2,
+   "ust": "kedi",
+   "aciklama": "Kediler zorunlu etçildir; mamalarında hayvansal protein ve taurin gibi temel besin öğeleri bulunmalıdır. Kuru mamayı kedinin yaşına, kilosuna ve kısırlaştırma durumuna göre seçin; kuru mamayla beslenen kedinin taze suya her an ulaşabilmesi gerekir."
+  },
+  "yetiskin-kedi-mamasi": {
+   "baslik": "Yetişkin Kedi Maması",
+   "seviye": 3,
+   "ust": "kedi-mamasi",
+   "aciklama": "Bir yaş üstü kediler için hazırlanmış tam ve dengeli kuru mamalar. Günlük miktar, paket üzerindeki tablodan başlanarak kedinin kilosu ve vücut kondisyonuna göre ayarlanır."
+  },
+  "kisirlastirilmis-kedi-mamasi": {
+   "baslik": "Kısırlaştırılmış Kedi Maması",
+   "seviye": 3,
+   "ust": "kedi-mamasi",
+   "aciklama": "Kısırlaştırmadan sonra kedinin enerji ihtiyacı azalır ve kilo alma eğilimi artar. Bu mamalar daha düşük enerji yoğunluğuyla hazırlanır; porsiyon kontrolü yine de gereklidir."
+  },
+  "yavru-kedi-mamasi": {
+   "baslik": "Yavru Kedi Maması",
+   "seviye": 3,
+   "ust": "kedi-mamasi",
+   "aciklama": "Yavru kediler büyüme döneminde yetişkinlere göre daha fazla enerji ve protein ihtiyaç duyar. Yavru mamaları genellikle sütten kesilmeden 12 aylığa kadar kullanılır."
+  },
+  "yasli-kedi-mamasi": {
+   "baslik": "Yaşlı Kedi Maması",
+   "seviye": 3,
+   "ust": "kedi-mamasi",
+   "aciklama": "Yedi yaş ve üzerindeki kediler için hazırlanmış, sindirimi kolay mamalar. Yaşlı kedilerde iştah ve kilo değişimi veteriner hekimle değerlendirilmelidir."
+  },
+  "kedi-veteriner-diyet": {
+   "baslik": "Veteriner Diyet Kedi Maması",
+   "seviye": 3,
+   "ust": "kedi-mamasi",
+   "aciklama": "Böbrek, idrar yolu, sindirim ve kilo kontrolü gibi durumlar için hazırlanan diyet mamaları. Bu mamalar veteriner hekimin teşhis ve önerisiyle kullanılır."
+  },
+  "kedi-konserve-mamasi": {
+   "baslik": "Kedi Konserve Maması",
+   "seviye": 2,
+   "ust": "kedi",
+   "aciklama": "Konserve, pouch ve ezme biçimindeki yaş mamalar yaklaşık yüzde 75–80 oranında nem içerir ve kedinin günlük su alımına katkı sağlar. Paket üzerinde \"tam mama\" ya da \"tamamlayıcı mama\" ibaresine bakın; tamamlayıcı mamalar tek başına yeterli değildir."
+  },
+  "kedi-odul-mamasi": {
+   "baslik": "Kedi Ödül Maması",
+   "seviye": 2,
+   "ust": "kedi",
+   "aciklama": "Sıvı ödüller, kurutulmuş et parçaları ve çıtır atıştırmalıklar. Ödüllerin günlük enerji alımının yaklaşık yüzde 10'unu aşmaması önerilir."
+  },
+  "kedi-kumu": {
+   "baslik": "Kedi Kumu",
+   "seviye": 2,
+   "ust": "kedi",
+   "aciklama": "Kedi kumları malzemesine göre topaklanan bentonit, nemi emen silika ve bitkisel (tofu, mısır, çam) kumlar olarak ayrılır. Kedi alışık olduğu kumu tercih eder; değişiklik kademeli yapılmalıdır."
+  },
+  "bentonit-kedi-kumu": {
+   "baslik": "Bentonit Kedi Kumu",
+   "seviye": 3,
+   "ust": "kedi-kumu",
+   "aciklama": "Bentonit, ıslandığında topaklanan bir kildir; topaklar kürekle alınarak kumun geri kalanı kullanılmaya devam edilir. İnce taneli olanlar daha sıkı topaklanır, daha çok toz yapabilir."
+  },
+  "silika-kedi-kumu": {
+   "baslik": "Silika Kedi Kumu",
+   "seviye": 3,
+   "ust": "kedi-kumu",
+   "aciklama": "Silika kumu nemi gözenekli yapısında tutar ve topaklanmaz; dışkı günlük alınır, kum doyduğunda tamamen değiştirilir. Taneleri hafiftir ve toz oranı düşüktür."
+  },
+  "bitkisel-kedi-kumu": {
+   "baslik": "Bitkisel Kedi Kumu",
+   "seviye": 3,
+   "ust": "kedi-kumu",
+   "aciklama": "Tofu, mısır, buğday ya da çam lifinden üretilen kumlar. Bir kısmı az miktarda klozete atılabilir; bunun için üreticinin ve yerel atık su kurallarının izin verdiğinden emin olun."
+  },
+  "kedi-kumu-koku-giderici": {
+   "baslik": "Kedi Kumu Koku Giderici",
+   "seviye": 3,
+   "ust": "kedi-kumu",
+   "aciklama": "Kum kabına serpilen toz ve granül koku gidericiler. Kokunun asıl çözümü kumun düzenli temizlenmesidir; kediler yoğun parfüm kokusundan rahatsız olabilir, bu nedenle kokusuz ya da hafif kokulu seçenekler tercih edilir."
+  },
+  "kedi-aksesuarlari": {
+   "baslik": "Kedi Aksesuarları",
+   "seviye": 2,
+   "ust": "kedi",
+   "aciklama": "Kum kapları, mama ve su kapları, tırmalama ürünleri, oyuncaklar, yataklar, taşıma çantaları, tasmalar ve bakım ürünleri. Aksesuar seçiminde kedinin büyüklüğü ve evdeki yaşam alanı belirleyicidir."
+  },
+  "kedi-tuvaleti": {
+   "baslik": "Kedi Tuvaleti ve Kum Kabı",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Açık ve kapalı kum kapları, kum kürekleri ve kap altı paspasları. Genel öneri, evdeki kedi sayısından bir fazla kum kabı bulundurmak ve kapları sessiz, kolay ulaşılır yerlere koymaktır."
+  },
+  "kedi-mama-su-kabi": {
+   "baslik": "Kedi Mama ve Su Kabı",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Çelik, seramik ve plastik mama kapları, su pınarları ve otomatik besleyiciler. Su kabını mama kabından biraz uzağa koymak bazı kedilerin daha çok su içmesine yardımcı olabilir."
+  },
+  "kedi-tirmalama": {
+   "baslik": "Tırmalama ve Kedi Ağacı",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Tırmalama kediler için doğal bir davranıştır; tırnak bakımına ve alan işaretlemeye yarar. Dikey ve yatay tırmalayıcıları kedinin sık geçtiği yerlere koymak mobilyaların korunmasına yardımcı olur."
+  },
+  "kedi-oyuncak": {
+   "baslik": "Kedi Oyuncakları",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Olta oyuncakları, toplar, peluşlar ve zekâ oyuncakları. Kedinin yutabileceği küçük parçalı ya da ip içeren oyuncaklar gözetim altında oynatılmalı, oyundan sonra kaldırılmalıdır."
+  },
+  "kedi-yatak": {
+   "baslik": "Kedi Yatağı ve Evi",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Minderler, yuva tipi yataklar ve kapalı kedi evleri. Kediler genellikle sıcak, yüksek ve kenarlı yerleri tercih eder; yıkanabilir kılıflı yataklar temizlikte kolaylık sağlar."
+  },
+  "kedi-tasima": {
+   "baslik": "Kedi Taşıma Çantası",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Veteriner ziyareti ve yolculuk için taşıma çantaları ve sert kafesler. Üstten açılan kapaklı modeller kedinin çantaya yerleştirilmesini kolaylaştırır."
+  },
+  "kedi-tasma": {
+   "baslik": "Kedi Tasması",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Kediler için boyun ve göğüs tasmaları, gezdirme kayışları. Boyun tasmalarında takıldığında açılan güvenlik tokası tercih edilmelidir."
+  },
+  "kedi-bakim": {
+   "baslik": "Kedi Tüy ve Tırnak Bakımı",
+   "seviye": 3,
+   "ust": "kedi-aksesuarlari",
+   "aciklama": "Tarak, fırça, tüy toplayıcı, tırnak makası ve kedilere uygun şampuanlar. Uzun tüylü kedilerde düzenli tarama tüy yumağı ve keçeleşmeyi azaltır."
+  },
+  "kedi-vitamin-ek-besin": {
+   "baslik": "Vitaminler ve Ek Besinler",
+   "seviye": 2,
+   "ust": "kedi",
+   "aciklama": "Kedi macunları, kedi çimi, vitamin ve mineral tamamlayıcıları. Tam ve dengeli mamayla beslenen sağlıklı kedide ek takviye çoğu zaman gerekmez; takviye kullanmadan önce veteriner hekime danışın."
+  },
+  "kedi-macunu": {
+   "baslik": "Kedi Macunu",
+   "seviye": 3,
+   "ust": "kedi-vitamin-ek-besin",
+   "aciklama": "Malt macunları ve vitaminli macunlar. Malt macunu yutulan tüylerin sindirim yoluyla atılmasına yardımcı olmak amacıyla kullanılır; sık kusma ya da iştahsızlıkta veteriner hekime başvurulmalıdır."
+  },
+  "kedi-cimi": {
+   "baslik": "Kedi Çimi",
+   "seviye": 3,
+   "ust": "kedi-vitamin-ek-besin",
+   "aciklama": "Kedi çimi genellikle arpa, buğday ya da yulaf filizidir; kedi otu (Nepeta cataria) ise birçok kedide kısa süreli oyun isteği uyandıran ayrı bir bitkidir. Evdeki diğer süs bitkilerinin kediler için zehirli olup olmadığını kontrol edin."
+  },
+  "kedi-vitamin": {
+   "baslik": "Kedi Vitamin ve Mineral",
+   "seviye": 3,
+   "ust": "kedi-vitamin-ek-besin",
+   "aciklama": "Tablet, toz ve sıvı vitamin ve mineral tamamlayıcıları. Bazı vitaminlerin fazlası da zararlı olabileceğinden önerilen doz aşılmamalıdır."
+  },
+  "kopek": {
+   "baslik": "Köpek Ürünleri",
+   "seviye": 1,
+   "ust": null,
+   "aciklama": "Köpek maması, konserve mama, ödül ve çiğneme ürünleri, aksesuarlar ve ek besinler bu bölümde. Mama seçiminde köpeğin yaşı, ırk büyüklüğü ve hareket düzeyi belirleyicidir.",
+   "meta_baslik": "Köpek Ürünleri: Mama, Ödül ve Aksesuar | Firma Adı",
+   "meta": "Yetişkin ve yavru köpek maması, konserve mama, ödül ve çiğneme ürünleri, tasma, yatak ve oyuncak. Köpeğinizin yaşına ve boyuna göre seçin.",
+   "sss": [
+    {
+     "soru": "Köpeğe günde ne kadar mama verilmeli?",
+     "cevap": "Paket üzerindeki günlük miktar tablosu bir başlangıç noktasıdır. Köpeğin vücut kondisyonu birkaç haftada bir kontrol edilerek miktar azaltılır ya da artırılır; kaburgalar hafif dokunuşla hissedilebilmelidir. Ödüller günlük enerjinin yaklaşık yüzde 10'unu geçmemelidir.",
+     "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+    },
+    {
+     "soru": "Hangi yiyecekler köpekler için zararlıdır?",
+     "cevap": "Çikolata, üzüm ve kuru üzüm, soğan, sarımsak ve ksilitol (bazı sakızlarda ve şekersiz ürünlerde bulunan tatlandırıcı) köpekler için zehirlidir. Bu yiyeceklerden birinin yendiğinden şüpheleniliyorsa beklemeden veteriner hekime başvurulmalıdır.",
+     "kaynak": "ASPCA Animal Poison Control (aspca.org)"
+    },
+    {
+     "soru": "Köpeğimin kimlik kaydı zorunlu mu?",
+     "cevap": "Evet. Türkiye'de sahipli kedi ve köpeklerin mikroçiple kimliklendirilip Tarım ve Orman Bakanlığının kayıt sistemine (PETVET) işlenmesi zorunludur. İşlem veteriner hekimlerde yapılır.",
+     "kaynak": "Tarım ve Orman Bakanlığı, ev ve süs hayvanlarının kimliklendirilmesi ve kayıt altına alınması mevzuatı"
+    }
+   ]
+  },
+  "kopek-mamasi": {
+   "baslik": "Köpek Maması",
+   "seviye": 2,
+   "ust": "kopek",
+   "aciklama": "Köpek mamaları yaşam dönemine ve ırk büyüklüğüne göre ayrılır. Yavru ve büyük ırk köpeklerde enerji, kalsiyum ve fosfor dengesi özellikle önemlidir."
+  },
+  "yetiskin-kopek-mamasi": {
+   "baslik": "Yetişkin Köpek Maması",
+   "seviye": 3,
+   "ust": "kopek-mamasi",
+   "aciklama": "Yetişkin köpekler için tam ve dengeli kuru mamalar. Günlük miktar, paket üzerindeki tablodan başlanarak köpeğin kilosu ve vücut kondisyonuna göre ayarlanır."
+  },
+  "yavru-kopek-mamasi": {
+   "baslik": "Yavru Köpek Maması",
+   "seviye": 3,
+   "ust": "kopek-mamasi",
+   "aciklama": "Büyüme dönemindeki yavrular için hazırlanmış mamalar. Küçük ırklarda yavru dönemi yaklaşık 9–12 ay sürerken büyük ve dev ırklarda 18–24 aya uzayabilir."
+  },
+  "kucuk-irk-kopek-mamasi": {
+   "baslik": "Küçük Irk Köpek Maması",
+   "seviye": 3,
+   "ust": "kopek-mamasi",
+   "aciklama": "Küçük ırk köpeklerin metabolizması kilo başına daha fazla enerji harcar; mamaları buna göre hazırlanır ve tane boyutu küçük ağızlara uygundur."
+  },
+  "buyuk-irk-kopek-mamasi": {
+   "baslik": "Büyük Irk Köpek Maması",
+   "seviye": 3,
+   "ust": "kopek-mamasi",
+   "aciklama": "Büyük ırk mamaları daha iri tanelidir ve enerji yoğunluğu kilo artışını sınırlayacak biçimde ayarlanır. Büyük ırk yavrularında kontrolsüz hızlı büyüme eklem gelişimini olumsuz etkileyebilir."
+  },
+  "yasli-kopek-mamasi": {
+   "baslik": "Yaşlı Köpek Maması",
+   "seviye": 3,
+   "ust": "kopek-mamasi",
+   "aciklama": "Yaşlanan köpekler için hazırlanmış mamalar. Köpeklerin \"yaşlı\" sayıldığı yaş ırka göre değişir; büyük ırklar küçük ırklardan daha erken yaşlanır."
+  },
+  "kopek-veteriner-diyet": {
+   "baslik": "Veteriner Diyet Köpek Maması",
+   "seviye": 3,
+   "ust": "kopek-mamasi",
+   "aciklama": "Sindirim, deri, böbrek, eklem ve kilo kontrolü gibi durumlar için diyet mamaları. Bu ürünler veteriner hekimin teşhis ve önerisiyle kullanılır."
+  },
+  "kopek-konserve-mamasi": {
+   "baslik": "Köpek Konserve Maması",
+   "seviye": 2,
+   "ust": "kopek",
+   "aciklama": "Konserve ve pouch yaş mamalar tek başına ya da kuru mamayla birlikte verilebilir. Birlikte verildiğinde kuru mama miktarı enerji fazlası oluşmayacak şekilde azaltılmalıdır."
+  },
+  "kopek-odul-mamasi": {
+   "baslik": "Köpek Ödül Maması",
+   "seviye": 2,
+   "ust": "kopek",
+   "aciklama": "Eğitim ödülleri, çiğneme kemikleri ve diş bakım çubukları. Ödüllerin günlük enerji alımının yaklaşık yüzde 10'unu aşmaması önerilir; çiğneme ürünleri gözetim altında verilmeli, yutulabilecek kadar küçülen parçalar alınmalıdır."
+  },
+  "kopek-aksesuarlari": {
+   "baslik": "Köpek Aksesuarları",
+   "seviye": 2,
+   "ust": "kopek",
+   "aciklama": "Tasmalar, taşıma çantaları, yataklar, oyuncaklar, mama kapları, bakım, eğitim ve tuvalet ürünleri. Aksesuar seçiminde köpeğin boyu, kilosu ve hareket düzeyi belirleyicidir."
+  },
+  "kopek-tasma": {
+   "baslik": "Tasma ve Gezdirme",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Boyun tasmaları, göğüs tasmaları, gezdirme kayışları ve otomatik uzayan kayışlar. Göğüs tasması çekiştiren köpeklerde boyna binen baskıyı azaltır; tasmanın altına iki parmak sığacak kadar boşluk bırakılmalıdır."
+  },
+  "kopek-tasima": {
+   "baslik": "Köpek Taşıma Çantası",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Taşıma çantaları, sert kafesler ve araç içi emniyet ekipmanı. Kafes, köpeğin içinde ayağa kalkıp rahatça dönebileceği büyüklükte olmalıdır."
+  },
+  "kopek-yatak": {
+   "baslik": "Köpek Yatağı ve Kulübesi",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Minderler, kenarlı yataklar, ortopedik yataklar ve dış mekân kulübeleri. Yatak, köpeğin uzanarak yattığı boyun biraz üzerinde seçilir."
+  },
+  "kopek-oyuncak": {
+   "baslik": "Köpek Oyuncakları",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Çiğneme oyuncakları, toplar, halatlar ve ödül saklanabilen zekâ oyuncakları. Oyuncak, köpeğin ağız büyüklüğüne göre yutulamayacak boyutta seçilmelidir."
+  },
+  "kopek-mama-su-kabi": {
+   "baslik": "Köpek Mama ve Su Kabı",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Çelik ve seramik mama kapları, yavaş yeme kapları, yükseltilmiş kap setleri ve gezi su kapları. Yavaş yeme kapları mamayı hızlı yutan köpeklerde yeme süresini uzatır."
+  },
+  "kopek-bakim": {
+   "baslik": "Köpek Tüy ve Tırnak Bakımı",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Tarak, fırça, tüy açıcı, şampuan ve tırnak makasları. Köpek derisinin pH değeri insanınkinden farklı olduğundan köpeklere özel şampuan kullanılması önerilir."
+  },
+  "kopek-tuvalet": {
+   "baslik": "Çiş Pedi ve Dışkı Torbası",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Tuvalet eğitimi pedleri, dışkı torbaları, torba hazneleri ve yüzey temizleyiciler. Kamusal alanlarda köpek dışkısının toplanması hem hijyen hem de çevre düzeni için gereklidir."
+  },
+  "kopek-egitim": {
+   "baslik": "Köpek Eğitim Ürünleri",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Klikır, ödül çantası, uzun eğitim kayışı ve düdük. Ödüle dayalı (olumlu pekiştirmeli) eğitim yöntemleri hem öğrenmeyi hem de köpekle ilişkiyi destekler."
+  },
+  "kopek-giyim": {
+   "baslik": "Köpek Kıyafeti",
+   "seviye": 3,
+   "ust": "kopek-aksesuarlari",
+   "aciklama": "Yağmurluk, mont, yelek ve patikler. Kısa tüylü, küçük ırk ve yaşlı köpekler soğuk havada kıyafetten fayda görebilir; ölçü göğüs çevresi ve sırt uzunluğuna göre alınır."
+  },
+  "kopek-vitamin-ek-besin": {
+   "baslik": "Köpek Vitamin ve Ek Besinleri",
+   "seviye": 2,
+   "ust": "kopek",
+   "aciklama": "Vitamin, mineral, eklem ve deri-tüy tamamlayıcıları. Tam ve dengeli mamayla beslenen sağlıklı köpekte takviye genellikle gerekmez; kullanmadan önce veteriner hekime danışın."
+  },
+  "kus": {
+   "baslik": "Kuş Ürünleri",
+   "seviye": 1,
+   "ust": null,
+   "aciklama": "Muhabbet kuşu, kanarya ve papağanlar için yem, kraker, vitamin, kafes ve kafes aksesuarları bu bölümde. Yem seçimi kuşun türüne göre yapılır.",
+   "meta_baslik": "Kuş Ürünleri: Yem, Kafes ve Aksesuar | Firma Adı",
+   "meta": "Muhabbet kuşu, kanarya ve papağan yemi, kraker, vitamin, kafes ve kafes aksesuarları. Kuşunuzun türüne uygun yemi ve kafesi seçin.",
+   "sss": [
+    {
+     "soru": "Muhabbet kuşu yalnızca yemle beslenebilir mi?",
+     "cevap": "Tohum karışımları muhabbet kuşunun temel yemidir, ancak yalnızca tohumla beslenen kuşlarda bazı vitamin ve mineral eksiklikleri görülebilir. Yıkanmış taze sebzeler ve yeşillikler ek olarak verilir; avokado kuşlar için zehirlidir ve verilmemelidir.",
+     "kaynak": "ASPCA Animal Poison Control (aspca.org); Merck Veterinary Manual"
+    },
+    {
+     "soru": "Kuş kafesi ne büyüklükte olmalı?",
+     "cevap": "Kafes, kuşun kanatlarını iki yana tamamen açıp tünekler arasında kısa uçuşlar yapabileceği genişlikte olmalıdır; uzun ve yatay kafesler yüksek ve dar olanlardan daha uygundur. Tel aralığı kuşun başını geçiremeyeceği kadar dar seçilir.",
+     "kaynak": "RSPCA kafes kuşu bakım önerileri (rspca.org.uk)"
+    },
+    {
+     "soru": "Mutfakta kuşlar için neye dikkat edilmeli?",
+     "cevap": "Yapışmaz (PTFE) kaplamalı tava ve tencereler aşırı ısındığında çıkan dumanlar kuşlar için öldürücü olabilir. Kuş mutfaktan uzak, iyi havalandırılan bir odada tutulmalı; aerosol sprey ve yoğun koku kaynaklarından da korunmalıdır.",
+     "kaynak": "Merck Veterinary Manual"
+    }
+   ]
+  },
+  "kus-yemi": {
+   "baslik": "Kuş Yemi",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Kuş yemleri türe göre farklı tohum karışımları ya da pelet olarak hazırlanır. Yalnızca tohumla beslenen kuşlarda bazı vitamin ve mineral eksiklikleri görülebileceğinden taze sebze ile desteklenmesi önerilir."
+  },
+  "muhabbet-kusu-yemi": {
+   "baslik": "Muhabbet Kuşu Yemi",
+   "seviye": 3,
+   "ust": "kus-yemi",
+   "aciklama": "Muhabbet kuşu yemleri çoğunlukla darı ve kanarya otu tohumu karışımıdır. Yemliğin yalnızca kabuk kalmış üst kısmı boş yemlik gibi görünebilir; kabukları üfleyerek ya da yemliği boşaltarak kontrol edin."
+  },
+  "kanarya-yemi": {
+   "baslik": "Kanarya Yemi",
+   "seviye": 3,
+   "ust": "kus-yemi",
+   "aciklama": "Kanarya yemleri genellikle kanarya otu, kolza ve keten tohumu içerir. Kuluçka ve tüy döküm dönemlerinde yumurta maması gibi ek gıdalar kullanılabilir."
+  },
+  "papagan-yemi": {
+   "baslik": "Papağan ve Paraket Yemi",
+   "seviye": 3,
+   "ust": "kus-yemi",
+   "aciklama": "Sultan papağanı, paraket ve iri papağanlar için tohum karışımları ve peletler. Ayçiçeği ağırlıklı karışımlar yağ oranı yüksek olduğundan ölçülü verilmelidir."
+  },
+  "kus-kraker": {
+   "baslik": "Kuş Krakeri ve Ödül",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Ballı krakerler, darı başakları ve meyveli ödüller. Ödüller ana yemin yerine geçmez; az miktarda ve ara sıra verilir."
+  },
+  "kus-vitamin": {
+   "baslik": "Kuş Vitamini ve Mineral",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Suya katılan vitaminler, mineral bloklar ve sepya (mürekkep balığı) kemiği. Sepya kemiği ve mineral bloklar kalsiyum kaynağıdır ve gaga aşınmasına yardımcı olur."
+  },
+  "kus-kafesi": {
+   "baslik": "Kuş Kafesi",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Muhabbet kuşu, kanarya ve papağan kafesleri. Kafes, kuşun kanatlarını iki yana tamamen açabileceği genişlikte olmalı; tel aralığı kuşun başını geçiremeyeceği kadar dar seçilmelidir."
+  },
+  "kus-kafes-aksesuar": {
+   "baslik": "Kafes Aksesuarları",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Tünekler, yemlikler, suluklar ve banyo küvetleri. Farklı kalınlıktaki doğal ahşap tünekler ayak kaslarının çalışmasına yardımcı olur."
+  },
+  "kus-oyuncak": {
+   "baslik": "Kuş Oyuncakları",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Salıncaklar, merdivenler, aynalar, çanlar ve kemirme oyuncakları. Oyuncakları dönüşümlü değiştirmek kuşun ilgisini canlı tutar."
+  },
+  "kus-kumu": {
+   "baslik": "Kafes Kumu ve Taban",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Kafes tabanı için kum ve taban kâğıtları. Taban düzenli değiştirildiğinde kafes hijyeni kolaylaşır."
+  },
+  "kus-yuvasi": {
+   "baslik": "Kuş Yuvası ve Kuluçka",
+   "seviye": 2,
+   "ust": "kus",
+   "aciklama": "Ahşap yuvalar, kanarya yuvalıkları ve yuva malzemeleri. Yuva yalnızca üretim yapılacaksa kafese konmalıdır; sürekli takılı yuva bazı türlerde gereksiz yumurtlamayı tetikleyebilir."
+  },
+  "akvaryum": {
+   "baslik": "Akvaryum ve Balık Ürünleri",
+   "seviye": 1,
+   "ust": null,
+   "aciklama": "Akvaryum ve fanuslar, filtre, ısıtıcı, aydınlatma, balık yemi, su düzenleyiciler ve dekor ürünleri bu bölümde. Sağlıklı bir akvaryumun temeli olgunlaşmış filtre ve düzenli su değişimidir.",
+   "meta_baslik": "Akvaryum ve Balık Ürünleri | Firma Adı",
+   "meta": "Akvaryum setleri, filtre, ısıtıcı, aydınlatma, balık yemi, su düzenleyici ve dekor ürünleri. Akvaryum kurulumu ve bakımı için gerekenler.",
+   "sss": [
+    {
+     "soru": "Yeni kurulan akvaryuma balık ne zaman konur?",
+     "cevap": "Filtrede amonyak ve nitriti dönüştüren faydalı bakterilerin çoğalması genellikle birkaç hafta sürer. Test kitiyle amonyak ve nitrit değerleri sıfırı gösterdikten sonra balıklar az sayıda ve kademeli olarak eklenir.",
+     "kaynak": "RSPCA süs balığı bakım önerileri (rspca.org.uk)"
+    },
+    {
+     "soru": "Akvaryum suyu ne sıklıkla değiştirilmeli?",
+     "cevap": "Genel uygulama, haftada bir suyun yaklaşık yüzde 10–25'inin değiştirilmesidir. Yeni su akvaryumdakiyle benzer sıcaklıkta olmalı ve musluk suyu kullanılıyorsa önce su düzenleyiciyle klor ve kloramin giderilmelidir.",
+     "kaynak": "RSPCA süs balığı bakım önerileri (rspca.org.uk)"
+    },
+    {
+     "soru": "Japon balığı fanusta yaşar mı?",
+     "cevap": "Japon balıkları büyüyebilen ve çok atık üreten soğuk su balıklarıdır. Filtresiz küçük fanuslarda su kalitesi hızla bozulduğundan filtreli ve yeterli hacimli bir akvaryumda tutulmaları önerilir.",
+     "kaynak": "RSPCA süs balığı bakım önerileri (rspca.org.uk)"
+    }
+   ]
+  },
+  "balik-yemi": {
+   "baslik": "Balık Yemi",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "Pul, granül, dip tableti ve dondurulmuş yemler. Balıklara birkaç dakikada bitirebilecekleri kadar yem verilir; artan yem suyu bozar."
+  },
+  "akvaryum-tanki": {
+   "baslik": "Akvaryum ve Fanus",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "Cam akvaryumlar ve filtreli, aydınlatmalı hazır setler. Su hacmi büyüdükçe su değerleri daha kararlı kalır; bu nedenle yeni başlayanlara çok küçük hacimler önerilmez."
+  },
+  "akvaryum-filtre": {
+   "baslik": "Filtre ve Hava Motoru",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "İç filtreler, askı filtreler, dış filtreler, hava motorları ve filtre malzemeleri. Filtredeki faydalı bakteriler balık atığından oluşan amonyağı daha az zararlı bileşiklere dönüştürür."
+  },
+  "akvaryum-isitici": {
+   "baslik": "Isıtıcı ve Termometre",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "Termostatlı ısıtıcılar ve termometreler. Isıtıcı gücü genellikle litre başına yaklaşık 1 watt olarak hesaplanır; ortam sıcaklığı düşükse daha güçlü model gerekebilir."
+  },
+  "akvaryum-aydinlatma": {
+   "baslik": "Akvaryum Aydınlatma",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "LED aydınlatmalar ve zamanlayıcılar. Günde yaklaşık 8–10 saatlik düzenli aydınlatma çoğu akvaryum için yeterlidir; uzun süreli ışık yosun oluşumunu artırır."
+  },
+  "akvaryum-su-duzenleyici": {
+   "baslik": "Su Düzenleyici ve Test",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "Klor ve kloramin gidericiler, bakteri kültürleri ve su test kitleri. Musluk suyu akvaryuma eklenmeden önce su düzenleyiciyle işlenmelidir."
+  },
+  "akvaryum-dekor": {
+   "baslik": "Dekor, Kum ve Çakıl",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "Akvaryum kumu, çakıl, kök, taş ve süs eşyaları. Akvaryuma konacak malzemenin suyun sertliğini ve pH değerini değiştirip değiştirmediğini kontrol edin."
+  },
+  "akvaryum-bakim": {
+   "baslik": "Akvaryum Bakım Ekipmanı",
+   "seviye": 2,
+   "ust": "akvaryum",
+   "aciklama": "Sifonlar, kepçeler, cam silecekleri ve kova gibi bakım ekipmanları. Haftalık kısmi su değişimi sırasında sifonla dip temizliği de yapılabilir."
+  },
+  "kemirgen": {
+   "baslik": "Kemirgen ve Küçük Hayvan Ürünleri",
+   "seviye": 1,
+   "ust": null,
+   "aciklama": "Tavşan, ginepig, hamster ve diğer küçük hayvanlar için yem, kuru ot, talaş, kafes ve aksesuarlar bu bölümde. Bu hayvanların dişleri ömür boyu uzar; beslenme ve kemirme malzemesi buna göre seçilir.",
+   "meta_baslik": "Kemirgen ve Küçük Hayvan Ürünleri | Firma Adı",
+   "meta": "Tavşan, ginepig ve hamster yemi, kuru ot, talaş, kafes ve aksesuarlar. Küçük dostunuzun türüne uygun beslenme ve barınma ürünleri.",
+   "sss": [
+    {
+     "soru": "Tavşan ve ginepigin temel besini nedir?",
+     "cevap": "Her iki türde de beslenmenin büyük bölümünü sınırsız ve taze kuru ot oluşturmalıdır. Kuru ot hem sindirim için gerekli lifi sağlar hem de sürekli uzayan dişlerin aşınmasına yardımcı olur. Pelet yem az miktarda, taze yeşillikler ise her gün verilir.",
+     "kaynak": "RSPCA ve PDSA tavşan ve ginepig bakım önerileri"
+    },
+    {
+     "soru": "Ginepiglere neden C vitamini gerekir?",
+     "cevap": "Ginepigler, insanlar gibi C vitaminini vücutlarında üretemez. Bu nedenle C vitamini eklenmiş ginepig yemi ve C vitaminince zengin taze sebzelerle beslenmeleri gerekir; eksiklik halinde diş eti ve eklem sorunları görülebilir.",
+     "kaynak": "Merck Veterinary Manual"
+    },
+    {
+     "soru": "Hamsterler birlikte barındırılabilir mi?",
+     "cevap": "Suriye (altın) hamsterı yalnız yaşayan bir türdür ve yetişkinler bir arada tutulduğunda ciddi kavgalar çıkabilir. Cüce hamster türleri bazen birlikte yaşayabilse de kavga riski vardır; yeterli alan ve ayrı yuva, yemlik ve suluk sağlanmalıdır.",
+     "kaynak": "RSPCA hamster bakım önerileri (rspca.org.uk)"
+    }
+   ]
+  },
+  "kemirgen-yemi": {
+   "baslik": "Kemirgen Yemi",
+   "seviye": 2,
+   "ust": "kemirgen",
+   "aciklama": "Türe göre hazırlanmış pelet ve karışım yemler. Her türün ihtiyacı farklı olduğundan başka bir tür için hazırlanmış yem kullanılmamalıdır."
+  },
+  "tavsan-yemi": {
+   "baslik": "Tavşan Yemi",
+   "seviye": 3,
+   "ust": "kemirgen-yemi",
+   "aciklama": "Tavşan beslenmesinin temeli sınırsız kuru ottur; pelet yem günlük beslenmenin küçük bir kısmını oluşturur. Lif oranı yüksek, şeker oranı düşük peletler tercih edilir."
+  },
+  "ginepig-yemi": {
+   "baslik": "Ginepig Yemi",
+   "seviye": 3,
+   "ust": "kemirgen-yemi",
+   "aciklama": "Ginepigler C vitaminini vücutlarında üretemez; bu nedenle C vitamini eklenmiş ginepig yemi ve taze sebze ile beslenmelidir. Beslenmenin temeli yine sınırsız kuru ottur."
+  },
+  "hamster-yemi": {
+   "baslik": "Hamster Yemi",
+   "seviye": 3,
+   "ust": "kemirgen-yemi",
+   "aciklama": "Hamster ve gerbiller için tahıl, tohum ve pelet içeren karışımlar. Hamsterlar yemi yanaklarında taşıyıp saklar; saklanan yem birikintileri düzenli kontrol edilmelidir."
+  },
+  "kuru-ot": {
+   "baslik": "Kuru Ot ve Saman",
+   "seviye": 2,
+   "ust": "kemirgen",
+   "aciklama": "Çayır otu (timothy) ve yonca. Yetişkin tavşan ve ginepiglerde günlük beslenmenin temeli çayır otudur; kalsiyumu yüksek olan yonca daha çok genç hayvanlara verilir."
+  },
+  "kemirgen-odul": {
+   "baslik": "Ödül ve Kemirme",
+   "seviye": 2,
+   "ust": "kemirgen",
+   "aciklama": "Ödül çubukları, kemirme taşları ve ahşap kemirme oyuncakları. Şekerli ve tahıllı ödüller ölçülü verilmelidir."
+  },
+  "kemirgen-kafes": {
+   "baslik": "Kemirgen Kafesi",
+   "seviye": 2,
+   "ust": "kemirgen",
+   "aciklama": "Tavşan, ginepig ve hamster kafesleri. Kafes tabanı düz olmalıdır; tel tabanlar ayak tabanlarında yaralanmaya yol açabilir."
+  },
+  "kemirgen-talas": {
+   "baslik": "Talaş ve Taban Malzemesi",
+   "seviye": 2,
+   "ust": "kemirgen",
+   "aciklama": "Talaş, kâğıt esaslı ve pelet taban malzemeleri. Tozsuz ve kokusuz malzemeler tercih edilir; aromatik sedir talaşı solunum yollarını tahriş edebileceği için önerilmez."
+  },
+  "kemirgen-aksesuar": {
+   "baslik": "Kemirgen Aksesuarları",
+   "seviye": 2,
+   "ust": "kemirgen",
+   "aciklama": "Suluklar, yemlikler, saklanma yuvaları ve koşu çarkları. Hamster çarkının, hayvanın sırtı bükülmeden koşabileceği çapta ve tam zeminli olması önerilir."
+  },
+  "surungen": {
+   "baslik": "Sürüngen Ürünleri",
+   "seviye": 1,
+   "ust": null,
+   "aciklama": "Teraryumlar, ısıtma ve UVB aydınlatma ürünleri, kaplumbağa yemleri ve taban malzemeleri bu bölümde. Sürüngenlerin sıcaklık ve ışık ihtiyacı türe göre büyük farklılık gösterir.",
+   "meta_baslik": "Sürüngen Ürünleri: Teraryum ve UVB | Firma Adı",
+   "meta": "Teraryum, kaplumbağa havuzu, UVB ve ısıtıcı lambalar, kaplumbağa yemi ve taban malzemeleri. Türe uygun sıcaklık ve ışık için gerekenler.",
+   "sss": [
+    {
+     "soru": "Sürüngenler için UVB lambası neden gerekli?",
+     "cevap": "Gündüz aktif sürüngenlerin çoğu, kalsiyumun kullanılması için gereken D3 vitaminini UVB ışığıyla üretir. Cam ve plastik UVB ışınlarını büyük ölçüde engellediğinden lamba hayvanın erişebileceği mesafede ve aradaki engel olmadan konumlandırılmalıdır.",
+     "kaynak": "Merck Veterinary Manual"
+    },
+    {
+     "soru": "UVB lambası ne sıklıkla değiştirilmeli?",
+     "cevap": "UVB lambaları ışık vermeye devam etse de UVB çıkışı zamanla azalır. Bu nedenle üreticinin önerdiği süre dolduğunda, genellikle 6–12 ayda bir değiştirilir.",
+     "kaynak": "Üretici kullanım talimatları; Merck Veterinary Manual"
+    },
+    {
+     "soru": "Sürüngen bakımında hijyene nasıl dikkat edilir?",
+     "cevap": "Sürüngenler sağlıklı görünseler bile Salmonella bakterisi taşıyabilir. Hayvana, teraryuma ya da ekipmana dokunduktan sonra eller sabunla yıkanmalı; beş yaş altı çocukların teması özellikle denetlenmelidir.",
+     "kaynak": "ABD Hastalık Kontrol ve Önleme Merkezleri (cdc.gov)"
+    }
+   ]
+  },
+  "kaplumbaga-yemi": {
+   "baslik": "Kaplumbağa Yemi",
+   "seviye": 2,
+   "ust": "surungen",
+   "aciklama": "Su kaplumbağası ve kara kaplumbağası yemleri. Su kaplumbağaları etçil eğilimliyken kara kaplumbağaları ağırlıklı otçuldur; yem türe göre seçilir."
+  },
+  "teraryum": {
+   "baslik": "Teraryum ve Kaplumbağa Havuzu",
+   "seviye": 2,
+   "ust": "surungen",
+   "aciklama": "Cam teraryumlar ve karalık bölümlü kaplumbağa havuzları. Su kaplumbağalarının kuruma alanına ve suda yüzebilecekleri derinliğe ihtiyacı vardır."
+  },
+  "surungen-isitma": {
+   "baslik": "Isıtma ve UVB Aydınlatma",
+   "seviye": 2,
+   "ust": "surungen",
+   "aciklama": "Isıtıcı lambalar, UVB lambalar, ısıtma pedleri ve termostatlar. UVB lambalarının ışık çıkışı zamanla azaldığından üreticinin önerdiği sürede değiştirilmesi gerekir."
+  },
+  "surungen-taban": {
+   "baslik": "Teraryum Tabanı ve Dekor",
+   "seviye": 2,
+   "ust": "surungen",
+   "aciklama": "Teraryum taban malzemeleri, saklanma yerleri ve dekor ürünleri. Taban malzemesi türün doğal ortamına ve nem ihtiyacına göre seçilir."
+  }
+ }
+}

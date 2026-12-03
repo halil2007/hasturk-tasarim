@@ -1,0 +1,246 @@
+{
+ "surum": 1,
+ "aciklama": "Pet Shop teması ana sayfa ve sayfa metinleri. {kargo_esik}, {firma_adi} gibi yer tutucular mağaza ayarından doldurulur; metinde rakam ve vaat yoktur.",
+ "hero": [
+  {
+   "baslik": "Kedi ve köpeğiniz için mama, kum ve bakım ürünleri",
+   "alt": "Mamaları yaşa, kısırlaştırma durumuna ve ırk büyüklüğüne göre ayırdık; aradığınızı birkaç adımda bulun.",
+   "buton": "Alışverişe başla",
+   "link": "/kategori",
+   "foto_anahtar": "hero-kedi-kopek-mama"
+  },
+  {
+   "baslik": "Kediniz için doğru mamayı seçin",
+   "alt": "Yetişkin, yavru ve kısırlaştırılmış kedi mamalarını, konserve mamaları ve kedi kumlarını bir arada inceleyin.",
+   "buton": "Kedi ürünleri",
+   "link": "/kategori?k=kedi",
+   "foto_anahtar": "hero-kedi"
+  },
+  {
+   "baslik": "Yürüyüş, oyun ve dinlenme için köpek ürünleri",
+   "alt": "Göğüs tasmasından yatağa, ödül mamasından oyuncağa köpeğinizin günlük ihtiyaçları.",
+   "buton": "Köpek ürünleri",
+   "link": "/kategori?k=kopek",
+   "foto_anahtar": "hero-kopek-gezinti"
+  }
+ ],
+ "yan_banner": [
+  {
+   "ust": "Rahat bir köşe",
+   "baslik": "Kedi ve köpek yatakları",
+   "alt": "Yıkanabilir kılıflı minder ve yataklar.",
+   "buton": "İncele",
+   "link": "/kategori?k=kopek&alt=K%C3%B6pek%20Aksesuarlar%C4%B1",
+   "foto_anahtar": "banner-kopek-yatak"
+  },
+  {
+   "ust": "Günlük ihtiyaçlar",
+   "baslik": "Taşıma çantaları, oyuncaklar ve aksesuarlar",
+   "alt": "Veteriner ziyaretinden oyun saatine.",
+   "buton": "Alışverişe başla",
+   "link": "/kategori?k=kedi&alt=Kedi%20Aksesuarlar%C4%B1",
+   "foto_anahtar": "banner-kedi-tasima"
+  }
+ ],
+ "arama_ipucu": "Ne arıyorsunuz? Örn. kısırlaştırılmış kedi maması, kedi kumu, göğüs tasması",
+ "guven": [
+  {
+   "simge": "kargo",
+   "baslik": "Kargo",
+   "metin": "{kargo_esik} TL ve üzeri siparişlerde kargo ücretsiz."
+  },
+  {
+   "simge": "kilit",
+   "baslik": "Güvenli ödeme",
+   "metin": "Kartla ödemeler 3D Secure doğrulamasıyla yapılır."
+  },
+  {
+   "simge": "iade",
+   "baslik": "İade ve değişim",
+   "metin": "Cayma hakkı ve iade koşulları iade sayfasında yazılıdır."
+  },
+  {
+   "simge": "destek",
+   "baslik": "Destek",
+   "metin": "Ürün ve sipariş sorularınız için telefon ve e-postayla ulaşın."
+  }
+ ],
+ "turune_gore": {
+  "baslik": "Türüne göre alışveriş",
+  "alt": "Evcil hayvanınızı seçin; mama, bakım ve aksesuar ürünlerini bir arada görün.",
+  "turler": [
+   {
+    "slug": "kedi",
+    "ad": "Kedi",
+    "metin": "Mama, kum, tırmalama ve aksesuar",
+    "link": "/kategori?k=kedi",
+    "foto_anahtar": "tur-kedi"
+   },
+   {
+    "slug": "kopek",
+    "ad": "Köpek",
+    "metin": "Mama, ödül, tasma ve yatak",
+    "link": "/kategori?k=kopek",
+    "foto_anahtar": "tur-kopek"
+   },
+   {
+    "slug": "kus",
+    "ad": "Kuş",
+    "metin": "Yem, kafes ve vitamin",
+    "link": "/kategori?k=kus",
+    "foto_anahtar": "tur-kus"
+   },
+   {
+    "slug": "akvaryum",
+    "ad": "Akvaryum ve Balık",
+    "metin": "Akvaryum, filtre ve balık yemi",
+    "link": "/kategori?k=akvaryum",
+    "foto_anahtar": "tur-balik"
+   },
+   {
+    "slug": "kemirgen",
+    "ad": "Kemirgen ve Küçük Hayvan",
+    "metin": "Yem, kuru ot, talaş ve kafes",
+    "link": "/kategori?k=kemirgen",
+    "foto_anahtar": "tur-kemirgen"
+   },
+   {
+    "slug": "surungen",
+    "ad": "Sürüngen",
+    "metin": "Teraryum, UVB ve kaplumbağa yemi",
+    "link": "/kategori?k=surungen",
+    "foto_anahtar": "tur-surungen"
+   }
+  ]
+ },
+ "bolum_basliklari": {
+  "one_cikan": {
+   "baslik": "Öne çıkan ürünler",
+   "alt": "Sık tercih edilen mama, kum ve aksesuarlar."
+  },
+  "indirimli": {
+   "baslik": "İndirimdeki ürünler",
+   "alt": "Fiyatı düşen ürünler; stoklarla sınırlıdır."
+  },
+  "yeni": {
+   "baslik": "Yeni eklenenler",
+   "alt": "Mağazaya son eklenen ürünler."
+  },
+  "kedi": {
+   "baslik": "Kedi maması ve kum",
+   "alt": "Yetişkin, yavru ve kısırlaştırılmış kedi mamaları, konserve mamalar ve kedi kumları.",
+   "dugme": "Tüm kedi ürünleri"
+  },
+  "kopek": {
+   "baslik": "Köpek maması ve ödülleri",
+   "alt": "Yetişkin ve yavru köpek mamaları, konserve mamalar ve ödüller.",
+   "dugme": "Tüm köpek ürünleri"
+  },
+  "rehber": {
+   "baslik": "Mama seçerken bilmeniz gerekenler",
+   "alt": "Yaş, kısırlaştırma ve mama geçişi hakkında kısa bilgiler."
+  }
+ },
+ "mama_rehberi": {
+  "baslik": "Mama seçim rehberi",
+  "alt": "Genel bilgilerdir; sağlık sorunu olan hayvanlar için veteriner hekiminize danışın.",
+  "kutular": [
+   {
+    "baslik": "Yaşa göre seçin",
+    "metin": "Yavru kediler genellikle 12 aylığa kadar yavru maması yer. Köpeklerde bu süre ırka göre değişir: küçük ırklarda yaklaşık 9–12 ay, büyük ırklarda 18–24 aya kadar uzayabilir.",
+    "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+   },
+   {
+    "baslik": "Kısırlaştırmadan sonra",
+    "metin": "Kısırlaştırma sonrası enerji ihtiyacı azalır ve kilo alma eğilimi artar. Kısırlaştırılmış formüller ve ölçülü porsiyonlar kilo kontrolüne yardımcı olur.",
+    "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+   },
+   {
+    "baslik": "Mama geçişi",
+    "metin": "Yeni mamaya 7–10 gün içinde kademeli geçin: eski mamaya her birkaç günde bir biraz daha fazla yeni mama karıştırın. Ani değişiklik sindirim sorunlarına yol açabilir.",
+    "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+   },
+   {
+    "baslik": "Porsiyon",
+    "metin": "Paket üzerindeki günlük miktar bir başlangıçtır. Hayvanınızın kilosunu ve vücut kondisyonunu izleyerek miktarı ayarlayın; ödülleri günlük miktara dahil edin.",
+    "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+   },
+   {
+    "baslik": "Su",
+    "metin": "Kuru mamayla beslenen hayvanların temiz suya her an ulaşabilmesi gerekir. Yaş mamalar yaklaşık yüzde 75–80 nem içerir ve su alımına katkı sağlar.",
+    "kaynak": "WSAVA Küresel Beslenme Kılavuzu (wsava.org)"
+   },
+   {
+    "baslik": "Tam mama ve tamamlayıcı mama",
+    "metin": "\"Tam mama\" ibaresi taşıyan ürünler tek başına beslenmeye yeterlidir. \"Tamamlayıcı mama\" yazan ürünler ise ödül ya da ek olarak verilir.",
+    "kaynak": "FEDIAF evcil hayvan maması etiketleme kuralları (fediaf.org)"
+   }
+  ]
+ },
+ "bize_sorun": {
+  "baslik": "Hangi ürünü seçeceğinizden emin değil misiniz?",
+  "metin": "Evcil hayvanınızın türünü, yaşını ve ihtiyacını yazın; size uygun ürünleri birlikte belirleyelim. Sağlıkla ilgili sorular için veteriner hekiminize danışmanızı öneririz.",
+  "buton": "Bize sorun",
+  "link": "/iletisim"
+ },
+ "bulten": {
+  "baslik": "Yeni ürün ve kampanyalardan haberdar olun",
+  "alt": "Ayda birkaç e-posta; istediğiniz zaman abonelikten çıkabilirsiniz.",
+  "ipucu": "E-posta adresiniz",
+  "buton": "Abone ol",
+  "not": "Abone olarak kişisel verilerin işlenmesine ilişkin aydınlatma metnini okuduğunuzu onaylarsınız."
+ },
+ "alt_bilgi": {
+  "tanitim": "{firma_adi}; kedi, köpek, kuş, akvaryum balığı ve küçük evcil hayvanlar için mama, bakım ve aksesuar ürünlerini çevrim içi sunan pet shop."
+ },
+ "seo": {
+  "ana_sayfa": {
+   "title": "Firma Adı | Kedi, Köpek ve Evcil Hayvan Ürünleri",
+   "description": "Kedi ve köpek maması, kedi kumu, ödül, tasma, yatak ve oyuncak; kuş, akvaryum ve kemirgen ürünleri. Evcil hayvanınıza uygun ürünü seçin."
+  },
+  "kategoriler": {
+   "kedi": {
+    "title": "Kedi Ürünleri: Mama, Kum ve Aksesuar | Firma Adı",
+    "description": "Yetişkin, yavru ve kısırlaştırılmış kedi maması, konserve mama, kedi kumu, aksesuar ve ek besinler. Kediniz için yaşına uygun ürünü seçin."
+   },
+   "kopek": {
+    "title": "Köpek Ürünleri: Mama, Ödül ve Aksesuar | Firma Adı",
+    "description": "Yetişkin ve yavru köpek maması, konserve mama, ödül ve çiğneme ürünleri, tasma, yatak ve oyuncak. Köpeğinizin yaşına ve boyuna göre seçin."
+   },
+   "kus": {
+    "title": "Kuş Ürünleri: Yem, Kafes ve Aksesuar | Firma Adı",
+    "description": "Muhabbet kuşu, kanarya ve papağan yemi, kraker, vitamin, kafes ve kafes aksesuarları. Kuşunuzun türüne uygun yemi ve kafesi seçin."
+   },
+   "akvaryum": {
+    "title": "Akvaryum ve Balık Ürünleri | Firma Adı",
+    "description": "Akvaryum setleri, filtre, ısıtıcı, aydınlatma, balık yemi, su düzenleyici ve dekor ürünleri. Akvaryum kurulumu ve bakımı için gerekenler."
+   },
+   "kemirgen": {
+    "title": "Kemirgen ve Küçük Hayvan Ürünleri | Firma Adı",
+    "description": "Tavşan, ginepig ve hamster yemi, kuru ot, talaş, kafes ve aksesuarlar. Küçük dostunuzun türüne uygun beslenme ve barınma ürünleri."
+   },
+   "surungen": {
+    "title": "Sürüngen Ürünleri: Teraryum ve UVB | Firma Adı",
+    "description": "Teraryum, kaplumbağa havuzu, UVB ve ısıtıcı lambalar, kaplumbağa yemi ve taban malzemeleri. Türe uygun sıcaklık ve ışık için gerekenler."
+   }
+  }
+ },
+ "hakkimizda": {
+  "baslik": "Hakkımızda",
+  "meta": "Firma Adı; kedi, köpek, kuş, akvaryum ve küçük evcil hayvanlar için mama, bakım ve aksesuar ürünlerini çevrim içi sunan pet shop.",
+  "paragraflar": [
+   "{firma_adi}, kedi, köpek, kuş, akvaryum balığı ve küçük evcil hayvanlar için mama, bakım ve aksesuar ürünlerini çevrim içi satan bir pet shoptur. [Kuruluş yılı ve kısa hikâyenizi buraya yazın.]",
+   "Ürünleri evcil hayvanın türüne, yaşına ve ihtiyacına göre kategorilere ayırıyor, her ürünün sayfasında içerik ve kullanım bilgisini veriyoruz. Mama ve kum gibi düzenli alınan ürünlerde aradığınızı kısa sürede bulmanızı hedefliyoruz.",
+   "Siparişler [çalışma günleri] içinde hazırlanıp kargoya verilir; kargo, iade ve ödeme koşulları ilgili sayfalarda yazılıdır. Sorularınız için {telefon} ve {eposta} üzerinden bize ulaşabilirsiniz.",
+   "Sağlık sorunu olan evcil hayvanlarda mama ve takviye seçimi için veteriner hekiminize danışmanızı öneririz."
+  ]
+ },
+ "yer_tutucular": {
+  "firma_adi": "Firma Adı",
+  "logo": "LOGO",
+  "telefon": "[Telefon]",
+  "eposta": "[E-posta]",
+  "adres": "[Adres]",
+  "kargo_esik": "[Ücretsiz kargo alt sınırı]"
+ }
+}

@@ -1,0 +1,1735 @@
+{
+ "surum": 1,
+ "aciklama": "Pet Shop teması kategori ağacı (3 seviye). Düz liste + ağaç; simge anahtarları ikon setiyle eşleşir. Sürüngen grubu varsayılan olarak menüde gizlidir (menude=false).",
+ "simgeler": [
+  "akvaryum",
+  "bakim",
+  "balik",
+  "cim",
+  "dekor",
+  "egitim",
+  "filtre",
+  "giyim",
+  "isik",
+  "isitici",
+  "kafes",
+  "kedi",
+  "kemirgen",
+  "kopek",
+  "kum",
+  "kus",
+  "mama",
+  "mama-kabi",
+  "odul",
+  "ot",
+  "oyuncak",
+  "saglik",
+  "su",
+  "surungen",
+  "talas",
+  "tasima",
+  "tasma",
+  "tirmalama",
+  "tuvalet",
+  "yas-mama",
+  "yatak"
+ ],
+ "liste": [
+  {
+   "slug": "kedi",
+   "ad": "Kedi Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Mama, kum, aksesuar, vitamin ve bakım ürünleri",
+   "simge": "kedi",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kedi-mamasi",
+   "ad": "Kedi Maması",
+   "ust": "kedi",
+   "seviye": 2,
+   "kisa": "Yetişkin, kısırlaştırılmış, yavru, yaşlı ve diyet kuru mamalar",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "yetiskin-kedi-mamasi",
+   "ad": "Yetişkin Kedi Maması",
+   "ust": "kedi-mamasi",
+   "seviye": 3,
+   "kisa": "Bir yaşını doldurmuş kediler için tam ve dengeli kuru mama",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kisirlastirilmis-kedi-mamasi",
+   "ad": "Kısırlaştırılmış Kedi Maması",
+   "ust": "kedi-mamasi",
+   "seviye": 3,
+   "kisa": "Kısırlaştırma sonrası enerji ihtiyacına göre",
+   "simge": "mama",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "yavru-kedi-mamasi",
+   "ad": "Yavru Kedi Maması",
+   "ust": "kedi-mamasi",
+   "seviye": 3,
+   "kisa": "Sütten kesilmiş, 12 aya kadar yavrular için",
+   "simge": "mama",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "yasli-kedi-mamasi",
+   "ad": "Yaşlı Kedi Maması",
+   "ust": "kedi-mamasi",
+   "seviye": 3,
+   "kisa": "7 yaş ve üzeri kediler için",
+   "simge": "mama",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kedi-veteriner-diyet",
+   "ad": "Veteriner Diyet Kedi Maması",
+   "ust": "kedi-mamasi",
+   "seviye": 3,
+   "kisa": "Böbrek, idrar yolu ve sindirim diyetleri",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kedi-konserve-mamasi",
+   "ad": "Kedi Konserve Maması",
+   "ust": "kedi",
+   "seviye": 2,
+   "kisa": "Konserve, pouch ve ezme yaş mamalar",
+   "simge": "yas-mama",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kedi-odul-mamasi",
+   "ad": "Kedi Ödül Maması",
+   "ust": "kedi",
+   "seviye": 2,
+   "kisa": "Sıvı ödül, kurutulmuş et ve atıştırmalıklar",
+   "simge": "odul",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kedi-kumu",
+   "ad": "Kedi Kumu",
+   "ust": "kedi",
+   "seviye": 2,
+   "kisa": "Bentonit, silika, bitkisel kumlar ve koku gidericiler",
+   "simge": "kum",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "bentonit-kedi-kumu",
+   "ad": "Bentonit Kedi Kumu",
+   "ust": "kedi-kumu",
+   "seviye": 3,
+   "kisa": "Topaklanan kil esaslı kum",
+   "simge": "kum",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "silika-kedi-kumu",
+   "ad": "Silika Kedi Kumu",
+   "ust": "kedi-kumu",
+   "seviye": 3,
+   "kisa": "Nemi emen kristal kum",
+   "simge": "kum",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "bitkisel-kedi-kumu",
+   "ad": "Bitkisel Kedi Kumu",
+   "ust": "kedi-kumu",
+   "seviye": 3,
+   "kisa": "Tofu, mısır ve çam esaslı kumlar",
+   "simge": "kum",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kedi-kumu-koku-giderici",
+   "ad": "Kedi Kumu Koku Giderici",
+   "ust": "kedi-kumu",
+   "seviye": 3,
+   "kisa": "Kum kabına serpilen koku gidericiler",
+   "simge": "kum",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kedi-aksesuarlari",
+   "ad": "Kedi Aksesuarları",
+   "ust": "kedi",
+   "seviye": 2,
+   "kisa": "Kum kabı, mama kabı, tırmalama, oyuncak, yatak ve taşıma",
+   "simge": "kedi",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kedi-tuvaleti",
+   "ad": "Kedi Tuvaleti ve Kum Kabı",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Açık, kapalı kum kapları ve kürekler",
+   "simge": "tuvalet",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kedi-mama-su-kabi",
+   "ad": "Kedi Mama ve Su Kabı",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Mama kapları, su pınarları ve otomatik besleyiciler",
+   "simge": "mama-kabi",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kedi-tirmalama",
+   "ad": "Tırmalama ve Kedi Ağacı",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Tırmalama tahtası, direk ve kedi ağaçları",
+   "simge": "tirmalama",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kedi-oyuncak",
+   "ad": "Kedi Oyuncakları",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Olta, top, peluş ve zekâ oyuncakları",
+   "simge": "oyuncak",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kedi-yatak",
+   "ad": "Kedi Yatağı ve Evi",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Minder, yuva tipi yatak ve kedi evleri",
+   "simge": "yatak",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kedi-tasima",
+   "ad": "Kedi Taşıma Çantası",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Taşıma çantası ve kafesleri",
+   "simge": "tasima",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "kedi-tasma",
+   "ad": "Kedi Tasması",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Boyun ve göğüs tasmaları",
+   "simge": "tasma",
+   "menude": true,
+   "sira": 7
+  },
+  {
+   "slug": "kedi-bakim",
+   "ad": "Kedi Tüy ve Tırnak Bakımı",
+   "ust": "kedi-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Tarak, fırça, tırnak makası ve şampuan",
+   "simge": "bakim",
+   "menude": true,
+   "sira": 8
+  },
+  {
+   "slug": "kedi-vitamin-ek-besin",
+   "ad": "Vitaminler ve Ek Besinler",
+   "ust": "kedi",
+   "seviye": 2,
+   "kisa": "Kedi macunu, kedi çimi, vitamin ve mineral",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "kedi-macunu",
+   "ad": "Kedi Macunu",
+   "ust": "kedi-vitamin-ek-besin",
+   "seviye": 3,
+   "kisa": "Malt, vitamin ve tüy yumağı macunları",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kedi-cimi",
+   "ad": "Kedi Çimi",
+   "ust": "kedi-vitamin-ek-besin",
+   "seviye": 3,
+   "kisa": "Kedi çimi tohumu, hazır çim ve kedi otu",
+   "simge": "cim",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kedi-vitamin",
+   "ad": "Kedi Vitamin ve Mineral",
+   "ust": "kedi-vitamin-ek-besin",
+   "seviye": 3,
+   "kisa": "Vitamin, mineral ve tamamlayıcı tabletler",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kopek",
+   "ad": "Köpek Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Mama, ödül, aksesuar, vitamin ve bakım ürünleri",
+   "simge": "kopek",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kopek-mamasi",
+   "ad": "Köpek Maması",
+   "ust": "kopek",
+   "seviye": 2,
+   "kisa": "Yetişkin, yavru, ırk büyüklüğüne göre ve diyet kuru mamalar",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "yetiskin-kopek-mamasi",
+   "ad": "Yetişkin Köpek Maması",
+   "ust": "kopek-mamasi",
+   "seviye": 3,
+   "kisa": "Yetişkin köpekler için tam ve dengeli kuru mama",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "yavru-kopek-mamasi",
+   "ad": "Yavru Köpek Maması",
+   "ust": "kopek-mamasi",
+   "seviye": 3,
+   "kisa": "Büyüme dönemindeki yavrular için",
+   "simge": "mama",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kucuk-irk-kopek-mamasi",
+   "ad": "Küçük Irk Köpek Maması",
+   "ust": "kopek-mamasi",
+   "seviye": 3,
+   "kisa": "Yetişkin ağırlığı yaklaşık 10 kg altı ırklar için",
+   "simge": "mama",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "buyuk-irk-kopek-mamasi",
+   "ad": "Büyük Irk Köpek Maması",
+   "ust": "kopek-mamasi",
+   "seviye": 3,
+   "kisa": "Yetişkin ağırlığı yaklaşık 25 kg üstü ırklar için",
+   "simge": "mama",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "yasli-kopek-mamasi",
+   "ad": "Yaşlı Köpek Maması",
+   "ust": "kopek-mamasi",
+   "seviye": 3,
+   "kisa": "Yaşlanan köpekler için",
+   "simge": "mama",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kopek-veteriner-diyet",
+   "ad": "Veteriner Diyet Köpek Maması",
+   "ust": "kopek-mamasi",
+   "seviye": 3,
+   "kisa": "Sindirim, deri, böbrek ve kilo diyetleri",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "kopek-konserve-mamasi",
+   "ad": "Köpek Konserve Maması",
+   "ust": "kopek",
+   "seviye": 2,
+   "kisa": "Konserve ve pouch yaş mamalar",
+   "simge": "yas-mama",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kopek-odul-mamasi",
+   "ad": "Köpek Ödül Maması",
+   "ust": "kopek",
+   "seviye": 2,
+   "kisa": "Ödül maması, çiğneme kemiği ve diş bakım ödülleri",
+   "simge": "odul",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kopek-aksesuarlari",
+   "ad": "Köpek Aksesuarları",
+   "ust": "kopek",
+   "seviye": 2,
+   "kisa": "Tasma, taşıma, yatak, oyuncak, kap, bakım ve eğitim",
+   "simge": "kopek",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kopek-tasma",
+   "ad": "Tasma ve Gezdirme",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Boyun tasması, göğüs tasması ve gezdirme kayışı",
+   "simge": "tasma",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kopek-tasima",
+   "ad": "Köpek Taşıma Çantası",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Taşıma çantası, kafes ve araç ekipmanı",
+   "simge": "tasima",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kopek-yatak",
+   "ad": "Köpek Yatağı ve Kulübesi",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Minder, yatak ve kulübeler",
+   "simge": "yatak",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kopek-oyuncak",
+   "ad": "Köpek Oyuncakları",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Çiğneme, top, halat ve zekâ oyuncakları",
+   "simge": "oyuncak",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kopek-mama-su-kabi",
+   "ad": "Köpek Mama ve Su Kabı",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Mama kapları, yavaş yeme kapları ve su kapları",
+   "simge": "mama-kabi",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kopek-bakim",
+   "ad": "Köpek Tüy ve Tırnak Bakımı",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Tarak, fırça, şampuan ve tırnak makası",
+   "simge": "bakim",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "kopek-tuvalet",
+   "ad": "Çiş Pedi ve Dışkı Torbası",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Tuvalet eğitimi pedi, dışkı torbası ve temizlik",
+   "simge": "tuvalet",
+   "menude": true,
+   "sira": 7
+  },
+  {
+   "slug": "kopek-egitim",
+   "ad": "Köpek Eğitim Ürünleri",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Klikır, ödül çantası ve eğitim kayışı",
+   "simge": "egitim",
+   "menude": true,
+   "sira": 8
+  },
+  {
+   "slug": "kopek-giyim",
+   "ad": "Köpek Kıyafeti",
+   "ust": "kopek-aksesuarlari",
+   "seviye": 3,
+   "kisa": "Yağmurluk, mont ve patik",
+   "simge": "giyim",
+   "menude": true,
+   "sira": 9
+  },
+  {
+   "slug": "kopek-vitamin-ek-besin",
+   "ad": "Köpek Vitamin ve Ek Besinleri",
+   "ust": "kopek",
+   "seviye": 2,
+   "kisa": "Vitamin, mineral, eklem ve tüy destekleri",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kus",
+   "ad": "Kuş Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Yem, kafes, vitamin ve kafes aksesuarları",
+   "simge": "kus",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kus-yemi",
+   "ad": "Kuş Yemi",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Muhabbet kuşu, kanarya ve papağan yemleri",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "muhabbet-kusu-yemi",
+   "ad": "Muhabbet Kuşu Yemi",
+   "ust": "kus-yemi",
+   "seviye": 3,
+   "kisa": "Darı ve kanarya otu ağırlıklı karışımlar",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "kanarya-yemi",
+   "ad": "Kanarya Yemi",
+   "ust": "kus-yemi",
+   "seviye": 3,
+   "kisa": "Kanarya otu ve kolza ağırlıklı karışımlar",
+   "simge": "mama",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "papagan-yemi",
+   "ad": "Papağan ve Paraket Yemi",
+   "ust": "kus-yemi",
+   "seviye": 3,
+   "kisa": "Orta ve iri papağanlar için karışım ve pelet",
+   "simge": "mama",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kus-kraker",
+   "ad": "Kuş Krakeri ve Ödül",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Ballı kraker, darı başağı ve ödüller",
+   "simge": "odul",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kus-vitamin",
+   "ad": "Kuş Vitamini ve Mineral",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Vitamin, mineral blok ve sepya kemiği",
+   "simge": "saglik",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kus-kafesi",
+   "ad": "Kuş Kafesi",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Muhabbet, kanarya ve papağan kafesleri",
+   "simge": "kafes",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kus-kafes-aksesuar",
+   "ad": "Kafes Aksesuarları",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Tünek, yemlik, suluk ve banyo küveti",
+   "simge": "kafes",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kus-oyuncak",
+   "ad": "Kuş Oyuncakları",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Ayna, salıncak, merdiven ve çan",
+   "simge": "oyuncak",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "kus-kumu",
+   "ad": "Kafes Kumu ve Taban",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Kafes kumu ve taban kâğıdı",
+   "simge": "kum",
+   "menude": true,
+   "sira": 7
+  },
+  {
+   "slug": "kus-yuvasi",
+   "ad": "Kuş Yuvası ve Kuluçka",
+   "ust": "kus",
+   "seviye": 2,
+   "kisa": "Yuva, yuvalık ve yuva malzemesi",
+   "simge": "yatak",
+   "menude": true,
+   "sira": 8
+  },
+  {
+   "slug": "akvaryum",
+   "ad": "Akvaryum ve Balık Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Akvaryum, filtre, ısıtıcı, yem ve su düzenleyiciler",
+   "simge": "balik",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "balik-yemi",
+   "ad": "Balık Yemi",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "Pul, granül, tablet ve dondurulmuş yemler",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "akvaryum-tanki",
+   "ad": "Akvaryum ve Fanus",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "Cam akvaryumlar ve hazır akvaryum setleri",
+   "simge": "akvaryum",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "akvaryum-filtre",
+   "ad": "Filtre ve Hava Motoru",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "İç, dış ve askı filtreler, hava motorları",
+   "simge": "filtre",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "akvaryum-isitici",
+   "ad": "Isıtıcı ve Termometre",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "Termostatlı ısıtıcılar ve termometreler",
+   "simge": "isitici",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "akvaryum-aydinlatma",
+   "ad": "Akvaryum Aydınlatma",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "LED aydınlatma ve zamanlayıcılar",
+   "simge": "isik",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "akvaryum-su-duzenleyici",
+   "ad": "Su Düzenleyici ve Test",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "Klor giderici, bakteri kültürü ve su testleri",
+   "simge": "su",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "akvaryum-dekor",
+   "ad": "Dekor, Kum ve Çakıl",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "Akvaryum kumu, çakıl, kök ve süs eşyaları",
+   "simge": "dekor",
+   "menude": true,
+   "sira": 7
+  },
+  {
+   "slug": "akvaryum-bakim",
+   "ad": "Akvaryum Bakım Ekipmanı",
+   "ust": "akvaryum",
+   "seviye": 2,
+   "kisa": "Sifon, kepçe ve cam sileceği",
+   "simge": "bakim",
+   "menude": true,
+   "sira": 8
+  },
+  {
+   "slug": "kemirgen",
+   "ad": "Kemirgen ve Küçük Hayvan Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Tavşan, ginepig ve hamster ürünleri",
+   "simge": "kemirgen",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kemirgen-yemi",
+   "ad": "Kemirgen Yemi",
+   "ust": "kemirgen",
+   "seviye": 2,
+   "kisa": "Tavşan, ginepig ve hamster yemleri",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "tavsan-yemi",
+   "ad": "Tavşan Yemi",
+   "ust": "kemirgen-yemi",
+   "seviye": 3,
+   "kisa": "Lif oranı yüksek tavşan peletleri",
+   "simge": "mama",
+   "menude": true,
+   "sira": 1
+  },
+  {
+   "slug": "ginepig-yemi",
+   "ad": "Ginepig Yemi",
+   "ust": "kemirgen-yemi",
+   "seviye": 3,
+   "kisa": "C vitamini eklenmiş ginepig peletleri",
+   "simge": "mama",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "hamster-yemi",
+   "ad": "Hamster Yemi",
+   "ust": "kemirgen-yemi",
+   "seviye": 3,
+   "kisa": "Hamster ve gerbil karışımları",
+   "simge": "mama",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kuru-ot",
+   "ad": "Kuru Ot ve Saman",
+   "ust": "kemirgen",
+   "seviye": 2,
+   "kisa": "Çayır otu ve yonca",
+   "simge": "ot",
+   "menude": true,
+   "sira": 2
+  },
+  {
+   "slug": "kemirgen-odul",
+   "ad": "Ödül ve Kemirme",
+   "ust": "kemirgen",
+   "seviye": 2,
+   "kisa": "Ödül çubukları, kemirme taşı ve ahşap",
+   "simge": "odul",
+   "menude": true,
+   "sira": 3
+  },
+  {
+   "slug": "kemirgen-kafes",
+   "ad": "Kemirgen Kafesi",
+   "ust": "kemirgen",
+   "seviye": 2,
+   "kisa": "Tavşan, ginepig ve hamster kafesleri",
+   "simge": "kafes",
+   "menude": true,
+   "sira": 4
+  },
+  {
+   "slug": "kemirgen-talas",
+   "ad": "Talaş ve Taban Malzemesi",
+   "ust": "kemirgen",
+   "seviye": 2,
+   "kisa": "Talaş, kâğıt ve pelet taban malzemeleri",
+   "simge": "talas",
+   "menude": true,
+   "sira": 5
+  },
+  {
+   "slug": "kemirgen-aksesuar",
+   "ad": "Kemirgen Aksesuarları",
+   "ust": "kemirgen",
+   "seviye": 2,
+   "kisa": "Suluk, yemlik, yuva ve koşu çarkı",
+   "simge": "kafes",
+   "menude": true,
+   "sira": 6
+  },
+  {
+   "slug": "surungen",
+   "ad": "Sürüngen Ürünleri",
+   "ust": null,
+   "seviye": 1,
+   "kisa": "Teraryum, ısıtma, UVB aydınlatma ve kaplumbağa yemi",
+   "simge": "surungen",
+   "menude": false,
+   "sira": 6
+  },
+  {
+   "slug": "kaplumbaga-yemi",
+   "ad": "Kaplumbağa Yemi",
+   "ust": "surungen",
+   "seviye": 2,
+   "kisa": "Su ve kara kaplumbağası yemleri",
+   "simge": "mama",
+   "menude": false,
+   "sira": 1
+  },
+  {
+   "slug": "teraryum",
+   "ad": "Teraryum ve Kaplumbağa Havuzu",
+   "ust": "surungen",
+   "seviye": 2,
+   "kisa": "Cam teraryumlar ve kaplumbağa havuzları",
+   "simge": "akvaryum",
+   "menude": false,
+   "sira": 2
+  },
+  {
+   "slug": "surungen-isitma",
+   "ad": "Isıtma ve UVB Aydınlatma",
+   "ust": "surungen",
+   "seviye": 2,
+   "kisa": "Isıtıcı lamba, UVB lamba ve termostat",
+   "simge": "isik",
+   "menude": false,
+   "sira": 3
+  },
+  {
+   "slug": "surungen-taban",
+   "ad": "Teraryum Tabanı ve Dekor",
+   "ust": "surungen",
+   "seviye": 2,
+   "kisa": "Taban malzemesi, saklanma yeri ve dekor",
+   "simge": "dekor",
+   "menude": false,
+   "sira": 4
+  }
+ ],
+ "agac": [
+  {
+   "slug": "kedi",
+   "ad": "Kedi Ürünleri",
+   "seviye": 1,
+   "kisa": "Mama, kum, aksesuar, vitamin ve bakım ürünleri",
+   "simge": "kedi",
+   "menude": true,
+   "sira": 1,
+   "alt": [
+    {
+     "slug": "kedi-mamasi",
+     "ad": "Kedi Maması",
+     "seviye": 2,
+     "kisa": "Yetişkin, kısırlaştırılmış, yavru, yaşlı ve diyet kuru mamalar",
+     "simge": "mama",
+     "menude": true,
+     "sira": 1,
+     "alt": [
+      {
+       "slug": "yetiskin-kedi-mamasi",
+       "ad": "Yetişkin Kedi Maması",
+       "seviye": 3,
+       "kisa": "Bir yaşını doldurmuş kediler için tam ve dengeli kuru mama",
+       "simge": "mama",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "kisirlastirilmis-kedi-mamasi",
+       "ad": "Kısırlaştırılmış Kedi Maması",
+       "seviye": 3,
+       "kisa": "Kısırlaştırma sonrası enerji ihtiyacına göre",
+       "simge": "mama",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "yavru-kedi-mamasi",
+       "ad": "Yavru Kedi Maması",
+       "seviye": 3,
+       "kisa": "Sütten kesilmiş, 12 aya kadar yavrular için",
+       "simge": "mama",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      },
+      {
+       "slug": "yasli-kedi-mamasi",
+       "ad": "Yaşlı Kedi Maması",
+       "seviye": 3,
+       "kisa": "7 yaş ve üzeri kediler için",
+       "simge": "mama",
+       "menude": true,
+       "sira": 4,
+       "alt": []
+      },
+      {
+       "slug": "kedi-veteriner-diyet",
+       "ad": "Veteriner Diyet Kedi Maması",
+       "seviye": 3,
+       "kisa": "Böbrek, idrar yolu ve sindirim diyetleri",
+       "simge": "saglik",
+       "menude": true,
+       "sira": 5,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kedi-konserve-mamasi",
+     "ad": "Kedi Konserve Maması",
+     "seviye": 2,
+     "kisa": "Konserve, pouch ve ezme yaş mamalar",
+     "simge": "yas-mama",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "kedi-odul-mamasi",
+     "ad": "Kedi Ödül Maması",
+     "seviye": 2,
+     "kisa": "Sıvı ödül, kurutulmuş et ve atıştırmalıklar",
+     "simge": "odul",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "kedi-kumu",
+     "ad": "Kedi Kumu",
+     "seviye": 2,
+     "kisa": "Bentonit, silika, bitkisel kumlar ve koku gidericiler",
+     "simge": "kum",
+     "menude": true,
+     "sira": 4,
+     "alt": [
+      {
+       "slug": "bentonit-kedi-kumu",
+       "ad": "Bentonit Kedi Kumu",
+       "seviye": 3,
+       "kisa": "Topaklanan kil esaslı kum",
+       "simge": "kum",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "silika-kedi-kumu",
+       "ad": "Silika Kedi Kumu",
+       "seviye": 3,
+       "kisa": "Nemi emen kristal kum",
+       "simge": "kum",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "bitkisel-kedi-kumu",
+       "ad": "Bitkisel Kedi Kumu",
+       "seviye": 3,
+       "kisa": "Tofu, mısır ve çam esaslı kumlar",
+       "simge": "kum",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      },
+      {
+       "slug": "kedi-kumu-koku-giderici",
+       "ad": "Kedi Kumu Koku Giderici",
+       "seviye": 3,
+       "kisa": "Kum kabına serpilen koku gidericiler",
+       "simge": "kum",
+       "menude": true,
+       "sira": 4,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kedi-aksesuarlari",
+     "ad": "Kedi Aksesuarları",
+     "seviye": 2,
+     "kisa": "Kum kabı, mama kabı, tırmalama, oyuncak, yatak ve taşıma",
+     "simge": "kedi",
+     "menude": true,
+     "sira": 5,
+     "alt": [
+      {
+       "slug": "kedi-tuvaleti",
+       "ad": "Kedi Tuvaleti ve Kum Kabı",
+       "seviye": 3,
+       "kisa": "Açık, kapalı kum kapları ve kürekler",
+       "simge": "tuvalet",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "kedi-mama-su-kabi",
+       "ad": "Kedi Mama ve Su Kabı",
+       "seviye": 3,
+       "kisa": "Mama kapları, su pınarları ve otomatik besleyiciler",
+       "simge": "mama-kabi",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "kedi-tirmalama",
+       "ad": "Tırmalama ve Kedi Ağacı",
+       "seviye": 3,
+       "kisa": "Tırmalama tahtası, direk ve kedi ağaçları",
+       "simge": "tirmalama",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      },
+      {
+       "slug": "kedi-oyuncak",
+       "ad": "Kedi Oyuncakları",
+       "seviye": 3,
+       "kisa": "Olta, top, peluş ve zekâ oyuncakları",
+       "simge": "oyuncak",
+       "menude": true,
+       "sira": 4,
+       "alt": []
+      },
+      {
+       "slug": "kedi-yatak",
+       "ad": "Kedi Yatağı ve Evi",
+       "seviye": 3,
+       "kisa": "Minder, yuva tipi yatak ve kedi evleri",
+       "simge": "yatak",
+       "menude": true,
+       "sira": 5,
+       "alt": []
+      },
+      {
+       "slug": "kedi-tasima",
+       "ad": "Kedi Taşıma Çantası",
+       "seviye": 3,
+       "kisa": "Taşıma çantası ve kafesleri",
+       "simge": "tasima",
+       "menude": true,
+       "sira": 6,
+       "alt": []
+      },
+      {
+       "slug": "kedi-tasma",
+       "ad": "Kedi Tasması",
+       "seviye": 3,
+       "kisa": "Boyun ve göğüs tasmaları",
+       "simge": "tasma",
+       "menude": true,
+       "sira": 7,
+       "alt": []
+      },
+      {
+       "slug": "kedi-bakim",
+       "ad": "Kedi Tüy ve Tırnak Bakımı",
+       "seviye": 3,
+       "kisa": "Tarak, fırça, tırnak makası ve şampuan",
+       "simge": "bakim",
+       "menude": true,
+       "sira": 8,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kedi-vitamin-ek-besin",
+     "ad": "Vitaminler ve Ek Besinler",
+     "seviye": 2,
+     "kisa": "Kedi macunu, kedi çimi, vitamin ve mineral",
+     "simge": "saglik",
+     "menude": true,
+     "sira": 6,
+     "alt": [
+      {
+       "slug": "kedi-macunu",
+       "ad": "Kedi Macunu",
+       "seviye": 3,
+       "kisa": "Malt, vitamin ve tüy yumağı macunları",
+       "simge": "saglik",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "kedi-cimi",
+       "ad": "Kedi Çimi",
+       "seviye": 3,
+       "kisa": "Kedi çimi tohumu, hazır çim ve kedi otu",
+       "simge": "cim",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "kedi-vitamin",
+       "ad": "Kedi Vitamin ve Mineral",
+       "seviye": 3,
+       "kisa": "Vitamin, mineral ve tamamlayıcı tabletler",
+       "simge": "saglik",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kopek",
+   "ad": "Köpek Ürünleri",
+   "seviye": 1,
+   "kisa": "Mama, ödül, aksesuar, vitamin ve bakım ürünleri",
+   "simge": "kopek",
+   "menude": true,
+   "sira": 2,
+   "alt": [
+    {
+     "slug": "kopek-mamasi",
+     "ad": "Köpek Maması",
+     "seviye": 2,
+     "kisa": "Yetişkin, yavru, ırk büyüklüğüne göre ve diyet kuru mamalar",
+     "simge": "mama",
+     "menude": true,
+     "sira": 1,
+     "alt": [
+      {
+       "slug": "yetiskin-kopek-mamasi",
+       "ad": "Yetişkin Köpek Maması",
+       "seviye": 3,
+       "kisa": "Yetişkin köpekler için tam ve dengeli kuru mama",
+       "simge": "mama",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "yavru-kopek-mamasi",
+       "ad": "Yavru Köpek Maması",
+       "seviye": 3,
+       "kisa": "Büyüme dönemindeki yavrular için",
+       "simge": "mama",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "kucuk-irk-kopek-mamasi",
+       "ad": "Küçük Irk Köpek Maması",
+       "seviye": 3,
+       "kisa": "Yetişkin ağırlığı yaklaşık 10 kg altı ırklar için",
+       "simge": "mama",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      },
+      {
+       "slug": "buyuk-irk-kopek-mamasi",
+       "ad": "Büyük Irk Köpek Maması",
+       "seviye": 3,
+       "kisa": "Yetişkin ağırlığı yaklaşık 25 kg üstü ırklar için",
+       "simge": "mama",
+       "menude": true,
+       "sira": 4,
+       "alt": []
+      },
+      {
+       "slug": "yasli-kopek-mamasi",
+       "ad": "Yaşlı Köpek Maması",
+       "seviye": 3,
+       "kisa": "Yaşlanan köpekler için",
+       "simge": "mama",
+       "menude": true,
+       "sira": 5,
+       "alt": []
+      },
+      {
+       "slug": "kopek-veteriner-diyet",
+       "ad": "Veteriner Diyet Köpek Maması",
+       "seviye": 3,
+       "kisa": "Sindirim, deri, böbrek ve kilo diyetleri",
+       "simge": "saglik",
+       "menude": true,
+       "sira": 6,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kopek-konserve-mamasi",
+     "ad": "Köpek Konserve Maması",
+     "seviye": 2,
+     "kisa": "Konserve ve pouch yaş mamalar",
+     "simge": "yas-mama",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "kopek-odul-mamasi",
+     "ad": "Köpek Ödül Maması",
+     "seviye": 2,
+     "kisa": "Ödül maması, çiğneme kemiği ve diş bakım ödülleri",
+     "simge": "odul",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "kopek-aksesuarlari",
+     "ad": "Köpek Aksesuarları",
+     "seviye": 2,
+     "kisa": "Tasma, taşıma, yatak, oyuncak, kap, bakım ve eğitim",
+     "simge": "kopek",
+     "menude": true,
+     "sira": 4,
+     "alt": [
+      {
+       "slug": "kopek-tasma",
+       "ad": "Tasma ve Gezdirme",
+       "seviye": 3,
+       "kisa": "Boyun tasması, göğüs tasması ve gezdirme kayışı",
+       "simge": "tasma",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "kopek-tasima",
+       "ad": "Köpek Taşıma Çantası",
+       "seviye": 3,
+       "kisa": "Taşıma çantası, kafes ve araç ekipmanı",
+       "simge": "tasima",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "kopek-yatak",
+       "ad": "Köpek Yatağı ve Kulübesi",
+       "seviye": 3,
+       "kisa": "Minder, yatak ve kulübeler",
+       "simge": "yatak",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      },
+      {
+       "slug": "kopek-oyuncak",
+       "ad": "Köpek Oyuncakları",
+       "seviye": 3,
+       "kisa": "Çiğneme, top, halat ve zekâ oyuncakları",
+       "simge": "oyuncak",
+       "menude": true,
+       "sira": 4,
+       "alt": []
+      },
+      {
+       "slug": "kopek-mama-su-kabi",
+       "ad": "Köpek Mama ve Su Kabı",
+       "seviye": 3,
+       "kisa": "Mama kapları, yavaş yeme kapları ve su kapları",
+       "simge": "mama-kabi",
+       "menude": true,
+       "sira": 5,
+       "alt": []
+      },
+      {
+       "slug": "kopek-bakim",
+       "ad": "Köpek Tüy ve Tırnak Bakımı",
+       "seviye": 3,
+       "kisa": "Tarak, fırça, şampuan ve tırnak makası",
+       "simge": "bakim",
+       "menude": true,
+       "sira": 6,
+       "alt": []
+      },
+      {
+       "slug": "kopek-tuvalet",
+       "ad": "Çiş Pedi ve Dışkı Torbası",
+       "seviye": 3,
+       "kisa": "Tuvalet eğitimi pedi, dışkı torbası ve temizlik",
+       "simge": "tuvalet",
+       "menude": true,
+       "sira": 7,
+       "alt": []
+      },
+      {
+       "slug": "kopek-egitim",
+       "ad": "Köpek Eğitim Ürünleri",
+       "seviye": 3,
+       "kisa": "Klikır, ödül çantası ve eğitim kayışı",
+       "simge": "egitim",
+       "menude": true,
+       "sira": 8,
+       "alt": []
+      },
+      {
+       "slug": "kopek-giyim",
+       "ad": "Köpek Kıyafeti",
+       "seviye": 3,
+       "kisa": "Yağmurluk, mont ve patik",
+       "simge": "giyim",
+       "menude": true,
+       "sira": 9,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kopek-vitamin-ek-besin",
+     "ad": "Köpek Vitamin ve Ek Besinleri",
+     "seviye": 2,
+     "kisa": "Vitamin, mineral, eklem ve tüy destekleri",
+     "simge": "saglik",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "kus",
+   "ad": "Kuş Ürünleri",
+   "seviye": 1,
+   "kisa": "Yem, kafes, vitamin ve kafes aksesuarları",
+   "simge": "kus",
+   "menude": true,
+   "sira": 3,
+   "alt": [
+    {
+     "slug": "kus-yemi",
+     "ad": "Kuş Yemi",
+     "seviye": 2,
+     "kisa": "Muhabbet kuşu, kanarya ve papağan yemleri",
+     "simge": "mama",
+     "menude": true,
+     "sira": 1,
+     "alt": [
+      {
+       "slug": "muhabbet-kusu-yemi",
+       "ad": "Muhabbet Kuşu Yemi",
+       "seviye": 3,
+       "kisa": "Darı ve kanarya otu ağırlıklı karışımlar",
+       "simge": "mama",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "kanarya-yemi",
+       "ad": "Kanarya Yemi",
+       "seviye": 3,
+       "kisa": "Kanarya otu ve kolza ağırlıklı karışımlar",
+       "simge": "mama",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "papagan-yemi",
+       "ad": "Papağan ve Paraket Yemi",
+       "seviye": 3,
+       "kisa": "Orta ve iri papağanlar için karışım ve pelet",
+       "simge": "mama",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kus-kraker",
+     "ad": "Kuş Krakeri ve Ödül",
+     "seviye": 2,
+     "kisa": "Ballı kraker, darı başağı ve ödüller",
+     "simge": "odul",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "kus-vitamin",
+     "ad": "Kuş Vitamini ve Mineral",
+     "seviye": 2,
+     "kisa": "Vitamin, mineral blok ve sepya kemiği",
+     "simge": "saglik",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "kus-kafesi",
+     "ad": "Kuş Kafesi",
+     "seviye": 2,
+     "kisa": "Muhabbet, kanarya ve papağan kafesleri",
+     "simge": "kafes",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    },
+    {
+     "slug": "kus-kafes-aksesuar",
+     "ad": "Kafes Aksesuarları",
+     "seviye": 2,
+     "kisa": "Tünek, yemlik, suluk ve banyo küveti",
+     "simge": "kafes",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    },
+    {
+     "slug": "kus-oyuncak",
+     "ad": "Kuş Oyuncakları",
+     "seviye": 2,
+     "kisa": "Ayna, salıncak, merdiven ve çan",
+     "simge": "oyuncak",
+     "menude": true,
+     "sira": 6,
+     "alt": []
+    },
+    {
+     "slug": "kus-kumu",
+     "ad": "Kafes Kumu ve Taban",
+     "seviye": 2,
+     "kisa": "Kafes kumu ve taban kâğıdı",
+     "simge": "kum",
+     "menude": true,
+     "sira": 7,
+     "alt": []
+    },
+    {
+     "slug": "kus-yuvasi",
+     "ad": "Kuş Yuvası ve Kuluçka",
+     "seviye": 2,
+     "kisa": "Yuva, yuvalık ve yuva malzemesi",
+     "simge": "yatak",
+     "menude": true,
+     "sira": 8,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "akvaryum",
+   "ad": "Akvaryum ve Balık Ürünleri",
+   "seviye": 1,
+   "kisa": "Akvaryum, filtre, ısıtıcı, yem ve su düzenleyiciler",
+   "simge": "balik",
+   "menude": true,
+   "sira": 4,
+   "alt": [
+    {
+     "slug": "balik-yemi",
+     "ad": "Balık Yemi",
+     "seviye": 2,
+     "kisa": "Pul, granül, tablet ve dondurulmuş yemler",
+     "simge": "mama",
+     "menude": true,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-tanki",
+     "ad": "Akvaryum ve Fanus",
+     "seviye": 2,
+     "kisa": "Cam akvaryumlar ve hazır akvaryum setleri",
+     "simge": "akvaryum",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-filtre",
+     "ad": "Filtre ve Hava Motoru",
+     "seviye": 2,
+     "kisa": "İç, dış ve askı filtreler, hava motorları",
+     "simge": "filtre",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-isitici",
+     "ad": "Isıtıcı ve Termometre",
+     "seviye": 2,
+     "kisa": "Termostatlı ısıtıcılar ve termometreler",
+     "simge": "isitici",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-aydinlatma",
+     "ad": "Akvaryum Aydınlatma",
+     "seviye": 2,
+     "kisa": "LED aydınlatma ve zamanlayıcılar",
+     "simge": "isik",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-su-duzenleyici",
+     "ad": "Su Düzenleyici ve Test",
+     "seviye": 2,
+     "kisa": "Klor giderici, bakteri kültürü ve su testleri",
+     "simge": "su",
+     "menude": true,
+     "sira": 6,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-dekor",
+     "ad": "Dekor, Kum ve Çakıl",
+     "seviye": 2,
+     "kisa": "Akvaryum kumu, çakıl, kök ve süs eşyaları",
+     "simge": "dekor",
+     "menude": true,
+     "sira": 7,
+     "alt": []
+    },
+    {
+     "slug": "akvaryum-bakim",
+     "ad": "Akvaryum Bakım Ekipmanı",
+     "seviye": 2,
+     "kisa": "Sifon, kepçe ve cam sileceği",
+     "simge": "bakim",
+     "menude": true,
+     "sira": 8,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "kemirgen",
+   "ad": "Kemirgen ve Küçük Hayvan Ürünleri",
+   "seviye": 1,
+   "kisa": "Tavşan, ginepig ve hamster ürünleri",
+   "simge": "kemirgen",
+   "menude": true,
+   "sira": 5,
+   "alt": [
+    {
+     "slug": "kemirgen-yemi",
+     "ad": "Kemirgen Yemi",
+     "seviye": 2,
+     "kisa": "Tavşan, ginepig ve hamster yemleri",
+     "simge": "mama",
+     "menude": true,
+     "sira": 1,
+     "alt": [
+      {
+       "slug": "tavsan-yemi",
+       "ad": "Tavşan Yemi",
+       "seviye": 3,
+       "kisa": "Lif oranı yüksek tavşan peletleri",
+       "simge": "mama",
+       "menude": true,
+       "sira": 1,
+       "alt": []
+      },
+      {
+       "slug": "ginepig-yemi",
+       "ad": "Ginepig Yemi",
+       "seviye": 3,
+       "kisa": "C vitamini eklenmiş ginepig peletleri",
+       "simge": "mama",
+       "menude": true,
+       "sira": 2,
+       "alt": []
+      },
+      {
+       "slug": "hamster-yemi",
+       "ad": "Hamster Yemi",
+       "seviye": 3,
+       "kisa": "Hamster ve gerbil karışımları",
+       "simge": "mama",
+       "menude": true,
+       "sira": 3,
+       "alt": []
+      }
+     ]
+    },
+    {
+     "slug": "kuru-ot",
+     "ad": "Kuru Ot ve Saman",
+     "seviye": 2,
+     "kisa": "Çayır otu ve yonca",
+     "simge": "ot",
+     "menude": true,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "kemirgen-odul",
+     "ad": "Ödül ve Kemirme",
+     "seviye": 2,
+     "kisa": "Ödül çubukları, kemirme taşı ve ahşap",
+     "simge": "odul",
+     "menude": true,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "kemirgen-kafes",
+     "ad": "Kemirgen Kafesi",
+     "seviye": 2,
+     "kisa": "Tavşan, ginepig ve hamster kafesleri",
+     "simge": "kafes",
+     "menude": true,
+     "sira": 4,
+     "alt": []
+    },
+    {
+     "slug": "kemirgen-talas",
+     "ad": "Talaş ve Taban Malzemesi",
+     "seviye": 2,
+     "kisa": "Talaş, kâğıt ve pelet taban malzemeleri",
+     "simge": "talas",
+     "menude": true,
+     "sira": 5,
+     "alt": []
+    },
+    {
+     "slug": "kemirgen-aksesuar",
+     "ad": "Kemirgen Aksesuarları",
+     "seviye": 2,
+     "kisa": "Suluk, yemlik, yuva ve koşu çarkı",
+     "simge": "kafes",
+     "menude": true,
+     "sira": 6,
+     "alt": []
+    }
+   ]
+  },
+  {
+   "slug": "surungen",
+   "ad": "Sürüngen Ürünleri",
+   "seviye": 1,
+   "kisa": "Teraryum, ısıtma, UVB aydınlatma ve kaplumbağa yemi",
+   "simge": "surungen",
+   "menude": false,
+   "sira": 6,
+   "alt": [
+    {
+     "slug": "kaplumbaga-yemi",
+     "ad": "Kaplumbağa Yemi",
+     "seviye": 2,
+     "kisa": "Su ve kara kaplumbağası yemleri",
+     "simge": "mama",
+     "menude": false,
+     "sira": 1,
+     "alt": []
+    },
+    {
+     "slug": "teraryum",
+     "ad": "Teraryum ve Kaplumbağa Havuzu",
+     "seviye": 2,
+     "kisa": "Cam teraryumlar ve kaplumbağa havuzları",
+     "simge": "akvaryum",
+     "menude": false,
+     "sira": 2,
+     "alt": []
+    },
+    {
+     "slug": "surungen-isitma",
+     "ad": "Isıtma ve UVB Aydınlatma",
+     "seviye": 2,
+     "kisa": "Isıtıcı lamba, UVB lamba ve termostat",
+     "simge": "isik",
+     "menude": false,
+     "sira": 3,
+     "alt": []
+    },
+    {
+     "slug": "surungen-taban",
+     "ad": "Teraryum Tabanı ve Dekor",
+     "seviye": 2,
+     "kisa": "Taban malzemesi, saklanma yeri ve dekor",
+     "simge": "dekor",
+     "menude": false,
+     "sira": 4,
+     "alt": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,736 @@
+{
+ "surum": 1,
+ "aciklama": "Örnek ürünler (yedek). Fiyatlar örnek TL tutarıdır; marka yoktur. ornek=true kayıtlar yayına alınmadan önce düzenlenmelidir. eski = indirimden önceki fiyat (yoksa null). foto_anahtar = veri/petshop/foto altındaki görsel anahtarı.",
+ "urunler": [
+  {
+   "slug": "tavuklu-yetiskin-kedi-mamasi-15-kg",
+   "ad": "Tavuklu Yetişkin Kedi Maması 15 kg",
+   "kategori": "yetiskin-kedi-mamasi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-mamasi",
+    "yetiskin-kedi-mamasi"
+   ],
+   "kisa": "Bir yaş üstü kediler için tavuklu, tam ve dengeli kuru mama.",
+   "fiyat": 2450,
+   "eski": 2750,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-kuru-mama"
+  },
+  {
+   "slug": "somonlu-kisirlastirilmis-kedi-mamasi-1-5-kg",
+   "ad": "Somonlu Kısırlaştırılmış Kedi Maması 1,5 kg",
+   "kategori": "kisirlastirilmis-kedi-mamasi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-mamasi",
+    "kisirlastirilmis-kedi-mamasi"
+   ],
+   "kisa": "Kısırlaştırılmış yetişkin kediler için enerji yoğunluğu düşürülmüş kuru mama.",
+   "fiyat": 520,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-kisir-mama"
+  },
+  {
+   "slug": "tavuklu-yavru-kedi-mamasi-2-kg",
+   "ad": "Tavuklu Yavru Kedi Maması 2 kg",
+   "kategori": "yavru-kedi-mamasi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-mamasi",
+    "yavru-kedi-mamasi"
+   ],
+   "kisa": "Sütten kesilmiş, 12 aya kadar yavru kediler için küçük taneli kuru mama.",
+   "fiyat": 640,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-yavru-kedi-mama"
+  },
+  {
+   "slug": "ton-balikli-kedi-konserve-mamasi-400-g",
+   "ad": "Ton Balıklı Kedi Konserve Maması 400 g",
+   "kategori": "kedi-konserve-mamasi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-konserve-mamasi"
+   ],
+   "kisa": "Yetişkin kediler için ton balıklı yaş mama; açıldıktan sonra buzdolabında saklanır.",
+   "fiyat": 85,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-konserve"
+  },
+  {
+   "slug": "jole-icinde-tavuklu-kedi-yas-mamasi-85-g",
+   "ad": "Jöle İçinde Tavuklu Kedi Yaş Maması 85 g",
+   "kategori": "kedi-konserve-mamasi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-konserve-mamasi"
+   ],
+   "kisa": "Tek öğünlük pouch ambalajda, jöle içinde tavuk parçalı yaş mama.",
+   "fiyat": 32,
+   "eski": 38,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-pouch"
+  },
+  {
+   "slug": "tavuklu-sivi-kedi-odulu-4x15-g",
+   "ad": "Tavuklu Sıvı Kedi Ödülü 4 x 15 g",
+   "kategori": "kedi-odul-mamasi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-odul-mamasi"
+   ],
+   "kisa": "Elden ya da kaba sıkılarak verilen, tamamlayıcı sıvı ödül maması.",
+   "fiyat": 95,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-sivi-odul"
+  },
+  {
+   "slug": "kokusuz-bentonit-kedi-kumu-10-l",
+   "ad": "Kokusuz Topaklanan Bentonit Kedi Kumu 10 L",
+   "kategori": "bentonit-kedi-kumu",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-kumu",
+    "bentonit-kedi-kumu"
+   ],
+   "kisa": "Islandığında topaklanan, parfüm içermeyen kil esaslı kedi kumu.",
+   "fiyat": 210,
+   "eski": 245,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-kumu-bentonit"
+  },
+  {
+   "slug": "silika-kedi-kumu-3-8-l",
+   "ad": "Silika Kedi Kumu 3,8 L",
+   "kategori": "silika-kedi-kumu",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-kumu",
+    "silika-kedi-kumu"
+   ],
+   "kisa": "Nemi gözenekli yapısında tutan, topaklanmayan kristal kum.",
+   "fiyat": 230,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-kumu-silika"
+  },
+  {
+   "slug": "kokusuz-kedi-kumu-koku-giderici-500-g",
+   "ad": "Kokusuz Kedi Kumu Koku Giderici 500 g",
+   "kategori": "kedi-kumu-koku-giderici",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-kumu",
+    "kedi-kumu-koku-giderici"
+   ],
+   "kisa": "Kum kabına serpilerek kullanılan, parfümsüz toz koku giderici.",
+   "fiyat": 140,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kum-koku-giderici"
+  },
+  {
+   "slug": "kapakli-kedi-tuvaleti-kurek-seti",
+   "ad": "Kapaklı Kedi Tuvaleti ve Kürek Seti",
+   "kategori": "kedi-tuvaleti",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-aksesuarlari",
+    "kedi-tuvaleti"
+   ],
+   "kisa": "Kapaklı, sallanır kapılı kum kabı ve kum küreği.",
+   "fiyat": 690,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-tuvaleti"
+  },
+  {
+   "slug": "sisal-ipli-uc-katli-kedi-agaci-90-cm",
+   "ad": "Sisal İpli Üç Katlı Kedi Ağacı 90 cm",
+   "kategori": "kedi-tirmalama",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-aksesuarlari",
+    "kedi-tirmalama"
+   ],
+   "kisa": "Sisal ip sarılı direkleri, iki platformu ve yuvası olan tırmalama ağacı.",
+   "fiyat": 1450,
+   "eski": 1690,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-agaci"
+  },
+  {
+   "slug": "tuylu-kedi-oltasi",
+   "ad": "Tüylü Kedi Oltası",
+   "kategori": "kedi-oyuncak",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-aksesuarlari",
+    "kedi-oyuncak"
+   ],
+   "kisa": "Ucunda tüy bulunan, birlikte oynamak için çubuklu oyuncak; gözetim altında kullanılır.",
+   "fiyat": 85,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-olta"
+  },
+  {
+   "slug": "ustten-acilir-kedi-tasima-kafesi",
+   "ad": "Üstten Açılır Kedi Taşıma Kafesi",
+   "kategori": "kedi-tasima",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-aksesuarlari",
+    "kedi-tasima"
+   ],
+   "kisa": "Önden ve üstten açılan kapılı, havalandırmalı sert taşıma kafesi.",
+   "fiyat": 720,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-tasima"
+  },
+  {
+   "slug": "malt-kedi-macunu-100-g",
+   "ad": "Malt Kedi Macunu 100 g",
+   "kategori": "kedi-macunu",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-vitamin-ek-besin",
+    "kedi-macunu"
+   ],
+   "kisa": "Yutulan tüylerin atılmasına yardımcı olmak amacıyla verilen malt macunu.",
+   "fiyat": 210,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-macunu"
+  },
+  {
+   "slug": "kedi-cimi-ekim-seti",
+   "ad": "Kedi Çimi Ekim Seti",
+   "kategori": "kedi-cimi",
+   "kategori_yolu": [
+    "kedi",
+    "kedi-vitamin-ek-besin",
+    "kedi-cimi"
+   ],
+   "kisa": "Kabı ve tohumuyla birlikte, evde filizlendirilen kedi çimi seti.",
+   "fiyat": 65,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kedi-cimi"
+  },
+  {
+   "slug": "kuzulu-yetiskin-kopek-mamasi-15-kg",
+   "ad": "Kuzulu Yetişkin Köpek Maması 15 kg",
+   "kategori": "yetiskin-kopek-mamasi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-mamasi",
+    "yetiskin-kopek-mamasi"
+   ],
+   "kisa": "Yetişkin köpekler için kuzu etli, tam ve dengeli kuru mama.",
+   "fiyat": 2350,
+   "eski": 2600,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-kuru-mama"
+  },
+  {
+   "slug": "tavuklu-yavru-kopek-mamasi-3-kg",
+   "ad": "Tavuklu Yavru Köpek Maması 3 kg",
+   "kategori": "yavru-kopek-mamasi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-mamasi",
+    "yavru-kopek-mamasi"
+   ],
+   "kisa": "Büyüme dönemindeki yavru köpekler için tavuklu kuru mama.",
+   "fiyat": 780,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-yavru-kopek-mama"
+  },
+  {
+   "slug": "kucuk-irk-yetiskin-kopek-mamasi-1-5-kg",
+   "ad": "Küçük Irk Yetişkin Köpek Maması 1,5 kg",
+   "kategori": "kucuk-irk-kopek-mamasi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-mamasi",
+    "kucuk-irk-kopek-mamasi"
+   ],
+   "kisa": "Küçük ırk yetişkin köpekler için küçük taneli kuru mama.",
+   "fiyat": 450,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kucuk-irk-kopek-mama"
+  },
+  {
+   "slug": "biftekli-kopek-konserve-mamasi-400-g",
+   "ad": "Biftekli Köpek Konserve Maması 400 g",
+   "kategori": "kopek-konserve-mamasi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-konserve-mamasi"
+   ],
+   "kisa": "Yetişkin köpekler için biftekli yaş mama; tek başına ya da kuru mamayla verilir.",
+   "fiyat": 90,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-konserve"
+  },
+  {
+   "slug": "kurutulmus-tavuk-gogsu-kopek-odulu-100-g",
+   "ad": "Kurutulmuş Tavuk Göğsü Köpek Ödülü 100 g",
+   "kategori": "kopek-odul-mamasi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-odul-mamasi"
+   ],
+   "kisa": "Eğitimde ödül olarak verilen kurutulmuş tavuk göğsü dilimleri.",
+   "fiyat": 135,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-odul"
+  },
+  {
+   "slug": "dis-bakim-cigneme-cubugu-7-adet",
+   "ad": "Diş Bakım Çiğneme Çubuğu 7 Adet",
+   "kategori": "kopek-odul-mamasi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-odul-mamasi"
+   ],
+   "kisa": "Çiğneme yoluyla diş yüzeyindeki birikintiyi azaltmaya yardımcı çubuklar.",
+   "fiyat": 120,
+   "eski": 140,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-dis-cubugu"
+  },
+  {
+   "slug": "ayarlanabilir-kopek-gogus-tasmasi-m",
+   "ad": "Ayarlanabilir Köpek Göğüs Tasması M",
+   "kategori": "kopek-tasma",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-aksesuarlari",
+    "kopek-tasma"
+   ],
+   "kisa": "Göğüs ve boyun çevresi ayarlanabilen, sırttan bağlantılı göğüs tasması.",
+   "fiyat": 320,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-gogus-tasmasi"
+  },
+  {
+   "slug": "otomatik-uzayan-gezdirme-kayisi-5-m",
+   "ad": "Otomatik Uzayan Gezdirme Kayışı 5 m",
+   "kategori": "kopek-tasma",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-aksesuarlari",
+    "kopek-tasma"
+   ],
+   "kisa": "Kilitlenebilir, 5 metreye kadar uzayan gezdirme kayışı.",
+   "fiyat": 390,
+   "eski": 450,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-gezdirme"
+  },
+  {
+   "slug": "yikanabilir-kilifli-kopek-yatagi-l",
+   "ad": "Yıkanabilir Kılıflı Köpek Yatağı L",
+   "kategori": "kopek-yatak",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-aksesuarlari",
+    "kopek-yatak"
+   ],
+   "kisa": "Fermuarlı, çıkarılıp yıkanabilen kılıflı kenarlı köpek yatağı.",
+   "fiyat": 890,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-yatagi"
+  },
+  {
+   "slug": "kaucuk-odul-hazneli-kopek-oyuncagi",
+   "ad": "Kauçuk Ödül Hazneli Köpek Oyuncağı",
+   "kategori": "kopek-oyuncak",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-aksesuarlari",
+    "kopek-oyuncak"
+   ],
+   "kisa": "İçine ödül konabilen, çiğnemeye dayanıklı kauçuk oyuncak.",
+   "fiyat": 210,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-oyuncak"
+  },
+  {
+   "slug": "celik-kaymaz-tabanli-mama-kabi-750-ml",
+   "ad": "Çelik Kaymaz Tabanlı Mama Kabı 750 ml",
+   "kategori": "kopek-mama-su-kabi",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-aksesuarlari",
+    "kopek-mama-su-kabi"
+   ],
+   "kisa": "Paslanmaz çelik, altı kaymaz kauçuklu mama ve su kabı.",
+   "fiyat": 150,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kopek-mama-kabi"
+  },
+  {
+   "slug": "kopek-cis-egitim-pedi-60x60-30-adet",
+   "ad": "Köpek Çiş Eğitim Pedi 60 x 60 cm 30 Adet",
+   "kategori": "kopek-tuvalet",
+   "kategori_yolu": [
+    "kopek",
+    "kopek-aksesuarlari",
+    "kopek-tuvalet"
+   ],
+   "kisa": "Sıvıyı emen, altı sızdırmaz tuvalet eğitimi pedi.",
+   "fiyat": 290,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-cis-pedi"
+  },
+  {
+   "slug": "muhabbet-kusu-yemi-1-kg",
+   "ad": "Muhabbet Kuşu Yemi 1 kg",
+   "kategori": "muhabbet-kusu-yemi",
+   "kategori_yolu": [
+    "kus",
+    "kus-yemi",
+    "muhabbet-kusu-yemi"
+   ],
+   "kisa": "Darı ve kanarya otu tohumu ağırlıklı muhabbet kuşu karışımı.",
+   "fiyat": 95,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-muhabbet-yemi"
+  },
+  {
+   "slug": "kanarya-yemi-1-kg",
+   "ad": "Kanarya Yemi 1 kg",
+   "kategori": "kanarya-yemi",
+   "kategori_yolu": [
+    "kus",
+    "kus-yemi",
+    "kanarya-yemi"
+   ],
+   "kisa": "Kanarya otu, kolza ve keten tohumu içeren kanarya karışımı.",
+   "fiyat": 110,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kanarya-yemi"
+  },
+  {
+   "slug": "balli-kus-krakeri-2-adet",
+   "ad": "Ballı Kuş Krakeri 2 Adet",
+   "kategori": "kus-kraker",
+   "kategori_yolu": [
+    "kus",
+    "kus-kraker"
+   ],
+   "kisa": "Kafese asılarak verilen ballı tohum krakeri; ara sıra ödül olarak kullanılır.",
+   "fiyat": 70,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kus-kraker"
+  },
+  {
+   "slug": "sepya-kemigi-2-adet",
+   "ad": "Sepya Kemiği 2 Adet",
+   "kategori": "kus-vitamin",
+   "kategori_yolu": [
+    "kus",
+    "kus-vitamin"
+   ],
+   "kisa": "Kalsiyum kaynağı olarak kafese takılan mürekkep balığı kemiği.",
+   "fiyat": 55,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-sepya"
+  },
+  {
+   "slug": "muhabbet-kusu-kafesi-50-cm",
+   "ad": "Muhabbet Kuşu Kafesi 50 cm",
+   "kategori": "kus-kafesi",
+   "kategori_yolu": [
+    "kus",
+    "kus-kafesi"
+   ],
+   "kisa": "Tünek, yemlik ve suluk içeren, çekmeceli tabanlı kuş kafesi.",
+   "fiyat": 850,
+   "eski": 950,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kus-kafesi"
+  },
+  {
+   "slug": "dogal-ahsap-tunek-seti",
+   "ad": "Doğal Ahşap Tünek Seti",
+   "kategori": "kus-kafes-aksesuar",
+   "kategori_yolu": [
+    "kus",
+    "kus-kafes-aksesuar"
+   ],
+   "kisa": "Farklı kalınlıklarda, kafese vidalanan doğal dal tünekler.",
+   "fiyat": 120,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kus-tunek"
+  },
+  {
+   "slug": "filtreli-led-akvaryum-seti-60-l",
+   "ad": "Filtreli ve LED Aydınlatmalı Akvaryum Seti 60 L",
+   "kategori": "akvaryum-tanki",
+   "kategori_yolu": [
+    "akvaryum",
+    "akvaryum-tanki"
+   ],
+   "kisa": "Kapak, LED aydınlatma ve iç filtre içeren 60 litrelik cam akvaryum seti.",
+   "fiyat": 2900,
+   "eski": 3250,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-akvaryum-seti"
+  },
+  {
+   "slug": "aski-filtre-400-l-sa",
+   "ad": "Askı Filtre 400 L/sa",
+   "kategori": "akvaryum-filtre",
+   "kategori_yolu": [
+    "akvaryum",
+    "akvaryum-filtre"
+   ],
+   "kisa": "Akvaryum kenarına asılan, süngerli ve değiştirilebilir kartuşlu filtre.",
+   "fiyat": 620,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-akvaryum-filtre"
+  },
+  {
+   "slug": "termostatli-akvaryum-isiticisi-100-w",
+   "ad": "Termostatlı Akvaryum Isıtıcı 100 W",
+   "kategori": "akvaryum-isitici",
+   "kategori_yolu": [
+    "akvaryum",
+    "akvaryum-isitici"
+   ],
+   "kisa": "Sıcaklığı ayarlanabilen, suya tamamen daldırılabilen cam ısıtıcı.",
+   "fiyat": 420,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-akvaryum-isitici"
+  },
+  {
+   "slug": "tropikal-balik-pul-yemi-250-ml",
+   "ad": "Tropikal Balık Pul Yemi 250 ml",
+   "kategori": "balik-yemi",
+   "kategori_yolu": [
+    "akvaryum",
+    "balik-yemi"
+   ],
+   "kisa": "Yüzeyden beslenen tropikal balıklar için pul yem.",
+   "fiyat": 115,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-balik-yemi"
+  },
+  {
+   "slug": "akvaryum-su-duzenleyici-250-ml",
+   "ad": "Akvaryum Su Düzenleyici 250 ml",
+   "kategori": "akvaryum-su-duzenleyici",
+   "kategori_yolu": [
+    "akvaryum",
+    "akvaryum-su-duzenleyici"
+   ],
+   "kisa": "Musluk suyundaki klor ve kloramini gideren su düzenleyici.",
+   "fiyat": 160,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-su-duzenleyici"
+  },
+  {
+   "slug": "dogal-akvaryum-cakili-5-kg",
+   "ad": "Doğal Akvaryum Çakılı 5 kg",
+   "kategori": "akvaryum-dekor",
+   "kategori_yolu": [
+    "akvaryum",
+    "akvaryum-dekor"
+   ],
+   "kisa": "Akvaryum tabanı için yıkanarak kullanılan doğal renkli çakıl.",
+   "fiyat": 180,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-akvaryum-cakil"
+  },
+  {
+   "slug": "yetiskin-tavsan-yemi-1-kg",
+   "ad": "Yetişkin Tavşan Yemi 1 kg",
+   "kategori": "tavsan-yemi",
+   "kategori_yolu": [
+    "kemirgen",
+    "kemirgen-yemi",
+    "tavsan-yemi"
+   ],
+   "kisa": "Kuru ota ek olarak verilen, lif oranı yüksek tavşan peleti.",
+   "fiyat": 160,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-tavsan-yemi"
+  },
+  {
+   "slug": "c-vitaminli-ginepig-yemi-1-kg",
+   "ad": "C Vitaminli Ginepig Yemi 1 kg",
+   "kategori": "ginepig-yemi",
+   "kategori_yolu": [
+    "kemirgen",
+    "kemirgen-yemi",
+    "ginepig-yemi"
+   ],
+   "kisa": "C vitamini eklenmiş ginepig peleti; kuru ot ve taze sebzeyle birlikte verilir.",
+   "fiyat": 175,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-ginepig-yemi"
+  },
+  {
+   "slug": "cayir-otu-timothy-1-kg",
+   "ad": "Çayır Otu (Timothy) 1 kg",
+   "kategori": "kuru-ot",
+   "kategori_yolu": [
+    "kemirgen",
+    "kuru-ot"
+   ],
+   "kisa": "Tavşan ve ginepig beslenmesinin temelini oluşturan kurutulmuş çayır otu.",
+   "fiyat": 140,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kuru-ot"
+  },
+  {
+   "slug": "tozsuz-kemirgen-talasi-15-l",
+   "ad": "Tozsuz Kemirgen Talaşı 15 L",
+   "kategori": "kemirgen-talas",
+   "kategori_yolu": [
+    "kemirgen",
+    "kemirgen-talas"
+   ],
+   "kisa": "Tozu alınmış, kokusuz kafes taban talaşı.",
+   "fiyat": 150,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kemirgen-talasi"
+  },
+  {
+   "slug": "hamster-kafesi-60-cm",
+   "ad": "Hamster Kafesi 60 cm",
+   "kategori": "kemirgen-kafes",
+   "kategori_yolu": [
+    "kemirgen",
+    "kemirgen-kafes"
+   ],
+   "kisa": "Düz plastik tabanlı, çark, suluk ve yuva içeren hamster kafesi.",
+   "fiyat": 1150,
+   "eski": 1290,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-hamster-kafesi"
+  },
+  {
+   "slug": "sessiz-hamster-kosu-carki-21-cm",
+   "ad": "Sessiz Hamster Koşu Çarkı 21 cm",
+   "kategori": "kemirgen-aksesuar",
+   "kategori_yolu": [
+    "kemirgen",
+    "kemirgen-aksesuar"
+   ],
+   "kisa": "Tam zeminli, rulmanlı koşu çarkı.",
+   "fiyat": 220,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-hamster-carki"
+  },
+  {
+   "slug": "su-kaplumbagasi-yemi-250-ml",
+   "ad": "Su Kaplumbağası Yemi 250 ml",
+   "kategori": "kaplumbaga-yemi",
+   "kategori_yolu": [
+    "surungen",
+    "kaplumbaga-yemi"
+   ],
+   "kisa": "Su kaplumbağaları için suyun yüzeyinde kalan çubuk yem.",
+   "fiyat": 110,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-kaplumbaga-yemi"
+  },
+  {
+   "slug": "uvb-surungen-lambasi",
+   "ad": "UVB Sürüngen Lambası",
+   "kategori": "surungen-isitma",
+   "kategori_yolu": [
+    "surungen",
+    "surungen-isitma"
+   ],
+   "kisa": "Gündüz aktif sürüngenler için UVB ışığı veren lamba; üreticinin önerdiği sürede değiştirilir.",
+   "fiyat": 560,
+   "eski": null,
+   "gorsel": null,
+   "ornek": true,
+   "foto_anahtar": "urun-uvb-lamba"
+  }
+ ]
+}
