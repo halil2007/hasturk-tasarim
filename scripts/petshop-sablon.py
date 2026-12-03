@@ -450,7 +450,17 @@ def arama_ekle(h):
     h = h.replace('</head>', es + '</head>', 1)
     return h.replace('</body>', blok + '</body>', 1) if 'class="ara-ac"' in h else h
 
+# yasal metinlerde (ortak hat) tohum/toprağa özgü örnekler: pet shop karşılıkları. Mağaza yasal metni kendi gözden geçirmelidir.
+YASAL = [(' (canlı bitki ve fideler bu kapsamdadır)', ''),
+         ('(ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler)', '(ambalajı açılmış kedi kumu ve benzeri dökme ürünler)'),
+         ('Tohum paketlerinin iade edilebilmesi için ambalajlarının', 'Mama, ödül maması ve kumun iade edilebilmesi için ambalajlarının'),
+         ('Çabuk bozulma tehlikesi olan canlı bitki ve fideler, ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler ile ambalajı açılmış tohum paketleri gibi',
+          'Çabuk bozulma tehlikesi olan ürünler, ambalajı açılmış kedi kumu ve benzeri dökme ürünler ile ambalajı açılmış mama ve ödül maması gibi'),
+         ('yeni ürün ve ekim hatırlatması gibi', 'yeni ürün ve bakım önerileri gibi')]
 def donustur(h, f):
+    for _a, _b in YASAL: h = h.replace(_a, _b)
+    h = h.replace("markasının Firma Adı'teki ürünleri.", 'markasının ürünleri.')
+    if f == 'kategori': h = re.sub(r'<title>[^<]*</title>', '<title>Ürünler | ' + AD_YER + '</title>', h, count=1)
     # yazı tipi: başlıklar yuvarlak hatlı Nunito, gövde Inter
     h = h.replace('family=Fraunces:opsz,wght@9..144,600;9..144,700&', 'family=Nunito:wght@700;800;900&').replace('Fraunces, Georgia, serif', BF)
     h = re.sub(r'<img[^>]*src="/tohumexpress-foto/ip-logo\.webp"[^>]*>', LOGO, h)
