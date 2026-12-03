@@ -158,6 +158,21 @@ for it in urunler:
         cid = aid
     it['c'] = [cid]
 
+# Üçüncü seviye: Topraklar › Toprak Düzenleyiciler ve Katkı Maddeleri › Cocopeat, Torf, Perlit … (HasTürk sitesindeki yapı).
+# Bir ürün birden çok alt kategoride olabilir (ör. bitki yetiştirme seti hem Cocopeat hem Perlit).
+TDA = json.load(open(K + 'veri/tohumexpress/toprak-duzenleyici-alt.json', encoding='utf-8'))
+_ust = 'te-toprak-' + slugla(TDA['ust'])
+if _ust not in by_id: kat(_ust, TDA['ust'], 'toprak&alt=' + _q(TDA['ust']), 'te-toprak')
+_by_s = {it['s']: it for it in urunler}
+for _ad, _L in TDA['alt'].items():
+    _aid = _ust + '-' + slugla(_ad)
+    for _s in _L:
+        if _s not in _by_s: continue
+        if _aid not in by_id: kat(_aid, _ad, 'toprak&alt=' + _q(TDA['ust']), _ust)
+        it = _by_s[_s]
+        it['c'] = [c for c in it['c'] if c != _ust]  # üst başlık yerine alt kategorisi
+        if _aid not in it['c']: it['c'].append(_aid)
+
 # Sayılar (alt kategoriler dahil, her ürün bir kez) ve eksik kapak görselleri (stoktaki ilk ürün)
 def zincir(cid):
     while cid:
@@ -171,7 +186,7 @@ for it in urunler:
 for c in cats:
     if not c['img']:
         alts = {c['id']} | {x['id'] for x in cats if c['id'] in zincir(x['id'])}
-        aday = [it for it in urunler if it['c'][0] in alts and it['img']]
+        aday = [it for it in urunler if any(x in alts for x in it['c']) and it['img']]
         aday.sort(key=lambda it: (not it['st'], 'solucan' not in it['s']))   # gübre: solucan gübresi görseli
         c['img'] = aday[0]['img'] if aday else ''
 cats = [c for c in cats if c['k'] > 0]
