@@ -64,6 +64,7 @@
 .ipa-ss .km{color:#3a4656;line-height:1.7;font-size:15.5px}.ipa-ss .km h2,.ipa-ss .km h3{font-size:19px;color:var(--g-dd);margin:20px 0 6px}
 .ipa-ss .km table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.ipa-ss .km th,.ipa-ss .km td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.ipa-ss .km th{background:var(--g-s)}
 @media (max-width:1000px){.ipa-hero .wrap{grid-template-columns:1fr;gap:26px;padding-top:30px;padding-bottom:34px;min-height:0}.ipa-k,.ipa-u .rail{grid-template-columns:repeat(2,1fr)}.ipa-s,.ipa-yl{grid-template-columns:1fr}.ipa-ss{grid-template-columns:1fr;gap:10px}.ipa-g .wrap{grid-template-columns:1fr 1fr}.ipa-g div.i:nth-child(2){border-right:0}.ipa-g div.i{border-bottom:1px solid var(--line)}}
+@media (min-width:561px) and (max-width:1000px){.ipa-u .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:0}.ipa-u .rail .card{flex:none;min-width:0}}
 .ipa-ss>div{min-width:0}.ipa-ss .km{overflow-wrap:break-word}
 @media (max-width:700px){.ipa-ss .km table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13px}.ipa-ss .km th,.ipa-ss .km td{min-width:110px}.ipa-ss .km{font-size:15px}}
 @media (max-width:560px){.ipa section{padding:40px 0}.ipa-hero .gv{padding:16px 10px 12px;gap:6px}.ipa-hero .gv img{height:150px}.ipa-hero .gv a:nth-child(2) img{height:128px}.ipa-hero .gv a:nth-child(3) img{height:104px}.ipa-hero .gv span{font-size:11px;padding:3px 7px}.ipa-k{gap:10px}.ipa-k .m{padding:12px}.ipa-k b{font-size:15px}.ipa-k small{display:none}.ipa-g .wrap{grid-template-columns:1fr}.ipa-g div.i{border-right:0}}
@@ -71,7 +72,7 @@
 <div class="ipa">
 <section class="ipa-hero"><div class="wrap">
  <div>
-  <span class="et">🌿 Bahçe · bağ · sera · ev</span>
+  <span class="et">Bahçe · bağ · sera · ev</span>
   <h1 class="serif">İşinize uygun <em>ilaçlama pompası</em>, tek adreste.</h1>
   <p>Manuel sırt pompaları, akülü modeller, el tipi püskürtücüler ve yedek parçalar. Her ürünün kapasitesi, güç kaynağı ve kullanım alanı sayfasında açıkça yazılı.</p>
   <div class="bt"><a class="b1" href="#pompalar">Pompaları incele →</a><a class="b2" href="#hangi">Hangi pompa bana uygun?</a></div>
@@ -96,7 +97,7 @@
 </div></section>
 
 <section class="ipa-u" id="pompalar"><div class="wrap">
- <div class="bas"><div><h2 class="serif">Çok tercih edilen pompalar</h2><p class="alt">Stokta olan, müşterilerimizin en çok seçtiği modeller.</p></div><a href="/kategori?k=pompa">Tüm pompalar →</a></div>
+ <div class="bas"><div><h2 class="serif">Çok tercih edilen pompalar</h2><p class="alt">Stokta olan modellerden bir seçki.</p></div><a href="/kategori?k=pompa">Tüm pompalar →</a></div>
  <div class="rail" id="ipCok"></div>
 </div></section>
 
@@ -114,12 +115,11 @@
  <div class="ipa-yl">__YORUMLAR__</div>
 </div></section>
 
-<section><div class="wrap ipa-ss">
+<section id="sss"><div class="wrap ipa-ss">
  <div><h2 class="serif">Sık sorulan sorular</h2><p class="alt">Bulamadığınız sorunun cevabı için bize yazabilirsiniz.</p>__SSS__</div>
  <div class="km">__BILGI__</div>
 </div></section>
 </div>
-<div hidden><div id="ataRail"></div><div id="cal"></div><div id="cats"></div><div id="chipAy"></div><div id="chipList"></div><div id="months"></div><div id="plist"></div><div id="steps"></div></div>
 <script>
 addEventListener('DOMContentLoaded', function () {
   var L = __COK__, el = document.getElementById('ipCok'); if (!el) return;

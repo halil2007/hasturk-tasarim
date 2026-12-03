@@ -24,8 +24,9 @@ GF = r"""function gF() {
     + (GSL.some((s) => psInd(s) > 0) ? `<label><input type="checkbox" id="gInd" ${G.ind ? 'checked' : ''}>İndirimli ürünler<em>${gSay((s) => psInd(s) > 0 && gGecer(s))}</em></label>` : '') + '</div>';
   if (window.psFbSonra) psFbSonra();
 }
-function psCip() { const el = $('#psHiz'); if (!el) return; const n0 = GSL.filter((s) => gGecer(s)).length; const A = [];
-  [['tip', 3], ['yas', 3], ['ozel', 3]].forEach(([k, m]) => { const say = {}; GSL.forEach((s) => psOz(s)[k].forEach((v) => { say[v] = (say[v] || 0) + 1; })); Object.keys(say).sort((a, b) => say[b] - say[a]).slice(0, m).forEach((v) => { if (say[v] < GSL.length || G[k].has(v)) A.push([k, v]); }); });
+function psCip() { const a0 = new URLSearchParams(location.search).get('alt'); if (a0 && !G.alt.has(a0) && window.PS_KAT && PS_KAT[KK] && $('#kH').textContent === a0) { $('#kH').textContent = PS_KAT[KK][0]; $('#kC').textContent = PS_KAT[KK][0]; }
+  const el = $('#psHiz'); if (!el) return; const n0 = GSL.filter((s) => gGecer(s)).length; const A = [];
+  [['tip', 3], ['yas', 3], ['ozel', 3]].forEach(([k, m]) => { const say = {}; GSL.forEach((s) => { if (gGecer(s, k)) psOz(s)[k].forEach((v) => { say[v] = (say[v] || 0) + 1; }); }); [...G[k]].forEach((v) => { if (!say[v]) say[v] = 0.5; }); Object.keys(say).sort((a, b) => say[b] - say[a]).slice(0, m).forEach((v) => { if (G[k].has(v) || say[v] >= 1 && say[v] < n0) A.push([k, v]); }); });
   el.innerHTML = A.map(([k, v]) => `<button type="button" data-psh="${k}|${esc(v)}" aria-pressed="${G[k].has(v)}" class="${G[k].has(v) ? 'on' : ''}">${esc(v)}</button>`).join(''); el.hidden = !A.length || !n0 && !A.some(([k, v]) => G[k].has(v)); }
 """
 

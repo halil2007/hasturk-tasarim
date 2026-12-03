@@ -406,6 +406,7 @@ async function isle(req, env, ctx) {
     // Kategori sayfası: altta SEO bilgi metni ve SSS (sunucuda, arama motorları ilk HTML'de görür)
     if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {
       const kk = url.searchParams.get('m') || url.searchParams.get('q') ? '' : url.searchParams.get('k') || 'toprak', altAd = url.searchParams.get('alt') || '';
+      if (p === '/tohumexpress-kategori.html' && url.searchParams.get('q')) govde = govde.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'); // arama sonuç sayfaları dizine alınmaz
       const AM = typeof ALT_METIN === 'undefined' ? {} : ALT_METIN, am = kk && altAd && Object.hasOwn(AM, kk + '|' + altAd) ? AM[kk + '|' + altAd] : null;
       const a2q = kk === 'toprak' && !am ? url.searchParams.get('alt2') : null, a2m = a2q && Object.hasOwn(ALT3, a2q) && Object.hasOwn(ALT3_METIN, a2q) ? ALT3_METIN[a2q] : null; // üçüncü seviye kategori yazısı
       const km = am || a2m || (kk && Object.hasOwn(AM, kk + '|') ? AM[kk + '|'] : KAT_METIN[kk]);

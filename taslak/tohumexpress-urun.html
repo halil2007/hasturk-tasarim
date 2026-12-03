@@ -1530,7 +1530,7 @@ function cekmece() {
   const top = ara(), on = sepetOneri(SEPET).filter((s) => URUN[s] && !SEPET.some((x) => x[0] === s)).slice(0, 2);
   d.querySelector('.dh small').textContent = `(${adet()} ürün)`;
   d.querySelector('.dbody').innerHTML = SEPET.length ? kargoHtml(top) + SEPET.map(([s, n]) => satir(s, n)).join('') +
-    `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${s}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>`
+    (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${s}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
     : '<p class="empty">Sepetiniz boş.</p>';
   d.querySelector('.df .tot b').textContent = para(top);
 }
@@ -1544,6 +1544,7 @@ const WA_NO = '905051182929'; // WhatsApp düğmeleri bu numaraya yönlenir (pan
 const para = (n) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 function kargo() {
   const adt = Math.max(1, +q.value || 1), top = ara() + adt * FIYAT, kalan = ESIK - top, el = document.getElementById('ship');
+  { const ss = window.SECILI || (typeof UU !== 'undefined' ? UU : ''), yok = !!(URUN[ss] && !URUN[ss][4]); el.style.display = yok ? 'none' : ''; document.querySelectorAll('.now2').forEach((b) => { b.style.display = yok ? 'none' : ''; if (b.parentElement) b.parentElement.style.gridTemplateColumns = yok ? '1fr' : ''; }); } // stokta yoksa "Hemen al" ve kargo satırı gizli ("Gelince haber ver" kalır)
   el.classList.toggle('ok', kalan <= 0);
   document.getElementById('shipTx').innerHTML = kalan > 0
     ? `Sepetiniz bu ürünle <b>${para(top)}</b> olur. Ücretsiz kargo için <b>${para(kalan)}</b>'lik daha ürün ekleyin.`

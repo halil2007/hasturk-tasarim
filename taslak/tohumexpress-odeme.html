@@ -1205,7 +1205,7 @@ function cekmece() {
   const top = ara(), on = sepetOneri(SEPET).filter((s) => URUN[s] && !SEPET.some((x) => x[0] === s)).slice(0, 2);
   d.querySelector('.dh small').textContent = `(${adet()} ürün)`;
   d.querySelector('.dbody').innerHTML = SEPET.length ? kargoHtml(top) + SEPET.map(([s, n]) => satir(s, n)).join('') +
-    `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${s}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>`
+    (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${s}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
     : '<p class="empty">Sepetiniz boş.</p>';
   d.querySelector('.df .tot b').textContent = para(top);
 }

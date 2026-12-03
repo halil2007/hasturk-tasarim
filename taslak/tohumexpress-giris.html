@@ -609,7 +609,7 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   .gi .box { width: 100%; max-width: 420px; }
   .gtabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); border-radius: 14px; padding: 4px; margin-bottom: 22px; }
   .gtabs button { height: 44px; border: 0; border-radius: 10px; background: none; font-weight: 700; color: var(--muted); cursor: pointer; } .gtabs button.on { background: #fff; color: var(--g-dd); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-  .gi h1 { font-family: Fraunces, Georgia, serif; font-size: 30px; color: var(--g-dd); margin: 0 0 6px; } .gi p.s { color: var(--muted); margin: 0 0 20px; }
+  .gi h1, .gi h2.gh { font-family: Fraunces, Georgia, serif; font-size: 30px; color: var(--g-dd); margin: 0 0 6px; } .gi p.s { color: var(--muted); margin: 0 0 20px; }
   .gi label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
   .gi input { height: 50px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; } .gi input:focus { outline: none; border-color: var(--g); box-shadow: 0 0 0 3px rgba(29,107,52,.12); }
   .gi .go { width: 100%; height: 52px; border: 0; border-radius: 14px; background: var(--g); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
@@ -790,7 +790,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
    <div style="display:flex;justify-content:flex-end;margin:-4px 0 16px"><button type="button" class="lnk" data-t="sifre">Şifremi unuttum</button></div>
    <p class="hata" id="gHata" hidden></p><button class="go" id="gGo">Giriş yap</button></form>
    <p class="s" style="margin:16px 0 0;text-align:center">Hesabınız yok mu? <button type="button" class="lnk" data-t="uye">Üye olun</button></p></div>
-  <div id="f-uye" hidden><h1>Üye olun</h1><p class="s">Siparişlerinizi ve kargonuzu takip edin, adresleriniz kayıtlı kalsın. Üye olmadan da sipariş verebilirsiniz.</p>
+  <div id="f-uye" hidden><h2 class="gh">Üye olun</h2><p class="s">Siparişlerinizi ve kargonuzu takip edin, adresleriniz kayıtlı kalsın. Üye olmadan da sipariş verebilirsiniz.</p>
    <form id="u1Form" novalidate><label>E-posta adresi veya cep telefonu<input id="u1" autocomplete="username" placeholder="ornek@eposta.com ya da 5XX XXX XX XX"></label><p class="hata" id="u1Hata" hidden></p><button class="go" id="u1Go">Devam et</button></form>
    <form id="u2Form" novalidate hidden><p class="bilgi" id="u2Bilgi"></p><label>Doğrulama kodu<input id="u2Kod" class="otpK" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
     <div class="otpA"><button type="button" class="lnk" id="u2Deg">Geri dön</button><button type="button" class="lnk" id="u2Tekrar" disabled>Kodu tekrar gönder</button></div><p class="hata" id="u2Hata" hidden></p><button class="go" id="u2Go">Doğrula</button></form>
@@ -801,11 +801,11 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
    <label class="ck"><input type="checkbox" id="uBulten"><span>Ekim zamanı hatırlatmaları ve yeni ürünlerden e-postayla haberdar olmak istiyorum.</span></label>
    <p class="hata" id="uHata" hidden></p><button class="go" id="uGo">Üye ol</button></form>
    <p class="s" style="margin:16px 0 0;text-align:center">Zaten üye misiniz? <button type="button" class="lnk" data-t="giris">Giriş yapın</button></p></div>
-  <div id="f-sifre" hidden><h1>Şifremi unuttum</h1><p class="s">E-posta adresinizi yazın; şifre yenileme bağlantısını gönderelim.</p>
+  <div id="f-sifre" hidden><h2 class="gh">Şifremi unuttum</h2><p class="s">E-posta adresinizi yazın; şifre yenileme bağlantısını gönderelim.</p>
    <form id="sForm" novalidate><label>E-posta<input type="email" id="sMail" placeholder="ornek@eposta.com" autocomplete="email"></label><p class="hata" id="sHata" hidden></p><button class="go" id="sGo">Bağlantıyı gönder</button></form>
    <div class="ok" id="sOk"><i>✓</i><b>E-postanızı kontrol edin</b><p class="s" style="margin-top:6px">Bu adresle bir hesap varsa yenileme bağlantısı birkaç dakika içinde gelir. Bağlantı 1 saat geçerlidir; gelmediyse gereksiz (spam) klasörüne bakın.</p></div>
    <button type="button" class="lnk" data-t="giris" style="margin-top:16px">← Girişe dön</button></div>
-  <div id="f-yeni" hidden><h1>Yeni şifre belirleyin</h1><p class="s">Hesabınız için yeni bir şifre yazın.</p>
+  <div id="f-yeni" hidden><h2 class="gh">Yeni şifre belirleyin</h2><p class="s">Hesabınız için yeni bir şifre yazın.</p>
    <form id="yForm" novalidate><label>Yeni şifre<input type="password" id="ySifre" placeholder="En az 8 karakter" autocomplete="new-password"></label><label>Yeni şifre (tekrar)<input type="password" id="ySifre2" autocomplete="new-password"></label><p class="hata" id="yHata" hidden></p><button class="go" id="yGo">Şifremi kaydet</button></form></div>
  </div></div>
 </main>

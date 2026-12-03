@@ -316,6 +316,7 @@ KAT_EK = '<style>' + (
  window.psFbSonra=function(){var fb=d.getElementById('fBox');if(!fb)return;[].forEach.call(fb.querySelectorAll('details.fg3'),function(g){var sm=g.querySelector('summary'),ad=sm?sm.textContent.trim():'',op=g.querySelector('.op');if(!op)return;
    if(kapali[ad])g.open=false;else if(acik[ad])g.open=true;
    g.addEventListener('toggle',function(){if(g.open){acik[ad]=1;delete kapali[ad]}else{kapali[ad]=1;delete acik[ad]}});
+   if(!g.querySelector('#gMin'))[].forEach.call(op.querySelectorAll('label.dis'),function(l){if(!l.querySelector('input:checked'))op.appendChild(l)});
    var L=op.querySelectorAll('label');if(L.length<=8||g.querySelector('#gMin'))return;g.classList.add('psUzun');if(acik['+'+ad])g.classList.add('psAcik');
    [].forEach.call(L,function(l,i){if(i>=7)l.classList.add('psFz')});
    if(L.length>10){var q=d.createElement('input');q.type='search';q.className='psAra';q.placeholder=ad+' ara';q.setAttribute('aria-label',ad+' içinde ara');q.value=ara[ad]||'';op.insertBefore(q,op.firstChild);
@@ -334,6 +335,9 @@ KAT_EK = '<style>' + (
 })();
 </script>"""
 
+URUN_OZ = r"""<script>/* PS_OZET: ürün özetine yaş, özel ihtiyaç, protein ve ambalaj (ürün adından; yoksa satır eklenmez) */addEventListener('load',function(){try{if(typeof UU==='undefined'||!window.psOz)return;var o=psOz(UU),dl=document.querySelector('.side-box dl');if(!dl)return;
+var es=function(x){return String(x).replace(/[&<>"]/g,'')},R=[['Mama tipi',o.tip.join(', ')],['Yaş dönemi',o.yas.join(', ')],['Özel ihtiyaç',o.ozel.join(', ')],['Ana protein / tat',o.tat.join(', ')],['Ambalaj',o.agrT]].filter(function(x){return x[1]});
+var fy=[].filter.call(dl.querySelectorAll('dt'),function(d){return d.textContent.trim()==='Fiyat'})[0];R.forEach(function(x){var t=document.createElement('dt'),d=document.createElement('dd');t.textContent=x[0];d.textContent=es(x[1]);if(fy){dl.insertBefore(t,fy);dl.insertBefore(d,fy)}else{dl.append(t,d)}})}catch(e){}});</script>"""
 # ---------- ürün sayfası: sekmeler (açıklama · besleme notu · teslimat ve iade) ----------
 URUN_EK = r"""<script>/* PS_URUN */addEventListener('DOMContentLoaded',function(){var d=document,t0=0,kur=function(){
  var ab=d.querySelector('.blk.about > div'),ri=d.getElementById('rich');if(!ab||!ri||d.querySelector('.psTab'))return;
@@ -485,7 +489,7 @@ def donustur(h, f):
     h = re.sub(r'(<nav class="tabbar"[^>]*>(?:(?!</nav>).)*<a href="/sepet">(?:(?!</a>).)*</a>)', lambda m: m.group(1) + '<a href="/hesabim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hesabım</a>', h, count=1, flags=re.S)
     if f == 'kategori': h = FILTRE.uygula(h.replace('</head>', KAT_EK + '</head>', 1))
     if f == 'urun':
-        h = h.replace('</head>', URUN_EK + '</head>', 1)
+        h = h.replace('</head>', URUN_EK + URUN_OZ + '</head>', 1)
         h = h.replace("KAT_C[s] ? KATN[KAT_C[s]] :", "KAT_C[s] ? (KATN[KAT_C[s]] || (window.PS_KAT && PS_KAT[KAT_C[s]] ? PS_KAT[KAT_C[s]][0] : 'Ürünler')) :")
         h = h.replace("KATK[kat]", "(KATK[kat] || (window.PS_KAT ? Object.keys(PS_KAT).find(function (k) { return PS_KAT[k][0] === kat; }) : '') || '')")
     h = h.replace('return t.length>0&&t.every(', 'return t.every(')  # boş aramada tüm ürünler

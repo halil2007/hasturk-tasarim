@@ -18,13 +18,38 @@ AD, ALAN = 'İlaçlama Pompası', 'ilaclamapompasi.com.tr'
 KV_ID = '499a639b3f1b4d54a09ccd87c6407b5a'
 
 # Kategoriler (ikas'taki yapı): tek ana kategori "pompa", dört alt kategori; bir ürün birden çok alt kategoride olabilir
-KAT = [('Manuel İlaçlama Pompaları', 'manuel', 'Kollu ve basınçlı, elektrik gerektirmeyen pompalar: 5–20 litre sırt ve omuz tipleri.'),
+KAT = [('Manuel İlaçlama Pompaları', 'manuel', 'Kollu ve basınçlı, elektrik gerektirmeyen pompalar: 0,5–20 litre el, omuz ve sırt tipleri.'),
        ('Akülü İlaçlama Pompaları', 'akulu', 'Şarj edilebilir aküyle sabit basınç: geniş bahçe, sera ve bağda yorulmadan ilaçlama.'),
        ('El Tipi İlaçlama Pompaları', 'eltipi', '0,5–2 litre basınçlı püskürtücüler: saksı, balkon, ev bitkileri ve küçük alanlar.'),
        ('Pompa Yedek Parçaları', 'yedek', 'Hortum, çubuk, tetik: pompanızı yenilemeden çalışır hale getiren parçalar.')]
 ADRES = {'Manuel İlaçlama Pompaları': '/manuel-ilaclama-pompalari', 'Akülü İlaçlama Pompaları': '/akulu-ilaclama-pompalari',
          'El Tipi İlaçlama Pompaları': '/el-tipi-ilaclama-pompalari', 'Pompa Yedek Parçaları': '/ilaclama-pompasi-yedek-parcalari'}
 KATK = lambda alt: ADRES.get(alt) or '/kategori?k=pompa&alt=' + quote(alt)
+
+# Yapay zekâ araçları için site özeti (llms.txt): Tohum Express metni yerine bu sitenin kategorileri ve ürünleri
+LLMS_JS = ("async function llmsMetni(env) {\n"
+    "  const K = await katalogOku(env), A = 'https://" + ALAN + "';\n"
+    "  const kat = " + json.dumps([[a, ADRES[a]] for a, _, _ in KAT], ensure_ascii=False) + ";\n"
+    "  const urunler = Object.entries(K).filter(([, c]) => c.yeni && c.aktif !== false && !c.noindex).map(([s, c]) => `- [${c.ad}](${A}/${s})`);\n"
+    "  const bh = await blogSiteHaritasi(env);\n"
+    "  return ['# " + AD + "', '', '> Türkiye merkezli çevrim içi ilaçlama pompası mağazası: manuel, akülü ve el tipi ilaçlama pompaları ile Uzman, Pomsan ve Delta uyumlu yedek parçalar. Her ürün sayfasında kapasite, güç kaynağı ve kullanım bilgisi bulunur.', '',\n"
+    "    'Kargo: 975 TL ve üzeri siparişlerde ücretsiz, altında 110 TL. Ödeme: kredi/banka kartı (tek çekim, 3D Secure) veya havale/EFT. İletişim: 0505 118 29 29, info@hasturkgubre.com.tr. Adres: Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatalca / İstanbul.', '',\n"
+    "    '## Kategoriler', `- [Tüm ilaçlama pompaları](${A}/kategori?k=pompa)`, ...kat.map(([a, y]) => `- [${a}](${A}${y})`), '',\n"
+    "    '## Bilgi', `- [Hangi pompa size uygun? Seçim rehberi](${A}/#hangi)`, `- [Sık sorulan sorular](${A}/#sss)`, `- [Hakkımızda](${A}/hakkimizda)`, `- [İletişim](${A}/iletisim)`, `- [Teslimat ve iade koşulları](${A}/teslimat-ve-iade)`, `- [Mesafeli satış sözleşmesi](${A}/mesafeli-satis-sozlesmesi)`, `- [Gizlilik politikası ve KVKK](${A}/gizlilik-politikasi)`, ...(bh.ek.length ? [`- [Blog](${A}/blog)`] : []), '',\n"
+    "    '## Ürünler', ...urunler, ''].join('\\n');\n"
+    "}\n")
+# Blog: yayında yazı yokken liste yerine gösterilen kısa metin (yazı vaadi yok; var olan sayfalara yönlendirir)
+BLOG_BOS = ('<h1 class="serif">Blog</h1><p style="color:var(--muted);max-width:720px;font-size:17px;margin:0 0 18px">Bu bölümde şu an yayında yazı bulunmuyor. '
+            'Pompa seçimi için <a href="/#hangi" style="color:var(--g);font-weight:700">seçim rehberine</a>, kullanım ve bakım bilgisi için '
+            '<a href="/kategori?k=pompa" style="color:var(--g);font-weight:700">kategori sayfalarına</a> göz atabilirsiniz.</p>')
+# Ana sayfa tanıtımında (üst görseller ve kategori kartları) kullanılan ürünler: "Çok tercih edilen" listesinde tekrar edilmez
+TANITIM_HERO = (('ip-hero-1', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32), ('ip-hero-2', 'uzman-16-lt-sarjli-ilaclama-pompasi-usr-403', (.72, .36)), ('ip-hero-3', 'delta-2-lt-ilaclama-pompasi', 0))
+TANITIM_KAT = (('ip-k-manuel', 'delta-20-lt-manuel-ilaclama-pompasi-k-205', .3), ('ip-k-akulu', 'ilposan-power-16-litre-akulu-ilaclama-pompasi', 0), ('ip-k-eltipi', 'uzman-2-lt-ilaclama-pompasi', 0), ('ip-k-yedek', 'uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca', 0))
+# Ana görselinde "FREE HEDİYE" rozeti olan (görseller tek tek bakılarak belirlendi, Aralık 2026) ya da koyu ambalaj fotoğraflı ürünler: tanıtım listelerinde kullanılmaz
+ROZETLI = {'uzman-5-lt-basincli-ilaclama-pompasi-k-71', 'uzman-10-lt-basincli-ilaclama-pompasi-k-73', 'uzman-16-lt-manuel-ilaclama-pompasi-k-103', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105',
+           'uzman-16-lt-sarjli-ilaclama-pompasi-usr-403', 'delta-20-lt-manuel-ilaclama-pompasi-k-205', 'delta-10-lt-basincli-ilaclama-pompasi-k-83', 'delta-5-lt-basincli-ilaclama-pompasi-k-81',
+           'pomsan-20-lt-manuel-ilaclama-pompasi-k-305', 'delta-16-lt-manuel-ilaclama-pompasi-k-203', 'ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi',
+           'pomsan-10-litre-basincli-ilaclama-pompasi-k-93', 'pomsan-5-litre-basincli-ilaclama-pompasi-k-91', 'uzman-2-lt-sarjli-puskurtucu-usr-41'}
 
 # ---------------------------------------------------------------- Worker modülleri (marka ve alan adı)
 def moduller(hedef):
@@ -35,14 +60,27 @@ def moduller(hedef):
         s = s.replace('/tohumexpress-foto/te-logo-menu.webp', '/tohumexpress-foto/ip-logo.webp')
         if f.endswith('sms.js'): s = s.replace("MAGAZA = 'Tohum Express'", "MAGAZA = '" + ALAN + "'").replace("'Tohum Express: ", "'" + ALAN + ": ")  # SMS imzası alan adıyla (kullanıcı isteği)
         s = s.replace('tohumexpress.com', ALAN).replace(' | Tohum Express', ' | ' + ALAN).replace('Tohum Express', AD).replace('TohumExpress', 'IlaclamaPompasi')
-        if f.endswith('gorsel.js'):  # ürün görselleri Tohum Express deposunda; burada yoksa oradan verilir
-            s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);", "const eski = 'https://tohumexpress.com' + p;")
+        if f.endswith('gorsel.js'):  # ürün görselleri Tohum Express deposunda; burada yoksa oradan alınıp bu alan adından verilir (kenar önbelleğine yazılır)
+            s = s.replace("const eski = p.startsWith('/g/videos/') ? 'https://cdn.myikas.com/videos/' + p.slice(10) : 'https://cdn.myikas.com/images/' + p.slice(3);",
+                          "const eski = 'https://tohumexpress.com' + p;\n"
+                          "  if (req.method === 'GET' && !req.headers.get('range') && !p.startsWith('/g/videos/')) { try { const r = await fetch(eski, { cf: { cacheTtl: 86400, cacheEverything: true } }), tr = r.headers.get('content-type') || '';\n"
+                          "    if (r.ok && /^image\\//.test(tr)) { const t = new Response(r.body, { headers: { ...BASLIK, 'Content-Type': tr } }); ctx.waitUntil(onb.put(anahtar, t.clone())); return t; } } catch (e) {} }")
+        if f.endswith('alt3.js'):  # Tohum Express'in toprak alt kategorileri bu sitede yok (site haritası, llms.txt, kategori sayfası)
+            s = re.sub(r'export const ALT3 = \{.*?\};\n', 'export const ALT3 = {};\n', s, count=1, flags=re.S)
         if f.endswith('seo-sunucu.js'):  # dört ana başlığın kendi adresi (sayfa yolu ve yapılandırılmış veri)
             s = s.replace('export const ALT_ADRES = {};', 'export const ALT_ADRES = ' + json.dumps(ADRES, ensure_ascii=False) + ';')
         if f.endswith('katalog-api.js'):  # bu sitede tek ana kategori var
             s = s.replace("export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'];", "export const KATEGORILER = ['pompa'];")
         if f.endswith('worker.js'):
             s = s.replace("url.searchParams.get('k') || 'toprak'", "url.searchParams.get('k') || 'pompa'")
+            # llms.txt: bu sitenin kategorileri, bilgi sayfaları ve ürünleri (blog yazısı varsa blog bağlantısı)
+            s, n = re.subn(r'async function llmsMetni\(env\) \{.*?\n\}\n', lambda m: LLMS_JS, s, count=1, flags=re.S)
+            assert n == 1, 'llmsMetni bulunamadı'
+            # Site haritası: blog yazısı yokken /blog (noindex) eklenmez
+            s = s.replace("...KURUM.map((k) => A + '/' + k), A + '/blog', ", "...KURUM.map((k) => A + '/' + k), ...(bh.ek.length ? [A + '/blog'] : []), ", 1)
+            # Blog sayfası: yayında yazı yoksa arama motorlarına kapalı ve boş liste yerine kısa yönlendirme
+            s = s.replace("if (p === '/tohumexpress-blog.html') govde = await blogListe(env, govde);",
+                          "if (p === '/tohumexpress-blog.html') { govde = await blogListe(env, govde); if (!/<a class=\"y\" /.test(govde)) govde = govde.replace('</head>', '<meta name=\"robots\" content=\"noindex, follow\">\\n</head>').replace(/<!--BLOG_GIRIS-->[\\s\\S]*?<!--\\/BLOG_GIRIS-->/, " + json.dumps(BLOG_BOS, ensure_ascii=False) + "); }", 1)
             # Ana sayfa da tüm pompalar listesidir: altına kategori bilgi metni ve SSS gelir (başlık ve kanonik adres ana sayfanınki kalır)
             s = s.replace("if (p === '/tohumexpress-kategori.html' && typeof KAT_METIN !== 'undefined') {", "if ((p === '/tohumexpress-kategori.html' || p === '/tohumexpress-ana-sayfa.html') && typeof KAT_METIN !== 'undefined') { const anaS = p === '/tohumexpress-ana-sayfa.html';", 1)
             s = s.replace("      if (kk && KAT_METIN[kk]) { // kanonik adres", "      if (!anaS && kk && KAT_METIN[kk]) { // kanonik adres", 1)
@@ -96,17 +134,18 @@ def ana_sayfa(h):
     """Ana sayfa: Tohum Express ana sayfasının üst/alt bilgisi ve sepet betikleri korunur, <main> pompa sitesine özel içerikle değişir
     (tanıtım, güven şeridi, dört kategori, çok tercih edilen pompalar, seçim rehberi, gerçek yorumlar, SSS ve bilgi metni)."""
     t = open(os.path.join(V, 'ana-sayfa.html'), encoding='utf-8').read()
-    KG = {'Manuel İlaçlama Pompaları': ('ip-k-manuel.webp', '5–20 litre, kollu sırt ve omuz tipleri. Elektrik gerektirmez.'),
+    KG = {'Manuel İlaçlama Pompaları': ('ip-k-manuel.webp', '0,5–20 litre: el tipi püskürtücüden sırt pompasına. Elektrik gerektirmez.'),
           'Akülü İlaçlama Pompaları': ('ip-k-akulu.webp', 'Şarjlı motorla sabit basınç; geniş bahçe, bağ ve sera için.'),
           'El Tipi İlaçlama Pompaları': ('ip-k-eltipi.webp', '0,5–2 litre basınçlı püskürtücüler; saksı, balkon ve ev bitkileri.'),
           'Pompa Yedek Parçaları': ('ip-k-yedek.webp', 'Hortum, çubuk ve tetik: pompanızı yeniden çalışır hale getirin.')}
     ETK = {'Akülü İlaçlama Pompaları': 'Akülü İlaçlama Pompaları', 'El Tipi İlaçlama Pompaları': 'El Tipi İlaçlama Pompaları', 'Pompa Yedek Parçaları': 'Pompa Yedek Parçaları'}
     kat = ''.join(f'<a href="{KATK(a)}"><span class="g"><img src="/tohumexpress-foto/{KG[a][0]}" alt="{H.escape(ETK.get(a, a))}" width="520" height="520" loading="lazy"></span><span class="m"><b>{H.escape(ETK.get(a, a))}</b><small>{H.escape(KG[a][1])}</small><i>İncele →</i></span></a>' for a, _, _ in KAT)
     U = json.load(open(os.path.join(V, 'urunler.json'), encoding='utf-8'))
-    cok = ['uzman-16-lt-manuel-ilaclama-pompasi-k-103', 'ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi', 'uzman-2-lt-ilaclama-pompasi', 'delta-10-lt-basincli-ilaclama-pompasi-k-83',
-           'uzman-lityum-akulu-ilaclama-pompasi-5-lt', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', 'guno-mac-2-lt-basincli-sprey-pompa-gnm-p01', 'pomsan-10-litre-basincli-ilaclama-pompasi-k-93',
-           'guno-16-lt-akulu-sirt-ilaclama-pompasi', 'uzman-1-lt-basincli-sprey-puskurtucu-k-5', 'delta-5-lt-basincli-ilaclama-pompasi-k-81', 'uzman-2-lt-sarjli-puskurtucu-usr-41']
-    cok = [x for x in cok if x in U and 'litolan' not in x]
+    # Rozetsiz ana görselli, tanıtımda (üst görseller, kategori kartları) kullanılmamış ürünler; Litolan kullanılmaz. Sayfada yalnız stoktakiler gösterilir.
+    cok = ['uzman-lityum-akulu-ilaclama-pompasi-5-lt', 'uzman-1-lt-basincli-sprey-puskurtucu-k-5', 'guno-16-lt-akulu-sirt-ilaclama-pompasi', 'uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61',
+           'guno-mac-2-lt-basincli-sprey-pompa-gnm-p01', 'uzman-2-litre-kopuk-atarli-manuel-basincli-pompa-k-41', 'uzman-lityum-akulu-ilaclama-pompasi-8-lt', 'uzman-2-lt-basincli-el-puskurtucu', 'uzman-05-lt-basincli-sprey-puskurtucu-k-4']
+    tanitim = {x[1] for x in TANITIM_HERO + TANITIM_KAT}
+    cok = [x for x in cok if x in U and 'litolan' not in x and x not in ROZETLI and x not in tanitim]
     Y = json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8'))
     sec = []
     for slug, L in sorted(Y.items(), key=lambda kv: -len(kv[1])):
@@ -197,7 +236,7 @@ IP_SON_CSS = ('<style>/* IP_SON */'
 IP_SON_JS = r"""<script>/* IP_SON */(function(){
 if(!window.__uyeD&&window.fetch){window.__uyeD=1;var of=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u||''),m=((o&&o.method)||'GET').toUpperCase();if(m==='GET'&&/\/api\/uye\/ben(\?|$)/.test(s)){return of('/api/uye/durum',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{giris:true}}).then(function(d){return d&&d.giris?of(u,o):new Response('{"hata":"Giriş yapılmadı."}',{status:401,headers:{'Content-Type':'application/json'}})})['catch'](function(){return of(u,o)})}return of.apply(this,arguments)}}
 var on=function(){var t=document.querySelector('.tabbar');if(!t)return;var p=location.pathname.replace(/^\/matbaa-demo/,'').replace(/\/+$/,'')||'/';
- t.querySelectorAll('a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^\/matbaa-demo/,'').split(/[?#]/)[0].replace(/\.html$/,'').replace(/\/+$/,'')||'/';var e=h==='/'?p==='/':(p===h||p.indexOf(h+'/')===0||(h==='/hesabim'&&p==='/giris'));a.classList.toggle('on',e);if(e)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+ t.querySelectorAll('a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^\/matbaa-demo/,'').split(/[?#]/)[0].replace(/\.html$/,'').replace(/\/+$/,'')||'/';var e=/#/.test(a.getAttribute('href')||'')?false:h==='/'?p==='/':(p===h||p.indexOf(h+'/')===0||(h==='/hesabim'&&p==='/giris'));a.classList.toggle('on',e);if(e)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',on);else on();
 if(/\/odeme$/.test(location.pathname.replace(/\/+$/,''))&&!location.search){try{var S=JSON.parse(localStorage.getItem('teSepet')||'[]');if(!S||!S.length)location.replace(location.href.split(/[?#]/)[0].replace(/odeme\/?$/,'sepet'))}catch(e){}}
 })();</script>"""
@@ -215,6 +254,76 @@ def ip_son(h, f):
         h = re.sub(r'(<main[^>]*>)', r'\1<h1 class="sr-only">Ödeme</h1>', h, count=1)
     h = h.replace('url(tohumexpress-foto/hero-fide.webp) center/cover', 'linear-gradient(150deg,#0b2545 0%,#13406f 55%,#1d5c96 100%)')  # giriş: Tohum fide görseli yerine pompa laciverti
     return h.replace('</head>', IP_SON_CSS + IP_SON_JS + '</head>', 1)
+
+# Sayfa açıklamaları (meta, Open Graph, Twitter): Tohum Express'in genel açıklaması yerine bu siteninki
+ACIKLAMA = {
+    'sepet': 'İlaçlama Pompası alışveriş sepeti: seçtiğiniz pompa ve yedek parçaların adedi, kargo ücreti ve toplam tutar.',
+    'odeme': 'İlaçlama Pompası ödeme sayfası: teslimat adresi ve ödeme yöntemi (kartla tek çekim ya da havale/EFT).',
+    'giris': 'İlaçlama Pompası hesabınıza giriş yapın ya da üye olun; siparişlerinizi ve adreslerinizi tek yerden takip edin. Üye olmadan da sipariş verebilirsiniz.',
+    'bulunamadi': 'Aradığınız sayfa bulunamadı. Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçalara kategorilerden ulaşabilirsiniz.',
+    'kategori': 'Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçaları: kapasite, basınç ve kullanım alanına göre karşılaştırın.',
+    'hakkimizda': 'ilaclamapompasi.com.tr hakkında: manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçalarına ayrılmış alışveriş sitesi; seçimde telefon ve WhatsApp desteği.',
+    'blog': 'İlaçlama pompası seçimi, kullanımı ve bakımı hakkında yazılar.',
+}
+def aciklama_yaz(h, d):
+    d = H.escape(d, quote=True)
+    for ad in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+        h = re.sub(r'(<meta ' + ad + r' content=")[^"]*(">)', lambda m: m.group(1) + d + m.group(2), h)
+    return h
+
+# IP_TEMIZLE: Tohum Express şablonundan kalan gizli içerik (ekim takvimi, tohum/toprak önerileri, blog bağlantıları) pompa çıktısından sökülür
+def ip_temizle(h, f):
+    # Tohum Express ana sayfa betiği: kategoriler, tohum rafları, "bu ay ne ekilir" ve ekim takvimi (gizli kutulara yazıyordu)
+    h = re.sub(r'// Kategoriler: gerçek ürün fotoğraflarıyla.*?(?=</script>)', '', h, count=1, flags=re.S)
+    h = re.sub(r'<div id="(?:cats|cal|months|plist|steps|chipAy|chipList|ataRail|aromaRail|cicekRail|sebzeRail|firsatRail)"></div>', '', h)
+    h = h.replace('<div hidden></div>', '')
+    # Tohum/toprak önerileri (birlikte alınanlar, sepet önerisi): bu sitede karşılığı yok
+    h = re.sub(r'function TAMAMLA\(s\) \{.*?\n\}\n', 'function TAMAMLA(s) { return { baslik: \'\', alt: \'\', liste: [] }; }\n', h, count=1, flags=re.S)
+    h = h.replace("(R.length ? R : TK('PF', 'SSG', 'BV').filter((x) => !ic.has(x)))", 'R')
+    # Arama kutusu
+    h = h.replace('placeholder="Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…"', 'placeholder="Pompa, marka ya da litre arayın: akülü, Uzman, 16 litre…"').replace("'?k=sebze'", "'?k=pompa'")
+    # Blog bağlantıları: yazı yok, pompa seçim rehberine (ana sayfa) gider
+    h = h.replace('<li><a href="/blog">İlaçlama Rehberi</a></li><li><a href="/blog">Blog</a></li>', '<li><a href="/#hangi">Pompa Seçim Rehberi</a></li>')
+    h = re.sub(r'(<a href=")/blog("><svg[^>]*>(?:(?!</svg>).)*</svg>Rehber</a>)', r'\1/#hangi\2', h, flags=re.S)
+    h = h.replace('<a class="hl2" href="/blog">📖 İlaçlama rehberi</a>', '<a class="hl2" href="/#hangi">Hangi pompa size uygun?</a>')
+    h = h.replace('href="/blog">İlaçlama rehberi →', 'href="/#hangi">Pompa seçim rehberi →').replace('href="/blog">İlaçlama rehberi</a>', 'href="/#hangi">Pompa seçim rehberi</a>')
+    h = h.replace("'#6b7a6e'", "'#5d6b7e'")  # "Gelince haber ver" düğmesi: pompa paletinde gri-mavi
+    if f in ACIKLAMA: h = aciklama_yaz(h, ACIKLAMA[f])
+    h = h.replace('Ekim zamanı hatırlatmaları ve yeni ürünlerden e-postayla haberdar olmak istiyorum.', 'Bakım ipuçları ve yeni ürünlerden e-postayla haberdar olmak istiyorum.')
+    h = h.replace('Kampanya, yeni ürün ve ekim hatırlatması gibi ticari', 'Kampanya ve yeni ürün gibi ticari')
+    if f == 'kategori':  # şablonun varsayılan başlığı (arama ve filtre sayfalarında ilk HTML'de görünür)
+        h = re.sub(r'<title>[^<]*</title>', '<title>İlaçlama Pompaları: Manuel, Akülü ve El Tipi Modeller | ' + ALAN + '</title>', h, count=1)
+        h = h.replace('<span id="kC">Topraklar</span>', '<span id="kC">İlaçlama Pompaları</span>')
+        h = re.sub(r'<h1 id="kH">Topraklar</h1><p id="kP">[^<]*</p>', '<h1 id="kH">İlaçlama Pompaları</h1><p id="kP">Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçaları.</p>', h, count=1)
+    if f == 'blog':
+        h = re.sub(r'<script type="application/ld\+json">(?:(?!</script>).)*"@type": ?"Blog".*?</script>', '', h, count=1, flags=re.S)  # Tohum Express yazılarının listesi
+        h = re.sub(r'(<h1 class="serif">İlaçlama rehberi</h1><p [^>]*>[^<]*</p>)', r'<!--BLOG_GIRIS-->\1<!--/BLOG_GIRIS-->', h, count=1)
+    if f == 'urun':
+        h = re.sub(r'\s*<div class="upsell">.*?</a></div>', '', h, count=1, flags=re.S)
+        h = re.sub(r'\s*<div class="facts">(?:\s*<div>.*?</div>)*\s*</div>', '', h, count=1, flags=re.S)
+        h = re.sub(r'\s*<div class="yearbar">\s*<div class="lb">.*?</div>\s*<div class="yb" id="yb">.*?</div>\s*</div>', '', h, count=1, flags=re.S)
+        h = re.sub(r'\s*<section class="blk" id="ekim">.*?</section>', '', h, count=1, flags=re.S)
+        h = h.replace('<a class="more2" href="#ekim">', '<a class="more2" href="#rich">')
+        h = h.replace("document.querySelector('.facts').style.display = 'none'; document.querySelector('.yearbar').style.display = 'none'; document.getElementById('ekim').style.display = 'none';", '')
+        h = h.replace("document.querySelector('#yb [data-m=\"' + (new Date().getMonth() + 1) + '\"]').classList.add('cur');", '')
+        h = re.sub(r'\s*<section class="blk">\s*<div class="head"><div><span class="eyb">Birlikte iyi gider</span>.*?</section>', '', h, count=1, flags=re.S)
+        h = re.sub(r'\{ const TM = TAMAMLA\(UU\);.*?else if \(up\) up\.remove\(\); \}', '', h, count=1, flags=re.S)
+        h = re.sub(r'<h2 class="serif">Diğer domates tohumları</h2><p>[^<]*</p>', '<h2 class="serif">Benzer ürünler</h2><p></p>', h, count=1)
+        # Benzer ürünler: aynı alt kategoridekiler (akülüde akülü), önce son alt kategorisi aynı olanlar, stoktakiler önde
+        h = h.replace("Object.keys(URUN).filter((x) => x !== UU && KATAD(x) === KATAD(UU) && (!TURU[UU] || TURU[x] === TURU[UU] || true)).sort((a, b) => (TURU[b] === TURU[UU]) - (TURU[a] === TURU[UU])).slice(0, 12)",
+                      "((A) => { const au = A(UU), son = au[au.length - 1]; return Object.keys(URUN).filter((x) => x !== UU && x.indexOf('|') < 0 && A(x).some((a) => au.includes(a))).sort((a, b) => ((A(b)[A(b).length - 1] === son) - (A(a)[A(a).length - 1] === son)) || (!!URUN[b][4] - !!URUN[a][4])).slice(0, 12); })((x) => (((window.CANLI || {})[x] || {}).alt || []))")
+    if f in ('teslimat-ve-iade', 'mesafeli-satis-sozlesmesi', 'on-bilgilendirme-formu'):
+        # Cayma hakkı istisnalarındaki tohum/fide/toprak/gübre örnekleri bu sitenin ürünlerinde yok: yalnız örnekler çıkarılır, madde metni ve sırası korunur
+        h = h.replace(' (canlı bitki ve fideler bu kapsamdadır)', '').replace(' (ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler)', '')
+        h = h.replace(' Tohum paketlerinin iade edilebilmesi için ambalajlarının açılmamış, bozulmamış ve kullanılmamış olması gerekir.', '')
+        h = h.replace('Çabuk bozulma tehlikesi olan canlı bitki ve fideler, ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler ile ambalajı açılmış tohum paketleri gibi Yönetmelik\'te sayılan ürünlerde cayma hakkı kullanılamaz.',
+                      'Yönetmelik\'te sayılan ürünlerde cayma hakkı kullanılamaz.')
+        if f == 'teslimat-ve-iade':  # yalnız tohum paketine özgü 22. madde çıkar, sonraki maddeler bir kayar
+            i = h.find('<p>22. Tohum paketlerinin iade edilebilmesi')
+            if i >= 0:
+                j = h.find('</p>', i) + 4; k = h.find('<!--/SAYFA-->', j)
+                h = h[:i] + re.sub(r'<p>(\d+)\. ', lambda m: '<p>' + str(int(m.group(1)) - 1) + '. ', h[j:k].lstrip('\n')) + h[k:]
+    return h
 
 def gorseller(out):
     """Logo, simge ve kategori görselleri (ürün fotoğraflarından)."""
@@ -235,9 +344,9 @@ def gorseller(out):
         c = Image.new('RGB', (W, Hh), (255, 255, 255)); im = im.copy(); im.thumbnail((int(W * (1 - 2 * pay)), int(Hh * (1 - 2 * pay))), Image.LANCZOS)
         c.paste(im, ((W - im.width) // 2, Hh - im.height - int(Hh * pay))); return c
     # Ana sayfa tanıtımı ve kategori kartları: elle seçilmiş, arka planı beyaz, rozetsiz (kırpılmış) ürün görselleri; Litolan kullanılmaz
-    for ad, slug, sag in (('ip-hero-1', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32), ('ip-hero-2', 'uzman-16-lt-sarjli-ilaclama-pompasi-usr-403', (.72, .36)), ('ip-hero-3', 'delta-2-lt-ilaclama-pompasi', 0)):
+    for ad, slug, sag in TANITIM_HERO:
         koy(ad + '.webp', kutu(urun_gorsel(slug, sag), 420, 520, .02), 84)
-    for ad, slug, sag in (('ip-k-manuel', 'delta-20-lt-manuel-ilaclama-pompasi-k-205', .3), ('ip-k-akulu', 'ilposan-power-16-litre-akulu-ilaclama-pompasi', 0), ('ip-k-eltipi', 'uzman-2-lt-ilaclama-pompasi', 0), ('ip-k-yedek', 'uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca', 0), ('ip-tum', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32)):
+    for ad, slug, sag in TANITIM_KAT + (('ip-tum', 'uzman-20-lt-manuel-ilaclama-pompasi-k-105', .32),):
         koy(ad + '.webp', kutu(urun_gorsel(slug, sag), 520, 520), 84)
     for a, s, _ in KAT:
         L = []  # mobil menü simgesi: kategori kartıyla aynı görsel
@@ -282,6 +391,7 @@ def dosyalar():
             # Pompa logosu yatay ve ince: Tohum Express'in kırpan logo kutusu (cover + büyütme) logoyu kesiyordu; oranı korunur
             h = (h.replace('.logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }', '.logo img { width: auto; height: 100%; max-width: 100%; object-fit: contain; transform: none; }')
                   .replace('width: 190px; height: 64px; overflow: hidden;', 'width: auto; height: 60px; overflow: hidden;').replace('.logo { width: 132px; height: 46px; }', '.logo { width: auto; height: 42px; }'))
+            h = ip_temizle(h, f)
         else:
             for a, b in RENK.items(): h = h.replace(a, b)
             h = h.replace('tohumexpress.com', ALAN).replace('Tohum Express', AD).replace('https://' + ALAN + '/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', '/tohumexpress-foto/ip-logo.webp')
