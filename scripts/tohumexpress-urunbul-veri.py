@@ -36,6 +36,9 @@ KSAY_F = js_nesne('KSAY_F =')
 KSAY_T = js_nesne('KSAY_T =')
 
 TG = json.load(open(K + 'veri/tohumexpress/toprak-gubre-site.json', encoding='utf-8'))
+# Katalogda “yeni ürün” olarak eklenen toprak/gübre ürünleri (ör. HG Asidik Sphagnum Torfu 70 Lt): Ürün Bul'da da görünsün
+YENI = json.load(open(K + 'veri/tohumexpress/yeni-urunler-site.json', encoding='utf-8')) if os.path.exists(K + 'veri/tohumexpress/yeni-urunler-site.json') else {}
+TG.update(YENI)
 FD = json.load(open(K + 'veri/tohumexpress/fide-site.json', encoding='utf-8'))
 YS = json.load(open(K + 'veri/tohumexpress/yatak-saksi-site.json', encoding='utf-8'))
 EK = json.load(open(K + 'veri/tohumexpress/ekipman-site.json', encoding='utf-8')) if os.path.exists(K + 'veri/tohumexpress/ekipman-site.json') else {}  # bahçe ekipmanı ve halk sağlığı (canlı katalogdaki yeni ürünler)
@@ -93,6 +96,7 @@ def ana_alt(s):
 
 # ---- Ürünler ----
 for _s, _v in EK.items(): URUN.setdefault(_s, _v[:6])
+for _s, _v in YENI.items(): URUN.setdefault(_s, _v[:6])
 urunler = []
 for s, u in URUN.items():
     ad, marka, fiyat, eski, stok, gorsel = u[:6]
