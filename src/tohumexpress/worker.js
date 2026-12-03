@@ -11,7 +11,7 @@ import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi } from './eposta.js';
 import { smsApi, smsBekleyenTest } from './sms.js';
-import { odemeIstek, posApi } from './pos.js';
+import { odemeIstek, posApi, CERCEVE_KAYNAKLARI } from './pos.js';
 import { sepetIzle, terkApi, terkZiyaret } from './sepet-terk.js';
 import { teklifIstek, caprazApi, TEKLIF_JS } from './capraz.js';
 import { segmentApi } from './segment.js';
@@ -189,6 +189,7 @@ function basliklar(r, req) {
   h.set('Permissions-Policy', 'camera=(), microphone=(), payment=(), usb=()');
   const html = /text\/html/.test(h.get('Content-Type') || '');
   if (yol === '/yonetim' || yol.startsWith('/yonetim/')) { h.set('Content-Security-Policy', CSP_PANEL); h.set('X-Frame-Options', 'DENY'); h.set('Cross-Origin-Opener-Policy', 'same-origin'); }
+  else if (html && (yol === '/odeme/sonuc' || yol === '/tahsilat/sonuc') && CERCEVE_KAYNAKLARI.length) { h.set('Content-Security-Policy', CSP_SITE.replace("frame-ancestors 'self'", "frame-ancestors 'self' " + CERCEVE_KAYNAKLARI.join(' '))); h.delete('X-Frame-Options'); } // ödeme çerçevesi (ör. PayTR iFrame) dönüşü çerçeve içinde açar; sayfa kendini üst pencereye taşır
   else if (html) { h.set('Content-Security-Policy', CSP_SITE); if (!h.has('X-Frame-Options')) h.set('X-Frame-Options', 'SAMEORIGIN'); }
   return y;
 }
@@ -321,7 +322,7 @@ async function isle(req, env, ctx) {
     if (p === '/popup.js') return new Response(POPUP_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/teklif.js') return new Response(TEKLIF_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/api/indirim') return indirimOnizle(req, env, json, await uyeOturum(req, env));
-    if (p.startsWith('/api/odeme/') || p === '/odeme/sonuc') { const r = await odemeIstek(req, env, p, json, ctx); if (r) return r; }
+    if (p.startsWith('/api/odeme/') || p === '/odeme/sonuc' || p.startsWith('/odeme/bildirim/')) { const r = await odemeIstek(req, env, p, json, ctx); if (r) return r; } // kartla ödeme (ödeme katmanı: odeme/)
     if (p.startsWith('/api/v1/')) return api(req, env, p, ctx);
     const robots = (yol) => (taslak || GIZLI.has(yol) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
     if (p === '/robots.txt') return new Response(taslak ? 'User-agent: *\nDisallow: /\n' : robotsMetni(), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

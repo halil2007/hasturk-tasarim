@@ -1,0 +1,119 @@
+{
+ "3dpay": {
+  "ayar": {
+   "aktif": true,
+   "mbr": "12",
+   "isyeri": "000000000111111",
+   "kullanici": "apitestkullanici",
+   "sifre": "test-sifre-123",
+   "anahtar": "test-merchant-pass",
+   "formSifre": false
+  },
+  "istek": {
+   "pay": true
+  },
+  "yanit": {
+   "gateway": "https://vpos.ziraatkatilim.com.tr/MPI/Default.aspx",
+   "inputs": {
+    "MbrId": "12",
+    "MerchantID": "000000000111111",
+    "UserCode": "apitestkullanici",
+    "SecureType": "3DPay",
+    "TxnType": "Auth",
+    "InstallmentCount": "0",
+    "Currency": "949",
+    "OkUrl": "https://tohumexpress.com/odeme/sonuc?n=1051234TMJUOHS00",
+    "FailUrl": "https://tohumexpress.com/odeme/sonuc?n=1051234TMJUOHS00",
+    "OrderId": "1051234TMJUOHS00",
+    "PurchAmount": "1234.50",
+    "Lang": "TR",
+    "Rnd": "176722560000018529634",
+    "Hash": "KIGIXtdy4XjPTk6aM9KMr1bM9LA="
+   }
+  },
+  "deneme": [
+   {
+    "id": "1051234TMJUOHS00",
+    "tutar": "1234.50"
+   }
+  ]
+ },
+ "3dhost": {
+  "ayar": {
+   "aktif": true,
+   "mbr": "12",
+   "isyeri": "000000000111111",
+   "kullanici": "apitestkullanici",
+   "sifre": "test-sifre-123",
+   "anahtar": "test-merchant-pass",
+   "formSifre": false
+  },
+  "istek": {},
+  "yanit": {
+   "gateway": "https://vpos.ziraatkatilim.com.tr/MPI/3DHost.aspx",
+   "inputs": {
+    "MbrId": "12",
+    "MerchantID": "000000000111111",
+    "UserCode": "apitestkullanici",
+    "SecureType": "3DHost",
+    "TxnType": "Auth",
+    "InstallmentCount": "0",
+    "Currency": "949",
+    "OkUrl": "https://tohumexpress.com/odeme/sonuc?n=1051234TMJUOHS00",
+    "FailUrl": "https://tohumexpress.com/odeme/sonuc?n=1051234TMJUOHS00",
+    "OrderId": "1051234TMJUOHS00",
+    "PurchAmount": "1234.50",
+    "Lang": "TR",
+    "Rnd": "176722560000018529634",
+    "Hash": "KIGIXtdy4XjPTk6aM9KMr1bM9LA="
+   }
+  },
+  "deneme": [
+   {
+    "id": "1051234TMJUOHS00",
+    "tutar": "1234.50"
+   }
+  ]
+ },
+ "link_formsifre": {
+  "ayar": {
+   "aktif": true,
+   "mbr": "12",
+   "isyeri": "000000000111111",
+   "kullanici": "apitestkullanici",
+   "sifre": "test-sifre-123",
+   "anahtar": "test-merchant-pass",
+   "formSifre": true
+  },
+  "istek": {
+   "link": true
+  },
+  "yanit": {
+   "gateway": "https://vpos.ziraatkatilim.com.tr/MPI/3DHost.aspx",
+   "inputs": {
+    "MbrId": "12",
+    "MerchantID": "000000000111111",
+    "UserCode": "apitestkullanici",
+    "SecureType": "3DHost",
+    "TxnType": "Auth",
+    "InstallmentCount": "0",
+    "Currency": "949",
+    "OkUrl": "https://tohumexpress.com/odeme/sonuc?n=1051234TMJUOHS00",
+    "FailUrl": "https://tohumexpress.com/odeme/sonuc?n=1051234TMJUOHS00",
+    "OrderId": "1051234TMJUOHS00",
+    "PurchAmount": "1234.50",
+    "Lang": "TR",
+    "Rnd": "176722560000018529634",
+    "UserPass": "test-sifre-123",
+    "Hash": "KIGIXtdy4XjPTk6aM9KMr1bM9LA="
+   }
+  },
+  "deneme": [
+   {
+    "id": "1051234TMJUOHS00",
+    "tutar": "1234.50",
+    "link": true
+   }
+  ]
+ }
+}
