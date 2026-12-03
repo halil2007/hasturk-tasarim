@@ -57,7 +57,7 @@ def main():
         ad = f'Modüler Yükseltilmiş Bahçe Sebze Yatağı No:{no} ({L}x{W})'
         c['aciklama'] = aciklama(no, ad)
         c['metab'] = f'Uzun Sebze Yatağı No:{no} {L}x{W} cm – Bahçe Kulesi'
-        c['meta'] = f'{L}×{W}×30 cm modüler sebze yatağı: yaklaşık {A} m² ekim alanı, {T} L toprak. Gıdaya uygun, BPA içermeyen UV katkılı PP; 5 yıl garanti.'
+        c['meta'] = f'{L}×{W}×30 cm modüler yükseltilmiş sebze yatağı: yaklaşık {A} m² ekim alanı ve {T} litre toprak kapasitesi. Bej ve Gri renk seçeneği.'
         n += 1
         if no == '41': print(c['metab'], len(c['metab']), '|', len(c['meta']))
     print(n, 'ürün hazır')
