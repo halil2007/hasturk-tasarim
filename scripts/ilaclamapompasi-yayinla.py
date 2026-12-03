@@ -15,6 +15,7 @@ spec = importlib.util.spec_from_file_location('te', os.path.join(KOK, 'scripts',
 TE = importlib.util.module_from_spec(spec); spec.loader.exec_module(TE)
 V = os.path.join(KOK, 'veri', 'ilaclamapompasi')
 AD, ALAN = 'İlaçlama Pompası', 'ilaclamapompasi.com.tr'
+IP_ALAN = ALAN  # gerçek pompa sitesi; türev şablonlar (matbaa, petshop, çapraz tema) ALAN'ı değiştirir
 KV_ID = '499a639b3f1b4d54a09ccd87c6407b5a'
 
 # Kategoriler (ikas'taki yapı): tek ana kategori "pompa", dört alt kategori; bir ürün birden çok alt kategoride olabilir
@@ -273,6 +274,7 @@ def aciklama_yaz(h, d):
 
 # IP_TEMIZLE: Tohum Express şablonundan kalan gizli içerik (ekim takvimi, tohum/toprak önerileri, blog bağlantıları) pompa çıktısından sökülür
 def ip_temizle(h, f):
+    if ALAN != IP_ALAN: return h  # yalnız gerçek pompa sitesinde; türev şablonların (IP.ALAN değiştiren) çıktısı değişmez
     # Tohum Express ana sayfa betiği: kategoriler, tohum rafları, "bu ay ne ekilir" ve ekim takvimi (gizli kutulara yazıyordu)
     h = re.sub(r'// Kategoriler: gerçek ürün fotoğraflarıyla.*?(?=</script>)', '', h, count=1, flags=re.S)
     h = re.sub(r'<div id="(?:cats|cal|months|plist|steps|chipAy|chipList|ataRail|aromaRail|cicekRail|sebzeRail|firsatRail)"></div>', '', h)
