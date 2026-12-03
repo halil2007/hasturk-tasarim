@@ -1,5 +1,5 @@
 // Plan dosyasındaki ürünlerin yalnız açıklama (HTML) ve/veya meta başlık-açıklama alanlarını günceller (ikas yönetim API'si); başka hiçbir alana dokunmaz.
-// Plan: { urunler: [{ site: "hasturk"|"tarim", slug, ad, aciklama?, metaData?: { pageTitle?, description? } }] }. Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, PLAN, SITE, APPLY
+// Plan: { urunler: [{ site: "hasturk"|"tarim", slug, ad, aciklama?, metaData?: { pageTitle?, description? }, yeniSlug? }] }. yeniSlug: ürün adresi (başka üründe kullanılmıyorsa) değiştirilir. Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, PLAN, SITE, APPLY
 
 import { readFile, appendFile } from 'node:fs/promises';
 const env = process.env;
@@ -66,17 +66,24 @@ for (const u of plan) {
     const once = await oku(k.id);
     const yeniAcik = u.aciklama != null ? u.aciklama : once.description;
     const yeniMeta = u.metaData ? { ...once.metaData, pageTitle: u.metaData.pageTitle ?? (once.metaData || {}).pageTitle, description: u.metaData.description ?? (once.metaData || {}).description } : once.metaData;
+    if (u.yeniSlug) {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(u.yeniSlug)) throw new Error('yeniSlug geçersiz: ' + u.yeniSlug);
+      if (u.yeniSlug !== u.slug && bySlug.has(u.yeniSlug)) throw new Error('yeniSlug başka üründe kullanılıyor: ' + u.yeniSlug);
+    }
+    const slugDegisir = !!u.yeniSlug && u.yeniSlug !== ((once.metaData || {}).slug);
+    const yeniMeta2 = slugDegisir ? { ...(yeniMeta || once.metaData), slug: u.yeniSlug } : yeniMeta;
     const acikDegisir = (once.description || '') !== (yeniAcik || '');
     const metaDegisir = JSON.stringify([(once.metaData || {}).pageTitle, (once.metaData || {}).description]) !== JSON.stringify([(yeniMeta || {}).pageTitle, (yeniMeta || {}).description]);
-    if (!acikDegisir && !metaDegisir) { log(`= AYNI: ${once.name}`); continue; }
-    log(`~ ${once.name}:${acikDegisir ? ` açıklama ${(once.description || '').length} → ${yeniAcik.length} karakter;` : ''}${metaDegisir ? ` meta: "${(once.metaData || {}).pageTitle}" → "${yeniMeta.pageTitle}"` : ''}`);
+    if (!acikDegisir && !metaDegisir && !slugDegisir) { log(`= AYNI: ${once.name}`); continue; }
+    log(`~ ${once.name}:${acikDegisir ? ` açıklama ${(once.description || '').length} → ${yeniAcik.length} karakter;` : ''}${metaDegisir ? ` meta: "${(once.metaData || {}).pageTitle}" → "${yeniMeta.pageTitle}"` : ''}${slugDegisir ? ` adres: /${(once.metaData || {}).slug} → /${u.yeniSlug}` : ''}`);
     if (!apply) { tamam++; continue; }
-    const girdi = { ...once, description: yeniAcik, metaData: yeniMeta, variants: once.variants.map((v) => ({ ...v, stocks: undefined })) };
+    const girdi = { ...once, description: yeniAcik, metaData: yeniMeta2, variants: once.variants.map((v) => ({ ...v, stocks: undefined })) };
     await gql(`mutation($input: ${girdiTipi('saveProduct')}!) { saveProduct(input: $input) { id } }`, { input: await uyarla(girdi, girdiTipi('saveProduct')) });
     const sonra = await oku(k.id);
     if (sonra.description !== yeniAcik) throw new Error('açıklama yazıldıktan sonra farklı okundu');
     if (metaDegisir && ((sonra.metaData || {}).pageTitle !== yeniMeta.pageTitle || (sonra.metaData || {}).description !== yeniMeta.description)) throw new Error('meta yazıldıktan sonra farklı okundu');
-    const norm = (p) => JSON.stringify({ ...p, updatedAt: undefined, description: undefined, metaData: p.metaData && { slug: p.metaData.slug }, variants: p.variants.map((v) => ({ ...v, stocks: undefined, images: (v.images || []).map((i) => i.imageId) })) });
+    if (slugDegisir && (sonra.metaData || {}).slug !== u.yeniSlug) throw new Error('adres yazıldıktan sonra farklı okundu');
+    const norm = (p) => JSON.stringify({ ...p, updatedAt: undefined, description: undefined, metaData: p.metaData && { slug: slugDegisir ? undefined : p.metaData.slug }, variants: p.variants.map((v) => ({ ...v, stocks: undefined, images: (v.images || []).map((i) => i.imageId) })) });
     if (norm(once) !== norm(sonra)) { log(`! DURDU: ${once.name}: açıklama/meta dışında alan değişti`); hatalar.push(once.name); break; }
     log(`✓ ${once.name}: güncellendi`);
     tamam++;
