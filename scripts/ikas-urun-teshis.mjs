@@ -31,7 +31,7 @@ for (let page = 1; page < 60; page++) {
 const by = new Map(hepsi.map((p) => [p.metaData && p.metaData.slug, p]));
 const ALAN = `id name type deleted createdAt updatedAt releaseDate brandId tagIds weight maxQuantityPerCart categoryIds salesChannelIds hiddenSalesChannelIds
   salesChannels { id status minQuantityPerCart maxQuantityPerCart }
-  metaData { slug pageTitle }
+  metaData { slug pageTitle description } description
   variants { id sku isActive sellIfOutOfStock stocks { stockCount stockLocationId } prices { sellPrice currency priceListId } images { imageId isMain order } }`;
 const goster = async (slug, etiket) => {
   const k = by.get(slug);
@@ -40,6 +40,7 @@ const goster = async (slug, etiket) => {
   try { p = listOf(await gql(`query($id: StringFilterInput) { listProduct(id: $id) { data { ${ALAN} } } }`, { id: { eq: k.id } }), 'listProduct')[0]; }
   catch (e) { log('not: tam sorgu başarısız, yalın deneniyor: ' + e.message.slice(0, 200)); p = listOf(await gql(`query($id: StringFilterInput) { listProduct(id: $id) { data { id name categoryIds salesChannelIds salesChannels { id status } variants { id sku isActive sellIfOutOfStock stocks { stockCount } } } } }`, { id: { eq: k.id } }), 'listProduct')[0]; }
   log(`\n== ${etiket}: ${p.name} (/${slug})\n` + JSON.stringify(p, null, 1).slice(0, 3500));
+  log('META|' + slug + '|' + JSON.stringify({ t: p.metaData && p.metaData.pageTitle, d: p.metaData && p.metaData.description, a: String(p.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400), n: String(p.description || '').length }));
   log('OZET|' + etiket.split(' ')[0] + '|' + slug + '|' + p.name + '|' + (p.variants || []).map((v) => `${v.sku || '-'}:stok ${(v.stocks || []).reduce((a, x) => a + (x.stockCount || 0), 0)}:fiyat ${((v.prices || [])[0] || {}).sellPrice}:görsel ${(v.images || []).length}`).join(' ; '));
 };
 await goster(env.REFERANS, 'REFERANS (sitede görünen)');
