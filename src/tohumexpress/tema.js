@@ -44,6 +44,7 @@ const duzMetin = (x) => String(x).replace(/<script[\s\S]*?<\/script>|<style[\s\S
 const BILINEN = [ // kategori/ürün şablonunun bölümleri (içerik her sayfada değiştiği için başlık yerine görevine göre adlandırılır)
   [/^<nav class="crumb"/, 'Sayfa yolu'], [/^<div class="pd"/, 'Ürün görseli ve satın alma kutusu'], [/^<section class="blk" id="ekim"/, (h) => (/ekim|tohum|fide|çimlen/i.test(duzMetin(h.slice(0, 1500))) ? 'Ekim rehberi' : 'Kullanım rehberi')], [/^<section class="blk about"/, 'Ürün açıklaması ve özeti'],
   [/id="birlikte"/, 'Birlikte iyi gider'], [/id="benzer"/, 'Benzer ürünler'], [/^<section class="blk" id="yorumlar"/, 'Müşteri yorumları'], [/^<section class="blk faq"/, 'Sık sorulanlar'],
+  [/^<section class="blk wrap" id="psTrio"/, 'Öne çıkan ürün ve alışveriş kutuları'], // Pet Shop ana sayfası
   [/^<div class="kt-h"/, 'Kategori başlığı ve alt kategoriler'], [/^<div class="kt"/, 'Filtre ve ürün ızgarası'], [/^<section class="katbilgi"/, 'Kategori bilgi metni'],
 ];
 function bolumAdi(html, i) {

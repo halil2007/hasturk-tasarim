@@ -49,7 +49,7 @@ export function gerekenIzin(yol, yontem) {
   if (yol.startsWith('/abandoned-carts/')) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (/^\/(campaigns|campaign-coupons)(\/|$)/.test(yol)) return yontem === 'GET' ? 'orders:read' : 'ana';
   if (yol === '/cross-sell' || yol.startsWith('/cross-sell/')) return yontem === 'GET' ? 'orders:read' : 'ana';
-  if (/^\/(measurement|automations|activity|redirects|apps|collections|extensions|settings\/store|settings\/messages|settings\/checkout|settings\/product|theme)(\/|$)/.test(yol)) return 'ana'; // ölçüm anahtarları, otomasyonlar ve etkinlik geçmişi yalnız yönetici
+  if (/^\/(measurement|automations|activity|redirects|apps|collections|extensions|settings\/store|settings\/messages|settings\/checkout|settings\/product|theme|theme-colors)(\/|$)/.test(yol)) return 'ana'; // ölçüm anahtarları, otomasyonlar ve etkinlik geçmişi yalnız yönetici
   if (/^\/quotes\/(settings|\d+\/payment-link)$/.test(yol)) return yontem === 'GET' ? 'orders:read' : 'ana'; // fiyat teklifi: ayarlar ve ödeme linki yalnız yönetici
   if (/^\/quotes\/\d+$/.test(yol) && yontem === 'DELETE') return 'ana';
   if (/^\/quotes\/\d+\/send$/.test(yol)) return 'ana'; // teklif gönderimi imzalı kabul bağlantısını e-postalar: yalnız yönetici // teklif silme (dosyalarıyla, geri alınamaz) yalnız yönetici

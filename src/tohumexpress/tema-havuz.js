@@ -9,6 +9,7 @@ import { HAZIR, sablonAl, VARS as BASKI_VARS } from './baski.js';
 import { BASKI_JS } from './baski-site.js';
 import { teklifDemoSayfa } from './fiyat-teklif.js';
 import { magazaUygula } from './magaza.js';
+import { renkParam, renkEkle } from './tema-renk.js';
 
 export const HAVUZ = [
   // 'Tohum' + ' Express': pompa yayın betiği bu metni kendi adıyla değiştirdiği için parçalı yazılır
@@ -249,6 +250,7 @@ export async function petshopDemoYanit(req, env, url, F, opt = {}) {
   const m = opt.magaza || {};
   h = magazaUygula(h, { esik: m.esik, kargo: m.kargo }); // ücretsiz kargo eşiği ve kargo ücreti mağaza ayarından
   h = markaDoldur(h, url, m);
+  h = renkEkle(h, renkParam(url.searchParams.get('renk'), 'petshop')); // renk önizlemesi (?renk=5 × rrggbb); mağazanın kayıtlı renkleri demoya uygulanmaz
   const ek = '<meta name="robots" content="noindex,nofollow"><script>var __dp=location.pathname.replace(/^\\/petshop-demo(?=\\/|$)/,"")||"/";window.CANLI=' + js(C) + ';' + PS_DEMO_JS + '</script><style>' + PS_DEMO_CSS + '</style>';
   h = h.replace(/<meta name="robots"[^>]*>/gi, '').replace('<head>', '<head>' + ek);
   h = h.replace(/<body([^>]*)>/, '<body$1><div class="mtDemoBant">Pet Shop teması · tasarım önizlemesi (demo) — fiyatlar örnektir, sipariş alınmaz</div>');

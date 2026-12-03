@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+# Türetilmiş temalarda renk değişkenleri (yayın anında): sayfa CSS'indeki sabit palet renkleri CSS değişkenine bağlanır.
+# Böylece mağaza sahibi panelden (Temalar › Renkler) beş temel renk seçtiğinde Worker yalnız :root'u yazar
+# (src/tohumexpress/tema-renk.js); yeniden derleme ya da yayın gerekmez.
+#
+# Varsayılan görünüm değişmez: değişkenlerin varsayılan değerleri bugünkü sabit renklerdir (VARS bloğu).
+# Yalnız CSS bağlamında çalışır: <style>…</style> blokları ve style="…" öznitelikleri. Özel özellik tanımları
+# (--x: #…) ve var(--x, #…) yedek değerleri olduğu gibi kalır. SVG/JS içindeki renkler değiştirilmez.
+#
+# Genel yapı: TEMALAR[<tema>] = { hex: {sabit renk: değişken}, rgba: {r,g,b: değişken}, dugme: (zemin değişkenleri),
+#   dugme_var: düğme metni değişkeni, vars: {yeni değişken: varsayılan} }. Şimdilik yalnız Pet Shop etkin;
+#   Matbaa/Pompa için aynı biçimde bir giriş eklemek ve şablon betiğinde uygula(h, '<tema>') çağırmak yeterli.
+import re
+
+TEMALAR = {
+    'petshop': {
+        # sabit renk (büyük/küçük harf duyarsız) → değişken
+        'hex': {
+            '#1E4E8C': '--g', '#173E70': '--g-d', '#13294B': '--g-dd', '#EAF1FA': '--g-s',
+            '#F26B3A': '--o', '#D9521F': '--o-d', '#FFF0E8': '--o-s', '#FFB08F': '--o-l',
+            '#F6F7F9': '--cream', '#EEF0F3': '--sand', '#1D2738': '--ink',
+            '#E8EEF7': '--g-ac', '#0F2140': '--g-ddd', '#C9D8EE': '--g-t1', '#F3F7FC': '--g-t2', '#DCE8F7': '--g-t3',
+            '#F2F4F7': '--ps-z2', '#FAFBFC': '--ps-z1',
+        },
+        # yarı saydam tonlar: rgba(r,g,b,a) → color-mix(in srgb, var(--x) a%, transparent)
+        'rgba': {(19, 41, 75): '--g-dd', (30, 78, 140): '--g', (242, 107, 58): '--o'},
+        # bu zeminlerin üzerindeki beyaz yazı = düğme metni
+        'dugme': ('--g', '--g-d', '--o', '--o-d'),
+        'dugme_var': '--ps-dm',
+        # yeni değişkenlerin varsayılanı (bugünkü sabit renkler; :root'ta tanımlı olanlar burada yok)
+        'vars': {'--o-l': '#FFB08F', '--g-ac': '#E8EEF7', '--g-ddd': '#0F2140', '--g-t1': '#C9D8EE', '--g-t2': '#F3F7FC', '--g-t3': '#DCE8F7',
+                 '--ps-z2': '#F2F4F7', '--ps-z1': '#FAFBFC', '--ps-dm': '#fff'},
+    },
+}
+
+_KORU = re.compile(r'--[\w-]+\s*:[^;{}]*|var\(\s*--[\w-]+\s*,[^()]*\)')  # tanımlar ve var() yedekleri
+_RGBA = re.compile(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(0?\.\d+|1|0)\s*\)')
+_KURAL = re.compile(r'\{([^{}]*)\}')
+_BEYAZ = re.compile(r'(?<![-\w])color\s*:\s*#fff(?:fff)?\b', re.I)
+
+
+def _css(c, T):
+    korunan = []
+    def koru(m): korunan.append(m.group(0)); return '\x00%d\x00' % (len(korunan) - 1)
+    c = _KORU.sub(koru, c)
+    for x, v in T['_hexre']:
+        c = x.sub('var(' + v + ')', c)
+    def rgba(m):
+        v = T['rgba'].get((int(m.group(1)), int(m.group(2)), int(m.group(3))))
+        if not v: return m.group(0)
+        a = float(m.group(4)); return 'color-mix(in srgb,var(%s) %s%%,transparent)' % (v, ('%g' % (a * 100)))
+    c = _RGBA.sub(rgba, c)
+    zemin = re.compile(r'background(?:-color)?\s*:\s*var\((?:' + '|'.join(re.escape(z) for z in T['dugme']) + r')\)')
+    def kural(m):
+        ic = m.group(1)
+        if zemin.search(ic): ic = _BEYAZ.sub('color:var(' + T['dugme_var'] + ')', ic)
+        return '{' + ic + '}'
+    c = _KURAL.sub(kural, c)
+    return re.sub('\x00(\\d+)\x00', lambda m: korunan[int(m.group(1))], c)
+
+
+def _hazirla(tema):
+    T = TEMALAR[tema]
+    if '_hexre' not in T:
+        T['_hexre'] = [(re.compile(re.escape(x) + r'(?![0-9a-fA-F])', re.I), v) for x, v in T['hex'].items()]
+    return T
+
+
+def uygula(h, tema):
+    """Sayfa HTML'inde CSS renklerini değişkene bağlar ve yeni değişkenlerin varsayılanlarını <head>'e ekler."""
+    T = _hazirla(tema)
+    h = re.sub(r'(<style\b[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + _css(m.group(2), T) + m.group(3), h, flags=re.S)
+    h = re.sub(r'(\sstyle=")([^"]*)(")', lambda m: m.group(1) + _css('{' + m.group(2) + '}', T)[1:-1] + m.group(3), h)
+    if '</head>' in h:
+        h = h.replace('</head>', '<style id="temaRenkVars">:root{' + ';'.join(k + ':' + v for k, v in T['vars'].items()) + '}</style></head>', 1)
+    return h

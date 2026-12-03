@@ -35,6 +35,7 @@ def _ip():
 
 import importlib.util as _iu
 _sp = _iu.spec_from_file_location('ps_filtre', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'filtre.py')); FILTRE = _iu.module_from_spec(_sp); _sp.loader.exec_module(FILTRE)
+_sp = _iu.spec_from_file_location('tema_renk', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tema_renk.py')); TEMA_RENK = _iu.module_from_spec(_sp); _sp.loader.exec_module(TEMA_RENK)
 OZ_JS = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'ozellik.js'), encoding='utf-8').read()
 def nrm(s):  # Türkçe harf duyarsız karşılaştırma anahtarı
     s = str(s or '').replace('İ', 'i').replace('I', 'ı').lower()
@@ -604,7 +605,7 @@ def dosyalar():
         if yol.endswith('.html'):
             if re.search(r'panel|eposta', yol): continue  # yönetim paneli ve e-posta şablonları temadan bağımsız
             f = yol.split('tohumexpress-', 1)[1][:-5]
-            out[ON + yol] = [v[0], v[1], donustur(v[2], f)]
+            out[ON + yol] = [v[0], v[1], TEMA_RENK.uygula(donustur(v[2], f), 'petshop')]  # renkler CSS değişkenine bağlı (panel › Temalar › Renkler)
         elif yol.startswith('/tv-') or '/ps-' in yol:
             out[yol] = v
     L, kaynak = demo_urunler()
