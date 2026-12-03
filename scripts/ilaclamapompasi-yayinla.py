@@ -316,15 +316,15 @@ def ip_temizle(h, f):
                       "((A) => { const au = A(UU), son = au[au.length - 1]; return Object.keys(URUN).filter((x) => x !== UU && x.indexOf('|') < 0 && A(x).some((a) => au.includes(a))).sort((a, b) => ((A(b)[A(b).length - 1] === son) - (A(a)[A(a).length - 1] === son)) || (!!URUN[b][4] - !!URUN[a][4])).slice(0, 12); })((x) => (((window.CANLI || {})[x] || {}).alt || []))")
     if f in ('teslimat-ve-iade', 'mesafeli-satis-sozlesmesi', 'on-bilgilendirme-formu'):
         # Cayma hakkı istisnalarındaki tohum/fide/toprak/gübre örnekleri bu sitenin ürünlerinde yok: yalnız örnekler çıkarılır, madde metni ve sırası korunur
-        h = h.replace(' (canlı bitki ve fideler bu kapsamdadır)', '').replace(' (ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler)', '')
-        h = h.replace(' Tohum paketlerinin iade edilebilmesi için ambalajlarının açılmamış, bozulmamış ve kullanılmamış olması gerekir.', '')
-        h = h.replace('Çabuk bozulma tehlikesi olan canlı bitki ve fideler, ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler ile ambalajı açılmış tohum paketleri gibi Yönetmelik\'te sayılan ürünlerde cayma hakkı kullanılamaz.',
-                      'Yönetmelik\'te sayılan ürünlerde cayma hakkı kullanılamaz.')
         if f == 'teslimat-ve-iade':  # yalnız tohum paketine özgü 22. madde çıkar, sonraki maddeler bir kayar
             i = h.find('<p>22. Tohum paketlerinin iade edilebilmesi')
             if i >= 0:
                 j = h.find('</p>', i) + 4; k = h.find('<!--/SAYFA-->', j)
                 h = h[:i] + re.sub(r'<p>(\d+)\. ', lambda m: '<p>' + str(int(m.group(1)) - 1) + '. ', h[j:k].lstrip('\n')) + h[k:]
+        h = h.replace(' (canlı bitki ve fideler bu kapsamdadır)', '').replace(' (ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler)', '')
+        h = h.replace(' Tohum paketlerinin iade edilebilmesi için ambalajlarının açılmamış, bozulmamış ve kullanılmamış olması gerekir.', '')
+        h = h.replace('Çabuk bozulma tehlikesi olan canlı bitki ve fideler, ambalajı açılmış toprak, torf, gübre ve benzeri dökme ürünler ile ambalajı açılmış tohum paketleri gibi Yönetmelik\'te sayılan ürünlerde cayma hakkı kullanılamaz.',
+                      'Yönetmelik\'te sayılan ürünlerde cayma hakkı kullanılamaz.')
     return h
 
 def gorseller(out):
