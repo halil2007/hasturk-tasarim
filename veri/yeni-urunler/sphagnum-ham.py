@@ -8,7 +8,7 @@ AD = 'HG Saf/Ham Sphagnum Torf 70 Lt'
 SLUG = {'hasturk': 'hg-saf-ham-sphagnum-torf-70-lt', 'tarim': 'hg-saf-ham-sphagnum-torf-70-litre'}  # iki mağazada adres farklı
 SKU = 'HG-SHM-70L'
 FIYAT = 1250
-STOK = 20
+STOK = 1000
 GORSEL = 'https://raw.githubusercontent.com/halil2007/hasturk-tasarim/08edc351ae6b94679777091fec7245ad8c6db893/public/gorsel/hg-saf-ham-sphagnum-torf-70-lt.webp'
 KATEGORILER = [{'name': 'Topraklar', 'slug': 'topraklar', 'pageTitle': 'Topraklar', 'description': 'Topraklar', 'children': [
     {'name': 'Toprak Düzenleyiciler ve Katkı Maddeleri', 'slug': 'toprak-duzenleyiciler-ve-katki-maddeleri', 'pageTitle': 'Toprak Düzenleyiciler ve Katkı Maddeleri',

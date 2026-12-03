@@ -9,7 +9,7 @@ SLUG = 'hg-asidik-sphagnum-torfu-70-lt'  # HasTürk adresi
 SLUG_TARIM = 'hg-asidik-sphagnum-torfu-70-litre'  # Tarım Dünyası adresi (iki mağazada adres farklı olsun diye)
 SKU = 'HG-SPH-70L'
 FIYAT = 1250
-STOK = 20
+STOK = 1000
 GORSEL = 'https://raw.githubusercontent.com/halil2007/hasturk-tasarim/9457e24f2d136dc1db40fcb577acd50d2d7ff1fd/public/gorsel/hg-asidik-sphagnum-torfu-70-lt.webp'
 KATEGORILER = [{'name': 'Topraklar', 'slug': 'topraklar', 'pageTitle': 'Topraklar', 'description': 'Topraklar', 'children': [
     {'name': 'Toprak Düzenleyiciler ve Katkı Maddeleri', 'slug': 'toprak-duzenleyiciler-ve-katki-maddeleri', 'pageTitle': 'Toprak Düzenleyiciler ve Katkı Maddeleri',
