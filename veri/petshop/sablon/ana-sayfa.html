@@ -5,13 +5,19 @@
 .trip figcaption{max-width:calc(100% - 28px)}
 .chip .dot svg{width:22px;height:22px}
 .catgrid.ps3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.catgrid.ps3 .cat:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
-.cat img[src*="ps-yer"]{object-fit:cover;opacity:.9}
+.catgrid.ps3 .cat:first-child,.catgrid.ps2 .cat:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+.cat img.psUrunG,.trip img.psUrunG{object-fit:contain;background:#fff;padding:8%}
 .feat .im{background:#fff;display:grid;place-items:center;padding:18px}.feat .im img{max-height:300px;object-fit:contain}
 .feat .fp s{color:#98A2B3;font-weight:500}
 .guides.ps6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .guide small{display:block;margin-top:10px;font-size:12px;color:#8A93A3}
 .sets img{object-fit:contain;background:#fff;border-radius:14px;padding:6px}
+.ask{background:var(--g)!important}.ask .bub span:not(.me){background:#fff!important}.ask .bub .me{background:#DCE8F7!important;color:var(--g-dd)!important}
+.search-big a{margin-right:6px}
+.trip figure:has(img.psUrunG){background:#F2F4F7}.trip img.psUrunG{padding:8% 10% 26%!important}.trip figure:has(img.psUrunG) figcaption{color:var(--ink)}
+.catgrid.ps2{grid-template-columns:repeat(2,minmax(0,1fr))}.catgrid.ps2 .cat,.catgrid.ps2 .cat:first-child{aspect-ratio:16/9}
+@media (max-width:860px){.catgrid.ps2 .cat,.catgrid.ps2 .cat:first-child{aspect-ratio:1/1}.trip.psYok{display:none}}
+.cat:has(img.psUrunG){background:#F2F4F7}
 @media (max-width:1100px){.catgrid.ps3{grid-template-columns:repeat(3,minmax(0,1fr))}.guides.ps6{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.catgrid.ps3{grid-template-columns:1fr 1fr}.guides.ps6{grid-template-columns:1fr}}
 </style>
@@ -117,8 +123,12 @@ addEventListener('DOMContentLoaded', function () {
   var tl = function (n) { return '₺' + (+n).toLocaleString('tr-TR', { maximumFractionDigits: 2 }); };
   var gor = function (s) { return U[s] && U[s][5] && !/ps-yer/.test(U[s][5]); };
   var ind = function (s) { var u = U[s]; return u && u[3] && u[3] > u[2] ? (u[3] - u[2]) / u[3] : 0; };
+  // fotoğrafı henüz eklenmemiş kartlarda: o türün görselli bir ürünü
+  document.querySelectorAll('img[data-yedek]').forEach(function (im) { if (!/ps-yer/.test(im.getAttribute('src'))) return; var k = im.dataset.yedek, s = K.find(function (x) { return KC[x] === k && gor(x) && U[x][4]; }) || K.find(function (x) { return KC[x] === k && gor(x); }); if (s) { im.src = typeof IMG === 'function' ? IMG(U[s][5]) : U[s][5]; im.classList.add('psUrunG'); } });
+  var tp = document.querySelector('.trip'); if (tp && !tp.querySelector('img:not(.psUrunG):not([src*="ps-yer"])')) tp.classList.add('psYok');
   // türüne göre: ürün sayısı (katalogdan)
-  document.querySelectorAll('#psKat .cat').forEach(function (a) { var k = a.dataset.k, n = K.filter(function (s) { return KC[s] === k; }).length, sm = a.querySelector('small'); if (sm && n) sm.textContent = n + ' ürün'; });
+  document.querySelectorAll('#psKat .cat').forEach(function (a) { var k = a.dataset.k, n = K.filter(function (s) { return KC[s] === k; }).length, sm = a.querySelector('small'); if (sm && n) sm.textContent = n + ' ürün'; if (K.length && !n) a.remove(); });
+  var pk = document.getElementById('psKat'); if (pk) { var c = pk.children.length; if (c === 2 || c === 4) { pk.classList.remove('ps3'); pk.classList.add('ps2'); } if (!c) pk.closest('section').hidden = true; }
   // öne çıkan: en yüksek indirimli, görselli, stokta ürün
   var F = K.filter(function (s) { return U[s][4] && gor(s) && ind(s) > 0; }).sort(function (a, b) { return ind(b) - ind(a); })[0], fe = document.getElementById('psFeat');
   if (F && fe) { var u = U[F]; fe.href = '/' + F; fe.hidden = false; document.getElementById('psFeatAd').textContent = u[0]; document.getElementById('psFeatM').textContent = (u[1] ? u[1] + ' · ' : '') + '%' + Math.round(ind(F) * 100) + ' indirimli';
@@ -133,7 +143,7 @@ addEventListener('DOMContentLoaded', function () {
     var t = R.dataset.psRail, q = R.dataset.q ? new RegExp(R.dataset.q, 'i') : null;
     var L = K.filter(function (s) { if (!U[s][4]) return false; if (t === 'indirim') return ind(s) > 0; if (KC[s] !== t) return false; return !q || q.test((AL[s] || []).join(' ') + ' ' + U[s][0]); });
     L.sort(function (a, b) { return (gor(b) - gor(a)) || (t === 'indirim' ? ind(b) - ind(a) : 0); });
-    var h = ''; try { h = typeof card === 'function' ? L.slice(0, 10).map(function (s) { return card(s); }).join('') : ''; } catch (e) { h = ''; }
+    var h = ''; try { h = typeof card === 'function' ? L.slice(0, 5).map(function (s) { return card(s); }).join('') : ''; } catch (e) { h = ''; }
     if (!h) { R.closest('section').hidden = true; return; } R.innerHTML = h;
   });
 });

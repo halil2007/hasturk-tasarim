@@ -233,6 +233,7 @@ export async function petshopDemoYanit(req, env, url, F, opt = {}) {
       img: ok(u.img) ? u.img : yer, kategori: /^[a-z0-9-]{2,60}$/.test(u.kat || '') ? u.kat : 'kedi' };
     if (u.eski && +u.eski > c.fiyat) c.eski = +u.eski;
     if (u.alt_ad) c.alt = [String(u.alt_ad).slice(0, 80)];
+    if (/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d$/.test(u.t || '')) c.t = u.t;
     if (Array.isArray(u.v) && u.v.length) { c.v = u.v.map((x) => [String(x[0]).slice(0, 60), +x[1] || 0, x[2] == null ? null : +x[2], x[3] ? 1 : 0, ok(x[4]) ? x[4] : '', '']); c.secenekTip = 'Seçenek'; }
     if (u.slug === sl && Array.isArray(u.galeri) && u.galeri.length) c.galeri = u.galeri.filter(ok).map((g) => g.replace(/\/image_\d+\./, '/image_1080.'));
     C[u.slug] = c;

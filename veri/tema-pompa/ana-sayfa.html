@@ -1,0 +1,96 @@
+<style>
+.ipa section{padding:56px 0}
+.ipa h2.serif{font-size:clamp(26px,3vw,36px);color:var(--g-dd);margin:0 0 8px;line-height:1.15}
+.ipa .alt{color:var(--muted);font-size:16px;margin:0 0 26px}
+.ipa .bas{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ipa .bas a{font-weight:700;color:var(--g);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+/* tanıtım */
+.ipa-hero{background:linear-gradient(135deg,var(--g) 0%,var(--g-d) 55%,var(--g-dd) 100%);color:#fff;padding:0!important;position:relative;overflow:hidden}
+.ipa-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;min-height:440px;position:relative;z-index:1}
+.ipa-hero .wrap:has(.gv:empty){grid-template-columns:1fr;min-height:320px}
+.ipa-hero .et{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.ipa-hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:16px 0 14px;color:#fff}
+.ipa-hero h1 em{font-style:normal;color:#7fd38a}
+.ipa-hero p{font-size:17.5px;line-height:1.6;color:rgba(255,255,255,.86);max-width:540px;margin:0 0 24px}
+.ipa-hero .bt{display:flex;gap:12px;flex-wrap:wrap}
+.ipa-hero .b1{background:var(--o);color:#fff;border-radius:12px;padding:14px 22px;font-weight:800;font-size:15.5px}
+.ipa-hero .b1:hover{background:var(--o-d)}
+.ipa-hero .b2{border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15.5px}
+.ipa-hero .b2:hover{background:rgba(255,255,255,.1)}
+.ipa-hero .gv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;background:#fff;border-radius:24px;padding:26px 22px 18px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.ipa-hero .gv:empty{display:none}
+.ipa-hero .gv a{display:grid;gap:8px;justify-items:center;color:var(--ink);text-align:center}
+.ipa-hero .gv img{width:100%;height:250px;object-fit:contain}
+.ipa-hero .gv a:nth-child(2) img{height:210px}.ipa-hero .gv a:nth-child(3) img{height:170px}
+.ipa-hero .gv span{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--g-s);border-radius:999px;padding:4px 10px}
+/* güven şeridi */
+.ipa-g{border-bottom:1px solid var(--line);background:#fff;padding:0!important}
+.ipa-g .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.ipa-g div.i{display:flex;gap:12px;align-items:center;padding:18px 16px;border-right:1px solid var(--line)}
+.ipa-g div.i:last-child{border-right:0}
+.ipa-g svg{width:28px;height:28px;color:var(--g);flex:none}
+.ipa-g b{display:block;font-size:14.5px}.ipa-g small{color:var(--muted);font-size:13px}
+/* kategoriler */
+.ipa-k{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ipa-k a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.ipa-k a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,24,40,.12)}
+.ipa-k .g{background:linear-gradient(180deg,var(--cream),#fff);aspect-ratio:1/1;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.ipa-k .g img{width:78%;height:78%;object-fit:contain}
+.ipa-k .g.yer{background:var(--sand)}
+.ipa-k .m{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.ipa-k b{font-size:17px;color:var(--g-dd)}.ipa-k small{color:var(--muted);font-size:14px;line-height:1.5}
+.ipa-k i{font-style:normal;font-weight:800;color:var(--g);font-size:14px;margin-top:auto}
+/* ürünler */
+.ipa-u{background:var(--cream)}
+.ipa-u .rail,.ipa-r .rail{grid-template-columns:repeat(4,1fr)}
+.ipa-r:nth-child(even){background:var(--cream)}
+@media (max-width:1000px){.ipa-hero .wrap{grid-template-columns:1fr;gap:26px;padding-top:30px;padding-bottom:34px;min-height:0}.ipa-k,.ipa-u .rail,.ipa-r .rail{grid-template-columns:repeat(2,1fr)}.ipa-g .wrap{grid-template-columns:1fr 1fr}.ipa-g div.i:nth-child(2){border-right:0}.ipa-g div.i{border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.ipa section{padding:40px 0}.ipa-hero .gv{padding:16px 10px 12px;gap:6px}.ipa-hero .gv img{height:150px}.ipa-hero .gv a:nth-child(2) img{height:128px}.ipa-hero .gv a:nth-child(3) img{height:104px}.ipa-hero .gv span{font-size:11px;padding:3px 7px}.ipa-k{gap:10px}.ipa-k .m{padding:12px}.ipa-k b{font-size:15px}.ipa-k small{display:none}.ipa-g .wrap{grid-template-columns:1fr}.ipa-g div.i{border-right:0}}
+</style>
+<div class="ipa">
+<section class="ipa-hero"><div class="wrap">
+ <div>
+  <span class="et">Kategoriye göre alışveriş</span>
+  <h1 class="serif">Aradığınız ürün, <em>tek adreste</em>.</h1>
+  <p>Kategorilere göz atın; her ürünün özellikleri, seçenekleri ve kullanım bilgisi kendi sayfasında açıkça yazılı.</p>
+  <div class="bt"><a class="b1" href="#urunler">Ürünleri incele →</a><a class="b2" href="#kategoriler">Kategoriler</a></div>
+ </div>
+ <div class="gv"><!--TEMA_HERO--></div>
+</div></section>
+
+<section class="ipa-g"><div class="wrap">
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><div><b>975 TL üzeri ücretsiz kargo</b><small>Altındaki siparişlerde sabit ücret</small></div></div>
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><b>Açık ürün bilgisi</b><small>Özellik ve seçenekler sayfasında</small></div></div>
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div><b>Seçimde yardım</b><small>Telefon ve WhatsApp</small></div></div>
+ <div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Güvenli alışveriş</b><small>256 bit SSL ile korunur</small></div></div>
+</div></section>
+
+<section id="kategoriler"><div class="wrap">
+ <div class="bas"><div><h2 class="serif">Kategoriler</h2><p class="alt">İhtiyacınıza göre bir kategoriden başlayın.</p></div><a href="/kategori">Tüm ürünler →</a></div>
+ <div class="ipa-k"><!--TEMA_KATKART--></div>
+</div></section>
+
+<section class="ipa-u" id="urunler"><div class="wrap">
+ <div class="bas"><div><h2 class="serif">Çok tercih edilen ürünler</h2><p class="alt">Stokta olan, sık tercih edilen ürünler.</p></div><a href="/kategori">Tüm ürünler →</a></div>
+ <div class="rail" id="ipCok"></div>
+</div></section>
+<div id="tmRaf"></div>
+</div>
+<div hidden><div id="ataRail"></div><div id="cal"></div><div id="cats"></div><div id="chipAy"></div><div id="chipList"></div><div id="months"></div><div id="plist"></div><div id="steps"></div></div>
+<script>/* TEMA_ANA */
+addEventListener('DOMContentLoaded', function () {
+  var C = window.CANLI || {}, U = typeof URUN !== 'undefined' ? URUN : {}, d = document;
+  var es = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var var_ = function (s) { var c = C[s]; return U[s] && U[s][4] && !(c && (c.aktif === false || c.gizle)); };
+  var kart = function (L) { try { return L.map(function (s) { return card(s); }).join(''); } catch (e) { return ''; } };
+  var uy = function (s, k, a) { var c = C[s]; return c && c.kategori === k && (!a || (c.alt || []).indexOf(a) >= 0); };
+  var tum = Object.keys(U).filter(var_);
+  var cok = ((window.TEMA_COK || []).length ? window.TEMA_COK.filter(var_) : tum).slice(0, 8), el = d.getElementById('ipCok');
+  if (el) { el.innerHTML = kart(cok); if (!cok.length) el.closest('section').hidden = true; }
+  // kategori kartlarında ürün sayısı
+  d.querySelectorAll('[data-say]').forEach(function (x) { var p = x.getAttribute('data-say').split('|'), n = tum.filter(function (s) { return uy(s, p[0], p[1]); }).length; if (n) x.textContent = n + ' ürün'; });
+  // kategori rafları: sitenin kendi ağacından (window.TEMA_RAF), ürünü olan ilk 4 kategori
+  var R = (window.TEMA_RAF || []).map(function (r) { return [r, tum.filter(function (s) { return uy(s, r[2], r[3]) && cok.indexOf(s) < 0; }).slice(0, 4)]; }).filter(function (x) { return x[1].length >= 2; }).slice(0, 4);
+  var t = d.getElementById('tmRaf'); if (t) t.innerHTML = R.map(function (x) { var r = x[0]; return '<section class="ipa-r"><div class="wrap"><div class="bas"><div><h2 class="serif">' + es(r[0]) + '</h2></div><a href="' + es(r[1]) + '">Tümünü gör →</a></div><div class="rail">' + kart(x[1]) + '</div></div></section>'; }).join('');
+});
+</script>

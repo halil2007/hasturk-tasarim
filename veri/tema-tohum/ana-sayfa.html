@@ -1,0 +1,91 @@
+<style>
+.tmA .hero .wrap:has(.trip:empty){grid-template-columns:1fr}
+.tmA .trip:empty{display:none}
+.tmA .trip figure:only-child{grid-row:span 2;grid-column:span 2}
+.tmA .trip figure.yer{background:var(--sand)}
+.tmA .catgrid .cat.yer{background:linear-gradient(160deg,var(--g) 0%,var(--g-dd) 100%)}
+.tmA .seo .cols:empty{display:none}
+.tmA .rehber{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start}
+.tmA .rehber .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tmA .rehber .cols div{background:var(--cream);border-radius:16px;padding:18px 20px}
+.tmA .rehber .cols b{display:block;margin-bottom:8px;font-size:14.5px}
+.tmA .rehber .cols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.tmA .rehber .cols a{color:inherit;min-height:32px;display:inline-flex;align-items:center}
+.tmA .rehber h2{font-size:30px;margin:0 0 14px;color:var(--g-dd);line-height:1.15}
+.tmA .rehber p{color:var(--muted);font-size:15px;margin:0 0 12px}
+.tmA .rehber .lnk{font-weight:600;color:var(--g)}
+.tmA .blk:last-child{padding-bottom:72px}
+@media (max-width:860px){.tmA .rehber{grid-template-columns:1fr;gap:20px}.tmA .rehber .cols{grid-template-columns:1fr}.tmA .blk:last-child{padding-bottom:48px}}
+</style>
+<div class="tmA">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Kategoriye göre alışveriş</span>
+        <h1 class="serif">Aradığınız ürün, <em>tek adreste</em>.</h1>
+        <p class="lead">Kategorilere göz atın; her ürünün özellikleri, seçenekleri ve kullanım bilgisi kendi sayfasında açıkça yazılı.</p>
+        <div class="btns">
+          <a class="btn pri" href="/kategori">Ürünleri incele <span aria-hidden="true">→</span></a>
+          <a class="btn sec" href="#kategoriler">Kategoriler</a>
+        </div>
+      </div>
+      <div class="trip"><!--TEMA_HERO--></div>
+    </div>
+  </section>
+
+  <div class="wrap trust">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>975 TL üzeri ücretsiz kargo</b><small>Altındaki siparişlerde sabit ücret</small></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><b>Açık ürün bilgisi</b><small>Özellik ve seçenekler sayfasında</small></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><div><b>Bize sorun</b><small>Ürün seçimi ve kullanımı</small></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Güvenli ödeme</b><small>256 bit SSL ile korunur</small></div></div>
+  </div>
+
+  <section class="blk wrap" id="kategoriler">
+    <div class="head">
+      <div><h2 class="serif">Kategoriler</h2><p>İhtiyacınıza göre bir kategoriden başlayın.</p></div>
+      <a class="more" href="/kategori">Tüm ürünler</a>
+    </div>
+    <div class="catgrid"><!--TEMA_KATKART--></div>
+  </section>
+
+  <section class="blk wrap" id="tmCokB">
+    <div class="head">
+      <div><span class="eyb">Çok tercih edilen</span><h2 class="serif">Öne çıkan ürünler</h2><p>Stokta olan, sık tercih edilen ürünler.</p></div>
+      <a class="more" href="/kategori">Tümünü gör</a>
+    </div>
+    <div class="rail" id="tmCok"></div>
+  </section>
+
+  <div id="tmRaf"></div>
+
+  <section class="blk wrap">
+    <div class="rehber">
+      <div>
+        <span class="eyb">Rehber</span>
+        <h2 class="serif">Doğru ürünü seçmek için</h2>
+        <p>Ürün seçimi, kullanım ve bakım üzerine yazılarımızı rehber bölümünde bulabilirsiniz. Aradığınızı bulamazsanız bize yazın.</p>
+        <a class="lnk" href="/blog">Rehbere git →</a>
+      </div>
+      <div class="cols" id="tmKol"></div>
+    </div>
+  </section>
+</div>
+<div hidden><div id="ataRail"></div><div id="cal"></div><div id="cats"></div><div id="chipAy"></div><div id="chipList"></div><div id="months"></div><div id="plist"></div><div id="steps"></div></div>
+<script>/* TEMA_ANA */
+addEventListener('DOMContentLoaded', function () {
+  var C = window.CANLI || {}, U = typeof URUN !== 'undefined' ? URUN : {}, d = document, K = window.TEMA_KAT || {};
+  var es = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var var_ = function (s) { var c = C[s]; return U[s] && U[s][4] && !(c && (c.aktif === false || c.gizle)); };
+  var kart = function (L) { try { return L.map(function (s) { return card(s); }).join(''); } catch (e) { return ''; } };
+  var uy = function (s, k, a) { var c = C[s]; return c && c.kategori === k && (!a || (c.alt || []).indexOf(a) >= 0); };
+  var tum = Object.keys(U).filter(var_);
+  var cok = ((window.TEMA_COK || []).length ? window.TEMA_COK.filter(var_) : tum).slice(0, 10), el = d.getElementById('tmCok');
+  if (el) { el.innerHTML = kart(cok); if (!cok.length) d.getElementById('tmCokB').hidden = true; }
+  d.querySelectorAll('[data-say]').forEach(function (x) { var p = x.getAttribute('data-say').split('|'), n = tum.filter(function (s) { return uy(s, p[0], p[1]); }).length; if (n) x.textContent = n + ' ürün'; });
+  // kategori rafları: sitenin kendi ağacından (window.TEMA_RAF), ürünü olan ilk 4 kategori
+  var R = (window.TEMA_RAF || []).map(function (r) { return [r, tum.filter(function (s) { return uy(s, r[2], r[3]) && cok.indexOf(s) < 0; }).slice(0, 5)]; }).filter(function (x) { return x[1].length >= 2; }).slice(0, 4);
+  var t = d.getElementById('tmRaf'); if (t) t.innerHTML = R.map(function (x) { var r = x[0]; return '<section class="blk wrap"><div class="head"><div><h2 class="serif">' + es(r[0]) + '</h2>' + (r[4] ? '<p>' + es(r[4]) + '</p>' : '') + '</div><a class="more" href="' + es(r[1]) + '">Tümünü gör</a></div><div class="rail">' + kart(x[1]) + '</div></section>'; }).join('');
+  // rehber sütunları: alt kategorisi olan ilk 4 ana kategori
+  var kol = d.getElementById('tmKol'); if (kol) kol.innerHTML = Object.keys(K).filter(function (k) { return (K[k][2] || []).length; }).slice(0, 4).map(function (k) { var a = K[k], L = a[3] || '/kategori?k=' + k; return '<div><b>' + es(a[0]) + '</b><ul>' + a[2].slice(0, 4).map(function (b) { return '<li><a href="' + es(L + (L.indexOf('?') < 0 ? '?' : '&') + 'alt=' + encodeURIComponent(b)) + '">' + es(b) + '</a></li>'; }).join('') + '</ul></div>'; }).join('');
+});
+</script>

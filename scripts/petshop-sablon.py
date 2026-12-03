@@ -33,6 +33,9 @@ def _ip():
     spec = importlib.util.spec_from_file_location('ip_petshop', os.path.join(KOK, 'scripts', 'ilaclamapompasi-yayinla.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('ps_filtre', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'filtre.py')); FILTRE = _iu.module_from_spec(_sp); _sp.loader.exec_module(FILTRE)
+OZ_JS = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'ozellik.js'), encoding='utf-8').read()
 def nrm(s):  # Türkçe harf duyarsız karşılaştırma anahtarı
     s = str(s or '').replace('İ', 'i').replace('I', 'ı').lower()
     s = s.translate(str.maketrans('ıışğüöç', 'iisguoc'))
@@ -116,21 +119,21 @@ def M(k):  # metinler.json'daki alan, yoksa varsayılan (biçim uyuşmazsa varsa
     if isinstance(d, dict) and not isinstance(v, dict): return d
     if isinstance(d, dict): return {**d, **v}
     return v
-def T(s): return str(s or '').replace('{kargo_esik}', ESIK).replace('{magaza}', AD_YER)
+def T(s): return str(s or '').replace('{kargo_esik}', ESIK).replace('{magaza}', AD_YER).replace('{firma_adi}', AD_YER).replace('{telefon}', '0505 118 29 29').replace('{eposta}', 'info@hasturkgubre.com.tr')
 
 # ---------- renk, metin ----------
 # Sıcak, güven veren palet: derin lacivert (ana) + mercan turuncu (vurgu) + açık krem zemin
 RENK = {'--g: #1d6b34': '--g: #1E4E8C', '--g-d: #0f4220': '--g-d: #173E70', '--g-dd: #0a2e16': '--g-dd: #13294B', '--g-l: #6fae3c': '--g-l: #2E8B57',
         '--g-s: #eef5e8': '--g-s: #EAF1FA', '--o: #f08a00': '--o: #F26B3A', '--o-d: #c86f00': '--o-d: #D9521F', '--o-s: #fff3e2': '--o-s: #FFF0E8',
-        '--cream: #f5f7f4': '--cream: #FBF7F1', '--sand: #eef1ec': '--sand: #F5EFE6', '--ink: #17201a': '--ink: #1D2738',
-        '--muted: #5d685f': '--muted: #5E6878', '--line: #e3e7e1': '--line: #ECE4D8'}
+        '--cream: #f5f7f4': '--cream: #F6F7F9', '--sand: #eef1ec': '--sand: #EEF0F3', '--ink: #17201a': '--ink: #1D2738',
+        '--muted: #5d685f': '--muted: #5E6878', '--line: #e3e7e1': '--line: #E6E8EC'}
 BUL = M('bulten') or {}
 METIN = [
     ('Her tohumda ekim zamanı, derinlik ve çimlenme bilgisi', 'Mama, kum ve aksesuar: türüne ve yaşına göre seçin'),
     ('Ekim zamanı geldiğinde haber verelim', T(BUL.get('baslik'))),
-    ('Ayda bir e-posta: o ay ne ekilir, yeni gelen tohumlar.', T(BUL.get('metin'))),
+    ('Ayda bir e-posta: o ay ne ekilir, yeni gelen tohumlar.', T(BUL.get('alt') or BUL.get('metin'))),
     ('Abone olarak ekim hatırlatmaları ve yeni ürünlerle', 'Abone olarak kampanyalar ve yeni ürünlerle'),
-    ('Sebze, çiçek, çim, aromatik ve ata tohumları; fide toprağı ve doğal gübreler. Her tohumda ekim bilgisiyle.', T(M('alt_bilgi'))),
+    ('Sebze, çiçek, çim, aromatik ve ata tohumları; fide toprağı ve doğal gübreler. Her tohumda ekim bilgisiyle.', T((M('alt_bilgi') or {}).get('tanitim') if isinstance(M('alt_bilgi'), dict) else M('alt_bilgi'))),
     ('<b>Bize sorun</b> ekim ve bakım', '<b>Bize sorun</b> ürün seçimi'), ('Ekim rehberi ve ürün detayları ↓', 'Ürün bilgisi ve detaylar ↓'),
     ('Bu ay ekebileceğiniz tohumlara göz atın.', 'Evcil hayvan ürünlerimize göz atın.'), ('Bu ay ne ekilir? →', 'Ürünleri incele →'),
     ('Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.', 'Kampanya ve yeni ürünlerden e-posta ile haberdar olmak istiyorum.'),
@@ -183,37 +186,64 @@ IK = {  # küçük işlevsel ikonlar (güven şeridi)
 def svg(k): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IK.get(k, IK["guven"])}</svg>'
 def e(x): return H.escape(T(x))
 
+def fk(*ks):  # ilk mevcut fotoğraf anahtarı (metinler.json anahtarı, sonra sözleşmedeki anahtar)
+    for k in ks:
+        if k and foto_var(k): return k
+    return ks[0] if ks else ''
+def MJ(*yol, vars=None):  # metinler.json içinde yol; yoksa varsayılan
+    v = _M
+    for k in yol:
+        if not isinstance(v, dict) or k not in v: return vars
+        v = v[k]
+    return v
 def ana_html():
     t = open(os.path.join(SAB, 'ana-sayfa.html'), encoding='utf-8').read()
-    hero = ''
-    for i, s in enumerate(M('hero') or []):
-        tag = 'h1' if i == 0 else 'h2'
-        hero += (f'<div class="sl{" on" if i == 0 else ""}"><img class="bg" src="{foto(s.get("foto", ""))}" alt="{e(foto_alt(s.get("foto", ""), ""))}"{"" if i == 0 else " loading=\"lazy\""}>'
-                 f'<div class="tx"><span class="et">{e(s.get("etiket"))}</span><{tag}>{e(s.get("baslik"))}</{tag}><p>{e(s.get("metin"))}</p>'
-                 f'<a class="bt" href="{H.escape(s.get("link") or "/kategori")}">{e(s.get("dugme") or "İncele")} <span aria-hidden="true">→</span></a></div></div>')
-    nok = ''.join(f'<button type="button" aria-label="{i + 1}. slayt"{" class=\"on\"" if i == 0 else ""}></button>' for i in range(len(M('hero') or [])))
-    ban = ''.join(f'<a class="bn bn{i + 1}" href="{H.escape(b.get("link") or "/kategori")}"><img src="{foto(b.get("foto", ""))}" alt="{e(foto_alt(b.get("foto", ""), ""))}" loading="lazy">'
-                  f'<span class="tx"><small>{e(b.get("ust"))}</small><b>{e(b.get("baslik"))}</b><i>{e(b.get("dugme") or "İncele")} →</i></span></a>' for i, b in enumerate((M('banner') or [])[:2]))
-    gv = ''.join(f'<div>{svg(g.get("ikon"))}<span><b>{e(g.get("baslik"))}</b>{e(g.get("metin"))}</span></div>' for g in (M('guven') or [])[:4])
-    tur = ''.join(f'<a href="{KLINK_H(a)}"><span class="ft"><img src="{foto("kat-" + a["slug"])}" alt="{H.escape(foto_alt("kat-" + a["slug"], a["ad"]))}" loading="lazy"></span><b>{H.escape(a["ad"])}</b><small>{H.escape(a.get("kisa", ""))}</small></a>' for a in AGAC)
-    km = M('kampanya') or {}
-    kmp = (f'<div class="tx"><span class="et">{e(km.get("etiket"))}</span><h2>{e(km.get("baslik"))}</h2><p>{e(km.get("metin"))}</p>'
-           f'<a class="bt" href="{H.escape(km.get("link") or "/kategori")}">{e(km.get("dugme") or "İncele")} →</a></div><div class="gr"><img src="{foto(km.get("foto") or "hero-karisik")}" alt="{e(foto_alt(km.get("foto") or "hero-karisik", ""))}" loading="lazy"></div>')
-    rh = ''.join(f'<a href="{H.escape(r.get("link") or "/kategori")}"><span class="ft"><img src="{foto(r.get("foto", ""))}" alt="{e(foto_alt(r.get("foto", ""), ""))}" loading="lazy"></span><span class="mi"><b>{e(r.get("baslik"))}</b><small>{e(r.get("metin"))}</small><i>{e(r.get("dugme") or "Ürünlere bak")} →</i></span></a>' for r in (M('rehber') or [])[:3])
-    sss = ''.join(f'<details><summary>{e(q.get("soru"))}</summary><p>{e(q.get("cevap"))}</p></details>' for q in (M('sss') or []))
-    B = M('bolum') or {}
-    bb = lambda k: (e((B.get(k) or ['', ''])[0]), e((B.get(k) or ['', ''])[1]) if len(B.get(k) or []) > 1 else '')
+    he = MJ('hero', vars=[]) or []
+    h0 = he[0] if he else {}
+    yb = MJ('yan_banner', vars=[]) or []
+    # hero sağ: 3 fotoğraf (ana görsel + 2 yan afiş)
+    fig = []
+    ana_k = fk(h0.get('foto_anahtar'), 'hero-karisik', 'hero-kedi')
+    fig.append((ana_k, h0.get('link') or '/kategori', 'Tüm ürünler', 'Kedi, köpek, kuş, balık ve kemirgen', AGAC[0]['slug'] if AGAC else ''))
+    yed = ['hero-kedi', 'hero-kopek']; ykat = ['kedi', 'kopek']
+    for n, b in enumerate(yb[:2]):
+        k = fk(b.get('foto_anahtar'), ['banner-yatak', 'banner-tasima'][n], yed[n])
+        fig.append((k, b.get('link') or '/kategori', b.get('ust') or '', b.get('baslik') or '', ykat[n]))
+    trip = ''.join(f'<figure><a href="{H.escape(l)}"><img src="{foto(k)}" alt="{e(foto_alt(k, b2))}" data-yedek="{yk}"{"" if n == 0 else " loading=\"lazy\""}></a><figcaption><b>{e(b1)}</b>{e(b2)}</figcaption></figure>'
+                   for n, (k, l, b1, b2, yk) in enumerate(fig))
+    bas = T(h0.get('baslik') or 'Kedi ve köpeğiniz için mama, kum ve bakım ürünleri')
+    # başlıktaki "mama, kum ve bakım" kısmı vurgulu (TE'deki <em> gibi)
+    m = re.search(r'(mama.*)$', bas)
+    h1 = H.escape(bas[:m.start()]) + '<em>' + H.escape(m.group(1)) + '</em>' if m else H.escape(bas)
+    gv = ''.join(f'<div>{svg({"kilit": "kart"}.get(g.get("simge"), g.get("simge")))}<div><b>{e(g.get("baslik"))}</b><small>{e(g.get("metin"))}</small></div></div>' for g in (MJ('guven', vars=[]) or [])[:4])
+    tg = MJ('turune_gore', vars={}) or {}
+    tl = tg.get('turler') or [{'slug': a['slug'], 'ad': a['ad'], 'metin': a.get('kisa', ''), 'link': KLINK(a)} for a in AGAC]
+    tur = ''.join(f'<a class="cat" data-k="{H.escape(x.get("slug", ""))}" href="{H.escape(x.get("link") or "/kategori")}"><img src="{foto(fk(x.get("foto_anahtar"), "kat-" + x.get("slug", "")))}" alt="{e(x.get("ad"))}" data-yedek="{H.escape(x.get("slug", ""))}" loading="lazy">'
+                  f'<div class="tx"><b>{e(x.get("ad"))}</b><small>{e(x.get("metin"))}</small></div><span class="go" aria-hidden="true">→</span></a>' for x in tl)
+    bb = MJ('bolum_basliklari', vars={}) or {}
     rafs = ''
-    for k, veri in (('indirim', 'data-tur="indirim"'), ('kedi', 'data-k="' + (AGAC[0]['slug'] if AGAC else 'kedi') + '"'), ('kopek', 'data-k="' + (AGAC[1]['slug'] if len(AGAC) > 1 else 'kopek') + '"')):
-        b0, b1 = bb(k)
-        lk = '/kategori' if k == 'indirim' else (KLINK_H(AGAC[0]) if k == 'kedi' else KLINK_H(AGAC[1]))
-        rafs += (f'<section class="ps-raf" {veri}><div class="wrap"><div class="bas"><div><h2 class="serif">{b0}</h2><p>{b1}</p></div>'
-                 f'<div class="ok2"><a href="{lk}">Tümünü gör →</a><button type="button" class="ka l" aria-label="Önceki ürünler">‹</button><button type="button" class="ka r" aria-label="Sonraki ürünler">›</button></div></div>'
-                 f'<div class="rail ps-rail"></div></div></section>')
-        if k == 'indirim': rafs += '__KAMPANYA_YERI__'
-    t = t.replace('__RAFLAR__', rafs.replace('__KAMPANYA_YERI__', '<section class="ps-kmp"><div class="wrap"><div class="ic">' + kmp + '</div></div></section>'))
-    for a, b in (('__HERO__', hero), ('__NOKTA__', nok), ('__BANNER__', ban), ('__GUVEN__', gv), ('__TUR__', tur), ('__REHBER__', rh), ('__SSS__', sss),
-                 ('__B_TUR__', bb('tur')[0]), ('__B_TUR_P__', bb('tur')[1]), ('__B_REH__', bb('rehber')[0]), ('__B_REH_P__', bb('rehber')[1])):
+    for key, tur_k, q, lk in (('indirimli', 'indirim', '', '/kategori'), ('kedi', 'kedi', 'mama|kum', '/kategori?k=kedi'), ('kopek', 'kopek', 'mama|ödül', '/kategori?k=kopek')):
+        b = bb.get(key) or {}
+        rafs += (f'<section class="blk wrap"><div class="head"><div><h2 class="serif">{e(b.get("baslik"))}</h2><p>{e(b.get("alt"))}</p></div>'
+                 f'<a class="more" href="{H.escape(lk)}">{e(b.get("dugme") or "Tümünü gör")}</a></div>'
+                 f'<div class="rail" data-ps-rail="{tur_k}"{" data-q=\"" + q + "\"" if q else ""}></div></section>')
+    mr = MJ('mama_rehberi', vars={}) or {}
+    IKR = ['<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', '<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/>', '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+           '<path d="M3 12h18M6 12a6 6 0 0 0 12 0"/><path d="M8 8h8"/>', '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>']
+    rh = ''.join(f'<div class="guide"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IKR[n % 6]}</svg></div>'
+                 f'<h3>{e(k.get("baslik"))}</h3><p>{e(k.get("metin"))}</p>{"<small>Kaynak: " + e(k.get("kaynak")) + "</small>" if k.get("kaynak") else ""}</div>' for n, k in enumerate(mr.get('kutular') or []))
+    rafs += (f'<section class="blk wrap" id="rehber"><div class="head"><div><span class="eyb">Rehber</span><h2 class="serif">{e(mr.get("baslik") or "Mama seçim rehberi")}</h2><p>{e(mr.get("alt"))}</p></div></div>'
+             f'<div class="guides ps6">{rh}</div></section>') if rh else ''
+    sss = ''.join(f'<details><summary>{e(q.get("soru"))}</summary><p>{e(q.get("cevap"))}</p></details>' for q in (VARS_METIN['sss']))
+    cols = ''.join(f'<div><b>{H.escape(a["ad"])}</b><ul>' + ''.join(f'<li><a href="{KLINK_H(a, b)}">{H.escape(b["ad"])}</a></li>' for b in a.get('alt', [])[:5]) + '</ul></div>' for a in AGAC[:4])
+    sor = MJ('bize_sorun', vars={}) or {}
+    sets = ''.join(f'<a href="{KLINK_H(a, b)}">{H.escape(b["ad"])}</a>' for a in AGAC[:2] for b in a.get('alt', [])[:2])
+    ar = ' '.join(f'<a href="/kategori?q={quote(x)}">{x}</a>' for x in ['kedi maması', 'kedi kumu', 'köpek maması', 'ödül maması'])
+    for a, b in (('__EYEBROW__', 'Kedi, köpek, kuş, akvaryum ve kemirgen'), ('__H1__', h1), ('__LEAD__', e(h0.get('alt'))), ('__BTN1__', e(h0.get('buton') or 'Alışverişe başla')),
+                 ('__BTN1_L__', H.escape(h0.get('link') or '/kategori')), ('__ARANAN__', ar), ('__TRIP__', trip), ('__ESIK__', ESIK), ('__TRUST__', gv),
+                 ('__B_TUR__', e(tg.get('baslik') or 'Türüne göre alışveriş')), ('__B_TUR_P__', e(tg.get('alt'))), ('__TUR__', tur), ('__RAFLAR__', rafs),
+                 ('__SOR_B__', e(sor.get('baslik') or 'Hangi ürün size uygun?')), ('__SOR_M__', 'WhatsApp\'tan yazın, birlikte seçelim.'), ('__SETS__', sets),
+                 ('__SEO_COLS__', cols), ('__SSS__', sss)):
         t = t.replace(a, b)
     return t
 
@@ -262,32 +292,46 @@ def kaynak_html():  # atıf gerektiren (CC BY…) fotoğrafların kaynak notu: H
 
 # ---------- kategori sayfası: sol kategori ağacı, tür etiketleri, sıralama ----------
 KAT_EK = '<style>' + (
-    '.ps-agac{border-bottom:1px solid var(--line);padding:0 0 14px;margin:0 0 14px}.ps-agac>b{display:block;font-size:15px;color:var(--g-dd);margin:2px 0 10px}'
-    '.ps-agac ul{list-style:none;margin:0;padding:0}.ps-agac li a{display:flex;align-items:center;min-height:36px;padding:6px 10px;border-radius:10px;font-size:14px;color:#3A4456}.ps-agac li a:hover{background:var(--sand)}'
-    '.ps-agac li.on>a{background:var(--g-s);color:var(--g);font-weight:700}.ps-agac ul ul{margin:2px 0 6px 12px;border-left:2px solid var(--line);padding-left:6px}.ps-agac ul ul a{font-size:13.5px;min-height:34px}'
-    '.ps-et{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.ps-et button{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:7px 15px;font:inherit;font-size:13.5px;font-weight:600;color:#3A4456;cursor:pointer}'
-    '.ps-et button.on{border-color:var(--g);background:var(--g-s);color:var(--g)}.card.ps-gz{display:none!important}.ps-et button[hidden],.ps-et[hidden]{display:none!important}'
-    '#fBox .ps-0{opacity:.55;cursor:default}'
+    # sol panel: derli toplu, pet shop'a özgü gruplar (TE filtre arayüzü korunur)
+    '#flt{background:#fff}#fBox .fg3 summary{font-size:14.5px;color:var(--g-dd);min-height:32px;align-items:center}#fBox .fg3 .op{gap:0}'
+    '#fBox .fg3 label{font-size:14px;min-height:36px;padding:2px 0;color:#3A4456}#fBox .fg3 label em{background:#F2F4F7;border-radius:999px;padding:1px 8px;font-size:12px}'
+    '#fBox .fg3.psUzun:not(.psAcik) .op label.psFz:not(:has(input:checked)){display:none}'
+    '.psTum{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--g);padding:8px 0 0;min-height:40px;cursor:pointer}'
+    '.psAra{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;margin:0 0 6px;background:#fff}.psAra:focus{outline:2px solid var(--g-s);border-color:var(--g)}'
+    '#fBox .psTek{display:grid;gap:0}'
+    '.ps-agac{border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 12px}.ps-agac>b{display:block;font-size:14.5px;color:var(--g-dd);margin:0 0 8px}'
+    '.ps-agac ul{list-style:none;margin:0;padding:0}.ps-agac a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:5px 10px;border-radius:10px;font-size:14px;color:#3A4456}.ps-agac a:hover{background:#F2F4F7}'
+    '.ps-agac a small{color:var(--muted);font-size:12px}.ps-agac li.on>a{background:var(--g-s);color:var(--g);font-weight:700}.ps-agac li.ac>a{font-weight:700;color:var(--g-dd)}'
+    '.ps-agac ul ul{margin:2px 0 6px 14px;border-left:2px solid var(--line);padding-left:6px}.ps-agac ul ul a{font-size:13.5px;min-height:34px}'
+    '.psHiz{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.psHiz button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:600;color:#3A4456;cursor:pointer}'
+    '.psHiz button:hover{border-color:#C9CFD8}.psHiz button.on{border-color:var(--g);background:var(--g-s);color:var(--g)}.psHiz[hidden]{display:none!important}'
+    '#actF button{border-radius:999px!important}#actF .clr{font-weight:700;color:var(--o-d)!important}'
     '.ps-bos{border:1px dashed var(--line);border-radius:16px;padding:28px 24px;text-align:center;background:#fff;margin:8px 0 24px}.ps-bos b{display:block;font-size:17px;color:var(--g-dd);margin-bottom:6px}.ps-bos p{margin:0 0 14px;color:var(--muted)}.ps-bos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;color:var(--g)}'
-    '@media (min-width:861px){#flt{position:static!important;max-height:none!important;overflow:visible!important}}@media (max-width:860px){.ps-agac li a{min-height:44px}#flt label{min-height:44px}}'
+    '.kt>section,.kt>aside{min-width:0}'
+    '@media (max-width:860px){.ps-agac a{min-height:44px}#fBox .fg3 label{min-height:44px}.psHiz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.psHiz::-webkit-scrollbar{display:none}.psHiz button{flex:none;min-height:44px}}'
     ) + '</style><script>' + r"""
-addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search),k=q.get('k')||'',alt=q.get('alt')||'',K=window.PS_KAT||{},f=document.getElementById('flt'),fb=document.getElementById('fBox');
+(function(){var d=document,acik={},kapali={},ara={};
  var es=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
- if(f&&fb&&Object.keys(K).length){
-  var h='<div class="ps-agac"><b>Kategoriler</b><ul><li class="'+(k?'':'on')+'"><a href="/kategori">Tüm ürünler</a></li>'+Object.keys(K).map(function(s){var a=K[s],on=s===k;return '<li class="'+(on&&!alt?'on':'')+'"><a href="/kategori?k='+s+'">'+es(a[0])+'</a>'+(on&&a[2].length?'<ul>'+a[2].map(function(b){return '<li class="'+(b===alt?'on':'')+'"><a href="/kategori?k='+s+'&alt='+encodeURIComponent(b)+'">'+es(b)+'</a></li>'}).join('')+'</ul>':'')+'</li>'}).join('')+'</ul></div>';
-  fb.insertAdjacentHTML('beforebegin',h)}
- var ET=[['Yetişkin',/yetişkin|adult/i],['Yavru',/yavru|kitten|puppy|junior/i],['Kısırlaştırılmış',/kısır|sterili|neutered/i],['Tahılsız',/tahılsız|grain free/i],['Yaş mama',/konserve|pouch|yaş mama|gravy|jöle|sos içinde/i],['Ödül',/ödül|stick|treat|bisküvi/i],['Kum',/kum\b|kumu/i]],sec={};
- var b2=document.querySelector('.bar2');if(b2){var et=document.createElement('div');et.className='ps-et';et.innerHTML=ET.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+x[0]+'</button>'}).join('');b2.insertAdjacentElement('afterend',et);
-  et.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.dataset.i;if(sec[i])delete sec[i];else sec[i]=1;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));uyg()})}
- var uyg=function(){var g=document.getElementById('grid');if(!g)return;var L=Object.keys(sec);g.querySelectorAll('.card').forEach(function(c){var t=(c.querySelector('h3')||c).textContent;c.classList.toggle('ps-gz',L.length>0&&!L.some(function(i){return ET[i][1].test(t)}))});duzen()};
- var duzen=function(){var g=document.getElementById('grid');if(fb)[].forEach.call(fb.children,function(x){var sm=x.querySelector('summary'),t=(sm?sm.textContent:x.textContent).trim();
-   if(/^Puan/.test(t)||(/^Marka/.test(t)&&x.querySelectorAll('input').length<2))x.style.display='none';
-   if(/^Alt kategori/.test(t)&&!k)x.style.display='none'});
-  var et=document.querySelector('.ps-et');if(et&&g){var T=[].map.call(g.querySelectorAll('.card'),function(c){return (c.querySelector('h3')||c).textContent});[].forEach.call(et.querySelectorAll('button'),function(b){b.hidden=!b.classList.contains('on')&&!T.some(function(t){return ET[b.dataset.i][1].test(t)})});et.hidden=![].some.call(et.querySelectorAll('button'),function(b){return !b.hidden})}
-  if(alt&&k&&K[k]&&K[k][2].indexOf(alt)>=0){var kh=document.getElementById('kH'),kc=document.getElementById('kC');if(kh&&kh.textContent!==alt)kh.textContent=alt;if(kc&&kc.dataset.ps!==alt){kc.dataset.ps=alt;kc.innerHTML='<a href="/kategori?k='+k+'">'+es(K[k][0])+'</a> / '+es(alt)}
-   var var0=fb&&[].some.call(fb.querySelectorAll('input[data-gk="alt"]'),function(i){return i.value===alt});
-   if(!var0&&g&&!document.querySelector('.ps-bos')){g.hidden=true;var pg=document.querySelector('.pager,.pg,#pager');if(pg)pg.hidden=true;g.insertAdjacentHTML('afterend','<div class="ps-bos"><b>Bu kategoride henüz ürün yok.</b><p>'+es(K[k][0])+' kategorisindeki diğer ürünlere göz atabilirsiniz.</p><a href="/kategori?k='+k+'">Tüm '+es(K[k][0].toLocaleLowerCase('tr'))+' ürünleri ›</a></div>')}}};
- var g=document.getElementById('grid');if(g){new MutationObserver(uyg).observe(g,{childList:true});uyg()}});
+ // uzun listeler: ilk 7 + "Tümünü göster"; 10'dan uzunsa arama kutusu. Açık/kapalı durumu yeniden çizimde korunur.
+ window.psFbSonra=function(){var fb=d.getElementById('fBox');if(!fb)return;[].forEach.call(fb.querySelectorAll('details.fg3'),function(g){var sm=g.querySelector('summary'),ad=sm?sm.textContent.trim():'',op=g.querySelector('.op');if(!op)return;
+   if(kapali[ad])g.open=false;else if(acik[ad])g.open=true;
+   g.addEventListener('toggle',function(){if(g.open){acik[ad]=1;delete kapali[ad]}else{kapali[ad]=1;delete acik[ad]}});
+   var L=op.querySelectorAll('label');if(L.length<=8||g.querySelector('#gMin'))return;g.classList.add('psUzun');if(acik['+'+ad])g.classList.add('psAcik');
+   [].forEach.call(L,function(l,i){if(i>=7)l.classList.add('psFz')});
+   if(L.length>10){var q=d.createElement('input');q.type='search';q.className='psAra';q.placeholder=ad+' ara';q.setAttribute('aria-label',ad+' içinde ara');q.value=ara[ad]||'';op.insertBefore(q,op.firstChild);
+     var sz=function(){var t=q.value.trim().toLocaleLowerCase('tr');ara[ad]=q.value;if(t)g.classList.add('psAcik');else if(!acik['+'+ad])g.classList.remove('psAcik');[].forEach.call(L,function(l){l.style.display=t&&l.textContent.toLocaleLowerCase('tr').indexOf(t)<0?'none':''})};
+     q.addEventListener('input',sz);if(q.value)sz()}
+   var b=d.createElement('button');b.type='button';b.className='psTum';var yaz=function(){b.textContent=g.classList.contains('psAcik')?'Daha az göster':'Tümünü göster ('+L.length+')'};yaz();
+   b.addEventListener('click',function(){g.classList.toggle('psAcik');if(g.classList.contains('psAcik'))acik['+'+ad]=1;else delete acik['+'+ad];yaz()});op.appendChild(b)})};
+ addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search),k=q.get('k')||'',alt=q.get('alt')||'',K=window.PS_KAT||{},fb=d.getElementById('fBox');
+  var U=typeof URUN!=='undefined'?URUN:{},C=window.CANLI||{},say=function(s,a){return Object.keys(U).filter(function(x){var c=C[x]||{};return (typeof KAT_C!=='undefined'?KAT_C[x]:c.kategori)===s&&(!a||(c.alt||[]).indexOf(a)>=0)}).length};
+  if(fb&&Object.keys(K).length){
+   var h='<nav class="ps-agac" aria-label="Kategori ağacı"><b>Kategoriler</b><ul><li class="'+(k||q.get('q')?'':'on')+'"><a href="/kategori">Tüm ürünler<small>'+Object.keys(U).length+'</small></a></li>'+Object.keys(K).map(function(s){var a=K[s],on=s===k,n=say(s);if(!n&&!on)return '';
+     return '<li class="'+(on?(alt?'ac':'on'):'')+'"><a href="/kategori?k='+s+'"'+(on&&!alt?' aria-current="page"':'')+'>'+es(a[0])+'<small>'+n+'</small></a>'+(on&&a[2].length?'<ul>'+a[2].map(function(b){var m=say(s,b);return m||b===alt?'<li class="'+(b===alt?'on':'')+'"><a href="/kategori?k='+s+'&alt='+encodeURIComponent(b)+'"'+(b===alt?' aria-current="page"':'')+'>'+es(b)+'<small>'+m+'</small></a></li>':''}).join('')+'</ul>':'')+'</li>'}).join('')+'</ul></nav>';
+   fb.insertAdjacentHTML('beforebegin',h)}
+  if(alt&&k&&K[k]){var kh=d.getElementById('kH'),kc=d.getElementById('kC');if(kh)kh.textContent=alt;if(kc)kc.innerHTML='<a href="/kategori?k='+k+'">'+es(K[k][0])+'</a> / '+es(alt);
+   if(!say(k,alt)){var g=d.getElementById('grid');if(g){g.hidden=true;g.insertAdjacentHTML('afterend','<div class="ps-bos"><b>Bu kategoride henüz ürün yok.</b><p>'+es(K[k][0])+' kategorisindeki diğer ürünlere göz atabilirsiniz.</p><a href="/kategori?k='+k+'">Tüm '+es(K[k][0].toLocaleLowerCase('tr'))+' ›</a></div>')}}}});
+})();
 </script>"""
 
 # ---------- ürün sayfası: sekmeler (açıklama · besleme notu · teslimat ve iade) ----------
@@ -308,7 +352,7 @@ FAV = ('<a href="/hesabim#favori" class="ps-fav" aria-label="Favorilerim"><svg v
        '<path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>Favoriler</span></a>')
 BF = '"Nunito", Inter, system-ui, sans-serif'
 STIL = ('<style id="psStil">'
-        'body{background:var(--cream)!important}'
+        'body{background:#fff!important}'
         '.serif,h1,h2,h3{font-family:' + BF + '}.serif{letter-spacing:-.01em}'
         '.mtLogo{display:inline-flex;align-items:center;gap:8px;height:100%;white-space:nowrap}'
         '.mtLogo b{font-family:' + BF + ';font-weight:900;font-size:23px;letter-spacing:-.02em;color:var(--g-dd)}'
@@ -317,19 +361,20 @@ STIL = ('<style id="psStil">'
         '.announce{background:var(--g-dd)!important;color:#E8EEF7!important}.announce b{color:#FFB08F!important}'
         'header.top{box-shadow:0 1px 0 var(--line),0 6px 18px -14px rgba(19,41,75,.25);border-bottom:0!important}'
         # masaüstü: tek satır — logo · menü · arama · hesap/favori/sepet
-        '@media (min-width:861px){header.top .bar{display:grid!important;grid-template-columns:auto auto minmax(180px,1fr) auto;grid-template-areas:"logo nav ara akt";column-gap:22px;height:84px!important;align-items:center}'
+        '@media (min-width:861px){header.top .bar{display:grid!important;grid-template-columns:auto auto minmax(280px,1fr) auto;grid-template-areas:"logo nav ara akt";column-gap:20px;height:80px!important;align-items:center}'
         'header.top .bar .logo{grid-area:logo;height:52px!important}header.top .bar .ust-nav{grid-area:nav;display:block!important;position:static}'
         'header.top .bar>form.search{grid-area:ara;display:flex!important;max-width:none;height:48px;border-radius:999px;background:var(--cream);border:1.5px solid var(--line);padding-left:16px}'
         'header.top .bar>form.search input{min-width:0}header.top .bar>form.search button{border-radius:999px;height:38px;min-width:44px;background:var(--g);font-weight:700;padding:0 18px}header.top .bar>form.search:focus-within{background:#fff;border-color:var(--g)}'
         'header.top .acts{grid-area:akt;gap:4px}header.top .ara-ac{display:none!important}header.top .acts a{width:auto!important;min-width:44px;height:46px;padding:0 10px;border-radius:999px;display:flex!important;align-items:center;gap:8px}'
-        'header.top .acts a:hover{background:var(--cream)}header.top .acts a span{display:inline!important;font-weight:600;font-size:14px}header.top .acts .cnt{left:24px;right:auto}'
+        'header.top .acts a:hover{background:var(--cream)}header.top .acts a{padding:0!important;justify-content:center;width:46px!important}header.top .acts a span:not(.cnt){display:none!important}header.top .acts .cnt{left:auto;right:2px}'
         'header.top .ust-nav>ul{display:flex;gap:2px;flex-wrap:nowrap;align-items:center;margin:0;padding:0}header.top .ust-nav .mdl{height:46px;font-size:14.5px;font-weight:700;padding:0 10px;border-radius:999px;color:var(--g-dd);white-space:nowrap}'
         'header.top .ust-nav .md:hover>.mdl{background:var(--cream)}header.top .ust-nav .ps-tum .mdl{background:var(--g);color:#fff;padding:0 16px 0 14px;gap:8px;margin-right:6px}header.top .ust-nav .ps-tum .mdl svg{color:#fff}header.top .ust-nav .ps-tum:hover>.mdl{background:var(--g-d)}'
         '.ps-hb{width:18px;height:18px}'
         '.ust-nav .mega{top:100%!important}'
         '}'
-        '@media (min-width:861px) and (max-width:1279px){header.top .ust-nav .ps-tur{display:none!important}header.top .acts a span{display:none!important}header.top .acts .cnt{left:auto;right:2px}}'
-        '@media (min-width:1280px) and (max-width:1399px){header.top .acts .ps-fav span,header.top .acts .acc span{display:none!important}}'
+        'header.top .ust-nav .ps-tur:nth-child(n+5){display:none!important}'
+        '@media (max-width:1279px){header.top .ust-nav .ps-tur{display:none!important}}'
+        '@media (min-width:1280px) and (max-width:1439px){header.top .ust-nav .ps-tur:nth-child(n+4){display:none!important}}'
         # mega menü
         '.ust-nav .mega{border-radius:0 0 20px 20px}.ust-nav .mg{display:flex!important;gap:28px}.ust-nav .mg>.ms{flex:1;min-width:0}'
         '.ust-nav .ms>ul{columns:2;column-gap:28px;list-style:none;margin:0;padding:0}.ust-nav .ms>ul>li{break-inside:avoid}.ust-nav .ms>ul>li>a{display:block;padding:7px 0;font-weight:600;color:var(--g-dd)}.ust-nav .ms>ul>li.ps-l3>a{padding:4px 0 4px 14px;font-weight:500;color:var(--muted);font-size:13.5px}'
@@ -351,6 +396,7 @@ STIL = ('<style id="psStil">'
         '.card .badge{background:var(--o)!important;color:#fff!important;border-radius:999px!important;font-weight:800}.card .badge.out{background:#667085!important}'
         '.card .add{border-radius:999px!important;min-height:44px;background:var(--g-s)!important;color:var(--g)!important;border:0!important;font-weight:700}.card .add:hover{background:var(--g)!important;color:#fff!important}'
         '.card .fav{width:44px!important;height:44px!important}'
+        '.psRoz{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.psRoz i{font-style:normal;font-size:11.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:999px;background:#F2F4F7;color:#475467;white-space:nowrap}.psRoz i:first-child{background:var(--g-s);color:var(--g)}'
         '.tbI{position:relative}.tbI::before{content:"";position:absolute;inset:-12px}'
         '.facts,.yearbar,.tpBar,.tpO,.tpP,.teSy{display:none!important}'
         '.tabbar{grid-template-columns:repeat(5,1fr)!important}'
@@ -359,12 +405,12 @@ STIL = ('<style id="psStil">'
         '</style>')
 
 # ---------- son katman: TE/İP'den kalan yeşil tonlar pet paletine (yalnız bu kopyada) ----------
-HEX = [('#1f6b3a', '#1E4E8C'), ('#1d6b34', '#1E4E8C'), ('#93ad93', '#A9A196'), ('#163a24', '#13294B'), ('#f1f3ef', '#F5F1EA'), ('#f0f2ef', '#F3EEE6'),
-       ('#eef1ec', '#F3EEE6'), ('#f7f9f6', '#FBF8F3'), ('#384239', '#3A4456'), ('#17201a', '#1D2738'), ('#dfe5dc', '#ECE4D8'), ('#dfe3de', '#ECE4D8'),
-       ('#dfe4dd', '#ECE4D8'), ('#e4e8e3', '#ECE4D8'), ('#5b6660', '#5E6878'), ('#6b7a6e', '#6B7484'), ('#5f6b62', '#5E6878'), ('#cfdcc6', '#C9D8EE'), ('#3b4a3c', '#3A4456'),
-       ('#eef7f0', '#EAF1FA'), ('#f3faf5', '#F3F7FC'), ('#f1f4ef', '#F5F1EA'), ('#1f3b2a', '#13294B'), ('#e6f1e0', '#E8EEF7'), ('#ffc46b', '#FFB08F'),
+HEX = [('#1f6b3a', '#1E4E8C'), ('#1d6b34', '#1E4E8C'), ('#93ad93', '#A3A9B3'), ('#163a24', '#13294B'), ('#f1f3ef', '#F6F7F9'), ('#f0f2ef', '#F2F4F7'),
+       ('#eef1ec', '#F2F4F7'), ('#f7f9f6', '#FAFBFC'), ('#384239', '#3A4456'), ('#17201a', '#1D2738'), ('#dfe5dc', '#E6E8EC'), ('#dfe3de', '#E6E8EC'),
+       ('#dfe4dd', '#E6E8EC'), ('#e4e8e3', '#E6E8EC'), ('#5b6660', '#5E6878'), ('#6b7a6e', '#6B7484'), ('#5f6b62', '#5E6878'), ('#cfdcc6', '#C9D8EE'), ('#3b4a3c', '#3A4456'),
+       ('#eef7f0', '#EAF1FA'), ('#f3faf5', '#F3F7FC'), ('#f1f4ef', '#F6F7F9'), ('#1f3b2a', '#13294B'), ('#e6f1e0', '#E8EEF7'), ('#ffc46b', '#FFB08F'),
        ('#0b4a9a', '#1E4E8C'), ('#083a7a', '#173E70'), ('#062a58', '#13294B'), ('#eaf1fb', '#EAF1FA'), ('#1f8a3a', '#F26B3A'), ('#176b2c', '#D9521F'), ('#e8f5ea', '#FFF0E8'),
-       ('#f4f7fb', '#FBF7F1'), ('#eef2f7', '#F5EFE6'), ('#121a26', '#1D2738'),
+       ('#f4f7fb', '#F6F7F9'), ('#eef2f7', '#EEF0F3'), ('#121a26', '#1D2738'),
        ('rgba(17,32,22,.55)', 'rgba(19,41,75,.55)'), ('rgba(6,30,14,.82)', 'rgba(19,41,75,.82)'), ('rgba(6,30,14,.15)', 'rgba(19,41,75,.15)'), ('rgba(16,40,24,.14)', 'rgba(19,41,75,.14)'),
        ('rgba(16, 40, 22, .12)', 'rgba(19,41,75,.12)'), ('rgba(15,66,32,.16)', 'rgba(19,41,75,.16)'), ('rgba(15,66,32,.07)', 'rgba(19,41,75,.07)'), ('rgba(111,174,60,.28)', 'rgba(30,78,140,.22)'),
        ('rgba(10, 20, 12, .45)', 'rgba(19,41,75,.45)'), ('rgba(10,30,16,.45)', 'rgba(19,41,75,.45)'), ('rgba(23,32,26,.08)', 'rgba(19,41,75,.08)'), ('rgba(6,20,40,.45)', 'rgba(19,41,75,.45)')]
@@ -419,13 +465,15 @@ def donustur(h, f):
         h = h.replace("KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas", "KK === 'ara' ? (QQ ? '“' + QQ + '” için sonuçlar' : 'Tüm ürünler') : bas")
         h = h.replace("(KK === 'ara' ? '“' + QQ + '” araması' : bas)", "(KK === 'ara' ? (QQ ? '“' + QQ + '” araması' : 'Tüm ürünler') : bas)")
     pk = '<script>window.PS_KAT=' + json.dumps(PS_KAT, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
+    pk += '<script>' + OZ_JS + '</script>'
+    h = h.replace('<h3>${esc(p.ad)}</h3>', "<h3>${esc(p.ad)}</h3>${window.psRoz ? psRoz(s) : ''}").replace("esc(p.marka || 'TİGEM')", "esc(p.marka || '')")
     h = h.replace('</head>', STIL + pk + '</head>', 1)
     _tb = list(re.finditer(r'\n*<nav class="tabbar"[^>]*>(?:(?!</nav>).)*</nav>', h, flags=re.S))
     for _m in reversed(_tb[1:]): h = h[:_m.start()] + h[_m.end():]
     # telefon alt menüsü: Ana sayfa · Kategoriler · Favoriler · Sepetim · Hesabım
     h = re.sub(r'<a href="/blog"><svg[^>]*>(?:(?!</svg>).)*</svg>Rehber</a>', '<a href="/hesabim#favori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>Favoriler</a>', h, count=1, flags=re.S)
     h = re.sub(r'(<nav class="tabbar"[^>]*>(?:(?!</nav>).)*<a href="/sepet">(?:(?!</a>).)*</a>)', lambda m: m.group(1) + '<a href="/hesabim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hesabım</a>', h, count=1, flags=re.S)
-    if f == 'kategori': h = h.replace('</head>', KAT_EK + '</head>', 1)
+    if f == 'kategori': h = FILTRE.uygula(h.replace('</head>', KAT_EK + '</head>', 1))
     if f == 'urun':
         h = h.replace('</head>', URUN_EK + '</head>', 1)
         h = h.replace("KAT_C[s] ? KATN[KAT_C[s]] :", "KAT_C[s] ? (KATN[KAT_C[s]] || (window.PS_KAT && PS_KAT[KAT_C[s]] ? PS_KAT[KAT_C[s]][0] : 'Ürünler')) :")
@@ -440,7 +488,7 @@ def donustur(h, f):
         seo = M('seo') or {}
         h = re.sub(r'<title>[^<]*</title>', '<title>' + H.escape(T(seo.get('title'))) + '</title>', h, count=1)
         h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + H.escape(T(seo.get('description'))) + m.group(2), h, count=1)
-    if f == 'hakkimizda': h = h.replace('__HAKKIMIZDA__', H.escape(T(M('hakkimizda')))).replace('__KAYNAK__', kaynak_html())
+    if f == 'hakkimizda': h = h.replace('__HAKKIMIZDA__', '</p><p>'.join(H.escape(T(x)) for x in (((M('hakkimizda') or {}).get('paragraflar') or [VARS_METIN['hakkimizda']]) if isinstance(M('hakkimizda'), dict) else [M('hakkimizda')]))).replace('__KAYNAK__', kaynak_html())
     for x, y in HEX: h = h.replace(x, y).replace(x.upper(), y)
     h = h.replace('</head>', SON_CSS + SON_JS + '</head>', 1)
     BAS = {'sepet': 'Sepetim', 'odeme': 'Ödeme', 'hesabim': 'Hesabım', 'giris': 'Giriş yap', 'hakkimizda': 'Hakkımızda', 'iletisim': 'İletişim'}
@@ -523,7 +571,7 @@ def demo_urunler():
         out.append({'slug': u['slug'], 'ad': str(u.get('ad') or u['slug'])[:160], 'marka': str(u.get('marka') or '')[:60] if kaynak == 'gercek' else '',
                     'kat': a['slug'] if a else '', 'alt_ad': alt, 'fiyat': round(fiyat or 0, 2), 'eski': round(eski, 2) if eski else None, 'stok': stok,
                     'img': G[0].replace('/image_1080.', '/image_540.') if G else '', 'galeri': G[:8], 'kisa': str(u.get('kisa') or u.get('meta') or '')[:300],
-                    'v': _varyant(u),
+                    'v': _varyant(u), 't': str(u.get('olusturma') or '')[:16],
                     'aciklama': u.get('aciklama') if kaynak == 'gercek' and isinstance(u.get('aciklama'), str) else '', 'metab': u.get('metab') or '', 'meta': u.get('meta') or ''})
     return out, kaynak
 
