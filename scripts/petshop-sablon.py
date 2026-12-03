@@ -35,6 +35,7 @@ def _ip():
 
 import importlib.util as _iu
 _sp = _iu.spec_from_file_location('ps_filtre', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'filtre.py')); FILTRE = _iu.module_from_spec(_sp); _sp.loader.exec_module(FILTRE)
+_sp = _iu.spec_from_file_location('ps_menu', os.path.join(KOK, 'veri', 'petshop', 'sablon', 'menu.py')); MENU = _iu.module_from_spec(_sp); _sp.loader.exec_module(MENU)  # telefon yan menüsü ve Ürün Bul
 OZ_JS = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'ozellik.js'), encoding='utf-8').read()
 def nrm(s):  # Türkçe harf duyarsız karşılaştırma anahtarı
     s = str(s or '').replace('İ', 'i').replace('I', 'ı').lower()
@@ -518,7 +519,7 @@ def donustur(h, f):
                  ('İlaçlama rehberi', 'Bakım rehberi'), ('İlaçlama Rehberi', 'Bakım Rehberi'), ('Pompaları incele', 'Ürünleri incele'), ('Tüm pompalar', 'Tüm ürünler'),
                  ('/^\\/matbaa-demo/', '/^\\/(?:matbaa|petshop)-demo/')):
         h = h.replace(x, y)
-    return h
+    return MENU.uygula(h, f, AGAC, foto, foto_alt, KLINK, KISA, LOGO)
 
 # ---------- demo ürünleri: gerçek katalog (urunler.json) varsa o, yoksa örnek ürünler ----------
 def _alt_bul(a, yol):  # ürünün kategori yolundaki 2. (ve 3.) düzey adını ağaçtaki alt kategoriyle eşle
