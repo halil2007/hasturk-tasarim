@@ -329,7 +329,7 @@ def worker_kodu(src):
         'const ALT_METIN = ' + json.dumps(AM, ensure_ascii=False, separators=(',', ':')) + ';',
         ''])
     w = open(os.path.join(src, 'worker.js'), encoding='utf-8').read()
-    w = re.sub(r"from '\./([a-z-]+\.js)'", lambda m: "from '" + os.path.join(src, m.group(1)) + "'", w)
+    w = re.sub(r"from '\./([a-z0-9-]+\.js)'", lambda m: "from '" + os.path.join(src, m.group(1)) + "'", w)
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 

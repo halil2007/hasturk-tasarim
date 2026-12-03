@@ -119,7 +119,7 @@ MAIN='''<main class="wrap">
 JS=r"""
 // ---------- Kategori: Toprak & Gübre ----------
 const PA = __PA__, TURU = __TURU__, FIDE_Y = new Set(__FY__), FDS = new Set(__FDS__);
-const SL = Object.keys(PA).filter((s) => (PA[s].ana || 'toprak') === (new URLSearchParams(location.search).get('k') === 'gubre' ? 'gubre' : 'toprak'));
+const SL = Object.keys(PA).filter((s) => window.ALT2_U ? !!window.ALT2_U[s] : true).filter((s) => window.ALT2_U || (PA[s].ana || 'toprak') === (new URLSearchParams(location.search).get('k') === 'gubre' ? 'gubre' : 'toprak'));
 const KK0 = new URLSearchParams(location.search).get('k') === 'gubre' ? 'gubre' : 'toprak';
 const IMG_ALT0 = { 'Sebze ve Meyve Yetiştirme Toprakları': 'hg-bol-verimli-sebze-topragi', 'Özel Bitki Toprakları': 'hg-narenciye-topragi', 'Genel Kullanım ve Saksı Toprakları': 'genel-saksi-topragi-ozel-karisim', 'Toprak Düzenleyiciler ve Katkı Maddeleri': 'kullanima-hazir-cocopeat-torfu', 'Özel Amaçlı Ürünler ve Setler': 'cim-kapama-topragi-leonarditli-formul', 'Solucan Gübresi': 'hasturk-sivi-solucan-gubresi', 'Hümik Asit': 'hasturk-humix-sivi-humik-asit', 'Leonardit': 'leonardit-organik-toprak-duzenleyici', 'Biochar': 'biochar-mese-odunu-bazli-karbon-toprak-duzenleyici', 'Bitki Besinleri': 'florist-tum-bitkiler-genel-kullanim-bitki-besini' };
 const IMG_ALT = Object.fromEntries(Object.entries(IMG_ALT0).filter(([a, s]) => PA[s] && PA[s].ana === KK0));

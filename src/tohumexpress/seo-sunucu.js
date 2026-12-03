@@ -134,25 +134,25 @@ function ubOku(str) {
 }
 
 export function kategoriSayfasi(govde, o) {
-  const { kk, altAd, BASE, K, ubStr, h1, giris } = o;
+  const { kk, altAd, BASE, K, ubStr, h1, giris, ustAlt, liste } = o;
   if (!kk || !KAT_AD[kk]) return govde;
   const U = ubStr ? ubOku(ubStr) : null;
-  let L = (U && (altAd ? U.alt[kk + '|' + altAd] : U.kat[kk])) || [];
-  for (const [s, c] of Object.entries(K || {})) if (c && c.aktif !== false && c.kategori === kk && (!altAd || (c.alt || []).includes(altAd))) L.push(s);
+  let L = liste ? [...liste] : (U && (altAd ? U.alt[kk + '|' + altAd] : U.kat[kk])) || [];
+  if (!liste) for (const [s, c] of Object.entries(K || {})) if (c && c.aktif !== false && c.kategori === kk && (!altAd || (c.alt || []).includes(altAd))) L.push(s);
   L = [...new Set(L)];
   const urunler = L.map((s) => urunDisa(s, BASE, K)).filter((u) => u && u.active && u.variants && u.variants.length).map((u) => ({ ...u, name: adN(u.name), brand: adN(u.brand) }));
   urunler.sort((a, b) => (b.variants.some((v) => v.in_stock) ? 1 : 0) - (a.variants.some((v) => v.in_stock) ? 1 : 0));
-  const ad = altAd || KAT_AD[kk], url = altAd ? altUrl(kk, altAd) : katUrl(kk);
+  const ad = altAd || KAT_AD[kk], url = ustAlt ? katUrl(kk) + '&alt2=' + encodeURIComponent(altAd) : altAd ? altUrl(kk, altAd) : katUrl(kk);
   const H = h1 === undefined ? KAT_AD[kk] : h1;
   if (H) govde = govde.replace(/<h1 id="kH">[^<]*<\/h1>/, `<h1 id="kH">${esc(H)}</h1>`);
-  govde = govde.replace(/<span id="kC">[^<]*<\/span>/, altAd ? `<a href="/kategori?k=${encodeURIComponent(kk)}">${esc(KAT_AD[kk])}</a> / <span id="kC">${esc(altAd)}</span>` : `<span id="kC">${esc(KAT_AD[kk])}</span>`);
+  govde = govde.replace(/<span id="kC">[^<]*<\/span>/, ustAlt ? `<a href="/kategori?k=${encodeURIComponent(kk)}">${esc(KAT_AD[kk])}</a> / <a href="${esc(altUrl(kk, ustAlt).replace(SITE, ''))}">${esc(ustAlt)}</a> / <span id="kC">${esc(altAd)}</span>` : altAd ? `<a href="/kategori?k=${encodeURIComponent(kk)}">${esc(KAT_AD[kk])}</a> / <span id="kC">${esc(altAd)}</span>` : `<span id="kC">${esc(KAT_AD[kk])}</span>`);
   if (giris != null) govde = govde.replace(/<p id="kP">[^<]*<\/p>/, `<p id="kP">${esc(giris)}</p>`);
   const ilk = urunler.slice(0, 20);
   const kart = (u) => { const f = Math.min(...u.variants.map((v) => +v.price || Infinity)), st = u.variants.some((v) => v.in_stock), cok = u.variants.length > 1;
     return `<a class="card${st ? '' : ' is-out'}" href="/${esc(u.slug)}"><div class="im">${st ? '' : '<span class="badge out">Tükendi</span>'}${u.image ? `<img loading="lazy" src="${esc(u.image.replace(SITE, ''))}" alt="${esc(u.name)}">` : ''}</div><div class="bd"><span class="br">${esc(u.brand || MAGAZA)}</span><h3>${esc(u.name)}</h3><div class="pr"><b>${Number.isFinite(f) ? tl(f) : ''}</b>${cok ? '<small style="font-weight:500;color:var(--muted);font-size:12.5px">\'den başlayan</small>' : ''}</div></div></a>`; };
   if (ilk.length) govde = govde.replace('<div class="grid3" id="grid"></div>', `<div class="grid3" id="grid">${ilk.map(kart).join('')}</div>`);
   const IL = { '@context': 'https://schema.org', '@type': 'ItemList', name: ad, numberOfItems: urunler.length, itemListElement: ilk.map((u, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/' + u.slug, name: u.name })) };
-  const B = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: KAT_AD[kk], item: katUrl(kk) }, ...(altAd ? [{ '@type': 'ListItem', position: 3, name: altAd, item: url }] : [])] };
+  const B = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: KAT_AD[kk], item: katUrl(kk) }, ...(ustAlt ? [{ '@type': 'ListItem', position: 3, name: ustAlt, item: altUrl(kk, ustAlt) }] : []), ...(altAd ? [{ '@type': 'ListItem', position: ustAlt ? 4 : 3, name: altAd, item: url }] : [])] };
   const CP = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: ad, url, isPartOf: { '@type': 'WebSite', name: MAGAZA, url: SITE + '/' } };
   const gorsel = ilk.find((u) => u.image);
   return govde.replace('</head>', ld(CP) + (ilk.length ? ld(IL) : '') + ld(B) + (gorsel ? `<meta property="og:image" content="${esc(buyuk(mutlak(gorsel.image)))}">` : '') + '\n</head>');

@@ -164,6 +164,7 @@ TDA = json.load(open(K + 'veri/tohumexpress/toprak-duzenleyici-alt.json', encodi
 _ust = 'te-toprak-' + slugla(TDA['ust'])
 if _ust not in by_id: kat(_ust, TDA['ust'], 'toprak&alt=' + _q(TDA['ust']), 'te-toprak')
 _by_s = {it['s']: it for it in urunler}
+open(K + 'src/tohumexpress/alt3.js', 'w', encoding='utf-8').write("// Topraklar › Toprak Düzenleyiciler ve Katkı Maddeleri › üçüncü seviye alt kategoriler (kaynak: veri/tohumexpress/toprak-duzenleyici-alt.json;\n// scripts/tohumexpress-urunbul-veri.py her çalıştığında yeniden yazılır). Kategori sayfası: /kategori?k=toprak&alt2=<ad>\nexport const ALT3_UST = " + json.dumps(TDA['ust'], ensure_ascii=False) + ";\nexport const ALT3 = " + json.dumps(TDA['alt'], ensure_ascii=False) + ";\nexport const ALT3_METIN = " + json.dumps(json.load(open(K + 'veri/tohumexpress/alt3-metin.json', encoding='utf-8')), ensure_ascii=False) + ";\n")
 for _ad, _L in TDA['alt'].items():
     _aid = _ust + '-' + slugla(_ad)
     for _s in _L:
