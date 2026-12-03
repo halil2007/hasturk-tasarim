@@ -1,0 +1,17 @@
+{
+ "not": "HG Asidik Sphagnum Torfu 70 Lt: stok 1000",
+ "urunler": [
+  {
+   "site": "hasturk",
+   "slug": "hg-asidik-sphagnum-torfu-70-lt",
+   "ad": "HG Asidik Sphagnum Torfu 70 Lt",
+   "stok": 1000
+  },
+  {
+   "site": "tarim",
+   "slug": "hg-asidik-sphagnum-torfu-70-litre",
+   "ad": "HG Asidik Sphagnum Torfu 70 Lt",
+   "stok": 1000
+  }
+ ]
+}

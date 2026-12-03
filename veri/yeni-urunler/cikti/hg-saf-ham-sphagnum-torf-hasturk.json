@@ -1,0 +1,52 @@
+{
+ "site": "hasturk",
+ "kategoriler": [
+  {
+   "name": "Topraklar",
+   "slug": "topraklar",
+   "pageTitle": "Topraklar",
+   "description": "Topraklar",
+   "children": [
+    {
+     "name": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "slug": "toprak-duzenleyiciler-ve-katki-maddeleri",
+     "pageTitle": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "description": "Toprak düzenleyiciler ve katkı maddeleri",
+     "children": [
+      {
+       "name": "Torf",
+       "slug": "torf",
+       "pageTitle": "Torf",
+       "description": "Torf"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "urunler": [
+  {
+   "ad": "HG Saf/Ham Sphagnum Torf 70 Lt",
+   "marka": "HG",
+   "sku": "HG-SHM-70L",
+   "kategoriler": [
+    "Torf"
+   ],
+   "fiyat": 1250,
+   "etiketler": [
+    "kdv_20"
+   ],
+   "gorseller": [
+    "https://raw.githubusercontent.com/halil2007/hasturk-tasarim/08edc351ae6b94679777091fec7245ad8c6db893/public/gorsel/hg-saf-ham-sphagnum-torf-70-lt.webp"
+   ],
+   "stok": 1000,
+   "stoksuzSat": false,
+   "metaData": {
+    "slug": "hg-saf-ham-sphagnum-torf-70-lt",
+    "pageTitle": "HG Saf/Ham Sphagnum Torf 70 Lt pH 5,5–6,5 | HasTürk Gübre",
+    "description": "HG Saf/Ham Sphagnum Torf 70 Lt: pH 5,5–6,5, 0–15 mm. Sebze, meyve ve süs bitkilerinin saksı ve dikim karışımlarına katılan sphagnum torfu."
+   },
+   "aciklama": "<p>HG Saf/Ham Sphagnum Torf, pH değeri 5,5–6,5 aralığında olan, 0–15 mm tane boyutlu 70 litrelik bir torf ürünüdür. Ürün üzerinde sebze, meyve ve süs bitkileri için olduğu belirtilir; saksı ve dikim karışımlarını hazırlarken temel malzeme olarak kullanılır.</p><h2>Öne Çıkanlar</h2><ul><li><strong>pH 5,5–6,5:</strong> Hafif asidik aralık; sebze, meyve ve süs bitkilerinin birçoğunun istediği değerlere yakındır.</li><li><strong>0–15 mm tane boyutu:</strong> İnce lifler ile iri parçalar bir arada; karışımda havalanma ve su tutma dengesi sağlar.</li><li><strong>Sphagnum torfu:</strong> Sphagnum (turba yosunu) kökenli, saf/ham torf.</li><li><strong>70 litre:</strong> Birden fazla saksı, fide kasası ya da yetiştirme yatağı için tek torbada geniş hacim.</li></ul><h2>Nerede Kullanılır?</h2><p>Sebze ve meyve fidelerinin saksı karışımlarında, süs bitkilerinin harcında ve yetiştirme yataklarında toprağı hafifletmek ile nem tutmayı artırmak için kullanılır. Yaban mersini gibi pH 3,5–4,5 aralığı isteyen asit seven bitkiler için daha düşük pH değerli asidik torf gerekir.</p><h2>Nasıl Kullanılır?</h2><ol><li>Kuru torf suyu zor alır; kullanmadan önce torfu nemlendirip birkaç saat bekletin.</li><li>Nemlendirilmiş torfu bahçe toprağı, perlit, cocopeat veya kompost ile karıştırın. Genel öneri olarak torf, karışımın hacimce yaklaşık üçte biri ile yarısı arasında olabilir; bitkinin ihtiyacına göre ayarlayın.</li><li>Fideyi dikin ve bol su verin; sonraki günlerde karışımın hem kurumasına hem de suda kalmasına dikkat edin.</li><li>Torf tek başına besin kaynağı değildir; bitkinin ihtiyacına uygun gübre programını ayrıca uygulayın.</li></ol><h2>Ürün Bilgisi</h2><ul><li><strong>Marka:</strong> HG</li><li><strong>Stok kodu:</strong> HG-SHM-70L</li><li><strong>Paket:</strong> 70 Lt</li><li><strong>pH:</strong> 5,5–6,5</li><li><strong>Tane boyutu:</strong> 0–15 mm</li><li><strong>Kullanım alanı:</strong> Sebze, meyve ve süs bitkileri</li></ul><p><strong>Not:</strong> Ürün beyaz çuvalda gönderilmektedir.</p><h2>Sık Sorulan Sorular</h2><h3>Bu torfun pH değeri nedir?</h3><p>Ürün üzerinde pH 5,5–6,5 olarak belirtilir.</p><h3>Hangi bitkiler için kullanılır?</h3><p>Ürün üzerinde sebze, meyve ve süs bitkileri için olduğu belirtilir. Asit seven bitkiler için pH değeri daha düşük bir asidik torf tercih edilmelidir.</p><h3>Torfu tek başına kullanabilir miyim?</h3><p>Saksı ve dikim karışımlarında genellikle diğer malzemelerle birlikte kullanılır. Torf tek başına besin sağlamaz; gübreyi ayrıca vermeniz gerekir.</p><h3>70 litrelik torba kaç saksıya yeter?</h3><p>10 litrelik bir saksının tamamı torfla doldurulsa yaklaşık yedi saksılık hacimdir. Torf karışımın bir bölümü olarak kullanıldığında daha fazla saksıya yeter.</p>"
+  }
+ ]
+}
