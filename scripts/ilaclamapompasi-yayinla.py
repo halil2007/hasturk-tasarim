@@ -55,7 +55,7 @@ ROZETLI = {'uzman-5-lt-basincli-ilaclama-pompasi-k-71', 'uzman-10-lt-basincli-il
 # ---------------------------------------------------------------- Worker modülleri (marka ve alan adı)
 def moduller(hedef):
     os.makedirs(hedef, exist_ok=True)
-    for f in glob.glob(os.path.join(TE.SRC, '*.js')):
+    for f in glob.glob(os.path.join(TE.SRC, '**', '*.js'), recursive=True):  # alt klasörler de (ör. odeme/: ödeme katmanı ve sağlayıcı adaptörleri)
         s = open(f, encoding='utf-8').read()
         s = s.replace('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp', 'https://' + ALAN + '/tohumexpress-foto/ip-logo.webp')
         s = s.replace('/tohumexpress-foto/te-logo-menu.webp', '/tohumexpress-foto/ip-logo.webp')
@@ -97,7 +97,8 @@ def moduller(hedef):
                           "Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => (" + json.dumps(ADRES, ensure_ascii=False) + ")[k.split('|')[1]] ? A + (" + json.dumps(ADRES, ensure_ascii=False) + ")[k.split('|')[1]] : `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`)", 1)
             s = s.replace("const kan = 'https://" + ALAN + "/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');",
                           "const IPA = " + json.dumps(ADRES, ensure_ascii=False) + "; const kan = am && IPA[altAd] ? 'https://" + ALAN + "' + IPA[altAd] : 'https://" + ALAN + "/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');", 1)
-        open(os.path.join(hedef, os.path.basename(f)), 'w', encoding='utf-8').write(s)
+        cikti = os.path.join(hedef, os.path.relpath(f, TE.SRC)); os.makedirs(os.path.dirname(cikti), exist_ok=True)
+        open(cikti, 'w', encoding='utf-8').write(s)
 
 # ---------------------------------------------------------------- Sayfalar
 RENK = {'--g: #1d6b34': '--g: #0b4a9a', '--g-d: #0f4220': '--g-d: #083a7a', '--g-dd: #0a2e16': '--g-dd: #062a58', '--g-l: #6fae3c': '--g-l: #2e9b3a',
@@ -447,7 +448,7 @@ def worker_kodu(src):
         'const ALT_METIN = ' + json.dumps(AM, ensure_ascii=False, separators=(',', ':')) + ';',
         ''])
     w = open(os.path.join(src, 'worker.js'), encoding='utf-8').read()
-    w = re.sub(r"from '\./([a-z0-9-]+\.js)'", lambda m: "from '" + os.path.join(src, m.group(1)) + "'", w)
+    w = re.sub(r"from '\./([a-z0-9/-]+\.js)'", lambda m: "from '" + os.path.join(src, m.group(1)) + "'", w)
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 

@@ -2433,6 +2433,21 @@ label.f .uaOk{display:block;margin-top:6px;color:#067647;font-size:12.5px;font-w
   <li>Müşteri kartını orada girip telefonuna gelen şifreyle onaylar. Kart bilgisi sitemize hiç gelmez.</li>
   <li>Banka sonucu bildirince site bankaya ayrıca sorgu yapar; tutar ve onay doğrulanınca sipariş "Yeni" olur, müşteriye e-posta ve SMS gider.</li>
   <li>Doğrulanamayan ödemeler siparişte "kontrol edin" notuyla kalır; yukarıdan işlem numarasıyla sorgulayabilir ya da banka raporlarına bakabilirsiniz.</li></ol></details>
+</div><div class="card" style="margin-bottom:14px" id="odAltKart"><!-- ODEME_ALTYAPI_PANEL --><div class="hd"><div><h3>Ödeme altyapıları <small>Ziraat Katılım'ın yanına eklenebilen ödeme kuruluşları · 3D Secure · tek çekim</small></h3></div></div>
+ <div id="odAltDurum" style="margin-bottom:10px;font-size:14px;color:var(--muted)">Yükleniyor…</div>
+ <div class="two">
+  <label class="f"><span>Kartla ödeme hangi altyapıdan alınsın</span><select id="odAltSec"></select></label>
+  <label class="f"><span>Yedek sağlayıcı <em>(seçili sağlayıcı ödemeyi başlatamazsa)</em></span><select id="odAltYed"></select></label>
+ </div>
+ <div class="sw"><span>Taksit<br><small style="color:var(--muted)">Kapalı: kartla ödemeler tek çekim alınır. Bu ayar açılamaz.</small></span><button class="tg" id="odAltTaksit" type="button" disabled aria-disabled="true" aria-label="Taksit kapalı"></button></div>
+ <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="odAltKaydet" type="button">Seçimi kaydet</button><span id="odAltMsj" style="font-size:13.5px"></span></div>
+ <div id="odAltKartlar" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px"></div>
+ <details style="margin-top:14px;font-size:13.5px;color:var(--muted)"><summary style="cursor:pointer;font-weight:600;color:var(--ink)">Nasıl çalışır?</summary><ol style="padding-left:18px;line-height:1.6">
+  <li>Varsayılan seçim <b>Ziraat Katılım</b>'dır; bu seçimdeyken yukarıdaki Ziraat Katılım ayarları ve ödeme akışı hiç değişmeden çalışır.</li>
+  <li>Yeni bir sağlayıcıyı kullanmak için önce kartından <b>Bağla</b> ile bilgilerini kaydedip etkinleştirin, sonra burada seçip kaydedin. Seçili sağlayıcı etkin değilse ödeme Ziraat Katılım ile (açıksa) alınmaya devam eder.</li>
+  <li>Yeni sağlayıcıda kart bilgisi sağlayıcının güvenli ödeme sayfasında girilir; sitemize gelmez. Sonuç tarayıcıdan geldiği için ona güvenilmez: site sağlayıcıya ayrıca sorar ya da imzalı sunucu bildirimini doğrular.</li>
+  <li>Yeni sağlayıcıyla alınmış ödemelerin iptal ve iadesi sipariş ekranındaki kart ödemesi bölümünden yapılır.</li></ol></details>
+ <div class="modal" id="odAltModal"><div class="box" style="max-width:640px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0;font-size:18px" id="odAltMB">Bağla</h3><button class="btn" type="button" id="odAltMK" aria-label="Kapat">✕</button></div><div id="odAltMI"></div></div></div>
 </div></div><div class="ay-p" id="ay-mesaj" hidden><h2 class="ay-h">Mesaj şablonları</h2><div id="msKok"><p class="kMsj">Yükleniyor…</p></div></div><div class="ay-p" id="ay-eposta" hidden><h2 class="ay-h">E-posta</h2></div><div class="ay-p" id="ay-sms" hidden><h2 class="ay-h">SMS</h2></div><div class="ay-p" id="ay-sadakat" hidden><h2 class="ay-h">Mağaza puanı ve kuponlar</h2><!-- SADAKAT_PANEL -->
  <div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Kurallar <small>Puan, müşterinin e-postasına bağlı cüzdanda tutulur; yalnız giriş yapmış üye kendi puanını harcar</small></h3></div></div>
   <label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sdAktif" style="width:18px;height:18px;accent-color:var(--g)"> Mağaza puanı ve kuponlar açık</label>
@@ -3802,6 +3817,7 @@ function posCiz(id) { posYenile(id); }
   // Kartları yeni sayfalarına taşı (kimlik ve olaylar korunur)
   const tasi = (kart, hedef, basa) => { const k = document.getElementById(kart), h = document.getElementById(hedef); if (k && h) { if (basa) h.querySelector('.ay-h').after(k); else h.appendChild(k); } };
   tasi('epKart', 'ay-eposta'); tasi('smsKart', 'ay-sms'); tasi('posKart', 'ay-odeme', true);
+  { const yk = document.getElementById('odAltKart'), zk = document.getElementById('posKart'); if (yk && zk) zk.after(yk); } // Ödeme altyapıları (yeni sağlayıcılar) Ziraat kartının altında
   const alanBtn = document.querySelector('#ayNav button[data-k="alan"]'); if (alanBtn) alanBtn.textContent = 'Alan adı';
   const alanH = document.querySelector('#ay-alan .ay-h'); if (alanH) alanH.textContent = 'Alan adı';
   // API yan menüden kalkar; API sayfasında "← Ayarlar" bağlantısı
@@ -5855,6 +5871,95 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
     catch (er) { try { pen.close(); } catch (y) {} yaz(er.message, true); }
     b.disabled = false; kur(); };
   addEventListener('focus', () => { if (location.hash === '#ozel-tahsilat') window.dispatchEvent(new HashChangeEvent('hashchange')); });
+})();
+
+// ---------- ODEME_ALTYAPI_PANEL: yeni ödeme sağlayıcıları (Ziraat Katılım kartına ve akışına dokunmaz) ----------
+(function () {
+  const $e = (x) => document.getElementById(x); if (!$e('odAltKart')) return;
+  const ok = (m) => '<span style="color:var(--g)">✓ ' + esc(m) + '</span>', hata = (m) => '<span style="color:var(--red)">✗ ' + esc(m) + '</span>';
+  const rozet = (t, c) => '<span style="display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin:2px 4px 0 0;background:' + (c || '#eef2ef') + '">' + esc(t) + '</span>';
+  let L = null;
+  const yedekDurum = () => { const zr = L && L.ziraat && $e('odAltSec').value === L.ziraat.kod; $e('odAltYed').disabled = !!zr; if (zr) $e('odAltYed').value = ''; };
+  const ciz = (d) => {
+    L = d; const S = d.saglayicilar || [], z = d.ziraat || {};
+    $e('odAltDurum').innerHTML = d.durum ? '<span style="color:var(--g);font-weight:700">● Kartla ödeme ' + esc(d.durum.ad) + ' üzerinden</span> · tek çekim' : '<span style="font-weight:700">● Kartla ödeme Ziraat Katılım üzerinden</span> · ' + (z.acik ? 'açık' : 'Ziraat Katılım kapalı') + (z.secili ? '' : ' (seçili sağlayıcı henüz etkin değil)');
+    $e('odAltSec').innerHTML = '<option value="' + esc(z.kod || 'ziraat-katilim') + '"' + (z.secili ? ' selected' : '') + '>Ziraat Katılım (mevcut, varsayılan)</option>' + S.map((x) => '<option value="' + esc(x.kod) + '"' + (x.secili ? ' selected' : '') + '>' + esc(x.ad) + (x.acik ? '' : ' (bağlı değil)') + '</option>').join('');
+    $e('odAltYed').innerHTML = '<option value="">Yok</option>' + S.map((x) => '<option value="' + esc(x.kod) + '"' + (x.yedek ? ' selected' : '') + '>' + esc(x.ad) + (x.acik ? '' : ' (bağlı değil)') + '</option>').join('');
+    yedekDurum();
+    $e('odAltKartlar').innerHTML = S.map((x) => '<div style="border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px">'
+      + '<b style="font-size:15px">' + esc(x.ad) + '</b><span style="font-size:13px;color:var(--muted);line-height:1.45;flex:1">' + esc(x.aciklama) + '</span><div>'
+      + (x.acik ? rozet(x.test ? 'Etkin · test' : 'Etkin · canlı', '#dcf3e3') : x.hazir ? rozet('Bilgiler tam · pasif') : rozet('Bağlı değil'))
+      + (x.secili ? rozet('Seçili', '#e3ecff') : '') + (x.yedek ? rozet('Yedek', '#fff3d6') : '')
+      + '</div><button class="btn' + (x.hazir ? '' : ' pri') + '" type="button" data-od-bagla="' + esc(x.kod) + '" style="margin-top:4px">' + (x.hazir ? 'Ayarlar' : 'Bağla') + '</button></div>').join('');
+    $e('odAltKartlar').querySelectorAll('[data-od-bagla]').forEach((b) => { b.onclick = () => ac(b.dataset.odBagla); });
+  };
+  $e('odAltSec').onchange = yedekDurum;
+  const yukle = () => sipApi('/pos/altyapi', 'GET').then(ciz).catch((e) => { $e('odAltDurum').innerHTML = hata(e.message); });
+  yukle();
+  $e('odAltKaydet').onclick = async () => {
+    $e('odAltMsj').textContent = 'Kaydediliyor…';
+    try { const r = await sipApi('/pos/altyapi', 'PUT', { kart: $e('odAltSec').value, yedek: $e('odAltYed').value || null }); await yukle(); $e('odAltMsj').innerHTML = r.uyari ? '<span style="color:#9a6700">' + esc(r.uyari) + '</span>' : ok('Kaydedildi.'); } catch (e) { $e('odAltMsj').innerHTML = hata(e.message); }
+  };
+  const M = $e('odAltModal'); const kapat = () => M.classList.remove('on');
+  $e('odAltMK').onclick = kapat; M.addEventListener('click', (ev) => { if (ev.target === M) kapat(); }); document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && M.classList.contains('on')) kapat(); });
+  const kopya = (et, v) => '<label class="f"><span>' + esc(et) + '</span><span style="display:flex;gap:6px"><input readonly value="' + esc(v) + '" style="flex:1;font-family:ui-monospace,monospace;font-size:12.5px"><button class="btn" type="button" data-kopya="' + esc(v) + '">Kopyala</button></span></label>';
+  const alanHtml = (x, z) => {
+    const id = 'odA_' + z.ad, kz = z.zorunlu ? ' <em style="color:var(--red)">*</em>' : '';
+    if (z.tur === 'onay') return '<label class="f" style="display:flex;gap:10px;align-items:center;font-size:13.5px"><input type="checkbox" id="' + id + '" style="width:16px;height:16px"' + (x.deger[z.ad] ? ' checked' : '') + '> ' + esc(z.etiket) + '</label>';
+    if (z.gizli) return '<label class="f"><span>' + esc(z.etiket) + kz + (x.kayitli[z.ad] ? ' ' + rozet('kayıtlı', '#dcf3e3') : '') + '</span><input id="' + id + '" type="password" autocomplete="new-password" maxlength="' + (z.uzunluk || 200) + '" placeholder="' + esc(x.kayitli[z.ad] ? 'Kayıtlı (değiştirmek için yazın)' : (z.ipucu || '')) + '"></label>';
+    if (z.secenekler) return '<label class="f"><span>' + esc(z.etiket) + kz + '</span><select id="' + id + '">' + z.secenekler.map((o) => '<option value="' + esc(o.deger) + '"' + (String(x.deger[z.ad]) === String(o.deger) ? ' selected' : '') + '>' + esc(o.etiket || o.deger) + '</option>').join('') + '</select></label>';
+    return '<label class="f"><span>' + esc(z.etiket) + kz + '</span><input id="' + id + '" autocomplete="off" maxlength="' + (z.uzunluk || 200) + '" value="' + esc(x.deger[z.ad] ?? '') + '" placeholder="' + esc(z.ipucu || '') + '"' + (z.tur === 'url' ? ' inputmode="url"' : '') + '></label>';
+  };
+  const topla = (x) => { const b = {}; x.alanlar.forEach((z) => { const el = $e('odA_' + z.ad); if (!el) return; if (z.tur === 'onay') b[z.ad] = el.checked; else if (z.gizli) { if (el.value) b[z.ad] = el.value; } else b[z.ad] = el.value.trim(); }); if (x.testOrtami) b.test = $e('odA__test').value === 'test'; return b; };
+  function ac(kod, m) {
+    const x = (L && L.saglayicilar || []).find((y) => y.kod === kod); if (!x) return;
+    $e('odAltMB').textContent = x.baslik || x.ad;
+    const ad = x.adresler || {}, ak = { yonlendir: 'Müşteri sağlayıcının ödeme sayfasına yönlendirilir', iframe: 'Ödeme sayfası sitede açılan pencerede (iframe) gösterilir', form: 'Müşteri sağlayıcının ödeme sayfasına gönderilir' };
+    $e('odAltMI').innerHTML = '<p style="font-size:13.5px;color:var(--muted);margin:8px 0 12px;line-height:1.5">' + esc(x.aciklama) + '<br>' + esc(ak[x.akis] || '') + ' · tek çekim.</p>'
+      + '<div class="two">' + x.alanlar.filter((z) => z.tur !== 'onay').map((z) => alanHtml(x, z)).join('') + '</div>'
+      + x.alanlar.filter((z) => z.tur === 'onay').map((z) => alanHtml(x, z)).join('')
+      + '<div class="two">' + (x.testOrtami ? '<label class="f"><span>Ortam</span><select id="odA__test"><option value="test"' + (x.test ? ' selected' : '') + '>Test (gerçek çekim yok)</option><option value="canli"' + (x.test ? '' : ' selected') + '>Canlı</option></select></label>' : '<p style="font-size:13px;color:var(--muted)">Bu sağlayıcıda ayrı test ortamı ayarı yok.</p>')
+      + '<div class="sw" style="align-self:end"><span>Etkin<br><small style="color:var(--muted)">Kapalıyken bu sağlayıcıyla ödeme alınmaz</small></span><button class="tg' + (x.aktif ? ' on' : '') + '" type="button" id="odA__aktif" aria-pressed="' + (x.aktif ? 'true' : 'false') + '" aria-label="Etkin"></button></div></div>'
+      + '<div style="margin-top:10px">' + kopya('Dönüş adresi (otomatik gönderilir)', ad.donus || '') + (ad.bildirim ? kopya('Bildirim (callback) adresi: sağlayıcının paneline yazın', ad.bildirim) : '') + '</div>'
+      + (x.notlar && x.notlar.length ? '<ul style="font-size:13px;color:var(--muted);padding-left:18px;line-height:1.55;margin:10px 0">' + x.notlar.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '')
+      + '<div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn pri" type="button" id="odA__kaydet">Kaydet</button><button class="btn blue" type="button" id="odA__dene">Bağlantıyı test et</button><span id="odA__msj" style="font-size:13.5px">' + (m || '') + '</span></div>';
+    const tg = $e('odA__aktif'); tg.onclick = () => { tg.classList.toggle('on'); tg.setAttribute('aria-pressed', tg.classList.contains('on') ? 'true' : 'false'); };
+    $e('odAltMI').querySelectorAll('[data-kopya]').forEach((b) => { b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.kopya); b.textContent = 'Kopyalandı'; } catch (e) { b.previousElementSibling.select(); } }; });
+    const msj = $e('odA__msj');
+    $e('odA__kaydet').onclick = async () => {
+      const b = { ...topla(x), aktif: tg.classList.contains('on') }; msj.textContent = 'Kaydediliyor…';
+      try { await sipApi('/pos/altyapi/' + x.kod, 'PUT', b); await yukle(); const y = (L.saglayicilar || []).find((q) => q.kod === x.kod); ac(x.kod, ok(y && y.acik ? 'Kaydedildi; etkin.' : 'Kaydedildi.') + (y && y.acik && !y.secili && !y.yedek ? ' <span style="color:var(--muted)">Ödemede kullanmak için üstten seçip kaydedin.</span>' : '')); } catch (e) { msj.innerHTML = hata(e.message); }
+    };
+    $e('odA__dene').onclick = async () => {
+      msj.textContent = 'Deneniyor…';
+      try { const r = await sipApi('/pos/altyapi/' + x.kod + '/test', 'POST', topla(x)); msj.innerHTML = r.ok ? ok(r.mesaj || 'Bağlantı başarılı.') : hata(r.mesaj || 'Bağlantı kurulamadı.'); } catch (e) { msj.innerHTML = hata(e.message); }
+    };
+    M.classList.add('on');
+  }
+})();
+// ---------- ODEME_ALTYAPI_TAHSILAT: yeni sağlayıcı seçili ve etkinse "Kartla tahsil et" sağlayıcının sayfasını açar ----------
+// Ziraat Katılım kullanılırken (/api/odeme/durum yanıtında "saglayici" yok) hiçbir şey değişmez.
+(function () {
+  const $e = (x) => document.getElementById(x); if (!$e('thKart') || !$e('thKgo')) return;
+  fetch('/api/odeme/durum').then((r) => r.json()).then((d) => {
+    if (!d || !d.kart || !d.saglayici || d.kartAlani !== false) return;
+    const yaz = (t, h) => { $e('thM').innerHTML = t ? `<span style="color:${h ? 'var(--red)' : 'var(--g)'}">${esc(t)}</span>` : ''; };
+    ['thKad', 'thKno'].forEach((i) => { const l = $e(i) && $e(i).closest('label'); if (l) l.style.display = 'none'; });
+    const two = $e('thKsk') && $e('thKsk').closest('.two'); if (two) two.style.display = 'none';
+    const not = $e('thKgo').nextElementSibling; if (not) not.textContent = 'Kart bilgileri ' + d.ad + ' güvenli ödeme sayfasında girilir; sitemize gelmez. Ödeme sayfası yeni sekmede açılır. Tek çekim.';
+    const etiket = 'Ödeme sayfasını aç', kur = () => { $e('thKgo').textContent = etiket; };
+    $e('thT').addEventListener('input', () => setTimeout(kur, 0)); kur();
+    $e('thKgo').onclick = async () => {
+      const tut = parseFloat(String($e('thT').value).replace(/\./g, '').replace(',', '.')) || 0; if (!(tut >= 1)) return yaz('Tutarı yazın.', true);
+      const pen = window.open('', '_blank'); if (!pen) return yaz('Tarayıcı yeni sekmeyi engelledi; bu site için açılır pencerelere izin verin.', true);
+      pen.document.write('<p style="font:16px system-ui;padding:30px">Ödeme sayfası hazırlanıyor…</p>');
+      const b = $e('thKgo'); b.disabled = true;
+      try { const x = await sipApi('/collections', 'POST', { tutar: $e('thT').value, aciklama: $e('thA').value, ad: $e('thAd').value, tel: $e('thTel').value, eposta: $e('thE').value });
+        pen.location.href = x.url; $e('thKv').click(); ['thT', 'thA', 'thAd', 'thTel', 'thE'].forEach((i) => { $e(i).value = ''; });
+        yaz('#' + x.id + ' · ' + d.ad + ' ödeme sayfası yeni sekmede açıldı. Onaydan sonra liste güncellenir.'); }
+      catch (er) { try { pen.close(); } catch (y) {} yaz(er.message, true); }
+      b.disabled = false; setTimeout(kur, 0); };
+  }).catch(() => {});
 })();
 
 // ---------- URUNKOLAY_PANEL ----------

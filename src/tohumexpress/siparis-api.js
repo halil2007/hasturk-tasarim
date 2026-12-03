@@ -13,6 +13,7 @@ import { hediyeKarti, hediyeDus } from './siparis-ek.js';
 import { epostaOlay, sipEpostalari, sipEpostaHtml, EPOSTA_AD, SABLON } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
+import { kartHerhangiAcik } from './odeme/akis.js'; // Ziraat kapalıyken panelde seçili yeni sağlayıcı
 import { sepetSiparis, kartBekleyen } from './sepet-terk.js';
 import { teklifIndirimi, teklifSatis } from './capraz.js';
 import { kampanyaHesapla, kampanyaKuponu, kampanyaKullan } from './kampanya.js';
@@ -95,7 +96,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const hdU = OD.hediye ? +OD.hediye.ucret || 0 : 0; // hediye paketi ücreti
   const hTut = hk ? yuvarla(Math.max(0, Math.min(+hk.bakiye || 0, ara + hdU - indirim - puanK))) : 0, tamHediye = hk && yuvarla(ara + kargo + hdU - indirim - puanK - hTut) <= 0;
   const bedava = !tamHediye && ara <= 0 && yuvarla(ara + kargo + hdU - indirim - puanK - hTut) <= 0; // ücretsiz ürün (ör. 0 TL dijital rehber): ödeme adımı yok, sipariş hemen onaylanır
-  const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = !tamHediye && !bedava && v.odeme === 'kart' && kartAcik(await posAyar(env));
+  const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = !tamHediye && !bedava && v.odeme === 'kart' && (kartAcik(await posAyar(env)) || (await kartHerhangiAcik(env)));
   let cariB = null; if (!tamHediye && !bedava && v.odeme === 'cari') { const cr = await cariKontrol(env, await uyeOturum(req, env), yuvarla(ara + kargo + hdU - indirim - puanK - hTut)); if (cr.hata) return j({ hata: cr.hata }, 422); cariB = cr.b; } // Bayi: açık hesap (cari)
   const kayit = {
     no: n, tarih: simdi, guncelleme: simdi, durum: tamHediye || cariB || bedava ? 'yeni' : 'odeme_bekleniyor', odeme: tamHediye ? 'hediye_karti' : cariB ? 'cari' : bedava ? 'ucretsiz' : kartla ? 'kart' : 'eft', hediye_karti: hk ? { kod: hk.kod, tutar: hTut } : undefined, // kartta banka onayıyla 'yeni' olur (pos.js)

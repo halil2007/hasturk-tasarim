@@ -692,6 +692,34 @@ ODEME_PRO = """
 
 # Çapraz satış teklifi (ödeme sayfası): sepette olmayan bir ürün süreli indirimle önerilir; kabul edilirse sepete eklenir.
 # İndirim sunucuda yeniden hesaplanır (src/tohumexpress/capraz.js). Panel: Ayarlar › Çapraz satış teklifleri.
+# Yeni ödeme sağlayıcıları (PayTR, iyzico, Paratika …): yalnız panelde açıkça seçilip etkinleştirilince devreye girer.
+# /api/odeme/durum yanıtında "saglayici" yoksa (Ziraat Katılım ya da kart kapalı) bu betik HİÇBİR ŞEY yapmaz; KART_JS ve ODEME_PRO aynen çalışır.
+ODEME_YENI_JS = """
+<script src="/api/odeme/istemci.js"></script>
+<script>/* ODEME_YENI */
+(function(){
+  var D=null,hz=false;
+  var uygula=function(){if(!D||!hz)return;var cf=document.querySelector('.cardwrap .cfields');if(!cf)return;
+    cf.querySelectorAll('.f').forEach(function(x){x.style.display='none'});
+    if(!cf.querySelector('.kDis'))cf.insertAdjacentHTML('afterbegin','<div class="kGuven kDis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Kart bilgilerinizi siparişi onayladıktan sonra <b>'+String(D.ad||'ödeme kuruluşunun').replace(/[<>&"]/g,'')+'</b> güvenli ödeme sayfasında gireceksiniz. Kart bilgileriniz sitemize gelmez.</span></div>');
+    if(!cf.querySelector('.tkSec')){cf.insertAdjacentHTML('beforeend','<div class="tkSec"><div class="tkB">Taksit Seçenekleri</div><div class="tkR"><span class="tkC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Tek Çekim</b><span class="tkT"></span></div></div>');
+      var tT=cf.querySelector('.tkT'),gT=document.querySelector('.gTop'),yz=function(){if(tT&&gT)tT.textContent=gT.textContent};if(gT&&window.MutationObserver)new MutationObserver(yz).observe(gT,{childList:true,characterData:true,subtree:true});yz()}
+    window.teKartAl=function(){return {}}};
+  window.addEventListener('teKartHazir',function(){hz=true;setTimeout(uygula,0)});
+  var gonder=function(no,t){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no,t:t||window.__odT||''})}).then(function(r){return r.json().then(function(d){
+    if(!r.ok||!d.tip||!window.teOdemeGit)throw new Error(d.hata||'Ödeme başlatılamadı');var b=document.getElementById('payBtn');if(b)b.textContent='Ödeme sayfası açılıyor…';
+    window.teOdIfrKapat=function(){location.href='/odeme?tekrar='+encodeURIComponent(no)+'&t='+encodeURIComponent(t||window.__odT||'')};window.teOdemeGit(d)})})};
+  fetch('/api/odeme/durum').then(function(r){return r.json()}).then(function(d){if(!d||!d.kart||!d.saglayici||d.kartAlani!==false)return;
+    D=d;window.teKartOde=gonder;if(window.teKartAl)hz=true;uygula();
+    var qs=new URLSearchParams(location.search),q=qs.get('tekrar'),qt=qs.get('t')||'';if(!q)return;
+    var ciz=function(){var m=document.querySelector('main');if(!m)return;var no=String(q).replace(/[^0-9]/g,'');
+      m.innerHTML='<div style="max-width:460px;margin:40px auto;padding:0 16px"><h1 class="serif" style="font-size:24px;margin:0 0 6px">Kartla ödemeyi tamamlayın</h1><p style="margin:0 0 16px;color:#5b6b60">Sipariş no <b>'+no+'</b>. Kart bilgilerinizi '+String(d.ad||'ödeme kuruluşunun').replace(/[<>&"]/g,'')+' güvenli ödeme sayfasında girip onaylayacaksınız. Tek çekim.</p><p id="rHata" style="margin:0 0 10px;color:#b42318;font-weight:600;font-size:14px"></p><button id="rGo" type="button" style="width:100%;height:54px;border:0;border-radius:14px;background:var(--g,#1d6b34);color:#fff;font-weight:800;font-size:17px;cursor:pointer">Ödemeye geç</button></div>';
+      var b=document.getElementById('rGo');b.onclick=function(){b.disabled=true;b.textContent='Ödeme sayfası açılıyor…';gonder(q,qt).catch(function(e){b.disabled=false;b.textContent='Ödemeye geç';document.getElementById('rHata').textContent=String(e.message)})}};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(ciz,0)});else ciz()
+  }).catch(function(){});
+})();
+</script>"""
+
 CAPRAZ_JS = """
 <style>/* CAPRAZ */
 .tkX{border:1px solid var(--line,#e2e6e3);border-radius:14px;background:#fff;padding:14px 16px;margin:12px 0 0}
@@ -870,7 +898,7 @@ def kart_odeme(h, f):
     h = h.replace(a, "  if (!eft && window.teKartOde) { $('#payBtn').textContent = 'Bankaya yönlendiriliyor…'; try { await window.teKartOde(no, '', window.__kart || null); window.__kart = null; } catch (err) { $('#payBtn').disabled = false; alert(err.message + ' Siparişiniz ' + no + ' numarasıyla kaydedildi; Siparişlerim sayfasından tekrar ödeme yapabilir ya da bizi arayabilirsiniz.'); } return; }\n" + a, 1)
     h = h.replace("  $('#payTx').textContent = (($('input[name=od]:checked') || {}).value === 'eft') ? 'Siparişi oluştur · ' + para(g) : para(g) + ' öde';",
                   "  { const od = ($('input[name=od]:checked') || {}).value; $('#payTx').textContent = !od ? 'Ödeme yöntemini seçin' : od === 'eft' ? 'Siparişi oluştur · ' + para(g) : para(g) + ' öde'; }", 1)
-    return h.replace('</body>', KART_JS + ODEME_PRO + '</body>', 1)
+    return h.replace('</body>', KART_JS + ODEME_PRO + ODEME_YENI_JS + '</body>', 1)
 
 def marka_yorum(h):
     return h.replace('</body>', MARKA_YORUM + '</body>', 1) if 'QM = (QS.get(' in h else h
@@ -905,7 +933,7 @@ def worker_kodu():
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
     w = w.replace("from './katalog-api.js'", "from '" + os.path.join(SRC, 'katalog-api.js') + "'").replace("from './siparis-api.js'", "from '" + os.path.join(SRC, 'siparis-api.js') + "'").replace("from './yetki-api.js'", "from '" + os.path.join(SRC, 'yetki-api.js') + "'").replace("from './oturum.js'", "from '" + os.path.join(SRC, 'oturum.js') + "'").replace("from './kargonomi-api.js'", "from '" + os.path.join(SRC, 'kargonomi-api.js') + "'").replace("from './canli.js'", "from '" + os.path.join(SRC, 'canli.js') + "'").replace("from './google.js'", "from '" + os.path.join(SRC, 'google.js') + "'").replace("from './eposta.js'", "from '" + os.path.join(SRC, 'eposta.js') + "'").replace("from './temizlik.js'", "from '" + os.path.join(SRC, 'temizlik.js') + "'").replace("from './blog-api.js'", "from '" + os.path.join(SRC, 'blog-api.js') + "'").replace("from './uye-api.js'", "from '" + os.path.join(SRC, 'uye-api.js') + "'").replace("from './indexnow.js'", "from '" + os.path.join(SRC, 'indexnow.js') + "'").replace("from './hatirlatma.js'", "from '" + os.path.join(SRC, 'hatirlatma.js') + "'").replace("from './gorsel.js'", "from '" + os.path.join(SRC, 'gorsel.js') + "'")
-    w = re.sub(r"from '\./([\w-]+\.js)'", lambda m: "from '" + os.path.join(SRC, m.group(1)) + "'", w)  # kalan tüm yerel modüller (ör. sms.js)
+    w = re.sub(r"from '\./([\w/-]+\.js)'", lambda m: "from '" + os.path.join(SRC, m.group(1)) + "'", w)  # kalan tüm yerel modüller (ör. sms.js)
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 

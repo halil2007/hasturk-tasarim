@@ -1,0 +1,254 @@
+# Yeni ödeme sağlayıcıları ve adaptör sözleşmesi
+
+Ziraat Katılım sanal POS'u canlıda çalışır ve **bu katmanın parçası değildir**. Kodu `src/tohumexpress/pos.js` içinde, ayarı KV `ayar:pos` anahtarında, paneldeki "Kartla ödeme (Ziraat Katılım sanal POS)" kartında ve dönüş adresleri (`/odeme/sonuc`, `/tahsilat/sonuc`) eskisi gibi kalır. Kullanıcı talimatıyla bunlara dokunulmaz; iptal/iade kodu da buna dahildir.
+
+Yeni sağlayıcılar (PayTR, iyzico, Paratika …) Ziraat'in **yanına** eklenir: `src/tohumexpress/odeme/`.
+Yeni katman yalnız panelde (KV `odeme:altyapi`) bir yeni sağlayıcı **açıkça seçilmiş ve etkinleştirilmişse** devreye girer. Aksi hâlde katmanın uçları `null` döner ve istek değişmemiş Ziraat koduna düşer.
+
+> Not: Önceki taslakta bulunan `ziraat-katilim.js` adaptörü kullanıcı talimatıyla kaldırıldı. **Örnek (referans) adaptör artık `paytr.js`'tir.** Sözleşmenin geri kalanı değişmedi.
+
+TE, pompa, matbaa ve petshop temaları aynı ödeme sayfası kodunu kullanır (`scripts/tohumexpress-taslak-yayinla.py` › `KART_JS`, `ODEME_PRO`, `ODEME_YENI_JS`), bu yüzden bir adaptör bütün temalarda çalışır. `KART_JS` ve `ODEME_PRO` Ziraat için olduğu gibi kalır; `ODEME_YENI_JS` yalnız `/api/odeme/durum` yanıtında `saglayici` varsa (yeni sağlayıcı seçili ve etkin) bir şey yapar.
+
+| Dosya | Görevi |
+|---|---|
+| `kayit.js` | Sağlayıcı kaydı: her adaptör için bir satır (Ziraat burada yoktur) |
+| `katman.js` | Seçim, yedeğe geçiş, KV, panel API'si (`/pos/altyapi…`), tarayıcı yardımcısı `teOdemeGit` |
+| `akis.js` | Uçlar: sipariş ve tahsilat başlatma, dönüş, bildirim, ödeme linki ve tahsilat sayfaları, yeni sağlayıcının iade/iptal/sorgusu |
+| `yardimci.js` | Ortak yardımcılar: HMAC/SHA, tutar biçimleri, `istek`/`formPost`, `esitMi` (sabit süreli karşılaştırma) |
+| `paytr.js` | PayTR iFrame API (**referans adaptör**) |
+| `iyzico.js` | iyzico Ödeme Formu (Checkout Form) |
+| `paratika.js` | Paratika Ortak Ödeme Sayfası (HPP) |
+
+## Ziraat ile birlikte nasıl çalışır
+
+`worker.js` yeni katmanı Ziraat yollarından **önce** çağırır; katman işlemediği her istekte `null` döner:
+
+| İstek | Yeni sağlayıcı seçili değil / etkin değil | Yeni sağlayıcı seçili ve etkin |
+|---|---|---|
+| `/api/odeme/durum`, `/api/odeme/baslat` | `pos.js` (Ziraat) | `akis.js` |
+| `/api/tahsilat/baslat`, `/ode/<no>/<anahtar>`, `/tahsil/<id>/<anahtar>` | `pos.js` (Ziraat) | `akis.js` |
+| `/odeme/sonuc`, `/tahsilat/sonuc` | `pos.js` | `pos.js` (ödenmiş kayıtta bankaya gitmeden "ödeme alındı" gösterir) |
+| `/odeme/donus/<kod>`, `/tahsilat/donus/<kod>`, `/odeme/bildirim/<kod>`, `/api/odeme/istemci.js` | `akis.js` (yalnız yeni sağlayıcıların kendi işlemleri) | `akis.js` |
+| Panel `/pos/ayar`, `/pos/elle` | `pos.js` | `pos.js` |
+| Panel `/pos/iade`, `/pos/iptal` | `pos.js` | Sipariş yeni sağlayıcıyla ödendiyse (`odeme_bilgi.saglayici_kod`) `akis.js`, değilse `pos.js` |
+| Panel `/pos/sorgu` | `pos.js` | İşlemin denemesinde `s: <kod>` varsa `akis.js`, değilse `pos.js` |
+| Panel `/orders/<no>/payment-link`, `POST /collections` | `pos.js` | Ziraat açıksa `pos.js`; Ziraat kapalıysa `akis.js` |
+
+Müşteri yeni sağlayıcıdan döndüğünde `/odeme/donus/<kod>` ödemeyi adaptörle doğrular, siparişi Ziraat akışındaki adımların aynısıyla "ödendi" yapar ve tarayıcıyı (çerçeve içindeyse üst pencereyi) Ziraat'in değişmemiş `/odeme/sonuc?n=<islemNo>` sayfasına gönderir. O sayfa ödenmiş kayıt için bankaya hiç gitmez.
+
+Sipariş ve teklif modülleri (`siparis-api.js`, `fiyat-teklif.js`) "kartla ödeme açık mı" sorusunu eskisi gibi önce Ziraat'e sorar; yalnız Ziraat kapalıysa `kartHerhangiAcik` ile yeni sağlayıcıya bakar.
+
+## Yeni sağlayıcı eklemek
+
+Bir sağlayıcı eklemek için iki şey yeter: bir dosya ve bir satır.
+
+1. `src/tohumexpress/odeme/<kod>.js` dosyasını yazın; dosya aşağıdaki sözleşmeye uyan bir nesneyi `export default` ile verir. Örnek olarak `paytr.js`'e bakın.
+2. `kayit.js` dosyasına tek satır ekleyin:
+   ```js
+   export { default as sipay } from './sipay.js';
+   ```
+
+Bundan sonrası otomatiktir:
+
+- Panel › Ayarlar › Ödeme › "Ödeme altyapıları" kartındaki sağlayıcı kartları, "Bağla" ekranındaki alanlar, seçim listesi, dönüş ve bildirim adresleri ve notlar kayıttan üretilir.
+- Ödeme sayfası, ödeme linki ve tahsilat sayfası adaptörün `akis` değerine göre çalışır.
+- Pompa derlemesi `src/tohumexpress/**` altını olduğu gibi kopyalar, yeni dosya da pakete girer.
+
+Panel HTML'ine, `pos.js`'e ya da `akis.js`'e dokunmanız gerekmez.
+
+## Adaptör sözleşmesi (`export default { … }`)
+
+### Alanlar
+
+| Alan | Zorunlu | Açıklama |
+|---|---|---|
+| `kod` | evet | Küçük harf, rakam ve `-`. KV anahtarında, dönüş/bildirim adresinde ve kayıtlarda kullanılır. Bir kez yayına çıktıktan sonra değişmez. `ziraat-katilim` ayrılmıştır. |
+| `ad` | evet | Kısa ad: panel kartı, sipariş kaydı ve günlükte görünür ("PayTR"). |
+| `baslik` | hayır | "Bağla" penceresinin başlığı (yoksa `ad`). |
+| `aciklama` | evet | Panel kartındaki kısa açıklama (1–2 cümle; logo yok). |
+| `tur` | evet | `'banka'` (sanal POS) ya da `'odeme-kurulusu'`. Müşteriye gösterilen güven metnini belirler. |
+| `kv` | hayır | Ayarların KV anahtarı. Verilmezse `odeme:saglayici:<kod>`. `ayar:pos` kullanılamaz (Ziraat'e aittir). |
+| `akis` | evet | `'form'`: tarayıcı bir formu POST eder. `'iframe'`: sayfa içinde pencere açılır. `'yonlendir'`: tarayıcı adrese gider. |
+| `kartAlani` | evet | Şimdilik `false` olmalıdır: kart bilgisi sağlayıcının sayfasında girilir. Ödeme sayfasındaki kendi kart alanlarımız yalnız Ziraat'e aittir; yeni katman `baslat`'a her zaman `kart: false` gönderir. |
+| `taksit` | evet | Sağlayıcı taksit destekliyor mu (bilgi). **Mağaza kuralı TEK ÇEKİM**: katman `baslat`'a her zaman `taksit: 0` gönderir, adaptör taksit seçeneğini kapatmalıdır. |
+| `testOrtami` | evet | `true` ise panelde "Test / Canlı" seçimi çıkar ve ayarda `a.test` olur. |
+| `bildirimUrl` | evet | `true` ise sağlayıcı sonucu sunucudan sunucuya bildirir. Panel `https://<alan>/odeme/bildirim/<kod>` adresini kopyalanabilir biçimde gösterir. |
+| `alanlar` | evet | Panel alanları (aşağıda). |
+| `panelNotu(u)` | hayır | `u = { donus, tahsilat, bildirim }` alır (`donus` = `https://<alan>/odeme/donus/<kod>`, `tahsilat` = `https://<alan>/tahsilat/donus/<kod>`), panelde madde madde gösterilecek metin dizisini döner (sağlayıcı panelinde yapılacaklar, IP izni vb.). |
+| `sira` | hayır | Panelde sıralama (küçük önce; varsayılan 100). |
+| `cerceveAdresi` | hayır | Yalnız `akis: 'iframe'`: çerçevenin kaynağı (ör. `'https://www.paytr.com'`). Sağlayıcı dönüş adresini çerçevenin içinde açarsa `/odeme/donus/<kod>` ve `/tahsilat/donus/<kod>` bu kaynağın içinde gösterilebilir (CSP `frame-ancestors`); sayfa kendini üst pencereye taşır. |
+| `hazir(a)` | hayır | Ayar tamam mı. Verilmezse `zorunlu` alanların hepsinin dolu olması aranır. |
+
+`alanlar[]` öğesi şu biçimdedir:
+
+```js
+{ ad: 'merchant_key', etiket: 'Mağaza parolası', zorunlu: true, gizli: true, uzunluk: 100, ipucu: '…',
+  tur: 'metin' | 'url' | 'onay', secenekler: [{ deger, etiket }] }
+```
+
+- `gizli: true`: değer KV'ye yazılır ama panele **hiçbir zaman geri gönderilmez**. Panel yalnız "kayıtlı" rozeti gösterir. Boş gönderilirse eski değer korunur.
+- `tur: 'url'`: yalnız `https://` kabul edilir.
+- `tur: 'onay'`: onay kutusu.
+- `aktif` ve `test` alanları katmana aittir; `alanlar` içinde tanımlanmaz.
+
+### Fonksiyonlar
+
+Her fonksiyon `(ctx, a, …)` alır:
+
+- `ctx = { ip, origin, fetch? }`: `ip` müşterinin IP'sidir (CF-Connecting-IP), `origin` site adresidir. Testler `ctx.fetch` verebilir; `yardimci.istek`/`formPost` onu kullanır.
+- `a`: KV'deki ayar nesnesidir (`{ aktif, test, …alanlar }`).
+
+Ağ çağrıları için `yardimci.js` içindeki `istek`/`formPost` kullanılmalıdır (20 sn zaman aşımı, `ctx.fetch` desteği).
+
+#### `baslat(ctx, a, s)`: ödemeyi başlatır
+
+`s` şu alanları taşır:
+
+```js
+{ islemNo, tutar /* sayı, TL */, donus /* müşterinin döneceği adres: /odeme/donus/<kod>?n=<islemNo> */, bildirim /* /odeme/bildirim/<kod> */, ip,
+  kart: false, taksit: 0,
+  musteri: { ad, eposta, tel, tckn, adres: { il, ilce, mahalle, adres, posta } }, sepet?: [{ ad, birim, adet }], aciklama, fiziksel }
+```
+
+`islemNo` sipariş için `<siparişNo>T<zaman>`, tahsilat için `TH<id>T<zaman>` biçimindedir (en çok 40 karakter, yalnız harf ve rakam).
+
+Döndürdüğü değer:
+
+- `{ tip: 'form', gateway, inputs: { … } }`
+- `{ tip: 'iframe', url }`
+- `{ tip: 'yonlendir', url }`
+
+Başlatılamazsa `throw new Error('müşteriye gösterilebilir kısa metin')` yapılır. Katman bu durumda yedek sağlayıcıyı (yalnız yeni sağlayıcılar arasından) dener.
+
+#### `sonuc(ctx, a, { islemNo, tutar, govde, sorgu })`: müşteri dönüş sayfasına geldiğinde
+
+- `govde`: dönüş isteğinin form ya da JSON alanları.
+- `sorgu`: `URLSearchParams`.
+- **Tarayıcıdan gelen veriye güvenilmez.** İmza doğrulanır, sağlayıcının sorgu API'siyle işlem sorgulanır ve tutar karşılaştırılır.
+
+Dönüş değerleri:
+
+- `{ durum: 'odendi', onay, ref, kart, taksit, dogrulama: 'sorgu'|'imza'|'bildirim' }`: `ref`, iade ve iptalde gerekirse sağlayıcının işlem kimliğidir (ör. iyzico `paymentId`); `odeme_bilgi.ref` olarak saklanır.
+- `{ durum: 'kontrol', bankaKod, bankaMesaj, sorgu }`: ödeme alınmış olabilir ama doğrulanamadı. Sipariş "kontrol edin" notuyla kalır.
+- `{ durum: 'red', kod, mesaj, logMesaj, musteriMesaji }`
+- `{ durum: 'bekle' }`: sonuç henüz belli değil (bildirim bekleniyor). Sayfa 5 sn'de bir yenilenir.
+
+#### `bildirim(ctx, a, govde)`: yalnız `bildirimUrl: true` olan sağlayıcılarda
+
+`POST /odeme/bildirim/<kod>` isteğiyle çağrılır. İmza tutmazsa şunu döner: `{ gecerli: false, yanit, durumKodu }`.
+
+Geçerliyse şunu döner:
+
+```js
+{ gecerli: true, islemNo, durum: 'odendi'|'red', yanit /* sağlayıcının beklediği gövde, ör. 'OK' */, kod?, mesaj?, …tutar bilgisi }
+```
+
+Sağlayıcının bildirim tutarı katmanın `tutar` (TL) varsayımından farklıysa adaptör `bildirimTutarUyar(r, beklenenTL) → boolean` verir (PayTR kuruş gönderir).
+
+Katman tutarı ve siparişi denetler. Uyuşmazlıkta sipariş `kontrol` olur. Bildirim ile dönüş sayfası aynı anda gelirse KV kilidi (`odeme-kilit:<islemNo>`) çift işlemeyi önler. Bildirim yalnız denemesi bu sağlayıcıya ait (`s: <kod>`) sipariş ve tahsilatları işler; Ziraat kayıtlarına dokunmaz.
+
+#### Diğer fonksiyonlar
+
+- `sorgu(ctx, a, islemNo)` → `{ ok, tutar, onay, kart, kod, mesaj, ag? }`.
+- `iptal(ctx, a, { islemNo, tutar, bilgi, ip })` → `{ ok, kod, mesaj, onay? }`.
+- `iade(ctx, a, { islemNo, tutar, bilgi, ip })` → aynı biçimi döner. `bilgi` siparişin `odeme_bilgi` nesnesidir (`ref`, `onay`…).
+- `test(ctx, a)` → `{ ok, mesaj }`. Para çekmeyen bir bağlantı denemesi yapar (ödeme anahtarı ya da oturum isteme vb.). Panel kaydetmeden önce de çağırabilir. Boş gizli alanlar kayıtlı değerle tamamlanır.
+
+### Kurallar
+
+- Kimlik bilgisi, kart verisi ve müşteri verisi loglanmaz ve hata metnine konmaz.
+- Hash ve imza karşılaştırmasında `esitMi` kullanılır.
+- Tutar karşılaştırmasında `tutarEsit` (1 kuruş tolerans) ya da kuruş tamsayısı kullanılır.
+- Dokümanla doğrulanamayan her ayrıntının yanına kodda `// DOKÜMANLA DOĞRULA:` notu yazılır ve aşağıdaki listeye eklenir.
+- Worker ortamı: yalnız Web Crypto ve `fetch`; Node modülü yok.
+
+## KV anahtarları
+
+| Anahtar | İçerik |
+|---|---|
+| `odeme:altyapi` | `{ kart: 'ziraat-katilim' | <kod>, yedek: <kod>|null, taksit: false }`. Yoksa kart = `ziraat-katilim` (yeni katman devre dışı). `ziraat-katilim` seçiliyken yedek olmaz. |
+| `odeme:saglayici:<kod>` | Yeni sağlayıcıların ayarları `{ aktif, test, … }`. |
+| `odeme-kilit:<islemNo>` | Bildirim ve dönüş yarışını önleyen kilit (120 sn). |
+| `ayar:pos` | Ziraat Katılım ayarları. **Bu katman okumaz/yazmaz** (yalnız "Ziraat açık mı" sorusu için `pos.js`'in `posAyar`/`kartAcik` fonksiyonları çağrılır). |
+
+Yeni sağlayıcının denemesi siparişte `pos_deneme[]`, tahsilatta `deneme[]` içinde `s: <kod>` alanıyla tutulur. Ödenen siparişin `odeme_bilgi` nesnesi `saglayici`/`saglayici_kod` taşır. Bu alanları taşımayan her kayıt Ziraat'indir ve `pos.js` tarafından işlenir.
+
+## Uçlar (yeni katman)
+
+| Yol | Görevi |
+|---|---|
+| `GET /api/odeme/istemci.js` | `window.teOdemeGit(yanit, kart, pencere)` |
+| `GET /api/odeme/durum` | Yalnız yeni sağlayıcı etkinken: `{ kart: true, taksit: false, saglayici, ad, tur, akis, kartAlani }` |
+| `POST /api/odeme/baslat` | Yalnız yeni sağlayıcı etkinken: adaptörün `baslat` sonucu + `saglayici` |
+| `GET/POST /odeme/donus/<kod>?n=<islemNo>` | Sipariş dönüş sayfası (`sonuc`); ödendiyse `/odeme/sonuc`'a gönderir |
+| `GET/POST /tahsilat/donus/<kod>?n=<islemNo>` | Tahsilat dönüş sayfası; ödendiyse `/tahsilat/sonuc`'a gönderir |
+| `POST /odeme/bildirim/<kod>` | Sunucu bildirimi (`bildirim`); sipariş ve tahsilat ortak |
+| `POST /api/tahsilat/baslat`, `/ode/…`, `/tahsil/…` | Yalnız yeni sağlayıcı etkinken |
+| `GET /api/v1/pos/altyapi` | Panel: sağlayıcı listesi (gizli alanlar maskeli), seçim, Ziraat durumu (yalnız açık/kapalı) |
+| `PUT /api/v1/pos/altyapi` | `{ kart, yedek }`. `taksit: true` gönderilirse 409 döner. |
+| `GET/PUT /api/v1/pos/altyapi/<kod>` | Sağlayıcı ayarı |
+| `POST /api/v1/pos/altyapi/<kod>/test` | Bağlantı testi |
+| `POST /api/v1/pos/iade`, `/pos/iptal`, `/pos/sorgu` | Yalnız yeni sağlayıcının işlemi için (yukarıdaki tablo) |
+
+Panelde yeni sağlayıcılar Ayarlar › Ödeme altında, Ziraat kartının **altındaki ayrı** "Ödeme altyapıları" kartında yönetilir. Ziraat kartı ve sipariş ekranındaki iade/iptal arayüzü değişmedi; yeni sağlayıcıyla ödenmiş siparişte aynı düğmeler bu katmanın `/pos/iade|iptal` ucuna düşer.
+
+## Sağlayıcı panelinde yapılacaklar
+
+### PayTR
+
+- Mağaza Paneli › Destek & Kurulum › Ayarlar › **Bildirim URL** alanına `https://<alan>/odeme/bildirim/paytr` yazılır.
+- merchant_id, merchant_key ve merchant_salt: Entegrasyon Bilgileri sayfasındadır.
+- Taksit katmanda kapalıdır (`no_installment=1`).
+
+### iyzico
+
+- API anahtarı ve gizli anahtar: iyzico Üye İşyeri Paneli › Ayarlar.
+- Sandbox için sandbox-merchant.iyzipay.com anahtarları ve "Test" seçimi kullanılır.
+- Geri dönüş adresi her istekte (`callbackUrl`) gönderilir.
+- Webhook kullanılmaz: doğrulama CF Retrieve ile yapılır.
+
+### Paratika
+
+- MERCHANT, MERCHANTUSER (API kullanıcısı) ve MERCHANTPASSWORD girilir.
+- Dönüş imzası için gizli anahtar isteğe bağlıdır. Yazılmasa da ödeme QUERYTRANSACTION ile doğrulanır.
+- Taksit üye işyeri panelinden kapatılmalıdır; API IP kısıtı varsa Cloudflare çıkışına izin verilmelidir.
+
+## Testler
+
+```
+node --import ./tests/odeme/cf-yukle.mjs --test 'tests/odeme/*.test.mjs'
+```
+
+`cf-yukle.mjs`, Worker'a özgü `cloudflare:sockets` modülünü Node'da taslakla değiştirir.
+
+| Dosya | Neyi doğrular |
+|---|---|
+| `saglayicilar.test.mjs` | PayTR, iyzico ve Paratika hash ve imza vektörleri (iyzico dokümanındaki örnek dahil); sahte imza ve yanlış tutar reddi |
+| `katman.test.mjs` | Ziraat varsayılanken yeni katmanın hiçbir ödeme/panel ucuna karışmadığı (`null`) ve `ayar:pos`'a dokunmadığı; PayTR seçiliyken başlatma, bildirim (sahte, yanlış tutar, tekrar), dönüş yönlendirmesi; yedeğe geçiş; iyzico dönüşü; tahsilat; iade yönlendirmesi; panel API'sinde gizli alan maskesi |
+
+Yeni adaptör yazan, `saglayicilar.test.mjs` dosyasına kendi vektörlerini ve en az bir "sahte imza reddedilir" ile bir "yanlış tutar ödendi sayılmaz" testini eklemelidir. `katman.test.mjs` içindeki sözleşme testi kayıttaki her adaptörü kendiliğinden denetler.
+
+## DOKÜMANLA DOĞRULA listesi
+
+Bu ayrıntılar resmî dokümanla doğrulanamadı. Canlıya almadan önce sağlayıcıdan teyit edin.
+
+### Paratika
+
+docs.paratika.com.tr bu oturumda erişilemedi.
+
+- API adresleri: canlı `https://vpos.paratika.com.tr/paratika/api/v2`, test `https://test.paratika.com.tr/paratika/api/v2`.
+- HPP adresleri: `…/payment/<sessionToken>`. Panelden değiştirilebilir.
+- sdSha512 alan sırası.
+- ORDERITEMS biçimi.
+- HPP'de taksit kapatma parametresi.
+
+### PayTR
+
+dev.paytr.com erişilemedi. Hash ve alanlar resmî örneklerle aynı olan npm paketlerinden doğrulandı.
+
+- durum-sorgu yanıtındaki tutar biçimi (TL mi, kuruş mu). Kod ikisini de kabul ediyor.
+- Aynı gün yapılan tam iadenin iptal sayılıp sayılmadığı.
+
+### iyzico
+
+Doküman (docs.iyzico.com) ve resmî SDK (iyzipay 2.0.71) ile doğrulandı. Bilinen eksik yok.
