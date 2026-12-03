@@ -29,7 +29,7 @@ for (let page = 1; page < 60; page++) {
   hepsi.push(...d.data); if (!d.hasNext || !d.data.length) break;
 }
 const by = new Map(hepsi.map((p) => [p.metaData && p.metaData.slug, p]));
-const ALAN = `id name type deleted createdAt categoryIds salesChannelIds hiddenSalesChannelIds
+const ALAN = `id name type deleted createdAt updatedAt releaseDate brandId tagIds weight maxQuantityPerCart categoryIds salesChannelIds hiddenSalesChannelIds
   salesChannels { id status minQuantityPerCart maxQuantityPerCart }
   metaData { slug pageTitle }
   variants { id sku isActive sellIfOutOfStock stocks { stockCount stockLocationId } prices { sellPrice currency priceListId } images { imageId isMain order } }`;
