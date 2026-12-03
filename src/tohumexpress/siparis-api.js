@@ -94,10 +94,11 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   await env.SIPARIS.put('sayac', String(n));
   const hdU = OD.hediye ? +OD.hediye.ucret || 0 : 0; // hediye paketi ücreti
   const hTut = hk ? yuvarla(Math.max(0, Math.min(+hk.bakiye || 0, ara + hdU - indirim - puanK))) : 0, tamHediye = hk && yuvarla(ara + kargo + hdU - indirim - puanK - hTut) <= 0;
-  const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = !tamHediye && v.odeme === 'kart' && kartAcik(await posAyar(env));
-  let cariB = null; if (!tamHediye && v.odeme === 'cari') { const cr = await cariKontrol(env, await uyeOturum(req, env), yuvarla(ara + kargo + hdU - indirim - puanK - hTut)); if (cr.hata) return j({ hata: cr.hata }, 422); cariB = cr.b; } // Bayi: açık hesap (cari)
+  const bedava = !tamHediye && ara <= 0 && yuvarla(ara + kargo + hdU - indirim - puanK - hTut) <= 0; // ücretsiz ürün (ör. 0 TL dijital rehber): ödeme adımı yok, sipariş hemen onaylanır
+  const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = !tamHediye && !bedava && v.odeme === 'kart' && kartAcik(await posAyar(env));
+  let cariB = null; if (!tamHediye && !bedava && v.odeme === 'cari') { const cr = await cariKontrol(env, await uyeOturum(req, env), yuvarla(ara + kargo + hdU - indirim - puanK - hTut)); if (cr.hata) return j({ hata: cr.hata }, 422); cariB = cr.b; } // Bayi: açık hesap (cari)
   const kayit = {
-    no: n, tarih: simdi, guncelleme: simdi, durum: tamHediye || cariB ? 'yeni' : 'odeme_bekleniyor', odeme: tamHediye ? 'hediye_karti' : cariB ? 'cari' : kartla ? 'kart' : 'eft', hediye_karti: hk ? { kod: hk.kod, tutar: hTut } : undefined, // kartta banka onayıyla 'yeni' olur (pos.js)
+    no: n, tarih: simdi, guncelleme: simdi, durum: tamHediye || cariB || bedava ? 'yeni' : 'odeme_bekleniyor', odeme: tamHediye ? 'hediye_karti' : cariB ? 'cari' : bedava ? 'ucretsiz' : kartla ? 'kart' : 'eft', hediye_karti: hk ? { kod: hk.kod, tutar: hTut } : undefined, // kartta banka onayıyla 'yeni' olur (pos.js)
     ara_toplam: ara, kargo, indirim, hediye_paketi: OD.hediye || undefined, toplam: yuvarla(ara + kargo + hdU - indirim - puanK - hTut), para: 'TRY', kupon: ind.kuponKod || null, teklif: tkl ? tkl.kayit : null, kampanyalar: kmp.uygulanan.length ? kmp.uygulanan.map((x) => ({ id: x.id, baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })) : undefined, puan_kullanilan: puanK, puan_eposta: puanK ? uye.eposta : null,
     musteri: { ad: metin(m.ad, 120), tel: tel.slice(-12), eposta },
     teslimat: adresAl(v.teslimat),
@@ -132,7 +133,7 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(ep); else await ep;
   // Siparişi veren tarayıcıya imzalı iz (hemen ardından açılan hesaba yalnız bu siparişler bağlanır; e-posta doğrulaması beklenmez)
   const iz = [...String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(',').filter((x) => /^\d+\.[0-9a-f]{24}$/.test(x)), n + '.' + (await odemeAnahtari(env, n))].slice(-5).join(',');
-  const yanit = j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, puan_kazanilacak: kayit.puan_kazanilacak || 0, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined });
+  const yanit = j({ no: n, toplam: kayit.toplam, odeme: kayit.odeme, puan_kazanilacak: kayit.puan_kazanilacak || 0, odeme_anahtari: kartla ? await odemeAnahtari(env, n) : undefined, dijital: kayit.dijital && kayit.dijital.durum === 'teslim' ? kayit.dijital.kalemler.flatMap((x) => [...(x.baglantilar || []).map((b) => ({ ad: b.ad, url: '/dijital/' + b.token })), ...(x.baglanti ? [{ ad: x.ad, url: x.baglanti }] : [])]) : undefined });
   yanit.headers.append('Set-Cookie', 'te_sip=' + iz + '; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax');
   return yanit;
 }
@@ -154,7 +155,7 @@ export function oturumAl(x, req) {
 const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il || null, district: a.ilce || null, neighbourhood: a.mahalle || null, address: a.adres || null, postal_code: a.posta_kodu || null });
 export const siparisDisa = (o) => ({
   order_no: o.no, created_at: o.tarih, updated_at: o.guncelleme || o.tarih, status: o.durum,
-  payment_method: { kart: 'card', kapida: 'cash_on_delivery', nakit: 'cash', hediye_karti: 'gift_card', cari: 'open_account' }[o.odeme] || 'bank_transfer', gift_card: o.hediye_karti ? { code: o.hediye_karti.kod, amount: o.hediye_karti.tutar } : null, payment_status: o.odeme_durum || null, coupon_code: o.kupon || (o.kampanyalar || []).map((x) => x.kod).find(Boolean) || null, offer: o.teklif ? { id: o.teklif.id, line: o.teklif.urun, percent: o.teklif.oran, amount: o.teklif.indirim } : null, campaigns: (o.kampanyalar || []).map((x) => ({ id: x.id, title: x.baslik, amount: x.tutar, free_shipping: !!x.kargo, code: x.kod || null })), store_credit_used: o.puan_kullanilan || 0,
+  payment_method: { kart: 'card', kapida: 'cash_on_delivery', nakit: 'cash', hediye_karti: 'gift_card', cari: 'open_account', ucretsiz: 'free' }[o.odeme] || 'bank_transfer', gift_card: o.hediye_karti ? { code: o.hediye_karti.kod, amount: o.hediye_karti.tutar } : null, payment_status: o.odeme_durum || null, coupon_code: o.kupon || (o.kampanyalar || []).map((x) => x.kod).find(Boolean) || null, offer: o.teklif ? { id: o.teklif.id, line: o.teklif.urun, percent: o.teklif.oran, amount: o.teklif.indirim } : null, campaigns: (o.kampanyalar || []).map((x) => ({ id: x.id, title: x.baslik, amount: x.tutar, free_shipping: !!x.kargo, code: x.kod || null })), store_credit_used: o.puan_kullanilan || 0,
   card_payment: o.odeme_bilgi ? { provider: o.odeme_bilgi.saglayici, transaction_id: o.odeme_bilgi.islem, auth_code: o.odeme_bilgi.onay, card: o.odeme_bilgi.kart, paid_at: o.odeme_bilgi.tarih, refunds: (o.pos_iade || []).map((x) => ({ type: x.tip === 'iptal' ? 'void' : 'refund', amount: x.tutar, at: x.t })) } : null, channel: o.kanal || 'web', source: o.kaynak || null, delivery: o.teslim || 'kargo', currency: o.para || 'TRY',
   subtotal: o.ara_toplam, shipping_fee: o.kargo, discount: o.indirim || 0, total: o.toplam,
   customer: { name: o.musteri.ad, phone: o.musteri.tel, email: o.musteri.eposta || null },

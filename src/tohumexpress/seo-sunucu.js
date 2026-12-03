@@ -50,7 +50,8 @@ export function urunSayfasi(govde, s, BASE, K, opt = {}) {
   u.name = adN(u.name); u.brand = adN(u.brand);
   const U = opt.ubStr ? ubOku(opt.ubStr) : null;
   const katK = u.category || (U && U.urunKat[s]) || opt.kat || null, katAd = KAT_AD[katK] || opt.katAd || null;
-  const vs = (u.variants || []).filter((v) => v.price != null && +v.price > 0);
+  let vs = (u.variants || []).filter((v) => v.price != null && +v.price > 0);
+  if (!vs.length) vs = (u.variants || []).filter((v) => v.price != null && +v.price === 0 && v.in_stock); // ücretsiz ürün (ör. 0 TL dijital rehber): Offer fiyatı 0.00
   const fiyatlar = vs.map((v) => +v.price), enAz = fiyatlar.length ? Math.min(...fiyatlar) : null;
   const v0 = vs.find((v) => +v.price === enAz) || vs[0] || {};
   const stokta = vs.some((v) => v.in_stock);

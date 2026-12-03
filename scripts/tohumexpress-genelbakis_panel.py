@@ -231,7 +231,7 @@ JS = r"""
     $e('gbUs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === D.ustab));
     $e('gbU').innerHTML = UL.length ? UL.map(([ad, x]) => cubuk(null, ad, us === 'c' ? tl(x.c) : sayi(x.a) + ' adet', us === 'c' ? sayi(x.a) + ' adet' : tl(x.c), umx ? x[us] / umx : 0)).join('') : '<p class="gbE">Bu dönemde satış yok.</p>';
     // Ödeme yöntemleri
-    const OD = { card: 'Kredi / banka kartı', bank_transfer: 'Havale / EFT', cash_on_delivery: 'Kapıda ödeme', cash: 'Nakit / POS', gift_card: 'Hediye kartı' }, O = {}; G.forEach((o) => { const k = OD[o.payment_method] || 'Diğer'; O[k] = O[k] || { n: 0, t: 0 }; O[k].n++; O[k].t += +o.total || 0; });
+    const OD = { card: 'Kredi / banka kartı', bank_transfer: 'Havale / EFT', cash_on_delivery: 'Kapıda ödeme', cash: 'Nakit / POS', gift_card: 'Hediye kartı', free: 'Ücretsiz' }, O = {}; G.forEach((o) => { const k = OD[o.payment_method] || 'Diğer'; O[k] = O[k] || { n: 0, t: 0 }; O[k].n++; O[k].t += +o.total || 0; });
     const top = G.reduce((t, o) => t + (+o.total || 0), 0), OL = Object.entries(O).sort((a, b) => b[1].t - a[1].t);
     $e('gbOd').innerHTML = OL.length ? OL.map(([ad, x]) => cubuk(null, ad, tl(x.t), x.n + ' sipariş · %' + (top ? Math.round(x.t / top * 100) : 0), top ? x.t / top : 0)).join('') : '<p class="gbE">Bu dönemde satış yok.</p>';
     // Satış kaynakları (Raporlar › Satış kaynakları ile aynı sınıflandırma)

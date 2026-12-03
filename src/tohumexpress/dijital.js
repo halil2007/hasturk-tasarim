@@ -45,6 +45,7 @@ export function dijitalOdemeAyar(A, tam) { if (!tam || !A) return A; return { ..
 // siparisKaydet: onay kutusu zorunlu; kargo yalnız dijital sepette 0
 export async function dijitalSiparisKontrol(env, v, kalemler) {
   const DJ = await dijitalSepet(env, kalemler); if (!DJ.var) return { var: false, tam: false };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String((v.musteri || {}).eposta || '').trim())) return { hata: 'Dijital ürünün gönderileceği e-posta adresini yazın.' };
   if (v.dijital_onay !== true) return { hata: 'Dijital ürün için “' + DIJITAL_ONAY_METNI + '” kutusunu işaretleyin.' };
   return { ...DJ, onay: { t: new Date().toISOString(), metin: DIJITAL_ONAY_METNI } };
 }
