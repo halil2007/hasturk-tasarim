@@ -208,7 +208,8 @@ export function tekGuncelle(K, BASE, hedef, alan) {
 
 export async function urunApi(req, env, p, BASE, j) {
   const K = await katalogOku(env);
-  const tumu = () => [...new Set([...Object.keys(BASE.urun), ...Object.keys(K).filter((s) => K[s].yeni)])].map((s) => urunDisa(s, BASE, K)).filter(Boolean);
+  const detayli = new URL(req.url).searchParams.get('detail') === '1'; // açıklama, meta ve tüm görseller (Excel ile dışa aktarma)
+  const tumu = () => [...new Set([...Object.keys(BASE.urun), ...Object.keys(K).filter((s) => K[s].yeni)])].map((s) => urunDisa(s, BASE, K, detayli)).filter(Boolean);
   const u = new URL(req.url), sayfa = Math.max(1, +u.searchParams.get('page') || 1), adet = Math.min(200, Math.max(1, +u.searchParams.get('per_page') || 100)), since = u.searchParams.get('since');
   const sayfala = (L) => ({ data: L.slice((sayfa - 1) * adet, sayfa * adet), meta: { page: sayfa, per_page: adet, total: L.length } });
   // Ürünler (seçenekleriyle) ve düz seçenek listesi
