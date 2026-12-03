@@ -454,6 +454,8 @@ def worker_kodu(src):
 
 def main():
     src = tempfile.mkdtemp(prefix='ip-src-'); moduller(src)
+    if len(sys.argv) > 1 and sys.argv[1].startswith('-') and not (len(sys.argv) > 2 and sys.argv[1] == '--yerel'):
+        sys.exit('Hata: bilinmeyen ya da eksik seçenek (--yerel <klasör>). Yayın yapılmadı.')
     if len(sys.argv) > 2 and sys.argv[1] == '--yerel':
         open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu(src)); print('worker.mjs yazıldı'); return
     d = tempfile.mkdtemp(prefix='ip-')

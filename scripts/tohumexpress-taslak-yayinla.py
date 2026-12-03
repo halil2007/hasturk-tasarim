@@ -954,6 +954,8 @@ def worker_kodu():
     return w[:i] + bas + w[i:]
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith('-') and not (len(sys.argv) > 2 and sys.argv[1] == '--yerel'):
+        sys.exit('Hata: bilinmeyen ya da eksik seçenek (--yerel <klasör>). Yayın yapılmadı.')
     if len(sys.argv) > 2 and sys.argv[1] == '--yerel':
         open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu()); print('worker.mjs yazıldı'); return
     d = tempfile.mkdtemp(prefix='tohumexpress-')
