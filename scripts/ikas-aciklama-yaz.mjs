@@ -1,5 +1,5 @@
 // Plan dosyasındaki ürünlerin yalnız açıklama (HTML) ve/veya meta başlık-açıklama alanlarını günceller (ikas yönetim API'si); başka hiçbir alana dokunmaz.
-// Plan: { urunler: [{ site: "hasturk"|"tarim", slug, ad, aciklama?, metaData?: { pageTitle?, description? }, yeniSlug?, yeniAd? }] }. yeniSlug: ürün adresi (başka üründe kullanılmıyorsa) değiştirilir; yeniAd: ürün adı değiştirilir. Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, PLAN, SITE, APPLY
+// Plan: { urunler: [{ site: "hasturk"|"tarim", slug, ad, aciklama?, metaData?: { pageTitle?, description? }, yeniSlug?, yeniAd?, yenidenKaydet? }] }. yenidenKaydet: true ise hiçbir alan değişmese de ürün olduğu gibi yeniden kaydedilir (mağaza vitrini yenilensin diye). yeniSlug: ürün adresi (başka üründe kullanılmıyorsa) değiştirilir; yeniAd: ürün adı değiştirilir. Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, PLAN, SITE, APPLY
 
 import { readFile, appendFile } from 'node:fs/promises';
 const env = process.env;
@@ -75,8 +75,9 @@ for (const u of plan) {
     const adDegisir = !!u.yeniAd && u.yeniAd !== once.name;
     const acikDegisir = (once.description || '') !== (yeniAcik || '');
     const metaDegisir = JSON.stringify([(once.metaData || {}).pageTitle, (once.metaData || {}).description]) !== JSON.stringify([(yeniMeta || {}).pageTitle, (yeniMeta || {}).description]);
-    if (!acikDegisir && !metaDegisir && !slugDegisir && !adDegisir) { log(`= AYNI: ${once.name}`); continue; }
+    if (!acikDegisir && !metaDegisir && !slugDegisir && !adDegisir && !u.yenidenKaydet) { log(`= AYNI: ${once.name}`); continue; }
     log(`~ ${once.name}:${acikDegisir ? ` açıklama ${(once.description || '').length} → ${yeniAcik.length} karakter;` : ''}${metaDegisir ? ` meta: "${(once.metaData || {}).pageTitle}" → "${yeniMeta.pageTitle}"` : ''}${slugDegisir ? ` adres: /${(once.metaData || {}).slug} → /${u.yeniSlug}` : ''}${adDegisir ? ` ad: "${once.name}" → "${u.yeniAd}"` : ''}`);
+    if (u.yenidenKaydet && !acikDegisir && !metaDegisir && !slugDegisir && !adDegisir) log(`~ ${once.name}: değişiklik yok, olduğu gibi yeniden kaydedilecek`);
     if (!apply) { tamam++; continue; }
     const girdi = { ...once, ...(adDegisir ? { name: u.yeniAd } : {}), description: yeniAcik, metaData: yeniMeta2, variants: once.variants.map((v) => ({ ...v, stocks: undefined })) };
     await gql(`mutation($input: ${girdiTipi('saveProduct')}!) { saveProduct(input: $input) { id } }`, { input: await uyarla(girdi, girdiTipi('saveProduct')) });
