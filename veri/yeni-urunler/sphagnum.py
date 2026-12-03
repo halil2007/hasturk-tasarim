@@ -5,7 +5,8 @@
 import json
 
 AD = 'HG Asidik Sphagnum Torfu 70 Lt'
-SLUG = 'hg-asidik-sphagnum-torfu-70-lt'
+SLUG = 'hg-asidik-sphagnum-torfu-70-lt'  # HasTürk adresi
+SLUG_TARIM = 'hg-asidik-sphagnum-torfu-70-litre'  # Tarım Dünyası adresi (iki mağazada adres farklı olsun diye)
 SKU = 'HG-SPH-70L'
 FIYAT = 1250
 STOK = 20
@@ -80,7 +81,7 @@ for site in ('hasturk', 'tarim'):
     plan = {'site': site, 'kategoriler': KATEGORILER, 'urunler': [{
         'ad': AD, 'marka': 'HG', 'sku': SKU, 'kategoriler': ['Torf'], 'fiyat': FIYAT, 'etiketler': ['kdv_20'],
         'gorseller': [GORSEL], 'stok': STOK, 'stoksuzSat': False,
-        'metaData': {'slug': SLUG, 'pageTitle': META[site][0], 'description': META[site][1]},
+        'metaData': {'slug': SLUG_TARIM if site == 'tarim' else SLUG, 'pageTitle': META[site][0], 'description': META[site][1]},
         'aciklama': ACIKLAMA[site]}]}
     with open(f'veri/yeni-urunler/cikti/hg-asidik-sphagnum-torfu-{site}.json', 'w', encoding='utf-8') as f:
         json.dump(plan, f, ensure_ascii=False, indent=1)
