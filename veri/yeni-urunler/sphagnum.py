@@ -17,7 +17,8 @@ KATEGORILER = [{'name': 'Topraklar', 'slug': 'topraklar', 'pageTitle': 'Toprakla
 
 BILGI = ('<h2>Ürün Bilgisi</h2><ul><li><strong>Marka:</strong> HG</li><li><strong>Stok kodu:</strong> ' + SKU + '</li>'
          '<li><strong>Paket:</strong> 70 Lt</li><li><strong>pH:</strong> 3,5–4,5</li>'
-         '<li><strong>Hedef bitkiler:</strong> Yaban mersini, böğürtlen, ortanca</li></ul>')
+         '<li><strong>Hedef bitkiler:</strong> Yaban mersini, böğürtlen, ortanca</li></ul>'
+         '<p><strong>Not:</strong> Ürün beyaz çuvalda gönderilmektedir.</p>')
 
 ACIKLAMA = {
  'hasturk': (
@@ -84,3 +85,9 @@ for site in ('hasturk', 'tarim'):
     with open(f'veri/yeni-urunler/cikti/hg-asidik-sphagnum-torfu-{site}.json', 'w', encoding='utf-8') as f:
         json.dump(plan, f, ensure_ascii=False, indent=1)
     print(site, 'tamam', len(META[site][0]), len(META[site][1]))
+
+# Mağazada zaten ekli ürünün açıklamasını güncelleme planı (ikas-aciklama-yaz iş akışı; yalnız açıklamaya dokunur)
+plan = {'not': 'HG Asidik Sphagnum Torfu 70 Lt: açıklamaya "beyaz çuvalda gönderilmektedir" notu eklendi',
+        'urunler': [{'site': site, 'slug': SLUG, 'ad': AD, 'aciklama': ACIKLAMA[site]} for site in ('hasturk', 'tarim')]}
+with open('veri/urun-guncelle/hg-sphagnum-not.json', 'w', encoding='utf-8') as f:
+    json.dump(plan, f, ensure_ascii=False, indent=1)
