@@ -465,6 +465,15 @@ def _yol(u):
     y = u.get('kategori_yolu') or []
     if isinstance(y, str): y = [x.strip() for x in y.split('>') if x.strip()]
     return y
+def _varyant(u):  # [ad, fiyat, eski, stok, görsel, sku] (CANLI biçimi)
+    V = []
+    for x in (u.get('varyantlar') or []):
+        if not isinstance(x, dict) or not x.get('ad'): continue
+        try: f = float(x.get('fiyat') or 0); i = float(x['indirimli']) if x.get('indirimli') not in (None, '') else None
+        except Exception: continue
+        st = x.get('stok'); g = x.get('gorsel') or ''; g = ('https://tohumexpress.com' + g.replace('/image_1080.', '/image_540.')) if isinstance(g, str) and g.startswith('/g/') else ''
+        V.append([str(x['ad'])[:60], i if i and 0 < i < f else f, f if i and 0 < i < f else None, 0 if isinstance(st, (int, float)) and st <= 0 else 1, g, ''])
+    return V or None
 def demo_urunler():
     gercek = _oku('urunler.json', None)
     L = (gercek or {}).get('urunler') if isinstance(gercek, dict) else (gercek if isinstance(gercek, list) else None)
@@ -492,11 +501,13 @@ def demo_urunler():
         try: eski = float(eski) if eski not in (None, '') and float(eski) > (fiyat or 0) else None
         except Exception: eski = None
         G = [g for g in (u.get('gorseller') or ([u['gorsel']] if u.get('gorsel') else [])) if isinstance(g, str) and re.match(r'^(/g/|https://)[^\s"<>]+$', g)]
+        G = ['https://tohumexpress.com' + g if g.startswith('/g/') else g for g in G]  # görseller Tohum Express görsel deposunda; demo her sitede aynı adresten gösterir
         if not G and u.get('foto_anahtar') and foto_var(u['foto_anahtar']): G = ['/tohumexpress-foto/ps-' + u['foto_anahtar'] + '.webp']
         st = u.get('stok'); stok = 1 if st is None or (isinstance(st, (int, float)) and st > 0) or u.get('stoksuz_sat') else 0
         out.append({'slug': u['slug'], 'ad': str(u.get('ad') or u['slug'])[:160], 'marka': str(u.get('marka') or '')[:60] if kaynak == 'gercek' else '',
                     'kat': a['slug'] if a else '', 'alt_ad': alt, 'fiyat': round(fiyat or 0, 2), 'eski': round(eski, 2) if eski else None, 'stok': stok,
                     'img': G[0].replace('/image_1080.', '/image_540.') if G else '', 'galeri': G[:8], 'kisa': str(u.get('kisa') or u.get('meta') or '')[:300],
+                    'v': _varyant(u),
                     'aciklama': u.get('aciklama') if kaynak == 'gercek' and isinstance(u.get('aciklama'), str) else '', 'metab': u.get('metab') or '', 'meta': u.get('meta') or ''})
     return out, kaynak
 
