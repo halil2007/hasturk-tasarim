@@ -4,7 +4,7 @@
 # Çıktı: veri/yeni-urunler/cikti/hg-guclendirilmis-premium-torf-hasturk.json, ...-tarim.json  (scripts/ikas-urun-ekle.mjs ile eklenir)
 import json
 
-AD = 'HG Güçlendirilmiş Premium Torf 70 Lt'
+AD = 'HG Güçlendirilmiş Premium Torf 70 Lt – Solucan Gübreli'
 SLUG = {'hasturk': 'hg-guclendirilmis-premium-torf-70-lt', 'tarim': 'hg-guclendirilmis-premium-torf-70-litre'}  # iki mağazada adres farklı
 SKU = 'HG-PRM-70L'
 FIYAT = 1495
