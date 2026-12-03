@@ -1,0 +1,50 @@
+{
+ "site": "tarim",
+ "kategoriler": [
+  {
+   "name": "Topraklar",
+   "slug": "topraklar",
+   "pageTitle": "Topraklar",
+   "description": "Topraklar",
+   "children": [
+    {
+     "name": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "slug": "toprak-duzenleyiciler-ve-katki-maddeleri",
+     "pageTitle": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "description": "Toprak düzenleyiciler ve katkı maddeleri",
+     "children": [
+      {
+       "name": "Vermikülit",
+       "slug": "vermikulit",
+       "pageTitle": "Vermikülit",
+       "description": "Vermikülit"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "urunler": [
+  {
+   "ad": "HG Vermikülit 50 Lt",
+   "marka": "HG",
+   "sku": "HG-VRM-50L",
+   "kategoriler": [
+    "Vermikülit"
+   ],
+   "fiyat": 1375,
+   "etiketler": [
+    "kdv_20"
+   ],
+   "gorseller": [],
+   "stok": 1000,
+   "stoksuzSat": false,
+   "metaData": {
+    "slug": "hg-vermikulit-50-litre",
+    "pageTitle": "Vermikülit 50 Litre, İnce Tane | Tarım Dünyası",
+    "description": "Tohum çimlendirme ve fide yetiştirmede nemi dengeleyen 50 litrelik HG vermikülit. 0–2 mm ince tane; saksı karışımına hacimce %10–30 katılır."
+   },
+   "aciklama": "<p>Tohumun çimlenmesi ve fidenin köklenmesi, ortamın nemi dengeli tutmasına bağlıdır. HG Vermikülit 50 Lt bu iş için kullanılan, 0–2 mm ince tane boyutlu, suyu tutan ve karışımı hafifleten bir toprak düzenleyicidir.</p><h2>Teknik Bilgiler</h2><table><thead><tr><th>Özellik</th><th>Değer</th></tr></thead><tbody><tr><td>Ürün türü</td><td>Vermikülit, toprak düzenleyici</td></tr><tr><td>Tane boyutu</td><td>0–2 mm (ince)</td></tr><tr><td>Paket</td><td>50 Lt</td></tr><tr><td>Marka</td><td>HG</td></tr></tbody></table><h2>Vermikülit Karışıma Ne Katar?</h2><ul><li>Su tutma: suyu depolar ve bitki ihtiyaç duydukça geri verir; sulama aralıklarını düzenler.</li><li>Havalanma: ortamı gevşek tutar; kök bölgesine oksijen girişini kolaylaştırır.</li><li>Steril yapı: inorganik olduğu için yabani ot tohumu, böcek ya da hastalık etmeni taşımaz.</li><li>Nem dengesi: fazla suyun ortamda dengeli dağılmasına yardımcı olur.</li></ul><h2>Hangi İşlerde Kullanılır?</h2><ul><li>Tohum çimlendirme ve fide viyollerinde: tek başına ya da torfla karıştırılarak kullanılır, tohumun üzerine ince örtü tabakası olarak serilebilir.</li><li>Saksı toprağı karışımlarında: torf ya da cocopeat içine hacimce %10–30 oranında karıştırılır.</li></ul><h2>Hangi Durumlarda Tercih Edilmez?</h2><ul><li>Çok süzek ortam isteyen kaktüs ve sukulentlerde perlit ya da pomza daha uygundur.</li><li>Besin içermez; gübreleme ayrıca planlanmalıdır.</li></ul><h2>Kullanım Adımları</h2><ol><li>Vermikülit çuvaldan alınıp doğrudan kullanılabilir.</li><li>Fide karışımı için torf ya da cocopeat ile hacimce %10–30 oranında karıştırın.</li><li>Ekimde tohumu yerleştirin, üstünü ince bir vermikülit tabakasıyla kapatın.</li><li>Sulamayı yavaş yapın; vermikülit suyu tuttuğu için sonraki sulamaları ortamın üstü kuruyunca yapın.</li></ol><h2>Ürün Bilgisi</h2><ul><li><strong>Marka:</strong> HG</li><li><strong>Stok kodu:</strong> HG-VRM-50L</li><li><strong>Paket:</strong> 50 Lt</li><li><strong>Tane boyutu:</strong> 0–2 mm (ince)</li><li><strong>Ürün türü:</strong> Vermikülit, toprak düzenleyici</li></ul><p><strong>Not:</strong> Ürün beyaz çuvalda gönderilmektedir.</p><h2>Sık Sorulan Sorular</h2><h3>Vermikülit ne için kullanılır?</h3><p>Toprağın nem dengesini iyileştirmek, karışımı hafifletmek ve kök gelişimini desteklemek için kullanılan bir toprak düzenleyicidir.</p><h3>Tane boyutu nedir?</h3><p>0–2 mm, ince tane.</p><h3>Saksı karışımındaki oran ne olmalı?</h3><p>Hacimce %10–30 oranında homojen karıştırmak yeterlidir.</p><h3>Perlit yerine kullanılır mı?</h3><p>Hayır, işlevleri farklıdır. Vermikülit suyu tutar, perlit suyun süzülmesini sağlar. İhtiyaca göre biri ya da ikisi birlikte seçilir.</p><h3>50 litre ne kadar karışım yapar?</h3><p>Yalnız vermikülitle doldurulsa yaklaşık beş adet 10 litrelik saksıyı doldurur; karışımın %10–30'u olarak kullanıldığında çok daha fazla karışım hazırlar.</p>"
+  }
+ ]
+}
