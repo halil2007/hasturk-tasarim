@@ -1,0 +1,44 @@
+name: ikas ürün tanı (salt okunur)
+
+# Verilen ürünlerin satış kanalı / stok / kategori durumunu okur ve referans ürünle karşılaştırmak için yazar. Hiçbir şeyi değiştirmez.
+on:
+  workflow_dispatch:
+    inputs:
+      hasturk_slug:
+        description: 'HasTürk ürün adresleri (virgüllü)'
+        default: 'hg-asidik-sphagnum-torfu-70-lt,hg-saf-ham-sphagnum-torf-70-lt,hg-guclendirilmis-premium-torf-70-lt'
+      tarim_slug:
+        description: 'Tarım Dünyası ürün adresleri (virgüllü)'
+        default: 'hg-asidik-sphagnum-torfu-70-litre,hg-saf-ham-sphagnum-torf-70-litre,hg-guclendirilmis-premium-torf-70-litre'
+      referans:
+        description: 'Sitede görünen referans ürün adresi'
+        default: 'hg-asidik-torf'
+
+permissions:
+  contents: read
+
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: HasTürk Gübre
+        run: node scripts/ikas-urun-teshis.mjs
+        env:
+          SLUGLAR: ${{ github.event.inputs.hasturk_slug }}
+          REFERANS: ${{ github.event.inputs.referans }}
+          IKAS_STORE: ${{ secrets.IKAS_STORE }}
+          IKAS_CLIENT_ID: ${{ secrets.IKAS_CLIENT_ID }}
+          IKAS_CLIENT_SECRET: ${{ secrets.IKAS_CLIENT_SECRET }}
+      - name: Tarım Dünyası
+        run: node scripts/ikas-urun-teshis.mjs
+        env:
+          SLUGLAR: ${{ github.event.inputs.tarim_slug }}
+          REFERANS: ${{ github.event.inputs.referans }}
+          IKAS_STORE: hasturktarimdunyasi
+          IKAS_CLIENT_ID: ${{ secrets.IKAS2_CLIENT_ID }}
+          IKAS_CLIENT_SECRET: ${{ secrets.IKAS2_CLIENT_SECRET }}
