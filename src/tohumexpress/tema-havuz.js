@@ -9,6 +9,7 @@ import { HAZIR, sablonAl, VARS as BASKI_VARS } from './baski.js';
 import { BASKI_JS } from './baski-site.js';
 import { teklifDemoSayfa } from './fiyat-teklif.js';
 import { magazaUygula } from './magaza.js';
+import { psDemoUrun } from './petshop-urun.js';
 
 export const HAVUZ = [
   // 'Tohum' + ' Express': pompa yayın betiği bu metni kendi adıyla değiştirdiği için parçalı yazılır
@@ -209,8 +210,9 @@ const PS_DEMO = '/petshop-demo';
 const PS_SAYFA = { '': 'ana-sayfa', kategori: 'kategori', sepet: 'sepet', odeme: 'odeme', hesabim: 'hesabim', giris: 'giris', iletisim: 'iletisim', hakkimizda: 'hakkimizda',
   blog: 'blog', 'teslimat-ve-iade': 'teslimat-ve-iade', 'mesafeli-satis-sozlesmesi': 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi': 'gizlilik-politikasi',
   'on-bilgilendirme-formu': 'on-bilgilendirme-formu', urun: 'urun' };
-const PS_DEMO_JS = demoJs(PS_DEMO);
-const PS_DEMO_CSS = DEMO_CSS.replace('background:#FF6B4A', 'background:#13294B').replace('background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18', 'background:#FFF0E8;border:1.5px solid #F26B3A;color:#8A3413');
+// Pet Shop demosunda "Hemen al", WhatsApp ve kargo çubuğu Tohum Express ürün sayfasındaki gibi görünür (matbaa demosu gizler)
+const PS_DEMO_JS = demoJs(PS_DEMO).replace("document.querySelectorAll('.now2,.add2').forEach(function(x){if(x.classList.contains('now2'))x.style.display='none'})", '');
+const PS_DEMO_CSS = DEMO_CSS.replace('background:#FF6B4A', 'background:#13294B').replace('background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18', 'background:#FFF0E8;border:1.5px solid #F26B3A;color:#8A3413').replace('#waBtn,.ship,#ship{display:none!important}', '');
 let PS_L = null;
 function psUrunler(F) {
   if (PS_L) return PS_L; let L = [];
@@ -240,6 +242,7 @@ export async function petshopDemoYanit(req, env, url, F, opt = {}) {
   }
   if (sayfa === 'urun' && !C[sl]) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo ürünü bulunamadı. <a href="' + PS_DEMO + '/kategori">Ürünler</a></p>', { status: 404, headers: bas });
   let h = f[2].replace(/<script>window\.CANLI=[\s\S]*?<\/script>/g, '');
+  if (sl) h = psDemoUrun(h, L, C, sl); // ilk HTML'de ürünün kendi bilgisi (src/tohumexpress/petshop-urun.js)
   h = demoYol(demoIletisim(h), PS_DEMO);
   const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c'), DS = {}, MS = {}, MB = {};
   if (sl) { const u = L.find((x) => x.slug === sl) || {};

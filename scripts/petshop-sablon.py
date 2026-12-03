@@ -36,6 +36,7 @@ def _ip():
 import importlib.util as _iu
 _sp = _iu.spec_from_file_location('ps_filtre', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'filtre.py')); FILTRE = _iu.module_from_spec(_sp); _sp.loader.exec_module(FILTRE)
 OZ_JS = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'ozellik.js'), encoding='utf-8').read()
+_sp2 = _iu.spec_from_file_location('ps_sayfalar', os.path.join(SAB, 'sayfalar.py')); SAYFA = _iu.module_from_spec(_sp2); _sp2.loader.exec_module(SAYFA)  # ürün, hesabım, giriş: veri/petshop/sablon/sayfalar.py
 def nrm(s):  # Türkçe harf duyarsız karşılaştırma anahtarı
     s = str(s or '').replace('İ', 'i').replace('I', 'ı').lower()
     s = s.translate(str.maketrans('ıışğüöç', 'iisguoc'))
@@ -518,6 +519,7 @@ def donustur(h, f):
                  ('İlaçlama rehberi', 'Bakım rehberi'), ('İlaçlama Rehberi', 'Bakım Rehberi'), ('Pompaları incele', 'Ürünleri incele'), ('Tüm pompalar', 'Tüm ürünler'),
                  ('/^\\/matbaa-demo/', '/^\\/(?:matbaa|petshop)-demo/')):
         h = h.replace(x, y)
+    h = SAYFA.uygula(h, f, AGAC, foto)
     return h
 
 # ---------- demo ürünleri: gerçek katalog (urunler.json) varsa o, yoksa örnek ürünler ----------
