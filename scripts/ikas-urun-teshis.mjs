@@ -40,6 +40,7 @@ const goster = async (slug, etiket) => {
   try { p = listOf(await gql(`query($id: StringFilterInput) { listProduct(id: $id) { data { ${ALAN} } } }`, { id: { eq: k.id } }), 'listProduct')[0]; }
   catch (e) { log('not: tam sorgu başarısız, yalın deneniyor: ' + e.message.slice(0, 200)); p = listOf(await gql(`query($id: StringFilterInput) { listProduct(id: $id) { data { id name categoryIds salesChannelIds salesChannels { id status } variants { id sku isActive sellIfOutOfStock stocks { stockCount } } } } }`, { id: { eq: k.id } }), 'listProduct')[0]; }
   log(`\n== ${etiket}: ${p.name} (/${slug})\n` + JSON.stringify(p, null, 1).slice(0, 3500));
+  log('OZET|' + etiket.split(' ')[0] + '|' + slug + '|' + p.name + '|' + (p.variants || []).map((v) => `${v.sku || '-'}:stok ${(v.stocks || []).reduce((a, x) => a + (x.stockCount || 0), 0)}:fiyat ${((v.prices || [])[0] || {}).sellPrice}:görsel ${(v.images || []).length}`).join(' ; '));
 };
 await goster(env.REFERANS, 'REFERANS (sitede görünen)');
 for (const s of String(env.SLUGLAR || '').split(',').map((x) => x.trim()).filter(Boolean)) await goster(s, 'YENİ');
