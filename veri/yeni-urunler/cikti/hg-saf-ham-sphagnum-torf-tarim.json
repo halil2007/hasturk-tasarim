@@ -1,0 +1,52 @@
+{
+ "site": "tarim",
+ "kategoriler": [
+  {
+   "name": "Topraklar",
+   "slug": "topraklar",
+   "pageTitle": "Topraklar",
+   "description": "Topraklar",
+   "children": [
+    {
+     "name": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "slug": "toprak-duzenleyiciler-ve-katki-maddeleri",
+     "pageTitle": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "description": "Toprak düzenleyiciler ve katkı maddeleri",
+     "children": [
+      {
+       "name": "Torf",
+       "slug": "torf",
+       "pageTitle": "Torf",
+       "description": "Torf"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "urunler": [
+  {
+   "ad": "HG Saf/Ham Sphagnum Torf 70 Lt",
+   "marka": "HG",
+   "sku": "HG-SHM-70L",
+   "kategoriler": [
+    "Torf"
+   ],
+   "fiyat": 1250,
+   "etiketler": [
+    "kdv_20"
+   ],
+   "gorseller": [
+    "https://raw.githubusercontent.com/halil2007/hasturk-tasarim/08edc351ae6b94679777091fec7245ad8c6db893/public/gorsel/hg-saf-ham-sphagnum-torf-70-lt.webp"
+   ],
+   "stok": 20,
+   "stoksuzSat": false,
+   "metaData": {
+    "slug": "hg-saf-ham-sphagnum-torf-70-litre",
+    "pageTitle": "Saf Sphagnum Torf 70 Lt, Sebze ve Meyve İçin | Tarım Dünyası",
+    "description": "Sebze fideleri, meyve fidanları ve süs bitkileri için 70 litrelik HG sphagnum torfu. pH 5,5–6,5, tane boyutu 0–15 mm; saksı ve yetiştirme karışımı için."
+   },
+   "aciklama": "<p>Fide yetiştiren, sebze yatağı hazırlayan ya da süs bitkilerini saksıda büyüten herkesin ilk sorusu aynıdır: Toprak karışımı hem nemi tutsun hem de köke hava versin. HG Saf/Ham Sphagnum Torf, bu karışımların temel malzemelerinden biri olarak kullanılan, pH değeri 5,5–6,5 aralığında, 0–15 mm tane boyutlu 70 litrelik bir torftur.</p><h2>Torf Karışımda Ne İşe Yarar?</h2><p>Sphagnum (turba yosunu) torfu lifli yapısıyla karışımı hafifletir, suyu tutar ve köke havalanma alanı bırakır. 0–15 mm tane aralığı, ince ve iri parçaların bir arada olduğu bir yapı sağlar. pH 5,5–6,5 aralığı hafif asidik tarafa denk gelir; sebze, meyve ve süs bitkilerinin birçoğu bu aralığa yakın değerleri sever. Yaban mersini gibi pH 3,5–4,5 isteyen bitkiler için daha asidik bir torf seçilmelidir.</p><h2>Karışım Hazırlama Adımları</h2><ol><li>Torfu kullanmadan önce nemlendirin; kuru torf suyu zor kabul eder.</li><li>Nemli torfu bahçe toprağı, perlit, cocopeat ya da kompostla karıştırın. Genel öneri olarak torf karışımın hacimce üçte biri ile yarısı arasında tutulabilir.</li><li>Karışımı saksıya, fide kasasına ya da yetiştirme yatağına doldurup bitkiyi dikin, iyice sulayın.</li><li>Torf besin sağlamaz; bitkiye uygun gübre programını ayrıca planlayın.</li></ol><h2>Hangi Bitkilerde Kullanılır?</h2><p>Ürün üzerinde sebze, meyve ve süs bitkileri için olduğu belirtilir: domates, biber gibi sebze fidelerinde, meyve fidanlarının saksı karışımında ve çiçekli süs bitkilerinin harcında karışım malzemesi olarak değerlendirilebilir.</p><h2>Ürün Bilgisi</h2><ul><li><strong>Marka:</strong> HG</li><li><strong>Stok kodu:</strong> HG-SHM-70L</li><li><strong>Paket:</strong> 70 Lt</li><li><strong>pH:</strong> 5,5–6,5</li><li><strong>Tane boyutu:</strong> 0–15 mm</li><li><strong>Kullanım alanı:</strong> Sebze, meyve ve süs bitkileri</li></ul><p><strong>Not:</strong> Ürün beyaz çuvalda gönderilmektedir.</p><h2>Sık Sorulan Sorular</h2><h3>pH değeri kaç?</h3><p>Ürün üzerinde pH 5,5–6,5 olarak belirtilir.</p><h3>Tane boyutu nedir?</h3><p>Ürün üzerinde 0–15 mm olarak belirtilir.</p><h3>70 litre ne kadar karışım yapar?</h3><p>10 litrelik bir saksının tamamı torfla doldurulsa yaklaşık yedi saksılık hacimdir. Torf karışımın üçte biri ile yarısı kadar kullanılırsa çok daha fazla karışım hazırlanır.</p>"
+  }
+ ]
+}
