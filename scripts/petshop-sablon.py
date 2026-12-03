@@ -73,9 +73,11 @@ FJ = {}
 try: FJ = json.load(open(os.path.join(FOTO, 'foto.json'), encoding='utf-8'))
 except Exception: FJ = {}
 if isinstance(FJ, dict) and isinstance(FJ.get('fotolar'), dict): FJ = FJ['fotolar']
-def foto_var(k): x = FJ.get(k) if isinstance(FJ, dict) else None; return bool(x and os.path.exists(os.path.join(FOTO, x.get('dosya') or (k + '.webp'))))
-def foto(k): return '/tohumexpress-foto/ps-' + k + '.webp' if foto_var(k) else '/tohumexpress-foto/ps-yer.webp'
-def foto_alt(k, vars=''): x = FJ.get(k) if isinstance(FJ, dict) else None; return (x or {}).get('alt') or vars
+ES = {'hero-kopek': 'hero-kopek-gezinti', 'hero-karisik': 'hero-kedi-kopek-mama', 'banner-yatak': 'banner-kopek-yatak', 'banner-tasima': 'banner-kedi-tasima'}  # içerik anahtarı → foto.json anahtarı
+_es = lambda k: k if k in FJ else ES.get(k) or ('tur-' + k[4:] if k.startswith('kat-') else k)
+def foto_var(k): k = _es(k); x = FJ.get(k) if isinstance(FJ, dict) else None; return bool(x and os.path.exists(os.path.join(FOTO, x.get('dosya') or (k + '.webp'))))
+def foto(k): return '/tohumexpress-foto/ps-' + _es(k) + '.webp' if foto_var(k) else '/tohumexpress-foto/ps-yer.webp'
+def foto_alt(k, vars=''): x = FJ.get(_es(k)) if isinstance(FJ, dict) else None; return (x or {}).get('alt') or vars
 
 # ---------- metinler (veri/petshop/metinler.json; eksik alanlar varsayılanla) ----------
 VARS_METIN = {
