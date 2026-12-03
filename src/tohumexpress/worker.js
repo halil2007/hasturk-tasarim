@@ -33,7 +33,7 @@ import { SOZLESME_JS } from './sozlesme-site.js';
 import { odemeAyarApi, odemeAyarPublic, odemeKatman } from './odemeayar.js';
 import { urunAyar, urunAyarApi, urunAyarKatman } from './urunayar.js';
 import { temaApi, temaUygula } from './tema.js';
-import { havuzSec, havuzApi, havuzNs, markaDoldur, demoYanit, aktifTema, yerelTema } from './tema-havuz.js';
+import { havuzSec, havuzApi, havuzNs, markaDoldur, demoYanit, petshopDemoYanit, aktifTema, yerelTema } from './tema-havuz.js';
 import { gkatJson } from './google-kategori.js';
 import { dijitalPanel, dijitalPublic, dijitalIndir, dijitalListe } from './dijital.js';
 import { DIJITAL_JS } from './dijital-site.js';
@@ -265,6 +265,7 @@ async function isle(req, env, ctx) {
     const url = new URL(req.url), taslak = url.hostname.endsWith('workers.dev') || url.hostname === 'localhost';
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
     if (url.pathname === '/matbaa-demo' || url.pathname.startsWith('/matbaa-demo/')) { const dr = await demoYanit(req, env, url, F, { magaza: await magazaAyar(env) }); if (dr) return dr; } // GEÇİCİ: matbaa teması demosu
+    if (url.pathname === '/petshop-demo' || url.pathname.startsWith('/petshop-demo/')) { const dr = await petshopDemoYanit(req, env, url, F, { magaza: await magazaAyar(env) }); if (dr) return dr; } // Pet Shop teması önizlemesi (noindex)
     let p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
     if (req.method === 'GET' && url.searchParams.has('pz') && env.SIPARIS && !p.startsWith('/api/')) { const r = await pzTiklama(req, env, url); if (r) return r; } // pazarlama bağlantısı: kaynak çerezi
     if (p.startsWith('/gorsel/') && env.SIPARIS) { const g = await env.SIPARIS.getWithMetadata('gorsel:' + p.slice(8), 'arrayBuffer'); return g.value ? new Response(g.value, { headers: { 'Content-Type': (g.metadata && g.metadata.tur) || 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable' } }) : new Response('yok', { status: 404 }); }
