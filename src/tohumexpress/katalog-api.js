@@ -330,6 +330,40 @@ export function canliKatman(K, BASE, tam, T) {
 }
 export const canliBetik = (K) => '<script>window.CANLI=' + JSON.stringify(K).replace(/</g, '\\u003c') + ';</script>';
 
+// Tema havuzu, çapraz şablon setleri (tema-capraz-sablon.py): bu sayfalar gömülü ürün verisi taşımaz, ürünleri yalnız window.CANLI'daki
+// "yeni" kayıtlardan çizer. Sitenin temel ürünleri (BASE.urun, K'de yeni olmayanlar) burada vitrin biçiminde "yeni" kayıt olarak verilir;
+// K'deki değişiklikler (fiyat, stok, ad, seçenekler, aktiflik…) üste yazılır. Kategori sayfalarda tahminle bulunduğundan katHarita ile gelir:
+//   katHarita: { slug: 'kat' | ['kat', ['alt', …]] | { k, alt } }  (tema-capraz-sablon.py te_kat_harita)
+//   opt.tam: açık ürün sayfasının slug'ı (açıklama BASE.parca.DESC'ten); opt.CK: canliKatman çıktısı verilirse onunla birleştirilip o döner.
+// Stoğu bilinmeyen (sayısı girilmemiş) ama satışta olan temel üründe stok 9999 yazılır: sayfa ürünü stokta gösterir, sepet üst sınırı oluşmaz.
+export function temaVitrin(K, BASE, katHarita = {}, opt = {}) {
+  const O = {}, U = (BASE && BASE.urun) || {}, VY = (BASE && BASE.vary) || {}, H = katHarita || {};
+  const satir = (r) => { const a = [r[0], +r[1] || 0, r[2] == null ? null : +r[2], r[3] ? 1 : 0, r[4] || '', r[5] || '']; while (a.length > 4 && a[a.length - 1] === '') a.pop(); return a; };
+  for (const s of Object.keys(U)) {
+    const c = Object.hasOwn(K, s) && K[s] && typeof K[s] === 'object' ? K[s] : null;
+    if (c && c.yeni) continue;
+    const b = U[s] || [], h = Object.hasOwn(H, s) ? H[s] : null, bv = Object.hasOwn(VY, s) ? VY[s] : null;
+    const kat = Array.isArray(h) ? h[0] : h && typeof h === 'object' ? h.k : h, alt = Array.isArray(h) ? h[1] : h && typeof h === 'object' ? h.alt : null;
+    const o = { yeni: 1, ad: b[0] || s, marka: b[1] || '', fiyat: +b[2] || 0, img: b[5] || '', stok: b[4] ? 9999 : 0 };
+    if (b[3] != null) o.eski = +b[3];
+    if (kat) o.kategori = String(kat);
+    if (Array.isArray(alt) && alt.length) o.alt = alt.map(String);
+    if (bv && Array.isArray(bv.v) && bv.v.length) { o.secenekTip = bv.t || 'Paket boyutu'; o.v = bv.v.map(satir); if (!o.v.some((x) => x[3])) o.stok = 0; }
+    if (BASE.paket && Object.hasOwn(BASE.paket, s)) o.stok = b[4] ? 9999 : 0; // paket stoğu canliKatman'da içerikten hesaplanır (opt.CK)
+    if (c) Object.assign(o, vitrinAlanlari(c, s === opt.tam, null)); // seçenek görselleri tam gider (sayfada VARY boş)
+    if (s === opt.tam && o.aciklama === undefined && BASE.parca && BASE.parca.DESC && BASE.parca.DESC[s]) o.aciklama = BASE.parca.DESC[s];
+    O[s] = o;
+  }
+  if (!opt.CK) return O;
+  const CK = opt.CK;
+  for (const [s, o] of Object.entries(O)) {
+    const x = CK[s] ? { ...o, ...CK[s], yeni: 1 } : o;
+    if (x.v && o.v) { const g = {}; for (const r of o.v) g[r[0]] = r[4] || ''; x.v = x.v.map((r) => (r.length < 5 || !r[4]) && g[r[0]] ? [r[0], r[1], r[2], r[3], g[r[0]], ...r.slice(5)] : r); }
+    CK[s] = x;
+  }
+  return CK;
+}
+
 // Google Merchant Center ürün akışı (RSS 2.0 + g: alanları): her seçenek ayrı ürün, aynı ürünün seçenekleri item_group_id ile bağlı.
 // Kimlikler ikas'taki seçenek kimlikleriyle aynı tutulur; böylece Merchant Center'daki geçmiş ve onaylar korunur.
 export function merchantAkisi(BASE, K, URUNLER) {

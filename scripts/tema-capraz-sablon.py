@@ -265,9 +265,7 @@ def te_agac():
     return {'kat': kat, 'hero': hero}
 
 def ip_agac():
-    IP = _ip('agac'); KM = {}
-    p = os.path.join(IP.V, 'kategori-metin.json')
-    if os.path.exists(p): KM = json.load(open(p, encoding='utf-8')).get('pompa', {})
+    IP = _ip('agac')
     alt = [{'ad': a, 'link': IP.ADRES.get(a) or IP.KATK(a), 'kisa': kisa, 'img': '/tohumexpress-foto/ip-k-' + s + '.webp'} for a, s, kisa in IP.KAT]
     return {'kat': [{'k': 'pompa', 'ad': 'İlaçlama Pompaları', 'kisa': 'Manuel, akülü ve el tipi ilaçlama pompaları ile yedek parçaları.', 'img': '/tohumexpress-foto/ip-tum.webp', 'link': '/kategori?k=pompa', 'alt': alt}],
             'hero': ['/tohumexpress-foto/ip-hero-1.webp', '/tohumexpress-foto/ip-hero-2.webp', '/tohumexpress-foto/ip-hero-3.webp'],

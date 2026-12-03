@@ -358,7 +358,7 @@ STIL = ('<style id="psStil">'
         '.mtLogo b{font-family:' + BF + ';font-weight:900;font-size:23px;letter-spacing:-.02em;color:var(--g-dd)}'
         '.mtLogo i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--o);border-radius:999px;padding:3px 8px}'
         'header.top .logo{width:auto!important;min-width:140px;display:flex;align-items:center}footer .flogo{display:inline-flex;align-items:center;background:#fff;border-radius:16px;padding:10px 16px;width:auto!important;height:auto!important}'
-        '.announce{background:var(--g-dd)!important;color:#E8EEF7!important}.announce b{color:#FFB08F!important}'
+        '.announce{background:var(--g-dd)!important;color:#E8EEF7!important}.announce b{color:#FFB08F!important}.announce .wrap>span~span{display:none!important}.announce .wrap>span:first-child::after,.announce .wrap>span:first-child::before{content:none!important;display:none!important}'
         'header.top{box-shadow:0 1px 0 var(--line),0 6px 18px -14px rgba(19,41,75,.25);border-bottom:0!important}'
         # masaüstü: tek satır — logo · menü · arama · hesap/favori/sepet
         '@media (min-width:861px){header.top .bar{display:grid!important;grid-template-columns:auto auto minmax(280px,1fr) auto;grid-template-areas:"logo nav ara akt";column-gap:20px;height:80px!important;align-items:center}'
