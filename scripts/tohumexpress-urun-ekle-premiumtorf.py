@@ -40,7 +40,7 @@ ACIK = (
  '<p><strong>Yaban mersini ve ortanca için kullanılır mı?</strong> Hayır. Bu bitkiler düşük pH ister; karışımın pH’ı nötre yakındır.</p>'
  '<p><strong>Hidroponik sistemde kullanılır mı?</strong> Hayır. Solucan gübresi içerdiği için topraksız tarıma uygun değildir.</p>')
 C = {'yeni': True, 'aktif': True, 'urun_id': str(uuid.uuid4()), 'id': str(uuid.uuid4()), 'ad': AD, 'marka': 'HG', 'kategori': 'toprak',
-     'alt': ['Genel Kullanım ve Saksı Toprakları', 'Toprak Düzenleyiciler ve Katkı Maddeleri'], 'fiyat': 1495, 'eski': None, 'stok': int(arg('--stok') or 1000), 'kdv': 20, 'sku': '', 'barkod': '',
+     'alt': ['Genel Kullanım ve Saksı Toprakları', 'Toprak Düzenleyiciler ve Katkı Maddeleri'], 'fiyat': 1495, 'eski': None, 'stok': int(arg('--stok') or 1000), 'kdv': 20, 'sku': 'HG-PRM-70L', 'barkod': '',
      'img': G + '/image_540.webp', 'galeri': [G + '/image_1080.webp'], 'aciklama': ACIK,
      'metab': 'HG Güçlendirilmiş Premium Torf 70 Lt – Solucan Gübreli',
      'meta': 'Cocopeat, sphagnum torf, perlit ve solucan gübresiyle hazır karışım, 70 litre. Saksı, balkon sebzesi, fide ve bahçe yatakları için doğrudan kullanılır.',
