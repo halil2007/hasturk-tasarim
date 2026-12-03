@@ -493,7 +493,7 @@ def donustur(h, f):
         h = h.replace("KAT_C[s] ? KATN[KAT_C[s]] :", "KAT_C[s] ? (KATN[KAT_C[s]] || (window.PS_KAT && PS_KAT[KAT_C[s]] ? PS_KAT[KAT_C[s]][0] : 'Ürünler')) :")
         h = h.replace("KATK[kat]", "(KATK[kat] || (window.PS_KAT ? Object.keys(PS_KAT).find(function (k) { return PS_KAT[k][0] === kat; }) : '') || '')")
     h = h.replace('return t.length>0&&t.every(', 'return t.every(')  # boş aramada tüm ürünler
-    for x in ('Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…', 'Pompa ara…', 'Ürün ara…'):
+    for x in ('Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…', 'Pompa, marka ya da litre arayın: akülü, Uzman, 16 litre…', 'Pompa ara…', 'Ürün ara…'):
         h = h.replace('placeholder="' + x + '"', 'placeholder="Mama, kum, oyuncak ya da marka arayın…"')
     h = h.replace('href="/kategori?k=pompa"', 'href="/kategori"')
     h = h.replace("'?q='+encodeURIComponent(v):'?k=sebze')", "'?q='+encodeURIComponent(v):'')")
