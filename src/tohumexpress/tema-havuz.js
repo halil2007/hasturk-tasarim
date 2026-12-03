@@ -10,6 +10,7 @@ import { BASKI_JS } from './baski-site.js';
 import { teklifDemoSayfa } from './fiyat-teklif.js';
 import { magazaUygula } from './magaza.js';
 import { renkParam, renkEkle } from './tema-renk.js';
+import { psBlogListe, psBlogSayfa } from './petshop-blog.js';
 
 export const HAVUZ = [
   // 'Tohum' + ' Express': pompa yayın betiği bu metni kendi adıyla değiştirdiği için parçalı yazılır
@@ -218,13 +219,16 @@ function psUrunler(F) {
   try { const v = JSON.parse((F['/~petshop/ornek-urunler.json'] || [])[2] || '{}'); L = Array.isArray(v) ? v : v.urunler || []; } catch (e) {}
   return (PS_L = L.filter((u) => u && /^[a-z0-9-]{2,120}$/.test(u.slug || '')));
 }
+let PS_BY = null;
+const psBlogDemo = (F) => PS_BY || (PS_BY = (() => { try { return JSON.parse((F['/~petshop/blog-demo.json'] || [])[2] || '{}').yazilar || []; } catch (e) { return []; } })());
 export async function petshopDemoYanit(req, env, url, F, opt = {}) {
   const yol = decodeURIComponent(url.pathname).replace(/\/+$/, '');
   if (yol !== PS_DEMO && !yol.startsWith(PS_DEMO + '/')) return null;
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Demo: yalnız görüntüleme', { status: 405 });
   const alt = yol.slice(PS_DEMO.length + 1), ilk = alt.split('/')[0];
   const sayfa = Object.hasOwn(PS_SAYFA, ilk) ? PS_SAYFA[ilk] : /^[a-z0-9-]{2,120}$/.test(ilk) ? 'urun' : null;
-  const f = sayfa && F['/~petshop/tohumexpress-' + sayfa + '.html'];
+  const bsl = sayfa === 'blog' ? alt.split('/')[1] || '' : '', BY = sayfa === 'blog' ? psBlogDemo(F) : null, by = bsl ? BY.find((y) => y.slug === bsl) : null; // blog: şablona gömülü örnek yazılar
+  const f = sayfa && (bsl ? by && F['/~petshop/tohumexpress-blog-sablon.html'] : F['/~petshop/tohumexpress-' + sayfa + '.html']);
   const bas = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
   if (!f) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo sayfası bulunamadı. <a href="' + PS_DEMO + '">Demo ana sayfa</a></p>', { status: 404, headers: bas });
   const L = psUrunler(F), yer = url.origin + '/tohumexpress-foto/ps-yer.webp', C = {}, ok = (x) => /^(https:\/\/|\/)[^\s"'<>]+$/.test(String(x || ''));
@@ -241,6 +245,7 @@ export async function petshopDemoYanit(req, env, url, F, opt = {}) {
   }
   if (sayfa === 'urun' && !C[sl]) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo ürünü bulunamadı. <a href="' + PS_DEMO + '/kategori">Ürünler</a></p>', { status: 404, headers: bas });
   let h = f[2].replace(/<script>window\.CANLI=[\s\S]*?<\/script>/g, '');
+  if (BY) h = by ? psBlogSayfa(h, by, { origin: url.origin, kok: url.origin + PS_DEMO, ilgili: BY }) : psBlogListe(h, BY, { origin: url.origin, kok: url.origin + PS_DEMO });
   h = demoYol(demoIletisim(h), PS_DEMO);
   const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c'), DS = {}, MS = {}, MB = {};
   if (sl) { const u = L.find((x) => x.slug === sl) || {};
