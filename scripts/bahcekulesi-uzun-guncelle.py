@@ -26,16 +26,18 @@ def aciklama(no, ad):
             f'<tr><th>Dış ölçü</th><td>{L} × {W} cm</td></tr><tr><th>Yükseklik / toprak derinliği</th><td>30 cm</td></tr>'
             f'<tr><th>Ekim alanı</th><td>Yaklaşık {A} m²</td></tr><tr><th>Toprak hacmi</th><td>Yaklaşık {T} litre</td></tr>'
             '<tr><th>Malzeme</th><td>UV katkılı PP (polipropilen); gıdaya uygun, BPA içermez</td></tr><tr><th>Parça kalınlığı</th><td>2,2 mm</td></tr>'
-            '<tr><th>Bağlantı</th><td>Galvaniz cıvata ve somun</td></tr><tr><th>Renk</th><td>Bej, Gri</td></tr>'
+            '<tr><th>Bağlantı</th><td>Galvaniz (paslanmaz) cıvata ve somun</td></tr><tr><th>Renk</th><td>Bej, Gri</td></tr>'
             '<tr><th>Garanti</th><td>5 yıl Bahçe Kulesi garantisi</td></tr></table>'
-            '<p>Yüksek kaliteli, sağlam plastikten üretilir ve hava koşullarına dayanıklıdır. Modüler ve demonte yapısı sayesinde büyük boyutuna rağmen küçük bir kutuya sığar; kolayca taşınır ve depolanır.</p>'
+            '<p>Yüksek kaliteli, sağlam ve gıdaya uygun PP plastikten üretilir; BPA içermez. UV katkılı yapısı ve paslanmaz galvaniz bağlantı elemanlarıyla hava koşullarına dayanıklıdır. Ürün 5 yıl Bahçe Kulesi garantilidir. Modüler ve demonte yapısı sayesinde büyük boyutuna rağmen küçük bir kutuya sığar; kolayca taşınır ve depolanır.</p>'
             f'<h3>Kutu içeriği</h3><ul><li>{duz} adet düz parça</li><li>4 adet köşe parçası</li><li>{tel} adet gergi teli</li><li>{civ} adet M6×16 cıvata ve somun seti</li><li>1 adet montaj anahtarı</li><li>Resimli kurulum kılavuzu</li></ul>'
             '<h3>Kurulum</h3><p>Kurulum için gereken bütün cıvata, somun, gergi telleri, anahtar ve resimli kılavuz kutudan çıkar; ekstra alete gerek yoktur. Yatak demonte gönderilir. '
-            'Uzatma setiyle uyumludur; birden fazla uzatma seti eklenerek boyu uzatılabilir.</p>'
+            'Uzatma setiyle uyumludur: eklenen her düz parça yatağın boyunu 26 cm uzatır; birden fazla uzatma seti eklenebilir.</p>'
             f'<h3>Yatak nasıl doldurulur?</h3>{dol}<p>Toprak ıslandıktan sonra yüzde 10–15 kadar oturur; doldururken bu payı hesaba katın.</p>'
             '<h3>Sık sorulanlar</h3>'
             '<p><strong>Kurulum için alet gerekir mi?</strong> Hayır. Montaj anahtarı dahil gereken her şey kutudadır.</p>'
             '<p><strong>Toprak dahil mi?</strong> Hayır, yatak topraksız gönderilir.</p>'
+            '<p><strong>Garantisi var mı?</strong> Evet, 5 yıl Bahçe Kulesi garantisi vardır.</p>'
+            '<p><strong>Sebze yetiştirmeye uygun mu?</strong> Evet. Gıdaya uygun PP’den üretilir ve BPA içermez.</p>'
             '<p><strong>Hangi genişliği seçmeliyim?</strong> Yatağa tek taraftan ulaşacaksanız 60–85 cm, iki taraftan ulaşacaksanız 110 cm’ye kadar genişlik rahat çalışma sağlar.</p>')
 
 def main():
@@ -55,7 +57,7 @@ def main():
         ad = f'Modüler Yükseltilmiş Bahçe Sebze Yatağı No:{no} ({L}x{W})'
         c['aciklama'] = aciklama(no, ad)
         c['metab'] = f'Uzun Sebze Yatağı No:{no} {L}x{W} cm – Bahçe Kulesi'
-        c['meta'] = f'{L}×{W}×30 cm modüler sebze yatağı: yaklaşık {A} m² ekim alanı, {T} L toprak. UV katkılı PP, Bej ve Gri, aletsiz kurulum, 5 yıl garanti.'
+        c['meta'] = f'{L}×{W}×30 cm modüler sebze yatağı: yaklaşık {A} m² ekim alanı, {T} L toprak. Gıdaya uygun, BPA içermeyen UV katkılı PP; 5 yıl garanti.'
         n += 1
         if no == '41': print(c['metab'], len(c['metab']), '|', len(c['meta']))
     print(n, 'ürün hazır')
