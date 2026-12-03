@@ -239,20 +239,45 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
     if 'URUNBUL' not in s and not re.search(r'panel|eposta', ad) and '</body>' in s:
         s = s.replace('</body>', """<!-- URUNBUL --><script src="/urunbul/kopru.js"></script><script src="/urunbul/pm-search.js" async data-json="/urunbul/products.json" data-menu-json="/urunbul/menu.json" data-akfab="off" data-ak="off" data-collect="off" data-dmenu="off" data-footer="off" data-catpage="off"></script>
 </body>""", 1)
-    if ad == URN and 'GALERI_KAYDIR' not in s:
-        s = s.replace('</body>', """<style>/* GALERI_KAYDIR */ .main-im { touch-action: pan-y; cursor: grab; user-select: none; overflow: hidden; } .main-im.surukle { cursor: grabbing; } .main-im img#mainImg { -webkit-user-drag: none; transition: transform .25s ease, opacity .2s; } .main-im.surukle img#mainImg { transition: none; }</style>
-<script>(function () { const m = document.querySelector('.main-im'), im = document.getElementById('mainImg'); if (!m || !im) return; im.draggable = false;
-  let x0 = null, y0 = 0, dx = 0, yatay = null;
-  const bit = () => { if (x0 === null) return; m.classList.remove('surukle'); const esik = Math.min(80, m.clientWidth * .15);
-    if (yatay && Math.abs(dx) > esik) { const b = m.querySelector(dx < 0 ? '.nav.r' : '.nav.l'); im.style.transform = `translateX(${dx < 0 ? -40 : 40}px)`; im.style.opacity = '.3'; setTimeout(() => { if (b) b.click(); im.style.transition = 'none'; im.style.transform = `translateX(${dx < 0 ? 40 : -40}px)`; requestAnimationFrame(() => { im.style.transition = ''; im.style.transform = ''; im.style.opacity = ''; }); }, 160); }
-    else { im.style.transform = ''; }
-    x0 = null; yatay = null; };
-  m.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; yatay = null; });
+    if ad == URN and 'GALERI_KAYDIR v2' not in s:
+        s = s.replace('</body>', """<style>/* GALERI_KAYDIR */ .main-im { touch-action: pan-y; cursor: grab; user-select: none; overflow: hidden; } .main-im.surukle { cursor: grabbing; } .main-im img { -webkit-user-drag: none; will-change: transform; backface-visibility: hidden; } .main-im img.gk-yan { pointer-events: none; }</style>
+<script>/* GALERI_KAYDIR v2: kaydırmalı galeri. Görseller önceden çözülür; sürüklerken yan görsel parmakla gelir, bırakınca yerine oturur (boşluk/sıçrama yok). */ (function () {
+  const m = document.querySelector('.main-im'), im = document.getElementById('mainImg'); if (!m || !im || typeof show !== 'function') return; im.draggable = false;
+  const SURE = 280, EGRI = 'cubic-bezier(.2,.75,.25,1)';
+  const hazir = {}; const yukle = (u) => hazir[u] || (hazir[u] = new Promise((r) => { const x = new Image(); x.decoding = 'async'; x.onload = x.onerror = () => r(u); x.src = u; if (x.decode) x.decode().then(() => r(u), () => {}); }));
+  const onYukle = () => { try { const L = IM.slice(); const s = (cur + 1) % L.length, o = (cur - 1 + L.length) % L.length; [s, o, ...L.keys()].forEach((i) => L[i] && yukle(L[i])); } catch (e) {} };
+  if (document.readyState === 'complete') setTimeout(onYukle, 300); else addEventListener('load', () => setTimeout(onYukle, 300));
+  m.addEventListener('pointerenter', onYukle, { once: true }); m.addEventListener('touchstart', onYukle, { once: true, passive: true });
+  const yan = im.cloneNode(false); yan.removeAttribute('id'); yan.removeAttribute('fetchpriority'); yan.className = 'gk-yan'; yan.alt = ''; yan.setAttribute('aria-hidden', 'true'); yan.draggable = false;
+  let mesgul = false, x0 = null, y0 = 0, dx = 0, yatay = null, hedef = null, yon = 0;
+  const W = () => m.clientWidth;
+  const konum = (el, x, anim) => { el.style.transition = anim ? `transform ${SURE}ms ${EGRI}` : 'none'; el.style.transform = x ? `translateX(${x}px)` : ''; };
+  const yanHazirla = (n, y) => { if (n === hedef && yan.isConnected) return; hedef = n; yon = y; yan.setAttribute('style', im.getAttribute('style') || ''); yan.src = IM[n]; konum(yan, y * W(), false); if (!yan.isConnected) m.insertBefore(yan, im.nextSibling); };
+  const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+  let sira = null; // geçiş sürerken gelen tıklama: bitince yapılır
+  const bitir = async (n) => { show(n); try { await im.decode(); } catch (e) {} konum(im, 0, false); yan.remove(); hedef = null; mesgul = false; if (sira) { const q = sira; sira = null; git(q[0](), q[1]); } };
+  async function git(n, y) {
+    if (!IM || IM.length < 2) return; if (mesgul) { const y0 = y; sira = [() => cur + y0, y0]; return; } n = (n + IM.length) % IM.length; if (n === cur) return; mesgul = true;
+    await Promise.race([yukle(IM[n]), bekle(1200)]);
+    yanHazirla(n, y); void yan.offsetWidth; konum(im, -y * W(), true); konum(yan, 0, true); await bekle(SURE + 20); await bitir(n);
+  }
+  // Ok düğmeleri ve küçük görseller de aynı geçişi kullanır
+  m.addEventListener('click', (e) => { const b = e.target.closest('.nav'); if (!b) return; e.stopPropagation(); e.preventDefault(); git(cur + (b.classList.contains('r') ? 1 : -1), b.classList.contains('r') ? 1 : -1); }, true);
+  const th = document.querySelector('.thumbs'); if (th) th.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; e.stopPropagation(); const n = +b.dataset.i; if (n !== cur) git(n, n > cur ? 1 : -1); }, true);
+  // Sürükleme / parmakla kaydırma
+  m.addEventListener('pointerdown', (e) => { if (mesgul || e.target.closest('button') || !IM || IM.length < 2) return; x0 = e.clientX; y0 = e.clientY; dx = 0; yatay = null; });
   m.addEventListener('pointermove', (e) => { if (x0 === null) return; dx = e.clientX - x0; const dy = e.clientY - y0;
-    if (yatay === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) { yatay = Math.abs(dx) > Math.abs(dy); if (yatay) { m.classList.add('surukle'); try { m.setPointerCapture(e.pointerId); } catch (er) {} } }
-    if (yatay) { e.preventDefault(); im.style.transform = `translateX(${dx * .6}px)`; } });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => m.addEventListener(ev, bit));
-  m.addEventListener('click', (e) => { if (Math.abs(dx) > 8 && !e.target.closest('button')) { e.preventDefault(); e.stopPropagation(); } }, true);
+    if (yatay === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) { yatay = Math.abs(dx) > Math.abs(dy); if (yatay) { m.classList.add('surukle'); try { m.setPointerCapture(e.pointerId); } catch (er) {} } else { x0 = null; return; } }
+    if (!yatay) return; e.preventDefault();
+    const y = dx < 0 ? 1 : -1; yanHazirla((cur + y + IM.length) % IM.length, y);
+    konum(im, dx, false); konum(yan, dx + y * W(), false); });
+  const birak = async () => { if (x0 === null) return; x0 = null; m.classList.remove('surukle'); if (!yatay) { yatay = null; return; } yatay = null;
+    const esik = Math.min(70, W() * .18);
+    if (hedef !== null && Math.abs(dx) > esik) { mesgul = true; const n = hedef; konum(im, -yon * W(), true); konum(yan, 0, true); await bekle(SURE + 20); await bitir(n); }
+    else { konum(im, 0, true); if (hedef !== null) konum(yan, yon * W(), true); await bekle(SURE + 20); if (!mesgul) { yan.remove(); hedef = null; } } };
+  ['pointerup', 'pointercancel'].forEach((ev) => m.addEventListener(ev, birak));
+  m.addEventListener('click', (e) => { if (Math.abs(dx) > 8 && !e.target.closest('button')) { e.preventDefault(); e.stopPropagation(); dx = 0; } }, true);
+  addEventListener('keydown', (e) => { if (/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) return; if (e.key === 'ArrowRight') git(cur + 1, 1); else if (e.key === 'ArrowLeft') git(cur - 1, -1); });
 })();</script>
 </body>""", 1)
     if ad == URN and 'GA4_URUN' not in s:
