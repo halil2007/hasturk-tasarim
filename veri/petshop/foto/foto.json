@@ -219,22 +219,5 @@
    1024,
    683
   ]
- },
- "tur-surungen": {
-  "dosya": "tur-surungen.webp",
-  "alt": "Kütük üzerinde leopar geko",
-  "kaynak": "https://www.inaturalist.org/photos/108984196",
-  "lisans": "CC BY 4.0",
-  "yazar": "ognevit",
-  "saglayici": "inaturalist",
-  "openverse_id": "d3575d81-9d7f-475f-bbad-0e54a0949dd3",
-  "boyut": [
-   600,
-   600
-  ],
-  "kaynak_boyut": [
-   2000,
-   1333
-  ]
  }
 }

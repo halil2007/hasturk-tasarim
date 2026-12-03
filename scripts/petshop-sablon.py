@@ -233,7 +233,7 @@ def ana_html():
     IKR = ['<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', '<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/>', '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
            '<path d="M3 12h18M6 12a6 6 0 0 0 12 0"/><path d="M8 8h8"/>', '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>']
     rh = ''.join(f'<div class="guide"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IKR[n % 6]}</svg></div>'
-                 f'<h3>{e(k.get("baslik"))}</h3><p>{e(k.get("metin"))}</p>{"<small>Kaynak: " + e(k.get("kaynak")) + "</small>" if k.get("kaynak") else ""}</div>' for n, k in enumerate(mr.get('kutular') or []))
+                 f'<h3>{e(k.get("baslik"))}</h3><p>{e(k.get("metin"))}</p></div>' for n, k in enumerate(mr.get('kutular') or []))
     rafs += (f'<section class="blk wrap" id="rehber"><div class="head"><div><span class="eyb">Rehber</span><h2 class="serif">{e(mr.get("baslik") or "Mama seçim rehberi")}</h2><p>{e(mr.get("alt"))}</p></div></div>'
              f'<div class="guides ps6">{rh}</div></section>') if rh else ''
     sss = ''.join(f'<details><summary>{e(q.get("soru"))}</summary><p>{e(q.get("cevap"))}</p></details>' for q in (VARS_METIN['sss']))
@@ -278,7 +278,8 @@ def gorseller(out):
                 im = Image.open(p).convert('RGB'); im.thumbnail((1600, 1600)); bb = io.BytesIO(); im.save(bb, 'WEBP', quality=78); veri = bb.getvalue()
             out['/tohumexpress-foto/ps-' + k + '.webp'] = ['image/webp', 1, base64.b64encode(veri).decode()]
 
-def kaynak_html():  # atıf gerektiren (CC BY…) fotoğrafların kaynak notu: Hakkımızda sayfasının altında
+def kaynak_html():  # Kullanıcı isteği (Ara 2026): bu temada kaynakça gösterilmez; gösterilecek alanlar kullanıcıya sorulup onayla açılır.
+    return ''
     L = []
     for k, x in (FJ.items() if isinstance(FJ, dict) else []):
         if not isinstance(x, dict) or not foto_var(k): continue
