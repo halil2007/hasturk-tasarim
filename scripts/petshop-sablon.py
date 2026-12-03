@@ -39,6 +39,7 @@ _sp = _iu.spec_from_file_location('tema_renk', os.path.join(os.path.dirname(os.p
 _sp = _iu.spec_from_file_location('ps_blog', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'blog.py')); BLOG = _iu.module_from_spec(_sp); _sp.loader.exec_module(BLOG)  # blog: liste ve yazı şablonu
 _sp = _iu.spec_from_file_location('ps_menu', os.path.join(KOK, 'veri', 'petshop', 'sablon', 'menu.py')); MENU = _iu.module_from_spec(_sp); _sp.loader.exec_module(MENU)  # telefon yan menüsü ve Ürün Bul
 OZ_JS = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'veri', 'petshop', 'sablon', 'ozellik.js'), encoding='utf-8').read()
+_sp2 = _iu.spec_from_file_location('ps_sayfalar', os.path.join(SAB, 'sayfalar.py')); SAYFA = _iu.module_from_spec(_sp2); _sp2.loader.exec_module(SAYFA)  # ürün, hesabım, giriş: veri/petshop/sablon/sayfalar.py
 def nrm(s):  # Türkçe harf duyarsız karşılaştırma anahtarı
     s = str(s or '').replace('İ', 'i').replace('I', 'ı').lower()
     s = s.translate(str.maketrans('ıışğüöç', 'iisguoc'))
@@ -521,6 +522,7 @@ def donustur(h, f):
                  ('İlaçlama rehberi', 'Bakım rehberi'), ('İlaçlama Rehberi', 'Bakım Rehberi'), ('Pompaları incele', 'Ürünleri incele'), ('Tüm pompalar', 'Tüm ürünler'),
                  ('/^\\/matbaa-demo/', '/^\\/(?:matbaa|petshop)-demo/')):
         h = h.replace(x, y)
+    h = SAYFA.uygula(h, f, AGAC, foto)
     return MENU.uygula(BLOG.uygula(h, f), f, AGAC, foto, foto_alt, KLINK, KISA, LOGO)
 
 # ---------- demo ürünleri: gerçek katalog (urunler.json) varsa o, yoksa örnek ürünler ----------
