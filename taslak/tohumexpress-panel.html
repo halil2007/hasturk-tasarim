@@ -5915,7 +5915,7 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
     const x = (L && L.saglayicilar || []).find((y) => y.kod === kod); if (!x) return;
     $e('odAltMB').textContent = x.baslik || x.ad;
     const ad = x.adresler || {}, ak = { yonlendir: 'Müşteri sağlayıcının ödeme sayfasına yönlendirilir', iframe: 'Ödeme sayfası sitede açılan pencerede (iframe) gösterilir', form: 'Müşteri sağlayıcının ödeme sayfasına gönderilir' };
-    $e('odAltMI').innerHTML = '<p style="font-size:13.5px;color:var(--muted);margin:8px 0 12px;line-height:1.5">' + esc(x.aciklama) + '<br>' + esc(ak[x.akis] || '') + ' · tek çekim.</p>'
+    $e('odAltMI').innerHTML = '<p style="font-size:13.5px;color:var(--muted);margin:8px 0 12px;line-height:1.5">' + esc(x.aciklama) + '<br>' + esc(x.kartSunucuda ? 'Kart bilgisi ödeme sayfamızda girilir, sunucumuz üzerinden sağlayıcıya iletilir (saklanmaz, kayda geçmez)' : x.kartAlani ? 'Kart bilgisi ödeme sayfamızda girilir, tarayıcıdan doğrudan sağlayıcıya gönderilir (sitemize gelmez)' : (ak[x.akis] || '')) + ' · tek çekim.</p>'
       + '<div class="two">' + x.alanlar.filter((z) => z.tur !== 'onay').map((z) => alanHtml(x, z)).join('') + '</div>'
       + x.alanlar.filter((z) => z.tur === 'onay').map((z) => alanHtml(x, z)).join('')
       + '<div class="two">' + (x.testOrtami ? '<label class="f"><span>Ortam</span><select id="odA__test"><option value="test"' + (x.test ? ' selected' : '') + '>Test (gerçek çekim yok)</option><option value="canli"' + (x.test ? '' : ' selected') + '>Canlı</option></select></label>' : '<p style="font-size:13px;color:var(--muted)">Bu sağlayıcıda ayrı test ortamı ayarı yok.</p>')
@@ -5942,11 +5942,11 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
 (function () {
   const $e = (x) => document.getElementById(x); if (!$e('thKart') || !$e('thKgo')) return;
   fetch('/api/odeme/durum').then((r) => r.json()).then((d) => {
-    if (!d || !d.kart || !d.saglayici || d.kartAlani !== false) return;
+    if (!d || !d.kart || !d.saglayici) return; // kart alanı sitede olan sağlayıcıda da kart, açılan ödeme sayfasında girilir (panelde kart alınmaz)
     const yaz = (t, h) => { $e('thM').innerHTML = t ? `<span style="color:${h ? 'var(--red)' : 'var(--g)'}">${esc(t)}</span>` : ''; };
     ['thKad', 'thKno'].forEach((i) => { const l = $e(i) && $e(i).closest('label'); if (l) l.style.display = 'none'; });
     const two = $e('thKsk') && $e('thKsk').closest('.two'); if (two) two.style.display = 'none';
-    const not = $e('thKgo').nextElementSibling; if (not) not.textContent = 'Kart bilgileri ' + d.ad + ' güvenli ödeme sayfasında girilir; sitemize gelmez. Ödeme sayfası yeni sekmede açılır. Tek çekim.';
+    const not = $e('thKgo').nextElementSibling; if (not) not.textContent = d.kartAlani ? 'Ödeme sayfası yeni sekmede açılır; kart bilgileri orada girilir ve ' + d.ad + ' ile 3D Secure onayından geçer (panele ve kayda yazılmaz). Tek çekim.' : 'Kart bilgileri ' + d.ad + ' güvenli ödeme sayfasında girilir; sitemize gelmez. Ödeme sayfası yeni sekmede açılır. Tek çekim.';
     const etiket = 'Ödeme sayfasını aç', kur = () => { $e('thKgo').textContent = etiket; };
     $e('thT').addEventListener('input', () => setTimeout(kur, 0)); kur();
     $e('thKgo').onclick = async () => {

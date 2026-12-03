@@ -20,7 +20,7 @@ export const yontem = (opts) => (opts.method || 'GET').toUpperCase();
 // Adaptör sözleşmesinin ortak denetimi
 export function sozlesme(assert, S, kod) {
   assert.equal(S.kod, kod);
-  assert.equal(S.kv, 'ayar:odeme:' + kod);
+  assert.equal(S.kv, 'odeme:saglayici:' + kod); // katmanın tek KV biçimi
   for (const f of ['baslat', 'sonuc', 'sorgu', 'iptal', 'iade', 'test']) assert.equal(typeof S[f], 'function', f);
   assert.ok(['form', 'iframe', 'yonlendir'].includes(S.akis));
   assert.equal(S.kartAlani, false, 'kart verisi sunucumuza gelmez: barındırılan sayfa');

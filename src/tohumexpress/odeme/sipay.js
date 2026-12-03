@@ -26,7 +26,7 @@ export default ccpaymentAdaptoru({
     'Merchant Key, App Key ve App Secret: Sipay Üye İşyeri Paneli › Ayarlar › Entegrasyon ve API.',
     'Satış bildirimi için Sipay panelinde Webhook (Satış) tanımı açıp adres olarak şunu yazın: ' + (u && u.bildirim ? u.bildirim : '/odeme/bildirim/sipay') + '; tanımda verdiğiniz anahtar adını buraya “Satış bildirimi anahtar adı” olarak girin.',
     'Dönüş adresi (/odeme/sonuc) her ödemede otomatik gönderilir.',
-    'Hash sürümü boş bırakılırsa v2 kullanılır; Sipay hesabınız eski (v1) hash’i bekliyorsa “v1” yazın.',
+    'Hash sürümü “Varsayılan” bırakılırsa v2 kullanılır; Sipay hesabınız eski (v1) hash’i bekliyorsa “v1”i seçin.',
     'Test bilgileri Sipay’den istenir (pos.support@sipay.com.tr); test modunda provisioning.sipay.com.tr kullanılır.',
   ],
 });

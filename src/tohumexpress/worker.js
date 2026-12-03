@@ -195,6 +195,7 @@ function basliklar(r, req) {
   const html = /text\/html/.test(h.get('Content-Type') || '');
   if (yol === '/yonetim' || yol.startsWith('/yonetim/')) { h.set('Content-Security-Policy', CSP_PANEL); h.set('X-Frame-Options', 'DENY'); h.set('Cross-Origin-Opener-Policy', 'same-origin'); }
   else if (html && /^\/(odeme|tahsilat)\/donus\//.test(yol)) { h.set('Content-Security-Policy', CSP_SITE.replace("frame-ancestors 'self'", "frame-ancestors 'self' " + CERCEVE_KAYNAKLARI.join(' '))); h.delete('X-Frame-Options'); } // yeni sağlayıcının çerçevesinden dönüş
+  else if (html && yol.startsWith('/odeme/3d/') && h.has('Content-Security-Policy')) { h.set('X-Frame-Options', 'DENY'); } // yeni sağlayıcının 3D sayfası kendi sıkı CSP'siyle gelir (odeme/akis.js)
   else if (html) { h.set('Content-Security-Policy', CSP_SITE); if (!h.has('X-Frame-Options')) h.set('X-Frame-Options', 'SAMEORIGIN'); }
   return y;
 }
@@ -313,7 +314,7 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/sepet/geri/') && env.SIPARIS) return sepetGeri(req, env, p);
     if (p === '/sepet/l') return sepetLinki(req, env);
     if (p === '/api/fav') return favIstek(req, env, BASE);
-    if ((p.startsWith('/tahsil/') || p.startsWith('/ode/') || p.startsWith('/api/odeme/') || p === '/api/tahsilat/baslat' || p.startsWith('/odeme/donus/') || p.startsWith('/odeme/bildirim/') || p.startsWith('/tahsilat/donus/')) && env.SIPARIS) { const r = await odemeYeniIstek(req, env, p, json, ctx); if (r) return r; } // yeni sağlayıcı seçili değilse null → aşağıdaki Ziraat yolları aynen
+    if ((p.startsWith('/tahsil/') || p.startsWith('/ode/') || p.startsWith('/api/odeme/') || p === '/api/tahsilat/baslat' || p.startsWith('/odeme/donus/') || p.startsWith('/odeme/bildirim/') || p.startsWith('/odeme/3d/') || p.startsWith('/tahsilat/donus/')) && env.SIPARIS) { const r = await odemeYeniIstek(req, env, p, json, ctx); if (r) return r; } // yeni sağlayıcı seçili değilse null → aşağıdaki Ziraat yolları aynen
     if ((p.startsWith('/tahsil/') || p === '/api/tahsilat/baslat' || p === '/tahsilat/sonuc') && env.SIPARIS) { const r = await tahsilatIstek(req, env, p, json); if (r) return r; } // Siparişler › Özel tahsilat
     if (p.startsWith('/ode/') && env.SIPARIS) { const r = await odemeLinkiSayfa(req, env, p); if (r) return r; } // panelden gönderilen ödeme linki
     if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);

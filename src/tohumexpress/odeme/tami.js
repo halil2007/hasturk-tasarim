@@ -10,7 +10,7 @@
 //   3D geri çağrı  = base64(hmac_sha256(hashParams'taki alanların değerleri art arda, secretKey))  (hashedData)
 // Akış: /hosted/create-one-time-hosted-token → portal/hostedPaymentPage?token=… (yönlendirme) → müşteri dönüş adresine gelir →
 //   sunucu /payment/query ile siparişi sorgular; ödeme durumu, sipariş no, para birimi ve tutar tutarsa ödendi.
-// Ayar KV "ayar:odeme:tami": { aktif, test, merchant_id, terminal_id, secret_key, kid, k }.
+// Ayar KV "odeme:saglayici:tami": { aktif, test, merchant_id, terminal_id, secret_key, kid, k }.
 import { esitMi, istek, jsonOku, tutarEsit, yuvarla, hmacSha256B64 } from './yardimci.js';
 
 const API = { canli: 'https://paymentapi.tami.com.tr', test: 'https://sandbox-paymentapi.tami.com.tr' };
@@ -78,7 +78,7 @@ export default {
   baslik: 'Tami (Garanti BBVA)',
   aciklama: 'Garanti BBVA grubunun ödeme kuruluşu. Müşteri Tami’nin ortak ödeme sayfasına yönlendirilir; sonuç sunucudan Tami’ye sorgulanıp tutarla doğrulanır.',
   tur: 'odeme-kurulusu',
-  kv: 'ayar:odeme:tami',
+  kv: 'odeme:saglayici:tami', // katmanın tek KV biçimi
   akis: 'yonlendir',
   kartAlani: false,
   taksit: true,

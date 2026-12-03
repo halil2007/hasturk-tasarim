@@ -35,7 +35,41 @@ test('kayıt: yalnız yeni sağlayıcılar; Ziraat Katılım adaptör olarak kay
   }
   const kodlar = SAGLAYICILAR.map((x) => x.kod);
   assert.ok(!kodlar.includes('ziraat-katilim'));
-  for (const k of ['paytr', 'iyzico', 'paratika']) assert.ok(kodlar.includes(k), k);
+  for (const k of ['paytr', 'iyzico', 'paratika', 'sipay', 'qnbpay', 'moka-united', 'lidio', 'tosla', 'paynkolay', 'tami', 'esnekpos']) assert.ok(kodlar.includes(k), k);
+  assert.equal(new Set(kodlar).size, kodlar.length, 'kodlar benzersiz');
+});
+
+test('sözleşme: kayıttaki her adaptörün alanları, panel notu, KV biçimi, akış ve kart bayrakları', () => {
+  const u = { donus: 'https://site.test/odeme/donus/x', tahsilat: 'https://site.test/tahsilat/donus/x', bildirim: 'https://site.test/odeme/bildirim/x' };
+  for (const S of SAGLAYICILAR) {
+    const k = S.kod;
+    assert.ok(typeof S.ad === 'string' && S.ad.length > 1, k + ': ad');
+    assert.ok(typeof S.aciklama === 'string' && S.aciklama.length > 10, k + ': aciklama');
+    assert.ok(['banka', 'odeme-kurulusu'].includes(S.tur), k + ': tur');
+    assert.ok(['form', 'iframe', 'yonlendir'].includes(S.akis), k + ': akis');
+    assert.ok(S.kv === undefined || S.kv === 'odeme:saglayici:' + k, k + ': kv tek biçim (odeme:saglayici:<kod>)');
+    assert.equal(typeof S.kartAlani, 'boolean', k + ': kartAlani'); assert.equal(typeof S.testOrtami, 'boolean', k + ': testOrtami'); assert.equal(typeof S.bildirimUrl, 'boolean', k + ': bildirimUrl');
+    if (S.kartSunucuda) assert.equal(S.kartAlani, true, k + ': kartSunucuda → kartAlani');
+    if (S.kartAlani && !S.kartSunucuda) assert.equal(S.akis, 'form', k + ': tarayıcıdan kart → form akışı');
+    if (S.akis === 'iframe') assert.match(S.cerceveAdresi || '', /^https:\/\/[a-z0-9.-]+$/, k + ': cerceveAdresi');
+    if (S.bildirimHam) assert.equal(S.bildirimUrl, true, k + ': bildirimHam → bildirimUrl');
+    assert.ok(Array.isArray(S.alanlar) && S.alanlar.length, k + ': alanlar');
+    assert.ok(S.alanlar.some((z) => z.zorunlu), k + ': en az bir zorunlu alan');
+    assert.ok(S.alanlar.some((z) => z.gizli), k + ': en az bir gizli alan');
+    const adlar = new Set();
+    for (const z of S.alanlar) {
+      assert.match(z.ad, /^[a-z][a-z0-9_]*$/, k + ': alan adı ' + z.ad); assert.ok(!adlar.has(z.ad), k + ': tekrarlı alan ' + z.ad); adlar.add(z.ad);
+      assert.ok(!['aktif', 'test', 'taksitAcik', 'azamiTaksit'].includes(z.ad), k + ': katmana ait alan adı');
+      assert.ok(typeof z.etiket === 'string' && z.etiket.length > 1, k + ': etiket ' + z.ad);
+      if (z.secenekler) { assert.ok(Array.isArray(z.secenekler) && z.secenekler.length > 1, k + ': secenekler'); for (const s of z.secenekler) assert.equal(typeof s.deger, 'string', k + ': seçenek değeri'); assert.ok(!z.gizli, k + ': gizli seçim olmaz'); }
+      if (z.tur) assert.ok(['metin', 'url', 'onay', 'secim'].includes(z.tur), k + ': alan türü ' + z.tur);
+    }
+    assert.equal(typeof S.panelNotu, 'function', k + ': panelNotu');
+    const n = S.panelNotu({ ...u, bildirim: S.bildirimUrl ? u.bildirim : null });
+    assert.ok(Array.isArray(n) && n.length >= 1 && n.every((x) => typeof x === 'string' && x.length > 5), k + ': panelNotu metin dizisi');
+    if (S.bildirimUrl) assert.ok(n.some((x) => x.includes(u.bildirim)) || k === 'paratika' || k === 'iyzico', k + ': panel notu bildirim adresini gösterir');
+    assert.equal(typeof S.test, 'function', k + ': test()');
+  }
 });
 
 test('Ziraat varsayılan: yeni katman ödeme uçlarına karışmaz (null → pos.js aynen)', async () => {

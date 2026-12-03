@@ -16,7 +16,7 @@ const ankapixV1 = (parcalar, secret, iv, tuz) => {
 };
 
 test('kayıt: ayrı kod ve KV, form akışı, kart alanı', () => {
-  assert.equal(qp.kod, 'qnbpay'); assert.equal(qp.kv, 'ayar:odeme:qnbpay'); assert.equal(qp.akis, 'form'); assert.equal(qp.kartAlani, true);
+  assert.equal(qp.kod, 'qnbpay'); assert.equal(qp.kv, 'odeme:saglayici:qnbpay'); assert.equal(qp.akis, 'form'); assert.equal(qp.kartAlani, true);
   assert.equal(qp.tur, 'odeme-kurulusu');
 });
 

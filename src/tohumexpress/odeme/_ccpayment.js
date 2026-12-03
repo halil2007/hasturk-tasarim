@@ -23,8 +23,7 @@
 // Sözleşmeye ek:
 //   - alanlar'da "webhook_anahtari" (sale_web_hook_key; panelde satış bildirimi tanımının anahtar adı) ve "hash_surumu" (v1/v2).
 //   - 'form' biçiminde baslat dönüşü kartAlanlari = { ad, no, ay, yil, cvv } verir: son kullanma ayı ve yılı AYRI alanlardır
-//     (ccpayment "skt" tek alanını kabul etmez). Katmanın teOdemeGit'i şu an yalnız { ad, no, skt, cvv } ekliyor; QNB Pay için
-//     kart.ay ve kart.yil'in de forma eklenmesi gerekir.
+//     (ccpayment "skt" tek alanını kabul etmez). Katmanın teOdemeGit'i AA/YY'yi ay ve yıla böler (kartYil: 4 → 20YY).
 import { esitMi, istek, jsonOku, tutarStr, yuvarla, tutarEsit, temiz, adSoyad, gsm, hmacSha256Hex } from './yardimci.js';
 import { sha1Hex, sha256Hex, aesCbcSifrele, aesCbcCoz, metinBayt } from './ek-yardimci.js';
 
@@ -108,12 +107,12 @@ export function ccpaymentAdaptoru(o) {
     { ad: 'app_id', etiket: 'App Key (app_id)', zorunlu: true, uzunluk: 100 },
     { ad: 'app_secret', etiket: 'App Secret (app_secret)', zorunlu: true, gizli: true, uzunluk: 100 },
     { ad: 'webhook_anahtari', etiket: 'Satış bildirimi anahtar adı (sale_web_hook_key; isteğe bağlı)', uzunluk: 100 },
-    { ad: 'hash_surumu', etiket: 'Hash sürümü: v2 ya da v1 (boşsa ' + (o.hashSurumu || 'v2') + ')', uzunluk: 2 },
+    { ad: 'hash_surumu', etiket: 'Hash sürümü', tur: 'secim', uzunluk: 2, secenekler: [{ deger: '', etiket: 'Varsayılan (' + (o.hashSurumu || 'v2') + ')' }, { deger: 'v2', etiket: 'v2 (HMAC-SHA256)' }, { deger: 'v1', etiket: 'v1 (AES, eski)' }] },
   ];
 
   return {
     kod: o.kod, ad: o.ad, baslik: o.baslik || o.ad, aciklama: o.aciklama,
-    tur: 'odeme-kurulusu', kv: 'ayar:odeme:' + o.kod,
+    tur: 'odeme-kurulusu', kv: 'odeme:saglayici:' + o.kod,
     akis: o.baslatma === 'form' ? 'form' : 'yonlendir',
     kartAlani: o.baslatma === 'form',
     taksit: true, testOrtami: true, bildirimUrl: true,
@@ -130,7 +129,8 @@ export function ccpaymentAdaptoru(o) {
           hash_key: await hash(a, [f.total, String(taksit), 'TRY', a.merchant_key, f.invoice_id]) };
         if (a.webhook_anahtari) inputs.sale_web_hook_key = a.webhook_anahtari;
         // DOKÜMANLA DOĞRULA: paySmart3D'nin tarayıcı form POST'unu Bearer token olmadan kabul ettiği (Ankapix QnbPayPos böyle gönderiyor; Sipay SDK sunucudan gönderiyor)
-        return { tip: 'form', gateway: kok(a) + '/api/paySmart3D', inputs, kartAlanlari: { ad: 'cc_holder_name', no: 'cc_no', ay: 'expiry_month', yil: 'expiry_year', cvv: 'cvv' } };
+        // DOKÜMANLA DOĞRULA: expiry_year'ın 4 hane ("2027") beklendiği; katmanın tarayıcı yardımcısı kartYil: 4 ile AA/YY'yi 20YY'ye çevirir.
+        return { tip: 'form', gateway: kok(a) + '/api/paySmart3D', inputs, kartAlanlari: { ad: 'cc_holder_name', no: 'cc_no', ay: 'expiry_month', yil: 'expiry_year', cvv: 'cvv' }, kartYil: 4 };
       }
       // Resmî SDK (PaymentLinkInvoice / CreatePaymentLinkRequest): max_installment, sale_web_hook_key ve hash_key fatura JSON'unun İÇİNDE;
       // gövdede merchant_key, invoice (JSON metni), currency_code, name, surname.

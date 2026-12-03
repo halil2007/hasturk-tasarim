@@ -25,6 +25,6 @@ export default ccpaymentAdaptoru({
     'Merchant Key, App Key ve App Secret QNB Pay üye işyeri panelinden (Entegrasyon/API bölümü) ya da QNB Pay entegrasyon ekibinden alınır.',
     'Satış bildirimi destekleniyorsa panelde bildirim adresi olarak şunu tanımlayın: ' + (u && u.bildirim ? u.bildirim : '/odeme/bildirim/qnbpay') + '; anahtar adını buraya girin.',
     'Dönüş adresi (/odeme/sonuc) her ödemede otomatik gönderilir.',
-    'Hash sürümü boş bırakılırsa v1 kullanılır; QNB Pay v2 (HMAC) istiyorsa “v2” yazın.',
+    'Hash sürümü “Varsayılan” bırakılırsa v1 kullanılır; QNB Pay v2 (HMAC) istiyorsa “v2”yi seçin.',
   ],
 });
