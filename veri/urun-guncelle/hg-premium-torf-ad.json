@@ -1,17 +1,17 @@
 {
- "not": "HG Güçlendirilmiş Premium Torf: ürün adı \"70 Lt – Solucan Gübreli\" olarak güncellendi (iki mağazada aynı ad)",
+ "not": "HG Güçlendirilmiş Premium Torf: satıştaki ürün adı \"HG Güçlendirilmiş Premium Torf 70 Lt\" (iki mağazada aynı ad)",
  "urunler": [
   {
    "site": "hasturk",
    "slug": "hg-guclendirilmis-premium-torf-70-lt",
    "ad": "HG Güçlendirilmiş Premium Torf",
-   "yeniAd": "HG Güçlendirilmiş Premium Torf 70 Lt – Solucan Gübreli"
+   "yeniAd": "HG Güçlendirilmiş Premium Torf 70 Lt"
   },
   {
    "site": "tarim",
    "slug": "hg-guclendirilmis-premium-torf-70-litre",
    "ad": "HG Güçlendirilmiş Premium Torf",
-   "yeniAd": "HG Güçlendirilmiş Premium Torf 70 Lt – Solucan Gübreli"
+   "yeniAd": "HG Güçlendirilmiş Premium Torf 70 Lt"
   }
  ]
 }
