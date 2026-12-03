@@ -1,0 +1,78 @@
+{
+ "surum": 1,
+ "not": "Excel kategori yolu → o yolu taşıyan ürün sayısı (birincil: ürünün ana yolu olarak sayım)",
+ "yollar": {
+  "Kedi Ürünleri>Kedi Aksesuarları": {
+   "urun": 8,
+   "birincil": 8
+  },
+  "Kedi Ürünleri>Kedi Konserve Maması": {
+   "urun": 28,
+   "birincil": 28
+  },
+  "Kedi Ürünleri>Kedi Kumu": {
+   "urun": 17,
+   "birincil": 16
+  },
+  "Kedi Ürünleri>Kedi Kumu>Kedi Kumu Koku Giderici": {
+   "urun": 9,
+   "birincil": 9
+  },
+  "Kedi Ürünleri>Kedi Maması": {
+   "urun": 10,
+   "birincil": 0
+  },
+  "Kedi Ürünleri>Kedi Maması>Kısırlaştırılmış Kedi Maması": {
+   "urun": 42,
+   "birincil": 41
+  },
+  "Kedi Ürünleri>Kedi Maması>Yavru Kedi Maması": {
+   "urun": 18,
+   "birincil": 16
+  },
+  "Kedi Ürünleri>Kedi Maması>Yetişkin Kedi Maması": {
+   "urun": 47,
+   "birincil": 45
+  },
+  "Kedi Ürünleri>Kedi Ödül Maması": {
+   "urun": 28,
+   "birincil": 27
+  },
+  "Kedi Ürünleri>Vitaminler ve Ek Besinler": {
+   "urun": 4,
+   "birincil": 3
+  },
+  "Kedi Ürünleri>Vitaminler ve Ek Besinler>Kedi Macunu": {
+   "urun": 3,
+   "birincil": 3
+  },
+  "Kedi Ürünleri>Vitaminler ve Ek Besinler>Kedi Çimi": {
+   "urun": 3,
+   "birincil": 2
+  },
+  "Köpek Ürünleri>Köpek Aksesuarları": {
+   "urun": 8,
+   "birincil": 2
+  },
+  "Köpek Ürünleri>Köpek Konserve Maması": {
+   "urun": 8,
+   "birincil": 8
+  },
+  "Köpek Ürünleri>Köpek Maması": {
+   "urun": 2,
+   "birincil": 2
+  },
+  "Köpek Ürünleri>Köpek Maması>Yavru Köpek Maması": {
+   "urun": 1,
+   "birincil": 1
+  },
+  "Köpek Ürünleri>Köpek Maması>Yetişkin Köpek Maması": {
+   "urun": 13,
+   "birincil": 12
+  },
+  "Köpek Ürünleri>Köpek Ödül Maması": {
+   "urun": 5,
+   "birincil": 5
+  }
+ }
+}
