@@ -135,6 +135,23 @@
    521
   ]
  },
+ "tur-balik": {
+  "dosya": "tur-balik.webp",
+  "alt": "Fanusta yüzen japon balıkları",
+  "kaynak": "https://stocksnap.io/photo/aquarium-fish-5KFS97IJNK",
+  "lisans": "CC0",
+  "yazar": "kazu end",
+  "saglayici": "stocksnap",
+  "openverse_id": "f74baa60-a8da-482e-a3b6-c7bdb5536112",
+  "boyut": [
+   600,
+   600
+  ],
+  "kaynak_boyut": [
+   960,
+   640
+  ]
+ },
  "tur-kedi": {
   "dosya": "tur-kedi.webp",
   "alt": "Yeşil gözlü bengal kedisi",
@@ -152,6 +169,23 @@
    640
   ]
  },
+ "tur-kemirgen": {
+  "dosya": "tur-kemirgen.webp",
+  "alt": "Tezgâhta ayakta duran sarı hamster",
+  "kaynak": "https://stocksnap.io/photo/hamster-animals-1VK4P7JPG3",
+  "lisans": "CC0",
+  "yazar": "Ricky Kharawala",
+  "saglayici": "stocksnap",
+  "openverse_id": "a7401254-dd93-4f5b-b3b1-f037f9b8cca1",
+  "boyut": [
+   600,
+   600
+  ],
+  "kaynak_boyut": [
+   960,
+   636
+  ]
+ },
  "tur-kopek": {
   "dosya": "tur-kopek.webp",
   "alt": "Yukarı bakan kahverengi labrador yavrusu",
@@ -167,6 +201,40 @@
   "kaynak_boyut": [
    960,
    643
+  ]
+ },
+ "tur-kus": {
+  "dosya": "tur-kus.webp",
+  "alt": "Mavi muhabbet kuşu",
+  "kaynak": "https://www.rawpixel.com/image/6040006/photo-image-public-domain-blue-nature",
+  "lisans": "CC0",
+  "yazar": "rawpixel",
+  "saglayici": "rawpixel",
+  "openverse_id": "1620819b-4640-4eb9-b4f5-11cb1ccf043e",
+  "boyut": [
+   600,
+   600
+  ],
+  "kaynak_boyut": [
+   1024,
+   683
+  ]
+ },
+ "tur-surungen": {
+  "dosya": "tur-surungen.webp",
+  "alt": "Kütük üzerinde leopar geko",
+  "kaynak": "https://www.inaturalist.org/photos/108984196",
+  "lisans": "CC BY 4.0",
+  "yazar": "ognevit",
+  "saglayici": "inaturalist",
+  "openverse_id": "d3575d81-9d7f-475f-bbad-0e54a0949dd3",
+  "boyut": [
+   600,
+   600
+  ],
+  "kaynak_boyut": [
+   2000,
+   1333
   ]
  }
 }
