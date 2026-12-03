@@ -37,7 +37,7 @@ ACIK = (
  '<p><strong>Pomza toprağın yerine geçer mi?</strong> Hayır. Pomza besin içermez; toprağa ya da yetiştirme karışımına katılarak yapısını iyileştirir.</p>'
  '<p><strong>Hacimde ±%10 ne demek?</strong> Doğal taş olduğu için çuvaldaki hacim tane dağılımına göre 35 litreden yüzde 10 kadar sapabilir.</p>')
 C = {'yeni': True, 'aktif': True, 'urun_id': str(uuid.uuid4()), 'id': str(uuid.uuid4()), 'ad': AD, 'marka': 'HG', 'kategori': 'toprak',
-     'alt': ['Toprak Düzenleyiciler ve Katkı Maddeleri'], 'fiyat': 895, 'eski': None, 'stok': int(arg('--stok') or 1000), 'kdv': 20, 'sku': '', 'barkod': '',
+     'alt': ['Toprak Düzenleyiciler ve Katkı Maddeleri'], 'fiyat': 895, 'eski': None, 'stok': int(arg('--stok') or 1000), 'kdv': 20, 'sku': 'HG-PMZ-35L', 'barkod': '',
      'img': G + '/image_540.webp', 'galeri': [G + '/image_1080.webp'], 'aciklama': ACIK,
      'metab': 'Beyaz Pomza Taşı 4-8 mm 35 Lt – HG Premium Elenmiş',
      'meta': 'Elenmiş 4-8 mm beyaz pomza taşı, 35 litre. Kaktüs, sukulent ve bonsai karışımlarında drenaj ve havalanma sağlar; saksı yüzeyinde örtü olarak da kullanılır.',
