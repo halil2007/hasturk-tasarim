@@ -8,6 +8,7 @@ import { tanimlar } from './uygulama-ek.js';
 import { HAZIR, sablonAl, VARS as BASKI_VARS } from './baski.js';
 import { BASKI_JS } from './baski-site.js';
 import { teklifDemoSayfa } from './fiyat-teklif.js';
+import { magazaUygula } from './magaza.js';
 
 export const HAVUZ = [
   // 'Tohum' + ' Express': pompa yayın betiği bu metni kendi adıyla değiştirdiği için parçalı yazılır
@@ -18,6 +19,9 @@ export const HAVUZ = [
   { id: 'matbaa', ad: 'Matbaa ve Promosyon', etiket: 'Baskı, reklam, promosyon', yeni: true,
     aciklama: 'Online matbaa ve promosyon firmaları için: ürün grubu ve sektöre göre gezinme, kesim saati ve kargo günü şeridi, malzeme ve dosya hazırlama rehberi, teklif iste. Baskı seçenekleri (ebat, kâğıt, yüzey, adet, süre) Baskı ve Promosyon Stüdyosu uygulamasıyla çalışır.',
     renkler: ['#1F6FEB', '#16202E', '#FF6B4A', '#FBFAF7'], gerekli: ['baski'], onerilen: ['soru', 'bayi', 'adet', 'kur'] },
+  { id: 'petshop', ad: 'Pet Shop', etiket: 'Evcil hayvan ürünleri', yeni: true,
+    aciklama: 'Kedi, köpek, kuş, akvaryum ve kemirgen ürünleri satan mağazalar için: türe göre mega menü ve kategori seçici, indirim rozetli ürün şeritleri, mama seçim rehberi kutuları, ürün sayfasında besleme notu.',
+    renkler: ['#1E4E8C', '#13294B', '#F26B3A', '#FBF7F1'], onizleme: '/petshop-demo', gerekli: [], onerilen: ['soru', 'adet'] },
 ];
 const TEMA = (id) => HAVUZ.find((t) => t.id === id);
 export const yerelTema = (F) => (F && F['/tohumexpress-foto/ip-logo.webp'] ? 'pompa' : 'tohum');
@@ -51,9 +55,10 @@ export async function havuzNs(env, req, F) {
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export function markaDoldur(h, url, m = {}) {
   h = h.split(' | matbaa-alan.invalid').join(' | Firma Adı').split('matbaa-alan.invalid').join(url.host);
+  if (h.includes('petshop-alan.invalid')) h = h.split(' | petshop-alan.invalid').join(' | Firma Adı').split('petshop-alan.invalid').join(url.host);
   const ad = String(m.ad || m.magaza_adi || '').trim().slice(0, 60);
   if (ad) h = h.split('Firma Adı').join(esc(ad));
-  if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo"><b data-marka>[^<]*<\/b><i>LOGO<\/i><\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
+  if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo(?: psLogo)?"><b data-marka>[^<]*<\/b><i>LOGO<\/i><\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
   return h;
 }
 
@@ -115,7 +120,7 @@ const DEMO = '/matbaa-demo', AD_YER_DEMO = 'Firma Adı';
 const DEMO_SAYFA = { '': 'ana-sayfa', kategori: 'kategori', sepet: 'sepet', odeme: 'odeme', hesabim: 'hesabim', giris: 'giris', iletisim: 'iletisim', hakkimizda: 'hakkimizda',
   blog: 'blog', 'teslimat-ve-iade': 'teslimat-ve-iade', 'mesafeli-satis-sozlesmesi': 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi': 'gizlilik-politikasi',
   'on-bilgilendirme-formu': 'on-bilgilendirme-formu', 'teklif-iste': 'hakkimizda', urun: 'urun' };
-const DEMO_JS = `(function(){var D='${DEMO}';
+const demoJs = (D) => `(function(){var D='${D}';
 var ic=function(h){try{var u=new URL(h,location.href);if(u.origin!==location.origin)return null;var p=u.pathname;if(p===D||p.indexOf(D+'/')===0||/^\\/(g|api|tohumexpress-foto|urunbul)\\//.test(p)||/\\.(js|css|png|webp|jpg|svg|json|xml|txt|ico)$/.test(p))return null;return D+(p==='/'?'':p)+u.search+u.hash}catch(e){return null}};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;var y=ic(a.getAttribute('href'));if(y){e.preventDefault();location.href=y}},true);
 document.addEventListener('submit',function(e){var f=e.target,m=(f.getAttribute('method')||'get').toLowerCase();if(m!=='get'){e.preventDefault();if(!f.querySelector('.mtDemoUy')){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — form gönderilmez.';f.appendChild(n)}return}var y=ic(f.getAttribute('action')||location.pathname);if(y){e.preventDefault();var q=new URLSearchParams(new FormData(f)).toString();location.href=y.split('?')[0]+(q?'?'+q:'')}},true);
@@ -125,15 +130,16 @@ if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};
 addEventListener('DOMContentLoaded',function(){var b=document.getElementById('payBtn');if(b){var u=document.createElement('div');u.className='mtDemoUy';u.style.margin='16px 0 14px';u.textContent='Demo — bu ödeme sayfası yalnız tasarımı gösterir; sipariş ve ödeme alınmaz.';var mm=document.querySelector('main')||document.body;mm.insertBefore(u,mm.firstChild)}if(b){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — sipariş alınmaz. Bu sayfa yalnız tasarımı göstermek içindir.';b.replaceWith(n)}
 document.querySelectorAll('.now2,.add2').forEach(function(x){if(x.classList.contains('now2'))x.style.display='none'})});
 })();`;
+const DEMO_JS = demoJs(DEMO);
 const DEMO_CSS = '.mtDemoBant{position:sticky;top:0;z-index:60;background:#FF6B4A;color:#fff;text-align:center;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:7px 12px}'
   + '.mtDemoUy{background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18;border-radius:12px;padding:14px 16px;font-weight:700;text-align:center;margin-top:16px;max-width:none}'
   + 'main>.mtDemoUy:first-child{max-width:none;margin:16px 0 14px}.card .pr .mtOr{display:none!important}'
   + '#waBtn,.ship,#ship{display:none!important}';
 // demo içindeki bağlantılar /matbaa-demo altında kalır (varlık, /g/ ve /api/ yolları olduğu gibi)
-function demoYol(h) {
-  return h.replace(/href="\/(?!matbaa-demo|g\/|api\/|tohumexpress-foto\/|urunbul\/|tv-|[A-Za-z0-9_.-]+\.(?:js|css|png|webp|jpg|svg|json|xml|txt|ico)")/g, 'href="' + DEMO + '/')
-    .replace(/href="tohumexpress-urun\.html\?u=/g, 'href="' + DEMO + '/urun?u=').replace(/href="tohumexpress-ana-sayfa\.html"/g, 'href="' + DEMO + '"').replace(/href="tohumexpress-([a-z-]+)\.html/g, 'href="' + DEMO + '/$1')
-    .replace(/(['"`])\/(kategori|sepet|odeme|hesabim|giris|iletisim|hakkimizda|blog|teklif-iste)(?=[?'"`#\/])/g, '$1' + DEMO + '/$2')
+function demoYol(h, D = DEMO) {
+  return h.replace(new RegExp('href="\\/(?!' + D.slice(1) + '|g\\/|api\\/|tohumexpress-foto\\/|urunbul\\/|tv-|[A-Za-z0-9_.-]+\\.(?:js|css|png|webp|jpg|svg|json|xml|txt|ico)")', 'g'), 'href="' + D + '/')
+    .replace(/href="tohumexpress-urun\.html\?u=/g, 'href="' + D + '/urun?u=').replace(/href="tohumexpress-ana-sayfa\.html"/g, 'href="' + D + '"').replace(/href="tohumexpress-([a-z-]+)\.html/g, 'href="' + D + '/$1')
+    .replace(/(['"`])\/(kategori|sepet|odeme|hesabim|giris|iletisim|hakkimizda|blog|teklif-iste)(?=[?'"`#\/])/g, '$1' + D + '/$2')
     .replace(/location\.pathname/g, '__dp');
 }
 // demoda sitenin gerçek iletişim ve unvan bilgileri yerine yer tutucular
@@ -192,5 +198,58 @@ export async function demoYanit(req, env, url, F, opt = {}) {
   const ek = '<meta name="robots" content="noindex,nofollow"><script>var __dp=location.pathname.replace(/^\\/matbaa-demo(?=\\/|$)/,"")||"/";window.CANLI=' + JSON.stringify(C).replace(/</g, '\\u003c') + ';window.MT_KADEME=' + JSON.stringify(MK) + ';' + DEMO_JS + '</script><style>' + DEMO_CSS + '</style>' + bas2;
   h = h.replace(/<meta name="robots"[^>]*>/gi, '').replace('<head>', '<head>' + ek);
   h = h.replace(/<body([^>]*)>/, '<body$1><div class="mtDemoBant">Matbaa ve Promosyon teması · tasarım önizlemesi (demo) — fiyatlar örnektir, sipariş alınmaz</div>');
+  return new Response(req.method === 'HEAD' ? null : h, { headers: bas });
+}
+
+
+// ---------- Pet Shop teması önizlemesi: /petshop-demo ve /petshop-demo/... (aktif temadan bağımsız, yalnız GET, noindex) ----------
+// Ürünler: veri/petshop/urunler.json (gerçek katalog) varsa onlar, yoksa örnek ürünler (petshop-sablon.py → F['/~petshop/ornek-urunler.json']).
+// Fiyatlar ve indirim rozetleri gösterilir; sepet çalışır, sipariş/ödeme/form gönderimi istemcide engellenir. Hiçbir KV yazılmaz.
+const PS_DEMO = '/petshop-demo';
+const PS_SAYFA = { '': 'ana-sayfa', kategori: 'kategori', sepet: 'sepet', odeme: 'odeme', hesabim: 'hesabim', giris: 'giris', iletisim: 'iletisim', hakkimizda: 'hakkimizda',
+  blog: 'blog', 'teslimat-ve-iade': 'teslimat-ve-iade', 'mesafeli-satis-sozlesmesi': 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi': 'gizlilik-politikasi',
+  'on-bilgilendirme-formu': 'on-bilgilendirme-formu', urun: 'urun' };
+const PS_DEMO_JS = demoJs(PS_DEMO);
+const PS_DEMO_CSS = DEMO_CSS.replace('background:#FF6B4A', 'background:#13294B').replace('background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18', 'background:#FFF0E8;border:1.5px solid #F26B3A;color:#8A3413');
+let PS_L = null;
+function psUrunler(F) {
+  if (PS_L) return PS_L; let L = [];
+  try { const v = JSON.parse((F['/~petshop/ornek-urunler.json'] || [])[2] || '{}'); L = Array.isArray(v) ? v : v.urunler || []; } catch (e) {}
+  return (PS_L = L.filter((u) => u && /^[a-z0-9-]{2,120}$/.test(u.slug || '')));
+}
+export async function petshopDemoYanit(req, env, url, F, opt = {}) {
+  const yol = decodeURIComponent(url.pathname).replace(/\/+$/, '');
+  if (yol !== PS_DEMO && !yol.startsWith(PS_DEMO + '/')) return null;
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Demo: yalnız görüntüleme', { status: 405 });
+  const alt = yol.slice(PS_DEMO.length + 1), ilk = alt.split('/')[0];
+  const sayfa = Object.hasOwn(PS_SAYFA, ilk) ? PS_SAYFA[ilk] : /^[a-z0-9-]{2,120}$/.test(ilk) ? 'urun' : null;
+  const f = sayfa && F['/~petshop/tohumexpress-' + sayfa + '.html'];
+  const bas = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (!f) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo sayfası bulunamadı. <a href="' + PS_DEMO + '">Demo ana sayfa</a></p>', { status: 404, headers: bas });
+  const L = psUrunler(F), yer = url.origin + '/tohumexpress-foto/ps-yer.webp', C = {}, ok = (x) => /^(https:\/\/|\/)[^\s"'<>]+$/.test(String(x || ''));
+  const sl = sayfa === 'urun' ? String(ilk === 'urun' ? url.searchParams.get('u') || '' : ilk).split('|')[0] : '';
+  for (const u of L) {
+    const c = { yeni: true, ad: String(u.ad || u.slug).slice(0, 160), marka: String(u.marka || '').slice(0, 60), fiyat: +u.fiyat || 0, stok: u.stok ? 10 : 0,
+      img: ok(u.img) ? u.img : yer, kategori: /^[a-z0-9-]{2,60}$/.test(u.kat || '') ? u.kat : 'kedi' };
+    if (u.eski && +u.eski > c.fiyat) c.eski = +u.eski;
+    if (u.alt_ad) c.alt = [String(u.alt_ad).slice(0, 80)];
+    if (Array.isArray(u.v) && u.v.length) { c.v = u.v.map((x) => [String(x[0]).slice(0, 60), +x[1] || 0, x[2] == null ? null : +x[2], x[3] ? 1 : 0, ok(x[4]) ? x[4] : '', '']); c.secenekTip = 'Seçenek'; }
+    if (u.slug === sl && Array.isArray(u.galeri) && u.galeri.length) c.galeri = u.galeri.filter(ok).map((g) => g.replace(/\/image_\d+\./, '/image_1080.'));
+    C[u.slug] = c;
+  }
+  if (sayfa === 'urun' && !C[sl]) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo ürünü bulunamadı. <a href="' + PS_DEMO + '/kategori">Ürünler</a></p>', { status: 404, headers: bas });
+  let h = f[2].replace(/<script>window\.CANLI=[\s\S]*?<\/script>/g, '');
+  h = demoYol(demoIletisim(h), PS_DEMO);
+  const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c'), DS = {}, MS = {}, MB = {};
+  if (sl) { const u = L.find((x) => x.slug === sl) || {};
+    DS[sl] = u.aciklama ? String(u.aciklama).replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi, '').replace(/\son[a-z]+="[^"]*"/gi, '') : '<p>' + esc(u.kisa || '') + '</p><p>Bu bir örnek üründür; içerik, ağırlık ve fiyat bilgileri mağaza tarafından eklenecektir.</p>';
+    MS[sl] = String(u.meta || u.kisa || '').slice(0, 300); MB[sl] = String(u.metab || u.ad || '').slice(0, 160); }
+  h = h.replace('__YALL__', '{}').replace('__DESC__', js(DS)).replace('__METAB__', js(MB)).replace('__META__', js(MS));
+  const m = opt.magaza || {};
+  h = magazaUygula(h, { esik: m.esik, kargo: m.kargo }); // ücretsiz kargo eşiği ve kargo ücreti mağaza ayarından
+  h = markaDoldur(h, url, m);
+  const ek = '<meta name="robots" content="noindex,nofollow"><script>var __dp=location.pathname.replace(/^\\/petshop-demo(?=\\/|$)/,"")||"/";window.CANLI=' + js(C) + ';' + PS_DEMO_JS + '</script><style>' + PS_DEMO_CSS + '</style>';
+  h = h.replace(/<meta name="robots"[^>]*>/gi, '').replace('<head>', '<head>' + ek);
+  h = h.replace(/<body([^>]*)>/, '<body$1><div class="mtDemoBant">Pet Shop teması · tasarım önizlemesi (demo) — fiyatlar örnektir, sipariş alınmaz</div>');
   return new Response(req.method === 'HEAD' ? null : h, { headers: bas });
 }
