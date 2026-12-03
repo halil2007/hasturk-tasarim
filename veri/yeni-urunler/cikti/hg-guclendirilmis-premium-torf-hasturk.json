@@ -1,0 +1,53 @@
+{
+ "site": "hasturk",
+ "kategoriler": [
+  {
+   "name": "Topraklar",
+   "slug": "topraklar",
+   "pageTitle": "Topraklar",
+   "description": "Topraklar",
+   "children": [
+    {
+     "name": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "slug": "toprak-duzenleyiciler-ve-katki-maddeleri",
+     "pageTitle": "Toprak Düzenleyiciler ve Katkı Maddeleri",
+     "description": "Toprak düzenleyiciler ve katkı maddeleri",
+     "children": [
+      {
+       "name": "Torf",
+       "slug": "torf",
+       "pageTitle": "Torf",
+       "description": "Torf"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "urunler": [
+  {
+   "ad": "HG Güçlendirilmiş Premium Torf",
+   "marka": "HG",
+   "sku": "HG-PRM-70L",
+   "kategoriler": [
+    "Torf",
+    "Topraklar"
+   ],
+   "fiyat": 1495,
+   "etiketler": [
+    "kdv_20"
+   ],
+   "gorseller": [
+    "https://raw.githubusercontent.com/halil2007/hasturk-tasarim/936967bf9dc9fc8a9a0d6d560b304fec34f1f118/public/gorsel/hg-guclendirilmis-premium-torf-70-lt.webp"
+   ],
+   "stok": 1000,
+   "stoksuzSat": false,
+   "metaData": {
+    "slug": "hg-guclendirilmis-premium-torf-70-lt",
+    "pageTitle": "HG Güçlendirilmiş Premium Torf 70 Lt | HasTürk Gübre",
+    "description": "HG Güçlendirilmiş Premium Torf 70 Lt: %30 cocopeat, %20 sphagnum torf, %30 tarım perliti, %20 solucan gübresi. Saksı, balkon ve fide için hazır karışım."
+   },
+   "aciklama": "<p>HG Güçlendirilmiş Premium Torf, 70 litrelik hazır bir saksı ve fide toprağıdır. Hacimce %30 cocopeat, %20 sphagnum torf, %30 tarım perliti ve %20 solucan gübresinden oluşur. Saksı, balkon, fide yetiştirme ve yükseltilmiş bahçe yataklarında doğrudan kullanılır; pH değeri nötre yakındır.</p><h2>İçindekiler ve Oranlar</h2><table><thead><tr><th>Bileşen</th><th>Oran (hacimce)</th><th>Karışımdaki görevi</th></tr></thead><tbody><tr><td>Cocopeat</td><td>%30</td><td>Nemi tutar, karışımı hafif ve havadar tutar.</td></tr><tr><td>Sphagnum torf</td><td>%20</td><td>Lifli yapısıyla su tutmaya ve hafifliğe katkı sağlar.</td></tr><tr><td>Tarım perliti</td><td>%30</td><td>Suyun süzülmesini ve köklerin havalanmasını sağlar.</td></tr><tr><td>Solucan gübresi</td><td>%20</td><td>Organik besin kaynağıdır.</td></tr></tbody></table><h2>Doğrudan Kullanılabileceği Alanlar</h2><p>Başka malzeme eklemeden şu alanlarda kullanılabilir:</p><ul><li><strong>Saksı ve iç mekân bitkileri:</strong> Salon bitkileri, çiçekler, sarmaşıklar ve saksı ağaçları.</li><li><strong>Balkon ve teras:</strong> Domates, biber, çilek ve marul gibi sebze ve meyveler; fesleğen, nane ve maydanoz gibi aromatik bitkiler.</li><li><strong>Fide yetiştirme ve tohum çimlendirme:</strong> Viyolde ya da küçük saksıda sebze ve çiçek fidesi.</li><li><strong>Saksı değişimi ve şaşırtma:</strong> Bitkiyi büyük saksıya alırken ya da fideyi yerine dikerken.</li><li><strong>Sera ve hobi bahçesi:</strong> Saksılı ve torbalı sebze yetiştiriciliği.</li><li><strong>Yükseltilmiş bahçe yatakları:</strong> Ahşap ve galvaniz bahçe kasaları. Kendin Tasarla ile oluşturduğunuz yatakla birlikte sipariş edilebilir.</li><li><strong>Fidan dikimi:</strong> Meyve ve süs fidanlarında dikim çukurunu doldurmak için.</li></ul><h2>Karıştırarak Kullanılabileceği Alanlar</h2><ul><li><strong>Sukulent ve kaktüs:</strong> Aynı miktarda perlit ya da pomza ekleyin; süzülme artar.</li><li><strong>Monstera ve aroid bitkileri:</strong> Biraz çam kabuğu ekleyin; kökler daha iyi havalanır.</li></ul><h2>Uygun Olmadığı Alanlar</h2><ul><li><strong>Asit seven bitkiler:</strong> Yaban mersini, ortanca, açelya ve kamelya düşük pH ister. Bu karışımın pH değeri nötre yakındır.</li><li><strong>Orkide:</strong> Orkidenin kökü havada durur, toprakta durmaz; ona çam kabuğu ortamı gerekir.</li><li><strong>Topraksız (hidroponik) tarım:</strong> Solucan gübresi besin kontrolünü bozar; gübresiz bir cocopeat-perlit karışımı gerekir.</li></ul><h2>Nasıl Kullanılır?</h2><ol><li>Çuvalı açın ve karışımı elinizle ya da kürekle gevşetin.</li><li>Saksıyı ya da yatağı doldurun, bitkiyi yerleştirip yanlarını karışımla kapatın.</li><li>İlk sulamayı bol yapın; karışım suyu çekip oturur, gerekirse üstüne ekleme yapın.</li><li>Sonraki sulamalarda toprağın üst kısmını parmakla kontrol edin; kuruduysa sulayın.</li></ol><h2>Ürün Bilgisi</h2><ul><li><strong>Marka:</strong> HG</li><li><strong>Stok kodu:</strong> HG-PRM-70L</li><li><strong>Paket:</strong> 70 Lt</li><li><strong>İçerik (hacimce):</strong> %30 cocopeat, %20 sphagnum torf, %30 tarım perliti, %20 solucan gübresi</li><li><strong>pH:</strong> Nötre yakın</li></ul><p><strong>Not:</strong> Ürün beyaz çuvalda gönderilecektir.</p><h2>Sık Sorulan Sorular</h2><h3>HG Güçlendirilmiş Premium Torfun içinde ne var?</h3><p>Hacimce %30 cocopeat, %20 sphagnum torf, %30 tarım perliti ve %20 solucan gübresi.</p><h3>Başka malzeme karıştırmadan kullanabilir miyim?</h3><p>Evet. Salon bitkileri, balkon sebzeleri, fide yetiştirme ve yükseltilmiş bahçe yataklarında doğrudan kullanılır. Sukulent, kaktüs, monstera ve aroid bitkileri için karışıma ek malzeme önerilir.</p><h3>Yaban mersini ve ortanca için uygun mu?</h3><p>Hayır. Bu bitkiler düşük pH ister; karışımın pH değeri nötre yakındır.</p><h3>Orkide ve hidroponik tarım için uygun mu?</h3><p>Hayır. Orkide çam kabuğu ortamında yetişir; hidroponik sistemlerde solucan gübresi besin kontrolünü bozar.</p><h3>70 litrelik çuval kaç saksıya yeter?</h3><p>Yaklaşık yedi adet 10 litrelik saksıyı doldurur.</p>"
+  }
+ ]
+}
