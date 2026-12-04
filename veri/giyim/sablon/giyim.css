@@ -738,3 +738,15 @@ footer .soc a { background: none; border: 1px solid var(--gy-ince); border-radiu
 .ship.ok .bar i { background: var(--g); }
 #hs .tm, #hb .tm { background: var(--g-s); border-color: var(--line); color: var(--ink); }
 #hs .tm b { color: var(--ink); }
+/* Ürün Bul: giyim görünümü (köşesiz, koyu simge, ince kenar) */
+.psub-k, .psub-ara, .psub-cip button, .psub-tk, .psub-ik2, .psub-ik2 > svg, .psub-u, .psub-g, .psub-g i, .psub-ekle, .psub-hepsi, .psub-ko a, .psub-tumu, .psub-lk a, .psub-kargo .cb, .psub-adim button { border-radius: 0 !important; }
+.psub-ik { border-radius: 0; background: var(--g-dd); color: #fff; }
+.psub-ara { border-width: 0 0 1px; background: transparent; }
+.psub-tk:hover, .psub-ik2:hover { box-shadow: none; border-color: var(--ink); }
+.psub-cip button { font-size: 13px; letter-spacing: .02em; }
+.psub-kargo .cb { height: 3px; }
+.psub-lk .wa { background: transparent; color: var(--ink); border-color: var(--line); }
+.psub-lk svg, .psub-lk .wa svg { color: var(--ink); }
+.psub-lk .wa:hover { background: var(--cream); }
+.psub-ik2 > svg { display: none !important; }  /* petshop ihtiyaç simgeleri giyimde anlamsız */
+.psub-ik2 { min-height: 0; }

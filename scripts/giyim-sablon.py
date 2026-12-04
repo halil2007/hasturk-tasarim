@@ -258,7 +258,8 @@ PS_SAB = os.path.join(KOK, 'veri', 'petshop', 'sablon')
 UB_METIN = [("Evcil dostunuzun türünü ve ihtiyacını seçin ya da arayın.", "Bölüm ve ürün türü seçin ya da arayın."),
             ('placeholder="Mama, kum ya da marka ara"', 'placeholder="Elbise, jean, kaban ara"'), ("'Tür seçin ya da arayın'", "'Bölüm seçin ya da arayın'"), ("'Tür'", "'Bölüm'"),
             (' için ne arıyorsunuz?', ' için ne arıyorsunuz?'), ('Farklı bir kelime deneyin ya da türlere göz atın.', 'Farklı bir kelime deneyin ya da bölümlere göz atın.'),
-            ('aria-label="Türe göre süz"', 'aria-label="Bölüme göre süz"'), ("': ihtiyaç seçin'", "': ürün türü seçin'"), ('PS_MENU: Pet Shop Ürün Bul', 'GY_MENU: Giyim Ürün Bul')]
+            ('aria-label="Türe göre süz"', 'aria-label="Bölüme göre süz"'), ("': ihtiyaç seçin'", "': ürün türü seçin'"), ('PS_MENU: Pet Shop Ürün Bul', 'GY_MENU: Giyim Ürün Bul'),
+            ('Hangi dostunuz için?', 'Kime alışveriş yapıyorsunuz?'), ("'İhtiyaç'", "'Ürün türü'")]
 IHT = [('ust', 'Üst giyim', r'gömlek|bluz|tişört|polo|triko|sweat|kız|erkek çocuk|bebek'), ('alt', 'Alt giyim ve elbise', r'pantolon|jean|etek|elbise'),
        ('dis', 'Dış giyim', r'ceket|mont'), ('ayk', 'Ayakkabı ve çanta', r'ayakkabı|çanta'), ('diger', 'Aksesuar ve iç giyim', r'')]
 def _iht(ad):
@@ -272,7 +273,8 @@ def urun_bul(h, f):
     h = re.sub(r'<div class="mmenu" id="mMenu".*?<!-- /mMenu -->', '', h, count=1, flags=re.S)
     css = _oku(PS_SAB, 'menu.css'); js = _oku(PS_SAB, 'menu.js')
     for a, b in UB_METIN: js = js.replace(a, b)
-    h = h.replace('</head>', '<style id="gyUbStil">' + css + '</style></head>', 1)
+    ub = '<style id="gyUbStil">' + css + '</style>'  # tema katmanından önce: giyim.css Ürün Bul görünümünü ezebilsin
+    h = h.replace('<style id="gyStil">', ub + '<style id="gyStil">', 1) if '<style id="gyStil">' in h else h.replace('</head>', ub + '</head>', 1)
     fab = '' if f in ('sepet', 'odeme', 'urun') else ('<button type="button" class="psub-fab" data-psub aria-haspopup="dialog" aria-label="Ürün Bul: bölüm ve ürün türüne göre seçin">' + svg(IK['bul'], sw='1.8') + '<span>Ürün Bul</span></button>')
     i = h.rfind('</body>')
     return h[:i] + fab + '<script>window.PSM=' + json.dumps(ub_veri(), ensure_ascii=False).replace('</', '<\\/') + ';</script><script>' + js + '</script>' + h[i:]
