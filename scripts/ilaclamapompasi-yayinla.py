@@ -436,12 +436,12 @@ def _market():  # Tema havuzu: Market şablon seti (/~market/…)
     sp = _iu.spec_from_file_location('market_sablon', os.path.join(KOK, 'scripts', 'market-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
-def worker_kodu(src, assets=None):
+def worker_kodu(src, kv=None):
     F = dosyalar(); taban = set(F)
     T = {}
     for fn in (_matbaa, _petshop, _giyim, _market): T.update(fn())
     F.update(T)
-    TE.tema_gorsel_ayir(F, T, taban, assets)  # tema demolarının görselleri Workers Static Assets'e (bkz. tohumexpress-taslak-yayinla.py)
+    TE.tema_gorsel_ayir(F, T, taban, kv)  # tema demolarının görselleri sitenin KV'sine (bkz. tohumexpress-taslak-yayinla.py)
     KM = json.load(open(os.path.join(V, 'kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'kategori-metin.json')) else {}
     AM = json.load(open(os.path.join(V, 'alt-kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'alt-kategori-metin.json')) else {}
     yor = json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'yorumlar.json')) else {}
@@ -469,10 +469,12 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1].startswith('-') and not (len(sys.argv) > 2 and sys.argv[1] == '--yerel'):
         sys.exit('Hata: bilinmeyen ya da eksik seçenek (--yerel <klasör>). Yayın yapılmadı.')
     if len(sys.argv) > 2 and sys.argv[1] == '--yerel':
-        open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu(src, os.path.join(sys.argv[2], 'assets'))); print('worker.mjs yazıldı'); return
+        kv = {}; open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu(src, kv))
+        json.dump([{'key': k, 'value': v, 'base64': True} for k, v in kv.items()], open(os.path.join(sys.argv[2], 'tema-kv.json'), 'w')); print('worker.mjs ve tema-kv.json yazıldı'); return
     d = tempfile.mkdtemp(prefix='ip-')
-    open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu(src, os.path.join(d, 'assets')))
-    json.dump({'name': 'ilaclamapompasi', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False, 'assets': TE.ASSETS_AYAR,
+    kv = {}; open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu(src, kv))
+    TE.kv_yukle(KV_ID, kv)  # önce görseller: yeni worker yayına çıktığında KV'de hazır olsun
+    json.dump({'name': 'ilaclamapompasi', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': KV_ID}],
                'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]},
                'triggers': {'crons': ['5 6 * * *', '12 * * * *']},

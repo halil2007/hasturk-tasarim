@@ -939,31 +939,39 @@ def _market():  # Tema havuzu: Market şablon seti (/~market/…)
     sp = _iu.spec_from_file_location('market_sablon', os.path.join(KOK, 'scripts', 'market-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
-# Tema demolarının (matbaa, petshop, giyim, market) ikili görselleri Worker paketine gömülmez: Workers Static Assets'e
-# (yayın klasöründe assets/, aynı yol adıyla) yazılır; paket 10 MB gzip sınırına sayılmaz. F'de yerine [tür, 2, ''] işareti
-# kalır: F[yol] varlık denetimleri aynı çalışır, worker içeriği env.ASSETS'ten verir. TE/İP'nin kendi görselleri, HTML ve JS F'de kalır.
-ASSETS_AYAR = {'directory': './assets', 'binding': 'ASSETS', 'run_worker_first': True}
+# Tema demolarının (matbaa, petshop, giyim, market) ikili görselleri Worker paketine gömülmez: yayın sırasında sitenin KV'sine
+# 'tema-gorsel:<sha>' anahtarıyla yazılır (Cloudflare REST bulk API); paket 10 MB gzip sınırına sayılmaz. F'de yerine
+# [tür, 2, '<sha>'] işareti kalır: F[yol] varlık denetimleri aynı çalışır, worker içeriği env.SIPARIS'ten verir.
+# (Workers Static Assets denendi; yükleme oturumu bu ortamın vekil sunucusundan geçemiyor.)
 def tema_dosyalari():
     T = {}
     for fn in (_matbaa, _petshop, _giyim, _market): T.update(fn())
     return T
-def tema_gorsel_ayir(F, T, taban, assets):
-    if not assets: return 0, 0
-    shutil.rmtree(assets, ignore_errors=True)  # önceki derlemeden kalan dosyalar yayına karışmasın
+def tema_gorsel_ayir(F, T, taban, kv):
+    if kv is None: return 0, 0
     n = b = 0
     for k, v in T.items():
         if k in taban or F.get(k) is not v or v[1] != 1 or not str(v[0]).startswith('image/'): continue
-        yol = os.path.join(assets, k.lstrip('/')); os.makedirs(os.path.dirname(yol), exist_ok=True)
-        veri = base64.b64decode(v[2]); open(yol, 'wb').write(veri)
-        F[k] = [v[0], 2, '']; n += 1; b += len(veri)
-    print('tema görselleri assets/ klasörüne:', n, 'dosya,', b // 1024, 'KB')
+        veri = base64.b64decode(v[2]); sha = hashlib.sha256(veri).hexdigest()[:24]
+        kv['tema-gorsel:' + sha] = v[2]; F[k] = [v[0], 2, sha]; n += 1; b += len(veri)
+    print('tema görselleri KV için ayrıldı:', n, 'dosya,', b // 1024, 'KB')
     return n, b
+def kv_yukle(kv_id, kv):
+    """Tema görsellerini sitenin KV'sine tek bulk istekle yazar (base64). Başarısızsa yayın yapılmaz."""
+    import urllib.request
+    if not kv: return
+    govde = json.dumps([{'key': k, 'value': v, 'base64': True} for k, v in kv.items()]).encode()
+    r = urllib.request.Request('https://api.cloudflare.com/client/v4/accounts/%s/storage/kv/namespaces/%s/bulk' % (HESAP, kv_id), data=govde, method='PUT',
+                               headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ.get('CLOUDFLARE_API_TOKEN', 'proxy-injected')})
+    j = json.loads(urllib.request.urlopen(r, timeout=120).read())
+    if not j.get('success'): sys.exit('Hata: tema görselleri KV\'ye yazılamadı, yayın yapılmadı: %s' % j.get('errors'))
+    print('tema görselleri KV\'ye yazıldı:', len(kv), 'anahtar')
 
-def worker_kodu(assets=None):
+def worker_kodu(kv=None):
     U = urunler()
     F = dosyalar(); taban = set(F)
     T = tema_dosyalari(); F.update(T)
-    tema_gorsel_ayir(F, T, taban, assets)
+    tema_gorsel_ayir(F, T, taban, kv)
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',
@@ -987,10 +995,12 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1].startswith('-') and not (len(sys.argv) > 2 and sys.argv[1] == '--yerel'):
         sys.exit('Hata: bilinmeyen ya da eksik seçenek (--yerel <klasör>). Yayın yapılmadı.')
     if len(sys.argv) > 2 and sys.argv[1] == '--yerel':
-        open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu(os.path.join(sys.argv[2], 'assets'))); print('worker.mjs yazıldı'); return
+        kv = {}; open(os.path.join(sys.argv[2], 'worker.mjs'), 'w', encoding='utf-8').write(worker_kodu(kv))
+        json.dump([{'key': k, 'value': v, 'base64': True} for k, v in kv.items()], open(os.path.join(sys.argv[2], 'tema-kv.json'), 'w')); print('worker.mjs ve tema-kv.json yazıldı'); return
     d = tempfile.mkdtemp(prefix='tohumexpress-')
-    open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu(os.path.join(d, 'assets')))
-    json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False, 'assets': ASSETS_AYAR,
+    kv = {}; open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu(kv))
+    kv_yukle('bbb7fc66714d485d868ba1fcfde25a30', kv)  # önce görseller: yeni worker yayına çıktığında KV'de hazır olsun
+    json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}],
                'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]}, 'triggers': {'crons': ['5 6 * * *', '12 * * * *']},
                'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}, {'tag': 'v2', 'new_sqlite_classes': ['Gorsel']}]},

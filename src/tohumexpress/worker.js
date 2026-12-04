@@ -405,9 +405,9 @@ async function isle(req, env, ctx) {
     if (!f && foto && env.ASSETS && req.method === 'GET') { const r = await env.ASSETS.fetch(new Request(url.origin + p)); if (r.ok) return new Response(r.body, { headers: { ...h, 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } }); } // F'de olmayan görsel: Static Assets'te varsa oradan
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') return urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] });
-    if (f[1] === 2) { // tema demosu görseli: içerik Workers Static Assets'te (yayın betiği assets/); başlıklar F'deki görsellerle aynı
-      const r = env.ASSETS ? await env.ASSETS.fetch(new Request(url.origin + p)) : null;
-      return r && r.ok ? new Response(r.body, { headers: { ...h, 'Content-Type': f[0] } }) : bulunamadi();
+    if (f[1] === 2) { // tema demosu görseli: içerik sitenin KV'sinde ('tema-gorsel:<sha>', yayın betiği yazar); başlıklar F'deki görsellerle aynı
+      const b = env.SIPARIS ? await env.SIPARIS.get('tema-gorsel:' + f[2], { type: 'arrayBuffer', cacheTtl: 86400 }) : null;
+      return b ? new Response(b, { headers: { ...h, 'Content-Type': f[0] } }) : bulunamadi();
     }
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
