@@ -100,7 +100,7 @@ export default {
   kod: 'paynkolay',
   ad: 'Paynkolay',
   baslik: 'Paynkolay',
-  aciklama: 'Ödeme kuruluşu (N Kolay Ödeme ve Elektronik Para Kuruluşu A.Ş.). Kart bilgisi ödeme sayfamızda girilir ve sunucudan Paynkolay’a iletilir (saklanmaz); 3D doğrulamadan sonra sonuç imza ve sunucu sorgusuyla doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   kv: 'odeme:saglayici:paynkolay', // katmanın tek KV biçimi
   akis: 'form',

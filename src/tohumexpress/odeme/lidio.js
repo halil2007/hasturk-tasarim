@@ -62,7 +62,7 @@ export default {
   kod: 'lidio',
   ad: 'Lidio',
   baslik: 'Lidio',
-  aciklama: 'Ödeme kuruluşu (Lidio). Kart bilgisi Lidio’nun ödeme sayfasında girilir; sonuç sunucudan Lidio’ya sorgulanarak doğrulanır. Not: Lidio API isteklerinde sunucu IP izni ister; Cloudflare Worker’ların sabit IP’si yoktur, kurulumdan önce Lidio ile görüşülmeli.',
+  aciklama: 'Ödeme kuruluşu. Sabit IP izni ister.',
   tur: 'odeme-kurulusu',
   kv: 'odeme:saglayici:lidio', // katmanın tek KV biçimi
   akis: 'yonlendir',

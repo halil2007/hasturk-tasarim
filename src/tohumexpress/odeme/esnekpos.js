@@ -40,7 +40,7 @@ export default {
   sira: 50,
   ad: 'EsnekPOS',
   baslik: 'EsnekPOS (Elekse / hoppa)',
-  aciklama: 'Ödeme kuruluşu (hoppa / Payhoppa). Müşteri EsnekPOS’un ortak ödeme sayfasına yönlendirilir; sonuç sunucudan EsnekPOS’a sorgulanıp tutarla doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   kv: 'odeme:saglayici:esnekpos', // katmanın tek KV biçimi
   akis: 'yonlendir',

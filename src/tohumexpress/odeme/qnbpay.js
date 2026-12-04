@@ -16,7 +16,7 @@ import { ccpaymentAdaptoru } from './_ccpayment.js';
 export default ccpaymentAdaptoru({
   kod: 'qnbpay',
   ad: 'QNB Pay',
-  aciklama: 'Ödeme kuruluşu (Qnbpay Ödeme Hizmetleri A.Ş.). Kart bilgisi ödeme sayfasından doğrudan QNB Pay’e gönderilir; sonuç sunucudan QNB Pay’e sorgulanarak doğrulanır. QNB Bank sanal POS’undan farklı bir hizmettir.',
+  aciklama: 'Ödeme kuruluşu.',
   urlCanli: 'https://portal.qnbpay.com.tr/ccpayment',
   urlTest: 'https://test.qnbpay.com.tr/ccpayment',
   hashSurumu: 'v1',

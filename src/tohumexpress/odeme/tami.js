@@ -79,7 +79,7 @@ export default {
   sira: 40,
   ad: 'Tami',
   baslik: 'Tami (Garanti BBVA)',
-  aciklama: 'Garanti BBVA grubunun ödeme kuruluşu. Müşteri Tami’nin ortak ödeme sayfasına yönlendirilir; sonuç sunucudan Tami’ye sorgulanıp tutarla doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   kv: 'odeme:saglayici:tami', // katmanın tek KV biçimi
   akis: 'yonlendir',

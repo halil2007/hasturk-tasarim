@@ -17,8 +17,7 @@ export { hashKeyUret, hashKeyCoz, hashKeyV2, yanitHashDogru };
 export default ccpaymentAdaptoru({
   kod: 'sipay',
   ad: 'Sipay',
-  aciklama: 'Ödeme kuruluşu (Sipay Elektronik Para ve Ödeme Hizmetleri A.Ş.). Kart bilgisi Sipay’in ödeme sayfasında girilir; sonuç sunucudan Sipay’e sorgulanarak doğrulanır. '
-    + 'Lisans notu: TCMB Ekim 2025’te Sipay’in bazı izinleri için kısmi durdurma kararı verdi; idare mahkemesi bu kararın yürütmesini durdurdu ve Sipay faaliyetine devam ediyor. Kullanmadan önce güncel durumu TCMB listesinden kontrol edin.',
+  aciklama: 'Ödeme kuruluşu.',
   urlCanli: 'https://app.sipay.com.tr/ccpayment',
   urlTest: 'https://provisioning.sipay.com.tr/ccpayment', // DOKÜMANLA DOĞRULA: test adresi (topluluk paketi ve arama sonucundan; resmî SDK'da yok)
   hashSurumu: 'v1',

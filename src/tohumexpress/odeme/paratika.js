@@ -56,7 +56,7 @@ export default {
   sira: 40,
   ad: 'Paratika',
   baslik: 'Paratika',
-  aciklama: 'Ödeme kuruluşu (birden çok banka POS’unu tek yerden yönetir). Müşteri Paratika’nın ortak ödeme sayfasına yönlendirilir; sonuç sunucudan sorgulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   akis: 'yonlendir',
   kartAlani: false,

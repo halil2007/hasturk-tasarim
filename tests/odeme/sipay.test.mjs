@@ -114,7 +114,7 @@ test('iade: hash amount|invoice_id|merchant_key (v2 ve v1)', async () => {
   assert.equal((await sp.iade(ctx, A1, { islemNo: 'S100', tutar: 20 })).ok, true);
   assert.deepEqual(await hashKeyCoz(iadeIstegi().govde.hash_key, A.app_secret), ['20.00', 'S100', A.merchant_key]);
 });
-test('aciklama lisans notunu içerir', () => { assert.match(sp.aciklama, /kısmi durdurma/); assert.match(sp.aciklama, /yürütmesini durdurdu/); });
+test('aciklama kısa', () => { assert.equal(sp.aciklama, 'Ödeme kuruluşu.'); });
 
 test('test(): token hatası', async () => {
   const { ctx } = ctxOlustur(() => ({ govde: { status_code: 30, status_description: 'Invalid credentials' } }));

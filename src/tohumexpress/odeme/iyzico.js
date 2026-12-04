@@ -58,7 +58,7 @@ export default {
   sira: 30,
   ad: 'iyzico',
   baslik: 'iyzico',
-  aciklama: 'Ödeme kuruluşu. Müşteri iyzico’nun güvenli ödeme sayfasına yönlendirilir; sonuç sunucudan iyzico’ya sorgulanıp imzayla doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   akis: 'yonlendir',
   kartAlani: false,

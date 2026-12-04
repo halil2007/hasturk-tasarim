@@ -63,7 +63,7 @@ export default {
   kod: 'moka-united',
   ad: 'Moka United',
   baslik: 'Moka United',
-  aciklama: 'Ödeme kuruluşu (Moka United). Kart bilgisi sitedeki ödeme formunda girilir, sunucumuz üzerinden Moka’ya iletilir; 3D doğrulama bankada yapılır, sonuç Moka’ya sorgulanarak doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   kv: 'odeme:saglayici:moka-united', // katmanın tek KV biçimi
   akis: 'yonlendir',

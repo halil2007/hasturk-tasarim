@@ -33,7 +33,7 @@ export default {
   sira: 20,
   ad: 'PayTR',
   baslik: 'PayTR',
-  aciklama: 'Ödeme kuruluşu. Kart bilgisi PayTR’nin güvenli ödeme çerçevesinde (iFrame) girilir; sonuç PayTR’nin sunucudan bildirimiyle doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   akis: 'iframe',
   kartAlani: false,

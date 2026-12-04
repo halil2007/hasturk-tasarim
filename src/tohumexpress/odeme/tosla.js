@@ -71,7 +71,7 @@ export default {
   kod: 'tosla',
   ad: 'Tosla İşim',
   baslik: 'Tosla İşim',
-  aciklama: 'Ödeme kuruluşu (Aköde Elektronik Para ve Ödeme Hizmetleri A.Ş., Tosla İşim). Kart bilgisi Tosla’nın 3D ödeme sayfasında girilir; sonuç imzası ve sunucudan sorgu ile doğrulanır.',
+  aciklama: 'Ödeme kuruluşu.',
   tur: 'odeme-kurulusu',
   kv: 'odeme:saglayici:tosla', // katmanın tek KV biçimi
   akis: 'yonlendir',
