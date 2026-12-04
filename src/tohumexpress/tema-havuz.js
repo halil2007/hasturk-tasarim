@@ -25,6 +25,9 @@ export const HAVUZ = [
   { id: 'petshop', ad: 'Pet Shop', etiket: 'Evcil hayvan ürünleri', yeni: true,
     aciklama: 'Kedi, köpek, kuş, akvaryum ve kemirgen ürünleri satan mağazalar için: türe göre mega menü ve kategori seçici, indirim rozetli ürün şeritleri, mama seçim rehberi kutuları, ürün sayfasında besleme notu.',
     renkler: ['#1E4E8C', '#13294B', '#F26B3A', '#FBF7F1'], onizleme: '/petshop-demo', gerekli: [], onerilen: ['soru', 'adet'] },
+  { id: 'giyim', ad: 'Giyim', etiket: 'Kadın, erkek ve çocuk giyim', yeni: true,
+    aciklama: 'Giyim, ayakkabı ve aksesuar satan mağazalar için: büyük görselli dergi düzeni, görselli mega menü, beden ve renk filtreleri, ürün sayfasında renk/beden seçimi, beden tablosu ve “Bedenimi bul”, kombini tamamla; Hesabım’da iade ve değişim ile beden profili. Beden tabloları ve değişim talepleri Moda ve Beden uygulamasıyla çalışır.',
+    renkler: ['#1C1C1C', '#141414', '#A2402B', '#F6F3EF'], onizleme: '/giyim-demo', gerekli: ['moda'], onerilen: ['soru'] },
 ];
 const TEMA = (id) => HAVUZ.find((t) => t.id === id);
 export const yerelTema = (F) => (F && F['/tohumexpress-foto/ip-logo.webp'] ? 'pompa' : 'tohum');
@@ -59,6 +62,7 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export function markaDoldur(h, url, m = {}) {
   h = h.split(' | matbaa-alan.invalid').join(' | Firma Adı').split('matbaa-alan.invalid').join(url.host);
   if (h.includes('petshop-alan.invalid')) h = h.split(' | petshop-alan.invalid').join(' | Firma Adı').split('petshop-alan.invalid').join(url.host);
+  if (h.includes('giyim-alan.invalid')) h = h.split(' | giyim-alan.invalid').join(' | Firma Adı').split('giyim-alan.invalid').join(url.host);
   const ad = String(m.ad || m.magaza_adi || '').trim().slice(0, 60);
   if (ad) h = h.split('Firma Adı').join(esc(ad));
   if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo(?: psLogo)?"><b data-marka>[^<]*<\/b><i>LOGO<\/i><\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
@@ -123,7 +127,7 @@ const DEMO = '/matbaa-demo', AD_YER_DEMO = 'Firma Adı';
 const DEMO_SAYFA = { '': 'ana-sayfa', kategori: 'kategori', sepet: 'sepet', odeme: 'odeme', hesabim: 'hesabim', giris: 'giris', iletisim: 'iletisim', hakkimizda: 'hakkimizda',
   blog: 'blog', 'teslimat-ve-iade': 'teslimat-ve-iade', 'mesafeli-satis-sozlesmesi': 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi': 'gizlilik-politikasi',
   'on-bilgilendirme-formu': 'on-bilgilendirme-formu', 'teklif-iste': 'hakkimizda', urun: 'urun' };
-const demoJs = (D) => `(function(){var D='${D}';
+export const demoJs = (D) => `(function(){var D='${D}';
 var ic=function(h){try{var u=new URL(h,location.href);if(u.origin!==location.origin)return null;var p=u.pathname;if(p===D||p.indexOf(D+'/')===0||/^\\/(g|api|tohumexpress-foto|urunbul)\\//.test(p)||/\\.(js|css|png|webp|jpg|svg|json|xml|txt|ico)$/.test(p))return null;return D+(p==='/'?'':p)+u.search+u.hash}catch(e){return null}};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;var y=ic(a.getAttribute('href'));if(y){e.preventDefault();location.href=y}},true);
 document.addEventListener('submit',function(e){var f=e.target,m=(f.getAttribute('method')||'get').toLowerCase();if(m!=='get'){e.preventDefault();if(!f.querySelector('.mtDemoUy')){var n=document.createElement('div');n.className='mtDemoUy';n.textContent='Demo — form gönderilmez.';f.appendChild(n)}return}var y=ic(f.getAttribute('action')||location.pathname);if(y){e.preventDefault();var q=new URLSearchParams(new FormData(f)).toString();location.href=y.split('?')[0]+(q?'?'+q:'')}},true);
@@ -139,14 +143,14 @@ const DEMO_CSS = '.mtDemoBant{position:sticky;top:0;z-index:60;background:#FF6B4
   + 'main>.mtDemoUy:first-child{max-width:none;margin:16px 0 14px}.card .pr .mtOr{display:none!important}'
   + '#waBtn,.ship,#ship{display:none!important}';
 // demo içindeki bağlantılar /matbaa-demo altında kalır (varlık, /g/ ve /api/ yolları olduğu gibi)
-function demoYol(h, D = DEMO) {
+export function demoYol(h, D = DEMO) {
   return h.replace(new RegExp('href="\\/(?!' + D.slice(1) + '|g\\/|api\\/|tohumexpress-foto\\/|urunbul\\/|tv-|[A-Za-z0-9_.-]+\\.(?:js|css|png|webp|jpg|svg|json|xml|txt|ico)")', 'g'), 'href="' + D + '/')
     .replace(/href="tohumexpress-urun\.html\?u=/g, 'href="' + D + '/urun?u=').replace(/href="tohumexpress-ana-sayfa\.html"/g, 'href="' + D + '"').replace(/href="tohumexpress-([a-z-]+)\.html/g, 'href="' + D + '/$1')
     .replace(/(['"`])\/(kategori|sepet|odeme|hesabim|giris|iletisim|hakkimizda|blog|teklif-iste)(?=[?'"`#\/])/g, '$1' + D + '/$2')
     .replace(/location\.pathname/g, '__dp');
 }
 // demoda sitenin gerçek iletişim ve unvan bilgileri yerine yer tutucular
-function demoIletisim(h) {
+export function demoIletisim(h) {
   const R = [[/Hastürk Gübre San(?:ayi)?\.? ve Tic(?:aret)?\.? Ltd\.? Şti\./g, '[Firma unvanı]'], [/Hastürk Gübre Sanayi Ticaret Limited Şirketi/g, '[Firma unvanı]'], [/HasTürk Gübre/g, '[Firma unvanı]'],
     [/Kızılcaali Mah(?:\.|allesi),? Karakoçan Çıkmazı Sk\. No:7\/1,? (?:34540 )?Çatalca \/ İstanbul/g, '[Adres]'], [/Kızılcaali Mah\., Karakoçan Çıkmazı Sk\. No:7\/1/g, '[Adres]'],
     [/info@hasturkgubre\.com\.tr/g, '[E-posta]'], [/0505 118 29 29/g, '[Telefon]'], [/(?:https:\/\/)?wa\.me\/905051182929[^"']*/g, '#'], [/tel:\+?9?0?5051182929/g, '#'], [/mailto:\[E-posta\]/g, '#']];

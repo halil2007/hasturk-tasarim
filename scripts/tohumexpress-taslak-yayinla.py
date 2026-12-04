@@ -913,11 +913,17 @@ def _petshop():  # Tema havuzu: Pet Shop şablon seti (/~petshop/…)
     sp = _iu.spec_from_file_location('petshop_sablon', os.path.join(KOK, 'scripts', 'petshop-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
+def _giyim():  # Tema havuzu: Giyim şablon seti (/~giyim/…)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('giyim_sablon', os.path.join(KOK, 'scripts', 'giyim-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def worker_kodu():
     U = urunler()
     F = dosyalar()
     F.update(_matbaa())
     F.update(_petshop())
+    F.update(_giyim())
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',

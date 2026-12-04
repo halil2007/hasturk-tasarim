@@ -26,6 +26,16 @@ export const RENK_TEMALAR = {
       { id: 'kahve', ad: 'Kahve ve kiremit', r: { ana: '#6b4423', vurgu: '#c0492f', koyu: '#2e1f14', zemin: '#faf7f2', dugme: '#ffffff' } },
     ],
   },
+  giyim: {
+    varsayilan: { ana: '#1c1c1c', vurgu: '#a2402b', koyu: '#141414', zemin: '#f6f3ef', dugme: '#ffffff' },
+    paletler: [
+      { id: 'siyah', ad: 'Siyah ve kiremit', r: { ana: '#1c1c1c', vurgu: '#a2402b', koyu: '#141414', zemin: '#f6f3ef', dugme: '#ffffff' } },
+      { id: 'lacivert', ad: 'Lacivert ve bakır', r: { ana: '#1f2a44', vurgu: '#a65a2e', koyu: '#141b2d', zemin: '#f5f4f1', dugme: '#ffffff' } },
+      { id: 'zeytin', ad: 'Zeytin ve hardal', r: { ana: '#3d4630', vurgu: '#9a6a12', koyu: '#22281a', zemin: '#f6f4ee', dugme: '#ffffff' } },
+      { id: 'bordo', ad: 'Bordo ve pudra', r: { ana: '#5e1f2b', vurgu: '#b25c66', koyu: '#2e0f15', zemin: '#faf4f2', dugme: '#ffffff' } },
+      { id: 'kahve', ad: 'Kum ve kahve', r: { ana: '#4f3d2f', vurgu: '#9c4a2f', koyu: '#2b2119', zemin: '#f7f2ea', dugme: '#ffffff' } },
+    ],
+  },
 };
 export const renkTemaVar = (id) => !!RENK_TEMALAR[id];
 const KEY = (id) => 'tema-renk:' + id;

@@ -31,6 +31,20 @@ TEMALAR = {
         'vars': {'--o-l': '#FFB08F', '--g-ac': '#E8EEF7', '--g-ddd': '#0F2140', '--g-t1': '#C9D8EE', '--g-t2': '#F3F7FC', '--g-t3': '#DCE8F7',
                  '--ps-z2': '#F2F4F7', '--ps-z1': '#FAFBFC', '--ps-dm': '#fff'},
     },
+    'giyim': {  # Giyim teması (scripts/giyim-sablon.py): antrasit, kiremit, sıcak kırık beyaz
+        'hex': {
+            '#1C1C1C': '--g', '#0F0F0F': '--g-d', '#141414': '--g-dd', '#F1EEEA': '--g-s',
+            '#A2402B': '--o', '#84321F': '--o-d', '#F8EDE9': '--o-s', '#D9A090': '--o-l',
+            '#F6F3EF': '--cream', '#ECE7E1': '--sand', '#1F1D1B': '--ink',
+            '#EEEAE4': '--g-ac', '#0A0A0A': '--g-ddd', '#D8D3CC': '--g-t1', '#FAF8F5': '--g-t2', '#E4DFD8': '--g-t3',
+            '#F3F1EE': '--ps-z2', '#FBFAF8': '--ps-z1',
+        },
+        'rgba': {(20, 20, 20): '--g-dd', (28, 28, 28): '--g', (162, 64, 43): '--o'},
+        'dugme': ('--g', '--g-d', '--o', '--o-d', '--g-dd'),
+        'dugme_var': '--ps-dm',
+        'vars': {'--o-l': '#D9A090', '--g-ac': '#EEEAE4', '--g-ddd': '#0A0A0A', '--g-t1': '#D8D3CC', '--g-t2': '#FAF8F5', '--g-t3': '#E4DFD8',
+                 '--ps-z2': '#F3F1EE', '--ps-z1': '#FBFAF8', '--ps-dm': '#fff'},
+    },
 }
 
 _KORU = re.compile(r'--[\w-]+\s*:[^;{}]*|var\(\s*--[\w-]+\s*,[^()]*\)')  # tanımlar ve var() yedekleri

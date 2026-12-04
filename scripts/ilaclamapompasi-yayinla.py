@@ -426,10 +426,16 @@ def _petshop():  # Tema havuzu: Pet Shop şablon seti (/~petshop/…)
     sp = _iu.spec_from_file_location('petshop_sablon', os.path.join(KOK, 'scripts', 'petshop-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
+def _giyim():  # Tema havuzu: Giyim şablon seti (/~giyim/…)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('giyim_sablon', os.path.join(KOK, 'scripts', 'giyim-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def worker_kodu(src):
     F = dosyalar()
     F.update(_matbaa())
     F.update(_petshop())
+    F.update(_giyim())
     KM = json.load(open(os.path.join(V, 'kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'kategori-metin.json')) else {}
     AM = json.load(open(os.path.join(V, 'alt-kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'alt-kategori-metin.json')) else {}
     yor = json.load(open(os.path.join(V, 'yorumlar.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'yorumlar.json')) else {}
