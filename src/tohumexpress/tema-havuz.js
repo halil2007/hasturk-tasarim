@@ -34,6 +34,10 @@ export const HAVUZ = [
   { id: 'market', ad: 'Market', etiket: 'Gıda, temizlik ve günlük ihtiyaç', yeni: true,
     aciklama: 'Online market ve şarküteriler için: reyonlara göre kalıcı kategori menüsü, yoğun ürün ızgarası ve kartta +/− ile sepete ekleme, kg/L birim fiyatı ve 0,5 kg adımlı tartılı satış, teslimat günü ve saat aralığı seçimi, minimum sepet tutarı, "ürün yoksa" tercihi, ürün türüne göre besin değerleri, içindekiler ve alerjen ya da kullanım ve uyarı bilgisi.',
     renkler: ['#0E7C66', '#123B33', '#E5532D', '#F5F7F6'], onizleme: '/market-demo', gerekli: [], onerilen: ['adet'] },
+  // Satış değil talep toplama: sepet, ödeme ve fiyat yok; makine sayfaları teklif formuna götürür (POST /api/talep → Siparişler › Kiralama talepleri)
+  { id: 'platform', ad: 'İş Makinesi Kiralama', etiket: 'Platform ve iş makinesi kiralama', yeni: true,
+    aciklama: 'Makaslı platform ve iş makinesi kiralayan firmalar için: fiyat ve sepet yerine teklif formu. Makine gruplarına göre liste, çalışma yüksekliği ve güç kaynağı filtreleri, teknik özellik tablolu makine sayfaları, günlük/haftalık/aylık/proje bazlı kiralama seçimiyle teklif formu; gelen talepler Siparişler › Kiralama talepleri ekranında.',
+    renkler: ['#0D2B6B', '#081A40', '#F5B301', '#F4F6FA'], onizleme: '/platform-demo', gerekli: ['kiralama'], onerilen: [] }, // tema etkinleşince Kiralama ve teklif uygulaması açılır
 ];
 const TEMA = (id) => HAVUZ.find((t) => t.id === id);
 export const yerelTema = (F) => (F && F['/tohumexpress-foto/ip-logo.webp'] ? 'pompa' : 'tohum');
@@ -70,8 +74,10 @@ export function markaDoldur(h, url, m = {}) {
   if (h.includes('petshop-alan.invalid')) h = h.split(' | petshop-alan.invalid').join(' | Firma Adı').split('petshop-alan.invalid').join(url.host);
   if (h.includes('giyim-alan.invalid')) h = h.split(' | giyim-alan.invalid').join(' | Firma Adı').split('giyim-alan.invalid').join(url.host);
   if (h.includes('market-alan.invalid')) h = h.split(' | market-alan.invalid').join(' | Firma Adı').split('market-alan.invalid').join(url.host);
+  if (h.includes('platform-alan.invalid')) h = h.split('platform-alan.invalid').join(url.host);
   const ad = String(m.ad || m.magaza_adi || '').trim().slice(0, 60);
   if (ad) h = h.split('Firma Adı').join(esc(ad));
+  if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<img class="plLogoImg" src="[^"]*"/g, () => '<img class="plLogoImg" src="' + esc(m.logo) + '"'); // İş Makinesi Kiralama teması: görsel logo
   if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo(?: psLogo| mkLogo)?">(?:<i class="mkLogo-i"><svg[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg><\/i>)?<b data-marka>[^<]*<\/b>(?:<i>LOGO<\/i>)?<\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
   return h;
 }

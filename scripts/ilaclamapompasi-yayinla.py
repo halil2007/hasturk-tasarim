@@ -431,6 +431,11 @@ def _giyim():  # Tema havuzu: Giyim şablon seti (/~giyim/…)
     sp = _iu.spec_from_file_location('giyim_sablon', os.path.join(KOK, 'scripts', 'giyim-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
+def _platform():  # Tema havuzu: İş Makinesi Kiralama şablon seti (/~platform/…; talep toplama, sepet/ödeme yok)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('platform_sablon', os.path.join(KOK, 'scripts', 'platform-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def _market():  # Tema havuzu: Market şablon seti (/~market/…)
     import importlib.util as _iu
     sp = _iu.spec_from_file_location('market_sablon', os.path.join(KOK, 'scripts', 'market-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
@@ -439,7 +444,7 @@ def _market():  # Tema havuzu: Market şablon seti (/~market/…)
 def worker_kodu(src, kv=None):
     F = dosyalar(); taban = set(F)
     T = {}
-    for fn in (_matbaa, _petshop, _giyim, _market): T.update(fn())
+    for fn in (_matbaa, _petshop, _giyim, _market, _platform): T.update(fn())
     F.update(T)
     TE.tema_gorsel_ayir(F, T, taban, kv)  # tema demolarının görselleri sitenin KV'sine (bkz. tohumexpress-taslak-yayinla.py)
     KM = json.load(open(os.path.join(V, 'kategori-metin.json'), encoding='utf-8')) if os.path.exists(os.path.join(V, 'kategori-metin.json')) else {}

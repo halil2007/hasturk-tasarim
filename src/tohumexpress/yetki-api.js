@@ -54,6 +54,7 @@ export function gerekenIzin(yol, yontem) {
   if (/^\/quotes\/\d+$/.test(yol) && yontem === 'DELETE') return 'ana';
   if (/^\/quotes\/\d+\/send$/.test(yol)) return 'ana'; // teklif gönderimi imzalı kabul bağlantısını e-postalar: yalnız yönetici // teklif silme (dosyalarıyla, geri alınamaz) yalnız yönetici
   if (yol === '/quotes' || yol.startsWith('/quotes/')) return yontem === 'GET' ? 'orders:read' : 'orders:write'; // Siparişler › Fiyat teklifleri
+  if (yol === '/rental-requests' || yol.startsWith('/rental-requests/')) return yontem === 'GET' ? 'orders:read' : yontem === 'DELETE' ? 'ana' : 'orders:write'; // Siparişler › Teklif talepleri (Kiralama ve teklif uygulaması; silme yalnız yönetici, ayarlar /apps/rental: ana)
   if (yol.startsWith('/digital/orders')) return 'ana'; // teslim edilmiş kodlar ve indirme bağlantıları
   if (/^\/(product-definitions|suppliers|purchases|stock-counts|catalog-items|catalog-links|personalizations|warehouses|transfers|digital)(\/|$)/.test(yol)) return yontem === 'GET' ? 'products:read' : 'ana';
   if (/^\/(segments|marketing|popups|reports|gift-cards|order-drafts|order-tags)(\/|$)/.test(yol)) return yontem === 'GET' || yol === '/segments/preview' ? 'orders:read' : 'ana';

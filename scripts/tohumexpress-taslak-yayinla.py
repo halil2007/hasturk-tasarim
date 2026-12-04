@@ -934,18 +934,23 @@ def _giyim():  # Tema havuzu: Giyim şablon seti (/~giyim/…)
     sp = _iu.spec_from_file_location('giyim_sablon', os.path.join(KOK, 'scripts', 'giyim-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
+def _platform():  # Tema havuzu: İş Makinesi Kiralama şablon seti (/~platform/…; talep toplama, sepet/ödeme yok)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('platform_sablon', os.path.join(KOK, 'scripts', 'platform-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def _market():  # Tema havuzu: Market şablon seti (/~market/…)
     import importlib.util as _iu
     sp = _iu.spec_from_file_location('market_sablon', os.path.join(KOK, 'scripts', 'market-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
-# Tema demolarının (matbaa, petshop, giyim, market) ikili görselleri Worker paketine gömülmez: yayın sırasında sitenin KV'sine
+# Tema demolarının (matbaa, petshop, giyim, market, platform) ikili görselleri Worker paketine gömülmez: yayın sırasında sitenin KV'sine
 # 'tema-gorsel:<sha>' anahtarıyla yazılır (Cloudflare REST bulk API); paket 10 MB gzip sınırına sayılmaz. F'de yerine
 # [tür, 2, '<sha>'] işareti kalır: F[yol] varlık denetimleri aynı çalışır, worker içeriği env.SIPARIS'ten verir.
 # (Workers Static Assets denendi; yükleme oturumu bu ortamın vekil sunucusundan geçemiyor.)
 def tema_dosyalari():
     T = {}
-    for fn in (_matbaa, _petshop, _giyim, _market): T.update(fn())
+    for fn in (_matbaa, _petshop, _giyim, _market, _platform): T.update(fn())
     return T
 def tema_gorsel_ayir(F, T, taban, kv):
     if kv is None: return 0, 0

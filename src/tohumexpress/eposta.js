@@ -26,6 +26,7 @@ export const OLAYLAR = {
   tedarikci_siparis: 'Dropshipping: tedarikçiye yeni sipariş ve günlük bekleyen siparişler e-postası',
   stok_tahmin: 'Stok tahmini özeti: tükenmek üzere olanlar ve önerilen sipariş adetleri (Uygulamalar › Stok tahmini)',
   iletisim: 'İletişim formu mesajında bildirim adresine e-posta',
+  kiralama_talep: 'Teklif talebinde bildirim adresine e-posta (Uygulamalar › Kiralama ve teklif)',
   hosgeldin: 'Üye olan müşteriye hoş geldin e-postası',
   puan: 'Müşteriye "Mağaza puanı kazandınız" e-postası (yorum ödülü)',
   kupon: 'Teslimattan sonra müşteriye özel indirim kuponu e-postası',
@@ -282,6 +283,14 @@ ${dugme(SITE + '/yonetim', 'Panelde aç')}`;
 <p style="margin:0;font-size:13px;color:#66725f">Bu e-postayı yanıtladığınızda yanıtınız doğrudan müşteriye gider.</p>${dugme(SITE + '/yonetim', 'Panelde aç')}`;
     return { konu: `İletişim formu: ${m.konu || 'Yeni mesaj'} · ${m.ad} ${m.soyad}`, html: kabuk('İletişim formu', govde), yanit: m.eposta };
   },
+  kiralama_talep(x) {
+    const sat = (a, b) => (b ? `<tr><td style="padding:6px 12px 6px 0;color:#66725f;white-space:nowrap;vertical-align:top">${a}</td><td style="padding:6px 0;font-weight:bold">${esc(b)}</td></tr>` : '');
+    const sure = { gunluk: 'Günlük', haftalik: 'Haftalık', aylik: 'Aylık', proje: 'Proje bazlı' }[x.sure] || '', op = { operatorlu: 'Operatörlü', operatorsuz: 'Operatörsüz' }[x.operator] || 'Fark etmez';
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Yeni teklif talebi: ${esc(x.no)}</h1>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14.5px;margin:0 0 14px">${sat('Ürün', x.makine_ad)}${sat('Süre', sure)}${sat('Başlangıç', x.baslangic)}${sat('Teslim yeri', [x.il, x.ilce].filter(Boolean).join(' / '))}${x.operator ? sat('Operatör', op) : ''}${sat('Ad soyad', x.ad)}${sat('Firma', x.firma)}${sat('Telefon', x.tel)}${sat('E-posta', x.eposta)}</table>
+${x.not ? `<div style="background:#f7f8f4;border-radius:10px;padding:14px 16px;margin:0 0 16px;white-space:pre-wrap;font-size:14.5px">${esc(x.not)}</div>` : ''}${dugme(SITE + '/yonetim#kiralama-talepleri', 'Panelde aç')}`;
+    return { konu: `Teklif talebi ${x.no}: ${x.makine_ad} · ${x.ad}`, html: kabuk('Teklif talebi', govde), yanit: x.eposta || undefined };
+  },
   ekim(u) {
     const tablo = (L) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e6eadf;font-size:14px">${L.map((x) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e6eadf"><a href="https://tohumexpress.com/${esc(x.slug)}" style="color:#1f6b3a;font-weight:bold;text-decoration:none">${esc(x.ad)}</a><br><span style="color:#3b4a3c">${esc(x.is)}${x.not ? ' · ' + esc(x.not) : ''}</span><br><span style="color:#66725f">${[x.derinlik && 'Ekim derinliği ' + x.derinlik, x.cimlenme && 'çimlenme ' + x.cimlenme].filter(Boolean).map(esc).join(' · ')}</span></td></tr>`).join('')}</table>`;
     const ad = (u.ad || '').split(' ')[0];
@@ -396,7 +405,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = ['yeni_siparis', 'iletisim', 'dusuk_stok', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = tur === 'kiralama_talep' && veri && ePostaMi(veri._kime) ? veri._kime : ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
