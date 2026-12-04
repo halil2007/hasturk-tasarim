@@ -5,7 +5,8 @@ import { createHash, createHmac, createCipheriv, createDecipheriv } from 'node:c
 import sp, { hashKeyUret, hashKeyCoz, hashKeyV2 } from '../../src/tohumexpress/odeme/sipay.js';
 import { ctxOlustur } from './_sahte.mjs';
 
-const A = { test: true, merchant_key: '$2y$10$ORNEKMERCHANTKEY', app_id: 'ornek-app-id', app_secret: 'ornek-app-secret', webhook_anahtari: 'satis' };
+// A: v2 açıkça seçili (resmî SDK v2 vektörleri); A1: v1. Varsayılan (hash_surumu boş) artık v1'dir (denetim: link sonuçları v1 döner).
+const A = { test: true, merchant_key: '$2y$10$ORNEKMERCHANTKEY', app_id: 'ornek-app-id', app_secret: 'ornek-app-secret', webhook_anahtari: 'satis', hash_surumu: 'v2' };
 const A1 = { ...A, hash_surumu: 'v1' };
 const v2 = (parcalar, secret = A.app_secret) => createHmac('sha256', secret).update(parcalar.join('|')).digest('hex');
 
@@ -41,12 +42,12 @@ const isleyici = (durum) => (k) => {
   if (k.url.endsWith('/api/refund')) return { govde: { status_code: 100, ref_no: 'R1' } };
 };
 
-test('baslat: Bearer token, tek çekim, fatura JSON', async () => {
+test('baslat: token öneksiz (resmî SDK: Authorization: <token>), tek çekim, fatura JSON', async () => {
   const { ctx, istekler } = ctxOlustur(isleyici());
   const r = await sp.baslat(ctx, A, { islemNo: 'S100', tutar: 150.5, donus: 'https://ornek.com/odeme/sonuc', musteri: { ad: 'Ali Veli Kaya', eposta: 'a@ornek.com', tel: '0532 000 00 00' }, sepet: [{ ad: 'Tohum', adet: 1, fiyat: 150.5 }] });
   assert.equal(r.tip, 'yonlendir');
   const i = istekler[1];
-  assert.equal(i.basliklar.Authorization, 'Bearer TKN');
+  assert.equal(i.basliklar.Authorization, 'TKN');
   assert.equal(i.govde.currency_code, 'TRY'); assert.equal(i.govde.max_installment, undefined); assert.equal(i.govde.hash_key, undefined);
   const f = JSON.parse(i.govde.invoice); assert.equal(f.total, '150.50'); assert.equal(f.invoice_id, 'S100'); assert.equal(f.return_url, 'https://ornek.com/odeme/sonuc');
   assert.equal(f.max_installment, 1); assert.equal(f.sale_web_hook_key, 'satis');
@@ -106,11 +107,12 @@ test('bildirim v2: HMAC(status|total|invoice_id|order_id|currency_code); alan de
 
 test('iade: hash amount|invoice_id|merchant_key (v2 ve v1)', async () => {
   let { ctx, istekler } = ctxOlustur(isleyici());
+  const iadeIstegi = () => istekler.find((i) => i.url.endsWith('/api/refund'));
   assert.equal((await sp.iade(ctx, A, { islemNo: 'S100', tutar: 20 })).ok, true);
-  assert.equal(istekler[1].govde.hash_key, v2(['20.00', 'S100', A.merchant_key])); assert.equal(istekler[1].govde.amount, '20.00');
+  assert.equal(iadeIstegi().govde.hash_key, v2(['20.00', 'S100', A.merchant_key])); assert.equal(iadeIstegi().govde.amount, '20.00');
   ({ ctx, istekler } = ctxOlustur(isleyici()));
   assert.equal((await sp.iade(ctx, A1, { islemNo: 'S100', tutar: 20 })).ok, true);
-  assert.deepEqual(await hashKeyCoz(istekler[1].govde.hash_key, A.app_secret), ['20.00', 'S100', A.merchant_key]);
+  assert.deepEqual(await hashKeyCoz(iadeIstegi().govde.hash_key, A.app_secret), ['20.00', 'S100', A.merchant_key]);
 });
 test('aciklama lisans notunu içerir', () => { assert.match(sp.aciklama, /kısmi durdurma/); assert.match(sp.aciklama, /yürütmesini durdurdu/); });
 

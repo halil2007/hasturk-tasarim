@@ -44,7 +44,7 @@ test('sonuc: QNB Pay adresine checkstatus, v1 hash; tutar ve fatura no kontrolü
   let { ctx, istekler } = ctxOlustur(isleyici());
   const r = await qp.sonuc(ctx, A, { islemNo: 'Q100', tutar: 99.9, govde: { payment_status: '1', invoice_id: 'Q100' } });
   assert.equal(r.durum, 'odendi');
-  assert.equal(istekler[1].url, 'https://test.qnbpay.com.tr/ccpayment/api/checkstatus'); assert.equal(istekler[1].basliklar.Authorization, 'Bearer TKN');
+  assert.equal(istekler[1].url, 'https://test.qnbpay.com.tr/ccpayment/api/checkstatus'); assert.equal(istekler[1].basliklar.Authorization, 'TKN');
   assert.deepEqual(await hashKeyCoz(istekler[1].govde.hash_key, A.app_secret), ['Q100', A.merchant_key]);
   ({ ctx } = ctxOlustur(isleyici({ transaction_amount: '9.99' })));
   assert.equal((await qp.sonuc(ctx, A, { islemNo: 'Q100', tutar: 99.9, govde: {} })).durum, 'kontrol');

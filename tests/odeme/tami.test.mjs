@@ -42,9 +42,16 @@ test('baslat: ortak sayfa token isteği, imzasız gövde, başlıklar, portal ad
   const r = await TAMI.baslat({ fetch: f }, A, { islemNo: '1051234TABC', tutar: 1234.5, donus: 'https://site.test/odeme/sonuc?n=1051234TABC', musteri: { ad: 'Ali Veli', tel: '0500 111 22 33' }, taksit: 0 });
   assert.deepEqual(r, { tip: 'yonlendir', url: 'https://sandbox-portal.tami.com.tr/hostedPaymentPage?token=tok-123' });
   const o = f.cagrilar[0].opts, g = govdeJson(o);
-  assert.deepEqual(g, { amount: 1234.5, orderId: '1051234TABC', successCallbackUrl: 'https://site.test/odeme/sonuc?n=1051234TABC', failCallbackUrl: 'https://site.test/odeme/sonuc?n=1051234TABC&d=f', mobilePhoneNumber: '905001112233' });
+  assert.deepEqual(g, { amount: '1234.50', orderId: '1051234TABC', successCallbackUrl: 'https://site.test/odeme/sonuc?n=1051234TABC', failCallbackUrl: 'https://site.test/odeme/sonuc?n=1051234TABC&d=f', mobilePhoneNumber: '905001112233' });
   assert.equal(baslik(o, 'PG-Api-Version'), 'v3'); assert.equal(baslik(o, 'PG-Auth-Token'), await yetkiBasligi(A));
   assert.ok(!JSON.stringify(g).includes(A.secret_key) && !JSON.stringify(g).includes(K), 'gizli anahtar gövdede yok');
+});
+
+test('baslat: imzasız token isteği imza hatası/4xx alırsa bir kez imzalı (securityHash) tekrarlanır', async () => {
+  let n = 0; const f = sahteFetch([{ eslesir: (u) => u.endsWith('/hosted/create-one-time-hosted-token'), yanit: () => (++n === 1 ? { durum: 400, govde: { success: false, errorCode: '9001', errorMessage: 'securityHash gecersiz' } } : { govde: { oneTimeToken: 'tok-2' } }) }]);
+  const r = await TAMI.baslat({ fetch: f }, A, { islemNo: 'X1', tutar: 10, donus: 'https://s.test/odeme/donus/tami/X1', musteri: { tel: '05001112233' } });
+  assert.match(r.url, /token=tok-2$/); assert.equal(f.cagrilar.length, 2);
+  assert.equal(govdeJson(f.cagrilar[0].opts).securityHash, undefined); assert.ok(govdeJson(f.cagrilar[1].opts).securityHash, 'ikinci istek imzalı');
 });
 
 test('baslat: cep telefonu yoksa başlatmaz (yedeğe geçilsin)', async () => {
@@ -56,7 +63,7 @@ test('sonuc: sorgu SUCCESS + tutar tutuyor → ödendi; sorgu isteği JWS imzal�
   const r = await TAMI.sonuc({ fetch: f }, A, { islemNo: '1051234TABC', tutar: 1234.5, govde: {}, sorgu: sorgu({ n: '1051234TABC' }) });
   assert.equal(r.durum, 'odendi'); assert.equal(r.ref, '522104300000'); assert.equal(r.onay, '123456'); assert.equal(r.dogrulama, 'sorgu');
   const g = govdeJson(f.cagrilar[0].opts);
-  assert.equal(g.orderId, '1051234TABC'); assert.equal(g.securityHash, await guvenlikOzeti(A, JSON.stringify({ orderId: '1051234TABC' })));
+  assert.equal(g.orderId, '1051234TABC'); assert.equal(g.isTransactionDetail, true); assert.equal(g.securityHash, await guvenlikOzeti(A, JSON.stringify({ orderId: '1051234TABC', isTransactionDetail: true })));
 });
 
 test('sonuc: yanlış tutar ödendi sayılmaz (kontrol)', async () => {
@@ -71,7 +78,8 @@ test('sonuc: tarayıcıdan "başarılı" ve sahte hashedData gelse de sorgu baş
 });
 
 test('sonuc: başka siparişin sorgu yanıtı reddedilir; taksitli ödeme kontrol; iade edilmiş sipariş kontrol', async () => {
-  assert.equal((await TAMI.sonuc({ fetch: sorguFetch(SORGU_OK({ orderId: 'BASKA' })) }, A, { islemNo: '1051234TABC', tutar: 1234.5, sorgu: sorgu({}) })).durum, 'red');
+  assert.equal((await TAMI.sonuc({ fetch: sorguFetch(SORGU_OK({ orderId: 'BASKA' })) }, A, { islemNo: '1051234TABC', tutar: 1234.5, sorgu: sorgu({}) })).durum, 'kontrol', 'K-17: uyuşmazlık kontrol');
+  assert.equal((await TAMI.sonuc({ fetch: sorguFetch(SORGU_OK({ orderId: '1051234tabc' })) }, A, { islemNo: '1051234TABC', tutar: 1234.5, sorgu: sorgu({}) })).durum, 'odendi', 'büyük/küçük harf duyarsız');
   assert.equal((await TAMI.sonuc({ fetch: sorguFetch(SORGU_OK({ installmentCount: 3 })) }, A, { islemNo: '1051234TABC', tutar: 1234.5, sorgu: sorgu({}) })).durum, 'kontrol');
   assert.equal((await TAMI.sonuc({ fetch: sorguFetch(SORGU_OK({ orderStatus: 'REFUNDED' })) }, A, { islemNo: '1051234TABC', tutar: 1234.5, sorgu: sorgu({}) })).durum, 'kontrol');
 });
@@ -86,7 +94,7 @@ test('iade / iptal: /payment/reverse gövdeleri', async () => {
   assert.equal((await TAMI.iade({ fetch: f }, A, { islemNo: '1051234TABC', tutar: 100.456 })).ok, true);
   assert.equal((await TAMI.iptal({ fetch: f }, A, { islemNo: '1051234TABC' })).ok, true);
   const g1 = govdeJson(f.cagrilar[0].opts), g2 = govdeJson(f.cagrilar[1].opts);
-  assert.equal(g1.amount, 100.46); assert.equal(g1.orderId, '1051234TABC'); assert.ok(g1.securityHash);
+  assert.equal(g1.amount, '100.46'); assert.equal(g1.orderId, '1051234TABC'); assert.ok(g1.securityHash);
   assert.equal(g2.amount, undefined);
 });
 

@@ -57,14 +57,24 @@ test('sonuc: imzalı 00 + sorgu (durum 1, tutar kuruş eşit) → odendi', async
   assert.equal(r.durum, 'odendi'); assert.equal(r.ref, 'TX1');
   assert.match(istekler[0].url, /\/inquiry$/); assert.equal(istekler[0].govde.orderId, 'S100');
 });
-test('sonuc: sahte imza → red (sorguya gitmez)', async () => {
-  const { ctx, istekler } = ctxOlustur(sorguYanit());
+// K-17: imzası tutmayan dönüş yok sayılır, karar sorguda (ödenmemiş → red, ödenmiş → odendi 'sorgu'); başka siparişin imzalı dönüşü kontrol
+test('sonuc: sahte imzalı dönüş yok sayılır; sorgu ödenmemiş → red, sorgu ödenmiş → odendi (dogrulama: sorgu)', async () => {
   const g = await donus(); g.Hash = 'AAAA' + g.Hash.slice(4);
-  assert.equal((await ts.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: g })).durum, 'red'); assert.equal(istekler.length, 0);
+  let { ctx, istekler } = ctxOlustur(sorguYanit({ OrderStatus: 0 }));
+  assert.equal((await ts.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: g })).durum, 'red'); assert.equal(istekler.length, 1);
+  ({ ctx } = ctxOlustur(sorguYanit()));
+  const r = await ts.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: g }); assert.equal(r.durum, 'odendi'); assert.equal(r.dogrulama, 'sorgu');
 });
-test('sonuc: başka siparişin geçerli imzalı dönüşü → red', async () => {
+test('sonuc: başka siparişin geçerli imzalı dönüşü → kontrol (red değil)', async () => {
   const { ctx } = ctxOlustur(sorguYanit({ OrderId: 'S999' }));
-  assert.equal((await ts.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: await donus('S999') })).durum, 'red');
+  assert.equal((await ts.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: await donus('S999') })).durum, 'kontrol');
+});
+test('sonuc: sorgu taksiti (InstallmentCount) taşınır; iptal/iade Code 0 da başarı; ağ hatası belirsiz', async () => {
+  let { ctx } = ctxOlustur(sorguYanit({ InstallmentCount: 3 }));
+  assert.equal((await ts.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: await donus() })).taksit, 3);
+  ({ ctx } = ctxOlustur(() => ({ govde: { Code: 0, TransactionId: 'R2' } })));
+  assert.equal((await ts.iptal(ctx, A, { islemNo: 'S100' })).ok, true); assert.equal((await ts.iade(ctx, A, { islemNo: 'S100', tutar: 1 })).ok, true);
+  const b = await ts.iade({ fetch: async () => { throw new Error('ağ'); } }, A, { islemNo: 'S100', tutar: 1 }); assert.equal(b.ok, false); assert.equal(b.belirsiz, true);
 });
 test('sonuc: yanlış tutar → kontrol; sorguda başka sipariş → kontrol; tutar yok → kontrol', async () => {
   let { ctx } = ctxOlustur(sorguYanit({ Amount: 100 }));

@@ -15,14 +15,14 @@ test('bildirim imzası = base64(sha256(hamGövde + API şifresi))', async () => 
 const durum = (o = {}, p = {}) => ({ result: 'Success', paymentResult: 'Success', processInfo: { orderId: 'S100', totalAmountRequested: 150.5, totalAmountProcessed: 150.5, ...o },
   paymentList: [{ orderId: 'S100', systemTransId: 'ST1', currency: 'TRY', installmentCount: 1, fraudControlInfo: { fraudControlResult: 'RiskNotDetected', isAutoCancelled: false }, instrumentDetail: { card: { maskedCardNumber: '5890****0004' } }, ...p }] });
 
-test('baslat: MxS2S başlığı, tek çekim (useInstallment yok), NewCard + 3D zorunlu', async () => {
+test('baslat: MxS2S başlığı, tek çekim (useInstallment: false açıkça), NewCard + 3D zorunlu', async () => {
   const { ctx, istekler } = ctxOlustur(() => ({ govde: { result: 'Success', redirectURL: 'https://test.lidio.com/hosted/x', systemTransId: 'ST1' } }));
   const r = await ld.baslat(ctx, A, { islemNo: 'S100', tutar: 150.5, donus: 'https://ornek.com/odeme/sonuc', bildirim: 'https://ornek.com/odeme/bildirim/lidio', musteri: { ad: 'Ali Veli', eposta: 'a@ornek.com', tel: '05320000000' } });
   assert.equal(r.tip, 'yonlendir'); assert.equal(r.sakla.systemTransId, 'ST1');
   const i = istekler[0];
   assert.equal(i.url, 'https://test.lidio.com/api/StartHostedPaymentProcess');
   assert.equal(i.basliklar.Authorization, 'MxS2S ornek-anahtar'); assert.equal(i.basliklar.MerchantCode, 'ORNEK');
-  assert.equal(i.govde.paymentInstrumentInfo.card.useInstallment, undefined);
+  assert.equal(i.govde.paymentInstrumentInfo.card.useInstallment, false);
   assert.equal(i.govde.paymentInstrumentInfo.card.newCard.threeDSecureMode, 'Mandatory');
   assert.equal(i.govde.totalAmount, 150.5); assert.equal(i.govde.customerInfo.phone, '5320000000');
 });

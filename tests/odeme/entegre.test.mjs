@@ -20,10 +20,16 @@ const kurus = (n) => Math.round(n * 100);
 const SP = (ek = {}) => SIPARIS(NO, { musteri: { ad: 'Test Müşteri', eposta: 'musteri@example.com', tel: '05001112233' }, ...ek });
 
 // ---------- sahte ağ: global fetch, gövde ayrıştırılır, istekler kaydedilir ----------
+// Test modundaki sağlayıcı vitrinde sunulmaz (K-8); uçtan uca akış canlı ayarla (test: false) çalışır. Canlı adresler sahte ağda
+// test adreslerine eşlenir, böylece aşağıdaki sahte API'ler iki ortam için ortak kalır. Hiçbir gerçek ağ isteği yapılmaz.
+const CANLI_TEST = [['https://app.sipay.com.tr/ccpayment', 'https://provisioning.sipay.com.tr/ccpayment'], ['https://portal.qnbpay.com.tr/ccpayment', 'https://test.qnbpay.com.tr/ccpayment'],
+  ['https://service.moka.com/', 'https://service.refmokaunited.com/'], ['https://api.lidio.com/', 'https://test.lidio.com/api/'], ['https://entegrasyon.tosla.com/', 'https://prepentegrasyon.tosla.com/'],
+  ['https://paynkolay.nkolayislem.com.tr/', 'https://paynkolaytest.nkolayislem.com.tr/'], ['https://paymentapi.tami.com.tr/', 'https://sandbox-paymentapi.tami.com.tr/'], ['https://posservice.esnekpos.com/', 'https://posservicetest.esnekpos.com/']];
+const canliTest = (u) => { for (const [c, t] of CANLI_TEST) if (u.startsWith(c)) return t + u.slice(c.length); return u; };
 async function agIle(isle, fn) {
   const eski = globalThis.fetch, istekler = [];
   globalThis.fetch = async (u, o = {}) => {
-    u = String(u); let g = {}; const b = o.body;
+    u = canliTest(String(u)); let g = {}; const b = o.body;
     if (typeof FormData !== 'undefined' && b instanceof FormData) g = Object.fromEntries(b.entries());
     else if (typeof b === 'string') { try { g = JSON.parse(b); } catch (e) { g = Object.fromEntries(new URLSearchParams(b)); } }
     istekler.push({ u, g, o });
@@ -47,14 +53,14 @@ const ccp = (kok, yonlendir) => (u, g, D) => {
 const ccpBildirim = (A) => (id, ek = {}) => { const b = { status: '1', total: '1234.50', invoice_id: id, order_id: 'O-9', currency_code: 'TRY', ...ek }; b.hash_key = createHmac('sha256', A.app_secret).update([b.status, b.total, b.invoice_id, b.order_id, b.currency_code].join('|')).digest('hex'); return { govde: new URLSearchParams(b) }; };
 
 const AY = {
-  sipay: { aktif: true, test: true, merchant_key: '$2y$10$TESTMERCHANT', app_id: 'test-app', app_secret: 'test-secret', webhook_anahtari: 'satis', hash_surumu: '' },
-  qnbpay: { aktif: true, test: true, merchant_key: '$2y$10$TESTQNB', app_id: 'test-qnb-app', app_secret: 'test-qnb-secret' },
-  'moka-united': { aktif: true, test: true, bayi: '0000', kullanici: 'test-kullanici', sifre: 'test-sifre' },
-  lidio: { aktif: true, test: true, isyeri_kodu: 'TEST', api_key: 'MxS2S test-anahtar', api_sifre: 'test-api-sifre' },
-  tosla: { aktif: true, test: true, client_id: '1000000001', api_kullanici: 'TEST_API_USER', api_sifre: 'test-api-pass' },
-  paynkolay: { aktif: true, test: true, sx: 'SX-SATIS', secret: 'test-gizli', list_sx: 'SX-LISTE', iptal_sx: 'SX-IPTAL' },
-  tami: { aktif: true, test: true, merchant_id: '77001234', terminal_id: '84001234', secret_key: 'test-secret-key-0000', kid: 'kid-test', k: Buffer.from('test-imza-anahtari-0123456789abcdef0123456789abcdef').toString('base64url') },
-  esnekpos: { aktif: true, test: true, merchant: 'TEST1234', merchant_key: 'test-merchant-key-000' },
+  sipay: { aktif: true, test: false, merchant_key: '$2y$10$TESTMERCHANT', app_id: 'test-app', app_secret: 'test-secret', webhook_anahtari: 'satis', hash_surumu: '' },
+  qnbpay: { aktif: true, test: false, merchant_key: '$2y$10$TESTQNB', app_id: 'test-qnb-app', app_secret: 'test-qnb-secret' },
+  'moka-united': { aktif: true, test: false, bayi: '0000', kullanici: 'test-kullanici', sifre: 'test-sifre' },
+  lidio: { aktif: true, test: false, isyeri_kodu: 'TEST', api_key: 'MxS2S test-anahtar', api_sifre: 'test-api-sifre' },
+  tosla: { aktif: true, test: false, client_id: '1000000001', api_kullanici: 'TEST_API_USER', api_sifre: 'test-api-pass' },
+  paynkolay: { aktif: true, test: false, sx: 'SX-SATIS', secret: 'test-gizli', list_sx: 'SX-LISTE', iptal_sx: 'SX-IPTAL' },
+  tami: { aktif: true, test: false, merchant_id: '77001234', terminal_id: '84001234', secret_key: 'test-secret-key-0000', kid: 'kid-test', k: Buffer.from('test-imza-anahtari-0123456789abcdef0123456789abcdef').toString('base64url') },
+  esnekpos: { aktif: true, test: false, merchant: 'TEST1234', merchant_key: 'test-merchant-key-000' },
 };
 
 const P = {
@@ -68,7 +74,7 @@ const P = {
       if (u.endsWith('/DoDirectPaymentThreeD')) return D.mokaHata ? { ResultCode: 'PaymentDealer.Test.KartHatasi', ResultMessage: 'Kart ' + g.PaymentDealerRequest.CardNumber + ' geçersiz' } : { ResultCode: 'Success', Data: { Url: 'https://service.refmokaunited.com/3d?t=1', CodeForHash: 'ABCD-1' } };
       if (u.endsWith('/GetDealerPaymentTrxDetailList')) { const ok = D.mod === 'odendi' || D.mod === 'yanlis'; return { ResultCode: 'Success', Data: { PaymentDetail: { DealerPaymentId: 555, OtherTrxCode: g.PaymentDealerRequest.OtherTrxCode, PaymentStatus: ok ? 2 : 0, TrxStatus: ok ? 1 : 2, Amount: D.mod === 'yanlis' ? 1 : TUTAR, InstallmentNumber: 0, CardNumberFirstSix: '415565', CardNumberLastFour: '0000' } } }; }
       if (u.endsWith('/DoVoid')) return { ResultCode: 'Success', Data: { IsSuccessful: true } };
-      if (u.endsWith('/DoCreateRefundRequest')) return { ResultCode: 'Success', Data: { RefundRequestId: 42 } };
+      if (u.endsWith('/DoCreateRefundRequest')) return { ResultCode: 'Success', Data: { IsSuccessful: true, RefundRequestId: 42 } };
       return null;
     },
     donus: (id, D) => ({ yol: '?n=' + id, govde: { hashValue: sha256('ABCD-1' + (D.mod === 'red' ? 'F' : 'T')), resultCode: D.mod === 'red' ? 'EX' : '', resultMessage: D.mod === 'red' ? 'Red' : '', OtherTrxCode: id } }) },
@@ -98,6 +104,7 @@ const P = {
       if (!u.startsWith('https://paynkolaytest.nkolayislem.com.tr/Vpos/')) return null;
       if (u.endsWith('/v1/Payment')) return { BANK_REQUEST_MESSAGE: '<form id="f" method="post" action="https://acs.banka.test/3d"><input type="hidden" name="PaReq" value="abc"></form><script>document.getElementById("f").submit()</script>' };
       if (u.endsWith('/Payment/PaymentList')) { const ok = D.mod !== 'red'; return { responseCode: 2, LIST: [{ CLIENT_REFERENCE_CODE: g.clientRefCode, STATUS: ok ? 'SUCCESS' : 'FAILED', REFERENCE_CODE: 'REF1', AUTH_CODE: '123456', AMOUNT: '1234.50', TRANSACTION_DATE: '2026-12-03 10:00:00' }] }; }
+      if (u.endsWith('/v1/CompletePayment')) { D.pkTamam = g; return { RESPONSE_CODE: 2, AUTH_CODE: '123456', REFERENCE_CODE: g.referenceCode, CLIENT_REFERENCE_CODE: D.cr }; }
       if (u.endsWith('/v1/CancelRefundPayment')) { D.pkIade = g; return { responseCode: '2' }; }
       return null;
     },
@@ -188,7 +195,7 @@ for (const kod of Object.keys(P)) {
       assert.equal(o.odeme_durum, 'odendi', kod + ' ödendi'); assert.equal(o.durum, 'yeni'); assert.equal(o.odeme_bilgi.saglayici_kod, kod); assert.equal(o.odeme_bilgi.islem, id);
       assert.ok(h.includes('/odeme/sonuc?n=' + encodeURIComponent(id)));
       if (kod === 'moka-united') assert.equal(o.odeme_bilgi.dogrulama, 'sorgu+hash', 'saklanan codeForHash ile dönüş hash’i doğrulandı');
-      if (kod === 'paynkolay') assert.equal(o.odeme_bilgi.ref, 'REF1');
+      if (kod === 'paynkolay') { assert.equal(o.odeme_bilgi.ref, 'REF1'); assert.deepEqual(D.pkTamam, { sx: 'SX-SATIS', referenceCode: 'REF1' }, 'AUTO_COMPLETE yok → CompletePayment (sx + referenceCode)'); }
 
       // 4) tekrar: dönüş (ve varsa bildirim) çift işlemez
       const gecmis = o.gecmis.length;
@@ -246,12 +253,17 @@ test('Lidio bildirimi ham gövde + başlıkla: sahte/eksik imza 403, gövde değ
   });
 });
 
-test('Tosla ve Paynkolay: sahte dönüş imzası red (ödendi sayılmaz); Paynkolay imzalı yanlış tutar kontrol', async () => {
+// K-17: imzası tutmayan dönüş verisi yok sayılır; karar sunucu sorgusuyla. Sorgu ödenmemiş derse red, Paynkolay'da sorgu kaydı
+// varken imzasız dönüş "kontrol" olur (CompletePayment imzasız dönüşle çağrılmaz). Sahte imza hiçbir durumda ödetmez.
+test('Tosla ve Paynkolay: sahte dönüş imzası ödetmez; Tosla sorgu ödenmemiş → red, Paynkolay sorguda kayıt var → kontrol', async () => {
   for (const kod of ['tosla', 'paynkolay']) {
     const { K, env } = ortam(kod), D = { mod: 'odendi' };
-    await agIle((u, g) => P[kod].ag(u, g, D), async () => {
-      const b = await baslat(kod, env, K); const y = await donus(kod, env, b.den.id, D, { sahte: true });
-      assert.match(await y.text(), /Ödeme tamamlanamadı/); assert.notEqual(K.oku('siparis:' + NO).odeme_durum, 'odendi');
+    await agIle((u, g) => P[kod].ag(u, g, D), async (istekler) => {
+      const b = await baslat(kod, env, K); if (kod === 'tosla') D.mod = 'red';
+      const y = await donus(kod, env, b.den.id, { mod: 'odendi' }, { sahte: true }), h = await y.text();
+      assert.notEqual(K.oku('siparis:' + NO).odeme_durum, 'odendi');
+      if (kod === 'tosla') assert.match(h, /Ödeme tamamlanamadı/);
+      else { assert.match(h, /kontrol ediliyor/); assert.ok(!istekler.some((i) => /CompletePayment/.test(i.u)), 'imzasız dönüşle CompletePayment çağrılmaz'); }
     });
   }
 });
@@ -311,7 +323,7 @@ test('kart sunucuda (Moka): kart doğrulanır; geçersiz kart 422 ve sağlayıc�
     D.mokaHata = true; r = await ist(env, '/odeme/3d/siparis', { method: 'POST', body: kartForm(t) });
     const h = await r.text(); assert.match(h, /Ödeme başlatılamadı/); assert.ok(!h.includes(KART.no), 'hata metninde kart numarası yok'); assert.match(h, /••••/);
     assert.equal(istekler.at(-1).g.PaymentDealerRequest.CardNumber, KART.no, 'kart yalnız sağlayıcıya iletildi');
-    assert.equal(istekler.at(-1).g.PaymentDealerRequest.InstallmentNumber, 0, 'tek çekim');
+    assert.equal(istekler.at(-1).g.PaymentDealerRequest.InstallmentNumber, 1, 'tek çekim (Moka: 1)');
     const m = kvMetni(K); assert.ok(!m.includes(KART.no) && !m.includes(KART.cvv + '"'));
     // JSON yolu kart istemeyen başlatmada kartSunucuda sağlayıcıyı atlar (kart istenmeden yönlendirme yapılmaz)
     const x = await ist(env, '/api/odeme/baslat', { method: 'POST', body: JSON.stringify({ no: NO, t }) }); assert.equal(x.status, 502);
@@ -368,7 +380,7 @@ test('KV: tüm sağlayıcılar "odeme:saglayici:<kod>"; panel kaydı oraya yazı
   const { K, env } = ortam('sipay');
   const { d } = await panel(env, 'GET', '/pos/altyapi');
   const sp = d.data.saglayicilar.find((x) => x.kod === 'sipay'), hs = sp.alanlar.find((z) => z.ad === 'hash_surumu');
-  assert.deepEqual(hs.secenekler.map((s) => s.deger), ['', 'v2', 'v1']); assert.ok(sp.alanlar.some((z) => z.ad === 'webhook_anahtari'));
+  assert.deepEqual(hs.secenekler.map((s) => s.deger), ['', 'v1', 'v2']); assert.ok(sp.alanlar.some((z) => z.ad === 'webhook_anahtari'));
   const mk = d.data.saglayicilar.find((x) => x.kod === 'moka-united'); assert.equal(mk.kartSunucuda, true); assert.equal(mk.kartAlani, true);
   let x = await panel(env, 'PUT', '/pos/altyapi/qnbpay', { merchant_key: 'm', app_id: 'a', app_secret: 's', hash_surumu: 'v1', taksitAcik: true });
   assert.equal(x.durum, 200); assert.equal(K.oku('odeme:saglayici:qnbpay').hash_surumu, 'v1'); assert.equal(K.oku('odeme:saglayici:qnbpay').taksitAcik, undefined);

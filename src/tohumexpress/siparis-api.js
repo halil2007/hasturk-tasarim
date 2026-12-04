@@ -157,7 +157,7 @@ const adresDisa = (a) => ({ name: a.ad || null, phone: a.tel || null, city: a.il
 export const siparisDisa = (o) => ({
   order_no: o.no, created_at: o.tarih, updated_at: o.guncelleme || o.tarih, status: o.durum,
   payment_method: { kart: 'card', kapida: 'cash_on_delivery', nakit: 'cash', hediye_karti: 'gift_card', cari: 'open_account', ucretsiz: 'free' }[o.odeme] || 'bank_transfer', gift_card: o.hediye_karti ? { code: o.hediye_karti.kod, amount: o.hediye_karti.tutar } : null, payment_status: o.odeme_durum || null, coupon_code: o.kupon || (o.kampanyalar || []).map((x) => x.kod).find(Boolean) || null, offer: o.teklif ? { id: o.teklif.id, line: o.teklif.urun, percent: o.teklif.oran, amount: o.teklif.indirim } : null, campaigns: (o.kampanyalar || []).map((x) => ({ id: x.id, title: x.baslik, amount: x.tutar, free_shipping: !!x.kargo, code: x.kod || null })), store_credit_used: o.puan_kullanilan || 0,
-  card_payment: o.odeme_bilgi ? { provider: o.odeme_bilgi.saglayici, transaction_id: o.odeme_bilgi.islem, auth_code: o.odeme_bilgi.onay, card: o.odeme_bilgi.kart, paid_at: o.odeme_bilgi.tarih, refunds: (o.pos_iade || []).map((x) => ({ type: x.tip === 'iptal' ? 'void' : 'refund', amount: x.tutar, at: x.t })) } : null, channel: o.kanal || 'web', source: o.kaynak || null, delivery: o.teslim || 'kargo', currency: o.para || 'TRY',
+  card_payment: o.odeme_bilgi ? { provider: o.odeme_bilgi.saglayici, transaction_id: o.odeme_bilgi.islem, auth_code: o.odeme_bilgi.onay, card: o.odeme_bilgi.kart, paid_at: o.odeme_bilgi.tarih, refunds: (o.pos_iade || []).map((x) => ({ type: x.tip === 'iptal' ? 'void' : 'refund', amount: x.tutar, at: x.t, ...(x.talep ? { pending: true } : {}) })), ...(o.pos_iade_belirsiz ? { refund_uncertain: { type: o.pos_iade_belirsiz.tip === 'iptal' ? 'void' : 'refund', amount: o.pos_iade_belirsiz.tutar, at: o.pos_iade_belirsiz.t } } : {}) } : null, ...(o.pos_uyari && o.pos_uyari.length ? { payment_warnings: o.pos_uyari.map((u) => ({ type: u.tur, transaction_id: u.islem, provider: u.saglayici, message: u.mesaj, at: u.t })) } : {}), channel: o.kanal || 'web', source: o.kaynak || null, delivery: o.teslim || 'kargo', currency: o.para || 'TRY',
   subtotal: o.ara_toplam, shipping_fee: o.kargo, discount: o.indirim || 0, total: o.toplam,
   customer: { name: o.musteri.ad, phone: o.musteri.tel, email: o.musteri.eposta || null },
   shipping_address: adresDisa(o.teslimat || {}),
@@ -346,12 +346,19 @@ export async function siparisOtoIptal(env, BASE, k, o, mesaj) {
   o.durum = 'iptal'; o.guncelleme = new Date().toISOString(); o.gecmis = [...(o.gecmis || []), { t: o.guncelleme, m: mesaj, k: 'Sistem (otomasyon)' }];
   await env.SIPARIS.put(k, JSON.stringify(o)); if (geri.length) { await depoSiparisGeriAl(env, BASE, o, geri); await stokDus(env, geri, BASE, +1); } await dijitalIptal(env, BASE, o); await indirimGeriAl(env, o); if (o.kampanyalar && !o.kampanya_geri) { o.kampanya_geri = true; await kampanyaKullan(env, o, -1); await env.SIPARIS.put('siparis:' + o.no, JSON.stringify(o)); }
 }
-export async function odenmeyenKartIptal(env, BASE) {
+// yeniOnce (isteğe bağlı, odeme/akis.js odemeIptalOncesi): YALNIZ yeni ödeme sağlayıcısı denemesi (pos_deneme[].s) olan siparişte iptalden
+// önce sağlayıcıya sorar; ödenmişse ya da sonuç belirsizse iptal edilmez. Ziraat siparişlerinde (s yok) davranış birebir aynıdır.
+export async function odenmeyenKartIptal(env, BASE, yeniOnce) {
   try {
     const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
     for (const k of ad.slice(-400)) {
-      const o = await env.SIPARIS.get(k, 'json');
+      let o = await env.SIPARIS.get(k, 'json');
       if (!o || o.odeme !== 'kart' || o.durum !== 'odeme_bekleniyor' || o.odeme_durum === 'kontrol' || Date.now() - Date.parse(o.tarih) < 2 * 3600e3) continue;
+      if (yeniOnce && (o.pos_deneme || []).some((d) => d && d.s)) {
+        let y = null; try { y = await yeniOnce(env, k, o); } catch (e) { y = null; }
+        if (!y || !y.iptal) continue;
+        o = y.o; if (!o || o.odeme !== 'kart' || o.durum !== 'odeme_bekleniyor' || o.odeme_durum === 'kontrol' || o.odeme_bilgi) continue;
+      }
       await siparisOtoIptal(env, BASE, k, o, 'Kart ödemesi 2 saat içinde tamamlanmadığı için otomatik iptal');
     }
   } catch (e) {}

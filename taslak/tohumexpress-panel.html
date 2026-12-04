@@ -3728,13 +3728,20 @@ document.addEventListener('click', (e) => {
 // ---------- POS_IADE_PANEL: kart ödemesi, banka iptali / iadesi (yalnız panel oturumu) ----------
 /* POS_IADE2 */
 const posTl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+// Yeni ödeme altyapısı uyarıları (mükerrer ödeme, kapalı siparişe ödeme) ve sonucu belirsiz iade; Ziraat kayıtlarında bu alanlar olmaz (çıktı boş).
+function posUyariHtml(g) {
+  const tarih = (t) => { try { return new Date(t).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } };
+  const u = (g.payment_warnings || []).map((x) => `<div style="margin:0 0 8px;padding:9px 11px;border-radius:10px;background:#fef3f2;color:#b42318;font-size:13px;line-height:1.45"><b>${x.type === 'mukerrer' ? 'Mükerrer ödeme: iade gerekli' : x.type === 'kapali' ? 'Kapalı siparişe ödeme alındı' : 'Ödeme uyarısı'}</b><br>${esc(x.provider || '')} · işlem ${esc(x.transaction_id || '')}${x.at ? ' · ' + tarih(x.at) : ''}${x.message ? '<br>' + esc(x.message) : ''}</div>`).join('');
+  const b = g.card_payment && g.card_payment.refund_uncertain;
+  return u + (b ? `<div style="margin:0 0 8px;padding:9px 11px;border-radius:10px;background:#fffaeb;color:#b54708;font-size:13px;line-height:1.45"><b>${b.type === 'void' ? 'İptal' : 'İade'} sonucu belirsiz</b> (${posTl(b.amount)} · ${tarih(b.at)}). Sağlayıcı panelinden kontrol edin; yeni iade isteğinde “Yapıldı” ya da “Yapılmadı” seçmeniz istenir.</div>` : '');
+}
 function posKart(no, g) {
-  const c = g.card_payment, ps = g.payment_status, id = 'posK' + String(no).replace(/\D/g, '');
-  if (!c) return `<div class="od-c" id="${id}"><h4>💳 Kart ödemesi</h4><p style="margin:0;font-size:13.5px;color:${ps === 'kontrol' ? '#b54708' : 'var(--muted)'}">${ps === 'kontrol' ? 'Banka ödemeyi bildirdi ama doğrulanamadı. Banka panelinden kontrol edin.' : 'Kart ödemesi henüz alınmadı.'}</p></div>`;
+  const c = g.card_payment, ps = g.payment_status, id = 'posK' + String(no).replace(/\D/g, ''), uy = posUyariHtml(g);
+  if (!c) return `<div class="od-c" id="${id}"><h4>💳 Kart ödemesi</h4>${uy}<p style="margin:0;font-size:13.5px;color:${ps === 'kontrol' ? '#b54708' : 'var(--muted)'}">${ps === 'kontrol' ? 'Banka ödemeyi bildirdi ama doğrulanamadı. Banka panelinden kontrol edin.' : 'Kart ödemesi henüz alınmadı.'}</p></div>`;
   const iadeli = (c.refunds || []).reduce((s, x) => s + (+x.amount || 0), 0), kalan = Math.round(((+g.total || 0) - iadeli) * 100) / 100;
   const durum = ps === 'iptal' ? '<b style="color:var(--red)">İptal edildi</b>' : ps === 'iade' ? '<b style="color:var(--red)">Tamamı iade edildi</b>' : iadeli > 0 ? `<b style="color:#b54708">Kısmi iade: ${posTl(iadeli)}</b>` : '<b style="color:var(--g)">Ödendi</b>';
-  const hareket = (c.refunds || []).length ? `<div style="margin:0 0 10px;font-size:13px;color:var(--muted)">${c.refunds.map((x) => `${x.type === 'void' ? 'İptal' : 'İade'} ${posTl(x.amount)} · ${new Date(x.at).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}`).join('<br>')}</div>` : '';
-  return `<div class="od-c" id="${id}" data-no="${esc(no)}" data-kalan="${kalan}" data-iadeli="${iadeli}"><h4>💳 Kart ödemesi</h4><dl class="kv" style="grid-template-columns:110px 1fr;margin:0 0 10px"><dt>Durum</dt><dd>${durum}</dd><dt>Banka</dt><dd>${esc(c.provider || '')}</dd><dt>İşlem no</dt><dd>${esc(c.transaction_id || '')}</dd><dt>Onay kodu</dt><dd>${esc(c.auth_code || '-')}</dd><dt>Kart</dt><dd>${esc(c.card || '-')}</dd></dl>${hareket}
+  const hareket = (c.refunds || []).length ? `<div style="margin:0 0 10px;font-size:13px;color:var(--muted)">${c.refunds.map((x) => `${x.type === 'void' ? 'İptal' : 'İade'}${x.pending ? ' talebi' : ''} ${posTl(x.amount)}${x.pending ? ' (sağlayıcı onayı bekleniyor)' : ''} · ${new Date(x.at).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}`).join('<br>')}</div>` : '';
+  return `<div class="od-c" id="${id}" data-no="${esc(no)}" data-kalan="${kalan}" data-iadeli="${iadeli}"><h4>💳 Kart ödemesi</h4>${uy}<dl class="kv" style="grid-template-columns:110px 1fr;margin:0 0 10px"><dt>Durum</dt><dd>${durum}</dd><dt>Banka</dt><dd>${esc(c.provider || '')}</dd><dt>İşlem no</dt><dd>${esc(c.transaction_id || '')}</dd><dt>Onay kodu</dt><dd>${esc(c.auth_code || '-')}</dd><dt>Kart</dt><dd>${esc(c.card || '-')}</dd></dl>${hareket}
    ${kalan > 0 && !['iptal', 'iade'].includes(ps) ? `<div class="posAlan"><div class="acts2">${iadeli === 0 ? `<button type="button" class="full" style="color:var(--red)" onclick="posAc('${id}','iptal')">Ödemeyi iptal et (aynı gün)</button>` : ''}<button type="button" class="full" style="color:var(--red)" onclick="posAc('${id}','iade')">Kart iadesi yap</button></div>
    <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">İptal yalnız ödemenin alındığı gün yapılır ve tamamını geri verir. Sonraki günlerde iade kullanın; iade kısmi de olabilir.</p></div>` : ''}</div>`;
 }
@@ -3750,19 +3757,27 @@ function posAc(id, tip) {
   alan.querySelector('.posGo').onclick = () => posGonder(id, tip, '/pos/' + tip);
 }
 function posMsj(k, tur, html) { const m = k.querySelector('.posMsj'); if (!m) return; m.style.display = 'block'; m.style.background = tur === 'ok' ? '#e8f5ec' : '#fef3f2'; m.style.color = tur === 'ok' ? '#15803d' : '#b42318'; m.innerHTML = html; }
-async function posGonder(id, tip, yol) {
+// sipApi ile aynı istek ve hata metni; ek olarak hata gövdesi (belirsiz) ve yanıt (talep) okunur
+async function posApi(yol, yontem, b) { const r = await fetch('/api/v1' + yol, { method: yontem, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); const d = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(d.hata || ('HTTP ' + r.status)); e.veri = d; throw e; } return d.data; }
+async function posGonder(id, tip, yol, ek) {
   const k = document.getElementById(id), no = k.dataset.no, kalan = +k.dataset.kalan, ti = k.querySelector('.posTutar');
   let tutar = kalan; if (ti) { tutar = +String(ti.value).replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); if (!(tutar > 0 && tutar <= kalan)) return posMsj(k, 'hata', 'Tutar 0 ile ' + posTl(kalan) + ' arasında olmalı.'); }
   const b = k.querySelector('.posGo'); b.disabled = true; const eski = b.textContent; b.textContent = yol.endsWith('/elle') ? 'Kaydediliyor…' : 'Bankaya gönderiliyor…';
   try {
-    await sipApi(yol, 'POST', { no, tip, tutar });
-    posMsj(k, 'ok', yol.endsWith('/elle') ? '✓ Siparişe işlendi.' : (tip === 'iptal' ? '✓ Ödeme iptal edildi; tutar müşterinin kartına geri yüklendi.' : '✓ ' + posTl(tutar) + ' müşterinin kartına iade edildi.'));
+    const d = (await posApi(yol, 'POST', { no, tip, tutar, ...(ek || {}) })) || {};
+    posMsj(k, 'ok', yol.endsWith('/elle') ? '✓ Siparişe işlendi.' : d.kaydedildi ? '✓ Önceki ' + (d.tip === 'iptal' ? 'iptal' : 'iade (' + posTl(d.tutar) + ')') + ' “yapıldı” olarak siparişe işlendi.' : d.talep ? '✓ ' + posTl(tutar) + ' için iade talebi sağlayıcıya iletildi; sağlayıcı onaylayınca müşterinin kartına yansır.' : (tip === 'iptal' ? '✓ Ödeme iptal edildi; tutar müşterinin kartına geri yüklendi.' : '✓ ' + posTl(tutar) + ' müşterinin kartına iade edildi.'));
     k.querySelectorAll('.posGo,.posVaz').forEach((x) => x.remove()); setTimeout(() => posYenile(id), 1800);
   } catch (e) {
     b.disabled = false; b.textContent = eski; const m = String(e.message || e);
     if (/M025|IPv6/.test(m)) {
       posMsj(k, 'hata', 'Banka bu işlemi sunucumuzdan kabul etmedi (IPv6 adres sorunu, bankanın düzeltmesi gerekiyor). İşlemi <a href="https://vpos.ziraatkatilim.com.tr" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Ziraat Katılım sanal POS panelinden</a> yapın, sonra aşağıdaki düğmeyle siparişe işleyin.<div style="margin-top:10px"><button type="button" class="posElle" style="height:42px;border:1.5px solid #b42318;background:#fff;color:#b42318;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer">Banka panelinden yaptım, siparişe işle</button></div>');
       k.querySelector('.posElle').onclick = () => posGonder(id, tip, '/pos/elle');
+    } else if (e.veri && e.veri.belirsiz) {
+      // Sonucu belirsiz önceki iade/iptal: yönetici sağlayıcı panelinden bakıp karar verir; yeniden gönderim yalnız "Yapılmadı" ile
+      const sq = e.veri.belirsiz.sorgu;
+      posMsj(k, 'hata', esc(m) + (sq ? '<div style="margin-top:6px">Sağlayıcı sorgusu: ' + (sq.ok ? 'ödeme kaydı bulundu' + (sq.tutar ? ' (' + posTl(sq.tutar) + ')' : '') : 'sonuç alınamadı') + (sq.mesaj ? ' · ' + esc(sq.mesaj) : '') + '</div>' : '') + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="posBzE" style="height:42px;border:1.5px solid #b42318;background:#fff;color:#b42318;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer">Yapıldı (sağlayıcıda görünüyor)</button><button type="button" class="posBzH" style="height:42px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer">Yapılmadı, yeniden gönder</button></div>');
+      k.querySelector('.posBzE').onclick = () => posGonder(id, tip, yol, { belirsiz: 'yapildi' });
+      k.querySelector('.posBzH').onclick = () => posGonder(id, tip, yol, { belirsiz: 'yapilmadi' });
     } else posMsj(k, 'hata', esc(m));
   }
 }
@@ -5883,12 +5898,13 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
   const ciz = (d) => {
     L = d; const S = d.saglayicilar || [], z = d.ziraat || {};
     $e('odAltDurum').innerHTML = d.durum ? '<span style="color:var(--g);font-weight:700">● Kartla ödeme ' + esc(d.durum.ad) + ' üzerinden</span> · tek çekim' : '<span style="font-weight:700">● Kartla ödeme Ziraat Katılım üzerinden</span> · ' + (z.acik ? 'açık' : 'Ziraat Katılım kapalı') + (z.secili ? '' : ' (seçili sağlayıcı henüz etkin değil)');
-    $e('odAltSec').innerHTML = '<option value="' + esc(z.kod || 'ziraat-katilim') + '"' + (z.secili ? ' selected' : '') + '>Ziraat Katılım (mevcut, varsayılan)</option>' + S.map((x) => '<option value="' + esc(x.kod) + '"' + (x.secili ? ' selected' : '') + '>' + esc(x.ad) + (x.acik ? '' : ' (bağlı değil)') + '</option>').join('');
+    $e('odAltSec').innerHTML = '<option value="' + esc(z.kod || 'ziraat-katilim') + '"' + (z.secili ? ' selected' : '') + '>Ziraat Katılım (mevcut, varsayılan)</option>' + S.map((x) => '<option value="' + esc(x.kod) + '"' + (x.secili ? ' selected' : '') + '>' + esc(x.ad) + (x.acik ? (x.test ? ' (test modu, müşteriye gösterilmez)' : '') : ' (bağlı değil)') + '</option>').join('');
     $e('odAltYed').innerHTML = '<option value="">Yok</option>' + S.map((x) => '<option value="' + esc(x.kod) + '"' + (x.yedek ? ' selected' : '') + '>' + esc(x.ad) + (x.acik ? '' : ' (bağlı değil)') + '</option>').join('');
     yedekDurum();
     $e('odAltKartlar').innerHTML = S.map((x) => '<div style="border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px">'
       + '<b style="font-size:15px">' + esc(x.ad) + '</b><span style="font-size:13px;color:var(--muted);line-height:1.45;flex:1">' + esc(x.aciklama) + '</span><div>'
       + (x.acik ? rozet(x.test ? 'Etkin · test' : 'Etkin · canlı', '#dcf3e3') : x.hazir ? rozet('Bilgiler tam · pasif') : rozet('Bağlı değil'))
+      + (x.acik && x.test ? rozet('Test modu: müşteriye gösterilmez', '#fff3d6') : '')
       + (x.secili ? rozet('Seçili', '#e3ecff') : '') + (x.yedek ? rozet('Yedek', '#fff3d6') : '')
       + '</div><button class="btn' + (x.hazir ? '' : ' pri') + '" type="button" data-od-bagla="' + esc(x.kod) + '" style="margin-top:4px">' + (x.hazir ? 'Ayarlar' : 'Bağla') + '</button></div>').join('');
     $e('odAltKartlar').querySelectorAll('[data-od-bagla]').forEach((b) => { b.onclick = () => ac(b.dataset.odBagla); });

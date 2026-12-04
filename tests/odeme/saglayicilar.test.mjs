@@ -100,9 +100,10 @@ test('iyzico sonuç: imzalı ve tutarı doğru ödeme kabul', async () => {
   assert.equal(f.cagrilar[0].url, 'https://sandbox-api.iyzipay.com/payment/iyzipos/checkoutform/auth/ecom/detail');
 });
 
-test('iyzico sonuç: sahte imza reddedilir', async () => {
+// K-17: imzası tutmayan sunucu yanıtı ödendi sayılmaz; para çekilmiş olabileceği için red değil kontrol
+test('iyzico sonuç: sahte imza ödendi sayılmaz (kontrol)', async () => {
   const r = await IYZICO.sonuc({ fetch: cfFetch(await cfYanit({ signature: 'a'.repeat(64) })) }, IA, { islemNo: 'B1', tutar: 1234.5, govde: { token: 'tk' } });
-  assert.equal(r.durum, 'red');
+  assert.equal(r.durum, 'kontrol');
 });
 
 test('iyzico sonuç: yanlış tutar ödendi sayılmaz', async () => {
@@ -110,9 +111,9 @@ test('iyzico sonuç: yanlış tutar ödendi sayılmaz', async () => {
   assert.notEqual(r.durum, 'odendi');
 });
 
-test('iyzico sonuç: başka siparişin ödemesi (sepet no farklı) reddedilir', async () => {
+test('iyzico sonuç: başka siparişin ödemesi (sepet no farklı) ödendi sayılmaz (kontrol)', async () => {
   const r = await IYZICO.sonuc({ fetch: cfFetch(await cfYanit({ basketId: 'BASKA', conversationId: 'BASKA' })) }, IA, { islemNo: 'B1', tutar: 1234.5, govde: { token: 'tk' } });
-  assert.equal(r.durum, 'red');
+  assert.equal(r.durum, 'kontrol');
 });
 
 test('iyzico baslat: tek çekim, imzalı yanıt; imza tutmazsa başlatmaz', async () => {
@@ -134,10 +135,15 @@ test('Paratika dönüş imzası (sdSha512) formülü', async () => {
   assert.equal(await donusImzasi(RA, b), createHash('sha512').update('M1|C1|S1|00|R1|test-gizli').digest('hex'));
 });
 
-test('Paratika sonuç: sahte imza reddedilir, sorgu yapılmaz', async () => {
-  const f = qtFetch('1234.50');
-  const r = await PARATIKA.sonuc({ fetch: f }, RA, { islemNo: 'M1', tutar: 1234.5, govde: { merchantPaymentId: 'M1', customerId: 'C1', sessionToken: 'S1', responseCode: '00', random: 'R1', sdSha512: 'ab'.repeat(64) } });
-  assert.equal(r.durum, 'red'); assert.equal(f.cagrilar.length, 0);
+// K-17: imzası tutmayan tarayıcı verisi yok sayılır, karar sunucu sorgusuyla: sorgu onaylı satış gösterirse ödendi (dogrulama: sorgu),
+// sorguda satış yoksa red. Sahte imzalı "başarılı" dönüş tek başına hiçbir şey değiştirmez.
+test('Paratika sonuç: sahte imzalı dönüş yok sayılır; karar sorguda', async () => {
+  const sahte = { merchantPaymentId: 'M1', customerId: 'C1', sessionToken: 'S1', responseCode: '00', random: 'R1', sdSha512: 'ab'.repeat(64) };
+  let f = qtFetch('1234.50'); let r = await PARATIKA.sonuc({ fetch: f }, RA, { islemNo: 'M1', tutar: 1234.5, govde: sahte });
+  assert.equal(r.durum, 'odendi'); assert.equal(f.cagrilar.length, 1, 'sorgu yapıldı');
+  f = sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { responseCode: '00', transactionList: [] } }) }]);
+  r = await PARATIKA.sonuc({ fetch: f }, RA, { islemNo: 'M1', tutar: 1234.5, govde: sahte });
+  assert.equal(r.durum, 'red');
 });
 
 test('Paratika sonuç: geçerli imza + sorgu tutarı doğru → ödendi; yanlış tutar → kontrol', async () => {
@@ -149,9 +155,13 @@ test('Paratika sonuç: geçerli imza + sorgu tutarı doğru → ödendi; yanlı�
   assert.equal(r.durum, 'kontrol');
 });
 
-test('Paratika sonuç: başka işlemin dönüşü reddedilir', async () => {
-  const r = await PARATIKA.sonuc({ fetch: qtFetch('1234.50') }, RA, { islemNo: 'M1', tutar: 1234.5, govde: { merchantPaymentId: 'M2' } });
-  assert.equal(r.durum, 'red');
+test('Paratika sonuç: imzalı başka işlem dönüşü kontrol (red değil); büyük/küçük harf duyarsız eşleşme', async () => {
+  const b = { merchantPaymentId: 'M2', customerId: 'C1', sessionToken: 'S1', responseCode: '00', random: 'R1' }; b.sdSha512 = await donusImzasi(RA, b);
+  const bos = () => sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { responseCode: '00', transactionList: [] } }) }]);
+  assert.equal((await PARATIKA.sonuc({ fetch: bos() }, RA, { islemNo: 'M1', tutar: 1234.5, govde: b })).durum, 'kontrol', 'sorguda satış yok ama dönüş başka işlem: kontrol');
+  assert.equal((await PARATIKA.sonuc({ fetch: qtFetch('1234.50') }, RA, { islemNo: 'M1', tutar: 1234.5, govde: b })).durum, 'odendi', 'karar bizim işlem no sorgusunda');
+  const k = { merchantPaymentId: 'm1', customerId: 'C1', sessionToken: 'S1', responseCode: '00', random: 'R1' }; k.sdSha512 = await donusImzasi(RA, k);
+  assert.equal((await PARATIKA.sonuc({ fetch: qtFetch('1234.50') }, RA, { islemNo: 'M1', tutar: 1234.5, govde: k })).durum, 'odendi');
 });
 
 test('Paratika baslat: SESSIONTOKEN ve HPP adresi', async () => {

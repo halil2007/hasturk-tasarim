@@ -19,12 +19,12 @@ test('hashValue = sha256(CodeForHash büyük harf + T/F)', async () => {
 const detay = (o = {}) => ({ ResultCode: 'Success', Data: { PaymentDetail: { DealerPaymentId: 555, OtherTrxCode: 'S100', PaymentStatus: 2, TrxStatus: 1, Amount: 150.5, InstallmentNumber: 0, CardNumberFirstSix: '554960', CardNumberLastFour: '5523', ...o } } });
 const KART = { ad: 'Test Kart', no: '5549 6000 0000 5523', ay: '1', yil: '30', cvv: '000' };
 
-test('baslat: kart sunucudan Moka’ya, tek çekim (InstallmentNumber 0), TL', async () => {
+test('baslat: kart sunucudan Moka’ya, tek çekim (InstallmentNumber 1), TL', async () => {
   const { ctx, istekler } = ctxOlustur(() => ({ govde: { ResultCode: 'Success', Data: { Url: 'https://service.refmoka.com/PaymentDealerThreeDProcess?threeDTrxCode=X', CodeForHash: 'ABCD-1' } } }));
   const r = await mk.baslat(ctx, A, { islemNo: 'S100', tutar: 150.5, donus: 'https://ornek.com/odeme/sonuc', musteri: { ad: 'Ali Veli', ip: '1.2.3.4' }, kart: KART });
   assert.equal(r.tip, 'yonlendir'); assert.equal(r.sakla.codeForHash, 'ABCD-1');
   const g = istekler[0].govde.PaymentDealerRequest;
-  assert.equal(g.InstallmentNumber, 0); assert.equal(g.Currency, 'TL'); assert.equal(g.Amount, 150.5); assert.equal(g.CardNumber, '5549600000005523'); assert.equal(g.ExpYear, '2030'); assert.equal(g.ExpMonth, '01');
+  assert.equal(g.InstallmentNumber, 1); assert.equal(g.Currency, 'TL'); assert.equal(g.Amount, 150.5); assert.equal(g.CardNumber, '5549600000005523'); assert.equal(g.ExpYear, '2030'); assert.equal(g.ExpMonth, '01');
   assert.equal(istekler[0].govde.PaymentDealerAuthentication.CheckKey, sha('0000MKornek-kullaniciPDornek-sifre'));
 });
 test('baslat: kart yoksa hata', async () => {
@@ -57,7 +57,7 @@ test('sonuc: başka islemNo dönerse ödendi sayılmaz', async () => {
 });
 
 test('iptal DoVoid, iade DoCreateRefundRequest (kısmi tutar)', async () => {
-  const { ctx, istekler } = ctxOlustur((k) => ({ govde: k.url.endsWith('DoVoid') ? { ResultCode: 'Success', Data: { IsSuccessful: true } } : { ResultCode: 'Success', Data: { RefundRequestId: 42 } } }));
+  const { ctx, istekler } = ctxOlustur((k) => ({ govde: k.url.endsWith('DoVoid') ? { ResultCode: 'Success', Data: { IsSuccessful: true } } : { ResultCode: 'Success', Data: { IsSuccessful: true, RefundRequestId: 42 } } }));
   assert.equal((await mk.iptal(ctx, A, { islemNo: 'S100' })).ok, true);
   const r = await mk.iade(ctx, A, { islemNo: 'S100', tutar: 20 });
   assert.equal(r.ok, true); assert.equal(r.onay, '42'); assert.equal(istekler[1].govde.PaymentDealerRequest.Amount, 20);
