@@ -103,7 +103,7 @@ HEX = [('#1f6b3a', '#1C1C1C'), ('#1d6b34', '#1C1C1C'), ('#93ad93', '#B5AEA6'), (
        ('#dfe4dd', '#E6E1DA'), ('#e4e8e3', '#E6E1DA'), ('#5b6660', '#6F6A64'), ('#6b7a6e', '#7A746D'), ('#5f6b62', '#6F6A64'), ('#cfdcc6', '#D8D3CC'), ('#3b4a3c', '#3B3835'),
        ('#eef7f0', '#F1EEEA'), ('#f3faf5', '#FAF8F5'), ('#f1f4ef', '#F6F3EF'), ('#1f3b2a', '#141414'), ('#e6f1e0', '#EEEAE4'), ('#ffc46b', '#D9A090'),
        ('#0b4a9a', '#1C1C1C'), ('#083a7a', '#0F0F0F'), ('#062a58', '#141414'), ('#eaf1fb', '#F1EEEA'), ('#1f8a3a', '#A2402B'), ('#176b2c', '#84321F'), ('#e8f5ea', '#F8EDE9'),
-       ('#f4f7fb', '#F6F3EF'), ('#eef2f7', '#ECE7E1'), ('#121a26', '#1F1D1B'), ('#e2e7ef', '#E6E1DA'),
+       ('#f4f7fb', '#F6F3EF'), ('#1f7a3f', '#141414'), ('#eef2f7', '#ECE7E1'), ('#121a26', '#1F1D1B'), ('#e2e7ef', '#E6E1DA'),
        ('rgba(17,32,22,.55)', 'rgba(20,20,20,.55)'), ('rgba(6,30,14,.82)', 'rgba(20,20,20,.82)'), ('rgba(6,30,14,.15)', 'rgba(20,20,20,.15)'), ('rgba(16,40,24,.14)', 'rgba(20,20,20,.14)'),
        ('rgba(16, 40, 22, .12)', 'rgba(20,20,20,.12)'), ('rgba(15,66,32,.16)', 'rgba(20,20,20,.16)'), ('rgba(15,66,32,.07)', 'rgba(20,20,20,.07)'), ('rgba(111,174,60,.28)', 'rgba(28,28,28,.18)'),
        ('rgba(10, 20, 12, .45)', 'rgba(20,20,20,.45)'), ('rgba(10,30,16,.45)', 'rgba(20,20,20,.45)'), ('rgba(23,32,26,.08)', 'rgba(20,20,20,.08)'), ('rgba(6,20,40,.45)', 'rgba(20,20,20,.45)')]
@@ -261,7 +261,7 @@ def urun_bul(h, f):
     css = _oku(PS_SAB, 'menu.css'); js = _oku(PS_SAB, 'menu.js')
     for a, b in UB_METIN: js = js.replace(a, b)
     h = h.replace('</head>', '<style id="gyUbStil">' + css + '</style></head>', 1)
-    fab = '' if f in ('sepet', 'odeme') else ('<button type="button" class="psub-fab" data-psub aria-haspopup="dialog" aria-label="Ürün Bul: bölüm ve ürün türüne göre seçin">' + svg(IK['bul'], sw='1.8') + '<span>Ürün Bul</span></button>')
+    fab = '' if f in ('sepet', 'odeme', 'urun') else ('<button type="button" class="psub-fab" data-psub aria-haspopup="dialog" aria-label="Ürün Bul: bölüm ve ürün türüne göre seçin">' + svg(IK['bul'], sw='1.8') + '<span>Ürün Bul</span></button>')
     i = h.rfind('</body>')
     return h[:i] + fab + '<script>window.PSM=' + json.dumps(ub_veri(), ensure_ascii=False).replace('</', '<\\/') + ';</script><script>' + js + '</script>' + h[i:]
 
@@ -296,11 +296,12 @@ def donustur(h, f):
     for _m in reversed(_tb[1:]): h = h[:_m.start()] + h[_m.end():]
     def _tab(m):
         t = m.group(0)
-        t = re.sub(r'<a href="/kategori" onclick="[^"]*">(<svg[^>]*>(?:(?!</svg>).)*</svg>)Kategoriler</a>', lambda m: '<a href="/kategori" data-psub>' + svg(IK['bul'], sw='1.8') + 'Ürün Bul</a>', t, count=1, flags=re.S)
+        t = re.sub(r'<a href="/kategori[^"]*"[^>]*>\s*(<svg[^>]*>(?:(?!</svg>).)*</svg>)\s*Kategoriler\s*</a>', lambda m: '<a href="/kategori" data-psub>' + svg(IK['bul'], sw='1.8') + 'Ürün Bul</a>', t, count=1, flags=re.S)
         t = re.sub(r'<a href="/blog"><svg[^>]*>(?:(?!</svg>).)*</svg>Rehber</a>', lambda m: '<a href="/hesabim#favoriler">' + svg(IK['kalp'], sw='1.8') + 'Favoriler</a>', t, count=1, flags=re.S)
         if 'href="/hesabim"' not in t: t = re.sub(r'(<a href="/sepet">(?:(?!</a>).)*</a>)', lambda m: m.group(1) + '<a href="/hesabim">' + svg(IK['hesap'], sw='1.8') + 'Hesabım</a>', t, count=1, flags=re.S)
         return t
-    h = re.sub(r'<nav class="tabbar"[^>]*>.*?</nav>', _tab, h, count=1, flags=re.S)
+    h = re.sub(r'<nav class="tabbar"[^>]*>.*?</nav>', _tab, h, flags=re.S)
+    h = re.sub(r'(<li><a href="/blog">Stil Rehberi</a></li>)\s*<li><a href="/blog">Blog</a></li>', r'\1', h)
     h = h.replace('<li><a href="/#sss">Sık Sorulan Sorular</a></li>', '<li><a href="/kategori?sezon=yeni">Yeni Sezon</a></li>').replace('<li><a href="/blog">Stil Rehberi</a></li><li><a href="/blog">Blog</a></li>', '<li><a href="/blog">Stil Rehberi</a></li>')
     h = re.sub(r'<a class="wa3"[^>]*>.*?</a>', '', h, flags=re.S)
     h = re.sub(r'<!-- URUNBUL --><script src="/urunbul/kopru\.js"></script><script src="/urunbul/pm-search\.js"[^>]*></script>', '', h)
@@ -334,6 +335,10 @@ def donustur(h, f):
         h = h.replace('<li>Siparişinizin durumunu adım adım takip edin</li>', '<li>Favori ürünlerinizi tek listede saklayın</li>')
         h = h.replace('</head>', '<style>.gi .art{background:var(--g-dd)' + (f' url({g}) center/cover no-repeat' if g != YER else '') + '!important}.gi .art::after{background:linear-gradient(to top,rgba(20,20,20,.85),rgba(20,20,20,.15) 65%)!important}</style></head>', 1)
     h = urun_bul(h, f)
+    # Ortak sayfa betiği (Tohum Express kökenli) eski gövdedeki bazı öğeleri arar; gövdesi değişen sayfada boş, gizli yer tutucu konur (betik yarıda kesilmesin)
+    var = set(re.findall(r'id="([^"]+)"', h))
+    ist = sorted(set(re.findall(r"getElementById\('([A-Za-z0-9_-]+)'\)\.(?:innerHTML|textContent|addEventListener|style|value|classList|onclick|insertAdjacentHTML|querySelector)", h)) - var)
+    if ist and '</main>' in h: h = h.replace('</main>', '<div hidden aria-hidden="true" class="gyYok">' + ''.join(f'<div id="{x}"></div>' for x in ist) + '</div></main>', 1)
     i = h.rfind('</body>'); h = h[:i] + betik() + h[i:]
     h = h.replace(' | petshop-alan.invalid', ' | ' + ALAN_YER)
     return h

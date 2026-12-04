@@ -100,14 +100,15 @@ export async function giyimDemoYanit(req, env, url, F, opt = {}) {
   const bas = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
   if (!f) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo sayfası bulunamadı. <a href="' + GD + '">Demo ana sayfa</a></p>', { status: 404, headers: bas });
   const { U, T, K } = demoVeri(F), C = {}, OZ = {};
+  const mut = (x) => (/^\/[^/]/.test(x || '') ? url.origin + x : x); // sepet ve ödeme sayfaları göreli görsel yolunu /g/ altında arar
   const sl = sayfa === 'urun' ? String(ilk === 'urun' ? url.searchParams.get('u') || '' : ilk).split('|')[0] : '';
   for (const u of U) {
-    const c = { yeni: true, ad: String(u.ad).slice(0, 160), marka: '', fiyat: +u.fiyat || 0, img: ok(u.img) ? u.img : YER, kategori: u.kat, stok: u.stok ? 10 : 0 };
+    const c = { yeni: true, ad: String(u.ad).slice(0, 160), marka: '', fiyat: +u.fiyat || 0, img: mut(ok(u.img) ? u.img : YER), kategori: u.kat, stok: u.stok ? 10 : 0 };
     if (u.eski && +u.eski > c.fiyat) c.eski = +u.eski;
     if (u.alt_ad) c.alt = [String(u.alt_ad).slice(0, 80)];
     if (/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d$/.test(u.t || '')) c.t = u.t;
-    if (Array.isArray(u.galeri) && u.galeri.length) c.galeri = u.galeri.filter(ok);
-    if (Array.isArray(u.v) && u.v.length) { c.v = u.v.map((x) => [String(x[0]).slice(0, 60), +x[1] || 0, x[2] == null ? null : +x[2], x[3] ? 1 : 0, ok(x[4]) ? x[4] : '', String(x[5] || '')]); c.secenekTip = 'Renk / Beden'; }
+    if (Array.isArray(u.galeri) && u.galeri.length) c.galeri = u.galeri.filter(ok).map(mut);
+    if (Array.isArray(u.v) && u.v.length) { c.v = u.v.map((x) => [String(x[0]).slice(0, 60), +x[1] || 0, x[2] == null ? null : +x[2], x[3] ? 1 : 0, ok(x[4]) ? mut(x[4]) : '', String(x[5] || '')]); c.secenekTip = 'Renk / Beden'; }
     C[u.slug] = c;
     const o = u.oz || {}; OZ[u.slug] = { r: u.renkler, kumas: o.kumas, kalip: o.kalip, boy: o.boy, yaka: o.yaka, kol: o.kol, model: o.model, bakim: o.bakim, olcu: o.olcu, yeni: o.yeni ? 1 : 0, sira: u.sira, kisa: u.kisa };
   }
