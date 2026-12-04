@@ -4,7 +4,7 @@
 
 - **Adres:** `https://ilaclamapompasi.com.tr/api/v1`
 - **Kimlik doğrulama:** Her istekte `Authorization: Bearer <API anahtarı>`. Anahtarsız ya da yanlış anahtarlı istek `401` döner.
-- **İzinler:** Şu an tek anahtar var ve tüm izinlere sahip: siparişleri okuma ve güncelleme, ürünleri okuma, ürün ekleme, stok ve fiyat yazma. İzin seçilerek anahtar oluşturma, panel girişi kurulunca panelden yapılacak.
+- **İzinler:** Ana anahtar bütün izinlere sahiptir. Entegrasyon için yalnız gereken izinleri taşıyan ayrı bir anahtar oluşturun (aşağıda "API anahtarları"); ana anahtarı üçüncü kişilere vermeyin.
 - **İstek sınırı:** Anahtar başına dakikada 120 istek. Aşılırsa `429` ve `Retry-After: 60` döner. Toplu uçlarla tek istekte 500 kayda kadar gönderin.
 - **Biçim:** JSON (UTF-8). Tutarlar sayı ve TL cinsinden, KDV dahil (`619.00`). Tarihler ISO 8601, UTC (`2026-11-29T11:38:39.989Z`).
 - **Kapsam dışı:** SEO alanları (meta başlık, meta açıklama, adres), kampanya ve indirim kuponu API'den yönetilmez.
@@ -208,8 +208,8 @@ Seçenekli ürün için `price` ve `quantity` yerine:
 }
 ```
 
-- `payment_method`: `bank_transfer` (havale/EFT; sipariş `odeme_bekleniyor` başlar) ya da `card`.
-- Fiyatlar sipariş anında sunucuda katalogdan hesaplanır; müşteri tarafından değiştirilemez. Kargo: 975 TL altı 110 TL, üstü ücretsiz.
+- `payment_method`: `bank_transfer` (havale/EFT; sipariş `odeme_bekleniyor` başlar), `card` (kartla; banka onayından sonra `yeni` olur), `gift_card` (tamamı hediye kartıyla), `open_account` (bayi cari hesabı), `free` (0 TL sipariş).
+- Fiyatlar sipariş anında sunucuda katalogdan hesaplanır; müşteri tarafından değiştirilemez. Kargo ücreti ve ücretsiz kargo eşiği panelde (Ayarlar › Kargo) tanımlıdır; siparişte `shipping_fee` alanında gelir.
 - Kurumsal faturada `invoice`: `{ "type": "corporate", "company", "tax_number", "tax_office", "address", "url" }`.
 - `postal_code`: ödeme sayfasında posta kodu alanı olmadığı için şu an `null`.
 
@@ -238,11 +238,55 @@ Seçenekli ürün için `price` ve `quantity` yerine:
 - `invoice_url`: https ile başlamalı. Sipariş kaydına eklenir; müşteri hesabı açılınca müşterinin sipariş sayfasında görünecek.
 - Her değişiklik `history` listesine yazılır ve `updated_at` güncellenir; `GET /orders?since=…` bu siparişleri yeniden döndürür.
 
+## API anahtarları
+
+Panelde **API ve entegrasyonlar** ekranından (Ayarlar sayfasındaki kart) ya da ana anahtarla API'den yönetilir. Anahtar yalnız oluşturulduğu yanıtta bir kez gösterilir; sistemde yalnız özeti saklanır.
+
+| İzin | Kapsam |
+|---|---|
+| `products:read` | Ürünleri, stokları ve fiyatları okuma |
+| `products:write` | Ürün ekleme ve düzenleme, stok ve fiyat güncelleme |
+| `orders:read` | Siparişleri okuma |
+| `orders:write` | Sipariş güncelleme (durum, kargo, fatura, iptal/iade) |
+| `webhooks:manage` | Webhook ekleme ve silme |
+
+- `GET /keys`: anahtar listesi (anahtarın kendisi değil, ilk ve son karakterleri).
+- `POST /keys` `{ "name": "Depo programı", "permissions": ["products:read", "products:write", "orders:read"] }` → `201`, yanıtta `key` (ör. `te_live_…`).
+- `DELETE /keys/{id}`: anahtarı iptal eder; o anahtarla gelen istekler hemen `401` döner.
+
+Bu üç uç yalnız ana anahtarla çalışır. İzni olmayan bir uca istek `403` döner.
+
+## Webhook'lar
+
+Yeni sipariş ve sipariş değişikliği anında sizin adresinize bildirilir; `GET /orders?since=…` ile sorgulamaya gerek kalmaz.
+
+- Olaylar: `order.created`, `order.updated` (durum, kargo, fatura, iptal/iade değişince).
+- `GET /webhooks`: kayıtlı webhook'lar.
+- `POST /webhooks` `{ "name": "CRM", "url": "https://ornek.com/bildirim", "events": ["order.created", "order.updated"] }` → `201`, yanıtta imza anahtarı `secret` (`whsec_…`, yalnız bu yanıtta tam gösterilir). En çok 10 webhook.
+- `POST /webhooks/{id}/test`: deneme bildirimi gönderir.
+- `DELETE /webhooks/{id}`: siler.
+
+Bildirim `POST` ile JSON gövdeyle gelir:
+
+```json
+{ "event": "order.created", "id": "a1b2c3d4e5f60718", "created_at": "2026-12-04T10:00:00.000Z", "data": { "order_no": 10501, "…": "sipariş, GET /orders/{order_no} ile aynı biçimde" } }
+```
+
+Başlıklar: `X-Tohumexpress-Event` (olay adı) ve `X-Tohumexpress-Signature: sha256=<imza>`. İmza, ham gövdenin `secret` ile HMAC-SHA256 özetidir (hex). Doğrulama örneği (Node.js):
+
+```js
+const imza = 'sha256=' + crypto.createHmac('sha256', secret).update(hamGovde).digest('hex');
+const gecerli = crypto.timingSafeEqual(Buffer.from(imza), Buffer.from(req.headers['x-tohumexpress-signature']));
+```
+
+Adresiniz 2xx dönmezse bildirim bir kez daha denenir. Aynı `id` ikinci kez gelirse yok sayın. Kaçan bildirimler için `GET /orders?since=…` ile düzenli kontrol yine önerilir.
+
 ## Hata yanıtları
 
 | Kod | Anlamı |
 |---|---|
-| 401 | Anahtar yok ya da yanlış |
+| 401 | Anahtar yok, yanlış ya da iptal edilmiş |
+| 403 | Anahtarın bu uç için izni yok |
 | 404 | Kayıt ya da uç nokta bulunamadı |
 | 405 | Bu adreste bu yöntem yok |
 | 409 | Çakışma (aynı adreste ürün var; siparişteki ürün stokta yok) |
@@ -254,6 +298,4 @@ Gövde: `{ "hata": "açıklama" }`. Toplu uçlarda kayıt hataları `data[].erro
 
 ## Henüz olmayanlar
 
-- Yeni siparişte webhook bildirimi (şimdilik birkaç dakikada bir `GET /orders?since=…`).
-- İzin seçerek anahtar oluşturma (panel girişi kurulunca panelden).
 - Posta kodu (ödeme sayfasına alan eklenirse gelir).
