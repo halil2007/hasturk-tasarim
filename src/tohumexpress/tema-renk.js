@@ -36,6 +36,16 @@ export const RENK_TEMALAR = {
       { id: 'kahve', ad: 'Kum ve kahve', r: { ana: '#4f3d2f', vurgu: '#9c4a2f', koyu: '#2b2119', zemin: '#f7f2ea', dugme: '#ffffff' } },
     ],
   },
+  market: { // scripts/tema_renk.py > TEMALAR['market'] ile aynı varsayılanlar
+    varsayilan: { ana: '#0e7c66', vurgu: '#e5532d', koyu: '#123b33', zemin: '#f5f7f6', dugme: '#ffffff' },
+    paletler: [
+      { id: 'taze', ad: 'Taze yeşil ve domates', r: { ana: '#0e7c66', vurgu: '#e5532d', koyu: '#123b33', zemin: '#f5f7f6', dugme: '#ffffff' } },
+      { id: 'kirmizi', ad: 'Kırmızı ve sarı', r: { ana: '#c8102e', vurgu: '#b45309', koyu: '#3a0a12', zemin: '#f8f6f5', dugme: '#ffffff' } },
+      { id: 'mavi', ad: 'Mavi ve turuncu', r: { ana: '#1d4ed8', vurgu: '#c2410c', koyu: '#14213d', zemin: '#f4f6fa', dugme: '#ffffff' } },
+      { id: 'mor', ad: 'Mor ve yeşil', r: { ana: '#6d28d9', vurgu: '#15803d', koyu: '#2e1065', zemin: '#f7f5fb', dugme: '#ffffff' } },
+      { id: 'turuncu', ad: 'Turuncu ve lacivert', r: { ana: '#c2410c', vurgu: '#1e40af', koyu: '#2b1a10', zemin: '#faf6f2', dugme: '#ffffff' } },
+    ],
+  },
 };
 export const renkTemaVar = (id) => !!RENK_TEMALAR[id];
 const KEY = (id) => 'tema-renk:' + id;

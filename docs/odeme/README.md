@@ -18,6 +18,14 @@ TE, pompa, matbaa ve petshop temaları aynı ödeme sayfası kodunu kullanır (`
 | `paytr.js` | PayTR iFrame API (**referans adaptör**) |
 | `iyzico.js` | iyzico Ödeme Formu (Checkout Form) |
 | `paratika.js` | Paratika Ortak Ödeme Sayfası (HPP) |
+| `sipay.js` · `qnbpay.js` · `_ccpayment.js` | Sipay (markalı ödeme sayfası, yönlendirme) ve QNB Pay (paySmart3D form; kart tarayıcıdan doğrudan QNB Pay'e). Ortak "ccpayment" kodu `_ccpayment.js` |
+| `moka-united.js` | Moka United 3D (kart sunucuda: `kartSunucuda`; `sakla.codeForHash`) |
+| `lidio.js` | Lidio ortak ödeme sayfası (yönlendirme; `sakla.systemTransId`; ham gövdeli bildirim `bildirimHam`; `bekle`) |
+| `tosla.js` | Tosla İşim ortak 3D sayfası (yönlendirme; imzalı dönüş + sorgu) |
+| `paynkolay.js` | Paynkolay 3D (kart sunucuda; sağlayıcının 3D HTML formu `tip: 'html'`) |
+| `tami.js` | Tami ortak ödeme sayfası (yönlendirme) |
+| `esnekpos.js` | EsnekPOS ortak ödeme sayfası (yönlendirme) |
+| `ek-yardimci.js` | Birkaç adaptörün ortak şifreleme araçları (SHA-1/256/512, AES-CBC) |
 
 ## Ziraat ile birlikte nasıl çalışır
 
@@ -67,9 +75,11 @@ Panel HTML'ine, `pos.js`'e ya da `akis.js`'e dokunmanız gerekmez.
 | `baslik` | hayır | "Bağla" penceresinin başlığı (yoksa `ad`). |
 | `aciklama` | evet | Panel kartındaki kısa açıklama (1–2 cümle; logo yok). |
 | `tur` | evet | `'banka'` (sanal POS) ya da `'odeme-kurulusu'`. Müşteriye gösterilen güven metnini belirler. |
-| `kv` | hayır | Ayarların KV anahtarı. Verilmezse `odeme:saglayici:<kod>`. `ayar:pos` kullanılamaz (Ziraat'e aittir). |
+| `kv` | hayır | Bilgi amaçlı. Katman ayarları **her zaman** `odeme:saglayici:<kod>` anahtarında tutar; verilirse bu değere eşit olmalıdır (sözleşme testi denetler, farklı değer yok sayılır). `ayar:pos` hiçbir koşulda kullanılmaz (Ziraat'e aittir). |
 | `akis` | evet | `'form'`: tarayıcı bir formu POST eder. `'iframe'`: sayfa içinde pencere açılır. `'yonlendir'`: tarayıcı adrese gider. |
-| `kartAlani` | evet | Şimdilik `false` olmalıdır: kart bilgisi sağlayıcının sayfasında girilir. Ödeme sayfasındaki kendi kart alanlarımız yalnız Ziraat'e aittir; yeni katman `baslat`'a her zaman `kart: false` gönderir. |
+| `kartAlani` | evet | `false`: kart bilgisi sağlayıcının sayfasında girilir (yönlendirme/iframe). `true`: kart ödeme sayfamızdaki alanlarda girilir; ya tarayıcıdan doğrudan sağlayıcının formuna gider (`akis: 'form'`, baslat dönüşünde `kartAlanlari`) ya da `kartSunucuda: true` ise sunucuya gelir. |
+| `kartSunucuda` | hayır | `true` ise (Moka United, Paynkolay) kart, ödeme sayfasının kendi formuyla `POST /odeme/3d/siparis` (ya da `/odeme/3d/tahsilat`) adresine gelir; katman kartı doğrular (`kartDogrula`) ve yalnız bu adaptörün `baslat`'ına `s.kart = { ad, no, ay, yil, cvv }` (ay 2 hane, yıl 4 hane) olarak verir. Kart yalnız istek belleğinde kalır: KV'ye, günlüğe, hata metnine (12+ haneli rakamlar maskelenir) ve yanıta girmez. `kartAlani: true` gerektirir. |
+| `bildirimHam` | hayır | `true` ise `bildirim(ctx, a, hamGovdeMetni, basliklar)` çağrılır (imza ham gövde üzerinden hesaplanan sağlayıcılar, ör. Lidio). |
 | `taksit` | evet | Sağlayıcı taksit destekliyor mu (bilgi). **Mağaza kuralı TEK ÇEKİM**: katman `baslat`'a her zaman `taksit: 0` gönderir, adaptör taksit seçeneğini kapatmalıdır. |
 | `testOrtami` | evet | `true` ise panelde "Test / Canlı" seçimi çıkar ve ayarda `a.test` olur. |
 | `bildirimUrl` | evet | `true` ise sağlayıcı sonucu sunucudan sunucuya bildirir. Panel `https://<alan>/odeme/bildirim/<kod>` adresini kopyalanabilir biçimde gösterir. |
@@ -83,12 +93,14 @@ Panel HTML'ine, `pos.js`'e ya da `akis.js`'e dokunmanız gerekmez.
 
 ```js
 { ad: 'merchant_key', etiket: 'Mağaza parolası', zorunlu: true, gizli: true, uzunluk: 100, ipucu: '…',
-  tur: 'metin' | 'url' | 'onay', secenekler: [{ deger, etiket }] }
+  tur: 'metin' | 'url' | 'onay' | 'secim', secenekler: [{ deger, etiket }] }
 ```
 
 - `gizli: true`: değer KV'ye yazılır ama panele **hiçbir zaman geri gönderilmez**. Panel yalnız "kayıtlı" rozeti gösterir. Boş gönderilirse eski değer korunur.
 - `tur: 'url'`: yalnız `https://` kabul edilir.
 - `tur: 'onay'`: onay kutusu.
+- `secenekler` (ve `tur: 'secim'`): panelde açılır liste. Boş değer (`deger: ''`) "varsayılan" seçeneği olabilir; listede olmayan değer kaydedilmez (422). Ör. Sipay/QNB Pay `hash_surumu`.
+- `taksitAcik`, `azamiTaksit` alan adı olamaz: katman bunları ayardan her zaman siler (tek çekim).
 - `aktif` ve `test` alanları katmana aittir; `alanlar` içinde tanımlanmaz.
 
 ### Fonksiyonlar
@@ -117,10 +129,16 @@ Döndürdüğü değer:
 - `{ tip: 'form', gateway, inputs: { … } }`
 - `{ tip: 'iframe', url }`
 - `{ tip: 'yonlendir', url }`
+- `{ tip: 'form', gateway, inputs, kartAlanlari: { ad, no, skt, cvv } | { ad, no, ay, yil, cvv }, kartYil?: 2|4 }`: kart tarayıcıdan doğrudan sağlayıcıya eklenir. `ay`/`yil` verilirse `teOdemeGit` AA/YY'yi böler; `kartYil: 4` ise yıl `20YY` olur (QNB Pay).
+- `{ tip: 'html', html }`: yalnız `kartSunucuda` adaptöründe. Sağlayıcının 3D formu `/odeme/3d/…` yanıtı olarak **kendi sayfasında** basılır; CSP: `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data:; form-action https:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'` (+ `X-Frame-Options: DENY`, `Cache-Control: no-store`). `worker.js` bu yolun CSP'sini ezmez.
+
+Her dönüş biçimine `sakla: { … }` eklenebilir (ör. Moka `codeForHash`, Lidio `systemTransId`). Katman bunu temizleyip (en çok 8 düz alan, 200 karakter; kart numarası/CVV içeren değer atılır) denemeyle birlikte (`pos_deneme[].sakla` / `deneme[].sakla`) saklar ve `sonuc`, `sorgu`, `iade`, `iptal` çağrılarına `sakla` olarak geri verir. Tarayıcıdan gelen değer hiçbir zaman `sakla` yerine geçmez.
+
+`yonlendir`/`iframe` adresi ve `form` hedefi `https://` olmalıdır; değilse katman yanıtı reddeder ve yedeğe geçer. Kart sunucuya gelmediyse (`/api/odeme/baslat` JSON yolu) `kartSunucuda` adaptörü atlanır; kart sunucuya geldiyse tarayıcıdan kart isteyen (`kartAlani`, `kartSunucuda` değil) adaptör atlanır.
 
 Başlatılamazsa `throw new Error('müşteriye gösterilebilir kısa metin')` yapılır. Katman bu durumda yedek sağlayıcıyı (yalnız yeni sağlayıcılar arasından) dener.
 
-#### `sonuc(ctx, a, { islemNo, tutar, govde, sorgu })`: müşteri dönüş sayfasına geldiğinde
+#### `sonuc(ctx, a, { islemNo, tutar, govde, sorgu, sakla })`: müşteri dönüş sayfasına geldiğinde
 
 - `govde`: dönüş isteğinin form ya da JSON alanları.
 - `sorgu`: `URLSearchParams`.
@@ -131,9 +149,15 @@ Dönüş değerleri:
 - `{ durum: 'odendi', onay, ref, kart, taksit, dogrulama: 'sorgu'|'imza'|'bildirim' }`: `ref`, iade ve iptalde gerekirse sağlayıcının işlem kimliğidir (ör. iyzico `paymentId`); `odeme_bilgi.ref` olarak saklanır.
 - `{ durum: 'kontrol', bankaKod, bankaMesaj, sorgu }`: ödeme alınmış olabilir ama doğrulanamadı. Sipariş "kontrol edin" notuyla kalır.
 - `{ durum: 'red', kod, mesaj, logMesaj, musteriMesaji }`
-- `{ durum: 'bekle' }`: sonuç henüz belli değil (bildirim bekleniyor). Sayfa 5 sn'de bir yenilenir.
+- `{ durum: 'bekle' }`: sonuç henüz belli değil (bildirim ya da sağlayıcının sahtekârlık kontrolü bekleniyor). Sipariş **ödendi sayılmaz**; müşteriye "Ödemeniz kontrol ediliyor" denir ve sayfa 5 sn'de bir (`&b=<sayaç>` ile, en çok 24 kez ≈ 2 dk) kendini yeniler; her yenilemede sağlayıcıya yeniden sorulur. Süre dolunca sipariş `kontrol` olur (tahsilatta `durum: 'kontrol'`, `bekle_islem`); bundan sonra geçerli bildirim, müşterinin dönüş sayfasına yeniden gelmesi ya da paneldeki **sorgu** (`/pos/sorgu`, yalnız panel oturumu) aynı doğrulamayla ödemeyi tamamlar.
 
-#### `bildirim(ctx, a, govde)`: yalnız `bildirimUrl: true` olan sağlayıcılarda
+Katman, adaptör `odendi` dese de `taksit > 1` ise sonucu `kontrol`e çevirir (tek çekim kuralı); adaptör hata fırlatırsa ya da tanınmayan bir durum dönerse sonuç `kontrol` olur.
+
+#### `bildirim(ctx, a, govde, basliklar)`: yalnız `bildirimUrl: true` olan sağlayıcılarda
+
+Katman isteğin gövdesini bir kez **ham** okur (en çok 64 KB). `bildirimHam: true` adaptöre ham metin, diğerlerine bu metinden ayrıştırılmış alanlar (JSON ya da form; 300 karakter kesmesi yok) verilir; 4. parametre istek başlıklarıdır (`Headers`).
+
+`durum` `'odendi'` ya da `'red'` dışında bir değerse (ör. `'bekle'`) ya da adaptör `durumKodu` verirse (ör. sorgu yapılamadı → 503) kayda hiçbir şey yazılmaz ve yanıt o kodla döner; sağlayıcı yeniden bildirir.
 
 `POST /odeme/bildirim/<kod>` isteğiyle çağrılır. İmza tutmazsa şunu döner: `{ gecerli: false, yanit, durumKodu }`.
 
@@ -151,7 +175,7 @@ Katman tutarı ve siparişi denetler. Uyuşmazlıkta sipariş `kontrol` olur. Bi
 
 - `sorgu(ctx, a, islemNo)` → `{ ok, tutar, onay, kart, kod, mesaj, ag? }`.
 - `iptal(ctx, a, { islemNo, tutar, bilgi, ip })` → `{ ok, kod, mesaj, onay? }`.
-- `iade(ctx, a, { islemNo, tutar, bilgi, ip })` → aynı biçimi döner. `bilgi` siparişin `odeme_bilgi` nesnesidir (`ref`, `onay`…).
+- `iade(ctx, a, { islemNo, tutar, bilgi, ip, sakla, ref, tarih })` → aynı biçimi döner. `bilgi` siparişin `odeme_bilgi` nesnesidir (`ref`, `onay`…). `ref` panelden verilmezse `bilgi.ref`'tir; `tarih` (YYYY-AA-GG) yalnız panelden verilirse gelir (Paynkolay: verilmezse işlem listesinden bulunur). Panel isteği: `POST /pos/iade { no, tutar, ref?, tarih? }`, `POST /pos/iptal { no, ref?, tarih? }`.
 - `test(ctx, a)` → `{ ok, mesaj }`. Para çekmeyen bir bağlantı denemesi yapar (ödeme anahtarı ya da oturum isteme vb.). Panel kaydetmeden önce de çağırabilir. Boş gizli alanlar kayıtlı değerle tamamlanır.
 
 ### Kurallar
@@ -169,6 +193,8 @@ Katman tutarı ve siparişi denetler. Uyuşmazlıkta sipariş `kontrol` olur. Bi
 | `odeme:altyapi` | `{ kart: 'ziraat-katilim' | <kod>, yedek: <kod>|null, taksit: false }`. Yoksa kart = `ziraat-katilim` (yeni katman devre dışı). `ziraat-katilim` seçiliyken yedek olmaz. |
 | `odeme:saglayici:<kod>` | Yeni sağlayıcıların ayarları `{ aktif, test, … }`. |
 | `odeme-kilit:<islemNo>` | Bildirim ve dönüş yarışını önleyen kilit (120 sn). |
+
+Kart verisi hiçbir KV anahtarına yazılmaz. Denemede yalnız `id`, `t`, `tutar`, `s` ve temizlenmiş `sakla` tutulur.
 | `ayar:pos` | Ziraat Katılım ayarları. **Bu katman okumaz/yazmaz** (yalnız "Ziraat açık mı" sorusu için `pos.js`'in `posAyar`/`kartAcik` fonksiyonları çağrılır). |
 
 Yeni sağlayıcının denemesi siparişte `pos_deneme[]`, tahsilatta `deneme[]` içinde `s: <kod>` alanıyla tutulur. Ödenen siparişin `odeme_bilgi` nesnesi `saglayici`/`saglayici_kod` taşır. Bu alanları taşımayan her kayıt Ziraat'indir ve `pos.js` tarafından işlenir.
@@ -178,7 +204,8 @@ Yeni sağlayıcının denemesi siparişte `pos_deneme[]`, tahsilatta `deneme[]` 
 | Yol | Görevi |
 |---|---|
 | `GET /api/odeme/istemci.js` | `window.teOdemeGit(yanit, kart, pencere)` |
-| `GET /api/odeme/durum` | Yalnız yeni sağlayıcı etkinken: `{ kart: true, taksit: false, saglayici, ad, tur, akis, kartAlani }` |
+| `GET /api/odeme/durum` | Yalnız yeni sağlayıcı etkinken: `{ kart: true, taksit: false, saglayici, ad, tur, akis, kartAlani, kartSunucuda }` |
+| `POST /odeme/3d/siparis`, `POST /odeme/3d/tahsilat` | Yalnız yeni sağlayıcı etkinken; kart sunucuya gelen sağlayıcılar. Form alanları: `no, t, link` (ya da `id, t`) ve `kart_ad, kart_no, kart_ay, kart_yil, kart_cvv`. Başka kaynaktan (Origin) gelen istek 403, geçersiz kart 422. Yanıt: 303 yönlendirme ya da 3D HTML sayfası |
 | `POST /api/odeme/baslat` | Yalnız yeni sağlayıcı etkinken: adaptörün `baslat` sonucu + `saglayici` |
 | `GET/POST /odeme/donus/<kod>?n=<islemNo>` | Sipariş dönüş sayfası (`sonuc`); ödendiyse `/odeme/sonuc`'a gönderir |
 | `GET/POST /tahsilat/donus/<kod>?n=<islemNo>` | Tahsilat dönüş sayfası; ödendiyse `/tahsilat/sonuc`'a gönderir |
@@ -213,6 +240,24 @@ Panelde yeni sağlayıcılar Ayarlar › Ödeme altında, Ziraat kartının **al
 - Dönüş imzası için gizli anahtar isteğe bağlıdır. Yazılmasa da ödeme QUERYTRANSACTION ile doğrulanır.
 - Taksit üye işyeri panelinden kapatılmalıdır; API IP kısıtı varsa Cloudflare çıkışına izin verilmelidir.
 
+### Sipay ve QNB Pay
+
+- Merchant Key, App Key (app_id), App Secret girilir. Satış bildirimi için sağlayıcı panelinde bildirim (webhook) tanımlanır, adresi `https://<alan>/odeme/bildirim/sipay` (ya da `/qnbpay`); tanımın anahtar adı "Satış bildirimi anahtar adı" alanına yazılır.
+- "Hash sürümü" açılır listeden seçilir (Varsayılan: Sipay v2, QNB Pay v1).
+- QNB Pay'de kart ödeme sayfamızda girilir ve tarayıcıdan doğrudan QNB Pay'e (paySmart3D) gönderilir; ay ve yıl ayrı alanlardır.
+- Sonuç her zaman `checkstatus` sorgusuyla doğrulanır; `Pending` sonuç "bekle"dir.
+
+### Moka United ve Paynkolay (kart sunucuda)
+
+- Kart ödeme sayfamızda girilir, `POST /odeme/3d/…` ile sunucuya gelir ve yalnız bellekte sağlayıcıya iletilir. Site PCI DSS SAQ A-EP kapsamına girer; sağlayıcı ek beyan isteyebilir.
+- Moka: bayi kodu, API kullanıcı adı ve şifresi. Paynkolay: satış/liste/iptal SX değerleri ve Merchant Secret Key (liste SX zorunlu: ödeme sipariş numarasıyla PaymentList'ten eşleştirilir).
+- Paynkolay'ın döndürdüğü 3D formu kendi sayfasında sıkı CSP ile basılır.
+
+### Lidio, Tosla, Tami, EsnekPOS (ortak ödeme sayfası)
+
+- Kart sağlayıcının sayfasında girilir. Lidio'ya bildirim adresi `https://<alan>/odeme/bildirim/lidio` bildirilir (JSON, başarı yanıtı "OK"); Lidio canlıda sunucu IP izni ister, Cloudflare Worker'ların sabit IP'si yoktur.
+- Tami ve EsnekPOS'ta taksit seçenekleri sağlayıcıya kapattırılmalıdır; taksitli ödeme gelirse sipariş "kontrol"de kalır.
+
 ## Testler
 
 ```
@@ -224,13 +269,72 @@ node --import ./tests/odeme/cf-yukle.mjs --test 'tests/odeme/*.test.mjs'
 | Dosya | Neyi doğrular |
 |---|---|
 | `saglayicilar.test.mjs` | PayTR, iyzico ve Paratika hash ve imza vektörleri (iyzico dokümanındaki örnek dahil); sahte imza ve yanlış tutar reddi |
-| `katman.test.mjs` | Ziraat varsayılanken yeni katmanın hiçbir ödeme/panel ucuna karışmadığı (`null`) ve `ayar:pos`'a dokunmadığı; PayTR seçiliyken başlatma, bildirim (sahte, yanlış tutar, tekrar), dönüş yönlendirmesi; yedeğe geçiş; iyzico dönüşü; tahsilat; iade yönlendirmesi; panel API'sinde gizli alan maskesi |
+| `entegre.test.mjs` | Kayda bağlı 8 kuruluş (Sipay, QNB Pay, Moka United, Lidio, Tosla, Paynkolay, Tami, EsnekPOS) için akış uçtan uca: başlat (yönlendirme, QNB form + ay/yıl, Moka 303, Paynkolay 3D HTML + CSP) → dönüş red / yanlış tutar / ödendi → tekrar çift işlemez → iade ve iptal sağlayıcı ucuna; sahte imza (bildirim/dönüş), Lidio ham gövde imzası, `bekle` → kontrol → bildirim/dönüş/panel sorgusu tamamlar; kart verisinin KV'ye ve hata metnine girmediği; tek çekim; KV biçimi; panel seçim alanları; Ziraat varsayılanında `/odeme/3d` devre dışı |
+| `sipay.test.mjs`, `qnbpay.test.mjs`, `moka-united.test.mjs`, `lidio.test.mjs`, `tosla.test.mjs`, `paynkolay.test.mjs`, `tami.test.mjs`, `esnekpos.test.mjs` | Adaptörlerin kendi hash/imza vektörleri ve sonuç kuralları |
+| `katman.test.mjs` | Sözleşme testi (kayıttaki her adaptör: alanlar, panel notu, KV biçimi, akış/kart bayrakları, `test()`); Ziraat varsayılanken yeni katmanın hiçbir ödeme/panel ucuna karışmadığı (`null`) ve `ayar:pos`'a dokunmadığı; PayTR seçiliyken başlatma, bildirim (sahte, yanlış tutar, tekrar), dönüş yönlendirmesi; yedeğe geçiş; iyzico dönüşü; tahsilat; iade yönlendirmesi; panel API'sinde gizli alan maskesi |
 
 Yeni adaptör yazan, `saglayicilar.test.mjs` dosyasına kendi vektörlerini ve en az bir "sahte imza reddedilir" ile bir "yanlış tutar ödendi sayılmaz" testini eklemelidir. `katman.test.mjs` içindeki sözleşme testi kayıttaki her adaptörü kendiliğinden denetler.
 
 ## DOKÜMANLA DOĞRULA listesi
 
 Bu ayrıntılar resmî dokümanla doğrulanamadı. Canlıya almadan önce sağlayıcıdan teyit edin.
+
+### Katman (kart sunucuda / 3D HTML)
+
+- Paynkolay `BANK_REQUEST_MESSAGE` formunun yalnız satır içi betik ve `https://` form hedefi kullandığı (3D sayfasının CSP'si harici betik/stil yüklemeye izin vermez).
+
+### Sipay ve QNB Pay (`_ccpayment.js`)
+
+- Sipay test adresi `provisioning.sipay.com.tr` (topluluk paketinden; resmî SDK'da yok).
+- `checkstatus` yanıtında başarılı satışın `transaction_status` değeri ("Completed") ve tutar alanı (`transaction_amount` / `product_price`).
+- `paySmart3D`'nin tarayıcı form POST'unu Bearer token olmadan kabul ettiği.
+- `expiry_year`'ın 4 hane beklendiği (katman `kartYil: 4` ile 20YY gönderir).
+- `max_installment=1`'in yalnız peşin gösterdiği.
+- Satış bildirimi alan adları (`status, total, invoice_id, order_id, currency_code`) ve beklenen yanıt gövdesi.
+- Ayrı iptal ucu kullanılmadı; tam tutarlı iade aynı gün iptal olarak işlenir mi.
+- QNB Pay: hash v2 desteği (varsayılan v1), `/api/refund` ucunun ve alanlarının Sipay ile aynı olduğu, satış bildirimi (`sale_web_hook_key`) desteği, `checkstatus` yanıt alanları.
+
+### Moka United
+
+- Canlı adres `service.mokaunited.com` (eski `service.moka.com`) ve test adresi `service.refmokaunited.com`.
+- `PaymentStatus` 2 = tamamlandı, `TrxStatus` 1 = başarılı kodları.
+- API'de IP izni zorunlu mu.
+
+### Lidio
+
+- Canlı adres `api.lidio.com`.
+- `StartHostedPaymentProcess` adres alan adları.
+- Bildirim gövdesinde sipariş no alanı.
+- `Refund` metodunun adı, alanları, kısmi iade desteği ve aynı gün iptal ayrımı.
+
+### Tosla
+
+- Sorgu yanıtında sipariş durumu alanının adı (`OrderStatus` / `RequestStatus`) ve kodları.
+- Başarılı yanıtta `Code` alanı.
+
+### Paynkolay
+
+- `rnd` ve liste tarihlerinin Türkiye saatiyle beklendiği.
+- PaymentList yanıtının sarmalı (`LIST`), satır alanları (`CLIENT_REFERENCE_CODE, STATUS, REFERENCE_CODE, AUTH_CODE`, tutar ve tarih alan adları) ve en geniş tarih aralığı.
+- Kart yılının 4 hane mi 2 hane mi beklendiği.
+- `AUTHORIZATION_AMOUNT` biçimi ve komisyon dahil olup olmadığı.
+- Yanlış SX/anahtar için liste yanıtındaki hata kodu.
+
+### Tami
+
+- Canlı portal adresi `portal.tami.com.tr`.
+- `orderStatus` değerleri.
+- Ortak sayfa token isteğinin `securityHash`'siz gönderildiği; taksiti kapatan bir alan bulunamadı.
+- Ortak sayfanın dönüşte gönderdiği alanlar (`hashedData`).
+- Ortak sayfada çekimi Tami'nin kendisinin tamamladığı (`/payment/complete-3ds` gerekmediği).
+
+### EsnekPOS
+
+- Dönüşteki `HASH` formülü (bilinmiyor; karar yalnız `ProcessQuery`'de).
+- Tutar ondalık ayracı (nokta).
+- Ortak sayfada taksiti kapatan istek alanı.
+- `SYNC_WITH_POS` alanının anlamı ve `AMOUNT` biçimi.
+- Ayrı iptal ucu (iptal, tam tutarlı iade olarak yapılır).
 
 ### Paratika
 

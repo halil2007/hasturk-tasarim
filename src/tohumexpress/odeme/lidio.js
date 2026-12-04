@@ -58,12 +58,13 @@ export default {
   baslik: 'Lidio',
   aciklama: 'Ödeme kuruluşu (Lidio). Kart bilgisi Lidio’nun ödeme sayfasında girilir; sonuç sunucudan Lidio’ya sorgulanarak doğrulanır. Not: Lidio API isteklerinde sunucu IP izni ister; Cloudflare Worker’ların sabit IP’si yoktur, kurulumdan önce Lidio ile görüşülmeli.',
   tur: 'odeme-kurulusu',
-  kv: 'ayar:odeme:lidio',
+  kv: 'odeme:saglayici:lidio', // katmanın tek KV biçimi
   akis: 'yonlendir',
   kartAlani: false,
   taksit: true,
   testOrtami: true,
   bildirimUrl: true,
+  bildirimHam: true, // bildirim(ctx, a, hamGövdeMetni, istekBaşlıkları): imza ham gövde üzerinden
   alanlar: [
     { ad: 'isyeri_kodu', etiket: 'Üye işyeri kodu (MerchantCode)', zorunlu: true, uzunluk: 40 },
     { ad: 'api_key', etiket: 'API anahtarı (MxS2S ile ya da onsuz)', zorunlu: true, gizli: true, uzunluk: 200 },

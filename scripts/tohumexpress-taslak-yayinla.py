@@ -698,10 +698,14 @@ ODEME_YENI_JS = """
 <script src="/api/odeme/istemci.js"></script>
 <script>/* ODEME_YENI */
 (function(){
-  var D=null,hz=false;
+  var D=null,hz=false,adE=function(){return String(D&&D.ad||'ödeme kuruluşu').replace(/[<>&"]/g,'')};
+  var KIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   var uygula=function(){if(!D||!hz)return;var cf=document.querySelector('.cardwrap .cfields');if(!cf)return;
+    if(D.kartAlani){/* kart alanları sitede kalır (ODEME_PRO doğrulaması aynen); yalnız güven notu sağlayıcıya göre */
+      if(!cf.querySelector('.kDis'))cf.insertAdjacentHTML('afterbegin','<div class="kGuven kDis">'+KIL+'<span>'+(D.kartSunucuda?'Kart bilgileriniz şifreli bağlantıyla <b>'+adE()+'</b> ödeme altyapısına iletilir, sitemizde saklanmaz.':'Kart bilgileriniz tarayıcınızdan doğrudan <b>'+adE()+'</b> ödeme altyapısına gönderilir, sitemize gelmez.')+' Onay bankanızın 3D Secure ekranında yapılır. Tek çekim.</span></div>');
+      return}
     cf.querySelectorAll('.f').forEach(function(x){x.style.display='none'});
-    if(!cf.querySelector('.kDis'))cf.insertAdjacentHTML('afterbegin','<div class="kGuven kDis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Kart bilgilerinizi siparişi onayladıktan sonra <b>'+String(D.ad||'ödeme kuruluşunun').replace(/[<>&"]/g,'')+'</b> güvenli ödeme sayfasında gireceksiniz. Kart bilgileriniz sitemize gelmez.</span></div>');
+    if(!cf.querySelector('.kDis'))cf.insertAdjacentHTML('afterbegin','<div class="kGuven kDis">'+KIL+'<span>Kart bilgilerinizi siparişi onayladıktan sonra <b>'+adE()+'</b> güvenli ödeme sayfasında gireceksiniz. Kart bilgileriniz sitemize gelmez.</span></div>');
     if(!cf.querySelector('.tkSec')){cf.insertAdjacentHTML('beforeend','<div class="tkSec"><div class="tkB">Taksit Seçenekleri</div><div class="tkR"><span class="tkC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Tek Çekim</b><span class="tkT"></span></div></div>');
       var tT=cf.querySelector('.tkT'),gT=document.querySelector('.gTop'),yz=function(){if(tT&&gT)tT.textContent=gT.textContent};if(gT&&window.MutationObserver)new MutationObserver(yz).observe(gT,{childList:true,characterData:true,subtree:true});yz()}
     window.teKartAl=function(){return {}}};
@@ -709,12 +713,24 @@ ODEME_YENI_JS = """
   var gonder=function(no,t){return fetch('/api/odeme/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:no,t:t||window.__odT||''})}).then(function(r){return r.json().then(function(d){
     if(!r.ok||!d.tip||!window.teOdemeGit)throw new Error(d.hata||'Ödeme başlatılamadı');var b=document.getElementById('payBtn');if(b)b.textContent='Ödeme sayfası açılıyor…';
     window.teOdIfrKapat=function(){location.href='/odeme?tekrar='+encodeURIComponent(no)+'&t='+encodeURIComponent(t||window.__odT||'')};window.teOdemeGit(d)})})};
-  fetch('/api/odeme/durum').then(function(r){return r.json()}).then(function(d){if(!d||!d.kart||!d.saglayici||d.kartAlani!==false)return;
-    D=d;window.teKartOde=gonder;if(window.teKartAl)hz=true;uygula();
+  /* Kart alanı sitede olan sağlayıcı: kart sunucuya (POST /odeme/3d/siparis) ya da tarayıcıdan doğrudan sağlayıcının formuna gider */
+  var gonderK=function(no,t,kart){if(!kart||!kart.no||!window.teKartliOde)return Promise.reject(new Error('Kart bilgilerini kontrol edin.'));var b=document.getElementById('payBtn');if(b)b.textContent='Bankanıza yönlendiriliyor…';
+    return window.teKartliOde({sunucu:!!D.kartSunucuda,tur:'siparis',adres:'/api/odeme/baslat',govde:{no:no,t:t||window.__odT||''}},kart)};
+  fetch('/api/odeme/durum').then(function(r){return r.json()}).then(function(d){if(!d||!d.kart||!d.saglayici)return;
+    D=d;window.teKartOde=d.kartAlani?gonderK:gonder;if(window.teKartAl)hz=true;uygula();
     var qs=new URLSearchParams(location.search),q=qs.get('tekrar'),qt=qs.get('t')||'';if(!q)return;
-    var ciz=function(){var m=document.querySelector('main');if(!m)return;var no=String(q).replace(/[^0-9]/g,'');
-      m.innerHTML='<div style="max-width:460px;margin:40px auto;padding:0 16px"><h1 class="serif" style="font-size:24px;margin:0 0 6px">Kartla ödemeyi tamamlayın</h1><p style="margin:0 0 16px;color:#5b6b60">Sipariş no <b>'+no+'</b>. Kart bilgilerinizi '+String(d.ad||'ödeme kuruluşunun').replace(/[<>&"]/g,'')+' güvenli ödeme sayfasında girip onaylayacaksınız. Tek çekim.</p><p id="rHata" style="margin:0 0 10px;color:#b42318;font-weight:600;font-size:14px"></p><button id="rGo" type="button" style="width:100%;height:54px;border:0;border-radius:14px;background:var(--g,#1d6b34);color:#fff;font-weight:800;font-size:17px;cursor:pointer">Ödemeye geç</button></div>';
-      var b=document.getElementById('rGo');b.onclick=function(){b.disabled=true;b.textContent='Ödeme sayfası açılıyor…';gonder(q,qt).catch(function(e){b.disabled=false;b.textContent='Ödemeye geç';document.getElementById('rHata').textContent=String(e.message)})}};
+    var ciz=function(){var m=document.querySelector('main');if(!m)return;var no=String(q).replace(/[^0-9]/g,''),st='height:48px;border:1.5px solid #dfe5dc;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;width:100%;box-sizing:border-box';
+      var kf=d.kartAlani?'<div style="display:grid;gap:10px;margin:0 0 12px"><input id="rAd" placeholder="Kart üzerindeki ad soyad" autocomplete="cc-name" maxlength="50" aria-label="Kart üzerindeki ad soyad" style="'+st+'"><input id="rNo" placeholder="Kart numarası" inputmode="numeric" autocomplete="cc-number" maxlength="23" aria-label="Kart numarası" style="'+st+'"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="rSkt" placeholder="AA/YY" inputmode="numeric" maxlength="5" autocomplete="cc-exp" aria-label="Son kullanma tarihi" style="'+st+'"><input id="rCvv" placeholder="CVV" inputmode="numeric" maxlength="4" autocomplete="cc-csc" aria-label="Güvenlik kodu" style="'+st+'"></div></div>':'';
+      var ac=d.kartAlani?(d.kartSunucuda?'Kart bilgileriniz şifreli bağlantıyla '+adE()+' ödeme altyapısına iletilir, sitemizde saklanmaz; ardından bankanızın 3D Secure ekranında onaylayın.':'Kart bilgileriniz doğrudan '+adE()+' ödeme altyapısına gönderilir, sitemize gelmez; ardından bankanızın 3D Secure ekranında onaylayın.'):'Kart bilgilerinizi '+adE()+' güvenli ödeme sayfasında girip onaylayacaksınız.';
+      m.innerHTML='<div style="max-width:460px;margin:40px auto;padding:0 16px"><h1 class="serif" style="font-size:24px;margin:0 0 6px">Kartla ödemeyi tamamlayın</h1><p style="margin:0 0 16px;color:#5b6b60">Sipariş no <b>'+no+'</b>. '+ac+' Tek çekim.</p>'+kf+'<p id="rHata" role="alert" style="margin:0 0 10px;color:#b42318;font-weight:600;font-size:14px"></p><button id="rGo" type="button" style="width:100%;height:54px;border:0;border-radius:14px;background:var(--g,#1d6b34);color:#fff;font-weight:800;font-size:17px;cursor:pointer">Ödemeye geç</button></div>';
+      var g=function(i){return document.getElementById(i)},b=g('rGo'),hE=g('rHata');
+      if(d.kartAlani){g('rSkt').oninput=function(e){var x=e.target.value.replace(/\\D/g,'').slice(0,4);e.target.value=x.length>2?x.slice(0,2)+'/'+x.slice(2):x};g('rNo').oninput=function(e){e.target.value=e.target.value.replace(/\\D/g,'').slice(0,19).replace(/(\\d{4})(?=\\d)/g,'$1 ')}}
+      var kartAl=function(){var n=g('rNo').value.replace(/\\D/g,''),sk=g('rSkt').value.replace(/\\D/g,''),cv=g('rCvv').value.replace(/\\D/g,''),ad=g('rAd').value.trim(),t=0,c=false,ay=+sk.slice(0,2),yl=+sk.slice(2),nw=new Date(),yy=nw.getFullYear()%100,h='';
+        for(var i=n.length-1;i>=0;i--){var x=+n[i];if(c){x*=2;if(x>9)x-=9}t+=x;c=!c}
+        if(ad.length<3)h='Kart üzerindeki adı yazın.';else if(n.length<15||n.length>19||t%10)h='Kart numarasını kontrol edin.';else if(sk.length!==4||ay<1||ay>12||yl<yy||(yl===yy&&ay<nw.getMonth()+1))h='Son kullanma tarihini AA/YY biçiminde yazın.';else if(cv.length<3)h='Güvenlik kodunu (CVV) yazın.';
+        hE.textContent=h;return h?null:{ad:ad.slice(0,50),no:n,skt:sk,cvv:cv}};
+      b.onclick=function(){var k=null;if(d.kartAlani){k=kartAl();if(!k)return}b.disabled=true;b.textContent=d.kartAlani?'Bankanıza yönlendiriliyor…':'Ödeme sayfası açılıyor…';
+        (d.kartAlani?gonderK(q,qt,k):gonder(q,qt)).catch(function(e){b.disabled=false;b.textContent='Ödemeye geç';hE.textContent=String(e.message)})}};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(ciz,0)});else ciz()
   }).catch(function(){});
 })();
@@ -918,12 +934,18 @@ def _giyim():  # Tema havuzu: Giyim şablon seti (/~giyim/…)
     sp = _iu.spec_from_file_location('giyim_sablon', os.path.join(KOK, 'scripts', 'giyim-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
     return m.dosyalar()
 
+def _market():  # Tema havuzu: Market şablon seti (/~market/…)
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('market_sablon', os.path.join(KOK, 'scripts', 'market-sablon.py')); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.dosyalar()
+
 def worker_kodu():
     U = urunler()
     F = dosyalar()
     F.update(_matbaa())
     F.update(_petshop())
     F.update(_giyim())
+    F.update(_market())
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',

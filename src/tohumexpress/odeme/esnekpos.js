@@ -6,7 +6,7 @@
 // Kimlik bilgisi (MERCHANT, MERCHANT_KEY) istek gövdesinde gider; ayrı imza yoktur.
 // DOKÜMANLA DOĞRULA: dönüşteki HASH alanının formülü hiçbir kaynakta yok. Bu yüzden dönüş verisine hiç güvenilmez;
 //   karar yalnız sunucudan ProcessQuery ile verilir (STATUS=SUCCESS, RETURN_CODE=0, sipariş no, başarılı satış satırı, tutar).
-// Ayar KV "ayar:odeme:esnekpos": { aktif, test, merchant, merchant_key }.
+// Ayar KV "odeme:saglayici:esnekpos": { aktif, test, merchant, merchant_key }.
 import { istek, jsonOku, tutarEsit, yuvarla, adSoyad } from './yardimci.js';
 
 const API = { canli: 'https://posservice.esnekpos.com', test: 'https://posservicetest.esnekpos.com' };
@@ -42,7 +42,7 @@ export default {
   baslik: 'EsnekPOS (Elekse / hoppa)',
   aciklama: 'Ödeme kuruluşu (hoppa / Payhoppa). Müşteri EsnekPOS’un ortak ödeme sayfasına yönlendirilir; sonuç sunucudan EsnekPOS’a sorgulanıp tutarla doğrulanır.',
   tur: 'odeme-kurulusu',
-  kv: 'ayar:odeme:esnekpos',
+  kv: 'odeme:saglayici:esnekpos', // katmanın tek KV biçimi
   akis: 'yonlendir',
   kartAlani: false,
   taksit: true,

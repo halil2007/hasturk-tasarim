@@ -12,6 +12,9 @@ import { magazaUygula } from './magaza.js';
 import { renkParam, renkEkle } from './tema-renk.js';
 import { psBlogListe, psBlogSayfa } from './petshop-blog.js';
 import { psDemoUrun } from './petshop-urun.js';
+import { mkUrunHtml, mkEsc } from './market-urun.js';
+import { mkBlogListe, mkBlogSayfa } from './market-blog.js';
+import { marketAyarEkle, MK_VARSAYILAN } from './market-ayar.js';
 
 export const HAVUZ = [
   // 'Tohum' + ' Express': pompa yayın betiği bu metni kendi adıyla değiştirdiği için parçalı yazılır
@@ -28,6 +31,9 @@ export const HAVUZ = [
   { id: 'giyim', ad: 'Giyim', etiket: 'Kadın, erkek ve çocuk giyim', yeni: true,
     aciklama: 'Giyim, ayakkabı ve aksesuar satan mağazalar için: büyük görselli dergi düzeni, görselli mega menü, beden ve renk filtreleri, ürün sayfasında renk/beden seçimi, beden tablosu ve “Bedenimi bul”, kombini tamamla; Hesabım’da iade ve değişim ile beden profili. Beden tabloları ve değişim talepleri Moda ve Beden uygulamasıyla çalışır.',
     renkler: ['#1C1C1C', '#141414', '#A2402B', '#F6F3EF'], onizleme: '/giyim-demo', gerekli: ['moda'], onerilen: ['soru'] },
+  { id: 'market', ad: 'Market', etiket: 'Gıda, temizlik ve günlük ihtiyaç', yeni: true,
+    aciklama: 'Online market ve şarküteriler için: reyonlara göre kalıcı kategori menüsü, yoğun ürün ızgarası ve kartta +/− ile sepete ekleme, kg/L birim fiyatı ve 0,5 kg adımlı tartılı satış, teslimat günü ve saat aralığı seçimi, minimum sepet tutarı, "ürün yoksa" tercihi, ürün türüne göre besin değerleri, içindekiler ve alerjen ya da kullanım ve uyarı bilgisi.',
+    renkler: ['#0E7C66', '#123B33', '#E5532D', '#F5F7F6'], onizleme: '/market-demo', gerekli: [], onerilen: ['adet'] },
 ];
 const TEMA = (id) => HAVUZ.find((t) => t.id === id);
 export const yerelTema = (F) => (F && F['/tohumexpress-foto/ip-logo.webp'] ? 'pompa' : 'tohum');
@@ -63,9 +69,10 @@ export function markaDoldur(h, url, m = {}) {
   h = h.split(' | matbaa-alan.invalid').join(' | Firma Adı').split('matbaa-alan.invalid').join(url.host);
   if (h.includes('petshop-alan.invalid')) h = h.split(' | petshop-alan.invalid').join(' | Firma Adı').split('petshop-alan.invalid').join(url.host);
   if (h.includes('giyim-alan.invalid')) h = h.split(' | giyim-alan.invalid').join(' | Firma Adı').split('giyim-alan.invalid').join(url.host);
+  if (h.includes('market-alan.invalid')) h = h.split(' | market-alan.invalid').join(' | Firma Adı').split('market-alan.invalid').join(url.host);
   const ad = String(m.ad || m.magaza_adi || '').trim().slice(0, 60);
   if (ad) h = h.split('Firma Adı').join(esc(ad));
-  if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo(?: psLogo)?"><b data-marka>[^<]*<\/b><i>LOGO<\/i><\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
+  if (m.logo && /^(https:\/\/|\/)[^\s"'<>]+$/.test(m.logo)) h = h.replace(/<span class="mtLogo(?: psLogo| mkLogo)?">(?:<i class="mkLogo-i"><svg[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg><\/i>)?<b data-marka>[^<]*<\/b>(?:<i>LOGO<\/i>)?<\/span>/g, `<img src="${esc(m.logo)}" alt="${esc(ad || 'Logo')}" style="height:100%;width:auto;max-width:220px;object-fit:contain">`);
   return h;
 }
 
@@ -266,5 +273,87 @@ export async function petshopDemoYanit(req, env, url, F, opt = {}) {
   const ek = '<meta name="robots" content="noindex,nofollow"><script>var __dp=location.pathname.replace(/^\\/petshop-demo(?=\\/|$)/,"")||"/";window.CANLI=' + js(C) + ';' + PS_DEMO_JS + '</script><style>' + PS_DEMO_CSS + '</style>';
   h = h.replace(/<meta name="robots"[^>]*>/gi, '').replace('<head>', '<head>' + ek);
   h = h.replace(/<body([^>]*)>/, '<body$1><div class="mtDemoBant">Pet Shop teması · tasarım önizlemesi (demo) — fiyatlar örnektir, sipariş alınmaz</div>');
+  return new Response(req.method === 'HEAD' ? null : h, { headers: bas });
+}
+
+// ---------- Market teması önizlemesi: /market-demo ve /market-demo/... (aktif temadan bağımsız, yalnız GET, noindex) ----------
+// Ürünler: veri/market/urunler.json (gerçek katalog) varsa onlar, yoksa örnek ürünler (market-sablon.py → F['/~market/ornek-urunler.json']).
+// Tartılı ürünlerde fiyat 0,5 kg içindir (sepet tam sayı adetle çalışır). Sepet çalışır; sipariş/ödeme/form gönderimi istemcide engellenir. KV'ye yazılmaz.
+const MK_DEMO = '/market-demo';
+const MK_SAYFA = { ...PS_SAYFA };
+const MK_DEMO_JS = demoJs(MK_DEMO).replace("document.querySelectorAll('.now2,.add2').forEach(function(x){if(x.classList.contains('now2'))x.style.display='none'})", '');
+const MK_DEMO_CSS = DEMO_CSS.replace('background:#FF6B4A', 'background:#123B33').replace('background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18', 'background:#FDEEE8;border:1.5px solid #E5532D;color:#8A2A12').replace('#waBtn,.ship,#ship{display:none!important}', '')
+  + '.mtDemoBant{z-index:45}';
+let MK_L = null, MK_BY = null;
+// reyon fotoğraflarının gösterdiği ürünler (veri/market/foto/foto.json alt metinleri)
+const MK_FOTO_UYAR = {
+  'meyve-sebze': /portakal|mandalina|üzüm/, 'et-tavuk-balik': /dana|kuzu|kıyma|antrikot|kuşbaşı|bonfile|pirzola/, 'sut-kahvaltilik': /kaşar/,
+  'temel-gida': /^(?!.*haşlanmış).*(mercimek|nohut|fasulye|bulgur|pirinç|barbunya)/, 'atistirmalik': /^(?!.*(çikolata|gofret|lokum)).*(fındık|fıstık|badem|ceviz|kuruyemiş|leblebi)/,
+  'icecek': /gazoz|maden suyu/, 'firin-pastane': /ekmek|ekmeğ|somun|bazlama/, 'dondurulmus': /orman meyve|böğürtlen|ahududu/,
+  'temizlik': /yüzey temizleyici|cam temizleyici|mikrofiber/, 'kisisel-bakim': /^(?!.*sıvı).*sabun/, 'ev-yasam': /fırça|spatula|silikon/,
+};
+function mkUrunler(F) {
+  if (MK_L) return MK_L; let L = [];
+  try { const v = JSON.parse((F['/~market/ornek-urunler.json'] || [])[2] || '{}'); L = Array.isArray(v) ? v : v.urunler || []; } catch (e) {}
+  return (MK_L = L.filter((u) => u && /^[a-z0-9-]{2,120}$/.test(u.slug || '')));
+}
+const mkBlogDemo = (F) => MK_BY || (MK_BY = (() => { try { return JSON.parse((F['/~market/blog-demo.json'] || [])[2] || '{}').yazilar || []; } catch (e) { return []; } })());
+// istemcinin kullandığı kısa ürün bilgisi (ölçü, tür, özellik, menşei, çok satan sırası)
+const mkKisa = (u) => { const x = { k: u.kat || '', a: u.alt || '', m: String(u.miktar || '').slice(0, 30), o: +u.olcu || 0, b: u.olcu_birim || '', st: +u.stok || 0 };
+  if (u.tartili) x.t = 1; if (Array.isArray(u.ozellik) && u.ozellik.length) x.oz = u.ozellik.slice(0, 6); if (u.mensei) x.mn = String(u.mensei).slice(0, 40); if (u.cok_satan) x.cs = +u.cok_satan; if (u.tur) x.tr = u.tur; if (u.t) x.y = u.t; return x; };
+export async function marketDemoYanit(req, env, url, F, opt = {}) {
+  const yol = decodeURIComponent(url.pathname).replace(/\/+$/, '');
+  if (yol !== MK_DEMO && !yol.startsWith(MK_DEMO + '/')) return null;
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Demo: yalnız görüntüleme', { status: 405 });
+  const alt = yol.slice(MK_DEMO.length + 1), ilk = alt.split('/')[0];
+  const sayfa = Object.hasOwn(MK_SAYFA, ilk) ? MK_SAYFA[ilk] : /^[a-z0-9-]{2,120}$/.test(ilk) ? 'urun' : null;
+  const bsl = sayfa === 'blog' ? alt.split('/')[1] || '' : '', BY = sayfa === 'blog' ? mkBlogDemo(F) : null, by = bsl ? BY.find((y) => y.slug === bsl) : null;
+  const f = sayfa && (bsl ? by && F['/~market/tohumexpress-blog-sablon.html'] : F['/~market/tohumexpress-' + sayfa + '.html']);
+  const bas = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (!f) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo sayfası bulunamadı. <a href="' + MK_DEMO + '">Demo ana sayfa</a></p>', { status: 404, headers: bas });
+  const L = mkUrunler(F), yer = url.origin + '/tohumexpress-foto/mk-yer.webp', C = {}, U = {}, ok = (x) => /^(https:\/\/|\/)[^\s"'<>]+$/.test(String(x || ''));
+  // ürün fotoğrafı olmayan örnek üründe reyonun fotoğrafı; o da yoksa düz yer tutucu
+  // reyon fotoğrafı yalnız ürünü gerçekten gösteriyorsa (ör. çuvalda bakliyat → mercimek); uymuyorsa yanlış fotoğraf yerine görselsiz kart
+  const katFoto = (k, ad) => (/^[a-z0-9-]{2,60}$/.test(k || '') && F['/tohumexpress-foto/mk-kat-' + k + '.webp'] && MK_FOTO_UYAR[k] && MK_FOTO_UYAR[k].test(String(ad || '').toLocaleLowerCase('tr')) ? url.origin + '/tohumexpress-foto/mk-kat-' + k + '.webp' : yer);
+  const sl = sayfa === 'urun' ? String(ilk === 'urun' ? url.searchParams.get('u') || '' : ilk).split('|')[0] : '';
+  for (const u of L) {
+    const c = { yeni: true, ad: String(u.ad || u.slug).slice(0, 160), marka: String(u.marka || '').slice(0, 60), fiyat: +u.fiyat || 0, stok: +u.stok > 0 ? +u.stok : 0, img: ok(u.img) ? u.img : katFoto(u.kat, u.ad), kategori: /^[a-z0-9-]{2,60}$/.test(u.kat || '') ? u.kat : 'temel-gida' };
+    if (u.eski && +u.eski > c.fiyat) c.eski = +u.eski;
+    if (u.alt_ad) c.alt = [String(u.alt_ad).slice(0, 80)];
+    if (/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d$/.test(u.t || '')) c.t = u.t;
+    if (u.slug === sl && Array.isArray(u.galeri) && u.galeri.length) c.galeri = u.galeri.filter(ok);
+    C[u.slug] = c; U[u.slug] = mkKisa(u);
+  }
+  if (sayfa === 'urun' && !C[sl]) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo ürünü bulunamadı. <a href="' + MK_DEMO + '/kategori">Ürünler</a></p>', { status: 404, headers: bas });
+  let h = f[2].replace(/<script>window\.CANLI=[\s\S]*?<\/script>/g, '');
+  if (BY) h = by ? mkBlogSayfa(h, by, { origin: url.origin, kok: url.origin + MK_DEMO, ilgili: BY }) : mkBlogListe(h, BY, { origin: url.origin, kok: url.origin + MK_DEMO });
+  const ayar = opt.market || MK_VARSAYILAN;
+  let det = '';
+  if (sl) { // ilk HTML'de ürünün kendi bilgisi (src/tohumexpress/market-urun.js; tarayıcıyla aynı işlev)
+    const u = L.find((x) => x.slug === sl), c = C[sl];
+    const K = {}; const km = h.match(/window\.MK_KAT=(\[[\s\S]*?\]);window\.MK_SAYFA/); try { (km ? JSON.parse(km[1].replace(/<\\\//g, '</')) : []).forEach((k) => { K[k[0]] = { ad: k[1], alt: k[5] || [] }; }); } catch (e) {}
+    const ka = K[u.kat] || { ad: '', alt: [] }, aa = (ka.alt.find((x) => x[0] === u.alt) || [])[1] || '';
+    const ac = u.aciklama ? String(u.aciklama).replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi, '').replace(/\son[a-z]+="[^"]*"/gi, '') : '';
+    const govde = mkUrunHtml(u, { fiyat: c.fiyat, eski: c.eski, stok: c.stok, img: c.img, galeri: c.galeri }, { katAd: ka.ad, altAd: aa, aciklama: ac, min: ayar.min });
+    h = h.replace('<section class="mkUr" id="mkUrun" aria-label="Ürün"></section>', () => '<section class="mkUr" id="mkUrun" aria-label="Ürün" data-hazir>' + govde + '</section>');
+    const bs = String(u.metab || u.ad || sl).slice(0, 160), md = String(u.meta || u.kisa || '').slice(0, 300);
+    h = h.replace(/<title>[^<]*<\/title>/, () => '<title>' + mkEsc(bs) + ' | Firma Adı</title>');
+    if (md) h = h.replace(/(<meta name="description" content=")[^"]*(")/, (x, a, b) => a + mkEsc(md) + b);
+    const DS = {}, MS = {}, MB = {}; DS[sl] = ac || '<p>' + mkEsc(u.kisa || '') + '</p>'; MS[sl] = md; MB[sl] = bs;
+    const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+    h = h.replace('__DESC__', js(DS)).replace('__METAB__', js(MB)).replace('__META__', js(MS));
+    det = 'window.MK_DETAY=' + JSON.stringify(u).replace(/</g, '\\u003c') + ';';
+    h = h.replace("const WA_NO = '905051182929';", "const WA_NO = '';");
+  }
+  h = demoYol(demoIletisim(h), MK_DEMO);
+  h = h.replace('__YALL__', '{}').replace('__DESC__', '{}').replace('__METAB__', '{}').replace('__META__', '{}');
+  const m = opt.magaza || {};
+  h = magazaUygula(h, { esik: m.esik, kargo: m.kargo });
+  h = markaDoldur(h, url, m);
+  h = marketAyarEkle(h, ayar, m);
+  h = renkEkle(h, renkParam(url.searchParams.get('renk'), 'market'));
+  const ek = '<meta name="robots" content="noindex,nofollow"><script>var __dp=location.pathname.replace(/^\\/market-demo(?=\\/|$)/,"")||"/";window.CANLI=' + JSON.stringify(C).replace(/</g, '\\u003c') + ';window.MK_U=' + JSON.stringify(U).replace(/</g, '\\u003c') + ';' + det + MK_DEMO_JS + '</script><style>' + MK_DEMO_CSS + '</style>';
+  h = h.replace(/<meta name="robots"[^>]*>/gi, '').replace('<head>', '<head>' + ek);
+  h = h.replace(/<body([^>]*)>/, '<body$1><div class="mtDemoBant"><span class="mkDb-u">Market teması · tasarım önizlemesi (demo) — fiyatlar örnektir, sipariş alınmaz</span><span class="mkDb-k">Market teması · demo — fiyatlar örnektir, sipariş alınmaz</span></div>');
   return new Response(req.method === 'HEAD' ? null : h, { headers: bas });
 }
