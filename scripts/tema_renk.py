@@ -31,6 +31,21 @@ TEMALAR = {
         'vars': {'--o-l': '#FFB08F', '--g-ac': '#E8EEF7', '--g-ddd': '#0F2140', '--g-t1': '#C9D8EE', '--g-t2': '#F3F7FC', '--g-t3': '#DCE8F7',
                  '--ps-z2': '#F2F4F7', '--ps-z1': '#FAFBFC', '--ps-dm': '#fff'},
     },
+    # Market: taze yeşil + domates kırmızısı (scripts/market-sablon.py RENK/HEX ile aynı palet)
+    'market': {
+        'hex': {
+            '#0E7C66': '--g', '#0B6453': '--g-d', '#123B33': '--g-dd', '#E7F4F0': '--g-s', '#3FA34D': '--g-l',
+            '#E5532D': '--o', '#C2401C': '--o-d', '#FDEEE8': '--o-s', '#FFB59E': '--o-l',
+            '#F5F7F6': '--cream', '#EDF1EF': '--sand', '#1B2A26': '--ink',
+            '#E3F1EC': '--g-ac', '#0C2924': '--g-ddd', '#C5E3D9': '--g-t1', '#F2F8F6': '--g-t2', '#D6EDE5': '--g-t3',
+            '#F1F4F3': '--ps-z2', '#FAFBFB': '--ps-z1',
+        },
+        'rgba': {(18, 59, 51): '--g-dd', (14, 124, 102): '--g', (229, 83, 45): '--o'},
+        'dugme': ('--g', '--g-d', '--o', '--o-d', '--g-dd'),
+        'dugme_var': '--ps-dm',
+        'vars': {'--o-l': '#FFB59E', '--g-ac': '#E3F1EC', '--g-ddd': '#0C2924', '--g-t1': '#C5E3D9', '--g-t2': '#F2F8F6', '--g-t3': '#D6EDE5',
+                 '--ps-z2': '#F1F4F3', '--ps-z1': '#FAFBFB', '--ps-dm': '#fff'},
+    },
 }
 
 _KORU = re.compile(r'--[\w-]+\s*:[^;{}]*|var\(\s*--[\w-]+\s*,[^()]*\)')  # tanımlar ve var() yedekleri

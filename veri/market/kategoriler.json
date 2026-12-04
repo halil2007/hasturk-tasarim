@@ -1,0 +1,474 @@
+{
+ "surum": 1,
+ "aciklama": "Market teması kategori ağacı (2 seviye). Ana kategori slug'ları fotoğraf anahtarlarıyla eşleşir (foto/foto.json: kat-<slug>).",
+ "agac": [
+  {
+   "slug": "meyve-sebze",
+   "ad": "Meyve ve Sebze",
+   "kisa": "Mevsim meyveleri, sebzeler ve yeşillikler; tartılı satılır",
+   "kisa_ad": "Meyve Sebze",
+   "sira": 1,
+   "alt": [
+    {
+     "slug": "meyve",
+     "ad": "Meyve",
+     "sira": 1
+    },
+    {
+     "slug": "sebze",
+     "ad": "Sebze",
+     "sira": 2
+    },
+    {
+     "slug": "yesillik",
+     "ad": "Yeşillik",
+     "sira": 3
+    },
+    {
+     "slug": "patates-sogan-sarimsak",
+     "ad": "Patates, Soğan ve Sarımsak",
+     "sira": 4
+    },
+    {
+     "slug": "organik-meyve-sebze",
+     "ad": "Organik Meyve ve Sebze",
+     "sira": 5
+    }
+   ]
+  },
+  {
+   "slug": "et-tavuk-balik",
+   "ad": "Et, Tavuk ve Balık",
+   "kisa": "Kırmızı et, kıyma, tavuk ve balık; soğuk zincirle",
+   "kisa_ad": "Et ve Balık",
+   "sira": 2,
+   "alt": [
+    {
+     "slug": "kirmizi-et",
+     "ad": "Kırmızı Et",
+     "sira": 1
+    },
+    {
+     "slug": "kiyma-kofte",
+     "ad": "Kıyma ve Köftelik",
+     "sira": 2
+    },
+    {
+     "slug": "tavuk",
+     "ad": "Tavuk",
+     "sira": 3
+    },
+    {
+     "slug": "balik-deniz-urunleri",
+     "ad": "Balık ve Deniz Ürünleri",
+     "sira": 4
+    },
+    {
+     "slug": "sucuk-pastirma",
+     "ad": "Sucuk ve Pastırma",
+     "sira": 5
+    }
+   ]
+  },
+  {
+   "slug": "sut-kahvaltilik",
+   "ad": "Süt Ürünleri ve Kahvaltılık",
+   "kisa": "Süt, yoğurt, peynir, yumurta, zeytin ve kahvaltılık sürmeler",
+   "kisa_ad": "Kahvaltılık",
+   "sira": 3,
+   "alt": [
+    {
+     "slug": "sut",
+     "ad": "Süt",
+     "sira": 1
+    },
+    {
+     "slug": "yogurt-ayran",
+     "ad": "Yoğurt ve Ayran",
+     "sira": 2
+    },
+    {
+     "slug": "peynir",
+     "ad": "Peynir",
+     "sira": 3
+    },
+    {
+     "slug": "yumurta",
+     "ad": "Yumurta",
+     "sira": 4
+    },
+    {
+     "slug": "tereyagi-margarin",
+     "ad": "Tereyağı ve Margarin",
+     "sira": 5
+    },
+    {
+     "slug": "zeytin",
+     "ad": "Zeytin",
+     "sira": 6
+    },
+    {
+     "slug": "bal-recel",
+     "ad": "Bal, Reçel, Tahin ve Pekmez",
+     "sira": 7
+    },
+    {
+     "slug": "sarkuteri",
+     "ad": "Şarküteri",
+     "sira": 8
+    }
+   ]
+  },
+  {
+   "slug": "temel-gida",
+   "ad": "Temel Gıda",
+   "kisa": "Bakliyat, makarna, pirinç, yağ, un, şeker ve salça",
+   "kisa_ad": "Temel Gıda",
+   "sira": 4,
+   "alt": [
+    {
+     "slug": "bakliyat",
+     "ad": "Bakliyat",
+     "sira": 1
+    },
+    {
+     "slug": "makarna",
+     "ad": "Makarna",
+     "sira": 2
+    },
+    {
+     "slug": "pirinc-bulgur",
+     "ad": "Pirinç ve Bulgur",
+     "sira": 3
+    },
+    {
+     "slug": "sivi-yag",
+     "ad": "Sıvı Yağ",
+     "sira": 4
+    },
+    {
+     "slug": "un-irmik",
+     "ad": "Un ve İrmik",
+     "sira": 5
+    },
+    {
+     "slug": "seker-tuz",
+     "ad": "Şeker ve Tuz",
+     "sira": 6
+    },
+    {
+     "slug": "salca-sos",
+     "ad": "Salça ve Soslar",
+     "sira": 7
+    },
+    {
+     "slug": "baharat",
+     "ad": "Baharat",
+     "sira": 8
+    },
+    {
+     "slug": "konserve",
+     "ad": "Konserve",
+     "sira": 9
+    },
+    {
+     "slug": "kahvaltilik-gevrek",
+     "ad": "Kahvaltılık Gevrek ve Yulaf",
+     "sira": 10
+    }
+   ]
+  },
+  {
+   "slug": "atistirmalik",
+   "ad": "Atıştırmalık",
+   "kisa": "Çikolata, bisküvi, cips, kuruyemiş ve kuru meyve",
+   "kisa_ad": "Atıştırmalık",
+   "sira": 5,
+   "alt": [
+    {
+     "slug": "cikolata",
+     "ad": "Çikolata",
+     "sira": 1
+    },
+    {
+     "slug": "biskuvi-kraker",
+     "ad": "Bisküvi ve Kraker",
+     "sira": 2
+    },
+    {
+     "slug": "cips",
+     "ad": "Cips ve Mısır Çerezi",
+     "sira": 3
+    },
+    {
+     "slug": "kuruyemis",
+     "ad": "Kuruyemiş",
+     "sira": 4
+    },
+    {
+     "slug": "kuru-meyve",
+     "ad": "Kuru Meyve",
+     "sira": 5
+    },
+    {
+     "slug": "sekerleme",
+     "ad": "Şekerleme ve Sakız",
+     "sira": 6
+    },
+    {
+     "slug": "kek-gofret",
+     "ad": "Kek ve Gofret",
+     "sira": 7
+    }
+   ]
+  },
+  {
+   "slug": "icecek",
+   "ad": "İçecek",
+   "kisa": "Su, maden suyu, meyve suyu, çay ve kahve",
+   "kisa_ad": "İçecek",
+   "sira": 6,
+   "alt": [
+    {
+     "slug": "su",
+     "ad": "Su",
+     "sira": 1
+    },
+    {
+     "slug": "maden-suyu",
+     "ad": "Maden Suyu",
+     "sira": 2
+    },
+    {
+     "slug": "meyve-suyu",
+     "ad": "Meyve Suyu",
+     "sira": 3
+    },
+    {
+     "slug": "gazli-icecek",
+     "ad": "Gazlı İçecek",
+     "sira": 4
+    },
+    {
+     "slug": "cay",
+     "ad": "Çay",
+     "sira": 5
+    },
+    {
+     "slug": "kahve",
+     "ad": "Kahve",
+     "sira": 6
+    },
+    {
+     "slug": "bitki-cayi",
+     "ad": "Bitki ve Meyve Çayı",
+     "sira": 7
+    }
+   ]
+  },
+  {
+   "slug": "firin-pastane",
+   "ad": "Fırın ve Pastane",
+   "kisa": "Günlük ekmek, simit, poğaça ve pastane ürünleri",
+   "kisa_ad": "Fırın",
+   "sira": 7,
+   "alt": [
+    {
+     "slug": "ekmek",
+     "ad": "Ekmek",
+     "sira": 1
+    },
+    {
+     "slug": "tam-tahilli-ekmek",
+     "ad": "Tam Tahıllı Ekmek",
+     "sira": 2
+    },
+    {
+     "slug": "simit-pogaca",
+     "ad": "Simit ve Poğaça",
+     "sira": 3
+    },
+    {
+     "slug": "pasta-tatli",
+     "ad": "Pasta ve Tatlı",
+     "sira": 4
+    },
+    {
+     "slug": "galeta-grissini",
+     "ad": "Galeta ve Grissini",
+     "sira": 5
+    }
+   ]
+  },
+  {
+   "slug": "dondurulmus",
+   "ad": "Dondurulmuş Ürünler",
+   "kisa": "Dondurulmuş sebze, hamur işi ve dondurma",
+   "kisa_ad": "Dondurulmuş",
+   "sira": 8,
+   "alt": [
+    {
+     "slug": "dondurulmus-sebze",
+     "ad": "Dondurulmuş Sebze ve Meyve",
+     "sira": 1
+    },
+    {
+     "slug": "dondurulmus-hamur",
+     "ad": "Dondurulmuş Hamur İşleri",
+     "sira": 2
+    },
+    {
+     "slug": "dondurma",
+     "ad": "Dondurma",
+     "sira": 3
+    },
+    {
+     "slug": "hazir-yemek",
+     "ad": "Hazır Yemek",
+     "sira": 4
+    }
+   ]
+  },
+  {
+   "slug": "temizlik",
+   "ad": "Temizlik",
+   "kisa": "Çamaşır, bulaşık, yüzey temizliği ve kâğıt ürünleri",
+   "kisa_ad": "Temizlik",
+   "sira": 9,
+   "alt": [
+    {
+     "slug": "camasir",
+     "ad": "Çamaşır Deterjanı",
+     "sira": 1
+    },
+    {
+     "slug": "yumusatici",
+     "ad": "Yumuşatıcı",
+     "sira": 2
+    },
+    {
+     "slug": "bulasik",
+     "ad": "Bulaşık Deterjanı",
+     "sira": 3
+    },
+    {
+     "slug": "yuzey-temizleyici",
+     "ad": "Yüzey Temizleyici",
+     "sira": 4
+    },
+    {
+     "slug": "kagit-urunleri",
+     "ad": "Kâğıt Ürünleri",
+     "sira": 5
+    },
+    {
+     "slug": "cop-posetleri",
+     "ad": "Çöp Poşeti",
+     "sira": 6
+    }
+   ]
+  },
+  {
+   "slug": "kisisel-bakim",
+   "ad": "Kişisel Bakım",
+   "kisa": "Saç, cilt, ağız ve diş bakımı, duş ürünleri",
+   "kisa_ad": "Kişisel Bakım",
+   "sira": 10,
+   "alt": [
+    {
+     "slug": "sac-bakimi",
+     "ad": "Şampuan ve Saç Bakımı",
+     "sira": 1
+    },
+    {
+     "slug": "dus-sabun",
+     "ad": "Duş Jeli ve Sabun",
+     "sira": 2
+    },
+    {
+     "slug": "agiz-dis",
+     "ad": "Ağız ve Diş Bakımı",
+     "sira": 3
+    },
+    {
+     "slug": "deodorant",
+     "ad": "Deodorant",
+     "sira": 4
+    },
+    {
+     "slug": "cilt-bakimi",
+     "ad": "Cilt Bakımı",
+     "sira": 5
+    },
+    {
+     "slug": "tiras",
+     "ad": "Tıraş Ürünleri",
+     "sira": 6
+    },
+    {
+     "slug": "hijyenik-ped",
+     "ad": "Hijyenik Ped",
+     "sira": 7
+    }
+   ]
+  },
+  {
+   "slug": "bebek",
+   "ad": "Bebek",
+   "kisa": "Bebek bezi, ıslak mendil, mama ve bakım ürünleri",
+   "kisa_ad": "Bebek",
+   "sira": 11,
+   "alt": [
+    {
+     "slug": "bebek-bezi",
+     "ad": "Bebek Bezi",
+     "sira": 1
+    },
+    {
+     "slug": "islak-mendil",
+     "ad": "Islak Mendil",
+     "sira": 2
+    },
+    {
+     "slug": "bebek-mamasi",
+     "ad": "Bebek Maması ve Ek Gıda",
+     "sira": 3
+    },
+    {
+     "slug": "bebek-bakim",
+     "ad": "Bebek Bakım",
+     "sira": 4
+    }
+   ]
+  },
+  {
+   "slug": "ev-yasam",
+   "ad": "Ev ve Yaşam",
+   "kisa": "Mutfak gereçleri, saklama kapları, folyo, pil ve ampul",
+   "kisa_ad": "Ev ve Yaşam",
+   "sira": 12,
+   "alt": [
+    {
+     "slug": "mutfak-gerecleri",
+     "ad": "Mutfak Gereçleri",
+     "sira": 1
+    },
+    {
+     "slug": "saklama-kaplari",
+     "ad": "Saklama Kapları",
+     "sira": 2
+    },
+    {
+     "slug": "folyo-strec",
+     "ad": "Folyo, Streç ve Pişirme Kâğıdı",
+     "sira": 3
+    },
+    {
+     "slug": "pil-ampul",
+     "ad": "Pil ve Ampul",
+     "sira": 4
+    }
+   ]
+  }
+ ]
+}
