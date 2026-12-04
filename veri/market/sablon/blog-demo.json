@@ -1,0 +1,218 @@
+{
+ "not": "Market teması demo tarifleri (yalnız /market-demo). Ürün bağlantıları ornek-urunler.json slug değerleridir.",
+ "yazilar": [
+  {
+   "slug": "mercimek-corbasi-tarifi",
+   "baslik": "Mercimek Çorbası Tarifi",
+   "metab": "Mercimek Çorbası Nasıl Yapılır? Kolay Tarif",
+   "ozet": "Kırmızı mercimek, soğan ve patatesle 35 dakikada hazırlanan, blenderdan geçirilmiş klasik mercimek çorbası.",
+   "meta": "Kırmızı mercimek, soğan, patates ve tereyağıyla 4 kişilik mercimek çorbası: malzemeler, adım adım yapılışı ve saklama önerisi.",
+   "kategori": "Çorba",
+   "kapak": "/tohumexpress-foto/mk-blog-1.webp",
+   "kapak_alt": "Beyaz kâsede mercimek çorbası",
+   "tarih": "2026-11-28T09:00:00.000Z",
+   "guncelleme": "2026-11-28T09:00:00.000Z",
+   "sure": {
+    "hazirlik": 10,
+    "pisirme": 25,
+    "kisi": 4
+   },
+   "malzemeler": [
+    [
+     "1 su bardağı",
+     "Kırmızı mercimek",
+     "kirmizi-mercimek-1-kg"
+    ],
+    [
+     "1 adet",
+     "Kuru soğan",
+     "kuru-sogan"
+    ],
+    [
+     "1 adet",
+     "Patates (orta boy)",
+     "patates"
+    ],
+    [
+     "1 yemek kaşığı",
+     "Tereyağı",
+     "tereyagi-250-g"
+    ],
+    [
+     "1 tatlı kaşığı",
+     "Domates salçası",
+     "domates-salcasi-830-g"
+    ],
+    [
+     "6 su bardağı",
+     "Sıcak su",
+     ""
+    ],
+    [
+     "1 çay kaşığı",
+     "Kimyon",
+     "kimyon-70-g"
+    ],
+    [
+     "1 çay kaşığı",
+     "Pul biber",
+     "pul-biber-100-g"
+    ],
+    [
+     "Yarım adet",
+     "Limon (servis için)",
+     "limon"
+    ]
+   ],
+   "adimlar": [
+    "Mercimeği süzgeçte, suyu berraklaşana kadar yıkayın.",
+    "Soğanı küçük doğrayın, tereyağında 3–4 dakika kavurun. Salçayı ekleyip 1 dakika daha karıştırın.",
+    "Küp doğranmış patatesi ve mercimeği ekleyin, sıcak suyu ilave edin.",
+    "Kaynayınca ocağı kısın; mercimek ve patates yumuşayana kadar yaklaşık 20 dakika pişirin.",
+    "Blenderdan geçirin, kimyon ve tuzla tatlandırın. Kıvamı koyuysa biraz sıcak su ekleyin.",
+    "Servis ederken üzerine pul biber gezdirin, yanında limonla sunun."
+   ],
+   "ipucu": "Artan çorbayı soğuduktan sonra kapalı kapta buzdolabında saklayın ve 2 gün içinde tüketin. Isıtırken birkaç kaşık su ekleyerek kıvamını açabilirsiniz."
+  },
+  {
+   "slug": "kabarik-pankek-tarifi",
+   "baslik": "Kabarık Pankek Tarifi",
+   "metab": "Kabarık Pankek Nasıl Yapılır? Kahvaltılık Tarif",
+   "ozet": "Un, süt ve yumurtayla tavada pişen, kahvaltıya 20 dakikada hazır olan yumuşak pankekler.",
+   "meta": "Un, süt, yumurta ve tereyağıyla kabarık pankek: malzemeler, hamurun kıvamı ve tavada pişirme süresi.",
+   "kategori": "Kahvaltı",
+   "kapak": "/tohumexpress-foto/mk-blog-2.webp",
+   "kapak_alt": "Tabakta pudra şekerli pankekler",
+   "tarih": "2026-11-21T09:00:00.000Z",
+   "guncelleme": "2026-11-21T09:00:00.000Z",
+   "sure": {
+    "hazirlik": 5,
+    "pisirme": 15,
+    "kisi": 3
+   },
+   "malzemeler": [
+    [
+     "1,5 su bardağı",
+     "Buğday unu",
+     "bugday-unu-2-kg"
+    ],
+    [
+     "1 su bardağı",
+     "Süt",
+     "tam-yagli-sut-1-l"
+    ],
+    [
+     "2 adet",
+     "Yumurta",
+     "gezen-tavuk-yumurtasi-10-lu"
+    ],
+    [
+     "2 yemek kaşığı",
+     "Toz şeker",
+     "toz-seker-1-kg"
+    ],
+    [
+     "2 yemek kaşığı",
+     "Eritilmiş tereyağı",
+     "tereyagi-250-g"
+    ],
+    [
+     "1 paket",
+     "Kabartma tozu",
+     ""
+    ],
+    [
+     "1 tutam",
+     "Tuz",
+     "kaya-tuzu-750-g"
+    ],
+    [
+     "İsteğe göre",
+     "Bal ya da pekmez",
+     "suzme-cicek-bali-450-g"
+    ]
+   ],
+   "adimlar": [
+    "Yumurta, şeker ve sütü bir kapta çırpın; eritilmiş tereyağını ekleyin.",
+    "Un, kabartma tozu ve tuzu ayrı bir kapta karıştırıp sıvı karışıma azar azar ekleyin. Hamur akışkan ama koyu olmalı.",
+    "Hamuru 5 dakika dinlendirin.",
+    "Yapışmaz tavayı orta ateşte ısıtın; her pankek için bir kepçe hamur dökün.",
+    "Yüzeyde kabarcıklar oluşunca (yaklaşık 1,5 dakika) çevirin, diğer yüzünü 1 dakika pişirin.",
+    "Bal, pekmez ya da meyveyle sıcak servis edin."
+   ],
+   "ipucu": "Tavayı çok kızdırırsanız pankeklerin dışı yanar, içi çiğ kalır. İlk pankeği deneme olarak pişirip ateşi ayarlayın."
+  },
+  {
+   "slug": "nohutlu-bulgur-salatasi",
+   "baslik": "Nohutlu Bulgur Salatası",
+   "metab": "Nohutlu Bulgur Salatası Tarifi: Doyurucu Öğle Yemeği",
+   "ozet": "Haşlanmış nohut, bulgur ve mevsim sebzeleriyle hazırlanan, ertesi gün de lezzetini koruyan doyurucu salata.",
+   "meta": "Bulgur, haşlanmış nohut, domates, salatalık ve taze soğanla nohutlu bulgur salatası: malzemeler ve hazırlanışı.",
+   "kategori": "Salata",
+   "kapak": "/tohumexpress-foto/mk-blog-3.webp",
+   "kapak_alt": "Kâsede sebzeli tahıl salatası",
+   "tarih": "2026-11-14T09:00:00.000Z",
+   "guncelleme": "2026-11-14T09:00:00.000Z",
+   "sure": {
+    "hazirlik": 20,
+    "pisirme": 0,
+    "kisi": 4
+   },
+   "malzemeler": [
+    [
+     "1 su bardağı",
+     "Pilavlık bulgur",
+     "pilavlik-bulgur-1-kg"
+    ],
+    [
+     "1 kutu (400 g)",
+     "Haşlanmış nohut",
+     "haslanmis-nohut-400-g"
+    ],
+    [
+     "2 adet",
+     "Domates",
+     "salkim-domates"
+    ],
+    [
+     "1 adet",
+     "Salatalık",
+     "salatalik"
+    ],
+    [
+     "3 dal",
+     "Taze soğan",
+     "taze-sogan"
+    ],
+    [
+     "Yarım demet",
+     "Maydanoz",
+     "maydanoz"
+    ],
+    [
+     "1 adet",
+     "Limon",
+     "limon"
+    ],
+    [
+     "3 yemek kaşığı",
+     "Zeytinyağı",
+     "naturel-sizma-zeytinyagi-1-l"
+    ],
+    [
+     "1 tatlı kaşığı",
+     "Kuru nane",
+     "nane-50-g"
+    ]
+   ],
+   "adimlar": [
+    "Bulguru bir kâseye alın, üzerini 1 parmak geçecek kadar kaynar su ekleyip kapağını kapatın; 15 dakika demlenmeye bırakın.",
+    "Nohutun suyunu süzüp durulayın.",
+    "Domates ve salatalığı küçük küp doğrayın; taze soğan ve maydanozu ince kıyın.",
+    "Demlenen bulguru çatalla havalandırın, soğumaya bırakın.",
+    "Tüm malzemeleri karıştırın; limon suyu, zeytinyağı, nane ve tuzla tatlandırın."
+   ],
+   "ipucu": "Domatesi servis öncesinde eklerseniz salata sulanmaz. Kapalı kapta buzdolabında 2 gün saklanabilir."
+  }
+ ]
+}

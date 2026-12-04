@@ -24,12 +24,13 @@
     "boyut": "1600x700"
   },
   "banner-1": {
-    "dosya": "banner-1.webp",
-    "alt": "Açık pazarda kutularda çilek, yaban mersini ve meyveler",
-    "kaynak": "https://stocksnap.io/photo/fruit-market-E4J3BP6ZNJ",
+    "dosya": "kat-meyve-sebze.webp",
+    "alt": "Tezgâhta portakallar ve mandalinalar",
+    "kaynak": "https://www.rawpixel.com/image/5969615/fruit-stall",
     "lisans": "CC0 1.0",
-    "yazar": "Daria Shevtsova",
-    "boyut": "900x560"
+    "yazar": "Belirtilmemiş (rawpixel)",
+    "boyut": "600x600",
+    "not": "Kampanya kartı reyon fotoğrafını büyük boyutta kullanır (önceki fotoğrafta İngilizce tabelalar vardı)."
   },
   "banner-2": {
     "dosya": "banner-2.webp",
