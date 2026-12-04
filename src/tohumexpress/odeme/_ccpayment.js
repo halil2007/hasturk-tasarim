@@ -178,9 +178,9 @@ export function ccpaymentAdaptoru(o) {
       if (s.ok && s.faturaNo === String(islemNo) && s.odendi && tutarEsit(s.tutar, tutar)) return { durum: 'odendi', onay: null, ref: s.ref, kart: s.kart, taksit: s.taksit, dogrulama: 'sorgu' };
       if (s.ok && s.odendi) return { durum: 'kontrol', bankaKod: null, bankaMesaj: s.faturaNo !== String(islemNo) ? 'Fatura numarası uyuşmuyor' : 'Tutar uyuşmuyor (' + s.tutar + ')', sorgu: ad + ' checkstatus' };
       if (s.ag) return { durum: 'kontrol', bankaKod: null, bankaMesaj: null, sorgu: s.mesaj };
-      const iptalDonus = al('d') === 'f';
-      if (s.ok && !s.bekliyor && (iptalDonus || /fail|declin|cancel/i.test(s.durum))) return { durum: 'red', kod: s.kod, mesaj: s.mesaj, logMesaj: ad + ': ' + (s.mesaj || 'ödeme tamamlanmadı'), musteriMesaji: 'Ödeme tamamlanamadı.' };
-      if (!s.ok && iptalDonus) return { durum: 'red', kod: s.kod, mesaj: s.mesaj, logMesaj: ad + ': ' + (s.mesaj || 'ödeme tamamlanmadı'), musteriMesaji: 'Ödeme tamamlanamadı.' };
+      // İmzasız ?d=f (cancel_url) herkesçe eklenebilir: başarısızlık işareti sayılmaz. "red" yalnız checkstatus açıkça başarısız/iptal derse;
+      // bulunamadı ya da bekleyen işlemde müşteri 3D'yi henüz bitirmemiş olabilir → "bekle".
+      if (s.ok && !s.bekliyor && /fail|declin|cancel/i.test(s.durum)) return { durum: 'red', kod: s.kod, mesaj: s.mesaj, logMesaj: ad + ': ' + (s.mesaj || 'ödeme tamamlanmadı'), musteriMesaji: 'Ödeme tamamlanamadı.' };
       return { durum: 'bekle' };
     },
 

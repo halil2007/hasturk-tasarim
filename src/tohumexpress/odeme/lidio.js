@@ -56,7 +56,10 @@ async function durumSorgu(ctx, a, islemNo, systemTransId) {
     mesaj: (p.resultCategory && p.resultCategory.recommendedUIMessageTR) || d.resultMessage || sonuc };
 }
 
-const kabul = (s, islemNo, tutar) => s.ok && s.odendi && s.siparis === String(islemNo) && tutarEsit(s.istenen, tutar) && (!s.paraBirimi || String(s.paraBirimi).toUpperCase() === 'TRY');
+// Para birimi TRY olmalı; istenen tutar ve (sağlayıcı bildiriyorsa, > 0) işlenen tutar sipariş tutarına eşit olmalı (kısmi işlem ödendi sayılmaz).
+const paraTamam = (s) => !s.paraBirimi || String(s.paraBirimi).toUpperCase() === 'TRY';
+const tutarTamam = (s, tutar) => tutarEsit(s.istenen, tutar) && (!(s.islenen > 0) || tutarEsit(s.islenen, tutar));
+const kabul = (s, islemNo, tutar) => s.ok && s.odendi && s.siparis === String(islemNo) && tutarTamam(s, tutar) && paraTamam(s);
 
 export default {
   kod: 'lidio',
@@ -122,10 +125,11 @@ export default {
     if (!islemNo) return { gecerli: false, yanit: 'no order', durumKodu: 400 };
     const s = await durumSorgu(ctx, a, islemNo);
     if (s.ag) return { gecerli: true, islemNo, yanit: 'RETRY', durumKodu: 503 };
-    if (s.ok && s.odendi && s.siparis === islemNo) return { gecerli: true, islemNo, yanit: 'OK', durum: 'odendi', tutar: s.istenen, ref: s.ref, kart: s.kart, taksit: s.taksit };
+    // Tutar ve para birimi akis.js'de bildirimTutarUyar ile denetlenir (dönüş yoluyla aynı kural: istenen + işlenen tutar, TRY)
+    if (s.ok && s.odendi && s.siparis === islemNo) return { gecerli: true, islemNo, yanit: 'OK', durum: 'odendi', tutar: s.istenen, islenen: s.islenen, paraBirimi: s.paraBirimi || null, ref: s.ref, kart: s.kart, taksit: s.taksit };
     return { gecerli: true, islemNo, yanit: 'OK', durum: s.ok && s.basarisiz ? 'red' : 'bekle', kod: s.sonuc || s.kod || null, mesaj: s.mesaj || null };
   },
-  bildirimTutarUyar: (r, beklenen) => tutarEsit(r.tutar, beklenen),
+  bildirimTutarUyar: (r, beklenen) => tutarTamam({ istenen: r.tutar, islenen: r.islenen }, beklenen) && paraTamam(r),
 
   async sorgu(ctx, a, islemNo) { const s = await durumSorgu(ctx, a, islemNo); return { ok: !!(s.ok && s.odendi), kod: s.sonuc || s.kod || null, mesaj: s.mesaj || '', tutar: s.istenen || 0, kart: s.kart || null, onay: null, ref: s.ref || null, ag: !!s.ag }; },
   // DOKÜMANLA DOĞRULA: Refund metodunun adı, alanları (orderId, totalAmount, currency), kısmi iade desteği ve aynı gün iptal ayrımı.

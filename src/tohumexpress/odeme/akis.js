@@ -176,7 +176,7 @@ async function siparisDenemesi(req, env, v, kart) {
 // Ödenmişse kayıt tamamlanır ve 409 döner; red ise deneme "bitti" işaretlenir; başka sonuçta yeni denemeye izin verilir.
 async function oncekiDeneme(env, ctx, tur, k, liste, tutar, origin) {
   const son = (liste || []).filter((d) => d.s).slice(-1)[0];
-  if (!son || son.bitti || !saglayici(son.s) || !(Date.now() - Date.parse(son.t) < 24 * 3600e3)) return null;
+  if (!son || (son.bitti && son.bitti !== 'red') || !saglayici(son.s) || !(Date.now() - Date.parse(son.t) < 24 * 3600e3)) return null;
   try {
     const { S, r } = await sonucDogrula(env, ctx, son.s, { islemNo: son.id, tutar, govde: {}, sorgu: new URLSearchParams(), sakla: son.sakla || null });
     if (r.durum !== 'odendi' && r.durum !== 'red') return null;
@@ -238,11 +238,12 @@ async function siparisDonus(req, env, p, ctx) {
   const kontrolS = () => sf(`<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Sipariş numaranız <b>${no}</b>. Onay bekleniyor; kontrol tamamlanınca size bilgi vereceğiz. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>`);
   const redS = (m) => sf(`<h1>Ödeme tamamlanamadı</h1><p class="alt">${esc(m || 'Ödeme onaylanmadı.')} Kartınızdan çekim yapılmadı.</p><a class="b" href="${esc(tekrar)}">Tekrar dene</a>`);
   const mukerrerS = () => sf(`<h1>Bu siparişin ödemesi daha önce alınmış</h1><p class="alt">Sipariş numaranız <b>${no}</b>. Bu denemede kartınızdan ikinci bir çekim yapıldı; fazla çekim iade edilecek. Lütfen bizimle iletişime geçin.</p>`);
-  // K-11: sonucu "red" olarak yazılmış deneme yeniden sorgulanmaz (sipariş hâlâ açıksa yalnız sayfa gösterilir)
-  if (den.bitti === 'red' && !odenmisIslem('siparis', o) && acikSiparis(o)) return redS();
   if (den.bitti === 'mukerrer') return mukerrerS();
   if (await hizAsildi(env, req)) return sf('<h1>Çok fazla istek</h1><p class="alt">Lütfen bir dakika sonra sayfayı yenileyin.</p>', { durum: 429 });
   const dg = await sonucDogrula(env, baglam(req), kod, { islemNo: orderId, tutar: o.toplam, govde, sorgu: u.searchParams, sakla: den.sakla || null }), S = dg.S; let r = dg.r;
+  // K-11: "red" yazılmış deneme kesin değildir (kimliksiz bir dönüş isteği 3D bitmeden red yazdırmış olabilir): sağlayıcıya yine sorulur;
+  // sorgu şimdi ödendi derse (sipariş no + tutar eşleşmesiyle) kayıt tamamlanır, başka her sonuçta yalnız "tamamlanamadı" sayfası gösterilir.
+  if (den.bitti === 'red' && r.durum !== 'odendi' && !odenmisIslem('siparis', o) && acikSiparis(o)) return redS();
   // "bekle": sonuç henüz belli değil (sağlayıcı onayı/sahtekârlık kontrolü sürüyor). Sipariş ödendi SAYILMAZ; sayfa 5 sn'de bir
   // kendini yeniler (her yenilemede sağlayıcıya yeniden sorulur). ~2 dk sonra hâlâ belli değilse sipariş "kontrol"e alınır;
   // bildirim, müşterinin bu sayfaya yeniden gelmesi, saatlik mutabakat ya da paneldeki sorgu işlemi tamamlar.
@@ -339,10 +340,10 @@ async function tahsilatDonus(req, env, p, ctx) {
   const kontrolS = () => sf('<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Onay bekleniyor. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>');
   const redS = async (m) => sf(`<h1>Ödeme tamamlanamadı</h1><p class="alt">${esc(m || 'Ödeme onaylanmadı.')} Kartınızdan çekim yapılmadı.</p><a class="b" href="/tahsil/${id}/${await thAnahtar(env, id)}">Tekrar dene</a>`);
   const mukerrerS = () => sf('<h1>Bu ödeme daha önce alınmış</h1><p class="alt">Bu denemede kartınızdan ikinci bir çekim yapıldı; fazla çekim iade edilecek. Lütfen bizimle iletişime geçin.</p>');
-  if (den.bitti === 'red' && !odenmisIslem('tahsilat', x) && x.durum === 'bekliyor') return redS(); // K-11
   if (den.bitti === 'mukerrer') return mukerrerS();
   if (await hizAsildi(env, req)) return sf('<h1>Çok fazla istek</h1><p class="alt">Lütfen bir dakika sonra sayfayı yenileyin.</p>', { durum: 429 });
   const dg = await sonucDogrula(env, baglam(req), kod, { islemNo: orderId, tutar: x.tutar, govde, sorgu: u.searchParams, sakla: den.sakla || null }), S = dg.S; let r = dg.r;
+  if (den.bitti === 'red' && r.durum !== 'odendi' && !odenmisIslem('tahsilat', x) && x.durum === 'bekliyor') return redS(); // K-11: red kesin değil, yine sorulur
   const kac = Math.min(+u.searchParams.get('b') || 0, BEKLE_AZAMI);
   const bekleS = () => sf('<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Onay bekleniyor; bu sayfa birkaç saniyede bir kendini yeniler. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>', { yenile: u.pathname + '?n=' + encodeURIComponent(orderId) + '&b=' + (kac + 1) });
   if (r.durum === 'bekle') {
@@ -561,11 +562,13 @@ export async function odemeMutabakat(env, ctx, { azami = 25 } = {}) {
         const od = odenmisIslem(tur, x);
         for (const d of ((tur === 'tahsilat' ? x.deneme : x.pos_deneme) || []).slice().reverse()) {
           if (ozet.sorgu >= azami) return ozet;
-          if (!d.s || d.bitti || d.id === od || !saglayici(d.s)) continue;
+          // "red" denemeler de 24 saat içinde yeniden sorulur: red kesin değildir (3D bitmeden gelen kimliksiz dönüş yazdırmış olabilir)
+          if (!d.s || (d.bitti && d.bitti !== 'red') || d.id === od || !saglayici(d.s)) continue;
           const yas = simdi - Date.parse(d.t); if (!(yas >= 15 * 60e3 && yas <= 24 * 3600e3)) continue;
           ozet.sorgu++;
           let S, r; try { ({ S, r } = await sonucDogrula(env, { ip: '', port: '', origin: d.site || VARSAYILAN_SITE }, d.s, { islemNo: d.id, tutar: tur === 'tahsilat' ? x.tutar : x.toplam, govde: {}, sorgu: new URLSearchParams(), sakla: d.sakla || null })); } catch (e) { continue; }
           if (r.durum !== 'odendi' && r.durum !== 'red') continue;
+          if (r.durum === 'red' && d.bitti === 'red') continue; // zaten red: yazılacak bir şey yok
           const s = await sonucIsle(env, ctx, { tur, k, islemNo: d.id, S, r: r.durum === 'odendi' ? { ...r, dogrulama: (r.dogrulama || 'sorgu') + '+mutabakat' } : r, origin: d.site || VARSAYILAN_SITE, sessiz: true, ek: ' (saatlik mutabakat)' });
           ozet.sonuclar.push({ k, islem: d.id, sonuc: s.sonuc });
         }
@@ -579,10 +582,11 @@ export async function odemeMutabakat(env, ctx, { azami = 25 } = {}) {
 // siparişlerde) sağlayıcıya sorar. Ödenmişse tamamlanır ve iptal edilmez; sonuç belirsizse (kontrol/bekle/ağ) deneme 24 saatten
 // yeniyse iptal ertelenir. → { iptal: true, o: <yeniden okunan sipariş> } ya da { iptal: false }
 export async function odemeIptalOncesi(env, k, o) {
-  const liste = (o.pos_deneme || []).filter((d) => d.s && !d.bitti && saglayici(d.s)).slice(-3).reverse();
+  const liste = (o.pos_deneme || []).filter((d) => d.s && (!d.bitti || d.bitti === 'red') && saglayici(d.s)).slice(-3).reverse(); // red de yeniden sorulur (K-11)
   for (const d of liste) {
     let S = null, r = { durum: 'kontrol' };
     try { ({ S, r } = await sonucDogrula(env, { ip: '', port: '', origin: d.site || VARSAYILAN_SITE }, d.s, { islemNo: d.id, tutar: o.toplam, govde: {}, sorgu: new URLSearchParams(), sakla: d.sakla || null })); } catch (e) {}
+    if (S && r.durum === 'red' && d.bitti === 'red') continue;
     if (S && (r.durum === 'odendi' || r.durum === 'red')) {
       const s = await sonucIsle(env, null, { tur: 'siparis', k, islemNo: d.id, S, r: r.durum === 'odendi' ? { ...r, dogrulama: (r.dogrulama || 'sorgu') + '+iptal-oncesi' } : r, origin: d.site || VARSAYILAN_SITE, sessiz: true, ek: ' (otomatik iptal öncesi sorgu)' });
       if (s.sonuc === 'red') continue;

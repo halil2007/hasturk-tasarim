@@ -32,7 +32,7 @@ export function gyUrunSunucu(h, c, slug, opt = {}) {
   h = h.replace('<!--GY_URUN-->', gyUrunHtml(P, { bakim: BAKIM, iade: opt.iade || 14, esik: opt.esik || 975 }));
   const ac = metin(P.aciklama || P.kisa).slice(0, 155) || (P.ad + ': kumaş, kalıp, beden tablosu ve teslimat bilgisi.');
   const son = ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || '').split(' | ').pop() || 'Firma Adı';
-  h = h.replace(/<title>[^<]*<\/title>/, '<title>' + esc(P.ad) + ' | ' + son + '</title>').replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(ac) + '$2');
+  h = h.replace(/<title>[^<]*<\/title>/, '<title>' + esc(P.ad) + ' | ' + son + '</title>').replace(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + esc(ac) + b);
   const img = (P.galeri[0] || P.img), kok = opt.kok || '';
   const ld = { '@context': 'https://schema.org', '@type': 'Product', name: P.ad, image: [img.startsWith('/') ? kok + img : img], description: ac, sku: slug,
     offers: { '@type': 'Offer', priceCurrency: 'TRY', price: P.fiyat, availability: 'https://schema.org/' + (stok ? 'InStock' : 'OutOfStock'), url: kok + '/' + slug } };
@@ -62,7 +62,7 @@ export function gyBlogSayfa(h, y, opt = {}) {
     + '<div class="gyY-m">' + temizHtml(y.html) + '</div></article>'
     + (ilgili.length ? '<aside class="gyY-a"><h2>Diğer yazılar</h2><div class="gyBlog-l">' + ilgili.map((x) => gyStilKart(x, kok)).join('') + '</div></aside>' : '');
   const ba = y.metab || y.baslik, ac = y.meta || ozet(y);
-  return h.replace('<!--GY_YAZI-->', g).replace(/<title>[^<]*<\/title>/, '<title>' + esc(ba) + ' | Firma Adı</title>').replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(ac) + '$2');
+  return h.replace('<!--GY_YAZI-->', g).replace(/<title>[^<]*<\/title>/, '<title>' + esc(ba) + ' | Firma Adı</title>').replace(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + esc(ac) + b);
 }
 
 // ---------- /giyim-demo ----------

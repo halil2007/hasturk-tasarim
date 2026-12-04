@@ -130,6 +130,7 @@ export default {
     if (v.sahte) return { durum: 'kontrol', bankaKod: 'SIPARIS', bankaMesaj: v.mesaj, sorgu: 'Tami sorgusu' }; // K-17: sipariş no uyuşmazlığı kontrol
     // K-17: "red" yalnız sunucu sorgusu açıkça başarısız/bulunamadı derse; tarayıcının "başarısız" demesi tek başına yetmez
     if (!v.bulunamadi && !v.basarisiz) return { durum: 'kontrol', bankaKod: v.kod, bankaMesaj: v.mesaj + (basarisizDonus ? ' (tarayıcı başarısız dönüş bildirdi)' : ''), sorgu: 'Tami sorgusu' };
+    if (v.bulunamadi) return { durum: 'bekle' }; // sorguda sipariş yok: müşteri 3D'yi henüz bitirmemiş olabilir (red değil)
     const msj = g.errorMessage || g.mdErrorMessage || v.mesaj;
     return { durum: 'red', kod: g.errorCode || v.kod || null, mesaj: msj || null, logMesaj: 'Tami: ' + (v.kod ? v.kod + ' ' : '') + (msj || 'bilinmeyen') + (imzaTutar === false ? ' (dönüş imzası tutmadı)' : ''), musteriMesaji: msj && /[^\x00-\x7f]/.test(msj) ? String(msj).slice(0, 200) : 'Ödeme tamamlanamadı.' };
   },

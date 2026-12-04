@@ -5,6 +5,7 @@
 // KV: "app:oyun" { aktif, tur: 'kazi'|'cark', baslik, metin, bas, bit, min_tutar, gun, eposta_iste, dilimler:[{ id, etiket, tur:'yuzde'|'tutar'|'kargo'|'yok', deger, agirlik, renk }] }
 //     "oyun-s:<kimlik>" ve "oyun-ip:<ip>" (24 sa) önceki sonuç, "oyun-say" { gosterim, oyun, kazanan, dilim:{id:n}, kod:[…] }
 import { aboneKaydet } from './uye-api.js';
+import { ipAgi } from './canli.js';
 const K = 'app:oyun';
 const VARSAYILAN = { aktif: false, tur: 'kazi', baslik: 'Sepetinize özel sürpriz', metin: 'Kartı kazıyın, indiriminiz hemen sepetinize gelsin.', bas: null, bit: null, min_tutar: 300, gun: 3, eposta_iste: false,
   dilimler: [{ id: 'd1', etiket: '%5 indirim', tur: 'yuzde', deger: 5, agirlik: 45, renk: '#1f6b3a' }, { id: 'd2', etiket: '%10 indirim', tur: 'yuzde', deger: 10, agirlik: 20, renk: '#c9a227' },
@@ -20,7 +21,7 @@ async function sayac(env, f) { try { const S = (await env.SIPARIS.get('oyun-say'
 // Site: GET /api/oyun → oyun tanımı (olasılıklar gizli) ya da null; POST /api/oyun { kimlik, eposta?, izin?, ara } → sonuç; POST /api/oyun/gor
 export async function oyunIstek(req, env, p, j) {
   const a = await oyunAyar(env); if (!oyunAcik(a)) return j({ oyun: null });
-  const ip = req.headers.get('cf-connecting-ip') || 'yerel';
+  const ip = ipAgi(req); // IPv6'da /64 ağı: adres değiştirerek yeniden oynanamaz
   if (p === '/api/oyun' && req.method === 'GET') return j({ oyun: disa(a) }, 200);
   if (p === '/api/oyun/gor' && req.method === 'POST') { await sayac(env, (S) => { S.gosterim++; }); return j({ ok: true }); }
   if (p !== '/api/oyun' || req.method !== 'POST') return j({ hata: 'yöntem' }, 405);

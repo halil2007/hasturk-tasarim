@@ -1581,7 +1581,7 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
   const o = VARY[UU]; if (!o) return;
   const fy = (n) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const et = /^kg$/i.test(o.t) ? 'Ağırlık' : /paket/i.test(o.t) ? 'Paket boyutu' : o.t.replace(/Cornet Seri Renk Seçimi/i, 'Renk').replace(/Cornet Litre Seçimi/i, 'Hacim');
-  document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary"><div class="vh">${et}: <b id="vSec"></b></div><div class="vb">${o.v.map(([d, f, e, st], i) => `<button type="button" data-vi="${i}" class="${st ? '' : 'yok'}" title="${st ? '' : 'Stokta yok'}">${esc(d)}<small>${fy(f)}</small></button>`).join('')}</div></div>`);
+  document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary"><div class="vh">${esc(et)}: <b id="vSec"></b></div><div class="vb">${o.v.map(([d, f, e, st], i) => `<button type="button" data-vi="${i}" class="${st ? '' : 'yok'}" title="${st ? '' : 'Stokta yok'}">${esc(d)}<small>${fy(f)}</small></button>`).join('')}</div></div>`);
   const sec = (i) => {
     const [d, f, e, st, im] = o.v[i]; window.SECILI = UU + '|' + d;
     document.querySelectorAll('.vary .vb button').forEach((b) => b.classList.toggle('on', +b.dataset.vi === i));

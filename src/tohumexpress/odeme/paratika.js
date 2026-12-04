@@ -47,7 +47,7 @@ async function sorgula(ctx, a, islemNo) {
   const L = Array.isArray(d.transactionList) ? d.transactionList : [];
   const satis = L.find((x) => /^(SALE|POSTAUTH)$/i.test(x.transactionType || '') && x.transactionStatus === 'AP');
   const iptal = L.some((x) => /^VOID$/i.test(x.transactionType || '') && x.transactionStatus === 'AP');
-  if (!satis) { const son = L[L.length - 1]; return { ok: false, kod: (son && (son.pgTranErrorCode || son.transactionStatus)) || d.errorCode || null, mesaj: (son && son.pgTranErrorText) || (L.length ? 'Onaylı satış yok' : 'İşlem bulunamadı') }; }
+  if (!satis) { const son = L[L.length - 1]; return { ok: false, kod: (son && (son.pgTranErrorCode || son.transactionStatus)) || d.errorCode || null, mesaj: (son && son.pgTranErrorText) || (L.length ? 'Onaylı satış yok' : 'İşlem bulunamadı'), bulunamadi: !L.length }; }
   return { ok: !iptal, iptal, tutar: +String(satis.amount ?? 0).replace(',', '.') || 0, onay: satis.authCode || null, ref: satis.pgTranId || null, kart: satis.bin && satis.panLast4 ? satis.bin + '******' + satis.panLast4 : null, taksit: +satis.installmentCount || 0 };
 }
 
@@ -98,6 +98,8 @@ export default {
     if (s.ag) return b.responseCode === '00' ? { durum: 'kontrol', bankaKod: '00', bankaMesaj: b.responseMsg || null, sorgu: s.mesaj } : { durum: 'bekle' };
     if (b.responseCode === '00') return { durum: 'kontrol', bankaKod: '00', bankaMesaj: 'Dönüş başarılı ama sorguda onaylı satış yok', sorgu: s.mesaj };
     if (s.iptal) return { durum: 'kontrol', bankaKod: null, bankaMesaj: 'Satış iptal edilmiş görünüyor', sorgu: 'Paratika sorgusu' };
+    // Sorguda hiç işlem yoksa müşteri 3D'yi henüz bitirmemiş olabilir: imzalı başarısız dönüş yoksa "red" değil "bekle"
+    if (s.bulunamadi && !(imza && b.responseCode && b.responseCode !== '00')) return { durum: 'bekle' };
     // sorgu açıkça "onaylı satış yok" ya da "işlem bulunamadı" dedi
     return { durum: 'red', kod: (imza && b.responseCode) || s.kod || null, mesaj: (imza && (b.errorMsg || b.responseMsg)) || s.mesaj || null, logMesaj: 'Paratika: ' + (s.kod ? s.kod + ' ' : '') + (s.mesaj || 'onaylı satış yok'), musteriMesaji: 'Ödeme bankanız tarafından onaylanmadı.' };
   },

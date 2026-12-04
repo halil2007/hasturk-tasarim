@@ -31,8 +31,8 @@ export async function pzTiklama(req, env, url) {
   const id = temiz(url.searchParams.get('pz'), 30).replace(/[^\w-]/g, ''); if (!id) return null;
   try { const g = new Date().toISOString().slice(0, 10), k = 'pz-tik-ip:' + id + ':' + g + ':' + ipAg(req);
     if (!(await env.SIPARIS.get(k))) { await env.SIPARIS.put(k, '1', { expirationTtl: 2 * 86400 }); const s = await oku(env, 'pz-tik:' + id, { n: 0 }); s.n++; await env.SIPARIS.put('pz-tik:' + id, JSON.stringify(s)); } } catch (e) {}
-  const u = new URL(url); u.searchParams.delete('pz');
-  return new Response(null, { status: 302, headers: { Location: u.pathname + (u.search || '') + u.hash, 'Set-Cookie': `te_pz=${id}.${Date.now()}; Path=/; Max-Age=${7 * 86400}; SameSite=Lax; Secure`, 'Cache-Control': 'no-store' } });
+  const u = new URL(url); u.searchParams.delete('pz'); // yol baştaki / ve \ temizlenip tek / ile kurulur: '//başka.site' dış yönlendirme olmaz
+  return new Response(null, { status: 302, headers: { Location: '/' + u.pathname.replace(/^[\/\\]+/, '') + (u.search || '') + u.hash, 'Set-Cookie': `te_pz=${id}.${Date.now()}; Path=/; Max-Age=${7 * 86400}; SameSite=Lax; Secure`, 'Cache-Control': 'no-store' } });
 }
 // Siparişe yazılacak kaynak (çerezden; 7 gün)
 export function pzKaynak(req) {
@@ -93,7 +93,7 @@ export async function popupIstek(req, env, p, j) {
     const L = await popuplar(env), x = L.find((y) => y.id === temiz(v.id, 30) && y.aktif); if (!x || !x.eposta) return j({ hata: 'Bu form artık geçerli değil.' }, 404);
     const e = ep(v.eposta); if (!EPOSTA.test(e)) return j({ hata: 'Geçerli bir e-posta adresi yazın.' }, 422);
     if (v.izin !== true) return j({ hata: 'Devam etmek için ticari ileti onayını işaretleyin.' }, 422);
-    const k = 'abone:' + e; if (!(await env.SIPARIS.get(k))) await env.SIPARIS.put(k, JSON.stringify({ eposta: e, t: new Date().toISOString(), kaynak: 'popup:' + x.id, ip_ag: ipAg(req), onay: 'Kampanya, indirim ve yeni ürünler hakkında ticari elektronik ileti almayı kabul etti (popup)' }));
+    const k = 'abone:' + e; if (!(await env.SIPARIS.get(k)) && !(await env.SIPARIS.get('abone-ret:' + e))) await env.SIPARIS.put(k, JSON.stringify({ eposta: e, t: new Date().toISOString(), kaynak: 'popup:' + x.id, ip_ag: ipAg(req), onay: 'Kampanya, indirim ve yeni ürünler hakkında ticari elektronik ileti almayı kabul etti (popup)' }));
     const tel = String(v.tel || '').replace(/\D/g, '').slice(-10);
     if (x.telefon && tel.length === 10 && /^5/.test(tel) && v.sms_izin === true) await env.SIPARIS.put('abone-sms:' + tel, JSON.stringify({ tel, eposta: e, t: new Date().toISOString(), kaynak: 'popup:' + x.id, ip_ag: ipAg(req), onay: 'Kampanya ve indirimler hakkında SMS almayı kabul etti (popup)' }));
     x.ist = x.ist || { g: 0, t: 0, e: 0 }; x.ist.e = (+x.ist.e || 0) + 1; await env.SIPARIS.put('popuplar', JSON.stringify(L));
@@ -264,7 +264,7 @@ export async function pazarlamaApi(req, env, p, j, BASE, ctx) {
     return j({ data: L.sort((a, b) => String(b.at).localeCompare(String(a.at))), sms: S.length });
   }
   m = p.match(/^\/marketing\/subscribers\/(.+)$/);
-  if (m && req.method === 'DELETE') { const e = ep(decodeURIComponent(m[1])); await env.SIPARIS.delete('abone:' + e); const u = await env.SIPARIS.get('uye:' + e, 'json'); if (u) { u.bulten = false; u.sms_izin = false; await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); } return j({ data: { kaldirildi: e } }); }
+  if (m && req.method === 'DELETE') { const e = ep(decodeURIComponent(m[1])); await env.SIPARIS.delete('abone:' + e); await env.SIPARIS.put('abone-ret:' + e, new Date().toISOString()); const u = await env.SIPARIS.get('uye:' + e, 'json'); if (u) { u.bulten = false; u.sms_izin = false; await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); } return j({ data: { kaldirildi: e } }); }
   // ---- kampanyalar
   if (p === '/marketing/campaigns' && req.method === 'GET') { const L = await pzKampanyalar(env), T = await Promise.all(L.map((x) => oku(env, 'pz-tik:' + x.id, { n: 0 }))); return j({ data: L.map((x, i) => ({ ...x, tiklama: T[i].n })) }); }
   if (p === '/marketing/campaigns' && req.method === 'POST') { const r = kAl(v); if (r.hata) return j({ hata: r.hata }, 422); const L = await pzKampanyalar(env); r.x.id = kimlik('M'); L.push(r.x); await kKaydet(env, L); return j({ data: r.x }, 201); }

@@ -144,15 +144,19 @@ export default {
   async sonuc(ctx, a, { islemNo, tutar, govde }) {
     const al = (k) => (govde && typeof govde.get === 'function' ? govde.get(k) : govde && govde[k]);
     const kod = String(al('RESPONSE_CODE') ?? ''), mesaj = String(al('RESPONSE_DATA') ?? al('ERROR_MESSAGE') ?? '');
-    if (!(await donusImzasiDogru(a, govde))) {
-      // K-17: imzası tutmayan dönüş yok sayılır; karar sunucu sorgusuyla. "red" yalnız sorgu kaydı açıkça bulamazsa.
-      const l = await listeSorgu(ctx, a, islemNo);
-      if (l.ok && !l.bulundu && l.listeVar) return { durum: 'red', kod: kod || 'IMZA', mesaj: 'Dönüş imzası geçersiz; sorguda işlem yok', logMesaj: 'Paynkolay: imzasız dönüş, sorguda kayıt yok', musteriMesaji: 'Ödeme tamamlanamadı.' };
-      if (l.ok && l.bulundu && l.satirlar.every(satirBasarisiz)) return { durum: 'red', kod: satirDurum(l.satirlar[0]), mesaj: 'Sorguda işlem başarısız', logMesaj: 'Paynkolay: imzasız dönüş, sorguda başarısız', musteriMesaji: 'Ödeme tamamlanamadı.' };
-      return { durum: 'kontrol', bankaKod: 'IMZA', bankaMesaj: 'Dönüş imzası doğrulanamadı' + (l.ok && l.bulundu ? '; sorguda işlem kaydı var' : '; sorgu yapılamadı'), sorgu: 'PaymentList' };
-    }
-    if (kod !== '2' || !gecerliOnay(al('AUTH_CODE'))) return { durum: 'red', kod, mesaj, logMesaj: 'Paynkolay: ' + kod + ' ' + mesaj, musteriMesaji: mesaj && !/^[\x00-\x7f]*$/.test(mesaj) ? mesaj : 'Ödeme tamamlanamadı.' }; // imzalı başarısızlık
+    const imzali = await donusImzasiDogru(a, govde), basarisiz = kod !== '2' || !gecerliOnay(al('AUTH_CODE'));
     const cr = al('CLIENT_REFERENCE_CODE'); // imzalı değil
+    // İmzalı başarısızlık yalnız bu denemeye aitse (CLIENT_REFERENCE_CODE = islemNo) kesin "red"dir: imza sipariş numarasını
+    // kapsamadığı için başka denemenin imzalı başarısız dönüşü buraya yapıştırılabilir; o zaman gövde yok sayılır, karar sorguda.
+    if (imzali && basarisiz && cr != null && String(cr).toLowerCase() === String(islemNo).toLowerCase()) return { durum: 'red', kod, mesaj, logMesaj: 'Paynkolay: ' + kod + ' ' + mesaj, musteriMesaji: mesaj && !/^[\x00-\x7f]*$/.test(mesaj) ? mesaj : 'Ödeme tamamlanamadı.' };
+    if (!imzali || basarisiz) {
+      // K-17: imzası tutmayan (ya da bu denemeye bağlanamayan) dönüş yok sayılır; karar sunucu sorgusuyla.
+      // Sorguda kayıt yoksa müşteri 3D'yi henüz bitirmemiş olabilir → "bekle"; "red" yalnız sorgudaki tüm satırlar başarısızsa.
+      const l = await listeSorgu(ctx, a, islemNo);
+      if (l.ok && !l.bulundu && l.listeVar) return { durum: 'bekle' };
+      if (l.ok && l.bulundu && l.satirlar.every(satirBasarisiz)) return { durum: 'red', kod: satirDurum(l.satirlar[0]), mesaj: 'Sorguda işlem başarısız', logMesaj: 'Paynkolay: ' + (imzali ? 'başka denemeye ait imzalı dönüş' : 'imzasız dönüş') + ', sorguda başarısız', musteriMesaji: 'Ödeme tamamlanamadı.' };
+      return { durum: 'kontrol', bankaKod: imzali ? 'SIPARIS' : 'IMZA', bankaMesaj: (imzali ? 'İmzalı başarısız dönüş bu denemeye ait değil' : 'Dönüş imzası doğrulanamadı') + (l.ok && l.bulundu ? '; sorguda işlem kaydı var' : '; sorgu yapılamadı'), sorgu: 'PaymentList' };
+    }
     if (cr != null && cr !== '' && String(cr).toLowerCase() !== String(islemNo).toLowerCase()) return { durum: 'kontrol', bankaKod: 'SIPARIS', bankaMesaj: 'Dönüşte başka sipariş numarası (' + String(cr).slice(0, 40) + ')', sorgu: '' };
     const refKod = String(al('REFERENCE_CODE') ?? ''); let onay = String(al('AUTH_CODE'));
     // DOKÜMANLA DOĞRULA: AUTHORIZATION_AMOUNT biçimi ("150.50" / "150,50") ve komisyon dahil olup olmadığı

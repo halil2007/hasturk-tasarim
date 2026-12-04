@@ -121,7 +121,7 @@ export default {
     }
     if (s.ok && (s.basarisiz || s.iade)) return { durum: 'red', kod: s.kod, mesaj: s.mesaj, logMesaj: 'Tosla sorgu durumu ' + s.kod, musteriMesaji: 'Ödeme tamamlanamadı.' };
     if (kod === '00') return { durum: 'kontrol', bankaKod: kod, bankaMesaj: 'İmzalı başarılı dönüş geldi ama sorgu doğrulamadı', sorgu: s.mesaj || '' };
-    if (s.bulunamadi) return { durum: 'red', kod: s.kod || null, mesaj: s.mesaj || '', logMesaj: 'Tosla: sorguda sipariş bulunamadı', musteriMesaji: 'Ödeme tamamlanamadı.' };
+    if (s.bulunamadi) return { durum: 'bekle' }; // sorguda sipariş yok: 3D henüz bitmemiş olabilir; red yalnız imzalı başarısızlıkta ya da sorgu başarısız derse
     return { durum: 'kontrol', bankaKod: s.kod || null, bankaMesaj: 'Sonuç sorgulanamadı' + (s.mesaj ? ': ' + s.mesaj : ''), sorgu: 'Tosla sorgusu' };
   },
 

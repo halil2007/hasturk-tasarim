@@ -7,11 +7,11 @@ const ICERIKLE_SIL = /<\s*(script|style|iframe|object|embed|noscript|template|te
 const kac = (s) => String(s).replace(/&(?![a-zA-Z][a-zA-Z0-9]{1,30};|#\d{1,7};|#x[0-9a-fA-F]{1,6};)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ozKac = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Öznitelik değerindeki karakter başvurularını çöz (kontrol çözülmüş değer üzerinde yapılır)
-const coz = (s) => String(s).replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16) || 32)).replace(/&#(\d+);?/g, (_, d) => String.fromCodePoint(+d || 32)).replace(/&colon;/gi, ':').replace(/&tab;|&newline;/gi, '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const coz = (s) => String(s).replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCodePoint(Math.min(parseInt(h, 16) || 32, 0x10ffff))).replace(/&#(\d+);?/g, (_, d) => String.fromCodePoint(Math.min(+d || 32, 0x10ffff))).replace(/&colon;/gi, ':').replace(/&tab;|&newline;/gi, '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 export function guvenliBaglanti(u, resim) {
   const d = coz(u).replace(/[\u0000- \u007f-\u009f]/g, '');
-  if (resim) return /^https:\/\/[^"'<>]+$/i.test(d) || /^\/(?!\/)[^"'<>]*$/.test(d) ? d : null;
-  return /^(https?:\/\/|mailto:|tel:)[^"'<>]+$/i.test(d) || /^\/(?!\/)[^"'<>]*$/.test(d) || /^#[\w-]*$/.test(d) ? d : null;
+  if (resim) return /^https:\/\/[^"'<>]+$/i.test(d) || /^\/(?![\/\\])[^"'<>]*$/.test(d) ? d : null;
+  return /^(https?:\/\/|mailto:|tel:)[^"'<>]+$/i.test(d) || /^\/(?![\/\\])[^"'<>]*$/.test(d) || /^#[\w-]*$/.test(d) ? d : null;
 }
 function etiketYaz(ad, kapanis, ozler) {
   ad = ad.toLowerCase();

@@ -74,7 +74,7 @@ test('sonuc: yanlış tutar ödendi sayılmaz (kontrol)', async () => {
 test('sonuc: tarayıcıdan "başarılı" ve sahte hashedData gelse de sorgu başarısızsa ödendi olmaz', async () => {
   const f = sorguFetch({ success: false, errorCode: '4040', errorMessage: 'Siparis bulunamadi' });
   const r = await TAMI.sonuc({ fetch: f }, A, { islemNo: '1051234TABC', tutar: 1234.5, govde: { success: 'true', orderId: '1051234TABC', hashedData: 'sahte==' }, sorgu: sorgu({}) });
-  assert.equal(r.durum, 'red'); assert.match(r.logMesaj, /imzası tutmadı/);
+  assert.equal(r.durum, 'bekle', 'sorguda bulunamadı: red değil');
 });
 
 test('sonuc: başka siparişin sorgu yanıtı reddedilir; taksitli ödeme kontrol; iade edilmiş sipariş kontrol', async () => {

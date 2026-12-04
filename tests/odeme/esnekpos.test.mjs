@@ -44,7 +44,7 @@ test('sonuc: ProcessQuery başarılı satış + tutar → ödendi', async () => 
 test('sonuc: tarayıcının "SUCCESS" + uydurma HASH dönüşü, sorgu başarısızsa ödendi olmaz', async () => {
   const sahteDonus = { STATUS: 'SUCCESS', RETURN_CODE: '0', ORDER_REF_NUMBER: '1051234TABC', HASH: 'uydurma', AMOUNT: '1234.50' };
   const r = await ESNEK.sonuc({ fetch: qFetch({ STATUS: 'FAILURE', RETURN_CODE: '99', RETURN_MESSAGE: 'Islem bulunamadi', TRANSACTIONS: null }) }, A, { islemNo: '1051234TABC', tutar: 1234.5, govde: sahteDonus });
-  assert.equal(r.durum, 'red');
+  assert.equal(r.durum, 'bekle', 'sorguda bulunamadı: 3D henüz bitmemiş olabilir, red değil');
 });
 
 test('sonuc: yanlış tutar → kontrol; başka sipariş → red; başarılı satır yok → red; taksit → kontrol; iade edilmiş → kontrol', async () => {

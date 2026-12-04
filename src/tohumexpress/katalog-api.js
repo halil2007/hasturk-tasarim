@@ -143,12 +143,12 @@ function alanlariUygula(c, v, BASE, slug, K) {
   if (v.meta_title !== undefined) c.metab = String(v.meta_title || '').trim().slice(0, 120);
   if (v.meta_description !== undefined) c.meta = String(v.meta_description || '').trim().slice(0, 320);
   if (v.images !== undefined) { if (!Array.isArray(v.images) || !v.images.length) return 'images en az bir https adresi içeren dizi olmalı'; const G = v.images.slice(0, 12).map(gorselYolu); if (G.some((x) => !x)) return 'images yalnız https:// adresleri içermeli'; c.img = G[0]; c.galeri = G; }
-  if (v.variant_type !== undefined) c.secenekTip = String(v.variant_type).slice(0, 40);
+  if (v.variant_type !== undefined) c.secenekTip = String(v.variant_type).replace(/[<>`"'&\u0000-\u001f]/g, '').trim().slice(0, 40);
   if (v.variants !== undefined) {
     if (!Array.isArray(v.variants) || !v.variants.length || v.variants.length > 100) return 'variants 1–100 öğeli dizi olmalı';
     const eski = secenekler(slug, BASE, c) || [], S = [];
     for (const x of v.variants) {
-      const d = String(x.variant_name || x.value || '').trim(); if (!d) return 'her seçenekte variant_name gerekli';
+      const d = String(x.variant_name || x.value || '').replace(/[<>`\u0000-\u001f]/g, '').trim(); if (!d) return 'her seçenekte variant_name gerekli';
       const o = eski.find((y) => y.deger === d) || {}, f = fiyatOku(x), s = stokOku(x);
       if (f.hata || s.hata) return `"${d}": ${f.hata || s.hata}`;
       const fiyat = f.fiyat ?? o.fiyat; if (!(fiyat > 0)) return `"${d}" için price gerekli`;

@@ -92,6 +92,11 @@ export class Canli {
       if (!this.byaz) this.byaz = setTimeout(async () => { this.byaz = null; await this.ctx.storage.put('botlar', this.B); }, 5000);
       return new Response('ok');
     }
+    if (u.pathname === '/hediye' && req.method === 'POST') { // hediye kartı bakiyesi: tek DO'da sırayla oku-düş-yaz (eşzamanlı siparişlerle çift harcama olmaz)
+      const v = await req.json().catch(() => ({}));
+      const is = this.hkKuyruk = (this.hkKuyruk || Promise.resolve()).then(() => hediyeIslem(this.env, v)).catch((e) => ({ hata: 'işlem yapılamadı' }));
+      return Response.json(await is);
+    }
     if (u.pathname === '/sayac' && req.method === 'POST') { // sipariş numarası: DO tek iş parçacıklı, artış atomik
       const { taban } = await req.json().catch(() => ({})); let n = await this.ctx.storage.get('siparis-sayac');
       n = Math.max(+n || 0, +taban || 10500) + 1; await this.ctx.storage.put('siparis-sayac', n); return Response.json({ n });
@@ -145,6 +150,24 @@ export async function canliOlay(req, env) {
 // İstemci ağı: IPv4 tam adres, IPv6 ilk 4 blok (/64) — yalnız hız sınırı için, saklanmaz
 export function ipAgi(req) { const ip = req.headers.get('cf-connecting-ip') || 'x'; return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; }
 const tekDO = (env) => env.CANLI.get(env.CANLI.idFromName('tohumexpress'));
+// Hediye kartı düş/iade: KV "hediye:<KOD>"; düşümde bakiye yetmezse reddeder (kırpmaz)
+async function hediyeIslem(env, v) {
+  const kod = String(v.kod || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24), tutar = Math.round((+v.tutar || 0) * 100) / 100, no = +v.no || 0;
+  if (!kod || !(tutar > 0) || !env.SIPARIS) return { hata: 'geçersiz' };
+  const h = await env.SIPARIS.get('hediye:' + kod, 'json'); if (!h) return { hata: 'Hediye kartı bulunamadı.' };
+  const H = h.hareket || [];
+  if (v.islem === 'iade') {
+    if (!H.some((x) => x.no === no && x.tutar < 0) || H.some((x) => x.no === no && x.tutar > 0)) return { ok: false };
+    h.bakiye = Math.round((+h.bakiye + tutar) * 100) / 100; h.hareket = [...H, { t: new Date().toISOString(), tutar, m: 'Sipariş #' + no + ' iptal edildi, bakiye iade', no }].slice(-200);
+  } else {
+    if (no && H.some((x) => x.no === no && x.tutar < 0)) return { ok: true }; // aynı sipariş ikinci kez düşülmez
+    if (!h.aktif) return { hata: 'Bu hediye kartı kullanıma kapalı.' };
+    if (Math.round(+h.bakiye * 100) < Math.round(tutar * 100)) return { hata: 'Hediye kartı bakiyesi değişti; sayfayı yenileyip tekrar deneyin.' };
+    h.bakiye = Math.round((+h.bakiye - tutar) * 100) / 100; h.hareket = [...H, { t: new Date().toISOString(), tutar: -tutar, m: 'Sipariş #' + no, no }].slice(-200);
+  }
+  await env.SIPARIS.put('hediye:' + kod, JSON.stringify(h)); return { ok: true, bakiye: h.bakiye };
+}
+export async function hediyeDO(env, v) { const r = await tekDO(env).fetch('https://canli/hediye', { method: 'POST', body: JSON.stringify(v) }); return r.json(); }
 export async function siparisNo(env, taban) { const r = await tekDO(env).fetch('https://canli/sayac', { method: 'POST', body: JSON.stringify({ taban }) }); return (await r.json()).n; }
 export async function girisDenemesi(env, req, durum) { if (!env.CANLI) return { kilit: false }; return (await tekDO(env).fetch('https://canli/giris', { method: 'POST', body: JSON.stringify({ ag: ipAgi(req), durum }) })).json(); }
 export async function canliDurum(env) {

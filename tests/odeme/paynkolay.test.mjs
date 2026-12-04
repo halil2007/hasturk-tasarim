@@ -51,14 +51,14 @@ test('sonuc: imza + kod 2 + onay + tutar + liste eşleşmesi → odendi', async 
   const g = istekler[1].govde; assert.match(istekler[1].url, /\/Vpos\/Payment\/PaymentList$/);
   assert.equal(g.sx, 'SX-LISTE'); assert.equal(g.clientRefCode, 'S100'); assert.equal(g.hashDatav2, ref(['SX-LISTE', g.startDate, g.endDate, 'S100', A.secret].join('|')));
 });
-// K-17: sahte imzalı dönüş yok sayılır; karar listeyle. Kayıt varsa kontrol (CompletePayment çağrılmaz), kayıt yoksa red.
-test('sonuc: sahte imza → ödendi değil; sorguda kayıt varsa kontrol, yoksa red; CompletePayment çağrılmaz', async () => {
+// K-17: sahte imzalı dönüş yok sayılır; karar listeyle. Kayıt varsa kontrol (CompletePayment çağrılmaz), kayıt yoksa bekle (3D bitmemiş olabilir).
+test('sonuc: sahte imza → ödendi değil; sorguda kayıt varsa kontrol, yoksa bekle; CompletePayment çağrılmaz', async () => {
   const sahte = { ...donus(), hashDataV2: 'x' + donus().hashDataV2.slice(1) };
   let { ctx, istekler } = ctxOlustur(liste());
   assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: sahte })).durum, 'kontrol');
   assert.ok(!istekler.some((i) => /CompletePayment/.test(i.url)));
   ({ ctx } = ctxOlustur(() => ({ govde: { RESPONSE_CODE: 2, TRANSACTION_LIST: [] } })));
-  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: sahte })).durum, 'red');
+  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: sahte })).durum, 'bekle');
 });
 test('sonuc: yanlış tutar → kontrol', async () => {
   const { ctx } = ctxOlustur(liste());

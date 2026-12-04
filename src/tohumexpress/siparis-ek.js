@@ -4,6 +4,7 @@
 // Taslak: KV "taslak-sip" [{ id, ad, veri (manuel sipariş formu), toplam, olusturma, guncelleme, yapan }]
 // Etiket kütüphanesi: KV "siparis-etiketleri" [{ ad, renk }]
 import { pazarlamaEpostasi, epostaDugme } from './eposta.js';
+import { hediyeDO } from './canli.js';
 
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 const yuv = (n) => Math.round((+n || 0) * 100) / 100;
@@ -19,11 +20,15 @@ export async function hediyeKarti(env, kod) {
   if (!(+h.bakiye > 0)) return { hata: 'Bu hediye kartının bakiyesi kalmadı.' };
   return h;
 }
+// Eşzamanlı siparişler için düşüm/iade tek Durable Object'ten geçer (canli.js hediyeIslem); DO yoksa (yerel) eski yol
 export async function hediyeDus(env, o) {
+  const g = o.hediye_karti; if (!g || !(g.tutar > 0)) return null;
+  if (env.CANLI) { const r = await hediyeDO(env, { islem: 'dus', kod: g.kod, tutar: g.tutar, no: o.no }); return r.ok ? null : (r.hata || 'Hediye kartı kullanılamadı.'); }
   try { const g = o.hediye_karti; if (!g || !(g.tutar > 0)) return; const h = await env.SIPARIS.get('hediye:' + g.kod, 'json'); if (!h) return;
     h.bakiye = yuv(Math.max(0, h.bakiye - g.tutar)); h.hareket = [...(h.hareket || []), { t: new Date().toISOString(), tutar: -g.tutar, m: 'Sipariş #' + o.no, no: o.no }].slice(-200); await env.SIPARIS.put('hediye:' + g.kod, JSON.stringify(h)); } catch (e) {}
 }
 export async function hediyeIade(env, o) {
+  if (env.CANLI) { const g = o.hediye_karti; if (!g || !(g.tutar > 0) || g.iade) return; try { const r = await hediyeDO(env, { islem: 'iade', kod: g.kod, tutar: g.tutar, no: o.no }); if (r.ok) g.iade = true; } catch (e) {} return; }
   try { const g = o.hediye_karti; if (!g || !(g.tutar > 0) || g.iade) return; const h = await env.SIPARIS.get('hediye:' + g.kod, 'json'); if (!h) return;
     if (!(h.hareket || []).some((x) => x.no === o.no && x.tutar < 0)) return;
     h.bakiye = yuv(h.bakiye + g.tutar); h.hareket = [...(h.hareket || []), { t: new Date().toISOString(), tutar: g.tutar, m: 'Sipariş #' + o.no + ' iptal edildi, bakiye iade', no: o.no }].slice(-200);

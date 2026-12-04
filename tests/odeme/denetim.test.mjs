@@ -231,13 +231,18 @@ test('K-10: iade talebi (Moka/Sipay 101/EsnekPOS) "talep" olarak kaydedilir, öd
 });
 
 // ---------- K-11 ----------
-test('K-11: red bir kez yazılır, sonraki ziyaretlerde sağlayıcıya yeniden sorulmaz; IP başına hız sınırı 429', async () => {
+test('K-11: red bir kez yazılır; sonraki ziyaretler yeniden sorar ama yeniden yazmaz, sorgu ödendi derse tamamlanır; IP başına hız sınırı 429', async () => {
   const A = NO + 'TA1', { K, env } = ortam('tosla', { ['siparis:' + NO]: SIPARIS(NO, { ...MUSTERI, pos_deneme: [{ id: A, t: eski(3), s: 'tosla' }] }) });
-  await agIle(new Set(), async (istekler) => {
+  const ODENMIS = new Set();
+  await agIle(ODENMIS, async (istekler) => {
     assert.match(await (await donus(env, 'tosla', A)).text(), /tamamlanamadı/);
+    assert.equal(sp(K).pos_deneme[0].bitti, 'red');
     const n = sp(K).gecmis.length, q = istekler.length;
     for (let i = 0; i < 3; i++) assert.match(await (await donus(env, 'tosla', A)).text(), /tamamlanamadı/);
-    assert.equal(sp(K).gecmis.length, n); assert.equal(istekler.length, q, 'yeniden sorgu yok');
+    assert.equal(sp(K).gecmis.length, n, 'red yeniden yazılmaz'); assert.equal(istekler.length, q + 3, 'red kesin değil: sağlayıcıya yine sorulur');
+    ODENMIS.add(A); // müşteri 3D'yi bitirdi: sağlayıcı artık ödendi diyor
+    assert.match(await (await donus(env, 'tosla', A)).text(), /alındı/);
+    assert.equal(sp(K).odeme_durum, 'odendi'); assert.equal(sp(K).odeme_bilgi.islem, A); assert.equal(sp(K).pos_deneme[0].bitti, 'odendi');
   });
   const B = NO + 'TB2', o2 = ortam('tosla', { ['siparis:' + NO]: SIPARIS(NO, { ...MUSTERI, pos_deneme: [{ id: B, t: eski(3), s: 'tosla' }] }) });
   const dk = Math.floor(Date.now() / 60000); await o2.K.put('odeme-hiz:85.34.78.112:' + dk, '30');

@@ -136,14 +136,14 @@ test('Paratika dönüş imzası (sdSha512) formülü', async () => {
 });
 
 // K-17: imzası tutmayan tarayıcı verisi yok sayılır, karar sunucu sorgusuyla: sorgu onaylı satış gösterirse ödendi (dogrulama: sorgu),
-// sorguda satış yoksa red. Sahte imzalı "başarılı" dönüş tek başına hiçbir şey değiştirmez.
+// sorguda hiç işlem yoksa bekle (3D bitmemiş olabilir). Sahte imzalı "başarılı" dönüş tek başına hiçbir şey değiştirmez.
 test('Paratika sonuç: sahte imzalı dönüş yok sayılır; karar sorguda', async () => {
   const sahte = { merchantPaymentId: 'M1', customerId: 'C1', sessionToken: 'S1', responseCode: '00', random: 'R1', sdSha512: 'ab'.repeat(64) };
   let f = qtFetch('1234.50'); let r = await PARATIKA.sonuc({ fetch: f }, RA, { islemNo: 'M1', tutar: 1234.5, govde: sahte });
   assert.equal(r.durum, 'odendi'); assert.equal(f.cagrilar.length, 1, 'sorgu yapıldı');
   f = sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { responseCode: '00', transactionList: [] } }) }]);
   r = await PARATIKA.sonuc({ fetch: f }, RA, { islemNo: 'M1', tutar: 1234.5, govde: sahte });
-  assert.equal(r.durum, 'red');
+  assert.equal(r.durum, 'bekle');
 });
 
 test('Paratika sonuç: geçerli imza + sorgu tutarı doğru → ödendi; yanlış tutar → kontrol', async () => {

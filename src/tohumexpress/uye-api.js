@@ -93,6 +93,12 @@ async function otpDogrula(env, tel, amac, kod) {
   await env.SIPARIS.delete(k); return null;
 }
 const telUye = async (env, tel) => { const e = await env.SIPARIS.get('uye-tel:' + tel); if (!e) return null; const u = await env.SIPARIS.get('uye:' + e, 'json'); return u && u.tel_dogrulandi && normT(u.tel) === tel ? u : null; };
+// E-posta doğrulanmadan önce kurulan SMS bağlantısını kaldırır (başkası kurbanın e-postasıyla kendi telefonunu bağlamış olabilir); eski oturumlar da düşer
+async function onDogrulamaTelKaldir(env, u) {
+  if (!u.tel_dogrulandi) return;
+  const t = normT(u.tel); if (t && (await env.SIPARIS.get('uye-tel:' + t)) === u.eposta) await env.SIPARIS.delete('uye-tel:' + t);
+  u.tel_dogrulandi = false; delete u.sifresiz; u.surum = (u.surum || 1) + 1;
+}
 export async function uyeApi(req, env, p, j) {
   if (!p.startsWith('/api/uye/')) return null;
   if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
@@ -101,7 +107,7 @@ export async function uyeApi(req, env, p, j) {
     const q = new URL(req.url).searchParams, e = normE(q.get('e')), t = String(q.get('t') || '');
     if (!EPOSTA.test(e) || !esit(t, (await imza(env, 'dogrula|' + e)).slice(0, 32))) return new Response(null, { status: 302, headers: { Location: '/giris?dogrulama=gecersiz' } });
     const u = await env.SIPARIS.get('uye:' + e, 'json');
-    if (u && u.dogrulandi === false) { u.dogrulandi = true; u.dogrulama_t = new Date().toISOString(); await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); await siparisleriBagla(env, u); await epostaOlay(env, 'hosgeldin', { ad: u.ad, eposta: u.eposta }); }
+    if (u && u.dogrulandi === false) { const o = await uyeOturum(req, env).catch(() => null); if (!o || o.eposta !== u.eposta) await onDogrulamaTelKaldir(env, u); u.dogrulandi = true; u.dogrulama_t = new Date().toISOString(); await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); await siparisleriBagla(env, u); await epostaOlay(env, 'hosgeldin', { ad: u.ad, eposta: u.eposta }); }
     return new Response(null, { status: 302, headers: { Location: '/hesabim?dogrulandi=1' } });
   }
   if (p === '/api/uye/ayril' && req.method === 'GET') {
@@ -109,7 +115,7 @@ export async function uyeApi(req, env, p, j) {
     const sayfa = (m) => new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>E-posta tercihi | Tohum Express</title></head><body style="font-family:system-ui,sans-serif;background:#f3f6f1;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px"><div style="background:#fff;border-radius:16px;padding:28px;max-width:420px;text-align:center"><h1 style="font-size:20px;color:#163a24;margin:0 0 8px">${m}</h1><p style="color:#5b6b60;margin:0 0 16px">Tercihlerinizi istediğiniz zaman Hesabım › Hesap ve bildirimler bölümünden değiştirebilirsiniz.</p><a href="/" style="color:#1f6b3a;font-weight:700">tohumexpress.com</a></div></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     if (!EPOSTA.test(e) || !esit(t, (await imza(env, 'ayril|' + e)).slice(0, 32))) return sayfa('Bağlantı geçersiz');
     const u = await env.SIPARIS.get('uye:' + e, 'json'); if (u) { u.ekim_hatirlatma = false; u.bulten = false; await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); }
-    await env.SIPARIS.delete('abone:' + e);
+    await env.SIPARIS.delete('abone:' + e); await env.SIPARIS.put('abone-ret:' + e, new Date().toISOString());
     return sayfa('E-posta bildirimleri kapatıldı');
   }
   const yol = p.slice(9), oku = async () => { try { return JSON.parse((await req.text()).slice(0, 20000)); } catch (e) { return null; } };
@@ -134,6 +140,7 @@ export async function uyeApi(req, env, p, j) {
     const h = await otpDogrula(env, tel, amac, String(v.kod || '').replace(/\D/g, '')); if (h) return j({ hata: h }, 422);
     if (amac === 'kayit') { const t = hex(crypto.getRandomValues(new Uint8Array(18))); await env.SIPARIS.put('otp-ok:' + t, tel, { expirationTtl: 900 }); return j({ data: { jeton: t, tel } }); }
     const u = await telUye(env, tel); if (!u) return j({ hata: 'Üyelik bulunamadı.' }, 404);
+    if (u.dogrulandi === false) return j({ hata: 'SMS ile giriş için önce e-posta adresinizi doğrulayın: size gönderdiğimiz bağlantıyı açın.', dogrulama: true }, 403);
     u.son_giris = new Date().toISOString(); await env.SIPARIS.put('uye:' + u.eposta, JSON.stringify(u));
     return jc({ data: disa(u) }, 200, await oturumCerezi(env, u));
   }
@@ -185,7 +192,8 @@ export async function uyeApi(req, env, p, j) {
     if (sifre.length < 8 || sifre.length > 128) return j({ hata: 'Şifre en az 8 karakter olmalı.' }, 422);
     const e = t.length === 48 ? await env.SIPARIS.get('uye-sifirla:' + t) : null; if (!e) return j({ hata: 'Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yeni bağlantı isteyin.' }, 410);
     const u = await env.SIPARIS.get('uye:' + e, 'json'); if (!u) return j({ hata: 'Hesap bulunamadı.' }, 404);
-    u.tuz = crypto.randomUUID(); u.sifre = await sifreOzet(sifre, u.tuz); u.surum = (u.surum || 1) + 1;
+    if (u.dogrulandi === false) { await onDogrulamaTelKaldir(env, u); u.dogrulandi = true; u.dogrulama_t = new Date().toISOString(); await siparisleriBagla(env, u); }
+    delete u.sifresiz; u.tuz = crypto.randomUUID(); u.sifre = await sifreOzet(sifre, u.tuz); u.surum = (u.surum || 1) + 1;
     await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); await env.SIPARIS.delete('uye-sifirla:' + t);
     return jc({ data: disa(u) }, 200, await oturumCerezi(env, u));
   }
@@ -198,7 +206,7 @@ export async function uyeApi(req, env, p, j) {
     const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
     if (v.ad !== undefined) { const a = metin(v.ad, 120); if (a.length < 3) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422); u.ad = a; }
     if (v.tel !== undefined) { const t = metin(v.tel, 20).replace(/[^\d+]/g, ''); if (t && normT(t).length !== 10) return j({ hata: 'Telefon numarası 10 haneli olmalı.' }, 422); if (normT(t) !== normT(u.tel) && u.tel_dogrulandi) { u.tel_dogrulandi = false; if ((await env.SIPARIS.get('uye-tel:' + normT(u.tel))) === u.eposta) await env.SIPARIS.delete('uye-tel:' + normT(u.tel)); } u.tel = t; }
-    if (v.bulten !== undefined) u.bulten = !!v.bulten;
+    if (v.bulten !== undefined) { u.bulten = !!v.bulten; if (u.bulten) await env.SIPARIS.delete('abone-ret:' + u.eposta); else { await env.SIPARIS.delete('abone:' + u.eposta); await env.SIPARIS.put('abone-ret:' + u.eposta, new Date().toISOString()); } }
     if (v.ekim_hatirlatma !== undefined) u.ekim_hatirlatma = !!v.ekim_hatirlatma;
     if (v.fatura !== undefined) u.fatura = v.fatura ? faturaAl(v.fatura) : null;
     if (v.favoriler !== undefined) { if (!Array.isArray(v.favoriler)) return j({ hata: 'favoriler dizi olmalı' }, 422); u.favoriler = [...new Set(v.favoriler.map((x) => String(x).replace(/[^a-z0-9-]/g, '').slice(0, 120)).filter(Boolean))].slice(0, 200); }
@@ -302,6 +310,7 @@ export async function yorumApi(req, env, p, j) {
 export async function aboneKaydet(env, req, eposta, kaynak) {
   const e = normE(eposta); if (!EPOSTA.test(e)) return false;
   const k = 'abone:' + e; if (await env.SIPARIS.get(k)) return true;
+  if (await env.SIPARIS.get('abone-ret:' + e)) return true; // abonelikten çıkmış: herkese açık formla yeniden eklenmez (kendisi Hesabım'dan açabilir)
   await env.SIPARIS.put(k, JSON.stringify({ eposta: e, t: new Date().toISOString(), kaynak, ip_ag: ipAgi(req), onay: 'Ekim hatırlatmaları ve yeni ürünler hakkında e-posta almayı kabul etti' }));
   return true;
 }

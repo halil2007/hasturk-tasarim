@@ -90,6 +90,7 @@ export default {
     if (v.sahte) return { durum: 'kontrol', bankaKod: 'SIPARIS', bankaMesaj: v.mesaj, sorgu: 'ProcessQuery' }; // K-17: uyuşmazlık kontrol
     // K-17: imzasız dönüşün "başarısız" demesi yetmez; "red" yalnız sorgu açıkça başarısız/bulunamadı derse
     if (!v.bulunamadi && !v.basarisiz) return { durum: 'kontrol', bankaKod: v.kod, bankaMesaj: v.mesaj, sorgu: 'ProcessQuery' };
+    if (v.bulunamadi) return { durum: 'bekle' }; // sorguda sipariş yok: müşteri 3D'yi henüz bitirmemiş olabilir (red değil)
     const msj = g.RETURN_MESSAGE || v.mesaj;
     return { durum: 'red', kod: g.ERROR_CODE || g.RETURN_CODE || v.kod || null, mesaj: msj || null, logMesaj: 'EsnekPOS: ' + (msj || 'bilinmeyen'), musteriMesaji: msj && /[^\x00-\x7f]/.test(msj) ? String(msj).slice(0, 200) : 'Ödeme tamamlanamadı.' };
   },

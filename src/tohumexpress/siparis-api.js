@@ -9,7 +9,7 @@ import { pzKaynak } from './pazarlama.js';
 import { olcumIz, olcumSatis } from './olcum.js';
 import { onsiparisBul, onsiparisSatis } from './onsiparis.js';
 import { kisiselSetler, kisiselHesapla } from './kisisel.js';
-import { hediyeKarti, hediyeDus } from './siparis-ek.js';
+import { hediyeKarti, hediyeDus, hediyeIade } from './siparis-ek.js';
 import { epostaOlay, sipEpostalari, sipEpostaHtml, EPOSTA_AD, SABLON } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
@@ -107,7 +107,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
     not: metinCok(v.not, 1000), kalemler: kalemler.map((x, i) => ({ ...x, satir: n + '-' + (i + 1), iptal: 0, iade: 0 })), gecmis: [{ t: simdi, m: 'Sipariş oluşturuldu', k: 'Müşteri (site)' }], oturum: oturumAl(v.oturum, req), olcum: olcumIz(req, v), pazarlama: pzKaynak(req),
   };
   if (OD.hediye) { kayit.not = ('🎁 Hediye paketi' + (OD.hediye.ucret ? ' (' + OD.hediye.ucret.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL)' : '') + (OD.hediye.not ? ' · Not: ' + OD.hediye.not : '') + (kayit.not ? '\n' + kayit.not : '')).slice(0, 1400); kayit.gecmis.push({ t: simdi, m: 'Müşteri hediye paketi istedi', k: 'Müşteri (site)' }); }
-  if (kayit.puan_kullanilan > 0 || kayit.kupon) { const h = await indirimAyir(env, kayit, kayit.puan_eposta); if (h) return j({ hata: h }, 409); }
+  if (kayit.hediye_karti) { const h = await hediyeDus(env, kayit); if (h) return j({ hata: h }, 409); } // bakiye siparişten önce, atomik düşülür
+  if (kayit.puan_kullanilan > 0 || kayit.kupon) { const h = await indirimAyir(env, kayit, kayit.puan_eposta); if (h) { if (kayit.hediye_karti) await hediyeIade(env, kayit); return j({ hata: h }, 409); } }
   const smsOlay = kartla ? null : smsSiparisSec(kayit, null); // kartla ödemede SMS ve e-posta ödeme onaylanınca gider
   { const OS = kayit.kalemler.filter((y) => y.onsiparis); if (OS.length) { const et = (await onsiparisBul(env, OS[0].onsiparis.anahtar) || {}).etiket || 'Ön sipariş'; kayit.etiketler = [...new Set([...(kayit.etiketler || []), et])]; kayit.gecmis.push({ t: simdi, m: 'Ön sipariş: ' + OS.map((y) => y.ad + ' · tahmini gönderim ' + y.onsiparis.gonderim).join('; '), k: 'Sistem (ön sipariş)' }); } }
   try { await baskiSiparis(env, kayit); } catch (e) {} // baskı işi
@@ -119,7 +120,6 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   if (cariB) await cariSiparis(env, kayit, cariB);
   await musteriSiparisEkle(env, eposta, n);
   if (kayit.kampanyalar) await kampanyaKullan(env, kayit, 1);
-  if (kayit.hediye_karti) await hediyeDus(env, kayit);
   await depoSiparisDus(env, BASE, kayit); // çoklu depo: sevk önceliğiyle düş (stokDus'tan önce)
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await dijitalSiparis(env, BASE, kayit, DJ); // dijital: kod ayrımı; cari/hediye kartında hemen, diğerlerinde ödeme onayında teslim (stokDus'tan SONRA)

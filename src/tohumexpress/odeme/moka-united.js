@@ -110,7 +110,7 @@ export default {
     // imza: true = başarı hash'i (T) tuttu, false = başarısızlık hash'i (F) tuttu (imzalı başarısızlık), null = doğrulanamadı (yok sayılır)
     let imza = null;
     if (sakla && sakla.codeForHash && b.hashValue) {
-      const h = String(b.hashValue).toLowerCase(), c = String(sakla.codeForHash), es = async (son) => (await donusHash(c, son)) === h || (await sha256Hex(c + son)) === h; // CodeForHash büyük harfli ve olduğu gibi
+      const h = String(b.hashValue).toLowerCase(), c = String(sakla.codeForHash), es = async (son) => esitMi(await donusHash(c, son), h) || esitMi(await sha256Hex(c + son), h); // CodeForHash büyük harfli ve olduğu gibi
       if (await es('T')) imza = true; else if (await es('F')) imza = false;
     }
     const s = await durumSorgu(ctx, a, islemNo);
@@ -118,7 +118,8 @@ export default {
     if (s.ok && s.odendi) return { durum: 'kontrol', bankaKod: null, bankaMesaj: s.islemNo !== String(islemNo) ? 'Sipariş numarası uyuşmuyor' : 'Tutar uyuşmuyor (' + s.tutar + ')', sorgu: 'Moka sorgusu' };
     if (s.ag) return { durum: 'kontrol', bankaKod: b.resultCode || null, bankaMesaj: b.resultMessage || null, sorgu: s.mesaj };
     // "red" yalnız sunucu sorgusu açıkça başarısız/bulunamadı derse ya da imzalı başarısızlıkta; imzasız resultCode tek başına yetmez
-    if ((s.ok && s.basarisiz) || s.bulunamadi || imza === false) return { durum: 'red', kod: s.kod || b.resultCode || null, mesaj: s.mesaj || b.resultMessage || null, logMesaj: 'Moka: ' + (s.kod || b.resultCode || '') + ' ' + (s.mesaj || b.resultMessage || 'ödeme tamamlanmadı'), musteriMesaji: 'Ödeme bankanız tarafından onaylanmadı.' };
+    // Sorguda ödeme yoksa (bulunamadı) 3D henüz bitmemiş olabilir: imzalı başarısızlık yoksa "bekle"
+    if ((s.ok && s.basarisiz) || imza === false) return { durum: 'red', kod: s.kod || b.resultCode || null, mesaj: s.mesaj || b.resultMessage || null, logMesaj: 'Moka: ' + (s.kod || b.resultCode || '') + ' ' + (s.mesaj || b.resultMessage || 'ödeme tamamlanmadı'), musteriMesaji: 'Ödeme bankanız tarafından onaylanmadı.' };
     return { durum: 'bekle' };
   },
 

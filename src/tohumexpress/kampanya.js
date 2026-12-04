@@ -41,8 +41,11 @@ async function etki(env, c, ctx, kupon) {
   if (!c.aktif) return { hata: 'Bu kampanya şu an geçerli değil.' };
   if (!tarihteMi(c, t)) return { hata: c.baslangic && Date.parse(c.baslangic) > t ? 'Bu kampanya henüz başlamadı.' : 'Bu kampanyanın süresi doldu.' };
   if (m.sadeceUye && !ctx.uye) return { hata: 'Bu kampanyadan yalnız üyeler yararlanabilir; giriş yapın.' };
-  if (m.tur === 'belirli') { if (!e) return { hata: 'Kampanya için önce e-posta adresinizi yazın.' }; if (!(m.epostalar || []).map(ep).includes(e)) return { hata: 'Bu kampanya sizin için tanımlı değil.' }; }
-  if (m.tur === 'segment') { if (!e) return { hata: 'Kampanya için önce e-posta adresinizi yazın.' }; if (!(await segmentteMi(env, m.segmentler || [], e, ctx.BASE))) return { hata: 'Bu kampanya sizin için tanımlı değil.' }; }
+  // Kişiye özel kampanyalar: yazılan e-postaya değil, giriş yapmış ve e-postası doğrulanmış üyenin e-postasına bakılır (başkasının adına kullanım ve liste sorgulama olmaz)
+  const ue = ctx.uye && ctx.uye.dogrulandi !== false ? ep(ctx.uye.eposta) : '';
+  if ((m.tur === 'belirli' || m.tur === 'segment') && !ue) return { hata: 'Bu kampanya üyelere özeldir; e-postası doğrulanmış hesabınızla giriş yapın.' };
+  if (m.tur === 'belirli' && !(m.epostalar || []).map(ep).includes(ue)) return { hata: 'Bu kampanya sizin için tanımlı değil.' };
+  if (m.tur === 'segment' && !(await segmentteMi(env, m.segmentler || [], ue, ctx.BASE))) return { hata: 'Bu kampanya sizin için tanımlı değil.' };
   const adet = ctx.kalemler.reduce((s, x) => s + (+x.adet || 0), 0), ara = ctx.ara;
   if (+g.minTutar > 0 && ara < +g.minTutar) return { hata: 'Bu kampanya ' + yuv(g.minTutar).toLocaleString('tr-TR') + ' TL ve üzeri alışverişte geçerli.' };
   if (+g.maxTutar > 0 && ara > +g.maxTutar) return { hata: 'Bu kampanya ' + yuv(g.maxTutar).toLocaleString('tr-TR') + ' TL altındaki alışverişlerde geçerli.' };
