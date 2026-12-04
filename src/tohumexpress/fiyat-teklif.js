@@ -9,6 +9,7 @@
 import { pazarlamaEpostasi, ayarOku, epostaDugme } from './eposta.js';
 import { magazaAyar, magazaAdi } from './magaza.js';
 import { posAyar, kartAcik, odemeAnahtari, tahsilatOlustur, tahsilatDurum, tahsilatKapat, benzersizNo, esitMi } from './pos.js';
+import { kartHerhangiAcik, tahsilatOlusturHerhangi } from './odeme/akis.js'; // Ziraat açıksa pos.js aynen; kapalıyken seçili yeni sağlayıcı
 import { dizinEkle, dizinIdler, dizinSil, dizinGecis } from './dizin.js';
 import { baskiTeklifleri } from './baski.js';
 
@@ -283,7 +284,7 @@ export async function fiyatTeklifPublic(req, env, p, j, url, ctx = {}) {
     if (!m[3] && !x.gorulme) { x.gorulme = new Date().toISOString(); if (x.durum === 'gonderildi') olay(x, 'gorme', 'Müşteri teklifi görüntüledi'); await yaz(env, x); }
     const H = hesapla(x), base = origin + '/fiyat-teklifi/' + x.no + '/' + m[2];
     if (m[3]) { if (!['gonderildi', 'kabul', 'ret'].includes(x.durum)) return new Response('Teklif henüz hazırlanmadı.', { status: 409, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); return new Response(yazdirHtml(x, H, mz, ad), { headers: { ...HD, 'X-Robots-Tag': 'noindex, nofollow' } }); }
-    return new Response(kabuk(null, { baslik: 'Teklif No ' + x.no + ' · ' + ad, icerik: teklifIcerik(x, H, mz, ad, base, kartAcik(await posAyar(env))), noindex: true }), { headers: { ...HD, 'X-Robots-Tag': 'noindex, nofollow' } });
+    return new Response(kabuk(null, { baslik: 'Teklif No ' + x.no + ' · ' + ad, icerik: teklifIcerik(x, H, mz, ad, base, (kartAcik(await posAyar(env)) || (await kartHerhangiAcik(env)))), noindex: true }), { headers: { ...HD, 'X-Robots-Tag': 'noindex, nofollow' } });
   }
   m = p.match(/^\/api\/fiyat-teklifi\/(\d{3,9})\/([a-f0-9]{24})\/(kabul|ret)$/);
   if (m && req.method === 'POST') {
@@ -300,7 +301,7 @@ export async function fiyatTeklifPublic(req, env, p, j, url, ctx = {}) {
     // Çifte kabul kilidi: kabul belirteci yazılır ve geri okunur; yarışı kaybeden istek tahsilat açmaz
     const bel = crypto.randomUUID(); x.durum = 'kabul'; x.kabul_t = new Date().toISOString(); x.kabul_bel = bel; x.kabul_tutar = H.genel; olay(x, 'kabul', 'Müşteri teklifi onayladı · ' + tl(H.genel));
     await yaz(env, x); { const y = await oku(env, x.no); if (!y || y.kabul_bel !== bel) return j({ hata: 'Bu teklif için işlem zaten yapıldı.' }, 409); }
-    let link = null; if (kartAcik(await posAyar(env))) { const r = await tahsilatOlustur(env, { tutar: H.genel, aciklama: 'Fiyat teklifi #' + x.no, ad: (x.musteri || {}).ad, eposta: (x.musteri || {}).eposta, tel: (x.musteri || {}).tel, ref: 'teklif-' + x.no }, origin); if (r.url) { x.tahsilat = { id: r.id, url: r.url, tutar: H.genel, t: new Date().toISOString() }; link = r.url; olay(x, 'odeme', 'Ödeme linki oluşturuldu (tahsilat #' + r.id + ')'); } }
+    let link = null; if ((kartAcik(await posAyar(env)) || (await kartHerhangiAcik(env)))) { const r = await tahsilatOlusturHerhangi(env, { tutar: H.genel, aciklama: 'Fiyat teklifi #' + x.no, ad: (x.musteri || {}).ad, eposta: (x.musteri || {}).eposta, tel: (x.musteri || {}).tel, ref: 'teklif-' + x.no }, origin); if (r.url) { x.tahsilat = { id: r.id, url: r.url, tutar: H.genel, t: new Date().toISOString() }; link = r.url; olay(x, 'odeme', 'Ödeme linki oluşturuldu (tahsilat #' + r.id + ')'); } }
     await yaz(env, x);
     await bildirMagaza(env, 'Teklif #' + x.no + ' onaylandı · ' + tl(H.genel), `<h1 style="font-size:21px;margin:0 0 10px">Teklif #${x.no} onaylandı</h1><p>${esc((x.musteri || {}).firma || (x.musteri || {}).ad)} · ${tl(H.genel)}${link ? ' · ödeme linki müşteriye açıldı' : ' · kartla ödeme kapalı; ödeme için müşteriyle iletişime geçin'}</p>${epostaDugme(origin + '/yonetim#fiyat-teklifleri/' + x.no, 'Panelde aç')}`);
     if (link) await musteriyeYaz(env, x, 'Teklif #' + x.no + ' onaylandı · ödeme bağlantınız', `<h1 style="font-size:21px;margin:0 0 10px">Teklifi onayladınız</h1><p style="margin:0 0 12px">Toplam: <b>${tl(H.genel)}</b>. Ödemenizi aşağıdaki güvenli bağlantıdan kartla yapabilirsiniz.</p>${epostaDugme(link, 'Ödemeye geç')}<p style="margin:12px 0 0;font-size:13px;color:#64748b"><a href="${esc(base)}">Teklifi görüntüle</a></p>`);
@@ -315,7 +316,7 @@ export async function fiyatTeklifPanel(req, env, p, j, yetki = { ana: true }) {
   if (!/^\/quotes(\/|$)/.test(p)) return null;
   const A = await ftAyar(env), origin = new URL(req.url).origin, govde = async () => { if ((+req.headers.get('content-length') || 0) > 65536) return { _buyuk: true }; try { return JSON.parse((await req.text()).slice(0, 65536) || '{}'); } catch (e) { return {}; } };
   // Müşteri bağlantısı (kabul/ret yetkisi taşır) yalnız ana yetkiye; gizli alanlar yanıtta yok
-  const tam = async (x) => { const { gizli, kabul_bel, ...d } = x; return { ...d, durum_gor: durumu(x), hesap: hesapla(x), url: yetki.ana ? origin + '/fiyat-teklifi/' + x.no + '/' + (await anahtar(env, x)) : null, pos: kartAcik(await posAyar(env)) }; };
+  const tam = async (x) => { const { gizli, kabul_bel, ...d } = x; return { ...d, durum_gor: durumu(x), hesap: hesapla(x), url: yetki.ana ? origin + '/fiyat-teklifi/' + x.no + '/' + (await anahtar(env, x)) : null, pos: (kartAcik(await posAyar(env)) || (await kartHerhangiAcik(env))) }; };
   if (p === '/quotes/settings') {
     if (req.method === 'GET') return j({ data: A, varsayilan: FT_VARS });
     if (req.method === 'PUT') { const v = await govde(), Y = { ...A }; if (v.aktif !== undefined) Y.aktif = !!v.aktif; for (const [k, n] of [['baslik', 80], ['metin', 400]]) if (v[k] !== undefined) Y[k] = metin(v[k], n) || FT_VARS[k]; if (v.sartlar !== undefined) Y.sartlar = uzun(v.sartlar, 1500);
@@ -327,7 +328,7 @@ export async function fiyatTeklifPanel(req, env, p, j, yetki = { ana: true }) {
     if (yetki.ana) { try { await gecis(env, A); } catch (e) {} } // yazma içeren geçiş yalnız ana yetkide (okuma yetkisi yazmaz)
     const L = [...new Set(await dizinIdler(env, KDZ, 400))], X = (await Promise.all(L.map((n) => oku(env, n)))).filter(Boolean).map(listeOzet);
     const say = {}; X.forEach((x) => { say[x.durum] = (say[x.durum] || 0) + 1; });
-    return j({ data: X, say, ayar: { aktif: A.aktif }, form: origin + '/teklif-iste', pos: kartAcik(await posAyar(env)) });
+    return j({ data: X, say, ayar: { aktif: A.aktif }, form: origin + '/teklif-iste', pos: (kartAcik(await posAyar(env)) || (await kartHerhangiAcik(env))) });
   }
   if (p === '/quotes' && req.method === 'POST') { // panelden elle teklif (telefonla gelen istek)
     const v = await govde(), mu = { ad: metin(v.ad, 120), eposta: metin(v.eposta, 160).toLowerCase(), tel: metin(v.tel, 20).replace(/[^\d+]/g, ''), firma: metin(v.firma, 120), vd: '', vkn: '', il: '' };
@@ -372,7 +373,7 @@ export async function fiyatTeklifPanel(req, env, p, j, yetki = { ana: true }) {
     if (x.durum !== 'kabul') return j({ hata: 'Ödeme linki yalnız onaylanmış teklif için oluşturulur.' }, 409); if (x.tahsilat && x.tahsilat.url && !v.yenile) return j({ data: await tam(x) });
     const H = hesapla(x), tutar = x.kabul_tutar != null ? x.kabul_tutar : H.genel; // müşterinin onayladığı tutar
     if (x.tahsilat && x.tahsilat.id) { const d = await tahsilatDurum(env, x.tahsilat.id); if (d === 'odendi' || d === 'kontrol') return j({ hata: 'Mevcut ödeme linkiyle ödeme alınmış ya da kontrol ediliyor; yeni link oluşturulamaz.' }, 409); }
-    const r = await tahsilatOlustur(env, { tutar, aciklama: 'Fiyat teklifi #' + x.no, ad: (x.musteri || {}).ad, eposta: (x.musteri || {}).eposta, tel: (x.musteri || {}).tel, ref: 'teklif-' + x.no }, origin);
+    const r = await tahsilatOlusturHerhangi(env, { tutar, aciklama: 'Fiyat teklifi #' + x.no, ad: (x.musteri || {}).ad, eposta: (x.musteri || {}).eposta, tel: (x.musteri || {}).tel, ref: 'teklif-' + x.no }, origin);
     if (r.hata) return j({ hata: r.hata }, 409); if (x.tahsilat && x.tahsilat.id) { try { if (await tahsilatKapat(env, x.tahsilat.id, 'Teklif #' + x.no + ' için yeni ödeme linki oluşturuldu')) olay(x, 'odeme', 'Eski ödeme linki kapatıldı (tahsilat #' + x.tahsilat.id + ')', 'Panel'); } catch (e) {} }
     x.tahsilat = { id: r.id, url: r.url, tutar, t: new Date().toISOString() }; olay(x, 'odeme', 'Ödeme linki oluşturuldu (tahsilat #' + r.id + ')', 'Panel'); await yaz(env, x); return j({ data: await tam(x) });
   }
