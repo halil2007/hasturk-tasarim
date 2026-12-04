@@ -11,7 +11,7 @@
 // Akış: /hosted/create-one-time-hosted-token → portal/hostedPaymentPage?token=… (yönlendirme) → müşteri dönüş adresine gelir →
 //   sunucu /payment/query ile siparişi sorgular; ödeme durumu, sipariş no, para birimi ve tutar tutarsa ödendi.
 // Ayar KV "odeme:saglayici:tami": { aktif, test, merchant_id, terminal_id, secret_key, kid, k }.
-import { esitMi, istek, jsonOku, tutarEsit, yuvarla, hmacSha256B64 } from './yardimci.js';
+import { esitMi, istek, jsonOku, tutarEsit, yuvarla, tutarStr, hmacSha256B64 } from './yardimci.js';
 
 const API = { canli: 'https://paymentapi.tami.com.tr', test: 'https://sandbox-paymentapi.tami.com.tr' };
 // DOKÜMANLA DOĞRULA: canlı portal adresi yalnız tami-laravel README örneğinden (portal.tami.com.tr); sandbox adresi iki kaynakta aynı.
@@ -47,17 +47,20 @@ async function cagir(ctx, a, yol, veri, { imzasiz = false } = {}) {
   if (!imzasiz) govde.securityHash = await guvenlikOzeti(a, JSON.stringify(veri));
   const r = await istek(ctx, API[ortam(a)] + yol, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Accept-Language': 'tr', 'PG-Api-Version': 'v3', 'PG-Auth-Token': await yetkiBasligi(a), correlationId: korelasyon() }, body: JSON.stringify(govde) });
   const d = jsonOku(r.metin);
-  if (r.durum === 401) return { success: false, yetki: true, errorMessage: 'Tami kimlik bilgilerini reddetti (401)' };
-  if (!d) throw new Error('Tami yanıtı anlaşılamadı');
+  if (r.durum === 401) return { success: false, yetki: true, _durum: 401, errorMessage: 'Tami kimlik bilgilerini reddetti (401)' };
+  if (!d) { if (r.durum >= 400 && r.durum < 500) return { success: false, _durum: r.durum, errorMessage: 'Tami isteği reddetti (HTTP ' + r.durum + ')' }; throw new Error('Tami yanıtı anlaşılamadı'); }
+  if (d && typeof d === 'object') Object.defineProperty(d, '_durum', { value: r.durum, enumerable: false });
   return d;
 }
+// İmzasız token isteği reddedildiyse (imza hatası ya da 4xx; 401 kimlik hatasıdır, tekrarlanmaz) imzalı tekrar gerekir
+const imzaTekrari = (d) => !!d && d.success !== true && String(d.success) !== 'true' && !d.oneTimeToken && !d.yetki && ((d._durum >= 400 && d._durum < 500) || /hash|imza|signature|securityHash/i.test(String(d.errorMessage || '') + ' ' + String(d.errorCode || '')));
 const basarili = (d) => !!d && (d.success === true || String(d.success) === 'true');
 const tamamlanmisHareket = (t) => /^(AUTH|SALE|PAYMENT)$/i.test(String(t.transactionType || t.type || '')) && /^SUCCESS/i.test(String(t.transactionStatus || t.status || 'SUCCESS'));
 
 // /payment/query sonucunu yorumlar: { ok, durum: 'odendi'|'red'|'kontrol', … }
 function sorguYorumla(d, islemNo, tutar) {
   if (!basarili(d)) return { ok: false, bulunamadi: /bulunamad|not\s*found/i.test(String(d && d.errorMessage)) || String(d && d.errorCode) === '4040', kod: (d && d.errorCode) || null, mesaj: (d && d.errorMessage) || 'Tami sorgusu başarısız' };
-  if (d.orderId != null && String(d.orderId) !== String(islemNo)) return { ok: false, sahte: true, mesaj: 'Sipariş numarası bu ödemeye ait değil' };
+  if (d.orderId != null && String(d.orderId).toLowerCase() !== String(islemNo).toLowerCase()) return { ok: false, sahte: true, mesaj: 'Sipariş numarası bu ödemeye ait değil (' + String(d.orderId).slice(0, 40) + ')' };
   const ps = String(d.paymentStatus || '').toUpperCase(), os = String(d.orderStatus || '').toUpperCase();
   const hareketler = Array.isArray(d.transactions) ? d.transactions : [];
   // DOKÜMANLA DOĞRULA: orderStatus değerleri (örneklerde AUTH, COMPLETED). İptal/iade içeren durum ödendi sayılmaz.
@@ -102,9 +105,11 @@ export default {
   async baslat(ctx, a, s) {
     const m = s.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '').slice(-10);
     if (!/^5\d{9}$/.test(tel)) throw new Error('Tami ödeme sayfası için geçerli bir cep telefonu gerekir.');
-    const veri = { amount: yuvarla(s.tutar), orderId: String(s.islemNo), successCallbackUrl: s.donus, failCallbackUrl: s.donus + (s.donus.includes('?') ? '&' : '?') + 'd=f', mobilePhoneNumber: '90' + tel };
+    const veri = { amount: tutarStr(s.tutar), orderId: String(s.islemNo), successCallbackUrl: s.donus, failCallbackUrl: s.donus + (s.donus.includes('?') ? '&' : '?') + 'd=f', mobilePhoneNumber: '90' + tel };
     // DOKÜMANLA DOĞRULA: ortak sayfa token isteği securityHash'siz gönderiliyor (tami-laravel skipSecurityHash); taksiti kapatan bir alan bulunamadı.
-    let d; try { d = await cagir(ctx, a, '/hosted/create-one-time-hosted-token', veri, { imzasiz: true }); } catch (e) { throw new Error('Tami’ye ulaşılamadı'); }
+    // İmza hatası ya da 4xx dönerse aynı istek bir kez imzalı (securityHash) tekrarlanır.
+    let d; try { d = await cagir(ctx, a, '/hosted/create-one-time-hosted-token', veri, { imzasiz: true });
+      if (imzaTekrari(d)) d = await cagir(ctx, a, '/hosted/create-one-time-hosted-token', veri); } catch (e) { throw new Error('Tami’ye ulaşılamadı'); }
     const token = d && d.oneTimeToken;
     if (!token || d.success === false) throw new Error('Tami ödeme başlatılamadı' + (d && d.errorMessage ? ': ' + String(d.errorMessage).slice(0, 200) : ''));
     return { tip: 'yonlendir', url: PORTAL[ortam(a)] + '/hostedPaymentPage?token=' + encodeURIComponent(token) };
@@ -116,27 +121,28 @@ export default {
     // DOKÜMANLA DOĞRULA: ortak sayfanın dönüşte gönderdiği alanlar. hashedData gelirse doğrulanır; tutmazsa yalnız günlüğe not düşülür (karar sorguda).
     const imzaVar = !!g.hashedData, imzaTutar = imzaVar ? esitMi(await geriCagriImzasi(a.secret_key, g), g.hashedData) : null;
     // DOKÜMANLA DOĞRULA: ortak sayfada çekimi Tami'nin kendisinin tamamladığı (API 3D akışındaki /payment/complete-3ds çağrısının gerekmediği).
-    let d; try { d = await cagir(ctx, a, '/payment/query', { orderId: String(islemNo) }); } catch (e) { d = null; }
+    let d; try { d = await cagir(ctx, a, '/payment/query', { orderId: String(islemNo), isTransactionDetail: true }); } catch (e) { d = null; }
     if (!d || d.yetki) return { durum: 'kontrol', bankaKod: null, bankaMesaj: imzaTutar === false ? 'Dönüş imzası tutmadı' : null, sorgu: d && d.yetki ? d.errorMessage : 'Tami’ye ulaşılamadı' };
     const v = sorguYorumla(d, islemNo, tutar);
     if (v.ok && v.taksit > 1) return { durum: 'kontrol', bankaKod: 'taksit', bankaMesaj: 'Ödeme ' + v.taksit + ' taksitle alınmış (tek çekim kuralı)', sorgu: 'Tami sorgusu' };
     if (v.ok) return { durum: 'odendi', onay: v.onay, ref: v.ref || String(islemNo), kart: v.kart, taksit: v.taksit, dogrulama: 'sorgu' };
     if (v.tutarFarki || v.iptal) return { durum: 'kontrol', bankaKod: null, bankaMesaj: v.mesaj, sorgu: 'Tami sorgusu' };
-    if (v.sahte) return { durum: 'red', kod: null, mesaj: v.mesaj, logMesaj: 'Tami: ' + v.mesaj, musteriMesaji: 'Ödeme doğrulanamadı.' };
-    if (!basarisizDonus && !v.bulunamadi && !v.basarisiz) return { durum: 'kontrol', bankaKod: v.kod, bankaMesaj: v.mesaj, sorgu: 'Tami sorgusu' };
+    if (v.sahte) return { durum: 'kontrol', bankaKod: 'SIPARIS', bankaMesaj: v.mesaj, sorgu: 'Tami sorgusu' }; // K-17: sipariş no uyuşmazlığı kontrol
+    // K-17: "red" yalnız sunucu sorgusu açıkça başarısız/bulunamadı derse; tarayıcının "başarısız" demesi tek başına yetmez
+    if (!v.bulunamadi && !v.basarisiz) return { durum: 'kontrol', bankaKod: v.kod, bankaMesaj: v.mesaj + (basarisizDonus ? ' (tarayıcı başarısız dönüş bildirdi)' : ''), sorgu: 'Tami sorgusu' };
     const msj = g.errorMessage || g.mdErrorMessage || v.mesaj;
     return { durum: 'red', kod: g.errorCode || v.kod || null, mesaj: msj || null, logMesaj: 'Tami: ' + (v.kod ? v.kod + ' ' : '') + (msj || 'bilinmeyen') + (imzaTutar === false ? ' (dönüş imzası tutmadı)' : ''), musteriMesaji: msj && /[^\x00-\x7f]/.test(msj) ? String(msj).slice(0, 200) : 'Ödeme tamamlanamadı.' };
   },
 
   async sorgu(ctx, a, islemNo) {
-    let d; try { d = await cagir(ctx, a, '/payment/query', { orderId: String(islemNo) }); } catch (e) { return { ok: false, ag: true, mesaj: 'Tami’ye ulaşılamadı' }; }
-    const ok = basarili(d) && String(d.paymentStatus || '').toUpperCase() === 'SUCCESS';
+    let d; try { d = await cagir(ctx, a, '/payment/query', { orderId: String(islemNo), isTransactionDetail: true }); } catch (e) { return { ok: false, ag: true, mesaj: 'Tami’ye ulaşılamadı' }; }
+    const ok = basarili(d) && String(d.paymentStatus || '').toUpperCase() === 'SUCCESS' && (d.orderId == null || String(d.orderId).toLowerCase() === String(islemNo).toLowerCase());
     const h = (Array.isArray(d.transactions) ? d.transactions : []).find(tamamlanmisHareket) || {};
     return { ok, kod: d.errorCode || d.paymentStatus || null, mesaj: d.errorMessage || (ok ? 'Ödeme bulundu (' + (d.orderStatus || '') + ')' : ''), tutar: +d.amount || 0, onay: h.bankAuthCode || null, ref: h.bankReferenceNumber || null, kart: (d.card && (d.card.maskedNumber || d.card.number)) || null };
   },
   // İptal (tam tutar) ve iade (kısmi olabilir) aynı uçtur.
   async iptal(ctx, a, { islemNo }) { return ters(ctx, a, { orderId: String(islemNo) }); },
-  async iade(ctx, a, { islemNo, tutar }) { return ters(ctx, a, { orderId: String(islemNo), amount: yuvarla(tutar) }); },
+  async iade(ctx, a, { islemNo, tutar }) { return ters(ctx, a, { orderId: String(islemNo), amount: tutarStr(tutar) }); },
 
   // Bağlantı testi: kimlikli BIN sorgusu (para çekmez)
   async test(ctx, a) {
@@ -147,6 +153,6 @@ export default {
 };
 
 async function ters(ctx, a, veri) {
-  let d; try { d = await cagir(ctx, a, '/payment/reverse', veri); } catch (e) { return { ok: false, mesaj: 'Tami’ye ulaşılamadı' }; }
+  let d; try { d = await cagir(ctx, a, '/payment/reverse', veri); } catch (e) { return { ok: false, belirsiz: true, mesaj: 'Tami’ye ulaşılamadı (sonuç belirsiz)' }; }
   return basarili(d) ? { ok: true, kod: null, mesaj: '', onay: d.bankReferenceNumber || null } : { ok: false, kod: d.errorCode || null, mesaj: d.errorMessage || 'İşlem yapılamadı' };
 }

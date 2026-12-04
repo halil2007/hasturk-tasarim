@@ -25,7 +25,7 @@ async function durumSorgu(ctx, a, oid) {
   catch (e) { return { ok: false, ag: true, mesaj: 'PayTR’ye ulaşılamadı' }; }
   const d = jsonOku(r.metin); if (!d) return { ok: false, ag: true, mesaj: 'PayTR yanıtı anlaşılamadı' };
   if (d.status !== 'success') return { ok: false, kod: d.err_no || null, mesaj: d.err_msg || 'Ödeme bulunamadı' };
-  return { ok: true, tutarHam: d.payment_amount ?? d.payment_total, tutar: +String(d.payment_amount ?? d.payment_total ?? 0).replace(',', '.') || 0, kart: d.masked_pan || null, taksit: +d.taksit || 0, iadeler: d.returns || null, test: d.test_mode };
+  return { ok: true, tutarHam: d.payment_amount ?? d.payment_total, tutar: +String(d.payment_amount ?? d.payment_total ?? 0).replace(',', '.') || 0, kart: d.masked_pan || null, taksit: +d.taksit || 0, iadeler: d.returns || null, test: String(d.test_mode ?? '') === '1' };
 }
 
 export default {
@@ -78,7 +78,9 @@ export default {
     const sonuc = { gecerli: true, islemNo: String(b.merchant_oid), yanit: 'OK' };
     if (b.status === 'success') {
       // total_amount kuruş cinsindendir; tek çekimde ödeme tutarına eşit olmalıdır (fark varsa elle kontrol)
-      return { ...sonuc, durum: 'odendi', tutarKurus: +b.total_amount || 0, odemeKurus: b.payment_amount != null ? +b.payment_amount : null, test: b.test_mode === '1', odemeTipi: b.payment_type || null };
+      // Canlı ayarda test_mode=1 bildirimi gerçek tahsilat değildir: katman (testDenetle) "kontrol"e çevirir ("TEST ödemesi")
+      return { ...sonuc, durum: 'odendi', tutarKurus: +b.total_amount || 0, odemeKurus: b.payment_amount != null ? +b.payment_amount : null, test: b.test_mode === '1' && !a.test ? true : undefined, odemeTipi: b.payment_type || null,
+        taksit: +b.installment_count || 0 };
     }
     return { ...sonuc, durum: 'red', kod: b.failed_reason_code || null, mesaj: b.failed_reason_msg || 'Ödeme başarısız' };
   },
@@ -88,7 +90,8 @@ export default {
   // Müşterinin döndüğü sayfa: tarayıcıdan gelen hiçbir şeye güvenilmez, PayTR'ye durum sorgusu yapılır.
   async sonuc(ctx, a, { islemNo, tutar, sorgu }) {
     const s = await durumSorgu(ctx, a, islemNo);
-    if (s.ok && odenenTutarUyar(s.tutarHam, tutar)) return { durum: 'odendi', onay: null, ref: islemNo, kart: s.kart, taksit: s.taksit, dogrulama: 'sorgu' };
+    // DOKÜMANLA DOĞRULA: durum-sorgu yanıtında test_mode alanının bulunduğu (bulunursa canlı ayarda test işlemi "kontrol"e düşer)
+    if (s.ok && odenenTutarUyar(s.tutarHam, tutar)) return { durum: 'odendi', onay: null, ref: islemNo, kart: s.kart, taksit: s.taksit, dogrulama: 'sorgu', ...(s.test && !a.test ? { test: true } : {}) };
     if (s.ok) return { durum: 'kontrol', bankaKod: null, bankaMesaj: 'Tutar uyuşmuyor (' + s.tutarHam + ')', sorgu: 'PayTR durum sorgusu' };
     if (sorgu && sorgu.get && sorgu.get('d') === 'f' && !s.ag) return { durum: 'red', kod: s.kod, mesaj: s.mesaj, logMesaj: 'PayTR: ' + (s.mesaj || 'ödeme tamamlanmadı'), musteriMesaji: 'Ödeme tamamlanamadı.' };
     return { durum: 'bekle' }; // bildirim henüz gelmemiş olabilir: sayfa kendini yeniler
@@ -99,8 +102,8 @@ export default {
   async iade(ctx, a, { islemNo, tutar }) {
     const t = tutarStr(tutar);
     let r; try { r = await formPost(ctx, API + '/iade', { merchant_id: a.merchant_id, merchant_oid: islemNo, return_amount: t, paytr_token: await iadeHash(a, islemNo, t) }); }
-    catch (e) { return { ok: false, mesaj: 'PayTR’ye ulaşılamadı' }; }
-    const d = jsonOku(r.metin); if (!d) return { ok: false, mesaj: 'PayTR yanıtı anlaşılamadı' };
+    catch (e) { return { ok: false, belirsiz: true, mesaj: 'PayTR’ye ulaşılamadı (iade sonucu belirsiz)' }; }
+    const d = jsonOku(r.metin); if (!d) return { ok: false, belirsiz: true, mesaj: 'PayTR yanıtı anlaşılamadı (iade sonucu belirsiz)' };
     return d.status === 'success' ? { ok: true, kod: null, mesaj: '', onay: d.reference_no || null } : { ok: false, kod: d.err_no || null, mesaj: d.err_msg || 'İade yapılamadı' };
   },
   // PayTR iFrame API'de ayrı bir iptal servisi bulunamadı; tutarın tamamı iade edilir.

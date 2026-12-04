@@ -32,7 +32,9 @@ const donus = (o = {}) => {
   const p = { MERCHANT_NO: '400', REFERENCE_CODE: 'REF1', AUTH_CODE: '123456', RESPONSE_CODE: '2', USE_3D: 'true', RND: '03-12-2026 10:00:05', INSTALLMENT: '1', AUTHORIZATION_AMOUNT: '150.50', CURRENCY_CODE: '949', CLIENT_REFERENCE_CODE: 'S100', ...o };
   return { ...p, hashDataV2: ref([...DONUS_ALANLARI.map((k) => p[k]), A.secret].join('|')) };
 };
-const liste = (satir = {}) => () => ({ govde: { responseCode: 2, LIST: [{ CLIENT_REFERENCE_CODE: 'S100', STATUS: 'SUCCESS', REFERENCE_CODE: 'REF1', AUTH_CODE: '123456', ...satir }] } });
+// PaymentList yanıtı TRANSACTION_LIST altında; satırlarda STATUS yok (omnipay-paynkolay fikstürü). CompletePayment: RESPONSE_CODE 2 + AUTH_CODE.
+const liste = (satir = {}, tamam = { RESPONSE_CODE: 2, AUTH_CODE: '123456', REFERENCE_CODE: 'REF1', CLIENT_REFERENCE_CODE: 'S100' }) => (k) => (/\/v1\/CompletePayment$/.test(k.url) ? { govde: tamam }
+  : { govde: { RESPONSE_CODE: 2, TRANSACTION_LIST: [{ CLIENT_REFERENCE_CODE: 'S100', REFERENCE_CODE: 'REF1', AUTH_CODE: '123456', AUTHORIZATION_AMOUNT: '150.50', ...satir }] } });
 
 test('dönüş imzası: doğru kabul, değiştirilmiş alan ve sahte imza ret', async () => {
   assert.equal(await donusImzasiDogru(A, donus()), true);
@@ -45,22 +47,27 @@ test('sonuc: imza + kod 2 + onay + tutar + liste eşleşmesi → odendi', async 
   const { ctx, istekler } = ctxOlustur(liste());
   const r = await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: donus() });
   assert.equal(r.durum, 'odendi'); assert.equal(r.ref, 'REF1'); assert.equal(r.onay, '123456');
-  const g = istekler[0].govde; assert.match(istekler[0].url, /\/Vpos\/Payment\/PaymentList$/);
+  assert.match(istekler[0].url, /\/Vpos\/v1\/CompletePayment$/); assert.deepEqual(istekler[0].govde, { sx: 'SX-SATIS', referenceCode: 'REF1' }, 'AUTO_COMPLETE yok → CompletePayment');
+  const g = istekler[1].govde; assert.match(istekler[1].url, /\/Vpos\/Payment\/PaymentList$/);
   assert.equal(g.sx, 'SX-LISTE'); assert.equal(g.clientRefCode, 'S100'); assert.equal(g.hashDatav2, ref(['SX-LISTE', g.startDate, g.endDate, 'S100', A.secret].join('|')));
 });
-test('sonuc: sahte imza → red, sorgu yapılmaz', async () => {
-  const { ctx, istekler } = ctxOlustur(liste());
-  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: { ...donus(), hashDataV2: 'x' + donus().hashDataV2.slice(1) } })).durum, 'red');
-  assert.equal(istekler.length, 0);
+// K-17: sahte imzalı dönüş yok sayılır; karar listeyle. Kayıt varsa kontrol (CompletePayment çağrılmaz), kayıt yoksa red.
+test('sonuc: sahte imza → ödendi değil; sorguda kayıt varsa kontrol, yoksa red; CompletePayment çağrılmaz', async () => {
+  const sahte = { ...donus(), hashDataV2: 'x' + donus().hashDataV2.slice(1) };
+  let { ctx, istekler } = ctxOlustur(liste());
+  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: sahte })).durum, 'kontrol');
+  assert.ok(!istekler.some((i) => /CompletePayment/.test(i.url)));
+  ({ ctx } = ctxOlustur(() => ({ govde: { RESPONSE_CODE: 2, TRANSACTION_LIST: [] } })));
+  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: sahte })).durum, 'red');
 });
 test('sonuc: yanlış tutar → kontrol', async () => {
   const { ctx } = ctxOlustur(liste());
   assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: donus({ AUTHORIZATION_AMOUNT: '1.50' }) })).durum, 'kontrol');
 });
 test('sonuc: başka siparişin geçerli dönüşü → odendi değil', async () => {
-  // CLIENT_REFERENCE_CODE başka sipariş → hızlı ret
+  // CLIENT_REFERENCE_CODE başka sipariş → kontrol (K-17: uyuşmazlık red değil)
   let { ctx } = ctxOlustur(liste());
-  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: donus({ CLIENT_REFERENCE_CODE: 'S999' }) })).durum, 'red');
+  assert.equal((await pk.sonuc(ctx, A, { islemNo: 'S100', tutar: 150.5, govde: donus({ CLIENT_REFERENCE_CODE: 'S999' }) })).durum, 'kontrol');
   // CLIENT_REFERENCE_CODE silinmiş (imzalı değil), ama REFERENCE_CODE başka siparişin → listede bu siparişin referansı değil → kontrol
   const g = donus({ REFERENCE_CODE: 'REF-BASKA' }); delete g.CLIENT_REFERENCE_CODE;
   ({ ctx } = ctxOlustur(liste()));
@@ -79,7 +86,7 @@ test('sonuc: banka reddi, boş onay kodu, sorgu çökmesi', async () => {
 });
 
 test('iptal/iade: CancelRefundPayment imzası, iptal SX, referans ve tarih listeden', async () => {
-  const { ctx, istekler } = ctxOlustur((i) => (i.url.endsWith('PaymentList') ? liste({ TRANSACTION_DATE: '2026-12-01T10:00:00', AMOUNT: '150.50' })() : { govde: { responseCode: 2 } }));
+  const { ctx, istekler } = ctxOlustur((i) => (i.url.endsWith('PaymentList') ? liste({ TRANSACTION_DATE: '2026-12-01T10:00:00', AMOUNT: '150.50' })(i) : { govde: { responseCode: 2 } }));
   const r = await pk.iade(ctx, A, { islemNo: 'S100', tutar: 50 });
   assert.equal(r.ok, true);
   const g = istekler[1].govde;

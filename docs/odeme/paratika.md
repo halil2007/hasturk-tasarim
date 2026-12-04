@@ -21,7 +21,8 @@ Her akış bir oturum anahtarıyla başlar: `ACTION=SESSIONTOKEN`. Yanıtta `ses
 
 ## Uç noktalar ([anp] config)
 - **Canlı**: `https://vpos.paratika.com.tr/paratika/api/v2`
-- **Test**: `https://entegrasyon.paratika.com.tr/paratika/api/v2`
+- **Test**: `https://test.paratika.com.tr/paratika/api/v2` (kodla aynı; [anp] config'teki `entegrasyon.paratika.com.tr` doküman sunucusudur, ödeme ucu değil. DOKÜMANLA DOĞRULA)
+- Panelden girilebilen API adresi yalnız `*.paratika.com.tr` olabilir.
 - İstekler `application/x-www-form-urlencoded` ile POST edilir.
 
 ## Kimlik doğrulama ([anp])
@@ -33,7 +34,7 @@ Her akış bir oturum anahtarıyla başlar: `ACTION=SESSIONTOKEN`. Yanıtta `ses
 - **Oturum**: `ACTION=SESSIONTOKEN`, `SESSIONTYPE=PAYMENTSESSION`.
 - **Sipariş**: `MERCHANTPAYMENTID` (sipariş no), `AMOUNT` (ondalıklı), `CURRENCY` (`TRY`), `RETURNURL`.
 - **Müşteri**: `CUSTOMER` (müşteri id), `CUSTOMERNAME`, `CUSTOMEREMAIL`, `CUSTOMERPHONE`, `CUSTOMERIP`.
-- **Sepet**: `ORDERITEMS` (JSON).
+- **Sepet**: `ORDERITEMS` (JSON). Kalemde `code` ve `productCode` ikisi de gönderilir (hangisinin zorunlu olduğu DOKÜMANLA DOĞRULA).
 
 Satış alanları: `ACTION=SALE` (ya da `PREAUTH`), `SESSIONTOKEN`, `CARDPAN`, `CARDEXPIRY` (`m.Y`), `CARDCVV`, `NAMEONCARD`, `INSTALLMENTS`.
 

@@ -39,10 +39,14 @@ x-iyzi-rnd: randomKey
   | 3DS auth (v1/v2), ödeme, ödeme sorgu, postAuth | `paymentId:currency:basketId:conversationId:paidPrice:price` |
   | Checkout Form initialize | `conversationId:token` |
   | Checkout Form sonuç sorgusu | `paymentStatus:paymentId:currency:basketId:conversationId:paidPrice:price:token` |
-  | İade v2 | `paymentId:conversationId` |
+  | İade (`/payment/refund`, `/v2/payment/refund`) | `paymentId:price:currency:conversationId` (iyzico "Yanıt imzasının doğrulanması" sayfası, Refund Endpoints tablosu; önceki `paymentId:conversationId` satırı yanlıştı) |
   - Tutar alanları, yanıtta geldiği biçimde imzaya girer.
 - **Callback POST'unun kendi imzası**: [anp] şu sırayı kullanıyor: `conversationData:conversationId:mdStatus:paymentId:status`. Resmî SDK'da bu imza yok; DOĞRULANAMADI. Sonuç, auth yanıtının imzasıyla kesinleşir.
-- **Webhook**: İmza `X-IYZ-SIGNATURE-V3` başlığında gelir ([resmi] WebSearch). Formülü DOĞRULANAMADI.
+- **Webhook** (docs.iyzico.com › Ek Servisler › Webhook): İmza `X-IYZ-SIGNATURE-V3` başlığında gelir; `hex(HMAC-SHA256(key = secretKey, data = alanlar ayraçsız))`.
+  - Doğrudan ödeme biçimi: `secretKey + iyziEventType + paymentId + paymentConversationId + status`.
+  - HPP (Checkout Form) biçimi: `secretKey + iyziEventType + iyziPaymentId + token + paymentConversationId + status`.
+  - Başlığın gönderilmesi için hesapta "webhook signature" özelliğinin açılması gerekir (entegrasyon@iyzico.com). `X-Iyz-Signature` ve `-V2` desteklenmiyor.
+  - Not: denetim bulgusundaki formül token içermiyordu; yerel doküman kopyasındaki HPP biçimi token içerir. Kod token varsa HPP biçimini kullanır.
 
 ## Temel alanlar ([sdk] örnekleri)
 - **Dil ve sipariş**: `locale` (`tr`), `conversationId`, `basketId`.

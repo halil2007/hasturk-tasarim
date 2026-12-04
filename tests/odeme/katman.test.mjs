@@ -8,7 +8,7 @@ import { SAGLAYICILAR, yeniDurum } from '../../src/tohumexpress/odeme/katman.js'
 
 const akis = await import('../../src/tohumexpress/odeme/akis.js');
 const pos = await import('../../src/tohumexpress/pos.js');
-const PA = { aktif: true, test: true, merchant_id: '123456', merchant_key: 'TESTKEY0123456789', merchant_salt: 'TESTSALT0123456789' };
+const PA = { aktif: true, test: false, merchant_id: '123456', merchant_key: 'TESTKEY0123456789', merchant_salt: 'TESTSALT0123456789' };
 const NO = 1051234;
 
 function ortam(ek = {}) {
@@ -122,7 +122,7 @@ test('PayTR seçili ve etkin: iframe başlar, bildirimle ödenir; sahte ve tutar
 });
 
 test('seçili sağlayıcı başlatamazsa yeni sağlayıcılardan yedeğe geçilir', async () => {
-  const IA = { aktif: true, test: true, api_key: 'sandbox-k', secret_key: 'sandbox-s' };
+  const IA = { aktif: true, test: false, api_key: 'sandbox-k', secret_key: 'sandbox-s' };
   const { K, env } = ortam({ 'odeme:altyapi': { kart: 'paytr', yedek: 'iyzico' }, 'odeme:saglayici:iyzico': IA });
   const iyz = (o) => { const c = JSON.parse(o.body).conversationId; return new Response(JSON.stringify({ status: 'success', conversationId: c, token: 'tk', paymentPageUrl: 'https://sandbox-cpp.iyzipay.com?token=tk', signature: createHmac('sha256', IA.secret_key).update(c + ':tk').digest('hex') })); };
   const { d } = await fetchIle((u, o) => (u.endsWith('/get-token') ? new Response(JSON.stringify({ status: 'failed', reason: 'test' })) : u.includes('/checkoutform/initialize') ? iyz(o) : null), () => baslat(env));
@@ -131,7 +131,7 @@ test('seçili sağlayıcı başlatamazsa yeni sağlayıcılardan yedeğe geçili
 });
 
 test('iyzico dönüşü (/odeme/donus/iyzico) sunucu sorgusuyla doğrulanır; yanlış tutar ödendi sayılmaz', async () => {
-  const IA = { aktif: true, test: true, api_key: 'sandbox-k', secret_key: 'sandbox-s' }, ID = NO + 'TIYZ';
+  const IA = { aktif: true, test: false, api_key: 'sandbox-k', secret_key: 'sandbox-s' }, ID = NO + 'TIYZ';
   const den = () => SIPARIS(NO, { pos_deneme: [{ id: ID, t: '2026-01-01T00:00:00.000Z', tutar: '1234.50', s: 'iyzico' }] });
   const { K, env } = ortam({ 'odeme:altyapi': { kart: 'iyzico' }, 'odeme:saglayici:iyzico': IA, ['siparis:' + NO]: den() });
   const sz = (x) => (String(x).includes('.') ? String(x).replace(/0+$/, '').replace(/\.$/, '') : String(x));

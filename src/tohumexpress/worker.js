@@ -24,7 +24,7 @@ import { dropApi, dropDagit, dropGunluk, xmlZamanla, tedarikciSayfa } from './dr
 import { onsiparisKatman, onsiparisApi, onsiparisKontrol, ONSIPARIS_JS, ONSIPARIS_SEPET_JS } from './onsiparis.js';
 import { sayacListe, SAYAC_JS, adetListe } from './kampanya.js';
 import { odemeLinkiSayfa, odemeLinkiApi, tahsilatIstek, tahsilatApi } from './pos.js';
-import { odemeYeniIstek, odemeYeniApi } from './odeme/akis.js'; // yeni ödeme sağlayıcıları (Ziraat'e dokunmaz; seçilmedikçe null döner)
+import { odemeYeniIstek, odemeYeniApi, odemeMutabakat, odemeIptalOncesi } from './odeme/akis.js'; // yeni ödeme sağlayıcıları (Ziraat'e dokunmaz; seçilmedikçe null döner)
 import { CERCEVE_KAYNAKLARI } from './odeme/katman.js';
 import { sablonApi } from './mesaj-api.js';
 import { eklentiApi, scriptKatman, dosyaYanit } from './eklenti.js';
@@ -220,7 +220,8 @@ export default {
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
-    ctx.waitUntil(odenmeyenKartIptal(env, BASE));
+    ctx.waitUntil(odenmeyenKartIptal(env, BASE, odemeIptalOncesi)); // yeni sağlayıcı denemesi olan siparişte iptalden önce sağlayıcıya sorulur (Ziraat siparişinde davranış aynı)
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(odemeMutabakat(env, ctx).catch(() => 0)); // yeni sağlayıcılar: saatlik ödeme mutabakatı (son 24 saat)
     ctx.waitUntil(havaleKontrol(env, BASE));
     ctx.waitUntil(dropDagit(env, BASE).then(() => dropGunluk(env))); // dropshipping: ödenmiş siparişleri tedarikçiye ilet, günlük özet
     ctx.waitUntil(xmlZamanla(env, BASE, URUNLER));
@@ -314,7 +315,7 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/sepet/geri/') && env.SIPARIS) return sepetGeri(req, env, p);
     if (p === '/sepet/l') return sepetLinki(req, env);
     if (p === '/api/fav') return favIstek(req, env, BASE);
-    if ((p.startsWith('/tahsil/') || p.startsWith('/ode/') || p.startsWith('/api/odeme/') || p === '/api/tahsilat/baslat' || p.startsWith('/odeme/donus/') || p.startsWith('/odeme/bildirim/') || p.startsWith('/odeme/3d/') || p.startsWith('/tahsilat/donus/')) && env.SIPARIS) { const r = await odemeYeniIstek(req, env, p, json, ctx); if (r) return r; } // yeni sağlayıcı seçili değilse null → aşağıdaki Ziraat yolları aynen
+    if ((p.startsWith('/tahsil/') || p.startsWith('/ode/') || p.startsWith('/api/odeme/') || p === '/api/tahsilat/baslat' || p.startsWith('/odeme/donus/') || p.startsWith('/odeme/bildirim/') || p.startsWith('/odeme/3d/') || p.startsWith('/tahsilat/donus/') || p === '/odeme/sonuc' || p === '/tahsilat/sonuc') && env.SIPARIS) { const r = await odemeYeniIstek(req, env, p, json, ctx); if (r) return r; } // /odeme/sonuc, /tahsilat/sonuc: yalnız yeni sağlayıcı denemesi (s) ise yeni akışa yönlendirilir; Ziraat işleminde null // yeni sağlayıcı seçili değilse null → aşağıdaki Ziraat yolları aynen
     if ((p.startsWith('/tahsil/') || p === '/api/tahsilat/baslat' || p === '/tahsilat/sonuc') && env.SIPARIS) { const r = await tahsilatIstek(req, env, p, json); if (r) return r; } // Siparişler › Özel tahsilat
     if (p.startsWith('/ode/') && env.SIPARIS) { const r = await odemeLinkiSayfa(req, env, p); if (r) return r; } // panelden gönderilen ödeme linki
     if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);

@@ -28,13 +28,15 @@ export async function ayarOku(env, S) { try { return tekCekim((env && env.SIPARI
 export const kartsiz = (m) => String(m == null ? '' : m).replace(/\d[\d \-]{10,}\d/g, '••••').slice(0, 300);
 // "sakla": adaptörün baslat dönüşünde işlem için sakladığı küçük değerler (Moka codeForHash, Lidio systemTransId).
 // Yalnız düz metin/sayı, en çok 8 alan ve 200 karakter; kart numarasını ya da CVV'yi içeren değer hiçbir zaman saklanmaz.
+// Kart numarası sayılan değer: yalnız rakamlardan (boşluk/tire ayraçlı) oluşan 13-19 haneli değer ya da kartın kendisini içeren değer.
+// Moka CodeForHash gibi harf ve rakam karışık GUID'ler kart sayılmaz (önceki maske GUID'lerin çoğunu atıyordu).
 export function saklaTemiz(x, kart) {
   if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
   const no = kart ? String(kart.no || '').replace(/\D/g, '') : '', cvv = kart ? String(kart.cvv || '') : '', y = {};
   for (const [k, v] of Object.entries(x).slice(0, 8)) {
     if (!/^[A-Za-z0-9_]{1,40}$/.test(k) || v == null || !['string', 'number', 'boolean'].includes(typeof v)) continue;
-    const t = String(v).slice(0, 200), rakam = t.replace(/\D/g, '');
-    if ((no && rakam.includes(no)) || (cvv && t === cvv) || /\d{13,19}/.test(rakam) && kart) continue;
+    const t = String(v).slice(0, 200), duz = t.replace(/[\s-]/g, '');
+    if ((no && duz.includes(no)) || (cvv && t === cvv) || (kart && /^\d{13,19}$/.test(duz))) continue;
     y[k] = typeof v === 'string' ? t : v;
   }
   return Object.keys(y).length ? y : null;
@@ -51,9 +53,13 @@ export function kartDogrula(k) {
 }
 export function hazirMi(S, a) {
   if (!S || !a) return false; if (typeof S.hazir === 'function') return !!S.hazir(a);
-  return (S.alanlar || []).filter((z) => z.zorunlu).every((z) => a[z.ad] != null && String(a[z.ad]) !== '');
+  // zorunlu onay kutusu (ör. Paratika "taksiti kapattım" teyidi) işaretli olmalıdır
+  return (S.alanlar || []).filter((z) => z.zorunlu).every((z) => (z.tur === 'onay' ? a[z.ad] === true : a[z.ad] != null && String(a[z.ad]) !== ''));
 }
 export const acikMi = (S, a) => !!(S && a && a.aktif && hazirMi(S, a));
+// Vitrinde (müşteriye) sunulur mu: etkin, bilgileri tam ve TEST modunda DEĞİL. Test modundaki sağlayıcı yalnız panelin
+// "Bağlantıyı test et" düğmesiyle denenir; müşteriye hiçbir zaman sunulmaz (test kartıyla gerçek sipariş ödenmesin).
+export const vitrindeMi = (S, a) => acikMi(S, a) && !a.test;
 
 export async function secimOku(env) {
   let v = null; try { v = env && env.SIPARIS ? await env.SIPARIS.get(SECIM, 'json') : null; } catch (e) {}
@@ -63,7 +69,7 @@ export async function secimOku(env) {
 // Yeni akışta sırayla denenecek sağlayıcılar: seçili (açıksa), sonra yedek (açıksa). Seçim Ziraat ise boş (pos.js çalışır).
 export async function kartAdaylari(env) {
   const s = await secimOku(env), L = []; if (s.kart === ZIRAAT || !saglayici(s.kart)) return L;
-  for (const kod of [s.kart, s.yedek].filter(Boolean)) { const S = saglayici(kod), a = await ayarOku(env, S); if (acikMi(S, a)) L.push({ S, a }); }
+  for (const kod of [s.kart, s.yedek].filter(Boolean)) { const S = saglayici(kod), a = await ayarOku(env, S); if (vitrindeMi(S, a)) L.push({ S, a }); }
   return L;
 }
 // Yeni sağlayıcı seçili ve etkinse özet (gizli bilgi yok), değilse null → Ziraat akışı (pos.js) aynen çalışır
@@ -79,7 +85,9 @@ export const guvenMetni = (d) => {
   return d && d.tur === 'banka' ? 'Kart bilgileri bankanın güvenli 3D Secure sayfasında girilir; tek çekim.' : 'Kart bilgileri ' + ad + ' güvenli ödeme sayfasında girilir; tek çekim.';
 };
 
-export const baglam = (req, ek = {}) => { let origin = ''; try { origin = new URL(req.url).origin; } catch (e) {} return { ip: (req.headers && (req.headers.get('CF-Connecting-IP') || req.headers.get('X-Real-IP'))) || '', origin, ...ek }; };
+// port: müşterinin kaynak portu yalnız önde bir vekil X-Client-Port / X-Real-Port koyarsa bilinir (Cloudflare iletmez); yoksa boş.
+export const baglam = (req, ek = {}) => { let origin = ''; try { origin = new URL(req.url).origin; } catch (e) {} const h = req.headers; const port = (h && (h.get('X-Client-Port') || h.get('X-Real-Port'))) || '';
+  return { ip: (h && (h.get('CF-Connecting-IP') || h.get('X-Real-IP'))) || '', port: /^\d{1,5}$/.test(port) ? port : '', origin, ...ek }; };
 
 // Kartla ödemeyi başlatır; seçili sağlayıcı hata verirse yedeğe geçer. { kod, ad, yanit, sakla } ya da hata fırlatır.
 // istek: { islemNo, tutar, donus: (kod) => dönüş adresi, kart, musteri, aciklama, fiziksel }
@@ -109,14 +117,18 @@ export async function odemeBaslat(env, ctx, istek) {
   }
   throw son || new Error('Ödeme başlatılamadı');
 }
+// Test modunda gelen hiçbir sonuç "odendi" olmaz: test kartıyla yapılan ödeme gerçek siparişi kapatmasın (elle kontrol, "TEST ödemesi").
+// Adaptör canlı ayarda test işlemi bildirirse (r.test, ör. PayTR test_mode=1) de aynı kural uygulanır.
+export const testDenetle = (S, a, r) => (r && r.durum === 'odendi' && ((a && a.test) || r.test) ? { durum: 'kontrol', bankaKod: 'test', bankaMesaj: 'TEST ödemesi (' + S.ad + ' test modu); gerçek tahsilat değildir', sorgu: S.ad, test: true } : r);
 // Adaptör "odendi" dese de taksitli ödeme tek çekim kuralına aykırıdır: elle kontrole düşer.
 export const taksitDenetle = (S, r) => (r && r.durum === 'odendi' && +r.taksit > 1 ? { durum: 'kontrol', bankaKod: 'taksit', bankaMesaj: 'Ödeme ' + (+r.taksit) + ' taksitle alınmış (tek çekim kuralı)', sorgu: S.ad } : r);
 // Dönüş sayfası doğrulaması. kod: denemeyi başlatan sağlayıcı
 export async function sonucDogrula(env, ctx, kod, args) {
   const S = saglayici(kod); if (!S) return { S: { ad: 'Ödeme', kod: kod || '' }, r: { durum: 'kontrol', bankaKod: null, bankaMesaj: 'Sağlayıcı bulunamadı: ' + kod, sorgu: null } };
-  let r; try { r = await S.sonuc(ctx, await ayarOku(env, S), { ...args, sakla: args.sakla || null }); } catch (e) { r = { durum: 'kontrol', bankaKod: null, bankaMesaj: kartsiz(e && e.message), sorgu: null }; }
+  const a = await ayarOku(env, S);
+  let r; try { r = await S.sonuc(ctx, a, { ...args, sakla: args.sakla || null }); } catch (e) { r = { durum: 'kontrol', bankaKod: null, bankaMesaj: kartsiz(e && e.message), sorgu: null }; }
   if (!r || !['odendi', 'kontrol', 'red', 'bekle'].includes(r.durum)) r = { durum: 'kontrol', bankaKod: null, bankaMesaj: 'Sağlayıcı yanıtı anlaşılamadı', sorgu: null };
-  return { S, r: taksitDenetle(S, r) };
+  return { S, r: testDenetle(S, a, taksitDenetle(S, r)) };
 }
 // Sunucudan sunucuya bildirim (yalnız bildirim fonksiyonu olan adaptörler).
 // ham: isteğin ayrıştırılmamış gövde metni, basliklar: istek başlıkları (Headers). bildirimHam: true olan adaptör (Lidio) imzayı
@@ -124,7 +136,9 @@ export async function sonucDogrula(env, ctx, kod, args) {
 export async function bildirimAl(env, ctx, kod, govde, ham = '', basliklar = null) {
   const S = saglayici(kod); if (!S || typeof S.bildirim !== 'function') return null;
   const a = await ayarOku(env, S); if (!hazirMi(S, a)) return { S, r: { gecerli: false, yanit: 'not configured', durumKodu: 404 } };
-  let r; try { r = await S.bildirim(ctx, a, S.bildirimHam ? String(ham || '') : govde, basliklar || new Headers()); } catch (e) { r = null; }
+  // bildirimHam adaptörüne ham gövde (bayt dizisi ya da metin) olduğu gibi verilir: imza baytlar üzerinden hesaplanır (BOM kaybolmasın)
+  let r; try { r = await S.bildirim(ctx, a, S.bildirimHam ? (ham instanceof Uint8Array ? ham : String(ham || '')) : govde, basliklar || new Headers()); } catch (e) { r = null; }
+  if (r && r.gecerli) { const t = testDenetle(S, a, r); if (t !== r) r = { ...r, durum: 'kontrol', bankaKod: 'test', bankaMesaj: t.bankaMesaj, test: true }; }
   return { S, a, r: r || { gecerli: false, yanit: 'error', durumKodu: 500 } };
 }
 // Bildirim tutarı beklenen tutarla uyuşuyor mu
@@ -139,7 +153,8 @@ export async function islemYap(env, ctx, kod, tip, args) {
   if (typeof S[tip] !== 'function') return { ok: false, mesaj: S.ad + ' bu işlemi desteklemiyor.' };
   // args: { islemNo, tutar, bilgi (odeme_bilgi), sakla (baslat'ta saklanan), ref?, tarih? (YYYY-AA-GG, Türkiye saati) }
   try { return tip === 'sorgu' ? await S.sorgu(ctx, a, args.islemNo, args) : await S[tip](ctx, a, { ...args, ip: args.ip || ctx.ip }); }
-  catch (e) { return { ok: false, mesaj: kartsiz(e && e.message) || 'İşlem yapılamadı' }; }
+  // iade/iptal sırasında beklenmeyen hata: istek sağlayıcıya ulaşmış olabilir, sonuç BELİRSİZ sayılır (yeniden iadeden önce durum sorgusu)
+  catch (e) { return { ok: false, ...(tip === 'sorgu' ? {} : { belirsiz: true }), mesaj: kartsiz(e && e.message) || 'İşlem yapılamadı' }; }
 }
 
 // ---------- Panel: Ayarlar › Ödeme › Ödeme altyapıları ----------
@@ -151,7 +166,7 @@ export function disa(S, a, origin, secim) {
   let notlar = []; try { notlar = typeof S.panelNotu === 'function' ? S.panelNotu(u) : []; } catch (e) {}
   return { kod: S.kod, ad: S.ad, baslik: S.baslik || S.ad, aciklama: S.aciklama || '', tur: S.tur || 'odeme-kurulusu', akis: S.akis, kartAlani: !!S.kartAlani, kartSunucuda: !!(S.kartAlani && S.kartSunucuda), taksitDestegi: !!S.taksit, testOrtami: !!S.testOrtami,
     alanlar: (S.alanlar || []).map((z) => ({ ad: z.ad, etiket: z.etiket, gizli: !!z.gizli, zorunlu: !!z.zorunlu, tur: z.tur || 'metin', ipucu: z.ipucu || '', uzunluk: z.uzunluk || 200, secenekler: z.secenekler || undefined })),
-    deger, kayitli, aktif: !!a.aktif, test: !!a.test, hazir: hazirMi(S, a), acik: acikMi(S, a), adresler: u, notlar, secili: secim.kart === S.kod, yedek: secim.yedek === S.kod };
+    deger, kayitli, aktif: !!a.aktif, test: !!a.test, hazir: hazirMi(S, a), acik: acikMi(S, a), vitrinde: vitrindeMi(S, a), adresler: u, notlar, secili: secim.kart === S.kod, yedek: secim.yedek === S.kod };
 }
 // Panelden gelen değerleri adaptör alanlarına göre temizleyip kaydeder. Gizli alan boş gelirse eskisi korunur.
 export function ayarBirlestir(S, eski, v) {
@@ -159,9 +174,10 @@ export function ayarBirlestir(S, eski, v) {
   for (const z of S.alanlar || []) {
     if (v[z.ad] === undefined) continue;
     if (z.tur === 'onay') { a[z.ad] = !!v[z.ad]; continue; }
-    if (z.gizli) { if (v[z.ad] !== '' && v[z.ad] != null) a[z.ad] = String(v[z.ad]).slice(0, z.uzunluk || 200); continue; }
+    if (z.gizli) { const g = v[z.ad] == null ? '' : String(v[z.ad]).trim(); if (g !== '') a[z.ad] = g.slice(0, z.uzunluk || 200); continue; } // kopyala-yapıştırdaki boşluklar kırpılır
     let x = temiz(v[z.ad]).slice(0, z.uzunluk || 200);
     if (z.tur === 'url' && x && !/^https:\/\/[a-z0-9.-]+(:\d+)?(\/[^\s]*)?$/i.test(x)) throw new Error(z.etiket + ': https:// ile başlayan geçerli bir adres yazın.');
+    if (z.tur === 'url' && x && z.alanAdi && !z.alanAdi.test(new URL(x).hostname)) throw new Error(z.etiket + ': yalnız ' + (z.alanAdiMetni || 'sağlayıcının kendi') + ' adresleri yazılabilir.');
     if (z.secenekler && x && !z.secenekler.some((s) => s.deger === x)) throw new Error(z.etiket + ': geçersiz seçim.');
     a[z.ad] = x;
   }
@@ -185,8 +201,9 @@ export async function katmanApi(req, env, p, j, ziraatAcik) {
     if (kart === ZIRAAT && yedek) return j({ hata: 'Ziraat Katılım seçiliyken yedek sağlayıcı kullanılmaz.' }, 422);
     if (yedek && (!saglayici(yedek) || yedek === kart)) return j({ hata: 'Yedek sağlayıcı, birincil sağlayıcıdan farklı bir yeni sağlayıcı olmalı.' }, 422);
     await env.SIPARIS.put(SECIM, JSON.stringify({ kart, yedek: yedek || null, taksit: false }));
-    const S0 = saglayici(kart), acik = kart === ZIRAAT || acikMi(S0, await ayarOku(env, S0)), yedekAcik = yedek && acikMi(saglayici(yedek), await ayarOku(env, saglayici(yedek)));
-    return j({ data: { secim: await secimOku(env), uyari: acik ? null : 'Seçtiğiniz sağlayıcı henüz bağlı ya da etkin değil; ' + (yedekAcik ? 'o etkinleşene kadar yedek sağlayıcı kullanılır.' : 'etkinleşene kadar kartla ödeme Ziraat Katılım ile (açıksa) alınmaya devam eder.'), durum: await yeniDurum(env) } });
+    const S0 = saglayici(kart), a0 = S0 ? await ayarOku(env, S0) : null, acik = kart === ZIRAAT || vitrindeMi(S0, a0), yedekAcik = yedek && vitrindeMi(saglayici(yedek), await ayarOku(env, saglayici(yedek)));
+    const neden = S0 && acikMi(S0, a0) && a0.test ? 'Seçtiğiniz sağlayıcı TEST modunda; test modundaki sağlayıcı müşteriye sunulmaz' : 'Seçtiğiniz sağlayıcı henüz bağlı ya da etkin değil';
+    return j({ data: { secim: await secimOku(env), uyari: acik ? null : neden + '; ' + (yedekAcik ? 'o canlıya alınana kadar yedek sağlayıcı kullanılır.' : 'canlıya alınana kadar kartla ödeme Ziraat Katılım ile (açıksa) alınmaya devam eder.'), durum: await yeniDurum(env) } });
   }
   const m = p.match(/^\/pos\/altyapi\/([a-z0-9-]+)(\/test)?$/); const S = m && saglayici(m[1]); if (!S) return j({ hata: 'Sağlayıcı bulunamadı.' }, 404);
   const a = await ayarOku(env, S);

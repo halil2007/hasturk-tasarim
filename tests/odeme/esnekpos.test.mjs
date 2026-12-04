@@ -11,7 +11,7 @@ const qFetch = (y) => sahteFetch([{ eslesir: (u) => u.endsWith('/api/services/Pr
 
 test('sözleşme', () => sozlesme(assert, ESNEK, 'esnekpos'));
 
-test('tutar biçimi', () => { assert.equal(tutarBicim(150), '150'); assert.equal(tutarBicim(150.5), '150.50'); assert.equal(tutarBicim(1234.499), '1234.50'); });
+test('tutar biçimi', () => { assert.equal(tutarBicim(150), '150.00', 'her zaman iki ondalık'); assert.equal(tutarBicim(150.5), '150.50'); assert.equal(tutarBicim(1234.499), '1234.50'); });
 
 test('baslat: CommonPaymentDealer, kimlik gövdede, kart alanı yok, URL_3DS yönlendirme', async () => {
   const f = sahteFetch([{ eslesir: (u) => u === 'https://posservicetest.esnekpos.com/api/pay/CommonPaymentDealer', yanit: () => ({ govde: { STATUS: 'SUCCESS', RETURN_CODE: '0', URL_3DS: 'https://pos.esnekpos.com/CommonPayment.aspx?h=abc' } }) }]);
@@ -24,8 +24,14 @@ test('baslat: CommonPaymentDealer, kimlik gövdede, kart alanı yok, URL_3DS yö
 });
 
 test('baslat: hata ve https olmayan adres reddedilir', async () => {
-  await assert.rejects(ESNEK.baslat({ fetch: sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { STATUS: 'FAILURE', RETURN_CODE: '101', RETURN_MESSAGE: 'Alan hatasi' } }) }]) }, A, { islemNo: 'X', tutar: 1, donus: 'https://s.test/odeme/sonuc?n=X' }), /Alan hatasi/);
-  await assert.rejects(ESNEK.baslat({ fetch: sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { STATUS: 'SUCCESS', RETURN_CODE: '0', URL_3DS: 'http://kotu.test/' } }) }]) }, A, { islemNo: 'X', tutar: 1, donus: 'https://s.test/odeme/sonuc?n=X' }));
+  await assert.rejects(ESNEK.baslat({ fetch: sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { STATUS: 'FAILURE', RETURN_CODE: '101', RETURN_MESSAGE: 'Alan hatasi' } }) }]) }, A, { islemNo: 'X', tutar: 1, donus: 'https://s.test/odeme/sonuc?n=X', musteri: { tel: '05001112233' } }), /Alan hatasi/);
+  await assert.rejects(ESNEK.baslat({ fetch: sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { STATUS: 'SUCCESS', RETURN_CODE: '0', URL_3DS: 'http://kotu.test/' } }) }]) }, A, { islemNo: 'X', tutar: 1, donus: 'https://s.test/odeme/sonuc?n=X', musteri: { tel: '05001112233' } }));
+});
+
+test('baslat: telefonu olmayan siparişte "-" gönderilmez, istek yapılmadan hata (yedek sağlayıcıya geçilir)', async () => {
+  const f = sahteFetch([{ eslesir: () => true, yanit: () => ({ govde: { STATUS: 'SUCCESS', RETURN_CODE: '0', URL_3DS: 'https://pos.esnekpos.com/x' } }) }]);
+  await assert.rejects(ESNEK.baslat({ fetch: f }, A, { islemNo: 'X', tutar: 1, donus: 'https://s.test/odeme/donus/esnekpos/X', musteri: { tel: '' } }), /telefon/);
+  assert.equal(f.cagrilar.length, 0);
 });
 
 test('sonuc: ProcessQuery başarılı satış + tutar → ödendi', async () => {
@@ -44,7 +50,9 @@ test('sonuc: tarayıcının "SUCCESS" + uydurma HASH dönüşü, sorgu başarıs
 test('sonuc: yanlış tutar → kontrol; başka sipariş → red; başarılı satır yok → red; taksit → kontrol; iade edilmiş → kontrol', async () => {
   const s = (y, g = {}) => ESNEK.sonuc({ fetch: qFetch(y) }, A, { islemNo: '1051234TABC', tutar: 1234.5, govde: g });
   assert.equal((await s(Q_OK({ AMOUNT: '12.34' }))).durum, 'kontrol');
-  assert.equal((await s(Q_OK({ ORDER_REF_NUMBER: 'BASKA' }))).durum, 'red');
+  assert.equal((await s(Q_OK({ ORDER_REF_NUMBER: 'BASKA' }))).durum, 'kontrol', 'K-17: sipariş no uyuşmazlığı kontrol');
+  assert.equal((await s(Q_OK({ ORDER_REF_NUMBER: '1051234tabc' }))).durum, 'odendi', 'büyük/küçük harf duyarsız');
+  assert.equal((await s(Q_OK({ STATUS: 'SUCCESS', TRANSACTIONS: [] }), { STATUS: 'FAILURE' })).durum, 'kontrol', 'tarayıcının FAILURE demesi tek başına red değil');
   assert.equal((await s(Q_OK({ TRANSACTIONS: [{ STATUS_ID: 4 }] }))).durum, 'red');
   assert.equal((await s(Q_OK({ INSTALLMENT: '3' }))).durum, 'kontrol');
   assert.equal((await s(Q_OK({ TRANSACTIONS: [{ STATUS_ID: 3 }, { STATUS_ID: 7 }] }))).durum, 'kontrol');
@@ -64,6 +72,15 @@ test('iade ve iptal: OrderReturn; iptal tutar verilmezse sorgudaki tutar', async
   assert.equal(govdeJson(f.cagrilar[0].opts).AMOUNT, '29.99');
   assert.equal((await ESNEK.iptal({ fetch: f }, A, { islemNo: '1051234TABC' })).ok, true);
   assert.equal(govdeJson(f.cagrilar[2].opts).AMOUNT, '1234.50');
+});
+
+test('iade: STATUS ORDER_CANCEL + RETURN_CODE 0 = iade talebi alındı (talep: true); ağ hatası belirsiz', async () => {
+  const f = sahteFetch([{ eslesir: (u) => u.endsWith('/api/services/OrderReturn'), yanit: () => ({ govde: { RETURN_CODE: '0', STATUS: 'ORDER_CANCEL', RETURN_MESSAGE: 'Iade talebi alindi' } }) }]);
+  const r = await ESNEK.iade({ fetch: f }, A, { islemNo: '1051234TABC', tutar: 10 });
+  assert.equal(r.ok, true); assert.equal(r.talep, true);
+  const b = await ESNEK.iade({ fetch: async () => { throw new Error('zaman aşımı'); } }, A, { islemNo: '1051234TABC', tutar: 10 });
+  assert.equal(b.ok, false); assert.equal(b.belirsiz, true);
+  assert.ok(ESNEK.panelNotu({ donus: 'x' }).some((n) => /komisyon müşteriye yansıtılmamalı/i.test(n)));
 });
 
 test('test(): kimlik hatası 102 reddedilir, "bulunamadı" kabul', async () => {

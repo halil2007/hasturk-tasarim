@@ -62,7 +62,7 @@ async function durumSorgu(ctx, a, islemNo) {
   const k = String(kod);
   return { ok: true, kod: k, odendi: k === '1', basarisiz: k === '0' || k === '2', iade: k === '3' || k === '4',
     siparis: d.OrderId != null ? String(d.OrderId) : null, tutarKurus: d.Amount != null && /^\d+$/.test(String(d.Amount)) ? +d.Amount : null,
-    ref: d.TransactionId || null, kart: d.MaskedPan || d.CardNo || null, onay: d.AuthCode || null, mesaj: d.BankResponseMessage || d.Message || '' };
+    ref: d.TransactionId || null, kart: d.MaskedPan || d.CardNo || null, onay: d.AuthCode || null, taksit: +d.InstallmentCount || 0, mesaj: d.BankResponseMessage || d.Message || '' };
 }
 
 const tutarKurusEsit = (k, tutar) => k != null && String(k) === kurus(tutar);
@@ -105,35 +105,38 @@ export default {
 
   async sonuc(ctx, a, { islemNo, tutar, govde }) {
     const al = (k) => (govde && typeof govde.get === 'function' ? govde.get(k) : govde && govde[k]);
-    const kod = String(al('BankResponseCode') ?? ''), mesaj = String(al('BankResponseMessage') ?? '');
-    if (govde && al('Hash')) {
-      if (!(await donusImzasiDogru(a, govde))) return { durum: 'red', kod: 'IMZA', mesaj: 'Dönüş imzası geçersiz', logMesaj: 'Tosla: dönüş imzası tutmadı', musteriMesaji: 'Ödeme doğrulanamadı.' };
-      if (String(al('OrderId') ?? '') !== String(islemNo)) return { durum: 'red', kod: 'SIPARIS', mesaj: 'Sipariş numarası uyuşmuyor', logMesaj: 'Tosla: dönüşte başka sipariş no', musteriMesaji: 'Ödeme doğrulanamadı.' };
+    // K-17: imzası tutmayan tarayıcı verisi yok sayılır (karar sorguyla); "red" yalnız imzalı başarısızlıkta ya da sorgu açıkça başarısız/bulunamadı derse.
+    let kod = String(al('BankResponseCode') ?? ''), mesaj = String(al('BankResponseMessage') ?? '');
+    const imzali = !!(govde && al('Hash') && (await donusImzasiDogru(a, govde)));
+    if (!imzali) { kod = ''; mesaj = ''; }
+    if (imzali) {
+      if (String(al('OrderId') ?? '').toLowerCase() !== String(islemNo).toLowerCase()) return { durum: 'kontrol', bankaKod: 'SIPARIS', bankaMesaj: 'Dönüşte başka sipariş numarası (' + String(al('OrderId') ?? '').slice(0, 40) + ')', sorgu: '' };
       if (kod !== '00') return { durum: 'red', kod, mesaj, logMesaj: 'Tosla: ' + kod + ' ' + mesaj + ' (MdStatus ' + (al('MdStatus') ?? '') + ')', musteriMesaji: mesaj && !/^[\x00-\x7f]*$/.test(mesaj) ? mesaj : 'Ödeme tamamlanamadı.' };
     }
     // İmzalı "00" dönüşü olsun olmasın, karar sunucu sorgusuyla verilir.
     const s = await durumSorgu(ctx, a, islemNo);
     if (s.ok && s.odendi) {
-      if ((s.siparis == null || s.siparis === String(islemNo)) && tutarKurusEsit(s.tutarKurus, tutar)) return { durum: 'odendi', onay: s.onay, ref: s.ref, kart: s.kart, dogrulama: 'imza+sorgu' };
+      if ((s.siparis == null || s.siparis.toLowerCase() === String(islemNo).toLowerCase()) && tutarKurusEsit(s.tutarKurus, tutar)) return { durum: 'odendi', onay: s.onay, ref: s.ref, kart: s.kart, taksit: s.taksit, dogrulama: imzali ? 'imza+sorgu' : 'sorgu' };
       return { durum: 'kontrol', bankaKod: s.kod, bankaMesaj: s.siparis != null && s.siparis !== String(islemNo) ? 'Sipariş numarası uyuşmuyor' : 'Tutar uyuşmuyor ya da sorguda yok (' + s.tutarKurus + ' kuruş)', sorgu: 'Tosla sorgusu' };
     }
     if (s.ok && (s.basarisiz || s.iade)) return { durum: 'red', kod: s.kod, mesaj: s.mesaj, logMesaj: 'Tosla sorgu durumu ' + s.kod, musteriMesaji: 'Ödeme tamamlanamadı.' };
     if (kod === '00') return { durum: 'kontrol', bankaKod: kod, bankaMesaj: 'İmzalı başarılı dönüş geldi ama sorgu doğrulamadı', sorgu: s.mesaj || '' };
-    return { durum: 'red', kod: kod || s.kod || null, mesaj: mesaj || s.mesaj || '', logMesaj: 'Tosla: sonuç yok', musteriMesaji: 'Ödeme tamamlanamadı.' };
+    if (s.bulunamadi) return { durum: 'red', kod: s.kod || null, mesaj: s.mesaj || '', logMesaj: 'Tosla: sorguda sipariş bulunamadı', musteriMesaji: 'Ödeme tamamlanamadı.' };
+    return { durum: 'kontrol', bankaKod: s.kod || null, bankaMesaj: 'Sonuç sorgulanamadı' + (s.mesaj ? ': ' + s.mesaj : ''), sorgu: 'Tosla sorgusu' };
   },
 
-  async sorgu(ctx, a, islemNo) { const s = await durumSorgu(ctx, a, islemNo); return { ok: !!(s.ok && s.odendi), kod: s.kod || null, mesaj: s.mesaj || '', tutar: s.tutarKurus != null ? s.tutarKurus / 100 : 0, kart: s.kart || null, onay: s.onay || null, ref: s.ref || null, ag: !!s.ag }; },
+  async sorgu(ctx, a, islemNo) { const s = await durumSorgu(ctx, a, islemNo); return { ok: !!(s.ok && s.odendi), kod: s.kod || null, mesaj: s.mesaj || '', tutar: s.tutarKurus != null ? s.tutarKurus / 100 : 0, kart: s.kart || null, onay: s.onay || null, ref: s.ref || null, taksit: s.taksit || 0, ag: !!s.ag }; },
 
   async iptal(ctx, a, { islemNo }) {
     const r = await api(ctx, a, 'void', { orderId: String(islemNo) });
-    if (!r.ok) return { ok: false, mesaj: r.mesaj };
-    const ok = String(r.veri.BankResponseCode) === '00';
+    if (!r.ok) return { ok: false, belirsiz: !!r.ag, mesaj: r.mesaj + (r.ag ? ' (iptal sonucu belirsiz)' : '') };
+    const ok = String(r.veri.BankResponseCode) === '00' || r.veri.Code === 0;
     return { ok, mesaj: ok ? 'İptal edildi' : (r.veri.BankResponseMessage || r.veri.Message || 'İptal reddedildi'), ref: r.veri.TransactionId || null };
   },
   async iade(ctx, a, { islemNo, tutar }) {
     const r = await api(ctx, a, 'refund', { orderId: String(islemNo), amount: +kurus(tutar) });
-    if (!r.ok) return { ok: false, mesaj: r.mesaj };
-    const ok = String(r.veri.BankResponseCode) === '00';
+    if (!r.ok) return { ok: false, belirsiz: !!r.ag, mesaj: r.mesaj + (r.ag ? ' (iade sonucu belirsiz)' : '') };
+    const ok = String(r.veri.BankResponseCode) === '00' || r.veri.Code === 0;
     return { ok, mesaj: ok ? 'İade edildi' : (r.veri.BankResponseMessage || r.veri.Message || 'İade reddedildi'), ref: r.veri.TransactionId || null };
   },
 
