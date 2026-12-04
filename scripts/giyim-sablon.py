@@ -360,7 +360,8 @@ def donustur(h, f):
     # Ortak sayfa betiği (Tohum Express kökenli) eski gövdedeki bazı öğeleri arar; gövdesi değişen sayfada boş, gizli yer tutucu konur (betik yarıda kesilmesin)
     var = set(re.findall(r'id="([^"]+)"', h))
     ist = sorted(set(re.findall(r"getElementById\('([A-Za-z0-9_-]+)'\)\.(?:innerHTML|textContent|addEventListener|style|value|classList|onclick|insertAdjacentHTML|querySelector)", h)) - var)
-    if ist and '</main>' in h: h = h.replace('</main>', '<div hidden aria-hidden="true" class="gyYok">' + ''.join(f'<div id="{x}"></div>' for x in ist) + '</div></main>', 1)
+    # <template>: paylaşılan TE betiğinin buraya yazdığı içerik (Tohum Express kategori görselleri vb.) hiç yüklenmez
+    if ist and '</main>' in h: h = h.replace('</main>', '<div hidden aria-hidden="true" class="gyYok">' + ''.join(f'<div id="{x}"></div>' if x == 'teStokUy' else f'<template id="{x}"></template>' for x in ist) + '</div></main>', 1)
     i = h.rfind('</body>'); h = h[:i] + betik() + h[i:]
     h = h.replace(' | petshop-alan.invalid', ' | ' + ALAN_YER)
     return h
