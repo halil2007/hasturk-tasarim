@@ -92,7 +92,7 @@ FOTO_ALT = {('kadin', 'Elbise'): ['kat-elbise', 'koleksiyon-kadin'], ('kadin', '
             ('aksesuar', 'Çanta'): ['kat-canta', 'urun-12'], ('aksesuar', 'Kemer'): ['blog-3', 'koleksiyon-aksesuar'],
             ('aksesuar', 'Şapka ve Bere'): ['urun-8', 'koleksiyon-aksesuar'], ('aksesuar', 'Atkı ve Şal'): ['urun-4', 'koleksiyon-aksesuar'],
             ('aksesuar', 'Çorap'): ['koleksiyon-aksesuar', 'urun-7'], ('aksesuar', 'Takı'): ['urun-9', 'koleksiyon-aksesuar']}
-FOTO_AD = {'Kaşe Uzun Kaban': ['urun-3', 'kat-ceket'], 'Oversize Blazer Ceket': ['urun-6', 'kat-ceket'], 'Kapitone Şişme Mont': ['kat-ceket', 'urun-6'],
+FOTO_AD = {'Örme Kalem Elbise': ['hero-2', 'kat-elbise'], 'Keten Gömlek Elbise': ['kat-elbise', 'hero-2'], 'Kaşe Uzun Kaban': ['urun-3', 'kat-ceket'], 'Oversize Blazer Ceket': ['urun-6', 'kat-ceket'], 'Kapitone Şişme Mont': ['kat-ceket', 'urun-6'],
            'Örgü Düğmeli Hırka': ['urun-11', 'kat-triko'], 'Yüksek Bel Mom Jean': ['urun-11', 'kat-pantolon'], 'Kalın Taban Sneaker': ['urun-1', 'urun-2'],
            'Beyaz Deri Sneaker': ['urun-1', 'urun-2'], 'Deri Loafer': ['hero-3', 'kat-ayakkabi'], 'Flanel Ekose Gömlek': ['hero-3', 'kat-gomlek'],
            'Yün Karışımlı Kaban': ['urun-5', 'kat-ceket'], 'Mini Çapraz Çanta': ['urun-12', 'kat-canta'], 'Su Geçirmez Çocuk Botu': ['kat-ayakkabi', 'koleksiyon-cocuk'],
