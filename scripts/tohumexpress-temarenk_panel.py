@@ -103,7 +103,7 @@ JS = r"""
       : sinir.length ? `<div class="trUy u">${sinir.map((x) => esc(x.ad)).join('; ')}: kısa ve kalın düğme/rozet yazısı için yeterli (3:1), uzun metin için 4.5:1 önerilir.</div>` : '');
   };
   // canlı önizleme: iframe ?renk= ile açılır (türev tonlar color-mix ile değişkenlere bağlanır), sonra yalnız beş değişken değiştirilir
-  const ifSrc = () => (D.aktif ? '/?tema-onizle=1&renk=' : '/petshop-demo?renk=') + param(KAYIT);
+  const ifSrc = () => (D.aktif ? '/?tema-onizle=1&renk=' : '/' + (D.tema || 'petshop') + '-demo?renk=') + param(KAYIT);
   const onizle = () => { if (!gecerli()) return; try { const de = $r('trIf').contentDocument.documentElement; Object.entries(TEMEL).forEach(([k, v]) => de.style.setProperty(v, R[k])); } catch (z) {} };
   const olc = () => { const c = $r('trCer'), f = $r('trIf'); if (!c || !f) return; c.classList.toggle('m', cihaz === 'm'); if (cihaz === 'm') { f.style.transform = ''; f.style.height = ''; return; } const o = c.clientWidth / 1440; f.style.transform = 'scale(' + o + ')'; f.style.height = Math.ceil(c.clientHeight / o) + 'px'; };
   addEventListener('resize', olc);
@@ -111,11 +111,11 @@ JS = r"""
   const alanYaz = () => { Object.keys(TEMEL).forEach((k) => { const c = document.querySelector(`[data-trr="${k}"]`), t = document.querySelector(`[data-trh="${k}"]`); if (c) c.value = R[k]; if (t) { t.value = R[k]; t.removeAttribute('aria-invalid'); } const h = $r('trH-' + k); if (h) h.hidden = true; }); };
   const yukle = async () => {
     try {
-      D = await sipApi('/theme-colors', 'GET'); const H = await sipApi('/themes', 'GET').catch(() => null);
+      const tq = (location.hash || '').split('/')[1]; D = await sipApi('/theme-colors' + (tq ? '?tema=' + encodeURIComponent(tq) : ''), 'GET'); const H = await sipApi('/themes', 'GET').catch(() => null);
       D.ad = ((H && H.temalar || []).find((t) => t.id === D.tema) || {}).ad || 'Pet Shop';
       KAYIT = { ...D.renk }; R = { ...D.renk }; PALET = D.palet; vsAdim = false; msj('');
       paletCiz(); alanCiz(); okCiz(); durum(); vsCiz();
-      $r('trOnA').textContent = D.aktif ? 'sitenizin ana sayfası (kaydedene kadar yalnız burada görünür)' : 'Pet Shop demo sayfası (tema henüz etkin değil; renkler etkinleştirince uygulanır)';
+      $r('trOnA').textContent = D.aktif ? 'sitenizin ana sayfası (kaydedene kadar yalnız burada görünür)' : (D.ad || 'Pet Shop') + ' demo sayfası (tema henüz etkin değil; renkler etkinleştirince uygulanır)';
       const f = $r('trIf'); f.onload = () => { onizle(); olc(); }; f.src = ifSrc(); setTimeout(olc, 30); yuklendi = true;
     } catch (z) { $r('trDurum').textContent = z.message || 'Renk ayarları okunamadı.'; }
   };
@@ -135,14 +135,14 @@ JS = r"""
       v.disabled = true; try { D = { ...D, ...(await sipApi('/theme-colors?tema=' + encodeURIComponent(D.tema), 'DELETE')) }; KAYIT = { ...D.renk }; R = { ...D.renk }; PALET = null; vsAdim = false; alanYaz(); hepsi(); vsCiz(); msj('✓ Varsayılan renklere dönüldü. Site en geç 30 saniye içinde güncellenir.'); } catch (z) { v.disabled = false; msj(esc(z.message || 'İşlem yapılamadı.'), true); } return; }
     if (e.target.closest('#trVaz')) { R = { ...KAYIT }; alanYaz(); hepsi(); vsCiz(); msj(''); return; }
     const k = e.target.closest('#trKay'); if (k) { if (!gecerli()) { msj('Renkleri #rrggbb biçiminde yazın.', true); return; } k.disabled = true;
-      try { D = { ...D, ...(await sipApi('/theme-colors?tema=' + encodeURIComponent(D.tema), 'PUT', { ...R, palet: PALET || undefined })) }; KAYIT = { ...D.renk }; R = { ...D.renk }; hepsi(); vsCiz(); msj('✓ Renkler kaydedildi. ' + (D.aktif ? 'Site en geç 30 saniye içinde yeni renklerle görünür.' : 'Pet Shop temasını etkinleştirdiğinizde bu renklerle görünür.')); } catch (z) { msj(esc(z.message || 'Kaydedilemedi.'), true); durum(); } }
+      try { D = { ...D, ...(await sipApi('/theme-colors?tema=' + encodeURIComponent(D.tema), 'PUT', { ...R, palet: PALET || undefined })) }; KAYIT = { ...D.renk }; R = { ...D.renk }; hepsi(); vsCiz(); msj('✓ Renkler kaydedildi. ' + (D.aktif ? 'Site en geç 30 saniye içinde yeni renklerle görünür.' : (D.ad || 'Pet Shop') + ' temasını etkinleştirdiğinizde bu renklerle görünür.')); } catch (z) { msj(esc(z.message || 'Kaydedilemedi.'), true); durum(); } }
   });
   // Temalar sayfası ve tema düzenleyici: renk ayarı olan temaya "Renkler" bağlantısı
   let destek = null;
   const baglanti = async () => {
     if (destek === null) { try { const d = await sipApi('/theme-colors', 'GET'); destek = { aktif: d.aktif, tema: d.tema }; } catch (z) { destek = false; } }
     if (!destek) return;
-    document.querySelectorAll('#v-temalar .tlT').forEach((t) => { const h = t.querySelector('h4'); if (!h || !/^\s*Pet Shop/.test(h.textContent) || t.querySelector('.trLk')) return; const d = t.querySelector('.tlTd'); if (d) d.insertAdjacentHTML('beforeend', '<a class="btn trLk" href="#tema-renk">Renkler</a>'); });
+    document.querySelectorAll('#v-temalar .tlT').forEach((t) => { const h = t.querySelector('h4'), m = h && /^\s*(Pet Shop|Market)(?![\wçğıöşü])/i.exec(h.textContent); if (!m || t.querySelector('.trLk')) return; const d = t.querySelector('.tlTd'); if (d) d.insertAdjacentHTML('beforeend', '<a class="btn trLk" href="#tema-renk/' + (m[1] === 'Market' ? 'market' : 'petshop') + '">Renkler</a>'); });
     const dz = $r('tlDuz'); if (destek.aktif && dz && !$r('tlRenk')) dz.insertAdjacentHTML('afterend', '<a class="btn" id="tlRenk" href="#tema-renk">Renkler</a>');
     const ua = document.querySelector('#v-tema .tmUa'); if (destek.aktif && ua && !$r('tmRenk')) { const a = ua.querySelector('a.btn[href="/"]'); if (a) a.insertAdjacentHTML('beforebegin', '<a class="btn" id="tmRenk" href="#tema-renk">Renkler</a>'); }
   };

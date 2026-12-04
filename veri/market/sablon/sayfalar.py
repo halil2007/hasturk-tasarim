@@ -64,6 +64,9 @@ def odeme(h):
     h = _d(h, '<label class="opt"><input type="radio" name="kg" checked><div><b>Standart kargo</b><small>Siparişiniz hazırlanınca kargoya verilir; takip numarası e-postanıza ve telefonunuza gönderilir.</small></div><span class="pr2 kgF"></span></label>',
            '<label class="opt"><input type="radio" name="kg" checked><div><b>Adrese teslimat</b><small>Siparişiniz seçtiğiniz gün ve saat aralığında adresinize getirilir.</small></div><span class="pr2 kgF"></span></label><div class="mkOdT" id="mkOdT"></div>', ad='kargo opt')
     h = _d(h, 'placeholder="Örn. Kapıcıya bırakılabilir"', 'placeholder="Örn. Zili çalmayın, kapıya bırakın"')
+    h = _d(h, '<span class="pi"><img src="${p.img}" alt=""><i>${n}</i></span><div class="nm">${esc(p.ad)}</div>',
+           '<span class="pi"><img src="${p.img}" alt=""><i>${window.mkMik ? mkMik(s, n, 1) : n}</i></span><div class="nm">${esc(p.ad)}<small class="mkOdM">${window.mkMik ? mkMik(s, n) : n + \' adet\'}</small></div>', ad='ozet rozet')
+    h = h.replace("<b>Yardım mı lazım?</b>WhatsApp'tan bize yazın", "<b>Sorularınız için</b>WhatsApp hattımızdan bize ulaşabilirsiniz")
     h = _d(h, "not: v('not')", "not: (window.mkNot ? mkNot(v('not')) : v('not'))", ad='not')
     # market dili: kargo yerine teslimat (görünen metinler; değişken ve sınıf adları aynı kalır)
     for x, y in (('Ücretsiz kargo için', 'Ücretsiz teslimat için'), ('>Kargonuz ücretsiz!', '>Teslimat ücretsiz.'), ('<span>Kargo</span><span class="oKargo">', '<span>Teslimat ücreti</span><span class="oKargo">'),

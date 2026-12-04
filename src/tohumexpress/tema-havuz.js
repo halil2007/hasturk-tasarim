@@ -281,6 +281,13 @@ const MK_DEMO_JS = demoJs(MK_DEMO).replace("document.querySelectorAll('.now2,.ad
 const MK_DEMO_CSS = DEMO_CSS.replace('background:#FF6B4A', 'background:#123B33').replace('background:#FFF0EC;border:1.5px solid #FF6B4A;color:#9a2f18', 'background:#FDEEE8;border:1.5px solid #E5532D;color:#8A2A12').replace('#waBtn,.ship,#ship{display:none!important}', '')
   + '.mtDemoBant{z-index:45}';
 let MK_L = null, MK_BY = null;
+// reyon fotoğraflarının gösterdiği ürünler (veri/market/foto/foto.json alt metinleri)
+const MK_FOTO_UYAR = {
+  'meyve-sebze': /portakal|mandalina|üzüm/, 'et-tavuk-balik': /dana|kuzu|kıyma|antrikot|kuşbaşı|bonfile|pirzola/, 'sut-kahvaltilik': /kaşar/,
+  'temel-gida': /^(?!.*haşlanmış).*(mercimek|nohut|fasulye|bulgur|pirinç|barbunya)/, 'atistirmalik': /^(?!.*(çikolata|gofret|lokum)).*(fındık|fıstık|badem|ceviz|kuruyemiş|leblebi)/,
+  'icecek': /gazoz|maden suyu/, 'firin-pastane': /ekmek|ekmeğ|somun|bazlama/, 'dondurulmus': /orman meyve|böğürtlen|ahududu/,
+  'temizlik': /yüzey temizleyici|cam temizleyici|mikrofiber/, 'kisisel-bakim': /^(?!.*sıvı).*sabun/, 'ev-yasam': /fırça|spatula|silikon/,
+};
 function mkUrunler(F) {
   if (MK_L) return MK_L; let L = [];
   try { const v = JSON.parse((F['/~market/ornek-urunler.json'] || [])[2] || '{}'); L = Array.isArray(v) ? v : v.urunler || []; } catch (e) {}
@@ -302,10 +309,11 @@ export async function marketDemoYanit(req, env, url, F, opt = {}) {
   if (!f) return new Response('<!doctype html><meta name="robots" content="noindex,nofollow"><p>Demo sayfası bulunamadı. <a href="' + MK_DEMO + '">Demo ana sayfa</a></p>', { status: 404, headers: bas });
   const L = mkUrunler(F), yer = url.origin + '/tohumexpress-foto/mk-yer.webp', C = {}, U = {}, ok = (x) => /^(https:\/\/|\/)[^\s"'<>]+$/.test(String(x || ''));
   // ürün fotoğrafı olmayan örnek üründe reyonun fotoğrafı; o da yoksa düz yer tutucu
-  const katFoto = (k) => (/^[a-z0-9-]{2,60}$/.test(k || '') && F['/tohumexpress-foto/mk-kat-' + k + '.webp'] ? url.origin + '/tohumexpress-foto/mk-kat-' + k + '.webp' : yer);
+  // reyon fotoğrafı yalnız ürünü gerçekten gösteriyorsa (ör. çuvalda bakliyat → mercimek); uymuyorsa yanlış fotoğraf yerine görselsiz kart
+  const katFoto = (k, ad) => (/^[a-z0-9-]{2,60}$/.test(k || '') && F['/tohumexpress-foto/mk-kat-' + k + '.webp'] && MK_FOTO_UYAR[k] && MK_FOTO_UYAR[k].test(String(ad || '').toLocaleLowerCase('tr')) ? url.origin + '/tohumexpress-foto/mk-kat-' + k + '.webp' : yer);
   const sl = sayfa === 'urun' ? String(ilk === 'urun' ? url.searchParams.get('u') || '' : ilk).split('|')[0] : '';
   for (const u of L) {
-    const c = { yeni: true, ad: String(u.ad || u.slug).slice(0, 160), marka: String(u.marka || '').slice(0, 60), fiyat: +u.fiyat || 0, stok: +u.stok > 0 ? +u.stok : 0, img: ok(u.img) ? u.img : katFoto(u.kat), kategori: /^[a-z0-9-]{2,60}$/.test(u.kat || '') ? u.kat : 'temel-gida' };
+    const c = { yeni: true, ad: String(u.ad || u.slug).slice(0, 160), marka: String(u.marka || '').slice(0, 60), fiyat: +u.fiyat || 0, stok: +u.stok > 0 ? +u.stok : 0, img: ok(u.img) ? u.img : katFoto(u.kat, u.ad), kategori: /^[a-z0-9-]{2,60}$/.test(u.kat || '') ? u.kat : 'temel-gida' };
     if (u.eski && +u.eski > c.fiyat) c.eski = +u.eski;
     if (u.alt_ad) c.alt = [String(u.alt_ad).slice(0, 80)];
     if (/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d$/.test(u.t || '')) c.t = u.t;

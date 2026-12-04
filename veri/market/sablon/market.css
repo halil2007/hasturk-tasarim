@@ -655,3 +655,9 @@ body.mkSepetS .mob-go{display:none!important}
 .gi .art::after{background:linear-gradient(to top,rgba(10,30,25,.9),rgba(10,30,25,.25) 65%)!important}
 header.chead .logo{display:flex;align-items:center;height:48px}
 body:not(.dopen) .drawer{box-shadow:none!important}
+.oItems .pi i{min-width:22px;width:auto!important;padding:0 6px;border-radius:999px!important;white-space:nowrap}
+.mkOdM{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:2px}
+/* görseli olmayan ürün: yanlış fotoğraf yerine düz zemin ve reyon adı */
+.mkK-yok{background:var(--cream);display:grid!important;place-items:center;aspect-ratio:1}
+.mkK-yt{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;text-align:center;padding:0 12px;line-height:1.3}
+.mkU-gi.mkK-yok .mkK-yt{font-size:18px}

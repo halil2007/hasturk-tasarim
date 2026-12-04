@@ -227,10 +227,7 @@ def gorseller(out):
         r = s * 0.24; d.ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=(229, 83, 45))
         b = io.BytesIO(); im.save(b, 'PNG'); out['/tohumexpress-foto/' + n] = ['image/png', 1, base64.b64encode(b.getvalue()).decode()]
     im = Image.new('RGB', (600, 600), (243, 246, 245)); d = ImageDraw.Draw(im)
-    try: fn = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Medium.otf', 24)
-    except Exception: fn = ImageFont.load_default()
-    c = (172, 186, 181); d.rounded_rectangle((255, 220, 345, 292), radius=8, outline=c, width=4); d.ellipse((272, 236, 286, 250), outline=c, width=4); d.line((345, 276, 318, 252, 278, 292), fill=c, width=4, joint='curve')
-    t = 'Görsel eklenecek'; w = d.textlength(t, font=fn); d.text(((600 - w) / 2, 318), t, fill=(120, 134, 129), font=fn)
+    # düz zemin: görseli olmayan üründe kart, reyon adını üstüne yazar (market.js > gorsel)
     b = io.BytesIO(); im.save(b, 'WEBP', quality=78); out['/tohumexpress-foto/mk-yer.webp'] = ['image/webp', 1, base64.b64encode(b.getvalue()).decode()]
     for k, x in FJ.items():
         if not isinstance(x, dict) or not re.fullmatch(r'[a-z0-9-]{2,60}', k) or not foto_var(k): continue

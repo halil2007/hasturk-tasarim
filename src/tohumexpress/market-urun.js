@@ -77,7 +77,7 @@ export function mkUrunHtml(u, c, o) {
     + '<div class="mkU-tes"><div>' + mkIk('saat') + '<span><b id="mkUTes">' + mkEsc(o.tes || 'Teslimat saatinizi sepette seçin') + '</b><small>Teslimat gün ve saat aralığı sepet adımında seçilir.</small></span></div>'
     + (o.min ? '<div>' + mkIk('kamyon') + '<span>Minimum sepet tutarı ' + mkTl(o.min) + '</span></div>' : '')
     + '<div>' + mkIk('degis') + '<span>Ürün stokta kalmazsa ne yapılacağını sepette siz seçersiniz.</span></div></div></div>';
-  var ust = yol + '<div class="mkU"><div class="mkU-g"><div class="mkU-gi"><img id="mkGorsel" src="' + mkEsc(gorsel) + '" alt="' + mkEsc(ad) + '" fetchpriority="high"><div class="mkK-rz">' + rz + '</div>' + (/\/mk-kat-/.test(gorsel) ? '<span class="mkK-tm">Temsilî görsel</span>' : '') + '</div>' + gal + '</div>'
+  var ust = yol + '<div class="mkU"><div class="mkU-g"><div class="mkU-gi' + (/\/mk-yer\./.test(gorsel) ? ' mkK-yok' : '') + '">' + (/\/mk-yer\./.test(gorsel) ? '<span class="mkK-yt">' + mkEsc(o.altAd || o.katAd || '') + '</span>' : '<img id="mkGorsel" src="' + mkEsc(gorsel) + '" alt="' + mkEsc(ad) + '" fetchpriority="high">') + '<div class="mkK-rz">' + rz + '</div>' + (/\/mk-kat-/.test(gorsel) ? '<span class="mkK-tm">Temsilî görsel</span>' : '') + '</div>' + gal + '</div>'
     + '<div class="mkU-i">' + (u.marka ? '<a class="mkU-mr" href="' + kok + '/kategori?marka=' + encodeURIComponent(u.marka) + '">' + mkEsc(u.marka) + '</a>' : '') + '<h1>' + mkEsc(ad) + '</h1>'
     + '<div class="mkU-mq">' + mq.join('<span aria-hidden="true">·</span>') + '</div>'
     + ((u.ozellik || []).length ? '<div class="mkOz">' + u.ozellik.map(function (x) { return '<span>' + mkEsc(x) + '</span>'; }).join('') + '</div>' : '') + al + '</div></div>';

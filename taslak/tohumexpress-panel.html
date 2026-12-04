@@ -8173,7 +8173,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
     const pv = pvSrc ? `<div class="tlPv"><iframe class="tlPvF" loading="lazy" tabindex="-1" aria-hidden="true" title="${esc(adG)} önizlemesi" src="${pvSrc}"></iframe></div>` : `<div class="tlPv tlPvY" style="--w0:${esc(t.renkler[0] || '#334155')};--w1:${esc(t.renkler[1] || t.renkler[0] || '#1e293b')};--w2:${esc(t.renkler[2] || '#f59e0b')}"><div class="tlWf" aria-hidden="true"><i class="u"></i><i class="n"><b></b><s></s><s></s><s></s></i><i class="h"><b></b><s></s><em></em></i><i class="g"><s></s><s></s><s></s><s></s></i></div><span>${t.aktif ? 'Kullandığınız tema; canlı önizlemesi yukarıda.' : 'Bu sitede seçilebilir olduğunda canlı önizlemesi burada görünür.'}</span></div>`;
     const kullan = !t.aktif && t.durum === 'secilebilir' ? `<button type="button" class="btn pri" data-kullan="${esc(t.id)}">Bu temayı kullan</button>` : t.aktif ? '<a class="btn pri" href="#tema">Temayı düzenle</a><a class="btn" href="/" target="_blank" rel="noopener">Siteyi gör ↗</a>' : '<span class="tlYak">Bu sitede seçilebilir olduğunda buradan etkinleştirebilirsiniz.</span>';
     const on = onay === t.id ? `<div class="tlOn2"><p class="tlUyari"><b>${esc(t.ad)}</b> etkinleştirilecek. Siteniz bu temayla görünür; ürünleriniz, siparişleriniz ve ayarlarınız değişmez. Dilediğiniz an geri alabilirsiniz.</p>
-      ${t.id === 'matbaa' || t.id === 'petshop' ? `${MRK && (!MRK.ad || !MRK.logo) ? `<p class="tlUyari" style="border-color:#fedf89;background:#fffaeb"><b>Mağaza ${!MRK.ad && !MRK.logo ? 'adı ve logosu' : !MRK.ad ? 'adı' : 'logosu'} boş.</b> Tema bu alanlarda yer tutucu (“Firma Adı / LOGO”) gösterir. <a href="#ayarlar" onclick="if(window.ayAc){ayAc('magaza');return false}">Ayarlar › Mağaza bilgileri</a> sayfasından ekleyin.</p>` : ''}<p class="tlUyari">${t.id === 'petshop' ? 'Bu tema evcil hayvan kategori yapısını (kedi, köpek, kuş, akvaryum, kemirgen, sürüngen) kullanır; ürünlerinizi bu kategorilere atamanız gerekir.' : 'Bu tema matbaa kategori yapısını (kartvizit, broşür, etiket, promosyon…) kullanır; ürünlerinizi bu kategorilere atamanız gerekir.'}</p>` : ''}
+      ${t.id === 'matbaa' || t.id === 'petshop' || t.id === 'market' ? `${MRK && (!MRK.ad || !MRK.logo) ? `<p class="tlUyari" style="border-color:#fedf89;background:#fffaeb"><b>Mağaza ${!MRK.ad && !MRK.logo ? 'adı ve logosu' : !MRK.ad ? 'adı' : 'logosu'} boş.</b> Tema bu alanlarda yer tutucu (“Firma Adı / LOGO”) gösterir. <a href="#ayarlar" onclick="if(window.ayAc){ayAc('magaza');return false}">Ayarlar › Mağaza bilgileri</a> sayfasından ekleyin.</p>` : ''}<p class="tlUyari">${t.id === 'market' ? 'Bu tema market reyon yapısını (meyve ve sebze, temel gıda, temizlik, kişisel bakım…) kullanır; ürünlerinizi bu reyonlara atamanız gerekir.' : t.id === 'petshop' ? 'Bu tema evcil hayvan kategori yapısını (kedi, köpek, kuş, akvaryum, kemirgen, sürüngen) kullanır; ürünlerinizi bu kategorilere atamanız gerekir.' : 'Bu tema matbaa kategori yapısını (kartvizit, broşür, etiket, promosyon…) kullanır; ürünlerinizi bu kategorilere atamanız gerekir.'}</p>` : ''}
       ${t.gerekli.map((u) => `<label><input type="checkbox" checked disabled> ${esc(u.ad)} <small>(gerekli${u.acik ? ', zaten açık' : '; kurulur ve açılır'})</small></label>`).join('')}
       ${t.onerilen.map((u) => `<label><input type="checkbox" data-oneri="${esc(u.key)}" ${u.acik ? 'checked disabled' : 'checked'}> ${esc(u.ad)} <small>(önerilen${u.acik ? ', zaten açık' : ''})</small></label>`).join('')}
       <div class="tlTd"><button type="button" class="btn pri" data-onayla="${esc(t.id)}">Onayla ve etkinleştir</button><button type="button" class="btn" data-vazgec>Vazgeç</button></div></div>` : '';
@@ -8199,7 +8199,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   };
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('#v-temalar [data-kullan],#v-temalar [data-onayla],#v-temalar [data-vazgec],#v-temalar [data-geri],#v-temalar [data-kapat],#v-temalar [data-kalsin]'); if (!b) return;
-    if (b.dataset.kullan) { onay = b.dataset.kullan; sonuc(''); ciz(); if ((onay === 'matbaa' || onay === 'petshop') && !MRK) { try { const d = veri(await sipApi('/settings/store', 'GET')); MRK = { ad: (d && d.ad) || '', logo: (d && d.logo) || '' }; if (onay === 'matbaa' || onay === 'petshop') ciz(); } catch (x) {} } return; }
+    if (b.dataset.kullan) { onay = b.dataset.kullan; sonuc(''); ciz(); if ((onay === 'matbaa' || onay === 'petshop' || onay === 'market') && !MRK) { try { const d = veri(await sipApi('/settings/store', 'GET')); MRK = { ad: (d && d.ad) || '', logo: (d && d.logo) || '' }; if (onay === 'matbaa' || onay === 'petshop' || onay === 'market') ciz(); } catch (x) {} } return; }
     if (b.dataset.vazgec !== undefined) { onay = null; ciz(); return; }
     if (b.dataset.onayla) { b.disabled = true; const kart = b.closest('.tlT'), on = [...kart.querySelectorAll('[data-oneri]:not(:disabled)')].filter((x) => x.checked).map((x) => x.dataset.oneri);
       try { const r = veri(await sipApi('/themes/activate', 'POST', { id: b.dataset.onayla, onerilen: on })); onay = null;
@@ -8438,7 +8438,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
       : sinir.length ? `<div class="trUy u">${sinir.map((x) => esc(x.ad)).join('; ')}: kısa ve kalın düğme/rozet yazısı için yeterli (3:1), uzun metin için 4.5:1 önerilir.</div>` : '');
   };
   // canlı önizleme: iframe ?renk= ile açılır (türev tonlar color-mix ile değişkenlere bağlanır), sonra yalnız beş değişken değiştirilir
-  const ifSrc = () => (D.aktif ? '/?tema-onizle=1&renk=' : '/petshop-demo?renk=') + param(KAYIT);
+  const ifSrc = () => (D.aktif ? '/?tema-onizle=1&renk=' : '/' + (D.tema || 'petshop') + '-demo?renk=') + param(KAYIT);
   const onizle = () => { if (!gecerli()) return; try { const de = $r('trIf').contentDocument.documentElement; Object.entries(TEMEL).forEach(([k, v]) => de.style.setProperty(v, R[k])); } catch (z) {} };
   const olc = () => { const c = $r('trCer'), f = $r('trIf'); if (!c || !f) return; c.classList.toggle('m', cihaz === 'm'); if (cihaz === 'm') { f.style.transform = ''; f.style.height = ''; return; } const o = c.clientWidth / 1440; f.style.transform = 'scale(' + o + ')'; f.style.height = Math.ceil(c.clientHeight / o) + 'px'; };
   addEventListener('resize', olc);
@@ -8446,11 +8446,11 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   const alanYaz = () => { Object.keys(TEMEL).forEach((k) => { const c = document.querySelector(`[data-trr="${k}"]`), t = document.querySelector(`[data-trh="${k}"]`); if (c) c.value = R[k]; if (t) { t.value = R[k]; t.removeAttribute('aria-invalid'); } const h = $r('trH-' + k); if (h) h.hidden = true; }); };
   const yukle = async () => {
     try {
-      D = await sipApi('/theme-colors', 'GET'); const H = await sipApi('/themes', 'GET').catch(() => null);
+      const tq = (location.hash || '').split('/')[1]; D = await sipApi('/theme-colors' + (tq ? '?tema=' + encodeURIComponent(tq) : ''), 'GET'); const H = await sipApi('/themes', 'GET').catch(() => null);
       D.ad = ((H && H.temalar || []).find((t) => t.id === D.tema) || {}).ad || 'Pet Shop';
       KAYIT = { ...D.renk }; R = { ...D.renk }; PALET = D.palet; vsAdim = false; msj('');
       paletCiz(); alanCiz(); okCiz(); durum(); vsCiz();
-      $r('trOnA').textContent = D.aktif ? 'sitenizin ana sayfası (kaydedene kadar yalnız burada görünür)' : 'Pet Shop demo sayfası (tema henüz etkin değil; renkler etkinleştirince uygulanır)';
+      $r('trOnA').textContent = D.aktif ? 'sitenizin ana sayfası (kaydedene kadar yalnız burada görünür)' : (D.ad || 'Pet Shop') + ' demo sayfası (tema henüz etkin değil; renkler etkinleştirince uygulanır)';
       const f = $r('trIf'); f.onload = () => { onizle(); olc(); }; f.src = ifSrc(); setTimeout(olc, 30); yuklendi = true;
     } catch (z) { $r('trDurum').textContent = z.message || 'Renk ayarları okunamadı.'; }
   };
@@ -8470,14 +8470,14 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
       v.disabled = true; try { D = { ...D, ...(await sipApi('/theme-colors?tema=' + encodeURIComponent(D.tema), 'DELETE')) }; KAYIT = { ...D.renk }; R = { ...D.renk }; PALET = null; vsAdim = false; alanYaz(); hepsi(); vsCiz(); msj('✓ Varsayılan renklere dönüldü. Site en geç 30 saniye içinde güncellenir.'); } catch (z) { v.disabled = false; msj(esc(z.message || 'İşlem yapılamadı.'), true); } return; }
     if (e.target.closest('#trVaz')) { R = { ...KAYIT }; alanYaz(); hepsi(); vsCiz(); msj(''); return; }
     const k = e.target.closest('#trKay'); if (k) { if (!gecerli()) { msj('Renkleri #rrggbb biçiminde yazın.', true); return; } k.disabled = true;
-      try { D = { ...D, ...(await sipApi('/theme-colors?tema=' + encodeURIComponent(D.tema), 'PUT', { ...R, palet: PALET || undefined })) }; KAYIT = { ...D.renk }; R = { ...D.renk }; hepsi(); vsCiz(); msj('✓ Renkler kaydedildi. ' + (D.aktif ? 'Site en geç 30 saniye içinde yeni renklerle görünür.' : 'Pet Shop temasını etkinleştirdiğinizde bu renklerle görünür.')); } catch (z) { msj(esc(z.message || 'Kaydedilemedi.'), true); durum(); } }
+      try { D = { ...D, ...(await sipApi('/theme-colors?tema=' + encodeURIComponent(D.tema), 'PUT', { ...R, palet: PALET || undefined })) }; KAYIT = { ...D.renk }; R = { ...D.renk }; hepsi(); vsCiz(); msj('✓ Renkler kaydedildi. ' + (D.aktif ? 'Site en geç 30 saniye içinde yeni renklerle görünür.' : (D.ad || 'Pet Shop') + ' temasını etkinleştirdiğinizde bu renklerle görünür.')); } catch (z) { msj(esc(z.message || 'Kaydedilemedi.'), true); durum(); } }
   });
   // Temalar sayfası ve tema düzenleyici: renk ayarı olan temaya "Renkler" bağlantısı
   let destek = null;
   const baglanti = async () => {
     if (destek === null) { try { const d = await sipApi('/theme-colors', 'GET'); destek = { aktif: d.aktif, tema: d.tema }; } catch (z) { destek = false; } }
     if (!destek) return;
-    document.querySelectorAll('#v-temalar .tlT').forEach((t) => { const h = t.querySelector('h4'); if (!h || !/^\s*Pet Shop/.test(h.textContent) || t.querySelector('.trLk')) return; const d = t.querySelector('.tlTd'); if (d) d.insertAdjacentHTML('beforeend', '<a class="btn trLk" href="#tema-renk">Renkler</a>'); });
+    document.querySelectorAll('#v-temalar .tlT').forEach((t) => { const h = t.querySelector('h4'), m = h && /^\s*(Pet Shop|Market)(?![\wçğıöşü])/i.exec(h.textContent); if (!m || t.querySelector('.trLk')) return; const d = t.querySelector('.tlTd'); if (d) d.insertAdjacentHTML('beforeend', '<a class="btn trLk" href="#tema-renk/' + (m[1] === 'Market' ? 'market' : 'petshop') + '">Renkler</a>'); });
     const dz = $r('tlDuz'); if (destek.aktif && dz && !$r('tlRenk')) dz.insertAdjacentHTML('afterend', '<a class="btn" id="tlRenk" href="#tema-renk">Renkler</a>');
     const ua = document.querySelector('#v-tema .tmUa'); if (destek.aktif && ua && !$r('tmRenk')) { const a = ua.querySelector('a.btn[href="/"]'); if (a) a.insertAdjacentHTML('beforebegin', '<a class="btn" id="tmRenk" href="#tema-renk">Renkler</a>'); }
   };

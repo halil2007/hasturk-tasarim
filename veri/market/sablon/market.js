@@ -91,7 +91,7 @@
     var rz = (ind >= 5 ? '<span class="mkRz">%' + ind + '</span>' : '') + (u.oz.indexOf('Organik') >= 0 ? '<span class="mkRz y">Organik</span>' : '') + (az ? '<span class="mkRz s">Son ' + u.sn + ' adet</span>' : '') + (etiket ? '<span class="mkRz c">' + es(etiket) + '</span>' : '');
     var fv = typeof favBtn === 'function' ? '<div class="mkK-fav">' + favBtn(s) + '</div>' : '';
     var bf = u.t ? '' : birim(u);
-    return '<li class="mkK" data-mks="' + es(s) + '">' + fv + '<a class="mkK-g" href="/' + encodeURIComponent(s) + '" tabindex="-1" aria-hidden="true"><img src="' + es(u.g) + '" alt="" loading="lazy" width="300" height="300"><span class="mkK-rz">' + rz + '</span>' + (/\/mk-kat-/.test(u.g) ? '<span class="mkK-tm">Temsilî görsel</span>' : '') + '</a>'
+    return '<li class="mkK" data-mks="' + es(s) + '">' + fv + '<a class="mkK-g' + (/\/mk-yer\./.test(u.g) ? ' mkK-yok' : '') + '" href="/' + encodeURIComponent(s) + '" tabindex="-1" aria-hidden="true">' + (/\/mk-yer\./.test(u.g) ? '<span class="mkK-yt">' + es(altAd(u.k, u.a) || (KI[u.k] ? KI[u.k].ad : '')) + '</span>' : '<img src="' + es(u.g) + '" alt="" loading="lazy" width="300" height="300">') + '<span class="mkK-rz">' + rz + '</span>' + (/\/mk-kat-/.test(u.g) ? '<span class="mkK-tm">Temsilî görsel</span>' : '') + '</a>'
       + '<div class="mkK-b"><div class="mkK-f' + (ind ? ' ind' : '') + '"><b>' + tl(kgF(u)) + (u.t ? '<small style="font-size:12px;font-weight:700"> /kg</small>' : '') + '</b>' + (u.o ? '<s>' + tl(u.t ? u.o * 2 : u.o) + '</s>' : '') + '</div>'
       + '<a class="mkK-a" href="/' + encodeURIComponent(s) + '">' + es(u.ad) + '</a>'
       + '<span class="mkK-u">' + (u.t ? 'Kg fiyatı · 0,5 kg adım' : es(u.q || '') + (bf ? ' · ' + bf : '')) + '</span>'
@@ -159,6 +159,7 @@
     if (s) s.textContent = !A.slot ? 'Teslimat bilgisi' : x ? gunKisa(x.g) + ' ' + x.s.ad : ilk ? gunKisa(ilk.g) + ' ' + ilk.s.ad : 'Saat seçin';
     var t = d.querySelector('.mkTsec'); if (t) t.setAttribute('aria-label', 'Teslimat: ' + bolgeAd() + ', ' + (s ? s.textContent : '') + '. Bölge ve saati değiştir');
   }
+  W.mkMik = function (sl, n, kisa) { var u = bul(sl), m = miktar(u, n); return kisa ? (u && u.t ? m : String(n)) : m; }; // ödeme özeti: tartılı üründe rozet ve satır kg gösterir
   W.mkNot = function (not) { // ödeme: teslimat zamanı, eksik ürün tercihi ve tartılı ürünler sipariş notuna eklenir
     var P2 = [], x = A.slot ? secili() || null : null;
     if (x) P2.push('Teslimat: ' + x.g.uzun + ' ' + x.s.ad);
