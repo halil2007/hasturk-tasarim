@@ -77,20 +77,32 @@ def gorseller(out):
         if p.endswith('.webp') and os.path.getsize(p) < len(veri) and max(Image.open(p).size) <= en: veri = open(p, 'rb').read()
         out['/tohumexpress-foto/gy-' + k + '.webp'] = ['image/webp', 1, base64.b64encode(veri).decode()]
 
-# ürün görselleri: alt kategoriye uyan kategori görseli + urun-1…12 dönüşümlü (foto.json alt metni ürün türünü anlatıyorsa ona göre)
-KAT_FOTO = {b['ad']: b.get('foto') for a in AGAC for b in a['alt'] if b.get('foto')}
-ANAHTAR_SOZ = {'Elbise': 'elbise', 'Bluz ve Gömlek': 'gömlek|bluz', 'Gömlek': 'gömlek', 'Tişört': 'tişört', 'Tişört ve Polo': 'tişört|polo', 'Pantolon ve Jean': 'pantolon|jean|kot',
-               'Etek': 'etek', 'Ceket ve Mont': 'ceket|mont|kaban|blazer', 'Triko': 'triko|kazak|hırka', 'Triko ve Sweatshirt': 'triko|kazak|sweat', 'Ayakkabı': 'ayakkabı|sneaker|bot|loafer',
-               'Çanta': 'çanta', 'Şapka ve Bere': 'şapka|bere', 'Atkı ve Şal': 'atkı|şal', 'Kız Çocuk': 'çocuk', 'Erkek Çocuk': 'çocuk', 'Bebek': 'bebek|çocuk', 'Çocuk Ayakkabı': 'çocuk|ayakkabı'}
-def foto_sec(alt, i):
-    U = [f'urun-{n}' for n in range(1, 13) if foto_var(f'urun-{n}')]
-    uy = [k for k in U if ANAHTAR_SOZ.get(alt) and re.search(ANAHTAR_SOZ[alt], foto_alt(k).lower())]
-    kf = KAT_FOTO.get(alt); L = []
-    if uy: L += [uy[i % len(uy)]]
-    if kf and foto_var(kf): L += [kf]
-    if U: L += [U[i % len(U)], U[(i + 5) % len(U)]]
-    L = list(dict.fromkeys(L))[:3]
-    return [foto(k) for k in L] or [YER]
+# ürün görselleri: her ürüne anlamca uyan fotoğraf (foto.json alt metinlerine göre elle eşlendi); uyan yoksa en yakın kategori/koleksiyon görseli.
+# Liste: [ana görsel, üzerine gelince görünen ikinci görsel]
+FOTO_ALT = {('kadin', 'Elbise'): ['kat-elbise', 'koleksiyon-kadin'], ('kadin', 'Bluz ve Gömlek'): ['kat-gomlek', 'hero-2'],
+            ('kadin', 'Tişört'): ['kat-tisort', 'urun-7'], ('kadin', 'Pantolon ve Jean'): ['kat-pantolon', 'urun-11'],
+            ('kadin', 'Etek'): ['koleksiyon-kadin', 'hero-2'], ('kadin', 'Ceket ve Mont'): ['urun-3', 'kat-ceket'],
+            ('kadin', 'Triko'): ['kat-triko', 'urun-10'], ('kadin', 'İç Giyim ve Pijama'): ['koleksiyon-kadin', 'urun-7'],
+            ('kadin', 'Ayakkabı'): ['kat-ayakkabi', 'hero-3'], ('kadin', 'Çanta'): ['urun-12', 'kat-canta'],
+            ('erkek', 'Gömlek'): ['kat-gomlek', 'koleksiyon-erkek'], ('erkek', 'Tişört ve Polo'): ['urun-7', 'kat-tisort'],
+            ('erkek', 'Pantolon ve Jean'): ['kat-pantolon', 'koleksiyon-erkek'], ('erkek', 'Ceket ve Mont'): ['urun-5', 'koleksiyon-erkek'],
+            ('erkek', 'Triko ve Sweatshirt'): ['kat-triko', 'urun-10'], ('erkek', 'İç Giyim'): ['kat-tisort', 'urun-7'],
+            ('erkek', 'Ayakkabı'): ['kat-ayakkabi', 'hero-3'], ('cocuk', 'Çocuk Ayakkabı'): ['urun-2', 'koleksiyon-cocuk'],
+            ('aksesuar', 'Çanta'): ['kat-canta', 'urun-12'], ('aksesuar', 'Kemer'): ['blog-3', 'koleksiyon-aksesuar'],
+            ('aksesuar', 'Şapka ve Bere'): ['urun-8', 'koleksiyon-aksesuar'], ('aksesuar', 'Atkı ve Şal'): ['urun-4', 'koleksiyon-aksesuar'],
+            ('aksesuar', 'Çorap'): ['koleksiyon-aksesuar', 'urun-7'], ('aksesuar', 'Takı'): ['urun-9', 'koleksiyon-aksesuar']}
+FOTO_AD = {'Kaşe Uzun Kaban': ['urun-3', 'kat-ceket'], 'Oversize Blazer Ceket': ['urun-6', 'kat-ceket'], 'Kapitone Şişme Mont': ['kat-ceket', 'urun-6'],
+           'Örgü Düğmeli Hırka': ['urun-11', 'kat-triko'], 'Yüksek Bel Mom Jean': ['urun-11', 'kat-pantolon'], 'Kalın Taban Sneaker': ['urun-1', 'urun-2'],
+           'Beyaz Deri Sneaker': ['urun-1', 'urun-2'], 'Deri Loafer': ['hero-3', 'kat-ayakkabi'], 'Flanel Ekose Gömlek': ['hero-3', 'kat-gomlek'],
+           'Yün Karışımlı Kaban': ['urun-5', 'kat-ceket'], 'Mini Çapraz Çanta': ['urun-12', 'kat-canta'], 'Su Geçirmez Çocuk Botu': ['kat-ayakkabi', 'koleksiyon-cocuk'],
+           'Örgü Bebek Hırka': ['koleksiyon-cocuk', 'kat-triko'], 'Ribanalı Crop Tişört': ['urun-7', 'kat-tisort'], 'Pike Polo Yaka Tişört': ['kat-tisort', 'urun-7'],
+           'Çiçek Desenli Maxi Elbise': ['koleksiyon-kadin', 'kat-elbise'], 'Yarım Fermuarlı Triko': ['urun-10', 'kat-triko']}
+KOL_KAT = {'kadin': 'koleksiyon-kadin', 'erkek': 'koleksiyon-erkek', 'cocuk': 'koleksiyon-cocuk', 'aksesuar': 'koleksiyon-aksesuar'}
+def foto_sec(alt, i, ad='', kat=''):
+    L = FOTO_AD.get(ad) or FOTO_ALT.get((kat, alt)) or [KOL_KAT.get(kat, 'hero-1')]
+    if ad not in FOTO_AD and i % 2: L = L[::-1]  # aynı kategoride art arda gelen kartlar farklı görünsün
+    L = [k for k in L if foto_var(k)] or [k for k in (KOL_KAT.get(kat), 'hero-1') if k and foto_var(k)]
+    return [foto(k) for k in dict.fromkeys(L)] or [YER]
 
 # ---------- renk ----------
 # Sakin, şık palet: antrasit siyah (ana), kiremit (vurgu), sıcak kırık beyaz zemin. Tüm sabit renkler tema_renk ile değişkene bağlanır.

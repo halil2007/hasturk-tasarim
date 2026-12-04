@@ -729,3 +729,5 @@ footer .soc a { background: none; border: 1px solid var(--gy-ince); border-radiu
   .gySepNot { margin: 14px 16px 0; }
   .announce.gyDuy { font-size: 10.5px; letter-spacing: .1em; }
 }
+/* hero fotoğrafları büyütülmüş kaynaklardan: geniş ekranda yumuşaklığı hafif bir karartmayla dengele */
+@media (min-width: 1440px) { .gyHero-f::after { background: linear-gradient(to top, rgba(20,20,20,.66), rgba(20,20,20,.22) 60%); } }

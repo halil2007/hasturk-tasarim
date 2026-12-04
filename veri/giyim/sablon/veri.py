@@ -169,11 +169,11 @@ ACIK = {  # alt kategoriye göre kısa açıklama kalıbı (satış dili yok)
 }
 
 def urunler(foto_sec):
-    """foto_sec(alt, i) → [görsel anahtarı, …]; dönüş: ornek-urunler biçiminde liste."""
+    """foto_sec(alt, i, ad, kat) → [görsel anahtarı, …]; dönüş: ornek-urunler biçiminde liste."""
     out, adlar = [], {}
     for i, (ad, kat, alt, fiyat, eski, renkler, bedenler, tablo, oz) in enumerate(U):
         s = slug(ad); adlar[ad] = s
-        G = foto_sec(alt, i)
+        G = foto_sec(alt, i, ad, kat)
         V = []
         for ri, r in enumerate(renkler):
             for bi, b in enumerate(bedenler):
