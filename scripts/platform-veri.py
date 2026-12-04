@@ -14,22 +14,32 @@ V = os.path.join(KOK, 'veri', 'platform')
 FOTO = os.path.join(V, 'foto')
 OKUNAN = ('İsim', 'Açıklama', 'Marka', 'Kategoriler', 'Resim URL', 'Slug', 'Metadata Başlık', 'Metadata Açıklama', 'Silindi mi?')
 
-# CSV kategori yolu → tema kategorisi (sıra ana sayfa ve menü sırasıdır)
+# CSV kategori yolu → tema kategorisi (sıra ana sayfa ve menü sırasıdır).
+# ust: menüde üst grup (dikey: dikey yükselen platformlar, bom: bomlu arazi tipi, arac: araçla taşınan); tur: tek makine için tür adı;
+# secim: kategori sayfasında "ne zaman tercih edilir" (genel bilgi; makineye özgü sayı yazılmaz)
+UST = [('dikey', 'Dikey yükselen platformlar'), ('bom', 'Bomlu platformlar'), ('arac', 'Römorklu ve araçüstü platformlar')]
 KATEGORI = [
-    ('akulu-makasli-platform', 'Akülü Makaslı Platform', 'Makaslı Platformlar>Akülü - Makaslı Platformlar',
-     'Platformu dikey olarak yükselten, akülü çalışan makaslı platformlar. İç mekânda, depo ve üretim alanlarında, düz zeminde çalışma için.'),
-    ('dizel-eklemli-platform', 'Dizel Eklemli Platform', 'Eklemli Platformlar>Dizel - Eklemli Platformlar',
-     'Eklemli bom yapısıyla engellerin üzerinden ve yana erişim sağlayan, dizel motorlu arazi tipi platformlar.'),
-    ('dizel-teleskopik-platform', 'Dizel Teleskopik Platform', 'Teleskopik Platformlar',
-     'Teleskopik bomla yükseğe ve uzağa erişim sağlayan, dizel motorlu arazi tipi platformlar.'),
-    ('akulu-dikey-platform', 'Akülü Dikey Platform', 'Dikey Platformlar',
-     'Kompakt ölçüleriyle dar alanlarda tek kişilik yükseğe erişim için akülü dikey direkli platformlar.'),
-    ('cekilebilir-platform', 'Çekilebilir Platform', 'Çekilebilir Platformlar',
-     'Hafif yapılı, elle konumlandırılan dikey direkli platformlar. Bina içi bakım, montaj ve tesisat işleri için.'),
-    ('romorklu-platform', 'Römorklu Platform', 'Römorklu Platformlar',
-     'Araçla çekilerek sahadan sahaya taşınan, stabilizer ayaklı römorklu eklemli platformlar.'),
-    ('aracustu-platform', 'Araçüstü Platform', 'Araçüstü Platformlar',
-     'Kamyon şasisine monte, yüksek çalışma yüksekliği ve geniş yatay erişim gerektiren işler için araçüstü platformlar.'),
+    ('akulu-makasli-platform', 'Makaslı Platformlar', 'Makaslı Platformlar>Akülü - Makaslı Platformlar',
+     'Platformu dikey olarak yükselten, akülü çalışan makaslı platformlar. İç mekânda, depo ve üretim alanlarında, düz zeminde çalışma için.',
+     'dikey', 'Akülü makaslı platform', 'İç mekân ve düz zeminde dikey erişim; geniş platformda birden fazla kişiyle ve malzemeyle çalışma.'),
+    ('akulu-dikey-platform', 'Dikey Platformlar', 'Dikey Platformlar',
+     'Kompakt ölçüleriyle dar alanlarda tek kişilik yükseğe erişim için akülü dikey direkli platformlar.',
+     'dikey', 'Akülü dikey platform', 'Dar koridor, raf arası ve kapı geçişi gereken iç mekân işleri; tek kişilik bakım ve sipariş toplama.'),
+    ('cekilebilir-platform', 'Çekilebilir Platformlar', 'Çekilebilir Platformlar',
+     'Hafif yapılı, elle konumlandırılan dikey direkli platformlar. Bina içi bakım, montaj ve tesisat işleri için.',
+     'dikey', 'Çekilebilir platform', 'Hassas zeminli iç mekânlarda hafif bakım, montaj ve tesisat işleri; elle konumlandırma.'),
+    ('dizel-eklemli-platform', 'Eklemli Platformlar', 'Eklemli Platformlar>Dizel - Eklemli Platformlar',
+     'Eklemli bom yapısıyla engellerin üzerinden ve yana erişim sağlayan, dizel motorlu arazi tipi platformlar.',
+     'bom', 'Dizel eklemli platform', 'Engebeli arazide, engellerin üzerinden ve arkasından erişim gereken şantiye ve tesis işleri.'),
+    ('dizel-teleskopik-platform', 'Teleskopik Platformlar', 'Teleskopik Platformlar',
+     'Teleskopik bomla yükseğe ve uzağa erişim sağlayan, dizel motorlu arazi tipi platformlar.',
+     'bom', 'Dizel teleskopik platform', 'Arazide yükseğe ve uzağa doğrudan erişim; geniş yatay erişim gereken cephe ve çelik yapı işleri.'),
+    ('romorklu-platform', 'Römorklu Platformlar', 'Römorklu Platformlar',
+     'Araçla çekilerek sahadan sahaya taşınan, stabilizer ayaklı römorklu eklemli platformlar.',
+     'arac', 'Römorklu platform', 'Sık yer değiştiren kısa süreli işler; araçla çekilip stabilizer ayaklarla kurulum.'),
+    ('aracustu-platform', 'Araçüstü Platformlar', 'Araçüstü Platformlar',
+     'Kamyon şasisine monte, yüksek çalışma yüksekliği ve geniş yatay erişim gerektiren işler için araçüstü platformlar.',
+     'arac', 'Araçüstü platform', 'Çok yüksek çalışma, yol kenarı, cephe ve kule işleri; kamyon şasisiyle sahaya gelir.'),
 ]
 KAT_YOL = {k[2]: k[0] for k in KATEGORI}
 
@@ -66,12 +76,37 @@ def ayirici(metinler):
                 if p > sayi[lw] and (not en or p > en[0]): en = (p, i)
         return None if not en else w[:en[1]] + ' ' + w[en[1]:]
     return bol
+# Otomatik ayırıcının kaçırdıkları: elle gözden geçirilmiş tablo (kaynak metinde bitişik yazılmış kelimeler)
+BIRLESIK = {
+ 'Farklıuygulamalar':'Farklı uygulamalar','Katlanabilenkorkuluklarla':'Katlanabilen korkuluklarla','Orantısalkumanda':'Orantısal kumanda','Tamyüksekliğe':'Tam yüksekliğe',
+ 'akssayesinde':'aks sayesinde','akışınızkesintisiz':'akışınız kesintisiz','alternatiflerekıyasla':'alternatiflere kıyasla','aralarıarasında':'aralarında','aralarındazaman':'aralarında zaman',
+ 'arayanlariçin':'arayanlar için','asansörlerdenkolaylıkla':'asansörlerden kolaylıkla','açısısayesinde':'açısı sayesinde','bakımsüreçlerini':'bakım süreçlerini','bomesnekliğiyle':'bom esnekliğiyle',
+ 'böylecebinalar':'böylece binalar','destektekerlekleri':'destek tekerlekleri','devrekesicili':'devre kesicili','ekipmanıngüvenle':'ekipmanın güvenle','elektriklipompa':'elektrikli pompa',
+ 'emisyonsuzperformansıyla':'emisyonsuz performansıyla','engellerinarkasındaki':'engellerin arkasındaki','eğimisayesinde':'eğimi sayesinde','fazlaoperatörle':'fazla operatörle',
+ 'geçebilmeözelliği':'geçebilme özelliği','girişçıkışını':'giriş çıkışını','güçlendirilmişüst':'güçlendirilmiş üst','hareketalarmı':'hareket alarmı','hareketaçılarıyla':'hareket açılarıyla',
+ 'hareketserbestisiyle':'hareket serbestisiyle','hattındanplatforma':'hattından platforma','hızlandırarakverimliliğinizi':'hızlandırarak verimliliğinizi','iddialımodellerinden':'iddialı modellerinden',
+ 'ihtiyaçlarınıkarşılar':'ihtiyaçlarını karşılar','imkanısayesinde':'imkanı sayesinde','indirmeözellikleriyle':'indirme özellikleriyle','izbırakmayan':'iz bırakmayan','iştamamlarsınız':'iş tamamlarsınız',
+ 'kapıyüksekliklerinden':'kapı yüksekliklerinden','kolaytamirat':'kolay tamirat','kompakttasarımıyla':'kompakt tasarımıyla','kullanıcılariçin':'kullanıcılar için','kullanımkonforudur':'kullanım konforudur',
+ 'kullanımsağlanır':'kullanım sağlanır','kıvılcımtutucu':'kıvılcım tutucu','makineylebirçok':'makineyle birçok','manevrakabiliyetine':'manevra kabiliyetine','montajprojelerinde':'montaj projelerinde',
+ 'mseçenekleriyle':'m seçenekleriyle','muhafazasıve':'muhafazası ve','operasyonlarındaverimlilik':'operasyonlarında verimlilik','operatörlegüvenle':'operatörle güvenle','operatörlermakineye':'operatörler makineye',
+ 'performansıylaverimliliğinizi':'performansıyla verimliliğinizi','rüzgarşiddetine':'rüzgar şiddetine','sağlammalzemeden':'sağlam malzemeden','sipariştoplamaya':'sipariş toplamaya',
+ 'sunarakoperasyonel':'sunarak operasyonel','süreleriboyunca':'süreleri boyunca','sürülebilirözelliği':'sürülebilir özelliği','toplamayıkolaylaştıran':'toplamayı kolaylaştıran',
+ 'vadedeekonomik':'vadede ekonomik','vekonumlandırılmasını':'ve konumlandırılmasını','verimialmanızı':'verimi almanızı','vermedengüvenle':'vermeden güvenle','yükseklikteayarlanabilir':'yükseklikte ayarlanabilir',
+ 'yüksekliğiile':'yüksekliği ile','yüksekliğive':'yüksekliği ve','yükseksıcaklıklarda':'yüksek sıcaklıklarda','yüksektekiuzak':'yüksekteki uzak','Çeşitlisürücü':'Çeşitli sürücü',
+ 'Çıkarılabilenmotor':'Çıkarılabilen motor','çalışmasıylaverimliliğinizi':'çalışmasıyla verimliliğinizi','çokyönlülüğü':'çok yönlülüğü','üretimtesisleri':'üretim tesisleri','üretimtesislerine':'üretim tesislerine',
+ 'ürünlerigüvenle':'ürünleri güvenle','şekildedonatılabilir':'şekilde donatılabilir','erişimve':'erişim ve','paketive':'paketi ve','yarıçapıile':'yarıçapı ile','birdiğer':'bir diğer',
+ 'altkontrol':'alt kontrol','camişleri':'cam işleri','güçihtiyacı':'güç ihtiyacı','vedenge':'ve denge','veengelsiz':'ve engelsiz','veorantısal':'ve orantısal','yakıtseviye':'yakıt seviye',
+ 'ileçok':'ile çok','çokçeşitli':'çok çeşitli','sessizve':'sessiz ve',
+}
+_BRX = re.compile(r'(?<![A-Za-zÇĞİÖŞÜçğıöşüâîû])(' + '|'.join(sorted(map(re.escape, BIRLESIK), key=len, reverse=True)) + r')(?![A-Za-zÇĞİÖŞÜçğıöşüâîû])')
+
 def duzelt(t, bol, gun):
     def k(m):
         w = m.group(0); y = bol(w)
         if y: gun.add(w + ' → ' + y); return y
         return w
     t = re.sub(r'(?<=[a-zçğıöşü])([,.;:])(?=[A-Za-zÇĞİÖŞÜçğıöşü]{2})', r'\1 ', t)  # "montaj,elektrik" → "montaj, elektrik"
+    t = _BRX.sub(lambda m: BIRLESIK[m.group(1)], t)
     return re.sub(r'[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]+', k, t)
 
 # ---------- açıklama: paragraflar + teknik tablo ----------
@@ -93,6 +128,25 @@ def ayikla(ac):
         c = [duz(t) for t in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)]
         if len(c) >= 2 and c[0] and c[1] and not (c[0] == 'Özellik' and c[1] == 'Değer'): satir.append([c[0], c[1]])
     return paras, satir
+
+# Teknik tablo başlıkları: ilk kelime büyük, diğerleri küçük (kısaltmalar ve ® aynen); aynı başlık iki kez gelirse ilki kalır.
+def baslik(k):
+    w = k.strip().split(' ')
+    return ' '.join([w[0]] + [x if len(x) >= 2 and x.isupper() else tr_kucuk(x) for x in w[1:]])
+# grup: e (erişim ve kapasite), o (ölçü ve ağırlık), h (hareket, güç ve donanım)
+def ogrup(k):
+    kl = tr_kucuk(k)
+    if re.search(r'yakıt|hidrolik', kl): return 'h'
+    if re.search(r'nakliye|saklama|kapalı|toplam|genişlik|uzunlu|yüksekli|ağırlı|ölçü|basma|aks|yarıçap|salınım', kl) and not re.search(r'çalışma yük|platform yük|kaldırma yük|erişim', kl): return 'o'
+    if re.search(r'çalışma yük|platform yük|yatay|erişim|kapasite|kaldırma yük|jib|bom|dönüş|dönme açısı|rüssel', kl): return 'e'
+    return 'h'
+def ozellikler(satir, bol, gun):
+    out, gor = [], set()
+    for k, v in satir:
+        k = baslik(duzelt(k, bol, gun)); n = re.sub(r'\s*\([^)]*\)$', '', k).lower()
+        if n in gor: continue
+        gor.add(n); out.append([k, v, ogrup(k)])
+    return out
 
 def sayi_m(v):
     m = re.search(r'(\d+(?:[.,]\d+)?)', v or '');
@@ -140,13 +194,14 @@ def main():
         M.append({'slug': slug, 'ad': ad, 'model': model, 'marka': marka, 'kat': kat,
                   'ozet': duzelt(re.sub(r'\s+', ' ', r['Metadata Açıklama']).strip(), bol, gun)[:300],
                   'metab': re.sub(r'\s+', ' ', r['Metadata Başlık']).strip()[:160],
-                  'aciklama': paras, 'ozellik': [[duzelt(k, bol, gun), v] for k, v in satir],
+                  'aciklama': paras, 'ozellik': ozellikler(satir, bol, gun),
                   'anahtar': anahtar(ad, satir, metin, kat), 'kaynak_gorsel': gorsel})
     sira = {k[0]: i for i, k in enumerate(KATEGORI)}
     M.sort(key=lambda m: (sira[m['kat']], m['anahtar'].get('calisma') or 0, m['ad']))
     os.makedirs(V, exist_ok=True)
     out = {'not': 'Kaynak: ikas ürün dışa aktarımı (yalnız ad, slug, marka, kategori, açıklama, teknik tablo, görsel). Fiyat ve stok bilgisi bilerek alınmadı.',
-           'kategoriler': [{'slug': s, 'ad': a, 'aciklama': d} for s, a, _, d in KATEGORI],
+           'ust': [{'slug': s, 'ad': a} for s, a in UST],
+           'kategoriler': [{'slug': s, 'ad': a, 'aciklama': d, 'ust': u, 'tur': t, 'secim': c} for s, a, _, d, u, t, c in KATEGORI],
            'makineler': M}
     json.dump(out, open(os.path.join(V, 'makineler.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(M), 'makine yazıldı:', os.path.join(V, 'makineler.json'))

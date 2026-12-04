@@ -25,13 +25,24 @@ ADRES, SAAT = 'Kızılcaali Mah., Karakoçan Çıkmazı Sk. No:7/1, 34540 Çatal
 e = lambda x: H.escape(str(x or ''), quote=True)
 
 D = json.load(open(os.path.join(V, 'makineler.json'), encoding='utf-8'))
-KAT, M = D['kategoriler'], D['makineler']
+KAT, M, UST = D['kategoriler'], D['makineler'], D.get('ust') or []
 KAD = {k['slug']: k['ad'] for k in KAT}
 def km(k): return [m for m in M if m['kat'] == k]
 def sayi(n): return ('%g' % n).replace('.', ',')
 def aralik(L):
     h = [m['anahtar'].get('calisma') for m in L if m['anahtar'].get('calisma')]
     return '' if not h else (sayi(min(h)) + ' m' if min(h) == max(h) else sayi(min(h)) + ' – ' + sayi(max(h)) + ' m')
+def enerji(L):
+    x = []
+    for m in L:
+        v = m['anahtar'].get('enerji')
+        if v and v not in x: x.append(v)
+    return ' / '.join(x)
+def kat_alt(k):  # kategori alt satırı: çalışma yüksekliği aralığı ve güç (model sayısı yazılmaz)
+    L = km(k['slug']); return ' · '.join(x for x in (aralik(L), enerji(L)) if x)
+def ust_gruplar():  # [(üst grup adı, [kategoriler])]; üst grup tanımı yoksa tek grup
+    if not UST: return [('Makineler', KAT)]
+    return [(u['ad'], [k for k in KAT if k.get('ust') == u['slug']]) for u in UST if any(k.get('ust') == u['slug'] for k in KAT)]
 def foto_var(ad): return os.path.exists(os.path.join(FOTO, ad))
 # kategori kutusunda sahada çekilmiş fotoğraf: galerilerdeki görsellerin bir kısmı teknik föy (yazılı sayfa) olduğundan
 # grup başına elle seçildi (gözle bakılarak); dosya yoksa ya da yeni grup gelirse ilk makinenin ürün görseli (-1, beyaz fon)
@@ -65,16 +76,6 @@ I_TAKVIM = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8
 I_KAMYON = '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'
 I_ONAY = '<path d="M20 6 9 17l-5-5"/>'
 I_ISCI = '<path d="M5 13a7 7 0 0 1 14 0"/><path d="M3 13h18v2H3zM12 6v3"/><path d="M8 18c1 2 7 2 8 0"/>'
-I_SEKTOR = {
-    'insaat': '<path d="M3 21h18M6 21V9l6-4 6 4v12"/><path d="M10 21v-5h4v5"/>',
-    'fabrika': '<path d="M3 21V10l5 3V10l5 3V6h4v15z"/><path d="M3 21h18"/>',
-    'depo': '<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/>',
-    'cephe': '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
-    'elektrik': '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
-    'etkinlik': '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 9h16"/>',
-    'peyzaj': '<path d="M12 21v-6"/><path d="M12 15c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z"/>',
-    'tabela': '<rect x="3" y="4" width="18" height="10" rx="1"/><path d="M8 14v7M16 14v7M7 9h10"/>',
-}
 
 LOGO = f'<img class="plLogoImg" src="{FY}logo.webp" alt="{AD_YER}" width="300" height="93" decoding="async">'
 
@@ -85,8 +86,10 @@ ILLER = ('Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ar
 
 # ---------- ortak parçalar ----------
 def mega():
-    li = ''.join(f'<li><a href="/makineler?k={k["slug"]}"><img src="{FY}k-{KAT_FOTO[k["slug"]][0]}.webp" alt="" width="56" height="56" loading="lazy"><span><b>{e(k["ad"])}</b><small>{len(km(k["slug"]))} model · {e(aralik(km(k["slug"])))}</small></span></a></li>' for k in KAT)
-    return f'<div class="plMega" id="plMega"><ul>{li}</ul><a class="plMega-t" href="/makineler">Tüm makineler {ik(I_SAG)}</a></div>'
+    def li(k): return (f'<li><a href="/makineler?k={k["slug"]}"><img src="{FY}k-{KAT_FOTO[k["slug"]][0]}.webp" alt="" width="56" height="56" loading="lazy">'
+                       f'<span><b>{e(k["ad"])}</b><small>{e(kat_alt(k))}</small></span></a></li>')
+    sut = ''.join(f'<div class="plMega-s"><p>{e(a)}</p><ul>{"".join(li(k) for k in L)}</ul></div>' for a, L in ust_gruplar())
+    return f'<div class="plMega" id="plMega"><div class="plMega-g">{sut}</div><a class="plMega-t" href="/makineler">Tüm makineler {ik(I_SAG)}</a></div>'
 
 def ust():
     return (f'<div class="plUst"><div class="plW plUst-i"><span>{ik(I_SAAT)}{SAAT}</span><a href="mailto:{EPOSTA}">{ik(I_MAIL)}{EPOSTA}</a><a href="{TEL_L}">{ik(I_TEL)}{TEL}</a></div></div>'
@@ -94,7 +97,7 @@ def ust():
             f'<a class="plLogo" href="/" aria-label="{AD_YER} ana sayfa">{LOGO}</a>'
             '<nav class="plNav" aria-label="Ana menü"><ul>'
             f'<li class="plNav-m"><a href="/makineler" class="plNav-mb" aria-haspopup="true" aria-expanded="false" aria-controls="plMega">Makineler{ik(I_ASAGI)}</a>{mega()}</li>'
-            '<li><a href="/#nasil">Kiralama süreci</a></li><li><a href="/#rehber">Makine seçimi</a></li><li><a href="/#sektorler">Sektörler</a></li>'
+            '<li><a href="/#nasil">Kiralama süreci</a></li><li><a href="/#rehber">Makine seçimi</a></li>'
             '<li><a href="/hakkimizda">Hakkımızda</a></li><li><a href="/iletisim">İletişim</a></li></ul></nav>'
             f'<div class="plH-a"><a class="plTel" href="{TEL_L}">{ik(I_TEL)}<span><small>Bize ulaşın</small><b>{TEL}</b></span></a>'
             f'<a class="plBtn plBtn-o plH-t" href="/teklif-al">Teklif Al</a>'
@@ -102,10 +105,9 @@ def ust():
             '</div></header>'
             '<div class="plMenu" id="plMenu" hidden><div class="plMenu-p" role="dialog" aria-modal="true" aria-label="Menü">'
             f'<div class="plMenu-u"><b>Menü</b><button type="button" class="plMenu-x" aria-label="Menüyü kapat">{ik(I_KAPAT)}</button></div>'
-            '<p class="plMenu-b">Makineler</p><ul class="plMenu-k">'
-            + ''.join(f'<li><a href="/makineler?k={k["slug"]}">{e(k["ad"])}<small>{len(km(k["slug"]))}</small></a></li>' for k in KAT)
-            + '<li><a href="/makineler">Tüm makineler</a></li></ul><p class="plMenu-b">Kurumsal</p><ul class="plMenu-k">'
-            '<li><a href="/#nasil">Kiralama süreci</a></li><li><a href="/#rehber">Makine seçimi</a></li><li><a href="/#sektorler">Sektörler</a></li><li><a href="/hakkimizda">Hakkımızda</a></li><li><a href="/iletisim">İletişim</a></li></ul>'
+            + ''.join(f'<p class="plMenu-b">{e(a)}</p><ul class="plMenu-k">' + ''.join(f'<li><a href="/makineler?k={k["slug"]}">{e(k["ad"])}<small>{e(aralik(km(k["slug"])))}</small></a></li>' for k in L) + '</ul>' for a, L in ust_gruplar())
+            + '<ul class="plMenu-k"><li><a href="/makineler"><b>Tüm makineler</b></a></li></ul><p class="plMenu-b">Kurumsal</p><ul class="plMenu-k">'
+            '<li><a href="/#nasil">Kiralama süreci</a></li><li><a href="/#rehber">Makine seçimi</a></li><li><a href="/hakkimizda">Hakkımızda</a></li><li><a href="/iletisim">İletişim</a></li></ul>'
             f'<div class="plMenu-a"><a class="plBtn plBtn-o" href="/teklif-al">Teklif Al</a><a class="plBtn plBtn-c" href="{TEL_L}">{ik(I_TEL)}Ara</a></div></div></div>')
 
 WA_METIN = '?text=' + 'Merhaba%2C%20makine%20kiralama%20i%C3%A7in%20teklif%20almak%20istiyorum.'
@@ -171,19 +173,8 @@ def sayfa(ad, baslik, aciklama, govde, yol='/', ek_head=''):
             f'<body class="pl pl-{ad}">{ust()}<main id="plAna">{govde}</main>{alt_bilgi()}<script src="{JS_YOL}" defer></script></body></html>')
 
 # ---------- ana sayfa ----------
-SEKTOR = [('insaat', 'İnşaat ve şantiye', 'Kaba ve ince inşaat, çelik ve beton yapı işleri'), ('fabrika', 'Fabrika ve endüstriyel tesis', 'Bakım, onarım ve montaj işleri'),
-          ('depo', 'Depo ve lojistik', 'Raf araları, tavan ve aydınlatma bakımı'), ('cephe', 'Cephe ve cam işleri', 'Dış cephe, cam ve mantolama uygulamaları'),
-          ('elektrik', 'Elektrik ve tesisat', 'Kablo, aydınlatma ve mekanik tesisat'), ('etkinlik', 'Etkinlik ve fuar', 'Sahne, ışık ve stant kurulumları'),
-          ('peyzaj', 'Peyzaj ve ağaç bakımı', 'Ağaç budama ve park bahçe işleri'), ('tabela', 'Reklam ve tabela', 'Tabela, pano ve dış mekân reklam montajı')]
 TURLER = [('Günlük', 'Kısa süreli ve tek seferlik işler için.'), ('Haftalık', 'Birkaç gün süren bakım ve montaj işleri için.'),
           ('Aylık', 'Uzun süren şantiye ve tesis işleri için.'), ('Proje bazlı', 'Birden fazla makine ya da belirli bir proje takvimi için.')]
-REHBER = [('İç mekân, düz zemin; dikey erişim', 'akulu-makasli-platform', 'Akülü çalışır, sessiz ve emisyonsuzdur; geniş platformda birden fazla kişi çalışabilir.'),
-          ('Dar koridor, raf arası; tek kişilik iş', 'akulu-dikey-platform', 'Kompakt gövdeyle dar alanlara girer.'),
-          ('Hafif iş, hassas zemin, standart kapıdan geçiş', 'cekilebilir-platform', 'Hafif yapısıyla elle konumlandırılır.'),
-          ('Engebeli arazi; engel üzerinden erişim', 'dizel-eklemli-platform', 'Eklemli bom engellerin üzerinden ve yana uzanır.'),
-          ('Yükseğe ve uzağa erişim', 'dizel-teleskopik-platform', 'Teleskopik bom geniş yatay erişim sağlar.'),
-          ('Sahadan sahaya sık taşıma', 'romorklu-platform', 'Araçla çekilir; stabilizer ayaklarla kurulur.'),
-          ('Çok yüksek çalışma, yol kenarı ve cephe', 'aracustu-platform', 'Kamyon şasisinde gelir; en yüksek çalışma yüksekliği bu gruptadır.')]
 def ana():
     sl = [('banner-1', 'Makaslı platform kiralama'), ('banner-2', 'Yüksekte güvenilir çözümler'), ('banner-3', 'Makaslı ve eklemli platformlar')]
     slide = ''.join(f'<li class="plSl{" on" if i == 0 else ""}" aria-roledescription="slayt" aria-label="{i + 1} / {len(sl)}"{"" if i == 0 else " aria-hidden=" + chr(34) + "true" + chr(34)}><a href="/teklif-al" tabindex="{0 if i == 0 else -1}">'
@@ -191,21 +182,20 @@ def ana():
     noktalar = ''.join(f'<button type="button" class="{"on" if i == 0 else ""}" aria-label="{i + 1}. slayt"></button>' for i in range(len(sl)))
     hmin = min(m['anahtar']['calisma'] for m in M if m['anahtar'].get('calisma')); hmax = max(m['anahtar']['calisma'] for m in M if m['anahtar'].get('calisma'))
     kat = ''.join(f'<li><a class="plKt" href="/makineler?k={k["slug"]}"><span class="plKt-g"><img src="{FY}m-{KAT_FOTO[k["slug"]][0]}-{KAT_FOTO[k["slug"]][1]}.webp" alt="{e(k["ad"])}" loading="lazy" width="640" height="480"></span>'
-                  f'<span class="plKt-i"><b>{e(k["ad"])}</b><small>{len(km(k["slug"]))} model · {e(aralik(km(k["slug"])))} çalışma yüksekliği</small><span class="plKt-o">Makineleri gör {ik(I_SAG)}</span></span></a></li>' for k in KAT)
+                  f'<span class="plKt-i"><b>{e(k["ad"])}</b><small>{e(kat_alt(k))}</small><span class="plKt-o">Makineleri gör {ik(I_SAG)}</span></span></a></li>' for k in KAT)
     adim = [(I_FORM, 'Makineyi ve süreyi belirleyin', 'Makine sayfalarındaki teknik özelliklere bakın ya da yalnız işinizi ve çalışma yüksekliğini yazın.'),
             (I_TEL, 'Teklif isteyin', 'Formu doldurun, arayın ya da WhatsApp’tan yazın. Şantiye ili, başlangıç tarihi ve süre teklif için yeterlidir.'),
             (I_TAKVIM, 'Teklifinizi alın', 'Fiyat, teslim tarihi, nakliye ve kiralama şartları teklifte yazılı olarak bildirilir.'),
             (I_KAMYON, 'Makine sahada', 'Teslim, kurulum ve iade ayrıntıları onayladığınız teklife göre planlanır.')]
     ad_ = ''.join(f'<li><span class="plAd-n">{i + 1}</span>{ik(y)}<h3>{a}</h3><p>{b}</p></li>' for i, (y, a, b) in enumerate(adim))
     tur = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in TURLER)
-    sek = ''.join(f'<li>{ik(I_SEKTOR[k])}<b>{a}</b><span>{b}</span></li>' for k, a, b in SEKTOR)
-    reh = ''.join(f'<tr><td>{e(a)}</td><td><a href="/makineler?k={k}">{e(KAD[k])}</a><small>{e(aralik(km(k)))}</small></td><td>{e(b)}</td></tr>' for a, k, b in REHBER)
+    reh = ''.join(f'<tr><td>{e(k.get("secim", ""))}</td><td><a href="/makineler?k={k["slug"]}">{e(k["ad"])}</a><small>{e(aralik(km(k["slug"])))}</small></td><td>{e(k["aciklama"])}</td></tr>' for k in KAT)
     return f'''<section class="plHero" aria-roledescription="slayt gösterisi" aria-label="Öne çıkanlar"><ul class="plSlr" id="plSlr">{slide}</ul>
 <button type="button" class="plSlr-o plSlr-p" aria-label="Önceki slayt">{ik(I_SOL_O)}</button><button type="button" class="plSlr-o plSlr-s" aria-label="Sonraki slayt">{ik(I_SAG_O)}</button><div class="plSlr-n" role="group" aria-label="Slaytlar">{noktalar}</div></section>
 <section class="plGiris"><div class="plW plGiris-i"><div><p class="plUstB">Platform ve iş makinesi kiralama</p><h1>Yüksekte çalışma için kiralık platform</h1>
 <p>Makaslı, eklemli, teleskopik, dikey, çekilebilir, römorklu ve araçüstü platformlar. Günlük, haftalık, aylık ya da proje bazlı kiralama için teklif isteyin.</p>
 <div class="plGiris-b"><a class="plBtn plBtn-o" href="/teklif-al">Teklif Al {ik(I_SAG)}</a><a class="plBtn plBtn-b" href="/makineler">Makineleri incele</a></div></div>
-<ul class="plSay"><li><b>{len(M)}</b><span>makine modeli</span></li><li><b>{len(KAT)}</b><span>makine grubu</span></li><li><b>{sayi(hmin)} – {sayi(hmax)} m</b><span>çalışma yüksekliği</span></li></ul></div></section>
+<ul class="plSay"><li><b>{sayi(hmin)} – {sayi(hmax)} m</b><span>çalışma yüksekliği</span></li><li><b>Operatörlü</b><span>ya da operatörsüz</span></li><li><b>Günlük – proje</b><span>kiralama süresi</span></li></ul></div></section>
 <section class="plB plW" id="makineler" aria-labelledby="plKatH"><div class="plB-u"><div><p class="plUstB">Makine parkı</p><h2 id="plKatH">Makine grupları</h2></div><a class="plB-l" href="/makineler">Tüm makineler {ik(I_SAG)}</a></div>
 <ul class="plKtL">{kat}</ul></section>
 <section class="plB plB-z" id="nasil" aria-labelledby="plNasilH"><div class="plW"><div class="plB-u"><div><p class="plUstB">Kiralama süreci</p><h2 id="plNasilH">Kiralama nasıl işler?</h2></div></div>
@@ -215,8 +205,7 @@ def ana():
 <div class="plIz plIz-4"><!--PL_ONE--></div></section>
 <section class="plB plB-k" id="rehber" aria-labelledby="plRehH"><div class="plW"><div class="plB-u"><div><p class="plUstB">Makine seçimi</p><h2 id="plRehH">İşinize uygun makine grubu</h2></div></div>
 <p class="plB-a">Çalışma yüksekliği, platform yüksekliğinin yaklaşık 2 m fazlasıdır: platformda duran kişinin erişebildiği yüksekliktir. Emin değilseniz teklif formuna işinizi ve yüksekliği yazmanız yeterli.</p>
-<div class="plTw"><table class="plReh"><thead><tr><th>İşin koşulu</th><th>Makine grubu</th><th>Neden</th></tr></thead><tbody>{reh}</tbody></table></div></div></section>
-<section class="plB plW" id="sektorler" aria-labelledby="plSekH"><div class="plB-u"><div><p class="plUstB">Kullanım alanları</p><h2 id="plSekH">Hizmet verilen sektörler</h2></div></div><ul class="plSek">{sek}</ul></section>
+<div class="plTw"><table class="plReh"><thead><tr><th>İşin koşulu</th><th>Makine grubu</th><th>Özellik</th></tr></thead><tbody>{reh}</tbody></table></div></div></section>
 <section class="plB plB-f" id="teklif" aria-labelledby="plHizH"><div class="plW plHiz"><div class="plHiz-m"><p class="plUstB">Hızlı teklif</p><h2 id="plHizH">Birkaç bilgiyle teklif isteyin</h2>
 <p>Makineyi, süreyi ve şantiye ilini yazın; size telefonla dönelim. Ayrıntılı bilgi vermek isterseniz <a href="/teklif-al">teklif formunu</a> kullanın.</p>
 <ul class="plIl"><li>{ik(I_TEL)}<a href="{TEL_L}">{TEL}</a></li><li>{ik(I_WA)}<a href="{WA}{WA_METIN}" rel="noopener" target="_blank">WhatsApp’tan yazın</a></li><li>{ik(I_SAAT)}<span>{SAAT}</span></li></ul></div>
@@ -237,7 +226,7 @@ def iletisim():
     return (f'<div class="plW plSy">{yol_("", "İletişim")}<div class="plSy-u"><h1>İletişim</h1><p>Kiralama teklifi, makine uygunluğu ve teknik sorularınız için bize ulaşın.</p></div>'
             f'<div class="plTk"><div><!--SAYFA-->{bil}<!--/SAYFA--></div><div class="plKut plKut-f"><h2 class="plKut-h">Teklif isteyin</h2>{form("plFormIl", "kisa")}</div></div></div>')
 def hakkimizda():
-    gr = ''.join(f'<li><a href="/makineler?k={k["slug"]}">{e(k["ad"])}</a> <small>{len(km(k["slug"]))} model</small></li>' for k in KAT)
+    gr = ''.join(f'<li><a href="/makineler?k={k["slug"]}">{e(k["ad"])}</a> <small>{e(kat_alt(k))}</small></li>' for k in KAT)
     return (f'<div class="plW plSy plMetin">{yol_("", "Hakkımızda")}<div class="plSy-u"><h1>Hakkımızda</h1></div><!--SAYFA-->'
             '<p class="plDuz">Bu metin örnektir: firmanızın kuruluşunu, hizmet bölgenizi ve çalışma biçiminizi anlatan metni panelde <b>Sayfalar › Hakkımızda</b> bölümünden yazın.</p>'
             f'<p>{AD_YER}, yüksekte çalışma gerektiren işler için platform ve iş makinesi kiralama hizmeti verir. Makine parkındaki her modelin çalışma yüksekliği, kapasite ve ölçüleri makine sayfalarında yer alır.</p>'
@@ -310,7 +299,8 @@ def veri_json():
     for m in M:
         n = len([1 for i in range(1, 5) if foto_var('m-%s-%d.webp' % (m['slug'], i))])
         L.append({k: m[k] for k in ('slug', 'ad', 'model', 'marka', 'kat', 'ozet', 'metab', 'aciklama', 'ozellik', 'anahtar')} | {'g': n})
-    return json.dumps({'kategoriler': KAT, 'makineler': L}, ensure_ascii=False, separators=(',', ':'))
+    K = [k | {'foto': 'm-%s-%d' % KAT_FOTO[k['slug']]} for k in KAT]  # kategori sayfası üst görseli
+    return json.dumps({'ust': UST, 'kategoriler': K, 'makineler': L}, ensure_ascii=False, separators=(',', ':'))
 
 def dosyalar():
     out = {}

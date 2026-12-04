@@ -2,6 +2,9 @@
 // İş Makinesi Kiralama teması (tema havuzu 'platform') bu uygulamayı gerektirir; tema etkinleşince uygulama da açılır (tema-havuz.js › gerekli).
 // Ziyaretçi: GET /api/talep (form ayarı), POST /api/talep (yalnız uygulama açıkken; aynı köken, IP ağı başına saatlik sınır, bal küpü alanı, girdi temizliği)
 // Panel:     GET|PUT /apps/rental (ayarlar), GET /rental-requests (liste + sayılar), GET|PATCH|DELETE /rental-requests/<id> { durum, panel_not }
+//            POST /rental-requests/<id>/payments { tutar, aciklama } → kartla ödeme linki (Özel tahsilat altyapısı; ref 'kiralama-<id>'),
+//            POST /rental-requests/<id>/payments/<tahsilat no>/cancel → bekleyen linki kapatır. Link e-posta/SMS ile /collections/<no>/send üzerinden gönderilir.
+//            Ödeme sağlayıcısı kodu (pos.js, odeme/) değişmez; yalnız dışa açık işlevleri çağrılır.
 // KV:        "app:kiralama" { aktif, kurulu, ozellik:{ teklif_modu, bildir, whatsapp }, sureler:{ gunluk:true… }, alanlar:{ firma:'istege'|'zorunlu'|'gizli', … },
 //                             bildirim_eposta, bildirim_tel, whatsapp, dugme }
 //            "talep:<id>" = kayıt, "talep-i:<ters zaman>:<id>" = dizin (dizin.js; en yeni önce), "talep-ip:<ağ>" = hız sınırı sayacı (1 saat)
@@ -11,6 +14,8 @@ import { ipAgi } from './canli.js';
 import { dizinEkle, dizinIdler, dizinSil } from './dizin.js';
 import { epostaOlay } from './eposta.js';
 import { smsGonder } from './sms.js';
+import { tahsilatDurum, tahsilatKapat } from './pos.js';
+import { kartHerhangiAcik, tahsilatOlusturHerhangi } from './odeme/akis.js';
 
 const KD = 'talep-i:', K = (id) => 'talep:' + id;
 export const SURE = { gunluk: 'Günlük', haftalik: 'Haftalık', aylik: 'Aylık', proje: 'Proje bazlı' };
@@ -131,6 +136,13 @@ export async function talepKaydet(req, env, j, ctx, opt = {}) {
 }
 
 // ---------- panel ----------
+const ODURUM = { bekliyor: 'Ödeme bekleniyor', odendi: 'Ödendi', kontrol: 'Kontrol ediliyor', iptal: 'Link kapatıldı', basarisiz: 'Başarısız' };
+export const tutarOku = (v) => { if (typeof v === 'number') return Math.round(v * 100) / 100; const t = String(v ?? '').trim().replace(/\s|TL|₺/gi, ''); const n = /,/.test(t) || /^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t; return /^\d+(\.\d{1,2})?$/.test(n) ? Math.round(parseFloat(n) * 100) / 100 : NaN; };
+// Talep kaydındaki ödeme linkleri + güncel durum (tahsilat kaydı bu talebe ve tutara ait değilse durum verilmez)
+async function odemeler(env, x) {
+  const L = x.odemeler || []; if (!L.length) return [];
+  return Promise.all(L.map(async (o) => { let d = null; try { d = await tahsilatDurum(env, o.id, { ref: 'kiralama-' + x.id, tutar: o.tutar }); } catch (e) {} return { ...o, durum: d || 'bilinmiyor', durum_ad: ODURUM[d] || 'Bilinmiyor' }; }));
+}
 const disa = (x) => ({ ...x, sure_ad: SURE[x.sure] || '', operator_ad: OPERATOR[x.operator] || '', durum_ad: DURUM[x.durum] || (x.durum === 'kapandi' ? 'Kaybedildi' : x.durum) });
 export async function talepPanel(req, env, p, j, opt = {}) {
   if (p === '/apps/rental') {
@@ -145,16 +157,41 @@ export async function talepPanel(req, env, p, j, opt = {}) {
     const say = {}; for (const x of L) say[x.durum] = (say[x.durum] || 0) + 1;
     return j({ data: { talepler: L, sayilar: say, durumlar: DURUM, aktif: (await kiralamaAyar(env, true)).acik } });
   }
-  const m = p.match(/^\/rental-requests\/([0-9a-f]{10,20})$/); if (!m) return j({ hata: 'bilinmeyen işlem' }, 404);
+  const m = p.match(/^\/rental-requests\/([0-9a-f]{10,20})(?:\/payments(?:\/(\d{3,9})\/(cancel))?)?$/); if (!m) return j({ hata: 'bilinmeyen işlem' }, 404);
   const x = await env.SIPARIS.get(K(m[1]), 'json'); if (!x) return j({ hata: 'Talep bulunamadı.' }, 404);
-  if (req.method === 'GET') return j({ data: disa(x) });
+  const tam = async (y) => ({ ...disa(y), odemeler: await odemeler(env, y), kart: await kartHerhangiAcik(env).catch(() => false) });
+  const kim = guvenliMetin(opt.kim, 60) || 'Panel';
+  if (p.endsWith('/payments')) {
+    if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const tutar = tutarOku(b.tutar); if (!(tutar >= 1 && tutar <= 1000000)) return j({ hata: 'Tutarı yazın (1 TL ile 1.000.000 TL arası).' }, 422);
+    if ((x.odemeler || []).length >= 20) return j({ hata: 'Bu talep için en çok 20 ödeme linki oluşturulabilir.' }, 409);
+    if (!(await kartHerhangiAcik(env))) return j({ hata: 'Kartla ödeme kapalı; önce Ayarlar › Ödeme’den sanal POS’u açın.' }, 409);
+    const ac = guvenliMetin(b.aciklama, 200) || ('Kiralama ' + x.no + (x.makine_ad ? ' · ' + x.makine_ad : ''));
+    let r; try { r = await tahsilatOlusturHerhangi(env, { tutar, aciklama: ac, ad: x.firma ? x.ad + ' (' + x.firma + ')' : x.ad, eposta: x.eposta || '', tel: x.tel || '', ref: 'kiralama-' + x.id }, new URL(req.url).origin); } catch (e) { r = { hata: 'Ödeme linki oluşturulamadı: ' + guvenliMetin(e && e.message, 160) }; }
+    if (!r || r.hata) return j({ hata: (r && r.hata) || 'Ödeme linki oluşturulamadı.' }, 409);
+    const t = new Date().toISOString();
+    x.odemeler = [...(x.odemeler || []), { id: r.id, url: r.url, tutar, aciklama: ac, t, kim }];
+    x.gecmis = [{ t, m: 'Ödeme linki oluşturuldu: ' + tutar.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL (tahsilat #' + r.id + ')', kim }, ...(x.gecmis || [])].slice(0, 50);
+    x.guncelleme = t; await env.SIPARIS.put(K(x.id), JSON.stringify(x));
+    return j({ data: await tam(x) }, 201);
+  }
+  if (m[3] === 'cancel') {
+    if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+    const o = (x.odemeler || []).find((z) => String(z.id) === m[2]); if (!o) return j({ hata: 'Bu talebe ait ödeme linki bulunamadı.' }, 404);
+    if (!(await tahsilatKapat(env, o.id, 'Kiralama talebi ' + x.no + ' panelinden kapatıldı'))) return j({ hata: 'Link ödeme beklemiyor; kapatılamadı.' }, 409);
+    const t = new Date().toISOString(); x.gecmis = [{ t, m: 'Ödeme linki kapatıldı (tahsilat #' + o.id + ')', kim }, ...(x.gecmis || [])].slice(0, 50);
+    x.guncelleme = t; await env.SIPARIS.put(K(x.id), JSON.stringify(x));
+    return j({ data: await tam(x) });
+  }
+  if (req.method === 'GET') return j({ data: await tam(x) });
   if (req.method === 'PATCH') {
     let b = {}; try { b = await req.json(); } catch (e) {}
-    const t = new Date().toISOString(), kim = guvenliMetin(opt.kim, 60) || 'Panel';
+    const t = new Date().toISOString();
     if (b.durum !== undefined) { if (!Object.hasOwn(DURUM, b.durum)) return j({ hata: 'Geçersiz durum.' }, 422); if (b.durum !== x.durum) { x.gecmis = [{ t, m: 'Durum: ' + DURUM[b.durum], kim }, ...(x.gecmis || [])].slice(0, 50); x.durum = b.durum; } }
     if (b.panel_not !== undefined) { const n = guvenliMetin(b.panel_not, 2000, true); if (n !== (x.panel_not || '')) { x.panel_not = n; x.gecmis = [{ t, m: 'Not güncellendi', kim }, ...(x.gecmis || [])].slice(0, 50); } }
     x.guncelleme = t; await env.SIPARIS.put(K(x.id), JSON.stringify(x));
-    return j({ data: disa(x) });
+    return j({ data: await tam(x) });
   }
   if (req.method === 'DELETE') { if (!opt.ana) return j({ hata: 'Talep silmek için yönetici yetkisi gerekir.' }, 403); await env.SIPARIS.delete(K(x.id)); await dizinSil(env, KD, x.id); return j({ data: { silindi: true } }); }
   return j({ hata: 'yöntem' }, 405);

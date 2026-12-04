@@ -1361,6 +1361,7 @@ label.f .uaOk{display:block;margin-top:6px;color:#067647;font-size:12.5px;font-w
 #v-kiralama-talepleri .u3Tab{margin-bottom:14px}.klUy{padding:14px 16px;margin-bottom:12px;background:#fff7e6;border-color:#f5d48a;font-size:14px}
 .klTb{width:100%;border-collapse:collapse;font-size:14px}.klTb th{text-align:left;color:#64748b;font-weight:600;padding:7px 12px 7px 0;width:38%;vertical-align:top}.klTb td{padding:7px 0;vertical-align:top;overflow-wrap:anywhere}
 .klNot{white-space:pre-wrap;background:#f8fafc;border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:14px}.klGc{list-style:none;margin:0;padding:0;display:grid;gap:10px}.klGc li{display:grid;gap:2px;font-size:14px}.klGc small{color:#64748b}
+.klOdF{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}.klOdL{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.klOd{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.klOdU{display:flex;align-items:center;justify-content:space-between;gap:8px}.klOdU b{font-size:16px}.klOd small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}.klOdB{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.klOdB .btn{min-height:34px;padding:0 10px;font-size:13px}.klOdK{color:#b42318}.klOdT{margin:12px 0 0;font-size:14px}@media(max-width:600px){.klOdF{grid-template-columns:1fr}}
 .klSu{display:flex;gap:6px 18px;flex-wrap:wrap}.klSu .kCb{margin:0}.klAl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#v-kiralama-talepleri .fqT td:nth-child(5) a{white-space:nowrap}
 .klSilB{color:#b42318}
 @media(max-width:720px){.klAl{grid-template-columns:minmax(0,1fr)}}
@@ -8649,6 +8650,39 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
     yer().querySelectorAll('tr[data-id]').forEach((r) => { const ac = () => { location.hash = '#kiralama-talepleri/' + r.dataset.id; }; r.onclick = (ev) => { if (!ev.target.closest('[data-dur]')) ac(); }; r.onkeydown = (ev) => { if (ev.key === 'Enter') ac(); }; });
   };
 
+  // ---------- ödeme al (Özel tahsilat altyapısı: kartla ödeme linki; tutar serbest) ----------
+  const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const OR = { bekliyor: 'h', odendi: 'k', kontrol: 'y', iptal: 'r', basarisiz: 'r' };
+  const odemeKart = (x) => {
+    const O = x.odemeler || [], top = O.filter((o) => o.durum === 'odendi').reduce((s, o) => s + (+o.tutar || 0), 0);
+    const satir = (o) => `<li class="klOd" data-od="${e(o.id)}"><div class="klOdU"><b>${e(tl(o.tutar))}</b><span class="fqR ${OR[o.durum] || ''}">${e(o.durum_ad || o.durum)}</span></div>
+      <small>${e(o.aciklama || '')} · #${e(o.id)} · ${e(tar(o.t))}</small>
+      ${o.durum === 'bekliyor' ? `<div class="klOdB"><button type="button" class="btn" data-oa="kopya">Linki kopyala</button>${x.eposta ? '<button type="button" class="btn" data-oa="eposta">E-postayla gönder</button>' : ''}<button type="button" class="btn" data-oa="sms">SMS ile gönder</button><a class="btn" data-oa="wa" target="_blank" rel="noopener" href="https://wa.me/${e(String(x.tel || '').replace(/\D/g, '').replace(/^0/, '90'))}?text=${encodeURIComponent('Kiralama ödemeniz (' + tl(o.tutar) + ') için güvenli ödeme bağlantısı: ' + o.url)}">WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${e(o.url)}">Kartla şimdi öde</a><button type="button" class="btn klOdK" data-oa="kapat">Linki kapat</button></div>` : ''}</li>`;
+    return `<div class="card klOdC"><h3>Ödeme al</h3>${x.kart === false ? '<p class="klUy" style="margin:0 0 12px">Kartla ödeme kapalı. Link oluşturmak için önce <a href="#ayarlar">Ayarlar › Ödeme</a>’den sanal POS’u açın.</p>' : ''}
+  <p class="kN" style="margin:-4px 0 12px">İstediğiniz tutarda kartla ödeme linki oluşturun; müşteriye e-posta, SMS ya da WhatsApp ile gönderin veya telefonda kart bilgisini alıp <b>Kartla şimdi öde</b> ile bankanın güvenli sayfasında girin. Kapora ve kalan tutar için ayrı linkler oluşturabilirsiniz.</p>
+  <div class="klOdF"><label class="f">Tutar (TL)<input class="kIn" id="klOt" inputmode="decimal" placeholder="ör. 12.500" autocomplete="off"></label><label class="f">Açıklama <small>(müşteri görür)</small><input class="kIn" id="klOa" maxlength="200" placeholder="${e('Kiralama ' + x.no + (x.makine_ad ? ' · ' + x.makine_ad : ''))}"></label></div>
+  <div class="fqAyD"><button type="button" class="btn pri" id="klOy">Ödeme linki oluştur</button><span class="fqM" id="klOm" role="status"></span></div>
+  ${O.length ? `<ul class="klOdL">${O.slice().reverse().map(satir).join('')}</ul>${top ? `<p class="klOdT">Alınan ödeme: <b>${e(tl(top))}</b></p>` : ''}` : ''}</div>`;
+  };
+  const odemeBagla = (x) => {
+    const m = (t, h) => { const k = yer().querySelector('#klOm'); if (k) { k.textContent = t; k.className = 'fqM' + (h ? ' h' : ' o'); } };
+    const yenile = (y, msj) => { const i = L.findIndex((z) => z.id === y.id); if (i >= 0) L[i] = y; detayCiz(y); if (msj) m(msj); };
+    const b = yer().querySelector('#klOy');
+    if (b) b.onclick = async () => { const t = yer().querySelector('#klOt').value.trim(); if (!t) { m('Tutarı yazın.', 1); yer().querySelector('#klOt').focus(); return; } b.disabled = true; m('');
+      try { const y = await sipApi('/rental-requests/' + encodeURIComponent(x.id) + '/payments', 'POST', { tutar: t, aciklama: yer().querySelector('#klOa').value }); yenile(y, 'Ödeme linki oluşturuldu'); } catch (z) { b.disabled = false; m(z.message, 1); } };
+    yer().querySelectorAll('.klOd [data-oa]').forEach((d) => { d.onclick = async (ev) => {
+      const li = d.closest('[data-od]'), id = li.dataset.od, o = (x.odemeler || []).find((z) => String(z.id) === id), a = d.dataset.oa; if (!o || a === 'wa') return;
+      ev.preventDefault();
+      if (a === 'kopya') { try { await navigator.clipboard.writeText(o.url); d.textContent = 'Kopyalandı'; } catch (z) { d.textContent = 'Kopyalanamadı'; } setTimeout(() => { d.textContent = 'Linki kopyala'; }, 2000); return; }
+      if (a === 'kapat' && d.dataset.o !== '1') { d.dataset.o = '1'; d.textContent = 'Kapatmak için tekrar dokunun'; return; }
+      d.disabled = true;
+      try {
+        if (a === 'kapat') { const y = await sipApi('/rental-requests/' + encodeURIComponent(x.id) + '/payments/' + encodeURIComponent(id) + '/cancel', 'POST', {}); yenile(y, 'Link kapatıldı'); return; }
+        await sipApi('/collections/' + encodeURIComponent(id) + '/send', 'POST', { gonder: a }); d.textContent = a === 'sms' ? 'SMS gönderildi' : 'E-posta gönderildi';
+      } catch (z) { d.disabled = false; m(z.message, 1); }
+    }; });
+  };
+
   // ---------- detay ----------
   const detayCiz = (x) => {
     const sat = (a, b) => (b ? `<tr><th>${e(a)}</th><td>${e(b)}</td></tr>` : '');
@@ -8657,7 +8691,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
 <div class="fqIz"><div><div class="card"><h3>Talep</h3><table class="klTb">${sat('Ürün', x.makine_ad)}${sat('Süre', x.sure_ad)}${sat('Başlangıç', x.baslangic ? gun(x.baslangic) : '')}${sat('Teslim yeri', [x.il, x.ilce].filter(Boolean).join(' / '))}${sat('Operatör', x.operator_ad)}</table>${x.not ? `<p class="klNot">${e(x.not)}</p>` : ''}</div>
  <div class="card"><h3>Müşteri</h3><table class="klTb">${sat('Ad soyad', x.ad)}${sat('Firma', x.firma)}${sat('Telefon', x.tel)}${sat('E-posta', x.eposta)}</table>
   <div class="fqDA"><a class="btn pri" href="tel:${e(telH)}">Ara</a><a class="btn" href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">WhatsApp</a>${x.eposta ? `<a class="btn" href="mailto:${e(x.eposta)}?subject=${encodeURIComponent('Teklif talebiniz ' + x.no)}">E-posta</a>` : ''}</div>
-  <p class="kN" style="margin:12px 0 0">KVKK onayı: ${e(tar((x.kvkk || {}).t))}</p></div></div>
+  <p class="kN" style="margin:12px 0 0">KVKK onayı: ${e(tar((x.kvkk || {}).t))}</p></div>${odemeKart(x)}</div>
  <div><div class="card"><h3>Durum</h3><label class="f">Durum<select class="kIn" id="klDu">${Object.entries(DUR).map(([k, a]) => `<option value="${e(k)}"${(x.durum === k || (x.durum === 'kapandi' && k === 'kaybedildi')) ? ' selected' : ''}>${e(a)}</option>`).join('')}</select></label>
   <label class="f">Personel notu <small>(yalnız panelde görünür)</small><textarea class="kIn" id="klNo" rows="4" maxlength="2000">${e(x.panel_not || '')}</textarea></label>
   <div class="fqAyD"><button type="button" class="btn pri" id="klKy">Kaydet</button><span class="fqM" id="klKm" role="status"></span></div></div>
@@ -8665,6 +8699,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
   <button type="button" class="btn klSilB" id="klSil">Talebi sil</button></div></div>`;
     const m = (t, h) => { const k = yer().querySelector('#klKm'); k.textContent = t; k.className = 'fqM' + (h ? ' h' : ' o'); };
     yer().querySelector('#klKy').onclick = async (ev) => { const b = ev.target; b.disabled = true; try { const y = await sipApi('/rental-requests/' + encodeURIComponent(x.id), 'PATCH', { durum: yer().querySelector('#klDu').value, panel_not: yer().querySelector('#klNo').value }); const i = L.findIndex((z) => z.id === y.id); if (i >= 0) L[i] = y; SAY = {}; L.forEach((z) => { SAY[z.durum] = (SAY[z.durum] || 0) + 1; }); nb(); detayCiz(y); const k = yer().querySelector('#klKm'); if (k) { k.textContent = 'Kaydedildi'; k.className = 'fqM o'; } } catch (z) { b.disabled = false; m(z.message, 1); } };
+    odemeBagla(x);
     const sil = yer().querySelector('#klSil'); sil.onclick = async () => { if (sil.dataset.o !== '1') { sil.dataset.o = '1'; sil.textContent = 'Silmek için tekrar dokunun'; return; } try { await sipApi('/rental-requests/' + encodeURIComponent(x.id), 'DELETE'); L = L.filter((z) => z.id !== x.id); location.hash = '#kiralama-talepleri'; } catch (z) { sil.textContent = z.message; } };
   };
 
@@ -8695,7 +8730,7 @@ window.guvUrl = (u) => { u = String(u || '').trim(); return /^https?:\/\//i.test
     try {
       if (alt === 'ayarlar') { AY = await sipApi('/apps/rental'); ayarCiz(AY); return; }
       await listeAl();
-      if (alt) { const x = L.find((z) => z.id === alt) || (await sipApi('/rental-requests/' + encodeURIComponent(alt))); detayCiz(x); } else listeCiz();
+      if (alt) { const x = await sipApi('/rental-requests/' + encodeURIComponent(alt)); detayCiz(x); } else listeCiz();
     } catch (z) { yer().innerHTML = hataK(z.message); const b = yer().querySelector('[data-yeniden]'); if (b) b.onclick = bak; }
   };
   addEventListener('hashchange', bak); bak();

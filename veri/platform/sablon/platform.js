@@ -53,7 +53,7 @@
         if (ok && F.e) ok = en === F.e;
         k.hidden = !ok; if (ok) n++;
       });
-      if (sn) sn.textContent = n + ' makine listeleniyor';
+      if (sn) sn.textContent = n ? 'Liste güncellendi' : 'Bu filtrelere uyan makine yok';
       var bos = $('#plBos'); if (bos) bos.hidden = n > 0;
     };
     $$('[data-fh],[data-fe]').forEach(function (b) {
@@ -71,6 +71,16 @@
   if (ana) $$('.plGal-k button').forEach(function (b) {
     b.addEventListener('click', function () { ana.src = b.getAttribute('data-src'); ana.alt = b.getAttribute('data-alt') || ana.alt; $$('.plGal-k button').forEach(function (x) { x.setAttribute('aria-current', x === b ? 'true' : 'false'); }); });
   });
+
+  // ---------- makine sayfası bölüm gezinmesi: görünen bölüm işaretlenir ----------
+  var mkn = $$('.plMkN a');
+  if (mkn.length && 'IntersectionObserver' in window) {
+    var hedef = mkn.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    var io = new IntersectionObserver(function (E) {
+      E.forEach(function (e) { if (!e.isIntersecting) return; var id = e.target.id; mkn.forEach(function (a) { var on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    hedef.forEach(function (h) { io.observe(h); });
+  }
 
   // ---------- teklif formu ----------
   var bugun = function () { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };

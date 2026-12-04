@@ -119,3 +119,33 @@ test('mağaza betiği: sözdizimi geçerli ve kaçışlama kullanıyor', () => {
   assert.doesNotThrow(() => new Function(KIRALAMA_JS));
   assert.match(KIRALAMA_JS, /es\(r\.no\)/); assert.match(KIRALAMA_JS, /\/api\/talep/);
 });
+
+test('panel: talep için istenen tutarda ödeme linki; POS kapalıysa 409, kapatma ve durum', async () => {
+  const env = { ...ortam(ACIK), API_ANAHTARI: 'test-anahtari-0123456789' };
+  const pr = (p, m = 'GET', b) => new Request('https://ornek.test/api/v1' + p, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined });
+  await talepKaydet(istek(gecerli), env, j, null, opt);
+  const id = (await (await talepPanel(pr('/rental-requests'), env, '/rental-requests', j)).json()).data.talepler[0].id, yol = '/rental-requests/' + id;
+  // kartla ödeme kapalı: link oluşmaz
+  let r = await talepPanel(pr(yol + '/payments', 'POST', { tutar: '12.500' }), env, yol + '/payments', j); assert.equal(r.status, 409);
+  assert.equal((await (await talepPanel(pr(yol), env, yol, j)).json()).data.kart, false);
+  env.SIPARIS.M.set('ayar:pos', JSON.stringify({ aktif: true, mbr: '5', isyeri: '1', kullanici: 'k', sifre: 's', anahtar: 'a' }));
+  r = await talepPanel(pr(yol + '/payments', 'POST', { tutar: 'abc' }), env, yol + '/payments', j); assert.equal(r.status, 422);
+  r = await talepPanel(pr(yol + '/payments', 'POST', { tutar: '12.500', aciklama: 'Kapora <b>' }), env, yol + '/payments', j, { kim: 'Personel' });
+  assert.equal(r.status, 201); let x = (await r.json()).data;
+  assert.equal(x.odemeler.length, 1); const o = x.odemeler[0];
+  assert.equal(o.tutar, 12500); assert.equal(o.durum, 'bekliyor'); assert.match(o.url, /^https:\/\/ornek\.test\/tahsil\/\d+\/[a-f0-9]{24}$/); assert.ok(!/[<>]/.test(o.aciklama));
+  const th = JSON.parse(env.SIPARIS.M.get('tahsilat:' + o.id)); assert.equal(th.ref, 'kiralama-' + id); assert.equal(th.tutar, 12500); assert.equal(th.tel, gecerli.tel);
+  // ikinci link (kalan tutar) ayrı kayıt
+  x = (await (await talepPanel(pr(yol + '/payments', 'POST', { tutar: 2000.5 }), env, yol + '/payments', j)).json()).data; assert.equal(x.odemeler.length, 2);
+  // başka talebin tahsilat no'su kapatılamaz; kendi linki kapatılır, ikinci kez kapatılamaz
+  assert.equal((await talepPanel(pr(yol + '/payments/9999999/cancel', 'POST', {}), env, yol + '/payments/9999999/cancel', j)).status, 404);
+  const ky = yol + '/payments/' + o.id + '/cancel';
+  x = (await (await talepPanel(pr(ky, 'POST', {}), env, ky, j)).json()).data; assert.equal(x.odemeler[0].durum, 'iptal');
+  assert.equal((await talepPanel(pr(ky, 'POST', {}), env, ky, j)).status, 409);
+  // ödenen kayıt "Ödendi" görünür; tutar ya da ref uyuşmazsa durum verilmez
+  const k2 = 'tahsilat:' + x.odemeler[1].id, t2 = JSON.parse(env.SIPARIS.M.get(k2)); env.SIPARIS.M.set(k2, JSON.stringify({ ...t2, durum: 'odendi' }));
+  x = (await (await talepPanel(pr(yol), env, yol, j)).json()).data; assert.equal(x.odemeler[1].durum, 'odendi');
+  env.SIPARIS.M.set(k2, JSON.stringify({ ...t2, durum: 'odendi', ref: 'baska' }));
+  x = (await (await talepPanel(pr(yol), env, yol, j)).json()).data; assert.equal(x.odemeler[1].durum, 'bilinmiyor');
+  assert.ok(x.gecmis.some((g) => /Ödeme linki oluşturuldu/.test(g.m)));
+});
