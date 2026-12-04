@@ -70,10 +70,11 @@ def gorseller(out):
         if not re.fullmatch(r'[a-z0-9-]{2,60}', k or ''): continue
         p = _fdosya(k)
         if not p: continue
-        en = 1600 if k.startswith('hero') else 1000 if k.startswith(('koleksiyon', 'blog')) else 800  # Worker paketine gömülür: boyut sınırlı
+        # Worker paketine gömülür; TE paketi 10 MB gzip sınırında (market + giyim birlikte), bu yüzden boyut ve kalite sınırlı
+        en = 1280 if k.startswith('hero') else 720 if k.startswith('blog') else 640 if k.startswith('koleksiyon') else 560
         im = Image.open(p).convert('RGB')
         if max(im.size) > en: im.thumbnail((en, en), Image.LANCZOS)
-        bb = io.BytesIO(); im.save(bb, 'WEBP', quality=72, method=6); veri = bb.getvalue()
+        bb = io.BytesIO(); im.save(bb, 'WEBP', quality=60, method=6); veri = bb.getvalue()
         if p.endswith('.webp') and os.path.getsize(p) < len(veri) and max(Image.open(p).size) <= en: veri = open(p, 'rb').read()
         out['/tohumexpress-foto/gy-' + k + '.webp'] = ['image/webp', 1, base64.b64encode(veri).decode()]
 
@@ -269,15 +270,15 @@ def _iht(ad):
 def ub_veri():
     return {'t': [{'k': a['slug'], 'ad': a['ad'], 'tam': a['ad'], 'kisa': a['kisa'], 'f': foto(a['foto']), 'l': KLINK(a), 'a': [[b['ad'], KLINK(a, b), _iht(b['ad'])] for b in a['alt']]} for a in AGAC],
             'i': [[k, ad] for k, ad, _ in IHT], 'p': ['elbise', 'mom jean', 'kaban', 'triko', 'sneaker', 'gömlek']}
+def _ub_js():
+    js = _oku(PS_SAB, 'menu.js')
+    for a, b in UB_METIN: js = js.replace(a, b)
+    return js
 def urun_bul(h, f):
     h = re.sub(r'<div class="mmenu" id="mMenu".*?<!-- /mMenu -->', '', h, count=1, flags=re.S)
-    css = _oku(PS_SAB, 'menu.css'); js = _oku(PS_SAB, 'menu.js')
-    for a, b in UB_METIN: js = js.replace(a, b)
-    ub = '<style id="gyUbStil">' + css + '</style>'  # tema katmanından önce: giyim.css Ürün Bul görünümünü ezebilsin
-    h = h.replace('<style id="gyStil">', ub + '<style id="gyStil">', 1) if '<style id="gyStil">' in h else h.replace('</head>', ub + '</head>', 1)
     fab = '' if f in ('sepet', 'odeme', 'urun') else ('<button type="button" class="psub-fab" data-psub aria-haspopup="dialog" aria-label="Ürün Bul: bölüm ve ürün türüne göre seçin">' + svg(IK['bul'], sw='1.8') + '<span>Ürün Bul</span></button>')
     i = h.rfind('</body>')
-    return h[:i] + fab + '<script>window.PSM=' + json.dumps(ub_veri(), ensure_ascii=False).replace('</', '<\\/') + ';</script><script>' + js + '</script>' + h[i:]
+    return h[:i] + fab + '<script>window.PSM=' + json.dumps(ub_veri(), ensure_ascii=False).replace('</', '<\\/') + ';</script>' + h[i:]
 
 # ---------- istemci betiği: Moda ve Beden uygulamasından bedenOner ve bakım simgeleri, ortak ürün gövdesi ----------
 def _moda_parcalar():
@@ -289,10 +290,17 @@ def _moda_parcalar():
 BEDEN_ONER, BAKIM_JS, BAKIM_IKON = _moda_parcalar()
 URUN_JS = re.sub(r'^export ', '', _oku(SRC, 'giyim-urun.js'), flags=re.M)
 GY = {'kat': [{'k': a['slug'], 'ad': a['ad'], 'kisa': a['kisa'], 'alt': [{'ad': b['ad']} for b in a['alt']]} for a in AGAC], 'renk': VERI.RENK}
+# Ortak stil ve betik her sayfaya gömülmez, tek dosya olarak sunulur (Worker paketi 10 MB gzip sınırı; tarayıcı önbelleği).
+# Sıra korunur: Ürün Bul stili tema katmanından önce; Ürün Bul betiği (PSM satır içi) → ürün gövdesi → beden önerisi → giyim.js.
+import hashlib as _hl
+GY_CSS = TEMA_RENK._css(_oku(PS_SAB, 'menu.css') + '\n' + _oku(SAB, 'giyim.css'), TEMA_RENK._hazirla('giyim'))
+GY_JS = _ub_js() + '\n;' + URUN_JS + '\n' + BEDEN_ONER + BAKIM_IKON + '\n;' + _oku(SAB, 'giyim.js')
+CSS_YOL = '/tohumexpress-foto/gy-stil-' + _hl.sha1(GY_CSS.encode()).hexdigest()[:10] + '.css'
+JS_YOL = '/tohumexpress-foto/gy-betik-' + _hl.sha1(GY_JS.encode()).hexdigest()[:10] + '.js'
 def betik():
     return ('<script>window.GY=' + json.dumps(GY, ensure_ascii=False).replace('</', '<\\/') + ';window.GY.bakim=' + BAKIM_JS + ';window.GY.kombin=window.GY_KOMBIN||[];</script>'
-            '<script>' + URUN_JS + '\n' + BEDEN_ONER + BAKIM_IKON + '</script><script>' + _oku(SAB, 'giyim.js') + '</script>')
-CSS = lambda: '<style id="gyStil">' + _oku(SAB, 'giyim.css') + '</style>'
+            '<script src="' + JS_YOL + '"></script>')
+CSS = lambda: '<link rel="stylesheet" id="gyStil" href="' + CSS_YOL + '">'
 
 # ---------- sayfa dönüşümü ----------
 FONT = 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600'
@@ -391,6 +399,8 @@ def dosyalar():
         elif yol.startswith('/tv-') or yol.startswith('/tohumexpress-foto/gy-'):
             out[yol] = v
     L, TB = demo_urunler()
+    out[CSS_YOL] = ['text/css; charset=utf-8', 0, GY_CSS]
+    out[JS_YOL] = ['application/javascript; charset=utf-8', 0, GY_JS]
     out[ON + '/ornek-urunler.json'] = ['application/json; charset=utf-8', 0, json.dumps({'urunler': L, 'tablolar': TB, 'kombin': [{'id': k['id'], 'ad': k['ad'], 'metin': k['metin'], 'f': foto(k['foto']), 'slugs': k['slugs']} for k in VERI.KOMBIN]}, ensure_ascii=False, separators=(',', ':'))]
     out[ON + '/blog-demo.json'] = ['application/json; charset=utf-8', 0, _oku(SAB, 'blog-demo.json')]
     return out
