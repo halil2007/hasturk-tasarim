@@ -401,8 +401,13 @@ async function isle(req, env, ctx) {
     const f = (TS && TS.f) || F[p];
     const foto = p.startsWith('/tohumexpress-foto/') || /^\/tv-[a-f0-9]{12}\.js$/.test(p); // ortak veri dosyası adı içeriğe göre değişir: uzun önbellek
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
+    if (!f && foto && env.ASSETS && req.method === 'GET') { const r = await env.ASSETS.fetch(new Request(url.origin + p)); if (r.ok) return new Response(r.body, { headers: { ...h, 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } }); } // F'de olmayan görsel: Static Assets'te varsa oradan
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
     if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') return urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] });
+    if (f[1] === 2) { // tema demosu görseli: içerik Workers Static Assets'te (yayın betiği assets/); başlıklar F'deki görsellerle aynı
+      const r = env.ASSETS ? await env.ASSETS.fetch(new Request(url.origin + p)) : null;
+      return r && r.ok ? new Response(r.body, { headers: { ...h, 'Content-Type': f[0] } }) : bulunamadi();
+    }
     if (f[1]) return new Response(bin(f[2]), { headers: { ...h, 'Content-Type': f[0] } });
     let govde = f[2];
     if (p === '/tohumexpress-blog.html' && TS && TS.ns === 'petshop' && TS.f) govde = psBlogListe(govde, await psBlogKv(env), { origin: url.origin }); // Pet Shop teması: dergi düzeni
