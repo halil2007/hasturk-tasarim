@@ -95,7 +95,7 @@ FOTO_AD = {'Kaşe Uzun Kaban': ['urun-3', 'kat-ceket'], 'Oversize Blazer Ceket':
            'Örgü Düğmeli Hırka': ['urun-11', 'kat-triko'], 'Yüksek Bel Mom Jean': ['urun-11', 'kat-pantolon'], 'Kalın Taban Sneaker': ['urun-1', 'urun-2'],
            'Beyaz Deri Sneaker': ['urun-1', 'urun-2'], 'Deri Loafer': ['hero-3', 'kat-ayakkabi'], 'Flanel Ekose Gömlek': ['hero-3', 'kat-gomlek'],
            'Yün Karışımlı Kaban': ['urun-5', 'kat-ceket'], 'Mini Çapraz Çanta': ['urun-12', 'kat-canta'], 'Su Geçirmez Çocuk Botu': ['kat-ayakkabi', 'koleksiyon-cocuk'],
-           'Örgü Bebek Hırka': ['koleksiyon-cocuk', 'kat-triko'], 'Ribanalı Crop Tişört': ['urun-7', 'kat-tisort'], 'Pike Polo Yaka Tişört': ['kat-tisort', 'urun-7'],
+           'Örgü Bebek Hırka': ['kat-triko', 'koleksiyon-cocuk'], 'Ribanalı Crop Tişört': ['urun-7', 'kat-tisort'], 'Pike Polo Yaka Tişört': ['kat-tisort', 'urun-7'],
            'Çiçek Desenli Maxi Elbise': ['koleksiyon-kadin', 'kat-elbise'], 'Yarım Fermuarlı Triko': ['urun-10', 'kat-triko']}
 KOL_KAT = {'kadin': 'koleksiyon-kadin', 'erkek': 'koleksiyon-erkek', 'cocuk': 'koleksiyon-cocuk', 'aksesuar': 'koleksiyon-aksesuar'}
 def foto_sec(alt, i, ad='', kat=''):

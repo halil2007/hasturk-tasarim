@@ -731,3 +731,10 @@ footer .soc a { background: none; border: 1px solid var(--gy-ince); border-radiu
 }
 /* hero fotoğrafları büyütülmüş kaynaklardan: geniş ekranda yumuşaklığı hafif bir karartmayla dengele */
 @media (min-width: 1440px) { .gyHero-f::after { background: linear-gradient(to top, rgba(20,20,20,.66), rgba(20,20,20,.22) 60%); } }
+/* paylaşılan sepet/ödeme parçalarındaki sabit yeşiller tema rengine */
+.ship .st::before { background: var(--ink); -webkit-mask: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 2h13v10H1zM14 6h5l3 3v3h-8z'/%3E%3Ccircle cx='5' cy='14' r='2'/%3E%3Ccircle cx='17' cy='14' r='2'/%3E%3C/svg%3E"); mask: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 2h13v10H1zM14 6h5l3 3v3h-8z'/%3E%3Ccircle cx='5' cy='14' r='2'/%3E%3Ccircle cx='17' cy='14' r='2'/%3E%3C/svg%3E"); }
+.ship .bar { height: 3px; background: var(--line); }
+.ship .bar i { background: var(--o); }
+.ship.ok .bar i { background: var(--g); }
+#hs .tm, #hb .tm { background: var(--g-s); border-color: var(--line); color: var(--ink); }
+#hs .tm b { color: var(--ink); }
