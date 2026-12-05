@@ -481,6 +481,7 @@ def main():
     TE.kv_yukle(KV_ID, kv)  # önce görseller: yeni worker yayına çıktığında KV'de hazır olsun
     json.dump({'name': 'ilaclamapompasi', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': KV_ID}],
+               'services': [{'binding': 'BILGE', 'service': 'hasturk-arama'}],  # Bilge Bey: soru bu bağla iletilir (bkz. src/tohumexpress/bilge.js)
                'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]},
                'triggers': {'crons': ['5 6 * * *', '12 * * * *']},
                'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli', 'Gorsel']}]},

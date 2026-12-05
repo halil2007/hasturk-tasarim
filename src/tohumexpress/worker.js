@@ -44,6 +44,7 @@ import { KUR_JS } from './kur-site.js';
 import { modaPublic, modaPanel, modaStokBildir, modaAyar, MODA_TANIM } from './moda.js';
 import { MODA_JS } from './moda-site.js';
 import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
+import { bilgeVekil } from './bilge.js';
 import { uyg2Public, uyg2Panel, uyg2Durum, bayilikAcik, bayilikIcerik, adetAyar, sssAcik, sssIcerik, soruLd, tanimEkle } from './uygulama-ek.js';
 import { UYG2_JS } from './uygulama-ek-site.js';
 import { magazaApi, magazaAyar, magazaUygula } from './magaza.js';
@@ -333,6 +334,7 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);
     if (p.startsWith('/tedarikci/') && env.SIPARIS) { const r = await tedarikciSayfa(req, env, p, (no, govde, ad) => siparisApi(new Request(url.origin + '/api/v1/orders/' + no, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }), env, '/orders/' + no, BASE, json, ctx, { ad })); if (r) return r; } // dropshipping: tedarikçinin sipariş sayfası
     if (p === '/api/sayac' && env.SIPARIS) return new Response(JSON.stringify({ data: await sayacListe(env), adet: await adetListe(env), adet_ayar: await adetAyar(env) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+    if (p === '/urunbul/ak' || p === '/urunbul/ak/oy') return bilgeVekil(req, env, p, url); // Bilge Bey (bkz. bilge.js)
     if (p === '/urunbul/ozel.js') return new Response(URUNBUL_OZEL_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
     if (p === '/urunbul/onizleme') return new Response(urunbulOnizleme(url), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
     if (p === '/urunbul/onizleme/menu.json' || p === '/urunbul/onizleme/products.json') { const q = p.replace('/onizleme', ''); return urunbulYanit(env, q, F[q] && F[q][2], {}, { taslak: true, urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] }); }

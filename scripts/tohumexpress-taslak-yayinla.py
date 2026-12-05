@@ -234,6 +234,11 @@ def dosyalar():
         for f in sorted(os.listdir(ub)):
             ext = os.path.splitext(f)[1]
             if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, ikas_cevir(open(os.path.join(ub, f), encoding='utf-8').read())]
+        # Bilge Bey maskot görselleri (Ürün Bul'da Bilge Bey açıldığında; kaynak public/akbilge, değiştirilmeden)
+        ak = os.path.join(KOK, 'public', 'akbilge')
+        if os.path.isdir(ak):
+            for f in sorted(os.listdir(ak)):
+                if f.endswith('.webp'): out['/urunbul/akbilge/' + f] = [TUR['.webp'], 1, base64.b64encode(open(os.path.join(ak, f), 'rb').read()).decode()]
     menu_logo(out)
     ortak_veri(out)
     return out
@@ -1007,6 +1012,7 @@ def main():
     kv_yukle('bbb7fc66714d485d868ba1fcfde25a30', kv)  # önce görseller: yeni worker yayına çıktığında KV'de hazır olsun
     json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}],
+               'services': [{'binding': 'BILGE', 'service': 'hasturk-arama'}],  # Bilge Bey: soru bu bağla iletilir (bkz. src/tohumexpress/bilge.js)
                'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]}, 'triggers': {'crons': ['5 6 * * *', '12 * * * *']},
                'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}, {'tag': 'v2', 'new_sqlite_classes': ['Gorsel']}]},
               open(os.path.join(d, 'wrangler.json'), 'w'))
