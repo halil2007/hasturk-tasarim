@@ -109,10 +109,13 @@ export function ayarTemizle(v, eski) {
 // alınanlar (items[].x başına) ve çok satanlar; gerisi temel dosyadaki gibi.
 export const xBirlestir = (it, L0) => { const L = (L0 || []).filter((z) => z[0] !== it.s).slice(0, 6); if (!L.length) return it;
   const ilk = L.map((z) => z[0]); return { ...it, x: [...ilk, ...(it.x || []).filter((s) => !ilk.includes(s))].slice(0, 8), xn: L.map((z) => z[1]) }; };
+// Eğilim: bu sitenin çok satan/yükselenleri önde, temel dosyadakiler (HasTürk Gübre siparişleri) arkada
+export const trendBirlestir = (t0, veri) => { const t = { ...(t0 || {}) }; if (!veri) return t0;
+  for (const k of ['best', 'rising']) if (Array.isArray(veri[k]) && veri[k].length) t[k] = [...new Set([...veri[k], ...(t[k] || [])])].slice(0, k === 'best' ? 16 : 10); return t; };
 export function uygula(base, A, veri, tur, urunlerBase) {
   if (!A) {
     if (!veri) return base;
-    const out = { ...base, config: { ...(base.config || {}) } };
+    const out = { ...base, config: { ...(base.config || {}) }, trend: trendBirlestir(base.trend, veri) };
     if (veri.x && tur === 'products' && Array.isArray(base.items)) out.items = base.items.map((it) => (veri.x[it.s] ? xBirlestir(it, veri.x[it.s]) : it));
     if (Array.isArray(veri.best) && veri.best.length) out.config.bestsellers = veri.best.slice(0, 40);
     return out;
@@ -139,7 +142,7 @@ export function uygula(base, A, veri, tur, urunlerBase) {
       let y = it; if (c0 && gizliMi(c0)) { const g = gorunurAta(c0); y = { ...it, c: g ? [g] : [] }; }
       if (xMod && veri.x[it.s] && veri.x[it.s].length) y = xBirlestir(y, veri.x[it.s]); // bu sitenin siparişleri önde, ürün eşleşmeleri (temel x) arkada
       out.push(y); } return out; };
-  const out = { ...base, config: cfg, cats };
+  const out = { ...base, config: cfg, cats, ...(veri && (oz(A, 'cokSatan') || oz(A, 'capraz')) ? { trend: trendBirlestir(base.trend, veri) } : {}) };
   if (tur === 'products' && Array.isArray(base.items)) out.items = itemsYap(base.items);
   else if (urunlerBase && Array.isArray(urunlerBase.items) && Object.values(OZ).some((o) => o.gizli && o.urunGizli)) itemsYap(urunlerBase.items);
   if (silinen && silinen.size) { // sayıları düzelt
@@ -219,23 +222,41 @@ export async function urunbulHtml(env, html) {
 }
 
 // ---------------- Otomatik veri (siparişlerden) ----------------
-// Birlikte satın alınanlar (sipariş başına bir kez) ve son 90 günün çok satanları. Günlük zamanlayıcıdan ya da panelden çağrılır.
+// HasTürk Gübre'nin Ürün Bul algoritmasıyla aynı (scripts/sync.mjs > coPurchase, momentum), bu sitenin siparişlerine uygulanır:
+//  - Birlikte alınanlar: çift en az 2 farklı siparişte geçmeli; kaldıraç (lift) = birlikte ÷ tesadüfen beklenen ≥ 1
+//    (yalnız ikisi de çok sattığı için yan yana düşen çift sayılmaz); puan = birlikte sipariş × √min(kaldıraç, 6);
+//    her ürüne en fazla 4 öneri. 15'ten çok kalemli (toptan) siparişler çift üretmez.
+//  - Çok satanlar: son 90 gün, en az 2 adet, en fazla 12.
+//  - Yükselen: son 7 günün hızı ÷ önceki 3 haftanın hızı ≥ 1,5 ve son 7 günde en az 2 adet; en fazla 8.
+// Günlük zamanlayıcıdan ya da panelden çağrılır. İptal/iade, ödenmemiş kart ve ödeme bekleyen siparişler sayılmaz.
+export const CO_MIN = 2, CO_MAX = 4, CO_BASKET = 15;
+export function urunbulVeriHesapla_(siparisler, simdi = Date.now()) {
+  const D = 864e5, sepetler = [], sat = {}, s7 = {}, s28 = {}; let n = 0;
+  for (const o of siparisler) {
+    if (!o || ['iptal', 'iade'].includes(o.durum) || o.durum === 'odeme_bekleniyor' || (o.odeme === 'kart' && !o.odeme_bilgi)) continue; n++;
+    const yas = simdi - Date.parse(o.tarih || 0), S = new Set();
+    for (const x of o.kalemler || []) { const s = String(x.anahtar || '').split('~')[0].split('|')[0]; if (!s) continue; S.add(s); const a = +x.adet || 1;
+      if (yas < 90 * D) sat[s] = (sat[s] || 0) + a; if (yas < 28 * D) s28[s] = (s28[s] || 0) + a; if (yas < 7 * D) s7[s] = (s7[s] || 0) + a; }
+    if (S.size) sepetler.push(S);
+  }
+  const N = sepetler.length, tek = new Map(), cift = new Map();
+  for (const b of sepetler) { for (const s of b) tek.set(s, (tek.get(s) || 0) + 1); if (b.size < 2 || b.size > CO_BASKET) continue;
+    const A = [...b].sort(); for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const k = A[i] + '|' + A[j]; cift.set(k, (cift.get(k) || 0) + 1); } }
+  const per = {};
+  for (const [k, cnt] of cift) { if (cnt < CO_MIN) continue; const [a, b] = k.split('|'), lift = (cnt * N) / (tek.get(a) * tek.get(b)); if (lift < 1) continue;
+    const puan = cnt * Math.sqrt(Math.min(lift, 6)); for (const [x, y] of [[a, b], [b, a]]) (per[x] = per[x] || []).push([y, cnt, puan]); }
+  const x = {}; for (const [s, L] of Object.entries(per)) x[s] = L.sort((p, q) => q[2] - p[2] || (p[0] < q[0] ? -1 : 1)).slice(0, CO_MAX).map((z) => [z[0], z[1]]);
+  const best = Object.entries(sat).filter((z) => z[1] >= 2).sort((p, q) => q[1] - p[1]).slice(0, 12).map((z) => z[0]);
+  const rising = Object.keys(s7).map((s) => { const m7 = s7[s], once = Math.max(0, (s28[s] || 0) - m7), oran = (m7 / 7 + 0.3) / (once / 21 + 0.3); return [s, m7, oran]; })
+    .filter((z) => z[1] >= 2 && z[2] >= 1.5).sort((p, q) => 0.5 * q[1] * (Math.min(q[2], 4) - 1) - 0.5 * p[1] * (Math.min(p[2], 4) - 1)).slice(0, 8).map((z) => z[0]);
+  return { t: new Date(simdi).toISOString(), x, best, rising, siparis: n };
+}
 export async function urunbulVeriHesapla(env, enCok = 3000) {
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((k) => k.name)); c = r.list_complete ? null : r.cursor; } while (c && ad.length < 20000);
   ad.sort((a, b) => +b.split(':')[1] - +a.split(':')[1]);
-  const co = {}, sat = {}, simdi = Date.now(); let n = 0;
-  for (let i = 0; i < Math.min(ad.length, enCok); i += 50) {
-    const L = await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json')));
-    for (const o of L) {
-      if (!o || ['iptal', 'iade'].includes(o.durum) || o.durum === 'odeme_bekleniyor' || (o.odeme === 'kart' && !o.odeme_bilgi)) continue; n++;
-      const S = [...new Set((o.kalemler || []).map((x) => String(x.anahtar || '').split('~')[0].split('|')[0]).filter(Boolean))];
-      if (simdi - Date.parse(o.tarih || 0) < 90 * 864e5) for (const x of o.kalemler || []) { const s = String(x.anahtar || '').split('~')[0].split('|')[0]; if (s) sat[s] = (sat[s] || 0) + (+x.adet || 1); }
-      for (const a of S) for (const b of S) if (a !== b) { co[a] = co[a] || {}; co[a][b] = (co[a][b] || 0) + 1; }
-    }
-  }
-  const x = {}; for (const [a, M] of Object.entries(co)) x[a] = Object.entries(M).sort((p, q) => q[1] - p[1]).slice(0, 6);
-  const best = Object.entries(sat).sort((p, q) => q[1] - p[1]).slice(0, 12).map((z) => z[0]);
-  const v = { t: new Date().toISOString(), x, best, siparis: n };
+  const T = [];
+  for (let i = 0; i < Math.min(ad.length, enCok); i += 50) T.push(...await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json'))));
+  const v = urunbulVeriHesapla_(T);
   await env.SIPARIS.put(VERI, JSON.stringify(v)); ONB.clear(); return v;
 }
 

@@ -49,3 +49,19 @@ test('sayfa etiketi: ayar yokken de ek betik eklenir (varsayılan metinler)', as
   const kv = { get: async () => null };
   assert.equal(await urunbulHtml({ SIPARIS: kv }, H), H.replace('<!-- URUNBUL -->', '<!-- URUNBUL --><script src="/urunbul/ozel.js?v=0" defer></script>'));
 });
+
+test('sipariş algoritması (HasTürk ile aynı): en az 2 sipariş, kaldıraç ≥ 1, toptan sipariş çift üretmez; çok satan ve yükselen', async () => {
+  const { urunbulVeriHesapla_ } = await import('../../src/tohumexpress/urunbul.js');
+  const now = Date.parse('2026-12-05T12:00:00Z'), gun = (g) => new Date(now - g * 864e5).toISOString();
+  const S = (g, ...L) => ({ durum: 'yeni', odeme: 'havale', tarih: gun(g), kalemler: L.map((a) => ({ anahtar: a, adet: 1 })) });
+  const L = [S(1, 'fide', 'toprak|5 Lt'), S(2, 'fide', 'toprak|10 Lt'), S(3, 'fide', 'gubre'), S(40, 'toprak|5 Lt', 'x'), S(1, 'fide'),
+    { ...S(1, 'fide', 'gubre'), durum: 'iptal' }, S(5, ...Array.from({ length: 16 }, (_, i) => 'k' + i))];
+  const v = urunbulVeriHesapla_(L, now);
+  assert.deepEqual(v.x.fide, [['toprak', 2]]); assert.deepEqual(v.x.toprak, [['fide', 2]]);
+  assert.equal(v.x.gubre, undefined, 'tek siparişte birlikte: çift sayılmaz');
+  assert.equal(v.x.k0, undefined, 'toptan sipariş çift üretmez');
+  assert.deepEqual(v.best.slice(0, 2), ['fide', 'toprak']);
+  assert.ok(v.rising.includes('fide')); assert.equal(v.siparis, 6);
+  const o = uygula({ config: {}, cats: [], items: [], trend: { best: ['h1', 'fide'], rising: ['h2'] } }, null, v, 'products');
+  assert.deepEqual(o.trend.best.slice(0, 3), ['fide', 'toprak', 'h1']); assert.equal(o.trend.rising[o.trend.rising.length - 1], 'h2');
+});
