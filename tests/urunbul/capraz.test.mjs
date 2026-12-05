@@ -56,7 +56,8 @@ test('sipariş algoritması (HasTürk ile aynı): en az 2 sipariş, kaldıraç �
   const S = (g, ...L) => ({ durum: 'yeni', odeme: 'havale', tarih: gun(g), kalemler: L.map((a) => ({ anahtar: a, adet: 1 })) });
   const L = [S(1, 'fide', 'toprak|5 Lt'), S(2, 'fide', 'toprak|10 Lt'), S(3, 'fide', 'gubre'), S(40, 'toprak|5 Lt', 'x'), S(1, 'fide'),
     { ...S(1, 'fide', 'gubre'), durum: 'iptal' }, S(5, ...Array.from({ length: 16 }, (_, i) => 'k' + i))];
-  const v = urunbulVeriHesapla_(L, now);
+  const v = urunbulVeriHesapla_(L, now, '2026-01-01');
+  assert.equal(urunbulVeriHesapla_(L, now).siparis, 0, 'varsayılan başlangıçtan (6 Aralık 2026) önceki test siparişleri sayılmaz');
   assert.deepEqual(v.x.fide, [['toprak', 2]]); assert.deepEqual(v.x.toprak, [['fide', 2]]);
   assert.equal(v.x.gubre, undefined, 'tek siparişte birlikte: çift sayılmaz');
   assert.equal(v.x.k0, undefined, 'toptan sipariş çift üretmez');

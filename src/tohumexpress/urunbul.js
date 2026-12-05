@@ -96,7 +96,7 @@ export function ayarTemizle(v, eski) {
     kartlar: liste(o.kartlar, 8, (x) => (x && temiz(x.baslik, 60) ? { baslik: temiz(x.baslik, 60), metin: temiz(x.metin, 140), link: urlMi(x.link), gorsel: gorselMi(x.gorsel) } : null)) || [] };
   const c = v.capraz || {}; A.capraz = { mod: ['kural', 'otomatik', 'ikisi'].includes(c.mod) ? c.mod : 'ikisi', cokSatan: ['yok', 'otomatik', 'elle'].includes(c.cokSatan) ? c.cokSatan : 'otomatik',
     kurallar: liste(c.kurallar, 40, (r) => { const w = liste(r && r.when, 12, (x) => temiz(x, 80)) || [], f = liste(r && r.offer, 8, (x) => temiz(x, 160)) || []; return w.length && f.length ? { when: w, offer: f } : null; }),
-    cokSatanListe: liste(c.cokSatanListe, 40, (x) => temiz(x, 160)) || [] };
+    cokSatanListe: liste(c.cokSatanListe, 40, (x) => temiz(x, 160)) || [], baslangic: /^\d{4}-\d{2}-\d{2}$/.test(c.baslangic || '') ? c.baslangic : VERI_BASLANGIC };
   const kg = v.kargo || {}; A.kargo = { metin: temiz(kg.metin, 140), esik: kg.esik === '' || kg.esik == null ? null : Math.max(0, +String(kg.esik).replace(',', '.') || 0), tamamlaMax: kg.tamamlaMax == null || kg.tamamlaMax === '' ? null : Math.max(50, Math.min(5000, +kg.tamamlaMax || 0)) };
   const il = v.iletisim || {}; A.iletisim = { telefon: temiz(il.telefon, 30), whatsapp: String(il.whatsapp || '').replace(/\D/g, '').slice(0, 15) };
   A.metinler = {}; if (v.metinler && typeof v.metinler === 'object') for (const k of METINLER) { const y = temiz(v.metinler[k], 60); if (y && y !== k) A.metinler[k] = y; }
@@ -229,11 +229,14 @@ export async function urunbulHtml(env, html) {
 //  - Çok satanlar: son 90 gün, en az 2 adet, en fazla 12.
 //  - Yükselen: son 7 günün hızı ÷ önceki 3 haftanın hızı ≥ 1,5 ve son 7 günde en az 2 adet; en fazla 8.
 // Günlük zamanlayıcıdan ya da panelden çağrılır. İptal/iade, ödenmemiş kart ve ödeme bekleyen siparişler sayılmaz.
-export const CO_MIN = 2, CO_MAX = 4, CO_BASKET = 15;
-export function urunbulVeriHesapla_(siparisler, simdi = Date.now()) {
+// Başlangıç: bu tarihten önceki siparişler (sitenin açılışından önceki test siparişleri) sayılmaz. Panel ayarı
+// capraz.baslangic (YYYY-AA-GG) ile değiştirilir. Sonradan verilen test siparişleri iptal edilirse zaten sayılmaz.
+export const CO_MIN = 2, CO_MAX = 4, CO_BASKET = 15, VERI_BASLANGIC = '2026-12-06';
+export function urunbulVeriHesapla_(siparisler, simdi = Date.now(), baslangic = VERI_BASLANGIC) {
+  const t0 = Date.parse(String(baslangic || VERI_BASLANGIC) + 'T00:00:00+03:00') || 0;
   const D = 864e5, sepetler = [], sat = {}, s7 = {}, s28 = {}; let n = 0;
   for (const o of siparisler) {
-    if (!o || ['iptal', 'iade'].includes(o.durum) || o.durum === 'odeme_bekleniyor' || (o.odeme === 'kart' && !o.odeme_bilgi)) continue; n++;
+    if (!o || ['iptal', 'iade'].includes(o.durum) || o.durum === 'odeme_bekleniyor' || (o.odeme === 'kart' && !o.odeme_bilgi) || Date.parse(o.tarih || 0) < t0) continue; n++;
     const yas = simdi - Date.parse(o.tarih || 0), S = new Set();
     for (const x of o.kalemler || []) { const s = String(x.anahtar || '').split('~')[0].split('|')[0]; if (!s) continue; S.add(s); const a = +x.adet || 1;
       if (yas < 90 * D) sat[s] = (sat[s] || 0) + a; if (yas < 28 * D) s28[s] = (s28[s] || 0) + a; if (yas < 7 * D) s7[s] = (s7[s] || 0) + a; }
@@ -256,7 +259,8 @@ export async function urunbulVeriHesapla(env, enCok = 3000) {
   ad.sort((a, b) => +b.split(':')[1] - +a.split(':')[1]);
   const T = [];
   for (let i = 0; i < Math.min(ad.length, enCok); i += 50) T.push(...await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json'))));
-  const v = urunbulVeriHesapla_(T);
+  let A = null; try { A = await urunbulAyar(env, true); } catch (e) {}
+  const v = urunbulVeriHesapla_(T, Date.now(), A && A.capraz && A.capraz.baslangic);
   await env.SIPARIS.put(VERI, JSON.stringify(v)); ONB.clear(); return v;
 }
 
