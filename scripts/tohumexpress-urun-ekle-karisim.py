@@ -101,8 +101,12 @@ if '--kv' in sys.argv:
     if S in K:
         C['urun_id'], C['id'] = K[S].get('urun_id', C['urun_id']), K[S].get('id', C['id'])
         if not arg('--stok'): C['stok'] = K[S].get('stok', C['stok'])
+    import urllib.error
     try: KS = json.loads(E.istek('GET', '/values/kisisel-setler'))
-    except Exception: KS = []
+    except urllib.error.HTTPError as h:   # yalnız "kayıt yok" boş liste sayılır; başka hata diğer setleri silmesin
+        if h.code != 404: raise
+        KS = []
+    assert isinstance(KS, list)
     KS = [x for x in KS if x.get('id') != SET] + [SETK]
     E.istek('PUT', '/values/kisisel-setler', json.dumps(KS, ensure_ascii=False).encode()); print('KV kisisel-setler yazıldı:', SET)
     K[S] = C; E.istek('PUT', '/values/katalog', json.dumps(K, ensure_ascii=False).encode()); print('KV katalog yazıldı:', S)
