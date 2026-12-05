@@ -251,9 +251,13 @@ config = {
     'whatsapp': '905051182929',
     'pages': SAYFALAR,
     'calc': {'enabled': False},     # Kaç Litre Toprak? kapalı
-    'karisim': False,               # Toprağını Hazırla kapalı (karisim.json istenmez)
-    'karisimSekme': False,
-    'cart': {'enabled': True, 'win': False, 'direct': False, 'warm': False, 'prewarm': False},
+    # Toprağını Hazırla (Kendi Toprak Karışımını Oluştur): bileşen/fiyat listesi /urunbul/karisim.json sunucuda ürünün
+    # kişiselleştirme setinden üretilir (src/tohumexpress/karisim.js); ürün yoksa/pasifse 404 ve sihirbaz görünmez.
+    'karisim': True,
+    'karisimSekme': True,
+    # win: sihirbaz sepete window.addToCart ile ekler (köprü: seçenekler → kişiselleştirme satırı). Normal eklemeler yine
+    # window.UrunAramaSepet ile gider (widget onu önce dener), bu ayar onları değiştirmez.
+    'cart': {'enabled': True, 'win': True, 'direct': False, 'warm': False, 'prewarm': False},
     'cartUrl': '/sepet',
     'kargoTamamla': {'max': 500, 'adet': 3},   # ücretsiz kargoya az kaldıysa farkı kapatan tamamlayıcı ürünler
     'crossSell': CAPRAZ,
@@ -269,11 +273,14 @@ config = {
     'spaNav': False,
     'analytics': False,             # hasturk-arama /e olay kaydı yok
 }
-# Bilinçli olarak YOK: akbilge (Bilge Bey), tasarla (Kendin Tasarla), guides (Kullanım Rehberi), soilMatch, popup, crossSell
+# Bitki → toprak eşleştirmesi (Toprağını Hazırla ve Bilge Bey toprak önerisi): HasTürk Gübre'nin listesi aynen (aynı HG toprakları
+# bu sitede de satılıyor; widget yalnız bu sitede olan toprakları kullanır)
+config['soilMatch'] = json.load(open(K + 'public/products.json', encoding='utf-8'))['config']['soilMatch']
+# Bilinçli olarak YOK: akbilge (Bilge Bey; panelden açılır, src/tohumexpress/urunbul.js), tasarla (Kendin Tasarla), guides (Kullanım Rehberi), popup
 
 simdi = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
 products = {'v': 1, 'updated': simdi, 'config': config, 'cats': cats, 'items': urunler, 'trend': {}}
-menu = {'v': 1, 'n': len(urunler), 'config': config, 'cats': cats, 'trend': {}, 'dmp': {}}
+menu = {'v': 1, 'n': len(urunler), 'config': {k: v for k, v in config.items() if k != 'soilMatch'}, 'cats': cats, 'trend': {}, 'dmp': {}}
 
 # ---- Köprü: Ürün Bul'un sepete ekleme çağrısı → sitenin sepeteKoy / teSepet ----
 fiyat = {}
@@ -293,8 +300,10 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
   'use strict';
   var FIYAT = __FIYAT__;
   var KEY = 'teSepet';
-  function oku() { try { var l = JSON.parse(sessionStorage.getItem(KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-  function yaz(l) { try { sessionStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+  // Site sepeti kalıcıdır (localStorage teSepet; yayın betiği sayfalarda sessionStorage'ı localStorage'a çevirir)
+  function depo() { try { return window.localStorage; } catch (e) { return window.sessionStorage; } }
+  function oku() { try { var l = JSON.parse(depo().getItem(KEY) || sessionStorage.getItem(KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function yaz(l) { try { depo().setItem(KEY, JSON.stringify(l)); } catch (e) {} }
   function koy(k, n) {
     if (typeof window.sepeteKoy === 'function') { window.sepeteKoy(k, n, true); return; }
     var l = oku(), i = -1;
@@ -303,9 +312,16 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
     yaz(l);
   }
   // Sepet özeti ikas sepet nesnesi biçiminde (widget kargo çubuğu ve sayaç için bunu tanır)
+  // Kişiselleştirilmiş satır ("slug~iz"): taban fiyat + seçimlerin eki (sessionStorage teKis; ürün sayfasıyla aynı kayıt)
+  function kisOku() { try { return JSON.parse(sessionStorage.getItem('teKis') || '{}') || {}; } catch (e) { return {}; } }
+  function fiyatOf(k) {
+    if (FIYAT[k] != null) return FIYAT[k];
+    if (String(k).indexOf('~') < 0) return null;
+    var t = kisOku()[k]; return t && FIYAT[t.b] != null ? Math.round((FIYAT[t.b] + (+t.e || 0)) * 100) / 100 : null;
+  }
   function ozet() {
     var l = oku(), top = 0, sat = [];
-    l.forEach(function (x) { var f = FIYAT[x[0]]; if (f == null) return; var n = +x[1] || 0; top += f * n; sat.push({ id: x[0], variant: { id: x[0] }, variantId: x[0], quantity: n }); });
+    l.forEach(function (x) { var f = fiyatOf(x[0]); if (f == null) return; var n = +x[1] || 0, v = String(x[0]).split('~')[0]; top += f * n; sat.push({ id: x[0], variant: { id: v }, variantId: v, quantity: n, price: f, finalPrice: f }); });
     return { id: 'teSepet', orderLineItems: sat, items: sat, totalPrice: Math.round(top * 100) / 100, totalFinalPrice: Math.round(top * 100) / 100 };
   }
   // Widget sayfanın fetch'ini dinler ("sepet" geçen JSON yanıtı = sepet). Ağ isteği yapılmaz: data: adresi okunur.
@@ -327,14 +343,41 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
   }
   function ekle(vid, adet) {
     var k = String(vid || ''), n = Math.max(1, Math.min(99, parseInt(adet, 10) || 1));
-    if (!k || FIYAT[k] == null) return Promise.reject('bilinmeyen-urun');
+    if (!k || fiyatOf(k) == null) return Promise.reject('bilinmeyen-urun');
     try { koy(k, n); } catch (e) { return Promise.reject(String(e && e.message || e)); }
     bildir();
     return Promise.resolve({ anahtar: k, adet: n });
   }
   window.UrunAramaSepet = function (vid, adet) { return ekle(vid, adet); };
+  // Toprağını Hazırla sihirbazı (ikas biçimi): { variantId, quantity, options: [{ productOptionId, values: ['true'] | ['10 Litre'] | ['not'] }] }
+  // → ürün sayfasındaki kişiselleştirmeyle aynı kayıt (teKis[anahtar] = { b, e, o, secim }) ve "slug~iz" sepet satırı.
+  // Fiyat ödemede sunucuda yeniden hesaplanır; buradaki yalnız sepette gösterilen tutardır.
+  var KAR = null;
+  function karAl() { if (!KAR) KAR = fetch('/urunbul/karisim.json', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); return KAR; }
+  function karEkle(o) {
+    return karAl().then(function (d) {
+      if (!d || !d.bilesen || o.variantId !== d.varyant || FIYAT[d.varyant] == null) throw 'bilinmeyen-urun';
+      var V = {}, sec = {}, ek = 0, sat = [];
+      (o.options || []).forEach(function (x) { var v = x && x.values && x.values[0]; if (v != null && v !== '') V[String(x.productOptionId)] = String(v); });
+      d.bilesen.forEach(function (b) {
+        if (V[b.cb] !== 'true') return;
+        var r = null; b.d.forEach(function (y) { if (y[1] === V[b.ch]) r = y; });
+        if (!r) throw 'gecersiz-secim';
+        sec[b.cb] = true; sec[b.ch] = r[1]; ek += r[2]; sat.push(b.ad + ' ' + r[1]);
+      });
+      if (!sat.length) throw 'bos-karisim';
+      if (d.not && V[d.not.id]) sec[d.not.id] = V[d.not.id].slice(0, d.not.max || 250);
+      var j = JSON.stringify(sec), z = 0; for (var i = 0; i < j.length; i++) z = (z * 31 + j.charCodeAt(i)) | 0;
+      var key = d.varyant + '~' + (z >>> 0).toString(36);
+      try { var M = kisOku(); M[key] = { b: d.varyant, e: Math.round(ek * 100) / 100, o: sat.join(', ').slice(0, 300), secim: sec }; sessionStorage.setItem('teKis', JSON.stringify(M)); } catch (e) { throw 'depolama'; }
+      if (window.teKisTanimla) window.teKisTanimla();
+      return ekle(key, o.quantity);
+    });
+  }
   window.addToCart = function (o) {
     o = o || {};
+    if (o.options && o.options.length) return karEkle(o).then(function () { return { success: true, response: { data: ozet() } }; },
+      function (e) { return { success: false, response: { errorCodes: [String(e)] } }; });
     var vid = o.variantId, l0 = oku(), had = 0;
     l0.forEach(function (x) { if (x[0] === vid) had = +x[1] || 0; });
     // ikas'ta quantity satırın toplam adedidir (itemId verilmişse); yoksa eklenecek adet
@@ -346,7 +389,7 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
   try {
     var sp = Storage.prototype.setItem;
     if (!sp.__teKopru) {
-      Storage.prototype.setItem = function (k, v) { var r = sp.apply(this, arguments); try { if (k === KEY && this === window.sessionStorage) setTimeout(bildir, 0); } catch (e) {} return r; };
+      Storage.prototype.setItem = function (k, v) { var r = sp.apply(this, arguments); try { if (k === KEY && (this === window.localStorage || this === window.sessionStorage)) setTimeout(bildir, 0); } catch (e) {} return r; };
       Storage.prototype.setItem.__teKopru = true;
     }
   } catch (e) {}
