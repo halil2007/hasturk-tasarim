@@ -57,7 +57,60 @@
     bildir();
     return Promise.resolve({ anahtar: k, adet: n });
   }
-  window.UrunAramaSepet = function (vid, adet) { return ekle(vid, adet); };
+  // Widget, sepete bu kancayla eklenince yalnız kısa bir "Sepete eklendi" bildirimi gösterir (kendi öneri kartı
+  // yalnız ikas sepet deposuyla çalışır). Bu yüzden öneri kartını köprü gösterir: widget'ın kendi kartıyla aynı yer ve
+  // görünüm (.xsell), aynı veri (products.json > items[].x: bu sitenin siparişlerinde birlikte alınanlar, ürün eşleştirmesi
+  // ve HasTürk Gübre'nin siparişleri; bkz. üretici betik), stoktaki ve sepette olmayan en fazla 2 ürün, sezonu gelen bir
+  // sıra öne. Oturumda en fazla 3 kez; öneriden eklenen ürün yeni öneri açmaz. "Ekle" düğmeleri widget'ın kendi düğmesidir.
+  var UB = null, XS_SON = [];
+  function ubVeri() {
+    if (!UB) {
+      var sc = document.querySelector('script[src*="pm-search"]'), u = (sc && sc.getAttribute('data-json')) || '/urunbul/products.json';
+      UB = fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+        var S = {}; (d.items || []).forEach(function (x) { S[x.s] = x; }); var t = d.trend || {};
+        return { S: S, sez: (t.season && t.season.length ? t.season : t.rising) || [] };
+      }).catch(function () { UB = null; return null; });
+    }
+    return UB;
+  }
+  function es(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function tl(n) { return (Math.round(n * 100) / 100).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL'; }
+  function xsSay(art) { var n = 0; try { n = +sessionStorage.getItem('te-xs') || 0; if (art) sessionStorage.setItem('te-xs', n + 1); } catch (e) {} return n; }
+  function oner(slug) {
+    if (!slug || XS_SON.indexOf(slug) !== -1 || xsSay() >= 3) {
+      // Öneriden eklendi (ya da sınır doldu): eski kart kapanır, widget'ın "Sepete eklendi" bildirimi görünür
+      try { var e0 = document.getElementById('urun-arama-root').shadowRoot.querySelector('.xsell'); if (e0) e0.classList.remove('on'); } catch (e) {}
+      XS_SON = []; return;
+    }
+    ubVeri().then(function (V) {
+      var p = V && V.S[slug]; if (!p || !p.x || !p.x.length) return;
+      var ic = {}; oku().forEach(function (x) { ic[String(x[0]).split('~')[0].split('|')[0]] = 1; });
+      var L = p.x.map(function (s, i) { return { x: V.S[s], k: i - (V.sez.indexOf(s) !== -1 ? 1.5 : 0) }; })
+        .filter(function (c) { return c.x && c.x.st && c.x.s !== slug && !ic[c.x.s]; })
+        .sort(function (a, b) { return a.k - b.k; }).slice(0, 2).map(function (c) { return c.x; });
+      if (!L.length) return;
+      var h = document.getElementById('urun-arama-root'), R = h && h.shadowRoot, el = R && R.querySelector('.xsell');
+      if (!el) return;
+      xsSay(true); XS_SON = L.map(function (x) { return x.s; });
+      var pt = R.querySelector('.ptoast'), ok = pt ? pt.innerHTML : '';
+      if (pt) pt.classList.remove('on');
+      var fiy = function (x) { if (x.v && x.v.length) { var m = null; x.v.forEach(function (v) { var f = v.d != null ? v.d : v.p; if (v.st && (m == null || f < m)) m = f; }); return m == null ? '' : (x.v.length > 1 ? tl(m) + '\'den' : tl(m)); } var f = x.d != null ? x.d : x.p; return f != null ? tl(f) : ''; };
+      el.innerHTML = '<div class="xs-ok">' + (ok || '<span>Sepete eklendi</span>').replace(/<a [^>]*>[^<]*<\/a>/, '') + '<a href="/sepet">Sepete git</a>'
+        + '<button type="button" data-act="xsx" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+        + '<div class="xs-h">Yanına iyi gider</div><div class="xs-l">' + L.map(function (x) {
+          return '<div class="xs-i"><div class="im">' + (x.img ? '<img loading="lazy" decoding="async" alt="" src="' + es(x.img) + '">' : '') + '</div><div class="tx"><a data-kind="product" data-name="' + es(x.n) + '" href="/' + es(x.s) + '">' + es(x.n) + '</a>'
+            + (fiy(x) ? '<b>' + es(fiy(x)) + '</b>' : '') + '</div><button class="add" type="button" data-act="add" data-xs="1" data-v="' + es(x.id) + '" aria-label="Sepete ekle">'
+            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button></div>';
+        }).join('') + '</div>';
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      clearTimeout(oner.t); oner.t = setTimeout(function () { el.classList.remove('on'); }, 12000);
+      el.onpointerenter = function () { clearTimeout(oner.t); };
+      el.onpointerleave = function () { clearTimeout(oner.t); oner.t = setTimeout(function () { el.classList.remove('on'); }, 6000); };
+    });
+  }
+  window.UrunAramaSepet = function (vid, adet, urun) {
+    return ekle(vid, adet).then(function (r) { var s = (urun && urun.slug) || String(vid).split('|')[0]; setTimeout(function () { try { oner(s); } catch (e) {} }, 60); return r; });
+  };
   // Toprağını Hazırla sihirbazı (ikas biçimi): { variantId, quantity, options: [{ productOptionId, values: ['true'] | ['10 Litre'] | ['not'] }] }
   // → ürün sayfasındaki kişiselleştirmeyle aynı kayıt (teKis[anahtar] = { b, e, o, secim }) ve "slug~iz" sepet satırı.
   // Fiyat ödemede sunucuda yeniden hesaplanır; buradaki yalnız sepette gösterilen tutardır.

@@ -37,7 +37,8 @@ test('Ürün Bul: Bilge Bey özelliği varsayılan kapalı, yalnız açıkça a�
 test('sayfa etiketi: açıkken Bilge Bey /urunbul/ak ile bağlanır, diğer öznitelikler aynen kalır', async () => {
   const H = '<p>x</p><!-- URUNBUL --><script src="/urunbul/kopru.js"></script><script src="/urunbul/pm-search.js" async data-json="/urunbul/products.json" data-menu-json="/urunbul/menu.json" data-akfab="off" data-ak="off" data-collect="off" data-dmenu="off"></script></body>';
   const acik = await urunbulHtml({ SIPARIS: kv({ 'app:urunbul': { aktif: true, ozellik: { bilge: true } } }) }, H);
-  assert.equal(acik, H.replace(' data-akfab="off" data-ak="off"', ' data-ak="/urunbul/ak"'));
+  const ozel = (s) => s.replace('<!-- URUNBUL -->', '<!-- URUNBUL --><script src="/urunbul/ozel.js?v=0" defer></script>');
+  assert.equal(acik, ozel(H.replace(' data-akfab="off" data-ak="off"', ' data-ak="/urunbul/ak"')));
 });
 
 test('vekil: açıkken iletir, site adını yazar, numarayı değiştirir, oy da iletilir', async () => {

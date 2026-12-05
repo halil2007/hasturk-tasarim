@@ -261,6 +261,10 @@ config = {
     'cartUrl': '/sepet',
     'kargoTamamla': {'max': 500, 'adet': 3},   # ücretsiz kargoya az kaldıysa farkı kapatan tamamlayıcı ürünler
     'crossSell': CAPRAZ,
+    # Widget, öneri ürün verisinden (items[].x) gelince başlığa "Bunu alanlar bunları da aldı" yazar. Buradaki x'in çoğu
+    # ürün eşleştirmesi (sipariş verisi değil), bu yüzden başlık her zaman "Yanına iyi gider" (ek betik /urunbul/ozel.js
+    # uygular; panel › Ürün Bul › Metinler'den değiştirilebilir). Gerçek sipariş sayısı varsa ürünün altında ayrıca yazar.
+    'teUB': {'metin': {'Bunu alanlar bunları da aldı': 'Yanına iyi gider'}},
     'siteCross': False,
     'triggers': '',
     'fab': {'enabled': True, 'text': 'Ürün Bul', 'side': 'right', 'bottom': 20},
@@ -278,9 +282,33 @@ config = {
 config['soilMatch'] = json.load(open(K + 'public/products.json', encoding='utf-8'))['config']['soilMatch']
 # Bilinçli olarak YOK: akbilge (Bilge Bey; panelden açılır, src/tohumexpress/urunbul.js), tasarla (Kendin Tasarla), guides (Kullanım Rehberi), popup
 
+# ---- Ürün düzeyinde çapraz satış (items[].x) ve eğilim (trend) ----
+# 1) Ürün sayfasındaki "Birlikte iyi gider" eşleştirmesi (taslak/tohumexpress-urun.html > TAMAMLA; çilek fidesi ↔ çilek
+#    toprağı, sebze fidesi ↔ sebze toprağı, aromatik fide ↔ aromatik toprak, toprak → dikilecek fideler…), betik:
+#    scripts/tohumexpress-tamamla.mjs. 2) HasTürk Gübre'nin gerçek siparişlerinde birlikte alınanlar (public/products.json
+#    > items[].x; aynı ürünler, yalnız bu sitede olanlar). Sipariş sayısı (xn) bu sitenin siparişi olmadığı için yazılmaz.
+#    Bu sitenin kendi siparişlerinden çıkan birliktelik (panel › Ürün Bul › otomatik) sunucuda en öne eklenir
+#    (src/tohumexpress/urunbul.js > uygula). Widget ilk 2 stoktaki öneriyi gösterir; sezonu gelen bir sıra öne geçer.
+import subprocess
+TAM = json.loads(subprocess.run(['node', K + 'scripts/tohumexpress-tamamla.mjs'], capture_output=True, text=True, check=True).stdout)
+HT = json.load(open(K + 'public/products.json', encoding='utf-8'))
+HT_X = {it['s']: it.get('x') or [] for it in HT['items']}
+BIZDE = {it['s'] for it in urunler}
+for it in urunler:
+    s, L = it['s'], []
+    tam, ht = [x for x in TAM.get(s, []) if x in BIZDE], [x for x in HT_X.get(s, []) if x in BIZDE]
+    for x in tam[:3] + ht + tam[3:]:
+        if x != s and x not in L: L.append(x)
+    if L: it['x'] = L[:6]
+# Eğilim: HasTürk Gübre'nin gerçek sipariş/arama verisi (sync.mjs > trend), yalnız bu sitede olan ürünler. "Çok satan"
+# rozeti ve sezon önceliği bundan gelir; sık arananlar listesi (q) kullanılmaz (bu sitenin listesi elle).
+TR = HT.get('trend') or {}
+trend = {k: [x for x in TR.get(k, []) if x in BIZDE] for k in ('best', 'rising', 'season')}
+trend = {k: v for k, v in trend.items() if v}
+
 simdi = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-products = {'v': 1, 'updated': simdi, 'config': config, 'cats': cats, 'items': urunler, 'trend': {}}
-menu = {'v': 1, 'n': len(urunler), 'config': {k: v for k, v in config.items() if k != 'soilMatch'}, 'cats': cats, 'trend': {}, 'dmp': {}}
+products = {'v': 1, 'updated': simdi, 'config': config, 'cats': cats, 'items': urunler, 'trend': trend}
+menu = {'v': 1, 'n': len(urunler), 'config': {k: v for k, v in config.items() if k != 'soilMatch'}, 'cats': cats, 'trend': trend, 'dmp': {}}
 
 # ---- Köprü: Ürün Bul'un sepete ekleme çağrısı → sitenin sepeteKoy / teSepet ----
 fiyat = {}
@@ -348,7 +376,60 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
     bildir();
     return Promise.resolve({ anahtar: k, adet: n });
   }
-  window.UrunAramaSepet = function (vid, adet) { return ekle(vid, adet); };
+  // Widget, sepete bu kancayla eklenince yalnız kısa bir "Sepete eklendi" bildirimi gösterir (kendi öneri kartı
+  // yalnız ikas sepet deposuyla çalışır). Bu yüzden öneri kartını köprü gösterir: widget'ın kendi kartıyla aynı yer ve
+  // görünüm (.xsell), aynı veri (products.json > items[].x: bu sitenin siparişlerinde birlikte alınanlar, ürün eşleştirmesi
+  // ve HasTürk Gübre'nin siparişleri; bkz. üretici betik), stoktaki ve sepette olmayan en fazla 2 ürün, sezonu gelen bir
+  // sıra öne. Oturumda en fazla 3 kez; öneriden eklenen ürün yeni öneri açmaz. "Ekle" düğmeleri widget'ın kendi düğmesidir.
+  var UB = null, XS_SON = [];
+  function ubVeri() {
+    if (!UB) {
+      var sc = document.querySelector('script[src*="pm-search"]'), u = (sc && sc.getAttribute('data-json')) || '/urunbul/products.json';
+      UB = fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+        var S = {}; (d.items || []).forEach(function (x) { S[x.s] = x; }); var t = d.trend || {};
+        return { S: S, sez: (t.season && t.season.length ? t.season : t.rising) || [] };
+      }).catch(function () { UB = null; return null; });
+    }
+    return UB;
+  }
+  function es(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function tl(n) { return (Math.round(n * 100) / 100).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL'; }
+  function xsSay(art) { var n = 0; try { n = +sessionStorage.getItem('te-xs') || 0; if (art) sessionStorage.setItem('te-xs', n + 1); } catch (e) {} return n; }
+  function oner(slug) {
+    if (!slug || XS_SON.indexOf(slug) !== -1 || xsSay() >= 3) {
+      // Öneriden eklendi (ya da sınır doldu): eski kart kapanır, widget'ın "Sepete eklendi" bildirimi görünür
+      try { var e0 = document.getElementById('urun-arama-root').shadowRoot.querySelector('.xsell'); if (e0) e0.classList.remove('on'); } catch (e) {}
+      XS_SON = []; return;
+    }
+    ubVeri().then(function (V) {
+      var p = V && V.S[slug]; if (!p || !p.x || !p.x.length) return;
+      var ic = {}; oku().forEach(function (x) { ic[String(x[0]).split('~')[0].split('|')[0]] = 1; });
+      var L = p.x.map(function (s, i) { return { x: V.S[s], k: i - (V.sez.indexOf(s) !== -1 ? 1.5 : 0) }; })
+        .filter(function (c) { return c.x && c.x.st && c.x.s !== slug && !ic[c.x.s]; })
+        .sort(function (a, b) { return a.k - b.k; }).slice(0, 2).map(function (c) { return c.x; });
+      if (!L.length) return;
+      var h = document.getElementById('urun-arama-root'), R = h && h.shadowRoot, el = R && R.querySelector('.xsell');
+      if (!el) return;
+      xsSay(true); XS_SON = L.map(function (x) { return x.s; });
+      var pt = R.querySelector('.ptoast'), ok = pt ? pt.innerHTML : '';
+      if (pt) pt.classList.remove('on');
+      var fiy = function (x) { if (x.v && x.v.length) { var m = null; x.v.forEach(function (v) { var f = v.d != null ? v.d : v.p; if (v.st && (m == null || f < m)) m = f; }); return m == null ? '' : (x.v.length > 1 ? tl(m) + '\'den' : tl(m)); } var f = x.d != null ? x.d : x.p; return f != null ? tl(f) : ''; };
+      el.innerHTML = '<div class="xs-ok">' + (ok || '<span>Sepete eklendi</span>').replace(/<a [^>]*>[^<]*<\/a>/, '') + '<a href="/sepet">Sepete git</a>'
+        + '<button type="button" data-act="xsx" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+        + '<div class="xs-h">Yanına iyi gider</div><div class="xs-l">' + L.map(function (x) {
+          return '<div class="xs-i"><div class="im">' + (x.img ? '<img loading="lazy" decoding="async" alt="" src="' + es(x.img) + '">' : '') + '</div><div class="tx"><a data-kind="product" data-name="' + es(x.n) + '" href="/' + es(x.s) + '">' + es(x.n) + '</a>'
+            + (fiy(x) ? '<b>' + es(fiy(x)) + '</b>' : '') + '</div><button class="add" type="button" data-act="add" data-xs="1" data-v="' + es(x.id) + '" aria-label="Sepete ekle">'
+            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button></div>';
+        }).join('') + '</div>';
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      clearTimeout(oner.t); oner.t = setTimeout(function () { el.classList.remove('on'); }, 12000);
+      el.onpointerenter = function () { clearTimeout(oner.t); };
+      el.onpointerleave = function () { clearTimeout(oner.t); oner.t = setTimeout(function () { el.classList.remove('on'); }, 6000); };
+    });
+  }
+  window.UrunAramaSepet = function (vid, adet, urun) {
+    return ekle(vid, adet).then(function (r) { var s = (urun && urun.slug) || String(vid).split('|')[0]; setTimeout(function () { try { oner(s); } catch (e) {} }, 60); return r; });
+  };
   // Toprağını Hazırla sihirbazı (ikas biçimi): { variantId, quantity, options: [{ productOptionId, values: ['true'] | ['10 Litre'] | ['not'] }] }
   // → ürün sayfasındaki kişiselleştirmeyle aynı kayıt (teKis[anahtar] = { b, e, o, secim }) ve "slug~iz" sepet satırı.
   // Fiyat ödemede sunucuda yeniden hesaplanır; buradaki yalnız sepette gösterilen tutardır.

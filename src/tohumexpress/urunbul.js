@@ -94,7 +94,7 @@ export function ayarTemizle(v, eski) {
   const o = v.ozelAlanlar || {}, d = o.duyuru || {};
   A.ozelAlanlar = { duyuru: { aktif: !!d.aktif, metin: temiz(d.metin, 160), link: urlMi(d.link), renk: hexMi(d.renk) ? d.renk : '', yazi: hexMi(d.yazi) ? d.yazi : '' }, baslik: temiz(o.baslik, 60), konum: o.konum === 'alt' ? 'alt' : 'ust',
     kartlar: liste(o.kartlar, 8, (x) => (x && temiz(x.baslik, 60) ? { baslik: temiz(x.baslik, 60), metin: temiz(x.metin, 140), link: urlMi(x.link), gorsel: gorselMi(x.gorsel) } : null)) || [] };
-  const c = v.capraz || {}; A.capraz = { mod: ['kural', 'otomatik', 'ikisi'].includes(c.mod) ? c.mod : 'kural', cokSatan: ['yok', 'otomatik', 'elle'].includes(c.cokSatan) ? c.cokSatan : 'yok',
+  const c = v.capraz || {}; A.capraz = { mod: ['kural', 'otomatik', 'ikisi'].includes(c.mod) ? c.mod : 'ikisi', cokSatan: ['yok', 'otomatik', 'elle'].includes(c.cokSatan) ? c.cokSatan : 'otomatik',
     kurallar: liste(c.kurallar, 40, (r) => { const w = liste(r && r.when, 12, (x) => temiz(x, 80)) || [], f = liste(r && r.offer, 8, (x) => temiz(x, 160)) || []; return w.length && f.length ? { when: w, offer: f } : null; }),
     cokSatanListe: liste(c.cokSatanListe, 40, (x) => temiz(x, 160)) || [] };
   const kg = v.kargo || {}; A.kargo = { metin: temiz(kg.metin, 140), esik: kg.esik === '' || kg.esik == null ? null : Math.max(0, +String(kg.esik).replace(',', '.') || 0), tamamlaMax: kg.tamamlaMax == null || kg.tamamlaMax === '' ? null : Math.max(50, Math.min(5000, +kg.tamamlaMax || 0)) };
@@ -105,8 +105,18 @@ export function ayarTemizle(v, eski) {
 
 // ---------------- Dönüşüm (saf işlev) ----------------
 // base: temel menu.json ya da products.json (nesne); tur: 'menu' | 'products'; veri: otomatik çapraz/çok satan; urunlerBase: products (sayılar için)
+// Ayar kaydedilmemişse (panelde hiç kaydedilmedi) yalnız otomatik veri uygulanır: bu sitenin siparişlerinde birlikte
+// alınanlar (items[].x başına) ve çok satanlar; gerisi temel dosyadaki gibi.
+export const xBirlestir = (it, L0) => { const L = (L0 || []).filter((z) => z[0] !== it.s).slice(0, 6); if (!L.length) return it;
+  const ilk = L.map((z) => z[0]); return { ...it, x: [...ilk, ...(it.x || []).filter((s) => !ilk.includes(s))].slice(0, 8), xn: L.map((z) => z[1]) }; };
 export function uygula(base, A, veri, tur, urunlerBase) {
-  if (!A) return base;
+  if (!A) {
+    if (!veri) return base;
+    const out = { ...base, config: { ...(base.config || {}) } };
+    if (veri.x && tur === 'products' && Array.isArray(base.items)) out.items = base.items.map((it) => (veri.x[it.s] ? xBirlestir(it, veri.x[it.s]) : it));
+    if (Array.isArray(veri.best) && veri.best.length) out.config.bestsellers = veri.best.slice(0, 40);
+    return out;
+  }
   const C0 = base.config || {}, cfg = { ...C0 };
   const K = A.kategoriler || {}, OZ = (oz(A, 'kategoriler') && K.ozel) || {};
   // Kategoriler: gizli (alt kategorileriyle), ad, görsel, sıra
@@ -127,7 +137,7 @@ export function uygula(base, A, veri, tur, urunlerBase) {
   let silinen = null;
   const itemsYap = (items) => { const out = []; for (const it of items) { const c0 = (it.c || [])[0]; if (c0 && urunGizliMi(c0)) { (silinen = silinen || new Set()).add(it.id); continue; }
       let y = it; if (c0 && gizliMi(c0)) { const g = gorunurAta(c0); y = { ...it, c: g ? [g] : [] }; }
-      if (xMod && veri.x[it.s] && veri.x[it.s].length) { const L = veri.x[it.s].filter((z) => z[0] !== it.s).slice(0, 6); if (L.length) { y = y === it ? { ...it } : y; y.x = L.map((z) => z[0]); y.xn = L.map((z) => z[1]); } }
+      if (xMod && veri.x[it.s] && veri.x[it.s].length) y = xBirlestir(y, veri.x[it.s]); // bu sitenin siparişleri önde, ürün eşleşmeleri (temel x) arkada
       out.push(y); } return out; };
   const out = { ...base, config: cfg, cats };
   if (tur === 'products' && Array.isArray(base.items)) out.items = itemsYap(base.items);
@@ -166,7 +176,7 @@ export function uygula(base, A, veri, tur, urunlerBase) {
   if (t.kose && t.kose !== 'varsayilan') ek.kose = t.kose; if (t.yogunluk && t.yogunluk !== 'normal') ek.yogunluk = t.yogunluk; if (t.yazi) ek.yazi = t.yazi; if (t.yaziAcik) ek.yaziAcik = t.yaziAcik;
   const sk = A.sekmeler || {}; if ((sk.sira && sk.sira[0] === 'pages') || (sk.adlar && (sk.adlar.home || sk.adlar.pages))) ek.sekme = { sira: sk.sira, adlar: sk.adlar };
   if (oz(A, 'ozelAlan') && A.ozelAlanlar) { const o = A.ozelAlanlar; if ((o.duyuru && o.duyuru.aktif && o.duyuru.metin) || (o.kartlar && o.kartlar.length)) ek.alan = o; }
-  if (A.metinler && Object.keys(A.metinler).length) ek.metin = A.metinler;
+  { const M = { ...((C0.teUB && C0.teUB.metin) || {}), ...(A.metinler || {}) }; if (Object.keys(M).length) ek.metin = M; } // temel dosyadaki varsayılan metinler + panel
   if (A.arama && (A.arama.bos || A.arama.bosAlt)) ek.bos = { b: A.arama.bos, p: A.arama.bosAlt };
   if (Object.keys(ek).length) cfg.teUB = ek;
   // Bilge Bey (varsayılan kapalı; bkz. bilge.js): cevaplar /urunbul/ak üzerinden gelir
@@ -185,26 +195,27 @@ function donustur(baseStr, p, A, veri, urunlerStr, imza) {
   let s; try { const b = JSON.parse(baseStr), ub = urunlerStr && p !== '/urunbul/products.json' ? JSON.parse(urunlerStr) : null; s = JSON.stringify(uygula(b, A, veri, p.endsWith('products.json') ? 'products' : 'menu', ub)); } catch (e) { s = baseStr; }
   if (ONB.size > 20) ONB.clear(); ONB.set(k, s); return s;
 }
-async function veriOku(env, A) { if (!A || !oz(A, 'capraz') && !oz(A, 'cokSatan')) return null; const c = A.capraz || {}; if (c.mod === 'kural' && c.cokSatan !== 'otomatik') return null; try { return await env.SIPARIS.get(VERI, 'json'); } catch (e) { return null; } }
+async function veriOku(env, A) { if (!A) { try { return await env.SIPARIS.get(VERI, 'json'); } catch (e) { return null; } } if (!oz(A, 'capraz') && !oz(A, 'cokSatan')) return null; const c = A.capraz || {}; if (c.mod === 'kural' && c.cokSatan !== 'otomatik') return null; try { return await env.SIPARIS.get(VERI, 'json'); } catch (e) { return null; } }
 // /urunbul/menu.json ve /urunbul/products.json (taslak: panel önizlemesi)
 export async function urunbulYanit(env, p, baseStr, h, opt = {}) {
   const tip = { 'Content-Type': 'application/json; charset=utf-8' };
   let A = null; if (env && env.SIPARIS) { if (opt.taslak) { try { A = await env.SIPARIS.get(TASLAK, 'json'); } catch (e) {} if (!A) A = await urunbulAyar(env, true); } else A = await urunbulAyar(env); }
-  if (!A || !baseStr) return new Response(baseStr || '{}', { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
-  const veri = await veriOku(env, A);
-  const s = donustur(baseStr, p, A, veri, opt.urunlerStr, (opt.taslak ? 't' + Date.now() : (A.surum || 0)) + ':' + ((veri && veri.t) || ''));
+  const veri = baseStr && env && env.SIPARIS ? await veriOku(env, A) : null;
+  if (!baseStr || (!A && !veri)) return new Response(baseStr || '{}', { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
+  const s = donustur(baseStr, p, A, veri, opt.urunlerStr, (opt.taslak ? 't' + Date.now() : A ? (A.surum || 0) : 'v') + ':' + ((veri && veri.t) || ''));
   return new Response(s, { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
 }
 // Site HTML: kapalıysa Ürün Bul etiketini kaldırır; ek betik gerekiyorsa ekler
 const ETIKET = /<!-- URUNBUL --><script src="\/urunbul\/kopru\.js"><\/script><script src="\/urunbul\/pm-search\.js"[^>]*><\/script>/;
 export async function urunbulHtml(env, html) {
   if (!html || html.indexOf('<!-- URUNBUL -->') < 0 || !env || !env.SIPARIS) return html;
-  const A = await urunbulAyar(env); if (!A) return html;
+  const A = await urunbulAyar(env);
+  // Ek betik her zaman: temel dosyadaki varsayılan metinler (ör. kural önerilerinde "Yanına iyi gider") de onunla uygulanır
+  const OZEL = '<!-- URUNBUL --><script src="/urunbul/ozel.js?v=' + ((A && A.surum) || 0) + '" defer></script>';
+  if (!A) return html.replace('<!-- URUNBUL -->', OZEL);
   if (A.aktif === false) return html.replace(ETIKET, '');
   if (A.ozellik && A.ozellik.bilge === true) html = html.replace(/(<script src="\/urunbul\/pm-search\.js"[^>]*?) data-akfab="off" data-ak="off"/, '$1 data-ak="/urunbul/ak"');
-  const ekGerek = (A.tema && ((A.tema.kose && A.tema.kose !== 'varsayilan') || (A.tema.yogunluk && A.tema.yogunluk !== 'normal') || A.tema.yazi || A.tema.yaziAcik)) || (A.sekmeler && (A.sekmeler.sira[0] === 'pages' || A.sekmeler.adlar.home || A.sekmeler.adlar.pages))
-    || (oz(A, 'ozelAlan') && A.ozelAlanlar && ((A.ozelAlanlar.duyuru && A.ozelAlanlar.duyuru.aktif) || (A.ozelAlanlar.kartlar || []).length)) || (A.metinler && Object.keys(A.metinler).length) || (A.arama && (A.arama.bos || A.arama.bosAlt));
-  return ekGerek ? html.replace('<!-- URUNBUL -->', '<!-- URUNBUL --><script src="/urunbul/ozel.js?v=' + (A.surum || 0) + '" defer></script>') : html;
+  return html.replace('<!-- URUNBUL -->', OZEL);
 }
 
 // ---------------- Otomatik veri (siparişlerden) ----------------

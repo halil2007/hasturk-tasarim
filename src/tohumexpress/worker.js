@@ -239,7 +239,7 @@ export default {
       await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: (await sadakatAyar(env)).yorum }); }));
     ctx.waitUntil(modaStokBildir(env, BASE).catch(() => 0)); // Moda: bedene göre gelince haber ver (özellik açıkken)
     if (ev.cron === '5 6 * * *') ctx.waitUntil(dusukStokKontrol(env, BASE, URUNLER));
-    if (ev.cron === '5 6 * * *') ctx.waitUntil((async () => { try { const ub = await urunbulAyar(env, true); if (ub && ub.aktif !== false && ub.capraz && (ub.capraz.mod !== 'kural' || ub.capraz.cokSatan === 'otomatik')) await urunbulVeriHesapla(env); } catch (e) {} })()); // günlük düşük stok uyarısı
+    if (ev.cron === '5 6 * * *') ctx.waitUntil((async () => { try { const ub = await urunbulAyar(env, true); if (!ub || (ub.aktif !== false && ub.capraz && (ub.capraz.mod !== 'kural' || ub.capraz.cokSatan === 'otomatik'))) await urunbulVeriHesapla(env); } catch (e) {} })()); // günlük düşük stok uyarısı
     if (ev.cron === '5 6 * * *') ctx.waitUntil(stokTahminOzet(env, BASE, URUNLER)); // stok tahmini özeti (günlük/haftalık)
     if (ev.cron === '5 6 * * *') ctx.waitUntil(ekimHatirlatma(env, BASE)); // aylık ekim e-postası (günlük denetim)
     else ctx.waitUntil(blogYeniAcilan(env).then((L) => L.length ? indexNowBildir(env, [...L, 'https://tohumexpress.com/blog'], 'zamanlı blog yazısı') : null)); // saatlik: yayın anı gelen yazılar
