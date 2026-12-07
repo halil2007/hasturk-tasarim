@@ -111,6 +111,9 @@ def main():
         json.dump([{'key': k, 'value': v, 'base64': True} for k, v in kv.items()], open(os.path.join(sys.argv[2], 'tema-kv.json'), 'w')); print('worker.mjs ve tema-kv.json yazıldı'); return
     d = tempfile.mkdtemp(prefix='mj-')
     kv = {}; open(os.path.join(d, 'worker.js'), 'w', encoding='utf-8').write(worker_kodu(src, kv))
+    AD_K = os.path.join(KOK, 'veri', 'tohumexpress', 'adres')  # ödeme ve hesap sayfası il → ilçe → mahalle listeleri (/adres/<plaka>.json, KV "adres:<plaka>")
+    for f in sorted(os.listdir(AD_K)):
+        if re.fullmatch(r'\d+\.json', f): kv['adres:' + f[:-5]] = base64.b64encode(open(os.path.join(AD_K, f), 'rb').read()).decode()
     TE.kv_yukle(KV_ID, kv)
     json.dump({'name': 'mamajet', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': KV_ID}],
