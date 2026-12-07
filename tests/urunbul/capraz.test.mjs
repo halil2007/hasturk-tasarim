@@ -83,3 +83,16 @@ test('Ürün Bul: canlı fiyat ve stok (katalog) products.json\'a uygulanır', a
   assert.deepEqual(J.items[3], { s: 'yok', p: 1, st: 1 });
   assert.equal(urunbulCanli('bozuk', () => null), 'bozuk');
 });
+
+test('Ürün Bul: canlı harita 6 saatte bir yenilenir, yayından sonra hemen', async () => {
+  const { urunbulCanliHarita, CANLI_ARA } = await import('../../src/tohumexpress/urunbul.js');
+  const m = new Map(), env = { SIPARIS: { get: async (k) => (m.has(k) ? JSON.parse(m.get(k)) : null), put: async (k, v) => { m.set(k, v); } } };
+  let okuma = 0, stok = false; const kat = async () => { okuma++; return {}; };
+  const dis = (sl) => ({ active: true, variant_type: null, variants: [{ price: 10, list_price: null, in_stock: stok }] });
+  const base = JSON.stringify({ items: [{ s: 'a', p: 10, st: 1 }] });
+  assert.equal((await urunbulCanliHarita(env, base, kat, dis, 1000)).a.variants[0].in_stock, false); assert.equal(okuma, 1);
+  stok = true;
+  assert.equal((await urunbulCanliHarita(env, base, kat, dis, 1000 + CANLI_ARA - 1)).a.variants[0].in_stock, false, '6 saat dolmadan eski görüntü'); assert.equal(okuma, 1);
+  assert.equal((await urunbulCanliHarita(env, base, kat, dis, 1000 + CANLI_ARA)).a.variants[0].in_stock, true, '6 saatte yenilenir'); assert.equal(okuma, 2);
+  await urunbulCanliHarita(env, base + ' ', kat, dis, 1001 + CANLI_ARA); assert.equal(okuma, 3, 'yayından sonra (temel dosya değişti) hemen yenilenir');
+});

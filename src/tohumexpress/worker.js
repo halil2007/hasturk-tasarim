@@ -44,7 +44,7 @@ import { KUR_JS } from './kur-site.js';
 import { modaPublic, modaPanel, modaStokBildir, modaAyar, MODA_TANIM } from './moda.js';
 import { MODA_JS } from './moda-site.js';
 import { fideEsitle } from './fide-esitle.js';
-import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
+import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulCanliHarita, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
 import { bilgeVekil } from './bilge.js';
 import { karisimYanit } from './karisim.js';
 import { uyg2Public, uyg2Panel, uyg2Durum, bayilikAcik, bayilikIcerik, adetAyar, sssAcik, sssIcerik, soruLd, tanimEkle } from './uygulama-ek.js';
@@ -419,7 +419,7 @@ async function isle(req, env, ctx) {
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f && foto && env.ASSETS && req.method === 'GET') { const r = await env.ASSETS.fetch(new Request(url.origin + p)); if (r.ok) return new Response(r.body, { headers: { ...h, 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } }); } // F'de olmayan görsel: Static Assets'te varsa oradan
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
-    if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') { let KC = null; if (p === '/urunbul/products.json') { try { KC = await katalogOku(env); } catch (e) {} } return urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], canli: KC ? (sl) => urunDisa(sl, BASE, KC) : null }); }
+    if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') { let CM = null; if (p === '/urunbul/products.json' && env.SIPARIS) { try { CM = await urunbulCanliHarita(env, f[2], () => katalogOku(env), (sl, K) => urunDisa(sl, BASE, K)); } catch (e) {} } return urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], canli: CM ? (sl) => CM[sl] || null : null }); }
     if (f[1] === 2) { // tema demosu görseli: içerik sitenin KV'sinde ('tema-gorsel:<sha>', yayın betiği yazar); başlıklar F'deki görsellerle aynı
       const b = env.SIPARIS ? await env.SIPARIS.get('tema-gorsel:' + f[2], { type: 'arrayBuffer', cacheTtl: 86400 }) : null;
       return b ? new Response(b, { headers: { ...h, 'Content-Type': f[0] } }) : bulunamadi();

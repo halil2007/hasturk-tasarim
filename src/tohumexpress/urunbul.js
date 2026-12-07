@@ -228,6 +228,20 @@ export function urunbulCanli(s, dis) {
   }
   return JSON.stringify(J);
 }
+// Menünün canlı fiyat/stok anlık görüntüsü KV'de tutulur ve CANLI_ARA'da bir (6 saat) yenilenir; yayından sonra
+// (temel dosya değişince) hemen yenilenir. Böylece menü 6 saatte bir kendini günceller, her istekte katalog okunmaz.
+export const CANLI = 'urunbul-canli', CANLI_ARA = 6 * 36e5;
+const kisa = (u) => (u ? { active: u.active, variant_type: u.variant_type || null, variants: u.variants.map((x) => ({ variant_name: x.variant_name, price: x.price, list_price: x.list_price, in_stock: x.in_stock })) } : null);
+export async function urunbulCanliHarita(env, baseStr, katalog, dis, simdi = Date.now()) {
+  const imza = String((baseStr || '').length);
+  let H = null; try { H = await env.SIPARIS.get(CANLI, { type: 'json' }); } catch (e) {}
+  if (H && H.imza === imza && simdi - H.t < CANLI_ARA) return H.m;
+  let J; try { J = JSON.parse(baseStr); } catch (e) { return H ? H.m : null; }
+  const K = await katalog(), m = {};
+  for (const it of J.items || []) { try { const u = kisa(dis(it.s, K)); if (u) m[it.s] = u; } catch (e) {} }
+  try { await env.SIPARIS.put(CANLI, JSON.stringify({ t: simdi, imza, m })); } catch (e) {}
+  return m;
+}
 // Site HTML: kapalıysa Ürün Bul etiketini kaldırır; ek betik gerekiyorsa ekler
 const ETIKET = /<!-- URUNBUL --><script src="\/urunbul\/kopru\.js"><\/script><script src="\/urunbul\/pm-search\.js"[^>]*><\/script>/;
 export async function urunbulHtml(env, html) {
