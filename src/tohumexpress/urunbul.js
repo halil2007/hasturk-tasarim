@@ -204,9 +204,29 @@ export async function urunbulYanit(env, p, baseStr, h, opt = {}) {
   const tip = { 'Content-Type': 'application/json; charset=utf-8' };
   let A = null; if (env && env.SIPARIS) { if (opt.taslak) { try { A = await env.SIPARIS.get(TASLAK, 'json'); } catch (e) {} if (!A) A = await urunbulAyar(env, true); } else A = await urunbulAyar(env); }
   const veri = baseStr && env && env.SIPARIS ? await veriOku(env, A) : null;
-  if (!baseStr || (!A && !veri)) return new Response(baseStr || '{}', { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
-  const s = donustur(baseStr, p, A, veri, opt.urunlerStr, (opt.taslak ? 't' + Date.now() : A ? (A.surum || 0) : 'v') + ':' + ((veri && veri.t) || ''));
+  const canli = (x) => (opt.canli && /products\.json$/.test(p) ? urunbulCanli(x, opt.canli) : x);
+  if (!baseStr || (!A && !veri)) return new Response(canli(baseStr || '{}'), { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
+  const s = canli(donustur(baseStr, p, A, veri, opt.urunlerStr, (opt.taslak ? 't' + Date.now() : A ? (A.surum || 0) : 'v') + ':' + ((veri && veri.t) || '')));
   return new Response(s, { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
+}
+// Canlı fiyat ve stok: products.json yayın anındaki katalogla üretilir; panelde değişen fiyat/stok (ve Perlit Market
+// eşitlemesi) her istekte buradan uygulanır. dis(slug) → katalog-api urunDisa çıktısı (yoksa null: dokunulmaz).
+export function urunbulCanli(s, dis) {
+  let J; try { J = JSON.parse(s); } catch (e) { return s; }
+  if (!J || !Array.isArray(J.items)) return s;
+  const fiyat = (o, x) => { delete o.d; if (x.list_price != null && +x.list_price > +x.price) { o.p = +x.list_price; o.d = +x.price; } else o.p = +x.price; };
+  for (const it of J.items) {
+    let u = null; try { u = dis(it.s); } catch (e) {} if (!u || !Array.isArray(u.variants) || !u.variants.length) continue;
+    if (!u.active) { it.st = 0; if (it.v) it.v.forEach((v) => { v.st = 0; }); continue; }
+    if (it.v && u.variant_type) {
+      const V = new Map(u.variants.map((x) => [x.variant_name, x]));
+      for (const v of it.v) { const x = V.get(v.name); if (!x) continue; v.st = x.in_stock ? 1 : 0; if (x.price != null) fiyat(v, x); }
+      const ok = u.variants.filter((x) => x.in_stock && x.price != null), hepsi = ok.length ? ok : u.variants.filter((x) => x.price != null);
+      if (hepsi.length) fiyat(it, hepsi.reduce((a, x) => (+x.price < +a.price ? x : a)));
+      it.st = ok.length ? 1 : 0;
+    } else { const x = u.variants[0]; it.st = x.in_stock ? 1 : 0; if (x.price != null) fiyat(it, x); }
+  }
+  return JSON.stringify(J);
 }
 // Site HTML: kapalıysa Ürün Bul etiketini kaldırır; ek betik gerekiyorsa ekler
 const ETIKET = /<!-- URUNBUL --><script src="\/urunbul\/kopru\.js"><\/script><script src="\/urunbul\/pm-search\.js"[^>]*><\/script>/;

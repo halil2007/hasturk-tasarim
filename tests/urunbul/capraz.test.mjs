@@ -66,3 +66,20 @@ test('sipariş algoritması (HasTürk ile aynı): en az 2 sipariş, kaldıraç �
   const o = uygula({ config: {}, cats: [], items: [], trend: { best: ['h1', 'fide'], rising: ['h2'] } }, null, v, 'products');
   assert.deepEqual(o.trend.best.slice(0, 3), ['fide', 'toprak', 'h1']); assert.equal(o.trend.rising[o.trend.rising.length - 1], 'h2');
 });
+
+test('Ürün Bul: canlı fiyat ve stok (katalog) products.json\'a uygulanır', async () => {
+  const { urunbulCanli } = await import('../../src/tohumexpress/urunbul.js');
+  const s = JSON.stringify({ items: [
+    { s: 'a', p: 424, st: 1 }, { s: 'b', p: 100, st: 0 }, { s: 'c', p: 50, st: 1, v: [{ name: '1 KG', p: 50, st: 1 }, { name: '5 KG', p: 200, st: 1 }] }, { s: 'yok', p: 1, st: 1 }] });
+  const U = {
+    a: { active: true, variant_type: null, variants: [{ price: 512, list_price: null, in_stock: false }] },
+    b: { active: true, variant_type: null, variants: [{ price: 90, list_price: 120, in_stock: true }] },
+    c: { active: true, variant_type: 'Paket boyutu', variants: [{ variant_name: '1 KG', price: 60, in_stock: false }, { variant_name: '5 KG', price: 210, in_stock: true }] },
+  };
+  const J = JSON.parse(urunbulCanli(s, (sl) => U[sl] || null));
+  assert.deepEqual(J.items[0], { s: 'a', p: 512, st: 0 });
+  assert.deepEqual(J.items[1], { s: 'b', p: 120, d: 90, st: 1 });
+  assert.equal(J.items[2].st, 1); assert.equal(J.items[2].p, 210, 'başlayan fiyat: stoktaki en ucuz seçenek'); assert.equal(J.items[2].v[0].st, 0); assert.equal(J.items[2].v[0].p, 60);
+  assert.deepEqual(J.items[3], { s: 'yok', p: 1, st: 1 });
+  assert.equal(urunbulCanli('bozuk', () => null), 'bozuk');
+});
