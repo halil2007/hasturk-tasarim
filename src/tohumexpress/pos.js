@@ -11,6 +11,7 @@ import { epostaOlay } from './eposta.js';
 import { dizinEkle, dizinIdler, dizinGecis } from './dizin.js';
 import { dijitalTeslimKontrol } from './dijital.js';
 import { olayYay } from './yetki-api.js';
+import { girisDenemesi } from './canli.js';
 import { siparisDisa } from './siparis-api.js';
 import { sepetSiparis } from './sepet-terk.js';
 import { teklifSatis } from './capraz.js';
@@ -247,6 +248,17 @@ export async function posApi(req, env, p, j, kim) {
     o.gecmis = [...(o.gecmis || []), { t: simdi, m: (iptal ? 'Kart ödemesi iptali' : 'Kart iadesi ' + tutar.toFixed(2) + ' TL') + ' banka panelinden yapıldı (elle işlendi)' }];
     o.guncelleme = simdi; await env.SIPARIS.put(k, JSON.stringify(o));
     return j({ data: { tamam: true, tip: iptal ? 'iptal' : 'iade', tutar, kalan: Math.round((kalan - tutar) * 100) / 100 } });
+  }
+  // Kayıtlı API şifresi ve 3D anahtarı yalnız yönetici panel oturumunda, panel şifresi yeniden girilince gösterilir (API anahtarlarıyla alınamaz).
+  // Hatalı denemeler panel girişiyle aynı sayaçta tutulur (IP/ağ başına 8 hata → 15 dk kilit).
+  if (p === '/pos/goster' && req.method === 'POST') {
+    if (!(kim && kim.panel && kim.ana)) return j({ hata: 'Bu bilgileri yalnız yönetici panelden görebilir.' }, 403);
+    if (!env.PANEL_SIFRE) return j({ hata: 'Panel şifresi tanımlı değil.' }, 503);
+    if ((await girisDenemesi(env, req, 'sor')).kilit) return j({ hata: 'Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.' }, 429);
+    let v; try { v = await req.json(); } catch (e) { v = {}; }
+    if (!esitMi(String(v.sifre || ''), env.PANEL_SIFRE)) { await girisDenemesi(env, req, 'hata'); await new Promise((r) => setTimeout(r, 600)); return j({ hata: 'Panel şifresi hatalı.' }, 401); }
+    await girisDenemesi(env, req, 'basari');
+    return j({ data: { mbr: a.mbr || '', isyeri: a.isyeri || '', kullanici: a.kullanici || '', sifre: a.sifre || '', anahtar: a.anahtar || '' } });
   }
   if (p === '/pos/ayar' && req.method === 'GET') return j({ data: disa(a) });
   if (p === '/pos/ayar' && req.method === 'PUT') {
