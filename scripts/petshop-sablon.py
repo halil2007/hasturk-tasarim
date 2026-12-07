@@ -396,6 +396,7 @@ STIL = ('<style id="psStil">'
         '.ps-hb{width:18px;height:18px}'
         '.ust-nav .mega{top:100%!important}'
         '}'
+        '.psub-fab{display:none!important}'  # yüzen Ürün Bul düğmesi yok: çerez kutusu ve alt çubuklara göre yer değiştiriyordu; masaüstünde üst menüde, telefonda ☰ ve Kategoriler'de açılır
         '.ps-bos,header.top .ust-nav .ps-sigmaz{display:none!important}header.top .ust-nav .ps-hizli{display:none}'
         '@media (min-width:861px){header.top .ust-nav .ps-hizli{display:list-item}header.top .ust-nav .ps-hizli .mdl{font-weight:600;color:var(--ink,#13294B);font-size:14px}header.top .ust-nav .ps-hizli .mdl:hover{color:var(--o-d)}'
         'header.top .ust-nav li.ps-hizli.ilk{margin-left:6px;padding-left:8px;border-left:1px solid var(--line)}}'
@@ -511,6 +512,9 @@ def donustur(h, f):
     if f == 'kategori': h = FILTRE.uygula(h.replace('</head>', KAT_EK + '</head>', 1))
     if f == 'urun':
         h = h.replace('</head>', URUN_EK + URUN_OZ + '</head>', 1)
+        # Ürün özeti kutusunda "Tümünü gör" düğmesi yok: ortak betik onu doldururken hata verip sepete ekleme ve galeri bağlanmıyordu
+        h = h.replace("document.querySelector('.side-box .btn').textContent = 'Tüm ' + kat.toLocaleLowerCase('tr') + ' →'; document.querySelector('.side-box .btn').href =",
+                      "const sbB = document.querySelector('.side-box .btn'); if (sbB) sbB.textContent = 'Tüm ' + kat.toLocaleLowerCase('tr') + ' →'; if (sbB) sbB.href =")
         h = h.replace("KAT_C[s] ? KATN[KAT_C[s]] :", "KAT_C[s] ? (KATN[KAT_C[s]] || (window.PS_KAT && PS_KAT[KAT_C[s]] ? PS_KAT[KAT_C[s]][0] : 'Ürünler')) :")
         h = h.replace("KATK[kat]", "(KATK[kat] || (window.PS_KAT ? Object.keys(PS_KAT).find(function (k) { return PS_KAT[k][0] === kat; }) : '') || '')")
     h = h.replace('return t.length>0&&t.every(', 'return t.every(')  # boş aramada tüm ürünler
