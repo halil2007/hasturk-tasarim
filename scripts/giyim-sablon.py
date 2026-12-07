@@ -9,7 +9,7 @@
 #   - ürün: dikey galeri + yapışkan satın alma paneli, renk/beden, beden tablosu ve "Bedenimi bul" (Moda ve Beden uygulaması), kombini tamamla
 #   - hesabım: sekmeli; siparişler, iade ve değişim, favoriler, beden profili, adresler
 # Girdi (veri/giyim/): sablon/veri.py (kategori, örnek ürün, beden tablosu, kombin), sablon/giyim.css, sablon/giyim.js, sablon/blog-demo.json,
-#   foto/foto.json + foto/*.webp (yoksa düz yer tutucu). Pet Shop'un Ürün Bul betiği (veri/petshop/sablon/menu.js/.css) metinleri değiştirilerek okunur.
+#   foto/foto.json + foto/*.webp (yoksa düz yer tutucu). Ürün Bul betiği Pet Shop'un eski adım adım Ürün Bul'unun dondurulmuş kopyasıdır (veri/giyim/sablon/ub-menu.js/.css; Pet Shop'unki ayrı gelişir), metinleri değiştirilerek okunur.
 # Çıktı: { '/~giyim/tohumexpress-<sayfa>.html': [tür, 0, html], '/tohumexpress-foto/gy-*.webp|png', '/~giyim/ornek-urunler.json', '/~giyim/blog-demo.json' }
 #
 #   python3 scripts/giyim-sablon.py --olc     # sayfa boyutlarını yazdırır
@@ -271,7 +271,7 @@ def ub_veri():
     return {'t': [{'k': a['slug'], 'ad': a['ad'], 'tam': a['ad'], 'kisa': a['kisa'], 'f': foto(a['foto']), 'l': KLINK(a), 'a': [[b['ad'], KLINK(a, b), _iht(b['ad'])] for b in a['alt']]} for a in AGAC],
             'i': [[k, ad] for k, ad, _ in IHT], 'p': ['elbise', 'mom jean', 'kaban', 'triko', 'sneaker', 'gömlek']}
 def _ub_js():
-    js = _oku(PS_SAB, 'menu.js')
+    js = _oku(SAB, 'ub-menu.js')
     for a, b in UB_METIN: js = js.replace(a, b)
     return js
 def urun_bul(h, f):
@@ -293,7 +293,7 @@ GY = {'kat': [{'k': a['slug'], 'ad': a['ad'], 'kisa': a['kisa'], 'alt': [{'ad': 
 # Ortak stil ve betik her sayfaya gömülmez, tek dosya olarak sunulur (Worker paketi 10 MB gzip sınırı; tarayıcı önbelleği).
 # Sıra korunur: Ürün Bul stili tema katmanından önce; Ürün Bul betiği (PSM satır içi) → ürün gövdesi → beden önerisi → giyim.js.
 import hashlib as _hl
-GY_CSS = TEMA_RENK._css(_oku(PS_SAB, 'menu.css') + '\n' + _oku(SAB, 'giyim.css'), TEMA_RENK._hazirla('giyim'))
+GY_CSS = TEMA_RENK._css(_oku(SAB, 'ub-menu.css') + '\n' + _oku(SAB, 'giyim.css'), TEMA_RENK._hazirla('giyim'))
 GY_JS = _ub_js() + '\n;' + URUN_JS + '\n' + BEDEN_ONER + BAKIM_IKON + '\n;' + _oku(SAB, 'giyim.js')
 CSS_YOL = '/tohumexpress-foto/gy-stil-' + _hl.sha1(GY_CSS.encode()).hexdigest()[:10] + '.css'
 JS_YOL = '/tohumexpress-foto/gy-betik-' + _hl.sha1(GY_JS.encode()).hexdigest()[:10] + '.js'

@@ -27,7 +27,10 @@ GF = r"""function gF() {
 function psCip() { const a0 = new URLSearchParams(location.search).get('alt'); if (a0 && !G.alt.has(a0) && window.PS_KAT && PS_KAT[KK] && $('#kH').textContent === a0) { $('#kH').textContent = PS_KAT[KK][0]; $('#kC').textContent = PS_KAT[KK][0]; }
   const el = $('#psHiz'); if (!el) return; const n0 = GSL.filter((s) => gGecer(s)).length; const A = [];
   [['tip', 3], ['yas', 3], ['ozel', 3]].forEach(([k, m]) => { const say = {}; GSL.forEach((s) => { if (gGecer(s, k)) psOz(s)[k].forEach((v) => { say[v] = (say[v] || 0) + 1; }); }); [...G[k]].forEach((v) => { if (!say[v]) say[v] = 0.5; }); Object.keys(say).sort((a, b) => say[b] - say[a]).slice(0, m).forEach((v) => { if (G[k].has(v) || say[v] >= 1 && say[v] < n0) A.push([k, v]); }); });
-  el.innerHTML = A.map(([k, v]) => `<button type="button" data-psh="${k}|${esc(v)}" aria-pressed="${G[k].has(v)}" class="${G[k].has(v) ? 'on' : ''}">${esc(v)}</button>`).join(''); el.hidden = !A.length || !n0 && !A.some(([k, v]) => G[k].has(v)); }
+  const nSt = GSL.filter((s) => URUN[s][4] && gGecer(s)).length; // stokta olanlar: kataloğun büyük kısmı stoksuz olabilir, tek dokunuşla süzülür
+  el.innerHTML = (G.stok || (nSt && nSt < n0) ? `<button type="button" data-psh="stok|" aria-pressed="${G.stok}" class="psSt${G.stok ? ' on' : ''}">Stokta olanlar <small>${nSt}</small></button>` : '')
+    + A.map(([k, v]) => `<button type="button" data-psh="${k}|${esc(v)}" aria-pressed="${G[k].has(v)}" class="${G[k].has(v) ? 'on' : ''}">${esc(v)}</button>`).join('');
+  el.hidden = !el.innerHTML || !n0 && !A.some(([k, v]) => G[k].has(v)) && !G.stok; }
 """
 
 def uygula(h):
@@ -49,6 +52,8 @@ def uygula(h):
       '<option value="oner">Önerilen</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="indirim">İndirim oranı</option><option value="yeni">En yeniler</option>')
     R(".sort(so === 'cok' ?", ".sort(so === 'indirim' ? (a, b) => psInd(b) - psInd(a) : so === 'yeni' ? (a, b) => psYeni(b) - psYeni(a) : so === 'cok' ?")
     R("const sk = (s) => sezon(s) * 10 +", "const sk = (s) => (URUN[s][5] && !/ps-yer/.test(URUN[s][5]) ? 3 : 0) + psInd(s) * 2 +")
+    # sıralama kutusunun görünür etiketi ("Önerilen" tek başına sıralama olduğu anlaşılmıyordu)
+    h = re.sub(r'(<select id="sort" aria-label="Sırala">.*?</select>)', r'<label class="psSira"><span>Sırala:</span>\1</label>', h, count=1, flags=re.S)
     # etkin filtre çipleri
     R("const akt = [...['alt', 'marka', 'pk'].flatMap((k) => [...G[k]].map((v) => [k, v, v])),",
       "const akt = [...[...G.tur].map((v) => ['tur', v, (window.PS_KAT && PS_KAT[v] ? PS_KAT[v][0] : v)]), ...['alt', 'tip', 'yas', 'ozel', 'tat', 'agr', 'marka', 'pk'].flatMap((k) => [...G[k]].map((v) => [k, v, v])), ...(G.ind ? [['ind', '', 'İndirimli']] : []),")
@@ -58,7 +63,7 @@ def uygula(h):
       "['alt', 'marka', 'pk', 'zaman', 'ay', 'pr', 'tur', 'yas', 'ozel', 'tat', 'agr', 'tip'].forEach((x) => G[x].clear()); G.ind = false; G.puan = 0;")
     R("else if (k === 'stok') G.stok = false;", "else if (k === 'stok') G.stok = false; else if (k === 'ind') G.ind = false;")
     R("else if (t.id === 'gMin' || t.id === 'gMax')", "else if (t.id === 'gInd') { G.ind = t.checked; gCiz(); }\n    else if (t.id === 'gMin' || t.id === 'gMax')")
-    R("else if (b.dataset.grk) {", "else if (b.dataset.psh) { const i = b.dataset.psh.indexOf('|'), k = b.dataset.psh.slice(0, i), v = b.dataset.psh.slice(i + 1); G[k].has(v) ? G[k].delete(v) : G[k].add(v); gCiz(); }\n    else if (b.dataset.grk) {")
+    R("else if (b.dataset.grk) {", "else if (b.dataset.psh) { const i = b.dataset.psh.indexOf('|'), k = b.dataset.psh.slice(0, i), v = b.dataset.psh.slice(i + 1); if (k === 'stok') G.stok = !G.stok; else G[k].has(v) ? G[k].delete(v) : G[k].add(v); gCiz(); }\n    else if (b.dataset.grk) {")
     # hızlı etiket çipleri: ızgaranın üstünde, gerçek filtreye bağlı
     R('<div class="grid3" id="grid"></div>', '<div class="psHiz" id="psHiz" hidden></div><div class="grid3" id="grid"></div>')
     # ilk boyamadaki TE metni (JS hemen değiştirir; yine de pet metni)

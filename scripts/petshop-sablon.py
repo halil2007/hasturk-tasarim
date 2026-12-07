@@ -312,10 +312,12 @@ KAT_EK = '<style>' + (
     '.ps-agac ul ul{margin:2px 0 6px 14px;border-left:2px solid var(--line);padding-left:6px}.ps-agac ul ul a{font-size:13.5px;min-height:34px}'
     '.psHiz{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.psHiz button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:600;color:#3A4456;cursor:pointer}'
     '.psHiz button:hover{border-color:#C9CFD8}.psHiz button.on{border-color:var(--g);background:var(--g-s);color:var(--g)}.psHiz[hidden]{display:none!important}'
+    '.psHiz .psSt{display:inline-flex;align-items:center;gap:6px}.psHiz .psSt::before{content:"";width:8px;height:8px;border-radius:50%;background:#12b76a}.psHiz .psSt small{font-size:12px;color:var(--muted)}'
+    '.psSira{display:inline-flex;align-items:center;gap:8px;margin-left:auto}.psSira>span{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}'
     '#actF button{border-radius:999px!important}#actF .clr{font-weight:700;color:var(--o-d)!important}'
     '.ps-bos{border:1px dashed var(--line);border-radius:16px;padding:28px 24px;text-align:center;background:#fff;margin:8px 0 24px}.ps-bos b{display:block;font-size:17px;color:var(--g-dd);margin-bottom:6px}.ps-bos p{margin:0 0 14px;color:var(--muted)}.ps-bos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;color:var(--g)}'
     '.kt>section,.kt>aside{min-width:0}'
-    '@media (max-width:860px){.ps-agac a{min-height:44px}#fBox .fg3 label{min-height:44px}.psHiz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.psHiz::-webkit-scrollbar{display:none}.psHiz button{flex:none;min-height:44px}}'
+    '@media (max-width:860px){.ps-agac a,.ps-agac ul ul a{min-height:44px}.flt .fhead button{min-width:44px;min-height:44px;font-size:24px}#fBox .fg3 label{min-height:44px}.psHiz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.psHiz::-webkit-scrollbar{display:none}.psHiz button{flex:none;min-height:44px}}'
     ) + '</style><script>' + r"""
 (function(){var d=document,acik={},kapali={},ara={};
  var es=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -345,6 +347,31 @@ KAT_EK = '<style>' + (
 URUN_OZ = r"""<script>/* PS_OZET: ürün özetine yaş, özel ihtiyaç, protein ve ambalaj (ürün adından; yoksa satır eklenmez) */addEventListener('load',function(){try{if(typeof UU==='undefined'||!window.psOz)return;var o=psOz(UU),dl=document.querySelector('.side-box dl');if(!dl)return;
 var es=function(x){return String(x).replace(/[&<>"]/g,'')},R=[['Mama tipi',o.tip.join(', ')],['Yaş dönemi',o.yas.join(', ')],['Özel ihtiyaç',o.ozel.join(', ')],['Ana protein / tat',o.tat.join(', ')],['Ambalaj',o.agrT]].filter(function(x){return x[1]});
 var fy=[].filter.call(dl.querySelectorAll('dt'),function(d){return d.textContent.trim()==='Fiyat'})[0];R.forEach(function(x){var t=document.createElement('dt'),d=document.createElement('dd');t.textContent=x[0];d.textContent=es(x[1]);if(fy){dl.insertBefore(t,fy);dl.insertBefore(d,fy)}else{dl.append(t,d)}})}catch(e){}});</script>"""
+# ---------- ürün sayfası: stok durumu açık (yalnız bu tema) ----------
+# Seçili ürün/seçenek stokta yoksa: fiyatın üstünde "Stokta yok" etiketi, adet seçici pasif, "Tükeniyor · son N adet" etiketi gösterilmez
+# (ortak AZG stoksuz seçenekte ürünün toplam az stoğunu gösteriyordu). Stoktaysa "Stokta" etiketi (Tükeniyor etiketi varsa o yeterli).
+# Tükenmiş seçenek düğmesinde "Tükendi" yazar; telefondaki sabit satın al çubuğu da "Gelince haber ver" der. Sepete ekleme engeli ortak koddadır
+# (stoksuz ürün/seçenek sepete girmez; düğme "Gelince haber ver" penceresini açar).
+URUN_STOK = r"""<style>#psStok{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 0 12px;padding:8px 14px;border-radius:12px;font-weight:800;font-size:15px;line-height:1.3}
+#psStok i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}#psStok small{font-weight:600;font-size:13px}
+#psStok.var{background:#ecfdf3;color:#067647;border:1.5px solid #abefc6}#psStok.yok{background:#fef3f2;color:#b42318;border:1.5px solid #fecdca}#psStok.gizli{display:none}
+.buy .qty button:disabled,.buy .qty input:disabled{opacity:.4;cursor:not-allowed}
+.buy .vb button.yok{text-decoration:none!important}.buy .vb button.yok small{text-decoration:line-through}.buy .vb button.yok::after{content:"Tükendi";display:block;margin-top:2px;font-size:11.5px;font-weight:800;color:#b42318}
+#psStok.yok small{flex-basis:100%;font-weight:600}</style>
+<script>/* PS_STOK */(function(){var d=document,es=function(x){return String(x).replace(/[&<>"]/g,'')};
+var sar=function(){if(!window.AZG||AZG.__ps)return;var az=AZG;window.AZG=function(s,v){if(v===''&&typeof VARY!=='undefined'&&VARY[s]){var e=d.getElementById('azUst');if(e)e.remove();return}return az(s,v)};AZG.__ps=1};sar();
+function durum(){var b=d.querySelector('.buy'),p=b&&b.querySelector('.price');if(!p||typeof UU==='undefined')return;
+ var vr=typeof VARY!=='undefined'&&VARY[UU],on=b.querySelector('[data-vi].on'),U=typeof URUN!=='undefined'?URUN[UU]:null,yok=vr?!!(on&&on.classList.contains('yok')):!!(U&&!U[4]);
+ var e=d.getElementById('psStok'),az=d.getElementById('azUst'),vs=d.getElementById('vSec');
+ if(!e){e=d.createElement('div');e.id='psStok';e.setAttribute('role','status');e.setAttribute('aria-live','polite')}
+ if(e.nextSibling!==p&&!(az&&az.nextSibling===p&&e.nextSibling===az))p.parentNode.insertBefore(e,p);
+ if(yok){if(az)az.remove();e.className='yok';e.innerHTML='<i></i>Stokta yok <small>'+(vr&&vs&&vs.textContent?es(vs.textContent.trim())+' seçeneği tükendi'+(b.querySelector('[data-vi]:not(.yok)')?'; stokta olan bir seçenek seçebilirsiniz':''):'Stoğa girince haber almak için “Gelince haber ver” düğmesini kullanın')+'</small>'}
+ else{e.className=az?'gizli':'var';e.innerHTML='<i></i>Stokta'}
+ [].forEach.call(b.querySelectorAll('.qty button,.qty input'),function(x){x.disabled=yok});
+ var sb=d.querySelector('.stickybuy button');if(sb&&/^(Sepete ekle|Gelince haber ver)$/.test(sb.textContent.trim()))sb.textContent=yok?'Gelince haber ver':'Sepete ekle'}
+var calis=function(){sar();try{durum()}catch(x){}};
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.buy [data-vi]'))setTimeout(calis,0)});
+addEventListener('DOMContentLoaded',function(){calis();setTimeout(calis,300)});addEventListener('load',calis)})();</script>"""
 # ---------- ürün sayfası: sekmeler (açıklama · besleme notu · teslimat ve iade) ----------
 URUN_EK = r"""<script>/* PS_URUN */addEventListener('DOMContentLoaded',function(){var d=document,t0=0,kur=function(){
  var ab=d.querySelector('.blk.about > div'),ri=d.getElementById('rich');if(!ab||!ri||d.querySelector('.psTab'))return;
@@ -468,10 +495,11 @@ addEventListener('DOMContentLoaded',function(){calis();new MutationObserver(cali
 def arama_ekle(h):
     blok = open(os.path.join(SAB, 'arama.html'), encoding='utf-8').read().replace('__ARA_KAT__', json.dumps([[a['ad'], KLINK(a)] for a in AGAC], ensure_ascii=False))
     h = re.sub(r'<!-- URUNBUL --><script src="/urunbul/kopru\.js"></script><script src="/urunbul/pm-search\.js"[^>]*></script>', '', h)
-    es = ("<script>window.ipEsles=function(m,q){var n=function(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9 ]+/g,' ')};"
+    es = ("<script>window.ipEsles=function(m,q){if(window.PSARA)return PSARA.metinEsles(m,q);var n=function(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9 ]+/g,' ')};"
           "var E={mama:'mamasi',mamasi:'mama',kum:'kumu',kumu:'kum',yavru:'kitten',kopek:'kopek',konserve:'yas'};"
           "var x=n(m),t=n(q).split(' ').filter(Boolean);return t.length>0&&t.every(function(w){return x.indexOf(w)>=0||(E[w]&&x.indexOf(E[w])>=0)||(w.length>3&&x.indexOf(w.slice(0,-1))>=0)})};</script>")
-    h = h.replace("KK === 'ara' ? nrm(URUN[s][0] + ' ' + URUN[s][1]).includes(nrm(QQ))", "KK === 'ara' ? ipEsles(URUN[s][0] + ' ' + URUN[s][1] + ' ' + ((typeof ALTM !== 'undefined' && ALTM[s]) || []).join(' '), QQ)")
+    # ?q= araması Ürün Bul'la aynı eşleşme (ubara.js metinEsles); ürün adından çıkarılan özellikler (Kuru mama, Yavru, Kısırlaştırılmış…) da aranır
+    h = h.replace("KK === 'ara' ? nrm(URUN[s][0] + ' ' + URUN[s][1]).includes(nrm(QQ))", "KK === 'ara' ? ipEsles(URUN[s][0] + ' ' + URUN[s][1] + ' ' + ((typeof ALTM !== 'undefined' && ALTM[s]) || []).join(' ') + (window.psOz ? ' ' + [].concat(psOz(s).tip, psOz(s).yas, psOz(s).ozel, psOz(s).tat).join(' ') : ''), QQ)")
     h = h.replace('</head>', es + '</head>', 1)
     return h.replace('</body>', blok + '</body>', 1) if 'class="ara-ac"' in h else h
 
@@ -511,7 +539,7 @@ def donustur(h, f):
     h = re.sub(r'(<nav class="tabbar"[^>]*>(?:(?!</nav>).)*<a href="/sepet">(?:(?!</a>).)*</a>)', lambda m: m.group(1) + '<a href="/hesabim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hesabım</a>', h, count=1, flags=re.S)
     if f == 'kategori': h = FILTRE.uygula(h.replace('</head>', KAT_EK + '</head>', 1))
     if f == 'urun':
-        h = h.replace('</head>', URUN_EK + URUN_OZ + '</head>', 1)
+        h = h.replace('</head>', URUN_EK + URUN_OZ + URUN_STOK + '</head>', 1)
         # Ürün özeti kutusunda "Tümünü gör" düğmesi yok: ortak betik onu doldururken hata verip sepete ekleme ve galeri bağlanmıyordu
         h = h.replace("document.querySelector('.side-box .btn').textContent = 'Tüm ' + kat.toLocaleLowerCase('tr') + ' →'; document.querySelector('.side-box .btn').href =",
                       "const sbB = document.querySelector('.side-box .btn'); if (sbB) sbB.textContent = 'Tüm ' + kat.toLocaleLowerCase('tr') + ' →'; if (sbB) sbB.href =")
