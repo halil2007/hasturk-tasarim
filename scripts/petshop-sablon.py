@@ -366,10 +366,14 @@ BF = '"Nunito", Inter, system-ui, sans-serif'
 # masaüstü üst menüde sığmayan tür bağlantıları sondan kapanır (kalanlar Kategoriler menüsünde). Ürün verisi yoksa hiçbir şey gizlenmez.
 PS_MENU_JS = ("(function(){var d=document;function bos(){var C=window.CANLI,n={},v=0;if(!C)return null;for(var s in C){var c=C[s];if(!c||!c.yeni||c.aktif===false)continue;v=1;n[c.kategori]=(n[c.kategori]||0)+1}return v?n:null}"
   "function k(a){var m=/^\\/kategori\\?k=([a-z0-9-]+)$/.exec(a.getAttribute('href')||'');return m?m[1]:null}"
-  "function gizle(){var n=bos();if(!n)return;d.querySelectorAll('header.top .ust-nav li.ps-tur>a,header.top .ust-nav li.ps-grp>a.ps-gb,header.top nav.cats li>a,footer li>a,a.cat[data-k]').forEach(function(a){var s=k(a);if(!s||n[s])return;(a.classList.contains('cat')?a:a.closest('li')).classList.add('ps-bos')})}"
-  "function sigdir(){var nv=d.querySelector('header.top .ust-nav'),ul=nv&&nv.querySelector('ul');if(!ul)return;var L=[].slice.call(ul.querySelectorAll(':scope>li.ps-tur:not(.ps-bos)'));L.forEach(function(x){x.classList.remove('ps-sigmaz')});"
-  "if(innerWidth<861)return;for(var i=L.length-1;i>=0&&ul.scrollWidth>nv.clientWidth+1;i--)L[i].classList.add('ps-sigmaz')}"
-  "function basla(){try{gizle()}catch(e){}sigdir();addEventListener('resize',sigdir);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(sigdir)}"
+  "function altlar(){var C=window.CANLI,A={};for(var s in C){var c=C[s];if(!c||!c.yeni||c.aktif===false||!c.alt)continue;c.alt.forEach(function(x){A[c.kategori+'|'+x]=1})}return A}"
+  "function gizle(){var n=bos();if(!n)return;var A=altlar();d.querySelectorAll('header.top .ust-nav a[href*=\"&alt=\"],header.top nav.cats a[href*=\"&alt=\"],footer a[href*=\"&alt=\"]').forEach(function(a){var m=/^\\/kategori\\?k=([a-z0-9-]+)&(?:amp;)?alt=([^&]+)$/.exec(a.getAttribute('href')||'');if(!m)return;var x;try{x=decodeURIComponent(m[2])}catch(e){return}if(!A[m[1]+'|'+x]){var li=a.closest('li');(li||a).classList.add('ps-bos')}});d.querySelectorAll('header.top .ust-nav li.ps-tur>a,header.top .ust-nav li.ps-grp>a.ps-gb,header.top nav.cats li>a,footer li>a,a.cat[data-k]').forEach(function(a){var s=k(a);if(!s||n[s])return;(a.classList.contains('cat')?a:a.closest('li')).classList.add('ps-bos')})}"
+  # Hızlı bağlantılar: ürünü en çok olan alt kategoriler (tür bağlantılarından sonra; boş alan kalırsa görünür)
+  "function hizli(){var C=window.CANLI,ul=d.querySelector('header.top .ust-nav>ul');if(!C||!ul||ul.querySelector('.ps-hizli'))return;var n={},sl={};for(var s in C){var c=C[s];if(!c||!c.yeni||c.aktif===false||!c.alt||!c.alt[0])continue;var x=c.kategori+'|'+c.alt[0];n[x]=(n[x]||0)+1}"
+  "var T=Object.keys(n).filter(function(x){return n[x]>=3}).sort(function(a,b){return n[b]-n[a]}).slice(0,8);T.forEach(function(x,i){var p=x.split('|'),li=d.createElement('li'),a=d.createElement('a');li.className='ps-hizli'+(i?'':' ilk');a.className='mdl';a.href='/kategori?k='+encodeURIComponent(p[0])+'&alt='+encodeURIComponent(p[1]);a.textContent=p[1];li.appendChild(a);ul.appendChild(li)})}"
+  "function sigdir(){var nv=d.querySelector('header.top .ust-nav'),ul=nv&&nv.querySelector('ul');if(!ul)return;var H=[].slice.call(ul.querySelectorAll(':scope>li.ps-hizli')),L=[].slice.call(ul.querySelectorAll(':scope>li.ps-tur:not(.ps-bos)'));H.concat(L).forEach(function(x){x.classList.remove('ps-sigmaz')});"
+  "if(innerWidth<861)return;var Z=L.concat(H);for(var i=Z.length-1;i>=0&&ul.scrollWidth>nv.clientWidth+1;i--)Z[i].classList.add('ps-sigmaz')}"
+  "function basla(){try{gizle()}catch(e){}try{hizli()}catch(e){}sigdir();addEventListener('resize',sigdir);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(sigdir)}"
   "if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',basla);else basla()})();")
 STIL = ('<style id="psStil">'
         'body{background:#fff!important}'
@@ -392,7 +396,9 @@ STIL = ('<style id="psStil">'
         '.ps-hb{width:18px;height:18px}'
         '.ust-nav .mega{top:100%!important}'
         '}'
-        '.ps-bos,header.top .ust-nav .ps-sigmaz{display:none!important}'
+        '.ps-bos,header.top .ust-nav .ps-sigmaz{display:none!important}header.top .ust-nav .ps-hizli{display:none}'
+        '@media (min-width:861px){header.top .ust-nav .ps-hizli{display:list-item}header.top .ust-nav .ps-hizli .mdl{font-weight:600;color:var(--ink,#13294B);font-size:14px}header.top .ust-nav .ps-hizli .mdl:hover{color:var(--o-d)}'
+        'header.top .ust-nav li.ps-hizli.ilk{margin-left:6px;padding-left:8px;border-left:1px solid var(--line)}}'
         # mega menü
         '.ust-nav .mega{border-radius:0 0 20px 20px}.ust-nav .mg{display:flex!important;gap:28px}.ust-nav .mg>.ms{flex:1;min-width:0}'
         '.ust-nav .ms>ul{columns:2;column-gap:28px;list-style:none;margin:0;padding:0}.ust-nav .ms>ul>li{break-inside:avoid}.ust-nav .ms>ul>li>a{display:block;padding:7px 0;font-weight:600;color:var(--g-dd)}.ust-nav .ms>ul>li.ps-l3>a{padding:4px 0 4px 14px;font-weight:500;color:var(--muted);font-size:13.5px}'

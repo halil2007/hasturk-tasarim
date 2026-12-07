@@ -5,6 +5,7 @@
 # Görseller Tohum Express görsel deposunda (/g/petshop/…); mamajet.net bunları kendi adresinden verir (gorsel.js).
 #   python3 scripts/mamajet-urun-ekle.py                    # veri/mamajet/urunler.json yazar, özet
 #   CLOUDFLARE_API_TOKEN=... python3 scripts/mamajet-urun-ekle.py --kv    # canlı kataloğa ekler (var olan ürünlere dokunmaz)
+#   ... --kv --kategori                                                   # var olan ürünlerin yalnız kategori/alt kategorisini de günceller
 import importlib.util, json, os, re, sys, urllib.request
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +29,36 @@ def sayi(x):
 def gorsel(g, boy):  # '/g/petshop/<id>/image_1080.webp' → 'petshop/<id>/image_<boy>.webp'
     return re.sub(r'/image_\d+\.', '/image_' + str(boy) + '.', g[3:]) if isinstance(g, str) and g.startswith('/g/') else ''
 
+def kucuk(t): return str(t).replace('I', 'ı').replace('İ', 'i').lower()
+
+# Alt kırılım (3. seviye) ürün adından, yalnız adda açıkça yazıyorsa; yanlış 2. seviyede olanlar düzeltilir.
+# Dönüş: [2. seviye, 3. seviye…] (kategori süzgeci listedeki her adla eşleşir; 2. seviye bağlantısı tümünü gösterir)
+def alt_duzelt(ad, kat, alt):
+    a = kucuk(ad); L = []
+    if 'krema kaşığı' in a: alt = 'Kedi Aksesuarları'; L = ['Kedi Mama ve Su Kabı']  # mama değil, besleme kaşığı
+    elif alt == 'Kedi Maması':
+        if 'yavru' in a or 'kitten' in a: L = ['Yavru Kedi Maması']
+        elif 'kısır' in a or 'sterilised' in a or 'urinary' in a: L = ['Kısırlaştırılmış Kedi Maması']
+        else: L = ['Yetişkin Kedi Maması']
+    elif alt == 'Kedi Kumu':
+        if 'koku giderici' in a: L = ['Kedi Kumu Koku Giderici']
+        elif 'bentonit' in a: L = ['Bentonit Kedi Kumu']
+    elif alt == 'Kedi Aksesuarları':
+        if 'tuvalet' in a: L = ['Kedi Tuvaleti ve Kum Kabı']
+        elif 'taşıma' in a: L = ['Kedi Taşıma Çantası']
+        elif 'tasma' in a: L = ['Kedi Tasması']
+        elif any(x in a for x in ('tarağ', 'tarak', 'fırça', 'tüy')): L = ['Kedi Tüy ve Tırnak Bakımı']
+    elif alt == 'Vitaminler ve Ek Besinler':
+        if 'macun' in a or 'paste' in a: L = ['Kedi Macunu']
+        elif 'çimi' in a: L = ['Kedi Çimi']
+    elif alt == 'Köpek Maması':
+        if 'yavru' in a or 'puppy' in a: L = ['Yavru Köpek Maması']
+        else: L = ['Yetişkin Köpek Maması']
+        if 'büyük ırk' in a: L.append('Büyük Irk Köpek Maması')
+    elif alt == 'Köpek Aksesuarları':
+        if 'ped' in a: L = ['Çiş Pedi ve Dışkı Torbası']
+    return [alt] + L if alt else []
+
 def donustur(u):
     yol = PS._yol(u); a = PS._ana_bul(yol); alt = PS._alt_bul(a, yol) if a else ''
     fiyat, ind = sayi(u.get('fiyat')) or 0, sayi(u.get('indirimli'))
@@ -36,7 +67,7 @@ def donustur(u):
     G = [g for g in (u.get('gorseller') or []) if isinstance(g, str) and g.startswith('/g/')]
     st = sayi(u.get('stok'))
     c = {'yeni': True, 'aktif': u.get('aktif') is not False, 'urun_id': u.get('id') or '', 'ad': u['ad'], 'marka': u.get('marka') or '',
-         'kategori': a['slug'] if a else 'kedi', 'alt': [alt] if alt else [], 'fiyat': round(fiyat, 2), 'eski': round(eski, 2) if eski else None,
+         'kategori': a['slug'] if a else 'kedi', 'alt': alt_duzelt(u['ad'], a['slug'] if a else 'kedi', alt), 'fiyat': round(fiyat, 2), 'eski': round(eski, 2) if eski else None,
          'stok': None if u.get('stoksuz_sat') else int(st or 0), 'kdv': int(sayi(u.get('kdv')) or 20), 'sku': u.get('sku') or '', 'barkod': u.get('barkod') or '',
          'img': gorsel(G[0], 540) if G else '', 'galeri': [gorsel(g, 1080) for g in G[:8]],
          'aciklama': u.get('aciklama') or '', 'metab': u.get('metab') or '', 'meta': u.get('meta') or '', 'desi': sayi(u.get('desi'))}
@@ -67,11 +98,13 @@ def main():
     print('kategoriler', dict(Counter(c['kategori'] for c in U.values())), '; alt kategorisiz', sum(1 for c in U.values() if not c['alt']))
     if '--kv' not in sys.argv: return
     b = istek('GET', '/values/katalog'); K = json.loads(b) if b else {}
-    n = 0
+    n = m = 0
     for s, c in U.items():
         if s not in K: K[s] = c; n += 1
+        elif '--kategori' in sys.argv and (K[s].get('alt') != c['alt'] or K[s].get('kategori') != c['kategori']):  # yalnız kategori alanları güncellenir
+            K[s]['alt'], K[s]['kategori'] = c['alt'], c['kategori']; m += 1
     istek('PUT', '/values/katalog', json.dumps(K, ensure_ascii=False).encode())
-    print('KV: eklenen', n, '| toplam', len(K))
+    print('KV: eklenen', n, '| kategorisi güncellenen', m, '| toplam', len(K))
 
 if __name__ == '__main__':
     main()

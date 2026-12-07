@@ -78,6 +78,8 @@ def worker_kodu(src, kv=None):
     for k, v in P.items():
         if not k.endswith('.html') and not k.startswith('/tohumexpress-foto/ip-'): F.setdefault(k, v)  # ortak veri dosyaları (il/ilçe listeleri vb.)
     F.update(gorseller())
+    for g in sorted(os.listdir(V)):  # arama motoru doğrulama dosyaları (Google Search Console: google<kod>.html)
+        if re.fullmatch(r'google[0-9a-f]+\.html', g): F['/' + g] = ['text/html; charset=utf-8', 0, open(os.path.join(V, g), encoding='utf-8').read()]
     taban = set(F); F.update(T)
     TE.tema_gorsel_ayir(F, T, taban, kv)  # tema görselleri sitenin KV'sine
     km = json.load(open(os.path.join(KOK, 'veri', 'petshop', 'kategori-metinleri.json'), encoding='utf-8')).get('kategoriler') or {}

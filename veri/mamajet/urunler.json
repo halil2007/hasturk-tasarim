@@ -7,7 +7,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 165.0,
   "eski": null,
@@ -33,7 +34,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 450.0,
   "eski": null,
@@ -59,7 +61,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 220.0,
   "eski": null,
@@ -85,7 +88,8 @@
   "marka": "Enjoy",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1375.0,
   "eski": 1650.0,
@@ -111,7 +115,8 @@
   "marka": "Enjoy",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 120.0,
   "eski": 135.0,
@@ -137,7 +142,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 165.0,
   "eski": null,
@@ -163,7 +169,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 165.0,
   "eski": null,
@@ -188,7 +195,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2450.0,
   "eski": 2700.0,
@@ -214,7 +222,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 450.0,
   "eski": null,
@@ -240,7 +249,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 165.0,
   "eski": null,
@@ -266,7 +276,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 279.0,
   "eski": null,
@@ -370,7 +381,8 @@
   "marka": "Reflex",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 475.0,
   "eski": null,
@@ -395,7 +407,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 279.0,
   "eski": null,
@@ -421,7 +434,8 @@
   "marka": "Proline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 279.0,
   "eski": null,
@@ -472,7 +486,8 @@
   "marka": "Trendline",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 195.0,
   "eski": null,
@@ -498,7 +513,8 @@
   "marka": "Thunder",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 845.0,
   "eski": 1100.0,
@@ -723,7 +739,8 @@
   "marka": "Lider Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Tuvaleti ve Kum Kabı"
   ],
   "fiyat": 556.0,
   "eski": null,
@@ -873,7 +890,8 @@
   "marka": "Spectrum",
   "kategori": "kedi",
   "alt": [
-   "Vitaminler ve Ek Besinler"
+   "Vitaminler ve Ek Besinler",
+   "Kedi Macunu"
   ],
   "fiyat": 149.0,
   "eski": null,
@@ -898,7 +916,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 475.0,
   "eski": null,
@@ -923,7 +942,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 475.0,
   "eski": null,
@@ -948,7 +968,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2549.0,
   "eski": null,
@@ -973,7 +994,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2950.0,
   "eski": null,
@@ -1023,7 +1045,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 515.0,
   "eski": null,
@@ -1049,7 +1072,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1647.0,
   "eski": 1985.0,
@@ -1074,7 +1098,8 @@
   "marka": "Lider Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Taşıma Çantası"
   ],
   "fiyat": 369.0,
   "eski": null,
@@ -1099,7 +1124,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1560.0,
   "eski": null,
@@ -1247,7 +1273,8 @@
   "marka": "Felicia",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 600.0,
   "eski": 725.0,
@@ -1273,7 +1300,8 @@
   "marka": "Felicia",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 600.0,
   "eski": 725.0,
@@ -1299,7 +1327,8 @@
   "marka": "Felicia",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2465.0,
   "eski": null,
@@ -1371,7 +1400,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1450.0,
   "eski": 1775.0,
@@ -1520,7 +1550,8 @@
   "marka": "Flip",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Taşıma Çantası"
   ],
   "fiyat": 329.0,
   "eski": null,
@@ -1543,7 +1574,8 @@
   "marka": "Flip",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Tuvaleti ve Kum Kabı"
   ],
   "fiyat": 29.0,
   "eski": null,
@@ -1591,7 +1623,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Vitaminler ve Ek Besinler"
+   "Vitaminler ve Ek Besinler",
+   "Kedi Macunu"
   ],
   "fiyat": 195.0,
   "eski": null,
@@ -1617,7 +1650,8 @@
   "marka": "Flip",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Tasması"
   ],
   "fiyat": 35.0,
   "eski": null,
@@ -1642,7 +1676,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Ödül Maması"
+   "Kedi Aksesuarları",
+   "Kedi Mama ve Su Kabı"
   ],
   "fiyat": 29.0,
   "eski": null,
@@ -1665,7 +1700,8 @@
   "marka": "Flip",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Tüy ve Tırnak Bakımı"
   ],
   "fiyat": 89.0,
   "eski": null,
@@ -1690,7 +1726,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1904.0,
   "eski": null,
@@ -1713,7 +1750,8 @@
   "marka": "Felicia",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 650.0,
   "eski": 750.0,
@@ -1768,7 +1806,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1904.0,
   "eski": null,
@@ -1791,7 +1830,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1904.0,
   "eski": null,
@@ -1814,7 +1854,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1904.0,
   "eski": null,
@@ -1863,7 +1904,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 2747.0,
   "eski": null,
@@ -1886,7 +1928,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1904.0,
   "eski": null,
@@ -1909,7 +1952,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Vitaminler ve Ek Besinler"
+   "Vitaminler ve Ek Besinler",
+   "Kedi Çimi"
   ],
   "fiyat": 75.0,
   "eski": null,
@@ -1935,7 +1979,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 521.0,
   "eski": null,
@@ -1960,7 +2005,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 521.0,
   "eski": null,
@@ -1983,7 +2029,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1958.0,
   "eski": null,
@@ -2009,7 +2056,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 521.0,
   "eski": null,
@@ -2032,7 +2080,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 127.0,
   "eski": 149.0,
@@ -2058,7 +2107,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 521.0,
   "eski": null,
@@ -2081,7 +2131,8 @@
   "marka": "Wanpy Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 521.0,
   "eski": null,
@@ -2104,7 +2155,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Kedi Kumu Koku Giderici"
   ],
   "fiyat": 19.0,
   "eski": 27.0,
@@ -2129,7 +2181,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 269.0,
   "eski": null,
@@ -2154,7 +2207,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 129.0,
   "eski": null,
@@ -2180,7 +2234,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Vitaminler ve Ek Besinler"
+   "Vitaminler ve Ek Besinler",
+   "Kedi Çimi"
   ],
   "fiyat": 75.0,
   "eski": null,
@@ -2206,7 +2261,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 134.0,
   "eski": null,
@@ -2232,7 +2288,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Kedi Kumu Koku Giderici"
   ],
   "fiyat": 19.0,
   "eski": 27.0,
@@ -2283,7 +2340,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Kedi Kumu Koku Giderici"
   ],
   "fiyat": 19.0,
   "eski": 27.0,
@@ -2309,7 +2367,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Kedi Kumu Koku Giderici"
   ],
   "fiyat": 19.0,
   "eski": 27.0,
@@ -2335,7 +2394,8 @@
   "marka": "Jungle Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Vitaminler ve Ek Besinler"
+   "Vitaminler ve Ek Besinler",
+   "Kedi Macunu"
   ],
   "fiyat": 84.0,
   "eski": null,
@@ -2361,7 +2421,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Kedi Kumu Koku Giderici"
   ],
   "fiyat": 19.0,
   "eski": 27.0,
@@ -2387,7 +2448,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Kedi Kumu Koku Giderici"
   ],
   "fiyat": 19.0,
   "eski": 27.0,
@@ -2413,7 +2475,8 @@
   "marka": "Quik Pet Food",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 239.0,
   "eski": null,
@@ -2464,7 +2527,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 4279.0,
   "eski": 4754.0,
@@ -2489,7 +2553,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2495.0,
   "eski": null,
@@ -2514,7 +2579,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 4599.0,
   "eski": 4754.0,
@@ -2539,7 +2605,8 @@
   "marka": "Flip",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Tüy ve Tırnak Bakımı"
   ],
   "fiyat": 875.0,
   "eski": null,
@@ -2562,7 +2629,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 5799.0,
   "eski": 6149.0,
@@ -2612,7 +2680,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2826.0,
   "eski": 3140.0,
@@ -2637,7 +2706,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1962.0,
   "eski": 2180.0,
@@ -2662,7 +2732,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1010.0,
   "eski": null,
@@ -2687,7 +2758,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 3429.0,
   "eski": 3821.0,
@@ -2712,7 +2784,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2460.0,
   "eski": null,
@@ -2737,7 +2810,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1910.0,
   "eski": null,
@@ -2762,7 +2836,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2610.0,
   "eski": null,
@@ -2787,7 +2862,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2100.0,
   "eski": null,
@@ -2812,7 +2888,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2545.0,
   "eski": null,
@@ -2837,7 +2914,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2490.0,
   "eski": null,
@@ -2862,7 +2940,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 970.0,
   "eski": null,
@@ -2887,7 +2966,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 935.0,
   "eski": null,
@@ -2912,7 +2992,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 965.0,
   "eski": null,
@@ -2937,7 +3018,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 2590.0,
   "eski": null,
@@ -2962,7 +3044,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1020.0,
   "eski": 1500.0,
@@ -2987,7 +3070,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 975.0,
   "eski": null,
@@ -3012,7 +3096,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2285.0,
   "eski": null,
@@ -3037,7 +3122,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 580.0,
   "eski": null,
@@ -3060,7 +3146,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 2960.0,
   "eski": null,
@@ -3083,7 +3170,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2870.0,
   "eski": null,
@@ -3106,7 +3194,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 645.0,
   "eski": null,
@@ -3129,7 +3218,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 625.0,
   "eski": null,
@@ -3152,7 +3242,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 550.0,
   "eski": null,
@@ -3175,7 +3266,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2205.0,
   "eski": null,
@@ -3200,7 +3292,8 @@
   "marka": "Brit Care",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2205.0,
   "eski": null,
@@ -3225,7 +3318,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2680.0,
   "eski": null,
@@ -3248,7 +3342,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 3160.0,
   "eski": null,
@@ -3271,7 +3366,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2635.0,
   "eski": null,
@@ -3294,7 +3390,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 210.0,
   "eski": null,
@@ -3319,7 +3416,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2930.0,
   "eski": null,
@@ -3342,7 +3440,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 198.0,
   "eski": null,
@@ -3367,7 +3466,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1975.0,
   "eski": 2200.0,
@@ -3393,7 +3493,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 235.0,
   "eski": null,
@@ -3418,7 +3519,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 605.0,
   "eski": null,
@@ -3441,7 +3543,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 625.0,
   "eski": null,
@@ -3464,7 +3567,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 335.0,
   "eski": null,
@@ -3489,7 +3593,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1850.0,
   "eski": 2200.0,
@@ -3514,7 +3619,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 590.0,
   "eski": null,
@@ -3537,7 +3643,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 2980.0,
   "eski": null,
@@ -3560,7 +3667,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1850.0,
   "eski": 2200.0,
@@ -3585,7 +3693,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 833.0,
   "eski": 925.0,
@@ -3610,7 +3719,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 1995.0,
   "eski": 2460.0,
@@ -3633,7 +3743,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yavru Köpek Maması"
   ],
   "fiyat": 885.0,
   "eski": null,
@@ -3656,7 +3767,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 2290.0,
   "eski": null,
@@ -3679,7 +3791,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 3439.0,
   "eski": 3821.0,
@@ -3704,7 +3817,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1962.0,
   "eski": 2180.0,
@@ -3729,7 +3843,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 852.0,
   "eski": 960.0,
@@ -3754,7 +3869,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 320.0,
   "eski": null,
@@ -3780,7 +3896,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yavru Köpek Maması"
   ],
   "fiyat": 2490.0,
   "eski": null,
@@ -3803,7 +3920,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 320.0,
   "eski": null,
@@ -3829,7 +3947,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 880.0,
   "eski": null,
@@ -3852,7 +3971,8 @@
   "marka": "Prochoice",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 2115.0,
   "eski": 2460.0,
@@ -3877,7 +3997,8 @@
   "marka": "Prochoice",
   "kategori": "kedi",
   "alt": [
-   "Kedi Kumu"
+   "Kedi Kumu",
+   "Bentonit Kedi Kumu"
   ],
   "fiyat": 320.0,
   "eski": null,
@@ -3903,7 +4024,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1259.0,
   "eski": 1398.0,
@@ -3928,7 +4050,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2265.0,
   "eski": 2517.0,
@@ -3953,7 +4076,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 4279.0,
   "eski": 4754.0,
@@ -3978,7 +4102,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 962.0,
   "eski": 1069.0,
@@ -4003,7 +4128,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 4279.0,
   "eski": 4754.0,
@@ -4028,7 +4154,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 833.0,
   "eski": 925.0,
@@ -4053,7 +4180,8 @@
   "marka": "Trendline",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1175.0,
   "eski": 1500.0,
@@ -4079,7 +4207,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 2970.0,
   "eski": 3300.0,
@@ -4104,7 +4233,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 5932.0,
   "eski": 6591.0,
@@ -4129,7 +4259,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 3439.0,
   "eski": 3821.0,
@@ -4154,7 +4285,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2966.0,
   "eski": 3296.0,
@@ -4179,7 +4311,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 1962.0,
   "eski": 2180.0,
@@ -4204,7 +4337,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1227.0,
   "eski": 1363.0,
@@ -4229,7 +4363,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 4279.0,
   "eski": 4754.0,
@@ -4254,7 +4389,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 1229.0,
   "eski": 1363.0,
@@ -4279,7 +4415,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 962.0,
   "eski": 1069.0,
@@ -4304,7 +4441,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 883.0,
   "eski": 975.0,
@@ -4329,7 +4467,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2265.0,
   "eski": 2517.0,
@@ -4354,7 +4493,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1010.0,
   "eski": 1117.0,
@@ -4404,7 +4544,8 @@
   "marka": "Enjoy",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 875.0,
   "eski": 1200.0,
@@ -4480,7 +4621,8 @@
   "marka": "N&D",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 2966.0,
   "eski": 3296.0,
@@ -4670,7 +4812,8 @@
   "marka": "Reflex",
   "kategori": "kedi",
   "alt": [
-   "Kedi Aksesuarları"
+   "Kedi Aksesuarları",
+   "Kedi Tüy ve Tırnak Bakımı"
   ],
   "fiyat": 58.0,
   "eski": null,
@@ -4696,7 +4839,8 @@
   "marka": "Spectrum",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 3300.0,
   "eski": 3750.0,
@@ -4721,7 +4865,8 @@
   "marka": "Reflex",
   "kategori": "kopek",
   "alt": [
-   "Köpek Aksesuarları"
+   "Köpek Aksesuarları",
+   "Çiş Pedi ve Dışkı Torbası"
   ],
   "fiyat": 135.0,
   "eski": 175.0,
@@ -4746,7 +4891,8 @@
   "marka": "Reflex",
   "kategori": "kopek",
   "alt": [
-   "Köpek Aksesuarları"
+   "Köpek Aksesuarları",
+   "Çiş Pedi ve Dışkı Torbası"
   ],
   "fiyat": 450.0,
   "eski": 499.0,
@@ -4771,7 +4917,9 @@
   "marka": "Spectrum",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması",
+   "Büyük Irk Köpek Maması"
   ],
   "fiyat": 2735.0,
   "eski": null,
@@ -4885,7 +5033,9 @@
   "marka": "Reflex Plus",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması",
+   "Büyük Irk Köpek Maması"
   ],
   "fiyat": 2625.0,
   "eski": 2900.0,
@@ -4910,7 +5060,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 2295.0,
   "eski": 2795.0,
@@ -4935,7 +5086,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yetişkin Kedi Maması"
   ],
   "fiyat": 265.0,
   "eski": null,
@@ -5571,7 +5723,8 @@
   "marka": "Bestpet",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Yavru Kedi Maması"
   ],
   "fiyat": 1850.0,
   "eski": 2200.0,
@@ -5597,7 +5750,9 @@
   "marka": "Dr. Sacchi",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yavru Köpek Maması",
+   "Büyük Irk Köpek Maması"
   ],
   "fiyat": 1045.0,
   "eski": 1889.0,
@@ -5622,7 +5777,8 @@
   "marka": "Dr. Sacchi",
   "kategori": "kopek",
   "alt": [
-   "Köpek Maması"
+   "Köpek Maması",
+   "Yetişkin Köpek Maması"
   ],
   "fiyat": 895.0,
   "eski": 1200.0,
@@ -5856,7 +6012,8 @@
   "marka": "Reflex",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 3000.0,
   "eski": 3250.0,
@@ -5881,7 +6038,8 @@
   "marka": "Reflex Plus",
   "kategori": "kedi",
   "alt": [
-   "Kedi Maması"
+   "Kedi Maması",
+   "Kısırlaştırılmış Kedi Maması"
   ],
   "fiyat": 750.0,
   "eski": 800.0,
