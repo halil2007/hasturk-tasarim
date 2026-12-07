@@ -60,6 +60,7 @@ export function pmDegisim(once, simdi) {
 
 export async function fideEsitle(env, BASE, opt = {}) {
   if (!env || !env.SIPARIS || !BASE || !BASE.urun) return null;
+  if (!Object.keys(skuHaritasi(BASE)).length) return null; // Perlit Market fidesi olmayan sitelerde (pompa, MamaJet) tarama ve e-posta yok
   const al = (y) => (opt.fetch || fetch)(SITE + y, { headers: UA, signal: AbortSignal.timeout(20000) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(y + ' ' + r.status))));
   const simdi = opt.simdi || Date.now();
   let D = (await env.SIPARIS.get(DURUM, { type: 'json' })) || {};

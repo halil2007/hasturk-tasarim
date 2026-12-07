@@ -362,6 +362,15 @@ LOGO = '<span class="mtLogo psLogo"><b data-marka>' + AD_YER + '</b><i>LOGO</i><
 FAV = ('<a href="/hesabim#favori" class="ps-fav" aria-label="Favorilerim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
        '<path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span>Favoriler</span></a>')
 BF = '"Nunito", Inter, system-ui, sans-serif'
+# Ürünü olmayan türler (ör. mağazada yalnız kedi ve köpek ürünü varsa Kuş, Akvaryum, Kemirgen) menüde, kategori ızgarasında ve alt bilgide gizlenir;
+# masaüstü üst menüde sığmayan tür bağlantıları sondan kapanır (kalanlar Kategoriler menüsünde). Ürün verisi yoksa hiçbir şey gizlenmez.
+PS_MENU_JS = ("(function(){var d=document;function bos(){var C=window.CANLI,n={},v=0;if(!C)return null;for(var s in C){var c=C[s];if(!c||!c.yeni||c.aktif===false)continue;v=1;n[c.kategori]=(n[c.kategori]||0)+1}return v?n:null}"
+  "function k(a){var m=/^\\/kategori\\?k=([a-z0-9-]+)$/.exec(a.getAttribute('href')||'');return m?m[1]:null}"
+  "function gizle(){var n=bos();if(!n)return;d.querySelectorAll('header.top .ust-nav li.ps-tur>a,header.top .ust-nav li.ps-grp>a.ps-gb,header.top nav.cats li>a,footer li>a,a.cat[data-k]').forEach(function(a){var s=k(a);if(!s||n[s])return;(a.classList.contains('cat')?a:a.closest('li')).classList.add('ps-bos')})}"
+  "function sigdir(){var nv=d.querySelector('header.top .ust-nav'),ul=nv&&nv.querySelector('ul');if(!ul)return;var L=[].slice.call(ul.querySelectorAll(':scope>li.ps-tur:not(.ps-bos)'));L.forEach(function(x){x.classList.remove('ps-sigmaz')});"
+  "if(innerWidth<861)return;for(var i=L.length-1;i>=0&&ul.scrollWidth>nv.clientWidth+1;i--)L[i].classList.add('ps-sigmaz')}"
+  "function basla(){try{gizle()}catch(e){}sigdir();addEventListener('resize',sigdir);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(sigdir)}"
+  "if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',basla);else basla()})();")
 STIL = ('<style id="psStil">'
         'body{background:#fff!important}'
         '.serif,h1,h2,h3{font-family:' + BF + '}.serif{letter-spacing:-.01em}'
@@ -372,20 +381,18 @@ STIL = ('<style id="psStil">'
         '.announce{background:var(--g-dd)!important;color:#E8EEF7!important}.announce b{color:#FFB08F!important}.announce .wrap>span~span{display:none!important}.announce .wrap>span:first-child::after,.announce .wrap>span:first-child::before{content:none!important;display:none!important}'
         'header.top{box-shadow:0 1px 0 var(--line),0 6px 18px -14px rgba(19,41,75,.25);border-bottom:0!important}'
         # masaüstü: tek satır — logo · menü · arama · hesap/favori/sepet
-        '@media (min-width:861px){header.top .bar{display:grid!important;grid-template-columns:auto auto minmax(280px,1fr) auto;grid-template-areas:"logo nav ara akt";column-gap:20px;height:80px!important;align-items:center}'
-        'header.top .bar .logo{grid-area:logo;height:52px!important}header.top .bar .ust-nav{grid-area:nav;display:block!important;position:static}'
-        'header.top .bar>form.search{grid-area:ara;display:flex!important;max-width:none;height:48px;border-radius:999px;background:var(--cream);border:1.5px solid var(--line);padding-left:16px}'
+        '@media (min-width:861px){header.top .bar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo nav akt";column-gap:20px;height:80px!important;align-items:center}'
+        'header.top .bar .logo{grid-area:logo;height:52px!important}header.top .bar .ust-nav{grid-area:nav;display:block!important;position:static;min-width:0}'
+        'header.top .bar>form.search{display:none!important}header.top .bar>form.search.x{grid-area:ara;display:flex!important;max-width:none;height:48px;border-radius:999px;background:var(--cream);border:1.5px solid var(--line);padding-left:16px}'
         'header.top .bar>form.search input{min-width:0}header.top .bar>form.search button{border-radius:999px;height:38px;min-width:44px;background:var(--g);font-weight:700;padding:0 18px}header.top .bar>form.search:focus-within{background:#fff;border-color:var(--g)}'
-        'header.top .acts{grid-area:akt;gap:4px}header.top .ara-ac{display:none!important}header.top .acts a{width:auto!important;min-width:44px;height:46px;padding:0 10px;border-radius:999px;display:flex!important;align-items:center;gap:8px}'
+        'header.top .acts{grid-area:akt;gap:4px}header.top .ara-ac{display:flex!important;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:none;border:0;color:var(--g-dd);cursor:pointer}header.top .ara-ac:hover{background:var(--cream)}header.top .ara-ac svg{width:22px;height:22px}header.top .acts a{width:auto!important;min-width:44px;height:46px;padding:0 10px;border-radius:999px;display:flex!important;align-items:center;gap:8px}'
         'header.top .acts a:hover{background:var(--cream)}header.top .acts a{padding:0!important;justify-content:center;width:46px!important}header.top .acts a span:not(.cnt){display:none!important}header.top .acts .cnt{left:auto;right:2px}'
-        'header.top .ust-nav>ul{display:flex;gap:2px;flex-wrap:nowrap;align-items:center;margin:0;padding:0}header.top .ust-nav .mdl{height:46px;font-size:14.5px;font-weight:700;padding:0 10px;border-radius:999px;color:var(--g-dd);white-space:nowrap}'
+        'header.top .ust-nav>ul{display:flex;gap:2px;flex-wrap:nowrap;align-items:center;justify-content:flex-start!important;margin:0 0 0 12px;padding:0}header.top .ust-nav .mdl{height:46px;font-size:14.5px;font-weight:700;padding:0 10px;border-radius:999px;color:var(--g-dd);white-space:nowrap}'
         'header.top .ust-nav .md:hover>.mdl{background:var(--cream)}header.top .ust-nav .ps-tum .mdl{background:var(--g);color:#fff;padding:0 16px 0 14px;gap:8px;margin-right:6px}header.top .ust-nav .ps-tum .mdl svg{color:#fff}header.top .ust-nav .ps-tum:hover>.mdl{background:var(--g-d)}'
         '.ps-hb{width:18px;height:18px}'
         '.ust-nav .mega{top:100%!important}'
         '}'
-        'header.top .ust-nav .ps-tur:nth-child(n+5){display:none!important}'
-        '@media (max-width:1279px){header.top .ust-nav .ps-tur{display:none!important}}'
-        '@media (min-width:1280px) and (max-width:1439px){header.top .ust-nav .ps-tur:nth-child(n+4){display:none!important}}'
+        '.ps-bos,header.top .ust-nav .ps-sigmaz{display:none!important}'
         # mega menü
         '.ust-nav .mega{border-radius:0 0 20px 20px}.ust-nav .mg{display:flex!important;gap:28px}.ust-nav .mg>.ms{flex:1;min-width:0}'
         '.ust-nav .ms>ul{columns:2;column-gap:28px;list-style:none;margin:0;padding:0}.ust-nav .ms>ul>li{break-inside:avoid}.ust-nav .ms>ul>li>a{display:block;padding:7px 0;font-weight:600;color:var(--g-dd)}.ust-nav .ms>ul>li.ps-l3>a{padding:4px 0 4px 14px;font-weight:500;color:var(--muted);font-size:13.5px}'
@@ -487,6 +494,7 @@ def donustur(h, f):
         h = h.replace("(KK === 'ara' ? '“' + QQ + '” araması' : bas)", "(KK === 'ara' ? (QQ ? '“' + QQ + '” araması' : 'Tüm ürünler') : bas)")
     pk = '<script>window.PS_KAT=' + json.dumps(PS_KAT, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
     pk += '<script>' + OZ_JS + '</script>'
+    pk += '<script>' + PS_MENU_JS + '</script>'
     h = h.replace('<h3>${esc(p.ad)}</h3>', "<h3>${esc(p.ad)}</h3>${window.psRoz ? psRoz(s) : ''}").replace("esc(p.marka || 'TİGEM')", "esc(p.marka || '')")
     h = h.replace('</head>', STIL + pk + '</head>', 1)
     _tb = list(re.finditer(r'\n*<nav class="tabbar"[^>]*>(?:(?!</nav>).)*</nav>', h, flags=re.S))
