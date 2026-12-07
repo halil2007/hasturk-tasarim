@@ -9,6 +9,7 @@
 // bir tur (~45 fide) birkaç saatte biter, yeni tur günde bir kez başlar. Durum ve son rapor KV'de: DURUM, RAPOR.
 // Güvenlik: turda 30'dan az ürün okunursa ya da 10'dan fazla ürün "kalkan" görünürse kalkan ürünlere dokunulmaz.
 import { katalogOku, katalogYaz } from './katalog-api.js';
+import { epostaOlay } from './eposta.js';
 
 const SITE = 'https://perlitmarket.com', UA = { 'User-Agent': 'Mozilla/5.0 (TohumExpressFideEsitle)' };
 export const DURUM = 'fide-esitle:durum', RAPOR = 'fide-esitle:rapor', PARTI = 6, ACIK_STOK = 50, TUR_ARA = 20 * 36e5;
@@ -44,6 +45,19 @@ export function uygula(K, BASE, slug, pm, onceTukendi) {
   c.guncelleme = new Date().toISOString(); K[slug] = c; return deg.join('; ');
 }
 
+// Perlit Market'in iki tur arasındaki değişiklikleri (bizim sitemizden bağımsız): fiyat, stok, yeni, kaldırılan
+export function pmDegisim(once, simdi) {
+  const L = []; if (!once || !Object.keys(once).length) return L;
+  for (const [s, x] of Object.entries(simdi)) {
+    const o = once[s];
+    if (!o) { L.push({ sku: s, ad: x.ad, tur: 'yeni', d: `Yeni fide · ${x.fiyat} TL${x.stokta ? '' : ' · tükendi'}` }); continue; }
+    if (Math.abs(+o.fiyat - x.fiyat) >= 0.5) L.push({ sku: s, ad: x.ad, tur: 'fiyat', d: `Fiyat ${o.fiyat} TL → ${x.fiyat} TL` });
+    if (o.stokta !== x.stokta) L.push({ sku: s, ad: x.ad, tur: 'stok', d: x.stokta ? 'Yeniden stokta' : 'Tükendi' });
+  }
+  for (const [s, o] of Object.entries(once)) if (!simdi[s]) L.push({ sku: s, ad: o.ad, tur: 'kalkan', d: 'Perlit Market\'ten kaldırıldı' });
+  return L;
+}
+
 export async function fideEsitle(env, BASE, opt = {}) {
   if (!env || !env.SIPARIS || !BASE || !BASE.urun) return null;
   const al = (y) => (opt.fetch || fetch)(SITE + y, { headers: UA, signal: AbortSignal.timeout(20000) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(y + ' ' + r.status))));
@@ -62,14 +76,18 @@ export async function fideEsitle(env, BASE, opt = {}) {
     D.gorulen[pm.sku] = { fiyat: pm.fiyat, stokta: pm.stokta, ad: pm.ad.slice(0, 120) };
     const slug = M[pm.sku]; if (!slug) continue;
     const d = uygula(K, BASE, slug, pm, D.onceki[pm.sku] && D.onceki[pm.sku].stokta === false);
-    if (d) { yaz = true; D.degisen.push({ slug, d }); }
+    if (d) { yaz = true; D.degisen.push({ slug, sku: pm.sku, ad: pm.ad.slice(0, 120), d }); }
   }
   if (D.i >= D.yollar.length) { // tur bitti: kalkanlar ve yeniler
     const gor = Object.keys(D.gorulen), kalkan = Object.entries(M).filter(([s]) => !D.gorulen[s]).map(([, slug]) => slug);
     const yeni = gor.filter((s) => !M[s]).map((s) => ({ sku: s, ad: D.gorulen[s].ad, fiyat: D.gorulen[s].fiyat }));
     const kalkanUyg = gor.length >= 30 && kalkan.length <= 10;
-    if (kalkanUyg) for (const slug of kalkan) { const c = K[slug] || {}; if (c.stok === 0) continue; c.stok = 0; c.pmKapatti = true; c.guncelleme = new Date().toISOString(); K[slug] = c; yaz = true; D.degisen.push({ slug, d: 'Perlit Market\'te yok, stok 0' }); }
-    await env.SIPARIS.put(RAPOR, JSON.stringify({ tarih: new Date(simdi).toISOString(), okunan: gor.length, degisen: D.degisen, yeni, kalkan, kalkanUygulandi: kalkanUyg }));
+    if (kalkanUyg) for (const slug of kalkan) { const c = K[slug] || {}; if (c.stok === 0) continue; c.stok = 0; c.pmKapatti = true; c.guncelleme = new Date().toISOString(); K[slug] = c; yaz = true; D.degisen.push({ slug, sku: Object.keys(M).find((s) => M[s] === slug), ad: (BASE.urun[slug] || [slug])[0], d: 'Perlit Market\'te yok, stok 0' }); }
+    const pmDeg = pmDegisim(D.onceki, D.gorulen);
+    const rapor = { tarih: new Date(simdi).toISOString(), okunan: gor.length, degisen: D.degisen, yeni, kalkan, kalkanUygulandi: kalkanUyg, pm: pmDeg };
+    await env.SIPARIS.put(RAPOR, JSON.stringify(rapor));
+    // Size bildirim: Perlit Market'te değişen her fide (diğer satış kanallarında da güncellemek için) ve bizde yapılanlar
+    if (pmDeg.length || D.degisen.length || yeni.length) await (opt.bildir || ((v) => epostaOlay(env, 'fide_degisim', v)))(rapor);
     D = { bitis: simdi, gorulen: D.gorulen };
   }
   if (yaz) await katalogYaz(env, K);

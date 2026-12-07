@@ -19,6 +19,7 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
+  fide_degisim: 'Perlit Market fide eşitlemesi: değişen fiyat/stok, yeni ve kaldırılan fideler (bildirim adresine, günde en fazla bir kez)',
   odeme_linki: 'Panelden gönderilen kartla ödeme linki',
   tahsilat_linki: 'Özel tahsilat: serbest tutarlı kartla ödeme linki (Siparişler › Özel tahsilat)',
   odeme_alindi: 'Ödeme linkiyle kartla ödeme alındığında müşteriye onay',
@@ -260,6 +261,17 @@ ${v.liste.map((x) => `<tr><td style="padding:7px 0;border-top:1px solid #eef1ea"
 ${dugme(SITE + '/yonetim#stok-tahmini', 'Panelde stok tahminini aç')}`;
     return { konu: `Stok tahmini: ${v.liste.length} ürün için sipariş zamanı`, html: kabuk('Stok tahmini', govde) };
   },
+  fide_degisim(v) {
+    const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
+    const tablo = (b, L) => (L.length ? `<p style="margin:16px 0 6px;font-weight:bold">${b} (${L.length})</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${L.slice(0, 150).map(satir).join('')}</table>` : '');
+    const pm = v.pm || [], yeni = (v.yeni || []).filter((y) => !pm.some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Fide değişiklikleri (Perlit Market)</h1>
+<p style="margin:0 0 4px">Perlit Market'teki ${v.okunan} fide tarandı. Aşağıdaki değişiklikleri Tohum Express dışındaki satış kanallarında da güncelleyin.</p>
+${tablo('Perlit Market\'te değişenler', pm)}${tablo('Eklenmesi gereken fideler', yeni)}${tablo('Tohum Express\'te otomatik yapılanlar', v.degisen || [])}
+${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
+    const n = pm.length + yeni.length + (pm.length ? 0 : (v.degisen || []).length);
+    return { konu: `Fide değişikliği: ${n} ürün (Perlit Market)`, html: kabuk('Fide değişiklikleri', govde) };
+  },
   dusuk_stok(v) {
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Stoğu azalan ürünler</h1>
 <p style="margin:0 0 12px">Stoğu ${v.esik} adet ve altında olan yayındaki ürünler (${v.liste.length}):</p>
@@ -405,7 +417,7 @@ export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = tur === 'kiralama_talep' && veri && ePostaMi(veri._kime) ? veri._kime : ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = tur === 'kiralama_talep' && veri && ePostaMi(veri._kime) ? veri._kime : ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
