@@ -153,7 +153,7 @@ function alanlariUygula(c, v, BASE, slug, K) {
       if (f.hata || s.hata) return `"${d}": ${f.hata || s.hata}`;
       const fiyat = f.fiyat ?? o.fiyat; if (!(fiyat > 0)) return `"${d}" için price gerekli`;
       const stok = s.stok !== undefined ? s.stok : o.stok; if (stok === undefined && o.var === undefined) return `"${d}" için quantity gerekli`;
-      S.push({ deger: d.slice(0, 40), fiyat, eski: f.eski !== undefined ? f.eski : o.eski ?? null, stok, var: stok == null ? (o.var ?? true) : stok > 0, img: x.image ? gorselYolu(x.image) : o.img || c.img || (BASE.urun[slug] && BASE.urun[slug][5]), id: o.id || x.variant_id || uuid(), sku: x.sku !== undefined ? String(x.sku).slice(0, 60) : o.sku || '', barkod: x.barcode !== undefined ? String(x.barcode).slice(0, 60) : o.barkod || '' });
+      S.push({ deger: d.slice(0, 40), fiyat, eski: f.eski !== undefined ? f.eski : o.eski ?? null, stok, var: stok == null ? (o.var ?? true) : stok > 0, img: x.image ? gorselYolu(x.image) : o.img || c.img || (BASE.urun[slug] && BASE.urun[slug][5]), id: o.id || x.variant_id || uuid(), sku: x.sku !== undefined ? String(x.sku).slice(0, 60) : o.sku || '', barkod: x.barcode !== undefined ? String(x.barcode).slice(0, 60) : o.barkod || '', ...(o.alis != null ? { alis: o.alis } : {}) }); // alış fiyatı (yalnız KV, vitrine gitmez) korunur
     }
     if (new Set(S.map((x) => x.deger)).size !== S.length) return 'seçenek adları benzersiz olmalı';
     c.secenekler = S;
