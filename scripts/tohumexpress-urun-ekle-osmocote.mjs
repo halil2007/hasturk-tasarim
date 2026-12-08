@@ -4,7 +4,7 @@
 // katalog-api.js urunApi) bellekteki bir KV üzerinde oluşturulur, çıktı JSON'a yazılır. KV yazımı/yedek/denetim:
 //   scripts/tohumexpress-urun-ekle-osmocote.py (bu betiği çağırır).
 // Bilgiler kullanıcıdan: HG, 5/10/20/40 Lt = 249/349/549/1075 TL, stok 1000, KDV %20, indirim yok; kategori toprak ›
-// Özel Bitki Toprakları. SKU'lar geçici (HG-CAO-*); gerçek kodlar gelince
+// Özel Bitki Toprakları. SKU'lar HG-OSM-* (kullanıcıdan); 
 // scripts/tohumexpress-sku-degistir.py ile değiştirilir (variant_id sabit kalır). Görsel: veri/tohumexpress/gorsel/<KLASOR>/<slug>.webp.
 // Osmocote miktarı kullanıcıdan: "40 litre karışıma 200 gr Osmocote Bloom" (başka oran yazılmaz). Meta başlık ve açıklamada "HG" yazılmaz.
 //   node scripts/tohumexpress-urun-ekle-osmocote.mjs <çıktı.json>
@@ -23,7 +23,7 @@ const sss = (s) => '<h3>Sık sorulanlar</h3>' + s.map(([q, a]) => `<p><strong>${
 
 export const URUNLER = [
   {
-    S: 'cicek-actiran-osmocoteli-saksi-topragi-akilli-gubreli', AD: 'Çiçek Açtıran Osmocote’lu Saksı Toprağı - Akıllı Gübreli', KOD: 'HG-CAO-',
+    S: 'cicek-actiran-osmocoteli-saksi-topragi-akilli-gubreli', AD: 'Çiçek Açtıran Osmocote’lu Saksı Toprağı - Akıllı Gübreli', KOD: 'HG-OSM-',
     metab: 'Çiçek Açtıran Saksı Toprağı – Osmocote Bloom Gübreli',
     meta: 'Çiçekli saksı bitkileri için Osmocote Bloom kontrollü salınımlı gübre katkılı karışım: sphagnum torf, cocopeat, perlit, beyaz pomza, leonardit, kompost.',
     aciklama: (AD) => [
