@@ -66,6 +66,8 @@ def moduller(hedef):
                           "const eski = 'https://tohumexpress.com' + p;\n"
                           "  if (req.method === 'GET' && !req.headers.get('range') && !p.startsWith('/g/videos/')) { try { const r = await fetch(eski, { cf: { cacheTtl: 86400, cacheEverything: true } }), tr = r.headers.get('content-type') || '';\n"
                           "    if (r.ok && /^image\\//.test(tr)) { const t = new Response(r.body, { headers: { ...BASLIK, 'Content-Type': tr } }); ctx.waitUntil(onb.put(anahtar, t.clone())); return t; } } catch (e) {} }")
+        if f.endswith('kat-yol.js'):  # Tohum Express'in temiz kategori adresleri (/sebze-tohumlari …) bu sitede kapalı; kendi adresleri (ADRES) aynen
+            s = s.replace('export const KAT_YOL_ACIK = true;', 'export const KAT_YOL_ACIK = false;'); assert 'KAT_YOL_ACIK = false;' in s
         if f.endswith('alt3.js'):  # Tohum Express'in toprak alt kategorileri bu sitede yok (site haritası, llms.txt, kategori sayfası)
             s = re.sub(r'export const ALT3 = \{.*?\};\n', 'export const ALT3 = {};\n', s, count=1, flags=re.S)
         if f.endswith('seo-sunucu.js'):  # dört ana başlığın kendi adresi (sayfa yolu ve yapılandırılmış veri)

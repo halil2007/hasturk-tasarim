@@ -9,6 +9,7 @@ import { smsGonder } from './sms.js';
 import { ayrilmaBaglantisi } from './uye-api.js';
 import { segmentler, segmentUyeleri, musteriTablosu, izinler } from './segment.js';
 import { terkOtomatik } from './sepet-terk.js';
+import { katSayfasiMi } from './kat-yol.js';
 
 const SITE = 'https://tohumexpress.com';
 const ep = (e) => String(e || '').trim().toLowerCase();
@@ -67,7 +68,7 @@ function popupAl(v, eski) {
   return { x };
 }
 const popupDisa = (x) => ({ ...x, ist: x.ist || { g: 0, t: 0, e: 0 } });
-const sayfaTuru = (yol) => yol === '/' ? 'anasayfa' : /^\/blog/.test(yol) ? 'blog' : /^\/(kategori|tohumexpress-kategori)|^\/k\//.test(yol) ? 'kategori' : 'urun';
+const sayfaTuru = (yol) => yol === '/' ? 'anasayfa' : /^\/blog/.test(yol) ? 'blog' : /^\/k\//.test(yol) || katSayfasiMi(yol) ? 'kategori' : 'urun'; // temiz kategori adresleri dahil (kat-yol.js)
 // Site: GET /api/popup?yol=/&cihaz=mobil  → uygun popuplar (istatistiksiz, kuponsuz); POST /api/popup { id, olay } ; POST /api/popup/abone { id, eposta, tel, izin, sms_izin }
 export async function popupIstek(req, env, p, j) {
   if (p === '/api/popup' && req.method === 'GET') {

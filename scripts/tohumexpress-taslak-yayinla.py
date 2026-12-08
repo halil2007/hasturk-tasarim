@@ -218,6 +218,37 @@ def ekipman_sayfa(h, f):
         h = re.sub(r'(\nconst KATAD_ = [^\n]*\n)', r"\1Object.entries((typeof window !== 'undefined' && window.CANLI) || {}).forEach(([s, c]) => { if (Array.isArray(c.alt) && c.alt.length) ALTK[s] = c.alt[c.alt.length - 1]; });\n", h, count=1)
     return h
 
+# Temiz kategori adresleri (src/tohumexpress/kat-yol.js; kullanıcı isteği, Aralık 2026): /kategori?k=sebze&alt=… → /sebze-tohumlari/…
+# Sayfadaki eski bağlantıları ve kategori sayfasının k/alt okumasını (__kq, window.KATQ) Worker yanıtta çevirir; burada yalnız betikle
+# kurulan adresler: arama kutusu /ara?q=…, ürün sayfası yolu verisi. Yalnız Tohum Express sayfalarında (ilaçlama pompası bu işlevi çağırmaz).
+KAT_KODLAR = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere']
+def kat_yol_sayfa(h, f):
+    h = h.replace("location.href='/kategori'+(v?'?q='+encodeURIComponent(v):'?k=sebze')", "location.href=(v?'/ara?q='+encodeURIComponent(v):'/sebze-tohumlari')")
+    h = h.replace("UrunArama.open() : location.href='/kategori'", "UrunArama.open() : location.href='/topraklar'")
+    if f == 'tohumexpress-urun.html':  # sayfa yolu yapılandırılmış verisi (betikte kurulur; bağlantılar Worker'ın tarayıcı betiğiyle çevrilir)
+        e = "item: 'https://tohumexpress.com/kategori?k=' + (KATK[kat] || 'sebze') }"
+        if e in h: h = h.replace(e, "item: 'https://tohumexpress.com' + ((window.teKatYol && teKatYol('/kategori?k=' + (KATK[kat] || 'sebze'))) || '/kategori?k=' + (KATK[kat] || 'sebze')) }")
+        else: print('UYARI: ürün sayfası sayfa yolu verisi bulunamadı')
+    if f == 'tohumexpress-kategori.html' and 'new URLSearchParams(location.search)' not in h: print('UYARI: kategori sayfasında URLSearchParams(location.search) bulunamadı (Worker k/alt değerini buradan verir)')
+    return h
+
+def kat_altlar(F):
+    """Sitedeki bağlantılarda geçen alt kategori adları ({k: [ad]}): Worker yeni yoldan alt kategoriyi bunlarla bulur."""
+    from urllib.parse import unquote_plus
+    import html as _h
+    A = {}
+    desen = re.compile(r'(?:tohumexpress-kategori\.html|kategori)\?k=([a-z]+)(?:&amp;|&)alt=([^"\'&<>\s#`\\)]+)')
+    metinler = [v[2] for k, v in F.items() if not v[1] and not k.startswith('/~') and (k.endswith('.html') or k.endswith('.json'))]
+    metinler.append(open(os.path.join(VERI, 'blog', 'yazilar.json'), encoding='utf-8').read())
+    for t in metinler:
+        for k, a in desen.findall(t.replace('\\u0026', '&')):
+            if k not in KAT_KODLAR or '{' in a or '$' in a: continue
+            ad = unquote_plus(_h.unescape(a)).strip()
+            if ad and ad not in A.setdefault(k, []): A[k].append(ad)
+    for _, k, a in EKIPMAN_MENU:
+        if a and a not in A.setdefault(k, []): A[k].append(a)
+    return A
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
@@ -229,6 +260,7 @@ def dosyalar():
             h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
             if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
+            h = kat_yol_sayfa(h, f)
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
             out['/' + f] = [TUR['.html'], 0, h]
     foto = os.path.join(TASLAK, 'tohumexpress-foto')
@@ -302,8 +334,8 @@ YONLENDIR = {
     '/dsv-lippa-lisuna-6-mix-cim-tohumu-1-kg': '/dsv-lippa-lisuna-6-mix-cim-tohumu',
     '/dsv-lippa-special4s-cim-tohumu-1-kg': '/dsv-lippa-special-4s-cim-tohumu',
     '/dsv-lippa-tamu-5-mix-cim-tohumu-1-kg': '/dsv-lippa-tamu-5-mix-cim-tohumu',
-    '/altinvadi-5li-sebze-tohumu-seti': K + '?k=set',
-    '/tigem-ata-tohumu-dere-otu': K + '?k=ata',
+    '/altinvadi-5li-sebze-tohumu-seti': '/aylik-tohum-setleri',
+    '/tigem-ata-tohumu-dere-otu': '/ata-tohumlari',
     # Growland paketli 6 F1 ürün: Arzuman markasıyla eklenip aynı gün düzeltildi (scripts/tohumexpress-growland-marka.py)
     '/arzuman-kavun-tohumu-ananas-f1-10-adet': '/growland-kavun-tohumu-ananas-f1-10-adet',
     '/arzuman-karpuz-tohumu-f1-10-adet': '/growland-karpuz-tohumu-f1-10-adet',
@@ -312,8 +344,9 @@ YONLENDIR = {
     '/arzuman-hiyar-tohumu-kornison-f1-10-adet': '/growland-hiyar-tohumu-kornison-f1-10-adet',
     '/arzuman-biber-tohumu-tatli-demre-f1-10-adet': '/growland-biber-tohumu-tatli-demre-f1-10-adet',
     # kategoriler ve markalar
-    '/tohumlar': K + '?k=sebze', '/sebze-tohumu-1': K + '?k=sebze', '/ata-tohumu': K + '?k=ata', '/tigem': K + '?k=ata',
-    '/cicek-tohumu-1': K + '?k=cicek', '/cim-tohumu-1': K + '?k=cim', '/organik-toprak-dogal-gubreler': K + '?k=toprak',
+    # kategori hedefleri temiz adreslerle (src/tohumexpress/kat-yol.js); /kategori?… biçimine yönlendirme zinciri olmasın
+    '/tohumlar': '/sebze-tohumlari', '/sebze-tohumu-1': '/sebze-tohumlari', '/ata-tohumu': '/ata-tohumlari', '/tigem': '/ata-tohumlari',
+    '/cicek-tohumu-1': '/cicek-tohumlari', '/cim-tohumu-1': '/cim-ve-yonca-tohumlari', '/organik-toprak-dogal-gubreler': '/topraklar',
     '/kati-solucan-gubresi': '/hasturk-kati-solucan-gubresi',
     '/altinvadi': K + '?m=Altınvadi', '/arzuman': K + '?m=Arzuman', '/dsv-lippa': K + '?m=Dsv-Lippa', '/hg-': K + '?m=HG', '/hasturk-gubre': K + '?m=Hastürk Gübre',
     # sayfalar
@@ -1007,6 +1040,7 @@ def worker_kodu(kv=None):
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',
         'const URUNLER = new Set(' + json.dumps(U) + ');',
         'const YONLENDIR = ' + json.dumps(YONLENDIR, ensure_ascii=False) + ';',
+        'const KAT_ALTLAR = ' + json.dumps(kat_altlar(F), ensure_ascii=False, separators=(',', ':')) + ';',
         'const GIZLI = new Set(' + json.dumps(GIZLI) + ');',
         'const BASE = ' + json.dumps(temel(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const URUN_PARCA = ' + json.dumps(yorum_ekle(URUN_PARCA), ensure_ascii=False, separators=(',', ':')) + ';',
