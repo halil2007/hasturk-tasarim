@@ -304,6 +304,13 @@ YONLENDIR = {
     '/dsv-lippa-tamu-5-mix-cim-tohumu-1-kg': '/dsv-lippa-tamu-5-mix-cim-tohumu',
     '/altinvadi-5li-sebze-tohumu-seti': K + '?k=set',
     '/tigem-ata-tohumu-dere-otu': K + '?k=ata',
+    # Growland paketli 6 F1 ürün: Arzuman markasıyla eklenip aynı gün düzeltildi (scripts/tohumexpress-growland-marka.py)
+    '/arzuman-kavun-tohumu-ananas-f1-10-adet': '/growland-kavun-tohumu-ananas-f1-10-adet',
+    '/arzuman-karpuz-tohumu-f1-10-adet': '/growland-karpuz-tohumu-f1-10-adet',
+    '/arzuman-sari-karpuz-tohumu-f1-10-adet': '/growland-sari-karpuz-tohumu-f1-10-adet',
+    '/arzuman-kavun-tohumu-kirkagac-f1-10-adet': '/growland-kavun-tohumu-kirkagac-f1-10-adet',
+    '/arzuman-hiyar-tohumu-kornison-f1-10-adet': '/growland-hiyar-tohumu-kornison-f1-10-adet',
+    '/arzuman-biber-tohumu-tatli-demre-f1-10-adet': '/growland-biber-tohumu-tatli-demre-f1-10-adet',
     # kategoriler ve markalar
     '/tohumlar': K + '?k=sebze', '/sebze-tohumu-1': K + '?k=sebze', '/ata-tohumu': K + '?k=ata', '/tigem': K + '?k=ata',
     '/cicek-tohumu-1': K + '?k=cicek', '/cim-tohumu-1': K + '?k=cim', '/organik-toprak-dogal-gubreler': K + '?k=toprak',

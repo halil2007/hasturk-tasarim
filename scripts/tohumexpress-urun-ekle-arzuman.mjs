@@ -2,6 +2,7 @@
 // Yeni ürünler (Tohum Express): Arzuman tohumlarından katalogda olmayanlar (Aralık 2026), toplu ekleme.
 // Yöntem chrysamed / osmocote betikleriyle aynı: her kayıt panelin "Yeni ürün" isteğiyle
 // (POST /api/v1/products → src/tohumexpress/katalog-api.js urunApi) bellekteki bir KV üzerinde oluşturulur, çıktı JSON'a yazılır.
+// MARKA alanı olan kayıtlar o markayla (Growland: scripts/tohumexpress-growland-marka.py), diğerleri Arzuman.
 // Ürün verisi (ad, kategori, alt kategori, fiyat, SKU, barkod, meta, açıklama): veri/tohumexpress/arzuman-yeni.json
 // (scripts/tohumexpress-urun-ekle-arzuman.py --hazirla üretir). KV yazımı, yedek, kilit ve denetimler aynı .py'de.
 // Stok 0, aktif: sayfa görünür ve dizinlenir, sipariş alınmaz. KDV mevcut tohum ürünleriyle aynı (%20).
@@ -28,7 +29,7 @@ export async function kayit(u, K0 = {}) {
   const K = JSON.parse(JSON.stringify(K0));
   const G = galeri(u);
   const GOVDE = {
-    name: u.AD, slug: u.S, brand: 'Arzuman', active: true, tax_rate: 20, category: u.KAT, subcategories: u.ALT,
+    name: u.AD, slug: u.S, brand: u.MARKA || 'Arzuman', active: true, tax_rate: 20, category: u.KAT, subcategories: u.ALT,
     description: u.aciklama, meta_title: u.metab, meta_description: u.meta,
     images: G.map((g) => 'https://tohumexpress.com/g/' + g + '/image_1080.webp'),
     price: u.F, list_price: null, quantity: 0, sku: u.SKU, barcode: u.BARKOD,
@@ -41,7 +42,8 @@ export async function kayit(u, K0 = {}) {
   if (durum !== 201) throw new Error(u.S + ': ürün oluşturulamadı: ' + durum + ' ' + JSON.stringify(govde));
   const c = K[u.S];
   if (!c) throw new Error('beklenen adres oluşmadı: ' + u.S);
-  c.urun_id = uuid5(AD_UZAY + ':urun:' + u.S); c.id = uuid5(AD_UZAY + ':secenek:' + u.S);
+  const ks = u.KIMLIK || u.S; // adresi sonradan değişen ürünlerde (Growland) kimlik ilk adresten türetilir, aynı kalır
+  c.urun_id = uuid5(AD_UZAY + ':urun:' + ks); c.id = uuid5(AD_UZAY + ':secenek:' + ks);
   c.img = G[0] + '/image_540.webp'; c.galeri = G.map((g) => g + '/image_1080.webp');
   delete c.guncelleme; // .py yazım anında ekler
   return c;

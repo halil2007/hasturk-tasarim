@@ -60,8 +60,14 @@ from urllib.parse import quote as _q
 ANA_K = {'ilaclama': 'ekipman&alt=' + _q('İlaçlama Pompaları'), 'elaleti': 'ekipman&alt=' + _q('Bahçe El Aletleri'), 'hasere': 'hasere'}
 
 
+# Adresten yanlış türeyen ana kategoriler: sitede KV "kategori" alanı (KAT_C) geçerli; burada da aynısı
+# (scripts/tohumexpress-growland-marka.py KAT_DUZ ile aynı tutulmalı)
+KAT_ISTISNA = {'arzuman-kiz-gozu-cicegi-tohumu-100-adet': 'cicek', 'fare-kulagi-tohumu-500-gr': 'cim'}
+
+
 def kat_tohum(s):
     # Sitedeki katOfA_ ile aynı kural (taslak/tohumexpress-ana-sayfa.html)
+    if s in KAT_ISTISNA: return KAT_ISTISNA[s]
     if s in KSAY_F: return 'fide'
     if s in KSAY_T: return 'toprak'
     if re.search(r'ayi-sebze', s): return 'set'

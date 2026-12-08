@@ -7,6 +7,7 @@
 #       · sonuc.json "yeni" + kullanıcının onayladığı 13 adet 100 g dökme paket (bizde hiç 100 g tohum yok); dışarıda
 #         bırakılanlar HARIC'te (gerekçeli).
 #       · Ad = özgün metindeki ad (marka başta değilse "Arzuman " eklenir); marka Arzuman; KDV %20; stok 0, aktif.
+#         Growland paketli 6 F1 ürün (MARKA alanı) önceki veriden aynen korunur: scripts/tohumexpress-growland-marka.py.
 #       · SKU = görsel dosya adındaki stok kodu. Arzuman'da başka bir sayfada da geçen kod küçük pakete aittir:
 #         100 g kayıtta boş. Katalogla (urun-kimlik.json, canlı katalog) çakışan kod boş.
 #       · Barkod: EAN-13 denetim hanesi tutmuyorsa, Arzuman'da birden çok sayfada geçiyorsa ya da katalogla/eklenenlerle
@@ -145,6 +146,11 @@ def hazirla(kay, ham):
         t = [x[k] for x in out]; assert len(t) == len(set(t)), k
     t = [x['SKU'].upper() for x in out if x['SKU']]; assert len(t) == len(set(t)), 'SKU tekrarı'
     t = [x['BARKOD'] for x in out if x['BARKOD']]; assert len(t) == len(set(t)), 'barkod tekrarı'
+    # Growland markalı paketler (scripts/tohumexpress-growland-marka.py): adres, ad, marka ve metin önceki veriden korunur
+    if os.path.exists(VERI):
+        ONCE = {x['KAYNAK']: x for x in json.load(open(VERI, encoding='utf-8')) if x.get('MARKA') == 'Growland'}
+        for j, x in enumerate(out):
+            if x['KAYNAK'] in ONCE: out[j] = {**ONCE[x['KAYNAK']], '_g': x['_g']}
     n = 0
     for x in out:
         for i, f in enumerate(x.pop('_g'), 1):
@@ -172,7 +178,7 @@ for s, C in YENI.items():
     assert 140 <= len(C['meta']) <= 160, (s, len(C['meta']))
     assert not re.search(r'\bHG\b', C['metab'] + ' ' + C['meta']), s
     assert C['aktif'] is True and C['stok'] == 0 and C['fiyat'] > 0 and C['eski'] is None, s
-    assert C['kategori'] in ('sebze', 'aroma', 'cicek') and C['kdv'] == 20 and C['marka'] == 'Arzuman', s
+    assert C['kategori'] in ('sebze', 'aroma', 'cicek') and C['kdv'] == 20 and C['marka'] in ('Arzuman', 'Growland'), s
     assert re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}', C['id']), s
     if C.get('sku'): SKU.append(C['sku'])
     if C.get('barkod'): BAR.append(C['barkod'])
