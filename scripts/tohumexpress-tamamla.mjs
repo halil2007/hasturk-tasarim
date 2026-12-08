@@ -21,13 +21,13 @@ const parca = [
 const ctx = { window: {}, console };
 vm.createContext(ctx);
 vm.runInContext(parca.join('\n') + '\n;var KAT_C = {};\n' + blok('// TAMAMLA_BAS', '// TAMAMLA_SON')
-  + '\n;globalThis.__T = { TAMAMLA, URUN, KAT_C, YS_KAT };', ctx);
-const { TAMAMLA, URUN, KAT_C, YS_KAT } = ctx.__T;
+  + '\n;globalThis.__T = { TAMAMLA, URUN, KAT_C, YS_KAT, TM_ALT };', ctx);
+const { TAMAMLA, URUN, KAT_C, YS_KAT, TM_ALT } = ctx.__T;
 
-// Katalogda sonradan eklenen ürünlerin kategorisi (ürün sayfasında CANLI'dan gelir): yeni ürünler ve ekipman
+// Katalogda sonradan eklenen ürünlerin kategorisi ve alt kategorisi (ürün sayfasında CANLI'dan gelir): yeni ürünler ve ekipman
 for (const f of ['yeni-urunler-site.json', 'ekipman-site.json']) {
   let d = {}; try { d = JSON.parse(readFileSync(K + 'veri/tohumexpress/' + f, 'utf8')); } catch (e) {}
-  for (const [s, r] of Object.entries(d)) { if (!URUN[s]) URUN[s] = r.slice(0, 6); if (r[7]) KAT_C[s] = r[7]; }
+  for (const [s, r] of Object.entries(d)) { if (!URUN[s]) URUN[s] = r.slice(0, 6); if (r[7]) KAT_C[s] = r[7]; if (r[6] && !TM_ALT[s]) TM_ALT[s] = [r[6]]; }
 }
 for (const [s, k] of Object.entries(YS_KAT)) if (!KAT_C[s]) KAT_C[s] = k;
 

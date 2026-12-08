@@ -65,7 +65,7 @@ def urun(h):
     h = _r(h, r'(<div class="info">[\s\S]*?<h1 class="serif">)[^<]*(</h1>)', r'\g<1>\g<2>', 'h1')
     h = _r(h, r'<p class="sub">[^<]*</p>', '<p class="sub"></p>', 'sub')
     h = _r(h, r'<div class="price">[^<]*<small>', '<div class="price"><small>', 'price')
-    h = _r(h, r'<div class="upsell">[\s\S]*?</a></div>', '<div class="upsell"><img src="' + YER + '" alt=""><div><b></b><small></small></div><a href="/kategori">+ Ekle</a></div>', 'upsell')
+    h = _r(h, r'<div class="upsell"(?: hidden)?>(?:</div>|[\s\S]*?</a></div>)', '<div class="upsell" hidden></div>', 'upsell')  # öneri kutusu betikle dolar; uygun öneri yoksa gizli kalır
     h = _r(h, r'<div class="minis">[\s\S]*?</div></div>', '<div class="minis"><div><b>Güvenli ödeme</b> 256 bit SSL</div><div><b>Bize sorun</b> ürün seçimi</div></div>', 'minis')
     # tohum bilgi kutuları (ekim, çimlenme, takvim): yapı korunur (ortak betik onlara dokunur), içerik boş ve gizli
     h = _r(h, r'(<div class="facts">)[\s\S]*?(</div>\s*<div class="yearbar">)', r'\g<1><div><small></small><b></b></div><div><small></small><b></b></div><div><small></small><b></b></div>\g<2>', 'facts')

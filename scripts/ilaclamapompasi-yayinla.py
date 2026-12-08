@@ -302,7 +302,7 @@ def ip_temizle(h, f):
         h = re.sub(r'<script type="application/ld\+json">(?:(?!</script>).)*"@type": ?"Blog".*?</script>', '', h, count=1, flags=re.S)  # Tohum Express yazılarının listesi
         h = re.sub(r'(<h1 class="serif">İlaçlama rehberi</h1><p [^>]*>[^<]*</p>)', r'<!--BLOG_GIRIS-->\1<!--/BLOG_GIRIS-->', h, count=1)
     if f == 'urun':
-        h = re.sub(r'\s*<div class="upsell">.*?</a></div>', '', h, count=1, flags=re.S)
+        h = re.sub(r'\s*<div class="upsell"(?: hidden)?></div>', '', h, count=1)
         h = re.sub(r'\s*<div class="facts">(?:\s*<div>.*?</div>)*\s*</div>', '', h, count=1, flags=re.S)
         h = re.sub(r'\s*<div class="yearbar">\s*<div class="lb">.*?</div>\s*<div class="yb" id="yb">.*?</div>\s*</div>', '', h, count=1, flags=re.S)
         h = re.sub(r'\s*<section class="blk" id="ekim">.*?</section>', '', h, count=1, flags=re.S)

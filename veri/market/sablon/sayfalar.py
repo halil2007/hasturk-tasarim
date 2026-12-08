@@ -27,7 +27,7 @@ def urun(h):
     h = _r(h, r'(<div class="info">[\s\S]*?<h1 class="serif">)[^<]*(</h1>)', r'\g<1>\g<2>', 'h1')
     h = _r(h, r'<p class="sub">[^<]*</p>', '<p class="sub"></p>', 'sub')
     h = _r(h, r'<div class="price">[^<]*<small>', '<div class="price"><small>', 'price')
-    h = _r(h, r'<div class="upsell">[\s\S]*?</a></div>', '<div class="upsell"><img src="' + YER + '" alt=""><div><b></b><small></small></div><a href="/kategori">+</a></div>', 'upsell')
+    h = _r(h, r'<div class="upsell"(?: hidden)?>(?:</div>|[\s\S]*?</a></div>)', '<div class="upsell" hidden></div>', 'upsell')  # öneri kutusu betikle dolar; uygun öneri yoksa gizli kalır
     h = _r(h, r'<div class="minis">[\s\S]*?</div></div>', '<div class="minis"><div></div><div></div></div>', 'minis')
     h = _r(h, r'(<div class="facts">)[\s\S]*?(</div>\s*<div class="yearbar">)', r'\g<1><div><small></small><b></b></div><div><small></small><b></b></div><div><small></small><b></b></div>\g<2>', 'facts')
     h = _r(h, r'(<div class="yearbar">\s*<div class="lb">)[\s\S]*?(</div>\s*<div class="yb")', r'\g<1><span></span><span></span>\g<2>', 'yearbar')

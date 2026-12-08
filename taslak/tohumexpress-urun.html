@@ -644,11 +644,25 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   .ship.ok .bar i { background: var(--g-l); }
   .stock { font-size: 13.5px; color: var(--g); font-weight: 600; }
   .stock::before { content: "●"; margin-right: 6px; font-size: 10px; vertical-align: 1px; }
-  .upsell { margin-top: 16px; border: 1.5px dashed #cfd9c6; background: #fff; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
-  .upsell img { width: 52px; height: 52px; object-fit: contain; background: var(--cream); border-radius: 10px; padding: 4px; }
-  .upsell b { display: block; font-size: 14px; }
-  .upsell small { color: var(--muted); font-size: 12.5px; }
-  .upsell a { margin-left: auto; flex: none; font-weight: 700; color: var(--g); font-size: 14px; border: 1.5px solid var(--g); border-radius: 10px; padding: 7px 12px; }
+  .upsell { margin-top: 16px; border: 1.5px solid #dfe7d6; background: #fff; border-radius: 16px; padding: 12px 14px; }
+  .upsell[hidden] { display: none; }
+  .upsell .uh b { display: block; font-size: 14.5px; color: var(--g-dd); line-height: 1.3; }
+  .upsell .uh small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .upsell ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  .upsell li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #eef2ea; }
+  .upsell li:first-child { border-top: 0; }
+  .upsell .ui img { display: block; width: 52px; height: 52px; object-fit: contain; background: var(--cream); border-radius: 10px; padding: 3px; }
+  .upsell .ub { min-width: 0; }
+  .upsell .ut { display: block; font-size: 11.5px; font-weight: 700; color: var(--g); letter-spacing: .02em; }
+  .upsell .un { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+  .upsell .un:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .upsell .up { display: block; font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+  .upsell .ue { min-height: 40px; font: inherit; font-weight: 700; color: var(--g); font-size: 13.5px; background: #fff; border: 1.5px solid var(--g); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+  .upsell .ue { min-width: 104px; text-align: center; }
+  .upsell .ue:hover { background: var(--g-s); }
+  .upsell .uok { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid #eef2ea; font-size: 13px; font-weight: 600; color: var(--g-dd); }
+  .upsell .uok a { color: var(--g); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .upsell .ue.on { background: var(--g-s); color: var(--g-dd); cursor: default; }
   .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .minis div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
   .minis b { color: var(--ink); }
@@ -1004,7 +1018,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
         <div class="row2"><button class="now2">Hemen al</button><a class="wa2" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>WhatsApp<span class="wk"> ile sipariş</span></a></div>
         <div class="ship" id="ship"><div class="st"><span id="shipTx"></span></div><div class="bar"><i id="shipBar"></i></div></div>
         <span class="stock">Stokta</span>
-        <div class="upsell"><img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e7d22873-057f-43a4-b103-d2537bbfc695/540/premium-fide-topragi.webp" alt=""><div><b>Tohumu fide toprağında başlatın</b><small>Premium Fide Toprağı · ₺249</small></div><a href="tohumexpress-urun.html?u=hg-premium-fide-topragi">+ Ekle</a></div>
+        <div class="upsell" hidden></div>
         <div class="minis"><div><b>Güvenli ödeme</b> 256 bit SSL</div><div><b>Uzmanımıza sorun</b> ekim ve bakım</div></div>
       </div>
 
@@ -1302,8 +1316,65 @@ const FIDELI = /domates|biber|patl[ıi]can|lahana|brokoli|karnabahar|marul|kerev
 // Aromatik fideler (saksı/aromatik toprağı); marul, pazı, hindiba gibi yapraklı sebze fideleri sebze toprağına gider
 const AROMA_FIDE = /nane|maydanoz|dereotu|adacayi|itir|feslegen|reyhan|kekik|biberiye|rezene/;
 const KARISIM = 'kendi-toprak-karisimini-olustur';
+// EK_TUR: ekipman, halk sağlığı (haşere), bitki besini, özel toprak ve katkılar. Yalnız kategori, alt kategori (CANLI.alt) ve ürün adındaki
+// anahtar kelimeye dayalı açık kurallar; eşleşme yoksa öneri yok (kutu gizlenir).
+const TM_ALT = {}; Object.entries((typeof window !== 'undefined' && window.CANLI) || {}).forEach(([s, c]) => { if (Array.isArray(c.alt) && c.alt.length) TM_ALT[s] = c.alt; });
+const tmAltVar = (s, a) => (TM_ALT[s] || []).includes(a);
+const tmAd = (s) => String(URUN[s] ? URUN[s][0] : '').toLocaleLowerCase('tr');
+// Ürün ailesi: aynı ürünün başka boyutu (addaki ilk ölçüye kadar olan kısım; "İnsektisit Plus 500 Ml" = "İnsektisit Plus 1 Lt")
+const tmAile = (s) => { const w = tmAd(s).replace(/ı/g, 'i').split(/\s[|+(]|\s-\s/)[0].replace(/[^a-z0-9çğöşü]+/g, ' ').trim().split(' '); const i = w.findIndex((x) => /^\d/.test(x)); return (i >= 2 ? w.slice(0, i) : w.filter((x) => !/^\d/.test(x) && !/^(lt|l|ml|gr|g|kg|litre|adet|cm|mm|m|x)$/.test(x))).join(' '); };
+const tmAyniAile = (a, b) => { if (a === b) return true; const x = tmAile(a), y = tmAile(b); return x === y || (/ /.test(x) && y.startsWith(x + ' ')) || (/ /.test(y) && x.startsWith(y + ' ')); };
+const tmGizli = (s) => typeof window !== 'undefined' && window.GIZLI_U && window.GIZLI_U[s];
+const tmHepsi = (f) => Object.keys(URUN).filter((x) => !tmGizli(x) && f(x));
+const tmEkTur = (s) => {
+  const k = KAT_C[s], a = tmAd(s);
+  if (k === 'hasere') return tmAltVar(s, 'Fare İlaçları') || /fare/.test(a) ? 'hasere-fare' : 'hasere';
+  if (k === 'ekipman') return tmAltVar(s, 'İlaçlama Pompası Yedek Parçası') || /yedek parça/.test(a) ? 'pompa-parca' : tmAltVar(s, 'İlaçlama Pompaları') || /pompa|püskürtücü|pulverizatör/.test(a) ? 'pompa' : tmAltVar(s, 'Sulama Malzemeleri') || /hortum|sulama/.test(a) ? 'sulama' : 'elaleti';
+  if (/çimlendirme toprağı/.test(a) && !TPS.has(s)) return 'toprak:PF';
+  if (!URUN[s] || TPS.has(s) || FALT[s] || s === KARISIM || /tohum/.test(a) || (k && !/toprak|gubre/.test(k))) return '';
+  if (/biochar|humik|humix|solucan gübresi(?!.*(toprağı|torf|cocopeat))/.test(a)) return 'toprak:KSG';
+  if (/düzenleyici|torf|perlit|vermik|cocopeat|kokopit|coco|pomza|bilye|hidroton|taş/.test(a) && !/toprağı/.test(a)) return 'katki';
+  if (/toprağı|toprak/.test(a)) return 'toprak-ozel';
+  if (/besin/.test(a)) return 'besin';
+  return /gübre|sprey|boncuk|parlatıcı|set/.test(a) || k ? 'bakim' : '';
+};
+// Bitki grupları: besin adı ↔ toprak adı (orkide besini → orkide toprağı …)
+const TM_BITKI = [[/orkide/, /orkide/], [/kaktüs|sukulent|cactus/, /kaktüs|sukulent|aloe|paşa kılıcı/], [/yeşil yapraklı|salon|evergreen/, /salon|monstera|benjamin|sarmaşı|difenbahya|para ağacı|şeflera|fil kulağı|ejder|yuka|kauçuk|areka|pilea|zamia|dua çiçeği|barış çiçeği/], [/çiçekli|petal/, /çiçe|menekşe|sardunya|begonvil|antoryum|yasemin|hibiscus|gül/], [/genel|tüm bitkiler/, /genel|saksı toprağı|bitki toprağı/]];
+const tmSivi = (s) => /konsantre|\d+([.,]\d+)?\s*(lt|litre)\b/.test(tmAd(s)) && !/sprey|kovucu|set|paket/.test(tmAd(s));
+const tmElPompa = () => tmHepsi((x) => KAT_C[x] === 'ekipman' && (tmAltVar(x, 'El Tipi İlaçlama Pompası') || /el tipi|püskürtücü/.test(tmAd(x))) && !/şarjlı|akülü|köpük/.test(tmAd(x))).sort((a, b) => (/\b2 lt\b/.test(tmAd(b)) - /\b2 lt\b/.test(tmAd(a))) || (URUN[b][4] - URUN[a][4]) || URUN[a][2] - URUN[b][2]);
+const tmHasAlt = (s) => (TM_ALT[s] || []).filter((x) => x !== 'Böcek İlaçları');
+const tmAyniHedef = (s) => { const A = tmHasAlt(s); return tmHepsi((x) => KAT_C[x] === 'hasere' && !tmAyniAile(x, s) && !/set|paket/.test(tmAd(x)) && tmHasAlt(x).some((y) => A.includes(y))).map((x) => [x, tmHasAlt(x).filter((y) => A.includes(y)).length + (/jel|gel|yem|toz|blok|pasta|tane/.test(tmAd(x)) ? 0.5 : 0)]).sort((a, b) => b[1] - a[1]).map((x) => x[0]); };
+const tmPompaIlac = () => tmHepsi((x) => KAT_C[x] === 'hasere' && tmSivi(x)).sort((a, b) => (/konsantre/.test(tmAd(b)) - /konsantre/.test(tmAd(a))) || URUN[a][2] - URUN[b][2]);
+const tmParcalar = () => tmHepsi((x) => tmEkTur(x) === 'pompa-parca');
+const tmParcaUyum = (x) => /^(uzman|pomsan|delta)\b/.test(tmAd(x)) && tmEkTur(x) === 'pompa' && !tmAltVar(x, 'El Tipi İlaçlama Pompası') && !/akülü|şarjlı|lityum|püskürtücü|el tipi/.test(tmAd(x));
+const TM_ALET = /tırmı|tirmi|kürek|çapa|fide dikme|ot sökme|soğanı ekme|makas|testere|karıştırma kabı|kenar çiti|ayırıcı|bahçe seti/;
+const tmAletTur = (x) => (tmAd(x).match(TM_ALET) || [tmAile(x)])[0];
+// Listeyi neden etiketiyle birleştirir: [[neden, [ürünler]], …] → sırayla birer birer (çeşit görünsün)
+const tmHarmanla = (G) => { const L = [], N = {}; for (let i = 0; G.some(([, l]) => i < l.length); i++) G.forEach(([n, l]) => { const x = l[i]; if (x && !L.includes(x)) { L.push(x); if (n) N[x] = n; } }); return [L, N]; };
+const tmEkOner = (s, t) => {
+  const a = tmAd(s);
+  if (t === 'hasere' || t === 'hasere-fare') {
+    const P = t === 'hasere' && tmSivi(s) ? tmElPompa().slice(0, 1) : [], H = tmAyniHedef(s);
+    const [L, N] = tmHarmanla([['Uygulamak için', P], ['Aynı zararlıya karşı', H]]);
+    return [P.length ? 'Uygulama için pompa ve tamamlayıcı ürünler' : 'Aynı zararlıya karşı diğer ürünler', P.length ? 'Sıvı ilaç pompayla püskürtülerek uygulanır' : '', L, N];
+  }
+  if (t === 'pompa') { const Pr = tmParcaUyum(s) ? tmParcalar() : [], I = tmPompaIlac(); const [L, N] = tmHarmanla([['Yedek parça', Pr], ['Pompayla uygulanan ilaç', I]]); return [Pr.length ? 'Pompanız için yedek parça ve ilaç' : 'Pompayla uygulanan ilaçlar', '', L, N]; }
+  if (t === 'pompa-parca') { const [L, N] = tmHarmanla([['Diğer yedek parça', tmParcalar().filter((x) => x !== s)], ['Uyumlu pompa', tmHepsi(tmParcaUyum).sort((x, y) => (URUN[y][4] - URUN[x][4]) || URUN[x][2] - URUN[y][2])]]); return ['Uyumlu pompalar ve diğer parçalar', 'Uzman, Pomsan ve Delta pompalarıyla uyumlu', L, N]; }
+  if (t === 'elaleti') { const A = (TM_ALT[s] || []).filter((x) => x !== 'Bahçe El Aletleri'), tt = tmAletTur(s), gor = new Set([tt]); const L = tmHepsi((x) => x !== s && tmEkTur(x) === 'elaleti').map((x) => [x, (TM_ALT[x] || []).some((y) => A.includes(y)) ? 1 : 0]).sort((p, q) => q[1] - p[1]).map((p) => p[0]).filter((x) => { const k = tmAletTur(x); if (gor.has(k)) return false; gor.add(k); return true; }); return ['Diğer bahçe el aletleri', 'Toprak işleme, dikim ve bakım için', L, {}]; }
+  if (t === 'sulama') { const h = /hortum/.test(a); return ['Sulama için birlikte kullanılanlar', h ? 'Hortumun ucuna takılan sulama tabancası' : 'Tabancayla kullanılan bahçe hortumları', tmHepsi((x) => x !== s && tmEkTur(x) === 'sulama' && /hortum/.test(tmAd(x)) !== h), {}]; }
+  if (t === 'besin') { const g = TM_BITKI.find(([b]) => b.test(a)); const L = g ? tmHepsi((x) => tmEkTur(x) === 'toprak-ozel' && !/set/.test(tmAd(x)) && g[1].test(tmAd(x)) && (g === TM_BITKI[3] ? !TM_BITKI[2][1].test(tmAd(x)) : true)) : []; return ['Bu besinin uygun olduğu bitkiler için toprak', '', L, {}]; }
+  if (t === 'toprak-ozel') {
+    if (/set/.test(a)) return ['', '', [], {}];
+    if (/lahana/.test(a)) return ['Bu toprağa dikebileceğiniz fideler', 'Lahanagil fideleri ve gübre', [...fideler(/Sebze/, /lahana|brokoli|karnabahar|kale|alabas|pak-choi|tatsoi|romanesco/), TP.SSG, TP.KSG], {}];
+    const g = TM_BITKI.find(([, tp]) => tp.test(a)); const B = g ? tmHepsi((x) => tmEkTur(x) === 'besin' && g[0].test(tmAd(x))) : [];
+    return ['Bu toprakla kullanılan besin ve gübreler', B.length ? 'Bitkiye özel sıvı besin ve solucan gübresi' : 'Sıvı ve katı solucan gübresi', [...B, TP.SSG, TP.KSG], {}];
+  }
+  if (t === 'katki') { const KT = [['PER', /perlit/], ['VER', /vermik/], ['COC', /cocopeat|kokopit|coco/], ['POT', /torf|sphagnum|potgrond/]], m = KT.find(([, re]) => re.test(a)); return ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', m ? KT.filter((x) => x !== m).map(([k]) => TP[k]) : [], {}]; }
+  return ['', '', [], {}];
+};
 const turTespit = (s) => {
   if (s === KARISIM) return 'karisim';
+  { const e = tmEkTur(s); if (e) return e; }
   if (KAT_C[s] && KAT_C[s] !== 'toprak' && KAT_C[s] !== 'sebze') return { fide: 'fide-sebze', ata: 'sebze-fideli', aroma: 'aroma', cicek: 'cicek', cim: 'cim', meyve: 'cilek', set: 'set', yatak: 'yatak', saksi: 'saksi' }[KAT_C[s]];
   const ad = (URUN[s] || [''])[0], a = FALT[s];
   if (TPS.has(s)) return 'toprak:' + Object.keys(TP).find((k) => TP[k] === s);
@@ -1325,6 +1396,7 @@ const TK = (...k) => k.map((x) => TP[x]);
 function TAMAMLA(s) {
   const t = turTespit(s); let r;
   switch (t) {
+    case 'hasere': case 'hasere-fare': case 'pompa': case 'pompa-parca': case 'elaleti': case 'sulama': case 'besin': case 'toprak-ozel': case 'katki': r = tmEkOner(s, t); break;
     case 'sebze-fideli': r = ['Tohumu fide toprağında başlatın', 'Viyolde çimlendirme ve fide yetiştirme için', TK('PF', 'TAB', 'SAS', 'SSG', 'PER')]; break;
     case 'sebze-dogrudan': r = ['Ekeceğiniz toprağı hazırlayın', 'Doğrudan toprağa ekilen sebzeler için', TK('BV', 'SST', 'KSG', 'SSG')]; break;
     case 'aroma': r = ['Aromatik bitkiler için saksı toprağı', 'Saksıda ve balkonda yetiştirme için', TK('ARO', 'PF', 'TAB', 'SSG')]; break;
@@ -1351,10 +1423,10 @@ function TAMAMLA(s) {
     case 'toprak:KSG': case 'toprak:SSG': r = ['Gübreyle birlikte', 'Sebze toprakları ve dikime hazır fideler', [TP.BV, TP.SST, ...sebzeFide(6), t === 'toprak:KSG' ? TP.SSG : TP.KSG]]; break;
     case 'yatak': r = ['Yatağı doldurmak ve dikmek için', 'Sebze yetiştirme toprağı, gübre ve dikime hazır fideler', [TP.BV, TP.SST, TP.KSG, TP.LEO, ...sebzeFide(4)]]; break;
     case 'saksi': r = ['Saksıyı doldurmak için', 'Saksı toprağı, torf ve gübre', [TP.ARO, TP.POT, TP.PF, TP.SSG, ...tohumlar((x) => x === 'cicek').slice(0, 3)]]; break;
-    default: r = ['Birlikte iyi gider', '', TK('PF', 'SSG')];
+    default: r = ['', '', []];
   }
-  const L = [...new Set(r[2])].filter((x) => x !== s && URUN[x]);
-  return { baslik: r[0], alt: r[1], liste: [...L.filter((x) => URUN[x][4]), ...L.filter((x) => !URUN[x][4])] };
+  const L = [...new Set(r[2])].filter((x) => x !== s && URUN[x] && !tmGizli(x));
+  return { baslik: r[0], alt: r[1], liste: [...L.filter((x) => URUN[x][4]), ...L.filter((x) => !URUN[x][4])], neden: r[3] || {} };
 }
 // Sepete doğrudan eklenebilecek anahtar: seçenekli üründe stoktaki ilk seçenek
 const ekleAnahtar = (s) => { const o = VARY[s]; if (!o) return s; const v = o.v.find((x) => x[3]) || o.v[0]; return s + '|' + v[0]; };
@@ -1572,7 +1644,22 @@ ciz = () => { sayac(); cekmece(); if (typeof kargo === 'function') kargo(); };
 document.querySelectorAll('.acts a')[1].addEventListener('click', (e) => { e.preventDefault(); ac(false); });
 sayac(); cekmece();
 kargo();
-{ const TM = TAMAMLA(UU); document.getElementById('birlikte').innerHTML = TM.liste.slice(0, 8).map((x) => card(x)).join(''); const hd = document.getElementById('birlikte').closest('section').querySelector('.head'); hd.querySelector('h2').textContent = TM.baslik; hd.querySelector('.eyb').textContent = 'Birlikte iyi gider'; if (!TM.liste.length) document.getElementById('birlikte').closest('section').remove(); const up = document.querySelector('.upsell'); const k0 = TM.liste.find((x) => URUN[x][4] && (TPS.has(x) || TPS.has(UU))); if (up && k0) { const ek = ekleAnahtar(k0); up.querySelector('img').src = IMG(URUN[k0][5]); up.querySelector('b').textContent = TM.baslik; up.querySelector('small').textContent = URUN[ek][0] + ' · ' + tl(URUN[ek][2]); const a = up.querySelector('a'); a.setAttribute('data-add', ek); a.href = 'tohumexpress-urun.html?u=' + encodeURIComponent(k0); } else if (up) up.remove(); }
+{ const TM = TAMAMLA(UU); document.getElementById('birlikte').innerHTML = TM.liste.slice(0, 8).map((x) => card(x)).join(''); const hd = document.getElementById('birlikte').closest('section').querySelector('.head'); hd.querySelector('h2').textContent = TM.baslik; hd.querySelector('.eyb').textContent = 'Birlikte iyi gider'; if (!TM.liste.length) document.getElementById('birlikte').closest('section').remove(); upsellCiz(TM); }
+// UPSELL: satın alma kutusunun altında en çok 3 tamamlayıcı ürün (stokta, aynı ürün ailesinden değil). Ad ve görsel ürün sayfasına gider,
+// "+ Ekle" sayfadan ayrılmadan sepete ekler (seçenekli üründe stoktaki ilk seçenek). Uygun öneri yoksa kutu görünmez.
+function upsellCiz(TM) {
+  const up = document.querySelector('.upsell'); if (!up) return;
+  const yalnizToprak = /^(sebze|aroma|cicek|cilek|cim|set|fide)/.test(String(turTespit(UU))), sec = [];
+  TM.liste.forEach((x) => { if (sec.length < 3 && URUN[x] && URUN[x][4] && (!yalnizToprak || TPS.has(x)) && !tmAyniAile(x, UU) && !sec.some((y) => tmAyniAile(x, y))) sec.push(x); });
+  if (!sec.length || !TM.baslik) { up.hidden = true; up.innerHTML = ''; return; }
+  const sepette = (k) => (typeof SEPET !== 'undefined' ? SEPET : sepetOku()).some((y) => y[0] === k);
+  up.innerHTML = `<div class="uh"><b>${esc(TM.baslik)}</b>${TM.alt ? `<small>${esc(TM.alt)}</small>` : ''}</div><ul>${sec.map((x) => {
+    const ek = ekleAnahtar(x), u = URUN[ek] || URUN[x], h = 'tohumexpress-urun.html?u=' + encodeURIComponent(x), ic = sepette(ek), n = TM.neden && TM.neden[x];
+    return `<li><a class="ui" href="${h}" tabindex="-1" aria-hidden="true"><img src="${IMG(u[5] || URUN[x][5])}" alt="" loading="lazy"></a><div class="ub">${n ? `<span class="ut">${esc(n)}</span>` : ''}<a class="un" href="${h}">${esc(u[0])}</a><span class="up">${tl(u[2])}</span></div><button type="button" class="ue${ic ? ' on' : ''}" data-upek="${esc(ek)}"${ic ? ' disabled' : ''} aria-label="${esc(u[0])} sepete ekle">${ic ? '✓ Sepette' : '+ Ekle'}</button></li>`;
+  }).join('')}</ul>`;
+  up.hidden = false;
+  if (!up.dataset.dinle) { up.dataset.dinle = 1; up.addEventListener('click', (e) => { const b = e.target.closest('[data-upek]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (b.disabled) return; const ek = b.dataset.upek, c = ((window.CANLI || {})[anaSlug(ek)]) || {}; sepeteKoy(ek, Math.max(1, +c.minA || 1), true); { const t = document.getElementById('teToast'); if (t) t.style.display = 'none'; } /* sessiz eklemede ilk kez oluşan bildirim görünür kalmasın; onay kutunun içinde */ b.textContent = '✓ Sepette'; b.classList.add('on'); b.disabled = true; if (!up.querySelector('.uok')) up.insertAdjacentHTML('beforeend', '<p class="uok" role="status">✓ Sepete eklendi. <a href="tohumexpress-sepet.html">Sepete git →</a></p>'); }); }
+}
 sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-cherry-domates-tohumu-5-gr", "altinvadi-pembe-domates-tohumu-5-gr", "altinvadi-sirik-domates-tohumu-5-gr", "arzuman-koy-tipi-domates-tohumu", "arzuman-msc-50-yer-domatesi-tohumu-5-gr", "arzuman-marmande-domates-tohumu", "ayas-beyaz-bodur-domates-ata-tohumu-50-adet", "turuncu-salkim-domates-ata-tohumu-50-adet"] : Object.keys(URUN).filter((x) => x !== UU && KATAD(x) === KATAD(UU) && (!TURU[UU] || TURU[x] === TURU[UU] || true)).sort((a, b) => (TURU[b] === TURU[UU]) - (TURU[a] === TURU[UU])).slice(0, 12));
 </script>
 <script>/* HEMEN_AL */ document.querySelector('.now2').addEventListener('click', () => { if (!URUN[UU][4]) return; document.querySelector('.add2').click(); location.href = 'tohumexpress-odeme.html'; });</script>
@@ -1631,7 +1718,7 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
   .wa2 { white-space: nowrap; font-size: 14px; padding: 0 10px; }
   @media (max-width: 400px) { .wa2 .wk { display: none; } }
   .buy .teSy { margin: 12px 0 14px; }
-  .upsell { padding: 10px 12px; } .upsell b { font-size: 13.5px; } .upsell img { width: 46px; height: 46px; }
+  .upsell { padding: 10px 12px; } .upsell li { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 9px; } .upsell .ui img { width: 46px; height: 46px; } .upsell .ue { padding: 7px 8px; min-width: 96px; }
   .side-box dt:empty, .side-box dd:empty { display: none; }
   .main-im { aspect-ratio: auto !important; height: min(78vw, 320px); }
   .thumbs { grid-auto-columns: 52px !important; }
