@@ -1726,6 +1726,89 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
   m.addEventListener('click', (e) => { if (Math.abs(dx) > 8 && !e.target.closest('button')) { e.preventDefault(); e.stopPropagation(); dx = 0; } }, true);
   addEventListener('keydown', (e) => { if (/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) return; if (e.key === 'ArrowRight') git(cur + 1, 1); else if (e.key === 'ArrowLeft') git(cur - 1, -1); });
 })();</script>
+<style>/* GORSEL_BUYUT */
+.main-im img#mainImg { cursor: zoom-in; }
+.main-im .gbz-ac { position: absolute; left: 14px; bottom: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 3px 10px rgba(0,0,0,.12); display: grid; place-items: center; cursor: pointer; color: #17201a; z-index: 2; }
+.main-im .gbz-ac svg { width: 19px; height: 19px; }
+.gbz { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,22,17,.62); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; overscroll-behavior: contain; }
+.gbz-kutu { background: #fff; border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.35); width: min(1100px, 100%); height: min(860px, 94vh); display: flex; flex-direction: column; overflow: hidden; }
+@media (max-width: 700px) { .gbz { padding: 0; background: #fff; } .gbz-kutu { border-radius: 0; box-shadow: none; width: 100%; height: 100%; } .gbz.acik .gbz-kutu { animation: none; } }
+.gbz.acik { display: flex; animation: gbGir .18s ease-out; } .gbz.acik .gbz-kutu { animation: gbKutu .2s ease-out; }
+@keyframes gbKutu { from { transform: scale(.96); } to { transform: none; } }
+@keyframes gbGir { from { opacity: 0; } to { opacity: 1; } }
+.gbz-ust { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 12px; flex: none; }
+.gbz-ust .gbz-say { font-size: 14px; font-weight: 600; color: #4a564d; min-width: 56px; }
+.gbz-ust .gbz-ip { font-size: 13px; color: #6b766e; text-align: center; flex: 1; }
+.gbz-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #f1f3f1; color: #17201a; display: grid; place-items: center; cursor: pointer; flex: none; }
+.gbz-btn:hover { background: #e4e8e4; } .gbz-btn svg { width: 22px; height: 22px; }
+.gbz-sahne { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.gbz-sahne img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: 50% 50%; cursor: zoom-in; -webkit-user-drag: none; will-change: transform; }
+.gbz-sahne.buyuk img { cursor: grab; } .gbz-sahne.buyuk.tut img { cursor: grabbing; }
+.gbz-sahne .gbz-ok { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; box-shadow: 0 4px 14px rgba(0,0,0,.12); background: #fff; }
+.gbz-sahne .gbz-ok.l { left: 14px; } .gbz-sahne .gbz-ok.r { right: 14px; }
+.gbz-alt { flex: none; display: flex; gap: 8px; justify-content: center; padding: 10px 14px 14px; overflow-x: auto; scrollbar-width: none; }
+.gbz-alt button { flex: none; width: 60px; height: 60px; border: 1.5px solid #e2e6e2; border-radius: 10px; background: #fff; padding: 4px; cursor: pointer; }
+.gbz-alt button.on { border-color: var(--g, #2f7d3b); box-shadow: inset 0 0 0 1px var(--g, #2f7d3b); }
+.gbz-alt img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 700px) { .gbz-sahne .gbz-ok { display: none; } .gbz-ust .gbz-ip { font-size: 12px; } .gbz-alt button { width: 52px; height: 52px; } }
+</style>
+<script>/* GORSEL_BUYUT: ana görsele tıklayınca tam ekran açılır; tıklama/çift dokunma, tekerlek ve iki parmakla yakınlaştırma, sürükleyerek gezinme. */ (function () {
+  const m = document.querySelector('.main-im'), ana = document.getElementById('mainImg'); if (!m || !ana || typeof IM === 'undefined') return;
+  const SV = { kapat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>', sol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>', sag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>', buyut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>' };
+  const ac = document.createElement('button'); ac.type = 'button'; ac.className = 'gbz-ac'; ac.setAttribute('aria-label', 'Görseli büyüt'); ac.innerHTML = SV.buyut; m.appendChild(ac);
+  const gbz = document.createElement('div'); gbz.className = 'gbz'; gbz.setAttribute('role', 'dialog'); gbz.setAttribute('aria-modal', 'true'); gbz.setAttribute('aria-label', 'Ürün görseli');
+  gbz.innerHTML = `<div class="gbz-kutu"><div class="gbz-ust"><span class="gbz-say"></span><span class="gbz-ip"></span><button type="button" class="gbz-btn gbz-kapat" aria-label="Kapat">${SV.kapat}</button></div><div class="gbz-sahne"><button type="button" class="gbz-btn gbz-ok l" aria-label="Önceki görsel">${SV.sol}</button><img alt="" draggable="false"><button type="button" class="gbz-btn gbz-ok r" aria-label="Sonraki görsel">${SV.sag}</button></div><div class="gbz-alt"></div></div>`;
+  document.body.appendChild(gbz);
+  const sahne = gbz.querySelector('.gbz-sahne'), im = sahne.querySelector('img'), say = gbz.querySelector('.gbz-say'), alt = gbz.querySelector('.gbz-alt');
+  const dokunmatik = matchMedia('(pointer: coarse)').matches;
+  gbz.querySelector('.gbz-ip').textContent = dokunmatik ? 'Yakınlaştırmak için iki kez dokunun veya iki parmakla açın' : 'Yakınlaştırmak için tıklayın, tekerlekle büyütün';
+  const buyukU = (u) => /cdn\.myikas\.com/.test(u) ? u.replace(/\/image_(540|720|1080)\./, '/image_1950.') : u;
+  let i = 0, s = 1, tx = 0, ty = 0, acikmi = false, gecmis = false;
+  const MAX = 4;
+  const uygula = (anim) => { im.style.transition = anim ? 'transform .22s ease-out' : 'none'; im.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; sahne.classList.toggle('buyuk', s > 1.01); };
+  const sinirla = () => { const W = sahne.clientWidth, H = sahne.clientHeight, w = im.offsetWidth * s, h = im.offsetHeight * s; const mx = Math.max(0, (w - W) / 2), my = Math.max(0, (h - H) / 2); tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+  // (px, py): sahnenin ortasına göre nokta; o noktayı sabit tutarak ölçek değiştir
+  const olcekle = (yeni, px, py, anim) => { yeni = Math.max(1, Math.min(MAX, yeni)); tx = px - (px - tx) * (yeni / s); ty = py - (py - ty) * (yeni / s); s = yeni; if (s <= 1.01) { s = 1; tx = 0; ty = 0; } sinirla(); uygula(anim); };
+  const nokta = (x, y) => { const r = sahne.getBoundingClientRect(); return [x - r.left - r.width / 2, y - r.top - r.height / 2]; };
+  const sifirla = () => { s = 1; tx = 0; ty = 0; uygula(false); };
+  const goster = (n) => { const L = IM.length; i = (n + L) % L; sifirla(); const u = IM[i]; im.onerror = () => { im.onerror = null; im.src = u; }; im.src = buyukU(u); say.textContent = L > 1 ? (i + 1) + ' / ' + L : ''; alt.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i)); const on = alt.children[i]; on && on.scrollIntoView({ block: 'nearest', inline: 'center' }); };
+  const ac_ = () => { if (acikmi) return; acikmi = true; const L = IM.length; alt.style.display = L > 1 ? '' : 'none'; gbz.querySelectorAll('.gbz-ok').forEach((b) => (b.style.display = L > 1 ? '' : 'none'));
+    alt.innerHTML = IM.map((u, j) => `<button type="button" aria-label="Görsel ${j + 1}"><img src="${u.replace('/image_1080.', '/image_540.')}" alt=""></button>`).join('');
+    im.alt = ana.alt || ''; gbz.classList.add('acik'); document.documentElement.style.overflow = 'hidden'; goster(typeof cur === 'number' ? cur : 0);
+    try { history.pushState({ gbz: 1 }, ''); gecmis = true; } catch (e) {} gbz.querySelector('.gbz-kapat').focus({ preventScroll: true }); };
+  const kapat = (geri) => { if (!acikmi) return; acikmi = false; gbz.classList.remove('acik'); document.documentElement.style.overflow = ''; if (typeof show === 'function' && typeof cur === 'number' && cur !== i) show(i); if (gecmis && geri !== false) { gecmis = false; history.back(); } gecmis = false; };
+  addEventListener('popstate', () => { if (acikmi) { gecmis = false; kapat(false); } });
+  ac.addEventListener('click', (e) => { e.stopPropagation(); ac_(); });
+  // Ana görsele tıklama (kaydırma değilse; GALERI_KAYDIR sürüklemeden sonraki tıklamayı zaten yutar)
+  m.addEventListener('click', (e) => { if (e.target.closest('button') || m.querySelector('.gk-yan')) return; ac_(); });
+  gbz.querySelector('.gbz-kapat').addEventListener('click', () => kapat()); gbz.addEventListener('click', (e) => { if (e.target === gbz) kapat(); });
+  gbz.querySelector('.gbz-ok.l').addEventListener('click', (e) => { e.stopPropagation(); goster(i - 1); });
+  gbz.querySelector('.gbz-ok.r').addEventListener('click', (e) => { e.stopPropagation(); goster(i + 1); });
+  alt.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) goster([...alt.children].indexOf(b)); });
+  addEventListener('keydown', (e) => { if (!acikmi) return; if (e.key === 'Escape') kapat(); else if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); goster(i + 1); } else if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); goster(i - 1); } else if (e.key === '+' || e.key === '=') olcekle(s * 1.5, 0, 0, true); else if (e.key === '-') olcekle(s / 1.5, 0, 0, true); }, true);
+  sahne.addEventListener('wheel', (e) => { e.preventDefault(); const [px, py] = nokta(e.clientX, e.clientY); olcekle(s * Math.exp(-e.deltaY * 0.0022), px, py, false); }, { passive: false });
+  // İşaretçi: tek parmak/fare = kaydır veya gezin; iki parmak = yakınlaştır
+  const P = new Map(); let bas = null, cimdik = null, sonDokun = 0, sonX = 0, sonY = 0;
+  sahne.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; try { sahne.setPointerCapture(e.pointerId); } catch (er) {} P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (P.size === 2) { const [a, b] = [...P.values()]; cimdik = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s0: s, tx0: tx, ty0: ty, m: nokta((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; bas = null; }
+    else if (P.size === 1) { bas = { x: e.clientX, y: e.clientY, tx0: tx, ty0: ty, t: Date.now(), hedefImg: e.target === im, oynadi: false }; sahne.classList.add('tut'); } });
+  sahne.addEventListener('pointermove', (e) => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (cimdik && P.size >= 2) { const [a, b] = [...P.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); const yeni = Math.max(1, Math.min(MAX, cimdik.s0 * d / cimdik.d)); const mm = nokta((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      tx = mm[0] - (cimdik.m[0] - cimdik.tx0) * (yeni / cimdik.s0); ty = mm[1] - (cimdik.m[1] - cimdik.ty0) * (yeni / cimdik.s0); s = yeni; sinirla(); uygula(false); return; }
+    if (!bas) return; const dx = e.clientX - bas.x, dy = e.clientY - bas.y; if (Math.abs(dx) > 6 || Math.abs(dy) > 6) bas.oynadi = true;
+    if (s > 1.01) { tx = bas.tx0 + dx; ty = bas.ty0 + dy; sinirla(); uygula(false); } else if (IM.length > 1) { tx = dx; ty = 0; uygula(false); } });
+  const birak = (e) => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId); sahne.classList.remove('tut');
+    if (cimdik) { if (P.size < 2) { cimdik = null; if (s <= 1.01) { s = 1; tx = 0; ty = 0; uygula(true); } } bas = null; return; }
+    if (!bas) return; const b = bas; bas = null; const dx = e.clientX - b.x;
+    if (s <= 1.01 && b.oynadi) { if (IM.length > 1 && Math.abs(dx) > 60) goster(i + (dx < 0 ? 1 : -1)); else { tx = 0; ty = 0; uygula(true); } return; }
+    if (b.oynadi || e.type === 'pointercancel') return;
+    // Dokunma / tıklama
+    const [px, py] = nokta(e.clientX, e.clientY);
+    if (e.pointerType === 'mouse') { if (!b.hedefImg && s <= 1.01) { kapat(); return; } olcekle(s > 1.01 ? 1 : 2.5, px, py, true); return; }
+    const simdi = Date.now(); if (simdi - sonDokun < 320 && Math.hypot(e.clientX - sonX, e.clientY - sonY) < 40) { sonDokun = 0; olcekle(s > 1.01 ? 1 : 2.5, px, py, true); } else { sonDokun = simdi; sonX = e.clientX; sonY = e.clientY; } };
+  ['pointerup', 'pointercancel'].forEach((ev) => sahne.addEventListener(ev, birak));
+  addEventListener('resize', () => { if (acikmi) { sinirla(); uygula(false); } });
+})();</script>
 <script>/* GA4_URUN */ addEventListener('load', function () { try { var k = typeof UU !== 'undefined' ? UU : null, i = k && teKalem(k, 1); if (i) teGA('view_item', { value: i.price, items: [i] }); } catch (e) {} });</script>
 <script>/* ABONE_FORM */ document.querySelectorAll('form.te-abone').forEach((f) => f.addEventListener('submit', async (e) => { e.preventDefault(); const i = f.querySelector('input'), b = f.querySelector('button'), n = f.parentElement.querySelector('.te-abone-n');
   const v = (i.value || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) { i.focus(); if (n) n.textContent = 'Geçerli bir e-posta adresi yazın.'; return; } b.disabled = true;
