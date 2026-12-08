@@ -9,7 +9,7 @@ import json, os, os, re, datetime
 K = '/home/user/hasturk-tasarim/'
 CIKTI = K + 'taslak/tohumexpress-urunbul/'
 SITE = 'https://tohumexpress.com'
-UB_BANNER = {k: '/g/banner/' + y + '/1200.webp' for k, y in {'sebze': 'sebze-tohumlari', 'fide': 'fideler', 'ata': 'ata-tohumlari', 'cicek': 'cicek-tohumlari', 'cim': 'cim-ve-yonca-tohumlari', 'yatak': 'bahce-yataklari-ve-kuleleri', 'gubre': 'gubreler', 'ilaclama': 'ilaclama-pompalari'}.items()}
+UB_BANNER = {k: '/g/banner/' + y + '/1200.webp' for k, y in {'sebze': 'sebze-tohumlari', 'fide': 'fideler', 'ata': 'ata-tohumlari', 'cicek': 'cicek-tohumlari', 'cim': 'cim-ve-yonca-tohumlari', 'yatak': 'bahce-yataklari-ve-kuleleri', 'gubre': 'gubreler', 'ilaclama': 'ilaclama-pompalari', 'aroma': 'aromatik-ve-yesillik-tohumlari'}.items()}
 CDN = 'https://cdn.myikas.com/images/'
 KAT_FOTO = SITE + '/tohumexpress-foto/kat-{}.webp'
 KARGO_ESIK, KARGO_UCRET = 975, 110
