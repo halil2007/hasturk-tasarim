@@ -152,7 +152,9 @@ for it in urunler:
 for it in urunler:
     ana, alt, cid = it['_ana'], it['_alt'], 'te-' + it['_ana']
     if alt:
-        aid = cid + '-' + slugla(alt)
+        # Sebze tohumunda alt kategori adı bir tür kategorisiyle aynıysa ("Biber Tohumu") o kategori kullanılır (çift kategori olmasın)
+        tid = next((t for t, a in TUR_AD.items() if a + ' Tohumu' == alt), None) if ana == 'sebze' else None
+        aid = 'te-sebze-' + tid if tid else cid + '-' + slugla(alt)
         if aid not in by_id: kat(aid, alt, (ANA_K[ana].split('&')[0] + '&alt=' + _q(alt)) if ana in ANA_K else ana, cid)
         cid = aid
     elif ana == 'sebze' and tur_say.get(it.get('_tur'), 0) >= 3:
