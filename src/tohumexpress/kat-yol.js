@@ -38,6 +38,7 @@ export function katalogKaydet(K) {
 }
 const altAdi = (k, ad) => { const m = ALT[k]; return m && Object.hasOwn(m, slugla(ad)) ? m[slugla(ad)] : null; };
 export const markaAdi = (slug) => (Object.hasOwn(MARKA, slug) ? MARKA[slug] : null);
+export const altAdlari = (k) => Object.values(ALT[k] || {}); // kategorinin bilinen alt kategori adları (filtre kutusundan alt kategori sayfasına gitmek için)
 
 // k (+ alt / alt2) → yeni yol; bilinmeyen alt kategori ana kategoriye düşer. Bilinmeyen k ya da kapalıysa null.
 export function katYolu(k, alt, alt2) {

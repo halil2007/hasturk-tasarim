@@ -74,7 +74,7 @@ import { googleApi } from './google.js';
 import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
 import { urunSayfasi, kategoriSayfasi, ogGenel, KAT_AD } from './seo-sunucu.js';
 import { ALT3, ALT3_UST, ALT3_METIN } from './alt3.js';
-import { KAT_YOL_ACIK, KAT_SLUG, ARA_YOL, altKaydet, altlariKaydet, ucuncuKaydet, markaKaydet, katalogKaydet, eskiHedef, yolCoz, adresCevir, sorguKalan, katIstemciJs, katSablonYol } from './kat-yol.js'; // temiz kategori adresleri
+import { KAT_YOL_ACIK, KAT_SLUG, ARA_YOL, altKaydet, altlariKaydet, ucuncuKaydet, markaKaydet, katalogKaydet, altAdlari, katYolu, eskiHedef, yolCoz, adresCevir, sorguKalan, katIstemciJs, katSablonYol } from './kat-yol.js'; // temiz kategori adresleri
 const KAT_BANNER = { sebze: 'Sebze Tohumları: Arzuman ve Altınvadi domates, fasulye ve hıyar tohumu paketleri', fide: 'Fideler: viyollerde lahana, marul, pak choi ve kırmızı lahana fideleri', ata: 'Ata Tohumları: Topak ve Yamula patlıcan, Ayaş domatesi ve Şahnalı biber ata tohumu paketleri', cim: 'Çim ve Yonca: DSV Lippa çim tohumları ile Gold Valley süs yoncası ve fare kulağı', cicek: 'Çiçek Tohumları: hercai menekşe, portakal nergisi, lavanta ve karagöz tohumları', yatak: 'Bahçe Yatakları ve Kuleleri: galvaniz yükseltilmiş yataklar ve katlı bahçe kuleleri', gubre: 'Gübreler: HasTürk sıvı ve katı solucan gübresi, Hümix sıvı hümik asit ve leonardit', aroma: 'Aromatik ve Yeşillik: Arzuman dereotu, maydanoz, roka ve nane tohumları', saksi: 'Saksılar: farklı renk ve biçimlerde iç ve dış mekân saksıları', toprak: 'Topraklar: sebze yetiştirme toprağı, limon ağacı toprağı, perlit, asidik torf ve cocopeat', hasere: 'Halk Sağlığı Ürünleri: Chrysamed İnsektisit Max, Unicid C-10, Envira Effect ve Repellent D30' }; // kategori bannerları: /g/banner/<slug>/(900|1774).webp
 export { Canli, Gorsel };
 
@@ -498,7 +498,17 @@ async function isle(req, env, ctx) {
       if (p === '/tohumexpress-kategori.html' && url.searchParams.get('q')) govde = govde.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'); // arama sonuç sayfaları dizine alınmaz
       const AM = typeof ALT_METIN === 'undefined' ? {} : ALT_METIN, am = kk && altAd && Object.hasOwn(AM, kk + '|' + altAd) ? AM[kk + '|' + altAd] : null;
       const a2q = kk === 'toprak' && !am ? url.searchParams.get('alt2') : null, a2m = a2q && Object.hasOwn(ALT3, a2q) && Object.hasOwn(ALT3_METIN, a2q) ? ALT3_METIN[a2q] : null; // üçüncü seviye kategori yazısı
-      const km = am || a2m || (kk && Object.hasOwn(AM, kk + '|') ? AM[kk + '|'] : KAT_METIN[kk]);
+      // Marka sayfası (/marka/<slug>): kendi başlığı, açıklaması, H1, girişi, bilgi metni ve SSS (veri/tohumexpress/marka-seo.json)
+      const mq = url.searchParams.get('q') ? '' : (url.searchParams.get('m') || '').trim(), MSD = typeof MARKA_SEO === 'undefined' ? {} : MARKA_SEO;
+      const ms = mq ? Object.values(MSD).find((x) => x && x.ad === mq) || null : null;
+      const km = am || a2m || ms || (kk && Object.hasOwn(AM, kk + '|') ? AM[kk + '|'] : KAT_METIN[kk]);
+      if (mq) {
+        const e3 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const M3 = ms || { metab: mq + ' Ürünleri', meta: mq + ' markasının Tohum Express\'teki ürünleri: ürün çeşitleri, boy seçenekleri ve kullanım bilgisi.', h1: mq, giris: mq + ' markasının Tohum Express\'teki ürünleri.' };
+        if (mq === '—') govde = govde.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'); // markasız ürünler sayfası dizine alınmaz
+        govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e3(baslikEk(M3.metab)) + '</title>').replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e3(M3.meta) + '">').replace(/<h1 id="kH">[^<]*<\/h1>/, '<h1 id="kH">' + e3(M3.h1) + '</h1>').replace(/<p id="kP">[^<]*<\/p>/, '<p id="kP">' + e3(M3.giris) + '</p>');
+        govde = govde.replace('</body>', '<script>window.ALT_SAYFA=' + JSON.stringify({ h1: M3.h1, giris: M3.giris, baslik: baslikEk(M3.metab), meta: M3.meta }).replace(/</g, '\\u003c') + ';(function(){var A=window.ALT_SAYFA,u=function(){var h=document.getElementById("kH"),p=document.getElementById("kP");if(h)h.textContent=A.h1;if(p)p.textContent=A.giris;document.title=A.baslik;var m=document.querySelector("meta[name=description]");if(m)m.setAttribute("content",A.meta);};if(document.readyState!=="loading")setTimeout(u,0);else addEventListener("DOMContentLoaded",function(){setTimeout(u,0);});})();</script>\n</body>');
+      }
       if (kk && KAT_METIN[kk]) { // kanonik adres: kategori (ve metni olan alt kategori); filtre/sayfa parametreleri hariç
         const kan = 'https://tohumexpress.com/kategori?k=' + encodeURIComponent(kk) + (am ? '&alt=' + encodeURIComponent(altAd) : '');
         govde = govde.replace('</head>', '<link rel="canonical" href="' + kan.replace(/&/g, '&amp;') + '">\n</head>');
@@ -507,6 +517,13 @@ async function isle(req, env, ctx) {
         const e1 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
         govde = govde.replace(/<title>[^<]*<\/title>/, '<title>' + e1(baslikEk(KAT_SEO[kk][0])) + '</title>');
         if (KAT_SEO[kk][1]) govde = govde.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + e1(KAT_SEO[kk][1]) + '">');
+      }
+      if (!am && kk && typeof KAT_SEO !== 'undefined' && KAT_SEO[kk] && !url.searchParams.get('alt2')) { // istemci betiği başlığı kısaltmasın (sunucudaki SEO başlığı ve açıklaması kalsın)
+        govde = govde.replace('</body>', '<script>(function(){var T=' + JSON.stringify(baslikEk(KAT_SEO[kk][0])).replace(/</g, '\\u003c') + ',u=function(){document.title=T};if(document.readyState!=="loading")setTimeout(u,0);else addEventListener("DOMContentLoaded",function(){setTimeout(u,0)});})();</script>\n</body>');
+      }
+      if (kk && !mq) { // "Alt kategori" filtre kutusu: işaretlenince alt kategorinin kendi sayfasına gider (kendi başlığı, açıklaması ve metni olan sayfa); kaldırılınca ana kategoriye döner
+        const ay = {}; for (const a of altAdlari(kk)) { const y = katYolu(kk, a); if (y && y !== '/' + KAT_SLUG[kk]) ay[a] = y; }
+        if (Object.keys(ay).length) govde = govde.replace('</body>', '<script>(function(){var Y=' + JSON.stringify(ay).replace(/</g, '\\u003c') + ',ANA=' + JSON.stringify('/' + KAT_SLUG[kk]) + ',CUR=' + JSON.stringify(am ? altAd : '').replace(/</g, '\\u003c') + ';document.addEventListener("change",function(e){var t=e.target;if(!t||!t.matches||!t.matches("input[data-k=alt],input[data-gk=alt]"))return;var v=t.value,h=t.checked?Y[v]:(v===CUR?ANA:null);if(!h||h===location.pathname)return;e.stopImmediatePropagation();location.href=h},true);})();</script>\n</body>');
       }
       if (am) { // alt kategori sayfası: başlık, açıklama, H1 ve giriş sunucuda
         const e0 = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
