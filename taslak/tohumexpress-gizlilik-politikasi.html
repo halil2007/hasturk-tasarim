@@ -1115,7 +1115,7 @@ function oneriMotoru(D) {
   const enDar = (s) => { const m = ad(s).match(/\((\d+)\s*[x×]\s*(\d+)\)/); return m ? Math.min(+m[1], +m[2]) : 0; };
   const seri = (s) => (/yonca/.test(ad(s)) ? 'yonca' : /yediveren/.test(ad(s)) ? 'yediveren' : '');
   const besinGrup = (s, g) => T(s, 'besin').filter((x) => bitkiGrup(x, 1) === g);
-  const toprakGrup = (s, g) => T(s, 'toprak-ozel').filter((x) => bitkiGrup(x, 2) === g);
+  const toprakGrup = (s, g) => { const L = T(s, 'toprak-ozel').filter((x) => bitkiGrup(x, 2) === g), b = BITKI.find((y) => y[0] === g); return b ? [...L.filter((x) => b[1].test(ad(x))), ...L.filter((x) => !b[1].test(ad(x)))] : L; }; // adı doğrudan gruba uyan (kaktüs toprağı) önde
   const ilk = (L, n) => L.filter((x) => satilir(x)).slice(0, n);
 
   // ---- Kurallar: tür → [başlık, alt başlık, [[gerekçe, aday listesi, en çok], …]] ----
@@ -1171,6 +1171,7 @@ function oneriMotoru(D) {
     'alet-toprak': (s) => ['Diğer bahçe el aletleri', 'Toprak işleme, dikim ve bakım için', [['Bahçe işleri için', T(s, 'alet-toprak', 'alet-dikim').filter((x) => x !== s), 3], ['Dikim toprağı', P('BV'), 1]]],
     'alet-budama': (s) => ['Diğer bahçe el aletleri', 'Toprak işleme ve bakım için', [['Bahçe işleri için', T(s, 'alet-toprak', 'alet-budama').filter((x) => x !== s), 3]]],
     'alet-ayirici': (s) => ['Çim ve çiçek alanı için', 'Çim tohumu ve bakım', [['Çim ekimi için', [...tohum(s, 'cim').slice(0, 2), ...P('CK')], 2], ['Bahçe işleri için', T(s, 'alet-toprak'), 1]]],
+    'dijital': (s) => (/perlit/.test(ad(s)) ? ['Rehberdeki karışımlar için', 'Perlit ve karışım bileşenleri', [['Rehberde anlatılan', T(s, 'katki-perlit'), 2], ['Karışım için', P('COC', 'VER'), 1]]] : ['', '', []]),
     'alet-kap': (s) => ['Karışım hazırlamak için', 'Kendi toprağınızın bileşenleri', [['Karışım için', P('COC', 'PER', 'VER', 'POT'), 3], ['Beslemek için', P('KSG'), 1]]],
   };
   // Gerçek siparişlerde birlikte alınanlar: kuralların dışında kalan ama türü uygun olan ürün en sona eklenir
