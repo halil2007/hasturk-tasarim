@@ -328,6 +328,7 @@ K = '/kategori'
 B = '/bilgi'
 # ikas'taki eski adresler → yeni adresler (301). Ürün adresleri aynı kaldığı için burada yalnız değişenler var.
 YONLENDIR = {
+    '/marka/hasturk': '/marka/hasturk-gubre',  # tek ürünlü HasTürk markası Hastürk Gübre'ye taşındı (Aralık 2026)
     # ürünler (ikas'taki adresi farklı olanlar)
     '/premium-fide-topragi': '/hg-premium-fide-topragi',
     '/premium-sebze-yetistirme-topragi': '/hg-bol-verimli-sebze-topragi',

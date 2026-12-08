@@ -449,29 +449,6 @@
    }
   ]
  },
- "hasturk": {
-  "ad": "HasTürk",
-  "metab": "HasTürk Tarım Perliti Kullanım Rehberi: 27 Sayfa PDF",
-  "meta": "HasTürk Gübre'nin hazırladığı 27 sayfalık tarım perliti rehberi: tane boyu seçimi, saksı, tarla, çim, fide ve hidroponik için karışım oranları.",
-  "h1": "HasTürk Perlit Rehberi",
-  "giris": "HasTürk markası altında mağazamızda HasTürk Gübre'nin hazırladığı dijital bir ürün bulunuyor: tarım perlitinin kullanımını anlatan 27 sayfalık PDF rehber.",
-  "baslik": "Rehberde neler var, nasıl alınır?",
-  "html": "<p>Tarım Perliti Kullanım Rehberi, perlitin ne olduğunu, hangi tane boyunun nerede kullanıldığını ve farklı alanlar için başlangıç karışım oranlarını tek kaynakta toplar.</p><table><tr><th>Bölüm</th><th>Konu</th></tr><tr><td>Temel bilgi</td><td>Perlit nedir, mineral bileşimi, tane boyu seçimi</td></tr><tr><td>Saksı ve harç</td><td>İç ve dış mekân bitkileri için karışımlar</td></tr><tr><td>Bahçe ve tarla</td><td>Sıkışan ve drenaj sorunu olan topraklar</td></tr><tr><td>Çim</td><td>Ekim öncesi tohum yatağı ve mevcut çimde uygulama</td></tr><tr><td>Sebze, meyve, fidan</td><td>Sera, bahçe, tarla ve dikim çukuru karışımları</td></tr><tr><td>Çoğaltma ve hidroponik</td><td>Çimlendirme, çelik köklendirme ve topraksız tarım</td></tr></table><p>Ürün PDF biçiminde, Türkçe ve dijitaldir. Sipariş tamamlanınca indirme bağlantısı sayfada görünür ve e-posta adresinize gönderilir; üyeyseniz Hesabım › Dijital ürünlerim bölümünde durur.</p><p>İndirmede sorun yaşanırsa rehber WhatsApp üzerinden de gönderilir. Rehberdeki oranlarla birlikte kullanmak için ince ve kalın tarım perlitleri Topraklar bölümünde bulunur.</p>",
-  "sss": [
-   {
-    "soru": "Rehberi kim hazırladı?",
-    "cevap": "Rehber HasTürk Gübre tarafından hazırlanmıştır."
-   },
-   {
-    "soru": "Rehber hangi biçimde?",
-    "cevap": "27 sayfalık, Türkçe bir PDF'tir. Sipariş sonrası indirme bağlantısı sayfada görünür ve e-postayla gönderilir."
-   },
-   {
-    "soru": "Rehberde hangi konular var?",
-    "cevap": "Perlitin temel özellikleri, tane boyu seçimi ve saksı, bahçe, tarla, çim, sebze, fidan, çoğaltma ve hidroponik için karışım oranları."
-   }
-  ]
- },
  "hasturk-gubre": {
   "ad": "Hastürk Gübre",
   "metab": "Hastürk Gübre: Katı ve Sıvı Solucan Gübresi, Hümix",
