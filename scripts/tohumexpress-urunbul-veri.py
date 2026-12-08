@@ -9,7 +9,7 @@ import json, os, os, re, datetime
 K = '/home/user/hasturk-tasarim/'
 CIKTI = K + 'taslak/tohumexpress-urunbul/'
 SITE = 'https://tohumexpress.com'
-UB_BANNER = {k: '/g/banner/' + y + '/1200.webp' for k, y in {'sebze': 'sebze-tohumlari', 'fide': 'fideler', 'ata': 'ata-tohumlari', 'cicek': 'cicek-tohumlari', 'cim': 'cim-ve-yonca-tohumlari', 'yatak': 'bahce-yataklari-ve-kuleleri', 'gubre': 'gubreler', 'ilaclama': 'ilaclama-pompalari', 'aroma': 'aromatik-ve-yesillik-tohumlari', 'saksi': 'saksilar', 'toprak': 'topraklar'}.items()}
+UB_BANNER = {k: '/g/banner/' + y + '/1200.webp' for k, y in {'sebze': 'sebze-tohumlari', 'fide': 'fideler', 'ata': 'ata-tohumlari', 'cicek': 'cicek-tohumlari', 'cim': 'cim-ve-yonca-tohumlari', 'yatak': 'bahce-yataklari-ve-kuleleri', 'gubre': 'gubreler', 'ilaclama': 'ilaclama-pompalari', 'aroma': 'aromatik-ve-yesillik-tohumlari', 'saksi': 'saksilar', 'toprak': 'topraklar', 'hasere': 'halk-sagligi-urunleri'}.items()}
 CDN = 'https://cdn.myikas.com/images/'
 KAT_FOTO = SITE + '/tohumexpress-foto/kat-{}.webp'
 KARGO_ESIK, KARGO_UCRET = 975, 110
@@ -256,7 +256,7 @@ config = {
     'trendPopular': False,          # sık arananlar yalnız bu liste (ziyaretçi eğilimi verisi yok)
     'trendBlock': False,
     # Kategoriler sekmesi kartları (2:1). Kullanıcının hazırladığı bannerlar (Aralık 2026) varsa onlar, yoksa ub-kat-*.webp
-    'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama']]
+    'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama', 'hasere']]
                 + [{'category': 'Gübreler', 'img': by_id['te-gubre']['img']}],
     'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar'],
     'categoryLast': [],
