@@ -36,7 +36,9 @@
   "KAYNAK": "ac77-lupin-lupinus-polyphyllus-15-ad",
   "AD": "Arzuman Lupin Çiçeği Tohumu (Lupinus polyphyllus) – 15 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754106003",
@@ -51,7 +53,9 @@
   "KAYNAK": "ac79-nigella-nigella-40-ad",
   "AD": "Arzuman Nigella Çiçeği Tohumu (Nigella damascena) – 40 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754106027",
@@ -117,7 +121,9 @@
   "KAYNAK": "adacayi-50-adet",
   "AD": "Arzuman Adaçayı Tohumu (Salvia officinalis) – 50 adet",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Aromatik Bitki Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104658",
@@ -132,7 +138,9 @@
   "KAYNAK": "aksam-sefasi-25-adet",
   "AD": "Arzuman Akşam Sefası Tohumu (Mirabilis jalapa) – 25 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104672",
@@ -216,7 +224,7 @@
   "AD": "Arzuman Süs Biberi Tohumu Mor Cin – 5 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 75,
   "SKU": "",
@@ -232,7 +240,9 @@
   "KAYNAK": "aslanagzi-100-adet",
   "AD": "Arzuman Aslanağzı Çiçeği Tohumu (Antirrhinum majus) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104689",
@@ -247,7 +257,9 @@
   "KAYNAK": "aster-50-adet",
   "AD": "Arzuman Aster Çiçeği Tohumu – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104696",
@@ -262,7 +274,9 @@
   "KAYNAK": "ates-cicegi-30-adet",
   "AD": "Arzuman Ateş Çiçeği Tohumu (Salvia splendens) – 30 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104702",
@@ -277,7 +291,9 @@
   "KAYNAK": "ay-yildiz-50-adet",
   "AD": "Arzuman Ay Yıldız Çiçeği Tohumu (Gaillardia) – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104719",
@@ -309,7 +325,9 @@
   "KAYNAK": "bakla-50-gr",
   "AD": "Arzuman Bakla Tohumu – 50 gr",
   "KAT": "sebze",
-  "ALT": [],
+  "ALT": [
+   "Diğer Sebze Tohumları"
+  ],
   "F": 75,
   "SKU": "ABK-01",
   "BARKOD": "8682754104153",
@@ -477,7 +495,9 @@
   "KAYNAK": "cin-evi-100-adet",
   "AD": "Arzuman Çin Evi Çiçeği Tohumu (Collinsia heterophylla) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105402",
@@ -560,7 +580,9 @@
   "KAYNAK": "dahlia-30-adet",
   "AD": "Arzuman Dahlia Çiçeği Tohumu (Dahlia) – 30 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ11",
   "BARKOD": "8682754104757",
@@ -575,7 +597,9 @@
   "KAYNAK": "dilber-kirpigi-50-adet",
   "AD": "Arzuman Dilber Kirpiği Çiçeği Tohumu – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104764",
@@ -624,7 +648,9 @@
   "KAYNAK": "ezan-cicegi-100-adet",
   "AD": "Arzuman Ezan Çiçeği Tohumu (Oenothera) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104771",
@@ -656,7 +682,9 @@
   "KAYNAK": "gece-guzeli-15-adet",
   "AD": "Arzuman Gece Güzeli Tohumu (Datura) – 15 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104788",
@@ -722,7 +750,9 @@
   "KAYNAK": "hanim-dugmesi-20-adet",
   "AD": "Arzuman Hanım Düğmesi Çiçeği Tohumu – 20 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104795",
@@ -754,7 +784,9 @@
   "KAYNAK": "hatim-cicegi-50-adet",
   "AD": "Arzuman Hatmi Çiçeği Tohumu (Alcea rosea) – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104801",
@@ -769,7 +801,9 @@
   "KAYNAK": "hazeran-50-adet",
   "AD": "Arzuman Hazeran Çiçeği Tohumu – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104818",
@@ -835,7 +869,9 @@
   "KAYNAK": "horozibigi-100-adet",
   "AD": "Arzuman Horozibiği Çiçeği Tohumu (Celosia) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104832",
@@ -850,7 +886,9 @@
   "KAYNAK": "husnuyusuf-100-adet",
   "AD": "Arzuman Hüsnüyusuf Çiçeği Tohumu (Dianthus barbatus) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104849",
@@ -899,7 +937,9 @@
   "KAYNAK": "ipek-sellaki-100-adet",
   "AD": "Arzuman İpek Çiçeği (Şellaki) Tohumu (Portulaca grandiflora) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104856",
@@ -914,7 +954,9 @@
   "KAYNAK": "kadeh-can-100-adet",
   "AD": "Arzuman Çan Çiçeği (Kadeh) Tohumu (Campanula) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104863",
@@ -1046,7 +1088,9 @@
   "KAYNAK": "kene-cicegi-5-adet",
   "AD": "Arzuman Kene Çiçeği Tohumu (Ricinus communis) – 5 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ27",
   "BARKOD": "8682754104917",
@@ -1061,7 +1105,9 @@
   "KAYNAK": "kina-30-adet",
   "AD": "Arzuman Kına Çiçeği Tohumu (Impatiens balsamina) – 30 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ28",
   "BARKOD": "8682754104924",
@@ -1161,7 +1207,9 @@
   "KAYNAK": "kirmizi-pancar-10-gr",
   "AD": "Arzuman Kırmızı Pancar Tohumu – 10 gr",
   "KAT": "sebze",
-  "ALT": [],
+  "ALT": [
+   "Kök Sebze Tohumu"
+  ],
   "F": 75,
   "SKU": "APN-01",
   "BARKOD": "8682754102784",
@@ -1176,7 +1224,9 @@
   "KAYNAK": "kisnis",
   "AD": "Arzuman Kişniş Tohumu (Coriandrum sativum) – 10 gr",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Aromatik Bitki Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754104276",
@@ -1191,7 +1241,9 @@
   "KAYNAK": "kivircik-frenk-maydanoz-10-gr-1",
   "AD": "Arzuman Maydanoz Tohumu Kıvırcık (Frenk) – 10 gr",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Maydanoz Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8698694071196",
@@ -1206,7 +1258,9 @@
   "KAYNAK": "kok-kereviz-10-gr",
   "AD": "Arzuman Kök Kereviz Tohumu – 10 gr",
   "KAT": "sebze",
-  "ALT": [],
+  "ALT": [
+   "Kök Sebze Tohumu"
+  ],
   "F": 75,
   "SKU": "AKE-01",
   "BARKOD": "8682754102098",
@@ -1238,7 +1292,9 @@
   "KAYNAK": "kontur-50-adet",
   "AD": "Arzuman Kontur Çiçeği Tohumu – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ29",
   "BARKOD": "8682754104931",
@@ -1287,7 +1343,9 @@
   "KAYNAK": "kosmos-30-adet",
   "AD": "Arzuman Kosmos Çiçeği Tohumu (Cosmos) – 30 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ30",
   "BARKOD": "8682754104948",
@@ -1302,7 +1360,9 @@
   "KAYNAK": "kraliyet-halisi-100-adet",
   "AD": "Arzuman Kraliyet Halısı Tohumu (Lobularia maritima) – 100 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105945",
@@ -1317,7 +1377,9 @@
   "KAYNAK": "laden-10-adet",
   "AD": "Arzuman Laden (Latin Çiçeği) Tohumu (Tropaeolum majus) – 10 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ31",
   "BARKOD": "8682754104955",
@@ -1349,7 +1411,9 @@
   "KAYNAK": "melisa-100-adet",
   "AD": "Arzuman Melisa (Oğul Otu) Tohumu (Melissa officinalis) – 100 adet",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Aromatik Bitki Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105471",
@@ -1364,7 +1428,9 @@
   "KAYNAK": "mine-50-adet",
   "AD": "Arzuman Mine Çiçeği Tohumu (Verbena) – 50 adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ33",
   "BARKOD": "8682754104979",
@@ -1447,7 +1513,9 @@
   "KAYNAK": "ozlem-cicegi-25-adet",
   "AD": "Arzuman Özlem Çiçeği Tohumu (Nemophila) – 25 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105952",
@@ -1462,7 +1530,9 @@
   "KAYNAK": "pamuk-cicegi-25-adet",
   "AD": "Arzuman Pamuk Çiçeği Tohumu – 25 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105969",
@@ -1529,7 +1599,7 @@
   "AD": "Arzuman Şalgam Tohumu – 10 gr",
   "KAT": "sebze",
   "ALT": [
-   "Turp Tohumu"
+   "Kök Sebze Tohumu"
   ],
   "F": 75,
   "SKU": "ATP-21",
@@ -1545,7 +1615,9 @@
   "KAYNAK": "saray-pati-kasim-pati-50-adet",
   "AD": "Arzuman Saray Patı (Kasımpatı) Tohumu (Callistephus chinensis) – 50 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105426",
@@ -1595,7 +1667,7 @@
   "AD": "Arzuman Sarı Süs Biberi Tohumu – 100 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 609,
   "SKU": "",
@@ -1612,7 +1684,7 @@
   "AD": "Arzuman Süs Biberi Tohumu Sarı – 5 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 75,
   "SKU": "ABİ-38",
@@ -1629,7 +1701,7 @@
   "AD": "Arzuman Süs Biberi Tohumu Sarı Cin Aşağı Bakan – 5 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 75,
   "SKU": "ABİ-39",
@@ -1645,7 +1717,9 @@
   "KAYNAK": "sarmasik-50-adet",
   "AD": "Arzuman Sarmaşık (Sabah Sefası) Tohumu (Ipomoea) – 50 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Sarmaşık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ37",
   "BARKOD": "8682754105013",
@@ -1660,7 +1734,9 @@
   "KAYNAK": "sarmasik-mavi-iri",
   "AD": "Arzuman Sarmaşık Tohumu Mavi İri (Sabah Sefası, Ipomoea)",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Sarmaşık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ38",
   "BARKOD": "8682754105020",
@@ -1794,7 +1870,9 @@
   "KAYNAK": "sus-aycicegi-50-adet",
   "AD": "Arzuman Süs Ayçiçeği Tohumu (Helianthus) – 50 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ40",
   "BARKOD": "8682754105044",
@@ -1810,7 +1888,7 @@
   "AD": "Arzuman Süs Biberi Tohumu Cin Aşağı Bakan – 100 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 609,
   "SKU": "",
@@ -1827,7 +1905,7 @@
   "AD": "Arzuman Süs Biberi Tohumu Cin Aşağı Bakan – 5 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 75,
   "SKU": "ABİ-36",
@@ -1843,7 +1921,9 @@
   "KAYNAK": "sus-kabagi",
   "AD": "Arzuman Süs Kabağı Tohumu",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Sarmaşık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ41",
   "BARKOD": "8682754105051",
@@ -1875,7 +1955,9 @@
   "KAYNAK": "tilki-kuyrugu-100-adet",
   "AD": "Arzuman Tilki Kuyruğu Çiçeği Tohumu – 100 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ44",
   "BARKOD": "8682754105082",
@@ -1890,7 +1972,9 @@
   "KAYNAK": "top-feslegen-top-reyhan-500-adet",
   "AD": "Arzuman Top Fesleğen (Top Reyhan) Tohumu (Ocimum basilicum) – 500 Adet",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Aromatik Bitki Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ52",
   "BARKOD": "8682754105167",
@@ -1956,7 +2040,9 @@
   "KAYNAK": "turbe-cicegi-30-adet",
   "AD": "Arzuman Türbe Çiçeği (Kına Çiçeği) Tohumu (Impatiens balsamina) – 30 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ45",
   "BARKOD": "8682754105099",
@@ -1988,7 +2074,9 @@
   "KAYNAK": "vapur-dumani-100-adet",
   "AD": "Arzuman Vapur Dumanı Tohumu (Ageratum) – 100 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ46",
   "BARKOD": "8682754105105",
@@ -2004,7 +2092,7 @@
   "AD": "Arzuman Süs Biberi Tohumu Yediveren Yukarı Bakan – 5 gr",
   "KAT": "sebze",
   "ALT": [
-   "Biber Tohumu"
+   "Süs Biberi Tohumu"
   ],
   "F": 75,
   "SKU": "ABİ-34",
@@ -2020,7 +2108,9 @@
   "KAYNAK": "yer-acelyasi-100-adet",
   "AD": "Arzuman Yer Açelyası Tohumu (Godetia) – 100 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Mevsimlik Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "",
   "BARKOD": "8682754105976",
@@ -2035,7 +2125,9 @@
   "KAYNAK": "yer-kupelisi-50-adet",
   "AD": "Arzuman Yer Küpelisi (Hasekiküpesi) Tohumu (Aquilegia) – 50 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ47",
   "BARKOD": "8682754105112",
@@ -2084,7 +2176,9 @@
   "KAYNAK": "yildiz-30adet",
   "AD": "Arzuman Yıldız Çiçeği (Dahlia) Tohumu – 30 Adet",
   "KAT": "cicek",
-  "ALT": [],
+  "ALT": [
+   "Çok Yıllık Çiçek Tohumu"
+  ],
   "F": 75,
   "SKU": "AÇ48",
   "BARKOD": "8682754105129",
@@ -2133,7 +2227,9 @@
   "KAYNAK": "d-giant-italiana-maydanoz-ithal-100-gr",
   "AD": "Arzuman Maydanoz Tohumu Giant Italiana – 100 gr",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Maydanoz Tohumu"
+  ],
   "F": 209,
   "SKU": "",
   "BARKOD": "8682754101640",
@@ -2148,7 +2244,9 @@
   "KAYNAK": "dereotu-derem-100-g",
   "AD": "Arzuman Dereotu Tohumu Derem – 100 gr",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Dereotu Tohumu"
+  ],
   "F": 269,
   "SKU": "",
   "BARKOD": "",
@@ -2197,7 +2295,9 @@
   "KAYNAK": "ispanak-matador-100-g",
   "AD": "Arzuman Ispanak Tohumu Matador – 100 gr",
   "KAT": "sebze",
-  "ALT": [],
+  "ALT": [
+   "Ispanak ve Pazı Tohumu"
+  ],
   "F": 269,
   "SKU": "",
   "BARKOD": "",
@@ -2246,7 +2346,9 @@
   "KAYNAK": "roka-rota-100-g",
   "AD": "Arzuman Roka Tohumu Rota – 100 gr",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Roka Tohumu"
+  ],
   "F": 209,
   "SKU": "",
   "BARKOD": "",
@@ -2261,7 +2363,9 @@
   "KAYNAK": "semizotu-yesim-100-g",
   "AD": "Arzuman Semizotu Tohumu Yeşim – 100 gr",
   "KAT": "sebze",
-  "ALT": [],
+  "ALT": [
+   "Semizotu Tohumu"
+  ],
   "F": 409,
   "SKU": "",
   "BARKOD": "",
@@ -2276,7 +2380,9 @@
   "KAYNAK": "tere-helen-100-g",
   "AD": "Arzuman Tere Tohumu Helen – 100 gr",
   "KAT": "aroma",
-  "ALT": [],
+  "ALT": [
+   "Tere Tohumu"
+  ],
   "F": 209,
   "SKU": "",
   "BARKOD": "",

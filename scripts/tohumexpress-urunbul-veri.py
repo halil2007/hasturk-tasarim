@@ -46,6 +46,8 @@ TB = json.load(open(K + 'bilgi/tohumlar.json', encoding='utf-8'))
 TUR_AD = {k: v.get('ad', k) for k, v in TB['turler'].items()}
 TUR_AD['hiyar'] = 'Salatalık'               # bilgi dosyasında "Hıyar (salatalık)"
 TUR_OF = {s: v.get('tur') for s, v in TB['urunler'].items()}
+# Tohum ürünlerinin alt kategorisi (KV "alt" ile aynı kaynak; scripts/tohumexpress-tohum-kategori.py)
+TOHUM_ALT_ADI = json.load(open(K + 'veri/tohumexpress/tohum-alt.json', encoding='utf-8'))['alt']
 
 # Sitenin ana kategorileri (anahtar → ad); tohumlar "Tohumlar" başlığı altında
 ADLAR = {'fide': 'Fideler', 'sebze': 'Sebze Tohumları', 'ata': 'Ata Tohumları', 'aroma': 'Aromatik & Yeşillik',
@@ -90,7 +92,7 @@ def ana_alt(s):
     if s in TOHUM:
         k = kat_tohum(s)
         if k in ('fide', 'toprak'): return k, None
-        return k, None
+        return k, TOHUM_ALT_ADI.get(s)
     return 'sebze', None
 
 
@@ -155,7 +157,7 @@ for it in urunler:
         # Sebze tohumunda alt kategori adı bir tür kategorisiyle aynıysa ("Biber Tohumu") o kategori kullanılır (çift kategori olmasın)
         tid = next((t for t, a in TUR_AD.items() if a + ' Tohumu' == alt), None) if ana == 'sebze' else None
         aid = 'te-sebze-' + tid if tid else cid + '-' + slugla(alt)
-        if aid not in by_id: kat(aid, alt, (ANA_K[ana].split('&')[0] + '&alt=' + _q(alt)) if ana in ANA_K else ana, cid)
+        if aid not in by_id: kat(aid, alt, (ANA_K[ana].split('&')[0] + '&alt=' + _q(alt)) if ana in ANA_K else (ana + '&alt=' + _q(alt)) if ana in TOHUM_ALT else ana, cid)
         cid = aid
     elif ana == 'sebze' and tur_say.get(it.get('_tur'), 0) >= 3:
         tur = it['_tur']
@@ -197,6 +199,10 @@ for c in cats:
         aday.sort(key=lambda it: (not it['st'], 'solucan' not in it['s']))   # gübre: solucan gübresi görseli
         c['img'] = aday[0]['img'] if aday else ''
 cats = [c for c in cats if c['k'] > 0]
+# Tohum alt kategorileri alfabetik, "Diğer …" en sonda (menüde düzenli görünsün)
+_tsira = lambda c: (0, '') if c.get('p') not in {'te-' + k for k in TOHUM_ALT} else (1 + c['n'].startswith('Diğer'), c['n'].replace('Ç', 'Cz').replace('İ', 'Iz').replace('Ö', 'Oz').replace('Ş', 'Sz').replace('Ü', 'Uz'))
+_ti = [i for i, c in enumerate(cats) if _tsira(c)[0]]
+for i, c in zip(_ti, sorted((cats[i] for i in _ti), key=_tsira)): cats[i] = c
 
 # Stokta olmayanlar en sona (aynı grupta sitenin sırası korunur)
 urunler.sort(key=lambda it: not it['st'])

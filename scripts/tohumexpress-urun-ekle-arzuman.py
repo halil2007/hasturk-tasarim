@@ -137,6 +137,9 @@ def hazirla(kay, ham):
         out.append({'S': S2, 'KAYNAK': s, 'AD': ad, 'KAT': y['kategori'], 'ALT': [y['alt_kategori']] if y.get('alt_kategori') else [],
                     'F': y['onerilen_fiyat'], 'SKU': sku, 'BARKOD': b, 'G': len(G), 'metab': metab, 'meta': meta,
                     'aciklama': ac, 'galt': a.get('alt', ''), '_g': G})
+    # Alt kategori: tohum ürünlerinin ortak kaynağı (veri/tohumexpress/tohum-alt.json; scripts/tohumexpress-tohum-kategori.py)
+    TA = json.load(open(os.path.join(KOK, 'veri/tohumexpress/tohum-alt.json'), encoding='utf-8'))['alt']
+    for x in out: x['ALT'] = [TA[x['S']]] if TA.get(x['S']) else []
     # eklenenler arasında SKU / adres / ad tekrarı olmasın
     for k in ('S', 'AD'):
         t = [x[k] for x in out]; assert len(t) == len(set(t)), k
