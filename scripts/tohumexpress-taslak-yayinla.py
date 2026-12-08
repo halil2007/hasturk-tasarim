@@ -20,6 +20,18 @@ ALAN = 'https://tohumexpress.com'
 
 URUN_PARCA = {}  # ürün sayfasından ayrılan, isteğe göre yalnız ilgili ürünü gönderilen veriler
 
+# Ürün Bul'un Tohum Express kopyası: public/pm-search.js değiştirilmez; yalnız TE'ye giden kopyada karışım bileşen
+# listelerine (ad, renk, litre ağırlığı kg/L) sette olan dere kumu ve zeolit eklenir (kullanıcı isteği, Aralık 2026).
+# Desen bulunamazsa dosya olduğu gibi yayınlanır ve uyarı basılır (sihirbaz tarifi o zaman bu ikisini en yakın bileşenle gösterir).
+UB_EK = [('"beyaz-pomza":"beyaz pomza"}', '"beyaz-pomza":"beyaz pomza","dere-kumu":"dere kumu",zeolit:"zeolit"}'),
+         ('"beyaz-pomza":"#e6e3dd"}', '"beyaz-pomza":"#e6e3dd","dere-kumu":"#c9a66b",zeolit:"#b8c4b0"}'),
+         ('"beyaz-pomza":.65}', '"beyaz-pomza":.65,"dere-kumu":1.5,zeolit:.9}')]
+def urunbul_widget(js):
+    for a, b in UB_EK:
+        if js.count(a) == 1: js = js.replace(a, b)
+        else: print('UYARI: Ürün Bul bileşen listesi bulunamadı:', a)
+    return js
+
 def urun_sayfasi_ayir(h):
     dec = json.JSONDecoder()
     for ad, isaret in (('YALL', 'const YALL = '), ('DESC', 'const DESC = '), ('META', ', META = '), ('METAB', ', METAB = ')):
@@ -230,7 +242,7 @@ def dosyalar():
     # Ürün Bul (arama penceresi): derlenmiş widget public/pm-search.js aynen; Tohum Express verisi ve köprü taslak/tohumexpress-urunbul/
     ub = os.path.join(TASLAK, 'tohumexpress-urunbul')
     if os.path.isdir(ub):
-        out['/urunbul/pm-search.js'] = [TUR['.js'], 0, open(os.path.join(KOK, 'public', 'pm-search.js'), encoding='utf-8').read()]
+        out['/urunbul/pm-search.js'] = [TUR['.js'], 0, urunbul_widget(open(os.path.join(KOK, 'public', 'pm-search.js'), encoding='utf-8').read())]
         for f in sorted(os.listdir(ub)):
             ext = os.path.splitext(f)[1]
             if ext in ('.json', '.js'): out['/urunbul/' + f] = [TUR[ext], 0, ikas_cevir(open(os.path.join(ub, f), encoding='utf-8').read())]

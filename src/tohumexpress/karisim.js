@@ -58,11 +58,10 @@ export function formulBul(tablo, ad) {
   return en;
 }
 
-// Ürün Bul (public/pm-search.js, KAR_AD) dere kumu ve zeoliti henüz tanımıyor: tarif metninde adı "undefined" çıkar,
-// bileşen satırı görünmez. Widget bu iki anahtarı tanıyana kadar sihirbaza en yakın bileşenle verilir (tam=1 isteyen
-// istemciye tablodaki gerçek anahtarlar). Dere kumu → kırmızı pomza lav taşı (süzülmeyi artıran iri mineral),
-// zeolit → vermikülit (su ve besin tutan mineral). Widget'a eklenince bu eşleme silinebilir.
-export const WIDGET_KARSILIK = { 'dere-kumu': 'pomza', zeolit: 'vermikulit' };
+// Ürün Bul'un Tohum Express kopyası dere kumu ve zeoliti tanır: yayın betiği (scripts/tohumexpress-taslak-yayinla.py,
+// urunbul_widget) /urunbul/pm-search.js'e bu iki bileşenin adını, rengini ve litre ağırlığını ekler (public/pm-search.js
+// değişmez). Bu yüzden eşleme boş; widget'ın tanımadığı yeni bir bileşen olursa buraya en yakın bileşenle yazılır.
+export const WIDGET_KARSILIK = {};
 export function widgetParca(parts) {
   const x = [];
   for (const [n, k0] of parts) {

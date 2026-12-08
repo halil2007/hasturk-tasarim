@@ -14,7 +14,7 @@ execFileSync('python3', ['scripts/tohumexpress-urun-ekle-karisim.py', '--yerel',
 const { set } = JSON.parse(readFileSync(dosya, 'utf8'));
 const SET = new Set(set.secenekler.filter((x) => x.tur === 'evet').map((x) => x.id));
 // Ürün Bul'un tanıdığı anahtarlar (public/pm-search.js > KAR_AD)
-const WIDGET = new Set(['sphagnum', 'asidik', 'cocopeat', 'pomza', 'ince-perlit', 'kalin-perlit', 'vermikulit', 'solucan', 'leonardit', 'orman', 'bentonit', 'biochar', 'coco-fiber', 'coco-chips', 'beyaz-pomza']);
+const WIDGET = new Set(['sphagnum', 'asidik', 'cocopeat', 'pomza', 'ince-perlit', 'kalin-perlit', 'vermikulit', 'solucan', 'leonardit', 'orman', 'bentonit', 'biochar', 'coco-fiber', 'coco-chips', 'beyaz-pomza', 'dere-kumu', 'zeolit']);  // dere-kumu, zeolit: TE kopyasına yayında eklenir
 const top = (p) => Math.round(p.reduce((a, r) => a + r[0], 0) * 1000) / 1000;
 
 test('tabloda 164 bitki; her bitkinin adı, eşleştirme adları ve oranları var', () => {
@@ -57,12 +57,19 @@ test('bitki eşleştirme: Türkçe ad, Latince ad, kısa ad, ekli yazım', () =>
   assert.equal(formulBul(null, 'kahve'), null);
 });
 
-test('tarif yanıtı Bilge Bey biçiminde; dere kumu ve zeolit sihirbaz için karşılığına çevrilir, tam=1 ile gerçek anahtar', () => {
+test('tarif yanıtı Bilge Bey biçiminde; dere kumu ve zeolit gerçek anahtarlarıyla gider (TE widget kopyası tanır)', () => {
   const r = tabloTarif(T, 'Ranunculus');
   assert.equal(r.ok, true); assert.match(r.kaynak, /^hg/); assert.equal(top(r.parts), 10);
-  assert.ok(!r.parts.some(([, k]) => k === 'dere-kumu'));
-  assert.ok(tabloTarif(T, 'Ranunculus', true).parts.some(([, k]) => k === 'dere-kumu'));
-  assert.deepEqual(widgetParca([[1.2, 'dere-kumu'], [2.5, 'pomza'], [0.5, 'zeolit']]), [[3.7, 'pomza'], [0.5, 'vermikulit']]);
+  assert.ok(r.parts.some(([, k]) => k === 'dere-kumu'));
+  assert.deepEqual(widgetParca([[1.2, 'dere-kumu'], [2.5, 'pomza'], [0.5, 'zeolit']]), [[1.2, 'dere-kumu'], [2.5, 'pomza'], [0.5, 'zeolit']]);
+});
+
+test('yayın: Ürün Bul TE kopyasına dere kumu ve zeolit eklenir, public/pm-search.js değişmez', () => {
+  const js = readFileSync('public/pm-search.js', 'utf-8');
+  const py = "import importlib.util,sys;s=importlib.util.spec_from_file_location('y','scripts/tohumexpress-taslak-yayinla.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);sys.stdout.write(m.urunbul_widget(sys.stdin.read()))";
+  const out = execFileSync('python3', ['-c', py], { input: js, encoding: 'utf-8', maxBuffer: 64e6 });
+  for (const k of ['"dere-kumu":"dere kumu"', 'zeolit:"zeolit"', '"dere-kumu":"#c9a66b"', '"dere-kumu":1.5']) assert.ok(out.includes(k), k);
+  assert.equal(out.length - js.length > 0, true);
 });
 
 test('/urunbul/tarif: b= ile tablodan; bilinmeyen bitki ve adsız istek Bilge Bey\'e iletilir', async () => {
