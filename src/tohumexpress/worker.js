@@ -75,6 +75,7 @@ import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
 import { urunSayfasi, kategoriSayfasi, ogGenel, KAT_AD } from './seo-sunucu.js';
 import { ALT3, ALT3_UST, ALT3_METIN } from './alt3.js';
 import { KAT_YOL_ACIK, KAT_SLUG, ARA_YOL, altKaydet, altlariKaydet, ucuncuKaydet, markaKaydet, katalogKaydet, eskiHedef, yolCoz, adresCevir, sorguKalan, katIstemciJs, katSablonYol } from './kat-yol.js'; // temiz kategori adresleri
+const KAT_BANNER = { sebze: 'Sebze Tohumları: Arzuman ve Altınvadi domates, fasulye ve hıyar tohumu paketleri', fide: 'Fideler: viyollerde lahana, marul, pak choi ve kırmızı lahana fideleri', ata: 'Ata Tohumları: Topak ve Yamula patlıcan, Ayaş domatesi ve Şahnalı biber ata tohumu paketleri', cim: 'Çim ve Yonca: DSV Lippa çim tohumları ile Gold Valley süs yoncası ve fare kulağı', cicek: 'Çiçek Tohumları: hercai menekşe, portakal nergisi, lavanta ve karagöz tohumları' }; // kategori bannerları: /g/banner/<slug>/(900|1774).webp
 export { Canli, Gorsel };
 
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
@@ -579,6 +580,13 @@ async function isle(req, env, ctx) {
       govde = katSablonYol(govde).replace('<head>', '<head>\n<base href="/"><script>window.KATQ=' + JSON.stringify(katY.q).replace(/</g, '\\u003c') + ';</script>');
       if (katY.m) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/g, '').replace('</head>', '<link rel="canonical" href="https://tohumexpress.com' + katY.kanon + '">\n</head>');
       if (katY.ara) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/g, '');
+      // Kategori bannerı (kullanıcı isteği, Aralık 2026): yalnız ana kategori sayfasında (alt kategoride değil), başlığın üstünde; tıklanınca ürünlere iner
+      const bn = !katY.alt && !katY.alt2 && katY.k && KAT_BANNER[katY.k];
+      if (bn && govde.includes('<div class="kt-h"><div class="crumb2">')) {
+        const g = '/g/banner/' + KAT_SLUG[katY.k] + '/', ss = g + '900.webp 900w, ' + g + '1774.webp 1774w', sz = '(max-width: 1300px) 100vw, 1240px';
+        govde = govde.replace('</head>', `<link rel="preload" as="image" imagesrcset="${ss}" imagesizes="${sz}" fetchpriority="high">\n<style>.kbn{display:block;margin:18px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#f3efe4}.kbn img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:700px){.kbn{border-radius:12px;margin-top:12px}}</style>\n</head>`)
+          .replace('<div class="kt-h"><div class="crumb2">', `<a class="kbn" href="#grid" onclick="var g=document.getElementById('grid');if(g){event.preventDefault();g.scrollIntoView({behavior:'smooth'})}"><img src="${g}1774.webp" srcset="${ss}" sizes="${sz}" width="1774" height="887" alt="${bn}" fetchpriority="high" decoding="async"></a><div class="kt-h"><div class="crumb2">`);
+      }
     }
     if (/html/.test(f[0]) && /\.html$/.test(p) && !/panel|eposta-/.test(p)) { // SEO son katman: ana sayfa kanonik adresi, menü görsellerinde alt metni, Open Graph / Twitter
       if (p === '/tohumexpress-ana-sayfa.html' && !/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="https://tohumexpress.com/">\n</head>');
