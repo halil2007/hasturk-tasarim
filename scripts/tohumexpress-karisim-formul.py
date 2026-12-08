@@ -15,7 +15,7 @@ CIKTI = os.path.join(KOK, 'veri/tohumexpress/karisim-formuller.json')
 
 # Tablo sütunu → set anahtarı. Tane boyları (0-15 / 0-30 mm, 0-4 mm …) dikkate alınmaz.
 # Sette karşılığı olmayan üç bileşen en yakın set bileşenine çevrilir:
-#   Tarım Kireci      → biochar (Tarım Kömürü): setteki tek pH yükseltici bileşen; kirecin karışımdaki işi pH'ı yükseltmek.
+#   Tarım Kireci      → dere-kumu (Dere Kumu): kullanıcı kararı (Aralık 2026); karışıma ağırlık ve süzülme katar, pH etkisi yoktur.
 #   Sepiyolit         → bentonit: ikisi de su ve besin tutan kil minerali.
 #   Meşe Odunu Külü   → biochar (Tarım Kömürü): ikisi de odundan elde edilen, pH yükseltici karbonlu madde.
 SUTUN = [
@@ -23,7 +23,7 @@ SUTUN = [
     (r'^İnce Tarım Perliti', 'ince-perlit'), (r'^Leonardit', 'leonardit'), (r'^Solucan Gübresi', 'solucan'),
     (r'^Beyaz Pomza', 'beyaz-pomza'), (r'^Coco Husk', 'coco-chips'), (r'^Longoz Orman Toprağı', 'orman'),
     (r'^Dere Kumu', 'dere-kumu'), (r'^Kırmızı Lav Pomza', 'pomza'), (r'^Zeolit', 'zeolit'), (r'^Fibra Asidik Torf', 'asidik'),
-    (r'^Tarım Kireci', 'biochar'), (r'^Sepiyolit', 'bentonit'), (r'^Vermikulit', 'vermikulit'), (r'^Coco Fiber', 'coco-fiber'),
+    (r'^Tarım Kireci', 'dere-kumu'), (r'^Sepiyolit', 'bentonit'), (r'^Vermikulit', 'vermikulit'), (r'^Coco Fiber', 'coco-fiber'),
     (r'^Meşe Odunu Külü', 'biochar'), (r'^Tarım Kömürü', 'biochar'),
 ]
 SIRA = ['sphagnum', 'asidik', 'cocopeat', 'coco-fiber', 'coco-chips', 'orman', 'ince-perlit', 'kalin-perlit', 'beyaz-pomza', 'pomza',
@@ -76,6 +76,10 @@ def main():
         kisa = re.sub(GENEL, '', kat(ad))   # "Kahve Bitkisi" → "kahve" (kısalan ad 5 harften kısaysa eklenmez: "dua", "para")
         if kisa != kat(ad) and len(kisa) >= 5: adlar.append(kisa)
         adlar = [a for i, a in enumerate(adlar) if a and len(a) >= 3 and a not in adlar[:i]]
+        # Sinekkapan asit sever; tarım kömürü (ürün notu: asit seven bitkilerde kullanmayın) payı fibra asidik torfa geçer
+        # (kullanıcı kararı, Aralık 2026).
+        if kat(ad).startswith('sinekkapan') and yuzde.get('biochar'):
+            yuzde['asidik'] = yuzde.get('asidik', 0) + yuzde.pop('biochar')
         parts = [[round(yuzde[k] / 10, 2), k] for k in SIRA if yuzde.get(k)]
         B.append({'ad': ad, 'latin': lat, 'adlar': adlar, 'parts': parts})
     # Aynı eşleştirme adı iki bitkide olmasın (ilk gelen tutar)
@@ -83,7 +87,7 @@ def main():
     for b in B:
         b['adlar'] = [a for a in b['adlar'] if gor.setdefault(a, b['ad']) == b['ad']]
     ac = ('Bitkiye özel karışım oranları (Tohum Express /urunbul/tarif). parts: [ölçü, set anahtarı], toplam 10 ölçü (ölçü = hacimce % / 10). '
-          'Üretici: scripts/tohumexpress-karisim-formul.py. Sette olmayan bileşenler: tarım kireci → biochar, sepiyolit → bentonit, meşe odunu külü → biochar.')
+          'Üretici: scripts/tohumexpress-karisim-formul.py. Sette olmayan bileşenler: tarım kireci → dere kumu, sepiyolit → bentonit, meşe odunu külü → biochar.')
     with open(CIKTI, 'w', encoding='utf-8') as f:   # bitki başına bir satır (farklar okunur kalsın)
         f.write('{"_aciklama": ' + json.dumps(ac, ensure_ascii=False) + ',\n"bitkiler": [\n' +
                 ',\n'.join(json.dumps(b, ensure_ascii=False, separators=(',', ':')) for b in B) + '\n]}\n')
