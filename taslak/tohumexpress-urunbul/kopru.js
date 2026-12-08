@@ -59,22 +59,26 @@
   }
   // Widget, sepete bu kancayla eklenince yalnız kısa bir "Sepete eklendi" bildirimi gösterir (kendi öneri kartı
   // yalnız ikas sepet deposuyla çalışır). Bu yüzden öneri kartını köprü gösterir: widget'ın kendi kartıyla aynı yer ve
-  // görünüm (.xsell), aynı veri (products.json > items[].x: bu sitenin siparişlerinde birlikte alınanlar, ürün eşleştirmesi
-  // ve HasTürk Gübre'nin siparişleri; bkz. üretici betik), stoktaki ve sepette olmayan en fazla 2 ürün, sezonu gelen bir
-  // sıra öne. Oturumda en fazla 3 kez; öneriden eklenen ürün yeni öneri açmaz. "Ekle" düğmeleri widget'ın kendi düğmesidir.
+  // görünüm (.xsell), aynı veri (products.json > items[].x: öneri motoru src/tohumexpress/oneri.js, ürün sayfası ve sepetle
+  // aynı kurallar; bu sitenin siparişlerinde birlikte alınanlar sunucuda öne eklenir), en fazla 2 ürün: stokta, sepette
+  // olmayan, sepetteki bir ürünün başka boyutu (fa) ya da yerine geçeni (k: ikinci toprak, ikinci pompa) olmayan, iki farklı
+  // türden; sezonu gelen bir sıra öne; ücretsiz kargoya az kaldıysa farkı kapatan uygun öneri başa ("Bununla kargo ücretsiz").
+  // Her önerinin altında kısa gerekçesi (xr: "Ekim için"). Oturumda en fazla 3 kez; öneriden eklenen ürün yeni öneri açmaz.
   var UB = null, XS_SON = [];
   function ubVeri() {
     if (!UB) {
       var sc = document.querySelector('script[src*="pm-search"]'), u = (sc && sc.getAttribute('data-json')) || '/urunbul/products.json';
       UB = fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
         var S = {}; (d.items || []).forEach(function (x) { S[x.s] = x; }); var t = d.trend || {};
-        return { S: S, sez: (t.season && t.season.length ? t.season : t.rising) || [] };
+        return { S: S, sez: (t.season && t.season.length ? t.season : t.rising) || [], esik: +((d.config || {}).promo || {}).freeShipping || 0 };
       }).catch(function () { UB = null; return null; });
     }
     return UB;
   }
   function es(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function tl(n) { return (Math.round(n * 100) / 100).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL'; }
+  // Önerinin satın alınabilir en düşük fiyatı (stoktaki seçenekler)
+  function fiyN(x) { if (x.v && x.v.length) { var m = null; x.v.forEach(function (v) { var f = v.d != null ? v.d : v.p; if (v.st && (m == null || f < m)) m = f; }); return m; } return x.d != null ? x.d : x.p; }
   function xsSay(art) { var n = 0; try { n = +sessionStorage.getItem('te-xs') || 0; if (art) sessionStorage.setItem('te-xs', n + 1); } catch (e) {} return n; }
   function oner(slug) {
     if (!slug || XS_SON.indexOf(slug) !== -1 || xsSay() >= 3) {
@@ -84,10 +88,19 @@
     }
     ubVeri().then(function (V) {
       var p = V && V.S[slug]; if (!p || !p.x || !p.x.length) return;
-      var ic = {}; oku().forEach(function (x) { ic[String(x[0]).split('~')[0].split('|')[0]] = 1; });
-      var L = p.x.map(function (s, i) { return { x: V.S[s], k: i - (V.sez.indexOf(s) !== -1 ? 1.5 : 0) }; })
-        .filter(function (c) { return c.x && c.x.st && c.x.s !== slug && !ic[c.x.s]; })
-        .sort(function (a, b) { return a.k - b.k; }).slice(0, 2).map(function (c) { return c.x; });
+      var ic = {}, fa = {}, kk = {}, YER = /^(toprak-|pompa-(el|manuel|akulu)$|yatak$|kule$|gubre-duzenleyici$)/;
+      oku().forEach(function (x) { var s0 = String(x[0]).split('~')[0].split('|')[0], q = V.S[s0]; ic[s0] = 1; if (q && q.fa) fa[q.fa] = 1; if (q && q.k) kk[q.k.replace(/^pompa-(el|manuel|akulu)$/, 'pompa')] = 1; });
+      var C = p.x.map(function (s, i) { return { x: V.S[s], n: (p.xr || [])[i] || '', k: i - (V.sez.indexOf(s) !== -1 ? 1.5 : 0) }; })
+        .filter(function (c) { return c.x && c.x.st && c.x.s !== slug && !ic[c.x.s] && !(c.x.fa && fa[c.x.fa]) && !(c.x.k && YER.test(c.x.k) && kk[c.x.k.replace(/^pompa-(el|manuel|akulu)$/, 'pompa')]); })
+        .sort(function (a, b) { return a.k - b.k; });
+      // İkinci öneri ilkinden farklı türden (iki toprak ya da iki ilaç yan yana gelmesin)
+      var j = C.length > 2 && C[0].x.k && C[1].x.k === C[0].x.k ? C.findIndex(function (c, i) { return i > 1 && c.x.k !== C[0].x.k; }) : -1;
+      if (j > 1) C.splice(1, 0, C.splice(j, 1)[0]);
+      // Ücretsiz kargoya az kaldıysa (en çok 500 TL) farkı kapatan, en ucuz uygun öneri başa
+      var top = ozet().totalPrice, gap = V.esik && top < V.esik ? V.esik - top : 0;
+      if (gap > 0 && gap <= 500) { var kap = C.slice(0, 6).filter(function (c) { var f = fiyN(c.x); return f != null && f >= gap && f <= gap + 300; }).sort(function (a, b) { return fiyN(a.x) - fiyN(b.x); })[0];
+        if (kap) { C.splice(C.indexOf(kap), 1); C.unshift(kap); kap.n = 'Bununla kargo ücretsiz'; } }
+      var L = C.slice(0, 2).map(function (c) { c.x.xrNot = c.n; return c.x; });
       if (!L.length) return;
       var h = document.getElementById('urun-arama-root'), R = h && h.shadowRoot, el = R && R.querySelector('.xsell');
       if (!el) return;
@@ -99,7 +112,7 @@
         + '<button type="button" data-act="xsx" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
         + '<div class="xs-h">Yanına iyi gider</div><div class="xs-l">' + L.map(function (x) {
           return '<div class="xs-i"><div class="im">' + (x.img ? '<img loading="lazy" decoding="async" alt="" src="' + es(x.img) + '">' : '') + '</div><div class="tx"><a data-kind="product" data-name="' + es(x.n) + '" href="/' + es(x.s) + '">' + es(x.n) + '</a>'
-            + (fiy(x) ? '<b>' + es(fiy(x)) + '</b>' : '') + '</div><button class="add" type="button" data-act="add" data-xs="1" data-v="' + es(x.id) + '" aria-label="Sepete ekle">'
+            + (fiy(x) ? '<b>' + es(fiy(x)) + '</b>' : '') + (x.xrNot ? '<small class="xsn">' + es(x.xrNot) + '</small>' : '') + '</div><button class="add" type="button" data-act="add" data-xs="1" data-v="' + es(x.id) + '" aria-label="Sepete ekle">'
             + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button></div>';
         }).join('') + '</div>';
       el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
@@ -181,6 +194,14 @@
           if (BITKI && typeof u === 'string' && /\/urunbul\/tarif\?/.test(u)) {
             if (Date.now() - BITKI.t < 35000 && !/[?&]b=/.test(u)) a[0] = u + '&b=' + encodeURIComponent(BITKI.ad);
             BITKI = null;
+          }
+          // Bilge Bey sohbeti toprak kartı / karışım tarifi gösterdiyse bitki adı tutulur: kartın tarif isteği aynı bitkinin
+          // tablodaki oranlarını alır (sohbetteki tarif ile "Bu tarifle hazırlat" aynı olur)
+          if (typeof u === 'string' && /\/urunbul\/ak(\?|$)/.test(u)) {
+            return of.apply(window, a).then(function (r) {
+              try { r.clone().json().then(function (d) { if (d && d.tarif && d.tarif.bitki) bitkiTut(d.tarif.bitki); else if (d && d.dinamik === 'toprak' && d.bitki) bitkiTut(String(d.bitki).split(',')[0]); }, function () {}); } catch (x) {}
+              return r;
+            });
           }
         } catch (e) {}
         return of.apply(window, a);

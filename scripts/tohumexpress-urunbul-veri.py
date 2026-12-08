@@ -217,7 +217,7 @@ for it in urunler:
     for k in ('_ana', '_alt', '_tur'): it.pop(k, None)
 
 # ---- Ayarlar ----
-POPULER = ['domates tohumu', 'biber tohumu', 'çilek', 'fide toprağı', 'solucan gübresi', 'çim tohumu', 'lavanta', 'sebze yatağı']
+POPULER = ['domates tohumu', 'biber tohumu', 'çilek', 'fide toprağı', 'solucan gübresi', 'çim tohumu', 'lavanta', 'sebze yatağı', 'ilaçlama pompası', 'hamam böceği']
 
 # Eş anlamlılar (sorgu kelimesi → ürün adlarında aranacak kelimeler; ASCII katlanmış, widget'ın beklediği biçim)
 ESANLAM = {
@@ -234,7 +234,13 @@ ESANLAM = {
  'tohum': ['tohumu', 'tohumlari'], 'cimen': ['cim'], 'yonca': ['yonca'], 'ata': ['ata'], 'yerel': ['ata'], 'koy': ['koy'], 'patlican': ['patlican'],
  'aromatik': ['aromatik', 'nane', 'feslegen', 'kekik', 'biberiye'], 'yesillik': ['marul', 'roka', 'maydanoz', 'dereotu', 'tere', 'ispanak'], 'cicek': ['cicegi', 'cicek'],
  'balkon': ['balkon', 'teras'], 'teras': ['balkon'], 'orkide': ['orkide'], 'gul': ['gul'], 'zeytin': ['zeytin'], 'avokado': ['avokado'], 'safran': ['safran'],
+ # Aralık 2026: arama ölçümünde (scripts/tohumexpress-urunbul-arama.mjs) boş ya da yanlış sonuç veren sorgular
+ 'yerli': ['ata', 'yerel'], 'kurek': ['kuregi'], 'zehir': ['ilaci', 'yem'], 'zehiri': ['ilaci', 'yem'], 'cocopit': ['cocopeat'], 'kokopet': ['cocopeat'],
+ 'akulu': ['akulu', 'sarjli'], 'sarjli': ['sarjli', 'akulu'], 'pulverizator': ['pompasi', 'pulverizatoru'], 'pompa': ['pompasi', 'puskurtucu'], 'puskurtucu': ['puskurtucu', 'pompasi'],
+ 'bocek': ['bocek', 'insektisit', 'hasere'], 'hasere': ['hasere', 'insektisit', 'bocek'], 'tahtakurusu': ['tahtakurusu', 'kurusu'], 'kene': ['kene', 'akar', 'insektisit'], 'hamambocegi': ['hamambocegi', 'hamam'],
+ 'cicegi': ['cicegi', 'cicek'], 'tohumlari': ['tohumu', 'tohum'], 'fideleri': ['fidesi', 'fide'],
 }
+ESANLAM['gubre'] = ['gubresi', 'besin', 'besini']
 # Çapraz satış: Ürün Bul'da sepete eklenince tamamlayıcı ürünler (kategori → ürün; "#Kategori" o kategorinin en iyisi)
 CAPRAZ = [
  {'when': ['Sebze Tohumları', 'Ata Tohumları', 'Çiçek Tohumları'], 'offer': ['hg-premium-fide-topragi', '45-goz-yuvarlak-fide-viyolu', 'hindistan-cevizi-torfu-tablet-cocopeat-12-adet']},
@@ -257,8 +263,8 @@ config = {
     'trendBlock': False,
     # Kategoriler sekmesi kartları (2:1). Kullanıcının hazırladığı bannerlar (Aralık 2026) varsa onlar, yoksa ub-kat-*.webp
     'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama', 'hasere']]
-                + [{'category': 'Gübreler', 'img': by_id['te-gubre']['img']}],
-    'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar'],
+                + [{'category': ADLAR[k], 'img': by_id['te-' + k]['img']} for k in ['gubre'] if k not in UB_BANNER],
+    'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar', 'İlaçlama Pompaları', 'Halk Sağlığı Ürünleri', 'Bahçe El Aletleri'],
     'categoryLast': [],
     'synonyms': ESANLAM,
     # Kupon yok: yalnız ücretsiz kargo bilgisi (eşik freeShipping; kargo çubuğu köprünün bildirdiği sepet tutarıyla)
@@ -299,23 +305,38 @@ config['soilMatch'] = json.load(open(K + 'public/products.json', encoding='utf-8
 # Bilinçli olarak YOK: akbilge (Bilge Bey; panelden açılır, src/tohumexpress/urunbul.js), tasarla (Kendin Tasarla), guides (Kullanım Rehberi), popup
 
 # ---- Ürün düzeyinde çapraz satış (items[].x) ve eğilim (trend) ----
-# 1) Ürün sayfasındaki "Birlikte iyi gider" eşleştirmesi (taslak/tohumexpress-urun.html > TAMAMLA; çilek fidesi ↔ çilek
-#    toprağı, sebze fidesi ↔ sebze toprağı, aromatik fide ↔ aromatik toprak, toprak → dikilecek fideler…), betik:
-#    scripts/tohumexpress-tamamla.mjs. 2) HasTürk Gübre'nin gerçek siparişlerinde birlikte alınanlar (public/products.json
-#    > items[].x; aynı ürünler, yalnız bu sitede olanlar). Sipariş sayısı (xn) bu sitenin siparişi olmadığı için yazılmaz.
-#    Bu sitenin kendi siparişlerinden çıkan birliktelik (panel › Ürün Bul › otomatik) sunucuda en öne eklenir
-#    (src/tohumexpress/urunbul.js > uygula). Widget ilk 2 stoktaki öneriyi gösterir; sezonu gelen bir sıra öne geçer.
-import subprocess
-TAM = json.loads(subprocess.run(['node', K + 'scripts/tohumexpress-tamamla.mjs'], capture_output=True, text=True, check=True).stdout)
+# Öneri motoru (src/tohumexpress/oneri.js; ürün sayfası ve sepetle aynı kurallar), betik: scripts/tohumexpress-tamamla.mjs --neden.
+# Motor ürün türüne göre tamamlayıcıları seçer (tohum → fide toprağı/viyol, fide → dikim toprağı + solucan gübresi, ilaç → pompa ve
+# aynı zararlıya karşı diğer biçim, pompa → yedek parça ve pompayla uygulanan ilaç …); HasTürk Gübre'nin gerçek siparişlerinde
+# birlikte alınanlar ve ilgi puanı sıralamaya girer. items[].x: en çok 6 öneri, xr: her birinin kısa gerekçesi ("Ekim için"),
+# k: ürün türü, fa: ürün ailesi (aynı ürünün başka boyutu) — köprü (kopru.js) sepette olanı, sepettekinin başka boyutunu ve
+# sepetteki bir ürünün yerine geçeni (ikinci toprak, ikinci pompa) önermez. Bu sitenin kendi siparişlerinden çıkan birliktelik
+# sunucuda en öne eklenir (src/tohumexpress/urunbul.js > uygula).
+import subprocess, hashlib
+TAM = json.loads(subprocess.run(['node', K + 'scripts/tohumexpress-tamamla.mjs', '--neden'], capture_output=True, text=True, check=True).stdout)
+TUR_K, AILE_K = TAM.pop('_tur', {}), TAM.pop('_aile', {})
 HT = json.load(open(K + 'public/products.json', encoding='utf-8'))
-HT_X = {it['s']: it.get('x') or [] for it in HT['items']}
+HT_H = {it['s']: it.get('h') for it in HT['items'] if it.get('h')}
 BIZDE = {it['s'] for it in urunler}
+PROFIL = json.load(open(K + 'veri/tohumexpress/urun-profil.json', encoding='utf-8')).get('urunler', {}) if os.path.exists(K + 'veri/tohumexpress/urun-profil.json') else {}
+# Arama etiketleri (items[].t): ürün açıklamasında ya da alt kategorisinde adı geçen hedef zararlılar (ör. "kene", "hamam böceği");
+# bitişik ve ayrı yazılışlarıyla. Yalnız halk sağlığı ve bitki bakım ürünlerinde; diğer ürünlerde etiket yok (arama gürültüsü olmasın).
+ZAR_YAZ = {'hamamböceği': ['hamamböceği', 'hamam böceği'], 'tahtakurusu': ['tahtakurusu', 'tahta kurusu'], 'karasinek': ['karasinek', 'sinek'], 'sivrisinek': ['sivrisinek', 'sinek']}
+aile_kodu = lambda a: hashlib.md5(a.encode('utf-8')).hexdigest()[:6] if a else ''
 for it in urunler:
-    s, L = it['s'], []
-    tam, ht = [x for x in TAM.get(s, []) if x in BIZDE], [x for x in HT_X.get(s, []) if x in BIZDE]
-    for x in tam[:3] + ht + tam[3:]:
-        if x != s and x not in L: L.append(x)
-    if L: it['x'] = L[:6]
+    s = it['s']
+    L = [z for z in TAM.get(s, []) if z[0] in BIZDE and z[0] != s][:6]
+    if L: it['x'], it['xr'] = [z[0] for z in L], [z[1] for z in L]
+    if TUR_K.get(s): it['k'] = TUR_K[s]
+    if AILE_K.get(s): it['fa'] = aile_kodu(AILE_K[s])
+    if HT_H.get(s): it['h'] = HT_H[s]   # ilgi/satış puanı (HasTürk Gübre'nin gerçek verisi): aramada stoktaki üründe en çok +2 sıra puanı
+    Z = (PROFIL.get(s) or {}).get('zararli') or []
+    if Z:
+        t = []
+        for z in Z:
+            for y in ZAR_YAZ.get(z, [z]):
+                if y not in t: t.append(y)
+        it['t'] = t
 # Eğilim: HasTürk Gübre'nin gerçek sipariş/arama verisi (sync.mjs > trend), yalnız bu sitede olan ürünler. "Çok satan"
 # rozeti ve sezon önceliği bundan gelir; sık arananlar listesi (q) kullanılmaz (bu sitenin listesi elle).
 TR = HT.get('trend') or {}
@@ -394,22 +415,26 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
   }
   // Widget, sepete bu kancayla eklenince yalnız kısa bir "Sepete eklendi" bildirimi gösterir (kendi öneri kartı
   // yalnız ikas sepet deposuyla çalışır). Bu yüzden öneri kartını köprü gösterir: widget'ın kendi kartıyla aynı yer ve
-  // görünüm (.xsell), aynı veri (products.json > items[].x: bu sitenin siparişlerinde birlikte alınanlar, ürün eşleştirmesi
-  // ve HasTürk Gübre'nin siparişleri; bkz. üretici betik), stoktaki ve sepette olmayan en fazla 2 ürün, sezonu gelen bir
-  // sıra öne. Oturumda en fazla 3 kez; öneriden eklenen ürün yeni öneri açmaz. "Ekle" düğmeleri widget'ın kendi düğmesidir.
+  // görünüm (.xsell), aynı veri (products.json > items[].x: öneri motoru src/tohumexpress/oneri.js, ürün sayfası ve sepetle
+  // aynı kurallar; bu sitenin siparişlerinde birlikte alınanlar sunucuda öne eklenir), en fazla 2 ürün: stokta, sepette
+  // olmayan, sepetteki bir ürünün başka boyutu (fa) ya da yerine geçeni (k: ikinci toprak, ikinci pompa) olmayan, iki farklı
+  // türden; sezonu gelen bir sıra öne; ücretsiz kargoya az kaldıysa farkı kapatan uygun öneri başa ("Bununla kargo ücretsiz").
+  // Her önerinin altında kısa gerekçesi (xr: "Ekim için"). Oturumda en fazla 3 kez; öneriden eklenen ürün yeni öneri açmaz.
   var UB = null, XS_SON = [];
   function ubVeri() {
     if (!UB) {
       var sc = document.querySelector('script[src*="pm-search"]'), u = (sc && sc.getAttribute('data-json')) || '/urunbul/products.json';
       UB = fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
         var S = {}; (d.items || []).forEach(function (x) { S[x.s] = x; }); var t = d.trend || {};
-        return { S: S, sez: (t.season && t.season.length ? t.season : t.rising) || [] };
+        return { S: S, sez: (t.season && t.season.length ? t.season : t.rising) || [], esik: +((d.config || {}).promo || {}).freeShipping || 0 };
       }).catch(function () { UB = null; return null; });
     }
     return UB;
   }
   function es(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function tl(n) { return (Math.round(n * 100) / 100).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL'; }
+  // Önerinin satın alınabilir en düşük fiyatı (stoktaki seçenekler)
+  function fiyN(x) { if (x.v && x.v.length) { var m = null; x.v.forEach(function (v) { var f = v.d != null ? v.d : v.p; if (v.st && (m == null || f < m)) m = f; }); return m; } return x.d != null ? x.d : x.p; }
   function xsSay(art) { var n = 0; try { n = +sessionStorage.getItem('te-xs') || 0; if (art) sessionStorage.setItem('te-xs', n + 1); } catch (e) {} return n; }
   function oner(slug) {
     if (!slug || XS_SON.indexOf(slug) !== -1 || xsSay() >= 3) {
@@ -419,10 +444,19 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
     }
     ubVeri().then(function (V) {
       var p = V && V.S[slug]; if (!p || !p.x || !p.x.length) return;
-      var ic = {}; oku().forEach(function (x) { ic[String(x[0]).split('~')[0].split('|')[0]] = 1; });
-      var L = p.x.map(function (s, i) { return { x: V.S[s], k: i - (V.sez.indexOf(s) !== -1 ? 1.5 : 0) }; })
-        .filter(function (c) { return c.x && c.x.st && c.x.s !== slug && !ic[c.x.s]; })
-        .sort(function (a, b) { return a.k - b.k; }).slice(0, 2).map(function (c) { return c.x; });
+      var ic = {}, fa = {}, kk = {}, YER = /^(toprak-|pompa-(el|manuel|akulu)$|yatak$|kule$|gubre-duzenleyici$)/;
+      oku().forEach(function (x) { var s0 = String(x[0]).split('~')[0].split('|')[0], q = V.S[s0]; ic[s0] = 1; if (q && q.fa) fa[q.fa] = 1; if (q && q.k) kk[q.k.replace(/^pompa-(el|manuel|akulu)$/, 'pompa')] = 1; });
+      var C = p.x.map(function (s, i) { return { x: V.S[s], n: (p.xr || [])[i] || '', k: i - (V.sez.indexOf(s) !== -1 ? 1.5 : 0) }; })
+        .filter(function (c) { return c.x && c.x.st && c.x.s !== slug && !ic[c.x.s] && !(c.x.fa && fa[c.x.fa]) && !(c.x.k && YER.test(c.x.k) && kk[c.x.k.replace(/^pompa-(el|manuel|akulu)$/, 'pompa')]); })
+        .sort(function (a, b) { return a.k - b.k; });
+      // İkinci öneri ilkinden farklı türden (iki toprak ya da iki ilaç yan yana gelmesin)
+      var j = C.length > 2 && C[0].x.k && C[1].x.k === C[0].x.k ? C.findIndex(function (c, i) { return i > 1 && c.x.k !== C[0].x.k; }) : -1;
+      if (j > 1) C.splice(1, 0, C.splice(j, 1)[0]);
+      // Ücretsiz kargoya az kaldıysa (en çok 500 TL) farkı kapatan, en ucuz uygun öneri başa
+      var top = ozet().totalPrice, gap = V.esik && top < V.esik ? V.esik - top : 0;
+      if (gap > 0 && gap <= 500) { var kap = C.slice(0, 6).filter(function (c) { var f = fiyN(c.x); return f != null && f >= gap && f <= gap + 300; }).sort(function (a, b) { return fiyN(a.x) - fiyN(b.x); })[0];
+        if (kap) { C.splice(C.indexOf(kap), 1); C.unshift(kap); kap.n = 'Bununla kargo ücretsiz'; } }
+      var L = C.slice(0, 2).map(function (c) { c.x.xrNot = c.n; return c.x; });
       if (!L.length) return;
       var h = document.getElementById('urun-arama-root'), R = h && h.shadowRoot, el = R && R.querySelector('.xsell');
       if (!el) return;
@@ -434,7 +468,7 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
         + '<button type="button" data-act="xsx" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
         + '<div class="xs-h">Yanına iyi gider</div><div class="xs-l">' + L.map(function (x) {
           return '<div class="xs-i"><div class="im">' + (x.img ? '<img loading="lazy" decoding="async" alt="" src="' + es(x.img) + '">' : '') + '</div><div class="tx"><a data-kind="product" data-name="' + es(x.n) + '" href="/' + es(x.s) + '">' + es(x.n) + '</a>'
-            + (fiy(x) ? '<b>' + es(fiy(x)) + '</b>' : '') + '</div><button class="add" type="button" data-act="add" data-xs="1" data-v="' + es(x.id) + '" aria-label="Sepete ekle">'
+            + (fiy(x) ? '<b>' + es(fiy(x)) + '</b>' : '') + (x.xrNot ? '<small class="xsn">' + es(x.xrNot) + '</small>' : '') + '</div><button class="add" type="button" data-act="add" data-xs="1" data-v="' + es(x.id) + '" aria-label="Sepete ekle">'
             + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button></div>';
         }).join('') + '</div>';
       el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
@@ -516,6 +550,14 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
           if (BITKI && typeof u === 'string' && /\/urunbul\/tarif\?/.test(u)) {
             if (Date.now() - BITKI.t < 35000 && !/[?&]b=/.test(u)) a[0] = u + '&b=' + encodeURIComponent(BITKI.ad);
             BITKI = null;
+          }
+          // Bilge Bey sohbeti toprak kartı / karışım tarifi gösterdiyse bitki adı tutulur: kartın tarif isteği aynı bitkinin
+          // tablodaki oranlarını alır (sohbetteki tarif ile "Bu tarifle hazırlat" aynı olur)
+          if (typeof u === 'string' && /\/urunbul\/ak(\?|$)/.test(u)) {
+            return of.apply(window, a).then(function (r) {
+              try { r.clone().json().then(function (d) { if (d && d.tarif && d.tarif.bitki) bitkiTut(d.tarif.bitki); else if (d && d.dinamik === 'toprak' && d.bitki) bitkiTut(String(d.bitki).split(',')[0]); }, function () {}); } catch (x) {}
+              return r;
+            });
           }
         } catch (e) {}
         return of.apply(window, a);

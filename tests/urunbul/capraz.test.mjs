@@ -10,11 +10,13 @@ test('ürün eşleştirmesi: çilek fidesi ↔ çilek toprağı, sebze fidesi �
   const T = JSON.parse(execFileSync('node', ['scripts/tohumexpress-tamamla.mjs', 'albion-cilek-fidesi-6-adet', 'hg-cilek-topragi', 'yedikule-marul-fidesi-12-adet',
     'hg-bol-verimli-sebze-topragi', 'cikolata-kokulu-nane-fidesi-6-adet', 'hg-aromatik-bitkiler-icin-saksi-topragi', 'kendi-toprak-karisimini-olustur'], { encoding: 'utf8' }));
   assert.equal(T['albion-cilek-fidesi-6-adet'][0], 'hg-cilek-topragi');
-  assert.ok(T['hg-cilek-topragi'].slice(0, 3).every((s) => /cilek-fidesi/.test(s)));
+  // Öneri motoru (src/tohumexpress/oneri.js): ilk sıra eşleşen fide, ardından farklı türden tamamlayıcılar (gübre, yetiştirme alanı)
+  assert.match(T['hg-cilek-topragi'][0], /cilek-fidesi/);
   assert.equal(T['yedikule-marul-fidesi-12-adet'][0], 'hg-bol-verimli-sebze-topragi', 'yapraklı sebze fidesi sebze toprağına');
-  assert.ok(T['hg-bol-verimli-sebze-topragi'].slice(0, 5).every((s) => /fide/.test(s)));
+  assert.match(T['hg-bol-verimli-sebze-topragi'][0], /fide/);
   assert.equal(T['cikolata-kokulu-nane-fidesi-6-adet'][0], 'hg-aromatik-bitkiler-icin-saksi-topragi');
-  assert.ok(T['hg-aromatik-bitkiler-icin-saksi-topragi'].slice(0, 4).every((s) => /fide/.test(s) && !/marul|pazi|hardal|tatsoi/.test(s)));
+  assert.match(T['hg-aromatik-bitkiler-icin-saksi-topragi'][0], /fide/);
+  assert.ok(T['hg-aromatik-bitkiler-icin-saksi-topragi'].filter((s) => /fide/.test(s)).every((s) => !/marul|pazi|hardal|tatsoi/.test(s)));
   assert.ok(!T['kendi-toprak-karisimini-olustur'].some((s) => /topra/.test(s)), 'karışım kendi yerine geçen toprak önermez');
 });
 

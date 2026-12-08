@@ -1308,130 +1308,254 @@ const PAKET = {"cilek-yetistirme-seti":[["arzuman-cilek-tohumu-100-adet",1],["hg
 const paketEksik = (k) => (PAKET[k] || []).filter(([s]) => !URUN[s] || !URUN[s][4]).map(([s]) => s);
 Object.keys(PAKET).forEach((k) => { if (URUN[k]) URUN[k][4] = paketEksik(k).length ? 0 : 1; });
 // PAKET_SON
-// TAMAMLA_BAS: ürüne özgü tamamlayıcı ürünler
+// TAMAMLA_BAS: ürüne özgü tamamlayıcı ürünler. Öneri motoru: src/tohumexpress/oneri.js (tek kaynak); bu blok
+// scripts/tohumexpress-oneri-esitle.mjs ile üretilir, elle değiştirmeyin. Ürün sayfası, sepet, kategori ve Ürün Bul aynı kuralları kullanır.
 const FALT = {"beyaz-lahana-fidesi-6-adet":"Sebze Fideleri","pak-choi-fidesi-6-adet":"Sebze Fideleri","cin-lahanasi-fidesi-6-adet":"Sebze Fideleri","bruksel-lahanasi-fidesi-6-adet":"Sebze Fideleri","kara-lahana-fidesi-6-adet":"Sebze Fideleri","kirmizi-lahana-fidesi-6-adet":"Sebze Fideleri","mor-kivircik-lahana-kale-fidesi-6-adet":"Sebze Fideleri","palmiye-kale-fidesi-dinozor-lahanasi-6-adet":"Sebze Fideleri","jersey-lahana-fidesi-6-adet":"Sebze Fideleri","alabas-kohlrabi-fidesi-6-adet":"Sebze Fideleri","karnabahar-fidesi-6-adet":"Sebze Fideleri","brokoli-fidesi-6-adet":"Sebze Fideleri","erkenci-bordo-brokoli-fidesi-6-adet":"Sebze Fideleri","romanesco-piramit-karnabahar-fidesi-6-adet":"Sebze Fideleri","tatsoi-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","genis-yaprak-pazi-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","kirmizi-yaprakli-hardal-otu-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","kuzu-kulagi-eksi-ot-fidesi-12-adet":"Yeşillik ve Aromatik Fideler","sugarloaf-hindiba-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","dev-kivircik-marul-fidesi-12-adet":"Yeşillik ve Aromatik Fideler","yedikule-marul-fidesi-12-adet":"Yeşillik ve Aromatik Fideler","rhodos-kivircik-hindiba-endive-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","kok-rezene-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","ananas-adacayi-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","dereotu-fidesi-12-adet":"Yeşillik ve Aromatik Fideler","kivircik-maydanoz-fidesi-12-adet":"Yeşillik ve Aromatik Fideler","cikolata-kokulu-nane-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","genis-yaprak-maydanoz-fidesi-12-adet":"Yeşillik ve Aromatik Fideler","gul-damlasi-itir-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","bergamot-kokulu-nane-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","greyfurt-kokulu-nane-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","kokulu-nane-fidesi-karisik-set-6-adet":"Yeşillik ve Aromatik Fideler","portakal-kokulu-nane-fidesi-6-adet":"Yeşillik ve Aromatik Fideler","altin-pancar-fidesi-6-adet":"Sebze Fideleri","mor-taze-sogan-fidesi-6-adet":"Sebze Fideleri","nantes-havuc-fidesi-6-adet":"Sebze Fideleri","yesil-taze-sogan-fidesi-6-adet":"Sebze Fideleri","kuskonmaz-fidesi-6-adet":"Sebze Fideleri","albion-cilek-fidesi-6-adet":"Çilek Fideleri","albion-cilek-fidesi-ciceli-12-adet":"Çilek Fideleri","albion-cilek-fidesi-ciceli-30-adet":"Çilek Fideleri","kis-sebze-bahcesi-fide-paketi-24-fide":"Fide Paketleri","salata-bahcesi-fide-paketi-36-fide":"Fide Paketleri","mutfak-yesilligi-fide-paketi-42-fide":"Fide Paketleri","cilek-ve-yesillik-fide-paketi-54-fide":"Fide Paketleri"};
-const TP = { PF: 'hg-premium-fide-topragi', FT: 'hg-fide-topragi', SAS: 'fide-sasirtma-topragi', POT: 'klasmann-potgrond-h-70-litre-ithal-fide-torfu', SST: 'solucan-gubreli-sebze-topragi', BV: 'hg-bol-verimli-sebze-topragi', CIL: 'hg-cilek-topragi', ARO: 'hg-aromatik-bitkiler-icin-saksi-topragi', CK: 'cim-kapama-topragi-leonarditli-formul', TAB: 'hindistan-cevizi-torfu-tablet-cocopeat-12-adet', COC: 'kullanima-hazir-cocopeat-torfu', COC5: 'cocopeat-hindistan-cevizi-torfu-5-kg', PER: 'tarim-perliti', VER: 'hg-vermikulit', LEO: 'leonardit-organik-toprak-duzenleyici', KSG: 'hasturk-kati-solucan-gubresi', SSG: 'hasturk-sivi-solucan-gubresi' };
-const TPS = new Set(Object.values(TP));
-const FIDELI = /domates|biber|patl[ıi]can|lahana|brokoli|karnabahar|marul|kereviz|p[ıi]rasa|enginar|kabak|h[ıi]yar|salatal[ıi]k|karpuz|kavun|bamya|alaba[sş]|kuşkonmaz|kuskonmaz/i;
-// Aromatik fideler (saksı/aromatik toprağı); marul, pazı, hindiba gibi yapraklı sebze fideleri sebze toprağına gider
-const AROMA_FIDE = /nane|maydanoz|dereotu|adacayi|itir|feslegen|reyhan|kekik|biberiye|rezene/;
-const KARISIM = 'kendi-toprak-karisimini-olustur';
-// EK_TUR: ekipman, halk sağlığı (haşere), bitki besini, özel toprak ve katkılar. Yalnız kategori, alt kategori (CANLI.alt) ve ürün adındaki
-// anahtar kelimeye dayalı açık kurallar; eşleşme yoksa öneri yok (kutu gizlenir).
+const ONERI_EK = {"z":{"florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi":["yaprak biti","unlu bit","sinek"],"chrysamed-subon-bitki-yaprak-bakim-spreyi-500-ml":["yaprak biti","sinek"],"tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey":["karınca","yaprak biti","unlu bit","beyaz sinek","sinek"],"chrysamed-envira-effect-1-lt-hasere-ilaci":["hamamböceği","karınca","karasinek","sivrisinek","sinek"],"chrysamed-envira-effect-2-lt-hasere-ilaci":["hamamböceği","karınca","karasinek","sivrisinek","sinek"],"chrysamed-envira-effect-5-lt-hasere-ilaci":["hamamböceği","karınca","karasinek","sivrisinek","sinek"],"chrysamed-imida-gel-5-gr-hamambocegi-jeli":["hamamböceği","karınca"],"chrysamed-imida-gel-35-gr-hamambocegi-jeli":["hamamböceği","karınca"],"chrysamed-insektisit-plus-500-ml-bocek-ilaci":["hamamböceği","karınca","kene","akrep","akar"],"chrysamed-insektisit-plus-1-lt-bocek-ilaci":["hamamböceği","karınca","kene","akrep","akar"],"chrysamed-insektisit-plus-2-lt-bocek-ilaci":["hamamböceği","karınca","kene","akrep","akar"],"chrysamed-insektisit-plus-5-lt-bocek-ilaci":["hamamböceği","karınca","kene","akrep","akar"],"chrysamed-konsantre-ec-plus-5-lt-hasere-ilaci":["kene","akar","tahtakurusu","sinek","hamamböceği","karınca"],"chrysamed-unicid-c10-5-lt-konsantre-hasere-ilaci":["hamamböceği","karınca","kene","karasinek","sivrisinek","sinek"],"chrysamed-ratex-mum-blok-5-kg-fare-ilaci":["fare","sıçan"],"chrysamed-ratex-plus-pasta-100-gr-fare-ilaci":["fare","sıçan"],"chrysamed-ratex-plus-pasta-5-kg-fare-ilaci":["fare","sıçan"],"chrysamed-ratex-mum-blok-fare-ilaci-100-gr":["fare","sıçan"],"chrysamed-mite-ex-500-ml-akar-mite-spreyi":["akar","kene"],"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-500-ml-sprey":["tahta kurdu"],"chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli":["hamamböceği","karınca","kene","karasinek","sivrisinek","sinek"],"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-2-lt":["tahta kurdu"],"chrysamed-envira-effect-500-ml-kokusuz-hasere-ilaci":["hamamböceği","karınca","karasinek","sivrisinek","sinek"],"chrysamed-ratex-pasta-fare-ilaci-100-gr":["fare","sıçan"],"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-5-lt":["tahta kurdu"],"chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci":["hamamböceği","karınca","tahtakurusu","kene","karasinek","akrep","örümcek","gümüşçün","sinek"],"chrysamed-insektisit-max-1-lt-tahtakurusu-akrep-ilaci":["hamamböceği","tahtakurusu","kene","akrep","örümcek","sinek","karınca"],"chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci":["hamamböceği","tahtakurusu","kene","akrep","örümcek","sinek","karınca"],"chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci":["hamamböceği","tahtakurusu","kene","akrep","örümcek","sinek","karınca"],"chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml":["kene","karasinek","sivrisinek","sinek","akar"],"insektisit-max-5-lt-kampanya-paketi":["sinek","tahtakurusu","hamamböceği","karınca"],"chrysamed-g-05-pro-konsantre-bocek-ilaci":["tahtakurusu","sivrisinek"],"chrysamed-konsantre-ec-hasere-ilaci-50-ml":["kene","akar","tahtakurusu","sinek","hamamböceği","karınca"],"chrysamed-konsantre-ec-hasere-ilaci-1-lt":["kene","akar","tahtakurusu","sinek","hamamböceği","karınca"],"chrysamed-insektisit-max-2-lt-500-ml-bocek-ilaci-seti":["hamamböceği","karınca","tahtakurusu","kene","karasinek","akrep","örümcek","sinek"],"chrysamed-worm-ex-2-lt-2-lt-pompa-tahta-kurdu-seti":["tahta kurdu","sinek"],"sinpest-karasinek-ilaci":["karasinek","sinek"],"sinpest-toz-karasinek-ilaci":["karasinek","sinek"],"ramorin-tane-bugday-fare-ilaci-200-gr":["fare"]},"p":{"chrysamed-envira-effect-1-lt-hasere-ilaci":1,"chrysamed-envira-effect-2-lt-hasere-ilaci":1,"chrysamed-envira-effect-5-lt-hasere-ilaci":1,"chrysamed-konsantre-ec-plus-5-lt-hasere-ilaci":1,"chrysamed-unicid-c10-5-lt-konsantre-hasere-ilaci":1,"chrysamed-unicid-c10-konsantre-hasere-ilaci-1-lt-olcekli":1,"chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci":1,"chrysamed-insektisit-max-1-lt-tahtakurusu-akrep-ilaci":1,"chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci":1,"chrysamed-konsantre-ec-hasere-ilaci-50-ml":1,"chrysamed-konsantre-ec-hasere-ilaci-1-lt":1},"bx":{"arzuman-cilek-tohumu-100-adet":["cifteler-biberi-ata-tohumu-50-adet"],"biochar-mese-odunu-bazli-karbon-toprak-duzenleyici":["cocopeat-hindistan-cevizi-torfu-5-kg","hasturk-kati-solucan-gubresi","leonardit-organik-toprak-duzenleyici","tarim-perliti"],"chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci":["uzman-2-lt-ilaclama-pompasi"],"hg-fide-topragi":["hasturk-kati-solucan-gubresi"],"florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi":["hasturk-sivi-solucan-gubresi"],"florist-cicekli-bitkiler-sivi-konsantre-bitki-besini":["hasturk-sivi-solucan-gubresi"],"genel-saksi-topragi-ozel-karisim":["cocopeat-hindistan-cevizi-torfu-5-kg"],"fare-kulagi-tohumu-500-gr":["hasturk-kati-solucan-gubresi","hasturk-sivi-solucan-gubresi"],"guzelbahce-ithal-torf-genel-kullanim":["hg-vermikulit","cocopeat-hindistan-cevizi-torfu-5-kg","tarim-perliti"],"areka-palmiyesi-topragi":["yuka-yucca-topragi-ozel-karisim"],"hg-asidik-torf":["tarim-perliti"],"hg-avokado-topragi-ozel-karisim":["hasturk-sivi-solucan-gubresi"],"kaktus-ve-sukulent-topragi":["hasturk-kati-solucan-gubresi","hasturk-sivi-solucan-gubresi"],"hg-kil-bilyesi":["hasturk-kati-solucan-gubresi"],"hg-kumkuat-kamkat-topragi-ozel-karisim":["limon-agaci-topragi-ozel-organik-karisim"],"pasa-kilici-sansevieria-topragi":["limon-agaci-topragi-ozel-organik-karisim"],"tarim-perliti":["cocopeat-hindistan-cevizi-torfu-5-kg","hg-vermikulit","leonardit-organik-toprak-duzenleyici","yaban-mersini-ve-ortanca-topragi"],"hg-vermikulit":["leonardit-organik-toprak-duzenleyici","cocopeat-hindistan-cevizi-torfu-5-kg","yaban-mersini-ve-ortanca-topragi","tarim-perliti"],"hg-cilek-topragi":["yaban-mersini-ve-ortanca-topragi","limon-agaci-topragi-ozel-organik-karisim","hasturk-kati-solucan-gubresi","hasturk-sivi-solucan-gubresi"],"hasturk-humix-sivi-humik-asit":["hasturk-sivi-solucan-gubresi"],"hasturk-kati-solucan-gubresi":["hasturk-sivi-solucan-gubresi","cocopeat-hindistan-cevizi-torfu-5-kg","leonardit-organik-toprak-duzenleyici","hg-fide-topragi"],"hasturk-sivi-solucan-gubresi":["hasturk-kati-solucan-gubresi","limon-agaci-topragi-ozel-organik-karisim","yaban-mersini-ve-ortanca-topragi","hasturk-humix-sivi-humik-asit"],"kalin-tarim-perliti":["cocopeat-hindistan-cevizi-torfu-5-kg"],"klasmann-potgrond-h-70-litre-ithal-fide-torfu":["cocopeat-hindistan-cevizi-torfu-5-kg","hasturk-sivi-solucan-gubresi"],"kullanima-hazir-cocopeat-torfu":["hg-vermikulit","leonardit-organik-toprak-duzenleyici"],"leonardit-organik-toprak-duzenleyici":["hg-vermikulit","cocopeat-hindistan-cevizi-torfu-5-kg","hasturk-kati-solucan-gubresi","yaban-mersini-ve-ortanca-topragi"],"limon-agaci-topragi-ozel-organik-karisim":["hg-kumkuat-kamkat-topragi-ozel-karisim","pasa-kilici-sansevieria-topragi","hg-cilek-topragi","hasturk-sivi-solucan-gubresi"],"organik-toprak":["hasturk-kati-solucan-gubresi"],"cocopeat-hindistan-cevizi-torfu-5-kg":["hg-vermikulit","tarim-perliti","hasturk-kati-solucan-gubresi","leonardit-organik-toprak-duzenleyici"],"uzman-2-lt-ilaclama-pompasi":["chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci"],"yaban-mersini-ve-ortanca-topragi":["hg-cilek-topragi","hg-vermikulit","hasturk-sivi-solucan-gubresi","yuka-yucca-topragi-ozel-karisim"],"yuka-yucca-topragi-ozel-karisim":["yaban-mersini-ve-ortanca-topragi","areka-palmiyesi-topragi","hasturk-sivi-solucan-gubresi"],"cifteler-biberi-ata-tohumu-50-adet":["arzuman-cilek-tohumu-100-adet"]},"pop":{"4lu-sikistirilmis-cocopeat-kokopit-blok-20-kg-260-litre":21,"45-goz-yuvarlak-fide-viyolu":3,"albion-cilek-fidesi-6-adet":8,"albion-cilek-fidesi-ciceli-12-adet":1,"albion-cilek-fidesi-ciceli-30-adet":1,"altinvadi-arapsaci-marul-tohumu-kivircik":1,"altinvadi-patlican-tohumu-aydin-siyahi-10-gr":1,"altinvadi-salatalik-tohumu-beith-alpha-10-gr":1,"altinvadi-beyaz-lahana-tohumu":1,"altinvadi-bezelye-tohumu-25-gr":1,"altinvadi-dolma-biber-tohumu-10-gr":1,"altinvadi-findik-turpu-tohumu-toros-kirmizi":2,"altinvadi-gelincik-cicegi-tohumu":1,"altinvadi-ispanak-tohumu-10-gr":2,"altinvadi-karagoz-kadife-cicegi-tohumu":4,"altinvadi-kudret-nari-tohumu":1,"altinvadi-kuskonmaz-tohumu":4,"altinvadi-koy-tipi-domates-tohumu-5-gr":2,"altinvadi-pazi-tohumu-10-gr":1,"altinvadi-pembe-domates-tohumu-5-gr":2,"altinvadi-renkli-havuc-tohumu-5-gr":2,"altinvadi-renkli-misir-tohumu":2,"altinvadi-roka-tohumu-toros-iri-yaprak":5,"altinvadi-semizotu-tohumu-10-gr":2,"altinvadi-sirik-domates-tohumu-5-gr":10,"altinvadi-salatalik-tohumu-sirik-f1-5-gr":2,"altinvadi-tarhun-otu-tohumu-50-adet":2,"altinvadi-tere-tohumu-10-gr":1,"altinvadi-toros-maydanozu-tohumu-10-gr":8,"altinvadi-toros-sus-biberi-tohumu":1,"altinvadi-cin-turpu-tohumu-5-gr":1,"arom-dere-otu-ata-tohumu-50-adet":4,"arzuman-aci-kil-biber-tohumu-10-gr":1,"arzuman-bamya-tohumu-sultani":6,"arzuman-biberiye-tohumu-30-adet":1,"arzuman-dereotu-derem-tohumu-25-gr":1,"arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr":1,"arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr":1,"arzuman-helen-tere-tohumu-25-gr":2,"arzuman-hercai-menekse-tohumu":3,"arzuman-karagoz-tohumu":1,"arzuman-karanfil-cicegi-tohumu-100-adet":2,"arzuman-kekik-zahter-tohumu-5-gr":1,"arzuman-koy-tipi-domates-tohumu":1,"arzuman-lavanta-tohumu-100-adet":3,"arzuman-marmande-domates-tohumu":2,"arzuman-mazamort-ucburun-biber-tohumu-10-gr":1,"arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet":1,"arzuman-mor-reyhan-tohumu":1,"arzuman-nane-tohumu":7,"arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet":1,"arzuman-papatya-tohumu-100-adet":2,"arzuman-portakal-nergisi-tohumu":2,"arzuman-rota-roka-tohumu-25-gr":10,"arzuman-selen-f1-oturak-hiyar-tohumu":1,"arzuman-siyah-kabak-tohumu":1,"arzuman-tatli-misir-tohumu-25-gr":1,"arzuman-yaprak-karalahana-tohumu-10-gr":1,"arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik":1,"arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet":2,"arzuman-cengelkoy-hiyar-tohumu-10-gr":1,"arzuman-cilek-tohumu-100-adet":11,"arzuman-oz-ayse-fasulye-tohumu-50-gr":1,"arzuman-sebboy-cicegi-tohumu-100-adet":7,"ayas-beyaz-bodur-domates-ata-tohumu-50-adet":9,"ayin-kampanyasi-20-kg-kati-solucan-gubresi-1-lt-sivi-solucan-gubresi":4,"bahce-topragi-canlandirma-seti":6,"baris-cicegi-spathiphyllum-topragi":13,"bergamot-kokulu-nane-fidesi-6-adet":1,"biochar-mese-odunu-bazli-karbon-toprak-duzenleyici":5,"biosas-home-genel-kullanim-sivi-bitki-besini-500-ml":1,"bitki-topragi-ozel-karisim-20-lt":5,"bruksel-lahanasi-fidesi-6-adet":1,"buyuk-oval-fiber-separator-saksi-130x30x100-cm":1,"chrysamed-envira-subon-akilli-su-boncuklari-400-gr":1,"chrysamed-g-05-pro-konsantre-bocek-ilaci":2,"chrysamed-insektisit-max-2-lt-500-ml-bocek-ilaci-seti":3,"chrysamed-konsantre-ec-hasere-ilaci-1-lt":1,"chrysamed-konsantre-ec-hasere-ilaci-50-ml":5,"chrysamed-mite-ex-500-ml-akar-mite-spreyi":4,"chrysamed-ratex-pasta-fare-ilaci-100-gr":1,"chrysamed-repellent-d30-hasere-kovucu-sprey-100-ml":30,"chrysamed-subon-bitki-yaprak-bakim-spreyi-500-ml":1,"chrysamed-subon-hijyen-sprey":4,"subon-plus-dogal-yaprak-parlatici-sprey":1,"chrysamed-worm-ex-2-lt-2-lt-pompa-tahta-kurdu-seti":5,"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-2-lt":2,"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-5-lt":9,"chrysamed-worm-ex-tahta-agac-kurdu-ilaci-500-ml-sprey":2,"chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci":17,"chrysamed-insektisit-max-5-lt-ekonomik-tahtakurusu-akrep-ilaci":15,"chrysamed-insektisit-max-500-ml-sprey-tahtakurusu-akrep-ilaci":3,"cocopeat-ve-tarim-perliti-avantaj-paketi":8,"cornet-ic-ve-dis-mekan-buyuk-saksi-modelleri-12l-25l-50l-85l":2,"cornet-ic-dis-mekan-tabakli-dekoratif-saksi-25-litre":1,"dsv-lippa-lisuna-6-mix-cim-tohumu":3,"dsv-lippa-special-4s-cim-tohumu":1,"dsv-lippa-tamu-5-mix-cim-tohumu":1,"delta-10-lt-basincli-ilaclama-pompasi-k-83":1,"delta-16-lt-manuel-ilaclama-pompasi-k-203":35,"delta-2-lt-ilaclama-pompasi":5,"delta-20-lt-manuel-ilaclama-pompasi-k-205":4,"delta-5-lt-basincli-ilaclama-pompasi-k-81":2,"dereotu-fidesi-12-adet":1,"dev-kivircik-marul-fidesi-12-adet":2,"dogal-orman-topragi-humuslu":14,"dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm":1,"ekim-ayi-sebze-tohumu-seti-6-cesit-kislik-tohum":3,"envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre":1,"hg-fide-topragi":3,"florist-konsantre-orkide-besini":5,"florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini":1,"florist-mantar-onleyici-bitki-spreyi-250-ml":2,"florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi":7,"florist-tum-bitkiler-genel-kullanim-bitki-besini":1,"florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini":1,"florist-cicekli-bitkiler-sivi-konsantre-bitki-besini":1,"gartengold-orkide-topragi":4,"genel-saksi-topragi-ozel-karisim":4,"genis-yaprak-maydanoz-fidesi-12-adet":1,"fare-kulagi-tohumu-500-gr":1,"sus-yoncasi-tohumu-ak-ucgul":1,"guno-16-lt-akulu-sirt-ilaclama-pompasi":8,"guzelbahce-ithal-torf-genel-kullanim":12,"hg-4lu-bitki-yetistirme-seti":3,"akilli-toprak-organik-bitki-topragi":3,"hg-aloe-vera-topragi":3,"hg-antoryum-cicegi-topragi":5,"areka-palmiyesi-topragi":5,"hg-aromatik-bitkiler-icin-saksi-topragi":1,"aronya-bitkisi-topragi-ozel-asidik-torf-karisimi":1,"hg-asidik-torf":15,"ortanca-bogurtlen-acelya-topragi":3,"hg-ataturk-cicegi-topragi":2,"hg-avokado-topragi-ozel-karisim":12,"hg-begonvil-topragi":1,"hg-benjamin-saksi-topragi":2,"hg-bonsai-saksi-topragi":2,"coco-husk-chips-blok-5-kg":7,"hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt":2,"hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt":2,"hg-difenbahya-saksi-topragi":1,"hg-dua-cicegi-saksi-topragi":1,"hg-fidan-topragi":1,"hg-fil-kulagi-topragi":1,"hg-gul-topragi-gullere-ozel-toprak-karisimi":6,"hg-ham-torf":6,"kaktus-ve-sukulent-topragi":10,"kaucuk-agaci-topragi":2,"hg-kil-bilyesi":9,"hg-kumkuat-kamkat-topragi-ozel-karisim":4,"lotus-nilufer-cicegi-topragi":12,"hg-menekse-topragi":3,"mezar-topragi-perlit-ve-solucan-gubresi-karisimli":13,"hg-monstera-deve-tabani-topragi":9,"hg-narenciye-topragi":11,"solucan-gubreli-sebze-topragi":4,"hg-para-agaci-saksi-topragi":3,"pasa-kilici-sansevieria-topragi":17,"hg-bol-verimli-sebze-topragi":6,"hg-safran-topragi":1,"salon-bitkilerine-ozel-toprak-karisimi":5,"sardunya-pelargonium-cicegi-topragi":3,"hg-starlice-cennet-kusu-topragi":14,"tarim-perliti":18,"hg-vermikulit":5,"hg-zeytin-agaci-topragi":5,"hg-cilek-topragi":5,"hg-cicek-topragi":3,"hg-seflera-schefflera-topragi":2,"hasturk-humix-sivi-humik-asit":5,"hasturk-mukemmel-uclu-set":2,"hasturk-kati-solucan-gubresi":91,"hasturk-sivi-solucan-gubresi":24,"kati-solucan-gubresi-20-kg":6,"hindistan-cevizi-torfu-tablet-cocopeat-12-adet":4,"kaktus-sukulent-3lu-dikim-bakim-seti":1,"kaktus-ve-sukulent-bakim-seti-20l-toprak-bitki-besini":1,"kalin-tarim-perliti":15,"kara-lahana-fidesi-6-adet":1,"kendi-toprak-karisimini-olustur":51,"klasmann-potgrond-h-70-litre-ithal-fide-torfu":7,"kokulu-nane-fidesi-karisik-set-6-adet":1,"kocas-patlicani-ata-tohumu-50-adet":2,"kullanima-hazir-cocopeat-torfu":6,"kuskonmaz-fidesi-6-adet":2,"kok-rezene-fidesi-6-adet":1,"kivircik-maydanoz-fidesi-12-adet":1,"kis-sebze-bahcesi-fide-paketi-24-fide":1,"leonardit-organik-toprak-duzenleyici":52,"limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi":5,"limon-agaci-topragi-ozel-organik-karisim":22,"litolan-10-lt-akulu-ilaclama-pompasi":1,"moduler-yukseltilmis-bahce-yatagi-108-litre":1,"moduler-yukseltilmis-bahce-yatagi-545-litre":8,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-12-220x140":1,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140":2,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-17-220x220":5,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-19-110x110":1,"moduler-yukseltilmis-bahce-yatagi-153-litre":2,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-20-140x140":1,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-21-165x165":1,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-24-165x140":1,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-25-240x190":1,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-27-300x165":1,"moduler-yukseltilmis-bahce-yatagi-sekilli-no-28-190x110":1,"moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-33-500x34":1,"moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-34-190x60":1,"moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-38-190x85":1,"moduler-yukseltilmis-bahce-yatagi-198-litre":2,"moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-41-500x85":1,"moduler-yukseltilmis-bahce-yatagi-363-litre":1,"moduler-yukseltilmis-bahce-yatagi-357-litre":1,"moduler-yukseltilmis-bahce-yatagi-421-litre":2,"moduler-yukseltilmis-bahce-yatagi-462-litre":1,"bahce-yatagi-ciceklik-140x35x30cm-140-litre":2,"moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60":2,"moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60":5,"nantes-havuc-fidesi-6-adet":1,"organik-toprak":4,"orkide-topragi-besini-bakim-seti":3,"pomsan-10-litre-basincli-ilaclama-pompasi-k-93":1,"pomsan-20-lt-manuel-ilaclama-pompasi-k-305":2,"pomsan-5-litre-basincli-ilaclama-pompasi-k-91":1,"hg-premium-fide-topragi":5,"fide-sasirtma-topragi":1,"qts-ithal-sphagnum-ham-torf-220-lt-0-25mm":8,"raco-bahce-el-kuregi":1,"raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m":1,"raco-yabani-ot-sokme-aleti":1,"rhodos-kivircik-hindiba-endive-fidesi-6-adet":1,"sgs-bahce-seti-3-parca":1,"sgs-karistirma-kabi-35-lt-siyah":1,"sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu":1,"sgs-profesyonel-plastik-tirmik":9,"sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin":1,"sebze-yatagi-bitki-destek-unitesi-60-cm-genislikteki-yataklar-icin":1,"sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin":1,"moduler-yukseltilmis-bahce-yatagi-uzatma-seti-25x30-cm":1,"sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak":1,"serinova-kaktus-dikim-seti":1,"sinpest-karasinek-ilaci":1,"sinpest-toz-karasinek-ilaci":4,"star-garden-fide-dikme-aleti":1,"cocopeat-hindistan-cevizi-torfu-5-kg":63,"tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey":1,"tarim-perliti-100-lt":1,"tarim-perliti-kullanim-rehberi":1,"tatsoi-fidesi-6-adet":1,"topak-patlican-ata-tohumu-50-adet":2,"turuncu-salkim-domates-ata-tohumu-50-adet":5,"uzman-05-lt-basincli-sprey-puskurtucu-k-4":1,"uzman-1-lt-basincli-sprey-puskurtucu-k-5":2,"uzman-10-lt-basincli-ilaclama-pompasi-k-73":19,"uzman-16-lt-sarjli-ilaclama-pompasi-usr-403":19,"uzman-16-lt-manuel-ilaclama-pompasi-k-103":15,"uzman-2-litre-kopuk-atarli-manuel-basincli-pompa-k-41":1,"uzman-2-lt-basincli-el-puskurtucu":1,"uzman-2-lt-ilaclama-pompasi":11,"uzman-2-lt-sarjli-puskurtucu-usr-41":1,"uzman-20-lt-manuel-ilaclama-pompasi-k-105":5,"uzman-5-lt-basincli-ilaclama-pompasi-k-71":18,"uzman-lityum-akulu-ilaclama-pompasi-5-lt":125,"uzman-lityum-akulu-ilaclama-pompasi-8-lt":5,"uzman-pomsan-delta-uyumlu-plastik-tetik":1,"uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu":1,"uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca":1,"yaban-mersini-bakim-seti-20-lt-toprak-500-ml-solucan-gubresi":1,"yaban-mersini-ve-ortanca-topragi":18,"yamula-patlicani-ata-tohumu-50-adet":2,"yedikule-marul-fidesi-12-adet":21,"yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi":2,"yonca-sabit-bahce-kulesi-6-kat-24-gozlu":1,"yonca-sabit-bahce-kulesi-8-kat-32-gozlu":1,"yonca-bahce-kulesi-kat-ilavesi-35-cm":1,"yuka-yucca-topragi-ozel-karisim":9,"yuvarlak-vakum-saksi-13-x-10-5-cm":1,"cifteler-biberi-ata-tohumu-50-adet":1,"cilek-yetistirme-seti":4,"cilek-ve-yesillik-fide-paketi-54-fide":1,"cim-kapama-topragi-leonarditli-formul":7,"cin-lahanasi-fidesi-6-adet":1,"cicek-topragi-bakim-seti":1,"ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi":16,"ilposan-power-16-litre-akulu-ilaclama-pompasi":9,"ince-damla-fiber-saksi-36x40-cm":1,"tarim-perliti-200-lt":5,"insektisit-max-5-lt-kampanya-paketi":65,"sahnali-aci-sivri-biber-ata-tohumu-50-adet":8}};
+const ONERI_TP = { PF: 'hg-premium-fide-topragi', FT: 'hg-fide-topragi', CT: 'hg-tohum-cimlendirme-topragi', SAS: 'fide-sasirtma-topragi', POT: 'klasmann-potgrond-h-70-litre-ithal-fide-torfu',
+  SST: 'solucan-gubreli-sebze-topragi', BV: 'hg-bol-verimli-sebze-topragi', CIL: 'hg-cilek-topragi', ARO: 'hg-aromatik-bitkiler-icin-saksi-topragi', CK: 'cim-kapama-topragi-leonarditli-formul',
+  TAB: 'hindistan-cevizi-torfu-tablet-cocopeat-12-adet', COC: 'kullanima-hazir-cocopeat-torfu', COC5: 'cocopeat-hindistan-cevizi-torfu-5-kg', PER: 'tarim-perliti', VER: 'hg-vermikulit',
+  LEO: 'leonardit-organik-toprak-duzenleyici', KSG: 'hasturk-kati-solucan-gubresi', SSG: 'hasturk-sivi-solucan-gubresi', GST: 'genel-saksi-topragi-ozel-karisim', KIL: 'hg-kil-bilyesi', KARISIM: 'kendi-toprak-karisimini-olustur' };
+const ONERI_YERINE = /^(toprak-|pompa-(el|manuel|akulu)$|yatak$|kule$|gubre-duzenleyici$)/;
+const oneriGrup = (t) => (/^pompa-(el|manuel|akulu)$/.test(t) ? 'pompa' : t);
+
+function oneriMotoru(D) {
+  const U = D.urun || {}, KAT = D.kat || {}, ALT = D.alt || {}, FALT = D.fide || {}, YS = D.ys || {}, EK = D.ek || {};
+  const Z = EK.z || {}, PZ = EK.p || {}, BX = EK.bx || {}, POP = EK.pop || {};
+  const gizli = D.gizli || (() => false), sezon = D.sezon || (() => 0), TP = ONERI_TP;
+  const TPS = new Set(Object.values(TP));
+  const ad = (s) => String(U[s] ? U[s][0] : '').toLocaleLowerCase('tr');
+  const altVar = (s, a) => (ALT[s] || []).includes(a);
+  const FIDELI = /domates|biber|patl[ıi]can|lahana|brokoli|karnabahar|marul|kereviz|p[ıi]rasa|enginar|kabak|h[ıi]yar|salatal[ıi]k|karpuz|kavun|bamya|alaba[sş]|kuşkonmaz|kuskonmaz/i;
+  const AROMA_FIDE = /nane|maydanoz|dereotu|adacayi|itir|feslegen|reyhan|kekik|biberiye|rezene/;
+  // Bitki grupları: besin adı ↔ özel toprak adı (orkide besini → orkide toprağı …)
+  const BITKI = [['orkide', /orkide|orchid/, /orkide/], ['kaktus', /kaktüs|sukulent|cactus/, /kaktüs|sukulent|aloe|paşa kılıcı/],
+    ['yaprak', /yeşil yapraklı|salon|evergreen/, /salon|monstera|benjamin|sarmaşı|difenbahya|para ağacı|şeflera|fil kulağı|ejder|yuka|kauçuk|areka|pilea|zamia|dua çiçeği|barış çiçeği/],
+    ['cicekli', /çiçekli|petal/, /çiçe|menekşe|sardunya|begonvil|antoryum|yasemin|hibiscus|gül/]];
+  const bitkiGrup = (s, i) => { const a = ad(s); const g = BITKI.find((b) => b[i].test(a)); return g ? (i === 2 && g[0] === 'cicekli' && BITKI[2][2].test(a) ? 'yaprak' : g[0]) : ''; };
+
+  // Ürün ailesi: aynı ürünün başka boyutu (addaki ilk ölçüye kadar; "İnsektisit Plus 500 Ml" = "İnsektisit Plus 1 Lt")
+  const AILE = {};
+  const aile = (s) => { if (AILE[s] !== undefined) return AILE[s]; const w = ad(s).replace(/ı/g, 'i').split(/\s[|+(]|\s[-–]\s/)[0].replace(/[^a-z0-9çğöşü]+/g, ' ').trim().split(' ');
+    const i = w.findIndex((x) => /^\d/.test(x)); return (AILE[s] = (i >= 2 ? w.slice(0, i) : w.filter((x) => !/^\d/.test(x) && !/^(lt|l|ml|gr|g|kg|litre|adet|cm|mm|m|x)$/.test(x))).join(' ')); };
+  // Adın başı aynı ama türü farklı ürünler (kule ↔ kat ilavesi, yatak ↔ destek ünitesi) aile sayılmaz; ilaçta biçim farkı (sprey ↔ sıvı) yine ailedir
+  const ayniAile = (a, b) => { if (a === b) return true; const x = aile(a), y = aile(b); if (x === y) return true;
+    if (tur(a) !== tur(b) && !(/^hasere/.test(tur(a)) && /^hasere/.test(tur(b)))) return false;
+    return (/ /.test(x) && y.startsWith(x + ' ')) || (/ /.test(y) && x.startsWith(y + ' ')); };
+
+  // Ana kategori (canlı katalogdaki kategori; yoksa sayfadaki veriden tahmin)
+  const katOf = (s) => {
+    if (s === TP.KARISIM) return 'toprak';
+    if (KAT[s]) return KAT[s];
+    if (FALT[s]) return 'fide';
+    if (YS[s]) return YS[s];
+    const a = ad(s);
+    if (TPS.has(s) || (!/tohum/.test(a) && /toprağı|toprak\b|torf|perlit|vermik|cocopeat|kokopit|coco|pomza|bilye|hidroton|taş\b|gübre|leonardit|biochar|hümik|humix|hümix|besin|sprey|boncuk|parlatıcı|set\b|seti/.test(a))) return /gübre|leonardit|biochar|hümik|hümix|humix|besin|sprey|boncuk|parlatıcı/.test(a) && !/toprağı|torf|cocopeat/.test(a) ? 'gubre' : 'toprak';
+    if (/ayi-sebze/.test(s)) return 'set';
+    if (/cim|yonca|ucgul/.test(s)) return 'cim';
+    if (/cicek|lavanta|kadife|karagoz|menekse|nergis|papatya|petunya|karanfil|zinya|gazanya|sebboy|gelincik/.test(s)) return 'cicek';
+    if (/cilek/.test(s)) return 'meyve';
+    if (/biberiye|nane|reyhan|feslegen|kekik|tarhun|maydanoz|dereotu|dere-otu|tere|roka/.test(s)) return 'aroma';
+    return 'sebze';
+  };
+
+  // ---- Ürün türü (öneri kurallarının anahtarı) ----
+  const TUR = {};
+  const tur = (s) => {
+    if (TUR[s]) return TUR[s];
+    const a = ad(s), k = katOf(s), u = U[s];
+    let t = '';
+    if (!u) t = '';
+    else if (s === TP.KARISIM) t = 'karisim';
+    else if (!(+u[2] > 0)) t = 'dijital';
+    else if (k === 'hasere') t = altVar(s, 'Fare İlaçları') || /fare|sıçan/.test(a) ? 'hasere-fare' : /\bset\b|seti|paketi/.test(a) ? 'hasere-set'
+      : PZ[s] || (/konsantre/.test(a) || (/\d+([.,]\d+)?\s*(lt|litre)\b/.test(a) && !/sprey|kovucu/.test(a))) ? 'hasere-sivi' : 'hasere-hazir';
+    else if (k === 'ekipman') {
+      if (altVar(s, 'İlaçlama Pompası Yedek Parçası') || /yedek parça|uyumlu .*(çubu|tetik|hortum)/.test(a)) t = 'pompa-parca';
+      else if (altVar(s, 'İlaçlama Pompaları') || /pompa|püskürtücü|pulverizatör/.test(a)) t = altVar(s, 'Akülü / Şarjlı İlaçlama Pompaları') || /akülü|şarjlı|lityum|elektrikli/.test(a) ? 'pompa-akulu'
+        : altVar(s, 'El Tipi İlaçlama Pompası') || /püskürtücü|el tipi/.test(a) ? 'pompa-el' : 'pompa-manuel';
+      else if (/hortum/.test(a)) t = 'sulama-hortum';
+      else if (/tabanca/.test(a)) t = 'sulama-tabanca';
+      else if (/fide dikme|soğanı ekme|dikim/.test(a)) t = 'alet-dikim';
+      else if (/makas|testere/.test(a)) t = 'alet-budama';
+      else if (/kenar çiti|ayırıcı|ayracı/.test(a)) t = 'alet-ayirici';
+      else if (/karıştırma kabı/.test(a)) t = 'alet-kap';
+      else t = 'alet-toprak';
+    } else if (k === 'yatak') t = /kat ilavesi|tekerlek seti/.test(a) ? 'kule-ek' : /kule/.test(a) ? 'kule' : /destek ünitesi|uzatma seti/.test(a) ? 'yatak-ek' : 'yatak';
+    else if (k === 'saksi') t = /viyol/.test(a) ? 'viyol' : /dikim seti/.test(a) ? 'alet-kaktus' : 'saksi';
+    else if (k === 'fide' || FALT[s]) { const f = FALT[s] || ''; t = /Çilek/.test(f) ? 'fide-cilek' : /Paket/.test(f) ? (/cilek/.test(s) ? 'fide-paket-cilek' : 'fide-paket') : AROMA_FIDE.test(s) ? 'fide-aroma' : 'fide-sebze'; }
+    else if (k === 'toprak' || k === 'gubre') {
+      if (/\bset\b|seti|paketi|kampanya/.test(a)) t = 'set';
+      else if (/tablet/.test(a)) t = 'toprak-fide';
+      else if (/cocopeat|kokopit|coco /.test(a) && !/toprağı/.test(a)) t = 'katki-cocopeat';
+      else if (/çim kapama/.test(a)) t = 'toprak-cim';
+      else if (/düzenleyici|\bleonardit\b|biochar|hümik asit|hümix/.test(a)) t = 'gubre-duzenleyici';
+      else if (/çimlendirme|fide toprağı|fide torfu/.test(a)) t = 'toprak-fide';
+      else if (/şaşırtma/.test(a)) t = 'toprak-sasirtma';
+      else if (/toprağı|toprak\b/.test(a)) t = /çilek/.test(a) ? 'toprak-cilek' : /aromatik/.test(a) ? 'toprak-aroma' : /sebze|lahanagil/.test(a) ? 'toprak-sebze'
+        : /genel|bitki toprağı|organik toprak|orman toprağı|akıllı bitki|mezar/.test(a) ? 'toprak-genel' : 'toprak-ozel';
+      else if (/perlit/.test(a)) t = 'katki-perlit';
+      else if (/vermik/.test(a)) t = 'katki-vermikulit';
+      else if (/torf|sphagnum/.test(a)) t = 'katki-torf';
+      else if (/bilye|hidroton|pomza|taş\b/.test(a)) t = 'katki-drenaj';
+      else if (/solucan/.test(a)) t = 'gubre-solucan';
+      else if (/besin/.test(a)) t = 'besin';
+      else if (/sprey|parlatıcı|boncuk|hijyen/.test(a)) t = 'bakim';
+      else t = 'diger';
+    } else if (k === 'set') t = 'tohum-set';
+    else if (k === 'cim') t = 'tohum-cim';
+    else if (k === 'cicek') t = 'tohum-cicek';
+    else if (k === 'meyve') t = /cilek/.test(s) || /çilek/.test(a) ? 'tohum-cilek' : 'tohum-dogrudan';
+    else if (k === 'aroma') t = 'tohum-aroma';
+    else if (['sebze', 'ata'].includes(k)) t = FIDELI.test(a) ? 'tohum-fideli' : 'tohum-dogrudan';
+    else t = 'diger';
+    return (TUR[s] = t);
+  };
+
+  // ---- Aday havuzları ----
+  const TUM = Object.keys(U);
+  const satilir = (x) => U[x] && U[x][4] && +U[x][2] > 0 && !gizli(x);
+  const SIRA = {}; TUM.forEach((x, i) => { SIRA[x] = i; });
+  // Havuz sırası: gerçek siparişlerde birlikte alınan, popüler (satış/ilgi), ekim zamanı gelen, sitedeki sıra
+  const sirala = (L, s) => { const bx = new Set(BX[s] || []); return L.slice().sort((a, b) => (bx.has(b) - bx.has(a)) || ((POP[b] || 0) - (POP[a] || 0)) || (sezon(b) - sezon(a)) || (SIRA[a] - SIRA[b])); };
+  const HAV = {};
+  const havuz = (...K) => { const k = K.join(','); return HAV[k] || (HAV[k] = TUM.filter((x) => K.includes(tur(x)) && satilir(x))); };
+  const T = (s, ...K) => sirala(havuz(...K), s);
+  const P = (...k) => k.map((x) => TP[x]);
+  const zarar = (s) => { const L = (Z[s] || []).slice(); (ALT[s] || []).forEach((a) => { const m = { 'Hamamböceği ve Karınca İlaçları': ['hamamböceği', 'karınca'], 'Tahtakurusu İlaçları': ['tahtakurusu'], 'Sinek İlaçları': ['sinek'], 'Kene ve Akar Ürünleri': ['kene', 'akar'], 'Fare İlaçları': ['fare'] }[a]; (m || []).forEach((z) => { if (!L.includes(z)) L.push(z); }); }); return L; };
+  const BICIM = (x) => (/jel|gel/.test(ad(x)) ? 'jel' : /sprey/.test(ad(x)) ? 'sprey' : /toz/.test(ad(x)) ? 'toz' : /blok|pasta|tane|yem/.test(ad(x)) ? 'yem' : tur(x) === 'hasere-sivi' ? 'sivi' : 'diger');
+  // Aynı zararlıya karşı: ortak hedef sayısı, farklı uygulama biçimi (jel ↔ sıvı) önde, aynı aile değil
+  const ayniHedef = (s) => { const A = zarar(s), b = BICIM(s); return havuz('hasere-sivi', 'hasere-hazir', 'hasere-fare').filter((x) => !ayniAile(x, s))
+    .map((x) => [x, zarar(x).filter((z) => A.includes(z)).length, BICIM(x) !== b ? 1 : 0]).filter((x) => x[1] > 0)
+    .sort((p, q) => (q[1] + q[2] * 0.5) - (p[1] + p[2] * 0.5) || ((POP[q[0]] || 0) - (POP[p[0]] || 0)) || SIRA[p[0]] - SIRA[q[0]]).map((x) => x[0]); };
+  const litre = (s) => { const m = ad(s).match(/(\d+([.,]\d+)?)\s*(lt|litre|l)\b/); return m ? +m[1].replace(',', '.') : 0; };
+  // Sıvı ilaç için pompa: küçük ambalaja el tipi (2 Lt), 5 Lt ve üstüne 5–10 Lt basınçlı pompa
+  const ilacPompa = (s) => { const v = litre(s), el = T(s, 'pompa-el').filter((x) => !/köpük|şarjlı/.test(ad(x))).sort((a, b) => (/\b2 lt\b/.test(ad(b)) - /\b2 lt\b/.test(ad(a)))),
+      bas = T(s, 'pompa-manuel').filter((x) => { const l = litre(x); return l >= 5 && l <= 10; }); return v >= 5 ? [...bas.slice(0, 1), ...el.slice(0, 1)] : [...el.slice(0, 1), ...bas.slice(0, 1)]; };
+  // Pompayla uygulanan ilaç (açıklamasında pompa geçen ya da konsantre); el pompasına küçük ambalaj önde
+  const pompaIlac = (s) => { const L = sirala(havuz('hasere-sivi').filter((x) => PZ[x] || /konsantre/.test(ad(x))), s); return tur(s) === 'pompa-el' ? [...L.filter((x) => litre(x) <= 2), ...L.filter((x) => litre(x) > 2)] : L; };
+  const parcaUyum = (x) => /^(uzman|pomsan|delta)\b/.test(ad(x)) && tur(x) === 'pompa-manuel';
+  const fideler = (s, re, sl) => sirala(TUM.filter((x) => FALT[x] && satilir(x) && re.test(FALT[x]) && (!sl || sl.test(x))), s);
+  const sebzeFide = (s) => { const A = fideler(s, /Paket/, /^(?!cilek)/), B = fideler(s, /Sebze/), C = fideler(s, /Yeşillik/).filter((x) => !AROMA_FIDE.test(x)), L = [...A.slice(0, 2)];
+    for (let i = 0; i < Math.max(B.length, C.length); i++) { if (B[i]) L.push(B[i]); if (C[i]) L.push(C[i]); } return L; };
+  const aromaFide = (s) => fideler(s, /Yeşillik/, AROMA_FIDE);
+  const tohum = (s, ...K) => T(s, ...K.map((k) => 'tohum-' + k));
+  // Yatak: balkon/teras ve küçük modüler yataklar önde (fide ve toprakla birlikte en sık kurulanlar)
+  const yataklar = (s) => sirala(havuz('yatak').filter((x) => /no:(1|4) |balkon|sehpalı/.test(ad(x))), s);
+  const enDar = (s) => { const m = ad(s).match(/\((\d+)\s*[x×]\s*(\d+)\)/); return m ? Math.min(+m[1], +m[2]) : 0; };
+  const seri = (s) => (/yonca/.test(ad(s)) ? 'yonca' : /yediveren/.test(ad(s)) ? 'yediveren' : '');
+  const besinGrup = (s, g) => T(s, 'besin').filter((x) => bitkiGrup(x, 1) === g);
+  const toprakGrup = (s, g) => T(s, 'toprak-ozel').filter((x) => bitkiGrup(x, 2) === g);
+  const ilk = (L, n) => L.filter((x) => satilir(x)).slice(0, n);
+
+  // ---- Kurallar: tür → [başlık, alt başlık, [[gerekçe, aday listesi, en çok], …]] ----
+  const KURAL = {
+    'tohum-fideli': (s) => ['Tohumu fide toprağında başlatın', 'Viyolde çimlendirme ve fide yetiştirme için', [['Ekim için', [...P('PF', 'CT', 'TAB', 'FT'), ...T(s, 'toprak-fide')], 2], ['Fide yetiştirmek için', T(s, 'viyol'), 1], ['Şaşırtma için', P('SAS'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'tohum-dogrudan': (s) => ['Ekeceğiniz toprağı hazırlayın', 'Doğrudan toprağa ekilen sebzeler için', [['Ekim toprağı', [...P('BV', 'SST'), ...T(s, 'toprak-sebze')], 2], ['Beslemek için', P('KSG', 'SSG'), 2], ['Yetiştirme alanı', yataklar(s), 1]]],
+    'tohum-aroma': (s) => ['Aromatik bitkiler için toprak', 'Çimlendirme ve saksıda yetiştirme için', [['Saksı toprağı', P('ARO'), 1], ['Ekim için', P('PF', 'TAB', 'CT'), 2], ['Fide yetiştirmek için', T(s, 'viyol'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'tohum-cicek': (s) => ['Çiçek tohumunu ince yapılı toprakta çimlendirin', 'Çimlendirme ve saksıya şaşırtma için', [['Ekim için', P('PF', 'POT', 'CT'), 2], ['Fide yetiştirmek için', T(s, 'viyol'), 1], ['Karışım için', P('VER', 'PER'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'tohum-cilek': (s) => ['Çilek için hazır toprak', 'Saksıda ve yatakta çilek yetiştirme için', [['Çilek toprağı', P('CIL'), 1], ['Ekim için', P('PF', 'TAB'), 2], ['Hazır fide', fideler(s, /Çilek/), 2], ['Beslemek için', P('SSG'), 1]]],
+    'tohum-cim': (s) => ['Ekimden sonra tohumun üstünü örtün', 'Çim ekimi ve bakımı için', [['Tohumu örtmek için', P('CK'), 1], ['Toprak düzenleyici', P('LEO'), 1], ['Beslemek için', P('KSG'), 1], ['Çim alanı kenarı', T(s, 'alet-ayirici'), 1]]],
+    'tohum-set': (s) => ['Seti fide toprağında başlatın', 'Aylık setteki tohumları çimlendirmek için', [['Ekim için', P('PF', 'TAB', 'CT'), 2], ['Fide yetiştirmek için', T(s, 'viyol'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'fide-sebze': (s) => ['Fideyi besleyici toprağa dikin', 'Dikim çukuru, saksı ve yatak için', [['Dikim toprağı', [...P('BV', 'SST'), ...T(s, 'toprak-sebze')], 2], ['Beslemek için', P('KSG', 'SSG'), 2], ['Dikim için', T(s, 'alet-dikim'), 1], ['Yetiştirme alanı', yataklar(s), 1]]],
+    'fide-paket': (s) => ['Fideleri besleyici toprağa dikin', 'Bahçe yatağı, saksı ve dikim çukuru için', [['Dikim toprağı', [...P('BV', 'SST'), ...T(s, 'toprak-sebze')], 2], ['Beslemek için', P('KSG', 'SSG'), 2], ['Yetiştirme alanı', yataklar(s), 2], ['Dikim için', T(s, 'alet-dikim'), 1]]],
+    'fide-paket-cilek': (s) => ['Çilek ve yeşillik fideleri için toprak', 'Çilekler çilek toprağına, yeşillikler sebze toprağına', [['Çilek toprağı', P('CIL'), 1], ['Dikim toprağı', P('BV'), 1], ['Beslemek için', P('SSG', 'KSG'), 2], ['Yetiştirme alanı', [...T(s, 'kule'), ...yataklar(s)], 2]]],
+    'fide-aroma': (s) => ['Aromatik fideler için saksı toprağı', 'Saksıya dikim ve bakım için', [['Saksı toprağı', P('ARO'), 1], ['Beslemek için', P('SSG', 'KSG'), 2], ['Dikim için', T(s, 'alet-dikim'), 1], ['Yetiştirme alanı', T(s, 'kule'), 1]]],
+    'fide-cilek': (s) => ['Çilek fidesini çilek toprağına dikin', 'Saksı, yatak ve kule için', [['Çilek toprağı', P('CIL'), 1], ['Beslemek için', P('SSG', 'KSG'), 2], ['Yetiştirme alanı', T(s, 'kule'), 2]]],
+    'karisim': (s) => ['Karışımınıza dikebilecekleriniz', 'Fideler ve gübre', [['Dikmek için', [...sebzeFide(s).slice(0, 4), ...fideler(s, /Çilek/).slice(0, 1), ...aromaFide(s).slice(0, 1)], 6], ['Beslemek için', P('SSG', 'KSG'), 2]]],
+    'toprak-fide': (s) => ['Bu toprakla çimlendirebileceğiniz tohumlar', 'Fideyle başlatılan sebze, aromatik ve çiçek tohumları', [['Ekim için', [...tohum(s, 'fideli').slice(0, 4), ...tohum(s, 'aroma').slice(0, 2), ...tohum(s, 'cicek').slice(0, 2)], 8], ['Fide yetiştirmek için', T(s, 'viyol'), 1], ['Karışım için', P('PER', 'VER'), 2], ['Beslemek için', P('SSG'), 1]]],
+    'toprak-sasirtma': (s) => ['Şaşırtacağınız fideler için tohumlar', 'Viyolden saksıya alınan sebzeler', [['Ekim için', tohum(s, 'fideli'), 6], ['Fide yetiştirmek için', [...P('PF'), ...T(s, 'viyol')], 2], ['Beslemek için', P('SSG'), 1]]],
+    'toprak-sebze': (s) => { const lh = /lahana/.test(ad(s)); return ['Bu toprağa dikebileceğiniz fideler', lh ? 'Lahanagil fideleri ve gübre' : 'Sebze fideleri, yatak ve gübre', [['Dikmek için', lh ? fideler(s, /Sebze/, /lahana|brokoli|karnabahar|kale|alabas|pak-choi|tatsoi|romanesco/) : sebzeFide(s), 6], ['Beslemek için', P('KSG', 'SSG'), 2], ['Yetiştirme alanı', yataklar(s), 2], ['Doğrudan ekim', tohum(s, 'dogrudan'), 3]]]; },
+    'toprak-cilek': (s) => ['Bu toprağa dikebileceğiniz çilekler', 'Çilek fideleri, tohumu ve gübre', [['Dikmek için', [...fideler(s, /Çilek/), ...fideler(s, /Paket/, /cilek/), ...tohum(s, 'cilek')], 4], ['Beslemek için', P('SSG'), 1], ['Yetiştirme alanı', T(s, 'kule'), 2]]],
+    'toprak-aroma': (s) => ['Bu toprakla yetiştirebileceğiniz aromatikler', 'Aromatik fide ve tohumlar', [['Dikmek için', aromaFide(s), 4], ['Ekim için', tohum(s, 'aroma'), 3], ['Beslemek için', P('SSG'), 1]]],
+    'toprak-cim': (s) => ['Bu toprakla örteceğiniz çim tohumları', 'Çim ve yonca tohumları', [['Ekim için', tohum(s, 'cim'), 4], ['Toprak düzenleyici', P('LEO'), 1], ['Beslemek için', P('KSG'), 1]]],
+    'toprak-ozel': (s) => { const g = bitkiGrup(s, 2); return ['Bu toprakla kullanılan besin ve gübreler', 'Bitkiye özel besin, solucan gübresi ve drenaj', [['Bitkiye özel besin', g ? besinGrup(s, g) : [], 2], ['Beslemek için', P('SSG', 'KSG'), 2], ['Saksı dibine drenaj', P('KIL'), 1]]]; },
+    'toprak-genel': (s) => ['Bu toprakla kullanılanlar', 'Bitki besini, solucan gübresi ve drenaj', [['Beslemek için', [...P('SSG'), ...besinGrup(s, '')], 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Karışım için', P('PER'), 1]]],
+    'katki-perlit': (s) => ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', [['Karışım için', [...P('COC', 'VER', 'POT'), ...T(s, 'katki-torf')], 3], ['Karıştırmak için', T(s, 'alet-kap'), 1], ['Ekim için', P('PF'), 1]]],
+    'katki-vermikulit': (s) => ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', [['Karışım için', [...P('PER', 'COC', 'POT'), ...T(s, 'katki-torf')], 3], ['Karıştırmak için', T(s, 'alet-kap'), 1], ['Ekim için', P('PF'), 1]]],
+    'katki-cocopeat': (s) => ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', [['Karışım için', P('PER', 'VER'), 2], ['Karıştırmak için', T(s, 'alet-kap'), 1], ['Ekim için', [...tohum(s, 'fideli').slice(0, 2)], 2], ['Beslemek için', P('SSG'), 1]]],
+    'katki-torf': (s) => ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', [['Karışım için', P('PER', 'VER', 'COC'), 3], ['Karıştırmak için', T(s, 'alet-kap'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'katki-drenaj': (s) => ['Saksı ve yatakta birlikte kullanılanlar', 'Drenaj katmanının üstüne toprak', [['Saksı toprağı', P('GST', 'ARO'), 2], ['Karışım için', P('PER'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'gubre-solucan': (s) => { const sivi = /sıvı/.test(ad(s)); return ['Gübreyle birlikte', 'Sebze toprakları ve dikime hazır fideler', [['Dikim toprağı', P('BV', 'SST'), 2], ['Dikmek için', sebzeFide(s), 3], [sivi ? 'Toprağa karıştırmak için' : 'Sulama suyuyla vermek için', P(sivi ? 'KSG' : 'SSG'), 1], ['Toprak düzenleyici', P('LEO'), 1]]]; },
+    'gubre-duzenleyici': (s) => { const leo = /leonardit/.test(ad(s)); return ['Toprak düzenleyiciyle birlikte', 'Bahçe, çim ve saksı toprağı için', [...(leo ? [['Çim ekimi için', [...P('CK'), ...tohum(s, 'cim').slice(0, 2)], 2]] : []), ['Dikim toprağı', P('BV', 'SST'), 1], ['Beslemek için', P('KSG', 'SSG'), 2]]]; },
+    'besin': (s) => { const g = bitkiGrup(s, 1); return ['Bu besinin uygun olduğu bitkiler için toprak', '', [['Bu bitkiler için toprak', g ? toprakGrup(s, g) : P('GST'), 3], ['Bakım için', g ? T(s, 'bakim').filter((x) => /yaprak|parlatıcı/.test(ad(x)) === (g === 'yaprak')) : [], 1], ['Beslemek için', P('SSG'), 1]]]; },
+    'bakim': (s) => ['Bitki bakımı için', 'Besin ve diğer bakım ürünleri', [['Bakım için', T(s, 'bakim').filter((x) => !ayniAile(x, s)), 2], ['Beslemek için', [...T(s, 'besin').filter((x) => /genel|tüm bitki/.test(ad(x))), ...P('SSG')], 2]]],
+    'saksi': (s) => ['Saksıyı doldurmak için', 'Saksı toprağı, drenaj ve gübre', [['Saksı toprağı', P('GST', 'ARO', 'PF'), 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Beslemek için', P('SSG'), 1]]],
+    'alet-kaktus': (s) => ['Kaktüs ve sukulent dikimi için', 'Toprak ve besin', [['Kaktüs toprağı', toprakGrup(s, 'kaktus'), 1], ['Bitkiye özel besin', besinGrup(s, 'kaktus'), 1]]],
+    'viyol': (s) => ['Viyolü doldurup ekmek için', 'Fide toprağı ve fideyle başlatılan tohumlar', [['Viyolü doldurmak için', P('PF', 'CT', 'FT'), 2], ['Ekim için', tohum(s, 'fideli'), 4], ['Şaşırtma için', P('SAS'), 1]]],
+    'yatak': (s) => { const en = enDar(s), mod = /modüler yükseltilmiş bahçe sebze yatağı/.test(ad(s)); return ['Yatağı doldurmak ve dikmek için', 'Sebze yetiştirme toprağı, gübre ve dikime hazır fideler', [['Doldurmak için', P('BV', 'SST'), 2], ['Beslemek için', P('KSG'), 1], ['Dikmek için', sebzeFide(s), 3], ['Sarılıcı sebzeler için destek', mod && en ? T(s, 'yatak-ek').filter((x) => new RegExp('destek ünitesi - ' + en + ' cm').test(ad(x))) : [], 1], ['Taban drenajı', P('KIL'), 1]]]; },
+    'yatak-ek': (s) => { const en = (ad(s).match(/(\d+) cm genişlik/) || [])[1]; return ['Bu parçayla kullanılan yataklar', 'Modüler sebze yatakları ve toprak', [['Uyumlu yatak', en ? T(s, 'yatak').filter((x) => /modüler yükseltilmiş bahçe sebze yatağı/.test(ad(x)) && enDar(x) === +en) : [], 2], ['Doldurmak için', P('BV'), 1]]]; },
+    'kule': (s) => { const sr = seri(s); return ['Kuleyi doldurmak ve dikmek için', 'Toprak, gübre ve kuleye uygun fideler', [['Doldurmak için', P('BV', 'CIL'), 2], ['Dikmek için', [...fideler(s, /Çilek/), ...aromaFide(s)], 3], ['Beslemek için', P('SSG'), 1], ['Kule için', T(s, 'kule-ek').filter((x) => seri(x) === sr || (/tekerlek/.test(ad(x)) && sr)), 2]]]; },
+    'kule-ek': (s) => { const sr = seri(s); return ['Bu parçayla kullanılan kuleler', '', [['Uyumlu kule', T(s, 'kule').filter((x) => !sr || seri(x) === sr || /tekerlek/.test(ad(s))), 2], ['Kule için', T(s, 'kule-ek').filter((x) => x !== s && (seri(x) === sr || /tekerlek/.test(ad(x)))), 1]]]; },
+    'pompa-el': (s) => ['Pompayla uygulanan ilaçlar', '', [['Pompayla uygulanır', pompaIlac(s), 3]]],
+    'pompa-manuel': (s) => ['Pompanız için yedek parça ve ilaç', '', [['Yedek parça', parcaUyum(s) ? T(s, 'pompa-parca') : [], 3], ['Pompayla uygulanır', pompaIlac(s), 2]]],
+    'pompa-akulu': (s) => ['Pompayla uygulanan ilaçlar', '', [['Pompayla uygulanır', pompaIlac(s), 3]]],
+    'pompa-parca': (s) => ['Uyumlu pompalar ve diğer parçalar', 'Uzman, Pomsan ve Delta pompalarıyla uyumlu', [['Diğer yedek parça', T(s, 'pompa-parca').filter((x) => x !== s), 2], ['Uyumlu pompa', T(s, 'pompa-manuel').filter(parcaUyum), 2]]],
+    'hasere-sivi': (s) => { const P0 = ilacPompa(s); return [P0.length ? 'Uygulama için pompa ve tamamlayıcı ürünler' : 'Aynı zararlıya karşı diğer ürünler', P0.length ? 'Sıvı ilaç pompayla püskürtülerek uygulanır' : '', [['Uygulamak için', P0, 1], ['Aynı zararlıya karşı', ayniHedef(s), 3]]]; },
+    'hasere-hazir': (s) => ['Aynı zararlıya karşı diğer ürünler', '', [['Aynı zararlıya karşı', ayniHedef(s), 3]]],
+    'hasere-fare': (s) => ['Aynı zararlıya karşı diğer ürünler', '', [['Aynı zararlıya karşı', ayniHedef(s), 3]]],
+    'hasere-set': (s) => ['Aynı zararlıya karşı diğer ürünler', '', [['Aynı zararlıya karşı', ayniHedef(s), 3]]],
+    'sulama-hortum': (s) => ['Sulama için birlikte kullanılanlar', 'Hortumun ucuna takılan sulama tabancası', [['Hortuma takılır', T(s, 'sulama-tabanca'), 2]]],
+    'sulama-tabanca': (s) => ['Sulama için birlikte kullanılanlar', 'Tabancayla kullanılan bahçe hortumları', [['Tabancayla kullanılır', T(s, 'sulama-hortum'), 2]]],
+    'alet-dikim': (s) => ['Dikim için birlikte', 'Fideler ve diğer el aletleri', [['Dikmek için', sebzeFide(s), 2], ['Bahçe işleri için', T(s, 'alet-toprak'), 2]]],
+    'alet-toprak': (s) => ['Diğer bahçe el aletleri', 'Toprak işleme, dikim ve bakım için', [['Bahçe işleri için', T(s, 'alet-toprak', 'alet-dikim').filter((x) => x !== s), 3], ['Dikim toprağı', P('BV'), 1]]],
+    'alet-budama': (s) => ['Diğer bahçe el aletleri', 'Toprak işleme ve bakım için', [['Bahçe işleri için', T(s, 'alet-toprak', 'alet-budama').filter((x) => x !== s), 3]]],
+    'alet-ayirici': (s) => ['Çim ve çiçek alanı için', 'Çim tohumu ve bakım', [['Çim ekimi için', [...tohum(s, 'cim').slice(0, 2), ...P('CK')], 2], ['Bahçe işleri için', T(s, 'alet-toprak'), 1]]],
+    'alet-kap': (s) => ['Karışım hazırlamak için', 'Kendi toprağınızın bileşenleri', [['Karışım için', P('COC', 'PER', 'VER', 'POT'), 3], ['Beslemek için', P('KSG'), 1]]],
+  };
+  // Gerçek siparişlerde birlikte alınanlar: kuralların dışında kalan ama türü uygun olan ürün en sona eklenir
+  const UYMAZ = /^(dijital|set)$/;
+  const bxUygun = (s, x) => { const a = tur(s), b = tur(x); if (UYMAZ.test(b)) return false; const h = (t) => /^hasere/.test(t), p = (t) => /^pompa/.test(t);
+    if (h(a) || h(b)) return (h(a) && h(b)) || (h(a) && p(b)) || (p(a) && h(b)); return !(p(a) && !h(b) && !p(b)); };
+
+  // Neden etiketiyle birleştir: gruplardan sırayla birer birer (çeşit görünsün), her gruptan en çok "max"
+  function liste(s) {
+    const t = tur(s), K = KURAL[t]; let r = K ? K(s) : ['', '', []];
+    const G = r[2].map(([n, L, m]) => [n, L.filter((x) => x !== s && satilir(x) && !UYMAZ.test(tur(x)) && !ayniAile(x, s)), m || 3]);
+    const bx = (BX[s] || []).filter((x) => x !== s && satilir(x) && !ayniAile(x, s) && bxUygun(s, x));
+    if (bx.length) G.push(['Birlikte iyi gider', bx, 2]);
+    const out = [], N = {}, al = {}, kul = (x) => out.some((y) => ayniAile(x, y));
+    for (let i = 0; G.some(([, l]) => i < l.length); i++) G.forEach(([n, l, m], gi) => { const x = l[i]; if (!x || N[x] || (al[gi] || 0) >= m || kul(x)) return; out.push(x); N[x] = n; al[gi] = (al[gi] || 0) + 1; });
+    // Çeşitlilik: ilk üçte aynı türden ikinci ürün varsa sonraki farklı türlü ürün öne alınır
+    for (let i = 1; i < Math.min(3, out.length); i++) {
+      if (!out.slice(0, i).some((y) => tur(y) === tur(out[i]))) continue;
+      const j = out.findIndex((x, k) => k > i && !out.slice(0, i).some((y) => tur(y) === tur(x)));
+      if (j > 0) out.splice(i, 0, out.splice(j, 1)[0]);
+    }
+    return { baslik: out.length ? r[0] : '', alt: out.length ? r[1] : '', liste: out, neden: N, k: t };
+  }
+  // Sepet bağlamı: sepetteki ürünleri tamamlayan, sepette olmayan, sepetteki bir ürünün yerine geçmeyen ürünler;
+  // ücretsiz kargoya az kaldıysa farkı kapatan uygun ürün öne (opt.kalan: eşiğe kalan tutar)
+  function sepet(S, opt = {}) {
+    const ic = [...new Set(S.filter((x) => U[x]))], tic = new Set(ic.map((x) => oneriGrup(tur(x)))), P = {}, N = {}, liste0 = opt.liste || liste;
+    ic.forEach((s) => { const r = liste0(s); r.liste.slice(0, 6).forEach((x, i) => { const p = 10 - i; if (!P[x] || P[x] < p) N[x] = r.neden[x]; P[x] = (P[x] || 0) + p; }); });
+    let R = Object.keys(P).filter((x) => satilir(x) && !ic.some((y) => ayniAile(x, y)) && !(ONERI_YERINE.test(tur(x)) && tic.has(oneriGrup(tur(x)))))
+      .sort((a, b) => P[b] - P[a] || ((POP[b] || 0) - (POP[a] || 0)) || SIRA[a] - SIRA[b]);
+    const D2 = []; R.forEach((x) => { if (!D2.some((y) => ayniAile(x, y))) D2.push(x); }); R = D2;
+    for (let i = 1; i < Math.min(3, R.length); i++) { if (!R.slice(0, i).some((y) => tur(y) === tur(R[i]))) continue; const j = R.findIndex((x, k) => k > i && !R.slice(0, i).some((y) => tur(y) === tur(x))); if (j > 0) R.splice(i, 0, R.splice(j, 1)[0]); }
+    const k = +opt.kalan || 0;
+    if (k > 0 && k <= (opt.kargoMax || 500)) { const j = R.slice(0, 8).map((x, i) => [x, i, +U[x][2]]).filter((z) => z[2] >= k && z[2] <= k + 300).sort((a, b) => a[2] - b[2])[0]; if (j) { R.splice(j[1], 1); R.unshift(j[0]); N[j[0]] = 'Bununla kargo ücretsiz'; } }
+    return { liste: R, neden: N };
+  }
+  return { tur, liste, sepet, ayniAile, aile, zarar, katOf };
+}
+const TP = ONERI_TP, TPS = new Set(Object.values(TP));
 const TM_ALT = {}; Object.entries((typeof window !== 'undefined' && window.CANLI) || {}).forEach(([s, c]) => { if (Array.isArray(c.alt) && c.alt.length) TM_ALT[s] = c.alt; });
-const tmAltVar = (s, a) => (TM_ALT[s] || []).includes(a);
-const tmAd = (s) => String(URUN[s] ? URUN[s][0] : '').toLocaleLowerCase('tr');
-// Ürün ailesi: aynı ürünün başka boyutu (addaki ilk ölçüye kadar olan kısım; "İnsektisit Plus 500 Ml" = "İnsektisit Plus 1 Lt")
-const tmAile = (s) => { const w = tmAd(s).replace(/ı/g, 'i').split(/\s[|+(]|\s-\s/)[0].replace(/[^a-z0-9çğöşü]+/g, ' ').trim().split(' '); const i = w.findIndex((x) => /^\d/.test(x)); return (i >= 2 ? w.slice(0, i) : w.filter((x) => !/^\d/.test(x) && !/^(lt|l|ml|gr|g|kg|litre|adet|cm|mm|m|x)$/.test(x))).join(' '); };
-const tmAyniAile = (a, b) => { if (a === b) return true; const x = tmAile(a), y = tmAile(b); return x === y || (/ /.test(x) && y.startsWith(x + ' ')) || (/ /.test(y) && x.startsWith(y + ' ')); };
-const tmGizli = (s) => typeof window !== 'undefined' && window.GIZLI_U && window.GIZLI_U[s];
-const tmHepsi = (f) => Object.keys(URUN).filter((x) => !tmGizli(x) && f(x));
-const tmEkTur = (s) => {
-  const k = KAT_C[s], a = tmAd(s);
-  if (k === 'hasere') return tmAltVar(s, 'Fare İlaçları') || /fare/.test(a) ? 'hasere-fare' : 'hasere';
-  if (k === 'ekipman') return tmAltVar(s, 'İlaçlama Pompası Yedek Parçası') || /yedek parça/.test(a) ? 'pompa-parca' : tmAltVar(s, 'İlaçlama Pompaları') || /pompa|püskürtücü|pulverizatör/.test(a) ? 'pompa' : tmAltVar(s, 'Sulama Malzemeleri') || /hortum|sulama/.test(a) ? 'sulama' : 'elaleti';
-  if (/çimlendirme toprağı/.test(a) && !TPS.has(s)) return 'toprak:PF';
-  if (!URUN[s] || TPS.has(s) || FALT[s] || s === KARISIM || /tohum/.test(a) || (k && !/toprak|gubre/.test(k))) return '';
-  if (/biochar|humik|humix|solucan gübresi(?!.*(toprağı|torf|cocopeat))/.test(a)) return 'toprak:KSG';
-  if (/düzenleyici|torf|perlit|vermik|cocopeat|kokopit|coco|pomza|bilye|hidroton|taş/.test(a) && !/toprağı/.test(a)) return 'katki';
-  if (/toprağı|toprak/.test(a)) return 'toprak-ozel';
-  if (/besin/.test(a)) return 'besin';
-  return /gübre|sprey|boncuk|parlatıcı|set/.test(a) || k ? 'bakim' : '';
-};
-// Bitki grupları: besin adı ↔ toprak adı (orkide besini → orkide toprağı …)
-const TM_BITKI = [[/orkide/, /orkide/], [/kaktüs|sukulent|cactus/, /kaktüs|sukulent|aloe|paşa kılıcı/], [/yeşil yapraklı|salon|evergreen/, /salon|monstera|benjamin|sarmaşı|difenbahya|para ağacı|şeflera|fil kulağı|ejder|yuka|kauçuk|areka|pilea|zamia|dua çiçeği|barış çiçeği/], [/çiçekli|petal/, /çiçe|menekşe|sardunya|begonvil|antoryum|yasemin|hibiscus|gül/], [/genel|tüm bitkiler/, /genel|saksı toprağı|bitki toprağı/]];
-const tmSivi = (s) => /konsantre|\d+([.,]\d+)?\s*(lt|litre)\b/.test(tmAd(s)) && !/sprey|kovucu|set|paket/.test(tmAd(s));
-const tmElPompa = () => tmHepsi((x) => KAT_C[x] === 'ekipman' && (tmAltVar(x, 'El Tipi İlaçlama Pompası') || /el tipi|püskürtücü/.test(tmAd(x))) && !/şarjlı|akülü|köpük/.test(tmAd(x))).sort((a, b) => (/\b2 lt\b/.test(tmAd(b)) - /\b2 lt\b/.test(tmAd(a))) || (URUN[b][4] - URUN[a][4]) || URUN[a][2] - URUN[b][2]);
-const tmHasAlt = (s) => (TM_ALT[s] || []).filter((x) => x !== 'Böcek İlaçları');
-const tmAyniHedef = (s) => { const A = tmHasAlt(s); return tmHepsi((x) => KAT_C[x] === 'hasere' && !tmAyniAile(x, s) && !/set|paket/.test(tmAd(x)) && tmHasAlt(x).some((y) => A.includes(y))).map((x) => [x, tmHasAlt(x).filter((y) => A.includes(y)).length + (/jel|gel|yem|toz|blok|pasta|tane/.test(tmAd(x)) ? 0.5 : 0)]).sort((a, b) => b[1] - a[1]).map((x) => x[0]); };
-const tmPompaIlac = () => tmHepsi((x) => KAT_C[x] === 'hasere' && tmSivi(x)).sort((a, b) => (/konsantre/.test(tmAd(b)) - /konsantre/.test(tmAd(a))) || URUN[a][2] - URUN[b][2]);
-const tmParcalar = () => tmHepsi((x) => tmEkTur(x) === 'pompa-parca');
-const tmParcaUyum = (x) => /^(uzman|pomsan|delta)\b/.test(tmAd(x)) && tmEkTur(x) === 'pompa' && !tmAltVar(x, 'El Tipi İlaçlama Pompası') && !/akülü|şarjlı|lityum|püskürtücü|el tipi/.test(tmAd(x));
-const TM_ALET = /tırmı|tirmi|kürek|çapa|fide dikme|ot sökme|soğanı ekme|makas|testere|karıştırma kabı|kenar çiti|ayırıcı|bahçe seti/;
-const tmAletTur = (x) => (tmAd(x).match(TM_ALET) || [tmAile(x)])[0];
-// Listeyi neden etiketiyle birleştirir: [[neden, [ürünler]], …] → sırayla birer birer (çeşit görünsün)
-const tmHarmanla = (G) => { const L = [], N = {}; for (let i = 0; G.some(([, l]) => i < l.length); i++) G.forEach(([n, l]) => { const x = l[i]; if (x && !L.includes(x)) { L.push(x); if (n) N[x] = n; } }); return [L, N]; };
-const tmEkOner = (s, t) => {
-  const a = tmAd(s);
-  if (t === 'hasere' || t === 'hasere-fare') {
-    const P = t === 'hasere' && tmSivi(s) ? tmElPompa().slice(0, 1) : [], H = tmAyniHedef(s);
-    const [L, N] = tmHarmanla([['Uygulamak için', P], ['Aynı zararlıya karşı', H]]);
-    return [P.length ? 'Uygulama için pompa ve tamamlayıcı ürünler' : 'Aynı zararlıya karşı diğer ürünler', P.length ? 'Sıvı ilaç pompayla püskürtülerek uygulanır' : '', L, N];
-  }
-  if (t === 'pompa') { const Pr = tmParcaUyum(s) ? tmParcalar() : [], I = tmPompaIlac(); const [L, N] = tmHarmanla([['Yedek parça', Pr], ['Pompayla uygulanan ilaç', I]]); return [Pr.length ? 'Pompanız için yedek parça ve ilaç' : 'Pompayla uygulanan ilaçlar', '', L, N]; }
-  if (t === 'pompa-parca') { const [L, N] = tmHarmanla([['Diğer yedek parça', tmParcalar().filter((x) => x !== s)], ['Uyumlu pompa', tmHepsi(tmParcaUyum).sort((x, y) => (URUN[y][4] - URUN[x][4]) || URUN[x][2] - URUN[y][2])]]); return ['Uyumlu pompalar ve diğer parçalar', 'Uzman, Pomsan ve Delta pompalarıyla uyumlu', L, N]; }
-  if (t === 'elaleti') { const A = (TM_ALT[s] || []).filter((x) => x !== 'Bahçe El Aletleri'), tt = tmAletTur(s), gor = new Set([tt]); const L = tmHepsi((x) => x !== s && tmEkTur(x) === 'elaleti').map((x) => [x, (TM_ALT[x] || []).some((y) => A.includes(y)) ? 1 : 0]).sort((p, q) => q[1] - p[1]).map((p) => p[0]).filter((x) => { const k = tmAletTur(x); if (gor.has(k)) return false; gor.add(k); return true; }); return ['Diğer bahçe el aletleri', 'Toprak işleme, dikim ve bakım için', L, {}]; }
-  if (t === 'sulama') { const h = /hortum/.test(a); return ['Sulama için birlikte kullanılanlar', h ? 'Hortumun ucuna takılan sulama tabancası' : 'Tabancayla kullanılan bahçe hortumları', tmHepsi((x) => x !== s && tmEkTur(x) === 'sulama' && /hortum/.test(tmAd(x)) !== h), {}]; }
-  if (t === 'besin') { const g = TM_BITKI.find(([b]) => b.test(a)); const L = g ? tmHepsi((x) => tmEkTur(x) === 'toprak-ozel' && !/set/.test(tmAd(x)) && g[1].test(tmAd(x)) && (g === TM_BITKI[3] ? !TM_BITKI[2][1].test(tmAd(x)) : true)) : []; return ['Bu besinin uygun olduğu bitkiler için toprak', '', L, {}]; }
-  if (t === 'toprak-ozel') {
-    if (/set/.test(a)) return ['', '', [], {}];
-    if (/lahana/.test(a)) return ['Bu toprağa dikebileceğiniz fideler', 'Lahanagil fideleri ve gübre', [...fideler(/Sebze/, /lahana|brokoli|karnabahar|kale|alabas|pak-choi|tatsoi|romanesco/), TP.SSG, TP.KSG], {}];
-    const g = TM_BITKI.find(([, tp]) => tp.test(a)); const B = g ? tmHepsi((x) => tmEkTur(x) === 'besin' && g[0].test(tmAd(x))) : [];
-    return ['Bu toprakla kullanılan besin ve gübreler', B.length ? 'Bitkiye özel sıvı besin ve solucan gübresi' : 'Sıvı ve katı solucan gübresi', [...B, TP.SSG, TP.KSG], {}];
-  }
-  if (t === 'katki') { const KT = [['PER', /perlit/], ['VER', /vermik/], ['COC', /cocopeat|kokopit|coco/], ['POT', /torf|sphagnum|potgrond/]], m = KT.find(([, re]) => re.test(a)); return ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', m ? KT.filter((x) => x !== m).map(([k]) => TP[k]) : [], {}]; }
-  return ['', '', [], {}];
-};
-const turTespit = (s) => {
-  if (s === KARISIM) return 'karisim';
-  { const e = tmEkTur(s); if (e) return e; }
-  if (KAT_C[s] && KAT_C[s] !== 'toprak' && KAT_C[s] !== 'sebze') return { fide: 'fide-sebze', ata: 'sebze-fideli', aroma: 'aroma', cicek: 'cicek', cim: 'cim', meyve: 'cilek', set: 'set', yatak: 'yatak', saksi: 'saksi' }[KAT_C[s]];
-  const ad = (URUN[s] || [''])[0], a = FALT[s];
-  if (TPS.has(s)) return 'toprak:' + Object.keys(TP).find((k) => TP[k] === s);
-  if (a) return /Çilek/.test(a) ? 'fide-cilek' : /Paket/.test(a) ? (/cilek/.test(s) ? 'fide-paket-cilek' : 'fide-paket') : AROMA_FIDE.test(s) ? 'fide-aroma' : 'fide-sebze';
-  if (/ayi-sebze/.test(s)) return 'set';
-  if (/cim|yonca|ucgul/.test(s)) return 'cim';
-  if (/cicek|lavanta|kadife|karagoz|menekse|nergis|papatya|petunya|karanfil|zinya|gazanya|sebboy|gelincik/.test(s)) return 'cicek';
-  if (/cilek/.test(s)) return 'cilek';
-  if (/biberiye|nane|reyhan|feslegen|kekik|tarhun|maydanoz|dereotu|dere-otu|tere|roka/.test(s)) return 'aroma';
-  return FIDELI.test(ad) ? 'sebze-fideli' : 'sebze-dogrudan';
-};
-const tohumlar = (f) => Object.keys(URUN).filter((x) => !TPS.has(x) && !FALT[x] && f(turTespit(x), x)).sort((a, b) => (URUN[b][4] - URUN[a][4]) || (sezon(b) - sezon(a)));
-const fideler = (re, sl) => Object.keys(FALT).filter((x) => URUN[x] && re.test(FALT[x]) && (!sl || sl.test(x))).sort((a, b) => URUN[b][4] - URUN[a][4]);
-// Sebze toprağına dikilecek fideler: önce paketler, sonra sebze ve yapraklı sebze fideleri karışık (çeşit görünsün)
-const sebzeFide = (n) => { const P = fideler(/Paket/, /^(?!cilek)/), A = fideler(/Sebze/), B = fideler(/Yeşillik/).filter((x) => !AROMA_FIDE.test(x)), L = [...P.slice(0, 2)]; for (let i = 0; L.length < n && (i < A.length || i < B.length); i++) { if (A[i]) L.push(A[i]); if (B[i] && L.length < n) L.push(B[i]); } return L.slice(0, n); };
-const aromaFide = () => fideler(/Yeşillik/, AROMA_FIDE);
-const yatakOner = (n) => Object.keys(YS_KAT).filter((x) => YS_KAT[x] === 'yatak' && /No:(1|3|4) /.test(URUN[x] ? URUN[x][0] : '')).slice(0, n);
-const TK = (...k) => k.map((x) => TP[x]);
+// Bu sitenin siparişlerinde birlikte alınanlar (sunucu window.TE_BX olarak verir) öne, HasTürk Gübre verisi arkada
+const oneriBx = () => { const B = { ...ONERI_EK.bx }, T = (typeof window !== 'undefined' && window.TE_BX) || {}; Object.entries(T).forEach(([s, L]) => { B[s] = [...new Set([...(L || []).map((z) => (Array.isArray(z) ? z[0] : z)), ...(B[s] || [])])]; }); return B; };
+let OM_ = null;
+const OM = () => OM_ || (OM_ = oneriMotoru({ urun: URUN, kat: KAT_C, alt: TM_ALT, fide: FALT, ys: typeof YS_KAT !== 'undefined' ? YS_KAT : {}, gizli: (s) => typeof window !== 'undefined' && !!(window.GIZLI_U && window.GIZLI_U[s]), sezon: (s) => { try { return sezon(s); } catch (e) { return 0; } }, ek: { ...ONERI_EK, bx: oneriBx() } }));
+const turTespit = (s) => { try { return OM().tur(s); } catch (e) { return ''; } };
+const tmAyniAile = (a, b) => { try { return OM().ayniAile(a, b); } catch (e) { return a === b; } };
 function TAMAMLA(s) {
-  const t = turTespit(s); let r;
-  switch (t) {
-    case 'hasere': case 'hasere-fare': case 'pompa': case 'pompa-parca': case 'elaleti': case 'sulama': case 'besin': case 'toprak-ozel': case 'katki': r = tmEkOner(s, t); break;
-    case 'sebze-fideli': r = ['Tohumu fide toprağında başlatın', 'Viyolde çimlendirme ve fide yetiştirme için', TK('PF', 'TAB', 'SAS', 'SSG', 'PER')]; break;
-    case 'sebze-dogrudan': r = ['Ekeceğiniz toprağı hazırlayın', 'Doğrudan toprağa ekilen sebzeler için', TK('BV', 'SST', 'KSG', 'SSG')]; break;
-    case 'aroma': r = ['Aromatik bitkiler için saksı toprağı', 'Saksıda ve balkonda yetiştirme için', TK('ARO', 'PF', 'TAB', 'SSG')]; break;
-    case 'cicek': r = ['Çiçek tohumunu ince yapılı toprakta çimlendirin', 'Çimlendirme ve saksıya şaşırtma için', TK('PF', 'POT', 'VER', 'SSG')]; break;
-    case 'cilek': r = ['Çilek için hazır toprak', 'Saksıda ve yatakta çilek yetiştirme için', [...TK('CIL', 'PF', 'TAB', 'SSG'), ...fideler(/Çilek/).slice(0, 2)]]; break;
-    case 'cim': r = ['Ekimden sonra tohumun üstünü örtün', 'Çim ekimi ve bakımı için', TK('CK', 'LEO', 'KSG')]; break;
-    case 'set': r = ['Seti fide toprağında başlatın', 'Aylık setteki tohumları çimlendirmek için', TK('PF', 'TAB', 'COC', 'SSG')]; break;
-    case 'fide-sebze': r = ['Fideyi besleyici toprağa dikin', 'Dikim çukuru ve saksı için', [...TK('BV', 'SST', 'KSG', 'SSG'), ...yatakOner(1)]]; break;
-    case 'fide-paket': r = ['Fideleri besleyici toprağa dikin', 'Bahçe yatağı, saksı ve dikim çukuru için', [...TK('BV', 'SST', 'KSG', 'SSG'), ...yatakOner(2)]]; break;
-    case 'fide-paket-cilek': r = ['Çilek ve yeşillik fideleri için toprak', 'Çilekler çilek toprağına, yeşillikler sebze toprağına', [...TK('CIL', 'BV', 'SSG', 'KSG'), ...yatakOner(1)]]; break;
-    case 'fide-aroma': r = ['Aromatik fideler için saksı toprağı', 'Saksıya dikim ve bakım için', TK('ARO', 'SSG', 'KSG')]; break;
-    case 'karisim': r = ['Karışımınıza dikebilecekleriniz', 'Fideler ve gübre', [...sebzeFide(4), ...fideler(/Çilek/).slice(0, 1), ...aromaFide().slice(0, 1), TP.SSG, TP.KSG]]; break;
-    case 'fide-cilek': r = ['Çilek fidesini çilek toprağına dikin', 'Saksı, yatak ve kule için', TK('CIL', 'SSG', 'KSG')]; break;
-    case 'toprak:PF': case 'toprak:FT': case 'toprak:TAB': case 'toprak:COC': case 'toprak:COC5':
-      r = ['Bu toprakla çimlendirebileceğiniz tohumlar', 'Fideyle başlatılan sebze, aromatik ve çiçek tohumları', [...tohumlar((x) => x === 'sebze-fideli').slice(0, 4), ...tohumlar((x) => x === 'aroma').slice(0, 2), ...tohumlar((x) => x === 'cicek').slice(0, 2), ...TK('PER', 'VER', 'SSG')]]; break;
-    case 'toprak:SAS': r = ['Şaşırtacağınız fideler için tohumlar', 'Viyolden saksıya alınan sebzeler', [...tohumlar((x) => x === 'sebze-fideli').slice(0, 8), ...TK('PF', 'SSG')]]; break;
-    case 'toprak:PER': case 'toprak:VER': r = ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', [...TK('COC', 'PF', 'LEO', 'KSG'), ...tohumlar((x) => x === 'sebze-fideli').slice(0, 4)]]; break;
-    case 'toprak:POT': r = ['Bu torfla ekebileceğiniz tohumlar', 'Çiçek ve sebze fidesi için', [...tohumlar((x) => x === 'sebze-fideli').slice(0, 4), ...tohumlar((x) => x === 'cicek').slice(0, 4), TP.SSG]]; break;
-    case 'toprak:SST': case 'toprak:BV': r = ['Bu toprağa dikebileceğiniz fideler', 'Sebze fideleri ve doğrudan ekilen tohumlar', [...sebzeFide(6), ...yatakOner(2), ...tohumlar((x) => x === 'sebze-dogrudan').slice(0, 3), TP.KSG]]; break;
-    case 'toprak:CIL': r = ['Bu toprağa dikebileceğiniz çilekler', 'Çilek fideleri ve tohumu', [...fideler(/Çilek/), ...fideler(/Paket/, /cilek/), ...tohumlar((x) => x === 'cilek'), TP.SSG]]; break;
-    case 'toprak:ARO': r = ['Bu toprakla yetiştirebileceğiniz aromatikler', 'Aromatik fide ve tohumlar', [...aromaFide().slice(0, 6), ...tohumlar((x) => x === 'aroma').slice(0, 6), TP.SSG]]; break;
-    case 'toprak:CK': r = ['Bu toprakla örteceğiniz çim tohumları', 'Çim ve yonca tohumları', [...tohumlar((x) => x === 'cim'), TP.LEO, TP.KSG]]; break;
-    case 'toprak:LEO': r = ['Leonarditle birlikte kullanılanlar', 'Çim, bahçe ve saksı toprağı için', [TP.CK, ...tohumlar((x) => x === 'cim').slice(0, 3), TP.BV, TP.KSG]]; break;
-    case 'toprak:KSG': case 'toprak:SSG': r = ['Gübreyle birlikte', 'Sebze toprakları ve dikime hazır fideler', [TP.BV, TP.SST, ...sebzeFide(6), t === 'toprak:KSG' ? TP.SSG : TP.KSG]]; break;
-    case 'yatak': r = ['Yatağı doldurmak ve dikmek için', 'Sebze yetiştirme toprağı, gübre ve dikime hazır fideler', [TP.BV, TP.SST, TP.KSG, TP.LEO, ...sebzeFide(4)]]; break;
-    case 'saksi': r = ['Saksıyı doldurmak için', 'Saksı toprağı, torf ve gübre', [TP.ARO, TP.POT, TP.PF, TP.SSG, ...tohumlar((x) => x === 'cicek').slice(0, 3)]]; break;
-    default: r = ['', '', []];
-  }
-  const L = [...new Set(r[2])].filter((x) => x !== s && URUN[x] && !tmGizli(x));
-  return { baslik: r[0], alt: r[1], liste: [...L.filter((x) => URUN[x][4]), ...L.filter((x) => !URUN[x][4])], neden: r[3] || {} };
+  try { return OM().liste(s); } catch (e) { return { baslik: '', alt: '', liste: [], neden: {} }; }
 }
 // Sepete doğrudan eklenebilecek anahtar: seçenekli üründe stoktaki ilk seçenek
 const ekleAnahtar = (s) => { const o = VARY[s]; if (!o) return s; const v = o.v.find((x) => x[3]) || o.v[0]; return s + '|' + v[0]; };
-// Sepetteki ürünlere göre öneri (sepette olanlar hariç)
-const sepetOneri = (L) => { const sayi = {}; const ic = new Set(L.map((x) => anaSlug(x[0]))); L.forEach(([k]) => TAMAMLA(anaSlug(k)).liste.slice(0, 6).forEach((x, i) => { if (!ic.has(x) && URUN[x][4]) sayi[x] = (sayi[x] || 0) + 10 - i; })); const R = Object.keys(sayi).sort((a, b) => sayi[b] - sayi[a]); return (R.length ? R : TK('PF', 'SSG', 'BV').filter((x) => !ic.has(x))).map(ekleAnahtar); };
+// Sepetteki ürünlere göre öneri: sepetteki ürünleri tamamlayan, sepette olmayan, sepettekinin yerine geçmeyen ürünler;
+// ücretsiz kargoya az kaldıysa farkı kapatan uygun ürün öne. Gerekçe etiketi ONERI_NEDEN[anahtar].
+const ONERI_NEDEN = {};
+const sepetOneri = (L) => { try { const ic = L.map((x) => anaSlug(x[0])); let kalan = 0; try { kalan = ic.length ? ESIK - ara() : 0; } catch (e) {} const r = OM().sepet(ic, { liste: TAMAMLA, kalan }); return r.liste.map((x) => { const k = ekleAnahtar(x); ONERI_NEDEN[k] = r.neden[x] || ''; return k; }); } catch (e) { return []; } };
 // TAMAMLA_SON
 // Favoriler (tarayıcıda saklanır; üye girişiyle hesaba bağlanacak)
 const FAV_K = 'teFavori';
@@ -1645,12 +1769,13 @@ document.querySelectorAll('.acts a')[1].addEventListener('click', (e) => { e.pre
 sayac(); cekmece();
 kargo();
 { const TM = TAMAMLA(UU); document.getElementById('birlikte').innerHTML = TM.liste.slice(0, 8).map((x) => card(x)).join(''); const hd = document.getElementById('birlikte').closest('section').querySelector('.head'); hd.querySelector('h2').textContent = TM.baslik; hd.querySelector('.eyb').textContent = 'Birlikte iyi gider'; if (!TM.liste.length) document.getElementById('birlikte').closest('section').remove(); upsellCiz(TM); }
-// UPSELL: satın alma kutusunun altında en çok 3 tamamlayıcı ürün (stokta, aynı ürün ailesinden değil). Ad ve görsel ürün sayfasına gider,
+// UPSELL: satın alma kutusunun altında en çok 3 tamamlayıcı ürün (öneri motorunun ilk sırası: stokta, aynı ürün ailesinden değil,
+// ilk üçü farklı türden; tohumda toprak + viyol/katkı gibi, yalnız toprak değil). Ad ve görsel ürün sayfasına gider,
 // "+ Ekle" sayfadan ayrılmadan sepete ekler (seçenekli üründe stoktaki ilk seçenek). Uygun öneri yoksa kutu görünmez.
 function upsellCiz(TM) {
   const up = document.querySelector('.upsell'); if (!up) return;
-  const yalnizToprak = /^(sebze|aroma|cicek|cilek|cim|set|fide)/.test(String(turTespit(UU))), sec = [];
-  TM.liste.forEach((x) => { if (sec.length < 3 && URUN[x] && URUN[x][4] && (!yalnizToprak || TPS.has(x)) && !tmAyniAile(x, UU) && !sec.some((y) => tmAyniAile(x, y))) sec.push(x); });
+  const sec = [];
+  TM.liste.forEach((x) => { if (sec.length < 3 && URUN[x] && URUN[x][4] && !tmAyniAile(x, UU) && !sec.some((y) => tmAyniAile(x, y))) sec.push(x); });
   if (!sec.length || !TM.baslik) { up.hidden = true; up.innerHTML = ''; return; }
   const sepette = (k) => (typeof SEPET !== 'undefined' ? SEPET : sepetOku()).some((y) => y[0] === k);
   up.innerHTML = `<div class="uh"><b>${esc(TM.baslik)}</b>${TM.alt ? `<small>${esc(TM.alt)}</small>` : ''}</div><ul>${sec.map((x) => {
