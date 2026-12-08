@@ -2,6 +2,7 @@
 // (GPTBot, ClaudeBot, PerplexityBot …) sayfanın asıl içeriğini ilk HTML'de görür.
 // Tarayıcıdaki betikler aynı alanları sonradan yine doldurur; burada yazılan değerler onlarla aynıdır.
 import { urunDisa } from './katalog-api.js';
+import { slugla, MARKA_YOL } from './kat-yol.js';
 
 const SITE = 'https://tohumexpress.com';
 const MAGAZA = 'Tohum Express';
@@ -64,7 +65,7 @@ export function urunSayfasi(govde, s, BASE, K, opt = {}) {
   if (s !== 'altinvadi-koy-tipi-domates-tohumu-5-gr') { // şablonun kendi ürünü değilse görünen içerik bu ürüne göre yazılır
     const yol = `<a href="/">Ana sayfa</a><span>/</span>${sev.map(([n, h]) => `<a href="${esc(h.replace(SITE, ''))}">${esc(n)}</a><span>/</span>`).join('')}${esc(u.name)}`;
     govde = govde.replace(/(<nav class="crumb"[^>]*>)[\s\S]*?(<\/nav>)/, `$1${yol}$2`)
-      .replace(/(<div class="info">\s*<a class="brand"[^>]*>)[^<]*(<\/a>)/, `$1${esc(u.brand || MAGAZA)}$2`)
+      .replace(/(<div class="info">\s*<a class="brand") href="[^"]*"([^>]*>)[^<]*(<\/a>)/, `$1 href="${u.brand && slugla(u.brand) ? MARKA_YOL + '/' + slugla(u.brand) : '/'}"$2${esc(u.brand || MAGAZA)}$3`)
       .replace(/(<div class="info">[\s\S]*?<h1 class="serif">)[^<]*(<\/h1>)/, `$1${esc(u.name)}$2`)
       .replace(/(<p class="sub">)[^<]*(<\/p>)/, `$1${esc(duz(u.meta_description))}$2`)
       .replace(/(<h2 class="serif t">)[^<]*(<\/h2>)/, `$1${esc(u.name)}$2`);
