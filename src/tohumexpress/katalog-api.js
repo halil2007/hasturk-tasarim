@@ -366,6 +366,34 @@ export function temaVitrin(K, BASE, katHarita = {}, opt = {}) {
 
 // Google Merchant Center ürün akışı (RSS 2.0 + g: alanları): her seçenek ayrı ürün, aynı ürünün seçenekleri item_group_id ile bağlı.
 // Kimlikler ikas'taki seçenek kimlikleriyle aynı tutulur; böylece Merchant Center'daki geçmiş ve onaylar korunur.
+// Ürün akışı kimliği (g:id): Google Merchant ve Meta kataloğu bu kimlikle eşleşir; reklam ölçümü (Meta Pixel / Conversions API
+// content_ids) de aynı kimliği gönderir. Seçenek kimliği, yoksa SKU, yoksa slug (çok seçenekli üründe slug-<sıra>); 50 karakteri aşan kısaltılıp özetlenir.
+export function akisKimlik(slug, v, i, cok) {
+  let id = v.variant_id || v.sku || (slug + (cok ? '-' + (i + 1) : ''));
+  if (String(id).length > 50) { let h = 5381; for (const ch of String(id)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; id = String(id).slice(0, 38) + '-' + h.toString(36); } // Google: en çok 50 karakter
+  return id;
+}
+// Sepet anahtarı → akış kimliği. Anahtar "slug" ya da "slug|seçenek" (kişiselleştirme eki "~…" yok sayılır). Seçeneksiz yazılmış çok seçenekli
+// üründe sayfanın varsayılan seçtiği seçenek (stoktaki ilk, yoksa ilk) alınır. Bulunamayan anahtar sonuçta yer almaz.
+export function akisKimlikleri(BASE, K, anahtarlar) {
+  const out = {}, U = {};
+  for (const a of anahtarlar || []) {
+    const [slug, deger] = String(a).split('~')[0].split('|');
+    if (!Object.hasOwn(U, slug)) { try { U[slug] = urunDisa(slug, BASE, K); } catch (e) { U[slug] = null; } }
+    const u = U[slug]; if (!u || !u.variants || !u.variants.length) continue;
+    let i = deger !== undefined ? u.variants.findIndex((v) => v.variant_name === deger) : u.variants.length > 1 ? Math.max(0, u.variants.findIndex((v) => v.in_stock)) : 0;
+    if (i < 0) continue;
+    out[a] = String(akisKimlik(slug, u.variants[i], i, u.variants.length > 1));
+  }
+  return out;
+}
+// Bir ürünün tüm sepet anahtarları (slug ve slug|seçenek) → akış kimliği (ürün sayfasına gömülen küçük eşleme)
+export function urunAkisKimlikleri(BASE, K, slug) {
+  let u = null; try { u = urunDisa(slug, BASE, K); } catch (e) {}
+  if (!u) return {};
+  return akisKimlikleri(BASE, K, [slug, ...(u.variants.length > 1 || u.variants.some((v) => v.variant_name) ? u.variants.map((v) => slug + '|' + v.variant_name) : [])]);
+}
+
 export function merchantAkisi(BASE, K, URUNLER) {
   const x = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
   const duz = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -382,8 +410,7 @@ export function merchantAkisi(BASE, K, URUNLER) {
     const cok = u.variants.length > 1;
     u.variants.forEach((v, i) => {
       if (v.price == null || !(+v.price > 0)) return;
-      let id = v.variant_id || v.sku || (slug + (cok ? '-' + (i + 1) : ''));
-      if (String(id).length > 50) { let h = 5381; for (const ch of String(id)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; id = String(id).slice(0, 38) + '-' + h.toString(36); } // Google: en çok 50 karakter
+      const id = akisKimlik(slug, v, i, cok);
       const indirim = v.list_price != null && +v.list_price > +v.price;
       const gtin = /^\d{8}$|^\d{12,14}$/.test(String(v.barcode || '')) ? v.barcode : null;
       out.push(`<item><g:id>${x(id)}</g:id>${cok ? `<g:item_group_id>${x(u.product_id || slug)}</g:item_group_id>` : ''}<title>${x((u.name + (v.variant_name ? ' – ' + v.variant_name : '')).slice(0, 150))}</title><description>${x(ac)}</description><link>${x(u.url)}</link><g:image_link>${x(buyuk(v.image || u.image))}</g:image_link>${ekler.map((e) => `<g:additional_image_link>${x(e)}</g:additional_image_link>`).join('')}<g:availability>${v.in_stock ? 'in_stock' : 'out_of_stock'}</g:availability><g:price>${tl(indirim ? v.list_price : v.price)}</g:price>${indirim ? `<g:sale_price>${tl(v.price)}</g:sale_price>` : ''}<g:brand>${x(u.brand || 'Tohum Express')}</g:brand><g:condition>new</g:condition>${gtin ? `<g:gtin>${gtin}</g:gtin>` : '<g:identifier_exists>no</g:identifier_exists>'}${v.sku ? `<g:mpn>${x(v.sku)}</g:mpn>` : ''}${u.google_category ? `<g:google_product_category>${x(u.google_category.id)}</g:google_product_category>` : ''}${u.category ? `<g:product_type>${x(u.category)}</g:product_type>` : ''}${cok && u.variant_type ? `<g:size>${x(v.variant_name)}</g:size>` : ''}</item>`);

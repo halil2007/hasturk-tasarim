@@ -2,7 +2,7 @@
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) bu dosyanın başına sayfaları, ürün temelini ve yönlendirmeleri ekler:
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
 import { katalogYaz, KATEGORILER } from './katalog-api.js';
-import { urunApi, katalogOku, canliBetik, canliKatman, merchantAkisi, birimFiyat } from './katalog-api.js';
+import { urunApi, katalogOku, canliBetik, canliKatman, merchantAkisi, birimFiyat, akisKimlikleri, urunAkisKimlikleri } from './katalog-api.js';
 import { urunDisa } from './katalog-api.js';
 import { fiyatTeklifPublic, fiyatTeklifPanel } from './fiyat-teklif.js';
 import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe, iletisimKaydet, mesajApi, odenmeyenKartIptal, odenmemisKart } from './siparis-api.js';
@@ -17,7 +17,7 @@ import { teklifIstek, caprazApi, TEKLIF_JS } from './capraz.js';
 import { segmentApi } from './segment.js';
 import { kisiselApi, kisiselSetler } from './kisisel.js';
 import { tanimApi, tanimOku, sepetLinki } from './tanim.js';
-import { olcumApi, olcumBetik } from './olcum.js';
+import { olcumApi, olcumBetik, olcumKimlikKaynagi } from './olcum.js';
 import { oyunIstek, oyunApi, oyunAyar, oyunAcik, OYUN_JS } from './oyun.js';
 import { stokTahminApi, stokTahminOzet } from './stok-tahmin.js';
 import { dropApi, dropDagit, dropGunluk, xmlZamanla, tedarikciSayfa } from './dropship.js';
@@ -78,6 +78,8 @@ export { Canli, Gorsel };
 
 const KURUM = ['hakkimizda', 'iletisim', 'teslimat-ve-iade', 'on-bilgilendirme-formu', 'mesafeli-satis-sozlesmesi', 'gizlilik-politikasi'];
 const TEMIZ = new Set([...KURUM, 'kategori', 'sepet', 'odeme', 'giris', 'hesabim', 'bilgi', 'yorum-yap', 'panel', 'eposta-sablonlari', 'eposta-yorum']);
+// Reklam ölçümü (Meta Conversions API): sipariş satırlarının ürün akışı kimliği (google-urunler.xml g:id) bu katalogdan bulunur
+olcumKimlikKaynagi(async (env, L) => akisKimlikleri(BASE, await katalogOku(env), L));
 const KAPALI = new Set(['/tohumexpress-panel.html', '/tohumexpress-eposta-sablonlari.html', '/tohumexpress-eposta-yorum.html']);
 tanimEkle(BASKI_TANIM, MODA_TANIM, KUR_TANIM, KIRALAMA_TANIM, ...(F['/urunbul/menu.json'] ? [URUNBUL_TANIM] : [])); // Ürün Bul yalnız menüsü olan sitede // Uygulama pazarı: modüllerin kendi tanımları
 const CANLI_SAYFA = new Set(['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-sepet.html', '/tohumexpress-odeme.html', '/tohumexpress-bilgi.html', '/tohumexpress-hesabim.html', '/tohumexpress-panel.html']);
@@ -364,6 +366,9 @@ async function isle(req, env, ctx) {
       const ort = L.length ? Math.round(L.reduce((t, r) => t + r.y, 0) / L.length * 10) / 10 : 0;
       return new Response(JSON.stringify({ n: L.length, ort, yildiz: [5, 4, 3, 2, 1].map((y) => L.filter((r) => r.y === y).length), yorumlar: L.filter((r) => r.m.trim()).slice(0, 120) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
     }
+    if (p === '/api/olcum/kimlik' && req.method === 'GET') { let L = []; try { L = JSON.parse(url.searchParams.get('k') || '[]'); } catch (e) {} // reklam ölçümü: sepet anahtarı → ürün akışı kimliği (Meta content_ids)
+      L = (Array.isArray(L) ? L : []).slice(0, 60).map((x) => String(x).slice(0, 200));
+      return new Response(JSON.stringify({ data: L.length ? akisKimlikleri(BASE, await katalogOku(env), L) : {} }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'X-Robots-Tag': 'noindex' } }); }
     if (p === '/google-urunler.xml') return new Response(merchantAkisi(BASE, await katalogOku(env), URUNLER), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800', 'X-Robots-Tag': 'noindex' } }); // Google Merchant Center akışı
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
     // Yönetim paneli: tohumexpress.com/yonetim (şifreli giriş)
@@ -528,7 +533,7 @@ async function isle(req, env, ctx) {
       }
     }
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda
-    if (env.SIPARIS && /html/.test(f[0]) && !/panel/.test(p) && govde.includes('</head>')) { const ob = await olcumBetik(env); if (ob) govde = govde.replace('</head>', ob + '</head>'); }
+    if (env.SIPARIS && /html/.test(f[0]) && !/panel/.test(p) && govde.includes('</head>')) { const ob = await olcumBetik(env, p === '/tohumexpress-urun.html' ? { kimlik: async () => urunAkisKimlikleri(BASE, K || (await katalogOku(env)), String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0]) } : null); if (ob) govde = govde.replace('</head>', ob + '</head>'); }
     if (env.SIPARIS && p === '/tohumexpress-sepet.html' && oyunAcik(await oyunAyar(env))) govde = govde.replace('</body>', '<script src="/oyun.js" defer></script></body>'); // Uygulamalar › Oyunla indirim
     if (env.SIPARIS && /html/.test(f[0])) govde = magazaUygula(govde, await magazaAyar(env));
     if (env.SIPARIS && /html/.test(f[0])) govde = await urunbulHtml(env, govde); // Uygulamalar › Ürün Bul menüsü // Ayarlar › Mağaza bilgileri ve Kargo: değişen telefon, adres, kargo eşiği/ücreti
