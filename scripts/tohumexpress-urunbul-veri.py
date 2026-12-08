@@ -474,6 +474,44 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
       Storage.prototype.setItem.__teKopru = true;
     }
   } catch (e) {}
+  // Toprağını Hazırla: sihirbazda yazılan bitki adı tarif isteğine eklenir (/urunbul/tarif?…&b=ad). Sunucu bitkiyi karışım
+  // tablosunda bulursa oranları tablodan verir (src/tohumexpress/karisim.js); bulamazsa istek eskisi gibi Bilge Bey'e gider.
+  // Ad yalnız sihirbazın bitki formu gönderilince (ya da bitki önerisine basılınca) alınır, 35 sn geçerlidir, tek istekte kullanılır.
+  var BITKI = null;
+  function bitkiTut(ad) { ad = String(ad || '').trim(); BITKI = ad.length >= 2 ? { ad: ad.slice(0, 80), t: Date.now() } : null; }
+  function sihirbazaBagla() {
+    var h = document.getElementById('urun-arama-root'), r = h && h.shadowRoot;
+    if (!r || r.__teBitki) return !!r;
+    r.__teBitki = true;
+    r.addEventListener('submit', function (e) {
+      try { var fm = e.target; if (fm && fm.classList && (fm.classList.contains('mx-f1') || fm.classList.contains('mx-f'))) bitkiTut((fm.querySelector('input[data-k="mxb"]') || fm.querySelector('input') || {}).value); } catch (x) {}
+    }, true);
+    r.addEventListener('click', function (e) {
+      try { var b = e.target && e.target.closest ? e.target.closest('[data-act="mxb"]') : null; if (b) bitkiTut(b.getAttribute('data-v')); } catch (x) {}
+    }, true);
+    return true;
+  }
+  try {
+    var of = window.fetch;
+    if (of && !of.__teTarif) {
+      window.fetch = function (u) {
+        var a = [].slice.call(arguments);
+        try {
+          if (BITKI && typeof u === 'string' && /\/urunbul\/tarif\?/.test(u)) {
+            if (Date.now() - BITKI.t < 35000 && !/[?&]b=/.test(u)) a[0] = u + '&b=' + encodeURIComponent(BITKI.ad);
+            BITKI = null;
+          }
+        } catch (e) {}
+        return of.apply(window, a);
+      };
+      window.fetch.__teTarif = true;
+    }
+    if (!sihirbazaBagla() && window.MutationObserver) {
+      var mo = new MutationObserver(function () { if (sihirbazaBagla()) mo.disconnect(); });
+      var izle = function () { if (document.body) mo.observe(document.body, { childList: true }); };
+      if (document.body) izle(); else document.addEventListener('DOMContentLoaded', function () { if (!sihirbazaBagla()) izle(); });
+    }
+  } catch (e) {}
   bildir();
 })();
 """

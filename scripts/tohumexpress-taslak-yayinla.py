@@ -994,6 +994,8 @@ def worker_kodu(kv=None):
         'const KAT_METIN = ' + json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';',
         'const KAT_SEO = ' + json.dumps(kat_seo(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const BLOG_STATIK = ' + json.dumps([{k: y.get(k) for k in ('slug', 'baslik', 'meta', 'ozet', 'kategori', 'icerik', 'sss')} for y in json.load(open(os.path.join(VERI, 'blog', 'yazilar.json'), encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';',
+        # Toprağını Hazırla: bitkiye özel karışım tablosu (src/tohumexpress/karisim.js > /urunbul/tarif; dosya yoksa boş)
+        'const KARISIM_FORMUL = ' + (json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/karisim-formuller.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(os.path.join(KOK, 'veri/tohumexpress/karisim-formuller.json')) else 'null') + ';',
         'const ALT_METIN = ' + (json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if os.path.exists(os.path.join(KOK, 'veri/tohumexpress/alt-kategori-metin.json')) else '{}') + ';',
         ''])
     w = open(os.path.join(SRC, 'worker.js'), encoding='utf-8').read()
