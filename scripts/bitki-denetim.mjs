@@ -11,7 +11,9 @@ writeFileSync(join(dir, 'ak.mjs'), readFileSync(join(src, 'akbilge.js'), 'utf8')
   .replace("import HAVUZ_HAM from './akbilge-havuz.json';", `import HAVUZ_HAM from '${join(src, 'akbilge-havuz.json')}' with { type: 'json' };`)
   .replace("import TARIM from './akbilge-tarim.json';", `import TARIM from '${join(src, 'akbilge-tarim.json')}' with { type: 'json' };`)
   .replace("import URUN_KART from './akbilge-urun.json';", `import URUN_KART from '${join(src, 'akbilge-urun.json')}' with { type: 'json' };`)
-  .replace("from './toprak.js'", `from '${join(src, 'toprak.js')}'`));
+  .replace("from './toprak.js'", `from '${join(src, 'toprak.js')}'`)
+  .replace("from './karisim-bul.js'", `from '${join(src, 'karisim-bul.js')}'`)
+  .replace("import KARISIM_TABLO from '../veri/tohumexpress/karisim-formuller.json';", `import KARISIM_TABLO from '${resolve('veri/tohumexpress/karisim-formuller.json')}' with { type: 'json' };`));
 const { toprakNiyet, poolAnswer } = await import(join(dir, 'ak.mjs'));
 rmSync(dir, { recursive: true, force: true });
 const plants = JSON.parse(readFileSync('config.json', 'utf8')).soilMatch.plants;

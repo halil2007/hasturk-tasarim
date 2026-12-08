@@ -2,7 +2,7 @@
 // "pHmin pHmax drenaj su besin yapı", ör. "23322h") ve grubu (Salon, Meyve, Çiçek…) → "Kendi Toprak Karışımını Oluştur"
 // ürünündeki bileşenlerle ölçü oranlı tarif (ölçü = aynı kap). Widget'taki soilParts / soilRecipe ile birebir aynı kurallar
 // (scripts/toprak-esit.mjs ikisini karşılaştırır).
-export const KAR_AD = { sphagnum: 'sphagnum torf', asidik: 'asidik torf', cocopeat: 'cocopeat', pomza: 'pomza', 'ince-perlit': 'ince perlit', 'kalin-perlit': 'kalın perlit', vermikulit: 'vermikülit', solucan: 'solucan gübresi', leonardit: 'leonardit', orman: 'orman toprağı', bentonit: 'bentonit', biochar: 'tarım kömürü (biochar)', 'coco-fiber': 'coco fiber', 'coco-chips': 'coco chips', 'beyaz-pomza': 'beyaz pomza' };
+export const KAR_AD = { sphagnum: 'sphagnum torf', asidik: 'asidik torf', cocopeat: 'cocopeat', pomza: 'pomza', 'ince-perlit': 'ince perlit', 'kalin-perlit': 'kalın perlit', vermikulit: 'vermikülit', solucan: 'solucan gübresi', leonardit: 'leonardit', orman: 'orman toprağı', bentonit: 'bentonit', biochar: 'tarım kömürü (biochar)', 'coco-fiber': 'coco fiber', 'coco-chips': 'coco chips', 'beyaz-pomza': 'beyaz pomza', zeolit: 'zeolit', 'dere-kumu': 'dere kumu' };
 export const grupKey = (g) => String(g || '').toLocaleLowerCase('tr-TR').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u');
 export const profil = (prof) => { const p = String(prof || ''); return /^[1-4][1-4][1-3][1-3][1-3][khd]$/.test(p) ? { ph: +p[0], ph2: +p[1], dr: +p[2], su: +p[3], bs: +p[4], yp: p[5] } : null; };
 

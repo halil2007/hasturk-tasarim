@@ -5,6 +5,8 @@
 // /tarif: bitkinin kendi toprağı → formül birebir; benzer toprak → o formül + bitkinin farkı kadar küçük ayar.
 import ENC from './formul.enc.json';
 import { soilParts, profil, grupKey } from './toprak.js';
+import TABLO from '../veri/tohumexpress/karisim-formuller.json';
+import { formulBul, karsilikla } from './karisim-bul.js';
 
 const H = { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' };
 const ALG = { name: 'RSA-OAEP', hash: 'SHA-256' };
@@ -88,9 +90,21 @@ export function uyarla(f, pf, sp) {
   return out.map(([n, k]) => [Math.round(n * 2) / 2, k]).filter((r) => r[0] > 0);
 }
 
+// Bitkiye özel karışım tablosu (164 bitki): istekte bitki adı (b= ya da bitki=) varsa ve tabloda bulunursa oranlar tablodan.
+// Bu uç HasTürk Gübre ve Tarım Dünyası'ndaki Ürün Bul'a da cevap verir; o widget dere kumu ve zeoliti tanımadığı için
+// anahtarlar en yakın bileşene çevrilir (src/karisim-bul.js > ESKI_KARSILIK). Tohum Express kendi /urunbul/tarif ucunda
+// gerçek anahtarlarla tablodan cevaplar; buraya yalnız tabloda bulamadığı istekleri iletir.
+export function tabloTarif(ad, tablo = TABLO) {
+  const b = ad && formulBul(tablo, String(ad).slice(0, 80));
+  return b ? { ok: true, kaynak: 'hg-tablo', bitki: b.ad, latin: b.latin || undefined, parts: karsilikla(b.parts) } : null;
+}
+
 // GET /tarif?s=<toprak slug>&p=<bitki profili>&g=<grup>&sp=<toprak profili>&t=1 (t=1: bitkinin kendi toprağı, formül birebir)
+// &b=<bitki adı> (isteğe bağlı): bitki tabloda varsa tablo oranları; yoksa ya da ad yoksa aşağıdaki kurallar
 export async function tarif(req, env) {
   const u = new URL(req.url).searchParams, s = u.get('s') || '', pf = profil(u.get('p')), g = grupKey(u.get('g') || '');
+  const tt = tabloTarif(u.get('b') || u.get('bitki'));
+  if (tt) return new Response(JSON.stringify(tt), { headers: { ...H, 'Cache-Control': 'public, max-age=3600' } });
   const F = await formuller(env), f = F && F[s];
   const cc = { ...H, 'Cache-Control': 'public, max-age=3600' };
   if (f && (u.get('t') === '1' || !pf)) return new Response(JSON.stringify({ ok: true, kaynak: 'hg', s, parts: f }), { headers: cc });

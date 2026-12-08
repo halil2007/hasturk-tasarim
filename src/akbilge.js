@@ -13,7 +13,25 @@ let HAVUZ_ = null;
 export const havuz = () => HAVUZ_ || (HAVUZ_ = typeof HAVUZ_HAM === 'string' ? JSON.parse(HAVUZ_HAM) : HAVUZ_HAM);
 import TARIM from './akbilge-tarim.json';
 import URUN_KART from './akbilge-urun.json';
-import { rehberMetni, GRUPLAR, OZEL_KARISIM, TOPRAK_SORUSU, KENDIM, KARISIM_ACIK } from './toprak.js';
+import { rehberMetni, GRUPLAR, OZEL_KARISIM, TOPRAK_SORUSU, KENDIM, KARISIM_ACIK, KAR_AD } from './toprak.js';
+import KARISIM_TABLO from '../veri/tohumexpress/karisim-formuller.json';
+import { formulAdla, karsilikla } from './karisim-bul.js';
+
+// Bitkiye özel karışım tablosu (veri/tohumexpress/karisim-formuller.json, 164 bitki): Bilge Bey'in tanıdığı bitki (havuzdaki
+// bitkinin adları ya da yapay zekânın verdiği ad) tabloda birebir adla varsa ("keman yapraklı incir" İncir sayılmaz) Bilge Bey'in
+// verdiği karışım tarifi tablodan gelir ("Kendi Toprak Karışımını Oluştur" bileşenleriyle, toplam 10 ölçü). Metinde
+// bileşenlerin gerçek adı yazılır (dere kumu, zeolit dahil). parts: Tohum Express'ten gelen soruda gerçek anahtarlar; diğer
+// sitelerde Ürün Bul dere kumu ve zeoliti tanımadığı için en yakın bileşene çevrilir (src/karisim-bul.js > ESKI_KARSILIK).
+const olcu = (n) => String(n).replace('.', ',');
+export function tabloTarifi(ad, site) {
+  const b = ad && KARISIM_ACIK ? formulAdla(KARISIM_TABLO, String(ad).slice(0, 200)) : null;
+  if (!b) return null;
+  return {
+    kaynak: 'hg-tablo', bitki: b.ad, parts: site === 'tohumexpress' ? b.parts.map((r) => [...r]) : karsilikla(b.parts),
+    metin: `${b.ad} için karışım tarifi ("Kendi Toprak Karışımını Oluştur" bileşenleriyle; toplam 10 ölçü, ölçü = aynı kap, 10 litrede 1 ölçü 1 litre): ` +
+      b.parts.map(([n, k]) => `${olcu(n)} ölçü ${KAR_AD[k] || k}`).join(' + ') + '.',
+  };
+}
 
 export const MODEL = 'claude-opus-5-5';
 const DAILY_LIMIT = 150;     // günde en fazla bu kadar Claude sorgusu (env.AK_DAILY_LIMIT ile değişir)
@@ -1479,10 +1497,11 @@ export async function handle(req, env, ctx, { aiKey, originOk, products, formul 
   if (bilesenSoru && hit && hit.e.t === 'bitki-toprak') hit = null;
   if (!coklu && !uzunMsj && tn && (tn.kendim || !hit || hit.e.t === 'bitki-toprak' || (/^saksi/.test(hit.e.t) && litreHesap(q))) && body.on !== 1) {
     const e = tn.e, ad = e.b.split(',')[0].trim();
-    const lh = litreHesap(q), metin = tn.kendim && KARISIM_ACIK ? `${ad} için karışımınızı hazırladım; tarif ve fiyatı aşağıda. "Bu tarifle hazırlat"a dokunursanız bileşenler tek seferde sepete eklenir; litreyi değiştirebilirsiniz.` : tn.kendim ? `${KARISIM_YOK}\n\n${e.c}` : e.c;
+    const tt = tn.kendim ? tabloTarifi(e.b, site) : null;
+    const lh = litreHesap(q), metin = tn.kendim && KARISIM_ACIK ? `${ad} için karışımınızı hazırladım; tarif ve fiyatı aşağıda. "Bu tarifle hazırlat"a dokunursanız bileşenler tek seferde sepete eklenir; litreyi değiştirebilirsiniz.` + (tt ? `\n\n${tt.metin}` : '') : tn.kendim ? `${KARISIM_YOK}\n\n${e.c}` : e.c;
     if (db && req.headers.get('x-ak-test') !== '1') ctx.waitUntil(ready.then(() => db.prepare('INSERT INTO ak_soru (ts, q, qn, kaynak, havuz, cevap, site, sayfa, onceki) VALUES (?,?,?,?,?,?,?,?,?)')
       .bind(new Date().toISOString(), qKayit, norm(qKayit), 'havuz', e.i, ((lh ? lh.metin + '\n\n' : '') + metin + ` [${ad} toprak kartı]`).slice(0, 1500), site, sayfa, onceki).run()).catch(() => {}));
-    return json({ ok: true, kaynak: 'havuz', id: e.i, tur: e.t, dinamik: 'toprak', bitki: e.b, kendim: tn.kendim && KARISIM_ACIK, urunler: esle(e.u), ...(lh && lh.litre ? { litre: lh.litre } : {}), ...(lh ? { saksi: { adet: lh.adet, cap: lh.cap || '' } } : {}),
+    return json({ ok: true, kaynak: 'havuz', id: e.i, tur: e.t, dinamik: 'toprak', bitki: e.b, kendim: tn.kendim && KARISIM_ACIK, ...(tt ? { tarif: { kaynak: tt.kaynak, bitki: tt.bitki, parts: tt.parts } } : {}), urunler: esle(e.u), ...(lh && lh.litre ? { litre: lh.litre } : {}), ...(lh ? { saksi: { adet: lh.adet, cap: lh.cap || '' } } : {}),
       cevap: lh ? `${lh.metin}\n\n${metin}` : metin });
   }
   // Önden yükleme (on: 1): Bilge Bey'in öneri düğmelerinin cevabı müşteri dokunmadan arkada alınır. Yalnız hazır havuz;
@@ -1542,8 +1561,9 @@ export async function handle(req, env, ctx, { aiKey, originOk, products, formul 
   const kendim = KENDIM.test(norm(q)) && !bilesenSoru;
   const lh = litreHesap(q);
   const kart = (b, cevap, tekrar) => {
-    const metin = kendim && KARISIM_ACIK ? `${b.ad} için karışımınızı hazırladım; tarif ve fiyatı aşağıda. "Bu tarifle hazırlat"a dokunursanız bileşenler tek seferde sepete eklenir; litreyi değiştirebilirsiniz.` : kendim ? `${KARISIM_YOK}\n\n${cevap}` : cevap;
-    return json({ ok: true, kaynak: 'ai', ...(tekrar ? { tekrar: true } : {}), dinamik: 'toprak', bitki: b.ad, prof: b.prof, grup: b.grup, kendim: kendim && KARISIM_ACIK, ...(lh && lh.litre ? { litre: lh.litre } : {}), ...(lh ? { saksi: { adet: lh.adet, cap: lh.cap || '' } } : {}),
+    const tt = kendim ? tabloTarifi(b.ad, site) : null;
+    const metin = kendim && KARISIM_ACIK ? `${b.ad} için karışımınızı hazırladım; tarif ve fiyatı aşağıda. "Bu tarifle hazırlat"a dokunursanız bileşenler tek seferde sepete eklenir; litreyi değiştirebilirsiniz.` + (tt ? `\n\n${tt.metin}` : '') : kendim ? `${KARISIM_YOK}\n\n${cevap}` : cevap;
+    return json({ ok: true, kaynak: 'ai', ...(tekrar ? { tekrar: true } : {}), dinamik: 'toprak', bitki: b.ad, prof: b.prof, grup: b.grup, kendim: kendim && KARISIM_ACIK, ...(tt ? { tarif: { kaynak: tt.kaynak, bitki: tt.bitki, parts: tt.parts } } : {}), ...(lh && lh.litre ? { litre: lh.litre } : {}), ...(lh ? { saksi: { adet: lh.adet, cap: lh.cap || '' } } : {}),
       cevap: lh ? `${lh.metin}\n\n${metin}` : metin, urunler: [] });
   };
   if (db && !coklu && !bilesenSoru && toprakOk(norm(q))) {

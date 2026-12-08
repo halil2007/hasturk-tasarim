@@ -13,6 +13,7 @@
 // Sepete ekleme ürün sayfasındaki kişiselleştirmeyle aynı yoldan gider (teKis + "slug~iz" satırı); fiyat ödemede
 // kisiselHesapla ile sunucuda yeniden hesaplanır.
 import { kisiselSetler } from './kisisel.js';
+import { katla, formulBul, karsilikla } from '../karisim-bul.js';
 
 export const KARISIM_SLUG = 'kendi-toprak-karisimini-olustur';
 const UZAK = 'https://hasturk-arama.halilc2007.workers.dev';
@@ -37,39 +38,14 @@ export function karisimVeri(c, set) {
   return { urun: KARISIM_SLUG, varyant: KARISIM_SLUG, set: set.id, taban: +c.fiyat || 0, bilesen, not: n ? { id: n.id, ad: n.baslik, max: n.uzunluk || 250 } : undefined };
 }
 
-// Türkçe harfsiz küçük harf, yalnız harf/rakam (tablodaki "adlar" ile aynı biçim)
-export const katla = (s) => String(s || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' })[c])
-  .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(Boolean).join(' ');
-
-// Bitki adı → tablodaki bitki. Ad yazılan metinde tam kelime olarak (kısa bir ekle: "güller", "kahvem") geçmeli; birden
-// fazla ad uyarsa en uzunu kazanır ("hercai menekşe" > "menekşe").
-const DIZIN = new WeakMap();
-export function formulBul(tablo, ad) {
-  const L = tablo && Array.isArray(tablo.bitkiler) ? tablo.bitkiler : null, q = katla(ad);
-  if (!L || q.replace(/ /g, '').length < 3) return null;
-  let D = DIZIN.get(tablo);
-  if (!D) {
-    D = [];
-    for (const b of L) for (const n of b.adlar || []) if (n.length >= 3) D.push([new RegExp('(^| )' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]{0,' + (n.length <= 3 ? 3 : 4) + '}( |$)'), n.length, b]);
-    DIZIN.set(tablo, D);
-  }
-  let en = null, bl = 0;
-  for (const [re, n, b] of D) if (n > bl && re.test(q)) { en = b; bl = n; }
-  return en;
-}
+// Bitki adı eşleştirme Bilge Bey'le ortak (src/karisim-bul.js)
+export { katla, formulBul };
 
 // Ürün Bul'un Tohum Express kopyası dere kumu ve zeoliti tanır: yayın betiği (scripts/tohumexpress-taslak-yayinla.py,
 // urunbul_widget) /urunbul/pm-search.js'e bu iki bileşenin adını, rengini ve litre ağırlığını ekler (public/pm-search.js
 // değişmez). Bu yüzden eşleme boş; widget'ın tanımadığı yeni bir bileşen olursa buraya en yakın bileşenle yazılır.
 export const WIDGET_KARSILIK = {};
-export function widgetParca(parts) {
-  const x = [];
-  for (const [n, k0] of parts) {
-    const k = WIDGET_KARSILIK[k0] || k0, v = x.find((r) => r[1] === k);
-    if (v) v[0] = Math.round((v[0] + n) * 100) / 100; else x.push([n, k]);
-  }
-  return x;
-}
+export const widgetParca = (parts) => karsilikla(parts, WIDGET_KARSILIK);
 
 export function tabloTarif(tablo, ad, tam) {
   const b = formulBul(tablo, ad);
