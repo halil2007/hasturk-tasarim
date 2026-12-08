@@ -245,7 +245,7 @@
   .badge.out { background: #6b6b6b; }
   .card .bd { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
   .card .br { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--g-l); min-height: 18px; }
-  .card h3 { font-size: 14.5px; font-weight: 600; line-height: 1.35; margin: 4px 0 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 39px; }
+  .card h3 { font-size: 14.5px; font-weight: 600; line-height: 1.35; margin: 4px 0 10px; min-height: 39px; }
   .card .pr { margin-top: auto; display: flex; align-items: baseline; gap: 4px; margin-bottom: 12px; }
   .card .pr b { font-size: 18px; color: var(--g-dd); }
   .card .pr s { color: #9a9a9a; font-size: 13px; margin-left: 6px; }
@@ -552,7 +552,7 @@
   @media (max-width: 1023px) { .hizli { left: 12px; bottom: 84px; gap: 8px; } .hizli a { width: 46px; height: 46px; } .hizli svg { width: 23px; height: 23px; } }
   .ust-nav .mcs { background: #f6f8f5; border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; } .ust-nav .mt { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
   .ust-nav .mc { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--ink); font-size: 13.5px; font-weight: 600; line-height: 1.3; } .ust-nav .mc img { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-  .ust-nav .mc span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .ust-nav .mc b { display: block; color: var(--g); margin-top: 2px; }
+  .ust-nav .mc span { } .ust-nav .mc b { display: block; color: var(--g); margin-top: 2px; }
   .ust-nav .mtum { display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 12px; background: var(--g); color: #fff; font-weight: 700; font-size: 14px; margin-top: 4px; }
   header.top .acts { gap: 6px; } header.top .acts a span { display: none; } header.top .acts a, header.top .ara-ac { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; position: relative; color: var(--ink); background: none; border: 0; cursor: pointer; }
   header.top .acts a:hover, header.top .ara-ac:hover { background: var(--g-s); } header.top .acts svg, header.top .ara-ac svg { width: 24px; height: 24px; } header.top .acts .cnt { position: absolute; top: 2px; right: 0; }
@@ -643,9 +643,8 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   .fg3 label input { width: 17px; height: 17px; }
   .fg3 label em { min-width: 26px; text-align: center; padding: 1px 7px; border-radius: 999px; background: #f1f3f1; color: #6b756d; font-size: 12px; font-weight: 600; }
   .fg3 label:has(input:checked) { background: var(--g-s); font-weight: 600; } .fg3 label:has(input:checked) em { background: #fff; color: var(--g-d); }
-  .fg3 .op.kisa > label:nth-of-type(n+8):not(:has(input:checked)) { display: none; }
-  .fg3 .fmore { justify-self: start; margin-top: 6px; border: 0; background: none; padding: 4px 0; color: var(--g); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-  .fg3 .fmore:hover { text-decoration: underline; }
+  .fg3 .op.kay { max-height: 262px; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #c3ccc4 #f1f3f1; }
+  .fg3 .op.kay::-webkit-scrollbar { width: 6px; } .fg3 .op.kay::-webkit-scrollbar-track { background: #f1f3f1; border-radius: 6px; } .fg3 .op.kay::-webkit-scrollbar-thumb { background: #c3ccc4; border-radius: 6px; }
   .prc { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 10px; } .prc input { height: 40px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; width: 100%; font: inherit; }
   .chipsz { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .chipsz button { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 13px; cursor: pointer; } .chipsz button.on { border-color: var(--g); background: var(--g-s); color: var(--g-d); }
   .bar2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; } .bar2 .n { color: var(--muted); font-size: 14px; }
@@ -1255,11 +1254,10 @@ if (!new URLSearchParams(location.search).get('m') && ((new URLSearchParams(loca
   new MutationObserver(() => { s = 1; uygula(); }).observe(g, { childList: true }); uygula();
 })();
 
-// FILTRE_V2: 7'den uzun listeleri kısalt ("Tümünü göster"); açık durumu yeniden çizimde korunur
-(() => { const AC = new Set(); const box = document.getElementById('fBox'); if (!box) return;
-  const isle = () => box.querySelectorAll('.fg3 .op').forEach((op) => { const n = op.querySelectorAll(':scope > label').length; if (n <= 7 || op.querySelector('.fmore')) return; const ad = (op.parentElement.querySelector('summary') || {}).textContent || '';
-    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'fmore'; const yaz = () => { const k = op.classList.contains('kisa'); bt.textContent = k ? 'Tümünü göster (' + n + ')' : 'Daha az göster'; };
-    if (!AC.has(ad)) op.classList.add('kisa'); yaz(); bt.onclick = () => { op.classList.toggle('kisa'); op.classList.contains('kisa') ? AC.delete(ad) : AC.add(ad); yaz(); }; op.appendChild(bt); });
+// FILTRE_V2: 7'den uzun listeler kendi kutusunda kaydırılır; yeniden çizimde kaydırma konumu korunur
+(() => { const KS = {}; const box = document.getElementById('fBox'); if (!box) return;
+  const isle = () => box.querySelectorAll('.fg3 .op').forEach((op) => { if (op.querySelectorAll(':scope > label').length <= 7 || op.classList.contains('kay')) return;
+    const ad = (op.parentElement.querySelector('summary') || {}).textContent || ''; op.classList.add('kay'); if (KS[ad]) op.scrollTop = KS[ad]; op.addEventListener('scroll', () => { KS[ad] = op.scrollTop; }, { passive: true }); });
   new MutationObserver(isle).observe(box, { childList: true }); isle(); })();
 
 // ALT_PARAM: üst menüden gelen alt kategori (?alt=) seçili açılır
@@ -1316,7 +1314,7 @@ function gCiz() {
 if (KK !== 'toprak' && KK !== 'gubre') {
   const [bas, acik, img] = KK === 'marka' ? [QM, MARKA_BILGI[QM] || `${QM} markasının Tohum Express'teki ürünleri.`, ''] : KATL[KK] || KATL.sebze;
   { const b0 = (KK === 'ara' ? '“' + QQ + '” araması' : bas), e0 = ' | Tohum Express'; document.title = (b0 + e0).length <= 60 ? b0 + e0 : b0; }
-  $('#kH').textContent = KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas; $('#kC').textContent = KK === 'ara' ? 'Arama' : KK === 'marka' ? 'Marka: ' + bas : bas; $('#kP').textContent = acik;
+  $('#kH').textContent = KK === 'ara' ? '“' + QQ + '” için sonuçlar' : bas; $('#kC').textContent = KK === 'ara' ? 'Arama' : KK === 'marka' ? 'Marka: ' + bas : (QS.get('alt') || bas); $('#kP').textContent = acik;
   const KSAY = (k) => k === 'toprak' ? SL.length : Object.keys(URUN).filter((s) => katOf2(s) === k).length;
   if (KK === 'marka') { const MK = [...new Set(Object.values(URUN).map((u) => u[1]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr')); $('#subs').innerHTML = MK.map((m) => `<a class="${m === QM ? 'on' : ''}" href="tohumexpress-kategori.html?m=${encodeURIComponent(m)}">${esc(m)}<small>${Object.values(URUN).filter((u) => u[1] === m).length}</small></a>`).join(''); } else { $('#subs').innerHTML = ''; $('#subs').style.display = 'none'; /* SERIT_YOK */ } if (0) $('#subs').innerHTML = [...Object.entries(KATL).filter(([k]) => k !== 'ara').map(([k, [b]]) => [k, b]), ['toprak', 'Toprak &amp; Gübre']].map(([k, b]) => `<a class="${k === KK ? 'on' : ''}" href="tohumexpress-kategori.html?k=${k}">${b}<small>${KSAY(k)}</small></a>`).join('');
   /* kategori bilgi metni sunucuda eklenir */

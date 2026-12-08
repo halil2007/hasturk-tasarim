@@ -768,7 +768,7 @@ CAPRAZ_JS = """
 .tkX .tm{margin:-4px 0 10px;color:#5b6660;font-size:13px;line-height:1.45}
 .tkX .tR{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
 .tkX .tI{width:56px;height:56px;border-radius:10px;border:1px solid #eceeec;background:#f7f8f6;object-fit:contain;display:block}.tkX .tI.yok{display:block;background:#f2f4f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23a3aca6' stroke-width='1.6'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E") center/22px no-repeat}
-.tkX .tA{font-size:13.5px;line-height:1.35;color:#17201a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tkX .tA{font-size:13.5px;line-height:1.35;color:#17201a;overflow:hidden}
 .tkX .tF{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:3px}.tkX .tF b{font-size:14.5px;color:#17201a}.tkX .tF s{font-size:12.5px;color:#98a29c}.tkX .tF i{font-style:normal;font-size:11.5px;font-weight:700;color:#1d6b34;background:#eaf5ee;border-radius:6px;padding:1px 6px}
 .tkX .tE{height:36px;border:1.5px solid var(--g,#1f6b3a);background:var(--g,#1f6b3a);color:#fff;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}.tkX .tE:hover{filter:brightness(1.08)}.tkX .tE.o{background:#fff;color:var(--g,#1f6b3a)}
 .tkX select{margin-top:10px;width:100%;height:38px;border:1px solid var(--line,#e2e6e3);border-radius:9px;padding:0 10px;font:inherit;font-size:13.5px;background:#fff}
