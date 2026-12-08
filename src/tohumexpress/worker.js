@@ -231,6 +231,7 @@ function basliklar(r, req) {
 const SITE_EK = ' | Tohum Express';
 function baslikEk(b) { b = String(b || '').replace(/\s*\|\s*(Tohum Express|tohumexpress\.com)\s*$/i, '').trim(); return (b + SITE_EK).length <= 60 ? b + SITE_EK : b; }
 
+const UB_HIZ = new Map(); // Ürün Bul JSON yanıtları (2 dk; bkz. /urunbul/products.json)
 export default {
   async fetch(req, env, ctx) {
     let r;
@@ -463,7 +464,21 @@ async function isle(req, env, ctx) {
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f && foto && env.ASSETS && req.method === 'GET') { const r = await env.ASSETS.fetch(new Request(url.origin + p)); if (r.ok) return new Response(r.body, { headers: { ...h, 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } }); } // F'de olmayan görsel: Static Assets'te varsa oradan
     if (!f || p === '/tohumexpress-bulunamadi.html') return bulunamadi();
-    if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') { let CM = null; if (p === '/urunbul/products.json' && env.SIPARIS) { try { CM = await urunbulCanliHarita(env, f[2], () => katalogOku(env), (sl, K) => urunDisa(sl, BASE, K)); } catch (e) {} } const ur = await urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], canli: CM ? (sl) => CM[sl] || null : null }); return (await katAcikMi(env, url)) ? new Response(await katCevir(env, url, await ur.text()), ur) : ur; }
+    if (p === '/urunbul/menu.json' || p === '/urunbul/products.json') {
+      // Hız: products.json (~500 KB) her istekte ayar + canlı stok + dönüştürme ile 1–1,7 sn'de üretiliyordu; Ürün Bul menüsü
+      // ve Bilge Bey (hasturk-arama) bunu bekliyordu. Üretilen yanıt 2 dakika bellekte ve kenar önbelleğinde tutulur
+      // (panelde değişen ayar/fiyat/stok en geç 2 dakikada yansır).
+      const ok = p + '|' + url.search, oh = UB_HIZ.get(ok);
+      if (oh && Date.now() - oh.t < 120000) return new Response(oh.s, { headers: oh.h });
+      const ck = new Request('https://tohumexpress.com/__ub' + p + url.search);
+      try { const cr = await caches.default.match(ck); if (cr) { const cs = await cr.text(), chh = Object.fromEntries(cr.headers); UB_HIZ.set(ok, { t: Date.now(), s: cs, h: chh }); return new Response(cs, { headers: chh }); } } catch (e) {}
+      const ur0 = await (async () => { let CM = null; if (p === '/urunbul/products.json' && env.SIPARIS) { try { CM = await urunbulCanliHarita(env, f[2], () => katalogOku(env), (sl, K) => urunDisa(sl, BASE, K)); } catch (e) {} } const ur = await urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], canli: CM ? (sl) => CM[sl] || null : null }); return (await katAcikMi(env, url)) ? new Response(await katCevir(env, url, await ur.text()), ur) : ur; })();
+      if (!ur0.ok) return ur0;
+      const us = await ur0.text(), uh = Object.fromEntries(ur0.headers);
+      if (UB_HIZ.size > 10) UB_HIZ.clear(); UB_HIZ.set(ok, { t: Date.now(), s: us, h: uh });
+      try { ctx.waitUntil(caches.default.put(ck, new Response(us, { headers: { ...uh, 'Cache-Control': 'public, max-age=120' } }))); } catch (e) {}
+      return new Response(us, { headers: uh });
+    }
     if (f[1] === 2) { // tema demosu görseli: içerik sitenin KV'sinde ('tema-gorsel:<sha>', yayın betiği yazar); başlıklar F'deki görsellerle aynı
       const b = env.SIPARIS ? await env.SIPARIS.get('tema-gorsel:' + f[2], { type: 'arrayBuffer', cacheTtl: 86400 }) : null;
       return b ? new Response(b, { headers: { ...h, 'Content-Type': f[0] } }) : bulunamadi();
