@@ -580,12 +580,13 @@ async function isle(req, env, ctx) {
       govde = katSablonYol(govde).replace('<head>', '<head>\n<base href="/"><script>window.KATQ=' + JSON.stringify(katY.q).replace(/</g, '\\u003c') + ';</script>');
       if (katY.m) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/g, '').replace('</head>', '<link rel="canonical" href="https://tohumexpress.com' + katY.kanon + '">\n</head>');
       if (katY.ara) govde = govde.replace(/<link rel="canonical"[^>]*>\n?/g, '');
-      // Kategori bannerı (kullanıcı isteği, Aralık 2026): yalnız ana kategori sayfasında (alt kategoride değil), başlığın üstünde; tıklanınca ürünlere iner
+      // Kategori bannerı (Aralık 2026): yalnız telefonda ve ana kategori sayfasında (alt kategoride değil), başlığın üstünde; tıklanınca ürünlere iner.
+      // Bilgisayarda gösterilmez (kullanıcı: çok yer kaplıyor); bannerların asıl yeri Ürün Bul › Kategoriler kartları (urunbul-veri.py UB_BANNER)
       const bn = !katY.alt && !katY.alt2 && katY.k && KAT_BANNER[katY.k];
       if (bn && govde.includes('<div class="kt-h"><div class="crumb2">')) {
         const g = '/g/banner/' + KAT_SLUG[katY.k] + '/', ss = g + '900.webp 900w, ' + g + '1774.webp 1774w', sz = '(max-width: 1300px) 100vw, 1240px';
-        govde = govde.replace('</head>', `<link rel="preload" as="image" imagesrcset="${ss}" imagesizes="${sz}" fetchpriority="high">\n<style>.kbn{display:block;margin:18px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#f3efe4}.kbn img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:700px){.kbn{border-radius:12px;margin-top:12px}}</style>\n</head>`)
-          .replace('<div class="kt-h"><div class="crumb2">', `<a class="kbn" href="#grid" onclick="var g=document.getElementById('grid');if(g){event.preventDefault();g.scrollIntoView({behavior:'smooth'})}"><img src="${g}1774.webp" srcset="${ss}" sizes="${sz}" width="1774" height="887" alt="${bn}" fetchpriority="high" decoding="async"></a><div class="kt-h"><div class="crumb2">`);
+        govde = govde.replace('</head>', `<link rel="preload" as="image" imagesrcset="${ss}" imagesizes="${sz}" media="(max-width: 700px)">\n<style>.kbn{display:block;margin:18px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#f3efe4}.kbn img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:700px){.kbn{border-radius:12px;margin-top:12px}}@media(min-width:701px){.kbn{display:none}}</style>\n</head>`)
+          .replace('<div class="kt-h"><div class="crumb2">', `<a class="kbn" href="#grid" onclick="var g=document.getElementById('grid');if(g){event.preventDefault();g.scrollIntoView({behavior:'smooth'})}"><img src="${g}1774.webp" srcset="${ss}" sizes="${sz}" width="1774" height="887" alt="${bn}" loading="lazy" decoding="async"></a><div class="kt-h"><div class="crumb2">`);
       }
     }
     if (/html/.test(f[0]) && /\.html$/.test(p) && !/panel|eposta-/.test(p)) { // SEO son katman: ana sayfa kanonik adresi, menü görsellerinde alt metni, Open Graph / Twitter
