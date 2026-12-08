@@ -53,6 +53,16 @@ def ayir(not_):
         (ek if TURKCE.search(p) or k in LATINCE_DEGIL else lat).append(p)
     return ', '.join(lat), ek
 
+AD_DUZELT = {
+    'telgraf cicegi': {'ad': 'Yeşim Bitkisi', 'ekle': ['yesim bitkisi', 'crassula'], 'cikar': ['telgraf cicegi', 'telgraf']},
+    'tradescantia': {'ekle': ['telgraf cicegi', 'telgraf', 'tradeskantya']},
+    'hurma palmiyesi': {'cikar': ['hurma']},
+    'lahanagiller': {'ekle': ['brokoli', 'bruksel lahanasi', 'kara lahana'], 'cikar': ['ispanak']},
+    'aromatik bitkiler': {'cikar': ['kekik']},
+    'fasulye': {'ekle': ['barbunya']},
+}
+
+
 def main():
     if len(sys.argv) < 2: sys.exit('Kullanım: tohumexpress-karisim-formul.py <tablo.xlsx>')
     ws = openpyxl.load_workbook(sys.argv[1], data_only=True, read_only=True)['Formüller']
@@ -81,6 +91,14 @@ def main():
         if kat(ad).startswith('sinekkapan') and yuzde.get('biochar'):
             yuzde['asidik'] = yuzde.get('asidik', 0) + yuzde.pop('biochar')
         parts = [[round(yuzde[k] / 10, 2), k] for k in SIRA if yuzde.get(k)]
+        # Ad düzeltmeleri (Bilge denetimi, Aralık 2026; oranlar değişmez): "telgraf çiçeği" halk dilinde Tradescantia'dır,
+        # tablodaki Crassula ovata satırı yeşim bitkisidir; "hurma" Trabzon hurmasını da yakaladığı için palmiyeden çıkar;
+        # ıspanak lahanagil değildir; kekik kuru-kumlu toprak ister (aromatik nemli karışıma bağlanmaz); barbunya fasulyedir.
+        d = AD_DUZELT.get(kat(ad))
+        if d:
+            ad = d.get('ad', ad)
+            adlar = [a for a in d.get('ekle', []) + adlar if a not in d.get('cikar', [])]
+            if d.get('ad'): adlar = [kat(ad)] + [a for a in adlar if a != kat(ad)]
         B.append({'ad': ad, 'latin': lat, 'adlar': adlar, 'parts': parts})
     # Aynı eşleştirme adı iki bitkide olmasın (ilk gelen tutar)
     gor = {}
