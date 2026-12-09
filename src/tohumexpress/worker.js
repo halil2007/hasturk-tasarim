@@ -302,12 +302,39 @@ async function etkinlikYaz(env, kim, yontem, p, yanit) {
     await env.SIPARIS.put('etkinlik', JSON.stringify(L.slice(-3000))); } catch (e) {}
 }
 
+// Paket dışı dosyalar (yayın betiği > paket_disi_ayir): F'de [tür, 3, '<KV paket anahtarı>'] işaretiyle durur. Tema demolarının
+// sayfaları ve yönetim paneli ilk gerektiğinde KV'den bir kez okunur, F yerinde doldurulur (Worker örneği yaşadıkça bellekte).
+// Neden: hepsi pakete gömülüyken Worker 28 MB'tı; her yeni örneğin açılışı 1–2 sn sürüyordu (menü görselleri, Ürün Bul geç yükleniyordu).
+const PAKET = new Map();
+function paketYukle(env, a) {
+  let pr = PAKET.get(a);
+  if (!pr) {
+    pr = (async () => { const o = await env.SIPARIS.get(a, { type: 'json', cacheTtl: 86400 }); if (!o) throw new Error('paket yok: ' + a);
+      for (const k in o) { const f = F[k]; if (f && f[1] === 3 && f[2] === a) { f[2] = o[k]; f[1] = 0; } } })();
+    pr.catch(() => PAKET.delete(a)); PAKET.set(a, pr);
+  }
+  return pr;
+}
+const nsPaket = (ns) => { for (const k in F) if (k.startsWith('/~' + ns + '/') && F[k][1] === 3) return F[k][2]; return null; };
+const TEMA_NS = ['matbaa', 'petshop', 'giyim', 'platform', 'market'];
+async function paketHazirla(env, url) {
+  if (!env.SIPARIS) return;
+  const p = url.pathname, L = new Set(), m = p.match(/^\/(matbaa|petshop|giyim|platform|market)-demo(?:\/|$)/) || p.match(/^\/~([a-z]+)\//);
+  if (m) L.add(m[1]);
+  for (const q of ['tema-onizle', 'tema']) { const v = url.searchParams.get(q); if (v && /^[a-z]+$/.test(v)) L.add(v); }
+  if (/\/(theme|themes)(\/|$)/.test(p)) TEMA_NS.forEach((n) => L.add(n)); // panel: tema düzenleyici ve tema havuzu
+  try { const at = await aktifTema(env); if (at) L.add(at); } catch (e) {}
+  const A = [...new Set([...L].map(nsPaket).filter(Boolean))];
+  if (A.length) await Promise.all(A.map((a) => paketYukle(env, a).catch(() => 0)));
+}
+
 async function isle(req, env, ctx) {
   {
     if (typeof BLOG_STATIK !== 'undefined' && !globalThis.BLOG_STATIK) globalThis.BLOG_STATIK = BLOG_STATIK; // blog modülü yayındaki yazıları buradan okur
     if (!BASE.parca) BASE.parca = URUN_PARCA; // tek ürün API'si açıklama ve SEO alanlarını buradan okur
     const url = new URL(req.url), taslak = url.hostname.endsWith('workers.dev') || url.hostname === 'localhost';
     if (url.hostname === 'www.tohumexpress.com') return Response.redirect('https://tohumexpress.com' + url.pathname + url.search, 301);
+    await paketHazirla(env, url); // tema demosu/aktif tema dosyaları KV'den (gerekirse)
     if (url.pathname === '/matbaa-demo' || url.pathname.startsWith('/matbaa-demo/')) { const dr = await demoYanit(req, env, url, F, { magaza: await magazaAyar(env) }); if (dr) return dr; } // GEÇİCİ: matbaa teması demosu
     if (url.pathname === '/petshop-demo' || url.pathname.startsWith('/petshop-demo/')) { const dr = await petshopDemoYanit(req, env, url, F, { magaza: await magazaAyar(env) }); if (dr) return dr; } // Pet Shop teması önizlemesi (noindex)
     if (url.pathname === '/giyim-demo' || url.pathname.startsWith('/giyim-demo/')) { const dr = await giyimDemoYanit(req, env, url, F, { magaza: await magazaAyar(env) }); if (dr) return dr; } // Giyim teması önizlemesi (noindex)
@@ -467,6 +494,7 @@ async function isle(req, env, ctx) {
     if (!F[p] && F[p + '.html']) p = p + '.html';
     const TS = env.SIPARIS && /\.html$/.test(p) && !/panel|eposta-/.test(p) ? await havuzSec(env, url, p, F, { oturum: () => oturumVar(req, env) }) : null; // Ayarlar › Temalar: aktif tema / önizleme
     const f = (TS && TS.f) || F[p];
+    if (f && f[1] === 3 && env.SIPARIS) { try { await paketYukle(env, f[2]); } catch (e) { return new Response('Sayfa şu an yüklenemedi, lütfen yenileyin.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '5', 'Cache-Control': 'no-store' } }); } } // paket dışı sayfa (panel, tema): ilk istekte KV'den
     const foto = p.startsWith('/tohumexpress-foto/') || /^\/tv-[a-f0-9]{12}\.js$/.test(p); // ortak veri dosyası adı içeriğe göre değişir: uzun önbellek
     const h = { ...robots(p), 'Cache-Control': foto ? 'public, max-age=2592000, immutable' : p.startsWith('/urunbul/') ? 'public, max-age=600' : panelAcik ? 'no-store' : 'public, max-age=0, must-revalidate', ...(panelAcik ? { 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY' } : {}) };
     if (!f && foto && env.ASSETS && req.method === 'GET') { const r = await env.ASSETS.fetch(new Request(url.origin + p)); if (r.ok) return new Response(r.body, { headers: { ...h, 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } }); } // F'de olmayan görsel: Static Assets'te varsa oradan

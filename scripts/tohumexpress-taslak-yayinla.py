@@ -30,7 +30,8 @@ def urunbul_widget(js):
     for a, b in UB_EK:
         if js.count(a) == 1: js = js.replace(a, b)
         else: print('UYARI: Ürün Bul bileşen listesi bulunamadı:', a)
-    return js
+    # Ayar (menu.json) gelene kadar düğme varsayılan mavi görünüyordu; sitenin yeşili varsayılan olsun
+    return js.replace('||"#0b5d73"', '||"#1d6b34"')
 
 def urun_sayfasi_ayir(h):
     dec = json.JSONDecoder()
@@ -1020,6 +1021,30 @@ def tema_gorsel_ayir(F, T, taban, kv):
         kv['tema-gorsel:' + sha] = v[2]; F[k] = [v[0], 2, sha]; n += 1; b += len(veri)
     print('tema görselleri KV için ayrıldı:', n, 'dosya,', b // 1024, 'KB')
     return n, b
+# Hız (9 Aralık 2026): paket 28 MB'a çıkmıştı; her yeni Worker örneği bunu okuyup ayrıştırırken istekler 1–2 sn bekliyordu
+# (menü görselleri, Ürün Bul). Sık kullanılmayan büyük dosyalar pakete gömülmez, KV'ye yazılır:
+#  - sitenin kendi görselleri → [tür, 2, sha] ('tema-gorsel:<sha>'; worker KV'den verir, kenar önbelleğinde tutar)
+#  - tema demolarının metin dosyaları (tema başına bir paket) ve yönetim paneli → [tür, 3, '<paket anahtarı>']; worker ilk
+#    gerektiğinde paketi bir kez okur ve F'yi yerinde doldurur (bkz. worker.js > paketYukle).
+def paket_disi_ayir(F, T, taban, kv):
+    if kv is None: return
+    n = b = 0
+    for k, v in list(F.items()):
+        if k in taban and v[1] == 1 and str(v[0]).startswith('image/'):
+            veri = base64.b64decode(v[2]); sha = hashlib.sha256(veri).hexdigest()[:24]
+            kv['tema-gorsel:' + sha] = v[2]; F[k] = [v[0], 2, sha]; n += 1; b += len(veri)
+    gruplar = {}
+    for k, v in F.items():
+        if v[1] != 0: continue
+        if k not in taban and k.startswith('/~'): gruplar.setdefault('tema-' + k.split('/')[1][1:], {})[k] = v[2]
+        elif k == '/tohumexpress-panel.html': gruplar.setdefault('panel', {})[k] = v[2]
+    for ad, d in gruplar.items():
+        govde = json.dumps(d, ensure_ascii=False, sort_keys=True).encode('utf-8')
+        anahtar = 'site-paket:' + ad + ':' + hashlib.sha256(govde).hexdigest()[:24]
+        kv[anahtar] = base64.b64encode(govde).decode()
+        for k in d: F[k] = [F[k][0], 3, anahtar]
+        b += len(govde)
+    print('paket dışı (KV):', n, 'görsel,', len(gruplar), 'metin paketi,', b // 1024, 'KB')
 def kv_yukle(kv_id, kv):
     """Tema görsellerini sitenin KV'sine tek bulk istekle yazar (base64). Başarısızsa yayın yapılmaz."""
     import urllib.request
@@ -1036,12 +1061,14 @@ def worker_kodu(kv=None):
     F = dosyalar(); taban = set(F)
     T = tema_dosyalari(); F.update(T)
     tema_gorsel_ayir(F, T, taban, kv)
+    KA = kat_altlar(F)  # paket dışı ayrılmadan önce (panel dahil tüm sayfalardaki bağlantılar)
+    paket_disi_ayir(F, T, taban, kv)
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',
         'const URUNLER = new Set(' + json.dumps(U) + ');',
         'const YONLENDIR = ' + json.dumps(YONLENDIR, ensure_ascii=False) + ';',
-        'const KAT_ALTLAR = ' + json.dumps(kat_altlar(F), ensure_ascii=False, separators=(',', ':')) + ';',
+        'const KAT_ALTLAR = ' + json.dumps(KA, ensure_ascii=False, separators=(',', ':')) + ';',
         'const GIZLI = new Set(' + json.dumps(GIZLI) + ');',
         'const BASE = ' + json.dumps(temel(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const URUN_PARCA = ' + json.dumps(yorum_ekle(URUN_PARCA), ensure_ascii=False, separators=(',', ':')) + ';',
