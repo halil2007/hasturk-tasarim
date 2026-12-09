@@ -871,6 +871,14 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 
   <section class="blk wrap">
     <div class="head">
+      <div><span class="eyb">Dikime hazır</span><h2 class="serif">Fideler</h2><p>Lahana, brokoli, marul, aromatik ve çilek fideleri; tohumla uğraşmadan doğrudan dikim için.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=fide">Tüm fideler</a>
+    </div>
+    <div class="rail" id="fideRail"></div>
+  </section>
+
+  <section class="blk wrap">
+    <div class="head">
       <div><span class="eyb">Küçük alan, büyük hasat</span><h2 class="serif">Balkon ve saksı için</h2><p>Saksıda ve balkonda rahat yetişen tohumlar.</p></div>
       <a class="more" href="tohumexpress-kategori.html?q=domates">Tümünü gör</a>
     </div>
@@ -882,6 +890,14 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
       <div><h2 class="serif">Tohumdan hasada</h2><p>Tohumu doğru toprakla başlatın, fideyi besleyerek büyütün.</p></div>
     </div>
     <div class="steps" id="steps"></div>
+  </section>
+
+  <section class="blk wrap">
+    <div class="head">
+      <div><span class="eyb">Doğru başlangıç</span><h2 class="serif">Toprak ve gübre</h2><p>Fide, sebze ve saksı için hazır toprak karışımları; solucan gübresi ve perlit gibi toprak düzenleyiciler.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=toprak">Tüm topraklar ve gübreler</a>
+    </div>
+    <div class="rail" id="toprakRail"></div>
   </section>
 
   <section class="blk wrap">
@@ -898,6 +914,22 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
       <a class="more" href="tohumexpress-kategori.html?k=cicek">Tümünü gör</a>
     </div>
     <div class="rail" id="cicekRail"></div>
+  </section>
+
+  <section class="blk wrap">
+    <div class="head">
+      <div><span class="eyb">Balkon, teras ve bahçe</span><h2 class="serif">Bahçe yatakları ve kuleleri</h2><p>Modüler yükseltilmiş yataklar ve dikey bahçe kuleleri: küçük alanda düzenli ekim için.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=yatak">Tüm yataklar ve kuleler</a>
+    </div>
+    <div class="rail" id="yatakRail"></div>
+  </section>
+
+  <section class="blk wrap">
+    <div class="head">
+      <div><span class="eyb">Ekim ve bakım</span><h2 class="serif">Bahçe ekipmanları</h2><p>Fide dikme aleti, el küreği, çapa, sulama tabancası ve püskürtücü gibi günlük bahçe işleri için aletler.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=ekipman">Tüm ekipmanlar</a>
+    </div>
+    <div class="rail" id="ekipmanRail"></div>
   </section>
 
   <section class="blk wrap">
@@ -1462,6 +1494,7 @@ addEventListener('DOMContentLoaded', () => { document.querySelectorAll('.ust-nav
 const KAT = [
   ['fide', 'Fideler', 45], ['sebze', 'Sebze Tohumları', 74], ['ata', 'Ata Tohumları', 8], ['aroma', 'Aromatik & Yeşillik', 15], ['cicek', 'Çiçek Tohumları', 14],
   ['cim', 'Çim & Yonca', 6], ['set', 'Aylık Tohum Setleri', 2], ['meyve', 'Çilek ve Meyve', 2], ['toprak', 'Toprak & Gübre', 94],
+  ['yatak', 'Bahçe Yatakları ve Kuleleri', 0], ['saksi', 'Saksılar', 0], ['ekipman', 'Bahçe Ekipmanları', 0], ['hasere', 'Halk Sağlığı Ürünleri', 0],
 ];
 const KSAY_F = ["beyaz-lahana-fidesi-6-adet", "pak-choi-fidesi-6-adet", "cin-lahanasi-fidesi-6-adet", "bruksel-lahanasi-fidesi-6-adet", "kara-lahana-fidesi-6-adet", "kirmizi-lahana-fidesi-6-adet", "mor-kivircik-lahana-kale-fidesi-6-adet", "palmiye-kale-fidesi-dinozor-lahanasi-6-adet", "jersey-lahana-fidesi-6-adet", "alabas-kohlrabi-fidesi-6-adet", "karnabahar-fidesi-6-adet", "brokoli-fidesi-6-adet", "erkenci-bordo-brokoli-fidesi-6-adet", "romanesco-piramit-karnabahar-fidesi-6-adet", "tatsoi-fidesi-6-adet", "genis-yaprak-pazi-fidesi-6-adet", "kirmizi-yaprakli-hardal-otu-fidesi-6-adet", "kuzu-kulagi-eksi-ot-fidesi-12-adet", "sugarloaf-hindiba-fidesi-6-adet", "dev-kivircik-marul-fidesi-12-adet", "yedikule-marul-fidesi-12-adet", "rhodos-kivircik-hindiba-endive-fidesi-6-adet", "kok-rezene-fidesi-6-adet", "ananas-adacayi-fidesi-6-adet", "dereotu-fidesi-12-adet", "kivircik-maydanoz-fidesi-12-adet", "cikolata-kokulu-nane-fidesi-6-adet", "genis-yaprak-maydanoz-fidesi-12-adet", "gul-damlasi-itir-fidesi-6-adet", "bergamot-kokulu-nane-fidesi-6-adet", "greyfurt-kokulu-nane-fidesi-6-adet", "kokulu-nane-fidesi-karisik-set-6-adet", "portakal-kokulu-nane-fidesi-6-adet", "altin-pancar-fidesi-6-adet", "mor-taze-sogan-fidesi-6-adet", "nantes-havuc-fidesi-6-adet", "yesil-taze-sogan-fidesi-6-adet", "kuskonmaz-fidesi-6-adet", "albion-cilek-fidesi-6-adet", "albion-cilek-fidesi-ciceli-12-adet", "albion-cilek-fidesi-ciceli-30-adet", "kis-sebze-bahcesi-fide-paketi-24-fide", "salata-bahcesi-fide-paketi-36-fide", "mutfak-yesilligi-fide-paketi-42-fide", "cilek-ve-yesillik-fide-paketi-54-fide"], KSAY_T = ["hg-premium-fide-topragi", "hg-fide-topragi", "fide-sasirtma-topragi", "klasmann-potgrond-h-70-litre-ithal-fide-torfu", "solucan-gubreli-sebze-topragi", "hg-bol-verimli-sebze-topragi", "hg-cilek-topragi", "hg-aromatik-bitkiler-icin-saksi-topragi", "cim-kapama-topragi-leonarditli-formul", "hindistan-cevizi-torfu-tablet-cocopeat-12-adet", "kullanima-hazir-cocopeat-torfu", "cocopeat-hindistan-cevizi-torfu-5-kg", "tarim-perliti", "hg-vermikulit", "leonardit-organik-toprak-duzenleyici", "hasturk-kati-solucan-gubresi", "hasturk-sivi-solucan-gubresi"];
 const katOfA = (s) => KAT_C[s] || katOfA_(s);
@@ -1472,6 +1505,11 @@ document.getElementById('cats').innerHTML = KAT.map(([k, ad, n]) =>
 sira('sebzeRail', ['altinvadi-koy-tipi-domates-tohumu-5-gr', 'arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik', 'altinvadi-salatalik-tohumu-sirik-f1-5-gr', 'arzuman-simbo-oturak-fasulye-tohumu-50-gr', 'arzuman-marmande-domates-tohumu', 'altinvadi-ispanak-tohumu-10-gr', 'altinvadi-bezelye-tohumu-25-gr', 'arzuman-nantes-havuc-tohumu-10-gr', 'altinvadi-findik-turpu-tohumu-toros-kirmizi', 'altinvadi-marul-tohumu-yedikule-10-gr', 'altinvadi-roka-tohumu-toros-iri-yaprak']);
 sira('aromaRail', ['arzuman-mor-reyhan-tohumu', 'arzuman-nane-tohumu', 'arzuman-biberiye-tohumu-30-adet', 'arzuman-giant-italiana-maydanoz-tohumu-25-gr', 'arzuman-dereotu-derem-tohumu-25-gr']);
 sira('cicekRail', ['arzuman-lavanta-tohumu-100-adet', 'arzuman-kadife-tohumu', 'arzuman-hercai-menekse-tohumu', 'arzuman-portakal-nergisi-tohumu', 'arzuman-karagoz-tohumu']);
+// Tohum dışı raflar (reklamdan gelen ziyaretçi diğer ürün gruplarını da görsün; yalnız stoktaki ürünler, eksik kalırsa aynı kategoriden tamamlanır)
+sira('fideRail', ['kis-sebze-bahcesi-fide-paketi-24-fide', 'albion-cilek-fidesi-6-adet', 'brokoli-fidesi-6-adet', 'yedikule-marul-fidesi-12-adet', 'cikolata-kokulu-nane-fidesi-6-adet']);
+sira('toprakRail', ['hg-premium-fide-topragi', 'hg-bol-verimli-sebze-topragi', 'hasturk-kati-solucan-gubresi', 'hasturk-sivi-solucan-gubresi', 'tarim-perliti']);
+sira('yatakRail', ['moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60', 'yonca-sabit-bahce-kulesi-6-kat-24-gozlu', 'moduler-yukseltilmis-bahce-yatagi-108-litre', 'bahce-yatagi-ciceklik-140x35x30cm-140-litre', 'yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi']);
+sira('ekipmanRail', ['raco-fide-dikme-aleti', 'raco-bahce-el-kuregi', 'sgs-bahce-seti-3-parca', 'sgs-3-fonksiyonlu-sulama-tabancasi', 'uzman-2-lt-ilaclama-pompasi']);
 
 // Ata tohumları ve indirimdekiler
 const ATA = ['cifteler-biberi-ata-tohumu-50-adet', 'ayas-beyaz-bodur-domates-ata-tohumu-50-adet', 'kocas-patlicani-ata-tohumu-50-adet', 'turuncu-salkim-domates-ata-tohumu-50-adet'].filter((s) => URUN[s]);
