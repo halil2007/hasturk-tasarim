@@ -236,10 +236,17 @@ export default {
   async fetch(req, env, ctx) {
     let r;
     { const u0 = new URL(req.url); if (u0.protocol === 'http:' && u0.hostname.includes('.') && !/^(127\.|10\.|192\.168\.)/.test(u0.hostname)) { u0.protocol = 'https:'; return Response.redirect(u0.toString(), 301); } } // tek adres: http → https (yinelenen içerik olmasın)
+    // Hız: değişmeyen görseller (kategori/menü fotoğrafları, ürün görselleri) kenar önbelleğinden verilir; her istekte
+    // Worker'ın ayar/katalog okumalarından geçip 1–2 sn beklemesin (telefon menüsünde görseller yüklenemiyordu).
+    const gK = req.method === 'GET' && /^\/(tohumexpress-foto|g)\/[^?]+\.(webp|png|jpe?g|svg|avif)$/i.test(new URL(req.url).pathname) ? new Request(new URL(req.url).origin + new URL(req.url).pathname) : null;
+    if (gK) { try { const hit = await caches.default.match(gK); if (hit) return hit; } catch (e) {} }
     if (env.SIPARIS) await urunAyar(env).catch(() => 0); // paket stok ayarı (30 sn bellekte)
     try { r = await isle(req, env, ctx); }
     catch (e) { if (e instanceof URIError) r = new Response('Geçersiz adres', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); else throw e; }
-    return r.status === 101 ? r : basliklar(r, req);
+    if (r.status === 101) return r;
+    r = basliklar(r, req);
+    if (gK && r.status === 200 && /immutable|max-age=[1-9]\d{4,}/.test(r.headers.get('Cache-Control') || '')) { try { ctx.waitUntil(caches.default.put(gK, r.clone())); } catch (e) {} }
+    return r;
   },
   // Zamanlanmış görev (her gün 09.05 TSİ): ekim zamanı hatırlatmaları
   async scheduled(ev, env, ctx) {
