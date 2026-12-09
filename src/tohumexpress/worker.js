@@ -231,6 +231,7 @@ function basliklar(r, req) {
 const SITE_EK = ' | Tohum Express';
 function baslikEk(b) { b = String(b || '').replace(/\s*\|\s*(Tohum Express|tohumexpress\.com)\s*$/i, '').trim(); return (b + SITE_EK).length <= 60 ? b + SITE_EK : b; }
 
+const ONYUKLE = ['urun-ayar', 'site-tema', 'yonlendir', 'ayar:dogrulama', 'ayar:magaza', 'tema:genel', 'tema:ana', 'tema:urun', 'tema:kategori', 'eklenti-script', 'katalog', 'urun-tanim', 'kisisel-setler', 'dijital-urun', 'kampanyalar', 'olcum', 'app:onsiparis', 'app:baski', 'app:kur', 'app:davet', 'app:adet', 'app:soru', 'app:bayi', 'app:moda', 'app:kiralama', 'app:urunbul', 'app:oyun', 'app:drop', 'app:stok', 'odeme-ayar'], ONYUKLE_SET = new Set(ONYUKLE); // sayfalarda sık okunan ayarlar (Server-Timing ölçümüyle çıkarıldı)
 const UB_HIZ = new Map(); // Ürün Bul JSON yanıtları (2 dk; bkz. /urunbul/products.json)
 export default {
   async fetch(req, env, ctx) {
@@ -240,16 +241,32 @@ export default {
     // Worker'ın ayar/katalog okumalarından geçip 1–2 sn beklemesin (telefon menüsünde görseller yüklenemiyordu).
     const gK = req.method === 'GET' && /^\/(tohumexpress-foto|g)\/[^?]+\.(webp|png|jpe?g|svg|avif)$/i.test(new URL(req.url).pathname) ? new Request(new URL(req.url).origin + new URL(req.url).pathname) : null;
     if (gK) { try { const hit = await caches.default.match(gK); if (hit) return hit; } catch (e) {} }
-    // Ölçüm: yanıtta Server-Timing (toplam süre, KV okuma sayısı/süresi; kişisel veri içermez)
+    // Hız: sayfa isteklerinde sık okunan ayarlar istek başında TEK toplu KV okumasıyla alınır (önceden ~21 ayrı okuma sırayla
+    // yapılıyordu; kenar önbelleği soğukken her biri ~100 ms → sayfa 2 sn bekliyordu). İstek içinde put/delete edilen anahtar
+    // toplu okumadan verilmez. Ölçüm: yanıtta Server-Timing (toplam süre, KV okuma sayısı/süresi; kişisel veri içermez).
     const t0 = Date.now(), kvO = { n: 0, ms: 0, k: [] };
-    if (env.SIPARIS && !env.__olcum) { const S = env.SIPARIS; env = { ...env, __olcum: kvO, SIPARIS: new Proxy(S, { get(o, ad) { const f = o[ad]; if (ad !== 'get' || typeof f !== 'function') return typeof f === 'function' ? f.bind(o) : f;
-      return async (...a) => { const t = Date.now(); try { return await f.apply(o, a); } finally { const d = Date.now() - t; kvO.n++; kvO.ms += d; if (d > 40 && kvO.k.length < 6) kvO.k.push(String(a[0]).split(':')[0].slice(0, 20) + '=' + d); } }; } }) }; }
+    if (env.SIPARIS && !env.__olcum) {
+      const S = env.SIPARIS, u0 = new URL(req.url), son = u0.pathname.split('/').pop();
+      const sayfa = req.method === 'GET' && !/^\/(api|yonetim|urunbul|odeme\/3d)\b/.test(u0.pathname) && (!son.includes('.') || son.endsWith('.html'));
+      let toplu = null; const degisti = new Set();
+      const dyn = []; { const m1 = u0.pathname.match(/^\/([a-z0-9-]{3,120})$/), m2 = u0.pathname.match(/^\/blog\/([a-z0-9-]{3,120})$/); if (m1) dyn.push('soru-u:' + m1[1], 'yorum-urun:' + m1[1]); if (m2) dyn.push('blog:' + m2[1]); if (u0.pathname === '/blog') dyn.push('blog'); }
+      const OY = dyn.length ? [...ONYUKLE, ...dyn] : ONYUKLE, OYS = dyn.length ? new Set(OY) : ONYUKLE_SET;
+      if (sayfa) { const t = Date.now(); toplu = S.get(OY, 'text').then((m) => { kvO.n++; kvO.ms += Date.now() - t; kvO.k.push('toplu' + OY.length + '=' + (Date.now() - t)); return m; }).catch(() => null); }
+      env = { ...env, __olcum: kvO, SIPARIS: new Proxy(S, { get(o, ad) { const f = o[ad];
+        if ((ad === 'put' || ad === 'delete') && typeof f === 'function') return (...a) => { degisti.add(String(a[0])); return f.apply(o, a); };
+        if (ad !== 'get' || typeof f !== 'function') return typeof f === 'function' ? f.bind(o) : f;
+        return async (...a) => {
+          const key = a[0], tur = typeof a[1] === 'string' ? a[1] : (a[1] && a[1].type) || 'text';
+          if (toplu && typeof key === 'string' && !degisti.has(key) && (tur === 'text' || tur === 'json') && OYS.has(key)) {
+            const m = await toplu; if (m && m.has(key)) { const v = m.get(key); return v == null ? null : tur === 'json' ? JSON.parse(v) : v; } }
+          const t = Date.now(); try { return await f.apply(o, a); } finally { const d = Date.now() - t; kvO.n++; kvO.ms += d; if (kvO.k.length < 12) kvO.k.push(String(key).split(':')[0].slice(0, 24) + '=' + d); } }; } }) };
+    }
     if (env.SIPARIS) await urunAyar(env).catch(() => 0); // paket stok ayarı (30 sn bellekte)
     try { r = await isle(req, env, ctx); }
     catch (e) { if (e instanceof URIError) r = new Response('Geçersiz adres', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); else throw e; }
     if (r.status === 101) return r;
     r = basliklar(r, req);
-    try { if (!r.headers.has('Server-Timing')) { const h2 = new Headers(r.headers); h2.set('Server-Timing', `app;dur=${Date.now() - t0}, kv;desc="${kvO.n} okuma ${kvO.k.join(' ').replace(/[^\w=\- ]/g, '')}";dur=${kvO.ms}`); r = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h2 }); } } catch (e) {}
+    try { if (!r.headers.has('Server-Timing')) { const h2 = new Headers(r.headers); h2.set('Server-Timing', `app;dur=${Date.now() - t0}, kv;desc="${kvO.n} okuma ${kvO.k.join(' ').replace(/[^\w=\-: ]/g, '')}";dur=${kvO.ms}`); r = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h2 }); } } catch (e) {}
     if (gK && r.status === 200 && /immutable|max-age=[1-9]\d{4,}/.test(r.headers.get('Cache-Control') || '')) { try { ctx.waitUntil(caches.default.put(gK, r.clone())); } catch (e) {} }
     return r;
   },
