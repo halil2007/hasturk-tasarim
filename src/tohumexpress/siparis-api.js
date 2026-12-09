@@ -246,6 +246,12 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
       for (const [tur, t, var2] of E) if (var2 && t && !var_.has(tur) && Date.parse(t) < Date.parse('2026-12-01T00:00:00Z')) { try { L.push({ id: 's' + tur.replace(/_/g, ''), t, tur, konu: SABLON[tur](o2).konu, kime: o2.musteri.eposta, ok: true, yeniden: true, ad: EPOSTA_AD[tur] }); } catch (e) {} }
     }
     return j({ data: L }); }
+  const mh = p.match(/^\/orders\/(\d+)\/account$/); // panel: müşterinin hesabı var mı, sipariş anında mı vardı, sonra nereden açtı
+  if (mh && req.method === 'GET') { if (!(kim && kim.panel)) return j({ hata: 'yetki' }, 403);
+    const o2 = await env.SIPARIS.get('siparis:' + mh[1], 'json'); if (!o2) return j({ hata: 'sipariş bulunamadı' }, 404);
+    const e = String((o2.musteri && o2.musteri.eposta) || '').trim().toLocaleLowerCase('tr').slice(0, 160), u = e ? await env.SIPARIS.get('uye:' + e, 'json') : null;
+    if (!u) return j({ data: { durum: 'misafir' } });
+    return j({ data: { durum: Date.parse(u.olusturma) <= Date.parse(o2.tarih) ? 'uye' : 'sonra', olusturma: u.olusturma || null, kaynak: u.kaynak || 'kayit', bu_siparis: String(u.kaynak_siparis || '') === String(o2.no), dogrulandi: u.dogrulandi !== false } }); }
   const m = p.match(/^\/orders\/(\d+)$/); if (!m) return null;
   const k = 'siparis:' + m[1], o = await env.SIPARIS.get(k, 'json');
   if (!o) return j({ hata: 'sipariş bulunamadı' }, 404);

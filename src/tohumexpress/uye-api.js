@@ -156,7 +156,7 @@ export async function uyeApi(req, env, p, j) {
     if (!(await sinir(env, req, 'uye-kayit', 10))) return j({ hata: 'Kısa sürede çok fazla deneme yapıldı; biraz sonra tekrar deneyin.' }, 429);
     if (await env.SIPARIS.get('uye:' + e)) return j({ hata: 'Bu e-posta adresiyle zaten bir hesap var. Giriş yapın ya da şifrenizi sıfırlayın.', var: true }, 409);
     const tuz = crypto.randomUUID(), simdi = new Date().toISOString();
-    const u = { id: crypto.randomUUID(), ad, eposta: e, tel, tuz, sifre: await sifreOzet(sifre, tuz), surum: 1, olusturma: simdi, bulten: v.bulten === true, kvkk: { t: simdi, ip_ag: ipAgi(req), metin: 'Üyelik Sözleşmesi ve KVKK Aydınlatma Metni onaylandı' }, adresler: [], kaynak: v.siparis_no ? 'siparis-sonrasi' : 'kayit' };
+    const u = { id: crypto.randomUUID(), ad, eposta: e, tel, tuz, sifre: await sifreOzet(sifre, tuz), surum: 1, olusturma: simdi, bulten: v.bulten === true, kvkk: { t: simdi, ip_ag: ipAgi(req), metin: 'Üyelik Sözleşmesi ve KVKK Aydınlatma Metni onaylandı' }, adresler: [], kaynak: v.siparis_no ? (v.kanal === 'eposta' ? 'siparis-eposta' : 'siparis-sonrasi') : 'kayit', kaynak_siparis: v.siparis_no ? String(v.siparis_no).replace(/\D/g, '').slice(0, 12) || null : null };
     if (jt) { if (await telUye(env, jt)) return j({ hata: 'Bu numarayla bir üyelik var; SMS ile giriş yapın.', var: true }, 409); u.tel_dogrulandi = true; u.sifresiz = !v.sifre; await env.SIPARIS.put('uye-tel:' + jt, e); await env.SIPARIS.delete('otp-ok:' + v.tel_jeton); }
     u.dogrulandi = false; // e-posta doğrulanana kadar eski siparişler bağlanmaz, puan/kupon görünmez
     await env.SIPARIS.put('uye:' + e, JSON.stringify(u));

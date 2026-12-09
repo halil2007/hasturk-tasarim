@@ -3023,7 +3023,7 @@ function sipDet(no) {
     <div class="od-c"><h4>Alıcı <button class="cp" data-kopya="${esc(kopya)}" onclick="navigator.clipboard && navigator.clipboard.writeText(this.dataset.kopya)">⧉ Kopyala</button></h4>
      <div class="addr"><b>${esc(a.name || g.customer.name)}</b>${adr(a)}<br><span class="mut">${esc(a.phone || g.customer.phone || '')}${g.customer.email ? ' · ' + esc(g.customer.email) : ''}</span></div></div>
     <div class="od-c"><h4>Müşteri <span class="r">${siraEt(o.sira)}</span></h4>
-     <div class="cu"><span class="ava">${bas(m.ad)}</span><div><b>${esc(m.ad)}</b><br><small>${m.n} sipariş · toplam ${tl(m.top)}</small></div><button class="act gh" style="margin-left:auto" onclick="musDet(${m.id})">Sipariş geçmişi</button></div></div>
+     <div class="cu"><span class="ava">${bas(m.ad)}</span><div><b>${esc(m.ad)}</b><br><small>${m.n} sipariş · toplam ${tl(m.top)}</small></div><button class="act gh" style="margin-left:auto" onclick="musDet(${m.id})">Sipariş geçmişi</button></div><div id="hsDur" style="margin-top:10px;font-size:13px;color:var(--muted)">Hesap durumu yükleniyor…</div></div>
     ${g.customer_note ? `<div class="od-c" style="grid-column:1/-1"><h4>Müşteri notu</h4><div class="addr">${esc(g.customer_note)}</div></div>` : ''}
     <div class="od-c"><h4>Dönüşüm detayları</h4><div id="dnK"><small style="color:var(--muted)">Yükleniyor…</small></div></div>
     <div class="od-c"><h4>Etiketler</h4><div id="etK"></div>${g.invoice && g.invoice.url ? `<h4 style="margin-top:14px">Fatura</h4><a class="act gh" href="${esc(g.invoice.url)}" target="_blank" rel="noopener">Faturayı aç ↗</a>` : ''}</div>
@@ -4224,6 +4224,14 @@ function sdEposta(no, id, konu, kime, t, ok) {
 }
 async function sipDetEk(o) {
   const g = o.ham, no = String(g.order_no), $i = (x) => document.getElementById(x);
+  // Hesap durumu: misafir mi, sipariş verirken üye miydi, sonra mı açtı (nereden)
+  sipApi('/orders/' + no + '/account', 'GET').then((h) => { const el = $i('hsDur'); if (!el || !h) return;
+    const KY = { 'siparis-sonrasi': 'ödeme onay sayfasındaki kutudan', 'siparis-eposta': 'sipariş e-postasındaki bağlantıdan', kayit: 'Üye Ol sayfasından' }, zt = (t) => t ? new Date(t).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+    el.innerHTML = h.durum === 'misafir' ? '<b>Hesap:</b> yok, misafir olarak sipariş verdi'
+      : h.durum === 'uye' ? `<b>Hesap:</b> sipariş verirken üyeydi · hesap ${esc(zt(h.olusturma))} tarihinde açılmış`
+      : `<b>Hesap:</b> siparişten sonra açtı · ${esc(zt(h.olusturma))} · ${esc(KY[h.kaynak] || 'Üye Ol sayfasından')}${h.bu_siparis ? ' (bu sipariş)' : ''}`;
+    if (h.durum !== 'misafir' && !h.dogrulandi) el.innerHTML += ' · <span style="color:var(--red)">e-posta doğrulanmadı</span>';
+  }).catch(() => { const el = $i('hsDur'); if (el) el.textContent = 'Hesap durumu okunamadı.'; });
   // Dönüşüm detayları
   const s = g.session, dn = $i('dnK');
   if (dn) dn.innerHTML = s ? `<div class="dnB"><div>Cihaz<b>${esc(s.cihaz)}</b></div><div>Oturum süresi<b>${sdSure(s.sure)}</b></div></div><div class="dnS"><i></i><div>Sipariş <b>${sdKaynak(s)}</b> ile oluşturulmuştur.<br><small style="color:var(--muted)">${esc(new Date(g.created_at).toLocaleDateString('tr-TR', { dateStyle: 'long' }))}</small></div></div><button type="button" class="dnA" onclick="sdOturum('${esc(o.no)}')">Oturum detaylarını göster</button>`

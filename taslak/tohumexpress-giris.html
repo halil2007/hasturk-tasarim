@@ -863,6 +863,8 @@ document.getElementById('sGo').onclick = () => { document.getElementById('sGo').
   const hata = (id, m) => { const e = $(id); e.textContent = m; e.hidden = !m; };
   const istek = async (yol, b) => { const r = await fetch('/api/uye/' + yol, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); const d = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(d.hata || 'Bir sorun oluştu, tekrar deneyin.'); e.d = d; throw e; } return d; };
   const bekle = (btn, a) => { btn.disabled = a; };
+  { const pe = String(q.get('eposta') || '').slice(0, 160), pa = String(q.get('ad') || '').slice(0, 120); if (pe) { $('u1').value = pe; $('uMail').value = pe; } if (pa) $('uAd').value = pa; } // sipariş e-postasındaki "Hesabımı oluştur" bağlantısı
+  const sipNo = /^\d{1,12}$/.test(q.get('s') || '') ? q.get('s') : null;
   if (q.get('sifirla')) sekme('yeni'); else if (q.get('uye') !== null || location.hash === '#uye') sekme('uye');
   else fetch('/api/uye/ben', { credentials: 'same-origin' }).then((r) => { if (r.ok) location.replace(don); }).catch(() => {});
   $('gForm').onsubmit = async (e) => { e.preventDefault(); hata('gHata', ''); bekle($('gGo'), true);
@@ -871,7 +873,7 @@ document.getElementById('sGo').onclick = () => { document.getElementById('sGo').
     if (!$('uKvkk').checked) return hata('uHata', 'Devam etmek için Gizlilik Politikası ve KVKK onayını işaretleyin.');
     if ($('uSifre').value.length < 8 && !(window.teTelJeton && !$('uSifre').value)) return hata('uHata', 'Şifre en az 8 karakter olmalı.');
     bekle($('uGo'), true);
-    try { await istek('kayit', { ad: $('uAd').value, eposta: $('uMail').value, tel: $('uTel').value, sifre: $('uSifre').value, kvkk: true, bulten: $('uBulten').checked, tel_jeton: window.teTelJeton || undefined }); location.href = don; }
+    try { await istek('kayit', { ad: $('uAd').value, eposta: $('uMail').value, tel: $('uTel').value, sifre: $('uSifre').value, kvkk: true, bulten: $('uBulten').checked, tel_jeton: window.teTelJeton || undefined, ...(sipNo ? { siparis_no: sipNo, kanal: 'eposta' } : {}) }); location.href = don; }
     catch (er) { hata('uHata', er.message); bekle($('uGo'), false); if (er.d && er.d.var) $('gMail').value = $('uMail').value; } };
   $('sForm').onsubmit = async (e) => { e.preventDefault(); hata('sHata', ''); bekle($('sGo'), true);
     try { await istek('sifre-unuttum', { eposta: $('sMail').value }); $('sForm').hidden = true; $('sOk').classList.add('on'); } catch (er) { hata('sHata', er.message); } bekle($('sGo'), false); };
