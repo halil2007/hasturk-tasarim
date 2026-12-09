@@ -240,11 +240,16 @@ export default {
     // Worker'ın ayar/katalog okumalarından geçip 1–2 sn beklemesin (telefon menüsünde görseller yüklenemiyordu).
     const gK = req.method === 'GET' && /^\/(tohumexpress-foto|g)\/[^?]+\.(webp|png|jpe?g|svg|avif)$/i.test(new URL(req.url).pathname) ? new Request(new URL(req.url).origin + new URL(req.url).pathname) : null;
     if (gK) { try { const hit = await caches.default.match(gK); if (hit) return hit; } catch (e) {} }
+    // Ölçüm: yanıtta Server-Timing (toplam süre, KV okuma sayısı/süresi; kişisel veri içermez)
+    const t0 = Date.now(), kvO = { n: 0, ms: 0, k: [] };
+    if (env.SIPARIS && !env.__olcum) { const S = env.SIPARIS; env = { ...env, __olcum: kvO, SIPARIS: new Proxy(S, { get(o, ad) { const f = o[ad]; if (ad !== 'get' || typeof f !== 'function') return typeof f === 'function' ? f.bind(o) : f;
+      return async (...a) => { const t = Date.now(); try { return await f.apply(o, a); } finally { const d = Date.now() - t; kvO.n++; kvO.ms += d; if (d > 40 && kvO.k.length < 6) kvO.k.push(String(a[0]).split(':')[0].slice(0, 20) + '=' + d); } }; } }) }; }
     if (env.SIPARIS) await urunAyar(env).catch(() => 0); // paket stok ayarı (30 sn bellekte)
     try { r = await isle(req, env, ctx); }
     catch (e) { if (e instanceof URIError) r = new Response('Geçersiz adres', { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); else throw e; }
     if (r.status === 101) return r;
     r = basliklar(r, req);
+    try { if (!r.headers.has('Server-Timing')) { const h2 = new Headers(r.headers); h2.set('Server-Timing', `app;dur=${Date.now() - t0}, kv;desc="${kvO.n} okuma ${kvO.k.join(' ').replace(/[^\w=\- ]/g, '')}";dur=${kvO.ms}`); r = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h2 }); } } catch (e) {}
     if (gK && r.status === 200 && /immutable|max-age=[1-9]\d{4,}/.test(r.headers.get('Cache-Control') || '')) { try { ctx.waitUntil(caches.default.put(gK, r.clone())); } catch (e) {} }
     return r;
   },
