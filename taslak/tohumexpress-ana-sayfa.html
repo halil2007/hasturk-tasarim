@@ -822,23 +822,11 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
   </section>
 
   <section class="blk wrap">
-    <div class="duo">
-      <div class="bilge">
-        <img class="av" src="/urunbul/akbilge/avatar.webp" alt="Bilge Bey" width="72" height="72" loading="lazy">
-        <div class="bt">
-          <small>Ücretsiz danışman</small>
-          <h3 class="serif">Ne ekeceğinize birlikte karar verelim</h3>
-          <p>Bilge Bey; balkonun yönüne, bulunduğunuz aya ve yetiştirmek istediğiniz bitkiye göre tohum, fide ve toprak seçiminde yardımcı olur.</p>
-          <ul><li>Kuzey balkonda ne yetişir?</li><li>Domates fidesine hangi toprak?</li><li>Bu ay hangi tohumlar ekilir?</li></ul>
-          <button type="button" class="btn pri" id="bilgeAc">Bilge Bey'e sor →</button>
-        </div>
-      </div>
-      <div class="sets">
-        <div><small>Aylık tohum setleri</small><h3>Ayın sebzeleri tek pakette</h3><p>O ay ekilmeye uygun sebze tohumları bir arada; ne ekeceğinizi düşünmenize gerek yok.</p>
-        <div class="row"><a href="tohumexpress-urun.html?u=eylul-ayi-sebze-tohumu-seti-kislik-tohum">Eylül seti · 8 çeşit</a><a href="tohumexpress-urun.html?u=ekim-ayi-sebze-tohumu-seti-6-cesit-kislik-tohum">Ekim seti · 6 çeşit</a><a href="#planla">Bu ay ne ekilir? →</a></div></div>
-        <img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/3e8eddd4-80e9-4e02-b608-2d98216c8b02/image_540.webp" alt="Ekim Ayı Sebze Tohumu Seti">
-      </div>
+    <div class="head">
+      <div><span class="eyb">Hepsi bir arada</span><h2 class="serif">Hazır setler</h2><p>Bitkiye özel toprak, besin ve tohumun birlikte geldiği yetiştirme ve bakım setleri.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=set">Tüm setler</a>
     </div>
+    <div class="rail" id="setRail"></div>
   </section>
 
   <section class="blk wrap">
@@ -915,14 +903,6 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
       <a class="more" href="tohumexpress-kategori.html?k=toprak">Tüm topraklar ve gübreler</a>
     </div>
     <div class="rail" id="toprakRail"></div>
-  </section>
-
-  <section class="blk wrap">
-    <div class="head">
-      <div><span class="eyb">Hepsi bir arada</span><h2 class="serif">Hazır setler</h2><p>Bitkiye özel toprak, besin ve tohumun birlikte geldiği yetiştirme ve bakım setleri.</p></div>
-      <a class="more" href="tohumexpress-kategori.html?k=set">Tüm setler</a>
-    </div>
-    <div class="rail" id="setRail"></div>
   </section>
 
   <section class="blk wrap">
@@ -1534,7 +1514,6 @@ sira('cicekRail', ['arzuman-lavanta-tohumu-100-adet', 'arzuman-kadife-tohumu', '
 sira('fideRail', ['kis-sebze-bahcesi-fide-paketi-24-fide', 'albion-cilek-fidesi-6-adet', 'brokoli-fidesi-6-adet', 'yedikule-marul-fidesi-12-adet', 'cikolata-kokulu-nane-fidesi-6-adet']);
 sira('toprakRail', ['hg-premium-fide-topragi', 'hg-bol-verimli-sebze-topragi', 'hg-tohum-cimlendirme-topragi', 'tarim-perliti', 'hg-vermikulit', 'kendi-toprak-karisimini-olustur']);
 sira('setRail', ['cilek-yetistirme-seti', 'hasturk-mukemmel-uclu-set', 'cicek-topragi-bakim-seti', 'limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi', 'orkide-topragi-besini-bakim-seti', 'yaban-mersini-bakim-seti-20-lt-toprak-500-ml-solucan-gubresi']);
-document.querySelectorAll('#bilgeAc, .bilge li').forEach((el) => el.addEventListener('click', () => { if (window.PMSearch && PMSearch.open) PMSearch.open(undefined, 'ak'); }));
 sira('solucanRail', ['hasturk-kati-solucan-gubresi', 'hasturk-sivi-solucan-gubresi', 'kati-solucan-gubresi-20-kg', 'hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt'], 4);
 sira('yatakRail', ['moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60', 'yonca-sabit-bahce-kulesi-6-kat-24-gozlu', 'moduler-yukseltilmis-bahce-yatagi-108-litre', 'bahce-yatagi-ciceklik-140x35x30cm-140-litre', 'yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi']);
 sira('ekipmanRail', ['raco-fide-dikme-aleti', 'raco-bahce-el-kuregi', 'sgs-bahce-seti-3-parca', 'sgs-3-fonksiyonlu-sulama-tabancasi', 'uzman-2-lt-ilaclama-pompasi']);
