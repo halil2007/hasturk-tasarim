@@ -396,6 +396,36 @@ ${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
 
 // Olay e-postası: ayar yoksa ya da olay kapalıysa sessizce geçer; sonuç günlüğe yazılır. ctx.waitUntil içinde çağrılır.
 // Siparişe bağlı e-posta kaydı (panelde sipariş zaman çizelgesi ve önizleme): "eposta-sip:<no>" [{ id, t, tur, konu, kime, ok }], "eposta-html:<no>:<id>"
+// ---- E-posta takibi: gönderildi / açıldı / tıklandı (yalnız müşteriye giden e-postalar) ----
+// Açılma: e-postanın sonuna 1x1 görünmez görsel; tıklama: bağlantılar /ep/t/<id>/<n> üzerinden asıl adrese yönlenir (adresler kayıtta durur, açık yönlendirme yok).
+// Not: Apple Mail gizlilik koruması görselleri önceden indirebilir; Gmail görselleri kendi sunucusundan çeker. "Açıldı" kesin değil, yaklaşık bir işarettir.
+const IZ_TTL = 400 * 86400;
+function izHazirla(html) {
+  const id = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join(''), L = [];
+  let h = String(html || '').replace(/href="(https?:\/\/[^"]+)"/gi, (m, u) => { if (/\/api\/uye\/ayril|unsubscribe/i.test(u)) return m; const ac = u.replace(/&amp;/g, '&'); let n = L.indexOf(ac); if (n < 0) { n = L.length; L.push(ac); } return `href="${SITE}/ep/t/${id}/${n}"`; });
+  const piksel = `<img src="${SITE}/ep/o/${id}.gif" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;opacity:0">`;
+  h = /<\/body>/i.test(h) ? h.replace(/<\/body>(?![\s\S]*<\/body>)/i, piksel + '</body>') : h + piksel;
+  return { id, html: h, linkler: L };
+}
+async function izKaydet(env, iz, tur) { try { await env.SIPARIS.put('eposta-iz:' + iz.id, JSON.stringify({ t: new Date().toISOString(), tur: tur || '', linkler: iz.linkler, acilma: [], tik: [] }), { expirationTtl: IZ_TTL }); } catch (e) {} }
+export async function epostaIzOku(env, id) { if (!/^[a-f0-9]{24}$/.test(String(id || ''))) return null; const x = await env.SIPARIS.get('eposta-iz:' + id, 'json'); if (!x) return null;
+  return { gonderildi: x.t, acildi: x.acilma[0] || null, acilma_sayisi: x.acilma_n || x.acilma.length, tiklandi: x.tik[0] ? x.tik[0].t : null, tik_sayisi: x.tik_n || x.tik.length, son_acilma: x.acilma[x.acilma.length - 1] || null }; }
+const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), (c) => c.charCodeAt(0));
+// Herkese açık uçlar: /ep/o/<id>.gif (açılma), /ep/t/<id>/<n> (tıklama)
+export async function epostaIzIstek(req, env, p, ctx) {
+  let m = p.match(/^\/ep\/o\/([a-f0-9]{24})\.gif$/);
+  if (m) { const id = m[1], is = (async () => { try { const k = 'eposta-iz:' + id, x = await env.SIPARIS.get(k, 'json'); if (!x) return; const t = new Date().toISOString(); x.acilma_n = (x.acilma_n || x.acilma.length) + 1; if (x.acilma.length < 20) x.acilma.push(t); else x.acilma[19] = t; await env.SIPARIS.put(k, JSON.stringify(x), { expirationTtl: IZ_TTL }); } catch (e) {} })();
+    if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
+    return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store, no-cache, must-revalidate, private', 'X-Robots-Tag': 'noindex' } }); }
+  m = p.match(/^\/ep\/t\/([a-f0-9]{24})\/(\d{1,3})$/);
+  if (m) { const k = 'eposta-iz:' + m[1], x = await env.SIPARIS.get(k, 'json'); const hedef = x && x.linkler && x.linkler[+m[2]];
+    if (!hedef || !/^https?:\/\//i.test(hedef)) return Response.redirect(SITE + '/', 302);
+    const is = (async () => { try { const t = new Date().toISOString(); x.tik_n = (x.tik_n || x.tik.length) + 1; if (x.tik.length < 20) x.tik.push({ t, n: +m[2] }); if (!x.acilma.length) { x.acilma.push(t); x.acilma_n = (x.acilma_n || 0) + 1; } await env.SIPARIS.put(k, JSON.stringify(x), { expirationTtl: IZ_TTL }); } catch (e) {} })();
+    if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
+    return new Response(null, { status: 302, headers: { Location: hedef, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
+  return null;
+}
+
 export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', musteri_teslim: 'Sipariş teslim edildi', musteri_iptal: 'Sipariş iptal edildi', havale_hatirlat: 'Havale ödeme hatırlatması', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
 async function sipEpostaKaydet(env, no, k, html) {
   try { const id = Date.now().toString(36), key = 'eposta-sip:' + no, L = (await env.SIPARIS.get(key, 'json')) || [];
@@ -407,8 +437,8 @@ export async function sipEpostaHtml(env, no, id) { return env.SIPARIS.get('epost
 // Pazarlama e-postası (kampanya / otomasyon): mağaza kabuğu + ayrılma bağlantısı; { ok, hata }
 export async function pazarlamaEpostasi(env, { kime, konu, govde, alt }) {
   const a = await ayarOku(env); if (!hazir(a)) return { ok: false, hata: 'E-posta (SMTP) ayarı yapılmamış' };
-  const html = kabuk(konu, govde, alt);
-  try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); return { ok: true, html }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
+  const html = kabuk(konu, govde, alt), iz = izHazirla(html);
+  try { await smtpGonder(a, { kime, konu, html: iz.html, metin: duzMetin(html) }); await izKaydet(env, iz, 'pazarlama'); return { ok: true, html, iz: iz.id }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
 export const epostaDugme = (href, yazi) => dugme(href, yazi);
 // Şablon testi (panel › Mesaj şablonları): hazır HTML'i verilen adrese gönderir; { ok, hata }
@@ -417,19 +447,20 @@ export async function testEpostasi(env, kime, konu, html) {
   kime = kime || a.bildirim || a.gonderen || a.kullanici; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime || '')) return { ok: false, hata: 'Geçerli bir e-posta adresi girin' };
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
+const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
 export async function epostaOlay(env, tur, veri) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
-    const kime = tur === 'kiralama_talep' && veri && ePostaMi(veri._kime) ? veri._kime : ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru'].includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
+    const kime = tur === 'kiralama_talep' && veri && ePostaMi(veri._kime) ? veri._kime : MAGAZAYA.includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
     if (!ePostaMi(kime)) return;
     if (tur === 'musteri_siparis' && veri && veri.musteri && veri.musteri.eposta) { try { veri = { ...veri, _hesapYok: !(await env.SIPARIS.get('uye:' + String(veri.musteri.eposta).trim().toLocaleLowerCase('tr').slice(0, 160))) }; } catch (e) {} }
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
-    let ok = true, hata = null;
-    try { await smtpGonder(a, { kime, konu: s.konu, html: s.html, metin: duzMetin(s.html), yanit: s.yanit }); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
+    let ok = true, hata = null; const iz = MAGAZAYA.includes(tur) || ['sifre', 'dogrula', 'tedarikci_siparis', 'test'].includes(tur) ? null : izHazirla(s.html); // gizli bağlantılı ve mağazaya giden e-postalar takip edilmez
+    try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit }); if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
     catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null }); }
-    if (veri.no) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata }, s.html);
+    if (veri.no) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}) }, s.html);
   } catch (e) { /* e-posta hatası siparişi etkilemez */ }
 }
 
@@ -462,6 +493,7 @@ export async function epostaApi(req, env, p, j) {
     try { await smtpGonder(a, { kime, konu: 'Tohum Express test e-postası', html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return j({ data: { gonderildi: true, kime } }); }
     catch (e) { await gunluge(env, { tur: 'test', kime, ok: false, hata: String(e.message || e).slice(0, 300) }); return j({ hata: String(e.message || e) }, 502); }
   }
+  { const m = p.match(/^\/eposta\/iz\/([0-9a-f]{24})$/); if (m && req.method === 'GET') return j({ data: await epostaIzOku(env, m[1]) }); }
   if (p === '/eposta/gunluk' && req.method === 'GET') return j({ data: (await env.SIPARIS.get(GUNLUK, 'json')) || [] });
   return null;
 }

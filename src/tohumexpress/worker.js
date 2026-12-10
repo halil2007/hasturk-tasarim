@@ -9,7 +9,7 @@ import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
-import { epostaApi } from './eposta.js';
+import { epostaApi, epostaIzIstek } from './eposta.js';
 import { smsApi, smsBekleyenTest } from './sms.js';
 import { odemeIstek, posApi } from './pos.js';
 import { sepetIzle, terkApi, terkZiyaret } from './sepet-terk.js';
@@ -411,6 +411,7 @@ async function isle(req, env, ctx) {
     if ((p.startsWith('/tahsil/') || p === '/api/tahsilat/baslat' || p === '/tahsilat/sonuc') && env.SIPARIS) { const r = await tahsilatIstek(req, env, p, json); if (r) return r; } // Siparişler › Özel tahsilat
     if (p.startsWith('/ode/') && env.SIPARIS) { const r = await odemeLinkiSayfa(req, env, p); if (r) return r; } // panelden gönderilen ödeme linki
     if (p.startsWith('/api/oyun') && env.SIPARIS) return oyunIstek(req, env, p, json);
+    if (p.startsWith('/ep/') && env.SIPARIS) { const r = await epostaIzIstek(req, env, p, ctx); if (r) return r; } // e-posta açılma pikseli ve tıklama yönlendirmesi
     if (p.startsWith('/tedarikci/') && env.SIPARIS) { const r = await tedarikciSayfa(req, env, p, (no, govde, ad) => siparisApi(new Request(url.origin + '/api/v1/orders/' + no, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }), env, '/orders/' + no, BASE, json, ctx, { ad })); if (r) return r; } // dropshipping: tedarikçinin sipariş sayfası
     if (p === '/api/sayac' && env.SIPARIS) return new Response(JSON.stringify({ data: await sayacListe(env), adet: await adetListe(env), adet_ayar: await adetAyar(env) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
     if (p === '/urunbul/ak' || p === '/urunbul/ak/oy') return bilgeVekil(req, env, p, url); // Bilge Bey (bkz. bilge.js)

@@ -4,7 +4,7 @@
 // (ticari ileti izni gerektirir); panelde liste ve özet görünür. Kayıtlar 120 gün tutulur.
 // Kurtarma: her sepete gizli bir bağlantı (/sepet/geri/<anahtar>) verilir; panelden ya da (izinli kişilere) otomatik e-posta/SMS ile gönderilir.
 import { katalogOku, birimFiyat } from './katalog-api.js';
-import { pazarlamaEpostasi, epostaDugme } from './eposta.js';
+import { pazarlamaEpostasi, epostaDugme, epostaIzOku } from './eposta.js';
 import { smsGonder } from './sms.js';
 import { magazaAyar } from './magaza.js';
 import { izinler } from './segment.js';
@@ -161,7 +161,7 @@ ${!kargoBedava && kalan > 0 ? `<p style="margin:12px 0 0;padding:10px 14px;backg
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f9f5;border-radius:12px"><tr>${guven.map(([i, b, k]) => `<td width="33%" valign="top" style="padding:14px 10px;text-align:center;font-size:13px;line-height:1.4;color:#3c4a3e"><div style="font-size:20px;line-height:1">${i}</div><b style="display:block;margin:6px 0 2px;color:#1d2b1f">${b}</b>${k}</td>`).join('')}</tr></table>
 <p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:#3c4a3e">Ürünlerle ilgili sorunuz varsa bu e-postaya yanıt verebilir${MZ.tel ? ` ya da <a href="tel:${hs(String(MZ.tel).replace(/\s/g, ''))}" style="color:#1f6b3a;font-weight:bold">${hs(MZ.tel)}</a> numarasından bize ulaşabilir` : ''}siniz.</p>`;
     const r = await pazarlamaEpostasi(env, { kime: t.eposta, konu: (ad0 ? ad0 + ', s' : 'S') + 'epetinizdeki ürünler sizi bekliyor', govde, alt: elle ? '' : `Bu e-postayı ticari ileti onayı verdiğiniz için aldınız. <a href="${await ayrilmaBaglantisi(env, t.eposta)}" style="color:#66725f">Listeden ayrıl</a><br>` });
-    t.eposta_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null }; iletisimEkle(t, { kanal: 'eposta', ok: !!r.ok, hata: r.hata || null, kime: t.eposta, konu: (ad0 ? ad0 + ', s' : 'S') + 'epetinizdeki ürünler sizi bekliyor', govde: govde.slice(0, 12000), elle: !!elle });
+    t.eposta_durum = { t: new Date().toISOString(), ok: r.ok, hata: r.hata || null, ...(r.iz ? { iz: r.iz } : {}) }; iletisimEkle(t, { kanal: 'eposta', ok: !!r.ok, hata: r.hata || null, ...(r.iz ? { iz: r.iz } : {}), kime: t.eposta, konu: (ad0 ? ad0 + ', s' : 'S') + 'epetinizdeki ürünler sizi bekliyor', govde: govde.slice(0, 12000), elle: !!elle });
   }
   await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL });
   const d = kanal === 'sms' ? t.sms_durum : t.eposta_durum; return d.ok ? { ok: true } : { ok: false, hata: d.hata };
@@ -189,6 +189,7 @@ export async function terkApi(req, env, p, j, BASE) {
     if (req.method === 'GET' && BASE && (t.kalemler || []).some((x) => !x.gorsel)) { try { const K = await katalogOku(env); for (const x of t.kalemler) if (!x.gorsel) { const b = birimFiyat(x.anahtar, BASE, K); if (b && b.image) x.gorsel = b.image; } } catch (e) {} } // görseli olmayan eski kayıtlar
     if (req.method === 'GET') { const link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t)), iz = await izinler(env, t.eposta, t.tel), uye = !!(await env.SIPARIS.get('uye:' + String(t.eposta || '').toLowerCase()));
       const durum = t.durum === 'acik' ? (Date.now() - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
+      for (const x of t.iletisim || []) if (x.iz) x.izd = await epostaIzOku(env, x.iz).catch(() => null); if (t.eposta_durum && t.eposta_durum.iz) t.eposta_durum.izd = await epostaIzOku(env, t.eposta_durum.iz).catch(() => null); // açıldı / tıklandı
       return j({ data: { ...t, durum, link, izin: iz, uye } }); }
     return j({ hata: 'yöntem' }, 405); }
   if (p !== '/abandoned-carts' || req.method !== 'GET') return null;

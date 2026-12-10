@@ -10,7 +10,7 @@ import { olcumIz, olcumSatis } from './olcum.js';
 import { onsiparisBul, onsiparisSatis } from './onsiparis.js';
 import { kisiselSetler, kisiselHesapla } from './kisisel.js';
 import { hediyeKarti, hediyeDus, hediyeIade } from './siparis-ek.js';
-import { epostaOlay, sipEpostalari, sipEpostaHtml, EPOSTA_AD, SABLON } from './eposta.js';
+import { epostaOlay, sipEpostalari, sipEpostaHtml, epostaIzOku, EPOSTA_AD, SABLON } from './eposta.js';
 import { smsSiparisSec, smsSiparisGonder } from './sms.js';
 import { posAyar, kartAcik, odemeAnahtari } from './pos.js';
 import { kartHerhangiAcik } from './odeme/akis.js'; // Ziraat kapalıyken panelde seçili yeni sağlayıcı
@@ -239,7 +239,7 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
   }
   const me = p.match(/^\/orders\/(\d+)\/emails(?:\/([a-z0-9]{1,16}))?$/);
   if (me && req.method === 'GET') { if (me[2]) { let h = await sipEpostaHtml(env, me[1], me[2]); if (!h && /^s[a-z]+$/.test(me[2])) { const o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), tur = { smusterisiparis: 'musteri_siparis', smusterikargo: 'musteri_kargo', smusteriteslim: 'musteri_teslim', smusteriiptal: 'musteri_iptal' }[me[2]]; if (o2 && tur) h = SABLON[tur](o2).html; } return h ? new Response('<base target="_blank">' + h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'" } }) : j({ hata: 'bulunamadı' }, 404); }
-    const L = (await sipEpostalari(env, me[1])).map((x) => ({ ...x, ad: EPOSTA_AD[x.tur] || x.tur })), o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), var_ = new Set(L.map((x) => x.tur));
+    const L = await Promise.all((await sipEpostalari(env, me[1])).map(async (x) => ({ ...x, ad: EPOSTA_AD[x.tur] || x.tur, ...(x.iz ? { izd: await epostaIzOku(env, x.iz).catch(() => null) } : {}) }))), o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), var_ = new Set(L.map((x) => x.tur));
     if (o2 && o2.musteri && o2.musteri.eposta && !(o2.odeme === 'kart' && !o2.odeme_bilgi)) { // e-posta kaydı başlamadan önceki siparişler: gönderilen e-postalar şablondan yeniden oluşturulur
       const zaman = (re) => ((o2.gecmis || []).find((g) => re.test(g.m)) || {}).t;
       const E = [['musteri_siparis', o2.tarih, true], ['musteri_kargo', zaman(/^Kargo:/), !!(o2.kargo_bilgi && o2.kargo_bilgi.tracking_number)], ['musteri_teslim', zaman(/teslim_edildi/), o2.durum === 'teslim_edildi'], ['musteri_iptal', zaman(/Durum: iptal/), o2.durum === 'iptal']];
