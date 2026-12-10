@@ -112,7 +112,7 @@ export async function olcumSatis(env, o, SITE, test) {
       let ids = {}; if (KIMLIK) { try { ids = (await KIMLIK(env, kal.map((x) => x.anahtar))) || {}; } catch (e) { ids = {}; } }
       const govde = await metaGovde(o, SITE, ids, test || a.meta_test);
       is.push(zamanla(fetch('https://graph.facebook.com/v21.0/' + encodeURIComponent(a.meta_pixel) + '/events?access_token=' + encodeURIComponent(a.meta_token), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) })
-        .then(async (r) => { const x = await r.text(); await sonYaz(env, 'meta', r.ok, r.ok ? 'Satış gönderildi (#' + o.no + ')' : x); return r.ok; }).catch(async (e) => { await sonYaz(env, 'meta', false, e.message); return false; }), 5000));
+        .then(async (r) => { const x = await r.text(); let m = x; if (!r.ok) { try { const er = (JSON.parse(x) || {}).error || {}; m = [er.error_user_title, er.error_user_msg || er.message].filter(Boolean).join(': ') + (er.code ? ' (kod ' + er.code + (er.error_subcode ? '/' + er.error_subcode : '') + ')' : ''); } catch (e) {} } await sonYaz(env, 'meta', r.ok, r.ok ? 'Satış gönderildi (#' + o.no + ')' : m || x); return r.ok; }).catch(async (e) => { await sonYaz(env, 'meta', false, e.message); return false; }), 5000));
     }
     if (a.ga4 && a.ga4_secret && iz.ga && !test) {
       const govde = { client_id: iz.ga || ('555.' + Date.now()), events: [{ name: 'purchase', params: { transaction_id: String(o.no), value: +o.toplam || 0, currency: 'TRY', shipping: +o.kargo || 0, items: kal.map((x) => ({ item_id: String(x.anahtar).split('|')[0], item_name: x.ad, item_variant: String(x.anahtar).split('|')[1] || undefined, price: x.birim, quantity: x.adet })) } }] };
@@ -140,7 +140,7 @@ export async function olcumApi(req, env, p, j, SITE) {
     let v = {}; try { v = await req.json(); } catch (e) {}
     if (!a.meta_pixel || !a.meta_token) return j({ hata: 'Önce Meta Pixel kimliğini ve Conversions API anahtarını kaydedin.' }, 412);
     const kod = String(v.test_kodu || a.meta_test || '').trim(); if (!/^TEST\w{1,20}$/i.test(kod)) return j({ hata: 'Meta Olay Yöneticisi › Olayları test et ekranındaki test kodunu yazın (TEST… ile başlar).' }, 422);
-    const r = await olcumSatis(env, { no: 'TEST' + Date.now().toString(36).toUpperCase(), tarih: new Date().toISOString(), toplam: 1, kargo: 0, kalemler: [{ anahtar: 'test', ad: 'Test', adet: 1, birim: 1 }], musteri: {}, olcum: { izin: true } }, SITE, kod);
+    const r = await olcumSatis(env, { no: 'TEST' + Date.now().toString(36).toUpperCase(), tarih: new Date().toISOString(), toplam: 1, kargo: 0, kalemler: [{ anahtar: 'test', ad: 'Test', adet: 1, birim: 1 }], musteri: {}, olcum: { izin: true, ip: req.headers.get('cf-connecting-ip') || undefined, ua: req.headers.get('user-agent') || undefined } }, SITE, kod); // Meta, test olayında da müşteri bilgisi ister: paneli açan tarayıcının IP ve tarayıcı bilgisi gönderilir
     const s = (await olcumAyar(env, true)).son || {}; return j({ data: { meta: s.meta || null } });
   }
   return j({ hata: 'uç nokta bulunamadı' }, 404);
