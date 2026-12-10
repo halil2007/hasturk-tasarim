@@ -330,6 +330,10 @@
   .ata .intro li::before { content: "✓"; position: absolute; left: 4px; color: var(--g); font-weight: 700; }
   .ata .intro .btn { margin-top: auto; align-self: start; }
   .ata .rail { grid-template-columns: repeat(4, 1fr); }
+  .ata.sol .intro { background: linear-gradient(160deg, #eef3e6, #dde8cf); }
+  .ata.sol .intro small { color: var(--g); }
+  .ata.sol .intro p { color: #4f5a45; }
+  .ata.sol .intro li { border-top-color: rgba(29,107,52,.15); }
 
   /* ---------- tohumdan hasada ---------- */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
@@ -841,6 +845,31 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
     <div class="rail" id="sebzeRail"></div>
   </section>
 
+  <section class="blk wrap">
+    <div class="head">
+      <div><span class="eyb">Dikime hazır</span><h2 class="serif">Fideler</h2><p>Lahana, brokoli, marul, aromatik ve çilek fideleri; tohumla uğraşmadan doğrudan dikim için.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=fide">Tüm fideler</a>
+    </div>
+    <div class="rail" id="fideRail"></div>
+  </section>
+
+  <section class="blk wrap">
+    <div class="ata sol">
+      <div class="intro">
+        <small>Toprağı besleyin</small>
+        <h2 class="serif">Solucan gübresi</h2>
+        <p>Solucan gübresi (vermikompost), organik maddelerin toprak solucanları tarafından işlenmesiyle elde edilen organik bir toprak düzenleyicidir. Saksı, bahçe ve fide toprağına karıştırılarak kullanılır.</p>
+        <ul>
+          <li>Katı form: dikimde toprağa karıştırılır</li>
+          <li>Sıvı form: sulama suyuyla verilir</li>
+          <li>Kullanım miktarı her ürün sayfasında</li>
+        </ul>
+        <a class="btn pri" href="tohumexpress-kategori.html?k=toprak">Toprak ve gübreleri gör →</a>
+      </div>
+      <div class="rail" id="solucanRail"></div>
+    </div>
+  </section>
+
   <section class="blk wrap" id="planla">
     <div class="planner">
       <div class="head">
@@ -871,22 +900,6 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 
   <section class="blk wrap">
     <div class="head">
-      <div><span class="eyb">Dikime hazır</span><h2 class="serif">Fideler</h2><p>Lahana, brokoli, marul, aromatik ve çilek fideleri; tohumla uğraşmadan doğrudan dikim için.</p></div>
-      <a class="more" href="tohumexpress-kategori.html?k=fide">Tüm fideler</a>
-    </div>
-    <div class="rail" id="fideRail"></div>
-  </section>
-
-  <section class="blk wrap">
-    <div class="head">
-      <div><span class="eyb">Küçük alan, büyük hasat</span><h2 class="serif">Balkon ve saksı için</h2><p>Saksıda ve balkonda rahat yetişen tohumlar.</p></div>
-      <a class="more" href="tohumexpress-kategori.html?q=domates">Tümünü gör</a>
-    </div>
-    <div class="rail" id="firsatRail"></div>
-  </section>
-
-  <section class="blk wrap">
-    <div class="head">
       <div><h2 class="serif">Tohumdan hasada</h2><p>Tohumu doğru toprakla başlatın, fideyi besleyerek büyütün.</p></div>
     </div>
     <div class="steps" id="steps"></div>
@@ -894,7 +907,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 
   <section class="blk wrap">
     <div class="head">
-      <div><span class="eyb">Doğru başlangıç</span><h2 class="serif">Toprak ve gübre</h2><p>Fide, sebze ve saksı için hazır toprak karışımları; solucan gübresi ve perlit gibi toprak düzenleyiciler.</p></div>
+      <div><span class="eyb">Doğru başlangıç</span><h2 class="serif">Toprak ve gübre</h2><p>Fide, sebze ve saksı için hazır toprak karışımları; perlit ve vermikülit gibi toprak düzenleyiciler.</p></div>
       <a class="more" href="tohumexpress-kategori.html?k=toprak">Tüm topraklar ve gübreler</a>
     </div>
     <div class="rail" id="toprakRail"></div>
@@ -910,18 +923,18 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
 
   <section class="blk wrap">
     <div class="head">
-      <div><span class="eyb">Renk ve koku</span><h2 class="serif">Çiçek tohumları</h2><p>Lavanta, kadife, hercai menekşe: tarh, saksı ve balkon kenarı için.</p></div>
-      <a class="more" href="tohumexpress-kategori.html?k=cicek">Tümünü gör</a>
-    </div>
-    <div class="rail" id="cicekRail"></div>
-  </section>
-
-  <section class="blk wrap">
-    <div class="head">
       <div><span class="eyb">Balkon, teras ve bahçe</span><h2 class="serif">Bahçe yatakları ve kuleleri</h2><p>Modüler yükseltilmiş yataklar ve dikey bahçe kuleleri: küçük alanda düzenli ekim için.</p></div>
       <a class="more" href="tohumexpress-kategori.html?k=yatak">Tüm yataklar ve kuleler</a>
     </div>
     <div class="rail" id="yatakRail"></div>
+  </section>
+
+  <section class="blk wrap">
+    <div class="head">
+      <div><span class="eyb">Renk ve koku</span><h2 class="serif">Çiçek tohumları</h2><p>Lavanta, kadife, hercai menekşe: tarh, saksı ve balkon kenarı için.</p></div>
+      <a class="more" href="tohumexpress-kategori.html?k=cicek">Tümünü gör</a>
+    </div>
+    <div class="rail" id="cicekRail"></div>
   </section>
 
   <section class="blk wrap">
@@ -1507,14 +1520,14 @@ sira('aromaRail', ['arzuman-mor-reyhan-tohumu', 'arzuman-nane-tohumu', 'arzuman-
 sira('cicekRail', ['arzuman-lavanta-tohumu-100-adet', 'arzuman-kadife-tohumu', 'arzuman-hercai-menekse-tohumu', 'arzuman-portakal-nergisi-tohumu', 'arzuman-karagoz-tohumu']);
 // Tohum dışı raflar (reklamdan gelen ziyaretçi diğer ürün gruplarını da görsün; yalnız stoktaki ürünler, eksik kalırsa aynı kategoriden tamamlanır)
 sira('fideRail', ['kis-sebze-bahcesi-fide-paketi-24-fide', 'albion-cilek-fidesi-6-adet', 'brokoli-fidesi-6-adet', 'yedikule-marul-fidesi-12-adet', 'cikolata-kokulu-nane-fidesi-6-adet']);
-sira('toprakRail', ['hg-premium-fide-topragi', 'hg-bol-verimli-sebze-topragi', 'hasturk-kati-solucan-gubresi', 'hasturk-sivi-solucan-gubresi', 'tarim-perliti']);
+sira('toprakRail', ['hg-premium-fide-topragi', 'hg-bol-verimli-sebze-topragi', 'hg-tohum-cimlendirme-topragi', 'tarim-perliti', 'hg-vermikulit', 'kendi-toprak-karisimini-olustur']);
+sira('solucanRail', ['hasturk-kati-solucan-gubresi', 'hasturk-sivi-solucan-gubresi', 'kati-solucan-gubresi-20-kg', 'hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt'], 4);
 sira('yatakRail', ['moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60', 'yonca-sabit-bahce-kulesi-6-kat-24-gozlu', 'moduler-yukseltilmis-bahce-yatagi-108-litre', 'bahce-yatagi-ciceklik-140x35x30cm-140-litre', 'yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi']);
 sira('ekipmanRail', ['raco-fide-dikme-aleti', 'raco-bahce-el-kuregi', 'sgs-bahce-seti-3-parca', 'sgs-3-fonksiyonlu-sulama-tabancasi', 'uzman-2-lt-ilaclama-pompasi']);
 
 // Ata tohumları ve indirimdekiler
 const ATA = ['cifteler-biberi-ata-tohumu-50-adet', 'ayas-beyaz-bodur-domates-ata-tohumu-50-adet', 'kocas-patlicani-ata-tohumu-50-adet', 'turuncu-salkim-domates-ata-tohumu-50-adet'].filter((s) => URUN[s]);
 document.getElementById('ataRail').innerHTML = sezonSirala(ATA).slice(0, 4).map((s) => card(s, { ata: 1 })).join('');
-sira('firsatRail', ['altinvadi-cherry-domates-tohumu-5-gr', 'altinvadi-toros-sus-biberi-tohumu', 'altinvadi-marul-tohumu-yedikule-10-gr', 'altinvadi-roka-tohumu-toros-iri-yaprak', 'arzuman-cilek-tohumu-100-adet']);
 
 // Tohumdan hasada
 const ADIM = [
