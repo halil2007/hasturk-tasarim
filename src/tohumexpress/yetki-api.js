@@ -102,6 +102,7 @@ export async function yetkiApi(req, env, p, j, kim) {
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const url = String(v.url || '').trim(), ol = Array.isArray(v.events) && v.events.length ? v.events : OLAYLAR;
     if (!/^https:\/\/[^\s]+$/.test(url)) return j({ hata: 'url https ile başlamalı' }, 422);
+    if (!hedefUygun(url)) return j({ hata: 'Bu adres webhook hedefi olamaz (IP adresi, kullanıcı bilgili adres, 443 dışı port ya da mağazanın kendi alan adı).' }, 422);
     if (ol.some((x) => !OLAYLAR.includes(x))) return j({ hata: 'events şunlardan seçilmeli: ' + OLAYLAR.join(', ') }, 422);
     const L = (await env.SIPARIS.get('webhooklar', { type: 'json' })) || [];
     if (L.length >= 10) return j({ hata: 'en çok 10 webhook' }, 422);
@@ -119,14 +120,22 @@ export async function yetkiApi(req, env, p, j, kim) {
   return null;
 }
 
+// Webhook hedefi: yalnız dış alan adı (IP adresi, kullanıcı:şifre@, özel port ve mağazanın kendi alanları olmaz)
+const KENDI = /(^|\.)(tohumexpress\.com|ilaclamapompasi\.com|hasturk\.com|hasturk\.blog|workers\.dev|pages\.dev|localhost)$/i;
+export function hedefUygun(url) {
+  try { const u = new URL(url); const h = u.hostname.replace(/\.$/, '');
+    return u.protocol === 'https:' && !u.username && !u.password && (!u.port || u.port === '443') && h.includes('.') && !/^[\d.]+$/.test(h) && !h.startsWith('[') && !KENDI.test(h);
+  } catch (e) { return false; }
+}
 // Bildirim gönderimi: gövde JSON, X-Tohumexpress-Signature: sha256=<HMAC-SHA256(gövde, secret) hex>
 async function gonder(w, olay, veri) {
   const govde = JSON.stringify({ event: olay, id: rastgele(8), created_at: new Date().toISOString(), data: veri });
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(w.gizli), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const imza = hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(govde)));
+  if (!hedefUygun(w.url)) return { ok: false, status: 0 };
   for (let deneme = 0; deneme < 2; deneme++) {
     try {
-      const r = await fetch(w.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'TohumExpress-Webhook/1', 'X-Tohumexpress-Event': olay, 'X-Tohumexpress-Signature': 'sha256=' + imza }, body: govde });
+      const r = await fetch(w.url, { redirect: 'manual', signal: AbortSignal.timeout(10000), method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'TohumExpress-Webhook/1', 'X-Tohumexpress-Event': olay, 'X-Tohumexpress-Signature': 'sha256=' + imza }, body: govde });
       if (r.ok) return { ok: true, status: r.status };
       if (r.status < 500 && r.status !== 429) return { ok: false, status: r.status };
     } catch (e) { /* bir kez daha dene */ }

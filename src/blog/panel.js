@@ -1119,7 +1119,7 @@ async function soruKarar(c, tur, id, is) {
     const s = await c.db.prepare('SELECT * FROM b_soru WHERE id = ?').bind(id).first();
     if (!s) return yonlendir(geri);
     if (k === 'onay') { await c.db.prepare("UPDATE b_soru SET durum = 'onayli', neden = NULL WHERE id = ?").bind(id).run(); if (s.durum === 'bekliyor') { await kararSay(c.db, s.uye_id, true, c.A); bildir(c, 'soru', s.uye_id, { soru: s.baslik, baglanti: soruTamUrl(c, s) }); } }
-    else if (k === 'ret') { await c.db.prepare("UPDATE b_soru SET durum = 'cop' WHERE id = ?").bind(id).run(); if (s.durum === 'bekliyor') await kararSay(c.db, s.uye_id, false, c.A); }
+    else if (k === 'ret') { await c.db.prepare("UPDATE b_soru SET durum = 'cop' WHERE id = ?").bind(id).run(); if (s.durum === 'bekliyor' || s.durum === 'onayli') await kararSay(c.db, s.uye_id, false, c.A); } // yayındaki içeriğin sonradan kaldırılması da hesabı ön onaya döndürür
     else if (k === 'sil') await c.db.batch([c.db.prepare('DELETE FROM b_cevap WHERE soru_id = ?').bind(id), c.db.prepare('DELETE FROM b_soru WHERE id = ?').bind(id), c.db.prepare("DELETE FROM b_dosya WHERE tur = 'soru' AND hedef = ?").bind(id)]); // sorunun fotoğrafları da silinir
   } else {
     const a = await c.db.prepare('SELECT * FROM b_cevap WHERE id = ?').bind(id).first();
@@ -1132,7 +1132,7 @@ async function soruKarar(c, tur, id, is) {
         if (s && s.uye_id !== a.uye_id) bildir(c, 'cevap', s.uye_id, { soru: s.baslik, cevaplayan: s.cad, cevap: kirp(a.metin, 300), baglanti: soruTamUrl(c, s) + '#c' + a.id });
       }
     }
-    else if (k === 'ret') { await c.db.prepare("UPDATE b_cevap SET durum = 'cop' WHERE id = ?").bind(id).run(); if (a.durum === 'bekliyor') await kararSay(c.db, a.uye_id, false, c.A); await c.db.prepare('UPDATE b_soru SET cozum_id = NULL WHERE id = ? AND cozum_id = ?').bind(a.soru_id, id).run(); }
+    else if (k === 'ret') { await c.db.prepare("UPDATE b_cevap SET durum = 'cop' WHERE id = ?").bind(id).run(); if (a.durum === 'bekliyor' || a.durum === 'onayli') await kararSay(c.db, a.uye_id, false, c.A); await c.db.prepare('UPDATE b_soru SET cozum_id = NULL WHERE id = ? AND cozum_id = ?').bind(a.soru_id, id).run(); }
     else if (k === 'cozum' && a.durum === 'onayli') await c.db.prepare('UPDATE b_soru SET cozum_id = ? WHERE id = ?').bind(id, a.soru_id).run();
     await c.db.prepare("UPDATE b_soru SET cevap_sayisi = (SELECT COUNT(*) FROM b_cevap WHERE soru_id = ? AND durum = 'onayli'), son_ts = ? WHERE id = ?").bind(a.soru_id, now, a.soru_id).run();
   }
@@ -1216,7 +1216,7 @@ async function yorumKarar(c, id, is) {
     const m = await c.db.prepare('SELECT * FROM b_yorum WHERE id = ?').bind(i).first();
     if (!m) continue;
     if (k === 'onay') { await c.db.prepare("UPDATE b_yorum SET durum = 'onayli', neden = NULL WHERE id = ?").bind(i).run(); if (m.durum === 'bekliyor') await kararSay(c.db, m.uye_id, true, c.A); }
-    else if (k === 'spam' || k === 'cop') { await c.db.prepare('UPDATE b_yorum SET durum = ? WHERE id = ?').bind(k, i).run(); if (m.durum === 'bekliyor') await kararSay(c.db, m.uye_id, false, c.A); }
+    else if (k === 'spam' || k === 'cop') { await c.db.prepare('UPDATE b_yorum SET durum = ? WHERE id = ?').bind(k, i).run(); if (m.durum === 'bekliyor' || m.durum === 'onayli') await kararSay(c.db, m.uye_id, false, c.A); }
     else if (k === 'sil') await c.db.prepare('DELETE FROM b_yorum WHERE id = ? OR ust_id = ?').bind(i, i).run();
   }
   return yonlendir(geri + (geri.includes('?') ? '&' : '?') + 'm=' + (k === 'onay' ? 'onaylandi' : k === 'sil' ? 'silindi' : 'reddedildi'));

@@ -72,7 +72,7 @@ export async function rapor(env, url) {
     // Soru metni yerine hazır cevabın kendi kalıbı gösterilir (müşterinin yazdığı metin değil)
     en_cok_konular: havuz.slice(0, 10).map((r) => ({ soru: (havuzId().get(r.havuz) || { s: ['(eski kayıt)'] }).s[0], n: r.n })),
     konu_turleri: konu,
-    denetim: { karar: Object.fromEntries(dKarar.map((r) => [r.karar, r.n])), sorunlu_konular: dKonu.map((r) => ({ konu: r.konu, n: r.n })) },
+    denetim: { karar: Object.fromEntries(dKarar.map((r) => [r.karar, r.n])), sorunlu_konular: dKonu.filter((r) => r.n >= 3 && /^[\p{L}\p{N} ,.'-]{1,61}$/u.test(String(r.konu || '')) && !/\d{4}/.test(r.konu)).map((r) => ({ konu: r.konu, n: r.n })) /* herkese açık: yalnız en az 3 kayıtta tekrarlanan, harf/rakamdan oluşan kısa etiketler (tek bir müşterinin metni ya da işaretleme yayına çıkmaz) */ },
   });
 }
 

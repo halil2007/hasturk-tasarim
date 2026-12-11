@@ -1216,7 +1216,8 @@ export async function oyPost(c) {
   const deger = tur === 'yorum' ? 1 : Number(f.deger) === -1 ? -1 : 1;
   if (!tur || !hedef) return yonlendir(L(c));
   const tablo = { soru: ['b_soru', 'oy'], cevap: ['b_cevap', 'oy'], yorum: ['b_yorum', 'faydali'] }[tur];
-  if (await sinir(c.db, 'oy:' + c.uye.id, 60, 3600)) {
+  const hd = await c.db.prepare(`SELECT uye_id, durum FROM ${tablo[0]} WHERE id = ?`).bind(hedef).first(); // yalnız yayındaki, başkasına ait içeriğe oy verilir
+  if (hd && hd.durum === 'onayli' && hd.uye_id !== c.uye.id && (await sinir(c.db, 'oy:' + c.uye.id, 60, 3600))) {
     await c.db.prepare('INSERT INTO b_oy (tur, hedef, uye_id, deger) VALUES (?, ?, ?, ?) ON CONFLICT (tur, hedef, uye_id) DO UPDATE SET deger = excluded.deger').bind(tur, hedef, c.uye.id, deger).run();
     await c.db.prepare(`UPDATE ${tablo[0]} SET ${tablo[1]} = (SELECT COALESCE(SUM(deger), 0) FROM b_oy WHERE tur = ? AND hedef = ?) WHERE id = ?`).bind(tur, hedef, hedef).run();
   }
