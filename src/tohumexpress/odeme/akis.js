@@ -247,7 +247,7 @@ async function siparisDonus(req, env, p, ctx) {
   // "bekle": sonuç henüz belli değil (sağlayıcı onayı/sahtekârlık kontrolü sürüyor). Sipariş ödendi SAYILMAZ; sayfa 5 sn'de bir
   // kendini yeniler (her yenilemede sağlayıcıya yeniden sorulur). ~2 dk sonra hâlâ belli değilse sipariş "kontrol"e alınır;
   // bildirim, müşterinin bu sayfaya yeniden gelmesi, saatlik mutabakat ya da paneldeki sorgu işlemi tamamlar.
-  const kac = Math.min(+u.searchParams.get('b') || 0, BEKLE_AZAMI);
+  const kac = Math.min(+u.searchParams.get('b') || 0, BEKLE_AZAMI, den && den.t ? Math.floor((Date.now() - Date.parse(den.t)) / 5000) : BEKLE_AZAMI); // adres sayacı denemenin sunucudaki yaşını geçemez (?b=24 ile erken 'kontrol'e alınamaz)
   const bekleS = () => sf(`<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Sipariş numaranız <b>${no}</b>. Onay bekleniyor; bu sayfa birkaç saniyede bir kendini yeniler. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>`, { yenile: u.pathname + '?n=' + encodeURIComponent(orderId) + '&b=' + (kac + 1) });
   if (r.durum === 'bekle') {
     if (acikSiparis(o) && !odenmisIslem('siparis', o) && kac < BEKLE_AZAMI) return bekleS();
@@ -344,7 +344,7 @@ async function tahsilatDonus(req, env, p, ctx) {
   if (await hizAsildi(env, req)) return sf('<h1>Çok fazla istek</h1><p class="alt">Lütfen bir dakika sonra sayfayı yenileyin.</p>', { durum: 429 });
   const dg = await sonucDogrula(env, baglam(req), kod, { islemNo: orderId, tutar: x.tutar, govde, sorgu: u.searchParams, sakla: den.sakla || null }), S = dg.S; let r = dg.r;
   if (den.bitti === 'red' && r.durum !== 'odendi' && !odenmisIslem('tahsilat', x) && x.durum === 'bekliyor') return redS(); // K-11: red kesin değil, yine sorulur
-  const kac = Math.min(+u.searchParams.get('b') || 0, BEKLE_AZAMI);
+  const kac = Math.min(+u.searchParams.get('b') || 0, BEKLE_AZAMI, den && den.t ? Math.floor((Date.now() - Date.parse(den.t)) / 5000) : BEKLE_AZAMI); // adres sayacı denemenin sunucudaki yaşını geçemez (?b=24 ile erken 'kontrol'e alınamaz)
   const bekleS = () => sf('<h1>Ödemeniz kontrol ediliyor</h1><p class="alt">Onay bekleniyor; bu sayfa birkaç saniyede bir kendini yeniler. Kartınızdan çekim yapıldıysa tekrar ödeme yapmayın.</p>', { yenile: u.pathname + '?n=' + encodeURIComponent(orderId) + '&b=' + (kac + 1) });
   if (r.durum === 'bekle') {
     if (x.durum === 'bekliyor' && kac < BEKLE_AZAMI) return bekleS();

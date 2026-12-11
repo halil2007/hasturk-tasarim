@@ -1347,7 +1347,7 @@ function card(s, opt = {}) {
   const p = P(s); if (!p) return '';
   const ind = p.eski ? Math.round((1 - p.fiyat / p.eski) * 100) : 0;
   const badge = !p.stok ? '<span class="badge out">Tükendi</span>' : ind ? `<span class="badge">%${ind} indirim</span>` : opt.ata ? '<span class="badge atab">Ata tohumu</span>' : '';
-  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${s}">
+  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">
     <div class="im" style="${fitBg(s)}">${badge}${favBtn(s)}<img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div>
     <div class="bd"><span class="br">${esc(p.marka || 'TİGEM')}</span><h3>${esc(p.ad)}</h3>
     <div class="pr"><b>${tl(p.fiyat)}</b>${VARY[s] ? '<small style="font-weight:500;color:var(--muted);font-size:12.5px">\'den başlayan</small>' : ''}${p.eski ? `<s>${tl(p.eski)}</s>` : ''}</div>
@@ -1397,8 +1397,8 @@ function kargoHtml(top) {
 }
 function satir(s, n) {
   const p = P(s);
-  return `<div class="li"><a class="pi" href="tohumexpress-urun.html?u=${s}"><img src="${p.img}" alt=""></a><div><span class="br2">${esc(p.marka)}</span><div class="nm">${esc(p.ad)}</div><span class="up">${para(p.fiyat)} / adet</span></div>
-  <div class="rt"><span class="lt">${para(p.fiyat * n)}</span><span class="st2"><button data-s="${s}" data-d="-1">−</button><span>${n}</span><button data-s="${s}" data-d="1">+</button></span><button class="rm" data-s="${s}" data-d="0">Kaldır</button></div></div>`;
+  return `<div class="li"><a class="pi" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}"><img src="${p.img}" alt=""></a><div><span class="br2">${esc(p.marka)}</span><div class="nm">${esc(p.ad)}</div><span class="up">${para(p.fiyat)} / adet</span></div>
+  <div class="rt"><span class="lt">${para(p.fiyat * n)}</span><span class="st2"><button data-s="${esc(s)}" data-d="-1">−</button><span>${n}</span><button data-s="${esc(s)}" data-d="1">+</button></span><button class="rm" data-s="${esc(s)}" data-d="0">Kaldır</button></div></div>`;
 }
 const ONERI = ['hasturk-sivi-solucan-gubresi', 'hg-bol-verimli-sebze-topragi', 'altinvadi-cherry-domates-tohumu-5-gr', 'arzuman-lavanta-tohumu-100-adet'];
 function degis(s, d) {
@@ -1413,7 +1413,7 @@ function cekmece() {
   const top = ara(), on = sepetOneri(SEPET).filter((s) => URUN[s] && !SEPET.some((x) => x[0] === s)).slice(0, 2);
   d.querySelector('.dh small').textContent = `(${adet()} ürün)`;
   d.querySelector('.dbody').innerHTML = SEPET.length ? kargoHtml(top) + SEPET.map(([s, n]) => satir(s, n)).join('') +
-    (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${ONERI_NEDEN[s] ? esc(ONERI_NEDEN[s]) + ' · ' : ''}${para(p.fiyat)}</small></div><button data-s="${s}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
+    (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${ONERI_NEDEN[s] ? esc(ONERI_NEDEN[s]) + ' · ' : ''}${para(p.fiyat)}</small></div><button data-s="${esc(s)}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
     : '<p class="empty">Sepetiniz boş.</p>';
   d.querySelector('.df .tot b').textContent = para(top);
 }
@@ -1424,10 +1424,10 @@ function kapat() { document.body.classList.remove('dopen'); }
 const ONERI2 = ['hasturk-sivi-solucan-gubresi', 'hg-bol-verimli-sebze-topragi', 'altinvadi-cherry-domates-tohumu-5-gr', 'arzuman-lavanta-tohumu-100-adet', 'altinvadi-salatalik-tohumu-sirik-f1-5-gr', 'hg-cilek-topragi', 'arzuman-nane-tohumu'];
 function satirB(s, n) {
   const p = P(s);
-  return `<div class="row"><a class="pi" href="tohumexpress-urun.html?u=${s}"><img src="${p.img}" alt=""></a>
-  <div><span class="br2">${esc(p.marka)}</span><a class="nm" href="tohumexpress-urun.html?u=${s}">${esc(p.ad)}</a><span class="up">Birim fiyat: ${para(p.fiyat)}</span>
-  <div class="acts2"><button data-s="${s}" data-d="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> Kaldır</button></div></div>
-  <span class="st2"><button data-s="${s}" data-d="-1" aria-label="Azalt">−</button><span>${n}</span><button data-s="${s}" data-d="1" aria-label="Arttır">+</button></span>
+  return `<div class="row"><a class="pi" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}"><img src="${p.img}" alt=""></a>
+  <div><span class="br2">${esc(p.marka)}</span><a class="nm" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">${esc(p.ad)}</a><span class="up">Birim fiyat: ${para(p.fiyat)}</span>
+  <div class="acts2"><button data-s="${esc(s)}" data-d="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg> Kaldır</button></div></div>
+  <span class="st2"><button data-s="${esc(s)}" data-d="-1" aria-label="Azalt">−</button><span>${n}</span><button data-s="${esc(s)}" data-d="1" aria-label="Arttır">+</button></span>
   <span class="lt">${para(p.fiyat * n)}${n > 1 ? `<small>${n} × ${para(p.fiyat)}</small>` : ''}</span></div>`;
 }
 function sayfa() {
@@ -1442,7 +1442,7 @@ function sayfa() {
     <div class="cl"><div class="hd"><span></span><span>Ürün</span><span>Adet</span><span>Tutar</span></div>${SEPET.map(([s, n]) => satirB(s, n)).join('')}</div>
     <div class="below"><a href="tohumexpress-ana-sayfa.html">← Alışverişe devam et</a><button onclick="SEPET=[];kaydet();ciz()">Sepeti boşalt</button></div>
     <div class="near"><h3>${kalan > 0 ? 'Ücretsiz kargoya yaklaştıranlar' : 'Bunlar da işinize yarayabilir'}</h3><p>${kalan > 0 ? `${para(kalan)}'lik daha ürün eklerseniz kargo ücretsiz.` : 'Sepetinizdekilerle birlikte kullanılanlar.'}</p>
-    <div class="ng">${on.map((s) => { const p = P(s); return `<div class="nc"><img src="${p.img}" alt=""><div>${ONERI_NEDEN[s] ? `<small class="nn">${esc(ONERI_NEDEN[s])}</small>` : ''}<b>${esc(p.ad)}</b><div class="pp"><span>${para(p.fiyat)}</span><button data-s="${s}" data-d="1">+ Ekle</button></div></div></div>`; }).join('')}</div></div>
+    <div class="ng">${on.map((s) => { const p = P(s); return `<div class="nc"><img src="${p.img}" alt=""><div>${ONERI_NEDEN[s] ? `<small class="nn">${esc(ONERI_NEDEN[s])}</small>` : ''}<b>${esc(p.ad)}</b><div class="pp"><span>${para(p.fiyat)}</span><button data-s="${esc(s)}" data-d="1">+ Ekle</button></div></div></div>`; }).join('')}</div></div>
   </div>
   <aside class="sum">
     <h3>Sipariş özeti</h3>

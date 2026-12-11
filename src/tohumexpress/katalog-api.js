@@ -148,7 +148,7 @@ function alanlariUygula(c, v, BASE, slug, K) {
     if (!Array.isArray(v.variants) || !v.variants.length || v.variants.length > 100) return 'variants 1–100 öğeli dizi olmalı';
     const eski = secenekler(slug, BASE, c) || [], S = [];
     for (const x of v.variants) {
-      const d = String(x.variant_name || x.value || '').replace(/[<>`\u0000-\u001f]/g, '').trim(); if (!d) return 'her seçenekte variant_name gerekli';
+      const d = String(x.variant_name || x.value || '').replace(/[<>`"\u0000-\u001f]/g, '').trim(); if (!d) return 'her seçenekte variant_name gerekli';
       const o = eski.find((y) => y.deger === d) || {}, f = fiyatOku(x), s = stokOku(x);
       if (f.hata || s.hata) return `"${d}": ${f.hata || s.hata}`;
       const fiyat = f.fiyat ?? o.fiyat; if (!(fiyat > 0)) return `"${d}" için price gerekli`;

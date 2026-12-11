@@ -97,6 +97,16 @@ export class Canli {
       const is = this.hkKuyruk = (this.hkKuyruk || Promise.resolve()).then(() => hediyeIslem(this.env, v)).catch((e) => ({ hata: 'işlem yapılamadı' }));
       return Response.json(await is);
     }
+    if (u.pathname === '/kilit' && req.method === 'POST') { // sipariş kaydı sırası: aynı anda tek sipariş işlenir (kupon, puan, kampanya hakkı ve stok çift harcanmaz); kilit en çok 20 sn tutulur
+      const v = await req.json().catch(() => ({})), K = (this.kilit = this.kilit || { son: Promise.resolve(), acik: new Map() });
+      if (v.birak) { const f = K.acik.get(String(v.birak)); if (f) f(); return Response.json({ ok: true }); }
+      let coz; const bu = new Promise((r) => (coz = r)), once = K.son; K.son = once.then(() => bu);
+      const sira = await Promise.race([once.then(() => 1), new Promise((r) => setTimeout(() => r(0), 25000))]);
+      if (!sira) { once.then(coz); return Response.json({ yogun: true }); } // sırası gelince hemen bırakılır, kuyruk tıkanmaz
+      const jt = crypto.randomUUID(), sure = setTimeout(() => { K.acik.delete(jt); coz(); }, 20000);
+      K.acik.set(jt, () => { clearTimeout(sure); K.acik.delete(jt); coz(); });
+      return Response.json({ j: jt });
+    }
     if (u.pathname === '/sayac' && req.method === 'POST') { // sipariş numarası: DO tek iş parçacıklı, artış atomik
       const { taban } = await req.json().catch(() => ({})); let n = await this.ctx.storage.get('siparis-sayac');
       n = Math.max(+n || 0, +taban || 10500) + 1; await this.ctx.storage.put('siparis-sayac', n); return Response.json({ n });
@@ -168,6 +178,13 @@ async function hediyeIslem(env, v) {
   await env.SIPARIS.put('hediye:' + kod, JSON.stringify(h)); return { ok: true, bakiye: h.bakiye };
 }
 export async function hediyeDO(env, v) { const r = await tekDO(env).fetch('https://canli/hediye', { method: 'POST', body: JSON.stringify(v) }); return r.json(); }
+// Sipariş kilidi: { birak() } ya da null (Durable Object yanıt vermedi / çok yoğun). CANLI bağlı değilse (yerel test) kilitsiz devam
+export async function siparisKilidi(env) {
+  if (!env.CANLI) return { birak: async () => {} };
+  try { const r = await (await tekDO(env).fetch('https://canli/kilit', { method: 'POST', body: '{}' })).json(); if (!r || !r.j) return null;
+    let b = false; return { birak: async () => { if (b) return; b = true; try { await tekDO(env).fetch('https://canli/kilit', { method: 'POST', body: JSON.stringify({ birak: r.j }) }); } catch (e) {} } };
+  } catch (e) { return null; }
+}
 export async function siparisNo(env, taban) { const r = await tekDO(env).fetch('https://canli/sayac', { method: 'POST', body: JSON.stringify({ taban }) }); return (await r.json()).n; }
 export async function girisDenemesi(env, req, durum) { if (!env.CANLI) return { kilit: false }; return (await tekDO(env).fetch('https://canli/giris', { method: 'POST', body: JSON.stringify({ ag: ipAgi(req), durum }) })).json(); }
 export async function canliDurum(env) {

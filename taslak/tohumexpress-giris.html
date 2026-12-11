@@ -866,6 +866,7 @@ document.getElementById('sGo').onclick = () => { document.getElementById('sGo').
   const bekle = (btn, a) => { btn.disabled = a; };
   { const pe = String(q.get('eposta') || '').slice(0, 160), pa = String(q.get('ad') || '').slice(0, 120); if (pe) { $('u1').value = pe; $('uMail').value = pe; } if (pa) $('uAd').value = pa; } // sipariş e-postasındaki "Hesabımı oluştur" bağlantısı
   const sipNo = /^\d{1,12}$/.test(q.get('s') || '') ? q.get('s') : null;
+  if (q.get('sifirla') && q.get('dogrulandi')) { const p = document.querySelector('#f-yeni .s'); if (p) p.textContent = 'E-posta adresiniz doğrulandı. Güvenliğiniz için hesabınıza yeni bir şifre belirleyin.'; }
   if (q.get('sifirla')) sekme('yeni'); else if (q.get('uye') !== null || location.hash === '#uye') sekme('uye');
   else fetch('/api/uye/ben', { credentials: 'same-origin' }).then((r) => { if (r.ok) location.replace(don); }).catch(() => {});
   $('gForm').onsubmit = async (e) => { e.preventDefault(); hata('gHata', ''); bekle($('gGo'), true);

@@ -1210,7 +1210,7 @@ function card(s, opt = {}) {
   const p = P(s); if (!p) return '';
   const ind = p.eski ? Math.round((1 - p.fiyat / p.eski) * 100) : 0;
   const badge = !p.stok ? '<span class="badge out">Tükendi</span>' : ind ? `<span class="badge">%${ind} indirim</span>` : opt.ata ? '<span class="badge atab">Ata tohumu</span>' : '';
-  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${s}">
+  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">
     <div class="im" style="${fitBg(s)}">${badge}${favBtn(s)}<img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div>
     <div class="bd"><span class="br">${esc(p.marka || 'TİGEM')}</span><h3>${esc(p.ad)}</h3>
     <div class="pr"><b>${tl(p.fiyat)}</b>${VARY[s] ? '<small style="font-weight:500;color:var(--muted);font-size:12.5px">\'den başlayan</small>' : ''}${p.eski ? `<s>${tl(p.eski)}</s>` : ''}</div>
@@ -1261,8 +1261,8 @@ function kargoHtml(top) {
 }
 function satir(s, n) {
   const p = P(s);
-  return `<div class="li"><a class="pi" href="tohumexpress-urun.html?u=${s}"><img src="${p.img}" alt=""></a><div><span class="br2">${esc(p.marka)}</span><div class="nm">${esc(p.ad)}</div><span class="up">${para(p.fiyat)} / adet</span></div>
-  <div class="rt"><span class="lt">${para(p.fiyat * n)}</span><span class="st2"><button data-s="${s}" data-d="-1">−</button><span>${n}</span><button data-s="${s}" data-d="1">+</button></span><button class="rm" data-s="${s}" data-d="0">Kaldır</button></div></div>`;
+  return `<div class="li"><a class="pi" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}"><img src="${p.img}" alt=""></a><div><span class="br2">${esc(p.marka)}</span><div class="nm">${esc(p.ad)}</div><span class="up">${para(p.fiyat)} / adet</span></div>
+  <div class="rt"><span class="lt">${para(p.fiyat * n)}</span><span class="st2"><button data-s="${esc(s)}" data-d="-1">−</button><span>${n}</span><button data-s="${esc(s)}" data-d="1">+</button></span><button class="rm" data-s="${esc(s)}" data-d="0">Kaldır</button></div></div>`;
 }
 const ONERI = ['hasturk-sivi-solucan-gubresi', 'hg-bol-verimli-sebze-topragi', 'altinvadi-cherry-domates-tohumu-5-gr', 'arzuman-lavanta-tohumu-100-adet'];
 function degis(s, d) {
@@ -1277,7 +1277,7 @@ function cekmece() {
   const top = ara(), on = sepetOneri(SEPET).filter((s) => URUN[s] && !SEPET.some((x) => x[0] === s)).slice(0, 2);
   d.querySelector('.dh small').textContent = `(${adet()} ürün)`;
   d.querySelector('.dbody').innerHTML = SEPET.length ? kargoHtml(top) + SEPET.map(([s, n]) => satir(s, n)).join('') +
-    (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${s}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
+    (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${esc(s)}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
     : '<p class="empty">Sepetiniz boş.</p>';
   d.querySelector('.df .tot b').textContent = para(top);
 }

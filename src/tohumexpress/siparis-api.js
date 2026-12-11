@@ -18,7 +18,7 @@ import { sepetSiparis, kartBekleyen } from './sepet-terk.js';
 import { teklifIndirimi, teklifSatis } from './capraz.js';
 import { kampanyaHesapla, kampanyaKuponu, kampanyaKullan } from './kampanya.js';
 import { guvenliMetin } from './temizlik.js';
-import { siparisNo, ipAgi } from './canli.js';
+import { siparisNo, ipAgi, siparisKilidi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
 import { indirimHesapla, indirimAyir, indirimGeriAl, teslimSonrasi, musteriSiparisEkle, puanGeriAl, kazanilacakPuan } from './cuzdan.js';
 import { cariKontrol, cariSiparis, cariGeriAl } from './uygulama-ek.js';
@@ -38,12 +38,18 @@ const adresAl = (a) => ({ ad: metin(a && a.ad, 120), tel: metin(a && a.tel, 20).
 
 // Ödeme sayfasından gelen sipariş: fiyatlar sunucuda katalogdan hesaplanır
 export async function siparisKaydet(req, env, BASE, j, ctx) {
+  const T = { kilit: null };
+  try { return await siparisKaydetIc(req, env, BASE, j, ctx, T); } finally { if (T.kilit) await T.kilit.birak(); }
+}
+async function siparisKaydetIc(req, env, BASE, j, ctx, T) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   const ham = await req.text(); if (ham.length > 60000) return j({ hata: 'çok büyük' }, 413);
   let v; try { v = JSON.parse(ham); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const OD = odemeDogrula(dijitalOdemeAyar(await odemeAyar(env), (await dijitalSepet(env, Array.isArray(v.kalemler) ? v.kalemler : [])).tam), v, await uyeOturum(req, env)); // yalnız dijital sepette adres kuralı yok
   if (OD.hata) return j({ hata: OD.hata, giris: OD.giris || undefined }, OD.giris ? 401 : 422); // Ayarlar › Ödeme sayfası ve müşteri
+  // Buradan stok düşümüne kadar siparişler sırayla işlenir: aynı anda gelen siparişler aynı kuponu, puanı, kampanya hakkını ya da son stoğu ikinci kez kullanamaz
+  T.kilit = await siparisKilidi(env); if (!T.kilit) return j({ hata: 'Şu an çok yoğunuz; lütfen birkaç saniye sonra tekrar deneyin.' }, 503);
   const K = await katalogOku(env), m = v.musteri || {}, tel = String(m.tel || '').replace(/\D/g, '');
   const ham_kalemler = Array.isArray(v.kalemler) ? v.kalemler.slice(0, 100) : [];
   if (!ham_kalemler.length || metin(m.ad, 120).length < 3 || tel.length < 10) return j({ hata: 'eksik bilgi' }, 422);
@@ -99,6 +105,8 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const bedava = !tamHediye && ara <= 0 && yuvarla(ara + kargo + hdU - indirim - puanK - hTut) <= 0; // ücretsiz ürün (ör. 0 TL dijital rehber): ödeme adımı yok, sipariş hemen onaylanır
   const f = v.fatura || {}, simdi = new Date().toISOString(), kartla = !tamHediye && !bedava && v.odeme === 'kart' && (kartAcik(await posAyar(env)) || (await kartHerhangiAcik(env)));
   let cariB = null; if (!tamHediye && !bedava && v.odeme === 'cari') { const cr = await cariKontrol(env, await uyeOturum(req, env), yuvarla(ara + kargo + hdU - indirim - puanK - hTut)); if (cr.hata) return j({ hata: cr.hata }, 422); cariB = cr.b; } // Bayi: açık hesap (cari)
+  // Havale/EFT: ödemesi gelmeden stok ayrılır; aynı ağdan saatte en çok 4 ödenmemiş havale siparişi (stoğun boş siparişlerle tutulmasına karşı)
+  if (!tamHediye && !bedava && !cariB && !kartla && !(await hizSiniri(env, req, 'eft-ag', 4))) return j({ hata: 'Kısa sürede çok sayıda havale siparişi verildi. Önceki siparişlerinizin ödemesini tamamlayın ya da bizi arayın.' }, 429);
   const kayit = {
     no: n, tarih: simdi, guncelleme: simdi, durum: tamHediye || cariB || bedava ? 'yeni' : 'odeme_bekleniyor', odeme: tamHediye ? 'hediye_karti' : cariB ? 'cari' : bedava ? 'ucretsiz' : kartla ? 'kart' : 'eft', hediye_karti: hk ? { kod: hk.kod, tutar: hTut } : undefined, // kartta banka onayıyla 'yeni' olur (pos.js)
     ara_toplam: ara, kargo, indirim, hediye_paketi: OD.hediye || undefined, toplam: yuvarla(ara + kargo + hdU - indirim - puanK - hTut), para: 'TRY', kupon: ind.kuponKod || null, teklif: tkl ? tkl.kayit : null, kampanyalar: kmp.uygulanan.length ? kmp.uygulanan.map((x) => ({ id: x.id, baslik: x.baslik, tutar: x.tutar, kargo: x.kargo, kod: x.kod })) : undefined, puan_kullanilan: puanK, puan_eposta: puanK ? uye.eposta : null,
@@ -120,11 +128,12 @@ export async function siparisKaydet(req, env, BASE, j, ctx) {
   const ts = kartla ? kartBekleyen(env, kayit) : sepetSiparis(env, v.sid, eposta, kayit); if (ctx && ctx.waitUntil) ctx.waitUntil(ts); else await ts; } // terk edilen sepet kurtarıldı mı
   if (cariB) await cariSiparis(env, kayit, cariB);
   await musteriSiparisEkle(env, eposta, n);
-  if (kayit.kampanyalar) await kampanyaKullan(env, kayit, 1);
+  if (kayit.kampanyalar) { if (kmp.kisi_eposta && kmp.kisi_eposta !== String(eposta).toLowerCase()) { kayit.kmp_eposta = kmp.kisi_eposta; await env.SIPARIS.put('siparis:' + n, JSON.stringify(kayit)); } await kampanyaKullan(env, kayit, 1); }
   await depoSiparisDus(env, BASE, kayit); // çoklu depo: sevk önceliğiyle düş (stokDus'tan önce)
   await stokDus(env, kalemler.map((x) => [x.anahtar, x.adet]), BASE);
   await dijitalSiparis(env, BASE, kayit, DJ); // dijital: kod ayrımı; cari/hediye kartında hemen, diğerlerinde ödeme onayında teslim (stokDus'tan SONRA)
   await onsiparisSatis(env, n, kayit.kalemler.filter((y) => y.onsiparis).map((y) => [y.onsiparis.anahtar, y.adet]));
+  await T.kilit.birak(); // stok, kupon, puan ve kampanya hakları yazıldı; sıradaki sipariş işlenebilir
   if (!kartla) await olayYay(env, ctx, 'order.created', siparisDisa(kayit));
   if (!kartla) { const ol = olcumSatis(env, kayit, 'https://tohumexpress.com'); if (ctx && ctx.waitUntil) ctx.waitUntil(ol); else await ol; } // reklam ölçümü: satış (kartla ödemede onaylanınca, pos.js)
   if (!kartla && kayit.teklif) await teklifSatis(env, kayit); // kartla siparişler entegrasyonlara ödeme onaylanınca gider (pos.js)

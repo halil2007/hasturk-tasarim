@@ -35,14 +35,16 @@ function zengin(kalemler, BASE, K) {
 const kapsamda = (c, x) => { if (!c.indirimliDahil && x.indirimli) return false; const k = c.kapsam || {}; if (k.tur !== 'belirli') return true;
   return (k.urunler || []).includes(x.slug) || (k.kategoriler || []).some((kt) => x.kat.includes(String(kt).toLowerCase())); };
 
+const kisiEposta = (ctx) => (ctx.uye && ctx.uye.dogrulandi !== false && ep(ctx.uye.eposta)) || ep(ctx.eposta);
 // Tek kampanyanın bu sepete etkisi; uygun değilse { hata } döner
 async function etki(env, c, ctx, kupon) {
-  const t = Date.now(), e = ep(ctx.eposta), g = c.gerek || {}, l = c.limit || {}, m = c.musteri || {};
+  const t = Date.now(), e0 = ep(ctx.eposta), g = c.gerek || {}, l = c.limit || {}, m = c.musteri || {};
   if (!c.aktif) return { hata: 'Bu kampanya şu an geçerli değil.' };
   if (!tarihteMi(c, t)) return { hata: c.baslangic && Date.parse(c.baslangic) > t ? 'Bu kampanya henüz başlamadı.' : 'Bu kampanyanın süresi doldu.' };
   if (m.sadeceUye && !ctx.uye) return { hata: 'Bu kampanyadan yalnız üyeler yararlanabilir; giriş yapın.' };
   // Kişiye özel kampanyalar: yazılan e-postaya değil, giriş yapmış ve e-postası doğrulanmış üyenin e-postasına bakılır (başkasının adına kullanım ve liste sorgulama olmaz)
   const ue = ctx.uye && ctx.uye.dogrulandi !== false ? ep(ctx.uye.eposta) : '';
+  const e = kisiEposta(ctx); // kişi başı sınırlar: giriş yapmış doğrulanmış üyede üyenin e-postası, misafirde yazılan e-posta
   if ((m.tur === 'belirli' || m.tur === 'segment') && !ue) return { hata: 'Bu kampanya üyelere özeldir; e-postası doğrulanmış hesabınızla giriş yapın.' };
   if (m.tur === 'belirli' && !(m.epostalar || []).map(ep).includes(ue)) return { hata: 'Bu kampanya sizin için tanımlı değil.' };
   if (m.tur === 'segment' && !(await segmentteMi(env, m.segmentler || [], ue, ctx.BASE))) return { hata: 'Bu kampanya sizin için tanımlı değil.' };
@@ -90,7 +92,7 @@ async function etki(env, c, ctx, kupon) {
 // Sepete uygulanacak kampanyalar: { indirim, kargoBedava, uygulanan:[{id,baslik,tutar,kargo,kod}], kupon_hata, kupon_ok }
 // haric: çapraz satış teklifiyle zaten indirimli eklenen satır (kampanya indirimi ona ikinci kez uygulanmaz)
 export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta, uye, kod, haric }) {
-  const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false };
+  const L = await kampanyalar(env); const out = { indirim: 0, kargoBedava: false, uygulanan: [], kupon_hata: null, kupon_ok: false, kisi_eposta: kisiEposta({ uye, eposta }) };
   const by = uye && kalemler.length ? await bayiHesap(env, uye, zengin(kalemler, BASE, await katalogOku(env)), ara) : null; // Uygulamalar › Bayi / toptan fiyat (kategori kuralları için kalemler zenginleştirilir)
   if (by && by.hata) out.bayi_hata = by.hata;
   if (by && !by.birlesir) { if (kod) out.kupon_hata = 'Bayi fiyatıyla verilen siparişlerde kupon ve kampanya kullanılamaz.'; if (by.tutar > 0) { out.uygulanan = [by]; out.indirim = yuv(Math.min(ara, by.tutar)); } out.bayi = true; out.bayiTek = true; return out; }
@@ -117,7 +119,7 @@ export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta,
 // Sipariş kaydında kullanım sayılır; iptalde geri alınır
 export async function kampanyaKullan(env, o, yon = 1) {
   try {
-    const R = o.kampanyalar || []; if (!R.length) return; const e = ep(o.musteri && o.musteri.eposta), L = await kampanyalar(env); let d = false;
+    const R = o.kampanyalar || []; if (!R.length) return; const e = ep(o.kmp_eposta || (o.musteri && o.musteri.eposta)), L = await kampanyalar(env); let d = false;
     for (const r of R) {
       const c = L.find((x) => x.id === r.id); if (c) { c.kullanim = Math.max(0, (+c.kullanim || 0) + yon); d = true; }
       if (e) { const k = 'kmp-k:' + r.id + ':' + e, Z = (await env.SIPARIS.get(k, 'json')) || []; if (yon > 0) Z.push(Date.now()); else Z.pop(); await env.SIPARIS.put(k, JSON.stringify(Z.slice(-100)), { expirationTtl: 3 * 365 * 86400 }); }

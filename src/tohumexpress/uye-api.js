@@ -41,6 +41,8 @@ export async function uyeOturum(req, env) {
   const [e, bitis, surum, im] = p; if (+bitis < Date.now() / 1000) return null;
   if (!esit(im, await imza(env, e + '|' + bitis + '|' + surum))) return null;
   const u = await env.SIPARIS.get('uye:' + e, 'json'); if (!u || String(u.surum || 1) !== surum) return null;
+  // Hesap silinip aynı e-postayla yeniden açıldıysa, hesap kurulmadan önce verilmiş eski çerez geçmez
+  if (u.olusturma && (+bitis - SURE) * 1000 < Date.parse(u.olusturma) - 5000) return null;
   return u;
 }
 const disa = (u) => ({ ad: u.ad, eposta: u.eposta, tel: u.tel, tel_dogrulandi: !!u.tel_dogrulandi, sifresiz: !!u.sifresiz, bulten: !!u.bulten, ekim_hatirlatma: (u.ekim_hatirlatma ?? !!u.bulten) === true, adresler: u.adresler || [], fatura: u.fatura || null, favoriler: u.favoriler || [], olusturma: u.olusturma });
@@ -107,7 +109,15 @@ export async function uyeApi(req, env, p, j) {
     const q = new URL(req.url).searchParams, e = normE(q.get('e')), t = String(q.get('t') || '');
     if (!EPOSTA.test(e) || !esit(t, (await imza(env, 'dogrula|' + e)).slice(0, 32))) return new Response(null, { status: 302, headers: { Location: '/giris?dogrulama=gecersiz' } });
     const u = await env.SIPARIS.get('uye:' + e, 'json');
-    if (u && u.dogrulandi === false) { const o = await uyeOturum(req, env).catch(() => null); if (!o || o.eposta !== u.eposta) await onDogrulamaTelKaldir(env, u); u.dogrulandi = true; u.dogrulama_t = new Date().toISOString(); await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); await siparisleriBagla(env, u); await epostaOlay(env, 'hosgeldin', { ad: u.ad, eposta: u.eposta }); }
+    if (u && u.dogrulandi === false) {
+      const o = await uyeOturum(req, env).catch(() => null), yabanci = !o || o.eposta !== u.eposta;
+      // Bağlantı, hesabı açan tarayıcıdan başka yerde açıldıysa: hesabı başkası bu e-postayla açmış olabilir.
+      // Kayıtta verilen şifre ve oturumlar geçersiz olur; e-postanın sahibi yeni şifresini belirler.
+      let jeton = null;
+      if (yabanci) { await onDogrulamaTelKaldir(env, u); delete u.sifresiz; u.tuz = crypto.randomUUID(); u.sifre = await sifreOzet(hex(crypto.getRandomValues(new Uint8Array(24))), u.tuz); u.surum = (u.surum || 1) + 1; jeton = hex(crypto.getRandomValues(new Uint8Array(24))); await env.SIPARIS.put('uye-sifirla:' + jeton, e, { expirationTtl: 3600 }); }
+      u.dogrulandi = true; u.dogrulama_t = new Date().toISOString(); await env.SIPARIS.put('uye:' + e, JSON.stringify(u)); await siparisleriBagla(env, u); await epostaOlay(env, 'hosgeldin', { ad: u.ad, eposta: u.eposta });
+      if (jeton) return new Response(null, { status: 302, headers: { Location: '/giris?sifirla=' + jeton + '&dogrulandi=1' } });
+    }
     return new Response(null, { status: 302, headers: { Location: '/hesabim?dogrulandi=1' } });
   }
   if (p === '/api/uye/ayril' && req.method === 'GET') {

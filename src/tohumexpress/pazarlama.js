@@ -68,6 +68,9 @@ function popupAl(v, eski) {
   return { x };
 }
 const popupDisa = (x) => ({ ...x, ist: x.ist || { g: 0, t: 0, e: 0 } });
+// Popup istatistikleri "pop-ist:<id>" anahtarında; listede kalan eski sayılar üzerine eklenir
+async function popIstArt(env, id, o) { const k = 'pop-ist:' + id, x = (await env.SIPARIS.get(k, 'json')) || {}; x[o] = (+x[o] || 0) + 1; await env.SIPARIS.put(k, JSON.stringify(x)); }
+async function popIstEkle(env, L) { return Promise.all(L.map(async (x) => { const y = (await env.SIPARIS.get('pop-ist:' + x.id, 'json')) || {}, a = x.ist || {}; return { ...x, ist: { g: (+a.g || 0) + (+y.g || 0), t: (+a.t || 0) + (+y.t || 0), e: (+a.e || 0) + (+y.e || 0) } }; })); }
 const sayfaTuru = (yol) => yol === '/' ? 'anasayfa' : /^\/blog/.test(yol) ? 'blog' : /^\/k\//.test(yol) || katSayfasiMi(yol) ? 'kategori' : 'urun'; // temiz kategori adresleri dahil (kat-yol.js)
 // Site: GET /api/popup?yol=/&cihaz=mobil  → uygun popuplar (istatistiksiz, kuponsuz); POST /api/popup { id, olay } ; POST /api/popup/abone { id, eposta, tel, izin, sms_izin }
 export async function popupIstek(req, env, p, j) {
@@ -84,7 +87,7 @@ export async function popupIstek(req, env, p, j) {
     let v; try { v = JSON.parse((await req.text()).slice(0, 400)); } catch (e) { return j({ ok: false }, 400); }
     const o = { g: 'g', t: 't' }[v.olay], id = temiz(v.id, 30); if (!o || !id) return j({ ok: false }, 400);
     const hk = 'pop-ip:' + id + ':' + o + ':' + ipAg(req); if (await env.SIPARIS.get(hk)) return j({ ok: true }); await env.SIPARIS.put(hk, '1', { expirationTtl: 3600 });
-    const L = await popuplar(env), x = L.find((y) => y.id === id); if (x) { x.ist = x.ist || { g: 0, t: 0, e: 0 }; x.ist[o] = (+x.ist[o] || 0) + 1; await env.SIPARIS.put('popuplar', JSON.stringify(L)); }
+    if ((await popuplar(env)).some((y) => y.id === id)) await popIstArt(env, id, o); // sayaç ayrı anahtarda: ziyaretçi isteği panel ayar listesini yeniden yazmaz
     return j({ ok: true });
   }
   if (p === '/api/popup/abone' && req.method === 'POST') {
@@ -97,7 +100,7 @@ export async function popupIstek(req, env, p, j) {
     const k = 'abone:' + e; if (!(await env.SIPARIS.get(k)) && !(await env.SIPARIS.get('abone-ret:' + e))) await env.SIPARIS.put(k, JSON.stringify({ eposta: e, t: new Date().toISOString(), kaynak: 'popup:' + x.id, ip_ag: ipAg(req), onay: 'Kampanya, indirim ve yeni ürünler hakkında ticari elektronik ileti almayı kabul etti (popup)' }));
     const tel = String(v.tel || '').replace(/\D/g, '').slice(-10);
     if (x.telefon && tel.length === 10 && /^5/.test(tel) && v.sms_izin === true) await env.SIPARIS.put('abone-sms:' + tel, JSON.stringify({ tel, eposta: e, t: new Date().toISOString(), kaynak: 'popup:' + x.id, ip_ag: ipAg(req), onay: 'Kampanya ve indirimler hakkında SMS almayı kabul etti (popup)' }));
-    x.ist = x.ist || { g: 0, t: 0, e: 0 }; x.ist.e = (+x.ist.e || 0) + 1; await env.SIPARIS.put('popuplar', JSON.stringify(L));
+    await popIstArt(env, x.id, 'e');
     return j({ ok: true, kupon: x.kupon || null, mesaj: x.tesekkur || 'Teşekkürler! Kaydınız alındı.' });
   }
   return null;
@@ -245,7 +248,7 @@ export async function pazarlamaApi(req, env, p, j, BASE, ctx) {
   if (!/^\/(marketing|popups)(\/|$)/.test(p)) return null;
   let v = {}; if (['POST', 'PATCH'].includes(req.method)) { try { v = await req.json(); } catch (e) { v = {}; } }
   // ---- popuplar
-  if (p === '/popups' && req.method === 'GET') return j({ data: (await popuplar(env)).map(popupDisa) });
+  if (p === '/popups' && req.method === 'GET') return j({ data: (await popIstEkle(env, await popuplar(env))).map(popupDisa) });
   if (p === '/popups' && req.method === 'POST') { const r = popupAl(v); if (r.hata) return j({ hata: r.hata }, 422); const L = await popuplar(env); r.x.id = kimlik('P'); r.x.olusturma = new Date().toISOString(); r.x.ist = { g: 0, t: 0, e: 0 }; L.push(r.x); await env.SIPARIS.put('popuplar', JSON.stringify(L.slice(-50))); return j({ data: popupDisa(r.x) }, 201); }
   let m = p.match(/^\/popups\/([\w-]{2,30})$/);
   if (m) { const L = await popuplar(env), i = L.findIndex((x) => x.id === m[1]); if (i < 0) return j({ hata: 'Popup bulunamadı.' }, 404);
@@ -291,7 +294,7 @@ export async function pazarlamaApi(req, env, p, j, BASE, ctx) {
   // ---- özet
   if (p === '/marketing/summary' && req.method === 'GET') {
     const gun = Math.max(7, Math.min(365, parseInt(new URL(req.url).searchParams.get('gun'), 10) || 30)), bas = Date.now() - gun * 864e5;
-    const L = await pzKampanyalar(env), P = await popuplar(env), wb = await oku(env, 'pz-wb-say', { g: 0 });
+    const L = await pzKampanyalar(env), P = await popIstEkle(env, await popuplar(env)), wb = await oku(env, 'pz-wb-say', { g: 0 });
     let abone = 0, c; do { const r = await env.SIPARIS.list({ prefix: 'abone:', cursor: c }); abone += r.keys.length; c = r.list_complete ? null : r.cursor; } while (c);
     let smsAbone = 0; c = undefined; do { const r = await env.SIPARIS.list({ prefix: 'abone-sms:', cursor: c }); smsAbone += r.keys.length; c = r.list_complete ? null : r.cursor; } while (c);
     const donem = L.filter((x) => x.gonderim && Date.parse(x.gonderim.bas) >= bas);

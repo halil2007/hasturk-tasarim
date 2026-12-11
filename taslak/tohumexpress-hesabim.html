@@ -1324,7 +1324,7 @@ function card(s, opt = {}) {
   const p = P(s); if (!p) return '';
   const ind = p.eski ? Math.round((1 - p.fiyat / p.eski) * 100) : 0;
   const badge = !p.stok ? '<span class="badge out">Tükendi</span>' : ind ? `<span class="badge">%${ind} indirim</span>` : opt.ata ? '<span class="badge atab">Ata tohumu</span>' : '';
-  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${s}">
+  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">
     <div class="im" style="${fitBg(s)}">${badge}${favBtn(s)}<img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div>
     <div class="bd"><span class="br">${esc(p.marka || 'TİGEM')}</span><h3>${esc(p.ad)}</h3>
     <div class="pr"><b>${tl(p.fiyat)}</b>${VARY[s] ? '<small style="font-weight:500;color:var(--muted);font-size:12.5px">\'den başlayan</small>' : ''}${p.eski ? `<s>${tl(p.eski)}</s>` : ''}</div>
@@ -1374,7 +1374,7 @@ const SIPS = [
 const tutar = (o) => { const a = o.k.reduce((t, [s, n]) => t + URUN[s][2] * n, 0); return a + (a < 975 ? 110 : 0); };
 const DL = { kar: 'Kargoda', tes: 'Teslim edildi', haz: 'Hazırlanıyor', yeni: 'Sipariş alındı' };
 const $ = (s) => document.querySelector(s);
-const yild = (s, i) => `<div class="qs" data-s="${s}">${[1, 2, 3, 4, 5].map((y) => `<button data-y="${y}" aria-label="${y} yıldız">★</button>`).join('')}</div>`;
+const yild = (s, i) => `<div class="qs" data-s="${esc(s)}">${[1, 2, 3, 4, 5].map((y) => `<button data-y="${y}" aria-label="${y} yıldız">★</button>`).join('')}</div>`;
 // Yorum bekleyenler: teslim edilen siparişlerdeki, henüz yorum yazılmamış ürünler
 const YAZILAN = [['altinvadi-koy-tipi-domates-tohumu-5-gr', 5, 'Tohumların neredeyse hepsi çimlendi, fideler çok sağlıklı.', '8 Kasım 2026', 'Yayında'], ['hasturk-sivi-solucan-gubresi', 5, 'Balkondaki domateslerde farkı gördüm, kokusu da yok.', '8 Kasım 2026', 'Onay bekliyor']].filter(([s]) => URUN[s]);
 const BEK = [...new Set(SIPS.filter((o) => o.d === 'tes').flatMap((o) => o.k.map(([s]) => s)))].filter((s) => !YAZILAN.some((y) => y[0] === s)).slice(0, 6);

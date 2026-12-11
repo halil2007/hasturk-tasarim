@@ -1251,7 +1251,7 @@ function card(s, opt = {}) {
   const p = P(s); if (!p) return '';
   const ind = p.eski ? Math.round((1 - p.fiyat / p.eski) * 100) : 0;
   const badge = !p.stok ? '<span class="badge out">Tükendi</span>' : ind ? `<span class="badge">%${ind} indirim</span>` : opt.ata ? '<span class="badge atab">Ata tohumu</span>' : '';
-  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${s}">
+  return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">
     <div class="im" style="${fitBg(s)}">${badge}${favBtn(s)}<img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div>
     <div class="bd"><span class="br">${esc(p.marka || 'TİGEM')}</span><h3>${esc(p.ad)}</h3>
     <div class="pr"><b>${tl(p.fiyat)}</b>${VARY[s] ? '<small style="font-weight:500;color:var(--muted);font-size:12.5px">\'den başlayan</small>' : ''}${p.eski ? `<s>${tl(p.eski)}</s>` : ''}</div>
@@ -1314,7 +1314,7 @@ const ADIM = [
   ['hg-bol-verimli-sebze-topragi', 'Fideyi dikin', 'Fideler büyüyünce sebze yetiştirme toprağıyla saksıya ya da yatağa alınır.'],
   ['hasturk-sivi-solucan-gubresi', 'Düzenli besleyin', 'Sıvı solucan gübresi sulama suyuyla verilir; büyüme döneminde bitkiyi destekler.'],
 ];
-document.getElementById('steps').innerHTML = ADIM.map(([s, h, t]) => { const p = P(s); return p ? `<a class="step" href="tohumexpress-urun.html?u=${s}"><div class="im"><img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div><div><small></small><h3>${h}</h3><p>${t}</p><div class="pr"><b>${tl(p.fiyat)}</b> · ${esc(p.ad)}</div></div></a>` : ''; }).join('');
+document.getElementById('steps').innerHTML = ADIM.map(([s, h, t]) => { const p = P(s); return p ? `<a class="step" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}"><div class="im"><img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div><div><small></small><h3>${h}</h3><p>${t}</p><div class="pr"><b>${tl(p.fiyat)}</b> · ${esc(p.ad)}</div></div></a>` : ''; }).join('');
 
 // Bu ay ne ekilir?
 const simdi = new Date().getMonth() + 1;
