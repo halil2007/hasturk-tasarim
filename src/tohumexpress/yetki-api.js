@@ -90,25 +90,29 @@ export async function yetkiApi(req, env, p, j, kim) {
   if (mk && req.method === 'DELETE') {
     const L = await anahtarlar(env, true), k = L.find((x) => x.id === mk[1]); if (!k) return j({ hata: 'anahtar bulunamadı' }, 404);
     k.iptal = true; k.iptal_tarihi = new Date().toISOString(); await env.SIPARIS.put('anahtarlar', JSON.stringify(L)); ONBELLEK.t = 0;
+    { const W = (await env.SIPARIS.get('webhooklar', { type: 'json' })) || []; let d = false; for (const w of W) if (w.anahtar === k.id && w.aktif) { w.aktif = false; d = true; } if (d) await env.SIPARIS.put('webhooklar', JSON.stringify(W)); } // anahtarla kurulan webhook'lar da durur
     return j({ data: { id: k.id, revoked: true } });
   }
   // Webhook'lar
-  if (p === '/webhooks' && req.method === 'GET') return j({ data: ((await env.SIPARIS.get('webhooklar', { type: 'json' })) || []).map(({ gizli, ...x }) => ({ ...x, secret: gizli.slice(0, 6) + '…' })), events: OLAYLAR });
+  // Webhook sipariş kaydının tamamını (müşteri bilgileri dahil) gönderir: kurmak için orders:read de gerekir. Ek anahtar yalnız kendi kurduğu webhook'ları görür/siler.
+  const kendi = (w) => !kim || kim.ana || (w.anahtar && w.anahtar === kim.id);
+  if (p === '/webhooks' && req.method === 'GET') return j({ data: ((await env.SIPARIS.get('webhooklar', { type: 'json' })) || []).filter(kendi).map(({ gizli, ...x }) => ({ ...x, secret: gizli.slice(0, 6) + '…' })), events: OLAYLAR });
   if (p === '/webhooks' && req.method === 'POST') {
+    if (kim && !kim.ana && !(kim.izinler || []).includes('orders:read')) return j({ hata: 'Webhook sipariş bilgilerini gönderir; bu anahtara orders:read izni de verilmeli.' }, 403);
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const url = String(v.url || '').trim(), ol = Array.isArray(v.events) && v.events.length ? v.events : OLAYLAR;
     if (!/^https:\/\/[^\s]+$/.test(url)) return j({ hata: 'url https ile başlamalı' }, 422);
     if (ol.some((x) => !OLAYLAR.includes(x))) return j({ hata: 'events şunlardan seçilmeli: ' + OLAYLAR.join(', ') }, 422);
     const L = (await env.SIPARIS.get('webhooklar', { type: 'json' })) || [];
     if (L.length >= 10) return j({ hata: 'en çok 10 webhook' }, 422);
-    const w = { id: rastgele(6), ad: String(v.name || 'Webhook').slice(0, 60), url, olaylar: ol, gizli: 'whsec_' + rastgele(20), olusturma: new Date().toISOString(), aktif: true };
+    const w = { id: rastgele(6), ad: String(v.name || 'Webhook').slice(0, 60), url, olaylar: ol, gizli: 'whsec_' + rastgele(20), olusturma: new Date().toISOString(), aktif: true, anahtar: kim && !kim.ana ? kim.id : null };
     L.push(w); await env.SIPARIS.put('webhooklar', JSON.stringify(L));
     return j({ data: { id: w.id, name: w.ad, url, events: ol, secret: w.gizli }, uyari: 'İmza anahtarı (secret) yalnız bu yanıtta tam gösterilir.' }, 201);
   }
   const mw = p.match(/^\/webhooks\/([0-9a-f]+)(\/test)?$/);
   if (mw) {
     const L = (await env.SIPARIS.get('webhooklar', { type: 'json' })) || [], w = L.find((x) => x.id === mw[1]);
-    if (!w) return j({ hata: 'webhook bulunamadı' }, 404);
+    if (!w || !kendi(w)) return j({ hata: 'webhook bulunamadı' }, 404);
     if (mw[2] && req.method === 'POST') { const r = await gonder(w, 'test', { message: 'Tohum Express webhook testi' }); return j({ data: { delivered: r.ok, status: r.status } }); }
     if (req.method === 'DELETE') { await env.SIPARIS.put('webhooklar', JSON.stringify(L.filter((x) => x.id !== w.id))); return j({ data: { id: w.id, deleted: true } }); }
   }
@@ -132,8 +136,9 @@ async function gonder(w, olay, veri) {
 
 export async function olayYay(env, ctx, olay, veri) {
   if (!env || !env.SIPARIS) return;
-  const L = ((await env.SIPARIS.get('webhooklar', { type: 'json' })) || []).filter((w) => w.aktif && w.olaylar.includes(olay));
+  let L = ((await env.SIPARIS.get('webhooklar', { type: 'json' })) || []).filter((w) => w.aktif && w.olaylar.includes(olay));
   if (!L.length) return;
+  if (L.some((w) => w.anahtar)) { const A = await anahtarlar(env, true); L = L.filter((w) => !w.anahtar || A.some((a) => a.id === w.anahtar && !a.iptal && (a.izinler || []).includes('orders:read'))); } // kuran anahtar iptal edildiyse ya da izni kalmadıysa gönderilmez
   const is = Promise.all(L.map((w) => gonder(w, olay, veri).catch(() => null)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
 }
