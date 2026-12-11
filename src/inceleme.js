@@ -18,6 +18,23 @@ async function hash(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(s)));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
+// Yanlış şifre denemeleri: IP başına 15 dakikada 10, toplamda 15 dakikada 60 (blog panel girişiyle aynı tablo, b_deneme). Tablo yoksa sınır uygulanmaz.
+async function denemeKilit(env, req) {
+  try { const ip = String(req.headers.get('CF-Connecting-IP') || 'x').slice(0, 45), n = Date.now();
+    for (const [k, m] of [['akp:' + ip, 10], ['akp:genel', 60]]) { const r = await env.DB.prepare('SELECT n, ts FROM b_deneme WHERE k = ?').bind(k).first(); if (r && n - r.ts < 900000 && r.n >= m) return true; }
+  } catch (e) {} return false;
+}
+async function denemeYaz(env, req) {
+  try { const ip = String(req.headers.get('CF-Connecting-IP') || 'x').slice(0, 45), n = Date.now();
+    for (const k of ['akp:' + ip, 'akp:genel']) { const r = await env.DB.prepare('SELECT n, ts FROM b_deneme WHERE k = ?').bind(k).first();
+      if (r && n - r.ts < 900000) await env.DB.prepare('UPDATE b_deneme SET n = n + 1 WHERE k = ?').bind(k).run(); else await env.DB.prepare('INSERT OR REPLACE INTO b_deneme (k, n, ts) VALUES (?, 1, ?)').bind(k, n).run(); }
+  } catch (e) {}
+}
+async function girisDenetle(env, req, k) {
+  if (await denemeKilit(env, req)) return json({ ok: false, why: 'sinir' }, 429);
+  if (await yetkili(env, k)) return null;
+  await denemeYaz(env, req); await new Promise((r) => setTimeout(r, 1500)); return json({ ok: false, why: 'sifre' }, 403);
+}
 async function yetkili(env, k) {
   const anahtar = String(env.AK_PANEL_KEY || '');
   if (anahtar.length < 8 || typeof k !== 'string' || !k || k.length > 200) return false;
@@ -63,7 +80,7 @@ export async function rapor(env, url) {
 export async function veri(req, env) {
   let b; try { b = await req.json(); } catch { return json({ ok: false }, 400); }
   // Yanlış şifrede kısa bekleme: deneme-yanılmayı yavaşlatır
-  if (!(await yetkili(env, b.k))) { await new Promise((r) => setTimeout(r, 1500)); return json({ ok: false, why: 'sifre' }, 403); }
+  { const h = await girisDenetle(env, req, b.k); if (h) return h; }
   if (!env.DB) return json({ ok: false, why: 'db' });
   return json(await veriIc(env));
 }
@@ -106,7 +123,7 @@ export async function veriIc(env) {
 export async function karar(req, env) {
   let b; try { b = await req.json(); } catch { return json({ ok: false }, 400); }
   // Yanlış şifrede kısa bekleme: deneme-yanılmayı yavaşlatır
-  if (!(await yetkili(env, b.k))) { await new Promise((r) => setTimeout(r, 1500)); return json({ ok: false, why: 'sifre' }, 403); }
+  { const h = await girisDenetle(env, req, b.k); if (h) return h; }
   const r = await kararIc(env, b);
   return json(r, r.ok ? 200 : r.status || 400);
 }
@@ -139,7 +156,7 @@ export async function kararIc(env, b) {
 // Elle denetim (inceleme sayfasından, şifreyle): son 7 günün değerlendirilmemiş cevapları; en çok 40 soru (maliyet sınırı)
 export async function denetimElle(req, env, key) {
   let b; try { b = await req.json(); } catch { return json({ ok: false }, 400); }
-  if (!(await yetkili(env, b.k))) { await new Promise((r) => setTimeout(r, 1500)); return json({ ok: false, why: 'sifre' }, 403); }
+  { const h = await girisDenetle(env, req, b.k); if (h) return h; }
   const azami = Math.min(40, Math.max(1, parseInt(b.azami, 10) || 40));
   return json(await denetle(env, key, { azami, zorla: true }));
 }

@@ -981,6 +981,7 @@ async function yaziKaydet(c) {
   if (id && !eski) return yonlendir(P(c, '/yazilar?m=hata'));
   let durum = ['taslak', 'inceleme', 'zamanli', 'yayinda', 'cop'].includes(f.durum) ? f.durum : 'taslak';
   if (['zamanli', 'yayinda'].includes(durum) && !yetkili(c.uye, 'yayinla')) durum = 'inceleme';
+  if (durum === 'cop' && !yetkili(c.uye, 'yayinla')) durum = eski && eski.durum === 'cop' ? 'cop' : 'inceleme'; // çöpe atmak yaziSil gibi editör yetkisi ister
   const baslik = String(f.baslik || '').replace(/\s+/g, ' ').trim().slice(0, 140);
   if (!baslik) return yonlendir(P(c, id ? '/yazi/' + id : '/yazi/yeni') + '?m=hata');
   const slug = slugYap(f.slug || baslik);
@@ -1119,7 +1120,7 @@ async function soruKarar(c, tur, id, is) {
     if (!s) return yonlendir(geri);
     if (k === 'onay') { await c.db.prepare("UPDATE b_soru SET durum = 'onayli', neden = NULL WHERE id = ?").bind(id).run(); if (s.durum === 'bekliyor') { await kararSay(c.db, s.uye_id, true, c.A); bildir(c, 'soru', s.uye_id, { soru: s.baslik, baglanti: soruTamUrl(c, s) }); } }
     else if (k === 'ret') { await c.db.prepare("UPDATE b_soru SET durum = 'cop' WHERE id = ?").bind(id).run(); if (s.durum === 'bekliyor') await kararSay(c.db, s.uye_id, false, c.A); }
-    else if (k === 'sil') await c.db.batch([c.db.prepare('DELETE FROM b_cevap WHERE soru_id = ?').bind(id), c.db.prepare('DELETE FROM b_soru WHERE id = ?').bind(id)]);
+    else if (k === 'sil') await c.db.batch([c.db.prepare('DELETE FROM b_cevap WHERE soru_id = ?').bind(id), c.db.prepare('DELETE FROM b_soru WHERE id = ?').bind(id), c.db.prepare("DELETE FROM b_dosya WHERE tur = 'soru' AND hedef = ?").bind(id)]); // sorunun fotoğrafları da silinir
   } else {
     const a = await c.db.prepare('SELECT * FROM b_cevap WHERE id = ?').bind(id).first();
     if (!a) return yonlendir(geri);

@@ -255,5 +255,7 @@ export default {
   async scheduled(event, env, ctx) {
     const ad = aiKeyName(env);
     ctx.waitUntil(akDenetle(env, ad ? String(env[ad]).trim() : '').catch(() => {}));
+    // İstek metniyle anahtarlanan blog sayaçları (bot yolları, arama, ?k) 120 günden eskiyse silinir; tablo sınırsız büyümez
+    if (env.DB) ctx.waitUntil(env.DB.prepare("DELETE FROM b_istat WHERE k IN ('bot_s', 'bot_h', 'arama', 'tik_k') AND d < ?").bind(new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10)).run().catch(() => {}));
   },
 };

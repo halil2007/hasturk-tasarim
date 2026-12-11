@@ -1183,7 +1183,7 @@ export async function soruPost(c) {
   const d = paylasimDurumu(c.uye, baslik + ' ' + metin_, c.A);
   const now = Date.now();
   const dosyalar = ((f._dosya && f._dosya.foto) || []).slice(0, SORU_FOTO_MAX);
-  if (dosyalar.length && !(await sinir(c.db, 'foto:' + c.uye.id, 30, 86400))) return soruSorSayfa(c, 'Bugün için fotoğraf yükleme sınırına ulaştınız; soruyu fotoğrafsız gönderebilirsiniz.', f);
+  if (dosyalar.length && !(await sinir(c.db, 'foto:' + c.uye.id, Math.floor(30 / dosyalar.length), 86400))) return soruSorSayfa(c, 'Bugün için fotoğraf yükleme sınırına ulaştınız; soruyu fotoğrafsız gönderebilirsiniz.', f);
   const r = await c.db.prepare('INSERT INTO b_soru (slug, baslik, metin, uye_id, kategori_id, durum, neden, ts, son_ts) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(slugYap(baslik), baslik, metin_, c.uye.id, kat ? kat.id : null, d.durum, d.neden || null, now, now).run();
   let fotoHata = '';
   for (const dosya of dosyalar) { const k = await fotoKaydet(c.db, { dosya, uye_id: c.uye.id, tur: 'soru', hedef: r.meta.last_row_id }); if (k.hata) fotoHata = k.hata; }
