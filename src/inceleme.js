@@ -18,22 +18,20 @@ async function hash(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(s)));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
-// Yanlış şifre denemeleri: IP başına 15 dakikada 10, toplamda 15 dakikada 60 (blog panel girişiyle aynı tablo, b_deneme). Tablo yoksa sınır uygulanmaz.
-async function denemeKilit(env, req) {
-  try { const ip = String(req.headers.get('CF-Connecting-IP') || 'x').slice(0, 45), n = Date.now();
-    for (const [k, m] of [['akp:' + ip, 10], ['akp:genel', 60]]) { const r = await env.DB.prepare('SELECT n, ts FROM b_deneme WHERE k = ?').bind(k).first(); if (r && n - r.ts < 900000 && r.n >= m) return true; }
-  } catch (e) {} return false;
-}
-async function denemeYaz(env, req) {
-  try { const ip = String(req.headers.get('CF-Connecting-IP') || 'x').slice(0, 45), n = Date.now();
-    for (const k of ['akp:' + ip, 'akp:genel']) { const r = await env.DB.prepare('SELECT n, ts FROM b_deneme WHERE k = ?').bind(k).first();
-      if (r && n - r.ts < 900000) await env.DB.prepare('UPDATE b_deneme SET n = n + 1 WHERE k = ?').bind(k).run(); else await env.DB.prepare('INSERT OR REPLACE INTO b_deneme (k, n, ts) VALUES (?, 1, ?)').bind(k, n).run(); }
-  } catch (e) {}
+// Şifre denemeleri: IP başına 15 dakikada 10. Deneme şifre karşılaştırmasından ÖNCE tek bir atomik yazımla sayılır
+// (eşzamanlı istekler sınırı aşamaz); doğru şifre sayılan denemeyi geri verir. Genel (tüm IP'ler) sayaç yok:
+// başkasının yanlış denemeleri yöneticinin girişini kilitleyemez. Tablo yoksa sınır uygulanmaz.
+async function denemeAl(env, req) {
+  try { const k = 'akp:' + String(req.headers.get('CF-Connecting-IP') || 'x').slice(0, 45), n = Date.now();
+    const r = await env.DB.prepare('INSERT INTO b_deneme (k, n, ts) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN ? - ts >= 900000 THEN 1 ELSE n + 1 END, ts = CASE WHEN ? - ts >= 900000 THEN ? ELSE ts END RETURNING n').bind(k, n, n, n, n).first();
+    return { k, n: r ? r.n : 0 };
+  } catch (e) { return null; }
 }
 async function girisDenetle(env, req, k) {
-  if (await denemeKilit(env, req)) return json({ ok: false, why: 'sinir' }, 429);
-  if (await yetkili(env, k)) return null;
-  await denemeYaz(env, req); await new Promise((r) => setTimeout(r, 1500)); return json({ ok: false, why: 'sifre' }, 403);
+  const d = await denemeAl(env, req);
+  if (d && d.n > 10) return json({ ok: false, why: 'sinir' }, 429);
+  if (await yetkili(env, k)) { if (d) { try { await env.DB.prepare('UPDATE b_deneme SET n = MAX(n - 1, 0) WHERE k = ?').bind(d.k).run(); } catch (e) {} } return null; }
+  await new Promise((r) => setTimeout(r, 1500)); return json({ ok: false, why: 'sifre' }, 403);
 }
 async function yetkili(env, k) {
   const anahtar = String(env.AK_PANEL_KEY || '');

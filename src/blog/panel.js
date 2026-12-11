@@ -979,6 +979,8 @@ async function yaziKaydet(c) {
   const id = +f.id || 0;
   const eski = id ? await c.db.prepare('SELECT * FROM b_yazi WHERE id = ?').bind(id).first() : null;
   if (id && !eski) return yonlendir(P(c, '/yazilar?m=hata'));
+  // Yayındaki, zamanlanmış ya da çöpteki yazıyı değiştirmek (yayından kaldırmak, yeniden adlandırmak) yayınlama yetkisi ister; yazar yalnız taslak ve incelemedeki yazıları düzenler
+  if (eski && ['yayinda', 'zamanli', 'cop'].includes(eski.durum) && !yetkili(c.uye, 'yayinla')) return yonlendir(P(c, '/yazi/' + id) + '?m=yetki');
   let durum = ['taslak', 'inceleme', 'zamanli', 'yayinda', 'cop'].includes(f.durum) ? f.durum : 'taslak';
   if (['zamanli', 'yayinda'].includes(durum) && !yetkili(c.uye, 'yayinla')) durum = 'inceleme';
   if (durum === 'cop' && !yetkili(c.uye, 'yayinla')) durum = eski && eski.durum === 'cop' ? 'cop' : 'inceleme'; // çöpe atmak yaziSil gibi editör yetkisi ister
