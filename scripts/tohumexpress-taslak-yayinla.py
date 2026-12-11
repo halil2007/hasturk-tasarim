@@ -397,7 +397,7 @@ SRC = os.path.join(KOK, 'src', 'tohumexpress')
 
 # Ana kategori sayfalarının sunucuda yazılan başlığı ve açıklaması (arama motorları için; önceden hepsi aynıydı)
 KAT_BASLIK = {
-    'fide': 'Fide Çeşitleri: Sebze, Çilek, Yeşillik ve Aromatik Fideler', 'sebze': 'Sebze Tohumları: Domates, Biber, Salatalık ve Fazlası',
+    'fide': 'Fide Çeşitleri: Sebze, Çiçek, Çilek ve Aromatik Fideler', 'sebze': 'Sebze Tohumları: Domates, Biber, Salatalık ve Fazlası',
     'ata': 'Ata Tohumları: Yerli ve Yerel Sebze Tohumları', 'aroma': 'Aromatik ve Yeşillik Tohumları: Nane, Fesleğen, Roka',
     'cicek': 'Çiçek Tohumları: Balkon ve Bahçe Çiçekleri', 'cim': 'Çim ve Yonca Tohumu: Gölge, Güneş ve Spor Karışımları',
     'meyve': 'Meyve Tohumu ve Çilek Tohumu', 'set': 'Aylık Sebze Tohumu Setleri', 'toprak': 'Toprak Çeşitleri: Fide, Sebze, Çiçek ve Özel Bitki Toprakları',
