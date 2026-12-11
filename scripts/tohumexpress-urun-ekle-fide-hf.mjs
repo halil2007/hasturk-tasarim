@@ -29,7 +29,7 @@ export async function kayit(u, K0 = {}) {
   const K = JSON.parse(JSON.stringify(K0));
   const G = galeri(u);
   const GOVDE = {
-    name: u.AD, slug: u.S, brand: u.MARKA, active: true, tax_rate: 20, category: u.KAT, subcategories: u.ALT,
+    name: u.AD, slug: u.S, brand: u.MARKA, active: true, tax_rate: 1, category: u.KAT, subcategories: u.ALT,
     description: u.aciklama, meta_title: u.metab, meta_description: u.meta,
     images: G.map((g) => 'https://tohumexpress.com/g/' + g + '/image_1080.webp'),
     price: u.F, list_price: null, quantity: u.STOK ?? 50, sku: u.SKU, barcode: u.BARKOD,

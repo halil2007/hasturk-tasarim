@@ -53,7 +53,7 @@ for s, C in YENI.items():
     assert 140 <= len(C['meta']) <= 160, (s, len(C['meta']))
     assert not re.search(r'\bHG\b', C['metab'] + ' ' + C['meta']), s
     assert C['aktif'] is True and C['stok'] == 50 and C['fiyat'] > 0 and C['eski'] is None, s
-    assert C['kategori'] == 'fide' and C['kdv'] == 20 and C['marka'] == 'HG Fide' and C.get('alt'), s
+    assert C['kategori'] == 'fide' and C['kdv'] == 1 and C['marka'] == 'HG Fide' and C.get('alt'), s
     assert re.fullmatch(r'HF-00(4[6-9]|5\d|60)', C['sku']) and 'hasturkgubre.com.tr' not in C['aciklama'], s
     assert re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}', C['id']), s
     if C.get('sku'): SKU.append(C['sku'])
