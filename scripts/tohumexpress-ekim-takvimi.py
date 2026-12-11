@@ -72,7 +72,7 @@ TUR = {
    hasat='Çeşide göre 55–90 gün',
    aylar=[{'t': [2, 3, 4], 'not': 'ilkbahar ekimi; şubatta örtü altında'}, {'t': [8, 9, 10], 'not': 'sonbahar ekimi'},
           {'d': [3, 4], 'not': 'ilkbahar dikimi'}, {'d': [9, 10], 'not': 'sonbahar dikimi; sıcak ve uzun günlerde çiçeğe kalkar'}],
-   a=['Marul Tohumu'], r='marul|hindiba', f='marul|hindiba', l=alt('sebze', 'Marul Tohumu'), fl=alt('fide', 'Yeşillik ve Aromatik Fideler')),
+   a=['Marul Tohumu'], r='marul|hindiba', f='marul|hindiba|saksilik-kislik', l=alt('sebze', 'Marul Tohumu'), fl=alt('fide', 'Yeşillik ve Aromatik Fideler')),
  'ispanak': dict(ad='Ispanak', g=S, grup='serin iklim', yontem='doğrudan', derinlik='1–3 cm (hafif toprakta daha derin)',
    cimlenme='5–10 gün', hasat='Tohum ekiminden 35–50 gün sonra',
    aylar=[{'t': [9, 10], 'not': 'sonbahar ekimi'}, {'t': [2, 3], 'not': 'erken ilkbahar ekimi'}],
@@ -87,7 +87,7 @@ TUR = {
           {'t': [6, 7, 8], 'not': 'sonbahar-kış hasadı için fide (viyole); Brüksel lahanası mayıs–haziran'},
           {'d': [8, 9, 10], 'not': 'sonbahar dikimi'}, {'d': [2, 3], 'not': 'ilkbaharın başında'},
           {'d': [11, 12, 1], 'not': 'kışı ılık geçen kıyılarda'}],
-   a=['Lahana Tohumu'], r='lahana|brokoli|karnabahar|alabas', f='lahana|brokoli|karnabahar|kale-fidesi|alabas|pak-choi|tatsoi',
+   a=['Lahana Tohumu'], r='lahana|brokoli|karnabahar|alabas', f='lahana|brokoli|karnabahar|kale-fidesi|alabas|pak-choi|tatsoi|kis-sebzeleri',
    l=alt('sebze', 'Lahana Tohumu'), fl=alt('fide', 'Sebze Fideleri')),
  'havuc': dict(ad='Havuç', g=S, grup='serin iklim', yontem='doğrudan', derinlik='1–1,5 cm', cimlenme='10–20 gün (yavaş çimlenir)',
    hasat='Tohum ekiminden 70–120 gün sonra',
@@ -116,7 +116,7 @@ TUR = {
    a=['Semizotu Tohumu'], r='semizotu', l=alt('sebze', 'Semizotu Tohumu')),
  'cilek': dict(ad='Çilek', g=S, grup='serin iklim', yontem='fide', derinlik='Yüzey ekimi; üzeri örtülmez', cimlenme='Yavaş; birkaç hafta',
    aylar=[{'t': [2, 3], 'not': 'tohum, kapalı ve aydınlık ortamda'}, {'d': [3, 4], 'not': 'ilkbahar dikimi'}, {'d': [9, 10], 'not': 'sonbahar dikimi'}],
-   r='cilek', f='cilek-fidesi', l='k=meyve', fl=alt('fide', 'Çilek Fideleri')),
+   r='cilek', f='cilek-fide', l='k=meyve', fl=alt('fide', 'Çilek Fideleri')),
  # ---------- Yeşillik ve aromatik ----------
  'maydanoz': dict(ad='Maydanoz', g=A, grup='serin iklim', yontem='doğrudan', derinlik='0,5–1 cm', cimlenme='14–21 gün (yavaş çimlenir)',
    hasat='İlk hasat 70–90 gün; sonra 20–25 günde bir',
@@ -168,8 +168,9 @@ TUR = {
    r='kuzukulagi', l='q=kuzukulağı tohumu'),
 }
 # ---------- Çiçek (ayda iki kartta toplanır: iç mekânda ekim / açık alana ekim) ----------
-def cicek(k, ad, r, i=None, t=None, **e):
+def cicek(k, ad, r, i=None, t=None, d=None, **e):
     a = []
+    for x in (d or []): a.append(dict(d=x[0], **({'not': x[1]} if len(x) > 1 else {})))
     for x in (i or []): a.append(dict(i=x[0], **({'not': x[1]} if len(x) > 1 else {})))
     for x in (t or []): a.append(dict(t=x[0], **({'not': x[1]} if len(x) > 1 else {})))
     TUR[k] = dict(ad=ad, g=C, r=r, aylar=a, **e)
@@ -197,7 +198,7 @@ cicek('tilkikuyrugu', 'Tilki kuyruğu', 'tilki-kuyrugu', i=[([3],)], t=[([4, 5],
 cicek('horozibigi', 'Horozibiği', 'horozibigi', t=[([4, 5, 6],)])
 cicek('kraliyet', 'Kraliyet halısı', 'kraliyet-halisi', t=[([2, 3, 4, 5],)], i=[([11, 12, 1], 'iç mekânda yıl boyu')])
 cicek('yeracelyasi', 'Yer açelyası', 'yer-acelyasi', t=[([2, 3, 4],)], i=[([11, 12, 1], 'iç mekânda her zaman')])
-cicek('cancicegi', 'Çan çiçeği', 'can-cicegi', t=[([4, 5, 6],)])
+cicek('cancicegi', 'Çan çiçeği', 'can-cicegi', t=[([4, 5, 6],)], f='can-cicegi', d=[([3, 4, 5], 'ilkbahar dikimi'), ([9, 10], 'sonbahar dikimi')])
 cicek('ezan', 'Ezan çiçeği', 'ezan-cicegi', t=[([3, 4, 5],), ([9],)])
 cicek('aksamsefasi', 'Akşam sefası', 'aksam-sefasi', t=[([4, 5],)])
 cicek('geceguzeli', 'Gece güzeli', 'gece-guzeli', t=[([4, 5],)])
@@ -211,16 +212,18 @@ cicek('suskabagi', 'Süs kabağı', 'sus-kabagi', t=[([5],)])
 cicek('zinya', 'Zinya', 'zinya', t=[([4, 5, 6],)])
 cicek('dilber', 'Dilber kirpiği', 'dilber-kirpigi', t=[([3, 4, 5],)])
 cicek('hatmi', 'Hatmi', 'hatmi', t=[([4, 5],), ([8, 9], 'yaz sonu')])
-cicek('karanfil', 'Karanfil', 'karanfil', t=[([4, 5, 6],)])
+cicek('karanfil', 'Karanfil', 'karanfil', t=[([4, 5, 6],)], f='karanfil', d=[([3, 4, 5], 'don tehlikesi geçince'), ([9, 10], 'ılıman kıyılarda sonbahar dikimi')])
 cicek('yerkupesi', 'Hasekiküpesi', 'yer-kupelisi', t=[([3, 4],), ([9, 10],)])
 cicek('hazeran', 'Hazeran', 'hazeran', t=[([2, 3],), ([9, 10],)])
 cicek('ozlem', 'Özlem çiçeği', 'ozlem-cicegi', t=[([3, 4],), ([9, 10], 'saksıya')])
 cicek('pamuk', 'Pamuk çiçeği', 'pamuk-cicegi', t=[([3, 4, 5],)])
 cicek('nigella', 'Nigella', 'nigella', t=[([2, 3, 4, 5],), ([11, 12], 'ılık bölgelerde')])
 cicek('gelincik', 'Gelincik', 'gelincik', t=[([2, 3],), ([9, 10, 11], 'ılıman kıyılarda')])
-cicek('sebboy', 'Şebboy', 'sebboy', i=[([2, 3],)], t=[([8, 9, 10], 'ılıman kıyılarda')])
+cicek('sebboy', 'Şebboy', 'sebboy', i=[([2, 3],)], t=[([8, 9, 10], 'ılıman kıyılarda')], f='sebboy', d=[([3, 4], 'ilkbahar dikimi'), ([9, 10, 11], 'ılıman kıyılarda; serin geceleri sever')])
 cicek('nergis', 'Portakal nergisi', 'portakal-nergisi', t=[([3, 4, 5],), ([9, 10], 'kışı ılık kıyılarda')])
 cicek('hercai', 'Hercai menekşe', 'hercai', i=[([7, 8, 9], 'sonbahar-kış çiçeği için viyole'), ([2], 'ilkbahar çiçeği için')])
+cicek('yakutkolyesi', 'Yakut kolyesi (sukulent)', 'yakut-kolyesi', f='yakut-kolyesi', d=[([4, 5, 6], 'saksıda; dondan korunmalı')])
+cicek('buzcicegi', 'Buz çiçeği (sukulent)', 'buz-cicegi', f='buz-cicegi', d=[([4, 5, 6], 'don tehlikesi geçince; yer örtücü ya da saksıda')])
 cicek('karisik', 'Karışık çiçek', 'karisik-cicek', t=[([3, 4],), ([9, 10],)])
 js = 'const TUR=' + json.dumps(TUR, ensure_ascii=False, separators=(',', ':')) + ';\n'
 s = open(YOL, encoding='utf-8').read()
