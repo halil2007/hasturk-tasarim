@@ -44,13 +44,14 @@ import { KUR_JS } from './kur-site.js';
 import { modaPublic, modaPanel, modaStokBildir, modaAyar, MODA_TANIM } from './moda.js';
 import { MODA_JS } from './moda-site.js';
 import { fideEsitle } from './fide-esitle.js';
+import { serinovaTakip } from './serinova-takip.js';
 import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulCanliHarita, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
 import { bilgeVekil } from './bilge.js';
 import { karisimYanit } from './karisim.js';
 import { soruApi, uyg2Public, uyg2Panel, uyg2Durum, bayilikAcik, bayilikIcerik, adetAyar, sssAcik, sssIcerik, soruLd, tanimEkle } from './uygulama-ek.js';
 import { UYG2_JS } from './uygulama-ek-site.js';
 import { magazaApi, magazaAyar, magazaUygula } from './magaza.js';
-import { otomasyonApi, havaleKontrol, dusukStokKontrol } from './otomasyon.js';
+import { otomasyonApi, havaleKontrol, dusukStokKontrol, otoAyar } from './otomasyon.js';
 import { siparisEkApi } from './siparis-ek.js';
 import { sepetGeri } from './sepet-terk.js';
 import { raporApi, favIstek } from './rapor.js';
@@ -280,6 +281,7 @@ export default {
     if (env.SIPARIS) await urunAyar(env).catch(() => 0);
     if (ev.cron === '12 * * * *') ctx.waitUntil(kurZamanla(env, BASE).catch(() => 0));
     if (ev.cron === '12 * * * *') ctx.waitUntil(fideEsitle(env, BASE).catch(() => 0)); // fide fiyat/stok: Perlit Market ile eşitle (saatte 6 ürün, günde bir tur)
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.serinova_takip === false ? null : serinovaTakip(env, { ayar: a }))).catch(() => 0)); // Serinova: günlük stok/ürün takibi, yalnız rapor e-postası
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));

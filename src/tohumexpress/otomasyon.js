@@ -6,8 +6,9 @@
 import { siparisOtoIptal } from './siparis-api.js';
 import { epostaOlay } from './eposta.js';
 import { katalogOku, urunDisa } from './katalog-api.js';
+import { RAPOR as SR_RAPOR, DURUM as SR_DURUM } from './serinova-takip.js';
 
-const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5 };
+const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_esik: 10 };
 export async function otoAyar(env) { return { ...VARSAYILAN, ...((await env.SIPARIS.get('oto-ayar', 'json')) || {}) }; }
 
 async function sonSiparisler(env, n) { const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c); return ad.slice(-n); }
@@ -57,10 +58,10 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
     let v = {}; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const a = await otoAyar(env);
     const iptalOnce = !!a.havale_iptal;
-    for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok']) if (v[k] !== undefined) a[k] = !!v[k];
+    for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok', 'serinova_takip']) if (v[k] !== undefined) a[k] = !!v[k];
     if (a.havale_iptal && !iptalOnce) a.havale_iptal_t = new Date().toISOString(); // açılış anı: yalnız bundan sonra gelen siparişler otomatik iptal edilir
     const sayi = (k, min, max, ad) => { if (v[k] === undefined) return null; const n = parseInt(v[k], 10); if (!(n >= min && n <= max)) return ad + ` ${min}–${max} arasında olmalı.`; a[k] = n; return null; };
-    const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği');
+    const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği') || sayi('serinova_esik', 0, 100000, 'Serinova stok eşiği');
     if (h) return j({ hata: h }, 422);
     if (a.havale_iptal && a.havale_hatirlat && a.havale_hatirlat_saat >= a.havale_iptal_saat) return j({ hata: 'Hatırlatma, iptalden önce gitmeli: hatırlatma saati iptal süresinden küçük olmalı.' }, 422);
     await env.SIPARIS.put('oto-ayar', JSON.stringify(a)); return j({ data: a });
@@ -70,6 +71,10 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
     for (const s of [...new Set([...URUNLER, ...Object.keys(K).filter((x) => K[x] && K[x].yeni)])]) { const u = urunDisa(s, BASE, K); if (!u || !u.active || u.bundle) continue; u.variants.forEach((v) => { if (v.stock != null && v.stock <= esik) L.push({ slug: s, ad: u.name + (v.variant_name ? ' – ' + v.variant_name : ''), stok: v.stock }); }); }
     return j({ data: L.sort((x, y) => x.stok - y.stok), esik });
   }
+  if (p === '/automations/serinova' && req.method === 'GET') { // Serinova takibi: son rapor ve süren turun ilerlemesi
+    const [r, d] = await Promise.all([env.SIPARIS.get(SR_RAPOR, 'json'), env.SIPARIS.get(SR_DURUM, 'json')]);
+    return j({ data: { rapor: r || null, tur: d && d.yollar ? { i: d.i, n: d.yollar.length, basla: d.basla } : null, bitis: (d && d.bitis) || null, yok: !!(d && d.yok) } }); }
+  if (p === '/automations/serinova/send' && req.method === 'POST') { const r = await env.SIPARIS.get(SR_RAPOR, 'json'); if (!r) return j({ hata: 'Henüz tamamlanmış bir tarama yok.' }, 409); await epostaOlay(env, 'serinova_degisim', r); return j({ data: { ok: true } }); }
   if (p === '/automations/havale-preview' && req.method === 'GET') { // açıkken / açılırsa etkilenecek siparişler (önizleme, hiçbir şey değiştirmez)
     const a = await otoAyar(env), L = []; for (const k of await sonSiparisler(env, 400)) { const o = await env.SIPARIS.get(k, 'json'); if (!o || o.odeme !== 'eft' || o.durum !== 'odeme_bekleniyor' || ['odendi', 'kontrol'].includes(o.odeme_durum)) continue;
       const saat = (Date.now() - Date.parse(o.tarih)) / 3600e3, kapsam = a.havale_iptal && Date.parse(o.tarih) >= Date.parse(a.havale_iptal_t || 0);
