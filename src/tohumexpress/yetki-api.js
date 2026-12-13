@@ -91,6 +91,20 @@ export async function yetkiApi(req, env, p, j, kim) {
     return j({ data: { ...disa, key: anahtar }, uyari: 'Anahtar yalnız bu yanıtta gösterilir; güvenli bir yere kaydedin.' }, 201);
   }
   const mk = p.match(/^\/keys\/([0-9a-f]+)$/);
+  // Anahtarı düzenle: ad ve izinler (anahtarın kendisi değişmez, entegrasyon aynı anahtarla çalışmaya devam eder)
+  if (mk && req.method === 'PATCH') {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const L = await anahtarlar(env, true), k = L.find((x) => x.id === mk[1]); if (!k) return j({ hata: 'anahtar bulunamadı' }, 404);
+    if (k.iptal) return j({ hata: 'İptal edilmiş anahtar düzenlenemez; yeni anahtar oluşturun.' }, 409);
+    if (v.name !== undefined) { const ad = String(v.name || '').trim().slice(0, 80); if (ad.length < 2) return j({ hata: 'name en az 2 karakter olmalı' }, 422); k.ad = ad; }
+    if (v.permissions !== undefined) {
+      const iz = Array.isArray(v.permissions) ? [...new Set(v.permissions)] : [];
+      if (!iz.length || iz.some((x) => !IZINLER[x])) return j({ hata: 'En az bir izin seçin. Geçerli izinler: ' + Object.keys(IZINLER).join(', ') }, 422);
+      k.izinler = iz;
+    }
+    k.guncelleme = new Date().toISOString(); await env.SIPARIS.put('anahtarlar', JSON.stringify(L)); ONBELLEK.t = 0;
+    const { ozet: _, ...disa } = k; return j({ data: disa });
+  }
   if (mk && req.method === 'DELETE') {
     const L = await anahtarlar(env, true), k = L.find((x) => x.id === mk[1]); if (!k) return j({ hata: 'anahtar bulunamadı' }, 404);
     k.iptal = true; k.iptal_tarihi = new Date().toISOString(); await env.SIPARIS.put('anahtarlar', JSON.stringify(L)); ONBELLEK.t = 0;
