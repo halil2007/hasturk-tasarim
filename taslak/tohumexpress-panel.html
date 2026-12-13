@@ -2636,7 +2636,7 @@ label.f .uaOk{display:block;margin-top:6px;color:#067647;font-size:12.5px;font-w
 <div class="modal" id="keyModal"><div class="box">
  <div class="hd" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:18px">Yeni API anahtarı</h3><button class="btn" onclick="this.closest('.modal').classList.remove('on')">×</button></div>
  <div class="two" style="margin-top:14px"><label class="f">Anahtar adı<input placeholder="Örn. Muhasebe programı, Kargo entegrasyonu"></label><label class="f">Geçerlilik<select><option>Süresiz</option><option>30 gün</option><option>90 gün</option><option>1 yıl</option></select></label></div>
- <div style="display:flex;gap:8px;margin:4px 0 10px;flex-wrap:wrap"><span style="color:var(--muted);font-size:13px;align-self:center">Hazır şablon:</span><button class="chip" data-p="all">Tam yetki</button><button class="chip" data-p="ro">Sadece okuma</button><button class="chip" data-p="urun">Ürün yükleme</button><button class="chip" data-p="kargo">Kargo firması</button><button class="chip" data-p="muh">Muhasebe</button></div>
+ <div style="display:flex;gap:8px;margin:4px 0 10px;flex-wrap:wrap"><span style="color:var(--muted);font-size:13px;align-self:center">Hazır şablon:</span><button class="chip" data-p="all">Tam yetki</button><button class="chip" data-p="ro">Sadece okuma</button><button class="chip" data-p="urun">Ürün yükleme</button><button class="chip" data-p="kargo">Kargo firması</button><button class="chip" data-p="muh">Muhasebe</button><button class="chip" data-p="soru">Soru-cevap</button></div>
  <table class="scope" id="scopes"></table>
  <label class="f" style="margin-top:14px">İzinli IP adresleri <em>(boş bırakılırsa her yerden)</em><input placeholder="185.12.34.56, 10.0.0.0/24"></label>
  <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="this.closest('.modal').classList.remove('on')">Vazgeç</button><button class="btn pri">Anahtarı oluştur</button></div>
@@ -3345,7 +3345,7 @@ document.addEventListener('click', (e) => { if (e.target.id !== 'kgnTest') retur
   const mesajGiris = (t) => { let m = $a('apiGirisM'); if (!m) { m = document.createElement('p'); m.id = 'apiGirisM'; m.style.cssText = 'color:var(--red);font-size:13px;margin:6px 0 0;width:100%'; $a('apiGiris').appendChild(m); } m.textContent = t; };
   $a('apiBaglan').onclick = () => { try { sessionStorage.setItem('teAnaAnahtar', $a('apiAna').value.trim()); } catch (e) {} baglan(); };
   $a('apiCikis').onclick = () => { try { sessionStorage.removeItem('teAnaAnahtar'); localStorage.removeItem('teAnaAnahtar'); } catch (e) {} $a('apiIc').hidden = true; $a('apiGiris').style.display = 'flex'; $a('apiAna').value = ''; };
-  const SABLON = { all: Object.keys({ 'orders:read': 1, 'orders:write': 1, 'products:read': 1, 'products:write': 1, 'webhooks:manage': 1 }), ro: ['orders:read', 'products:read'], urun: ['products:read', 'products:write'], kargo: ['orders:read', 'orders:write'], muh: ['orders:read'] };
+  const SABLON = { all: Object.keys({ 'orders:read': 1, 'orders:write': 1, 'products:read': 1, 'products:write': 1, 'webhooks:manage': 1, 'questions:read': 1, 'questions:write': 1 }), ro: ['orders:read', 'products:read'], urun: ['products:read', 'products:write'], kargo: ['orders:read', 'orders:write'], muh: ['orders:read'], soru: ['questions:read', 'questions:write', 'webhooks:manage'] };
   document.addEventListener('click', async (e) => {
     const t = e.target.closest('button'); if (!t) return;
     const modal = t.closest('#keyModal');

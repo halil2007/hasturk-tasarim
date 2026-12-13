@@ -7,6 +7,7 @@
 - **İzinler:** Şu an tek anahtar var ve tüm izinlere sahip: siparişleri okuma ve güncelleme, ürünleri okuma, ürün ekleme, stok ve fiyat yazma. İzin seçilerek anahtar oluşturma, panel girişi kurulunca panelden yapılacak.
 - **İstek sınırı:** Anahtar başına dakikada 120 istek. Aşılırsa `429` ve `Retry-After: 60` döner. Toplu uçlarla tek istekte 500 kayda kadar gönderin.
 - **Biçim:** JSON (UTF-8). Tutarlar sayı ve TL cinsinden, KDV dahil (`619.00`). Tarihler ISO 8601, UTC (`2026-11-29T11:38:39.989Z`).
+- **Ürün soruları:** Soru-cevap uçları (`/questions`) ve `question.created` / `question.answered` webhook'ları ayrı belgede: [tohumexpress-soru-api.md](tohumexpress-soru-api.md).
 - **Kapsam dışı:** SEO alanları (meta başlık, meta açıklama, adres), kampanya ve indirim kuponu API'den yönetilmez.
 
 ## Kimlikler

@@ -47,7 +47,7 @@ import { fideEsitle } from './fide-esitle.js';
 import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulCanliHarita, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
 import { bilgeVekil } from './bilge.js';
 import { karisimYanit } from './karisim.js';
-import { uyg2Public, uyg2Panel, uyg2Durum, bayilikAcik, bayilikIcerik, adetAyar, sssAcik, sssIcerik, soruLd, tanimEkle } from './uygulama-ek.js';
+import { soruApi, uyg2Public, uyg2Panel, uyg2Durum, bayilikAcik, bayilikIcerik, adetAyar, sssAcik, sssIcerik, soruLd, tanimEkle } from './uygulama-ek.js';
 import { UYG2_JS } from './uygulama-ek-site.js';
 import { magazaApi, magazaAyar, magazaUygula } from './magaza.js';
 import { otomasyonApi, havaleKontrol, dusukStokKontrol } from './otomasyon.js';
@@ -111,6 +111,7 @@ async function api(req, env, yol, ctx) {
       if (req.method === 'GET') { const kv = await env.SIPARIS.get('sayfa:' + sm[1]); const f0 = F['/tohumexpress-' + sm[1] + '.html']; const m0 = f0 && f0[2].match(/<!--SAYFA-->([\s\S]*?)<!--\/SAYFA-->/); return json({ data: { ad: sm[1], html: kv || (m0 ? m0[1] : ''), duzenlendi: !!kv } }); }
       if (req.method === 'PUT') { let v; try { v = await req.json(); } catch (e) { return json({ hata: 'biçim' }, 400); } const h0 = guvenliHtml(v.html, 100000); if (v.sifirla) await env.SIPARIS.delete('sayfa:' + sm[1]); else await env.SIPARIS.put('sayfa:' + sm[1], h0); return json({ data: { ad: sm[1], kaydedildi: true } }); }
       return json({ hata: 'yöntem' }, 405); } }
+    { const r = await soruApi(req, env, p, json, ctx); if (r) return r; } // ürün soruları (entegrasyon): yanıt müşteriye SMS + e-posta
     if (p === '/live' && req.method === 'GET') return json({ data: await canliDurum(env) });
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });

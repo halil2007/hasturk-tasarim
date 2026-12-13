@@ -11,6 +11,7 @@ import { uyeOturum } from './uye-api.js';
 import { ipAgi } from './canli.js';
 import { guvenliMetin } from './temizlik.js';
 import { smsGonder, smsAyar, smsHazir, numara } from './sms.js';
+import { olayYay } from './yetki-api.js';
 
 const SITE = 'https://tohumexpress.com';
 const ep = (e) => String(e || '').trim().toLowerCase();
@@ -90,6 +91,7 @@ async function soruPublic(req, env, j, url, K) {
   await env.SIPARIS.put('soru:' + q.id, JSON.stringify(q));
   const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; L.unshift(q.id); await env.SIPARIS.put('soru-liste', JSON.stringify(L.slice(0, 3000)));
   if (A.bildir && A.ozellik.bildir !== false) try { await epostaOlay(env, 'soru_yeni', q); } catch (e) {}
+  try { await olayYay(env, null, 'question.created', soruApiDis(q)); } catch (e) {}
   if (A.ozellik.sms_bildir !== false && (A.bildir_tel || []).length) { // mağaza personeline: yeni soru var, panele gir
     const sa = await smsAyar(env), ad = q.urun_ad.length > 70 ? q.urun_ad.slice(0, 67) + '…' : q.urun_ad;
     for (const n of A.bildir_tel.slice(0, 5)) try { await smsGonder(env, n, `Tohum Express: Yeni ürün sorusu geldi. Ürün: ${ad}. Yanıtlamak için: ${SITE}/yonetim#soru-cevap`, 'soru_yeni', sa, '0', Infinity); } catch (e) {} }
@@ -116,6 +118,54 @@ ${Object.entries(G).map(([sl, g]) => `<section data-g><h2><a href="/${encodeURI(
 // Ürün sayfası için yapılandırılmış veri (arama motorları): yayındaki soru-cevaplardan FAQPage
 export async function soruLd(env, slug) { const A = await appAyar(env, 'soru'); if (!A.aktif || !A.yerler.urun_alt) return ''; const L = (await env.SIPARIS.get('soru-u:' + slug, 'json')) || []; if (!L.length) return '';
   return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: L.slice(0, 20).map((q) => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })) }).replace(/</g, '\\u003c') + '</script>'; }
+// Soru güncelleme (panel ve API ortak): yanıt, durum; ilk yanıtta (ya da tekrar_bildir ile) müşteriye e-posta + SMS, webhook question.answered
+async function soruGuncelle(env, k, q, v, ctx) {
+  const ilkCevap = v.cevap && !q.cevap;
+  if (v.cevap !== undefined) { q.cevap = metinCok(v.cevap, 2000).trim(); q.ct = new Date().toISOString(); if (q.cevap && q.durum === 'bekliyor') q.durum = 'yayinda'; }
+  if (['yayinda', 'gizli', 'bekliyor'].includes(v.durum)) q.durum = v.durum;
+  if (q.durum === 'yayinda' && !q.cevap) return { hata: 'Yayınlamadan önce yanıt yazın.' };
+  q.gt = new Date().toISOString();
+  await env.SIPARIS.put(k, JSON.stringify(q)); await soruYayinYaz(env, q.slug);
+  const AY = await appAyar(env, 'soru'), gonder = (ilkCevap || v.tekrar_bildir) && q.cevap && !q.magaza && v.bildir !== false, B = [], hataSms = [];
+  if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta }); B.push('eposta'); } catch (e) {} }
+  if (gonder && q.tel && AY.ozellik.sms_yanit !== false) { // müşteri e-postasına bakmayabilir: yanıtı SMS ile de bildir (müşterinin kendi sorusuna bilgilendirme)
+    const ad = q.urun_ad.length > 60 ? q.urun_ad.slice(0, 57) + '…' : q.urun_ad, c = q.cevap.replace(/\s+/g, ' ').trim(), ck = c.length > 220 ? c.slice(0, 217) + '…' : c;
+    const r = await smsGonder(env, q.tel, `Tohum Express: "${ad}" hakkındaki sorunuz yanıtlandı: ${ck} Ürün sayfası: ${SITE}/${q.slug}`, 'soru_cevap', null, '0', Infinity);
+    if (r && r.ok) B.push('sms'); else hataSms.push((r && r.hata) || 'SMS gönderilemedi'); }
+  if (ilkCevap) try { await olayYay(env, ctx, 'question.answered', soruApiDis(q)); } catch (e) {}
+  return { q, bildirim: B.length ? B.join('+') : null, sms_hata: hataSms[0] || null };
+}
+
+// ================= API v1: /questions (entegrasyon) =================
+const DURUM_EN = { bekliyor: 'waiting', yayinda: 'published', gizli: 'hidden' }, DURUM_TR = { waiting: 'bekliyor', published: 'yayinda', hidden: 'gizli' };
+export const soruApiDis = (q) => ({ id: q.id, status: DURUM_EN[q.durum] || q.durum, product: { slug: q.slug, name: q.urun_ad || q.slug, url: SITE + '/' + q.slug },
+  question: q.soru, answer: q.cevap || null, customer: q.magaza ? null : { name: q.ad || null, email: q.eposta || null, phone: q.tel || null }, custom_fields: q.ozel || {},
+  added_by_store: !!q.magaza, created_at: q.t, answered_at: q.ct || null, updated_at: q.gt || q.ct || q.t });
+export async function soruApi(req, env, p, j, ctx) {
+  if (p !== '/questions' && !p.startsWith('/questions/')) return null;
+  if (p === '/questions') { if (req.method !== 'GET') return j({ hata: 'yöntem' }, 405);
+    const u = new URL(req.url), st = u.searchParams.get('status'), since = u.searchParams.get('since'), sn = since ? Date.parse(since) : 0;
+    if (st && !DURUM_TR[st]) return j({ hata: 'status şunlardan biri olmalı: waiting, published, hidden' }, 422);
+    if (since && !(sn > 0)) return j({ hata: 'since ISO 8601 tarih olmalı (ör. 2026-12-13T00:00:00Z)' }, 422);
+    const pp = Math.min(100, Math.max(1, parseInt(u.searchParams.get('per_page'), 10) || 50)), pg = Math.max(1, parseInt(u.searchParams.get('page'), 10) || 1);
+    const L = (await env.SIPARIS.get('soru-liste', 'json')) || [], Q = [];
+    for (let i = 0; i < Math.min(L.length, 1000); i += 50) Q.push(...(await Promise.all(L.slice(i, i + 50).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean));
+    const S = Q.map(soruApiDis).filter((x) => (!st || x.status === st) && (!sn || Date.parse(x.updated_at) > sn));
+    return j({ data: S.slice((pg - 1) * pp, pg * pp), meta: { page: pg, per_page: pp, total: S.length } }); }
+  const m = p.match(/^\/questions\/([a-z0-9]{6,24})$/); if (!m) return j({ hata: 'uç nokta bulunamadı' }, 404);
+  const k = 'soru:' + m[1], q = await env.SIPARIS.get(k, 'json'); if (!q) return j({ hata: 'Soru bulunamadı.' }, 404);
+  if (req.method === 'GET') return j({ data: soruApiDis(q) });
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruYayinYaz(env, q.slug); return j({ data: { id: m[1], deleted: true } }); }
+  if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
+  let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  if (v.status !== undefined && !DURUM_TR[v.status]) return j({ hata: 'status şunlardan biri olmalı: waiting, published, hidden' }, 422);
+  if (v.answer !== undefined && typeof v.answer !== 'string') return j({ hata: 'answer metin olmalı' }, 422);
+  if (v.answer !== undefined && !v.answer.trim()) return j({ hata: 'answer boş olamaz' }, 422);
+  const r = await soruGuncelle(env, k, q, { cevap: v.answer, durum: v.status ? DURUM_TR[v.status] : (v.answer !== undefined && q.durum === 'bekliyor' ? 'yayinda' : undefined), tekrar_bildir: v.renotify === true, bildir: v.notify !== false }, ctx);
+  if (r.hata) return j({ hata: r.hata }, 422);
+  const bl = r.bildirim || '';
+  return j({ data: { ...soruApiDis(r.q), notification: { email: bl.includes('eposta'), sms: bl.includes('sms'), sms_error: r.sms_hata } } });
+}
 async function soruPanel(req, env, p, j) {
   if (p === '/apps/qa' && req.method === 'GET') { const L = (await env.SIPARIS.get('soru-liste', 'json')) || [];
     const Q = (await Promise.all(L.slice(0, 500).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean); return j({ data: { ayar: await appAyar(env, 'soru', true), liste: Q, sms_hazir: smsHazir(await smsAyar(env)) } }); }
@@ -133,18 +183,8 @@ async function soruPanel(req, env, p, j) {
   const k = 'soru:' + m[1], q = await env.SIPARIS.get(k, 'json'); if (!q) return j({ hata: 'Soru bulunamadı.' }, 404);
   if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruYayinYaz(env, q.slug); return j({ data: { silindi: true } }); }
   if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
-  const ilkCevap = v.cevap && !q.cevap;
-  if (v.cevap !== undefined) { q.cevap = metinCok(v.cevap, 2000).trim(); q.ct = new Date().toISOString(); if (q.cevap && q.durum === 'bekliyor') q.durum = 'yayinda'; }
-  if (['yayinda', 'gizli', 'bekliyor'].includes(v.durum)) q.durum = v.durum;
-  if (q.durum === 'yayinda' && !q.cevap) return j({ hata: 'Yayınlamadan önce yanıt yazın.' }, 422);
-  await env.SIPARIS.put(k, JSON.stringify(q)); await soruYayinYaz(env, q.slug);
-  const AY = await appAyar(env, 'soru'), gonder = (ilkCevap || v.tekrar_bildir) && q.cevap && !q.magaza, B = [], hataSms = [];
-  if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta }); B.push('eposta'); } catch (e) {} }
-  if (gonder && q.tel && AY.ozellik.sms_yanit !== false) { // müşteri e-postasına bakmayabilir: yanıtı SMS ile de bildir (müşterinin kendi sorusuna bilgilendirme)
-    const ad = q.urun_ad.length > 60 ? q.urun_ad.slice(0, 57) + '…' : q.urun_ad, c = q.cevap.replace(/\s+/g, ' ').trim(), ck = c.length > 220 ? c.slice(0, 217) + '…' : c;
-    const r = await smsGonder(env, q.tel, `Tohum Express: "${ad}" hakkındaki sorunuz yanıtlandı: ${ck} Ürün sayfası: ${SITE}/${q.slug}`, 'soru_cevap', null, '0', Infinity);
-    if (r && r.ok) B.push('sms'); else hataSms.push((r && r.hata) || 'SMS gönderilemedi'); }
-  return j({ data: { ...q, bildirim: B.length ? B.join('+') : null, sms_hata: hataSms[0] || null } });
+  const r = await soruGuncelle(env, k, q, v); if (r.hata) return j({ hata: r.hata }, 422);
+  return j({ data: { ...r.q, bildirim: r.bildirim, sms_hata: r.sms_hata } });
 }
 
 // ================= Arkadaşını getir =================

@@ -8,8 +8,11 @@ export const IZINLER = {
   'products:read': 'Ürünleri, stokları ve fiyatları okuma',
   'products:write': 'Ürün ekleme ve düzenleme, stok ve fiyat güncelleme',
   'webhooks:manage': 'Webhook ekleme ve silme',
+  'questions:read': 'Ürün sorularını okuma',
+  'questions:write': 'Ürün sorularını yanıtlama, gizleme ve silme (yanıt müşteriye SMS ve e-postayla gider)',
 };
-export const OLAYLAR = ['order.created', 'order.updated'];
+export const OLAYLAR = ['order.created', 'order.updated', 'question.created', 'question.answered'];
+const olayIzni = (o) => (o.startsWith('question.') ? 'questions:read' : 'orders:read'); // olayın verisini görmek için gereken izin
 
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const ozet = async (t) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
@@ -38,6 +41,7 @@ export function gerekenIzin(yol, yontem) {
   if (yol.startsWith('/keys')) return 'ana';
   if (yol.startsWith('/webhooks')) return 'webhooks:manage';
   if (yol.startsWith('/orders')) return yontem === 'GET' ? 'orders:read' : 'orders:write';
+  if (yol === '/questions' || yol.startsWith('/questions/')) return yontem === 'GET' ? 'questions:read' : 'questions:write';
   if (yol.startsWith('/images')) return 'products:write';
   if (yol === '/reviews' || yol.startsWith('/reviews/')) return yontem === 'GET' ? 'orders:read' : 'products:write';
   if (yol.startsWith('/seo/')) return yontem === 'GET' ? 'orders:read' : 'ana';
@@ -98,9 +102,11 @@ export async function yetkiApi(req, env, p, j, kim) {
   const kendi = (w) => !kim || kim.ana || (w.anahtar && w.anahtar === kim.id);
   if (p === '/webhooks' && req.method === 'GET') return j({ data: ((await env.SIPARIS.get('webhooklar', { type: 'json' })) || []).filter(kendi).map(({ gizli, ...x }) => ({ ...x, secret: gizli.slice(0, 6) + '…' })), events: OLAYLAR });
   if (p === '/webhooks' && req.method === 'POST') {
-    if (kim && !kim.ana && !(kim.izinler || []).includes('orders:read')) return j({ hata: 'Webhook sipariş bilgilerini gönderir; bu anahtara orders:read izni de verilmeli.' }, 403);
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
-    const url = String(v.url || '').trim(), ol = Array.isArray(v.events) && v.events.length ? v.events : OLAYLAR;
+    const izinli = (o) => !kim || kim.ana || (kim.izinler || []).includes(olayIzni(o));
+    const url = String(v.url || '').trim(), ol = Array.isArray(v.events) && v.events.length ? v.events : OLAYLAR.filter(izinli);
+    if (!ol.length) return j({ hata: 'Webhook sipariş ya da soru bilgilerini gönderir; bu anahtara orders:read ya da questions:read izni verilmeli.' }, 403);
+    { const yok = ol.find((o) => OLAYLAR.includes(o) && !izinli(o)); if (yok) return j({ hata: yok + ' olayı için bu anahtara ' + olayIzni(yok) + ' izni de verilmeli.' }, 403); }
     if (!/^https:\/\/[^\s]+$/.test(url)) return j({ hata: 'url https ile başlamalı' }, 422);
     if (!hedefUygun(url)) return j({ hata: 'Bu adres webhook hedefi olamaz (IP adresi, kullanıcı bilgili adres, 443 dışı port ya da mağazanın kendi alan adı).' }, 422);
     if (ol.some((x) => !OLAYLAR.includes(x))) return j({ hata: 'events şunlardan seçilmeli: ' + OLAYLAR.join(', ') }, 422);
@@ -147,7 +153,7 @@ export async function olayYay(env, ctx, olay, veri) {
   if (!env || !env.SIPARIS) return;
   let L = ((await env.SIPARIS.get('webhooklar', { type: 'json' })) || []).filter((w) => w.aktif && w.olaylar.includes(olay));
   if (!L.length) return;
-  if (L.some((w) => w.anahtar)) { const A = await anahtarlar(env, true); L = L.filter((w) => !w.anahtar || A.some((a) => a.id === w.anahtar && !a.iptal && (a.izinler || []).includes('orders:read'))); } // kuran anahtar iptal edildiyse ya da izni kalmadıysa gönderilmez
+  if (L.some((w) => w.anahtar)) { const A = await anahtarlar(env, true); L = L.filter((w) => !w.anahtar || A.some((a) => a.id === w.anahtar && !a.iptal && (a.izinler || []).includes(olayIzni(olay)))); } // kuran anahtar iptal edildiyse ya da izni kalmadıysa gönderilmez
   const is = Promise.all(L.map((w) => gonder(w, olay, veri).catch(() => null)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
 }
