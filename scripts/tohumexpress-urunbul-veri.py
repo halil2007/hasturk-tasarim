@@ -580,10 +580,123 @@ kopru = r"""/*! Tohum Express ↔ Ürün Bul köprüsü (üretici: scripts/tohum
       if (document.body) izle(); else document.addEventListener('DOMContentLoaded', function () { if (!sihirbazaBagla()) izle(); });
     }
   } catch (e) {}
+  // Çok gruplu seçenekler (ör. Renk / Boy): widget'ın "Seçenek seç" penceresi ürün sayfasındaki gibi gruplu gösterilir
+  // (renk görselli kutucuk, boy düğmesinde ölçü). Widget'ın kendi düğmeleri gizlenir; seçim onlara tıklanarak yapılır,
+  // sepete ekleme widget'ta kalır. VG: üretici betikteki VGRUP.
+  var VG = __VGRUP__;
+  var GCSS = '.tg{margin:0 0 12px}.tg-h{font-size:13.5px;color:#5b665c;margin:0 0 7px}.tg-h b{color:#1d2a20}.tg-l{display:flex;flex-wrap:wrap;gap:8px}'
+    + '.tg-l button{font:inherit;cursor:pointer;border:1.5px solid #e3e7de;background:#fff;border-radius:12px;padding:8px 12px;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1d2a20;font-weight:700;font-size:14px;line-height:1.2}'
+    + '.tg-l button small{font-weight:500;font-size:11.5px;color:#6b766d}.tg-l button.on{border-color:var(--pr,#1f6b3a);box-shadow:inset 0 0 0 1px var(--pr,#1f6b3a);background:#f1f7f0}'
+    + '.tg-l button.yok{opacity:.45}.tg-l button.sw{padding:6px;width:86px}.tg-l button.sw img{width:72px;height:72px;object-fit:contain;border-radius:8px;background:#f6f7f3}.tg-l button.sw span{font-size:12.5px;font-weight:600}'
+    + '.tg-p{font-size:15px;font-weight:800;margin:2px 0 8px}'
+    + '@media(max-width:600px){.tg-l:not(:has(.sw)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tg-l:not(:has(.sw)) button{min-width:0;padding:8px 4px}.tg-l:has(.sw){display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}.tg-l button.sw{width:auto}.tg-l button.sw img{width:58px;height:58px}}';
+  function gTrim(x) { return String(x).trim(); }
+  function gEsc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function gNo(d) { return String(d).replace(/(\d)\s*No$/i, '$1 NO'); }
+  function grupla(R) {
+    var sh = R.querySelector('.sh-in'); if (!sh || sh.__teG) return;
+    var vo = sh.querySelector('.vopts'), B = vo ? [].slice.call(vo.querySelectorAll('.vo')) : []; if (!B.length) return;
+    var id0 = B[0].getAttribute('data-v') || '', slug = id0.split('|')[0], g = VG[slug]; if (!g) return;
+    var V = B.map(function (b) { var id = b.getAttribute('data-v') || '', sm = b.querySelector('small'); return { b: b, p: id.slice(slug.length + 1).split(' / ').map(gTrim), st: !b.disabled, f: sm ? sm.textContent : '' }; });
+    if (!V.every(function (x) { return x.p.length === g.t.length; })) return;
+    sh.__teG = true;
+    if (!R.getElementById('te-grup')) { var st = document.createElement('style'); st.id = 'te-grup'; st.textContent = GCSS; R.appendChild(st); }
+    var D = g.t.map(function (t, gi) { var d = []; V.forEach(function (x) { if (d.indexOf(x.p[gi]) < 0) d.push(x.p[gi]); }); return d; });
+    var cur = V.filter(function (x) { return x.b.classList.contains('on'); })[0] || V.filter(function (x) { return x.st; })[0] || V[0];
+    var sel = cur.p.slice(), kutu = document.createElement('div'); kutu.className = 'te-g';
+    var lbl = sh.querySelector('.sh-l'); if (lbl) lbl.style.display = 'none'; vo.style.display = 'none'; vo.parentNode.insertBefore(kutu, vo);
+    function bul(p) { return V.filter(function (x) { return x.p.join('|') === p.join('|'); })[0]; }
+    function ciz() {
+      var v = bul(sel);
+      kutu.innerHTML = (v && v.f ? '<div class="tg-p">' + gEsc(v.f) + '</div>' : '') + g.t.map(function (t, gi) {
+        var renk = g.r && /renk/i.test(t), boy = /boy/i.test(t);
+        return '<div class="tg"><div class="tg-h">' + gEsc(t) + ': <b>' + gEsc(gNo(sel[gi])) + '</b></div><div class="tg-l">' + D[gi].map(function (d) {
+          var q = sel.slice(); q[gi] = d; var w = bul(q), yok = !(w && w.st), cls = (sel[gi] === d ? 'on' : '') + (yok ? ' yok' : '') + (renk ? ' sw' : '');
+          if (renk) return '<button type="button" class="' + cls + '" data-g="' + gi + '" data-d="' + gEsc(d) + '" aria-label="' + gEsc(t + ': ' + d) + '"><img src="' + gEsc(g.r[d] || '') + '" alt="" loading="lazy"><span>' + gEsc(d) + '</span></button>';
+          var n = (/(\d+)\s*No$/i.exec(d) || [])[1], ol = boy && g.o && n != null ? g.o[n] : '';
+          return '<button type="button" class="' + cls + '" data-g="' + gi + '" data-d="' + gEsc(d) + '">' + gEsc(gNo(d)) + (ol ? '<small>' + gEsc(ol) + '</small>' : '') + '</button>';
+        }).join('') + '</div></div>';
+      }).join('');
+    }
+    kutu.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button[data-g]'); if (!b) return;
+      var gi = +b.getAttribute('data-g'), d = b.getAttribute('data-d'), q = sel.slice(); q[gi] = d;
+      var w = bul(q); if (!w || !w.st) w = V.filter(function (x) { return x.p[gi] === d && x.st; })[0] || w || V.filter(function (x) { return x.p[gi] === d; })[0];
+      if (!w) return; sel = w.p.slice(); if (w.st) w.b.click(); ciz();
+    });
+    ciz();
+  }
+  function grupBagla() {
+    var h = document.getElementById('urun-arama-root'), r = h && h.shadowRoot;
+    if (!r || r.__teGrup) return !!r; r.__teGrup = true;
+    try { new MutationObserver(function () { try { grupla(r); } catch (e) {} }).observe(r, { childList: true, subtree: true }); } catch (e) {}
+    return true;
+  }
+  try {
+    if (!grupBagla() && window.MutationObserver) {
+      var mo2 = new MutationObserver(function () { if (grupBagla()) mo2.disconnect(); });
+      if (document.body) mo2.observe(document.body, { childList: true }); else document.addEventListener('DOMContentLoaded', function () { if (!grupBagla()) mo2.observe(document.body, { childList: true }); });
+    }
+  } catch (e) {}
   bildir();
 })();
 """
 kopru = kopru.replace('__FIYAT__', json.dumps(fiyat, ensure_ascii=False, separators=(',', ':')))
+
+# ---- Çok gruplu seçenekler (ör. "Renk / Boy"): Ürün Bul seçim penceresi ve hızlı sepet ürün sayfasındaki gibi gruplu gösterir ----
+# t: grup adları, r: renk değeri → küçük görsel (yalnız renk grubu ve birden çok görsel varsa), o: boy numarası → ölçü
+# Ölçüler ürün açıklamasındaki "Boy" tablosundan (taslak/tohumexpress-urun.html VARYANT_UI ile aynı kural)
+import html as _html
+_ACK = {p['S']: p.get('aciklama') or '' for p in (json.load(open(_SER, encoding='utf-8')) if os.path.exists(_SER) else [])}
+_OLCU = re.compile(r'çap|ölçü|uzunluk|genişlik|yükseklik|en ×|boyut', re.I)
+def _metin(x): return _html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
+def _cm(v):
+    if not re.search(r'\bmm\b', v): return v
+    def f(m):
+        n = float(m.group(1).replace(',', '.')) / 10
+        return (f'{n:.1f}'.rstrip('0').rstrip('.')).replace('.', ',')
+    return re.sub(r'\bmm\b', 'cm', re.sub(r'(\d+(?:[.,]\d+)?)', f, v), count=1)
+def _etk(h):
+    for a_, b_ in ((r'\s*\(\s*G\s*×\s*D\s*×\s*Y\s*\)', ': genişlik × derinlik × yükseklik'), (r'\s*\(\s*Ø\s*×\s*Y\s*\)', ': çap × yükseklik'), (r'\s*\(\s*G\s*×\s*Y\s*\)', ': genişlik × yükseklik'), (r'\s*\(\s*G\s*×\s*D\s*\)', ': genişlik × derinlik'), (r'\s*\(\s*En\s*×\s*Derinlik\s*×\s*Y\s*\)', ': en × derinlik × yükseklik')):
+        h = re.sub(a_, b_, h, count=1, flags=re.I)
+    return h
+def boy_olcu(ack):
+    BR = {}
+    for t in re.findall(r'<table[\s\S]*?</table>', ack or '', re.I):
+        h = [_metin(x) for x in re.findall(r'<th[^>]*>([\s\S]*?)</th>', t, re.I)]
+        if not h or not re.match(r'boy', h[0], re.I): continue
+        for tr in re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', t, re.I):
+            td = [_metin(x) for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr, re.I)]
+            m = re.match(r'^(\d+)\s*(?:[–-]\s*(\d+))?\s*NO\b', td[0] if td else '', re.I)
+            if not m: continue
+            for n in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1):
+                r = BR.setdefault(n, [])
+                for k, ad in enumerate(h):
+                    if not k or k >= len(td) or not td[k] or re.search(r'ürün kodu|koli', ad, re.I) or any(x[0] == ad for x in r): continue
+                    r.append([ad, td[k]])
+    o = {}
+    for n, r in BR.items():
+        x = next((y for y in r if _OLCU.search(_etk(y[0]))), None)
+        if x: o[str(n)] = _cm(x[1])
+    return o
+VGRUP = {}
+for _s, _vr in VARY.items():
+    if not _vr or not _vr.get('v'): continue
+    GA = [x.strip() for x in str(_vr.get('t') or '').split(' / ')]
+    PR = [[y.strip() for y in str(x[0]).split(' / ')] for x in _vr['v']]
+    if len(GA) < 2 or not all(len(p) == len(GA) for p in PR): continue
+    g = {'t': GA}
+    ri = next((i for i, x in enumerate(GA) if re.search('renk', x, re.I)), -1)
+    if ri >= 0 and len({x[4] for x in _vr['v'] if len(x) > 4 and x[4]}) > 1:
+        rr = {}
+        for p, x in zip(PR, _vr['v']):
+            if p[ri] not in rr and len(x) > 4 and x[4]: rr[p[ri]] = re.sub(r'/image_(540|1080)\.', '/image_360.', img(x[4]))
+        g['r'] = rr
+    if any(re.search('boy', x, re.I) for x in GA):
+        o = boy_olcu(_ACK.get(_s, ''))
+        if o: g['o'] = o
+    VGRUP[_s] = g
+kopru = kopru.replace('__VGRUP__', json.dumps(VGRUP, ensure_ascii=False, separators=(',', ':')))
 
 os.makedirs(CIKTI, exist_ok=True)
 yaz = lambda ad, veri: open(CIKTI + ad, 'w', encoding='utf-8').write(veri)
@@ -591,6 +704,7 @@ yaz('products.json', json.dumps(products, ensure_ascii=False, separators=(',', '
 yaz('menu.json', json.dumps(menu, ensure_ascii=False, separators=(',', ':')))
 yaz('yorumlar.json', json.dumps({'sayfalar': [], 'yorumlar': []}))   # widget her sayfada bu dosyayı ister (404 olmasın)
 yaz('kopru.js', kopru)
+yaz('varyant.json', json.dumps(VGRUP, ensure_ascii=False, separators=(',', ':')))   # hızlı sepet penceresi (sitedeki hizliSec) de kullanır
 
 stoksuz = sum(1 for it in urunler if not it['st'])
 print(f'{len(urunler)} ürün ({stoksuz} stokta yok), {len(cats)} kategori, {sum(1 for it in urunler if it.get("v"))} seçenekli → {CIKTI}')

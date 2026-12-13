@@ -1011,7 +1011,9 @@ const HS_CSS = `#hs{position:fixed;inset:0;z-index:10000;display:none;align-item
 #hs .tm .bt{display:flex;gap:8px;flex-wrap:wrap}#hs .tm a,#hs .tm button{flex:1;min-height:46px;border-radius:12px;font-weight:700;font-size:15px;display:grid;place-items:center;cursor:pointer;white-space:nowrap;padding:0 14px}
 #hs .tm button{border:1.5px solid var(--g);background:#fff;color:var(--g)}#hs .tm a{background:var(--g);color:#fff;border:0}
 @media(max-width:760px){#hs{align-items:flex-end;padding:0}#hs .k{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:92vh;animation:hsM .25s ease}#hs .g{min-height:0;padding:18px 18px 8px;background:#fff}#hs .g img{max-height:230px}#hs .i{padding:6px 18px calc(18px + env(safe-area-inset-bottom))}#hs h3{font-size:18px;padding-right:0}#hs .fy b{font-size:23px}}
-@keyframes hsM{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}`;
+@keyframes hsM{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#hs .gr{display:flex;flex-direction:column;gap:12px}#hs .gr .vg{display:flex;flex-direction:column;gap:8px}#hs .gr .et b{color:var(--ink)}#hs .gr .ch button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px}#hs .gr button.yok{opacity:.45}
+#hs .vr{display:flex;flex-wrap:wrap;gap:8px}#hs .vr button{width:84px;padding:6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;font-size:12.5px;color:var(--ink)}#hs .vr .sw img{width:70px;height:70px;object-fit:contain;border-radius:8px;background:#f6f7f3;display:block}#hs .vr button.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);background:var(--g-s)}@media(max-width:760px){#hs .k{max-height:94vh}#hs .g{padding:14px 56px 4px}#hs .g img{max-height:150px}#hs .ok{width:38px;height:38px}#hs .i{gap:11px;padding-bottom:0}#hs .mk{font-size:11.5px}#hs h3{font-size:17px;padding-right:0}#hs .fy b{font-size:22px}#hs .vr{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}#hs .vr button{width:auto;font-size:12px}#hs .vr .sw img{width:56px;height:56px}#hs .gr .ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#hs .gr .ch button{min-width:0;min-height:52px;padding:7px 4px;font-size:14px}#hs .gr .ch button small{font-size:11px}#hs .al{position:sticky;bottom:0;z-index:3;background:#fff;margin:4px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#hs .dt{margin-bottom:calc(14px + env(safe-area-inset-bottom))}#hs .tm{margin-bottom:calc(14px + env(safe-area-inset-bottom))}}`;
 function hizliSec(s) {
   const o = VARY[s], u = URUN[s]; if (!o || !u) return;
   let w = document.getElementById('hs');
@@ -1022,16 +1024,30 @@ function hizliSec(s) {
   const galT = (typeof GAL !== 'undefined' && GAL[s]) || Object.values(window.__TV || {}).map((x) => x && !Array.isArray(x) && typeof x === 'object' && Array.isArray(x[s]) && x[s].length && x[s].every((y) => typeof y === 'string' && /\.(webp|jpe?g|png)$/.test(y)) ? x[s] : null).find(Boolean); // ürünün tüm görselleri (ortak veri: GAL)
   const gal = [...new Set((o.g && o.g.length ? o.g : galT && galT.length ? galT : [u[5]]).map((x) => IMG(x)))];
   let sec = o.v.findIndex((x) => x[3]); if (sec < 0) sec = 0; let adet = 1, gi = 0, gorsel = null;
+  // Çok gruplu seçenek (ör. Renk / Boy): ürün sayfasındaki gibi grup grup; renk görselli kutucuk, boyda ölçü (/urunbul/varyant.json)
+  const GA = String(o.t || '').split(' / ').map((x) => x.trim()), PR = o.v.map((x) => String(x[0]).split(' / ').map((y) => y.trim()));
+  const COK = GA.length > 1 && PR.every((p) => p.length === GA.length), GD = COK ? GA.map((g, k) => [...new Set(PR.map((p) => p[k]))]) : [];
+  const RENK = COK && new Set(o.v.map((x) => x[4]).filter(Boolean)).size > 1, noB = (d) => String(d).replace(/(\d)\s*No$/i, '$1 NO');
+  const grCiz = () => { const gr = w.querySelector('.gr'); if (!gr) return; const vg = (window.__teVG || {})[s] || {}, cur = PR[sec];
+    gr.innerHTML = GA.map((g, k) => { const renk = RENK && /renk/i.test(g), boy = /boy/i.test(g);
+      return `<div class="vg"><span class="et">${esc(g)}: <b>${esc(noB(cur[k]))}</b></span><div class="${renk ? 'vr' : 'ch'}">${GD[k].map((d) => { const q = cur.slice(); q[k] = d; const j = PR.findIndex((p) => p.join('|') === q.join('|')), yok = j < 0 || !o.v[j][3], on = cur[k] === d;
+        if (renk) { const jj = PR.findIndex((p) => p[k] === d), im = o.v[j < 0 ? jj : j][4]; return `<button type="button" data-k="${k}" data-d="${esc(d)}" class="${on ? 'on' : ''}${yok ? ' yok' : ''}" aria-label="${esc(g + ': ' + d)}"><span class="sw"><img src="${IMG(im).replace(/\/image_(540|1080)\./, '/image_360.')}" alt="" loading="lazy"></span><span class="sa">${esc(d)}</span></button>`; }
+        const n = (/(\d+)\s*No$/i.exec(d) || [])[1], ol = boy && vg.o && n != null ? vg.o[n] : '';
+        return `<button type="button" data-k="${k}" data-d="${esc(d)}" class="${on ? 'on' : ''}${yok ? ' yok' : ''}">${esc(noB(d))}${ol ? `<small>${esc(ol)}</small>` : ''}</button>`; }).join('')}</div></div>`; }).join(''); };
+  if (COK && !window.__teVG) { window.__teVG = {}; fetch('/urunbul/varyant.json').then((r) => (r.ok ? r.json() : {})).then((d) => { window.__teVG = d || {}; grCiz(); }).catch(() => {}); }
   w.className = 'on';
   w.innerHTML = `<div class="k"><button class="x" aria-label="Kapat">×</button><div class="g"><img alt=""><button class="ok s" aria-label="Önceki görsel">‹</button><button class="ok d" aria-label="Sonraki görsel">›</button></div>
-   <div class="i">${u[1] ? `<span class="mk">${esc(u[1])}</span>` : ''}<h3>${esc(u[0])}</h3><div class="fy"></div><span class="et">${esc(o.t || 'Seçenek')}</span>
-   <div class="ch">${o.v.map((x, i) => `<button type="button" data-i="${i}" ${x[3] ? '' : 'disabled title="Stokta yok"'}>${esc(x[0])}</button>`).join('')}</div>
+   <div class="i">${u[1] ? `<span class="mk">${esc(u[1])}</span>` : ''}<h3>${esc(u[0])}</h3><div class="fy"></div>${COK ? '<div class="gr"></div><div class="ch" hidden></div>' : `<span class="et">${esc(o.t || 'Seçenek')}</span>
+   <div class="ch">${o.v.map((x, i) => `<button type="button" data-i="${i}" ${x[3] ? '' : 'disabled title="Stokta yok"'}>${esc(x[0])}</button>`).join('')}</div>`}
    <div class="al"><div class="ad"><button type="button" data-a="-1" aria-label="Azalt">−</button><span>1</span><button type="button" data-a="1" aria-label="Artır">+</button></div><button type="button" class="ekle">Sepete ekle</button></div>
    <a class="dt" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">Ürün detaylarını gör</a></div></div>`;
   const $ = (q) => w.querySelector(q), img = $('.g img');
   const ciz = () => { const v = o.v[sec]; $('.fy').innerHTML = `<b>${para(v[1])}</b>${v[2] && v[2] > v[1] ? `<s>${para(v[2])}</s><span class="ind">%${Math.round((1 - v[1] / v[2]) * 100)}</span>` : ''}`;
-    w.querySelectorAll('.ch button').forEach((b) => b.classList.toggle('on', +b.dataset.i === sec)); img.src = gorsel || (v[4] ? IMG(v[4]) : gal[gi]); img.alt = u[0] + ' – ' + v[0]; $('.ad span').textContent = adet; };
+    w.querySelectorAll('.ch button').forEach((b) => b.classList.toggle('on', +b.dataset.i === sec)); img.src = gorsel || (v[4] ? IMG(v[4]) : gal[gi]); img.alt = u[0] + ' – ' + v[0]; $('.ad span').textContent = adet; if (COK) grCiz(); };
   $('.ch').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; sec = +b.dataset.i; gorsel = null; w.classList.remove('bitti'); ciz(); };
+  if (COK) $('.gr').onclick = (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = +b.dataset.k, d = b.dataset.d, q = PR[sec].slice(); q[k] = d;
+    let j = PR.findIndex((p) => p.join('|') === q.join('|')); if (j < 0 || !o.v[j][3]) { const a = PR.findIndex((p, i) => p[k] === d && o.v[i][3]); if (a >= 0) j = a; else if (j < 0) j = PR.findIndex((p) => p[k] === d); }
+    if (j < 0) return; sec = j; gorsel = null; w.classList.remove('bitti'); ciz(); };
   $('.ad').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; adet = Math.max(1, Math.min(99, adet + +b.dataset.a)); ciz(); };
   const kay = (d) => { gi = (gi + d + gal.length) % gal.length; gorsel = gal[gi]; ciz(); };
   $('.ok.s').onclick = () => kay(-1); $('.ok.d').onclick = () => kay(1);
