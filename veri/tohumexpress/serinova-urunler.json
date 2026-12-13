@@ -1,0 +1,2456 @@
+[
+{
+"S": "serinova-kure-saksi",
+"AD": "Serinova Küre Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/kure-saksi-dekoratif-ic-mekan",
+"KAYNAK_ID": "2202",
+"G": 3,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 439.9,
+"kf": 399.9,
+"s": 89,
+"sku": "20-KURST107102-200100",
+"bar": "8680648670135",
+"img": "serinova-kure-saksi-r-antrasit",
+"kid": 2772
+},
+{
+"d": "Antrasit / 2 No",
+"f": 659.9,
+"kf": 599.9,
+"s": 73,
+"sku": "20-KURST207102-200100",
+"bar": "8680648669894",
+"img": "serinova-kure-saksi-r-antrasit",
+"kid": 2775
+},
+{
+"d": "Antrasit / 3 No",
+"f": 1429.9,
+"kf": 1299.9,
+"s": 961,
+"sku": "20-KURST307102-200100",
+"bar": "8680648670630",
+"img": "serinova-kure-saksi-r-antrasit",
+"kid": 2778
+},
+{
+"d": "Beyaz / 1 No",
+"f": 439.9,
+"kf": 399.9,
+"s": 41,
+"sku": "20-KURST107201-200100",
+"bar": "8680648670128",
+"img": "serinova-kure-saksi-r-beyaz",
+"kid": 2773
+},
+{
+"d": "Beyaz / 2 No",
+"f": 659.9,
+"kf": 599.9,
+"s": 37,
+"sku": "20-KURST207201-200100",
+"bar": "8680648669887",
+"img": "serinova-kure-saksi-r-beyaz",
+"kid": 2776
+},
+{
+"d": "Beyaz / 3 No",
+"f": 1429.9,
+"kf": 1299.9,
+"s": 970,
+"sku": "20-KURST307201-200100",
+"bar": "8680648670623",
+"img": "serinova-kure-saksi-r-beyaz",
+"kid": 2779
+},
+{
+"d": "Mocha / 1 No",
+"f": 439.9,
+"kf": 399.9,
+"s": 63,
+"sku": "20-KURST107214-200100",
+"bar": "8680648670111",
+"img": "serinova-kure-saksi-r-mocha",
+"kid": 2774
+},
+{
+"d": "Mocha / 2 No",
+"f": 659.9,
+"kf": 599.9,
+"s": 951,
+"sku": "20-KURST207214-200100",
+"bar": "8680648669870",
+"img": "serinova-kure-saksi-r-mocha",
+"kid": 2777
+},
+{
+"d": "Mocha / 3 No",
+"f": 1429.9,
+"kf": 1299.9,
+"s": 959,
+"sku": "20-KURST307214-200100",
+"bar": "8680648670616",
+"img": "serinova-kure-saksi-r-mocha",
+"kid": 2780
+}
+]
+},
+{
+"S": "serinova-bahce-depolama-sandigi-140-l",
+"AD": "Serinova Bahçe Depolama Sandığı 140 L",
+"MARKA": "Serinova",
+"KAT": "ekipman",
+"ALT": [
+"Bahçe Mobilyası ve Depolama"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/bahce-depolama-sandigi-140l-antrasit",
+"KAYNAK_ID": "2869",
+"G": 6,
+"F": 659.9,
+"KF": 599.9,
+"STOK": 802,
+"SKU": "20-BDS011102-200100",
+"BARKOD": ""
+},
+{
+"S": "serinova-bahce-depolama-sandigi-320-l-kapakli",
+"AD": "Serinova Bahçe Depolama Sandığı 320 L Kapaklı",
+"MARKA": "Serinova",
+"KAT": "ekipman",
+"ALT": [
+"Bahçe Mobilyası ve Depolama"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/bahce-depolama-sandigi-320l-antrasit",
+"KAYNAK_ID": "2871",
+"G": 6,
+"F": 1649.9,
+"KF": 1499.9,
+"STOK": 370,
+"SKU": "20-BDS111102-200100",
+"BARKOD": ""
+},
+{
+"S": "serinova-arajman-saksi",
+"AD": "Serinova Arajman Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/arajman",
+"KAYNAK_ID": "5741",
+"G": 6,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 0 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 1000,
+"sku": "20-A00008101-200100",
+"bar": "8680648617093",
+"img": "serinova-arajman-saksi-r-kiremit",
+"kid": 5833
+},
+{
+"d": "Kiremit / 1 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 1000,
+"sku": "20-A00108101-200100",
+"bar": "8680648617154",
+"img": "serinova-arajman-saksi-r-kiremit",
+"kid": 5835
+},
+{
+"d": "Kiremit / 2 No",
+"f": 252.9,
+"kf": 229.9,
+"s": 1000,
+"sku": "20-A00208101-200100",
+"bar": "8680648617215",
+"img": "serinova-arajman-saksi-r-kiremit",
+"kid": 5837
+},
+{
+"d": "Kiremit / 3 No",
+"f": 296.9,
+"kf": 269.9,
+"s": 1000,
+"sku": "20-A00308101-200100",
+"bar": "8680648617277",
+"img": "serinova-arajman-saksi-r-kiremit",
+"kid": 5839
+},
+{
+"d": "Kiremit / 4 No",
+"f": 472.9,
+"kf": 429.9,
+"s": 993,
+"sku": "20-A00408101-200100",
+"bar": "8680648617338",
+"img": "serinova-arajman-saksi-r-kiremit",
+"kid": 5841
+},
+{
+"d": "Kiremit / 5 No",
+"f": 714.9,
+"kf": 649.9,
+"s": 994,
+"sku": "20-A00508101-200100",
+"bar": "8680648617390",
+"img": "serinova-arajman-saksi-r-kiremit",
+"kid": 5843
+},
+{
+"d": "Yeşil / 0 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 1000,
+"sku": "20-A00010103-200100",
+"bar": "8680648617123",
+"img": "serinova-arajman-saksi-r-yesil",
+"kid": 5834
+},
+{
+"d": "Yeşil / 1 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 1000,
+"sku": "20-A00110103-200100",
+"bar": "8680648617185",
+"img": "serinova-arajman-saksi-r-yesil",
+"kid": 5836
+},
+{
+"d": "Yeşil / 2 No",
+"f": 252.9,
+"kf": 229.9,
+"s": 1000,
+"sku": "20-A00210103-200100",
+"bar": "8680648617246",
+"img": "serinova-arajman-saksi-r-yesil",
+"kid": 5838
+},
+{
+"d": "Yeşil / 3 No",
+"f": 296.9,
+"kf": 269.9,
+"s": 1000,
+"sku": "20-A00310103-200100",
+"bar": "8680648617307",
+"img": "serinova-arajman-saksi-r-yesil",
+"kid": 5840
+},
+{
+"d": "Yeşil / 4 No",
+"f": 472.9,
+"kf": 429.9,
+"s": 1000,
+"sku": "20-A00410103-200100",
+"bar": "8680648617369",
+"img": "serinova-arajman-saksi-r-yesil",
+"kid": 5842
+},
+{
+"d": "Yeşil / 5 No",
+"f": 714.9,
+"kf": 649.9,
+"s": 1000,
+"sku": "20-A00510103-200100",
+"bar": "8680648617420",
+"img": "serinova-arajman-saksi-r-yesil",
+"kid": 5844
+}
+]
+},
+{
+"S": "serinova-ayakli-bahce-sera-saksisi-fanuslu",
+"AD": "Serinova Ayaklı Bahçe Sera Saksısı Fanuslu",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Bahçe ve Dış Mekân Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/ayakli-bahce-saksi",
+"KAYNAK_ID": "5742",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 3 No",
+"f": 1649.9,
+"kf": 1499.9,
+"s": 0,
+"sku": "20-AB0311102-200100",
+"bar": "8680648666626",
+"img": "serinova-ayakli-bahce-sera-saksisi-fanuslu-r-antrasit",
+"kid": 6612
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 1649.9,
+"kf": 1499.9,
+"s": 2,
+"sku": "20-AB0301204-200100",
+"bar": "8680648666633",
+"img": "serinova-ayakli-bahce-sera-saksisi-fanuslu-r-kirli-beyaz",
+"kid": 6613
+}
+]
+},
+{
+"S": "serinova-ayakli-bahce-saksisi",
+"AD": "Serinova Ayaklı Bahçe Saksısı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Bahçe ve Dış Mekân Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/ayakli-bahce",
+"KAYNAK_ID": "5743",
+"G": 2,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 2 No",
+"f": 1594.9,
+"kf": 1449.9,
+"s": 100,
+"sku": "20-AB0211102-200100",
+"bar": "8680648615334",
+"img": "serinova-ayakli-bahce-saksisi-r-antrasit",
+"kid": 6609
+},
+{
+"d": "Kirli Beyaz / 2 No",
+"f": 1594.9,
+"kf": 1449.9,
+"s": 996,
+"sku": "20-AB0201204-200100",
+"bar": "8680648615341",
+"img": "serinova-ayakli-bahce-saksisi-r-kirli-beyaz",
+"kid": 6610
+}
+]
+},
+{
+"S": "serinova-amasra-saksi",
+"AD": "Serinova Amasra Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/amasra-saksi",
+"KAYNAK_ID": "5745",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 0,
+"sku": "20-ASR101102-200100",
+"bar": "8680648652391",
+"img": "serinova-amasra-saksi-r-antrasit",
+"kid": 5851
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 0,
+"sku": "20-ASR101204-200100",
+"bar": "8680648613828",
+"img": "serinova-amasra-saksi-r-kirli-beyaz",
+"kid": 5852
+},
+{
+"d": "Mocha / 1 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 0,
+"sku": "20-ASR101214-200100",
+"bar": "8680648652407",
+"img": "serinova-amasra-saksi-r-mocha",
+"kid": 5853
+}
+]
+},
+{
+"S": "serinova-damla-saksi",
+"AD": "Serinova Damla Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/damla-saksi",
+"KAYNAK_ID": "5746",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 3 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 0,
+"sku": "20-D00308101-200100",
+"bar": "8680648616409",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5854
+},
+{
+"d": "Kiremit / 4 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 0,
+"sku": "20-D00408101-200100",
+"bar": "8680648616461",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5856
+},
+{
+"d": "Kiremit / 5 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 0,
+"sku": "20-D00508101-200100",
+"bar": "8680648616522",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5858
+},
+{
+"d": "Kiremit / 6 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 0,
+"sku": "20-D00608101-200100",
+"bar": "8680648616584",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5860
+},
+{
+"d": "Kiremit / 7 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 0,
+"sku": "20-D00708101-200100",
+"bar": "8680648616645",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5862
+},
+{
+"d": "Kiremit / 8 No",
+"f": 318.9,
+"kf": 289.9,
+"s": 0,
+"sku": "20-D00808101-200100",
+"bar": "8680648616737",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5864
+},
+{
+"d": "Kiremit / 9 No",
+"f": 417.9,
+"kf": 379.9,
+"s": 0,
+"sku": "20-D00908101-200100",
+"bar": "8680648616829",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5866
+},
+{
+"d": "Kiremit / 10 No",
+"f": 549.9,
+"kf": 499.9,
+"s": 0,
+"sku": "20-D01008101-200100",
+"bar": "8680648616911",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5868
+},
+{
+"d": "Kiremit / 11 No",
+"f": 824.9,
+"kf": 749.9,
+"s": 0,
+"sku": "20-D01108101-200100",
+"bar": "8680648617000",
+"img": "serinova-damla-saksi-r-kiremit",
+"kid": 5870
+},
+{
+"d": "Yeşil / 3 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 0,
+"sku": "20-D00310103-200100",
+"bar": "8680648616430",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5855
+},
+{
+"d": "Yeşil / 4 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 0,
+"sku": "20-D00410103-200100",
+"bar": "8680648616492",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5857
+},
+{
+"d": "Yeşil / 5 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 0,
+"sku": "20-D00510103-200100",
+"bar": "8680648616553",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5859
+},
+{
+"d": "Yeşil / 6 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 0,
+"sku": "20-D00610103-200100",
+"bar": "8680648616614",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5861
+},
+{
+"d": "Yeşil / 7 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 0,
+"sku": "20-D00710103-200100",
+"bar": "8680648616676",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5863
+},
+{
+"d": "Yeşil / 8 No",
+"f": 318.9,
+"kf": 289.9,
+"s": 0,
+"sku": "20-D00810103-200100",
+"bar": "8680648616768",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5865
+},
+{
+"d": "Yeşil / 9 No",
+"f": 417.9,
+"kf": 379.9,
+"s": 0,
+"sku": "20-D00910103-200100",
+"bar": "8680648616850",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5867
+},
+{
+"d": "Yeşil / 10 No",
+"f": 549.9,
+"kf": 499.9,
+"s": 0,
+"sku": "20-D01010103-200100",
+"bar": "8680648616942",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5869
+},
+{
+"d": "Yeşil / 11 No",
+"f": 824.9,
+"kf": 749.9,
+"s": 0,
+"sku": "20-D01110103-200100",
+"bar": "8680648617031",
+"img": "serinova-damla-saksi-r-yesil",
+"kid": 5871
+}
+]
+},
+{
+"S": "serinova-damla-balkon-saksi",
+"AD": "Serinova Damla Balkon Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Balkon Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/damla-balkon-saksi-1-no-antrasit",
+"KAYNAK_ID": "5747",
+"G": 6,
+"F": 230.9,
+"KF": 209.9,
+"STOK": 50,
+"SKU": "20-DB0102102-200100",
+"BARKOD": ""
+},
+{
+"S": "serinova-damla-duvar-saksi",
+"AD": "Serinova Damla Duvar Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Askılı ve Duvar Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/damla-duvar-saksi",
+"KAYNAK_ID": "5748",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 0,
+"sku": "20-DD0108101-200100",
+"bar": "8680648612661",
+"img": "serinova-damla-duvar-saksi-r-kiremit",
+"kid": 5873
+},
+{
+"d": "Kiremit / 2 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 0,
+"sku": "20-DD0208101-200100",
+"bar": "8680648612692",
+"img": "serinova-damla-duvar-saksi-r-kiremit",
+"kid": 5876
+},
+{
+"d": "Kiremit / 3 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 0,
+"sku": "20-DD0308101-200100",
+"bar": "8680648612722",
+"img": "serinova-damla-duvar-saksi-r-kiremit",
+"kid": 5879
+},
+{
+"d": "Antrasit / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 0,
+"sku": "20-DD0111102-200100",
+"bar": "8680648612685",
+"img": "serinova-damla-duvar-saksi-r-antrasit",
+"kid": 5874
+},
+{
+"d": "Antrasit / 2 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 0,
+"sku": "20-DD0211102-200100",
+"bar": "8680648612715",
+"img": "serinova-damla-duvar-saksi-r-antrasit",
+"kid": 5877
+},
+{
+"d": "Antrasit / 3 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 0,
+"sku": "20-DD0311102-200100",
+"bar": "8680648612746",
+"img": "serinova-damla-duvar-saksi-r-antrasit",
+"kid": 5880
+},
+{
+"d": "Beyaz / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 0,
+"sku": "20-DD0101201-200100",
+"bar": "8680648612678",
+"img": "serinova-damla-duvar-saksi-r-beyaz",
+"kid": 5872
+},
+{
+"d": "Beyaz / 2 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 0,
+"sku": "20-DD0201201-200100",
+"bar": "8680648612708",
+"img": "serinova-damla-duvar-saksi-r-beyaz",
+"kid": 5875
+},
+{
+"d": "Beyaz / 3 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 0,
+"sku": "20-DD0301201-200100",
+"bar": "8680648612739",
+"img": "serinova-damla-duvar-saksi-r-beyaz",
+"kid": 5878
+}
+]
+},
+{
+"S": "serinova-damla-kose-saksi",
+"AD": "Serinova Damla Köşe Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/damla-kose-saksi",
+"KAYNAK_ID": "5749",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 0,
+"sku": "20-DK0108101-200100",
+"bar": "8680648612753",
+"img": "serinova-damla-kose-saksi-r-kiremit",
+"kid": 5882
+},
+{
+"d": "Antrasit / 1 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 0,
+"sku": "20-DK0110103-200100",
+"bar": "8680648612777",
+"img": "serinova-damla-kose-saksi-r-antrasit",
+"kid": 5883
+},
+{
+"d": "Beyaz / 1 No",
+"f": 197.9,
+"kf": 179.9,
+"s": 0,
+"sku": "20-DK0101201-200100",
+"bar": "8680648612760",
+"img": "serinova-damla-kose-saksi-r-beyaz",
+"kid": 5881
+}
+]
+},
+{
+"S": "serinova-damla-makrome-askili-saksi",
+"AD": "Serinova Damla Makrome Askılı Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Askılı ve Duvar Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/damla-makrome",
+"KAYNAK_ID": "5750",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-DM0108101-200100",
+"bar": "8680648614672",
+"img": "serinova-damla-makrome-askili-saksi-r-kiremit",
+"kid": 5884
+},
+{
+"d": "Kiremit / 2 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-DM0208101-200100",
+"bar": "8680648614696",
+"img": "serinova-damla-makrome-askili-saksi-r-kiremit",
+"kid": 5886
+},
+{
+"d": "Kiremit / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 47,
+"sku": "20-DM0308101-200100",
+"bar": "8680648614719",
+"img": "serinova-damla-makrome-askili-saksi-r-kiremit",
+"kid": 5888
+},
+{
+"d": "Yeşil / 1 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-DM0110103-200100",
+"bar": "8680648614689",
+"img": "serinova-damla-makrome-askili-saksi-r-yesil",
+"kid": 5885
+},
+{
+"d": "Yeşil / 2 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-DM0210103-200100",
+"bar": "8680648614702",
+"img": "serinova-damla-makrome-askili-saksi-r-yesil",
+"kid": 5887
+},
+{
+"d": "Yeşil / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 50,
+"sku": "20-DM0310103-200100",
+"bar": "8680648614726",
+"img": "serinova-damla-makrome-askili-saksi-r-yesil",
+"kid": 5889
+}
+]
+},
+{
+"S": "serinova-donence-saksi-3lu-set",
+"AD": "Serinova Dönence Saksı 3'lü Set",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/donence-saksi-3lu-set",
+"KAYNAK_ID": "5751",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 351.9,
+"kf": 319.9,
+"s": 50,
+"sku": "20-DNC101102-200100",
+"bar": "8680648650069",
+"img": "serinova-donence-saksi-3lu-set-r-antrasit",
+"kid": 5890
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 351.9,
+"kf": 319.9,
+"s": 50,
+"sku": "20-DNC101204-200100",
+"bar": "8680648650526",
+"img": "serinova-donence-saksi-3lu-set-r-kirli-beyaz",
+"kid": 5891
+},
+{
+"d": "Mocha / 1 No",
+"f": 351.9,
+"kf": 319.9,
+"s": 49,
+"sku": "20-DNC101214-200100",
+"bar": "8680648650083",
+"img": "serinova-donence-saksi-3lu-set-r-mocha",
+"kid": 5892
+}
+]
+},
+{
+"S": "serinova-elvan-arajman-saksi",
+"AD": "Serinova Elvan Arajman Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/elvan-arajman-saksi",
+"KAYNAK_ID": "5752",
+"G": 1,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-EAS101102-200100",
+"bar": "8680648663823",
+"img": "serinova-elvan-arajman-saksi-r-antrasit",
+"kid": 5893
+},
+{
+"d": "Antrasit / 2 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 50,
+"sku": "20-EAS201102-200100",
+"bar": "8680648663885",
+"img": "serinova-elvan-arajman-saksi-r-antrasit",
+"kid": 5896
+},
+{
+"d": "Antrasit / 3 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 50,
+"sku": "20-EAS301102-200100",
+"bar": "8680648663946",
+"img": "serinova-elvan-arajman-saksi-r-antrasit",
+"kid": 5899
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 33,
+"sku": "20-EAS101204-200100",
+"bar": "8680648663861",
+"img": "serinova-elvan-arajman-saksi-r-kirli-beyaz",
+"kid": 5894
+},
+{
+"d": "Kirli Beyaz / 2 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 42,
+"sku": "20-EAS201204-200100",
+"bar": "8680648663922",
+"img": "serinova-elvan-arajman-saksi-r-kirli-beyaz",
+"kid": 5897
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 50,
+"sku": "20-EAS301204-200100",
+"bar": "8680648663984",
+"img": "serinova-elvan-arajman-saksi-r-kirli-beyaz",
+"kid": 5900
+},
+{
+"d": "Mocha / 1 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-EAS101214-200100",
+"bar": "8680648663830",
+"img": "serinova-elvan-arajman-saksi-r-mocha",
+"kid": 5895
+},
+{
+"d": "Mocha / 2 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 50,
+"sku": "20-EAS201214-200100",
+"bar": "8680648663892",
+"img": "serinova-elvan-arajman-saksi-r-mocha",
+"kid": 5898
+},
+{
+"d": "Mocha / 3 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 45,
+"sku": "20-EAS301214-200100",
+"bar": "8680648663953",
+"img": "serinova-elvan-arajman-saksi-r-mocha",
+"kid": 5901
+}
+]
+},
+{
+"S": "serinova-elvan-kaktus-saksi",
+"AD": "Serinova Elvan Kaktüs Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"İç Mekân Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/elvan-kaktus-saksi",
+"KAYNAK_ID": "5753",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 50,
+"sku": "20-EKS101102-200100",
+"bar": "8680648651950",
+"img": "serinova-elvan-kaktus-saksi-r-antrasit",
+"kid": 5902
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 50,
+"sku": "20-EKS101204-200100",
+"bar": "8680648624633",
+"img": "serinova-elvan-kaktus-saksi-r-kirli-beyaz",
+"kid": 5903
+},
+{
+"d": "Mocha / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 50,
+"sku": "20-EKS101214-200100",
+"bar": "8680648651967",
+"img": "serinova-elvan-kaktus-saksi-r-mocha",
+"kid": 5904
+}
+]
+},
+{
+"S": "serinova-elvan-saksi",
+"AD": "Serinova Elvan Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/elvan-saksi",
+"KAYNAK_ID": "5754",
+"G": 3,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 50,
+"sku": "20-ES0111102-200100",
+"bar": "8680648651837",
+"img": "serinova-elvan-saksi-r-antrasit",
+"kid": 5907
+},
+{
+"d": "Antrasit / 3 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-ES0311102-200100",
+"bar": "8680648651875",
+"img": "serinova-elvan-saksi-r-antrasit",
+"kid": 5910
+},
+{
+"d": "Antrasit / 5 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-ES0511102-200100",
+"bar": "8680648651912",
+"img": "serinova-elvan-saksi-r-antrasit",
+"kid": 5913
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 50,
+"sku": "20-ES0101204-200100",
+"bar": "8680648613521",
+"img": "serinova-elvan-saksi-r-kirli-beyaz",
+"kid": 5905
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-ES0301204-200100",
+"bar": "8680648613606",
+"img": "serinova-elvan-saksi-r-kirli-beyaz",
+"kid": 5908
+},
+{
+"d": "Kirli Beyaz / 5 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-ES0501204-200100",
+"bar": "8680648613682",
+"img": "serinova-elvan-saksi-r-kirli-beyaz",
+"kid": 5911
+},
+{
+"d": "Mocha / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 49,
+"sku": "20-ES0101214-200100",
+"bar": "8680648651844",
+"img": "serinova-elvan-saksi-r-mocha",
+"kid": 5906
+},
+{
+"d": "Mocha / 3 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-ES0301214-200100",
+"bar": "8680648651882",
+"img": "serinova-elvan-saksi-r-mocha",
+"kid": 5909
+},
+{
+"d": "Mocha / 5 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-ES0501214-200100",
+"bar": "8680648651929",
+"img": "serinova-elvan-saksi-r-mocha",
+"kid": 5912
+}
+]
+},
+{
+"S": "serinova-hasir-balkon-saksi",
+"AD": "Serinova Hasır Balkon Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Balkon Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/hasir-balkon-saksi",
+"KAYNAK_ID": "5755",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 307.9,
+"kf": 279.9,
+"s": 50,
+"sku": "20-HB0108101-200100",
+"bar": "8680648614153",
+"img": "serinova-hasir-balkon-saksi-r-kiremit",
+"kid": 5915
+},
+{
+"d": "Kiremit / 2 No",
+"f": 428.9,
+"kf": 389.9,
+"s": 50,
+"sku": "20-HB0208101-200100",
+"bar": "8680648614184",
+"img": "serinova-hasir-balkon-saksi-r-kiremit",
+"kid": 5918
+},
+{
+"d": "Kiremit / 3 No",
+"f": 505.9,
+"kf": 459.9,
+"s": 50,
+"sku": "20-HB0308101-200100",
+"bar": "8680648614214",
+"img": "serinova-hasir-balkon-saksi-r-kiremit",
+"kid": 5921
+},
+{
+"d": "Antrasit / 1 No",
+"f": 307.9,
+"kf": 279.9,
+"s": 50,
+"sku": "20-HB0111102-200100",
+"bar": "8680648614177",
+"img": "serinova-hasir-balkon-saksi-r-antrasit",
+"kid": 5916
+},
+{
+"d": "Antrasit / 2 No",
+"f": 428.9,
+"kf": 389.9,
+"s": 50,
+"sku": "20-HB0211102-200100",
+"bar": "8680648614207",
+"img": "serinova-hasir-balkon-saksi-r-antrasit",
+"kid": 5919
+},
+{
+"d": "Antrasit / 3 No",
+"f": 505.9,
+"kf": 459.9,
+"s": 49,
+"sku": "20-HB0311102-200100",
+"bar": "8680648614238",
+"img": "serinova-hasir-balkon-saksi-r-antrasit",
+"kid": 5922
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 307.9,
+"kf": 279.9,
+"s": 48,
+"sku": "20-HB0101204-200100",
+"bar": "8680648614160",
+"img": "serinova-hasir-balkon-saksi-r-kirli-beyaz",
+"kid": 5914
+},
+{
+"d": "Kirli Beyaz / 2 No",
+"f": 428.9,
+"kf": 389.9,
+"s": 50,
+"sku": "20-HB0201204-200100",
+"bar": "8680648614191",
+"img": "serinova-hasir-balkon-saksi-r-kirli-beyaz",
+"kid": 5917
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 505.9,
+"kf": 459.9,
+"s": 50,
+"sku": "20-HB0301204-200100",
+"bar": "8680648614221",
+"img": "serinova-hasir-balkon-saksi-r-kirli-beyaz",
+"kid": 5920
+}
+]
+},
+{
+"S": "serinova-hisar-kare-saksi",
+"AD": "Serinova Hisar Kare Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Bahçe ve Dış Mekân Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/hisar-kare-saksi",
+"KAYNAK_ID": "5756",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 3 No",
+"f": 494.9,
+"kf": 449.9,
+"s": 50,
+"sku": "20-HK0308101-200100",
+"bar": "8680648624930",
+"img": "serinova-hisar-kare-saksi-r-kiremit",
+"kid": 5923
+},
+{
+"d": "Kiremit / 4 No",
+"f": 824.9,
+"kf": 749.9,
+"s": 49,
+"sku": "20-HK0408101-200100",
+"bar": "8680648624961",
+"img": "serinova-hisar-kare-saksi-r-kiremit",
+"kid": 5926
+},
+{
+"d": "Kiremit / 5 No",
+"f": 1209.9,
+"kf": 1099.9,
+"s": 47,
+"sku": "20-HK0508101-200100",
+"bar": "8680648624992",
+"img": "serinova-hisar-kare-saksi-r-kiremit",
+"kid": 5929
+},
+{
+"d": "Antrasit / 3 No",
+"f": 494.9,
+"kf": 449.9,
+"s": 50,
+"sku": "20-HK0311102-200100",
+"bar": "8680648624947",
+"img": "serinova-hisar-kare-saksi-r-antrasit",
+"kid": 5925
+},
+{
+"d": "Antrasit / 4 No",
+"f": 824.9,
+"kf": 749.9,
+"s": 48,
+"sku": "20-HK0411102-200100",
+"bar": "8680648624978",
+"img": "serinova-hisar-kare-saksi-r-antrasit",
+"kid": 5928
+},
+{
+"d": "Antrasit / 5 No",
+"f": 1209.9,
+"kf": 1099.9,
+"s": 38,
+"sku": "20-HK0511102-200100",
+"bar": "8680648625005",
+"img": "serinova-hisar-kare-saksi-r-antrasit",
+"kid": 5931
+},
+{
+"d": "Mocha / 3 No",
+"f": 494.9,
+"kf": 449.9,
+"s": 50,
+"sku": "20-HK0309214-200100",
+"bar": "8680648651417",
+"img": "serinova-hisar-kare-saksi-r-mocha",
+"kid": 5924
+},
+{
+"d": "Mocha / 4 No",
+"f": 824.9,
+"kf": 749.9,
+"s": 47,
+"sku": "20-HK0409214-200100",
+"bar": "8680648651479",
+"img": "serinova-hisar-kare-saksi-r-mocha",
+"kid": 5927
+},
+{
+"d": "Mocha / 5 No",
+"f": 1209.9,
+"kf": 1099.9,
+"s": 47,
+"sku": "20-HK0509214-200100",
+"bar": "8680648651530",
+"img": "serinova-hisar-kare-saksi-r-mocha",
+"kid": 5930
+}
+]
+},
+{
+"S": "serinova-hasir-saksi",
+"AD": "Serinova Hasır Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/hasir-saksi",
+"KAYNAK_ID": "5758",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 50,
+"sku": "20-HS0108101-200100",
+"bar": "8680648614252",
+"img": "serinova-hasir-saksi-r-kiremit",
+"kid": 5933
+},
+{
+"d": "Kiremit / 2 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 50,
+"sku": "20-HS0208101-200100",
+"bar": "8680648614283",
+"img": "serinova-hasir-saksi-r-kiremit",
+"kid": 5936
+},
+{
+"d": "Kiremit / 3 No",
+"f": 340.9,
+"kf": 309.9,
+"s": 50,
+"sku": "20-HS0308101-200100",
+"bar": "8680648614313",
+"img": "serinova-hasir-saksi-r-kiremit",
+"kid": 5939
+},
+{
+"d": "Kiremit / 4 No",
+"f": 450.9,
+"kf": 409.9,
+"s": 50,
+"sku": "20-HS0408101-200100",
+"bar": "8680648614344",
+"img": "serinova-hasir-saksi-r-kiremit",
+"kid": 5942
+},
+{
+"d": "Kiremit / 5 No",
+"f": 604.9,
+"kf": 549.9,
+"s": 49,
+"sku": "20-HS0508101-200100",
+"bar": "8680648614375",
+"img": "serinova-hasir-saksi-r-kiremit",
+"kid": 5945
+},
+{
+"d": "Kiremit / 6 No",
+"f": 934.9,
+"kf": 849.9,
+"s": 49,
+"sku": "20-HS0608101-200100",
+"bar": "8680648614405",
+"img": "serinova-hasir-saksi-r-kiremit",
+"kid": 5948
+},
+{
+"d": "Antrasit / 1 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 50,
+"sku": "20-HS0111102-200100",
+"bar": "8680648614276",
+"img": "serinova-hasir-saksi-r-antrasit",
+"kid": 5934
+},
+{
+"d": "Antrasit / 2 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 50,
+"sku": "20-HS0211102-200100",
+"bar": "8680648614306",
+"img": "serinova-hasir-saksi-r-antrasit",
+"kid": 5937
+},
+{
+"d": "Antrasit / 3 No",
+"f": 340.9,
+"kf": 309.9,
+"s": 50,
+"sku": "20-HS0311102-200100",
+"bar": "8680648614337",
+"img": "serinova-hasir-saksi-r-antrasit",
+"kid": 5940
+},
+{
+"d": "Antrasit / 4 No",
+"f": 450.9,
+"kf": 409.9,
+"s": 50,
+"sku": "20-HS0411102-200100",
+"bar": "8680648614368",
+"img": "serinova-hasir-saksi-r-antrasit",
+"kid": 5943
+},
+{
+"d": "Antrasit / 5 No",
+"f": 604.9,
+"kf": 549.9,
+"s": 50,
+"sku": "20-HS0511102-200100",
+"bar": "8680648614399",
+"img": "serinova-hasir-saksi-r-antrasit",
+"kid": 5946
+},
+{
+"d": "Antrasit / 6 No",
+"f": 934.9,
+"kf": 849.9,
+"s": 50,
+"sku": "20-HS0611102-200100",
+"bar": "8680648614429",
+"img": "serinova-hasir-saksi-r-antrasit",
+"kid": 5949
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 230.9,
+"kf": 209.9,
+"s": 50,
+"sku": "20-HS0101204-200100",
+"bar": "8680648614269",
+"img": "serinova-hasir-saksi-r-kirli-beyaz",
+"kid": 5932
+},
+{
+"d": "Kirli Beyaz / 2 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 50,
+"sku": "20-HS0201204-200100",
+"bar": "8680648614290",
+"img": "serinova-hasir-saksi-r-kirli-beyaz",
+"kid": 5935
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 340.9,
+"kf": 309.9,
+"s": 50,
+"sku": "20-HS0301204-200100",
+"bar": "8680648614320",
+"img": "serinova-hasir-saksi-r-kirli-beyaz",
+"kid": 5938
+},
+{
+"d": "Kirli Beyaz / 4 No",
+"f": 450.9,
+"kf": 409.9,
+"s": 50,
+"sku": "20-HS0401204-200100",
+"bar": "8680648614351",
+"img": "serinova-hasir-saksi-r-kirli-beyaz",
+"kid": 5941
+},
+{
+"d": "Kirli Beyaz / 5 No",
+"f": 604.9,
+"kf": 549.9,
+"s": 49,
+"sku": "20-HS0501204-200100",
+"bar": "8680648614382",
+"img": "serinova-hasir-saksi-r-kirli-beyaz",
+"kid": 5944
+},
+{
+"d": "Kirli Beyaz / 6 No",
+"f": 934.9,
+"kf": 849.9,
+"s": 50,
+"sku": "20-HS0601204-200100",
+"bar": "8680648614412",
+"img": "serinova-hasir-saksi-r-kirli-beyaz",
+"kid": 5947
+}
+]
+},
+{
+"S": "serinova-istanbul-balkon-saksi",
+"AD": "Serinova İstanbul Balkon Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Balkon Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/istanbul-balkon-saksi",
+"KAYNAK_ID": "5759",
+"G": 1,
+"F": 791.9,
+"KF": 719.9,
+"STOK": 152,
+"SKU": "ISTANBULBALKONSA016VTRN",
+"BARKOD": ""
+},
+{
+"S": "serinova-istanbul-balkon-saksi-askisi",
+"AD": "Serinova İstanbul Balkon Saksı Askısı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Saksı Aksesuarları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/istanbul-balkon-metal-aski",
+"KAYNAK_ID": "5760",
+"G": 6,
+"F": 175.9,
+"KF": 159.9,
+"STOK": 44,
+"SKU": "10-IB0506202",
+"BARKOD": ""
+},
+{
+"S": "serinova-istanbul-bahce-citi-4lu",
+"AD": "Serinova İstanbul Bahçe Çiti 4'lü",
+"MARKA": "Serinova",
+"KAT": "ekipman",
+"ALT": [
+"Bahçe Mobilyası ve Depolama"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/istanbul-bahce-citi-4lu",
+"KAYNAK_ID": "5761",
+"G": 6,
+"F": 659.9,
+"KF": 599.9,
+"STOK": 298,
+"SKU": "ISTANBULBAHCECIT017VTRN",
+"BARKOD": ""
+},
+{
+"S": "serinova-istanbul-saksi",
+"AD": "Serinova İstanbul Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/istanbul-saksi",
+"KAYNAK_ID": "5762",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Beyaz / 2 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 50,
+"sku": "20-IS0201201-200100",
+"bar": "8680648610209",
+"img": "serinova-istanbul-saksi-r-beyaz",
+"kid": 5962
+},
+{
+"d": "Beyaz / 3 No",
+"f": 395.9,
+"kf": 359.9,
+"s": 50,
+"sku": "20-IS0301201-200100",
+"bar": "8680648610254",
+"img": "serinova-istanbul-saksi-r-beyaz",
+"kid": 5965
+},
+{
+"d": "Beyaz / 4 No",
+"f": 604.9,
+"kf": 549.9,
+"s": 46,
+"sku": "20-IS0401201-200100",
+"bar": "8680648610308",
+"img": "serinova-istanbul-saksi-r-beyaz",
+"kid": 5968
+},
+{
+"d": "Siyah / 2 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 50,
+"sku": "20-IS0201202-200100",
+"bar": "8680648610247",
+"img": "serinova-istanbul-saksi-r-siyah",
+"kid": 5963
+},
+{
+"d": "Siyah / 3 No",
+"f": 395.9,
+"kf": 359.9,
+"s": 49,
+"sku": "20-IS0301202-200100",
+"bar": "8680648610292",
+"img": "serinova-istanbul-saksi-r-siyah",
+"kid": 5966
+},
+{
+"d": "Siyah / 4 No",
+"f": 604.9,
+"kf": 549.9,
+"s": 50,
+"sku": "20-IS0401202-200100",
+"bar": "8680648610346",
+"img": "serinova-istanbul-saksi-r-siyah",
+"kid": 5969
+},
+{
+"d": "Yeni Yeşil / 2 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 50,
+"sku": "20-IS0201203-200100",
+"bar": "8680648610223",
+"img": "serinova-istanbul-saksi-r-yeni-yesil",
+"kid": 5964
+},
+{
+"d": "Yeni Yeşil / 3 No",
+"f": 395.9,
+"kf": 359.9,
+"s": 50,
+"sku": "20-IS0301203-200100",
+"bar": "8680648610278",
+"img": "serinova-istanbul-saksi-r-yeni-yesil",
+"kid": 5967
+},
+{
+"d": "Yeni Yeşil / 4 No",
+"f": 604.9,
+"kf": 549.9,
+"s": 50,
+"sku": "20-IS0401203-200100",
+"bar": "8680648610322",
+"img": "serinova-istanbul-saksi-r-yeni-yesil",
+"kid": 5970
+}
+]
+},
+{
+"S": "serinova-nehir-saksi",
+"AD": "Serinova Nehir Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/nehir-saksi",
+"KAYNAK_ID": "5763",
+"G": 1,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Amber Turuncusu / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-NHR0101238-200100",
+"bar": "8680648677226",
+"img": "serinova-nehir-saksi-r-amber-turuncusu",
+"kid": 6517
+},
+{
+"d": "Amber Turuncusu / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 48,
+"sku": "20-NHR0201238-200100",
+"bar": "8680648677202",
+"img": "serinova-nehir-saksi-r-amber-turuncusu",
+"kid": 6518
+},
+{
+"d": "Amber Turuncusu / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 46,
+"sku": "20-NHR0301238-200100",
+"bar": "8680648677011",
+"img": "serinova-nehir-saksi-r-amber-turuncusu",
+"kid": 6519
+},
+{
+"d": "Amber Turuncusu / 4 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 48,
+"sku": "20-NHR0401238-200100",
+"bar": "8680648677240",
+"img": "serinova-nehir-saksi-r-amber-turuncusu",
+"kid": 6520
+},
+{
+"d": "Antrasit / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-NHR0101102-200100",
+"bar": "8680648676786",
+"img": "serinova-nehir-saksi-r-antrasit",
+"kid": 6731
+},
+{
+"d": "Antrasit / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-NHR0201102-200100",
+"bar": "8680648676809",
+"img": "serinova-nehir-saksi-r-antrasit",
+"kid": 6732
+},
+{
+"d": "Antrasit / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 50,
+"sku": "20-NHR0301102-200100",
+"bar": "8680648676823",
+"img": "serinova-nehir-saksi-r-antrasit",
+"kid": 6733
+},
+{
+"d": "Antrasit / 4 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 0,
+"sku": "20-NHR0401102-200100",
+"bar": "8680648676847",
+"img": "serinova-nehir-saksi-r-antrasit",
+"kid": 6734
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-NHR0101221-200100",
+"bar": "8680648676779",
+"img": "serinova-nehir-saksi-r-kirli-beyaz",
+"kid": 5972
+},
+{
+"d": "Kirli Beyaz / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-NHR0201221-200100",
+"bar": "8680648676793",
+"img": "serinova-nehir-saksi-r-kirli-beyaz",
+"kid": 5975
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 49,
+"sku": "20-NHR0301221-200100",
+"bar": "8680648676816",
+"img": "serinova-nehir-saksi-r-kirli-beyaz",
+"kid": 5978
+},
+{
+"d": "Kirli Beyaz / 4 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 48,
+"sku": "20-NHR0401221-200100",
+"bar": "8680648676830",
+"img": "serinova-nehir-saksi-r-kirli-beyaz",
+"kid": 5981
+},
+{
+"d": "Matcha Yeşili / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-NHR0101239-200100",
+"bar": "8680648677219",
+"img": "serinova-nehir-saksi-r-matcha-yesili",
+"kid": 6513
+},
+{
+"d": "Matcha Yeşili / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-NHR0201239-200100",
+"bar": "8680648677196",
+"img": "serinova-nehir-saksi-r-matcha-yesili",
+"kid": 6514
+},
+{
+"d": "Matcha Yeşili / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 48,
+"sku": "20-NHR0301239-200100",
+"bar": "8680648677028",
+"img": "serinova-nehir-saksi-r-matcha-yesili",
+"kid": 6515
+},
+{
+"d": "Matcha Yeşili / 4 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 46,
+"sku": "20-NHR0401239-200100",
+"bar": "8680648677233",
+"img": "serinova-nehir-saksi-r-matcha-yesili",
+"kid": 6516
+},
+{
+"d": "Mocha / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-NHR0101214-200100",
+"bar": "8680648677257",
+"img": "serinova-nehir-saksi-r-mocha",
+"kid": 6735
+},
+{
+"d": "Mocha / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-NHR0201214-200100",
+"bar": "8680648677264",
+"img": "serinova-nehir-saksi-r-mocha",
+"kid": 6736
+},
+{
+"d": "Mocha / 3 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 49,
+"sku": "20-NHR0301214-200100",
+"bar": "8680648677271",
+"img": "serinova-nehir-saksi-r-mocha",
+"kid": 6737
+},
+{
+"d": "Mocha / 4 No",
+"f": 263.9,
+"kf": 239.9,
+"s": 43,
+"sku": "20-NHR0401214-200100",
+"bar": "8680648677288",
+"img": "serinova-nehir-saksi-r-mocha",
+"kid": 6738
+}
+]
+},
+{
+"S": "serinova-kapadokya-balkon-saksi",
+"AD": "Serinova Kapadokya Balkon Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Balkon Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/kapadokya-balkon-saksi",
+"KAYNAK_ID": "5765",
+"G": 5,
+"TIP": "Renk",
+"V": [
+{
+"d": "Antrasit",
+"f": 230.9,
+"kf": 209.9,
+"s": 50,
+"sku": "20-KAPB01102-200100",
+"bar": "8680648651325",
+"img": "serinova-kapadokya-balkon-saksi-r-antrasit",
+"kid": 5987
+}
+]
+},
+{
+"S": "serinova-kapadokya-balkon-saksi-kristal-seffaf",
+"AD": "Serinova Kapadokya Balkon Saksı Kristal Şeffaf",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Balkon Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/kapadokya-balkon-saksi-kristal-seffaf",
+"KAYNAK_ID": "5766",
+"G": 6,
+"F": 230.9,
+"KF": 209.9,
+"STOK": 0,
+"SKU": "20-KAPB05200-200100",
+"BARKOD": ""
+},
+{
+"S": "serinova-kemer-bahce-saksi",
+"AD": "Serinova Kemer Bahçe Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Bahçe ve Dış Mekân Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/kemer-bahce-saksi",
+"KAYNAK_ID": "5767",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 296.9,
+"kf": 269.9,
+"s": 50,
+"sku": "20-KBT0108101-200100",
+"bar": "8680648625715",
+"img": "serinova-kemer-bahce-saksi-r-kiremit",
+"kid": 5990
+},
+{
+"d": "Kiremit / 2 No",
+"f": 439.9,
+"kf": 399.9,
+"s": 48,
+"sku": "20-KBT0208101-200100",
+"bar": "8680648625746",
+"img": "serinova-kemer-bahce-saksi-r-kiremit",
+"kid": 5992
+},
+{
+"d": "Kiremit / 3 No",
+"f": 769.9,
+"kf": 699.9,
+"s": 50,
+"sku": "20-KBT0308101-200100",
+"bar": "8680648625777",
+"img": "serinova-kemer-bahce-saksi-r-kiremit",
+"kid": 5994
+},
+{
+"d": "Kiremit / 4 No",
+"f": 1209.9,
+"kf": 1099.9,
+"s": 50,
+"sku": "20-KBT0408101-200100",
+"bar": "8680648625807",
+"img": "serinova-kemer-bahce-saksi-r-kiremit",
+"kid": 5996
+},
+{
+"d": "Kiremit / 5 No",
+"f": 2419.9,
+"kf": 2199.9,
+"s": 50,
+"sku": "20-KBT0508101-200100",
+"bar": "8680648625838",
+"img": "serinova-kemer-bahce-saksi-r-kiremit",
+"kid": 5998
+},
+{
+"d": "Antrasit / 1 No",
+"f": 296.9,
+"kf": 269.9,
+"s": 48,
+"sku": "20-KBT0111102-200100",
+"bar": "8680648625722",
+"img": "serinova-kemer-bahce-saksi-r-antrasit",
+"kid": 5991
+},
+{
+"d": "Antrasit / 2 No",
+"f": 439.9,
+"kf": 399.9,
+"s": 44,
+"sku": "20-KBT0211102-200100",
+"bar": "8680648625753",
+"img": "serinova-kemer-bahce-saksi-r-antrasit",
+"kid": 5993
+},
+{
+"d": "Antrasit / 3 No",
+"f": 769.9,
+"kf": 699.9,
+"s": 48,
+"sku": "20-KBT0311102-200100",
+"bar": "8680648625784",
+"img": "serinova-kemer-bahce-saksi-r-antrasit",
+"kid": 5995
+},
+{
+"d": "Antrasit / 4 No",
+"f": 1209.9,
+"kf": 1099.9,
+"s": 36,
+"sku": "20-KBT0411102-200100",
+"bar": "8680648625814",
+"img": "serinova-kemer-bahce-saksi-r-antrasit",
+"kid": 5997
+},
+{
+"d": "Antrasit / 5 No",
+"f": 2419.9,
+"kf": 2199.9,
+"s": 50,
+"sku": "20-KBT0511102-200100",
+"bar": "8680648625845",
+"img": "serinova-kemer-bahce-saksi-r-antrasit",
+"kid": 5999
+}
+]
+},
+{
+"S": "serinova-kemer-balkon-saksi",
+"AD": "Serinova Kemer Balkon Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Balkon Saksıları"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/kemer-balkon-saksi",
+"KAYNAK_ID": "5768",
+"G": 4,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-KMB108101-200100",
+"bar": "8680648610001",
+"img": "serinova-kemer-balkon-saksi-r-kiremit",
+"kid": 6000
+},
+{
+"d": "Kiremit / 2 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 50,
+"sku": "20-KMB208101-200100",
+"bar": "8680648610032",
+"img": "serinova-kemer-balkon-saksi-r-kiremit",
+"kid": 6002
+},
+{
+"d": "Kiremit / 3 No",
+"f": 340.9,
+"kf": 309.9,
+"s": 48,
+"sku": "20-KMB308101-200100",
+"bar": "8680648624695",
+"img": "serinova-kemer-balkon-saksi-r-kiremit",
+"kid": 6004
+},
+{
+"d": "Antrasit / 1 No",
+"f": 208.9,
+"kf": 189.9,
+"s": 50,
+"sku": "20-KMB111102-200100",
+"bar": "8680648610018",
+"img": "serinova-kemer-balkon-saksi-r-antrasit",
+"kid": 6001
+},
+{
+"d": "Antrasit / 2 No",
+"f": 285.9,
+"kf": 259.9,
+"s": 47,
+"sku": "20-KMB211102-200100",
+"bar": "8680648610049",
+"img": "serinova-kemer-balkon-saksi-r-antrasit",
+"kid": 6003
+},
+{
+"d": "Antrasit / 3 No",
+"f": 340.9,
+"kf": 309.9,
+"s": 50,
+"sku": "20-KMB311102-200100",
+"bar": "8680648628457",
+"img": "serinova-kemer-balkon-saksi-r-antrasit",
+"kid": 6005
+}
+]
+},
+{
+"S": "serinova-yeni-kemer-saksi",
+"AD": "Serinova Yeni Kemer Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/yeni-kemer-saksi",
+"KAYNAK_ID": "5769",
+"G": 4,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Kiremit / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 50,
+"sku": "20-KM0108101-200100",
+"bar": "8680648670401",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6007
+},
+{
+"d": "Kiremit / 2 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 50,
+"sku": "20-KM0208101-200100",
+"bar": "8680648670395",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6009
+},
+{
+"d": "Kiremit / 3 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 50,
+"sku": "20-KM0308101-200100",
+"bar": "8680648670388",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6011
+},
+{
+"d": "Kiremit / 4 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KM0408101-200100",
+"bar": "8680648670371",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6013
+},
+{
+"d": "Kiremit / 5 No",
+"f": 252.9,
+"kf": 229.9,
+"s": 48,
+"sku": "20-KM0508101-200100",
+"bar": "8680648670364",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6015
+},
+{
+"d": "Kiremit / 6 No",
+"f": 329.9,
+"kf": 299.9,
+"s": 48,
+"sku": "20-KM0608101-200100",
+"bar": "8680648670302",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6017
+},
+{
+"d": "Kiremit / 7 No",
+"f": 538.9,
+"kf": 489.9,
+"s": 47,
+"sku": "20-KM0708101-200100",
+"bar": "8680648670289",
+"img": "serinova-yeni-kemer-saksi-r-kiremit",
+"kid": 6019
+},
+{
+"d": "Antrasit / 1 No",
+"f": 153.9,
+"kf": 139.9,
+"s": 48,
+"sku": "20-KM0111102-200100",
+"bar": "8680648670357",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6006
+},
+{
+"d": "Antrasit / 2 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 50,
+"sku": "20-KM0211102-200100",
+"bar": "8680648670340",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6008
+},
+{
+"d": "Antrasit / 3 No",
+"f": 164.9,
+"kf": 149.9,
+"s": 48,
+"sku": "20-KM0311102-200100",
+"bar": "8680648670333",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6010
+},
+{
+"d": "Antrasit / 4 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 49,
+"sku": "20-KM0411102-200100",
+"bar": "8680648670326",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6012
+},
+{
+"d": "Antrasit / 5 No",
+"f": 252.9,
+"kf": 229.9,
+"s": 50,
+"sku": "20-KM0511102-200100",
+"bar": "8680648670319",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6014
+},
+{
+"d": "Antrasit / 6 No",
+"f": 329.9,
+"kf": 299.9,
+"s": 50,
+"sku": "20-KM0611102-200100",
+"bar": "8680648670296",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6016
+},
+{
+"d": "Antrasit / 7 No",
+"f": 538.9,
+"kf": 489.9,
+"s": 50,
+"sku": "20-KM0711102-200100",
+"bar": "8680648670272",
+"img": "serinova-yeni-kemer-saksi-r-antrasit",
+"kid": 6018
+}
+]
+},
+{
+"S": "serinova-kristal-saksi",
+"AD": "Serinova Kristal Saksı",
+"MARKA": "Serinova",
+"KAT": "saksi",
+"ALT": [
+"Dekoratif Saksılar"
+],
+"KAYNAK": "https://www.serinovashop.com/urun/kristal-saksi",
+"KAYNAK_ID": "5770",
+"G": 5,
+"TIP": "Renk / Boy",
+"V": [
+{
+"d": "Antrasit / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-KRT101102-200100",
+"bar": "8680648650229",
+"img": "serinova-kristal-saksi-r-antrasit",
+"kid": 6020
+},
+{
+"d": "Antrasit / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KRT201102-200100",
+"bar": "8680648650113",
+"img": "serinova-kristal-saksi-r-antrasit",
+"kid": 6023
+},
+{
+"d": "Antrasit / 3 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KRT301102-200100",
+"bar": "8680648650274",
+"img": "serinova-kristal-saksi-r-antrasit",
+"kid": 6026
+},
+{
+"d": "Antrasit / 4 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 50,
+"sku": "20-KRT401102-200100",
+"bar": "8680648650168",
+"img": "serinova-kristal-saksi-r-antrasit",
+"kid": 6029
+},
+{
+"d": "Antrasit / 5 No",
+"f": 241.9,
+"kf": 219.9,
+"s": 50,
+"sku": "20-KRT501102-200100",
+"bar": "8680648650366",
+"img": "serinova-kristal-saksi-r-antrasit",
+"kid": 6032
+},
+{
+"d": "Kirli Beyaz / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-KRT101204-200100",
+"bar": "8680648650328",
+"img": "serinova-kristal-saksi-r-kirli-beyaz",
+"kid": 6021
+},
+{
+"d": "Kirli Beyaz / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KRT201204-200100",
+"bar": "8680648650427",
+"img": "serinova-kristal-saksi-r-kirli-beyaz",
+"kid": 6024
+},
+{
+"d": "Kirli Beyaz / 3 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KRT301204-200100",
+"bar": "8680648650335",
+"img": "serinova-kristal-saksi-r-kirli-beyaz",
+"kid": 6027
+},
+{
+"d": "Kirli Beyaz / 4 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 50,
+"sku": "20-KRT401204-200100",
+"bar": "8680648650434",
+"img": "serinova-kristal-saksi-r-kirli-beyaz",
+"kid": 6030
+},
+{
+"d": "Kirli Beyaz / 5 No",
+"f": 241.9,
+"kf": 219.9,
+"s": 50,
+"sku": "20-KRT501204-200100",
+"bar": "8680648650410",
+"img": "serinova-kristal-saksi-r-kirli-beyaz",
+"kid": 6033
+},
+{
+"d": "Mocha / 1 No",
+"f": 175.9,
+"kf": 159.9,
+"s": 50,
+"sku": "20-KRT101214-200100",
+"bar": "8680648650243",
+"img": "serinova-kristal-saksi-r-mocha",
+"kid": 6022
+},
+{
+"d": "Mocha / 2 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KRT201214-200100",
+"bar": "8680648650137",
+"img": "serinova-kristal-saksi-r-mocha",
+"kid": 6025
+},
+{
+"d": "Mocha / 3 No",
+"f": 186.9,
+"kf": 169.9,
+"s": 50,
+"sku": "20-KRT301214-200100",
+"bar": "8680648650298",
+"img": "serinova-kristal-saksi-r-mocha",
+"kid": 6028
+},
+{
+"d": "Mocha / 4 No",
+"f": 219.9,
+"kf": 199.9,
+"s": 50,
+"sku": "20-KRT401214-200100",
+"bar": "8680648650182",
+"img": "serinova-kristal-saksi-r-mocha",
+"kid": 6031
+},
+{
+"d": "Mocha / 5 No",
+"f": 241.9,
+"kf": 219.9,
+"s": 48,
+"sku": "20-KRT501214-200100",
+"bar": "8680648650380",
+"img": "serinova-kristal-saksi-r-mocha",
+"kid": 6034
+}
+]
+}
+]
