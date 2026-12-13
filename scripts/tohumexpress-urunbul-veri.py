@@ -92,7 +92,11 @@ def img(x):
 def ana_alt(s):
     """(ana anahtar, alt kategori adı | None)"""
     if s in FD: return 'fide', FD[s][6]
-    if s in TG: return TG[s][7], TG[s][6]
+    if s in TG:
+        if TG[s][7] == 'ekipman':                     # yeni ekipman ürünleri (ör. Serinova): Ürün Bul'un sanal ana başlıkları
+            alt = TG[s][6] or ''
+            return ('ilaclama' if 'İlaçlama' in alt else 'elaleti'), (alt if alt not in ('İlaçlama Pompaları', 'Bahçe El Aletleri', '') else None)
+        return TG[s][7], TG[s][6]
     if s in YS: return YS[s][7], YS[s][6]
     if s in EK: return ('hasere' if EK[s][7] == 'hasere' else 'ilaclama' if 'İlaçlama' in (EK[s][6] or '') else 'elaleti'), (EK[s][6] if EK[s][6] not in ('İlaçlama Pompaları', 'Bahçe El Aletleri') else None)
     if s in YS_KAT: return YS_KAT[s], None
@@ -106,6 +110,12 @@ def ana_alt(s):
 # ---- Ürünler ----
 for _s, _v in EK.items(): URUN.setdefault(_s, _v[:6])
 for _s, _v in YENI.items(): URUN.setdefault(_s, _v[:6])
+# Serinova ürünlerinin seçenekleri (katalogla aynı kaynak: veri/tohumexpress/serinova-urunler.json)
+_SER = K + 'veri/tohumexpress/serinova-urunler.json'
+for _p in (json.load(open(_SER, encoding='utf-8')) if os.path.exists(_SER) else []):
+    if _p.get('V') and _p['S'] not in VARY:
+        _on = (URUN.get(_p['S']) or [''] * 6)[5].split('/')[0]
+        VARY[_p['S']] = {'t': _p.get('TIP') or 'Seçenek', 'v': [[x['d'], x['f'], None, 1 if x.get('s') else 0, (_on + '/' + x['img'] + '/image_540.webp') if _on and x.get('img') else '', x.get('sku') or ''] for x in _p['V']]}
 urunler = []
 for s, u in URUN.items():
     ad, marka, fiyat, eski, stok, gorsel = u[:6]
