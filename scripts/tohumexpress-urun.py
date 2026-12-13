@@ -300,7 +300,6 @@ main=f"""<main class="wrap">
         <div><small>Fide ortamı</small><b>20–25 °C</b></div>
         <div><small>Tohum saklama</small><b>serin ve kuruda ~{tur['saklama']} yıl</b></div>
       </div>
-      <p class="src">Ekim bilgileri TİGEM ve Atalık Tohumlar için Yetiştirici Rehberi gibi kaynaklar karşılaştırılarak hazırlanmıştır. Tarihler bölgeye göre birkaç hafta kayabilir.</p>
     </div>
   </section>
 

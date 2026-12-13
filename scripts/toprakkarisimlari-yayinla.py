@@ -25,7 +25,8 @@ TE_LOGO = ('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720b
 def marka(s):
     """Marka adı, alan adı ve logo: Tohum Express → Toprak Karışımları (dosya adları ve iç anahtarlar aynen kalır)."""
     for l in TE_LOGO: s = s.replace(l, LOGO)
-    return (s.replace('www.tohumexpress.com', 'www.' + ALAN).replace('tohumexpress.com', ALAN)
+    s = s.replace('tohumexpress.com/g/banner/', '\x00BANNER\x00')  # Ürün Bul kategori görselleri şimdilik Tohum Express'ten
+    return (s.replace('www.tohumexpress.com', 'www.' + ALAN).replace('tohumexpress.com', ALAN).replace('\x00BANNER\x00', 'tohumexpress.com/g/banner/')
              .replace('Tohum Express', AD).replace('TohumExpress', 'ToprakKarisimlari').replace('Tohum express', AD))
 
 # ---------------------------------------------------------------- Worker modülleri
@@ -63,6 +64,123 @@ LOGO_CSS = (('.logo img { width: 100%; height: 100%; object-fit: cover; transfor
             ('width: 190px; height: 64px; overflow: hidden;', 'width: 206px; height: 72px; overflow: hidden;'),
             ('.logo { width: 132px; height: 46px; }', '.logo { width: 140px; height: 49px; }'))
 
+# ---------------------------------------------------------------- Kendi görünüm: Tohum Express'ten ayrışan yazı tipi, menü, kart ve bölüm dili
+FONT_TE = 'family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700'
+FONT_TK = 'family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700'
+TK_ORTAK = """<style id="tk-ortak">
+.ust-nav > ul > li:has(> a[href="/topraklar"]) { order: -5; } .ust-nav > ul > li:has(> a[href="/gubreler"]) { order: -4; }
+.ust-nav > ul > li:has(> a[href="/bahce-yataklari-ve-kuleleri"]) { order: -3; } .ust-nav > ul > li:has(> a[href="/fideler"]) { order: -2; }
+.ust-nav > ul > li:has(> a[href="/bahce-ekipmanlari"]) { display: none; }
+nav.cats li:has(> a[href="/topraklar"]), nav.cats li:has(> a[href="/gubreler"]) { order: -1; }
+.logo { display: flex; align-items: center; } .logo img { height: 60px !important; width: auto !important; }
+.flogo { width: 230px !important; height: 84px !important; background: #fff !important; padding: 6px 10px; border-radius: 8px !important; box-sizing: border-box; }
+.flogo img { object-fit: contain !important; transform: none !important; }
+@media (max-width: 900px) { .logo img { height: 44px !important; } }
+</style>"""
+TK_CSS = """<style id="tk-kimlik">
+:root { --tk-kum: #f8f4ee; --tk-kum2: #eee7dc; }
+.serif, h1, h2 { font-family: 'Bricolage Grotesque', Georgia, serif; letter-spacing: -.02em; }
+.btn { border-radius: 6px; }
+.btn.pri { background: var(--o); } .btn.pri:hover { background: var(--o-d); }
+.acts .cnt { background: var(--o); }
+/* Bölüm başlıkları: numaralı, çizgili */
+main { counter-reset: tk; }
+section.blk .head { border-top: 1px solid var(--ink); padding-top: 16px; align-items: start; }
+section.blk .head .eyb { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--o-d); font-weight: 700; }
+section.blk .head .eyb::before { counter-increment: tk; content: counter(tk, decimal-leading-zero); color: var(--g); font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 13px; letter-spacing: 0; padding: 2px 7px; border: 1.5px solid var(--g); border-radius: 4px; }
+.head h2 { font-size: 38px; font-weight: 800; margin-top: 8px; }
+.more { border: 1.5px solid var(--g-dd); color: var(--g-dd); border-radius: 6px; padding: 8px 14px; font-size: 14px; margin-top: 6px; }
+.more:hover { background: var(--g-dd); color: #fff; }
+/* Ürün kartları: çerçevesiz, kum zeminli görsel, çizgili düğme */
+.card { border: 0; border-radius: 6px; background: transparent; }
+.card:hover { box-shadow: none; }
+.card .im { background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.card:hover .im { border-color: #cfc4b4; }
+.card .bd { padding: 12px 2px 4px; }
+.card .br { color: var(--o-d); }
+.card .add { background: transparent; color: var(--g-dd); border: 1.5px solid var(--g-dd); border-radius: 6px; height: 40px; }
+.card .add:hover { background: var(--g-dd); color: #fff; }
+.card .fav, .fav2 { border-radius: 6px; }
+.badge { border-radius: 3px; background: var(--o-d); }
+/* Bantlı bölümler */
+.tk-bant { position: relative; background: var(--tk-kum); box-shadow: 0 0 0 100vmax var(--tk-kum); clip-path: inset(0 -100vmax); margin-top: 72px; padding-top: 44px !important; padding-bottom: 52px; }
+.tk-bant .card .im { background: #fff; }
+.tk-bant .head { border-top-color: var(--g-dd); }
+/* Köşeler: daha keskin */
+.cat, .guide, .why div, .feat, .sets, .ask, .bilge, .faq .contact a, .trust, .ata { border-radius: 8px !important; }
+.catgrid .cat:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; }
+.cat::after { background: linear-gradient(to top, rgba(43,24,10,.85) 0%, rgba(43,24,10,.1) 60%, transparent); }
+.cat .go { border-radius: 6px; }
+.why div { border: 0; border-left: 3px solid var(--o); border-radius: 0 !important; background: var(--tk-kum); }
+.guide { background: #fff; border: 1.5px solid var(--tk-kum2); }
+.trust { background: var(--tk-kum); border: 0; margin-top: 0; }
+.trust > div + div { border-left-color: var(--tk-kum2); }
+.trust svg { color: var(--o-d); }
+details summary::after { content: "↓"; font-size: 18px; top: 20px; color: var(--o-d); }
+details[open] summary::after { content: "↑"; }
+/* Giriş */
+.tk-hero { background: var(--g-dd); color: #f3e9dc; }
+.tk-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 540px; }
+.tk-ht { padding: 64px 56px 64px max(24px, calc((100vw - 1320px) / 2 + 24px)); display: flex; flex-direction: column; justify-content: center; }
+.tk-k { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #d9c3a5; font-weight: 700; }
+.tk-hero h1 { font-size: 62px; line-height: 1.02; margin: 18px 0 18px; color: #fff; font-weight: 800; letter-spacing: -.03em; }
+.tk-hero h1 em { font-style: normal; color: #a8d995; }
+.tk-hero .lead { color: #e3d4c0; font-size: 17.5px; max-width: 540px; margin: 0 0 30px; }
+.tk-hero .btn.sec { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+.tk-hero .btn.sec:hover { border-color: #fff; }
+.tk-hf { margin: 0; position: relative; min-height: 300px; }
+.tk-hf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tk-hf figcaption { position: absolute; left: 18px; bottom: 18px; background: rgba(43,24,10,.82); color: #f3e9dc; font-size: 13px; padding: 7px 12px; border-radius: 4px; }
+.tk-secw { background: var(--tk-kum); border-bottom: 1px solid var(--tk-kum2); }
+.tk-sec { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
+.tk-sec b { font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 19px; margin-right: 8px; color: var(--g-dd); }
+.tk-sec a { padding: 9px 14px; border: 1.5px solid var(--g-dd); border-radius: 6px; font-weight: 600; font-size: 14px; color: var(--g-dd); background: #fffdf9; white-space: nowrap; }
+.tk-sec a:hover { background: var(--g-dd); color: #fff; }
+@media (max-width: 900px) {
+  .tk-h { grid-template-columns: 1fr; min-height: 0; }
+  .tk-hf { order: -1; height: 300px; }
+  .tk-ht { padding: 30px 20px 36px; }
+  .tk-hero h1 { font-size: 40px; }
+  .tk-hero .lead { font-size: 16px; }
+  .tk-sec { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-top: 14px; padding-bottom: 14px; }
+  .tk-sec b { font-size: 16px; white-space: nowrap; }
+  .head h2 { font-size: 28px; }
+  .more { padding: 6px 10px; font-size: 13px; }
+  .tk-bant { padding-top: 30px !important; padding-bottom: 36px; margin-top: 48px; }
+}
+</style>"""
+# Menü sırası: toprak ve gübre önde
+NAV_SIRA = ['/topraklar', '/gubreler', '/bahce-yataklari-ve-kuleleri', '/fideler', '/sebze-tohumlari']
+
+def kimlik_ana(h):
+    """Yalnız ana sayfa: kendi yazı tipi ve vitrin dili (ürün, kategori, sepet ve ödeme Tohum Express gibi kalır)."""
+    h = h.replace(FONT_TE, FONT_TK)
+    h = re.sub(r'font-family:\s*Fraunces,', "font-family: 'Bricolage Grotesque',", h)
+    h = re.sub(r'font-family:\s*Inter,', 'font-family: Figtree,', h)
+    return h.replace('</head>', TK_CSS + '</head>', 1)
+
+def kimlik(h):
+    if '</head>' in h and 'id="tk-ortak"' not in h: h = h.replace('</head>', TK_ORTAK + '</head>', 1)
+    m = re.search(r'(<nav class="ust-nav"[^>]*><ul>)(.*?)(</ul></nav>)', h, re.S)
+    if m:
+        ps = [x for x in re.split(r'(?=<li class="(?:md|hl)">)', m.group(2)) if x]
+        anah = lambda x: (lambda r: NAV_SIRA.index(r.group(1)) if r and r.group(1) in NAV_SIRA else 99)(re.match(r'<li class="md"><a href="([^"]*)"', x))
+        ps = sorted(ps, key=anah)
+        ic = ''.join(ps)
+        ic = re.sub(r'<li class="hl"><a href="[^"]*" class="mdl">Bu ay ne ekilir\?</a></li>', '<li class="hl"><a href="/#hangi-toprak" class="mdl">Hangi toprak?</a></li>', ic)
+        h = h[:m.start(2)] + ic + h[m.end(2):]
+    m = re.search(r'(<nav class="cats wrap"[^>]*><ul>\n)(.*?)(\n *</ul>)', h, re.S)
+    if m:
+        sat = m.group(2).split('\n'); one = [x for x in sat if '"/topraklar"' in x or '"/gubreler"' in x]
+        h = h[:m.start(2)] + '\n'.join(one + [x for x in sat if x not in one]) + h[m.end(2):]
+    h = h.replace('Tohum, bitki ya da marka arayın: domates, lavanta, Arzuman…', 'Toprak, torf, perlit ya da bitki arayın…').replace('Tohum ya da bitki arayın…', 'Toprak ya da bitki arayın…')
+    h = h.replace('<h3 class="serif">Ekim zamanı geldiğinde haber verelim</h3><p>Ayda bir e-posta: o ay ne ekilir, yeni gelen tohumlar.</p>', '<h3 class="serif">Yeni karışımlardan haberdar olun</h3><p>Ayda bir e-posta: yeni gelen topraklar, düzenleyiciler ve mevsime göre toprak hazırlığı.</p>')
+    h = h.replace('<p>Sebze, çiçek, çim, aromatik ve ata tohumları; fide toprağı ve doğal gübreler. Her tohumda ekim bilgisiyle.</p>', '<p>Fide, sebze, saksı ve bitkiye özel toprak karışımları; perlit, torf, cocopeat, vermikülit ve solucan gübresi. Her üründe içerik ve kullanım bilgisi.</p>')
+    h = h.replace('<a href="/#planla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg>Ekim takvimi</a>', '<a href="/#hangi-toprak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M5 18c0-4 3-7 7-7s7 3 7 7"/><path d="M12 11V4m0 0c-2 0-3 1.5-3 3m3-3c2 0 3 1.5 3 3"/></svg>Hangi toprak?</a>')
+    h = h.replace('Ekim zamanı hatırlatmaları ve yeni tohumlardan e-posta ile haberdar olmak istiyorum.', 'Yeni ürün ve kampanyalardan e-posta ile haberdar olmak istiyorum.').replace('Ekim zamanı hatırlatmaları ve yeni ürünlerden e-postayla haberdar olmak istiyorum.', 'Yeni ürün ve kampanyalardan e-postayla haberdar olmak istiyorum.')
+    h = h.replace("location.href=(v?'/ara?q='+encodeURIComponent(v):'/sebze-tohumlari')", "location.href=(v?'/ara?q='+encodeURIComponent(v):'/topraklar')")
+    return h
+
 def gorunum(h, panel=False):
     if not panel:
         for a, b in RENK.items(): h = h.replace(a, b)
@@ -73,6 +191,7 @@ def gorunum(h, panel=False):
                      ('<small>Tüm tohum ve bahçe siparişlerinde</small>', '<small>Tüm siparişlerde</small>'), ('<small>Hangi tohum, ne zaman, nasıl</small>', '<small>Hangi toprak, hangi bitki</small>')):
             h = h.replace(x, y)
         h = re.sub(r'<div class="bas"><img src="[^"]*" width="236" height="63"', '<div class="bas"><img src="' + LOGO + '" width="236" height="82"', h)
+        h = kimlik(h)
     else:
         h = h.replace('</head>', '<style>.brand img{width:190px!important;height:46px!important;object-fit:contain!important;object-position:left center;transform:none!important}</style></head>', 1)
     return h
@@ -91,25 +210,30 @@ def bolum(eyb, baslik, aciklama, link, link_metin, rid):
     return ('  <section class="blk wrap">\n    <div class="head">\n      <div><span class="eyb">' + eyb + '</span><h2 class="serif">' + baslik + '</h2><p>' + aciklama + '</p></div>\n'
             '      <a class="more" href="' + link + '">' + link_metin + '</a>\n    </div>\n    <div class="rail" id="' + rid + '"></div>\n  </section>')
 
-HERO = '''  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow"><i>🌱</i>Hazır toprak karışımları, toprak düzenleyiciler ve gübreler</span>
+HERO = '''  <section class="tk-hero">
+    <div class="tk-h">
+      <div class="tk-ht">
+        <span class="tk-k">Toprak · Torf · Perlit · Solucan gübresi</span>
         <h1 class="serif">Her bitkinin <em>kendi toprağı</em> var.</h1>
         <p class="lead">Fide, sebze, saksı ve bitkiye özel toprak karışımları; perlit, torf, cocopeat ve vermikülit gibi düzenleyiciler; solucan gübresi ve bitki besinleri. Hangi toprağın neye uygun olduğu ve nasıl kullanılacağı her ürünün sayfasında.</p>
         <div class="btns">
-          <a class="btn pri" href="tohumexpress-kategori.html?k=toprak">Toprakları incele <span aria-hidden="true">→</span></a>
+          <a class="btn pri" href="/topraklar">Toprakları incele <span aria-hidden="true">→</span></a>
           <a class="btn sec" href="#hangi-toprak">Hangi toprak, hangi bitki?</a>
         </div>
       </div>
-      <div class="trip">
-        <figure><img src="tohumexpress-foto/kat-toprak2.webp" alt="Perlit taneli, gevşek yapılı toprak karışımı"><figcaption><b>Toprak</b>Bitkiye uygun karışım</figcaption></figure>
-        <figure><img src="tohumexpress-foto/blog-viyolde-fide-yetistirme.webp" alt="Viyolde fide toprağında çimlenmiş fideler"><figcaption><b>Fide</b>İnce yapılı fide toprağında</figcaption></figure>
-        <figure><img src="tohumexpress-foto/blog-balkonda-yukseltilmis-sebze-yatagi-kurulumu.webp" alt="Balkonda yükseltilmiş yatakta yetişen domatesler"><figcaption><b>Hasat</b>Doğru toprakta yetişen sebze</figcaption></figure>
-        <div class="chip"><span class="dot" id="chipAy">Kas</span><div><b>Bu ay ekilenler</b><small id="chipList">bezelye, havuç, turp</small></div></div>
-      </div>
+      <figure class="tk-hf"><img src="tohumexpress-foto/kat-toprak2.webp" srcset="tohumexpress-foto/kat-toprak2-480.webp 480w, tohumexpress-foto/kat-toprak2.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="Perlit taneli, gevşek yapılı toprak karışımı" fetchpriority="high"><figcaption>Perlitli, gevşek yapılı karışım</figcaption></figure>
     </div>
-  </section>'''
+  </section>
+  <div class="tk-secw"><nav class="wrap tk-sec" aria-label="Bitkiye göre toprak">
+    <b>Ne yetiştiriyorsunuz?</b>
+    <a href="/ara?q=fide%20topra%C4%9F%C4%B1">Tohum ve fide</a>
+    <a href="/topraklar/sebze-ve-meyve-yetistirme-topraklari">Sebze ve meyve</a>
+    <a href="/topraklar/genel-kullanim-ve-saksi-topraklari">Saksı ve salon bitkisi</a>
+    <a href="/ara?q=kakt%C3%BCs">Kaktüs ve sukulent</a>
+    <a href="/ara?q=orkide">Orkide</a>
+    <a href="/ara?q=yaban%20mersini">Asit seven bitkiler</a>
+    <a href="/ara?q=narenciye">Narenciye ve zeytin</a>
+  </nav></div>'''
 
 NEDEN = '''  <section class="blk wrap">
     <div class="head"><div><span class="eyb">Neden Toprak Karışımları?</span><h2 class="serif">Toprağı bitkiye göre seçin</h2></div></div>
@@ -122,7 +246,7 @@ NEDEN = '''  <section class="blk wrap">
   </section>'''
 
 KURALLAR = '''  <section class="blk wrap">
-    <div class="head"><div><h2 class="serif">Karıştırmadan önce bilin</h2><p>Toprak karışımında üç temel özellik: havalanma, su tutma ve pH.</p></div></div>
+    <div class="head"><div><span class="eyb">Temel bilgi</span><h2 class="serif">Karıştırmadan önce bilin</h2><p>Toprak karışımında üç temel özellik: havalanma, su tutma ve pH.</p></div></div>
     <div class="guides">
       <div class="guide"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="7" r="2.5"/><circle cx="11" cy="15" r="2.2"/><circle cx="18" cy="16" r="1.6"/></svg></div><h3>Havalanma ve drenaj: perlit</h3><p>Perlit su tutmaz; toprağın arasında hava boşluğu bırakır ve fazla suyun akmasını sağlar. Kaktüs, sukulent ve kök çürümesine hassas bitkilerde oranı artırılır.</p></div>
       <div class="guide"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3>Su tutma: vermikülit ve cocopeat</h3><p>Vermikülit ve cocopeat suyu emip yavaş bırakır. Fide ve tohum çimlendirme karışımlarında nemi dengeler; çabuk kuruyan saksılarda işe yarar.</p></div>
@@ -172,7 +296,9 @@ def ana_sayfa(h):
     guides = bul('Ekmeden önce bilin'); neden = bul('class="why"'); seo = bul('class="seo"')
     faq2 = re.sub(r'        <details open><summary>Ata tohumu.*?</details>\n        <details><summary>Tohumları ne kadar.*?</details>', lambda _: SSS_YENI, faq, count=1, flags=re.S)
     assert faq2 != faq, 'SSS değiştirilemedi'
-    sira = [HERO, trust, toprak2, ozel, solucan, duz, besin, setler, kat, neden, KURALLAR, fide, yatak, sebze, aroma, cicek, ata, ekip, planla, adim, takvim, REHBER, faq2]
+    bant = lambda b: b.replace('<section class="blk wrap"', '<section class="blk wrap tk-bant"', 1)
+    sira = [HERO, trust, toprak2, bant(KURALLAR), ozel, duz, bant(solucan), besin, setler, bant(REHBER), kat, fide, yatak, NEDEN, sebze, faq2]
+    # Toprak sitesinde yer almayanlar: aromatik, çiçek, ata tohumu, ekipman, ekim planlayıcı, adımlar, takvim
     kullanilan = {hero, trust, kat, setler, sebze, fide, solucan, planla, ata, adim, toprak, aroma, yatak, cicek, ekip, takvim, faq, guides, neden, seo}
     eksik = [b[:80] for b in B if b not in kullanilan]
     assert not eksik, 'Ana sayfada yerleştirilmeyen bölüm: %r' % eksik
@@ -183,6 +309,10 @@ def ana_sayfa(h):
     # Yeni raflar (yalnız stoktaki ürünler; eksik kalırsa aynı kategoriden tamamlanır)
     a = re.search(r"sira\('toprakRail', \[.*?\]\);", h).group(0)
     h = h.replace(a, "sira('toprakRail', " + json.dumps(TOPRAK_ANA) + ");\nsira('ozelRail', " + json.dumps(OZEL) + ");\nsira('duzRail', " + json.dumps(DUZENLEYICI) + ");\nsira('besinRail', " + json.dumps(BESIN) + ");", 1)
+    h = h.replace("document.getElementById('cats').innerHTML = KAT.map(", "document.getElementById('cats').innerHTML = KAT.filter((x) => x[2] > 0).slice(0, 8).map(")  # boş kategori kutusu yok, 4x2
+    for e in ('ataRail', 'steps'):  # kaldırılan bölümlerin betikleri hata vermesin
+        h = h.replace("document.getElementById('" + e + "').innerHTML =", "(document.getElementById('" + e + "') || {}).innerHTML =")
+    h = kimlik_ana(h)
     # Başlık ve açıklama: toprak ağırlıklı
     h = re.sub(r'<title>[^<]*</title>', '<title>' + AD + ': Toprak Karışımları, Torf, Perlit ve Solucan Gübresi</title>', h, count=1)
     h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + 'Fide, sebze, saksı ve bitkiye özel hazır toprak karışımları; perlit, vermikülit, torf, cocopeat gibi toprak düzenleyiciler, solucan gübresi ve bitki besinleri.' + x.group(2), h, count=1)
