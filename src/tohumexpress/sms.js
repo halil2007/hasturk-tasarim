@@ -12,6 +12,7 @@ const HATA = {
 };
 const temiz = (x) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim();
 
+export const smsHazir = (a) => hazir(a || {});
 export async function smsAyar(env) { return (env && env.SIPARIS && (await env.SIPARIS.get(AYAR, 'json'))) || {}; }
 const hazir = (a) => !!(a.kullanici && a.sifre && a.baslik);
 const disa = (a) => ({ kullanici: a.kullanici || '', baslik: a.baslik || '', sifre_var: !!a.sifre, hazir: hazir(a), olaylar: SMS_OLAYLAR, olay: { ...VARSAYILAN, ...(a.olay || {}) } });
@@ -31,7 +32,7 @@ async function gunluge(env, k) {
 }
 
 // SMS gönderir; { ok, jobid } ya da { ok:false, hata } döner (hata fırlatmaz: sipariş akışını bozmasın)
-export async function smsGonder(env, no, metin, tur = 'genel', a = null, iys = '0') {
+export async function smsGonder(env, no, metin, tur = 'genel', a = null, iys = '0', sinir = 6) {
   a = a || (await smsAyar(env));
   const n = numara(no), m = temiz(metin).slice(0, 900);
   if (!hazir(a)) return { ok: false, hata: 'SMS ayarı yapılmamış' };
@@ -39,7 +40,7 @@ export async function smsGonder(env, no, metin, tur = 'genel', a = null, iys = '
   if (!m) return { ok: false, hata: 'Mesaj boş' };
   if (tur !== 'test') { // aynı numaraya günde en çok 6 SMS (sahte siparişle SMS kredisinin harcanmasına karşı)
     const gk = 'sms-tel:' + n + ':' + new Date().toISOString().slice(0, 10), say = +(await env.SIPARIS.get(gk)) || 0;
-    if (say >= 6) { await gunluge(env, { tur, no: gizle(n), ok: false, hata: 'Günlük numara sınırı' }); return { ok: false, hata: 'Bu numaraya bugün çok fazla SMS gönderildi' }; }
+    if (say >= sinir) { await gunluge(env, { tur, no: gizle(n), ok: false, hata: 'Günlük numara sınırı' }); return { ok: false, hata: 'Bu numaraya bugün çok fazla SMS gönderildi' }; }
     await env.SIPARIS.put(gk, String(say + 1), { expirationTtl: 172800 });
   }
   let d = {};

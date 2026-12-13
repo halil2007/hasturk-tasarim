@@ -10,6 +10,7 @@ import { cuzdan, cuzdanHareket, kalanOran, kuponOlustur } from './cuzdan.js';
 import { uyeOturum } from './uye-api.js';
 import { ipAgi } from './canli.js';
 import { guvenliMetin } from './temizlik.js';
+import { smsGonder, smsAyar, smsHazir, numara } from './sms.js';
 
 const SITE = 'https://tohumexpress.com';
 const ep = (e) => String(e || '').trim().toLowerCase();
@@ -22,7 +23,7 @@ async function hiz(env, req, ad, n, sn = 3600) { const k = ad + ':' + ipAgi(req)
 
 export const VAR = {
   adet: { aktif: true, ozellik: { urun_sayfasi: true, tek_tik: true } },
-  soru: { aktif: false, alanlar: { ad: 'zorunlu', eposta: 'zorunlu', tel: 'istege' }, bildir: true, ozel_alanlar: [], yerler: { urun_alt: true, urun_kisa: true, sss: false, hesabim: true }, sss: { baslik: 'Sıkça sorulan sorular', giris: 'Müşterilerimizin ürünlerimizle ilgili sorduğu sorular ve yanıtlarımız.', alt_link: true }, ozellik: { ozel_alan: true, bildir: true, eposta_yanit: true } },
+  soru: { aktif: false, alanlar: { ad: 'zorunlu', eposta: 'zorunlu', tel: 'istege' }, bildir: true, ozel_alanlar: [], yerler: { urun_alt: true, urun_kisa: true, sss: false, hesabim: true }, sss: { baslik: 'Sıkça sorulan sorular', giris: 'Müşterilerimizin ürünlerimizle ilgili sorduğu sorular ve yanıtlarımız.', alt_link: true }, ozellik: { ozel_alan: true, bildir: true, eposta_yanit: true, sms_yanit: true, sms_bildir: true }, bildir_tel: [] },
   davet: { aktif: false, gelen: { tur: 'yuzde', deger: 10, min: 0 }, getiren: { tur: 'tutar', deger: 50, kupon_gun: 60 }, ilk_siparis: true, sinir: 0, bitis: null, getiren_siparis: false,
     metin: { baslik: 'Arkadaşını getir, mağaza puanı kazan', aciklama: '', paylasim: 'Tohum Express\'te ilk siparişinde {indirim} indirim için davet bağlantım: {link}' }, ozellik: { hesabim: true, whatsapp: true, otomatik_kod: true } },
   bayi: { aktif: false, birlesir: false, basvuru: true, seviyeler: [{ id: 'bayi', ad: 'Bayi', oran: 15, min: 0 }, { id: 'toptan', ad: 'Toptan', oran: 10, min: 0 }],
@@ -89,6 +90,9 @@ async function soruPublic(req, env, j, url, K) {
   await env.SIPARIS.put('soru:' + q.id, JSON.stringify(q));
   const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; L.unshift(q.id); await env.SIPARIS.put('soru-liste', JSON.stringify(L.slice(0, 3000)));
   if (A.bildir && A.ozellik.bildir !== false) try { await epostaOlay(env, 'soru_yeni', q); } catch (e) {}
+  if (A.ozellik.sms_bildir !== false && (A.bildir_tel || []).length) { // mağaza personeline: yeni soru var, panele gir
+    const sa = await smsAyar(env), ad = q.urun_ad.length > 70 ? q.urun_ad.slice(0, 67) + '…' : q.urun_ad;
+    for (const n of A.bildir_tel.slice(0, 5)) try { await smsGonder(env, n, `Tohum Express: Yeni ürün sorusu geldi. Ürün: ${ad}. Yanıtlamak için: ${SITE}/yonetim#soru-cevap`, 'soru_yeni', sa, '0', 30); } catch (e) {} }
   return j({ ok: true });
 }
 // Hesabım › Sorularım (üyenin e-postasıyla sorduğu sorular)
@@ -114,9 +118,9 @@ export async function soruLd(env, slug) { const A = await appAyar(env, 'soru'); 
   return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: L.slice(0, 20).map((q) => ({ '@type': 'Question', name: q.soru, acceptedAnswer: { '@type': 'Answer', text: q.cevap } })) }).replace(/</g, '\\u003c') + '</script>'; }
 async function soruPanel(req, env, p, j) {
   if (p === '/apps/qa' && req.method === 'GET') { const L = (await env.SIPARIS.get('soru-liste', 'json')) || [];
-    const Q = (await Promise.all(L.slice(0, 500).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean); return j({ data: { ayar: await appAyar(env, 'soru', true), liste: Q } }); }
+    const Q = (await Promise.all(L.slice(0, 500).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean); return j({ data: { ayar: await appAyar(env, 'soru', true), liste: Q, sms_hazir: smsHazir(await smsAyar(env)) } }); }
   let v = {}; if (['PUT', 'PATCH'].includes(req.method)) { try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } }
-  if (p === '/apps/qa' && req.method === 'PUT') { const A = await appAyar(env, 'soru', true), Y = { aktif: A.aktif, alanlar: { ...A.alanlar }, bildir: A.bildir, ozel_alanlar: A.ozel_alanlar || [] }; if (v.ozel_alanlar !== undefined) Y.ozel_alanlar = alanlarAl(v.ozel_alanlar); Y.yerler = { ...A.yerler }; Y.sss = { ...A.sss }; if (v.yerler) for (const k of Object.keys(VAR.soru.yerler)) if (v.yerler[k] !== undefined) Y.yerler[k] = !!v.yerler[k]; if (v.sss) Y.sss = { baslik: metin(v.sss.baslik, 120) || VAR.soru.sss.baslik, giris: metinCok(v.sss.giris, 600), alt_link: !!v.sss.alt_link };
+  if (p === '/apps/qa' && req.method === 'PUT') { const A = await appAyar(env, 'soru', true), Y = { aktif: A.aktif, alanlar: { ...A.alanlar }, bildir: A.bildir, ozel_alanlar: A.ozel_alanlar || [], bildir_tel: A.bildir_tel || [] }; if (Array.isArray(v.bildir_tel)) { const T = []; for (const x of v.bildir_tel.slice(0, 10)) { const n = numara(metin(x, 30)); if (!String(x || '').trim()) continue; if (!n) return j({ hata: 'Geçerli bir cep telefonu numarası yazın (ör. 0505 123 45 67): ' + metin(x, 30) }, 422); if (!T.includes(n)) T.push(n); } if (T.length > 5) return j({ hata: 'En çok 5 numara ekleyebilirsiniz.' }, 422); Y.bildir_tel = T; } if (v.ozel_alanlar !== undefined) Y.ozel_alanlar = alanlarAl(v.ozel_alanlar); Y.yerler = { ...A.yerler }; Y.sss = { ...A.sss }; if (v.yerler) for (const k of Object.keys(VAR.soru.yerler)) if (v.yerler[k] !== undefined) Y.yerler[k] = !!v.yerler[k]; if (v.sss) Y.sss = { baslik: metin(v.sss.baslik, 120) || VAR.soru.sss.baslik, giris: metinCok(v.sss.giris, 600), alt_link: !!v.sss.alt_link };
     if (v.aktif !== undefined) Y.aktif = !!v.aktif; if (v.bildir !== undefined) Y.bildir = !!v.bildir;
     if (v.alanlar) for (const k of ['ad', 'eposta', 'tel']) if (['zorunlu', 'istege', 'gizli'].includes(v.alanlar[k])) Y.alanlar[k] = v.alanlar[k];
     if (Y.alanlar.eposta === 'gizli' && Y.alanlar.tel === 'gizli') return j({ hata: 'Yanıtı iletebilmek için e-posta ya da telefondan en az biri alınmalı.' }, 422);
@@ -134,8 +138,13 @@ async function soruPanel(req, env, p, j) {
   if (['yayinda', 'gizli', 'bekliyor'].includes(v.durum)) q.durum = v.durum;
   if (q.durum === 'yayinda' && !q.cevap) return j({ hata: 'Yayınlamadan önce yanıt yazın.' }, 422);
   await env.SIPARIS.put(k, JSON.stringify(q)); await soruYayinYaz(env, q.slug);
-  let bildirim = null; if ((ilkCevap || v.tekrar_bildir) && q.cevap && q.eposta && (await appAyar(env, 'soru')).ozellik.eposta_yanit !== false) { try { await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta }); bildirim = 'eposta'; } catch (e) {} }
-  return j({ data: { ...q, bildirim } });
+  const AY = await appAyar(env, 'soru'), gonder = (ilkCevap || v.tekrar_bildir) && q.cevap && !q.magaza, B = [], hataSms = [];
+  if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta }); B.push('eposta'); } catch (e) {} }
+  if (gonder && q.tel && AY.ozellik.sms_yanit !== false) { // müşteri e-postasına bakmayabilir: yanıtı SMS ile de bildir (müşterinin kendi sorusuna bilgilendirme)
+    const ad = q.urun_ad.length > 60 ? q.urun_ad.slice(0, 57) + '…' : q.urun_ad, c = q.cevap.replace(/\s+/g, ' ').trim(), ck = c.length > 220 ? c.slice(0, 217) + '…' : c;
+    const r = await smsGonder(env, q.tel, `Tohum Express: "${ad}" hakkındaki sorunuz yanıtlandı: ${ck} Ürün sayfası: ${SITE}/${q.slug}`, 'soru_cevap');
+    if (r && r.ok) B.push('sms'); else hataSms.push((r && r.hata) || 'SMS gönderilemedi'); }
+  return j({ data: { ...q, bildirim: B.length ? B.join('+') : null, sms_hata: hataSms[0] || null } });
 }
 
 // ================= Arkadaşını getir =================
@@ -372,7 +381,7 @@ export const TANIMLAR = [
   { key: 'adet', ad: 'Adede göre indirim', kisa: 'Çok adet alana kademeli indirim: ör. 10 adet ve üzeri %5, 25 adet ve üzeri %8.', faydalar: ['Sepet tutarını ve sipariş adedini artırır', 'Toptan alıcıyı perakende sitede tutar', 'Ürün sayfasında seçilebilir adet kartları', 'Kampanyalar bölümünden kolay kurulum'], varsayilan_kurulu: true,
     ozellikler: [{ k: 'urun_sayfasi', ad: 'Ürün sayfasında adet kartları', aciklama: 'Ürün sayfasında “1 adet / 10 adet / 25 adet” gibi kademeleri birim fiyat ve kazançla gösterir.' }, { k: 'tek_tik', ad: 'Karttan tek tıkla sepete ekle', aciklama: 'Müşteri bir kademe kartını seçip doğrudan o adetle sepete ekler.' }], menu: { v: 'kampanyalar', ad: 'Kampanyalar', grup: 'İndirimler' }, ayar: 'kampanyalar', renk: '#0e7490', ikon: '<path d="M4 18h4V10H4zM10 18h4V6h-4zM16 18h4V3h-4z"/>' },
   { key: 'soru', ad: 'Ürün soru-cevap', kisa: 'Müşteriler ürün sayfasından soru sorar; siz yanıtlarsınız, yanıt sayfada yayınlanır.', faydalar: ['Satın almadan önceki tereddütleri giderir', 'Yanıtlar herkese açık olur, aynı soru tekrar sorulmaz', 'Arama motorları için ek, özgün içerik', 'Müşteriden istediğiniz bilgileri toplarsınız'],
-    ozellikler: [{ k: 'ozel_alan', ad: 'Özel form alanları', aciklama: 'Soru formuna kendi alanlarınızı ekleyin (ör. şehir, kullanım alanı).' }, { k: 'bildir', ad: 'Yeni soru bildirimi', aciklama: 'Yeni soru geldiğinde size e-posta gönderilir.' }, { k: 'eposta_yanit', ad: 'Yanıtı müşteriye e-postayla gönder', aciklama: 'Yanıtladığınızda soruyu soran müşteriye e-posta gider.' }], menu: { v: 'soru-cevap', ad: 'Soru-cevap', grup: 'Ürünler' }, ayar: 'soru-cevap', renk: '#be185d', ikon: '<path d="M4 5h16v11H8l-4 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 15h.01"/>' },
+    ozellikler: [{ k: 'ozel_alan', ad: 'Özel form alanları', aciklama: 'Soru formuna kendi alanlarınızı ekleyin (ör. şehir, kullanım alanı).' }, { k: 'bildir', ad: 'Yeni soru bildirimi', aciklama: 'Yeni soru geldiğinde size e-posta gönderilir.' }, { k: 'eposta_yanit', ad: 'Yanıtı müşteriye e-postayla gönder', aciklama: 'Yanıtladığınızda soruyu soran müşteriye e-posta gider.' }, { k: 'sms_yanit', ad: 'Yanıtı müşteriye SMS ile gönder', aciklama: 'Müşteri telefon bıraktıysa yanıtladığınızda yanıtın kısası ve ürün bağlantısı SMS ile gider (Ayarlar › SMS hesabıyla).' }, { k: 'sms_bildir', ad: 'Yeni soruda bize SMS', aciklama: 'Yeni soru gelince Ayarlar sekmesine yazdığınız numaralara panel bağlantısıyla SMS gider.' }], menu: { v: 'soru-cevap', ad: 'Soru-cevap', grup: 'Ürünler' }, ayar: 'soru-cevap', renk: '#be185d', ikon: '<path d="M4 5h16v11H8l-4 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 15h.01"/>' },
   { key: 'davet', ad: 'Arkadaşını getir', kisa: 'Üyeye özel davet kodu: arkadaş ilk siparişinde indirim alır, davet eden ödül kazanır.', faydalar: ['Müşterileriniz sizin için yeni müşteri getirir', 'Reklama göre çok düşük maliyetli büyüme', 'Ödül yalnız teslim edilen siparişte; iadede geri alınır', 'İndirimi, ödülü ve kuralları siz belirlersiniz'],
     ozellikler: [{ k: 'hesabim', ad: 'Hesabım’da davet kartı', aciklama: 'Üye, kodunu ve bağlantısını Hesabım sayfasında görür.' }, { k: 'whatsapp', ad: 'WhatsApp ile paylaş düğmesi', aciklama: 'Davet bağlantısı hazır mesajla WhatsApp’tan paylaşılır.' }, { k: 'otomatik_kod', ad: 'Bağlantıyla gelince kodu otomatik ekle', aciklama: 'Davet bağlantısıyla gelen arkadaşın kodu ödeme sayfasında kendiliğinden uygulanır.' }], menu: { v: 'davet', ad: 'Arkadaşını getir', grup: 'İndirimler' }, ayar: 'davet', renk: '#b45309', ikon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/>' },
   { key: 'bayi', ad: 'Bayi / toptan fiyat', kisa: 'Bayi ve toptan müşterilere grup, fiyat listesi ve cari hesapla çalışın; giriş yapınca kendi fiyatlarını görürler.', faydalar: ['Bayi ve perakende satışı tek sitede, ayrı fiyatlarla yönetin', 'Bayi grupları ve fiyat listeleri: genel, kategoriye ve ürüne özel; alt alta iskonto (10+5)', 'Cari hesap: limit ve vadeyle açık hesap sipariş, ekstre ve tahsilat', 'Düzenlenebilir bayilik sayfası, başvuru formu ve onay e-postası'],
