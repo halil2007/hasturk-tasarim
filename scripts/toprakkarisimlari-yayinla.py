@@ -210,30 +210,25 @@ def bolum(eyb, baslik, aciklama, link, link_metin, rid):
     return ('  <section class="blk wrap">\n    <div class="head">\n      <div><span class="eyb">' + eyb + '</span><h2 class="serif">' + baslik + '</h2><p>' + aciklama + '</p></div>\n'
             '      <a class="more" href="' + link + '">' + link_metin + '</a>\n    </div>\n    <div class="rail" id="' + rid + '"></div>\n  </section>')
 
-HERO = '''  <section class="tk-hero">
-    <div class="tk-h">
-      <div class="tk-ht">
-        <span class="tk-k">Toprak · Torf · Perlit · Solucan gübresi</span>
+HERO = '''  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i>🌱</i>Hazır toprak karışımları, toprak düzenleyiciler ve gübreler</span>
         <h1 class="serif">Her bitkinin <em>kendi toprağı</em> var.</h1>
         <p class="lead">Fide, sebze, saksı ve bitkiye özel toprak karışımları; perlit, torf, cocopeat ve vermikülit gibi düzenleyiciler; solucan gübresi ve bitki besinleri. Hangi toprağın neye uygun olduğu ve nasıl kullanılacağı her ürünün sayfasında.</p>
         <div class="btns">
-          <a class="btn pri" href="/topraklar">Toprakları incele <span aria-hidden="true">→</span></a>
+          <a class="btn pri" href="tohumexpress-kategori.html?k=toprak">Toprakları incele <span aria-hidden="true">→</span></a>
           <a class="btn sec" href="#hangi-toprak">Hangi toprak, hangi bitki?</a>
         </div>
       </div>
-      <figure class="tk-hf"><img src="tohumexpress-foto/kat-toprak2.webp" srcset="tohumexpress-foto/kat-toprak2-480.webp 480w, tohumexpress-foto/kat-toprak2.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="Perlit taneli, gevşek yapılı toprak karışımı" fetchpriority="high"><figcaption>Perlitli, gevşek yapılı karışım</figcaption></figure>
+      <div class="trip">
+        <figure><img src="tohumexpress-foto/kat-toprak2.webp" alt="Perlit taneli, gevşek yapılı toprak karışımı"><figcaption><b>Toprak</b>Bitkiye uygun karışım</figcaption></figure>
+        <figure><img src="tohumexpress-foto/blog-viyolde-fide-yetistirme.webp" alt="Viyolde fide toprağında çimlenmiş fideler"><figcaption><b>Fide</b>İnce yapılı fide toprağında</figcaption></figure>
+        <figure><img src="tohumexpress-foto/blog-balkonda-yukseltilmis-sebze-yatagi-kurulumu.webp" alt="Balkonda yükseltilmiş yatakta yetişen domatesler"><figcaption><b>Hasat</b>Doğru toprakta yetişen sebze</figcaption></figure>
+        <div class="chip"><span class="dot" id="chipAy">Kas</span><div><b>Bu ay ekilenler</b><small id="chipList">bezelye, havuç, turp</small></div></div>
+      </div>
     </div>
-  </section>
-  <div class="tk-secw"><nav class="wrap tk-sec" aria-label="Bitkiye göre toprak">
-    <b>Ne yetiştiriyorsunuz?</b>
-    <a href="/ara?q=fide%20topra%C4%9F%C4%B1">Tohum ve fide</a>
-    <a href="/topraklar/sebze-ve-meyve-yetistirme-topraklari">Sebze ve meyve</a>
-    <a href="/topraklar/genel-kullanim-ve-saksi-topraklari">Saksı ve salon bitkisi</a>
-    <a href="/ara?q=kakt%C3%BCs">Kaktüs ve sukulent</a>
-    <a href="/ara?q=orkide">Orkide</a>
-    <a href="/ara?q=yaban%20mersini">Asit seven bitkiler</a>
-    <a href="/ara?q=narenciye">Narenciye ve zeytin</a>
-  </nav></div>'''
+  </section>'''
 
 NEDEN = '''  <section class="blk wrap">
     <div class="head"><div><span class="eyb">Neden Toprak Karışımları?</span><h2 class="serif">Toprağı bitkiye göre seçin</h2></div></div>
@@ -246,7 +241,7 @@ NEDEN = '''  <section class="blk wrap">
   </section>'''
 
 KURALLAR = '''  <section class="blk wrap">
-    <div class="head"><div><span class="eyb">Temel bilgi</span><h2 class="serif">Karıştırmadan önce bilin</h2><p>Toprak karışımında üç temel özellik: havalanma, su tutma ve pH.</p></div></div>
+    <div class="head"><div><h2 class="serif">Karıştırmadan önce bilin</h2><p>Toprak karışımında üç temel özellik: havalanma, su tutma ve pH.</p></div></div>
     <div class="guides">
       <div class="guide"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="7" r="2.5"/><circle cx="11" cy="15" r="2.2"/><circle cx="18" cy="16" r="1.6"/></svg></div><h3>Havalanma ve drenaj: perlit</h3><p>Perlit su tutmaz; toprağın arasında hava boşluğu bırakır ve fazla suyun akmasını sağlar. Kaktüs, sukulent ve kök çürümesine hassas bitkilerde oranı artırılır.</p></div>
       <div class="guide"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3>Su tutma: vermikülit ve cocopeat</h3><p>Vermikülit ve cocopeat suyu emip yavaş bırakır. Fide ve tohum çimlendirme karışımlarında nemi dengeler; çabuk kuruyan saksılarda işe yarar.</p></div>
@@ -296,9 +291,8 @@ def ana_sayfa(h):
     guides = bul('Ekmeden önce bilin'); neden = bul('class="why"'); seo = bul('class="seo"')
     faq2 = re.sub(r'        <details open><summary>Ata tohumu.*?</details>\n        <details><summary>Tohumları ne kadar.*?</details>', lambda _: SSS_YENI, faq, count=1, flags=re.S)
     assert faq2 != faq, 'SSS değiştirilemedi'
-    bant = lambda b: b.replace('<section class="blk wrap"', '<section class="blk wrap tk-bant"', 1)
-    sira = [HERO, trust, toprak2, bant(KURALLAR), ozel, duz, bant(solucan), besin, setler, bant(REHBER), kat, fide, yatak, NEDEN, sebze, faq2]
-    # Toprak sitesinde yer almayanlar: aromatik, çiçek, ata tohumu, ekipman, ekim planlayıcı, adımlar, takvim
+    # İlk sürümün ana sayfası (kullanıcı tercihi); "neden" yerine toprak sitesine ait NEDEN bölümü
+    sira = [HERO, trust, toprak2, ozel, solucan, duz, besin, setler, kat, NEDEN, KURALLAR, fide, yatak, sebze, aroma, cicek, ata, ekip, planla, adim, takvim, REHBER, faq2]
     kullanilan = {hero, trust, kat, setler, sebze, fide, solucan, planla, ata, adim, toprak, aroma, yatak, cicek, ekip, takvim, faq, guides, neden, seo}
     eksik = [b[:80] for b in B if b not in kullanilan]
     assert not eksik, 'Ana sayfada yerleştirilmeyen bölüm: %r' % eksik
@@ -309,10 +303,7 @@ def ana_sayfa(h):
     # Yeni raflar (yalnız stoktaki ürünler; eksik kalırsa aynı kategoriden tamamlanır)
     a = re.search(r"sira\('toprakRail', \[.*?\]\);", h).group(0)
     h = h.replace(a, "sira('toprakRail', " + json.dumps(TOPRAK_ANA) + ");\nsira('ozelRail', " + json.dumps(OZEL) + ");\nsira('duzRail', " + json.dumps(DUZENLEYICI) + ");\nsira('besinRail', " + json.dumps(BESIN) + ");", 1)
-    h = h.replace("document.getElementById('cats').innerHTML = KAT.map(", "document.getElementById('cats').innerHTML = KAT.filter((x) => x[2] > 0).slice(0, 8).map(")  # boş kategori kutusu yok, 4x2
-    for e in ('ataRail', 'steps'):  # kaldırılan bölümlerin betikleri hata vermesin
-        h = h.replace("document.getElementById('" + e + "').innerHTML =", "(document.getElementById('" + e + "') || {}).innerHTML =")
-    h = kimlik_ana(h)
+    # Ana sayfaya özel görünüm (kimlik_ana) şimdilik kapalı: kullanıcı ilk sürümü tercih etti
     # Başlık ve açıklama: toprak ağırlıklı
     h = re.sub(r'<title>[^<]*</title>', '<title>' + AD + ': Toprak Karışımları, Torf, Perlit ve Solucan Gübresi</title>', h, count=1)
     h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda x: x.group(1) + 'Fide, sebze, saksı ve bitkiye özel hazır toprak karışımları; perlit, vermikülit, torf, cocopeat gibi toprak düzenleyiciler, solucan gübresi ve bitki besinleri.' + x.group(2), h, count=1)
