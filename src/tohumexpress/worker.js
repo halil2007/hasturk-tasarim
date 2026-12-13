@@ -96,6 +96,8 @@ function sinirAsildi(anahtar, sinir = 120) {
   return n > sinir;
 }
 
+// Soru formu için ürün kaydı: KV kataloğundaki alanlar, ad yoksa ana katalogdaki ürün adı (SMS ve e-postada ürün adresi yerine adı görünsün)
+const urunAdlari = (K) => new Proxy(K || {}, { get: (t, s) => { const u = typeof s === 'string' ? BASE.urun[s] : null; return t[s] || u ? { ...(u ? { ad: u[0] } : {}), ...(t[s] || {}), ...(t[s] && !t[s].ad && u ? { ad: u[0] } : {}) } : undefined; } });
 async function api(req, env, yol, ctx) {
   if (!env || !env.SIPARIS) return json({ hata: 'kayıt alanı yok' }, 503);
   let kim = await kimlik(req, env);
@@ -111,7 +113,7 @@ async function api(req, env, yol, ctx) {
       if (req.method === 'GET') { const kv = await env.SIPARIS.get('sayfa:' + sm[1]); const f0 = F['/tohumexpress-' + sm[1] + '.html']; const m0 = f0 && f0[2].match(/<!--SAYFA-->([\s\S]*?)<!--\/SAYFA-->/); return json({ data: { ad: sm[1], html: kv || (m0 ? m0[1] : ''), duzenlendi: !!kv } }); }
       if (req.method === 'PUT') { let v; try { v = await req.json(); } catch (e) { return json({ hata: 'biçim' }, 400); } const h0 = guvenliHtml(v.html, 100000); if (v.sifirla) await env.SIPARIS.delete('sayfa:' + sm[1]); else await env.SIPARIS.put('sayfa:' + sm[1], h0); return json({ data: { ad: sm[1], kaydedildi: true } }); }
       return json({ hata: 'yöntem' }, 405); } }
-    { const r = await soruApi(req, env, p, json, ctx); if (r) return r; } // ürün soruları (entegrasyon): yanıt müşteriye SMS + e-posta
+    { const r = await soruApi(req, env, p, json, ctx); if (r) { if (req.method !== 'GET' && r.status < 400) { const is = etkinlikYaz(env, kim, req.method, p, r); if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is; } return r; } } // ürün soruları (entegrasyon): yanıt müşteriye SMS + e-posta
     if (p === '/live' && req.method === 'GET') return json({ data: await canliDurum(env) });
     if (p === '/bots' && req.method === 'GET') { const urller = await siteHaritasiUrller(env); return json({ data: await botOzet(env, urller) }); }
     if (p === '/members' && req.method === 'GET') return json({ data: await uyeListesi(env) });
@@ -392,7 +394,7 @@ async function isle(req, env, ctx) {
     if (p === '/baski.js' || p === '/teklif-iste' || p.startsWith('/api/baski/') || p.startsWith('/baski/')) { const r = await baskiPublic(req, env, p, json, url, BASE, () => katalogOku(env)); if (r) return r; }
     if (p.startsWith('/api/moda/')) { const r = await modaPublic(req, env, p, json, url, BASE, null); if (r) return r; }
     if (p === '/moda.js') return new Response(MODA_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
-    if (p === '/api/soru' || p === '/api/soru/benim' || p === '/api/uye/davet' || p === '/api/bayi' || p === '/api/bayi/basvuru') { const r = await uyg2Public(req, env, p, json, url, p === '/api/soru' && req.method === 'POST' ? await katalogOku(env) : null); if (r) return r; }
+    if (p === '/api/soru' || p === '/api/soru/benim' || p === '/api/uye/davet' || p === '/api/bayi' || p === '/api/bayi/basvuru') { const r = await uyg2Public(req, env, p, json, url, p === '/api/soru' && req.method === 'POST' ? urunAdlari(await katalogOku(env)) : null); if (r) return r; }
     if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
     if (p === '/api/abone') return aboneApi(req, env, json);
     if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }

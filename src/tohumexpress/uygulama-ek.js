@@ -127,11 +127,16 @@ async function soruGuncelle(env, k, q, v, ctx) {
   q.gt = new Date().toISOString();
   await env.SIPARIS.put(k, JSON.stringify(q)); await soruYayinYaz(env, q.slug);
   const AY = await appAyar(env, 'soru'), gonder = (ilkCevap || v.tekrar_bildir) && q.cevap && !q.magaza && v.bildir !== false, B = [], hataSms = [];
-  if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta }); B.push('eposta'); } catch (e) {} }
+  // Bildirim sonucu sorunun üstüne yazılır (panelde görünür): gitmediyse nedeni de
+  const neden = !q.cevap ? null : q.magaza ? 'Mağazanın eklediği soru' : v.bildir === false ? 'Bildirim istenmedi (notify: false)' : !(ilkCevap || v.tekrar_bildir) ? 'Yanıt güncellemesi: yeniden bildirim istenmedi' : !q.eposta && !q.tel ? 'Müşterinin e-posta ve telefonu yok' : null;
+  if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { if (await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta })) B.push('eposta'); } catch (e) {} }
   if (gonder && q.tel && AY.ozellik.sms_yanit !== false) { // müşteri e-postasına bakmayabilir: yanıtı SMS ile de bildir (müşterinin kendi sorusuna bilgilendirme)
     const ad = q.urun_ad.length > 60 ? q.urun_ad.slice(0, 57) + '…' : q.urun_ad, c = q.cevap.replace(/\s+/g, ' ').trim(), ck = c.length > 220 ? c.slice(0, 217) + '…' : c;
     const r = await smsGonder(env, q.tel, `Tohum Express: "${ad}" hakkındaki sorunuz yanıtlandı: ${ck} Ürün sayfası: ${SITE}/${q.slug}`, 'soru_cevap', null, '0', Infinity);
     if (r && r.ok) B.push('sms'); else hataSms.push((r && r.hata) || 'SMS gönderilemedi'); }
+  if (v.cevap !== undefined || v.tekrar_bildir) { // yanıt yazıldı ya da yeniden bildirim istendi: sonucu kaydet
+    const yeni = { t: new Date().toISOString(), kaynak: v.kaynak === 'api' ? 'api' : 'panel', eposta: B.includes('eposta'), sms: B.includes('sms'), sms_hata: hataSms[0] || null, neden: gonder ? (B.length ? null : (!q.eposta && !q.tel ? 'Müşterinin e-posta ve telefonu yok' : 'Bildirim ayarları kapalı ya da gönderim başarısız')) : neden };
+    if (gonder || !q.bildirim_son || !(q.bildirim_son.eposta || q.bildirim_son.sms)) { q.bildirim_son = yeni; try { await env.SIPARIS.put(k, JSON.stringify(q)); } catch (e) {} } }
   if (ilkCevap) try { await olayYay(env, ctx, 'question.answered', soruApiDis(q)); } catch (e) {}
   return { q, bildirim: B.length ? B.join('+') : null, sms_hata: hataSms[0] || null };
 }
@@ -161,7 +166,7 @@ export async function soruApi(req, env, p, j, ctx) {
   if (v.status !== undefined && !DURUM_TR[v.status]) return j({ hata: 'status şunlardan biri olmalı: waiting, published, hidden' }, 422);
   if (v.answer !== undefined && typeof v.answer !== 'string') return j({ hata: 'answer metin olmalı' }, 422);
   if (v.answer !== undefined && !v.answer.trim()) return j({ hata: 'answer boş olamaz' }, 422);
-  const r = await soruGuncelle(env, k, q, { cevap: v.answer, durum: v.status ? DURUM_TR[v.status] : (v.answer !== undefined && q.durum === 'bekliyor' ? 'yayinda' : undefined), tekrar_bildir: v.renotify === true, bildir: v.notify !== false }, ctx);
+  const r = await soruGuncelle(env, k, q, { cevap: v.answer, durum: v.status ? DURUM_TR[v.status] : (v.answer !== undefined && q.durum === 'bekliyor' ? 'yayinda' : undefined), tekrar_bildir: v.renotify === true, bildir: v.notify !== false, kaynak: 'api' }, ctx);
   if (r.hata) return j({ hata: r.hata }, 422);
   const bl = r.bildirim || '';
   return j({ data: { ...soruApiDis(r.q), notification: { email: bl.includes('eposta'), sms: bl.includes('sms'), sms_error: r.sms_hata } } });
@@ -183,7 +188,7 @@ async function soruPanel(req, env, p, j) {
   const k = 'soru:' + m[1], q = await env.SIPARIS.get(k, 'json'); if (!q) return j({ hata: 'Soru bulunamadı.' }, 404);
   if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruYayinYaz(env, q.slug); return j({ data: { silindi: true } }); }
   if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
-  const r = await soruGuncelle(env, k, q, v); if (r.hata) return j({ hata: r.hata }, 422);
+  const r = await soruGuncelle(env, k, q, { ...v, kaynak: 'panel' }); if (r.hata) return j({ hata: r.hata }, 422);
   return j({ data: { ...r.q, bildirim: r.bildirim, sms_hata: r.sms_hata } });
 }
 

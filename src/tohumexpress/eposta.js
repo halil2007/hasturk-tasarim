@@ -461,6 +461,7 @@ export async function epostaOlay(env, tur, veri) {
     try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit }); if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
     catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null }); }
     if (veri.no) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}) }, s.html);
+    return ok; // gönderildi mi (ayar kapalı / adres yok / hata: false ya da undefined)
   } catch (e) { /* e-posta hatası siparişi etkilemez */ }
 }
 
