@@ -16,7 +16,7 @@ TE = importlib.util.module_from_spec(spec); spec.loader.exec_module(TE)
 V = os.path.join(KOK, 'veri', 'toprakkarisimlari')
 AD, ALAN = 'Toprak Karışımları', 'toprakkarisimlari.com'
 WORKER = 'toprakkarisimlari'
-KV_ID = '__KV_ID__'
+KV_ID = '988168cafa494e919f76280adfa6965f'
 LOGO = '/tohumexpress-foto/tk-logo.webp'
 TE_LOGO = ('https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp',
            'https://cdn.myikas.com/images/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp',
@@ -60,8 +60,8 @@ RENK = {'--g: #1d6b34': '--g: #5a3418', '--g-d: #0f4220': '--g-d: #3f2410', '--g
         '--line: #e3e7e1': '--line: #e9e0d4', '--muted: #5d685f': '--muted: #6b5f53'}
 HEX = {'#1d6b34': '#5a3418', '#0f4220': '#3f2410', '#0a2e16': '#2b180a', '#f08a00': '#357a28', '#c86f00': '#29611f', '#eef5e8': '#f5eee5', '#fff3e2': '#ebf5e6'}
 LOGO_CSS = (('.logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); }', '.logo img { width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: left center; transform: none; }'),
-            ('width: 190px; height: 64px; overflow: hidden;', 'width: 212px; height: 52px; overflow: hidden;'),
-            ('.logo { width: 132px; height: 46px; }', '.logo { width: 160px; height: 40px; }'))
+            ('width: 190px; height: 64px; overflow: hidden;', 'width: 206px; height: 72px; overflow: hidden;'),
+            ('.logo { width: 132px; height: 46px; }', '.logo { width: 140px; height: 49px; }'))
 
 def gorunum(h, panel=False):
     if not panel:
@@ -72,7 +72,7 @@ def gorunum(h, panel=False):
                      ('<b>Ekim bilgisi her üründe</b><small>Zaman, derinlik, çimlenme, hasat</small>', '<b>Kullanım bilgisi her üründe</b><small>İçerik, uygun bitki, kullanım miktarı</small>'),
                      ('<small>Tüm tohum ve bahçe siparişlerinde</small>', '<small>Tüm siparişlerde</small>'), ('<small>Hangi tohum, ne zaman, nasıl</small>', '<small>Hangi toprak, hangi bitki</small>')):
             h = h.replace(x, y)
-        h = re.sub(r'<div class="bas"><img src="[^"]*" width="236" height="63"', '<div class="bas"><img src="' + LOGO + '" width="236" height="56"', h)
+        h = re.sub(r'<div class="bas"><img src="[^"]*" width="236" height="63"', '<div class="bas"><img src="' + LOGO + '" width="236" height="82"', h)
     else:
         h = h.replace('</head>', '<style>.brand img{width:190px!important;height:46px!important;object-fit:contain!important;object-position:left center;transform:none!important}</style></head>', 1)
     return h
