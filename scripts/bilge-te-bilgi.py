@@ -58,6 +58,7 @@ def main():
     for ad in ['tohum-aciklama.json', 'ekipman-aciklama-1.json', 'ekipman-aciklama-2.json', 'yatak-saksi-aciklama.json']:
         for sl, v in yukle(ad).items(): koy(sl, kart(v.get('aciklama') if isinstance(v, dict) else v))
     for x in yukle('arzuman-yeni.json'): koy(x.get('S'), kart(x.get('aciklama')))
+    for x in yukle('serinova-urunler.json'): koy(x.get('S'), kart(x.get('aciklama')))  # Serinova saksı, vazo, sulama, el aleti (ölçü tabloları dahil)
     for sl, v in yukle('fide-bilgi.json').items():
         koy(sl, birles([f'{a}: {b}' for a, b in v if a and b]))
     for sl, v in yukle('toprak-ek-aciklama.json').items():

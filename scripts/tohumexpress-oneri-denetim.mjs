@@ -8,8 +8,8 @@ import { sayfaVerisi, motor } from './tohumexpress-oneri-veri.mjs';
 const V = sayfaVerisi(), M = motor(V), U = V.URUN;
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const ESKI = arg('--eski') ? JSON.parse(readFileSync(arg('--eski'), 'utf8')) : null;
-const alan = (t) => (/^(hasere)/.test(t) ? 'hasere' : /^pompa/.test(t) ? 'pompa' : /^(alet|sulama)/.test(t) ? 'alet' : /^(tohum)/.test(t) ? 'tohum' : /^fide/.test(t) ? 'fide' : /^(toprak|katki|karisim)/.test(t) ? 'toprak'
-  : /^(gubre|besin|bakim)/.test(t) ? 'gubre' : /^(yatak|kule)/.test(t) ? 'yatak' : /^(saksi|viyol)/.test(t) ? 'saksi' : t);
+const alan = (t) => (/^(hasere)/.test(t) ? 'hasere' : /^pompa/.test(t) ? 'pompa' : /^(alet|sulama|mobilya|cit|bahce-arabasi|araba-parca)/.test(t) ? 'alet' : /^(tohum)/.test(t) ? 'tohum' : /^fide/.test(t) ? 'fide' : /^(toprak|katki|karisim)/.test(t) ? 'toprak'
+  : /^(gubre|besin|bakim)/.test(t) ? 'gubre' : /^(yatak|kule)/.test(t) ? 'yatak' : /^(saksi|viyol|vazo|hidroponik)/.test(t) ? 'saksi' : t);
 // Hangi alandan hangi alana öneri anlamlı (bitki yetiştirme alanları birbirini tamamlar; ilaç/pompa yalnız kendi aralarında)
 const BITKI = new Set(['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi', 'alet']);
 const uyumlu = (a, b) => (BITKI.has(a) && BITKI.has(b)) || ((a === 'hasere' || a === 'pompa') && (b === 'hasere' || b === 'pompa')) || (a === 'alet' && b === 'pompa');
