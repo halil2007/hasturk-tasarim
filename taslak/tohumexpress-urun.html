@@ -1818,6 +1818,17 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
 .vary2 .vb button.on { background: var(--g-s); border-color: var(--g); box-shadow: inset 0 0 0 1px var(--g); color: var(--ink); }
 .vary2 .vb button.yok { background: #f6f7f6; color: #a3ada5; text-decoration: line-through; }
 @media (max-width: 520px) { .vary2 .vr button, .vary2 .vr .sw { width: 68px; } .vary2 .vr .sw { height: 68px; } }
+.vary2 .vb button.ol { display: grid; gap: 2px; padding: 8px 14px; } .vary2 .vb button small { font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.boyr { margin-top: 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 18px; }
+.boyr h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 18px; color: var(--ink); }
+.boyr .ik { width: 38px; height: 38px; border-radius: 50%; background: var(--g-s); color: var(--g); display: grid; place-items: center; flex: none; }
+.boyr .bl { display: grid; gap: 10px; }
+.boyr .bk { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: #f3f5f1; border: 1.5px solid transparent; border-radius: 14px; padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s; }
+.boyr .bk:hover { border-color: var(--g); } .boyr .bk.on { border-color: var(--g); background: var(--g-s); }
+.boyr .bk b { display: block; font-size: 20px; font-weight: 800; color: var(--g); margin-bottom: 4px; }
+.boyr .sr { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px dashed #dfe4dc; font-size: 13.5px; }
+.boyr .sr span:first-child { color: var(--muted); flex: none; } .boyr .sr span:last-child { font-weight: 600; text-align: right; }
+@media (max-width: 520px) { .boyr { padding: 14px; } .boyr .sr { flex-direction: column; gap: 2px; } .boyr .sr span:last-child { text-align: left; } }
 </style>
 <script>/* VARYANT_UI: galeri ve paket seçenekleri */ (() => {
   if (GAL[UU] && UU !== 'altinvadi-koy-tipi-domates-tohumu-5-gr' && IM.length === 1) {
@@ -1834,16 +1845,33 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
   const RENKLI = (GA.length > 1 ? COK : true) && GA.some((g) => /renk/i.test(g)) && new Set(o.v.map((x) => x[4]).filter(Boolean)).size > 1;
   const GR = COK || RENKLI ? GA.map((g, gi) => { const d = []; PR.forEach((p) => { const k = COK ? p[gi] : p.join(' / '); if (!d.includes(k)) d.push(k); }); return { ad: GA.length > 1 ? g : et, renk: /renk/i.test(g), d }; }) : null;
   const goster = (t) => String(t).replace(/(\d)\s*No$/i, '$1 NO');
+  const BG = GR ? GR.findIndex((g) => /boy/i.test(g.ad)) : -1, BR = {};
+  if (BG >= 0) try {
+    const dk = new DOMParser().parseFromString((typeof ACK_C !== 'undefined' && ACK_C[UU]) || (typeof DESC !== 'undefined' && DESC[UU]) || '', 'text/html');
+    dk.querySelectorAll('table').forEach((t) => { const h = [...t.querySelectorAll('th')].map((x) => x.textContent.trim()); if (!/^boy/i.test(h[0] || '')) return;
+      t.querySelectorAll('tr').forEach((tr) => { const td = [...tr.querySelectorAll('td')].map((x) => x.textContent.trim()); const m = /^(\d+)\s*(?:[–-]\s*(\d+))?\s*NO\b/i.exec(td[0] || ''); if (!m) return;
+        for (let n = +m[1]; n <= +(m[2] || m[1]); n++) { const r = BR[n] = BR[n] || []; h.forEach((ad, k) => { if (!k || !td[k] || /ürün kodu|koli/i.test(ad) || r.some((x) => x[0] === ad)) return; r.push([ad, td[k]]); }); } }); });
+  } catch (e) {}
+  const cm = (v) => /\bmm\b/.test(v) ? v.replace(/(\d+(?:[.,]\d+)?)/g, (n) => (parseFloat(n.replace(',', '.')) / 10).toLocaleString('tr-TR', { maximumFractionDigits: 1 })).replace(/\bmm\b/, 'cm') : v;
+  const etk = (h) => h.replace(/\s*\(\s*G\s*×\s*D\s*×\s*Y\s*\)/i, ': genişlik × derinlik × yükseklik').replace(/\s*\(\s*Ø\s*×\s*Y\s*\)/i, ': çap × yükseklik').replace(/\s*\(\s*G\s*×\s*Y\s*\)/i, ': genişlik × yükseklik').replace(/\s*\(\s*G\s*×\s*D\s*\)/i, ': genişlik × derinlik').replace(/\s*\(\s*En\s*×\s*Derinlik\s*×\s*Y\s*\)/i, ': en × derinlik × yükseklik');
+  Object.values(BR).forEach((r) => r.forEach((x) => { x[0] = etk(x[0]); x[1] = cm(x[1]); }));
+  const boyNo = (d) => { const m = /(\d+)\s*No$/i.exec(d); return m ? +m[1] : null; };
+  const OLCU = /çap|ölçü|uzunluk|genişlik|yükseklik|en ×|boyut/i;
+  const boyOlcu = (d) => { const r = BR[boyNo(d)]; const x = r && r.find((y) => OLCU.test(y[0])); return x ? x[1] : ''; };
   const kucuk = (im) => IMG(im).replace(/\/image_(540|1080)\./, '/image_360.');
   if (GR) {
     document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary vary2">${GR.map((g, gi) => `<div class="vg" data-g="${gi}"><div class="vh">${esc(g.ad)}<span class="vs"></span></div><div class="${g.renk ? 'vr' : 'vb'}">${g.d.map((d) => {
-      if (!g.renk) return `<button type="button" data-g="${gi}" data-d="${esc(d)}">${esc(goster(d))}</button>`;
+      if (!g.renk) { const ol = gi === BG ? boyOlcu(d) : ''; return `<button type="button" data-g="${gi}" data-d="${esc(d)}"${ol ? ' class="ol"' : ''}>${esc(goster(d))}${ol ? `<small>${esc(ol)}</small>` : ''}</button>`; }
       const ix = PR.findIndex((p) => (COK ? p[gi] : p.join(' / ')) === d && o.v[PR.indexOf(p)][3]), vv = o.v[ix < 0 ? PR.findIndex((p) => (COK ? p[gi] : p.join(' / ')) === d) : ix];
       return `<button type="button" data-g="${gi}" data-d="${esc(d)}" aria-label="${esc(g.ad + ': ' + d)}"><span class="sw"><img src="${kucuk(vv[4])}" alt="" loading="lazy"></span><span class="sa">${esc(d)}</span></button>`;
     }).join('')}</div></div>`).join('')}</div>`);
   } else document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary"><div class="vh">${esc(et)}: <b id="vSec"></b></div><div class="vb">${o.v.map(([d, f, e, st], i) => `<button type="button" data-vi="${i}" class="${st ? '' : 'yok'}" title="${st ? '' : 'Stokta yok'}">${esc(d)}<small>${fy(f)}</small></button>`).join('')}</div></div>`);
+  const BL = BG >= 0 ? GR[BG].d.filter((d) => BR[boyNo(d)]) : [];
+  if (BL.length) { const yer = document.querySelector('.buy'); if (yer) yer.insertAdjacentHTML('afterend', `<section class="boyr" aria-labelledby="boyrB"><h3 id="boyrB"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="m7 12 2 2m1-5 2 2m1-5 2 2"/></svg></span>Hangi boyu seçmeliyim?</h3><div class="bl">${BL.map((d) => `<button type="button" class="bk" data-g="${BG}" data-d="${esc(d)}"><b>${esc(goster(d))}</b>${BR[boyNo(d)].map(([ad, v]) => `<span class="sr"><span>${esc(ad)}</span><span>${esc(v)}</span></span>`).join('')}</button>`).join('')}</div></section>`);
+    const bx = document.querySelector('.boyr'); if (bx) bx.addEventListener('click', (e) => { const b = e.target.closest('.bk'); if (!b) return; const t = document.querySelector(`.vary2 .vb button[data-g="${BG}"][data-d="${CSS.escape(b.dataset.d)}"]`); if (t) { t.click(); document.querySelector('.vary2').scrollIntoView({ block: 'center', behavior: 'smooth' }); } }); }
   const grupCiz = (i) => {
     if (!GR) return; const p = COK ? PR[i] : [PR[i].join(' / ')];
+    if (BG >= 0) document.querySelectorAll('.boyr .bk').forEach((b) => b.classList.toggle('on', b.dataset.d === p[BG]));
     document.querySelectorAll('.vary2 .vg').forEach((el) => { const gi = +el.dataset.g; el.querySelector('.vs').textContent = ': ' + goster(p[gi]);
       el.querySelectorAll('button').forEach((bt) => { const d = bt.dataset.d, al = p.slice(); al[gi] = d;
         const j = PR.findIndex((q) => (COK ? q : [q.join(' / ')]).every((x, k) => x === al[k]));
