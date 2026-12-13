@@ -510,7 +510,8 @@ a[data-v="otomasyon"]{display:none!important}
 #epOn,#otOn{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}#epOn.on,#otOn.on{display:flex}
 #epOn .k,#otOn .k{background:#fff;border-radius:16px;width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}#epOn .h,#otOn .h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}#epOn .h b,#otOn .h b{font-size:16px}
 #epOn .h button,#otOn .h button{width:36px;height:36px;border:0;border-radius:9px;background:#f1f5f9;font-size:20px;cursor:pointer}#epOn .d{display:flex;gap:18px;padding:12px 18px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}#epOn .d b{color:#0f172a;display:block;font-size:13px}
-#epOn iframe{flex:1;width:100%;min-height:60vh;border:0;background:#f5f7fb}#otOn .b{padding:16px 18px;overflow:auto;font-size:14px;line-height:1.7}#otOn .b .s{background:#f8fafc;border-radius:12px;padding:12px 14px;margin-bottom:12px}#otOn .b ol{margin:6px 0 0;padding-left:20px;font-size:13px}
+#otOn .k{max-width:640px}#otOn .b{padding:18px 20px 20px;overflow:auto;font-size:14px;line-height:1.5}.otOz{margin:0 0 14px;font-size:15px}.otG{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}.otS{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line)}.otS:first-child{border-top:0}.otS>span{color:var(--muted);font-size:13px}.otS>span i{display:block;font-style:normal;font-size:11px;color:#94a3b8;font-family:ui-monospace,monospace}.otS>b{font-weight:600;color:#0f172a;overflow-wrap:anywhere;min-width:0}.otS a{color:#1d4ed8;text-decoration:none}.otS a:hover{text-decoration:underline}.otK{font-variant-numeric:tabular-nums}.otB{font-size:14px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}.otB span{background:#f1f5f9;border-radius:99px;padding:1px 9px;font-size:12px;color:var(--muted)}.otY{color:var(--muted);margin:0}.otL{list-style:none;margin:0;padding:0;counter-reset:ot;border:1px solid var(--line);border-radius:12px;overflow:hidden}.otL li{counter-increment:ot;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px}.otL li:first-child{border-top:0}.otL li::before{content:counter(ot);width:22px;height:22px;border-radius:50%;background:#f1f5f9;color:var(--muted);font-size:11.5px;display:grid;place-items:center}.otP{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.otL time{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}@media(max-width:560px){.otS{grid-template-columns:1fr;gap:2px}}
+#epOn iframe{flex:1;width:100%;min-height:60vh;border:0;background:#f5f7fb}
 @media(max-width:860px){.odNav{margin-left:0;width:100%}.odNav button{flex:1}.zcN{margin-left:0}}
 </style><style>/* SIPSAYFA_PANEL */
 #v-siparis{max-width:1280px;margin:0 auto}
@@ -4220,14 +4221,26 @@ if (location.hash === '#otomasyon') setTimeout(otoCiz, 200);
 function sipKomsu(no, yon) { const L = (typeof SIPARIS !== 'undefined' ? SIPARIS : []), i = L.findIndex((x) => x.no === no), y = L[i + yon]; if (y) sipDet(y.no); }
 const sdSure = (sn) => { sn = +sn || 0; return String(Math.floor(sn / 60)).padStart(2, '0') + ':' + String(sn % 60).padStart(2, '0') + ' dk'; };
 const sdKaynak = (s) => { const u = s.utm || {}; if (u.source) return esc(u.source) + (u.medium ? ' / ' + esc(u.medium) : '') + ' kampanyası'; if (s.ref) { try { return esc(new URL(s.ref).hostname.replace(/^www\./, '')) + ' yönlendirmesi'; } catch (e) {} } return 'doğrudan ziyaret'; };
+// OTURUM_DUZEN: oturum ayrıntıları penceresi sade düzen (adresler yol olarak, sorgu parametreleri gizli; tam adres üzerine gelince)
+const otYol = (u) => { let y = String(u || ''); try { const x = new URL(y, location.origin); y = x.pathname; } catch (e) { y = y.split('?')[0]; } return y === '/' ? 'Ana sayfa' : decodeURIComponent(y).replace(/\/$/, ''); };
+const otHost = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return String(u || ''); } };
+const OT_UTM = { source: 'Kaynak', medium: 'Ortam', campaign: 'Kampanya', term: 'Reklam kimliği', content: 'Reklam içeriği', id: 'Kampanya kimliği' };
+function otIcerik(s, kim) {
+  const u = s.utm || {}, S = s.sayfalar || [], b0 = (S[0] || {}).t || 0;
+  const sat = (k, v) => `<div class="otS"><span>${k}</span><b>${v}</b></div>`;
+  const lnk = (url, metin) => url ? `<a href="${esc(guvUrl(url))}" target="_blank" rel="noopener" title="${esc(url)}">${esc(metin)}</a>` : '—';
+  const cihaz = [s.cihaz, s.os, s.tarayici].filter(Boolean).map(esc).join(' · ') || '—';
+  return `<p class="otOz">${kim} <b>${sdKaynak(s)}</b> ile oluşturuldu.</p>
+    <div class="otG">${sat('Yönlendiren', s.ref ? lnk(s.ref, otHost(s.ref)) : 'Doğrudan')}${sat('Cihaz', cihaz)}${sat('Oturum süresi', sdSure(s.sure))}${sat('Başlangıç sayfası', s.ilk ? lnk(s.ilk, otYol(s.ilk)) : '—')}</div>
+    <h4 class="otB">Kampanya bilgileri</h4>${Object.keys(u).length ? `<div class="otG">${Object.entries(u).map(([k, v]) => `<div class="otS"><span>${esc(OT_UTM[k] || k)} <i>utm_${esc(k)}</i></span><b class="otK">${esc(v)}</b></div>`).join('')}</div>` : '<p class="otY">Bu oturumda kampanya (UTM) bilgisi yok.</p>'}
+    <h4 class="otB">Gezilen sayfalar <span>${S.length}</span></h4><ol class="otL">${S.map((x) => `<li title="${esc(x.u)}"><span class="otP">${esc(otYol(x.u))}</span><time>+${sdSure(Math.round((x.t - b0) / 1000))}</time></li>`).join('')}</ol>`;
+}
 function sdOturum(no) {
   const o = sipBul(no), s = o && o.ham && o.ham.session; if (!s) return; let m = document.getElementById('otOn');
   if (!m) { document.body.insertAdjacentHTML('beforeend', '<div id="otOn"><div class="k"><div class="h"><b>Sipariş oturum ayrıntıları</b><button type="button" aria-label="Kapat">×</button></div><div class="b"></div></div></div>'); m = document.getElementById('otOn'); m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.h button')) m.classList.remove('on'); }); }
   { const h = m.querySelector('.h b'); if (h) h.textContent = 'Sipariş oturum ayrıntıları'; } // TERKDONUSUM_PANEL ortak pencere
   const u = s.utm || {}, b0 = (s.sayfalar[0] || {}).t || 0;
-  m.querySelector('.b').innerHTML = `<div class="s">🧭 Sipariş <b>${sdKaynak(s)}</b> ile oluşturulmuştur.<br>🌐 Yönlendiren: ${s.ref ? `<a href="${esc(guvUrl(s.ref))}" target="_blank" rel="noopener">${esc(s.ref)}</a>` : '—'}<br>🖥 Cihaz: ${esc(s.cihaz)} - ${esc(s.os)} - ${esc(s.tarayici)}<br>⏳ Oturum süresi: ${sdSure(s.sure)}<br>🔗 Başlangıç sayfası: ${s.ilk ? `<a href="${esc(guvUrl(s.ilk))}" target="_blank" rel="noopener">${esc(s.ilk)}</a>` : '—'}</div>
-    <b>UTM bilgileri</b><div style="color:var(--muted);margin-bottom:12px">${Object.keys(u).length ? Object.entries(u).map(([k, v]) => `utm_${esc(k)}: <b style="color:#0f172a">${esc(v)}</b>`).join('<br>') : 'UTM bilgisi bulunamadı.'}</div>
-    <b>Gezilen sayfalar (${s.sayfalar.length})</b><ol>${s.sayfalar.map((x) => `<li>${esc(x.u)} <span style="color:var(--muted)">+${sdSure(Math.round((x.t - b0) / 1000))}</span></li>`).join('')}</ol>`;
+  m.querySelector('.b').innerHTML = otIcerik(s, 'Sipariş');
   m.classList.add('on');
 }
 // E-posta takibi: gönderildi (sunucumuz teslim aldı) → açıldı (görseller yüklendi) → tıklandı
@@ -4728,9 +4741,7 @@ setTimeout(() => { const m = location.hash.match(/^#siparis\/(\d+)$/); if (m) si
   window.terkOturum = () => { const s0 = TZ && TZ.oturum; if (!s0) return; let m = document.getElementById('otOn');
     if (!m) { document.body.insertAdjacentHTML('beforeend', '<div id="otOn"><div class="k"><div class="h"><b>Sepet oturum ayrıntıları</b><button type="button" aria-label="Kapat">×</button></div><div class="b"></div></div></div>'); m = document.getElementById('otOn'); m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.h button')) m.classList.remove('on'); }); }
     const h = m.querySelector('.h b'); if (h) h.textContent = 'Sepet oturum ayrıntıları'; const u = s0.utm || {}, S = s0.sayfalar || [], b0 = (S[0] || {}).t || 0;
-    m.querySelector('.b').innerHTML = `<div class="s">🧭 Sepet <b>${sdKaynak(s0)}</b> ile oluşturulmuştur.<br>🌐 Yönlendiren: ${s0.ref ? `<a href="${esc(guvUrl(s0.ref))}" target="_blank" rel="noopener">${esc(s0.ref)}</a>` : '—'}<br>🖥 Cihaz: ${esc(s0.cihaz || '')} - ${esc(s0.os || '')} - ${esc(s0.tarayici || '')}<br>⏳ Oturum süresi: ${sdSure(s0.sure)}<br>🔗 Başlangıç sayfası: ${s0.ilk ? `<a href="${esc(guvUrl(s0.ilk))}" target="_blank" rel="noopener">${esc(s0.ilk)}</a>` : '—'}</div>
-      <b>UTM bilgileri</b><div style="color:var(--muted);margin-bottom:12px">${Object.keys(u).length ? Object.entries(u).map(([k, v]) => `utm_${esc(k)}: <b style="color:#0f172a">${esc(v)}</b>`).join('<br>') : 'UTM bilgisi bulunamadı.'}</div>
-      <b>Gezilen sayfalar (${S.length})</b><ol>${S.map((x) => `<li>${esc(x.u)} <span style="color:var(--muted)">+${sdSure(Math.round((x.t - b0) / 1000))}</span></li>`).join('')}</ol>`;
+    m.querySelector('.b').innerHTML = otIcerik(s0, 'Sepet');
     m.classList.add('on'); };
   const terkAc = async (sid) => { tdtMsj(''); $e('tdtIc').innerHTML = '<p class="kN">Yükleniyor…</p>'; let t; try { t = await sipApi('/abandoned-carts/' + sid, 'GET'); } catch (e) { $e('tdtIc').innerHTML = ''; return tdtMsj(e.message, true); }
     const d = DA[t.durum] || ['p', t.durum], a = t.adres || {}, ad = (t.kalemler || []).reduce((x, y) => x + y.adet, 0);
