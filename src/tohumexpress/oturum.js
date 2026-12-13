@@ -32,15 +32,24 @@ export async function paneldenApi(req, env) {
   return oturumVar(req, env);
 }
 
-// Cloudflare Turnstile (bot koruması): Worker gizlileri TURNSTILE_SITEKEY ve TURNSTILE_SECRET tanımlıysa girişte zorunlu
-const tsAcik = (env) => !!(env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET);
-async function tsDogrula(env, req, token) {
-  if (!token) return false;
+// Cloudflare Turnstile (bot koruması): anahtarlar panelden (KV "ayar:turnstile") ya da Worker gizlilerinden (TURNSTILE_SITEKEY / TURNSTILE_SECRET).
+// Panelden kayıt yalnız anahtarlarla başarılı bir deneme doğrulamasından sonra yapılır; böylece yanlış anahtar girişi kilitlemez.
+const TS_K = 'ayar:turnstile', SK_RE = /^[\w-]{10,100}$/, SC_RE = /^[\w-]{10,200}$/;
+async function tsAyar(env) {
+  try { const a = env.SIPARIS ? await env.SIPARIS.get(TS_K, 'json') : null; if (a && a.sitekey && a.secret) return { sitekey: a.sitekey, secret: a.secret, kaynak: 'panel', t: a.t }; } catch (e) {}
+  return env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET ? { sitekey: env.TURNSTILE_SITEKEY, secret: env.TURNSTILE_SECRET, kaynak: 'worker' } : null;
+}
+// true: geçti, false: geçmedi, null: Cloudflare'e ulaşılamadı ya da gizli anahtar geçersiz (giriş kilitlenmesin)
+async function tsSor(secret, req, token) {
   try {
-    const f = new FormData(); f.append('secret', env.TURNSTILE_SECRET); f.append('response', String(token).slice(0, 2048)); const ip = req.headers.get('cf-connecting-ip'); if (ip) f.append('remoteip', ip);
-    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f }); const d = await r.json();
-    return d.success === true;
-  } catch (e) { return null; } // Cloudflare'e ulaşılamadı: giriş kilitlenmesin (deneme sınırı yine geçerli)
+    const f = new FormData(); f.append('secret', secret); f.append('response', String(token).slice(0, 2048)); const ip = req.headers.get('cf-connecting-ip'); if (ip) f.append('remoteip', ip);
+    const d = await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f })).json();
+    return d;
+  } catch (e) { return null; }
+}
+async function tsDogrula(ts, req, token) {
+  if (!token) return false;
+  { const d = await tsSor(ts.secret, req, token); if (!d) return null; if (d.success === true) return true; return (d['error-codes'] || []).some((c) => /secret/.test(c)) ? null : false; }
 }
 const IK = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const sayfa = (hata = '', sk = '') => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
@@ -78,13 +87,13 @@ const html = (s, durum = 200, ek = {}) => new Response(s, { status: durum, heade
 export async function adminIstek(req, env, p) {
   const url = new URL(req.url);
   if (p === '/yonetim/cikis') return new Response(null, { status: 302, headers: { Location: '/yonetim', 'Set-Cookie': `${CEREZ}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`, 'Cache-Control': 'no-store' } });
-  const sk = tsAcik(env) ? env.TURNSTILE_SITEKEY : '';
+  const ts = await tsAyar(env), sk = ts ? ts.sitekey : '';
   if (p === '/yonetim/giris' && req.method === 'POST') {
     if (!env.PANEL_SIFRE) return html(sayfa('Panel şifresi henüz tanımlanmadı.', sk), 503);
     // Hatalı denemeler Durable Object'te sayılır (atomik): IP/ağ başına 8, tüm girişlerde 40 hata → 15 dk kilit
     if ((await girisDenemesi(env, req, 'sor')).kilit) return html(sayfa('Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.', sk), 429);
     const f = await req.formData().catch(() => null), s = f ? String(f.get('sifre') || '') : '';
-    if (sk && (await tsDogrula(env, req, f && f.get('cf-turnstile-response'))) === false) return html(sayfa('Robot doğrulaması tamamlanmadı. Kutunun onaylanmasını bekleyip yeniden deneyin.', sk), 403);
+    if (ts && (await tsDogrula(ts, req, f && f.get('cf-turnstile-response'))) === false) return html(sayfa('Robot doğrulaması tamamlanmadı. Kutunun onaylanmasını bekleyip yeniden deneyin.', sk), 403);
     if (!esit(s, env.PANEL_SIFRE)) {
       await girisDenemesi(env, req, 'hata');
       await new Promise((r) => setTimeout(r, 600));
@@ -96,4 +105,26 @@ export async function adminIstek(req, env, p) {
   }
   if (await oturumVar(req, env)) return null;
   return html(sayfa('', sk), url.pathname === '/yonetim' ? 200 : 401);
+}
+
+// Panel › Ayarlar › Güvenlik: GET/PUT/DELETE /security/turnstile (yalnız panel oturumu)
+export async function guvenlikApi(req, env, p, j, kim) {
+  if (p !== '/security/turnstile') return null;
+  if (!kim || !kim.panel) return j({ hata: 'Bu ayar yalnız yönetim panelinden değiştirilebilir.' }, 403);
+  const ts = await tsAyar(env);
+  if (req.method === 'GET') return j({ data: { acik: !!ts, kaynak: ts ? ts.kaynak : null, sitekey: ts ? ts.sitekey : '', tarih: ts && ts.t || null } });
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(TS_K); const k = await tsAyar(env); return j({ data: { acik: !!k, kaynak: k ? k.kaynak : null } }); }
+  if (req.method === 'PUT') {
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const sitekey = String(v.sitekey || '').trim(), secret = String(v.secret || '').trim();
+    if (!SK_RE.test(sitekey)) return j({ hata: 'Site Key biçimi geçersiz. Cloudflare Turnstile ekranındaki "Site Key" değerini yapıştırın.' }, 422);
+    if (!SC_RE.test(secret)) return j({ hata: 'Secret Key biçimi geçersiz. Cloudflare Turnstile ekranındaki "Secret Key" değerini yapıştırın.' }, 422);
+    if (!v.token) return j({ hata: 'Önce doğrulama kutusunun onaylanmasını bekleyin.' }, 422);
+    const d = await tsSor(secret, req, v.token);
+    if (!d) return j({ hata: 'Cloudflare doğrulama servisine ulaşılamadı. Biraz sonra yeniden deneyin.' }, 502);
+    if (d.success !== true) { const c = (d['error-codes'] || []).join(', '); return j({ hata: /secret/.test(c) ? 'Secret Key hatalı. Turnstile ekranındaki "Secret Key" değerini kontrol edin.' : 'Deneme doğrulaması geçmedi (' + (c || 'bilinmeyen') + '). Site Key ile Secret Key aynı tanıma ait olmalı; alan adına tohumexpress.com eklenmiş olmalı.' }, 422); }
+    await env.SIPARIS.put(TS_K, JSON.stringify({ sitekey, secret, t: new Date().toISOString(), host: d.hostname || '' }));
+    return j({ data: { acik: true, kaynak: 'panel', sitekey } });
+  }
+  return j({ hata: 'yöntem' }, 405);
 }

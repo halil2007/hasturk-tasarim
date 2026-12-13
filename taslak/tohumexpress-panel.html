@@ -867,7 +867,10 @@ tr[data-o] .dsR{margin-left:6px}
  .u2Tab{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.u2Tab button{flex:none}
  .sqAl .kSec4 button{font-size:12.5px;padding:9px 4px}
 }
-</style><style>/* GENELBAKIS_PANEL */
+</style><style>/* GUVENLIK_PANEL */.tsK .hd{align-items:flex-start}.tsD{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:#f1f5f9;color:#475569;white-space:nowrap}.tsD.on{background:#dcfce7;color:#166534}
+.tsAd{margin:4px 0 14px;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}.tsAd a{color:var(--g,#1f6b3a);font-weight:700}.tsG{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tsG input{font-family:ui-monospace,Menlo,monospace}
+.tsW{min-height:0;margin:6px 0 12px}.tsP{margin:0 0 12px;font-size:14px}.tsP code{background:#f1f5f9;border-radius:6px;padding:2px 6px;font-size:12.5px;word-break:break-all}.tsL{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:#334155}
+@media (max-width:640px){.tsG{grid-template-columns:1fr}}</style><style>/* GENELBAKIS_PANEL */
 #v-genel .hello .rngs{display:none}
 .gbF{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .gbP{display:flex;gap:6px;flex-wrap:wrap}.gbP button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;color:#334155;cursor:pointer;white-space:nowrap}
@@ -2549,7 +2552,13 @@ label.f .uaOk{display:block;margin-top:6px;color:#067647;font-size:12.5px;font-w
   <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn pri" id="cpKaydet" type="button">Teklifi oluştur</button><button class="btn" id="cpVaz" type="button" hidden>Vazgeç</button><span id="cpMsj" style="font-size:13.5px"></span></div>
  </div>
  <div class="card"><div class="hd"><div><h3>Teklifler</h3></div></div><div id="cpList" style="display:grid;gap:10px"><div style="color:var(--muted)">Yükleniyor…</div></div></div>
-</div><div class="ay-p" id="ay-guvenlik" hidden><h2 class="ay-h">Güvenlik</h2><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Hesap güvenliği</h3></div></div><div class="sw"><span>İki adımlı doğrulama zorunlu</span><button class="tg on"></button></div><div class="sw"><span>5 hatalı girişte hesabı 15 dakika kilitle</span><button class="tg on"></button></div><div class="sw"><span>Panel oturumu 8 saat sonra kapansın</span><button class="tg on"></button></div><label class="f">Panele yalnız bu IP’lerden giriş<input value="" placeholder="boş: her yerden"></label></div><div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Açık oturumlar</h3></div></div><table class="t"><tr><th>Kişi</th><th>Cihaz</th><th>Son işlem</th><th></th></tr><tr><td>Yönetici</td><td>Chrome · Windows · İstanbul</td><td>Şimdi</td><td class="num">Bu oturum</td></tr></table></div></div><div class="ay-p" id="ay-oto" hidden><!-- AYAR2_PANEL --><h2 class="ay-h">Otomasyonlar</h2>
+</div><div class="ay-p" id="ay-guvenlik" hidden><h2 class="ay-h">Güvenlik</h2><!-- GUVENLIK_PANEL -->
+<div class="card tsK" style="margin-bottom:14px"><div class="hd"><div><h3>Bot koruması (Cloudflare Turnstile)</h3><small style="color:var(--muted)">Panel giriş ekranında robotları durdurur. Gerçek kişiler çoğunlukla hiçbir şey yapmadan geçer.</small></div><span class="tsD" id="tsD">…</span></div>
+ <div id="tsAcikK" hidden><p class="tsP">Giriş ekranında doğrulama kutusu açık. Site Key: <code id="tsSk"></code><span id="tsKy"></span></p><button type="button" class="btn" id="tsKapat">Bot korumasını kapat</button> <button type="button" class="btn" id="tsDegis">Anahtarları değiştir</button></div>
+ <div id="tsForm"><ol class="tsAd"><li><a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank" rel="noopener">Cloudflare › Turnstile</a> sayfasında <b>Add widget</b> deyin; alan adına <b>tohumexpress.com</b> ve <b>www.tohumexpress.com</b> yazın, mod <b>Managed</b> olsun.</li><li>Çıkan <b>Site Key</b> ve <b>Secret Key</b> değerlerini aşağıya yapıştırın.</li><li>Doğrulama kutusu onaylanınca <b>Kaydet ve aç</b> düğmesine basın. Anahtarlar ancak bu deneme geçerse kaydedilir; yanlış anahtar girişinizi kilitlemez.</li></ol>
+  <div class="tsG"><label class="f">Site Key<input id="tsSkI" autocomplete="off" spellcheck="false" placeholder="0x4AAAA…"></label><label class="f">Secret Key<input id="tsScI" type="password" autocomplete="off" spellcheck="false" placeholder="0x4AAAA…"></label></div>
+  <div id="tsW" class="tsW"></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn blue" id="tsKaydet" disabled>Kaydet ve aç</button><span class="kMsj" id="tsMsj"></span></div></div></div>
+<div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Giriş güvenliği</h3></div></div><ul class="tsL"><li>Panel şifresi Cloudflare'de gizli olarak saklanır; sitenin kodunda ya da veritabanında yer almaz.</li><li>Aynı ağdan 8, toplamda 40 hatalı denemede giriş 15 dakika kilitlenir.</li><li>Panel oturumu 12 saat sonra kendiliğinden kapanır; çıkış yapınca hemen kapanır.</li><li>Panel başka sitelerin içinde açılamaz ve yalnız tohumexpress.com'dan gelen isteklere yanıt verir.</li></ul></div></div><div class="ay-p" id="ay-oto" hidden><!-- AYAR2_PANEL --><h2 class="ay-h">Otomasyonlar</h2>
 <p class="pzNot">Havale hatırlatma: ödemesi gelmeyen havale/EFT siparişine belirlenen saatte bir kez IBAN ve tutarla hatırlatma e-postası gider. Havale ödeme kontrolü: belirlenen sürede ödemesi gelmeyen sipariş iptal edilir; ürünler stoğa döner, müşteriye iptal e-postası gider. Düşük stok uyarısı: stoğu eşik ve altındaki yayındaki ürünler her sabah bildirim adresine (Ayarlar › E-posta) gönderilir; liste değişmedikçe tekrar gönderilmez. Otomasyonlar saatte bir çalışır.</p>
 <div class="card" style="margin-bottom:14px"><div class="hd"><div><h3>Havale / EFT</h3></div></div>
  <label class="kSw"><input type="checkbox" id="otHh"><span class="kT"></span><span><b>Havale hatırlatma e-postası</b><small>Ödeme gelmeyen siparişe bir kez</small></span></label><div class="otN">Sipariş verildikten<input id="otHhS" type="number" min="1" max="168" style="width:80px;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;margin:0 6px">saat sonra gönder</div>
@@ -3883,7 +3892,7 @@ function posCiz(id) { posYenile(id); }
     ['Entegrasyonlar ve sistem', [
       ['@api', 'API ve entegrasyonlar', 'API anahtarları, entegrasyon bağlantısı, webhook\'lar ve uç noktalar.', I('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>')],
       ['alan', 'Alan adı', 'Sitenin alan adı ve bağlantı ayarları.', I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')],
-      ['guvenlik', 'Güvenlik', 'Hesap güvenliği ve açık oturumlar.', I('<path d="M12 3l8 3v6c0 5-3.5 8.3-8 9-4.5-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')],
+      ['guvenlik', 'Güvenlik', 'Cloudflare bot koruması ve giriş güvenliği.', I('<path d="M12 3l8 3v6c0 5-3.5 8.3-8 9-4.5-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')],
       ['yedek', 'Yedekleme ve dışa aktarma', 'Verileri dışa/içe aktarma ve otomatik yedek.', I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>')],
       ['etkinlik', 'Etkinlik geçmişi', 'Panelde ve API’de kim, ne zaman, neyi değiştirdi.', I('<path d="M12 8v4l3 2"/><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')],
     ]],
@@ -6504,6 +6513,33 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
   addEventListener('hashchange', () => { if ((location.hash || '#genel') === '#genel') ciz(); });
   const basla = () => setTimeout(ciz, 50); if (document.readyState === 'loading') addEventListener('DOMContentLoaded', basla); else basla();
   window.gbCiz = ciz;
+})();
+
+// ---------- GUVENLIK_PANEL: Cloudflare Turnstile ----------
+(function () {
+  const $e = (x) => document.getElementById(x); if (!$e('tsForm')) return;
+  let token = '', wid = null, son = '';
+  const msj = (t, h) => { $e('tsMsj').innerHTML = t ? `<span style="color:${h ? 'var(--red)' : 'var(--g)'}">${esc(t)}</span>` : ''; };
+  const goster = (d) => { const a = !!d.acik; $e('tsD').textContent = a ? 'Açık' : 'Kapalı'; $e('tsD').classList.toggle('on', a); $e('tsAcikK').hidden = !a; $e('tsForm').hidden = a;
+    if (a) { $e('tsSk').textContent = d.sitekey || ''; $e('tsKy').textContent = d.kaynak === 'worker' ? ' · Cloudflare Worker ayarından geliyor' : d.tarih ? ' · ' + new Date(d.tarih).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) + ' tarihinde kaydedildi' : '';
+      $e('tsKapat').hidden = d.kaynak === 'worker'; } };
+  const yukle = () => sipApi('/security/turnstile', 'GET').then(goster).catch((e) => { $e('tsD').textContent = '—'; msj(e.message, 1); });
+  const betik = () => new Promise((ok, no) => { if (window.turnstile) return ok(); const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.onload = () => ok(); s.onerror = () => no(new Error('Cloudflare doğrulama kutusu yüklenemedi.')); document.head.appendChild(s); });
+  async function kutu() { const sk = $e('tsSkI').value.trim(); if (sk === son) return; son = sk; token = ''; $e('tsKaydet').disabled = true;
+    if (wid !== null && window.turnstile) { try { turnstile.remove(wid); } catch (x) {} wid = null; } $e('tsW').replaceChildren();
+    if (!/^[\w-]{10,100}$/.test(sk)) { if (sk) msj('Site Key biçimi geçersiz.', 1); else msj(''); return; }
+    msj('Doğrulama kutusu yükleniyor…'); try { await betik(); } catch (e) { msj(e.message, 1); return; }
+    const d = document.createElement('div'); $e('tsW').appendChild(d);
+    try { wid = turnstile.render(d, { sitekey: sk, language: 'tr', theme: 'light', callback: (t) => { token = t; $e('tsKaydet').disabled = false; msj('Kutu onaylandı. Kaydet ve aç düğmesine basın.'); }, 'expired-callback': () => { token = ''; $e('tsKaydet').disabled = true; }, 'error-callback': () => { token = ''; $e('tsKaydet').disabled = true; msj('Kutu bu Site Key ile açılamadı. Anahtarı ve Turnstile ekranındaki alan adlarını (tohumexpress.com) kontrol edin.', 1); } }); msj(''); }
+    catch (e) { msj('Kutu açılamadı: ' + e.message, 1); } }
+  $e('tsSkI').addEventListener('change', kutu); $e('tsSkI').addEventListener('paste', () => setTimeout(kutu, 0)); $e('tsSkI').addEventListener('blur', kutu);
+  $e('tsKaydet').onclick = async () => { const b = $e('tsKaydet'); b.disabled = true; msj('Deneniyor…');
+    try { const d = await sipApi('/security/turnstile', 'PUT', { sitekey: $e('tsSkI').value.trim(), secret: $e('tsScI').value.trim(), token }); $e('tsScI').value = ''; goster(d); msj(''); }
+    catch (e) { msj(e.message, 1); token = ''; if (wid !== null && window.turnstile) try { turnstile.reset(wid); } catch (x) {} } };
+  $e('tsDegis').onclick = () => { $e('tsAcikK').hidden = true; $e('tsForm').hidden = false; son = ''; $e('tsSkI').focus(); };
+  $e('tsKapat').onclick = async (ev) => { const b = ev.currentTarget; if (!b.dataset.on) { b.dataset.on = 1; b.textContent = 'Emin misiniz? Tekrar basın'; setTimeout(() => { delete b.dataset.on; b.textContent = 'Bot korumasını kapat'; }, 4000); return; }
+    try { goster(await sipApi('/security/turnstile', 'DELETE')); } catch (e) { msj(e.message, 1); } };
+  new MutationObserver(() => { if (!$e('ay-guvenlik').hidden && !$e('ay-guvenlik').dataset.y) { $e('ay-guvenlik').dataset.y = 1; yukle(); } }).observe($e('ay-guvenlik'), { attributes: true, attributeFilter: ['hidden'] });
 })();
 
 // ---------- MODA_PANEL ----------
