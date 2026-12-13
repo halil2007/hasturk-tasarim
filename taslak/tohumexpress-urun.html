@@ -1804,6 +1804,20 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
 .vary .vb button small { font-weight: 500; font-size: 12.5px; color: var(--muted); }
 .vary .vb button:hover { border-color: var(--g); } .vary .vb button.on { border-color: var(--g); background: var(--g-s); box-shadow: inset 0 0 0 1px var(--g); }
 .vary .vb button.yok { color: #9aa59c; background: #f6f7f6; text-decoration: line-through; }
+.vary2 .vg { margin-bottom: 14px; } .vary2 .vh { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 9px; } .vary2 .vh .vs { font-weight: 500; color: var(--muted); }
+.vary2 .vr { display: flex; flex-wrap: wrap; gap: 10px; }
+.vary2 .vr button { border: 0; background: none; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 6px; width: 80px; color: var(--ink); font: inherit; }
+.vary2 .vr .sw { width: 80px; height: 80px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.vary2 .vr .sw img { width: 88%; height: 88%; object-fit: contain; }
+.vary2 .vr .sa { font-size: 13px; line-height: 1.25; text-align: center; }
+.vary2 .vr button:hover .sw { border-color: var(--g); }
+.vary2 .vr button.on .sw { border-color: var(--g); box-shadow: 0 0 0 2px var(--g); } .vary2 .vr button.on .sa { font-weight: 700; }
+.vary2 .vr button.yok .sw { opacity: .55; } .vary2 .vr button.yok .sa { color: #9aa59c; text-decoration: line-through; }
+.vary2 .vb button { min-width: 72px; padding: 10px 16px; border-radius: 10px; background: #f1f3f1; border-color: transparent; font-weight: 600; letter-spacing: .02em; }
+.vary2 .vb button:hover { background: #fff; border-color: var(--g); }
+.vary2 .vb button.on { background: var(--g-s); border-color: var(--g); box-shadow: inset 0 0 0 1px var(--g); color: var(--ink); }
+.vary2 .vb button.yok { background: #f6f7f6; color: #a3ada5; text-decoration: line-through; }
+@media (max-width: 520px) { .vary2 .vr button, .vary2 .vr .sw { width: 68px; } .vary2 .vr .sw { height: 68px; } }
 </style>
 <script>/* VARYANT_UI: galeri ve paket seçenekleri */ (() => {
   if (GAL[UU] && UU !== 'altinvadi-koy-tipi-domates-tohumu-5-gr' && IM.length === 1) {
@@ -1814,11 +1828,32 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
   const o = VARY[UU]; if (!o) return;
   const fy = (n) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const et = /^kg$/i.test(o.t) ? 'Ağırlık' : /paket/i.test(o.t) ? 'Paket boyutu' : o.t.replace(/Cornet Seri Renk Seçimi/i, 'Renk').replace(/Cornet Litre Seçimi/i, 'Hacim');
-  document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary"><div class="vh">${esc(et)}: <b id="vSec"></b></div><div class="vb">${o.v.map(([d, f, e, st], i) => `<button type="button" data-vi="${i}" class="${st ? '' : 'yok'}" title="${st ? '' : 'Stokta yok'}">${esc(d)}<small>${fy(f)}</small></button>`).join('')}</div></div>`);
+  // Çok gruplu seçenek (ör. "Renk / Boy"): her grup ayrı satır; renk grubu ürün görselli kutucuk
+  const GA = o.t.split(' / ').map((x) => x.trim()), PR = o.v.map((x) => String(x[0]).split(' / ').map((y) => y.trim()));
+  const COK = GA.length > 1 && PR.every((p) => p.length === GA.length);
+  const RENKLI = (GA.length > 1 ? COK : true) && GA.some((g) => /renk/i.test(g)) && new Set(o.v.map((x) => x[4]).filter(Boolean)).size > 1;
+  const GR = COK || RENKLI ? GA.map((g, gi) => { const d = []; PR.forEach((p) => { const k = COK ? p[gi] : p.join(' / '); if (!d.includes(k)) d.push(k); }); return { ad: GA.length > 1 ? g : et, renk: /renk/i.test(g), d }; }) : null;
+  const goster = (t) => String(t).replace(/(\d)\s*No$/i, '$1 NO');
+  const kucuk = (im) => IMG(im).replace(/\/image_(540|1080)\./, '/image_360.');
+  if (GR) {
+    document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary vary2">${GR.map((g, gi) => `<div class="vg" data-g="${gi}"><div class="vh">${esc(g.ad)}<span class="vs"></span></div><div class="${g.renk ? 'vr' : 'vb'}">${g.d.map((d) => {
+      if (!g.renk) return `<button type="button" data-g="${gi}" data-d="${esc(d)}">${esc(goster(d))}</button>`;
+      const ix = PR.findIndex((p) => (COK ? p[gi] : p.join(' / ')) === d && o.v[PR.indexOf(p)][3]), vv = o.v[ix < 0 ? PR.findIndex((p) => (COK ? p[gi] : p.join(' / ')) === d) : ix];
+      return `<button type="button" data-g="${gi}" data-d="${esc(d)}" aria-label="${esc(g.ad + ': ' + d)}"><span class="sw"><img src="${kucuk(vv[4])}" alt="" loading="lazy"></span><span class="sa">${esc(d)}</span></button>`;
+    }).join('')}</div></div>`).join('')}</div>`);
+  } else document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary"><div class="vh">${esc(et)}: <b id="vSec"></b></div><div class="vb">${o.v.map(([d, f, e, st], i) => `<button type="button" data-vi="${i}" class="${st ? '' : 'yok'}" title="${st ? '' : 'Stokta yok'}">${esc(d)}<small>${fy(f)}</small></button>`).join('')}</div></div>`);
+  const grupCiz = (i) => {
+    if (!GR) return; const p = COK ? PR[i] : [PR[i].join(' / ')];
+    document.querySelectorAll('.vary2 .vg').forEach((el) => { const gi = +el.dataset.g; el.querySelector('.vs').textContent = ': ' + goster(p[gi]);
+      el.querySelectorAll('button').forEach((bt) => { const d = bt.dataset.d, al = p.slice(); al[gi] = d;
+        const j = PR.findIndex((q) => (COK ? q : [q.join(' / ')]).every((x, k) => x === al[k]));
+        bt.classList.toggle('on', d === p[gi]); bt.classList.toggle('yok', j < 0 || !o.v[j][3]); bt.title = j < 0 ? 'Bu seçimle yok' : o.v[j][3] ? '' : 'Stokta yok'; }); });
+  };
+  let GR_SEC = 0;
   const sec = (i) => {
-    const [d, f, e, st, im] = o.v[i]; window.SECILI = UU + '|' + d;
-    document.querySelectorAll('.vary .vb button').forEach((b) => b.classList.toggle('on', +b.dataset.vi === i));
-    document.getElementById('vSec').textContent = d;
+    const [d, f, e, st, im] = o.v[i]; window.SECILI = UU + '|' + d; GR_SEC = i;
+    document.querySelectorAll('.vary .vb button[data-vi]').forEach((b) => b.classList.toggle('on', +b.dataset.vi === i));
+    { const vs = document.getElementById('vSec'); if (vs) vs.textContent = d; } grupCiz(i);
     document.querySelector('.buy .price').innerHTML = fy(f) + (e ? ` <s style="font-size:18px;color:#999;font-weight:500">${fy(e)}</s>` : '') + '<small>KDV dahil</small>';
     const sb = document.querySelector('.stickybuy b'); if (sb) sb.textContent = fy(f);
     FIYAT = f; FIYAT_U = f; if (typeof kargo === 'function') kargo();
@@ -1829,7 +1864,15 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
     if (i > 0 || !IM.includes(yeni)) { mi.src = yeni; mi.removeAttribute('style'); mi.style.cssText = 'position:absolute;inset:7%;width:86%;height:86%;object-fit:contain'; }
     const yeniUrl = /\.html$/.test(location.pathname) ? 'tohumexpress-urun.html?u=' + encodeURIComponent(UU) + '%7C' + encodeURIComponent(d) : '/' + UU + '?s=' + encodeURIComponent(d); history.replaceState(null, '', yeniUrl);
   };
-  document.querySelector('.vary .vb').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) sec(+b.dataset.vi); });
+  document.querySelector('.vary').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.vi != null) return sec(+b.dataset.vi);
+    const gi = +b.dataset.g, d = b.dataset.d, ad = o.v[GR_SEC] ? (COK ? PR[GR_SEC].slice() : [PR[GR_SEC].join(' / ')]) : [];
+    ad[gi] = d; const eq = (q) => (COK ? q : [q.join(' / ')]);
+    let j = PR.findIndex((q) => eq(q).every((x, k) => x === ad[k]));
+    if (j < 0 || !o.v[j][3]) { const alt = PR.map((q, k) => k).filter((k) => eq(PR[k])[gi] === d); const st = alt.filter((k) => o.v[k][3]);
+      const benz = (k) => eq(PR[k]).filter((x, m) => x === ad[m]).length; const ad2 = (st.length && (j < 0 || !o.v[j][3]) ? st : alt).sort((x, y) => benz(y) - benz(x));
+      if (j < 0) j = ad2[0]; }
+    if (j != null && j >= 0) sec(j); });
   let i0 = o.v.findIndex((x) => x[0] === UV); if (i0 < 0) i0 = Math.max(0, o.v.findIndex((x) => x[3]));
   sec(i0);
 })();</script>
