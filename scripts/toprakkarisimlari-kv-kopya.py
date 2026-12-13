@@ -36,6 +36,14 @@ def main():
     for k in sec:
         v = api(TE_KV + '/values/' + urllib.parse.quote(k, safe='')).decode('utf-8')
         if k not in MARKA_YOK: v = v.replace('Tohum Express', 'Toprak Karışımları')  # görünen mağaza/gönderen adı; e-posta adresleri aynen
+        if k == 'katalog':  # bu siteye özel ürün metinleri (açıklama, meta) korunur
+            try: eski = json.loads(api(TK_KV + '/values/katalog'))
+            except Exception: eski = {}
+            yeni = json.loads(v)
+            for s, c in yeni.items():
+                for alan in ('aciklama', 'meta', 'metab'):
+                    if (eski.get(s) or {}).get(alan): c[alan] = eski[s][alan]
+            v = json.dumps(yeni, ensure_ascii=False)
         toplu.append({'key': k, 'value': v})
     j = json.loads(api(TK_KV + '/bulk', json.dumps(toplu).encode(), 'PUT'))
     if not j.get('success'): sys.exit('Hata: yazılamadı: %s' % j.get('errors'))
