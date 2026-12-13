@@ -1,6 +1,6 @@
 {
  "_aciklama": "Sebze tohumu ekim bilgisi. Değerler kaynaklar karşılaştırılarak alınmıştır (k: kaynak kodları). gram: 1 gramdaki tohum sayısı aralığı; saklama: uygun koşulda saklama ömrü (yıl). urunler: mağazadaki tohum ürünlerinin türle eşleşmesi.",
- "surum": 1,
+ "surum": 2,
  "kaynaklar": {
   "TG": {
    "ad": "TİGEM – Mirasımız Yerel Tohum: yerel tohum yetiştirme yöntemleri",
@@ -29,6 +29,586 @@
   "TK": {
    "ad": "Tarım Kütüphanesi – Kökü yenen sebzeler (havuç, turp…)",
    "url": "http://www.tarimkutuphanesi.com/koku_yenilen_sebzeler_(havuc,_turp,_kereviz,_sogan,_sarimsak)_00443.html"
+  },
+  "AU-PAZ": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders – Pazı (Beta vulgaris var. cicla), 12. hafta",
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/7749/mod_resource/content/0/paz%C4%B1-12.%20hafta.pdf"
+  },
+  "AU-BAM": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders – Bamya, 12. hafta",
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/6896/mod_resource/content/0/BAMYA-12.%20Hafta.pdf"
+  },
+  "AU-KUS": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders – Kuşkonmaz (Asparagus officinalis), 10. hafta",
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/7745/mod_resource/content/0/KU%C5%9EKONMAZ-10.%20hafta.pdf"
+  },
+  "AU-NAN": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders – Nane (Mentha piperita), 13. hafta",
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/7759/mod_resource/content/0/NANE-13.%20hafta.pdf"
+  },
+  "SAM-BAM": {
+   "ad": "Samsun İl Tarım ve Orman Müdürlüğü – Bamya Yetiştiriciliği liflet",
+   "url": "https://samsun.tarimorman.gov.tr/Belgeler/Yayinlar/Lifletlerimiz/s-19.pdf"
+  },
+  "OSM-BAM": {
+   "ad": "Osmaniye İl Tarım ve Orman Müdürlüğü – Getirisi Yüksek Alternatif Ürün: Bamya",
+   "url": "https://osmaniye.tarimorman.gov.tr/Sayfalar/Detay.aspx?TermStoreId=368e785b-af33-487d-a98d-c11d5495130b&TermId=62144e38-15e0-43b3-ace1-85de59612ea9&UrlSuffix=708%2FGetirisi-Yuksek-Alternatif-Urun-%E2%80%98bamya"
+  },
+  "ANT-BAR": {
+   "ad": "Antalya İl Tarım ve Orman Müdürlüğü – Barbunya Yetiştiriciliği ders notları",
+   "url": "https://antalya.tarimorman.gov.tr/Belgeler/Barbunya%20Yeti%C5%9Ftiricili%C4%9Fi%20Ders%20Notlar%C4%B1.pdf"
+  },
+  "ABB-SB2": {
+   "ad": "Ankara Büyükşehir Belediyesi – Sebze Yetiştiriciliği kurs notu (16.10)",
+   "url": "https://s.ankara.bel.tr/files/5915/7293/5747/SEBZE_YETTRC_16.10.pdf"
+  },
+  "ERZ-TT": {
+   "ad": "Erzincan İl Tarım ve Orman Müdürlüğü – Tarım Takvimi",
+   "url": "https://erzincan.tarimorman.gov.tr/Menu/102/Tarim-Takvimi"
+  },
+  "KAY-TT": {
+   "ad": "Kayseri İl Tarım ve Orman Müdürlüğü – Tarım Takvimi",
+   "url": "https://kayseri.tarimorman.gov.tr/Menu/36/Tarim-Takvimi"
+  },
+  "YAL-HIY": {
+   "ad": "Yalova Atatürk Bahçe Kültürleri MAE – Organik Hıyar Yetiştiriciliği",
+   "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/100-organik.hiyar.pdf"
+  },
+  "RHS-CHA": {
+   "ad": "RHS – How to grow chard",
+   "url": "https://www.rhs.org.uk/vegetables/chard/grow-your-own"
+  },
+  "ABB-CIM": {
+   "ad": "Ankara Büyükşehir Belediyesi – Çim Alan Tesisi ve Bakımı fasikülü",
+   "url": "https://s.ankara.bel.tr/files/5915/7250/4376/CIM_ALAN_TESISI_VE_BAKIMI_-_FASIKUL.pdf"
+  },
+  "UC-CIM": {
+   "ad": "University of California IPM – Healthy Lawns: Establishing a lawn from seed / Planting times and rates for seed",
+   "url": "https://ipm.ucanr.edu/TOOLS/TURF/SITEPREP/sdtimert.html"
+  },
+  "UME-WC": {
+   "ad": "University of Maine Cooperative Extension – Maine Forage Facts: White Clover (Bulletin #2260)",
+   "url": "https://extension.umaine.edu/publications/2260e/"
+  },
+  "SDSU-BL": {
+   "ad": "South Dakota State University Extension – Bee lawns (ak üçgül ekim miktarı)",
+   "url": "https://extension.sdstate.edu/buzzworthy-backyards-how-bee-lawns-are-reinventing-green-spaces"
+  },
+  "PUR-WC": {
+   "ad": "Purdue University Agronomy – White Dutch Clover",
+   "url": "https://ag.purdue.edu/department/agry/extension/forages/forage-id/legumes/white-dutch-clover.html"
+  },
+  "ABB-YMC": {
+   "ad": "Ankara Büyükşehir Belediyesi – Yerli Mevsimlik Çiçek Türleri",
+   "url": "https://s.ankara.bel.tr/files/3415/6958/5486/Yerli_Mevsimlik_iek_Trleri.pdf"
+  },
+  "ABB-BC": {
+   "ad": "Ankara Büyükşehir Belediyesi – Bahçe Çiçekleri ve Üretim Teknikleri",
+   "url": "https://s.ankara.bel.tr/files/6614/3893/6015/bahe_iekleri.pdf"
+  },
+  "ABB-KAD": {
+   "ad": "Ankara Büyükşehir Belediyesi – Kadife Çiçeği kurs notu",
+   "url": "https://s.ankara.bel.tr/files/9315/9109/2128/72-KADFE_E.pdf"
+  },
+  "ABB-ZIN": {
+   "ad": "Ankara Büyükşehir Belediyesi – Zinya / Kirli Hanım Çiçeği kurs notu",
+   "url": "https://s.ankara.bel.tr/files/6315/9109/2521/74-KRL_HANIM_E.pdf"
+  },
+  "ABB-PET": {
+   "ad": "Ankara Büyükşehir Belediyesi – Petunya kurs notu",
+   "url": "https://www.ankara.bel.tr/files/4915/9109/4834/81-PETUNYA.pdf"
+  },
+  "RHS-CAL": {
+   "ad": "RHS – Calendula plant guide ve tohum çimlendirme rehberi",
+   "url": "https://www.rhs.org.uk/plants/calendula"
+  },
+  "RHS-GER": {
+   "ad": "RHS – Harvested seed germination requirements (çimlendirme çizelgesi)",
+   "url": "https://www.rhs.org.uk/membership/pdfs/seed-scheme/harvested-seed-germination-requirements.pdf"
+  },
+  "RHS-TAG": {
+   "ad": "RHS – Tagetes patula bitki sayfası",
+   "url": "https://www.rhs.org.uk/plants/106257/tagetes-patula-honeycomb/details"
+  },
+  "RHS-ZIN": {
+   "ad": "RHS – How to grow zinnia",
+   "url": "https://www.rhs.org.uk/plants/zinnia/growing-guide"
+  },
+  "RHS-JUN": {
+   "ad": "RHS – June flowers (kış/ilkbahar çiçekleri için yaz ekimi)",
+   "url": "https://www.rhs.org.uk/advice/in-month/june/flowers"
+  },
+  "RHS-LAV": {
+   "ad": "RHS – How to grow lavender",
+   "url": "https://www.rhs.org.uk/plants/lavender/growing-guide"
+  },
+  "YAL-LAV": {
+   "ad": "Yalova Atatürk Bahçe Kültürleri MAE – Lavanta broşürü",
+   "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/Belgeler/brosurler/Lavanta.pdf"
+  },
+  "DEN-LAV": {
+   "ad": "Denizli İl Tarım ve Orman Müdürlüğü – Lavanta Yetiştiriciliği liflet",
+   "url": "https://denizli.tarimorman.gov.tr/Belgeler/Download/Lifletler/BK_Lavanta.pdf"
+  },
+  "CU-GAZ": {
+   "ad": "Cornell University Home Gardening – Flower Growing Guide: Gazania",
+   "url": "http://www.gardening.cornell.edu/homegardening/scene5877.html"
+  },
+  "CU-COR": {
+   "ad": "Cornell University Home Gardening – Flower Growing Guide: Coreopsis",
+   "url": "http://www.gardening.cornell.edu/homegardening/scene90c0.html"
+  },
+  "CU-RUD": {
+   "ad": "Cornell University Home Gardening – Flower Growing Guide: Rudbeckia",
+   "url": "http://www.gardening.cornell.edu/homegardening/scene701e.html"
+  },
+  "UWEX-RUD": {
+   "ad": "University of Wisconsin Extension – Rudbeckia hirta",
+   "url": "https://hort.extension.wisc.edu/articles/prairie-sun-black-eyed-susan-rudbeckia-hirta/"
+  },
+  "RHS-RUD": {
+   "ad": "RHS – Rudbeckia hirta",
+   "url": "https://www.rhs.org.uk/plants/68850/rudbeckia-hirta/details"
+  },
+  "RHS-PAP": {
+   "ad": "RHS – Papaver rhoeas bitki sayfası",
+   "url": "https://www.rhs.org.uk/plants/371880/papaver-rhoeas-falling-in-love/details"
+  },
+  "RHS-POP": {
+   "ad": "RHS Schools – Sowing poppies",
+   "url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-club/sowing-poppies-for-remembrance"
+  },
+  "RHS-ASP": {
+   "ad": "RHS – How to grow asparagus",
+   "url": "https://www.rhs.org.uk/vegetables/asparagus/grow-your-own"
+  },
+  "ABB-SEM": {
+   "ad": "Ankara Büyükşehir Belediyesi – Sebze: Semizotu",
+   "url": "https://s.ankara.bel.tr/files/3915/6776/8449/SEBZE_-_SEMZOTU.pdf"
+  },
+  "UF-PUR": {
+   "ad": "University of Florida IFAS – HS1484 Purslane",
+   "url": "https://ask.ifas.ufl.edu/publication/HS1484"
+  },
+  "RHS-SC": {
+   "ad": "RHS – How to grow sweetcorn",
+   "url": "https://www.rhs.org.uk/vegetables/sweetcorn/grow-your-own"
+  },
+  "GKGM-MIS": {
+   "ad": "Tarım ve Orman Bakanlığı GKGM Üretici Bilgi Köşesi – Mısır",
+   "url": "https://www.tarimorman.gov.tr/GKGM/Belgeler/Uretici_Bilgi_Kosesi/Dokumanlar/misir.pdf"
+  },
+  "RHS-ART": {
+   "ad": "RHS – How to grow globe artichokes",
+   "url": "https://www.rhs.org.uk/vegetables/globe-artichokes/grow-your-own"
+  },
+  "UF-BM": {
+   "ad": "University of Florida IFAS – HS1271 Bitter Melon",
+   "url": "https://ask.ifas.ufl.edu/publication/HS1271"
+  },
+  "UCMG-BM": {
+   "ad": "UC Master Gardeners Santa Clara County – Bitter Melon",
+   "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/bitter-melon"
+  },
+  "CTAHR-BM": {
+   "ad": "University of Hawaii CTAHR – Specialty and Minor Crops Handbook: Bitter Melon",
+   "url": "https://gms.ctahr.hawaii.edu/gs/handler/getmedia.ashx?moid=3153&dt=3&g=12"
+  },
+  "RHS-STR": {
+   "ad": "RHS – How to grow strawberries (tohumdan dağ çileği)",
+   "url": "https://www.rhs.org.uk/fruit/strawberries/grow-your-own"
+  },
+  "RHS-BAS": {
+   "ad": "RHS – How to grow basil",
+   "url": "https://www.rhs.org.uk/herbs/basil/grow-your-own"
+  },
+  "ABB-FES": {
+   "ad": "Ankara Büyükşehir Belediyesi – Fesleğen",
+   "url": "https://s.ankara.bel.tr/files/8815/6499/5402/FESLEEN.pdf"
+  },
+  "ABB-BIB": {
+   "ad": "Ankara Büyükşehir Belediyesi – Rosmarinus officinalis (Biberiye)",
+   "url": "https://s.ankara.bel.tr/files/1015/6827/7545/ROSMARNUS_OFFCNALLS_BBERYE.pdf"
+  },
+  "RHS-ROS": {
+   "ad": "RHS – Salvia rosmarinus",
+   "url": "https://www.rhs.org.uk/plants/384211/salvia-rosmarinus-ro/details"
+  },
+  "RHS-TAR": {
+   "ad": "RHS – How to grow tarragon",
+   "url": "https://www.rhs.org.uk/herbs/tarragon/grow-your-own"
+  },
+  "RHS-THY": {
+   "ad": "RHS – How to grow thyme",
+   "url": "https://www.rhs.org.uk/herbs/thyme/grow-your-own"
+  },
+  "ABB-BAH": {
+   "ad": "Ankara Büyükşehir Belediyesi – Baharat Bahçesi ve Bitkileri",
+   "url": "https://s.ankara.bel.tr/files/1615/8814/1614/16-baharat_bahcesi-1_compressed.pdf"
+  },
+  "RHS-MIN": {
+   "ad": "RHS – How to grow mint",
+   "url": "https://www.rhs.org.uk/herbs/mint/grow-your-own"
+  },
+  "AUKP": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders notu – Kırmızı pancar (12. hafta)",
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/7748/mod_resource/content/0/KIRMIZI%20PANCAR-12.%20hafta.pdf"
+  },
+  "AUSG": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders notu – Soğan grubu sebze türleri (9. hafta)",
+   "url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=5034"
+  },
+  "AULG": {
+   "ad": "Ankara Üniversitesi Ziraat Fakültesi açık ders notu – Lahana grubu sebze türleri (5. hafta)",
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/7690/mod_resource/content/0/LAHANALAR-%205.%20hafta%20.pdf"
+  },
+  "ALACUR": {
+   "ad": "Alata Bahçe Kültürleri Araştırma Enstitüsü (TAGEM) – Acur Yetiştiriciliği broşürü (Veysel Aras)",
+   "url": "https://arastirma.tarimorman.gov.tr/alata/Belgeler/brosurler/brosur2022/AcurYetistiriciligi-VeyselARAS.pdf"
+  },
+  "RHSG": {
+   "ad": "RHS – Harvested seed: germination requirements (çimlenme çizelgesi)",
+   "url": "https://www.rhs.org.uk/membership/pdfs/seed-scheme/harvested-seed-germination-requirements.pdf"
+  },
+  "RHSGG": {
+   "ad": "RHS – Seed list and germination guide",
+   "url": "https://www.rhs.org.uk/membership/rhs-members-seed-scheme/germination-guide"
+  },
+  "RHS_ALABAS": {
+   "ad": "RHS – How to grow kohl rabi",
+   "url": "https://www.rhs.org.uk/vegetables/kohl-rabi/grow-your-own"
+  },
+  "RHS_BRUKSEL": {
+   "ad": "RHS – How to grow Brussels sprouts",
+   "url": "https://www.rhs.org.uk/vegetables/brussels-sprouts/grow-your-own"
+  },
+  "RHS_SALGAM": {
+   "ad": "RHS – How to grow turnips",
+   "url": "https://www.rhs.org.uk/vegetables/turnips/grow-your-own"
+  },
+  "RHS_KISNIS": {
+   "ad": "RHS – How to grow coriander",
+   "url": "https://www.rhs.org.uk/herbs/coriander/grow-your-own"
+  },
+  "RHS_ADACAYI": {
+   "ad": "RHS – How to grow sage",
+   "url": "https://www.rhs.org.uk/herbs/sage/grow-your-own"
+  },
+  "RHS_MELISA": {
+   "ad": "RHS – How to grow lemon balm",
+   "url": "https://www.rhs.org.uk/herbs/lemon-balm/grow-your-own"
+  },
+  "RHS_KUZU": {
+   "ad": "RHS – How to grow sorrel",
+   "url": "https://www.rhs.org.uk/herbs/sorrel/grow-your-own"
+  },
+  "RHS_HINDIBA": {
+   "ad": "RHS – How to grow chicory",
+   "url": "https://www.rhs.org.uk/vegetables/chicory/grow-your-own"
+  },
+  "RHS_YSOGAN": {
+   "ad": "RHS – How to grow salad onions",
+   "url": "https://www.rhs.org.uk/vegetables/salad-onions/grow-your-own"
+  },
+  "RHS_ASLAN": {
+   "ad": "RHS – Plants for kids: antirrhinum",
+   "url": "https://www.rhs.org.uk/education-learning/children-young-people/family-activities/grow-it/antirrhinum"
+  },
+  "RHS_ASLAN2": {
+   "ad": "RHS – Antirrhinum majus (bitki sayfası)",
+   "url": "https://www.rhs.org.uk/plants/69565/antirrhinum-majus/details"
+  },
+  "RHS_DAHLIA": {
+   "ad": "RHS – How to grow dahlias",
+   "url": "https://www.rhs.org.uk/plants/dahlia/growing-guide"
+  },
+  "RHS_HATMI": {
+   "ad": "RHS – How to grow hollyhocks",
+   "url": "https://www.rhs.org.uk/plants/hollyhocks/growing-guide"
+  },
+  "RHS_HAZERAN": {
+   "ad": "RHS – Consolida ajacis (bitki sayfası)",
+   "url": "https://www.rhs.org.uk/plants/25953/consolida-ajacis/details"
+  },
+  "RHS_HUSNU": {
+   "ad": "RHS – Plants for kids: sweet Williams",
+   "url": "https://www.rhs.org.uk/education-learning/gardening-children-schools/family-activities/grow-it/grow/sweet-williams"
+  },
+  "RHS_DIANTHUS": {
+   "ad": "RHS – How to grow Dianthus",
+   "url": "https://www.rhs.org.uk/plants/dianthus/growing-guide"
+  },
+  "RHS_CAN": {
+   "ad": "RHS – Annual & biennial campanulas",
+   "url": "https://www.rhs.org.uk/plants/campanula/annuals-and-biennials"
+  },
+  "RHS_LADEN": {
+   "ad": "RHS – How to grow annual nasturtiums",
+   "url": "https://www.rhs.org.uk/plants/nasturtiums/annual-nasturtiums/how-to-grow-annual-nasturtiums"
+  },
+  "RHS_LADEN2": {
+   "ad": "RHS – Plants for kids: nasturtium",
+   "url": "https://www.rhs.org.uk/education-learning/gardening-children-schools/family-activities/grow-it/grow/nasturtium"
+  },
+  "RHS_AYCICEK": {
+   "ad": "RHS – Plants for kids: how to grow sunflowers",
+   "url": "https://www.rhs.org.uk/education-learning/children-young-people/family-activities/grow-it/sunflower"
+  },
+  "RHS_AYCICEK2": {
+   "ad": "RHS – Growing sunflowers at school",
+   "url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/sunflower-growing"
+  },
+  "RHS_AQ": {
+   "ad": "RHS – How to grow aquilegias",
+   "url": "https://www.rhs.org.uk/plants/aquilegia/growing-guide"
+  },
+  "RHS_LUPIN": {
+   "ad": "RHS – How to grow lupins",
+   "url": "https://www.rhs.org.uk/plants/lupins/growing-guide"
+  },
+  "RHS_NIGELLA": {
+   "ad": "RHS – Nigella damascena (bitki sayfası)",
+   "url": "https://www.rhs.org.uk/plants/121186/nigella-damascena/details"
+  },
+  "RHS_NIGELLA2": {
+   "ad": "RHS – Plants for kids: Nigella",
+   "url": "https://www.rhs.org.uk/education-learning/gardening-children-schools/family-activities/grow-it/grow/nigella"
+  },
+  "RHS_HAUT": {
+   "ad": "RHS – Hardy annuals: sowing in autumn",
+   "url": "https://www.rhs.org.uk/plants/types/annuals-biennials/sowing-autumn"
+  },
+  "RHS_SARAY": {
+   "ad": "RHS – Callistephus chinensis (bitki sayfası)",
+   "url": "https://www.rhs.org.uk/plants/156433/callistephus-chinensis/details"
+  },
+  "RHS_KENE": {
+   "ad": "RHS – Ricinus communis (bitki sayfası)",
+   "url": "https://www.rhs.org.uk/plants/67257/ricinus-communis/details"
+  },
+  "MBG_ASLAN": {
+   "ad": "Missouri Botanical Garden Plant Finder – Antirrhinum majus",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=287001"
+  },
+  "MBG_ATES": {
+   "ad": "Missouri Botanical Garden Plant Finder – Salvia splendens",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a606"
+  },
+  "CLEM_ATES": {
+   "ad": "Clemson Cooperative Extension HGIC – Salvia",
+   "url": "https://hgic.clemson.edu/factsheet/salvia/"
+  },
+  "UMN_ATES": {
+   "ad": "University of Minnesota Extension – Salvia",
+   "url": "https://extension.umn.edu/flowers/salvia"
+  },
+  "WIS_GAIL": {
+   "ad": "University of Wisconsin–Madison Extension – Blanket flower, Gaillardia spp.",
+   "url": "https://hort.extension.wisc.edu/articles/blanket-flower-gaillardia-spp/"
+  },
+  "MBG_GAIL": {
+   "ad": "Missouri Botanical Garden Plant Finder – Gaillardia pulchella",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a578"
+  },
+  "UF_GAIL": {
+   "ad": "UF/IFAS – Gaillardia pulchella (FPS216)",
+   "url": "https://edis.ifas.ufl.edu/fp216"
+  },
+  "CALS_CIN": {
+   "ad": "Calscape (California Native Plant Society) – Collinsia heterophylla",
+   "url": "https://calscape.org/Collinsia-heterophylla-(Purple-Chinese-Houses)"
+  },
+  "LBJ_CIN": {
+   "ad": "Lady Bird Johnson Wildflower Center (University of Texas) – Collinsia heterophylla",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=COHE"
+  },
+  "UCANR_YABANI": {
+   "ad": "UC Agriculture and Natural Resources – Growing annual native wildflowers",
+   "url": "https://ucanr.edu/blog/real-dirt/article/growing-annual-native-wildflowers-0"
+  },
+  "MBG_EZAN": {
+   "ad": "Missouri Botanical Garden Plant Finder – Oenothera biennis",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=283027"
+  },
+  "WIS_DATURA": {
+   "ad": "University of Wisconsin–Madison Extension – Datura",
+   "url": "https://hort.extension.wisc.edu/articles/datura/"
+  },
+  "MBG_DATURA": {
+   "ad": "Missouri Botanical Garden Plant Finder – Datura inoxia",
+   "url": "http://www.missouribotanicalgarden.org/plantfinder/PlantFinderDetails.aspx?taxonid=287177"
+  },
+  "NCSU_DATURA": {
+   "ad": "NC State Extension Plant Toolbox – Datura metel",
+   "url": "https://plants.ces.ncsu.edu/plants/datura-metel/"
+  },
+  "MBG_HAZERAN": {
+   "ad": "Missouri Botanical Garden Plant Finder – Consolida ajacis",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?basic=larkspur&isprofile=1&taxonid=263223"
+  },
+  "PSU_TEK": {
+   "ad": "Penn State Extension – Sowing annual seeds",
+   "url": "https://extension.psu.edu/sowing-annual-seeds"
+  },
+  "UMN_HOROZ": {
+   "ad": "University of Minnesota Extension – Celosia",
+   "url": "https://extension.umn.edu/flowers/celosia"
+  },
+  "WIS_HOROZ": {
+   "ad": "University of Wisconsin–Madison Extension – Wheat celosia (Celosia spicata)",
+   "url": "https://hort.extension.wisc.edu/articles/wheat-celosia-celosia-spicata/"
+  },
+  "MBG_HOROZ": {
+   "ad": "Missouri Botanical Garden Plant Finder – Celosia argentea (Plumosa Group)",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?basic=celosia&isprofile=1&taxonid=267315"
+  },
+  "WIS_IPEK": {
+   "ad": "University of Wisconsin–Madison Extension – Moss rose, Portulaca grandiflora",
+   "url": "https://hort.extension.wisc.edu/articles/moss-rose-portulaca-grandiflora/"
+  },
+  "MBG_IPEK": {
+   "ad": "Missouri Botanical Garden Plant Finder – Portulaca grandiflora",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285505"
+  },
+  "WIS_KENE": {
+   "ad": "University of Wisconsin–Madison Extension – Castor bean, Ricinus communis",
+   "url": "https://hort.extension.wisc.edu/articles/castor-bean-ricinus-communis/"
+  },
+  "MBG_KENE": {
+   "ad": "Missouri Botanical Garden Plant Finder – Ricinus communis",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=280095"
+  },
+  "NCSU_KENE": {
+   "ad": "NC State Extension Plant Toolbox – Ricinus communis",
+   "url": "https://plants.ces.ncsu.edu/plants/ricinus-communis/"
+  },
+  "MBG_KINA": {
+   "ad": "Missouri Botanical Garden Plant Finder – Impatiens balsamina",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a585"
+  },
+  "NCSU_KINA": {
+   "ad": "NC State Extension Plant Toolbox – Impatiens balsamina",
+   "url": "https://plants.ces.ncsu.edu/plants/impatiens-balsamina/"
+  },
+  "NCSU_KOSMOS": {
+   "ad": "NC State Extension Plant Toolbox – Cosmos bipinnatus",
+   "url": "https://plants.ces.ncsu.edu/plants/cosmos-bipinnatus/"
+  },
+  "MBG_KOSMOS": {
+   "ad": "Missouri Botanical Garden Plant Finder – Cosmos bipinnatus",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b733"
+  },
+  "MBG_LOB": {
+   "ad": "Missouri Botanical Garden Plant Finder – Lobularia maritima",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a103"
+  },
+  "NCSU_LOB": {
+   "ad": "NC State Extension Plant Toolbox – Lobularia maritima",
+   "url": "https://plants.ces.ncsu.edu/plants/lobularia-maritima/"
+  },
+  "WIS_LOB": {
+   "ad": "University of Wisconsin–Madison Extension – Sweet alyssum, Lobularia maritima",
+   "url": "https://hort.extension.wisc.edu/articles/sweet-alyssum-lobularia-maritima/"
+  },
+  "MBG_MINE": {
+   "ad": "Missouri Botanical Garden Plant Finder – Verbena × hybrida",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=263340&isprofile=0"
+  },
+  "LBJ_OZLEM": {
+   "ad": "Lady Bird Johnson Wildflower Center (University of Texas) – Nemophila menziesii",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=NEME"
+  },
+  "NCSU_OZLEM": {
+   "ad": "NC State Extension Plant Toolbox – Nemophila menziesii",
+   "url": "https://plants.ces.ncsu.edu/plants/nemophila-menziesii/"
+  },
+  "RHS_OZLEM": {
+   "ad": "RHS – Nemophila menziesii (bitki sayfası)",
+   "url": "https://www.rhs.org.uk/plants/82110/nemophila-menziesii/details"
+  },
+  "MBG_SARAY": {
+   "ad": "Missouri Botanical Garden Plant Finder – Callistephus chinensis",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b729"
+  },
+  "NCSU_IPO": {
+   "ad": "NC State Extension Plant Toolbox – Ipomoea tricolor",
+   "url": "https://plants.ces.ncsu.edu/plants/ipomoea-tricolor/"
+  },
+  "ILL_IPO": {
+   "ad": "University of Illinois Extension – Morning glory",
+   "url": "https://extension.illinois.edu/flowers/morning-glory"
+  },
+  "MBG_IPO": {
+   "ad": "Missouri Botanical Garden Plant Finder – Ipomoea purpurea",
+   "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b754"
+  },
+  "WIS_IPO": {
+   "ad": "University of Wisconsin–Madison Extension – Cardinal climber, Ipomoea sloteri",
+   "url": "https://hort.extension.wisc.edu/articles/cardinal-climber-ipomoea-sloteri/"
+  },
+  "WIS_VAPUR": {
+   "ad": "University of Wisconsin–Madison Extension – Ageratum houstonianum",
+   "url": "https://hort.extension.wisc.edu/articles/ageratum/"
+  },
+  "MBG_VAPUR": {
+   "ad": "Missouri Botanical Garden Plant Finder – Ageratum houstonianum",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a557"
+  },
+  "MBG_YERAC": {
+   "ad": "Missouri Botanical Garden Plant Finder – Clarkia amoena",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=283040&isprofile=0&pt=1"
+  },
+  "NCSU_YERAC": {
+   "ad": "NC State Extension Plant Toolbox – Clarkia",
+   "url": "https://plants.ces.ncsu.edu/plants/clarkia/"
+  },
+  "LBJ_YERAC": {
+   "ad": "Lady Bird Johnson Wildflower Center (University of Texas) – Clarkia amoena",
+   "url": "https://www.wildflower.org/plants/result.php?id_plant=CLAM"
+  },
+  "WIS_AKSAM": {
+   "ad": "University of Wisconsin–Madison Extension – Four o'clock, Mirabilis jalapa",
+   "url": "https://hort.extension.wisc.edu/articles/four-oclocks-mirabilis-jalapa/"
+  },
+  "NCSU_AKSAM": {
+   "ad": "NC State Extension Plant Toolbox – Mirabilis jalapa",
+   "url": "https://plants.ces.ncsu.edu/plants/mirabilis-jalapa/"
+  },
+  "MBG_AKSAM": {
+   "ad": "Missouri Botanical Garden Plant Finder – Mirabilis jalapa",
+   "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282898"
+  },
+  "WIS_MELISA": {
+   "ad": "University of Wisconsin–Madison Extension – Lemon balm, Melissa officinalis",
+   "url": "https://hort.extension.wisc.edu/articles/lemon-balm-melissa-officinalis/"
+  },
+  "UNH_SUKABAK": {
+   "ad": "University of New Hampshire Extension – How to grow birdhouse gourds (Lagenaria siceraria)",
+   "url": "https://extension.unh.edu/resource/how-grow-birdhouse-gourds-lagenaria-siceraria"
+  },
+  "NCSU_GOURD": {
+   "ad": "NC State Extension – Growing gourds",
+   "url": "https://content.ces.ncsu.edu/growing-gourds"
+  },
+  "MU_GOURD": {
+   "ad": "University of Missouri Extension – Gourds: the Swiss army knife of the plant world",
+   "url": "https://extension.missouri.edu/news/gourds-the-swiss-army-knife-of-the-plant-world"
+  },
+  "ILL_GOURD": {
+   "ad": "University of Illinois Extension – Gourds",
+   "url": "https://extension.illinois.edu/flowers/gourds"
+  },
+  "WIS_VINE": {
+   "ad": "University of Wisconsin Extension A3688 – Growing pumpkins and other vine crops",
+   "url": "https://hort.extension.wisc.edu/files/2020/01/A3688.pdf"
+  },
+  "UF_YILAN": {
+   "ad": "UF/IFAS – Snake gourd (HS1538)",
+   "url": "https://ask.ifas.ufl.edu/publication/HS1538"
+  },
+  "HORDI_YILAN": {
+   "ad": "Sri Lanka Department of Agriculture, HORDI – Snake gourd",
+   "url": "https://doa.gov.lk/hordi-crop-snake-gourd/"
   }
  },
  "genel": {
@@ -171,7 +751,31 @@
    "k": [
     "BG",
     "ABB",
-    "AU"
+    "AU",
+    "ERZ-TT",
+    "KAY-TT",
+    "YAL-HIY"
+   ],
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine; son dondan bir hafta sonra, toprak en az 11 °C"
+    },
+    {
+     "t": [
+      4
+     ],
+     "not": "fide için, kapalı alanda (sıcak yastık); fideler yaklaşık 20 günde dikime gelir"
+    },
+    {
+     "d": [
+      5
+     ],
+     "not": "fide dikimi"
+    }
    ]
   },
   "kabak": {
@@ -264,7 +868,18 @@
    "hasat": "Taze tüketim için tohum ekiminden 65–90 gün sonra",
    "saklama": 3,
    "k": [
-    "BG"
+    "BG",
+    "ANT-BAR",
+    "ABB-SB2"
+   ],
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine; Orta Anadolu'da nisan sonu–mayıs başı, kıyı bölgelerde martta, Doğu Anadolu'da mayıs ortası–haziran başı"
+    }
    ]
   },
   "bezelye": {
@@ -319,7 +934,19 @@
    "saklama": 2,
    "k": [
     "BG",
-    "ABB"
+    "ABB",
+    "SAM-BAM",
+    "AU-BAM",
+    "OSM-BAM"
+   ],
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine; hava 16 °C, toprak 15 °C'nin üstüne çıkınca (Samsun'da mayıs başı); Akdeniz kıyısında mart ortasından başlar"
+    }
    ]
   },
   "marul": {
@@ -611,7 +1238,7 @@
    "ad": "Pazı",
    "grup": "serin iklim",
    "yontem": "doğrudan",
-   "zaman": "Serin iklim sebzesidir.",
+   "zaman": "Serin iklim sebzesidir; ilkbaharda ya da sonbaharda doğrudan yerine ekilir. Yazı sıcak ve kurak geçen bölgelerde sonbahar, vejetasyon süresi kısa olan yerlerde ilkbahar ekimi uygundur. Tohum 4 °C'nin üstünde çimlenir; en iyi gelişme 18–20 °C'dedir.",
    "cimlenme": "8–16 gün",
    "gram": [
     37,
@@ -620,7 +1247,1604 @@
    "saklama": 4,
    "k": [
     "BG",
+    "ABB",
+    "AU-PAZ",
+    "RHS-CHA"
+   ],
+   "aylar": [
+    {
+     "t": [
+      3,
+      4
+     ],
+     "not": "ilkbahar ekimi; vejetasyon süresi kısa yerlerde uygun"
+    },
+    {
+     "t": [
+      8,
+      9
+     ],
+     "not": "sonbahar ekimi; yazı sıcak ve kurak geçen bölgelerde tercih edilir"
+    }
+   ],
+   "derinlik": "2–3 cm",
+   "mesafe": "Sıra arası 50–75 cm, sıra üzeri 20 cm (bahçede sıra arası 45 cm, seyreltmeden sonra bitkiler arası 30 cm da önerilir); fideler elle tutulabilecek boya gelince seyreltilir",
+   "hasat": "Yapraklar ve saplar 35–40 cm boya ulaşınca, yapraklar kartlaşmadan; vejetasyon süresi 35–60 gün"
+  },
+  "cim": {
+   "ad": "Çim (çim karışımı)",
+   "grup": "çim",
+   "yontem": "doğrudan",
+   "zaman": "İlkbaharda ya da sonbaharda serpme ekilir; Ankara gibi iç bölgelerde mart ilk yarısı–mayıs ve eylül–ekim aralığı önerilir. Toprak 20–40 cm derinlikte işlenip tesviye edilir; ekimden sonra silindirle bastırılır ve hemen sulamaya başlanır.",
+   "derinlik": "Yüzeye serpilir; üzeri en fazla 2 cm kalınlıkta elenmiş yanmış gübre ya da torfla örtülür",
+   "cimlenme": "1–2 hafta",
+   "mesafe": "Serpme; m²'ye 30–40 g yeterli olmakla birlikte 60 g önerilir (çimlenme gücü düşükse daha fazla)",
+   "sicaklik": "Ekimden sonra 2–3 hafta üst toprak sürekli nemli tutulur.",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4,
+      5
+     ],
+     "not": "ilkbahar"
+    },
+    {
+     "t": [
+      9,
+      10
+     ],
+     "not": "sonbahar"
+    }
+   ],
+   "k": [
+    "ABB-CIM",
+    "UC-CIM"
+   ]
+  },
+  "ak_ucgul": {
+   "ad": "Ak üçgül (beyaz yonca, Trifolium repens)",
+   "grup": "çim",
+   "yontem": "doğrudan",
+   "zaman": "Erken ilkbaharda ya da erken sonbaharda serpme ekilir; mevcut çimin içine ilkbaharda (nisan–mayıs başı) ek ekim yapılabilir. Ekimden sonra yüzey bastırılarak tohumun toprakla teması sağlanır.",
+   "derinlik": "En fazla 0,5 cm (yüzlek)",
+   "mesafe": "Serpme; çim içine ek ekimde m²'ye yaklaşık 0,9 g, alan yenilemede yaklaşık 1,5 g (1000 ft² başına 3–5 ons önerisinden çevrilmiştir)",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4,
+      5
+     ],
+     "not": "ilkbahar"
+    },
+    {
+     "t": [
+      8,
+      9
+     ],
+     "not": "erken sonbahar"
+    }
+   ],
+   "k": [
+    "UME-WC",
+    "SDSU-BL",
+    "PUR-WC"
+   ]
+  },
+  "fare_kulagi": {
+   "ad": "Fare kulağı (Dichondra repens)",
+   "grup": "çim",
+   "yontem": "doğrudan",
+   "zaman": "Sıcak seven bir yer örtücüdür; geç ilkbaharda ya da erken yazda serpme ekilir. Çıkış olana kadar yüzey nemli tutulur; yerleştikten sonra seyrek ve derin sulama önerilir.",
+   "mesafe": "Serpme; m²'ye yaklaşık 5 g (1000 ft² başına 1 lb önerisinden çevrilmiştir)",
+   "aylar": [
+    {
+     "t": [
+      5,
+      6
+     ],
+     "not": "geç ilkbahar–erken yaz"
+    }
+   ],
+   "k": [
+    "UC-CIM"
+   ]
+  },
+  "hercai_menekse": {
+   "ad": "Hercai menekşe (Viola × wittrockiana)",
+   "grup": "çiçek",
+   "yontem": "fide",
+   "zaman": "Kış ve ilkbahar çiçeği için tohum yaz sonunda (ağustos–eylül, en geç ağustosun ilk yarısı önerilir) kasa ya da viyole ekilir; fideler eylülün 2.–3. haftasında şaşırtılır, ekimde yerine dikilir. Bazı çeşitler yaz çiçeği için kış sonu–ilkbahar başında kapalı alanda da ekilir.",
+   "sicaklik": "Bahçe çiçeklerinde çimlenme genellikle 15–22 °C'de olur; ekimden sonraki iki hafta 18–20 °C önerilir.",
+   "hasat": "Çiçeklenme: yaz sonu ekiminde sonbahardan ilkbahara",
+   "aylar": [
+    {
+     "t": [
+      7,
+      8,
+      9
+     ],
+     "not": "kış/ilkbahar çiçeği için kasa ya da viyole; ağustos en yaygın"
+    },
+    {
+     "d": [
+      9,
+      10
+     ],
+     "not": "şaşırtma eylülde, yerine dikim ekimde"
+    },
+    {
+     "t": [
+      2,
+      3
+     ],
+     "not": "yaz çiçeği için kapalı alanda (bazı çeşitler)"
+    }
+   ],
+   "k": [
+    "ABB-BC",
+    "ABB-YMC",
+    "RHS-JUN"
+   ]
+  },
+  "portakal_nergisi": {
+   "ad": "Portakal nergisi (aynısefa, Calendula officinalis)",
+   "grup": "çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Tek yıllıktır; ilkbaharda (mart–mayıs) ya da sonbaharda doğrudan yerine ekilir. Sonbahar ekimleri ertesi yıl çiçek açar; Ankara Büyükşehir notu ekimi ağustos–eylülde önerir. Daha uzun çiçeklenme için 2–3 hafta arayla kademeli ekim yapılabilir.",
+   "derinlik": "0,5 cm",
+   "cimlenme": "30 güne kadar (15 °C'de)",
+   "mesafe": "Seyreltmeden sonra bitkiler arası 23 cm",
+   "sicaklik": "Gelişme için 15–20 °C uygundur.",
+   "hasat": "Çiçeklenme: yazdan sonbahara",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4,
+      5
+     ],
+     "not": "ilkbahar, doğrudan yerine"
+    },
+    {
+     "t": [
+      8,
+      9,
+      10
+     ],
+     "not": "sonbahar; ertesi yıl çiçek açar"
+    }
+   ],
+   "k": [
+    "RHS-CAL",
+    "RHS-GER",
+    "ABB-YMC"
+   ]
+  },
+  "kadife": {
+   "ad": "Kadife çiçeği (Tagetes)",
+   "grup": "çiçek",
+   "yontem": "fide ya da doğrudan",
+   "zaman": "Tohum, kapalı alanda (sera) şubat–mart aylarında, açık alanda don tehlikesi geçtikten sonra nisan–mayısta ekilir. Kapalı alanda ekimde 21 °C civarında sıcaklık önerilir.",
+   "mesafe": "Bitkiler arası 20–30 cm",
+   "sicaklik": "Tam güneşte, orta verimli ve suyu süzen toprakta yetişir.",
+   "hasat": "Çiçeklenme: mayıs–ekim (yaz ortasından sonbahar ortasına kadar)",
+   "aylar": [
+    {
+     "t": [
+      2,
+      3
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine, don geçince"
+    }
+   ],
+   "k": [
+    "ABB-KAD",
+    "RHS-TAG"
+   ]
+  },
+  "lavanta": {
+   "ad": "Lavanta (Lavandula angustifolia)",
+   "grup": "aromatik",
+   "yontem": "fide",
+   "zaman": "Tohum ilkbaharda (kış sonu–ilkbahar) saksı ya da viyole ekilir; ekimden önce yaklaşık 4 hafta (en az 3 hafta) nemli ortamda soğuklama önerilir. Tohum çok küçük olduğu ve tarlada ot kontrolü zor olduğu için fide yöntemi tercih edilir; fideler don riski geçince, mart sonu–mayıs ortasında dikilir.",
+   "derinlik": "Yüzeye ekilir ya da çok ince örtülür",
+   "cimlenme": "Yavaş; 90 güne kadar sürebilir",
+   "mesafe": "Tarla dikiminde sıra arası 130 cm, sıra üzeri 40 cm (L. angustifolia)",
+   "sicaklik": "Çimlenme için 13–18 °C (bazı tohum soyları için 15–18 °C).",
+   "aylar": [
+    {
+     "t": [
+      2,
+      3,
+      4
+     ],
+     "not": "fide için, soğuklamadan sonra"
+    },
+    {
+     "d": [
+      3,
+      4,
+      5
+     ],
+     "not": "fide dikimi, don riski geçince"
+    }
+   ],
+   "k": [
+    "RHS-LAV",
+    "RHS-GER",
+    "YAL-LAV",
+    "DEN-LAV"
+   ]
+  },
+  "gazanya": {
+   "ad": "Gazanya (meramlı kız, Gazania)",
+   "grup": "çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum, son bahar donundan 6–8 hafta önce kapalı alanda ekilir; don tehlikesi geçtikten sonra doğrudan yerine de serpilebilir. Fideler don geçince dikilir.",
+   "derinlik": "İnce örtülür (karanlık çimlenmeyi kolaylaştırır)",
+   "cimlenme": "7–21 gün",
+   "sicaklik": "Çimlenme sıcaklığı 15–18 °C.",
+   "aylar": [
+    {
+     "t": [
+      2,
+      3
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "d": [
+      4,
+      5
+     ],
+     "not": "fide dikimi, don geçince"
+    }
+   ],
+   "k": [
+    "CU-GAZ"
+   ]
+  },
+  "sebboy": {
+   "ad": "Şebboy",
+   "grup": "çiçek",
+   "yontem": "fide",
+   "zaman": "Kış ve ilkbahar çiçeğidir; tohum yaz sonunda (ağustos–eylül) kasa ya da viyole ekilir, fideler sonbaharda şaşırtılır.",
+   "sicaklik": "Bahçe çiçeklerinde çimlenme genellikle 15–22 °C'de olur.",
+   "hasat": "Çiçeklenme: ilkbahar",
+   "aylar": [
+    {
+     "t": [
+      8,
+      9
+     ],
+     "not": "kasa ya da viyole"
+    }
+   ],
+   "k": [
+    "ABB-BC",
+    "ABB-YMC"
+   ]
+  },
+  "zinya": {
+   "ad": "Zinya (kirli hanım çiçeği, Zinnia)",
+   "grup": "çiçek",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Tohum ilkbaharda (mart–mayıs) ekilir; açıkta doğrudan ekim don geçip hava ısındıktan sonra, genellikle mayısta yapılır. Fideler don tehlikesi geçince dikilir.",
+   "derinlik": "En fazla 1 cm",
+   "mesafe": "Bitkiler arası 30–40 cm",
+   "sicaklik": "Kapalı alanda ekimde 15 °C; çimlenme döneminde toprak nemli tutulur.",
+   "hasat": "Çiçeklenme: ekimden yaklaşık 12 hafta sonra; haziran–eylül",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "t": [
+      5
+     ],
+     "not": "doğrudan yerine"
+    }
+   ],
+   "k": [
+    "ABB-ZIN",
+    "ABB-YMC",
+    "RHS-ZIN"
+   ]
+  },
+  "kiz_gozu": {
+   "ad": "Kız gözü (Coreopsis)",
+   "grup": "çiçek",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "İlkbaharda son dondan sonra doğrudan yerine ekilir ya da son dondan 6–8 hafta önce kapalı alanda başlatılır. Çiçeklenmeyi uzatmak için birkaç hafta arayla yeni ekim yapılabilir.",
+   "derinlik": "Üzeri örtülmez (ışıkta çimlenir)",
+   "cimlenme": "21–28 gün",
+   "sicaklik": "Çimlenme sıcaklığı 12–21 °C.",
+   "hasat": "Çiçeklenme: yaz boyunca",
+   "aylar": [
+    {
+     "t": [
+      3
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine, don geçince"
+    }
+   ],
+   "k": [
+    "CU-COR",
+    "RHS-GER"
+   ]
+  },
+  "petunya": {
+   "ad": "Petunya (boru çiçeği)",
+   "grup": "çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum kapalı alanda (sera) ocak–mart arasında ekilir; açık alanda ekim nisan–mayısta yapılır. Fideler bahar donları geçince dikilir.",
+   "derinlik": "Üzeri örtülmez (ışıkta çimlenir)",
+   "mesafe": "Fideler 15–20 cm arayla dikilir",
+   "sicaklik": "Bahçe çiçeklerinde çimlenme genellikle 15–22 °C'de olur; ekimden sonraki iki hafta 18–20 °C önerilir.",
+   "hasat": "Çiçeklenme: yaz boyunca",
+   "aylar": [
+    {
+     "t": [
+      1,
+      2,
+      3
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "d": [
+      4,
+      5
+     ],
+     "not": "fide dikimi, don geçince"
+    }
+   ],
+   "k": [
+    "ABB-PET",
+    "ABB-BC"
+   ]
+  },
+  "karanfil": {
+   "ad": "Karanfil (Dianthus)",
+   "grup": "çiçek",
+   "yontem": "fide",
+   "k": []
+  },
+  "gelincik": {
+   "ad": "Gelincik (Papaver rhoeas)",
+   "grup": "çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Şaşırtılmayı sevmediği için doğrudan çiçek açacağı yere ekilir. Sonbaharda ekilen tohum kışı toprakta geçirip ilkbaharda çimlenir; erken ilkbahardan itibaren kademeli ekim de yapılabilir.",
+   "derinlik": "Yüzeye serpilir, çok ince örtülür ya da açık bırakılır",
+   "cimlenme": "Yavaş; 90 güne kadar",
+   "sicaklik": "Çimlenme sıcaklığı 13–18 °C.",
+   "aylar": [
+    {
+     "t": [
+      9,
+      10,
+      11
+     ],
+     "not": "sonbahar; ilkbaharda çimlenir"
+    },
+    {
+     "t": [
+      2,
+      3,
+      4
+     ],
+     "not": "ilkbahar, doğrudan yerine"
+    }
+   ],
+   "k": [
+    "RHS-PAP",
+    "RHS-POP",
+    "RHS-GER"
+   ]
+  },
+  "papatya": {
+   "ad": "Papatya – güneş şapkası (Rudbeckia)",
+   "grup": "çiçek",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "İlkbaharda doğrudan yerine ekilir ya da son dondan 6–8 hafta önce kapalı alanda başlatılır. Erken ekilen bitkiler aynı yıl çiçek açar; geç ekilenler ilk yıl yalnız rozet yapar.",
+   "derinlik": "Yüzeye ekilir ya da çok ince örtülür (çimlenmek için ışık ister)",
+   "cimlenme": "10–21 gün",
+   "sicaklik": "Çimlenme için 20–22 °C.",
+   "aylar": [
+    {
+     "t": [
+      3
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine"
+    }
+   ],
+   "k": [
+    "CU-RUD",
+    "UWEX-RUD",
+    "RHS-RUD"
+   ]
+  },
+  "kuskonmaz": {
+   "ad": "Kuşkonmaz (Asparagus officinalis)",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Tohum, sıcak bölgelerde mart–nisan, soğuk bölgelerde nisan–mayıs aylarında soğuk yastığa ekilir; tohum kabuğu sert olduğundan ekimden önce suda bekletilir. Bir yıllık fideler (pençeler) ertesi ilkbaharda kalıcı yerine dikilir: Ege ve Akdeniz'de şubat sonu–mart sonu, Marmara'da mart sonu–nisan ortası.",
+   "derinlik": "2,5 cm",
+   "cimlenme": "10–15 gün (geç çimlenir)",
+   "mesafe": "Fidelikte sıra arası 45–50 cm, sıra üzeri 8–20 cm; kalıcı yerde bitkiler arası 30–45 cm, sıra arası 45 cm",
+   "hasat": "Tohumdan yetişen bitkide üçüncü yıldan itibaren; ilk hasat yılı kısa tutulur (15–20 gün / yaklaşık 6 hafta), sonraki yıllarda uzatılır",
+   "saklama": 3,
+   "gram": [
+    25,
+    50
+   ],
+   "aylar": [
+    {
+     "t": [
+      3,
+      4,
+      5
+     ],
+     "not": "fidelik (soğuk yastık); sıcak bölgelerde mart–nisan, soğuk bölgelerde nisan–mayıs"
+    },
+    {
+     "d": [
+      2,
+      3,
+      4
+     ],
+     "not": "bir yıllık fidelerin (pençe) kalıcı yerine dikimi"
+    }
+   ],
+   "k": [
+    "AU-KUS",
+    "RHS-ASP",
+    "BG"
+   ]
+  },
+  "semizotu": {
+   "ad": "Semizotu (Portulaca oleracea)",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan",
+   "zaman": "Açıkta son dondan sonra ekilir ve yaz sonuna kadar kademeli ekim yapılabilir. Ege koşullarında kış hasadı için ağustos–eylül, erken ilkbahar hasadı için ocak–şubat ekimi önerilir. Sıcak, uzun günlerde ve susuz kalınca hemen çiçeğe kalkar; çiçeklenme kaliteyi düşürür.",
+   "derinlik": "Çok yüzlek (yaklaşık 1,5 mm); serpmede tohum toprakla karıştırılır",
+   "cimlenme": "Yaklaşık 15 gün",
+   "mesafe": "Sıra arası 20 cm ya da serpme; m²'ye 0,2–0,3 g tohum",
+   "hasat": "Ekimden 60–70 gün sonra (ev bahçesinde 6–8 hafta); sürgünler kesildikçe yeniden sürer",
+   "aylar": [
+    {
+     "t": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "not": "açıkta, son dondan sonra yaz sonuna kadar kademeli"
+    },
+    {
+     "t": [
+      8,
+      9
+     ],
+     "not": "Ege'de kış hasadı için"
+    },
+    {
+     "t": [
+      1,
+      2
+     ],
+     "not": "Ege'de erken ilkbahar hasadı için"
+    }
+   ],
+   "k": [
+    "ABB-SEM",
+    "UF-PUR",
+    "BG"
+   ]
+  },
+  "misir": {
+   "ad": "Tatlı mısır (şeker mısır, Zea mays)",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan",
+   "zaman": "Toprak sıcaklığı en az 10 °C'ye (tercihen 10–12 °C) ulaşınca doğrudan yerine ekilir; çoğu bölgede nisan sonu–mayıs, soğuk bölgelerde haziran başı. Rüzgârla tozlandığı için tek uzun sıra yerine kısa sıralardan oluşan blok halinde ekilir.",
+   "derinlik": "2,5–5 cm",
+   "mesafe": "Tarlada sıra arası 70 cm, sıra üzeri 25 cm; bahçede blok ekimde bitkiler arası 35–45 cm (her ocağa 2–3 tohum, sonra en güçlüsü bırakılır)",
+   "hasat": "Püsküller kahverengileşip taneler tırnakla bastırıldığında sütlü sıvı çıkınca",
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine; soğuk bölgelerde haziran başına kadar"
+    }
+   ],
+   "k": [
+    "RHS-SC",
+    "GKGM-MIS",
+    "BG"
+   ]
+  },
+  "misir_sus": {
+   "ad": "Renkli (süs) mısır (Zea mays)",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan",
+   "zaman": "Toprak sıcaklığı en az 10 °C'ye ulaşınca doğrudan yerine ekilir; çoğu bölgede nisan sonu–mayıs. Rüzgârla tozlandığı için blok halinde ekilir; yakında başka mısır varsa çapraz tozlanır.",
+   "derinlik": "2,5–5 cm",
+   "mesafe": "Tarlada sıra arası 70 cm, sıra üzeri 25 cm; bahçede blok ekimde bitkiler arası 35–45 cm",
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine; soğuk bölgelerde haziran başına kadar"
+    }
+   ],
+   "k": [
+    "RHS-SC",
+    "GKGM-MIS"
+   ]
+  },
+  "enginar": {
+   "ad": "Enginar (Cynara cardunculus Scolymus grubu)",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Tohum kış sonu–ilkbahar ortasında kapalı alanda, tercihen her göze bir tohum gelecek şekilde viyole ya da küçük saksılara ekilir. Fideler en az beş büyük yaprak yapıp yaklaşık 30 cm boya gelince, alıştırıldıktan sonra don geçince dikilir. Tohumdan yetişen bitkiler değişken ve dikenli olabilir; en iyileri bırakılır.",
+   "derinlik": "2 cm",
+   "mesafe": "Bitkiler arası 75–90 cm",
+   "aylar": [
+    {
+     "t": [
+      2,
+      3,
+      4
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "d": [
+      4,
+      5
+     ],
+     "not": "fide dikimi, don geçince"
+    }
+   ],
+   "k": [
+    "RHS-ART"
+   ]
+  },
+  "kudret_nari": {
+   "ad": "Kudret narı (Momordica charantia)",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan",
+   "zaman": "Sıcak ve nem isteyen sarılıcı bir bitkidir; don geçip ortalama sıcaklık 21 °C civarına çıkınca doğrudan yerine ekilir. Sarılabileceği bir destek gerekir.",
+   "derinlik": "1,5–2 cm",
+   "cimlenme": "Sıcak toprakta 1 hafta ya da daha kısa",
+   "sicaklik": "Tohum sıcak (yaklaşık 15–35 °C) ve nemli toprakta çimlenir; toprak kuru ya da soğuksa çimlenme gecikir veya olmaz.",
+   "hasat": "Ekimden yaklaşık 50–70 gün sonra (çeşide göre)",
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "doğrudan yerine, toprak ısınınca"
+    }
+   ],
+   "k": [
+    "UF-BM",
+    "UCMG-BM",
+    "CTAHR-BM"
+   ]
+  },
+  "cilek": {
+   "ad": "Çilek (tohumdan; dağ çileği tipi)",
+   "grup": "meyve",
+   "yontem": "fide",
+   "zaman": "Tohum ilkbaharda (şubattan itibaren) ya da sonbaharda kapalı alanda saksı veya kasaya ekilir. Fideler iki gerçek yaprak yapınca 2,5 cm arayla şaşırtılır, mayısta güneşli ya da hafif gölgeli yere dikilir.",
+   "derinlik": "Yüzeye serpilir, üzeri çok ince kumla örtülür",
+   "cimlenme": "Yavaş ve düzensiz",
+   "sicaklik": "Çimlenme sıcaklığı yaklaşık 18–21 °C; çimlenene kadar kap şeffaf örtüyle nemli tutulur.",
+   "aylar": [
+    {
+     "t": [
+      2,
+      3,
+      4
+     ],
+     "not": "kapalı alanda"
+    },
+    {
+     "d": [
+      5
+     ],
+     "not": "fide dikimi"
+    }
+   ],
+   "k": [
+    "RHS-STR"
+   ]
+  },
+  "feslegen": {
+   "ad": "Fesleğen (reyhan, Ocimum basilicum)",
+   "grup": "aromatik",
+   "yontem": "fide ya da doğrudan",
+   "zaman": "Tohum mart ayında kapalı alanda saksı ya da viyole ekilir; bahçeye mayısta, geceler güvenle 10 °C'nin üstüne çıkınca ekilir ya da dikilir.",
+   "derinlik": "Kapalı alanda yüzeye serpilir, örtülmez",
+   "sicaklik": "Çimlenme için yaklaşık 20 °C.",
+   "hasat": "Haziran–ekim; dallar uçtan 4–5 cm yukarıdan kesilir",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4
+     ],
+     "not": "fide için, kapalı alanda"
+    },
+    {
+     "t": [
+      5
+     ],
+     "not": "doğrudan yerine"
+    },
+    {
+     "d": [
+      5
+     ],
+     "not": "fide dikimi"
+    }
+   ],
+   "k": [
+    "ABB-FES",
+    "RHS-BAS"
+   ]
+  },
+  "biberiye": {
+   "ad": "Biberiye (Salvia rosmarinus)",
+   "grup": "aromatik",
+   "yontem": "fide",
+   "zaman": "Tohum ilkbaharda saksı ya da kasaya ekilir (ilkbahar, yaz ve sonbahar ekimleri de yapılabilir); fideler don geçtikten sonra dışarı alınır. Genellikle çelikle çoğaltılır.",
+   "derinlik": "0,5–1 cm",
+   "sicaklik": "Toprak sıcaklığının 10 °C olması uygundur.",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4,
+      5
+     ],
+     "not": "ilkbahar, saksı ya da kasa"
+    }
+   ],
+   "k": [
+    "ABB-BIB",
+    "RHS-ROS"
+   ]
+  },
+  "tarhun": {
+   "ad": "Tarhun (Artemisia dracunculus; tohumla yetişen Rus tipi)",
+   "grup": "aromatik",
+   "yontem": "fide",
+   "zaman": "Tohum ilkbaharda kapalı alanda ekilir; bir ev için tek bitki çoğu zaman yeterlidir. Kendiliğinden tohum dökmemesi için çiçek başları alınır.",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4
+     ],
+     "not": "kapalı alanda"
+    }
+   ],
+   "k": [
+    "RHS-TAR"
+   ]
+  },
+  "kekik": {
+   "ad": "Kekik",
+   "grup": "aromatik",
+   "yontem": "fide",
+   "zaman": "Tohum ilkbaharda kapalı alanda küçük saksı ya da viyole, bahçede kumlu toprağa serpilir. Tohumdan yetişen bitkinin yaprak hasadına uygun hale gelmesi yaklaşık bir yıl sürebilir.",
+   "derinlik": "Yüzeye serpilir, örtülmez",
+   "cimlenme": "Yaklaşık 2 hafta",
+   "sicaklik": "Çimlenme sıcaklığı 15–20 °C.",
+   "aylar": [
+    {
+     "t": [
+      3,
+      4
+     ],
+     "not": "ilkbahar"
+    }
+   ],
+   "k": [
+    "RHS-THY",
+    "ABB-BAH"
+   ]
+  },
+  "nane": {
+   "ad": "Nane (Mentha)",
+   "grup": "aromatik",
+   "yontem": "fide",
+   "zaman": "Tohumla üretimde ekim ilkbaharda yapılır; tohum ışıkta çimlendiği için yüzeye serpilir. Çimlenme uzun sürdüğünden bu dönemde yabancı otlar temizlenir. Nane çoğunlukla kök bölme ve çelikle çoğaltılır.",
+   "derinlik": "Yüzeye serpilir (ışıkta çimlenir)",
+   "cimlenme": "15–20 gün (20–30 °C'de)",
+   "mesafe": "Serpme; m²'ye yaklaşık 0,5 g tohum",
+   "hasat": "Tohumdan ilk hasat yaklaşık 2–2,5 ay sonra",
+   "saklama": 2,
+   "aylar": [
+    {
+     "t": [
+      3,
+      4
+     ],
+     "not": "ilkbahar"
+    }
+   ],
+   "k": [
+    "AU-NAN",
+    "ABB-BAH",
+    "RHS-MIN"
+   ]
+  },
+  "kavun": {
+   "ad": "Kavun",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Tohum, son don tarihinden bir hafta sonra (genellikle Nisan–Mayıs) 30–40 cm genişliğinde hazırlanan ocaklara doğrudan ekilir. Her ocağa 4–5 tohum atılır; bitkiler 2–3 gerçek yapraklı olunca her ocakta 2 bitki bırakılır, fazlası makasla kesilir. Fide ile yetiştirmek de mümkündür.",
+   "derinlik": "3–4 cm",
+   "cimlenme": "5–10 gün",
+   "mesafe": "Sıra üzeri 70 cm, sıra arası 150 cm",
+   "sicaklik": "Sıcak iklim sebzesidir; aylık ortalama 25–30 °C'de en iyi gelişir, soğuğa hassastır.",
+   "hasat": "Tohum ekiminden sonra erkenci çeşitlerde ~80 gün, Kırkağaç gibi kışlık çeşitlerde 120–130 gün",
+   "gram": [
+    18,
+    25
+   ],
+   "saklama": 5,
+   "k": [
+    "BG",
+    "TG",
     "ABB"
+   ],
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "son dondan bir hafta sonra, doğrudan yerine"
+    }
+   ]
+  },
+  "karpuz": {
+   "ad": "Karpuz",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Tohum, son don tarihinden bir hafta sonra (genellikle Nisan–Mayıs) 30–40 cm genişliğinde hazırlanan ocaklara doğrudan ekilir. Her ocağa 4–5 tohum atılır; bitkiler 2–3 gerçek yapraklı olunca her ocakta 2 bitki bırakılır.",
+   "derinlik": "3–4 cm",
+   "cimlenme": "5–10 gün",
+   "mesafe": "Sıra üzeri 100 cm, sıra arası 180 cm (geniş yer ister)",
+   "sicaklik": "Sıcak iklim sebzesidir; aylık ortalama 25–30 °C'de en iyi gelişir, soğuğa hassastır.",
+   "hasat": "Tohum ekiminden 80–90 gün sonra ilk hasat",
+   "gram": [
+    7,
+    11
+   ],
+   "saklama": 5,
+   "k": [
+    "BG",
+    "TG",
+    "ABB"
+   ],
+   "aylar": [
+    {
+     "t": [
+      4,
+      5
+     ],
+     "not": "son dondan bir hafta sonra, doğrudan yerine"
+    }
+   ]
+  },
+  "acur": {
+   "ad": "Acur",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Ocak usulü doğrudan ekilir ya da torf-perlit karışımlı viyollerde fide yetiştirilir. Ocaklarda bitkiler 1–2 yapraklı dönemde seyreltilir, her ocakta en iyi gelişen 1–2 bitki bırakılır. Tohumların çimlenmesi için en az 15 °C gerekir.",
+   "cimlenme": "20 °C'de ~8 gün, 25 °C'de ~4 gün, 30 °C'de ~3 gün; 40 °C'de çimlenme olmaz",
+   "mesafe": "Sıra arası 1,5–3 m, sıra üzeri 0,5–1 m (kuru ya da sulu yetiştiriciliğe göre)",
+   "sicaklik": "En uygun gelişme sıcaklığı 20–30 °C.",
+   "hasat": "Ekimden ~35 gün sonra ilk dişi çiçekler açar, bundan ~35 gün sonra ilk hasat başlar; meyve eti sertleşmeden toplanır",
+   "k": [
+    "ALACUR"
+   ]
+  },
+  "sogan": {
+   "ad": "Soğan (kuru soğan)",
+   "grup": "serin iklim",
+   "yontem": "doğrudan",
+   "zaman": "Tohumla doğrudan baş soğan üretiminde ekim zamanı çeşidin gün tipine göre değişir: uzun ve orta gün çeşitleri kış sonu–ilkbahar başında (Ocak–Mart; Marmara ve Orta-Kuzey bölgelerinde Şubat–Nisan), kısa gün çeşitleri sonbaharda (Eylül–Kasım; Orta-Güney ve Akdeniz'de Kasım–Aralık) ekilir. Arpacıkla da üretilebilir.",
+   "derinlik": "1–2,5 cm",
+   "cimlenme": "10–30 gün (soğuk toprakta uzar)",
+   "mesafe": "Sıra arası 15–30 cm, sıra üzeri 5–8 cm (sıra üzeri aralık arttıkça baş irileşir)",
+   "sicaklik": "Gelişme döneminde ortalama 12–13 °C ister; baş bağlamada 18–20 °C, başların olgunlaşmasında 23–27 °C uygundur. Baş oluşumu için kısa gün çeşitleri 8–10, orta gün 10–12, uzun gün çeşitleri 13–15 saat gün uzunluğu ister.",
+   "hasat": "Baş üretiminde olgunlaşma süresi 150–180 gün",
+   "gram": [
+    200,
+    341
+   ],
+   "saklama": 1,
+   "k": [
+    "BG",
+    "ABB",
+    "AUSG"
+   ],
+   "aylar": [
+    {
+     "t": [
+      2,
+      3
+     ],
+     "not": "uzun/orta gün çeşitleri"
+    },
+    {
+     "t": [
+      9,
+      10
+     ],
+     "not": "kısa gün çeşitleri, ılık bölgeler"
+    }
+   ]
+  },
+  "yesil_sogan": {
+   "ad": "Yeşil (taze) soğan",
+   "grup": "serin iklim",
+   "yontem": "doğrudan",
+   "zaman": "Tohum doğrudan yerine sık sıralar halinde ekilir; sürekli ürün için birkaç haftada bir küçük partiler halinde ekim yapılır. Baş oluşumu istenmediği için soğandaki baş üretimine göre daha sık ekilir.",
+   "derinlik": "~1–2 cm",
+   "mesafe": "Sıra arası ~10 cm (tarla ölçeğinde 25–30 cm); sıra üzeri ~2,5 cm",
+   "hasat": "Tohum ekiminden yaklaşık 2 ay sonra, bitkiler ~15 cm boyda ve soğan kısmı 1–2,5 cm çapı geçmeden",
+   "k": [
+    "AUSG",
+    "RHS_YSOGAN"
+   ],
+   "aylar": [
+    {
+     "t": [
+      2,
+      3,
+      4
+     ],
+     "not": "Marmara ve Orta-Kuzey bölgelerinde soğan ekim dönemi"
+    }
+   ]
+  },
+  "pirasa": {
+   "ad": "Pırasa",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Fide ile yetiştirilir. Fideler yavaş geliştiği için tohum, fide dikiminden 70–80 gün önce viyollere ya da fide yastıklarına ekilir. Fidelikte yapraklar makasla 2–3 kez kesilir (büyüme noktasına dokunmadan); kurşun kalem kalınlığına ulaşan fideler sökülüp yaprak ve kökleri kısaltılarak dikilir.",
+   "derinlik": "1,5 cm",
+   "cimlenme": "7–15 gün",
+   "mesafe": "Sıra arası 30 cm, sıra üzeri 10 cm",
+   "hasat": "Olgunlaşma süresi 90–120 gün",
+   "gram": [
+    345,
+    400
+   ],
+   "saklama": 1,
+   "k": [
+    "BG",
+    "ABB"
+   ]
+  },
+  "brokoli": {
+   "ad": "Brokoli",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Fide ile yetiştirilir: tohumlar temmuz–ağustosta viyollere ya da fide yastıklarına ekilir, fideler 30–35 gün sonra (kaynağa göre 4–7 hafta) yerine dikilir. Baş kalitesi için ekim zamanı, bitkinin 15–20 °C'de gelişeceği döneme göre ayarlanır.",
+   "derinlik": "1–1,5 cm",
+   "cimlenme": "~5 gün",
+   "mesafe": "Sıra arası 60 cm, sıra üzeri 50 cm (erkenci çeşitler daha sık dikilebilir)",
+   "sicaklik": "En uygun hava sıcaklığı 15–17 °C, en fazla 24 °C'ye dayanır; sıcakta çiçek tomurcukları gevşek olur.",
+   "hasat": "Fide dikiminden sonra çeşide göre 65–120 gün; çiçek tomurcukları açmadan, sarı çiçekler görünmeden kesilir. Ana baş kesilince yan sürgünlerde küçük başlar oluşur.",
+   "k": [
+    "BG",
+    "ABB",
+    "BU"
+   ],
+   "aylar": [
+    {
+     "t": [
+      7,
+      8
+     ],
+     "not": "fide için"
+    },
+    {
+     "d": [
+      8,
+      9,
+      10
+     ],
+     "not": "fide dikimi (ekimden 30–35 gün sonra)"
+    }
+   ]
+  },
+  "karnabahar": {
+   "ad": "Karnabahar",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Fide ile yetiştirilir: tohum, fide dikim tarihinden 30–35 gün önce viyollere ya da fide yastıklarına ekilir. Taç kalitesi için ekim zamanı, bitkinin 15–20 °C'de gelişeceği döneme göre ayarlanır. Ekim ayında fideden dikilebilir.",
+   "derinlik": "0,5–1,5 cm",
+   "cimlenme": "5–10 gün",
+   "mesafe": "Sıra arası 70 cm, sıra üzeri 50 cm",
+   "hasat": "Fide dikiminden sonra çeşide göre 70–145 gün",
+   "gram": [
+    315,
+    367
+   ],
+   "saklama": 5,
+   "k": [
+    "BG",
+    "BU"
+   ],
+   "aylar": [
+    {
+     "d": [
+      10
+     ],
+     "not": "fideden dikim (BÜGEM ekim ayı önerisi)"
+    }
+   ]
+  },
+  "bruksel_lahanasi": {
+   "ad": "Brüksel lahanası",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Genellikle fide ile yetiştirilir: tohumlar viyollere (göze 2 tohum, sonra 1 bitki bırakılır) ya da fide yastığına ekilir; fideler 10–15 cm boya ulaşınca, en alt yapraklar toprak yüzeyine gelecek kadar derin dikilir.",
+   "derinlik": "1–1,5 cm (RHS: 2 cm)",
+   "mesafe": "Sıra arası 65–70 cm, sıra üzeri 40–50 cm",
+   "sicaklik": "Çok verimli, sağlam (gevşek olmayan) ve süzek toprak ister; uzun bitkiler devrilmesin diye yaz sonunda dipleri boğazlanır ya da kazıkla desteklenir.",
+   "hasat": "Fide dikiminden sonra erkenci çeşitlerde 85–90 gün, geççi çeşitlerde 95–125 gün",
+   "k": [
+    "BG",
+    "AULG",
+    "RHS_BRUKSEL",
+    "ABB"
+   ]
+  },
+  "alabas": {
+   "ad": "Alabaş",
+   "grup": "serin iklim",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Serin iklim sebzesidir. Tohum doğrudan yerine sıralara seyrek ekilir; ilkbaharda hava sıcaklığı 10 °C'nin üzerine çıkmadan ekilirse bitkiler soğuk nedeniyle tohuma kalkabilir. Kademeli ekimle uzun süre ürün alınır.",
+   "derinlik": "1–1,5 cm",
+   "cimlenme": "Genellikle 2 hafta içinde",
+   "mesafe": "Sıra arası 30 cm; fideler 2,5 cm boya gelince bitki arası 15 cm'ye seyreltilir",
+   "hasat": "Körpe gövde ekimden ~6 hafta, tam boy ~12 hafta sonra; gövde golf topu–tenis topu iriliğindeyken toplanır, iri gövde odunlaşır",
+   "k": [
+    "RHS_ALABAS",
+    "AULG"
+   ]
+  },
+  "kirmizi_pancar": {
+   "ad": "Kırmızı pancar",
+   "grup": "serin iklim",
+   "yontem": "doğrudan",
+   "zaman": "Doğrudan yerine ekilir. Sonbaharda (ekim sonu–kasım) ekilen pancar kışı toprakta geçirip ilkbaharda erken hasat verir; Tarım ve Orman Bakanlığı ekim ayında tohumdan ekimi önerir. Çimlenme döneminde yüksek sıcaklık ve kuraklık çimlenmeyi olumsuz etkiler.",
+   "cimlenme": "8–16 gün (20–25 °C'de)",
+   "mesafe": "Sıra arası 30 cm, sıra üzeri 3–4 cm",
+   "k": [
+    "AUKP",
+    "BG",
+    "BU",
+    "SZ",
+    "ABB"
+   ],
+   "aylar": [
+    {
+     "t": [
+      10,
+      11
+     ],
+     "not": "kışı toprakta geçirir, ilkbaharda erken hasat"
+    }
+   ]
+  },
+  "kok_kereviz": {
+   "ad": "Kök kereviz",
+   "grup": "serin iklim",
+   "yontem": "fide",
+   "zaman": "Fide ile yetiştirilir: tohum, bölge iklimine göre Şubat–Nisan arasında (fide dikiminden 70–90 gün önce) yastık ya da viyollere yüzeye ekilir; üzerine toprak atılmaz, hafifçe bastırılır ve ışık almayacak bir örtüyle kapatılır (ışık çimlenmeyi geciktirir, hatta engeller). 4–5 yapraklı fideler Haziran–Temmuz'da dikilir.",
+   "derinlik": "Yüzeye ya da en fazla 0,3–0,5 cm",
+   "cimlenme": "15–20 gün (yavaş çimlenir)",
+   "mesafe": "Sıra üzeri 20–30 cm, sıra arası 30 cm (tek sıralı masura)",
+   "sicaklik": "İdeal gelişme sıcaklığı 15–20 °C; sıcak ve kurak koşullardan hoşlanmaz.",
+   "hasat": "Tohum ekiminden 6–7 ay sonra; yumrular koflaşmadan hasat edilir",
+   "gram": [
+    2000,
+    2875
+   ],
+   "saklama": 5,
+   "k": [
+    "BG",
+    "TK",
+    "BU"
+   ],
+   "aylar": [
+    {
+     "t": [
+      2,
+      3,
+      4
+     ],
+     "not": "fide için"
+    },
+    {
+     "d": [
+      6,
+      7
+     ],
+     "not": "4–5 yapraklı fideler"
+    }
+   ]
+  },
+  "salgam": {
+   "ad": "Şalgam",
+   "grup": "kök sebzesi (lahanagiller)",
+   "yontem": "doğrudan",
+   "zaman": "Doğrudan yerine ekilir. Erkenci (yazlık) şalgamlar ilkbahar başından yaz başına kadar, kışlık şalgamlar yaz ortası–sonunda ekilir. Yalnız yaprağı için yetiştirilecekse seyreltme gerekmez.",
+   "derinlik": "1–1,5 cm",
+   "mesafe": "Sıra arası 30–40 cm; sıra üzeri 5–10 cm (RHS: erkencilerde 15 cm, kışlıklarda 23 cm'ye seyreltme)",
+   "hasat": "Erkenci çeşitler ekimden ~6 hafta, kışlıklar ~10 hafta sonra; kök golf topu–tenis topu iriliğindeyken toplanır, uzun bekleyen kök odunlaşıp acılaşır",
+   "k": [
+    "BG",
+    "RHS_SALGAM",
+    "ABB"
+   ]
+  },
+  "bakla": {
+   "ad": "Bakla",
+   "grup": "serin iklim",
+   "yontem": "doğrudan",
+   "zaman": "Doğrudan yerine ocaklara ekilir: ılıman bölgelerde sonbaharda (15 Ekim–15 Kasım, hatta aralığa kadar), kışı soğuk geçen bölgelerde ilkbaharda (15 Şubat–mart sonu). 30–50 cm aralıklı ocaklara 2–3 tohum atılır.",
+   "derinlik": "5–10 cm (tohum iriliğine göre)",
+   "cimlenme": "10–14 gün (toprak 9 °C, hava 10–14 °C olunca)",
+   "mesafe": "Ocaklar arası 30–50 cm, her ocağa 2–3 tohum",
+   "hasat": "Taze tüketim için tohum ekiminden 70–90 gün sonra",
+   "gram": [
+    1,
+    9
+   ],
+   "saklama": 3,
+   "k": [
+    "BG",
+    "ABB"
+   ],
+   "aylar": [
+    {
+     "t": [
+      10,
+      11
+     ],
+     "not": "ılıman bölgeler"
+    },
+    {
+     "t": [
+      2,
+      3
+     ],
+     "not": "kışı soğuk geçen bölgeler"
+    }
+   ]
+  },
+  "hindiba": {
+   "ad": "Hindiba (yaprak hindiba)",
+   "grup": "yaprak sebzesi",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Yaprak için yetiştirilen (zorlamasız) hindibalar ilkbahar ve yaz boyunca doğrudan yerine ekilir ya da kapalı alanda fide yetiştirilip dikilir. Soğuk havada erken dikim tohuma kalkmaya ve zayıf ürüne yol açar.",
+   "derinlik": "~1 cm",
+   "mesafe": "Sıra arası 30 cm; bitki arası 30 cm'ye seyreltilir (körpe yaprak için 5 cm)",
+   "hasat": "Körpe yaprak olarak ekimden 1–2 ay sonra kesilmeye başlanır",
+   "k": [
+    "RHS_HINDIBA"
+   ]
+  },
+  "kisnis": {
+   "ad": "Kişniş",
+   "grup": "tek yıllık aromatik",
+   "yontem": "doğrudan",
+   "zaman": "Şaşırtmayı sevmediği için doğrudan yerine ekilir; ilkbahardan sonbahara kadar, güneşli ya da hafif gölgeli, süzek bir yere ekilebilir. Yaprak için ayda bir küçük partiler halinde ekim yapılır. Sıcak ve kurak hava erken çiçeklenmeye (tohuma kalkma) yol açar; öğle güneşi almayan serin yer ve kuraklıkta sulama bunu geciktirir.",
+   "mesafe": "Tohumlar tek tek ~5 cm arayla ekilir, bitkiler 20 cm'ye seyreltilir",
+   "hasat": "Yapraklar bitkiler 10–15 cm boylanınca toplanmaya başlanır; her bitkiden birkaç yaprak alınıp birkaç hafta dinlendirilir",
+   "k": [
+    "RHS_KISNIS"
+   ]
+  },
+  "kuzukulagi": {
+   "ad": "Kuzukulağı",
+   "grup": "çok yıllık yaprak sebzesi",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "İlkbahar ortasından yaz başına kadar doğrudan yerine ya da kapalı alanda ılık, aydınlık bir yerde ekilir. Çok yıllıktır; verimli kalması için kümeler 4–5 yılda bir ilkbahar ya da sonbaharda bölünür. Çiçeklenmesine izin verilirse kendi kendini tohumlar.",
+   "derinlik": "~1 cm",
+   "mesafe": "Bitki arası 20–30 cm",
+   "hasat": "Taze yapraklar ilkbaharda yeni sürgünlerle başlayıp sonbahara kadar toplanır. Yapraklar oksalik asit içerir; çok miktarda yenmemelidir.",
+   "k": [
+    "RHS_KUZU"
+   ]
+  },
+  "su_kabagi": {
+   "ad": "Su kabağı (Lagenaria siceraria)",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Dona dayanıksızdır: don tehlikesi geçip toprak yaklaşık 21 °C'ye ısınınca doğrudan yerine ekilir. Uzun bir yetişme dönemi istediği için tohumu kaplarda önceden ekip fide yetiştirmek sezonu uzatır. Meyve yükü için sağlam destek (çardak) gerekir.",
+   "derinlik": "1,3–2,5 cm",
+   "mesafe": "Bitki arası 90–120 cm",
+   "hasat": "Olgunlaşma ~90–95 gün (çeşide göre su kabakları 100–180 gün isteyebilir)",
+   "k": [
+    "UNH_SUKABAK",
+    "NCSU_GOURD",
+    "ILL_GOURD"
+   ]
+  },
+  "yilan_kabagi": {
+   "ad": "Yılan kabağı (Trichosanthes cucumerina)",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Tohum kabuğu serttir; ekimden önce kabuğu hafifçe çizmek ya da tohumu bir gece suda bekletmek çimlenmeyi düzenler. Her ocağa 2 tohum ekilir; bitkiler yaklaşık 2 m yüksekliğinde bir çardak ya da tel üzerine sardırılır.",
+   "derinlik": "2–3 cm",
+   "cimlenme": "5–8 gün",
+   "mesafe": "Ocaklar arası ~1,5 m × 1,5 m",
+   "hasat": "Dikimden 60–75 gün sonra ilk meyveler; genç meyveler birkaç günde bir düzenli toplanır",
+   "k": [
+    "HORDI_YILAN",
+    "UF_YILAN"
+   ]
+  },
+  "sus_kabagi": {
+   "ad": "Süs kabağı",
+   "grup": "sıcak iklim",
+   "yontem": "doğrudan",
+   "zaman": "Don tehlikesi geçip toprak ısınınca doğrudan yerine ekilir; soğuk ve ıslak toprakta tohumlar çürüyebilir. Meyve yükünü taşıyacak sağlam bir destek sistemi gerekir. Küçük süs kabakları genellikle Cucurbita pepo türündendir.",
+   "mesafe": "Sıralı ekimde tohumlar ~60 cm, sıralar ~150 cm arayla; ocak usulünde ocaklar ~120 cm, sıralar ~210 cm arayla, her ocakta 2 bitki",
+   "k": [
+    "MU_GOURD",
+    "ILL_GOURD",
+    "WIS_VINE"
+   ]
+  },
+  "adacayi": {
+   "ad": "Adaçayı (Salvia officinalis)",
+   "grup": "çok yıllık aromatik",
+   "yontem": "fide",
+   "zaman": "Tohumdan yetiştirilecekse ilkbaharda kapalı alanda, nemli tohum harcı doldurulmuş küçük saksı ya da viyollere ekilir; fideler büyüdükçe daha büyük kaplara alınır ve sıcak, aydınlık bir yerde tutulur. Toprağı süzek olmayan yerlerde yükseltilmiş yatak ya da saksıda yetiştirilir; fazla derine dikilmez.",
+   "mesafe": "Komşu bitkilerden en az 30 cm uzaklık; saksıda en az 30 cm genişlik ve derinlik",
+   "hasat": "Tohumdan yetişen bitkilerin hasat edilecek büyüklüğe ulaşması en az bir yıl sürer",
+   "k": [
+    "RHS_ADACAYI"
+   ]
+  },
+  "melisa": {
+   "ad": "Melisa (oğul otu)",
+   "grup": "çok yıllık aromatik",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "İlkbaharda kapalı alanda (son dondan 4–6 hafta önce) ya da dışarıda ilkbahar sonu–yaz başında güneşli veya hafif gölgeli yere ekilir. Tohumlar seyrek ekilip çok hafif örtülür; biraz ışık çimlenmeye yardım eder. Çimlenme biraz yavaş olabilir. Yerleşince kendi kendini bolca tohumlar.",
+   "derinlik": "Çok hafif örtülür (ışık çimlenmeye yardım eder)",
+   "mesafe": "Bitki arası 40–45 cm; fideler 5–7 cm boydayken dikilir",
+   "k": [
+    "RHS_MELISA",
+    "WIS_MELISA"
+   ]
+  },
+  "aslanagzi": {
+   "ad": "Aslanağzı (Antirrhinum majus)",
+   "grup": "tek yıllık çiçek (kısa ömürlü çok yıllık)",
+   "yontem": "fide",
+   "zaman": "Tohum, son dondan 6–10 hafta önce kapalı alanda tepsiye ekilir; tepsi şeffaf bir poşetle kapatılıp ılık, güneşli bir pencere önüne konur. Fideler don tehlikesi tamamen geçince dışarı dikilir. Çok yıllık yetiştirmede tohum yaz sonu–sonbahar başında 16–18 °C'de ekilip genç bitkiler kışı örtü altında geçirebilir.",
+   "derinlik": "Örtülmez; tohum yüzeye serpilir (çimlenmek için ışık ister)",
+   "cimlenme": "13–16 °C'de, 30 güne kadar",
+   "mesafe": "Bitki arası 30 cm",
+   "k": [
+    "RHS_ASLAN",
+    "RHS_ASLAN2",
+    "RHSG",
+    "MBG_ASLAN"
+   ]
+  },
+  "ates_cicegi": {
+   "ad": "Ateş çiçeği (Salvia splendens)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum, son dondan 6–8 hafta önce kapalı alanda ekilir; tepsi çimlenmeye kadar kapalı tutulur. Fideler don tehlikesi geçince dışarı dikilir.",
+   "derinlik": "Örtülmez; çimlenmek için ışık ister",
+   "cimlenme": "21–24 °C'de 7–15 gün",
+   "sicaklik": "Çimlenmeden sonra fideler gece-gündüz 16–18 °C'de yetiştirilir; çökerten hastalığına karşı harç sulamalar arasında hafifçe kurumaya bırakılır.",
+   "k": [
+    "MBG_ATES",
+    "CLEM_ATES",
+    "UMN_ATES"
+   ]
+  },
+  "gaillardia": {
+   "ad": "Gaillardia (ay yıldız çiçeği)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Son dondan sonra doğrudan yerine ekilir ya da son dondan 4–6 hafta önce kapalı alanda ekilip fideler son dondan hemen sonra dikilir. Çimlenme için toprak sürekli nemli tutulur. Fideler genç karahindibaya benzediği için ekilen yer işaretlenmelidir.",
+   "derinlik": "Örtülmez; tohum yüzeye serpilir (tek yıllık türler çimlenmek için ışık ister)",
+   "mesafe": "Bitki arası 30–45 cm",
+   "hasat": "Çiçeklenme: ekimden yaklaşık 3 ay sonra başlar",
+   "k": [
+    "WIS_GAIL",
+    "MBG_GAIL",
+    "UF_GAIL"
+   ]
+  },
+  "cin_evi": {
+   "ad": "Çin evi çiçeği (Collinsia heterophylla)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Sonbaharda, yabancı otlardan temizlenmiş yere doğrudan ekilir; çiçeklenme dönemini uzatmak için sonbahar ve erken ilkbaharda ekim yapılabilir. Sonbaharda çimlenen bitkiler kışı kök ve alt yapraklarla geçirip erken ilkbaharda çiçeklenir. Genellikle her yıl kendi kendini tohumlar.",
+   "derinlik": "Tohum gömülmez; gömülürse çimlenmeyebilir (üzerine en fazla çok ince malç)",
+   "sicaklik": "Gölgeye dayanıklıdır; yarı gölge ya da yarı güneşli, nemli kalan bir yer ister.",
+   "hasat": "Çiçeklenme: sonbahar ekiminde erken ilkbahar",
+   "k": [
+    "CALS_CIN",
+    "LBJ_CIN",
+    "UCANR_YABANI"
+   ]
+  },
+  "dahlia": {
+   "ad": "Dahlia (yıldız çiçeği)",
+   "grup": "çok yıllık, yumrulu çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum ilkbaharın başı–ortasında ısıtmalı ortamda (çimlendirme kabında) ekilir; fideler tutulabilecek boya gelince viyol ya da küçük saksılara alınır. Dona dayanıksızdır: sıcaklık sürekli 5 °C'nin üzerine çıkana ve son donlar geçene kadar içeride tutulur, dışarıya alıştırılarak dikilir. Tohumdan yetişen bitkiler sezon sonunda yumru oluşturur.",
+   "k": [
+    "RHS_DAHLIA"
+   ]
+  },
+  "ezan_cicegi": {
+   "ad": "Ezan çiçeği (Oenothera)",
+   "grup": "iki yıllık / çok yıllık çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "İlkbaharda ya da sonbaharda ekilir. İki yıllık türlerde (ör. Oenothera biennis) ilk yıl yalnız yaprak rozeti oluşur, çiçek sapı ve çiçekler ikinci yıl gelir; bitki tohum verdikten sonra kurur ama kendi kendini tohumlayarak sürer.",
+   "derinlik": "Hafifçe örtülür",
+   "cimlenme": "18–21 °C'de 30–90 gün (O. biennis için 18–20 °C'de ~30 gün)",
+   "hasat": "Çiçeklenme: iki yıllık türlerde ikinci yıl",
+   "k": [
+    "RHSG",
+    "RHSGG",
+    "MBG_EZAN"
+   ]
+  },
+  "gece_guzeli": {
+   "ad": "Gece güzeli (Datura)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Son dondan sonra doğrudan yerine ekilir ya da son dondan 6–8 hafta önce kapalı alanda ekilip fideler don tehlikesi geçince dikilir. UYARI: Bitkinin tüm kısımları çok zehirlidir; tohum ve çiçeklerde zehirli alkaloit oranı özellikle yüksektir. Çocukların ve evcil hayvanların ulaşabileceği yerlerde yetiştirmeyin; yaprakları ellemek hassas ciltte tahrişe yol açabilir.",
+   "k": [
+    "WIS_DATURA",
+    "MBG_DATURA",
+    "NCSU_DATURA"
+   ]
+  },
+  "hatmi": {
+   "ad": "Hatmi (Alcea rosea)",
+   "grup": "iki yıllık çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "İlkbaharda kapalı alanda ya da mayıs–haziranda doğrudan çiçekleneceği yere ekilir; sonbaharda ekilip genç bitkiler kışı soğuk çerçevede de geçirebilir. Çiçekler ekimden sonraki ikinci yıl açar. Hatmi pasına çok yatkın olduğundan bitkilerin her yıl ya da iki yılda bir yenilenmesi önerilir.",
+   "derinlik": "Çok ince örtülür ya da örtülmez",
+   "cimlenme": "16–21 °C'de kolay çimlenir",
+   "hasat": "Çiçeklenme: ekimden sonraki ikinci yıl",
+   "k": [
+    "RHS_HATMI",
+    "RHSG"
+   ]
+  },
+  "hazeran": {
+   "ad": "Hazeran (Consolida ajacis)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Serin havayı seven tek yıllık bir çiçektir: kışı ılık geçen yerlerde sonbaharda, kışı soğuk yerlerde erken ilkbaharda doğrudan yerine ekilir. Erken çiçek için son dondan 8–10 hafta önce tek tek torf saksılara ekilebilir. Sıcak bölgelerde yaz ortasında bitkiler sıcaktan kuruyabilir. UYARI: Yaprak, çiçek ve tohumları yenirse zehirlidir; özsu cildi tahriş edebilir, bitkiyle çalışırken eldiven kullanın.",
+   "mesafe": "Bitki arası 30–45 cm",
+   "sicaklik": "Tam güneş; gevşek, orta verimli, sürekli nemli ama süzek toprak ister.",
+   "k": [
+    "MBG_HAZERAN",
+    "RHS_HAZERAN",
+    "PSU_TEK"
+   ]
+  },
+  "horozibigi": {
+   "ad": "Horozibiği (Celosia)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum, son dondan 6–8 hafta önce (dışarı dikimden yaklaşık 10 hafta önce) kapalı alanda ekilir; tepsi nem için kapalı tutulur. Fideler son dondan sonra, toprak yaklaşık 13 °C'ye ısınınca dikilir.",
+   "derinlik": "~0,3–0,6 cm",
+   "cimlenme": "24–27 °C'de 7–10 gün",
+   "mesafe": "Bitki arası 20–30 cm (çeşide göre)",
+   "sicaklik": "Fideler çökertene yatkındır; harç sulamalar arasında hafifçe kurumaya bırakılır. Fideler gündüz 21–24 °C, gece 18–21 °C'de iyi gelişir.",
+   "k": [
+    "UMN_HOROZ",
+    "WIS_HOROZ",
+    "MBG_HOROZ"
+   ]
+  },
+  "husnuyusuf": {
+   "ad": "Hüsnüyusuf (Dianthus barbatus)",
+   "grup": "iki yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "İki yıllık olarak yetiştirilir: temmuzda doğrudan toprağa sıralar halinde ekilen bitkiler ertesi yaz çiçeklenir; fideler önce seyreltilir, sonbaharda kalıcı yerlerine alınır. Sonbaharda yerine ya da erken ilkbaharda 13–15 °C'de kaplara ekilirse aynı yıl çiçek açabilir.",
+   "derinlik": "~0,5 cm",
+   "mesafe": "Sıra arası 30 cm; fideler 15 cm'ye seyreltilir, sonbaharda 30 cm aralıkla kalıcı yerine dikilir",
+   "hasat": "Çiçeklenme: temmuz ekiminde ertesi yaz",
+   "k": [
+    "RHS_HUSNU",
+    "RHS_DIANTHUS"
+   ]
+  },
+  "ipek_cicegi": {
+   "ad": "İpek çiçeği / şellaki (Portulaca grandiflora)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Dona dayanıksızdır: toprak ısınıp don tehlikesi geçince doğrudan yerine ekilir ya da son dondan 6–8 hafta önce kapalı alanda ekilir. Çok küçük tohumlar düzgün dağılsın diye kumla karıştırılarak serpilir.",
+   "derinlik": "Çok ince örtülür",
+   "cimlenme": "10–14 gün",
+   "mesafe": "Fideler en az 7–8 cm arayla seyreltilir",
+   "k": [
+    "WIS_IPEK",
+    "MBG_IPEK"
+   ]
+  },
+  "can_cicegi": {
+   "ad": "Çan çiçeği (Campanula)",
+   "grup": "iki yıllık / çok yıllık çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Tohum yüzeye ekilir. İki yıllık türler (ör. kadeh çan çiçeği, Campanula medium) ilkbahar sonu–yaz başında ekilir ve ertesi yıl çiçeklenir; kışı ılık yerlerde sonbaharda doğrudan ekilebilir, kış sonunda örtü altında ekilirse aynı yıl çiçek açabilir. İlk kışta dipleri malçla korunur.",
+   "derinlik": "Örtülmez; çimlenmek için ışık ister",
+   "cimlenme": "16–21 °C'de; 90 güne kadar sürebilir",
+   "sicaklik": "Serin iklimi sever; sıcak bölgelerde öğleden sonra gölge ister.",
+   "hasat": "Çiçeklenme: iki yıllık türlerde ekimden sonraki yıl",
+   "k": [
+    "RHS_CAN",
+    "RHSG"
+   ]
+  },
+  "kene_cicegi": {
+   "ad": "Kene çiçeği / hint yağı bitkisi (Ricinus communis)",
+   "grup": "tek yıllık olarak yetiştirilen süs bitkisi",
+   "yontem": "fide",
+   "zaman": "Tohum son dondan 6–8 hafta önce kapalı alanda, kabuğu çizildikten ya da bir gece (RHS: 24 saat) suda bekletildikten sonra tek tek saksılara ekilir; fideler hava ısınınca dışarı dikilir. UYARI: Bitkinin tüm kısımları zehirlidir; tohumları risin içerir ve çok zehirlidir, birkaç tohum öldürücü olabilir. Çocukların ve evcil hayvanların bulunduğu yerlere dikmeyin; küçük tohum kapsüllerini koparmak tohum oluşumunu önler. Yaprak ve özsu bazı kişilerde ciltte tahrişe yol açabilir.",
+   "derinlik": "2,5–4 cm",
+   "k": [
+    "WIS_KENE",
+    "MBG_KENE",
+    "NCSU_KENE",
+    "RHS_KENE"
+   ]
+  },
+  "kina_cicegi": {
+   "ad": "Kına çiçeği / türbe çiçeği (Impatiens balsamina)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum son dondan 6–8 hafta önce kapalı alanda ekilir; fideler son dondan sonra dışarı dikilir. Genç sürgün uçları ~10 cm'de alınırsa bitki dallanır. Kendi kendini tohumlayabilir.",
+   "mesafe": "Bitki arası en az 30 cm",
+   "k": [
+    "MBG_KINA",
+    "NCSU_KINA"
+   ]
+  },
+  "kosmos": {
+   "ad": "Kosmos (Cosmos)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Son dondan 6–8 hafta önce kapalı alanda ekilir ya da don tehlikesi geçip toprak en az 18 °C'ye ısınınca doğrudan yerine ekilir. Ekimden sonra toprak 5–10 gün nemli tutulur.",
+   "derinlik": "Çok ince örtülür; tohumu gevşek toprağa tırmıkla karıştırmak yeterlidir, derin ekim çimlenmeyi engeller",
+   "cimlenme": "7–21 gün (16–21 °C)",
+   "mesafe": "Yerinde ekimde bitkiler ~30 cm'ye seyreltilir",
+   "k": [
+    "NCSU_KOSMOS",
+    "MBG_KOSMOS",
+    "RHSG"
+   ]
+  },
+  "kraliyet_halisi": {
+   "ad": "Kraliyet halısı (Lobularia maritima)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan (fideyle de olur)",
+   "zaman": "Son dondan birkaç hafta önce doğrudan yerine ekilir ya da son dondan 5–6 hafta önce kapalı alanda ekilip fideler son dondan hemen önce dikilir. Sonbahar çiçeği için ağustosta da ekilebilir.",
+   "derinlik": "Çok hafif örtülür; çimlenmek için ışık ister",
+   "mesafe": "Bitki arası 15–30 cm",
+   "k": [
+    "MBG_LOB",
+    "NCSU_LOB",
+    "WIS_LOB",
+    "PSU_TEK"
+   ]
+  },
+  "laden": {
+   "ad": "Laden / Latin çiçeği (Tropaeolum majus)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "İlkbahar sonu–yaz başında, son dondan sonra çiçekleneceği yere doğrudan ekilir; kapalı alanda ekilip don tehlikesi geçince de dikilebilir. Tohumdan hızlı çiçeklenir.",
+   "derinlik": "~2 cm",
+   "cimlenme": "13–18 °C'de 10–15 gün",
+   "mesafe": "Sıra arası 30 cm; sık çıkan bitkiler 30 cm'ye seyreltilir",
+   "k": [
+    "RHS_LADEN",
+    "RHS_LADEN2",
+    "RHSG"
+   ]
+  },
+  "mine": {
+   "ad": "Mine çiçeği (Verbena)",
+   "grup": "tek yıllık olarak yetiştirilen çiçek",
+   "yontem": "fide",
+   "zaman": "Bahçe minelerinin (Verbena × hybrida) çoğu son dondan 8–10 hafta önce kapalı alanda ekilir; fideler don tehlikesi geçince dışarı dikilir.",
+   "derinlik": "İnce örtülür",
+   "cimlenme": "18–24 °C; yavaş ve düzensiz çimlenir",
+   "k": [
+    "MBG_MINE",
+    "RHSG",
+    "PSU_TEK"
+   ]
+  },
+  "ozlem": {
+   "ad": "Özlem çiçeği (Nemophila)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Kışı ılık geçen yerlerde sonbaharda, kışı soğuk yerlerde ilkbaharda doğrudan yerine serpilir. Yazı sıcak, kışı soğuk yerlerde son dondan 6–8 hafta önce kapalı alanda ekilebilir.",
+   "cimlenme": "Düzgün çimlenme için serin sıcaklık (21 °C'nin altı) gerekir; ilk 3 gün karanlık çimlenmeyi düzenler",
+   "k": [
+    "LBJ_OZLEM",
+    "NCSU_OZLEM",
+    "RHS_OZLEM"
+   ]
+  },
+  "saray_pati": {
+   "ad": "Saray patı (Callistephus chinensis)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "fide ya da doğrudan",
+   "zaman": "Son dondan 6–8 hafta önce kapalı alanda (yaklaşık 16 °C'de) ekilir, fideler son dondan sonra dikilir; ya da son dondan sonra doğrudan yerine ekilip iki hafta arayla ek ekimler yapılır.",
+   "k": [
+    "MBG_SARAY",
+    "RHS_SARAY"
+   ]
+  },
+  "sabah_sefasi": {
+   "ad": "Sabah sefası (Ipomoea)",
+   "grup": "tek yıllık sarılıcı çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Sert tohum kabuğu hafifçe çizilip tohumlar bir gece (I. tricolor için 24 saat) suda bekletildikten sonra ekilir. Son dondan 6–8 hafta önce kapalı alanda ekilir ya da don tehlikesi geçip toprak ısınınca doğrudan yerine ekilir; doğrudan ekimde çiçeklenme gecikir. UYARI: Bazı türlerin (ör. Ipomoea tricolor) küçük siyah tohumları zehirlidir.",
+   "cimlenme": "Ön işlemden sonra 1–2 hafta",
+   "k": [
+    "NCSU_IPO",
+    "ILL_IPO",
+    "MBG_IPO",
+    "WIS_IPO"
+   ]
+  },
+  "sus_aycicegi": {
+   "ad": "Süs ayçiçeği (Helianthus)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "İlkbaharda, don tehlikesi geçince doğrudan yerine ekilir. Uzayan bitkiler bir kazıkla desteklenir; genç sürgünler salyangoza karşı kontrol edilir.",
+   "derinlik": "1,2–2 cm",
+   "cimlenme": "10–16 °C'de, 30 güne kadar",
+   "mesafe": "Tohumlar ~10 cm arayla ekilip bitkiler ~45 cm'ye seyreltilir (ya da 30 cm arayla ocak başına 1 tohum); bodur çeşitlerde ~15 cm",
+   "k": [
+    "RHS_AYCICEK",
+    "RHS_AYCICEK2",
+    "RHSG"
+   ]
+  },
+  "vapur_dumani": {
+   "ad": "Vapur dumanı (Ageratum houstonianum)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "fide",
+   "zaman": "Tohum son dondan 8–10 hafta önce kapalı alanda ekilir; fideler don tehlikesi geçince dışarı dikilir. Doğrudan bahçeye ekilirse çiçeklenme süresi kısalır.",
+   "derinlik": "Örtülmez; yüzeye serpilip hafifçe bastırılır (ışık ister)",
+   "cimlenme": "7–21 gün",
+   "mesafe": "Bitki arası 15–25 cm",
+   "k": [
+    "WIS_VAPUR",
+    "MBG_VAPUR",
+    "PSU_TEK"
+   ]
+  },
+  "yer_acelyasi": {
+   "ad": "Yer açelyası (Clarkia amoena / Godetia)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Toprak işlenebilir hale gelir gelmez doğrudan yerine ekilir ya da son dondan 6–8 hafta önce kapalı alanda ekilir; kışı ılık yerlerde yaz sonu–sonbahar ekimi yapılır. Verimli toprakta ve fazla gübrede yaprak artar, çiçek azalır.",
+   "derinlik": "Örtülmez; çimlenmek için ışık ister",
+   "mesafe": "Bitki arası 20–25 cm",
+   "hasat": "Çiçeklenme: ilkbahar sonu–yaz ortası",
+   "k": [
+    "MBG_YERAC",
+    "NCSU_YERAC",
+    "LBJ_YERAC",
+    "RHS_HAUT"
+   ]
+  },
+  "yer_kupelisi": {
+   "ad": "Yer küpelisi / hasekiküpesi (Aquilegia)",
+   "grup": "çok yıllık çiçek",
+   "yontem": "fide",
+   "zaman": "En iyi sonuç taze tohumun ilkbaharda ya da yaz başında ekilmesiyle alınır. Çimlenme yavaştır; aylarca çıkış olmazsa tohumlar buzdolabında nemli soğuklamaya alınır, sonbahar ekimleri kışı soğuk çerçevede geçirir. İlkbahar–yaz ekimi bitkiler sonbaharda yerine dikilir; ertesi yıl, bazen iki yıl sonra çiçeklenir. Tohumdan yetişen bitkiler ana bitkiden farklı olabilir.",
+   "derinlik": "Örtülmez; ışık ister",
+   "cimlenme": "15–21 °C'de yavaş ve düzensiz, 1–3 ay",
+   "hasat": "Çiçeklenme: ekimden sonraki yıl (bazen ikinci yıl)",
+   "k": [
+    "RHS_AQ",
+    "RHSGG"
+   ]
+  },
+  "lupin": {
+   "ad": "Lupin (Lupinus polyphyllus)",
+   "grup": "çok yıllık çiçek",
+   "yontem": "fide",
+   "zaman": "İlkbaharın başı–ortasında ekilir. Tohum kabuğu serttir: bıçakla hafifçe çizilip 24 saat suda bekletildikten sonra ekilir. Kök bozulmasını sevmediği için tek tek saksılara ekilir; fideler fazla nemde çürüyebilir. UYARI: Lupin zehirlidir; tohum ve bitkiyle çalışırken eldiven kullanın. Tohumdan yetişen bitkiler ana bitkiden farklı olabilir.",
+   "cimlenme": "10–15 °C'de 10–14 gün",
+   "mesafe": "Bitki arası ~60 cm",
+   "k": [
+    "RHS_LUPIN"
+   ]
+  },
+  "nigella": {
+   "ad": "Nigella / çörek otu çiçeği (Nigella damascena)",
+   "grup": "tek yıllık çiçek",
+   "yontem": "doğrudan",
+   "zaman": "Toprak nemliyken sonbaharda (eylül–ekim) ya da ilkbahar ortasında doğrudan yerine ekilir; sonbahar ekimleri daha erken ve bol çiçeklenir. Kapalı alanda ekilecekse tek tek saksı ya da viyollere ekilir. Kendi kendini bolca tohumlar.",
+   "derinlik": "Hafifçe örtülür",
+   "cimlenme": "13–18 °C'de; 90 güne kadar sürebilir",
+   "mesafe": "Bitki arası ~15 cm",
+   "sicaklik": "Tam güneş ve süzek toprak ister; gölgede iyi çiçeklenmez, sürekli ıslak ağır topraktan hoşlanmaz.",
+   "k": [
+    "RHS_NIGELLA",
+    "RHS_NIGELLA2",
+    "RHS_HAUT",
+    "RHSG"
+   ]
+  },
+  "aksam_sefasi": {
+   "ad": "Akşam sefası (Mirabilis jalapa)",
+   "grup": "tek yıllık olarak yetiştirilen çiçek",
+   "yontem": "doğrudan ya da fide",
+   "zaman": "Tohumlar bir gece suda bekletilir ya da kabuğu çizilir; son dondan sonra doğrudan yerine ekilir ya da son dondan 6–8 hafta önce kapalı alanda ekilir. UYARI: Tohum ve kökleri zehirlidir (yenirse mide ağrısı, bulantı, kusma, ishal); kökleri ellemek ciltte tahrişe yol açabilir.",
+   "derinlik": "~0,6 cm",
+   "cimlenme": "20–21 °C'de 5–7 gün",
+   "k": [
+    "WIS_AKSAM",
+    "NCSU_AKSAM",
+    "MBG_AKSAM"
    ]
   }
  },
@@ -684,7 +2908,7 @@
    "tur": "turp"
   },
   "altinvadi-gelincik-cicegi-tohumu": {
-   "tur": null
+   "tur": "gelincik"
   },
   "altinvadi-ispanak-tohumu-10-gr": {
    "tur": "ispanak",
@@ -698,14 +2922,13 @@
    "tur": "turp"
   },
   "altinvadi-karagoz-kadife-cicegi-tohumu": {
-   "tur": null
+   "tur": "kadife"
   },
   "altinvadi-kudret-nari-tohumu": {
-   "tur": null
+   "tur": "kudret_nari"
   },
   "altinvadi-kuskonmaz-tohumu": {
-   "tur": null,
-   "adet": 12
+   "tur": "kuskonmaz"
   },
   "altinvadi-koy-tipi-domates-tohumu-5-gr": {
    "tur": "domates",
@@ -740,7 +2963,7 @@
    ]
   },
   "altinvadi-renkli-misir-tohumu": {
-   "tur": null
+   "tur": "misir_sus"
   },
   "altinvadi-roka-tohumu-toros-iri-yaprak": {
    "tur": "roka"
@@ -750,8 +2973,7 @@
    "gram": 20
   },
   "altinvadi-semizotu-tohumu-10-gr": {
-   "tur": null,
-   "gram": 10
+   "tur": "semizotu"
   },
   "altinvadi-sirik-domates-tohumu-5-gr": {
    "tur": "domates",
@@ -770,8 +2992,7 @@
    ]
   },
   "altinvadi-tarhun-otu-tohumu-50-adet": {
-   "tur": null,
-   "adet": 50
+   "tur": "tarhun"
   },
   "altinvadi-tere-tohumu-10-gr": {
    "tur": "tere",
@@ -835,16 +3056,14 @@
    "gram": 10
   },
   "arzuman-biberiye-tohumu-30-adet": {
-   "tur": null,
-   "adet": 30
+   "tur": "biberiye"
   },
   "arzuman-dereotu-derem-tohumu-25-gr": {
    "tur": "dereotu",
    "gram": 25
   },
   "arzuman-enginar-tohumu-30-adet": {
-   "tur": null,
-   "adet": 30
+   "tur": "enginar"
   },
   "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": {
    "tur": "fasulye",
@@ -867,35 +3086,28 @@
    "gram": 25
   },
   "arzuman-hercai-menekse-tohumu": {
-   "tur": null,
-   "adet": 100
+   "tur": "hercai_menekse"
   },
   "arzuman-kadife-tohumu": {
-   "tur": null,
-   "adet": 50
+   "tur": "kadife"
   },
   "arzuman-karagoz-tohumu": {
-   "tur": null,
-   "adet": 50
+   "tur": "kadife"
   },
   "arzuman-karanfil-cicegi-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "karanfil"
   },
   "arzuman-kekik-zahter-tohumu-5-gr": {
-   "tur": null,
-   "gram": 5
+   "tur": "kekik"
   },
   "arzuman-koy-tipi-domates-tohumu": {
    "tur": "domates"
   },
   "arzuman-kiz-gozu-cicegi-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "kiz_gozu"
   },
   "arzuman-lavanta-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "lavanta"
   },
   "arzuman-msc-50-yer-domatesi-tohumu-5-gr": {
    "tur": "domates",
@@ -917,14 +3129,13 @@
    ]
   },
   "arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet": {
-   "tur": null,
-   "adet": 20
+   "tur": "gazanya"
   },
   "arzuman-mor-reyhan-tohumu": {
-   "tur": null
+   "tur": "feslegen"
   },
   "arzuman-nane-tohumu": {
-   "tur": null
+   "tur": "nane"
   },
   "arzuman-nantes-havuc-tohumu-10-gr": {
    "tur": "havuc",
@@ -943,15 +3154,13 @@
    "gram": 50
   },
   "arzuman-papatya-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "papatya"
   },
   "arzuman-petunya-boru-cicegi-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "petunya"
   },
   "arzuman-portakal-nergisi-tohumu": {
-   "tur": null
+   "tur": "portakal_nergisi"
   },
   "arzuman-rota-roka-tohumu-25-gr": {
    "tur": "roka",
@@ -980,8 +3189,7 @@
    ]
   },
   "arzuman-tatli-misir-tohumu-25-gr": {
-   "tur": null,
-   "gram": 25
+   "tur": "misir"
   },
   "arzuman-yaprak-karalahana-tohumu-10-gr": {
    "tur": "lahana",
@@ -1000,12 +3208,10 @@
    ]
   },
   "arzuman-yesim-semizotu-tohumu-10-gr": {
-   "tur": null,
-   "gram": 10
+   "tur": "semizotu"
   },
   "arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet": {
-   "tur": null,
-   "adet": 30
+   "tur": "zinya"
   },
   "arzuman-cengelkoy-hiyar-tohumu-10-gr": {
    "tur": "hiyar",
@@ -1016,8 +3222,7 @@
    ]
   },
   "arzuman-cilek-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "cilek"
   },
   "arzuman-oz-ayse-fasulye-tohumu-50-gr": {
    "tur": "fasulye",
@@ -1032,16 +3237,14 @@
    ]
   },
   "arzuman-sebboy-cicegi-tohumu-100-adet": {
-   "tur": null,
-   "adet": 100
+   "tur": "sebboy"
   },
   "ayas-beyaz-bodur-domates-ata-tohumu-50-adet": {
    "tur": "domates",
    "adet": 50
   },
   "fare-kulagi-tohumu-500-gr": {
-   "tur": null,
-   "gram": 500
+   "tur": "fare_kulagi"
   },
   "kocas-patlicani-ata-tohumu-50-adet": {
    "tur": "patlican",
@@ -1066,6 +3269,426 @@
   "sahnali-aci-sivri-biber-ata-tohumu-50-adet": {
    "tur": "biber",
    "adet": 50
+  },
+  "dsv-lippa-lisuna-6-mix-cim-tohumu": {
+   "tur": "cim"
+  },
+  "dsv-lippa-special-4s-cim-tohumu": {
+   "tur": "cim"
+  },
+  "dsv-lippa-tamu-5-mix-cim-tohumu": {
+   "tur": "cim"
+  },
+  "sus-yoncasi-tohumu-ak-ucgul": {
+   "tur": "ak_ucgul"
+  },
+  "altinvadi-kuskonmaz-tohumu-10-adet": {
+   "tur": "kuskonmaz"
+  },
+  "arzuman-kirmizi-kuzukulagi-tohumu-rumex-acetosella-50-adet": {
+   "tur": "kuzukulagi"
+  },
+  "arzuman-gul-biberi-tohumu-capsicum-20-adet": {
+   "tur": "biber"
+  },
+  "arzuman-lupin-cicegi-tohumu-lupinus-polyphyllus-15-adet": {
+   "tur": "lupin"
+  },
+  "arzuman-nigella-cicegi-tohumu-nigella-damascena-40-adet": {
+   "tur": "nigella"
+  },
+  "arzuman-yilan-kabagi-tohumu-trichosanthes-cucumerina-5-adet": {
+   "tur": "yilan_kabagi"
+  },
+  "arzuman-acur-tohumu-acar": {
+   "tur": "acur"
+  },
+  "arzuman-acur-tohumu-100-gr": {
+   "tur": "acur"
+  },
+  "arzuman-adacayi-tohumu-salvia-officinalis-50-adet": {
+   "tur": "adacayi"
+  },
+  "arzuman-aksam-sefasi-tohumu-mirabilis-jalapa-25-adet": {
+   "tur": "aksam_sefasi"
+  },
+  "arzuman-alabas-tohumu-200-adet": {
+   "tur": "alabas"
+  },
+  "arzuman-kavun-tohumu-ananas-10-gr": {
+   "tur": "kavun"
+  },
+  "growland-kavun-tohumu-ananas-f1-10-adet": {
+   "tur": "kavun"
+  },
+  "arzuman-biber-tohumu-mor-cin-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sus-biberi-tohumu-mor-cin-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-aslanagzi-cicegi-tohumu-antirrhinum-majus-100-adet": {
+   "tur": "aslanagzi"
+  },
+  "arzuman-ates-cicegi-tohumu-salvia-splendens-30-adet": {
+   "tur": "ates_cicegi"
+  },
+  "arzuman-ay-yildiz-cicegi-tohumu-gaillardia-50-adet": {
+   "tur": "gaillardia"
+  },
+  "arzuman-acur-tohumu-badem-10-gr": {
+   "tur": "acur"
+  },
+  "arzuman-bakla-tohumu-50-gr": {
+   "tur": "bakla"
+  },
+  "arzuman-sogan-tohumu-beyaz-5-gr": {
+   "tur": "sogan"
+  },
+  "arzuman-turp-tohumu-beyaz-100-gr": {
+   "tur": "turp"
+  },
+  "arzuman-turp-tohumu-beyaz-25-gr": {
+   "tur": "turp"
+  },
+  "arzuman-biber-tohumu-misket-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-brokoli-tohumu-300-adet": {
+   "tur": "brokoli"
+  },
+  "arzuman-bruksel-lahanasi-tohumu-300-adet": {
+   "tur": "bruksel_lahanasi"
+  },
+  "arzuman-biber-tohumu-carliston-10-gr": {
+   "tur": "biber"
+  },
+  "arzuman-biber-tohumu-cetinel-10-gr": {
+   "tur": "biber"
+  },
+  "arzuman-fasulye-tohumu-cilli-kiz-50-gr": {
+   "tur": "fasulye"
+  },
+  "arzuman-cin-evi-cicegi-tohumu-collinsia-heterophylla-100-adet": {
+   "tur": "cin_evi"
+  },
+  "arzuman-patlican-tohumu-cizgili-alaca-5-gr": {
+   "tur": "patlican"
+  },
+  "arzuman-biber-tohumu-corbaci-10-gr": {
+   "tur": "biber"
+  },
+  "arzuman-biber-tohumu-corbaci-sivri-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-karpuz-tohumu-crimson-sweet-10-gr": {
+   "tur": "karpuz"
+  },
+  "arzuman-dahlia-cicegi-tohumu-dahlia-30-adet": {
+   "tur": "dahlia"
+  },
+  "arzuman-biber-tohumu-domates-biberi-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-fasulye-tohumu-eymen-50-gr": {
+   "tur": "fasulye"
+  },
+  "arzuman-ezan-cicegi-tohumu-oenothera-100-adet": {
+   "tur": "ezan_cicegi"
+  },
+  "arzuman-domates-tohumu-falcon-5-gr": {
+   "tur": "domates"
+  },
+  "arzuman-gece-guzeli-tohumu-datura-15-adet": {
+   "tur": "gece_guzeli"
+  },
+  "arzuman-sogan-tohumu-gence-valanciana-tipi-5-gr": {
+   "tur": "sogan"
+  },
+  "arzuman-fasulye-tohumu-gina-50-gr": {
+   "tur": "fasulye"
+  },
+  "arzuman-domates-tohumu-h-2274-5-gr": {
+   "tur": "domates"
+  },
+  "arzuman-kavun-tohumu-hasanbey-10-gr": {
+   "tur": "kavun"
+  },
+  "arzuman-hatmi-cicegi-tohumu-alcea-rosea-50-adet": {
+   "tur": "hatmi"
+  },
+  "arzuman-hazeran-cicegi-tohumu-50-adet": {
+   "tur": "hazeran"
+  },
+  "arzuman-kavun-tohumu-hidir-10-gr": {
+   "tur": "kavun"
+  },
+  "arzuman-hindiba-tohumu-guneyik-3-gr": {
+   "tur": "hindiba"
+  },
+  "arzuman-hiyar-tohumu-kornison-tursuluk-100-gr": {
+   "tur": "hiyar"
+  },
+  "arzuman-horozibigi-cicegi-tohumu-celosia-100-adet": {
+   "tur": "horozibigi"
+  },
+  "arzuman-husnuyusuf-cicegi-tohumu-dianthus-barbatus-100-adet": {
+   "tur": "husnuyusuf"
+  },
+  "arzuman-marul-tohumu-iceberg-3-gr": {
+   "tur": "marul"
+  },
+  "arzuman-pirasa-tohumu-inegol-10-gr": {
+   "tur": "pirasa"
+  },
+  "arzuman-ipek-cicegi-sellaki-tohumu-portulaca-grandiflora-100-adet": {
+   "tur": "ipek_cicegi"
+  },
+  "arzuman-can-cicegi-kadeh-tohumu-campanula-100-adet": {
+   "tur": "can_cicegi"
+  },
+  "arzuman-biber-tohumu-kaliforniya-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-karnabahar-tohumu-300-adet": {
+   "tur": "karnabahar"
+  },
+  "growland-karpuz-tohumu-f1-10-adet": {
+   "tur": "karpuz"
+  },
+  "arzuman-kavun-tohumu-kirkagac-589-100-gr": {
+   "tur": "kavun"
+  },
+  "arzuman-patlican-tohumu-kemer-10-gr": {
+   "tur": "patlican"
+  },
+  "arzuman-patlican-tohumu-kemer-100-gr": {
+   "tur": "patlican"
+  },
+  "arzuman-kene-cicegi-tohumu-ricinus-communis-5-adet": {
+   "tur": "kene_cicegi"
+  },
+  "arzuman-kina-cicegi-tohumu-impatiens-balsamina-30-adet": {
+   "tur": "kina_cicegi"
+  },
+  "arzuman-kavun-tohumu-kirkagac-589-10-gr": {
+   "tur": "kavun"
+  },
+  "arzuman-kavun-tohumu-kirkagac-637-100-gr": {
+   "tur": "kavun"
+  },
+  "arzuman-kavun-tohumu-kirkagac-637-altinbas-10-gr": {
+   "tur": "kavun"
+  },
+  "growland-kavun-tohumu-kirkagac-f1-10-adet": {
+   "tur": "kavun"
+  },
+  "arzuman-lahana-tohumu-kirmizi-mor-10-gr": {
+   "tur": "lahana"
+  },
+  "arzuman-kirmizi-pancar-tohumu-10-gr": {
+   "tur": "kirmizi_pancar"
+  },
+  "arzuman-kisnis-tohumu-coriandrum-sativum-10-gr": {
+   "tur": "kisnis"
+  },
+  "arzuman-maydanoz-tohumu-kivircik-frenk-10-gr": {
+   "tur": "maydanoz"
+  },
+  "arzuman-kok-kereviz-tohumu-10-gr": {
+   "tur": "kok_kereviz"
+  },
+  "arzuman-biber-tohumu-konik-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-hiyar-tohumu-kornison-100-adet": {
+   "tur": "hiyar"
+  },
+  "growland-hiyar-tohumu-kornison-f1-10-adet": {
+   "tur": "hiyar"
+  },
+  "arzuman-kosmos-cicegi-tohumu-cosmos-30-adet": {
+   "tur": "kosmos"
+  },
+  "arzuman-kraliyet-halisi-tohumu-lobularia-maritima-100-adet": {
+   "tur": "kraliyet_halisi"
+  },
+  "arzuman-laden-latin-cicegi-tohumu-tropaeolum-majus-10-adet": {
+   "tur": "laden"
+  },
+  "arzuman-lahana-tohumu-kirmizi-mor-100-gr": {
+   "tur": "lahana"
+  },
+  "arzuman-melisa-ogul-otu-tohumu-melissa-officinalis-100-adet": {
+   "tur": "melisa"
+  },
+  "arzuman-mine-cicegi-tohumu-verbena-50-adet": {
+   "tur": "mine"
+  },
+  "arzuman-fasulye-tohumu-miray-magnum-tipi-50-gr": {
+   "tur": "fasulye"
+  },
+  "arzuman-biber-tohumu-misket-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sogan-tohumu-mor-5-gr": {
+   "tur": "sogan"
+  },
+  "arzuman-oturak-fasulye-tohumu-cillikiz-50-gr": {
+   "tur": "fasulye"
+  },
+  "arzuman-ozlem-cicegi-tohumu-nemophila-25-adet": {
+   "tur": "ozlem"
+  },
+  "arzuman-marul-tohumu-paris-island-10-gr": {
+   "tur": "marul"
+  },
+  "arzuman-biber-tohumu-pat-biber-koyu-yesil-10-gr": {
+   "tur": "biber"
+  },
+  "arzuman-domates-tohumu-rio-grande-5-gr": {
+   "tur": "domates"
+  },
+  "arzuman-salgam-tohumu-10-gr": {
+   "tur": "salgam"
+  },
+  "arzuman-saray-pati-kasimpati-tohumu-callistephus-chinensis-50-adet": {
+   "tur": "saray_pati"
+  },
+  "growland-sari-karpuz-tohumu-f1-10-adet": {
+   "tur": "karpuz"
+  },
+  "arzuman-kavun-tohumu-sari-kislik-10-gr": {
+   "tur": "kavun"
+  },
+  "arzuman-sari-sus-biberi-tohumu-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sus-biberi-tohumu-sari-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sus-biberi-tohumu-sari-cin-asagi-bakan-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sarmasik-sabah-sefasi-tohumu-ipomoea-50-adet": {
+   "tur": "sabah_sefasi"
+  },
+  "arzuman-sarmasik-tohumu-mavi-iri-sabah-sefasi-ipomoea": {
+   "tur": "sabah_sefasi"
+  },
+  "arzuman-domates-tohumu-sc-2121-5-gr": {
+   "tur": "domates"
+  },
+  "arzuman-biber-tohumu-sera-demre-10-gr": {
+   "tur": "biber"
+  },
+  "arzuman-biber-tohumu-sera-demre-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-karpuz-tohumu-siyah-karpuz-10-gr": {
+   "tur": "karpuz"
+  },
+  "arzuman-siyah-turp-tohumu-100-gr": {
+   "tur": "turp"
+  },
+  "arzuman-turp-tohumu-siyah-turp-25-gr": {
+   "tur": "turp"
+  },
+  "arzuman-su-kabagi-tohumu-lagenaria-siceraria-5-adet": {
+   "tur": "su_kabagi"
+  },
+  "arzuman-sus-aycicegi-tohumu-helianthus-50-adet": {
+   "tur": "sus_aycicegi"
+  },
+  "arzuman-sus-biberi-tohumu-cin-asagi-bakan-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sus-biberi-tohumu-cin-asagi-bakan-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-sus-kabagi-tohumu": {
+   "tur": "sus_kabagi"
+  },
+  "growland-biber-tohumu-tatli-demre-f1-10-adet": {
+   "tur": "biber"
+  },
+  "arzuman-top-feslegen-top-reyhan-tohumu-ocimum-basilicum-500-adet": {
+   "tur": "feslegen"
+  },
+  "arzuman-kabak-tohumu-topak-kabak-10-gr": {
+   "tur": "kabak"
+  },
+  "arzuman-patlican-tohumu-topan-10-gr": {
+   "tur": "patlican"
+  },
+  "arzuman-patlican-tohumu-topan-100-gr": {
+   "tur": "patlican"
+  },
+  "arzuman-turbe-cicegi-kina-cicegi-tohumu-impatiens-balsamina-30-adet": {
+   "tur": "kina_cicegi"
+  },
+  "arzuman-sirik-fasulye-tohumu-tursuluk-hanimteni-50-gr": {
+   "tur": "fasulye"
+  },
+  "arzuman-vapur-dumani-tohumu-ageratum-100-adet": {
+   "tur": "vapur_dumani"
+  },
+  "arzuman-sus-biberi-tohumu-yediveren-yukari-bakan-5-gr": {
+   "tur": "biber"
+  },
+  "arzuman-yer-acelyasi-tohumu-godetia-100-adet": {
+   "tur": "yer_acelyasi"
+  },
+  "arzuman-yer-kupelisi-hasekikupesi-tohumu-aquilegia-50-adet": {
+   "tur": "yer_kupelisi"
+  },
+  "arzuman-acur-tohumu-yesil-acur-10-gr": {
+   "tur": "acur"
+  },
+  "arzuman-yesil-sogan-tohumu-10-gr": {
+   "tur": "yesil_sogan"
+  },
+  "arzuman-yildiz-cicegi-dahlia-tohumu-30-adet": {
+   "tur": "dahlia"
+  },
+  "arzuman-biber-tohumu-aci-kil-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-biber-tohumu-tatli-kil-100-gr": {
+   "tur": "biber"
+  },
+  "arzuman-maydanoz-tohumu-giant-italiana-100-gr": {
+   "tur": "maydanoz"
+  },
+  "arzuman-dereotu-tohumu-derem-100-gr": {
+   "tur": "dereotu"
+  },
+  "arzuman-hiyar-tohumu-beith-alpha-100-gr": {
+   "tur": "hiyar"
+  },
+  "arzuman-turp-tohumu-iri-kirmizi-100-gr": {
+   "tur": "turp"
+  },
+  "arzuman-ispanak-tohumu-matador-100-gr": {
+   "tur": "ispanak"
+  },
+  "arzuman-lahana-tohumu-beyaz-yalova-sarmalik-100-gr": {
+   "tur": "lahana"
+  },
+  "arzuman-marul-tohumu-yedikule-100-gr": {
+   "tur": "marul"
+  },
+  "arzuman-roka-tohumu-rota-100-gr": {
+   "tur": "roka"
+  },
+  "arzuman-semizotu-tohumu-yesim-100-gr": {
+   "tur": "semizotu"
+  },
+  "arzuman-tere-tohumu-helen-100-gr": {
+   "tur": "tere"
+  },
+  "arzuman-kapya-biber-tohumu-yaglik-kapya-100-gr": {
+   "tur": "biber"
   }
  }
 }

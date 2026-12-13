@@ -387,11 +387,12 @@ if (UU !== '{SLUG}') {{
   document.querySelector('.thumbs').innerHTML = `<button class="on" data-i="0"><img src="${{big}}" alt=""></button>`;
   document.getElementById('imgCnt').textContent = '1 / 1';
   const AYL = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  if (tur && tur.aylar && tur.aylar.length) {{
-    const ta = [...new Set(tur.aylar.flatMap((a) => a.t || []))].sort((a, b) => a - b), da = [...new Set(tur.aylar.flatMap((a) => a.d || []))].sort((a, b) => a - b);
+  if (tur && ((tur.aylar && tur.aylar.length) || tur.zaman || tur.derinlik)) {{
+    const ta = [...new Set((tur.aylar || []).flatMap((a) => a.t || []))].sort((a, b) => a - b), da = [...new Set((tur.aylar || []).flatMap((a) => a.d || []))].sort((a, b) => a - b);
     const ar = (L) => {{ if (!L.length) return '—'; const g = []; L.forEach((m) => {{ const s = g[g.length - 1]; if (s && m === s[1] + 1) s[1] = m; else g.push([m, m]); }}); if (g.length > 1 && g[0][0] === 1 && g[g.length - 1][1] === 12) {{ g[g.length - 1][1] = g[0][1]; g.shift(); }} return g.map(([x, y]) => x === y ? AYL[x - 1] : AYL[x - 1] + '–' + AYL[y - 1]).join(', '); }};
-    const fb = document.querySelectorAll('.facts div b'); fb[0].textContent = ar(ta); fb[1].textContent = tur.cimlenme || '—'; fb[2].textContent = (tur.hasat || '—').replace(/^Fide dikiminden sonra /, 'dikimden ').slice(0, 40);
-    document.querySelectorAll('.facts div small')[0].textContent = da.length && !ta.length ? 'Fide dikimi' : 'Tohum ekimi';
+    const fb = document.querySelectorAll('.facts div b'); fb[0].textContent = ta.length || da.length ? ar(ta.length ? ta : da) : (tur.derinlik || '—').slice(0, 40); fb[1].textContent = tur.cimlenme || '—'; fb[2].textContent = (tur.hasat || '—').replace(/^Fide dikiminden sonra /, 'dikimden ').slice(0, 40);
+    document.querySelectorAll('.facts div small')[0].textContent = !ta.length && !da.length ? 'Ekim derinliği' : da.length && !ta.length ? 'Fide dikimi' : 'Tohum ekimi';
+    if (!ta.length && !da.length) document.querySelector('.yearbar').style.display = 'none';
     document.querySelectorAll('#yb span').forEach((sp) => {{ const m = +sp.dataset.m, t = ta.includes(m), d = da.includes(m); sp.querySelector('em').className = t && d ? 'td' : t ? 't' : d ? 'd' : ''; }});
     const g = document.querySelector('.grow'); g.querySelector('h2').textContent = tur.ad + ' nasıl yetiştirilir?';
     g.querySelector(':scope > p').textContent = tur.zaman || '';

@@ -42,6 +42,10 @@ def moduller(hedef):
             s = s.replace(eski, "const eski = 'https://tohumexpress.com' + p;\n"
                           "  if (req.method === 'GET' && !req.headers.get('range') && !p.startsWith('/g/videos/')) { try { const r = await fetch(eski, { cf: { cacheTtl: 86400, cacheEverything: true } }), tr = r.headers.get('content-type') || '';\n"
                           "    if (r.ok && /^image\\//.test(tr)) { const t = new Response(r.body, { headers: { ...BASLIK, 'Content-Type': tr } }); ctx.waitUntil(onb.put(anahtar, t.clone())); return t; } } catch (e) {} }")
+        if os.path.basename(f) == 'alt3.js' and metin('alt3-metin') is not None:  # toprak düzenleyici alt kategori metinleri
+            m = re.search(r'^export const ALT3_METIN = (.*);$', s, re.M); assert m, 'alt3.js: ALT3_METIN bulunamadı'
+            M = metin('alt3-metin'); eski = json.loads(m.group(1))
+            s = s[:m.start(1)] + json.dumps({k: {**v, **M.get(k, {})} for k, v in eski.items()}, ensure_ascii=False) + s[m.end(1):]
         if os.path.basename(f) == 'worker.js':
             # Alan adı bağlanana kadar (workers.dev) arama motorlarına kapalı: Tohum Express'in kopyası olarak dizine girmesin
             a = '    r = basliklar(r, req);\n'
@@ -345,9 +349,39 @@ def dosyalar():
     return out
 TE.dosyalar = dosyalar
 
+# ---------------------------------------------------------------- Kendi metinler (kopya içerik olmasın)
+# Ürün açıklaması, meta başlık/açıklama ve kategori/alt kategori/marka sayfası metinleri bu siteye özel yazıldı:
+# veri/toprakkarisimlari/metin/. Dosyada olmayan kayıt Tohum Express metniyle kalır (yayında sayısı yazılır).
+# Panelde (KV kataloğu) açıklaması tutulan ürünler: scripts/toprakkarisimlari-kv-metin.py
+METIN = os.path.join(V, 'metin')
+def metin(ad):
+    p = os.path.join(METIN, ad + '.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+
+_ayir = TE.urun_sayfasi_ayir
+def urun_sayfasi_ayir(h):
+    h = _ayir(h); U = metin('urun') or {}; n = 0
+    for slug, x in U.items():
+        for ad, alan in (('DESC', 'aciklama'), ('META', 'meta'), ('METAB', 'metab')):
+            if x.get(alan) and slug in TE.URUN_PARCA[ad]: TE.URUN_PARCA[ad][slug] = x[alan]; n += alan == 'aciklama'
+    kalan = [k for k in TE.URUN_PARCA['DESC'] if k not in U]
+    print('ürün metinleri: %d kendi metin, %d Tohum Express metniyle' % (n, len(kalan)))
+    return h
+TE.urun_sayfasi_ayir = urun_sayfasi_ayir
+
+def kategori_metinleri(w):
+    for sabit, ad in (('KAT_METIN', 'kategori-metin'), ('MARKA_SEO', 'marka-seo'), ('ALT_METIN', 'alt-kategori-metin')):
+        M = metin(ad)
+        if M is None: print('UYARI: kendi metin yok:', ad); continue
+        m = re.search(r'^const ' + sabit + r' = (.*);$', w, re.M); assert m, sabit + ' bulunamadı'
+        eski = json.loads(m.group(1)); yeni = {k: ({**v, **M[k]} if isinstance(v, dict) and k in M else v) for k, v in eski.items()}
+        print('%s: %d/%d kendi metin' % (ad, sum(k in M for k in eski), len(eski)))
+        w = w[:m.start(1)] + json.dumps(yeni, ensure_ascii=False, separators=(',', ':')) + w[m.end(1):]
+    return w
+
 def worker_kodu(src, kv):
     TE.SRC = src
-    w = TE.worker_kodu(kv)
+    w = kategori_metinleri(TE.worker_kodu(kv))
     # Tohum Express blog yazıları bu sitede yayınlanmaz (kopya içerik); panelden bu siteye özel yazı eklenebilir
     w, n = re.subn(r'\nconst BLOG_STATIK = .*?;\n(?=const )', '\nconst BLOG_STATIK = [];\n', w, count=1, flags=re.S)
     assert n == 1, 'BLOG_STATIK bulunamadı'
