@@ -32,35 +32,68 @@ export async function paneldenApi(req, env) {
   return oturumVar(req, env);
 }
 
-const sayfa = (hata = '') => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Yönetim paneli girişi | Tohum Express</title><link rel="icon" href="/favicon.ico?v=2">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f6f1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#163a24;padding:16px}
-form{background:#fff;border-radius:20px;padding:32px 28px;width:min(400px,100%);box-shadow:0 20px 50px rgba(22,58,36,.12);display:grid;gap:14px}
-img{height:56px;width:56px;justify-self:center}h1{font-size:21px;margin:4px 0 0;text-align:center}p{margin:0;color:#5b6b60;font-size:14px;text-align:center}
-label{font-weight:600;font-size:14px;display:grid;gap:6px}input{height:48px;border:1.5px solid #d6ddd5;border-radius:12px;padding:0 14px;font-size:16px}input:focus{outline:none;border-color:#1f6b3a}
-button{height:50px;border:0;border-radius:12px;background:#1f6b3a;color:#fff;font-weight:800;font-size:16px;cursor:pointer}.h{background:#fef3f2;border:1px solid #fecdca;color:#b42318;border-radius:10px;padding:10px 12px;font-size:14px}</style></head>
-<body><form method="post" action="/yonetim/giris"><img src="/tohumexpress-foto/favicon-192.png?v=2" alt="Tohum Express" width="56" height="56"><h1>Yönetim paneli</h1><p>Devam etmek için panel şifresini girin.</p>
-${hata ? `<div class="h">${hata}</div>` : ''}<label>Şifre<input type="password" name="sifre" autocomplete="current-password" required autofocus></label><button>Giriş yap</button></form></body></html>`;
+// Cloudflare Turnstile (bot koruması): Worker gizlileri TURNSTILE_SITEKEY ve TURNSTILE_SECRET tanımlıysa girişte zorunlu
+const tsAcik = (env) => !!(env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET);
+async function tsDogrula(env, req, token) {
+  if (!token) return false;
+  try {
+    const f = new FormData(); f.append('secret', env.TURNSTILE_SECRET); f.append('response', String(token).slice(0, 2048)); const ip = req.headers.get('cf-connecting-ip'); if (ip) f.append('remoteip', ip);
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f }); const d = await r.json();
+    return d.success === true;
+  } catch (e) { return null; } // Cloudflare'e ulaşılamadı: giriş kilitlenmesin (deneme sınırı yine geçerli)
+}
+const IK = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const sayfa = (hata = '', sk = '') => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Yönetim paneli girişi | Tohum Express</title><link rel="icon" href="/favicon.ico?v=2">${sk ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}
+<style>*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14261b;background:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
+.sol{position:relative;overflow:hidden;background:linear-gradient(150deg,#163f26 0%,#1f6b3a 55%,#2f8a4c 100%);color:#fff;padding:56px clamp(32px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.sol::before,.sol::after{content:"";position:absolute;border-radius:50%;border:56px solid rgba(255,255,255,.05);pointer-events:none}.sol::before{width:620px;height:620px;right:-260px;bottom:-280px}.sol::after{width:380px;height:380px;right:-120px;bottom:-140px;border-width:36px}
+.rozet{align-self:flex-start;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;letter-spacing:.12em}
+.sol h2{font-size:clamp(34px,4vw,52px);line-height:1.06;letter-spacing:-.02em;margin:22px 0 18px;font-weight:800}.sol h2 span{color:#bfe7c8}
+.sol>p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.86);max-width:520px;margin:0 0 40px}
+.oz{display:grid;gap:20px;max-width:520px;position:relative;z-index:1}.oz div{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center}.oz i{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center}.oz svg{width:21px;height:21px}.oz b{display:block;font-size:16px;margin-bottom:3px}.oz span{font-size:14px;color:rgba(255,255,255,.78)}
+.telif{position:absolute;left:clamp(32px,6vw,96px);bottom:28px;font-size:13px;color:rgba(255,255,255,.6)}
+.sag{display:grid;place-items:center;padding:40px 24px}form{width:min(420px,100%);display:grid;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}.logo img{width:52px;height:52px}.logo b{font-size:22px;letter-spacing:-.01em;line-height:1.1}.logo small{display:block;font-size:12.5px;color:#5b6b60;font-weight:600;letter-spacing:.04em}
+h1{font-size:28px;margin:0;letter-spacing:-.01em}.alt{margin:-8px 0 6px;color:#5b6b60;font-size:15px;line-height:1.5}
+label{font-weight:700;font-size:14px;display:grid;gap:8px}.sf{position:relative}input{width:100%;height:54px;border:1.5px solid #d6ddd5;border-radius:12px;padding:0 52px 0 16px;font-size:16px;font-family:inherit;color:inherit;background:#fff}input:focus{outline:none;border-color:#1f6b3a;box-shadow:0 0 0 4px rgba(31,107,58,.12)}
+.goz{position:absolute;right:6px;top:7px;width:40px;height:40px;border:0;background:none;border-radius:10px;color:#5b6b60;cursor:pointer;display:grid;place-items:center}.goz:hover{background:#f1f5f1}.goz svg{width:21px;height:21px}
+.cf-turnstile{min-height:65px}button.gir{height:56px;border:0;border-radius:12px;background:#1f6b3a;color:#fff;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit}button.gir:hover{background:#185a30}button.gir:focus-visible{outline:3px solid #9fd5ad;outline-offset:2px}
+.h{background:#fef3f2;border:1px solid #fecdca;color:#b42318;border-radius:12px;padding:12px 14px;font-size:14px}.not{font-size:13px;color:#6b7a70;text-align:center;margin:4px 0 0;line-height:1.5}
+@media (max-width:900px){body{grid-template-columns:1fr}.sol{display:none}.sag{padding:32px 16px;align-items:start;padding-top:12vh}}</style></head>
+<body><aside class="sol"><span class="rozet">TOHUM EXPRESS</span><h2>Mağazanız<br><span>tek panelde</span></h2><p>Siparişlerinizi, ürün ve stoklarınızı, ziyaretçi ve satış raporlarınızı tek ekrandan yönetin.</p>
+<div class="oz"><div><i>${IK('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>')}</i><p style="margin:0"><b>Siparişler tek listede</b><span>İşleme alın, kargo etiketini panelden oluşturun</span></p></div>
+<div><i>${IK('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>')}</i><p style="margin:0"><b>Ürün ve stok her an güncel</b><span>Fiyat, stok ve varyantları tek yerden düzenleyin</span></p></div>
+<div><i>${IK('<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>')}</i><p style="margin:0"><b>Dönüşüm ve ciro takibi</b><span>Oturum, dönüşüm oranı ve canlı ziyaretçiler</span></p></div></div>
+<span class="telif">© ${new Date().getFullYear()} Tohum Express</span></aside>
+<main class="sag"><form method="post" action="/yonetim/giris" id="f"><div class="logo"><img src="/tohumexpress-foto/favicon-192.png?v=2" alt="" width="52" height="52"><b>Tohum Express<small>Yönetim paneli</small></b></div>
+<h1>Hesabınıza giriş yapın</h1><p class="alt">Yönetim paneline erişmek için panel şifrenizi girin.</p>
+${hata ? `<div class="h" role="alert">${hata}</div>` : ''}<label for="sifre">Şifre<span class="sf"><input type="password" id="sifre" name="sifre" autocomplete="current-password" required autofocus><button type="button" class="goz" id="goz" aria-label="Şifreyi göster" aria-pressed="false">${IK('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</button></span></label>
+${sk ? `<div class="cf-turnstile" data-sitekey="${String(sk).replace(/[^\w-]/g, '')}" data-language="tr" data-theme="light" data-size="flexible"></div>` : ''}
+<button class="gir">Giriş yap</button><p class="not">Güvenliğiniz için 12 saat sonra oturum kapanır.</p></form></main>
+<script>(function(){var g=document.getElementById('goz'),i=document.getElementById('sifre');g.onclick=function(){var a=i.type==='password';i.type=a?'text':'password';g.setAttribute('aria-pressed',a);g.setAttribute('aria-label',a?'Şifreyi gizle':'Şifreyi göster');i.focus();};})();</script></body></html>`;
 const html = (s, durum = 200, ek = {}) => new Response(s, { status: durum, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY', ...ek } });
 
 // /yonetim, /yonetim/giris, /yonetim/cikis. Oturum varsa null döner (panel sayfası gösterilir).
 export async function adminIstek(req, env, p) {
   const url = new URL(req.url);
   if (p === '/yonetim/cikis') return new Response(null, { status: 302, headers: { Location: '/yonetim', 'Set-Cookie': `${CEREZ}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`, 'Cache-Control': 'no-store' } });
+  const sk = tsAcik(env) ? env.TURNSTILE_SITEKEY : '';
   if (p === '/yonetim/giris' && req.method === 'POST') {
-    if (!env.PANEL_SIFRE) return html(sayfa('Panel şifresi henüz tanımlanmadı.'), 503);
+    if (!env.PANEL_SIFRE) return html(sayfa('Panel şifresi henüz tanımlanmadı.', sk), 503);
     // Hatalı denemeler Durable Object'te sayılır (atomik): IP/ağ başına 8, tüm girişlerde 40 hata → 15 dk kilit
-    if ((await girisDenemesi(env, req, 'sor')).kilit) return html(sayfa('Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.'), 429);
+    if ((await girisDenemesi(env, req, 'sor')).kilit) return html(sayfa('Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.', sk), 429);
     const f = await req.formData().catch(() => null), s = f ? String(f.get('sifre') || '') : '';
+    if (sk && (await tsDogrula(env, req, f && f.get('cf-turnstile-response'))) === false) return html(sayfa('Robot doğrulaması tamamlanmadı. Kutunun onaylanmasını bekleyip yeniden deneyin.', sk), 403);
     if (!esit(s, env.PANEL_SIFRE)) {
       await girisDenemesi(env, req, 'hata');
       await new Promise((r) => setTimeout(r, 600));
-      return html(sayfa('Şifre hatalı.'), 401);
+      return html(sayfa('Şifre hatalı.', sk), 401);
     }
     await girisDenemesi(env, req, 'basari');
     const bitis = String(Math.floor(Date.now() / 1000) + SURE);
     return new Response(null, { status: 303, headers: { Location: '/yonetim', 'Set-Cookie': `${CEREZ}=${bitis}.${await imza(env, bitis)}; Path=/; Max-Age=${SURE}; HttpOnly; Secure; SameSite=Strict`, 'Cache-Control': 'no-store' } });
   }
   if (await oturumVar(req, env)) return null;
-  return html(sayfa(), url.pathname === '/yonetim' ? 200 : 401);
+  return html(sayfa('', sk), url.pathname === '/yonetim' ? 200 : 401);
 }

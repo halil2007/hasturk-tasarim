@@ -881,7 +881,9 @@ tr[data-o] .dsR{margin-left:6px}
 .gbI{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
 .gbI:hover{border-color:#94a3b8}.gbI i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-style:normal}.gbI i svg{width:18px;height:18px}
 .gbI b{display:block;font-size:18px;line-height:1.1;color:#0f172a}.gbI span{font-size:12.5px;color:var(--muted);line-height:1.3}.gbI.z b{color:#94a3b8}
-.gbK{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.gbK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.gbKp.bas{border-color:#bfdbfe;background:linear-gradient(180deg,#f8fbff,#fff)}
+.gbCan{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:#0f172a;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}.gbCan:hover{border-color:#94a3b8}.gbCan i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7;flex:none}.gbCan.z i{background:#94a3b8;box-shadow:0 0 0 3px #f1f5f9}.gbCan small{color:var(--muted);font-weight:500}
 .gbKp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;min-width:0}
 .gbKp .l{font-size:12.5px;color:var(--muted);font-weight:600}.gbKp .v{font-size:22px;font-weight:700;color:#0f172a;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gbKp .d{font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted)}.gbKp .d b{font-weight:700}.gbKp .d .up{color:#15803d}.gbKp .d .dn{color:#b42318}
@@ -906,7 +908,7 @@ tr[data-o] .dsR{margin-left:6px}
 .gbHm .c{aspect-ratio:1;border-radius:3px;background:#f1f5f9;cursor:default;outline:none}.gbHm .c:hover,.gbHm .c:focus-visible{box-shadow:0 0 0 2px #0f172a}
 .gbHm .x{text-align:center;font-size:10px}.gbHmL{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:8px;font-size:11.5px;color:var(--muted)}.gbHmL i{display:inline-block;width:14px;height:10px;border-radius:2px}
 .gbSon{margin:6px 0 10px;font-size:16px}
-@media (max-width:1200px){.gbK{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.gbK{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.gbG2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.gbK{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gbKp{padding:10px 12px}.gbKp .v{font-size:18px}
  .gbP{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.gbP::-webkit-scrollbar{display:none}
@@ -1461,7 +1463,7 @@ label.f .uaOk{display:block;margin-top:6px;color:#067647;font-size:12.5px;font-w
  <main class="views">
   <section id="v-genel">
    <div class="hello"><div><h2>İyi günler, Yönetici</h2><p id="helloSub"></p></div>
-    <div class="rngs"><button class="chip">Bugün</button><button class="chip">7 gün</button><button class="chip">Bu ay</button><button class="chip on">30 gün</button></div></div>
+    <a class="gbCan z" href="#canli" id="gbCan" title="Canlı takibi aç"><i></i><span><b id="gbCanN">–</b> anlık ziyaretçi</span> <small>→</small></a><div class="rngs"><button class="chip">Bugün</button><button class="chip">7 gün</button><button class="chip">Bu ay</button><button class="chip on">30 gün</button></div></div>
    <div id="gbEski" hidden aria-hidden="true"><div class="stat5">
     <a class="st" href="#siparisler"><div class="r1"><span class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><b id="sYeni">4</b></div><span>Yeni sipariş</span></a>
     <a class="st" href="#siparisler"><div class="r1"><span class="ic or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/></svg></span><b id="sHaz">0</b></div><span>Hazırlanacak</span></a>
@@ -6357,14 +6359,27 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
     if (gr === 'hafta') { const dg = (t.getDay() + 6) % 7; t = ekle(t, -dg); while (t < bit) { const b = ekle(t, 7), a = t < bas ? bas : t, bb = b > bit ? bit : b; K.push({ a, b: bb, ad: a.getDate() + ' ' + AY[a.getMonth()], uzun: a.getDate() + ' ' + AY[a.getMonth()] + ' – ' + ekle(bb, -1).getDate() + ' ' + AY[ekle(bb, -1).getMonth()] }); t = b; } return K; }
     if (gr === 'ay') { t = new Date(t.getFullYear(), t.getMonth(), 1); while (t < bit) { const b = new Date(t.getFullYear(), t.getMonth() + 1, 1), a = t < bas ? bas : t; K.push({ a, b: b > bit ? bit : b, ad: AY[t.getMonth()] + (t.getMonth() === 0 || K.length === 0 ? ' ' + String(t.getFullYear()).slice(2) : ''), uzun: AYU[t.getMonth()] + ' ' + t.getFullYear() }); t = b; } return K; }
     while (t < bit) { const b = ekle(t, 1); K.push({ a: t, b, ad: t.getDate() + ' ' + AY[t.getMonth()], uzun: t.getDate() + ' ' + AYU[t.getMonth()] + ' ' + t.getFullYear() + ', ' + ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'][t.getDay()] }); t = b; } return K; }
+  // ---- oturumlar (canlı takip: günlük tekil oturum; bugün için saatlik) ----
+  let OT = { k: null, M: {} }, LIVE = null;
+  async function oturumYukle(R) { const k = iso(R.obas) + '_' + iso(R.bit); if (OT.k === k) return;
+    try { const d = await sipApi('/reports/conversion?bas=' + iso(R.obas) + '&bit=' + iso(ekle(R.bit, -1)), 'GET'); const M = {}; (Array.isArray(d) ? d : []).forEach((x) => { if (x && x.gun) M[x.gun] = +x.ziyaretci || 0; }); OT = { k, M }; }
+    catch (x) { OT = { k: null, M: {} }; } }
+  function oturumSay(a, b) { // kovadaki oturum sayısı; veri yoksa null
+    if (+b - +a <= 36e5 + 1000) { const sa = LIVE && LIVE.saatlik; if (!sa || iso(a) !== iso(new Date())) return null; return +sa[a.getHours()] || 0; }
+    let t = gun0(a), top = 0, var1 = false; while (t < b) { const v = OT.M[iso(t)]; if (v != null) { top += v; var1 = true; } t = ekle(t, 1); } return var1 ? top : null; }
+  async function canliCek() { try { LIVE = await sipApi('/live', 'GET'); const n = +LIVE.anlik || 0; $e('gbCanN').textContent = n; $e('gbCan').classList.toggle('z', !n); } catch (x) { $e('gbCanN').textContent = '–'; } }
+  const canliIlk = canliCek();
+  setInterval(() => { if (document.visibilityState === 'visible' && (location.hash || '#genel') === '#genel') canliCek(); }, 30000);
+  const yuzde = (n) => '%' + (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   // ---- ölçüler ----
   const gecer = (o) => !['iptal', 'iade'].includes(o.status);
   const adet = (o) => (o.items || []).reduce((t, x) => t + Math.max(0, (+x.quantity || 0) - (+x.cancelled_quantity || 0) - (+x.returned_quantity || 0)), 0);
   const kimlik = (o) => { const c = o.customer || {}; return String(c.email || '').trim().toLowerCase() || String(c.phone || '').replace(/\D/g, '').slice(-10) || 'sip' + o.order_no; };
   function ozet(L, ilkler, a, b) { const G = L.filter(gecer), ciro = G.reduce((t, o) => t + (+o.total || 0), 0), n = G.length, ip = L.filter((o) => !gecer(o));
     const yeni = new Set(G.filter((o) => { const f = ilkler.get(kimlik(o)); return f != null && f >= +a && f < +b; }).map(kimlik)).size;
-    return { ciro, n, ort: n ? ciro / n : 0, urun: G.reduce((t, o) => t + adet(o), 0), yeni, iptal: ip.length, iptalT: ip.reduce((t, o) => t + (+o.total || 0), 0), havale: G.filter((o) => o.status === 'odeme_bekleniyor') }; }
-  const OLCU = { ciro: ['Ciro', (z) => z.ciro, tl, tl2], siparis: ['Sipariş', (z) => z.n, sayi, sayi], ort: ['Ortalama sepet', (z) => z.ort, tl, tl2], urun: ['Ürün adedi', (z) => z.urun, sayi, sayi] };
+    const ot = oturumSay(a, b);
+    return { ot, don: ot ? n / ot * 100 : null, ciro, n, ort: n ? ciro / n : 0, urun: G.reduce((t, o) => t + adet(o), 0), yeni, iptal: ip.length, iptalT: ip.reduce((t, o) => t + (+o.total || 0), 0), havale: G.filter((o) => o.status === 'odeme_bekleniyor') }; }
+  const OLCU = { ciro: ['Ciro', (z) => z.ciro, tl, tl2], siparis: ['Sipariş', (z) => z.n, sayi, sayi], oturum: ['Oturum', (z) => z.ot || 0, sayi, sayi], donusum: ['Dönüşüm oranı', (z) => z.don || 0, yuzde, yuzde], ort: ['Ortalama sepet', (z) => z.ort, tl, tl2], urun: ['Ürün adedi', (z) => z.urun, sayi, sayi] };
   // ---- çizim yardımcıları ----
   const NS = 'http://www.w3.org/2000/svg', el = (t, a) => { const x = document.createElementNS(NS, t); for (const k in a) x.setAttribute(k, a[k]); return x; };
   const tik = (mx) => { if (!(mx > 0)) return [0, 1, 2, 3, 4]; const ham = mx / 4, us = Math.pow(10, Math.floor(Math.log10(ham))), adim = [1, 2, 2.5, 5, 10].map((m) => m * us).find((m) => m >= ham) || us * 10; return [0, 1, 2, 3, 4].map((i) => i * adim); };
@@ -6377,7 +6392,7 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
   let SON = null;
   async function ciz() {
     if ((location.hash || '#genel') !== '#genel' && location.hash !== '') return;
-    const R = aralik(); await yeterli(R.obas);
+    const R = aralik(); await Promise.all([yeterli(R.obas), oturumYukle(R), canliIlk]);
     const gr = D.gr && (D.gr !== 'saat' || R.gunSay <= 2) ? D.gr : varsayilanGrup(R.gunSay); $e('gbGr').value = gr;
     $e('gbGr').querySelector('[value="saat"]').disabled = R.gunSay > 2;
     const L = tum(), ilk = new Map(); L.filter(gecer).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)).forEach((o) => { const k = kimlik(o); if (!ilk.has(k)) ilk.set(k, Date.parse(o.created_at)); });
@@ -6400,9 +6415,14 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
       ['stok', stok === '' ? '–' : stok, 'Stokta olmayan ürün', 'Ürünler listesinde görün', '#f5f3ff', '#6d28d9', IK('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>')]];
     $e('gbIs').innerHTML = is.map(([k, n, ad, alt, bg, fg, ik]) => `<button type="button" class="gbI${+n === 0 ? ' z' : ''}" data-is="${k}"><i style="background:${bg};color:${fg}">${ik}</i><div><b>${esc(String(n))}</b><span>${esc(ad)}<br>${esc(alt)}</span></div></button>`).join('');
     // KPI kartları
-    const KP = [['Ciro', tl(zB.ciro), zB.ciro, zO.ciro, kz.map((z) => z.ciro), 0, zB.havale.length ? 'Havale bekleyen: ' + tl(zB.havale.reduce((t, o) => t + (+o.total || 0), 0)) : ''], ['Sipariş', sayi(zB.n), zB.n, zO.n, kz.map((z) => z.n)], ['Ortalama sepet', tl(zB.ort), zB.ort, zO.ort, kz.map((z) => z.ort)],
-      ['Satılan ürün', sayi(zB.urun) + ' adet', zB.urun, zO.urun, kz.map((z) => z.urun)], ['Yeni müşteri', sayi(zB.yeni), zB.yeni, zO.yeni, kz.map((z) => z.yeni)], ['İptal / iade', sayi(zB.iptal), zB.iptal, zO.iptal, kz.map((z) => z.iptal), 1, zB.iptal ? tl(zB.iptalT) + ' tutarında' : '']];
-    $e('gbK').innerHTML = KP.map(([ad, v, a, b, sp, ters, not]) => `<div class="gbKp"><span class="l">${ad}</span><div class="v" title="${esc(v)}">${v}</div><div class="d">${D.kar ? degisim(a, b, ters) : ''}${not ? `<span>${esc(not)}</span>` : ''}</div>${spark(sp)}</div>`).join('');
+    const otY = zB.ot == null ? '—' : sayi(zB.ot), dnY = zB.don == null ? '—' : yuzde(zB.don);
+    const KP = [['Toplam satış', tl(zB.ciro), zB.ciro, zO.ciro, kz.map((z) => z.ciro), 0, zB.havale.length ? 'Havale bekleyen: ' + tl(zB.havale.reduce((t, o) => t + (+o.total || 0), 0)) : '', 1],
+      ['Sipariş sayısı', sayi(zB.n), zB.n, zO.n, kz.map((z) => z.n), 0, '', 1],
+      ['Oturum sayısı', otY, zB.ot || 0, zO.ot || 0, kz.map((z) => z.ot || 0), 0, zB.ot == null ? 'Bu dönem için oturum kaydı yok' : '', 1],
+      ['Dönüşüm oranı', dnY, zB.don || 0, zO.don || 0, kz.map((z) => z.don || 0), 0, zB.don != null ? 'Sipariş ÷ oturum' : '', 1],
+      ['Ortalama sepet', tl(zB.ort), zB.ort, zO.ort, kz.map((z) => z.ort)], ['Satılan ürün', sayi(zB.urun) + ' adet', zB.urun, zO.urun, kz.map((z) => z.urun)], ['Yeni müşteri', sayi(zB.yeni), zB.yeni, zO.yeni, kz.map((z) => z.yeni)],
+      ['İptal / iade', tl(zB.iptalT), zB.iptalT, zO.iptalT, kz.map((z) => z.iptalT), 1, zB.iptal ? sayi(zB.iptal) + ' sipariş' : '']];
+    $e('gbK').innerHTML = KP.map(([ad, v, a, b, sp, ters, not, bas]) => `<div class="gbKp${bas ? ' bas' : ''}"><span class="l">${ad}</span><div class="v" title="${esc(v)}">${v}</div><div class="d">${D.kar ? degisim(a, b, ters) : ''}${not ? `<span>${esc(not)}</span>` : ''}</div>${spark(sp)}</div>`).join('');
     // Grafik
     $e('gbM').innerHTML = Object.entries(OLCU).map(([k, [ad]]) => `<button type="button" role="tab" data-o="${k}" aria-selected="${D.olcu === k}" class="${D.olcu === k ? 'on' : ''}">${ad}</button>`).join('');
     grafik(); listeler(B.filter(gecer));
@@ -6415,7 +6435,7 @@ window.GKAT = [["543562", "Tohum", "Home & Garden > Plants > Seeds > Seeds & See
     const mx = Math.max(...v, ...(kar ? vo : []), 0), T = tik(mx), tep = T[T.length - 1] || 1, n = v.length;
     const X = (i) => pl + (n <= 1 ? (w - pl - pr) / 2 : (i / (n - 1)) * (w - pl - pr)), Yy = (x) => pt + (1 - x / tep) * (h - pt - pb);
     const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img', 'aria-label': ad + ' grafiği; ayrıntı için tablo görünümünü kullanın' });
-    T.forEach((t) => { svg.appendChild(el('line', { x1: pl, x2: w - pr, y1: Yy(t), y2: Yy(t), stroke: t ? '#eef1f5' : '#cbd5e1', 'stroke-width': 1 })); const tx = el('text', { x: pl - 8, y: Yy(t) + 4, 'text-anchor': 'end' }); tx.textContent = D.olcu === 'ciro' || D.olcu === 'ort' ? '₺' + kisa(t) : kisa(t); svg.appendChild(tx); });
+    T.forEach((t) => { svg.appendChild(el('line', { x1: pl, x2: w - pr, y1: Yy(t), y2: Yy(t), stroke: t ? '#eef1f5' : '#cbd5e1', 'stroke-width': 1 })); const tx = el('text', { x: pl - 8, y: Yy(t) + 4, 'text-anchor': 'end' }); tx.textContent = D.olcu === 'ciro' || D.olcu === 'ort' ? '₺' + kisa(t) : D.olcu === 'donusum' ? '%' + sayi(t) : kisa(t); svg.appendChild(tx); });
     { const adim = Math.max(1, Math.ceil(n / (mob ? 5 : 8))), ara = mob ? 52 : 64, sec = []; for (let i = 0; i < n; i += adim) sec.push(i);
       if (n > 1 && sec[sec.length - 1] !== n - 1) { if (X(n - 1) - X(sec[sec.length - 1]) < ara) sec.pop(); sec.push(n - 1); } // son etiket her zaman görünür, çakışan önceki düşer
       sec.forEach((i) => { const tx = el('text', { x: X(i), y: h - 8, 'text-anchor': n === 1 ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' }); tx.textContent = K[i].ad; svg.appendChild(tx); }); }
