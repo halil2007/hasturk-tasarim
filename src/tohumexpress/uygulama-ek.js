@@ -126,9 +126,12 @@ async function soruGuncelle(env, k, q, v, ctx) {
   if (q.durum === 'yayinda' && !q.cevap) return { hata: 'Yayınlamadan önce yanıt yazın.' };
   q.gt = new Date().toISOString();
   await env.SIPARIS.put(k, JSON.stringify(q)); await soruYayinYaz(env, q.slug);
-  const AY = await appAyar(env, 'soru'), gonder = (ilkCevap || v.tekrar_bildir) && q.cevap && !q.magaza && v.bildir !== false, B = [], hataSms = [];
+  // Entegrasyondan (API) gelen yanıtta bildirim tercihi entegrasyona bırakılmaz (kullanıcı isteği, 13 Aralık 2026): yanıt müşteriye her zaman
+  // SMS + e-posta ile gider. Daha önce bildirimi gitmemiş bir soruya API'den yanıt gelirse de gönderilir.
+  const bilBasarili = !!(q.bildirim_son && (q.bildirim_son.eposta || q.bildirim_son.sms)), apiYanit = v.kaynak === 'api' && v.cevap !== undefined;
+  const AY = await appAyar(env, 'soru'), gonder = (ilkCevap || v.tekrar_bildir || (apiYanit && !bilBasarili)) && q.cevap && !q.magaza && (apiYanit || v.bildir !== false), B = [], hataSms = [];
   // Bildirim sonucu sorunun üstüne yazılır (panelde görünür): gitmediyse nedeni de
-  const neden = !q.cevap ? null : q.magaza ? 'Mağazanın eklediği soru' : v.bildir === false ? 'Bildirim istenmedi (notify: false)' : !(ilkCevap || v.tekrar_bildir) ? 'Yanıt güncellemesi: yeniden bildirim istenmedi' : !q.eposta && !q.tel ? 'Müşterinin e-posta ve telefonu yok' : null;
+  const neden = !q.cevap ? null : q.magaza ? 'Mağazanın eklediği soru' : v.bildir === false && !apiYanit ? 'Bildirim istenmedi' : !(ilkCevap || v.tekrar_bildir || (apiYanit && !bilBasarili)) ? 'Yanıt güncellemesi: yeniden bildirim istenmedi' : !q.eposta && !q.tel ? 'Müşterinin e-posta ve telefonu yok' : null;
   if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { if (await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta })) B.push('eposta'); } catch (e) {} }
   if (gonder && q.tel && AY.ozellik.sms_yanit !== false) { // müşteri e-postasına bakmayabilir: yanıtı SMS ile de bildir (müşterinin kendi sorusuna bilgilendirme)
     const ad = q.urun_ad.length > 60 ? q.urun_ad.slice(0, 57) + '…' : q.urun_ad, c = q.cevap.replace(/\s+/g, ' ').trim(), ck = c.length > 220 ? c.slice(0, 217) + '…' : c;

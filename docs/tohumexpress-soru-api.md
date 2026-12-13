@@ -92,14 +92,14 @@ Authorization: Bearer te_xxxxxxxx
 |---|---|
 | `answer` | Yanıt metni (en çok 2000 karakter, boş olamaz). Bekleyen soru yanıtlanınca kendiliğinden `published` olur. |
 | `status` | `published`, `hidden` ya da `waiting`. Yanıtsız soru `published` yapılamaz (`422`). |
-| `notify` | Varsayılan `true`. `false` gönderilirse müşteriye SMS/e-posta gitmez (ör. yalnız yazım düzeltmesi). |
+| `notify` | Dikkate alınmaz. Müşteriye SMS ve e-posta bildirimini Tohum Express kendisi yapar; entegrasyonun bildirim göndermesine ya da kapatmasına gerek yoktur. |
 | `renotify` | `true` gönderilirse daha önce yanıtlanmış soruda yanıt müşteriye yeniden bildirilir. |
 
 **Müşteriye bildirim:** Soru ilk kez yanıtlandığında Tohum Express müşteriye:
 - e-posta gönderir (müşteri e-posta bıraktıysa),
 - SMS gönderir (müşteri telefon bıraktıysa). SMS metni: `Tohum Express: "<ürün adı>" hakkındaki sorunuz yanıtlandı: <yanıtın ilk 220 karakteri> Ürün sayfası: <bağlantı>`.
 
-Yanıtın güncellenmesi müşteriye yeniden bildirim göndermez (`renotify: true` gönderilmedikçe).
+Soruya ilk yanıt verildiğinde müşteriye SMS ve e-posta otomatik gider. Daha önce bildirimi gitmemiş bir soruya yanıt gönderilirse de gider. Bildirimi gitmiş bir yanıtın güncellenmesi müşteriye yeniden bildirim göndermez (`renotify: true` gönderilmedikçe).
 
 Yanıt:
 
