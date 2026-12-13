@@ -4230,10 +4230,10 @@ function otIcerik(s, kim) {
   const sat = (k, v) => `<div class="otS"><span>${k}</span><b>${v}</b></div>`;
   const lnk = (url, metin) => url ? `<a href="${esc(guvUrl(url))}" target="_blank" rel="noopener" title="${esc(url)}">${esc(metin)}</a>` : '—';
   const cihaz = [s.cihaz, s.os, s.tarayici].filter(Boolean).map(esc).join(' · ') || '—';
-  return `<p class="otOz">${kim} <b>${sdKaynak(s)}</b> ile oluşturuldu.</p>
-    <div class="otG">${sat('Yönlendiren', s.ref ? lnk(s.ref, otHost(s.ref)) : 'Doğrudan')}${sat('Cihaz', cihaz)}${sat('Oturum süresi', sdSure(s.sure))}${sat('Başlangıç sayfası', s.ilk ? lnk(s.ilk, otYol(s.ilk)) : '—')}</div>
-    <h4 class="otB">Kampanya bilgileri</h4>${Object.keys(u).length ? `<div class="otG">${Object.entries(u).map(([k, v]) => `<div class="otS"><span>${esc(OT_UTM[k] || k)} <i>utm_${esc(k)}</i></span><b class="otK">${esc(v)}</b></div>`).join('')}</div>` : '<p class="otY">Bu oturumda kampanya (UTM) bilgisi yok.</p>'}
-    <h4 class="otB">Gezilen sayfalar <span>${S.length}</span></h4><ol class="otL">${S.map((x) => `<li title="${esc(x.u)}"><span class="otP">${esc(otYol(x.u))}</span><time>+${sdSure(Math.round((x.t - b0) / 1000))}</time></li>`).join('')}</ol>`;
+  return `<p class="otOz">🧭 ${kim} <b>${sdKaynak(s)}</b> ile oluşturuldu.</p>
+    <div class="otG">${sat('🌐 Yönlendiren', s.ref ? lnk(s.ref, otHost(s.ref)) : 'Doğrudan')}${sat('📱 Cihaz', cihaz)}${sat('⏳ Oturum süresi', sdSure(s.sure))}${sat('🔗 Başlangıç sayfası', s.ilk ? lnk(s.ilk, otYol(s.ilk)) : '—')}</div>
+    <h4 class="otB">🎯 Kampanya bilgileri</h4>${Object.keys(u).length ? `<div class="otG">${Object.entries(u).map(([k, v]) => `<div class="otS"><span>${esc(OT_UTM[k] || k)} <i>utm_${esc(k)}</i></span><b class="otK">${esc(v)}</b></div>`).join('')}</div>` : '<p class="otY">Bu oturumda kampanya (UTM) bilgisi yok.</p>'}
+    <h4 class="otB">👣 Gezilen sayfalar <span>${S.length}</span></h4><ol class="otL">${S.map((x) => `<li title="${esc(x.u)}"><span class="otP">${esc(otYol(x.u))}</span><time>+${sdSure(Math.round((x.t - b0) / 1000))}</time></li>`).join('')}</ol>`;
 }
 function sdOturum(no) {
   const o = sipBul(no), s = o && o.ham && o.ham.session; if (!s) return; let m = document.getElementById('otOn');
