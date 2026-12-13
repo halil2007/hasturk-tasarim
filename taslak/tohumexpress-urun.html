@@ -606,14 +606,14 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   .crumb { font-size: 13px; color: var(--muted); padding: 18px 0 14px; }
   .crumb a:hover { color: var(--g); }
   .crumb span { margin: 0 6px; color: #b3bbb1; }
-  .pd { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+  .pd { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 40px; align-items: start; }
   .gal { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; position: sticky; top: 140px; }
   .thumbs { display: grid; gap: 10px; align-content: start; }
   .thumbs button { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 0; aspect-ratio: 1; position: relative; overflow: hidden; min-width: 0; }
   .thumbs button.on { border-color: var(--g); }
   .thumbs img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
   .main-im { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; aspect-ratio: 1; overflow: hidden; min-width: 0; }
-  .main-im img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: contain; max-width: none; }
+  .main-im img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; max-width: none; }
   .main-im .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.1); font-size: 18px; }
   .main-im .nav.l { left: 14px; } .main-im .nav.r { right: 14px; }
   .main-im .cnt2 { position: absolute; right: 14px; bottom: 14px; background: rgba(23,32,26,.75); color: #fff; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 3px 8px; }
@@ -1889,7 +1889,7 @@ sira('benzer', UU === 'altinvadi-koy-tipi-domates-tohumu-5-gr' ? ["altinvadi-che
     if (st) { ad.textContent = 'Sepete ekle'; ad.style.background = ''; sk.textContent = 'Stokta'; sk.style.color = ''; }
     else { ad.textContent = 'Gelince haber ver'; ad.style.background = '#6b7a6e'; sk.textContent = d + ' şu an stokta yok'; sk.style.color = '#b42318'; }
     const mi = document.getElementById('mainImg'), yeni = IMG(im).replace('/image_540.', '/image_1080.');
-    if (i > 0 || !IM.includes(yeni)) { mi.src = yeni; mi.removeAttribute('style'); mi.style.cssText = 'position:absolute;inset:7%;width:86%;height:86%;object-fit:contain'; }
+    if (i > 0 || !IM.includes(yeni)) { mi.src = yeni; mi.removeAttribute('style'); mi.style.cssText = 'position:absolute;inset:4%;width:92%;height:92%;object-fit:contain'; }
     const yeniUrl = /\.html$/.test(location.pathname) ? 'tohumexpress-urun.html?u=' + encodeURIComponent(UU) + '%7C' + encodeURIComponent(d) : '/' + UU + '?s=' + encodeURIComponent(d); history.replaceState(null, '', yeniUrl);
   };
   document.querySelector('.vary').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
