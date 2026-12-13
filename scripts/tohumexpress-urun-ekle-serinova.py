@@ -92,6 +92,13 @@ if '--kv' in sys.argv:
         else: sys.exit('yedek doğrulanamadı; katalog yazılmadı')
         print('yedek:', YEDEK, len(K), 'kayıt')
         temel = temel_adresler()
+        # Aktarım partiler hâlinde yapılır: önceki partide yazılmış Serinova kayıtları atlanır (üzerine yazılmaz).
+        onceki = [s for s in YENI if isinstance(K.get(s), dict) and K[s].get('urun_id') == YENI[s]['urun_id']]
+        for s in onceki: del YENI[s]
+        print('önceki partide yazılmış, atlandı:', len(onceki), '| bu partide yazılacak:', len(YENI))
+        if not YENI: sys.exit('yazılacak yeni ürün yok')
+        SKU = [x for C in YENI.values() for x in [y.get('sku') for y in (C.get('secenekler') or [C])] if x]
+        BAR = [x for C in YENI.values() for x in [y.get('barkod') for y in (C.get('secenekler') or [C])] if x]
         var_slug = [s for s in YENI if s in K or s in temel]
         if var_slug: sys.exit('bu adresle ürün zaten var: ' + ', '.join(var_slug))
         adlar = {norm(c.get('ad')) for c in K.values() if isinstance(c, dict) and c.get('ad')} | {norm(u[0]) for u in temel.values()}

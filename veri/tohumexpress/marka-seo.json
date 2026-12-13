@@ -947,28 +947,20 @@
  },
  "dr-plant": {
   "ad": "Dr. Plant",
-  "metab": "Dr. Plant Cocopeat Toprak ve Hydropot Hidroponik Set",
-  "meta": "Dr. Plant cocopeat toprak serisi 3, 10, 20 ve 40 litre paketlerde; hangi paket kaç saksı doldurur, nasıl kullanılır ve Hydropot hidroponik set nasıl kurulur?",
+  "metab": "Dr. Plant Hydropot Hidroponik Fide Yetiştirme Seti",
+  "meta": "Dr. Plant Hydropot: 4,4 litre hazneli, 6 gözlü, hava pompalı derin su kültürü seti. Kurulum adımları, hangi bitkilerin yetiştiği ve hasat süreleri.",
   "h1": "Dr. Plant",
-  "giris": "Dr. Plant markasından mağazamızda cocopeat bazlı yetiştirme ortamı serisi ve Hydropot adlı topraksız fide yetiştirme seti bulunuyor. Aşağıda paket seçimini, kullanımını ve setin kurulumunu özetledik.",
-  "baslik": "Dr. Plant ürünleri nasıl seçilir ve kullanılır?",
-  "html": "<p><strong>Cocopeat</strong>, hindistan cevizi kabuğunun işlenmesiyle elde edilen bir yetiştirme ortamıdır. Bahçe toprağından hafiftir, gözenekli yapısı köke hava geçişi sağlar ve suyu iyi tutar. Dr. Plant cocopeat serisi yabani ot tohumu içermez.</p><h3>Cocopeat paketi seçimi</h3><table><tr><th>Paket</th><th>Yaklaşık karşılık</th><th>Kullanım</th></tr><tr><td>3 L</td><td>4–6 mini saksı</td><td>Sukulent ve masa üstü bitkileri</td></tr><tr><td>10 L</td><td>4–6 orta boy saksı</td><td>Ev bitkileri, mevsimlik dikim</td></tr><tr><td>20 L</td><td>3–4 büyük saksı</td><td>Balkon düzenlemesi, saksı değişimi</td></tr><tr><td>40 L</td><td>2–3 çok büyük saksı</td><td>Teras ve bahçe, toplu dikim</td></tr></table><p>Saksı sayıları yaklaşıktır; saksının formuna ve dikim yoğunluğuna göre değişir.</p><h3>Cocopeat nasıl kullanılır?</h3><ul><li>Elle ufalayarak topakları açın, saksıya doldurup hafifçe bastırın.</li><li>Doğrudan kullanılabilir ya da mevcut toprakla yarı yarıya karıştırılarak havalandırma artırılır.</li><li>Sukulent ve kaktüste perlit ya da çakıl ekleyerek drenajı artırın; orkidede bark karışımı tercih edilir.</li><li>Cocopeat gübre değildir; bitkinin ihtiyacına göre ayrıca besin verilir.</li><li>Açılmış paketi ağzı kapalı ve kuru yerde saklayın; nemli bekleyen açık paket küflenebilir.</li></ul><h3>Hydropot hidroponik set</h3><p>Hydropot, 25 × 17,5 × 10 cm gövdeli, 4,4 litrelik su haznesi ve 6 yetiştirme gözü olan bir derin su kültürü setidir. USB hava pompası ve hava taşı suya sürekli oksijen verir. Kurulumda kısaca:</p><ol><li>Hazneyi düz bir yüzeye koyup kapağı ve fileli saksıları yerleştirin.</li><li>Hava hortumunu kapaktan geçirip hava taşını hazneye bırakın, diğer ucu pompaya bağlayın.</li><li>Suyu süngerin alt kısmına değecek kadar doldurun, sıvı besini ürününün dozuna göre ekleyin.</li><li>Tohumu ya da fideyi süngere yerleştirin, pompayı çalıştırıp kabarcıkları kontrol edin.</li></ol><p>Ortalama hasat süresi fesleğen ve nane gibi otlarda 3–4 hafta, marul ve yapraklı yeşilliklerde 4–6 haftadır.</p>",
+  "giris": "Dr. Plant markasından mağazamızda Hydropot adlı topraksız fide yetiştirme seti bulunuyor. Aşağıda setin yapısını, kurulumunu ve hangi bitkilerde kullanıldığını özetledik.",
+  "baslik": "Dr. Plant Hydropot nasıl kurulur ve kullanılır?",
+  "html": "<p><strong>Hidroponik yetiştirme</strong>, bitkinin toprak yerine besinli suda büyütülmesidir. Kökler suya sürekli eriştiği için sulama takibi gerekmez; suya oksijen verilmesi ise kök çürümesini önler.</p><h3>Hydropot setinin yapısı</h3><p>Hydropot, 25 × 17,5 × 10 cm gövdeli, 4,4 litrelik su haznesi ve 6 yetiştirme gözü olan bir derin su kültürü setidir. USB hava pompası ve hava taşı suya sürekli oksijen verir. Kurulumda kısaca:</p><ol><li>Hazneyi düz bir yüzeye koyup kapağı ve fileli saksıları yerleştirin.</li><li>Hava hortumunu kapaktan geçirip hava taşını hazneye bırakın, diğer ucu pompaya bağlayın.</li><li>Suyu süngerin alt kısmına değecek kadar doldurun, sıvı besini ürününün dozuna göre ekleyin.</li><li>Tohumu ya da fideyi süngere yerleştirin, pompayı çalıştırıp kabarcıkları kontrol edin.</li></ol><p>Ortalama hasat süresi fesleğen ve nane gibi otlarda 3–4 hafta, marul ve yapraklı yeşilliklerde 4–6 haftadır.</p>",
   "sss": [
-   {
-    "soru": "Dr. Plant cocopeat gübre içerir mi?",
-    "cevap": "Hayır. Cocopeat bir yetiştirme ortamıdır; bitkinin besin ihtiyacına göre ayrıca gübre verilmesi gerekir."
-   },
-   {
-    "soru": "Cocopeat tek başına kullanılabilir mi?",
-    "cevap": "Evet, saksıya doğrudan doldurulabilir. Mevcut toprakla yarı yarıya karıştırılarak da kullanılır. Sukulent ve kaktüste perlit ya da çakıl eklenmesi önerilir."
-   },
    {
     "soru": "Hydropot setine tohum ve besin dahil mi?",
     "cevap": "Hayır. Set tohumsuz ve besinsiz gelir; hidroponik sıvı besin ayrıca temin edilir. Tohumla ya da hazır fideyle başlanabilir."
    },
    {
-    "soru": "Hangi cocopeat paketini almalıyım?",
-    "cevap": "Saksı sayınıza ve boyuna göre: mini saksılar için 3 litre, ev bitkileri için 10 litre, balkon için 20 litre, teras ve bahçe için 40 litre."
+    "soru": "Hydropot ile hangi bitkiler yetiştirilir?",
+    "cevap": "Fesleğen, nane gibi aromatik otlar ile marul ve yapraklı yeşillikler bu tür derin su kültürü setlerinde yaygın olarak yetiştirilir."
    }
   ]
  }
