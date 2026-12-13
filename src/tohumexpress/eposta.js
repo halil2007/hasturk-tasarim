@@ -271,9 +271,9 @@ ${dugme(SITE + '/yonetim#stok-tahmini', 'Panelde stok tahminini aç')}`;
     const pm = v.pm || [], yeni = (v.yeni || []).filter((y) => !pm.some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Fide değişiklikleri (Perlit Market)</h1>
 <p style="margin:0 0 4px">Perlit Market'teki ${v.okunan} fide tarandı. Aşağıdaki değişiklikleri Tohum Express dışındaki satış kanallarında da güncelleyin.</p>
-${tablo('Perlit Market\'te değişenler', pm)}${tablo('Eklenmesi gereken fideler', yeni)}${tablo('Tohum Express\'te otomatik yapılanlar', v.degisen || [])}
+${tablo('Perlit Market\'te değişenler', pm)}${tablo('Elle güncellenecekler (HG Fide, otomatik değiştirilmez)', v.elle || [])}${tablo('Eklenmesi gereken fideler', yeni)}${tablo('Tohum Express\'te otomatik yapılanlar', v.degisen || [])}
 ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
-    const n = pm.length + yeni.length + (pm.length ? 0 : (v.degisen || []).length);
+    const n = pm.length + yeni.length + (pm.length ? 0 : (v.degisen || []).length + (v.elle || []).length);
     return { konu: `Fide değişikliği: ${n} ürün (Perlit Market)`, html: kabuk('Fide değişiklikleri', govde) };
   },
   dusuk_stok(v) {
