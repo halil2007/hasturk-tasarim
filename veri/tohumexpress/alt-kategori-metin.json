@@ -1716,5 +1716,197 @@
     "cevap": "Karanfil, şebboy ve çan çiçeği fideleri karışık renkli gönderilir; renk seçimi yapılamaz."
    }
   ]
+ },
+ "saksi|Balkon Saksıları": {
+  "metab": "Balkon Saksısı Seçimi: Uzunluk, Derinlik ve Hacim",
+  "meta": "Balkon saksısı korkuluk uzunluğuna, denizlik derinliğine ve bitkiye göre nasıl seçilir? 19–77,5 cm modeller, 2,2–22,5 litre hacim ve korkulukta güvenli montaj.",
+  "h1": "Balkon Saksıları",
+  "giris": "Balkon korkuluğu, pencere denizliği ve teras kenarı için uzun formlu çiçeklikler. Dar denizliğe sığan sığ modellerden balkonda sebze yetiştirmeye uygun derin gövdelere kadar farklı ölçüler bulunur.",
+  "baslik": "Korkuluğa ve bitkiye göre balkon saksısı seçimi",
+  "html": "<p><strong>Balkon saksısı</strong>, korkuluk ya da denizlik boyunca tek sıra dikim için yapılmış uzun ve dar gövdeli saksıdır. Seçimde üç ölçü belirleyicidir: uzunluk korkuluğa, derinlik denizliğe, hacim ise dikilecek bitkiye göre seçilir.</p><h3>Uzunluğa göre kullanım</h3><table><tr><th>Uzunluk</th><th>Örnek modeller</th><th>Hacim</th><th>Kullanım</th></tr><tr><td>19–33 cm</td><td>Ova, Kapadokya, Sümela, Damla, Klasik Küçük, Villa 1 NO</td><td>2,2–6,5 L</td><td>Pencere içi, dar denizlik, tek sıra çiçek ya da aromatik</td></tr><tr><td>43–54 cm</td><td>Ova 2 NO, Klasik Orta, Kemer 2 NO, Piyano 2 NO, Yalı 2 NO, İstanbul 2 NO</td><td>5,7–12 L</td><td>Standart balkon demiri, sardunya ve petunya dizisi</td></tr><tr><td>71–77,5 cm</td><td>Kemer 3 NO, Hasır 3 NO, Villa 3 NO, Klasik Büyük, İstanbul 3 NO</td><td>11,5–16,5 L</td><td>Uzun korkuluk ve teras, yoğun dikim</td></tr></table><h3>Derinlik ve denizlik</h3><p>Denizliğe konacak saksının ön-arka ölçüsü denizlik genişliğini aşmamalıdır. Piyano Balkon 14,2 cm ile en dar modeldir; Sümela ve şeffaf Kapadokya 15,4 cm, Kapadokya 15,8 cm, Klasik 16,5 cm, Ova ve Yalı 17 cm derinliktedir. Sığ gövdede toprak çabuk kurur, yazın sulama sıklaşır; bu modeller sığ köklü mevsimlik çiçek, aromatik bitki ve sukulent içindir.</p><h3>Balkonda sebze için derin gövde</h3><p>Domates, biber ve çilek standart çiçekliklerden daha derin toprak ister. Safir Balkon Saksı 25 cm toprak derinliğiyle bu iş için yapılmıştır: 31 × 31 cm kare boy 10 litre, 59 × 36 cm dikdörtgen boy 22,5 litre toprak alır.</p><h3>Korkulukta güvenlik</h3><ul><li>Saksıyı korkuluğun üstüne serbest bırakmayın; askı aparatı kullanın. Villa Balkon ferforje aparatla, İstanbul Balkon kendi metal askısıyla takılır.</li><li>Askıyı boş saksıyla yerleştirin, toprağı sonra doldurun; dolu saksıyı korkuluktan taşımayın.</li><li>Rüzgâr alan cephelerde aparatın sabitliğini dönem dönem kontrol edin.</li><li>Uzun saksılarda ıslak toprak yan duvarları dışa iter; Villa Balkon’daki gergi çubuğu ve Kemer Balkon’un kabartmalı gövdesi bu esnemeyi azaltır.</li><li>Tabanda drenaj deliği ya da su tahliye kanalı (Yalı, Sümela, İstanbul) olmalıdır; dipte göllenen su kök çürümesine yol açar.</li></ul>",
+  "sss": [
+   {
+    "soru": "Balkon saksısı kaç cm olmalı?",
+    "cevap": "Korkuluğun boyuna göre seçilir. Dar korkuluk ve denizlikte 30 cm civarı, standart balkon demirinde 50 cm civarı, uzun korkuluk ve terasta 70–77,5 cm’lik boylar kullanılır. Uzun bir korkuluğu birkaç kısa saksıyı yan yana dizerek de doldurabilirsiniz."
+   },
+   {
+    "soru": "Pencere denizliğine hangi balkon saksısı sığar?",
+    "cevap": "Önce denizliğin genişliğini ölçün. 14,2 cm derinlikteki Piyano Balkon en dar modeldir; Sümela ve Kapadokya 15,4–15,8 cm, Klasik 16,5 cm derinliktedir. Saksı denizlikten taşmamalı, tabanı tamamen yüzeye oturmalıdır."
+   },
+   {
+    "soru": "Balkonda sebze yetiştirmek için hangi saksı seçilir?",
+    "cevap": "Sebze için toprak derinliği önemlidir. 14–17 cm derinlikteki çiçeklikler marul, roka ve aromatikler için yeterlidir; domates, biber ve çilek için 25 cm toprak derinliği olan Safir Balkon Saksı gibi derin gövdeler seçilir."
+   },
+   {
+    "soru": "Balkon saksısı korkuluğa nasıl takılır?",
+    "cevap": "Modele uygun askı aparatı korkuluğa oturtulur, saksı boşken aparata yerleştirilir ve sonra toprak doldurulur. Villa Balkon ferforje aparatla, İstanbul Balkon kendi metal askısıyla kullanılır; ikisi de vidalama gerektirmez."
+   }
+  ]
+ },
+ "saksi|Askılı ve Duvar Saksıları": {
+  "metab": "Askılı ve Duvar Saksısı Seçimi: Asma Boyu ve Hacim",
+  "meta": "Makrome askılı, duvar ve kendinden askılı saksılar: askı dahil toplam yükseklik, 1–15 litre hacim, asma noktası, damlama ve hangi sarkıcı bitkiye hangi model.",
+  "h1": "Askılı ve Duvar Saksıları",
+  "giris": "Zemin alanı kullanmadan yeşillik eklemek için tavana asılan makrome askılı saksılar, duvara monte edilen düz arkalı saksılar ve korkuluğa kendiliğinden oturan askılı balkon saksıları.",
+  "baslik": "Askılı saksı seçerken nelere bakılır?",
+  "html": "<p><strong>Askılı saksı</strong>, bitkiyi yerden kaldırarak balkon, pergola, salon ya da koridorda dikey yeşil alan oluşturur. Bu grupta üç tip vardır: tavana ya da kirişe asılan makrome askılı saksılar, duvara monte edilen düz arkalı saksılar ve gövdesindeki askıyla korkuluğa oturan balkon saksısı.</p><table><tr><th>Tip</th><th>Model</th><th>Hacim</th><th>Asılı ölçü</th></tr><tr><td>Makrome askılı</td><td>Damla Makrome</td><td>1–4,6 L</td><td>41–63 cm toplam yükseklik</td></tr><tr><td>Makrome askılı</td><td>Reka Makrome</td><td>2,5–5,5 L</td><td>52,5–64,3 cm toplam yükseklik</td></tr><tr><td>Makrome askılı</td><td>Safir Makrome</td><td>1,7–6 L</td><td>56–62,5 cm toplam yükseklik</td></tr><tr><td>Duvar saksısı</td><td>Damla Duvar</td><td>1,4–3,4 L</td><td>24,5–34,5 cm genişlik</td></tr><tr><td>Duvar saksısı</td><td>Tombik Duvar</td><td>15 L</td><td>37,7 cm genişlik, 16 cm derinlik</td></tr><tr><td>Kendinden askılı</td><td>Tombik Askılı Balkon</td><td>6,5–10 L</td><td>33 ve 52,5 cm uzunluk</td></tr></table><h3>Asma yüksekliğini hesaplamak</h3><p>Makrome askılı saksıda belirleyici ölçü saksının kendi boyu değil, askı dahil toplam yüksekliktir. Asma noktasından aşağıya bu ölçü kadar yer, altına da bitkinin sarkacağı pay kalmalıdır. Alçak tavanlı balkon ve pergolada kısa askılı boylar (Damla Makrome 1 NO, 41 cm) baş hizasında çarpma riskini azaltır.</p><h3>Asma adımları</h3><ol><li>Asma noktasının dolu saksı ağırlığını taşıyacağını kontrol edin; ıslak toprak kuru halinden belirgin biçimde ağırdır.</li><li>Saksıyı boşken asın, yerini ve yüksekliğini ayarlayın.</li><li>Toprağı ve bitkiyi yerinde ya da indirip doldurduktan sonra yeniden asın.</li><li>Rüzgâr alan balkonda salınımı azaltmak için saksıyı alttan da sabitleyin.</li><li>Makrome düğümlerini dönem dönem kontrol edin.</li></ol><h3>Hangi bitki, hangi boy?</h3><ul><li><strong>Küçük boylar (1–2,5 L):</strong> sukulent, küçük sarkıcılar, aromatik bitki.</li><li><strong>Orta boylar (3–4,6 L):</strong> salon sarmaşığı, rhipsalis, sarkıcı sardunya.</li><li><strong>Büyük boylar (5,5 L ve üstü):</strong> petunya, sarkan begonya ve lobelya grupları; Tombik Duvar’ın 15 litresi tek ünitede birden çok bitkiye yer verir.</li></ul><p>Askılı saksılar az toprak tuttuğu ve havada kaldığı için çabuk kurur. Sulamadan sonra damlama olacağından altı koruyun ya da saksıyı indirerek sulayın.</p>",
+  "sss": [
+   {
+    "soru": "Askılı saksı için ne kadar yükseklik gerekir?",
+    "cevap": "Askı dahil toplam yükseklik kadar boşluk ve bitkinin sarkacağı pay gerekir. Bu gruptaki makrome askılı saksılarda toplam yükseklik 41 cm ile 64,3 cm arasındadır; asma noktasından itibaren ölçüp karşılaştırın."
+   },
+   {
+    "soru": "Duvar saksısı dar koridorda kullanılır mı?",
+    "cevap": "Kullanılır. Damla Duvar ve Tombik Duvar düz arka yüzeyleriyle duvara tam oturur. Damla Duvar’ın üç boyunu üstte küçük, altta büyük olacak şekilde kademeli asarak dikey bir düzen kurabilirsiniz."
+   },
+   {
+    "soru": "Kendinden askılı balkon saksısı nedir?",
+    "cevap": "Askısı gövdeye bütünleşik olan balkon saksısıdır. Ayrı ferforje aparat gerektirmez, doğrudan korkuluğa oturtulur ve mevsim değişiminde sökmeden kaldırılabilir. Tombik Askılı Balkon 33 cm ve 52,5 cm uzunluklarda üretilir."
+   },
+   {
+    "soru": "Askılı saksıda sulama nasıl yapılır?",
+    "cevap": "Az toprak ve hava akımı nedeniyle askılı saksılar yerdeki saksılardan önce kurur. Toprağın üst birkaç santimetresi kuruduğunda yavaşça sulayın; damlama istemiyorsanız saksıyı indirip suyu süzdükten sonra yeniden asın."
+   }
+  ]
+ },
+ "saksi|Bahçe ve Dış Mekân Saksıları": {
+  "metab": "Bahçe Saksısı Seçimi: Hacim, Form ve Ayaklı Modeller",
+  "meta": "Bahçe ve teras saksısı seçimi: bitki boyuna göre hacim, kare, dikdörtgen, içlikli ve ayaklı formların farkı; 0,6 litreden 135 litreye örnek ölçüler ve drenaj.",
+  "h1": "Bahçe ve Dış Mekân Saksıları",
+  "giris": "Teras, bahçe, site girişi ve balkon zemini için büyük hacimli saksılar. Tek bir çalıdan zeytin ağacına, sıra halinde bitki bandından eğilmeden sebze yetiştirmeye kadar farklı işler için farklı formlar bulunur.",
+  "baslik": "Bitkiye ve kullanım yerine göre bahçe saksısı",
+  "html": "<p>Dış mekân saksısında önce <strong>hacim</strong>, sonra <strong>form</strong> seçilir. Hacim bitkinin kök kütlesine ve yetişkin boyuna göre belirlenir; form ise saksının duracağı yere ve düzenin amacına göre.</p><table><tr><th>Form</th><th>Model</th><th>Hacim</th><th>Kullanım</th></tr><tr><td>Yuvarlak, kademeli</td><td>Villa Saksı (14 boy)</td><td>0,6–110 L</td><td>Fideden ağaca, bitki büyüdükçe bir üst boya geçiş</td></tr><tr><td>Kare, tabaklı</td><td>Villa Kare, Hisar Kare</td><td>4,6–110 L; 25,5–74,3 L</td><td>Duvar dibi, köşe, areka, yucca, zeytin</td></tr><tr><td>Uzun dikdörtgen</td><td>Villa Bahçe, Kemer Bahçe</td><td>39–95 L; 9,5–135 L</td><td>Sıralı bitki bandı, teras bölme, paravan</td></tr><tr><td>İçlikli</td><td>Vega, Lale, Palmiye</td><td>İçlik 3–16 L</td><td>Sardunya, zakkum, limon, genç fidan</td></tr><tr><td>Yüksek vazo</td><td>Kumsal, Lilyum</td><td>Gövde 51–128 L, içlik 9–26 L</td><td>Giriş, teras ve lobi vurgusu</td></tr><tr><td>Ayaklı yetiştirme</td><td>Ayaklı Bahçe, Villa Ayaklı</td><td>33–60 L</td><td>Balkon ve terasta eğilmeden sebze</td></tr></table><h3>Hacmi doğru okumak</h3><p>İçlikli ve vazo formlu saksılarda iki hacim vardır. Gövde hacmi dış kabın tamamıdır; bitki ise iç kovaya dikilir. Örneğin Kumsal Vazo 1 NO’nun gövdesi 51 litre, içliği 9 litredir; kök alanı 9 litre kadardır. Büyük kök yapan bitkide doğrudan dikimli Villa ya da Villa Kare boyları daha fazla toprak verir.</p><h3>Saksı büyütürken</h3><p>Bitki kökleri saksıyı sardığında bir ya da iki boy büyük saksıya geçilir. Çok büyük bir saksıda kökün ulaşmadığı toprak uzun süre ıslak kalır. Villa Saksı’nın 14 boyu bu kademeli geçiş için sık aralıklıdır.</p><h3>Ayaklı saksının farkı</h3><p>Ayaklı Bahçe Saksısı 65,5 cm, Villa Ayaklı 63 cm yüksekliğiyle dikim ve hasadı eğilmeden yapmayı sağlar; yerden yükseklik salyangoz gibi sürünen zararlıların ulaşmasını zorlaştırır. Fanuslu modelde şeffaf kapak mini sera işlevi görür ve fideyi soğuk gece ile doludan korur.</p><h3>Dış mekânda kullanım</h3><ul><li>Tabanda drenaj deliği olmalı; dibe bir kat çakıl ya da iri perlit suyun süzülmesine yardım eder.</li><li>Büyük saksıyı önce yerine koyun, sonra doldurun.</li><li>Don olan bölgelerde kışın tabakta su bekletmeyin.</li></ul>",
+  "sss": [
+   {
+    "soru": "Zeytin ya da limon ağacı için kaç litre saksı gerekir?",
+    "cevap": "Fidanın kök kütlesine göre değişir. Genç fidan 16 litrelik içlikli bir saksıda başlayabilir; büyüdükçe bir iki boy büyüğe geçilir. Olgun zeytin için Villa Kare ve Villa Saksı’nın 110 litrelik boyları ya da Hisar Kare’nin 74,3 litrelik boyu düşünülür."
+   },
+   {
+    "soru": "İçlikli saksının avantajı nedir?",
+    "cevap": "Bitki iç kovaya dikilir; sulama sonrası fazla su dış gövdede toplanır ve kök doğrudan suda beklemez. Bitkiyi değiştirmek ya da kışın içeri almak için yalnız iç kovayı çıkarmak yeterlidir."
+   },
+   {
+    "soru": "Ayaklı bahçe saksısında neler yetişir?",
+    "cevap": "Domates, biber, marul, roka ve aromatik otlar gibi balkon sebzeleri. 33 ve 60 litrelik hacimler sebze ve yeşillik için yeterli toprak verir; 63–65,5 cm yükseklik bel ve diz rahatsızlığı olanlar için çalışmayı kolaylaştırır."
+   },
+   {
+    "soru": "Uzun dikdörtgen bahçe saksısı ne işe yarar?",
+    "cevap": "Yan yana dizildiğinde kesintisiz bir bitki bandı oluşturur. Teras bölmek, giriş yolunu belirlemek ya da paravan etkisi için kullanılır; Kemer Bahçe’nin en büyük boyu 110 cm uzunluk ve 135 litre hacimlidir."
+   }
+  ]
+ },
+ "saksi|İç Mekân Saksıları": {
+  "metab": "İç Mekân Saksısı: Orkide, Sukulent ve Salon Bitkisi",
+  "meta": "Ev bitkisine göre iç mekân saksısı seçimi: orkide için şeffaf saksı, sukulent için mini saksı, salon bitkileri için içlikli ve mat modeller; ölçüler ve drenaj.",
+  "h1": "İç Mekân Saksıları",
+  "giris": "Salon, ofis, raf ve pencere önündeki ev bitkileri için saksılar. Şeffaf orkide saksılarından mini sukulent saksılarına, içlikli salon saksılarına kadar bitkinin kök yapısına göre seçilir.",
+  "baslik": "Ev bitkisine göre iç mekân saksısı",
+  "html": "<p>İç mekânda saksı seçimi bitkinin kök yapısıyla başlar. Hava kökü olan orkide ışık ve hava ister, sukulent az toprakta hızlı kuruyan bir ortam ister, salon bitkileri ise dengeli nem ve zemini ıslatmayan bir düzen ister.</p><table><tr><th>Bitki grubu</th><th>Saksı tipi</th><th>Model ve ölçü</th></tr><tr><td>Phalaenopsis ve epifit orkideler</td><td>Şeffaf saksı</td><td>Orkide Saksı 11,5–18 cm çap, 0,7–3 L; Orkide Kabı 1,2–1,3 L</td></tr><tr><td>Sukulent ve mini kaktüs</td><td>Kare mini saksı</td><td>Elvan Kaktüs 5,3 × 5,3 × 7 cm, 0,12 L</td></tr><tr><td>Orta boy salon bitkileri</td><td>Mat yüzeyli saksı</td><td>Lüks Saksı 15,5–27 cm çap, 1,7–9 L</td></tr><tr><td>Ficus, lavanta, bodur çalı</td><td>İç ve dış mekân saksısı</td><td>Atlas 27 ve 32 cm çap, 4 ve 7 L</td></tr><tr><td>Büyük yapraklı salon bitkileri</td><td>İçlikli saksı</td><td>Luna 36,5 × 23 × 37 cm, 16 L içlik</td></tr></table><h3>Orkide neden şeffaf saksıda?</h3><p>Orkide kökleri fotosentez yapar; ışık alan kök daha sağlıklı gelişir. Şeffaf gövde sulama zamanını da gösterir: kökler gümüşi griye döndüğünde sulama vaktidir. Orkide toprak yerine bark gibi iri, havadar bir ortamda yetiştirilir.</p><h3>Sukulentlerde mini kare saksı</h3><p>Kare gövdeler yan yana dizildiğinde aralarında boşluk kalmaz; rafta altı ile dokuz saksı ızgara düzeninde bir koleksiyon oluşturur. Küçük hacimde toprak çabuk kurur; bu, fazla suya duyarlı sukulentler için uygundur.</p><h3>Saksı boyu ve değişim</h3><ul><li>Yeni saksı, kök topundan çevresinde birkaç santimetre pay kalacak kadar büyük olmalıdır.</li><li>Kökler drenaj deliğinden çıkıyorsa ya da toprak sulandıktan hemen sonra kuruyorsa bir boy büyük saksıya geçin.</li><li>İçlikli saksıda sulamadan yarım saat sonra dış gövdede biriken suyu boşaltın.</li><li>Mat yüzeyli saksılar güçlü aydınlatmalı ofis ve lobilerde ışığı yansıtmaz, parmak izi daha az belli olur.</li></ul>",
+  "sss": [
+   {
+    "soru": "Orkide saksısı kaç numara olmalı?",
+    "cevap": "Kök kütlesine göre seçilir. Genç orkide 11,5 cm çaplı 1 NO’ya, orta boy bitki 14,3 cm çaplı 2 NO’ya, çok dallı olgun orkide 18 cm çaplı 3 NO’ya uyar. Köklerin saksıya sıkışmadan sığması yeterlidir; gereğinden büyük saksı harcın geç kurumasına yol açar."
+   },
+   {
+    "soru": "Şeffaf orkide saksısı dekoratif bir saksının içine konur mu?",
+    "cevap": "Evet. Şeffaf saksı tek başına kullanılabileceği gibi dekoratif bir dış kabın içine de konabilir. Bu durumda sulamadan sonra dış kapta su birikmediğini kontrol edin."
+   },
+   {
+    "soru": "İç mekân saksısında drenaj deliği şart mı?",
+    "cevap": "Çoğu bitki için evet. Delik fazla suyun çıkmasını sağlar; deliksiz kapta dipte biriken su kökü çürütür. Deliksiz bir dış kap kullanılıyorsa bitki delikli bir iç saksıda ya da içlikte tutulur."
+   },
+   {
+    "soru": "Sukulent için hangi saksı seçilir?",
+    "cevap": "Drenajı olan, bitkinin kök boyuna yakın küçük bir saksı. Elvan Kaktüs Saksı 0,12 litre hacmi ve 7 cm yüksekliğiyle masa üstü sukulent ve mini kaktüs için yapılmıştır; kaktüs toprağı ya da perlit katılmış harçla doldurulur."
+   }
+  ]
+ },
+ "saksi|Vazolar": {
+  "metab": "Vazo Seçimi: Kesme Çiçek, Saksı Kabı ve Zemin Vazosu",
+  "meta": "Kesme çiçek için ağız formuna göre vazo seçimi, saksıyı içine alan dekoratif vazolar ve kuru çiçek için zemin vazosu; ölçüler, hacimler ve buket bakımı.",
+  "h1": "Vazolar",
+  "giris": "Kesme çiçek buketleri, saksılı bitkiyi içine alan dekoratif dış kaplar ve kuru çiçek düzenlemeleri için vazolar. Ağız genişliği ve yükseklik, konacak çiçeğe göre seçilir.",
+  "baslik": "Çiçeğe ve kullanım amacına göre vazo seçimi",
+  "html": "<p>Vazo seçiminde iki ölçü önemlidir: <strong>ağız formu</strong> buketin nasıl açılacağını, <strong>yükseklik</strong> ise sapın ne kadarının destekleneceğini belirler. Genel bir ölçü olarak vazo, çiçek sap boyunun yaklaşık yarısı ile üçte biri arasında yükseklikte seçilir.</p><table><tr><th>Model</th><th>Form</th><th>Ölçü ve hacim</th><th>Uygun düzenleme</th></tr><tr><td>Lale Kesme Çiçek Vazosu</td><td>Yukarı açılan geniş ağız</td><td>27 cm çap, 32 cm, 6 L</td><td>15–20 dallık dolgun buket, şakayık, ayçiçeği</td></tr><tr><td>Silindir 1 NO</td><td>Düz kenar, geniş</td><td>22,5 × 35 cm, 5,5 L</td><td>Karışık buket, ortanca, yeşillikli düzen</td></tr><tr><td>Silindir 2 NO</td><td>Düz kenar, dar ve uzun</td><td>18 × 40 cm, 5,7 L</td><td>Tek tür uzun saplı gül, lilyum, gladyol</td></tr><tr><td>Konik</td><td>Dar taban, geniş üst ağız</td><td>2,7 ve 5 L</td><td>Masa ortası, lale, karanfil, papatya</td></tr><tr><td>Lotus Vazo</td><td>Katmanlı, saksı kabı</td><td>1,8–10,5 L</td><td>8–25 cm çaplı saksıyı içine almak</td></tr><tr><td>Sedef Vazo</td><td>İnce boyunlu zemin vazosu</td><td>61 cm, 10 cm ağız</td><td>Pampas, okaliptüs, kuru çiçek</td></tr></table><h3>Saksı kabı olarak vazo</h3><p>Lotus Vazo’ya bitki doğrudan dikilmez; plastik saksısıyla birlikte içine konur. 1 NO 8–12 cm, 2 NO 14–18 cm, 3 NO 20–25 cm çaplı saksıyı alır. Bitki değiştirmek için yalnız iç saksıyı çıkarmak yeterlidir. Sulamadan sonra dipte biriken suyu boşaltın.</p><h3>Kesme çiçeği uzun dayandırmak</h3><ol><li>Vazoyu her kullanımdan önce yıkayın; kalan bakteri sapların su almasını engeller.</li><li>Sapları keskin bir bıçakla çapraz kesin.</li><li>Su altında kalacak yaprakları temizleyin; suda çürüyen yaprak suyu bozar.</li><li>Suyu iki günde bir değiştirin ve her seferinde sap uçlarını biraz kısaltın.</li><li>Vazoyu doğrudan güneşten, kalorifer ve meyve kâsesinden uzak tutun.</li></ol><p>Plastik gövdeli vazolar düştüğünde kırılmaz; çocuklu ve evcil hayvanlı evlerde cama göre risk azdır.</p>",
+  "sss": [
+   {
+    "soru": "Uzun saplı gül için hangi vazo seçilir?",
+    "cevap": "Sapı destekleyecek yükseklikte ve dar ağızlı bir vazo. 40 cm yüksekliği ve 18 cm çapıyla Silindir 2 NO tek tür uzun saplı çiçeklerde dikey bir düzen kurar; daha dolgun karışık buket için 27 cm ağızlı Lale vazo uygundur."
+   },
+   {
+    "soru": "Geniş ağızlı vazonun farkı nedir?",
+    "cevap": "Dar ağızda saplar sıkışıp yukarı toplanır; yukarı açılan geniş ağızda saplar kendi ağırlığıyla yana yayılır ve buket daha dolgun görünür. Dolgun buket ve yeşillik eklenmiş düzenlemelerde geniş ağız tercih edilir."
+   },
+   {
+    "soru": "Vazoya saksılı bitki konur mu?",
+    "cevap": "Saksı kabı olarak tasarlanan Lotus Vazo’ya konur. Bitki plastik saksısıyla içine yerleştirilir; uygun saksı çapı boya göre 8–12, 14–18 ve 20–25 cm’dir. Kesme çiçek vazoları ise suyla kullanım içindir."
+   }
+  ]
+ },
+ "saksi|Saksı Aksesuarları": {
+  "metab": "Saksı Aksesuarları: Balkon Askısı ve Güvenli Montaj",
+  "meta": "Saksı aksesuarı seçimi: balkon saksısı askı aparatı, tabak ve içlik ne işe yarar, saksıya uyumu nasıl kontrol edilir, korkulukta askı adım adım nasıl kurulur.",
+  "h1": "Saksı Aksesuarları",
+  "giris": "Saksıyı güvenle yerleştirmek, suyu toplamak ve bakımı kolaylaştırmak için kullanılan tamamlayıcı parçalar. Bu bölümde balkon saksısını korkuluğa sabitleyen askı aparatları yer alır.",
+  "baslik": "Saksı aksesuarı neye göre seçilir?",
+  "html": "<p>Saksı aksesuarları saksının kendisi kadar önemlidir: yanlış ölçüdeki bir askı saksıyı tutmaz, küçük bir tabak suyu taşırır. Aksesuar seçilirken önce hangi saksıyla kullanılacağı ve o saksının ölçüsü netleştirilir.</p><table><tr><th>Aksesuar</th><th>Ne işe yarar?</th><th>Seçerken</th></tr><tr><td>Balkon saksısı askısı</td><td>Saksıyı korkuluğa sabitler, devrilmeyi önler</td><td>Saksı modeline ve boyuna uyumu</td></tr><tr><td>Saksı tabağı</td><td>Sulamada süzülen suyu toplar</td><td>Saksı taban ölçüsünden biraz geniş olması</td></tr><tr><td>İçlik (iç kova)</td><td>Bitkiyi dış kaptan ayrı tutar</td><td>Dış kabın ağız ve iç çapı</td></tr><tr><td>Makrome askı</td><td>Saksıyı tavana ya da kirişe asar</td><td>Saksı çapı ve askı dahil toplam yükseklik</td></tr></table><h3>İstanbul Balkon Saksısı Askısı</h3><p>Metal gövdeli bu askı aparatı, İstanbul Balkon Saksısı’nın 2 NO (53,5 cm) ve 3 NO (77,5 cm) boylarıyla kullanılır. Saksıyı korkuluğun dış tarafına konumlandırdığı için balkon zemininde yer kaplamaz, geçiş alanı daralmaz. Vidalama gerektirmez; korkuluğa oturtularak takılır. Başka modeldeki bir saksıyla kullanılmadan önce ölçü uyumu kontrol edilmelidir.</p><h3>Askı kurulumu adım adım</h3><ol><li>Askı aparatını balkon korkuluğuna oturtun.</li><li>Aparatın korkuluğa sağlam ve düz oturduğunu kontrol edin.</li><li>Saksıyı boşken aparatın üzerine yerleştirin.</li><li>Toprağı ve bitkileri saksı yerindeyken ekleyin.</li></ol><h3>Güvenlik notları</h3><ul><li>Saksıyı askısız olarak doğrudan korkuluk üstüne koymak rüzgârda ve temasla düşme riski taşır.</li><li>Islak toprakla dolu 14 litrelik bir saksının ağırlığı yüksektir; dolu saksıyı askıdan kaldırıp taşımayın.</li><li>Rüzgâr alan cephelerde aparatın oturuşunu dönem dönem kontrol edin.</li></ul>",
+  "sss": [
+   {
+    "soru": "İstanbul Balkon Saksısı Askısı hangi saksıya uyar?",
+    "cevap": "İstanbul Balkon Saksısı’nın 2 NO (535 × 190 × 170 mm) ve 3 NO (775 × 190 × 170 mm) boyları için yapılmıştır. Farklı bir saksıda kullanmadan önce saksı genişliğinin aparata uyduğunu kontrol edin."
+   },
+   {
+    "soru": "Balkon saksısı askısı vidalanır mı?",
+    "cevap": "Bu askı vidalama gerektirmez; korkuluğa oturtularak takılır. Takıldıktan sonra sağlam oturduğu kontrol edilir ve saksı boşken yerleştirilir."
+   },
+   {
+    "soru": "Balkon saksısını askısız kullanmak sakıncalı mı?",
+    "cevap": "Korkuluk üstüne serbest bırakılan saksı rüzgârda ya da bir temasla aşağı düşebilir; bu hem bitki hem de alttan geçenler için risklidir. Korkulukta kullanılan saksılar uygun bir askı aparatıyla sabitlenmelidir."
+   }
+  ]
+ },
+ "saksi|Fide Yetiştirme Setleri": {
+  "metab": "Fide Yetiştirme Seti: Fanuslu Mini Sera mı, Hidroponik mi?",
+  "meta": "Fide yetiştirme seti seçimi: topraklı fanuslu mini sera ile topraksız hidroponik set farkı, hangi bitkiye hangisi, ölçüler ve fanusla çimlendirme adımları.",
+  "h1": "Fide Yetiştirme Setleri",
+  "giris": "Tohumu evde çimlendirip fideye ya da yeşilliğe çevirmek için hazırlanmış setler. Toprakla çalışan fanuslu mini seralar ve toprak kullanmadan suda yetiştiren hidroponik setler bu gruptadır.",
+  "baslik": "Topraklı ve topraksız fide setinin farkı",
+  "html": "<p>Fide yetiştirme setleri iki farklı yöntemle çalışır. <strong>Fanuslu mini sera</strong> toprak ya da fide harcıyla çalışır; şeffaf kapak nemi ve sıcaklığı yüksek tutarak çimlenmeyi hızlandırır. <strong>Hidroponik set</strong> ise toprak kullanmaz; kökler besinli suda büyür, bir hava pompası suya oksijen verir.</p><table><tr><th>Özellik</th><th>Serinova Fide Yetiştirme Fanusu</th><th>Dr. Plant Hydropot</th></tr><tr><td>Yöntem</td><td>Toprakta, şeffaf fanus altında</td><td>Topraksız, havalandırmalı suda</td></tr><tr><td>Ölçü</td><td>1 NO 21,5 × 17,5 × 13,5 cm; 2 NO 38 × 25 × 17,5 cm</td><td>25 × 17,5 × 10 cm, 6 göz</td></tr><tr><td>Hacim</td><td>1,4 L ve 4,1 L toprak</td><td>4,4 L su haznesi</td></tr><tr><td>Güç</td><td>Gerekmez</td><td>USB hava pompası</td></tr><tr><td>Ayrıca gerekenler</td><td>Tohum ve fide harcı</td><td>Tohum ya da fide ve hidroponik sıvı besin</td></tr><tr><td>Uygun bitkiler</td><td>Domates, biber, roka, fesleğen, maydanoz fidesi</td><td>Fesleğen, nane, marul ve yapraklı yeşillik</td></tr></table><h3>Hangisini seçmeli?</h3><ul><li>Fideyi sonra saksıya, balkon saksısına ya da bahçeye dikecekseniz fanuslu mini sera uygundur; fide toprakta büyüdüğü için dikim şokunu daha kolay atlatır.</li><li>Yeşilliği setin içinde yetiştirip oradan hasat edecekseniz hidroponik set uygundur; toprak taşımadan mutfak tezgâhında çalışılır.</li><li>Tek tür ve az fide için 1 NO fanus, birkaç türü birlikte çimlendirmek için 2 NO fanus yeterlidir.</li></ul><h3>Fanusla çimlendirme adımları</h3><ol><li>Tabanı nemli fide harcıyla doldurun, bastırmadan düzleyin.</li><li>Tohumları türüne uygun derinlikte ekin; ince tohumları yüzeye serpip hafifçe örtün.</li><li>Fanusu kapatıp aydınlık, doğrudan öğle güneşi almayan bir yere koyun.</li><li>Fanus içinde yoğun damlacık birikirse kapağı kısa süre açarak havalandırın.</li><li>Fideler çıktıktan sonra kapağı her gün biraz daha uzun açık tutarak fideyi dış ortama alıştırın.</li></ol>",
+  "sss": [
+   {
+    "soru": "Fide fanusu ne işe yarar?",
+    "cevap": "Şeffaf kapak altında nem yüksek kalır ve toprak yavaş kurur; bu da çimlenmeyi hızlandırır. Fideler çıktıktan sonra fanus kademeli açılarak bitki dış ortama alıştırılır."
+   },
+   {
+    "soru": "Hidroponik sette toprak gerekir mi?",
+    "cevap": "Gerekmez. Bitkiler süngerde köklenir ve besini sudan alır. Suya hidroponik sıvı besin eklenir; set tohumsuz ve besinsiz gelir."
+   },
+   {
+    "soru": "Fanusta yetiştirilen fide ne zaman saksıya alınır?",
+    "cevap": "Fide birkaç gerçek yaprak çıkarıp kökü toprağı tuttuğunda ve fanus açık halde birkaç gün sorunsuz kaldığında saksıya ya da balkon saksısına şaşırtılabilir."
+   }
+  ]
+ },
+ "ekipman|Bahçe Mobilyası ve Depolama": {
+  "metab": "Bahçe Depolama Sandığı, Çit, Tabure ve Sehpa Seçimi",
+  "meta": "Bahçe depolama sandığı hangi ölçüde seçilir, 140 L ile 320 L ne alır; ahşap desenli bahçe çiti, katlanır tabure ve portatif sehpa bahçe işinde nasıl kullanılır?",
+  "h1": "Bahçe Mobilyası ve Depolama",
+  "giris": "Bahçe, teras ve balkonda alet ile eşyayı toplu tutmak, çiçeklik sınırını belirlemek ve bahçe işini rahat yapmak için depolama sandıkları, bahçe çitleri, katlanır tabure ve sehpalar.",
+  "baslik": "Bahçede depolama ve düzen için doğru ölçü",
+  "html": "<p>Dış mekânda kullanılan mobilya ve depolama ürünlerinde önce <strong>ölçü</strong>, sonra <strong>malzeme</strong> değerlendirilir. Güneş, yağmur ve nem altında kalacak eşyada UV dayanımı ve paslanmayan bir gövde ürünün ömrünü belirler.</p><h3>Depolama sandığı: 140 L mi, 320 L mi?</h3><table><tr><th>Özellik</th><th>140 L sandık</th><th>320 L sandık</th></tr><tr><td>Dış ölçü</td><td>61,5 × 46 × 55,5 cm</td><td>117 × 51 × 54 cm</td></tr><tr><td>Uygun yer</td><td>Balkon, küçük teras</td><td>Bahçe, geniş teras, garaj</td></tr><tr><td>Ne sığar?</td><td>Hortum, eldiven, el aletleri, gübre ve tohum paketleri</td><td>Katlanmamış minderler, şezlong kılıfı, uzun saplı tırmık ve kürek</td></tr></table><p>İki sandık da kapaklıdır, yağmura karşı içeriği korur ve kulp yapısına asma kilit takılabilir. Uzun saplı aletleri yatay saklamak gerekiyorsa 117 cm uzunluktaki 320 L boy seçilir. Gübre ve ilaç gibi ürünleri çocukların ulaşamayacağı biçimde kilitli saklamak güvenlik açısından önemlidir.</p><h3>Bahçe çiti ile sınır belirleme</h3><p>İstanbul Bahçe Çiti, ahşap desenli plastik panellerden oluşan 4’lü bir settir. Toprağa saplanarak kurulur, alet gerekmez. Panel ölçüsüne göre kullanım:</p><ul><li><strong>55 × 34 cm:</strong> geniş çiçeklik sınırı ve yol kenarı.</li><li><strong>40 × 59 cm:</strong> yüksek sınır, sebze yatağı çevresi, evcil hayvanı caydırma.</li><li><strong>31,5 × 23,5 cm:</strong> çim ile çiçeklik arasında alçak ayrım.</li></ul><p>Plastik panel, toprakla temas eden noktada çürümez ve vernik bakımı istemez; sezon sonunda sökülüp saklanabilir.</p><h3>Tabure ve sehpa</h3><p>Dikim, ot temizliği ve budama gibi uzun süre çömelmeyi gerektiren işlerde katlanır portatif tabure diz ve bel yükünü azaltır. Portatif sehpa saksı değişiminde çalışma tezgâhı, balkonda ise saksı sehpası olarak kullanılır; bitkiyi yerden kaldırmak zemindeki nem ve soğuktan korur.</p>",
+  "sss": [
+   {
+    "soru": "Bahçe depolama sandığına neler konur?",
+    "cevap": "Hortum, el aletleri, eldiven, gübre ve tohum paketleri, minder ve şezlong kılıfları, mangal ve kamp ekipmanı. Kapaklı yapı eşyayı yağmur ve tozdan korur; asma kilit takılabildiği için ortak alanlarda da kullanılır."
+   },
+   {
+    "soru": "Balkona hangi depolama sandığı sığar?",
+    "cevap": "61,5 × 46 × 55,5 cm dış ölçülü 140 litrelik sandık balkon ve küçük teraslar için uygundur. Yerleştirmeden önce kapağın tam açılabileceği yüksekliği ve kapı önündeki geçiş payını ölçün."
+   },
+   {
+    "soru": "Plastik bahçe çiti nasıl kurulur?",
+    "cevap": "Paneller alet kullanmadan toprağa saplanır. Toprak sertse önce sulayarak yumuşatmak saplamayı kolaylaştırır. Sezon sonunda sökülüp kuru bir yerde saklanabilir."
+   }
+  ]
  }
 }
