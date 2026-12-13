@@ -18,6 +18,7 @@ import { sepetSiparis, kartBekleyen } from './sepet-terk.js';
 import { teklifIndirimi, teklifSatis } from './capraz.js';
 import { kampanyaHesapla, kampanyaKuponu, kampanyaKullan } from './kampanya.js';
 import { guvenliMetin } from './temizlik.js';
+import { tsMusteri, TS_HATA } from './oturum.js';
 import { siparisNo, ipAgi, siparisKilidi } from './canli.js';
 import { siparisiUyeyeBagla, aboneKaydet, uyeOturum } from './uye-api.js';
 import { indirimHesapla, indirimAyir, indirimGeriAl, teslimSonrasi, musteriSiparisEkle, puanGeriAl, kazanilacakPuan } from './cuzdan.js';
@@ -333,6 +334,7 @@ export async function iletisimKaydet(req, env, j, ctx) {
   if (m.tel.replace(/\D/g, '').length < 10) return j({ hata: 'Telefon numaranızı yazın.' }, 422);
   if (m.mesaj.length < 5) return j({ hata: 'Mesajınızı yazın.' }, 422);
   if (v.onay !== true) return j({ hata: 'Devam etmek için onay kutusunu işaretleyin.' }, 422);
+  if (!(await tsMusteri(env, req))) return j({ hata: TS_HATA, ts: true }, 403);
   const ip = ipAgi(req), sk = 'mesaj-ip:' + ip, n = +(await env.SIPARIS.get(sk)) || 0;
   if (n >= 5) return j({ hata: 'Çok fazla mesaj gönderildi; biraz sonra tekrar deneyin.' }, 429);
   await env.SIPARIS.put(sk, String(n + 1), { expirationTtl: 3600 });

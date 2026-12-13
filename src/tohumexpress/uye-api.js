@@ -9,6 +9,7 @@ import { ipAgi } from './canli.js';
 import { yorumOdulu, uyeCuzdan } from './cuzdan.js';
 import { odemeAnahtari, esitMi } from './pos.js';
 import { smsGonder, smsAyar } from './sms.js';
+import { tsMusteri, TS_HATA } from './oturum.js';
 
 const CEREZ = 'te_uye', SURE = 30 * 86400, ITER = 100000;
 const EPOSTA = /^[^\s@<>"'`,;()]+@[^\s@<>"'`,;()]+\.[a-zA-Z]{2,}$/;
@@ -101,6 +102,11 @@ async function onDogrulamaTelKaldir(env, u) {
   const t = normT(u.tel); if (t && (await env.SIPARIS.get('uye-tel:' + t)) === u.eposta) await env.SIPARIS.delete('uye-tel:' + t);
   u.tel_dogrulandi = false; delete u.sifresiz; u.surum = (u.surum || 1) + 1;
 }
+// Ödeme sonrası "Hesabımı oluştur": bu tarayıcıya imzalı izi verilmiş sipariş (gerçek bir sipariş gerektirir; robot doğrulaması aranmaz)
+async function sipIzli(req, env, no) {
+  try { const iz = String((req.headers.get('cookie') || '').match(/(?:^|;\s*)te_sip=([^;]+)/)?.[1] || '').split(','); for (const x of iz.slice(-5)) { const [n, t] = x.split('.'); if (String(n) === String(no) && /^\d+$/.test(n) && esitMi(t, await odemeAnahtari(env, +n))) return true; } } catch (e) {}
+  return false;
+}
 export async function uyeApi(req, env, p, j) {
   if (!p.startsWith('/api/uye/')) return null;
   if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
@@ -137,6 +143,7 @@ export async function uyeApi(req, env, p, j) {
     const tel = normT(v.tel), amac = v.amac === 'kayit' ? 'kayit' : 'giris';
     if (!/^5\d{9}$/.test(tel)) return j({ hata: 'Cep telefonu numaranızı 5XX XXX XX XX biçiminde yazın.' }, 422);
     if (!(await smsAcik(env))) return j({ hata: 'SMS ile giriş şu an kullanılamıyor; e-postayla devam edin.' }, 503);
+    if (!(await tsMusteri(env, req))) return j({ hata: TS_HATA, ts: true }, 403);
     if (!(await sinir(env, req, 'uye-otp', 8))) return j({ hata: 'Kısa sürede çok fazla kod istendi; biraz sonra tekrar deneyin.' }, 429);
     const var_ = await telUye(env, tel);
     if (amac === 'giris' && !var_) return j({ hata: 'Bu numarayla doğrulanmış bir üyelik yok. Üye olun ya da e-postayla giriş yapın.', yok: true }, 404);
@@ -156,6 +163,7 @@ export async function uyeApi(req, env, p, j) {
   }
   if (yol === 'kayit' && req.method === 'POST') {
     const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
+    if (!(v.siparis_no && (await sipIzli(req, env, v.siparis_no))) && !(await tsMusteri(env, req))) return j({ hata: TS_HATA, ts: true }, 403);
     const jt = /^[0-9a-f]{36}$/.test(String(v.tel_jeton || '')) ? await env.SIPARIS.get('otp-ok:' + v.tel_jeton) : null; if (v.tel_jeton && !jt) return j({ hata: 'Telefon doğrulamasının süresi doldu; kodu yeniden isteyin.' }, 422);
     const e = normE(v.eposta), ad = metin(v.ad, 120), tel = jt || metin(v.tel, 20).replace(/[^\d+]/g, ''), sifre = jt && !v.sifre ? hex(crypto.getRandomValues(new Uint8Array(24))) : String(v.sifre || '');
     if (ad.length < 3) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422);
@@ -180,6 +188,7 @@ export async function uyeApi(req, env, p, j) {
   }
   if (yol === 'giris' && req.method === 'POST') {
     const v = await oku(); if (!v) return j({ hata: 'biçim' }, 400);
+    if (!(await tsMusteri(env, req))) return j({ hata: TS_HATA, ts: true }, 403);
     const e = normE(v.eposta);
     if (!(await sinir(env, req, 'uye-giris', 20, 900))) return j({ hata: 'Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.' }, 429);
     const u = EPOSTA.test(e) ? await env.SIPARIS.get('uye:' + e, 'json') : null;
@@ -192,6 +201,7 @@ export async function uyeApi(req, env, p, j) {
   if (yol === 'cikis' && req.method === 'POST') return jc({ ok: true }, 200, cikisCerezi);
   if (yol === 'sifre-unuttum' && req.method === 'POST') {
     const v = await oku(); const e = normE(v && v.eposta);
+    if (!(await tsMusteri(env, req))) return j({ hata: TS_HATA, ts: true }, 403);
     if (!(await sinir(env, req, 'uye-sifre', 5))) return j({ hata: 'Çok fazla istek; biraz sonra tekrar deneyin.' }, 429);
     const u = EPOSTA.test(e) ? await env.SIPARIS.get('uye:' + e, 'json') : null;
     if (u) { const t = hex(crypto.getRandomValues(new Uint8Array(24))); await env.SIPARIS.put('uye-sifirla:' + t, e, { expirationTtl: 3600 }); await epostaOlay(env, 'sifre', { ad: u.ad, eposta: u.eposta, baglanti: 'https://tohumexpress.com/giris?sifirla=' + t }); }

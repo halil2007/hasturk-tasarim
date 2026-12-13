@@ -7,7 +7,7 @@ import { urunDisa } from './katalog-api.js';
 import { fiyatTeklifPublic, fiyatTeklifPanel } from './fiyat-teklif.js';
 import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe, iletisimKaydet, mesajApi, odenmeyenKartIptal, odenmemisKart } from './siparis-api.js';
 import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
-import { adminIstek, oturumVar, paneldenApi, guvenlikApi } from './oturum.js';
+import { adminIstek, oturumVar, paneldenApi, guvenlikApi, tsSiteAnahtar, TS_JS } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi, epostaIzIstek } from './eposta.js';
 import { smsApi, smsBekleyenTest } from './sms.js';
@@ -225,6 +225,7 @@ function basliklar(r, req) {
   else if (html && /^\/(odeme|tahsilat)\/donus\//.test(yol)) { h.set('Content-Security-Policy', CSP_SITE.replace("frame-ancestors 'self'", "frame-ancestors 'self' " + CERCEVE_KAYNAKLARI.join(' '))); h.delete('X-Frame-Options'); } // yeni sağlayıcının çerçevesinden dönüş
   else if (html && yol.startsWith('/odeme/3d/') && h.has('Content-Security-Policy')) { h.set('X-Frame-Options', 'DENY'); } // yeni sağlayıcının 3D sayfası kendi sıkı CSP'siyle gelir (odeme/akis.js)
   else if (html) { h.set('Content-Security-Policy', CSP_SITE); if (!h.has('X-Frame-Options')) h.set('X-Frame-Options', 'SAMEORIGIN'); }
+  if (html && y.status === 200 && !/^\/(yonetim|odeme|tahsil|tahsilat|ode)(\/|$)/.test(yol) && typeof HTMLRewriter !== 'undefined') return new HTMLRewriter().on('body', { element(e) { e.append('<script src="/te-ts.js" defer></script>', { html: true }); } }).transform(y); // müşteri formlarında robot doğrulaması
   return y;
 }
 
@@ -373,6 +374,8 @@ async function isle(req, env, ctx) {
     if (p === '/api/canli') { if (/[?&](tl|tema-onizle)=/.test(req.headers.get('referer') || '')) return new Response(null, { status: 204 }); return canliOlay(req, env); } // panel önizlemeleri canlı ziyaretçi sayılmaz
     if (p === '/api/stok-bildirim') return stokBildirim(req, env, json, BASE);
     if (p === '/api/iletisim') return iletisimKaydet(req, env, json, ctx);
+    if (p === '/api/ts' && req.method === 'GET') return new Response(JSON.stringify({ sitekey: await tsSiteAnahtar(env) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }); // müşteri formları: Turnstile site anahtarı (gizli anahtar hiç verilmez)
+    if (p === '/te-ts.js') return new Response(TS_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
     if (p === '/api/talep') { const V = (await aktifTema(env)) === 'platform' ? plVeri(F) : null; // Kiralama ve teklif uygulaması (kapalıyken 404): platform temasında makine listesi, diğer temalarda katalog ürünü
       return talepKaydet(req, env, json, ctx, { makineBul: async (s) => { if (V) return V.S[s] ? { ad: V.S[s].ad, kat: (V.KS[V.S[s].kat] || {}).ad || '' } : null; const u = urunDisa(s, BASE, await katalogOku(env)); return u && u.active ? { ad: u.name, kat: u.category || '' } : null; },
         grupBul: (s) => (V && V.KS[s] && V.KS[s].ad) || null }); }

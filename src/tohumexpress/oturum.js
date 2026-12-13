@@ -51,6 +51,31 @@ async function tsDogrula(ts, req, token) {
   if (!token) return false;
   { const d = await tsSor(ts.secret, req, token); if (!d) return null; if (d.success === true) return true; return (d['error-codes'] || []).some((c) => /secret/.test(c)) ? null : false; }
 }
+// Müşteri formları (üye girişi, kayıt, şifre sıfırlama, SMS kodu, iletişim): aynı panel anahtarlarıyla.
+// Jeton "X-Turnstile" başlığıyla gelir (sitedeki /te-ts.js ekler). Turnstile kapalıysa ya da Cloudflare'e ulaşılamazsa geçer.
+export async function tsMusteri(env, req) {
+  const ts = await tsAyar(env); if (!ts) return true;
+  return (await tsDogrula(ts, req, req.headers.get('x-turnstile'))) !== false;
+}
+export async function tsSiteAnahtar(env) { const ts = await tsAyar(env); return ts ? ts.sitekey : ''; }
+export const TS_HATA = 'Robot doğrulaması tamamlanmadı. Sayfayı yenileyip yeniden deneyin.';
+export const TS_JS = `/* Tohum Express: müşteri formlarında Cloudflare Turnstile */
+(function(){if(window.teTsK)return;window.teTsK=1;
+var Y=/^\\/api\\/(uye\\/(giris|kayit|sifre-unuttum|sms-kod)|iletisim)$/,sk=null,yuk=null,al_=null,hz=null,hzT=0,kutu=null,wid=null;
+function anahtar(){return sk!==null?Promise.resolve(sk):of.call(window,'/api/ts',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){return sk=(d&&d.sitekey)||''})['catch'](function(){return ''})}
+function api(){return yuk||(yuk=new Promise(function(res){if(window.turnstile)return res(true);window.teTsY=function(){res(true)};var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=teTsY';s.async=true;s.onerror=function(){yuk=null;res(false)};document.head.appendChild(s)}))}
+function al(f){if(al_)return al_;al_=anahtar().then(function(k){if(!k)return '';return api().then(function(ok){if(!ok)return '';return new Promise(function(res){
+if(!kutu){kutu=document.createElement('div');kutu.className='te-ts';kutu.style.cssText='margin:10px 0 0;max-width:100%;overflow:hidden'}
+if(f){if(kutu.parentNode!==f)f.appendChild(kutu)}else if(!kutu.parentNode)document.body.appendChild(kutu);
+if(wid!==null){try{turnstile.remove(wid)}catch(e){}wid=null}
+var b=0,son=function(t){if(b)return;b=1;res(t||'')};
+try{wid=turnstile.render(kutu,{sitekey:k,appearance:'interaction-only',language:'tr',callback:son,'error-callback':function(){son('')},'timeout-callback':function(){son('')}})}catch(e){son('')}
+setTimeout(function(){son('')},60000)})})}).then(function(t){al_=null;return t});return al_}
+function form(){var a=document.activeElement;return a&&a.closest?a.closest('form'):null}
+function jeton(){if(hz&&Date.now()-hzT<240000){var t=hz;hz=null;return Promise.resolve(t)}hz=null;return al(form())}
+document.addEventListener('focusin',function(e){var f=e.target&&e.target.closest&&e.target.closest('form');if(!f||hz||al_||!f.querySelector('input[type=email],input[type=password],input[type=tel],textarea'))return;al(f).then(function(t){if(t){hz=t;hzT=Date.now()}})});
+var of=window.fetch;window.fetch=function(u,o){try{var p=new URL(typeof u==='string'?u:(u&&u.url)||String(u),location.href),m=String((o&&o.method)||(u&&u.method)||'GET').toUpperCase();
+if(p.origin===location.origin&&m==='POST'&&Y.test(p.pathname)){var a=arguments;return jeton().then(function(t){var x={};for(var k in (o||{}))x[k]=o[k];var h=new Headers((o&&o.headers)||{});if(t)h.set('X-Turnstile',t);x.headers=h;return of.call(window,u,x)})}}catch(e){}return of.apply(window,arguments)}})();`;
 const IK = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const sayfa = (hata = '', sk = '') => `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Yönetim paneli girişi | Tohum Express</title><link rel="icon" href="/favicon.ico?v=2">${sk ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}
