@@ -201,7 +201,7 @@ function ciz() {
   const akt = [...['alt', 'kul', 'ic', 'amb', 'marka'].flatMap((k) => [...F[k]].map((v) => [k, v, v])), ...[...F.pr].map((v) => ['pr', v, aralikAd(v)]), ...(F.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(F.stok ? [['stok', '', 'Stoktakiler']] : []), ...(F.min !== '' || F.max !== '' ? [['fiyat', '', `${F.min || 0}–${F.max || '∞'} ₺`]] : [])];
   $('#actF').innerHTML = akt.map(([k, v, l]) => `<button data-rk="${k}" data-rv="${esc(v)}">${esc(l)}</button>`).join('') + (akt.length ? '<button class="clr" data-rk="hepsi">Tümünü temizle</button>' : '');
   $('#nRes').textContent = L.length + ' ürün'; $('#fCnt').textContent = akt.length ? '(' + akt.length + ')' : ''; $('#fApply').textContent = L.length + ' ürünü göster';
-  $('#subs').innerHTML = `<button class="${F.alt.size ? '' : 'on'}" data-sub=""><img src="tohumexpress-foto/kat-toprak.webp" alt="" style="object-fit:cover;padding:0"><span>Tümü<small>${SL.length} ürün</small></span></button>` + Object.entries(IMG_ALT).map(([a, s]) => `<button class="${F.alt.has(a) ? 'on' : ''}" data-sub="${esc(a)}"><img src="${CDN + URUN[s][5]}" alt=""><span>${a}<small>${say((x) => PA[x].alt === a)} ürün</small></span></button>`).join('');
+  $('#subs').innerHTML = `<button class="${F.alt.size ? '' : 'on'}" data-sub=""><img src="tohumexpress-foto/kat-toprak2.webp" alt="" style="object-fit:cover;padding:0"><span>Tümü<small>${SL.length} ürün</small></span></button>` + Object.entries(IMG_ALT).map(([a, s]) => `<button class="${F.alt.has(a) ? 'on' : ''}" data-sub="${esc(a)}"><img src="${CDN + URUN[s][5]}" alt=""><span>${a}<small>${say((x) => PA[x].alt === a)} ürün</small></span></button>`).join('');
   fCiz();
 }
 document.addEventListener('change', (e) => { const t = e.target;

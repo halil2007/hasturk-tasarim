@@ -729,7 +729,7 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
    <a href="tohumexpress-kategori.html?k=fide"><img src="tohumexpress-foto/kat-fide.webp" alt="" loading="lazy">Fideler</a>
    <details class="ac"><summary><img src="tohumexpress-foto/kat-sebze.webp" alt="" loading="lazy">Tohumlar</summary><div class="alt">
     <a href="tohumexpress-kategori.html?k=sebze">Sebze Tohumları</a><a href="tohumexpress-kategori.html?k=ata">Ata Tohumları</a><a href="tohumexpress-kategori.html?k=aroma">Aromatik &amp; Yeşillik</a><a href="tohumexpress-kategori.html?k=cicek">Çiçek Tohumları</a><a href="tohumexpress-kategori.html?k=cim">Çim &amp; Yonca</a><a href="tohumexpress-kategori.html?k=meyve">Meyve Tohumu</a><a href="tohumexpress-kategori.html?k=set">Aylık Tohum Setleri</a></div></details>
-   <a href="tohumexpress-kategori.html?k=toprak"><img src="tohumexpress-foto/kat-toprak.webp" alt="" loading="lazy">Topraklar</a>
+   <a href="tohumexpress-kategori.html?k=toprak"><img src="tohumexpress-foto/kat-toprak2.webp" alt="" loading="lazy">Topraklar</a>
    <a href="tohumexpress-kategori.html?k=gubre"><img src="https://cdn.myikas.com/images/dcff75f6-d4ea-4a7a-8726-d44f86a1aac5/e77f2724-82e7-4ced-b71e-bf76ce94ff1f/image_540.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff">Gübreler</a>
    <details class="ac"><summary><img src="tohumexpress-foto/kat-yatak.webp" alt="" loading="lazy">Saksı &amp; Bahçe Yatağı</summary><div class="alt"><a href="tohumexpress-kategori.html?k=yatak">Bahçe Yatakları ve Kuleleri</a><a href="tohumexpress-kategori.html?k=saksi">Saksılar</a></div></details>
   </div>
@@ -1424,7 +1424,7 @@ function ciz() {
   const akt = [...['alt', 'kul', 'ic', 'amb', 'marka'].flatMap((k) => [...F[k]].map((v) => [k, v, v])), ...[...F.pr].map((v) => ['pr', v, aralikAd(v)]), ...(F.puan ? [['puan', '', '4,5 ★ ve üzeri']] : []), ...(F.stok ? [['stok', '', 'Stoktakiler']] : []), ...(F.min !== '' || F.max !== '' ? [['fiyat', '', `${F.min || 0}–${F.max || '∞'} ₺`]] : [])];
   $('#actF').innerHTML = akt.map(([k, v, l]) => `<button data-rk="${k}" data-rv="${esc(v)}">${esc(l)}</button>`).join('') + (akt.length ? '<button class="clr" data-rk="hepsi">Tümünü temizle</button>' : '');
   $('#nRes').textContent = L.length + ' ürün'; $('#fCnt').textContent = akt.length ? '(' + akt.length + ')' : ''; $('#fApply').textContent = L.length + ' ürünü göster';
-  $('#subs').innerHTML = `<button class="${F.alt.size ? '' : 'on'}" data-sub=""><img src="tohumexpress-foto/kat-toprak.webp" alt="" style="object-fit:cover;padding:0"><span>Tümü<small>${SL.length} ürün</small></span></button>` + Object.entries(IMG_ALT).map(([a, s]) => `<button class="${F.alt.has(a) ? 'on' : ''}" data-sub="${esc(a)}"><img src="${IMG(URUN[s][5])}" alt=""><span>${a}<small>${say((x) => PA[x].alt === a)} ürün</small></span></button>`).join('');
+  $('#subs').innerHTML = `<button class="${F.alt.size ? '' : 'on'}" data-sub=""><img src="tohumexpress-foto/kat-toprak2.webp" alt="" style="object-fit:cover;padding:0"><span>Tümü<small>${SL.length} ürün</small></span></button>` + Object.entries(IMG_ALT).map(([a, s]) => `<button class="${F.alt.has(a) ? 'on' : ''}" data-sub="${esc(a)}"><img src="${IMG(URUN[s][5])}" alt=""><span>${a}<small>${say((x) => PA[x].alt === a)} ürün</small></span></button>`).join('');
   fCiz();
 }
 document.addEventListener('change', (e) => { const t = e.target;

@@ -150,7 +150,7 @@ def hizli_sayfa(h):
         k = '/tohumexpress-foto/' + yol + '-480.webp'
         return t.replace(m.group(1), f'{m.group(1)} srcset="{k} 480w, /tohumexpress-foto/{yol}.webp 960w" sizes="(max-width: 700px) 60vw, 480px"', 1)
     h = re.sub(r'(src="/?tohumexpress-foto/((?:hero|kat|blog)-[a-z0-9-]+)\.webp")[^>]*>', img, h)
-    h = h.replace('<img loading="lazy" src="tohumexpress-foto/kat-${k}.webp"', '<img loading="lazy" src="tohumexpress-foto/kat-${k}.webp" srcset="/tohumexpress-foto/kat-${k}-480.webp 480w, /tohumexpress-foto/kat-${k}.webp 960w" sizes="(max-width: 700px) 50vw, 300px"')
+    h = h.replace('<img loading="lazy" src="tohumexpress-foto/kat-${k === \'toprak\' ? \'toprak2\' : k}.webp"', '<img loading="lazy" src="tohumexpress-foto/kat-${k === \'toprak\' ? \'toprak2\' : k}.webp" srcset="/tohumexpress-foto/kat-${k === \'toprak\' ? \'toprak2\' : k}-480.webp 480w, /tohumexpress-foto/kat-${k === \'toprak\' ? \'toprak2\' : k}.webp 960w" sizes="(max-width: 700px) 50vw, 300px"')
     h = h.replace('<img src="tohumexpress-foto/hero-tohum.webp"', '<img fetchpriority="high" src="tohumexpress-foto/hero-tohum.webp"', 1)
     # Kategori: ürün ızgarası betikle dolana kadar yer ayrılır (alttaki metin kaymasın)
     if '<section class="katbilgi"' in h:

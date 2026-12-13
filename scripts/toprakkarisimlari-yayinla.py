@@ -103,7 +103,7 @@ HERO = '''  <section class="hero">
         </div>
       </div>
       <div class="trip">
-        <figure><img src="tohumexpress-foto/kat-toprak.webp" alt="Perlit taneli, gevşek yapılı toprak karışımı"><figcaption><b>Toprak</b>Bitkiye uygun karışım</figcaption></figure>
+        <figure><img src="tohumexpress-foto/kat-toprak2.webp" alt="Perlit taneli, gevşek yapılı toprak karışımı"><figcaption><b>Toprak</b>Bitkiye uygun karışım</figcaption></figure>
         <figure><img src="tohumexpress-foto/blog-viyolde-fide-yetistirme.webp" alt="Viyolde fide toprağında çimlenmiş fideler"><figcaption><b>Fide</b>İnce yapılı fide toprağında</figcaption></figure>
         <figure><img src="tohumexpress-foto/blog-balkonda-yukseltilmis-sebze-yatagi-kurulumu.webp" alt="Balkonda yükseltilmiş yatakta yetişen domatesler"><figcaption><b>Hasat</b>Doğru toprakta yetişen sebze</figcaption></figure>
         <div class="chip"><span class="dot" id="chipAy">Kas</span><div><b>Bu ay ekilenler</b><small id="chipList">bezelye, havuç, turp</small></div></div>
@@ -217,8 +217,8 @@ def dosyalar():
     logo = webp(dosya('logo')) if dosya('logo') else open(os.path.join(V, 'logo-gecici.webp'), 'rb').read()
     if dosya('toprak'):  # kullanıcının verdiği toprak fotoğrafı: ana sayfa tanıtımı ve Toprak kategori kutusu
         foto = webp(dosya('toprak'), 1200)
-        out['/tohumexpress-foto/kat-toprak.webp'] = [TE.TUR['.webp'], 1, base64.b64encode(foto).decode()]
-        out['/tohumexpress-foto/kat-toprak-480.webp'] = [TE.TUR['.webp'], 1, base64.b64encode(webp(dosya('toprak'), 480)).decode()]
+        out['/tohumexpress-foto/kat-toprak2.webp'] = [TE.TUR['.webp'], 1, base64.b64encode(foto).decode()]
+        out['/tohumexpress-foto/kat-toprak2-480.webp'] = [TE.TUR['.webp'], 1, base64.b64encode(webp(dosya('toprak'), 480)).decode()]
     out[LOGO] = [TE.TUR['.webp'], 1, base64.b64encode(logo).decode()]
     out['/tohumexpress-foto/te-logo-menu.webp'] = [TE.TUR['.webp'], 1, base64.b64encode(logo).decode()]
     return out
