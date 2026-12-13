@@ -75,6 +75,55 @@ for s, C in YENI.items():
 open(yol, 'w', encoding='utf-8').write(json.dumps(Y, ensure_ascii=False, separators=(',', ':')))
 print('yeni-urunler-site.json:', len(YENI), 'satır')
 
+if '--kv-secenek' in sys.argv:
+    # Yayındaki Serinova ürünlerinde seçenek listesi kaynaktan eksik çekildiyse (tek gruplu ürünler) yalnız seçenek alanları güncellenir;
+    # ad, açıklama, kategori ve panelde yapılmış diğer düzenlemeler korunur.
+    for i in range(120):
+        try: os.mkdir(KILIT); break
+        except FileExistsError: print('kilit dolu, bekleniyor…'); time.sleep(15)
+    else: sys.exit('kilit alınamadı: ' + KILIT)
+    try:
+        ham = E.istek('GET', '/values/katalog'); K = json.loads(ham)
+        YD = 'katalog-yedek-serinova-secenek'
+        E.istek('PUT', '/values/' + YD, ham)
+        for i in range(8):
+            try:
+                if json.loads(E.istek('GET', '/values/' + YD)) == K: break
+            except urllib.error.HTTPError as h:
+                if h.code != 404: raise
+            time.sleep(10)
+        else: sys.exit('yedek doğrulanamadı; katalog yazılmadı')
+        DEG = [s for s, C in YENI.items() if isinstance(K.get(s), dict) and K[s].get('urun_id') == C['urun_id'] and C.get('secenekler')
+               and [x['deger'] for x in K[s].get('secenekler') or []] != [x['deger'] for x in C['secenekler']]]
+        print('seçenekleri değişecek:', DEG)
+        if not DEG: sys.exit('değişecek ürün yok')
+        kod = set()
+        for s2, c in K.items():
+            if s2 in DEG or not isinstance(c, dict): continue
+            for x in [c] + (c.get('secenekler') or []):
+                for k in ('sku', 'barkod'):
+                    if x.get(k): kod.add(str(x[k]).upper())
+        cak = [x.get(k) for s in DEG for x in YENI[s]['secenekler'] for k in ('sku', 'barkod') if x.get(k) and str(x[k]).upper() in kod]
+        if cak: sys.exit('SKU/barkod çakışması: ' + ', '.join(cak))
+        simdi = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+        K2 = json.loads(json.dumps(K))
+        for s in DEG:
+            C = YENI[s]
+            for k in ('secenekler', 'secenekTip', 'fiyat', 'stok', 'sku', 'barkod'):
+                if k in C: K2[s][k] = C[k]
+                else: K2[s].pop(k, None)
+            K2[s]['guncelleme'] = simdi
+        assert all(K2[k] == K[k] for k in K if k not in DEG) and set(K2) == set(K), 'diğer ürünler değişti'
+        E.istek('PUT', '/values/katalog', json.dumps(K2, ensure_ascii=False).encode())
+        for i in range(8):
+            G = json.loads(E.istek('GET', '/values/katalog'))
+            if G == K2: break
+            time.sleep(10)
+        assert G == K2, 'okunan katalog yazılanla aynı değil'
+        print('KV seçenekler güncellendi:', len(DEG), 'ürün')
+    finally:
+        os.rmdir(KILIT); print('kilit kaldırıldı')
+
 if '--kv' in sys.argv:
     for i in range(120):   # kilit: mkdir atomiktir; varsa başka iş yazıyordur
         try: os.mkdir(KILIT); break
