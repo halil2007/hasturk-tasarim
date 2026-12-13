@@ -92,7 +92,7 @@ async function soruPublic(req, env, j, url, K) {
   if (A.bildir && A.ozellik.bildir !== false) try { await epostaOlay(env, 'soru_yeni', q); } catch (e) {}
   if (A.ozellik.sms_bildir !== false && (A.bildir_tel || []).length) { // mağaza personeline: yeni soru var, panele gir
     const sa = await smsAyar(env), ad = q.urun_ad.length > 70 ? q.urun_ad.slice(0, 67) + '…' : q.urun_ad;
-    for (const n of A.bildir_tel.slice(0, 5)) try { await smsGonder(env, n, `Tohum Express: Yeni ürün sorusu geldi. Ürün: ${ad}. Yanıtlamak için: ${SITE}/yonetim#soru-cevap`, 'soru_yeni', sa, '0', 30); } catch (e) {} }
+    for (const n of A.bildir_tel.slice(0, 5)) try { await smsGonder(env, n, `Tohum Express: Yeni ürün sorusu geldi. Ürün: ${ad}. Yanıtlamak için: ${SITE}/yonetim#soru-cevap`, 'soru_yeni', sa, '0', Infinity); } catch (e) {} }
   return j({ ok: true });
 }
 // Hesabım › Sorularım (üyenin e-postasıyla sorduğu sorular)
@@ -142,7 +142,7 @@ async function soruPanel(req, env, p, j) {
   if (gonder && q.eposta && AY.ozellik.eposta_yanit !== false) { try { await epostaOlay(env, 'soru_cevap', { ...q, eposta: q.eposta }); B.push('eposta'); } catch (e) {} }
   if (gonder && q.tel && AY.ozellik.sms_yanit !== false) { // müşteri e-postasına bakmayabilir: yanıtı SMS ile de bildir (müşterinin kendi sorusuna bilgilendirme)
     const ad = q.urun_ad.length > 60 ? q.urun_ad.slice(0, 57) + '…' : q.urun_ad, c = q.cevap.replace(/\s+/g, ' ').trim(), ck = c.length > 220 ? c.slice(0, 217) + '…' : c;
-    const r = await smsGonder(env, q.tel, `Tohum Express: "${ad}" hakkındaki sorunuz yanıtlandı: ${ck} Ürün sayfası: ${SITE}/${q.slug}`, 'soru_cevap');
+    const r = await smsGonder(env, q.tel, `Tohum Express: "${ad}" hakkındaki sorunuz yanıtlandı: ${ck} Ürün sayfası: ${SITE}/${q.slug}`, 'soru_cevap', null, '0', Infinity);
     if (r && r.ok) B.push('sms'); else hataSms.push((r && r.hata) || 'SMS gönderilemedi'); }
   return j({ data: { ...q, bildirim: B.length ? B.join('+') : null, sms_hata: hataSms[0] || null } });
 }

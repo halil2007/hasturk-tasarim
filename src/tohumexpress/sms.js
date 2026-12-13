@@ -38,7 +38,7 @@ export async function smsGonder(env, no, metin, tur = 'genel', a = null, iys = '
   if (!hazir(a)) return { ok: false, hata: 'SMS ayarı yapılmamış' };
   if (!n) { await gunluge(env, { tur, no: '', ok: false, hata: 'Geçersiz numara' }); return { ok: false, hata: 'Geçersiz cep telefonu numarası' }; }
   if (!m) return { ok: false, hata: 'Mesaj boş' };
-  if (tur !== 'test') { // aynı numaraya günde en çok 6 SMS (sahte siparişle SMS kredisinin harcanmasına karşı)
+  if (tur !== 'test' && Number.isFinite(sinir)) { // aynı numaraya günde en çok 6 SMS (sahte siparişle SMS kredisinin harcanmasına karşı)
     const gk = 'sms-tel:' + n + ':' + new Date().toISOString().slice(0, 10), say = +(await env.SIPARIS.get(gk)) || 0;
     if (say >= sinir) { await gunluge(env, { tur, no: gizle(n), ok: false, hata: 'Günlük numara sınırı' }); return { ok: false, hata: 'Bu numaraya bugün çok fazla SMS gönderildi' }; }
     await env.SIPARIS.put(gk, String(say + 1), { expirationTtl: 172800 });
