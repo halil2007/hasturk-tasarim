@@ -58,7 +58,7 @@ import { raporApi, favIstek } from './rapor.js';
 import { pazarlamaApi, popupIstek, POPUP_JS, pzTiklama, pazarlamaZamanla } from './pazarlama.js';
 import { kampanyaOnizle, kampanyaApi, adetIlerleme } from './kampanya.js';
 import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle, kuponApi } from './cuzdan.js';
-import { epostaOlay } from './eposta.js';
+import { epostaOlay, epostaYenidenDene } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
 import { psBlogListe, psBlogSayfa, psBlogKv } from './petshop-blog.js';
 import { giyimDemoYanit, gyUrunSunucu, gyBlogListe, gyBlogSayfa, gyStil } from './giyim-tema.js';
@@ -285,6 +285,7 @@ export default {
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(epostaYenidenDene(env)); // geçici SMTP hatasıyla gidemeyen e-postalar (saatlik yeniden deneme)
     ctx.waitUntil(odenmeyenKartIptal(env, BASE, odemeIptalOncesi)); // yeni sağlayıcı denemesi olan siparişte iptalden önce sağlayıcıya sorulur (Ziraat siparişinde davranış aynı)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(odemeMutabakat(env, ctx).catch(() => 0)); // yeni sağlayıcılar: saatlik ödeme mutabakatı (son 24 saat)
     ctx.waitUntil(havaleKontrol(env, BASE));

@@ -80,11 +80,14 @@ class Hat {
 // Geçici bağlantı kopmalarında (ör. "Stream was cancelled", bağlantı sıfırlandı, zaman aşımı) ileti henüz gönderilmediyse 3 kez denenir
 async function smtpGonder(a, x) {
   let son;
+  let veriGecti = false;
   for (let n = 0; n < 3; n++) { const D = { veri: false };
-    try { return await smtpDene(a, x, D); } catch (e) { son = e; const m = String(e && e.message || e);
+    try { return await smtpDene(a, x, D); } catch (e) { son = e; veriGecti = D.veri; const m = String(e && e.message || e);
       if (D.veri || !/stream|cancel|reset|closed|kapattı|network|socket|yanıt vermedi|timed? ?out|EOF|aborted|bağlanılamadı/i.test(m) || /SMTP (giriş|kullanıcı|MAIL|RCPT|karşılama)|certificate|STARTTLS desteklemiyor/i.test(m)) break;
       await new Promise((ok) => setTimeout(ok, n ? 4000 : 1500)); } }
   const m = String(son && son.message || son);
+  const gecici = !veriGecti && /stream|cancel|reset|closed|kapattı|network|socket|yanıt vermedi|timed? ?out|EOF|aborted|bağlanılamadı/i.test(m) && !/SMTP (giriş|kullanıcı|MAIL|RCPT|karşılama)|certificate|STARTTLS desteklemiyor/i.test(m);
+  if (gecici) { const e2 = /stream was cancelled|cancel|reset/i.test(m) ? new Error('E-posta sunucusuyla bağlantı koptu (3 deneme). Sunucu geçici olarak yanıt vermemiş olabilir; e-posta sıraya alındı, saatlik olarak yeniden denenir. Sürerse cPanel e-posta sunucusunun saatlik gönderim sınırını ve güvenlik duvarını (cPHulk/CSF) kontrol edin.') : son instanceof Error ? son : new Error(m); e2.gecici = true; throw e2; }
   if (/stream was cancelled|cancel|reset/i.test(m)) throw new Error('E-posta sunucusuyla bağlantı koptu (3 deneme). Sunucu geçici olarak yanıt vermemiş olabilir; tekrar deneyin. Sürerse cPanel e-posta sunucusunun saatlik gönderim sınırını kontrol edin.');
   throw son;
 }
@@ -460,7 +463,16 @@ export async function testEpostasi(env, kime, konu, html) {
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
 const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
-export async function epostaOlay(env, tur, veri) {
+// Geçici SMTP hatasında (bağlantı koptu, zaman aşımı; ileti sunucuya geçmeden) e-posta KV'de sıraya alınır, saatlik zamanlayıcı 24 saat boyunca yeniden dener
+const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim'], BEKLE_MAX = 12;
+export async function epostaYenidenDene(env) {
+  try { const L = (await env.SIPARIS.list({ prefix: BEKLE, limit: 50 })).keys; let n = 0;
+    for (const k of L) { if (n >= 10) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; n++;
+      const r = await epostaOlay(env, b.tur, b.veri, b);
+      if (r === 'bekle' && (b.deneme || 0) + 1 < BEKLE_MAX && Date.now() - Date.parse(b.ilk) < 30 * 3600e3) await env.SIPARIS.put(k.name, JSON.stringify({ ...b, deneme: (b.deneme || 0) + 1, son: new Date().toISOString() }), { expirationTtl: 2 * 86400 });
+      else await env.SIPARIS.delete(k.name); } } catch (e) {}
+}
+export async function epostaOlay(env, tur, veri, _bekle) {
   try {
     const a = await ayarOku(env); if (!hazir(a)) return;
     if (a.olay && a.olay[tur] === false) return;
@@ -471,8 +483,9 @@ export async function epostaOlay(env, tur, veri) {
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
     let ok = true, hata = null; const iz = MAGAZAYA.includes(tur) || ['sifre', 'dogrula', 'tedarikci_siparis', 'test'].includes(tur) ? null : izHazirla(s.html); // gizli bağlantılı ve mağazaya giden e-postalar takip edilmez
     try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit }); if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
-    catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null }); }
-    if (veri.no) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}) }, s.html);
+    catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null, ...(_bekle ? { yeniden: (_bekle.deneme || 0) + 1 } : {}) });
+      if (e && e.gecici && !BEKLE_YOK.includes(tur)) { if (_bekle) return 'bekle'; try { await env.SIPARIS.put(BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e2) {} } }
+    if (veri.no && (ok || !_bekle)) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}), ...(ok && _bekle ? { yeniden: true } : {}) }, s.html);
     return ok; // gönderildi mi (ayar kapalı / adres yok / hata: false ya da undefined)
   } catch (e) { /* e-posta hatası siparişi etkilemez */ }
 }
