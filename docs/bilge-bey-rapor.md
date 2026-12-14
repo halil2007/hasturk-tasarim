@@ -1,73 +1,73 @@
 # Bilge Bey haftalık rapor
 
-Son 7 gün (2026-11-30 – bugün). Her pazartesi otomatik güncellenir; müşteri soru metinleri burada yoktur (şifreli inceleme sayfasında).
+Son 7 gün (2026-12-08 – bugün). Her pazartesi otomatik güncellenir; müşteri soru metinleri burada yoktur (şifreli inceleme sayfasında).
 
 | | |
 |---|---|
-| Sorulan soru | **79** |
-| Hazır cevaptan (ücretsiz, anında) | 40 (%51) |
-| Claude'dan | 37 |
-| Cevaplanamayan / yönlendirilen | 6 |
-| Tahmini Claude maliyeti | $1.05 |
-| Bilge Bey önerisinden sepete eklenen ürün | **3** |
-| "İşime yaradı" evet / hayır | 3 / 4 |
+| Sorulan soru | **166** |
+| Hazır cevaptan (ücretsiz, anında) | 109 (%66) |
+| Claude'dan | 54 |
+| Cevaplanamayan / yönlendirilen | 11 |
+| Tahmini Claude maliyeti | $1.193 |
+| Bilge Bey önerisinden sepete eklenen ürün | **2** |
+| "İşime yaradı" evet / hayır | 5 / 6 |
 
 ## Bilge Bey önerisinden en çok sepete eklenenler
 
-- Florist Sinek ve Unlu Bit Önleyici Bitki Spreyi: 2
-- HG Tarım Perliti: 1
+- hg-zamia-saksi-topragi: 1
+- antoryum-cicegi-topragi: 1
 
 ## En çok cevaplanan konular (hazır cevap)
 
-- (eski kayıt): 4
-- (eski kayıt): 2
-- (eski kayıt): 2
-- toprakta sinek var: 2
-- mısır için gübre: 2
-- (eski kayıt): 1
-- (eski kayıt): 1
-- (eski kayıt): 1
-- (eski kayıt): 1
-- (eski kayıt): 1
+- monstera için hangi toprak: 8
+- (eski kayıt): 7
+- (eski kayıt): 6
+- (eski kayıt): 5
+- (eski kayıt): 5
+- ödeme seçenekleri neler: 3
+- siparişler ne zaman kargoya verilir: 3
+- fikus için hangi toprak: 3
+- çam için hangi toprak: 3
+- limon için hangi toprak: 3
 
 ## Haftalık denetim (yapay zekâ değerlendirmesi)
 
-İncelenen cevap: **82** · doğru 38 · eksik 27 · yanlış 0 · alakasız 17
+İncelenen cevap: **152** · doğru 96 · eksik 33 · yanlış 11 · alakasız 12
 
 Yanlış / alakasız bulunan hazır cevaplar o sorulara artık verilmiyor; önerilen düzeltmeler şifreli inceleme sayfasında (Denetim sekmesi) onay bekliyor.
 
 Sorun çıkan konular:
 
-- toprak karışımı: paşa kılıcı: 6
-- kargo süresi: 6
-- toprak karışımı: sukulent: 3
-- saksı değişimi zamanı: 3
-- toprak karışımı: loropetalum: 2
-- toprak karışımı: 2
-- mısır silajı gübreleme: 2
-- ekim zamanı: papatya: 2
-- ürün kullanımı: sıvı gübre: 1
-- ürün kullanımı: pülverizatör: 1
-- ürün içeriği: toprak: 1
-- ödeme seçenekleri: 1
+- toprak karışımı: kahve: 6
+- toprak seçimi: fikus: 3
+- toprak seçimi: begonya: 3
+- orman toprağı kaynağı: 3
+- ürün kullanımı: torf: 2
+- ödeme seçenekleri: 2
+- yaprak sararması: limon: 2
+- toprak karışımı: salep: 2
+- kargo süresi: 2
+- kargo firması: 2
+- deliksiz vazoya dikim: 2
+- ürün listesi: biber tohumu: 1
 
 ## Konu dağılımı
 
-- diger: 18
-- Ürün kullanımı: 7
-- Gübre miktarı: 4
-- Bitki sorunu: 2
-- bakim: 2
+- diger: 49
+- Toprak: 33
+- Kargo/indirim: 6
+- Ürün kullanımı: 6
+- bakim: 3
+- Genel gübre: 3
 - genel: 1
-- Kargo/indirim: 1
-- Genel gübre: 1
+- Bitki sorunu: 1
 - Ayın ekimi: 1
-- Toprak: 1
 
 ## Haftalar
 
 | Hafta başı | Soru | Hazır | Claude | Maliyet | Sepete eklenen | Evet/Hayır |
 |---|---|---|---|---|---|---|
+| 2026-12-08 | 166 | 109 | 54 | $1.193 | 2 | 5/6 |
 | 2026-11-30 | 79 | 40 | 37 | $1.05 | 3 | 3/4 |
 | 2026-11-23 | 102 | 61 | 37 | $0.732 | 3 | 7/8 |
 | 2026-11-17 | 77 | 48 | 25 | $0.558 | 4 | 5/4 |
