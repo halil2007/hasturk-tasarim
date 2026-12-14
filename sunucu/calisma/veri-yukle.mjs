@@ -4,8 +4,9 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { anaVt, islem } from './depo.mjs';
 
-if (existsSync('.env') && !process.env.VERI_DIZIN) {
-  const m = readFileSync('.env', 'utf8').match(/^VERI_DIZIN=(.+)$/m); if (m && m[1].trim()) process.env.VERI_DIZIN = m[1].trim();
+const ENV = new URL('.env', import.meta.url).pathname;
+if (existsSync(ENV) && !process.env.VERI_DIZIN) {
+  const m = readFileSync(ENV, 'utf8').match(/^VERI_DIZIN=(.+)$/m); if (m && m[1].trim()) process.env.VERI_DIZIN = m[1].trim();
 }
 const db = anaVt();
 const ekle = db.prepare('INSERT OR REPLACE INTO kv (ns, k, v, exp, meta) VALUES (?, ?, ?, ?, ?)');

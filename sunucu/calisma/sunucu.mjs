@@ -31,7 +31,7 @@ for (const [k, v] of Object.entries(process.env)) if (k.startsWith('TE_')) env[k
 env.SIPARIS = new YerelKV('SIPARIS');
 if (worker.Canli) env.CANLI = new YerelDONamespace('CANLI', worker.Canli, env);
 if (worker.Gorsel) env.GORSEL = new YerelDONamespace('GORSEL', worker.Gorsel, env);
-// Bilge Bey: Cloudflare'deki hasturk-arama worker'ına HTTPS ile gider (bağ yoksa kod zaten fetch'e düşer).
+// Bilge Bey: bağ yoksa kod hasturk-arama adresine doğrudan fetch eder (bilge.js > UZAK). BILGE_URL yalnız adres değişirse.
 if (process.env.BILGE_URL) {
   const hedef = new URL(process.env.BILGE_URL);
   env.BILGE = { fetch: (g, i) => { const r = new Request(g, i), u = new URL(r.url); u.protocol = hedef.protocol; u.host = hedef.host; return fetch(new Request(u, r)); } };
@@ -48,12 +48,15 @@ function ctxYap() {
 
 // ---- Gelen isteğin istemci IP'si: yalnız güvenilen vekil (Plesk/nginx, Passenger) başlıklarına bakılır ----
 const GUVENILEN = (process.env.GUVENILEN_VEKIL || '127.0.0.1,::1,::ffff:127.0.0.1').split(',').map((s) => s.trim()).filter(Boolean);
+// Vekil (nginx/Passenger) istemci adresini X-Forwarded-For'un SONUNA ekler; baştaki değerleri istemci uydurabilir.
+// IP_BASLIK ile başka bir başlık seçilebilir (ör. x-real-ip, vekil bunu her istekte kendisi yazıyorsa).
+const IP_BASLIK = (process.env.IP_BASLIK || 'x-forwarded-for').toLowerCase();
 function istemciIp(req) {
   const uzak = req.socket.remoteAddress || '';
   const vekilden = GUVENILEN.includes(uzak) || uzak.startsWith('unix') || !uzak;
   if (vekilden) {
-    const x = req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
-    if (x) return x;
+    const x = String(req.headers[IP_BASLIK] || '').split(',').pop().trim();
+    if (x) return x.replace(/^::ffff:/, '');
   }
   return uzak.replace(/^::ffff:/, '');
 }
@@ -68,7 +71,8 @@ async function istekIsle(req, res) {
 
   // Zamanlanmış işler: hosting cron'u → curl -H "x-cron: <anahtar>" https://site/__zamanla?c=12+*+*+*+*
   if (url.pathname === '/__zamanla') {
-    if (!CRON_ANAHTAR || req.headers['x-cron'] !== CRON_ANAHTAR) { res.writeHead(404); return res.end(); }
+    const verilen = req.headers['x-cron'] || url.searchParams.get('k') || ''; // Plesk "URL çağır" görevi başlık gönderemez: ?k= de kabul edilir
+    if (!CRON_ANAHTAR || CRON_ANAHTAR.length < 32 || verilen !== CRON_ANAHTAR) { res.writeHead(404); return res.end(); }
     const cron = url.searchParams.get('c') || '12 * * * *', ctx = ctxYap();
     try { await isleyici.scheduled({ cron, scheduledTime: Date.now(), type: 'scheduled' }, env, ctx); await Promise.allSettled([...bekleyen]); res.writeHead(200, { 'content-type': 'text/plain' }); res.end('tamam ' + cron); }
     catch (e) { console.error('zamanla:', e?.stack || e); res.writeHead(500); res.end('hata'); }

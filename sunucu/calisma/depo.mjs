@@ -8,7 +8,7 @@ import { join } from 'node:path';
 const ACIK = new Map();
 
 export function veriDizini() {
-  const d = process.env.VERI_DIZIN || join(process.cwd(), 'veri');
+  const d = process.env.VERI_DIZIN || join(new URL('.', import.meta.url).pathname, 'veri');
   mkdirSync(d, { recursive: true });
   return d;
 }

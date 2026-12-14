@@ -107,6 +107,7 @@ export class Canli {
       K.acik.set(jt, () => { clearTimeout(sure); K.acik.delete(jt); coz(); });
       return Response.json({ j: jt });
     }
+    if (u.pathname === '/disa') { if (this.gun && this.say) await this.ctx.storage.put('say:' + this.gun, this.say).catch(() => {}); return Response.json([...(await this.ctx.storage.list())]); } // sunucu taşıma: tüm depo (tasima.js üzerinden, yalnız tek seferlik anahtarla)
     if (u.pathname === '/sayac' && req.method === 'POST') { // sipariş numarası: DO tek iş parçacıklı, artış atomik
       const { taban } = await req.json().catch(() => ({})); let n = await this.ctx.storage.get('siparis-sayac');
       n = Math.max(+n || 0, +taban || 10500) + 1; await this.ctx.storage.put('siparis-sayac', n); return Response.json({ n });

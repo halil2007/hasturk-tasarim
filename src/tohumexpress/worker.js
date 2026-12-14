@@ -73,6 +73,7 @@ import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
 import { googleApi } from './google.js';
 import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
+import { tasimaDisa } from './tasima.js';
 import { urunSayfasi, kategoriSayfasi, ogGenel, KAT_AD } from './seo-sunucu.js';
 import { ALT3, ALT3_UST, ALT3_METIN } from './alt3.js';
 import { KAT_YOL_ACIK, KAT_SLUG, ARA_YOL, altKaydet, altlariKaydet, ucuncuKaydet, markaKaydet, katalogKaydet, altAdlari, katYolu, eskiHedef, yolCoz, adresCevir, sorguKalan, katIstemciJs, katSablonYol } from './kat-yol.js'; // temiz kategori adresleri
@@ -376,6 +377,7 @@ async function isle(req, env, ctx) {
     // Ürün görselleri ve videoları kendi alanımızda (/g/…): gorsel.js
     if (p.startsWith('/g/')) return gorselVer(req, env, ctx, p);
     if (p === '/api/gorsel') return gorselYukleApi(req, env);
+    if (p === '/__tasima') return tasimaDisa(req, env, url); // sunucu taşıma: tek seferlik anahtarla DO verisi (tasima.js)
     if (p === '/kargonomi/webhook' && req.method === 'POST' && env.SIPARIS) return kargonomiWebhook(req, env, ctx);
     if (p === '/api/canli') { if (/[?&](tl|tema-onizle)=/.test(req.headers.get('referer') || '')) return new Response(null, { status: 204 }); return canliOlay(req, env); } // panel önizlemeleri canlı ziyaretçi sayılmaz
     if (p === '/api/stok-bildirim') return stokBildirim(req, env, json, BASE);

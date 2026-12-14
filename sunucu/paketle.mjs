@@ -38,7 +38,7 @@ for (const f of readdirSync(join(BURADA, 'calisma'))) if (f.endsWith('.mjs') && 
 copyFileSync(join(BURADA, 'app.js'), join(CIKIS, 'app.js'));
 copyFileSync(join(BURADA, 'ornek.env'), join(CIKIS, 'ornek.env'));
 copyFileSync(join(GECICI, 'tema-kv.json'), join(CIKIS, 'tema-kv.json'));
-writeFileSync(join(CIKIS, 'package.json'), JSON.stringify({ name: TK ? 'toprakkarisimlari-sunucu' : 'tohumexpress-sunucu', private: true, main: 'app.js', engines: { node: '>=22.13' }, scripts: { start: 'node sunucu.mjs' } }, null, 2) + '\n');
+writeFileSync(join(CIKIS, 'package.json'), JSON.stringify({ name: TK ? 'toprakkarisimlari-sunucu' : 'tohumexpress-sunucu', private: true, main: 'app.js', engines: { node: '>=22.13' }, scripts: { start: 'node sunucu.mjs', kontrol: 'node kontrol.mjs', 'tema-yukle': 'node veri-yukle.mjs tema-kv.json', aktar: TK ? 'node aktar.mjs --kv 988168cafa494e919f76280adfa6965f --site https://toprakkarisimlari.com' : 'node aktar.mjs', 'aktar-yeni': TK ? 'node aktar.mjs --yalniz-yeni --kv 988168cafa494e919f76280adfa6965f --site https://toprakkarisimlari.com' : 'node aktar.mjs --yalniz-yeni' } }, null, 2) + '\n');
 rmSync(GECICI, { recursive: true, force: true });
 const mb = (statSync(join(CIKIS, 'worker.bundle.mjs')).size / 1048576).toFixed(1);
 console.log('Hazır:', CIKIS, '(worker ' + mb + ' MB). Sunucuda ilk kurulumda: node veri-yukle.mjs tema-kv.json');
