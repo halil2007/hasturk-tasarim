@@ -209,7 +209,7 @@ export async function urunbulYanit(env, p, baseStr, h, opt = {}) {
   const s = canli(donustur(baseStr, p, A, veri, opt.urunlerStr, (opt.taslak ? 't' + Date.now() : A ? (A.surum || 0) : 'v') + ':' + ((veri && veri.t) || '')));
   return new Response(s, { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
 }
-// Canlı fiyat ve stok: products.json yayın anındaki katalogla üretilir; panelde değişen fiyat/stok (ve Perlit Market
+// Canlı fiyat, stok, görsel ve ad: products.json yayın anındaki katalogla üretilir; panelde değişen fiyat/stok (ve Perlit Market
 // eşitlemesi) her istekte buradan uygulanır. dis(slug) → katalog-api urunDisa çıktısı (yoksa null: dokunulmaz).
 export function urunbulCanli(s, dis) {
   let J; try { J = JSON.parse(s); } catch (e) { return s; }
@@ -217,6 +217,9 @@ export function urunbulCanli(s, dis) {
   const fiyat = (o, x) => { delete o.d; if (x.list_price != null && +x.list_price > +x.price) { o.p = +x.list_price; o.d = +x.price; } else o.p = +x.price; };
   for (const it of J.items) {
     let u = null; try { u = dis(it.s); } catch (e) {} if (!u || !Array.isArray(u.variants) || !u.variants.length) continue;
+    // Görsel ve ad da canlı katalogdan (panelde/eşitlemede değişen fide görselleri eski kalmasın; Aralık 2026)
+    if (typeof u.image === 'string' && /^https:\/\//.test(u.image)) it.img = u.image;
+    if (typeof u.name === 'string' && u.name.trim()) it.n = u.name;
     if (!u.active) { it.st = 0; if (it.v) it.v.forEach((v) => { v.st = 0; }); continue; }
     if (it.v && u.variant_type) {
       const V = new Map(u.variants.map((x) => [x.variant_name, x]));
@@ -231,7 +234,7 @@ export function urunbulCanli(s, dis) {
 // Menünün canlı fiyat/stok anlık görüntüsü KV'de tutulur ve CANLI_ARA'da bir (6 saat) yenilenir; yayından sonra
 // (temel dosya değişince) hemen yenilenir. Böylece menü 6 saatte bir kendini günceller, her istekte katalog okunmaz.
 export const CANLI = 'urunbul-canli', CANLI_ARA = 6 * 36e5;
-const kisa = (u) => (u ? { active: u.active, variant_type: u.variant_type || null, variants: u.variants.map((x) => ({ variant_name: x.variant_name, price: x.price, list_price: x.list_price, in_stock: x.in_stock })) } : null);
+const kisa = (u) => (u ? { name: u.name, image: u.image, active: u.active, variant_type: u.variant_type || null, variants: u.variants.map((x) => ({ variant_name: x.variant_name, price: x.price, list_price: x.list_price, in_stock: x.in_stock })) } : null);
 export async function urunbulCanliHarita(env, baseStr, katalog, dis, simdi = Date.now()) {
   const imza = String((baseStr || '').length);
   let H = null; try { H = await env.SIPARIS.get(CANLI, { type: 'json' }); } catch (e) {}

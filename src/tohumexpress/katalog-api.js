@@ -17,7 +17,7 @@ export async function katalogOku(env) {
   if (!env || !env.SIPARIS) return {};
   return (await env.SIPARIS.get('katalog', { type: 'json' })) || {};
 }
-export async function katalogYaz(env, K) { await env.SIPARIS.put('katalog', JSON.stringify(K)); }
+export async function katalogYaz(env, K) { await env.SIPARIS.put('katalog', JSON.stringify(K)); try { await env.SIPARIS.delete('urunbul-canli'); } catch (e) {} } // Ürün Bul canlı görüntüsü hemen yenilensin
 // Stok ekle ya da eşitle (satın alma teslimi, stok sayımı): [[anahtar, adet]]; bilinmeyen stok 0'dan başlar. Değişenleri döner.
 export async function stokAyarla(env, BASE, kalemler, mod = 'ekle') {
   const K = await katalogOku(env), out = [];
