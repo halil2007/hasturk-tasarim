@@ -691,6 +691,7 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   .sum { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; position: sticky; top: 150px; }
   .sum h3 { margin: 0 0 12px; font-size: 18px; }
   .sum .r { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14.5px; }
+  .sum .r.kmp { color: #b42318; font-weight: 700; } .sum .kmpN { display: block; font-size: 12px; color: #6b7a70; margin: -2px 0 6px; } #topB s { font-size: .6em; font-weight: 600; opacity: .55; margin-right: 8px; }
   .sum .r.k small { display: block; color: var(--muted); font-size: 12px; }
   .sum .r.t { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 14px; align-items: baseline; }
   .sum .r.t span small { color: var(--muted); font-size: 12px; margin-left: 4px; }
@@ -1502,7 +1503,8 @@ function sayfa() {
     <div class="r"><span>Ürünler (${adet()})</span><span>${para(top)}</span></div>
     <div class="r k"><span>Kargo${kalan > 0 ? `<small>${para(kalan)} daha ekleyin, ücretsiz olsun</small>` : ''}</span><span>${k ? para(k) : '<span class="free">Ücretsiz</span>'}</span></div>
     <details class="cpn"><summary>+ İndirim kodu ekle</summary><div class="coupon"><input placeholder="İndirim kodu" aria-label="İndirim kodu"><button>Uygula</button></div></details>
-    <div class="r t"><span>Toplam<small>KDV dahil</small></span><b>${para(top + k)}</b></div>
+    <div id="kmpS"></div>
+    <div class="r t"><span>Toplam<small>KDV dahil</small></span><b id="topB">${para(top + k)}</b></div>
     <a class="go2" href="tohumexpress-odeme.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Güvenli ödemeye geç</a>
     <div class="tl2">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 256 bit SSL ile güvenli ödeme, 3D Secure onayı</div>
@@ -1511,7 +1513,16 @@ function sayfa() {
     </div>
     <div class="pay"><span>VISA</span><span>Mastercard</span><span>TROY</span></div>
   </aside></div>`;
+  kampanyaGoster(top, k);
 }
+// Otomatik kampanyalar (ör. 3 al 2 öde): hesap sunucuda; sepette önizleme, ödeme sayfasında kesin uygulanır
+let kmpNo = 0;
+const kampanyaGoster = (top, k) => { const n = ++kmpNo, kut = document.getElementById('kmpS'); if (!kut || !SEPET.length) return;
+  fetch('/api/kampanya', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kalemler: SEPET.map(([s, a]) => [s, a]), kargo: k }) }).then((r) => r.json()).then((d) => {
+    const kut2 = document.getElementById('kmpS'); if (n !== kmpNo || !kut2) return; const L = ((d && d.satirlar) || []).filter((x) => x.tutar > 0 && !x.kod); if (!L.length) { kut2.innerHTML = ''; return; }
+    const ind = L.reduce((t, x) => t + x.tutar, 0), kb = d.kargo_bedava ? k : 0;
+    kut2.innerHTML = L.map((x) => `<div class="r kmp"><span>${esc(x.baslik)}</span><span>−${para(x.tutar)}</span></div>`).join('') + '<small class="kmpN">İndirim ödeme sayfasında da kendiliğinden uygulanır.</small>';
+    document.getElementById('topB').innerHTML = `<s>${para(top + k)}</s>${para(Math.max(0, top + k - ind - kb))}`; }).catch(() => {}); };
 ciz = () => { sayac(); sayfa(); };
 ciz();
 </script>

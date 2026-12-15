@@ -676,7 +676,7 @@ async function isle(req, env, ctx) {
     }
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda
     if (env.SIPARIS && /html/.test(f[0]) && !/panel/.test(p) && govde.includes('</head>')) { const ob = await olcumBetik(env, p === '/tohumexpress-urun.html' ? { kimlik: async () => urunAkisKimlikleri(BASE, K || (await katalogOku(env)), String(url.searchParams.get('u') || decodeURIComponent(url.pathname).slice(1)).split('|')[0]) } : null); if (ob) govde = govde.replace('</head>', ob + '</head>'); }
-    if (env.SIPARIS && p === '/tohumexpress-sepet.html' && oyunAcik(await oyunAyar(env))) govde = govde.replace('</body>', '<script src="/oyun.js" defer></script></body>'); // Uygulamalar › Oyunla indirim
+    if (env.SIPARIS && ['/tohumexpress-ana-sayfa.html', '/tohumexpress-kategori.html', '/tohumexpress-urun.html', '/tohumexpress-bilgi.html'].includes(p) && !(TS && TS.ns === 'platform') && oyunAcik(await oyunAyar(env))) govde = govde.replace('</body>', '<script src="/oyun.js" defer></script></body>'); // Uygulamalar › Oyunla indirim
     if (env.SIPARIS && /html/.test(f[0])) govde = magazaUygula(govde, await magazaAyar(env));
     if (env.SIPARIS && /html/.test(f[0])) govde = await urunbulHtml(env, govde); // Uygulamalar › Ürün Bul menüsü // Ayarlar › Mağaza bilgileri ve Kargo: değişen telefon, adres, kargo eşiği/ücreti
     if (katY && /html/.test(f[0])) { // temiz kategori adresi: göreli bağlantılar kökten, sayfa betiği k/alt değerini window.KATQ'dan okur; marka sayfasının kanonik adresi
