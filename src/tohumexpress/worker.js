@@ -77,6 +77,7 @@ import { tasimaDisa } from './tasima.js';
 import { urunSayfasi, kategoriSayfasi, ogGenel, KAT_AD } from './seo-sunucu.js';
 import { ALT3, ALT3_UST, ALT3_METIN } from './alt3.js';
 import { KAT_YOL_ACIK, KAT_SLUG, ARA_YOL, altKaydet, altlariKaydet, ucuncuKaydet, markaKaydet, katalogKaydet, altAdlari, katYolu, eskiHedef, yolCoz, adresCevir, sorguKalan, katIstemciJs, katSablonYol } from './kat-yol.js'; // temiz kategori adresleri
+const ALT_BANNER = { 'gubre|Bitki Besinleri': { y: 'bitki-besinleri', w: 1950, h: 609, alt: 'Bitki Besinleri: kaktüs ve sukulent, çiçekli bitki, orkide ve tüm bitkiler için Florist konsantre sıvı bitki besinleri' } };
 const KAT_BANNER = { sebze: 'Sebze Tohumları: Arzuman ve Altınvadi domates, fasulye ve hıyar tohumu paketleri', fide: 'Fideler: viyollerde lahana, marul, pak choi ve kırmızı lahana fideleri', ata: 'Ata Tohumları: Topak ve Yamula patlıcan, Ayaş domatesi ve Şahnalı biber ata tohumu paketleri', cim: 'Çim ve Yonca: DSV Lippa çim tohumları ile Gold Valley süs yoncası ve fare kulağı', cicek: 'Çiçek Tohumları: hercai menekşe, portakal nergisi, lavanta ve karagöz tohumları', yatak: 'Bahçe Yatakları ve Kuleleri: galvaniz yükseltilmiş yataklar ve katlı bahçe kuleleri', gubre: 'Gübreler: HasTürk sıvı ve katı solucan gübresi, Hümix sıvı hümik asit ve leonardit', aroma: 'Aromatik ve Yeşillik: Arzuman dereotu, maydanoz, roka ve nane tohumları', saksi: 'Saksılar: farklı renk ve biçimlerde iç ve dış mekân saksıları', toprak: 'Topraklar: sebze yetiştirme toprağı, limon ağacı toprağı, perlit, asidik torf ve cocopeat', hasere: 'Halk Sağlığı Ürünleri: Chrysamed İnsektisit Max, Unicid C-10, Envira Effect ve Repellent D30' }; // kategori bannerları: /g/banner/<slug>/(900|1774).webp
 export { Canli, Gorsel };
 
@@ -685,6 +686,13 @@ async function isle(req, env, ctx) {
       // Kategori bannerı (Aralık 2026): yalnız telefonda ve ana kategori sayfasında (alt kategoride değil), başlığın üstünde; tıklanınca ürünlere iner.
       // Bilgisayarda gösterilmez (kullanıcı: çok yer kaplıyor); bannerların asıl yeri Ürün Bul › Kategoriler kartları (urunbul-veri.py UB_BANNER)
       const bn = !katY.alt && !katY.alt2 && katY.k && KAT_BANNER[katY.k];
+      // Alt kategori bannerı (Aralık 2026): kendi oranıyla, kırpılmadan; şimdilik yalnız Gübreler › Bitki Besinleri
+      const ab = !bn && katY.k && katY.alt && !katY.alt2 && ALT_BANNER[katY.k + '|' + katY.alt];
+      if (ab && govde.includes('<div class="kt-h"><div class="crumb2">')) {
+        const g = '/g/banner/' + ab.y + '/', ss = g + '900.webp 900w, ' + g + '1774.webp 1774w', sz = '(max-width: 1300px) 100vw, 1240px';
+        govde = govde.replace('</head>', `<link rel="preload" as="image" imagesrcset="${ss}" imagesizes="${sz}" media="(max-width: 700px)">\n<style>.kbn{display:block;margin:18px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:${ab.w}/${ab.h};background:#f3efe4}.kbn img{display:block;width:100%;height:100%;object-fit:contain}@media(max-width:700px){.kbn{border-radius:12px;margin-top:12px}}@media(min-width:701px){.kbn{display:none}}</style>\n</head>`)
+          .replace('<div class="kt-h"><div class="crumb2">', `<a class="kbn" href="#grid" onclick="var g=document.getElementById('grid');if(g){event.preventDefault();g.scrollIntoView({behavior:'smooth'})}"><img src="${g}1774.webp" srcset="${ss}" sizes="${sz}" width="${ab.w}" height="${ab.h}" alt="${ab.alt}" loading="lazy" decoding="async"></a><div class="kt-h"><div class="crumb2">`);
+      }
       if (bn && govde.includes('<div class="kt-h"><div class="crumb2">')) {
         const g = '/g/banner/' + KAT_SLUG[katY.k] + '/', ss = g + '900.webp 900w, ' + g + '1774.webp 1774w', sz = '(max-width: 1300px) 100vw, 1240px';
         govde = govde.replace('</head>', `<link rel="preload" as="image" imagesrcset="${ss}" imagesizes="${sz}" media="(max-width: 700px)">\n<style>.kbn{display:block;margin:18px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#f3efe4}.kbn img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:700px){.kbn{border-radius:12px;margin-top:12px}}@media(min-width:701px){.kbn{display:none}}</style>\n</head>`)

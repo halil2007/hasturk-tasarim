@@ -273,7 +273,9 @@ config = {
     'trendBlock': False,
     # Kategoriler sekmesi kartları (2:1). Kullanıcının hazırladığı bannerlar (Aralık 2026) varsa onlar, yoksa ub-kat-*.webp
     'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama', 'hasere']]
-                + [{'category': ADLAR[k], 'img': by_id['te-' + k]['img']} for k in ['gubre'] if k not in UB_BANNER],
+                + [{'category': ADLAR[k], 'img': by_id['te-' + k]['img']} for k in ['gubre'] if k not in UB_BANNER]
+                # Alt kategori kartı (Aralık 2026): Gübreler › Bitki Besinleri bannerı (1950x609, kartta kırpılmadan)
+                + [{'category': 'Bitki Besinleri', 'img': SITE + '/g/banner/bitki-besinleri/1200.webp'}],
     'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar', 'İlaçlama Pompaları', 'Halk Sağlığı Ürünleri', 'Bahçe El Aletleri'],
     'categoryLast': [],
     'synonyms': ESANLAM,
