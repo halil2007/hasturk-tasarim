@@ -9,7 +9,7 @@ import { smsGonder } from './sms.js';
 import { ayrilmaBaglantisi } from './uye-api.js';
 import { segmentler, segmentUyeleri, musteriTablosu, izinler } from './segment.js';
 import { terkOtomatik } from './sepet-terk.js';
-import { katSayfasiMi } from './kat-yol.js';
+import { katSayfasiMi, KAT_SLUG } from './kat-yol.js';
 
 const SITE = 'https://tohumexpress.com';
 const ep = (e) => String(e || '').trim().toLowerCase();
@@ -44,19 +44,21 @@ export function pzKaynak(req) {
 
 // ================= Popuplar =================
 // { id, tur:'popup'|'bar'|'pencere', ad, aktif, baslik, metin, buton, link, eposta (e-posta topla), telefon (SMS izni de iste), kupon, renk, arka, yazi, gorsel,
-//   konum, gecikme, kaydirma, cikis, sayfalar, cihaz, siklik:'her'|'oturum'|'gun'|'bir', bas, bit, ist:{ g, t, e } }
+//   konum, gecikme, kaydirma, cikis, sayfalar ('secili': ana (ana sayfa) + katlar (ana kategori anahtarları; o kategorinin kategori ve ürün sayfaları)), cihaz, siklik:'her'|'oturum'|'gun'|'bir', bas, bit, ist:{ g, t, e } }
 const POP_ALAN = ['tur', 'ad', 'baslik', 'metin', 'buton', 'link', 'kupon', 'renk', 'arka', 'yazi', 'gorsel', 'konum', 'sayfalar', 'cihaz', 'siklik', 'tesekkur'];
 export async function popuplar(env) { return (await oku(env, 'popuplar', [])).filter((x) => x && x.id); }
 function popupAl(v, eski) {
   const x = { ...(eski || {}) };
   for (const k of POP_ALAN) if (v[k] != null) x[k] = temiz(v[k], k === 'metin' ? 600 : k === 'gorsel' || k === 'link' ? 400 : 120);
-  for (const k of ['aktif', 'eposta', 'telefon', 'cikis']) if (v[k] != null) x[k] = !!v[k];
+  for (const k of ['aktif', 'eposta', 'telefon', 'cikis', 'ana']) if (v[k] != null) x[k] = !!v[k];
+  if (v.katlar != null) x.katlar = (Array.isArray(v.katlar) ? v.katlar : []).filter((k) => Object.hasOwn(KAT_SLUG, k)).slice(0, 20);
   for (const k of ['gecikme', 'kaydirma']) if (v[k] != null) x[k] = Math.max(0, Math.min(k === 'gecikme' ? 600 : 100, parseInt(v[k], 10) || 0));
   for (const k of ['bas', 'bit']) if (v[k] !== undefined) x[k] = v[k] && !isNaN(Date.parse(v[k])) ? new Date(v[k]).toISOString() : null;
   x.tur = ['popup', 'bar', 'pencere'].includes(x.tur) ? x.tur : 'popup';
   x.siklik = ['her', 'oturum', 'gun', 'bir'].includes(x.siklik) ? x.siklik : 'oturum';
   x.cihaz = ['hepsi', 'mobil', 'masaustu'].includes(x.cihaz) ? x.cihaz : 'hepsi';
-  x.sayfalar = ['hepsi', 'anasayfa', 'urun', 'kategori', 'blog'].includes(x.sayfalar) ? x.sayfalar : 'hepsi';
+  x.sayfalar = ['hepsi', 'anasayfa', 'urun', 'kategori', 'blog', 'secili'].includes(x.sayfalar) ? x.sayfalar : 'hepsi';
+  if (x.sayfalar === 'secili' && !x.ana && !(x.katlar || []).length) return { hata: 'Seçili sayfalar için ana sayfayı ya da en az bir kategoriyi işaretleyin.' };
   if (x.link && !/^(https:\/\/|\/)/.test(x.link)) return { hata: 'Bağlantı https:// ya da / ile başlamalı.' };
   if (x.gorsel && !/^https:\/\//.test(x.gorsel)) return { hata: 'Görsel adresi https:// ile başlamalı.' };
   for (const k of ['renk', 'arka', 'yazi']) if (x[k] && !/^#[0-9a-f]{3,8}$/i.test(x[k])) x[k] = '';
@@ -76,10 +78,10 @@ const sayfaTuru = (yol) => yol === '/' ? 'anasayfa' : /^\/blog/.test(yol) ? 'blo
 export async function popupIstek(req, env, p, j) {
   if (p === '/api/popup' && req.method === 'GET') {
     const a = await pzAyar(env); if (!a.popup_acik) return j({ data: [] }, 200);
-    const u = new URL(req.url), yol = String(u.searchParams.get('yol') || '/').slice(0, 200), cihaz = u.searchParams.get('cihaz') === 'mobil' ? 'mobil' : 'masaustu', n = Date.now();
+    const u = new URL(req.url), yol = String(u.searchParams.get('yol') || '/').slice(0, 200), cihaz = u.searchParams.get('cihaz') === 'mobil' ? 'mobil' : 'masaustu', n = Date.now(), kat0 = String(u.searchParams.get('kat') || ''), kat = Object.hasOwn(KAT_SLUG, kat0) ? kat0 : '';
     if (/^\/(odeme|sepet|hesabim|giris|yonetim)/.test(yol)) return j({ data: [] });
     const tur = sayfaTuru(yol);
-    const L = (await popuplar(env)).filter((x) => x.aktif && (!x.bas || Date.parse(x.bas) <= n) && (!x.bit || Date.parse(x.bit) >= n) && (x.cihaz === 'hepsi' || x.cihaz === cihaz) && (x.sayfalar === 'hepsi' || x.sayfalar === tur))
+    const L = (await popuplar(env)).filter((x) => x.aktif && (!x.bas || Date.parse(x.bas) <= n) && (!x.bit || Date.parse(x.bit) >= n) && (x.cihaz === 'hepsi' || x.cihaz === cihaz) && (x.sayfalar === 'hepsi' || x.sayfalar === tur || (x.sayfalar === 'secili' && ((x.ana && tur === 'anasayfa') || (!!kat && tur !== 'anasayfa' && tur !== 'blog' && (x.katlar || []).includes(kat))))))
       .map(({ ist, kupon, ...x }) => ({ ...x, kupon_var: !!kupon }));
     return new Response(JSON.stringify({ data: L }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
   }
@@ -134,7 +136,8 @@ var kur=function(L){L.forEach(function(x){if(gosterildi(x))return;var oldu=false
  if(x.cikis&&!mob)document.addEventListener('mouseout',function c(e){if(!e.relatedTarget&&e.clientY<8){document.removeEventListener('mouseout',c);tet()}});
  if(x.kaydirma>0)addEventListener('scroll',function s(){var y=(scrollY+innerHeight)/document.documentElement.scrollHeight*100;if(y>=x.kaydirma){removeEventListener('scroll',s);tet()}},{passive:true});
  if(!(x.cikis&&!mob)&&!(x.kaydirma>0)||x.gecikme>0)setTimeout(tet,(x.gecikme||(x.tur==='bar'?0:3))*1000)})};
-var bas=function(){fetch('/api/popup?yol='+encodeURIComponent(yol)+'&cihaz='+(mob?'mobil':'masaustu')).then(function(r){return r.json()}).then(function(d){kur((d&&d.data)||[])}).catch(function(){})};
+var katBul=function(){try{var SK=${JSON.stringify(Object.fromEntries(Object.entries(KAT_SLUG).map(([k, v]) => [v, k])))},p0=yol.split('/')[1]||'';if(SK[p0])return SK[p0];var q=window.KATQ&&window.KATQ.k||new URLSearchParams(location.search).get('k');if(q&&/^\\/(kategori|tohumexpress-kategori)/.test(yol))return q;var L=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<L.length;i++){var j=JSON.parse(L[i].textContent);if(j&&j['@type']==='BreadcrumbList'&&j.itemListElement&&j.itemListElement[1]){var s=String(j.itemListElement[1].item||'').replace(/^https?:\\/\\/[^/]+/,'').split('/')[1]||'';if(SK[s])return SK[s]}}}catch(e){}return ''};
+var bas=function(){fetch('/api/popup?yol='+encodeURIComponent(yol)+'&cihaz='+(mob?'mobil':'masaustu')+'&kat='+encodeURIComponent(katBul())).then(function(r){return r.json()}).then(function(d){kur((d&&d.data)||[])}).catch(function(){})};
 var bekle=function(){if(LS('te_cerez')||!document.getElementById('teCerez'))bas();else setTimeout(bekle,1500)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bekle,400)});else setTimeout(bekle,400);
 }catch(e){}})();`;
