@@ -1,7 +1,8 @@
 import { AKTIF } from './magaza.js';
 import { hediyeKarti, hediyeIade } from './siparis-ek.js';
 // Mağaza puanı (cüzdan) ve müşteriye özel kuponlar.
-//  • Yorum ödülü: üyenin teslim edilmiş siparişine yazdığı yorum panelden onaylanınca sipariş başına bir kez (varsayılan 50 TL).
+//  • Yorum ödülü: müşterinin teslim edilmiş siparişine yazdığı İLK yorum panelden onaylanınca bir kerelik (varsayılan 50 TL);
+//    sonraki yorumlara puan verilmez (kullanıcı isteği, 15 Aralık 2026).
 //  • Sadakat: her sipariş (ilk sipariş dahil) teslim edilince ödenen ürün tutarının %2'si (iptal/iade edilen ürünler hariç).
 //  • Teslimattan 7 gün sonra: müşteriye özel, tek kullanımlık %5 kupon (90 gün geçerli); e-postası siparişi veren her müşteriye gider.
 //  • Puan yalnız giriş yapmış üye tarafından, kendi e-postasının cüzdanından harcanır. Kupon yalnız kendi e-postasıyla verilen siparişte geçer.
@@ -139,14 +140,18 @@ export async function musteriSiparisEkle(env, eposta, no) {
   const e = ep(eposta); if (!e) return; const k = 'musteri-sip:' + e, L = (await env.SIPARIS.get(k, 'json')) || [];
   if (!L.includes(no)) { L.unshift(no); await env.SIPARIS.put(k, JSON.stringify(L.slice(0, 500))); }
 }
-// Yorum onaylanınca: sipariş başına bir kez ödül
+// Müşteri yorum ödülünü daha önce aldı mı (bayrak ya da eski kayıtlardaki 'yorum:' hareketi)
+export const yorumOdulAlmis = (c) => !!(c && (c.yorum_odul || (c.hareket || []).some((h) => h.ref && String(h.ref).startsWith('yorum:'))));
+// Yorum onaylanınca: müşteri başına yalnız ilk yorumda bir kez ödül
 export async function yorumOdulu(env, y) {
   try {
     const a = await sadakatAyar(env); if (!a.aktif || !a.yorum || !y.eposta || !y.siparis_no) return null;
-    const ref = 'yorum:' + y.siparis_no; if ((await cuzdan(env, y.eposta)).hareket.some((h) => h.ref === ref)) return null; // sipariş başına bir kez
+    const ref = 'yorum:' + y.siparis_no; if (yorumOdulAlmis(await cuzdan(env, y.eposta))) return null; // müşteri başına yalnız ilk yorum
     const o = await env.SIPARIS.get('siparis:' + y.siparis_no, 'json');
     if (o && (['iptal', 'iade'].includes(o.durum) || (y.slug && (o.kalemler || []).filter((x) => x.slug === y.slug).length && (o.kalemler || []).filter((x) => x.slug === y.slug).every((x) => (x.iptal || 0) + (x.iade || 0) >= (+x.adet || 0))))) return null; // iade edilmiş ürüne ödül yok
-    return await cuzdanHareket(env, y.eposta, a.yorum, 'Sipariş ' + y.siparis_no + ' için yorum ödülü', ref, y.slug ? { slug: y.slug } : null);
+    const c = await cuzdanHareket(env, y.eposta, a.yorum, 'Sipariş ' + y.siparis_no + ' için ilk yorum ödülü', ref, y.slug ? { slug: y.slug } : null);
+    if (c && !c.yorum_odul) { c.yorum_odul = true; await env.SIPARIS.put('cuzdan:' + ep(y.eposta), JSON.stringify(c)); }
+    return c;
   } catch (e) { return null; }
 }
 // Saatlik: teslimattan kupon_gun gün geçmiş siparişlere kupon; gönder(o, kupon) e-postayı yollar
@@ -168,7 +173,7 @@ export async function kuponZamanla(env, gonder) {
 export async function uyeCuzdan(env, eposta) {
   const c = await cuzdan(env, eposta), L = (await env.SIPARIS.get('kupon-e:' + ep(eposta), 'json')) || [];
   const K = (await Promise.all(L.slice(0, 20).map((k) => env.SIPARIS.get('kupon:' + k, 'json')))).filter(Boolean).map((k) => ({ kod: k.kod, oran: k.oran, son: k.son, kullanildi: !!k.kullanildi, gecerli: !k.kullanildi && Date.parse(k.son) > Date.now() }));
-  return { bakiye: c.bakiye, hareket: c.hareket.slice(0, 30), kuponlar: K, ayar: await sadakatAyar(env) };
+  return { bakiye: c.bakiye, hareket: c.hareket.slice(0, 30), kuponlar: K, ayar: await sadakatAyar(env), yorumOdulAlindi: yorumOdulAlmis(c) };
 }
 // Panel: GET|PUT /loyalty/settings, GET /loyalty/wallet?email=
 export async function sadakatApi(req, env, p, j, kim) {

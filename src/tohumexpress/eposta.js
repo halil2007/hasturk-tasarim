@@ -403,7 +403,7 @@ ${dugme(SITE + '/giris', 'Giriş yap')}`;
 <p style="margin:0">#${esc(v.no)} numaralı siparişinizi bizden aldığınız için teşekkür ederiz. Bir sonraki siparişinizde kullanabilmeniz için size özel, tek kullanımlık bir indirim kuponu tanımladık.</p>
 <p style="margin:16px 0;text-align:center"><span style="display:inline-block;border:2px dashed #1f6b3a;border-radius:12px;padding:12px 22px;font-size:20px;font-weight:bold;letter-spacing:2px;color:#1f6b3a">${esc(v.kod)}</span></p>
 <p style="margin:0;font-size:14px;color:#4a5560">Kupon yalnız bu e-posta adresiyle (${esc(v.eposta)}) verilen siparişte geçerlidir, bir kez kullanılabilir ve ${son} tarihine kadar geçerlidir. Ödeme sayfasında "İndirim kuponu" alanına yazmanız yeterli.</p>
-${v.yorum ? `<p style="margin:14px 0 0;font-size:14px">Aldığınız ürünleri değerlendirirseniz her sipariş için <b>${tl(v.yorum)}</b> mağaza puanı kazanırsınız.</p>` : ''}
+${v.yorum ? `<p style="margin:14px 0 0;font-size:14px">Aldığınız ürünlere yazdığınız ilk yorum onaylandığında bir kerelik <b>${tl(v.yorum)}</b> mağaza puanı kazanırsınız.</p>` : ''}
 ${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
     return { konu: 'Size özel %' + v.oran + ' indirim kuponunuz', html: kabuk('İndirim kuponu', govde, 'Bu e-postayı Tohum Express\'ten verdiğiniz sipariş nedeniyle aldınız.<br>') };
   },

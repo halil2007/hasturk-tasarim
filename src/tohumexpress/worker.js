@@ -57,7 +57,7 @@ import { sepetGeri } from './sepet-terk.js';
 import { raporApi, favIstek } from './rapor.js';
 import { pazarlamaApi, popupIstek, POPUP_JS, pzTiklama, pazarlamaZamanla } from './pazarlama.js';
 import { kampanyaOnizle, kampanyaApi, adetIlerleme } from './kampanya.js';
-import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle, kuponApi } from './cuzdan.js';
+import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle, kuponApi, cuzdan, yorumOdulAlmis } from './cuzdan.js';
 import { epostaOlay, epostaYenidenDene } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
 import { psBlogListe, psBlogSayfa, psBlogKv } from './petshop-blog.js';
@@ -297,7 +297,7 @@ export default {
     ctx.waitUntil(pazarlamaZamanla(env, BASE)); // planlı e-posta/SMS kampanyaları, süren gönderimler, geri kazanım
     // Teslimattan sonra müşteriye özel kupon; siparişin devamı olarak her müşteriye gönderilir (işletme kararı, 30 Kasım 2026)
     ctx.waitUntil(kuponZamanla(env, async (o, k) => { const e = String((o.musteri && o.musteri.eposta) || '').toLowerCase(); if (!e) return;
-      await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: (await sadakatAyar(env)).yorum }); }));
+      await epostaOlay(env, 'kupon', { eposta: e, ad: o.musteri.ad, no: o.no, kod: k.kod, oran: k.oran, son: k.son, yorum: yorumOdulAlmis(await cuzdan(env, e)) ? 0 : (await sadakatAyar(env)).yorum }); }));
     ctx.waitUntil(modaStokBildir(env, BASE).catch(() => 0)); // Moda: bedene göre gelince haber ver (özellik açıkken)
     if (ev.cron === '5 6 * * *') ctx.waitUntil(dusukStokKontrol(env, BASE, URUNLER));
     if (ev.cron === '5 6 * * *') ctx.waitUntil((async () => { try { const ub = await urunbulAyar(env, true); if (!ub || (ub.aktif !== false && ub.capraz && (ub.capraz.mod !== 'kural' || ub.capraz.cokSatan === 'otomatik'))) await urunbulVeriHesapla(env); } catch (e) {} })()); // günlük düşük stok uyarısı
