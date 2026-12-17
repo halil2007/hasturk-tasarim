@@ -227,7 +227,7 @@ ozet: Serada toprağa doğrudan ekmek yerine yükseltilmiş bir sebze yatağı k
 etiketler: sera, sebze yatağı, yükseltilmiş yatak, U yatak, kış serası
 gorsel: p22-seraya-sebze-yatagi
 gorsel_alt: Küçük bir seranın yanında yükseltilmiş sebze yatağında yetişen bitkiler
-urunler: galvaniz-sera-iskeleti-3-8-m2-ve-u-sekilli-sebze-yatagi-seti, moduler-yukseltilmis-bahce-yatagi-281-litre, moduler-yukseltilmis-bahce-yatagi-198-litre, galvaniz-sera-iskeleti-likya-medium-6-8-m2
+urunler: galvaniz-sera-iskeleti-3-8-m2-ve-u-sekilli-sebze-yatagi-seti, moduler-yukseltilmis-bahce-yatagi-281-litre, moduler-yukseltilmis-bahce-yatagi-198-litre, galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi
 kisaca: Seraya sebze yatağı yerleştirirken önce ortada en az 60–70 cm yürüme yolu bırakılır, yataklar iki yana ya da U şeklinde arka kenarı da dolaşacak biçimde yerleştirilir. Yatağın her noktasına yoldan uzanabilmek için genişlik 60–85 cm'yi geçmemelidir. Yatak iyi drene olan, organik maddece zengin toprakla doldurulur.
 @govde
 Sera kurduktan sonra ilk soru şudur: Toprağa mı ekeceğim, yatak mı kuracağım? Seranın zemini çoğu zaman sıkışmış, taşlı ya da verimsiz olur. Üstelik toprağa doğrudan ekim yapıldığında seranın içi kısa sürede çamurlu bir alana dönüşür. Yükseltilmiş bir sebze yatağı ise toprağı sınırlar, drenajı iyileştirir ve yürüme yolunu temiz tutar. Bu yazıda seraya sebze yatağı nasıl yerleştirilir, hangi düzen küçük serada en çok verimi verir, adım adım anlatıyoruz.
@@ -260,9 +260,9 @@ Küçük seralarda en verimli düzen genellikle U şeklidir: İki yan duvar boyu
 
 ## Daha büyük serada iki sıra yatak
 
-Daha uzun seralarda U yerine iki paralel yatak kurmak da iyi bir çözümdür. Ürün bilgilerimize göre Likya Medium sera iskeleti 2,2 × 3 m tabanlıdır. 2,2 m genişlikte ortada 70 cm'lik bir yol bırakıldığında iki yanda yaklaşık 70–75 cm'lik ekim şeritleri kalır. Bu şeritlere modüler yükseltilmiş bahçe yataklarını arka arkaya dizebilirsiniz. Örneğin 110 × 60 cm ölçüsündeki 198 litrelik yatak dar şeritlere, 110 × 85 cm ölçüsündeki 281 litrelik yatak daha geniş alanlara uygundur. Modüler yataklar uygun ek parçalarla genişletilebilir.
+Daha uzun seralarda U yerine iki paralel yatak kurmak da iyi bir çözümdür. Ürün bilgilerimize göre Likya sera iskeletinin 2,23 × 3,08 m modeli 2,23 m genişliğindedir. Ortada 70 cm'lik bir yol bırakıldığında iki yanda yaklaşık 75 cm'lik ekim şeritleri kalır. Bu şeritlere modüler yükseltilmiş bahçe yataklarını arka arkaya dizebilirsiniz. Örneğin 110 × 60 cm ölçüsündeki 198 litrelik yatak dar şeritlere, 110 × 85 cm ölçüsündeki 281 litrelik yatak daha geniş alanlara uygundur. Modüler yataklar uygun ek parçalarla genişletilebilir.
 
-[ürün:galvaniz-sera-iskeleti-likya-medium-6-8-m2]
+[ürün:galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi]
 
 ## Yatağı doldurmak
 

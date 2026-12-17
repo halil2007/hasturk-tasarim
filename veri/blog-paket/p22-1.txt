@@ -11,7 +11,7 @@ ozet: Bahçe yapılarında, raflarda ve tellerde sık duyduğumuz galvaniz aslı
 etiketler: galvaniz, galvanizli çelik, paslanmaz, bahçe yapıları, çinko kaplama
 gorsel: p22-galvaniz-nedir
 gorsel_alt: Galvaniz kaplamadan yeni çıkmış, gümüş renkli parlak çelik borular
-urunler: galvaniz-sera-ve-kumes-iskeleti-3-8-m2, galvaniz-bahce-kemeri-duz-cati-1-bolum, galvaniz-genis-kiler-rafi-iskeleti-5-katli-131x46x196-cm
+urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, galvaniz-bahce-kemeri-duz-cati-1-bolum, galvaniz-genis-kiler-rafi-iskeleti-5-katli-131x46x196-cm
 kisaca: Galvaniz, çeliğin üzerine kaplanan çinko tabakasıdır. Çinko havayla temas eden yüzeyi örter ve çizilen yerlerde bile alttaki çeliği korur; bu sayede galvanizli çelik açık havada boyasız çelikten çok daha uzun süre paslanmadan kalır. Yine de paslanmaz çelik değildir: tuzlu, asidik ya da sürekli ıslak ortamda kaplama zamanla incelir.
 @govde
 Bahçe için sera, raf, kafes ya da tel bakarken ürün açıklamalarında sık sık aynı kelimeyle karşılaşırız: galvaniz. Peki galvaniz nedir, çeliği nasıl korur ve galvanizli bir yapı yıllarca paslanmadan kalır mı? Bu sorunun cevabını bilmek, açık havada kullanılacak bir ürünü seçerken ve aldıktan sonra bakımını yaparken işinizi kolaylaştırır. Bu yazıda galvanizi teknik ayrıntıya boğmadan, bahçe ve ev kullanımı açısından anlatıyoruz.
@@ -53,9 +53,9 @@ Galvanizli çelik; çit telleri, yağmur oluğu, çatı sacı, elektrik direkler
 - **Raf ve tezgâhlar:** Garaj, kiler, sera ve balkon gibi nemin değişken olduğu yerler.
 - **Bahçe kemerleri ve destekler:** Tırmanıcı bitkilerin sardığı, sulama suyuyla ıslanan yapılar.
 
-Mağazamızdaki galvaniz modüler yapılar 30×30×1,2 mm galvaniz kutu profillerden kurulur. Ürün açıklamalarımızda belirtildiği gibi profillerin galvaniz kaplaması dış mekânda paslanmaya karşı korur; köşelerdeki fiber katkılı poliamid konnektörler profilleri boşluksuz tutar ve kurulum kaynaksız, civatalıdır.
+Mağazamızdaki galvaniz modüler yapılar 30×30×1,2 mm galvaniz kutu profillerden kurulur. Ürün açıklamalarımızda belirtildiği gibi profillerin galvaniz kaplaması dış mekânda paslanmaya karşı korur; köşelerdeki konnektörler (modele göre fiber katkılı poliamid ya da cam elyaf takviyeli) profilleri boşluksuz tutar ve kurulum kaynaksız, civatalıdır.
 
-[ürün:galvaniz-sera-ve-kumes-iskeleti-3-8-m2]
+[ürün:galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi]
 
 Kaynaksız sistemin galvaniz açısından bir avantajı daha vardır: Kaynak yapılan noktalarda kaplama yanar ve çelik açıkta kalır. Civatayla birleştirilen bir iskelette kaplama bütün kalır.
 
@@ -115,7 +115,7 @@ ozet: Bahçede küçük bir sera kurmak sanıldığından kolaydır. Yer seçimi
 etiketler: hobi serası, sera kurulumu, bahçe serası, sera iskeleti, galvaniz sera
 gorsel: p22-hobi-serasi-kurulumu
 gorsel_alt: Bahçede yeşil bitkilerin arasında duran küçük, camlı bir hobi serası
-urunler: galvaniz-sera-iskeleti-likya-medium-6-8-m2, galvaniz-sera-iskeleti-olimpos-5-3-m2, galvaniz-sera-ve-kumes-iskeleti-3-8-m2
+urunler: galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi, galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi
 kisaca: Hobi serası kurulumu dört adımda yapılır: güneşli ve rüzgârdan korunan bir yer seçilir, zemin düzlenir, iskelet kılavuza göre birleştirilip zemine sabitlenir, son olarak sera naylonu ya da polikarbon örtü gerilir. Kapı ve havalandırma hâkim rüzgârın tersine bakmalı, iskelet mutlaka zemine bağlanmalıdır.
 @govde
 Kışın taze yeşillik toplamak, ilkbaharda fideleri erkenden hazırlamak ya da soğuğa hassas bitkileri korumak isteyenlerin aklına gelen ilk çözüm küçük bir seradır. İyi haber şu ki hobi serası kurulumu için kalabalık bir ekip ya da kaynak makinesi gerekmez. Doğru yer, düz bir zemin ve dikkatle sıkılmış civatalarla bir hafta sonunda serayı kurup kullanmaya başlayabilirsiniz. Bu yazıda bahçede sera nasıl kurulur sorusunu sırasıyla cevaplıyoruz.
@@ -133,18 +133,19 @@ Seranın verimini en çok belirleyen şey yeridir. Yer seçerken şunlara bakın
 
 Sera küçük gelirse ilk yıldan dar gelir; çok büyük olursa ısıtması ve bakımı zorlaşır. Ne yetiştireceğinizi ve kaç tezgâh, kaç yatak koyacağınızı düşünerek ölçü seçin. Mağazamızdaki modüler sera iskeletlerinin ürün bilgilerine göre seçenekler şöyledir:
 
-| Model | Taban | Alan | Tepe yüksekliği |
-| --- | --- | --- | --- |
-| Sera ve kümes iskeleti | 1,6 × 2,35 m | 3,8 m² | 2,35 m |
-| Olimpos | 2,35 × 2,25 m | 5,3 m² | 2,7 m |
-| Likya Medium | 2,2 × 3 m | 6,8 m² | 2,7 m |
-| Olimpos Large | 3,9 × 2,25 m | 9 m² | 2,7 m |
-| Likya Large | 2,2 × 4,5 m | 10 m² | 2,7 m |
-| Likya XLarge | 2,2 × 6 m | 13 m² | 2,7 m |
+| Model | Taban | Alan | Tepe yüksekliği | Giriş |
+| --- | --- | --- | --- | --- |
+| Olimpos | 1,58 × 2,35 m | 3,7 m² | 2,34 m | Menteşeli kapı |
+| Likya | 2,23 × 3,08 m | 6,9 m² | 2,64 m | Kapısız |
+| Likya | 2,23 × 4,61 m | 10,3 m² | 2,64 m | Kapısız |
+| Olimpos | 2,98 × 4,13 m | 12,3 m² | 3,55 m | Menteşeli kapı |
+| Likya | 2,23 × 6,13 m | 13,7 m² | 2,64 m | Kapısız |
+| Likya | 2,94 × 6,11 m | 17,9 m² | 3,50 m | Kapısız |
+| Likya | 2,94 × 8,13 m | 23,9 m² | 3,50 m | Kapısız |
 
-Modellerin çoğunda yan duvar yüksekliği 1,6 m'dir; beşik çatı sayesinde ortada ayakta rahat çalışılır.
+Yan duvar (saçak) yüksekliği küçük modellerde 1,5 m dolayında, büyük modellerde 2 m'nin biraz üzerindedir; beşik çatı sayesinde ortada ayakta rahat çalışılır. Likya serisi iki ucu açık tarla serasıdır; kapılı ve kapalı bir hobi serası istiyorsanız Olimpos serisine bakın.
 
-[ürün:galvaniz-sera-iskeleti-likya-medium-6-8-m2]
+[ürün:galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi]
 
 ## Zemini hazırlamak
 
@@ -166,7 +167,7 @@ Kaynaksız sistemlerde iş oldukça sadedir: Profiller konnektörlere takılır 
 
 Bu iş iki kişiyle çok daha rahat ve güvenli yapılır. Rüzgârlı günde kurulum yapmayın.
 
-[ürün:galvaniz-sera-iskeleti-olimpos-5-3-m2]
+[ürün:galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi]
 
 ## Seranın örtüsünü seçmek ve germek
 
@@ -229,7 +230,7 @@ ozet: Bahçe aletleri, hortumlar, saksılar ve gübre çuvalları için ayrı bi
 etiketler: bahçe deposu, depo yapımı, konteyner iskeleti, sandviç panel, bahçe düzeni
 gorsel: p22-bahce-deposu-yapimi
 gorsel_alt: Bahçede sarmaşık yaprakları arasında duran metal bir bahçe deposu
-urunler: galvaniz-konteyner-iskeleti-standart-kisa-2-08-x-3-10-x-2-08-m, galvaniz-konteyner-iskeleti-saglam-uzun-yan-kapili-2-35-x-6-23-x-2-35-m, galvaniz-sera-ve-kumes-iskeleti-3-8-m2
+urunler: galvaniz-konteyner-iskeleti-standart-kisa-2-08-x-3-10-x-2-08-m, galvaniz-konteyner-iskeleti-saglam-uzun-yan-kapili-2-35-x-6-23-x-2-35-m
 kisaca: Bahçe deposu yapımı için önce eşyalarınıza göre ölçü belirlenir, düz ve su tutmayan bir zemin hazırlanır, iskelet kurulup zemine sabitlenir, ardından duvar ve çatı sandviç panel ya da trapez sacla, taban OSB levhayla kaplanır. Çatıya hafif eğim verilir, kapı kilitlenir ve içeride raf ve askı düzeni kurulur.
 @govde
 Bahçesi olan herkes bir noktada aynı sorunla karşılaşır: Çapa, kürek, hortum, boş saksılar, gübre çuvalları ve kışın içeri alınması gereken minderler nereye konacak? Garaj dolar, balkon taşar, eşyalar yağmurda kalır. Çözüm bahçenin bir köşesine kurulan küçük bir depodur. Bu yazıda bahçe deposu yapımını, ölçü seçiminden iç düzene kadar adım adım anlatıyoruz.
@@ -246,7 +247,7 @@ Mağazamızdaki galvaniz konteyner iskeletleri 10 ve 20 feet konteyner boyundad�
 
 [ürün:galvaniz-konteyner-iskeleti-standart-kisa-2-08-x-3-10-x-2-08-m]
 
-Daha küçük bir alan yeterliyse 1,6 × 2,35 m tabanlı sera ve kümes iskeleti de kapalı bir kaplamayla bahçe aletleri için depo olarak kullanılabilir. Garajınızda yer varsa önce [garaj düzenleme](/garaj-duzenleme) yazımızdaki raf önerileriyle mevcut alanı değerlendirmeyi de düşünebilirsiniz.
+Daha küçük bir alan yeterliyse ve garajınızda yer varsa önce [garaj düzenleme](/garaj-duzenleme) yazımızdaki raf önerileriyle mevcut alanı değerlendirmeyi de düşünebilirsiniz.
 
 ## Yer ve zemin
 

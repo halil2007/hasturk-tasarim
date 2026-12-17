@@ -389,7 +389,9 @@ const KAYNAK_ANAHTAR = (() => {
   return 'kaynak_' + h.toString(36) + '_' + s.length.toString(36);
 })();
 // Aynı arama niyetine ikinci yazı (yamyamlık): yayına girmemiş kopyalar taslağa alınır, adresleri yaşayan yazıya yönlenir (site.js > KOPYA_YON)
-export const KOPYA_YON = { 'nane-yetistirme': 'saksida-nane-yetistirme', 'su-boncuklari': 'su-boncugu-hidrojel-nasil-kullanilir', 'aspirin-suyu-bitkiye': 'bitkilere-aspirin', 'roka-yetistirme': 'roka-ve-tere-yetistirme', 'aloe-vera-cogaltma-yavru-ayirma': 'aloe-vera-bakimi-ve-cogaltma', 'sulama-sistemi-kislatma': 'hortum-kislatma' };
+export const KOPYA_YON = { 'nane-yetistirme': 'saksida-nane-yetistirme', 'su-boncuklari': 'su-boncugu-hidrojel-nasil-kullanilir', 'aspirin-suyu-bitkiye': 'bitkilere-aspirin', 'roka-yetistirme': 'roka-ve-tere-yetistirme', 'aloe-vera-cogaltma-yavru-ayirma': 'aloe-vera-bakimi-ve-cogaltma', 'sulama-sistemi-kislatma': 'hortum-kislatma',
+  // Search Console'da görünen (Kasım 2026) ama içerikte olmayan hatalı adres: doğru yazıya 301
+  'kasim-ayinda-hangi-cicekler-cicekler-ekilir': 'kasim-ayinda-hangi-cicekler-ekilir' };
 async function yaziKopyaIptal(db) {
   const l = Object.keys(KOPYA_YON);
   await db.batch([

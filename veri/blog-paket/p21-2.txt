@@ -233,7 +233,7 @@ ozet: Bahçede birkaç tavukla taze yumurta ve doğal bir döngü kurmak mümkü
 etiketler: küçük kümes, hobi tavukçuluğu, tavuk kümesi, kümes iskeleti, bahçede tavuk
 gorsel: p21-kucuk-kumes
 gorsel_alt: Bahçede çimenlerin üzerinde gezinen birkaç kahverengi tavuk
-urunler: galvaniz-mini-kumes-iskeleti-1-5-m2, galvaniz-sera-ve-kumes-iskeleti-3-8-m2
+urunler: galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-1-05-m-5-tavuk-cekilebilir-tabansiz, galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-2-08-m-12-tavuk-cekilebilir-tabansiz
 kisaca: Küçük kümes için hobi tavukçuluğunda sık kullanılan ölçü, kapalı bölümde tavuk başına yaklaşık 0,3–0,5 m², gezinti alanında ise tavuk başına 1 m² ve üzeridir. Kümes düz, su birikmeyen bir zemine kurulur, kümes teliyle boşluksuz kaplanır ve üstü yağmura karşı örtülür.
 @govde
 Bahçede birkaç tavuk beslemek son yıllarda giderek daha çok ilgi görüyor. Taze yumurta, mutfak artıklarının değerlendirilmesi ve bahçeye gelen doğal gübre bu ilginin başlıca nedenleri. Ancak başarılı bir başlangıç için tavukların güvenli, kuru ve yeterince geniş bir yuvası olmalı. Bu yazıda küçük kümes kurmak isteyenler için alan hesabını, yer seçimini, kaplama ve iç düzeni adım adım anlatıyoruz.
@@ -251,15 +251,15 @@ Bu değerler ırka ve iklime göre değişir; iri ırklar daha fazla alan ister.
 
 ## Hazır iskelet mi, sıfırdan yapım mı?
 
-Küçük kümes yapmak için ahşap ya da metal bir iskelet gerekir. Kaynak ve marangozluk bilgisi gerektirmeyen hazır iskeletler işi kolaylaştırır. Galvaniz mini kümes iskeletimiz 1 × 1,5 m tabanlı ve 1,6 m tepe yüksekliğindedir; kullanım alanı yaklaşık 1,5 m²'dir. Ürün açıklamasında belirtildiği gibi bahçede birkaç tavukla hobi tavukçuluğuna başlamak isteyenler için tasarlanmıştır. Kapı kanatlı ve beşik çatılıdır.
+Küçük kümes yapmak için ahşap ya da metal bir iskelet gerekir. Kaynak ve marangozluk bilgisi gerektirmeyen hazır iskeletler işi kolaylaştırır. Mağazamızdaki hareketli tavuk kümesi iskeletlerinin en küçüğü, ürün açıklamasına göre 2,06 × 1,05 m ölçüsündedir (2,2 m² taban), mahya yüksekliği 1,67 m'dir ve 5 tavuğa kadar uygundur. Tabansız olduğu için çimin üstüne kurulur; 1–2 günde bir boyu kadar ileri çekildiğinde tavuklar taze çimde otlar. Tavana kadar uzanan menteşeli bir kapısı vardır.
 
-[ürün:galvaniz-mini-kumes-iskeleti-1-5-m2]
+[ürün:galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-1-05-m-5-tavuk-cekilebilir-tabansiz]
 
-Daha fazla tavuk düşünüyorsanız 1,6 × 2,35 m tabanlı, 2,35 m tepe yüksekliğindeki 3,8 m² modüler iskelet tel ile kaplandığında kümes olarak kullanılabilir. Aynı iskelet sera örtüsüyle kaplanarak sera, levha kaplamayla bahçe deposu da olabilir.
+Daha fazla tavuk düşünüyorsanız aynı serinin 2,06 × 2,08 m ölçüsündeki (4,3 m² taban) modeli 12 tavuğa kadar uygundur. Ürün açıklamasına göre tel kafes, çatı örtüsü ve zemin sabitleme malzemesi pakete dahil değildir; kutudan galvaniz iskelet ve kapı kanadı çıkar.
 
-[ürün:galvaniz-sera-ve-kumes-iskeleti-3-8-m2]
+[ürün:galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-2-08-m-12-tavuk-cekilebilir-tabansiz]
 
-Her iki iskelet de kaynaksız kurulur: Profiller konnektörlere takılır ve civatayla sıkılır. Profillerin galvaniz kaplaması dış mekânda paslanmaya karşı korur; iskelet sökülüp başka bir yere kurulabilir.
+Her iki iskelet de galvaniz kaplı 30 × 30 × 1,2 mm kutu profillerden civatalı ve kaynaksız kurulur. Köşeler kazık ya da ağırlıkla zemine sabitlenir; kümesin yeri değiştirilirken bu sabitlemeler çıkarılıp yeniden yapılır.
 
 ## Yer seçimi
 
@@ -308,14 +308,14 @@ Küçük kümes kurmak için önce tavuk sayısına göre alanı hesaplayın, d�
 S: Küçük kümes için tavuk başına ne kadar alan gerekir?
 C: Hobi tavukçuluğunda kapalı bölümde tavuk başına yaklaşık 0,3–0,5 m², gezinti alanında ise tavuk başına 1 m² ve üzeri sık kullanılan bir ölçüdür. İri ırklar daha fazla alan ister.
 
-S: Mini kümes iskeletinin ölçüleri nedir?
-C: Taban 1 × 1,5 m, yan duvar yüksekliği 1 m, tepe yüksekliği 1,6 m'dir; kullanım alanı yaklaşık 1,5 m²'dir.
+S: Hareketli kümes iskeletinin ölçüleri nedir?
+C: Ürün açıklamasına göre küçük model 2,06 × 1,05 m (2,2 m² taban) ve 5 tavuk, büyük model 2,06 × 2,08 m (4,3 m² taban) ve 12 tavuk içindir; saçak yüksekliği 1,04 m, mahya yüksekliği 1,67 m'dir.
 
 S: Kümes teli ve çatı örtüsü pakette var mı?
-C: Hayır. Ürün iskelet setidir; profiller, konnektörler, civata, somun ve anahtarlar kutudadır. Kümes teli ve çatı örtüsü ihtiyaca göre ayrıca seçilir.
+C: Hayır. Ürün açıklamasına göre tel kafes, çatı örtüsü ya da branda, zemin sabitleme malzemesi, yemlik ve suluk pakete dahil değildir; kutudan galvaniz iskelet ve kapı kanadı çıkar.
 
 S: Kümes kurmak için kaynak gerekir mi?
-C: Hayır. Profiller konnektörlere takılır ve civatalarla sıkılır; kurulum için gereken anahtarlar kutudadır.
+C: Hayır. Galvaniz kutu profiller civatayla birleştirilir; kaynak gerekmez.
 
 ### YAZI
 slug: ari-kovani-yerlesimi

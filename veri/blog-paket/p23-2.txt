@@ -196,7 +196,7 @@ ozet: Tavuklar soğuğa sanıldığından dayanıklıdır; onları asıl zorlaya
 etiketler: kümes, tavuk, hobi tavukçuluğu, kış hazırlığı, bahçe
 gorsel: p23-kumesi-kisa-hazirlama
 gorsel_alt: Karın üzerinde yan yana duran kızıl kahverengi tavuklar
-urunler: galvaniz-mini-kumes-iskeleti-1-5-m2, galvaniz-sera-ve-kumes-iskeleti-3-8-m2
+urunler: galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-1-05-m-5-tavuk-cekilebilir-tabansiz, galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-2-08-m-12-tavuk-cekilebilir-tabansiz
 kisaca: Kümesi kışa hazırlarken amaç ısıtmak değil, kuru ve cereyansız bir ortam sağlamaktır. Çatıdan ve tavuk hizasının üstünden havalandırma bırakılır, rüzgâr alan yüzler kapatılır, zemin kalın ve kuru altlıkla örtülür. Su kabının donması önlenir, tüneklerin ve yuvaların durumu kontrol edilir, kümes zemini yağmur suyundan korunur.
 @govde
 Bahçesinde birkaç tavuk besleyenlerin kış yaklaşırken ilk düşündüğü şey genellikle soğuktur: "Tavuklar üşür mü, kümesi ısıtmalı mıyım?" Oysa sağlıklı tavuklar tüyleri sayesinde soğuğa sanıldığından çok daha dayanıklıdır. Kışın onları asıl zorlayan şey soğuğun kendisi değil; kümesin içindeki nem, ıslak altlık ve tavukların üzerine doğrudan esen rüzgârdır. Bu yazıda kümesi kışa hazırlama işini sekiz pratik adımda topladık.
@@ -238,11 +238,11 @@ Tavuklar kışın gece tünekte birbirine sokularak ısınır. Tünekler yerden 
 
 Kış öncesi kümesin iskeletini, çatı örtüsünü ve kapılarını kontrol edin. Gevşemiş vidaları sıkın, yırtılmış örtüleri değiştirin. Kar yükü olan bölgelerde çatıda biriken karı düzenli olarak temizleyin. Kümesin yağmur suyunu içeri almaması, zemine su göllenmemesi için kümesin etrafına hafif bir eğim ya da drenaj kanalı vermek altlığın kuru kalmasına çok yardımcı olur.
 
-Yeni bir kümes kurmayı ya da mevcut kümesinizi yenilemeyi düşünüyorsanız kaynaksız kurulan galvaniz iskeletler pratik bir seçenektir. Ürün açıklamalarında belirtildiği gibi galvaniz kaplamalı profiller dış mekânda paslanmaya karşı korunur; iskelet, kümes teli ve çatı örtüsüyle kaplanarak kullanılır ve gerektiğinde sökülüp başka yere kurulabilir. Galvanizin neden dış mekânda tercih edildiğini [galvaniz nedir](/galvaniz-nedir) yazımızda anlattık.
+Yeni bir kümes kurmayı ya da mevcut kümesinizi yenilemeyi düşünüyorsanız kaynaksız kurulan galvaniz iskeletler pratik bir seçenektir. Ürün açıklamalarında belirtildiği gibi galvaniz kaplamalı profiller dış mekânda paslanmaya karşı korunur; iskelet, kümes teli ve çatı örtüsüyle kaplanarak kullanılır. Tel ve örtü pakete dahil değildir. Galvanizin neden dış mekânda tercih edildiğini [galvaniz nedir](/galvaniz-nedir) yazımızda anlattık.
 
-[ürün:galvaniz-mini-kumes-iskeleti-1-5-m2]
+[ürün:galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-1-05-m-5-tavuk-cekilebilir-tabansiz]
 
-[ürün:galvaniz-sera-ve-kumes-iskeleti-3-8-m2]
+[ürün:galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-2-08-m-12-tavuk-cekilebilir-tabansiz]
 
 ## 7. Işık ve gün uzunluğu
 
