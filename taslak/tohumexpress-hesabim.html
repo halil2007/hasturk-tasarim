@@ -1235,7 +1235,7 @@ function oneriMotoru(D) {
   const genelBesin = (s) => T(s, 'besin').filter((x) => /genel|tüm bitki/.test(ad(x)));
   const SAKSI = ['saksi', 'saksi-balkon', 'saksi-bahce']; // genel amaçlı saksılar (orkide/kaktüs/sera saksısı ayrı)
   const sulama = (s) => T(s, 'sulama-kap', 'sulama-aparat').filter((x) => x !== s);
-  // ---- Canlı bitkiler (bitkim): türe özel toprak, bitki grubuna göre besin, boya göre dekoratif saksı ----
+  // ---- Canlı bitkiler: türe özel toprak, bitki grubuna göre besin, boya göre dekoratif saksı ----
   // Türe özel toprak: bitkinin adındaki tür adı ↔ toprağın adındaki tür adı (ilk eşleşen); yoksa iç mekân / çiçekli / dış mekân genel toprağı
   const BTOP = [[/atatürk çiçeği|ponsetya|poinsettia/, 'hg-ataturk-cicegi-topragi'], [/zeytin/, 'hg-zeytin-agaci-topragi'], [/bonsai|ginseng|ligustrum/, 'hg-bonsai-saksi-topragi'],
     [/limon/, 'limon-agaci-topragi-ozel-organik-karisim'], [/areka|dypsis/, 'areka-palmiyesi-topragi'], [/monstera|deve taban|philodendron|rhaphidophora/, 'hg-monstera-deve-tabani-topragi'],
