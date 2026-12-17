@@ -191,7 +191,8 @@ def ekipman_sayfa(h, f):
     K = lambda k, a=None: '/kategori?k=' + k + ('&amp;alt=' + quote(a) if a else '')
     # Masaüstü üst menü
     m = re.search(r'<svg[^>]*><path d="m6 9 6 6 6-6"/></svg>', h)
-    if m and '<li class="hl">' in h and 'k=ekipman' not in h:
+    _n = re.search(r'<nav class="ust-nav".*?</nav>', h, re.S)
+    if m and _n and '<li class="hl">' in _n.group(0) and 'k=ekipman' not in _n.group(0):
         sub = ''.join(f'<li class="gb"><a href="{K(k, a)}">{_h.escape(ad[1:])}</a></li>' if ad.startswith('#') else f'<li><a href="{K(k, a)}">{_h.escape(ad)}</a></li>' for ad, k, a in EKIPMAN_MENU)
         li = (f'<li class="md"><a href="{K("ekipman")}" class="mdl">Bahçe Ekipmanları{m.group(0)}</a><div class="mega"><div class="wrap mg"><div class="ms"><div class="mh"><b>Bahçe Ekipmanları ve Halk Sağlığı</b><a href="{K("ekipman")}">Tümünü gör ›</a></div>'
               f'<ul style="columns:2;column-gap:28px">{sub}</ul></div></div></div></li>')
@@ -243,8 +244,10 @@ def bitki_sayfa(h, f):
     K = lambda k, a=None: '/kategori?k=' + k + ('&amp;alt=' + quote(a) if a else '')
     # Masaüstü üst menü: Fideler'den sonra
     m = re.search(r'<svg[^>]*><path d="m6 9 6 6 6-6"/></svg>', h)
-    capa = '<li class="md"><a href="tohumexpress-kategori.html?k=toprak" class="mdl">'
-    if m and capa in h and 'k=bitki' not in h:
+    _c = re.search(r'<li class="md"><a href="(?:tohumexpress-kategori\.html|/kategori)\?k=toprak" class="mdl">', h)
+    _n = re.search(r'<nav class="ust-nav".*?</nav>', h, re.S)
+    capa = _c.group(0) if _c else None
+    if m and capa and _n and 'k=bitki' not in _n.group(0):
         gr, cur = [], None
         for ad, k, a in BITKI_MENU:
             if ad.startswith('#'): cur = [ad[1:], []]; gr.append(cur)
@@ -254,8 +257,9 @@ def bitki_sayfa(h, f):
               f'<ul style="columns:3;column-gap:28px">{sub}</ul></div></div></div></li>')
         h = h.replace(capa, li + capa, 1)
     # Telefon menüsü: Fideler'den sonra
-    fc = '<a href="tohumexpress-kategori.html?k=fide"><img src="tohumexpress-foto/kat-fide.webp" alt="" loading="lazy">Fideler</a>'
-    if fc in h and 'kat-bitki' not in h:
+    _f = re.search(r'<a href="(?:tohumexpress-kategori\.html|/kategori)\?k=fide"><img src="tohumexpress-foto/kat-fide\.webp" alt="" loading="lazy">Fideler</a>', h)
+    fc = _f.group(0) if _f else None
+    if fc and 'kat-bitki' not in h:
         alt = ''.join(f'<a href="{K(kk, a)}">{_h.escape(ad)}</a>' for ad, kk, a in BITKI_MENU if a)
         h = h.replace(fc, fc + f'\n   <details class="ac"><summary><img src="tohumexpress-foto/kat-bitki.webp" alt="" loading="lazy">Bitkiler</summary><div class="alt"><a href="{K("bitki")}">Tüm canlı bitkiler</a>{alt}</div></details>', 1)
     if f == 'tohumexpress-kategori.html':
