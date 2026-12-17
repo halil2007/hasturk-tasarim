@@ -80,7 +80,8 @@ async function etki(env, c, ctx, kupon) {
       if (!tutar) { const ilk = Kd[0]; return { hata: ilk ? (A.hesap === 'toplam' ? 'Bu kampanya kapsamdaki ürünlerden toplam ' : 'Bu kampanya aynı üründen ') + ilk.adet + ' adet ve üzeri alımda geçerli.' : 'Bu kampanya sepetinize uygulanamadı.' }; } }
     else if (c.tur === 'xaly') { const x = c.xaly || {}, al = Math.max(1, +x.al || 1), kz = Math.max(1, +x.kazan || 1), or = Math.min(100, Math.max(1, +x.oran || 100));
       const B = []; U.forEach((y) => { for (let i = 0; i < Math.min(+y.adet, 200); i++) B.push(y.birim); }); B.sort((a, b) => b - a);
-      for (let i = 0; i + al + kz <= B.length; i += al + kz) for (let j = 0; j < kz; j++) tutar += B[i + al + j] * or / 100;
+      // X al Y öde: her (al+kazan) adette 'kazan' adet ücretsiz/indirimli; indirim sepetteki EN UCUZ ürünlere uygulanır (ör. 5 üründe en ucuz 1 ürün)
+      const bedava = Math.floor(B.length / (al + kz)) * kz; for (let j = B.length - bedava; j < B.length; j++) tutar += B[j] * or / 100;
       if (!tutar) return { hata: 'Bu kampanya için ' + (al + kz) + ' adet uygun ürün gerekir.' }; }
   }
   if (hk) tutar += hk.birim * Math.min(100, Math.max(1, +hd.oran || 100)) / 100;
