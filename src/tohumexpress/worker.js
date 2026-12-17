@@ -2,7 +2,7 @@
 // Yayın betiği (scripts/tohumexpress-taslak-yayinla.py) bu dosyanın başına sayfaları, ürün temelini ve yönlendirmeleri ekler:
 //   F (dosyalar), URUNLER, YONLENDIR, GIZLI, SITEMAP_URL, BASE
 import { katalogYaz, KATEGORILER } from './katalog-api.js';
-import { urunApi, katalogOku, canliBetik, canliKatman, merchantAkisi, birimFiyat, akisKimlikleri, urunAkisKimlikleri } from './katalog-api.js';
+import { kart2, urunApi, katalogOku, canliBetik, canliKatman, merchantAkisi, birimFiyat, akisKimlikleri, urunAkisKimlikleri } from './katalog-api.js';
 import { urunDisa } from './katalog-api.js';
 import { fiyatTeklifPublic, fiyatTeklifPanel } from './fiyat-teklif.js';
 import { siparisKaydet, siparisApi, siparisDisa, stokBildirim, stokBildirimListe, iletisimKaydet, mesajApi, odenmeyenKartIptal, odenmemisKart } from './siparis-api.js';
@@ -416,6 +416,7 @@ async function isle(req, env, ctx) {
     if (p.startsWith('/api/dijital/')) { const r = await dijitalPublic(req, env, p, json); if (r) return r; }
     if (p === '/api/odeme-ayar') return odemeAyarPublic(env);
     if (p === '/api/adet-ilerleme') return adetIlerleme(req, env, BASE, json, birimFiyat);
+    if (p === '/api/kart2' && req.method === 'GET') return kart2(env); // ürün kartı ikinci görsel
     if (p === '/api/kampanya') return kampanyaOnizle(req, env, BASE, json, await uyeOturum(req, env), birimFiyat);
     if (p === '/api/teklif') return teklifIstek(req, env, BASE, json);
     if (p.startsWith('/api/popup')) { const r = await popupIstek(req, env, p, json); if (r) return r; }

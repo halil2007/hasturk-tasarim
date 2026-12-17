@@ -17,6 +17,17 @@ export async function katalogOku(env) {
   if (!env || !env.SIPARIS) return {};
   return (await env.SIPARIS.get('katalog', { type: 'json' })) || {};
 }
+// Ürün kartında fareyle ikinci görsel (KART2, yayın betiği): katalog ürünlerinin ana görselden farklı ilk galeri görseli { anahtar: yol }.
+// Herkese açık, yalnız görsel yolları; 10 dk bellekte. Gizli/pasif ürünler verilmez.
+let K2 = null;
+export async function kart2(env) {
+  if (!K2 || Date.now() - K2.t > 600e3) {
+    const K = await katalogOku(env), o = {}, dir = (x) => { const a = String(x || '').split('/'); return a.length > 1 ? a[a.length - 2] : x; };
+    for (const [s, c] of Object.entries(K)) { if (!c || c.aktif === false || c.gizle || !Array.isArray(c.galeri) || c.galeri.length < 2) continue; const ana = dir(c.img || c.galeri[0]), y = c.galeri.find((x) => x && dir(x) !== ana); if (y) o[s] = y; }
+    K2 = { t: Date.now(), b: JSON.stringify(o) };
+  }
+  return new Response(K2.b, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
+}
 export async function katalogYaz(env, K) { await env.SIPARIS.put('katalog', JSON.stringify(K)); try { await env.SIPARIS.delete('urunbul-canli'); } catch (e) {} } // Ürün Bul canlı görüntüsü hemen yenilensin
 // Stok ekle ya da eşitle (satın alma teslimi, stok sayımı): [[anahtar, adet]]; bilinmeyen stok 0'dan başlar. Değişenleri döner.
 export async function stokAyarla(env, BASE, kalemler, mod = 'ekle') {

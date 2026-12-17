@@ -334,6 +334,25 @@ def kat_altlar(F):
         if a and a not in A.setdefault(k, []): A[k].append(a)
     return A
 
+# Ürün kartı: fareyle üzerine gelince ürünün ikinci görseli (kullanıcı isteği, 17 Aralık 2026). Yalnız fareli cihazlarda;
+# ikinci görseli olmayan üründe hiçbir şey değişmez. Görsel ilk fare hareketinde yüklenir (sayfa açılışını yavaşlatmaz).
+KART2_JS = """<style>/* KART2 */@media (hover:hover) and (pointer:fine){.card .im img.im2{opacity:0;transition:opacity .28s ease;pointer-events:none}.card:hover .im img.im2.hz{opacity:1}.card:hover .im img.im1x{opacity:0;transition:opacity .28s ease}}</style>
+<script>/* KART2 */(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+var G=function(){try{return typeof GAL!=='undefined'?GAL:null}catch(e){return null}},I=function(x){try{return typeof IMG==='function'?IMG(x):x}catch(e){return x}};
+var slug=function(c){var b=c.querySelector('[data-add]');if(b&&b.dataset.add)return b.dataset.add;var h=c.getAttribute('href')||'',m=h.match(/[?&]u=([^&#]+)/);if(m)return decodeURIComponent(m[1]);m=h.match(/^\/([^/?#]+)/);return m?decodeURIComponent(m[1]):''};
+var S=null,yukle=function(){if(!S)S=fetch('/api/kart2').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});return S};
+var kur=function(c,K){
+ var im=c.querySelector('.im'),a=im&&im.querySelector('img:not(.im2)'),s=slug(c),g=G(),L=g&&g[s];if(!a)return;
+ var src=a.getAttribute('src')||'',id=function(x){var p=String(x).split('/');return p.length>1?p[p.length-2]:x};
+ var y=(L&&L.length>1&&(L.find(function(x){return x&&src.indexOf(id(x))<0})||L[1]))||(K&&K[s]);if(!y||src.indexOf(id(y))>=0)return;
+ var b=new Image();b.className='im2';b.alt='';b.setAttribute('aria-hidden','true');b.decoding='async';if(getComputedStyle(im).position==='static')im.style.position='relative';var r=a.getBoundingClientRect(),q=im.getBoundingClientRect(),cs=getComputedStyle(a);b.style.cssText='position:absolute;margin:0;max-width:none;left:'+(r.left-q.left)+'px;top:'+(r.top-q.top)+'px;width:'+r.width+'px;height:'+r.height+'px;object-fit:'+(cs.objectFit||'contain');
+ b.onload=function(){if(!b.naturalWidth)return;b.classList.add('hz');a.classList.add('im1x')};b.onerror=function(){b.remove()};
+ b.src=I(String(y).replace('image_1080','image_540'));a.after(b)};
+document.addEventListener('mouseover',function(e){var c=e.target&&e.target.closest&&e.target.closest('.card');if(!c||c.dataset.k2)return;c.dataset.k2='1';yukle().then(function(K){if(c.matches(':hover'))kur(c,K);else delete c.dataset.k2})},{passive:true})})();</script>"""
+def kart_hover(h):
+    if 'class="card' not in h or '/* KART2 */' in h: return h
+    return h.replace('</body>', KART2_JS + '</body>', 1)
+
 def dosyalar():
     out = {}
     for f in sorted(os.listdir(TASLAK)):
@@ -343,7 +362,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
             h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
-            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(tek_secenek(bitki_sayfa(ekipman_sayfa(h, f), f))))
+            if not re.search(r'panel|eposta', f): h = kart_hover(hizli_sayfa(kalici_sepet(tek_secenek(bitki_sayfa(ekipman_sayfa(h, f), f)))))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri', bitki: 'Canlı bitkiler' }")
             h = kat_yol_sayfa(h, f)
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
