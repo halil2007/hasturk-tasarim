@@ -1213,7 +1213,7 @@ function TAMAMLA(s) {
 // Sepete doğrudan eklenebilecek anahtar: seçenekli üründe stoktaki ilk seçenek
 const ekleAnahtar = (s) => { const o = VARY[s]; if (!o) return s; const v = o.v.find((x) => x[3]) || o.v[0]; return s + '|' + v[0]; };
 // Sepetteki ürünlere göre öneri (sepette olanlar hariç)
-const sepetOneri = (L) => { const sayi = {}; const ic = new Set(L.map((x) => anaSlug(x[0]))); L.forEach(([k]) => TAMAMLA(anaSlug(k)).liste.slice(0, 6).forEach((x, i) => { if (!ic.has(x) && URUN[x][4]) sayi[x] = (sayi[x] || 0) + 10 - i; })); const R = Object.keys(sayi).sort((a, b) => sayi[b] - sayi[a]); return (R.length ? R : TK('PF', 'SSG', 'BV').filter((x) => !ic.has(x))).map(ekleAnahtar); };
+const sepetOneri = (L) => { const sayi = {}; const ic = new Set(L.map((x) => anaSlug(x[0]))); L.forEach(([k]) => TAMAMLA(anaSlug(k)).liste.slice(0, 6).forEach((x, i) => { if (!ic.has(x) && URUN[x][4]) sayi[x] = (sayi[x] || 0) + 10 - i; })); const R = Object.keys(sayi).sort((a, b) => sayi[b] - sayi[a]); const yedekYok = [...ic].some((x) => ['bitki', 'hasere', 'ekipman'].includes(KAT_C[x]) || /\bset\b|seti\b/i.test((URUN[x] || [''])[0])); /* bitki, yapay bitki, haşere, ekipman ve set sepetine toprak/gübre yedeği yok */ return (R.length ? R : yedekYok ? [] : TK('PF', 'SSG', 'BV').filter((x) => !ic.has(x))).map(ekleAnahtar); };
 // TAMAMLA_SON
 // Favoriler (tarayıcıda saklanır; üye girişiyle hesaba bağlanacak)
 const FAV_K = 'teFavori';
@@ -1237,7 +1237,7 @@ function card(s, opt = {}) {
   const badge = !p.stok ? '<span class="badge out">Tükendi</span>' : ind ? `<span class="badge">%${ind} indirim</span>` : opt.ata ? '<span class="badge atab">Ata tohumu</span>' : '';
   return `<a class="card${p.stok ? '' : ' is-out'}" href="tohumexpress-urun.html?u=${encodeURIComponent(s)}">
     <div class="im" style="${fitBg(s)}">${badge}${favBtn(s)}<img loading="lazy" src="${p.img}" alt="${esc(p.ad)}" style="${fitSt(s)}"></div>
-    <div class="bd"><span class="br">${esc(p.marka || 'TİGEM')}</span><h3>${esc(p.ad)}</h3>
+    <div class="bd">${p.marka ? `<span class="br">${esc(p.marka)}</span>` : ''}<h3>${esc(p.ad)}</h3>
     <div class="pr"><b>${tl(p.fiyat)}</b>${VARY[s] ? '<small style="font-weight:500;color:var(--muted);font-size:12.5px">\'den başlayan</small>' : ''}${p.eski ? `<s>${tl(p.eski)}</s>` : ''}</div>
     <button class="add" data-add="${s}">${!p.stok ? 'Gelince haber ver' : VARY[s] ? `${VARY[s].v.length} seçenek · Seç` : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Sepete ekle'}</button></div></a>`;
 }
