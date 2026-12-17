@@ -32,6 +32,20 @@ def kart(h):
         if ':' in t[:60] and len(t) <= 220: out.append(t)
     return birles(out)
 
+# Canlı ve yapay bitki açıklamaları: teknik tablo <tr><td>Özellik</td><td>Bilgi</td></tr> biçiminde (kart() yalnız th+td okur)
+ONCE = ('Bilimsel ad', 'Bitki boyu', 'Saksı çapı', 'Işık ihtiyacı', 'Sulama', 'Uygun sıcaklık', 'Nem', 'Evcil hayvanlar', 'Uygun yaşam alanları', 'Büyüme hızı', 'Yaygın adları')
+def bitki_kart(h):
+    h = h or ''
+    sat = {}
+    for tr in re.findall(r'<tr>(.*?)</tr>', h, re.S):
+        c = [duz(x) for x in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)]
+        if len(c) == 2 and c[0] and c[1]: sat.setdefault(c[0], c[1])
+    p = re.search(r'<p>(.*?)</p>', h, re.S)
+    giris = duz(p.group(1)) if p else ''
+    cumle = re.findall(r'[^.!?]+[.!?]', giris) or [giris]
+    out = [cumle[0].strip()] + [f'{k}: {sat[k]}' for k in ONCE if k in sat] + [f'{k}: {v}' for k, v in sat.items() if k not in ONCE]
+    return birles(out)
+
 def birles(satir):
     out, n = [], 0
     for x in satir:
@@ -59,6 +73,7 @@ def main():
         for sl, v in yukle(ad).items(): koy(sl, kart(v.get('aciklama') if isinstance(v, dict) else v))
     for x in yukle('arzuman-yeni.json'): koy(x.get('S'), kart(x.get('aciklama')))
     for x in yukle('serinova-urunler.json'): koy(x.get('S'), kart(x.get('aciklama')))  # Serinova saksı, vazo, sulama, el aleti (ölçü tabloları dahil)
+    for x in yukle('bitki-urunler.json'): koy(x.get('S'), bitki_kart(x.get('aciklama')))  # canlı ve yapay bitkiler (bakım tablosu dahil)
     for sl, v in yukle('fide-bilgi.json').items():
         koy(sl, birles([f'{a}: {b}' for a, b in v if a and b]))
     for sl, v in yukle('toprak-ek-aciklama.json').items():
