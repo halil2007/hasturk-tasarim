@@ -9,7 +9,7 @@ import { katalogOku, urunDisa } from './katalog-api.js';
 import { RAPOR as SR_RAPOR, DURUM as SR_DURUM } from './serinova-takip.js';
 import { RAPOR as BK_RAPOR, DURUM as BK_DURUM } from './bitkim-takip.js';
 
-const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_esik: 10, bitkim_takip: true, bitkim_otomatik: true, bitkim_esik: 7 };
+const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_esik: 10, bitkim_takip: true, bitkim_otomatik: true, bitkim_esik: 5 };
 export async function otoAyar(env) { return { ...VARSAYILAN, ...((await env.SIPARIS.get('oto-ayar', 'json')) || {}) }; }
 
 async function sonSiparisler(env, n) { const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c); return ad.slice(-n); }

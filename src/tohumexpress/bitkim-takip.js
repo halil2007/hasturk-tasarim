@@ -19,9 +19,9 @@ import { epostaOlay } from './eposta.js';
 
 const SITE = 'https://bitkim.com';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'Accept-Language': 'tr-TR,tr' };
-export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.25, ESIK = 7;
+export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.25, ESIK = 5;
 // Fiyat (kullanıcı isteği, 17 Aralık 2026): tedarikçinin müşteriye sattığı son fiyat (indirimli fiyat ve sepette uygulanan oran kampanyası dahil) × KAR.
-// Stok eşiği (kullanıcı isteği, 17 Aralık 2026): tedarikçi stoğu ya da bizdeki stok ESIK'in (ayar bitkim_esik) altındaysa seçenek satışa kapatılır (stok 0); tedarikçide eşik ve üzerine çıkınca tur sonunda yeniden açılır.
+// Stok eşiği (kullanıcı isteği, 17 Aralık 2026; 7 → 5 aynı gün): tedarikçi stoğu ya da bizdeki stok ESIK'in (ayar bitkim_esik) altındaysa seçenek satışa kapatılır (stok 0); tedarikçide eşik ve üzerine çıkınca tur sonunda yeniden açılır.
 const esikAl = (a) => { const n = parseInt(a && a.bitkim_esik, 10); return Number.isFinite(n) && n >= 0 ? n : ESIK; };
 
 export const skuKod = (vid) => 'BK' + String(vid || '').replace(/-/g, '').slice(0, 10).toUpperCase();
