@@ -1908,5 +1908,401 @@
     "cevap": "Paneller alet kullanmadan toprağa saplanır. Toprak sertse önce sulayarak yumuşatmak saplamayı kolaylaştırır. Sezon sonunda sökülüp kuru bir yerde saklanabilir."
    }
   ]
+ },
+ "bitki|Yeşil Yapraklı Bitkiler": {
+  "metab": "Yeşil Yapraklı Bitkiler: Yaprak Bakımı ve Seçimi",
+  "meta": "Monstera, Ficus, Dracaena, Calathea ve Alocasia gibi yeşil yapraklı bitkiler: yaprak sararması, kahverengi uç ve alaca desen kaybının nedenleri ve çözümü.",
+  "h1": "Yeşil Yapraklı Bitkiler",
+  "giris": "Çiçekten çok yaprak rengi, deseni ve formu için yetiştirilen salon bitkileri. Sağlıklı bir yeşil yapraklı bitkinin bakımı, yaprağın verdiği belirtileri okuyabilmekle başlar.",
+  "baslik": "Yeşil yapraklı bitkilerde yaprak bakımı",
+  "html": "<p><strong>Yeşil yapraklı bitkiler</strong>, süs değeri yaprağından gelen türlerdir. Bu grupta Monstera deliciosa, Ficus elastica ve Ficus lyrata, Dracaena fragrans ve Dracaena marginata, Calathea, Alocasia, Dieffenbachia, Schefflera, Aspidistra ve Zamioculcas gibi türler yer alır. Yaprak, bitkinin ışık, su ve nem durumunu ilk gösteren organıdır; bu yüzden bakımın çoğu yaprağı izlemekle yapılır.</p><h3>Yaprak belirtileri ve olası nedenleri</h3><table><tr><th>Belirti</th><th>Olası neden</th><th>Ne yapılır?</th></tr><tr><td>Alt yapraklar sararıp düşüyor</td><td>Fazla sulama ya da yaşlı yaprağın doğal dökümü</td><td>Toprağın kurumasını bekleyin; tek tük yaprak dökümü olağandır</td></tr><tr><td>Yaprak uçları kahverengi ve kuru</td><td>Kuru hava, düzensiz sulama, toprakta biriken tuz</td><td>Nemi artırın, saksıyı ara sıra bol suyla yıkayıp süzdürün</td></tr><tr><td>Alaca desen soluyor</td><td>Işık yetersiz</td><td>Bitkiyi daha aydınlık, doğrudan güneş almayan bir yere alın</td></tr><tr><td>Yaprakta açık renkli yanık lekeleri</td><td>Camın arkasından gelen öğle güneşi</td><td>Perde arkasına ya da pencereden biraz geriye çekin</td></tr><tr><td>Calathea yaprakları kıvrılıyor</td><td>Toprak çok kurumuş ya da hava kuru</td><td>Toprağı hafif nemli tutun, kaloriferden uzaklaştırın</td></tr><tr><td>Gövde uzuyor, yapraklar seyrekleşiyor</td><td>Işık arayışı</td><td>Işığı artırın, saksıyı haftada bir çeyrek tur döndürün</td></tr></table><h3>Alacalı ve düz yeşil yaprak farkı</h3><p>Ficus elastica Tineke, Dracaena Lemon Lime ya da beyaz desenli Dieffenbachia gibi alacalı yapraklarda klorofil daha azdır. Bu yüzden alacalı çeşitler aynı türün düz yeşil çeşidine göre daha fazla dolaylı ışık ister. Düz koyu yeşil yapraklı Zamioculcas, Aspidistra ve Ficus elastica Abidjan ise daha loş yerlere uyum sağlar.</p><h3>Yaprak temizliği</h3><ul><li>Geniş yapraklardaki toz ışığı keser; yaprakları ayda bir nemli, yumuşak bir bezle silin.</li><li>Yaprak parlatıcı spreyler gözenekleri kapatabilir; temiz su yeterlidir.</li><li>Silerken yaprak altını da kontrol edin: kırmızı örümcek ve unlu bit çoğunlukla burada görülür.</li></ul><h3>Kesik yerden süt çıkan türler</h3><p>Ficus türleri ve Euphorbia kesildiğinde beyaz bir öz su salgılar. Bu sıvı ciltte tahrişe yol açabilir; kuru ya da kırık yaprakları alırken eldiven kullanın.</p>",
+  "sss": [
+   {
+    "soru": "Salon bitkisinin yaprakları neden sararır?",
+    "cevap": "En sık neden fazla sulamadır: toprak sürekli ıslak kalınca kök havasız kalır ve alt yapraklar sararır. Yer değişikliği, yetersiz ışık ve yaşlı yaprağın doğal dökümü de sararmaya yol açar. Önce toprağın nemini kontrol edin."
+   },
+   {
+    "soru": "Yaprak uçlarının kahverengileşmesi nasıl önlenir?",
+    "cevap": "Kuru havayı nemlendirin, bitkiyi kalorifer ve klimadan uzak tutun, sulamayı düzenli yapın. Toprakta biriken tuzlar için saksıyı birkaç ayda bir bol suyla yıkayıp süzdürün. Kurumuş uçlar yeşile dönmez; makasla yaprağın şekline uygun kesilebilir."
+   },
+   {
+    "soru": "Alacalı bitki neden yeşile döner?",
+    "cevap": "Alacalı yapraklar ışık az olduğunda desenini kaybetmeye başlar. Bitkiyi doğrudan güneş almayan ama aydınlık bir yere alın. Tamamen yeşil çıkan dallar budanmazsa zamanla bitkinin geneline baskın gelebilir."
+   }
+  ]
+ },
+ "bitki|Ağaç Formlu Bitkiler ve Bonsailer": {
+  "metab": "Ağaç Formlu Bitkiler ve İç Mekân Bonsaileri",
+  "meta": "Ficus ginseng, Ligustrum bonsai, örgülü Pachira, Yucca, fil ayağı ve çok gövdeli Dracaena: iç mekân bonsai bakımı, şekil budaması ve tepsi saksı sulaması.",
+  "h1": "Ağaç Formlu Bitkiler ve Bonsailer",
+  "giris": "Belirgin gövdesi ve tepe dalları olan, saksıda küçük bir ağaç görünümü veren bitkiler ile iç mekân bonsaileri. Gövde formu budama ve doğru sulamayla korunur.",
+  "baslik": "Ağaç formlu bitki ve iç mekân bonsai bakımı",
+  "html": "<p><strong>Ağaç formlu bitkiler</strong>, odunsu ya da kalın bir gövde üzerinde tepe oluşturan türlerdir. Bu grupta Ficus microcarpa Ginseng, Ligustrum bonsai, örgülü gövdeli Pachira aquatica, Yucca elephantipes, fil ayağı (Beaucarnea recurvata), çok gövdeli Dracaena, Ficus benjamina, zeytin ve yediveren limon ağacı yer alır. <strong>Bonsai</strong> ise ağacın kök, gövde ve dal yapısının sığ bir tepsi saksıda budamayla küçük tutulmasıdır.</p><h3>İç mekân ve dış mekân bonsaisi farkı</h3><p>Ficus ginseng gibi tropikal kökenli bonsailer yıl boyu içeride yaşayabilir. Ligustrum, zeytin ve şimşir gibi ılıman iklim türleri ise bol ışığı ve mevsim değişimini sever; yazı balkonda, aydınlık bir yerde geçirmeleri onlara iyi gelir. Kışın donlu gecelerde saksı korunmalıdır.</p><h3>Bonsai sulama adımları</h3><ol><li>Tepsi saksı sığdır ve toprak hızlı kurur; toprağı her gün parmakla kontrol edin.</li><li>Üst yüzey kurumaya başladığında suyu, saksı deliğinden süzülene kadar yavaşça verin.</li><li>Yaz sıcağında toprak tamamen kurumuşsa saksıyı birkaç dakika bir su kabına daldırın, sonra süzdürün.</li><li>Altlıkta biriken suyu boşaltın; bonsai kökü suda bekletilmez.</li></ol><h3>Tür bazında gövde bakımı</h3><table><tr><th>Tür</th><th>Gövde özelliği</th><th>Dikkat edilecek nokta</th></tr><tr><td>Ficus ginseng</td><td>Kalın, yumru görünümlü kök gövde</td><td>Yer değişikliğinde yaprak dökebilir; sabit, aydınlık bir yer seçin</td></tr><tr><td>Pachira aquatica</td><td>Örgülü gövdeler</td><td>Aşırı sulamada gövde dibi yumuşar; toprak arada kurumalı</td></tr><tr><td>Beaucarnea recurvata</td><td>Su depolayan şişkin taban</td><td>Seyrek sulanır, toprak tamamen kurumalıdır</td></tr><tr><td>Yucca elephantipes</td><td>Kesilmiş kalın gövde, yan sürgünler</td><td>Bol ışık ister; loş yerde sürgün incelir</td></tr><tr><td>Çok gövdeli Dracaena</td><td>Farklı boylarda kesilmiş gövdeler</td><td>Her gövde kendi tepesini verir; alt yaprak dökümü doğaldır</td></tr></table><h3>Şekil budaması</h3><p>Bonsai ve ağaç formlu bitkilerde form, sürgünlerin uzadıkça kısaltılmasıyla korunur. Yeni sürgün birkaç yaprak verdikten sonra uçtan bir iki yaprak kesilir; bu, dalın sıklaşmasını sağlar. Büyük budamalar büyüme döneminin başında, ilkbaharda yapılır. Ficus türlerinde kesik yerden çıkan beyaz öz su temiz bir bezle alınır.</p>",
+  "sss": [
+   {
+    "soru": "Ficus ginseng bonsai ne sıklıkla sulanır?",
+    "cevap": "Takvime göre değil, toprağın durumuna göre sulanır. Üst yüzey kurumaya başladığında su saksı deliğinden süzülene kadar verilir. Yazın daha sık, kışın daha seyrek gerekir. Altlıkta su bırakılmaz."
+   },
+   {
+    "soru": "Bonsai içeride mi dışarıda mı yetiştirilir?",
+    "cevap": "Türe bağlıdır. Ficus ginseng gibi tropikal türler yıl boyu içeride yaşayabilir. Ligustrum, zeytin ve şimşir gibi ılıman iklim türleri bol ışık ister; yazı balkonda geçirmeleri iyi gelir, donlu gecelerde korunurlar."
+   },
+   {
+    "soru": "Para ağacının örgülü gövdesi neden yumuşar?",
+    "cevap": "Pachira aquatica gövdesinin dipten yumuşaması çoğunlukla fazla sulamaya bağlı çürümenin işaretidir. Toprağın iyice kurumasını bekleyin ve saksı deliğinin açık olduğundan emin olun. Yumuşayan gövde eski hâline dönmez; sağlam gövdeler korunur."
+   }
+  ]
+ },
+ "bitki|İç Mekân Bitkileri": {
+  "metab": "İç Mekân Bitkileri: Odaya Göre Bitki Seçimi",
+  "meta": "Salon, yatak odası, banyo, mutfak ve ofis için iç mekân bitkileri: her odanın ışık ve nem koşuluna uyan türler, kalorifer ve klima yanında yerleşim.",
+  "h1": "İç Mekân Bitkileri",
+  "giris": "Evde ve ofiste yıl boyu içeride yetiştirilen saksılı bitkiler. Her odanın ışığı, nemi ve sıcaklığı farklıdır; bitki, konacağı odanın koşuluna göre seçilir.",
+  "baslik": "Odaya göre iç mekân bitkisi seçimi",
+  "html": "<p><strong>İç mekân bitkileri</strong>, ev ve iş yerinin kapalı ortamına uyum sağlayan, çoğu tropikal ve subtropikal kökenli saksı bitkileridir. Aynı evde salonun güney penceresi ile kuzeydeki banyo bambaşka koşullar sunar. Bu yüzden iç mekân bitkisi seçiminde ilk adım, bitkinin duracağı odayı tanımaktır.</p><h3>Oda oda koşullar ve uygun türler</h3><table><tr><th>Oda</th><th>Tipik koşul</th><th>Uyum sağlayan türler</th></tr><tr><td>Salon</td><td>Geniş pencere, bol ışık, kışın kalorifer</td><td>Ficus lyrata, Strelitzia nicolai, Monstera, Yucca, palmiyeler</td></tr><tr><td>Yatak odası</td><td>Orta ışık, serin, az hava akımı</td><td>Sansevieria, Zamioculcas, Spathiphyllum, Dracaena fragrans</td></tr><tr><td>Banyo (penceresi varsa)</td><td>Yüksek nem, çoğunlukla az ışık</td><td>Nephrolepis eğreltiotu, Calathea, Aspidistra</td></tr><tr><td>Mutfak</td><td>Sıcaklık ve nem dalgalanır, pencere önü aydınlık</td><td>Chlorophytum, Pothos, sukulentler, Aloe vera</td></tr><tr><td>Ofis</td><td>Sabit sıcaklık, klima, hafta sonu sulanamama</td><td>Zamioculcas, Sansevieria, Aspidistra, Dracaena</td></tr><tr><td>Koridor ve giriş</td><td>Az ışık, kapı açıldıkça soğuk hava</td><td>Aspidistra, Zamioculcas</td></tr></table><h3>Kalorifer, klima ve soğuk hava akımı</h3><ul><li><strong>Kalorifer peteği:</strong> Peteğin önü ve üstündeki pervaz hem sıcak hem kurudur; yaprak ucu kurumasına yol açar. Bitkiyi en az bir metre uzakta tutun.</li><li><strong>Klima:</strong> Doğrudan üfleme alan bitki hızla su kaybeder; üfleme yönünün dışına yerleştirin.</li><li><strong>Kışın pencere camı:</strong> Gece soğuyan cama değen yapraklar zarar görebilir; yaprakların camla temasını kesin.</li><li><strong>Havalandırma:</strong> Kış günlerinde açılan pencerenin önündeki tropikal bitkiyi havalandırma süresince başka yere alın.</li></ul><h3>Ofis ortamında bitki</h3><p>Ofislerde hafta sonu ve tatillerde sulama yapılamaz. Rizomlarında ya da kalın yapraklarında su depolayan Zamioculcas ve Sansevieria bu aralıklara dayanır. Masa üstü için küçük boylar, bekleme alanları için büyük saksılı Dracaena ya da Yucca seçilebilir. Tavan aydınlatması pencere ışığının yerini tam tutmaz ama az ışık seven türlerin büyümesine katkı verir.</p><h3>Penceresiz oda</h3><p>Gün ışığı hiç almayan bir odada canlı bitki uzun süre yaşamaz. Böyle bir yerde bitki yetiştirme lambası kullanılır ya da bitki düzenli aralıklarla aydınlık bir odaya alınıp geri getirilir.</p>",
+  "sss": [
+   {
+    "soru": "Yatak odasında bitki bulundurmak sakıncalı mı?",
+    "cevap": "Hayır. Bitkilerin gece yaptığı solunum, odadaki hava dengesini fark edilir ölçüde değiştirmez. Yatak odası için orta ve az ışıkta yaşayan Sansevieria, Zamioculcas ve Spathiphyllum uygun türlerdir."
+   },
+   {
+    "soru": "Banyoda hangi bitki yaşar?",
+    "cevap": "Penceresi olan banyoda nem seven Nephrolepis eğreltiotu, Calathea ve Aspidistra rahat eder. Penceresiz banyoda gün ışığı olmadığından canlı bitki uzun süre yaşamaz; bitki lambası gerekir."
+   },
+   {
+    "soru": "Bitki kaloriferden ne kadar uzak durmalı?",
+    "cevap": "Pratik bir ölçü olarak en az bir metre. Peteğin önü ve üstü sıcak ve kurudur; yaprak uçlarını ve toprağı hızla kurutur. Nem seven tropikal türleri peteklerden daha da uzak tutun."
+   }
+  ]
+ },
+ "bitki|Az Işıkta Yaşayan Bitkiler": {
+  "metab": "Az Işıkta Yaşayan Bitkiler: Loş Oda İçin Türler",
+  "meta": "Kuzey cephesi, koridor ve pencereden uzak köşeler için az ışıkta yaşayan bitkiler: ışık seviyesi testi, pencereye uzaklık ve loş yerde sulama düzeni.",
+  "h1": "Az Işıkta Yaşayan Bitkiler",
+  "giris": "Kuzey cepheli odalar, koridorlar ve pencereden uzak köşeler için loş ortama uyum sağlayan bitkiler. Az ışık ışıksızlık değildir; bu türler loşlukta yavaş ama sağlıklı büyür.",
+  "baslik": "Az ışıkta bitki yetiştirmek",
+  "html": "<p><strong>Az ışıkta yaşayan bitkiler</strong>, doğal ortamlarında ağaçların gölgesinde, orman tabanında büyüyen ve sınırlı ışıkla yaşamaya uyum sağlamış türlerdir. Az ışık, gün içinde doğrudan güneş almayan ama gün ışığının ulaştığı yer demektir. Tamamen karanlık bir odada hiçbir bitki uzun süre yaşamaz.</p><h3>Işık seviyesi nasıl anlaşılır?</h3><p>Öğle saatlerinde bitkinin duracağı yere elinizi tutun ve gölgesine bakın. Net ve keskin kenarlı gölge parlak ışığı, bulanık gölge orta ışığı, neredeyse hiç gölge olmaması az ışığı gösterir. Bu yerde gündüz okumak için lamba yakmanız gerekiyorsa ışık bitki için de çok azdır.</p><h3>Pencereye uzaklığa göre ışık</h3><table><tr><th>Konum</th><th>Yaklaşık ışık</th><th>Uygun türler</th></tr><tr><td>Kuzey penceresinin önü</td><td>Az ile orta</td><td>Calathea, Spathiphyllum, Chlorophytum, Chamaedorea elegans</td></tr><tr><td>Doğu ya da batı penceresinden iki üç metre içeri</td><td>Az ile orta</td><td>Dracaena fragrans, Aspidistra, Monstera</td></tr><tr><td>Pencereden uzak oda köşesi</td><td>Az</td><td>Zamioculcas, Sansevieria, Aspidistra</td></tr><tr><td>Koridor, merdiven boşluğu</td><td>Çok az</td><td>Zamioculcas, Aspidistra</td></tr></table><h3>Loş ortamın dayanıklı türleri</h3><ul><li><strong>Zamioculcas zamiifolia (zeze):</strong> Rizomlarında su depolar; az ışıkta ve seyrek sulamada yaşar.</li><li><strong>Sansevieria (paşa kılıcı):</strong> Az ışıkta yavaşlar ama dayanır; loş yerde çok seyrek sulanmalıdır.</li><li><strong>Aspidistra elatior:</strong> Gölgeye uyumuyla bilinen, yavaş büyüyen dayanıklı bir yapraklıdır.</li><li><strong>Dracaena fragrans:</strong> Orta ve az ışığa uyum sağlar; alaca desenli çeşitler biraz daha ışık ister.</li><li><strong>Chamaedorea elegans:</strong> Küçük boylu bir salon palmiyesidir; dolaylı ve az ışığa uyar.</li><li><strong>Spathiphyllum ve Calathea:</strong> Loş yerde yaşar; çiçek ve yaprak deseni için orta ışık daha uygundur.</li></ul><h3>Az ışıkta sulama kuralı</h3><p>Işık azaldıkça bitki daha az su kullanır ve toprak daha geç kurur. Loş yerdeki bitkiyi aydınlık odadaki eşine göre daha seyrek sulayın. Az ışıktaki bitkiler çoğunlukla ışıksızlıktan değil, kuruyamayan toprakta kök çürümesinden kaybedilir.</p><p>Kaktüs, sukulent ve çiçekli türlerin çoğu bol ışık ister; bunları loş köşeye değil pencere önüne yerleştirin. Bitki uzuyor, yaprak küçülüyor ya da ışığa doğru eğiliyorsa bulunduğu yer o tür için fazla loştur.</p>",
+  "sss": [
+   {
+    "soru": "Hiç güneş almayan odada bitki yaşar mı?",
+    "cevap": "Doğrudan güneş almayan ama gün ışığının ulaştığı oda için Zamioculcas, Sansevieria ve Aspidistra uygundur. Gün ışığı hiç almayan, penceresiz bir odada ise canlı bitki uzun süre yaşamaz; burada bitki yetiştirme lambası gerekir."
+   },
+   {
+    "soru": "Az ışıktaki bitki ne sıklıkla sulanır?",
+    "cevap": "Aydınlık yerdekinden daha seyrek. Loş ortamda bitki az su kullanır ve toprak geç kurur. Zamioculcas ve Sansevieria toprak tamamen kuruyunca, Calathea ve Spathiphyllum üst birkaç santimetre kuruyunca sulanır."
+   },
+   {
+    "soru": "Bitkinin yeterli ışık almadığı nasıl anlaşılır?",
+    "cevap": "Gövde uzar ve boğum araları açılır, yeni yapraklar küçük çıkar, bitki pencereye doğru eğilir, alaca desen solar. Bu belirtileri görürseniz bitkiyi pencereye yaklaştırın ya da daha aydınlık bir odaya alın."
+   }
+  ]
+ },
+ "bitki|Büyük Bitkiler (75 cm ve üzeri)": {
+  "metab": "Büyük Salon Bitkileri: 75 cm ve Üzeri Boylar",
+  "meta": "Ficus lyrata, Strelitzia nicolai, Dracaena, Yucca ve Kentia palmiyesi gibi 75 cm üzeri büyük bitkiler: yer seçimi, saksı büyütme, taşıma ve devrilmeye karşı önlem.",
+  "h1": "Büyük Bitkiler",
+  "giris": "Boyu 75 santimetre ve üzerinde olan, zemine konan büyük salon ve ofis bitkileri. Büyük bitkide yer, saksı dengesi ve taşıma, tür seçimi kadar önemlidir.",
+  "baslik": "Büyük bitkiler için yer, saksı ve taşıma",
+  "html": "<p><strong>Büyük bitkiler</strong>, salonun boş köşesini, ofis girişini ya da geniş bir pencere önünü tek başına dolduran zemin bitkileridir. Bu grupta Ficus lyrata, Ficus elastica ve Ficus benjamina, Strelitzia nicolai, Dracaena fragrans ve Dracaena marginata, Yucca elephantipes, Monstera deliciosa, Kentia (Howea forsteriana) ve Areka (Dypsis lutescens) palmiyeleri, zeytin ve Schefflera yer alır.</p><h3>Yer seçimi</h3><ul><li><strong>Tavan ve tepe payı:</strong> Bitkinin tepesi ile tavan arasında büyümesi için boşluk bırakın; Ficus lyrata ve Strelitzia nicolai iç mekânda da boy atmaya devam eder.</li><li><strong>Yaprak açıklığı:</strong> Strelitzia ve Monstera geniş yayılır; kapı önü ve geçiş yolunda yapraklar sürekli zarar görür.</li><li><strong>Işık tek taraflıysa:</strong> Büyük bitki pencereye doğru eğilir. Saksıyı birkaç haftada bir çeyrek tur döndürün.</li><li><strong>Zemin:</strong> Altlıktan taşan su parkeye zarar verebilir; sızdırmaz ve kenarlı bir altlık kullanın.</li></ul><h3>Saksı ve denge</h3><p>Uzun ve tepesi ağır bitkiler, hafif plastik saksıda rüzgârda ya da çarpmada devrilebilir. Saksı değişiminde mevcut kök topundan çapı birkaç santimetre geniş, tabanı geniş bir kap seçin. Çok büyük saksı, kökün ulaşmadığı toprağın uzun süre ıslak kalmasına yol açar. Ağır dekoratif saksı kullanacaksanız bitkiyi delikli iç saksısında bırakıp dış kabın içine koymak taşımayı kolaylaştırır.</p><h3>Büyük bitkiyi taşıma adımları</h3><ol><li>Taşımadan bir iki gün önce sulamayı kesin; kuru toprak daha hafiftir.</li><li>Uzun yaprakları yumuşak bir iple gevşekçe toplayın ya da bir örtüyle sarın.</li><li>Bitkiyi gövdesinden değil, saksısından ya da saksının altından kaldırın.</li><li>Araçta yatırmak gerekirse saksıyı sabitleyin ve yaprakların ezilmemesine dikkat edin.</li><li>Yeni yerinde ilk haftalarda birkaç yaprak dökümü olağandır; bitkiyi sık yer değiştirmeyin.</li></ol><h3>Tür bazında ışık ve yer</h3><table><tr><th>Tür</th><th>Işık</th><th>Uygun yer</th></tr><tr><td>Ficus lyrata</td><td>Parlak dolaylı</td><td>Pencereye yakın, sabit köşe</td></tr><tr><td>Strelitzia nicolai</td><td>Bol ışık, sabah güneşi</td><td>Geniş pencere önü</td></tr><tr><td>Dracaena fragrans</td><td>Orta ile parlak dolaylı</td><td>Salon ve ofis köşesi</td></tr><tr><td>Yucca elephantipes</td><td>Bol ışık</td><td>Güney ya da batı penceresi</td></tr><tr><td>Kentia palmiyesi</td><td>Orta ile parlak dolaylı</td><td>Doğrudan güneş almayan salon</td></tr></table>",
+  "sss": [
+   {
+    "soru": "Büyük bitkinin saksısı ne zaman değiştirilir?",
+    "cevap": "Kökler saksı deliğinden çıktığında, sulanan su hemen alttan akıp toprak tutmadığında ya da bitki saksısında dengesiz kaldığında. Uygun dönem ilkbahardır. Yeni saksının çapı mevcut kök topundan birkaç santimetre geniş olmalıdır."
+   },
+   {
+    "soru": "Uzun bitkinin devrilmesi nasıl önlenir?",
+    "cevap": "Tabanı geniş ve ağır bir saksı kullanın, iç saksıyı dekoratif bir dış kabın içine koyun ve bitkiyi geçiş yolundan uzak tutun. Tek taraflı ışıkta eğilmeyi önlemek için saksıyı birkaç haftada bir döndürün."
+   },
+   {
+    "soru": "Ficus lyrata neden yaprak döker?",
+    "cevap": "Ficus lyrata yer değişikliğine, soğuk hava akımına ve düzensiz sulamaya duyarlıdır. Yeni geldiğinde birkaç yaprak dökmesi olağandır. Aydınlık, sabit bir yer seçin ve toprağın üst kısmı kuruduğunda sulayın."
+   }
+  ]
+ },
+ "bitki|Orta Boy Bitkiler (40-75 cm)": {
+  "metab": "Orta Boy Bitkiler: 40-75 cm Sehpa ve Zemin Boyu",
+  "meta": "Anthurium, orkide, Guzmania, Calathea, Sansevieria ve Zamioculcas gibi 40-75 cm orta boy bitkiler: sehpa, konsol ve pencere önüne yerleşim, saksı ve ayak yüksekliği.",
+  "h1": "Orta Boy Bitkiler",
+  "giris": "Boyu 40 ile 75 santimetre arasında olan, sehpa, konsol ve pencere önünde ya da bitki standı üzerinde duran bitkiler. Bu boy, hem masa üstünde hem zeminde kullanılabilir.",
+  "baslik": "Orta boy bitkilerin yerleşimi",
+  "html": "<p><strong>Orta boy bitkiler</strong>, ne raf için büyük ne zemin köşesini dolduracak kadar uzun olan, evde en kolay yer bulunan boy grubudur. Bu grupta Anthurium (flamingo çiçeği), Phalaenopsis orkide, Guzmania ve Vriesea, Calathea türleri, Sansevieria, Zamioculcas, Livistona rotundifolia, Monstera adansonii ve Ficus elastica'nın genç boyları yer alır.</p><h3>Nereye konur?</h3><table><tr><th>Yer</th><th>Uygun bitki tipi</th><th>Not</th></tr><tr><td>Orta sehpa</td><td>Kompakt, her yönden güzel görünen türler: Guzmania, Calathea</td><td>Oturan kişinin göz hizasını kapatmaz</td></tr><tr><td>Konsol ve büfe</td><td>Dik büyüyen türler: Sansevieria, Zamioculcas</td><td>Dar yüzeyde dengeli durur</td></tr><tr><td>Pencere pervazı ve önü</td><td>Işık seven çiçekliler: Anthurium, orkide</td><td>Öğle güneşi perdeyle süzülmeli</td></tr><tr><td>Zemin ve bitki standı</td><td>Yayılan türler: Monstera, Livistona</td><td>Stand, bitkiyi büyük bitki görünümüne yaklaştırır</td></tr><tr><td>Çalışma masası kenarı</td><td>Az bakım isteyen türler: Zamioculcas</td><td>Yaprak açıklığı masayı daraltmamalı</td></tr></table><h3>Boy ölçüsü nasıl okunur?</h3><p>Bitki boyları genellikle saksı dibinden bitkinin en yüksek noktasına kadar ölçülür; yani saksı da bu ölçünün içindedir. Orkide ve Anthurium gibi çiçekli türlerde boyun bir kısmını çiçek sapı oluşturur. Bitkiyi konacağı yere göre seçerken üstteki rafın ya da pencere kanadının yüksekliğini de hesaba katın.</p><h3>Saksı ve ayak yüksekliği</h3><ul><li>Orta boy bitkiyi zemine koymak yerine 30 ile 60 santimetre arası bir bitki standına almak, onu oturan kişinin göz hizasına getirir.</li><li>Sehpa üstünde kullanılacak saksının altına mutlaka altlık koyun; sulamadan sonra süzülen su mobilyaya zarar verir.</li><li>Bu boydaki bitkiler genellikle bir iki yıl sonra bir boy büyük saksıya geçer; o zaman bitki de orta boyun üst sınırına yaklaşır.</li></ul><h3>Büyüme payı</h3><p>Calathea, Guzmania ve Anthurium bu boyda uzun süre kalır. Monstera, Ficus elastica ve Livistona ise uygun koşulda büyümeye devam eder ve birkaç yıl içinde zemin bitkisine dönüşebilir. Sehpa ya da konsolda kalmasını istediğiniz bir bitki için yavaş büyüyen ya da boyu sınırlı türleri seçin.</p>",
+  "sss": [
+   {
+    "soru": "Bitki boyuna saksı dâhil mi?",
+    "cevap": "Genellikle evet. Bitki boyu saksının dibinden bitkinin en yüksek noktasına kadar ölçülür. Orkide ve Anthurium gibi çiçekli türlerde boyun bir bölümünü çiçek sapı oluşturur."
+   },
+   {
+    "soru": "Orta sehpaya hangi bitki konur?",
+    "cevap": "Kompakt büyüyen, her yönden dolgun görünen ve oturan kişinin göz hizasını kapatmayan türler uygundur. Guzmania, Calathea ve küçük Anthurium bu yere uyar. Sehpada saksının altına mutlaka altlık konur."
+   },
+   {
+    "soru": "Orta boy bitki zamanla büyür mü?",
+    "cevap": "Türe bağlıdır. Calathea, Guzmania ve Anthurium uzun süre bu boyda kalır. Monstera, Ficus elastica ve Livistona uygun ışıkta büyümeye devam eder ve birkaç yılda zemin bitkisi boyuna ulaşabilir."
+   }
+  ]
+ },
+ "bitki|Küçük Bitkiler (15-40 cm)": {
+  "metab": "Küçük Bitkiler: 15-40 cm Raf ve Masa Bitkileri",
+  "meta": "Pothos, Hoya, Syngonium, kaktüs, sukulent ve küçük Calathea gibi 15-40 cm bitkiler: raf, çalışma masası ve pencere pervazı için yer seçimi ve küçük saksıda sulama.",
+  "h1": "Küçük Bitkiler",
+  "giris": "Boyu 15 ile 40 santimetre arasında olan raf, çalışma masası ve pencere pervazı bitkileri. Küçük saksıda toprak az olduğu için sulama ve ışık dengesi daha dikkat ister.",
+  "baslik": "Küçük bitkiler için yer ve sulama",
+  "html": "<p><strong>Küçük bitkiler</strong>, dar yüzeylere sığan ve birkaç tanesi bir araya getirilerek grup oluşturulabilen bitkilerdir. Bu grupta Pothos (Epipremnum), Scindapsus, Hoya, Syngonium, Philodendron scandens, küçük Calathea ve Dieffenbachia çeşitleri, Chamaedorea elegans, Euphorbia ve kaktüs türleri, Crassula ovata, Tillandsia, Kalanchoe ve mini güller yer alır.</p><h3>Yere göre küçük bitki</h3><table><tr><th>Yer</th><th>Koşul</th><th>Uygun türler</th></tr><tr><td>Güney ya da batı pencere pervazı</td><td>Doğrudan güneş</td><td>Kaktüsler, Crassula ovata, Euphorbia</td></tr><tr><td>Doğu pencere pervazı</td><td>Sabah güneşi</td><td>Hoya, Kalanchoe, mini gül</td></tr><tr><td>Kitaplık ve raf</td><td>Orta ışık</td><td>Pothos, Philodendron scandens, Scindapsus</td></tr><tr><td>Çalışma masası</td><td>Değişken ışık, klima</td><td>Syngonium, Chamaedorea elegans, küçük Dieffenbachia</td></tr><tr><td>Mutfak tezgâhı</td><td>Aydınlık, nem dalgalanır</td><td>Pothos, küçük Calathea</td></tr></table><h3>Küçük saksıda sulama</h3><p>Küçük saksı az toprak taşır; yaz sıcağında ve pencere önünde çok çabuk kurur, fazla su verildiğinde ise süzülemeyen su kökü havasız bırakır. Saksının ağırlığı iyi bir göstergedir: yeni sulanmış saksı ile kurumuş saksı elde belirgin biçimde farklıdır.</p><ol><li>Toprağın üst bir iki santimetresini parmakla kontrol edin.</li><li>Kuruysa suyu yavaşça, saksı deliğinden süzülene kadar verin.</li><li>Birkaç dakika sonra altlıkta biriken suyu boşaltın.</li><li>Kaktüs ve sukulentlerde toprağın tamamen kurumasını bekleyin.</li></ol><h3>Gruplama</h3><p>Benzer ışık ve su isteyen küçük bitkileri bir tepsi üzerinde bir araya getirmek hem bakımı kolaylaştırır hem de yapraklar arasında nemli bir mikro ortam oluşturur. Kaktüs ile Calathea gibi farklı istekli türleri aynı grupta tutmayın.</p><h3>Ne zaman saksı büyütülür?</h3><p>Pothos ve Syngonium gibi hızlı büyüyen türler küçük saksıyı bir yılda doldurabilir; kökler delikten çıkıyorsa ilkbaharda bir boy büyük saksıya alın. Kaktüs ve Crassula yavaş büyür, saksı değişimi daha seyrektir.</p><h3>Pencere pervazında mevsim farkı</h3><p>Yazın güney pervazı küçük saksıyı ısıtır ve toprağı birkaç saatte kurutabilir; nem seven türleri bu dönemde pervazdan biraz geriye çekin. Kışın ise gece soğuyan cama yakın duran küçük saksı hızla üşür. Soğuk gecelerde bitkileri camdan uzaklaştırmak ve pervazla saksı arasına ince bir altlık koymak kökü korur.</p>",
+  "sss": [
+   {
+    "soru": "Çalışma masasına hangi küçük bitki konur?",
+    "cevap": "Değişken ışığa ve klimaya dayanan Syngonium, Chamaedorea elegans ve Pothos masaya uygundur. Pencereye yakın, güneş alan bir masada kaktüs ve Crassula ovata da yetiştirilebilir."
+   },
+   {
+    "soru": "Küçük saksıdaki bitki ne sıklıkla sulanır?",
+    "cevap": "Takvime göre değil toprağa göre sulanır. Küçük saksı yazın ve pencere önünde birkaç günde kuruyabilir. Üst bir iki santimetre kuruyunca sulayın; kaktüslerde toprağın tamamen kurumasını bekleyin."
+   },
+   {
+    "soru": "Küçük bitkiler bir arada yetiştirilir mi?",
+    "cevap": "Evet, ışık ve su isteği benzer olanlar aynı tepside gruplanabilir. Gruplama bakımı kolaylaştırır ve yapraklar arasında nemli bir ortam oluşturur. Kaktüs ile nem seven türleri aynı grupta tutmayın."
+   }
+  ]
+ },
+ "bitki|Mini Bitkiler (0-15 cm)": {
+  "metab": "Mini Bitkiler: 15 cm Altı Saksı Bitkileri",
+  "meta": "Mini orman sarmaşığı (Hedera helix) ve dikensiz kaktüs gibi 15 cm altı mini bitkiler: çok küçük saksıda sulama, ışık ihtiyacı ve büyüyünce saksı değiştirme.",
+  "h1": "Mini Bitkiler",
+  "giris": "Boyu 15 santimetreye kadar olan, avuç içi büyüklüğünde saksılarda gelen mini bitkiler. Toprak hacmi çok az olduğu için mini bitkide sulama ölçüsü belirleyicidir.",
+  "baslik": "Mini bitki bakımı",
+  "html": "<p><strong>Mini bitkiler</strong>, raf aralarına, pencere pervazına ve masa köşesine sığan, genellikle genç boyda satılan bitkilerdir. Bu grupta mini saksılı orman sarmaşığı (Hedera helix) ve dikensiz kaktüs yer alır. İki tür, mini bitki bakımındaki iki ucu iyi gösterir: biri nemi seven, öteki kuruluğa dayanan bir bitkidir.</p><h3>Mini saksının özelliği</h3><p>Birkaç santimetrelik bir saksıda toprak çok azdır. Bu toprak güneşte ya da kalorifer yakınında bir iki günde kuruyabilir; fazla verilen su ise süzülecek yer bulamaz. Mini bitkide su miktarı damla ölçüsünde düşünülmelidir.</p><h3>İki türün karşılaştırması</h3><table><tr><th>Özellik</th><th>Orman sarmaşığı (Hedera helix)</th><th>Dikensiz kaktüs</th></tr><tr><td>Işık</td><td>Aydınlık, doğrudan öğle güneşi olmayan yer</td><td>Bol ışık, mümkünse doğrudan güneş</td></tr><tr><td>Sulama</td><td>Üst yüzey kuruyunca az miktarda</td><td>Toprak tamamen kuruyunca, seyrek</td></tr><tr><td>Sıcaklık</td><td>Serin ortamı sever, sıcak ve kuru havada zorlanır</td><td>Sıcağa dayanır; kışın serin ve kuru dinlenme ister</td></tr><tr><td>Büyüme</td><td>Hızlı; sarkan ya da tırmanan sürgün verir</td><td>Yavaş</td></tr><tr><td>Evcil hayvan</td><td>ASPCA listesinde kedi ve köpek için toksik</td><td>Türüne göre değişir</td></tr></table><h3>Mini bitki sulama adımları</h3><ol><li>Saksıyı elinize alıp ağırlığını kontrol edin; kurumuş mini saksı belirgin biçimde hafiftir.</li><li>Suyu bir çay kaşığı ya da ince ağızlı bir kapla toprağa, yapraklara değdirmeden verin.</li><li>Saksı deliğinden su geldiğinde durun ve altlığı boşaltın.</li><li>Hedera helix için kuru havada yapraklara ara sıra su püskürtülebilir; kaktüse püskürtme yapılmaz.</li></ol><h3>Büyüdüğünde ne yapılır?</h3><p>Orman sarmaşığı hızlı büyür ve birkaç ay içinde mini saksıyı doldurabilir. Kökler delikten çıktığında ilkbaharda bir boy büyük saksıya alın; uzayan sürgünler kesilip suda ya da nemli toprakta köklendirilebilir. Dikensiz kaktüs ise yıllarca küçük saksısında kalabilir; saksı değişiminde kaktüs toprağı ya da kum oranı yüksek bir harç kullanılır.</p>",
+  "sss": [
+   {
+    "soru": "Mini bitki ne kadar su ister?",
+    "cevap": "Çok az. Mini saksı birkaç kaşık suyla doyar. Orman sarmaşığı üst yüzey kuruyunca, kaktüs toprak tamamen kuruyunca sulanır. Saksı deliğinden su geldiğinde durun ve altlıktaki suyu boşaltın."
+   },
+   {
+    "soru": "Orman sarmaşığı içeride yaşar mı?",
+    "cevap": "Evet, aydınlık ve serin bir iç mekânda yaşar. Doğrudan öğle güneşi, kalorifer yakını ve kuru hava yaprak uçlarını kurutur; bu koşullarda kırmızı örümcek de sıklaşır."
+   },
+   {
+    "soru": "Mini kaktüs ne zaman saksı değiştirir?",
+    "cevap": "Kaktüs yavaş büyüdüğü için mini saksıda yıllarca kalabilir. Gövde saksı kenarına dayandığında ya da kökler delikten çıktığında, ilkbaharda kum oranı yüksek kaktüs harcıyla bir boy büyük saksıya alınır."
+   }
+  ]
+ },
+ "bitki|Palmiyeler": {
+  "metab": "Salon Palmiyeleri: Areka, Kentia, Livistona",
+  "meta": "Areka, Kentia, Livistona, Licuala ve Chamaedorea salon palmiyeleri: palmiye sanılan fil ayağı ve sago farkı, yaprak ucu kuruması ve doğru yaprak kesimi.",
+  "h1": "Palmiyeler",
+  "giris": "İç mekânda yetiştirilen salon palmiyeleri ile palmiye görünümlü bitkiler. Palmiyeler tek büyüme noktasından gelişir; bu yüzden yaprak kesimi diğer bitkilerden farklıdır.",
+  "baslik": "Salon palmiyelerinin bakımı",
+  "html": "<p><strong>Salon palmiyeleri</strong>, yelpaze ya da tüy biçimli yapraklarıyla iç mekâna tropikal bir görünüm veren bitkilerdir. Bu grupta gerçek palmiyelerden Areka (Dypsis lutescens), Kentia (Howea forsteriana), Livistona rotundifolia, Licuala grandis, Chamaedorea elegans ve hindistancevizi fidanı (Cocos nucifera) yer alır.</p><h3>Palmiye sanılan bitkiler</h3><p>Fil ayağı (Beaucarnea recurvata) ve Japon sago palmiyesi (Cycas revoluta) adında ya da görünüşünde palmiye geçse de palmiye değildir. Fil ayağı şişkin tabanında su depolayan bir sukulenttir ve çok seyrek sulanır. Cycas revoluta ise sikas grubundan, çok yavaş büyüyen bir bitkidir; ASPCA listesinde kedi ve köpek için ağır derecede toksik olarak yer alır.</p><h3>Türlerin karşılaştırması</h3><table><tr><th>Tür</th><th>Yaprak</th><th>Işık</th><th>Not</th></tr><tr><td>Dypsis lutescens (Areka)</td><td>Tüy biçimli, çok gövdeli</td><td>Parlak dolaylı</td><td>Nem sever; kuru havada uçları kurur</td></tr><tr><td>Howea forsteriana (Kentia)</td><td>Tüy biçimli, sarkık</td><td>Orta ile parlak dolaylı</td><td>Yavaş büyür, iç mekâna iyi uyum sağlar</td></tr><tr><td>Livistona rotundifolia</td><td>Yuvarlak yelpaze</td><td>Parlak dolaylı</td><td>Yaprak sapı dikenli olabilir</td></tr><tr><td>Licuala grandis</td><td>Geniş, kıvrımlı yelpaze</td><td>Parlak dolaylı, güneşsiz</td><td>Yüksek nem ve sıcaklık ister</td></tr><tr><td>Chamaedorea elegans</td><td>İnce tüy biçimli, küçük</td><td>Az ile orta</td><td>Küçük alanlar için</td></tr><tr><td>Cocos nucifera</td><td>Tüy biçimli, cevizden çıkar</td><td>Çok parlak</td><td>İç mekânda zorlanır; bol ışık ve nem ister</td></tr></table><h3>Yaprak kesimi</h3><ul><li>Palmiyenin büyüme noktası tepededir; tek gövdeli palmiyede bu nokta kesilirse gövde yeni yaprak vermez.</li><li>Yalnız tamamen kurumuş ya da sararmış yaprakları sapın dibinden kesin. Yarı yeşil yaprak bitkiye hâlâ besin üretir.</li><li>Kahverengi uçları kesecekseniz yeşil dokuya dokunmadan, yaprağın doğal ucunu taklit eden açıyla kesin.</li></ul><h3>Sulama ve nem</h3><p>Salon palmiyeleri toprağın üst kısmı kuruduğunda sulanır; kökün suda kalması sevmedikleri bir durumdur. Kaloriferli evlerde yaprak uçlarının kahverengileşmesi kuru havanın en sık işaretidir. Bitkiyi peteklerden uzak tutmak ve saksıyı ıslak çakıllı bir tabağa koymak nemi artırır. Kırmızı örümcek kuru havada palmiyelerde sık görülür; yaprak altını düzenli kontrol edin.</p>",
+  "sss": [
+   {
+    "soru": "Palmiyenin yaprak uçları neden kurur?",
+    "cevap": "En sık neden kuru havadır; kaloriferli ve klimalı ortamda uçlar kahverengileşir. Düzensiz sulama ve toprakta biriken tuzlar da etkilidir. Bitkiyi peteklerden uzaklaştırın, nemi artırın ve saksıyı ara sıra bol suyla yıkayıp süzdürün."
+   },
+   {
+    "soru": "Fil ayağı palmiye midir?",
+    "cevap": "Hayır. Fil ayağı (Beaucarnea recurvata) palmiyeye benzeyen ama şişkin tabanında su depolayan bir sukulenttir. Bu yüzden palmiyelerden çok daha seyrek, toprak tamamen kuruduğunda sulanır."
+   },
+   {
+    "soru": "Palmiyenin kuru yaprakları kesilir mi?",
+    "cevap": "Evet, tamamen kurumuş ya da sararmış yapraklar sapın dibinden kesilir. Yeşil kısmı olan yapraklar bitkiye besin ürettiği için bırakılır. Tek gövdeli palmiyelerde tepedeki büyüme noktasına kesinlikle dokunulmaz."
+   }
+  ]
+ },
+ "bitki|Dış Mekân Bitkileri": {
+  "metab": "Dış Mekân Bitkileri: Balkon, Teras ve Bahçe",
+  "meta": "Zeytin, mersin, şimşir, yediveren limon, Picea glauca ve sago gibi saksıda dış mekân bitkileri: güneş yönü, rüzgâr, kışın don koruması ve balkonda sulama.",
+  "h1": "Dış Mekân Bitkileri",
+  "giris": "Balkon, teras ve bahçede saksıda yetiştirilen, açık havaya uyum sağlayan bitkiler. Dış mekânda başarıyı güneş yönü, rüzgâr ve kış soğuğuna karşı alınan önlem belirler.",
+  "baslik": "Saksıda dış mekân bitkisi yetiştirmek",
+  "html": "<p><strong>Dış mekân bitkileri</strong>, açık havanın güneşine, rüzgârına ve mevsim değişimine dayanabilen türlerdir. Bu grupta zeytin ağacı, mersin (Myrtus communis), şimşir (Buxus sempervirens), mersin şimşiri (Myrsine africana), yediveren limon, Picea glauca çam ve Japon sago palmiyesi (Cycas revoluta) yer alır.</p><h3>Türlere göre dış mekân koşulu</h3><table><tr><th>Tür</th><th>Güneş</th><th>Kış</th></tr><tr><td>Zeytin</td><td>Tam güneş</td><td>Kısa süreli hafif donlara dayanır; saksıda kökü korunmalı</td></tr><tr><td>Mersin (Myrtus communis)</td><td>Güneş ya da yarı gölge</td><td>Akdeniz iklimine uygundur; sert donda korunmalı</td></tr><tr><td>Şimşir</td><td>Güneş ya da yarı gölge</td><td>Soğuğa dayanıklıdır</td></tr><tr><td>Yediveren limon</td><td>Tam güneş, rüzgârsız yer</td><td>Dona duyarlıdır; soğuk gecelerde aydınlık ve serin bir iç mekâna alınır</td></tr><tr><td>Picea glauca</td><td>Güneş ya da yarı gölge</td><td>Soğuğa dayanıklıdır; yazın öğle sıcağından korunmalı</td></tr><tr><td>Cycas revoluta</td><td>Güneş ya da parlak yarı gölge</td><td>Hafif dona dayanır; uzun donda korunmalı</td></tr></table><h3>Balkon yönü</h3><ul><li><strong>Güney ve batı:</strong> Günün büyük kısmı güneş alır; zeytin, limon ve mersin için uygundur. Yazın saksı toprağı hızla kurur.</li><li><strong>Doğu:</strong> Sabah güneşi alır, öğleden sonra serindir; şimşir ve Picea glauca rahat eder.</li><li><strong>Kuzey:</strong> Güneş azdır; şimşir gibi gölgeye uyumlu türler seçilmelidir.</li></ul><h3>Saksıda kışa hazırlık</h3><p>Toprakta soğuğa dayanıklı olan bir bitki, saksıda daha savunmasızdır; çünkü kökler toprağın yalıtımından yoksundur ve saksı her yönden soğur. Kış gelmeden şu adımları uygulayın:</p><ol><li>Saksıyı yerden yükseltmek için altına ayak ya da tahta koyun; donmuş zemine temas kesilir.</li><li>Saksıyı çuval bezi, köpük ya da kalın bir örtüyle sarın.</li><li>Bitkiyi soğuk kuzey rüzgârından korunan, duvara yakın bir yere çekin.</li><li>Dona duyarlı limon gibi türleri soğuk gecelerden önce içeri alın.</li><li>Kışın sulamayı azaltın, ama herdem yeşil türlerin toprağını tamamen kurutmayın.</li></ol><h3>Yazın balkonda sulama</h3><p>Güneş ve rüzgâr saksı toprağını içeriye göre çok daha hızlı kurutur. Sıcak günlerde sulamayı sabah erken ya da akşam serinliğinde yapın. Açık renkli saksı kök bölgesini koyu renkli saksıdan daha serin tutar.</p><p>Cycas revoluta ve şimşir ASPCA listesinde kedi ve köpek için toksiktir; evcil hayvanların eriştiği bahçe ve balkonda dikkatli olun.</p>",
+  "sss": [
+   {
+    "soru": "Zeytin ağacı balkonda saksıda yetişir mi?",
+    "cevap": "Evet, tam güneş alan bir balkonda saksıda yetişir. Derin, iyi drene olan bir saksı ve süzek bir toprak ister. Kısa süreli hafif donlara dayanır, ancak saksıda kökleri daha korumasız olduğu için soğuk dönemlerde saksı sarılmalıdır."
+   },
+   {
+    "soru": "Saksıdaki bitki kışın nasıl korunur?",
+    "cevap": "Saksıyı yerden yükseltin, çuval bezi ya da köpükle sarın ve rüzgârsız, duvara yakın bir yere çekin. Dona duyarlı türleri soğuk gecelerden önce içeri alın. Kışın sulamayı azaltın ama toprağı tamamen kurutmayın."
+   },
+   {
+    "soru": "Limon ağacı dışarıda kışı geçirir mi?",
+    "cevap": "Dona duyarlı olduğu için soğuk bölgelerde saksıda dışarıda kışlatılmaz. Soğuk gecelerden önce aydınlık ve serin bir iç mekâna, örneğin kapalı balkon ya da merdiven sahanlığına alınır. Ilık kıyı bölgelerinde korunaklı bir köşede kalabilir."
+   }
+  ]
+ },
+ "bitki|Evcil Hayvan Dostu Bitkiler": {
+  "metab": "Kedi ve Köpek İçin Toksik Olmayan Bitkiler",
+  "meta": "ASPCA listesinde kedi ve köpek için toksik olmayan bitkiler: Calathea, Chlorophytum, Areka palmiyesi, Pachira, Hoya, orkide. Toksik türler ve zehirlenme belirtileri.",
+  "h1": "Evcil Hayvan Dostu Bitkiler",
+  "giris": "ASPCA listesinde kedi ve köpek için toksik olmayan olarak yer alan türler ile toksik türler hakkında bilgiler. Bitki seçmeden önce her türün durumunu tek tek kontrol edin.",
+  "baslik": "Kedi ve köpek olan evde bitki seçimi",
+  "html": "<p><strong>Evcil hayvan dostu bitki</strong>, kedi ve köpek için toksik olmadığı bilinen bitkidir. Bu konuda en çok başvurulan kaynak, Amerikan Hayvanlara Zulmü Önleme Derneği'nin (ASPCA) toksik ve toksik olmayan bitkiler listesidir. Toksik olmayan bir bitki de çok miktarda yendiğinde mide bulantısına yol açabilir; amaç, hayvanın bitkiyi yemesini teşvik etmek değil, ciddi zehirlenme riskini ortadan kaldırmaktır.</p><h3>ASPCA listesinde toksik olmayan türler</h3><table><tr><th>Tür</th><th>Bilinen adı</th><th>Bakım notu</th></tr><tr><td>Calathea türleri</td><td>Kalatya</td><td>Dolaylı ışık, nemli toprak ve nemli hava</td></tr><tr><td>Chlorophytum comosum</td><td>Kurdele çiçeği, örümcek bitkisi</td><td>Kolay; sarkan yavrularıyla çoğalır</td></tr><tr><td>Dypsis lutescens</td><td>Areka palmiyesi</td><td>Parlak dolaylı ışık</td></tr><tr><td>Chamaedorea elegans</td><td>Salon palmiyesi</td><td>Az ile orta ışık</td></tr><tr><td>Beaucarnea recurvata</td><td>Fil ayağı</td><td>Çok seyrek sulama</td></tr><tr><td>Pachira aquatica</td><td>Para ağacı</td><td>Toprak arada kurumalı</td></tr><tr><td>Hoya carnosa</td><td>Mum çiçeği</td><td>Aydınlık yer, seyrek sulama</td></tr><tr><td>Nephrolepis exaltata</td><td>Boston eğreltiotu</td><td>Nemli ortam</td></tr><tr><td>Phalaenopsis</td><td>Kelebek orkide</td><td>Dolaylı ışık, kabuk harcı</td></tr></table><h3>Toksik türler için uyarı</h3><p>Aşağıdaki türler ASPCA listesinde kedi ya da köpek için toksik olarak yer alır. Evde evcil hayvan varsa bu türleri hayvanın ulaşamayacağı yerde tutun ya da hiç bulundurmayın:</p><ul><li><strong>Lilium (zambak):</strong> Kediler için çok tehlikelidir; az miktarı, hatta çiçek tozu bile böbrek yetmezliğine yol açabilir.</li><li><strong>Cycas revoluta (sago palmiyesi):</strong> Özellikle köpeklerde karaciğer yetmezliğine yol açabilir; tohumları en zehirli kısmıdır.</li><li><strong>Kalanchoe, Cyclamen (sıklamen) ve Chrysanthemum (kasımpatı):</strong> Toksik çiçekli türlerdir.</li><li><strong>Euphorbia milii ve öteki Euphorbia türleri:</strong> Öz suyu ağızda ve ciltte tahrişe yol açar.</li><li><strong>Dracaena (şans bambusu dâhil), Cordyline, Buxus (şimşir) ve narenciye:</strong> Listede toksik olarak geçer.</li><li><strong>Yaygın salon bitkileri:</strong> Pothos, Philodendron, Monstera, Dieffenbachia, Spathiphyllum, Sansevieria, Hedera helix ve Aloe vera.</li></ul><h3>Zehirlenmeden şüphelenirseniz</h3><ol><li>Hayvanı bitkiden uzaklaştırın ve ağzında kalan parçaları dikkatle alın.</li><li>Bitkinin adını ya da etiketini not edin, mümkünse fotoğrafını çekin.</li><li>Vakit kaybetmeden bir veteriner hekimi arayın; kusturmaya kendiniz çalışmayın.</li></ol>",
+  "sss": [
+   {
+    "soru": "Kediler için zararsız salon bitkisi hangisi?",
+    "cevap": "ASPCA listesinde kedi ve köpek için toksik olmayan olarak geçen türler arasında Calathea, Chlorophytum comosum (kurdele çiçeği), Areka palmiyesi, Chamaedorea elegans, Pachira aquatica, Hoya carnosa, Boston eğreltiotu ve Phalaenopsis orkide bulunur."
+   },
+   {
+    "soru": "Kediler için en tehlikeli bitki hangisidir?",
+    "cevap": "Lilium cinsi zambaklar kediler için en tehlikeli bitkiler arasındadır. Yaprağın ya da çiçeğin küçük bir parçası, hatta tüye bulaşıp yalanan çiçek tozu bile böbrek yetmezliğine yol açabilir. Kedi olan evde zambak bulundurulmamalıdır."
+   },
+   {
+    "soru": "Köpeğim bitki yerse ne yapmalıyım?",
+    "cevap": "Köpeği bitkiden uzaklaştırın, ağzındaki parçaları alın, bitkinin adını ya da fotoğrafını hazırlayın ve hemen bir veteriner hekimi arayın. Veteriner söylemedikçe kusturmaya çalışmayın. Sago palmiyesi yenmişse belirti beklemeden başvurun."
+   }
+  ]
+ },
+ "bitki|Kaktüs ve Sukulentler": {
+  "metab": "Kaktüs ve Sukulentler: Işık, Sulama ve Toprak",
+  "meta": "Echinocactus, Ferocactus, Opuntia, Crassula ovata, Echeveria, Euphorbia ve aşılı kaktüs: kaktüs ile sukulent farkı, ıslat ve kurut sulama, toprak ve kış dinlenmesi.",
+  "h1": "Kaktüs ve Sukulentler",
+  "giris": "Gövdesinde, yaprağında ya da kökünde su depolayan kurak iklim bitkileri. Kaktüs ve sukulent bakımının temeli bol ışık, seyrek sulama ve hızlı süzülen topraktır.",
+  "baslik": "Kaktüs ve sukulent bakımı",
+  "html": "<p><strong>Sukulent</strong>, dokularında su depolayan bitkilerin genel adıdır; <strong>kaktüs</strong> ise bu bitkilerin yalnız bir ailesidir (Cactaceae). Her kaktüs sukulenttir, ama her sukulent kaktüs değildir. Bu grupta kaktüslerden Echinocactus grusonii, Ferocactus, Opuntia subulata ve Cereus repandus; öteki sukulentlerden Crassula ovata (yeşim bitkisi), Echeveria, Aloe vera, Senecio rowleyanus (inci tanesi) ve Euphorbia türleri yer alır.</p><h3>Kaktüse benzeyen Euphorbia</h3><p>Euphorbia ingens, Euphorbia trigona ve Euphorbia lactea Cristata (aşılı kaktüs olarak bilinir) görünüşte kaktüse benzer ama ayrı bir ailedendir. Farkı, kesildiğinde ya da kırıldığında beyaz, süt gibi bir öz su çıkarmasıdır. Bu öz su ciltte ve gözde tahrişe yol açar; bu türlerle çalışırken eldiven kullanın.</p><h3>Islat ve kurut: sulama adımları</h3><ol><li>Toprağın tamamen kuruduğundan emin olun; tahta bir çubuğu toprağa batırıp çıkarın, nem yoksa sulama zamanıdır.</li><li>Suyu saksı deliğinden akana kadar bol verin.</li><li>Altlıkta biriken suyu birkaç dakika içinde boşaltın.</li><li>Toprak yeniden tamamen kuruyana kadar sulamayın.</li><li>Kışın bitki dinlenmedeyken sulamayı çok seyrek yapın.</li></ol><h3>Toprak, saksı ve ışık</h3><table><tr><th>Konu</th><th>Öneri</th></tr><tr><td>Toprak</td><td>Kaktüs harcı ya da bahçe toprağına kum, perlit veya pomza katılmış süzek karışım</td></tr><tr><td>Saksı</td><td>Delikli; pişmiş toprak saksı nemin kenarlardan buharlaşmasını sağlar</td></tr><tr><td>Işık</td><td>Güney ya da batı pencere önü; çoğu tür doğrudan güneş ister</td></tr><tr><td>Güneşe alıştırma</td><td>Loş yerden gelen bitki birkaç haftada yavaş yavaş güneşe alınır, yoksa yanabilir</td></tr><tr><td>Kış</td><td>Serin, aydınlık ve kuru dinlenme; birçok kaktüsün çiçeklenmesine yardımcı olur</td></tr></table><h3>Sık sorunlar</h3><ul><li><strong>Gövde dipten yumuşuyor ya da kararıyor:</strong> Fazla suya bağlı çürüme. Sulamayı kesin; çürük yayıldıysa sağlam kısım kesilip kurutularak yeniden köklendirilebilir.</li><li><strong>Bitki inceliyor ve ışığa doğru uzuyor:</strong> Işık yetersiz.</li><li><strong>Echeveria yaprak rengini kaybediyor:</strong> Işık az; renkli tonlar bol ışıkta belirginleşir.</li></ul>",
+  "sss": [
+   {
+    "soru": "Kaktüs ne sıklıkla sulanır?",
+    "cevap": "Toprak tamamen kuruduğunda bol suyla sulanır, sonra yeniden kurumasını beklenir. Yazın bu genellikle birkaç haftada bir, kışın dinlenme döneminde çok daha seyrek olur. Kesin aralık saksı boyuna, ışığa ve sıcaklığa bağlıdır."
+   },
+   {
+    "soru": "Kaktüs ile sukulent arasındaki fark nedir?",
+    "cevap": "Sukulent, dokusunda su depolayan bitkilerin genel adıdır. Kaktüs, bu bitkilerin dikenlerini areol denen tüylü noktalardan çıkaran bir ailesidir. Her kaktüs sukulenttir, ama Crassula, Echeveria ve Aloe gibi sukulentler kaktüs değildir."
+   },
+   {
+    "soru": "Aşılı kaktüsün renkli tepesi nedir?",
+    "cevap": "Aşılı bitkilerde renkli ya da kıvrımlı üst kısım, kendi başına iyi gelişemeyen bir form olup güçlü bir anaç gövdenin üzerine aşılanır. Euphorbia lactea Cristata bu yolla yetiştirilen, kaktüse benzeyen bir Euphorbia'dır. Öz suyu tahriş edicidir."
+   }
+  ]
+ },
+ "bitki|Sarkan ve Sarmaşık Bitkiler": {
+  "metab": "Sarkan ve Sarmaşık Bitkiler: Askı, Destek, Çelik",
+  "meta": "Pothos, Philodendron scandens, Hedera helix, Hoya, Scindapsus, Ceropegia ve inci tanesi: askıda sarkıtma, yosun çubuğuna sarma, uç alma ve çelikle çoğaltma.",
+  "h1": "Sarkan ve Sarmaşık Bitkiler",
+  "giris": "Rafından ya da askısından aşağı sarkan veya bir desteğe tutunarak yükselen bitkiler. Aynı bitki, nasıl yönlendirildiğine göre sarkan ya da tırmanan bir görünüm kazanır.",
+  "baslik": "Sarkan ve sarmaşık bitkileri yönlendirmek",
+  "html": "<p><strong>Sarkan ve sarmaşık bitkiler</strong>, uzun ve esnek sürgünler veren türlerdir. Doğada çoğu ağaç gövdelerine tutunarak ışığa tırmanır; saksıda ise askıdan sarkıtılabilir ya da bir desteğe sardırılabilir. Bu grupta Pothos (Epipremnum aureum), Philodendron scandens, Scindapsus pictus, Syngonium, Hedera helix (orman sarmaşığı), Hoya, Aeschynanthus, Ceropegia woodii, Senecio rowleyanus (inci tanesi), Tradescantia zebrina ve Chlorophytum comosum yer alır.</p><h3>Sarkıtmak mı, tırmandırmak mı?</h3><table><tr><th>Tür</th><th>Büyüme biçimi</th><th>Uygun kullanım</th></tr><tr><td>Pothos, Philodendron scandens</td><td>Hava kökleriyle tutunur</td><td>Askıda sarkar ya da yosun çubuğuna tırmanır; tırmanınca yapraklar büyür</td></tr><tr><td>Syngonium</td><td>Yaşlandıkça sürgün uzatır</td><td>Çubuğa sarılabilir ya da sarkıtılabilir</td></tr><tr><td>Hedera helix</td><td>Tutunan sarmaşık</td><td>Askı, raf, tel kafes</td></tr><tr><td>Hoya</td><td>Dolanan sürgün</td><td>Çember ya da tel destek, askı</td></tr><tr><td>Ceropegia woodii, Senecio rowleyanus</td><td>İnce, sarkan sürgün</td><td>Yalnız sarkıtma; yüksek raf ve askı</td></tr><tr><td>Aeschynanthus, Tradescantia</td><td>Sarkan sürgün</td><td>Askılı saksı</td></tr></table><h3>Askıda yetiştirme</h3><ul><li>Tavana yakın hava daha sıcak ve kurudur; askıdaki toprak yerdeki saksıdan hızlı kurur.</li><li>Askıyı pencereye yakın asın; tavana yakın yükseklikte ışık pencere hizasından azdır.</li><li>Sulama sonrası damlamayı önlemek için içi tabaklı askılı saksı kullanın ya da bitkiyi lavaboda sulayıp süzdürdükten sonra asın.</li></ul><h3>Uç alma ve çelikle çoğaltma</h3><p>Sürgünler uzayıp seyrekleştiğinde uçları kesmek bitkinin dipten sıklaşmasını sağlar. Kesilen parçalar yeni bitki için kullanılabilir:</p><ol><li>Pothos ve Philodendron'da en az bir boğum ve bir yaprak içeren parçayı boğumun hemen altından kesin.</li><li>Çeliği boğum suya gelecek biçimde bir bardak suya koyun ya da nemli toprağa dikin.</li><li>Suyu birkaç günde bir tazeleyin; kökler birkaç santimetre olunca saksıya dikin.</li><li>Ceropegia ve Senecio rowleyanus sürgünleri nemli toprağın üzerine yatırılarak da köklendirilebilir.</li></ol><p>Pothos, Philodendron ve Hedera helix ASPCA listesinde kedi ve köpek için toksiktir; sarkan sürgünler evcil hayvanların erişemeyeceği yükseklikte tutulmalıdır.</p>",
+  "sss": [
+   {
+    "soru": "Pothos sarkıtılmalı mı, çubuğa mı sarılmalı?",
+    "cevap": "İkisi de olur. Askıda sarkan Pothos küçük yapraklı kalır. Yosun çubuğuna tırmandırıldığında hava kökleriyle tutunur ve zamanla daha büyük yapraklar verir. Seçim, yerin ve istenen görünümün tercihidir."
+   },
+   {
+    "soru": "Sarmaşık bitki nasıl gürleştirilir?",
+    "cevap": "Uzayan sürgünlerin uçlarını kesin; bu, boğumlardan yeni sürgün çıkmasını sağlar. Kesilen çelikleri köklendirip aynı saksıya geri dikmek de bitkiyi dipten sıklaştırır. Yeterli ışık, seyrekleşmeyi önlemenin temel koşuludur."
+   },
+   {
+    "soru": "Pothos çeliği suda köklenir mi?",
+    "cevap": "Evet. En az bir boğum ve yaprak içeren çelik, boğumu suda kalacak biçimde bir bardağa konur. Su birkaç günde bir tazelenir. Kökler birkaç santimetre uzunluğa ulaşınca çelik toprağa dikilir."
+   }
+  ]
+ },
+ "bitki|Çiçekli Bitkiler": {
+  "metab": "Çiçekli Saksı Bitkileri: Tekrar Çiçek Açtırma",
+  "meta": "Anthurium, orkide, Guzmania, Spathiphyllum, Kalanchoe, Atatürk çiçeği ve begonya gibi çiçekli saksı bitkileri: çiçek süresi, solunca bakım ve yeniden çiçek açtırma.",
+  "h1": "Çiçekli Bitkiler",
+  "giris": "Yaprağı kadar çiçeğiyle de öne çıkan saksı bitkileri. Her türün çiçek açtığı dönem ve yeniden çiçeklenmek için istediği koşul farklıdır.",
+  "baslik": "Çiçekli saksı bitkilerini yeniden çiçeklendirmek",
+  "html": "<p><strong>Çiçekli saksı bitkileri</strong>, genellikle çiçekli dönemde satışa sunulur. Çiçeğin uzun sürmesi ve bitkinin yeniden çiçek açması için her türün kendi koşulu vardır. Bu grupta Anthurium (flamingo çiçeği), Phalaenopsis ve Cymbidium orkide, Guzmania, Vriesea ve Aechmea gibi bromelyalar, Spathiphyllum (yelken bitkisi), Strelitzia, azalea, begonya, Kalanchoe, sıklamen, Atatürk çiçeği (Poinsettia), Schlumbergera, Medinilla, Zantedeschia, Lilium ve mini gül yer alır.</p><h3>Türlere göre yeniden çiçek açma</h3><table><tr><th>Tür</th><th>Yeniden çiçek için koşul</th></tr><tr><td>Phalaenopsis</td><td>Sonbaharda birkaç hafta gece sıcaklığının gündüzden belirgin serin olması yeni çiçek sapını uyarır</td></tr><tr><td>Anthurium</td><td>Parlak dolaylı ışık ve sıcak ortamda yıl içinde tekrar tekrar çiçek verir</td></tr><tr><td>Spathiphyllum</td><td>Orta ve parlak dolaylı ışık; çok loş yerde yaprak verir ama çiçek seyrekleşir</td></tr><tr><td>Guzmania, Vriesea, Aechmea</td><td>Ana bitki bir kez çiçek açar; dipten çıkan yavrular büyüyüp sonraki yıllarda çiçeklenir</td></tr><tr><td>Kalanchoe, Atatürk çiçeği, Schlumbergera</td><td>Kısa gün bitkileridir; sonbaharda birkaç hafta boyunca uzun ve kesintisiz karanlık geceler çiçek tomurcuğunu uyarır</td></tr><tr><td>Sıklamen</td><td>Serin ortamda çiçek açar; yazın yapraklarını döküp dinlenir</td></tr></table><h3>Çiçek solduğunda</h3><ol><li>Solan çiçeği sapıyla birlikte dipten kesin; bitki enerjisini tohum yerine yeni büyümeye yönlendirir.</li><li>Phalaenopsis'te sap yeşilse bir boğumun üzerinden kesilerek yan dal vermesi beklenebilir; sap kurumuşsa dipten alınır.</li><li>Bromelyalarda solan ana bitkiyi hemen atmayın; dipteki yavrular ana bitkinin üçte biri boyuna ulaşınca ayrılabilir.</li><li>Çiçeklenme sonrası birkaç hafta gübreyi azaltın, büyüme başlayınca yeniden verin.</li></ol><h3>Çiçeği uzun süre korumak</h3><ul><li>Çiçekli bitkiyi meyve kâsesinden uzak tutun; olgunlaşan meyvenin yaydığı etilen çiçek ömrünü kısaltır.</li><li>Kalorifer yanı ve sıcak oda çiçeği çabuk soldurur; serin ve aydınlık bir yer çiçeği daha uzun tutar.</li><li>Çiçeklere su püskürtmeyin; lekelenme ve küf görülebilir.</li></ul><p>Lilium, sıklamen, Kalanchoe ve azalea ASPCA listesinde kedi ve köpek için toksiktir; zambaklar kediler için özellikle tehlikelidir.</p>",
+  "sss": [
+   {
+    "soru": "Orkide yeniden nasıl çiçek açar?",
+    "cevap": "Phalaenopsis orkide, sonbaharda birkaç hafta gece sıcaklığının gündüzden belirgin biçimde serin olduğu aydınlık bir yerde yeni çiçek sapı verir. Bu dönemde düzenli ama az sulama ve parlak dolaylı ışık yeterlidir."
+   },
+   {
+    "soru": "Atatürk çiçeği ertesi yıl nasıl kızarır?",
+    "cevap": "Atatürk çiçeği kısa gün bitkisidir. Sonbaharda birkaç hafta boyunca her gece uzun süre kesintisiz karanlıkta, gündüz ise aydınlık bir yerde tutulursa renkli yapraklarını yeniden oluşturur. Gece kısa süreli lamba ışığı bile süreci bozabilir."
+   },
+   {
+    "soru": "Guzmania çiçeği solunca ne olur?",
+    "cevap": "Guzmania ana bitkisi bir kez çiçek açar ve çiçek solduktan sonra yavaş yavaş kurur. Bu sırada dipten yavrular çıkar. Yavrular ana bitkinin üçte biri boyuna ulaşınca ayrılıp kendi saksılarına dikilebilir."
+   }
+  ]
+ },
+ "bitki|Şans Bambusu ve Bambular": {
+  "metab": "Şans Bambusu: Suda ve Toprakta Bakım",
+  "meta": "Şans bambusu (Dracaena sanderiana) ve Bamboo Tower: suda yetiştirme, su değiştirme sıklığı, uç sararmasının nedeni, ışık ve toprağa aktarma.",
+  "h1": "Şans Bambusu ve Bambular",
+  "giris": "Suda ya da toprakta yetiştirilen, kat kat dizilmiş gövdeleriyle bilinen şans bambusu. Adı bambu olsa da gerçek bir bambu değil, bir Dracaena türüdür.",
+  "baslik": "Şans bambusu bakımı",
+  "html": "<p><strong>Şans bambusu</strong>, bilimsel adıyla Dracaena sanderiana, gövde yapısı bambuya benzediği için bu adı almış bir Dracaena türüdür. Gerçek bambular buğdaygiller ailesindendir; şans bambusu ise kuşkonmazgiller ailesindendir ve bakımı da farklıdır. Bu grupta tek dallı şans bambusu ile gövdeleri kat kat dizilerek kule biçimi verilmiş Bamboo Tower düzenlemeleri yer alır.</p><h3>Suda yetiştirme adımları</h3><ol><li>Gövdeleri, kökler tamamen su altında kalacak kadar suya yerleştirin; gövdenin büyük kısmını suya batırmayın.</li><li>Musluk suyunu kullanmadan önce bir gün açık bir kapta bekletin ya da arıtılmış su kullanın.</li><li>Suyu bir iki haftada bir tamamen değiştirin; vazodaki yosunlanmayı önlemek için kabı da yıkayın.</li><li>Aylık olarak suya çok sulandırılmış sıvı bitki besini ekleyebilirsiniz; fazla besin yaprak ucunu yakar.</li></ol><h3>Belirtiler ve nedenleri</h3><table><tr><th>Belirti</th><th>Olası neden</th><th>Ne yapılır?</th></tr><tr><td>Yaprak uçları sararıyor</td><td>Musluk suyundaki klor ve flor, fazla besin</td><td>Bekletilmiş ya da arıtılmış su kullanın</td></tr><tr><td>Gövde sararıyor ve yumuşuyor</td><td>Gövde çürümesi, bayat su</td><td>Sararan gövdeyi ayırın, suyu ve kabı yenileyin</td></tr><tr><td>Yapraklar soluk ve yanık lekeli</td><td>Doğrudan güneş</td><td>Parlak dolaylı ışığa alın</td></tr><tr><td>Su bulanık ve kokulu</td><td>Su uzun süre değiştirilmemiş</td><td>Suyu ve kabı hemen yenileyin</td></tr></table><h3>Işık ve sıcaklık</h3><p>Şans bambusu parlak dolaylı ışığı sever; doğrudan güneş yapraklarını yakar, çok loş yerde ise yeşil rengi solar ve büyüme durur. Ilık ortamda iyi gelişir; soğuk pencere camı ve hava akımı yaprakları sarartabilir.</p><h3>Toprağa aktarma</h3><p>Şans bambusu toprakta da yetişir ve toprakta daha uzun ömürlü olabilir. Aktarmak isterseniz drenajı iyi, delikli bir saksı ve süzek bir saksı toprağı kullanın. Toprak hafif nemli tutulur, sırılsıklam bırakılmaz. Suda uzun süre kalmış bir bitkinin kökleri toprağa alışırken birkaç hafta yavaş büyüme görülebilir.</p><p>Dracaena türleri ASPCA listesinde kedi ve köpek için toksiktir; şans bambusu evcil hayvanların ulaşamayacağı yerde tutulmalıdır.</p>",
+  "sss": [
+   {
+    "soru": "Şans bambusunun suyu ne sıklıkla değiştirilir?",
+    "cevap": "Bir iki haftada bir su tamamen değiştirilir ve kap yıkanır. Su bulanıklaşır ya da koku yaparsa daha erken yenilenir. Musluk suyu bir gün bekletilerek ya da arıtılmış su kullanılarak klorun etkisi azaltılır."
+   },
+   {
+    "soru": "Şans bambusunun yaprak uçları neden sararır?",
+    "cevap": "En sık neden musluk suyundaki klor ve flordur. Fazla bitki besini ve doğrudan güneş de uç sararmasına yol açar. Bekletilmiş ya da arıtılmış su kullanın, besini çok sulandırarak verin ve bitkiyi dolaylı ışığa alın."
+   },
+   {
+    "soru": "Şans bambusu gerçek bambu mu?",
+    "cevap": "Hayır. Şans bambusu Dracaena sanderiana türüdür ve kuşkonmazgiller ailesindendir. Gerçek bambular ise buğdaygiller ailesindendir. Benzerlik yalnız boğumlu gövde görünümündedir; bakımları da farklıdır."
+   }
+  ]
+ },
+ "bitki|Yapay Ağaçlar ve Bitkiler": {
+  "metab": "Yapay Ağaçlar ve Bitkiler: Palmiye, Zeytin, Limon",
+  "meta": "Yapay areka palmiyesi, bambu, Zamioculcas, cennet kuşu, meyveli limon ve zeytin ağacı: ışıksız alanlar için boy ve yer seçimi, temizlik, canlı bitkiyle farkı.",
+  "h1": "Yapay Ağaçlar ve Bitkiler",
+  "giris": "Canlı bitkinin yaşayamadığı ya da bakılamadığı alanlar için yapay ağaç ve bitkiler. Işık, sulama ve saksı değişimi gerektirmez; düzenli toz alma yeterlidir.",
+  "baslik": "Yapay ağaç ve bitki seçimi",
+  "html": "<p><strong>Yapay ağaç ve bitkiler</strong>, gerçek bitkinin formunu ve rengini taklit eden dekoratif ürünlerdir. Bu grupta yapay Areka palmiyesi, yapay bambu ağacı, yapay Zamioculcas, yapay cennet kuşu çiçeği (Strelitzia) ile meyveli yapay limon ve zeytin ağaçları yer alır.</p><h3>Yapay bitki hangi durumda tercih edilir?</h3><ul><li><strong>Işık almayan alanlar:</strong> Penceresiz koridor, iç oda, banyo ve bodrum katlarda canlı bitki uzun süre yaşamaz.</li><li><strong>Bakım yapılamayan yerler:</strong> Hafta sonları kapalı ofisler, yazlık evler ve sık seyahat edilen evler.</li><li><strong>Yüksek ve ulaşılmaz noktalar:</strong> Dolap üstü, merdiven boşluğu ve tavana yakın raflar.</li><li><strong>Ticari alanlar:</strong> Vitrin, bekleme salonu ve otel lobisi gibi görünümün sabit kalması istenen yerler.</li></ul><h3>Canlı ve yapay bitki karşılaştırması</h3><table><tr><th>Özellik</th><th>Canlı bitki</th><th>Yapay bitki</th></tr><tr><td>Işık</td><td>Türe göre az ile bol ışık</td><td>Gerekmez</td></tr><tr><td>Sulama ve gübre</td><td>Düzenli</td><td>Gerekmez</td></tr><tr><td>Görünüm</td><td>Büyür, mevsime göre değişir</td><td>Sabit kalır</td></tr><tr><td>Bakım</td><td>Sulama, budama, saksı değişimi</td><td>Toz alma</td></tr><tr><td>Evcil hayvan</td><td>Bazı türler toksiktir</td><td>Toksik öz su yoktur; küçük parçalar çiğnenmemeli</td></tr><tr><td>Güneş</td><td>Türüne göre ister</td><td>Uzun süre doğrudan güneşte renk solabilir</td></tr></table><h3>Boy ve yer seçimi</h3><p>Yapay ağaçlar da canlı eşleri gibi yer kaplar. Areka palmiyesi ve cennet kuşu çiçeği geniş yaprak açıklığıyla salon köşesine uyar; Zamioculcas dik ve kompakt formuyla konsol ve ofis masası kenarına sığar. Meyveli limon ve zeytin ağaçları mutfak, yemek odası ve giriş alanında Akdeniz görünümü verir. Ağacın boyunu tavan yüksekliğine, yaprak açıklığını geçiş yoluna göre ölçün.</p><h3>Doğal görünüm için düzenleme</h3><ol><li>Paketten çıkardıktan sonra dalları ve yaprakları tek tek açıp doğal bir açıya getirin.</li><li>Dalları farklı yönlere çevirerek düz ve simetrik görüntüyü kırın.</li><li>İç saksıyı dekoratif bir dış saksının içine koyup yüzeyi kuru yosun ya da dekoratif taşla örtün.</li></ol><h3>Temizlik</h3><p>Yapay yapraklarda biriken toz hem rengi matlaştırır hem de bitkinin yapay olduğunu belli eder. Yaprakları birkaç haftada bir yumuşak bir fırça, tüy toz alıcı ya da kuru bezle silin. Ağır kirlerde nemli bez kullanılır ve yaprak iyice kurutulur.</p>",
+  "sss": [
+   {
+    "soru": "Yapay bitki nasıl temizlenir?",
+    "cevap": "Birkaç haftada bir yumuşak fırça, tüy toz alıcı ya da kuru bezle yaprakların tozunu alın. Ağır kirde nemli bez kullanıp yaprakları iyice kurutun. Saç kurutma makinesinin soğuk ayarı aralardaki tozu almak için kullanılabilir."
+   },
+   {
+    "soru": "Yapay bitki güneşte solar mı?",
+    "cevap": "Uzun süre doğrudan güneş alan yapay yapraklarda renk zamanla solabilir. Yapay bitkiyi doğrudan güneş almayan bir yere koymak rengini daha uzun korur. Işık almayan alanlar zaten yapay bitkinin en çok kullanıldığı yerlerdir."
+   },
+   {
+    "soru": "Yapay ağaç gerçek gibi nasıl görünür?",
+    "cevap": "Dalları ve yaprakları tek tek açıp farklı yönlere çevirin, iç saksıyı dekoratif bir dış saksıya koyun ve yüzeyi kuru yosun ya da taşla örtün. Düzenli toz alma da yapraklardaki doğal görünümü korur."
+   }
+  ]
+ },
+ "bitki|Yapay Çiçekler ve Buketler": {
+  "metab": "Yapay Çiçekler ve Buketler: Kasımpatı, Gül, Şebboy",
+  "meta": "Yapay kasımpatı dalları ve buketleri, gül ve şebboy buketleri, bahar dalı ve kutuda aranjman: vazoya yerleştirme, renk uyumu, temizlik ve saklama.",
+  "h1": "Yapay Çiçekler ve Buketler",
+  "giris": "Tek dal, buket ve hazır aranjman biçiminde yapay çiçekler. Solmadan uzun süre kullanılır; vazo seçimi, renk uyumu ve düzenli toz alma görünümü belirler.",
+  "baslik": "Yapay çiçek ve buket kullanımı",
+  "html": "<p><strong>Yapay çiçekler</strong>, kesme çiçeğin görünümünü solma ve su değiştirme olmadan sunan dekoratif ürünlerdir. Bu grupta krem, mor, sarı ve turuncu renklerde yapay kasımpatı dalları ve buketleri, yapay pembe gül buketi, şebboy ve gül buketi, bahar dalı, siyah kutuda yapay çiçek aranjmanı ile el örgüsü yılbaşı buketi ve mumlu seti yer alır.</p><h3>Tek dal, buket ya da aranjman?</h3><table><tr><th>Biçim</th><th>Kullanım</th><th>Vazo</th></tr><tr><td>Tek dal</td><td>Kendi düzenlemenizi oluşturmak, farklı renkleri birleştirmek</td><td>İnce ağızlı, uzun vazo; birkaç dal birlikte</td></tr><tr><td>Buket</td><td>Hazır demet; masa, konsol ve sehpa</td><td>Buketin sap kalınlığına uygun orta ağızlı vazo</td></tr><tr><td>Kutuda aranjman</td><td>Vazo gerektirmeden doğrudan yerleştirme ve hediye</td><td>Gerekmez</td></tr><tr><td>Bahar dalı</td><td>Yükseklik ve hafif bir görünüm</td><td>Uzun, ağır tabanlı zemin vazosu</td></tr></table><h3>Vazoya yerleştirme adımları</h3><ol><li>Vazonun yüksekliğini ölçün; çiçek kısmı genellikle vazo boyunun bir buçuk ile iki katı kadar dışarıda kaldığında dengeli görünür.</li><li>Uzun sapları tel kesiciyle kısaltın; çoğu yapay çiçek sapının içinde tel bulunur ve normal makas zorlanır.</li><li>En uzun dalları ortaya, kısaları kenarlara yerleştirin.</li><li>Yaprak ve taç yaprakları elle açarak doğal bir biçim verin.</li><li>Şeffaf vazoda gerçek görünüm için sapların arasına dekoratif taş koyabilirsiniz; vazoya su koymayın, tel paslanabilir.</li></ol><h3>Renk ve mevsim uyumu</h3><p>Krem ve sarı tonlar açık renkli mekânlara aydınlık katar; mor ve turuncu kasımpatı sonbahar görünümü verir. Pembe gül ve şebboy buketleri ilkbahar havası taşır. Mevsime göre buketleri değiştirip kullanılmayanları saklamak, aynı vazoyla yıl boyu farklı bir görünüm sağlar.</p><h3>Temizlik ve saklama</h3><ul><li>Çiçeklerin tozunu yumuşak bir fırçayla ya da saç kurutma makinesinin soğuk ayarıyla alın.</li><li>Taç yaprakları ıslatmaktan kaçının; bazı kumaş çiçeklerde boya ve form zarar görebilir.</li><li>Kullanılmayan çiçekleri kutusunda, taç yaprakları ezilmeyecek biçimde kuru ve serin bir yerde saklayın.</li><li>Mumlu setlerde mumu yakarken çiçekleri alevden uzak tutun.</li></ul>",
+  "sss": [
+   {
+    "soru": "Yapay çiçeğin sapı nasıl kısaltılır?",
+    "cevap": "Çoğu yapay çiçek sapının içinde tel bulunduğu için normal makas yerine tel kesici kullanılır. Sapı istenen uzunluğun biraz fazlasından kesip vazoda deneyin; gerekirse ikinci kez kısaltın."
+   },
+   {
+    "soru": "Yapay çiçek vazoya su konur mu?",
+    "cevap": "Hayır, su konmaz. Sapların içindeki tel suda paslanabilir ve sap rengini bozabilir. Şeffaf vazoda gerçek görünüm için dekoratif taş ya da şeffaf jel kullanılabilir."
+   },
+   {
+    "soru": "Yapay çiçeğin tozu nasıl alınır?",
+    "cevap": "Yumuşak bir fırça, tüy toz alıcı ya da saç kurutma makinesinin soğuk ayarı kullanılır. Kumaş çiçeklerde ıslak temizlikten kaçının. Buketi baş aşağı tutup hafifçe sallamak da yaprak aralarındaki tozu azaltır."
+   }
+  ]
+ },
+ "bitki|Yapay Yılbaşı Ağaçları": {
+  "metab": "Yapay Yılbaşı Ağacı: 150, 180 ve 250 cm Boylar",
+  "meta": "Kar spreyli 150, 180 ve 250 cm yapay çam ağaçları ile elf ve ren geyiği dekorlu setler: tavana göre boy, dal sayısı, kurulum, dal açma ve yıllarca saklama.",
+  "h1": "Yapay Yılbaşı Ağaçları",
+  "giris": "Kar spreyli yapay çam ağaçları ile dekorlu yılbaşı ağacı setleri. Doğru boy tavan yüksekliğine, dolgunluk ise dal sayısına ve dalların açılışına bağlıdır.",
+  "baslik": "Yapay yılbaşı ağacı seçimi ve kurulumu",
+  "html": "<p><strong>Yapay yılbaşı ağacı</strong>, her yıl kurulup sökülerek yeniden kullanılan çam görünümlü bir dekor ağacıdır. Bu grupta kar spreyli 150 cm (360 dal), 180 cm (540 dal) ve 250 cm (1450 dal) yapay çam ağaçları ile elf ve ren geyiği dekorlu çam ağacı setleri yer alır.</p><h3>Tavana göre boy seçimi</h3><p>Ağacın boyu ile tavan arasında tepe süsü için pay bırakılmalıdır. Pratik bir kural olarak tavan yüksekliğinden en az 20 ile 30 santimetre kısa bir ağaç seçin; ağaç ayağı da toplam yüksekliğe eklenir.</p><table><tr><th>Ağaç boyu</th><th>Dal sayısı</th><th>Uygun alan</th></tr><tr><td>150 cm</td><td>360 dal</td><td>Küçük salon, oda köşesi, ofis girişi</td></tr><tr><td>180 cm</td><td>540 dal</td><td>Standart tavan yüksekliğindeki salonlar</td></tr><tr><td>250 cm</td><td>1450 dal</td><td>Yüksek tavanlı salon, otel ve iş yeri lobisi</td></tr></table><p>Dal sayısı ağacın dolgunluğunu gösterir: aynı boydaki iki ağaçtan dal sayısı fazla olan daha sık görünür ve süsleri daha iyi taşır.</p><h3>Kurulum adımları</h3><ol><li>Ağacı duvara ya da köşeye, kalorifer, şömine ve sobadan uzak bir yere kurun.</li><li>Ayağı açıp düz bir zemine oturtun ve gövde parçalarını alttan üste doğru takın.</li><li>Dalları alttan başlayarak tek tek açın; her dalın uçlarındaki küçük dalcıkları yukarı ve yanlara doğru ayırın.</li><li>Önce ışıkları içten dışa doğru sarın, sonra büyük süsleri, en son küçük süsleri asın.</li><li>Kar spreyli ağaçlarda dal açarken bir miktar beyaz parçacık dökülmesi olağandır; zemine bir örtü serin.</li></ol><h3>Yapay ve canlı çam farkı</h3><p>Canlı çam ağaçları kesme ya da saksılı olarak kullanılır; saksılı Picea glauca gibi türler bayramdan sonra balkonda ya da bahçede yaşamaya devam edebilir, ama iç mekânda sıcak ve kuru havada uzun süre tutulmamalıdır. Yapay ağaç ise yıllarca kullanılır, iğne yaprak dökmez ve sulama istemez.</p><h3>Sökme ve saklama</h3><ul><li>Süsleri ve ışıkları çıkarın, dalları gövdeye doğru kapatın.</li><li>Gövde parçalarını ayırıp orijinal kutusunda ya da geniş bir saklama torbasında saklayın.</li><li>Kutuyu kuru, serin ve güneş almayan bir yere koyun; nemli bodrum ve sıcak çatı arası kar spreyini ve rengi bozabilir.</li><li>Kutunun üzerine ağır eşya koymayın; dallar ezilir.</li></ul>",
+  "sss": [
+   {
+    "soru": "Yılbaşı ağacı boyu nasıl seçilir?",
+    "cevap": "Tavan yüksekliğinden en az 20 ile 30 santimetre kısa bir ağaç seçin; bu pay tepe süsü içindir. Standart yükseklikteki salonlar için 180 cm, küçük odalar için 150 cm, yüksek tavanlı salon ve lobiler için 250 cm uygundur."
+   },
+   {
+    "soru": "Yapay çam ağacının dalları nasıl açılır?",
+    "cevap": "Alttan başlayarak her dalı gövdeden aşağı doğru indirin, sonra uçtaki küçük dalcıkları yukarı ve yanlara doğru ayırın. Bir katı bitirmeden üstteki kata geçmeyin. Bu şekilde boşluksuz ve dolgun bir görünüm elde edilir."
+   },
+   {
+    "soru": "Yapay yılbaşı ağacı nasıl saklanır?",
+    "cevap": "Süsleri ve ışıkları çıkarın, dalları kapatın, gövde parçalarını ayırıp kutusunda saklayın. Kutuyu kuru, serin ve güneş almayan bir yerde, üzerine ağır eşya koymadan tutun. Nemli ve aşırı sıcak yerler kar spreyine zarar verebilir."
+   }
+  ]
  }
 }

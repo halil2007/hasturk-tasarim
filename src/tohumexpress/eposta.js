@@ -19,6 +19,7 @@ export const OLAYLAR = {
   yeni_siparis: 'Yeni siparişte bildirim adresine e-posta',
   havale_hatirlat: 'Ödemesi gelmeyen havale/EFT siparişine hatırlatma e-postası (Ayarlar › Otomasyonlar)',
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
+  bitkim_degisim: 'Canlı bitki tedarikçi takibi: fiyatı değişen, kapanan, açılan ve bizimle çelişen bitkiler (bildirim adresine, günde en fazla bir kez)',
   serinova_degisim: 'Serinova stok takibi: kapanan, açılan, yeni, stoğu değişen ve eşiğin altına düşen ürünler (bildirim adresine, günde en fazla bir kez)',
   fide_degisim: 'Perlit Market fide eşitlemesi: değişen fiyat/stok, yeni ve kaldırılan fideler (bildirim adresine, günde en fazla bir kez)',
   odeme_linki: 'Panelden gönderilen kartla ödeme linki',
@@ -291,6 +292,17 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
     const n = (v.celiski || []).length + (v.kapanan || []).length + (v.acilan || []).length + (v.yeni || []).length;
     return { konu: `Serinova stok takibi: ${n ? n + ' önemli değişiklik' : 'günlük rapor'}${(v.esikAlti || []).length ? ', ' + v.esikAlti.length + ' kalem eşiğin altında' : ''}`, html: kabuk('Serinova stok takibi', govde) };
   },
+  bitkim_degisim(v) {
+    const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
+    const tablo = (b, L, not) => (L && L.length ? `<p style="margin:18px 0 6px;font-weight:bold">${b} (${L.length})</p>${not ? `<p style="margin:0 0 6px;font-size:13px;color:#5b665c">${not}</p>` : ''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${L.slice(0, 200).map(satir).join('')}</table>${L.length > 200 ? `<p style="font-size:13px;color:#5b665c">… ve ${L.length - 200} satır daha (panelde tamamı).</p>` : ''}` : '');
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Canlı bitki tedarikçi takibi</h1>
+<p style="margin:0 0 4px">Tedarikçideki ${v.urun} bitki sayfası ve ${v.okunan} seçenek tarandı${v.ilk ? ' (ilk tarama: bundan sonraki e-postalar bir önceki günle karşılaştırır)' : ''}. Katalogda otomatik değişiklik yapılmadı.</p>
+${v.hata && v.hata.length ? `<p style="margin:6px 0 0;font-size:13px;color:#7a5200">${v.hata.length} sayfa okunamadı; onlar için önceki bilgi kullanıldı.</p>` : ''}
+${tablo('Bizde düzeltilmesi gerekenler (stok)', v.celiski, 'Tedarikçi ile bizim stok durumumuz çelişiyor.')}${tablo('Fiyatı değişenler', v.fiyat)}${tablo('Fiyatı hedefe uymayanlar', v.hedef, 'Hedef satış fiyatı: tedarikçinin müşteri fiyatı × 1,20.')}${tablo('Satışa kapananlar', v.kapanan)}${tablo('Yeniden açılanlar', v.acilan)}${tablo('Tedarikçide yeni ürün sayfaları', v.yeni)}
+${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
+    const n = (v.celiski || []).length + (v.fiyat || []).length + (v.kapanan || []).length + (v.acilan || []).length;
+    return { konu: `Canlı bitki takibi: ${n ? n + ' değişiklik' : 'günlük rapor'}${(v.hedef || []).length ? ', ' + v.hedef.length + ' fiyat hedef dışı' : ''}`, html: kabuk('Canlı bitki takibi', govde) };
+  },
   dusuk_stok(v) {
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Stoğu azalan ürünler</h1>
 <p style="margin:0 0 12px">Stoğu ${v.esik} adet ve altında olan yayındaki ürünler (${v.liste.length}):</p>
@@ -462,9 +474,9 @@ export async function testEpostasi(env, kime, konu, html) {
   kime = kime || a.bildirim || a.gonderen || a.kullanici; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime || '')) return { ok: false, hata: 'Geçerli bir e-posta adresi girin' };
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
-const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
+const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
 // Geçici SMTP hatasında (bağlantı koptu, zaman aşımı; ileti sunucuya geçmeden) e-posta KV'de sıraya alınır, saatlik zamanlayıcı 24 saat boyunca yeniden dener
-const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim'], BEKLE_MAX = 12;
+const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim'], BEKLE_MAX = 12;
 export async function epostaYenidenDene(env) {
   try { const L = (await env.SIPARIS.list({ prefix: BEKLE, limit: 50 })).keys; let n = 0;
     for (const k of L) { if (n >= 10) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; n++;

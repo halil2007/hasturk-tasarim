@@ -24,7 +24,7 @@ export function gkatVarsayilan(kategori, ad) {
   if (/çubu|tetik|conta|meme|nozul|yedek|parça|başlı|manometre|kayış|filtre|şarj aleti|yedek akü/.test(a)) return '505326'; // pompa yedek parçası ve aksesuarı
   if (/pompa|püskürt|pulveriz/.test(a)) return '1967';
   if (/budama/.test(a)) return '3841';
-  const k = { fide: '543560', sebze: '543562', ata: '543562', aroma: '543562', cicek: '543562', cim: '543562', meyve: '543562', set: '505285', toprak: '543678', gubre: '113', yatak: '721', saksi: '721', ekipman: '3173', hasere: '2631', pompa: '1967' }[kategori];
+  const k = { fide: '543560', sebze: '543562', ata: '543562', aroma: '543562', cicek: '543562', cim: '543562', meyve: '543562', set: '505285', toprak: '543678', gubre: '113', yatak: '721', saksi: '721', ekipman: '3173', hasere: '2631', bitki: '543558', pompa: '1967' }[kategori];
   if (k) return k;
   // site kategorisi bilinmiyorsa addan
   if (/soğanı|yumru/.test(a)) return '543561';

@@ -44,11 +44,11 @@ export async function depoBaslat(env, BASE) {
   return L;
 }
 
-// Katalog → depolar: dışarıdan değişen stok farkını varsayılan depoya yazar (azalışta önce varsayılan, sonra öncelik sırasıyla)
+// Katalog → depolar: dışarıdan değişen stok farkını ürünün bulunduğu ilk satış deposuna (yoksa varsayılan depoya) yazar (azalışta önce varsayılan, sonra öncelik sırasıyla)
 function uzlastirIc(L, D, H, S) {
   const SD = satisDepolari(L); if (!SD.length) return 0; let n = 0;
   for (const [a, kat] of Object.entries(S)) { let fark = kat - satisToplam(D, a, L); if (!fark) continue; D[a] = D[a] || {}; n++;
-    if (fark > 0) { const d = SD[0]; D[a][d.id] = (+D[a][d.id] || 0) + fark; hareketEkle(H, { anahtar: a, depo: d.id, fark, sonra: D[a][d.id], tur: 'uzlastirma', not: 'Stok depo dışında değişti (ürün düzenleme, API ya da toplu işlem)' }); continue; }
+    if (fark > 0) { const d = SD.find((x) => D[a][x.id] != null) || SD[0]; D[a][d.id] = (+D[a][d.id] || 0) + fark; hareketEkle(H, { anahtar: a, depo: d.id, fark, sonra: D[a][d.id], tur: 'uzlastirma', not: 'Stok depo dışında değişti (ürün düzenleme, API ya da toplu işlem)' }); continue; }
     for (const d of SD) { if (fark >= 0) break; const v = +D[a][d.id] || 0; if (!v) continue; const al = Math.min(v, -fark); D[a][d.id] = v - al; fark += al; hareketEkle(H, { anahtar: a, depo: d.id, fark: -al, sonra: D[a][d.id], tur: 'uzlastirma', not: 'Stok depo dışında değişti (ürün düzenleme, API ya da toplu işlem)' }); } }
   return n;
 }

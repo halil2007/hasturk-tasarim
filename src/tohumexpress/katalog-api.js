@@ -9,7 +9,7 @@ import { guvenliHtml } from './temizlik.js';
 //   secenekler: [{ deger, fiyat, eski, stok, var, img, id, sku, barkod }] — bir seçenek değişince tam liste saklanır.
 // Sayfalar açılırken bu katman window.CANLI olarak sayfaya eklenir; sayfa kodu ürün listesine uygular.
 
-export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere'];
+export const KATEGORILER = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere', 'bitki'];
 const CDN = 'https://tohumexpress.com/g/';
 const IKAS = 'https://cdn.myikas.com/images/'; // eski adres: yapıştırılan ikas bağlantıları da kendi yolumuza çevrilir
 

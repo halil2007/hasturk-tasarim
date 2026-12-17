@@ -11,7 +11,7 @@ export const KAT_YOL_ACIK = true;
 
 export const KAT_SLUG = { fide: 'fideler', sebze: 'sebze-tohumlari', ata: 'ata-tohumlari', aroma: 'aromatik-ve-yesillik-tohumlari', cicek: 'cicek-tohumlari',
   cim: 'cim-ve-yonca-tohumlari', meyve: 'meyve-tohumlari', set: 'aylik-tohum-setleri', toprak: 'topraklar', gubre: 'gubreler',
-  yatak: 'bahce-yataklari-ve-kuleleri', saksi: 'saksilar', ekipman: 'bahce-ekipmanlari', hasere: 'halk-sagligi-urunleri' };
+  yatak: 'bahce-yataklari-ve-kuleleri', saksi: 'saksilar', ekipman: 'bahce-ekipmanlari', hasere: 'halk-sagligi-urunleri', bitki: 'bitkiler' };
 const SLUG_KAT = Object.fromEntries(Object.entries(KAT_SLUG).map(([k, s]) => [s, k]));
 export const ARA_YOL = '/ara', MARKA_YOL = '/marka';
 

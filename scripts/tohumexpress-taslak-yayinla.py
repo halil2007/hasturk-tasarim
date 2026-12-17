@@ -219,10 +219,59 @@ def ekipman_sayfa(h, f):
         h = re.sub(r'(\nconst KATAD_ = [^\n]*\n)', r"\1Object.entries((typeof window !== 'undefined' && window.CANLI) || {}).forEach(([s, c]) => { if (Array.isArray(c.alt) && c.alt.length) ALTK[s] = c.alt[c.alt.length - 1]; });\n", h, count=1)
     return h
 
+# Canlı bitkiler (kullanıcı isteği, 17 Aralık 2026; ürünler scripts/tohumexpress-urun-ekle-bitki.py). Ana kategori "bitki" →
+# türüne, yetiştirme alanına ve boyuna göre alt kategoriler; bir bitki birden çok alt kategoride olabilir (canlı katmanda "alt").
+BITKI_MENU = [
+    ('#Türüne Göre', 'bitki', None),
+    ('Yeşil Yapraklı Bitkiler', 'bitki', 'Yeşil Yapraklı Bitkiler'), ('Ağaç Formlu Bitkiler ve Bonsailer', 'bitki', 'Ağaç Formlu Bitkiler ve Bonsailer'),
+    ('Çiçekli Bitkiler', 'bitki', 'Çiçekli Bitkiler'), ('Sarkan ve Sarmaşık Bitkiler', 'bitki', 'Sarkan ve Sarmaşık Bitkiler'),
+    ('Kaktüs ve Sukulentler', 'bitki', 'Kaktüs ve Sukulentler'), ('Palmiyeler', 'bitki', 'Palmiyeler'), ('Şans Bambusu ve Bambular', 'bitki', 'Şans Bambusu ve Bambular'),
+    ('#Yetiştirme Alanına Göre', 'bitki', None),
+    ('İç Mekân Bitkileri', 'bitki', 'İç Mekân Bitkileri'), ('Dış Mekân Bitkileri', 'bitki', 'Dış Mekân Bitkileri'),
+    ('Az Işıkta Yaşayan Bitkiler', 'bitki', 'Az Işıkta Yaşayan Bitkiler'), ('Evcil Hayvan Dostu Bitkiler', 'bitki', 'Evcil Hayvan Dostu Bitkiler'),
+    ('#Boyuna Göre', 'bitki', None),
+    ('Mini Bitkiler (0-15 cm)', 'bitki', 'Mini Bitkiler (0-15 cm)'), ('Küçük Bitkiler (15-40 cm)', 'bitki', 'Küçük Bitkiler (15-40 cm)'),
+    ('Orta Boy Bitkiler (40-75 cm)', 'bitki', 'Orta Boy Bitkiler (40-75 cm)'), ('Büyük Bitkiler (75 cm ve üzeri)', 'bitki', 'Büyük Bitkiler (75 cm ve üzeri)'),
+    ('#Yapay Bitkiler', 'bitki', None),
+    ('Yapay Ağaçlar ve Bitkiler', 'bitki', 'Yapay Ağaçlar ve Bitkiler'), ('Yapay Çiçekler ve Buketler', 'bitki', 'Yapay Çiçekler ve Buketler'),
+    ('Yapay Yılbaşı Ağaçları', 'bitki', 'Yapay Yılbaşı Ağaçları'),
+]
+BITKI_ACK = 'Salon, ofis, balkon ve bahçe için canlı bitkiler (yeşil yapraklı salon bitkileri, ağaç formlu bitkiler, çiçekli bitkiler, palmiyeler, kaktüs ve sukulentler) ile bakım istemeyen yapay ağaçlar, çiçekler ve yılbaşı ağaçları.'
+def bitki_sayfa(h, f):
+    from urllib.parse import quote
+    import html as _h
+    K = lambda k, a=None: '/kategori?k=' + k + ('&amp;alt=' + quote(a) if a else '')
+    # Masaüstü üst menü: Fideler'den sonra
+    m = re.search(r'<svg[^>]*><path d="m6 9 6 6 6-6"/></svg>', h)
+    capa = '<li class="md"><a href="tohumexpress-kategori.html?k=toprak" class="mdl">'
+    if m and capa in h and 'k=bitki' not in h:
+        gr, cur = [], None
+        for ad, k, a in BITKI_MENU:
+            if ad.startswith('#'): cur = [ad[1:], []]; gr.append(cur)
+            else: cur[1].append(f'<li><a href="{K(k, a)}">{_h.escape(ad)}</a></li>')
+        sub = ''.join(f'<li class="gb"><a href="{K("bitki")}">{_h.escape(b)}</a></li>' + ''.join(L) for b, L in gr)
+        li = (f'<li class="md"><a href="{K("bitki")}" class="mdl">Bitkiler{m.group(0)}</a><div class="mega"><div class="wrap mg"><div class="ms"><div class="mh"><b>Bitkiler</b><a href="{K("bitki")}">Tümünü gör ›</a></div>'
+              f'<ul style="columns:3;column-gap:28px">{sub}</ul></div></div></div></li>')
+        h = h.replace(capa, li + capa, 1)
+    # Telefon menüsü: Fideler'den sonra
+    fc = '<a href="tohumexpress-kategori.html?k=fide"><img src="tohumexpress-foto/kat-fide.webp" alt="" loading="lazy">Fideler</a>'
+    if fc in h and 'kat-bitki' not in h:
+        alt = ''.join(f'<a href="{K(kk, a)}">{_h.escape(ad)}</a>' for ad, kk, a in BITKI_MENU if a)
+        h = h.replace(fc, fc + f'\n   <details class="ac"><summary><img src="tohumexpress-foto/kat-bitki.webp" alt="" loading="lazy">Bitkiler</summary><div class="alt"><a href="{K("bitki")}">Tüm canlı bitkiler</a>{alt}</div></details>', 1)
+    if f == 'tohumexpress-kategori.html':
+        h = h.replace("ara: ['Arama sonuçları', '', 'kat-sebze'] };", "bitki: ['Bitkiler', '" + BITKI_ACK + "', 'kat-bitki'], ara: ['Arama sonuçları', '', 'kat-sebze'] };", 1)
+        sira = json.dumps([a for _, _, a in BITKI_MENU if a], ensure_ascii=False)
+        if '.sort((a, b) => (([' in h: h = h.replace('.sort((a, b) => (([', '.sort((a, b) => (([' + sira[1:-1] + ',')
+        else: print('UYARI: kategori sayfasında alt kategori sıralaması bulunamadı (bitki)')
+    if f == 'tohumexpress-urun.html':
+        h = h.replace("hasere: 'Halk Sağlığı Ürünleri' }", "hasere: 'Halk Sağlığı Ürünleri', bitki: 'Bitkiler' }")
+        h = h.replace("'Halk Sağlığı Ürünleri': 'hasere' }", "'Halk Sağlığı Ürünleri': 'hasere', 'Bitkiler': 'bitki' }")
+    return h
+
 # Temiz kategori adresleri (src/tohumexpress/kat-yol.js; kullanıcı isteği, Aralık 2026): /kategori?k=sebze&alt=… → /sebze-tohumlari/…
 # Sayfadaki eski bağlantıları ve kategori sayfasının k/alt okumasını (__kq, window.KATQ) Worker yanıtta çevirir; burada yalnız betikle
 # kurulan adresler: arama kutusu /ara?q=…, ürün sayfası yolu verisi. Yalnız Tohum Express sayfalarında (ilaçlama pompası bu işlevi çağırmaz).
-KAT_KODLAR = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere']
+KAT_KODLAR = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere', 'bitki']
 def kat_yol_sayfa(h, f):
     h = h.replace("location.href='/kategori'+(v?'?q='+encodeURIComponent(v):'?k=sebze')", "location.href=(v?'/ara?q='+encodeURIComponent(v):'/sebze-tohumlari')")
     h = h.replace("UrunArama.open() : location.href='/kategori'", "UrunArama.open() : location.href='/topraklar'")
@@ -246,7 +295,7 @@ def kat_altlar(F):
             if k not in KAT_KODLAR or '{' in a or '$' in a: continue
             ad = unquote_plus(_h.unescape(a)).strip()
             if ad and ad not in A.setdefault(k, []): A[k].append(ad)
-    for _, k, a in EKIPMAN_MENU:
+    for _, k, a in EKIPMAN_MENU + BITKI_MENU:
         if a and a not in A.setdefault(k, []): A[k].append(a)
     return A
 
@@ -259,8 +308,8 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
             h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
-            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(ekipman_sayfa(h, f)))
-            else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri' }")
+            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(bitki_sayfa(ekipman_sayfa(h, f), f)))
+            else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri', bitki: 'Canlı bitkiler' }")
             h = kat_yol_sayfa(h, f)
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
             out['/' + f] = [TUR['.html'], 0, h]
@@ -404,6 +453,7 @@ KAT_BASLIK = {
     'gubre': 'Gübreler: Solucan Gübresi, Hümik Asit, Leonardit, Bitki Besini', 'yatak': 'Bahçe Yatakları ve Kuleleri: Yükseltilmiş Sebze Yatağı',
     'saksi': 'Saksılar: İç ve Dış Mekân Dekoratif Saksı, Viyol', 'ekipman': 'Bahçe Ekipmanları: İlaçlama Pompası ve Bahçe El Aletleri',
     'hasere': 'Halk Sağlığı Ürünleri: Böcek, Sinek ve Fare İlaçları',
+    'bitki': 'Bitkiler: Canlı Salon Bitkileri ve Yapay Bitkiler',
 }
 def kat_seo():
     h = open(os.path.join(TASLAK, 'tohumexpress-kategori.html'), encoding='utf-8').read()
@@ -411,6 +461,7 @@ def kat_seo():
     ack['ekipman'] = 'İlaçlama pompaları (manuel, akülü, el tipi), bahçe el aletleri, budama makas ve testereleri, çim ve çiçek ayırıcıları, sulama malzemeleri.'
     ack['gubre'] = 'Solucan gübresi, sıvı solucan gübresi, hümik asit, leonardit, biochar ve sıvı bitki besinleri: sebze, meyve, çim ve saksı bitkileri için.'
     ack['hasere'] = 'Böcek, sinek, hamamböceği, karınca, tahtakurusu, kene ve akar ile fare mücadelesinde kullanılan halk sağlığı ürünleri.'
+    ack['bitki'] = BITKI_ACK
     return {k: [t, (ack.get(k) or '')[:158]] for k, t in KAT_BASLIK.items()}
 
 # Sonradan eklenen ürünlerin (bahçe ekipmanı, halk sağlığı) eski mağazadaki müşteri yorumları: veri/tohumexpress/yorumlar-ek.json

@@ -1,0 +1,115 @@
+// Canlı bitki tedarikçi takibi (yalnız rapor, katalogda hiçbir şeyi değiştirmez; kullanıcı isteği, 17 Aralık 2026):
+// Bitkiler kategorisindeki (canlı ve yapay) ürünlerin tedarikçi sayfalarını (bitkim.com, ikas mağazası) günde bir tur okur ve
+// bir önceki turla karşılaştırır:
+//   - Fiyatı değişenler (tedarikçinin müşteriye satış fiyatı; indirimli fiyat varsa o) ve bizim fiyatın hedefe (× 1,20) uymadığı seçenekler
+//   - Satışa kapananlar (stoğu biten, sayfası ya da seçeneği kalkan) ve yeniden açılanlar
+//   - Bizdeki stokla çelişenler (bizde satışta ama tedarikçide tükenmiş; tedarikçide stokta ama bizde 0)
+//   - Tedarikçinin ürün site haritasında yeni görünen sayfalar
+// Tur bitince fark varsa bildirim adresine "bitkim_degisim" e-postası gider; son rapor KV'de (RAPOR).
+// Eşleşme: katalog kaydındaki `kaynak` (sayfa adresi) ve seçenek stok kodu (BK + tedarikçi seçenek kimliğinin ilk 10 hanesi).
+// Stok ve fiyat sayfadaki ikas ürün verisinden (pageSpecificData) okunur; sepete dokunulmaz. robots.txt'te yasak yollar okunmaz.
+// Saatlik zamanlayıcıda her seferinde en fazla ISTEK sayfa (aralarında ~1,2 sn); ~330 sayfalık tur ~9 saatte biter.
+// Güvenlik: turda önceki turun %80'inden az seçenek okunursa "kalkan" listesi raporlanmaz (site geçici olarak açılmamış olabilir).
+import { katalogOku } from './katalog-api.js';
+import { epostaOlay } from './eposta.js';
+
+const SITE = 'https://bitkim.com';
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'Accept-Language': 'tr-TR,tr' };
+export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.2;
+
+export const skuKod = (vid) => 'BK' + String(vid || '').replace(/-/g, '').slice(0, 10).toUpperCase();
+const yuvarla = (x) => Math.round(x * 100) / 100;
+export const hedefFiyat = (f) => yuvarla(f * KAR);
+
+export function haritaYollari(x) {
+  return [...new Set([...String(x || '').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => { try { return new URL(m[1].replace(/&amp;/g, '&')).pathname; } catch (e) { return ''; } }).filter((y) => y.length > 1))];
+}
+
+// Ürün sayfası → { id, ad, kalem: { sku: {ad, fiyat, stok} } } ya da null (ürün sayfası değil / kaldırılmış)
+export function sayfaCoz(h) {
+  h = String(h || ''); const i = h.indexOf('{"props":{"pageProps"'); if (i < 0) return null;
+  const j = h.indexOf('</script>', i); let d; try { d = JSON.parse(h.slice(i, j < 0 ? undefined : j)); } catch (e) { return null; }
+  const u = d && d.props && d.props.pageProps && d.props.pageProps.pageSpecificData; if (!u || !Array.isArray(u.variants)) return null;
+  const kalem = {};
+  for (const v of u.variants) {
+    if (!v || v.isActive === false || v.deleted) continue;
+    const p = (v.prices || [])[0] || {}, sat = +p.sellPrice || 0, ind = +p.discountPrice || 0, fiyat = ind > 0 && ind < sat ? ind : sat;
+    const stok = (v.stocks || []).reduce((t, s) => t + Math.max(0, +s.stockCount || 0), 0);
+    const deger = (v.variantValues || []).map((x) => String((x && x.name) || '').trim()).filter(Boolean).join(' / ');
+    kalem[skuKod(v.id)] = { ad: String(u.name || '').trim().slice(0, 140) + (deger ? ' – ' + deger : ''), fiyat, stok };
+  }
+  return { id: u.id, ad: String(u.name || '').trim(), kalem };
+}
+
+// Bizdeki tedarikçi ürünleri: stok kodu → { slug, ad, fiyat, stok, aktif, u }
+export function bizdekiler(K) {
+  const M = {};
+  for (const [slug, c] of Object.entries(K || {})) {
+    if (!c || typeof c !== 'object' || !/^https:\/\/bitkim\.com\//.test(String(c.kaynak || ''))) continue;
+    let u; try { u = new URL(c.kaynak).pathname; } catch (e) { continue; }
+    const sec = Array.isArray(c.secenekler) && c.secenekler.length ? c.secenekler : null;
+    for (const x of sec || [c]) {
+      if (!x || !/^BK[0-9A-F]{10}$/.test(String(x.sku || ''))) continue;
+      M[x.sku] = { slug, ad: (c.ad || slug) + (sec ? ' – ' + (x.deger || '') : ''), fiyat: +x.fiyat || 0, stok: x.stok != null ? +x.stok : (x.var === false ? 0 : null), aktif: c.aktif !== false, u };
+    }
+  }
+  return M;
+}
+
+// İki tur arasındaki farklar ve bizimle çelişkiler (saf işlev)
+export function karsilastir(once, simdi, biz, oncekiHarita, harita, guvenli) {
+  const ilk = !once || !Object.keys(once).length, ad = (s) => (biz[s] && biz[s].ad) || (simdi[s] || once[s] || {}).ad || s;
+  const fiyat = [], kapanan = [], acilan = [], yeni = [], celiski = [], hedef = [];
+  if (!ilk) {
+    for (const [s, x] of Object.entries(simdi)) { const o = once[s]; if (!o) continue;
+      if (o.fiyat !== x.fiyat) fiyat.push({ sku: s, ad: ad(s), d: `Tedarikçi fiyatı ${o.fiyat} → ${x.fiyat} TL (${x.fiyat > o.fiyat ? '+' : ''}${yuvarla(x.fiyat - o.fiyat)}) · hedef satış ${hedefFiyat(x.fiyat)} TL` });
+      if (o.stok > 0 && x.stok <= 0) kapanan.push({ sku: s, ad: ad(s), d: `Tükendi (önceki ${o.stok} adet)` });
+      else if (o.stok <= 0 && x.stok > 0) acilan.push({ sku: s, ad: ad(s), d: `Yeniden stokta · ${x.stok} adet` });
+    }
+    if (guvenli) for (const [s, o] of Object.entries(once)) if (!simdi[s]) kapanan.push({ sku: s, ad: ad(s), d: 'Tedarikçi sayfasından kaldırıldı' });
+    const oh = new Set(oncekiHarita || []); if (oh.size) for (const y of harita || []) if (!oh.has(y)) yeni.push({ sku: '', ad: decodeURIComponent(y.slice(1)), d: 'Yeni ürün sayfası · ' + SITE + y });
+  }
+  for (const [s, b] of Object.entries(biz)) { if (!b.aktif) continue; const x = simdi[s];
+    if (!x) { if (guvenli) celiski.push({ sku: s, ad: b.ad, d: 'Tedarikçide bulunamadı, bizde satışta' }); continue; }
+    if (x.stok <= 0 && b.stok !== 0) celiski.push({ sku: s, ad: b.ad, d: `Tedarikçide tükendi, bizde ${b.stok == null ? 'satışta' : b.stok + ' adet'}` });
+    else if (x.stok > 0 && b.stok === 0) celiski.push({ sku: s, ad: b.ad, d: `Tedarikçide ${x.stok} adet, bizde 0` });
+    const h = hedefFiyat(x.fiyat); if (x.fiyat > 0 && Math.abs(b.fiyat - h) >= 0.5) hedef.push({ sku: s, ad: b.ad, d: `Bizde ${b.fiyat} TL, hedef ${h} TL (tedarikçi ${x.fiyat} TL × 1,20)` });
+  }
+  return { ilk, fiyat, kapanan, acilan, yeni, celiski, hedef };
+}
+
+export async function bitkimTakip(env, opt = {}) {
+  if (!env || !env.SIPARIS) return null;
+  const f = opt.fetch || fetch, simdi = opt.simdi || Date.now();
+  const ara = opt.bekle ?? 1200, uyu = (ms) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : null);
+  const al = async (y) => { for (let d = 0; ; d++) { await uyu(ara); const r = await f(SITE + y, { headers: UA, signal: AbortSignal.timeout(20000) });
+    if (r.ok) return r.text(); if (r.status === 404 || r.status === 410) return ''; if (r.status === 429 && d < 2) { await uyu((ara || 1) * 6 * (d + 1)); continue; } throw new Error(y + ' ' + r.status); } };
+  let D = (await env.SIPARIS.get(DURUM, { type: 'json' })) || {};
+  if (!D.yollar || D.i >= D.yollar.length) {
+    if (D.bitis && simdi - D.bitis < TUR_ARA && !opt.zorla) return null; // bugünün turu bitti
+    const biz = bizdekiler(await katalogOku(env)), y = [...new Set(Object.values(biz).map((b) => b.u))];
+    if (!y.length) { await env.SIPARIS.put(DURUM, JSON.stringify({ ...D, bitis: simdi, yok: true })); return null; } // tedarikçi ürünü olmayan site
+    let harita = []; try { harita = haritaYollari(await al('/products.xml')); } catch (e) { harita = D.sonHarita || []; }
+    D = { yollar: y, i: 0, gorulen: {}, hata: [], onceki: D.gorulen || {}, oncekiHarita: D.sonHarita || [], harita, basla: simdi };
+  }
+  let istek = 0;
+  while (D.i < D.yollar.length && istek < (opt.istek || ISTEK)) {
+    const y = D.yollar[D.i++]; istek++;
+    try { const h = await al(y), s = h ? sayfaCoz(h) : null;
+      if (s) for (const [k, v] of Object.entries(s.kalem)) D.gorulen[k] = { ...v, u: y };
+      else if (h) throw new Error('çözülemedi'); // 404: sayfa kalkmış, seçenekleri görülmez (kalkan sayılır)
+    } catch (e) { D.hata.push(y); for (const [s, o] of Object.entries(D.onceki)) if (o.u === y) D.gorulen[s] = o; } // okunamayan sayfa: önceki bilgi korunur
+  }
+  if (D.i >= D.yollar.length) { // tur bitti
+    const a = { ...(opt.ayar || {}) }, biz = bizdekiler(await katalogOku(env)), n = Object.keys(D.gorulen).length, no = Object.keys(D.onceki).length;
+    const guvenli = n > 0 && (!no || n >= no * 0.8) && D.hata.length <= Math.max(3, D.yollar.length * 0.1);
+    const k = karsilastir(D.onceki, D.gorulen, biz, D.oncekiHarita, D.harita, guvenli);
+    const rapor = { tarih: new Date(simdi).toISOString(), urun: D.yollar.length, okunan: n, hata: D.hata.slice(0, 50), guvenli, ...k };
+    await env.SIPARIS.put(RAPOR, JSON.stringify(rapor));
+    const var_ = k.fiyat.length || k.kapanan.length || k.acilan.length || k.yeni.length || k.celiski.length || k.hedef.length;
+    if (var_ && a.bitkim_takip !== false) await (opt.bildir || ((v) => epostaOlay(env, 'bitkim_degisim', v)))(rapor);
+    D = { bitis: simdi, gorulen: D.gorulen, sonHarita: D.harita && D.harita.length ? D.harita : D.oncekiHarita };
+  }
+  await env.SIPARIS.put(DURUM, JSON.stringify(D));
+  return D;
+}

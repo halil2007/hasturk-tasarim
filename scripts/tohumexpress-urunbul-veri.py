@@ -53,12 +53,12 @@ TOHUM_ALT_ADI = json.load(open(K + 'veri/tohumexpress/tohum-alt.json', encoding=
 # Sitenin ana kategorileri (anahtar → ad); tohumlar "Tohumlar" başlığı altında
 ADLAR = {'fide': 'Fideler', 'sebze': 'Sebze Tohumları', 'ata': 'Ata Tohumları', 'aroma': 'Aromatik & Yeşillik',
          'cicek': 'Çiçek Tohumları', 'cim': 'Çim & Yonca', 'meyve': 'Meyve Tohumu', 'set': 'Aylık Tohum Setleri',
-         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar', 'ilaclama': 'İlaçlama Pompaları', 'elaleti': 'Bahçe El Aletleri', 'hasere': 'Halk Sağlığı Ürünleri'}
+         'toprak': 'Topraklar', 'gubre': 'Gübreler', 'yatak': 'Bahçe Yatakları ve Kuleleri', 'saksi': 'Saksılar', 'ilaclama': 'İlaçlama Pompaları', 'elaleti': 'Bahçe El Aletleri', 'hasere': 'Halk Sağlığı Ürünleri', 'bitki': 'Bitkiler'}
 TOHUM_ALT = ['sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set']
-ANA_SIRA = ['tohum', 'fide', 'toprak', 'gubre', 'yatak', 'saksi', 'ilaclama', 'elaleti', 'hasere']
+ANA_SIRA = ['tohum', 'fide', 'bitki', 'toprak', 'gubre', 'yatak', 'saksi', 'ilaclama', 'elaleti', 'hasere']
 from urllib.parse import quote as _q
 # Ürün Bul'daki sanal ana başlıklar → sitedeki kategori adresi
-ANA_K = {'ilaclama': 'ekipman&alt=' + _q('İlaçlama Pompaları'), 'elaleti': 'ekipman&alt=' + _q('Bahçe El Aletleri'), 'hasere': 'hasere'}
+ANA_K = {'ilaclama': 'ekipman&alt=' + _q('İlaçlama Pompaları'), 'elaleti': 'ekipman&alt=' + _q('Bahçe El Aletleri'), 'hasere': 'hasere', 'bitki': 'bitki'}
 
 
 # Adresten yanlış türeyen ana kategoriler: sitede KV "kategori" alanı (KAT_C) geçerli; burada da aynısı
@@ -110,9 +110,9 @@ def ana_alt(s):
 # ---- Ürünler ----
 for _s, _v in EK.items(): URUN.setdefault(_s, _v[:6])
 for _s, _v in YENI.items(): URUN.setdefault(_s, _v[:6])
-# Serinova ürünlerinin seçenekleri (katalogla aynı kaynak: veri/tohumexpress/serinova-urunler.json)
-_SER = K + 'veri/tohumexpress/serinova-urunler.json'
-for _p in (json.load(open(_SER, encoding='utf-8')) if os.path.exists(_SER) else []):
+# Serinova ve canlı bitki ürünlerinin seçenekleri (katalogla aynı kaynak: veri/tohumexpress/serinova-urunler.json, bitki-urunler.json)
+_SER = K + 'veri/tohumexpress/serinova-urunler.json'; _BIT = K + 'veri/tohumexpress/bitki-urunler.json'
+for _p in (json.load(open(_SER, encoding='utf-8')) if os.path.exists(_SER) else []) + (json.load(open(_BIT, encoding='utf-8')) if os.path.exists(_BIT) else []):
     if _p.get('V') and _p['S'] not in VARY:
         _on = (URUN.get(_p['S']) or [''] * 6)[5].split('/')[0]
         VARY[_p['S']] = {'t': _p.get('TIP') or 'Seçenek', 'v': [[x['d'], x['f'], None, 1 if x.get('s') else 0, (_on + '/' + x['img'] + '/image_540.webp') if _on and x.get('img') else '', x.get('sku') or ''] for x in _p['V']]}
@@ -159,7 +159,7 @@ def kat(cid, ad, ana_anahtar, ust=None, gorsel=''):
 kat('te-tohum', 'Tohumlar', 'sebze', gorsel=KAT_FOTO.format('sebze'))
 for k in TOHUM_ALT:
     kat('te-' + k, ADLAR[k], k, 'te-tohum', KAT_FOTO.format(k))
-for k in ['fide', 'toprak', 'gubre', 'yatak', 'saksi']:
+for k in ['fide', 'bitki', 'toprak', 'gubre', 'yatak', 'saksi']:
     kat('te-' + k, ADLAR[k], k, gorsel=KAT_FOTO.format(k) if k != 'gubre' else '')
 for k in ['ilaclama', 'elaleti', 'hasere']:
     kat('te-' + k, ADLAR[k], ANA_K[k])
@@ -272,11 +272,11 @@ config = {
     'trendPopular': False,          # sık arananlar yalnız bu liste (ziyaretçi eğilimi verisi yok)
     'trendBlock': False,
     # Kategoriler sekmesi kartları (2:1). Kullanıcının hazırladığı bannerlar (Aralık 2026) varsa onlar, yoksa ub-kat-*.webp
-    'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama', 'hasere']]
+    'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'bitki', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama', 'hasere']]
                 + [{'category': ADLAR[k], 'img': by_id['te-' + k]['img']} for k in ['gubre'] if k not in UB_BANNER]
                 # Alt kategori kartı (Aralık 2026): Gübreler › Bitki Besinleri bannerı (1950x609, kartta kırpılmadan)
                 + [{'category': 'Bitki Besinleri', 'img': SITE + '/g/banner/bitki-besinleri/1200.webp'}],
-    'categoryOrder': ['Tohumlar', 'Fideler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar', 'İlaçlama Pompaları', 'Halk Sağlığı Ürünleri', 'Bahçe El Aletleri'],
+    'categoryOrder': ['Tohumlar', 'Fideler', 'Bitkiler', 'Topraklar', 'Gübreler', 'Bahçe Yatakları ve Kuleleri', 'Saksılar', 'İlaçlama Pompaları', 'Halk Sağlığı Ürünleri', 'Bahçe El Aletleri'],
     'categoryLast': [],
     'synonyms': ESANLAM,
     # Kupon yok: yalnız ücretsiz kargo bilgisi (eşik freeShipping; kargo çubuğu köprünün bildirdiği sepet tutarıyla)

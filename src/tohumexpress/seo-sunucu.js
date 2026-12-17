@@ -6,7 +6,7 @@ import { slugla, MARKA_YOL } from './kat-yol.js';
 
 const SITE = 'https://tohumexpress.com';
 const MAGAZA = 'Tohum Express';
-export const KAT_AD = { fide: 'Fideler', sebze: 'Sebze Tohumları', ata: 'Ata Tohumları', aroma: 'Aromatik & Yeşillik', cicek: 'Çiçek Tohumları', cim: 'Çim & Yonca', meyve: 'Meyve Tohumu', set: 'Aylık Tohum Setleri', toprak: 'Topraklar', gubre: 'Gübreler', yatak: 'Bahçe Yatakları ve Kuleleri', saksi: 'Saksılar', ekipman: 'Bahçe Ekipmanları', hasere: 'Halk Sağlığı Ürünleri', pompa: 'İlaçlama Pompaları' };
+export const KAT_AD = { fide: 'Fideler', sebze: 'Sebze Tohumları', ata: 'Ata Tohumları', aroma: 'Aromatik & Yeşillik', cicek: 'Çiçek Tohumları', cim: 'Çim & Yonca', meyve: 'Meyve Tohumu', set: 'Aylık Tohum Setleri', toprak: 'Topraklar', gubre: 'Gübreler', yatak: 'Bahçe Yatakları ve Kuleleri', saksi: 'Saksılar', ekipman: 'Bahçe Ekipmanları', hasere: 'Halk Sağlığı Ürünleri', bitki: 'Bitkiler', pompa: 'İlaçlama Pompaları' };
 // Kendi adresi olan alt kategoriler (ilaçlama pompası sitesinde yayın betiği doldurur): { 'Alt ad': '/adres' }
 export const ALT_ADRES = {};
 const katUrl = (k) => SITE + '/kategori?k=' + encodeURIComponent(k);
