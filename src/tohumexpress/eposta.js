@@ -480,27 +480,33 @@ const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'f
 const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim'], BEKLE_MAX = 12;
 export async function epostaYenidenDene(env) {
   try { const L = (await env.SIPARIS.list({ prefix: BEKLE, limit: 50 })).keys; let n = 0;
-    for (const k of L) { if (n >= 10) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; n++;
+    for (const k of L) { if (n >= 10) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; if (!b.deneme && Date.now() - Date.parse(b.ilk) < 5 * 60e3) continue; n++; // yeni yazılan: gönderimi hâlâ sürüyor olabilir
       const r = await epostaOlay(env, b.tur, b.veri, b);
       if (r === 'bekle' && (b.deneme || 0) + 1 < BEKLE_MAX && Date.now() - Date.parse(b.ilk) < 30 * 3600e3) await env.SIPARIS.put(k.name, JSON.stringify({ ...b, deneme: (b.deneme || 0) + 1, son: new Date().toISOString() }), { expirationTtl: 2 * 86400 });
       else await env.SIPARIS.delete(k.name); } } catch (e) {}
 }
-export async function epostaOlay(env, tur, veri, _bekle) {
+// Müşteriye giden e-postalar göndermeden ÖNCE sıraya yazılır (giden kutusu): sunucu yavaş yanıt verip çalışma süresi
+// dolsa da e-posta kaybolmaz, saatlik zamanlayıcı yeniden dener. Başarı ya da kalıcı hatada sıradan silinir.
+// opt.elle: panelden elle gönderim (otomatik e-posta ayarı kapalı olsa da gönderir; sonuç beklenir; { ok, hata } döner)
+export async function epostaOlay(env, tur, veri, _bekle, opt) {
+  const elle = !!(opt && opt.elle); let kuyruk = null;
   try {
-    const a = await ayarOku(env); if (!hazir(a)) return;
-    if (a.olay && a.olay[tur] === false) return;
+    const a = await ayarOku(env); if (!hazir(a)) return elle ? { ok: false, hata: 'E-posta (SMTP) ayarı yapılmamış' } : undefined;
+    if (!elle && a.olay && a.olay[tur] === false) return;
     const kime = tur === 'kiralama_talep' && veri && ePostaMi(veri._kime) ? veri._kime : MAGAZAYA.includes(tur) ? (a.bildirim || a.gonderen || a.kullanici) : ['hosgeldin', 'sifre', 'dogrula', 'ekim', 'puan', 'kupon', 'tedarikci_siparis', 'soru_cevap', 'bayi_onay'].includes(tur) ? veri.eposta : veri.musteri && veri.musteri.eposta;
-    if (!ePostaMi(kime)) return;
+    if (!ePostaMi(kime)) return elle ? { ok: false, hata: 'Müşterinin geçerli bir e-posta adresi yok' } : undefined;
+    if (!_bekle && !elle && !BEKLE_YOK.includes(tur)) { kuyruk = BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { await env.SIPARIS.put(kuyruk, JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e) { kuyruk = null; } }
     if (tur === 'musteri_siparis' && veri && veri.musteri && veri.musteri.eposta) { try { veri = { ...veri, _hesapYok: !(await env.SIPARIS.get('uye:' + String(veri.musteri.eposta).trim().toLocaleLowerCase('tr').slice(0, 160))) }; } catch (e) {} }
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
     let ok = true, hata = null; const iz = MAGAZAYA.includes(tur) || ['sifre', 'dogrula', 'tedarikci_siparis', 'test'].includes(tur) ? null : izHazirla(s.html); // gizli bağlantılı ve mağazaya giden e-postalar takip edilmez
-    try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit }); if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
+    try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit }); if (kuyruk) { try { await env.SIPARIS.delete(kuyruk); } catch (e) {} kuyruk = null; } if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null }); }
     catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null, ...(_bekle ? { yeniden: (_bekle.deneme || 0) + 1 } : {}) });
-      if (e && e.gecici && !BEKLE_YOK.includes(tur)) { if (_bekle) return 'bekle'; try { await env.SIPARIS.put(BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e2) {} } }
-    if (veri.no && (ok || !_bekle)) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}), ...(ok && _bekle ? { yeniden: true } : {}) }, s.html);
-    return ok; // gönderildi mi (ayar kapalı / adres yok / hata: false ya da undefined)
-  } catch (e) { /* e-posta hatası siparişi etkilemez */ }
+      if (e && e.gecici && !BEKLE_YOK.includes(tur) && !elle) { if (_bekle) return 'bekle'; if (kuyruk) kuyruk = null; /* sırada kalır, saatlik yeniden denenir */ else try { await env.SIPARIS.put(BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e2) {} }
+      else if (kuyruk) { try { await env.SIPARIS.delete(kuyruk); } catch (e2) {} kuyruk = null; } }
+    if (veri.no && (ok || !_bekle)) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}), ...(ok && _bekle ? { yeniden: true } : {}), ...(elle ? { elle: true } : {}) }, s.html);
+    return elle ? { ok, hata } : ok; // gönderildi mi (ayar kapalı / adres yok / hata: false ya da undefined)
+  } catch (e) { /* e-posta hatası siparişi etkilemez */ if (elle) return { ok: false, hata: String((e && e.message) || e).slice(0, 200) }; }
 }
 
 const disa = (a) => ({ host: a.host || '', port: +a.port || 465, guvenlik: a.guvenlik || 'ssl', kullanici: a.kullanici || '', sifre_var: !!a.sifre, gonderen_ad: a.gonderen_ad || 'Tohum Express', gonderen: a.gonderen || '', yanit: a.yanit || '', bildirim: a.bildirim || '', olay: { ...Object.fromEntries(Object.keys(OLAYLAR).map((k) => [k, true])), ...(a.olay || {}) }, olaylar: OLAYLAR, hazir: hazir(a) });

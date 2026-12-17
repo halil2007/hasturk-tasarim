@@ -181,9 +181,21 @@ export const siparisDisa = (o) => ({
   note: o.odeme === 'eft' ? 'Havale/EFT ile sipariş verildi; ödemeyi kontrol ediniz.' + (o.not ? ' Müşteri notu: ' + o.not : '') : (o.not || null), shipment: o.kargo_bilgi || null, kargonomi: o.kargonomi || null, history: (o.gecmis || []).map((g) => ({ at: g.t, message: g.m, by: g.k || null, type: g.tur || null })), session: o.oturum || null, dropship: o.tedarik || null, tags: o.etiketler || [], marketing: o.pazarlama || null,
 });
 
+// Panelden elle gönderilebilecek sipariş e-postaları (siparişin durumuna göre)
+export function elleEpostalar(o) {
+  if (!o || !o.musteri || !o.musteri.eposta || (o.odeme === 'kart' && !o.odeme_bilgi)) return [];
+  const L = [{ tur: 'musteri_siparis', ad: 'Siparişiniz alındı' }];
+  if (o.kargo_bilgi && o.kargo_bilgi.tracking_number && o.durum !== 'iptal') L.push({ tur: 'musteri_kargo', ad: 'Siparişiniz kargoya verildi' });
+  if (o.durum === 'teslim_edildi') L.push({ tur: 'musteri_teslim', ad: 'Siparişiniz teslim edildi (değerlendirme isteği)' });
+  if (o.durum === 'iptal') L.push({ tur: 'musteri_iptal', ad: 'Siparişiniz iptal edildi' });
+  if (o.odeme === 'eft' && o.durum === 'odeme_bekleniyor') L.push({ tur: 'havale_hatirlat', ad: 'Havale/EFT ödeme hatırlatması' });
+  return L;
+}
+
 // Sipariş kargoya geçtiğinde müşteriye bir kez e-posta (takip numarası varsa). Bayrak kayda yazılır.
 export function kargoEpostasiGerekli(o, onceki) {
-  if (o.durum !== 'kargoda' || onceki === 'kargoda' || o.eposta_kargo || !o.kargo_bilgi || !o.kargo_bilgi.tracking_number) return false;
+  // Önceki durumdan bağımsız: durum önce "kargoda" olup takip numarası sonradan gelse de e-posta bir kez gider
+  if (o.durum !== 'kargoda' || o.eposta_kargo || !o.kargo_bilgi || !o.kargo_bilgi.tracking_number) return false;
   o.eposta_kargo = new Date().toISOString(); return true;
 }
 
@@ -249,14 +261,24 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
     return j({ data: L.slice((sayfa - 1) * adet, sayfa * adet).map(siparisDisa), meta: { page: sayfa, per_page: adet, total: L.length } });
   }
   const me = p.match(/^\/orders\/(\d+)\/emails(?:\/([a-z0-9]{1,16}))?$/);
-  if (me && req.method === 'GET') { if (me[2]) { let h = await sipEpostaHtml(env, me[1], me[2]); if (!h && /^s[a-z]+$/.test(me[2])) { const o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), tur = { smusterisiparis: 'musteri_siparis', smusterikargo: 'musteri_kargo', smusteriteslim: 'musteri_teslim', smusteriiptal: 'musteri_iptal' }[me[2]]; if (o2 && tur) h = SABLON[tur](o2).html; } return h ? new Response('<base target="_blank">' + h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'" } }) : j({ hata: 'bulunamadı' }, 404); }
+  if (me && req.method === 'GET') { if (me[2]) { let h = await sipEpostaHtml(env, me[1], me[2]); if (!h && /^s[a-z]+$/.test(me[2])) { const o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), tur = { smusterisiparis: 'musteri_siparis', smusterikargo: 'musteri_kargo', smusteriteslim: 'musteri_teslim', smusteriiptal: 'musteri_iptal', shavalehatirlat: 'havale_hatirlat' }[me[2]]; if (o2 && tur) h = SABLON[tur](o2).html; } return h ? new Response('<base target="_blank">' + h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'" } }) : j({ hata: 'bulunamadı' }, 404); }
     const L = await Promise.all((await sipEpostalari(env, me[1])).map(async (x) => ({ ...x, ad: EPOSTA_AD[x.tur] || x.tur, ...(x.iz ? { izd: await epostaIzOku(env, x.iz).catch(() => null) } : {}) }))), o2 = await env.SIPARIS.get('siparis:' + me[1], 'json'), var_ = new Set(L.map((x) => x.tur));
     if (o2 && o2.musteri && o2.musteri.eposta && !(o2.odeme === 'kart' && !o2.odeme_bilgi)) { // e-posta kaydı başlamadan önceki siparişler: gönderilen e-postalar şablondan yeniden oluşturulur
       const zaman = (re) => ((o2.gecmis || []).find((g) => re.test(g.m)) || {}).t;
       const E = [['musteri_siparis', o2.tarih, true], ['musteri_kargo', zaman(/^Kargo:/), !!(o2.kargo_bilgi && o2.kargo_bilgi.tracking_number)], ['musteri_teslim', zaman(/teslim_edildi/), o2.durum === 'teslim_edildi'], ['musteri_iptal', zaman(/Durum: iptal/), o2.durum === 'iptal']];
       for (const [tur, t, var2] of E) if (var2 && t && !var_.has(tur) && Date.parse(t) < Date.parse('2026-12-01T00:00:00Z')) { try { L.push({ id: 's' + tur.replace(/_/g, ''), t, tur, konu: SABLON[tur](o2).konu, kime: o2.musteri.eposta, ok: true, yeniden: true, ad: EPOSTA_AD[tur] }); } catch (e) {} }
     }
-    return j({ data: L }); }
+    return j({ data: L, gonderilebilir: elleEpostalar(o2) }); }
+  // Panel: sipariş e-postasını elle (yeniden) gönder. { tur }: musteri_siparis | musteri_kargo | musteri_teslim | musteri_iptal | havale_hatirlat
+  if (me && !me[2] && req.method === 'POST') { if (!(kim && kim.panel)) return j({ hata: 'yetki' }, 403);
+    let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
+    const k2 = 'siparis:' + me[1], o2 = await env.SIPARIS.get(k2, 'json'); if (!o2) return j({ hata: 'sipariş bulunamadı' }, 404);
+    const uygun = elleEpostalar(o2), tur = String(v.tur || ''); if (!uygun.some((x) => x.tur === tur)) return j({ hata: 'Bu e-posta bu sipariş için gönderilemez' }, 422);
+    const son = (await sipEpostalari(env, me[1])).filter((x) => x.tur === tur && x.ok).pop(); if (son && Date.now() - Date.parse(son.t) < 60e3) return j({ hata: 'Bu e-posta az önce gönderildi; bir dakika sonra tekrar deneyin.' }, 429);
+    const r = await epostaOlay(env, tur, o2, null, { elle: true }); if (!r || !r.ok) return j({ hata: (r && r.hata) || 'E-posta gönderilemedi' }, 502);
+    const o3 = (await env.SIPARIS.get(k2, 'json')) || o2; if (tur === 'musteri_kargo' && !o3.eposta_kargo) o3.eposta_kargo = new Date().toISOString();
+    o3.gecmis = [...(o3.gecmis || []), { t: new Date().toISOString(), m: 'E-posta elle gönderildi: ' + (uygun.find((x) => x.tur === tur) || {}).ad, k: 'Panel' }]; await env.SIPARIS.put(k2, JSON.stringify(o3));
+    return j({ data: { ok: true, history: siparisDisa(o3).history } }); }
   const mh = p.match(/^\/orders\/(\d+)\/account$/); // panel: müşterinin hesabı var mı, sipariş anında mı vardı, sonra nereden açtı
   if (mh && req.method === 'GET') { if (!(kim && kim.panel)) return j({ hata: 'yetki' }, 403);
     const o2 = await env.SIPARIS.get('siparis:' + mh[1], 'json'); if (!o2) return j({ hata: 'sipariş bulunamadı' }, 404);
