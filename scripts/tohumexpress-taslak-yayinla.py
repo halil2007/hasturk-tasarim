@@ -262,6 +262,12 @@ def bitki_sayfa(h, f):
     if fc and 'kat-bitki' not in h:
         alt = ''.join(f'<a href="{K(kk, a)}">{_h.escape(ad)}</a>' for ad, kk, a in BITKI_MENU if a)
         h = h.replace(fc, fc + f'\n   <details class="ac"><summary><img src="tohumexpress-foto/kat-bitki.webp" alt="" loading="lazy">Bitkiler</summary><div class="alt"><a href="{K("bitki")}">Tüm canlı bitkiler</a>{alt}</div></details>', 1)
+    # Bitki görselleri gri fonlu fotoğraf: kartı kenardan kenara doldurur (tohum paketi vb. görseller aynen kalır)
+    if 'id="bitkiGorsel"' not in h:
+        h = h.replace('</head>', '<style id="bitkiGorsel">.card .im img[src*="1bd8a6bb-5159-4881-ae71-b696741a3491"]{inset:0;width:100%;height:100%;object-fit:cover}</style>\n</head>', 1)
+    # Kategori sayfası geniş ekranda (kullanıcı isteği, 17 Aralık 2026): içerik genişliği ekrana göre büyür, kartlar büyük görünür
+    if f == 'tohumexpress-kategori.html' and 'id="genisVitrin"' not in h:
+        h = h.replace('</head>', '<style id="genisVitrin">@media(min-width:1500px){.wrap{max-width:1640px}}@media(min-width:1800px){.wrap{max-width:1840px}}</style>\n</head>', 1)
     if f == 'tohumexpress-kategori.html':
         h = h.replace("ara: ['Arama sonuçları', '', 'kat-sebze'] };", "bitki: ['Bitkiler', '" + BITKI_ACK + "', 'kat-bitki'], ara: ['Arama sonuçları', '', 'kat-sebze'] };", 1)
         sira = json.dumps([a for _, _, a in BITKI_MENU if a], ensure_ascii=False)
