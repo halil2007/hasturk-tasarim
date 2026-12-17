@@ -1,11 +1,11 @@
 // Canlı bitki tedarikçi takibi (kullanıcı isteği, 17 Aralık 2026; otomatik güncelleme aynı gün eklendi):
 // Bitkiler kategorisindeki (canlı ve yapay) ürünlerin tedarikçi sayfalarını (bitkim.com, ikas mağazası) günde bir tur okur ve
 // bir önceki turla karşılaştırır:
-//   - Fiyatı değişenler (tedarikçinin müşteriye satış fiyatı; indirimli fiyat varsa o) ve bizim fiyatın hedefe (× 1,20) uymadığı seçenekler
+//   - Fiyatı değişenler (tedarikçinin müşteriye satış fiyatı; indirimli fiyat ve sepette oran kampanyası dahil) ve bizim fiyatın hedefe (× 1,25) uymadığı seçenekler
 //   - Satışa kapananlar (stoğu biten, sayfası ya da seçeneği kalkan) ve yeniden açılanlar
 //   - Bizdeki stokla çelişenler (bizde satışta ama tedarikçide tükenmiş; tedarikçide stokta ama bizde 0)
 //   - Tedarikçinin ürün site haritasında yeni görünen sayfalar
-// Tur bitince (ve okuma güvenliyse) bizdeki fiyat tedarikçi fiyatı × 1,20'ye, stok tedarikçinin seçenek stoğuna eşitlenir
+// Tur bitince (ve okuma güvenliyse) bizdeki fiyat tedarikçi fiyatı × 1,25'e, stok tedarikçinin seçenek stoğuna eşitlenir
 // (ayar bitkim_otomatik, varsayılan açık). Stok "bitkim" deposuna sayım olarak yazılır, katalog toplamı depodan eşitlenir.
 // Fiyat 3 katından fazla ya da üçte birinden aza değişecekse uygulanmaz, "onay" listesine düşer (okuma hatasına karşı).
 // Fark varsa bildirim adresine "bitkim_degisim" e-postası gider (uygulananlar dahil); son rapor KV'de (RAPOR).
@@ -19,7 +19,8 @@ import { epostaOlay } from './eposta.js';
 
 const SITE = 'https://bitkim.com';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'Accept-Language': 'tr-TR,tr' };
-export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.2, ESIK = 7;
+export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.25, ESIK = 7;
+// Fiyat (kullanıcı isteği, 17 Aralık 2026): tedarikçinin müşteriye sattığı son fiyat (indirimli fiyat ve sepette uygulanan oran kampanyası dahil) × KAR.
 // Stok eşiği (kullanıcı isteği, 17 Aralık 2026): tedarikçi stoğu ya da bizdeki stok ESIK'in (ayar bitkim_esik) altındaysa seçenek satışa kapatılır (stok 0); tedarikçide eşik ve üzerine çıkınca tur sonunda yeniden açılır.
 const esikAl = (a) => { const n = parseInt(a && a.bitkim_esik, 10); return Number.isFinite(n) && n >= 0 ? n : ESIK; };
 
@@ -36,13 +37,20 @@ export function sayfaCoz(h) {
   h = String(h || ''); const i = h.indexOf('{"props":{"pageProps"'); if (i < 0) return null;
   const j = h.indexOf('</script>', i); let d; try { d = JSON.parse(h.slice(i, j < 0 ? undefined : j)); } catch (e) { return null; }
   const u = d && d.props && d.props.pageProps && d.props.pageProps.pageSpecificData; if (!u || !Array.isArray(u.variants)) return null;
-  const kalem = {};
+  const kalem = {}, an = Date.now();
+  // Sepette uygulanan oran kampanyaları (ör. "Tüm ürünlerde sepette %25"): tarihi geçerli, TRY, tüm seçeneklerde ya da bu seçenekte
+  const KP = (Array.isArray(u.campaigns) ? u.campaigns : []).map((x) => ({ c: x && x.campaign, v: (x && Array.isArray(x.variantIds)) ? x.variantIds : [] }))
+    .filter(({ c }) => c && c.type === 'RATIO' && c.fixedDiscount && +c.fixedDiscount.amount > 0 && +c.fixedDiscount.amount < 90 && !c.tieredDiscount
+      && (!c.dateRange || ((!c.dateRange.start || c.dateRange.start <= an) && (!c.dateRange.end || c.dateRange.end > an)))
+      && (!Array.isArray(c.currencyCodes) || !c.currencyCodes.length || c.currencyCodes.includes('TRY')));
   for (const v of u.variants) {
     if (!v || v.isActive === false || v.deleted) continue;
-    const p = (v.prices || [])[0] || {}, sat = +p.sellPrice || 0, ind = +p.discountPrice || 0, fiyat = ind > 0 && ind < sat ? ind : sat;
+    const p = (v.prices || [])[0] || {}, sat = +p.sellPrice || 0, ind = +p.discountPrice || 0, liste = ind > 0 && ind < sat ? ind : sat;
+    const oran = KP.filter((k) => !k.v.length || k.v.includes(v.id)).reduce((m, k) => Math.max(m, +k.c.fixedDiscount.amount), 0);
+    const fiyat = oran ? yuvarla(liste * (1 - oran / 100)) : liste;
     const stok = (v.stocks || []).reduce((t, s) => t + Math.max(0, +s.stockCount || 0), 0);
     const deger = (v.variantValues || []).map((x) => String((x && x.name) || '').trim()).filter(Boolean).join(' / ');
-    kalem[skuKod(v.id)] = { ad: String(u.name || '').trim().slice(0, 140) + (deger ? ' – ' + deger : ''), fiyat, stok };
+    kalem[skuKod(v.id)] = { ad: String(u.name || '').trim().slice(0, 140) + (deger ? ' – ' + deger : ''), fiyat, stok, ...(oran ? { liste, oran } : {}) };
   }
   return { id: u.id, ad: String(u.name || '').trim(), kalem };
 }
@@ -79,7 +87,7 @@ export function karsilastir(once, simdi, biz, oncekiHarita, harita, guvenli) {
     if (!x) { if (guvenli) celiski.push({ sku: s, ad: b.ad, d: 'Tedarikçide bulunamadı, bizde satışta' }); continue; }
     if (x.stok <= 0 && b.stok !== 0) celiski.push({ sku: s, ad: b.ad, d: `Tedarikçide tükendi, bizde ${b.stok == null ? 'satışta' : b.stok + ' adet'}` });
     else if (x.stok > 0 && b.stok === 0) celiski.push({ sku: s, ad: b.ad, d: `Tedarikçide ${x.stok} adet, bizde 0` });
-    const h = hedefFiyat(x.fiyat); if (x.fiyat > 0 && Math.abs(b.fiyat - h) >= 0.5) hedef.push({ sku: s, ad: b.ad, d: `Bizde ${b.fiyat} TL, hedef ${h} TL (tedarikçi ${x.fiyat} TL × 1,20)` });
+    const h = hedefFiyat(x.fiyat); if (x.fiyat > 0 && Math.abs(b.fiyat - h) >= 0.5) hedef.push({ sku: s, ad: b.ad, d: `Bizde ${b.fiyat} TL, hedef ${h} TL (tedarikçi ${x.fiyat} TL × ${String(KAR).replace('.', ',')})` });
   }
   return { ilk, fiyat, kapanan, acilan, yeni, celiski, hedef };
 }
