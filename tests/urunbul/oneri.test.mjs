@@ -29,7 +29,7 @@ test('tamamlayıcı kuralları: tohum → fide toprağı + viyol, pompa → ila�
   assert.ok(dom.slice(0, 3).includes('45-goz-yuvarlak-fide-viyolu'), 'tohumda yalnız toprak değil viyol da');
   assert.equal(M.tur(L('uzman-2-lt-ilaclama-pompasi')[0]), 'hasere-sivi');
   assert.match(M.tur(L('chrysamed-insektisit-max-2-lt-tum-ev-bahce-bocek-ilaci')[0]), /^pompa-/);
-  assert.match(L('uzman-16-lt-manuel-ilaclama-pompasi-k-103')[0], /yedek-parca|hortum/);
+  assert.equal(M.tur(L('uzman-16-lt-manuel-ilaclama-pompasi-k-103')[0]), 'pompa-parca'); // hortum, tetik, çubuk… (sıra ortak satış verisine göre değişir)
   const sk = L('yuvarlak-vakum-saksi-13-x-10-5-cm');
   assert.match(M.tur(sk[0]), /^toprak-/);
   assert.ok(sk.includes('hg-kil-bilyesi'));

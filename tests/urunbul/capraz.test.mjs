@@ -24,7 +24,7 @@ test('Ürün Bul verisi: x ürün düzeyinde, sipariş sayısı (xn) yok; trend 
   const d = JSON.parse(readFileSync('taslak/tohumexpress-urunbul/products.json', 'utf8'));
   const I = Object.fromEntries(d.items.map((x) => [x.s, x]));
   assert.equal(I['albion-cilek-fidesi-6-adet'].x[0], 'hg-cilek-topragi');
-  assert.ok(I['hg-cilek-topragi'].x.includes('albion-cilek-fidesi-6-adet'));
+  assert.ok(I['hg-cilek-topragi'].x.some((s) => s.startsWith('albion-cilek-fidesi'))); // 6'lı ya da 30'lu paket (ortak satış verisine göre)
   assert.ok(d.items.every((x) => !x.xn && (x.x || []).every((s) => I[s] && s !== x.s)));
   for (const k of ['best', 'rising', 'season']) assert.ok((d.trend[k] || []).every((s) => I[s]));
   assert.equal(d.config.teUB.metin['Bunu alanlar bunları da aldı'], 'Yanına iyi gider');
@@ -97,4 +97,17 @@ test('Ürün Bul: canlı harita 6 saatte bir yenilenir, yayından sonra hemen', 
   assert.equal((await urunbulCanliHarita(env, base, kat, dis, 1000 + CANLI_ARA - 1)).a.variants[0].in_stock, false, '6 saat dolmadan eski görüntü'); assert.equal(okuma, 1);
   assert.equal((await urunbulCanliHarita(env, base, kat, dis, 1000 + CANLI_ARA)).a.variants[0].in_stock, true, '6 saatte yenilenir'); assert.equal(okuma, 2);
   await urunbulCanliHarita(env, base + ' ', kat, dis, 1001 + CANLI_ARA); assert.equal(okuma, 3, 'yayından sonra (temel dosya değişti) hemen yenilenir');
+});
+
+test('ortak veri (üç site): ilgi puanı ve çok satanlar canlı gelir; bu sitenin siparişleri önde, sitede olmayan ürün önerilmez', async () => {
+  const { ortakOzet, uygula } = await import('../../src/tohumexpress/urunbul.js');
+  const base = { items: [{ s: 'a', x: ['b'], h: 1 }, { s: 'b' }, { s: 'c' }], trend: { best: ['c'] }, config: {} };
+  const o = ortakOzet({ updated: 't', items: [{ s: 'a', h: 9, x: ['yok', 'c', 'b'] }, { s: 'yok', h: 5 }], trend: { best: ['yok', 'b'], q: ['saksı'] } });
+  const r = uygula(base, null, { t: 'v', x: { a: [['c', 2]] }, best: ['a'], ortak: o }, 'products');
+  const A = r.items.find((i) => i.s === 'a');
+  assert.equal(A.h, 9);
+  assert.deepEqual(A.x, ['c', 'b']); // kendi sipariş (c) önde, eşleştirme (b), ortak veride olup sitede olmayan (yok) yok
+  assert.deepEqual(r.trend.best.slice(0, 3), ['a', 'b', 'c']);
+  assert.deepEqual(r.trend.q, ['saksı']);
+  assert.equal(JSON.stringify(uygula(base, null, null, 'products')), JSON.stringify(base)); // veri yoksa aynen
 });

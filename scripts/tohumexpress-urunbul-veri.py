@@ -269,7 +269,8 @@ SAYFALAR = [{'title': 'Bu ay ne ekilir?', 'url': '/#planla'}, {'title': 'Ekim ve
 config = {
     'placeholder': 'Tohum, fide, toprak ya da saksı ara',
     'popular': POPULER,
-    'trendPopular': False,          # sık arananlar yalnız bu liste (ziyaretçi eğilimi verisi yok)
+    'trendPopular': True,           # ortak aranan kelimeler (üç site; sunucu günlük ekler, src/tohumexpress/urunbul.js > ortakUygula) önce, sonra bu liste;
+                                    # bileşen bu sitede sonuç vermeyen kelimeyi göstermez
     'trendBlock': False,
     # Kategoriler sekmesi kartları (2:1). Kullanıcının hazırladığı bannerlar (Aralık 2026) varsa onlar, yoksa ub-kat-*.webp
     'featured': [{'category': ADLAR[k], 'img': SITE + (UB_BANNER[k] if k in UB_BANNER else '/tohumexpress-foto/ub-kat-' + k + '.webp')} for k in ['sebze', 'fide', 'bitki', 'ata', 'aroma', 'cicek', 'cim', 'toprak', 'yatak', 'saksi', 'gubre', 'ilaclama', 'hasere']]
@@ -309,7 +310,9 @@ config = {
     'categoryPage': False,          # kategori sayfasına filtre paneli ekleme
     'replaceMenu': False,           # telefonda sitenin ☰ menüsünü devralma
     'spaNav': False,
-    'analytics': False,             # hasturk-arama /e olay kaydı yok
+    # Ziyaretçi olayları (arama, tıklama, görüntüleme, sepete ekleme; anonim, çerezsiz) ortak eğilim havuzuna gider: HasTürk Gübre ve
+    # Tarım Dünyası ile aynı algoritma (hasturk-arama /e → /trends → sync.mjs). Kabul için hasturk-arama ORIGINS'te tohumexpress.com olmalı.
+    'collect': 'https://hasturk-arama.halilc2007.workers.dev/e',
 }
 # Bitki → toprak eşleştirmesi (Toprağını Hazırla ve Bilge Bey toprak önerisi): HasTürk Gübre'nin listesi aynen (aynı HG toprakları
 # bu sitede de satılıyor; widget yalnız bu sitede olan toprakları kullanır)

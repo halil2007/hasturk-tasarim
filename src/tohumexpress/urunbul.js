@@ -112,7 +112,8 @@ export const xBirlestir = (it, L0) => { const L = (L0 || []).filter((z) => z[0] 
 // Eğilim: bu sitenin çok satan/yükselenleri önde, temel dosyadakiler (HasTürk Gübre siparişleri) arkada
 export const trendBirlestir = (t0, veri) => { const t = { ...(t0 || {}) }; if (!veri) return t0;
   for (const k of ['best', 'rising']) if (Array.isArray(veri[k]) && veri[k].length) t[k] = [...new Set([...veri[k], ...(t[k] || [])])].slice(0, k === 'best' ? 16 : 10); return t; };
-export function uygula(base, A, veri, tur, urunlerBase) {
+export function uygula(base0, A, veri, tur, urunlerBase) {
+  const base = veri && veri.ortak ? ortakUygula(base0, veri.ortak, urunlerBase) : base0;
   if (!A) {
     if (!veri) return base;
     const out = { ...base, config: { ...(base.config || {}) }, trend: trendBirlestir(base.trend, veri) };
@@ -258,6 +259,44 @@ export async function urunbulHtml(env, html) {
   return html.replace('<!-- URUNBUL -->', OZEL);
 }
 
+// ---------------- Ortak veri (HasTürk Gübre, Tarım Dünyası, Tohum Express) ----------------
+// Üç sitenin Ürün Bul'u aynı arka planı paylaşır (hasturk-arama: ziyaretçi olayları + HasTürk Gübre siparişleri → public/products.json,
+// scripts/sync.mjs). Tohum Express bu ortak sonucu günlük zamanlayıcıda servis bağıyla (env.BILGE) canlı okur; derleme anındaki
+// kopyanın eskimesi beklenmez. Sıra: bu sitenin kendi siparişleri (veri.x / best) en önde, ürün eşleştirmeleri (temel x) ortada,
+// ortak veride olup temelde olmayan birliktelikler arkada. Yalnız bu sitede olan ürünler kullanılır; kişisel veri yok.
+export const ORTAK_ADRES = 'https://hasturk-arama.halilc2007.workers.dev/products.json';
+export function ortakOzet(ht) {
+  if (!ht || !Array.isArray(ht.items)) return null;
+  const x = {}, h = {};
+  for (const it of ht.items) { if (!it || typeof it.s !== 'string') continue; if (+it.h > 0) h[it.s] = +it.h; const L = (it.x || []).filter((z) => typeof z === 'string' && z !== it.s).slice(0, 6); if (L.length) x[it.s] = L; }
+  const tr = ht.trend || {}, liste = (L, n) => (Array.isArray(L) ? L.filter((z) => typeof z === 'string').slice(0, n) : []);
+  return { t: ht.updated || null, x, h, best: liste(tr.best, 40), rising: liste(tr.rising, 30), q: liste(tr.q, 20) };
+}
+export function ortakUygula(base, o, urunlerBase) {
+  if (!base || !o) return base;
+  const L = Array.isArray(base.items) ? base.items : (urunlerBase && Array.isArray(urunlerBase.items) ? urunlerBase.items : null);
+  if (!L) return base;
+  const VAR = new Set(L.map((it) => it.s)), out = { ...base };
+  if (Array.isArray(base.items)) out.items = base.items.map((it) => {
+    const h = o.h && o.h[it.s], X = ((o.x && o.x[it.s]) || []).filter((z) => z !== it.s && VAR.has(z) && !(it.x || []).includes(z));
+    if (!h && !X.length) return it;
+    return { ...it, ...(h ? { h } : {}), ...(X.length ? { x: [...(it.x || []), ...X].slice(0, 8) } : {}) };
+  });
+  const t = { ...(base.trend || {}) };
+  for (const [k, n] of [['best', 16], ['rising', 10]]) { const Y = (o[k] || []).filter((z) => VAR.has(z)); if (Y.length) t[k] = [...new Set([...Y, ...(t[k] || [])])].slice(0, n); }
+  if (Array.isArray(o.q) && o.q.length) t.q = o.q.slice(0, 20); // ortak aranan kelimeler: bileşen sonuç vermeyeni zaten göstermez
+  out.trend = t;
+  return out;
+}
+async function ortakOku(env) {
+  const istek = new Request(ORTAK_ADRES, { headers: { 'User-Agent': 'tohumexpress-urunbul' } });
+  const r = await (env.BILGE && env.BILGE.fetch ? env.BILGE.fetch(istek) : fetch(istek));
+  if (!r.ok) throw new Error('ortak ' + r.status);
+  const o = ortakOzet(await r.json());
+  if (!o || Object.keys(o.h).length < 50) throw new Error('ortak veri eksik');
+  return o;
+}
+
 // ---------------- Otomatik veri (siparişlerden) ----------------
 // HasTürk Gübre'nin Ürün Bul algoritmasıyla aynı (scripts/sync.mjs > coPurchase, momentum), bu sitenin siparişlerine uygulanır:
 //  - Birlikte alınanlar: çift en az 2 farklı siparişte geçmeli; kaldıraç (lift) = birlikte ÷ tesadüfen beklenen ≥ 1
@@ -298,6 +337,7 @@ export async function urunbulVeriHesapla(env, enCok = 3000) {
   for (let i = 0; i < Math.min(ad.length, enCok); i += 50) T.push(...await Promise.all(ad.slice(i, i + 50).map((k) => env.SIPARIS.get(k, 'json'))));
   let A = null; try { A = await urunbulAyar(env, true); } catch (e) {}
   const v = urunbulVeriHesapla_(T, Date.now(), A && A.capraz && A.capraz.baslangic);
+  try { v.ortak = await ortakOku(env); } catch (e) { try { const eski = await env.SIPARIS.get(VERI, 'json'); if (eski && eski.ortak) v.ortak = eski.ortak; } catch (e2) {} }
   await env.SIPARIS.put(VERI, JSON.stringify(v)); ONB.clear(); return v;
 }
 
@@ -312,13 +352,13 @@ export async function urunbulApi(req, env, p, j, taban) {
     let m = {}, u = {}; try { m = JSON.parse(menuStr); u = urunStr ? JSON.parse(urunStr) : {}; } catch (e) {}
     const veri = await env.SIPARIS.get(VERI, 'json');
     return j({ data: { ayar: await urunbulAyar(env, true), varsayilan: { config: m.config || {}, cats: m.cats || [] }, urunler: (u.items || []).map((x) => ({ s: x.s, n: x.n, img: x.img || '', c: (x.c || [])[0] || '' })),
-      veri: veri ? { t: veri.t, siparis: veri.siparis, cift: Object.keys(veri.x || {}).length, best: veri.best || [] } : null, temalar: TEMALAR, ozellikler: OZELLIKLER, metinler: METINLER, tanim: URUNBUL_TANIM } });
+      veri: veri ? { t: veri.t, siparis: veri.siparis, cift: Object.keys(veri.x || {}).length, best: veri.best || [], ortak: veri.ortak ? { t: veri.ortak.t, urun: Object.keys(veri.ortak.h || {}).length } : null } : null, temalar: TEMALAR, ozellikler: OZELLIKLER, metinler: METINLER, tanim: URUNBUL_TANIM } });
   }
   let v = {}; if (['PUT', 'POST'].includes(req.method)) { try { const t = await req.text(); v = t ? JSON.parse(t) : {}; } catch (e) { return j({ hata: 'biçim' }, 400); } }
   if (p === '/apps/urunbul' && req.method === 'PUT') { const A = ayarTemizle(v, await urunbulAyar(env, true)); await env.SIPARIS.put(ANAHTAR, JSON.stringify(A)); BEL = null; ONB.clear(); return j({ data: A }); }
   if (p === '/apps/urunbul' && req.method === 'DELETE') { const e = await urunbulAyar(env, true); const A = ayarTemizle({ aktif: e ? e.aktif !== false : true }, e); await env.SIPARIS.put(ANAHTAR, JSON.stringify(A)); BEL = null; ONB.clear(); return j({ data: A }); }
   if (p === '/apps/urunbul/draft' && req.method === 'POST') { const A = ayarTemizle(v, await urunbulAyar(env, true)); await env.SIPARIS.put(TASLAK, JSON.stringify(A), { expirationTtl: 86400 }); return j({ data: { ok: true } }); }
-  if (p === '/apps/urunbul/refresh' && req.method === 'POST') { const r = await urunbulVeriHesapla(env); return j({ data: { t: r.t, siparis: r.siparis, cift: Object.keys(r.x).length, best: r.best } }); }
+  if (p === '/apps/urunbul/refresh' && req.method === 'POST') { const r = await urunbulVeriHesapla(env); return j({ data: { t: r.t, siparis: r.siparis, cift: Object.keys(r.x).length, best: r.best, ortak: r.ortak ? { t: r.ortak.t, urun: Object.keys(r.ortak.h || {}).length } : null } }); }
   return j({ hata: 'uç nokta bulunamadı' }, 404);
 }
 
