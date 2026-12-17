@@ -1555,6 +1555,13 @@ addEventListener('hashchange', go2); go2();
   // Bölüm geçişi (eski tasarımdaki gibi)
   const go = () => { const k = (location.hash || '#ozet').slice(1), var_ = !!$('s-' + k), kk = var_ ? k : 'ozet'; document.querySelectorAll('.pn2 > section').forEach((x) => x.classList.toggle('on', x.id === 's-' + kk)); document.querySelectorAll('#hsNav a[data-k]').forEach((a) => a.classList.toggle('on', a.dataset.k === kk)); };
   addEventListener('hashchange', () => setTimeout(go, 0)); setTimeout(go, 0);
+  // Sekme bağlantıları (#siparisler, #favori…): tarayıcı aynı kimlikli öğeye atlamasın; uzun sekmeden kısaya geçince sayfa en alta
+  // yapışmasın. Sekme değişir, sayfa panelin başına (yalnız aşağıdaysa) gelir.
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const k = a.getAttribute('href').slice(1); if (!k || !$('s-' + k)) return; e.preventDefault();
+    if (location.hash !== '#' + k) { history.pushState(null, '', '#' + k); go(); if (typeof go2 === 'function') go2(); }
+    const t = document.querySelector('.pn2'); if (t) { const y = t.getBoundingClientRect().top + scrollY - 96; if (scrollY > y) scrollTo(0, Math.max(0, y)); } });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // Üst şerit
   const ust = () => { const p = String(U.ad || '').trim().split(/\s+/); $('uAv').textContent = ((p[0] || '')[0] || '') + (p.length > 1 ? p[p.length - 1][0] : ''); $('uMerhaba').textContent = 'Merhaba ' + (p[0] || '') + ' 🌱';
     const a = (U.adresler || []).find((x) => x.varsayilan) || (U.adresler || [])[0]; $('uAlt').textContent = [new Date(U.olusturma).getFullYear() + " yılından beri bizimlesiniz", a ? a.il + ' / ' + a.ilce : U.eposta].join(' · '); };

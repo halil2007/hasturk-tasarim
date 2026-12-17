@@ -30,6 +30,11 @@ def urunbul_widget(js):
     for a, b in UB_EK:
         if js.count(a) == 1: js = js.replace(a, b)
         else: print('UYARI: Ürün Bul bileşen listesi bulunamadı:', a)
+    # Üst menünün açılır paneli (sticky başlığın içinde) kısa ekranlarda düğmenin hizasına iniyor; düğme onu engel sayıp
+    # yukarı kaçıyor, menü kapanınca geri iniyordu. Açılır menü paneli engel sayılmaz (kullanıcı bildirimi, Aralık 2026).
+    a = 'function Gr(t){for(var e=t,'
+    if js.count(a) == 1: js = js.replace(a, 'function Gr(t){if(t&&t.closest&&t.closest(".mega,.mmenu"))return null;for(var e=t,')
+    else: print('UYARI: Ürün Bul engel denetimi bulunamadı')
     # Ayar (menu.json) gelene kadar düğme varsayılan mavi görünüyordu; sitenin yeşili varsayılan olsun
     return js.replace('||"#0b5d73"', '||"#1d6b34"')
 
@@ -349,6 +354,142 @@ var kur=function(c,K){
  b.onload=function(){if(!b.naturalWidth)return;b.classList.add('hz');a.classList.add('im1x')};b.onerror=function(){b.remove()};
  b.src=I(String(y).replace('image_1080','image_540'));a.after(b)};
 document.addEventListener('mouseover',function(e){var c=e.target&&e.target.closest&&e.target.closest('.card');if(!c||c.dataset.k2)return;c.dataset.k2='1';yukle().then(function(K){if(c.matches(':hover'))kur(c,K);else delete c.dataset.k2})},{passive:true})})();</script>"""
+# Masaüstü mega menüler: tüm menüler tek düzende (aynı sütun yapısı, yazı boyutu, başlık/alt bağlantı biçimi)
+# ve her birinde "Çok satanlar" kutusu. Kutuya satış sayısına göre (ONERI_EK.pop; bitkilerde bitkim sıralaması)
+# farklı alt kategorilerden adaylar konur; sayfada stokta olan ve gizli olmayan ilk 4 aday gösterilir.
+MEGA_GRUP = {'sebze': ('te-sebze', 'te-ata', 'te-aroma', 'te-cicek', 'te-cim', 'te-meyve', 'te-set'), 'fide': ('te-fide',), 'bitki': ('te-bitki',),
+             'toprak': ('te-toprak',), 'gubre': ('te-gubre',), 'yatak': ('te-yatak', 'te-saksi'), 'saksi': ('te-yatak', 'te-saksi'), 'ekipman': ('te-ilaclama', 'te-elaleti', 'te-hasere')}
+MEGA_TUM = {'bitki': 'Tüm bitkiler ›', 'ekipman': 'Tüm ekipmanlar ›'}
+_MEGA_ADAY = {}
+def mega_adaylar(k):
+    if k in _MEGA_ADAY: return _MEGA_ADAY[k]
+    on = MEGA_GRUP.get(k)
+    if not on: return []
+    try:
+        d = json.load(open(os.path.join(TASLAK, 'tohumexpress-urunbul', 'products.json'), encoding='utf-8'))
+        hk = open(os.path.join(TASLAK, 'tohumexpress-kategori.html'), encoding='utf-8').read()
+        m = re.search(r'ONERI_EK = (\{.*?\});\n', hk)
+        pop = json.loads(m.group(1)).get('pop', {}) if m else {}
+    except Exception:
+        return []
+    try: bs = {s: i for i, s in enumerate(json.load(open(os.path.join(KOK, 'veri', 'tohumexpress', 'bitki-sira.json'), encoding='utf-8')).get('sira', []))}
+    except Exception: bs = {}
+    L = []
+    for it in d.get('items', []):
+        cs = [c for c in it.get('c', []) if c.startswith(on)]
+        if not cs or not it.get('st'): continue
+        alt = max(cs, key=len)
+        ana = next(o for o in on if alt.startswith(o))
+        L.append(((-(pop.get(it['s'], 0)), bs.get(it['s'], 9999), -(it.get('h') or 0)), it['s'], it.get('n') or it['s'], alt, ana))
+    L.sort()
+    # Çeşitlilik: önce her ana gruptan en çok satan, sonra her alt kategoriden, sonra kalanlar
+    A, B, C, ga, gs = [], [], [], set(), set()
+    for r in L:
+        if r[4] not in ga: A.append(r)
+        elif r[3] not in gs: B.append(r)
+        else: C.append(r)
+        ga.add(r[4]); gs.add(r[3])
+    _MEGA_ADAY[k] = [(r[1], r[2]) for r in (A + B + C)[:12]]
+    return _MEGA_ADAY[k]
+
+def _mega_bloklar(ms):
+    """Sol bölümü (başlık, [alt bağlantılar]) gruplarına ayırır; üç farklı eski biçimi de okur."""
+    A = lambda x: re.findall(r'<a [^>]*?href="([^"]*)"[^>]*>(.*?)</a>', x, re.S)
+    G = []
+    if 'class="m3g' in ms:
+        for li in re.findall(r'<li>(<a[^>]*>.*?</a>)(?:<ul class="m3">(.*?)</ul>)?</li>', ms, re.S):
+            h = A(li[0])[0]; G.append([h, A(li[1]) if li[1] else []])
+    elif 'class="gb"' in ms:
+        for cls, a in re.findall(r'<li( class="gb")?>(<a[^>]*>.*?</a>)</li>', ms, re.S):
+            if cls or not G: G.append([A(a)[0], []])
+            else: G[-1][1].append(A(a)[0])
+    else:
+        for a in re.findall(r'<li>(<a[^>]*>.*?</a>)</li>', ms, re.S): G.append([A(a)[0], []])
+    return G
+
+def _mega_sutun(G):
+    B = []  # (başlık ya da None, altlar, ağırlık)
+    for h, s in G:
+        if len(s) > 9:
+            y = (len(s) + 1) // 2; B.append((h, s[:y])); B.append((None, s[y:]))
+        else: B.append((h, s))
+    C = 4 if sum(1 for _, x in B if x) >= 4 else min(3, len(B))
+    w = [1.6 + len(s) for _, s in B]
+    n = len(B)
+    best = {}
+    def dp(i, c):  # B[i:] c sütuna: (en uzun sütun, kareler toplamı, bölüş)
+        if (i, c) in best: return best[(i, c)]
+        if c == 1: r = (sum(w[i:]), sum(w[i:]) ** 2, [n])
+        else:
+            r = None
+            for j in range(n - c + 1, i, -1):
+                t = sum(w[i:j]); m, q, p = dp(j, c - 1)
+                a = (max(t, m), t * t + q, [j] + p)
+                if r is None or a[:2] < r[:2]: r = a
+        best[(i, c)] = r; return r
+    cut = [0] + dp(0, C)[2] if C > 1 else [0, n]
+    return C, [B[cut[i]:cut[i + 1]] for i in range(len(cut) - 1)]
+
+MEGA_CSS = ('<style id="megaDuzen">'
+  '.ust-nav .mega .mg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;padding:24px 24px 26px}'
+  '.ust-nav .mega .mh{margin-bottom:18px}'
+  '.ust-nav .mega .mgr{display:grid;gap:0 32px}'
+  '.ust-nav .mega .mgb+.mgb{margin-top:16px}.ust-nav .mega .mgb.dv{margin-top:0;padding-top:30px}'
+  '.ust-nav .mega .ms a.mgh{display:block;border:0;padding:0 0 8px;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--g-dd)}'
+  '.ust-nav .mega .ms a.mgh:hover{color:var(--g)}'
+  '.ust-nav .mega .ms ul.mgs{list-style:none;margin:0;padding:0;columns:auto}'
+  '.ust-nav .mega .ms ul.mgs li a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);font-size:14px;line-height:1.35;color:#46534b}'
+  '.ust-nav .mega .ms ul.mgs li a:hover{color:var(--g);border-left-color:var(--g)}'
+  '.ust-nav .mega .mcs{align-self:start;padding:14px;gap:8px;border-radius:14px}'
+  '.ust-nav .mega .mcs .mc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:2px;border-radius:12px}'
+  '.ust-nav .mega .mcs .mc:hover{background:#fff}'
+  '.ust-nav .mega .mcs .mc img{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;color:transparent}'
+  '.ust-nav .mega .mcs .mc.mx{display:none}'
+  '.ust-nav .mega .mcs .mn{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;line-height:1.35}'
+  '.ust-nav .mega .mcs .mc b{display:block;font-size:13px;font-weight:700;margin-top:2px;min-height:17px}'
+  '.ust-nav .mega .mtum{min-height:40px;margin-top:4px;font-size:13.5px;font-weight:600}'
+  '</style>')
+MEGA_JS = ('<script>addEventListener("DOMContentLoaded",function(){var U=typeof URUN!=="undefined"?URUN:null,Gz=window.GIZLI_U||{};'
+  'document.querySelectorAll(".ust-nav .mcs[data-mk]").forEach(function(b){var n=0,a=b.querySelectorAll("a.mc"),i,s,u,ok;'
+  'for(i=0;i<a.length;i++){s=a[i].getAttribute("data-s");u=U&&U[s];ok=n<4&&(U?(u&&u[4]&&!Gz[s]):i<4);a[i].classList.toggle("mx",!ok);if(ok)n++;}'
+  'if(!n)b.style.display="none";});});</script>')
+
+def mega_duzen(h):
+    import html as _h
+    nv = re.search(r'<nav class="ust-nav".*?</nav>', h, re.S)
+    if not nv or 'megaDuzen' in h: return h
+    def li_cevir(m):
+        li = m.group(0)
+        k = re.search(r'class="md"><a href="[^"]*\?k=(\w+)"', li)
+        ms = re.search(r'<div class="ms">(<div class="mh">.*?</div>)(.*?)</div>(?=<div class="mcs"|</div></div></li>)', li, re.S)
+        if not k or not ms: return li
+        k = k.group(1)
+        G = _mega_bloklar(ms.group(2))
+        if not G: return li
+        C, S = _mega_sutun(G)
+        def blok(hd, s):
+            o = (f'<a class="mgh" href="{hd[0]}">{hd[1]}</a>' if hd else '')
+            if s: o += '<ul class="mgs">' + ''.join(f'<li><a href="{a}">{t}</a></li>' for a, t in s) + '</ul>'
+            return f'<div class="mgb{"" if hd else " dv"}">{o}</div>'
+        sol = f'<div class="mgr" style="grid-template-columns:repeat({C},minmax(0,1fr))">' + ''.join('<div class="mgc">' + ''.join(blok(hd, s) for hd, s in c) + '</div>' for c in S) + '</div>'
+        mt = re.search(r'<a class="mtum" href="([^"]*)">([^<]*)</a>', li)
+        tum = mt.groups() if mt else (re.search(r'class="md"><a href="([^"]*)"', li).group(1), MEGA_TUM.get(k, 'Tümünü gör ›'))
+        ad = mega_adaylar(k)
+        if ad:
+            kutu = (f'<div class="mcs" data-mk="{k}"><span class="mt">Çok satanlar</span>'
+                    + ''.join(f'<a class="mc{" mx" if i >= 4 else ""}" data-s="{s}" href="tohumexpress-urun.html?u={s}"><img data-u="{s}" alt="" loading="lazy" width="52" height="52"><span><i class="mn">{_h.escape(n)}</i><b data-f="{s}"></b></span></a>' for i, (s, n) in enumerate(ad))
+                    + f'<a class="mtum" href="{tum[0]}">{tum[1]}</a></div>')
+        else:
+            kutu = re.search(r'<div class="mcs">.*?</div>(?=</div></div></li>)', li, re.S)
+            kutu = kutu.group(0) if kutu else ''
+        return re.sub(r'<div class="wrap mg">.*?</div></div></li>$', lambda _: f'<div class="wrap mg"><div class="ms">{ms.group(1)}{sol}</div>{kutu}</div></div></li>', li, flags=re.S)
+    yeni = re.sub(r'<li class="md">.*?</div></div></div></li>', li_cevir, nv.group(0), flags=re.S)
+    h = h[:nv.start()] + yeni + h[nv.end():]
+    h = h.replace('</head>', MEGA_CSS + '</head>', 1)
+    i = h.rfind('</body>')
+    if i > 0: h = h[:i] + MEGA_JS + h[i:]
+    return h
+
 def kart_hover(h):
     if 'class="card' not in h or '/* KART2 */' in h: return h
     return h.replace('</body>', KART2_JS + '</body>', 1)
@@ -362,7 +503,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
             h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
-            if not re.search(r'panel|eposta', f): h = kart_hover(hizli_sayfa(kalici_sepet(tek_secenek(bitki_sayfa(ekipman_sayfa(h, f), f)))))
+            if not re.search(r'panel|eposta', f): h = kart_hover(hizli_sayfa(kalici_sepet(tek_secenek(mega_duzen(bitki_sayfa(ekipman_sayfa(h, f), f))))))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri', bitki: 'Canlı bitkiler' }")
             h = kat_yol_sayfa(h, f)
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
