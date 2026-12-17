@@ -211,7 +211,7 @@ export async function pazarlamaZamanla(env, BASE) {
     for (const x of L.filter((y) => y.durum === 'planli' && y.plan && Date.parse(y.plan) <= n)) await baslat(env, BASE, x.id);
     for (const x of (await pzKampanyalar(env)).filter((y) => y.durum === 'gonderiliyor')) await kampanyaIsle(env, BASE, x.id, 150);
     await geriKazanim(env, BASE);
-    await terkOtomatik(env, (await pzAyar(env)).terk_oto);
+    await terkOtomatik(env, (await pzAyar(env)).terk_oto, BASE);
   } catch (e) {}
 }
 async function baslat(env, BASE, id) {

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { AYG_JS, aygPanelApi, aygIstemci, AYG_VARSAYILAN } from '../../src/tohumexpress/aynigun.js';
 
-const kod = AYG_JS.slice(AYG_JS.indexOf('var GUN'), AYG_JS.indexOf('function sure'));
+const kod = AYG_JS.slice(AYG_JS.indexOf('var GUN'), AYG_JS.indexOf('function ek('));
 const plan = new Function(kod + '; return plan;')();
 const A = aygIstemci({ ...AYG_VARSAYILAN, tatil: ['2026-12-21'] });
 const t = (s) => Date.parse(s);

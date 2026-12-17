@@ -9,8 +9,32 @@ import { smsGonder } from './sms.js';
 import { magazaAyar } from './magaza.js';
 import { izinler } from './segment.js';
 import { ayrilmaBaglantisi } from './uye-api.js';
+import { kampanyaHesapla, kampanyaKuponu } from './kampanya.js';
+import { indirimHesapla } from './cuzdan.js';
 
 const TTL = 120 * 86400, TERK_DK = 30;
+const yv = (n) => Math.round((+n || 0) * 100) / 100;
+// Müşterinin bu sepet için şimdi ödeyeceği tutar: ödeme sayfasıyla aynı hesap (otomatik kampanyalar, 3 al 2 öde, adede göre indirim,
+// girilen kupon kodu, ücretsiz kargo eşiği indirimli tutara göre). E-posta, SMS, WhatsApp ve panel bu tutarı gösterir (kullanıcı isteği, 17 Aralık 2026).
+// Mağaza puanı ve çapraz satış teklifi ödeme anında müşterinin seçimine bağlı olduğundan katılmaz.
+export async function terkFiyat(env, t, BASE, K0) {
+  try {
+    const K = K0 || (await katalogOku(env)), L = t.kalemler || [];
+    if (BASE) for (const x of L) { const b = birimFiyat(x.anahtar, BASE, K); if (b && b.price > 0) x.birim = b.price; } // bugünkü fiyat (bağlantıyla açılınca ödenecek olan)
+    const ara = yv(L.reduce((a, x) => a + x.birim * x.adet, 0)), MZ = await magazaAyar(env), eposta = String(t.eposta || '').toLowerCase();
+    const uye = EPOSTA.test(eposta) ? await env.SIPARIS.get('uye:' + eposta, 'json') : null, kod = String(t.kupon || '').trim();
+    const kmpKod = kod && (await kampanyaKuponu(env, kod)) ? kod : null;
+    const kmp = await kampanyaHesapla(env, BASE, { kalemler: L.map((x) => ({ anahtar: x.anahtar, adet: x.adet, birim: x.birim })), ara, kargo: +MZ.kargo || 0, eposta, uye, kod: kmpKod });
+    const ind = kod && !kmpKod ? await indirimHesapla(env, { kupon: kod, eposta, ara }) : { indirim: 0 }, kupOk = !ind.hata;
+    const satir = (kmp.uygulanan || []).filter((r) => r.tutar > 0 || r.kargo).map((r) => ({ baslik: String(r.baslik || 'Kampanya').slice(0, 100), tutar: yv(r.tutar), kargo: !!r.kargo, kod: r.kod || null }));
+    if (kupOk && ind.indirim > 0) satir.push({ baslik: 'İndirim kuponu', tutar: yv(ind.indirim), kod: ind.kuponKod || kod });
+    if (kupOk && ind.kargoKupon) satir.push({ baslik: 'Ücretsiz kargo kuponu', tutar: 0, kargo: true, kod: ind.kuponKod || kod });
+    const indirim = yv(Math.min(ara, (kmp.indirim || 0) + (kupOk ? ind.indirim || 0 : 0)));
+    const kargo = kmp.kargoBedava || (kupOk && ind.kargoKupon) || yv(ara - indirim) >= (+MZ.esik || 0) ? 0 : yv(MZ.kargo);
+    Object.assign(t, { ara_toplam: ara, indirim, indirimler: satir, kargo, toplam: yv(ara - indirim + kargo), kupon_hata: kod ? (kmpKod ? kmp.kupon_hata : ind.hata) || null : null, fiyat_t: new Date().toISOString() });
+  } catch (e) { /* hesap olmazsa eski tutar kalır */ }
+  return t;
+}
 const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>`"']/g, '').trim().slice(0, n);
 const EPOSTA = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 const oturum = (x) => (/^[a-z0-9]{8,40}$/i.test(String(x || '')) ? String(x).toLowerCase() : '');
@@ -46,7 +70,7 @@ export async function sepetIzle(req, env, BASE, j) {
   if (hedef !== sid) { await env.SIPARIS.put('terk-s:' + sid, hedef, { expirationTtl: TTL }); // bu oturum artık birleşik sepete yazar
     if (kendi && kendi.durum === 'acik') { await env.SIPARIS.delete('terk:' + sid); eski.ilk = [eski.ilk, kendi.ilk].filter(Boolean).sort()[0]; } }
   const a = v.adres && typeof v.adres === 'object' ? v.adres : {}, adres = { il: temiz(a.il, 40), ilce: temiz(a.ilce, 60), mahalle: temiz(a.mahalle, 80), adres: temiz(a.adres, 300) };
-  const kayit = { ...eski, sid: hedef, oturumlar: [...new Set([...(eski.oturumlar || [hedef]), sid])].slice(-20), eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L, adres: adres.il || adres.adres ? adres : eski.adres || null, tckn: String(v.tckn || '').replace(/\D/g, '').slice(0, 11) || eski.tckn || '',
+  const kayit = { ...eski, sid: hedef, oturumlar: [...new Set([...(eski.oturumlar || [hedef]), sid])].slice(-20), eposta, ad: temiz(v.ad, 120) || eski.ad || '', tel: temiz(v.tel, 20).replace(/[^\d+]/g, '') || eski.tel || '', kalemler: L, kupon: temiz(v.kupon, 40).replace(/\s/g, '').toUpperCase() || (v.kupon === '' ? '' : eski.kupon || ''), adres: adres.il || adres.adres ? adres : eski.adres || null, tckn: String(v.tckn || '').replace(/\D/g, '').slice(0, 11) || eski.tckn || '',
     toplam: Math.round(L.reduce((t, x) => t + x.birim * x.adet, 0) * 100) / 100, ilk: eski.ilk || simdi, son: simdi, durum: 'acik' };
   if (v.oturum && typeof v.oturum === 'object') { try { const { oturumAl } = await import('./siparis-api.js'); const o = oturumAl(v.oturum, req); if (o) kayit.oturum = o; } catch (e) {} } // dönüşüm detayları (kaynak, cihaz, gezilen sayfalar)
   { const ozet = (Lx) => Object.fromEntries((Lx || []).map((x) => [x.anahtar, x.adet])), A0 = ozet(eski.kalemler), A1 = ozet(L), d = [];
@@ -54,6 +78,7 @@ export async function sepetIzle(req, env, BASE, j) {
     for (const x of eski.kalemler || []) if (!(x.anahtar in A1)) d.push('− ' + x.ad);
     if (!eski.kalemler) kayit.olaylar = [{ t: simdi, tur: 'olustu', metin: L.map((x) => x.adet + ' × ' + x.ad).join(', ') }];
     else if (d.length) kayit.olaylar = [{ t: simdi, tur: 'sepet', metin: d.join(' · ').slice(0, 600), cihaz: hedef !== sid ? 'başka oturum' : null }, ...(eski.olaylar || [])].slice(0, 60); }
+  await terkFiyat(env, kayit, BASE, K);
   await env.SIPARIS.put(k, JSON.stringify(kayit), { expirationTtl: TTL });
   await env.SIPARIS.put(await epAnahtar(eposta), hedef, { expirationTtl: TTL }); if (telNo(kayit.tel)) await env.SIPARIS.put(await telAnahtar(telNo(kayit.tel)), hedef, { expirationTtl: TTL });
   return j({ ok: true, s: sid }); // birleşik kaydın kimliği dışarı verilmez; ziyaret takibi terk-s eşlemesiyle çözülür
@@ -82,6 +107,8 @@ export async function kartBekleyen(env, o) {
     const eski = (await env.SIPARIS.get(k, 'json')) || {};
     const kayit = { sid, eposta, ad: temiz((o.musteri || {}).ad, 120), tel: temiz((o.musteri || {}).tel, 20).replace(/[^\d+]/g, ''),
       kalemler: (o.kalemler || []).map((x) => ({ anahtar: x.anahtar, ad: x.ad, adet: x.adet, birim: x.birim, slug: x.slug })),
+      ara_toplam: o.ara_toplam, indirim: o.indirim || 0, kargo: o.kargo || 0, kupon: o.kupon || ((o.kampanyalar || []).find((x) => x.kod) || {}).kod || '',
+      indirimler: [...(o.kampanyalar || []).filter((r) => r.tutar > 0 || r.kargo).map((r) => ({ baslik: r.baslik, tutar: r.tutar, kargo: !!r.kargo, kod: r.kod || null })), ...(o.kupon ? [{ baslik: 'İndirim kuponu', tutar: yv((o.indirim || 0) - (o.kampanyalar || []).reduce((a, r) => a + (+r.tutar || 0), 0) - ((o.teklif || {}).indirim || 0)), kod: o.kupon }] : []), ...(o.teklif && o.teklif.indirim > 0 ? [{ baslik: 'Ödeme sayfası teklifi', tutar: o.teklif.indirim }] : []), (o.puan_kullanilan > 0 ? [{ baslik: 'Mağaza puanı', tutar: o.puan_kullanilan }] : [])].filter((r) => r.tutar > 0 || r.kargo),
       toplam: o.toplam, ilk: eski.ilk || simdi, son: simdi, durum: 'acik', kart_siparis: o.no, not: 'Kart ödeme sayfasına geçti, ödemeyi tamamlamadı' };
     await env.SIPARIS.put(k, JSON.stringify(kayit), { expirationTtl: TTL });
     if (EPOSTA.test(eposta)) await env.SIPARIS.put(await epAnahtar(eposta), sid, { expirationTtl: TTL });
@@ -114,12 +141,12 @@ export async function sepetGeri(req, env, p) {
   const k = String(p.split('/')[3] || '').replace(/[^a-z0-9]/g, '').slice(0, 30), sid = k && (await env.SIPARIS.get('terk-l:' + k)), t = sid && (await env.SIPARIS.get('terk:' + sid, 'json'));
   if (new URL(req.url).searchParams.get('onizle') === '1') { // panelden önizleme: tarayıcıdaki sepete ve kayda dokunmaz
     const sat = t ? (t.kalemler || []).map((x) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">${x.adet} × ${String(x.ad).replace(/[<>&]/g, '')}</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right">${tlS(x.birim * x.adet)}</td></tr>`).join('') : '';
-    return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepet önizleme</title></head><body style="font-family:system-ui,sans-serif;max-width:560px;margin:30px auto;padding:0 16px;color:#1d2b1f"><p style="background:#fff7e6;border:1px solid #f5d9a8;border-radius:10px;padding:10px 12px;font-size:14px">Önizleme: müşterinin bağlantıyı açınca göreceği sepet. Bu sayfa sizin sepetinizi değiştirmez.</p>${t ? `<h2 style="margin:16px 0 6px">${String(t.ad || 'Müşteri').replace(/[<>&]/g, '')} sepeti</h2><table style="width:100%;border-collapse:collapse;font-size:15px">${sat}<tr><td style="padding:10px 0;font-weight:700">Toplam</td><td style="padding:10px 0;font-weight:700;text-align:right">${tlS(t.toplam)}</td></tr></table>` : '<p>Bağlantı bulunamadı ya da süresi doldu.</p>'}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+    return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepet önizleme</title></head><body style="font-family:system-ui,sans-serif;max-width:560px;margin:30px auto;padding:0 16px;color:#1d2b1f"><p style="background:#fff7e6;border:1px solid #f5d9a8;border-radius:10px;padding:10px 12px;font-size:14px">Önizleme: müşterinin bağlantıyı açınca göreceği sepet. Bu sayfa sizin sepetinizi değiştirmez.</p>${t ? `<h2 style="margin:16px 0 6px">${String(t.ad || 'Müşteri').replace(/[<>&]/g, '')} sepeti</h2><table style="width:100%;border-collapse:collapse;font-size:15px">${sat}${(t.indirimler || []).filter((r) => r.tutar > 0).map((r) => `<tr><td style="padding:6px 0;color:#1f6b3a">${String(r.baslik).replace(/[<>&]/g, '')}${r.kod ? ' (' + String(r.kod).replace(/[<>&]/g, '') + ')' : ''}</td><td style="padding:6px 0;color:#1f6b3a;text-align:right">−${tlS(r.tutar)}</td></tr>`).join('')}${t.kargo != null ? `<tr><td style="padding:6px 0">Kargo</td><td style="padding:6px 0;text-align:right">${+t.kargo > 0 ? tlS(t.kargo) : 'Ücretsiz'}</td></tr>` : ''}<tr><td style="padding:10px 0;font-weight:700">Ödenecek tutar</td><td style="padding:10px 0;font-weight:700;text-align:right">${tlS(t.toplam)}</td></tr></table>` : '<p>Bağlantı bulunamadı ya da süresi doldu.</p>'}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
   }
-  const veri = t ? { sid: t.sid, sepet: (t.kalemler || []).map((x) => [x.anahtar, x.adet]), on: { eposta: t.eposta, ad: t.ad, tel: t.tel } } : null;
+  const veri = t ? { sid: t.sid, sepet: (t.kalemler || []).map((x) => [x.anahtar, x.adet]), on: { eposta: t.eposta, ad: t.ad, tel: t.tel }, kupon: /^[A-Z0-9-]{3,24}$/.test(String(t.kupon || '')) ? t.kupon : '' } : null;
   if (t && !t.acildi) { t.acildi = new Date().toISOString(); await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); }
   return new Response(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sepetiniz</title></head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#334">${veri ? 'Sepetiniz hazırlanıyor…' : 'Bu bağlantının süresi dolmuş. <a href="/">Mağazaya dön</a>'}
-<script>(function(){var v=${JSON.stringify(veri).replace(/</g, '\\u003c')};if(!v)return;try{localStorage.setItem('teTerk',v.sid)}catch(e){}try{sessionStorage.setItem('teSepet',JSON.stringify(v.sepet));sessionStorage.setItem('teKurtar',v.sid);sessionStorage.setItem('teOnDoldur',JSON.stringify(v.on))}catch(e){}location.replace('/odeme?pz=o-sepet')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+<script>(function(){var v=${JSON.stringify(veri).replace(/</g, '\\u003c')};if(!v)return;try{localStorage.setItem('teTerk',v.sid)}catch(e){}try{sessionStorage.setItem('teSepet',JSON.stringify(v.sepet));sessionStorage.setItem('teKurtar',v.sid);sessionStorage.setItem('teOnDoldur',JSON.stringify(v.on));if(v.kupon)sessionStorage.setItem('teKuponOn',v.kupon)}catch(e){}location.replace('/odeme?pz=o-sepet')})();</script></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
 // İletişim geçmişi: sepete giden her e-posta, SMS ve WhatsApp mesajı (en yeni üstte, en çok 30)
@@ -127,6 +154,7 @@ const iletisimEkle = (t, x) => { t.iletisim = [{ t: new Date().toISOString(), ..
 // Kurtarma e-postası / SMS'i (ticari ileti: yalnız izinli kişilere)
 // elle = panelden elle gönderim (işletmenin kararı: izin aranmaz); otomatik gönderim yalnız izinli kişilere
 export async function kurtarmaGonder(env, t, kanal, elle = false, BASE = null) {
+  if (BASE) await terkFiyat(env, t, BASE); // gönderimde güncel indirimli tutar
   const iz = elle ? { eposta: true, sms: true } : await izinler(env, t.eposta, t.tel), link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t));
   if (kanal === 'sms') {
     if (!t.tel) return { ok: false, hata: 'Müşterinin telefon numarası yok.' };
@@ -138,8 +166,10 @@ export async function kurtarmaGonder(env, t, kanal, elle = false, BASE = null) {
   } else {
     if (!iz.eposta) return { ok: false, hata: 'Müşterinin e-posta izni yok; ticari e-posta gönderilemez. Bağlantıyı kopyalayıp müşteriyle kendi yazışmanızda paylaşabilirsiniz.' };
     if (BASE && (t.kalemler || []).some((x) => !x.gorsel)) { try { const K = await katalogOku(env); for (const x of t.kalemler) if (!x.gorsel) { const b = birimFiyat(x.anahtar, BASE, K); if (b && /^https:\/\//.test(b.image || '')) x.gorsel = b.image; } } catch (e) {} }
-    const MZ = await magazaAyar(env), ad0 = String(t.ad || '').trim().split(/\s+/)[0], K0 = t.kalemler || [], adet = K0.reduce((a, x) => a + (+x.adet || 0), 0), ara = Math.round(K0.reduce((a, x) => a + x.birim * x.adet, 0) * 100) / 100;
-    const esik = +MZ.esik || 0, kalan = esik ? Math.max(0, Math.round((esik - ara) * 100) / 100) : 0, kargoBedava = !esik || kalan === 0;
+    const MZ = await magazaAyar(env), ad0 = String(t.ad || '').trim().split(/\s+/)[0], K0 = t.kalemler || [], adet = K0.reduce((a, x) => a + (+x.adet || 0), 0), ara = yv(K0.reduce((a, x) => a + x.birim * x.adet, 0));
+    const fiyatli = t.ara_toplam != null && t.toplam != null, ind = fiyatli ? +t.indirim || 0 : 0, IL = fiyatli ? t.indirimler || [] : [];
+    const esik = +MZ.esik || 0, kalan = esik ? Math.max(0, yv(esik - (ara - ind))) : 0, kargoBedava = fiyatli ? !(+t.kargo > 0) : !esik || kalan === 0;
+    const kargoT = kargoBedava ? 0 : fiyatli ? +t.kargo : +MZ.kargo || 0, odenecek = yv(ara - ind + kargoT);
     const hs = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const urunler = K0.map((x) => `<tr><td style="padding:12px 0;border-bottom:1px solid #eef1ea"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
 <td width="72" style="padding-right:14px;vertical-align:middle">${x.gorsel ? `<img src="${hs(x.gorsel)}" alt="" width="64" height="64" style="display:block;width:64px;height:64px;object-fit:contain;border:1px solid #e6eadf;border-radius:10px;background:#fff">` : '<div style="width:64px;height:64px;border-radius:10px;background:#f1f4ee"></div>'}</td>
@@ -153,8 +183,10 @@ export async function kurtarmaGonder(env, t, kanal, elle = false, BASE = null) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #eef1ea">${urunler}</table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 4px;font-size:15px">
 <tr><td style="padding:4px 0;color:#3c4a3e">Ara toplam</td><td align="right" style="padding:4px 0">${tlS(ara)}</td></tr>
-<tr><td style="padding:4px 0;color:#3c4a3e">Kargo</td><td align="right" style="padding:4px 0;color:${kargoBedava ? '#1f6b3a' : '#3c4a3e'}">${kargoBedava ? 'Ücretsiz' : tlS(MZ.kargo)}</td></tr>
-<tr><td style="padding:10px 0 0;font-weight:bold;font-size:17px;border-top:1px solid #e6eadf">Toplam</td><td align="right" style="padding:10px 0 0;font-weight:bold;font-size:17px;border-top:1px solid #e6eadf">${tlS(ara + (kargoBedava ? 0 : +MZ.kargo || 0))}</td></tr></table>
+${IL.filter((r) => r.tutar > 0).map((r) => `<tr><td style="padding:4px 0;color:#1f6b3a">${hs(r.baslik)}${r.kod ? ` <span style="color:#66725f;font-size:13px">(${hs(r.kod)})</span>` : ''}</td><td align="right" style="padding:4px 0;color:#1f6b3a;white-space:nowrap">−${tlS(r.tutar)}</td></tr>`).join('')}
+<tr><td style="padding:4px 0;color:#3c4a3e">Kargo</td><td align="right" style="padding:4px 0;color:${kargoBedava ? '#1f6b3a' : '#3c4a3e'}">${kargoBedava ? 'Ücretsiz' : tlS(kargoT)}</td></tr>
+<tr><td style="padding:10px 0 0;font-weight:bold;font-size:17px;border-top:1px solid #e6eadf">${ind > 0 ? 'Ödeyeceğiniz tutar' : 'Toplam'}</td><td align="right" style="padding:10px 0 0;font-weight:bold;font-size:17px;border-top:1px solid #e6eadf">${tlS(odenecek)}</td></tr></table>
+${ind > 0 ? `<p style="margin:8px 0 0;font-size:13px;color:#66725f">İndirimler sepetiniz açıldığında ödeme sayfasında yeniden uygulanır${IL.some((r) => r.kod) ? '; kupon kodunuz sepetinize eklenmiş olarak gelir' : ''}.</p>` : ''}
 ${!kargoBedava && kalan > 0 ? `<p style="margin:12px 0 0;padding:10px 14px;background:#f3faf5;border:1px solid #d9eedf;border-radius:10px;font-size:14px;color:#1f6b3a">Sepetinize ${tlS(kalan)} tutarında ürün eklerseniz kargo ücretsiz olur.</p>` : ''}
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0 8px"><tr><td align="center"><a href="${link}" style="display:block;background:#1f6b3a;color:#ffffff;text-decoration:none;font-weight:bold;font-size:17px;padding:16px 22px;border-radius:12px;text-align:center">Siparişimi tamamla</a></td></tr></table>
 <div style="height:14px"></div>
@@ -167,13 +199,13 @@ ${!kargoBedava && kalan > 0 ? `<p style="margin:12px 0 0;padding:10px 14px;backg
   const d = kanal === 'sms' ? t.sms_durum : t.eposta_durum; return d.ok ? { ok: true } : { ok: false, hata: d.hata };
 }
 // Zamanlanmış: izinli müşterilere terk edildikten belirli süre sonra bir kez kurtarma e-postası (ayar: pz:ayar.terk_oto)
-export async function terkOtomatik(env, ayar) {
+export async function terkOtomatik(env, ayar, BASE = null) {
   const a = ayar || {}; if (!a.aktif) return; const sa = Math.max(1, Math.min(72, +a.saat || 2)) * 3600e3;
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'terk:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   let n = 0;
   for (const k of ad) { if (n >= 40) break; const t = await env.SIPARIS.get(k, 'json'); if (!t || t.durum !== 'acik' || t.eposta_durum || t.oto_denendi) continue;
     const yas = Date.now() - Date.parse(t.son); if (yas < sa || yas > 7 * 864e5) continue;
-    t.oto_denendi = new Date().toISOString(); const r = await kurtarmaGonder(env, t, 'eposta'); if (!r.ok) await env.SIPARIS.put(k, JSON.stringify(t), { expirationTtl: TTL }); n++; }
+    t.oto_denendi = new Date().toISOString(); const r = await kurtarmaGonder(env, t, 'eposta', false, BASE); if (!r.ok) await env.SIPARIS.put(k, JSON.stringify(t), { expirationTtl: TTL }); n++; }
 }
 
 // Panel: GET /abandoned-carts → { data: [...], ozet: { ay: { terk, kurtarilan, oran, ciro, urun } } }
@@ -187,6 +219,7 @@ export async function terkApi(req, env, p, j, BASE) {
       iletisimEkle(t, { kanal: 'whatsapp', ok: true, kime: t.tel, metin: String(v.metin || '').slice(0, 2000), elle: true }); t.wa_durum = { t: new Date().toISOString(), ok: true }; await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); return j({ data: { kaydedildi: true } }); }
     if (md[3] && req.method === 'POST') { const r = await kurtarmaGonder(env, t, md[3] === 'sms' ? 'sms' : 'eposta', true, BASE); return r.ok ? j({ data: { gonderildi: true } }) : j({ hata: r.hata }, 422); }
     if (req.method === 'GET' && BASE && (t.kalemler || []).some((x) => !x.gorsel)) { try { const K = await katalogOku(env); for (const x of t.kalemler) if (!x.gorsel) { const b = birimFiyat(x.anahtar, BASE, K); if (b && b.image) x.gorsel = b.image; } } catch (e) {} } // görseli olmayan eski kayıtlar
+    if (req.method === 'GET' && BASE && t.durum === 'acik') { await terkFiyat(env, t, BASE); await env.SIPARIS.put('terk:' + t.sid, JSON.stringify(t), { expirationTtl: TTL }); } // güncel indirimli tutar
     if (req.method === 'GET') { const link = SITE + '/sepet/geri/' + (await kurtarmaAnahtari(env, t)), iz = await izinler(env, t.eposta, t.tel), uye = !!(await env.SIPARIS.get('uye:' + String(t.eposta || '').toLowerCase()));
       const durum = t.durum === 'acik' ? (Date.now() - Date.parse(t.son) > TERK_DK * 60000 ? 'terk' : 'odemede') : t.durum;
       for (const x of t.iletisim || []) if (x.iz) x.izd = await epostaIzOku(env, x.iz).catch(() => null); if (t.eposta_durum && t.eposta_durum.iz) t.eposta_durum.izd = await epostaIzOku(env, t.eposta_durum.iz).catch(() => null); // açıldı / tıklandı
