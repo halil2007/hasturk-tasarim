@@ -22,6 +22,8 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'A
 export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.25, ESIK = 5;
 // Fiyat (kullanıcı isteği, 17 Aralık 2026): tedarikçinin müşteriye sattığı son fiyat (indirimli fiyat ve sepette uygulanan oran kampanyası dahil) × KAR.
 // Stok eşiği (kullanıcı isteği, 17 Aralık 2026; 7 → 5 aynı gün): tedarikçi stoğu ya da bizdeki stok ESIK'in (ayar bitkim_esik) altındaysa seçenek satışa kapatılır (stok 0); tedarikçide eşik ve üzerine çıkınca tur sonunda yeniden açılır.
+// Kampanyanın bitişine KAMPANYA_PAY'dan az kaldıysa kampanya düşülmez: tur ~9 saat sürer; kampanya bitince bir an bile tedarikçi fiyatının altında satılmasın.
+const KAMPANYA_PAY = 24 * 36e5;
 const esikAl = (a) => { const n = parseInt(a && a.bitkim_esik, 10); return Number.isFinite(n) && n >= 0 ? n : ESIK; };
 
 export const skuKod = (vid) => 'BK' + String(vid || '').replace(/-/g, '').slice(0, 10).toUpperCase();
@@ -41,7 +43,7 @@ export function sayfaCoz(h) {
   // Sepette uygulanan oran kampanyaları (ör. "Tüm ürünlerde sepette %25"): tarihi geçerli, TRY, tüm seçeneklerde ya da bu seçenekte
   const KP = (Array.isArray(u.campaigns) ? u.campaigns : []).map((x) => ({ c: x && x.campaign, v: (x && Array.isArray(x.variantIds)) ? x.variantIds : [] }))
     .filter(({ c }) => c && c.type === 'RATIO' && c.fixedDiscount && +c.fixedDiscount.amount > 0 && +c.fixedDiscount.amount < 90 && !c.tieredDiscount
-      && (!c.dateRange || ((!c.dateRange.start || c.dateRange.start <= an) && (!c.dateRange.end || c.dateRange.end > an)))
+      && (!c.dateRange || ((!c.dateRange.start || c.dateRange.start <= an) && (!c.dateRange.end || c.dateRange.end > an + KAMPANYA_PAY)))
       && (!Array.isArray(c.currencyCodes) || !c.currencyCodes.length || c.currencyCodes.includes('TRY')));
   for (const v of u.variants) {
     if (!v || v.isActive === false || v.deleted) continue;
