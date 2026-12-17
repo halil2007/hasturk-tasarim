@@ -631,7 +631,10 @@ def indirim_odeme(h, f):
     if f != 'tohumexpress-odeme.html' or '<div class="r"><span>Kargo</span><span class="oKargo"></span></div>' not in h: return h
     h = h.replace('<div class="r"><span>Kargo</span><span class="oKargo"></span></div>', '<div class="r"><span>Kargo</span><span class="oKargo"></span></div><div class="r" id="indK" style="display:none"><span>İndirim kuponu</span><span class="oKupon"></span></div><div class="r" id="indP" style="display:none"><span>Mağaza puanı</span><span class="oPuan"></span></div>', 1)
     h = h.replace('<div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>', IND_HTML + '<div class="r t"><span>Toplam <small style="color:var(--muted)">KDV dahil</small></span><b class="gTop"></b></div>', 1)
-    h = h.replace("const top = ara(), k = top < ESIK ? KARGO : 0, g = top + k;", "const top = ara(), k = top < ESIK ? KARGO : 0, g = Math.max(0, top + k - (window.teIndHesap ? teIndHesap(top) : 0));", 1)
+    # Toplam = ara toplam + kargo − tüm indirimler (kupon, puan, kampanya…; teIndHesap zinciri). Satır değişirse yayın durur:
+    # aksi halde ödeme sayfası indirimsiz toplamı gösterir (sepetle ödeme sayfası farklı rakam gösterme hatası, 17 Aralık 2026).
+    h, n = re.subn(r"(function tutar\(\) \{\s*const top = ara\(\), k = [^\n;]*?), g = top \+ k;", r"\1, g = Math.max(0, Math.round((top + k - (window.teIndHesap ? teIndHesap(top) : 0)) * 100) / 100);", h, count=1)
+    if n != 1: raise SystemExit('indirim_odeme: ödeme sayfasındaki toplam satırı bulunamadı (tutar)')
     h = h.replace("no = String(d.no);", "no = String(d.no); window.__odT = d.odeme_anahtari || '';", 1)
     h = h.replace("  const veri = { sid:", "  const veri = { kupon: (window.IND && IND.kupon && IND.kupon.kod) || '', puan_kullan: !!(window.IND && IND.puanAcik), sid:", 1)
     return h.replace('</body>', IND_JS + '</body>', 1)
