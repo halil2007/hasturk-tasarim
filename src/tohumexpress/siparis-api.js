@@ -306,17 +306,25 @@ export async function siparisApi(req, env, p, BASE, j, ctx, kim) {
 }
 
 // "Gelince haber ver": stokta olmayan ürün için e-posta + açık onay. KV: "haber:<slug>" → [{ e, v, t }]
+// Türkiye cep telefonu → '05xxxxxxxxx' (geçersizse boş)
+const telTr = (x) => { let d = String(x || '').replace(/\D/g, ''); if (d.startsWith('90') && d.length === 12) d = d.slice(2); if (d.length === 10) d = '0' + d; return /^05\d{9}$/.test(d) ? d : ''; };
 export async function stokBildirim(req, env, j, BASE) {
   if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
   if (!env || !env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
   let v; try { v = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
   const e = metin(v.eposta, 160).toLocaleLowerCase('tr'), [slug, secenek] = metin(v.urun, 200).split('|');
   if (!EPOSTA.test(e)) return j({ hata: 'Geçerli bir e-posta adresi girin.' }, 422);
+  const ad = metin(v.ad, 80).replace(/\s+/g, ' ').trim(), tel = telTr(v.tel);
+  if (ad.length < 5 || !/\S+\s+\S+/.test(ad)) return j({ hata: 'Adınızı ve soyadınızı yazın.' }, 422);
+  if (!tel) return j({ hata: 'Geçerli bir cep telefonu numarası yazın (05xx xxx xx xx).' }, 422);
   if (v.onay !== true) return j({ hata: 'Devam etmek için onay kutusunu işaretleyin.' }, 422);
-  if (!/^[a-z0-9-]{3,120}$/.test(slug || '') || !(BASE && Object.hasOwn(BASE.urun, slug))) return j({ hata: 'ürün' }, 422);
+  if (!/^[a-z0-9-]{3,120}$/.test(slug || '')) return j({ hata: 'ürün' }, 422);
+  if (!(BASE && Object.hasOwn(BASE.urun, slug))) { let K = null; try { K = await katalogOku(env); } catch (e) {} if (!(K && Object.hasOwn(K, slug) && K[slug] && K[slug].aktif !== false)) return j({ hata: 'ürün' }, 422); }
   if (!(await hizSiniri(env, req, 'haber-ip', 20))) return j({ hata: 'Çok fazla istek; biraz sonra tekrar deneyin.' }, 429);
   const k = 'haber:' + slug, L = (await env.SIPARIS.get(k, 'json')) || [];
-  if (!L.some((x) => x.e === e && (x.v || '') === (secenek || ''))) { L.push({ e, v: secenek || '', t: new Date().toISOString(), onay: 'Stok bildirimi aydınlatma metni onaylandı' }); await env.SIPARIS.put(k, JSON.stringify(L.slice(-500))); }
+  const t = new Date().toISOString(), onay = 'Stok bildirimi aydınlatma metni onaylandı (ad soyad, telefon, e-posta)', i0 = L.findIndex((x) => x.e === e && (x.v || '') === (secenek || ''));
+  if (i0 >= 0) L[i0] = { ...L[i0], ad, tel, t, onay }; else L.push({ e, ad, tel, v: secenek || '', t, onay });
+  await env.SIPARIS.put(k, JSON.stringify(L.slice(-500)));
   return j({ ok: true });
 }
 export async function stokBildirimListe(env) {

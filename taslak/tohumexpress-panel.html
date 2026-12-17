@@ -3418,7 +3418,7 @@ document.addEventListener('click', (e) => {
   sipApi('/stock-alerts', 'GET').then((L) => {
     const S = L.flatMap((x) => x.talepler.map((t) => [x.slug, t])); if (!S.length) return;
     kutu.hidden = false;
-    kutu.innerHTML = `<div class="hd"><h3>Gelince haber ver talepleri <small>${S.length} talep · stok girince bu adreslere bilgi verilir</small></h3></div><table class="t"><tr><th>Ürün</th><th>Seçenek</th><th>E-posta</th><th>Tarih</th></tr>${S.sort((a, b) => b[1].t.localeCompare(a[1].t)).slice(0, 100).map(([s, t]) => `<tr><td>${esc(URUN[s] ? URUN[s][0] : s)}</td><td>${esc(t.v || '—')}</td><td>${esc(t.e)}</td><td>${new Date(t.t).toLocaleDateString('tr-TR')}</td></tr>`).join('')}</table>`;
+    kutu.innerHTML = `<div class="hd"><h3>Gelince haber ver talepleri <small>${S.length} talep · stok girince bu adreslere bilgi verilir</small></h3></div><table class="t"><tr><th>Ürün</th><th>Seçenek</th><th>Ad soyad</th><th>Telefon</th><th>E-posta</th><th>Tarih</th></tr>${S.sort((a, b) => b[1].t.localeCompare(a[1].t)).slice(0, 100).map(([s, t]) => `<tr><td>${esc(URUN[s] ? URUN[s][0] : s)}</td><td>${esc(t.v || '—')}</td><td>${esc(t.ad || '—')}</td><td>${t.tel ? `<a href="tel:${esc(t.tel)}">${esc(t.tel)}</a>` : '—'}</td><td>${esc(t.e)}</td><td>${new Date(t.t).toLocaleDateString('tr-TR')}</td></tr>`).join('')}</table>`;
   }).catch(() => {});
 })();
 
