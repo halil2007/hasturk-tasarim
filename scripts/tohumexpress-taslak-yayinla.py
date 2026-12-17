@@ -238,6 +238,13 @@ BITKI_MENU = [
     ('Yapay Yılbaşı Ağaçları', 'bitki', 'Yapay Yılbaşı Ağaçları'),
 ]
 BITKI_ACK = 'Salon, ofis, balkon ve bahçe için canlı bitkiler (yeşil yapraklı salon bitkileri, ağaç formlu bitkiler, çiçekli bitkiler, palmiyeler, kaktüs ve sukulentler) ile bakım istemeyen yapay ağaçlar, çiçekler ve yılbaşı ağaçları.'
+# Tek seçenekli ürün (kullanıcı isteği, 17 Aralık 2026): kartta "1 seçenek · Seç" yerine "Sepete ekle"; tıklayınca o seçenek doğrudan sepete girer, "'den başlayan" yazmaz
+def tek_secenek(h):
+    h = h.replace("VARY[s] ? `${VARY[s].v.length} seçenek · Seç`", "VARY[s] && VARY[s].v.length > 1 ? `${VARY[s].v.length} seçenek · Seç`")
+    h = h.replace("${VARY[s] ? '<small style=\"font-weight:500;color:var(--muted);font-size:12.5px\">\\'den başlayan</small>' : ''}", "${VARY[s] && VARY[s].v.length > 1 ? '<small style=\"font-weight:500;color:var(--muted);font-size:12.5px\">\\'den başlayan</small>' : ''}")
+    h = h.replace("  if (VARY[s] && URUN[s][4] && typeof hizliSec === 'function') { hizliSec(s); return; }", "  if (VARY[s] && VARY[s].v.length === 1 && URUN[s][4] && VARY[s].v[0][3]) { sepeteKoy(s + '|' + VARY[s].v[0][0], 1); return; }\n  if (VARY[s] && URUN[s][4] && typeof hizliSec === 'function') { hizliSec(s); return; }")
+    return h
+
 def bitki_sayfa(h, f):
     from urllib.parse import quote
     import html as _h
@@ -318,7 +325,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
             h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
-            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(bitki_sayfa(ekipman_sayfa(h, f), f)))
+            if not re.search(r'panel|eposta', f): h = hizli_sayfa(kalici_sepet(tek_secenek(bitki_sayfa(ekipman_sayfa(h, f), f))))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri', bitki: 'Canlı bitkiler' }")
             h = kat_yol_sayfa(h, f)
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
