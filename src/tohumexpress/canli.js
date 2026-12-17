@@ -48,6 +48,21 @@ export class Canli {
     const m = dk(); for (const k of this.D.keys()) if (k < m - 60) this.D.delete(k);
     if (this.H.length > 200) this.H = this.H.slice(-200);
   }
+  // Bugünkü sipariş/satış: olay anında değil, sipariş kaydının şu anki durumuna göre (kullanıcı isteği, 17 Aralık 2026).
+  // Ödemesi alınmamış kart siparişi (terk edilen sepet), iptal ve iade sayılmaz; tutar kayıttaki toplamdır. KV okuması 60 sn önbellekte.
+  async gercekSiparis() {
+    const g = this.gun, n = Date.now(); if (this.gs && this.gs.g === g && n - this.gs.t < 60e3) return this.gs.v;
+    const L = (this.sayilan && this.sayilan.g === g ? this.sayilan.L : (await this.ctx.storage.get('sayilan:' + g)) || []).slice(-300);
+    let siparis = 0, satis = 0;
+    if (!this.env.SIPARIS) return { siparis: this.say.siparis, satis: this.say.satis };
+    const O = await Promise.all(L.map((no) => this.env.SIPARIS.get('siparis:' + no, 'json').catch(() => null)));
+    for (const o of O) {
+      if (!o || ['iptal', 'iade'].includes(o.durum)) continue;
+      if (o.odeme === 'kart' && !o.odeme_bilgi && o.odeme_durum !== 'kontrol' && o.durum === 'odeme_bekleniyor') continue; // kart ödemesi tamamlanmadı
+      siparis++; satis += +o.toplam || 0;
+    }
+    const v = { siparis, satis: Math.round(satis * 100) / 100 }; this.gs = { g, t: n, v }; return v;
+  }
   async fetch(req) {
     const u = new URL(req.url);
     await this.gunYukle();
@@ -133,7 +148,7 @@ export class Canli {
       const sayfalar = {}; A.forEach((o) => { const k = o.sayfa || '/'; sayfalar[k] = sayfalar[k] || { sayfa: k, baslik: o.baslik, n: 0 }; sayfalar[k].n++; });
       return Response.json({
         anlik: A.length, mobil: A.filter((o) => o.cihaz === 'mobil').length,
-        bugun: this.say, saatlik: this.saat || {},
+        bugun: { ...this.say, ...(await this.gercekSiparis()) }, saatlik: this.saat || {},
         dakika, hareket30: { sepet: son30('sepet'), odeme: son30('odeme'), siparis: son30('siparis') },
         asamaAnlik: { sepette: A.filter((o) => (this.asama[o.sid] || 0) === 1).length, odemede: A.filter((o) => /^\/odeme/.test(o.sayfa)).length },
         noktalar: A.filter((o) => o.lat != null).map((o) => ({ lat: o.lat, lon: o.lon, sehir: o.sehir, sayfa: o.sayfa, cihaz: o.cihaz, sepet: o.sepet })),
