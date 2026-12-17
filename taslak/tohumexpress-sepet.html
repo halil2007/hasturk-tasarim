@@ -1572,9 +1572,12 @@ let kmpNo = 0;
 const kampanyaGoster = (top, k) => { const n = ++kmpNo, kut = document.getElementById('kmpS'); if (!kut || !SEPET.length) return;
   fetch('/api/kampanya', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kalemler: SEPET.map(([s, a]) => [s, a]), kargo: k }) }).then((r) => r.json()).then((d) => {
     const kut2 = document.getElementById('kmpS'); if (n !== kmpNo || !kut2) return; const L = ((d && d.satirlar) || []).filter((x) => x.tutar > 0 && !x.kod); if (!L.length) { kut2.innerHTML = ''; return; }
-    const ind = L.reduce((t, x) => t + x.tutar, 0), kb = d.kargo_bedava ? k : 0;
+    // Ücretsiz kargo eşiği indirimli tutara göre (kullanıcı isteği, 17 Aralık 2026): indirimden sonra eşik altında kalan sepette kargo alınır
+    const ind = L.reduce((t, x) => t + x.tutar, 0), kN = SEPET.length && Math.round((top - ind) * 100) / 100 < ESIK ? KARGO : 0, kb = d.kargo_bedava ? kN : 0;
     kut2.innerHTML = L.map((x) => `<div class="r kmp"><span>${esc(x.baslik)}</span><span>−${para(x.tutar)}</span></div>`).join('') + '<small class="kmpN">İndirim ödeme sayfasında da kendiliğinden uygulanır.</small>';
-    document.getElementById('topB').innerHTML = `<s>${para(top + k)}</s>${para(Math.max(0, top + k - ind - kb))}`; }).catch(() => {}); };
+    const kr = document.querySelector('.sum .r.k'); if (kr && kN !== k) kr.innerHTML = `<span>Kargo${kN ? `<small>İndirimli tutar ${para(ESIK)} altında kaldığı için</small>` : ''}</span><span>${kN - kb ? para(kN - kb) : '<span class="free">Ücretsiz</span>'}</span>`;
+    const yeni = Math.max(0, top + kN - ind - kb); document.querySelectorAll('.gTop').forEach((e) => e.textContent = para(yeni));
+    document.getElementById('topB').innerHTML = `<s>${para(top + kN)}</s>${para(yeni)}`; }).catch(() => {}); };
 ciz = () => { sayac(); sayfa(); };
 ciz();
 </script>

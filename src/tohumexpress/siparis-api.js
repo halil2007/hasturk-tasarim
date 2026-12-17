@@ -80,7 +80,7 @@ async function siparisKaydetIc(req, env, BASE, j, ctx, T) {
   { const h = await asortiKontrol(env, kalemler, BASE); if (h) return j({ hata: h }, 422); } // Uygulamalar › Moda: en az seri kuralı
   const DJ = await dijitalSiparisKontrol(env, v, kalemler); if (DJ.hata) return j({ hata: DJ.hata }, 422); // dijital ürün: cayma onayı zorunlu
   const MZ = await magazaAyar(env); // Ayarlar › Kargo: ücretsiz kargo eşiği ve ücreti
-  const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)); let kargo = ara >= MZ.esik ? 0 : MZ.kargo;
+  const ara = yuvarla(kalemler.reduce((t, x) => t + x.birim * x.adet, 0)); let kargo = MZ.kargo; // kesin kargo aşağıda, indirimlerden sonra
   // Kampanyalar (otomatik indirimler ve kampanyaya bağlı kupon kodu); eski müşteriye özel / genel kuponlar cuzdan.js'te
   const hk = v.kupon ? await hediyeKarti(env, v.kupon) : null; if (hk && hk.hata) return j({ hata: hk.hata }, 422); if (hk) v = { ...v, kupon: '' }; // hediye kartı
   const kmpKod = v.kupon && (await kampanyaKuponu(env, v.kupon)) ? v.kupon : null; if (kmpKod) v = { ...v, kupon: '' };
@@ -89,13 +89,14 @@ async function siparisKaydetIc(req, env, BASE, j, ctx, T) {
   if (kmpKod && kmp.kupon_hata) return j({ hata: kmp.kupon_hata }, 422);
   if (kmp.bayi_hata) return j({ hata: kmp.bayi_hata }, 422);
   if (kmp.bayiTek && v.kupon) return j({ hata: 'Bayi fiyatıyla verilen siparişlerde kupon kullanılamaz.' }, 422);
-  if (kmp.kargoBedava) kargo = 0;
-  if (DJ.tam) kargo = 0; // yalnız dijital ürün: kargo yok
   // Kupon (müşterinin e-postasına özel) ve mağaza puanı (yalnız giriş yapmış üye, kendi cüzdanı); tutarlar sunucuda hesaplanır
   const uye = v.puan_kullan ? await uyeOturum(req, env) : null;
   const ind = (v.kupon || v.puan_kullan) ? await indirimHesapla(env, { kupon: v.kupon, puanKullan: !!v.puan_kullan, eposta, uye, ara }) : { indirim: 0, puan: 0 };
   if (ind.hata) return j({ hata: ind.hata }, 422);
   const indirim = yuvarla(Math.min(ara, (ind.indirim || 0) + (tkl ? tkl.indirim : 0) + (kmp.indirim || 0))), puanK = Math.min(ind.puan || 0, Math.max(0, ara - indirim));
+  // Ücretsiz kargo eşiği müşterinin ödeyeceği ürün tutarına göre (kullanıcı isteği, 17 Aralık 2026): ara toplam − kampanya/kupon/teklif indirimi − mağaza puanı.
+  // Ör. 1.170 TL sepet, 3 al 2 öde ile 780 TL'ye düşerse eşik (975 TL) altında kalır, kargo ücreti alınır. Hediye kartı bir ödeme aracıdır, eşiği etkilemez.
+  kargo = kmp.kargoBedava || DJ.tam || ind.kargoKupon || yuvarla(ara - indirim - puanK) >= MZ.esik ? 0 : MZ.kargo;
   // Numara Durable Object'ten (atomik); kayıt yalnız boş numaraya yazılır
   const taban = parseInt(await env.SIPARIS.get('sayac'), 10) || 10500;
   let n = env.CANLI ? await siparisNo(env, taban) : taban + 1;

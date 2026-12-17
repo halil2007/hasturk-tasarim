@@ -700,7 +700,7 @@ IND_HTML = ('<div class="indKutu" style="margin:10px 0;padding:12px 0;border-top
 IND_JS = """
 <script>/* INDIRIM_ODEME */
 window.IND={kupon:null,puan:0,puanAcik:false};
-window.teIndHesap=function(top){var I=window.IND,k=I.kupon?(I.kupon.min&&top<I.kupon.min?0:I.kupon.kargo?(typeof ESIK!=='undefined'&&top<ESIK?KARGO:0):(I.kupon.tutar?Math.min(I.kupon.tutar,top):Math.round(top*I.kupon.oran)/100)):0,p=I.puanAcik&&I.puan?Math.min(I.puan,Math.max(0,top-k)):0;k=Math.round(k*100)/100;p=Math.round(p*100)/100;
+window.teIndHesap=function(top){var I=window.IND,k=I.kupon?(I.kupon.min&&top<I.kupon.min?0:I.kupon.kargo?(!window.teKgSor&&window.teKgVar?KARGO:0):(I.kupon.tutar?Math.min(I.kupon.tutar,top):Math.round(top*I.kupon.oran)/100)):0,p=I.puanAcik&&I.puan?Math.min(I.puan,Math.max(0,top-k)):0;k=Math.round(k*100)/100;p=Math.round(p*100)/100;
  var fy=function(n){return '−'+n.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})};var a=document.getElementById('indK'),b=document.getElementById('indP');
  if(a){a.style.display=k?'':'none';var x=a.querySelector('.oKupon');if(x)x.textContent=fy(k)}if(b){b.style.display=p?'':'none';var y=b.querySelector('.oPuan');if(y)y.textContent=fy(p)}return k+p};
 (function(){var $i=function(i){return document.getElementById(i)};var ep=function(){var e=document.querySelector('[name=eposta]');return e?(e.value||'').trim():''};
@@ -721,6 +721,16 @@ def indirim_odeme(h, f):
     # aksi halde ödeme sayfası indirimsiz toplamı gösterir (sepetle ödeme sayfası farklı rakam gösterme hatası, 17 Aralık 2026).
     h, n = re.subn(r"(function tutar\(\) \{\s*const top = ara\(\), k = [^\n;]*?), g = top \+ k;", r"\1, g = Math.max(0, Math.round((top + k - (window.teIndHesap ? teIndHesap(top) : 0)) * 100) / 100);", h, count=1)
     if n != 1: raise SystemExit('indirim_odeme: ödeme sayfasındaki toplam satırı bulunamadı (tutar)')
+    # Ücretsiz kargo eşiği indirimli tutara göre (kullanıcı isteği, 17 Aralık 2026; sunucu: siparis-api.js): önce kargo dışı indirimler
+    # (teKgSor=1 iken kargo karşılığı indirimler 0 döner) hesaplanır, kalan ödenecek ürün tutarı eşiğin altındaysa kargo alınır (teKgVar).
+    KG = "const top = ara(), dj = !!(window.teDijTam && window.teDijTam()); window.teKgSor = 1; const d0 = window.teIndHesap ? teIndHesap(top) : 0; window.teKgSor = 0; window.teKgD0 = d0; window.teKgVar = !dj && Math.round((top - d0) * 100) / 100 < ESIK; const k = window.teKgVar ? KARGO : 0, g ="
+    h, n = re.subn(r"const top = ara\(\), k = \(window\.teDijTam && window\.teDijTam\(\)\) \? 0 : \(top < ESIK \? KARGO : 0\), g =", lambda m: KG, h, count=1)
+    if n != 1: raise SystemExit('indirim_odeme: kargo satırı bulunamadı (tutar)')
+    for a, b in (("kargoHtml(top);", "kargoHtml(Math.round((top - d0) * 100) / 100);"),
+                 ("(ara() >= ESIK ? 'Ücretsiz' : para(KARGO))", "(!window.teKgVar ? 'Ücretsiz' : para(KARGO))"),
+                 ("kgA = (window.teDijTam && window.teDijTam()) ? 0 : (topA < ESIK ? KARGO : 0)", "kgA = window.teKgVar ? KARGO : 0")):
+        if h.count(a) != 1: raise SystemExit('indirim_odeme: kargo gösterimi bulunamadı: ' + a)
+        h = h.replace(a, b)
     h = h.replace("no = String(d.no);", "no = String(d.no); window.__odT = d.odeme_anahtari || '';", 1)
     h = h.replace("  const veri = { sid:", "  const veri = { kupon: (window.IND && IND.kupon && IND.kupon.kod) || '', puan_kullan: !!(window.IND && IND.puanAcik), sid:", 1)
     return h.replace('</body>', IND_JS + '</body>', 1)
@@ -972,7 +982,7 @@ KAMPANYA_JS = """
   var esk=null;
   document.addEventListener('DOMContentLoaded',function(){
     if(typeof tutar!=='function')return;esk=tutar;
-    var eskiH=window.teIndHesap;window.teIndHesap=function(top){var d=eskiH?eskiH(top):0,kg=KMP.kargo&&typeof ESIK!=='undefined'&&top<ESIK?KARGO:0;return d+(+KMP.indirim||0)+kg};
+    var eskiH=window.teIndHesap;window.teIndHesap=function(top){var d=eskiH?eskiH(top):0,kg=KMP.kargo&&!window.teKgSor&&window.teKgVar?KARGO:0;return d+(+KMP.indirim||0)+kg};
     tutar=function(){esk();if(KMP.kargo){document.querySelectorAll('.oKargo,.kgF').forEach(function(el){el.innerHTML='<span class="free">Ücretsiz</span>'})}sor()};
     esk=(function(f){return function(){f();if(KMP.kargo)document.querySelectorAll('.oKargo,.kgF').forEach(function(el){el.innerHTML='<span class="free">Ücretsiz</span>'})}})(esk);
     document.addEventListener('change',function(e){if(e.target&&e.target.name==='eposta')sor()});

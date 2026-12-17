@@ -48,14 +48,14 @@ export async function kuponDogrula(env, kod, eposta, ara) {
 
 // Sipariş kaydında: indirim ve puan hesaplanır (fiyatlar sunucuda). Dönen değerler siparişe yazılır.
 export async function indirimHesapla(env, { kupon, puanKullan, eposta, uye, ara }) {
-  const a = await sadakatAyar(env); let indirim = 0, kuponKod = null, puan = 0, hata = null;
-  if (kupon) { const d = await kuponDogrula(env, kupon, eposta, ara); if (d.hata) hata = d.hata; else { kuponKod = d.kupon.kod; indirim = indirimTutari(d.kupon, ara); } }
+  const a = await sadakatAyar(env); let indirim = 0, kuponKod = null, puan = 0, hata = null, kargoKupon = false;
+  if (kupon) { const d = await kuponDogrula(env, kupon, eposta, ara); if (d.hata) hata = d.hata; else { kuponKod = d.kupon.kod; kargoKupon = !!(d.kupon.genel && d.kupon.tip === 'kargo'); indirim = kargoKupon ? 0 : indirimTutari(d.kupon, ara); } } // kargo kuponu: siparis-api kargoyu kaldırır
   if (puanKullan && a.aktif) {
     if (!uye) hata = hata || 'Mağaza puanını kullanmak için giriş yapın.';
     else if (uye.dogrulandi === false) hata = hata || 'Mağaza puanını kullanmak için önce e-posta adresinizi doğrulayın (üyelik e-postanızdaki bağlantı).';
     else { const c = await cuzdan(env, uye.eposta); puan = yuv(Math.min(c.bakiye, Math.max(0, ara - indirim))); }
   }
-  return { indirim, kuponKod, puan, hata };
+  return { indirim, kuponKod, puan, hata, kargoKupon };
 }
 // Sipariş KAYDEDİLMEDEN önce: puan düşülür ve kupon kullanıldı işaretlenir; olmazsa sipariş reddedilir (çift harcamaya karşı)
 export async function indirimAyir(env, o, uyeEposta) {
