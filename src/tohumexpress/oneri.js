@@ -93,7 +93,7 @@ export function oneriMotoru(D) {
       else if (/kenar çiti|ayırıcı|ayracı/.test(a)) t = 'alet-ayirici';
       else if (/karıştırma kabı/.test(a)) t = 'alet-kap';
       else t = 'alet-toprak';
-    } else if (k === 'bitki') t = /\byapay\b/.test(a) || ['Yapay Ağaçlar ve Bitkiler', 'Yapay Çiçekler ve Buketler', 'Yapay Yılbaşı Ağaçları'].some((x) => altVar(s, x)) ? 'bitki-yapay' : altVar(s, 'Kaktüs ve Sukulentler') || /kaktüs|sukulent/.test(a) ? 'bitki-kaktus' : /orkide/.test(a) ? 'bitki-orkide' : 'bitki';
+    } else if (k === 'bitki') t = (/\byapay\b/.test(a) && !/yapay çiçekli/.test(a)) || ['Yapay Ağaçlar ve Bitkiler', 'Yapay Çiçekler ve Buketler', 'Yapay Yılbaşı Ağaçları'].some((x) => altVar(s, x)) ? 'bitki-yapay' : altVar(s, 'Kaktüs ve Sukulentler') || /kaktüs|sukulent/.test(a) ? 'bitki-kaktus' : /orkide/.test(a) ? 'bitki-orkide' : 'bitki';
     else if (k === 'yatak') t = /kat ilavesi|tekerlek seti/.test(a) ? 'kule-ek' : /kule/.test(a) ? 'kule' : /destek ünitesi|uzatma seti/.test(a) ? 'yatak-ek' : 'yatak';
     else if (k === 'saksi') t = /viyol|fide yetiştirme fanusu/.test(a) ? 'viyol' : /hidroponik/.test(a) ? 'hidroponik' : /dikim seti/.test(a) ? 'alet-kaktus'
       : /askısı/.test(a) || altVar(s, 'Saksı Aksesuarları') ? 'saksi-aksesuar' : altVar(s, 'Vazolar') || /kesme çiçek vazosu|\svazo$/.test(a) ? 'vazo'
@@ -167,6 +167,46 @@ export function oneriMotoru(D) {
   const genelBesin = (s) => T(s, 'besin').filter((x) => /genel|tüm bitki/.test(ad(x)));
   const SAKSI = ['saksi', 'saksi-balkon', 'saksi-bahce']; // genel amaçlı saksılar (orkide/kaktüs/sera saksısı ayrı)
   const sulama = (s) => T(s, 'sulama-kap', 'sulama-aparat').filter((x) => x !== s);
+  // ---- Canlı bitkiler (bitkim): türe özel toprak, bitki grubuna göre besin, boya göre dekoratif saksı ----
+  // Türe özel toprak: bitkinin adındaki tür adı ↔ toprağın adındaki tür adı (ilk eşleşen); yoksa iç mekân / çiçekli / dış mekân genel toprağı
+  const BTOP = [[/atatürk çiçeği|ponsetya|poinsettia/, 'hg-ataturk-cicegi-topragi'], [/zeytin/, 'hg-zeytin-agaci-topragi'], [/bonsai|ginseng|ligustrum/, 'hg-bonsai-saksi-topragi'],
+    [/limon/, 'limon-agaci-topragi-ozel-organik-karisim'], [/areka|dypsis/, 'areka-palmiyesi-topragi'], [/monstera|deve taban|philodendron|rhaphidophora/, 'hg-monstera-deve-tabani-topragi'],
+    [/patos|pothos|epipremnum|scindapsus|syngonium|ok başı|sarmaşı|hedera/, 'hg-salon-sarmasigi-topragi'], [/pilea|çin para/, 'hg-cin-para-cicegi-pilea-saksi-topragi'],
+    [/paşa kılıcı|sansevieria/, 'pasa-kilici-sansevieria-topragi'], [/kauçuk|elastica|lyrata/, 'kaucuk-agaci-topragi'], [/benjamin|ağlayan incir|ficus/, 'hg-benjamin-saksi-topragi'],
+    [/dua çiçeği|kalatya|calathea/, 'hg-dua-cicegi-saksi-topragi'], [/starliçe|strelitzia|cennet kuşu/, 'hg-starlice-cennet-kusu-topragi'], [/fil kulağı|alocasia/, 'hg-fil-kulagi-topragi'],
+    [/dracaena|dracena|draçena|dragon|kordilin|cordyline/, 'hg-ejder-agaci-topragi'], [/fil ayağı|nolina|beaucarnea/, 'kaktus-ve-sukulent-topragi'], [/yuka|yucca/, 'yuka-yucca-topragi-ozel-karisim'],
+    [/aloe/, 'hg-aloe-vera-topragi'], [/barış çiçeği|spatifilyum|spathiphyllum/, 'baris-cicegi-spathiphyllum-topragi'], [/difenbahya|dieffenbachia/, 'hg-difenbahya-saksi-topragi'],
+    [/para ağacı|pachira/, 'hg-para-agaci-saksi-topragi'], [/şeflera|schefflera/, 'hg-seflera-schefflera-topragi'], [/antoryum|anthurium/, 'hg-antoryum-cicegi-topragi'],
+    [/zamia|zamioculcas/, 'hg-zamia-saksi-topragi'], [/\bgül\b/, 'hg-gul-topragi-gullere-ozel-toprak-karisimi'], [/açelya|azalea|funda|calluna/, 'yaban-mersini-ve-ortanca-topragi'],
+    [/lilyum|zambak|gala çiçeği|zantedeschia/, 'hg-soganli-ve-yumrulu-bitkiler-topragi'], [/orkide|phalaenopsis|cymbidium/, 'gartengold-orkide-topragi'],
+    [/kaktüs|sukulent|crassula|echeveria|eçeverya|euphorbia|sedum|senecio|tesbih|ceropegia|kalp kalbe|opuntia|cereus|rhipsalis|kalanşo|kalanchoe|dikenler tacı/, 'kaktus-ve-sukulent-topragi'],
+    [/picea|çam ağacı|şimşir|buxus|mersin/, TP.GST]];
+  const CICEKLI = /antoryum|anthurium|barış çiçeği|spatifilyum|guzman|vriesea|alev kılıcı|aechmea|eşmeya|begony|sıklamen|cyclamen|kalanşo|kalanchoe|medine gülü|atatürk çiçeği|açelya|funda|lilyum|gala çiçeği|kasımpatı|\bgül\b|yasemin|ruj çiçeği|hoya|yılbaşı çiçeği|ateş kirazı|dikenler tacı|turuncu çiçek/;
+  const PARLAK = /kauçuk|ficus|benjamin|ağlayan incir|monstera|deve taban|philodendron|zamia|şeflera|antoryum|anthurium|difenbahya|herdemyeşil|aglaonema|kroton|para ağacı|dracaena|dracena|draçena|dragon|kordilin|salon yaprağı|patos|pothos|syngonium|fil kulağı|alocasia|areka|kentia|palmiye|yuka|starliçe/;
+  const canli = (s) => katOf(s) === 'bitki' && tur(s) !== 'bitki-yapay';
+  const havaBitkisi = (s) => /hava bitkisi|tillandsia|şans bambusu|bamboo/.test(ad(s)); // toprak önerilmez (hava bitkisi; suda tutulabilen şans bambusu aranjmanı)
+  const hediye = (s) => /hediye|mum seti|kokulu mum|kutulu|dekor seti|kış dekoru/.test(ad(s));
+  const bitkiToprak = (s) => { if (!canli(s) || havaBitkisi(s) || hediye(s)) return ''; const a = ad(s), r = BTOP.find((x) => x[0].test(a)); if (r) return r[1];
+    return altVar(s, 'Dış Mekân Bitkileri') && !altVar(s, 'İç Mekân Bitkileri') ? TP.GST : bGrup(s) === 'cicekli' ? TP.CIC : 'salon-bitkilerine-ozel-toprak-karisimi'; };
+  const bGrup = (s) => { const t = tur(s), a = ad(s); if (t === 'bitki-orkide') return 'orkide'; if (t === 'bitki-kaktus' || bitkiToprak0(s) === 'kaktus-ve-sukulent-topragi') return 'kaktus';
+    return CICEKLI.test(a) || (altVar(s, 'Çiçekli Bitkiler') && !altVar(s, 'Yeşil Yapraklı Bitkiler')) ? 'cicekli' : 'yaprak'; };
+  const bitkiToprak0 = (s) => { const r = BTOP.find((x) => x[0].test(ad(s))); return r ? r[1] : ''; };
+  // Boy: addaki ilk "40-50 cm" aralığının üst değeri; yoksa alt kategori (Büyük/Orta/Küçük) ya da XL/XXL
+  const boy = (s) => { const m = ad(s).match(/(\d{2,3})(?:\s*[-–]\s*(\d{2,3}))?\s*cm/); if (m) { const h = +(m[2] || m[1]); return h >= 75 ? 'b' : h >= 40 ? 'o' : 'k'; }
+    return altVar(s, 'Büyük Bitkiler (75 cm ve üzeri)') || /\bxx?l\b/.test(ad(s)) ? 'b' : altVar(s, 'Küçük Bitkiler (15-40 cm)') || altVar(s, 'Mini Bitkiler (0-15 cm)') ? 'k' : 'o'; };
+  const SAKSI_B = /palmiye|luna|vega|sahra|kumsal|lilyum vazo|villa bahçe|lale bahçe|kuple/, SAKSI_O = /küre|atlas|istanbul|hasır|hisar|villa kare|kemer bahçe/;
+  const saksiBoy = (x) => (SAKSI_B.test(ad(x)) ? 'b' : SAKSI_O.test(ad(x)) ? 'o' : 'k');
+  const dekorSaksi = (s, b) => T(s, 'saksi', 'saksi-bahce').filter((x) => !/vakum|\bset\b|\d'l[ıiuü] set/.test(ad(x)) && saksiBoy(x) === b);
+  // Bitki kendi dekoratif saksısıyla geliyorsa (Seramik Saksılı, Askılı, set, hediye kutusu) saksı önerilmez
+  const saksiVar = (s) => /saksılı|saksıda|askılı|\bset\b|seti\b|\d'l[ıiuü]|paket|hediye|kutulu/.test(ad(s));
+  // Meyve ağacı, zeytin ve dış mekân bitkisine (toprağı salon/çiçek toprağı değil) genel bitki besini; hava bitkisine de genel besin
+  const DIS_TOPRAK = new Set(['hg-zeytin-agaci-topragi', 'limon-agaci-topragi-ozel-organik-karisim', 'hg-gul-topragi-gullere-ozel-toprak-karisimi', TP.GST]);
+  const bitkiBesin = (s) => { const g = bGrup(s); if (havaBitkisi(s) || DIS_TOPRAK.has(bitkiToprak(s))) return genelBesin(s); return [...besinGrup(s, g === 'cicekli' ? 'cicekli' : g), ...genelBesin(s)]; };
+  // Ters yön: bu toprağa / besine / saksıya uyan, satışta olan canlı bitkiler (tedarikçinin çok satan sırasıyla, ek.pop)
+  const BITKILER = () => HAV._bitki || (HAV._bitki = TUM.filter((x) => canli(x) && satilir(x) && !hediye(x)));
+  const topragaUygun = (s) => sirala(BITKILER().filter((x) => bitkiToprak(x) === s), s);
+  const besineUygun = (s) => { const g = bitkiGrup(s, 1); return g ? sirala(BITKILER().filter((x) => bGrup(x) === g && !havaBitkisi(x)), s) : []; };
+  const saksiyaUygun = (s) => { const b = saksiBoy(s); return sirala(BITKILER().filter((x) => !saksiVar(x) && !havaBitkisi(x) && boy(x) === b && tur(x) !== 'bitki-orkide'), s); };
 
   // ---- Kurallar: tür → [başlık, alt başlık, [[gerekçe, aday listesi, en çok], …]] ----
   const KURAL = {
@@ -192,6 +232,7 @@ export function oneriMotoru(D) {
     'toprak-aroma': (s) => ['Bu toprakla yetiştirebileceğiniz aromatikler', 'Aromatik fide ve tohumlar', [['Dikmek için', aromaFide(s), 4], ['Ekim için', tohum(s, 'aroma'), 3], ['Beslemek için', P('SSG'), 1], ['Saksı', T(s, 'saksi-balkon'), 1]]],
     'toprak-cim': (s) => ['Bu toprakla örteceğiniz çim tohumları', 'Çim ve yonca tohumları', [['Ekim için', tohum(s, 'cim'), 4], ['Toprak düzenleyici', P('LEO'), 1], ['Beslemek için', P('KSG'), 1]]],
     'toprak-ozel': (s) => { const g = bitkiGrup(s, 2); if (s === TP.CIC || s === TP.CICO) return ['Bu toprağa dikebileceğiniz çiçekler', 'Çiçek fideleri, gübre ve drenaj', [['Dikmek için', fideler(s, /Çiçek/), 4], ['Beslemek için', P('SSG'), 1], ['Saksı', T(s, 'saksi-balkon'), 1], ['Saksı dibine drenaj', P('KIL'), 1]]];
+      const bk = topragaUygun(s); if (bk.length) return ['Bu toprakla yetiştirilen bitkiler', 'Bitkiler, bitkiye özel besin ve drenaj', [['Bu toprağa uygun bitki', bk, 3], ['Bitkiye özel besin', g ? besinGrup(s, g) : bitkiBesin(bk[0]), 2], ['Beslemek için', P('SSG'), 1], ['Saksı dibine drenaj', g === 'orkide' ? [] : P('KIL'), 1]]];
       return ['Bu toprakla kullanılan besin ve gübreler', 'Bitkiye özel besin, solucan gübresi ve drenaj', [['Bitkiye özel besin', g ? besinGrup(s, g) : [], 2], ['Beslemek için', P('SSG', 'KSG'), 2], ['Saksı', g === 'orkide' ? T(s, 'saksi-orkide') : g === 'kaktus' ? T(s, 'saksi-kaktus') : [], 1], ['Saksı dibine drenaj', P('KIL'), 1]]]; },
     'toprak-genel': (s) => ['Bu toprakla kullanılanlar', 'Bitki besini, solucan gübresi, drenaj ve saksı', [['Beslemek için', [...P('SSG'), ...besinGrup(s, '')], 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Saksı', T(s, 'saksi', 'saksi-bahce'), 1], ['Karışım için', P('PER'), 1]]],
     'katki-perlit': (s) => ['Karışıma eklenecekler', 'Kendi fide ve saksı toprağınızı hazırlamak için', [['Karışım için', [...P('COC', 'VER', 'POT'), ...T(s, 'katki-torf')], 3], ['Karıştırmak için', T(s, 'alet-kap'), 1], ['Ekim için', P('PF'), 1]]],
@@ -201,19 +242,26 @@ export function oneriMotoru(D) {
     'katki-drenaj': (s) => ['Saksı ve yatakta birlikte kullanılanlar', 'Drenaj katmanının üstüne toprak', [['Saksı toprağı', P('GST', 'ARO'), 2], ['Karışım için', P('PER'), 1], ['Beslemek için', P('SSG'), 1], ['Saksı', T(s, ...SAKSI), 1]]],
     'gubre-solucan': (s) => { const sivi = /sıvı/.test(ad(s)); return ['Gübreyle birlikte', 'Sebze toprakları ve dikime hazır fideler', [['Dikim toprağı', P('BV', 'SST'), 2], ['Dikmek için', sebzeFide(s), 3], [sivi ? 'Toprağa karıştırmak için' : 'Sulama suyuyla vermek için', P(sivi ? 'KSG' : 'SSG'), 1], ['Toprak düzenleyici', P('LEO'), 1]]]; },
     'gubre-duzenleyici': (s) => { const leo = /leonardit/.test(ad(s)); return ['Toprak düzenleyiciyle birlikte', 'Bahçe, çim ve saksı toprağı için', [...(leo ? [['Çim ekimi için', [...P('CK'), ...tohum(s, 'cim').slice(0, 2)], 2]] : []), ['Dikim toprağı', P('BV', 'SST'), 1], ['Beslemek için', P('KSG', 'SSG'), 2]]]; },
-    'besin': (s) => { const g = bitkiGrup(s, 1); return ['Bu besinin uygun olduğu bitkiler için toprak', '', [['Bu bitkiler için toprak', g ? toprakGrup(s, g) : P('GST'), 3], ['Saksı', g === 'orkide' ? T(s, 'saksi-orkide') : g === 'kaktus' ? T(s, 'saksi-kaktus') : [], 1], ['Bakım için', g ? T(s, 'bakim').filter((x) => /yaprak|parlatıcı/.test(ad(x)) === (g === 'yaprak')) : [], 1], ['Beslemek için', P('SSG'), 1]]]; },
+    'besin': (s) => { const g = bitkiGrup(s, 1); return ['Bu besinin uygun olduğu bitkiler için toprak', '', [['Bu bitkiler için toprak', g ? toprakGrup(s, g) : P('GST'), 3], ['Saksı', g === 'orkide' ? T(s, 'saksi-orkide') : g === 'kaktus' ? T(s, 'saksi-kaktus') : [], 1], ['Bakım için', g ? T(s, 'bakim').filter((x) => /yaprak|parlatıcı/.test(ad(x)) === (g === 'yaprak')) : [], 1], ['Beslemek için', P('SSG'), 1], ['Bu besine uygun bitki', besineUygun(s), 2]]]; },
     'bakim': (s) => ['Bitki bakımı için', 'Besin ve diğer bakım ürünleri', [['Bakım için', T(s, 'bakim').filter((x) => !ayniAile(x, s)), 2], ['Beslemek için', [...T(s, 'besin').filter((x) => /genel|tüm bitki/.test(ad(x))), ...P('SSG')], 2]]],
-    'bitki': (s) => ['Bitkinizin bakımı için', 'Saksı değişimi, besleme ve yaprak bakımı', [['Saksı değişimi için toprak', P('GST'), 1], ['Beslemek için', [...genelBesin(s), ...T(s, 'besin')], 2], ['Yaprak bakımı', T(s, 'bakim').filter((x) => /yaprak|parlatıcı/.test(ad(x))), 1], ['Büyüdüğünde geçeceği saksı', T(s, 'saksi'), 1], ['Sulamak için', T(s, 'sulama-kap'), 1]]],
-    'bitki-kaktus': (s) => ['Kaktüs ve sukulent bakımı için', 'Toprak, besin ve saksı', [['Kaktüs toprağı', toprakGrup(s, 'kaktus'), 1], ['Bitkiye özel besin', besinGrup(s, 'kaktus'), 1], ['Saksı', T(s, 'saksi-kaktus'), 1], ['Saksı dibine drenaj', P('KIL'), 1]]],
-    'bitki-orkide': (s) => ['Orkide bakımı için', 'Orkide toprağı, besini ve saksısı', [['Orkide toprağı', toprakGrup(s, 'orkide'), 1], ['Bitkiye özel besin', besinGrup(s, 'orkide'), 1], ['Saksı', T(s, 'saksi-orkide'), 1]]],
-    'saksi': (s) => ['Saksıyı doldurmak için', 'Saksı toprağı, drenaj ve gübre', [['Saksı toprağı', P('GST', 'CIC', 'ARO'), 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Beslemek için', [...P('SSG'), ...genelBesin(s)], 1], ['Sulamak için', sulama(s), 1]]],
+    'bitki': (s) => { if (hediye(s)) return ['Bitkinizin bakımı için', 'Besin ve yaprak bakımı', [['Bitkiye uygun besin', bitkiBesin(s), 1], ['Yaprak bakımı', PARLAK.test(ad(s)) ? T(s, 'bakim').filter((x) => /parlatıcı/.test(ad(x))) : [], 1], ['Bitki bakımı', T(s, 'bakim').filter((x) => /unlu bit/.test(ad(x))), 1]]];
+      if (havaBitkisi(s)) return ['Bitkinizin bakımı için', 'Besin', [['Bitkiye uygun besin', bitkiBesin(s), 1]]];
+      const sk = saksiVar(s) ? [] : dekorSaksi(s, boy(s));
+      return ['Bitkinizin bakımı için', 'Türüne uygun toprak, besin' + (sk.length ? ' ve saksı' : ' ve bakım'), [['Saksı değişimi için toprak', [bitkiToprak(s)], 1], ['Bitkiye uygun besin', bitkiBesin(s), 1], ['Dekoratif saksı', sk, 1],
+        ['Yaprak bakımı', PARLAK.test(ad(s)) ? T(s, 'bakim').filter((x) => /parlatıcı/.test(ad(x))) : [], 1], ['Saksı dibine drenaj', P('KIL'), 1], ['Bitki bakımı', T(s, 'bakim').filter((x) => /unlu bit/.test(ad(x))), 1], ['Sulamak için', T(s, 'sulama-kap'), 1]]]; },
+    'bitki-kaktus': (s) => { const b = boy(s), sk = saksiVar(s) ? [] : b === 'k' ? T(s, 'saksi-kaktus') : dekorSaksi(s, b);
+      return ['Kaktüs ve sukulent bakımı için', 'Süzek toprak, besin ve drenaj', [['Kaktüs toprağı', [bitkiToprak(s) || 'kaktus-ve-sukulent-topragi', ...toprakGrup(s, 'kaktus')], 1], ['Bitkiye özel besin', besinGrup(s, 'kaktus'), 1], ['Saksı', sk, 1], ['Saksı dibine drenaj', P('KIL'), 1], ['Bitki bakımı', T(s, 'bakim').filter((x) => /unlu bit/.test(ad(x))), 1]]]; },
+    'bitki-orkide': (s) => ['Orkide bakımı için', 'Orkide toprağı, besini ve saksısı', [['Orkide toprağı', toprakGrup(s, 'orkide'), 1], ['Bitkiye özel besin', besinGrup(s, 'orkide'), 1], ['Saksı', saksiVar(s) ? [] : T(s, 'saksi-orkide'), 1], ['Yaprak bakımı', T(s, 'bakim').filter((x) => /yaprak bakım/.test(ad(x))), 1]]],
+    'bitki-yapay': (s) => { const a = ad(s); if (/çam ağacı|elf|ren geyiği/.test(a) && !/buket/.test(a)) return ['', '', []];
+      return /buket|dal\b|dalı|aranjman|kasımpatı|gül/.test(a) && !/ağacı|ağaç/.test(a) ? ['Yapay çiçek için', 'Vazo', [['Vazo', T(s, 'vazo'), 2]]] : ['Yapay bitki için', 'Dekoratif saksı', [['Dekoratif saksı', dekorSaksi(s, boy(s)), 2]]]; },
+    'saksi': (s) => ['Saksıyı doldurmak için', 'Saksı toprağı, drenaj ve gübre', [['Saksı toprağı', P('GST', 'CIC', 'ARO'), 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Beslemek için', [...P('SSG'), ...genelBesin(s)], 1], ['Dikebileceğiniz bitki', /vakum|\bset\b|\d'l[ıiuü] set/.test(ad(s)) ? [] : saksiyaUygun(s), 2], ['Sulamak için', sulama(s), 1]]],
     'saksi-balkon': (s) => ['Balkon saksısını doldurmak ve dikmek için', 'Çiçek toprağı, çiçek fideleri ve gübre', [['Saksıyı asmak için', /istanbul balkon/.test(ad(s)) ? T(s, 'saksi-aksesuar') : [], 1], ['Çiçek toprağı', P('CICO', 'CIC'), 1], ['Dikmek için', fideler(s, /Çiçek/), 3], ['Beslemek için', P('SSG'), 1], ['Sulamak için', sulama(s), 1]]],
-    'saksi-bahce': (s) => ['Büyük saksıyı doldurmak için', 'Saksı toprağı, drenaj ve gübre', [['Saksı toprağı', P('GST', 'BV'), 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Beslemek için', P('KSG'), 1], ['Sulamak için', T(s, 'sulama-kap'), 1]]],
+    'saksi-bahce': (s) => ['Büyük saksıyı doldurmak için', 'Saksı toprağı, drenaj ve gübre', [['Saksı toprağı', P('GST', 'BV'), 2], ['Saksı dibine drenaj', P('KIL'), 1], ['Beslemek için', P('KSG'), 1], ['Dikebileceğiniz bitki', saksiyaUygun(s), 2], ['Sulamak için', T(s, 'sulama-kap'), 1]]],
     'saksi-sera': (s) => ['Sera saksısını doldurmak ve dikmek için', 'Sebze toprağı, dikime hazır fideler ve gübre', [['Doldurmak için', P('BV', 'SST'), 2], ['Dikmek için', sebzeFide(s), 3], ['Beslemek için', P('KSG', 'SSG'), 1], ['Taban drenajı', P('KIL'), 1]]],
-    'saksi-orkide': (s) => ['Orkide için toprak ve besin', 'Orkide saksısıyla birlikte kullanılanlar', [['Orkide toprağı', toprakGrup(s, 'orkide'), 1], ['Bitkiye özel besin', besinGrup(s, 'orkide'), 1], ['Bakım için', T(s, 'bakim').filter((x) => /yaprak|parlatıcı/.test(ad(x))), 1]]],
-    'saksi-kaktus': (s) => ['Kaktüs ve sukulent dikimi için', 'Toprak, besin ve drenaj', [['Kaktüs toprağı', toprakGrup(s, 'kaktus'), 1], ['Bitkiye özel besin', besinGrup(s, 'kaktus'), 1], ['Dikim için', T(s, 'alet-kaktus'), 1], ['Saksı dibine drenaj', P('KIL'), 1]]],
+    'saksi-orkide': (s) => ['Orkide için toprak ve besin', 'Orkide saksısıyla birlikte kullanılanlar', [['Orkide toprağı', toprakGrup(s, 'orkide'), 1], ['Bitkiye özel besin', besinGrup(s, 'orkide'), 1], ['Dikebileceğiniz orkide', sirala(BITKILER().filter((x) => tur(x) === 'bitki-orkide' && !saksiVar(x)), s), 1], ['Bakım için', T(s, 'bakim').filter((x) => /yaprak|parlatıcı/.test(ad(x))), 1]]],
+    'saksi-kaktus': (s) => ['Kaktüs ve sukulent dikimi için', 'Toprak, besin ve drenaj', [['Kaktüs toprağı', toprakGrup(s, 'kaktus'), 1], ['Bitkiye özel besin', besinGrup(s, 'kaktus'), 1], ['Dikebileceğiniz bitki', sirala(BITKILER().filter((x) => bGrup(x) === 'kaktus' && boy(x) === 'k' && !saksiVar(x)), s), 1], ['Dikim için', T(s, 'alet-kaktus'), 1], ['Saksı dibine drenaj', P('KIL'), 1]]],
     'saksi-aksesuar': (s) => ['Askıyla kullanılan saksı', 'Balkon korkuluğuna asılan saksı ve dikim için', [['Askıyla kullanılır', T(s, 'saksi-balkon').filter((x) => /istanbul balkon/.test(ad(x))), 1], ['Çiçek toprağı', P('CICO', 'CIC'), 1], ['Dikmek için', fideler(s, /Çiçek/), 2]]],
-    'vazo': (s) => ['Kesme çiçek için', 'Diğer vazolar ve kesme çiçek tohumları', [['Diğer vazo', T(s, 'vazo').filter((x) => x !== s), 2], ['Kesme çiçek yetiştirmek için', tohum(s, 'cicek'), 2]]],
+    'vazo': (s) => ['Kesme çiçek için', 'Diğer vazolar ve kesme çiçek tohumları', [['Diğer vazo', T(s, 'vazo').filter((x) => x !== s), 2], ['Vazoya yapay çiçek', sirala(TUM.filter((x) => tur(x) === 'bitki-yapay' && satilir(x) && !hediye(x) && /buket|dalı|aranjman/.test(ad(x)) && !/ağacı|ağaç/.test(ad(x))), s), 2], ['Kesme çiçek yetiştirmek için', tohum(s, 'cicek'), 2]]],
     'hidroponik': (s) => ['Sette yetiştirebileceğiniz bitkiler', 'Aromatik ve yeşillik tohumları', [['Ekim için', tohum(s, 'aroma'), 3], ['Yeşillik için', [...tohum(s, 'dogrudan'), ...tohum(s, 'fideli')].filter((x) => /marul|roka|tere|ıspanak|semizotu/.test(ad(x))), 2]]],
     'sulama-kap': (s) => ['Sulamayla birlikte', 'Sulama suyuyla verilen gübre ve sulanan saksılar', [['Sulama suyuyla vermek için', P('SSG'), 1], ['Bitki besini', genelBesin(s), 1], ['Sulanacak saksılar', T(s, ...SAKSI), 2]]],
     'sulama-aparat': (s) => ['Sulama aparatıyla birlikte', 'Aparatın takıldığı saksılar ve gübre', [['Aparatla sulanır', T(s, 'saksi', 'saksi-balkon'), 2], ['Sulama suyuyla vermek için', P('SSG'), 1], ['Sulamak için', sulama(s), 1]]],

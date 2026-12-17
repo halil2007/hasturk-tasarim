@@ -46,6 +46,10 @@ export function ekVeri(URUN, PR) {
     if (it.h) pop[it.s] = Math.round(it.h);
   }
   for (const s of (HT.trend && HT.trend.best) || []) if (URUN[s]) pop[s] = (pop[s] || 0) + 25;
+  // Canlı bitkiler: tedarikçinin çok satan sırası (veri/tohumexpress/bitki-sira.json); ilk sıradaki en yüksek puan
+  const BS = oku('veri/tohumexpress/bitki-sira.json', { sira: [] }).sira || [];
+  // (yalnız tedarikçinin listelerinde görünen ilk 186 ürün; geri kalanı listede yok, sayfaya gömülen veriyi büyütmesin)
+  BS.slice(0, 186).forEach((s, i) => { if (URUN[s]) pop[s] = (pop[s] || 0) + Math.max(1, Math.round((200 - i) / 4)); });
   return { z, p, bx, pop };
 }
 
