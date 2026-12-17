@@ -1,16 +1,20 @@
-// Canlı bitki tedarikçi takibi (yalnız rapor, katalogda hiçbir şeyi değiştirmez; kullanıcı isteği, 17 Aralık 2026):
+// Canlı bitki tedarikçi takibi (kullanıcı isteği, 17 Aralık 2026; otomatik güncelleme aynı gün eklendi):
 // Bitkiler kategorisindeki (canlı ve yapay) ürünlerin tedarikçi sayfalarını (bitkim.com, ikas mağazası) günde bir tur okur ve
 // bir önceki turla karşılaştırır:
 //   - Fiyatı değişenler (tedarikçinin müşteriye satış fiyatı; indirimli fiyat varsa o) ve bizim fiyatın hedefe (× 1,20) uymadığı seçenekler
 //   - Satışa kapananlar (stoğu biten, sayfası ya da seçeneği kalkan) ve yeniden açılanlar
 //   - Bizdeki stokla çelişenler (bizde satışta ama tedarikçide tükenmiş; tedarikçide stokta ama bizde 0)
 //   - Tedarikçinin ürün site haritasında yeni görünen sayfalar
-// Tur bitince fark varsa bildirim adresine "bitkim_degisim" e-postası gider; son rapor KV'de (RAPOR).
+// Tur bitince (ve okuma güvenliyse) bizdeki fiyat tedarikçi fiyatı × 1,20'ye, stok tedarikçinin seçenek stoğuna eşitlenir
+// (ayar bitkim_otomatik, varsayılan açık). Stok "bitkim" deposuna sayım olarak yazılır, katalog toplamı depodan eşitlenir.
+// Fiyat 3 katından fazla ya da üçte birinden aza değişecekse uygulanmaz, "onay" listesine düşer (okuma hatasına karşı).
+// Fark varsa bildirim adresine "bitkim_degisim" e-postası gider (uygulananlar dahil); son rapor KV'de (RAPOR).
 // Eşleşme: katalog kaydındaki `kaynak` (sayfa adresi) ve seçenek stok kodu (BK + tedarikçi seçenek kimliğinin ilk 10 hanesi).
 // Stok ve fiyat sayfadaki ikas ürün verisinden (pageSpecificData) okunur; sepete dokunulmaz. robots.txt'te yasak yollar okunmaz.
 // Saatlik zamanlayıcıda her seferinde en fazla ISTEK sayfa (aralarında ~1,2 sn); ~330 sayfalık tur ~9 saatte biter.
 // Güvenlik: turda önceki turun %80'inden az seçenek okunursa "kalkan" listesi raporlanmaz (site geçici olarak açılmamış olabilir).
-import { katalogOku } from './katalog-api.js';
+import { katalogOku, katalogYaz } from './katalog-api.js';
+import { depoSayim, depolarOku } from './depo.js';
 import { epostaOlay } from './eposta.js';
 
 const SITE = 'https://bitkim.com';
@@ -50,7 +54,7 @@ export function bizdekiler(K) {
     const sec = Array.isArray(c.secenekler) && c.secenekler.length ? c.secenekler : null;
     for (const x of sec || [c]) {
       if (!x || !/^BK[0-9A-F]{10}$/.test(String(x.sku || ''))) continue;
-      M[x.sku] = { slug, ad: (c.ad || slug) + (sec ? ' – ' + (x.deger || '') : ''), fiyat: +x.fiyat || 0, stok: x.stok != null ? +x.stok : (x.var === false ? 0 : null), aktif: c.aktif !== false, u };
+      M[x.sku] = { slug, a: sec ? slug + '|' + x.deger : slug, ad: (c.ad || slug) + (sec ? ' – ' + (x.deger || '') : ''), fiyat: +x.fiyat || 0, stok: x.stok != null ? +x.stok : (x.var === false ? 0 : null), aktif: c.aktif !== false, u };
     }
   }
   return M;
@@ -76,6 +80,24 @@ export function karsilastir(once, simdi, biz, oncekiHarita, harita, guvenli) {
     const h = hedefFiyat(x.fiyat); if (x.fiyat > 0 && Math.abs(b.fiyat - h) >= 0.5) hedef.push({ sku: s, ad: b.ad, d: `Bizde ${b.fiyat} TL, hedef ${h} TL (tedarikçi ${x.fiyat} TL × 1,20)` });
   }
   return { ilk, fiyat, kapanan, acilan, yeni, celiski, hedef };
+}
+
+// Bizi tedarikçiye eşitle: { fiyat: [...], stok: [...], onay: [...] } (yazılan satırlar)
+export async function bitkimUygula(env, BASE, simdi, guvenli) {
+  const K = await katalogOku(env), biz = bizdekiler(K), F = [], S = [], onay = [], zaman = new Date().toISOString(); let degisti = false;
+  for (const [s, b] of Object.entries(biz)) { const x = simdi[s];
+    if (x && x.fiyat > 0) { const h = hedefFiyat(x.fiyat);
+      if (Math.abs(b.fiyat - h) >= 0.5) {
+        if (b.fiyat > 0 && (h > b.fiyat * 3 || h < b.fiyat / 3)) onay.push({ sku: s, ad: b.ad, d: `Bizde ${b.fiyat} TL, hedef ${h} TL: fark çok büyük, uygulanmadı; elle kontrol edin` });
+        else { const c = K[b.slug], v = Array.isArray(c.secenekler) && c.secenekler.length ? c.secenekler.find((y) => y.sku === s) : c;
+          if (v) { v.fiyat = h; if (v.eski != null && v.eski <= h) v.eski = null; c.guncelleme = zaman; degisti = true; F.push({ sku: s, ad: b.ad, d: `Fiyat ${b.fiyat} → ${h} TL` }); } } } }
+    const yeni = x ? Math.max(0, +x.stok || 0) : (guvenli ? 0 : null);
+    if (yeni != null && b.stok !== yeni) S.push([b.a, yeni, { sku: s, ad: b.ad, d: `Stok ${b.stok == null ? '—' : b.stok} → ${yeni}` }]); }
+  if (degisti) await katalogYaz(env, K);
+  if (S.length) { const L = await depolarOku(env);
+    if (L && L.some((d) => d.id === 'bitkim')) await depoSayim(env, BASE, S.map(([a, n]) => [a, n]), 'bitkim', { ref: 'bitkim.com takibi', kim: 'Sistem (bitkim.com)' });
+    else { const { stokAyarla } = await import('./katalog-api.js'); await stokAyarla(env, BASE, S.map(([a, n]) => [a, n]), 'esitle'); } }
+  return { fiyat: F, stok: S.map((x) => x[2]), onay };
 }
 
 export async function bitkimTakip(env, opt = {}) {
@@ -104,9 +126,11 @@ export async function bitkimTakip(env, opt = {}) {
     const a = { ...(opt.ayar || {}) }, biz = bizdekiler(await katalogOku(env)), n = Object.keys(D.gorulen).length, no = Object.keys(D.onceki).length;
     const guvenli = n > 0 && (!no || n >= no * 0.8) && D.hata.length <= Math.max(3, D.yollar.length * 0.1);
     const k = karsilastir(D.onceki, D.gorulen, biz, D.oncekiHarita, D.harita, guvenli);
-    const rapor = { tarih: new Date(simdi).toISOString(), urun: D.yollar.length, okunan: n, hata: D.hata.slice(0, 50), guvenli, ...k };
+    let u = { fiyat: [], stok: [], onay: [] };
+    if (guvenli && a.bitkim_otomatik !== false && opt.BASE) { try { u = await bitkimUygula(env, opt.BASE, D.gorulen, guvenli); u.otomatik = true; k.celiski = []; k.hedef = []; } catch (e) { u.hata = String(e && e.message || e).slice(0, 200); } }
+    const rapor = { tarih: new Date(simdi).toISOString(), urun: D.yollar.length, okunan: n, hata: D.hata.slice(0, 50), guvenli, ...k, uygulanan: u };
     await env.SIPARIS.put(RAPOR, JSON.stringify(rapor));
-    const var_ = k.fiyat.length || k.kapanan.length || k.acilan.length || k.yeni.length || k.celiski.length || k.hedef.length;
+    const var_ = k.fiyat.length || k.kapanan.length || k.acilan.length || k.yeni.length || k.celiski.length || k.hedef.length || u.fiyat.length || u.stok.length || u.onay.length;
     if (var_ && a.bitkim_takip !== false) await (opt.bildir || ((v) => epostaOlay(env, 'bitkim_degisim', v)))(rapor);
     D = { bitis: simdi, gorulen: D.gorulen, sonHarita: D.harita && D.harita.length ? D.harita : D.oncekiHarita };
   }

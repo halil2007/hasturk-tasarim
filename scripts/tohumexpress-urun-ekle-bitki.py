@@ -75,6 +75,42 @@ for s, C in YENI.items():
 open(yol, 'w', encoding='utf-8').write(json.dumps(Y, ensure_ascii=False, separators=(',', ':')))
 print('yeni-urunler-site.json:', len(YENI), 'satır')
 
+if '--kv-aciklama' in sys.argv:
+    # Yayındaki bitki ürünlerinde yalnız açıklama alanı güncellenir (ör. saksı çapı tedarikçi açıklamasındaki değere çekildi);
+    # fiyat, stok, seçenek ve panelde yapılmış diğer düzenlemeler korunur. Liste: argv'de --liste=<json dosyası> (adres listesi).
+    LISTE = json.load(open([a[8:] for a in sys.argv if a.startswith('--liste=')][0]))
+    for i in range(120):
+        try: os.mkdir(KILIT); break
+        except FileExistsError: print('kilit dolu, bekleniyor…'); time.sleep(15)
+    else: sys.exit('kilit alınamadı: ' + KILIT)
+    try:
+        ham = E.istek('GET', '/values/katalog'); K = json.loads(ham)
+        YD = 'katalog-yedek-bitki-aciklama'
+        E.istek('PUT', '/values/' + YD, ham)
+        for i in range(8):
+            try:
+                if json.loads(E.istek('GET', '/values/' + YD)) == K: break
+            except urllib.error.HTTPError as h:
+                if h.code != 404: raise
+            time.sleep(10)
+        else: sys.exit('yedek doğrulanamadı; katalog yazılmadı')
+        DEG = [s for s in LISTE if s in YENI and isinstance(K.get(s), dict) and K[s].get('urun_id') == YENI[s]['urun_id'] and K[s].get('aciklama') != YENI[s]['aciklama']]
+        print('açıklaması değişecek:', len(DEG), '/', len(LISTE))
+        if not DEG: sys.exit('değişecek ürün yok')
+        simdi = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+        K2 = json.loads(json.dumps(K))
+        for s in DEG: K2[s]['aciklama'] = YENI[s]['aciklama']; K2[s]['guncelleme'] = simdi
+        assert all(K2[k] == K[k] for k in K if k not in DEG) and set(K2) == set(K), 'diğer ürünler değişti'
+        E.istek('PUT', '/values/katalog', json.dumps(K2, ensure_ascii=False).encode())
+        for i in range(8):
+            G = json.loads(E.istek('GET', '/values/katalog'))
+            if all(G[s]['aciklama'] == K2[s]['aciklama'] for s in DEG): break
+            time.sleep(10)
+        assert all(G[s]['aciklama'] == K2[s]['aciklama'] for s in DEG), 'okunan katalog yazılanla aynı değil'
+        print('KV açıklamalar güncellendi:', len(DEG), 'ürün')
+    finally:
+        os.rmdir(KILIT); print('kilit kaldırıldı')
+
 if '--kv-secenek' in sys.argv:
     # Yayındaki bitki ürünlerinde seçenek listesi kaynaktan eksik çekildiyse (tek gruplu ürünler) yalnız seçenek alanları güncellenir;
     # ad, açıklama, kategori ve panelde yapılmış diğer düzenlemeler korunur.

@@ -9,7 +9,7 @@ import { katalogOku, urunDisa } from './katalog-api.js';
 import { RAPOR as SR_RAPOR, DURUM as SR_DURUM } from './serinova-takip.js';
 import { RAPOR as BK_RAPOR, DURUM as BK_DURUM } from './bitkim-takip.js';
 
-const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_esik: 10, bitkim_takip: true };
+const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_esik: 10, bitkim_takip: true, bitkim_otomatik: true };
 export async function otoAyar(env) { return { ...VARSAYILAN, ...((await env.SIPARIS.get('oto-ayar', 'json')) || {}) }; }
 
 async function sonSiparisler(env, n) { const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c); return ad.slice(-n); }
@@ -59,7 +59,7 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
     let v = {}; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const a = await otoAyar(env);
     const iptalOnce = !!a.havale_iptal;
-    for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok', 'serinova_takip', 'bitkim_takip']) if (v[k] !== undefined) a[k] = !!v[k];
+    for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok', 'serinova_takip', 'bitkim_takip', 'bitkim_otomatik']) if (v[k] !== undefined) a[k] = !!v[k];
     if (a.havale_iptal && !iptalOnce) a.havale_iptal_t = new Date().toISOString(); // açılış anı: yalnız bundan sonra gelen siparişler otomatik iptal edilir
     const sayi = (k, min, max, ad) => { if (v[k] === undefined) return null; const n = parseInt(v[k], 10); if (!(n >= min && n <= max)) return ad + ` ${min}–${max} arasında olmalı.`; a[k] = n; return null; };
     const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği') || sayi('serinova_esik', 0, 100000, 'Serinova stok eşiği');
