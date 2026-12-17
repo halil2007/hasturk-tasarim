@@ -72,6 +72,8 @@ export async function kodStokEsitle(env, BASE, slug) {
 // Dosya / bağlantı ürününde stok takibi yok (sınırsız)
 // Temel listede "var" işaretli üründe stok takibi kapatılır (null); panelden eklenen yeni ürünlerde katalogda "var" alanı okunmadığı için yüksek sabit stok tutulur
 export const SINIRSIZ = 99999;
+// Saatlik koruma: dosya/bağlantı ürününün stoğu başka bir kayıtla (ürün düzenleme, eşitleme) 0'a düşerse yeniden sınırsız yapılır
+export async function dijitalStokKoru(env, BASE) { const L = await dijitalListe(env, true); for (const s of Object.keys(L)) if (L[s] && L[s].tur !== 'kod') await sinirsizStok(env, BASE, s); }
 async function sinirsizStok(env, BASE, slug) { const K = await katalogOku(env), c = K[slug] || (K[slug] = {}), b = BASE && BASE.urun && Object.hasOwn(BASE.urun, slug) ? BASE.urun[slug] : null;
   const hedef = b && b[4] ? null : SINIRSIZ; if (c.stok === hedef) return; c.stok = hedef; c.var = true; c.guncelleme = new Date().toISOString(); await katalogYaz(env, K); }
 

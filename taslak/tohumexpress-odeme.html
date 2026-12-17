@@ -1305,7 +1305,17 @@ function cekmece() {
     (on.length ? `<div class="sug"><h4>Bunu da ekleyin</h4>${on.map((s) => { const p = P(s); return `<div class="it"><img src="${p.img}" alt=""><div><b>${esc(p.ad)}</b><small>${para(p.fiyat)}</small></div><button data-s="${esc(s)}" data-d="1">+ Ekle</button></div>`; }).join('')}</div>` : '')
     : '<p class="empty">Sepetiniz boş.</p>';
   d.querySelector('.df .tot b').textContent = para(top);
+  kmpCekmece(top);
 }
+// Sepet çekmecesi: otomatik kampanya (ör. 3 al 2 öde) varsa kargo çubuğu ve toplam indirimli tutara göre (ücretsiz kargo eşiği indirimli tutara bakar)
+let kmpC = 0;
+function kmpCekmece(top) { const n = ++kmpC; if (!SEPET.length) return;
+  fetch('/api/kampanya', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kalemler: SEPET.map(([s, a]) => [s, a]) }) }).then((r) => r.json()).then((d) => {
+    if (n !== kmpC || !d) return; const ind = (d.satirlar || []).filter((x) => x.tutar > 0 && !x.kod).reduce((t, x) => t + x.tutar, 0); if (!(ind > 0) && !d.kargo_bedava) return;
+    const dr = document.getElementById('dr'); if (!dr) return; const net = Math.max(0, Math.round((top - ind) * 100) / 100), sh = dr.querySelector('.dbody .ship');
+    if (sh) sh.outerHTML = kargoHtml(d.kargo_bedava ? ESIK : net);
+    const tb = dr.querySelector('.df .tot b'); if (tb && ind > 0) tb.innerHTML = `<s style="opacity:.55;font-weight:500;margin-right:6px">${para(top)}</s>${para(net)}`; }).catch(() => {}); }
+
 let ciz = () => { sayac(); cekmece(); };
 function ac(mesaj) { const a = document.querySelector('.added'); if (a) a.style.display = mesaj ? 'flex' : 'none'; document.body.classList.add('dopen'); }
 function kapat() { document.body.classList.remove('dopen'); }

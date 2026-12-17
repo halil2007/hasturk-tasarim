@@ -1059,6 +1059,8 @@ def oturum_izle(h):
     if 'id="rich"' in h and '/* KIS_URUN */' not in h and '<div class="buy">' in h: h = h.replace('</body>', KIS_URUN + '</body>', 1)
     # favori sayacı (Raporlar › Favori ürünler): ekleme/çıkarma sunucuya bildirilir (kişisel veri yok)
     if FAV_ESKI in h and '/api/fav' not in h: h = h.replace(FAV_ESKI, FAV_ESKI + " try { navigator.sendBeacon('/api/fav', JSON.stringify({ s: s, on: !!on })); } catch (err) {}", 1)
+    # iOS Safari 16px altındaki giriş kutusuna dokunulunca sayfayı yakınlaştırır: telefonda en az 16px
+    if '</head>' in h and 'id="girisBoyut"' not in h: h = h.replace('</head>', '<style id="girisBoyut">@media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}}</style></head>', 1)
     return h.replace('</head>', OTURUM_JS + '</head>', 1) if '</head>' in h and 'OTURUM_JS' not in h else h
 
 # Kampanya teklifleri: ürün sayfasında (koşula uyan ürün) ve havale/EFT sipariş sonrası ekranında (/teklif.js)

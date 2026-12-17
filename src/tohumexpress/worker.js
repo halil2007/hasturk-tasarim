@@ -39,7 +39,7 @@ import { temaApi, temaUygula } from './tema.js';
 import { havuzSec, havuzApi, havuzNs, markaDoldur, demoYanit, petshopDemoYanit, marketDemoYanit, aktifTema, yerelTema } from './tema-havuz.js';
 import { renkApi, renkUygula } from './tema-renk.js'; // Temalar › Renkler (türetilmiş temalar; şimdilik Pet Shop)
 import { gkatJson } from './google-kategori.js';
-import { dijitalPanel, dijitalPublic, dijitalIndir, dijitalListe } from './dijital.js';
+import { dijitalPanel, dijitalPublic, dijitalIndir, dijitalListe, dijitalStokKoru } from './dijital.js';
 import { DIJITAL_JS } from './dijital-site.js';
 import { KUR_JS } from './kur-site.js';
 import { modaPublic, modaPanel, modaStokBildir, modaAyar, MODA_TANIM } from './moda.js';
@@ -203,8 +203,8 @@ async function siteHaritasiUrller(env) {
   const pasif = new Set(Object.keys(K).filter((s) => K[s].aktif === false || K[s].noindex)), yeni = Object.keys(K).filter((s) => K[s].yeni && K[s].aktif !== false && !K[s].noindex);
   const kat = ['fide', 'sebze', 'ata', 'aroma', 'cicek', 'cim', 'meyve', 'set', 'toprak', 'gubre', 'yatak', 'saksi', 'ekipman', 'hasere', 'bitki'], A = 'https://tohumexpress.com';
   const bh = await blogSiteHaritasi(env);
-  const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1])}`);
-  let L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...Object.keys(ALT3).map((a) => `${A}/kategori?k=toprak&alt2=${encodeURIComponent(a)}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-') && k !== '/tohumexpress-blog-sablon.html' && !bh.gizli.includes(k.slice(19, -5))).map((k) => A + '/blog/' + k.slice(19, -5)), ...bh.ek];
+  const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1]).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`);
+  let L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...Object.keys(ALT3).map((a) => `${A}/kategori?k=toprak&alt2=${encodeURIComponent(a).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-') && k !== '/tohumexpress-blog-sablon.html' && !bh.gizli.includes(k.slice(19, -5))).map((k) => A + '/blog/' + k.slice(19, -5)), ...bh.ek];
   if (await katAcikMi(env)) { await katHazirla(env, K); L = [...new Set(L.map(adresCevir))]; } // temiz kategori adresleri
   return L;
 }
@@ -284,6 +284,7 @@ export default {
   async scheduled(ev, env, ctx) {
     if (env.SIPARIS) await urunAyar(env).catch(() => 0);
     if (ev.cron === '12 * * * *') ctx.waitUntil(kurZamanla(env, BASE).catch(() => 0));
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(dijitalStokKoru(env, BASE).catch(() => 0)); // dijital dosya/bağlantı ürünü stokta yok görünmesin
     if (ev.cron === '12 * * * *') ctx.waitUntil(fideEsitle(env, BASE).catch(() => 0)); // fide fiyat/stok: Perlit Market ile eşitle (saatte 6 ürün, günde bir tur)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.serinova_takip === false ? null : serinovaTakip(env, { ayar: a }))).catch(() => 0)); // Serinova: günlük stok/ürün takibi, yalnız rapor e-postası
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.bitkim_takip === false ? null : bitkimTakip(env, { ayar: a, BASE }).catch(() => 0).then(() => bitkimEsikKapat(env, BASE, a)))).catch(() => 0)); // Canlı bitki tedarikçisi: günlük fiyat/stok takibi; fiyat (×1,20) ve stok otomatik eşitlenir, rapor e-postası
@@ -472,6 +473,8 @@ async function isle(req, env, ctx) {
     if ((req.method === 'GET' || req.method === 'HEAD') && !panelAcik && /^\/(kategori|kategori\.html|tohumexpress-kategori|tohumexpress-kategori\.html|search)$/i.test(p) && (await katAcikMi(env, url))) {
       await katHazirla(env); const y = eskiHedef(url.search); if (y) return Response.redirect(url.origin + y, 301);
     }
+    // Sepet/çekmecede seçenekli ürün bağlantısı /slug|seçenek biçiminde gelir: ürün sayfasının seçenekli adresine (/slug?s=seçenek)
+    if ((req.method === 'GET' || req.method === 'HEAD') && p.includes('|')) { const [sl, ...vr] = p.slice(1).split('|'), v = vr.join('|'); if (/^[a-z0-9-]+$/.test(sl) && v && (Object.hasOwn(BASE.urun, sl) || URUNLER.has(sl))) return Response.redirect(url.origin + '/' + sl + '?s=' + encodeURIComponent(v), 301); }
     if (YONLENDIR[p]) { let y = encodeURI(YONLENDIR[p]); if (/kategori/.test(y) && (await katAcikMi(env, url))) { await katHazirla(env); y = adresCevir(y); } return Response.redirect(url.origin + yonHedef(y, url.search), 301); } // marka hedefleri (/kategori?m=…) doğrudan /marka/… adresine
     if (env.SIPARIS && !p.startsWith('/api/') && !p.startsWith('/yonetim')) { let y = (await yonlendirmeler(env))[decodeURIComponent(p).replace(/\/+$/, '') || '/']; if (y && !/^https:\/\//.test(y)) { y = encodeURI(y); if (/kategori/.test(y) && (await katAcikMi(env, url))) { await katHazirla(env); y = adresCevir(y); } } if (y) return Response.redirect(/^https:\/\//.test(y) ? y : url.origin + yonHedef(y, url.search), 301); } // panelden eklenen 301'ler
     // Eski .html adresleri uzantısız adrese kalıcı yönlenir (/tohumexpress-kategori.html?k=x → /kategori?k=x)
