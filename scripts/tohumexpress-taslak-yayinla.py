@@ -274,7 +274,25 @@ def bitki_sayfa(h, f):
         h = h.replace('</head>', '<style id="bitkiGorsel">.card .im img[src*="1bd8a6bb-5159-4881-ae71-b696741a3491"]{inset:0;width:100%;height:100%;object-fit:cover}</style>\n</head>', 1)
     # Kategori sayfası geniş ekranda (kullanıcı isteği, 17 Aralık 2026): içerik genişliği ekrana göre büyür, kartlar büyük görünür
     if f == 'tohumexpress-kategori.html' and 'id="genisVitrin"' not in h:
-        h = h.replace('</head>', '<style id="genisVitrin">@media(min-width:1500px){.wrap{max-width:1640px}}@media(min-width:1800px){.wrap{max-width:1840px}}</style>\n</head>', 1)
+        # Geniş ekranda kartlar büyük, ama kenarlarda beyaz boşluk kalsın (sol filtre ekrana yapışmasın)
+        h = h.replace('</head>', '<style id="genisVitrin">@media(min-width:1500px){.wrap{max-width:1680px;padding-left:40px;padding-right:40px}}@media(min-width:1800px){.wrap{max-width:1720px;padding-left:48px;padding-right:48px}}</style>\n</head>', 1)
+    if f == 'tohumexpress-kategori.html' and 'window.BKS=' not in h:
+        # Bitkiler: varsayılan (Önerilen) ve Çok satanlar sıralaması tedarikçinin çok satan sırasına göre (veri/tohumexpress/bitki-sira.json).
+        # Sırada olmayan ürünler (bitki dışı) için 1e6: diğer kategorilerin sıralaması değişmez.
+        try:
+            _bs = json.load(open(os.path.join(KOK, 'veri', 'tohumexpress', 'bitki-sira.json'), encoding='utf-8'))['sira']
+            h = h.replace('</head>', '<script>window.BKS=' + json.dumps({x: i for i, x in enumerate(_bs)}, ensure_ascii=False, separators=(',', ':')) + '</script>\n</head>', 1)
+            _d = "(((window.BKS || {})[a] ?? 1e6) - ((window.BKS || {})[b] ?? 1e6))"
+            for _o, _y in [("L.sort(so === 'cok' ? (a, b) => PA[b].yc", "L.sort(so === 'cok' ? (a, b) => " + _d + " || PA[b].yc"),
+                           (": (a, b) => sk[b] - sk[a]); /* STOK_SON */", ": (a, b) => " + _d + " || sk[b] - sk[a]); /* STOK_SON */"),
+                           (".sort(so === 'cok' ? (a, b) => (YC[b] || [0])[0]", ".sort(so === 'cok' ? (a, b) => " + _d + " || (YC[b] || [0])[0]"),
+                           (": (a, b) => sk(b) - sk(a)).sort((a, b) => /* STOK_SON2 */", ": (a, b) => " + _d + " || sk(b) - sk(a)).sort((a, b) => /* STOK_SON2 */")]:
+                h = h.replace(_o, _y, 1)
+        except FileNotFoundError:
+            pass
+    if 'id="menuSigdir"' not in h and '<nav class="ust-nav"' in h:
+        # Masaüstü üst menü 8 başlıkla logo ve simgelere taşmasın: dar masaüstünde yazı küçülür, iki satıra bölünebilir
+        h = h.replace('</head>', '<style id="menuSigdir">@media(min-width:861px){.ust-nav>ul{justify-content:safe center;gap:0}.ust-nav .mdl{padding:0 6px;font-size:14px}}@media(min-width:861px) and (max-width:1400px){.ust-nav .mdl{font-size:13px;padding:0 4px;white-space:normal;line-height:1.15;text-align:center;max-width:112px}}</style>\n</head>', 1)
     if f == 'tohumexpress-kategori.html':
         h = h.replace("ara: ['Arama sonuçları', '', 'kat-sebze'] };", "bitki: ['Bitkiler', '" + BITKI_ACK + "', 'kat-bitki'], ara: ['Arama sonuçları', '', 'kat-sebze'] };", 1)
         sira = json.dumps([a for _, _, a in BITKI_MENU if a], ensure_ascii=False)
