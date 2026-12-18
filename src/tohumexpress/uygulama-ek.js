@@ -61,10 +61,17 @@ export function alanDegerleri(L, v) { const o = {}; v = v && typeof v === 'objec
   return { ozel: o }; }
 
 // ================= Ürün soru-cevap =================
-const soruDisa = (q) => ({ ad: q.ad ? String(q.ad).trim().split(/\s+/).map((x, i) => (i ? x[0] + '.' : x)).join(' ') : 'Müşteri', soru: q.soru, cevap: q.cevap, t: q.t, ct: q.ct || null });
+const soruDisa = (q) => ({ ad: q.ad ? String(q.ad).trim().split(/\s+/).map((x, i) => (i ? x[0] + '.' : x)).join(' ') : 'Müşteri', soru: q.soru, cevap: q.cevap, t: q.t, ct: q.ct || null, sec: q.sec || null });
+// "soru-s:<slug>" [id]: ürünün tüm soruları (yeni üstte). Yoksa genel listeden bir kez kurulur; böylece liste büyüse de
+// yayın listesi yazılırken yalnız o ürünün kayıtları okunur (KV işlem sınırı).
+async function soruIndeks(env, slug) { let I = await env.SIPARIS.get('soru-s:' + slug, 'json'); if (Array.isArray(I)) return I;
+  const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; I = [];
+  for (let i = 0; i < Math.min(L.length, 800); i += 50) for (const q of (await Promise.all(L.slice(i, i + 50).map((id) => env.SIPARIS.get('soru:' + id, 'json'))))) if (q && q.slug === slug) I.push(q.id);
+  await env.SIPARIS.put('soru-s:' + slug, JSON.stringify(I)); return I; }
+async function soruIndeksDegis(env, slug, id, ekle) { const I = (await soruIndeks(env, slug)).filter((x) => x !== id); if (ekle) I.unshift(id); await env.SIPARIS.put('soru-s:' + slug, JSON.stringify(I.slice(0, 2000))); }
 async function soruYayinYaz(env, slug) {
-  const L = (await env.SIPARIS.get('soru-liste', 'json')) || [], Y = [];
-  for (const id of L) { const q = await env.SIPARIS.get('soru:' + id, 'json'); if (q && q.slug === slug && q.durum === 'yayinda' && q.cevap) Y.push(soruDisa(q)); if (Y.length >= 50) break; }
+  const I = await soruIndeks(env, slug), Y = [];
+  for (let i = 0; i < Math.min(I.length, 400) && Y.length < 50; i += 50) for (const q of (await Promise.all(I.slice(i, i + 50).map((id) => env.SIPARIS.get('soru:' + id, 'json'))))) if (q && q.slug === slug && q.durum === 'yayinda' && q.cevap && Y.length < 50) Y.push(soruDisa(q));
   await env.SIPARIS.put('soru-u:' + slug, JSON.stringify(Y));
 }
 async function soruPublic(req, env, j, url, K) {
@@ -89,7 +96,7 @@ async function soruPublic(req, env, j, url, K) {
   if ((q.eposta || q.tel) && v.onay !== true) return j({ hata: 'İletişim bilgilerinizin sorunuzu yanıtlamak için kullanılmasını onaylayın.' }, 422);
   if (!(await hiz(env, req, 'soru-ip', 8))) return j({ hata: 'Kısa sürede çok fazla soru gönderildi. Lütfen biraz sonra tekrar deneyin.' }, 429);
   await env.SIPARIS.put('soru:' + q.id, JSON.stringify(q));
-  const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; L.unshift(q.id); await env.SIPARIS.put('soru-liste', JSON.stringify(L.slice(0, 3000)));
+  const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; L.unshift(q.id); await env.SIPARIS.put('soru-liste', JSON.stringify(L.slice(0, 10000))); await soruIndeksDegis(env, slug, q.id, true);
   if (A.bildir && A.ozellik.bildir !== false) try { await epostaOlay(env, 'soru_yeni', q); } catch (e) {}
   try { await olayYay(env, null, 'question.created', soruApiDis(q)); } catch (e) {}
   if (A.ozellik.sms_bildir !== false && (A.bildir_tel || []).length) { // mağaza personeline: yeni soru var, panele gir
@@ -147,7 +154,7 @@ async function soruGuncelle(env, k, q, v, ctx) {
 // ================= API v1: /questions (entegrasyon) =================
 const DURUM_EN = { bekliyor: 'waiting', yayinda: 'published', gizli: 'hidden' }, DURUM_TR = { waiting: 'bekliyor', published: 'yayinda', hidden: 'gizli' };
 export const soruApiDis = (q) => ({ id: q.id, status: DURUM_EN[q.durum] || q.durum, product: { slug: q.slug, name: q.urun_ad || q.slug, url: SITE + '/' + q.slug },
-  question: q.soru, answer: q.cevap || null, customer: q.magaza ? null : { name: q.ad || null, email: q.eposta || null, phone: q.tel || null }, custom_fields: q.ozel || {},
+  question: q.soru, variant: q.sec || null, answer: q.cevap || null, customer: q.magaza ? null : { name: q.ad || null, email: q.eposta || null, phone: q.tel || null }, custom_fields: q.ozel || {},
   added_by_store: !!q.magaza, created_at: q.t, answered_at: q.ct || null, updated_at: q.gt || q.ct || q.t });
 export async function soruApi(req, env, p, j, ctx) {
   if (p !== '/questions' && !p.startsWith('/questions/')) return null;
@@ -163,7 +170,7 @@ export async function soruApi(req, env, p, j, ctx) {
   const m = p.match(/^\/questions\/([a-z0-9]{6,24})$/); if (!m) return j({ hata: 'uç nokta bulunamadı' }, 404);
   const k = 'soru:' + m[1], q = await env.SIPARIS.get(k, 'json'); if (!q) return j({ hata: 'Soru bulunamadı.' }, 404);
   if (req.method === 'GET') return j({ data: soruApiDis(q) });
-  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruYayinYaz(env, q.slug); return j({ data: { id: m[1], deleted: true } }); }
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruIndeksDegis(env, q.slug, m[1], false); await soruYayinYaz(env, q.slug); return j({ data: { id: m[1], deleted: true } }); }
   if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
   let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
   if (v.status !== undefined && !DURUM_TR[v.status]) return j({ hata: 'status şunlardan biri olmalı: waiting, published, hidden' }, 422);
@@ -175,8 +182,8 @@ export async function soruApi(req, env, p, j, ctx) {
   return j({ data: { ...soruApiDis(r.q), notification: { email: bl.includes('eposta'), sms: bl.includes('sms'), sms_error: r.sms_hata } } });
 }
 async function soruPanel(req, env, p, j) {
-  if (p === '/apps/qa' && req.method === 'GET') { const L = (await env.SIPARIS.get('soru-liste', 'json')) || [];
-    const Q = (await Promise.all(L.slice(0, 500).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean); return j({ data: { ayar: await appAyar(env, 'soru', true), liste: Q, sms_hazir: smsHazir(await smsAyar(env)) } }); }
+  if (p === '/apps/qa' && req.method === 'GET') { const L = (await env.SIPARIS.get('soru-liste', 'json')) || [], bas = Math.max(0, parseInt(new URL(req.url).searchParams.get('bas'), 10) || 0);
+    const Q = (await Promise.all(L.slice(bas, bas + 500).map((id) => env.SIPARIS.get('soru:' + id, 'json')))).filter(Boolean); return j({ data: { ayar: await appAyar(env, 'soru', true), liste: Q, toplam: L.length, sonraki: bas + 500 < L.length ? bas + 500 : null, sms_hazir: smsHazir(await smsAyar(env)) } }); }
   let v = {}; if (['PUT', 'PATCH'].includes(req.method)) { try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } }
   if (p === '/apps/qa' && req.method === 'PUT') { const A = await appAyar(env, 'soru', true), Y = { aktif: A.aktif, alanlar: { ...A.alanlar }, bildir: A.bildir, ozel_alanlar: A.ozel_alanlar || [], bildir_tel: A.bildir_tel || [] }; if (Array.isArray(v.bildir_tel)) { const T = []; for (const x of v.bildir_tel.slice(0, 10)) { const n = numara(metin(x, 30)); if (!String(x || '').trim()) continue; if (!n) return j({ hata: 'Geçerli bir cep telefonu numarası yazın (ör. 0505 123 45 67): ' + metin(x, 30) }, 422); if (!T.includes(n)) T.push(n); } if (T.length > 5) return j({ hata: 'En çok 5 numara ekleyebilirsiniz.' }, 422); Y.bildir_tel = T; } if (v.ozel_alanlar !== undefined) Y.ozel_alanlar = alanlarAl(v.ozel_alanlar); Y.yerler = { ...A.yerler }; Y.sss = { ...A.sss }; if (v.yerler) for (const k of Object.keys(VAR.soru.yerler)) if (v.yerler[k] !== undefined) Y.yerler[k] = !!v.yerler[k]; if (v.sss) Y.sss = { baslik: metin(v.sss.baslik, 120) || VAR.soru.sss.baslik, giris: metinCok(v.sss.giris, 600), alt_link: !!v.sss.alt_link };
     if (v.aktif !== undefined) Y.aktif = !!v.aktif; if (v.bildir !== undefined) Y.bildir = !!v.bildir;
@@ -186,10 +193,10 @@ async function soruPanel(req, env, p, j) {
   if (p === '/apps/qa' && req.method === 'POST') { let v2 = {}; try { v2 = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } // mağazanın eklediği soru-cevap (SSS gibi)
     const slug = metin(v2.slug, 160).split('|')[0], soru = metinCok(v2.soru, 1000).trim(), cevap = metinCok(v2.cevap, 2000).trim(); if (!slug) return j({ hata: 'Ürün seçin.' }, 422); if (soru.length < 5 || !cevap) return j({ hata: 'Soru ve yanıtı yazın.' }, 422);
     const q = { id: kimlik(), slug, urun_ad: metin(v2.urun_ad, 200) || slug, soru, cevap, ad: metin(v2.ad, 80) || 'Mağaza', t: new Date().toISOString(), ct: new Date().toISOString(), durum: 'yayinda', magaza: true };
-    await env.SIPARIS.put('soru:' + q.id, JSON.stringify(q)); const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; L.unshift(q.id); await env.SIPARIS.put('soru-liste', JSON.stringify(L.slice(0, 3000))); await soruYayinYaz(env, slug); return j({ data: q }, 201); }
+    await env.SIPARIS.put('soru:' + q.id, JSON.stringify(q)); const L = (await env.SIPARIS.get('soru-liste', 'json')) || []; L.unshift(q.id); await env.SIPARIS.put('soru-liste', JSON.stringify(L.slice(0, 10000))); await soruIndeksDegis(env, slug, q.id, true); await soruYayinYaz(env, slug); return j({ data: q }, 201); }
   const m = p.match(/^\/apps\/qa\/([a-z0-9]{6,24})$/); if (!m) return j({ hata: 'uç nokta bulunamadı' }, 404);
   const k = 'soru:' + m[1], q = await env.SIPARIS.get(k, 'json'); if (!q) return j({ hata: 'Soru bulunamadı.' }, 404);
-  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruYayinYaz(env, q.slug); return j({ data: { silindi: true } }); }
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); const L = ((await env.SIPARIS.get('soru-liste', 'json')) || []).filter((x) => x !== m[1]); await env.SIPARIS.put('soru-liste', JSON.stringify(L)); await soruIndeksDegis(env, q.slug, m[1], false); await soruYayinYaz(env, q.slug); return j({ data: { silindi: true } }); }
   if (req.method !== 'PATCH') return j({ hata: 'yöntem' }, 405);
   const r = await soruGuncelle(env, k, q, { ...v, kaynak: 'panel' }); if (r.hata) return j({ hata: r.hata }, 422);
   return j({ data: { ...r.q, bildirim: r.bildirim, sms_hata: r.sms_hata } });
