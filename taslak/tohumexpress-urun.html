@@ -1799,6 +1799,7 @@ if (UU !== 'altinvadi-koy-tipi-domates-tohumu-5-gr') {
     g.querySelector('.spec').innerHTML = [['Ekim derinliği', tur.derinlik], ['Yetiştirme', tur.yontem], ['Çimlenme', tur.cimlenme], ['Aralık', tur.mesafe], ['Sıcaklık', tur.sicaklik], ['Hasat', tur.hasat], ['Tohum saklama', tur.saklama ? 'serin ve kuruda ~' + tur.saklama + ' yıl' : null]].filter((x) => x[1]).map(([a, b]) => `<div><small>${a}</small><b>${esc(String(b))}</b></div>`).join('');
   } else {
     document.querySelector('.facts').style.display = 'none'; document.querySelector('.yearbar').style.display = 'none'; document.getElementById('ekim').style.display = 'none';
+    const ql = document.querySelector('.qlinks'); if (ql) ql.style.display = 'none';
   }
   document.querySelector('.about h2.t').textContent = ad;
   document.getElementById('rich').innerHTML = ACK_C[UU] || DESC[UU] || (tur ? `<p><strong>${esc(ad)}</strong>; ${tur.grup || ''} sebzesidir ve ${tur.yontem || ''} yetiştirilir. ${esc(tur.zaman || '')}</p><p>Ekim derinliği ${esc(tur.derinlik || '—')}, çimlenme süresi ${esc(tur.cimlenme || '—')}. Ayrıntılı ekim bilgisi yukarıdaki rehberde.</p>` : `<p>${esc(ad)}. Ürünün ayrıntılı açıklaması yayına alınırken eklenecektir.</p>`);

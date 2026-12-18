@@ -90,8 +90,8 @@ export function urunSayfasi(govde, s, BASE, K, opt = {}) {
     govde = govde.replace(/(<div class="facts">)[\s\S]*?(<\/div>\s*<div class="yearbar">)/, '$1<div><small></small><b></b></div><div><small></small><b></b></div><div><small></small><b></b></div>$2')
       .replace(/(<div class="grow">\s*<span class="eyb"[^>]*>[^<]*<\/span>\s*<h2 class="serif">)[^<]*(<\/h2>\s*<p>)[^<]*(<\/p>)/, '$1$2$3')
       .replace(/(<div class="tl">)[\s\S]*?(<\/div>\s*<div class="spec">)/, '$1$2')
-      .replace(/(<div class="spec">)[\s\S]*?(<\/div>\s*<p class="src">)/, '$1$2');
-    if (katK && !TOHUM.has(katK)) govde = govde.replace('<div class="facts">', '<div class="facts" style="display:none">').replace('<div class="yearbar">', '<div class="yearbar" style="display:none">').replace('<section class="blk" id="ekim">', '<section class="blk" id="ekim" style="display:none">');
+      .replace(/(<div class="spec">)[\s\S]*?(<\/div>\s*(?:<p class="src">|<\/div>\s*<\/section>))/, '$1$2');
+    if (katK && !TOHUM.has(katK)) govde = govde.replace('<div class="facts">', '<div class="facts" style="display:none">').replace('<div class="yearbar">', '<div class="yearbar" style="display:none">').replace('<section class="blk" id="ekim">', '<section class="blk" id="ekim" style="display:none">').replace('<div class="qlinks">', '<div class="qlinks" style="display:none">');
   }
 
   // Yapılandırılmış veri: Product (+ seçenekler), puan yalnız bu sitede yazılan yorumlardan
