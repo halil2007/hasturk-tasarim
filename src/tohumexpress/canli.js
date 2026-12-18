@@ -6,6 +6,23 @@ import { guvenliMetin } from './temizlik.js';
 const AKTIF_MS = 2.5 * 60 * 1000; // son 2,5 dakikada sinyal gelen "anlık" sayılır
 const gunTR = (t = Date.now()) => new Date(t + 3 * 3600 * 1000).toISOString().slice(0, 10);
 const dk = (t = Date.now()) => Math.floor(t / 60000);
+const SEHIR_SINIR = 200; // günlük şehir haritalarında en çok bu kadar şehir (depo boyutu sınırlı kalsın)
+// Trafik kaynağı: yalnız yönlendiren sitenin türü (adres saklanmaz; oturum açılışındaki ref ve giriş sayfasındaki utm/gclid'den)
+export function kaynakTuru(ref, sayfa) {
+  const q = String(sayfa || ''); let h = ''; try { h = ref ? new URL(ref).hostname.toLowerCase() : ''; } catch (e) { h = ''; }
+  if (/[?&](gclid|gbraid|wbraid)=/.test(q)) return 'Google reklam';
+  if (/[?&]fbclid=/.test(q) && !h) return 'Instagram/Facebook';
+  const utm = (q.match(/[?&]utm_source=([^&#]+)/i) || [])[1] || '';
+  let u2 = utm; try { u2 = decodeURIComponent(utm); } catch (e) {}
+  const k = h || u2.toLowerCase().slice(0, 80);
+  if (!k) return 'Doğrudan';
+  if (/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|deepseek\.com)$|^(chatgpt|openai|perplexity|claude|gemini|copilot)/.test(k)) return 'Yapay zekâ';
+  if (/(^|\.)google\.|^google/.test(k)) return 'Google';
+  if (/(^|\.)(instagram\.com|facebook\.com|fb\.com|fb\.me|messenger\.com)$|^(ig|instagram|facebook|fb|meta)$/.test(k)) return 'Instagram/Facebook';
+  if (/(^|\.)(bing\.com|yandex\.(com|com\.tr|ru)|duckduckgo\.com|yahoo\.com|ecosia\.org|search\.brave\.com)$|^(bing|yandex)/.test(k)) return 'Diğer arama';
+  if (/(^|\.)(t\.co|x\.com|twitter\.com|tiktok\.com|youtube\.com|youtu\.be|pinterest\.[a-z.]+|linkedin\.com|whatsapp\.com|wa\.me|telegram\.org|t\.me|reddit\.com)$|^(tiktok|youtube|pinterest|whatsapp|twitter|x)$/.test(k)) return 'Diğer sosyal';
+  return 'Diğer site';
+}
 
 export class Canli {
   constructor(ctx, env) {
@@ -30,17 +47,24 @@ export class Canli {
     this.gorulen = new Set((await this.ctx.storage.get('sid:' + g)) || []);
     this.asama = (await this.ctx.storage.get('asama:' + g)) || {};
     this.saat = (await this.ctx.storage.get('gecmis:' + g)) || {};
+    // bugünkü şehir bazlı tekil ziyaretçi (z) ve sipariş (s) sayıları, şehrin son bilinen konumu (k: [lat, lon, ülke]); kişisel veri yok
+    this.sehirG = (await this.ctx.storage.get('sehir:' + g)) || { z: {}, s: {}, k: {} };
     // eski günleri temizle (7 günden eski)
     const L = await this.ctx.storage.list({ prefix: 'sid:' });
-    for (const k of L.keys()) if (k.slice(4) < gunTR(Date.now() - 7 * 864e5)) { await this.ctx.storage.delete(k); await this.ctx.storage.delete('asama:' + k.slice(4)); }
+    for (const k of L.keys()) if (k.slice(4) < gunTR(Date.now() - 7 * 864e5)) { await this.ctx.storage.delete(k); await this.ctx.storage.delete('asama:' + k.slice(4)); await this.ctx.storage.delete('sehir:' + k.slice(4)); }
   }
   async botYukle() { if (!this.B) this.B = (await this.ctx.storage.get('botlar')) || { gun: {}, sayfa: {}, son: [] }; }
   async kaydet() {
     if (this.yaz) return; // yazmaları birleştir (en çok 5 sn'de bir)
-    this.yaz = setTimeout(async () => { this.yaz = null; await this.ctx.storage.put({ ['say:' + this.gun]: this.say, ['sid:' + this.gun]: [...this.gorulen], ['asama:' + this.gun]: this.asama, ['gecmis:' + this.gun]: this.gecmisOzet() }); }, 5000);
+    this.yaz = setTimeout(async () => { this.yaz = null; await this.ctx.storage.put({ ['say:' + this.gun]: this.say, ['sid:' + this.gun]: [...this.gorulen], ['asama:' + this.gun]: this.asama, ['gecmis:' + this.gun]: this.gecmisOzet(), ['sehir:' + this.gun]: this.sehirG }); }, 5000);
   }
   gecmisOzet() { // saatlik tekil ziyaretçi (gün grafiği)
     const S = this.saat || (this.saat = {}); return S;
+  }
+  sehirSay(o, alan) { // alan: 'z' (tekil ziyaretçi) ya da 's' (sipariş)
+    const ad = o.sehir ? String(o.sehir).slice(0, 60) : null, G = this.sehirG; if (!ad) return;
+    if (!(ad in G.z) && !(ad in G.s) && Object.keys(G.k).length >= SEHIR_SINIR) return;
+    G[alan][ad] = (G[alan][ad] || 0) + 1; if (o.lat != null && o.lon != null) G.k[ad] = [o.lat, o.lon, o.ulke || null];
   }
   temizle() {
     const n = Date.now();
@@ -79,17 +103,18 @@ export class Canli {
       if (!yeni && o.son && n - o.son < 30 * 60e3) this.say.sure = (+this.say.sure || 0) + Math.round((n - o.son) / 1000); // ortalama oturum süresi için
       Object.assign(o, { sid, son: n, sayfa: v.sayfa, baslik: guvenliMetin(v.baslik, 120), sehir: v.geo.sehir, ulke: v.geo.ulke, lat: v.geo.lat, lon: v.geo.lon, cihaz: v.cihaz === 'mobil' ? 'mobil' : 'masaustu', sepet: +v.sepet || 0, sepetTutar: +v.sepetTutar || 0 });
       if (yeni && v.ref) o.kaynak = guvenliMetin(v.ref, 120);
+      if (!o.kt) o.kt = kaynakTuru(o.kaynak, v.sayfa);
       if (v.tur === 'gor') { o.sayfaSay++; this.say.sayfa++; }
       this.O.set(sid, o);
       const m = dk(); if (!this.D.has(m)) this.D.set(m, new Set()); this.D.get(m).add(sid);
-      if (!this.gorulen.has(sid) && this.gorulen.size < 30000) { this.gorulen.add(sid); this.say.ziyaretci++; const h = new Date(n + 3 * 3600e3).getUTCHours(); this.saat[h] = (this.saat[h] || 0) + 1; }
+      if (!this.gorulen.has(sid) && this.gorulen.size < 30000) { this.gorulen.add(sid); this.say.ziyaretci++; const h = new Date(n + 3 * 3600e3).getUTCHours(); this.saat[h] = (this.saat[h] || 0) + 1; this.sehirSay(o, 'z'); }
       const as = this.asama[sid] || 0;
       const yeniAs = v.tur === 'siparis' ? 3 : (/^\/odeme/.test(o.sayfa) ? 2 : o.sepet > 0 ? 1 : 0);
       if (yeniAs > as && (as > 0 || Object.keys(this.asama).length < 30000)) {
         this.asama[sid] = yeniAs;
         if (yeniAs >= 1 && as < 1) this.say.sepet++;
         if (yeniAs >= 2 && as < 2) this.say.odeme++;
-        if (yeniAs === 3) { this.say.siparis++; this.say.satis += +v.tutar || 0; }
+        if (yeniAs === 3) { this.say.siparis++; this.say.satis += +v.tutar || 0; this.sehirSay(o, 's'); }
         this.H.push({ t: n, tur: ['', 'sepet', 'odeme', 'siparis'][yeniAs], sayfa: o.sayfa, sehir: o.sehir, tutar: v.tur === 'siparis' ? +v.tutar || 0 : o.sepetTutar });
       }
       if (v.tur === 'gor') this.H.push({ t: n, tur: 'gor', sayfa: o.sayfa, baslik: o.baslik, sehir: o.sehir });
@@ -151,7 +176,10 @@ export class Canli {
         bugun: { ...this.say, ...(await this.gercekSiparis()) }, saatlik: this.saat || {},
         dakika, hareket30: { sepet: son30('sepet'), odeme: son30('odeme'), siparis: son30('siparis') },
         asamaAnlik: { sepette: A.filter((o) => (this.asama[o.sid] || 0) === 1).length, odemede: A.filter((o) => /^\/odeme/.test(o.sayfa)).length },
-        noktalar: A.filter((o) => o.lat != null).map((o) => ({ lat: o.lat, lon: o.lon, sehir: o.sehir, sayfa: o.sayfa, cihaz: o.cihaz, sepet: o.sepet })),
+        noktalar: A.filter((o) => o.lat != null).map((o) => ({ lat: o.lat, lon: o.lon, sehir: o.sehir, ulke: o.ulke || null, sayfa: o.sayfa, cihaz: o.cihaz, sepet: o.sepet })),
+        // bugün: şehir adı → { n, lat, lon, ulke } (tekil ziyaretçi / sipariş sayısı; konum şehrin son bilinen noktası)
+        bugunSehir: sehirHarita(this.sehirG, 'z'), siparisSehir: sehirHarita(this.sehirG, 's'),
+        kaynaklar: Object.entries(A.reduce((t, o) => (t[o.kt || 'Doğrudan'] = (t[o.kt || 'Doğrudan'] || 0) + 1, t), {})).sort((a, b) => b[1] - a[1]),
         sayfalar: Object.values(sayfalar).sort((a, b) => b.n - a.n).slice(0, 10),
         sehirler: Object.entries(A.reduce((t, o) => (t[o.sehir || '—'] = (t[o.sehir || '—'] || 0) + 1, t), {})).sort((a, b) => b[1] - a[1]).slice(0, 8),
         akis: this.H.slice(-25).reverse().map((h) => ({ ...h, once: Math.round((n - h.t) / 1000) })),
@@ -159,6 +187,10 @@ export class Canli {
     }
     return new Response('yok', { status: 404 });
   }
+}
+
+function sehirHarita(G, alan) {
+  const out = {}; for (const [ad, n] of Object.entries((G && G[alan]) || {})) { const k = G.k[ad] || []; out[ad] = { n, lat: k[0] ?? null, lon: k[1] ?? null, ulke: k[2] ?? null }; } return out;
 }
 
 // Worker tarafı: /api/canli → DO (konum Cloudflare'in istek bilgisinden; IP saklanmaz)

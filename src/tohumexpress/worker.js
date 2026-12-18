@@ -73,6 +73,7 @@ import { ekimHatirlatma } from './hatirlatma.js';
 import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
 import { guvenliHtml } from './temizlik.js';
 import { Canli, canliOlay, canliDurum, botKaydet, botOzet } from './canli.js';
+import { DUNYA_JS } from './dunya-veri.js'; // panel canlı takip küresi (d3-geo + world-atlas, ISC)
 import { googleApi } from './google.js';
 import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
 import { tasimaDisa } from './tasima.js';
@@ -481,7 +482,7 @@ async function isle(req, env, ctx) {
     if (p === '/sitemap.xml') return new Response(await siteHaritasi(env), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...robots('') } });
     // Yönetim paneli: tohumexpress.com/yonetim (şifreli giriş)
     let panelAcik = false;
-    if (p === '/yonetim' || p.startsWith('/yonetim/')) { const r = await adminIstek(req, env, p); if (r) return r; p = '/tohumexpress-panel.html'; panelAcik = true; }
+    if (p === '/yonetim' || p.startsWith('/yonetim/')) { const r = await adminIstek(req, env, p); if (r) return r; if (p === '/yonetim/dunya.js') return new Response(DUNYA_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'private, max-age=86400' } }); p = '/tohumexpress-panel.html'; panelAcik = true; } // dunya.js: Canlı takip › Dünya küresi (yalnız oturumla; panel küre açılınca yükler)
     // Eski kategori adresleri (/kategori?k=…, /tohumexpress-kategori.html?k=…, /kategori.html, ikas /search) tek adımda yeni adrese; k, alt, alt2, m dışındaki parametreler aynen
     if ((req.method === 'GET' || req.method === 'HEAD') && !panelAcik && /^\/(kategori|kategori\.html|tohumexpress-kategori|tohumexpress-kategori\.html|search)$/i.test(p) && (await katAcikMi(env, url))) {
       await katHazirla(env); const y = eskiHedef(url.search); if (y) return Response.redirect(url.origin + y, 301);
