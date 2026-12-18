@@ -2015,7 +2015,7 @@ if (!document.getElementById('benzer').children.length) document.getElementById(
   const boyOlcu = (d) => { const r = BR[boyNo(d)]; const x = r && r.find((y) => OLCU.test(y[0])); return x ? x[1] : ''; };
   // Litre: "Saksı/Vazo hacmi" + "İçlik hacmi" varsa ikisi, yoksa tek "Hacim" (değerler açıklama tablosundan)
   const boyLitre = (d) => { const r = BR[boyNo(d)]; if (!r) return ''; const L = (re) => { const x = r.find((y) => re.test(y[0]) && /\d\s*L$/.test(y[1])); return x ? x[1] : ''; };
-    const ic = L(/^[iİ]çlik hacmi/i), dis = L(/^(?![iİ]çlik)\S*\s*hacmi?\b|^hacim/i); return dis && ic ? `${dis} · içlik ${ic}` : dis || (ic ? `içlik ${ic}` : ''); };
+    const ic = L(/^[iİ]çlik hacmi/i), dis = L(/^(?![iİ]çlik)\S*\s*hacmi?\b|^hacim/i); return dis && ic ? `${dis} · iç kova ${ic}` : dis || (ic ? `iç kova ${ic}` : ''); };
   const kucuk = (im) => IMG(im).replace(/\/image_(540|1080)\./, '/image_360.');
   if (GR) {
     document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary vary2">${GR.map((g, gi) => `<div class="vg" data-g="${gi}"><div class="vh">${esc(g.ad)}<span class="vs"></span></div><div class="${g.renk ? 'vr' : 'vb'}">${g.d.map((d) => {
