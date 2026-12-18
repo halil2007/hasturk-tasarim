@@ -296,6 +296,7 @@ export default {
   },
   // Zamanlanmış görev (her gün 09.05 TSİ): ekim zamanı hatırlatmaları
   async scheduled(ev, env, ctx) {
+    if (ev.cron === '*/5 * * * *') { if (env.SIPARIS) await epostaYenidenDene(env); return; } // yalnız e-posta sırası: başka bağlantı açılmadan, sırayla gönderilir
     if (env.SIPARIS) await urunAyar(env).catch(() => 0);
     if (ev.cron === '12 * * * *') ctx.waitUntil(kurZamanla(env, BASE).catch(() => 0));
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(dijitalStokKoru(env, BASE).catch(() => 0)); // dijital dosya/bağlantı ürünü stokta yok görünmesin

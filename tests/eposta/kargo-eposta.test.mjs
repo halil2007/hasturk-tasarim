@@ -16,8 +16,8 @@ test('takip numarası sonradan gelse de kargo e-postası bir kez gider', () => {
 });
 
 test('elle gönderilebilecek e-postalar sipariş durumuna göre', () => {
-  assert.deepEqual(elleEpostalar(sip()).map((x) => x.tur), ['musteri_siparis', 'musteri_kargo']);
-  assert.deepEqual(elleEpostalar(sip({ durum: 'teslim_edildi' })).map((x) => x.tur), ['musteri_siparis', 'musteri_kargo', 'musteri_teslim']);
+  assert.deepEqual(elleEpostalar(sip()).map((x) => x.tur), ['musteri_siparis', 'musteri_kargo', 'musteri_yorum']);
+  assert.deepEqual(elleEpostalar(sip({ durum: 'teslim_edildi' })).map((x) => x.tur), ['musteri_siparis', 'musteri_kargo', 'musteri_teslim', 'musteri_yorum']);
   assert.deepEqual(elleEpostalar(sip({ durum: 'iptal', kargo_bilgi: null })).map((x) => x.tur), ['musteri_siparis', 'musteri_iptal']);
   assert.deepEqual(elleEpostalar(sip({ odeme: 'eft', odeme_bilgi: null, durum: 'odeme_bekleniyor', kargo_bilgi: null })).map((x) => x.tur), ['musteri_siparis', 'havale_hatirlat']);
   assert.deepEqual(elleEpostalar(sip({ musteri: { ad: 'A B', eposta: '' } })), []);
@@ -57,5 +57,15 @@ test('panel: sipariş e-postasını elle gönderme ucu (yetki, uygunluk, SMTP yo
   const r = await siparisApi(post({ tur: 'musteri_kargo' }), env, '/orders/7/emails', {}, j, null, { panel: true });
   assert.equal(r.status, 502); assert.match((await r.json()).hata, /SMTP/);
   const g = await (await siparisApi(new Request('https://x/api/v1/orders/7/emails'), env, '/orders/7/emails', {}, j, null, { panel: true })).json();
-  assert.deepEqual(g.gonderilebilir.map((x) => x.tur), ['musteri_siparis', 'musteri_kargo']);
+  assert.deepEqual(g.gonderilebilir.map((x) => x.tur), ['musteri_siparis', 'musteri_kargo', 'musteri_yorum']);
+});
+
+test('elle gönderim başarılıysa sırada bekleyen aynı e-posta silinir; yönetici bildirimleri de sıraya girer', async () => {
+  const { epostaYenidenDene } = await import('../../src/tohumexpress/eposta.js');
+  const K = kv(AYAR), env = { SIPARIS: K };
+  await epostaOlay(env, 'dusuk_stok', { liste: [], esik: 5 });
+  assert.ok(K.izler.some(([t, k]) => t === 'put' && k.startsWith('eposta-bekle:')), 'yönetici bildirimi sıraya yazılır');
+  // işleniyor işareti: başka çalışma gönderirken atlanır
+  K.m.set('eposta-bekle:x', JSON.stringify({ tur: 'musteri_kargo', veri: sip(), ilk: new Date(Date.now() - 6e5).toISOString(), deneme: 1, isleniyor: new Date().toISOString() }));
+  await epostaYenidenDene(env); assert.ok(K.m.has('eposta-bekle:x'), 'işlenen kayda dokunulmaz');
 });

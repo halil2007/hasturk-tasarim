@@ -187,6 +187,7 @@ export function elleEpostalar(o) {
   const L = [{ tur: 'musteri_siparis', ad: 'Siparişiniz alındı' }];
   if (o.kargo_bilgi && o.kargo_bilgi.tracking_number && o.durum !== 'iptal') L.push({ tur: 'musteri_kargo', ad: 'Siparişiniz kargoya verildi' });
   if (o.durum === 'teslim_edildi') L.push({ tur: 'musteri_teslim', ad: 'Siparişiniz teslim edildi (değerlendirme isteği)' });
+  if (o.durum === 'kargoda' || o.durum === 'teslim_edildi') L.push({ tur: 'musteri_yorum', ad: 'Ürünleri değerlendirme isteği (yorum e-postası)' });
   if (o.durum === 'iptal') L.push({ tur: 'musteri_iptal', ad: 'Siparişiniz iptal edildi' });
   if (o.odeme === 'eft' && o.durum === 'odeme_bekleniyor') L.push({ tur: 'havale_hatirlat', ad: 'Havale/EFT ödeme hatırlatması' });
   return L;

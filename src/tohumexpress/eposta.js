@@ -205,6 +205,16 @@ ${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px 
 <p style="margin:16px 0 0;font-size:14px">Bir sorun varsa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Siparişiniz teslim edildi (#${o.no})`, html: kabuk('Siparişiniz teslim edildi', govde) };
   },
+  // Panelden elle: ürün değerlendirme isteği (teslim bilgisi içermez; kargodaki ya da teslim edilmiş siparişe)
+  musteri_yorum(o) {
+    const L = (o.kalemler || []).filter((x) => (x.iptal || 0) + (x.iade || 0) < x.adet);
+    const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ürünlerinizi değerlendirir misiniz?</h1>
+<p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
+<p style="margin:0 0 14px">#${o.no} numaralı siparişinizdeki ürünlerle ilgili görüşünüz bizim için değerli. Deneyiminiz diğer müşterilere yol gösterir; yorumunuz onaylandıktan sonra yayınlanır.</p>
+${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid #e3e9e1;border-radius:10px;padding:10px 12px;margin:0 0 8px">${x.gorsel ? `<img src="${esc(x.gorsel)}" width="48" height="48" alt="" style="border-radius:8px;object-fit:cover">` : ''}<div style="flex:1;font-size:14px">${esc(x.ad)}</div><a href="${SITE}/${esc(String(x.anahtar || '').split('|')[0])}#yorumlar" style="background:#1f6b3a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 12px;border-radius:8px;white-space:nowrap">Değerlendir</a></div>`).join('')}
+<p style="margin:16px 0 0;font-size:14px">Bir sorun varsa bu e-postayı yanıtlayabilirsiniz.</p>`;
+    return { konu: `Ürünlerinizi değerlendirir misiniz? (#${o.no})`, html: kabuk('Ürün değerlendirme', govde) };
+  },
   musteri_iptal(o) {
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Siparişiniz iptal edildi</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
@@ -488,7 +498,7 @@ export async function epostaIzIstek(req, env, p, ctx) {
   return null;
 }
 
-export const EPOSTA_AD = { musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', musteri_teslim: 'Sipariş teslim edildi', musteri_iptal: 'Sipariş iptal edildi', havale_hatirlat: 'Havale ödeme hatırlatması', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
+export const EPOSTA_AD = { musteri_yorum: 'Değerlendirme isteği', musteri_siparis: 'Sipariş oluşturuldu', musteri_kargo: 'Sipariş kargolandı', musteri_teslim: 'Sipariş teslim edildi', musteri_iptal: 'Sipariş iptal edildi', havale_hatirlat: 'Havale ödeme hatırlatması', yeni_siparis: 'Yeni sipariş bildirimi (mağaza)', yorum: 'Yorum isteği', puan: 'Mağaza puanı', kupon: 'İndirim kuponu', iade: 'İade', iptal: 'Sipariş iptal edildi' };
 async function sipEpostaKaydet(env, no, k, html) {
   try { const id = Date.now().toString(36), key = 'eposta-sip:' + no, L = (await env.SIPARIS.get(key, 'json')) || [];
     L.push({ id, t: new Date().toISOString(), ...k }); await env.SIPARIS.put(key, JSON.stringify(L.slice(-60)), { expirationTtl: 400 * 86400 });
@@ -511,12 +521,19 @@ export async function testEpostasi(env, kime, konu, html) {
 }
 const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
 // Geçici SMTP hatasında (bağlantı koptu, zaman aşımı; ileti sunucuya geçmeden) e-posta KV'de sıraya alınır, saatlik zamanlayıcı 24 saat boyunca yeniden dener
-const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet'], BEKLE_MAX = 12;
+const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula'], BEKLE_MAX = 12;
+async function siradanSil(env, tur, no) {
+  try { for (const k of (await env.SIPARIS.list({ prefix: BEKLE, limit: 100 })).keys) { const b = await env.SIPARIS.get(k.name, 'json'); if (b && b.tur === tur && b.veri && String(b.veri.no) === String(no)) await env.SIPARIS.delete(k.name); } } catch (e) {}
+}
 export async function epostaYenidenDene(env) {
+  // Sırayı tek tek (paralel değil) gönderir: aynı çalışmada çok sayıda açık bağlantı olunca Cloudflare en eski bağlantıyı keser
+  // ("Stream was cancelled"); SMTP bağlantısı bu yüzden kopuyordu. Ayrı 5 dakikalık zamanlayıcıda (yalnız bu iş) çalışır.
   try { const L = (await env.SIPARIS.list({ prefix: BEKLE, limit: 50 })).keys; let n = 0;
-    for (const k of L) { if (n >= 10) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; if (!b.deneme && Date.now() - Date.parse(b.ilk) < 5 * 60e3) continue; n++; // yeni yazılan: gönderimi hâlâ sürüyor olabilir
+    for (const k of L) { if (n >= 20) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; if (!b.deneme && Date.now() - Date.parse(b.ilk) < 2 * 60e3) continue; // yeni yazılan: gönderimi hâlâ sürüyor olabilir
+      if (b.isleniyor && Date.now() - Date.parse(b.isleniyor) < 4 * 60e3) continue; // başka bir çalışma şu an gönderiyor
+      n++; await env.SIPARIS.put(k.name, JSON.stringify({ ...b, isleniyor: new Date().toISOString() }), { expirationTtl: 2 * 86400 });
       const r = await epostaOlay(env, b.tur, b.veri, b);
-      if (r === 'bekle' && (b.deneme || 0) + 1 < BEKLE_MAX && Date.now() - Date.parse(b.ilk) < 30 * 3600e3) await env.SIPARIS.put(k.name, JSON.stringify({ ...b, deneme: (b.deneme || 0) + 1, son: new Date().toISOString() }), { expirationTtl: 2 * 86400 });
+      if (r === 'bekle' && (b.deneme || 0) + 1 < BEKLE_MAX && Date.now() - Date.parse(b.ilk) < 30 * 3600e3) await env.SIPARIS.put(k.name, JSON.stringify({ ...b, isleniyor: null, deneme: (b.deneme || 0) + 1, son: new Date().toISOString() }), { expirationTtl: 2 * 86400 });
       else await env.SIPARIS.delete(k.name); } } catch (e) {}
 }
 // Müşteriye giden e-postalar göndermeden ÖNCE sıraya yazılır (giden kutusu): sunucu yavaş yanıt verip çalışma süresi
@@ -538,6 +555,7 @@ export async function epostaOlay(env, tur, veri, _bekle, opt) {
     catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null, ...(_bekle ? { yeniden: (_bekle.deneme || 0) + 1 } : {}) });
       if (e && e.gecici && !BEKLE_YOK.includes(tur) && !elle) { if (_bekle) return 'bekle'; if (kuyruk) kuyruk = null; /* sırada kalır, saatlik yeniden denenir */ else try { await env.SIPARIS.put(BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e2) {} }
       else if (kuyruk) { try { await env.SIPARIS.delete(kuyruk); } catch (e2) {} kuyruk = null; } }
+    if (elle && ok && veri && veri.no) await siradanSil(env, tur, veri.no); // elle gönderildi: sırada bekleyen aynı e-posta ikinci kez gitmesin
     if (veri.no && (ok || !_bekle)) await sipEpostaKaydet(env, veri.no, { tur, konu: s.konu, kime, ok, hata, ...(ok && iz ? { iz: iz.id } : {}), ...(ok && _bekle ? { yeniden: true } : {}), ...(elle ? { elle: true } : {}) }, s.html);
     return elle ? { ok, hata } : ok; // gönderildi mi (ayar kapalı / adres yok / hata: false ya da undefined)
   } catch (e) { /* e-posta hatası siparişi etkilemez */ if (elle) return { ok: false, hata: String((e && e.message) || e).slice(0, 200) }; }
