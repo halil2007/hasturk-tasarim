@@ -1,17 +1,22 @@
-// Serinova takibi (yalnız rapor, katalogda hiçbir şeyi değiştirmez): serinovashop.com'daki tüm ürünleri günde bir tur okur ve
+// Serinova takibi: serinovashop.com'daki tüm ürünleri günde bir tur okur ve
 // bir önceki turla karşılaştırır (kullanıcı isteği, 13 Aralık 2026):
 //   - Satışa kapananlar: stoğu bitenler ve siteden kalkan ürün/seçenekler
 //   - Yeniden açılanlar ve yeni ürünler/seçenekler
 //   - Stok adedi değişenler
 //   - Stoğu eşiğin (Panel › Ayarlar › Otomasyonlar › Serinova stok takibi) altına düşenler
 //   - Bizdeki stokla çelişenler (bizde satışta ama Serinova'da tükenmiş; Serinova'da stokta ama bizde 0)
-// Tur bitince fark varsa bildirim adresine "serinova_degisim" e-postası gider; son rapor KV'de (RAPOR).
+// Tur bitince fark varsa bildirim adresine "serinova_degisim" e-postası gider (günlük tedarikçi özeti açıkken o e-postada); son rapor KV'de (RAPOR).
+// Otomatik stok (kullanıcı isteği, 18 Aralık 2026; ayar serinova_otomatik, varsayılan açık): tur güvenli bittiyse bizdeki Serinova
+// seçeneklerinin stoğu Serinova'nın stoğuna eşitlenir (tükenen 0, yeniden gelen açılır). Serinova sitesi sık sık kısmen açılmadığı için
+// tur eksik okunsa da okunan sayfalar uygulanır; okunamayan sayfaların ürünlerine ve (hata varken) kaybolan kalemlere dokunulmaz;
+// ilk turda ve bir turda ürünlerimizin yarısından fazlası birden kapanacaksa uygulanmaz (raporda elle kontrol). Fiyata dokunulmaz.
 // Stok adedi kaynağın kendi verisidir: seçeneksiz üründe sayfadaki data-stockamount, seçenekli üründe her seçeneğin
 // /product/related-options cevabındaki product_stock_amount (sitenin seçim yaparken kullandığı uç; sepete dokunulmaz).
 // Bir istekte açılabilecek dış bağlantı sınırlı: saatlik zamanlayıcıda her seferinde en fazla ISTEK okuma (aralarında ~1 sn); tur ~8 saatte biter.
 // Güvenlik: turda önceki turun %80'inden az seçenek okunursa "kalkan" listesi raporlanmaz (site geçici olarak açılmamış olabilir).
 import { katalogOku } from './katalog-api.js';
 import { epostaOlay } from './eposta.js';
+import { depoSayim, depolarOku } from './depo.js';
 
 const SITE = 'https://www.serinovashop.com';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'Accept-Language': 'tr-TR,tr' };
@@ -63,8 +68,8 @@ export async function urunOku(yol, al, gonder) {
 export function bizdekiler(K) {
   const M = {}; for (const [slug, u] of Object.entries(K || {})) { if (!u || !/serinova/i.test(String(u.marka || '') + ' ' + slug)) continue;
     const sec = Array.isArray(u.secenekler) ? u.secenekler : [];
-    if (sec.length) for (const x of sec) { if (x && x.sku) M[x.sku] = { slug, ad: (u.ad || slug) + ' – ' + (x.deger || ''), stok: x.stok != null ? +x.stok : (x.var ? null : 0), aktif: u.aktif !== false }; }
-    else if (u.sku) M[u.sku] = { slug, ad: u.ad || slug, stok: u.stok != null ? +u.stok : null, aktif: u.aktif !== false }; }
+    if (sec.length) for (const x of sec) { if (x && x.sku) M[x.sku] = { slug, a: slug + '|' + (x.deger || ''), ad: (u.ad || slug) + ' – ' + (x.deger || ''), stok: x.stok != null ? +x.stok : (x.var ? null : 0), aktif: u.aktif !== false }; }
+    else if (u.sku) M[u.sku] = { slug, a: slug, ad: u.ad || slug, stok: u.stok != null ? +u.stok : null, aktif: u.aktif !== false }; }
   return M;
 }
 
@@ -90,6 +95,25 @@ export function karsilastir(once, simdi, biz, esik, oncekiYollar, yollar, guvenl
     else if (x.stok > 0 && b.stok === 0) celiski.push({ sku: s, ad: b.ad, d: `Serinova'da ${x.stok} adet, bizde 0` });
   }
   return { ilk, kapanan, acilan, yeni, degisen, esikAlti, celiski };
+}
+
+// Bizdeki stoğu Serinova'ya eşitlenecek kalemler (saf işlev). hataYol: bu turda okunamayan sayfalar (önceki bilgi, uygulanmaz)
+export function eslesecek(simdi, biz, hataYol, guvenli) {
+  const H = new Set(hataYol || []), S = [];
+  for (const [s, b] of Object.entries(biz)) { const x = simdi[s]; if (x && H.has(x.u)) continue;
+    const t = x ? Math.max(0, Math.floor(+x.stok || 0)) : guvenli && !H.size ? 0 : null; // sayfası okunamamış olabilir: hata varken kaybolan kaleme dokunulmaz
+    if (t != null && b.stok !== t) S.push([b.a, t, { sku: s, ad: b.ad, d: `Stok ${b.stok == null ? '—' : b.stok} → ${t}` + (x ? (t === 0 ? ' (Serinova\'da tükendi)' : b.stok === 0 ? ' (yeniden satışta)' : '') : ' (Serinova\'dan kaldırıldı)') }]); }
+  const kapa = S.filter((x) => x[1] === 0).length, n = Object.keys(biz).length;
+  return { S, fazla: n > 0 && kapa > Math.max(10, n * 0.5) };
+}
+
+export async function serinovaUygula(env, BASE, simdi, hataYol, guvenli) {
+  const { S, fazla } = eslesecek(simdi, bizdekiler(await katalogOku(env)), hataYol, guvenli);
+  if (fazla) return { stok: [], onay: S.map((x) => x[2]), fazla: true };
+  if (S.length) { const L = await depolarOku(env), d = L && [...L].filter((x) => x.aktif !== false && x.satis !== false && x.id !== 'bitkim').sort((x, y) => (+x.oncelik || 99) - (+y.oncelik || 99))[0];
+    if (d) await depoSayim(env, BASE, S.map(([a, n]) => [a, n]), d.id, { ref: 'Serinova takibi', kim: 'Sistem (Serinova)' });
+    else { const { stokAyarla } = await import('./katalog-api.js'); await stokAyarla(env, BASE, S.map(([a, n]) => [a, n]), 'esitle'); } }
+  return { stok: S.map((x) => x[2]), onay: [] };
 }
 
 export async function serinovaTakip(env, opt = {}) {
@@ -119,9 +143,11 @@ export async function serinovaTakip(env, opt = {}) {
     const biz = bizdekiler(await katalogOku(env)), n = Object.keys(D.gorulen).length, no = Object.keys(D.onceki).length;
     const guvenli = n > 0 && (!no || n >= no * 0.8) && D.hata.length <= Math.max(3, D.yollar.length * 0.1);
     const k = karsilastir(D.onceki, D.gorulen, biz, esik, D.oncekiYollar, D.yollar, guvenli);
-    const rapor = { tarih: new Date(simdi).toISOString(), urun: D.yollar.length, okunan: n, hata: D.hata.slice(0, 50), esik, guvenli, ...k };
+    let u = { otomatik: false, stok: [], onay: [] };
+    if (n > 0 && !k.ilk && a.serinova_otomatik !== false && opt.BASE) { try { u = { ...(await serinovaUygula(env, opt.BASE, D.gorulen, D.hata, guvenli)), otomatik: true }; const Y = new Set(u.stok.map((x) => x.sku)); k.celiski = k.celiski.filter((x) => !Y.has(x.sku)); } catch (e) { u.hata = String(e && e.message || e).slice(0, 200); } }
+    const rapor = { tarih: new Date(simdi).toISOString(), urun: D.yollar.length, okunan: n, hata: D.hata.slice(0, 50), esik, guvenli, ...k, uygulanan: u };
     await env.SIPARIS.put(RAPOR, JSON.stringify(rapor));
-    const var_ = k.kapanan.length || k.acilan.length || k.yeni.length || k.degisen.length || k.celiski.length || k.esikAlti.some((x) => x.yeniDustu) || (k.ilk && k.esikAlti.length);
+    const var_ = k.kapanan.length || k.acilan.length || k.yeni.length || k.degisen.length || k.celiski.length || u.stok.length || u.onay.length || k.esikAlti.some((x) => x.yeniDustu) || (k.ilk && k.esikAlti.length);
     if (var_ && a.serinova_takip !== false) await (opt.bildir || ((v) => epostaOlay(env, 'serinova_degisim', v)))(rapor);
     D = { bitis: simdi, gorulen: D.gorulen, sonYollar: D.yollar };
   }

@@ -21,6 +21,7 @@ export const OLAYLAR = {
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
   bitkim_degisim: 'Canlı bitki tedarikçi takibi: fiyatı ve stoğu değişen, kapanan, açılan bitkiler ve bizde otomatik yapılan güncellemeler (bildirim adresine, günde en fazla bir kez)',
   serinova_degisim: 'Serinova stok takibi: kapanan, açılan, yeni, stoğu değişen ve eşiğin altına düşen ürünler (bildirim adresine, günde en fazla bir kez)',
+  tedarik_ozet: 'Günlük tedarikçi özeti: fideler (Perlit Market, HG Fide), Serinova saksıları ve canlı bitkiler; Tohum Express\'te otomatik yapılanlar ve diğer sitede elle güncellenecekler (bildirim adresine, her gün bir kez)',
   fide_degisim: 'Perlit Market fide eşitlemesi: değişen fiyat/stok, yeni ve kaldırılan fideler (bildirim adresine, günde en fazla bir kez)',
   odeme_linki: 'Panelden gönderilen kartla ödeme linki',
   tahsilat_linki: 'Özel tahsilat: serbest tutarlı kartla ödeme linki (Siparişler › Özel tahsilat)',
@@ -281,13 +282,46 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
     const n = pm.length + yeni.length + (pm.length ? 0 : (v.degisen || []).length + (v.elle || []).length);
     return { konu: `Fide değişikliği: ${n} ürün (Perlit Market)`, html: kabuk('Fide değişiklikleri', govde) };
   },
+  // Günlük tedarikçi özeti (kullanıcı isteği, 18 Aralık 2026): her gün bir e-posta; fideler ayrı ve en üstte
+  tedarik_ozet(v) {
+    const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
+    const tablo = (b, L, not) => (L && L.length ? `<p style="margin:16px 0 6px;font-weight:bold">${b} (${L.length})</p>${not ? `<p style="margin:0 0 6px;font-size:13px;color:#5b665c">${not}</p>` : ''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${L.slice(0, 150).map(satir).join('')}</table>${L.length > 150 ? `<p style="font-size:13px;color:#5b665c">… ve ${L.length - 150} satır daha (panelde tamamı).</p>` : ''}` : '');
+    const tarih = (t) => { try { return new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return String(t || ''); } };
+    const durum = (r, ad) => (!r ? `<p style="margin:6px 0 0;color:#5b665c">${ad} için henüz tamamlanmış tarama yok.</p>` : !r.yeni ? `<p style="margin:6px 0 0;color:#5b665c">Son e-postadan bu yana yeni tarama tamamlanmadı (son tarama: ${esc(tarih(r.tarih))}). O taramanın sonuçları önceki e-postadaydı.</p>` : `<p style="margin:6px 0 0;font-size:13px;color:#5b665c">Tarama: ${esc(tarih(r.tarih))}</p>`);
+    const bos = '<p style="margin:10px 0 0">Değişiklik yok.</p>', bolum = (renk, zemin, baslik, ic) => `<div style="margin:18px 0 0;padding:14px 16px;border:1px solid ${renk};border-left:5px solid ${renk};border-radius:8px;background:${zemin}"><h2 style="font-size:17px;margin:0">${baslik}</h2>${ic}</div>`;
+    const F = v.fide, Sr = v.serinova, Bk = v.bitkim;
+    // Fideler
+    let fi = durum(F, 'Fideler'), fn = 0;
+    if (F && F.yeni) { const pm = F.pm || [], yeni = (F.yeni_fide || F.yeniler || []).filter((y) => !pm.some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
+      fn = pm.length + (F.elle || []).length + yeni.length + (F.degisen || []).length;
+      fi += fn ? tablo('Diğer sitede güncelleyin: Perlit Market\'te değişen fideler', pm) + tablo('Elle güncellenecekler (HG Fide, otomatik değiştirilmez)', F.elle) + tablo('Eklenmesi gereken fideler', yeni) + tablo('Tohum Express\'te otomatik yapılanlar', F.degisen) : bos; }
+    // Saksılar (Serinova)
+    let si = durum(Sr, 'Serinova'), sn = 0;
+    if (Sr && Sr.yeni) { const U = Sr.uygulanan || {}, diger = [...(Sr.kapanan || []), ...(Sr.acilan || []), ...(Sr.degisen || []), ...(Sr.yeni_kalem || Sr.yeniler || [])];
+      sn = (U.stok || []).length + (U.onay || []).length + diger.length + (Sr.celiski || []).length;
+      si += (Sr.guvenli === false ? `<p style="margin:8px 0 0;font-size:13px;color:#7a5200">Serinova sitesine bu turda tam ulaşılamadı (${(Sr.hata || []).length} sayfa okunamadı); okunabilenler güncellendi, okunamayan sayfaların ürünlerine dokunulmadı.</p>` : '')
+        + (sn ? tablo('Tohum Express\'te otomatik güncellenen stoklar', U.stok) + tablo('Elle kontrol edilecek stoklar', U.onay, 'Çok sayıda ürün birden kapanacağı için otomatik uygulanmadı.') + tablo('Bizde düzeltilmesi gerekenler', Sr.celiski, 'Serinova ile bizim stok durumumuz çelişiyor.') + tablo('Diğer sitede güncelleyin: Serinova\'da değişenler', diger, 'Kapanan, yeniden açılan, stoğu değişen ve yeni kalemler; stok kodu parantez içinde.') : bos)
+        + tablo(`Bugün ${Sr.esik} adet ve altına inenler`, (Sr.esikAlti || []).filter((x) => x.yeniDustu)); }
+    // Canlı bitkiler
+    let bi = durum(Bk, 'Canlı bitki'), bn = 0;
+    if (Bk && Bk.yeni) { const U = Bk.uygulanan || {};
+      bn = (U.fiyat || []).length + (U.stok || []).length + (U.onay || []).length + (Bk.celiski || []).length + (Bk.kapanan || []).length + (Bk.acilan || []).length + (Bk.yeni_sayfa || Bk.yeniler || []).length;
+      bi += bn ? tablo('Tohum Express\'te otomatik güncellenen fiyatlar', U.fiyat) + tablo('Tohum Express\'te otomatik güncellenen stoklar', U.stok) + tablo('Elle kontrol edilecek fiyatlar', U.onay, 'Fiyat farkı çok büyük olduğu için otomatik uygulanmadı.') + tablo('Bizde düzeltilmesi gerekenler (stok)', Bk.celiski) + tablo('Tedarikçide satışa kapananlar', Bk.kapanan) + tablo('Tedarikçide yeniden açılanlar', Bk.acilan) + tablo('Tedarikçide yeni ürün sayfaları', Bk.yeni_sayfa || Bk.yeniler) : bos; }
+    const govde = `<h1 style="font-size:20px;margin:0 0 6px">Günlük tedarikçi raporu</h1>
+<p style="margin:0">Fideler: <b>${F && F.yeni ? fn + ' değişiklik' : 'yeni tarama yok'}</b> · Saksılar (Serinova): <b>${Sr && Sr.yeni ? sn + ' değişiklik' : 'yeni tarama yok'}</b> · Canlı bitkiler: <b>${Bk && Bk.yeni ? bn + ' değişiklik' : 'yeni tarama yok'}</b></p>
+${bolum('#1f6b3a', '#f3f8ef', 'Fideler (Perlit Market ve HG Fide)', fi)}
+${bolum('#b0772a', '#fdf8f0', 'Saksılar (Serinova)', si)}
+${bolum('#5b7a99', '#f4f7fa', 'Canlı bitkiler (bitkim.com)', bi)}
+${dugme(SITE + '/yonetim#ayarlar', 'Panelde otomasyonları aç')}`;
+    return { konu: `Günlük tedarikçi raporu: fide ${F && F.yeni ? fn : '–'} · saksı ${Sr && Sr.yeni ? sn : '–'} · bitki ${Bk && Bk.yeni ? bn : '–'}`, html: kabuk('Günlük tedarikçi raporu', govde) };
+  },
   serinova_degisim(v) {
     const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
     const tablo = (b, L, not) => (L && L.length ? `<p style="margin:18px 0 6px;font-weight:bold">${b} (${L.length})</p>${not ? `<p style="margin:0 0 6px;font-size:13px;color:#5b665c">${not}</p>` : ''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${L.slice(0, 200).map(satir).join('')}</table>${L.length > 200 ? `<p style="font-size:13px;color:#5b665c">… ve ${L.length - 200} satır daha (panelde tamamı).</p>` : ''}` : '');
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Serinova stok takibi</h1>
-<p style="margin:0 0 4px">Serinova'daki ${v.urun} ürün sayfası ve ${v.okunan} satış kalemi tarandı${v.ilk ? ' (ilk tarama: bundan sonraki e-postalar bir önceki günle karşılaştırır)' : ''}. Katalogda otomatik değişiklik yapılmadı.</p>
+<p style="margin:0 0 4px">Serinova'daki ${v.urun} ürün sayfası ve ${v.okunan} satış kalemi tarandı${v.ilk ? ' (ilk tarama: bundan sonraki e-postalar bir önceki günle karşılaştırır)' : ''}. ${v.uygulanan && v.uygulanan.otomatik ? 'Bizdeki stoklar Serinova\'ya otomatik eşitlendi (fiyatlara dokunulmadı).' : 'Katalogda otomatik değişiklik yapılmadı.'}</p>
 ${v.hata && v.hata.length ? `<p style="margin:6px 0 0;font-size:13px;color:#7a5200">${v.hata.length} ürün sayfası okunamadı; onlar için önceki bilgi kullanıldı.</p>` : ''}
-${tablo('Bizde düzeltilmesi gerekenler', v.celiski, 'Serinova ile bizim stok durumumuz çelişiyor.')}${tablo('Satışa kapananlar', v.kapanan)}${tablo('Yeniden açılanlar', v.acilan)}${tablo('Yeni ürün ve seçenekler', v.yeni)}${tablo(`Stoğu ${v.esik} adet ve altında olanlar`, v.esikAlti)}${tablo('Stok adedi değişenler', v.degisen)}
+${tablo('Tohum Express\'te otomatik güncellenen stoklar', (v.uygulanan || {}).stok)}${tablo('Elle kontrol edilecek stoklar', (v.uygulanan || {}).onay, 'Bir turda çok sayıda ürün birden kapanacağı için otomatik uygulanmadı (Serinova sitesinde geçici bir sorun olabilir).')}${tablo('Bizde düzeltilmesi gerekenler', v.celiski, 'Serinova ile bizim stok durumumuz çelişiyor.')}${tablo('Satışa kapananlar', v.kapanan)}${tablo('Yeniden açılanlar', v.acilan)}${tablo('Yeni ürün ve seçenekler', v.yeni)}${tablo(`Stoğu ${v.esik} adet ve altında olanlar`, v.esikAlti)}${tablo('Stok adedi değişenler', v.degisen)}
 ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
     const n = (v.celiski || []).length + (v.kapanan || []).length + (v.acilan || []).length + (v.yeni || []).length;
     return { konu: `Serinova stok takibi: ${n ? n + ' önemli değişiklik' : 'günlük rapor'}${(v.esikAlti || []).length ? ', ' + v.esikAlti.length + ' kalem eşiğin altında' : ''}`, html: kabuk('Serinova stok takibi', govde) };
@@ -475,9 +509,9 @@ export async function testEpostasi(env, kime, konu, html) {
   kime = kime || a.bildirim || a.gonderen || a.kullanici; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime || '')) return { ok: false, hata: 'Geçerli bir e-posta adresi girin' };
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
-const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
+const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
 // Geçici SMTP hatasında (bağlantı koptu, zaman aşımı; ileti sunucuya geçmeden) e-posta KV'de sıraya alınır, saatlik zamanlayıcı 24 saat boyunca yeniden dener
-const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim'], BEKLE_MAX = 12;
+const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula', 'dusuk_stok', 'stok_tahmin', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet'], BEKLE_MAX = 12;
 export async function epostaYenidenDene(env) {
   try { const L = (await env.SIPARIS.list({ prefix: BEKLE, limit: 50 })).keys; let n = 0;
     for (const k of L) { if (n >= 10) break; const b = await env.SIPARIS.get(k.name, 'json'); if (!b) continue; if (!b.deneme && Date.now() - Date.parse(b.ilk) < 5 * 60e3) continue; n++; // yeni yazılan: gönderimi hâlâ sürüyor olabilir

@@ -8,8 +8,9 @@ import { epostaOlay } from './eposta.js';
 import { katalogOku, urunDisa } from './katalog-api.js';
 import { RAPOR as SR_RAPOR, DURUM as SR_DURUM } from './serinova-takip.js';
 import { RAPOR as BK_RAPOR, DURUM as BK_DURUM } from './bitkim-takip.js';
+import { tedarikOzet, SON as SON_OZET } from './tedarik-ozet.js';
 
-const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_esik: 10, bitkim_takip: true, bitkim_otomatik: true, bitkim_esik: 5 };
+const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_otomatik: true, serinova_esik: 10, tedarik_ozet: true, tedarik_ozet_saat: 9, bitkim_takip: true, bitkim_otomatik: true, bitkim_esik: 5 };
 export async function otoAyar(env) { return { ...VARSAYILAN, ...((await env.SIPARIS.get('oto-ayar', 'json')) || {}) }; }
 
 async function sonSiparisler(env, n) { const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c); return ad.slice(-n); }
@@ -59,10 +60,10 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
     let v = {}; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
     const a = await otoAyar(env);
     const iptalOnce = !!a.havale_iptal;
-    for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok', 'serinova_takip', 'bitkim_takip', 'bitkim_otomatik']) if (v[k] !== undefined) a[k] = !!v[k];
+    for (const k of ['havale_hatirlat', 'havale_iptal', 'dusuk_stok', 'serinova_takip', 'serinova_otomatik', 'tedarik_ozet', 'bitkim_takip', 'bitkim_otomatik']) if (v[k] !== undefined) a[k] = !!v[k];
     if (a.havale_iptal && !iptalOnce) a.havale_iptal_t = new Date().toISOString(); // açılış anı: yalnız bundan sonra gelen siparişler otomatik iptal edilir
     const sayi = (k, min, max, ad) => { if (v[k] === undefined) return null; const n = parseInt(v[k], 10); if (!(n >= min && n <= max)) return ad + ` ${min}–${max} arasında olmalı.`; a[k] = n; return null; };
-    const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği') || sayi('serinova_esik', 0, 100000, 'Serinova stok eşiği') || sayi('bitkim_esik', 0, 1000, 'Canlı bitki stok eşiği');
+    const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği') || sayi('serinova_esik', 0, 100000, 'Serinova stok eşiği') || sayi('bitkim_esik', 0, 1000, 'Canlı bitki stok eşiği') || sayi('tedarik_ozet_saat', 0, 23, 'Özet saati');
     if (h) return j({ hata: h }, 422);
     if (a.havale_iptal && a.havale_hatirlat && a.havale_hatirlat_saat >= a.havale_iptal_saat) return j({ hata: 'Hatırlatma, iptalden önce gitmeli: hatırlatma saati iptal süresinden küçük olmalı.' }, 422);
     await env.SIPARIS.put('oto-ayar', JSON.stringify(a)); return j({ data: a });
@@ -75,6 +76,8 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
   if (p === '/automations/serinova' && req.method === 'GET') { // Serinova takibi: son rapor ve süren turun ilerlemesi
     const [r, d] = await Promise.all([env.SIPARIS.get(SR_RAPOR, 'json'), env.SIPARIS.get(SR_DURUM, 'json')]);
     return j({ data: { rapor: r || null, tur: d && d.yollar ? { i: d.i, n: d.yollar.length, basla: d.basla } : null, bitis: (d && d.bitis) || null, yok: !!(d && d.yok) } }); }
+  if (p === '/automations/supplier-summary/send' && req.method === 'POST') { const r = await tedarikOzet(env, { zorla: true, ayar: await otoAyar(env) }); if (!r) return j({ hata: 'Henüz tamamlanmış bir tarama yok.' }, 409); if (r.r && r.r.ok === false) return j({ hata: r.r.hata || 'E-posta gönderilemedi' }, 502); return j({ data: { ok: true } }); }
+  if (p === '/automations/supplier-summary' && req.method === 'GET') return j({ data: (await env.SIPARIS.get(SON_OZET, 'json')) || null });
   if (p === '/automations/serinova/send' && req.method === 'POST') { const r = await env.SIPARIS.get(SR_RAPOR, 'json'); if (!r) return j({ hata: 'Henüz tamamlanmış bir tarama yok.' }, 409); await epostaOlay(env, 'serinova_degisim', r); return j({ data: { ok: true } }); }
   if (p === '/automations/bitkim' && req.method === 'GET') { // canlı bitki tedarikçi takibi: son rapor ve süren tur
     const [r, d] = await Promise.all([env.SIPARIS.get(BK_RAPOR, 'json'), env.SIPARIS.get(BK_DURUM, 'json')]);
