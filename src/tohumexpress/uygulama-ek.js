@@ -71,7 +71,7 @@ async function soruIndeks(env, slug) { let I = await env.SIPARIS.get('soru-s:' +
 async function soruIndeksDegis(env, slug, id, ekle) { const I = (await soruIndeks(env, slug)).filter((x) => x !== id); if (ekle) I.unshift(id); await env.SIPARIS.put('soru-s:' + slug, JSON.stringify(I.slice(0, 2000))); }
 async function soruYayinYaz(env, slug) {
   const I = await soruIndeks(env, slug), Y = [];
-  for (let i = 0; i < Math.min(I.length, 400) && Y.length < 50; i += 50) for (const q of (await Promise.all(I.slice(i, i + 50).map((id) => env.SIPARIS.get('soru:' + id, 'json'))))) if (q && q.slug === slug && q.durum === 'yayinda' && q.cevap && Y.length < 50) Y.push(soruDisa(q));
+  for (let i = 0; i < Math.min(I.length, 800) && Y.length < 700; i += 50) for (const q of (await Promise.all(I.slice(i, i + 50).map((id) => env.SIPARIS.get('soru:' + id, 'json'))))) if (q && q.slug === slug && q.durum === 'yayinda' && q.cevap && Y.length < 700) Y.push(soruDisa(q));
   await env.SIPARIS.put('soru-u:' + slug, JSON.stringify(Y));
 }
 async function soruPublic(req, env, j, url, K) {
