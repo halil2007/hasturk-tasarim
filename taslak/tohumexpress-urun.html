@@ -778,24 +778,59 @@ nav.cats ul { overflow-x: auto; scrollbar-width: none; } nav.cats a { white-spac
   .qmore { margin-top: 16px; height: 44px; padding: 0 20px; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; font-weight: 600; color: var(--g); }
   @media (max-width: 1000px) { .qa { grid-template-columns: 1fr; gap: 26px; } }
   @media (max-width: 860px) { .qa-side h2 { font-size: 25px; } .qrow { grid-template-columns: 1fr; } }
-  .rv { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 44px; align-items: start; }
-  .rv-side h2 { font-size: 30px; margin: 0 0 14px; color: var(--g-dd); line-height: 1.15; }
-  .rv-avg { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; } .rv-avg b { font-size: 44px; color: var(--g-dd); line-height: 1; }
-  .rv-avg small { display: block; color: var(--muted); font-size: 13px; }
+  .rv { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .rv-side { position: sticky; top: 96px; min-width: 0; } .rv-main { min-width: 0; }
+  .rv-side h2 { font-size: 30px; margin: 0 0 18px; color: var(--g-dd); line-height: 1.15; }
+  .rv-avg { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; } .rv-avg b { font-size: 48px; color: var(--g-dd); line-height: 1; font-variant-numeric: tabular-nums; }
+  .rv-avg small { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
   .stars { color: #f5a300; letter-spacing: 2px; font-size: 18px; } .stars i { color: #d9ddd6; font-style: normal; }
-  .rv-d { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); padding: 3px 0; }
+  .rv-d { display: grid; grid-template-columns: 38px minmax(0, 1fr) 46px; gap: 10px; align-items: center; width: 100%; font: inherit; font-size: 13px; color: var(--muted); padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); background: none; border: 0; border-radius: 8px; cursor: pointer; text-align: left; }
+  .rv-d:hover { background: var(--cream); } .rv-d[aria-pressed="true"] { background: var(--g-s); color: var(--g-dd); font-weight: 700; } .rv-d:disabled { cursor: default; opacity: .55; } .rv-d:disabled:hover { background: none; }
+  .rv-d span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
   .rv-d .tr { height: 8px; background: #eceff0; border-radius: 4px; overflow: hidden; } .rv-d .tr i { display: block; height: 100%; background: #f5a300; border-radius: 4px; }
-  .rv-src { font-size: 12.5px; color: var(--muted); background: var(--cream); border-radius: 12px; padding: 10px 12px; margin: 16px 0 0; }
-  .rv-i { padding: 16px 0; border-bottom: 1px solid var(--line); } .rv-i:first-child { padding-top: 0; }
-  .rv-i .h { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .rv-i .h .stars { font-size: 14px; }
-  .rv-i b { font-size: 15px; } .rv-i p { margin: 6px 0 4px; color: #384239; font-size: 15px; } .rv-i small { color: var(--muted); font-size: 12.5px; }
-  .rv-i .ok { color: var(--g); font-weight: 600; }
-  .rv-f { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 6px; } .rv-f button { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; width: 84px; height: 84px; background: #f4f6f2; cursor: zoom-in; }
+  .rv-src { font-size: 12.5px; color: var(--muted); background: var(--cream); border-radius: 12px; padding: 10px 12px; margin: 18px 0 0; line-height: 1.5; }
+  .rv-gal { margin: 0 0 22px; } .rv-gal .gh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .rv-gal h3 { margin: 0; font-size: 17px; color: var(--g-dd); } .rv-gal h3 small { font-weight: 500; color: var(--muted); font-size: 13.5px; }
+  .rv-gal .gs { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; scrollbar-width: thin; }
+  .rv-gal .gs button { flex: none; width: 96px; height: 96px; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #f4f6f2; cursor: zoom-in; scroll-snap-align: start; }
+  .rv-gal .gs img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; } .rv-gal .gs button:hover img { transform: scale(1.04); }
+  .rv-lnk { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--g); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .rv-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; background: var(--cream); border-radius: 14px; margin-bottom: 6px; }
+  .rv-bar .ara { flex: 1 1 220px; position: relative; } .rv-bar .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .rv-bar .ara svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .rv-bar input, .rv-bar select { height: 40px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font: inherit; font-size: 14px; color: var(--ink); }
+  .rv-bar input { width: 100%; padding: 0 12px 0 34px; } .rv-bar select { padding: 0 30px 0 12px; max-width: 100%; }
+  .rv-bar input:focus, .rv-bar select:focus, .rv-ch:focus-visible { outline: 2px solid var(--g); outline-offset: 1px; }
+  .rv-ch { height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .rv-ch[aria-pressed="true"] { background: var(--g); border-color: var(--g); color: #fff; }
+  .rv-st { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-height: 34px; margin: 6px 0 4px; font-size: 13.5px; color: var(--muted); }
+  .rv-list { min-height: 120px; transition: opacity .15s; } .rv-list[aria-busy="true"] { opacity: .45; }
+  .rv-i { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .rv-i .h { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .rv-i .h .stars { font-size: 15px; } .rv-i .h small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .rv-i .vr { display: inline-block; margin: 8px 0 0; font-size: 12.5px; color: #3c4a3f; background: var(--g-s); border-radius: 999px; padding: 2px 10px; } .rv-i .vr b { font-weight: 600; color: var(--g-dd); }
+  .rv-i h4 { margin: 8px 0 0; font-size: 15.5px; color: var(--ink); }
+  .rv-i p { margin: 8px 0 6px; color: #344036; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; } .rv-i p.kis { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .rv-i .bos { color: var(--muted); font-size: 14px; margin: 6px 0; }
+  .rv-i .ft { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; } .rv-i .ok { color: var(--g); font-weight: 600; }
+  .rv-f { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 6px; } .rv-f button { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; width: 84px; height: 84px; background: #f4f6f2; cursor: zoom-in; }
   .rv-f img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .rv-lb { position: fixed; inset: 0; z-index: 9999; background: rgba(12,18,14,.88); display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .rv-lb img { max-width: 100%; max-height: 88vh; border-radius: 10px; } .rv-lb button { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 24px; cursor: pointer; }
-  .rv-more { margin-top: 14px; height: 42px; padding: 0 18px; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; font-weight: 600; color: var(--g); }
-  @media (max-width: 1000px) { .rv { grid-template-columns: 1fr; gap: 20px; } .rv-side h2 { font-size: 25px; } }
+  .rv-bos { padding: 34px 0; text-align: center; color: var(--muted); } .rv-bos b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+  .rv-more { display: block; margin: 18px auto 0; height: 46px; padding: 0 26px; border: 1.5px solid var(--g); background: #fff; border-radius: 999px; font: inherit; font-weight: 700; color: var(--g); cursor: pointer; }
+  .rv-more:hover { background: var(--g-s); } .rv-more:disabled { opacity: .6; cursor: progress; }
+  .rv-lb { position: fixed; inset: 0; z-index: 2147483001; background: rgba(10,16,12,.97); display: grid; grid-template-rows: 1fr auto; color: #fff; }
+  .rv-lb .ph { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 56px 64px 12px; touch-action: pan-y; }
+  .rv-lb .ph img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; user-select: none; }
+  .rv-lb .x, .rv-lb .nv { position: absolute; border: 0; background: rgba(255,255,255,.95); color: #17201a; border-radius: 50%; width: 46px; height: 46px; font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .rv-lb .x { top: 10px; right: 12px; } .rv-lb .nv { top: 50%; transform: translateY(-50%); } .rv-lb .nv.o { left: 12px; } .rv-lb .nv.s { right: 12px; } .rv-lb .nv:disabled { opacity: .3; cursor: default; }
+  .rv-lb .sy { position: absolute; top: 20px; left: 18px; font-size: 13px; color: #d7ddd8; font-variant-numeric: tabular-nums; }
+  .rv-lb .cap { max-width: 760px; width: 100%; margin: 0 auto; padding: 12px 18px 20px; max-height: 32vh; overflow: auto; } .rv-lb .cap .stars i { color: #5b645d; }
+  .rv-lb .cap p { margin: 6px 0 4px; font-size: 14.5px; line-height: 1.55; color: #eef2ee; white-space: pre-line; } .rv-lb .cap small { color: #b9c2bb; font-size: 12.5px; }
+  .rv-gr { position: fixed; inset: 0; z-index: 2147483000; background: #fff; overflow: auto; padding: 0 0 30px; }
+  .rv-gr .gt { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--line); z-index: 1; }
+  .rv-gr .gt h3 { margin: 0; font-size: 18px; color: var(--g-dd); } .rv-gr .gt button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 22px; cursor: pointer; }
+  .rv-gr .gg { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding: 16px 20px; max-width: 1200px; margin: 0 auto; }
+  .rv-gr .gg button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #f4f6f2; cursor: zoom-in; } .rv-gr .gg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 1000px) { .rv { grid-template-columns: minmax(0, 1fr); gap: 22px; } .rv-side { position: static; } .rv-side h2 { font-size: 25px; } }
+  @media (max-width: 640px) { .rv-bar { padding: 10px; } .rv-bar .ara { flex-basis: 100%; } .rv-bar select { flex: 1 1 140px; } .rv-gal .gs button { width: 82px; height: 82px; } .rv-lb .ph { padding: 56px 8px 8px; } .rv-lb .nv { top: auto; bottom: -4px; transform: none; width: 42px; height: 42px; } .rv-lb .nv.o { left: calc(50% - 52px); } .rv-lb .nv.s { right: calc(50% - 52px); } .rv-lb .cap { padding-top: 46px; } .rv-gr .gg { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; } }
   .stickybuy { display: none; position: fixed; left: 0; right: 0; bottom: 58px; z-index: 29; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px; gap: 12px; align-items: center; box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
   .stickybuy .wa3 { width: 46px; height: 46px; flex: none; border-radius: 12px; background: #25d366; color: #fff; display: grid; place-items: center; }
   .stickybuy .wa3 svg { width: 24px; height: 24px; }
@@ -1100,16 +1135,26 @@ window.teKalem = function (k, n) { var u = (window.URUN || {})[k] || (typeof URU
     <div class="rail" id="benzer"></div>
   </section>
 
-  <section class="blk" id="yorumlar">
+  <section class="blk" id="yorumlar" aria-labelledby="rvBaslik">
     <div class="rv">
       <div class="rv-side">
         <span class="eyb">Müşteri yorumları</span>
-        <h2 class="serif">Bu ürünü kullananlar ne diyor?</h2>
+        <h2 class="serif" id="rvBaslik">Bu ürünü kullananlar ne diyor?</h2>
         <div class="rv-avg"><b id="rvAvg"></b><span><span class="stars" id="rvStars"></span><small id="rvCnt"></small></span></div>
-        <div id="rvDist"></div>
-        <p class="rv-src">Ürünü satın aldıysanız, teslimattan birkaç gün sonra size gelen e-postadaki bağlantıdan yorum yazabilirsiniz.</p>
+        <div id="rvDist" role="group" aria-label="Puana göre süz"></div>
+        <p class="rv-src">Ürünü satın aldıysanız, teslimattan birkaç gün sonra size gelen e-postadaki bağlantıdan yorum yazabilir, fotoğraf ekleyebilirsiniz.</p>
       </div>
-      <div class="rv-list" id="rvList"></div>
+      <div class="rv-main">
+        <div class="rv-gal" id="rvGal" hidden></div>
+        <div class="rv-bar" id="rvBar" role="search">
+          <label class="ara"><span class="vh">Yorumlarda ara</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="rvAra" placeholder="Yorumlarda kelime bul" enterkeyhint="search" spellcheck="false" maxlength="80" autocomplete="off"></label>
+          <button type="button" class="rv-ch" id="rvFoto" aria-pressed="false" hidden>Fotoğraflı</button>
+          <select id="rvVar" aria-label="Seçeneğe göre süz" hidden></select>
+          <select id="rvSira" aria-label="Sırala"><option value="onerilen">Önerilen</option><option value="yeni">En yeni</option><option value="yuksek">En yüksek puan</option><option value="dusuk">En düşük puan</option></select>
+        </div>
+        <div class="rv-st" id="rvSt" role="status" aria-live="polite"></div>
+        <div class="rv-list" id="rvList"></div>
+      </div>
     </div>
   </section>
 
@@ -1828,25 +1873,96 @@ document.querySelectorAll('.qty button').forEach((b, i) => b.onclick = () => { q
 q.addEventListener('change', () => { q.value = adSinir(q.value); });
 if (ADS.mn > 1 || ADS.mx < 99) { q.value = adSinir(q.value); document.querySelector('.qty').insertAdjacentHTML('afterend', '<small class="adSn" style="display:block;flex-basis:100%;color:var(--muted);font-size:12.5px;margin-top:4px">' + [ADS.mn > 1 ? 'En az ' + ADS.mn + ' adet' : '', ADS.mx < 99 ? 'sepet başına en çok ' + ADS.mx + ' adet' : ''].filter(Boolean).join(' · ').replace(/^s/, 'S') + '</small>'); }
 document.querySelector('#yb [data-m="' + (new Date().getMonth() + 1) + '"]').classList.add('cur');
-// Müşteri yorumları. a:1 = önceki mağazadan aktarılan yorum: sayfada görünür, Google'a (JSON-LD) bildirilmez.
-const YORUM = (YALL[UU] || []);
+// Müşteri yorumları. a:1 = önceki mağazadan / pazaryerinden aktarılan yorum: sayfada görünür, Google'a (JSON-LD) bildirilmez.
+// Sunucu sayfaya özet (window.YOZ) ve ilk 10 yorumu gömer; süzme, sıralama, arama ve sonraki sayfalar /api/yorumlar'dan gelir.
+// YOZ yoksa (taslak dosya doğrudan açıldığında) tüm liste sayfadadır ve aynı işlemler tarayıcıda yapılır.
 const yild = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>';
 const AYK2 = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const RVFOTO = /^(\/yorum-foto\/[\w-]+\/\d|\/g\/ty-yorum\/[0-9a-f]{20}\.webp)$/;
+const sayiTR = (n) => Number(n).toLocaleString('tr-TR');
+const rvKucuk = (x) => String(x || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr');
+const RV_YEREL = !window.YOZ;
+const RV_TUM = RV_YEREL ? (YALL[UU] || []).filter((x) => x && x.y >= 1 && x.y <= 5) : null;
+const rvOzet = (L) => { const V = {}; let foto = 0, fotoN = 0, yazi = 0; for (const y of L) { const f = (y.f || []).filter((u) => RVFOTO.test(u)).length; if (f) { foto++; fotoN += f; } if (y.m) yazi++; if (y.v) V[y.v] = (V[y.v] || 0) + 1; }
+  const G = []; for (const y of L) for (const u of y.f || []) if (RVFOTO.test(u)) G.push({ u, y: y.y, m: y.m || '', t: y.t || '', v: y.v || '', k: y.k || '' });
+  return { n: L.length, ort: L.length ? Math.round(L.reduce((t, y) => t + y.y, 0) / L.length * 10) / 10 : 0, dag: [5, 4, 3, 2, 1].map((k) => L.filter((y) => y.y === k).length), foto, fotoN, yazi, var: Object.entries(V).sort((a, b) => b[1] - a[1]), galeri: { toplam: G.length, liste: G } }; };
+const RVZ = window.YOZ || rvOzet(RV_TUM);
 (function () {
-  const L = YORUM; if (!L.length) { document.getElementById('yorumlar').remove(); return; }
-  const ort = L.reduce((t, x) => t + x.y, 0) / L.length;
-  document.getElementById('rvAvg').textContent = ort.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
-  document.getElementById('rvStars').innerHTML = yild(Math.round(ort));
-  document.getElementById('rvCnt').textContent = L.length + ' değerlendirme';
-  document.getElementById('rvDist').innerHTML = [5, 4, 3, 2, 1].map((n) => { const c = L.filter((x) => x.y === n).length; return `<div class="rv-d"><span>${n} ★</span><span class="tr"><i style="width:${c / L.length * 100}%"></i></span><span>${c}</span></div>`; }).join('');
-  /* yazılı yorumlar üstte, yalnız yıldız verenler altta */
-  const yaz = [...L.filter((x) => x.m || x.f), ...L.filter((x) => !x.m && !x.f)];
-  document.getElementById('rvList').addEventListener('click', (e) => { const b = e.target.closest('[data-rvf]'); if (!b) return; const d = document.createElement('div'); d.className = 'rv-lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Müşteri fotoğrafı'); d.innerHTML = '<img alt="Müşteri fotoğrafı"><button type="button" aria-label="Kapat">×</button>'; d.querySelector('img').src = b.dataset.rvf; const kapat = () => { d.remove(); removeEventListener('keydown', tus); b.focus(); }, tus = (ev) => { if (ev.key === 'Escape') kapat(); }; d.onclick = (ev) => { if (ev.target === d || ev.target.closest('button')) kapat(); }; addEventListener('keydown', tus); document.body.appendChild(d); d.querySelector('button').focus(); });
-  let goster = 6;
-  const ciz = () => { document.getElementById('rvList').innerHTML = (yaz.length ? yaz.slice(0, goster).map((x) => { const [yy, aa, gg] = x.t.split('-'); return `<div class="rv-i"><div class="h"><span class="stars">${yild(x.y)}</span><small>${+gg} ${AYK2[+aa - 1]} ${yy}</small></div>${x.b ? `<b>${esc(x.b)}</b>` : ''}${x.m ? `<p>${esc(x.m)}</p>` : '<p style="color:var(--muted);font-size:14px;margin:4px 0">Yalnızca puan verdi.</p>'}${(x.f || []).length ? `<div class="rv-f">${x.f.filter((u) => /^\/yorum-foto\/[\w-]+\/\d$/.test(u)).map((u, k) => `<button type="button" data-rvf="${esc(u)}" aria-label="Müşteri fotoğrafı ${k + 1}"><img src="${esc(u)}" alt="Müşteri fotoğrafı" loading="lazy"></button>`).join('')}</div>` : ''}<small>${esc(x.k)} · <span class="ok">✓ Doğrulanmış alışveriş</span></small></div>`; }).join('') : `<p style="color:var(--muted)">Bu ürün ${L.length} müşteri tarafından puanlandı; henüz yazılı yorum yok. İlk yorumu siz yazın.</p>`) + (yaz.length > goster ? `<button class="rv-more" id="rvMore">Daha fazla göster (${yaz.length - goster} değerlendirme daha)</button>` : ''); const b = document.getElementById('rvMore'); if (b) b.onclick = () => { goster += 10; ciz(); }; };
-  ciz();
-  // Google'a yalnız bu sitede yazılan (a≠1) yorumlar bildirilir
-  const yerel = L.filter((x) => !x.a);
+  const sec = document.getElementById('yorumlar'); if (!RVZ.n) { sec.remove(); return; }
+  const $ = (id) => document.getElementById(id), liste = $('rvList'), durum = $('rvSt');
+  const Q = { y: 0, foto: false, v: '', ara: '', sira: 'onerilen' };
+  let gosterilen = [], toplam = 0, istekNo = 0;
+  const tarih = (t) => { const [yy, aa, gg] = String(t || '').split('-'); return yy && aa ? `${+gg} ${AYK2[+aa - 1]} ${yy}` : ''; };
+  // ---- özet: ortalama, dağılım (tıklanınca o puan süzülür)
+  $('rvAvg').textContent = RVZ.ort.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  $('rvStars').innerHTML = yild(Math.round(RVZ.ort)); $('rvStars').setAttribute('aria-label', '5 üzerinden ' + RVZ.ort.toLocaleString('tr-TR') + ' puan');
+  $('rvCnt').textContent = sayiTR(RVZ.n) + ' değerlendirme' + (RVZ.yazi ? ' · ' + sayiTR(RVZ.yazi) + ' yorum' : '');
+  $('rvDist').innerHTML = [5, 4, 3, 2, 1].map((n, i) => { const c = RVZ.dag[i]; return `<button type="button" class="rv-d" data-y="${n}" aria-pressed="false"${c ? '' : ' disabled'} aria-label="${n} yıldızlı ${c} değerlendirmeyi göster"><span>${n} ★</span><span class="tr"><i style="width:${c / RVZ.n * 100}%"></i></span><span>${sayiTR(c)}</span></button>`; }).join('');
+  $('rvDist').addEventListener('click', (e) => { const b = e.target.closest('.rv-d'); if (!b || b.disabled) return; const y = +b.dataset.y; Q.y = Q.y === y ? 0 : y; yukle(true); });
+  // ---- araç çubuğu
+  if (RVZ.foto) { const b = $('rvFoto'); b.hidden = false; b.textContent = 'Fotoğraflı (' + sayiTR(RVZ.foto) + ')'; b.onclick = () => { Q.foto = !Q.foto; yukle(true); }; }
+  if ((RVZ.var || []).length > 1) { const s = $('rvVar'); s.hidden = false; s.innerHTML = '<option value="">Tüm seçenekler</option>' + RVZ.var.map(([v, c]) => `<option value="${esc(v)}">${esc(v)} (${sayiTR(c)})</option>`).join(''); s.onchange = () => { Q.v = s.value; yukle(true); }; }
+  $('rvSira').onchange = (e) => { Q.sira = e.target.value; yukle(true); };
+  let araZ; $('rvAra').addEventListener('input', (e) => { clearTimeout(araZ); araZ = setTimeout(() => { const v = e.target.value.trim(); if (v === Q.ara) return; Q.ara = v; yukle(true); }, 320); });
+  // ---- veri: sunucudan ya da (taslakta) tarayıcıda
+  const yerelSorgu = (s, n) => { let R = RV_TUM; if (Q.y) R = R.filter((y) => y.y === Q.y); if (Q.foto) R = R.filter((y) => (y.f || []).some((u) => RVFOTO.test(u))); if (Q.v) R = R.filter((y) => y.v === Q.v);
+    if (Q.ara) { const a = rvKucuk(Q.ara).split(/\s+/).filter(Boolean); R = R.filter((y) => { const t = rvKucuk((y.b || '') + ' ' + (y.m || '') + ' ' + (y.v || '')); return a.every((w) => t.includes(w)); }); }
+    if (Q.sira === 'yeni') R = [...R].sort((a, b) => String(b.t).localeCompare(String(a.t))); else if (Q.sira === 'yuksek') R = [...R].sort((a, b) => b.y - a.y || String(b.t).localeCompare(String(a.t))); else if (Q.sira === 'dusuk') R = [...R].sort((a, b) => a.y - b.y || String(b.t).localeCompare(String(a.t))); else R = [...R.filter((x) => x.m || x.f), ...R.filter((x) => !x.m && !x.f)];
+    return Promise.resolve({ toplam: R.length, liste: R.slice(s, s + n) }); };
+  const sorgu = (s, n) => { if (RV_YEREL) return yerelSorgu(s, n); const p = new URLSearchParams({ u: UU, s, n }); if (Q.y) p.set('y', Q.y); if (Q.foto) p.set('foto', '1'); if (Q.v) p.set('v', Q.v); if (Q.ara) p.set('ara', Q.ara); if (Q.sira !== 'onerilen') p.set('sira', Q.sira); return fetch('/api/yorumlar?' + p).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  // ---- çizim
+  const kart = (x, i) => { const f = (x.f || []).filter((u) => RVFOTO.test(u)), uzun = (x.m || '').length > 380;
+    return `<article class="rv-i"><div class="h"><span class="stars" aria-label="5 üzerinden ${x.y} yıldız">${yild(x.y)}</span><small>${tarih(x.t)}</small></div>${x.v ? `<span class="vr">Seçenek: <b>${esc(x.v)}</b></span>` : ''}${x.b ? `<h4>${esc(x.b)}</h4>` : ''}${x.m ? `<p${uzun ? ' class="kis"' : ''}>${esc(x.m)}</p>${uzun ? '<button type="button" class="rv-lnk" data-dev>Devamını oku</button>' : ''}` : '<p class="bos">Yalnızca puan verdi.</p>'}${f.length ? `<div class="rv-f">${f.map((u, k) => `<button type="button" data-ri="${i}" data-fk="${k}" aria-label="Müşteri fotoğrafı ${k + 1} / ${f.length}, büyüt"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" width="84" height="84"></button>`).join('')}</div>` : ''}<div class="ft">${x.k ? `<span>${esc(x.k)}</span><span aria-hidden="true">·</span>` : ''}<span class="ok">✓ ${x.a ? 'Ürünü satın aldı' : 'Doğrulanmış alışveriş'}</span></div></article>`; };
+  const durumYaz = () => { const sz = []; if (Q.y) sz.push(Q.y + ' yıldız'); if (Q.foto) sz.push('fotoğraflı'); if (Q.v) sz.push(Q.v); if (Q.ara) sz.push('“' + Q.ara + '”');
+    durum.innerHTML = (sz.length ? `<span>${esc(sz.join(' · '))}: <b>${sayiTR(toplam)}</b> sonuç</span><button type="button" class="rv-lnk" id="rvTemiz">Süzgeci temizle</button>` : `<span>${sayiTR(toplam)} değerlendirme · ${sayiTR(Math.min(gosterilen.length, toplam))} gösteriliyor</span>`);
+    const t = $('rvTemiz'); if (t) t.onclick = () => { Object.assign(Q, { y: 0, foto: false, v: '', ara: '' }); $('rvAra').value = ''; if (!$('rvVar').hidden) $('rvVar').value = ''; yukle(true); };
+    document.querySelectorAll('.rv-d').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.y === Q.y))); $('rvFoto').setAttribute('aria-pressed', String(Q.foto)); };
+  const ciz = () => { const kalan = toplam - gosterilen.length;
+    liste.innerHTML = gosterilen.length ? gosterilen.map(kart).join('') + (kalan > 0 ? `<button type="button" class="rv-more" id="rvMore">Daha fazla yorum göster (${sayiTR(kalan)})</button>` : '')
+      : `<div class="rv-bos"><b>Bu süzgece uyan yorum yok.</b>Başka bir puan ya da kelime deneyin.</div>`;
+    liste.querySelectorAll('p.kis').forEach((p) => { if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove('kis'); const d = p.nextElementSibling; if (d && d.hasAttribute('data-dev')) d.remove(); } });
+    const b = $('rvMore'); if (b) b.onclick = () => yukle(false); durumYaz(); };
+  const yukle = (bastan) => { const no = ++istekNo, s = bastan ? 0 : gosterilen.length; liste.setAttribute('aria-busy', 'true'); const mb = $('rvMore'); if (mb) { mb.disabled = true; mb.textContent = 'Yükleniyor…'; }
+    sorgu(s, bastan ? 10 : 20).then((d) => { if (no !== istekNo) return; toplam = d.toplam; gosterilen = bastan ? d.liste : gosterilen.concat(d.liste); liste.removeAttribute('aria-busy'); ciz();
+      if (!bastan) { const k = liste.querySelectorAll('.rv-i')[s]; if (k) k.querySelector('.h').setAttribute('tabindex', '-1'), k.querySelector('.h').focus({ preventScroll: true }); } })
+      .catch(() => { if (no !== istekNo) return; liste.removeAttribute('aria-busy'); durum.innerHTML = '<span>Yorumlar yüklenemedi.</span><button type="button" class="rv-lnk" id="rvTekrar">Tekrar dene</button>'; $('rvTekrar').onclick = () => yukle(bastan); const m2 = $('rvMore'); if (m2) { m2.disabled = false; m2.textContent = 'Daha fazla yorum göster'; } }); };
+  liste.addEventListener('click', (e) => { const d = e.target.closest('[data-dev]'); if (d) { const p = d.previousElementSibling; p.classList.remove('kis'); d.remove(); return; }
+    const b = e.target.closest('[data-ri]'); if (!b) return; const x = gosterilen[+b.dataset.ri]; if (!x) return;
+    const F = (x.f || []).filter((u) => RVFOTO.test(u)).map((u) => ({ u, y: x.y, m: x.m || '', t: x.t, v: x.v || '', k: x.k || '' })); goruntule(F, +b.dataset.fk, F.length, null, b); });
+  // ---- büyük görünüm: ok tuşları, kaydırma, sayaç; galeriden açılınca sonraki fotoğraflar sunucudan gelir
+  const goruntule = (F, i, top, dahaGetir, geri) => {
+    const d = document.createElement('div'); d.className = 'rv-lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Müşteri fotoğrafları');
+    d.innerHTML = '<div class="ph"><span class="sy"></span><img alt=""><button type="button" class="nv o" aria-label="Önceki fotoğraf">‹</button><button type="button" class="nv s" aria-label="Sonraki fotoğraf">›</button><button type="button" class="x" aria-label="Kapat">×</button></div><div class="cap"></div>';
+    const img = d.querySelector('img'), cap = d.querySelector('.cap'), sy = d.querySelector('.sy'), o = d.querySelector('.o'), s = d.querySelector('.s');
+    const goster = () => { const x = F[i]; if (!x) return; img.src = x.u; img.alt = 'Müşteri fotoğrafı ' + (i + 1); sy.textContent = sayiTR(i + 1) + ' / ' + sayiTR(top);
+      cap.innerHTML = `<span class="stars" style="font-size:15px">${yild(x.y)}</span>${x.v ? ` <small>· ${esc(x.v)}</small>` : ''}${x.m ? `<p>${esc(x.m)}</p>` : ''}<small>${esc([x.k, tarih(x.t)].filter(Boolean).join(' · '))}</small>`;
+      o.disabled = i <= 0; s.disabled = i >= top - 1; if (F[i + 1]) new Image().src = F[i + 1].u; if (dahaGetir && i >= F.length - 4 && F.length < top) dahaGetir(F); };
+    const git = (k) => { if (k < 0 || k >= top) return; if (k >= F.length) { if (dahaGetir) dahaGetir(F).then(() => { if (F[k]) { i = k; goster(); } }); return; } i = k; goster(); };
+    const kapat = () => { d.remove(); removeEventListener('keydown', tus); document.documentElement.style.overflow = ''; if (geri) geri.focus(); };
+    const tus = (e) => { if (e.key === 'Escape') kapat(); else if (e.key === 'ArrowLeft') git(i - 1); else if (e.key === 'ArrowRight') git(i + 1); else if (e.key === 'Tab') { const B = [...d.querySelectorAll('button:not(:disabled)')]; const k = B.indexOf(document.activeElement); if (e.shiftKey && k <= 0) { e.preventDefault(); B[B.length - 1].focus(); } else if (!e.shiftKey && k === B.length - 1) { e.preventDefault(); B[0].focus(); } } };
+    o.onclick = () => git(i - 1); s.onclick = () => git(i + 1); d.querySelector('.x').onclick = kapat; d.querySelector('.ph').addEventListener('click', (e) => { if (e.target.classList.contains('ph')) kapat(); });
+    let x0 = null; d.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true }); d.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) git(dx < 0 ? i + 1 : i - 1); });
+    addEventListener('keydown', tus); document.documentElement.style.overflow = 'hidden'; document.body.appendChild(d); goster(); d.querySelector('.x').focus(); };
+  // ---- müşteri fotoğrafları şeridi + "Tümünü gör" ızgarası
+  const G = RVZ.galeri || { toplam: 0, liste: [] };
+  let galBekle = null; const galDaha = (F) => { if (RV_YEREL || galBekle || F.length >= G.toplam) return galBekle || Promise.resolve();
+    galBekle = fetch('/api/yorumlar?' + new URLSearchParams({ u: UU, galeri: 1, s: F.length, n: 48 })).then((r) => r.json()).then((d) => { for (const x of d.liste || []) F.push(x); }).catch(() => {}).finally(() => { galBekle = null; }); return galBekle; };
+  if (G.toplam) { const gal = $('rvGal'); gal.hidden = false;
+    gal.innerHTML = `<div class="gh"><h3>Müşteri fotoğrafları <small>(${sayiTR(G.toplam)})</small></h3>${G.toplam > 6 ? '<button type="button" class="rv-lnk" id="rvGalT">Tümünü gör</button>' : ''}</div><div class="gs">${G.liste.slice(0, 16).map((x, i) => `<button type="button" data-gi="${i}" aria-label="Müşteri fotoğrafı ${i + 1}, büyüt"><img src="${esc(x.u)}" alt="" loading="lazy" decoding="async" width="96" height="96"></button>`).join('')}</div>`;
+    gal.addEventListener('click', (e) => { const b = e.target.closest('[data-gi]'); if (b && !b.closest('.rv-gr')) goruntule(G.liste, +b.dataset.gi, G.toplam, galDaha, b); });
+    const t = $('rvGalT'); if (t) t.onclick = () => { const w = document.createElement('div'); w.className = 'rv-gr'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Tüm müşteri fotoğrafları');
+      w.innerHTML = `<div class="gt"><h3>Müşteri fotoğrafları (${sayiTR(G.toplam)})</h3><button type="button" aria-label="Kapat">×</button></div><div class="gg"></div><div style="text-align:center"><button type="button" class="rv-more" hidden>Daha fazla fotoğraf</button></div>`;
+      const gg = w.querySelector('.gg'), dm = w.querySelector('.rv-more'); let n = 0;
+      const ekle = () => { gg.insertAdjacentHTML('beforeend', G.liste.slice(n).map((x, k) => `<button type="button" data-gg="${n + k}" aria-label="Müşteri fotoğrafı ${n + k + 1}, büyüt"><img src="${esc(x.u)}" alt="" loading="lazy" decoding="async"></button>`).join('')); n = G.liste.length; dm.hidden = n >= G.toplam; };
+      dm.onclick = () => { dm.disabled = true; galDaha(G.liste).then(() => { dm.disabled = false; ekle(); }); };
+      const kapat = () => { w.remove(); removeEventListener('keydown', tus); document.documentElement.style.overflow = ''; t.focus(); }, tus = (e) => { if (e.key === 'Escape' && !document.querySelector('.rv-lb')) kapat(); };
+      w.querySelector('.gt button').onclick = kapat; gg.addEventListener('click', (e) => { const b = e.target.closest('[data-gg]'); if (b) goruntule(G.liste, +b.dataset.gg, G.toplam, (F) => galDaha(F).then(ekle), b); });
+      addEventListener('keydown', tus); document.documentElement.style.overflow = 'hidden'; document.body.appendChild(w); ekle(); galDaha(G.liste).then(ekle); w.querySelector('.gt button').focus(); }; }
+  // ---- ilk görünüm: sunucunun gömdüğü ilk yorumlar (ek istek yok)
+  if (RV_YEREL) yukle(true); else { gosterilen = (YALL[UU] || []).slice(0, 10); toplam = RVZ.n; ciz(); }
+  // Google'a yalnız bu sitede yazılan (a≠1) yorumlar bildirilir. Sunucu bunu ürün verisine zaten işler; taslakta tarayıcı ekler.
+  if (!RV_YEREL) return;
+  const yerel = RV_TUM.filter((x) => !x.a);
   const ld = { '@context': 'https://schema.org', '@type': 'Product', name: document.querySelector('.info h1').textContent, brand: { '@type': 'Brand', name: (URUN[UU][1] || 'Tohum Express') }, offers: { '@type': 'Offer', priceCurrency: 'TRY', price: FIYAT_U, availability: 'https://schema.org/InStock' } };
   if (yerel.length) { ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: (yerel.reduce((t, x) => t + x.y, 0) / yerel.length).toFixed(1), reviewCount: yerel.length }; ld.review = yerel.filter((x) => x.m).slice(0, 5).map((x) => ({ '@type': 'Review', reviewRating: { '@type': 'Rating', ratingValue: x.y }, author: { '@type': 'Person', name: x.k }, reviewBody: x.m, datePublished: x.t })); }
   const ev = [...document.querySelectorAll('script[type="application/ld+json"]')].find((x) => /"Product"/.test(x.textContent)); /* sunucudaki ürün verisi varsa ikinci Product eklenmez, puan ona işlenir */ if (ev) { try { const d = JSON.parse(ev.textContent); if (ld.aggregateRating) { d.aggregateRating = ld.aggregateRating; d.review = ld.review; } ev.textContent = JSON.stringify(d); } catch (e) {} } else { const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc); }
@@ -2108,10 +2224,10 @@ if (!document.getElementById('benzer').children.length) document.getElementById(
   const h = document.querySelector('.info h1'), w = document.createElement('div');
   w.style.cssText = 'display:flex;gap:14px;align-items:flex-start'; h.before(w); w.append(h); h.style.flex = '1';
   w.insertAdjacentHTML('beforeend', favBtn(UU, 'fav2').replace('class="fav2', 'style="position:static;flex:none;width:46px;height:46px;margin-top:6px" class="fav2'));
-  const Y = YALL[UU] || [];
-  if (Y.length) {
-    const o = Y.reduce((t, x) => t + x.y, 0) / Y.length, yz = Y.filter((x) => x.m).length;
-    w.insertAdjacentHTML('afterend', `<a href="#yorumlar" class="rt-top" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14.5px;color:var(--ink);text-decoration:none"><span style="color:#f5a300;letter-spacing:1px;font-size:17px">${'★'.repeat(Math.round(o))}<span style="color:#d9ddd9">${'★'.repeat(5 - Math.round(o))}</span></span><b>${o.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</b><span style="text-decoration:underline;text-underline-offset:3px;color:var(--muted)">${Y.length} değerlendirme${yz ? ' · ' + yz + ' yorum' : ''}</span></a>`);
+  const Z = RVZ;
+  if (Z.n) {
+    const o = Z.ort, yz = Z.yazi, Yn = Z.n;
+    w.insertAdjacentHTML('afterend', `<a href="#yorumlar" class="rt-top" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14.5px;color:var(--ink);text-decoration:none"><span style="color:#f5a300;letter-spacing:1px;font-size:17px">${'★'.repeat(Math.round(o))}<span style="color:#d9ddd9">${'★'.repeat(5 - Math.round(o))}</span></span><b>${o.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</b><span style="text-decoration:underline;text-underline-offset:3px;color:var(--muted)">${Yn.toLocaleString('tr-TR')} değerlendirme${yz ? ' · ' + yz.toLocaleString('tr-TR') + ' yorum' : ''}</span></a>`);
     const y = document.getElementById('yorumlar'); if (y) y.style.scrollMarginTop = '150px';
     document.querySelector('.rt-top').addEventListener('click', (e) => { e.preventDefault(); y && y.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }

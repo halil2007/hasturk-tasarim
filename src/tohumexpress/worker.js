@@ -69,6 +69,7 @@ import { platformDemoYanit, plSayfa, plMakineVar, plVeri } from './platform-tema
 import { talepKaydet, talepPanel, kiralamaAyar, KIRALAMA_TANIM, KIRALAMA_JS } from './kiralama-talep.js'; // Uygulamalar › Kiralama ve teklif: /api/talep, /kiralama.js, Siparişler › Teklif talepleri
 import { mkBlogListe, mkBlogSayfa, mkBlogKv } from './market-blog.js'; // Market teması: tarif düzeni
 import { marketAyar, marketAyarApi, marketAyarEkle } from './market-ayar.js'; // Market teması: teslimat ayarları
+import { tumYorumlar, yorumOzet, yorumSorgu, yorumGaleri, yorumlarApi } from './yorum-liste.js';
 import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi, degerlendirApi, yorumFotoApi, yorumFotoVer } from './uye-api.js';
 import { DEG_HTML } from './degerlendir-sayfa.js';
 import { ekimHatirlatma } from './hatirlatma.js';
@@ -425,6 +426,7 @@ async function isle(req, env, ctx) {
     if (p === '/moda.js') return new Response(MODA_JS, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     if (p === '/api/soru' || p === '/api/soru/benim' || p === '/api/uye/davet' || p === '/api/bayi' || p === '/api/bayi/basvuru') { const r = await uyg2Public(req, env, p, json, url, p === '/api/soru' && req.method === 'POST' ? urunAdlari(await katalogOku(env)) : null); if (r) return r; }
     if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
+    if (p === '/api/yorumlar') return yorumlarApi(req, env, url, URUN_PARCA.YALL, URUN_PARCA.TYS || [], async (x) => URUNLER.has(x) || Object.hasOwn(BASE.urun, x) || Object.hasOwn(await katalogOku(env), x)); // ürün yorumları: süzme, sıralama, sayfalama, fotoğraf galerisi
     if (p === '/api/degerlendir') return degerlendirApi(req, env, json); // yorum e-postası: girişsiz, sırayla ürün değerlendirme
     if (p === '/api/yorum-foto') return yorumFotoApi(req, env, json); // yoruma fotoğraf (imzalı bağlantı ya da üye oturumu)
     if (p.startsWith('/yorum-foto/')) return yorumFotoVer(req, env, p); // onaylı yorumun fotoğrafı
@@ -480,6 +482,7 @@ async function isle(req, env, ctx) {
       const SY = {}; // sitede yazılıp onaylanan yorumlar (KV "yorum-urun:<slug>")
       if (m && env.SIPARIS) { let c; const ad = []; do { const r = await env.SIPARIS.list({ prefix: 'yorum-urun:', cursor: c }); ad.push(...r.keys.map((x) => x.name.slice(11))); c = r.list_complete ? null : r.cursor; } while (c);
         await Promise.all(ad.filter((s) => bil(s).marka === m).map(async (s) => { SY[s] = await urunYorumlari(env, s); })); }
+      if (m && env.SIPARIS) await Promise.all((URUN_PARCA.TYS || []).filter((s) => bil(s).marka === m).map(async (s) => { SY[s] = [...(SY[s] || []), ...(((await env.SIPARIS.get('yorum-ty:' + s, { type: 'json', cacheTtl: 600 })) || []))]; }));
       if (m) for (const s of new Set([...Object.keys(URUN_PARCA.YALL || {}), ...Object.keys(SY)])) { const u = bil(s); if (u.marka === m && !u.gizli) for (const r of [...(SY[s] || []), ...((URUN_PARCA.YALL || {})[s] || [])]) if (r && r.y) L.push({ y: r.y, m: r.m || '', k: r.k || '', t: r.t || '', s, u: u.ad }); }
       L.sort((a, b) => String(b.t).localeCompare(String(a.t)));
       const ort = L.length ? Math.round(L.reduce((t, r) => t + r.y, 0) / L.length * 10) / 10 : 0;
@@ -691,8 +694,10 @@ async function isle(req, env, ctx) {
       const yol = decodeURIComponent(url.pathname).slice(1), s = String(url.searchParams.get('u') || (URUNLER.has(yol) || (K && K[yol]) ? yol : '') || 'altinvadi-koy-tipi-domates-tohumu-5-gr').split('|')[0];
       const sec = (o, alan) => { const v = K && K[s] && alan && K[s][alan] ? K[s][alan] : o[s]; return JSON.stringify(v !== undefined ? { [s]: v } : {}).replace(/</g, '\\u003c'); };
       { const ld = await soruLd(env, s); if (ld) govde = govde.replace('</head>', ld + '\n</head>'); } // Soru-cevap: FAQPage yapılandırılmış veri
-      const yy = await urunYorumlari(env, s); // sitede yazılıp onaylanan yorumlar önce
-      govde = govde.replace('__YALL__', yy.length ? JSON.stringify({ [s]: [...yy, ...(URUN_PARCA.YALL[s] || [])] }).replace(/</g, '\\u003c') : sec(URUN_PARCA.YALL)).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META, 'meta')).replace('__METAB__', sec(URUN_PARCA.METAB, 'metab'));
+      const yy = await tumYorumlar(env, s, URUN_PARCA.YALL, URUN_PARCA.TYS || []); // sitede yazılanlar + eski mağaza + pazaryeri (önerilen sırada)
+      // Sayfaya yalnız özet ve ilk yorumlar gömülür; gerisi /api/yorumlar ile sayfa sayfa gelir (binlerce yorumda sayfa ağırlaşmaz)
+      { const oz = yorumOzet(yy); oz.galeri = yorumGaleri(yy, 0, 16); govde = govde.replace('</head>', '<script>window.YOZ=' + JSON.stringify(oz).replace(/</g, '\\u003c') + ';</script>\n</head>'); }
+      govde = govde.replace('__YALL__', JSON.stringify({ [s]: yorumSorgu(yy, { n: 10 }).liste }).replace(/</g, '\\u003c')).replace('__DESC__', sec(URUN_PARCA.DESC)).replace('__META__', sec(URUN_PARCA.META, 'meta')).replace('__METAB__', sec(URUN_PARCA.METAB, 'metab'));
       // Başlık, açıklama ve kanonik adres sunucuda yazılır (arama motorları ilk HTML'de doğru ürünü görür)
       const kc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const ad = (K && K[s] && K[s].ad) || (BASE.urun[s] && BASE.urun[s][0]);
@@ -704,7 +709,7 @@ async function isle(req, env, ctx) {
         if (!/rel="canonical"/.test(govde)) govde = govde.replace('</head>', '<link rel="canonical" href="' + (ks.kanon ? kc(ks.kanon) : 'https://tohumexpress.com/' + encodeURI(s)) + '">\n</head>');
         if (ks.noindex) { govde = govde.replace(/<meta name="robots"[^>]*>/, '').replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'); }
         // Sunucuda doğru ürün içeriği + Product/BreadcrumbList + Open Graph (JavaScript çalıştırmayan tarayıcılar için)
-        try { const M = env.SIPARIS ? await magazaAyar(env) : {}; govde = urunSayfasi(govde, s, BASE, K || {}, { yorumlar: [...yy, ...(URUN_PARCA.YALL[s] || [])], esik: M.esik ?? 975, kargo: M.kargo ?? 110, ubStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] }); } catch (e) {}
+        try { const M = env.SIPARIS ? await magazaAyar(env) : {}; govde = urunSayfasi(govde, s, BASE, K || {}, { yorumlar: yy, esik: M.esik ?? 975, kargo: M.kargo ?? 110, ubStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] }); } catch (e) {}
       }
     }
     // Ölçüm ve reklam kodları (Ayarlar › Ölçüm ve reklam): panel dışındaki sayfalarda

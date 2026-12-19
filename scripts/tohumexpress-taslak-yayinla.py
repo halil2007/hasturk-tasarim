@@ -672,17 +672,34 @@ def yorum_ekle(P):
 # Kategori kartlarındaki "★ 5 · 4 değerlendirme" satırı YC sabitinden gelir (slug → [adet, ortalama]).
 # Sonradan eklenen ürünlerin yorumları (yorumlar-ek.json ya da başka sitenin yorum dosyası) buraya da işlenir.
 def yc_ekle(h, Y=None):
+    ty = {}
     if Y is None:
         f = os.path.join(VERI, 'yorumlar-ek.json')
         Y = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+        ty = serinova_yorum()
     i = h.find('const YC = ')
-    if i < 0 or not Y: return h
+    if i < 0 or not (Y or ty): return h
     i += len('const YC = ')
     YC, j = json.JSONDecoder().raw_decode(h, i)
     for s, L in Y.items():
         P = [r['y'] for r in L if r.get('y')]
         if P and s not in YC: YC[s] = [len(P), round(sum(P) / len(P), 1)]
+    for s, L in ty.items():  # pazaryeri yorumları mevcut sayıya eklenir (ayrı kaynak, aynı ürün)
+        P = [r['y'] for r in L if r.get('y')]
+        if not P: continue
+        n0, o0 = YC.get(s, [0, 0]); n = n0 + len(P)
+        YC[s] = [n, round((n0 * o0 + sum(P)) / n, 1)]
     return h[:i] + json.dumps(YC, ensure_ascii=False) + h[j:]
+
+# Serinova ürünlerinin pazaryeri yorumları (scripts/tohumexpress-serinova-yorum.py üretir). Pakete gömülmez:
+# yayında KV "yorum-ty:<slug>" anahtarlarına yazılır, Worker /api/yorumlar ile sayfa sayfa sunar. a:1 → Google'a bildirilmez.
+_TY = None
+def serinova_yorum():
+    global _TY
+    if _TY is None:
+        f = os.path.join(VERI, 'yorumlar-serinova.json')
+        _TY = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    return _TY
 
 # Marka sayfası (/kategori?m=<marka>): ürünlerin altında o markanın tüm ürünlerine yapılmış değerlendirmeler (Worker: /marka-yorumlari)
 MARKA_YORUM = """<style>
@@ -1318,6 +1335,9 @@ def kv_yukle(kv_id, kv):
     print('tema görselleri KV\'ye yazıldı:', len(kv), 'anahtar')
 
 def worker_kodu(kv=None):
+    if kv is not None:
+        for sl, L in serinova_yorum().items():
+            kv['yorum-ty:' + sl] = base64.b64encode(json.dumps(L, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).decode()
     U = urunler()
     F = dosyalar(); taban = set(F)
     T = tema_dosyalari(); F.update(T)
@@ -1332,7 +1352,7 @@ def worker_kodu(kv=None):
         'const KAT_ALTLAR = ' + json.dumps(KA, ensure_ascii=False, separators=(',', ':')) + ';',
         'const GIZLI = new Set(' + json.dumps(GIZLI) + ');',
         'const BASE = ' + json.dumps(temel(), ensure_ascii=False, separators=(',', ':')) + ';',
-        'const URUN_PARCA = ' + json.dumps(yorum_ekle(URUN_PARCA), ensure_ascii=False, separators=(',', ':')) + ';',
+        'const URUN_PARCA = ' + json.dumps({**yorum_ekle(URUN_PARCA), 'TYS': sorted(serinova_yorum())}, ensure_ascii=False, separators=(',', ':')) + ';',
         'const KAT_METIN = ' + json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/kategori-metin.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';',
         'const KAT_SEO = ' + json.dumps(kat_seo(), ensure_ascii=False, separators=(',', ':')) + ';',
         'const BLOG_STATIK = ' + json.dumps([{k: y.get(k) for k in ('slug', 'baslik', 'meta', 'ozet', 'kategori', 'icerik', 'sss')} for y in json.load(open(os.path.join(VERI, 'blog', 'yazilar.json'), encoding='utf-8'))], ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';',
