@@ -10,7 +10,7 @@ import { kimlik, gerekenIzin, yetkiApi, IZINLER } from './yetki-api.js';
 import { adminIstek, oturumVar, paneldenApi, guvenlikApi, tsSiteAnahtar, TS_JS } from './oturum.js';
 import { kargonomiApi, kargonomiWebhook } from './kargonomi-api.js';
 import { epostaApi, epostaIzIstek } from './eposta.js';
-import { smsApi, smsBekleyenTest } from './sms.js';
+import { smsApi, smsBekleyenTest, degSmsZamanla } from './sms.js';
 import { odemeIstek, posApi } from './pos.js';
 import { sepetIzle, terkApi, terkZiyaret } from './sepet-terk.js';
 import { teklifIstek, caprazApi, TEKLIF_JS } from './capraz.js';
@@ -70,7 +70,7 @@ import { talepKaydet, talepPanel, kiralamaAyar, KIRALAMA_TANIM, KIRALAMA_JS } fr
 import { mkBlogListe, mkBlogSayfa, mkBlogKv } from './market-blog.js'; // Market teması: tarif düzeni
 import { marketAyar, marketAyarApi, marketAyarEkle } from './market-ayar.js'; // Market teması: teslimat ayarları
 import { tumYorumlar, yorumOzet, yorumSorgu, yorumGaleri, yorumlarApi } from './yorum-liste.js';
-import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi, degerlendirApi, yorumFotoApi, yorumFotoVer } from './uye-api.js';
+import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi, degerlendirApi, yorumFotoApi, yorumFotoVer, degerlendirmeKisa, degerlendirmeKisaAc, siparisDegerlendirildi } from './uye-api.js';
 import { DEG_HTML } from './degerlendir-sayfa.js';
 import { ekimHatirlatma } from './hatirlatma.js';
 import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
@@ -311,6 +311,7 @@ export default {
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;
     ctx.waitUntil(smsBekleyenTest(env));
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(degSmsZamanla(env, { kisaLink: (o) => degerlendirmeKisa(env, o), degerlendirildi: (o) => siparisDegerlendirildi(env, o) })); // teslimden 1 gün sonra değerlendirme SMS'i
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(epostaYenidenDene(env)); // geçici SMTP hatasıyla gidemeyen e-postalar (saatlik yeniden deneme)
     ctx.waitUntil(odenmeyenKartIptal(env, BASE, odemeIptalOncesi)); // yeni sağlayıcı denemesi olan siparişte iptalden önce sağlayıcıya sorulur (Ziraat siparişinde davranış aynı)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(odemeMutabakat(env, ctx).catch(() => 0)); // yeni sağlayıcılar: saatlik ödeme mutabakatı (son 24 saat)
@@ -430,6 +431,7 @@ async function isle(req, env, ctx) {
     if (p === '/api/degerlendir') return degerlendirApi(req, env, json); // yorum e-postası: girişsiz, sırayla ürün değerlendirme
     if (p === '/api/yorum-foto') return yorumFotoApi(req, env, json); // yoruma fotoğraf (imzalı bağlantı ya da üye oturumu)
     if (p.startsWith('/yorum-foto/')) return yorumFotoVer(req, env, p); // onaylı yorumun fotoğrafı
+    if (p.startsWith('/d/')) { const r = await degerlendirmeKisaAc(env, p); if (r) return r; } // değerlendirme SMS'indeki kısa bağlantı
     if (p === '/degerlendir') return new Response(DEG_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' } });
     if (p === '/api/abone') return aboneApi(req, env, json);
     if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }

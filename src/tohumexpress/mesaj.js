@@ -11,7 +11,7 @@ const tlS = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2,
 // Veriden değişkenler (sipariş, üye ya da başka veri)
 export function degiskenler(v, tel) {
   v = v || {}; const m = v.musteri || {}, kb = v.kargo_bilgi || {}, adS = String(m.ad || v.ad || '').trim();
-  return { ad: adS.split(/\s+/)[0] || 'Değerli müşterimiz', ad_soyad: adS || 'Değerli müşterimiz', siparis_no: v.no != null ? String(v.no) : '', tutar: v.toplam != null ? tlS(v.toplam) : v.tutar != null ? tlS(v.tutar) : '', magaza: MAGAZA, site: SITE, telefon: tel || '', kargo_firma: kb.carrier || v.kargo || '', takip_no: kb.tracking_number || v.takip || '', takip_link: kb.tracking_url || v.url || '' };
+  return { ad: adS.split(/\s+/)[0] || 'Değerli müşterimiz', ad_soyad: adS || 'Değerli müşterimiz', siparis_no: v.no != null ? String(v.no) : '', tutar: v.toplam != null ? tlS(v.toplam) : v.tutar != null ? tlS(v.tutar) : '', magaza: MAGAZA, site: SITE, telefon: tel || '', kargo_firma: kb.carrier || v.kargo || '', takip_no: kb.tracking_number || v.takip || '', takip_link: kb.tracking_url || v.url || '', degerlendirme_link: v.degerlendirme_link || '' };
 }
 export const doldur = (t, D) => String(t || '').replace(/\{(\w+)\}/g, (a, k) => (Object.hasOwn(D, k) ? D[k] : a));
 // Varsayılan metnin açılışını çıkarır: { baslik, metin }

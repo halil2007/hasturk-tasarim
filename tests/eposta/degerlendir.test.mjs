@@ -20,7 +20,8 @@ test('e-postadaki düğmeler imzalı değerlendirme sayfasına gider; imza yoksa
   const E = env(), o = sip(), link = await degerlendirmeBaglantisi(E, o.no, o.musteri.eposta);
   assert.match(link, /^https:\/\/tohumexpress\.com\/degerlendir\?s=10999&t=[0-9a-f]{32}$/);
   const h = SABLON.musteri_yorum({ ...o, _deg: link }).html;
-  assert.ok(h.includes('Tüm ürünleri tek sayfada değerlendir'));
+  assert.ok(h.includes('Ürünlerimi değerlendir'));
+  assert.equal(h.split('Ürünlerimi değerlendir').length - 1, 2, 'üstte ve altta büyük düğme');
   assert.ok(h.includes(link.replace(/&/g, '&amp;') + '&amp;u=saksi-a'));
   assert.ok(!h.includes('#yorumlar'));
   assert.ok(SABLON.musteri_teslim({ ...o, _deg: link }).html.includes('&amp;u=toprak-b'));
@@ -57,7 +58,7 @@ test('geçersiz imza, başka ürün, puansız ve uygun olmayan sipariş reddedil
 });
 
 test('sayfa: kendi API’sini kullanır, dizine eklenmez', () => {
-  assert.ok(DEG_HTML.includes('/api/degerlendir') && DEG_HTML.includes('noindex') && DEG_HTML.includes('Gönder ve sonrakine geç'));
+  assert.ok(DEG_HTML.includes('/api/degerlendir') && DEG_HTML.includes('noindex') && DEG_HTML.includes('u.puan=5') && DEG_HTML.includes('image_720.webp'), 'tek sayfa, varsayılan 5 yıldız, logo');
 });
 
 test('yorum fotoğrafı: imzalı bağlantıyla yüklenir, onaydan önce görünmez, en çok 3, yalnız resim', async () => {

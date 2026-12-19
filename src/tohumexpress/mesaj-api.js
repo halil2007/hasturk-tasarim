@@ -21,8 +21,8 @@ export async function sablonApi(req, env, p, j) {
   const MA = await mesajAyar(env, true), MZ = await magazaAyar(env);
   if (p === '/settings/messages' && req.method === 'GET') {
     const eposta = EPOSTA_DUZENLENIR.filter((t) => SABLON[t]).map((t) => { const s = EP(t), v = s ? acilis(s.html) : { baslik: '', metin: '' }; return { tur: t, ad: AD2[t] || EPOSTA_AD[t] || t, aciklama: OLAYLAR[t] || '', varsayilan: { konu: GERI(s ? s.konu : ''), baslik: GERI(v.baslik), metin: GERI(v.metin) }, ozel: MA.eposta[t] || null }; });
-    const sms = Object.keys(SMS_SABLON).map((o) => ({ olay: o, ad: SMS_OLAYLAR[o] || o, varsayilan: SMS_SABLON[o]({ ad: 'Ayşe', no: '{siparis_no}', toplam: 0, kargo: '{kargo_firma}', takip: '{takip_no}', url: '{takip_link}', odeme: 'kart' }).replace('0,00 TL', '{tutar}'), ozel: MA.sms[o] || null }));
-    return j({ data: { eposta, sms, degiskenler: ['ad', 'ad_soyad', 'siparis_no', 'tutar', 'magaza', 'site', 'telefon', 'kargo_firma', 'takip_no', 'takip_link'] } });
+    const sms = Object.keys(SMS_SABLON).map((o) => ({ olay: o, ad: SMS_OLAYLAR[o] || o, varsayilan: SMS_SABLON[o]({ ad: 'Ayşe', no: '{siparis_no}', toplam: 0, kargo: '{kargo_firma}', takip: '{takip_no}', url: o === 'yorum' ? '{degerlendirme_link}' : '{takip_link}', odeme: 'kart' }).replace('0,00 TL', '{tutar}'), ozel: MA.sms[o] || null }));
+    return j({ data: { eposta, sms, degiskenler: ['ad', 'ad_soyad', 'siparis_no', 'tutar', 'magaza', 'site', 'telefon', 'kargo_firma', 'takip_no', 'takip_link', 'degerlendirme_link'] } });
   }
   let v = {}; try { v = await req.json(); } catch (e) {}
   const temiz = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
@@ -34,15 +34,15 @@ export async function sablonApi(req, env, p, j) {
     else return j({ hata: 'kanal: eposta ya da sms' }, 422);
     await env.SIPARIS.put('ayar:mesaj', JSON.stringify(A)); await mesajAyar(env, true); return j({ data: { ok: true } });
   }
-  const D = degiskenler(ORNEK(), MZ.tel);
+  const D = { ...degiskenler(ORNEK(), MZ.tel), degerlendirme_link: 'tohumexpress.com/d/10500/0123456789abcdef' };
   if (p === '/settings/messages/preview' && req.method === 'POST') {
-    if (v.kanal === 'sms') { const t = temiz(v.metin, 900).trim(); const m = t ? doldur(t, D) : SMS_SABLON[v.tur] ? SMS_SABLON[v.tur]({ ad: 'Ayşe', no: 10500, toplam: 459.9, kargo: 'Yurtiçi Kargo', takip: '123456789', url: 'https://www.yurticikargo.com', odeme: 'kart' }) : ''; return j({ data: { metin: m, uzunluk: m.length, sms_adet: Math.max(1, Math.ceil(m.length / 155)) } }); }
+    if (v.kanal === 'sms') { const t = temiz(v.metin, 900).trim(); const m = t ? doldur(t, D) : SMS_SABLON[v.tur] ? SMS_SABLON[v.tur]({ ad: 'Ayşe', no: 10500, toplam: 459.9, kargo: 'Yurtiçi Kargo', takip: '123456789', url: v.tur === 'yorum' ? D.degerlendirme_link : 'https://www.yurticikargo.com', odeme: 'kart' }) : ''; return j({ data: { metin: m, uzunluk: m.length, sms_adet: Math.max(1, Math.ceil(m.length / 155)) } }); }
     const s = EP(v.tur); if (!s) return j({ hata: 'Şablon bulunamadı' }, 404);
     const r = epostaUygula(s, { konu: temiz(v.konu, 160).trim(), baslik: temiz(v.baslik, 120).trim(), metin: temiz(v.metin, 3000).trim() }, D);
     return j({ data: { konu: r.konu, html: magazaUygula(r.html, MZ) } });
   }
   if (p === '/settings/messages/test' && req.method === 'POST') {
-    if (v.kanal === 'sms') { const om = temiz(v.metin, 900).trim() || MA.sms[v.tur]; const t = (om ? doldur(om, D) : SMS_SABLON[v.tur]({ ad: 'Ayşe', no: 10500, toplam: 459.9, kargo: 'Yurtiçi Kargo', takip: '123456789', url: '', odeme: 'kart' })); const r = await smsGonder(env, v.kime, '[TEST] ' + t, 'test'); return r.ok ? j({ data: { ok: true } }) : j({ hata: r.hata }, 502); }
+    if (v.kanal === 'sms') { const om = temiz(v.metin, 900).trim() || MA.sms[v.tur]; const t = (om ? doldur(om, D) : SMS_SABLON[v.tur]({ ad: 'Ayşe', no: 10500, toplam: 459.9, kargo: 'Yurtiçi Kargo', takip: '123456789', url: v.tur === 'yorum' ? D.degerlendirme_link : '', odeme: 'kart' })); const r = await smsGonder(env, v.kime, '[TEST] ' + t, 'test'); return r.ok ? j({ data: { ok: true } }) : j({ hata: r.hata }, 502); }
     const s0 = EP(v.tur); if (!s0) return j({ hata: 'Şablon bulunamadı' }, 404); const fo = { konu: temiz(v.konu, 160).trim(), baslik: temiz(v.baslik, 120).trim(), metin: temiz(v.metin, 3000).trim() }; const s = epostaUygula(s0, fo.konu || fo.baslik || fo.metin ? fo : MA.eposta[v.tur], D);
     const r = await testEpostasi(env, String(v.kime || '').trim(), '[TEST] ' + s.konu, magazaUygula(s.html, MZ)); return r && r.ok ? j({ data: { ok: true } }) : j({ hata: (r && r.hata) || 'Gönderilemedi' }, 502);
   }

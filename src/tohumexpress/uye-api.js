@@ -359,6 +359,23 @@ export async function degerlendirmeBaglantisi(env, no, eposta) {
   if (!no || !EPOSTA.test(normE(eposta))) return null;
   return 'https://tohumexpress.com/degerlendir?s=' + encodeURIComponent(no) + '&t=' + (await degImza(env, no, eposta));
 }
+// SMS için kısa bağlantı: /d/<no>/<imzanın ilk 16 hanesi> → tam değerlendirme bağlantısına yönlenir (açılma siparişin zaman çizelgesine yazılır)
+export async function degerlendirmeKisa(env, o) { if (!o || !o.no || !o.musteri || !EPOSTA.test(normE(o.musteri.eposta))) return null; return 'https://tohumexpress.com/d/' + encodeURIComponent(o.no) + '/' + (await degImza(env, o.no, o.musteri.eposta)).slice(0, 16); }
+export async function degerlendirmeKisaAc(env, p) {
+  const m = p.match(/^\/d\/(\d{1,12})\/([0-9a-f]{16})$/); if (!m || !env.SIPARIS) return null;
+  const k = 'siparis:' + m[1], o = await env.SIPARIS.get(k, 'json'); if (!o || !o.musteri || !EPOSTA.test(normE(o.musteri.eposta))) return Response.redirect('https://tohumexpress.com/', 302);
+  const t = await degImza(env, o.no, o.musteri.eposta); if (!esit(m[2], t.slice(0, 16))) return Response.redirect('https://tohumexpress.com/', 302);
+  if (!o.deg_sms_acildi) { o.deg_sms_acildi = new Date().toISOString(); o.gecmis = o.gecmis || []; o.gecmis.push({ t: o.deg_sms_acildi, m: 'Müşteri değerlendirme bağlantısını SMS’ten açtı', k: 'Müşteri', tur: 'sms' }); await env.SIPARIS.put(k, JSON.stringify(o)); }
+  return new Response(null, { status: 302, headers: { Location: 'https://tohumexpress.com/degerlendir?s=' + encodeURIComponent(o.no) + '&t=' + t, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' } });
+}
+// Siparişteki tüm ürünler bu müşteri tarafından değerlendirilmiş mi (değerlendirme SMS'i gereksizse gönderilmez)
+export async function siparisDegerlendirildi(env, o) {
+  const e = normE(o && o.musteri && o.musteri.eposta); if (!e) return false;
+  const S = new Set((o.kalemler || []).filter((x) => x.adet > (x.iptal || 0) + (x.iade || 0)).map(degSlug).filter(Boolean)); if (!S.size) return true;
+  const yaz = (await env.SIPARIS.get('uye-yorum:' + e, 'json')) || [];
+  for (const y of (await Promise.all(yaz.slice(0, 300).map((id) => env.SIPARIS.get('yorum:' + id, 'json')))).filter(Boolean)) S.delete(y.slug);
+  return S.size === 0;
+}
 const degSlug = (x) => String(x.slug || x.anahtar || '').split('|')[0].split('~')[0].replace(/[^a-z0-9-]/g, '');
 async function degSiparis(env, s, t) {
   s = String(s || '').replace(/[^\w-]/g, '').slice(0, 40); t = String(t || '');
@@ -399,6 +416,7 @@ export async function degerlendirApi(req, env, j) {
   const id = new Date().toISOString().replace(/\D/g, '').slice(0, 14) + '-' + crypto.randomUUID().slice(0, 6);
   const y = { id, slug, urun_ad: String(kalem.ad || '').slice(0, 200), puan, metin, k, eposta: e, siparis_no: o.no, durum: 'bekliyor', tarih: new Date().toISOString(), kaynak: 'eposta-baglanti' };
   await env.SIPARIS.put('yorum:' + id, JSON.stringify(y)); yaz.unshift(id); await env.SIPARIS.put('uye-yorum:' + e, JSON.stringify(yaz.slice(0, 500)));
+  try { const k2 = 'siparis:' + o.no, o2 = await env.SIPARIS.get(k2, 'json'); if (o2) { o2.gecmis = o2.gecmis || []; o2.gecmis.push({ t: y.tarih, m: 'Müşteri ürünü değerlendirdi: ' + y.urun_ad + ' (' + puan + ' yıldız)', k: 'Müşteri', tur: 'yorum' }); await env.SIPARIS.put(k2, JSON.stringify(o2)); } } catch (e2) {} // panel: siparişin zaman çizelgesi
   return j({ data: { id, durum: 'bekliyor' } }, 201);
 }
 

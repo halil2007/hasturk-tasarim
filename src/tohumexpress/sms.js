@@ -94,8 +94,8 @@ export async function smsApi(req, env, p, j) {
 // ---------- Sipariş SMS'leri ----------
 // Varsayılan seçim, kullanıcının NetGSM'de işaretlediği koşullara göre (30 Kasım 2026): sipariş oluşturuldu (manuel dahil),
 // kargoya hazır, kargoya verildi (takip numarasıyla), iade edildi. İptal ve teslim varsayılan kapalı; panelden açılabilir.
-export const SMS_OLAYLAR = { olustu: 'Sipariş oluşturuldu', hazir: 'Sipariş kargoya hazır (hazırlanıyor)', kargo: 'Sipariş kargoya verildi (takip numarasıyla)', teslim: 'Sipariş teslim edildi', iptal: 'Sipariş iptal edildi', iade: 'Sipariş iade edildi' };
-const VARSAYILAN = { olustu: true, hazir: true, kargo: true, teslim: false, iptal: false, iade: true };
+export const SMS_OLAYLAR = { olustu: 'Sipariş oluşturuldu', hazir: 'Sipariş kargoya hazır (hazırlanıyor)', kargo: 'Sipariş kargoya verildi (takip numarasıyla)', teslim: 'Sipariş teslim edildi', iptal: 'Sipariş iptal edildi', iade: 'Sipariş iade edildi', yorum: 'Ürün değerlendirme daveti (teslimden 1 gün sonra)' };
+const VARSAYILAN = { olustu: true, hazir: true, kargo: true, teslim: false, iptal: false, iade: true, yorum: true };
 const SITE = 'tohumexpress.com', MAGAZA = 'Tohum Express';
 const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const SMS_SABLON = {
@@ -107,6 +107,7 @@ export const SMS_SABLON = {
   teslim: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz. ${MAGAZA}`,
   iptal: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişiniz iptal edildi. Sorularınız için bize ulaşabilirsiniz. ${MAGAZA}`,
   iade: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişinizin iade işlemi tamamlandı. ${MAGAZA}`,
+  yorum: (o) => `Değerli müşterimiz, ${o.no} numaralı siparişinizdeki ürünleri değerlendirir misiniz? ${o.url} ${MAGAZA}`,
 };
 const DURUM_OLAY = { hazirlaniyor: 'hazir', kargoda: 'kargo', teslim_edildi: 'teslim', iptal: 'iptal', iade: 'iade' };
 
@@ -124,6 +125,7 @@ export function smsSiparisSec(o, onceki) {
 export async function smsSiparisGonder(env, o, olay) {
   try {
     if (!olay) return;
+    if (olay === 'teslim') await degSmsSirala(env, o); // değerlendirme daveti teslimden 1 gün sonra (degSmsZamanla)
     const a = await smsAyar(env); if (!hazir(a)) return;
     const acik = { ...VARSAYILAN, ...(a.olay || {}) }; if (!acik[olay]) return;
     const no = (o.musteri && o.musteri.tel) || (o.teslimat && o.teslimat.tel); if (!numara(no)) return;
@@ -139,4 +141,38 @@ export async function smsSiparisGonder(env, o, olay) {
 export async function smsBekleyenTest(env) {
   try { const b = await env.SIPARIS.get('sms:test-bekleyen', 'json'); if (!b || !b.no) return; await env.SIPARIS.delete('sms:test-bekleyen');
     await smsGonder(env, b.no, 'Tohum Express: Bu bir test mesajıdır. Sipariş SMS bildirimleri çalışıyor. tohumexpress.com', 'test'); } catch (e) {}
+}
+
+// ---- Ürün değerlendirme daveti (SMS) — kullanıcı isteği, 19 Aralık 2026 ----
+// Sipariş teslim edilince "deg-sms-bekleyen" sırasına girer; saatlik zamanlayıcı teslimden DEG_SMS_SAAT saat sonra kısa bağlantılı SMS gönderir.
+// Gönderilmez: SMS olayı kapalıysa, sipariş artık teslim edildi değilse, tüm ürünler zaten değerlendirildiyse, numara yoksa ya da daha önce gönderildiyse (o.sms.yorum).
+// Gönderim, bağlantının açılması (/d/<no>/<imza16>) ve değerlendirme siparişin zaman çizelgesine (o.gecmis) yazılır.
+const DEG_SMS_SAAT = 24, DEG_SIRA = 'deg-sms-bekleyen';
+async function degSmsSirala(env, o) {
+  try { if (!o || !o.no || (o.sms && o.sms.yorum)) return; const L = (await env.SIPARIS.get(DEG_SIRA, 'json')) || [];
+    if (!L.some((x) => x.no === o.no)) { L.push({ no: o.no, t: new Date().toISOString() }); await env.SIPARIS.put(DEG_SIRA, JSON.stringify(L.slice(-2000))); } } catch (e) {}
+}
+// kisaLink(no) → 'tohumexpress.com/d/<no>/<16 hex>' (uye-api.js degerlendirmeKisa); degerlendirildi(o) → true ise tüm ürünler değerlendirilmiş
+export async function degSmsZamanla(env, { kisaLink, degerlendirildi }) {
+  try {
+    const L = (await env.SIPARIS.get(DEG_SIRA, 'json')) || []; if (!L.length) return;
+    const a = await smsAyar(env), acik = hazir(a) && ({ ...VARSAYILAN, ...(a.olay || {}) }).yorum;
+    const kalan = []; let gonderilen = 0;
+    for (const x of L) {
+      if (Date.now() - Date.parse(x.t) < DEG_SMS_SAAT * 3600e3 || gonderilen >= 20) { kalan.push(x); continue; }
+      if (!acik) continue;
+      const k = 'siparis:' + x.no, o = await env.SIPARIS.get(k, 'json'); if (!o || o.durum !== 'teslim_edildi' || (o.sms && o.sms.yorum)) continue;
+      const no = (o.musteri && o.musteri.tel) || (o.teslimat && o.teslimat.tel); if (!numara(no)) continue;
+      if (await degerlendirildi(o)) continue;
+      const url = await kisaLink(o); if (!url) continue;
+      const MA = await mesajAyar(env), ozel = MA.sms.yorum;
+      const metin = ozel ? doldur(ozel, { ...degiskenler(o, (await magazaAyar(env)).tel), degerlendirme_link: url }) : SMS_SABLON.yorum({ no: o.no, url });
+      const r = await smsGonder(env, no, metin, 'siparis_yorum', a); gonderilen++;
+      const o2 = (await env.SIPARIS.get(k, 'json')) || o; o2.sms = o2.sms || {}; o2.gecmis = o2.gecmis || [];
+      if (r.ok) { o2.sms.yorum = new Date().toISOString(); o2.gecmis.push({ t: o2.sms.yorum, m: 'Değerlendirme daveti SMS ile gönderildi', k: 'Sistem', tur: 'sms' }); }
+      else o2.gecmis.push({ t: new Date().toISOString(), m: 'Değerlendirme SMS’i gönderilemedi: ' + String(r.hata || 'hata').slice(0, 120), k: 'Sistem', tur: 'sms' });
+      await env.SIPARIS.put(k, JSON.stringify(o2));
+    }
+    await env.SIPARIS.put(DEG_SIRA, JSON.stringify(kalan));
+  } catch (e) {}
 }
