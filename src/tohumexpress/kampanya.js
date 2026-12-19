@@ -87,7 +87,7 @@ async function etki(env, c, ctx, kupon) {
   if (hk) tutar += hk.birim * Math.min(100, Math.max(1, +hd.oran || 100)) / 100;
   tutar = yuv(tutar); const oneri = hd && !hk ? { urun: hd.urun, oran: Math.min(100, Math.max(1, +hd.oran || 100)) } : null;
   if (!(tutar > 0) && !kargo && !oneri) return { hata: 'Bu kampanya sepetinize uygulanamadı.' };
-  return { id: c.id, baslik: c.baslik, tutar, kargo, birlesir: !!c.birlesir, kod: kupon ? kupon.kod : null, oneri };
+  return { id: c.id, baslik: c.baslik, tutar, kargo, birlesir: !!c.birlesir, kod: kupon ? kupon.kod : null, oneri, kalem: [...U, ...(hk ? [hk] : [])].map((x) => x.anahtar) };
 }
 
 // Sepete uygulanacak kampanyalar: { indirim, kargoBedava, uygulanan:[{id,baslik,tutar,kargo,kod}], kupon_hata, kupon_ok }
@@ -108,8 +108,11 @@ export async function kampanyaHesapla(env, BASE, { kalemler, ara, kargo, eposta,
   const oto = []; for (const c of L.filter((x) => x.tip !== 'kod' && (adetAcik || x.tur !== 'adet'))) { const r = await etki(env, c, ctx, null); if (!r.hata) oto.push(r); }
   const deger = (r) => r.tutar + (r.kargo ? +kargo || 0 : 0); oto.sort((a, b) => deger(b) - deger(a));
   // Kuponla girilen kampanya önce; diğerleri yalnız ikisi de "birleştirilebilir" ise eklenir
+  // Ayrıca: sepette başka ürünlere uygulanan kampanya (ör. saksıda adet indirimi + bitki besininde 3 al 2 öde) her zaman birlikte geçer;
+  // aynı ürüne iki indirim binmez (kullanıcı isteği, 19 Aralık 2026: başka kampanya/kod devreye girince adet indirimi kayboluyordu)
   const S = kodR ? [kodR] : oto.length ? [oto.shift()] : [];
-  if (S.length && S[0].birlesir) oto.forEach((r) => { if (r.birlesir && !S.some((z) => z.id === r.id)) S.push(r); });
+  const ayri = (r) => r.kalem && r.kalem.length && !r.kargo && S.every((z) => z.kalem && !z.kargo && !z.kalem.some((k) => r.kalem.includes(k)));
+  oto.forEach((r) => { if (S.some((z) => z.id === r.id)) return; if ((S[0] && S[0].birlesir && r.birlesir) || ayri(r)) S.push(r); });
   out.oneriler = S.filter((r) => r.oneri).map((r) => ({ kampanya: r.baslik, ...r.oneri }));
   if (by && by.tutar > 0) { S.push(by); out.bayi = true; }
   if (asr) S.push(asr);
