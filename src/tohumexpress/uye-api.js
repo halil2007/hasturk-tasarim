@@ -347,3 +347,55 @@ export async function aboneListesi(env) {
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'abone:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   return ad.map((k) => k.slice(6));
 }
+
+// Değerlendirme bağlantısı (yorum e-postası): giriş gerektirmez. Bağlantı sipariş no + e-posta ile imzalıdır; müşteri
+// siparişindeki ürünleri tek sayfada sırayla değerlendirir, her gönderim anında kaydedilir (yarıda bırakırsa kalanlar sonra aynı bağlantıdan).
+// Yorumlar üye akışıyla aynı biçimde "yorum:<id>" olarak "bekliyor" durumunda yazılır; panelde onaylanınca yayınlanır.
+const DEG_GUN = 180;
+const degImza = async (env, no, e) => (await imza(env, 'degerlendir|' + no + '|' + normE(e))).slice(0, 32);
+export async function degerlendirmeBaglantisi(env, no, eposta) {
+  if (!no || !EPOSTA.test(normE(eposta))) return null;
+  return 'https://tohumexpress.com/degerlendir?s=' + encodeURIComponent(no) + '&t=' + (await degImza(env, no, eposta));
+}
+const degSlug = (x) => String(x.slug || x.anahtar || '').split('|')[0].split('~')[0].replace(/[^a-z0-9-]/g, '');
+async function degSiparis(env, s, t) {
+  s = String(s || '').replace(/[^\w-]/g, '').slice(0, 40); t = String(t || '');
+  if (!s || !/^[0-9a-f]{32}$/.test(t)) return null;
+  const o = await env.SIPARIS.get('siparis:' + s, 'json'); if (!o || !o.musteri || !EPOSTA.test(normE(o.musteri.eposta))) return null;
+  if (!esit(t, await degImza(env, o.no || s, o.musteri.eposta))) return null;
+  if (!['kargoda', 'teslim_edildi'].includes(o.durum) || odenmemisKart(o)) return { o, kapali: 'Bu sipariş için değerlendirme şu an açık değil.' };
+  const t0 = Date.parse(o.guncelleme || o.tarih || ''); if (t0 && Date.now() - t0 > DEG_GUN * 864e5) return { o, kapali: 'Bu değerlendirme bağlantısının süresi doldu.' };
+  return { o };
+}
+export async function degerlendirApi(req, env, j) {
+  if (!env.SIPARIS) return j({ hata: 'kayıt alanı yok' }, 503);
+  const q = new URL(req.url).searchParams;
+  if (req.method === 'GET') {
+    const r = await degSiparis(env, q.get('s'), q.get('t')); if (!r) return j({ hata: 'Bağlantı geçersiz.' }, 404);
+    if (r.kapali) return j({ hata: r.kapali }, 410);
+    const o = r.o, e = normE(o.musteri.eposta);
+    const yaz = (await env.SIPARIS.get('uye-yorum:' + e, 'json')) || [], Y = new Map();
+    for (const y of (await Promise.all(yaz.slice(0, 300).map((id) => env.SIPARIS.get('yorum:' + id, 'json')))).filter(Boolean)) if (!Y.has(y.slug)) Y.set(y.slug, y);
+    const U = [], g = new Set();
+    for (const x of o.kalemler || []) { const sl = degSlug(x); if (!sl || g.has(sl) || x.adet <= (x.iptal || 0) + (x.iade || 0)) continue; g.add(sl);
+      const y = Y.get(sl); U.push({ slug: sl, ad: String(x.ad || '').slice(0, 200), gorsel: /^https:\/\//.test(x.gorsel || '') ? x.gorsel : (x.gorsel ? 'https://tohumexpress.com/g/' + String(x.gorsel).replace(/^\/+/, '') : null), yazildi: y ? { puan: y.puan, metin: y.metin || '' } : null }); }
+    const r2 = j({ data: { no: o.no, ad: String(o.musteri.ad || '').trim().split(/\s+/)[0] || '', urunler: U } }); r2.headers.set('Cache-Control', 'no-store'); return r2;
+  }
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  { const o = req.headers.get('origin'); let oh = null; try { oh = o ? new URL(o).host : null; } catch (e) { oh = '?'; } if (oh && oh !== new URL(req.url).host) return j({ hata: 'yetkisiz istek' }, 403); }
+  let v; try { v = JSON.parse((await req.text()).slice(0, 6000)); } catch (e) { return j({ hata: 'biçim' }, 400); }
+  const r = await degSiparis(env, v.s, v.t); if (!r) return j({ hata: 'Bağlantı geçersiz.' }, 404);
+  if (r.kapali) return j({ hata: r.kapali }, 410);
+  const slug = String(v.slug || '').replace(/[^a-z0-9-]/g, ''), puan = parseInt(v.puan, 10), metin = guvenliMetin(v.metin, 1000, true);
+  if (!(puan >= 1 && puan <= 5)) return j({ hata: 'Puan verin (1–5 yıldız).' }, 422);
+  const o = r.o, kalem = (o.kalemler || []).find((x) => degSlug(x) === slug && x.adet > (x.iptal || 0) + (x.iade || 0));
+  if (!kalem) return j({ hata: 'Bu ürün siparişinizde yok.' }, 422);
+  if (!(await sinir(env, req, 'deg-yorum', 40))) return j({ hata: 'Çok fazla deneme; biraz sonra tekrar deneyin.' }, 429);
+  const e = normE(o.musteri.eposta), yaz = (await env.SIPARIS.get('uye-yorum:' + e, 'json')) || [];
+  for (const id of yaz.slice(0, 300)) { const y = await env.SIPARIS.get('yorum:' + id, 'json'); if (y && y.slug === slug) return j({ hata: 'Bu ürünü zaten değerlendirdiniz.', zaten: true }, 409); }
+  const p = String(o.musteri.ad || '').trim().split(/\s+/), k = p.length > 1 ? p[0] + ' ' + p[p.length - 1][0] + '.' : (p[0] || 'Müşteri');
+  const id = new Date().toISOString().replace(/\D/g, '').slice(0, 14) + '-' + crypto.randomUUID().slice(0, 6);
+  const y = { id, slug, urun_ad: String(kalem.ad || '').slice(0, 200), puan, metin, k, eposta: e, siparis_no: o.no, durum: 'bekliyor', tarih: new Date().toISOString(), kaynak: 'eposta-baglanti' };
+  await env.SIPARIS.put('yorum:' + id, JSON.stringify(y)); yaz.unshift(id); await env.SIPARIS.put('uye-yorum:' + e, JSON.stringify(yaz.slice(0, 500)));
+  return j({ data: { id, durum: 'bekliyor' } }, 201);
+}

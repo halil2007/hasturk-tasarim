@@ -3,6 +3,7 @@
 // Şifre hiçbir yanıtta geri verilmez. Son 60 gönderimin sonucu "eposta:gunluk" anahtarında tutulur (panelde görünür).
 import { mesajAyar, epostaUygula, degiskenler } from './mesaj.js';
 import { magazaAyar, magazaUygula } from './magaza.js';
+import { degerlendirmeBaglantisi } from './uye-api.js';
 import { connect } from 'cloudflare:sockets';
 
 const AYAR = 'ayar:eposta', GUNLUK = 'eposta:gunluk', SITE = 'https://tohumexpress.com';
@@ -38,6 +39,10 @@ export const OLAYLAR = {
 };
 const ePostaMi = (x) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(String(x || ''));
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Yorum e-postası bağlantısı: imzalı değerlendirme sayfası (giriş gerekmez, ürünler sırayla); imza yoksa eski ürün sayfası bağlantısı
+const degSlug = (x) => String(x.slug || x.anahtar || '').split('|')[0].split('~')[0];
+const degLink = (o, x) => o._deg ? esc(o._deg + '&u=' + encodeURIComponent(degSlug(x))) : SITE + '/' + esc(String(x.anahtar || '').split('|')[0]) + '#yorumlar';
+const degDugme = (o, L) => o._deg && L.length > 1 ? `<div style="margin:4px 0 14px"><a href="${esc(o._deg)}" style="display:inline-block;background:#1d6b34;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 20px;border-radius:10px">Tüm ürünleri tek sayfada değerlendir</a></div>` : '';
 const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
 
 export async function ayarOku(env) { return (await env.SIPARIS.get(AYAR, 'json')) || {}; }
@@ -201,7 +206,7 @@ ${kalemTablosu(o)}
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
 <p style="margin:0 0 14px">#${o.no} numaralı siparişiniz teslim edildi. Bizi tercih ettiğiniz için teşekkür ederiz.</p>
 <p style="margin:0 0 8px;font-weight:bold">Ürünlerinizi değerlendirir misiniz?</p><p style="margin:0 0 12px;font-size:14px">Deneyiminiz diğer müşterilere yol gösterir. Yorumunuz onaylandıktan sonra yayınlanır.</p>
-${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid #e3e9e1;border-radius:10px;padding:10px 12px;margin:0 0 8px">${x.gorsel ? `<img src="${esc(x.gorsel)}" width="48" height="48" alt="" style="border-radius:8px;object-fit:cover">` : ''}<div style="flex:1;font-size:14px">${esc(x.ad)}</div><a href="${SITE}/${esc(String(x.anahtar || '').split('|')[0])}#yorumlar" style="background:#1d6b34;color:#fff;text-decoration:none;font-weight:bold;font-size:13px;padding:8px 12px;border-radius:8px;white-space:nowrap">Değerlendir</a></div>`).join('')}
+${degDugme(o, L)}${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid #e3e9e1;border-radius:10px;padding:10px 12px;margin:0 0 8px">${x.gorsel ? `<img src="${esc(x.gorsel)}" width="48" height="48" alt="" style="border-radius:8px;object-fit:cover">` : ''}<div style="flex:1;font-size:14px">${esc(x.ad)}</div><a href="${degLink(o, x)}" style="background:#1d6b34;color:#fff;text-decoration:none;font-weight:bold;font-size:13px;padding:8px 12px;border-radius:8px;white-space:nowrap">Değerlendir</a></div>`).join('')}
 <p style="margin:16px 0 0;font-size:14px">Bir sorun varsa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Siparişiniz teslim edildi (#${o.no})`, html: kabuk('Siparişiniz teslim edildi', govde) };
   },
@@ -211,7 +216,7 @@ ${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px 
     const govde = `<h1 style="font-size:21px;margin:0 0 10px">Ürünlerinizi değerlendirir misiniz?</h1>
 <p style="margin:0 0 6px">Merhaba ${esc((o.musteri.ad || '').split(' ')[0])},</p>
 <p style="margin:0 0 14px">#${o.no} numaralı siparişinizdeki ürünlerle ilgili görüşünüz bizim için değerli. Deneyiminiz diğer müşterilere yol gösterir; yorumunuz onaylandıktan sonra yayınlanır.</p>
-${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid #e3e9e1;border-radius:10px;padding:10px 12px;margin:0 0 8px">${x.gorsel ? `<img src="${esc(x.gorsel)}" width="48" height="48" alt="" style="border-radius:8px;object-fit:cover">` : ''}<div style="flex:1;font-size:14px">${esc(x.ad)}</div><a href="${SITE}/${esc(String(x.anahtar || '').split('|')[0])}#yorumlar" style="background:#1f6b3a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 12px;border-radius:8px;white-space:nowrap">Değerlendir</a></div>`).join('')}
+${degDugme(o, L)}${L.map((x) => `<div style="display:flex;align-items:center;gap:12px;border:1px solid #e3e9e1;border-radius:10px;padding:10px 12px;margin:0 0 8px">${x.gorsel ? `<img src="${esc(x.gorsel)}" width="48" height="48" alt="" style="border-radius:8px;object-fit:cover">` : ''}<div style="flex:1;font-size:14px">${esc(x.ad)}</div><a href="${degLink(o, x)}" style="background:#1f6b3a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 12px;border-radius:8px;white-space:nowrap">Değerlendir</a></div>`).join('')}
 <p style="margin:16px 0 0;font-size:14px">Bir sorun varsa bu e-postayı yanıtlayabilirsiniz.</p>`;
     return { konu: `Ürünlerinizi değerlendirir misiniz? (#${o.no})`, html: kabuk('Ürün değerlendirme', govde) };
   },
@@ -461,7 +466,7 @@ ${dugme(SITE + '/giris', 'Giriş yap')}`;
 <p style="margin:16px 0;text-align:center"><span style="display:inline-block;border:2px dashed #1f6b3a;border-radius:12px;padding:12px 22px;font-size:20px;font-weight:bold;letter-spacing:2px;color:#1f6b3a">${esc(v.kod)}</span></p>
 <p style="margin:0;font-size:14px;color:#4a5560">Kupon yalnız bu e-posta adresiyle (${esc(v.eposta)}) verilen siparişte geçerlidir, bir kez kullanılabilir ve ${son} tarihine kadar geçerlidir. Ödeme sayfasında "İndirim kuponu" alanına yazmanız yeterli.</p>
 ${v.yorum ? `<p style="margin:14px 0 0;font-size:14px">Aldığınız ürünlere yazdığınız ilk yorum onaylandığında bir kerelik <b>${tl(v.yorum)}</b> mağaza puanı kazanırsınız.</p>` : ''}
-${dugme(SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
+${dugme(v._deg ? esc(v._deg) : SITE + '/hesabim#yorumlar', 'Ürünleri değerlendir')}`;
     return { konu: 'Size özel %' + v.oran + ' indirim kuponunuz', html: kabuk('İndirim kuponu', govde, 'Bu e-postayı Tohum Express\'ten verdiğiniz sipariş nedeniyle aldınız.<br>') };
   },
 };
@@ -548,6 +553,8 @@ export async function epostaOlay(env, tur, veri, _bekle, opt) {
     if (!ePostaMi(kime)) return elle ? { ok: false, hata: 'Müşterinin geçerli bir e-posta adresi yok' } : undefined;
     if (!_bekle && !elle && !BEKLE_YOK.includes(tur)) { kuyruk = BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { await env.SIPARIS.put(kuyruk, JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e) { kuyruk = null; } }
     if (tur === 'musteri_siparis' && veri && veri.musteri && veri.musteri.eposta) { try { veri = { ...veri, _hesapYok: !(await env.SIPARIS.get('uye:' + String(veri.musteri.eposta).trim().toLocaleLowerCase('tr').slice(0, 160))) }; } catch (e) {} }
+    if ((tur === 'musteri_yorum' || tur === 'musteri_teslim') && veri && veri.no && veri.musteri) { try { veri = { ...veri, _deg: await degerlendirmeBaglantisi(env, veri.no, veri.musteri.eposta) }; } catch (e) {} } // girişsiz değerlendirme sayfası
+    if (tur === 'kupon' && veri && veri.no && veri.eposta) { try { veri = { ...veri, _deg: await degerlendirmeBaglantisi(env, veri.no, veri.eposta) }; } catch (e) {} }
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
     let ok = true, hata = null; const iz = MAGAZAYA.includes(tur) || ['sifre', 'dogrula', 'tedarikci_siparis', 'test'].includes(tur) ? null : izHazirla(s.html); // gizli bağlantılı ve mağazaya giden e-postalar takip edilmez
