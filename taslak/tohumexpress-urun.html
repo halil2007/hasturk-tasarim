@@ -2128,6 +2128,11 @@ if (!document.getElementById('benzer').children.length) document.getElementById(
     dk.querySelectorAll('table').forEach((t) => { const h = [...t.querySelectorAll('th')].map((x) => x.textContent.trim()); if (!/^boy/i.test(h[0] || '')) return;
       t.querySelectorAll('tr').forEach((tr) => { const td = [...tr.querySelectorAll('td')].map((x) => x.textContent.trim()); const m = /^(\d+)\s*(?:[–-]\s*(\d+))?\s*NO\b/i.exec(td[0] || ''); if (!m) return;
         for (let n = +m[1]; n <= +(m[2] || m[1]); n++) { const r = BR[n] = BR[n] || []; h.forEach((ad, k) => { if (!k || !td[k] || /ürün kodu|koli/i.test(ad) || r.some((x) => x[0] === ad)) return; r.push([ad, td[k]]); }); } }); });
+    // Tek boylu ürün (ör. yalnız "3 No") ve tablo "Boy" sütunu taşımıyorsa: ölçü/hacim içeren ilk tablonun ilk satırı o boya aittir
+    const tekNo = GR[BG].d.length === 1 ? /(\d+)\s*No$/i.exec(GR[BG].d[0]) : null;
+    if (tekNo && !BR[+tekNo[1]]) for (const t of dk.querySelectorAll('table')) { const h = [...t.querySelectorAll('th')].map((x) => x.textContent.trim()); if (!h.some((x) => /ölçü|hacim/i.test(x))) continue;
+      const td = [...(t.querySelector('tr td') ? t.querySelector('tr td').parentNode.querySelectorAll('td') : [])].map((x) => x.textContent.trim()); if (!td.length) continue;
+      BR[+tekNo[1]] = h.map((ad, k) => [ad, td[k]]).filter(([ad, v]) => v && !/^(boy|set|ürün kodu|ürün)$|koli/i.test(ad)); break; }
   } catch (e) {}
   const cm = (v) => /\bmm\b/.test(v) ? v.replace(/(\d+(?:[.,]\d+)?)/g, (n) => (parseFloat(n.replace(',', '.')) / 10).toLocaleString('tr-TR', { maximumFractionDigits: 1 })).replace(/\bmm\b/, 'cm') : v;
   const etk = (h) => h.replace(/\s*\(\s*G\s*×\s*D\s*×\s*Y\s*\)/i, ': genişlik × derinlik × yükseklik').replace(/\s*\(\s*Ø\s*×\s*Y\s*\)/i, ': çap × yükseklik').replace(/\s*\(\s*G\s*×\s*Y\s*\)/i, ': genişlik × yükseklik').replace(/\s*\(\s*G\s*×\s*D\s*\)/i, ': genişlik × derinlik').replace(/\s*\(\s*En\s*×\s*Derinlik\s*×\s*Y\s*\)/i, ': en × derinlik × yükseklik');
@@ -2136,8 +2141,8 @@ if (!document.getElementById('benzer').children.length) document.getElementById(
   const OLCU = /çap|ölçü|uzunluk|genişlik|yükseklik|en ×|boyut/i;
   const boyOlcu = (d) => { const r = BR[boyNo(d)]; const x = r && r.find((y) => OLCU.test(y[0])); return x ? x[1] : ''; };
   // Litre: "Saksı/Vazo hacmi" + "İçlik hacmi" varsa ikisi, yoksa tek "Hacim" (değerler açıklama tablosundan)
-  const boyLitre = (d) => { const r = BR[boyNo(d)]; if (!r) return ''; const L = (re) => { const x = r.find((y) => re.test(y[0]) && /\d\s*L$/.test(y[1])); return x ? x[1] : ''; };
-    const ic = L(/^[iİ]çlik hacmi/i), dis = L(/^(?![iİ]çlik)\S*\s*hacmi?\b|^hacim/i); return dis && ic ? `${dis} · iç kova ${ic}` : dis || (ic ? `iç kova ${ic}` : ''); };
+  const boyLitre = (d) => { const r = BR[boyNo(d)]; if (!r) return ''; const L = (re) => { const x = r.find((y) => re.test(y[0]) && /\d\s*L\b/.test(y[1])); return x ? x[1] : ''; };
+    const ic = L(/^[iİ]çlik hacmi/i), dis = L(/^(?![iİ]çlik).*\b(?:hacim|hacmi)\b/i); return dis && ic ? `${dis} · iç kova ${ic}` : dis || (ic ? `iç kova ${ic}` : ''); };
   const kucuk = (im) => IMG(im).replace(/\/image_(540|1080)\./, '/image_360.');
   if (GR) {
     document.querySelector('.buy .price').insertAdjacentHTML('afterend', `<div class="vary vary2">${GR.map((g, gi) => `<div class="vg" data-g="${gi}"><div class="vh">${esc(g.ad)}<span class="vs"></span></div><div class="${g.renk ? 'vr' : 'vb'}">${g.d.map((d) => {

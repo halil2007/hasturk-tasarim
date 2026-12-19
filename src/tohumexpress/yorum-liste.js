@@ -16,8 +16,9 @@ async function ekYorumlar(env, s, TYS) {
 const FOTO = /^(\/yorum-foto\/[\w-]+\/\d|\/g\/ty-yorum\/[0-9a-f]{20}\.webp)$/;
 const kucuk = (x) => String(x || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr');
 const sade = (y) => { const o = { y: y.y, m: y.m || '', t: y.t || '', k: y.k || '' }; if (y.b) o.b = y.b; if (y.a) o.a = 1; if (y.v) o.v = String(y.v).slice(0, 60); const f = (y.f || []).filter((u) => FOTO.test(u)).slice(0, 6); if (f.length) o.f = f; return o; };
-// Önerilen sıra: sitede yeni yazılanlar, fotoğraflı ve dolu yorumlar önce; puanı yüksek, yeni olanlar öne
-const puan = (y) => (y.a ? 0 : 40) + ((y.f || []).length ? 12 : 0) + Math.min(10, (y.m || '').length / 30) + (y.m ? 4 : 0) + Math.min(6, (y.l || 0) / 3) + (y.y >= 4 ? 3 : y.y === 3 ? 1 : 0) + (String(y.t) > '2025' ? 2 : 0);
+// Önerilen sıra: sitede yeni yazılanlar, fotoğraflı ve dolu yorumlar önce; puanı yüksek, yeni olanlar öne.
+// Aktarılan 1-2 yıldızlı yorumlar listenin sonunda durur (kullanıcı isteği).
+const puan = (y) => (y.a ? (y.y <= 2 ? -100 : 0) : 40) + ((y.f || []).length ? 12 : 0) + Math.min(10, (y.m || '').length / 30) + (y.m ? 4 : 0) + Math.min(6, (y.l || 0) / 3) + (y.y >= 4 ? 3 : y.y === 3 ? 1 : 0) + (String(y.t) > '2025' ? 2 : 0);
 
 export async function tumYorumlar(env, s, YALL, TYS) {
   const L = [...(await urunYorumlari(env, s)), ...((YALL || {})[s] || []), ...(await ekYorumlar(env, s, TYS))].filter((y) => y && y.y >= 1 && y.y <= 5);
