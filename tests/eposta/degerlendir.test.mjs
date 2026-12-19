@@ -59,3 +59,23 @@ test('geçersiz imza, başka ürün, puansız ve uygun olmayan sipariş reddedil
 test('sayfa: kendi API’sini kullanır, dizine eklenmez', () => {
   assert.ok(DEG_HTML.includes('/api/degerlendir') && DEG_HTML.includes('noindex') && DEG_HTML.includes('Gönder ve sonrakine geç'));
 });
+
+test('yorum fotoğrafı: imzalı bağlantıyla yüklenir, onaydan önce görünmez, en çok 3, yalnız resim', async () => {
+  const { yorumFotoApi, yorumFotoVer } = await import('../../src/tohumexpress/uye-api.js');
+  const D = new Map(); const E = env(); E.GORSEL = { idFromName: () => 1, get: () => ({ fetch: async (u, o) => { const x = new URL(u), y = x.searchParams.get('y');
+    if (x.pathname === '/koy') { D.set(y, new Uint8Array(await new Response(o.body).arrayBuffer())); return new Response('ok'); } if (x.pathname === '/al') return D.has(y) ? new Response(D.get(y)) : new Response(null, { status: 404 }); if (x.pathname === '/sil') { D.delete(y); return new Response('ok'); } } }) };
+  const o = sip(); await E.SIPARIS.put('siparis:' + o.no, JSON.stringify(o));
+  const t = (await degerlendirmeBaglantisi(E, o.no, o.musteri.eposta)).split('t=')[1];
+  const id = (await yaz(E, { s: '10999', t, slug: 'saksi-a', puan: 5 })).d.data.id;
+  const webp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 1, 2, 3]);
+  const yk = (b, q = 's=10999&t=' + t, org = 'https://tohumexpress.com') => yorumFotoApi(new Request('https://tohumexpress.com/api/yorum-foto?id=' + id + '&' + q, { method: 'POST', headers: { origin: org, 'content-type': 'image/webp' }, body: b }), E, j).then((r) => r.status);
+  assert.equal(await yk(webp, 's=10999&t=' + '0'.repeat(32)), 403);
+  assert.equal(await yk(webp, undefined, 'https://kotu.example'), 403);
+  assert.equal(await yk(new TextEncoder().encode('<svg onload=alert(1)>')), 415);
+  for (let k = 0; k < 3; k++) assert.equal(await yk(webp), 201);
+  assert.equal(await yk(webp), 409);
+  assert.equal((await yorumFotoVer(new Request('https://tohumexpress.com/yorum-foto/' + id + '/0'), E, '/yorum-foto/' + id + '/0')).status, 404); // onay bekliyor
+  const y = JSON.parse(E.SIPARIS.m.get('yorum:' + id)); y.durum = 'onayli'; await E.SIPARIS.put('yorum:' + id, JSON.stringify(y));
+  const r = await yorumFotoVer(new Request('https://tohumexpress.com/yorum-foto/' + id + '/0'), E, '/yorum-foto/' + id + '/0');
+  assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'image/webp');
+});

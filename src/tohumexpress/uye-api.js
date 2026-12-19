@@ -10,6 +10,7 @@ import { yorumOdulu, uyeCuzdan } from './cuzdan.js';
 import { odemeAnahtari, esitMi } from './pos.js';
 import { smsGonder, smsAyar } from './sms.js';
 import { tsMusteri, TS_HATA } from './oturum.js';
+import { depoKoy, depoAl, depoSil } from './gorsel.js';
 
 const CEREZ = 'te_uye', SURE = 30 * 86400, ITER = 100000;
 const EPOSTA = /^[^\s@<>"'`,;()]+@[^\s@<>"'`,;()]+\.[a-zA-Z]{2,}$/;
@@ -310,7 +311,7 @@ export async function uyeListesi(env) {
 async function urunYorumlariniYaz(env, slug) {
   const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'yorum:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
   const L = (await Promise.all(ad.map((k) => env.SIPARIS.get(k, 'json')))).filter((y) => y && y.slug === slug && y.durum === 'onayli').sort((a, b) => b.tarih.localeCompare(a.tarih));
-  await env.SIPARIS.put('yorum-urun:' + slug, JSON.stringify(L.map((y) => ({ y: y.puan, b: null, m: y.metin || null, t: y.tarih.slice(0, 10), k: y.k, a: 0, yeni: 1 }))));
+  await env.SIPARIS.put('yorum-urun:' + slug, JSON.stringify(L.map((y) => ({ y: y.puan, b: null, m: y.metin || null, t: y.tarih.slice(0, 10), k: y.k, a: 0, yeni: 1, ...((y.fotolar || []).length ? { f: y.fotolar.map((_, i) => '/yorum-foto/' + y.id + '/' + i) } : {}) }))));
 }
 export async function urunYorumlari(env, slug) { if (!env.SIPARIS || !/^[a-z0-9-]{3,}$/.test(slug)) return []; return (await env.SIPARIS.get('yorum-urun:' + slug, 'json')) || []; }
 export async function yorumApi(req, env, p, j) {
@@ -319,10 +320,11 @@ export async function yorumApi(req, env, p, j) {
     const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'yorum:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c);
     return j({ data: (await Promise.all(ad.slice(-1000).map((k) => env.SIPARIS.get(k, 'json')))).filter(Boolean).sort((a, b) => b.tarih.localeCompare(a.tarih)) });
   }
+  { const f = p.match(/^\/reviews\/([\w-]{8,40})\/foto\/(\d)$/); if (f && req.method === 'GET') { const y = await env.SIPARIS.get('yorum:' + f[1], 'json'); return fotoYanit(env, y, +f[2], 'private, no-store'); } }
   const m = p.match(/^\/reviews\/([\w-]{8,40})$/); if (!m) return j({ hata: 'bulunamadı' }, 404);
   const k = 'yorum:' + m[1], y = await env.SIPARIS.get(k, 'json'); if (!y) return j({ hata: 'yorum bulunamadı' }, 404);
   if (req.method === 'PATCH') { let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); } if (!['onayli', 'red', 'bekliyor'].includes(v.durum)) return j({ hata: 'durum: onayli, red ya da bekliyor' }, 422); const ilkOnay = v.durum === 'onayli' && y.durum !== 'onayli'; y.durum = v.durum; y.karar = new Date().toISOString(); await env.SIPARIS.put(k, JSON.stringify(y)); await urunYorumlariniYaz(env, y.slug); if (ilkOnay) { const c = await yorumOdulu(env, y); if (c) await epostaOlay(env, 'puan', { eposta: y.eposta, ad: y.k, tutar: c.hareket[0].tutar, bakiye: c.bakiye, neden: c.hareket[0].neden }); } return j({ data: y }); }
-  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); await urunYorumlariniYaz(env, y.slug); return j({ data: { silindi: true } }); }
+  if (req.method === 'DELETE') { await env.SIPARIS.delete(k); for (const f of y.fotolar || []) await depoSil(env, f); await urunYorumlariniYaz(env, y.slug); return j({ data: { silindi: true } }); }
   return j({ hata: 'yöntem' }, 405);
 }
 
@@ -398,4 +400,42 @@ export async function degerlendirApi(req, env, j) {
   const y = { id, slug, urun_ad: String(kalem.ad || '').slice(0, 200), puan, metin, k, eposta: e, siparis_no: o.no, durum: 'bekliyor', tarih: new Date().toISOString(), kaynak: 'eposta-baglanti' };
   await env.SIPARIS.put('yorum:' + id, JSON.stringify(y)); yaz.unshift(id); await env.SIPARIS.put('uye-yorum:' + e, JSON.stringify(yaz.slice(0, 500)));
   return j({ data: { id, durum: 'bekliyor' } }, 201);
+}
+
+// ---------- Yorum fotoğrafları ----------
+// POST /api/yorum-foto?id=<yorum>[&s=<sipariş>&t=<imza>]  gövde: image/webp | image/jpeg (tarayıcıda küçültülmüş, EXIF/konum silinmiş)
+// Yetki: imzalı değerlendirme bağlantısı (aynı sipariş) ya da yorumun sahibi üye oturumu. Yalnız onay bekleyen, son 2 saatte yazılmış yorum; en çok 3 fotoğraf, her biri en çok 1,5 MB.
+// Fotoğraf sitede yalnız yorum onaylanınca görünür: GET /yorum-foto/<id>/<n> (onaylı değilse 404). Panel önizlemesi: /api/v1/reviews/<id>/foto/<n>
+const FOTO_EN = 3, FOTO_BOY = 1500000;
+const fotoTur = (b) => (b.length > 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50 ? 'webp' : b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpg' : null);
+async function fotoYanit(env, y, n, cc) {
+  const f = y && (y.fotolar || [])[n]; if (!f) return new Response(null, { status: 404 });
+  const v = await depoAl(env, f); if (!v) return new Response(null, { status: 404 });
+  return new Response(v, { headers: { 'Content-Type': f.endsWith('.jpg') ? 'image/jpeg' : 'image/webp', 'Cache-Control': cc, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-origin' } });
+}
+export async function yorumFotoVer(req, env, p) {
+  const m = p.match(/^\/yorum-foto\/([\w-]{8,40})\/(\d)$/); if (!m || !env.SIPARIS) return new Response(null, { status: 404 });
+  const y = await env.SIPARIS.get('yorum:' + m[1], 'json'); if (!y || y.durum !== 'onayli') return new Response(null, { status: 404 });
+  return fotoYanit(env, y, +m[2], 'public, max-age=3600');
+}
+export async function yorumFotoApi(req, env, j) {
+  if (req.method !== 'POST') return j({ hata: 'yöntem' }, 405);
+  { const o = req.headers.get('origin'); let oh = null; try { oh = o ? new URL(o).host : null; } catch (e) { oh = '?'; } if (oh !== new URL(req.url).host) return j({ hata: 'yetkisiz istek' }, 403); }
+  const q = new URL(req.url).searchParams, id = String(q.get('id') || '');
+  if (!/^[\w-]{8,40}$/.test(id)) return j({ hata: 'Yorum bulunamadı.' }, 404);
+  const k = 'yorum:' + id, y = await env.SIPARIS.get(k, 'json'); if (!y) return j({ hata: 'Yorum bulunamadı.' }, 404);
+  let yetki = false;
+  if (q.get('s')) { const r = await degSiparis(env, q.get('s'), q.get('t')); yetki = !!(r && r.o && String(r.o.no) === String(y.siparis_no) && normE(r.o.musteri && r.o.musteri.eposta) === normE(y.eposta)); }
+  else { const u = await uyeOturum(req, env); yetki = !!(u && normE(u.eposta) === normE(y.eposta)); }
+  if (!yetki) return j({ hata: 'Bu yoruma fotoğraf ekleme yetkiniz yok.' }, 403);
+  if (y.durum !== 'bekliyor' || Date.now() - Date.parse(y.tarih) > 2 * 3600e3) return j({ hata: 'Bu yoruma artık fotoğraf eklenemez.' }, 409);
+  if ((y.fotolar || []).length >= FOTO_EN) return j({ hata: 'En çok ' + FOTO_EN + ' fotoğraf ekleyebilirsiniz.' }, 409);
+  if (!(await sinir(env, req, 'yorum-foto', 30))) return j({ hata: 'Çok fazla deneme; biraz sonra tekrar deneyin.' }, 429);
+  const n0 = +(req.headers.get('content-length') || 0); if (n0 > FOTO_BOY) return j({ hata: 'Fotoğraf çok büyük.' }, 413);
+  const b = new Uint8Array(await req.arrayBuffer()); if (!b.length || b.length > FOTO_BOY) return j({ hata: b.length ? 'Fotoğraf çok büyük.' : 'Fotoğraf boş.' }, b.length ? 413 : 400);
+  const tur = fotoTur(b); if (!tur) return j({ hata: 'Yalnız fotoğraf (JPEG ya da WebP) yüklenebilir.' }, 415);
+  const yol = 'yorum/' + id + '/' + crypto.randomUUID().replace(/-/g, '').slice(0, 16) + '.' + tur;
+  if (!(await depoKoy(env, yol, b))) return j({ hata: 'Fotoğraf kaydedilemedi; tekrar deneyin.' }, 502);
+  const y2 = (await env.SIPARIS.get(k, 'json')) || y; y2.fotolar = [...(y2.fotolar || []), yol].slice(0, FOTO_EN); await env.SIPARIS.put(k, JSON.stringify(y2));
+  return j({ data: { adet: y2.fotolar.length } }, 201);
 }

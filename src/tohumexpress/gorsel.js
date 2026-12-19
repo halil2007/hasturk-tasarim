@@ -29,6 +29,7 @@ export class Gorsel {
       for (let i = 0, p = 0; i < b.length || p === 0; i += PARCA, p++) this.sql.exec('INSERT INTO g (yol, parca, veri) VALUES (?, ?, ?)', yol, p, b.slice(i, i + PARCA));
       return new Response('ok');
     }
+    if (u.pathname === '/sil' && req.method === 'POST') { this.sql.exec('DELETE FROM g WHERE yol = ?', yol); return new Response('ok'); }
     if (u.pathname === '/liste') return Response.json(this.sql.exec('SELECT DISTINCT yol FROM g').toArray().map((x) => x.yol));
     return new Response(null, { status: 404 });
   }
@@ -36,6 +37,11 @@ export class Gorsel {
 
 const depo = (env) => env.GORSEL.get(env.GORSEL.idFromName('gorsel'));
 const BASLIK = { 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff', 'Access-Control-Allow-Origin': '*' };
+
+// Yorum fotoğrafları gibi uygulama içi dosyalar (yol "yorum/…"): yaz / oku / sil
+export async function depoKoy(env, yol, veri) { const r = await depo(env).fetch('https://gorsel/koy?y=' + encodeURIComponent(yol), { method: 'PUT', body: veri }); return r.ok; }
+export async function depoAl(env, yol) { return depodan(env, yol); }
+export async function depoSil(env, yol) { try { await depo(env).fetch('https://gorsel/sil?y=' + encodeURIComponent(yol), { method: 'POST' }); } catch (e) {} }
 
 async function depodan(env, yol) {
   const r = await depo(env).fetch('https://gorsel/al?y=' + encodeURIComponent(yol));
@@ -55,6 +61,7 @@ function yanit(req, veri, tur) {
 
 export async function gorselVer(req, env, ctx, p) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405 });
+  if (p.startsWith('/g/yorum/')) return new Response(null, { status: 404 }); // yorum fotoğrafları yalnız /yorum-foto/ üzerinden, onaylıysa
   const onb = caches.default, anahtar = new Request(new URL(p, req.url).toString());
   let tam = await onb.match(anahtar);
   if (!tam && env.GORSEL) {

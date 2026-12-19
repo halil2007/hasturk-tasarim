@@ -69,7 +69,7 @@ import { platformDemoYanit, plSayfa, plMakineVar, plVeri } from './platform-tema
 import { talepKaydet, talepPanel, kiralamaAyar, KIRALAMA_TANIM, KIRALAMA_JS } from './kiralama-talep.js'; // Uygulamalar › Kiralama ve teklif: /api/talep, /kiralama.js, Siparişler › Teklif talepleri
 import { mkBlogListe, mkBlogSayfa, mkBlogKv } from './market-blog.js'; // Market teması: tarif düzeni
 import { marketAyar, marketAyarApi, marketAyarEkle } from './market-ayar.js'; // Market teması: teslimat ayarları
-import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi, degerlendirApi } from './uye-api.js';
+import { uyeApi, uyeOturum, uyeListesi, yorumApi, urunYorumlari, aboneApi, degerlendirApi, yorumFotoApi, yorumFotoVer } from './uye-api.js';
 import { DEG_HTML } from './degerlendir-sayfa.js';
 import { ekimHatirlatma } from './hatirlatma.js';
 import { indexNowAnahtarDosyasi, indexNowBildir, dogrulamaEtiketleri, seoApi } from './indexnow.js';
@@ -426,6 +426,8 @@ async function isle(req, env, ctx) {
     if (p === '/api/soru' || p === '/api/soru/benim' || p === '/api/uye/davet' || p === '/api/bayi' || p === '/api/bayi/basvuru') { const r = await uyg2Public(req, env, p, json, url, p === '/api/soru' && req.method === 'POST' ? urunAdlari(await katalogOku(env)) : null); if (r) return r; }
     if (p.startsWith('/api/uye/')) return uyeApi(req, env, p, json);
     if (p === '/api/degerlendir') return degerlendirApi(req, env, json); // yorum e-postası: girişsiz, sırayla ürün değerlendirme
+    if (p === '/api/yorum-foto') return yorumFotoApi(req, env, json); // yoruma fotoğraf (imzalı bağlantı ya da üye oturumu)
+    if (p.startsWith('/yorum-foto/')) return yorumFotoVer(req, env, p); // onaylı yorumun fotoğrafı
     if (p === '/degerlendir') return new Response(DEG_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' } });
     if (p === '/api/abone') return aboneApi(req, env, json);
     if (/^\/[a-f0-9]{32}\.txt$/.test(p)) { const ix = await indexNowAnahtarDosyasi(env, p); if (ix) return ix; }
