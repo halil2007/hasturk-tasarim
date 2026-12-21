@@ -209,6 +209,7 @@ export async function bekleyenSorgula(env, ctx, req, t) {
   let s; try { s = await S.sorgu(await posKimlik(env, await posBul(env, d.pos)), d.islemNo); } catch (e) { return; }
   if (s && s.ok && tutarEsit(s.tutar, d.tutar)) return sonucUygula(env, ctx, req, t, d, { durum: 'odendi', onay: s.onay, ref: s.ref || d.islemNo, kart: s.kart, taksit: s.taksit, dogrulama: S.ad + ' durum sorgusu' }, S.ad + ' sorgusu');
   if (s && s.ok) return sonucUygula(env, ctx, req, t, d, { durum: 'kontrol', mesaj: 'Bankadaki tutar farklı (' + tl(s.tutar) + ')' }, S.ad + ' sorgusu');
+  if (s && s.mesaj && d.sorgu_yanit !== s.mesaj) { d.sorgu_yanit = kartsiz(s.mesaj, 160); await tahsilatKaydet(env, t); }
   if (s && !s.ag && simdi - Date.parse(d.t) > 15 * 60000) return sonucUygula(env, ctx, req, t, d, { durum: 'red', mesaj: 'Bankadan onay gelmedi; kartınızdan çekim yapılmadı.' + (s.mesaj ? ' (' + kartsiz(s.mesaj, 80) + ')' : '') }, S.ad + ' sorgusu');
 }
 
