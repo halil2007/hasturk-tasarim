@@ -97,5 +97,16 @@
   "sepete_eklenen": 2,
   "evet": 5,
   "hayir": 6
+ },
+ {
+  "baslangic": "2026-12-14",
+  "toplam": 119,
+  "hazir": 67,
+  "claude": 47,
+  "cevapsiz": 22,
+  "tahmini_usd": 1.048,
+  "sepete_eklenen": 5,
+  "evet": 4,
+  "hayir": 4
  }
 ]
