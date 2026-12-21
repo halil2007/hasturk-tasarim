@@ -18,8 +18,8 @@ export async function sifreDogru(sifre, kayit) {
   const x = await sifreOzet(sifre, kayit.tuz, kayit.tur || TUR);
   return esitMi(x.ozet, kayit.ozet);
 }
-// Şifre kuralı: en az 10 karakter, harf ve rakam
-export const sifreKurali = (s) => (String(s || '').length >= 10 && /[a-zçğıöşü]/i.test(s) && /\d/.test(s) ? null : 'Şifre en az 10 karakter olmalı; harf ve rakam içermeli.');
+// Şifre kuralı: en az 8 karakter, harf ve rakam
+export const sifreKurali = (s) => (String(s || '').length >= 8 && /[a-zçğıöşü]/i.test(s) && /\d/.test(s) ? null : 'Şifre en az 8 karakter olmalı; harf ve rakam içermeli.');
 
 // ---- TOTP (RFC 6238, SHA-1, 30 sn, 6 hane) ----
 const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
