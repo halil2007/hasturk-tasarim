@@ -43,9 +43,9 @@ export async function tamiKart(env, req, tok, kart) {
   const t = await tahsilatOku(env, ad.id), d = t && t.denemeler.find((x) => x.islemNo === ad.islemNo); if (!d) return { hata: 'Ödeme bulunamadı.' };
   const no = String(kart.no || '').replace(/\D/g, ''), ay = String(kart.ay || '').padStart(2, '0'), yil = String(kart.yil || ''), cvv = String(kart.cvv || '').replace(/\D/g, '');
   if (!luhn(no) || !/^(0[1-9]|1[0-2])$/.test(ay) || !/^20\d\d$/.test(yil) || !/^\d{3,4}$/.test(cvv) || String(kart.ad || '').trim().length < 3) return { hata: 'Kart bilgilerini kontrol edin.' };
-  const p = await posBul(env, d.pos), S = saglayici('tami');
-  let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo + (d.ds ? '/' + d.ds : ''), ip: istemciIp(req), musteri: t.musteri }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
-  catch (e) { d.durum = 'red'; d.mesaj = kartsiz(e.message, 200); t.durum = 'basarisiz'; log(t, 'Tami', 'Ödeme başlatılamadı', d.mesaj); await tahsilatKaydet(env, t); return { hata: d.mesaj }; }
+  const p = await posBul(env, d.pos), S = saglayici(d.saglayici); if (!S || !S.kartla) return { hata: 'Bu ödeme yöntemi kart adımını desteklemiyor.' };
+  let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo + (d.ds ? '/' + d.ds : ''), ip: istemciIp(req), musteri: t.musteri, aciklama: t.aciklama }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
+  catch (e) { d.durum = 'red'; d.mesaj = kartsiz(e.message, 200); t.durum = 'basarisiz'; log(t, S.ad, 'Ödeme başlatılamadı', d.mesaj); await tahsilatKaydet(env, t); return { hata: d.mesaj }; }
   const h = rastgele(16); await env.TAHSILAT.put('3dsayfa:' + h, r.html, { expirationTtl: 600 });
   d.durum = '3d'; t.durum = '3d'; await tahsilatKaydet(env, t);
   return { url: '/3d/' + h };
@@ -168,7 +168,7 @@ async function iadeUygula(env, req, kul, t, x, karar) {
   const p = await posBul(env, t.odeme.pos), S = saglayici(t.odeme.saglayici);
   if (!p || !S) return { hata: 'Tahsilatın POS hesabı bulunamadı.' };
   const a = await posKimlik(env, p);
-  let r; try { r = x.tur === 'iptal' ? await S.iptal(a, { islemNo: t.odeme.islemNo, tutar: x.tutar }) : await S.iade(a, { islemNo: t.odeme.islemNo, tutar: x.tutar }); } catch (e) { r = { ok: false, belirsiz: true, mesaj: kartsiz(e.message, 150) }; }
+  let r; try { r = x.tur === 'iptal' ? await S.iptal(a, { islemNo: t.odeme.islemNo, tutar: x.tutar, ref: t.odeme.ref }) : await S.iade(a, { islemNo: t.odeme.islemNo, tutar: x.tutar, ref: t.odeme.ref }); } catch (e) { r = { ok: false, belirsiz: true, mesaj: kartsiz(e.message, 150) }; }
   x.karar = karar; x.sonuc = { t: new Date().toISOString(), ok: !!r.ok, kod: r.kod || null, mesaj: r.mesaj || '', ref: r.ref || r.onay || null };
   const ad = x.tur === 'iptal' ? 'İptal' : 'İade';
   if (r.ok) {
