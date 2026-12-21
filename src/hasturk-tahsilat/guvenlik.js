@@ -2,7 +2,7 @@
 import { b64, b64Coz, rastgele, esitMi, hmac, temiz, yeniId, istemciIp } from './yardimci.js';
 
 const kod = new TextEncoder();
-const TUR = 210000; // PBKDF2-SHA256 tur sayısı
+const TUR = 100000; // PBKDF2-SHA256 tur sayısı (Cloudflare Workers en çok 100.000 turu destekler)
 export const OTURUM_SURE = 8 * 3600; // saniye; hareketsizlikte 30 dk sonra düşer
 const HAREKETSIZ = 30 * 60 * 1000;
 export const CEREZ = '__Host-ht_oturum';
