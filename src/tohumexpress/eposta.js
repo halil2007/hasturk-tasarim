@@ -5,6 +5,7 @@ import { mesajAyar, epostaUygula, degiskenler } from './mesaj.js';
 import { magazaAyar, magazaUygula } from './magaza.js';
 import { degerlendirmeBaglantisi } from './uye-api.js';
 import { connect } from 'cloudflare:sockets';
+import { tedarikExcel } from './tedarik-excel.js';
 
 const AYAR = 'ayar:eposta', GUNLUK = 'eposta:gunluk', SITE = 'https://tohumexpress.com';
 const LOGO = 'https://tohumexpress.com/g/theme-images/eebd094d-0ef6-4a42-9105-720bb3f2f004/image_720.webp';
@@ -56,6 +57,8 @@ function b64(s) {
   return btoa(r);
 }
 const satirla = (s) => s.replace(/.{1,76}/g, '$&\r\n');
+const b64b = (b) => { let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
+const ekAdi = (s) => String(s || 'ek').replace(/[^\w.\-]+/g, '-').slice(0, 80);
 const baslik = (s) => /^[\x20-\x7e]*$/.test(s) ? s : '=?UTF-8?B?' + b64(s) + '?=';
 const temiz = (s) => String(s || '').replace(/[\r\n]+/g, ' ').trim();
 
@@ -99,20 +102,24 @@ async function smtpGonder(a, x) {
   if (/stream was cancelled|cancel|reset/i.test(m)) throw new Error('E-posta sunucusuyla bağlantı koptu (3 deneme). Sunucu geçici olarak yanıt vermemiş olabilir; tekrar deneyin. Sürerse cPanel e-posta sunucusunun saatlik gönderim sınırını kontrol edin.');
   throw son;
 }
-async function smtpDene(a, { kime, konu, html, metin, yanit }, D) {
+async function smtpDene(a, { kime, konu, html, metin, yanit, ekler }, D) {
   const port = +a.port || 465, ssl = a.guvenlik ? a.guvenlik === 'ssl' : port === 465, duz = a.guvenlik === 'yok'; // 'yok' yalnız yerel testte (API bu değeri kabul etmez)
   if (port === 25) throw new Error('25 numaralı port Cloudflare tarafından kapalı; 465 (SSL) ya da 587 (STARTTLS) kullanın');
   const gonderen = temiz(a.gonderen || a.kullanici), alici = temiz(kime);
   if (!ePostaMi(gonderen) || !ePostaMi(alici)) throw new Error('geçersiz e-posta adresi');
   const alan = gonderen.split('@')[1], sinir = 'te' + crypto.randomUUID().replace(/-/g, '');
+  const EK = (ekler || []).filter((x) => x && x.veri && x.veri.length), karma = 'tm' + crypto.randomUUID().replace(/-/g, ''); // ekler: [{ ad, tur, veri: Uint8Array }]
   const ileti = [
     `From: ${baslik(temiz(a.gonderen_ad || 'Tohum Express'))} <${gonderen}>`, `To: <${alici}>`,
     ...(yanit && ePostaMi(temiz(yanit)) ? [`Reply-To: <${temiz(yanit)}>`] : ePostaMi(a.yanit) ? [`Reply-To: <${temiz(a.yanit)}>`] : []),
     `Subject: ${baslik(temiz(konu))}`, `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
-    `Message-ID: <${crypto.randomUUID()}@${alan}>`, 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${sinir}"`, '',
+    `Message-ID: <${crypto.randomUUID()}@${alan}>`, 'MIME-Version: 1.0',
+    ...(EK.length ? [`Content-Type: multipart/mixed; boundary="${karma}"`, '', `--${karma}`] : []), `Content-Type: multipart/alternative; boundary="${sinir}"`, '',
     `--${sinir}`, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', satirla(b64(metin)),
     `--${sinir}`, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', satirla(b64(html)),
     `--${sinir}--`, '',
+    ...EK.flatMap((x) => [`--${karma}`, `Content-Type: ${x.tur || 'application/octet-stream'}; name="${ekAdi(x.ad)}"`, 'Content-Transfer-Encoding: base64', `Content-Disposition: attachment; filename="${ekAdi(x.ad)}"`, '', satirla(b64b(x.veri))]),
+    ...(EK.length ? [`--${karma}--`, ''] : []),
   ].join('\r\n').replace(/\r\n\./g, '\r\n..');
   const sok = connect({ hostname: temiz(a.host), port }, { secureTransport: duz ? 'off' : ssl ? 'on' : 'starttls', allowHalfOpen: false });
   const h = new Hat(sok);
@@ -324,12 +331,12 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
       bn = (U.fiyat || []).length + (U.stok || []).length + (U.onay || []).length + (Bk.celiski || []).length + (Bk.kapanan || []).length + (Bk.acilan || []).length + (Bk.yeni_sayfa || Bk.yeniler || []).length;
       bi += bn ? tablo('Tohum Express\'te otomatik güncellenen fiyatlar', U.fiyat) + tablo('Tohum Express\'te otomatik güncellenen stoklar', U.stok) + tablo('Elle kontrol edilecek fiyatlar', U.onay, 'Fiyat farkı çok büyük olduğu için otomatik uygulanmadı.') + tablo('Bizde düzeltilmesi gerekenler (stok)', Bk.celiski) + tablo('Tedarikçide satışa kapananlar', Bk.kapanan) + tablo('Tedarikçide yeniden açılanlar', Bk.acilan) + tablo('Tedarikçide yeni ürün sayfaları', Bk.yeni_sayfa || Bk.yeniler) : bos; }
     const govde = `<h1 style="font-size:20px;margin:0 0 6px">Günlük tedarikçi raporu</h1>
-<p style="margin:0">Fideler: <b>${F && F.yeni ? fn + ' değişiklik' : 'yeni tarama yok'}</b> · Saksılar (Serinova): <b>${Sr && Sr.yeni ? sn + ' değişiklik' : 'yeni tarama yok'}</b> · Canlı bitkiler: <b>${Bk && Bk.yeni ? bn + ' değişiklik' : 'yeni tarama yok'}</b></p>
+<p style="margin:0">Fideler: <b>${F && F.yeni ? fn + ' değişiklik' : 'yeni tarama yok'}</b> · Saksılar (Serinova): <b>${Sr && Sr.yeni ? sn + ' değişiklik' : 'yeni tarama yok'}</b> · Canlı bitkiler: <b>${Bk && Bk.yeni ? bn + ' değişiklik' : 'yeni tarama yok'}</b></p>${tedarikExcel(v) ? '<p style="margin:6px 0 0;font-size:13px;color:#5b665c">Diğer sitede güncellenecek değişikliklerin tablosu ekteki Excel dosyasındadır.</p>' : ''}
 ${bolum('#1f6b3a', '#f3f8ef', 'Fideler (Perlit Market ve HG Fide)', fi)}
 ${bolum('#b0772a', '#fdf8f0', 'Saksılar (Serinova)', si)}
 ${bolum('#5b7a99', '#f4f7fa', 'Canlı bitkiler (bitkim.com)', bi)}
 ${dugme(SITE + '/yonetim#ayarlar', 'Panelde otomasyonları aç')}`;
-    return { konu: `Günlük tedarikçi raporu: fide ${F && F.yeni ? fn : '–'} · saksı ${Sr && Sr.yeni ? sn : '–'} · bitki ${Bk && Bk.yeni ? bn : '–'}`, html: kabuk('Günlük tedarikçi raporu', govde) };
+    return { konu: `Günlük tedarikçi raporu: fide ${F && F.yeni ? fn : '–'} · saksı ${Sr && Sr.yeni ? sn : '–'} · bitki ${Bk && Bk.yeni ? bn : '–'}`, html: kabuk('Günlük tedarikçi raporu', govde), ekler: [tedarikExcel(v)].filter(Boolean) }; // Excel eki: diğer sitede güncelleyecek ekibe doğrudan verilir
   },
   serinova_degisim(v) {
     const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
@@ -559,7 +566,7 @@ export async function epostaOlay(env, tur, veri, _bekle, opt) {
     let s = SABLON[tur](veri);
     { const MZ = await magazaAyar(env), MA = await mesajAyar(env); if (MA.eposta[tur]) s = epostaUygula(s, MA.eposta[tur], degiskenler(veri, MZ.tel)); s = { ...s, html: magazaUygula(s.html, MZ) }; } // Ayarlar › Mesaj şablonları ve Mağaza bilgileri
     let ok = true, hata = null; const iz = MAGAZAYA.includes(tur) || ['sifre', 'dogrula', 'tedarikci_siparis', 'test'].includes(tur) ? null : izHazirla(s.html); // gizli bağlantılı ve mağazaya giden e-postalar takip edilmez
-    try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit }); if (kuyruk) { try { await env.SIPARIS.delete(kuyruk); } catch (e) {} kuyruk = null; } if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null, ...(iz ? { iz: iz.id } : {}) }); }
+    try { await smtpGonder(a, { kime, konu: s.konu, html: iz ? iz.html : s.html, metin: duzMetin(s.html), yanit: s.yanit, ekler: s.ekler }); if (kuyruk) { try { await env.SIPARIS.delete(kuyruk); } catch (e) {} kuyruk = null; } if (iz) await izKaydet(env, iz, tur); await gunluge(env, { tur, kime, ok: true, ref: veri.no || null, ...(iz ? { iz: iz.id } : {}) }); }
     catch (e) { ok = false; hata = String(e.message || e).slice(0, 300); await gunluge(env, { tur, kime, ok: false, hata, ref: veri.no || null, ...(_bekle ? { yeniden: (_bekle.deneme || 0) + 1 } : {}) });
       if (e && e.gecici && !BEKLE_YOK.includes(tur) && !elle) { if (_bekle) return 'bekle'; if (kuyruk) kuyruk = null; /* sırada kalır, saatlik yeniden denenir */ else try { await env.SIPARIS.put(BEKLE + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), JSON.stringify({ tur, veri, ilk: new Date().toISOString(), deneme: 0 }), { expirationTtl: 2 * 86400 }); } catch (e2) {} }
       else if (kuyruk) { try { await env.SIPARIS.delete(kuyruk); } catch (e2) {} kuyruk = null; } }
