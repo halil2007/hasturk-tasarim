@@ -122,7 +122,7 @@ async function kurulum(env, req) {
   if (await env.TAHSILAT.get('kurulum:tamam')) return hata('Kurulum zaten yapılmış.', 403);
   if (await hizSiniri(env, req, 'kurulum', 5)) return hata('Çok fazla deneme.', 429);
   const v = await govdeOku(req);
-  if (env.KURULUM_KODU && !esitMi(String(v.kod || ''), String(env.KURULUM_KODU))) return hata('Kurulum kodu hatalı.', 403);
+  if (env.KURULUM_KODU && !esitMi(String(v.kod || '').toUpperCase().replace(/[^0-9A-Z]/g, ''), String(env.KURULUM_KODU).toUpperCase().replace(/[^0-9A-Z]/g, ''))) return hata('Kurulum kodu hatalı.', 403);
   const eposta = String(v.eposta || '').trim().toLowerCase(); if (!epostaMi(eposta)) return hata('Geçerli bir e-posta yazın.');
   const sk = sifreKurali(v.sifre); if (sk) return hata(sk);
   const ad = temiz(v.ad, 80); if (ad.length < 3) return hata('Ad soyad yazın.');
