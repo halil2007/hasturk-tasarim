@@ -43,6 +43,7 @@ async function yonlendir(req, env, ctx) {
     const d = await env.TAHSILAT.get('marka-logo:' + temiz(decodeURIComponent(p.slice(12)), 40), 'json'); if (!d) return new Response('', { status: 404 });
     return new Response(Uint8Array.from(atob(d.b), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': d.t, 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" } });
   }
+  if (p === '/favicon.ico' && m === 'GET') { const s = STATIK['/ikon/hasturk-64.png']; return new Response(Uint8Array.from(atob(s.b), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } }); }
   if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
   if (p === '/' ) return Response.redirect(u.origin + '/panel', 302);
 

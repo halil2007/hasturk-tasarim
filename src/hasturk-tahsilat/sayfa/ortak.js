@@ -3,6 +3,8 @@ import { esc, csp, html } from '../yardimci.js';
 import { KURULUS_NOTU } from '../veri.js';
 
 export const logoUrl = (M) => (M.logo_kv ? '/marka-logo/' + encodeURIComponent(M.kod) + '?v=' + encodeURIComponent(M.logo_surum || 1) : M.logo || '');
+const IKONLU = ['hasturk', 'tohumexpress', 'ilaclamapompasi', 'perlitmarket'];
+export const ikonHtml = (M) => (!M.logo_kv && IKONLU.includes(M.kod) ? `<link rel="icon" type="image/png" href="/ikon/${M.kod}-64.png"><link rel="apple-touch-icon" href="/ikon/${M.kod}-180.png">` : logoUrl(M) ? `<link rel="icon" href="${esc(logoUrl(M))}">` : '');
 export const logoHtml = (M, cls = 'lg') => (logoUrl(M) ? `<img class="${cls}" src="${esc(logoUrl(M))}" alt="${esc(M.ad)}">` : `<span class="${cls} lgy">${esc(M.ad)}</span>`);
 
 const IKON = {
@@ -29,7 +31,7 @@ a{color:var(--ana-o)}button,input,select{font:inherit;color:inherit}
 export function kabuk({ M, baslik, govde, n, formlar = [], ekCss = '', ekBas = '', bot = false }) {
   const alt = [M.unvan, M.adres].filter(Boolean), ilet = [M.tel ? 'Tel: ' + M.tel : '', M.eposta || '', M.vergi ? 'Vergi: ' + M.vergi : ''].filter(Boolean);
   const sayfa = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>${esc(baslik)} · ${esc(M.ad)}</title>${logoUrl(M) ? `<link rel="icon" href="${esc(logoUrl(M))}">` : ''}${ekBas}
+<title>${esc(baslik)} · ${esc(M.ad)}</title>${ikonHtml(M)}${ekBas}
 <style>${temaCss(/^#[0-9a-f]{6}$/i.test(M.renk || '') ? M.renk : '#1d6b34')}${ekCss}</style></head><body>
 <header class="ust"><div class="ic">${logoHtml(M)}<span class="gv">${IKON.kilit}<span>Güvenli ödeme</span></span></div></header>
 ${govde}

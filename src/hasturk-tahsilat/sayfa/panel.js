@@ -84,7 +84,7 @@ body{background:var(--zem);font-size:14px}
 
 export function panelSayfasi(csrf) {
   const n = nonce();
-  return html(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="csrf" content="${esc(csrf)}"><title>HasTürk Tahsilat</title><link rel="icon" href="/logo/hasturk.webp"><style>${CSS}</style></head>
+  return html(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="csrf" content="${esc(csrf)}"><title>HasTürk Tahsilat</title><link rel="icon" type="image/png" href="/ikon/hasturk-64.png"><link rel="apple-touch-icon" href="/ikon/hasturk-180.png"><style>${CSS}</style></head>
 <body><div class="uyg"><aside class="yan" id="yan"></aside><div class="ana2"><header class="ust" id="ust"></header><main class="ic" id="ic"><div class="bos">Yükleniyor…</div></main></div></div><div class="bil" id="bil" aria-live="polite"></div><div id="modal"></div>
 <script src="/panel.js" nonce="${n}"></script></body></html>`, 200, { 'Content-Security-Policy': csp(n, [], true) });
 }
