@@ -15,6 +15,7 @@ const CSS = `
 .al{display:block;margin:0 0 14px}.al>span{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#2b343c}
 .gi{width:100%;height:50px;border:1.5px solid #d3d9df;border-radius:11px;padding:0 14px;font-size:16px;background:#fff;transition:border-color .15s,box-shadow .15s;outline:none}
 .gi:focus{border-color:var(--ana);box-shadow:0 0 0 4px var(--ana-k)}.gi.hata{border-color:var(--kirmizi);box-shadow:0 0 0 4px var(--kirmizi-k)}
+.hrc{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px;padding:14px 16px;border:1px solid var(--cizgi);border-radius:12px;background:var(--zemin);color:var(--ikinci);font-size:14px}.hrc svg{width:22px;height:22px;flex:none;color:var(--yesil)}.hrc b{color:var(--yazi)}
 .ks{position:relative}.ks .gi{padding-right:70px;letter-spacing:.06em}.ks .sk{position:absolute;right:12px;top:50%;transform:translateY(-50%)}.ks .sk[hidden]{display:none}.ks .sk b{height:26px;min-width:44px;font-size:12px}.ks .sk .mc{width:44px}.ks .sk .mc i{width:16px;height:16px;top:4px}.ks .sk .mc i:first-child{left:7px}.ks .sk .mc i:last-child{left:17px}.sm .ax{color:#2e77bc}
 .ik{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bin{min-height:20px;margin:-6px 0 12px;font-size:12.5px;color:var(--ikinci)}
@@ -58,18 +59,18 @@ export function odemeSayfasi({ t, M, P, S, secenekler, hataMesaji, personel, bot
 ${personel ? '<div class="pr">Personel ekranı: kart bilgilerini müşterinin onayıyla girin. Bilgiler kaydedilmez.</div>' : ''}
 <div class="uy${hataMesaji ? ' g' : ''}" id="uy" role="alert">${esc(hataMesaji || '')}</div>
 <form id="f" novalidate autocomplete="on">
-<label class="al"><span>Kart üzerindeki ad soyad</span><input class="gi" id="kad" autocomplete="cc-name" maxlength="50" required></label>
+${S.kartHarici ? `<p class="hrc">${IKON.kart}<span>Kart bilgilerinizi bir sonraki adımda <b>${esc(P.ad)}</b> güvenli ödeme sayfasında gireceksiniz.</span></p>\n` : `<label class="al"><span>Kart üzerindeki ad soyad</span><input class="gi" id="kad" autocomplete="cc-name" maxlength="50" required></label>
 <label class="al"><span>Kart numarası</span><span class="ks"><input class="gi" id="kno" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" required><span class="sk sm" id="sk" hidden></span></span></label>
 <div class="bin" id="bin" aria-live="polite"></div>
 <div class="ik"><label class="al"><span>Son kullanma (AA/YY)</span><input class="gi" id="ksk" inputmode="numeric" autocomplete="cc-exp" placeholder="AA/YY" maxlength="5" required></label>
 <label class="al"><span>Güvenlik kodu (CVV)</span><input class="gi" id="kcv" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" required></label></div>
-${ts}
+`}${ts}
 ${botWidget(bot, n)}<button class="ode" id="ode" type="submit">${IKON.kilit}<span id="odeT">${esc(tl(secenekler[0].toplam))} öde</span></button>
 <div class="alb"><span>Ödeme ${esc(P.ad)} altyapısıyla 3D Secure korumasında alınır.</span>${KART_SEMALARI}</div>
 </form></section></main>
 <div class="ort" id="ort" role="status" aria-live="assertive"><div><div class="yk"></div><b>Bankanıza bağlanılıyor</b><p>Birazdan bankanızın doğrulama ekranı açılacak. Telefonunuza gelen SMS şifresini girerek ödemeyi onaylayın.</p></div></div>
 <script nonce="${n}">var __name = function (f) { return f; }; // paketleyicinin (esbuild keepNames) eklediği yardımcı tarayıcıda yok
-(${istemci.toString()})(${jsonGom({ id: t.id, tok: t.link.tok, sec: secenekler.map((x) => ({ n: x.n, toplam: x.toplam })), tarayici: !!S.kartTarayicidan })});</script>`;
+(${istemci.toString()})(${jsonGom({ id: t.id, tok: t.link.tok, sec: secenekler.map((x) => ({ n: x.n, toplam: x.toplam })), tarayici: !!S.kartTarayicidan, harici: !!S.kartHarici })});</script>`;
   return kabuk({ M, baslik: 'Güvenli ödeme', govde, n, formlar: S.formHostlari || [], ekCss: CSS, bot: !!bot });
 }
 
@@ -103,6 +104,7 @@ function istemci(V) {
   var secili = function () { var r = document.querySelector('input[name=taksit]:checked'); return r ? +r.value : 1; };
   var guncelle = function () { var s = V.sec.filter(function (x) { return x.n === secili(); })[0] || V.sec[0]; $('odeT').textContent = tl(s.toplam) + ' öde'; };
   document.querySelectorAll('input[name=taksit]').forEach(function (r) { r.addEventListener('change', guncelle); });
+  if (!V.harici) {
   $('kno').addEventListener('input', function (e) {
     var d = e.target.value.replace(/\D/g, '').slice(0, 19); e.target.value = d.replace(/(\d{4})(?=\d)/g, '$1 '); e.target.classList.remove('hata');
     var s = sema(d), sk = $('sk'); sk.hidden = !s; sk.innerHTML = LOGO[s] || ''; sk.setAttribute('aria-label', s);
@@ -113,20 +115,25 @@ function istemci(V) {
   $('kcv').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.classList.remove('hata'); });
   $('kad').addEventListener('input', function (e) { e.target.classList.remove('hata'); });
   ['kad', 'kno', 'ksk', 'kcv'].forEach(function (i) { $(i).addEventListener('input', function () { if ($('uy').textContent) uyar(''); }); });
+  }
   var hataAlan = function (id, m) { $(id).classList.add('hata'); $(id).focus(); uyar(m); };
   $('f').addEventListener('submit', function (e) {
     e.preventDefault(); if (mesgul) return; uyar('');
-    var ad = $('kad').value.trim().replace(/\s+/g, ' '), no = $('kno').value.replace(/\D/g, ''), sk = $('ksk').value.replace(/\D/g, ''), cv = $('kcv').value.replace(/\D/g, '');
+    var X = function (i) { return $(i) ? $(i).value : ''; };
+    var ad = X('kad').trim().replace(/\s+/g, ' '), no = X('kno').replace(/\D/g, ''), sk = X('ksk').replace(/\D/g, ''), cv = X('kcv').replace(/\D/g, '');
     var ay = +sk.slice(0, 2), yl = +sk.slice(2), n = new Date(), yy = n.getFullYear() % 100;
+    if (!V.harici) {
     if (ad.length < 3 || !/\s/.test(ad)) return hataAlan('kad', 'Kart üzerindeki adı ve soyadı yazın.');
     if (!luhn(no)) return hataAlan('kno', 'Kart numarası hatalı görünüyor; kontrol edin.');
     if (sk.length !== 4 || ay < 1 || ay > 12 || yl < yy || (yl === yy && ay < n.getMonth() + 1)) return hataAlan('ksk', 'Son kullanma tarihini AA/YY biçiminde yazın.');
     if (cv.length < 3) return hataAlan('kcv', 'Kartın arkasındaki 3 haneli güvenlik kodunu yazın.');
+    }
     mesgul = true; $('ode').disabled = true; $('ort').className = 'ort g';
     var bitir = function (m) { if (window.turnstile) try { window.turnstile.reset(); } catch (x) {} mesgul = false; $('ode').disabled = false; $('ort').className = 'ort'; uyar(m); };
     fetch('/api/o/baslat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: V.id, tok: V.tok, taksit: secili(), aile: aile, bot: (document.querySelector('[name="cf-turnstile-response"]') || {}).value || '' }) })
       .then(function (r) { return r.json(); }).then(function (r) {
         if (r.hata) return bitir(r.hata);
+        if (r.tip === 'git') { location.href = r.url; return; }
         var ayS = String(ay).padStart(2, '0'), yS = String(yl).padStart(2, '0');
         if (r.tip === 'sunucu') {
           return fetch(r.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ad: ad, no: no, ay: ayS, yil: '20' + yS, cvv: cv }) }).then(function (q) { return q.json(); }).then(function (q) { if (q.url) location.href = q.url; else bitir(q.hata || 'Ödeme başlatılamadı.'); });

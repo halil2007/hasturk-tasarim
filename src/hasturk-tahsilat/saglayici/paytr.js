@@ -1,4 +1,4 @@
-// PayTR — Direkt API (kart formu bizde). Kart alanları tarayıcıdan DOĞRUDAN https://www.paytr.com/odeme adresine gönderilir.
+// PayTR — iFrame API. Müşteri kart bilgisini PayTR'nin güvenli ödeme sayfasında girer (kart bize hiç gelmez).
 // Müşteri yalnız bankanın 3D/SMS ekranını görür. Kesin sonuç PayTR'nin sunucudan sunucuya bildirimiyle gelir
 // (PayTR Mağaza Paneli › Bildirim URL: https://<alan>/bildirim/paytr); müşterinin döndüğü sayfada ayrıca durum sorgusu yapılır.
 // Token: base64(hmac_sha256(merchant_id + user_ip + merchant_oid + email + payment_amount + payment_type + installment_count + currency + test_mode + non_3d + merchant_salt, merchant_key))
@@ -35,26 +35,30 @@ async function oranlar(a) {
 const tutarUyar = (x, b) => { const n = +String(x ?? '').replace(',', '.'); return n > 0 && (tutarEsit(n, b) || (!/[.,]/.test(String(x)) && tutarEsit(n / 100, b))); };
 
 export default {
-  kod: 'paytr', ad: 'PayTR', tur: 'Ödeme kuruluşu', kartTarayicidan: true,
+  kod: 'paytr', ad: 'PayTR', tur: 'Ödeme kuruluşu', kartTarayicidan: true, kartHarici: true,
   formHostlari: ['https://www.paytr.com'],
   alanlar: [
     { ad: 'merchant_id', etiket: 'Mağaza no (merchant_id)', zorunlu: true },
     { ad: 'merchant_key', etiket: 'Mağaza parolası (merchant_key)', zorunlu: true, gizli: true },
     { ad: 'merchant_salt', etiket: 'Mağaza gizli anahtarı (merchant_salt)', zorunlu: true, gizli: true },
   ],
-  not: ['PayTR’de “Direkt API” yetkisi açık olmalıdır (PayTR’den istenir).', 'PayTR Mağaza Paneli › Destek & Kurulum › Ayarlar › Bildirim URL: {bildirim}', 'Taksit seçenekleri PayTR’de tanımlı kart programlarına (Bonus, World, Axess…) göredir.'],
+  not: ['PayTR Mağaza Paneli › Destek & Kurulum › Ayarlar › Bildirim URL: {bildirim}', 'Taksit seçenekleri PayTR’de tanımlı kart programlarına (Bonus, World, Axess…) göredir.'],
 
+  // iFrame API (Tohum Express'te çalışan yöntem): sunucu get-token ile anahtar alır, müşteri PayTR'nin güvenli kart sayfasına geçer.
+  // Bu mağazada "Direkt API" (kartın bizim formdan gönderilmesi) açık değil; PayTR isteği iFrame kurallarıyla reddediyordu.
+  // paytr_token = base64(hmac_sha256(merchant_id + user_ip + merchant_oid + email + payment_amount(kuruş) + user_basket(base64) + no_installment + max_installment + currency + test_mode + merchant_salt, merchant_key))
   async hazirla(a, s) {
-    const m = s.musteri || {};
-    const f = { merchant_id: a.merchant_id, user_ip: s.ip || '', merchant_oid: s.islemNo, email: m.eposta || 'tahsilat@' + new URL(s.donus).hostname, payment_amount: tutarStr(s.tutar), payment_type: 'card',
-      installment_count: s.taksit > 1 ? String(s.taksit) : '0', currency: 'TL', test_mode: a.test ? '1' : '0', non_3d: '0' };
-    f.paytr_token = await imza(a, f.merchant_id + f.user_ip + f.merchant_oid + f.email + f.payment_amount + f.payment_type + f.installment_count + f.currency + f.test_mode + f.non_3d);
-    Object.assign(f, { merchant_ok_url: s.donus, merchant_fail_url: s.donus, user_name: String(m.ad || 'Müşteri').slice(0, 60), user_address: 'Türkiye', user_phone: m.tel ? '0' + m.tel : '05000000000',
-      user_basket: JSON.stringify([[String(s.aciklama || 'Tahsilat').slice(0, 100), tutarStr(s.tutar), 1]]), debug_on: '1', client_lang: 'tr', sync_mode: '0',
-      // PayTR ödeme sayfası (spp) belgede olmayan no_installment, max_installment, lang, timeout_limit alanlarını da zorunlu istiyor; jetona girmez
-      no_installment: s.taksit > 1 ? '0' : '1', max_installment: s.taksit > 1 ? String(s.taksit) : '0', lang: 'tr', timeout_limit: '30' });
-    if (s.taksit > 1 && s.kartAilesi) f.card_type = s.kartAilesi;
-    return { tip: 'form', action: API + '/odeme', alanlar: f, kart: { ad: 'cc_owner', no: 'card_number', ay: 'expiry_month', yil: 'expiry_year', yilBicim: 'YY', cvv: 'cvv' } };
+    const m = s.musteri || {}, taksitli = s.taksit > 1;
+    const f = { merchant_id: a.merchant_id, user_ip: s.ip || '', merchant_oid: s.islemNo, email: m.eposta || 'tahsilat@' + new URL(s.donus).hostname, payment_amount: kurus(s.tutar),
+      user_basket: base64Utf8(JSON.stringify([[String(s.aciklama || 'Tahsilat').slice(0, 100), tutarStr(s.tutar), 1]])),
+      no_installment: taksitli ? '0' : '1', max_installment: taksitli ? String(s.taksit) : '0', currency: 'TL', test_mode: a.test ? '1' : '0' };
+    f.paytr_token = await imza(a, f.merchant_id + f.user_ip + f.merchant_oid + f.email + f.payment_amount + f.user_basket + f.no_installment + f.max_installment + f.currency + f.test_mode);
+    Object.assign(f, { debug_on: a.test ? '1' : '0', user_name: String(m.ad || 'Müşteri').slice(0, 60), user_address: 'Türkiye', user_phone: m.tel ? '0' + m.tel : '05000000000',
+      merchant_ok_url: s.donus, merchant_fail_url: s.donus + '?d=f', timeout_limit: '30', lang: 'tr' });
+    let r; try { r = await formPost(API + '/odeme/api/get-token', f); } catch (e) { throw new Error('PayTR’ye ulaşılamadı'); }
+    const d = jsonOku(r.metin);
+    if (!d || d.status !== 'success' || !d.token) throw new Error('PayTR ödemeyi başlatamadı' + (d && d.reason ? ': ' + String(d.reason).slice(0, 200) : ''));
+    return { tip: 'git', url: API + '/odeme/guvenli/' + encodeURIComponent(d.token) };
   },
 
   async bildirim(a, b) {
@@ -70,6 +74,7 @@ export default {
     if (s.ok && tutarUyar(s.tutarHam, tutar)) return { durum: 'odendi', ref: islemNo, kart: s.kart, taksit: s.taksit, dogrulama: 'PayTR durum sorgusu' };
     if (s.ok) return { durum: 'kontrol', mesaj: 'PayTR’deki tutar farklı (' + s.tutarHam + ')' };
     const g = govde || {}, hata = g.failed_reason_msg || g.fail_message || g.err_msg;
+    if (g.d === 'f' && !hata && !s.ok && !s.ag) return { durum: 'red', mesaj: 'Ödeme PayTR sayfasında tamamlanmadı.' };
     if (hata && !s.ag) return { durum: 'red', kod: g.failed_reason_code || null, mesaj: hata };
     if ((govde || {}).failed_reason_msg && !s.ag) return { durum: 'red', kod: govde.failed_reason_code || null, mesaj: govde.failed_reason_msg };
     return { durum: 'bekle' };
