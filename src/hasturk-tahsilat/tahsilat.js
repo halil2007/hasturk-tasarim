@@ -16,10 +16,14 @@ export async function secenekler(env, t) {
   return { pos: p, liste: taksitSecenekleri(p, Math.max(1, Math.min(12, +t.taksit_en_cok || 1)), t.tutar, t.vade, t.plan) };
 }
 
-// Bankaya giden alıcı bilgisi: müşterinin e-postası yoksa markanın (mağazanın) e-postası kullanılır; bazı POS'lar (Tami, iyzico) e-postayı zorunlu tutar
+// Bankaya giden alıcı bilgisi: müşterinin e-postası / telefonu yoksa markanın (mağazanın) e-postası / telefonu kullanılır; bazı POS'lar (Tami, iyzico) e-postayı zorunlu tutar
 async function odeyen(env, t) {
   const m = { ...(t.musteri || {}) };
-  if (!m.eposta) { const M = await (await import('./veri.js')).marka(env, t.marka); if (M && M.eposta) m.eposta = M.eposta; }
+  if (!m.eposta || !m.tel) {
+    const M = await (await import('./veri.js')).marka(env, t.marka);
+    if (M && !m.eposta && M.eposta) m.eposta = M.eposta;
+    if (M && !m.tel) { let d = String(M.tel || '').replace(/\D/g, ''); if (d.startsWith('90') && d.length === 12) d = d.slice(2); if (d.startsWith('0') && d.length === 11) d = d.slice(1); if (/^[2-5]\d{9}$/.test(d)) m.tel = d; }
+  }
   return m;
 }
 
