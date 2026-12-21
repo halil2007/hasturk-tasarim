@@ -69,7 +69,8 @@ ${botWidget(bot, n)}<button class="ode" id="ode" type="submit">${IKON.kilit}<spa
 <div class="alb"><span>Ödeme ${esc(P.ad)} altyapısıyla 3D Secure korumasında alınır.</span>${KART_SEMALARI}</div>
 </form></section></main>
 <div class="ort" id="ort" role="status" aria-live="assertive"><div><div class="yk"></div><b>Bankanıza bağlanılıyor</b><p>Birazdan bankanızın doğrulama ekranı açılacak. Telefonunuza gelen SMS şifresini girerek ödemeyi onaylayın.</p></div></div>
-<script nonce="${n}">(${istemci.toString()})(${jsonGom({ id: t.id, tok: t.link.tok, sec: secenekler.map((x) => ({ n: x.n, toplam: x.toplam })), tarayici: !!S.kartTarayicidan })});</script>`;
+<script nonce="${n}">var __name = function (f) { return f; }; // paketleyicinin (esbuild keepNames) eklediği yardımcı tarayıcıda yok
+(${istemci.toString()})(${jsonGom({ id: t.id, tok: t.link.tok, sec: secenekler.map((x) => ({ n: x.n, toplam: x.toplam })), tarayici: !!S.kartTarayicidan })});</script>`;
   return kabuk({ M, baslik: 'Güvenli ödeme', govde, n, formlar: S.formHostlari || [], ekCss: CSS, bot: !!bot });
 }
 
