@@ -3,7 +3,7 @@
 // bilgilerinin tamamı panelden girilir. İsteğe bağlı: KURULUM_KODU tanımlıysa ilk yönetici hesabı bu kodla açılır.
 import { json, hata, html, temiz, epostaMi, telNo, yuvarla, tutarEsit, istemciIp, rastgele, trGun, idZaman, tl, esitMi, GUVENLIK_BASLIKLARI } from './yardimci.js';
 import { sifreOzet, sifreDogru, sifreKurali, oturumAc, oturumOku, oturumKapat, cerezYaz, csrfGecerli, girisKilitli, girisHatali, girisTemizle, denetim, b32Uret, totpDogrula, totpUri } from './guvenlik.js';
-import { YETKILER, ROLLER, yetkili, posIzinli, markaIzinli, enCokTaksit, kullaniciDuzenle, kullaniciDisa } from './yetki.js';
+import { YETKILER, ROLLER, KAPSAMLAR, yetkili, posIzinli, markaIzinli, enCokTaksit, kullaniciDuzenle, kullaniciDisa, gorebilir, gorunumAl, herkesiGorur } from './yetki.js';
 import { markalar, marka, ayar, poslar, pos as posBul, posDisa, posHazir, posKimlik, sifrele, sifreCoz, tahsilatOku, tahsilatKaydet, tahsilatOlustur, ozetler, imzaBelirteci, imzaDogru, taksitSecenekleri } from './veri.js';
 import { SAGLAYICILAR, saglayici } from './saglayici/index.js';
 import { odemeBaslat, tamiKart, donusIsle, paytrBildirim, iadeTalep, iadeKarar, yenidenSorgula, kuralDenetle, linkSms, linkGecerli, DURUM_AD, SMS_VARSAYILAN } from './tahsilat.js';
@@ -155,7 +155,6 @@ async function giris(env, req) {
 }
 
 // Kullanıcının görebileceği tahsilatlar
-const gorebilir = (kul, x) => yetkili(kul, 'tum_islemler') || x.k === kul.id;
 const tDisa = (t, M, P) => ({ ...t, link: undefined, link_url: t.link ? '/o/' + t.id + '/' + t.link.tok : null, link_son: t.link && t.link.son, marka_ad: M ? M.ad : t.marka, pos_ad: P ? P.ad : t.pos, durum_ad: DURUM_AD[t.durum] || t.durum });
 
 async function panelApi(env, ctx, req, s, p, u) {
@@ -163,7 +162,7 @@ async function panelApi(env, ctx, req, s, p, u) {
   let r;
   if (p === '/ben') {
     const [ML, PL] = [await markalar(env), await poslar(env)];
-    return json({ kul: kullaniciDisa(kul), yetki_katalog: YETKILER, roller: Object.fromEntries(Object.entries(ROLLER).map(([k, v]) => [k, { ad: v.ad, yetkiler: v.yetkiler, taksit: v.taksit, limit: v.limit, iade: v.iade }])),
+    return json({ kul: kullaniciDisa(kul), yetki_katalog: YETKILER, kapsamlar: KAPSAMLAR, roller: Object.fromEntries(Object.entries(ROLLER).map(([k, v]) => [k, { ad: v.ad, yetkiler: v.yetkiler, taksit: v.taksit, limit: v.limit, iade: v.iade, gorunum: v.gorunum }])),
       markalar: ML.filter((x) => x.aktif !== false && markaIzinli(kul, x.kod)).map((x) => ({ kod: x.kod, ad: x.ad, logo: x.logo_kv ? '/marka-logo/' + x.kod + '?v=' + (x.logo_surum || 1) : x.logo, renk: x.renk })),
       poslar: PL.filter((x) => posHazir(x) && posIzinli(kul, x.id)).map((x) => ({ id: x.id, ad: x.ad, saglayici: x.saglayici, test: !!x.test, markalar: x.markalar || ['*'], taksit: x.taksit && x.taksit.acik ? (x.taksit.secenekler || []).map((t) => +t.n).filter((n) => n >= 2) : [], vade: (x.taksit || {}).vade || 'musteri', oranlar: x.taksit && x.taksit.acik ? x.taksit.secenekler : [] })),
       en_cok_taksit: enCokTaksit(kul), saglayicilar: SAGLAYICILAR.map((x) => ({ kod: x.kod, ad: x.ad, tur: x.tur, alanlar: x.alanlar, not: (x.not || []).map((n) => n.replace('{bildirim}', u.origin + '/bildirim/paytr')), kartTarayicidan: x.kartTarayicidan })) });
@@ -210,6 +209,30 @@ async function panelApi(env, ctx, req, s, p, u) {
     await denetim(env, req, kul, kanal === 'sanal' ? 'sanal_pos' : 'link_olustur', { tahsilat: t.id, no: t.no, tutar, pos: P.id, marka: M.kod });
     return json({ ok: true, id: t.id, no: t.no, url: u.origin + '/o/' + t.id + '/' + t.link.tok + (kanal === 'sanal' ? '?p=1' : ''), sms });
   }
+  // Pano: seçili dönem + önceki dönem karşılaştırması, günlük seri, marka/POS/taksit/kanal dağılımı, personel sıralaması, açık linkler
+  if (p === '/pano' && m === 'GET') {
+    const gun = [1, 7, 30, 90].includes(+u.searchParams.get('gun')) ? +u.searchParams.get('gun') : 30;
+    const bugunBas = Date.parse(trGun(Date.now()) + 'T00:00:00+03:00'), bas = bugunBas - (gun - 1) * 864e5, oBas = bas - gun * 864e5;
+    const L = (await ozetler(env, { sonTarih: new Date(oBas).toISOString() })).filter((x) => gorebilir(kul, x));
+    const ok = (x) => ['odendi', 'kismi_iade', 'iade', 'iptal'].includes(x.d), ts = (x) => Date.parse(x.ot || x.ts);
+    const simdi = L.filter((x) => Date.parse(x.ts) >= bas), once = L.filter((x) => Date.parse(x.ts) >= oBas && Date.parse(x.ts) < bas);
+    const kpi = (X) => { const B = X.filter(ok), ciro = yuvarla(B.reduce((t, x) => t + x.c, 0)), iade = yuvarla(X.reduce((t, x) => t + (x.i || 0), 0)), say = X.filter((x) => x.d !== 'link_iptal').length;
+      return { ciro, net: yuvarla(ciro - iade), iade, adet: X.length, basarili: B.length, oran: say ? Math.round((B.length / say) * 1000) / 10 : 0, ortalama: B.length ? yuvarla(ciro / B.length) : 0, taksitli: B.filter((x) => x.n > 1).length }; };
+    const seri = []; for (let i = 0; i < gun; i++) { const g = trGun(bas + i * 864e5 + 36e5); seri.push({ g, ciro: 0, adet: 0 }); }
+    const sIdx = Object.fromEntries(seri.map((x, i) => [x.g, i]));
+    for (const x of simdi.filter(ok)) { const i = sIdx[trGun(ts(x))]; if (i != null) { seri[i].ciro = yuvarla(seri[i].ciro + x.c); seri[i].adet++; } }
+    const ML = await markalar(env), PL = await poslar(env);
+    const grupla = (anahtar, ad) => { const o = {}; for (const x of simdi.filter(ok)) { const k = anahtar(x); o[k] = o[k] || { kod: k, ad: ad(k), ciro: 0, adet: 0 }; o[k].ciro = yuvarla(o[k].ciro + x.c); o[k].adet++; } return Object.values(o).sort((a, b) => b.ciro - a.ciro); };
+    const marka = grupla((x) => x.m, (k) => (ML.find((z) => z.kod === k) || {}).ad || k).map((x) => ({ ...x, logo: (ML.find((z) => z.kod === x.kod) || {}).logo || '' }));
+    const pos = grupla((x) => x.p, (k) => (PL.find((z) => z.id === k) || {}).ad || k);
+    const taksit = grupla((x) => (x.n > 1 ? x.n : 1), (k) => (+k > 1 ? k + ' taksit' : 'Tek çekim')).sort((a, b) => +a.kod - +b.kod);
+    const kanal = { link: simdi.filter((x) => x.kn === 'link').length, sanal: simdi.filter((x) => x.kn === 'sanal').length };
+    let personel = null;
+    if (herkesiGorur(kul) || y('kullanici_analiz')) { const K = await kullanicilar(env); personel = K.map((k) => { const X = simdi.filter((x) => x.k === k.id), B = X.filter(ok); return { id: k.id, ad: k.ad, ciro: yuvarla(B.reduce((t, x) => t + x.c, 0)), adet: B.length, link: X.filter((x) => x.kn === 'link').length }; }).filter((x) => x.adet || x.link).sort((a, b) => b.ciro - a.ciro).slice(0, 6); }
+    const acik = L.filter((x) => ['bekliyor', '3d'].includes(x.d)).slice(0, 8).map((x) => ({ id: x.id, no: x.no, a: x.a, tt: x.tt, d: x.d, ts: x.ts, m: x.m }));
+    const son = simdi.slice(0, 8).map((x) => ({ id: x.id, no: x.no, a: x.a, tt: x.tt, c: x.c, d: x.d, ts: x.ts, m: x.m, n: x.n, kn: x.kn }));
+    return json({ gun, kpi: kpi(simdi), onceki: kpi(once), bekleyen: L.filter((x) => ['bekliyor', '3d'].includes(x.d)).length, seri, marka, pos, taksit, kanal, personel, acik, son });
+  }
   if (p === '/tahsilatlar' && m === 'GET') {
     const q = u.searchParams, bas = q.get('bas') ? new Date(q.get('bas') + 'T00:00:00+03:00').toISOString() : null, bit = q.get('bit') ? new Date(q.get('bit') + 'T23:59:59+03:00').toISOString() : null;
     let L = (await ozetler(env, { sonTarih: bas })).filter((x) => gorebilir(kul, x) && (!bit || x.ts <= bit));
@@ -221,7 +244,7 @@ async function panelApi(env, ctx, req, s, p, u) {
   }
   if ((r = p.match(/^\/tahsilat\/([0-9a-z]{15})(\/[a-z-]+)?$/))) {
     const t = await tahsilatOku(env, r[1]); if (!t) return hata('Tahsilat bulunamadı.', 404);
-    if (!gorebilir(kul, { k: t.olusturan.id })) return yasak();
+    if (!gorebilir(kul, { k: t.olusturan.id, m: t.marka })) return yasak();
     const alt = r[2] || '';
     if (!alt && m === 'GET') {
       const M = await marka(env, t.marka), P = await posBul(env, t.pos), kim = await kayitOku(env, t.olusturan.id);
@@ -292,10 +315,16 @@ async function panelApi(env, ctx, req, s, p, u) {
       if (await env.TAHSILAT.get('eposta:' + eposta)) return hata('Bu e-postayla bir kullanıcı zaten var.');
       const sk = sifreKurali(v.sifre); if (sk) return hata(sk);
       const R = ROLLER[v.rol] || ROLLER.tahsilat;
-      k = { id: rastgele(8), eposta, rol: ROLLER[v.rol] ? v.rol : 'tahsilat', yetkiler: R.yetkiler, poslar: [], markalar: [], taksit: R.taksit, limit: R.limit, iade: R.iade, aktif: true, sifre: await sifreOzet(v.sifre), olusturma: new Date().toISOString(), olusturan: kul.id };
+      k = { id: rastgele(8), eposta, rol: ROLLER[v.rol] ? v.rol : 'tahsilat', yetkiler: R.yetkiler, poslar: [], markalar: [], taksit: R.taksit, limit: R.limit, iade: R.iade, gorunum: R.gorunum, aktif: true, sifre: await sifreOzet(v.sifre), olusturma: new Date().toISOString(), olusturan: kul.id };
     }
     // Yetki yükseltme koruması: kimse kendinde olmayan bir yetkiyi başkasına veremez
     if (Array.isArray(v.yetkiler) && !kul.sahip) { const fazla = v.yetkiler.filter((x) => !kul.yetkiler.includes(x)); if (fazla.length) return hata('Sizde olmayan yetkileri veremezsiniz: ' + fazla.join(', '), 403); }
+    // Görünürlük yükseltme koruması: kişi, kendi görebildiğinden geniş kapsam veremez
+    if (v.gorunum && !kul.sahip && !herkesiGorur(kul)) {
+      const bg = gorunumAl(kul);
+      if (v.gorunum.kapsam === 'tum') return hata('Tüm tahsilatları görme kapsamını yalnız tümünü görebilen bir yönetici verebilir.', 403);
+      if (v.gorunum.kapsam === 'ozel' && ((v.gorunum.kullanicilar || []).some((x) => x !== kul.id && !bg.kullanicilar.includes(x)) || (v.gorunum.markalar || []).some((x) => !bg.markalar.includes(x)))) return hata('Kendi göremediğiniz kullanıcı ya da markaları veremezsiniz.', 403);
+    }
     const eski = JSON.stringify(kullaniciDisa(k));
     k = kullaniciDuzenle(k, v, PL, ML); if (!k.ad || k.ad.length < 3) return hata('Ad soyad yazın.');
     if (eski !== JSON.stringify(kullaniciDisa(k)) && v.id) k.oturum_surum = (k.oturum_surum || 0) + 1; // yetki değişince açık oturumlar düşer
