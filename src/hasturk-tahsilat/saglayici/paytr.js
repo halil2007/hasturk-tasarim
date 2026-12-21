@@ -50,7 +50,9 @@ export default {
       installment_count: s.taksit > 1 ? String(s.taksit) : '0', currency: 'TL', test_mode: a.test ? '1' : '0', non_3d: '0' };
     f.paytr_token = await imza(a, f.merchant_id + f.user_ip + f.merchant_oid + f.email + f.payment_amount + f.payment_type + f.installment_count + f.currency + f.test_mode + f.non_3d);
     Object.assign(f, { merchant_ok_url: s.donus, merchant_fail_url: s.donus, user_name: String(m.ad || 'Müşteri').slice(0, 60), user_address: 'Türkiye', user_phone: m.tel ? '0' + m.tel : '05000000000',
-      user_basket: JSON.stringify([[String(s.aciklama || 'Tahsilat').slice(0, 100), tutarStr(s.tutar), 1]]), debug_on: a.test ? '1' : '0', client_lang: 'tr', sync_mode: '0' });
+      user_basket: JSON.stringify([[String(s.aciklama || 'Tahsilat').slice(0, 100), tutarStr(s.tutar), 1]]), debug_on: '1', client_lang: 'tr', sync_mode: '0',
+      // PayTR ödeme sayfası (spp) belgede olmayan bu iki alanı da zorunlu istiyor (hata: "Zorunlu alan ... no_installment"); jetona girmez
+      no_installment: s.taksit > 1 ? '0' : '1', max_installment: s.taksit > 1 ? String(s.taksit) : '0' });
     if (s.taksit > 1 && s.kartAilesi) f.card_type = s.kartAilesi;
     return { tip: 'form', action: API + '/odeme', alanlar: f, kart: { ad: 'cc_owner', no: 'card_number', ay: 'expiry_month', yil: 'expiry_year', yilBicim: 'YY', cvv: 'cvv' } };
   },
