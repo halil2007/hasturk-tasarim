@@ -3,7 +3,7 @@
 // bilgilerinin tamamı panelden girilir. İsteğe bağlı: KURULUM_KODU tanımlıysa ilk yönetici hesabı bu kodla açılır.
 import { json, hata, html, temiz, epostaMi, telNo, yuvarla, tutarEsit, istemciIp, rastgele, trGun, idZaman, tl, esitMi, GUVENLIK_BASLIKLARI } from './yardimci.js';
 import { sifreOzet, sifreDogru, sifreKurali, oturumAc, oturumOku, oturumKapat, cerezYaz, csrfGecerli, girisKilitli, girisHatali, girisTemizle, denetim, b32Uret, totpDogrula, totpUri } from './guvenlik.js';
-import { YETKILER, ROLLER, KAPSAMLAR, yetkili, posIzinli, markaIzinli, enCokTaksit, kullaniciDuzenle, kullaniciDisa, gorebilir, gorunumAl, herkesiGorur } from './yetki.js';
+import { YETKILER, ROLLER, KAPSAMLAR, yetkili, posIzinli, markaIzinli, enCokTaksit, kullaniciDuzenle, kullaniciDisa, yetkiAsimi, gorebilir, gorunumAl, herkesiGorur } from './yetki.js';
 import { markalar, marka, ayar, poslar, pos as posBul, posDisa, posHazir, posKimlik, sifrele, sifreCoz, tahsilatOku, tahsilatKaydet, tahsilatOlustur, ozetler, imzaBelirteci, imzaDogru, taksitSecenekleri } from './veri.js';
 import { SAGLAYICILAR, saglayici } from './saglayici/index.js';
 import { odemeBaslat, tamiKart, donusIsle, paytrBildirim, iadeTalep, iadeKarar, yenidenSorgula, kuralDenetle, linkSms, linkGecerli, DURUM_AD, SMS_VARSAYILAN } from './tahsilat.js';
@@ -72,10 +72,11 @@ async function yonlendir(req, env, ctx) {
   if ((r = p.match(/^\/3d\/([a-f0-9]{32})$/)) && m === 'GET') {
     const h = await env.TAHSILAT.get('3dsayfa:' + r[1]); if (!h) return html('<p style="font:16px system-ui;padding:30px">Doğrulama sayfasının süresi doldu. Ödeme sayfasına dönüp tekrar deneyin.</p>', 410);
     await env.TAHSILAT.delete('3dsayfa:' + r[1]);
-    return new Response(h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' } }); // bankanın 3D formu: kendi betiğiyle bankaya gönderir
+    return new Response(h, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': 'sandbox allow-forms allow-scripts allow-top-navigation allow-popups' } }); // bankanın 3D formu (ayrı köken: panel çerezine/CSRF'ye erişemez): kendi betiğiyle bankaya gönderir
   }
-  if ((r = p.match(/^\/donus\/([A-Z0-9]{8,30})$/)) && (m === 'POST' || m === 'GET')) {
-    const { t } = await donusIsle(env, ctx, req, r[1]);
+  if ((r = p.match(/^\/donus\/([A-Z0-9]{8,30})\/([0-9a-f]{32})$/)) && (m === 'POST' || m === 'GET')) {
+    if (await hizSiniri(env, req, 'donus', 30)) return html('<p style="font:16px system-ui;padding:30px">Çok fazla istek. Lütfen biraz sonra tekrar deneyin.</p>', 429);
+    const { t } = await donusIsle(env, ctx, req, r[1], r[2]);
     if (!t) return durumSayfasi({ t: null, M: VARSAYILAN_MARKA, tur: 'yok' });
     return Response.redirect(u.origin + '/o/' + t.id + '/' + t.link.tok + (t.kanal === 'sanal' ? '?p=1' : ''), 303);
   }
@@ -178,9 +179,9 @@ async function panelApi(env, ctx, req, s, p, u) {
     await denetim(env, req, kul, 'sifre_degisti', {}); const o = await oturumAc(env, kul, req);
     return json({ ok: true, mesaj: 'Şifreniz değiştirildi; diğer oturumlar kapatıldı.' }, 200, { 'Set-Cookie': cerezYaz(o.tok) });
   }
-  if (p === '/2fa/baslat' && m === 'POST') { const g = b32Uret(); await env.TAHSILAT.put('totp-gecici:' + kul.id, g, { expirationTtl: 900 }); return json({ gizli: g, uri: totpUri(g, kul.eposta) }); }
+  if (p === '/2fa/baslat' && m === 'POST') { if (kul.totp) return hata('İki adımlı doğrulama zaten açık. Değiştirmek için önce kapatın ya da yöneticiden sıfırlatın.'); const g = b32Uret(); await env.TAHSILAT.put('totp-gecici:' + kul.id, g, { expirationTtl: 900 }); return json({ gizli: g, uri: totpUri(g, kul.eposta) }); }
   if (p === '/2fa/onay' && m === 'POST') {
-    const v = await govdeOku(req), g = await env.TAHSILAT.get('totp-gecici:' + kul.id); if (!g) return hata('Kurulum süresi doldu; yeniden başlatın.');
+    if (kul.totp) return hata('İki adımlı doğrulama zaten açık.'); const v = await govdeOku(req), g = await env.TAHSILAT.get('totp-gecici:' + kul.id); if (!g) return hata('Kurulum süresi doldu; yeniden başlatın.');
     const a = await totpDogrula(g, v.kod); if (!a) return hata('Kod hatalı. Uygulamadaki güncel kodu yazın.');
     kul.totp = g; kul.totp_son = a; await env.TAHSILAT.put('kullanici:' + kul.id, JSON.stringify(kul)); await env.TAHSILAT.delete('totp-gecici:' + kul.id);
     await denetim(env, req, kul, '2fa_acildi', {}); return json({ ok: true });
@@ -265,7 +266,7 @@ async function panelApi(env, ctx, req, s, p, u) {
   }
   if (p === '/onaylar' && m === 'GET') {
     if (!y('iade_onay')) return yasak();
-    const L = (await ozetler(env, { sonTarih: new Date(Date.now() - 180 * 864e5).toISOString() })).filter((x) => ['odendi', 'kismi_iade'].includes(x.d)), out = [];
+    const L = (await ozetler(env, { sonTarih: new Date(Date.now() - 180 * 864e5).toISOString() })).filter((x) => ['odendi', 'kismi_iade'].includes(x.d) && gorebilir(kul, x)), out = [];
     for (const x of L) { const t = await tahsilatOku(env, x.id); for (const i of (t && t.iadeler) || []) if (i.durum === 'onay_bekliyor') out.push({ id: t.id, no: t.no, musteri: t.musteri.ad, cekilen: t.cekilen, iade: i, kendi: i.talep.id === kul.id }); if (out.length > 100) break; }
     return json({ liste: out });
   }
@@ -313,6 +314,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     if (v.id) {
       k = await kayitOku(env, String(v.id)); if (!k) return hata('Kullanıcı bulunamadı.', 404);
       if (k.sahip && !kul.sahip) return hata('Sistem sahibinin hesabı yalnız kendisi tarafından değiştirilebilir.', 403);
+      if (k.id !== kul.id) { const ya = yetkiAsimi(kul, k); if (ya) return hata('Bu kullanıcının yetkileri sizinkinden geniş; hesabını değiştiremezsiniz.', 403); }
       if (k.id === kul.id && (v.aktif === false || (Array.isArray(v.yetkiler) && !v.yetkiler.includes('kullanici_yonet')))) return hata('Kendi yönetim yetkinizi kaldıramaz, hesabınızı pasifleştiremezsiniz.');
     } else {
       const eposta = String(v.eposta || '').trim().toLowerCase(); if (!epostaMi(eposta)) return hata('Geçerli bir e-posta yazın.');
@@ -331,6 +333,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     }
     const eski = JSON.stringify(kullaniciDisa(k));
     k = kullaniciDuzenle(k, v, PL, ML); if (!k.ad || k.ad.length < 3) return hata('Ad soyad yazın.');
+    { const ya = yetkiAsimi(kul, k); if (ya) return hata(ya, 403); }
     if (eski !== JSON.stringify(kullaniciDisa(k)) && v.id) k.oturum_surum = (k.oturum_surum || 0) + 1; // yetki değişince açık oturumlar düşer
     await env.TAHSILAT.put('kullanici:' + k.id, JSON.stringify(k)); await env.TAHSILAT.put('eposta:' + k.eposta, k.id);
     await denetim(env, req, kul, v.id ? 'kullanici_guncelle' : 'kullanici_ekle', { hedef: k.id, hedef_ad: k.ad, once: v.id ? JSON.parse(eski) : null, sonra: kullaniciDisa(k) });
@@ -338,7 +341,7 @@ async function panelApi(env, ctx, req, s, p, u) {
   }
   if ((r = p.match(/^\/kullanici\/([a-f0-9]{16})\/(sifre|oturum|2fa-sifirla)$/)) && m === 'POST') {
     if (!y('kullanici_yonet')) return yasak();
-    const k = await kayitOku(env, r[1]); if (!k) return hata('Kullanıcı bulunamadı.', 404); if (k.sahip && !kul.sahip) return yasak();
+    const k = await kayitOku(env, r[1]); if (!k) return hata('Kullanıcı bulunamadı.', 404); if (k.sahip && !kul.sahip) return yasak(); if (k.id !== kul.id && yetkiAsimi(kul, k)) return hata('Bu kullanıcının yetkileri sizinkinden geniş; bu işlemi yapamazsınız.', 403);
     if (r[2] === 'sifre') { const v = await govdeOku(req), sk = sifreKurali(v.sifre); if (sk) return hata(sk); k.sifre = await sifreOzet(v.sifre); }
     if (r[2] === '2fa-sifirla') delete k.totp;
     k.oturum_surum = (k.oturum_surum || 0) + 1; await env.TAHSILAT.put('kullanici:' + k.id, JSON.stringify(k));

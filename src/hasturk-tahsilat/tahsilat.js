@@ -24,10 +24,10 @@ export async function odemeBaslat(env, req, t, { taksit, kartAilesi, kim }) {
   const sec = s.liste.find((x) => x.n === (parseInt(taksit, 10) || 1)); if (!sec) return { hata: 'Seçilen taksit bu ödeme için kullanılamıyor.' };
   const S = saglayici(s.pos.saglayici), a = await posKimlik(env, s.pos), u = new URL(req.url);
   const n = (t.denemeler || []).length + 1, islemNo = t.no + 'D' + n;
-  const d = { id: 'D' + n, islemNo, pos: s.pos.id, saglayici: S.kod, taksit: sec.n, oran: sec.oran, tutar: sec.toplam, t: new Date().toISOString(), durum: 'basladi', ip: istemciIp(req), kim };
+  const d = { id: 'D' + n, islemNo, ds: rastgele(16), pos: s.pos.id, saglayici: S.kod, taksit: sec.n, oran: sec.oran, tutar: sec.toplam, t: new Date().toISOString(), durum: 'basladi', ip: istemciIp(req), kim };
   let hazir;
   try {
-    if (S.kartTarayicidan) hazir = await S.hazirla(a, { islemNo, tutar: sec.toplam, taksit: sec.n, donus: u.origin + '/donus/' + islemNo, ip: d.ip, musteri: t.musteri, aciklama: t.aciklama, kartAilesi: temiz(kartAilesi, 20).toLowerCase() || null });
+    if (S.kartTarayicidan) hazir = await S.hazirla(a, { islemNo, tutar: sec.toplam, taksit: sec.n, donus: u.origin + '/donus/' + islemNo + '/' + d.ds, ip: d.ip, musteri: t.musteri, aciklama: t.aciklama, kartAilesi: temiz(kartAilesi, 20).toLowerCase() || null });
     else { const tok = rastgele(16); await env.TAHSILAT.put('kartadim:' + tok, JSON.stringify({ id: t.id, islemNo }), { expirationTtl: 600 }); hazir = { tip: 'sunucu', url: '/api/odeme/kart/' + tok }; }
   } catch (e) { return { hata: kartsiz(e.message, 200) }; }
   t.denemeler.push(d); t.durum = 'bekliyor'; t.son_deneme = d.id;
@@ -44,7 +44,7 @@ export async function tamiKart(env, req, tok, kart) {
   const no = String(kart.no || '').replace(/\D/g, ''), ay = String(kart.ay || '').padStart(2, '0'), yil = String(kart.yil || ''), cvv = String(kart.cvv || '').replace(/\D/g, '');
   if (!luhn(no) || !/^(0[1-9]|1[0-2])$/.test(ay) || !/^20\d\d$/.test(yil) || !/^\d{3,4}$/.test(cvv) || String(kart.ad || '').trim().length < 3) return { hata: 'Kart bilgilerini kontrol edin.' };
   const p = await posBul(env, d.pos), S = saglayici('tami');
-  let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo, ip: istemciIp(req), musteri: t.musteri }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
+  let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo + (d.ds ? '/' + d.ds : ''), ip: istemciIp(req), musteri: t.musteri }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
   catch (e) { d.durum = 'red'; d.mesaj = kartsiz(e.message, 200); t.durum = 'basarisiz'; log(t, 'Tami', 'Ödeme başlatılamadı', d.mesaj); await tahsilatKaydet(env, t); return { hata: d.mesaj }; }
   const h = rastgele(16); await env.TAHSILAT.put('3dsayfa:' + h, r.html, { expirationTtl: 600 });
   d.durum = '3d'; t.durum = '3d'; await tahsilatKaydet(env, t);
@@ -52,14 +52,17 @@ export async function tamiKart(env, req, tok, kart) {
 }
 
 // 2) Bankadan dönüş (tarayıcı üzerinden; güvenilmez → sağlayıcıya sorgu)
-export async function donusIsle(env, ctx, req, islemNo) {
+// Dönüş adresi her denemeye özel gizli parça taşır (ds); bilinmeyen ya da yanlış parça hiçbir şey yapmaz ve linke yönlendirmez.
+export async function donusIsle(env, ctx, req, islemNo, ds) {
   const no = String(islemNo).replace(/D\d+$/, ''), id = await env.TAHSILAT.get('no:' + no), t = id && (await tahsilatOku(env, id));
   const d = t && t.denemeler.find((x) => x.islemNo === islemNo); if (!d) return { t: null };
+  if (!d.ds || !esitMi(String(ds || ''), d.ds)) return { t: null };
   if (t.durum === 'odendi' || ['iade', 'kismi_iade', 'iptal'].includes(t.durum)) return { t };
   if (d.durum === 'odendi' || d.durum === 'red') return { t };
   const govde = {}; if (req.method === 'POST') { try { const fd = await req.formData(); for (const [k, v] of fd) govde[k] = temiz(v, 600); } catch (e) {} }
   const p = await posBul(env, d.pos), S = saglayici(d.saglayici), a = await posKimlik(env, p);
   let r; try { r = await S.sonuc(a, { islemNo, tutar: d.tutar, govde }); } catch (e) { r = { durum: 'kontrol', mesaj: 'Doğrulama hatası: ' + kartsiz(e.message, 120) }; }
+  if (r.durum === 'red' && !Object.keys(govde).length) r = { durum: 'bekle' }; // bankadan gövde gelmeden (boş GET) deneme kesin başarısız sayılmaz
   await sonucUygula(env, ctx, req, t, d, r, S.ad + ' dönüşü');
   return { t };
 }
@@ -82,6 +85,7 @@ export async function paytrBildirim(env, ctx, req) {
 
 async function sonucUygula(env, ctx, req, t, d, r, kaynak) {
   const simdi = new Date().toISOString();
+  if (r.durum === 'odendi' && r.taksit != null && Math.max(1, +r.taksit || 1) !== Math.max(1, +d.taksit || 1)) r = { ...r, durum: 'kontrol', mesaj: 'Bankada ' + r.taksit + ' taksit görünüyor; seçilen ' + (d.taksit || 1) + '. Tutarı ve taksiti kontrol edin.' };
   if (r.durum === 'bekle') { if (d.durum !== '3d') { d.durum = '3d'; t.durum = '3d'; await tahsilatKaydet(env, t); } return; }
   d.sonuc = { durum: r.durum, kod: r.kod || null, mesaj: kartsiz(r.mesaj || '', 200), t: simdi, kaynak };
   if (r.durum === 'odendi') {
@@ -144,7 +148,7 @@ export async function iadeTalep(env, req, kul, t, v) {
   const g = await ayar(env), limit = +((kul.iade || {}).limit || 0);
   const x = { id: 'I' + (t.iadeler.length + 1), tutar, tur: iadeTuru(t, tutar), sebep, talep: { id: kul.id, ad: kul.ad, t: new Date().toISOString() }, durum: 'onay_bekliyor' };
   t.iadeler.push(x);
-  if (g.iade_onay !== false && tutar > limit) {
+  if (g.iade_onay !== false && yuvarla((t.iade_toplam || 0) + tutar) > limit) { // parçalı iadeler toplamı limite sayılır
     log(t, kul.ad, (x.tur === 'iptal' ? 'İptal' : 'İade') + ' talebi (onay bekliyor)', tl(tutar) + ' · ' + sebep);
     await tahsilatKaydet(env, t); await denetim(env, req, kul, 'iade_talep', { tahsilat: t.id, no: t.no, tutar, tur: x.tur });
     return { ok: true, onay_bekliyor: true, mesaj: 'İade talebi oluşturuldu; ikinci bir yetkilinin onayından sonra bankaya gönderilecek.' };

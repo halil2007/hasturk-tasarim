@@ -93,5 +93,5 @@ export async function ozetler(env, { sinir = 5000, sonTarih = null } = {}) {
 // Kullanıcının bugünkü başarılı tahsilat toplamı (günlük limit için)
 export async function gunlukToplam(env, kulId) {
   const bas = new Date(Date.parse(trGun(Date.now()) + 'T00:00:00+03:00')).toISOString();
-  return (await ozetler(env, { sonTarih: bas })).filter((x) => x.k === kulId && ['odendi', 'kismi_iade'].includes(x.d)).reduce((s, x) => s + x.tt, 0);
+  return (await ozetler(env, { sonTarih: bas })).filter((x) => x.k === kulId && ['bekliyor', '3d', 'basarisiz', 'kontrol', 'odendi', 'kismi_iade'].includes(x.d)).reduce((s, x) => s + x.tt, 0); // bugün açılan ve hâlâ ödenebilir linkler de sayılır
 }

@@ -76,3 +76,26 @@ export function kullaniciDuzenle(eski, v, poslar, markalar) {
 }
 export const kullaniciDisa = (k) => ({ id: k.id, ad: k.ad, eposta: k.eposta, tel: k.tel || '', rol: k.rol, rol_ad: (ROLLER[k.rol] || {}).ad || k.rol, yetkiler: k.yetkiler || [], poslar: k.poslar || [], markalar: k.markalar || [],
   taksit: k.taksit || { izin: false, en_cok: 1 }, limit: k.limit || { islem: 0, gunluk: 0 }, iade: k.iade || { limit: 0 }, gorunum: gorunumAl(k), aktif: !!k.aktif, iki_adim: !!k.totp, iki_adim_zorunlu: !!k.iki_adim_zorunlu, son_giris: k.son_giris || null, olusturma: k.olusturma || null, sahip: !!k.sahip });
+
+// Hedef kullanıcının yetkileri, işlemi yapan kişininkini aşıyor mu? (sahip hariç herkes için; aşıyorsa hata metni döner)
+// Kimse kendinde olmayan yetkiyi, POS'u, markayı, taksiti, limiti ya da görünürlüğü başkasına (ya da kendine) veremez,
+// ve kendinden geniş yetkili birinin hesabını değiştiremez, şifresini ya da iki adımlı doğrulamasını sıfırlayamaz.
+export function yetkiAsimi(ben, k) {
+  if (!ben || ben.sahip) return null;
+  const fazla = (k.yetkiler || []).filter((x) => !(ben.yetkiler || []).includes(x));
+  if (fazla.length) return 'Sizde olmayan yetkiler: ' + fazla.join(', ');
+  const alt = (B, H) => listede(B, '*') ? true : !(H || []).includes('*') && (H || []).every((x) => (B || []).includes(x));
+  if (!alt(ben.poslar, k.poslar)) return 'Sizin kullanamadığınız POS hesapları verilemez.';
+  if (!alt(ben.markalar, k.markalar)) return 'Sizin kullanamadığınız markalar verilemez.';
+  if ((k.taksit || {}).izin && enCokTaksit(k) > enCokTaksit(ben)) return 'Kendi taksit sınırınızdan (' + enCokTaksit(ben) + ') yüksek taksit verilemez.';
+  const lim = (b, h) => !(+b > 0) || (+h > 0 && +h <= +b); // 0 = sınırsız
+  const BL = ben.limit || {}, HL = k.limit || {};
+  if (!lim(BL.islem, HL.islem) || !lim(BL.gunluk, HL.gunluk)) return 'Kendi tahsilat limitinizden geniş limit verilemez.';
+  if (+((k.iade || {}).limit || 0) > +((ben.iade || {}).limit || 0)) return 'Kendi onaysız iade limitinizden yüksek limit verilemez.';
+  if (!herkesiGorur(ben)) {
+    const bg = gorunumAl(ben), hg = gorunumAl(k);
+    if (hg.kapsam === 'tum') return 'Tüm tahsilatları görme kapsamı verilemez.';
+    if (hg.kapsam === 'ozel' && (hg.kullanicilar.some((x) => x !== ben.id && !bg.kullanicilar.includes(x)) || hg.markalar.some((x) => !bg.markalar.includes(x)))) return 'Kendi göremediğiniz kullanıcı ya da markalar verilemez.';
+  }
+  return null;
+}
