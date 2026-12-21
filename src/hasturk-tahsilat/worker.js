@@ -98,7 +98,7 @@ async function yonlendir(req, env, ctx) {
   if (p.startsWith('/api/p/')) {
     const s = await oturumOku(env, req); if (!s) return hata('Oturum süresi doldu; yeniden giriş yapın.', 401);
     if (!csrfGecerli(req, s)) return hata('Güvenlik doğrulaması başarısız; sayfayı yenileyin.', 403);
-    if (s.kul.iki_adim_zorunlu && !s.kul.totp && !/^\/api\/p\/(ben|2fa\/|sifre)/.test(p)) return hata('Devam etmek için iki adımlı doğrulamayı açın (Hesabım).', 403);
+    if (!s.kul.totp && !/^\/api\/p\/(ben|2fa\/|sifre)/.test(p) && (await ikiAdimGerekli(env, s.kul))) return hata('Devam etmek için iki adımlı doğrulamayı açın (Hesabım).', 403);
     return panelApi(env, ctx, req, s, p.slice(6), u);
   }
   return html('<!doctype html><meta charset="utf-8"><title>Bulunamadı</title><p style="font:16px system-ui;padding:30px">Sayfa bulunamadı.</p>', 404);
@@ -119,6 +119,9 @@ async function musteriSayfa(env, req, id, tok, personel) {
   return odemeSayfasi({ t: { ...t, personel }, M, P, S, secenekler: sec, hataMesaji: hm, personel: personel && t.kanal === 'sanal', bot: await botSiteAnahtari(env, 'odeme') });
 }
 
+// İki adımlı doğrulama: kullanıcıya özel zorunluluk ya da Ayarlar'daki 'herkes için zorunlu' seçeneği
+async function ikiAdimGerekli(env, kul) { return !!(kul.iki_adim_zorunlu || (await ayar(env)).iki_adim_herkes); }
+
 async function kurulum(env, req) {
   if (await env.TAHSILAT.get('kurulum:tamam')) return hata('Kurulum zaten yapılmış.', 403);
   if (await hizSiniri(env, req, 'kurulum', 5)) return hata('Çok fazla deneme.', 429);
@@ -128,7 +131,7 @@ async function kurulum(env, req) {
   const sk = sifreKurali(v.sifre); if (sk) return hata(sk);
   const ad = temiz(v.ad, 80); if (ad.length < 3) return hata('Ad soyad yazın.');
   const id = rastgele(8), R = ROLLER.yonetici;
-  const k = { id, ad, eposta, rol: 'yonetici', yetkiler: R.yetkiler, poslar: ['*'], markalar: ['*'], taksit: R.taksit, limit: R.limit, iade: R.iade, aktif: true, sahip: true, iki_adim_zorunlu: true, sifre: await sifreOzet(v.sifre), olusturma: new Date().toISOString() };
+  const k = { id, ad, eposta, rol: 'yonetici', yetkiler: R.yetkiler, poslar: ['*'], markalar: ['*'], taksit: R.taksit, limit: R.limit, iade: R.iade, aktif: true, sahip: true, iki_adim_zorunlu: false, sifre: await sifreOzet(v.sifre), olusturma: new Date().toISOString() };
   await env.TAHSILAT.put('kullanici:' + id, JSON.stringify(k)); await env.TAHSILAT.put('eposta:' + eposta, id); await env.TAHSILAT.put('kurulum:tamam', '1');
   await denetim(env, req, k, 'kurulum', {});
   const o = await oturumAc(env, k, req);
@@ -163,7 +166,7 @@ async function panelApi(env, ctx, req, s, p, u) {
   let r;
   if (p === '/ben') {
     const [ML, PL] = [await markalar(env), await poslar(env)];
-    return json({ kul: kullaniciDisa(kul), yetki_katalog: YETKILER, kapsamlar: KAPSAMLAR, roller: Object.fromEntries(Object.entries(ROLLER).map(([k, v]) => [k, { ad: v.ad, yetkiler: v.yetkiler, taksit: v.taksit, limit: v.limit, iade: v.iade, gorunum: v.gorunum }])),
+    return json({ kul: { ...kullaniciDisa(kul), iki_adim_zorunlu: await ikiAdimGerekli(env, kul) }, yetki_katalog: YETKILER, kapsamlar: KAPSAMLAR, roller: Object.fromEntries(Object.entries(ROLLER).map(([k, v]) => [k, { ad: v.ad, yetkiler: v.yetkiler, taksit: v.taksit, limit: v.limit, iade: v.iade, gorunum: v.gorunum }])),
       markalar: ML.filter((x) => x.aktif !== false && markaIzinli(kul, x.kod)).map((x) => ({ kod: x.kod, ad: x.ad, logo: x.logo_kv ? '/marka-logo/' + x.kod + '?v=' + (x.logo_surum || 1) : x.logo, renk: x.renk })),
       poslar: PL.filter((x) => posHazir(x) && posIzinli(kul, x.id)).map((x) => ({ id: x.id, ad: x.ad, saglayici: x.saglayici, test: !!x.test, markalar: x.markalar || ['*'], taksit: x.taksit && x.taksit.acik ? (x.taksit.secenekler || []).map((t) => +t.n).filter((n) => n >= 2) : [], vade: (x.taksit || {}).vade || 'musteri', oranlar: x.taksit && x.taksit.acik ? x.taksit.secenekler : [] })),
       en_cok_taksit: enCokTaksit(kul), saglayicilar: SAGLAYICILAR.map((x) => ({ kod: x.kod, ad: x.ad, tur: x.tur, alanlar: x.alanlar, not: (x.not || []).map((n) => n.replace('{bildirim}', u.origin + '/bildirim/paytr')), kartTarayicidan: x.kartTarayicidan })) });
@@ -183,7 +186,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     await denetim(env, req, kul, '2fa_acildi', {}); return json({ ok: true });
   }
   if (p === '/2fa/kapat' && m === 'POST') {
-    if (kul.iki_adim_zorunlu) return hata('Hesabınız için iki adımlı doğrulama zorunlu.');
+    if (await ikiAdimGerekli(env, kul)) return hata('Hesabınız için iki adımlı doğrulama zorunlu.');
     const v = await govdeOku(req); if (!(await totpDogrula(kul.totp, v.kod, kul.totp_son || 0))) return hata('Kod hatalı.');
     delete kul.totp; await env.TAHSILAT.put('kullanici:' + kul.id, JSON.stringify(kul)); await denetim(env, req, kul, '2fa_kapandi', {}); return json({ ok: true });
   }
@@ -392,6 +395,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     if (v.link_sure_saat != null) a.link_sure_saat = Math.max(1, Math.min(720, parseInt(v.link_sure_saat, 10) || 72));
     if (v.iade_onay != null) { if (!kul.sahip && v.iade_onay === false) return hata('Çift onay kuralını yalnız sistem sahibi kapatabilir.', 403); a.iade_onay = !!v.iade_onay; }
     if (v.slip_sms != null) a.slip_sms = !!v.slip_sms;
+    if (v.iki_adim_herkes != null) { if (!kul.sahip && a.iki_adim_herkes && !v.iki_adim_herkes) return hata('Bu zorunluluğu yalnız sistem sahibi kaldırabilir.', 403); a.iki_adim_herkes = !!v.iki_adim_herkes; }
     if (v.sms) { a.sms = a.sms || {}; if (v.sms.kullanici != null) a.sms.kullanici = temiz(v.sms.kullanici, 60); if (v.sms.baslik != null) a.sms.baslik = temiz(v.sms.baslik, 20); if (v.sms.sifre) a.sms.sifre = await sifrele(env, String(v.sms.sifre)); }
     if (v.bot) {
       const b = { ...(a.bot || {}) }, eskiAnahtar = b.site_key, eskiGizli = b.gizli;
