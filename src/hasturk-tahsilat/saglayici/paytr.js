@@ -18,7 +18,7 @@ async function durum(a, oid) {
 const tutarUyar = (x, b) => { const n = +String(x ?? '').replace(',', '.'); return n > 0 && (tutarEsit(n, b) || (!/[.,]/.test(String(x)) && tutarEsit(n / 100, b))); };
 
 export default {
-  kod: 'paytr', ad: 'PayTR', tur: 'Ödeme kuruluşu', kartTarayicidan: true, bildirim: true,
+  kod: 'paytr', ad: 'PayTR', tur: 'Ödeme kuruluşu', kartTarayicidan: true,
   formHostlari: ['https://www.paytr.com'],
   alanlar: [
     { ad: 'merchant_id', etiket: 'Mağaza no (merchant_id)', zorunlu: true },
