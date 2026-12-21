@@ -75,7 +75,10 @@ export default {
   async sorgu(a, islemNo) { return sorgula(a, islemNo); },
   async iptal(a, { islemNo }) { return banka(a, 'Void', islemNo); },
   async iade(a, { islemNo, tutar }) { return banka(a, 'Refund', islemNo, tutarStr(tutar)); },
-  async test(a) { const s = await sorgula(a, 'TEST' + Date.now()); return s.ag ? { ok: false, mesaj: s.mesaj } : { ok: true, mesaj: 'Banka servisi yanıt verdi (' + (s.kod || 'sorgu') + ').' }; },
+  async test(a) {
+    const s = await sorgula(a, 'TEST' + Date.now());
+    if (s.ag && /M025/.test(s.mesaj || '')) return { ok: true, uyari: true, mesaj: 'Bankaya ulaşıldı. Kartla ödeme alma çalışır (sonuç bankanın imzalı yanıtıyla doğrulanır). Ancak banka, Cloudflare sunucusunun IPv6 adresini kabul etmediği için panelden sorgu, iade ve iptal yapılamaz (M025); bunları Ziraat Katılım sanal POS panelinden yapın. Kalıcı çözüm: bankadan IPv6 desteği istemek ya da sabit IPv4’lü sunucu.' };
+    return s.ag ? { ok: false, mesaj: s.mesaj } : { ok: true, mesaj: 'Banka servisi yanıt verdi (' + (s.kod || 'sorgu') + ').' }; },
 };
 
 async function banka(a, tip, orgOrderId, tutar) {

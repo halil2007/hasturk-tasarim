@@ -370,7 +370,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     if (!y('pos_yonet')) return yasak();
     const L = await poslar(env), x = L.find((z) => z.id === r[1]); if (!x) return hata('POS bulunamadı.', 404);
     const S = saglayici(x.saglayici); let t; try { t = await S.test(await posKimlik(env, x)); } catch (e) { t = { ok: false, mesaj: 'Test yapılamadı' }; }
-    x.son_test = { t: new Date().toISOString(), ok: !!t.ok, mesaj: String(t.mesaj || '').slice(0, 200) }; await env.TAHSILAT.put('ayar:poslar', JSON.stringify(L));
+    x.son_test = { t: new Date().toISOString(), ok: !!t.ok, uyari: !!t.uyari, mesaj: String(t.mesaj || '').slice(0, 200) }; await env.TAHSILAT.put('ayar:poslar', JSON.stringify(L));
     await denetim(env, req, kul, 'pos_test', { pos: x.id, ok: !!t.ok }); return json(t);
   }
 
