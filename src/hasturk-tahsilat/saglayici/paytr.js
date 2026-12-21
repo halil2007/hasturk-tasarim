@@ -15,6 +15,23 @@ async function durum(a, oid) {
   const ham = d.payment_amount ?? d.payment_total;
   return { ok: true, tutarHam: ham, tutar: +String(ham ?? 0).replace(',', '.') || 0, kart: d.masked_pan || null, taksit: +d.taksit || 1, iadeler: d.returns || null };
 }
+// Taksit oranları servisi: mağazanın PayTR'de tanımlı kart programı (world, bonus, axess…) başına taksit oranları (%)
+// İstek: merchant_id, request_id, paytr_token = base64(hmac_sha256(merchant_id + request_id + merchant_salt, merchant_key))
+async function oranlar(a) {
+  const rid = String(Date.now());
+  let r; try { r = await formPost(API + '/odeme/taksit-oranlari', { merchant_id: a.merchant_id, request_id: rid, paytr_token: await imza(a, a.merchant_id + rid) }); } catch (e) { return { ok: false, mesaj: 'PayTR’ye ulaşılamadı' }; }
+  const d = jsonOku(r.metin); if (!d) return { ok: false, mesaj: 'PayTR yanıtı anlaşılamadı' };
+  if (d.status !== 'success' || !d.oranlar || typeof d.oranlar !== 'object') return { ok: false, mesaj: 'PayTR: ' + String(d.err_msg || d.reason || 'taksit oranları alınamadı').slice(0, 150) };
+  const aileler = {}, en = {};
+  for (const [ad, T] of Object.entries(d.oranlar)) {
+    if (!T || typeof T !== 'object') continue; const A = {};
+    for (const [k, v] of Object.entries(T)) { const n = +String(k).replace(/\D/g, ''), o = +String(v).replace(',', '.'); if (n >= 2 && n <= 12 && o >= 0 && o < 100) { A[n] = Math.round(o * 100) / 100; en[n] = Math.max(en[n] || 0, A[n]); } }
+    if (Object.keys(A).length) aileler[String(ad).slice(0, 30)] = A;
+  }
+  const secenekler = Object.keys(en).map(Number).sort((x, y) => x - y).map((n) => ({ n, oran: en[n] }));
+  if (!secenekler.length) return { ok: false, mesaj: 'PayTR taksit oranı bildirmedi (mağazanızda taksit kapalı olabilir).' };
+  return { ok: true, secenekler, aileler };
+}
 const tutarUyar = (x, b) => { const n = +String(x ?? '').replace(',', '.'); return n > 0 && (tutarEsit(n, b) || (!/[.,]/.test(String(x)) && tutarEsit(n / 100, b))); };
 
 export default {
@@ -65,5 +82,6 @@ export default {
     try { const r = await formPost(API + '/odeme/api/bin-detail', { merchant_id: a.merchant_id, bin_number: bin, paytr_token: await hmacB64('SHA-256', a.merchant_key, bin + a.merchant_id + a.merchant_salt) }); const d = jsonOku(r.metin);
       return d && d.status === 'success' ? { banka: d.bank || d.bankName || null, aile: String(d.brand || '').toLowerCase() || null, tip: d.cardType || null, ticari: d.businessCard === '1' } : null; } catch (e) { return null; }
   },
+  oranlar,
   async test(a) { const s = await durum(a, 'TEST' + Date.now()); return s.ag ? { ok: false, mesaj: s.mesaj } : /bulunamad/i.test(String(s.mesaj)) ? { ok: true, mesaj: 'PayTR bilgileri kabul etti (deneme sorgusu yanıtlandı).' } : /token|hash|merchant/i.test(String(s.mesaj)) ? { ok: false, mesaj: 'PayTR: ' + s.mesaj } : { ok: true, mesaj: 'PayTR bilgileri kabul etti.' }; },
 };

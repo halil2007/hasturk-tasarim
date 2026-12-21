@@ -120,6 +120,9 @@ async function musteriSayfa(env, req, id, tok, personel) {
   return odemeSayfasi({ t: { ...t, personel }, M, P, S, secenekler: sec, hataMesaji: hm, personel: personel && t.kanal === 'sanal', bot: await botSiteAnahtari(env, 'odeme') });
 }
 
+// Sağlayıcının bildirdiği oranlar POS taksit tablosuna yazılır (kart programları arasından en yükseği: müşteriye yansıyan vade farkı hiçbir kartta eksik kalmaz)
+function oranUygula(x, o) { x.taksit = { acik: true, vade: (x.taksit || {}).vade === 'firma' ? 'firma' : 'musteri', secenekler: o.secenekler, kaynak: { t: new Date().toISOString(), aileler: o.aileler } }; }
+
 // Tahsilat formundaki taksit planı: tek çekim, peşin fiyatına taksit, vade farklı taksit (oran personelden) ya da taksite özel fiyat
 const PLAN_AD = { pesin: 'Peşin fiyatına taksit', vade: 'Vade farklı taksit', ozel: 'Taksite özel fiyat' };
 function planYazi(plan) {
@@ -197,7 +200,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     return json({ kul: { ...kullaniciDisa(kul), iki_adim_zorunlu: await ikiAdimGerekli(env, kul) }, yetki_katalog: YETKILER, kapsamlar: KAPSAMLAR, roller: Object.fromEntries(Object.entries(ROLLER).map(([k, v]) => [k, { ad: v.ad, yetkiler: v.yetkiler, taksit: v.taksit, limit: v.limit, iade: v.iade, gorunum: v.gorunum }])),
       markalar: ML.filter((x) => x.aktif !== false && markaIzinli(kul, x.kod)).map((x) => ({ kod: x.kod, ad: x.ad, logo: x.logo_kv ? '/marka-logo/' + x.kod + '?v=' + (x.logo_surum || 1) : x.logo, renk: x.renk })),
       poslar: PL.filter((x) => posHazir(x) && posIzinli(kul, x.id)).map((x) => ({ id: x.id, ad: x.ad, saglayici: x.saglayici, test: !!x.test, markalar: x.markalar || ['*'], taksit: x.taksit && x.taksit.acik ? (x.taksit.secenekler || []).map((t) => +t.n).filter((n) => n >= 2) : [], vade: (x.taksit || {}).vade || 'musteri', oranlar: x.taksit && x.taksit.acik ? x.taksit.secenekler : [] })),
-      en_cok_taksit: enCokTaksit(kul), saglayicilar: SAGLAYICILAR.map((x) => ({ kod: x.kod, ad: x.ad, tur: x.tur, alanlar: x.alanlar, not: (x.not || []).map((n) => n.replace('{bildirim}', u.origin + '/bildirim/paytr')), kartTarayicidan: x.kartTarayicidan })) });
+      en_cok_taksit: enCokTaksit(kul), saglayicilar: SAGLAYICILAR.map((x) => ({ kod: x.kod, ad: x.ad, tur: x.tur, alanlar: x.alanlar, not: (x.not || []).map((n) => n.replace('{bildirim}', u.origin + '/bildirim/paytr')), kartTarayicidan: x.kartTarayicidan, oranApi: !!x.oranlar })) });
   }
   if (p === '/sifre' && m === 'POST') {
     const v = await govdeOku(req); if (!(await sifreDogru(String(v.eski || ''), kul.sifre))) return hata('Mevcut şifre hatalı.');
@@ -394,10 +397,21 @@ async function panelApi(env, ctx, req, s, p, u) {
     await denetim(env, req, kul, 'pos_guncelle', { pos: x.id, aktif: !!x.aktif, test: !!x.test }); // gizli değerler kayda yazılmaz
     return json({ ok: true, pos: posDisa(x), uyari: v.aktif && !x.aktif ? 'Zorunlu alanlar eksik olduğu için POS açılmadı.' : null });
   }
+  if ((r = p.match(/^\/pos\/([a-z]+-[a-f0-9]{6})\/oranlar$/)) && m === 'POST') {
+    if (!y('pos_yonet')) return yasak();
+    const L = await poslar(env), x = L.find((z) => z.id === r[1]); if (!x) return hata('POS bulunamadı.', 404);
+    const S = saglayici(x.saglayici); if (!S.oranlar) return hata(S.ad + ' taksit oranlarını API ile bildirmiyor. Oranları POS hesabını düzenleyerek elle girin.');
+    let o; try { o = await S.oranlar(await posKimlik(env, x)); } catch (e) { o = { ok: false, mesaj: 'Oranlar alınamadı' }; }
+    if (!o.ok) return hata(o.mesaj || 'Oranlar alınamadı.');
+    oranUygula(x, o); await env.TAHSILAT.put('ayar:poslar', JSON.stringify(L));
+    await denetim(env, req, kul, 'pos_oran', { pos: x.id, adet: o.secenekler.length });
+    return json({ ok: true, secenekler: o.secenekler, aileler: o.aileler });
+  }
   if ((r = p.match(/^\/pos\/([a-z]+-[a-f0-9]{6})\/test$/)) && m === 'POST') {
     if (!y('pos_yonet')) return yasak();
     const L = await poslar(env), x = L.find((z) => z.id === r[1]); if (!x) return hata('POS bulunamadı.', 404);
     const S = saglayici(x.saglayici); let t; try { t = await S.test(await posKimlik(env, x)); } catch (e) { t = { ok: false, mesaj: 'Test yapılamadı' }; }
+    if (t.ok && S.oranlar) { try { const o = await S.oranlar(await posKimlik(env, x)); if (o.ok) { oranUygula(x, o); t.mesaj = (t.mesaj || '') + ' Taksit oranları güncellendi.'; } } catch (e) { /* oranlar alınamazsa test sonucu değişmez */ } }
     x.son_test = { t: new Date().toISOString(), ok: !!t.ok, uyari: !!t.uyari, mesaj: String(t.mesaj || '').slice(0, 200) }; await env.TAHSILAT.put('ayar:poslar', JSON.stringify(L));
     await denetim(env, req, kul, 'pos_test', { pos: x.id, ok: !!t.ok }); return json(t);
   }

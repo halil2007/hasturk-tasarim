@@ -55,7 +55,7 @@ export const posHazir = (p) => { const S = saglayici(p && p.saglayici); return !
 export function posDisa(p) {
   const S = saglayici(p.saglayici) || { alanlar: [] }, k = {};
   for (const f of S.alanlar) k[f.ad] = f.gizli ? ((p.kimlik || {})[f.ad] ? '••••••' : '') : (p.kimlik || {})[f.ad] || '';
-  return { id: p.id, saglayici: p.saglayici, saglayici_ad: S.ad, ad: p.ad, aktif: !!p.aktif, test: !!p.test, hazir: posHazir(p), kimlik: k, taksit: p.taksit || { acik: false, vade: 'musteri', secenekler: [] }, markalar: p.markalar || ['*'], son_test: p.son_test || null };
+  return { id: p.id, saglayici: p.saglayici, saglayici_ad: S.ad, ad: p.ad, aktif: !!p.aktif, test: !!p.test, hazir: posHazir(p), kimlik: k, taksit: p.taksit || { acik: false, vade: 'musteri', secenekler: [] }, oran_kaynak: (p.taksit || {}).kaynak ? (p.taksit.kaynak.t || null) : null, markalar: p.markalar || ['*'], son_test: p.son_test || null };
 }
 // Taksit seçenekleri (1 = tek çekim her zaman). vade: 'musteri' → vade farkı tutara eklenir; 'firma' → müşteri anaparayı öder.
 // vade: tahsilatta personelin seçtiği ('musteri' vade farkı müşteriye, 'firma' peşin fiyatına); yoksa POS ayarı
