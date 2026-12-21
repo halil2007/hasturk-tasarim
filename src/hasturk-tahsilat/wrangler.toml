@@ -1,0 +1,10 @@
+# HasTürk Tahsilat — ayrı worker. Yayın kullanıcı onayıyla yapılır.
+# Dışarıdan sır gerekmez: POS, SMS ve bot doğrulama bilgileri panelden girilir; şifreleme anahtarı ilk açılışta üretilir.
+name = "hasturk-tahsilat"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[[kv_namespaces]]
+binding = "TAHSILAT"
+id = "OLUSTURULACAK"
