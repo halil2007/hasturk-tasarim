@@ -1,16 +1,20 @@
 // Personel paneli kabuğu. Uygulama betiği /panel.js (statik); oturuma bağlı CSRF anahtarı meta etiketinde.
 import { html, csp, nonce, esc } from '../yardimci.js';
 
-const CSS = `:root{--ana:#1d6b34;--ana-k:#e8f3ec;--ana-o:#155027;--kir:#b3261e;--yazi:#141a1f;--ik:#56606b;--sol:#8a949e;--ci:#e4e8ec;--zem:#f5f7f9;--kart:#fff;--yes:#137a3e;--yes-k:#e9f6ee;--krm:#b42318;--krm-k:#fdeceb;--sar:#a15c00;--sar-k:#fff5e6;--mav:#175cd3;--mav-k:#eaf1fd;--r:12px}
+const CSS = `:root{--ana:#1d6b34;--ana-k:#e8f3ec;--ana-o:#155027;--kir:#b3261e;--yazi:#141a1f;--ik:#56606b;--sol:#8a949e;--ci:#e4e8ec;--zem:#f6f8f7;--kart:#fff;--yes:#137a3e;--yes-k:#e9f6ee;--krm:#b42318;--krm-k:#fdeceb;--sar:#a15c00;--sar-k:#fff5e6;--mav:#175cd3;--mav-k:#eaf1fd;--r:12px}
 *{box-sizing:border-box}body{margin:0;background:var(--zem);color:var(--yazi);font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum" 1}button,input,select,textarea{font:inherit;color:inherit}a{color:var(--ana-o)}
 .uyg{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-.yan{background:#0f1720;color:#c9d1d9;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
-.yan .lg{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;color:#fff;font-weight:750;letter-spacing:-.01em}.yan .lg img{height:28px;background:#fff;border-radius:6px;padding:3px 6px}
-.yan nav{display:grid;gap:2px}.yan .gr{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7785;padding:14px 10px 6px;font-weight:700}
-.yan a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#c9d1d9;text-decoration:none;font-weight:550}.yan a:hover{background:#1a2430;color:#fff}.yan a.ak{background:#1d6b34;color:#fff}
+.yan{background:#fff;color:#2b343c;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;border-right:1px solid var(--ci)}
+.yan .lg{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;margin-bottom:6px;border-bottom:1px solid var(--ci);color:var(--yazi);font-weight:750;letter-spacing:-.01em}.yan .lg img{height:32px}.yan .lg span{font-size:15px;border-left:1px solid var(--ci);padding-left:10px}
+.yan nav{display:grid;gap:2px}.yan .gr{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--sol);padding:16px 10px 6px;font-weight:700}
+.yan a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:#3a444e;text-decoration:none;font-weight:600;font-size:14px;position:relative}.yan a svg{width:18px;height:18px;flex:none;color:#7a858f}.yan a:hover{background:#f3f6f4;color:var(--yazi)}
+.yan a.ak{background:var(--ana-k);color:var(--ana-o)}.yan a.ak svg{color:var(--ana)}.yan a.ak:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--ana)}
 .yan a .rz{margin-left:auto;background:var(--kir);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;line-height:18px;font-weight:700}
-.yan .kul{margin-top:auto;padding:12px 10px 4px;border-top:1px solid #1f2a36;font-size:13px}.yan .kul b{display:block;color:#fff}.yan .kul a{display:inline;padding:0;color:#8fb3ff}
-.ic{padding:26px 30px 60px;min-width:0}.bas{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 20px;flex-wrap:wrap}.bas h1{font-size:23px;margin:0;letter-spacing:-.02em}.bas p{margin:3px 0 0;color:var(--ik)}
+.yan .kul{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--ci);font-size:13px;color:var(--ik);display:flex;gap:10px;align-items:center}.yan .kul .av{width:36px;height:36px;border-radius:50%;background:var(--ana-k);color:var(--ana-o);display:grid;place-items:center;font-weight:800;flex:none}.yan .kul b{display:block;color:var(--yazi)}.yan .kul a{display:inline;padding:0;color:var(--ana-o);font-weight:600}
+.ust{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ci);display:flex;align-items:center;gap:12px;padding:12px 30px}
+.ust form{flex:1;max-width:420px;position:relative}.ust input{width:100%;height:40px;border:1.5px solid var(--ci);border-radius:10px;padding:0 12px 0 36px;background:#f7f9fa;outline:none}.ust input:focus{border-color:var(--ana);background:#fff}.ust form svg{position:absolute;left:11px;top:11px;width:18px;height:18px;color:var(--sol)}
+.ust .bos2{flex:1}.ust .tarih{color:var(--ik);font-size:13px;white-space:nowrap}
+.ana2{min-width:0}.ic{padding:26px 30px 60px;min-width:0;max-width:1500px}.bas{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 20px;flex-wrap:wrap}.bas h1{font-size:23px;margin:0;letter-spacing:-.02em}.bas p{margin:3px 0 0;color:var(--ik)}
 .kt{background:var(--kart);border:1px solid var(--ci);border-radius:var(--r);box-shadow:0 1px 2px rgba(16,24,40,.04)}.kt.p{padding:20px}.kt h2{font-size:15.5px;margin:0 0 14px;letter-spacing:-.01em}
 .ızg{display:grid;gap:16px}.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.k2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .kpi{padding:16px 18px}.kpi span{display:block;color:var(--ik);font-size:12.5px;font-weight:600}.kpi b{display:block;font-size:24px;letter-spacing:-.02em;margin-top:4px}.kpi small{color:var(--sol);font-size:12px}
@@ -39,13 +43,13 @@ const CSS = `:root{--ana:#1d6b34;--ana-k:#e8f3ec;--ana-o:#155027;--kir:#b3261e;-
 .not{padding:11px 14px;border-radius:10px;background:var(--mav-k);color:#1849a9;font-size:13px}.not.s{background:var(--sar-k);color:var(--sar)}.not.k{background:var(--krm-k);color:var(--krm)}
 .lnk{display:flex;gap:8px}.lnk input{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
 .sek{display:flex;gap:4px;border-bottom:1px solid var(--ci);margin:0 0 16px}.sek button{border:0;background:none;padding:10px 14px;font-weight:650;color:var(--ik);border-bottom:2px solid transparent;cursor:pointer}.sek button.ak{color:var(--ana-o);border-color:var(--ana)}
-.mb-ac{display:none}
+.cs{display:grid;gap:8px}.cs label{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;border:1.5px solid var(--ci);border-radius:11px;padding:10px 12px;cursor:pointer}.cs label[hidden],.al[hidden]{display:none}.cs label:has(input:checked){border-color:var(--ana);background:var(--ana-k)}.cs input{grid-row:span 2;accent-color:var(--ana);width:18px;height:18px}.cs b{font-size:14px}.cs small{color:var(--ik);font-size:12.5px}\n.onz{border:1px solid var(--ci);border-radius:11px;overflow:hidden}.onzb{background:#f7f9fa;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--ik);border-bottom:1px solid var(--ci)}.onz .tb td,.onz .tb th{padding:8px 12px}\n.mb-ac{display:none}
 @media(max-width:1100px){.k4{grid-template-columns:repeat(2,1fr)}.k3{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.uyg{grid-template-columns:1fr}.yan{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .2s}.yan.ac{transform:none}.mb-ac{display:inline-flex}.ic{padding:16px 14px 50px}.k2,.k3,.sat2,.sat3{grid-template-columns:1fr}.bas h1{font-size:20px}.cub div{grid-template-columns:100px 1fr auto}}`;
+@media(max-width:860px){.uyg{grid-template-columns:1fr}.yan{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .2s}.yan.ac{transform:none}.mb-ac{display:inline-flex}.ic{padding:16px 14px 50px}.ust{padding:10px 14px}.ust .tarih{display:none}.k2,.k3,.sat2,.sat3{grid-template-columns:1fr}.bas h1{font-size:20px}.cub div{grid-template-columns:100px 1fr auto}}`;
 
 export function panelSayfasi(csrf) {
   const n = nonce();
   return html(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="csrf" content="${esc(csrf)}"><title>HasTürk Tahsilat</title><link rel="icon" href="/logo/hasturk.webp"><style>${CSS}</style></head>
-<body><div class="uyg"><aside class="yan" id="yan"></aside><main class="ic" id="ic"><div class="bos">Yükleniyor…</div></main></div><div class="bil" id="bil" aria-live="polite"></div><div id="modal"></div>
+<body><div class="uyg"><aside class="yan" id="yan"></aside><div class="ana2"><header class="ust" id="ust"></header><main class="ic" id="ic"><div class="bos">Yükleniyor…</div></main></div></div><div class="bil" id="bil" aria-live="polite"></div><div id="modal"></div>
 <script src="/panel.js" nonce="${n}"></script></body></html>`, 200, { 'Content-Security-Policy': csp(n, [], true) });
 }

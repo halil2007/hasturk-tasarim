@@ -28,7 +28,7 @@ export const VARSAYILAN_MARKALAR = [
   { kod: 'hasturk', ad: 'HasTürk Gübre', logo: '/logo/hasturk.webp', renk: '#b3261e', site: 'hasturkgubre.com.tr', kurulus_notu: false, aktif: true },
   { kod: 'tohumexpress', ad: 'Tohum Express', logo: '/logo/tohumexpress.webp', renk: '#1d6b34', site: 'tohumexpress.com', kurulus_notu: true, aktif: true },
   { kod: 'ilaclamapompasi', ad: 'İlaçlama Pompası', logo: '/logo/ilaclamapompasi.webp', renk: '#0b5cad', site: 'ilaclamapompasi.com.tr', kurulus_notu: true, aktif: true },
-  { kod: 'perlitmarket', ad: 'Perlit Market', logo: '/logo/perlitmarket.webp', renk: '#4a5568', site: '', kurulus_notu: false, aktif: true },
+  { kod: 'perlitmarket', ad: 'Perlit Market', logo: '/logo/perlitmarket.webp', renk: '#1f7a3d', site: '', kurulus_notu: false, aktif: true },
 ];
 export const KURULUS_NOTU = 'HasTürk Gübre kuruluşudur.';
 export async function markalar(env) {
@@ -58,8 +58,9 @@ export function posDisa(p) {
   return { id: p.id, saglayici: p.saglayici, saglayici_ad: S.ad, ad: p.ad, aktif: !!p.aktif, test: !!p.test, hazir: posHazir(p), kimlik: k, taksit: p.taksit || { acik: false, vade: 'musteri', secenekler: [] }, markalar: p.markalar || ['*'], son_test: p.son_test || null };
 }
 // Taksit seçenekleri (1 = tek çekim her zaman). vade: 'musteri' → vade farkı tutara eklenir; 'firma' → müşteri anaparayı öder.
-export function taksitSecenekleri(p, enCok, anapara) {
-  const t = p.taksit || {}, L = [{ n: 1, oran: 0 }];
+// vade: tahsilatta personelin seçtiği ('musteri' vade farkı müşteriye, 'firma' peşin fiyatına); yoksa POS ayarı
+export function taksitSecenekleri(p, enCok, anapara, vade) {
+  const t = { ...(p.taksit || {}), ...(vade === 'firma' || vade === 'musteri' ? { vade } : {}) }, L = [{ n: 1, oran: 0 }];
   if (t.acik) for (const x of t.secenekler || []) if (+x.n >= 2 && +x.n <= 12 && +x.n <= enCok) L.push({ n: +x.n, oran: Math.max(0, +x.oran || 0) });
   return L.sort((a, b) => a.n - b.n).map((x) => { const toplam = t.vade === 'firma' || x.n === 1 ? anapara : Math.round(anapara * (1 + x.oran / 100) * 100) / 100; return { n: x.n, oran: x.oran, toplam, aylik: Math.round((toplam / x.n) * 100) / 100 }; });
 }

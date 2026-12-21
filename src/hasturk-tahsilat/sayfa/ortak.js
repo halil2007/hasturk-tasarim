@@ -18,13 +18,13 @@ const temaCss = (renk) => `:root{--ana:${renk};--ana-k:color-mix(in srgb,${renk}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--zemin);color:var(--yazi);font:15px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum" 1}
 a{color:var(--ana-o)}button,input,select{font:inherit;color:inherit}
 .ust{background:#fff;border-bottom:1px solid var(--cizgi)}.ust .ic{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.lg{height:42px;width:auto;max-width:210px;object-fit:contain;display:block}.lgy{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ana-o);height:auto;line-height:42px}
+.lg{height:60px;width:auto;max-width:250px;object-fit:contain;display:block}.lgy{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ana-o);height:auto;line-height:42px}
 .gv{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--yesil);background:var(--yesil-k);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .alt{max-width:1040px;margin:0 auto;padding:26px 20px 40px;color:var(--ikinci);font-size:13px;text-align:center}.alt .un{color:var(--yazi);font-weight:600}.alt .ku{display:block;margin-top:6px;font-weight:600;color:var(--ikinci)}
 .alt .sat{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .sm{display:inline-flex;gap:6px;align-items:center}.sm b{display:inline-grid;place-items:center;height:22px;min-width:36px;padding:0 6px;border:1px solid var(--cizgi);border-radius:5px;background:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}
 .sm .v{color:#1a1f71;font-style:italic}.sm .tr{color:#00a19a;text-transform:lowercase}.sm .mc{position:relative;width:36px}.sm .mc i{position:absolute;width:13px;height:13px;border-radius:50%;top:4px}.sm .mc i:first-child{background:#eb001b;left:7px}.sm .mc i:last-child{background:#f79e1b;left:15px;mix-blend-mode:multiply}
-@media(max-width:560px){.ust .ic{padding:12px 16px}.lg{height:34px;max-width:160px}.gv{font-size:12px;padding:5px 10px}.gv span{display:none}}`;
+@media(max-width:560px){.ust .ic{padding:12px 16px}.lg{height:50px;max-width:200px}.gv{font-size:12px;padding:5px 10px}.gv span{display:none}}`;
 
 export function kabuk({ M, baslik, govde, n, formlar = [], ekCss = '', ekBas = '', bot = false }) {
   const alt = [M.unvan, M.adres].filter(Boolean), ilet = [M.tel ? 'Tel: ' + M.tel : '', M.eposta || '', M.vergi ? 'Vergi: ' + M.vergi : ''].filter(Boolean);

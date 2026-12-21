@@ -57,18 +57,26 @@
     ['Analiz', [['analiz', 'Kullanıcı analizi', function () { return y('kullanici_analiz'); }], ['rapor', 'Raporlar', function () { return y('rapor'); }], ['denetim', 'Denetim kaydı', function () { return y('denetim'); }]]],
     ['Yönetim', [['kullanicilar', 'Kullanıcılar ve yetkiler', function () { return y('kullanici_yonet'); }], ['poslar', 'POS hesapları', function () { return y('pos_yonet'); }], ['markalar', 'Markalar ve slip', function () { return y('marka_yonet'); }], ['ayarlar', 'SMS ve genel ayarlar', function () { return y('marka_yonet') || y('pos_yonet'); }]]],
   ];
+  var IKON = {"ozet": "<path d=\"M3 12l9-8 9 8M5 10v10h14V10\"/>", "yeni": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/>", "tahsilatlar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18\"/>", "onaylar": "<path d=\"M9 12l2 2 4-4\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/>", "analiz": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3 3 3 6\"/>", "rapor": "<path d=\"M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3\"/>", "denetim": "<path d=\"M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z\"/>", "kullanicilar": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8\"/>", "poslar": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M9 6h6M9 18h6\"/>", "markalar": "<path d=\"M20 12l-8 8-9-9V3h8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "ayarlar": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z\"/>"};
+  function ik(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IKON[k] || '') + '</svg>'; }
   var ONAY_SAYI = 0;
   function menuCiz() {
     var aktif = (location.hash.slice(1).split('/')[0]) || 'ozet';
     var s = '<div class="lg"><img src="/logo/hasturk.webp" alt=""><span>Tahsilat</span></div><nav>';
     MENU.forEach(function (g) {
       var L = g[1].filter(function (x) { return x[2] === 1 || x[2](); }); if (!L.length) return;
-      s += '<div class="gr">' + h(g[0]) + '</div>' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (aktif === x[0] || (aktif === 't' && x[0] === 'tahsilatlar') ? ' class="ak"' : '') + '>' + h(x[1]) + (x[0] === 'onaylar' && ONAY_SAYI ? '<span class="rz">' + ONAY_SAYI + '</span>' : '') + '</a>'; }).join('');
+      s += '<div class="gr">' + h(g[0]) + '</div>' + L.map(function (x) { return '<a href="#' + x[0] + '"' + (aktif === x[0] || (aktif === 't' && x[0] === 'tahsilatlar') ? ' class="ak"' : '') + '>' + ik(x[0]) + h(x[1]) + (x[0] === 'onaylar' && ONAY_SAYI ? '<span class="rz">' + ONAY_SAYI + '</span>' : '') + '</a>'; }).join('');
     });
-    s += '</nav><div class="kul"><b>' + h(BEN.kul.ad) + '</b>' + h(BEN.kul.rol_ad) + '<br><a href="#hesap">Hesabım</a> · <a href="/cikis">Çıkış</a></div>';
+    s += '</nav><div class="kul"><div class="av">' + h(BEN.kul.ad.split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toLocaleUpperCase('tr')) + '</div><div><b>' + h(BEN.kul.ad) + '</b>' + h(BEN.kul.rol_ad) + '<br><a href="#hesap">Hesabım</a> · <a href="/cikis">Çıkış</a></div></div>';
     YAN.innerHTML = s;
+    var U = document.getElementById('ust');
+    if (U && !U.dataset.k) {
+      U.dataset.k = '1';
+      U.innerHTML = '<button class="btn kc mb-ac" data-menu aria-label="Menü">☰</button><form id="ua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input name="q" placeholder="Tahsilat no ya da müşteri ara…" autocomplete="off"></form><div class="bos2"></div><span class="tarih">' + h(new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' + (y('tahsilat_yap') || y('link_olustur') ? '<a class="btn a kc" href="#yeni" style="height:38px">+ Yeni tahsilat</a>' : '');
+      document.getElementById('ua').addEventListener('submit', function (e) { e.preventDefault(); FILTRE = { sayfa: 1, q: e.target.q.value.trim() }; if (location.hash === '#tahsilatlar') SAYFALAR.tahsilatlar(); else location.hash = '#tahsilatlar'; });
+    }
   }
-  function bas(baslik, alt, sag) { return '<div class="bas"><div><button class="btn kc mb-ac" data-menu aria-label="Menü">☰ Menü</button><h1>' + h(baslik) + '</h1>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' + (sag ? '<div style="display:flex;gap:8px;flex-wrap:wrap">' + sag + '</div>' : '') + '</div>'; }
+  function bas(baslik, alt, sag) { return '<div class="bas"><div><h1>' + h(baslik) + '</h1>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' + (sag ? '<div style="display:flex;gap:8px;flex-wrap:wrap">' + sag + '</div>' : '') + '</div>'; }
   document.addEventListener('click', function (e) { if (e.target.closest('[data-menu]')) { YAN.classList.toggle('ac'); return; } if (e.target.closest('#yan a')) YAN.classList.remove('ac'); });
 
   // ---------- yönlendirme ----------
@@ -116,7 +124,12 @@
       '<form id="yf" class="k2" style="align-items:start" autocomplete="off"><div class="ızg"><div class="kt p"><h2>1 · Marka</h2><div class="sec" id="mk">' + BEN.markalar.map(function (m, i) { return '<label><input type="radio" name="marka" value="' + h(m.kod) + '"' + (i === 0 ? ' checked' : '') + '>' + (m.logo ? '<img src="' + h(m.logo) + '" alt="" style="height:20px;max-width:90px;object-fit:contain">' : '') + h(m.ad) + '</label>'; }).join('') + '</div></div>' +
       '<div class="kt p"><h2>2 · Tutar ve ödeme</h2><div class="sat"><label class="al"><span>Tutar (TL)</span><input class="gi" name="tutar" inputmode="decimal" placeholder="0,00" style="font-size:20px;font-weight:700;height:50px" required></label>' +
       '<label class="al"><span>POS hesabı</span><select class="gi" name="pos" id="ps"></select><small id="psn"></small></label>' +
-      '<label class="al"><span>Taksit</span><select class="gi" name="taksit_en_cok" id="tk"></select><small>' + (enCok > 1 ? 'Müşteri bu sayıya kadar taksit seçebilir. Yetkiniz: en çok ' + enCok + ' taksit.' : 'Hesabınızda taksit yetkisi yok; tek çekim yapılır.') + '</small></label></div></div></div>' +
+      '<div class="al"><span>Çekim şekli</span><div class="cs" id="cs">' +
+        '<label><input type="radio" name="vade" value="tek" checked><b>Tek çekim</b><small>Tutarın tamamı tek seferde</small></label>' +
+        '<label data-tks><input type="radio" name="vade" value="musteri"><b>Taksitli · vade farkı müşteriye</b><small>Bankanın taksit oranı tutara eklenir</small></label>' +
+        '<label data-tks><input type="radio" name="vade" value="firma"><b>Taksitli · peşin fiyatına</b><small>Müşteri tutarı öder; vade farkı firmada kalır</small></label></div><small id="tkn"></small></div>' +
+      '<label class="al" id="tkl"><span>En çok taksit</span><select class="gi" name="taksit_en_cok" id="tk"></select><small>Müşteri ödeme sayfasında bu sayıya kadar seçebilir. Yetkiniz: en çok ' + enCok + ' taksit.</small></label>' +
+      '<div id="onz"></div></div></div></div>' +
       '<div class="ızg"><div class="kt p"><h2>3 · Müşteri</h2><div class="sat"><label class="al"><span>Ad soyad / firma unvanı</span><input class="gi" name="ad" maxlength="80" required></label><div class="sat2"><label class="al"><span>Cep telefonu</span><input class="gi" name="tel" inputmode="tel" placeholder="5XX XXX XX XX"></label><label class="al"><span>E-posta (isteğe bağlı)</span><input class="gi" name="eposta" type="email"></label></div>' +
       '<label class="al"><span>Açıklama (müşteri görür)</span><input class="gi" name="aciklama" maxlength="200" placeholder="Örn. 12 Aralık faturası"></label><div class="sat2"><label class="al"><span>İç referans (fatura/sipariş no)</span><input class="gi" name="referans" maxlength="60"></label><label class="al"><span>Link geçerliliği</span><select class="gi" name="sure_saat"><option value="24">24 saat</option><option value="48">2 gün</option><option value="72" selected>3 gün</option><option value="168">7 gün</option><option value="336">14 gün</option><option value="720">30 gün</option></select></label></div>' +
       '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="sms" checked> Linki müşterinin telefonuna SMS ile gönder</label></div></div>' +
@@ -127,16 +140,30 @@
       $('#ps').innerHTML = L.length ? L.map(function (p) { return '<option value="' + h(p.id) + '">' + h(p.ad) + ' · ' + h(SAG[p.saglayici] || p.saglayici) + (p.test ? ' (TEST)' : '') + '</option>'; }).join('') : '<option value="">Bu marka için POS yok</option>';
       taksitDoldur();
     }
+    function secPos() { return BEN.poslar.find(function (x) { return x.id === $('#ps').value; }); }
     function taksitDoldur() {
-      var p = BEN.poslar.find(function (x) { return x.id === $('#ps').value; }), L = [1].concat(((p && p.taksit) || []).filter(function (n) { return n <= enCok; }));
-      $('#tk').innerHTML = L.map(function (n) { return '<option value="' + n + '">' + (n === 1 ? 'Yalnız tek çekim' : 'En çok ' + n + ' taksit') + '</option>'; }).join('');
-      $('#tk').value = String(L[L.length - 1]);
-      $('#psn').textContent = p ? (p.test ? 'Test modunda: gerçek çekim yapılmaz. ' : '') + (p.taksit.length ? 'Vade farkı ' + (p.vade === 'firma' ? 'firmaya ait (müşteri anaparayı öder).' : 'müşteriye yansır.') : 'Bu POS’ta taksit kapalı.') : '';
+      var p = secPos(), L = ((p && p.taksit) || []).filter(function (n) { return n <= enCok; }), var_ = L.length > 0;
+      $$('[data-tks]', f).forEach(function (e) { e.hidden = !var_; });
+      if (!var_) $('[name=vade][value=tek]', f).checked = true;
+      $('#tkn').textContent = !p ? '' : enCok < 2 ? 'Hesabınızda taksit yetkisi yok; yalnız tek çekim yapılabilir.' : !p.taksit.length ? 'Bu POS hesabında taksit kapalı.' : '';
+      $('#tk').innerHTML = L.map(function (n) { return '<option value="' + n + '">' + n + ' taksit</option>'; }).join('');
+      if (L.length) $('#tk').value = String(L[L.length - 1]);
+      $('#psn').textContent = p && p.test ? 'Test modunda: gerçek çekim yapılmaz.' : '';
+      onizle();
     }
+    function onizle() {
+      var p = secPos(), v = deger(f), tutar = +String(v.tutar || '').replace(/\./g, '').replace(',', '.') || 0, tk = v.vade !== 'tek';
+      $('#tkl').hidden = !tk;
+      if (!p) { $('#onz').innerHTML = ''; return; }
+      var en = tk ? +v.taksit_en_cok || 1 : 1, L = [{ n: 1, oran: 0 }].concat(tk ? (p.oranlar || []).filter(function (o) { return o.n >= 2 && o.n <= en; }) : []);
+      $('#onz').innerHTML = '<div class="onz"><div class="onzb">Müşterinin ödeme sayfasında göreceği seçenekler</div><table class="tb"><thead><tr><th>Seçenek</th><th class="sg">Aylık</th><th class="sg">Müşteri öder</th>' + (tk ? '<th class="sg">Vade farkı</th>' : '') + '</tr></thead><tbody>' +
+        L.map(function (o) { var top = v.vade === 'musteri' && o.n > 1 ? Math.round(tutar * (1 + (+o.oran || 0) / 100) * 100) / 100 : tutar, fark = Math.round(tutar * (+o.oran || 0)) / 100; return '<tr><td><b>' + (o.n === 1 ? 'Tek çekim' : o.n + ' taksit') + '</b></td><td class="sg">' + (tutar ? tl(top / o.n) : '-') + '</td><td class="sg"><b>' + (tutar ? tl(top) : '-') + '</b></td>' + (tk ? '<td class="sg">' + (o.n === 1 ? '-' : (v.vade === 'firma' ? '<span style="color:var(--sar)">Firmada: ' + (tutar ? tl(fark) : '%' + o.oran) + '</span>' : '%' + String(Math.round((+o.oran || 0) * 100) / 100).replace('.', ',') + (tutar ? ' · ' + tl(fark) : ''))) + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div>';
+    }
+    $$('[name=vade]', f).forEach(function (e) { e.addEventListener('change', onizle); }); $('#tk').addEventListener('change', onizle); $('[name=tutar]', f).addEventListener('input', onizle);
     $$('[name="marka"]', f).forEach(function (e) { e.addEventListener('change', posDoldur); }); $('#ps').addEventListener('change', taksitDoldur); posDoldur();
     $$('[data-kanal]', f).forEach(function (b) {
       b.addEventListener('click', function () {
-        var v = deger(f); v.kanal = b.dataset.kanal; v.tutar = String(v.tutar).replace(/\./g, '').replace(',', '.');
+        var v = deger(f); v.kanal = b.dataset.kanal; v.tutar = String(v.tutar).replace(/\./g, '').replace(',', '.'); if (v.vade === 'tek') { v.taksit_en_cok = 1; v.vade = ''; }
         b.disabled = true;
         api('/tahsilat', { body: v }).then(function (x) {
           b.disabled = false;
@@ -194,7 +221,7 @@
       var IADE_D = { onay_bekliyor: 'Onay bekliyor', tamam: 'Tamamlandı', reddedildi: 'Reddedildi', basarisiz: 'Banka reddetti', belirsiz: 'Sonuç belirsiz — POS panelinden kontrol edin' };
       var g = '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap"><div><div style="font-size:28px;font-weight:800;letter-spacing:-.02em">' + tl(t.cekilen || t.tutar) + '</div><div style="color:var(--ik)">' + h(t.musteri.ad) + ' · ' + h(t.marka_ad) + '</div></div>' + rozet(t.durum) + '</div>' +
         (bekl ? '<div class="not s" style="margin-bottom:14px"><b>' + (bekl.tur === 'iptal' ? 'İptal' : 'İade') + ' talebi onay bekliyor:</b> ' + tl(bekl.tutar) + ' · ' + h(bekl.sebep) + ' · talep eden ' + h(bekl.talep.ad) + '</div>' : '') +
-        '<div class="k2" style="gap:20px"><div><h2 style="font-size:14px;margin:0 0 10px">Tahsilat</h2>' + dl([['Tahsilat no', '<span class="no">' + h(t.no) + '</span>'], ['Oluşturan', h(r.olusturan.ad)], ['Oluşturma', h(tarih(t.t))], ['Kanal', t.kanal === 'sanal' ? 'Sanal POS (personel)' : 'Ödeme linki'], ['POS', h(t.pos_ad)], ['İstenen tutar', tl(t.tutar)], ['Taksit izni', t.taksit_en_cok > 1 ? 'En çok ' + t.taksit_en_cok : 'Tek çekim'], t.aciklama ? ['Açıklama', h(t.aciklama)] : null, t.referans ? ['Referans', h(t.referans)] : null, t.link_son && !o ? ['Link son geçerlilik', h(tarih(t.link_son))] : null]) + '</div>' +
+        '<div class="k2" style="gap:20px"><div><h2 style="font-size:14px;margin:0 0 10px">Tahsilat</h2>' + dl([['Tahsilat no', '<span class="no">' + h(t.no) + '</span>'], ['Oluşturan', h(r.olusturan.ad)], ['Oluşturma', h(tarih(t.t))], ['Kanal', t.kanal === 'sanal' ? 'Sanal POS (personel)' : 'Ödeme linki'], ['POS', h(t.pos_ad)], ['İstenen tutar', tl(t.tutar)], ['Çekim şekli', t.taksit_en_cok > 1 ? 'En çok ' + t.taksit_en_cok + ' taksit · ' + (t.vade === 'firma' ? 'peşin fiyatına' : 'vade farkı müşteriye') : 'Tek çekim'], t.aciklama ? ['Açıklama', h(t.aciklama)] : null, t.referans ? ['Referans', h(t.referans)] : null, t.link_son && !o ? ['Link son geçerlilik', h(tarih(t.link_son))] : null]) + '</div>' +
         '<div><h2 style="font-size:14px;margin:0 0 10px">' + (o ? 'Ödeme' : 'Müşteri') + '</h2>' + dl(o ? [['Ödeme tarihi', h(tarih(o.tarih))], ['Kart', h(o.kart || '-')], ['Taksit', o.taksit > 1 ? o.taksit + ' taksit' : 'Tek çekim'], t.vade_farki ? ['Vade farkı', tl(t.vade_farki)] : null, ['Onay kodu', h(o.onay || '-')], ['Referans', h(o.ref || '-')], ['İşlem no', '<span class="no">' + h(o.islemNo) + '</span>'], t.iade_toplam ? ['İade toplamı', '<span style="color:var(--krm)">' + tl(t.iade_toplam) + '</span>'] : null, ['Müşteri tel', h(t.musteri.tel || '-')]] : [['Ad', h(t.musteri.ad)], ['Telefon', h(t.musteri.tel || '-')], ['E-posta', h(t.musteri.eposta || '-')]]) + '</div></div>';
       if (t.denemeler && t.denemeler.length) g += '<h2 style="font-size:14px;margin:22px 0 8px">Ödeme denemeleri</h2><div class="ky"><table class="tb"><thead><tr><th>Zaman</th><th>İşlem no</th><th>Taksit</th><th class="sg">Tutar</th><th>Sonuç</th></tr></thead><tbody>' + t.denemeler.slice().reverse().map(function (d) { return '<tr><td>' + h(tarih(d.t, 1)) + '</td><td class="no">' + h(d.islemNo) + '</td><td>' + (d.taksit > 1 ? d.taksit : 'Tek') + '</td><td class="sg">' + tl(d.tutar) + '</td><td>' + h(d.mesaj || d.durum) + (d.kod ? ' <small>(' + h(d.kod) + ')</small>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
       if (t.iadeler && t.iadeler.length) g += '<h2 style="font-size:14px;margin:22px 0 8px">İade ve iptal</h2><div class="ky"><table class="tb"><thead><tr><th>Talep</th><th>Tür</th><th class="sg">Tutar</th><th>Sebep</th><th>Onay</th><th>Durum</th></tr></thead><tbody>' + t.iadeler.map(function (i) { return '<tr><td>' + h(i.talep.ad) + '<br><small>' + h(tarih(i.talep.t, 1)) + '</small></td><td>' + (i.tur === 'iptal' ? 'İptal' : 'İade') + '</td><td class="sg">' + tl(i.tutar) + '</td><td>' + h(i.sebep) + '</td><td>' + (i.karar ? h(i.karar.ad) : '-') + '</td><td>' + h(IADE_D[i.durum] || i.durum) + (i.sonuc && i.sonuc.mesaj ? '<br><small>' + h(i.sonuc.mesaj) + '</small>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';

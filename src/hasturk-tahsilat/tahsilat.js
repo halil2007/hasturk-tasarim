@@ -13,7 +13,7 @@ const log = (t, kim, olay, detay = '') => { t.gecmis.push({ t: new Date().toISOS
 // Müşteriye/personele gösterilecek taksit seçenekleri: POS tablosu ∩ tahsilatı oluşturanın taksit yetkisi ∩ linkteki sınır
 export async function secenekler(env, t) {
   const p = await posBul(env, t.pos); if (!p || !posHazir(p)) return { hata: 'Bu tahsilat için ödeme altyapısı şu an kapalı.' };
-  return { pos: p, liste: taksitSecenekleri(p, Math.max(1, Math.min(12, +t.taksit_en_cok || 1)), t.tutar) };
+  return { pos: p, liste: taksitSecenekleri(p, Math.max(1, Math.min(12, +t.taksit_en_cok || 1)), t.tutar, t.vade) };
 }
 
 // 1) Ödemeyi başlat: tarayıcıya banka formu (kart alanları tarayıcıda eklenip doğrudan bankaya gider) ya da Tami için sunucu adımı döner
