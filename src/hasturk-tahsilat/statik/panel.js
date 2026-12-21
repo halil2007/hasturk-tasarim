@@ -86,7 +86,7 @@
   function git() {
     var p = location.hash.slice(1).split('/'), f = SAYFALAR[p[0]] || SAYFALAR.ozet;
     if (MKAPAT) MKAPAT(); menuCiz(); IC.innerHTML = '<div class="bos">Yükleniyor…</div>'; window.scrollTo(0, 0);
-    if (BEN.kul.iki_adim_zorunlu && !BEN.kul.iki_adim && p[0] !== 'hesap') { location.hash = '#hesap'; return; }
+    if (BEN.kul.iki_adim_zorunlu && !BEN.kul.iki_adim && p[0] !== 'hesap') { if (location.hash !== '#hesap') { location.hash = '#hesap'; setTimeout(function () { bildir('Menüleri kullanmak için önce iki adımlı doğrulamayı kurun (Kurulumu başlat).', 'k'); var b = document.getElementById('ikb'); if (b) b.focus(); }, 250); } return; }
     Promise.resolve(f(p.slice(1))).catch(function (e) { IC.innerHTML = bas('Hata') + '<div class="kt bos"><b>Sayfa yüklenemedi</b>' + h(e.message) + '</div>'; });
   }
   window.addEventListener('hashchange', git);
