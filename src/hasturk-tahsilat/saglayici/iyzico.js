@@ -124,8 +124,10 @@ export default {
   },
   oranlar,
   async test(a) {
-    try { const d = await cagir(a, '/payment/bin/check', { locale: 'tr', conversationId: 'baglanti-testi', binNumber: '535805' });
-      return d.status === 'success' ? { ok: true, mesaj: 'iyzico anahtarları kabul etti (' + (a.test ? 'test' : 'canlı') + ' ortamı).' } : { ok: false, mesaj: 'iyzico: ' + (d.errorMessage || 'anahtarlar reddedildi') + (d.errorCode ? ' (' + d.errorCode + ')' : '') };
+    try { const d = await cagir(a, '/payment/bin/check', { locale: 'tr', conversationId: 'baglanti-testi', binNumber: '554960' });
+      // Kimlik hatası (1000 imza, 1001 API bilgisi) dışındaki yanıtlar (ör. 5066 BIN bulunamadı) anahtarların kabul edildiğini gösterir
+      const kimlikHatasi = ['1000', '1001'].includes(String(d.errorCode)) || /imza|signature|api bilgi|api key|apikey/i.test(String(d.errorMessage));
+      return d.status === 'success' || (d.status === 'failure' && d.errorCode && !kimlikHatasi) ? { ok: true, mesaj: 'iyzico anahtarları kabul etti (' + (a.test ? 'test' : 'canlı') + ' ortamı).' } : { ok: false, mesaj: 'iyzico: ' + (d.errorMessage || 'anahtarlar reddedildi') + (d.errorCode ? ' (' + d.errorCode + ')' : '') };
     } catch (e) { return { ok: false, mesaj: 'iyzico’ya ulaşılamadı' }; }
   },
 };
