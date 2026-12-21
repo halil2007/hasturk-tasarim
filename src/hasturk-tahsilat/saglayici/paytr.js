@@ -50,7 +50,7 @@ export default {
       installment_count: s.taksit > 1 ? String(s.taksit) : '0', currency: 'TL', test_mode: a.test ? '1' : '0', non_3d: '0' };
     f.paytr_token = await imza(a, f.merchant_id + f.user_ip + f.merchant_oid + f.email + f.payment_amount + f.payment_type + f.installment_count + f.currency + f.test_mode + f.non_3d);
     Object.assign(f, { merchant_ok_url: s.donus, merchant_fail_url: s.donus, user_name: String(m.ad || 'Müşteri').slice(0, 60), user_address: 'Türkiye', user_phone: m.tel ? '0' + m.tel : '05000000000',
-      user_basket: base64Utf8(JSON.stringify([[String(s.aciklama || 'Tahsilat').slice(0, 100), tutarStr(s.tutar), 1]])), debug_on: a.test ? '1' : '0', client_lang: 'tr', sync_mode: '0' });
+      user_basket: JSON.stringify([[String(s.aciklama || 'Tahsilat').slice(0, 100), tutarStr(s.tutar), 1]]), debug_on: a.test ? '1' : '0', client_lang: 'tr', sync_mode: '0' });
     if (s.taksit > 1 && s.kartAilesi) f.card_type = s.kartAilesi;
     return { tip: 'form', action: API + '/odeme', alanlar: f, kart: { ad: 'cc_owner', no: 'card_number', ay: 'expiry_month', yil: 'expiry_year', yilBicim: 'YY', cvv: 'cvv' } };
   },
@@ -67,6 +67,8 @@ export default {
     const s = await durum(a, islemNo);
     if (s.ok && tutarUyar(s.tutarHam, tutar)) return { durum: 'odendi', ref: islemNo, kart: s.kart, taksit: s.taksit, dogrulama: 'PayTR durum sorgusu' };
     if (s.ok) return { durum: 'kontrol', mesaj: 'PayTR’deki tutar farklı (' + s.tutarHam + ')' };
+    const g = govde || {}, hata = g.failed_reason_msg || g.fail_message || g.err_msg;
+    if (hata && !s.ag) return { durum: 'red', kod: g.failed_reason_code || null, mesaj: hata };
     if ((govde || {}).failed_reason_msg && !s.ag) return { durum: 'red', kod: govde.failed_reason_code || null, mesaj: govde.failed_reason_msg };
     return { durum: 'bekle' };
   },

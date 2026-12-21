@@ -67,6 +67,8 @@ export async function donusIsle(env, ctx, req, islemNo, ds) {
   if (t.durum === 'odendi' || ['iade', 'kismi_iade', 'iptal'].includes(t.durum)) return { t };
   if (d.durum === 'odendi' || d.durum === 'red') return { t };
   const govde = {}; if (req.method === 'POST') { try { const fd = await req.formData(); for (const [k, v] of fd) govde[k] = temiz(v, 600); } catch (e) {} }
+  for (const [k, v] of new URL(req.url).searchParams) if (!(k in govde)) govde[k] = temiz(v, 600);
+  if (Object.keys(govde).length) d.donus_alanlar = Object.keys(govde).slice(0, 30).join(',');
   const p = await posBul(env, d.pos), S = saglayici(d.saglayici), a = await posKimlik(env, p);
   let r; try { r = await S.sonuc(a, { islemNo, tutar: d.tutar, govde }); } catch (e) { r = { durum: 'kontrol', mesaj: 'Doğrulama hatası: ' + kartsiz(e.message, 120) }; }
   if (r.durum === 'red' && !Object.keys(govde).length) r = { durum: 'bekle' }; // bankadan gövde gelmeden (boş GET) deneme kesin başarısız sayılmaz
