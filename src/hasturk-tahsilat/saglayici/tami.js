@@ -52,7 +52,7 @@ export default {
     const m = s.musteri || {}, [ad, soyad] = adSoyad(m.ad || kart.ad);
     const veri = { amount: yuvarla(s.tutar), orderId: s.islemNo, currency: 'TRY', installmentCount: Math.max(1, s.taksit || 1), paymentGroup: 'PRODUCT',
       card: { holderName: kart.ad, cvv: kart.cvv, number: kart.no, expireMonth: +kart.ay, expireYear: +kart.yil },
-      buyer: { buyerId: s.islemNo, ipAddress: s.ip || '127.0.0.1', name: ad, surName: soyad, city: '', country: 'TR', zipCode: '', emailAddress: m.eposta || '', phoneNumber: m.tel ? '90' + m.tel : '', registrationAddress: '' },
+      buyer: { buyerId: s.islemNo, ipAddress: s.ip || '127.0.0.1', name: ad, surName: soyad, city: '', country: 'TR', zipCode: '', emailAddress: m.eposta || 'tahsilat@' + new URL(s.donus).hostname, phoneNumber: m.tel ? '90' + m.tel : '', registrationAddress: '' },
       callbackUrl: s.donus };
     let d; try { d = await cagir(a, '/payment/auth', veri); } catch (e) { throw new Error('Tami’ye ulaşılamadı'); }
     if (basarili(d) && d.threeDSHtmlContent) { let h = ''; try { h = new TextDecoder().decode(Uint8Array.from(atob(d.threeDSHtmlContent), (c) => c.charCodeAt(0))); } catch (e) {} if (h) return { tip: 'html', html: h }; }

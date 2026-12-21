@@ -15,7 +15,7 @@ const CSS = `
 .al{display:block;margin:0 0 14px}.al>span{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#2b343c}
 .gi{width:100%;height:50px;border:1.5px solid #d3d9df;border-radius:11px;padding:0 14px;font-size:16px;background:#fff;transition:border-color .15s,box-shadow .15s;outline:none}
 .gi:focus{border-color:var(--ana);box-shadow:0 0 0 4px var(--ana-k)}.gi.hata{border-color:var(--kirmizi);box-shadow:0 0 0 4px var(--kirmizi-k)}
-.ks{position:relative}.ks .gi{padding-right:70px;letter-spacing:.06em}.ks .sk{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;color:var(--ikinci);border:1px solid var(--cizgi);border-radius:5px;padding:3px 6px;background:#fff}
+.ks{position:relative}.ks .gi{padding-right:70px;letter-spacing:.06em}.ks .sk{position:absolute;right:12px;top:50%;transform:translateY(-50%)}.ks .sk[hidden]{display:none}.ks .sk b{height:26px;min-width:44px;font-size:12px}.ks .sk .mc{width:44px}.ks .sk .mc i{width:16px;height:16px;top:4px}.ks .sk .mc i:first-child{left:7px}.ks .sk .mc i:last-child{left:17px}.sm .ax{color:#2e77bc}
 .ik{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bin{min-height:20px;margin:-6px 0 12px;font-size:12.5px;color:var(--ikinci)}
 .ts{border:0;margin:6px 0 16px;padding:0}.ts legend{font-size:13px;font-weight:600;margin:0 0 8px;padding:0;color:#2b343c}
@@ -42,13 +42,12 @@ const IK_OK = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8
 const IK_NO = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>';
 
 function ozet(t, M, P) {
-  const satir = [['Alıcı', M.unvan || M.ad], ['Ödeme no', t.no], t.musteri && t.musteri.ad ? ['Ödeyen', t.musteri.ad] : null, t.link && t.link.son && !t.personel ? ['Son geçerlilik', trTarih(t.link.son).slice(0, 16)] : null, ['Ödeme altyapısı', P.ad]].filter(Boolean);
+  const satir = [['Ödeme no', t.no], t.musteri && t.musteri.ad ? ['Ödeyen', t.musteri.ad] : null, t.link && t.link.son && !t.personel ? ['Son geçerlilik', trTarih(t.link.son).slice(0, 16)] : null, ['Ödeme altyapısı', P.ad]].filter(Boolean);
   return `<section class="kt oz" aria-labelledby="oh"><h1 id="oh">Ödeme tutarı</h1><p class="tut">${esc(tl(t.tutar).replace(' TL', ''))}<small>TL</small></p>
 ${t.aciklama ? `<p class="aln">${esc(t.aciklama)}</p>` : ''}
 <dl class="dl">${satir.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
 <ul class="gl"><li>${IKON.kalkan}<span><b>3D Secure doğrulama.</b> Ödemeyi onaylamak için bankanız cep telefonunuza tek kullanımlık şifre gönderir.</span></li>
-<li>${IKON.kilit}<span><b>Şifreli bağlantı.</b> Bilgileriniz 256 bit TLS ile şifrelenerek iletilir.</span></li>
-<li>${IKON.kart}<span><b>Kart bilgileriniz saklanmaz.</b> ${esc(M.ad)} kart numaranızı ve güvenlik kodunuzu kaydetmez.</span></li></ul></section>`;
+<li>${IKON.kilit}<span><b>Şifreli bağlantı.</b> Bilgileriniz 256 bit TLS ile şifrelenerek iletilir.</span></li></ul></section>`;
 }
 
 export function odemeSayfasi({ t, M, P, S, secenekler, hataMesaji, personel, bot = '' }) {
@@ -60,7 +59,7 @@ ${personel ? '<div class="pr">Personel ekranı: kart bilgilerini müşterinin on
 <div class="uy${hataMesaji ? ' g' : ''}" id="uy" role="alert">${esc(hataMesaji || '')}</div>
 <form id="f" novalidate autocomplete="on">
 <label class="al"><span>Kart üzerindeki ad soyad</span><input class="gi" id="kad" autocomplete="cc-name" maxlength="50" required></label>
-<label class="al"><span>Kart numarası</span><span class="ks"><input class="gi" id="kno" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" required><span class="sk" id="sk" hidden></span></span></label>
+<label class="al"><span>Kart numarası</span><span class="ks"><input class="gi" id="kno" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" required><span class="sk sm" id="sk" hidden></span></span></label>
 <div class="bin" id="bin" aria-live="polite"></div>
 <div class="ik"><label class="al"><span>Son kullanma (AA/YY)</span><input class="gi" id="ksk" inputmode="numeric" autocomplete="cc-exp" placeholder="AA/YY" maxlength="5" required></label>
 <label class="al"><span>Güvenlik kodu (CVV)</span><input class="gi" id="kcv" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" required></label></div>
@@ -100,18 +99,20 @@ function istemci(V) {
   var uyar = function (m) { var e = $('uy'); e.textContent = m || ''; e.className = 'uy' + (m ? ' g' : ''); if (m) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
   var luhn = function (n) { var t = 0, c = false; for (var i = n.length - 1; i >= 0; i--) { var d = +n[i]; if (c) { d *= 2; if (d > 9) d -= 9; } t += d; c = !c; } return n.length >= 13 && t % 10 === 0; };
   var sema = function (d) { return /^4/.test(d) ? 'VISA' : /^(5[1-5]|2[2-7])/.test(d) ? 'MASTERCARD' : /^(9792|65)/.test(d) ? 'TROY' : /^3[47]/.test(d) ? 'AMEX' : ''; };
+  var LOGO = { VISA: '<b class="v">VISA</b>', MASTERCARD: '<b class="mc"><i></i><i></i></b>', TROY: '<b class="tr">troy</b>', AMEX: '<b class="ax">AMEX</b>' };
   var secili = function () { var r = document.querySelector('input[name=taksit]:checked'); return r ? +r.value : 1; };
   var guncelle = function () { var s = V.sec.filter(function (x) { return x.n === secili(); })[0] || V.sec[0]; $('odeT').textContent = tl(s.toplam) + ' öde'; };
   document.querySelectorAll('input[name=taksit]').forEach(function (r) { r.addEventListener('change', guncelle); });
   $('kno').addEventListener('input', function (e) {
     var d = e.target.value.replace(/\D/g, '').slice(0, 19); e.target.value = d.replace(/(\d{4})(?=\d)/g, '$1 '); e.target.classList.remove('hata');
-    var s = sema(d), sk = $('sk'); sk.hidden = !s; sk.textContent = s;
+    var s = sema(d), sk = $('sk'); sk.hidden = !s; sk.innerHTML = LOGO[s] || ''; sk.setAttribute('aria-label', s);
     if (d.length >= 8 && d.slice(0, 8) !== sonBin) { sonBin = d.slice(0, 8); fetch('/api/o/bin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: V.id, tok: V.tok, bin: sonBin }) }).then(function (r) { return r.json(); }).then(function (x) { aile = x.aile || null; $('bin').textContent = [x.banka, x.program, x.tip].filter(Boolean).join(' · '); }).catch(function () {}); }
     if (d.length < 8) { $('bin').textContent = ''; sonBin = ''; aile = null; }
   });
   $('ksk').addEventListener('input', function (e) { var d = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; e.target.classList.remove('hata'); });
   $('kcv').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.classList.remove('hata'); });
   $('kad').addEventListener('input', function (e) { e.target.classList.remove('hata'); });
+  ['kad', 'kno', 'ksk', 'kcv'].forEach(function (i) { $(i).addEventListener('input', function () { if ($('uy').textContent) uyar(''); }); });
   var hataAlan = function (id, m) { $(id).classList.add('hata'); $(id).focus(); uyar(m); };
   $('f').addEventListener('submit', function (e) {
     e.preventDefault(); if (mesgul) return; uyar('');

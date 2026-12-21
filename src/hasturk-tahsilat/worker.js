@@ -6,7 +6,7 @@ import { sifreOzet, sifreDogru, sifreKurali, oturumAc, oturumOku, oturumKapat, c
 import { YETKILER, ROLLER, KAPSAMLAR, yetkili, posIzinli, markaIzinli, enCokTaksit, kullaniciDuzenle, kullaniciDisa, yetkiAsimi, gorebilir, gorunumAl, herkesiGorur } from './yetki.js';
 import { markalar, marka, ayar, poslar, pos as posBul, posDisa, posHazir, posKimlik, sifrele, sifreCoz, tahsilatOku, tahsilatKaydet, tahsilatOlustur, ozetler, imzaBelirteci, imzaDogru, taksitSecenekleri } from './veri.js';
 import { SAGLAYICILAR, saglayici } from './saglayici/index.js';
-import { odemeBaslat, tamiKart, donusIsle, paytrBildirim, iadeTalep, iadeKarar, yenidenSorgula, kuralDenetle, linkSms, linkGecerli, DURUM_AD, SMS_VARSAYILAN } from './tahsilat.js';
+import { odemeBaslat, tamiKart, bekleyenSorgula, donusIsle, paytrBildirim, iadeTalep, iadeKarar, yenidenSorgula, kuralDenetle, linkSms, linkGecerli, DURUM_AD, SMS_VARSAYILAN } from './tahsilat.js';
 import { odemeSayfasi, durumSayfasi } from './sayfa/odeme.js';
 import { slipSayfasi } from './sayfa/slip.js';
 import { girisSayfasi } from './sayfa/giris.js';
@@ -81,7 +81,7 @@ async function yonlendir(req, env, ctx) {
     return Response.redirect(u.origin + '/o/' + t.id + '/' + t.link.tok + (t.kanal === 'sanal' ? '?p=1' : ''), 303);
   }
   if (p === '/bildirim/paytr' && m === 'POST') return paytrBildirim(env, ctx, req);
-  if (p === '/api/o/durum' && m === 'POST') { const v = await govdeOku(req), t = await linkTahsilat(env, v.id, v.tok); return json({ durum: t ? t.durum : null }); }
+  if (p === '/api/o/durum' && m === 'POST') { const v = await govdeOku(req), t = await linkTahsilat(env, v.id, v.tok); if (t && t.durum === '3d') await bekleyenSorgula(env, ctx, req, t); return json({ durum: t ? t.durum : null }); }
   if ((r = p.match(/^\/slip\/([0-9a-z]{15})\/([a-f0-9]{32})$/)) && m === 'GET') {
     if (!(await imzaDogru(env, 'slip', r[1], r[2]))) return html('<h1>Belge bulunamadı</h1>', 404);
     const t = await tahsilatOku(env, r[1]); if (!t || !t.odeme) return html('<h1>Belge bulunamadı</h1>', 404);

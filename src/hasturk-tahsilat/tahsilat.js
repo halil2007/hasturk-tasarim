@@ -16,6 +16,13 @@ export async function secenekler(env, t) {
   return { pos: p, liste: taksitSecenekleri(p, Math.max(1, Math.min(12, +t.taksit_en_cok || 1)), t.tutar, t.vade, t.plan) };
 }
 
+// Bankaya giden alıcı bilgisi: müşterinin e-postası yoksa markanın (mağazanın) e-postası kullanılır; bazı POS'lar (Tami, iyzico) e-postayı zorunlu tutar
+async function odeyen(env, t) {
+  const m = { ...(t.musteri || {}) };
+  if (!m.eposta) { const M = await (await import('./veri.js')).marka(env, t.marka); if (M && M.eposta) m.eposta = M.eposta; }
+  return m;
+}
+
 // 1) Ödemeyi başlat: tarayıcıya banka formu (kart alanları tarayıcıda eklenip doğrudan bankaya gider) ya da Tami için sunucu adımı döner
 export async function odemeBaslat(env, req, t, { taksit, kartAilesi, kim }) {
   if (!linkGecerli(t)) return { hata: t.durum === 'odendi' ? 'Bu tahsilat zaten ödendi.' : 'Bu ödeme bağlantısı artık geçerli değil.' };
@@ -27,7 +34,7 @@ export async function odemeBaslat(env, req, t, { taksit, kartAilesi, kim }) {
   const d = { id: 'D' + n, islemNo, ds: rastgele(16), pos: s.pos.id, saglayici: S.kod, taksit: sec.n, oran: sec.oran, tutar: sec.toplam, t: new Date().toISOString(), durum: 'basladi', ip: istemciIp(req), kim };
   let hazir;
   try {
-    if (S.kartTarayicidan) hazir = await S.hazirla(a, { islemNo, tutar: sec.toplam, taksit: sec.n, donus: u.origin + '/donus/' + islemNo + '/' + d.ds, ip: d.ip, musteri: t.musteri, aciklama: t.aciklama, kartAilesi: temiz(kartAilesi, 20).toLowerCase() || null });
+    if (S.kartTarayicidan) hazir = await S.hazirla(a, { islemNo, tutar: sec.toplam, taksit: sec.n, donus: u.origin + '/donus/' + islemNo + '/' + d.ds, ip: d.ip, musteri: await odeyen(env, t), aciklama: t.aciklama, kartAilesi: temiz(kartAilesi, 20).toLowerCase() || null });
     else { const tok = rastgele(16); await env.TAHSILAT.put('kartadim:' + tok, JSON.stringify({ id: t.id, islemNo }), { expirationTtl: 600 }); hazir = { tip: 'sunucu', url: '/api/odeme/kart/' + tok }; }
   } catch (e) { return { hata: kartsiz(e.message, 200) }; }
   t.denemeler.push(d); t.durum = 'bekliyor'; t.son_deneme = d.id;
@@ -44,7 +51,7 @@ export async function tamiKart(env, req, tok, kart) {
   const no = String(kart.no || '').replace(/\D/g, ''), ay = String(kart.ay || '').padStart(2, '0'), yil = String(kart.yil || ''), cvv = String(kart.cvv || '').replace(/\D/g, '');
   if (!luhn(no) || !/^(0[1-9]|1[0-2])$/.test(ay) || !/^20\d\d$/.test(yil) || !/^\d{3,4}$/.test(cvv) || String(kart.ad || '').trim().length < 3) return { hata: 'Kart bilgilerini kontrol edin.' };
   const p = await posBul(env, d.pos), S = saglayici(d.saglayici); if (!S || !S.kartla) return { hata: 'Bu ödeme yöntemi kart adımını desteklemiyor.' };
-  let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo + (d.ds ? '/' + d.ds : ''), ip: istemciIp(req), musteri: t.musteri, aciklama: t.aciklama }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
+  let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo + (d.ds ? '/' + d.ds : ''), ip: istemciIp(req), musteri: await odeyen(env, t), aciklama: t.aciklama }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
   catch (e) { d.durum = 'red'; d.mesaj = kartsiz(e.message, 200); t.durum = 'basarisiz'; log(t, S.ad, 'Ödeme başlatılamadı', d.mesaj); await tahsilatKaydet(env, t); return { hata: d.mesaj }; }
   const h = rastgele(16); await env.TAHSILAT.put('3dsayfa:' + h, r.html, { expirationTtl: 600 });
   d.durum = '3d'; t.durum = '3d'; await tahsilatKaydet(env, t);
@@ -189,6 +196,20 @@ export async function yenidenSorgula(env, ctx, req, kul, t) {
   if (s.ok && tutarEsit(s.tutar, d.tutar) && !['odendi', 'iade', 'kismi_iade', 'iptal'].includes(t.durum)) { await sonucUygula(env, ctx, req, t, d, { durum: 'odendi', onay: s.onay, ref: s.ref, kart: s.kart, taksit: s.taksit, dogrulama: 'elle sorgu · ' + kul.ad }, 'Bankadan sorgu'); return { ok: true, mesaj: 'Ödeme bankada bulundu; tahsilat “Ödendi” yapıldı.' }; }
   log(t, kul.ad, 'Bankadan sorgulandı', s.ok ? 'Ödeme bulundu (' + tl(s.tutar) + ')' : s.mesaj || 'bulunamadı'); await tahsilatKaydet(env, t);
   return { ok: true, mesaj: s.ok ? 'Bankada onaylı ödeme var (' + tl(s.tutar) + ').' : 'Bankada onaylı ödeme yok: ' + (s.mesaj || '') };
+}
+
+// Müşteri bekleme ekranındayken (3D'den döndü, kesin sonuç gelmedi) bankaya kendimiz sorarız; bildirim gelmese de ödeme sonuçlanır.
+// En sık 12 sn'de bir; 15 dk içinde bankada onaylı ödeme çıkmazsa deneme başarısız sayılır (geç gelen onay bildirimi yine işlenir).
+export async function bekleyenSorgula(env, ctx, req, t) {
+  if (!t || t.durum !== '3d') return;
+  const d = t.denemeler.slice().reverse().find((x) => x.durum === '3d'); if (!d) return;
+  const S = saglayici(d.saglayici); if (!S || !S.sorgu) return;
+  const simdi = Date.now(); if (d.son_sorgu && simdi - Date.parse(d.son_sorgu) < 12000) return;
+  d.son_sorgu = new Date(simdi).toISOString(); await tahsilatKaydet(env, t);
+  let s; try { s = await S.sorgu(await posKimlik(env, await posBul(env, d.pos)), d.islemNo); } catch (e) { return; }
+  if (s && s.ok && tutarEsit(s.tutar, d.tutar)) return sonucUygula(env, ctx, req, t, d, { durum: 'odendi', onay: s.onay, ref: s.ref || d.islemNo, kart: s.kart, taksit: s.taksit, dogrulama: S.ad + ' durum sorgusu' }, S.ad + ' sorgusu');
+  if (s && s.ok) return sonucUygula(env, ctx, req, t, d, { durum: 'kontrol', mesaj: 'Bankadaki tutar farklı (' + tl(s.tutar) + ')' }, S.ad + ' sorgusu');
+  if (s && !s.ag && simdi - Date.parse(d.t) > 15 * 60000) return sonucUygula(env, ctx, req, t, d, { durum: 'red', mesaj: 'Bankadan onay gelmedi; kartınızdan çekim yapılmadı.' + (s.mesaj ? ' (' + kartsiz(s.mesaj, 80) + ')' : '') }, S.ad + ' sorgusu');
 }
 
 // Tahsilat oluşturma kurallarını uygular (kullanıcı özelinde POS, marka, taksit, limit)
