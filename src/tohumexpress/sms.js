@@ -1,5 +1,6 @@
 import { mesajAyar, doldur, degiskenler } from './mesaj.js';
 import { magazaAyar } from './magaza.js';
+import { girisDenemesi } from './canli.js';
 // NetGSM SMS entegrasyonu (REST v2: https://api.netgsm.com.tr/sms/rest/v2/send, Basic kimlik doğrulama).
 // Ayar KV'de "ayar:sms": { kullanici, sifre, baslik } — panelden girilir, şifre bir daha gösterilmez.
 // Sipariş SMS'leri: smsSiparisSec (kayıttan önce) + smsSiparisGonder (kayıttan sonra); başka modüller smsGonder(env, no, metin, tur) ile gönderir.
@@ -10,6 +11,7 @@ const HATA = {
   '40': 'SMS başlığı (gönderici adı) hesapta tanımlı değil.', '50': 'İYS kontrollü gönderimde alıcının izni yok.', '51': 'Hesapta İYS marka bilgisi yok.',
   '60': 'Yetersiz kredi.', '70': 'Hatalı parametre (numara ya da başlık).', '80': 'Gönderim sınırı aşıldı.', '85': 'Aynı numaraya kısa sürede aynı mesaj gönderilemez.', '100': 'NetGSM sistem hatası.', '101': 'NetGSM sistem hatası.',
 };
+const esit = (a, b) => { a = String(a ?? ''); b = String(b ?? ''); if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
 const temiz = (x) => String(x == null ? '' : x).replace(/[\u0000-\u001f<>]/g, '').trim();
 
 export const smsHazir = (a) => hazir(a || {});
@@ -55,9 +57,19 @@ export async function smsGonder(env, no, metin, tur = 'genel', a = null, iys = '
   return ok ? { ok, jobid: d.jobid } : { ok, hata };
 }
 
-export async function smsApi(req, env, p, j) {
+export async function smsApi(req, env, p, j, kim) {
   if (!p.startsWith('/sms/')) return null;
   const a = await smsAyar(env);
+  // Kayıtlı NetGSM şifresi yalnız yönetici panel oturumunda, panel şifresi yeniden girilince gösterilir (POS'taki gibi; API anahtarlarıyla alınamaz).
+  if (p === '/sms/goster' && req.method === 'POST') {
+    if (!(kim && kim.panel && kim.ana)) return j({ hata: 'Bu bilgiyi yalnız yönetici panelden görebilir.' }, 403);
+    if (!env.PANEL_SIFRE) return j({ hata: 'Panel şifresi tanımlı değil.' }, 503);
+    if ((await girisDenemesi(env, req, 'sor')).kilit) return j({ hata: 'Çok fazla hatalı deneme. 15 dakika sonra yeniden deneyin.' }, 429);
+    let v; try { v = await req.json(); } catch (e) { v = {}; }
+    if (!esit(String(v.sifre || ''), env.PANEL_SIFRE)) { await girisDenemesi(env, req, 'hata'); await new Promise((r) => setTimeout(r, 600)); return j({ hata: 'Panel şifresi hatalı.' }, 401); }
+    await girisDenemesi(env, req, 'basari');
+    return j({ data: { kullanici: a.kullanici || '', sifre: a.sifre || '', baslik: a.baslik || '' } });
+  }
   if (p === '/sms/ayar' && req.method === 'GET') return j({ data: disa(a) });
   if (p === '/sms/ayar' && req.method === 'PUT') {
     let v; try { v = await req.json(); } catch (e) { return j({ hata: 'biçim' }, 400); }
