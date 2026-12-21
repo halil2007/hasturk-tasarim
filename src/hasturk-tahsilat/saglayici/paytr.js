@@ -65,5 +65,5 @@ export default {
     try { const r = await formPost(API + '/odeme/api/bin-detail', { merchant_id: a.merchant_id, bin_number: bin, paytr_token: await hmacB64('SHA-256', a.merchant_key, bin + a.merchant_id + a.merchant_salt) }); const d = jsonOku(r.metin);
       return d && d.status === 'success' ? { banka: d.bank || d.bankName || null, aile: String(d.brand || '').toLowerCase() || null, tip: d.cardType || null, ticari: d.businessCard === '1' } : null; } catch (e) { return null; }
   },
-  async test(a) { const s = await durum(a, 'TEST' + Date.now()); return s.ag ? { ok: false, mesaj: s.mesaj } : /token|hash|merchant/i.test(String(s.mesaj)) ? { ok: false, mesaj: 'PayTR: ' + s.mesaj } : { ok: true, mesaj: 'PayTR bilgileri kabul etti.' }; },
+  async test(a) { const s = await durum(a, 'TEST' + Date.now()); return s.ag ? { ok: false, mesaj: s.mesaj } : /bulunamad/i.test(String(s.mesaj)) ? { ok: true, mesaj: 'PayTR bilgileri kabul etti (deneme sorgusu yanıtlandı).' } : /token|hash|merchant/i.test(String(s.mesaj)) ? { ok: false, mesaj: 'PayTR: ' + s.mesaj } : { ok: true, mesaj: 'PayTR bilgileri kabul etti.' }; },
 };

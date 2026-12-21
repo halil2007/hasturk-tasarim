@@ -115,9 +115,36 @@ async function musteriSayfa(env, req, id, tok, personel) {
   if (t.durum === 'link_iptal') return durumSayfasi({ t, M, tur: 'yok', mesaj: { baslik: 'Bağlantı iptal edildi', metin: 'Bu ödeme bağlantısı ' + M.ad + ' tarafından iptal edildi.' } });
   if (!linkGecerli(t)) return durumSayfasi({ t, M, tur: 'yok', mesaj: { baslik: 'Bağlantının süresi doldu', metin: 'Yeni bir ödeme bağlantısı için ' + M.ad + ' yetkilisiyle görüşün.' } });
   const P = await posBul(env, t.pos); if (!P || !posHazir(P)) return durumSayfasi({ t, M, tur: 'yok', mesaj: { baslik: 'Ödeme şu an alınamıyor', metin: 'Ödeme altyapısında geçici bir bakım var. Lütfen daha sonra tekrar deneyin.' } });
-  const S = saglayici(P.saglayici), sec = taksitSecenekleri(P, Math.max(1, +t.taksit_en_cok || 1), t.tutar, t.vade);
+  const S = saglayici(P.saglayici), sec = taksitSecenekleri(P, Math.max(1, +t.taksit_en_cok || 1), t.tutar, t.vade, t.plan);
   const son = t.denemeler[t.denemeler.length - 1], hm = t.durum === 'basarisiz' && son && son.sonuc ? son.sonuc.mesaj + ' Kartınızdan çekim yapılmadı; bilgileri kontrol edip tekrar deneyebilirsiniz.' : '';
   return odemeSayfasi({ t: { ...t, personel }, M, P, S, secenekler: sec, hataMesaji: hm, personel: personel && t.kanal === 'sanal', bot: await botSiteAnahtari(env, 'odeme') });
+}
+
+// Tahsilat formundaki taksit planı: tek çekim, peşin fiyatına taksit, vade farklı taksit (oran personelden) ya da taksite özel fiyat
+const PLAN_AD = { pesin: 'Peşin fiyatına taksit', vade: 'Vade farklı taksit', ozel: 'Taksite özel fiyat' };
+function planYazi(plan) {
+  if (!plan) return 'Tek çekim';
+  return PLAN_AD[plan.tur] + ': ' + (plan.tek === false ? '' : 'tek çekim, ') + plan.secenekler.map((x) => x.n + ' taksit ' + tl(x.toplam)).join(', ');
+}
+function planOku(v, tutar, P, kul) {
+  const tur = PLAN_AD[v.plan_tur] ? v.plan_tur : 'tek';
+  if (tur === 'tek') return { plan: null, enCok: 1, vade: null, enYuksek: tutar };
+  const izin = enCokTaksit(kul); if (izin < 2) return { hata: 'Taksit yetkiniz yok; yalnız tek çekim yapabilirsiniz.' };
+  const posL = P.taksit && P.taksit.acik && (P.taksit.secenekler || []).length ? P.taksit.secenekler.map((x) => +x.n) : null;
+  const S = [];
+  for (const x of (Array.isArray(v.plan) ? v.plan : []).slice(0, 12)) {
+    const n = parseInt(x && x.n, 10); if (!(n >= 2 && n <= 12) || S.some((z) => z.n === n)) continue;
+    if (n > izin) return { hata: 'Taksit yetkiniz en çok ' + izin + ' taksit.' };
+    if (posL && !posL.includes(n)) return { hata: n + ' taksit bu POS hesabında kapalı.' };
+    let oran = 0, toplam = tutar;
+    if (tur === 'vade') { oran = Math.round(Math.max(0, Math.min(60, +String(x.oran ?? '').replace(',', '.') || 0)) * 100) / 100; toplam = Math.round(tutar * (1 + oran / 100) * 100) / 100; }
+    else if (tur === 'ozel') { toplam = tutarOku(x.toplam); if (!(toplam >= 1) || toplam > tutar * 3) return { hata: n + ' taksit için müşterinin ödeyeceği toplam tutarı yazın.' }; oran = Math.round((toplam / tutar - 1) * 10000) / 100; }
+    S.push({ n, oran, toplam });
+  }
+  if (!S.length) return { hata: 'En az bir taksit sayısı seçin.' };
+  S.sort((a, b) => a.n - b.n);
+  const tek = !(v.plan_tek === false || v.plan_tek === '0');
+  return { plan: { tur, tek, secenekler: S }, enCok: S[S.length - 1].n, vade: tur === 'pesin' ? 'firma' : 'musteri', enYuksek: Math.max(tek ? tutar : 0, ...S.map((x) => x.toplam)) };
 }
 
 // İki adımlı doğrulama: kullanıcıya özel zorunluluk ya da Ayarlar'daki 'herkes için zorunlu' seçeneği
@@ -200,15 +227,16 @@ async function panelApi(env, ctx, req, s, p, u) {
     const P = await posBul(env, String(v.pos || '')); if (!P || !posHazir(P)) return hata('Seçilen POS kullanılamıyor.');
     const M = await marka(env, String(v.marka || '')); if (!M || M.aktif === false) return hata('Marka seçin.');
     if (!(P.markalar || ['*']).includes('*') && !(P.markalar || []).includes(M.kod)) return hata('Bu POS ' + M.ad + ' için tanımlı değil.');
-    const enCok = Math.max(1, Math.min(12, parseInt(v.taksit_en_cok, 10) || 1)), vade = enCok > 1 ? (v.vade === 'firma' ? 'firma' : 'musteri') : null;
+    const PL = planOku(v, tutar, P, kul); if (PL.hata) return hata(PL.hata);
+    const enCok = PL.enCok, vade = PL.vade;
     const musteri = { ad: temiz(v.ad, 80), tel: telNo(v.tel), eposta: epostaMi(v.eposta) ? String(v.eposta).trim().toLowerCase() : '' };
     if (musteri.ad.length < 3) return hata('Müşterinin adını ya da firma unvanını yazın.');
     if (v.tel && !musteri.tel) return hata('Cep telefonunu 5XX XXX XX XX biçiminde yazın.');
-    const kural = await kuralDenetle(env, kul, { pos: P.id, marka: M.kod, taksit_en_cok: enCok, tutar }); if (kural) return hata(kural, 403);
+    const kural = await kuralDenetle(env, kul, { pos: P.id, marka: M.kod, taksit_en_cok: enCok, tutar: PL.enYuksek }); if (kural) return hata(kural, 403);
     const sure = Math.max(1, Math.min(24 * 30, parseInt(v.sure_saat, 10) || (await ayar(env)).link_sure_saat || 72));
-    const t = await tahsilatOlustur(env, { kanal, tutar, marka: M.kod, pos: P.id, taksit_en_cok: enCok, vade, musteri, aciklama: temiz(v.aciklama, 200), referans: temiz(v.referans, 60),
+    const t = await tahsilatOlustur(env, { kanal, tutar, marka: M.kod, pos: P.id, taksit_en_cok: enCok, vade, plan: PL.plan, musteri, aciklama: temiz(v.aciklama, 200), referans: temiz(v.referans, 60),
       olusturan: { id: kul.id, ad: kul.ad }, link: { tok: rastgele(16), son: new Date(Date.now() + (kanal === 'sanal' ? 2 : sure) * 3600e3).toISOString() } });
-    t.gecmis.push({ t: t.t, kim: kul.ad, olay: kanal === 'sanal' ? 'Sanal POS tahsilatı açıldı' : 'Ödeme linki oluşturuldu', detay: tl(tutar) + ' · ' + P.ad + (enCok > 1 ? ' · en çok ' + enCok + ' taksit · ' + (vade === 'firma' ? 'peşin fiyatına' : 'vade farkı müşteriye') : ' · tek çekim') });
+    t.gecmis.push({ t: t.t, kim: kul.ad, olay: kanal === 'sanal' ? 'Sanal POS tahsilatı açıldı' : 'Ödeme linki oluşturuldu', detay: tl(tutar) + ' · ' + P.ad + ' · ' + planYazi(PL.plan) });
     let sms = null; if (kanal === 'link' && v.sms && musteri.tel) { sms = await linkSms(env, req, t, M); t.gecmis.push({ t: new Date().toISOString(), kim: kul.ad, olay: sms.ok ? 'Link SMS ile gönderildi' : 'Link SMS’i gönderilemedi', detay: sms.ok ? musteri.tel.replace(/(\d{3})\d{4}(\d{3})/, '$1****$2') : sms.hata }); }
     await tahsilatKaydet(env, t);
     await denetim(env, req, kul, kanal === 'sanal' ? 'sanal_pos' : 'link_olustur', { tahsilat: t.id, no: t.no, tutar, pos: P.id, marka: M.kod });

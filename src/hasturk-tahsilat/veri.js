@@ -59,7 +59,12 @@ export function posDisa(p) {
 }
 // Taksit seçenekleri (1 = tek çekim her zaman). vade: 'musteri' → vade farkı tutara eklenir; 'firma' → müşteri anaparayı öder.
 // vade: tahsilatta personelin seçtiği ('musteri' vade farkı müşteriye, 'firma' peşin fiyatına); yoksa POS ayarı
-export function taksitSecenekleri(p, enCok, anapara, vade) {
+export function taksitSecenekleri(p, enCok, anapara, vade, plan) {
+  // Tahsilata özel plan (personelin formda belirlediği): taksit sayıları ve her birinin müşteri tutarı kayıtta sabittir
+  if (plan && Array.isArray(plan.secenekler) && plan.secenekler.length) {
+    const L = (plan.tek === false ? [] : [{ n: 1, oran: 0, toplam: anapara }]).concat(plan.secenekler.filter((x) => +x.n >= 2 && +x.n <= 12).map((x) => ({ n: +x.n, oran: +x.oran || 0, toplam: +x.toplam })));
+    return L.map((x) => ({ ...x, aylik: Math.round((x.toplam / x.n) * 100) / 100 }));
+  }
   const t = { ...(p.taksit || {}), ...(vade === 'firma' || vade === 'musteri' ? { vade } : {}) }, L = [{ n: 1, oran: 0 }];
   if (t.acik) for (const x of t.secenekler || []) if (+x.n >= 2 && +x.n <= 12 && +x.n <= enCok) L.push({ n: +x.n, oran: Math.max(0, +x.oran || 0) });
   return L.sort((a, b) => a.n - b.n).map((x) => { const toplam = t.vade === 'firma' || x.n === 1 ? anapara : Math.round(anapara * (1 + x.oran / 100) * 100) / 100; return { n: x.n, oran: x.oran, toplam, aylik: Math.round((toplam / x.n) * 100) / 100 }; });
