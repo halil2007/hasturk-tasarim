@@ -133,13 +133,14 @@ function planOku(v, tutar, P, kul) {
   const tur = PLAN_AD[v.plan_tur] ? v.plan_tur : 'tek';
   if (tur === 'tek') return { plan: null, enCok: 1, vade: null, enYuksek: tutar };
   const izin = enCokTaksit(kul); if (izin < 2) return { hata: 'Taksit yetkiniz yok; yalnız tek çekim yapabilirsiniz.' };
-  const posL = P.taksit && P.taksit.acik && (P.taksit.secenekler || []).length ? P.taksit.secenekler.map((x) => +x.n) : null;
+  const posL = P.taksit && P.taksit.acik ? (P.taksit.secenekler || []).map((x) => +x.n).filter((n) => n >= 2) : [];
+  if (!posL.length) return { hata: "Bu POS hesabında taksit yok; yalnız tek çekim yapılabilir." };
   const S = [], posO = {};
   for (const x of (P.taksit && P.taksit.acik ? P.taksit.secenekler || [] : [])) if (+x.n >= 2) posO[+x.n] = +x.oran || 0;
   for (const x of (Array.isArray(v.plan) ? v.plan : []).slice(0, 12)) {
     const n = parseInt(x && x.n, 10); if (!(n >= 2 && n <= 12) || S.some((z) => z.n === n)) continue;
     if (n > izin) return { hata: 'Taksit yetkiniz en çok ' + izin + ' taksit.' };
-    if (posL && !posL.includes(n)) return { hata: n + ' taksit bu POS hesabında kapalı.' };
+    if (!posL.includes(n)) return { hata: n + ' taksit bu POS hesabında kapalı.' };
     let oran = 0, toplam = tutar;
     if (tur === 'vade') {
       // Varsayılan: POS hesabındaki banka/kuruluş oranı. Personel yalnız artırabilir, düşüremez.

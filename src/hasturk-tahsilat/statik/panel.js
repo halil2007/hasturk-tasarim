@@ -182,7 +182,7 @@
       taksitDoldur();
     }
     function secPos() { return BEN.poslar.find(function (x) { return x.id === $('#ps').value; }); }
-    function izinliTaksit(p) { var L = p && p.taksit && p.taksit.length ? p.taksit : [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; return L.filter(function (n) { return n >= 2 && n <= enCok; }); }
+    function izinliTaksit(p) { var L = p && p.taksit ? p.taksit : []; return L.filter(function (n) { return n >= 2 && n <= enCok; }); }
     function sayiOku(x) { return +String(x || '').replace(/\s|TL/gi, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') || 0; }
     function taksitDoldur() {
       var p = secPos(), L = izinliTaksit(p), var_ = L.length > 0, onceki = {}, ayniPos = !!p && f.dataset.pos === p.id; f.dataset.pos = p ? p.id : '';
