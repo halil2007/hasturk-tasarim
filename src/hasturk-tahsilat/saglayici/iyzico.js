@@ -120,7 +120,12 @@ export default {
   },
   async bin(a, bin) {
     try { const d = await cagir(a, '/payment/bin/check', { locale: 'tr', conversationId: 'bin' + Date.now(), binNumber: String(bin) });
-      return d.status === 'success' ? { banka: d.bankName || null, aile: String(d.cardFamily || '').toLowerCase() || null, tip: d.cardType || null, ticari: +d.commercial === 1 } : null; } catch (e) { return null; }
+      if (d.status !== 'success') return null;
+      const b = { banka: d.bankName || null, aile: String(d.cardFamily || '').toLowerCase() || null, tip: d.cardType || null, ticari: +d.commercial === 1 };
+      // Bu kartla yapılabilecek taksitler (iyzico taksit sorgusu, BIN ile). Alınamazsa bilinmiyor sayılır.
+      try { const t = await cagir(a, '/payment/iyzipos/installment', { locale: 'tr', conversationId: 'bint' + Date.now(), binNumber: String(bin), price: '100.0' });
+        if (t.status === 'success' && Array.isArray(t.installmentDetails)) { const L = new Set(); for (const x of t.installmentDetails) for (const p of x.installmentPrices || []) if (+p.installmentNumber >= 1) L.add(+p.installmentNumber); if (L.size) b.taksitler = [...L].sort((x, y) => x - y); } } catch (e) { /* bilinmiyor */ }
+      return b; } catch (e) { return null; }
   },
   oranlar,
   async test(a) {

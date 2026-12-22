@@ -56,7 +56,11 @@ async function yonlendir(req, env, ctx) {
     if (!t || bin.length < 6) return json({});
     const P = await posBul(env, t.pos), S = P && saglayici(P.saglayici);
     const b = S && S.bin ? await S.bin(await posKimlik(env, P), bin).catch(() => null) : null;
-    return json(b ? { banka: b.banka || null, program: b.aile ? b.aile.charAt(0).toUpperCase() + b.aile.slice(1) : null, tip: /credit|kredi/i.test(b.tip || '') ? 'Kredi kartı' : /debit|banka/i.test(b.tip || '') ? 'Banka kartı' : null, aile: b.aile || null } : {});
+    if (!b) return json({});
+    const tip = String(b.tip || ''), kredi = /credit|kredi/i.test(tip), onOdemeli = /prepaid|ön ödemeli|on odemeli/i.test(tip), banka = !kredi && /debit|banka/i.test(tip);
+    // Taksit yapılamayan kart (banka kartı, ön ödemeli) ya da sağlayıcının bu kart için bildirdiği taksitler; bilinmiyorsa null (hepsi gösterilir)
+    const taksit = Array.isArray(b.taksitler) && b.taksitler.length ? b.taksitler.filter((n) => n >= 2) : (banka || onOdemeli) && !kredi ? [] : null;
+    return json({ banka: b.banka || null, program: b.aile ? b.aile.charAt(0).toUpperCase() + b.aile.slice(1) : null, tip: kredi ? 'Kredi kartı' : onOdemeli ? 'Ön ödemeli kart' : banka ? 'Banka kartı' : null, aile: b.aile || null, taksit });
   }
   if (p === '/api/o/baslat' && m === 'POST') {
     if (await hizSiniri(env, req, 'baslat', 12)) return hata('Çok fazla deneme. Bir dakika sonra tekrar deneyin.', 429);

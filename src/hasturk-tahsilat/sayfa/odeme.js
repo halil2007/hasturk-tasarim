@@ -19,7 +19,7 @@ const CSS = `
 .ks{position:relative}.ks .gi{padding-right:70px;letter-spacing:.06em}.ks .sk{position:absolute;right:12px;top:50%;transform:translateY(-50%)}.ks .sk[hidden]{display:none}.ks .sk b{height:26px;min-width:44px;font-size:12px}.ks .sk .mc{width:44px}.ks .sk .mc i{width:16px;height:16px;top:4px}.ks .sk .mc i:first-child{left:7px}.ks .sk .mc i:last-child{left:17px}.sm .ax{color:#2e77bc}
 .ik{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bin{min-height:20px;margin:-6px 0 12px;font-size:12.5px;color:var(--ikinci)}
-.ts{border:0;margin:6px 0 16px;padding:0}.ts legend{font-size:13px;font-weight:600;margin:0 0 8px;padding:0;color:#2b343c}
+.ts{border:0;margin:6px 0 16px;padding:0}.tsn{margin:2px 0 14px;font-size:13px;color:var(--ikinci)}.tsn:empty{display:none}.ts legend{font-size:13px;font-weight:600;margin:0 0 8px;padding:0;color:#2b343c}
 .tl{display:grid;gap:8px}.to{display:flex;align-items:center;gap:12px;border:1.5px solid #d3d9df;border-radius:11px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
 .to:hover{border-color:#b8c1ca}.to input{accent-color:var(--ana);width:18px;height:18px;margin:0;flex:none}.to .tn{font-weight:650}.to .td{margin-left:auto;text-align:right;font-size:13px;color:var(--ikinci);line-height:1.35}.to .td b{display:block;color:var(--yazi);font-size:14.5px}
 .to:has(input:checked){border-color:var(--ana);background:var(--ana-k)}
@@ -53,7 +53,7 @@ ${t.aciklama ? `<p class="aln">${esc(t.aciklama)}</p>` : ''}
 
 export function odemeSayfasi({ t, M, P, S, secenekler, hataMesaji, personel, bot = '' }) {
   const n = nonce();
-  const ts = secenekler.length > 1 ? `<fieldset class="ts"><legend>Taksit seçimi</legend><div class="tl">${secenekler.map((x, i) => `<label class="to"><input type="radio" name="taksit" value="${x.n}"${i === 0 ? ' checked' : ''}><span class="tn">${x.n === 1 ? 'Tek çekim' : x.n + ' taksit'}</span><span class="td">${x.n === 1 ? `<b>${esc(tl(x.toplam))}</b>` : `<b>${esc(x.n + ' × ' + tl(x.aylik))}</b>Toplam ${esc(tl(x.toplam))}`}</span></label>`).join('')}</div></fieldset>` : '';
+  const ts = secenekler.length > 1 ? `${S.kartHarici ? '' : '<p class="tsn" id="tsn" aria-live="polite"></p>'}<fieldset class="ts" id="ts"><legend>Taksit seçimi</legend><div class="tl">${secenekler.map((x, i) => `<label class="to"><input type="radio" name="taksit" value="${x.n}"${i === 0 ? ' checked' : ''}><span class="tn">${x.n === 1 ? 'Tek çekim' : x.n + ' taksit'}</span><span class="td">${x.n === 1 ? `<b>${esc(tl(x.toplam))}</b>` : `<b>${esc(x.n + ' × ' + tl(x.aylik))}</b>Toplam ${esc(tl(x.toplam))}`}</span></label>`).join('')}</div></fieldset>` : '';
   const govde = `<main class="ana">${ozet(t, M, P)}
 <section class="kt fm" aria-labelledby="fh"><h2 id="fh">Kart bilgileri</h2><p class="ac">Kredi kartı, banka kartı ve ön ödemeli kartlarla ödeyebilirsiniz.</p>
 ${personel ? '<div class="pr">Personel ekranı: kart bilgilerini müşterinin onayıyla girin. Bilgiler kaydedilmez.</div>' : ''}
@@ -104,12 +104,29 @@ function istemci(V) {
   var secili = function () { var r = document.querySelector('input[name=taksit]:checked'); return r ? +r.value : 1; };
   var guncelle = function () { var s = V.sec.filter(function (x) { return x.n === secili(); })[0] || V.sec[0]; $('odeT').textContent = tl(s.toplam) + ' öde'; };
   document.querySelectorAll('input[name=taksit]').forEach(function (r) { r.addEventListener('change', guncelle); });
+  // Taksitler kart numarası girilip kart tanınınca açılır; kart taksit yapmıyorsa yalnız tek çekim kalır
+  var tekVar = V.sec.some(function (x) { return x.n === 1; }), cokVar = V.sec.length > 1;
+  var taksitGoster = function (izin, bilinen) {
+    if (!cokVar || V.harici) return;
+    var gorunen = 0;
+    document.querySelectorAll('input[name=taksit]').forEach(function (r) {
+      var n = +r.value, ac = n === 1 || (bilinen && (izin === null || izin.indexOf(n) >= 0)) || (!tekVar && !bilinen);
+      r.closest('label').hidden = !ac; r.disabled = !ac; if (ac) gorunen++; if (!ac && r.checked) r.checked = false;
+    });
+    if (!document.querySelector('input[name=taksit]:checked')) { var ilk = document.querySelector('input[name=taksit]:not([disabled])'); if (ilk) ilk.checked = true; }
+    $('ts').hidden = gorunen < 2;
+    var yok = bilinen && izin !== null && !izin.some(function (n) { return V.sec.some(function (x) { return x.n === n; }); });
+    $('tsn').textContent = !bilinen ? (tekVar ? 'Taksit seçenekleri kart numaranızı yazınca görünür.' : '') : yok ? (tekVar ? 'Bu kartla taksit yapılamıyor; ödeme tek çekim alınır.' : 'Bu kartla taksit yapılamıyor. Taksitli ödeme için kredi kartı kullanın.') : '';
+    $('ode').disabled = bilinen && !document.querySelector('input[name=taksit]:checked');
+    guncelle();
+  };
+  taksitGoster(null, false);
   if (!V.harici) {
   $('kno').addEventListener('input', function (e) {
     var d = e.target.value.replace(/\D/g, '').slice(0, 19); e.target.value = d.replace(/(\d{4})(?=\d)/g, '$1 '); e.target.classList.remove('hata');
     var s = sema(d), sk = $('sk'); sk.hidden = !s; sk.innerHTML = LOGO[s] || ''; sk.setAttribute('aria-label', s);
-    if (d.length >= 8 && d.slice(0, 8) !== sonBin) { sonBin = d.slice(0, 8); fetch('/api/o/bin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: V.id, tok: V.tok, bin: sonBin }) }).then(function (r) { return r.json(); }).then(function (x) { aile = x.aile || null; $('bin').textContent = [x.banka, x.program, x.tip].filter(Boolean).join(' · '); }).catch(function () {}); }
-    if (d.length < 8) { $('bin').textContent = ''; sonBin = ''; aile = null; }
+    if (d.length >= 8 && d.slice(0, 8) !== sonBin) { sonBin = d.slice(0, 8); var istenen = sonBin; fetch('/api/o/bin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: V.id, tok: V.tok, bin: sonBin }) }).then(function (r) { return r.json(); }).then(function (x) { if (istenen !== sonBin) return; aile = x.aile || null; $('bin').textContent = [x.banka, x.program, x.tip].filter(Boolean).join(' · '); taksitGoster(Array.isArray(x.taksit) ? x.taksit : null, true); }).catch(function () { taksitGoster(null, true); }); }
+    if (d.length < 8 && sonBin) { $('bin').textContent = ''; sonBin = ''; aile = null; taksitGoster(null, false); }
   });
   $('ksk').addEventListener('input', function (e) { var d = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; e.target.classList.remove('hata'); });
   $('kcv').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.classList.remove('hata'); });
