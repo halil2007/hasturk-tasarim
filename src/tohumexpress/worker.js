@@ -298,7 +298,10 @@ export default {
   },
   // Zamanlanmış görev (her gün 09.05 TSİ): ekim zamanı hatırlatmaları
   async scheduled(ev, env, ctx) {
-    if (ev.cron === '*/5 * * * *') { if (env.SIPARIS) await epostaYenidenDene(env); return; } // yalnız e-posta sırası: başka bağlantı açılmadan, sırayla gönderilir
+    if (ev.cron === '*/5 * * * *') { // e-posta sırası önce (başka bağlantı açılmadan, sırayla gönderilir); sonra canlı bitki turu (TSİ 06/12/21'de başlar, 5 dk'da bir ilerler)
+      if (env.SIPARIS) { await epostaYenidenDene(env); ctx.waitUntil(otoAyar(env).then((a) => (a.bitkim_takip === false ? null : bitkimTakip(env, { ayar: a, BASE, ...(ozetAcik(a) ? { bildir: () => 0 } : {}) }))).catch(() => 0)); }
+      return;
+    }
     if (env.SIPARIS) await urunAyar(env).catch(() => 0);
     if (ev.cron === '12 * * * *') ctx.waitUntil(kurZamanla(env, BASE).catch(() => 0));
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(dijitalStokKoru(env, BASE).catch(() => 0)); // dijital dosya/bağlantı ürünü stokta yok görünmesin
@@ -306,7 +309,7 @@ export default {
     const sus = (a) => (ozetAcik(a) ? { bildir: () => 0 } : {});
     if (ev.cron === '12 * * * *') ctx.waitUntil((env.SIPARIS ? otoAyar(env).catch(() => ({})) : Promise.resolve({})).then((a) => fideEsitle(env, BASE, sus(a))).catch(() => 0)); // fide fiyat/stok: Perlit Market ile eşitle (saatte 6 ürün, günde bir tur)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.serinova_takip === false ? null : serinovaTakip(env, { ayar: a, BASE, ...sus(a) }))).catch(() => 0)); // Serinova: günlük stok/ürün takibi; stok otomatik eşitlenir (serinova_otomatik)
-    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.bitkim_takip === false ? null : bitkimTakip(env, { ayar: a, BASE, ...sus(a) }).catch(() => 0).then(() => bitkimEsikKapat(env, BASE, a)))).catch(() => 0));
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.bitkim_takip === false ? null : bitkimEsikKapat(env, BASE, a))).catch(() => 0)); // canlı bitki: saatlik eşik kapatma (tur 5 dakikalık zamanlayıcıda)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => tedarikOzet(env, { ayar: a })).catch(() => 0)); // her gün bir kez (TSİ saat ayarı) tedarikçi özeti // Canlı bitki tedarikçisi: günlük fiyat/stok takibi; fiyat (×1,20) ve stok otomatik eşitlenir, rapor e-postası
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;

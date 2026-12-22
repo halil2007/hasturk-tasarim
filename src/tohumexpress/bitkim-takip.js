@@ -1,5 +1,5 @@
 // Canlı bitki tedarikçi takibi (kullanıcı isteği, 17 Aralık 2026; otomatik güncelleme aynı gün eklendi):
-// Bitkiler kategorisindeki (canlı ve yapay) ürünlerin tedarikçi sayfalarını (bitkim.com, ikas mağazası) günde bir tur okur ve
+// Bitkiler kategorisindeki (canlı ve yapay) ürünlerin tedarikçi sayfalarını (bitkim.com, ikas mağazası) günde üç tur (TSİ 06, 12, 21) okur ve
 // bir önceki turla karşılaştırır:
 //   - Fiyatı değişenler (tedarikçinin müşteriye satış fiyatı; indirimli fiyat ve sepette oran kampanyası dahil) ve bizim fiyatın hedefe (× 1,25) uymadığı seçenekler
 //   - Satışa kapananlar (stoğu biten, sayfası ya da seçeneği kalkan) ve yeniden açılanlar
@@ -11,7 +11,8 @@
 // Fark varsa bildirim adresine "bitkim_degisim" e-postası gider (uygulananlar dahil); son rapor KV'de (RAPOR).
 // Eşleşme: katalog kaydındaki `kaynak` (sayfa adresi) ve seçenek stok kodu (BK + tedarikçi seçenek kimliğinin ilk 10 hanesi).
 // Stok ve fiyat sayfadaki ikas ürün verisinden (pageSpecificData) okunur; sepete dokunulmaz. robots.txt'te yasak yollar okunmaz.
-// Saatlik zamanlayıcıda her seferinde en fazla ISTEK sayfa (aralarında ~1,2 sn); ~330 sayfalık tur ~9 saatte biter.
+// Tur saatleri (kullanıcı isteği, 22 Aralık 2026): günde üç tur, TSİ 06.00, 12.00 ve 21.00'de başlar (SLOTLAR, UTC saat).
+// 5 dakikalık zamanlayıcıda her seferinde en fazla ISTEK sayfa (aralarında ~1,2 sn); ~330 sayfalık tur ~45 dakikada biter.
 // Güvenlik: turda önceki turun %80'inden az seçenek okunursa "kalkan" listesi raporlanmaz (site geçici olarak açılmamış olabilir).
 import { katalogOku, katalogYaz } from './katalog-api.js';
 import { depoSayim, depolarOku } from './depo.js';
@@ -19,10 +20,17 @@ import { epostaOlay } from './eposta.js';
 
 const SITE = 'https://bitkim.com';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'Accept-Language': 'tr-TR,tr' };
-export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, TUR_ARA = 20 * 36e5, KAR = 1.25, ESIK = 5;
+export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, KAR = 1.25, ESIK = 5;
+export const SLOTLAR = [3, 9, 18];
+// Şu andan önceki son tur başlangıç saati (ms)
+export function sonSlot(simdi) {
+  const g = new Date(simdi); g.setUTCMinutes(0, 0, 0);
+  for (let i = 0; i < 48; i++) { if (SLOTLAR.includes(g.getUTCHours()) && +g <= simdi) return +g; g.setUTCHours(g.getUTCHours() - 1); }
+  return 0;
+}
 // Fiyat (kullanıcı isteği, 17 Aralık 2026): tedarikçinin müşteriye sattığı son fiyat (indirimli fiyat ve sepette uygulanan oran kampanyası dahil) × KAR.
 // Stok eşiği (kullanıcı isteği, 17 Aralık 2026; 7 → 5 aynı gün): tedarikçi stoğu ya da bizdeki stok ESIK'in (ayar bitkim_esik) altındaysa seçenek satışa kapatılır (stok 0); tedarikçide eşik ve üzerine çıkınca tur sonunda yeniden açılır.
-// Kampanyanın bitişine KAMPANYA_PAY'dan az kaldıysa kampanya düşülmez: tur ~9 saat sürer; kampanya bitince bir an bile tedarikçi fiyatının altında satılmasın.
+// Kampanyanın bitişine KAMPANYA_PAY'dan az kaldıysa kampanya düşülmez: tur ~1 saat sürer; kampanya bitince bir an bile tedarikçi fiyatının altında satılmasın.
 const KAMPANYA_PAY = 24 * 36e5;
 const esikAl = (a) => { const n = parseInt(a && a.bitkim_esik, 10); return Number.isFinite(n) && n >= 0 ? n : ESIK; };
 
@@ -130,7 +138,7 @@ export async function bitkimTakip(env, opt = {}) {
     if (r.ok) return r.text(); if (r.status === 404 || r.status === 410) return ''; if (r.status === 429 && d < 2) { await uyu((ara || 1) * 6 * (d + 1)); continue; } throw new Error(y + ' ' + r.status); } };
   let D = (await env.SIPARIS.get(DURUM, { type: 'json' })) || {};
   if (!D.yollar || D.i >= D.yollar.length) {
-    if (D.bitis && simdi - D.bitis < TUR_ARA && !opt.zorla) return null; // bugünün turu bitti
+    if (D.bitis && (D.basla || D.bitis) >= sonSlot(simdi) && !opt.zorla) return null; // bu saatin turu yapıldı; sıradaki tur saatini bekle
     const biz = bizdekiler(await katalogOku(env)), y = [...new Set(Object.values(biz).map((b) => b.u))];
     if (!y.length) { await env.SIPARIS.put(DURUM, JSON.stringify({ ...D, bitis: simdi, yok: true })); return null; } // tedarikçi ürünü olmayan site
     let harita = []; try { harita = haritaYollari(await al('/products.xml')); } catch (e) { harita = D.sonHarita || []; }
@@ -154,7 +162,7 @@ export async function bitkimTakip(env, opt = {}) {
     await env.SIPARIS.put(RAPOR, JSON.stringify(rapor));
     const var_ = k.fiyat.length || k.kapanan.length || k.acilan.length || k.yeni.length || k.celiski.length || k.hedef.length || u.fiyat.length || u.stok.length || u.onay.length;
     if (var_ && a.bitkim_takip !== false) await (opt.bildir || ((v) => epostaOlay(env, 'bitkim_degisim', v)))(rapor);
-    D = { bitis: simdi, gorulen: D.gorulen, sonHarita: D.harita && D.harita.length ? D.harita : D.oncekiHarita };
+    D = { bitis: simdi, basla: D.basla, gorulen: D.gorulen, sonHarita: D.harita && D.harita.length ? D.harita : D.oncekiHarita };
   }
   await env.SIPARIS.put(DURUM, JSON.stringify(D));
   return D;
