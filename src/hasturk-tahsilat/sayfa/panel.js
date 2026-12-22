@@ -1,5 +1,7 @@
 // Personel paneli kabuğu. Uygulama betiği /panel.js (statik); oturuma bağlı CSRF anahtarı meta etiketinde.
 import { html, csp, nonce, esc } from '../yardimci.js';
+import { STATIK } from '../statik.gen.js';
+const SURUM = (() => { const b = (STATIK['/panel.js'] || {}).b || ''; let x = 5381; for (let i = 0; i < b.length; i++) x = (x * 33 + b.charCodeAt(i)) >>> 0; return x.toString(36); })(); // panel.js değişince adresi de değişir; telefon eski dosyayı önbellekten açmaz
 
 const CSS = `:root{--ana:#1d6b34;--ana-k:#e8f3ec;--ana-o:#155027;--kir:#b3261e;--yazi:#141a1f;--ik:#56606b;--sol:#8a949e;--ci:#e4e8ec;--zem:#f6f8f7;--kart:#fff;--yes:#137a3e;--yes-k:#e9f6ee;--krm:#b42318;--krm-k:#fdeceb;--sar:#a15c00;--sar-k:#fff5e6;--mav:#175cd3;--mav-k:#eaf1fd;--r:12px}
 *{box-sizing:border-box}body{margin:0;background:var(--zem);color:var(--yazi);font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum" 1}button,input,select,textarea{font:inherit;color:inherit}a{color:var(--ana-o)}
@@ -86,5 +88,5 @@ export function panelSayfasi(csrf) {
   const n = nonce();
   return html(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="csrf" content="${esc(csrf)}"><title>HasTürk Tahsilat</title><link rel="icon" type="image/png" href="/ikon/hasturk-64.png"><link rel="apple-touch-icon" href="/ikon/hasturk-180.png"><style>${CSS}</style></head>
 <body><div class="uyg"><aside class="yan" id="yan"></aside><div class="ana2"><header class="ust" id="ust"></header><main class="ic" id="ic"><div class="bos">Yükleniyor…</div></main></div></div><div class="bil" id="bil" aria-live="polite"></div><div id="modal"></div>
-<script src="/panel.js" nonce="${n}"></script></body></html>`, 200, { 'Content-Security-Policy': csp(n, [], true) });
+<script src="/panel.js?v=${SURUM}" nonce="${n}"></script></body></html>`, 200, { 'Content-Security-Policy': csp(n, [], true) });
 }
