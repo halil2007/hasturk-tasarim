@@ -165,7 +165,7 @@
       '<div class="al"><span>Çekim şekli</span><div class="cs" id="cs">' +
         '<label><input type="radio" name="vade" value="tek" checked><b>Tek çekim</b><small>Tutarın tamamı tek seferde</small></label>' +
         '<label data-tks><input type="radio" name="vade" value="pesin"><b>Peşin fiyatına taksit</b><small>Müşteri aynı tutarı taksitle öder; vade farkı firmada kalır</small></label>' +
-        '<label data-tks><input type="radio" name="vade" value="vade"><b>Vade farklı taksit</b><small>Her taksit için vade farkı oranını siz belirlersiniz</small></label>' +
+        '<label data-tks><input type="radio" name="vade" value="vade"><b>Vade farklı taksit</b><small>Müşteri vade farkını öder; bankanın oranları otomatik gelir, isterseniz artırabilirsiniz</small></label>' +
         '<label data-tks><input type="radio" name="vade" value="ozel"><b>Taksite özel fiyat</b><small>Her taksit için müşterinin ödeyeceği toplamı yazarsınız</small></label></div><small id="tkn"></small></div>' +
       '<div class="al" id="tkl"><span>Müşteriye sunulacak taksitler</span><div id="tkr" style="display:grid;gap:6px"></div>' +
         '<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" id="tkTek" checked> Tek çekim de seçilebilsin (tutar: istenen tutar)</label>' +
@@ -185,15 +185,15 @@
     function izinliTaksit(p) { var L = p && p.taksit && p.taksit.length ? p.taksit : [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; return L.filter(function (n) { return n >= 2 && n <= enCok; }); }
     function sayiOku(x) { return +String(x || '').replace(/\s|TL/gi, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') || 0; }
     function taksitDoldur() {
-      var p = secPos(), L = izinliTaksit(p), var_ = L.length > 0, onceki = {};
-      $$('#tkr [data-n]', f).forEach(function (r) { onceki[r.dataset.n] = { c: $('input[type=checkbox]', r).checked, o: $('[data-o]', r).value, t: $('[data-t]', r).value }; });
+      var p = secPos(), L = izinliTaksit(p), var_ = L.length > 0, onceki = {}, ayniPos = !!p && f.dataset.pos === p.id; f.dataset.pos = p ? p.id : '';
+      $$('#tkr [data-n]', f).forEach(function (r) { if (ayniPos) onceki[r.dataset.n] = { c: $('input[type=checkbox]', r).checked, o: $('[data-o]', r).value, t: $('[data-t]', r).value }; });
       $$('[data-tks]', f).forEach(function (e) { e.hidden = !var_; });
       if (!var_) $('[name=vade][value=tek]', f).checked = true;
       $('#tkn').textContent = !p ? '' : enCok < 2 ? 'Hesabınızda taksit yetkisi yok; yalnız tek çekim yapılabilir.' : !L.length ? 'Bu POS hesabında taksit kapalı.' : '';
       $('#tkr').innerHTML = L.map(function (n) {
         var o = ((p.oranlar || []).find(function (x) { return +x.n === n; }) || {}).oran, k = onceki[n] || {};
         return '<div data-n="' + n + '" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 10px;border:1px solid #e3e7ec;border-radius:10px"><label style="display:flex;gap:8px;align-items:center;min-width:100px;font-weight:600"><input type="checkbox"' + (k.c ? ' checked' : '') + '> ' + n + ' taksit</label>' +
-          '<label data-ov style="display:flex;gap:6px;align-items:center;font-size:13px">Vade farkı %<input class="gi" data-o inputmode="decimal" style="width:80px;height:34px" value="' + h(k.o != null ? k.o : (o != null ? String(o).replace('.', ',') : '')) + '" placeholder="0"></label>' +
+          '<label data-ov style="display:flex;gap:6px;align-items:center;font-size:13px">Vade farkı %<input class="gi" data-o inputmode="decimal" style="width:80px;height:34px" value="' + h(k.o != null ? k.o : (o != null ? String(o).replace('.', ',') : '')) + '" placeholder="' + (o != null ? h(String(o).replace('.', ',')) : 'oran') + '"' + (o != null ? ' data-min="' + h(o) + '"' : '') + '><small style="color:var(--ik)">' + (o != null ? 'Banka oranı %' + h(String(o).replace('.', ',')) + ' (en az)' : 'Banka oranı tanımlı değil') + '</small></label>' +
           '<label data-tv style="display:flex;gap:6px;align-items:center;font-size:13px">Müşteri toplam öder (TL)<input class="gi" data-t inputmode="decimal" style="width:130px;height:34px" value="' + h(k.t || '') + '" placeholder="0,00"></label><small data-ay style="color:var(--ik)"></small></div>';
       }).join('');
       $$('#tkr input', f).forEach(function (e) { e.addEventListener('input', onizle); e.addEventListener('change', onizle); });
@@ -205,7 +205,7 @@
       $$('#tkr [data-n]', f).forEach(function (r) {
         if (!$('input[type=checkbox]', r).checked) return;
         var n = +r.dataset.n, oran = 0, top = tutar, ov = $('[data-o]', r).value, tv = $('[data-t]', r).value;
-        if (tur === 'vade') { oran = sayiOku(ov); top = Math.round(tutar * (1 + oran / 100) * 100) / 100; }
+        if (tur === 'vade') { var mn = $('[data-o]', r).dataset.min; oran = String(ov).trim() === '' && mn != null ? +mn : sayiOku(ov); top = Math.round(tutar * (1 + oran / 100) * 100) / 100; }
         if (tur === 'ozel') { top = sayiOku(tv); oran = tutar ? Math.round((top / tutar - 1) * 10000) / 100 : 0; }
         L.push({ n: n, oran: oran, toplam: top, ham_o: ov, ham_t: tv });
       });
@@ -216,7 +216,7 @@
       $('#tkl').hidden = !tk;
       $$('#tkr [data-ov]', f).forEach(function (e) { e.style.display = tur === 'vade' ? 'flex' : 'none'; });
       $$('#tkr [data-tv]', f).forEach(function (e) { e.style.display = tur === 'ozel' ? 'flex' : 'none'; });
-      $$('#tkr [data-n]', f).forEach(function (r) { var n = +r.dataset.n, a = $('[data-ay]', r), c = $('input[type=checkbox]', r).checked, top = tur === 'vade' ? tutar * (1 + sayiOku($('[data-o]', r).value) / 100) : tur === 'ozel' ? sayiOku($('[data-t]', r).value) : tutar; a.textContent = c && tutar && top ? n + ' × ' + tl(Math.round(top / n * 100) / 100) : ''; });
+      $$('#tkr [data-n]', f).forEach(function (r) { var n = +r.dataset.n, a = $('[data-ay]', r), c = $('input[type=checkbox]', r).checked, top = tur === 'vade' ? tutar * (1 + (String($('[data-o]', r).value).trim() === '' && $('[data-o]', r).dataset.min != null ? +$('[data-o]', r).dataset.min : sayiOku($('[data-o]', r).value)) / 100) : tur === 'ozel' ? sayiOku($('[data-t]', r).value) : tutar; a.textContent = c && tutar && top ? n + ' × ' + tl(Math.round(top / n * 100) / 100) : ''; });
       if (!p) { $('#onz').innerHTML = ''; return; }
       var P = tk ? planAl(tutar) : [], L = (!tk || $('#tkTek').checked ? [{ n: 1, oran: 0, toplam: tutar }] : []).concat(P);
       if (!L.length) { $('#onz').innerHTML = '<div class="onz"><div class="onzb">En az bir seçenek işaretleyin.</div></div>'; return; }

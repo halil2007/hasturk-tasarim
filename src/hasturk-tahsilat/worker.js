@@ -123,7 +123,7 @@ async function musteriSayfa(env, req, id, tok, personel) {
 // Sağlayıcının bildirdiği oranlar POS taksit tablosuna yazılır (kart programları arasından en yükseği: müşteriye yansıyan vade farkı hiçbir kartta eksik kalmaz)
 function oranUygula(x, o) { x.taksit = { acik: true, vade: (x.taksit || {}).vade === 'firma' ? 'firma' : 'musteri', secenekler: o.secenekler, kaynak: { t: new Date().toISOString(), aileler: o.aileler } }; }
 
-// Tahsilat formundaki taksit planı: tek çekim, peşin fiyatına taksit, vade farklı taksit (oran personelden) ya da taksite özel fiyat
+// Tahsilat formundaki taksit planı: tek çekim, peşin fiyatına taksit, vade farklı taksit (oran POS'taki banka oranından; personel yalnız artırabilir) ya da taksite özel fiyat
 const PLAN_AD = { pesin: 'Peşin fiyatına taksit', vade: 'Vade farklı taksit', ozel: 'Taksite özel fiyat' };
 function planYazi(plan) {
   if (!plan) return 'Tek çekim';
@@ -134,13 +134,20 @@ function planOku(v, tutar, P, kul) {
   if (tur === 'tek') return { plan: null, enCok: 1, vade: null, enYuksek: tutar };
   const izin = enCokTaksit(kul); if (izin < 2) return { hata: 'Taksit yetkiniz yok; yalnız tek çekim yapabilirsiniz.' };
   const posL = P.taksit && P.taksit.acik && (P.taksit.secenekler || []).length ? P.taksit.secenekler.map((x) => +x.n) : null;
-  const S = [];
+  const S = [], posO = {};
+  for (const x of (P.taksit && P.taksit.acik ? P.taksit.secenekler || [] : [])) if (+x.n >= 2) posO[+x.n] = +x.oran || 0;
   for (const x of (Array.isArray(v.plan) ? v.plan : []).slice(0, 12)) {
     const n = parseInt(x && x.n, 10); if (!(n >= 2 && n <= 12) || S.some((z) => z.n === n)) continue;
     if (n > izin) return { hata: 'Taksit yetkiniz en çok ' + izin + ' taksit.' };
     if (posL && !posL.includes(n)) return { hata: n + ' taksit bu POS hesabında kapalı.' };
     let oran = 0, toplam = tutar;
-    if (tur === 'vade') { oran = Math.round(Math.max(0, Math.min(60, +String(x.oran ?? '').replace(',', '.') || 0)) * 100) / 100; toplam = Math.round(tutar * (1 + oran / 100) * 100) / 100; }
+    if (tur === 'vade') {
+      // Varsayılan: POS hesabındaki banka/kuruluş oranı. Personel yalnız artırabilir, düşüremez.
+      const ham = String(x.oran ?? '').trim(), alt = posO[n], o = ham === '' ? alt : +ham.replace(',', '.');
+      if (o == null || !isFinite(o)) return { hata: n + ' taksit için vade farkı oranını yazın (bu POS hesabında banka oranı tanımlı değil).' };
+      if (alt != null && o < alt) return { hata: n + ' taksit için vade farkı bankanın oranından (%' + String(alt).replace('.', ',') + ') düşük olamaz.' };
+      oran = Math.round(Math.max(0, Math.min(60, o)) * 100) / 100; toplam = Math.round(tutar * (1 + oran / 100) * 100) / 100;
+    }
     else if (tur === 'ozel') { toplam = tutarOku(x.toplam); if (!(toplam >= 1) || toplam > tutar * 3) return { hata: n + ' taksit için müşterinin ödeyeceği toplam tutarı yazın.' }; oran = Math.round((toplam / tutar - 1) * 10000) / 100; }
     S.push({ n, oran, toplam });
   }
