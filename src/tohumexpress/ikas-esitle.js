@@ -1,6 +1,6 @@
-// HasTürk ve Tarım Dünyası (ikas) stok eşitleme: Tohum Express'teki canlı bitki (HG Bitki), saksı (Serinova) ve fide (HG Fide)
-// stokları iki ikas mağazasına yazılır. Fiyata, ada, açıklamaya dokunulmaz; yeni ürün eklenmez.
-//   - Bitki ve saksı: ikas'taki seçenek stoğu Tohum Express'teki stoğa eşitlenir (Tohum Express stoğu tedarikçi taramasından gelir).
+// HasTürk ve Tarım Dünyası (ikas) stok eşitleme: Tohum Express'teki bitki (HG Bitki: canlı ve yapay) ve fide (HG Fide)
+// stokları iki ikas mağazasına yazılır. Saksılara ve diğer kategorilere dokunulmaz (kullanıcı isteği, 23 Aralık 2026). Fiyata, ada, açıklamaya dokunulmaz; yeni ürün eklenmez.
+//   - Bitki: ikas'taki seçenek stoğu Tohum Express'teki stoğa eşitlenir (Tohum Express stoğu tedarikçi taramasından gelir).
 //   - Fide: yalnız açma/kapama. Tohum Express'te 0 ise ikas'ta 0 yapılır; Tohum Express'te açık, ikas'ta 0 ise açılır. Adet değiştirilmez.
 //   - Eşleşme: önce SKU, yoksa ürün adı + seçenek adı. Eşleşmeyen ürüne dokunulmaz.
 //   - Birden çok depolu ya da depo kaydı olmayan seçeneğe dokunulmaz.
@@ -10,7 +10,7 @@
 
 export const AYAR = 'ikas-esitle:ayar';
 export const DURUM = 'ikas-esitle:durum';
-export const MARKALAR = ['HG Bitki', 'Serinova', 'HG Fide'];
+export const MARKALAR = ['HG Bitki', 'HG Fide'];
 const API = 'https://api.myikas.com/api/v1/admin/graphql';
 const ARA = 6 * 3600e3;
 const kucuk = (s) => String(s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim();

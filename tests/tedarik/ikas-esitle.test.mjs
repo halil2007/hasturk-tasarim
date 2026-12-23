@@ -12,10 +12,10 @@ const U = [
 const dep = (n) => [{ stockCount: n, stockLocationId: 'L' }];
 const I = (o) => ({ productId: 'p', variantId: o.urun + o.secenek, secenek: '', sku: '', ...o });
 
-test('saksı ve bitkide adet eşitlenir, SKU ya da adla eşleşir', () => {
-  const F = farklar([I({ urun: 'X', sku: 'S1', depolar: dep(10) }), I({ urun: 'areka  palmiyesi', depolar: dep(4) }), I({ urun: 'Serinova Küre Saksı', secenek: 'Beyaz / 1 No', depolar: dep(3) })], hedefler(U));
-  assert.equal(F.eslesen, 3);
-  assert.deepEqual(F.yaz.map((x) => [x.once, x.yeni]), [[10, 12], [3, 0]]);
+test('bitkide adet eşitlenir (adla eşleşir); saksıya dokunulmaz', () => {
+  const F = farklar([I({ urun: 'X', sku: 'S1', depolar: dep(10) }), I({ urun: 'areka  palmiyesi', depolar: dep(9) }), I({ urun: 'Serinova Küre Saksı', secenek: 'Beyaz / 1 No', depolar: dep(3) })], hedefler(U));
+  assert.equal(F.eslesen, 1);
+  assert.deepEqual(F.yaz.map((x) => [x.ad, x.once, x.yeni]), [['Areka Palmiyesi', 9, 4]]);
 });
 
 test('fidede yalnız açma/kapama: açık fidenin adedine dokunulmaz', () => {
