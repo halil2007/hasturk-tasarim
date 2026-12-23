@@ -4,8 +4,9 @@ import { b64, b64Coz, rastgele, esitMi, temiz, istemciIp } from './yardimci.js';
 const kod = new TextEncoder();
 const TUR = 100000;
 export const OTURUM_SURE = 12 * 3600; // saniye
-const HAREKETSIZ = { b: 4 * 3600e3, y: 60 * 60e3 }; // bayi 4 saat, yönetici 1 saat hareketsizlikte düşer
-export const CEREZ = { b: '__Host-hb_b', y: '__Host-hb_y' };
+const HAREKETSIZ = { b: 4 * 3600e3, y: 60 * 60e3, t: 4 * 3600e3 }; // bayi ve tedarikçi 4 saat, yönetici 1 saat hareketsizlikte düşer
+export const CEREZ = { b: '__Host-hb_b', y: '__Host-hb_y', t: '__Host-hb_t' };
+const KAYIT = { b: 'bayi:', y: 'yonetici:', t: 'tedarikci:' };
 
 export async function sifreOzet(sifre, tuz = null, tur = TUR) {
   tuz = tuz || b64(crypto.getRandomValues(new Uint8Array(16)));
@@ -31,7 +32,7 @@ export async function hizSiniri(env, req, ad, n) {
   if (s >= n) return true; await env.BAYI.put(k, String(s + 1), { expirationTtl: 120 }); return false;
 }
 
-// Oturum: tip 'b' (bayi) ya da 'y' (yönetici)
+// Oturum: tip 'b' (bayi), 'y' (yönetici) ya da 't' (tedarikçi)
 export async function oturumAc(env, tip, kul, req) {
   const tok = rastgele(32), csrf = rastgele(16), t = Date.now();
   await env.BAYI.put('oturum:' + tok, JSON.stringify({ tip, k: kul.id, csrf, t, son: t, ip: istemciIp(req), ua: temiz(req.headers.get('User-Agent'), 160), surum: kul.oturum_surum || 0 }), { expirationTtl: OTURUM_SURE });
@@ -45,7 +46,7 @@ export async function oturumOku(env, req, tip) {
   const tok = cerezOku(req, tip); if (!tok) return null;
   const o = await env.BAYI.get('oturum:' + tok, 'json'); if (!o || o.tip !== tip) return null;
   if (Date.now() - (o.son || o.t) > HAREKETSIZ[tip]) { await env.BAYI.delete('oturum:' + tok); return null; }
-  const kul = await env.BAYI.get((tip === 'b' ? 'bayi:' : 'yonetici:') + o.k, 'json');
+  const kul = await env.BAYI.get(KAYIT[tip] + o.k, 'json');
   if (!kul || kul.aktif === false || (kul.oturum_surum || 0) !== (o.surum || 0)) { await env.BAYI.delete('oturum:' + tok); return null; }
   if (Date.now() - (o.son || 0) > 60000) { o.son = Date.now(); const kalan = Math.max(60, Math.floor((o.t + OTURUM_SURE * 1000 - Date.now()) / 1000)); await env.BAYI.put('oturum:' + tok, JSON.stringify(o), { expirationTtl: kalan }); }
   return { tok, oturum: o, kul };

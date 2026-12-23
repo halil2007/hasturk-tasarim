@@ -15,7 +15,7 @@ const sku = (re, v) => { const u = U.find((x) => re.test(x.ad)); if (!u) return 
 
 const B = [
   { firma: 'Yeşilova Tarım Market (Örnek)', yetkili: 'Örnek Yetkili', eposta: 'yesilova@ornek-bayi.test', il: 'Antalya', ilce: 'Kumluca', iskonto: 20, marka_iskonto: {}, hesap: { tip: 'limitli', limit: 100000, vade_gun: 30, vade_engel: true } },
-  { firma: 'Bereket Zirai Ürünler (Örnek)', yetkili: 'Örnek Yetkili', eposta: 'bereket@ornek-bayi.test', il: 'Konya', ilce: 'Selçuklu', iskonto: 30, marka_iskonto: { 'Hastürk Gübre': 32 }, hesap: { tip: 'sinirsiz', limit: 0, vade_gun: 60, vade_engel: false } },
+  { firma: 'Bereket Zirai Ürünler (Örnek)', yetkili: 'Örnek Yetkili', eposta: 'bereket@ornek-bayi.test', il: 'Konya', ilce: 'Selçuklu', mahalle: 'Bosna Hersek Mahallesi', iskonto: 30, marka_iskonto: { 'Hastürk Gübre': 32 }, kategori_iskonto: { Tohumlar: 20 }, dropship: true, hesap: { tip: 'sinirsiz', limit: 0, vade_gun: 60, vade_engel: false } },
   { firma: 'Çiçekli Bahçe Peyzaj (Örnek)', yetkili: 'Örnek Yetkili', eposta: 'cicekli@ornek-bayi.test', il: 'İzmir', ilce: 'Bornova', iskonto: 15, marka_iskonto: {}, hesap: { tip: 'pesin', limit: 0, vade_gun: 0, vade_engel: true } },
 ];
 const K = [], L = [], sifreler = [];
@@ -28,7 +28,7 @@ const siparis = (b, satirlar, yontem, durum, t, ek = {}) => {
   put('siparis:' + x.id, x); L.push({ id: x.id, no: x.no, bid: b.id, firma: b.firma, t, durum, yontem, genel: x.toplam.genel, adet: x.toplam.adet }); (b._s = b._s || []).unshift(x.id); return x;
 };
 for (const [i, v] of B.entries()) {
-  const s = sifre(), b = { ...v, id: id(simdi - (i + 1) * 1000), t: simdi - 90 * GUN, aktif: true, tel: '', vergi_dairesi: '', vergi_no: '', ozel_fiyat: {}, sifre: ozet(s), adresler: [{ id: 'a1', baslik: 'Depo', ad: v.yetkili, tel: '', il: v.il, ilce: v.ilce, adres: 'Örnek Mah. Deneme Sok. No:1' }] };
+  const s = sifre(), b = { ...v, id: id(simdi - (i + 1) * 1000), t: simdi - 90 * GUN, aktif: true, tel: '', vergi_dairesi: '', vergi_no: '', ozel_fiyat: {}, sifre: ozet(s), adresler: [{ id: 'a1', baslik: 'Depo', ad: v.yetkili, tel: '', il: v.il, ilce: v.ilce, mahalle: v.mahalle || '', adres: 'Örnek Mah. Deneme Sok. No:1' }] };
   sifreler.push([b.eposta, s]);
   const H = [];
   if (i === 0) { // vadesi geçmiş borcu olan limitli bayi
@@ -54,9 +54,15 @@ L.sort((a, b) => b.t - a.t); put('siparis-liste', L); put('sayac:siparis', Strin
 put('basvuru:' + id(simdi - 3600e3), { id: K.length + 'x', t: simdi - 3600e3, firma: 'Anadolu Fidancılık (Örnek başvuru)', yetkili: 'Örnek Kişi', tel: '', eposta: 'anadolu@ornek-bayi.test', il: 'Bursa', vergi_no: '', not: 'Fidanlığımız için toprak ve gübre alımı yapmak istiyoruz.', durum: 'yeni' });
 // başvuru kimliği anahtarla aynı olsun
 { const b = K[K.length - 1]; const v = JSON.parse(b.value); v.id = b.key.slice(8); b.value = JSON.stringify(v); }
-put('ayar', { firma: 'HasTürk Gübre', telefon: '', eposta: '', duyuru: 'Bu bir deneme sistemidir: bayiler ve siparişler örnektir.', min_siparis: 1000, kargo: { ucret: 0, esik: 0 }, havale_acik: true, kart_acik: true, havale: { hesaplar: [] }, stok_engel: false, cari_onay: 'elle', hatirlatma: { acik: true, once_gun: 3, tekrar_gun: 7, sms: true }, sms: { kullanici: '', sifre: '', baslik: '' } });
+put('ayar', { firma: 'HasTürk Gübre', telefon: '', eposta: '', duyuru: 'Bu bir deneme sistemidir: bayiler ve siparişler örnektir.', min_siparis: 1000, kargo: { ucret: 0, esik: 0 }, havale_acik: true, kart_acik: false, tahsilat: { acik: false, adres: '', anahtar: '' }, dropship_kargo_ucreti: 90, dropship_etiket_ucreti: 15, havale: { hesaplar: [] }, stok_engel: false, cari_onay: 'elle', hatirlatma: { acik: true, once_gun: 3, tekrar_gun: 7, sms: true }, sms: { kullanici: '', sifre: '', baslik: '' } });
 // Yönetici (sahip): açık adreste ilk kurulum sayfası başkasına kalmasın diye hazır gelir; şifresi yönetimden değiştirilir
 { const s = sifre(), y = { id: id(simdi - 5000), ad: 'Yönetici', eposta: 'yonetim@ornek-bayi.test', rol: 'sahip', aktif: true, sifre: ozet(s), t: simdi }; put('yonetici:' + y.id, y); put('yonetici-eposta:' + y.eposta, y.id); sifreler.unshift([y.eposta + ' (yönetim)', s]); }
+// Kurgusal tedarikçi (dropshipping deposu): Bahçe Yatakları ve Kuleleri'nden ilk 4 ürün ona atanır, alış = liste KDV hariçin %55'i
+{ const s = sifre(), t = { id: id(simdi - 6000), ad: 'Örnek Tedarik Deposu (Örnek)', yetkili: 'Örnek Depo Sorumlusu', eposta: 'depo@ornek-tedarik.test', tel: '', il: 'Bursa', ilce: 'Nilüfer', aktif: true, notlar: 'Kurgusal tedarikçi; demo verisi.', sifre: ozet(s), t: simdi };
+  put('tedarikci:' + t.id, t); put('tedarikci-eposta:' + t.eposta, t.id); sifreler.push([t.eposta + ' (tedarikçi)', s]);
+  const sec = U.filter((u) => u.kategori === 'Bahçe Yatakları ve Kuleleri' && u.aktif !== false).slice(0, 4);
+  for (const u of sec) { u.tedarikci_id = t.id; for (const v of u.varyantlar) { v.alis = Math.round((v.liste / (1 + (u.kdv ?? 20) / 100)) * 0.55 * 100) / 100; v.alis_kdv = u.kdv ?? 20; } }
+  if (sec.length) put('urunler', U); }
 writeFileSync(CIKTI, JSON.stringify(K));
 console.log(K.length + ' kayıt yazıldı. Örnek bayi girişleri (yalnız burada görünür):');
 for (const [e, s] of sifreler) console.log('  ' + e + '  ' + s);

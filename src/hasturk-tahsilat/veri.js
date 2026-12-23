@@ -72,7 +72,7 @@ export function taksitSecenekleri(p, enCok, anapara, vade, plan) {
 
 // ---- Tahsilat kayıtları ----
 // KV listesinde özet (metadata) tutulur: liste ve raporlar kaydı tek tek açmadan çalışır
-const ozetMeta = (t) => ({ no: t.no, d: t.durum, tt: t.tutar, c: t.cekilen || 0, i: t.iade_toplam || 0, m: t.marka, p: t.pos, k: t.olusturan.id, a: String((t.musteri || {}).ad || '').slice(0, 40), ts: t.t, ot: (t.odeme || {}).tarih || null, n: (t.odeme || {}).taksit || t.taksit || 1, kn: t.kanal });
+const ozetMeta = (t) => ({ no: t.no, d: t.durum, tt: t.tutar, c: t.cekilen || 0, i: t.iade_toplam || 0, m: t.marka, p: t.pos, k: t.olusturan.id, a: String((t.musteri || {}).ad || '').slice(0, 40), ts: t.t, ot: (t.odeme || {}).tarih || null, n: (t.odeme || {}).taksit || t.taksit || 1, kn: t.kanal, ...(t.entegrasyon ? { e: String(t.entegrasyon.ad || '').slice(0, 40), r: String(t.entegrasyon.ref || '').slice(0, 64) } : {}) });
 export async function tahsilatKaydet(env, t) { await env.TAHSILAT.put('tahsilat:' + t.id, JSON.stringify(t), { metadata: ozetMeta(t) }); }
 export const tahsilatOku = (env, id) => (/^[0-9a-z]{9}[0-9a-f]{6}$/.test(String(id)) ? env.TAHSILAT.get('tahsilat:' + id, 'json') : null);
 export async function yeniTahsilatNo(env) {

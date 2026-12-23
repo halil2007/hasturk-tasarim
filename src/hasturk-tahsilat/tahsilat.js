@@ -4,11 +4,14 @@ import { pos as posBul, posKimlik, posHazir, taksitSecenekleri, tahsilatKaydet, 
 import { rastgele, temiz, istemciIp, kartsiz, tutarEsit, yuvarla, trGun, luhn, telNo, tl, esitMi } from './yardimci.js';
 import { denetim } from './guvenlik.js';
 import { enCokTaksit, yetkili } from './yetki.js';
+import { bildirimHazirla, bildirimGonder } from './entegrasyon.js';
 
 export const DURUM_AD = { bekliyor: 'Ödeme bekleniyor', '3d': '3D doğrulamada', odendi: 'Ödendi', basarisiz: 'Başarısız', kontrol: 'Kontrol gerekli', iptal: 'İptal edildi', iade: 'İade edildi', kismi_iade: 'Kısmi iade', link_iptal: 'Link iptal edildi', suresi_doldu: 'Süresi doldu' };
 const ODENEBILIR = ['bekliyor', 'basarisiz', '3d'];
 export const linkGecerli = (t) => ODENEBILIR.includes(t.durum) && (!t.link || !t.link.son || Date.parse(t.link.son) > Date.now());
 const log = (t, kim, olay, detay = '') => { t.gecmis.push({ t: new Date().toISOString(), kim, olay, detay: String(detay).slice(0, 300) }); };
+// Kesin duruma geçen kaydı saklar; entegrasyonla açılmış tahsilatta bildirim (webhook) bir kez, arka planda gönderilir. Sağlayıcı mantığı değişmez.
+async function kaydetBildir(env, ctx, t) { const b = bildirimHazirla(t); await tahsilatKaydet(env, t); await bildirimGonder(env, ctx, b); }
 
 // Müşteriye/personele gösterilecek taksit seçenekleri: POS tablosu ∩ tahsilatı oluşturanın taksit yetkisi ∩ linkteki sınır
 export async function secenekler(env, t) {
@@ -48,7 +51,7 @@ export async function odemeBaslat(env, req, t, { taksit, kartAilesi, kim }) {
 }
 
 // Tami: kart sunucu üzerinden Tami'ye iletilir (saklanmaz), dönen banka 3D sayfası kısa süreli bir adreste açılır
-export async function tamiKart(env, req, tok, kart) {
+export async function tamiKart(env, req, tok, kart, ctx) {
   const ad = await env.TAHSILAT.get('kartadim:' + tok, 'json'); if (!ad) return { hata: 'Ödeme adımının süresi doldu; sayfayı yenileyin.' };
   await env.TAHSILAT.delete('kartadim:' + tok);
   const t = await tahsilatOku(env, ad.id), d = t && t.denemeler.find((x) => x.islemNo === ad.islemNo); if (!d) return { hata: 'Ödeme bulunamadı.' };
@@ -56,7 +59,7 @@ export async function tamiKart(env, req, tok, kart) {
   if (!luhn(no) || !/^(0[1-9]|1[0-2])$/.test(ay) || !/^20\d\d$/.test(yil) || !/^\d{3,4}$/.test(cvv) || String(kart.ad || '').trim().length < 3) return { hata: 'Kart bilgilerini kontrol edin.' };
   const p = await posBul(env, d.pos), S = saglayici(d.saglayici); if (!S || !S.kartla) return { hata: 'Bu ödeme yöntemi kart adımını desteklemiyor.' };
   let r; try { r = await S.kartla(await posKimlik(env, p), { islemNo: d.islemNo, tutar: d.tutar, taksit: d.taksit, donus: new URL(req.url).origin + '/donus/' + d.islemNo + (d.ds ? '/' + d.ds : ''), ip: istemciIp(req), musteri: await odeyen(env, t), aciklama: t.aciklama }, { ad: temiz(kart.ad, 60), no, ay, yil, cvv }); }
-  catch (e) { d.durum = 'red'; d.mesaj = kartsiz(e.message, 200); t.durum = 'basarisiz'; log(t, S.ad, 'Ödeme başlatılamadı', d.mesaj); await tahsilatKaydet(env, t); return { hata: d.mesaj }; }
+  catch (e) { d.durum = 'red'; d.mesaj = kartsiz(e.message, 200); t.durum = 'basarisiz'; log(t, S.ad, 'Ödeme başlatılamadı', d.mesaj); await kaydetBildir(env, ctx, t); return { hata: d.mesaj }; }
   const h = rastgele(16); await env.TAHSILAT.put('3dsayfa:' + h, r.html, { expirationTtl: 600 });
   d.durum = '3d'; t.durum = '3d'; await tahsilatKaydet(env, t);
   return { url: '/3d/' + h };
@@ -106,14 +109,14 @@ async function sonucUygula(env, ctx, req, t, d, r, kaynak) {
     t.odeme = { islemNo: d.islemNo, pos: d.pos, saglayici: d.saglayici, taksit: r.taksit || d.taksit, onay: r.onay || null, ref: r.ref || null, kart: kartMaske(r.kart), tarih: simdi, dogrulama: r.dogrulama || kaynak };
     t.slip = t.slip || rastgele(12);
     log(t, kaynak, 'Ödeme alındı', 'Onay ' + (r.onay || '-') + ' · ' + tl(d.tutar) + (t.odeme.taksit > 1 ? ' · ' + t.odeme.taksit + ' taksit' : ''));
-    await tahsilatKaydet(env, t);
+    await kaydetBildir(env, ctx, t);
     await denetim(env, req, null, 'tahsilat_odendi', { tahsilat: t.id, no: t.no, tutar: d.tutar, olusturan: t.olusturan.id });
     const is = slipSms(env, req, t); if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
     return;
   }
   if (r.durum === 'kontrol') { d.durum = 'kontrol'; t.durum = 'kontrol'; log(t, kaynak, 'Kontrol gerekli', r.mesaj); }
   else { d.durum = 'red'; t.durum = 'basarisiz'; log(t, kaynak, 'Ödeme başarısız', (r.kod ? r.kod + ' · ' : '') + (r.mesaj || '')); }
-  await tahsilatKaydet(env, t);
+  await kaydetBildir(env, ctx, t);
 }
 const kartMaske = (k) => { const s = String(k || '').replace(/\s/g, ''); const m = s.match(/^(\d{6})[\d*Xx•]+(\d{4})$/); return m ? m[1] + '******' + m[2] : s ? kartsiz(s, 24) : null; };
 
@@ -151,7 +154,7 @@ async function slipSms(env, req, t) {
 // ---- İade / iptal ----
 // Aynı gün ve tam tutar → iptal (provizyon iptali); diğer durumlar → iade (kısmi olabilir)
 const iadeTuru = (t, tutar) => (trGun(t.odeme.tarih) === trGun(Date.now()) && tutarEsit(tutar, t.cekilen) && !t.iade_toplam ? 'iptal' : 'iade');
-export async function iadeTalep(env, req, kul, t, v) {
+export async function iadeTalep(env, req, kul, t, v, ctx) {
   if (!yetkili(kul, 'iade_talep')) return { hata: 'İade yetkiniz yok.', durum: 403 };
   if (!['odendi', 'kismi_iade'].includes(t.durum)) return { hata: 'Bu tahsilatta iade yapılamaz (' + (DURUM_AD[t.durum] || t.durum) + ').' };
   if (t.iadeler.some((x) => x.durum === 'onay_bekliyor')) return { hata: 'Bu tahsilatta onay bekleyen bir iade talebi var.' };
@@ -166,18 +169,18 @@ export async function iadeTalep(env, req, kul, t, v) {
     await tahsilatKaydet(env, t); await denetim(env, req, kul, 'iade_talep', { tahsilat: t.id, no: t.no, tutar, tur: x.tur });
     return { ok: true, onay_bekliyor: true, mesaj: 'İade talebi oluşturuldu; ikinci bir yetkilinin onayından sonra bankaya gönderilecek.' };
   }
-  return iadeUygula(env, req, kul, t, x, null);
+  return iadeUygula(env, req, kul, t, x, null, ctx);
 }
-export async function iadeKarar(env, req, kul, t, iadeId, onay, not) {
+export async function iadeKarar(env, req, kul, t, iadeId, onay, not, ctx) {
   if (!yetkili(kul, 'iade_onay')) return { hata: 'İade onay yetkiniz yok.', durum: 403 };
   const x = t.iadeler.find((y) => y.id === iadeId && y.durum === 'onay_bekliyor'); if (!x) return { hata: 'Onay bekleyen talep bulunamadı.' };
   if (x.talep.id === kul.id) return { hata: 'Kendi talebinizi onaylayamazsınız (çift onay kuralı).', durum: 403 };
   if (!onay) { x.durum = 'reddedildi'; x.karar = { id: kul.id, ad: kul.ad, t: new Date().toISOString(), not: temiz(not, 200) }; log(t, kul.ad, 'İade talebi reddedildi', temiz(not, 200)); await tahsilatKaydet(env, t); await denetim(env, req, kul, 'iade_red', { tahsilat: t.id, no: t.no, tutar: x.tutar }); return { ok: true }; }
   const kalan = yuvarla(t.cekilen - (t.iade_toplam || 0)); if (x.tutar - kalan > 0.001) return { hata: 'İade tutarı kalan tutarı aşıyor.' };
   x.tur = iadeTuru(t, x.tutar);
-  return iadeUygula(env, req, kul, t, x, { id: kul.id, ad: kul.ad, t: new Date().toISOString(), not: temiz(not, 200) });
+  return iadeUygula(env, req, kul, t, x, { id: kul.id, ad: kul.ad, t: new Date().toISOString(), not: temiz(not, 200) }, ctx);
 }
-async function iadeUygula(env, req, kul, t, x, karar) {
+async function iadeUygula(env, req, kul, t, x, karar, ctx) {
   const p = await posBul(env, t.odeme.pos), S = saglayici(t.odeme.saglayici);
   if (!p || !S) return { hata: 'Tahsilatın POS hesabı bulunamadı.' };
   const a = await posKimlik(env, p);
@@ -189,7 +192,7 @@ async function iadeUygula(env, req, kul, t, x, karar) {
     t.durum = x.tur === 'iptal' ? 'iptal' : tutarEsit(t.iade_toplam, t.cekilen) ? 'iade' : 'kismi_iade';
     log(t, kul.ad, ad + ' yapıldı', tl(x.tutar) + (karar ? ' · onaylayan ' + karar.ad : '') + ' · ' + x.sebep);
   } else { x.durum = r.belirsiz ? 'belirsiz' : 'basarisiz'; log(t, kul.ad, ad + ' yapılamadı', (r.kod ? r.kod + ' · ' : '') + (r.mesaj || '')); }
-  await tahsilatKaydet(env, t);
+  await kaydetBildir(env, ctx, t);
   await denetim(env, req, kul, x.tur === 'iptal' ? 'iptal' : 'iade', { tahsilat: t.id, no: t.no, tutar: x.tutar, ok: !!r.ok, onaylayan: karar ? karar.id : null, talep_eden: x.talep.id });
   return r.ok ? { ok: true, mesaj: ad + ' bankaya iletildi ve onaylandı.' } : { hata: ad + ' yapılamadı: ' + (r.mesaj || 'bilinmeyen hata') };
 }

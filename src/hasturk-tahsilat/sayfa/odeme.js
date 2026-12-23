@@ -75,13 +75,18 @@ ${botWidget(bot, n)}<button class="ode" id="ode" type="submit">${IKON.kilit}<spa
 }
 
 // Durum sayfaları: ödendi / bekleniyor / geçersiz
-export function durumSayfasi({ t, M, tur, slipUrl, mesaj }) {
+export function durumSayfasi({ t, M, tur, slipUrl, mesaj, donus, otomatik, tekrarUrl }) {
   const n = nonce();
   let ic;
+  // Entegrasyon (bayi sitesi) dönüşü: düğme + isteğe bağlı 3 sn sonra kendiliğinden yönlendirme (betiksiz, meta refresh)
+  const donusDugme = donus ? `<a class="${tur === 'odendi' ? 'b2' : 'b1'}" href="${esc(donus)}">Bayi sitesine dön</a>` : '';
+  const donusNot = donus && otomatik ? `<p class="yn" style="margin:18px 0 0;font-size:13px;color:var(--ikinci)">Birkaç saniye içinde bayi sitesine yönlendirileceksiniz.</p>` : '';
   if (tur === 'odendi') {
     const o = t.odeme || {}, dl = [['Ödeme no', t.no], ['Tutar', tl(t.cekilen)], o.taksit > 1 ? ['Taksit', o.taksit + ' taksit'] : ['Taksit', 'Tek çekim'], o.kart ? ['Kart', '•••• •••• •••• ' + String(o.kart).slice(-4)] : null, o.onay ? ['Onay kodu', o.onay] : null, ['Tarih', trTarih(o.tarih).slice(0, 16)]].filter(Boolean);
     ic = `<div class="ic2 ok">${IK_OK}</div><h1>Ödemeniz alındı</h1><p>Teşekkür ederiz. ${esc(M.ad)} adına yapılan ödemeniz onaylandı.${t.slip_sms ? ' Tahsilat belgesi cep telefonunuza SMS ile gönderildi.' : ''}</p>
-<dl class="dl">${dl.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="bt"><a class="b1" href="${esc(slipUrl)}">Tahsilat belgesini görüntüle</a></div>`;
+<dl class="dl">${dl.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="bt"><a class="b1" href="${esc(slipUrl)}"${donus ? ' target="_blank" rel="noopener"' : ''}>Tahsilat belgesini görüntüle</a>${donusDugme}</div>${donusNot}`;
+  } else if (tur === 'basarisiz') {
+    ic = `<div class="ic2 no">${IK_NO}</div><h1>${esc(mesaj.baslik)}</h1><p>${esc(mesaj.metin)}</p><dl class="dl"><dt>Ödeme no</dt><dd>${esc(t.no)}</dd></dl><div class="bt">${donusDugme}${tekrarUrl ? `<a class="b2" href="${esc(tekrarUrl)}">Tekrar dene</a>` : ''}</div>${donusNot}`;
   } else if (tur === 'bekle') {
     ic = `<div class="yk"></div><h1>Ödemeniz kontrol ediliyor</h1><p>Bankanızdan onay bekleniyor; bu sayfa kendiliğinden yenilenecek. Lütfen tekrar ödeme yapmayın.</p>
 <script nonce="${n}">(function(){var i=0;function d(){fetch('/api/o/durum',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(${jsonGom({ id: t.id, tok: t.link.tok })})}).then(function(r){return r.json()}).then(function(x){if(x.durum!=='3d'&&x.durum!=='bekliyor'||++i>40)location.reload();else setTimeout(d,3000)}).catch(function(){setTimeout(d,5000)})}setTimeout(d,2500)})();</script>`;
@@ -90,7 +95,7 @@ export function durumSayfasi({ t, M, tur, slipUrl, mesaj }) {
   } else {
     ic = `<div class="ic2 no">${IK_NO}</div><h1>${esc(mesaj && mesaj.baslik || 'Bağlantı geçerli değil')}</h1><p>${esc(mesaj && mesaj.metin || 'Bu ödeme bağlantısı kullanılamıyor. Yeni bir bağlantı için ' + M.ad + ' yetkilisiyle görüşün.')}</p>${t ? `<dl class="dl"><dt>Ödeme no</dt><dd>${esc(t.no)}</dd></dl>` : ''}`;
   }
-  return kabuk({ M, baslik: tur === 'odendi' ? 'Ödeme alındı' : 'Ödeme', govde: `<main class="dur"><section class="kt">${ic}</section></main>`, n, ekCss: CSS });
+  return kabuk({ M, baslik: tur === 'odendi' ? 'Ödeme alındı' : 'Ödeme', govde: `<main class="dur"><section class="kt">${ic}</section></main>`, n, ekCss: CSS, ekBas: donus && otomatik ? `<meta http-equiv="refresh" content="3;url=${esc(donus)}">` : '' });
 }
 
 // ---- Tarayıcı tarafı (sunucuda metne çevrilip nonce'lu betik olarak gömülür) ----

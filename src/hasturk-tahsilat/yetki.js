@@ -19,6 +19,7 @@ export const YETKILER = [
   { kod: 'kullanici_yonet', grup: 'Yönetim', ad: 'Kullanıcı ve yetki yönetimi', aciklama: 'Kullanıcı ekler, yetki ve limit verir, pasifleştirir.' },
   { kod: 'pos_yonet', grup: 'Yönetim', ad: 'POS ve taksit ayarları', aciklama: 'Banka/ödeme kuruluşu bilgileri, taksit oranları, açık/kapalı.' },
   { kod: 'marka_yonet', grup: 'Yönetim', ad: 'Marka ve slip ayarları', aciklama: 'Logo, unvan, iletişim, slip ve SMS metinleri.' },
+  { kod: 'entegrasyon_yonet', grup: 'Yönetim', ad: 'Entegrasyonlar (API)', aciklama: 'Bayi sitesi gibi sistemlerin ödeme linki açtığı API bağlantıları ve anahtarları. Sistem sahibinde her zaman açıktır.' },
 ];
 export const YETKI_KODLARI = YETKILER.map((x) => x.kod);
 

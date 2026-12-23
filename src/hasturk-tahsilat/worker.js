@@ -14,6 +14,7 @@ import { panelSayfasi } from './sayfa/panel.js';
 import { botDogrula, botSiteAnahtari, tokenSor, BOT_YERLERI } from './bot.js';
 import { STATIK } from './statik.gen.js';
 import { xlsx } from './xlsx.js';
+import { entApi, entPanel, donusAdresi } from './entegrasyon.js';
 
 const VARSAYILAN_MARKA = { kod: 'hasturk', ad: 'HasTürk Gübre', logo: '/logo/hasturk.webp', renk: '#b3261e' };
 const govdeOku = async (req, sinir = 64000) => { const t = await req.text(); if (t.length > sinir) throw new Error('İstek çok büyük'); try { return JSON.parse(t || '{}'); } catch (e) { return {}; } };
@@ -47,6 +48,9 @@ async function yonlendir(req, env, ctx) {
   if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
   if (p === '/' ) return Response.redirect(u.origin + '/panel', 302);
 
+  // ---- Entegrasyon API (sunucudan sunucuya, Bearer anahtar; CORS yok, bot doğrulaması bu yolda çalışmaz) ----
+  if (p.startsWith('/api/entegrasyon/')) return entApi(env, ctx, req, u);
+
   // ---- Müşteri tarafı ----
   let r;
   if ((r = p.match(/^\/o\/([0-9a-z]{15})\/([a-f0-9]{32})$/)) && m === 'GET') return musteriSayfa(env, req, r[1], r[2], u.searchParams.get('p') === '1');
@@ -71,7 +75,7 @@ async function yonlendir(req, env, ctx) {
   }
   if ((r = p.match(/^\/api\/odeme\/kart\/([a-f0-9]{32})$/)) && m === 'POST') {
     if (await hizSiniri(env, req, 'kart', 8)) return hata('Çok fazla deneme.', 429);
-    const x = await tamiKart(env, req, r[1], await govdeOku(req, 2000)); return x.hata ? hata(x.hata) : json(x);
+    const x = await tamiKart(env, req, r[1], await govdeOku(req, 2000), ctx); return x.hata ? hata(x.hata) : json(x);
   }
   if ((r = p.match(/^\/3d\/([a-f0-9]{32})$/)) && m === 'GET') {
     const h = await env.TAHSILAT.get('3dsayfa:' + r[1]); if (!h) return html('<p style="font:16px system-ui;padding:30px">Doğrulama sayfasının süresi doldu. Ödeme sayfasına dönüp tekrar deneyin.</p>', 410);
@@ -113,7 +117,13 @@ async function musteriSayfa(env, req, id, tok, personel) {
   const t = await linkTahsilat(env, id, tok);
   if (!t) return durumSayfasi({ t: null, M: VARSAYILAN_MARKA, tur: 'yok' });
   const M = (await marka(env, t.marka)) || VARSAYILAN_MARKA;
-  if (['odendi', 'iade', 'kismi_iade', 'iptal'].includes(t.durum) && t.odeme) return durumSayfasi({ t, M, tur: 'odendi', slipUrl: '/slip/' + t.id + '/' + (await imzaBelirteci(env, 'slip', t.id)) });
+  // Entegrasyonla açılan tahsilat: kesin sonuçta imzalı adresle bayi sitesine dönülür (başarısızlıkta "Tekrar dene" ile ödeme formu açılabilir)
+  const donus = t.entegrasyon && (['odendi', 'iade', 'kismi_iade', 'iptal'].includes(t.durum) || t.durum === 'basarisiz') ? await donusAdresi(env, t) : null;
+  if (['odendi', 'iade', 'kismi_iade', 'iptal'].includes(t.durum) && t.odeme) return durumSayfasi({ t, M, tur: 'odendi', slipUrl: '/slip/' + t.id + '/' + (await imzaBelirteci(env, 'slip', t.id)), donus, otomatik: t.durum === 'odendi' });
+  if (donus && t.durum === 'basarisiz' && !new URL(req.url).searchParams.has('tekrar')) {
+    const son = t.denemeler[t.denemeler.length - 1];
+    if (son && son.durum === 'red') return durumSayfasi({ t, M, tur: 'basarisiz', donus, otomatik: true, tekrarUrl: linkGecerli(t) ? '/o/' + t.id + '/' + t.link.tok + '?tekrar=1' : null, mesaj: { baslik: 'Ödeme tamamlanamadı', metin: ((son.sonuc && son.sonuc.mesaj) || son.mesaj || 'Banka ödemeyi onaylamadı.') + ' Kartınızdan çekim yapılmadı.' } });
+  }
   if (t.durum === '3d') return durumSayfasi({ t, M, tur: 'bekle' });
   if (t.durum === 'kontrol') return durumSayfasi({ t, M, tur: 'kontrol' });
   if (t.durum === 'link_iptal') return durumSayfasi({ t, M, tur: 'yok', mesaj: { baslik: 'Bağlantı iptal edildi', metin: 'Bu ödeme bağlantısı ' + M.ad + ' tarafından iptal edildi.' } });
@@ -212,7 +222,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     return json({ kul: { ...kullaniciDisa(kul), iki_adim_zorunlu: await ikiAdimGerekli(env, kul) }, yetki_katalog: YETKILER, kapsamlar: KAPSAMLAR, roller: Object.fromEntries(Object.entries(ROLLER).map(([k, v]) => [k, { ad: v.ad, yetkiler: v.yetkiler, taksit: v.taksit, limit: v.limit, iade: v.iade, gorunum: v.gorunum }])),
       markalar: ML.filter((x) => x.aktif !== false && markaIzinli(kul, x.kod)).map((x) => ({ kod: x.kod, ad: x.ad, logo: x.logo_kv ? '/marka-logo/' + x.kod + '?v=' + (x.logo_surum || 1) : x.logo, renk: x.renk })),
       poslar: PL.filter((x) => posHazir(x) && posIzinli(kul, x.id)).map((x) => ({ id: x.id, ad: x.ad, saglayici: x.saglayici, test: !!x.test, markalar: x.markalar || ['*'], taksit: x.taksit && x.taksit.acik ? (x.taksit.secenekler || []).map((t) => +t.n).filter((n) => n >= 2) : [], vade: (x.taksit || {}).vade || 'musteri', oranlar: x.taksit && x.taksit.acik ? x.taksit.secenekler : [] })),
-      en_cok_taksit: enCokTaksit(kul), saglayicilar: SAGLAYICILAR.map((x) => ({ kod: x.kod, ad: x.ad, tur: x.tur, alanlar: x.alanlar, not: (x.not || []).map((n) => n.replace('{bildirim}', u.origin + '/bildirim/paytr')), kartTarayicidan: x.kartTarayicidan, oranApi: !!x.oranlar })) });
+      en_cok_taksit: enCokTaksit(kul), entegrasyon_yetki: !!(kul.sahip || y('entegrasyon_yonet')), saglayicilar: SAGLAYICILAR.map((x) => ({ kod: x.kod, ad: x.ad, tur: x.tur, alanlar: x.alanlar, not: (x.not || []).map((n) => n.replace('{bildirim}', u.origin + '/bildirim/paytr')), kartTarayicidan: x.kartTarayicidan, oranApi: !!x.oranlar })) });
   }
   if (p === '/sifre' && m === 'POST') {
     const v = await govdeOku(req); if (!(await sifreDogru(String(v.eski || ''), kul.sifre))) return hata('Mevcut şifre hatalı.');
@@ -285,7 +295,7 @@ async function panelApi(env, ctx, req, s, p, u) {
     const q = u.searchParams, bas = q.get('bas') ? new Date(q.get('bas') + 'T00:00:00+03:00').toISOString() : null, bit = q.get('bit') ? new Date(q.get('bit') + 'T23:59:59+03:00').toISOString() : null;
     let L = (await ozetler(env, { sonTarih: bas })).filter((x) => gorebilir(kul, x) && (!bit || x.ts <= bit));
     for (const [k, a] of [['durum', 'd'], ['marka', 'm'], ['pos', 'p'], ['kul', 'k'], ['kanal', 'kn']]) { const v = q.get(k); if (v) L = L.filter((x) => (k === 'durum' && v === 'basarili' ? ['odendi', 'kismi_iade'].includes(x.d) : String(x[a]) === v)); }
-    const ara = String(q.get('q') || '').toLocaleLowerCase('tr').trim(); if (ara) L = L.filter((x) => (x.no + ' ' + x.a).toLocaleLowerCase('tr').includes(ara));
+    const ara = String(q.get('q') || '').toLocaleLowerCase('tr').trim(); if (ara) L = L.filter((x) => (x.no + ' ' + x.a + ' ' + (x.r || '') + ' ' + (x.e || '')).toLocaleLowerCase('tr').includes(ara));
     const sayfa = Math.max(1, +q.get('sayfa') || 1), adet = 50;
     const ozet = { adet: L.length, basarili: L.filter((x) => ['odendi', 'kismi_iade'].includes(x.d)).length, ciro: yuvarla(L.filter((x) => ['odendi', 'kismi_iade', 'iade'].includes(x.d)).reduce((s, x) => s + x.c, 0)), iade: yuvarla(L.reduce((s, x) => s + (x.i || 0), 0)), bekleyen: L.filter((x) => ['bekliyor', '3d', 'basarisiz'].includes(x.d)).length };
     return json({ liste: L.slice((sayfa - 1) * adet, sayfa * adet), ozet, sayfa, toplam_sayfa: Math.max(1, Math.ceil(L.length / adet)) });
@@ -301,8 +311,8 @@ async function panelApi(env, ctx, req, s, p, u) {
     }
     if (alt === '/sms' && m === 'POST') { if (!y('link_olustur')) return yasak(); if (!linkGecerli(t)) return hata('Link geçerli değil.'); const M = await marka(env, t.marka), x = await linkSms(env, req, t, M); t.gecmis.push({ t: new Date().toISOString(), kim: kul.ad, olay: x.ok ? 'Link SMS ile yeniden gönderildi' : 'Link SMS’i gönderilemedi', detay: x.ok ? '' : x.hata }); await tahsilatKaydet(env, t); return x.ok ? json({ ok: true }) : hata(x.hata); }
     if (alt === '/link-iptal' && m === 'POST') { if (!y('link_iptal')) return yasak(); if (!['bekliyor', 'basarisiz'].includes(t.durum)) return hata('Bu link iptal edilemez.'); t.durum = 'link_iptal'; t.gecmis.push({ t: new Date().toISOString(), kim: kul.ad, olay: 'Link iptal edildi', detay: temiz((await govdeOku(req)).sebep, 200) }); await tahsilatKaydet(env, t); await denetim(env, req, kul, 'link_iptal', { tahsilat: t.id, no: t.no }); return json({ ok: true }); }
-    if (alt === '/iade' && m === 'POST') { const x = await iadeTalep(env, req, kul, t, await govdeOku(req)); return x.hata ? hata(x.hata, x.durum || 400) : json(x); }
-    if (alt === '/iade-karar' && m === 'POST') { const v = await govdeOku(req), x = await iadeKarar(env, req, kul, t, String(v.iade || ''), !!v.onay, v.not); return x.hata ? hata(x.hata, x.durum || 400) : json(x); }
+    if (alt === '/iade' && m === 'POST') { const x = await iadeTalep(env, req, kul, t, await govdeOku(req), ctx); return x.hata ? hata(x.hata, x.durum || 400) : json(x); }
+    if (alt === '/iade-karar' && m === 'POST') { const v = await govdeOku(req), x = await iadeKarar(env, req, kul, t, String(v.iade || ''), !!v.onay, v.not, ctx); return x.hata ? hata(x.hata, x.durum || 400) : json(x); }
     if (alt === '/sorgula' && m === 'POST') { const x = await yenidenSorgula(env, ctx, req, kul, t); return x.hata ? hata(x.hata) : json(x); }
     if (alt === '/not' && m === 'POST') { const n = temiz((await govdeOku(req)).metin, 400); if (n.length < 2) return hata('Not yazın.'); t.gecmis.push({ t: new Date().toISOString(), kim: kul.ad, olay: 'Not', detay: n }); await tahsilatKaydet(env, t); return json({ ok: true }); }
     return hata('Bulunamadı', 404);
@@ -426,6 +436,13 @@ async function panelApi(env, ctx, req, s, p, u) {
     if (t.ok && S.oranlar) { try { const o = await S.oranlar(await posKimlik(env, x)); if (o.ok) { oranUygula(x, o); t.mesaj = (t.mesaj || '') + ' Taksit oranları güncellendi.'; } else if (o.mesaj) t.mesaj = (t.mesaj || '') + ' Taksit oranları alınamadı: ' + String(o.mesaj).slice(0, 120); } catch (e) { /* oranlar alınamazsa test sonucu değişmez */ } }
     x.son_test = { t: new Date().toISOString(), ok: !!t.ok, uyari: !!t.uyari, mesaj: String(t.mesaj || '').slice(0, 200) }; await env.TAHSILAT.put('ayar:poslar', JSON.stringify(L));
     await denetim(env, req, kul, 'pos_test', { pos: x.id, ok: !!t.ok }); return json(t);
+  }
+
+  // ---- Entegrasyonlar (API bağlantıları) ----
+  if (p === '/entegrasyonlar' || p === '/entegrasyon' || /^\/entegrasyon\/ent-[a-f0-9]{8}\/anahtar$/.test(p)) {
+    if (!(kul.sahip || y('entegrasyon_yonet'))) return yasak();
+    if (p === '/entegrasyonlar' ? m !== 'GET' : m !== 'POST') return hata('Bulunamadı', 404);
+    return entPanel(env, req, kul, p, m === 'POST' ? await govdeOku(req) : {});
   }
 
   // ---- Markalar ----

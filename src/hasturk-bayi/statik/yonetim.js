@@ -41,11 +41,17 @@
     kisi: '<circle cx="12" cy="8" r="4"/>' + P('M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6'), tl: P('M8 4v14a3 3 0 0 0 3 3c4 0 7-3 7-8M5 10l8-3M5 14l8-3'), takvim: '<rect x="3" y="5" width="18" height="16" rx="2"/>' + P('M3 10h18M8 3v4M16 3v4'),
     indir: P('M12 4v11M7 10l5 5 5-5M5 20h14'), kopya: '<rect x="8" y="8" width="12" height="12" rx="2"/>' + P('M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3'),
     form: P('M7 3h10l4 4v14H3V3h4') + P('M8 12h8M8 16h5M8 8h4'),
+    depo: P('M3 9.5 12 4l9 5.5V20H3zM7 20v-7h10v7M7 16.5h10'), liste: P('M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'), izgara: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    goz: P('M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z') + '<circle cx="12" cy="12" r="3"/>', gozk: P('M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.5-.6 4.9-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2'),
+    paket: P('M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.5'),
     sepet: P('M3 4h2l2.4 11h10.2L20 7H6.2') + '<circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>', grafik: P('M4 20V10M10 20V4M16 20v-7M22 20H2'),
   };
   const ik = (n, s) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 24 24'); e.setAttribute('class', 'i'); e.setAttribute('aria-hidden', 'true'); if (s) e.style.cssText = s; e.innerHTML = IK[n] || ''; return e; };
   const tl = (n) => '₺' + (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const tlK = (n) => { n = +n || 0; const a = Math.abs(n); return a >= 1e6 ? '₺' + (n / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' mn' : a >= 1e4 ? '₺' + Math.round(n / 1e3).toLocaleString('tr-TR') + ' bin' : tl(n); };
+  // Fiyat gösterimi: ana rakam KDV dahil, altında küçük KDV hariç
+  const haric = (dahil, kdv) => Math.round(((+dahil || 0) / (1 + (+kdv || 0) / 100)) * 100) / 100;
+  const kdvD = (dahil, har, kalin) => [h('span', { class: kalin ? 'kalin' : null }, tl(dahil)), h('span', { class: 'alt-s kdv-h' }, 'KDV hariç ' + tl(har))];
   const sayiF = (n) => (+n || 0).toLocaleString('tr-TR');
   const TZ = { timeZone: 'Europe/Istanbul' };
   const tarih = (t, saat) => (t ? new Date(t).toLocaleString('tr-TR', { ...TZ, day: '2-digit', month: '2-digit', year: 'numeric', ...(saat ? { hour: '2-digit', minute: '2-digit' } : {}) }) : '—');
@@ -100,7 +106,7 @@
   const bl = (S) => h('dl', { class: 'bl' }, S.filter(Boolean).map(([k, v]) => [h('dt', null, k), h('dd', null, v == null || v === '' ? '—' : v)]));
   function tablo(bas, satirlar, bosEl, ek) {
     const t = h('table', { class: 'tablo' + (ek && ek.yigin ? ' yigin' : '') }, h('thead', null, h('tr', null, bas.map((b) => (Array.isArray(b) ? h('th', { class: b[1] || '' }, b[0]) : h('th', null, b))))), h('tbody', null, satirlar), ek && ek.alt ? h('tfoot', null, ek.alt) : null);
-    return satirlar.length ? h('div', { class: 'tablo-sar' }, t) : bosEl || bos('Kayıt yok');
+    return satirlar.length ? h('div', { class: 'tablo-sar' + (ek && ek.uzun ? ' uzun' : '') }, t) : bosEl || bos('Kayıt yok');
   }
   const td = (v, sinif, et) => h('td', { class: sinif || null, 'data-et': et || null }, v);
   function iskelet(n = 6, sut = 5) {
@@ -134,15 +140,49 @@
   const TUR = { siparis: 'Sipariş', odeme: 'Tahsilat', iade: 'İade', duzeltme: 'Düzeltme', acilis: 'Açılış' };
   const YAS = [['vadesiz', 'Vadesi gelmemiş', 'y0'], ['g30', '0–30 gün', 'y1'], ['g60', '31–60 gün', 'y2'], ['g90', '61–90 gün', 'y3'], ['g90p', '90+ gün', 'y4']];
   const durumRozet = (d) => rozet(DURUM[d] || d, DRENK[d]);
+  const GONDERIM = { bayi: 'Bayiye', etiket: 'Bayi etiketiyle', musteri: 'Müşteriye' }, GRENK = { bayi: '', etiket: 'mor', musteri: 'mavi' };
+  const gonderimRozet = (g) => rozet(GONDERIM[g || 'bayi'] || g, GRENK[g || 'bayi'], 1);
+  const TSDURUM = { yeni: 'Yeni', hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim: 'Teslim edildi', iptal: 'İptal', sorun: 'Sorun var' }, TSRENK = { yeni: 'sari', hazirlaniyor: 'mavi', kargoda: 'mavi', teslim: 'yesil', iptal: '', sorun: 'kirmizi' };
+  const tsRozet = (d) => rozet(TSDURUM[d] || d, TSRENK[d]);
+  const TDURUM = { bekliyor: 'Ödeme bekleniyor', '3d': '3D doğrulamada', odendi: 'Ödendi', basarisiz: 'Başarısız', iptal: 'İptal', suresi_doldu: 'Süresi doldu', iade: 'İade edildi', kismi_iade: 'Kısmi iade', kontrol: 'Kontrol gerekli' };
+  const LOGO = '/s/logo-hasturk.webp';
+  const logoEl = (ek) => h('img', { src: LOGO, alt: 'HasTürk', width: 150, height: 39, class: 'logo-r' + (ek ? ' ' + ek : ''), decoding: 'async' });
+  const kopyala = (metin, et) => btn(et || 'Kopyala', 'kucuk', async (b) => { try { await navigator.clipboard.writeText(metin); bildir('Kopyalandı'); } catch (e) { const t = h('textarea', { value: metin, style: 'position:fixed;opacity:0' }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); bildir('Kopyalandı'); } }, 'kopya');
+  const adresMetni = (a) => [a.ad, a.tel, a.adres, [a.mahalle, a.ilce, a.il].filter(Boolean).join(', ') + (a.posta_kodu ? ' ' + a.posta_kodu : '')].filter(Boolean).join('\n');
+  // Filtre durumu adres çubuğunda: sayfa yenilenince ya da bağlantı paylaşılınca aynı görünüm açılır
+  function urlOku(q, D, alanlar) { const p = new URLSearchParams(q || ''); for (const k of alanlar) if (p.has(k)) D[k] = /^(s|n)$/.test(k) ? Math.max(1, +p.get(k) || 1) : p.get(k); }
+  function urlYaz(yol, D, alanlar, sabit) { const p = new URLSearchParams(sabit || ''); for (const k of alanlar) { const v = D[k]; if (v !== '' && v != null && !(k === 's' && +v === 1) && !(k === 'n' && +v === (D.n0 || 20))) p.set(k, v); } const yeni = '#' + yol + (p.toString() ? '?' + p : ''); if (location.hash !== yeni) history.replaceState(null, '', yeni); }
+
+  // İl / ilçe / mahalle seçimi (PTT verisi; /adres/iller.json ve /adres/NN.json). a nesnesini yerinde günceller.
+  let ILLER = null; const ILCE = {};
+  const illerAl = async () => { if (!ILLER) { const r = await fetch('/adres/iller.json'); ILLER = r.ok ? await r.json() : []; } return ILLER; };
+  const ilceAl = async (plaka) => { if (!ILCE[plaka]) { const r = await fetch('/adres/' + plaka + '.json'); ILCE[plaka] = r.ok ? await r.json() : {}; } return ILCE[plaka]; };
+  const trS = (a, b) => String(a).localeCompare(String(b), 'tr');
+  function adresSec(a, o = {}) {
+    // o: { acik: true (açık adres alanı), degisti() }
+    const il = h('select', { 'aria-label': 'İl' }), ilce = h('select', { 'aria-label': 'İlçe', disabled: true }), mah = h('select', { 'aria-label': 'Mahalle', disabled: true }), pk = h('span', { class: 'ip' });
+    const acik = o.acik !== false ? ta(a.adres || '', 2, { maxLength: 400, placeholder: 'Cadde, sokak, bina ve daire no', oninput: (e) => { a.adres = e.target.value; o.degisti && o.degisti(); } }) : null;
+    const doldur = (el, L, v, bosEt) => { rc(el, h('option', { value: '' }, bosEt), L.map((x) => h('option', { value: x, selected: trK(x) === trK(v || '') }, x))); if (v && !L.some((x) => trK(x) === trK(v))) el.append(h('option', { value: v, selected: true }, v + ' (listede yok)')); };
+    let veri = {};
+    const pkYaz = () => { const m = (veri[a.ilce] || []).find((x) => trK(x[0]) === trK(a.mahalle || '')); a.posta_kodu = m ? m[1] : a.posta_kodu || ''; rc(pk, a.posta_kodu ? 'Posta kodu ' + a.posta_kodu : ''); };
+    const mahDoldur = () => { const L = (veri[a.ilce] || []).map((x) => x[0]).sort(trS); doldur(mah, L, a.mahalle, L.length ? 'Mahalle seçin' : 'Önce ilçe seçin'); mah.disabled = !L.length; pkYaz(); };
+    const ilceDoldur = async () => { const I = await illerAl(), k = I.find((x) => trK(x[1]) === trK(a.il || '')); veri = k ? await ilceAl(k[0]) : {}; const L = Object.keys(veri).sort(trS); doldur(ilce, L, a.ilce, L.length ? 'İlçe seçin' : 'Önce il seçin'); ilce.disabled = !L.length; mahDoldur(); };
+    il.onchange = async () => { a.il = il.value; a.ilce = ''; a.mahalle = ''; a.posta_kodu = ''; await ilceDoldur(); o.degisti && o.degisti(); };
+    ilce.onchange = () => { a.ilce = ilce.value; a.mahalle = ''; a.posta_kodu = ''; mahDoldur(); o.degisti && o.degisti(); };
+    mah.onchange = () => { a.mahalle = mah.value; a.posta_kodu = ''; pkYaz(); o.degisti && o.degisti(); };
+    illerAl().then((I) => { doldur(il, I.map((x) => x[1]), a.il, 'İl seçin'); return ilceDoldur(); }).catch(() => bildir('Adres listesi yüklenemedi.', true));
+    return h('div', { class: 'adres-sec' }, izgara(3, alan('İl', il), alan('İlçe', ilce), h('div', { class: 'alan' }, h('label', { for: mah.id = 'mh' + ++alanNo }, 'Mahalle'), mah, pk)), acik ? h('div', { style: 'margin-top:12px' }, alan('Açık adres', acik)) : null);
+  }
 
   // ---------------------------------------------------------------- düzen
   const MENU = [
     { k: 'ozet', ad: 'Genel Bakış', ik: 'pano', u: '#/' },
-    { k: 'siparis', ad: 'Siparişler', ik: 'siparis', rz: () => ROZET.onay + ROZET.odeme, alt: [['onay', 'Onay kuyruğu', '#/siparisler?g=onay', () => ROZET.onay + ROZET.odeme], ['sevk', 'Sevkiyat', '#/siparisler?g=sevk', () => ROZET.hazirlaniyor], ['tum', 'Tüm siparişler', '#/siparisler?g=tum'], ['manuel', 'Manuel sipariş', '#/siparis/yeni']] },
+    { k: 'siparis', ad: 'Siparişler', ik: 'siparis', rz: () => ROZET.onay + ROZET.odeme, alt: [['onay', 'Onay kuyruğu', '#/siparisler?g=onay', () => ROZET.onay + ROZET.odeme], ['sevk', 'Sevkiyat', '#/siparisler?g=sevk', () => ROZET.hazirlaniyor], ['dropship', 'Dropshipping', '#/siparisler?g=dropship', () => ROZET.dropship], ['tum', 'Tüm siparişler', '#/siparisler?g=tum'], ['manuel', 'Manuel sipariş', '#/siparis/yeni']] },
     { k: 'bayi', ad: 'Bayiler', ik: 'bina', rz: () => ROZET.basvuru, rzs: 1, alt: [['liste', 'Bayi listesi', '#/bayiler'], ['grup', 'Gruplar ve fiyat listeleri', '#/gruplar'], ['basvuru', 'Başvurular', '#/basvurular', () => ROZET.basvuru, 1], ['yeni', 'Yeni bayi', '#/bayi/yeni']] },
     { k: 'finans', ad: 'Finans', ik: 'cuzdan', alt: [['alacak', 'Alacaklar ve yaşlandırma', '#/finans'], ['tahsilat', 'Tahsilatlar', '#/tahsilat'], ['hatirlatma', 'Ödeme hatırlatma', '#/hatirlatma']] },
-    { k: 'urun', ad: 'Ürünler ve fiyat', ik: 'kutu', alt: [['liste', 'Ürün listesi', '#/urunler'], ['toplu', 'Toplu fiyat ve kural', '#/toplu'], ['yeni', 'Yeni ürün', '#/urun/yeni']] },
-    { k: 'ayar', ad: 'Ayarlar', ik: 'ayar', alt: [['firma', 'Firma bilgileri', '#/ayarlar/firma'], ['siparis', 'Sipariş kuralları', '#/ayarlar/siparis'], ['odeme', 'Ödeme ve banka', '#/ayarlar/odeme'], ['sms', 'SMS ve hatırlatma', '#/ayarlar/sms'], ['yonetici', 'Yöneticiler', '#/ayarlar/yonetici'], ['ben', 'Bilgilerim', '#/ayarlar/ben']] },
+    { k: 'urun', ad: 'Ürünler ve fiyat', ik: 'kutu', alt: [['liste', 'Ürün listesi', '#/urunler'], ['kategori', 'Kategoriler ve iskonto', '#/kategoriler'], ['toplu', 'Toplu fiyat ve kural', '#/toplu'], ['yeni', 'Yeni ürün', '#/urun/yeni']] },
+    { k: 'ted', ad: 'Tedarikçiler', ik: 'depo', rz: () => ROZET.sorun, rzs: 1, alt: [['liste', 'Tedarikçi listesi', '#/tedarikciler'], ['siparis', 'Tedarikçi siparişleri', '#/tsiparisler', () => ROZET.tedarikci], ['odeme', 'Tedarikçi ödemeleri', '#/tedarikci-odemeleri'], ['yeni', 'Yeni tedarikçi', '#/tedarikci/yeni']] },
+    { k: 'ayar', ad: 'Ayarlar', ik: 'ayar', alt: [['firma', 'Firma bilgileri', '#/ayarlar/firma'], ['siparis', 'Sipariş kuralları', '#/ayarlar/siparis'], ['odeme', 'Ödeme ve banka', '#/ayarlar/odeme'], ['sms', 'SMS ve hatırlatma', '#/ayarlar/sms'], ['yonetici', 'Yöneticiler', '#/ayarlar/yonetici'], ['hareket', 'Hareket kaydı', '#/hareketler'], ['ben', 'Bilgilerim', '#/ayarlar/ben']] },
   ];
   let ACIK = new Set();
   // Sayfa iskeleti: başlık + sağ araçlar; içerik kabı döner
@@ -160,30 +200,77 @@
       return g;
     }));
     const harf = (BEN.ad || BEN.eposta || '?').trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
-    const yan = h('aside', { class: 'y-yan' }, h('a', { class: 'y-logo', href: '#/' }, h('b', null, 'H'), h('span', null, 'HasTürk Bayi', h('small', null, 'Bayi yönetim paneli'))), menu,
-      h('div', { class: 'y-alt' }, h('div', { class: 'y-kul' }, h('span', { class: 'av' }, harf), h('div', null, h('strong', null, BEN.ad || 'Yönetici'), h('span', null, BEN.rol === 'sahip' ? 'Sistem sahibi' : 'Yönetici')),
-        btn(null, 'sade kucuk ikon', async () => { await api('/cikis', {}).catch(() => 0); BEN = null; location.hash = '#/'; giris(); }, 'cikis', { 'aria-label': 'Çıkış yap', title: 'Çıkış yap' }))));
+    const cikis = async () => { await api('/cikis', {}).catch(() => 0); BEN = null; location.hash = '#/'; giris(); };
+    const yan = h('aside', { class: 'y-yan' }, h('a', { class: 'y-logo', href: '#/', 'aria-label': 'HasTürk Bayi · Genel bakış' }, logoEl(), h('small', null, 'Bayi yönetim paneli')), menu,
+      h('div', { class: 'y-alt' }, h('a', { class: 'y-site', href: '/', target: '_blank', rel: 'noopener' }, ik('dis'), h('span', null, 'Bayi sitesini aç')), h('a', { class: 'y-site', href: '/tedarikci', target: '_blank', rel: 'noopener' }, ik('depo'), h('span', null, 'Tedarikçi girişi'))));
     const ic = h('div', { class: 'y-ic' });
     const ust = h('header', { class: 'y-ust' }, btn(null, 'sade ikon y-menu-ac', () => app.classList.add('menu-acik'), 'menu', { 'aria-label': 'Menüyü aç' }),
-      h('div', { class: 'bas-k' }, o.yol ? h('div', { class: 'yolk' }, o.yol.map(([et, u], i) => [i ? h('span', null, '/') : null, u ? h('a', { href: u }, et) : h('span', null, et)])) : null, h('h1', null, o.baslik)),
-      h('div', { class: 'sag' }, btn(null, 'sade ikon', () => yol(), 'yenile', { 'aria-label': 'Yenile', title: 'Yenile' }), h('a', { class: 'btn sade ikon', href: '/', target: '_blank', rel: 'noopener', title: 'Bayi sitesini aç', 'aria-label': 'Bayi sitesini aç' }, ik('dis')), o.sag || null));
-    app.append(yan, h('div', { class: 'y-ort', onclick: kapat }), h('main', { class: 'y-ana' }, ust, ic));
+      genelArama(), h('div', { class: 'tepe-sag' }, bildirimMenu(), kullaniciMenu(harf, cikis)));
+    const bas = h('div', { class: 'sayfa-bas' }, h('div', { class: 'bas-k' }, o.yol ? h('nav', { class: 'yolk', 'aria-label': 'Konum' }, h('a', { href: '#/' }, 'Panel'), o.yol.map(([et, u]) => [ik('ok'), u ? h('a', { href: u }, et) : h('span', { 'aria-current': 'page' }, et)])) : null, h('h1', null, o.baslik), o.alt ? h('p', null, o.alt) : null),
+      h('div', { class: 'sag' }, btn(null, 'sade ikon', () => yol(), 'yenile', { 'aria-label': 'Yenile', title: 'Yenile' }), o.sag || null));
+    app.append(yan, h('div', { class: 'y-ort', onclick: kapat }), h('main', { class: 'y-ana' }, ust, bas, ic));
     rc($app, app); document.title = o.baslik + ' · HasTürk Bayi';
     if (!o.kaydir) window.scrollTo(0, 0);
     return ic;
   }
-  async function rozetAl() { try { ROZET = await api('/rozet'); } catch (e) { ROZET = {}; } }
+  async function rozetAl() { try { ROZET = await api('/rozet'); } catch (e) { ROZET = {}; } document.querySelectorAll('.zil-n').forEach((e) => { const n = zilSay(); e.hidden = !n; rc(e, n > 99 ? '99+' : String(n)); }); }
+  // Üst çubuk: genel arama, bildirimler, kullanıcı menüsü
+  function acilir(tetik, icerik, sinif) {
+    const k = h('div', { class: 'acilir ' + (sinif || '') }), pan = h('div', { class: 'acilir-p', hidden: true, role: 'menu' });
+    const kapa = () => { pan.hidden = true; tetik.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', dis, true); document.removeEventListener('keydown', es); };
+    const dis = (e) => { if (!k.contains(e.target)) kapa(); }, es = (e) => { if (e.key === 'Escape') { kapa(); tetik.focus(); } };
+    tetik.setAttribute('aria-haspopup', 'true'); tetik.setAttribute('aria-expanded', 'false');
+    tetik.addEventListener('click', () => { if (!pan.hidden) return kapa(); rc(pan, icerik(kapa)); pan.hidden = false; tetik.setAttribute('aria-expanded', 'true'); setTimeout(() => { document.addEventListener('click', dis, true); document.addEventListener('keydown', es); }, 0); });
+    k.append(tetik, pan); return k;
+  }
+  const ZIL = () => [['onay', 'Onay bekleyen sipariş', '#/siparisler?g=onay&durum=onay_bekliyor', 'siparis'], ['odeme', 'Ödeme bekleyen sipariş', '#/siparisler?g=onay&durum=odeme_bekliyor', 'tl'], ['kontrol', 'Kart ödemesi kontrol gerekli', '#/siparisler?g=onay&durum=odeme_bekliyor', 'uyari'],
+    ['dropship', 'Sevk bekleyen dropship siparişi', '#/siparisler?g=dropship&durum=hazirlaniyor', 'paket'], ['tedarikci', 'Tedarikçide bekleyen alt sipariş', '#/tsiparisler', 'depo'], ['sorun', 'Tedarikçi sorun bildirdi', '#/tsiparisler?durum=sorun', 'uyari'], ['basvuru', 'Yeni bayilik başvurusu', '#/basvurular', 'form']].filter(([k]) => +ROZET[k] > 0);
+  const zilSay = () => ZIL().reduce((a, [k]) => a + (k === 'kontrol' ? 0 : +ROZET[k] || 0), 0);
+  function bildirimMenu() {
+    const n = zilSay(), t = h('button', { type: 'button', class: 'btn sade ikon zil', 'aria-label': 'Bildirimler', title: 'Bildirimler' }, ik('zil'), h('span', { class: 'zil-n', hidden: !n }, n > 99 ? '99+' : String(n)));
+    return acilir(t, (kapa) => { const L = ZIL(); return [h('div', { class: 'ap-bas' }, h('b', null, 'Bildirimler'), h('span', { class: 'solgun' }, L.length ? 'İşlem bekleyenler' : '')), L.length ? L.map(([k, et, u, i]) => h('a', { href: u, class: 'ap-s' + (k === 'sorun' || k === 'kontrol' ? ' k' : ''), role: 'menuitem', onclick: kapa }, ik(i), h('span', null, et), h('b', null, sayiF(ROZET[k])))) : h('div', { class: 'ap-bos' }, ik('tamam'), 'Bekleyen iş yok')]; }, 'sagda');
+  }
+  function kullaniciMenu(harf, cikis) {
+    const t = h('button', { type: 'button', class: 'kul-b', 'aria-label': 'Hesap menüsü' }, h('span', { class: 'av' }, harf), h('span', { class: 'kul-ad' }, h('strong', null, BEN.ad || 'Yönetici'), h('small', null, BEN.rol === 'sahip' ? 'Sistem sahibi' : 'Yönetici')), ik('asagi'));
+    return acilir(t, (kapa) => [h('div', { class: 'ap-bas' }, h('b', null, BEN.ad || 'Yönetici'), h('span', { class: 'solgun' }, BEN.eposta)), h('a', { href: '#/ayarlar/ben', class: 'ap-s', role: 'menuitem', onclick: kapa }, ik('kisi'), h('span', null, 'Bilgilerim ve şifre')), h('a', { href: '#/ayarlar/firma', class: 'ap-s', role: 'menuitem', onclick: kapa }, ik('ayar'), h('span', null, 'Ayarlar')), h('a', { href: '#/hareketler', class: 'ap-s', role: 'menuitem', onclick: kapa }, ik('liste'), h('span', null, 'Hareket kaydı')), h('a', { href: '/', target: '_blank', rel: 'noopener', class: 'ap-s', role: 'menuitem' }, ik('dis'), h('span', null, 'Bayi sitesini aç')), h('div', { class: 'ap-ay' }), h('button', { type: 'button', class: 'ap-s', role: 'menuitem', onclick: cikis }, ik('cikis'), h('span', null, 'Çıkış yap'))], 'sagda');
+  }
+  function genelArama() {
+    const i = h('input', { type: 'search', placeholder: 'Sipariş no, bayi ya da ürün ara', autocomplete: 'off', 'aria-label': 'Genel arama' }), L = h('div', { class: 'ga-l', hidden: true, role: 'listbox' });
+    const k = h('div', { class: 'genel-ara' }, h('div', { class: 'ara' }, ik('ara'), i, h('kbd', null, '/')), L);
+    let z, son = '', S = [], on = -1;
+    const kapat = () => { L.hidden = true; on = -1; };
+    const git = (u) => { kapat(); i.value = ''; i.blur(); location.hash = u; };
+    const ciz = (d) => { S = []; const grp = (et, X, f) => X.length ? [h('div', { class: 'ga-g' }, et), X.map((x) => { const [ad, alt, u, sag] = f(x), j = S.push(u) - 1; return h('button', { type: 'button', role: 'option', class: 'ga-s' + (j === on ? ' on' : ''), onmousedown: (e) => { e.preventDefault(); git(u); } }, h('span', null, h('b', null, ad), alt ? h('small', null, alt) : null), sag || null); })] : null;
+      rc(L, grp('Siparişler', d.siparisler, (x) => [x.no, x.firma, '#/siparis/' + x.id, durumRozet(x.durum)]), grp('Bayiler', d.bayiler, (x) => [x.firma, [x.yetkili, x.il].filter(Boolean).join(' · '), '#/bayi/' + x.id]), grp('Ürünler', d.urunler, (x) => [x.ad, [x.marka, x.sku].filter(Boolean).join(' · '), '#/urun/' + x.id]),
+        S.length ? null : h('div', { class: 'ga-bos' }, 'Sonuç yok')); L.hidden = false; };
+    let D = null;
+    i.addEventListener('input', () => { clearTimeout(z); const q = i.value.trim(); if (q.length < 2) { kapat(); return; } z = setTimeout(async () => { son = q; try { const d = await api('/ara?q=' + encodeURIComponent(q)); if (son === q) { D = d; on = -1; ciz(d); } } catch (e) { /* sessiz */ } }, 180); });
+    i.addEventListener('keydown', (e) => { if (L.hidden || !D) return; if (e.key === 'ArrowDown') { on = Math.min(S.length - 1, on + 1); ciz(D); e.preventDefault(); } else if (e.key === 'ArrowUp') { on = Math.max(0, on - 1); ciz(D); e.preventDefault(); } else if (e.key === 'Enter' && S.length) { e.preventDefault(); git(S[on >= 0 ? on : 0]); } else if (e.key === 'Escape') kapat(); });
+    i.addEventListener('blur', () => setTimeout(kapat, 150)); i.addEventListener('focus', () => { if (D && i.value.trim().length >= 2) ciz(D); });
+    return k;
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) { const i = document.querySelector('.genel-ara input'); if (i) { e.preventDefault(); i.focus(); } } });
 
   // ---------------------------------------------------------------- giriş / kurulum
   async function giris() {
     let d = { kurulu: true }; try { d = await api('/durum'); } catch (e) { /* sunucu kapalıysa giriş formu yine gösterilir */ }
-    const kur = !d.kurulu, msj = h('div', { role: 'alert' });
-    const F = { ad: inp('', { autocomplete: 'name' }), e: h('input', { type: 'email', autocomplete: 'username', required: true }), p: h('input', { type: 'password', autocomplete: kur ? 'new-password' : 'current-password', required: true }) };
-    const gb = h('button', { class: 'btn ana', type: 'submit' }, kur ? 'Yönetici hesabını oluştur' : 'Giriş yap');
-    rc($app, h('div', { class: 'giris' }, h('form', { class: 'giris-k', onsubmit: (ev) => { ev.preventDefault(); rc(msj); bekle(gb, async () => { try { const r = await api(kur ? '/kurulum' : '/giris', { ad: F.ad.value, eposta: F.e.value, sifre: F.p.value }); CSRF = r.csrf; await benAl(); yol(); } catch (e) { rc(msj, notK(e.message, 'k')); } }); } },
-      h('div', { class: 'y-logo' }, h('b', null, 'H'), h('span', null, 'HasTürk Bayi', h('small', null, 'Bayi yönetim paneli'))),
-      h('h1', null, kur ? 'İlk kurulum' : 'Yönetici girişi'), h('p', null, kur ? 'Sistemin sahibi olacak yönetici hesabını oluşturun.' : 'Bayileri, siparişleri ve cari hesapları yönetin.'),
-      kur ? alan('Ad soyad', F.ad) : null, alan('E-posta', F.e), alan('Şifre', F.p, kur ? 'En az 8 karakter; harf ve rakam içermeli.' : null), msj, gb)));
+    const kur = !d.kurulu, msj = h('div', { role: 'alert', 'aria-live': 'assertive' });
+    const F = { ad: inp('', { autocomplete: 'name', required: kur }), e: h('input', { type: 'email', autocomplete: 'username', required: true, placeholder: 'ornek@hasturk.com.tr', inputMode: 'email' }), p: h('input', { type: 'password', autocomplete: kur ? 'new-password' : 'current-password', required: true, placeholder: kur ? 'En az 8 karakter' : 'Şifreniz' }) };
+    const goster = h('button', { type: 'button', class: 'sifre-g', 'aria-label': 'Şifreyi göster', 'aria-pressed': 'false', onclick: () => { const a = F.p.type === 'password'; F.p.type = a ? 'text' : 'password'; goster.setAttribute('aria-pressed', String(a)); goster.setAttribute('aria-label', a ? 'Şifreyi gizle' : 'Şifreyi göster'); rc(goster, ik(a ? 'gozk' : 'goz')); F.p.focus(); } }, ik('goz'));
+    const gb = h('button', { class: 'btn ana buyuk', type: 'submit' }, h('span', null, kur ? 'Yönetici hesabını oluştur' : 'Giriş yap'));
+    const caps = h('span', { class: 'ip uyari-y', hidden: true }, 'Büyük harf kilidi açık.');
+    F.p.addEventListener('keyup', (e) => { caps.hidden = !(e.getModifierState && e.getModifierState('CapsLock')); });
+    const pAlan = h('div', { class: 'alan' }, h('label', { for: F.p.id = 'gs' + ++alanNo }, 'Şifre'), h('div', { class: 'sifre-k' }, F.p, goster), kur ? h('span', { class: 'ip' }, 'En az 8 karakter; harf ve rakam içermeli.') : null, caps);
+    const form = h('form', { class: 'giris-f', novalidate: true, onsubmit: (ev) => { ev.preventDefault(); rc(msj); if (!F.e.value.trim() || !F.p.value) { rc(msj, notK('E-posta ve şifrenizi yazın.', 'k')); (F.e.value.trim() ? F.p : F.e).focus(); return; }
+      bekle(gb, async () => { rc(gb, h('span', null, kur ? 'Oluşturuluyor…' : 'Giriş yapılıyor…')); try { const r = await api(kur ? '/kurulum' : '/giris', { ad: F.ad.value, eposta: F.e.value, sifre: F.p.value }); CSRF = r.csrf; await benAl(); yol(); } catch (e) { rc(msj, notK(e.message, 'k')); F.p.select(); } finally { rc(gb, h('span', null, kur ? 'Yönetici hesabını oluştur' : 'Giriş yap')); } }); } },
+      h('div', { class: 'giris-mlogo' }, logoEl()),
+      h('h1', null, kur ? 'İlk kurulum' : 'Yönetici girişi'), h('p', { class: 'giris-a' }, kur ? 'Sistemin sahibi olacak yönetici hesabını oluşturun.' : 'Bayileri, siparişleri, tedarikçileri ve cari hesapları tek yerden yönetin.'),
+      kur ? alan('Ad soyad', F.ad) : null, alan('E-posta', F.e), pAlan, msj, gb,
+      h('div', { class: 'giris-alt' }, h('a', { href: '/' }, 'Bayi girişi'), h('span', null, '·'), h('a', { href: '/tedarikci' }, 'Tedarikçi girişi')));
+    rc($app, h('div', { class: 'giris' },
+      h('aside', { class: 'giris-marka' }, h('div', { class: 'gm-logo' }, h('img', { src: LOGO, alt: 'HasTürk', width: 220, height: 57 })), h('div', { class: 'gm-ic' }, h('span', { class: 'gm-e' }, 'HasTürk Bayi'), h('h2', null, 'Bayi yönetim paneli'), h('p', null, 'Sipariş onayı, sevkiyat, dropshipping, cari ve tahsilat; bayiler ve tedarikçilerle tek panelde.'),
+        h('ul', null, [['tamam', 'Risk kontrollü sipariş onayı'], ['kamyon', 'Kendi ve tedarikçi sevkiyatları'], ['cuzdan', 'Cari, yaşlandırma ve kartla tahsilat']].map(([i, t]) => h('li', null, ik(i), t)))), h('small', { class: 'gm-alt' }, '© HasTürk Gübre')),
+      h('main', { class: 'giris-sag' }, form)));
     document.title = 'Yönetici girişi · HasTürk Bayi';
   }
   async function benAl() { const d = await api('/ben'); BEN = d.yonetici; CSRF = d.csrf; }
@@ -258,20 +345,26 @@
   const SG = {
     onay: { ad: 'Onay kuyruğu', alt: 'Onay ve ödeme bekleyen siparişler; risk uyarıları ile', d: ['onay_bekliyor', 'odeme_bekliyor'] },
     sevk: { ad: 'Sevkiyat', alt: 'Hazırlanan ve kargodaki siparişler', d: ['hazirlaniyor', 'kargoda', 'teslim'] },
+    dropship: { ad: 'Dropshipping', alt: 'Bayinin müşterisine giden siparişler: müşteri adresine bizim kargomuzla ya da bayinin etiketiyle', d: ['onay_bekliyor', 'odeme_bekliyor', 'hazirlaniyor', 'kargoda', 'teslim'], ds: true },
     tum: { ad: 'Tüm siparişler', alt: 'Bayilerden gelen ve yönetimden açılan bütün siparişler', d: Object.keys(DURUM) },
   };
-  const SF = { q: '', bas: '', bit: '', yontem: '', s: 1, n: 20 };
+  const SF = { q: '', bas: '', bit: '', yontem: '', gonderim: '', s: 1, n: 20 }, SF_A = ['q', 'bas', 'bit', 'yontem', 'gonderim', 's', 'n'];
   async function siparisler(q) {
     const p = new URLSearchParams(q || ''), g = SG[p.get('g')] ? p.get('g') : 'tum', G = SG[g], durum = G.d.includes(p.get('durum')) ? p.get('durum') : '', bayiF = p.get('bayi') || '';
-    const ic = duzen({ aktif: 'siparis.' + g, baslik: G.ad, sag: bagA('Manuel sipariş', '#/siparis/yeni', 'ana', 'arti') });
+    Object.assign(SF, { q: '', bas: '', bit: '', yontem: '', gonderim: '', s: 1, n: 20 }); urlOku(q, SF, SF_A);
+    const sabit = { g, ...(durum ? { durum } : {}), ...(bayiF ? { bayi: bayiF } : {}) }, urlG = () => urlYaz('/siparisler', SF, SF_A, sabit);
+    const ic = duzen({ aktif: 'siparis.' + g, baslik: G.ad, alt: G.alt, yol: [['Siparişler', '#/siparisler?g=tum'], [G.ad]], sag: [h('a', { class: 'btn', href: '#/siparisler?g=dropship' }, ik('paket'), h('span', null, 'Dropshipping')), bagA('Manuel sipariş', '#/siparis/yeni', 'ana', 'arti')] });
     const kap = h('section', { class: 'kart' }, iskelet(8, 6)); ic.append(kap);
     const T = (await api('/siparisler')).siparisler, secili = new Set();
     const ara = h('input', { type: 'search', placeholder: 'Sipariş no ya da bayi ara', value: SF.q, 'aria-label': 'Sipariş ara' }), bas = h('input', { type: 'date', value: SF.bas, 'aria-label': 'Başlangıç tarihi' }), bit = h('input', { type: 'date', value: SF.bit, 'aria-label': 'Bitiş tarihi' });
     const yon = sec(SF.yontem, [['', 'Ödeme: tümü'], ...Object.entries(YONTEM)], { 'aria-label': 'Ödeme yöntemi' });
+    const gon = sec(SF.gonderim, [['', 'Gönderim: tümü'], ...Object.entries(GONDERIM).filter(([k]) => !G.ds || k !== 'bayi')], { 'aria-label': 'Gönderim' });
     const govde = h('div');
-    const filtrele = () => T.filter((x) => G.d.includes(x.durum) && (!durum || x.durum === durum) && (!bayiF || x.bid === bayiF) && (!SF.yontem || x.yontem === SF.yontem) && (!SF.q || trK(x.no + ' ' + x.firma).includes(trK(SF.q))) && (!SF.bas || x.t >= gunMs(SF.bas)) && (!SF.bit || x.t < gunMs(SF.bit) + 864e5));
+    const gOk = (x) => (!G.ds || (x.gonderim || 'bayi') !== 'bayi') && (!SF.gonderim || (x.gonderim || 'bayi') === SF.gonderim);
+    const filtrele = () => T.filter((x) => G.d.includes(x.durum) && gOk(x) && (!durum || x.durum === durum) && (!bayiF || x.bid === bayiF) && (!SF.yontem || x.yontem === SF.yontem) && (!SF.q || trK(x.no + ' ' + x.firma).includes(trK(SF.q))) && (!SF.bas || x.t >= gunMs(SF.bas)) && (!SF.bit || x.t < gunMs(SF.bit) + 864e5));
     function ciz() {
-      const L = filtrele(), { dilim, alt } = sayfala(L, SF, ciz), say = (d) => T.filter((x) => (d ? x.durum === d : G.d.includes(x.durum)) && (!bayiF || x.bid === bayiF)).length;
+      urlG();
+      const L = filtrele(), { dilim, alt } = sayfala(L, SF, ciz), say = (d) => T.filter((x) => (d ? x.durum === d : G.d.includes(x.durum)) && (!G.ds || (x.gonderim || 'bayi') !== 'bayi') && (!bayiF || x.bid === bayiF)).length;
       const sekme = h('nav', { class: 'sekmeler', 'aria-label': 'Durum' }, [['', 'Tümü'], ...G.d.map((d) => [d, DURUM[d]])].map(([d, et]) => h('a', { href: '#/siparisler?g=' + g + (d ? '&durum=' + d : '') + (bayiF ? '&bayi=' + bayiF : ''), class: d === durum ? 'on' : '' }, et, h('span', { class: 'n' }, say(d)))));
       const onaylanabilir = dilim.filter((x) => x.durum === 'onay_bekliyor');
       const tumSec = h('input', { type: 'checkbox', 'aria-label': 'Tümünü seç', checked: onaylanabilir.length > 0 && onaylanabilir.every((x) => secili.has(x.id)), onchange: (e) => { for (const x of onaylanabilir) e.target.checked ? secili.add(x.id) : secili.delete(x.id); ciz(); } });
@@ -280,20 +373,21 @@
       const satir = (x) => h('tr', { class: 'tik' + (secili.has(x.id) ? ' sec' : ''), onclick: (e) => { if (!e.target.closest('input,button,a')) location.hash = '#/siparis/' + x.id; } },
         kutuluk ? td(x.durum === 'onay_bekliyor' ? h('input', { type: 'checkbox', 'aria-label': x.no + ' seç', checked: secili.has(x.id), onchange: (e) => { e.target.checked ? secili.add(x.id) : secili.delete(x.id); ciz(); } }) : null, 'dar gz') : null,
         td([h('span', { class: 'kalin' }, x.no), h('span', { class: 'alt-s' }, tarih(x.t, 1))], 'bas-h'),
-        td(h('a', { href: '#/bayi/' + x.bid, class: 'kalin' }, x.firma), null, 'Bayi'), td(YONTEM[x.yontem] || x.yontem, null, 'Ödeme'), td(sayiF(x.adet) + ' adet', 'sag', 'Adet'), td(tl(x.genel), 'sag kalin', 'Tutar'),
+        td(h('a', { href: '#/bayi/' + x.bid, class: 'kalin' }, x.firma), null, 'Bayi'), td([YONTEM[x.yontem] || x.yontem, x.kontrol ? h('span', { class: 'alt-s borc' }, 'Tutar kontrolü') : null], null, 'Ödeme'), td([gonderimRozet(x.gonderim), x.ted ? h('span', { class: 'alt-s' }, 'Tedarikçi var') : null], null, 'Gönderim'), td(sayiF(x.adet) + ' adet', 'sag', 'Adet'), td(tl(x.genel), 'sag kalin', 'Tutar'),
         td(durumRozet(x.durum), null, 'Durum'),
         g === 'onay' ? td(x.uyari && x.uyari.length ? h('div', { class: 'uyari-s' }, x.uyari.map((u) => h('span', null, ik('uyari'), u))) : x.durum === 'onay_bekliyor' ? h('span', { class: 'alacak', style: 'font-size:12.5px;font-weight:600' }, 'Risk yok') : h('span', { class: 'solgun' }, '—'), null, 'Kontrol') : null,
         td(x.durum === 'onay_bekliyor' ? (x.uyari && x.uyari.length ? onayBtn('Onayla', 'Uyarıya rağmen onayla', 'kucuk', () => hizliIslem(x, 'onayla')) : islemBtn('Onayla', 'kucuk ana', () => hizliIslem(x, 'onayla')))
           : x.durum === 'odeme_bekliyor' ? onayBtn('Ödeme alındı', 'Hesaba geçti mi?', 'kucuk', () => hizliIslem(x, 'odeme')) : x.durum === 'hazirlaniyor' ? bagA('Sevk et', '#/siparis/' + x.id, 'kucuk', 'kamyon') : x.durum === 'kargoda' ? islemBtn('Teslim edildi', 'kucuk', () => hizliIslem(x, 'teslim')) : null, 'sag dar'));
-      rc(govde, sekme, h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), bas, h('span', { class: 'solgun' }, '–'), bit, yon,
-        (SF.q || SF.bas || SF.bit || SF.yontem) ? btn('Filtreyi temizle', 'sade kucuk', () => { SF.q = SF.bas = SF.bit = SF.yontem = ''; ara.value = bas.value = bit.value = ''; yon.value = ''; ciz(); }, 'carpi') : null), toplu,
-        tablo([...(kutuluk ? [['', 'dar']] : []), 'Sipariş / tarih', 'Bayi', 'Ödeme', ['Adet', 'sag'], ['Tutar', 'sag'], 'Durum', ...(g === 'onay' ? ['Risk kontrolü'] : []), ['', 'sag']], dilim.map(satir),
-          bos(SF.q || SF.bas || SF.bit || SF.yontem ? 'Bu filtreyle sipariş yok' : g === 'onay' ? 'Onay bekleyen sipariş yok' : 'Sipariş yok', g === 'onay' ? 'Yeni açık hesap ve havale siparişleri burada görünür.' : null, null, 'siparis'), { yigin: true }), alt);
+      const filtreli = SF.q || SF.bas || SF.bit || SF.yontem || SF.gonderim;
+      rc(govde, sekme, h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), bas, h('span', { class: 'solgun' }, '–'), bit, yon, gon,
+        filtreli ? btn('Filtreyi temizle', 'sade kucuk', () => { SF.q = SF.bas = SF.bit = SF.yontem = SF.gonderim = ''; ara.value = bas.value = bit.value = ''; yon.value = ''; gon.value = ''; ciz(); }, 'carpi') : null), toplu,
+        tablo([...(kutuluk ? [['', 'dar']] : []), 'Sipariş / tarih', 'Bayi', 'Ödeme', 'Gönderim', ['Adet', 'sag'], ['Tutar', 'sag'], 'Durum', ...(g === 'onay' ? ['Risk kontrolü'] : []), ['', 'sag']], dilim.map(satir),
+          bos(filtreli ? 'Bu filtreyle sipariş yok' : g === 'onay' ? 'Onay bekleyen sipariş yok' : g === 'dropship' ? 'Dropship siparişi yok' : 'Sipariş yok', g === 'onay' ? 'Yeni açık hesap ve havale siparişleri burada görünür.' : g === 'dropship' ? 'Dropshipping yetkili bayilerin müşteriye ya da etiketle gönderim siparişleri burada toplanır.' : null, null, 'siparis'), { yigin: true, uzun: true }), alt);
       if (kutuluk) rc(govde.querySelector('thead th') || h('th'), tumSec);
     }
     async function hizliIslem(x, is) { await api('/siparis/' + x.id + '/islem', { islem: is }); bildir(x.no + ': ' + ({ onayla: 'onaylandı', odeme: 'ödeme alındı', teslim: 'teslim edildi' })[is]); await rozetAl(); yol(); }
     let z; ara.oninput = () => { clearTimeout(z); z = setTimeout(() => { SF.q = ara.value.trim(); SF.s = 1; ciz(); }, 150); };
-    bas.onchange = () => { SF.bas = bas.value; SF.s = 1; ciz(); }; bit.onchange = () => { SF.bit = bit.value; SF.s = 1; ciz(); }; yon.onchange = () => { SF.yontem = yon.value; SF.s = 1; ciz(); };
+    bas.onchange = () => { SF.bas = bas.value; SF.s = 1; ciz(); }; bit.onchange = () => { SF.bit = bit.value; SF.s = 1; ciz(); }; yon.onchange = () => { SF.yontem = yon.value; SF.s = 1; ciz(); }; gon.onchange = () => { SF.gonderim = gon.value; SF.s = 1; ciz(); };
     rc(kap, bayiF ? h('div', { class: 'kart-ic sik', style: 'border-bottom:1px solid var(--cizgi2)' }, h('span', { class: 'solgun' }, 'Bayi filtresi: '), h('b', null, (T.find((x) => x.bid === bayiF) || {}).firma || 'Bayi'), ' ', h('a', { class: 'bag', href: '#/siparisler?g=' + g }, 'Kaldır')) : null, govde);
     ciz();
   }
@@ -322,27 +416,30 @@
     const d = await api('/siparis/' + id), x = d.siparis, b = d.bayi;
     const islem = async (is, ek) => { const r = await api('/siparis/' + id + '/islem', { islem: is, ...(ek || {}) }); bildir('Sipariş güncellendi'); await rozetAl(); siparisDetay(id); return r; };
     const gonderilen = {}; for (const sv of x.sevkiyatlar || []) for (const k of sv.kalemler || []) gonderilen[k.sku] = (gonderilen[k.sku] || 0) + k.adet;
-    const kalan = (k) => Math.max(0, k.adet - (gonderilen[k.sku] || 0)), kismi = (x.sevkiyatlar || []).length > 0;
+    const tsku0 = new Set((d.alt_siparisler || []).filter((t) => t.durum !== 'iptal').flatMap((t) => t.satirlar.map((k) => k.sku)));
+    const kalan = (k) => (tsku0.has(k.sku) ? 0 : Math.max(0, k.adet - (gonderilen[k.sku] || 0))), kismi = (x.sevkiyatlar || []).length > 0;
     // ana eylem
     const eylem = [];
     if (x.durum === 'onay_bekliyor') eylem.push(d.uyari.length ? onayBtn('Siparişi onayla', 'Uyarıya rağmen onayla', 'ana', () => islem('onayla'), 'tamam') : islemBtn('Siparişi onayla', 'ana', () => islem('onayla'), 'tamam'));
     if (x.durum === 'odeme_bekliyor') eylem.push(onayBtn('Ödeme alındı', 'Ödeme hesaba geçti mi? Tekrar tıklayın', 'ana', () => islem('odeme'), 'tamam'));
     if (x.durum === 'kargoda') eylem.push(islemBtn('Teslim edildi', 'ana', () => islem('teslim'), 'tamam'));
-    const ustSag = [h('a', { class: 'btn', href: '#/siparis/' + id + '/yazdir' }, ik('yazdir'), h('span', null, 'Yazdır')), ...eylem];
+    const ustSag = [h('a', { class: 'btn', href: '#/siparis/' + id + '/paket' }, ik('paket'), h('span', null, 'Paket fişi')), h('a', { class: 'btn', href: '#/siparis/' + id + '/yazdir' }, ik('yazdir'), h('span', null, 'Sipariş formu')), ...eylem];
     const ic2 = duzen({ aktif: 'siparis.tum', baslik: 'Sipariş ' + x.no, yol: [['Siparişler', '#/siparisler?g=tum'], [x.no]], sag: ustSag, kaydir: true });
     // ilerleyiş
     const AD = x.yontem === 'cari' ? ['Alındı', 'Onaylandı', 'Hazırlanıyor', 'Kargoda', 'Teslim'] : ['Alındı', 'Ödeme alındı', 'Hazırlanıyor', 'Kargoda', 'Teslim'];
     const sira = { onay_bekliyor: 1, odeme_bekliyor: 1, hazirlaniyor: 2, kargoda: 3, teslim: 5, iptal: 0 }[x.durum] ?? 0;
     const adim = h('div', { class: 'adimlar' + (x.durum === 'iptal' ? ' iptal' : ''), 'aria-label': 'Sipariş ilerleyişi' }, AD.map((a, i) => h('div', { class: i < sira || (i === 0) ? 'ok' : i === sira ? 'su' : '' }, a)));
     // ürünler
-    const urunTablo = tablo(['Ürün', ['Adet', 'sag'], ...(kismi ? [['Gönderilen', 'sag']] : []), ['Birim net', 'sag'], ['İskonto', 'sag'], ['Tutar', 'sag']], x.kalemler.map((k) => h('tr', null,
-      td(h('div', { class: 'urun-h' }, kucukGorsel(k.img), h('div', null, h('b', null, k.ad), h('small', null, (k.varyant || 'Standart') + ' · ' + k.sku))), 'bas-h'),
+    const urunTablo = tablo(['Ürün', ['Adet', 'sag'], ...(kismi ? [['Gönderilen', 'sag']] : []), ['Birim net (KDV dahil)', 'sag'], ['İskonto', 'sag'], ['Tutar (KDV dahil)', 'sag']], x.kalemler.map((k) => h('tr', null,
+      td(h('div', { class: 'urun-h' }, kucukGorsel(k.img), h('div', null, h('b', null, k.ad), h('small', null, (k.varyant || 'Standart') + ' · ' + k.sku), tsku0.has(k.sku) ? h('small', { class: 'mor-y' }, 'Tedarikçi gönderir') : null)), 'bas-h'),
       td(sayiF(k.adet), 'sag', 'Adet'), kismi ? td(h('span', { class: gonderilen[k.sku] >= k.adet ? 'alacak kalin' : '' }, sayiF(gonderilen[k.sku] || 0)), 'sag', 'Gönderilen') : null,
-      td(tl(k.net), 'sag', 'Birim net'), td(k.ozel ? rozet('Özel fiyat', 'mor', 1) : '%' + k.bayi_iskonto + (k.kademe_iskonto ? ' + %' + k.kademe_iskonto : ''), 'sag solgun', 'İskonto'), td(tl(k.tutar), 'sag kalin', 'Tutar'))), null, { yigin: true });
-    const toplam = h('dl', { class: 'toplamlar' }, h('dt', null, 'Liste toplamı'), h('dd', null, tl(x.toplam.liste)), h('dt', null, 'Bayi iskontosu'), h('dd', { class: 'alacak' }, '− ' + tl(x.toplam.iskonto)), h('dt', null, 'KDV hariç'), h('dd', null, tl(x.toplam.ara)), h('dt', null, 'KDV'), h('dd', null, tl(x.toplam.kdv)), h('dt', null, 'Kargo'), h('dd', null, x.toplam.kargo ? tl(x.toplam.kargo) : 'Ücretsiz'), h('dt', { class: 'g' }, 'Genel toplam'), h('dd', { class: 'g' }, tl(x.toplam.genel)));
+      td(kdvD(k.net, k.net_haric ?? haric(k.net, k.kdv)), 'sag', 'Birim net'), td(k.ozel ? rozet('Özel fiyat', 'mor', 1) : '%' + k.bayi_iskonto + (k.kademe_iskonto ? ' + %' + k.kademe_iskonto : ''), 'sag solgun', 'İskonto'), td(kdvD(k.tutar, k.tutar_haric ?? haric(k.tutar, k.kdv), 1), 'sag', 'Tutar'))), null, { yigin: true });
+    const toplam = h('dl', { class: 'toplamlar' }, h('dt', null, 'Liste toplamı'), h('dd', null, tl(x.toplam.liste)), h('dt', null, 'Bayi iskontosu'), h('dd', { class: 'alacak' }, '− ' + tl(x.toplam.iskonto)), h('dt', null, 'KDV hariç'), h('dd', null, tl(x.toplam.ara)), h('dt', null, 'KDV'), h('dd', null, tl(x.toplam.kdv)), x.toplam.teslimat ? [h('dt', null, x.gonderim_ad || 'Gönderim'), h('dd', null, tl(x.toplam.teslimat))] : [h('dt', null, 'Kargo'), h('dd', null, x.toplam.kargo ? tl(x.toplam.kargo) : 'Ücretsiz')], h('dt', { class: 'g' }, 'Genel toplam'), h('dd', { class: 'g' }, tl(x.toplam.genel)));
+    const TS = d.alt_siparisler || [], tsku = new Set(TS.filter((t) => t.durum !== 'iptal').flatMap((t) => t.satirlar.map((k) => k.sku)));
     // sevkiyat
     let sevkKart = null;
-    if (['hazirlaniyor', 'kargoda'].includes(x.durum) || kismi) {
+    const kendiVar = x.kalemler.some((k) => !tsku0.has(k.sku));
+    if ((['hazirlaniyor', 'kargoda'].includes(x.durum) && kendiVar) || (x.sevkiyatlar || []).some((sv) => !sv.tedarikci_id)) {
       const firma = inp(x.kargo ? x.kargo.firma : '', { placeholder: 'Ör. Yurtiçi Kargo, kendi aracımız', list: 'kargo-firmalari' }), takip = inp(x.kargo ? x.kargo.takip : '', { placeholder: 'Takip ya da irsaliye no' }), snot = inp('', { placeholder: 'Sevkiyat notu (isteğe bağlı)' });
       const dl = h('datalist', { id: 'kargo-firmalari' }, ['Yurtiçi Kargo', 'Aras Kargo', 'MNG Kargo', 'Sürat Kargo', 'PTT Kargo', 'Kendi aracımız', 'Ambar / nakliye'].map((f) => h('option', { value: f })));
       const ad = {}; const satirlar = x.kalemler.filter((k) => kalan(k) > 0).map((k) => { ad[k.sku] = sayiInp(kalan(k), { min: 0, max: kalan(k), style: 'width:96px;text-align:right', 'aria-label': k.ad + ' gönderilecek adet' }); return h('tr', null, td(h('div', null, h('b', { class: 'kalin' }, k.ad), h('span', { class: 'alt-s' }, (k.varyant || 'Standart') + ' · ' + k.sku))), td(sayiF(kalan(k)), 'sag'), td(ad[k.sku], 'sag')); });
@@ -350,9 +447,9 @@
       sevkKart = kart(kartBas('Sevkiyat', x.durum === 'hazirlaniyor' ? (kismi ? 'Kalan ürünleri gönderin' : 'Tamamını ya da bir kısmını gönderin') : 'Sipariş kargoda'),
         x.durum === 'hazirlaniyor' ? kartIc(izgara(3, alan('Kargo / sevk firması', firma), alan('Takip no', takip), alan('Not', snot)), dl,
           h('div', { style: 'margin-top:14px' }, h('table', { class: 'ed-tablo' }, h('thead', null, h('tr', null, h('th', null, 'Ürün'), h('th', { class: 'sag' }, 'Kalan'), h('th', { class: 'sag' }, 'Gönderilecek'))), h('tbody', null, satirlar))),
-          h('div', { class: 'satir-b', style: 'margin-top:14px' }, islemBtn('Sevkiyatı kaydet', 'ana', gonder, 'kamyon'), btn('Tamamını seç', 'sade', () => x.kalemler.forEach((k) => ad[k.sku] && (ad[k.sku].value = kalan(k)))), h('span', { class: 'solgun', style: 'font-size:12.5px' }, 'Tamamı gönderilince sipariş “Kargoda” olur.')))
+          h('div', { class: 'satir-b', style: 'margin-top:14px' }, islemBtn('Sevkiyatı kaydet', 'ana', gonder, 'kamyon'), btn('Tamamını seç', 'sade', () => x.kalemler.forEach((k) => ad[k.sku] && (ad[k.sku].value = kalan(k)))), h('span', { class: 'solgun', style: 'font-size:12.5px' }, tsku0.size ? 'Kendi ürünlerimiz ve tedarikçi gönderimleri tamamlanınca sipariş “Kargoda” olur.' : 'Tamamı gönderilince sipariş “Kargoda” olur.')))
           : x.durum === 'kargoda' ? kartIc(izgara(2, alan('Kargo firması', firma), alan('Takip no', takip)), dl, h('div', { style: 'margin-top:12px' }, islemBtn('Kargo bilgisini güncelle', '', () => islem('kargo', { firma: firma.value, takip: takip.value })))) : null,
-        (x.sevkiyatlar || []).length ? tablo(['Sevkiyat', 'Firma / takip', ['Adet', 'sag'], 'Not'], x.sevkiyatlar.map((sv, i) => h('tr', null, td([h('span', { class: 'kalin' }, (i + 1) + '. sevkiyat'), h('span', { class: 'alt-s' }, tarih(sv.t, 1))]), td([sv.firma || '—', sv.takip ? h('span', { class: 'alt-s' }, sv.takip) : null]), td(sayiF(sv.kalemler.reduce((a, k) => a + k.adet, 0)), 'sag'), td(sv.not || '—', 'solgun')))) : null);
+        (x.sevkiyatlar || []).length ? tablo(['Sevkiyat', 'Gönderen', 'Firma / takip', ['Adet', 'sag'], 'Not'], x.sevkiyatlar.map((sv, i) => h('tr', null, td([h('span', { class: 'kalin' }, (i + 1) + '. sevkiyat'), h('span', { class: 'alt-s' }, tarih(sv.t, 1))]), td(sv.tedarikci_id ? [rozet('Tedarikçi', 'mor', 1), h('span', { class: 'alt-s' }, sv.ts_id || '')] : 'HasTürk', null, 'Gönderen'), td([sv.firma || '—', sv.takip ? h('span', { class: 'alt-s' }, sv.takip) : null]), td(sayiF(sv.kalemler.reduce((a, k) => a + k.adet, 0)), 'sag'), td(sv.not || '—', 'solgun')))) : null);
     }
     // iç not
     const icNot = ta(x.ic_not, 3, { placeholder: 'Yalnız yöneticiler görür' });
@@ -361,10 +458,11 @@
     const sag = h('div', null,
       x.durum === 'iptal' ? notK('Bu sipariş iptal edildi.', 's') : null,
       b ? bayiRiskKart(b) : kart(kartBas('Bayi'), kartIc(x.firma)),
-      kart(kartBas('Ödeme'), kartIc(bl([['Yöntem', x.yontem_ad], ['Durum', x.yontem === 'cari' ? 'Cariye borç yazıldı' : x.odeme && x.odeme.durum === 'alindi' ? 'Ödeme alındı · ' + tarih(x.odeme.t) : x.durum === 'iptal' ? '—' : 'Ödeme bekleniyor'], x.vade ? ['Vade', tarih(x.vade)] : null]))),
-      kart(kartBas('Teslimat adresi'), kartIc(x.adres ? h('div', { style: 'font-size:13.5px;line-height:1.6' }, h('div', { class: 'kalin' }, x.adres.baslik || x.adres.ad || ''), x.adres.ad && x.adres.baslik ? h('div', null, x.adres.ad) : null, h('div', null, x.adres.adres), h('div', null, [x.adres.ilce, x.adres.il].filter(Boolean).join(' / ')), x.adres.tel ? h('div', { class: 'solgun' }, x.adres.tel) : null) : h('span', { class: 'solgun' }, 'Adres seçilmemiş'))),
+      odemeKart(x, id, islem),
+      teslimatKart(x),
       iptalEdilebilir ? kart(kartBas('Siparişi iptal et', x.yontem === 'cari' ? 'Cariye yazılan borç ters kayıtla kapatılır.' : 'Ödeme alınmışsa cariye iade kaydı düşülür.'), kartIc(alan('Neden', iptalNeden), h('div', { style: 'margin-top:12px' }, onayBtn('Siparişi iptal et', 'Emin misiniz? Tekrar tıklayın', 'tehlike', () => islem('iptal', { neden: iptalNeden.value }), 'carpi')))) : null);
     rc(ic2,
+      x.odeme && x.odeme.durum === 'kontrol' ? notK(h('div', null, h('b', null, 'Kart ödemesi kontrol gerekli: '), 'tahsilat sistemindeki tutar sipariş tutarıyla aynı değil (beklenen ' + tl(x.toplam.genel) + ', tahsilat ' + tl(x.odeme.tahsilat && x.odeme.tahsilat.tutar) + '). Tahsilat kaydını inceleyin; doğruysa “Ödeme alındı” ile kapatın.'), 'k') : null,
       d.uyari && d.uyari.length ? notK(h('div', null, h('b', null, 'Onaydan önce kontrol edin: '), d.uyari.join(' · ')), 'k') : x.durum === 'onay_bekliyor' ? notK('Risk kontrolü temiz: vadesi geçen borç ya da limit aşımı yok.', 'y', 'tamam') : null,
       h('div', { class: 'duzen', style: x.durum === 'onay_bekliyor' ? 'margin-top:12px' : '' },
         h('div', null,
@@ -372,9 +470,74 @@
           kart(kartBas('Ürünler', x.kalemler.length + ' kalem'), urunTablo, h('div', { class: 'kart-ic', style: 'border-top:1px solid var(--cizgi2)' }, toplam)),
           x.not ? kart(kartBas('Bayi notu'), kartIc(h('div', { style: 'white-space:pre-wrap' }, x.not))) : null,
           sevkKart,
+          TS.map((t) => altSiparisKart(t, () => siparisDetay(id))),
           kart(kartBas('İç not', 'Bayi görmez'), kartIc(icNot, h('div', { style: 'margin-top:10px' }, islemBtn('Notu kaydet', 'kucuk', () => islem('not', { not: icNot.value }))))),
           kart(kartBas('Sipariş geçmişi'), kartIc(h('ol', { class: 'zc' }, x.gecmis.slice().reverse().map((g) => h('li', null, g.olay, h('small', null, tarih(g.t, 1) + (g.kim ? ' · ' + g.kim : '')))))))),
         sag));
+  }
+
+  function odemeKart(x, id, islem) {
+    const o = x.odeme || {}, t = o.tahsilat || null;
+    const durumEt = x.yontem === 'cari' ? 'Cariye borç yazıldı' : o.durum === 'alindi' ? 'Ödeme alındı · ' + tarih(o.t) : o.durum === 'kontrol' ? h('span', { class: 'borc kalin' }, 'Kontrol gerekli') : x.durum === 'iptal' ? '—' : 'Ödeme bekleniyor';
+    const kartMi = x.yontem === 'kart';
+    return kart(kartBas('Ödeme', kartMi ? 'HasTürk Tahsilat üzerinden' : null), kartIc(bl([['Yöntem', x.yontem_ad], ['Durum', durumEt], x.vade ? ['Vade', tarih(x.vade)] : null,
+      kartMi && o.tahsilat_id ? ['Tahsilat no', h('span', { class: 'sayi' }, o.tahsilat_id)] : null, kartMi && t ? ['Tahsilat durumu', TDURUM[t.durum] || t.durum] : kartMi ? ['Tahsilat durumu', o.link_hata ? h('span', { class: 'borc' }, 'Link oluşturulamadı: ' + o.link_hata) : o.url ? 'Ödeme bekleniyor' : '—'] : null,
+      t && t.kart_son4 ? ['Kart', '•••• ' + t.kart_son4] : null, t ? ['Taksit', t.taksit > 1 ? t.taksit + ' taksit (vade farkıyla)' : 'Tek çekim'] : null,
+      t && t.tutar != null ? ['Anapara (cariye)', tl(t.tutar)] : null, t && t.cekilen != null ? ['Karttan çekilen', tl(t.cekilen)] : null, t && t.vade_farki ? ['Vade farkı', h('span', null, tl(t.vade_farki), h('small', { class: 'solgun', style: 'display:block' }, 'Bayi borcu değildir'))] : null,
+      t && t.odeme_tarihi ? ['Ödeme tarihi', tarih(t.odeme_tarihi, 1)] : null, o.son && !t ? ['Link son geçerlilik', tarih(o.son, 1)] : null]),
+      kartMi && x.durum !== 'iptal' ? h('div', { class: 'satir-b', style: 'margin-top:12px' }, o.tahsilat_id ? islemBtn('Durumu sorgula', 'kucuk', async () => { const r = await api('/siparis/' + id + '/odeme-sorgula', {}); bildir('Tahsilat durumu: ' + (TDURUM[r.durum] || r.durum)); await rozetAl(); siparisDetay(id); }, 'yenile') : null,
+        x.durum === 'odeme_bekliyor' ? islemBtn(o.url ? 'Linki yenile' : 'Ödeme linki oluştur', 'kucuk', async () => { const r = await api('/siparis/' + id + '/odeme-linki', {}); bildir('Ödeme linki hazır'); siparisDetay(id); return r; }, 'kart') : null,
+        o.url && x.durum === 'odeme_bekliyor' ? kopyala(o.url, 'Linki kopyala') : null) : null));
+  }
+  function etiketBag(e, yonetim) {
+    const u = (yonetim ? '/api/y/etiket/' : '/api/etiket/') + e.id;
+    return h('div', { class: 'etiket-s' }, ik(e.tur === 'pdf' ? 'form' : 'resim'), h('div', null, h('b', null, e.ad || 'Etiket'), h('small', null, (e.tur || '').toUpperCase() + (e.boyut ? ' · ' + Math.max(1, Math.round(e.boyut / 1024)) + ' KB' : ''))),
+      h('div', { class: 'sag' }, e.tur !== 'pdf' ? btn('Önizle', 'kucuk sade', () => { const im = h('img', { src: u + '?onizle=1', alt: 'Kargo etiketi önizleme', style: 'max-width:100%;border:1px solid var(--cizgi);border-radius:8px' }); cekmece('Etiket · ' + (e.ad || ''), [im], [h('a', { class: 'btn ana', href: u, download: e.ad || 'etiket' }, ik('indir'), h('span', null, 'İndir'))]); }, 'goz') : null, h('a', { class: 'btn kucuk', href: u, download: e.ad || 'etiket' }, ik('indir'), h('span', null, 'İndir'))));
+  }
+  function teslimatKart(x) {
+    const te = x.teslimat || { tip: 'bayi' };
+    if (te.tip === 'etiket') return kart(kartBas('Gönderim · bayi etiketiyle', 'Paketi bayinin yüklediği etiketle gönderin'), kartIc((te.etiketler || []).map((e) => etiketBag(e, true)),
+      bl([te.kargo_firma ? ['Kargo firması', te.kargo_firma] : null, te.takip_no ? ['Takip no', te.takip_no] : null, te.not ? ['Bayi notu', te.not] : null].filter(Boolean)), h('p', { class: 'solgun', style: 'font-size:12.5px;margin:10px 0 0' }, 'Paket fişinde fiyat yer almaz; kutuya fatura konmaz, fatura bayiye kesilir.')));
+    if (te.tip === 'musteri') { const m = te.musteri || {};
+      return kart(kartBas('Gönderim · müşteriye', 'Bizim kargo anlaşmamızla, müşteri adresine', kopyala(adresMetni(m), 'Adresi kopyala')), kartIc(h('div', { class: 'adres-b' }, h('div', { class: 'kalin' }, m.ad), m.tel ? h('div', null, m.tel) : null, h('div', null, m.adres), h('div', null, [m.mahalle, m.ilce, m.il].filter(Boolean).join(', ') + (m.posta_kodu ? ' · ' + m.posta_kodu : ''))),
+        m.not ? h('div', { style: 'margin-top:8px;font-size:13px' }, h('span', { class: 'solgun' }, 'Teslimat notu: '), m.not) : null, h('p', { class: 'solgun', style: 'font-size:12.5px;margin:10px 0 0' }, te.fatura_bayiye !== false ? 'Fatura bayiye kesilir; pakete fiyatlı belge konmaz.' : 'Fatura müşteriye kesilecek.'))); }
+    return kart(kartBas('Teslimat adresi', 'Bayiye gönderim', x.adres ? kopyala(adresMetni(x.adres), 'Kopyala') : null), kartIc(x.adres ? h('div', { class: 'adres-b' }, h('div', { class: 'kalin' }, x.adres.baslik || x.adres.ad || ''), x.adres.ad && x.adres.baslik ? h('div', null, x.adres.ad) : null, h('div', null, x.adres.adres), h('div', null, [x.adres.mahalle, x.adres.ilce, x.adres.il].filter(Boolean).join(', ') + (x.adres.posta_kodu ? ' · ' + x.adres.posta_kodu : '')), x.adres.tel ? h('div', { class: 'solgun' }, x.adres.tel) : null) : h('span', { class: 'solgun' }, 'Adres seçilmemiş')));
+  }
+  let TED_LISTE = null; const tedarikcileriAl = async (yeni) => { if (!TED_LISTE || yeni) TED_LISTE = (await api('/tedarikciler')).tedarikciler; return TED_LISTE; };
+  function altSiparisKart(t, sonra) {
+    const is = async (v, msj) => { await api('/tsiparis/' + t.id + '/islem', v); bildir(msj || 'Alt sipariş güncellendi'); await rozetAl(); sonra(); };
+    const acik = !['kargoda', 'teslim', 'iptal'].includes(t.durum);
+    const durS = sec(t.durum, Object.entries(TSDURUM).filter(([k]) => !['kargoda', 'iptal'].includes(k) || k === t.durum), { 'aria-label': 'Alt sipariş durumu', style: 'width:auto;height:34px' });
+    durS.onchange = () => { if (durS.value !== t.durum) is({ islem: 'durum', durum: durS.value }).catch((e) => bildir(e.message, true)); };
+    const devK = h('div');
+    const devret = btn('Başka tedarikçiye ver', 'kucuk sade', async () => { const T = (await tedarikcileriAl()).filter((x) => x.id !== t.tedarikci_id && x.aktif); if (!T.length) return bildir('Başka aktif tedarikçi yok.', true); const s2 = sec('', [['', 'Tedarikçi seçin'], ...T.map((x) => [x.id, x.ad])], { 'aria-label': 'Yeni tedarikçi', style: 'width:auto;height:34px' }); rc(devK, h('div', { class: 'satir-b', style: 'margin-top:10px' }, s2, islemBtn('Devret', 'kucuk ana', () => { if (!s2.value) throw new Error('Tedarikçi seçin.'); return is({ islem: 'devret', tedarikci_id: s2.value }, 'Alt sipariş devredildi'); }))); }, 'depo');
+    const notI = inp('', { placeholder: 'Tedarikçiye not yazın', 'aria-label': 'Not' });
+    return kart(h('div', { class: 'kart-bas' }, h('div', null, h('h2', null, t.tedarikci_ad || 'Tedarikçi'), h('p', null, t.id + ' · ' + tarih(t.t, 1) + ' · alış ' + tl(t.toplam_alis_kdvli) + ' KDV dahil (hariç ' + tl(t.toplam_alis) + ')')), h('div', { class: 'sag' }, tsRozet(t.durum))),
+      tablo(['Ürün', ['Adet', 'sag'], ['Alış birim (KDV dahil)', 'sag'], ['Toplam (KDV dahil)', 'sag']], t.satirlar.map((k) => h('tr', null, td([h('span', { class: 'kalin' }, k.urun), h('span', { class: 'alt-s' }, (k.secenek || 'Standart') + ' · ' + k.sku)], 'bas-h'), td(sayiF(k.adet), 'sag', 'Adet'), td(kdvD(k.alis_birim * (1 + k.kdv / 100), k.alis_birim), 'sag', 'Alış'), td(kdvD(k.alis_toplam * (1 + k.kdv / 100), k.alis_toplam, 1), 'sag', 'Toplam'))), null, { yigin: true }),
+      kartIc(t.kargo ? notK('Kargoya verildi: ' + t.kargo.firma + (t.kargo.takip_no ? ' · ' + t.kargo.takip_no : '') + ' · ' + tarih(t.kargo.t, 1), 'y', 'kamyon') : null, t.sorun && t.durum === 'sorun' ? notK('Tedarikçi sorun bildirdi: ' + t.sorun.metin, 'k') : null,
+        h('details', { class: 'ac-k' }, h('summary', null, 'Geçmiş ve notlar (' + ((t.gecmis || []).length) + ')'), h('ol', { class: 'zc' }, (t.gecmis || []).slice().reverse().map((g) => h('li', null, g.olay, h('small', null, tarih(g.t, 1) + (g.kim ? ' · ' + g.kim : '')))))),
+        t.durum !== 'iptal' ? h('div', { class: 'satir-b', style: 'margin-top:12px' }, notI, islemBtn('Not gönder', 'kucuk', () => is({ islem: 'not', metin: notI.value }, 'Not eklendi'), 'mesaj')) : null,
+        h('div', { class: 'satir-b', style: 'margin-top:12px' }, acik ? h('label', { class: 'satir-b', style: 'font-size:13px;color:var(--soluk)' }, 'Durum', durS) : null, acik ? devret : null, t.durum !== 'iptal' && t.durum !== 'teslim' ? onayBtn('Alt siparişi iptal et', 'İptal edilsin mi?', 'kucuk tehlike', () => is({ islem: 'iptal' }, 'Alt sipariş iptal edildi'), 'carpi') : null, h('a', { class: 'bag', href: '#/tedarikci/' + t.tedarikci_id, style: 'margin-left:auto' }, 'Tedarikçi kartı')), devK));
+  }
+
+  // ---------- paket fişi / sevk irsaliyesi (fiyatsız) ----------
+  async function paketFisi(id) {
+    const [d, a] = await Promise.all([api('/siparis/' + id), AYAR ? Promise.resolve(AYAR) : api('/ayar')]); AYAR = a; const x = d.siparis, te = x.teslimat || { tip: 'bayi' };
+    const TS = d.alt_siparisler || [], tsku = new Set(TS.filter((t) => t.durum !== 'iptal').flatMap((t) => t.satirlar.map((k) => k.sku)));
+    const kendi = x.kalemler.filter((k) => !tsku.has(k.sku)), alici = te.tip === 'musteri' ? te.musteri : x.adres;
+    const gonderen = te.tip === 'bayi' ? (a.unvan || a.firma) : x.firma;
+    rc($app, h('div', { class: 'y-arac' }, h('div', { class: 'satir-b' }, bagA('Geri', '#/siparis/' + id, '', 'sol'), btn('Yazdır', 'ana', () => window.print(), 'yazdir'), h('span', { class: 'solgun', style: 'font-size:13px' }, 'Fiyat içermez; pakete konabilir.'))),
+      h('article', { class: 'yazdir' },
+        h('div', { class: 'yb' }, h('div', null, te.tip === 'bayi' ? h('img', { src: LOGO, alt: 'HasTürk', class: 'yazdir-logo' }) : h('h1', null, gonderen), te.tip === 'bayi' ? h('div', { class: 'solgun', style: 'font-size:13px;margin-top:6px' }, [a.adres, a.telefon].filter(Boolean).join(' · ')) : null),
+          h('div', { style: 'text-align:right' }, h('div', { style: 'font-size:12px;color:var(--soluk);text-transform:uppercase;letter-spacing:.06em' }, 'Paket fişi / sevk listesi'), h('div', { style: 'font-size:18px;font-weight:700' }, x.no), h('div', { class: 'solgun', style: 'font-size:13px' }, tarih(Date.now(), 1)))),
+        h('div', { class: 'iki' }, h('div', null, h('h4', null, 'Gönderen'), h('div', { class: 'kalin' }, gonderen)),
+          h('div', null, h('h4', null, 'Alıcı'), te.tip === 'etiket' ? h('div', null, 'Bayi etiketi kullanılır' + (te.kargo_firma ? ' · ' + te.kargo_firma : '') + (te.takip_no ? ' · ' + te.takip_no : '')) : alici ? [h('div', { class: 'kalin' }, alici.ad || alici.baslik || ''), h('div', null, alici.adres), h('div', null, [alici.mahalle, alici.ilce, alici.il].filter(Boolean).join(', ') + (alici.posta_kodu ? ' ' + alici.posta_kodu : '')), alici.tel ? h('div', null, alici.tel) : null] : h('div', null, '—'))),
+        h('table', null, h('thead', null, h('tr', null, ['#', 'Ürün', 'Kod', 'Adet', 'Kontrol'].map((t, i) => h('th', { style: i === 3 ? 'text-align:right' : i === 4 ? 'text-align:center;width:70px' : '' }, t)))),
+          h('tbody', null, kendi.map((k, i) => h('tr', null, h('td', null, i + 1), h('td', null, k.ad + (k.varyant ? ' · ' + k.varyant : '')), h('td', null, k.sku), h('td', { style: 'text-align:right;font-weight:700' }, sayiF(k.adet)), h('td', { style: 'text-align:center' }, '☐'))))),
+        h('p', { style: 'margin-top:14px;font-size:13px' }, 'Toplam ' + sayiF(kendi.reduce((t, k) => t + k.adet, 0)) + ' adet, ' + kendi.length + ' kalem.' + (tsku.size ? ' Tedarikçinin gönderdiği ' + tsku.size + ' kalem bu listede yok.' : '')),
+        te.tip === 'musteri' && te.musteri && te.musteri.not ? h('p', { style: 'font-size:13px' }, 'Teslimat notu: ' + te.musteri.not) : null,
+        h('div', { class: 'iki', style: 'margin-top:40px' }, h('div', null, h('h4', null, 'Hazırlayan'), h('div', { style: 'border-bottom:1px solid #94a3b8;height:36px' })), h('div', null, h('h4', null, 'Kontrol eden'), h('div', { style: 'border-bottom:1px solid #94a3b8;height:36px' })))));
+    document.title = x.no + ' · Paket fişi';
   }
 
   // ---------- yazdırma görünümü ----------
@@ -382,11 +545,11 @@
     const [d, a] = await Promise.all([api('/siparis/' + id), AYAR ? Promise.resolve(AYAR) : api('/ayar')]); AYAR = a; const x = d.siparis, b = d.bayi || {};
     rc($app, h('div', { class: 'y-arac' }, h('div', { class: 'satir-b' }, bagA('Geri', '#/siparis/' + id, '', 'sol'), btn('Yazdır', 'ana', () => window.print(), 'yazdir'))),
       h('article', { class: 'yazdir' },
-        h('div', { class: 'yb' }, h('div', null, h('h1', null, a.unvan || a.firma), h('div', { class: 'solgun', style: 'font-size:13px;margin-top:4px' }, [a.adres, a.telefon, a.eposta].filter(Boolean).join(' · ')), a.vergi_no ? h('div', { class: 'solgun', style: 'font-size:13px' }, (a.vergi_dairesi ? a.vergi_dairesi + ' VD · ' : '') + 'VKN ' + a.vergi_no) : null),
+        h('div', { class: 'yb' }, h('div', null, h('img', { src: LOGO, alt: 'HasTürk', class: 'yazdir-logo' }), h('h1', { style: 'margin-top:8px' }, a.unvan || a.firma), h('div', { class: 'solgun', style: 'font-size:13px;margin-top:4px' }, [a.adres, a.telefon, a.eposta].filter(Boolean).join(' · ')), a.vergi_no ? h('div', { class: 'solgun', style: 'font-size:13px' }, (a.vergi_dairesi ? a.vergi_dairesi + ' VD · ' : '') + 'VKN ' + a.vergi_no) : null),
           h('div', { style: 'text-align:right' }, h('div', { style: 'font-size:12px;color:var(--soluk);text-transform:uppercase;letter-spacing:.06em' }, 'Sipariş formu'), h('div', { style: 'font-size:18px;font-weight:700' }, x.no), h('div', { class: 'solgun', style: 'font-size:13px' }, tarih(x.t, 1)), h('div', { style: 'font-size:13px;margin-top:4px' }, DURUM[x.durum]))),
         h('div', { class: 'iki' }, h('div', null, h('h4', null, 'Bayi'), h('div', { class: 'kalin' }, x.firma), h('div', null, [b.yetkili, b.tel].filter(Boolean).join(' · ')), b.vergi_no ? h('div', null, (b.vergi_dairesi ? b.vergi_dairesi + ' VD · ' : '') + 'VKN ' + b.vergi_no) : null),
           h('div', null, h('h4', null, 'Teslimat'), x.adres ? [h('div', { class: 'kalin' }, x.adres.ad || x.adres.baslik || ''), h('div', null, x.adres.adres), h('div', null, [x.adres.ilce, x.adres.il].filter(Boolean).join(' / ')), x.adres.tel ? h('div', null, x.adres.tel) : null] : h('div', null, '—'), h('div', { style: 'margin-top:6px' }, 'Ödeme: ' + x.yontem_ad + (x.vade ? ' · vade ' + tarih(x.vade) : '')))),
-        h('table', null, h('thead', null, h('tr', null, ['#', 'Ürün', 'Kod', 'Adet', 'Birim (KDV dahil)', 'Tutar'].map((t, i) => h('th', { style: i >= 3 ? 'text-align:right' : '' }, t)))),
+        h('table', null, h('thead', null, h('tr', null, ['#', 'Ürün', 'Kod', 'Adet', 'Birim (KDV dahil)', 'Tutar (KDV dahil)'].map((t, i) => h('th', { style: i >= 3 ? 'text-align:right' : '' }, t)))),
           h('tbody', null, x.kalemler.map((k, i) => h('tr', null, h('td', null, i + 1), h('td', null, k.ad + (k.varyant ? ' · ' + k.varyant : '')), h('td', null, k.sku), h('td', { style: 'text-align:right' }, sayiF(k.adet)), h('td', { style: 'text-align:right' }, tl(k.net)), h('td', { style: 'text-align:right' }, tl(k.tutar)))))),
         h('dl', { class: 'toplamlar', style: 'margin-top:16px' }, h('dt', null, 'KDV hariç'), h('dd', null, tl(x.toplam.ara)), h('dt', null, 'KDV'), h('dd', null, tl(x.toplam.kdv)), h('dt', null, 'Kargo'), h('dd', null, tl(x.toplam.kargo)), h('dt', { class: 'g' }, 'Genel toplam'), h('dd', { class: 'g' }, tl(x.toplam.genel))),
         x.not ? h('p', { style: 'margin-top:20px;font-size:13px' }, 'Bayi notu: ' + x.not) : null,
@@ -406,7 +569,27 @@
     i.addEventListener('keydown', (e) => { if (L.hidden) return; if (e.key === 'ArrowDown') { on = Math.min(S.length - 1, on + 1); ciz(); e.preventDefault(); } else if (e.key === 'ArrowUp') { on = Math.max(0, on - 1); ciz(); e.preventDefault(); } else if (e.key === 'Enter' && S[on >= 0 ? on : 0]) { e.preventDefault(); sec(S[on >= 0 ? on : 0]); } else if (e.key === 'Escape') kapat(); });
     k.input = i; return k;
   }
-  const varyantAra = (U, t) => { const q = trK(t); const R = []; for (const u of U) for (const v of u.varyantlar || []) { if (v.aktif === false || u.aktif === false) continue; if (!q || trK(u.ad + ' ' + (v.ad || '') + ' ' + v.sku + ' ' + u.marka).includes(q)) R.push({ ad: u.ad + (v.ad ? ' · ' + v.ad : ''), alt: v.sku + ' · ' + u.marka + ' · liste ' + tl(v.liste), img: gorselListe(u)[0] || '', deger: { u, v } }); if (R.length > 40) return R; } return R; };
+  const varyantAra = (U, t) => { const q = trK(t); const R = []; for (const u of U) for (const v of u.varyantlar || []) { if (v.aktif === false || u.aktif === false) continue; if (!q || trK(u.ad + ' ' + (v.ad || '') + ' ' + v.sku + ' ' + u.marka).includes(q)) R.push({ ad: u.ad + (v.ad ? ' · ' + v.ad : ''), alt: v.sku + ' · ' + u.marka + ' · liste ' + tl(v.liste) + ' KDV dahil (hariç ' + tl(haric(v.liste, u.kdv ?? 20)) + ')', img: gorselListe(u)[0] || '', deger: { u, v } }); if (R.length > 40) return R; } return R; };
+  let KATS = null; const kategorileriAl = async (yeni) => { if (!KATS || yeni) KATS = (await api('/kategoriler')).kategoriler; return KATS; };
+  // Kategori iskonto tablosu: { <kategori>: % }. ust: üstten gelen değerler (grup / kategori varsayılanı) yer tutucu olarak
+  function katIskTablo(K, D, ust, degisti) {
+    return h('div', { class: 'tablo-sar' }, h('table', { class: 'ed-tablo kat-isk' }, h('thead', null, h('tr', null, h('th', null, 'Kategori'), h('th', { class: 'sag' }, 'Ürün'), h('th', null, 'Geçerli olacak'), h('th', { class: 'sag', style: 'width:150px' }, 'Oran'))),
+      h('tbody', null, K.map((k) => { const u = ust(k), e = sayiInp(D[k.ad] ?? '', { min: 0, max: 100, placeholder: u.oran != null ? String(u.oran) : '—', 'aria-label': k.ad + ' iskonto', style: 'text-align:right' }), g = h('span', { class: 'solgun' });
+        const yaz = () => rc(g, e.value !== '' ? h('span', { class: 'kalin', style: 'color:var(--mavi)' }, '%' + e.value + ' · bu kayıt') : u.oran != null ? '%' + u.oran + ' · ' + u.kaynak : 'Genel iskonto');
+        e.oninput = () => { if (e.value === '') delete D[k.ad]; else D[k.ad] = e.value; yaz(); degisti && degisti(); }; yaz();
+        return h('tr', null, h('td', null, h('b', null, k.ad), !k.gorunur ? h('small', { class: 'solgun', style: 'display:block' }, 'Bayilere gizli') : null), h('td', { class: 'sag solgun' }, sayiF(k.urun)), h('td', null, g), h('td', { class: 'sag' }, ekli(e, '%'))); }))));
+  }
+  // Marka iskontoları: çok marka olduğundan oran yazılanlar üstte, gerisi aranabilir açılır listede
+  function markaIsk(markalar, D, yer) {
+    const kap = h('div'), q = h('input', { type: 'search', placeholder: 'Marka ara', 'aria-label': 'Marka ara' }), liste = h('div');
+    const alanM = (m) => { const e = sayiInp(D[m] ?? '', { min: 0, max: 100, placeholder: yer(m) }); e.oninput = () => { if (e.value === '') delete D[m]; else D[m] = e.value; kirlet(); }; return alan(m, ekli(e, '%')); };
+    const yazili = markalar.filter((m) => D[m] != null && D[m] !== '');
+    const ciz = () => { const t = trK(q.value.trim()); rc(liste, izgara(3, markalar.filter((m) => !yazili.includes(m) && (!t || trK(m).includes(t))).map(alanM))); };
+    q.oninput = ciz; ciz();
+    rc(kap, yazili.length ? izgara(3, yazili.map(alanM)) : h('p', { class: 'solgun', style: 'margin:0;font-size:13.5px' }, 'Markaya özel oran yok.'),
+      h('details', { class: 'ac-k', style: 'margin-top:14px' }, h('summary', null, 'Diğer markalar (' + (markalar.length - yazili.length) + ')'), h('div', { style: 'margin:12px 0;max-width:320px' }, h('div', { class: 'ara', style: 'max-width:none' }, ik('ara'), q)), liste));
+    return kap;
+  }
   async function urunleriAl(yeni) { if (!URUNLER || yeni) URUNLER = (await api('/urunler')).urunler; return URUNLER; }
 
   // ---------- manuel sipariş ----------
@@ -414,11 +597,11 @@
     const ic = duzen({ aktif: 'siparis.manuel', baslik: 'Manuel sipariş', yol: [['Siparişler', '#/siparisler?g=tum'], ['Manuel sipariş']] });
     ic.append(kart(iskelet(4, 3)));
     const [BL, U] = await Promise.all([api('/bayiler'), urunleriAl()]), B = BL.bayiler.filter((b) => b.aktif);
-    const st = { bid: new URLSearchParams(q || '').get('bayi') || '', satir: [], yontem: '', adres: '', not: '', zorla: false, S: null };
+    const st = { bid: new URLSearchParams(q || '').get('bayi') || '', satir: [], yontem: '', adres: '', not: '', zorla: false, S: null, tip: 'bayi', musteri: { ad: '', tel: '', il: '', ilce: '', mahalle: '', adres: '', not: '' } };
     const sol = h('div'), sagK = h('div');
     let z;
-    const hesapla = () => { clearTimeout(z); z = setTimeout(async () => { if (!st.bid) return ciz(); try { st.S = await api('/sepet', { bid: st.bid, satirlar: st.satir.map((x) => ({ sku: x.sku, adet: x.adet })) }); if (!st.yontem || !st.S.yontemler.find((y) => y.id === st.yontem)) { const ilk = st.S.yontemler.find((y) => y.acik); st.yontem = ilk ? ilk.id : 'cari'; } } catch (e) { if (e.message !== 'oturum') bildir(e.message, true); } ciz(); }, 200); };
-    const bayiSec = secici({ yer: 'Bayi ara (firma, yetkili, e-posta)', ara: (t) => B.filter((b) => !t || trK(b.firma + ' ' + b.yetkili + ' ' + b.eposta).includes(trK(t))).map((b) => ({ ad: b.firma, alt: HESAP_K[b.hesap.tip] + ' · bakiye ' + tl(b.cari.bakiye), deger: b.id })), sec: (id) => { st.bid = id; st.adres = ''; hesapla(); } });
+    const hesapla = () => { clearTimeout(z); z = setTimeout(async () => { if (!st.bid) return ciz(); try { st.S = await api('/sepet', { bid: st.bid, satirlar: st.satir.map((x) => ({ sku: x.sku, adet: x.adet })), teslimat_tip: st.tip }); if (!st.yontem || !st.S.yontemler.find((y) => y.id === st.yontem)) { const ilk = st.S.yontemler.find((y) => y.acik); st.yontem = ilk ? ilk.id : 'cari'; } } catch (e) { if (e.message !== 'oturum') bildir(e.message, true); } ciz(); }, 200); };
+    const bayiSec = secici({ yer: 'Bayi ara (firma, yetkili, e-posta)', ara: (t) => B.filter((b) => !t || trK(b.firma + ' ' + b.yetkili + ' ' + b.eposta).includes(trK(t))).map((b) => ({ ad: b.firma, alt: HESAP_K[b.hesap.tip] + ' · bakiye ' + tl(b.cari.bakiye), deger: b.id })), sec: (id) => { st.bid = id; st.adres = ''; st.tip = 'bayi'; hesapla(); } });
     const urunSec = secici({ yer: 'Ürün ekle: ad, seçenek ya da kod yazın', ara: (t) => varyantAra(U, t), sec: ({ u, v }) => { const v0 = st.satir.find((x) => x.sku === v.sku); const min = Math.max(1, (u.kural && u.kural.sadece_koli && u.kural.koli > 1 ? u.kural.koli : (u.kural && u.kural.min) || 1)); if (v0) v0.adet += min; else st.satir.push({ sku: v.sku, adet: min }); hesapla(); setTimeout(() => urunSec.input.focus(), 0); } });
     function ciz() {
       const b = B.find((x) => x.id === st.bid), S = st.S, odak = document.activeElement === urunSec.input;
@@ -427,18 +610,20 @@
       rc(sol,
         kart(kartBas('Bayi', 'Sipariş bu bayi adına, bayinin fiyat ve hesap koşullarıyla açılır'), kartIc(b ? h('div', { class: 'satir-b', style: 'justify-content:space-between' }, h('div', null, h('div', { class: 'kalin', style: 'font-size:15px' }, b.firma), h('div', { class: 'solgun', style: 'font-size:13px' }, HESAP_K[b.hesap.tip] + (b.grup_ad ? ' · ' + b.grup_ad : '') + ' · genel iskonto %' + (b.iskonto ?? b.grup_iskonto ?? 0))), btn('Değiştir', 'kucuk', () => { st.bid = ''; st.S = null; ciz(); })) : bayiSec)),
         b ? kart(kartBas('Ürünler', st.satir.length ? st.satir.length + ' kalem' : 'Ürün arayıp ekleyin'), kartIc(urunSec),
-          st.satir.length ? tablo(['Ürün', ['Adet', 'sag'], ['Birim net', 'sag'], ['Tutar', 'sag'], ''], st.satir.map((x) => { const k = kalemBul(x.sku), uv = U.flatMap((u) => u.varyantlar.map((v) => ({ u, v }))).find((o) => o.v.sku === x.sku); const a = sayiInp(x.adet, { min: 1, style: 'width:90px;text-align:right', 'aria-label': 'Adet' }); a.onchange = () => { x.adet = Math.max(1, Math.floor(+a.value || 1)); hesapla(); };
+          st.satir.length ? tablo(['Ürün', ['Adet', 'sag'], ['Birim net (KDV dahil)', 'sag'], ['Tutar (KDV dahil)', 'sag'], ''], st.satir.map((x) => { const k = kalemBul(x.sku), uv = U.flatMap((u) => u.varyantlar.map((v) => ({ u, v }))).find((o) => o.v.sku === x.sku); const a = sayiInp(x.adet, { min: 1, style: 'width:90px;text-align:right', 'aria-label': 'Adet' }); a.onchange = () => { x.adet = Math.max(1, Math.floor(+a.value || 1)); hesapla(); };
             return h('tr', null, td(h('div', { class: 'urun-h' }, kucukGorsel(uv ? gorselListe(uv.u)[0] : ''), h('div', null, h('b', null, uv ? uv.u.ad : x.sku), h('small', null, (uv && uv.v.ad ? uv.v.ad + ' · ' : '') + x.sku), k && k.hata ? h('small', { class: 'borc' }, k.hata) : k && k.kural && (k.kural.koli > 1 || k.kural.min > 1) ? h('small', null, [k.kural.sadece_koli ? 'Koli ' + k.kural.koli : null, k.kural.min > 1 ? 'en az ' + k.kural.min : null, k.kural.adim > 1 && !k.kural.sadece_koli ? k.kural.adim + "'şer" : null].filter(Boolean).join(' · ')) : null))),
-              td(a, 'sag'), td(k ? [tl(k.net), h('span', { class: 'alt-s' }, k.ozel ? 'Özel fiyat' : '%' + k.bayi_iskonto + (k.kademe_iskonto ? ' + %' + k.kademe_iskonto : ''))] : '—', 'sag'), td(k ? tl(k.tutar) : '—', 'sag kalin'), td(btn(null, 'sade kucuk ikon', () => { st.satir = st.satir.filter((y) => y !== x); hesapla(); }, 'cop', { 'aria-label': 'Satırı sil' }), 'dar')); })) : bos('Henüz ürün yok', 'Yukarıdaki kutuya ürün adı ya da kodu yazın.', null, 'sepet')) : null,
-        b ? kart(kartBas('Teslimat ve not'), kartIc(izgara(2, alan('Teslimat adresi', sec(st.adres, [['', (b.adresler || []).length ? 'İlk kayıtlı adres' : 'Kayıtlı adres yok'], ...(b.adresler || []).map((a) => [a.id, (a.baslik || a.ad || 'Adres') + ' · ' + [a.ilce, a.il].filter(Boolean).join('/')])], { onchange: (e) => (st.adres = e.target.value) })),
+              td(a, 'sag'), td(k ? [kdvD(k.net, k.net_haric), h('span', { class: 'alt-s' }, k.ozel ? 'Özel fiyat' : '%' + k.bayi_iskonto + (k.kademe_iskonto ? ' + %' + k.kademe_iskonto : ''))] : '—', 'sag'), td(k ? kdvD(k.tutar, k.tutar_haric, 1) : '—', 'sag'), td(btn(null, 'sade kucuk ikon', () => { st.satir = st.satir.filter((y) => y !== x); hesapla(); }, 'cop', { 'aria-label': 'Satırı sil' }), 'dar')); })) : bos('Henüz ürün yok', 'Yukarıdaki kutuya ürün adı ya da kodu yazın.', null, 'sepet')) : null,
+        b && b.dropship ? kart(kartBas('Gönderim', 'Bu bayi dropshipping yapabilir'), kartIc(h('div', { class: 'secim-k', role: 'radiogroup', 'aria-label': 'Gönderim', style: 'grid-template-columns:repeat(2,minmax(0,1fr))' }, [['bayi', 'Bayiye', 'Bayinin kayıtlı adresine'], ['musteri', 'Müşteriye', 'Bayinin müşterisine, bizim kargomuzla']].map(([k, et, alt]) => h('label', { class: st.tip === k ? 'on' : '' }, h('input', { type: 'radio', name: 'mtip', checked: st.tip === k, onchange: () => { st.tip = k; hesapla(); } }), h('span', null, h('b', null, et), h('small', null, alt))))),
+          st.tip === 'musteri' ? h('div', { style: 'margin-top:14px' }, izgara(2, alan('Alıcı ad soyad', inp(st.musteri.ad, { oninput: (e) => (st.musteri.ad = e.target.value) })), alan('Alıcı telefon', h('input', { type: 'tel', value: st.musteri.tel, placeholder: '05xx xxx xx xx', oninput: (e) => (st.musteri.tel = e.target.value) }))), h('div', { style: 'margin-top:12px' }, adresSec(st.musteri)), h('div', { style: 'margin-top:12px' }, alan('Teslimat notu', inp(st.musteri.not, { oninput: (e) => (st.musteri.not = e.target.value) }), null, true))) : null)) : null,
+        b ? kart(kartBas(st.tip === 'musteri' ? 'Not' : 'Teslimat ve not'), kartIc(izgara(2, st.tip === 'musteri' ? null : alan('Teslimat adresi', sec(st.adres, [['', (b.adresler || []).length ? 'İlk kayıtlı adres' : 'Kayıtlı adres yok'], ...(b.adresler || []).map((a) => [a.id, (a.baslik || a.ad || 'Adres') + ' · ' + [a.ilce, a.il].filter(Boolean).join('/')])], { onchange: (e) => (st.adres = e.target.value) })),
           alan('Sipariş notu', inp(st.not, { oninput: (e) => (st.not = e.target.value), placeholder: 'Bayi de görür' }), null, true)))) : null);
       const yontemEl = S ? h('div', { style: 'display:flex;flex-direction:column;gap:8px' }, S.yontemler.map((y) => h('label', { class: 'onay', style: 'border:1px solid ' + (st.yontem === y.id ? 'var(--mavi)' : 'var(--cizgi)') + ';border-radius:10px;padding:10px 12px;opacity:' + (y.acik || y.id === 'cari' ? 1 : .55) },
         h('input', { type: 'radio', name: 'yontem', checked: st.yontem === y.id, disabled: !y.acik && !(y.id === 'cari' && b && b.hesap.tip !== 'pesin'), onchange: () => { st.yontem = y.id; ciz(); } }), h('span', null, y.ad, h('small', { class: !y.acik ? 'borc' : '' }, y.not))))) : null;
       const cariKapali = S && st.yontem === 'cari' && !(S.yontemler.find((y) => y.id === 'cari') || {}).acik;
       const zor = kutuOnay(st.zorla, 'Engeli aşarak açık hesaba yaz', 'Limit ya da vade engeli yönetici kararıyla aşılır; sipariş geçmişine yazılır.'); zor.c.onchange = () => { st.zorla = zor.c.checked; ciz(); };
-      const olustur = btn('Siparişi oluştur', 'ana', (bt) => bekle(bt, async () => { const r = await api('/siparis', { bid: st.bid, satirlar: st.satir, yontem: st.yontem, adres: st.adres, not: st.not, zorla: st.zorla, beklenen: S.genel }); bildir('Sipariş ' + r.no + ' oluşturuldu'); await rozetAl(); location.hash = '#/siparis/' + r.id; }), 'tamam', { disabled: !S || !S.kalemler.length || S.hatalar.length > 0 || (cariKapali && !st.zorla), style: 'width:100%' });
+      const olustur = btn('Siparişi oluştur', 'ana', (bt) => bekle(bt, async () => { const r = await api('/siparis', { bid: st.bid, satirlar: st.satir, yontem: st.yontem, adres: st.adres, not: st.not, zorla: st.zorla, beklenen: S.genel, teslimat: st.tip === 'musteri' ? { tip: 'musteri', musteri: st.musteri } : { tip: 'bayi', adres_id: st.adres } }); bildir('Sipariş ' + r.no + ' oluşturuldu'); await rozetAl(); location.hash = '#/siparis/' + r.id; }), 'tamam', { disabled: !S || !S.kalemler.length || S.hatalar.length > 0 || (cariKapali && !st.zorla), style: 'width:100%' });
       rc(sagK, b ? bayiRiskKart(b) : null,
-        kart(kartBas('Özet'), kartIc(S && S.kalemler.length ? h('dl', { class: 'toplamlar', style: 'max-width:none' }, h('dt', null, 'Liste toplamı'), h('dd', null, tl(S.liste)), h('dt', null, 'İskonto'), h('dd', { class: 'alacak' }, '− ' + tl(S.iskonto)), h('dt', null, 'KDV hariç'), h('dd', null, tl(S.ara)), h('dt', null, 'KDV'), h('dd', null, tl(S.kdv)), h('dt', null, 'Kargo'), h('dd', null, S.kargo ? tl(S.kargo) : 'Ücretsiz'), h('dt', { class: 'g' }, 'Genel toplam'), h('dd', { class: 'g' }, tl(S.genel))) : h('span', { class: 'solgun' }, b ? 'Ürün ekleyince tutar burada hesaplanır.' : 'Önce bayi seçin.'),
+        kart(kartBas('Özet'), kartIc(S && S.kalemler.length ? h('dl', { class: 'toplamlar', style: 'max-width:none' }, h('dt', null, 'Liste toplamı'), h('dd', null, tl(S.liste)), h('dt', null, 'İskonto'), h('dd', { class: 'alacak' }, '− ' + tl(S.iskonto)), h('dt', null, 'KDV hariç'), h('dd', null, tl(S.ara)), h('dt', null, 'KDV'), h('dd', null, tl(S.kdv)), S.teslimat_ucreti ? [h('dt', null, 'Müşteriye gönderim'), h('dd', null, tl(S.teslimat_ucreti))] : [h('dt', null, 'Kargo'), h('dd', null, S.kargo ? tl(S.kargo) : 'Ücretsiz')], h('dt', { class: 'g' }, 'Genel toplam'), h('dd', { class: 'g' }, tl(S.genel))) : h('span', { class: 'solgun' }, b ? 'Ürün ekleyince tutar burada hesaplanır.' : 'Önce bayi seçin.'),
           S && S.hatalar.filter((x) => !x.sku).map((x) => h('div', { style: 'margin-top:10px' }, notK(x.hata, 's'))))),
         S && S.kalemler.length ? kart(kartBas('Ödeme yöntemi'), kartIc(yontemEl, cariKapali ? h('div', { style: 'margin-top:12px' }, zor.el) : null, h('div', { style: 'margin-top:14px' }, olustur))) : null);
     }
@@ -448,8 +633,10 @@
 
   // ---------------------------------------------------------------- bayiler
   const BF = { q: '', grup: '', tip: '', durum: '', risk: '', bolge: '', s: 1, n: 50 };
-  async function bayilerSayfa() {
-    const ic = duzen({ aktif: 'bayi.liste', baslik: 'Bayiler', sag: bagA('Yeni bayi', '#/bayi/yeni', 'ana', 'arti') });
+  const BF_A = ['q', 'grup', 'tip', 'durum', 'risk', 'bolge', 'ds', 's'];
+  async function bayilerSayfa(q) {
+    Object.assign(BF, { q: '', grup: BF.grup || '', tip: '', durum: '', risk: '', bolge: '', ds: '', s: 1, n: 50, n0: 50 }); urlOku(q, BF, BF_A);
+    const ic = duzen({ aktif: 'bayi.liste', baslik: 'Bayiler', alt: 'Bayi hesapları, ticari koşullar ve risk durumu', yol: [['Bayiler']], sag: bagA('Yeni bayi', '#/bayi/yeni', 'ana', 'arti') });
     ic.append(kart(iskelet(8, 6)));
     const d = await api('/bayiler'), L = d.bayiler, G = d.gruplar;
     const bolgeler = [...new Set(L.map((b) => b.bolge).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
@@ -461,28 +648,28 @@
     function ciz() {
       const q = trK(BF.q);
       const F = L.filter((b) => (!q || trK([b.firma, b.yetkili, b.eposta, b.il, b.ilce, b.tel].join(' ')).includes(q)) && (!BF.grup || (BF.grup === '-' ? !b.grup : b.grup === BF.grup)) && (!BF.tip || b.hesap.tip === BF.tip) && (!BF.bolge || b.bolge === BF.bolge)
-        && (!BF.durum || (BF.durum === 'aktif' ? b.aktif : !b.aktif)) && (!BF.risk || (BF.risk === 'gecikme' ? b.cari.vadesi_gecen > 0 : BF.risk === 'limit' ? b.doluluk != null && b.doluluk >= 80 : b.cari.bakiye > 0)));
-      const { dilim, alt } = sayfala(F, BF, ciz);
+        && (!BF.durum || (BF.durum === 'aktif' ? b.aktif : !b.aktif)) && (!BF.ds || (BF.ds === 'evet' ? b.dropship : !b.dropship)) && (!BF.risk || (BF.risk === 'gecikme' ? b.cari.vadesi_gecen > 0 : BF.risk === 'limit' ? b.doluluk != null && b.doluluk >= 80 : b.cari.bakiye > 0)));
+      const { dilim, alt } = sayfala(F, BF, ciz); urlYaz('/bayiler', BF, BF_A);
       rc(govde, tablo(['Bayi', 'Grup / bölge', 'Hesap', ['İskonto', 'sag'], ['Bakiye', 'sag'], ['Vadesi geçen', 'sag'], 'Limit', 'Son ödeme', 'Son giriş'], dilim.map((b) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/bayi/' + b.id) },
-        td([h('span', { class: 'kalin' }, b.firma, !b.aktif ? [' ', rozet('Pasif', '', 1)] : null), h('span', { class: 'alt-s' }, [b.yetkili, [b.ilce, b.il].filter(Boolean).join(' / ')].filter(Boolean).join(' · ') || b.eposta)], 'bas-h'),
+        td([h('span', { class: 'kalin' }, b.firma, !b.aktif ? [' ', rozet('Pasif', '', 1)] : null, b.dropship ? [' ', rozet('Dropship', 'mor', 1)] : null), h('span', { class: 'alt-s' }, [b.yetkili, [b.ilce, b.il].filter(Boolean).join(' / ')].filter(Boolean).join(' · ') || b.eposta)], 'bas-h'),
         td([b.grup_ad ? h('span', { class: 'etk m' }, b.grup_ad) : h('span', { class: 'solgun' }, 'Grupsuz'), b.bolge || b.temsilci ? h('span', { class: 'alt-s' }, [b.bolge, b.temsilci].filter(Boolean).join(' · ')) : null], null, 'Grup'),
         td([h('span', null, HESAP_K[b.hesap.tip]), b.hesap.vade_gun ? h('span', { class: 'alt-s' }, b.hesap.vade_gun + ' gün vade') : null], null, 'Hesap'),
         td(b.iskonto == null ? h('span', { class: 'solgun' }, '%' + (b.grup_iskonto || 0) + ' (grup)') : '%' + b.iskonto, 'sag', 'İskonto'),
         td(tl(b.cari.bakiye), 'sag kalin', 'Bakiye'), td(b.cari.vadesi_gecen > 0 ? [h('span', { class: 'borc kalin' }, tl(b.cari.vadesi_gecen)), h('span', { class: 'alt-s' }, b.cari.gecikme_gun + ' gün')] : h('span', { class: 'solgun' }, '—'), 'sag', 'Vadesi geçen'),
         td(b.hesap.tip === 'limitli' ? dolulukEl(b) : h('span', { class: 'solgun' }, b.hesap.tip === 'pesin' ? 'Peşin' : 'Limit yok'), null, 'Limit'),
         td(b.son_odeme ? [tl(b.son_odeme.tutar), h('span', { class: 'alt-s' }, tarih(b.son_odeme.t))] : h('span', { class: 'solgun' }, '—'), null, 'Son ödeme'), td(once(b.son_giris), 'solgun', 'Son giriş'))),
-        bos(L.length ? 'Bu filtreyle bayi yok' : 'Henüz bayi yok', L.length ? 'Filtreleri değiştirin.' : 'Yeni bayi ekleyin ya da başvuruları dönüştürün.', L.length ? null : bagA('Yeni bayi', '#/bayi/yeni', 'ana', 'arti'), 'bina'), { yigin: true }), alt);
+        bos(L.length ? 'Bu filtreyle bayi yok' : 'Henüz bayi yok', L.length ? 'Filtreleri değiştirin.' : 'Yeni bayi ekleyin ya da başvuruları dönüştürün.', L.length ? null : bagA('Yeni bayi', '#/bayi/yeni', 'ana', 'arti'), 'bina'), { yigin: true, uzun: true }), alt);
     }
     let z; ara.oninput = () => { clearTimeout(z); z = setTimeout(() => { BF.q = ara.value.trim(); BF.s = 1; ciz(); }, 120); };
     rc(ic, kart(h('div', { class: 'kpi-serit', style: '--n:5' }, kpi('Bayi', sayiF(L.length), L.filter((b) => b.aktif).length + ' aktif'), kpi('Toplam alacak', tl(L.reduce((a, b) => a + Math.max(0, b.cari.bakiye), 0))), kpi('Vadesi geçen', tl(vg.reduce((a, b) => a + b.cari.vadesi_gecen, 0)), vg.length + ' bayide', vg.length ? 'kotu' : ''), kpi('Limiti %80+ dolu', sayiF(dolu.length), 'limitli hesaplardan'), kpi('Grup', sayiF(G.length), h('a', { class: 'bag', href: '#/gruplar' }, 'Grupları yönet')))),
-      kart(h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), fS('grup', [...G.map((g) => [g.id, g.ad]), ['-', 'Grupsuz']], 'Grup: tümü'), fS('tip', Object.entries(HESAP_K), 'Hesap: tümü'), bolgeler.length ? fS('bolge', bolgeler.map((b) => [b, b]), 'Bölge: tümü') : null, fS('risk', [['gecikme', 'Vadesi geçen'], ['limit', 'Limiti %80+ dolu'], ['bakiye', 'Borcu olan']], 'Risk: tümü'), fS('durum', [['aktif', 'Aktif'], ['pasif', 'Pasif']], 'Durum: tümü')), govde));
+      kart(h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), fS('grup', [...G.map((g) => [g.id, g.ad]), ['-', 'Grupsuz']], 'Grup: tümü'), fS('tip', Object.entries(HESAP_K), 'Hesap: tümü'), bolgeler.length ? fS('bolge', bolgeler.map((b) => [b, b]), 'Bölge: tümü') : null, fS('risk', [['gecikme', 'Vadesi geçen'], ['limit', 'Limiti %80+ dolu'], ['bakiye', 'Borcu olan']], 'Risk: tümü'), fS('ds', [['evet', 'Dropship yapan'], ['hayir', 'Dropship yapmayan']], 'Gönderim: tümü'), fS('durum', [['aktif', 'Aktif'], ['pasif', 'Pasif']], 'Durum: tümü')), govde));
     ciz();
   }
 
   // ---------- bayi formu (yeni ve düzenleme ortak) ----------
   function bayiDurum(b) {
     return { id: b.id || null, firma: b.firma || '', yetkili: b.yetkili || '', eposta: b.eposta || '', tel: b.tel || '', vergi_dairesi: b.vergi_dairesi || '', vergi_no: b.vergi_no || '', il: b.il || '', ilce: b.ilce || '', bolge: b.bolge || '', temsilci: b.temsilci || '', ic_not: b.ic_not || '',
-      grup: b.grup || '', iskonto: b.iskonto == null ? '' : b.iskonto, marka_iskonto: { ...(b.marka_iskonto || {}) }, ozel_fiyat: { ...(b.ozel_fiyat || {}) }, hesap: { tip: 'pesin', limit: 0, vade_gun: 30, vade_engel: true, ...(b.hesap || {}) },
+      grup: b.grup || '', iskonto: b.iskonto == null ? '' : b.iskonto, marka_iskonto: { ...(b.marka_iskonto || {}) }, kategori_iskonto: { ...(b.kategori_iskonto || {}) }, dropship: !!b.dropship, mahalle: b.mahalle || '', adres: b.adres || '', posta_kodu: b.posta_kodu || '', ozel_fiyat: { ...(b.ozel_fiyat || {}) }, hesap: { tip: 'pesin', limit: 0, vade_gun: 30, vade_engel: true, ...(b.hesap || {}) },
       adresler: (b.adresler || []).map((a) => ({ ...a })), kisiler: (b.kisiler || []).map((k) => ({ ...k })), aktif: b.aktif !== false, sifre: '' };
   }
   const bagla = (F, k, el, sayiMi) => { el.addEventListener('input', () => { F[k] = el.type === 'checkbox' ? el.checked : el.value; }); el.addEventListener('change', () => { F[k] = el.type === 'checkbox' ? el.checked : el.value; }); return el; };
@@ -492,8 +679,8 @@
       alan('Firma unvanı', I('firma', { required: true })), alan('Yetkili kişi', I('yetkili')),
       alan('Vergi dairesi', I('vergi_dairesi')), alan('Vergi / TC kimlik no', I('vergi_no', { inputMode: 'numeric' })),
       alan('Cep telefonu', bagla(F, 'tel', h('input', { type: 'tel', value: F.tel, placeholder: '05xx xxx xx xx' })), 'Ödeme hatırlatma SMS’i bu numaraya gider.'), alan('E-posta', bagla(F, 'eposta', h('input', { type: 'email', value: F.eposta, required: true })), 'Bayi bu adresle giriş yapar.'),
-      alan('İl', I('il')), alan('İlçe', I('ilce')),
-      alan('Bölge', I('bolge', { placeholder: 'Ör. Ege, İç Anadolu', list: 'bolge-l' }), null, true), alan('Satış temsilcisi', I('temsilci', { placeholder: 'Bayiden sorumlu kişi' }), null, true))));
+      alan('Bölge', I('bolge', { placeholder: 'Ör. Ege, İç Anadolu', list: 'bolge-l' }), null, true), alan('Satış temsilcisi', I('temsilci', { placeholder: 'Bayiden sorumlu kişi' }), null, true)),
+      h('div', { style: 'margin-top:16px' }, h('div', { class: 'alt-bas' }, 'Firma (fatura) adresi'), adresSec(F, { degisti: kirlet }))));
   }
   function bolumKisiler(F) {
     const kap = h('div');
@@ -515,7 +702,8 @@
       rc(k, tipK, H.tip !== 'pesin' ? h('div', { style: 'margin-top:16px' }, izgara(3, H.tip === 'limitli' ? alan('Kredi limiti', ekli(lim, '₺', true), 'Bakiye bu tutarı aşamaz (KDV dahil).') : null, alan('Vade', ekli(vade, 'gün'), 'Sipariş tarihinden itibaren.')), h('div', { style: 'margin-top:14px' }, en.el)) : null);
     };
     ciz();
-    return kart(kartBas('Hesap ve kredi limiti', 'Bayinin hangi koşulla sipariş verebileceği'), kartIc(k));
+    const ds = anahtar(F.dropship, 'Dropshipping (müşterisine gönderim) yapabilir', 'Bayi siparişte müşterisinin adresini girebilir ya da kendi kargo etiketini yükleyebilir. Gönderim ücretleri Ayarlar › Sipariş kurallarında.'); ds.c.onchange = () => { F.dropship = ds.c.checked; kirlet(); };
+    return [kart(kartBas('Hesap ve kredi limiti', 'Bayinin hangi koşulla sipariş verebileceği'), kartIc(k)), kart(kartBas('Gönderim yetkisi'), kartIc(ds.el))];
   }
   function bolumTicari(F, U, G) {
     const markalar = [...new Set(U.map((u) => u.marka).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
@@ -523,16 +711,19 @@
     const isk = sayiInp(F.iskonto, { min: 0, max: 100 }), iskIp = h('span', { class: 'ip' });
     const gAl = () => G.find((g) => g.id === F.grup);
     const ipGuncel = () => { const g = gAl(); isk.placeholder = g ? 'Grup oranı %' + (g.iskonto || 0) : '0'; rc(iskIp, g ? 'Boş bırakılırsa grubun oranı (%' + (g.iskonto || 0) + ') geçerli olur.' : 'Liste fiyatından düşülen oran.'); };
-    grupSec.onchange = () => { F.grup = grupSec.value; ipGuncel(); cizOF(); cizMI(); kirlet(); }; isk.oninput = () => (F.iskonto = isk.value); ipGuncel();
-    const mi = h('div'), cizMI = () => { const g = gAl(); rc(mi, izgara(3, markalar.map((m) => { const e = sayiInp(F.marka_iskonto[m] ?? '', { min: 0, max: 100, placeholder: g && g.marka_iskonto && g.marka_iskonto[m] != null ? 'Grup %' + g.marka_iskonto[m] : 'Genel oran' }); e.oninput = () => { if (e.value === '') delete F.marka_iskonto[m]; else F.marka_iskonto[m] = e.value; }; return alan(m, ekli(e, '%')); }))); };
+    grupSec.onchange = () => { F.grup = grupSec.value; ipGuncel(); cizOF(); cizMI(); cizKI(); kirlet(); }; isk.oninput = () => (F.iskonto = isk.value); ipGuncel();
+    const mi = h('div'), cizMI = () => { const g = gAl(); rc(mi, markaIsk(markalar, F.marka_iskonto, (m) => (g && g.marka_iskonto && g.marka_iskonto[m] != null ? 'Grup %' + g.marka_iskonto[m] : 'Genel oran'))); };
     cizMI();
+    const ki = h('div'), cizKI = () => { const g = gAl(); rc(ki, KAT && KAT.length ? katIskTablo(KAT, F.kategori_iskonto, (k) => g && g.kategori_iskonto && g.kategori_iskonto[k.ad] != null ? { oran: g.kategori_iskonto[k.ad], kaynak: 'grup' } : k.iskonto != null ? { oran: k.iskonto, kaynak: 'kategori varsayılanı' } : { oran: null }, kirlet) : h('span', { class: 'solgun' }, 'Kategori yok')); };
+    const KAT = (bolumTicari.K || []); cizKI();
     const of = h('div'), skuBul = (sku) => { for (const u of U) for (const v of u.varyantlar || []) if (v.sku === sku) return { u, v }; return null; };
-    const cizOF = () => { const g = gAl(), K = Object.keys(F.ozel_fiyat); rc(of, K.length ? h('div', { class: 'tablo-sar' }, h('table', { class: 'tablo' }, h('thead', null, h('tr', null, h('th', null, 'Ürün'), h('th', { class: 'sag' }, 'Liste'), g ? h('th', { class: 'sag' }, 'Grup fiyatı') : null, h('th', { class: 'sag' }, 'Bayiye net (KDV dahil)'), h('th', { class: 'sag' }, 'İndirim'), h('th'))),
-      h('tbody', null, K.map((sku) => { const o = skuBul(sku), e = sayiInp(F.ozel_fiyat[sku], { min: 0, style: 'width:130px;text-align:right', 'aria-label': 'Net fiyat' }), ind = h('span', { class: 'solgun' }); const g2 = () => rc(ind, o && +e.value > 0 ? '%' + Math.round((1 - e.value / o.v.liste) * 1000) / 10 : '—'); e.oninput = () => { F.ozel_fiyat[sku] = e.value; g2(); }; g2();
-        return h('tr', null, td(h('div', { class: 'urun-h' }, kucukGorsel(o ? gorselListe(o.u)[0] : ''), h('div', null, h('b', null, o ? o.u.ad : sku), h('small', null, (o && o.v.ad ? o.v.ad + ' · ' : '') + sku + (o ? '' : ' · ürün bulunamadı'))))), td(o ? tl(o.v.liste) : '—', 'sag'), g ? td(g.ozel_fiyat && g.ozel_fiyat[sku] ? tl(g.ozel_fiyat[sku]) : '—', 'sag solgun') : null, td(e, 'sag'), td(ind, 'sag'), td(btn(null, 'sade kucuk ikon', () => { delete F.ozel_fiyat[sku]; cizOF(); kirlet(); }, 'cop', { 'aria-label': 'Kaldır' }), 'dar')); })))) : h('p', { class: 'solgun', style: 'margin:0;font-size:13.5px' }, 'Özel fiyat yok. Bu bayiye ürün bazında sabit net fiyat vermek için ürün ekleyin.')); };
+    const cizOF = () => { const g = gAl(), K = Object.keys(F.ozel_fiyat); rc(of, K.length ? h('div', { class: 'tablo-sar' }, h('table', { class: 'tablo' }, h('thead', null, h('tr', null, h('th', null, 'Ürün'), h('th', { class: 'sag' }, 'Liste (KDV dahil)'), g ? h('th', { class: 'sag' }, 'Grup fiyatı') : null, h('th', { class: 'sag' }, 'Bayiye net (KDV dahil)'), h('th', { class: 'sag' }, 'İndirim'), h('th'))),
+      h('tbody', null, K.map((sku) => { const o = skuBul(sku), e = sayiInp(F.ozel_fiyat[sku], { min: 0, style: 'width:130px;text-align:right', 'aria-label': 'Net fiyat' }), ind = h('span', { class: 'solgun' }); const kh = h('span', { class: 'alt-s kdv-h' }); const g2 = () => { rc(ind, o && +e.value > 0 ? '%' + Math.round((1 - e.value / o.v.liste) * 1000) / 10 : '—'); rc(kh, o && +e.value > 0 ? 'KDV hariç ' + tl(haric(e.value, o.u.kdv ?? 20)) : ''); }; e.oninput = () => { F.ozel_fiyat[sku] = e.value; g2(); }; g2();
+        return h('tr', null, td(h('div', { class: 'urun-h' }, kucukGorsel(o ? gorselListe(o.u)[0] : ''), h('div', null, h('b', null, o ? o.u.ad : sku), h('small', null, (o && o.v.ad ? o.v.ad + ' · ' : '') + sku + (o ? '' : ' · ürün bulunamadı'))))), td(o ? kdvD(o.v.liste, haric(o.v.liste, o.u.kdv ?? 20)) : '—', 'sag'), g ? td(g.ozel_fiyat && g.ozel_fiyat[sku] ? tl(g.ozel_fiyat[sku]) : '—', 'sag solgun') : null, td([e, kh], 'sag'), td(ind, 'sag'), td(btn(null, 'sade kucuk ikon', () => { delete F.ozel_fiyat[sku]; cizOF(); kirlet(); }, 'cop', { 'aria-label': 'Kaldır' }), 'dar')); })))) : h('p', { class: 'solgun', style: 'margin:0;font-size:13.5px' }, 'Özel fiyat yok. Bu bayiye ürün bazında sabit net fiyat vermek için ürün ekleyin.')); };
     cizOF();
     const ofSec = secici({ yer: 'Ürün ya da kod arayın, özel fiyat ekleyin', ara: (t) => varyantAra(U, t).filter((x) => F.ozel_fiyat[x.deger.v.sku] == null), sec: ({ v }) => { const g = gAl(), b0 = g && g.ozel_fiyat && g.ozel_fiyat[v.sku]; F.ozel_fiyat[v.sku] = b0 || Math.round(v.liste * (1 - (+(F.iskonto === '' ? g ? g.iskonto : 0 : F.iskonto) || 0) / 100) * 100) / 100; cizOF(); kirlet(); } });
     return [kart(kartBas('Bayi grubu ve iskonto', 'Grup, bayinin fiyat listesidir; bayide yazılan oran gruptakini geçersiz kılar'), kartIc(izgara(2, alan('Bayi grubu / fiyat listesi', grupSec, h('a', { class: 'bag', href: '#/gruplar' }, 'Grupları düzenle')), h('div', { class: 'alan' }, h('label', { for: isk.id = 'isk' + ++alanNo }, 'Genel iskonto'), ekli(isk, '%'), iskIp)))),
+      kart(kartBas('Kategoriye göre iskonto', 'Öncelik: ürüne özel fiyat › bayi kategori › grup kategori › bayi marka › grup marka › kategori varsayılanı › genel. Kademe iskontosu bunun üstüne eklenir.'), kartIc(ki)),
       kart(kartBas('Markaya göre iskonto', 'Boş bırakılan markada genel iskonto uygulanır'), kartIc(markalar.length ? mi : h('span', { class: 'solgun' }, 'Ürün markası yok'))),
       kart(kartBas('Ürüne özel net fiyat', 'Bu ürünlerde iskonto ve kademe uygulanmaz; yazılan KDV dahil fiyat geçerlidir'), kartIc(ofSec, h('div', { style: 'margin-top:12px' }, of)))];
   }
@@ -540,9 +731,9 @@
     const kap = h('div');
     const ciz = () => rc(kap, F.adresler.length ? F.adresler.map((a, i) => h('div', { style: 'border:1px solid var(--cizgi);border-radius:12px;padding:14px;margin-bottom:12px' },
       h('div', { class: 'satir-b', style: 'justify-content:space-between;margin-bottom:10px' }, h('b', null, (i + 1) + '. adres' + (i === 0 ? ' (varsayılan)' : '')), h('div', { class: 'satir-b' }, i > 0 ? btn('Varsayılan yap', 'sade kucuk', () => { F.adresler.unshift(F.adresler.splice(i, 1)[0]); ciz(); kirlet(); }) : null, btn(null, 'sade kucuk ikon', () => { F.adresler.splice(i, 1); ciz(); kirlet(); }, 'cop', { 'aria-label': 'Adresi sil' }))),
-      izgara(3, ...[['baslik', 'Adres adı', 'Ör. Depo, Mağaza'], ['ad', 'Teslim alacak kişi'], ['tel', 'Telefon'], ['il', 'İl'], ['ilce', 'İlçe']].map(([k, et, yer]) => alan(et, inp(a[k], { placeholder: yer || '', oninput: (e) => (a[k] = e.target.value) })))),
-      h('div', { style: 'margin-top:12px' }, alan('Açık adres', ta(a.adres, 2, { oninput: (e) => (a.adres = e.target.value) }))))) : h('p', { class: 'solgun', style: 'margin:0 0 8px' }, 'Kayıtlı adres yok. Bayi de kendi panelinden adres ekleyebilir.'),
-      btn('Adres ekle', 'kucuk', () => { F.adresler.push({ baslik: '', ad: F.yetkili, tel: F.tel, il: F.il, ilce: F.ilce, adres: '' }); ciz(); kirlet(); }, 'arti'));
+      izgara(3, ...[['baslik', 'Adres adı', 'Ör. Depo, Mağaza'], ['ad', 'Teslim alacak kişi'], ['tel', 'Telefon']].map(([k, et, yer]) => alan(et, inp(a[k], { placeholder: yer || '', oninput: (e) => (a[k] = e.target.value) })))),
+      h('div', { style: 'margin-top:12px' }, adresSec(a, { degisti: kirlet })), !a.mahalle && a.adres ? h('p', { class: 'ip', style: 'margin:8px 0 0' }, 'Eski kayıt: mahalle seçilmemiş. Değiştirmezseniz olduğu gibi kalır.') : null)) : h('p', { class: 'solgun', style: 'margin:0 0 8px' }, 'Kayıtlı adres yok. Bayi de kendi panelinden adres ekleyebilir.'),
+      btn('Adres ekle', 'kucuk', () => { F.adresler.push({ baslik: '', ad: F.yetkili, tel: F.tel, il: F.il, ilce: F.ilce, mahalle: F.mahalle, adres: '' }); ciz(); kirlet(); }, 'arti'));
     ciz();
     return kart(kartBas('Teslimat adresleri', 'Siparişte seçilen adresler'), kartIc(kap));
   }
@@ -555,8 +746,8 @@
       h('div', { class: 'alan' }, h('label', { for: s.id = 'sf' + ++alanNo }, yeni ? 'İlk şifre' : 'Yeni şifre'), h('div', { class: 'satir-b', style: 'flex-wrap:nowrap' }, s, btn('Oluştur', '', uret)), h('span', { class: 'ip' }, 'En az 8 karakter; harf ve rakam içermeli.'))), h('div', { style: 'margin-top:16px' }, ak.el))),
       kart(kartBas('İç not', 'Bayi görmez'), kartIc(icn))];
   }
-  const bayiGovde = (F, basvuru) => ({ id: F.id, basvuru: basvuru || undefined, firma: F.firma, yetkili: F.yetkili, eposta: F.eposta, tel: F.tel, vergi_dairesi: F.vergi_dairesi, vergi_no: F.vergi_no, il: F.il, ilce: F.ilce, bolge: F.bolge, temsilci: F.temsilci, ic_not: F.ic_not,
-    grup: F.grup, iskonto: F.iskonto, marka_iskonto: F.marka_iskonto, ozel_fiyat: F.ozel_fiyat, hesap: F.hesap, adresler: F.adresler, kisiler: F.kisiler, aktif: F.aktif, sifre: F.sifre || undefined });
+  const bayiGovde = (F, basvuru) => ({ id: F.id, basvuru: basvuru || undefined, firma: F.firma, yetkili: F.yetkili, eposta: F.eposta, tel: F.tel, vergi_dairesi: F.vergi_dairesi, vergi_no: F.vergi_no, il: F.il, ilce: F.ilce, mahalle: F.mahalle, adres: F.adres, bolge: F.bolge, temsilci: F.temsilci, ic_not: F.ic_not,
+    grup: F.grup, iskonto: F.iskonto, marka_iskonto: F.marka_iskonto, kategori_iskonto: F.kategori_iskonto, dropship: F.dropship, ozel_fiyat: F.ozel_fiyat, hesap: F.hesap, adresler: F.adresler, kisiler: F.kisiler, aktif: F.aktif, sifre: F.sifre || undefined });
   // kaydet çubuğu: değişiklik olunca uyarı metni
   let KIRLI = null; const kirlet = () => KIRLI && KIRLI();
   function kaydetCubuk(et, is, ek) {
@@ -572,11 +763,11 @@
   async function yeniBayi(q) {
     const bid = new URLSearchParams(q || '').get('basvuru');
     const ic = duzen({ aktif: 'bayi.yeni', baslik: 'Yeni bayi', yol: [['Bayiler', '#/bayiler'], ['Yeni bayi']] });
-    const [U, Gd, BS] = await Promise.all([urunleriAl(), api('/gruplar'), bid ? api('/basvurular') : Promise.resolve(null)]);
+    const [U, Gd, BS, KK] = await Promise.all([urunleriAl(), api('/gruplar'), bid ? api('/basvurular') : Promise.resolve(null), kategorileriAl()]); bolumTicari.K = KK;
     const F = bayiDurum({ hesap: { tip: 'pesin', limit: 0, vade_gun: 30, vade_engel: true } });
     const B = BS && BS.basvurular.find((x) => x.id === bid);
-    if (B) Object.assign(F, { firma: B.firma, yetkili: B.yetkili, eposta: B.eposta, tel: B.tel, il: B.il, vergi_no: B.vergi_no, ic_not: B.not ? 'Başvuru notu: ' + B.not : '' });
-    const form = izle(h('div', { class: 'duz-ic' }, B ? notK('“' + B.firma + '” başvurusundan oluşturuluyor. Kayıttan sonra başvuru “Bayi yapıldı” olarak işaretlenir.', 'y') : null, bolumFirma(F), bolumKisiler(F), bolumTicari(F, U, Gd.gruplar), bolumHesap(F), bolumAdres(F), bolumGiris(F, true)));
+    if (B) { Object.assign(F, { firma: B.firma, yetkili: B.yetkili, eposta: B.eposta, tel: B.tel, il: B.il, ilce: B.ilce || '', mahalle: B.mahalle || '', adres: B.adres || '', vergi_dairesi: B.vergi_dairesi || '', vergi_no: B.vergi_no, ic_not: B.not ? 'Başvuru notu: ' + B.not : '' }); if (B.adres) F.adresler.push({ baslik: 'Merkez', ad: B.yetkili, tel: B.tel, il: B.il, ilce: B.ilce || '', mahalle: B.mahalle || '', adres: B.adres }); }
+    const form = izle(h('div', { class: 'duz-ic' }, B ? notK('“' + B.firma + '” başvurusundan oluşturuluyor. Kayıttan sonra başvuru “Bayi yapıldı” olarak işaretlenir.', 'y') : null, bolumFirma(F), bolumKisiler(F), bolumTicari(F, U, Gd.gruplar), ...bolumHesap(F), bolumAdres(F), bolumGiris(F, true)));
     rc(ic, form, kaydetCubuk('Bayiyi oluştur', async () => { const r = await api('/bayi', bayiGovde(F, B && B.id)); bildir('Bayi oluşturuldu'); await rozetAl(); location.hash = '#/bayi/' + r.id; }, bagA('Vazgeç', '#/bayiler', 'sade')));
   }
 
@@ -585,13 +776,13 @@
   async function bayiSayfa(id, sekme) {
     sekme = BSEKME.some(([k]) => k === sekme) ? sekme : 'ozet';
     const ic0 = duzen({ aktif: 'bayi.liste', baslik: 'Bayi', yol: [['Bayiler', '#/bayiler'], ['…']] }); ic0.append(kart(iskelet(5, 4)));
-    const [d, U] = await Promise.all([api('/bayi/' + id), urunleriAl()]), b = d.bayi, c = b.cari, F = bayiDurum(b);
+    const [d, U, KK] = await Promise.all([api('/bayi/' + id), urunleriAl(), kategorileriAl()]), b = d.bayi, c = b.cari, F = bayiDurum(b); bolumTicari.K = KK;
     const tahsilat = () => hareketCekmece(b, 'odeme');
     const ic = duzen({ aktif: 'bayi.liste', baslik: b.firma, yol: [['Bayiler', '#/bayiler'], [b.firma]], kaydir: true,
       sag: [btn('Tahsilat ekle', '', tahsilat, 'tl'), bagA('Sipariş aç', '#/siparis/yeni?bayi=' + b.id, 'ana', 'arti')] });
     const kpi = (et, v, alt, ek) => h('div', { class: 'kpi ' + (ek || '') }, h('em', null, et), h('strong', null, v), alt ? h('small', null, alt) : null);
     const ust = h('div', { style: 'margin-bottom:16px' },
-      h('div', { class: 'satir-b', style: 'margin-bottom:12px' }, b.aktif ? rozet('Aktif', 'yesil') : rozet('Pasif', ''), rozet(HESAP_K[b.hesap.tip], b.hesap.tip === 'pesin' ? '' : 'mavi', 1), b.grup_ad ? rozet(b.grup_ad, 'mor', 1) : null, b.bolge ? rozet(b.bolge, '', 1) : null, b.temsilci ? h('span', { class: 'solgun', style: 'font-size:13px' }, 'Temsilci: ' + b.temsilci) : null),
+      h('div', { class: 'satir-b', style: 'margin-bottom:12px' }, b.aktif ? rozet('Aktif', 'yesil') : rozet('Pasif', ''), rozet(HESAP_K[b.hesap.tip], b.hesap.tip === 'pesin' ? '' : 'mavi', 1), b.dropship ? rozet('Dropshipping', 'mor', 1) : null, b.grup_ad ? rozet(b.grup_ad, 'mor', 1) : null, b.bolge ? rozet(b.bolge, '', 1) : null, b.temsilci ? h('span', { class: 'solgun', style: 'font-size:13px' }, 'Temsilci: ' + b.temsilci) : null),
       kart(h('div', { class: 'kpi-serit', style: '--n:5' }, kpi('Bakiye', tl(c.bakiye), c.bakiye < 0 ? 'Bayi alacaklı' : null), kpi('Vadesi geçen', tl(c.vadesi_gecen), c.gecikme_gun ? c.gecikme_gun + ' gün gecikme' : 'Gecikme yok', c.vadesi_gecen > 0 ? 'kotu' : ''),
         h('div', { class: 'kpi' }, h('em', null, b.hesap.tip === 'limitli' ? 'Kullanılabilir limit' : 'Kredi'), h('strong', null, b.hesap.tip === 'pesin' ? 'Peşin' : c.kullanilabilir == null ? 'Limit yok' : tl(c.kullanilabilir)), b.hesap.tip === 'limitli' ? h('div', { style: 'margin-top:6px' }, dolulukEl(b)) : h('small', null, b.hesap.vade_gun ? b.hesap.vade_gun + ' gün vade' : '')),
         kpi('Son ödeme', b.son_odeme ? tl(b.son_odeme.tutar) : '—', b.son_odeme ? tarih(b.son_odeme.t) + ' · ' + once(b.son_odeme.t) : 'Kayıt yok'), kpi('Ort. ödeme süresi', b.ort_odeme_gun == null ? '—' : b.ort_odeme_gun + ' gün', 'Borçtan ödemeye'))),
@@ -605,13 +796,13 @@
         yasKart(Y, 'Alacak yaşlandırma', true),
         kart(kartBas('Açık borçlar', 'Vadesine göre, ödenmemiş kalan tutarlar'), tablo(['Tarih', 'Açıklama', 'Vade', ['Kalan', 'sag']], d.acik.slice().sort((a, b2) => a.vade - b2.vade).map((a) => h('tr', null, td(tarih(a.t)), td(a.aciklama), td([tarih(a.vade), a.vade < Date.now() ? h('span', { class: 'alt-s borc' }, Math.floor((Date.now() - a.vade) / 864e5) + ' gün geçti') : h('span', { class: 'alt-s' }, Math.ceil((a.vade - Date.now()) / 864e5) + ' gün kaldı')]), td(tl(a.kalan), 'sag kalin'))), bos('Açık borç yok', null, null, 'tamam'))),
         kart(kartBas('Son siparişler', null, h('a', { class: 'bag', href: '#/bayi/' + b.id + '/siparis' }, 'Tümü')), siparisTablo(sonS, false, true))),
-        h('div', null, kart(kartBas('Firma', null, h('a', { class: 'bag', href: '#/bayi/' + b.id + '/bilgi' }, 'Düzenle')), kartIc(bl([['Yetkili', b.yetkili], ['Telefon', b.tel], ['E-posta', b.eposta], ['Vergi', [b.vergi_dairesi, b.vergi_no].filter(Boolean).join(' · ')], ['Konum', [b.ilce, b.il].filter(Boolean).join(' / ')], ['Bölge', b.bolge], ['Temsilci', b.temsilci], ['Kayıt', tarih(b.t)]]))),
-          kart(kartBas('Ticari koşullar', null, h('a', { class: 'bag', href: '#/bayi/' + b.id + '/ticari' }, 'Düzenle')), kartIc(bl([['Grup', b.grup_ad || 'Yok'], ['Genel iskonto', b.iskonto == null ? '%' + (b.grup_iskonto || 0) + ' (gruptan)' : '%' + b.iskonto], ['Marka iskontosu', Object.keys(b.marka_iskonto).length ? Object.entries(b.marka_iskonto).map(([m, o]) => m + ' %' + o).join(', ') : 'Yok'], ['Özel fiyatlı ürün', Object.keys(b.ozel_fiyat).length + ' ürün'], ['Hesap', HESAP[b.hesap.tip]], ['Vade', b.hesap.vade_gun ? b.hesap.vade_gun + ' gün' : '—'], ['Vade engeli', b.hesap.tip === 'pesin' ? '—' : b.hesap.vade_engel ? 'Açık' : 'Kapalı']]))),
+        h('div', null, kart(kartBas('Firma', null, h('a', { class: 'bag', href: '#/bayi/' + b.id + '/bilgi' }, 'Düzenle')), kartIc(bl([['Yetkili', b.yetkili], ['Telefon', b.tel], ['E-posta', b.eposta], ['Vergi', [b.vergi_dairesi, b.vergi_no].filter(Boolean).join(' · ')], ['Adres', [b.adres, [b.mahalle, b.ilce, b.il].filter(Boolean).join(', ')].filter(Boolean).join(' · ')], ['Bölge', b.bolge], ['Temsilci', b.temsilci], ['Kayıt', tarih(b.t)]]))),
+          kart(kartBas('Ticari koşullar', null, h('a', { class: 'bag', href: '#/bayi/' + b.id + '/ticari' }, 'Düzenle')), kartIc(bl([['Grup', b.grup_ad || 'Yok'], ['Genel iskonto', b.iskonto == null ? '%' + (b.grup_iskonto || 0) + ' (gruptan)' : '%' + b.iskonto], ['Kategori iskontosu', Object.keys(b.kategori_iskonto || {}).length ? Object.entries(b.kategori_iskonto).map(([m, o]) => m + ' %' + o).join(', ') : 'Yok'], ['Marka iskontosu', Object.keys(b.marka_iskonto).length ? Object.entries(b.marka_iskonto).map(([m, o]) => m + ' %' + o).join(', ') : 'Yok'], ['Dropshipping', b.dropship ? 'Açık' : 'Kapalı'], ['Özel fiyatlı ürün', Object.keys(b.ozel_fiyat).length + ' ürün'], ['Hesap', HESAP[b.hesap.tip]], ['Vade', b.hesap.vade_gun ? b.hesap.vade_gun + ' gün' : '—'], ['Vade engeli', b.hesap.tip === 'pesin' ? '—' : b.hesap.vade_engel ? 'Açık' : 'Kapalı']]))),
           (b.kisiler || []).length ? kart(kartBas('Yetkili kişiler'), kartIc(b.kisiler.map((k) => h('div', { style: 'margin-bottom:10px;font-size:13.5px' }, h('div', { class: 'kalin' }, k.ad + (k.gorev ? ' · ' + k.gorev : '')), h('div', { class: 'solgun' }, [k.tel, k.eposta].filter(Boolean).join(' · ')))))) : null,
           b.ic_not ? kart(kartBas('İç not'), kartIc(h('div', { style: 'white-space:pre-wrap;font-size:13.5px' }, b.ic_not))) : null));
     } else if (sekme === 'bilgi') govde = duzenle(bolumFirma(F), bolumKisiler(F));
     else if (sekme === 'ticari') govde = duzenle(bolumTicari(F, U, d.gruplar));
-    else if (sekme === 'hesap') govde = duzenle(b.hesap.tip !== 'pesin' && c.vadesi_gecen > 0 && b.hesap.vade_engel ? notK('Bu bayinin vadesi geçen borcu var; vade engeli açık olduğundan şu an açık hesapla sipariş veremez.', 's') : null, bolumHesap(F));
+    else if (sekme === 'hesap') govde = duzenle(b.hesap.tip !== 'pesin' && c.vadesi_gecen > 0 && b.hesap.vade_engel ? notK('Bu bayinin vadesi geçen borcu var; vade engeli açık olduğundan şu an açık hesapla sipariş veremez.', 's') : null, ...bolumHesap(F));
     else if (sekme === 'adres') govde = duzenle(bolumAdres(F));
     else if (sekme === 'giris') govde = duzenle(bolumGiris(F, false, b));
     else if (sekme === 'siparis') govde = kart(kartBas('Siparişler', d.siparisler.length + ' sipariş', [bagA('Sipariş listesinde aç', '#/siparisler?g=tum&bayi=' + b.id, 'kucuk'), bagA('Sipariş aç', '#/siparis/yeni?bayi=' + b.id, 'kucuk ana', 'arti')]), siparisTablo(d.siparisler, false, true));
@@ -648,31 +839,32 @@
     const ic = duzen({ aktif: 'bayi.grup', baslik: 'Gruplar ve fiyat listeleri', sag: bagA('Yeni grup', '#/grup/yeni', 'ana', 'arti') });
     ic.append(kart(iskelet(4, 5)));
     const G = (await api('/gruplar')).gruplar;
-    rc(ic, notK('Her grup bir fiyat listesidir: genel iskonto, markaya göre iskonto ve ürüne özel net fiyatlar. Gruba bağlı bayi bu koşulları alır; bayi kartında yazılan değer gruptakinin önüne geçer.', ''),
-      kart(kartBas('Gruplar', G.length + ' grup'), tablo(['Grup', ['Genel iskonto', 'sag'], 'Marka iskontosu', ['Özel fiyat', 'sag'], ['Bayi', 'sag'], 'Güncelleme'], G.map((g) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/grup/' + g.id) },
-        td([h('span', { class: 'kalin' }, g.ad), g.aciklama ? h('span', { class: 'alt-s' }, g.aciklama) : null], 'bas-h'), td('%' + (g.iskonto || 0), 'sag kalin', 'Genel iskonto'), td(Object.keys(g.marka_iskonto || {}).length ? Object.entries(g.marka_iskonto).map(([m, o]) => h('span', { class: 'etk' }, m + ' %' + o)) : h('span', { class: 'solgun' }, '—'), null, 'Marka'),
+    rc(ic, notK('Her grup bir fiyat listesidir: genel iskonto, kategoriye ve markaya göre iskonto ve ürüne özel net fiyatlar. Gruba bağlı bayi bu koşulları alır; bayi kartında yazılan değer gruptakinin önüne geçer.', ''),
+      kart(kartBas('Gruplar', G.length + ' grup'), tablo(['Grup', ['Genel iskonto', 'sag'], 'Kategori iskontosu', 'Marka iskontosu', ['Özel fiyat', 'sag'], ['Bayi', 'sag'], 'Güncelleme'], G.map((g) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/grup/' + g.id) },
+        td([h('span', { class: 'kalin' }, g.ad), g.aciklama ? h('span', { class: 'alt-s' }, g.aciklama) : null], 'bas-h'), td('%' + (g.iskonto || 0), 'sag kalin', 'Genel iskonto'), td(Object.keys(g.kategori_iskonto || {}).length ? Object.entries(g.kategori_iskonto).map(([m, o]) => h('span', { class: 'etk' }, m + ' %' + o)) : h('span', { class: 'solgun' }, '—'), null, 'Kategori'), td(Object.keys(g.marka_iskonto || {}).length ? Object.entries(g.marka_iskonto).map(([m, o]) => h('span', { class: 'etk' }, m + ' %' + o)) : h('span', { class: 'solgun' }, '—'), null, 'Marka'),
         td(Object.keys(g.ozel_fiyat || {}).length + ' ürün', 'sag', 'Özel fiyat'), td(h('a', { class: 'bag', href: '#/bayiler', onclick: () => { BF.grup = g.id; } }, g.bayi_sayisi + ' bayi'), 'sag', 'Bayi'), td(tarih(g.guncel || g.t), 'solgun', 'Güncelleme'))),
         bos('Henüz grup yok', 'Ör. “A grubu bayiler %25”, “Peyzaj firmaları”, “Toptancılar”.', bagA('Yeni grup', '#/grup/yeni', 'ana', 'arti'), 'katman'), { yigin: true })));
   }
   async function grupSayfa(id) {
     const yeni = id === 'yeni';
     const ic = duzen({ aktif: 'bayi.grup', baslik: yeni ? 'Yeni grup' : 'Grup', yol: [['Gruplar', '#/gruplar'], [yeni ? 'Yeni grup' : '…']] });
-    const [Gd, U, BL] = await Promise.all([api('/gruplar'), urunleriAl(), api('/bayiler')]);
+    const [Gd, U, BL, KK] = await Promise.all([api('/gruplar'), urunleriAl(), api('/bayiler'), kategorileriAl()]);
     const g0 = yeni ? { ad: '', aciklama: '', iskonto: 0, marka_iskonto: {}, ozel_fiyat: {} } : Gd.gruplar.find((x) => x.id === id);
     if (!g0) { rc(ic, kart(bos('Grup bulunamadı', null, bagA('Gruplara dön', '#/gruplar'), 'katman'))); return; }
-    const F = { id: yeni ? null : g0.id, ad: g0.ad, aciklama: g0.aciklama || '', iskonto: g0.iskonto || 0, marka_iskonto: { ...(g0.marka_iskonto || {}) }, ozel_fiyat: { ...(g0.ozel_fiyat || {}) } };
+    const F = { id: yeni ? null : g0.id, ad: g0.ad, aciklama: g0.aciklama || '', iskonto: g0.iskonto || 0, marka_iskonto: { ...(g0.marka_iskonto || {}) }, kategori_iskonto: { ...(g0.kategori_iskonto || {}) }, ozel_fiyat: { ...(g0.ozel_fiyat || {}) } };
     const ic2 = duzen({ aktif: 'bayi.grup', baslik: yeni ? 'Yeni grup' : g0.ad, yol: [['Gruplar', '#/gruplar'], [yeni ? 'Yeni grup' : g0.ad]], kaydir: true });
     const markalar = [...new Set(U.map((u) => u.marka).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
     const I = (k, el) => { el.oninput = () => (F[k] = el.value); return el; };
     const of = h('div'), skuBul = (sku) => { for (const u of U) for (const v of u.varyantlar || []) if (v.sku === sku) return { u, v }; return null; };
-    const cizOF = () => { const K = Object.keys(F.ozel_fiyat); rc(of, K.length ? tablo(['Ürün', ['Liste', 'sag'], ['Genel iskontoyla', 'sag'], ['Grup net fiyatı', 'sag'], ''], K.map((sku) => { const o = skuBul(sku), e = sayiInp(F.ozel_fiyat[sku], { min: 0, style: 'width:130px;text-align:right', 'aria-label': 'Net fiyat' }); e.oninput = () => (F.ozel_fiyat[sku] = e.value);
-      return h('tr', null, td(h('div', { class: 'urun-h' }, kucukGorsel(o ? gorselListe(o.u)[0] : ''), h('div', null, h('b', null, o ? o.u.ad : sku), h('small', null, (o && o.v.ad ? o.v.ad + ' · ' : '') + sku)))), td(o ? tl(o.v.liste) : '—', 'sag'), td(o ? tl(o.v.liste * (1 - (+F.iskonto || 0) / 100)) : '—', 'sag solgun'), td(e, 'sag'), td(btn(null, 'sade kucuk ikon', () => { delete F.ozel_fiyat[sku]; cizOF(); kirlet(); }, 'cop', { 'aria-label': 'Kaldır' }), 'dar')); })) : h('p', { class: 'solgun', style: 'margin:0;padding:0 20px 18px;font-size:13.5px' }, 'Özel fiyatlı ürün yok. Yukarıdan ürün arayıp ekleyin.')); };
+    const cizOF = () => { const K = Object.keys(F.ozel_fiyat); rc(of, K.length ? tablo(['Ürün', ['Liste (KDV dahil)', 'sag'], ['Genel iskontoyla', 'sag'], ['Grup net fiyatı (KDV dahil)', 'sag'], ''], K.map((sku) => { const o = skuBul(sku), e = sayiInp(F.ozel_fiyat[sku], { min: 0, style: 'width:130px;text-align:right', 'aria-label': 'Net fiyat' }), kh = h('span', { class: 'alt-s kdv-h' }), kg = () => rc(kh, o && +e.value > 0 ? 'KDV hariç ' + tl(haric(e.value, o.u.kdv ?? 20)) : ''); kg(); e.oninput = () => { F.ozel_fiyat[sku] = e.value; kg(); };
+      return h('tr', null, td(h('div', { class: 'urun-h' }, kucukGorsel(o ? gorselListe(o.u)[0] : ''), h('div', null, h('b', null, o ? o.u.ad : sku), h('small', null, (o && o.v.ad ? o.v.ad + ' · ' : '') + sku)))), td(o ? kdvD(o.v.liste, haric(o.v.liste, o.u.kdv ?? 20)) : '—', 'sag'), td(o ? tl(o.v.liste * (1 - (+F.iskonto || 0) / 100)) : '—', 'sag solgun'), td([e, kh], 'sag'), td(btn(null, 'sade kucuk ikon', () => { delete F.ozel_fiyat[sku]; cizOF(); kirlet(); }, 'cop', { 'aria-label': 'Kaldır' }), 'dar')); })) : h('p', { class: 'solgun', style: 'margin:0;padding:0 20px 18px;font-size:13.5px' }, 'Özel fiyatlı ürün yok. Yukarıdan ürün arayıp ekleyin.')); };
     cizOF();
     const ofSec = secici({ yer: 'Ürün ya da kod arayın', ara: (t) => varyantAra(U, t).filter((x) => F.ozel_fiyat[x.deger.v.sku] == null), sec: ({ v }) => { F.ozel_fiyat[v.sku] = Math.round(v.liste * (1 - (+F.iskonto || 0) / 100) * 100) / 100; cizOF(); kirlet(); } });
     const uyeler = BL.bayiler.filter((b) => b.grup === id);
     const form = izle(h('div', { class: 'duz-ic' },
       kart(kartBas('Grup bilgisi'), kartIc(izgara(2, alan('Grup adı', I('ad', inp(F.ad, { placeholder: 'Ör. A grubu bayiler' }))), h('div', { class: 'alan' }, h('label', { for: 'gis' }, 'Genel iskonto'), ekli(I('iskonto', sayiInp(F.iskonto, { id: 'gis', min: 0, max: 100 })), '%'), h('span', { class: 'ip' }, 'Liste fiyatından düşülür.'))), h('div', { style: 'margin-top:14px' }, alan('Açıklama', I('aciklama', inp(F.aciklama, { placeholder: 'Bu grubun kimlere uygulandığı' })), null, true)))),
-      kart(kartBas('Markaya göre iskonto', 'Boş bırakılan markada genel iskonto uygulanır'), kartIc(izgara(3, markalar.map((m) => { const e = sayiInp(F.marka_iskonto[m] ?? '', { min: 0, max: 100, placeholder: 'Genel oran' }); e.oninput = () => { if (e.value === '') delete F.marka_iskonto[m]; else F.marka_iskonto[m] = e.value; }; return alan(m, ekli(e, '%')); })))),
+      kart(kartBas('Kategoriye göre iskonto', 'Bu gruptaki bayilere; bayi kartında kategori oranı yazılırsa o geçerli olur'), kartIc(katIskTablo(KK, F.kategori_iskonto, (k) => (k.iskonto != null ? { oran: k.iskonto, kaynak: 'kategori varsayılanı' } : { oran: null }), kirlet))),
+      kart(kartBas('Markaya göre iskonto', 'Boş bırakılan markada genel iskonto uygulanır'), kartIc(markaIsk(markalar, F.marka_iskonto, () => 'Genel oran'))),
       kart(kartBas('Ürüne özel net fiyatlar', 'KDV dahil; bu ürünlerde iskonto ve kademe uygulanmaz'), kartIc(ofSec), of),
       !yeni ? kart(kartBas('Bu gruptaki bayiler', uyeler.length + ' bayi'), tablo(['Bayi', 'Hesap', ['Bakiye', 'sag']], uyeler.map((b) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/bayi/' + b.id + '/ticari') }, td(b.firma, 'kalin'), td(HESAP_K[b.hesap.tip]), td(tl(b.cari.bakiye), 'sag'))), bos('Bu grupta bayi yok', 'Bayi kartında “Fiyat ve iskonto” bölümünden gruba alın.', null, 'bina'))) : null));
     rc(ic2, form, kaydetCubuk(yeni ? 'Grubu oluştur' : 'Kaydet', async () => { const r = await api('/grup', F); bildir(yeni ? 'Grup oluşturuldu' : 'Grup kaydedildi'); location.hash = '#/grup/' + r.grup.id; if (!yeni) grupSayfa(id); },
@@ -687,8 +879,8 @@
     ic.append(kart(iskelet(4, 5)));
     const L = (await api('/basvurular')).basvurular, F = dur === 'tumu' ? L : L.filter((x) => x.durum === dur);
     rc(ic, kart(h('nav', { class: 'sekmeler', 'aria-label': 'Başvuru durumu' }, [...Object.entries(D), ['tumu', 'Tümü']].map(([k, et]) => h('a', { href: '#/basvurular?durum=' + k, class: k === dur ? 'on' : '' }, et, h('span', { class: 'n' }, k === 'tumu' ? L.length : L.filter((x) => x.durum === k).length)))),
-      tablo(['Başvuru', 'Yetkili / iletişim', 'İl', 'Not', 'Durum', ''], F.map((x) => { const s = sec(x.durum, D, { 'aria-label': 'Durum', style: 'width:auto;min-width:140px;height:34px' }); s.onchange = () => api('/basvuru/' + x.id, { durum: s.value }).then(async () => { bildir('Başvuru güncellendi'); await rozetAl(); basvurular(q); }).catch((e) => bildir(e.message, true));
-        return h('tr', null, td([h('span', { class: 'kalin' }, x.firma), h('span', { class: 'alt-s' }, tarih(x.t, 1) + (x.vergi_no ? ' · VKN ' + x.vergi_no : ''))], 'bas-h'), td([x.yetkili, h('span', { class: 'alt-s' }, [x.tel, x.eposta].filter(Boolean).join(' · '))], null, 'Yetkili'), td(x.il || '—', null, 'İl'), td(x.not ? h('span', { style: 'display:block;max-width:320px;font-size:13px' }, x.not) : '—', 'solgun', 'Not'),
+      tablo(['Başvuru', 'Yetkili / iletişim', 'Adres', 'Not', 'Durum', ''], F.map((x) => { const s = sec(x.durum, D, { 'aria-label': 'Durum', style: 'width:auto;min-width:140px;height:34px' }); s.onchange = () => api('/basvuru/' + x.id, { durum: s.value }).then(async () => { bildir('Başvuru güncellendi'); await rozetAl(); basvurular(q); }).catch((e) => bildir(e.message, true));
+        return h('tr', null, td([h('span', { class: 'kalin' }, x.firma), h('span', { class: 'alt-s' }, tarih(x.t, 1) + (x.vergi_no ? ' · VKN ' + x.vergi_no : ''))], 'bas-h'), td([x.yetkili, h('span', { class: 'alt-s' }, [x.tel, x.eposta].filter(Boolean).join(' · '))], null, 'Yetkili'), td([x.il || '—', x.ilce ? h('span', { class: 'alt-s' }, [x.ilce, x.mahalle].filter(Boolean).join(' · ')) : null, x.adres ? h('span', { class: 'alt-s', style: 'max-width:240px' }, x.adres) : null], null, 'Adres'), td(x.not ? h('span', { style: 'display:block;max-width:320px;font-size:13px' }, x.not) : '—', 'solgun', 'Not'),
           td(x.durum === 'bayi' ? [rozet('Bayi yapıldı', 'yesil'), x.bid ? h('a', { class: 'alt-s bag', href: '#/bayi/' + x.bid }, 'Bayi kartı') : null] : s, null, 'Durum'), td(x.durum !== 'bayi' ? bagA('Bayi yap', '#/bayi/yeni?basvuru=' + x.id, 'kucuk ana', 'arti') : null, 'sag dar')); }),
         bos(dur === 'yeni' ? 'Yeni başvuru yok' : 'Bu durumda başvuru yok', 'Bayi giriş sayfasındaki başvuru formundan gelenler burada listelenir.', null, 'form'), { yigin: true })));
   }
@@ -768,42 +960,45 @@
   let TOPLU_SEC = new Set();
   const kuralOzet = (k) => { k = k || {}; const L = []; if (k.sadece_koli && k.koli > 1) L.push(['Koli ' + k.koli, 'm']); else if (k.koli > 1) L.push(['Koli içi ' + k.koli]); if (k.min > 1) L.push(['En az ' + k.min]); if (k.adim > 1 && !k.sadece_koli) L.push([k.adim + "'şer"]); for (const t of k.kademe || []) L.push([t.min + '+ %' + t.iskonto, 'm']); return L; };
   const kuralVar = (k) => kuralOzet(k).length > 0;
-  const fiyatAraligi = (u) => { const L = (u.varyantlar || []).map((v) => +v.liste || 0).filter((x) => x > 0); if (!L.length) return '—'; const a = Math.min(...L), b = Math.max(...L); return a === b ? tl(a) : tl(a) + ' – ' + tl(b); };
+  const fiyatAraligi = (u) => { const L = (u.varyantlar || []).map((v) => +v.liste || 0).filter((x) => x > 0); if (!L.length) return '—'; const a = Math.min(...L), b = Math.max(...L), k = u.kdv ?? 20;
+    return [h('span', { class: 'kalin' }, a === b ? tl(a) : tl(a) + ' – ' + tl(b)), h('span', { class: 'alt-s kdv-h' }, 'KDV hariç ' + (a === b ? tl(haric(a, k)) : tl(haric(a, k)) + ' – ' + tl(haric(b, k))))]; };
   const stokTop = (u) => { const L = (u.varyantlar || []).filter((v) => v.stok != null); return L.length ? L.reduce((a, v) => a + (+v.stok || 0), 0) : null; };
-  async function urunler() {
-    const ic = duzen({ aktif: 'urun.liste', baslik: 'Ürünler', sag: [bagA('Toplu fiyat ve kural', '#/toplu', '', 'katman'), bagA('Yeni ürün', '#/urun/yeni', 'ana', 'arti')] });
+  const UF_A = ['q', 'kat', 'marka', 'durum', 'kural', 'stok', 'ted', 's', 'n'];
+  async function urunler(q) {
+    if (q !== undefined) { Object.assign(UF, { q: '', kat: '', marka: '', durum: '', kural: '', stok: '', ted: '', s: 1, n: 20 }); urlOku(q, UF, UF_A); }
+    const ic = duzen({ aktif: 'urun.liste', baslik: 'Ürünler', alt: 'Bayi kataloğundaki ürünler; fiyatlar KDV dahil', yol: [['Ürünler']], sag: [bagA('Kategoriler', '#/kategoriler', '', 'izgara'), bagA('Toplu fiyat ve kural', '#/toplu', '', 'katman'), bagA('Yeni ürün', '#/urun/yeni', 'ana', 'arti')] });
     ic.append(kart(iskelet(8, 6)));
-    const U = await urunleriAl(true), secili = TOPLU_SEC;
+    const [U, TD] = await Promise.all([urunleriAl(true), tedarikcileriAl(true)]), secili = TOPLU_SEC, tedAd = new Map(TD.map((t) => [t.id, t.ad]));
     const kats = [...new Set(U.map((u) => u.kategori || 'Diğer'))].sort((a, b) => a.localeCompare(b, 'tr')), markalar = [...new Set(U.map((u) => u.marka).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
     const ara = h('input', { type: 'search', placeholder: 'Ürün adı, marka ya da kod (SKU) ara', value: UF.q, 'aria-label': 'Ürün ara' });
     const fS = (k, S, et) => { const e = sec(UF[k], [['', et], ...S], { 'aria-label': et }); e.onchange = () => { UF[k] = e.value; UF.s = 1; ciz(); }; return e; };
     const govde = h('div'), toplu = h('div');
     const filtre = () => { const q = trK(UF.q); return U.filter((u) => (!q || trK(u.ad + ' ' + u.marka + ' ' + (u.varyantlar || []).map((v) => v.sku + ' ' + (v.ad || '')).join(' ')).includes(q)) && (!UF.kat || (u.kategori || 'Diğer') === UF.kat) && (!UF.marka || u.marka === UF.marka)
       && (!UF.durum || (UF.durum === 'aktif' ? u.aktif !== false : u.aktif === false)) && (!UF.kural || (UF.kural === 'var' ? kuralVar(u.kural) : UF.kural === 'koli' ? u.kural && u.kural.koli > 1 : UF.kural === 'kademe' ? u.kural && (u.kural.kademe || []).length : !kuralVar(u.kural)))
-      && (!UF.stok || (UF.stok === 'yok' ? (u.varyantlar || []).some((v) => v.stok != null && +v.stok <= 0) : stokTop(u) == null))); };
+      && (!UF.stok || (UF.stok === 'yok' ? (u.varyantlar || []).some((v) => v.stok != null && +v.stok <= 0) : stokTop(u) == null)) && (!UF.ted || (UF.ted === '-' ? !u.tedarikci_id : UF.ted === '+' ? !!u.tedarikci_id : u.tedarikci_id === UF.ted))); };
     async function topluIs(govde2, mesaj) { const r = await api('/urunler/toplu', { ids: [...secili], ...govde2 }); bildir(r.n + ' ürün ' + mesaj); secili.clear(); urunler(); }
     function ciz() {
-      const F = filtre(), { dilim, alt } = sayfala(F, UF, ciz);
+      const F = filtre(), { dilim, alt } = sayfala(F, UF, ciz); urlYaz('/urunler', UF, UF_A);
       const hepsi = dilim.length && dilim.every((u) => secili.has(u.id));
       rc(toplu, secili.size ? h('div', { class: 'toplu-cubuk' }, h('strong', null, secili.size + ' ürün seçili'), islemBtn('Satışa aç', 'kucuk', () => topluIs({ aktif: true }, 'satışa açıldı')), islemBtn('Satıştan kaldır', 'kucuk', () => topluIs({ aktif: false }, 'satıştan kaldırıldı')), bagA('Fiyat, kural ve KDV uygula', '#/toplu', 'kucuk ana', 'katman'), btn('Tüm filtrelenenleri seç (' + F.length + ')', 'sade kucuk', () => { F.forEach((u) => secili.add(u.id)); ciz(); }), btn('Seçimi kaldır', 'sade kucuk', () => { secili.clear(); ciz(); })) : null);
-      rc(govde, tablo([['', 'dar'], 'Ürün', 'Marka / kategori', ['Liste fiyatı', 'sag'], ['Stok', 'sag'], 'Bayi satış kuralı', ['KDV', 'sag'], 'Satışta'], dilim.map((u) => {
+      rc(govde, tablo([['', 'dar'], 'Ürün', 'Marka / kategori', ['Liste fiyatı (KDV dahil)', 'sag'], ['Stok', 'sag'], 'Bayi satış kuralı', ['KDV', 'sag'], 'Satışta'], dilim.map((u) => {
         const ak = anahtar(u.aktif !== false, ''); ak.el.title = u.aktif !== false ? 'Bayi sitesinde satışta' : 'Satışta değil'; ak.c.setAttribute('aria-label', u.ad + ' satışta');
         ak.c.onchange = async () => { try { await api('/urunler/toplu', { ids: [u.id], aktif: ak.c.checked }); u.aktif = ak.c.checked; bildir(ak.c.checked ? 'Ürün satışa açıldı' : 'Ürün satıştan kaldırıldı'); } catch (e) { ak.c.checked = !ak.c.checked; bildir(e.message, true); } };
         const st = stokTop(u);
         return h('tr', { class: 'tik' + (secili.has(u.id) ? ' sec' : ''), onclick: (e) => { if (!e.target.closest('input,label,button,a')) location.hash = '#/urun/' + u.id; } },
           td(h('input', { type: 'checkbox', checked: secili.has(u.id), 'aria-label': u.ad + ' seç', onchange: (e) => { e.target.checked ? secili.add(u.id) : secili.delete(u.id); ciz(); } }), 'dar gz'),
           td(h('div', { class: 'urun-h' }, kucukGorsel(gorselListe(u)[0]), h('div', { style: 'min-width:0' }, h('b', null, u.ad), h('small', null, (u.varyantlar || []).length > 1 ? u.varyantlar.length + ' seçenek · ' + u.varyantlar[0].sku + '…' : (u.varyantlar[0] || {}).sku))), 'bas-h'),
-          td([h('span', { class: 'tek' }, u.marka || '—'), h('span', { class: 'alt-s tek', title: (u.kategori || 'Diğer') + (u.alt ? ' › ' + u.alt : '') }, u.alt || u.kategori || 'Diğer')], null, 'Marka'), td(fiyatAraligi(u), 'sag kalin', 'Fiyat'),
+          td([h('span', { class: 'tek' }, u.marka || '—'), h('span', { class: 'alt-s tek', title: (u.kategori || 'Diğer') + (u.alt ? ' › ' + u.alt : '') }, u.alt || u.kategori || 'Diğer'), u.tedarikci_id ? h('span', { class: 'alt-s tek mor-y' }, 'Tedarikçi: ' + (tedAd.get(u.tedarikci_id) || '?')) : null], null, 'Marka'), td(fiyatAraligi(u), 'sag', 'Fiyat'),
           td(st == null ? h('span', { class: 'solgun' }, 'Takip yok') : h('span', { class: st <= 0 ? 'borc kalin' : '' }, sayiF(st)), 'sag', 'Stok'),
           td(kuralVar(u.kural) ? kuralOzet(u.kural).map(([t, c]) => h('span', { class: 'etk ' + (c || '') }, t)) : h('span', { class: 'solgun' }, 'Serbest adet'), null, 'Kural'), td('%' + (u.kdv ?? 20), 'sag', 'KDV'), td(ak.el, null, 'Satışta'));
-      }), bos(U.length ? 'Bu filtreyle ürün yok' : 'Henüz ürün yok', null, U.length ? null : bagA('Yeni ürün', '#/urun/yeni', 'ana', 'arti'), 'kutu'), { yigin: true }), alt);
+      }), bos(U.length ? 'Bu filtreyle ürün yok' : 'Henüz ürün yok', null, U.length ? null : bagA('Yeni ürün', '#/urun/yeni', 'ana', 'arti'), 'kutu'), { yigin: true, uzun: true }), alt);
       const th0 = govde.querySelector('thead th'); if (th0) rc(th0, h('input', { type: 'checkbox', checked: !!hepsi, 'aria-label': 'Sayfadakileri seç', onchange: (e) => { dilim.forEach((u) => (e.target.checked ? secili.add(u.id) : secili.delete(u.id))); ciz(); } }));
     }
     let z; ara.oninput = () => { clearTimeout(z); z = setTimeout(() => { UF.q = ara.value.trim(); UF.s = 1; ciz(); }, 120); };
     const pasif = U.filter((u) => u.aktif === false).length, kuralli = U.filter((u) => kuralVar(u.kural)).length, stoksuz = U.filter((u) => (u.varyantlar || []).some((v) => v.stok != null && +v.stok <= 0)).length;
     const kpi = (et, v, alt) => h('div', { class: 'kpi' }, h('em', null, et), h('strong', null, v), alt ? h('small', null, alt) : null);
     rc(ic, kart(h('div', { class: 'kpi-serit', style: '--n:4' }, kpi('Ürün', sayiF(U.length), U.reduce((a, u) => a + (u.varyantlar || []).length, 0) + ' seçenek'), kpi('Satışta', sayiF(U.length - pasif), pasif + ' ürün kapalı'), kpi('Bayi kuralı olan', sayiF(kuralli), 'koli, en az adet, kademe'), kpi('Stoku biten seçenekli', sayiF(stoksuz), 'stok takibi yapılanlarda'))),
-      kart(h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), fS('kat', kats.map((k) => [k, k]), 'Kategori: tümü'), fS('marka', markalar.map((m) => [m, m]), 'Marka: tümü'), fS('durum', [['aktif', 'Satışta'], ['pasif', 'Satışta değil']], 'Durum: tümü'), fS('kural', [['var', 'Kuralı olan'], ['koli', 'Koli kuralı'], ['kademe', 'Kademeli iskonto'], ['yok', 'Kuralsız']], 'Kural: tümü'), fS('stok', [['yok', 'Stoku biten'], ['takipsiz', 'Stok takibi yok']], 'Stok: tümü')), toplu, govde));
+      kart(h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), fS('kat', kats.map((k) => [k, k]), 'Kategori: tümü'), fS('marka', markalar.map((m) => [m, m]), 'Marka: tümü'), fS('durum', [['aktif', 'Satışta'], ['pasif', 'Satışta değil']], 'Durum: tümü'), fS('kural', [['var', 'Kuralı olan'], ['koli', 'Koli kuralı'], ['kademe', 'Kademeli iskonto'], ['yok', 'Kuralsız']], 'Kural: tümü'), fS('stok', [['yok', 'Stoku biten'], ['takipsiz', 'Stok takibi yok']], 'Stok: tümü'), TD.length ? fS('ted', [['+', 'Tedarikçili'], ['-', 'Kendi stoğumuz'], ...TD.map((t) => [t.id, t.ad])], 'Tedarikçi: tümü') : null), toplu, govde));
     ciz();
   }
 
@@ -828,12 +1023,12 @@
   async function urunSayfa(id) {
     const yeni = id === 'yeni';
     const ic0 = duzen({ aktif: yeni ? 'urun.yeni' : 'urun.liste', baslik: yeni ? 'Yeni ürün' : 'Ürün', yol: [['Ürünler', '#/urunler'], ['…']] }); ic0.append(kart(iskelet(5, 3)));
-    const U = await urunleriAl(true), u0 = yeni ? null : U.find((x) => x.id === id);
+    const [U, TD] = await Promise.all([urunleriAl(true), tedarikcileriAl()]), u0 = yeni ? null : U.find((x) => x.id === id);
     if (!yeni && !u0) { rc(ic0, kart(bos('Ürün bulunamadı', 'Silinmiş olabilir.', bagA('Ürünlere dön', '#/urunler'), 'kutu'))); return; }
     const u = u0 || { ad: '', aciklama: '', marka: '', kategori: '', alt: '', aktif: true, kdv: 20, varyantlar: [{ sku: '', ad: '', liste: '', stok: '', aktif: true }], kural: {} };
     const k0 = u.kural || {};
     const F = { id: yeni ? null : u.id, ad: u.ad, aciklama: u.aciklama || '', marka: u.marka || '', kategori: u.kategori || '', alt: u.alt || '', aktif: u.aktif !== false, kdv: u.kdv ?? 20, gorseller: [...gorselListe(u)],
-      varyantlar: (u.varyantlar || []).map((v) => ({ sku: v.sku, ad: v.ad || '', liste: v.liste, stok: v.stok == null ? '' : v.stok, aktif: v.aktif !== false })), kural: { koli: k0.koli || 0, sadece_koli: !!k0.sadece_koli, min: k0.min || 1, adim: k0.adim || 1, kademe: (k0.kademe || []).map((t) => ({ ...t })) } };
+      tedarikci_id: u.tedarikci_id || '', varyantlar: (u.varyantlar || []).map((v) => ({ sku: v.sku, ad: v.ad || '', liste: v.liste, stok: v.stok == null ? '' : v.stok, aktif: v.aktif !== false, alis: v.alis ?? '', alis_kdv: v.alis_kdv ?? '' })), kural: { koli: k0.koli || 0, sadece_koli: !!k0.sadece_koli, min: k0.min || 1, adim: k0.adim || 1, kademe: (k0.kademe || []).map((t) => ({ ...t })) } };
     const ic = duzen({ aktif: yeni ? 'urun.yeni' : 'urun.liste', baslik: yeni ? 'Yeni ürün' : u.ad, yol: [['Ürünler', '#/urunler'], [yeni ? 'Yeni ürün' : u.ad]], kaydir: true });
     const dl = (idd, L) => h('datalist', { id: idd }, [...new Set(L.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr')).map((x) => h('option', { value: x })));
     const I = (k, el) => { el.addEventListener('input', () => { F[k] = el.value; if (k === 'kdv' || k === 'marka') onizle(); }); return el; };
@@ -874,25 +1069,34 @@
     // kurallar
     const kural = kart(kartBas('Bayi satış kuralları', 'Koli, en az adet, artış adımı ve kademeli iskonto'), kartIc(kuralBolum(F.kural, () => onizle())));
     kural.id = 'b-kural';
+    // tedarikçi ve alış
+    const tedS = sec(F.tedarikci_id, [['', 'Yok · kendi stoğumuzdan gönderilir'], ...TD.map((t) => [t.id, t.ad + (t.aktif ? '' : ' (pasif)')])], { 'aria-label': 'Tedarikçi' }), ak2 = h('div');
+    const cizA = () => rc(ak2, F.tedarikci_id ? h('table', { class: 'ed-tablo', style: 'margin-top:14px' }, h('thead', null, h('tr', null, h('th', null, 'Seçenek'), h('th', { class: 'sag' }, 'Alış (KDV hariç)'), h('th', { class: 'sag' }, 'Alış KDV'), h('th', { class: 'sag' }, 'Alış (KDV dahil)'))),
+      h('tbody', null, F.varyantlar.map((v) => { const al = sayiInp(v.alis, { min: 0, placeholder: '0,00', style: 'width:120px;text-align:right', 'aria-label': 'Alış KDV hariç' }), kd = sayiInp(v.alis_kdv, { min: 0, max: 100, placeholder: String(F.kdv), style: 'width:70px;text-align:right', 'aria-label': 'Alış KDV' }), dh = h('span', { class: 'kalin' });
+        const g = () => { const a = +v.alis, k = v.alis_kdv === '' ? +F.kdv : +v.alis_kdv; rc(dh, a > 0 ? tl(a * (1 + k / 100)) : '—'); }; al.oninput = () => { v.alis = al.value; g(); }; kd.oninput = () => { v.alis_kdv = kd.value; g(); }; g();
+        return h('tr', null, h('td', null, h('b', null, v.ad || 'Standart'), h('span', { class: 'alt-s' }, v.sku || 'kodsuz')), h('td', { class: 'sag' }, al), h('td', { class: 'sag' }, ekli(kd, '%')), h('td', { class: 'sag' }, dh)); }))) : h('p', { class: 'solgun', style: 'margin:12px 0 0;font-size:13.5px' }, 'Tedarikçi seçerseniz bu ürünün satırları onaylanan siparişlerde tedarikçiye alt sipariş olarak düşer.'));
+    tedS.onchange = () => { F.tedarikci_id = tedS.value; cizA(); }; cizA();
+    const tedK = kart(kartBas('Tedarikçi ve alış fiyatı', 'Dropship ürünü: siparişi tedarikçi gönderir. Alış fiyatı bayiye gösterilmez.'), kartIc(h('div', { style: 'max-width:420px' }, alan('Tedarikçi', tedS)), ak2));
+    tedK.id = 'b-ted';
     // önizleme
     const oIsk = sayiInp(20, { min: 0, max: 100, 'aria-label': 'Örnek bayi iskontosu', style: 'width:90px' }), ok = h('div');
     let oz;
-    const onizle = () => { clearTimeout(oz); oz = setTimeout(async () => { try { const r = await api('/onizleme', { kdv: F.kdv, marka: F.marka, kural: F.kural, iskonto: oIsk.value, varyantlar: F.varyantlar.filter((v) => v.aktif && +v.liste > 0) }); const k = r.kural;
+    const onizle = () => { cizA(); clearTimeout(oz); oz = setTimeout(async () => { try { const r = await api('/onizleme', { kdv: F.kdv, marka: F.marka, kural: F.kural, iskonto: oIsk.value, varyantlar: F.varyantlar.filter((v) => v.aktif && +v.liste > 0) }); const k = r.kural;
       rc(ok, h('div', { class: 'oniz' }, h('div', { class: 'ob' }, h('span', null, 'Bayi görünümü · en az ' + k.min + ' adet' + (k.sadece_koli ? ' · koli ' + k.koli : k.koli > 1 ? ' · koli içi ' + k.koli : '') + (k.adim > 1 && !k.sadece_koli ? ' · ' + k.adim + "'şer" : ''))),
-        r.varyantlar.length ? tablo(['Seçenek', ['Liste', 'sag'], ['Bayiye net', 'sag'], ['KDV hariç', 'sag'], ...k.kademe.map((t) => [t.min + '+ adet', 'sag'])], r.varyantlar.map((v) => { const vv = F.varyantlar.find((x) => x.sku === v.sku) || {}; return h('tr', null, td([h('span', { class: 'kalin' }, vv.ad || 'Standart'), h('span', { class: 'alt-s' }, v.sku || 'kodsuz')]), td(tl(v.liste), 'sag solgun'), td(tl(v.net), 'sag kalin'), td(tl(v.net_haric), 'sag'), v.kademeler.map((t) => td(tl(t.net), 'sag'))); })) : h('div', { class: 'bos', style: 'padding:20px' }, 'Fiyatı girilmiş satışta seçenek yok.'))); } catch (e) { if (e.message !== 'oturum') rc(ok, notK(e.message, 'k')); } }, 250); };
+        r.varyantlar.length ? tablo(['Seçenek', ['Liste (KDV dahil)', 'sag'], ['Bayiye net (KDV dahil)', 'sag'], ...k.kademe.map((t) => [t.min + '+ adet', 'sag'])], r.varyantlar.map((v) => { const vv = F.varyantlar.find((x) => x.sku === v.sku) || {}; return h('tr', null, td([h('span', { class: 'kalin' }, vv.ad || 'Standart'), h('span', { class: 'alt-s' }, v.sku || 'kodsuz')]), td(kdvD(v.liste, v.liste_haric), 'sag solgun'), td(kdvD(v.net, v.net_haric, 1), 'sag'), v.kademeler.map((t) => td(kdvD(t.net, haric(t.net, F.kdv)), 'sag'))); })) : h('div', { class: 'bos', style: 'padding:20px' }, 'Fiyatı girilmiş satışta seçenek yok.'))); } catch (e) { if (e.message !== 'oturum') rc(ok, notK(e.message, 'k')); } }, 250); };
     oIsk.oninput = onizle;
     const oniz = kart(kartBas('Bayi önizleme', 'Kaydetmeden, örnek bir bayinin göreceği fiyatlar', h('label', { class: 'satir-b', style: 'font-size:13px;color:var(--soluk)' }, 'Örnek iskonto', ekli(oIsk, '%'))), kartIc(ok));
     oniz.id = 'b-oniz';
     onizle();
-    const NAV = [['b-temel', 'Temel bilgiler'], ['b-gorsel', 'Görseller'], ['b-secenek', 'Seçenekler ve fiyat'], ['b-kural', 'Bayi satış kuralları'], ['b-oniz', 'Bayi önizleme']];
+    const NAV = [['b-temel', 'Temel bilgiler'], ['b-gorsel', 'Görseller'], ['b-secenek', 'Seçenekler ve fiyat'], ['b-kural', 'Bayi satış kuralları'], ['b-ted', 'Tedarikçi ve alış'], ['b-oniz', 'Bayi önizleme']];
     const nav = h('nav', { class: 'duz-yan', 'aria-label': 'Ürün bölümleri' }, NAV.map(([k, et], i) => h('a', { href: '#' + k, class: i === 0 ? 'on' : '', onclick: (e) => { e.preventDefault(); document.getElementById(k).scrollIntoView({ behavior: 'smooth', block: 'start' }); nav.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.textContent === et)); } }, et)));
     const kaydet = async () => {
-      const g = { ...F, varyantlar: F.varyantlar.map((v) => ({ ...v, stok: v.stok === '' ? null : v.stok })) };
+      const g = { ...F, varyantlar: F.varyantlar.map((v) => ({ ...v, stok: v.stok === '' ? null : v.stok, alis: F.tedarikci_id ? v.alis : '', alis_kdv: F.tedarikci_id ? v.alis_kdv : '' })) };
       const r = await api('/urun', g); bildir(yeni ? 'Ürün oluşturuldu' : 'Ürün kaydedildi'); URUNLER = null;
       if (yeni) location.hash = '#/urun/' + r.urun.id; else urunSayfa(r.urun.id);
     };
     const sil = !yeni ? onayBtn('Ürünü sil', 'Silinsin mi? Tekrar tıklayın', 'tehlike', async () => { await api('/urun/' + u.id, null, 'DELETE'); bildir('Ürün silindi'); URUNLER = null; location.hash = '#/urunler'; }, 'cop') : bagA('Vazgeç', '#/urunler', 'sade');
-    rc(ic, h('div', { class: 'duz' }, nav, izle(h('div', { class: 'duz-ic' }, temel, gorsel, secenek, kural, oniz))), kaydetCubuk(yeni ? 'Ürünü oluştur' : 'Kaydet', kaydet, sil));
+    rc(ic, h('div', { class: 'duz' }, nav, izle(h('div', { class: 'duz-ic' }, temel, gorsel, secenek, kural, tedK, oniz))), kaydetCubuk(yeni ? 'Ürünü oluştur' : 'Kaydet', kaydet, sil));
   }
 
   // ---------- toplu fiyat ve kural ----------
@@ -934,6 +1138,18 @@
 
   // ---------------------------------------------------------------- ayarlar
   const AYAR_ALT = [['firma', 'Firma bilgileri', 'bina'], ['siparis', 'Sipariş kuralları', 'sepet'], ['odeme', 'Ödeme ve banka', 'banka'], ['sms', 'SMS ve hatırlatma', 'mesaj'], ['yonetici', 'Yöneticiler', 'kalkan'], ['ben', 'Bilgilerim', 'kisi']];
+  function tahsilatKart(a) {
+    const t = a.tahsilat, kok = a.kok || location.origin, sonuc = h('div');
+    const ac = anahtar(t.acik, 'Kartla ödeme açık', 'Bayi “Kredi kartı” seçince tahsilat sistemine yönlendirilir; ödeme alınınca sipariş kendiliğinden onaylanır.'); ac.c.onchange = () => { t.acik = ac.c.checked; kirlet(); };
+    const ad = inp(t.adres, { placeholder: 'https://tahsilat.hasturkgubre.com.tr', spellcheck: false, inputMode: 'url' }); ad.oninput = () => { t.adres = ad.value.trim(); };
+    const an = h('input', { type: 'password', autocomplete: 'new-password', spellcheck: false, placeholder: t.anahtar_var ? 'Kayıtlı · değiştirmek için yazın' : 'Tahsilat sisteminden alınan anahtar' }); an.oninput = () => { if (an.value) t.anahtar = an.value; else delete t.anahtar; };
+    const url = (et, u) => h('div', { class: 'url-s' }, h('div', null, h('small', null, et), h('code', null, u)), kopyala(u));
+    return kart(kartBas('Kredi kartı · HasTürk Tahsilat', t.acik && t.adres && t.anahtar_var ? 'Bağlantı kayıtlı' : 'Kart bilgisi bu sisteme girilmez; ödeme tahsilat sitesinde alınır'), kartIc(h('div', { style: 'display:flex;flex-direction:column;gap:16px' }, ac.el,
+      izgara(2, alan('Tahsilat adresi', ad, 'https:// ile başlamalı.'), alan('Entegrasyon anahtarı', an, 'Şifreli saklanır; ekranda gösterilmez.')),
+      h('div', { class: 'satir-b' }, islemBtn('Bağlantıyı test et', '', async () => { const r = await api('/tahsilat/test', { adres: t.adres, anahtar: t.anahtar || '' }); rc(sonuc, notK(r.mesaj || (r.ok ? 'Bağlantı doğru.' : 'Bağlantı kurulamadı.'), r.ok ? 'y' : 'k', r.ok ? 'tamam' : 'uyari')); }, 'yenile'), sonuc),
+      h('div', null, h('div', { class: 'alt-bas' }, 'Tahsilat sistemine yapıştırın'), url('Dönüş adresi', kok + '/odeme/donus'), url('Bildirim (webhook) adresi', kok + '/odeme/bildirim')),
+      notK('Taksit yalnız vade farkıyla yapılır; oranlar tahsilat sisteminde tanımlıdır. Bayinin carisine anapara yazılır, vade farkı bayi borcu sayılmaz.', 's'))));
+  }
   async function ayarlar(alt) {
     alt = AYAR_ALT.some(([k]) => k === alt) ? alt : 'firma';
     const [, et] = AYAR_ALT.find(([k]) => k === alt);
@@ -954,6 +1170,7 @@
       const cizCo = () => rc(co, [['elle', 'Ben onaylayayım', 'Açık hesap siparişleri “Onay bekliyor” düşer; risk uyarılarıyla onay kuyruğunda görünür.'], ['otomatik', 'Otomatik onay', 'Limit ve vade kontrolünden geçen sipariş doğrudan “Hazırlanıyor” olur.']].map(([k, e, s]) => h('label', { class: a.cari_onay === k ? 'on' : '' }, h('input', { type: 'radio', name: 'co', checked: a.cari_onay === k, onchange: () => { a.cari_onay = k; cizCo(); kirlet(); } }), h('span', null, h('b', null, e), h('small', null, s)))));
       cizCo();
       icerik = [kart(kartBas('Sipariş tutarı ve kargo'), kartIc(izgara(3, alan('En az sipariş tutarı', ekli(N('min_siparis', { min: 0 }), '₺', true), 'KDV dahil; 0: sınır yok.'), alan('Kargo ücreti', ekli(N('kargo.ucret', { min: 0 }), '₺', true), '0: kargo ücretsiz.'), alan('Ücretsiz kargo eşiği', ekli(N('kargo.esik', { min: 0 }), '₺', true), 'Bu tutar ve üstünde kargo alınmaz.')))),
+        kart(kartBas('Dropshipping gönderim ücreti', 'Dropship yetkili bayilerde normal kargo yerine bu ücret alınır (KDV dahil)'), kartIc(izgara(2, alan('Müşteriye gönderim (bizim kargomuzla)', ekli(N('dropship_kargo_ucreti', { min: 0 }), '₺', true), 'Paketleme ve kargo; 0: ücretsiz.'), alan('Bayi etiketiyle gönderim', ekli(N('dropship_etiket_ucreti', { min: 0 }), '₺', true), 'Paketleme / hizmet ücreti; kargoyu bayi öder.')))),
         kart(kartBas('Açık hesap siparişleri'), kartIc(co)),
         kart(kartBas('Stok ve KDV'), kartIc(T('stok_engel', 'Stoktan fazla adetle sipariş verilemesin', 'Stok takibi yapılan seçeneklerde geçerlidir.'), h('div', { style: 'margin-top:16px;max-width:240px' }, alan('Yeni ürünlerde varsayılan KDV', ekli(N('kdv_varsayilan', { min: 0, max: 100 }), '%')))))];
     } else if (alt === 'odeme') {
@@ -963,10 +1180,11 @@
         return h('tr', null, h('td', null, inp(x.banka, { placeholder: 'Ör. Ziraat Bankası', 'aria-label': 'Banka', oninput: (e) => (x.banka = e.target.value) })), h('td', null, inp(x.alici, { placeholder: 'Hesap sahibi', 'aria-label': 'Alıcı', oninput: (e) => (x.alici = e.target.value) })), h('td', { style: 'width:40%' }, ib, ui), h('td', { class: 'dar' }, btn(null, 'sade kucuk ikon', () => { HS.splice(i, 1); cizH(); kirlet(); }, 'cop', { 'aria-label': 'Hesabı sil' }))); }))) : h('p', { class: 'solgun', style: 'margin:0 0 8px;font-size:13.5px' }, 'Banka hesabı yok. Havale siparişinde bayiye hesap bilgisi gösterilmez.'),
         h('div', { style: 'margin-top:10px' }, btn('Hesap ekle', 'kucuk', () => { HS.push({ banka: '', alici: a.unvan || a.firma, iban: '' }); cizH(); kirlet(); }, 'arti')));
       cizH();
-      icerik = [kart(kartBas('Ödeme yöntemleri', 'Açık hesap, bayi kartındaki hesap tipine göre açılır'), kartIc(h('div', { style: 'display:flex;flex-direction:column;gap:16px' }, T('havale_acik', 'Havale / EFT ile sipariş', 'Sipariş “Ödeme bekleniyor” düşer; ödeme hesaba geçince onaylarsınız.'), T('kart_acik', 'Kredi kartı (ödeme linki) ile sipariş', 'Sipariş sonrası bayiye kart ödeme linki iletilir.')))),
+      icerik = [kart(kartBas('Ödeme yöntemleri', 'Açık hesap, bayi kartındaki hesap tipine göre açılır'), kartIc(h('div', { style: 'display:flex;flex-direction:column;gap:16px' }, T('havale_acik', 'Havale / EFT ile sipariş', 'Sipariş “Ödeme bekleniyor” düşer; ödeme hesaba geçince onaylarsınız.')))),
+        tahsilatKart(a),
         kart(kartBas('Banka hesapları', 'Havale siparişinde bayiye gösterilir'), kartIc(hk))];
     } else if (alt === 'sms') {
-      const ornek = { firma: a.firma, bayi: 'Örnek Tarım', tutar: tl(12450.5).replace('₺', '') + ' TL', vade: tarih(Date.now() + 3 * 864e5), telefon: a.telefon || '' };
+      const ornek = { firma: a.firma, bayi: 'Örnek Tarım', tutar: tl(12450.5).replace('₺', '') + ' TL (KDV dahil)', vade: tarih(Date.now() + 3 * 864e5), telefon: a.telefon || '' };
       const VAR = { gecikmis: '{firma}: Sayın {bayi}, cari hesabınızda vadesi geçmiş {tutar} borç bulunmaktadır. Ödemeniz için teşekkür ederiz. Bilgi: {telefon}', yaklasan: '{firma}: Sayın {bayi}, {vade} vadeli {tutar} ödemeniz yaklaşıyor. Bilgi: {telefon}' };
       const sablon = (k, et2) => { const t = ta(a.hatirlatma['sablon_' + k], 3, { maxLength: 400, placeholder: VAR[k] }), on = h('div', { style: 'font-size:13px;background:#f8fafc;border:1px solid var(--cizgi2);border-radius:10px;padding:10px 12px;margin-top:8px' }), say = h('span', { class: 'ip' });
         const gun = () => { const m = (t.value || VAR[k]).replace(/\{(\w+)\}/g, (_, x) => ornek[x] ?? '').replace(/\s*Bilgi:\s*$/, '').trim(); rc(on, h('div', { class: 'solgun', style: 'font-size:12px;margin-bottom:4px' }, 'Önizleme'), m); rc(say, m.length + ' karakter · ' + Math.max(1, Math.ceil(m.length / 155)) + ' SMS'); };
@@ -993,6 +1211,179 @@
     rc(ic, mnav, izle(h('div', { class: 'ayar-ic' }, icerik)), duzenlenir ? kaydetCubuk('Kaydet', kaydet) : null);
   }
 
+  // ---------------------------------------------------------------- kategoriler
+  async function kategorilerSayfa() {
+    const ic = duzen({ aktif: 'urun.kategori', baslik: 'Kategoriler ve iskonto', alt: 'Bayi kataloğundaki üst kategoriler: sıra, görünürlük ve varsayılan bayi iskontosu', yol: [['Ürünler', '#/urunler'], ['Kategoriler']], sag: btn('Bayilere toplu iskonto', 'ana', () => topluIskonto(K), 'katman') });
+    ic.append(kart(iskelet(8, 5)));
+    const K = (await kategorileriAl(true)).map((k) => ({ ...k, iskonto: k.iskonto == null ? '' : k.iskonto }));
+    const govde = h('div');
+    const tasi = (i, d) => { const j = i + d; if (j < 0 || j >= K.length) return; [K[i], K[j]] = [K[j], K[i]]; ciz(); kirlet(); };
+    function ciz() {
+      rc(govde, h('div', { class: 'tablo-sar' }, h('table', { class: 'tablo kat-t' }, h('thead', null, h('tr', null, h('th', { class: 'dar' }, 'Sıra'), h('th', null, 'Kategori'), h('th', { class: 'sag' }, 'Ürün'), h('th', null, 'Bayilere görünür'), h('th', { class: 'sag' }, 'Varsayılan iskonto'), h('th', null, 'Görsel'))),
+        h('tbody', null, K.map((k, i) => { const g = anahtar(k.gorunur, ''); g.c.setAttribute('aria-label', k.ad + ' görünür'); g.c.onchange = () => { k.gorunur = g.c.checked; kirlet(); ciz(); };
+          const isk = sayiInp(k.iskonto, { min: 0, max: 100, placeholder: 'Yok', 'aria-label': k.ad + ' varsayılan iskonto', style: 'width:90px;text-align:right' }); isk.oninput = () => { k.iskonto = isk.value; kirlet(); };
+          const gr = inp(k.gorsel || '', { placeholder: 'https://… ya da ikas kodu', 'aria-label': k.ad + ' görseli', style: 'min-width:200px' }); gr.oninput = () => { k.gorsel = gr.value.trim(); kirlet(); };
+          return h('tr', { class: k.gorunur ? '' : 'soluk-s' }, h('td', { class: 'dar' }, h('div', { class: 'satir-b', style: 'gap:2px;flex-wrap:nowrap' }, h('b', { style: 'width:22px;text-align:right' }, i + 1), btn(null, 'sade kucuk ikon', () => tasi(i, -1), 'yukari', { 'aria-label': 'Yukarı taşı', disabled: i === 0 }), btn(null, 'sade kucuk ikon', () => tasi(i, 1), 'asagi', { 'aria-label': 'Aşağı taşı', disabled: i === K.length - 1 }))),
+            h('td', null, h('div', { class: 'urun-h' }, kucukGorsel(k.gorsel), h('div', null, h('b', null, k.ad), h('small', null, h('a', { class: 'bag', href: '#/urunler?kat=' + encodeURIComponent(k.ad) }, 'Ürünleri gör'))))),
+            h('td', { class: 'sag' }, sayiF(k.urun), h('span', { class: 'alt-s' }, sayiF(k.aktif_urun) + ' satışta')), h('td', null, g.el, !k.gorunur ? h('span', { class: 'alt-s' }, 'Ürünleri bayi kataloğunda görünmez') : null), h('td', { class: 'sag' }, ekli(isk, '%')), h('td', null, gr)); })))));
+    }
+    ciz();
+    rc(ic, notK('Varsayılan iskonto, bayi ya da grubunda bu kategori ya da marka için oran yazılmamışsa uygulanır ve bayinin genel iskontosunun önüne geçer. Öncelik: ürüne özel fiyat › bayi kategori › grup kategori › bayi marka › grup marka › kategori varsayılanı › genel. Kademe iskontosu bunun üstüne eklenir.', ''),
+      izle(kart(kartBas('Üst kategoriler', K.length + ' kategori · ' + K.filter((k) => !k.gorunur).length + ' gizli'), govde)),
+      kaydetCubuk('Kaydet', async () => { await api('/kategoriler', { kategoriler: K }); KATS = null; bildir('Kategoriler kaydedildi'); kategorilerSayfa(); }));
+  }
+  async function topluIskonto(K) {
+    const [BL, G] = await Promise.all([api('/bayiler'), api('/gruplar')]), B = BL.bayiler, secB = new Set();
+    const O = {}, hedef = { tip: 'bayi', grup: '' };
+    const oranlar = h('div', null, K.map((k) => { const e = sayiInp('', { min: 0, max: 100, placeholder: 'Değiştirme', 'aria-label': k.ad, style: 'text-align:right' }); const kal = kutuOnay(false, 'Kaldır'); e.oninput = () => { if (e.value === '') delete O[k.ad]; else O[k.ad] = e.value; }; kal.c.onchange = () => { if (kal.c.checked) { O[k.ad] = ''; e.value = ''; e.disabled = true; } else { delete O[k.ad]; e.disabled = false; } };
+      return h('div', { class: 'satir-b', style: 'justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--cizgi2);flex-wrap:nowrap' }, h('span', { style: 'flex:1' }, k.ad), h('div', { style: 'width:120px' }, ekli(e, '%')), kal.el); }));
+    const bk = h('div');
+    const cizB = () => rc(bk, hedef.tip === 'grup' ? alan('Grup', sec(hedef.grup, [['', 'Grup seçin'], ...G.gruplar.map((g) => [g.id, g.ad])], { onchange: (e) => (hedef.grup = e.target.value) })) : hedef.tip === 'tum' ? notK(B.length + ' bayinin tamamına uygulanır.', 's') : [secici({ yer: 'Bayi ara ve ekle', ara: (t) => B.filter((b) => !secB.has(b.id) && (!t || trK(b.firma + ' ' + b.il).includes(trK(t)))).map((b) => ({ ad: b.firma, alt: [b.il, b.grup_ad].filter(Boolean).join(' · '), deger: b.id })), sec: (id) => { secB.add(id); cizB(); } }),
+      h('div', { class: 'satir-b', style: 'margin-top:8px' }, [...secB].map((id) => h('span', { class: 'etk' }, (B.find((b) => b.id === id) || {}).firma, ' ', h('button', { type: 'button', class: 'etk-x', 'aria-label': 'Çıkar', onclick: () => { secB.delete(id); cizB(); } }, '×'))), secB.size ? null : h('span', { class: 'solgun', style: 'font-size:13px' }, 'Henüz bayi seçilmedi'))]);
+    const tipS = sec('bayi', [['bayi', 'Seçtiğim bayiler'], ['grup', 'Bir grup'], ['tum', 'Tüm bayiler']], { onchange: (e) => { hedef.tip = e.target.value; cizB(); } });
+    cizB(); let kap;
+    kap = cekmece('Kategoriye göre toplu iskonto', [notK('Yalnız oran yazdığınız ya da “Kaldır” işaretlediğiniz kategoriler değişir; diğerleri olduğu gibi kalır.', ''), alan('Uygulanacak yer', tipS), bk, h('div', { class: 'alt-bas' }, 'Kategori oranları'), oranlar],
+      [onayBtn('Uygula', 'Uygulansın mı? Tekrar tıklayın', 'ana', async () => { if (!Object.keys(O).length) throw new Error('En az bir kategori için oran yazın.'); const r = await api('/iskonto/toplu', { oranlar: O, ...(hedef.tip === 'grup' ? { grup: hedef.grup } : hedef.tip === 'tum' ? { tum: true } : { bayiler: [...secB] }) }); bildir(hedef.tip === 'grup' ? 'Gruba uygulandı' : r.n + ' bayiye uygulandı'); kap(); }, 'tamam'), btn('Vazgeç', 'sade', () => kap())]);
+  }
+
+  // ---------------------------------------------------------------- tedarikçiler
+  async function tedarikcilerSayfa() {
+    const ic = duzen({ aktif: 'ted.liste', baslik: 'Tedarikçiler', alt: 'Dropshipping yaptığımız depolar: ürünleri müşteriye doğrudan onlar gönderir', yol: [['Tedarikçiler']], sag: bagA('Yeni tedarikçi', '#/tedarikci/yeni', 'ana', 'arti') });
+    ic.append(kart(iskelet(5, 6)));
+    const T = await tedarikcileriAl(true);
+    rc(ic, kart(kartBas('Tedarikçi listesi', T.length + ' tedarikçi', h('a', { class: 'bag', href: '/tedarikci', target: '_blank', rel: 'noopener' }, 'Tedarikçi giriş sayfası')),
+      tablo(['Tedarikçi', 'İletişim', ['Ürün', 'sag'], ['Açık iş', 'sag'], ['Ödenecek', 'sag'], 'Durum', 'Son giriş'], T.map((t) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/tedarikci/' + t.id) },
+        td([h('span', { class: 'kalin' }, t.ad), t.il ? h('span', { class: 'alt-s' }, [t.ilce, t.il].filter(Boolean).join(' / ')) : null], 'bas-h'), td([t.yetkili || '—', h('span', { class: 'alt-s' }, [t.tel, t.eposta].filter(Boolean).join(' · '))], null, 'İletişim'),
+        td(sayiF(t.urun), 'sag', 'Ürün'), td(t.acik ? h('b', null, sayiF(t.acik)) : h('span', { class: 'solgun' }, '0'), 'sag', 'Açık iş'), td(tl(t.cari.bakiye), 'sag kalin', 'Ödenecek'), td(t.aktif ? rozet('Aktif', 'yesil') : rozet('Pasif', ''), null, 'Durum'), td(once(t.son_giris), 'solgun', 'Son giriş'))),
+        bos('Henüz tedarikçi yok', 'Dropshipping yaptığınız depoyu ekleyin; ürünlerini atayın, siparişler doğrudan onun paneline düşsün.', bagA('Yeni tedarikçi', '#/tedarikci/yeni', 'ana', 'arti'), 'depo'), { yigin: true })));
+  }
+  function tedForm(t, yeni) {
+    const F = { id: t.id || null, ad: t.ad || '', yetkili: t.yetkili || '', eposta: t.eposta || '', tel: t.tel || '', vergi_no: t.vergi_no || '', notlar: t.notlar || '', aktif: t.aktif !== false, il: t.il || '', ilce: t.ilce || '', mahalle: t.mahalle || '', adres: t.adres || '', sifre: '' };
+    const I = (k, ek) => { const e = inp(F[k], ek); e.oninput = () => (F[k] = e.value); return e; };
+    const s = h('input', { type: 'text', autocomplete: 'new-password', placeholder: yeni ? 'İlk şifre' : 'Değiştirmek için yazın', spellcheck: false }); s.oninput = () => (F.sifre = s.value);
+    const uret = () => { const a = 'abcdefghjkmnpqrstuvwxyz', r = crypto.getRandomValues(new Uint32Array(10)); let x = ''; for (let i = 0; i < 10; i++) x += i < 7 ? a[r[i] % a.length] : String(r[i] % 10); s.value = F.sifre = x; kirlet(); };
+    const ak = anahtar(F.aktif, 'Tedarikçi aktif', 'Pasif tedarikçi giriş yapamaz.'); ak.c.onchange = () => { F.aktif = ak.c.checked; kirlet(); };
+    const el = izle(h('div', { class: 'duz-ic' }, kart(kartBas('Tedarikçi bilgileri'), kartIc(izgara(2, alan('Firma adı', I('ad', { maxLength: 140 })), alan('Yetkili kişi', I('yetkili')), alan('E-posta', (() => { const e = h('input', { type: 'email', value: F.eposta }); e.oninput = () => (F.eposta = e.value); return e; })(), 'Tedarikçi bununla giriş yapar.'), alan('Telefon', I('tel', { type: 'tel' })), alan('Vergi no', I('vergi_no', { inputMode: 'numeric' }), null, true)),
+      h('div', { style: 'margin-top:16px' }, h('div', { class: 'alt-bas' }, 'Depo adresi'), adresSec(F, { degisti: kirlet })), h('div', { style: 'margin-top:14px' }, alan('İç not', (() => { const e = ta(F.notlar, 3, { placeholder: 'Yalnız yöneticiler görür' }); e.oninput = () => (F.notlar = e.value); return e; })(), null, true)))),
+      kart(kartBas('Giriş', yeni ? 'Giriş bilgilerini tedarikçiye siz iletin' : t.son_giris ? 'Son giriş: ' + tarih(t.son_giris, 1) : 'Henüz giriş yapmadı'), kartIc(h('div', { class: 'alan', style: 'max-width:420px' }, h('label', { for: s.id = 'ts' + ++alanNo }, yeni ? 'İlk şifre' : 'Yeni şifre'), h('div', { class: 'satir-b', style: 'flex-wrap:nowrap' }, s, btn('Oluştur', '', uret)), h('span', { class: 'ip' }, 'En az 8 karakter; harf ve rakam içermeli.')), h('div', { style: 'margin-top:16px' }, ak.el)))));
+    return { F, el };
+  }
+  const TSEKME = [['ozet', 'Özet'], ['urun', 'Ürünler ve alış fiyatı'], ['siparis', 'Siparişler'], ['cari', 'Ödemeler'], ['bilgi', 'Bilgiler ve giriş']];
+  async function tedarikciSayfa(id, sekme) {
+    if (id === 'yeni') {
+      const ic = duzen({ aktif: 'ted.yeni', baslik: 'Yeni tedarikçi', yol: [['Tedarikçiler', '#/tedarikciler'], ['Yeni tedarikçi']] }); const { F, el } = tedForm({}, true);
+      rc(ic, el, kaydetCubuk('Tedarikçiyi oluştur', async () => { const r = await api('/tedarikci', F); TED_LISTE = null; bildir('Tedarikçi oluşturuldu'); location.hash = '#/tedarikci/' + r.id + '/urun'; }, bagA('Vazgeç', '#/tedarikciler', 'sade'))); return;
+    }
+    sekme = TSEKME.some(([k]) => k === sekme) ? sekme : 'ozet';
+    const ic0 = duzen({ aktif: 'ted.liste', baslik: 'Tedarikçi', yol: [['Tedarikçiler', '#/tedarikciler'], ['…']] }); ic0.append(kart(iskelet(5, 4)));
+    const [d, U] = await Promise.all([api('/tedarikci/' + id), urunleriAl(true)]), t = d.tedarikci;
+    const odeme = () => tedOdemeCekmece(t, d.cari, () => tedarikciSayfa(id, 'cari'));
+    const ic = duzen({ aktif: 'ted.liste', baslik: t.ad, yol: [['Tedarikçiler', '#/tedarikciler'], [t.ad]], kaydir: true, sag: [btn('Ödeme kaydet', 'ana', odeme, 'tl')] });
+    const kpi = (et, v, alt, ek) => h('div', { class: 'kpi ' + (ek || '') }, h('em', null, et), h('strong', null, v), alt ? h('small', null, alt) : null);
+    const acik = d.siparisler.filter((x) => ['yeni', 'hazirlaniyor', 'sorun'].includes(x.durum));
+    const ust = h('div', { style: 'margin-bottom:16px' }, h('div', { class: 'satir-b', style: 'margin-bottom:12px' }, t.aktif ? rozet('Aktif', 'yesil') : rozet('Pasif', ''), h('span', { class: 'solgun', style: 'font-size:13px' }, [t.yetkili, t.tel, t.eposta].filter(Boolean).join(' · '))),
+      kart(h('div', { class: 'kpi-serit', style: '--n:4' }, kpi('Ödenecek bakiye', tl(d.cari.bakiye), 'KDV dahil alış'), kpi('Toplam gönderim', tl(d.cari.borc), 'Ödenen ' + tl(d.cari.odenen)), kpi('Açık iş', sayiF(acik.length), acik.filter((x) => x.durum === 'sorun').length + ' sorunlu', acik.some((x) => x.durum === 'sorun') ? 'kotu' : ''), kpi('Atanmış ürün', sayiF(d.urunler.length), h('a', { class: 'bag', href: '#/tedarikci/' + id + '/urun' }, 'Ürünler')))),
+      h('nav', { class: 'sayfa-sekme', 'aria-label': 'Tedarikçi bölümleri' }, TSEKME.map(([k, et]) => h('a', { href: '#/tedarikci/' + id + '/' + k, class: k === sekme ? 'on' : '' }, et))));
+    let govde;
+    const tsTablo = (L) => tablo(['Alt sipariş', 'Ana sipariş', ['Adet', 'sag'], ['Alış (KDV dahil)', 'sag'], 'Durum'], L.map((x) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/siparis/' + x.sid) }, td([h('span', { class: 'kalin' }, x.id), h('span', { class: 'alt-s' }, tarih(x.t, 1))], 'bas-h'), td(x.siparis_no, null, 'Sipariş'), td(sayiF(x.adet), 'sag', 'Adet'), td(x.toplam_alis_kdvli != null ? kdvD(x.toplam_alis_kdvli, x.toplam_alis, 1) : tl(x.toplam_alis), 'sag', 'Alış'), td(tsRozet(x.durum), null, 'Durum'))), bos('Alt sipariş yok', 'Bu tedarikçinin ürünlerinden sipariş onaylanınca burada görünür.', null, 'depo'), { yigin: true });
+    if (sekme === 'ozet') govde = h('div', { class: 'duzen' }, h('div', null, kart(kartBas('Açık işler', acik.length + ' alt sipariş'), tsTablo(acik)), kart(kartBas('Son alt siparişler', null, h('a', { class: 'bag', href: '#/tedarikci/' + id + '/siparis' }, 'Tümü')), tsTablo(d.siparisler.slice(0, 8)))),
+      h('div', null, kart(kartBas('Bilgiler', null, h('a', { class: 'bag', href: '#/tedarikci/' + id + '/bilgi' }, 'Düzenle')), kartIc(bl([['Yetkili', t.yetkili], ['Telefon', t.tel], ['E-posta', t.eposta], ['Vergi no', t.vergi_no], ['Depo', [t.adres, [t.mahalle, t.ilce, t.il].filter(Boolean).join(', ')].filter(Boolean).join(' · ')], ['Son giriş', once(t.son_giris)]]))), t.notlar ? kart(kartBas('İç not'), kartIc(h('div', { style: 'white-space:pre-wrap;font-size:13.5px' }, t.notlar))) : null));
+    else if (sekme === 'siparis') govde = kart(kartBas('Alt siparişler', d.siparisler.length + ' kayıt'), tsTablo(d.siparisler));
+    else if (sekme === 'cari') govde = tedCari(t, d, () => tedarikciSayfa(id, 'cari'));
+    else if (sekme === 'bilgi') { const { F, el } = tedForm(t, false); govde = [el, kaydetCubuk('Kaydet', async () => { await api('/tedarikci', F); TED_LISTE = null; bildir('Tedarikçi kaydedildi'); tedarikciSayfa(id, 'bilgi'); })]; }
+    else govde = tedUrunler(t, d, U, () => tedarikciSayfa(id, 'urun'));
+    rc(ic, ust, govde);
+  }
+  function tedUrunler(t, d, U, yenile) {
+    const A = {}, AK = {}, atanan = new Set(d.urunler.map((u) => u.id)), ekle = new Set(), cikar = new Set();
+    const kats = [...new Set(U.map((u) => u.kategori || 'Diğer'))].sort(trS), markalar = [...new Set(U.map((u) => u.marka).filter(Boolean))].sort(trS);
+    const L = h('div');
+    const cizL = () => { const G = U.filter((u) => (atanan.has(u.id) || ekle.has(u.id)) && !cikar.has(u.id));
+      rc(L, G.length ? h('div', { class: 'tablo-sar uzun' }, h('table', { class: 'tablo ted-u' }, h('thead', null, h('tr', null, h('th', null, 'Ürün / seçenek'), h('th', { class: 'sag' }, 'Bayi liste (KDV dahil)'), h('th', { class: 'sag' }, 'Alış (KDV hariç)'), h('th', { class: 'sag' }, 'Alış KDV'), h('th', { class: 'sag' }, 'Alış (KDV dahil)'), h('th'))),
+        h('tbody', null, G.flatMap((u) => (u.varyantlar || []).map((v, j) => { const kd = sayiInp(AK[v.sku] ?? v.alis_kdv ?? '', { min: 0, max: 100, placeholder: String(u.kdv ?? 20), style: 'width:70px;text-align:right', 'aria-label': 'Alış KDV' }), al = sayiInp(A[v.sku] ?? v.alis ?? '', { min: 0, placeholder: '0,00', style: 'width:110px;text-align:right', 'aria-label': 'Alış fiyatı KDV hariç' }), dh = h('span', { class: 'kalin' }), mr = h('span', { class: 'alt-s' });
+          const g = () => { const a = +al.value, k = kd.value === '' ? +(u.kdv ?? 20) : +kd.value; rc(dh, a > 0 ? tl(a * (1 + k / 100)) : '—'); rc(mr, a > 0 && +v.liste > 0 ? 'Bayi listesine göre %' + Math.round((1 - (a * (1 + k / 100)) / v.liste) * 1000) / 10 + ' altında' : ''); };
+          al.oninput = () => { A[v.sku] = al.value; g(); kirlet(); }; kd.oninput = () => { AK[v.sku] = kd.value; g(); kirlet(); }; g();
+          return h('tr', null, h('td', null, j === 0 ? h('b', { class: 'kalin' }, u.ad) : null, h('span', { class: 'alt-s' }, (v.ad || 'Standart') + ' · ' + v.sku)), h('td', { class: 'sag' }, kdvD(v.liste, haric(v.liste, u.kdv ?? 20))), h('td', { class: 'sag' }, al), h('td', { class: 'sag' }, ekli(kd, '%')), h('td', { class: 'sag' }, dh, mr), h('td', { class: 'dar' }, j === 0 ? btn(null, 'sade kucuk ikon', () => { if (ekle.has(u.id)) ekle.delete(u.id); else cikar.add(u.id); cizL(); kirlet(); }, 'cop', { 'aria-label': 'Tedarikçiden çıkar' }) : null)); }))))) : bos('Atanmış ürün yok', 'Ürün arayıp ekleyin ya da kategori/marka ile toplu atayın.', null, 'kutu')); };
+    cizL();
+    const ara = secici({ yer: 'Ürün ara ve tedarikçiye ekle', ara: (q) => U.filter((u) => !atanan.has(u.id) && !ekle.has(u.id) && (!q || trK(u.ad + ' ' + u.marka + ' ' + (u.varyantlar || []).map((v) => v.sku).join(' ')).includes(trK(q)))).slice(0, 30).map((u) => ({ ad: u.ad, alt: [u.marka, u.kategori, u.tedarikci_id ? 'başka tedarikçide' : null].filter(Boolean).join(' · '), img: gorselListe(u)[0] || '', deger: u.id })), sec: (id) => { cikar.delete(id); ekle.add(id); cizL(); kirlet(); } });
+    const tk = sec('', [['', 'Kategori seçin'], ...kats.map((k) => [k, k])], { 'aria-label': 'Kategori', style: 'width:auto;min-width:220px;flex:1 1 220px' }), tm = sec('', [['', 'Marka: tümü'], ...markalar.map((k) => [k, k])], { 'aria-label': 'Marka', style: 'width:auto;min-width:180px;flex:1 1 180px' });
+    const kaydet = async () => { if (ekle.size) await api('/urunler/tedarikci', { tedarikci_id: t.id, ids: [...ekle] }); if (cikar.size) await api('/urunler/tedarikci', { tedarikci_id: '', ids: [...cikar] }); if (Object.keys(A).length || Object.keys(AK).length) await api('/urunler/tedarikci', { tedarikci_id: t.id, alis: A, alis_kdv: AK }); URUNLER = null; bildir('Ürünler ve alış fiyatları kaydedildi'); yenile(); };
+    return [notK('Alış fiyatını KDV hariç ve KDV oranıyla girin; tablo KDV dahil tutarı gösterir. Tedarikçi yalnız kendi alış fiyatlarını görür; bayi fiyatı, iskonto ve satış tutarı ona gösterilmez. Alış fiyatı bayilere hiçbir yerde gitmez.', ''),
+      kart(kartBas('Toplu ata', 'Bir kategorideki (isteğe bağlı markayla) bütün ürünleri bu tedarikçiye verin'), kartIc(h('div', { class: 'satir-b' }, tk, tm, onayBtn('Toplu ata', 'Atansın mı? Tekrar tıklayın', 'kucuk', async () => { if (!tk.value && !tm.value) throw new Error('Kategori ya da marka seçin.'); const r = await api('/urunler/tedarikci', { tedarikci_id: t.id, kategori: tk.value, marka: tm.value }); URUNLER = null; bildir(r.n + ' ürün atandı'); yenile(); }, 'katman')))),
+      izle(kart(kartBas('Atanmış ürünler', d.urunler.length + ' ürün'), kartIc(ara), L)), kaydetCubuk('Kaydet', kaydet)];
+  }
+  function tedCari(t, d, yenile) {
+    const H = d.hareketler;
+    return kart(kartBas('Tedarikçi ödemeleri', 'Gönderilen alt siparişler borç (KDV dahil alış), yapılan ödemeler alacak yazılır', btn('Ödeme kaydet', 'kucuk ana', () => tedOdemeCekmece(t, d.cari, yenile), 'tl')),
+      tablo(['Tarih', 'Açıklama', ['Borç (ödenecek)', 'sag'], ['Ödenen', 'sag'], ['Bakiye', 'sag'], ''], H.map((x) => h('tr', null, td(tarih(x.t, 1), null, 'Tarih'), td([x.aciklama || x.tur, x.kim ? h('span', { class: 'alt-s' }, x.kim) : null], 'bas-h'), td(x.borc ? tl(x.borc) : '', 'sag borc', 'Borç'), td(x.alacak ? tl(x.alacak) : '', 'sag alacak', 'Ödenen'), td(tl(x.bakiye), 'sag kalin', 'Bakiye'),
+        td(!x.ref ? onayBtn(null, 'Sil?', 'sade kucuk', async () => { await api('/tedarikci/' + t.id + '/hareket/' + x.id, null, 'DELETE'); bildir('Hareket silindi'); yenile(); }, 'cop') : null, 'dar'))), bos('Hareket yok', 'Tedarikçi bir alt siparişi kargoya verince alış tutarı buraya borç olarak yazılır.', null, 'cuzdan'),
+        { yigin: true, alt: h('tr', null, h('td', { colSpan: 2 }, 'Toplam'), h('td', { class: 'sag' }, tl(d.cari.borc)), h('td', { class: 'sag' }, tl(d.cari.odenen)), h('td', { class: 'sag' }, tl(d.cari.bakiye)), h('td')) }));
+  }
+  function tedOdemeCekmece(t, cari, sonra) {
+    const tur = sec('odeme', { odeme: 'Ödeme (tedarikçiye ödedik)', duzeltme: 'Düzeltme' }), yon = sec('alacak', { alacak: 'Bakiyeyi azalt', borc: 'Bakiyeyi artır' }), tut = sayiInp('', { min: 0, placeholder: '0,00' }), ac = inp('', { placeholder: 'Ör. Havale, Ziraat 12.01' });
+    const yA = alan('Yön', yon); yA.hidden = true; tur.onchange = () => (yA.hidden = tur.value !== 'duzeltme');
+    let kap; kap = cekmece('Tedarikçi ödemesi · ' + t.ad, [h('div', { class: 'solgun', style: 'font-size:13px' }, 'Ödenecek bakiye ', h('b', null, tl(cari.bakiye))), alan('Tür', tur), yA, alan('Tutar (KDV dahil)', ekli(tut, '₺', true)), alan('Açıklama', ac)],
+      [islemBtn('Kaydet', 'ana', async () => { await api('/tedarikci/' + t.id + '/odeme', { tutar: tut.value, tur: tur.value, yon: yon.value, aciklama: ac.value }); bildir('Kaydedildi'); kap(); sonra(); }, 'tamam'), btn('Vazgeç', 'sade', () => kap())]);
+  }
+  const TF = { durum: '', ted: '', q: '' };
+  async function tsiparislerSayfa(q) {
+    Object.assign(TF, { durum: '', ted: '', q: '' }); urlOku(q, TF, ['durum', 'ted', 'q']);
+    const ic = duzen({ aktif: 'ted.siparis', baslik: 'Tedarikçi siparişleri', alt: 'Tedarikçilere düşen alt siparişler ve durumları', yol: [['Tedarikçiler', '#/tedarikciler'], ['Siparişler']] });
+    ic.append(kart(iskelet(8, 6)));
+    const [L, T] = await Promise.all([api('/tsiparisler').then((d) => d.siparisler), tedarikcileriAl(true)]);
+    const govde = h('div'), ara = h('input', { type: 'search', placeholder: 'Alt sipariş ya da sipariş no', value: TF.q, 'aria-label': 'Ara' });
+    const tS = sec(TF.ted, [['', 'Tedarikçi: tümü'], ...T.map((t) => [t.id, t.ad])], { 'aria-label': 'Tedarikçi' });
+    function ciz() { urlYaz('/tsiparisler', TF, ['durum', 'ted', 'q']);
+      const F = L.filter((x) => (!TF.durum || x.durum === TF.durum) && (!TF.ted || x.tedarikci_id === TF.ted) && (!TF.q || trK(x.id + ' ' + x.siparis_no).includes(trK(TF.q))));
+      rc(govde, h('nav', { class: 'sekmeler', 'aria-label': 'Durum' }, [['', 'Tümü'], ...Object.entries(TSDURUM)].map(([k, et]) => h('a', { href: '#', class: k === TF.durum ? 'on' : '', onclick: (e) => { e.preventDefault(); TF.durum = k; ciz(); } }, et, h('span', { class: 'n' }, L.filter((x) => (!k || x.durum === k) && (!TF.ted || x.tedarikci_id === TF.ted)).length)))),
+        h('div', { class: 'filtre' }, h('div', { class: 'ara' }, ik('ara'), ara), tS),
+        tablo(['Alt sipariş', 'Tedarikçi', 'Ana sipariş', ['Adet', 'sag'], ['Alış (KDV dahil)', 'sag'], 'Durum'], F.slice(0, 500).map((x) => h('tr', { class: 'tik', onclick: () => (location.hash = '#/siparis/' + x.sid) }, td([h('span', { class: 'kalin' }, x.id), h('span', { class: 'alt-s' }, tarih(x.t, 1))], 'bas-h'), td(h('a', { class: 'kalin', href: '#/tedarikci/' + x.tedarikci_id }, x.tedarikci_ad || '—'), null, 'Tedarikçi'), td(x.siparis_no, null, 'Sipariş'), td(sayiF(x.adet), 'sag', 'Adet'), td(x.toplam_alis_kdvli != null ? kdvD(x.toplam_alis_kdvli, x.toplam_alis, 1) : tl(x.toplam_alis), 'sag', 'Alış'), td(tsRozet(x.durum), null, 'Durum'))),
+          bos('Alt sipariş yok', 'Tedarikçisi tanımlı ürün içeren sipariş onaylanınca (ya da ödemesi alınınca) burada açılır.', null, 'depo'), { yigin: true, uzun: true })); }
+    let z; ara.oninput = () => { clearTimeout(z); z = setTimeout(() => { TF.q = ara.value.trim(); ciz(); }, 150); }; tS.onchange = () => { TF.ted = tS.value; ciz(); };
+    rc(ic, kart(govde)); ciz();
+  }
+  async function tedOdemeleriSayfa() {
+    const ic = duzen({ aktif: 'ted.odeme', baslik: 'Tedarikçi ödemeleri', alt: 'Tedarikçilere ödenecek tutarlar (gönderilen alt siparişlerin KDV dahil alış toplamı)', yol: [['Tedarikçiler', '#/tedarikciler'], ['Ödemeler']] });
+    ic.append(kart(iskelet(4, 5)));
+    const T = await tedarikcileriAl(true), top = T.reduce((a, t) => a + Math.max(0, t.cari.bakiye), 0);
+    const kpi = (et, v, alt) => h('div', { class: 'kpi' }, h('em', null, et), h('strong', null, v), alt ? h('small', null, alt) : null);
+    rc(ic, kart(h('div', { class: 'kpi-serit', style: '--n:3' }, kpi('Toplam ödenecek', tl(top), T.filter((t) => t.cari.bakiye > 0).length + ' tedarikçiye'), kpi('Toplam gönderim', tl(T.reduce((a, t) => a + t.cari.borc, 0))), kpi('Toplam ödenen', tl(T.reduce((a, t) => a + t.cari.odenen, 0))))),
+      kart(kartBas('Tedarikçi bakiyeleri'), tablo(['Tedarikçi', ['Gönderim (borç)', 'sag'], ['Ödenen', 'sag'], ['Ödenecek', 'sag'], ''], T.map((t) => h('tr', null, td(h('a', { class: 'kalin', href: '#/tedarikci/' + t.id + '/cari' }, t.ad), 'bas-h'), td(tl(t.cari.borc), 'sag', 'Gönderim'), td(tl(t.cari.odenen), 'sag alacak', 'Ödenen'), td(tl(t.cari.bakiye), 'sag kalin', 'Ödenecek'), td(btn('Ödeme kaydet', 'kucuk', () => tedOdemeCekmece(t, t.cari, () => tedOdemeleriSayfa()), 'tl'), 'sag dar'))), bos('Tedarikçi yok', null, bagA('Yeni tedarikçi', '#/tedarikci/yeni', 'ana', 'arti'), 'depo'), { yigin: true })));
+  }
+
+  // ---------------------------------------------------------------- hareket kaydı
+  const HKIM = { yonetici: 'Yönetici', bayi: 'Bayi', tedarikci: 'Tedarikçi', sistem: 'Sistem' }, HKR = { yonetici: 'mavi', bayi: 'yesil', tedarikci: 'mor', sistem: '' };
+  const HHEDEF = { siparis: 'Sipariş', tsiparis: 'Alt sipariş', bayi: 'Bayi', urun: 'Ürün', grup: 'Grup', kategori: 'Kategori', tedarikci: 'Tedarikçi', ayar: 'Ayar', basvuru: 'Başvuru', etiket: 'Etiket', yonetici: 'Yönetici' };
+  const HF = { tip: '', kim: '', hedef: '', bas: '', bit: '', q: '', s: 1, n: 50, n0: 50 }, HF_A = ['tip', 'kim', 'hedef', 'bas', 'bit', 'q', 's'];
+  const hedefBag = (x) => { const h0 = x.hedef || {}; const u = h0.tip === 'siparis' && h0.id ? '#/siparis/' + h0.id : h0.tip === 'bayi' && h0.id ? '#/bayi/' + h0.id : h0.tip === 'urun' && h0.id ? '#/urun/' + h0.id : h0.tip === 'tedarikci' && h0.id ? '#/tedarikci/' + h0.id : h0.tip === 'grup' && h0.id ? '#/grup/' + h0.id : h0.tip === 'tsiparis' ? '#/tsiparisler?q=' + encodeURIComponent(h0.id || '') : null;
+    const et = (HHEDEF[h0.tip] || h0.tip || '—') + (h0.no ? ' ' + h0.no : h0.tip === 'tsiparis' ? ' ' + h0.id : ''); return u ? h('a', { class: 'bag', href: u }, et) : h('span', { class: 'solgun' }, et); };
+  const DET = { iskonto: 'iskonto %', dropship: 'dropship', hesap: 'hesap', yontem: 'ödeme', gonderim: 'gönderim', alis: 'alış girilen seçenek', kategori: 'kategori', marka: 'marka', oranlar: 'oranlar', beklenen: 'beklenen', tutar: 'tutar', taksit: 'taksit', vade_farki: 'vade farkı', kategoriler: 'kategoriler', fiyat_yuzde: 'fiyat %', kdv: 'KDV', aktif: 'satışta', kural: 'kural', grup: 'grup' };
+  const detV = (v) => (v === true ? 'evet' : v === false ? 'hayır' : typeof v === 'object' ? (Array.isArray(v) ? v.join(', ') : Object.entries(v).map(([a, b]) => a + ' ' + (b === '' ? 'kaldırıldı' : '%' + b)).join(', ')) : GONDERIM[v] || YONTEM[v] || HESAP_K[v] || v);
+  const detayMetni = (d) => (d && typeof d === 'object' ? Object.entries(d).filter(([k, v]) => DET[k] && v != null && v !== '').map(([k, v]) => DET[k] + ': ' + detV(v)).join(' · ') : '');
+  async function hareketlerSayfa(q) {
+    Object.assign(HF, { tip: '', kim: '', hedef: '', bas: '', bit: '', q: '', s: 1 }); urlOku(q, HF, HF_A);
+    const ic = duzen({ aktif: 'ayar.hareket', baslik: 'Hareket kaydı', alt: 'Yöneticilerin, bayilerin, tedarikçilerin ve sistemin yaptığı işlemler (365 gün saklanır)', yol: [['Ayarlar', '#/ayarlar/firma'], ['Hareket kaydı']] });
+    ic.append(kart(iskelet(10, 4)));
+    const yukle = async () => { const p = new URLSearchParams(); for (const k of ['tip', 'kim', 'hedef', 'bas', 'bit', 'q']) if (HF[k]) p.set(k, HF[k]); return api('/hareketler?' + p); };
+    let d = await yukle();
+    const govde = h('div');
+    const fS = (k, S, et) => { const e = sec(HF[k], [['', et], ...S], { 'aria-label': et }); e.onchange = async () => { HF[k] = e.value; if (k === 'tip') HF.kim = ''; HF.s = 1; d = await yukle(); ciz(); }; return e; };
+    const ara = h('input', { type: 'search', placeholder: 'İşlemde ara (ör. sipariş no, firma)', value: HF.q, 'aria-label': 'Ara' });
+    const bs = h('input', { type: 'date', value: HF.bas, 'aria-label': 'Başlangıç' }), bt = h('input', { type: 'date', value: HF.bit, 'aria-label': 'Bitiş' });
+    const filtre = h('div', { class: 'filtre' });
+    function ciz() {
+      urlYaz('/hareketler', HF, HF_A);
+      const K = d.kisiler.filter((k) => !HF.tip || k.tip === HF.tip).sort((a, b) => trS(a.ad, b.ad));
+      rc(filtre, h('div', { class: 'ara' }, ik('ara'), ara), fS('tip', Object.entries(HKIM), 'Kim: herkes'), fS('kim', K.map((k) => [k.id, k.ad + ' (' + (HKIM[k.tip] || k.tip) + ')']), 'Kişi: tümü'), fS('hedef', Object.entries(HHEDEF), 'Konu: tümü'), bs, h('span', { class: 'solgun' }, '–'), bt);
+      const { dilim, alt } = sayfala(d.hareketler, HF, ciz);
+      rc(govde, tablo(['Zaman', 'Kim', 'İşlem', 'Konu'], dilim.map((x) => h('tr', null, td([h('span', { class: 'kalin' }, tarih(x.t, 1)), h('span', { class: 'alt-s' }, once(x.t))], null, 'Zaman'), td([rozet(HKIM[x.kim.tip] || x.kim.tip, HKR[x.kim.tip], 1), h('span', { class: 'alt-s' }, x.kim.ad || '')], null, 'Kim'),
+        td([h('span', null, x.olay), detayMetni(x.detay) ? h('span', { class: 'alt-s' }, detayMetni(x.detay)) : null], 'bas-h'), td(hedefBag(x), null, 'Konu'))), bos('Kayıt yok', 'Bu filtreyle hareket bulunamadı.', null, 'liste'), { yigin: true, uzun: true }), alt);
+    }
+    let z; ara.oninput = () => { clearTimeout(z); z = setTimeout(async () => { HF.q = ara.value.trim(); HF.s = 1; d = await yukle(); ciz(); }, 300); };
+    bs.onchange = async () => { HF.bas = bs.value; d = await yukle(); ciz(); }; bt.onchange = async () => { HF.bit = bt.value; d = await yukle(); ciz(); };
+    rc(ic, kart(kartBas('Hareketler', sayiF(d.toplam) + ' kayıt' + (d.toplam > 1000 ? ' · ilk 1000 gösteriliyor' : '')), filtre, govde)); ciz();
+  }
+
   // ---------------------------------------------------------------- yönlendirme
   async function yol() {
     if (!BEN) return giris();
@@ -1004,8 +1395,9 @@
       else if (r[0] === 'siparisler') await siparisler(q);
       else if (r[0] === 'siparis' && r[1] === 'yeni') await manuelSiparis(q);
       else if (r[0] === 'siparis' && r[2] === 'yazdir') await yazdir(r[1]);
+      else if (r[0] === 'siparis' && r[2] === 'paket') await paketFisi(r[1]);
       else if (r[0] === 'siparis' && r[1]) await siparisDetay(r[1]);
-      else if (r[0] === 'bayiler') await bayilerSayfa();
+      else if (r[0] === 'bayiler') await bayilerSayfa(q);
       else if (r[0] === 'bayi' && r[1] === 'yeni') await yeniBayi(q);
       else if (r[0] === 'bayi' && r[1]) await bayiSayfa(r[1], r[2]);
       else if (r[0] === 'gruplar') await gruplar();
@@ -1014,9 +1406,15 @@
       else if (r[0] === 'finans') await finans(q);
       else if (r[0] === 'tahsilat') await tahsilatlar();
       else if (r[0] === 'hatirlatma') await hatirlatma();
-      else if (r[0] === 'urunler') await urunler();
+      else if (r[0] === 'urunler') await urunler(q || '');
       else if (r[0] === 'urun' && r[1]) await urunSayfa(r[1]);
       else if (r[0] === 'toplu') await topluSayfa();
+      else if (r[0] === 'kategoriler') await kategorilerSayfa();
+      else if (r[0] === 'tedarikciler') await tedarikcilerSayfa();
+      else if (r[0] === 'tedarikci' && r[1]) await tedarikciSayfa(r[1], r[2]);
+      else if (r[0] === 'tsiparisler') await tsiparislerSayfa(q);
+      else if (r[0] === 'tedarikci-odemeleri') await tedOdemeleriSayfa();
+      else if (r[0] === 'hareketler') await hareketlerSayfa(q);
       else if (r[0] === 'ayarlar') await ayarlar(r[1]);
       else await ozet();
     } catch (e) {

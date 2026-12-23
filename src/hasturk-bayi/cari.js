@@ -59,7 +59,8 @@ export function yontemler(b, oz, tutar, ayar = {}) {
   r.push(cari);
   const hv = (ayar.havale && ayar.havale.hesaplar) || [];
   r.push({ id: 'havale', ad: 'Havale / EFT', acik: ayar.havale_acik !== false, not: hv.length ? 'Sipariş, ödemeniz hesabımıza geçince onaylanır.' : 'Banka hesap bilgisi sipariş sonrası iletilir.' });
-  r.push({ id: 'kart', ad: 'Kredi kartı (ödeme linki)', acik: ayar.kart_acik !== false, not: 'Sipariş sonrası size kartla ödeme linki gönderilir; ödeme alınınca sipariş onaylanır.' });
+  // Kartla ödeme yalnız HasTürk Tahsilat bağlantısı kurulu ve açıkken (ayar.kart_hazir, sunucu hesaplar)
+  r.push({ id: 'kart', ad: 'Kredi kartı', acik: !!ayar.kart_hazir, not: ayar.kart_hazir ? 'Ödeme sayfasına yönlendirilirsiniz; ödeme alınınca sipariş onaylanır. Taksit yalnız vade farkıyla yapılır.' : 'Kartla ödeme şu an kapalı' });
   return r;
 }
 const tl = (n) => (+n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
