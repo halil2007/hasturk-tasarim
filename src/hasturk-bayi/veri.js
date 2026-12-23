@@ -4,11 +4,12 @@
 //   cari:<bid>              [hareket]                  bayi-siparis:<bid>       [sipariş id] (yeniden eskiye)
 //   siparis:<id>            sipariş                    siparis-liste            [{ id, no, bid, firma, t, durum, yontem, genel }] (son 3000)
 //   yonetici:<id>, yonetici-eposta:<eposta>            basvuru:<id>             başvuru (KV listesi)
+//   gruplar                 [{ id, ad, aciklama, iskonto, marka_iskonto, ozel_fiyat }] bayi grubu = fiyat listesi
 //   hatirlatma:son:<bid>    { gecikmis, yaklasan_vade } hatirlatma-kayit        [{ t, bid, firma, tur, tutar, kanal, sonuc }] (son 500)
 import { yeniId, temiz } from './yardimci.js';
 
 export const VARSAYILAN_AYAR = {
-  firma: 'HasTürk Gübre', telefon: '', eposta: '', kdv_varsayilan: 20, min_siparis: 0, kargo: { ucret: 0, esik: 0 },
+  firma: 'HasTürk Gübre', unvan: '', telefon: '', eposta: '', adres: '', vergi_dairesi: '', vergi_no: '', kdv_varsayilan: 20, min_siparis: 0, kargo: { ucret: 0, esik: 0 },
   havale_acik: true, kart_acik: true, havale: { hesaplar: [] }, stok_engel: false, cari_onay: 'elle',
   hatirlatma: { acik: true, once_gun: 3, tekrar_gun: 7, sms: true },
   sms: { kullanici: '', sifre: '', baslik: '' },
@@ -18,6 +19,9 @@ export async function ayarOku(env) {
   const a = (await env.BAYI.get('ayar', 'json')) || {};
   return { ...VARSAYILAN_AYAR, ...a, kargo: { ...VARSAYILAN_AYAR.kargo, ...(a.kargo || {}) }, havale: { ...VARSAYILAN_AYAR.havale, ...(a.havale || {}) }, hatirlatma: { ...VARSAYILAN_AYAR.hatirlatma, ...(a.hatirlatma || {}) }, sms: { ...VARSAYILAN_AYAR.sms, ...(a.sms || {}) } };
 }
+export const gruplarOku = async (env) => (await env.BAYI.get('gruplar', 'json')) || [];
+export const gruplarYaz = (env, G) => env.BAYI.put('gruplar', JSON.stringify(G));
+export async function grupAl(env, b) { if (!b || !b.grup) return null; return (await gruplarOku(env)).find((g) => g.id === b.grup) || null; }
 export const urunlerOku = async (env) => (await env.BAYI.get('urunler', 'json')) || [];
 export const urunlerYaz = (env, U) => env.BAYI.put('urunler', JSON.stringify(U));
 

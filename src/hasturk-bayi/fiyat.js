@@ -54,11 +54,23 @@ export function birim(u, v, bayi, adet = 1) {
   return { liste, bayi_iskonto: b, kademe_iskonto: k, ozel: !!ozel, kdv, net, net_haric: yuv(net / (1 + kdv / 100)), liste_haric: yuv(liste / (1 + kdv / 100)) };
 }
 
+// Ürünün görsel listesi: gorseller (ikas "uuid/ad" ya da https adresi), yoksa tek img
+export const gorselListe = (u) => (Array.isArray(u && u.gorseller) && u.gorseller.length ? u.gorseller : [u && u.img]).filter((x) => typeof x === 'string' && x);
+
+// Bayi grubu (fiyat listesi) ile bayinin kendi koşullarının birleşimi: bayide yazılan değer gruptakini ezer.
+// iskonto: bayide null/boş ise grubun oranı; marka oranları ve özel net fiyatlar birleşir (bayininki önce).
+export function etkinBayi(b, grup) {
+  if (!b) return b;
+  if (!grup) return { ...b, iskonto: +b.iskonto || 0 };
+  const bos = b.iskonto == null || b.iskonto === '';
+  return { ...b, iskonto: bos ? +grup.iskonto || 0 : +b.iskonto || 0, marka_iskonto: { ...(grup.marka_iskonto || {}), ...(b.marka_iskonto || {}) }, ozel_fiyat: { ...(grup.ozel_fiyat || {}), ...(b.ozel_fiyat || {}) } };
+}
+
 // Bayiye gösterilen ürün kartı: her seçenek için 1 adet fiyatı ve kademe tablosu
 export function urunDisa(u, bayi) {
   const kural = kuralAl(u);
   return {
-    id: u.id, ad: u.ad, slug: u.slug, marka: u.marka, kategori: u.kategori || 'Diğer', alt: u.alt || '', img: u.img || '', aciklama: u.aciklama || '', kdv: +(u.kdv ?? 20),
+    id: u.id, ad: u.ad, slug: u.slug, marka: u.marka, kategori: u.kategori || 'Diğer', alt: u.alt || '', img: u.img || '', gorseller: gorselListe(u), aciklama: u.aciklama || '', kdv: +(u.kdv ?? 20),
     kural, varyantlar: (u.varyantlar || []).filter((v) => v.aktif !== false).map((v) => {
       const f = birim(u, v, bayi, kural.min);
       return { sku: v.sku, ad: v.ad || '', stok: v.stok == null ? null : +v.stok, ...f,

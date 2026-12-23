@@ -78,3 +78,29 @@ export function hatirlatmaAdayi(b, oz, son = {}, ayar = {}, simdi = Date.now()) 
   }
   return null;
 }
+
+// Alacak yaşlandırma: açık kalemler vadesine göre gruplanır (vadesi gelmemiş, 0–30, 31–60, 61–90, 90+ gün gecikmiş)
+export const YAS_DILIM = [['vadesiz', 'Vadesi gelmemiş'], ['g30', '0–30 gün'], ['g60', '31–60 gün'], ['g90', '61–90 gün'], ['g90p', '90+ gün']];
+export function yaslandirma(oz, simdi = Date.now()) {
+  const r = { vadesiz: 0, g30: 0, g60: 0, g90: 0, g90p: 0 };
+  for (const a of (oz && oz.acik_kalemler) || []) {
+    const g = (simdi - a.vade) / GUN, k = g < 0 ? 'vadesiz' : g <= 30 ? 'g30' : g <= 60 ? 'g60' : g <= 90 ? 'g90' : 'g90p';
+    r[k] = yuv(r[k] + a.kalan);
+  }
+  return r;
+}
+
+// Ödeme davranışı: son ödeme ve ödemelerin borcu ortalama kaç günde kapattığı (FIFO, tutar ağırlıklı)
+export function odemeAnaliz(hareketler) {
+  const H = [...(hareketler || [])].sort((a, b) => a.t - b.t), borclar = [];
+  let son = null, gunTutar = 0, tutar = 0;
+  for (const x of H) {
+    if (+x.borc > 0) borclar.push({ t: x.t, ref: x.ref || null, kalan: +x.borc });
+    let k = +x.alacak || 0; if (!k) continue;
+    const odeme = x.tur === 'odeme';
+    if (odeme && (!son || x.t >= son.t)) son = { t: x.t, tutar: +x.alacak };
+    const sira = x.ref ? [...borclar.filter((b) => b.ref === x.ref), ...borclar.filter((b) => b.ref !== x.ref)] : borclar;
+    for (const b of sira) { if (k <= 0) break; if (b.kalan <= 0) continue; const d = Math.min(k, b.kalan); b.kalan = yuv(b.kalan - d); k = yuv(k - d); if (odeme) { gunTutar += d * Math.max(0, (x.t - b.t) / GUN); tutar += d; } }
+  }
+  return { son_odeme: son, ort_odeme_gun: tutar > 0 ? Math.round(gunTutar / tutar) : null };
+}
