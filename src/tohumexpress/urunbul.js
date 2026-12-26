@@ -205,7 +205,8 @@ export async function urunbulYanit(env, p, baseStr, h, opt = {}) {
   const tip = { 'Content-Type': 'application/json; charset=utf-8' };
   let A = null; if (env && env.SIPARIS) { if (opt.taslak) { try { A = await env.SIPARIS.get(TASLAK, 'json'); } catch (e) {} if (!A) A = await urunbulAyar(env, true); } else A = await urunbulAyar(env); }
   const veri = baseStr && env && env.SIPARIS ? await veriOku(env, A) : null;
-  const canli = (x) => (opt.canli && /products\.json$/.test(p) ? urunbulCanli(x, opt.canli) : x);
+  // Canlı stok/fiyat (products.json) ve tükenen ürünlerin Ürün Bul'dan çıkarılması (iki dosyada da; menu.json için ürünler opt.urunlerStr'den)
+  const canli = (x) => (/products\.json$/.test(p) ? urunbulStoktakiler(opt.canli ? urunbulCanli(x, opt.canli) : x) : urunbulStoktakiler(x, opt.urunlerStr ? (opt.canli ? urunbulCanli(opt.urunlerStr, opt.canli) : opt.urunlerStr) : null));
   if (!baseStr || (!A && !veri)) return new Response(canli(baseStr || '{}'), { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
   const s = canli(donustur(baseStr, p, A, veri, opt.urunlerStr, (opt.taslak ? 't' + Date.now() : A ? (A.surum || 0) : 'v') + ':' + ((veri && veri.t) || '')));
   return new Response(s, { headers: { ...h, ...tip, ...(opt.taslak ? { 'Cache-Control': 'no-store' } : {}) } });
@@ -229,6 +230,40 @@ export function urunbulCanli(s, dis) {
       if (hepsi.length) fiyat(it, hepsi.reduce((a, x) => (+x.price < +a.price ? x : a)));
       it.st = ok.length ? 1 : 0;
     } else { const x = u.variants[0]; it.st = x.in_stock ? 1 : 0; if (x.price != null) fiyat(it, x); }
+  }
+  return JSON.stringify(J);
+}
+// Ürün Bul aramasında stokta olmayan ürün gösterilmez (kullanıcı isteği, Aralık 2026): canlı stok uygulandıktan sonra
+// tükenen ürünler (st 0 ya da bütün seçenekleri st 0) products.json'dan çıkar; öneri (x/xr), çok satan/yükselen/sezon
+// ve kural önerilerinden (config.crossSell) de düşer. Kategori ve ürün sayfaları, site haritası temel dosyayı (F) okur: değişmez.
+export const stoktaMi = (it) => !!(it && it.st && (!Array.isArray(it.v) || !it.v.length || it.v.some((v) => v && v.st)));
+export function urunbulStoktakiler(s, urunlerStr) {
+  let J; try { J = JSON.parse(s); } catch (e) { return s; }
+  if (!J) return s;
+  let U = Array.isArray(J.items) ? J.items : null; // menu.json'da ürün yok: tükenenler (canlı stoklu) products.json'dan
+  if (!U && urunlerStr) { try { const P = JSON.parse(urunlerStr); U = P && Array.isArray(P.items) ? P.items : null; } catch (e) {} }
+  if (!U) return s;
+  const yok = new Set(U.filter((it) => it && !stoktaMi(it)).map((it) => it.s));
+  if (!yok.size) return s;
+  const L = (A) => (Array.isArray(A) ? A.filter((z) => !yok.has(z)) : A);
+  if (Array.isArray(J.items)) J.items = J.items.filter((it) => !yok.has(it.s)).map((it) => {
+    if (!Array.isArray(it.x) || !it.x.some((z) => yok.has(z))) return it;
+    const o = { ...it, x: [], ...(Array.isArray(it.xr) ? { xr: [] } : {}) };
+    it.x.forEach((z, i) => { if (yok.has(z)) return; o.x.push(z); if (o.xr) o.xr.push(it.xr[i] == null ? '' : it.xr[i]); });
+    return o;
+  });
+  if (J.trend) { const t = { ...J.trend }; for (const k of Object.keys(t)) if (Array.isArray(t[k])) t[k] = L(t[k]); J.trend = t; }
+  const C = J.config;
+  if (C) {
+    if (Array.isArray(C.crossSell)) C.crossSell = C.crossSell.map((r) => (r && Array.isArray(r.offer) ? { ...r, offer: L(r.offer) } : r));
+    for (const k of ['bestsellers', 'boost']) if (Array.isArray(C[k])) C[k] = L(C[k]);
+  }
+  if (J.dmp && typeof J.dmp === 'object') for (const k of Object.keys(J.dmp)) J.dmp[k] = L(J.dmp[k]);
+  // Kategori sayıları (k = alt ağaçtaki ürün sayısı) menüde kalan ürünlere göre
+  if (Array.isArray(J.cats)) {
+    const ust = {}; for (const c of J.cats) if (c && c.id) ust[c.id] = c.p;
+    const n = {}; for (const it of U) { if (!it || yok.has(it.s)) continue; const S = new Set(); for (let c of it.c || []) { let g = 0; while (c && !S.has(c) && g++ < 20) { S.add(c); c = ust[c]; } } for (const c of S) n[c] = (n[c] || 0) + 1; }
+    J.cats = J.cats.map((c) => (c && typeof c.k === 'number' ? { ...c, k: n[c.id] || 0 } : c));
   }
   return JSON.stringify(J);
 }

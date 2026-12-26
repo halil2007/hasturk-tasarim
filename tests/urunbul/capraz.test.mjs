@@ -111,3 +111,24 @@ test('ortak veri (üç site): ilgi puanı ve çok satanlar canlı gelir; bu site
   assert.deepEqual(r.trend.q, ['saksı']);
   assert.equal(JSON.stringify(uygula(base, null, null, 'products')), JSON.stringify(base)); // veri yoksa aynen
 });
+
+test('Ürün Bul: tükenen ürün aramada ve önerilerde yok, kategori sayısı kalanlara göre; temel dosya değişmez', async () => {
+  const { urunbulYanit, urunbulStoktakiler } = await import('../../src/tohumexpress/urunbul.js');
+  const cats = [{ id: 'k', n: 'Tohum', k: 3 }, { id: 'k1', n: 'Sebze', p: 'k', k: 3 }];
+  const base = JSON.stringify({ config: { crossSell: [{ when: ['Tohum'], offer: ['a', 'b'] }] }, cats, trend: { best: ['a', 'b', 'c'], rising: ['b'] }, items: [
+    { s: 'a', c: ['k1'], st: 1, x: ['b', 'c'], xr: ['bir', 'iki'] },
+    { s: 'b', c: ['k1'], st: 1 },
+    { s: 'c', c: ['k1'], st: 1, v: [{ name: '1 KG', st: 0 }, { name: '5 KG', st: 0 }] }] });
+  const dis = (sl) => (sl === 'b' ? { active: true, variant_type: null, variants: [{ price: 5, in_stock: false }] } : null);
+  const P = JSON.parse(await (await urunbulYanit(null, '/urunbul/products.json', base, {}, { canli: dis })).text());
+  assert.deepEqual(P.items.map((x) => x.s), ['a'], 'canlı stokta biten (b) ve bütün seçenekleri biten (c) çıkar');
+  assert.deepEqual(P.items[0].x, []); assert.deepEqual(P.items[0].xr, []);
+  assert.deepEqual(P.trend, { best: ['a'], rising: [] });
+  assert.deepEqual(P.config.crossSell[0].offer, ['a']);
+  assert.deepEqual(P.cats.map((c) => c.k), [1, 1]);
+  const menu = JSON.stringify({ cats, trend: { best: ['a', 'b'] }, dmp: { k: ['b', 'a'] } });
+  const M = JSON.parse(await (await urunbulYanit(null, '/urunbul/menu.json', menu, {}, { urunlerStr: base, canli: dis })).text());
+  assert.deepEqual(M.trend.best, ['a']); assert.deepEqual(M.dmp.k, ['a']); assert.deepEqual(M.cats.map((c) => c.k), [1, 1]);
+  assert.equal(JSON.parse(base).items.length, 3, 'temel dosya (kategori ve ürün sayfaları) aynen');
+  const hepsi = JSON.stringify({ items: [{ s: 'a', st: 1 }] }); assert.equal(urunbulStoktakiler(hepsi), hepsi, 'tükenen yoksa bayt bayt aynı');
+});
