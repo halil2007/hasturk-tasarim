@@ -1294,7 +1294,7 @@ function oneriMotoru(D) {
       else if (/kenar çiti|ayırıcı|ayracı/.test(a)) t = 'alet-ayirici';
       else if (/karıştırma kabı/.test(a)) t = 'alet-kap';
       else t = 'alet-toprak';
-    } else if (k === 'bitki') t = (/\byapay\b/.test(a) && !/yapay çiçekli/.test(a)) || ['Yapay Ağaçlar ve Bitkiler', 'Yapay Çiçekler ve Buketler', 'Yapay Yılbaşı Ağaçları'].some((x) => altVar(s, x)) ? 'bitki-yapay' : altVar(s, 'Kaktüs ve Sukulentler') || /kaktüs|sukulent/.test(a) ? 'bitki-kaktus' : /orkide/.test(a) ? 'bitki-orkide' : 'bitki';
+    } else if (k === 'bitki') t = (/\byapay\b/.test(a) && !/yapay çiçekli/.test(a)) || ['Yapay Ağaçlar ve Bitkiler', 'Yapay Çiçekler ve Buketler', 'Yapay Yılbaşı Ağaçları'].some((x) => altVar(s, x)) ? 'bitki-yapay' : altVar(s, 'Kaktüs ve Sukulentler') || /kaktüs|sukulent/.test(a) ? 'bitki-kaktus' : /orkide/.test(a) || altVar(s, 'Orkideler') ? 'bitki-orkide' : 'bitki';
     else if (k === 'yatak') t = /kat ilavesi|tekerlek seti/.test(a) ? 'kule-ek' : /kule/.test(a) ? 'kule' : /destek ünitesi|uzatma seti/.test(a) ? 'yatak-ek' : 'yatak';
     else if (k === 'saksi') t = /viyol|fide yetiştirme fanusu/.test(a) ? 'viyol' : /hidroponik/.test(a) ? 'hidroponik' : /dikim seti/.test(a) ? 'alet-kaktus'
       : /askısı/.test(a) || altVar(s, 'Saksı Aksesuarları') ? 'saksi-aksesuar' : altVar(s, 'Vazolar') || /kesme çiçek vazosu|\svazo$/.test(a) ? 'vazo'
@@ -1391,9 +1391,9 @@ function oneriMotoru(D) {
   const havaBitkisi = (s) => /hava bitkisi|tillandsia|şans bambusu|bamboo/.test(ad(s)); // toprak önerilmez (hava bitkisi; suda tutulabilen şans bambusu aranjmanı)
   const hediye = (s) => /hediye|mum seti|kokulu mum|kutulu|dekor seti|kış dekoru/.test(ad(s));
   const bitkiToprak = (s) => { if (!canli(s) || havaBitkisi(s) || hediye(s)) return ''; const a = ad(s), r = BTOP.find((x) => x[0].test(a)); if (r) return r[1];
-    return altVar(s, 'Dış Mekân Bitkileri') && !altVar(s, 'İç Mekân Bitkileri') ? TP.GST : bGrup(s) === 'cicekli' ? TP.CIC : 'salon-bitkilerine-ozel-toprak-karisimi'; };
+    return ((altVar(s, 'Dış Mekân Bitkileri') && !altVar(s, 'İç Mekân Bitkileri')) || altVar(s, 'Dış Mekân ve Bahçe Bitkileri')) ? TP.GST : bGrup(s) === 'cicekli' ? TP.CIC : 'salon-bitkilerine-ozel-toprak-karisimi'; };
   const bGrup = (s) => { const t = tur(s), a = ad(s); if (t === 'bitki-orkide') return 'orkide'; if (t === 'bitki-kaktus' || bitkiToprak0(s) === 'kaktus-ve-sukulent-topragi') return 'kaktus';
-    return CICEKLI.test(a) || (altVar(s, 'Çiçekli Bitkiler') && !altVar(s, 'Yeşil Yapraklı Bitkiler')) ? 'cicekli' : 'yaprak'; };
+    return CICEKLI.test(a) || (altVar(s, 'Çiçekli Bitkiler') && !altVar(s, 'Yeşil Yapraklı Bitkiler')) || altVar(s, 'Çiçekli Saksı Bitkileri') ? 'cicekli' : 'yaprak'; };
   const bitkiToprak0 = (s) => { const r = BTOP.find((x) => x[0].test(ad(s))); return r ? r[1] : ''; };
   // Boy: addaki ilk "40-50 cm" aralığının üst değeri; yoksa alt kategori (Büyük/Orta/Küçük) ya da XL/XXL
   const boy = (s) => { const m = ad(s).match(/(\d{2,3})(?:\s*[-–]\s*(\d{2,3}))?\s*cm/); if (m) { const h = +(m[2] || m[1]); return h >= 75 ? 'b' : h >= 40 ? 'o' : 'k'; }
@@ -1401,8 +1401,8 @@ function oneriMotoru(D) {
   const SAKSI_B = /palmiye|luna|vega|sahra|kumsal|lilyum vazo|villa bahçe|lale bahçe|kuple/, SAKSI_O = /küre|atlas|istanbul|hasır|hisar|villa kare|kemer bahçe/;
   const saksiBoy = (x) => (SAKSI_B.test(ad(x)) ? 'b' : SAKSI_O.test(ad(x)) ? 'o' : 'k');
   // Mekâna göre: dış mekân bitkisine bahçe ve dış mekân saksısı, öbürlerine (iç mekân, yapay) iç mekân ve dekoratif saksı; sarkan bitkiye askılı/makrome saksı
-  const disMekan = (s) => altVar(s, 'Dış Mekân Bitkileri') && !altVar(s, 'İç Mekân Bitkileri');
-  const dekorSaksi = (s, b) => { if (altVar(s, 'Sarkan ve Sarmaşık Bitkiler') && b !== 'b') return T(s, 'saksi-balkon').filter((x) => /askılı|makrome/.test(ad(x)));
+  const disMekan = (s) => ((altVar(s, 'Dış Mekân Bitkileri') && !altVar(s, 'İç Mekân Bitkileri')) || altVar(s, 'Dış Mekân ve Bahçe Bitkileri'));
+  const dekorSaksi = (s, b) => { if ((altVar(s, 'Sarkan ve Sarmaşık Bitkiler') || altVar(s, 'Patos, Philodendron ve Sarkan Bitkiler')) && b !== 'b') return T(s, 'saksi-balkon').filter((x) => /askılı|makrome/.test(ad(x)));
     return T(s, disMekan(s) ? 'saksi-bahce' : 'saksi').filter((x) => !/vakum|\bset\b|\d'l[ıiuü] set/.test(ad(x)) && saksiBoy(x) === b); };
   // Bitki kendi dekoratif saksısıyla geliyorsa (Seramik Saksılı, Askılı, set, hediye kutusu) saksı önerilmez
   const saksiVar = (s) => /saksılı|saksıda|askılı|\bset\b|seti\b|\d'l[ıiuü]|paket|hediye|kutulu|toptan/.test(ad(s));

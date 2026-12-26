@@ -226,23 +226,24 @@ def ekipman_sayfa(h, f):
     return h
 
 # Canlı bitkiler (kullanıcı isteği, 17 Aralık 2026; ürünler scripts/tohumexpress-urun-ekle-bitki.py). Ana kategori "bitki" →
-# türüne, yetiştirme alanına ve boyuna göre alt kategoriler; bir bitki birden çok alt kategoride olabilir (canlı katmanda "alt").
-BITKI_MENU = [
-    ('#Türüne Göre', 'bitki', None),
-    ('Yeşil Yapraklı Bitkiler', 'bitki', 'Yeşil Yapraklı Bitkiler'), ('Ağaç Formlu Bitkiler ve Bonsailer', 'bitki', 'Ağaç Formlu Bitkiler ve Bonsailer'),
-    ('Çiçekli Bitkiler', 'bitki', 'Çiçekli Bitkiler'), ('Sarkan ve Sarmaşık Bitkiler', 'bitki', 'Sarkan ve Sarmaşık Bitkiler'),
-    ('Kaktüs ve Sukulentler', 'bitki', 'Kaktüs ve Sukulentler'), ('Palmiyeler', 'bitki', 'Palmiyeler'), ('Şans Bambusu ve Bambular', 'bitki', 'Şans Bambusu ve Bambular'),
-    ('#Yetiştirme Alanına Göre', 'bitki', None),
-    ('İç Mekân Bitkileri', 'bitki', 'İç Mekân Bitkileri'), ('Dış Mekân Bitkileri', 'bitki', 'Dış Mekân Bitkileri'),
-    ('Az Işıkta Yaşayan Bitkiler', 'bitki', 'Az Işıkta Yaşayan Bitkiler'), ('Evcil Hayvan Dostu Bitkiler', 'bitki', 'Evcil Hayvan Dostu Bitkiler'),
-    ('#Boyuna Göre', 'bitki', None),
-    ('Mini Bitkiler (0-15 cm)', 'bitki', 'Mini Bitkiler (0-15 cm)'), ('Küçük Bitkiler (15-40 cm)', 'bitki', 'Küçük Bitkiler (15-40 cm)'),
-    ('Orta Boy Bitkiler (40-75 cm)', 'bitki', 'Orta Boy Bitkiler (40-75 cm)'), ('Büyük Bitkiler (75 cm ve üzeri)', 'bitki', 'Büyük Bitkiler (75 cm ve üzeri)'),
+# alt kategoriler; bir bitki birden çok alt kategoride olabilir (canlı katmanda "alt").
+# Bitki ağacı (kullanıcı onayı, 26 Aralık 2026; veri/tohumexpress/bitki-agaci.json): ana başlık (İç Mekân, Çiçekli Saksı, Orkideler …) ›
+# bitki türü (Deve Tabanı, Draçena, Paşa Kılıcı …). Başlık bağlantısı ana başlığın sayfasına gider. Satıştaki ürünü 3 ya da daha az olan
+# tür menüde gösterilmez (sayfası açık kalır). Boy, az ışık ve evcil hayvan dostu artık menüde değil; ürünlerde filtre/etiket olarak durur.
+def _bitki_menu():
+    try: A = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'veri', 'tohumexpress', 'bitki-agaci.json'), encoding='utf-8'))
+    except FileNotFoundError: return []
+    M = []
+    for ust, turler in A['agac']:
+        M.append(('#' + ust, 'bitki', ust))
+        M += [(t, 'bitki', t) for t, _n, aktif in turler if aktif > 3]
+    return M
+BITKI_MENU = _bitki_menu() + [
     ('#Yapay Bitkiler', 'bitki', None),
     ('Yapay Ağaçlar ve Bitkiler', 'bitki', 'Yapay Ağaçlar ve Bitkiler'), ('Yapay Çiçekler ve Buketler', 'bitki', 'Yapay Çiçekler ve Buketler'),
     ('Yapay Yılbaşı Ağaçları', 'bitki', 'Yapay Yılbaşı Ağaçları'),
 ]
-BITKI_ACK = 'Salon, ofis, balkon ve bahçe için canlı bitkiler (yeşil yapraklı salon bitkileri, ağaç formlu bitkiler, çiçekli bitkiler, palmiyeler, kaktüs ve sukulentler) ile bakım istemeyen yapay ağaçlar, çiçekler ve yılbaşı ağaçları.'
+BITKI_ACK = 'Salon, ofis, balkon ve bahçe için canlı bitkiler (iç mekân bitkileri, çiçekli saksı bitkileri, orkideler, kaktüs ve sukulentler, dış mekân ve bahçe bitkileri) ile bakım istemeyen yapay ağaçlar, çiçekler ve yılbaşı ağaçları.'
 # Tek seçenekli ürün (kullanıcı isteği, 17 Aralık 2026): kartta "1 seçenek · Seç" yerine "Sepete ekle"; tıklayınca o seçenek doğrudan sepete girer, "'den başlayan" yazmaz
 def tek_secenek(h):
     h = h.replace("VARY[s] ? `${VARY[s].v.length} seçenek · Seç`", "VARY[s] && VARY[s].v.length > 1 ? `${VARY[s].v.length} seçenek · Seç`")
@@ -262,9 +263,9 @@ def bitki_sayfa(h, f):
     if m and capa and _n and 'k=bitki' not in _n.group(0):
         gr, cur = [], None
         for ad, k, a in BITKI_MENU:
-            if ad.startswith('#'): cur = [ad[1:], []]; gr.append(cur)
+            if ad.startswith('#'): cur = [ad[1:], [], a]; gr.append(cur)
             else: cur[1].append(f'<li><a href="{K(k, a)}">{_h.escape(ad)}</a></li>')
-        sub = ''.join(f'<li class="gb"><a href="{K("bitki")}">{_h.escape(b)}</a></li>' + ''.join(L) for b, L in gr)
+        sub = ''.join(f'<li class="gb"><a href="{K("bitki", ba)}">{_h.escape(b)}</a></li>' + ''.join(L) for b, L, ba in gr)
         li = (f'<li class="md"><a href="{K("bitki")}" class="mdl">Bitkiler{m.group(0)}</a><div class="mega"><div class="wrap mg"><div class="ms"><div class="mh"><b>Bitkiler</b><a href="{K("bitki")}">Tümünü gör ›</a></div>'
               f'<ul style="columns:3;column-gap:28px">{sub}</ul></div></div></div></li>')
         h = h.replace(capa, li + capa, 1)
@@ -272,7 +273,7 @@ def bitki_sayfa(h, f):
     _f = re.search(r'<a href="(?:tohumexpress-kategori\.html|/kategori)\?k=fide"><img src="tohumexpress-foto/kat-fide\.webp" alt="" loading="lazy">Fideler</a>', h)
     fc = _f.group(0) if _f else None
     if fc and 'kat-bitki' not in h:
-        alt = ''.join(f'<a href="{K(kk, a)}">{_h.escape(ad)}</a>' for ad, kk, a in BITKI_MENU if a)
+        alt = ''.join(f'<a href="{K(kk, a)}"><b>{_h.escape(ad[1:])}</b></a>' if ad.startswith('#') else f'<a href="{K(kk, a)}">{_h.escape(ad)}</a>' for ad, kk, a in BITKI_MENU if a)
         h = h.replace(fc, fc + f'\n   <details class="ac"><summary><img src="tohumexpress-foto/kat-bitki.webp" alt="" loading="lazy">Bitkiler</summary><div class="alt"><a href="{K("bitki")}">Tüm canlı bitkiler</a>{alt}</div></details>', 1)
     # Bitki görselleri gri fonlu fotoğraf: kartı kenardan kenara doldurur (tohum paketi vb. görseller aynen kalır)
     if 'id="bitkiGorsel"' not in h:
