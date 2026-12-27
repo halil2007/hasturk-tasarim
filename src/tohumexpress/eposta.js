@@ -23,8 +23,9 @@ export const OLAYLAR = {
   dusuk_stok: 'Stoğu azalan ürünler için bildirim adresine uyarı (Ayarlar › Otomasyonlar)',
   bitkim_degisim: 'Canlı bitki tedarikçi takibi: fiyatı ve stoğu değişen, kapanan, açılan bitkiler ve bizde otomatik yapılan güncellemeler (bildirim adresine, günde en fazla bir kez)',
   serinova_degisim: 'Serinova stok takibi: kapanan, açılan, yeni, stoğu değişen ve eşiğin altına düşen ürünler (bildirim adresine, günde en fazla bir kez)',
-  tedarik_ozet: 'Günlük tedarikçi özeti: fideler (Perlit Market, HG Fide), Serinova saksıları ve canlı bitkiler; Tohum Express\'te otomatik yapılanlar ve diğer sitede elle güncellenecekler (bildirim adresine, her gün bir kez)',
+  tedarik_ozet: 'Günlük tedarikçi özeti: fideler (Perlit Market; Tohum Express, HasTürk ve Tarım Dünyası\'nda otomatik yapılanlar), Serinova saksıları ve canlı bitkiler; diğer sitede elle güncellenecekler (bildirim adresine, her gün bir kez)',
   fide_degisim: 'Perlit Market fide eşitlemesi: değişen fiyat/stok, yeni ve kaldırılan fideler (bildirim adresine, günde en fazla bir kez)',
+  fide_uyari: 'Fide eşitleme uyarısı: Perlit Market okunamadı, ikas mağazasına yazılamadı, 26 saattir tam tur yok ya da güvenlik denetimi yazmayı durdurdu (bildirim adresine, aynı sorun için 12 saatte en fazla bir kez)',
   odeme_linki: 'Panelden gönderilen kartla ödeme linki',
   tahsilat_linki: 'Özel tahsilat: serbest tutarlı kartla ödeme linki (Siparişler › Özel tahsilat)',
   odeme_alindi: 'Ödeme linkiyle kartla ödeme alındığında müşteriye onay',
@@ -294,15 +295,23 @@ ${v.liste.map((x) => `<tr><td style="padding:7px 0;border-top:1px solid #eef1ea"
 ${dugme(SITE + '/yonetim#stok-tahmini', 'Panelde stok tahminini aç')}`;
     return { konu: `Stok tahmini: ${v.liste.length} ürün için sipariş zamanı`, html: kabuk('Stok tahmini', govde) };
   },
+  fide_uyari(v) {
+    const zaman = (() => { try { return new Date(v.t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } })();
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Fide eşitleme uyarısı</h1>
+<div style="margin:0 0 12px;padding:12px 14px;border:1px solid #e3b4ae;border-left:5px solid #b42318;border-radius:8px;background:#fdf3f2"><b>${esc(v.baslik)}</b>${v.ayrinti ? `<p style="margin:6px 0 0;font-size:14px">${esc(v.ayrinti)}</p>` : ''}<p style="margin:6px 0 0;font-size:12.5px;color:#66725f">${esc(zaman)}</p></div>
+<p style="margin:0 0 4px;font-size:14px">Fidelerin Perlit Market ile eşitlenmesi (Tohum Express, HasTürk, Tarım Dünyası) bu sorun giderilene kadar eksik kalabilir. Durum panelde: Ayarlar › Otomasyonlar › HasTürk ve Tarım Dünyası stok eşitleme › Fide eşitleme (Perlit Market).</p>
+${dugme(SITE + '/yonetim#ayarlar', 'Panelde eşitleme durumunu aç')}`;
+    return { konu: `Fide eşitleme uyarısı: ${String(v.baslik || '').slice(0, 90)}`, html: kabuk('Fide eşitleme uyarısı', govde) };
+  },
   fide_degisim(v) {
     const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
     const tablo = (b, L) => (L.length ? `<p style="margin:16px 0 6px;font-weight:bold">${b} (${L.length})</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${L.slice(0, 150).map(satir).join('')}</table>` : '');
     const pm = v.pm || [], yeni = (v.yeni || []).filter((y) => !pm.some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
     const govde = `<h1 style="font-size:20px;margin:0 0 10px">Fide değişiklikleri (Perlit Market)</h1>
-<p style="margin:0 0 4px">Perlit Market'teki ${v.okunan} fide tarandı. Aşağıdaki değişiklikleri Tohum Express dışındaki satış kanallarında da güncelleyin.</p>
-${tablo('Perlit Market\'te değişenler', pm)}${tablo('Elle güncellenecekler (HG Fide, otomatik değiştirilmez)', v.elle || [])}${tablo('Eklenmesi gereken fideler', yeni)}${tablo('Tohum Express\'te otomatik yapılanlar', v.degisen || [])}
+<p style="margin:0 0 4px">Perlit Market'teki ${v.okunan} fide tarandı. Fiyat ve stok değişiklikleri Tohum Express, HasTürk ve Tarım Dünyası'na otomatik uygulanır; yeni fideler içerik gerektirdiği için elle eklenir.</p>
+${tablo('Perlit Market\'te değişenler', pm)}${tablo('Eklenmesi gereken fideler', yeni)}${tablo('Tohum Express\'te otomatik yapılanlar', v.degisen || [])}
 ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
-    const n = pm.length + yeni.length + (pm.length ? 0 : (v.degisen || []).length + (v.elle || []).length);
+    const n = pm.length + yeni.length + (pm.length ? 0 : (v.degisen || []).length);
     return { konu: `Fide değişikliği: ${n} ürün (Perlit Market)`, html: kabuk('Fide değişiklikleri', govde) };
   },
   // Günlük tedarikçi özeti (kullanıcı isteği, 18 Aralık 2026): her gün bir e-posta; fideler ayrı ve en üstte
@@ -315,9 +324,14 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
     const F = v.fide, Sr = v.serinova, Bk = v.bitkim;
     // Fideler
     let fi = durum(F, 'Fideler'), fn = 0;
-    if (F && F.yeni) { const pm = F.pm || [], yeni = (F.yeni_fide || F.yeniler || []).filter((y) => !pm.some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
-      fn = pm.length + (F.elle || []).length + yeni.length + (F.degisen || []).length;
-      fi += fn ? tablo('Diğer sitede güncelleyin: Perlit Market\'te değişen fideler', pm) + tablo('Elle güncellenecekler (HG Fide, otomatik değiştirilmez)', F.elle) + tablo('Eklenmesi gereken fideler', yeni) + tablo('Tohum Express\'te otomatik yapılanlar', F.degisen) : bos; }
+    const pm = (F) => F.pm || [], yeniF = (F) => (F.yeni_fide || F.yeniler || []).filter((y) => !pm(F).some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
+    if (F && F.yeni) {
+      fn = pm(F).length + yeniF(F).length + (F.degisen || []).length; }
+    if (F) { const I = F.ikas || {}, ik = I.kayit || [], ek = I.eksik || [], so = I.sorun || [];
+      fn += ik.length + ek.length + so.length;
+      fi += (F.yeni && (pm(F).length || yeniF(F).length || (F.degisen || []).length)) || ik.length || ek.length || so.length
+        ? tablo('Sorunlar', so, 'Ayrıntı ve durum panelde: Ayarlar › Otomasyonlar › Fide eşitleme.') + (F.yeni ? tablo('Perlit Market\'te değişen fideler', pm(F)) + tablo('Eklenmesi gereken fideler (Tohum Express)', yeniF(F)) + tablo('Tohum Express\'te otomatik yapılanlar', F.degisen) : '') + tablo('HasTürk ve Tarım Dünyası\'nda otomatik yapılanlar', ik) + tablo('HasTürk ve Tarım Dünyası\'nda eklenmesi gereken fideler', ek)
+        : (F.yeni ? bos : ''); }
     // Saksılar (Serinova)
     let si = durum(Sr, 'Serinova'), sn = 0;
     if (Sr && Sr.yeni) { const U = Sr.uygulanan || {}, diger = [...(Sr.kapanan || []), ...(Sr.acilan || []), ...(Sr.degisen || []), ...(Sr.yeni_kalem || Sr.yeniler || [])];
@@ -332,7 +346,7 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
       bi += bn ? tablo('Tohum Express\'te otomatik güncellenen fiyatlar', U.fiyat) + tablo('Tohum Express\'te otomatik güncellenen stoklar', U.stok) + tablo('Elle kontrol edilecek fiyatlar', U.onay, 'Fiyat farkı çok büyük olduğu için otomatik uygulanmadı.') + tablo('Bizde düzeltilmesi gerekenler (stok)', Bk.celiski) + tablo('Tedarikçide satışa kapananlar', Bk.kapanan) + tablo('Tedarikçide yeniden açılanlar', Bk.acilan) + tablo('Tedarikçide yeni ürün sayfaları', Bk.yeni_sayfa || Bk.yeniler) : bos; }
     const govde = `<h1 style="font-size:20px;margin:0 0 6px">Günlük tedarikçi raporu</h1>
 <p style="margin:0">Fideler: <b>${F && F.yeni ? fn + ' değişiklik' : 'yeni tarama yok'}</b> · Saksılar (Serinova): <b>${Sr && Sr.yeni ? sn + ' değişiklik' : 'yeni tarama yok'}</b> · Canlı bitkiler: <b>${Bk && Bk.yeni ? bn + ' değişiklik' : 'yeni tarama yok'}</b></p>${tedarikExcel(v) ? '<p style="margin:6px 0 0;font-size:13px;color:#5b665c">Diğer sitede güncellenecek değişikliklerin tablosu ekteki Excel dosyasındadır.</p>' : ''}
-${bolum('#1f6b3a', '#f3f8ef', 'Fideler (Perlit Market ve HG Fide)', fi)}
+${bolum('#1f6b3a', '#f3f8ef', 'Fideler (Perlit Market: Tohum Express, HasTürk, Tarım Dünyası)', fi)}
 ${bolum('#b0772a', '#fdf8f0', 'Saksılar (Serinova)', si)}
 ${bolum('#5b7a99', '#f4f7fa', 'Canlı bitkiler (bitkim.com)', bi)}
 ${dugme(SITE + '/yonetim#ayarlar', 'Panelde otomasyonları aç')}`;
@@ -532,7 +546,7 @@ export async function testEpostasi(env, kime, konu, html) {
   kime = kime || a.bildirim || a.gonderen || a.kullanici; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime || '')) return { ok: false, hata: 'Geçerli bir e-posta adresi girin' };
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
-const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
+const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'fide_uyari', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
 // Geçici SMTP hatasında (bağlantı koptu, zaman aşımı; ileti sunucuya geçmeden) e-posta KV'de sıraya alınır, saatlik zamanlayıcı 24 saat boyunca yeniden dener
 const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula'], BEKLE_MAX = 12;
 async function siradanSil(env, tur, no) {

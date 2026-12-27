@@ -9,6 +9,9 @@
 // Zamanlama: 5 dakikalık zamanlayıcıdan çağrılır; tedarikçi turu bitince ya da 6 saatte bir, her çağrıda bir mağaza işlenir.
 
 export const AYAR = 'ikas-esitle:ayar';
+// Toprak Karışımları yayınında alan adı değiştirilir (scripts/toprakkarisimlari-yayinla.py > marka): orada ikas eşitlemesi çalışmaz
+const BU_ALAN = 'tohumexpress.com';
+export const TE_MI = BU_ALAN === ['tohum', 'express.com'].join('');
 export const DURUM = 'ikas-esitle:durum';
 export const MARKALAR = ['HG Bitki', 'HG Fide'];
 const API = 'https://api.myikas.com/api/v1/admin/graphql';
@@ -66,7 +69,7 @@ export function ikasIstemci(m, f = fetch) {
     if (!r.ok || j.errors) throw new Error(`ikas ${r.status}: ${JSON.stringify(j.errors || j).slice(0, 300)}`);
     return j.data;
   }
-  return { gql };
+  return { gql, token: () => token };   // token: görsel yükleme (REST) için, gql bir kez çağrıldıktan sonra
 }
 
 // ikas'taki ilgili markaların tüm seçenekleri: [{ productId, variantId, urun, secenek, sku, depolar }]
@@ -108,6 +111,7 @@ export async function magazaEsitle(m, urunler, { uygula = true, f = fetch } = {}
 
 // Zamanlayıcı: gerekiyorsa sıradaki mağazayı eşitler
 export async function ikasEsitleZamanla(env, urunlerOku, { zorla = false } = {}) {
+  if (!TE_MI) return null; // Toprak Karışımları aynı kodu kullanır; ikas'a yalnız Tohum Express yazar
   const a = (await env.SIPARIS.get(AYAR, 'json')) || {};
   const M = (a.magazalar || []).filter((m) => m.store && m.id && m.secret);
   if ((!a.acik && !zorla) || !M.length) return null;

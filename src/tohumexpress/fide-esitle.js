@@ -1,21 +1,22 @@
-// Fide eşitleme (Perlit Market): perlitmarket.com/fideler ile Tohum Express fidelerini SKU ile (PF-0001 …) karşılaştırır.
-// HasTürk Gübre ve Tarım Dünyası için aynı işi .github/workflows/fide-esitle.yml yapar; Tohum Express'te Worker kendisi yapar.
-//   - Fiyatı farklı olan fide Perlit Market fiyatına çekilir.
-//   - Perlit Market'te tükenen fidenin stoğu 0 yapılır.
-//   - Perlit Market'te yeniden stoğa giren fide, bizde 0 ise yeniden açılır (stok ACIK_STOK).
+// Fide eşitleme (Perlit Market): perlitmarket.com/fideler ile Tohum Express fidelerini SKU ile karşılaştırır ve birebir aynı yapar.
+// Kullanıcı isteği (27 Aralık 2026): fidelerde stok açma/kapama ve fiyat elle yapılmaz; üç sitede de (Tohum Express, HasTürk,
+// Tarım Dünyası) her şey Perlit Market ile aynı olur. HasTürk ve Tarım Dünyası'na aynı turun sonucu fide-ikas.js ile yazılır.
+//   - Eşleşme: önce SKU (PF-0001 …); HG Fide ürünleri (HF-00NN) Perlit Market'teki PF-00NN'nin karşılığıdır ve aynı kurala uyar
+//     (eski "HF yalnız takip edilir" kuralı kaldırıldı).
+//   - Fiyatı farklı olan fide Perlit Market fiyatına çekilir; üstü çizili fiyat kaldırılır (Perlit Market tek fiyat gösterir).
+//   - Perlit Market'te tükenen fidenin stoğu 0 yapılır; yeniden stoğa girince, bizde 0 ise yeniden açılır (stok ACIK_STOK).
 //   - Perlit Market'ten kalkan fide (bir tur boyunca görülmeyen) stok 0 yapılır.
-//   - Perlit Market'te olup bizde olmayan fide yalnız raporlanır (içerik gerektirir, elle eklenir).
-//   - HG Fide ürünleri (HF-00NN, Perlit Market'teki PF-00NN'nin karşılığı) yalnız takip edilir: tarama onlarda hiçbir şeyi
-//     değiştirmez, fark varsa (fiyat, stok, Perlit Market'ten kalkma) e-postada "Elle güncellenecekler" altında bildirir
-//     (kullanıcı isteği, Aralık 2026: değişikliği kendisi yapar).
+//   - Perlit Market'te olup bizde olmayan fide yalnız raporlanır (özgün içerik gerektirir, elle eklenir).
 // Bir istekte açılabilecek dış bağlantı sayısı sınırlı olduğu için saatlik zamanlayıcıda her seferinde PARTI ürün sayfası okunur;
-// bir tur (~45 fide) birkaç saatte biter, yeni tur günde bir kez başlar. Durum ve son rapor KV'de: DURUM, RAPOR.
-// Güvenlik: turda 30'dan az ürün okunursa ya da 10'dan fazla ürün "kalkan" görünürse kalkan ürünlere dokunulmaz.
+// bir tur (~70 sayfa) ~6 saatte biter, yeni tur bir önceki bittikten TUR_ARA sonra başlar (tam tur ~22 saatte bir).
+// Durum ve son rapor KV'de: DURUM, RAPOR. Sorunlar (site okunamadı, az ürün, güvenlik durdurması) fide-uyari.js ile e-postalanır.
+// Güvenlik: turda MIN_URUN'dan az ürün okunursa ya da MAX_KALKAN'dan fazla ürün "kalkan" görünürse kalkan ürünlere dokunulmaz.
 import { katalogOku, katalogYaz } from './katalog-api.js';
 import { epostaOlay } from './eposta.js';
+import { fideUyar, fideUyariKapat } from './fide-uyari.js';
 
 const SITE = 'https://perlitmarket.com', UA = { 'User-Agent': 'Mozilla/5.0 (TohumExpressFideEsitle)' };
-export const DURUM = 'fide-esitle:durum', RAPOR = 'fide-esitle:rapor', PARTI = 6, ACIK_STOK = 50, TUR_ARA = 20 * 36e5;
+export const DURUM = 'fide-esitle:durum', RAPOR = 'fide-esitle:rapor', PARTI = 12, ACIK_STOK = 50, TUR_ARA = 16 * 36e5, MIN_URUN = 30, MAX_KALKAN = 10;
 
 // Kategori ızgarasından ürün yolları
 export function izgaraYollari(h) {
@@ -33,35 +34,25 @@ export function urunLd(h) {
   }
   return null;
 }
-// SKU → slug (yalnız Perlit Market fideleri: PF-)
-export const skuHaritasi = (BASE) => { const M = {}; for (const [k, v] of Object.entries(BASE.kimlik || {})) if (!k.includes('|') && v && /^PF-\d+$/.test(v.sku || '')) M[v.sku] = k; return M; };
-
-// Yalnız takip edilen HG Fide ürünleri: PF-00NN → slug (katalogdaki HF-00NN). K: KV kataloğu.
-export const takipHaritasi = (BASE, K) => {
-  const T = {}, ekle = (k, sku) => { const m = /^HF-(\d+)$/.exec(sku || ''); if (m && !k.includes('|')) T['PF-' + m[1]] = k; };
+// Bizdeki SKU'nun Perlit Market karşılığı: PF-00NN → PF-00NN, HF-00NN (HG Fide) → PF-00NN; fide değilse null
+export const pmKarsiligi = (sku) => { const m = /^(PF|HF)-(\d+)$/.exec(String(sku || '').trim().toUpperCase()); return m ? 'PF-' + m[2] : null; };
+// Perlit Market SKU → bizdeki adresler (slug listesi). Temel katalog (BASE.kimlik) ve panelden eklenen ürünler (K, KV kataloğu).
+export const skuHaritasi = (BASE, K) => {
+  const M = {}, ekle = (k, sku) => { const p = pmKarsiligi(sku); if (!p || k.includes('|')) return; (M[p] = M[p] || []); if (!M[p].includes(k)) M[p].push(k); };
   for (const [k, v] of Object.entries((BASE && BASE.kimlik) || {})) ekle(k, v && v.sku);
-  for (const [k, v] of Object.entries(K || {})) ekle(k, v && v.sku);
-  return T;
+  for (const [k, v] of Object.entries(K || {})) if (v && (v.yeni || ((BASE && BASE.urun) || {})[k])) ekle(k, v.sku);
+  return M;
 };
-// Takip edilen ürünle Perlit Market arasındaki fark (katalog değişmez); yoksa null
-export function takipFarki(K, BASE, slug, pm, onceTukendi) {
-  const b = (BASE.urun || {})[slug], c = K[slug] || {}; if (!b && !c.yeni) return null;
-  const deg = [], fiyat = +(c.fiyat ?? (b ? b[2] : NaN));
-  if (Number.isFinite(fiyat) && Math.abs(fiyat - pm.fiyat) >= 0.5) deg.push(`fiyat bizde ${fiyat} TL, Perlit Market'te ${pm.fiyat} TL`);
-  const stok = c.stok != null ? +c.stok : (b && !b[4] ? 0 : null);
-  if (!pm.stokta && stok !== 0) deg.push('Perlit Market\'te tükendi, bizde satışta');
-  if (pm.stokta && stok === 0 && onceTukendi) deg.push('Perlit Market\'te yeniden stokta, bizde stok 0');
-  return deg.length ? deg.join('; ') : null;
-}
 
-// Tek ürünün kataloğa uygulanması; değişiklik açıklamasını döner (yoksa null). onceTukendi: önceki turda PM'de tükendi miydi.
-export function uygula(K, BASE, slug, pm, onceTukendi) {
-  const b = BASE.urun[slug]; if (!b) return null; const c = K[slug] || {}, deg = [];
-  const fiyat = c.fiyat ?? b[2], eski = c.eski !== undefined ? c.eski : b[3];
-  if (Math.abs(+fiyat - pm.fiyat) >= 0.5) { c.fiyat = pm.fiyat; if (eski != null && +eski <= pm.fiyat) c.eski = null; deg.push(`fiyat ${fiyat} → ${pm.fiyat}`); }
-  const stok = c.stok != null ? +c.stok : (b[4] ? null : 0);
+// Tek ürünün kataloğa uygulanması; değişiklik açıklamasını döner (yoksa null). Temel katalogda olmayan (panelden eklenen) ürünler de olur.
+export function uygula(K, BASE, slug, pm) {
+  const b = ((BASE && BASE.urun) || {})[slug], c = K[slug] || {}; if (!b && !c.yeni) return null; const deg = [];
+  const fiyat = c.fiyat ?? (b ? b[2] : NaN), eski = c.eski !== undefined ? c.eski : b ? b[3] : null;
+  if (!(Math.abs(+fiyat - pm.fiyat) < 0.5)) { c.fiyat = pm.fiyat; deg.push(`fiyat ${fiyat} → ${pm.fiyat}`); }
+  if (eski != null) { c.eski = null; deg.push(`üstü çizili ${eski} TL kaldırıldı (Perlit Market'te tek fiyat)`); }
+  const stok = c.stok != null ? +c.stok : (b && !b[4] ? 0 : null);
   if (!pm.stokta && stok !== 0) { c.stok = 0; c.pmKapatti = true; deg.push('Perlit Market\'te tükendi, stok 0'); }
-  if (pm.stokta && stok === 0 && (c.pmKapatti || onceTukendi)) { c.stok = ACIK_STOK; delete c.pmKapatti; deg.push(`yeniden stokta, stok ${ACIK_STOK}`); }
+  if (pm.stokta && stok === 0) { c.stok = ACIK_STOK; delete c.pmKapatti; deg.push(`yeniden stokta, stok ${ACIK_STOK}`); }
   if (!deg.length) return null;
   c.guncelleme = new Date().toISOString(); K[slug] = c; return deg.join('; ');
 }
@@ -80,42 +71,62 @@ export function pmDegisim(once, simdi, bilinen = {}) {
   return L;
 }
 
+// Diğer mağazalar (fide-ikas.js) için Perlit Market hedefi: son tamamlanan tur + sürmekte olan turda okunanlar.
+// { surum, tam: { t, okunan, guvenli }, P: { sku: { fiyat, stokta, ad } }, kalkanMi(sku): son tam turda ve sürmekte olan turda görülmedi (tur güvenliyse) }
+export function pmHedef(D) {
+  if (!D) return null;
+  const surer = Array.isArray(D.yollar);
+  const tam = surer ? { t: D.oncekiBitis || 0, gorulen: D.onceki || {}, guvenli: D.oncekiGuvenli !== false } : { t: D.bitis || 0, gorulen: D.gorulen || {}, guvenli: D.guvenli !== false };
+  const P = { ...tam.gorulen, ...(surer ? D.gorulen || {} : {}) };
+  if (!Object.keys(P).length) return null;
+  const okunan = Object.keys(tam.gorulen).length, guvenli = tam.guvenli && okunan >= MIN_URUN;
+  return { surum: D.t || D.bitis || 0, tam: { t: tam.t, okunan, guvenli }, P, kalkanMi: (s) => guvenli && !P[s] };
+}
+
 export async function fideEsitle(env, BASE, opt = {}) {
   if (!env || !env.SIPARIS || !BASE || !BASE.urun) return null;
-  if (!Object.keys(skuHaritasi(BASE)).length) return null; // Perlit Market fidesi olmayan sitelerde (pompa, MamaJet) tarama ve e-posta yok
+  const simdi = opt.simdi || Date.now(), uyar = opt.uyar || ((kod, baslik, ayrinti) => fideUyar(env, kod, baslik, ayrinti, { simdi }));
+  let K0 = null;
+  if (!Object.keys(skuHaritasi(BASE)).length && !Object.keys(skuHaritasi(BASE, (K0 = await katalogOku(env)))).length) return null; // Perlit Market fidesi olmayan sitelerde (pompa, MamaJet) tarama ve e-posta yok
   const al = (y) => (opt.fetch || fetch)(SITE + y, { headers: UA, signal: AbortSignal.timeout(20000) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(y + ' ' + r.status))));
-  const simdi = opt.simdi || Date.now();
   let D = (await env.SIPARIS.get(DURUM, { type: 'json' })) || {};
   if (!D.yollar || D.i >= D.yollar.length) {
-    if (D.bitis && simdi - D.bitis < TUR_ARA && !opt.zorla) return null; // bugünün turu bitti
-    const y = izgaraYollari(await al('/fideler')); if (!y.length) return null;
-    D = { yollar: y, i: 0, gorulen: {}, onceki: D.gorulen || {}, basla: simdi, degisen: [], elle: [] };
+    if (D.bitis && simdi - D.bitis < TUR_ARA && !opt.zorla) return null; // bu turun arası dolmadı
+    let y = [];
+    try { y = izgaraYollari(await al('/fideler')); } catch (e) { await uyar('pm-okuma', 'Perlit Market fide sayfası açılamadı', String(e.message || e).slice(0, 200)); return null; }
+    if (!y.length) { await uyar('pm-okuma', 'Perlit Market fide sayfasında ürün bulunamadı', 'Sayfa açıldı ama ürün listesi okunamadı (site yapısı değişmiş olabilir). Hiçbir fideye dokunulmadı.'); return null; }
+    await (opt.kapat || ((k) => fideUyariKapat(env, k, { simdi })))('pm-okuma');
+    D = { yollar: y, i: 0, gorulen: {}, onceki: D.gorulen || {}, oncekiBitis: D.bitis || 0, oncekiGuvenli: D.guvenli !== false, sonBasarili: D.sonBasarili || (D.guvenli !== false && D.bitis) || 0, basla: simdi, degisen: [], hata: 0 };
   }
-  const M = skuHaritasi(BASE), parti = D.yollar.slice(D.i, D.i + (opt.parti || PARTI)), okunan = [];
-  for (const y of parti) { D.i++; let pm = null; try { pm = urunLd(await al(y)); } catch (e) {} if (pm) okunan.push(pm); }
+  const parti = D.yollar.slice(D.i, D.i + (opt.parti || PARTI)), okunan = [];
+  for (const y of parti) { D.i++; let pm = null; try { pm = urunLd(await al(y)); } catch (e) { D.hata = (D.hata || 0) + 1; } if (pm) okunan.push(pm); }
   const K = await katalogOku(env); // dış okumalar bittikten sonra: arada panelde yapılan değişiklik ezilmez
-  const T = takipHaritasi(BASE, K); if (!D.elle) D.elle = [];
+  const M = skuHaritasi(BASE, K);
   let yaz = false;
   for (const pm of okunan) {
     D.gorulen[pm.sku] = { fiyat: pm.fiyat, stokta: pm.stokta, ad: pm.ad.slice(0, 120) };
-    const once = D.onceki[pm.sku] && D.onceki[pm.sku].stokta === false;
-    if (!M[pm.sku] && T[pm.sku]) { const d = takipFarki(K, BASE, T[pm.sku], pm, once); if (d) D.elle.push({ slug: T[pm.sku], sku: (K[T[pm.sku]] || {}).sku || pm.sku, ad: pm.ad.slice(0, 120), d }); continue; }
-    const slug = M[pm.sku]; if (!slug) continue;
-    const d = uygula(K, BASE, slug, pm, once);
-    if (d) { yaz = true; D.degisen.push({ slug, sku: pm.sku, ad: pm.ad.slice(0, 120), d }); }
+    for (const slug of M[pm.sku] || []) {
+      const d = uygula(K, BASE, slug, pm);
+      if (d) { yaz = true; D.degisen.push({ slug, sku: (K[slug] || {}).sku || ((BASE.kimlik || {})[slug] || {}).sku || pm.sku, ad: pm.ad.slice(0, 120), d }); }
+    }
   }
+  D.t = simdi;
   if (D.i >= D.yollar.length) { // tur bitti: kalkanlar ve yeniler
-    const gor = Object.keys(D.gorulen), kalkan = Object.entries(M).filter(([s]) => !D.gorulen[s]).map(([, slug]) => slug);
-    const yeni = gor.filter((s) => !M[s] && !T[s]).map((s) => ({ sku: s, ad: D.gorulen[s].ad, fiyat: D.gorulen[s].fiyat }));
-    const kalkanUyg = gor.length >= 30 && kalkan.length <= 10;
-    if (kalkanUyg) for (const slug of kalkan) { const c = K[slug] || {}; if (c.stok === 0) continue; c.stok = 0; c.pmKapatti = true; c.guncelleme = new Date().toISOString(); K[slug] = c; yaz = true; D.degisen.push({ slug, sku: Object.keys(M).find((s) => M[s] === slug), ad: (BASE.urun[slug] || [slug])[0], d: 'Perlit Market\'te yok, stok 0' }); }
-    if (gor.length >= 30) for (const [s, slug] of Object.entries(T)) if (!M[s] && !D.gorulen[s] && (K[slug] || {}).stok !== 0) D.elle.push({ slug, sku: (K[slug] || {}).sku || s, ad: (K[slug] || {}).ad || ((BASE.urun || {})[slug] || [slug])[0], d: 'Perlit Market\'te görülmedi, bizde satışta' });
-    const pmDeg = pmDegisim(D.onceki, D.gorulen, { ...M, ...T });
-    const rapor = { tarih: new Date(simdi).toISOString(), okunan: gor.length, degisen: D.degisen, elle: D.elle, yeni, kalkan, kalkanUygulandi: kalkanUyg, pm: pmDeg };
+    const gor = Object.keys(D.gorulen), kalkanSku = Object.keys(M).filter((s) => !D.gorulen[s]);
+    const kalkan = kalkanSku.flatMap((s) => M[s]);
+    const yeni = gor.filter((s) => !M[s]).map((s) => ({ sku: s, ad: D.gorulen[s].ad, fiyat: D.gorulen[s].fiyat }));
+    const guvenli = gor.length >= MIN_URUN, kalkanUyg = guvenli && kalkanSku.length <= MAX_KALKAN;
+    const kapat = opt.kapat || ((k) => fideUyariKapat(env, k, { simdi }));
+    if (guvenli) await kapat('pm-az'); if (kalkanUyg) await kapat('kalkan-te');
+    if (!guvenli) await uyar('pm-az', 'Perlit Market turunda çok az fide okundu', `${D.yollar.length} sayfadan ${gor.length} fide okunabildi (${D.hata || 0} sayfa açılamadı; en az ${MIN_URUN} gerekir). Kalkan fidelere dokunulmadı.`);
+    else if (!kalkanUyg) await uyar('kalkan-te', 'Fide güvenlik durdurması (Tohum Express)', `${kalkanSku.length} fide Perlit Market'te görülmedi (en fazla ${MAX_KALKAN}); bunlar kapatılmadı: ${kalkanSku.slice(0, 30).join(', ')}`);
+    if (kalkanUyg) for (const s of kalkanSku) for (const slug of M[s]) { const c = K[slug] || {}; if (c.stok === 0 || (!c.yeni && !(BASE.urun || {})[slug])) continue; c.stok = 0; c.pmKapatti = true; c.guncelleme = new Date().toISOString(); K[slug] = c; yaz = true; D.degisen.push({ slug, sku: c.sku || ((BASE.kimlik || {})[slug] || {}).sku || s, ad: c.ad || ((BASE.urun || {})[slug] || [slug])[0], d: 'Perlit Market\'te yok, stok 0' }); }
+    const pmDeg = pmDegisim(D.onceki, D.gorulen, M);
+    const rapor = { tarih: new Date(simdi).toISOString(), okunan: gor.length, sayfa: D.yollar.length, hata: D.hata || 0, degisen: D.degisen, elle: [], yeni, kalkan: kalkanUyg ? kalkan : [], kalkanSku, kalkanUygulandi: kalkanUyg, guvenli, pm: pmDeg };
     await env.SIPARIS.put(RAPOR, JSON.stringify(rapor));
-    // Size bildirim: Perlit Market'te değişen her fide (diğer satış kanallarında da güncellemek için) ve bizde yapılanlar
-    if (pmDeg.length || D.degisen.length || D.elle.length || yeni.length) await (opt.bildir || ((v) => epostaOlay(env, 'fide_degisim', v)))(rapor);
-    D = { bitis: simdi, gorulen: D.gorulen };
+    // Bildirim: Perlit Market'te değişen her fide ve bizde yapılanlar (günlük tedarikçi özeti açıkken bu e-posta yerine özet gider)
+    if (pmDeg.length || D.degisen.length || yeni.length) await (opt.bildir || ((v) => epostaOlay(env, 'fide_degisim', v)))(rapor);
+    D = { bitis: simdi, t: simdi, gorulen: D.gorulen, guvenli, okunan: gor.length, sonBasarili: guvenli ? simdi : D.sonBasarili || 0 };
   }
   if (yaz) await katalogYaz(env, K);
   await env.SIPARIS.put(DURUM, JSON.stringify(D));

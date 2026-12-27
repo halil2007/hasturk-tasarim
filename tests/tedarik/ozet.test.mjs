@@ -39,7 +39,8 @@ test('Serinova turu bitince stok bizde eşitlenir (ilk turda değil), fiyata dok
 test('günlük özet: saatinde bir kez, yeni tarama ayrımı, fideler ilk bölüm', async () => {
   const f = { tarih: '2026-12-18T05:00:00Z', okunan: 61, pm: [{ sku: 'PF-0001', ad: 'Domates fidesi', d: '12 → 14 TL' }], elle: [{ sku: 'HF-0002', ad: 'Biber', d: 'Perlit Market\'te tükendi' }], degisen: [], yeni: [] };
   const s = { tarih: '2026-12-18T04:00:00Z', guvenli: true, esik: 10, kapanan: [{ sku: 'S1', ad: 'Küre 1 No', d: 'Tükendi' }], acilan: [], degisen: [], yeni: [], celiski: [], esikAlti: [], hata: [], uygulanan: { otomatik: true, stok: [{ sku: 'S1', ad: 'Küre 1 No', d: 'Stok 4 → 0' }], onay: [] } };
-  const env = { SIPARIS: kv({ 'fide-esitle:rapor': f, 'serinova-takip:rapor': s }) }, giden = [], bildir = async (v) => giden.push(v);
+  const I = { son: { td: { ad: 'Tarım Dünyası', eksik: [{ sku: 'PF-0061', ad: 'Roka', fiyat: 453 }] } }, kayit: [{ t: Date.UTC(2026, 11, 18, 4), store: 'hg', magaza: 'HasTürk', ad: 'Biber', sku: 'HF-0002', d: 'stok 5 → 0 (Perlit Market\'te tükendi)' }] };
+  const env = { SIPARIS: kv({ 'fide-esitle:rapor': f, 'serinova-takip:rapor': s, 'fide-ikas:durum': I }) }, giden = [], bildir = async (v) => giden.push(v);
   const saat = (h, gun = 18) => Date.UTC(2026, 11, gun, h - 3, 30);
   assert.equal(await tedarikOzet(env, { simdi: saat(8), bildir }), null, 'saatinden önce gönderilmez');
   await tedarikOzet(env, { simdi: saat(9), bildir }); assert.equal(giden.length, 1);
@@ -47,7 +48,8 @@ test('günlük özet: saatinde bir kez, yeni tarama ayrımı, fideler ilk bölü
   assert.equal(giden[0].fide.yeni, true); assert.equal(giden[0].bitkim, null);
   const h = SABLON.tedarik_ozet(giden[0]).html;
   assert.ok(h.indexOf('>Fideler (Perlit Market') > 0 && h.indexOf('>Fideler (Perlit Market') < h.indexOf('>Saksılar (Serinova)<'), 'fide bölümü önce');
-  assert.match(h, /Diğer sitede güncelleyin: Perlit Market/); assert.match(h, /PF-0001/); assert.match(h, /HG Fide/); assert.match(h, /Stok 4 → 0/);
+  assert.match(h, /Perlit Market'te değişen fideler/); assert.match(h, /PF-0001/); assert.doesNotMatch(h, /otomatik değiştirilmez/); assert.match(h, /Stok 4 → 0/);
+  assert.match(h, /HasTürk ve Tarım Dünyası&#39;nda otomatik yapılanlar|HasTürk ve Tarım Dünyası'nda otomatik yapılanlar/); assert.match(h, /HasTürk: Biber/); assert.match(h, /Tarım Dünyası: yok · 453 TL/);
   await tedarikOzet(env, { simdi: saat(9, 19), bildir }); assert.equal(giden.length, 2, 'değişiklik/tarama olmasa da ertesi gün gider');
   assert.equal(giden[1].fide.yeni, false); assert.match(SABLON.tedarik_ozet(giden[1]).html, /yeni tarama tamamlanmadı/);
   assert.equal(await tedarikOzet(env, { simdi: saat(10, 20), bildir, ayar: { tedarik_ozet: false } }), null, 'kapalıyken gitmez');

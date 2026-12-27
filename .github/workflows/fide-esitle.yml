@@ -1,22 +1,19 @@
 name: Fide eşitle (Perlit Market)
 
-# Her gün perlitmarket.com/fideler ile iki mağazadaki Fideler kategorisini SKU ile karşılaştırır:
+# perlitmarket.com/fideler ile iki mağazadaki Fideler kategorisini SKU ile karşılaştırır:
 #   - fiyatı farklı olanlar Perlit Market fiyatına çekilir,
 #   - Perlit Market'ten kalkan ya da Perlit Market'te tükendi görünen ürünlerin stoğu 0 yapılır ve satışı kapatılır,
 #   - yeni ürünler iş özetinde uyarı olarak listelenir (içerik gerektirdiği için elle eklenir).
-# Zamanlı çalışma uygular; elle çalıştırmada "uygula" işaretlenmezse, dala push'ta ise her zaman deneme (kuru) çalışır.
+# Elle çalıştırmada "uygula" işaretlenmezse deneme (kuru) çalışır.
+# Zamanlı çalışma kaldırıldı (27 Aralık 2026): HasTürk ve Tarım Dünyası fideleri artık Tohum Express Worker'ında,
+# paneldeki ikas anahtarlarıyla Perlit Market'e eşitlenir (src/tohumexpress/fide-ikas.js). Bu iş akışı yalnız elle çalıştırılır.
 on:
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       uygula:
         description: 'Uygula (işaretsizse sadece deneme)'
         type: boolean
         default: false
-  push:
-    branches: ['claude/**']
-    paths: ['scripts/fide-karsilastir.mjs', '.github/workflows/fide-esitle.yml']
 
 permissions:
   contents: read
@@ -28,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      APPLY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.uygula == 'true')) && '1' || '0' }}
+      APPLY: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.uygula == 'true') && '1' || '0' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

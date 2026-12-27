@@ -1,9 +1,10 @@
 // Perlit Market "Fideler" sayfası (https://perlitmarket.com/fideler) ile mağazamızdaki fide ürünlerini karşılaştırır (yalnız okur).
-// Eşleştirme SKU ile yapılır (Perlit Market PF-0010 gibi). Üç fark türü raporlanır:
+// Eşleştirme SKU ile yapılır (Perlit Market PF-0010 gibi; HG Fide HF-00NN, PF-00NN ile eşleşir). Fark türleri:
 //   YENİ     : Perlit Market'te var, bizde yok (eklenecek)
 //   KALKAN   : Bizde var, Perlit Market'te yok (stok 0 + satış kapalı yapılacak)
 //   TÜKENDİ  : Perlit Market'te tükendi görünüyor (bizde de stok 0 + satış kapalı yapılacak; stok dönünce elle açılır)
 //   FİYAT    : Eşleşen ürünün satış fiyatı farklı (Perlit Market fiyatına çekilecek)
+// Not: zamanlı eşitleme artık Tohum Express Worker'ında (src/tohumexpress/fide-ikas.js); bu betik elle karşılaştırma içindir.
 // Çıktı: GitHub özeti; PLAN_CIKTI verilirse urun-guncelle.mjs planı yazılır ({urunler:[{slug,ad,liste,satis}|{slug,ad,kapat:true}]}).
 // Güvenlik: Perlit Market'ten 30'dan az ürün okunursa ya da 10'dan fazla ürün 'kalkan' görünürse plan yazılmaz (site hatası olabilir).
 // Ortam: IKAS_STORE, IKAS_CLIENT_ID, IKAS_CLIENT_SECRET, PLAN_CIKTI
@@ -82,12 +83,14 @@ const bizim = hepsi.filter((p) => (p.categoryIds || []).some((c) => kimlikler.ha
 log(`${env.IKAS_STORE}: Fideler kategorisinde ${bizim.length} ürün · SKU'lu ${bizim.filter((x) => x.sku).length}`);
 
 // ---- Karşılaştırma ----
+// HG Fide ürünleri (HF-00NN) Perlit Market'teki PF-00NN'nin karşılığıdır: numarayla eşleşir, "kalkan" sayılmaz
+const anah = (sku) => { const m = /^(PF|HF)-(\d+)$/.exec(String(sku || '').trim().toUpperCase()); return m ? 'PF-' + m[2] : sku; };
 const pmSku = new Map(pm.map((x) => [x.sku, x]));
-const bizSku = new Map(bizim.filter((x) => x.sku).map((x) => [x.sku, x]));
+const bizSku = new Map(bizim.filter((x) => x.sku).map((x) => [anah(x.sku), x]));
 const yeni = pm.filter((x) => !bizSku.has(x.sku));
-const kalkan = bizim.filter((x) => !pmSku.has(x.sku));
+const kalkan = bizim.filter((x) => !pmSku.has(anah(x.sku)));
 const fiyatFark = pm.filter((x) => bizSku.has(x.sku) && Math.round(bizSku.get(x.sku).fiyat * 100) !== Math.round(x.fiyat * 100))
-  .map((x) => ({ sku: x.sku, slug: bizSku.get(x.sku).slug, ad: bizSku.get(x.sku).ad, bizde: bizSku.get(x.sku).fiyat, perlit: x.fiyat }));
+  .map((x) => ({ sku: bizSku.get(x.sku).sku, slug: bizSku.get(x.sku).slug, ad: bizSku.get(x.sku).ad, bizde: bizSku.get(x.sku).fiyat, perlit: x.fiyat }));
 const tukendi = pm.filter((x) => bizSku.has(x.sku) && !x.stokta && (bizSku.get(x.sku).stok > 0 || bizSku.get(x.sku).satisAcik)).map((x) => bizSku.get(x.sku));
 const stokFark = tukendi.map((b) => `${b.sku} ${b.ad}`);
 log(`\n## YENİ (Perlit Market'te var, bizde yok): ${yeni.length}`);

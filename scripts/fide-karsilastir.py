@@ -4,12 +4,12 @@
 Eşleştirme ürün koduyla (SKU, ör. PF-0002) yapılır; iki sitede adres (slug) farklı olabilir.
 Rapor: satış durumu farkları, fiyat farkları, yalnız bir tarafta olan ürünler.
 
-Kullanım: python3 scripts/fide-karsilastir.py [--json cikti.json]
+Kullanım: python3 scripts/fide-karsilastir.py [--site https://tarim-dunyasi.com] [--json cikti.json]
 """
 import json, re, sys, html, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-HG = 'https://hasturkgubre.com.tr'
+HG = sys.argv[sys.argv.index('--site') + 1].rstrip('/') if '--site' in sys.argv else 'https://hasturkgubre.com.tr'  # Tarım Dünyası: --site https://tarim-dunyasi.com
 PM = 'https://perlitmarket.com'
 UA = {'User-Agent': 'Mozilla/5.0 (fide-karsilastir)'}
 
