@@ -1,0 +1,2569 @@
+{
+ "_aciklama": "bahcekulesi.com (tedarikçi) seçenekleri ile Tohum Express (KV katalog slug|değer), HasTürk Gübre ve Tarım Dünyası (ikas productId/variantId) eşleşmesi. Kaynak fiyat: sayfadaki tek ürün satış fiyatı (pd/tpd JSON: s>0 ve s<p ise s, değilse p); sepette 2. ürüne %10 ve havale %5 indirimi dikkate alınmaz. Kapsam: yalnız sebze yatakları, çiçeklik, balkon yatakları, bitki destek üniteleri, dikey tarım kuleleri ve aksesuarları (Bahçe Kulesi markalı). Eşleşme anahtarı ürün adındaki No/kat/ölçü + seçenek; tedarikçi sayfasında SKU/barkod yok, bizde de SKU yok.",
+ "olusturma": "2026-12-27",
+ "kaynak": "https://www.bahcekulesi.com/sitemap-bahcekulesi.xml",
+ "eslesme": [
+  {
+   "anahtar": "balkon-no4-sabit|bej",
+   "bk": {
+    "id": "8ff79be5-e6e9-4571-1a51-0aec33a54c0f",
+    "url": "/product-page/moduler-yukseltilmis-balkon-ve-teras-sabit-sebze-yatagi-no-4-110x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Balkon Ve Teras Sabit Sebze Yatağı No:4 (110x60)"
+   },
+   "te": {
+    "slug": "moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "7b5447bc-b999-4c04-9554-9ce771950bac",
+    "variantId": "d7e88149-57a6-412f-9d38-6482eafc8fc0"
+   },
+   "td": {
+    "productId": "3aec3000-0116-43fe-938c-556ec03f2d21",
+    "variantId": "b871e40f-1c43-42fd-a699-acadd07afa7b"
+   }
+  },
+  {
+   "anahtar": "balkon-no4-sabit|gri",
+   "bk": {
+    "id": "8ff79be5-e6e9-4571-1a51-0aec33a54c0f",
+    "url": "/product-page/moduler-yukseltilmis-balkon-ve-teras-sabit-sebze-yatagi-no-4-110x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Balkon Ve Teras Sabit Sebze Yatağı No:4 (110x60)"
+   },
+   "te": {
+    "slug": "moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "7b5447bc-b999-4c04-9554-9ce771950bac",
+    "variantId": "ab06bf1c-ea63-4dbe-844d-798778835456"
+   },
+   "td": {
+    "productId": "3aec3000-0116-43fe-938c-556ec03f2d21",
+    "variantId": "ffc4ed17-7a28-4c2a-a413-93703f3edce9"
+   }
+  },
+  {
+   "anahtar": "balkon-no4-tekerlekli|bej",
+   "bk": {
+    "id": "4fef35b9-2fe9-36ea-2776-ffccc4199212",
+    "url": "/product-page/moduler-yukseltilmis-balkon-ve-teras-sebze-yatagi-no-4-110x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Balkon Ve Teras Tekerlekli Sebze Yatağı No:4 (110x60)"
+   },
+   "te": {
+    "slug": "moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "0fadf6c3-a013-4f98-ab99-a9998226e2de",
+    "variantId": "72bc2aa1-8b22-45b3-b2be-c8ca82cb22a8"
+   },
+   "td": {
+    "productId": "1a282907-941d-4f79-8f5f-e4271f86e721",
+    "variantId": "6c28c4dc-1d8a-4008-a6a0-a2720ac01416"
+   }
+  },
+  {
+   "anahtar": "balkon-no4-tekerlekli|gri",
+   "bk": {
+    "id": "4fef35b9-2fe9-36ea-2776-ffccc4199212",
+    "url": "/product-page/moduler-yukseltilmis-balkon-ve-teras-sebze-yatagi-no-4-110x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Balkon Ve Teras Tekerlekli Sebze Yatağı No:4 (110x60)"
+   },
+   "te": {
+    "slug": "moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "0fadf6c3-a013-4f98-ab99-a9998226e2de",
+    "variantId": "ab2cf2b2-02eb-42e6-a956-08db8ebb1cef"
+   },
+   "td": {
+    "productId": "1a282907-941d-4f79-8f5f-e4271f86e721",
+    "variantId": "3bc78a56-65fc-40d0-b6cb-08f012e96e32"
+   }
+  },
+  {
+   "anahtar": "ciceklik-0|bej",
+   "bk": {
+    "id": "43958a63-cdaa-c4df-7d6b-0a1a088dedec",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-yukseltilmis-sebze-yatagi-ciceklik-no-0-60x34.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:0 (60x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-no-0-60x35x30-cm",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "63ae9205-5803-40c1-9750-d6a94a90827e",
+    "variantId": "e3a85f3f-1175-42c0-8dda-dd6c2a674225"
+   },
+   "td": {
+    "productId": "fc161a55-bc21-454c-9a35-b13a5f182586",
+    "variantId": "9909e4d5-975f-45f0-bef1-7c3c8ad1e858"
+   }
+  },
+  {
+   "anahtar": "ciceklik-0|gri",
+   "bk": {
+    "id": "43958a63-cdaa-c4df-7d6b-0a1a088dedec",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-yukseltilmis-sebze-yatagi-ciceklik-no-0-60x34.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:0 (60x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-no-0-60x35x30-cm",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "63ae9205-5803-40c1-9750-d6a94a90827e",
+    "variantId": "61251cea-de87-4b09-ba60-24a9a0c9d0e9"
+   },
+   "td": {
+    "productId": "fc161a55-bc21-454c-9a35-b13a5f182586",
+    "variantId": "dbf67f21-beda-497f-bcba-3c4882e4471b"
+   }
+  },
+  {
+   "anahtar": "ciceklik-1v2|bej",
+   "bk": {
+    "id": "626f46fd-8a41-c96e-ed42-ba4f935d6fac",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-ciceklik-no-1v2-85x34-kopyasi.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:1v2 (85x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-no-1v2-85x35x30-cm",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "9ab266f5-9db0-4a90-9594-7b2f27241459",
+    "variantId": "7b85df00-f721-466c-bf5c-bd123f8b3b24"
+   },
+   "td": {
+    "productId": "713ae7bc-1302-45f7-b43d-00d12f22eb18",
+    "variantId": "51687ac9-3144-41e5-9414-0cef3b2dece7"
+   }
+  },
+  {
+   "anahtar": "ciceklik-1v2|gri",
+   "bk": {
+    "id": "626f46fd-8a41-c96e-ed42-ba4f935d6fac",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-ciceklik-no-1v2-85x34-kopyasi.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:1v2 (85x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-no-1v2-85x35x30-cm",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "9ab266f5-9db0-4a90-9594-7b2f27241459",
+    "variantId": "c42644fc-a80b-4b6f-adca-920e733255d9"
+   },
+   "td": {
+    "productId": "713ae7bc-1302-45f7-b43d-00d12f22eb18",
+    "variantId": "4875e767-e347-40f6-96bd-3f371b5d0cee"
+   }
+  },
+  {
+   "anahtar": "ciceklik-2v2|bej",
+   "bk": {
+    "id": "8ac5ceb6-e050-2f97-bf2a-76ab9ed4ef37",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-ciceklik-no-2v2-110x34-kopyasi-kopyasi.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:2v2 (110x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-no-2v2-110x35x30-cm",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "71d51f15-bc5d-4da5-9332-b2b821322653",
+    "variantId": "02df9289-38dd-4667-8aac-c3a51fda627a"
+   },
+   "td": {
+    "productId": "c15f8492-d0ce-41ed-9a9c-7c8bf300ad8a",
+    "variantId": "8bcd2aa2-35e2-4136-abbb-b08c0fdeeecc"
+   }
+  },
+  {
+   "anahtar": "ciceklik-2v2|gri",
+   "bk": {
+    "id": "8ac5ceb6-e050-2f97-bf2a-76ab9ed4ef37",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-ciceklik-no-2v2-110x34-kopyasi-kopyasi.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:2v2 (110x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-no-2v2-110x35x30-cm",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "71d51f15-bc5d-4da5-9332-b2b821322653",
+    "variantId": "d519fa87-2652-49e9-9b3b-968193c167a4"
+   },
+   "td": {
+    "productId": "c15f8492-d0ce-41ed-9a9c-7c8bf300ad8a",
+    "variantId": "9dbbd4f6-beb5-448c-ac4e-e216dd9717d9"
+   }
+  },
+  {
+   "anahtar": "ciceklik-3v2|bej",
+   "bk": {
+    "id": "ae487818-c0ab-91f1-ce25-747e8ad97a6b",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-ciceklik-no-3v2-140x34.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:3v2 (140x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-140x35x30cm-140-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "b7081b35-d26e-4570-99d0-ab0619adc4fa",
+    "variantId": "3a1fee39-5aa4-4d7e-8ce9-a2fd93cc7288"
+   },
+   "td": {
+    "productId": "42ac1a0c-03ed-4773-b80c-89aa59769590",
+    "variantId": "78e10648-2d36-4116-b013-bd09039a142e"
+   }
+  },
+  {
+   "anahtar": "ciceklik-3v2|gri",
+   "bk": {
+    "id": "ae487818-c0ab-91f1-ce25-747e8ad97a6b",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-ciceklik-no-3v2-140x34.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Yatağı Çiçeklik No:3v2 (140x34)"
+   },
+   "te": {
+    "slug": "bahce-yatagi-ciceklik-140x35x30cm-140-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "b7081b35-d26e-4570-99d0-ab0619adc4fa",
+    "variantId": "254d8dc2-3472-4536-88d4-3971f513baee"
+   },
+   "td": {
+    "productId": "42ac1a0c-03ed-4773-b80c-89aa59769590",
+    "variantId": "b2b58449-56a4-47b3-a5ab-8ee0e7c27cde"
+   }
+  },
+  {
+   "anahtar": "destek-110|110",
+   "bk": {
+    "id": "8f1b1d29-0340-4c85-b680-15e4d51948b5",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-110-cm-genislik.html",
+    "secenek": "110 cm - No:6 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 110 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin",
+    "deger": "110 cm – 110×110 cm yatak"
+   },
+   "hasturk": {
+    "productId": "cf7269ac-60d7-45d5-8986-30bf01f129ac",
+    "variantId": "6242cdf4-8a14-42ee-90e5-5d9375ffe8b7"
+   },
+   "td": {
+    "productId": "745d611b-d111-426f-8fe1-2b8cc1cf13ae",
+    "variantId": "0196249c-f7d6-4232-a322-9987eab7d3c4"
+   }
+  },
+  {
+   "anahtar": "destek-110|140",
+   "bk": {
+    "id": "8f1b1d29-0340-4c85-b680-15e4d51948b5",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-110-cm-genislik.html",
+    "secenek": "140 cm - No:9 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 110 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin",
+    "deger": "140 cm – 140×110 cm yatak"
+   },
+   "hasturk": {
+    "productId": "cf7269ac-60d7-45d5-8986-30bf01f129ac",
+    "variantId": "35f033ff-4b71-4754-a1ee-adfa98405ba3"
+   },
+   "td": {
+    "productId": "745d611b-d111-426f-8fe1-2b8cc1cf13ae",
+    "variantId": "60020696-4897-4f0a-94c4-c8bc2e0378e8"
+   }
+  },
+  {
+   "anahtar": "destek-110|165",
+   "bk": {
+    "id": "8f1b1d29-0340-4c85-b680-15e4d51948b5",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-110-cm-genislik.html",
+    "secenek": "165 cm - No:10 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 110 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin",
+    "deger": "165 cm – 165×110 cm yatak"
+   },
+   "hasturk": {
+    "productId": "cf7269ac-60d7-45d5-8986-30bf01f129ac",
+    "variantId": "7150667c-f6d3-4e03-bf0a-183cb4dd505d"
+   },
+   "td": {
+    "productId": "745d611b-d111-426f-8fe1-2b8cc1cf13ae",
+    "variantId": "90812ff4-5b1d-4329-8a8d-e8c5ddb31ed6"
+   }
+  },
+  {
+   "anahtar": "destek-60|110",
+   "bk": {
+    "id": "7e227c6d-ce59-447a-8bdd-2434b726bde4",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-60-cm-genislik.html",
+    "secenek": "110 cm - No:4 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 60 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-60-cm-genislikteki-yataklar-icin",
+    "deger": "110 cm – 110×60 cm yatak"
+   },
+   "hasturk": {
+    "productId": "0b5b4685-6fa9-4a0b-abe6-4e7e13fc32aa",
+    "variantId": "0faf6776-4e6e-4532-babc-5de91a6431c2"
+   },
+   "td": {
+    "productId": "4d0bd652-c730-4f85-a908-3ade00d75c85",
+    "variantId": "fcbf374c-5a84-474f-b915-394f19495a61"
+   }
+  },
+  {
+   "anahtar": "destek-60|85",
+   "bk": {
+    "id": "7e227c6d-ce59-447a-8bdd-2434b726bde4",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-60-cm-genislik.html",
+    "secenek": "85 cm - No:2 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 60 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-60-cm-genislikteki-yataklar-icin",
+    "deger": "85 cm – 85×60 cm yatak"
+   },
+   "hasturk": {
+    "productId": "0b5b4685-6fa9-4a0b-abe6-4e7e13fc32aa",
+    "variantId": "9b46c43d-9e1c-448a-be90-1d7cbc76c966"
+   },
+   "td": {
+    "productId": "4d0bd652-c730-4f85-a908-3ade00d75c85",
+    "variantId": "61121cd2-930c-487b-8546-83c72b1bf338"
+   }
+  },
+  {
+   "anahtar": "destek-85|110",
+   "bk": {
+    "id": "b99ef6de-f86f-4570-9361-4ca3f371860c",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-85-cm-genislik.html",
+    "secenek": "110 cm - No:5 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 85 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin",
+    "deger": "110 cm – 110×85 cm yatak"
+   },
+   "hasturk": {
+    "productId": "10ebb0d4-7898-495c-852e-f64361ea294e",
+    "variantId": "f639e891-6625-4822-99cc-b16e47cdebc9"
+   },
+   "td": {
+    "productId": "1be6f190-1998-49e1-9d1a-3f0f9a6a1636",
+    "variantId": "938b726f-096c-49e5-a9fe-1b607f3a2a8a"
+   }
+  },
+  {
+   "anahtar": "destek-85|140",
+   "bk": {
+    "id": "b99ef6de-f86f-4570-9361-4ca3f371860c",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-85-cm-genislik.html",
+    "secenek": "140 cm - No:7 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 85 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin",
+    "deger": "140 cm – 140×85 cm yatak"
+   },
+   "hasturk": {
+    "productId": "10ebb0d4-7898-495c-852e-f64361ea294e",
+    "variantId": "6cf66673-0fa5-47c2-80de-8855ef8407b7"
+   },
+   "td": {
+    "productId": "1be6f190-1998-49e1-9d1a-3f0f9a6a1636",
+    "variantId": "618e1395-ec3d-47f7-8ecb-5d21771eb05e"
+   }
+  },
+  {
+   "anahtar": "destek-85|165",
+   "bk": {
+    "id": "b99ef6de-f86f-4570-9361-4ca3f371860c",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-85-cm-genislik.html",
+    "secenek": "165 cm - No:8 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 85 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin",
+    "deger": "165 cm – 165×85 cm yatak"
+   },
+   "hasturk": {
+    "productId": "10ebb0d4-7898-495c-852e-f64361ea294e",
+    "variantId": "81b6709c-6b39-44a5-8a7c-fafa01791427"
+   },
+   "td": {
+    "productId": "1be6f190-1998-49e1-9d1a-3f0f9a6a1636",
+    "variantId": "b957fef4-0d44-49e2-b52d-a50329a7bc1e"
+   }
+  },
+  {
+   "anahtar": "destek-85|85",
+   "bk": {
+    "id": "b99ef6de-f86f-4570-9361-4ca3f371860c",
+    "url": "/product-page/sebze-yatagi-bitki-destek-unitesi-85-cm-genislik.html",
+    "secenek": "85 cm - No:3 ile uyumlu",
+    "ad": "Sebze Yatağı Bitki Destek Ünitesi - 85 cm Genişlik"
+   },
+   "te": {
+    "slug": "sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin",
+    "deger": "85 cm – 85×85 cm yatak"
+   },
+   "hasturk": {
+    "productId": "10ebb0d4-7898-495c-852e-f64361ea294e",
+    "variantId": "0aff6327-87ab-4b52-88d2-2135b076a05c"
+   },
+   "td": {
+    "productId": "1be6f190-1998-49e1-9d1a-3f0f9a6a1636",
+    "variantId": "e7ccf408-6f13-49aa-83d3-16c459259374"
+   }
+  },
+  {
+   "anahtar": "destek-kemer|110",
+   "bk": {
+    "id": "31e36248-4c14-47b1-8787-a0c4264ab489",
+    "url": "/product-page/sebze-yatagi-kemer-tipi-bitki-destek-unitesi.html",
+    "secenek": "110 cm - No:4, 5, 6, 2v2 ile uyumlu",
+    "ad": "Sebze Yatağı Kemer Tipi Bitki Destek Ünitesi - İki Yatak Arası Tünel"
+   },
+   "te": {
+    "slug": "sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel",
+    "deger": "110 cm boy – 2 kemer"
+   },
+   "hasturk": {
+    "productId": "11c4af97-685a-48ce-8bb0-4c920e332160",
+    "variantId": "ef5045e2-918a-4e6c-81cc-45fd5be3c037"
+   },
+   "td": {
+    "productId": "ea2b453e-8d98-483c-a47f-6d72d4774211",
+    "variantId": "b283b416-9b68-494a-848b-cf8ed7c0dec1"
+   }
+  },
+  {
+   "anahtar": "destek-kemer|140",
+   "bk": {
+    "id": "31e36248-4c14-47b1-8787-a0c4264ab489",
+    "url": "/product-page/sebze-yatagi-kemer-tipi-bitki-destek-unitesi.html",
+    "secenek": "140 cm - No:7, 9, 3v2 ile uyumlu",
+    "ad": "Sebze Yatağı Kemer Tipi Bitki Destek Ünitesi - İki Yatak Arası Tünel"
+   },
+   "te": {
+    "slug": "sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel",
+    "deger": "140 cm boy – 2 kemer"
+   },
+   "hasturk": {
+    "productId": "11c4af97-685a-48ce-8bb0-4c920e332160",
+    "variantId": "aef1d547-fba1-4f4c-a689-a284e4218766"
+   },
+   "td": {
+    "productId": "ea2b453e-8d98-483c-a47f-6d72d4774211",
+    "variantId": "dc22b9b8-cfeb-49f7-8b9e-e8a50e3a4664"
+   }
+  },
+  {
+   "anahtar": "destek-kemer|165",
+   "bk": {
+    "id": "31e36248-4c14-47b1-8787-a0c4264ab489",
+    "url": "/product-page/sebze-yatagi-kemer-tipi-bitki-destek-unitesi.html",
+    "secenek": "165 cm - No:8, 10 ile uyumlu",
+    "ad": "Sebze Yatağı Kemer Tipi Bitki Destek Ünitesi - İki Yatak Arası Tünel"
+   },
+   "te": {
+    "slug": "sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel",
+    "deger": "165 cm boy – 2 kemer"
+   },
+   "hasturk": {
+    "productId": "11c4af97-685a-48ce-8bb0-4c920e332160",
+    "variantId": "76d44e3a-c339-4935-9e1e-30284227c744"
+   },
+   "td": {
+    "productId": "ea2b453e-8d98-483c-a47f-6d72d4774211",
+    "variantId": "dbe1cf43-865d-4378-9396-a3cdb09cc7a3"
+   }
+  },
+  {
+   "anahtar": "destek-kemer|190",
+   "bk": {
+    "id": "31e36248-4c14-47b1-8787-a0c4264ab489",
+    "url": "/product-page/sebze-yatagi-kemer-tipi-bitki-destek-unitesi.html",
+    "secenek": "190 cm - No:30, 34, 38 ile uyumlu",
+    "ad": "Sebze Yatağı Kemer Tipi Bitki Destek Ünitesi - İki Yatak Arası Tünel"
+   },
+   "te": {
+    "slug": "sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel",
+    "deger": "190 cm boy – 3 kemer"
+   },
+   "hasturk": {
+    "productId": "11c4af97-685a-48ce-8bb0-4c920e332160",
+    "variantId": "ae8b8a27-e1f7-4b30-a430-a0f2cc7167fc"
+   },
+   "td": {
+    "productId": "ea2b453e-8d98-483c-a47f-6d72d4774211",
+    "variantId": "4ef0f1dd-59a1-4e04-933c-af35ea84c5a6"
+   }
+  },
+  {
+   "anahtar": "gölgelikli-sehpalı|bej",
+   "bk": {
+    "id": "ea33d750-70ae-47f9-9de7-2ef55de2895a",
+    "url": "/product-page/golgelikli-sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Bej",
+    "ad": "Gölgelikli Sehpalı Sebze Yatağı 60×112 cm – Gölgelik Çerçeveli Balkon Yatağı"
+   },
+   "te": {
+    "slug": "golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "112ab5f8-854d-4033-ab07-1384b10abb18",
+    "variantId": "25ff2511-a305-4f47-b45b-73c16c79acbc"
+   },
+   "td": {
+    "productId": "e550e3ca-8233-49d9-892b-2622f288ce27",
+    "variantId": "e1758b75-65da-437c-bcf8-05125b9cab5a"
+   }
+  },
+  {
+   "anahtar": "gölgelikli-sehpalı|gri",
+   "bk": {
+    "id": "ea33d750-70ae-47f9-9de7-2ef55de2895a",
+    "url": "/product-page/golgelikli-sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Gri",
+    "ad": "Gölgelikli Sehpalı Sebze Yatağı 60×112 cm – Gölgelik Çerçeveli Balkon Yatağı"
+   },
+   "te": {
+    "slug": "golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "112ab5f8-854d-4033-ab07-1384b10abb18",
+    "variantId": "ccf3dc09-6b46-4200-a6a6-4973cfd5bb5c"
+   },
+   "td": {
+    "productId": "e550e3ca-8233-49d9-892b-2622f288ce27",
+    "variantId": "1a1e10c4-cc09-4885-9c8a-6ce620e7d2ff"
+   }
+  },
+  {
+   "anahtar": "gölgelikli-tekerlekli-sehpalı|bej",
+   "bk": {
+    "id": "6eb2a982-7025-46d4-bfee-6236f7caaa1c",
+    "url": "/product-page/golgelikli-tekerlekli-sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Bej",
+    "ad": "Gölgelikli Tekerlekli Sehpalı Sebze Yatağı 60×112 cm"
+   },
+   "te": {
+    "slug": "golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "241f1f6a-802e-4f8f-8345-072b7705daec",
+    "variantId": "a4894760-3a0c-4d25-8d72-bb06bfeccb7a"
+   },
+   "td": {
+    "productId": "a1befc5f-d5fc-4aee-b010-48719d09bd4b",
+    "variantId": "a5cd4ac5-5894-4084-ba8b-2d46464b7dc0"
+   }
+  },
+  {
+   "anahtar": "gölgelikli-tekerlekli-sehpalı|gri",
+   "bk": {
+    "id": "6eb2a982-7025-46d4-bfee-6236f7caaa1c",
+    "url": "/product-page/golgelikli-tekerlekli-sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Gri",
+    "ad": "Gölgelikli Tekerlekli Sehpalı Sebze Yatağı 60×112 cm"
+   },
+   "te": {
+    "slug": "golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "241f1f6a-802e-4f8f-8345-072b7705daec",
+    "variantId": "2e2df237-d920-4cd5-9147-9755b840a1cc"
+   },
+   "td": {
+    "productId": "a1befc5f-d5fc-4aee-b010-48719d09bd4b",
+    "variantId": "89694689-3b94-49b2-aa57-8e2865f8b936"
+   }
+  },
+  {
+   "anahtar": "sehpalı|bej",
+   "bk": {
+    "id": "9f658da1-e8d2-4cd0-8649-dfbb59b2847c",
+    "url": "/product-page/sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Bej",
+    "ad": "Sehpalı Sebze Yatağı 60×112 cm – Balkon ve Teras İçin Ayaklı Yükseltilmiş Yatak"
+   },
+   "te": {
+    "slug": "sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "35282b39-b12e-44f4-8965-d3e50b5abcf9",
+    "variantId": "9a0cd65a-7bbb-47e7-80c9-5c224b3b11ba"
+   },
+   "td": {
+    "productId": "e169d90e-ead4-4ad3-8c6b-0159b51bab0d",
+    "variantId": "c85e60a1-c91e-42f6-901c-3751e9023e9f"
+   }
+  },
+  {
+   "anahtar": "sehpalı|gri",
+   "bk": {
+    "id": "9f658da1-e8d2-4cd0-8649-dfbb59b2847c",
+    "url": "/product-page/sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Gri",
+    "ad": "Sehpalı Sebze Yatağı 60×112 cm – Balkon ve Teras İçin Ayaklı Yükseltilmiş Yatak"
+   },
+   "te": {
+    "slug": "sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "35282b39-b12e-44f4-8965-d3e50b5abcf9",
+    "variantId": "3d71a469-441b-46d2-9b1f-160cdd6289ce"
+   },
+   "td": {
+    "productId": "e169d90e-ead4-4ad3-8c6b-0159b51bab0d",
+    "variantId": "df25f106-b917-463d-b028-ed0b0993c026"
+   }
+  },
+  {
+   "anahtar": "tekerlekli-sehpalı|bej",
+   "bk": {
+    "id": "c9aef44d-2858-4048-8c0b-b82b562cfa00",
+    "url": "/product-page/tekerlekli-sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Bej",
+    "ad": "Tekerlekli Sehpalı Sebze Yatağı 60×112 cm – Frenli 6 Tekerlekli Balkon Yatağı"
+   },
+   "te": {
+    "slug": "tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "d413b0a3-d425-4623-8003-3c0ae8b50080",
+    "variantId": "ab917758-9aa1-4d78-bf6d-36f68b610b37"
+   },
+   "td": {
+    "productId": "17bda34f-64b8-4d31-a9be-d8c6338f460d",
+    "variantId": "b50dd19d-2077-4e04-af09-d6995a298c8a"
+   }
+  },
+  {
+   "anahtar": "tekerlekli-sehpalı|gri",
+   "bk": {
+    "id": "c9aef44d-2858-4048-8c0b-b82b562cfa00",
+    "url": "/product-page/tekerlekli-sehpali-sebze-yatagi-60x112.html",
+    "secenek": "Gri",
+    "ad": "Tekerlekli Sehpalı Sebze Yatağı 60×112 cm – Frenli 6 Tekerlekli Balkon Yatağı"
+   },
+   "te": {
+    "slug": "tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "d413b0a3-d425-4623-8003-3c0ae8b50080",
+    "variantId": "1bd69a03-85c6-4383-bb52-c0da4b988559"
+   },
+   "td": {
+    "productId": "17bda34f-64b8-4d31-a9be-d8c6338f460d",
+    "variantId": "d5f6f4cd-446d-4f8c-a58e-9070a6b15437"
+   }
+  },
+  {
+   "anahtar": "uzatma-seti|bej",
+   "bk": {
+    "id": "552f41af-f178-4108-67dc-a31c2598d12b",
+    "url": "/product-page/sebze-yatagi-uzatma-seti-2-adet-duz-parca-8-adet-civata-ve-anahtar.html",
+    "secenek": "Bej",
+    "ad": "Sebze Yatağı Uzatma Seti (2 Adet Düz Parça + 8 Adet Civata Ve Anahtar)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzatma-seti-25x30-cm",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "a3f8a2b1-8e79-49dd-8217-287624dcbf92",
+    "variantId": "02b09a69-e14b-4dcd-825c-60fb2a157a34"
+   },
+   "td": {
+    "productId": "914ce87c-a5db-47e3-8ba8-25b7a9cdd2cf",
+    "variantId": "a10dec68-c591-4def-88fc-3a2afc682c9d"
+   }
+  },
+  {
+   "anahtar": "uzatma-seti|gri",
+   "bk": {
+    "id": "552f41af-f178-4108-67dc-a31c2598d12b",
+    "url": "/product-page/sebze-yatagi-uzatma-seti-2-adet-duz-parca-8-adet-civata-ve-anahtar.html",
+    "secenek": "Gri",
+    "ad": "Sebze Yatağı Uzatma Seti (2 Adet Düz Parça + 8 Adet Civata Ve Anahtar)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzatma-seti-25x30-cm",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "a3f8a2b1-8e79-49dd-8217-287624dcbf92",
+    "variantId": "887bd4e2-039a-4840-bb38-4c007647a724"
+   },
+   "td": {
+    "productId": "914ce87c-a5db-47e3-8ba8-25b7a9cdd2cf",
+    "variantId": "de02704b-f298-4fff-8d4a-a9b871664cc6"
+   }
+  },
+  {
+   "anahtar": "yatak-1|bej",
+   "bk": {
+    "id": "a201ef02-b5ba-4a46-e796-d4c98f761c86",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-1-60x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:1 (60x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-108-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "0b891535-7dd0-4ac8-8ebd-123072ff9203",
+    "variantId": "f7770f3c-7572-4481-881f-9a47265550f5"
+   },
+   "td": {
+    "productId": "660c4ee7-30cb-4eb6-8ece-bd1395af9f3e",
+    "variantId": "252320eb-e159-4104-936f-36c7d945619f"
+   }
+  },
+  {
+   "anahtar": "yatak-1|gri",
+   "bk": {
+    "id": "a201ef02-b5ba-4a46-e796-d4c98f761c86",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-1-60x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:1 (60x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-108-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "0b891535-7dd0-4ac8-8ebd-123072ff9203",
+    "variantId": "3ce8d1a8-a61a-485c-a4f3-e9a3a50c157b"
+   },
+   "td": {
+    "productId": "660c4ee7-30cb-4eb6-8ece-bd1395af9f3e",
+    "variantId": "02afd3ef-3a46-45df-a171-23185bc6da45"
+   }
+  },
+  {
+   "anahtar": "yatak-10|bej",
+   "bk": {
+    "id": "0b58e0a5-5d01-beb2-0659-85707f23340c",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-10-165x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-545-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "f4f5f15b-6aa7-4e11-978a-5ad492759990",
+    "variantId": "9d46a050-38f1-4102-ab63-0b47b4554435"
+   },
+   "td": {
+    "productId": "07663784-d985-4970-9732-dd80c8c36fe3",
+    "variantId": "1f1da216-413f-4f07-8aa1-8c8bb95bb68f"
+   }
+  },
+  {
+   "anahtar": "yatak-10|gri",
+   "bk": {
+    "id": "0b58e0a5-5d01-beb2-0659-85707f23340c",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-10-165x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:10 (165x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-545-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "f4f5f15b-6aa7-4e11-978a-5ad492759990",
+    "variantId": "2ae41de2-5e24-4e31-bef3-7a8f70290080"
+   },
+   "td": {
+    "productId": "07663784-d985-4970-9732-dd80c8c36fe3",
+    "variantId": "a33885f6-7c2e-41c5-adb3-30df277dc247"
+   }
+  },
+  {
+   "anahtar": "yatak-11|bej",
+   "bk": {
+    "id": "e75ef373-196c-3f11-5142-d2d15c3452a5",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-11-140x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:11 (140x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-11-140x85",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "2a90afcd-e560-4b16-b9a2-ff266bb4ecc9",
+    "variantId": "0f48334f-e40d-4b04-bf11-7b5d98969595"
+   },
+   "td": {
+    "productId": "f89ef381-8989-4e6d-9ba6-2bb57160e334",
+    "variantId": "25223437-4d71-4adb-84bd-8221535dbe30"
+   }
+  },
+  {
+   "anahtar": "yatak-11|gri",
+   "bk": {
+    "id": "e75ef373-196c-3f11-5142-d2d15c3452a5",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-11-140x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:11 (140x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-11-140x85",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "2a90afcd-e560-4b16-b9a2-ff266bb4ecc9",
+    "variantId": "e2f67e7a-816b-4b77-a858-dd1a4ab5ac56"
+   },
+   "td": {
+    "productId": "f89ef381-8989-4e6d-9ba6-2bb57160e334",
+    "variantId": "5ebc4bf7-bc9f-498f-beb4-b98d442a1079"
+   }
+  },
+  {
+   "anahtar": "yatak-12|bej",
+   "bk": {
+    "id": "6f962b9b-7556-550b-0ee5-a9d4ee837b51",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-12-220x140.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:12 (220x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-12-220x140",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "0b39749d-b6a4-49a2-906a-336d6032edf1",
+    "variantId": "38a910d5-7a33-4603-af97-7fa854b9f3a5"
+   },
+   "td": {
+    "productId": "5bcb61f6-a2cf-4f87-b72e-4b130bcba7c1",
+    "variantId": "b1ac12ac-2112-45d0-9ef6-cd9df139496b"
+   }
+  },
+  {
+   "anahtar": "yatak-12|gri",
+   "bk": {
+    "id": "6f962b9b-7556-550b-0ee5-a9d4ee837b51",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-12-220x140.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:12 (220x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-12-220x140",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "0b39749d-b6a4-49a2-906a-336d6032edf1",
+    "variantId": "a9dc51dc-e8bd-4814-bd3c-a832d3d38f69"
+   },
+   "td": {
+    "productId": "5bcb61f6-a2cf-4f87-b72e-4b130bcba7c1",
+    "variantId": "6a2d12ad-1fd5-4364-8fd2-0edac412a789"
+   }
+  },
+  {
+   "anahtar": "yatak-13|bej",
+   "bk": {
+    "id": "59b0ccea-48d8-6265-7772-e1e274fee992",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-13-140x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:13 (140x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-13-140x85",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "cc435a14-518c-4a76-8a96-8eb274e9444f",
+    "variantId": "6ed0591a-f92e-4d68-914e-1519d29ebe8d"
+   },
+   "td": {
+    "productId": "9836765e-1b3a-4160-a624-31daecfc0ad4",
+    "variantId": "f65e930c-8328-41d1-8119-6ae9075828db"
+   }
+  },
+  {
+   "anahtar": "yatak-13|gri",
+   "bk": {
+    "id": "59b0ccea-48d8-6265-7772-e1e274fee992",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-13-140x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:13 (140x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-13-140x85",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "cc435a14-518c-4a76-8a96-8eb274e9444f",
+    "variantId": "aed3aab6-6d38-43d9-ad90-421ea89d0521"
+   },
+   "td": {
+    "productId": "9836765e-1b3a-4160-a624-31daecfc0ad4",
+    "variantId": "3a519882-e2be-42be-be1d-f4e1bb19c23e"
+   }
+  },
+  {
+   "anahtar": "yatak-14|bej",
+   "bk": {
+    "id": "3fd3dfee-2fce-adfe-eecf-02aac800bce8",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-14-165x140.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:14 (165x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-14-165x140",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "5dbe2a22-4680-441e-9a06-802cd3afcebb",
+    "variantId": "ee7514ac-8e74-499a-871a-f7ae0abd5970"
+   },
+   "td": {
+    "productId": "0053c334-b8b3-41c1-8159-55d61df5fddf",
+    "variantId": "582a8f1c-5bc8-487f-a55c-5c0c099f3233"
+   }
+  },
+  {
+   "anahtar": "yatak-14|gri",
+   "bk": {
+    "id": "3fd3dfee-2fce-adfe-eecf-02aac800bce8",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-14-165x140.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:14 (165x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-14-165x140",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "5dbe2a22-4680-441e-9a06-802cd3afcebb",
+    "variantId": "2cb4bd9e-424d-4612-bce6-9acee13db330"
+   },
+   "td": {
+    "productId": "0053c334-b8b3-41c1-8159-55d61df5fddf",
+    "variantId": "ab9691ed-1e32-4bcb-a387-e7fdb0714df3"
+   }
+  },
+  {
+   "anahtar": "yatak-15|bej",
+   "bk": {
+    "id": "a640b75e-5374-c121-8531-886861a48979",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-15-240x190.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:15 (240x190)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-15-240x190",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "19597166-9cbc-4347-8bb7-86bce914495f",
+    "variantId": "e42260d8-b064-476b-86dd-3c2ceaf6e797"
+   },
+   "td": {
+    "productId": "c788efb8-e669-4f18-a654-570fa14d52b9",
+    "variantId": "76b08e17-9df0-4357-b589-508e23cfcccc"
+   }
+  },
+  {
+   "anahtar": "yatak-15|gri",
+   "bk": {
+    "id": "a640b75e-5374-c121-8531-886861a48979",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-15-240x190.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:15 (240x190)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-15-240x190",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "19597166-9cbc-4347-8bb7-86bce914495f",
+    "variantId": "361c8f0e-7efc-4f93-b70f-b92379564654"
+   },
+   "td": {
+    "productId": "c788efb8-e669-4f18-a654-570fa14d52b9",
+    "variantId": "22b6918d-aa81-4fb1-a7cc-80249a75f6d2"
+   }
+  },
+  {
+   "anahtar": "yatak-16|bej",
+   "bk": {
+    "id": "6fbe9645-367b-14f6-4529-dc2e4e1657dc",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-16-140x140.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:16 (140x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "b844203f-b9e6-4f3a-9ffd-30767b90f4d1",
+    "variantId": "ac3ea16c-563b-4cb5-826e-c5e9568723da"
+   },
+   "td": {
+    "productId": "f6bbb97f-366d-49ce-8aad-ade4cd699a68",
+    "variantId": "02d77d0c-172d-4cf7-bd1c-4e42ea19b52c"
+   }
+  },
+  {
+   "anahtar": "yatak-16|gri",
+   "bk": {
+    "id": "6fbe9645-367b-14f6-4529-dc2e4e1657dc",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-16-140x140.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:16 (140x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "b844203f-b9e6-4f3a-9ffd-30767b90f4d1",
+    "variantId": "06f99bb8-b02d-4df7-bed0-bcd9c9942231"
+   },
+   "td": {
+    "productId": "f6bbb97f-366d-49ce-8aad-ade4cd699a68",
+    "variantId": "16b0a72b-620d-4597-be0e-3e282bbe705e"
+   }
+  },
+  {
+   "anahtar": "yatak-17|bej",
+   "bk": {
+    "id": "b706455f-2ca3-2034-fedc-c8bcf03f3779",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-17-220x220.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:17 (220x220)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-17-220x220",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "26cbaf45-5208-46d4-ab46-9e30cb59d114",
+    "variantId": "7a762f2c-43ea-48c2-9faa-fe8e99592269"
+   },
+   "td": {
+    "productId": "08172451-1bb0-4950-854e-1f4236867187",
+    "variantId": "7a926fce-e24f-4514-9a31-17452fb39ee3"
+   }
+  },
+  {
+   "anahtar": "yatak-17|gri",
+   "bk": {
+    "id": "b706455f-2ca3-2034-fedc-c8bcf03f3779",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-17-220x220.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:17 (220x220)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-17-220x220",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "26cbaf45-5208-46d4-ab46-9e30cb59d114",
+    "variantId": "ab3a9e9b-de85-4bc7-9efb-e6839dab02ee"
+   },
+   "td": {
+    "productId": "08172451-1bb0-4950-854e-1f4236867187",
+    "variantId": "885b7712-62c7-4ee4-a030-eab4bafc8f2f"
+   }
+  },
+  {
+   "anahtar": "yatak-18|bej",
+   "bk": {
+    "id": "576728d7-b18e-a9ba-1aab-edc7b10151d0",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-18-300x300.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:18 (300x300)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-18-300x300",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "39ca2820-e173-43a4-b998-2fbeb29e8b43",
+    "variantId": "574972a9-cc1e-4e7e-ab5e-db10a51a4346"
+   },
+   "td": {
+    "productId": "1f899ceb-bf1e-4e93-b36f-dd924c7a5f7c",
+    "variantId": "ead41d41-13e1-4285-b1c8-612b7aee65be"
+   }
+  },
+  {
+   "anahtar": "yatak-18|gri",
+   "bk": {
+    "id": "576728d7-b18e-a9ba-1aab-edc7b10151d0",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-18-300x300.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:18 (300x300)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-18-300x300",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "39ca2820-e173-43a4-b998-2fbeb29e8b43",
+    "variantId": "e4840b56-bfd8-4318-a74d-e4d203a8a544"
+   },
+   "td": {
+    "productId": "1f899ceb-bf1e-4e93-b36f-dd924c7a5f7c",
+    "variantId": "45ba1a1a-09de-4eaf-8e36-c76d0f74a1db"
+   }
+  },
+  {
+   "anahtar": "yatak-19|bej",
+   "bk": {
+    "id": "77687420-1f2a-26c1-d28b-a49b0e27275f",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-19-110x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:19 (110x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-19-110x110",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "e2a11315-f83a-4890-8254-50e0a82635f7",
+    "variantId": "494e42b5-95d3-4bda-8874-311e7bf294d5"
+   },
+   "td": {
+    "productId": "c3897a8f-65f4-4066-888c-5402f2f0a18c",
+    "variantId": "fc69781c-9b8a-498b-ba90-78000d8a886e"
+   }
+  },
+  {
+   "anahtar": "yatak-19|gri",
+   "bk": {
+    "id": "77687420-1f2a-26c1-d28b-a49b0e27275f",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-19-110x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:19 (110x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-19-110x110",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "e2a11315-f83a-4890-8254-50e0a82635f7",
+    "variantId": "663c37e9-6dad-4ef0-8785-69c6fc881192"
+   },
+   "td": {
+    "productId": "c3897a8f-65f4-4066-888c-5402f2f0a18c",
+    "variantId": "44ee11d1-b8ef-49d2-8728-5ad8a7784f34"
+   }
+  },
+  {
+   "anahtar": "yatak-2|bej",
+   "bk": {
+    "id": "6c74e4d7-adf0-31d0-8bf6-d1a519caa395",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-2-85x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:2 (85x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-153-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "3845ca73-34ed-44a5-91b4-5056a7f74b8a",
+    "variantId": "d395c4bd-4cb0-4842-a366-00e767d0e5fb"
+   },
+   "td": {
+    "productId": "4faf30cf-9b10-4614-b2c0-51de060355cd",
+    "variantId": "a7abe4e4-d2db-4802-9540-850c1fe9c23e"
+   }
+  },
+  {
+   "anahtar": "yatak-2|gri",
+   "bk": {
+    "id": "6c74e4d7-adf0-31d0-8bf6-d1a519caa395",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-2-85x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:2 (85x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-153-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "3845ca73-34ed-44a5-91b4-5056a7f74b8a",
+    "variantId": "141a8a1d-1ffa-4ff7-a978-17649215ccbc"
+   },
+   "td": {
+    "productId": "4faf30cf-9b10-4614-b2c0-51de060355cd",
+    "variantId": "49606c6c-54fb-422f-a407-64c8483bd899"
+   }
+  },
+  {
+   "anahtar": "yatak-20|bej",
+   "bk": {
+    "id": "853cb587-c355-54dc-317e-6c277bcd0b74",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-20-140x140.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:20 (140x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-20-140x140",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "5c048200-0637-4134-9e80-f4706da2dc24",
+    "variantId": "764352b2-8088-40e3-b38c-a749d28c906f"
+   },
+   "td": {
+    "productId": "c6eea65e-5848-46a7-abb5-2710eecdaf4f",
+    "variantId": "e62e123b-3aee-474d-a1a9-7e15e4164dc0"
+   }
+  },
+  {
+   "anahtar": "yatak-20|gri",
+   "bk": {
+    "id": "853cb587-c355-54dc-317e-6c277bcd0b74",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-20-140x140.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:20 (140x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-20-140x140",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "5c048200-0637-4134-9e80-f4706da2dc24",
+    "variantId": "ba152b79-a049-4bc4-badc-59f231133cc6"
+   },
+   "td": {
+    "productId": "c6eea65e-5848-46a7-abb5-2710eecdaf4f",
+    "variantId": "101e5059-6c43-49c0-a6fc-dd0a1a28c078"
+   }
+  },
+  {
+   "anahtar": "yatak-21|bej",
+   "bk": {
+    "id": "64eef507-8f7d-6d32-770d-c288780258e0",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-21-165x165.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:21 (165x165)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-21-165x165",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "b1a52d7c-1895-40ba-a89b-ddf4bc053086",
+    "variantId": "64cc219b-f287-4a4a-892f-93ec55a9b97d"
+   },
+   "td": {
+    "productId": "20d751f6-c046-42eb-884d-83b70eebf579",
+    "variantId": "b7844ecb-a54c-4a6c-973b-706dc8277be8"
+   }
+  },
+  {
+   "anahtar": "yatak-21|gri",
+   "bk": {
+    "id": "64eef507-8f7d-6d32-770d-c288780258e0",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-21-165x165.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:21 (165x165)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-21-165x165",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "b1a52d7c-1895-40ba-a89b-ddf4bc053086",
+    "variantId": "bd541825-85f7-4d60-94f9-32301bf70e1f"
+   },
+   "td": {
+    "productId": "20d751f6-c046-42eb-884d-83b70eebf579",
+    "variantId": "d6a24127-2958-4010-80de-2aeb66ac3b4b"
+   }
+  },
+  {
+   "anahtar": "yatak-22|bej",
+   "bk": {
+    "id": "b8cff46f-acb3-ad4f-07d9-4fd868a074a3",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-22-190x190.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:22 (190x190)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-22-190x190",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "fed3c515-97e9-4737-865f-95e0ecb3efa1",
+    "variantId": "94f9cb4c-70c5-4038-87ae-7387600291b9"
+   },
+   "td": {
+    "productId": "49a3aeb5-4815-4606-96b4-7e95e5bf08c6",
+    "variantId": "5b299cbf-f9eb-4526-bfef-0b1363492f0c"
+   }
+  },
+  {
+   "anahtar": "yatak-22|gri",
+   "bk": {
+    "id": "b8cff46f-acb3-ad4f-07d9-4fd868a074a3",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-22-190x190.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:22 (190x190)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-22-190x190",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "fed3c515-97e9-4737-865f-95e0ecb3efa1",
+    "variantId": "dbc04304-2ae4-4680-892d-5a4d3edd63fd"
+   },
+   "td": {
+    "productId": "49a3aeb5-4815-4606-96b4-7e95e5bf08c6",
+    "variantId": "ca9c1cbe-5264-4198-92b1-2e868b216b4b"
+   }
+  },
+  {
+   "anahtar": "yatak-23|bej",
+   "bk": {
+    "id": "c8fd689e-8f8c-a366-ec57-496102eff3f3",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-23-110x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:23 (110x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-23-110x110",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "7ac05d22-9b3c-4b8f-b1f5-aeafb29fc02f",
+    "variantId": "a81c0343-16e9-4dd1-97e6-e405fea156ef"
+   },
+   "td": {
+    "productId": "777ac763-dddd-4da9-8ed3-7a9921a3e423",
+    "variantId": "6acad37c-680d-4497-a7db-36d84cab6ecd"
+   }
+  },
+  {
+   "anahtar": "yatak-23|gri",
+   "bk": {
+    "id": "c8fd689e-8f8c-a366-ec57-496102eff3f3",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-23-110x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:23 (110x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-23-110x110",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "7ac05d22-9b3c-4b8f-b1f5-aeafb29fc02f",
+    "variantId": "3c7e9b60-d19d-4362-b21f-fc5d47df6202"
+   },
+   "td": {
+    "productId": "777ac763-dddd-4da9-8ed3-7a9921a3e423",
+    "variantId": "8e3fef85-b437-4652-9d7d-e5072ad1a08e"
+   }
+  },
+  {
+   "anahtar": "yatak-24|bej",
+   "bk": {
+    "id": "b4d5e97b-682a-f9d0-7cc8-43ec94ce4308",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-24-165x140.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:24 (165x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-24-165x140",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "bc12f7b8-5a76-4d6c-be77-a69fe0562146",
+    "variantId": "8c35b696-f599-4fd1-885b-3a37d2a809fc"
+   },
+   "td": {
+    "productId": "a7ddfa1d-372d-485e-89d1-daafbd55aa26",
+    "variantId": "a845f997-1a9c-4101-9b6d-2dfe519bebb4"
+   }
+  },
+  {
+   "anahtar": "yatak-24|gri",
+   "bk": {
+    "id": "b4d5e97b-682a-f9d0-7cc8-43ec94ce4308",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-24-165x140.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:24 (165x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-24-165x140",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "bc12f7b8-5a76-4d6c-be77-a69fe0562146",
+    "variantId": "0d43a1df-3e77-496c-b9ce-d63317b686c0"
+   },
+   "td": {
+    "productId": "a7ddfa1d-372d-485e-89d1-daafbd55aa26",
+    "variantId": "260f65b7-7b75-4214-bf87-959db9c29b37"
+   }
+  },
+  {
+   "anahtar": "yatak-25|bej",
+   "bk": {
+    "id": "fbd0da99-6ee1-6553-b7a5-f463f52794dc",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-25-240x190.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:25 (240x190)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-25-240x190",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "3057179b-ec18-463f-be63-68ea9cb4b3a8",
+    "variantId": "e161e793-5fcb-46fc-a3cf-ce8eef572398"
+   },
+   "td": {
+    "productId": "a60c4a4d-893c-4f4b-af6d-628054ef7de2",
+    "variantId": "1a6a669e-c757-454a-84da-993d71148d2e"
+   }
+  },
+  {
+   "anahtar": "yatak-25|gri",
+   "bk": {
+    "id": "fbd0da99-6ee1-6553-b7a5-f463f52794dc",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-25-240x190.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:25 (240x190)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-25-240x190",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "3057179b-ec18-463f-be63-68ea9cb4b3a8",
+    "variantId": "4ec402c1-f0de-4f58-a513-aabdf48d7d03"
+   },
+   "td": {
+    "productId": "a60c4a4d-893c-4f4b-af6d-628054ef7de2",
+    "variantId": "62feafe4-17a8-489f-8626-1145ee3605d6"
+   }
+  },
+  {
+   "anahtar": "yatak-26|bej",
+   "bk": {
+    "id": "90781436-4853-7df2-d8a3-aad78e92e8ff",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-26-165x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:26 (165x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-26-165x110",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "d17f260d-58ac-4813-a854-c788767ffd75",
+    "variantId": "d401839d-4c65-4aa3-a002-cc85c9b02833"
+   },
+   "td": {
+    "productId": "de20d1fe-e504-4975-a83f-84dbdfb45d99",
+    "variantId": "8e6128c9-5afb-4c06-8bf5-61e8643163de"
+   }
+  },
+  {
+   "anahtar": "yatak-26|gri",
+   "bk": {
+    "id": "90781436-4853-7df2-d8a3-aad78e92e8ff",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-26-165x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:26 (165x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-26-165x110",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "d17f260d-58ac-4813-a854-c788767ffd75",
+    "variantId": "b3650789-551c-4501-8ad2-52f84311c403"
+   },
+   "td": {
+    "productId": "de20d1fe-e504-4975-a83f-84dbdfb45d99",
+    "variantId": "f0b85c98-8dbf-49db-bcae-d195ef015223"
+   }
+  },
+  {
+   "anahtar": "yatak-27|bej",
+   "bk": {
+    "id": "d8c15e51-4aeb-f084-4724-dab9abef0440",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-27-300x165.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:27 (300x165)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-27-300x165",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "258caca8-e121-4302-b321-b8b7524b2cf8",
+    "variantId": "897c73ab-db66-4513-b376-a8d6f9769282"
+   },
+   "td": {
+    "productId": "fd544f97-ee40-4691-b19a-4644267c2299",
+    "variantId": "88d2644a-4d9f-45de-b8c3-bfc76baa777e"
+   }
+  },
+  {
+   "anahtar": "yatak-27|gri",
+   "bk": {
+    "id": "d8c15e51-4aeb-f084-4724-dab9abef0440",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-27-300x165.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:27 (300x165)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-27-300x165",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "258caca8-e121-4302-b321-b8b7524b2cf8",
+    "variantId": "19069dac-18bd-43a0-85e4-6a15f05a85b9"
+   },
+   "td": {
+    "productId": "fd544f97-ee40-4691-b19a-4644267c2299",
+    "variantId": "792b9ce9-26f5-408f-aff6-f3abb3c4d4b4"
+   }
+  },
+  {
+   "anahtar": "yatak-28|bej",
+   "bk": {
+    "id": "56de5bf4-c73a-de85-57a6-790d778fcfba",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-28-190x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:28 (190x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-28-190x110",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "fdcbe0be-8391-4e35-bc6c-d279ac875574",
+    "variantId": "1d98a71e-2da9-400d-ac8e-518e4fa9767a"
+   },
+   "td": {
+    "productId": "f2e6ee8a-8b16-4c4c-9a9b-f143acdfe045",
+    "variantId": "d92f8017-4dac-4875-b5aa-5b0a8936ff5a"
+   }
+  },
+  {
+   "anahtar": "yatak-28|gri",
+   "bk": {
+    "id": "56de5bf4-c73a-de85-57a6-790d778fcfba",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-28-190x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:28 (190x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-28-190x110",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "fdcbe0be-8391-4e35-bc6c-d279ac875574",
+    "variantId": "c4de5bdd-ed70-49a1-b4a9-94c6d0b6b17b"
+   },
+   "td": {
+    "productId": "f2e6ee8a-8b16-4c4c-9a9b-f143acdfe045",
+    "variantId": "66e8b56f-cdee-4f41-b574-97aeaade18ee"
+   }
+  },
+  {
+   "anahtar": "yatak-29|bej",
+   "bk": {
+    "id": "fd915821-53ed-205c-9c17-ee6db700266d",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-29-270x140.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:29 (270x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-29-270x140",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "12e85351-d684-41f1-8d21-9539ef603357",
+    "variantId": "c484fd1f-7410-4936-8654-a87d7fd40780"
+   },
+   "td": {
+    "productId": "8a54139e-f6e8-4922-86f3-f30df6baf10b",
+    "variantId": "d52336cd-b734-4a0c-8d19-a4bf60e714a2"
+   }
+  },
+  {
+   "anahtar": "yatak-29|gri",
+   "bk": {
+    "id": "fd915821-53ed-205c-9c17-ee6db700266d",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no-29-270x140.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:29 (270x140)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-sekilli-no-29-270x140",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "12e85351-d684-41f1-8d21-9539ef603357",
+    "variantId": "66439f02-5917-4696-82d1-eeccd4902187"
+   },
+   "td": {
+    "productId": "8a54139e-f6e8-4922-86f3-f30df6baf10b",
+    "variantId": "ec388773-eef9-4c30-b6df-b2dca0cd3c3d"
+   }
+  },
+  {
+   "anahtar": "yatak-3|bej",
+   "bk": {
+    "id": "477c754c-b8ad-ddb1-b562-b93eb50aea95",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-3-85x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:3 (85x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-217-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "c7e0e6c8-76c1-43b5-99fe-338dedaad783",
+    "variantId": "82ff3b96-a16f-46ed-ab38-9fb2de8d9d64"
+   },
+   "td": {
+    "productId": "1b9e773c-c61f-41b5-ba1c-f7b6617be33a",
+    "variantId": "78e99acc-ffde-4d44-9430-dfee478166c4"
+   }
+  },
+  {
+   "anahtar": "yatak-3|gri",
+   "bk": {
+    "id": "477c754c-b8ad-ddb1-b562-b93eb50aea95",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-3-85x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:3 (85x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-217-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "c7e0e6c8-76c1-43b5-99fe-338dedaad783",
+    "variantId": "da837903-e9db-4033-ad3e-367cc5dd3e07"
+   },
+   "td": {
+    "productId": "1b9e773c-c61f-41b5-ba1c-f7b6617be33a",
+    "variantId": "12ca69b7-9f43-4118-871d-5d636d95934d"
+   }
+  },
+  {
+   "anahtar": "yatak-30|bej",
+   "bk": {
+    "id": "9f1c86ef-378b-4b95-9284-065188539445",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no30-190x34.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:30 (190x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "f0539503-9bc5-4f14-ab8c-5ccbbfd40403",
+    "variantId": "df6fa155-45b1-487a-9adc-e3e33f4eae3a"
+   },
+   "td": {
+    "productId": "89ffc8f4-14f8-4568-b594-78c506375f1a",
+    "variantId": "df9ae01e-c1f4-448b-9f19-57712ebb5803"
+   }
+  },
+  {
+   "anahtar": "yatak-30|gri",
+   "bk": {
+    "id": "9f1c86ef-378b-4b95-9284-065188539445",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no30-190x34.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:30 (190x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "f0539503-9bc5-4f14-ab8c-5ccbbfd40403",
+    "variantId": "d4dec283-9610-45e1-b08c-62d705d0d63e"
+   },
+   "td": {
+    "productId": "89ffc8f4-14f8-4568-b594-78c506375f1a",
+    "variantId": "5fb22f08-0b55-46c8-ab9f-16db8958fa2e"
+   }
+  },
+  {
+   "anahtar": "yatak-31|bej",
+   "bk": {
+    "id": "ba0d09d5-0995-44f0-9ca8-d366798594e9",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no31-290x34.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:31 (290x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-31-290x34",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "d8f798a2-d71a-4206-92f4-3cb6cecb4396",
+    "variantId": "e6aa840e-99d9-4737-84bb-927f441fa496"
+   },
+   "td": {
+    "productId": "56164509-6c32-4f8b-b32e-cb6a6eb97393",
+    "variantId": "17e591eb-fa46-4568-95b7-be7667d5c990"
+   }
+  },
+  {
+   "anahtar": "yatak-31|gri",
+   "bk": {
+    "id": "ba0d09d5-0995-44f0-9ca8-d366798594e9",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no31-290x34.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:31 (290x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-31-290x34",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "d8f798a2-d71a-4206-92f4-3cb6cecb4396",
+    "variantId": "64afc2e6-7786-49a3-bbf4-ed3548a1e3ac"
+   },
+   "td": {
+    "productId": "56164509-6c32-4f8b-b32e-cb6a6eb97393",
+    "variantId": "d70b7498-e9a1-432e-8c25-f6ad2c2e9edf"
+   }
+  },
+  {
+   "anahtar": "yatak-32|bej",
+   "bk": {
+    "id": "a02c57be-71d1-4609-91dc-13b0fd3d6cae",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no32-400x34.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:32 (400x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-32-400x34",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "9d5299a2-cd23-496f-bb00-d72adecd0366",
+    "variantId": "8c052666-d511-41c7-a7db-b5870079a6cf"
+   },
+   "td": {
+    "productId": "bd1e35e0-a5f7-49f3-8bde-7e1b03acda1c",
+    "variantId": "bafc44c2-75dc-4d54-b961-01d1ef5942bf"
+   }
+  },
+  {
+   "anahtar": "yatak-32|gri",
+   "bk": {
+    "id": "a02c57be-71d1-4609-91dc-13b0fd3d6cae",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no32-400x34.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:32 (400x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-32-400x34",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "9d5299a2-cd23-496f-bb00-d72adecd0366",
+    "variantId": "7b479170-3979-4264-bd32-02224034e334"
+   },
+   "td": {
+    "productId": "bd1e35e0-a5f7-49f3-8bde-7e1b03acda1c",
+    "variantId": "ab6ac0b9-76ba-4fe8-895e-a238217d008a"
+   }
+  },
+  {
+   "anahtar": "yatak-33|bej",
+   "bk": {
+    "id": "35f69958-a02d-4334-81d4-358c65b6bf10",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no33-500x34.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:33 (500x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-33-500x34",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "380f34f2-fa18-4d85-b0a7-83c3457f8aeb",
+    "variantId": "66a9e6fe-e1ae-4ea2-8b92-9cf3395582f6"
+   },
+   "td": {
+    "productId": "4caa85a7-9e92-4ad7-8d8c-bb72e8f6e85f",
+    "variantId": "4912f06a-d476-47a1-9e20-d44632082724"
+   }
+  },
+  {
+   "anahtar": "yatak-33|gri",
+   "bk": {
+    "id": "35f69958-a02d-4334-81d4-358c65b6bf10",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no33-500x34.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:33 (500x34)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-33-500x34",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "380f34f2-fa18-4d85-b0a7-83c3457f8aeb",
+    "variantId": "fed4a485-cfe7-4f99-a89f-67451851e7c2"
+   },
+   "td": {
+    "productId": "4caa85a7-9e92-4ad7-8d8c-bb72e8f6e85f",
+    "variantId": "9206cfa6-791d-4785-ab0f-fe4b4c2b6e2b"
+   }
+  },
+  {
+   "anahtar": "yatak-34|bej",
+   "bk": {
+    "id": "440e5f66-19da-489a-88f5-40567d62bec3",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no34-190x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:34 (190x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-34-190x60",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "2984708b-3682-4c80-95b0-3e14f5a2efef",
+    "variantId": "c3967a74-891d-4cbb-af45-8b07b2fc4a09"
+   },
+   "td": {
+    "productId": "db3cc974-bcbe-4597-878f-b0495f563cf3",
+    "variantId": "daea640e-97db-4c1c-b8ec-efe74890f9ed"
+   }
+  },
+  {
+   "anahtar": "yatak-34|gri",
+   "bk": {
+    "id": "440e5f66-19da-489a-88f5-40567d62bec3",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no34-190x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:34 (190x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-34-190x60",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "2984708b-3682-4c80-95b0-3e14f5a2efef",
+    "variantId": "7ba82780-15b9-4716-9ea2-da2db179ad57"
+   },
+   "td": {
+    "productId": "db3cc974-bcbe-4597-878f-b0495f563cf3",
+    "variantId": "83433f6a-38f0-4c15-ab0b-ab745f13ba22"
+   }
+  },
+  {
+   "anahtar": "yatak-35|bej",
+   "bk": {
+    "id": "4e2523fe-13c3-4e85-b9fc-30c560210391",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no35-290x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:35 (290x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-35-290x60",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "171a2001-d6ab-4b3c-a216-34072a06b3ff",
+    "variantId": "3e94acb1-682e-4c85-95be-3ee7d69211f6"
+   },
+   "td": {
+    "productId": "4f54a86b-ce2c-433e-a370-79ff0f4336b5",
+    "variantId": "10257857-443c-4b6d-854b-99305b748964"
+   }
+  },
+  {
+   "anahtar": "yatak-35|gri",
+   "bk": {
+    "id": "4e2523fe-13c3-4e85-b9fc-30c560210391",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no35-290x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:35 (290x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-35-290x60",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "171a2001-d6ab-4b3c-a216-34072a06b3ff",
+    "variantId": "d975b969-20d3-4474-83c7-f47a71f43164"
+   },
+   "td": {
+    "productId": "4f54a86b-ce2c-433e-a370-79ff0f4336b5",
+    "variantId": "06282705-6d17-4a89-9730-8a2186df7ae4"
+   }
+  },
+  {
+   "anahtar": "yatak-36|bej",
+   "bk": {
+    "id": "3c277f52-75d7-4ef5-8bf2-c48af3d6179c",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no36-400x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:36 (400x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-36-400x60",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "0684dd9f-64e2-4ba6-abed-0c9c87b61387",
+    "variantId": "4391fe5d-d49c-49ba-8072-c2ce76fc53c6"
+   },
+   "td": {
+    "productId": "ddaebf84-b62c-4218-8230-b3bc2864d14b",
+    "variantId": "40287fc5-655e-4862-a141-5eb97a73bd4d"
+   }
+  },
+  {
+   "anahtar": "yatak-36|gri",
+   "bk": {
+    "id": "3c277f52-75d7-4ef5-8bf2-c48af3d6179c",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no36-400x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:36 (400x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-36-400x60",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "0684dd9f-64e2-4ba6-abed-0c9c87b61387",
+    "variantId": "5ed600ec-b2cb-490c-aaa5-a05aaf05e0f9"
+   },
+   "td": {
+    "productId": "ddaebf84-b62c-4218-8230-b3bc2864d14b",
+    "variantId": "bba33852-0cdc-48e5-bff7-dd7956b65ff2"
+   }
+  },
+  {
+   "anahtar": "yatak-37|bej",
+   "bk": {
+    "id": "63dd646c-6528-4d7b-9196-b14ab5086e6c",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no37-500x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:37 (500x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-37-500x60",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "fa33db98-f018-4a5d-92d9-6d1a80d6fcac",
+    "variantId": "5644437c-39d8-454c-82ba-0286241c9c94"
+   },
+   "td": {
+    "productId": "d77dea77-8392-48e8-91f5-30d6a8e91d9c",
+    "variantId": "b4edd9b5-e8d0-4f3f-b94a-232b5118d0cf"
+   }
+  },
+  {
+   "anahtar": "yatak-37|gri",
+   "bk": {
+    "id": "63dd646c-6528-4d7b-9196-b14ab5086e6c",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no37-500x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:37 (500x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-37-500x60",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "fa33db98-f018-4a5d-92d9-6d1a80d6fcac",
+    "variantId": "9546607c-cd1b-4924-9326-27b1537b6666"
+   },
+   "td": {
+    "productId": "d77dea77-8392-48e8-91f5-30d6a8e91d9c",
+    "variantId": "1b4baf95-af16-43ca-a832-b203dfba104c"
+   }
+  },
+  {
+   "anahtar": "yatak-38|bej",
+   "bk": {
+    "id": "a3aa0f9b-3694-4cd5-a955-a817beba3094",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no38-190x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:38 (190x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-38-190x85",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "bd180445-ca45-4b84-896b-721533ec28dd",
+    "variantId": "8dc1542f-1f75-4bd8-8aa3-ee4aae8cbb38"
+   },
+   "td": {
+    "productId": "a4c2afae-a86d-4c43-a4a9-6f414659be60",
+    "variantId": "0aa6ece5-df27-4eb0-899b-74ac3f2e29c7"
+   }
+  },
+  {
+   "anahtar": "yatak-38|gri",
+   "bk": {
+    "id": "a3aa0f9b-3694-4cd5-a955-a817beba3094",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no38-190x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:38 (190x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-38-190x85",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "bd180445-ca45-4b84-896b-721533ec28dd",
+    "variantId": "51e26536-bcc3-44dd-bc7b-e4dea9b8f35f"
+   },
+   "td": {
+    "productId": "a4c2afae-a86d-4c43-a4a9-6f414659be60",
+    "variantId": "f44c024b-db3f-420b-bd34-d8961431cda3"
+   }
+  },
+  {
+   "anahtar": "yatak-39|bej",
+   "bk": {
+    "id": "dc5215d3-a3d5-4a7a-b7b3-4f029dd97184",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no39-290x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:39 (290x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-39-290x85",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "66ca46a5-e225-451a-ba66-96f3a3024b19",
+    "variantId": "196c1454-90c7-488f-81a8-cefa1e0ec3c1"
+   },
+   "td": {
+    "productId": "e9536475-2362-45ba-8c7a-6ad6834203ef",
+    "variantId": "c7187b05-bf65-47ea-b38a-24448776a1ec"
+   }
+  },
+  {
+   "anahtar": "yatak-39|gri",
+   "bk": {
+    "id": "dc5215d3-a3d5-4a7a-b7b3-4f029dd97184",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no39-290x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:39 (290x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-39-290x85",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "66ca46a5-e225-451a-ba66-96f3a3024b19",
+    "variantId": "50e287d4-c984-4ffa-932a-d3a3d4603d14"
+   },
+   "td": {
+    "productId": "e9536475-2362-45ba-8c7a-6ad6834203ef",
+    "variantId": "af856af7-ca85-4a0e-a50e-334ae5e8a567"
+   }
+  },
+  {
+   "anahtar": "yatak-4|bej",
+   "bk": {
+    "id": "a182ae46-0561-a0d9-4046-04140a752ab1",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-4-110x60.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:4 (110x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-198-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "ac7d08af-5dab-49ad-9b16-62d1d55ffb36",
+    "variantId": "9a35a124-243b-4d7e-ae58-1f089063c13c"
+   },
+   "td": {
+    "productId": "6e95a77c-19ec-4735-ac8d-152b43be20cd",
+    "variantId": "20aac87c-0e28-49a1-9dea-7c6cc08ed205"
+   }
+  },
+  {
+   "anahtar": "yatak-4|gri",
+   "bk": {
+    "id": "a182ae46-0561-a0d9-4046-04140a752ab1",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-4-110x60.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:4 (110x60)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-198-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "ac7d08af-5dab-49ad-9b16-62d1d55ffb36",
+    "variantId": "6fcde92d-2165-4f9e-aaa3-4cfc64fea124"
+   },
+   "td": {
+    "productId": "6e95a77c-19ec-4735-ac8d-152b43be20cd",
+    "variantId": "1165fe30-5576-4acb-a2dd-ecf16b4cba08"
+   }
+  },
+  {
+   "anahtar": "yatak-40|bej",
+   "bk": {
+    "id": "3e36172e-9ae6-4e98-b808-a5974722f571",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no40-400x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:40 (400x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-40-400x85",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "ecc6ac88-ede6-479a-91cc-0bbf0b7f6d13",
+    "variantId": "07aa95ef-0c4d-435e-a351-7e28800f412f"
+   },
+   "td": {
+    "productId": "c7e5e3bd-376b-45cc-94e3-282f733d77ce",
+    "variantId": "236eecf3-6d66-4ac9-8f78-60fdff58fef3"
+   }
+  },
+  {
+   "anahtar": "yatak-40|gri",
+   "bk": {
+    "id": "3e36172e-9ae6-4e98-b808-a5974722f571",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no40-400x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:40 (400x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-40-400x85",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "ecc6ac88-ede6-479a-91cc-0bbf0b7f6d13",
+    "variantId": "21ff9996-2cd1-486c-9075-09e3bc3cf069"
+   },
+   "td": {
+    "productId": "c7e5e3bd-376b-45cc-94e3-282f733d77ce",
+    "variantId": "2818a557-3d9d-4d89-81c3-89f9ebba73b0"
+   }
+  },
+  {
+   "anahtar": "yatak-41|bej",
+   "bk": {
+    "id": "52131fc6-a90b-4cbb-92e7-ec1667a12551",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no41-500x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:41 (500x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-41-500x85",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "21f524ba-3e95-41e9-bb45-ad5af37b99ab",
+    "variantId": "a45d7162-ded9-40f3-9145-5a5a81ded8c5"
+   },
+   "td": {
+    "productId": "2da06811-0e5d-4588-9598-333fdef6158f",
+    "variantId": "f6dc4527-acb4-4ffa-8654-6dab3e8f3324"
+   }
+  },
+  {
+   "anahtar": "yatak-41|gri",
+   "bk": {
+    "id": "52131fc6-a90b-4cbb-92e7-ec1667a12551",
+    "url": "/product-page/moduler-yukseltilmis-bahce-sebze-yatagi-no41-500x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:41 (500x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-41-500x85",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "21f524ba-3e95-41e9-bb45-ad5af37b99ab",
+    "variantId": "de32f892-103b-4fd7-81aa-d6a4a5e16d9a"
+   },
+   "td": {
+    "productId": "2da06811-0e5d-4588-9598-333fdef6158f",
+    "variantId": "db91f8ee-30c3-41a5-a988-d46bdc49bdcd"
+   }
+  },
+  {
+   "anahtar": "yatak-5|bej",
+   "bk": {
+    "id": "054dd1e9-ceb6-526f-28c9-1071382be58a",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-5-110x85.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:5 (110x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-281-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "3b4fbaf1-d8ec-4980-815e-18f5fd0fbfa9",
+    "variantId": "d02f4e5f-cb3d-4752-a375-abbbabeac734"
+   },
+   "td": {
+    "productId": "dc872074-a5f8-4d85-970b-aabf52d8c3c2",
+    "variantId": "4282ed47-b34e-4e63-96cc-a68acb904ec2"
+   }
+  },
+  {
+   "anahtar": "yatak-5|gri",
+   "bk": {
+    "id": "054dd1e9-ceb6-526f-28c9-1071382be58a",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-5-110x85.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:5 (110x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-281-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "3b4fbaf1-d8ec-4980-815e-18f5fd0fbfa9",
+    "variantId": "a840f34b-e23b-47ab-bde7-9499e2bb294f"
+   },
+   "td": {
+    "productId": "dc872074-a5f8-4d85-970b-aabf52d8c3c2",
+    "variantId": "f52eb854-1761-43d8-8b1d-c143da81aef6"
+   }
+  },
+  {
+   "anahtar": "yatak-6|bej",
+   "bk": {
+    "id": "32a7de3d-b78a-2d4e-67ee-41d35637a561",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-6-110x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:6 (110x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-363-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "51a4f9cc-32a2-4bc2-b0b4-b815aec6064d",
+    "variantId": "7b29eeb5-7b6a-4d1e-9c3f-2ea97913e622"
+   },
+   "td": {
+    "productId": "55bd8fdd-2dee-4a8c-a2eb-aa0be15f1e1e",
+    "variantId": "2912a81d-c1e6-45f4-8424-a8f65db59bc7"
+   }
+  },
+  {
+   "anahtar": "yatak-6|gri",
+   "bk": {
+    "id": "32a7de3d-b78a-2d4e-67ee-41d35637a561",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-6-110x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:6 (110x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-363-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "51a4f9cc-32a2-4bc2-b0b4-b815aec6064d",
+    "variantId": "0fa9d39b-2d3f-454a-a253-620730ef3356"
+   },
+   "td": {
+    "productId": "55bd8fdd-2dee-4a8c-a2eb-aa0be15f1e1e",
+    "variantId": "6f2e0ce5-5ec6-4fd2-ac81-b8a16a79d5e3"
+   }
+  },
+  {
+   "anahtar": "yatak-7|bej",
+   "bk": {
+    "id": "b939b33b-0765-4dea-fa5e-430cf69510d2",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-7-140x85-kopyasi.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:7 (140x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-357-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "717620a2-fedf-45da-8ae7-7e02ee3aea75",
+    "variantId": "6140b4a0-cbe9-4f80-b661-3ae1fe1f464b"
+   },
+   "td": {
+    "productId": "09478570-b0b1-4e78-bf44-a8654ca541fb",
+    "variantId": "a61dc09d-0b21-42d1-aa3c-076b0374d812"
+   }
+  },
+  {
+   "anahtar": "yatak-7|gri",
+   "bk": {
+    "id": "b939b33b-0765-4dea-fa5e-430cf69510d2",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-7-140x85-kopyasi.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:7 (140x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-357-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "717620a2-fedf-45da-8ae7-7e02ee3aea75",
+    "variantId": "66b82fc8-30f4-4eae-9178-336c91241e08"
+   },
+   "td": {
+    "productId": "09478570-b0b1-4e78-bf44-a8654ca541fb",
+    "variantId": "70eb4233-cb2a-48f0-a4c5-9bf471dd2e10"
+   }
+  },
+  {
+   "anahtar": "yatak-8|bej",
+   "bk": {
+    "id": "2c385701-e107-13bb-99e2-0b67c6c28afe",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-8-140x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:8 (165x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-421-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "ba3a4296-81f2-4a30-9699-009500886563",
+    "variantId": "63994bdc-bd40-444f-a00b-04550e48c70a"
+   },
+   "td": {
+    "productId": "29163d58-8d1e-421b-b70f-8e9800b76d42",
+    "variantId": "70f366d1-a838-42ce-9b5d-ae58b1e8d943"
+   }
+  },
+  {
+   "anahtar": "yatak-8|gri",
+   "bk": {
+    "id": "2c385701-e107-13bb-99e2-0b67c6c28afe",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-8-140x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:8 (165x85)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-421-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "ba3a4296-81f2-4a30-9699-009500886563",
+    "variantId": "fe32bcd4-7ecb-4b92-b21b-3d70d1388ff7"
+   },
+   "td": {
+    "productId": "29163d58-8d1e-421b-b70f-8e9800b76d42",
+    "variantId": "33dc1eb4-dbb7-4e10-bfa1-1ce476d6acb7"
+   }
+  },
+  {
+   "anahtar": "yatak-9|bej",
+   "bk": {
+    "id": "252eacd2-d02e-10c7-ba17-a84bcbd97b61",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-9-140x110.html",
+    "secenek": "Bej",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:9 (140x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-462-litre",
+    "deger": "Bej"
+   },
+   "hasturk": {
+    "productId": "a2507090-ef2c-4b38-be01-e83bfbbce1de",
+    "variantId": "2405b0bf-fc1b-439f-aed9-d0429336b4e5"
+   },
+   "td": {
+    "productId": "c8248854-6e92-4ff6-8f2a-a9b2efd9cfdb",
+    "variantId": "1803c593-077f-410b-9f5a-3e259d9c5eea"
+   }
+  },
+  {
+   "anahtar": "yatak-9|gri",
+   "bk": {
+    "id": "252eacd2-d02e-10c7-ba17-a84bcbd97b61",
+    "url": "/product-page/moduler-yukseltilmis-bahce-yatagi-no-9-140x110.html",
+    "secenek": "Gri",
+    "ad": "Modüler Yükseltilmiş Bahçe Sebze Yatağı No:9 (140x110)"
+   },
+   "te": {
+    "slug": "moduler-yukseltilmis-bahce-yatagi-462-litre",
+    "deger": "Gri"
+   },
+   "hasturk": {
+    "productId": "a2507090-ef2c-4b38-be01-e83bfbbce1de",
+    "variantId": "c5d5cb40-5373-4bd5-9ebf-aa4e5e38913b"
+   },
+   "td": {
+    "productId": "c8248854-6e92-4ff6-8f2a-a9b2efd9cfdb",
+    "variantId": "fe7856ad-2dec-4891-a2ed-5a2d2832a32b"
+   }
+  },
+  {
+   "anahtar": "yediveren-kat-ilavesi|",
+   "bk": {
+    "id": "d4a3d2b8-4d33-211f-b6b0-4a696c266b13",
+    "url": "/product-page/yediveren-kat-ilavesi-1-adet.html",
+    "secenek": "",
+    "ad": "Yediveren Kat İlavesi 1 Adet"
+   },
+   "te": {
+    "slug": "yediveren-bahce-kulesi-kat-ilavesi-55-cm",
+    "deger": null
+   },
+   "hasturk": {
+    "productId": "57b37673-41b1-437e-8a59-402c5c96ef11",
+    "variantId": "c5182623-8ca0-4326-9219-48d94dd00772"
+   },
+   "td": {
+    "productId": "36dbb887-3d2b-4ed7-9d82-671ac19c87c7",
+    "variantId": "b8529a49-0088-44ee-9ef4-0f60db18e9ad"
+   }
+  },
+  {
+   "anahtar": "yediveren-kule|6 kat",
+   "bk": {
+    "id": "3a5be527-2708-6482-af85-8530230c9a8b",
+    "url": "/product-page/bahcekulesi.html",
+    "secenek": "6 Kat",
+    "ad": "Yediveren Bahçe kulesi®"
+   },
+   "te": {
+    "slug": "yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi",
+    "deger": null
+   },
+   "hasturk": {
+    "productId": "4fd85d3f-6c03-4fb7-9bb1-fd94b4c81970",
+    "variantId": "a95c36c6-b864-4357-863f-834fe0db2c50"
+   },
+   "td": {
+    "productId": "9b046008-93e3-4a25-b2e6-86fce1c83b47",
+    "variantId": "015006da-8e50-478a-88a1-c916df26bd93"
+   }
+  },
+  {
+   "anahtar": "yediveren-tekerlek|",
+   "bk": {
+    "id": "caadb327-5dab-9ba9-4574-86a72f206532",
+    "url": "/product-page/bahce-kulesi-tekerlek-seti-7-adet.html",
+    "secenek": "",
+    "ad": "Bahçe Kulesi Yediveren® Tekerlek Seti"
+   },
+   "te": {
+    "slug": "bahce-kulesi-tekerlek-seti-7-adet",
+    "deger": null
+   },
+   "hasturk": {
+    "productId": "ba409496-b940-4fcd-8c55-461084a41651",
+    "variantId": "acfc22f6-6257-4c6a-b700-acf697829435"
+   },
+   "td": {
+    "productId": "83c1be64-99b6-4565-8446-86524d00929d",
+    "variantId": "e148df9f-d85a-44c4-bd81-b22867eda1f2"
+   }
+  },
+  {
+   "anahtar": "yonca-kule|6 kat",
+   "bk": {
+    "id": "9664fb5a-f89e-cb39-2e9f-359cc09f5ccf",
+    "url": "/product-page/sabit-yonca-bahce-kulesi-6-katli.html",
+    "secenek": "6 Kat",
+    "ad": "Yonca Bahçe Kulesi®"
+   },
+   "te": {
+    "slug": "yonca-sabit-bahce-kulesi-6-kat-24-gozlu",
+    "deger": null
+   },
+   "hasturk": {
+    "productId": "ca46f6dc-a656-4f96-b1af-2e99ffff7aa2",
+    "variantId": "8899ea40-a2a5-4443-9b58-3f670c68fb60"
+   },
+   "td": {
+    "productId": "d22e75d4-8577-40f9-8ad3-2beb5aca36e9",
+    "variantId": "0a99758d-2e69-49e7-a23c-3a101dbb1062"
+   }
+  },
+  {
+   "anahtar": "yonca-kule|8 kat",
+   "bk": {
+    "id": "9664fb5a-f89e-cb39-2e9f-359cc09f5ccf",
+    "url": "/product-page/sabit-yonca-bahce-kulesi-6-katli.html",
+    "secenek": "8 Kat",
+    "ad": "Yonca Bahçe Kulesi®"
+   },
+   "te": {
+    "slug": "yonca-sabit-bahce-kulesi-8-kat-32-gozlu",
+    "deger": null
+   },
+   "hasturk": {
+    "productId": "4373dd1c-464d-4df5-a02c-7fb2861c6629",
+    "variantId": "44f13849-6e63-4e01-8ab1-f1675253f951"
+   },
+   "td": {
+    "productId": "fa1f391d-471b-4b83-8cc9-a73b5477928d",
+    "variantId": "606d4ebe-85f6-4f17-a47e-3c755aca4156"
+   }
+  }
+ ]
+}

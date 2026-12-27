@@ -25,6 +25,7 @@ export const OLAYLAR = {
   serinova_degisim: 'Serinova stok takibi: kapanan, açılan, yeni, stoğu değişen ve eşiğin altına düşen ürünler (bildirim adresine, günde en fazla bir kez)',
   tedarik_ozet: 'Günlük tedarikçi özeti: fideler (Perlit Market; Tohum Express, HasTürk ve Tarım Dünyası\'nda otomatik yapılanlar), Serinova saksıları ve canlı bitkiler; diğer sitede elle güncellenecekler (bildirim adresine, her gün bir kez)',
   fide_degisim: 'Perlit Market fide eşitlemesi: değişen fiyat/stok, yeni ve kaldırılan fideler (bildirim adresine, günde en fazla bir kez)',
+  bahcekulesi_uyari: 'Bahçe Kulesi eşitleme uyarısı (bahcekulesi.com): site okunamadı, ikas ya da katalog yazımı başarısız, 26 saattir başarılı tur yok, güvenlik durdurması, yeni ürün ya da onay bekleyen fiyat (bildirim adresine, aynı sorun için 12 saatte en fazla bir kez)',
   fide_uyari: 'Fide eşitleme uyarısı: Perlit Market okunamadı, ikas mağazasına yazılamadı, 26 saattir tam tur yok ya da güvenlik denetimi yazmayı durdurdu (bildirim adresine, aynı sorun için 12 saatte en fazla bir kez)',
   odeme_linki: 'Panelden gönderilen kartla ödeme linki',
   tahsilat_linki: 'Özel tahsilat: serbest tutarlı kartla ödeme linki (Siparişler › Özel tahsilat)',
@@ -303,6 +304,16 @@ ${dugme(SITE + '/yonetim#stok-tahmini', 'Panelde stok tahminini aç')}`;
 ${dugme(SITE + '/yonetim#ayarlar', 'Panelde eşitleme durumunu aç')}`;
     return { konu: `Fide eşitleme uyarısı: ${String(v.baslik || '').slice(0, 90)}`, html: kabuk('Fide eşitleme uyarısı', govde) };
   },
+  bahcekulesi_uyari(v) {
+    const zaman = (() => { try { return new Date(v.t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } })();
+    const L = Array.isArray(v.liste) ? v.liste : [];
+    const tablo = L.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf;margin:10px 0 0">${L.map((x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d || '')}</td></tr>`).join('')}</table>` : '';
+    const govde = `<h1 style="font-size:20px;margin:0 0 10px">Bahçe Kulesi eşitleme</h1>
+<div style="margin:0 0 12px;padding:12px 14px;border:1px solid #e3b4ae;border-left:5px solid #b42318;border-radius:8px;background:#fdf3f2"><b>${esc(v.baslik)}</b>${v.ayrinti ? `<p style="margin:6px 0 0;font-size:14px">${esc(v.ayrinti)}</p>` : ''}<p style="margin:6px 0 0;font-size:12.5px;color:#66725f">${esc(zaman)}</p></div>${tablo}
+<p style="margin:12px 0 4px;font-size:14px">Bahçe Kulesi ürünlerinin (sebze yatakları, dikey tarım, balkon) bahcekulesi.com ile eşitlenmesi (Tohum Express, HasTürk, Tarım Dünyası). Durum panelde: Ayarlar › Otomasyonlar › HasTürk ve Tarım Dünyası stok eşitleme › Bahçe Kulesi eşitleme.</p>
+${dugme(SITE + '/yonetim#ayarlar', 'Panelde eşitleme durumunu aç')}`;
+    return { konu: `Bahçe Kulesi eşitleme: ${String(v.baslik || '').slice(0, 90)}`, html: kabuk('Bahçe Kulesi eşitleme', govde) };
+  },
   fide_degisim(v) {
     const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
     const tablo = (b, L) => (L.length ? `<p style="margin:16px 0 6px;font-weight:bold">${b} (${L.length})</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #e6eadf">${L.slice(0, 150).map(satir).join('')}</table>` : '');
@@ -321,7 +332,13 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
     const tarih = (t) => { try { return new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return String(t || ''); } };
     const durum = (r, ad) => (!r ? `<p style="margin:6px 0 0;color:#5b665c">${ad} için henüz tamamlanmış tarama yok.</p>` : !r.yeni ? `<p style="margin:6px 0 0;color:#5b665c">Son e-postadan bu yana yeni tarama tamamlanmadı (son tarama: ${esc(tarih(r.tarih))}). O taramanın sonuçları önceki e-postadaydı.</p>` : `<p style="margin:6px 0 0;font-size:13px;color:#5b665c">Tarama: ${esc(tarih(r.tarih))}</p>`);
     const bos = '<p style="margin:10px 0 0">Değişiklik yok.</p>', bolum = (renk, zemin, baslik, ic) => `<div style="margin:18px 0 0;padding:14px 16px;border:1px solid ${renk};border-left:5px solid ${renk};border-radius:8px;background:${zemin}"><h2 style="font-size:17px;margin:0">${baslik}</h2>${ic}</div>`;
-    const F = v.fide, Sr = v.serinova, Bk = v.bitkim;
+    const F = v.fide, Sr = v.serinova, Bk = v.bitkim, Bh = v.bahcekulesi;
+    // Bahçe Kulesi (bahcekulesi.com): 3 sitede otomatik yapılanlar, onay bekleyenler, yeniler, sorunlar
+    let bhi = Bh ? durum(Bh, 'Bahçe Kulesi') : '', bhn = 0;
+    if (Bh && Bh.yeni) { const M = Bh.magaza || {}, yap = Object.values(M).flatMap((m) => (m.degisen || []).map((x) => ({ ad: `${m.ad}: ${x.ad}`, d: x.d }))), so = [...(Bh.guvenli === false ? [{ ad: 'Tur eksik okundu, hiçbir siteye yazılmadı', d: Bh.neden || '' }] : []), ...Object.values(M).filter((m) => m.hata || m.dogrulama || m.durduruldu).map((m) => ({ ad: m.ad, d: m.hata || m.durduruldu || (m.dogrulama || []).join(' · ') }))];
+      const yeniB = (Bh.yeniBildir || []).map((y) => ({ ad: y.ad, d: `${y.tur === 'set' ? 'yeni (kapsam dışı olabilir)' : 'yeni ' + y.tur} · ${y.fiyat} TL` }));
+      bhn = yap.length + (Bh.onay || []).length + (Bh.bk || []).length + yeniB.length + (Bh.kalkan || []).length + so.length;
+      bhi += (!Bh.uygula ? '<p style="margin:8px 0 0;font-size:13px;color:#7a5200">Yalnız rapor modu: aşağıdakiler henüz uygulanmadı (panelden açılır).</p>' : '') + (bhn ? tablo('Sorunlar', so) + tablo('bahcekulesi.com\'da değişenler', Bh.bk) + tablo(Bh.uygula ? '3 sitede otomatik yapılanlar' : '3 sitede yapılacaklar (yalnız rapor)', yap) + tablo('Onay bekleyen fiyatlar', Bh.onay, 'Fark çok büyük olduğu için otomatik uygulanmadı.') + tablo('bahcekulesi.com\'da kaldırılanlar', Bh.kalkan) + tablo('Yeni ürünler (otomatik eklenmez)', yeniB) : bos); }
     // Fideler
     let fi = durum(F, 'Fideler'), fn = 0;
     const pm = (F) => F.pm || [], yeniF = (F) => (F.yeni_fide || F.yeniler || []).filter((y) => !pm(F).some((x) => x.sku === y.sku)).map((y) => ({ ...y, d: `Bizde yok · ${y.fiyat} TL` }));
@@ -345,12 +362,13 @@ ${dugme(SITE + '/yonetim#urunler', 'Panelde ürünleri aç')}`;
       bn = (U.fiyat || []).length + (U.stok || []).length + (U.onay || []).length + (Bk.celiski || []).length + (Bk.kapanan || []).length + (Bk.acilan || []).length + (Bk.yeni_sayfa || Bk.yeniler || []).length;
       bi += bn ? tablo('Tohum Express\'te otomatik güncellenen fiyatlar', U.fiyat) + tablo('Tohum Express\'te otomatik güncellenen stoklar', U.stok) + tablo('Elle kontrol edilecek fiyatlar', U.onay, 'Fiyat farkı çok büyük olduğu için otomatik uygulanmadı.') + tablo('Bizde düzeltilmesi gerekenler (stok)', Bk.celiski) + tablo('Tedarikçide satışa kapananlar', Bk.kapanan) + tablo('Tedarikçide yeniden açılanlar', Bk.acilan) + tablo('Tedarikçide yeni ürün sayfaları', Bk.yeni_sayfa || Bk.yeniler) : bos; }
     const govde = `<h1 style="font-size:20px;margin:0 0 6px">Günlük tedarikçi raporu</h1>
-<p style="margin:0">Fideler: <b>${F && F.yeni ? fn + ' değişiklik' : 'yeni tarama yok'}</b> · Saksılar (Serinova): <b>${Sr && Sr.yeni ? sn + ' değişiklik' : 'yeni tarama yok'}</b> · Canlı bitkiler: <b>${Bk && Bk.yeni ? bn + ' değişiklik' : 'yeni tarama yok'}</b></p>${tedarikExcel(v) ? '<p style="margin:6px 0 0;font-size:13px;color:#5b665c">Diğer sitede güncellenecek değişikliklerin tablosu ekteki Excel dosyasındadır.</p>' : ''}
+<p style="margin:0">Fideler: <b>${F && F.yeni ? fn + ' değişiklik' : 'yeni tarama yok'}</b> · Saksılar (Serinova): <b>${Sr && Sr.yeni ? sn + ' değişiklik' : 'yeni tarama yok'}</b> · Canlı bitkiler: <b>${Bk && Bk.yeni ? bn + ' değişiklik' : 'yeni tarama yok'}</b>${Bh ? ` · Bahçe Kulesi: <b>${Bh.yeni ? bhn + ' değişiklik' : 'yeni tarama yok'}</b>` : ''}</p>${tedarikExcel(v) ? '<p style="margin:6px 0 0;font-size:13px;color:#5b665c">Diğer sitede güncellenecek değişikliklerin tablosu ekteki Excel dosyasındadır.</p>' : ''}
 ${bolum('#1f6b3a', '#f3f8ef', 'Fideler (Perlit Market: Tohum Express, HasTürk, Tarım Dünyası)', fi)}
 ${bolum('#b0772a', '#fdf8f0', 'Saksılar (Serinova)', si)}
 ${bolum('#5b7a99', '#f4f7fa', 'Canlı bitkiler (bitkim.com)', bi)}
+${Bh ? bolum('#6b5b99', '#f6f4fa', 'Bahçe Kulesi ürünleri (bahcekulesi.com: Tohum Express, HasTürk, Tarım Dünyası)', bhi) : ''}
 ${dugme(SITE + '/yonetim#ayarlar', 'Panelde otomasyonları aç')}`;
-    return { konu: `Günlük tedarikçi raporu: fide ${F && F.yeni ? fn : '–'} · saksı ${Sr && Sr.yeni ? sn : '–'} · bitki ${Bk && Bk.yeni ? bn : '–'}`, html: kabuk('Günlük tedarikçi raporu', govde), ekler: [tedarikExcel(v)].filter(Boolean) }; // Excel eki: diğer sitede güncelleyecek ekibe doğrudan verilir
+    return { konu: `Günlük tedarikçi raporu: fide ${F && F.yeni ? fn : '–'} · saksı ${Sr && Sr.yeni ? sn : '–'} · bitki ${Bk && Bk.yeni ? bn : '–'}${Bh ? ` · bahçe kulesi ${Bh.yeni ? bhn : '–'}` : ''}`, html: kabuk('Günlük tedarikçi raporu', govde), ekler: [tedarikExcel(v)].filter(Boolean) }; // Excel eki: diğer sitede güncelleyecek ekibe doğrudan verilir
   },
   serinova_degisim(v) {
     const satir = (x) => `<tr><td style="padding:7px 0;border-bottom:1px solid #eef1ea">${esc(x.ad || '')}${x.sku ? ` <span style="color:#7a857b">(${esc(x.sku)})</span>` : ''}</td><td align="right" style="padding:7px 0 7px 10px;border-bottom:1px solid #eef1ea;font-weight:bold">${esc(x.d)}</td></tr>`;
@@ -546,7 +564,7 @@ export async function testEpostasi(env, kime, konu, html) {
   kime = kime || a.bildirim || a.gonderen || a.kullanici; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime || '')) return { ok: false, hata: 'Geçerli bir e-posta adresi girin' };
   try { await smtpGonder(a, { kime, konu, html, metin: duzMetin(html) }); await gunluge(env, { tur: 'test', kime, ok: true }); return { ok: true }; } catch (e) { return { ok: false, hata: String(e.message || e).slice(0, 200) }; }
 }
-const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'fide_uyari', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
+const MAGAZAYA = ['yeni_siparis', 'iletisim', 'kiralama_talep', 'dusuk_stok', 'fide_degisim', 'fide_uyari', 'bahcekulesi_uyari', 'serinova_degisim', 'bitkim_degisim', 'tedarik_ozet', 'stok_tahmin', 'soru_yeni', 'bayi_basvuru']; // mağazanın kendisine giden bildirimler: takip yok
 // Geçici SMTP hatasında (bağlantı koptu, zaman aşımı; ileti sunucuya geçmeden) e-posta KV'de sıraya alınır, saatlik zamanlayıcı 24 saat boyunca yeniden dener
 const BEKLE = 'eposta-bekle:', BEKLE_YOK = ['test', 'sifre', 'dogrula'], BEKLE_MAX = 12;
 async function siradanSil(env, tur, no) {
