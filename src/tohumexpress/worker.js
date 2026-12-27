@@ -55,6 +55,7 @@ import { UYG2_JS } from './uygulama-ek-site.js';
 import { magazaApi, magazaAyar, magazaUygula } from './magaza.js';
 import { otomasyonApi, havaleKontrol, dusukStokKontrol, otoAyar } from './otomasyon.js';
 import { ikasEsitleApi, ikasEsitleZamanla } from './ikas-esitle.js';
+import { kalkanSar, kalkanApi, uyariHtml } from './kalkan.js'; // saldırı/bot seli koruması, sayfa kenar önbelleği, Saldırı modu (Ayarlar › Güvenlik)
 const teUrunleri = async (env) => { const K = await katalogOku(env); return [...new Set([...URUNLER, ...Object.keys(K).filter((s) => K[s] && K[s].yeni)])].map((s) => urunDisa(s, BASE, K)).filter(Boolean); }; // HasTürk / Tarım Dünyası stok eşitlemesi için birleşik ürün listesi
 import { tedarikOzet, ozetAcik } from './tedarik-ozet.js';
 import { siparisEkApi } from './siparis-ek.js';
@@ -63,7 +64,7 @@ import { raporApi, favIstek } from './rapor.js';
 import { pazarlamaApi, popupIstek, POPUP_JS, pzTiklama, pazarlamaZamanla } from './pazarlama.js';
 import { kampanyaOnizle, kampanyaApi, adetIlerleme } from './kampanya.js';
 import { kuponZamanla, sadakatApi, sadakatAyar, indirimOnizle, kuponApi, cuzdan, yorumOdulAlmis } from './cuzdan.js';
-import { epostaOlay, epostaYenidenDene } from './eposta.js';
+import { epostaOlay, epostaYenidenDene, ayarOku as epostaAyarOku, pazarlamaEpostasi } from './eposta.js';
 import { blogApi, blogYazi, blogSayfa, blogListe, blogSiteHaritasi, blogYeniAcilan } from './blog-api.js';
 import { psBlogListe, psBlogSayfa, psBlogKv } from './petshop-blog.js';
 import { giyimDemoYanit, gyUrunSunucu, gyBlogListe, gyBlogSayfa, gyStil } from './giyim-tema.js';
@@ -132,6 +133,7 @@ async function api(req, env, yol, ctx) {
     if (p === '/apps' && req.method === 'GET') { const g = async (k) => (await env.SIPARIS.get(k, 'json')) || {}; const [o, st, d, on] = await Promise.all([g('app:oyun'), g('app:stok'), g('app:drop'), g('app:onsiparis')]); return json({ data: { oyun: !!o.aktif, stok: !!st.aktif, drop: !!d.aktif, onsiparis: !!on.aktif, ...(await uyg2Durum(env)), moda: !!(await modaAyar(env)).aktif, baski: !!(((await env.SIPARIS.get('app:baski', 'json')) || {}).aktif), kur: await kurDurum(env), kiralama: (await kiralamaAyar(env, true)).acik } }); }
     if (p === '/activity' && req.method === 'GET') return json({ data: (await env.SIPARIS.get('etkinlik', 'json')) || [] });
     { const r = await guvenlikApi(req, env, p, json, kim); if (r) return r; }
+    { const r = await kalkanApi(req, env, p, json, kim); if (r) return r; } // Ayarlar › Güvenlik: Saldırı modu ve son 24 saat özeti
     { const r = await odemeYeniApi(req, env, p, json, kim); if (r) return r; } // yeni sağlayıcılar: /pos/altyapi…, yalnız onların iade/iptal/sorgusu
     const yanit = (p === '/products/categories' && req.method === 'GET' ? json({ data: KATEGORILER }) : null) || (await magazaApi(req, env, p, json)) || (await aygPanelApi(req, env, p, json, BASE)) || (await marketAyarApi(req, env, p, json)) || (await urunbulApi(req, env, p, json, { menu: F['/urunbul/menu.json'] && F['/urunbul/menu.json'][2], urunler: F['/urunbul/products.json'] && F['/urunbul/products.json'][2] })) || (await sablonApi(req, env, p, json)) || (await urunAyarApi(req, env, p, json)) || (await fiyatTeklifPanel(req, env, p, json, { ana: !!kim.ana })) || (await talepPanel(req, env, p, json, { kim: kim.ad, ana: !!kim.ana })) || (await havuzApi(req, env, p, json, { F })) || (await renkApi(req, env, p, json, { aktif: () => aktifTema(env, true) })) || (await temaApi(req, env, p, json, { html: (y, ns) => ((ns && F['/~' + ns + y]) || F[y] || [])[2], BASE, ns: (r) => havuzNs(env, r, F) })) || (await odemeAyarApi(req, env, p, json)) || (await dijitalPanel(req, env, p, json, BASE)) || (await eklentiApi(req, env, p, json, { cakisir: (a) => !!F['/' + a] })) || (await kurPanel(req, env, p, json, BASE)) || (await depoApi(req, env, p, json, BASE, 'Panel')) || (await baskiPanel(req, env, p, json, BASE, () => katalogOku(env))) || (await uyg2Panel(req, env, p, json)) || (await modaPanel(req, env, p, json, BASE)) || (await tahsilatApi(req, env, p, json)) || (await odemeLinkiApi(req, env, p, json)) || (await yonlendirmeApi(req, env, p, json)) || (await oyunApi(req, env, p, json)) || (await stokTahminApi(req, env, p, json, BASE, URUNLER)) || (await dropApi(req, env, p, json, BASE, URUNLER)) || (await onsiparisApi(req, env, p, json, BASE)) || (await olcumApi(req, env, p, json, 'https://tohumexpress.com')) || (await ikasEsitleApi(req, env, p, json, teUrunleri)) || (await otomasyonApi(req, env, p, json, BASE, URUNLER)) || (await seoApi(req, env, p, json, ctx, () => siteHaritasiUrller(env))) || (await kargonomiApi(req, env, p, json, ctx)) || (await epostaApi(req, env, p, json)) || (await smsApi(req, env, p, json, kim)) || (await posApi(req, env, p, json, kim)) || (await terkApi(req, env, p, json, BASE)) || (await sadakatApi(req, env, p, json, kim)) || (await kuponApi(req, env, p, json)) || (await caprazApi(req, env, p, json, BASE)) || (await segmentApi(req, env, p, json, BASE)) || (await tanimApi(req, env, p, json, BASE, kim)) || (p.startsWith('/personalizations') ? await kisiselApi(req, env, p, json, BASE, await katalogOku(env), katalogYaz) : null) || (await siparisEkApi(req, env, p, json, kim)) || (await raporApi(req, env, p, json, BASE)) || (await pazarlamaApi(req, env, p, json, BASE, ctx)) || (await kampanyaApi(req, env, p, json)) || (await blogApi(req, env, p, json)) || (await yorumApi(req, env, p, json)) || (await googleApi(req, env, p, json)) || (p.startsWith('/messages') ? await mesajApi(req, env, p, json) : null) || (await yetkiApi(req, env, p, json, kim)) || (await siparisApi(req, env, p, BASE, json, ctx, kim)) || (await urunApi(req, env, p, BASE, json)) || json({ hata: 'uç nokta bulunamadı' }, 404);
     // Değişen ürün ve blog sayfaları arama motorlarına (IndexNow) bildirilir
@@ -261,8 +263,11 @@ function baslikEk(b) { b = String(b || '').replace(/\s*\|\s*(Tohum Express|tohum
 
 const ONYUKLE = ['urun-ayar', 'site-tema', 'yonlendir', 'ayar:dogrulama', 'ayar:magaza', 'tema:genel', 'tema:ana', 'tema:urun', 'tema:kategori', 'eklenti-script', 'katalog', 'urun-tanim', 'kisisel-setler', 'dijital-urun', 'kampanyalar', 'olcum', 'app:onsiparis', 'app:baski', 'app:kur', 'app:davet', 'app:adet', 'app:soru', 'app:bayi', 'app:moda', 'app:kiralama', 'app:urunbul', 'app:oyun', 'app:drop', 'app:stok', 'odeme-ayar'], ONYUKLE_SET = new Set(ONYUKLE); // sayfalarda sık okunan ayarlar (Server-Timing ölçümüyle çıkarıldı)
 const UB_HIZ = new Map(); // Ürün Bul JSON yanıtları (2 dk; bkz. /urunbul/products.json)
-export default {
-  async fetch(req, env, ctx) {
+// Kalkan (kalkan.js): saldırı yoklamaları KV'ye inmeden 404, uç nokta türüne göre IP başına sınır (429), anonim sayfalara kenar önbelleği.
+// Ödeme, banka dönüşü, tahsilat, kargo/tedarikçi bildirimleri ve /api/v1 kalkanın dışındadır (kalkan.js > MUAF).
+const KALKAN_OPT = { surum: typeof YAYIN_SURUM !== 'undefined' ? YAYIN_SURUM : 'yerel', oturumVar, botKaydet,
+  uyari: async (env, ozet) => { const a = await epostaAyarOku(env), k = a.bildirim || a.gonderen || a.kullanici; if (k) await pazarlamaEpostasi(env, { kime: k, konu: 'Güvenlik uyarısı: olağan dışı trafik', govde: uyariHtml(ozet, 'tohumexpress.com'), alt: '' }); } };
+async function anaIslem(req, env, ctx) {
     let r;
     { const u0 = new URL(req.url); if (u0.protocol === 'http:' && u0.hostname.includes('.') && !/^(127\.|10\.|192\.168\.)/.test(u0.hostname)) { u0.protocol = 'https:'; return Response.redirect(u0.toString(), 301); } } // tek adres: http → https (yinelenen içerik olmasın)
     // Hız: değişmeyen görseller (kategori/menü fotoğrafları, ürün görselleri) kenar önbelleğinden verilir; her istekte
@@ -297,7 +302,9 @@ export default {
     try { if (!r.headers.has('Server-Timing')) { const h2 = new Headers(r.headers); h2.set('Server-Timing', `app;dur=${Date.now() - t0}, kv;desc="${kvO.n} okuma ${kvO.k.join(' ').replace(/[^\w=\-: ]/g, '')}";dur=${kvO.ms}`); r = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h2 }); } } catch (e) {}
     if (gK && r.status === 200 && /immutable|max-age=[1-9]\d{4,}/.test(r.headers.get('Cache-Control') || '')) { try { ctx.waitUntil(caches.default.put(gK, r.clone())); } catch (e) {} }
     return r;
-  },
+}
+export default {
+  async fetch(req, env, ctx) { return kalkanSar(req, env, ctx, (q) => anaIslem(q, env, ctx), KALKAN_OPT); },
   // Zamanlanmış görev (her gün 09.05 TSİ): ekim zamanı hatırlatmaları
   async scheduled(ev, env, ctx) {
     if (ev.cron === '*/5 * * * *') { // e-posta sırası önce (başka bağlantı açılmadan, sırayla gönderilir); sonra canlı bitki turu (TSİ 06/12/21'de başlar, 5 dk'da bir ilerler)

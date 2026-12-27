@@ -1347,6 +1347,7 @@ def worker_kodu(kv=None):
     paket_disi_ayir(F, T, taban, kv)
     bas = '\n'.join([
         '// --- yayın betiğinin eklediği veriler ---',
+        'const YAYIN_SURUM = ' + json.dumps(str(int(__import__('time').time()))) + ';',  # kalkan.js: sayfa kenar önbelleği her yayında yenilenir
         'const F = ' + json.dumps(F, ensure_ascii=False) + ';',
         'const URUNLER = new Set(' + json.dumps(U) + ');',
         'const YONLENDIR = ' + json.dumps(YONLENDIR, ensure_ascii=False) + ';',
@@ -1368,6 +1369,11 @@ def worker_kodu(kv=None):
     i = w.index('const KAPALI')
     return w[:i] + bas + w[i:]
 
+# Kalkan (src/tohumexpress/kalkan.js): Cloudflare Rate Limiting bağları; IP başına, veri merkezi genelinde sayılır.
+# Sınırlar kalkan.js > BAG ile aynı: DAR 10, ORTA 60, GENIS 600 istek / 60 sn. namespace_id hesapta site başına benzersiz olmalı.
+def kalkan_sinirlari(taban):
+    return [{'name': ad, 'namespace_id': str(taban + i), 'simple': {'limit': n, 'period': 60}} for i, (ad, n) in enumerate((('KALKAN_DAR', 10), ('KALKAN_ORTA', 60), ('KALKAN_GENIS', 600)))]
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1].startswith('-') and not (len(sys.argv) > 2 and sys.argv[1] == '--yerel'):
         sys.exit('Hata: bilinmeyen ya da eksik seçenek (--yerel <klasör>). Yayın yapılmadı.')
@@ -1379,6 +1385,7 @@ def main():
     kv_yukle('bbb7fc66714d485d868ba1fcfde25a30', kv)  # önce görseller: yeni worker yayına çıktığında KV'de hazır olsun
     json.dump({'name': 'tohumexpress', 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': False, 'preview_urls': False,
                'kv_namespaces': [{'binding': 'SIPARIS', 'id': 'bbb7fc66714d485d868ba1fcfde25a30'}],
+               'ratelimits': kalkan_sinirlari(7101),  # kalkan.js: IP başına sınırlar (veri merkezi genelinde)
                'services': [{'binding': 'BILGE', 'service': 'hasturk-arama'}],  # Bilge Bey: soru bu bağla iletilir (bkz. src/tohumexpress/bilge.js)
                'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]}, 'triggers': {'crons': ['5 6 * * *', '12 * * * *', '*/5 * * * *']},
                'migrations': [{'tag': 'v1', 'new_sqlite_classes': ['Canli']}, {'tag': 'v2', 'new_sqlite_classes': ['Gorsel']}]},

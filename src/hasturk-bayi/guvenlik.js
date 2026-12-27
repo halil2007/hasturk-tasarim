@@ -23,13 +23,19 @@ export const sifreKurali = (s) => (String(s || '').length >= 8 && /[a-zçğıö�
 
 // Giriş kilidi: hesap ve IP başına 15 dakikada 6 hatalı deneme
 export async function girisKilitli(env, ad, ip) { for (const k of ['kilit:e:' + ad, 'kilit:ip:' + ip]) if ((+(await env.BAYI.get(k)) || 0) >= 6) return true; return false; }
-export async function girisHatali(env, ad, ip) { for (const k of ['kilit:e:' + ad, 'kilit:ip:' + ip]) { const n = +(await env.BAYI.get(k)) || 0; await env.BAYI.put(k, String(n + 1), { expirationTtl: 900 }); } }
+export async function girisHatali(env, ad, ip) { for (const k of ['kilit:e:' + ad, 'kilit:ip:' + ip]) { const n = +(await env.BAYI.get(k)) || 0; await env.BAYI.put(k, String(n + 1), { expirationTtl: 900 }).catch(() => {}); } } // selde aynı anahtara saniyede birden çok yazım KV'de hata verir: istek 500'e düşmesin
 export const girisTemizle = (env, ad) => env.BAYI.delete('kilit:e:' + ad);
 
 // Hız sınırı: IP başına dakikada n istek
+// Sel koruması: aynı dakikada bu sunucu örneğinde n'i aşan istek KV'ye hiç inmeden reddedilir (selde istek başına KV yazımı
+// kotayı ve 1 yazma/sn/anahtar sınırını tüketmesin). Ödeme dönüşü ve banka bildirimi (donus, bildirim) bu önkontrolün dışında.
+// Sayaçlar KV bağı başına tutulur (aynı KV deposuna giden istekler).
+const HIZ_BELLEK = new WeakMap(), HIZ_MUAF = new Set(['donus', 'bildirim', 'odeme']);
 export async function hizSiniri(env, req, ad, n) {
-  const k = 'hiz:' + ad + ':' + istemciIp(req) + ':' + Math.floor(Date.now() / 60000), s = +(await env.BAYI.get(k)) || 0;
-  if (s >= n) return true; await env.BAYI.put(k, String(s + 1), { expirationTtl: 120 }); return false;
+  const dk = Math.floor(Date.now() / 60000), k = 'hiz:' + ad + ':' + istemciIp(req) + ':' + dk;
+  if (!HIZ_MUAF.has(ad) && env.BAYI && typeof env.BAYI === 'object') { let M = HIZ_BELLEK.get(env.BAYI); if (!M) HIZ_BELLEK.set(env.BAYI, (M = new Map())); const b = (M.get(k) || 0) + 1; if (M.size > 20000) M.clear(); M.set(k, b); if (b > n) return true; }
+  const s = +(await env.BAYI.get(k)) || 0;
+  if (s >= n) return true; await env.BAYI.put(k, String(s + 1), { expirationTtl: 120 }).catch(() => {}); return false;
 }
 
 // Oturum: tip 'b' (bayi), 'y' (yönetici) ya da 't' (tedarikçi)

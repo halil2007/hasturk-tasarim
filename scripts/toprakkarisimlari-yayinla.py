@@ -402,6 +402,7 @@ def main():
         TE.kv_yukle(KV_ID, kv)  # önce paket dışı dosyalar: yeni worker yayına çıktığında KV'de hazır olsun
         json.dump({'name': WORKER, 'main': 'worker.js', 'compatibility_date': '2025-09-01', 'workers_dev': True, 'preview_urls': False,
                    'kv_namespaces': [{'binding': 'SIPARIS', 'id': KV_ID}],
+                   'ratelimits': TE.kalkan_sinirlari(7201),  # kalkan.js: Tohum Express'ten ayrı sayaçlar
                    'services': [{'binding': 'BILGE', 'service': 'hasturk-arama'}],  # Bilge Bey (bkz. src/tohumexpress/bilge.js)
                    'durable_objects': {'bindings': [{'name': 'CANLI', 'class_name': 'Canli'}, {'name': 'GORSEL', 'class_name': 'Gorsel'}]},
                    'triggers': {'crons': ['5 6 * * *', '12 * * * *']},

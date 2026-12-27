@@ -3,6 +3,7 @@
 // Anlık oturumlar bellekte tutulur; günlük tekil ziyaretçi ve hareket sayıları DO deposunda (SQLite) saklanır.
 // Kişisel veri tutulmaz: rastgele oturum kimliği, sayfa, şehir düzeyinde konum (Cloudflare), cihaz türü.
 import { guvenliMetin } from './temizlik.js';
+import { kalkanDOIstek } from './kalkan.js'; // güvenlik sayaçları: ayrı "kalkan" örneği (idFromName('kalkan')), sipariş kilidinden bağımsız
 const AKTIF_MS = 2.5 * 60 * 1000; // son 2,5 dakikada sinyal gelen "anlık" sayılır
 const gunTR = (t = Date.now()) => new Date(t + 3 * 3600 * 1000).toISOString().slice(0, 10);
 const dk = (t = Date.now()) => Math.floor(t / 60000);
@@ -89,6 +90,7 @@ export class Canli {
   }
   async fetch(req) {
     const u = new URL(req.url);
+    if (u.pathname === '/kalkan' || u.pathname === '/kalkan/ozet') { const r = await kalkanDOIstek(this, req, u); if (r) return r; }
     await this.gunYukle();
     if (u.pathname === '/olay' && req.method === 'POST') {
       let v; try { v = await req.json(); } catch (e) { return new Response('biçim', { status: 400 }); }
@@ -246,8 +248,10 @@ const BOTLAR = [['Googlebot', /googlebot|google-inspectiontool|googleother/i], [
   ['Applebot', /applebot/i], ['DuckDuckBot', /duckduckbot/i], ['GPTBot (OpenAI)', /gptbot|chatgpt-user|oai-searchbot/i], ['ClaudeBot (Anthropic)', /claudebot|claude-user|claude-searchbot|anthropic-ai/i],
   ['PerplexityBot', /perplexitybot|perplexity-user/i], ['Facebook', /facebookexternalhit|meta-externalagent/i], ['AhrefsBot', /ahrefsbot/i], ['SemrushBot', /semrushbot/i], ['Diğer bot', /bot|crawl|spider|slurp/i]];
 export function botAdi(ua) { for (const [ad, re] of BOTLAR) if (re.test(ua || '')) return ad; return null; }
+let BK_DK = 0, BK_N = 0; // sunucu örneği başına dakikada en çok 120 bot kaydı: bot taklidi seli tek DO'yu (sipariş kilidi) yormasın
 export function botKaydet(env, ctx, ua, yol, durum) {
   const bot = botAdi(ua); if (!bot || !env.CANLI || !ctx) return;
+  const m = Math.floor(Date.now() / 60000); if (m !== BK_DK) { BK_DK = m; BK_N = 0; } if (++BK_N > 120) return;
   ctx.waitUntil(env.CANLI.get(env.CANLI.idFromName('tohumexpress')).fetch('https://canli/bot', { method: 'POST', body: JSON.stringify({ bot, yol: String(yol).slice(0, 200), durum }) }).catch(() => {}));
 }
 export async function botOzet(env, urller) {

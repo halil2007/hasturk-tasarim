@@ -46,7 +46,7 @@ export async function girisKilitli(env, eposta, ip) {
   return false;
 }
 export async function girisHatali(env, eposta, ip) {
-  for (const k of ['kilit:e:' + eposta, 'kilit:ip:' + ip]) { const n = +(await env.TAHSILAT.get(k)) || 0; await env.TAHSILAT.put(k, String(n + 1), { expirationTtl: 900 }); }
+  for (const k of ['kilit:e:' + eposta, 'kilit:ip:' + ip]) { const n = +(await env.TAHSILAT.get(k)) || 0; await env.TAHSILAT.put(k, String(n + 1), { expirationTtl: 900 }).catch(() => {}); } // selde KV yazım hatası isteği 500'e düşürmesin
 }
 export async function girisTemizle(env, eposta) { await env.TAHSILAT.delete('kilit:e:' + eposta); }
 

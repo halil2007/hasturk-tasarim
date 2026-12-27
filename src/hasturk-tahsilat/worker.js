@@ -25,6 +25,10 @@ const tutarOku = (x) => yuvarla(+String(x ?? '').replace(/\s|TL/gi, '').replace(
 // Bağlantı (link) ile tahsilata erişim: id + rastgele anahtar
 async function linkTahsilat(env, id, tok) { const t = await tahsilatOku(env, temiz(id, 20)); return t && t.link && esitMi(t.link.tok, String(tok || '')) ? t : null; }
 // Genel uçlarda kötüye kullanım sınırı (IP başına dakikada n istek)
+// Personel girişi sel koruması (yalnız bellekte, KV'ye yazmaz): IP başına dakikada 20 istek. Hatalı şifre kilidi (guvenlik.js) aynen geçerli.
+// Ödeme sayfası, kart, banka dönüşü ve sağlayıcı bildirimleri bu sınırın dışında.
+const GIRIS_SEL = new Map();
+function girisSeli(req, p) { const k = p + '|' + istemciIp(req) + '|' + Math.floor(Date.now() / 60000), n = (GIRIS_SEL.get(k) || 0) + 1; if (GIRIS_SEL.size > 20000) GIRIS_SEL.clear(); GIRIS_SEL.set(k, n); return n > 20; }
 async function hizSiniri(env, req, ad, n) { const k = 'hiz:' + ad + ':' + istemciIp(req) + ':' + Math.floor(Date.now() / 60000), s = +(await env.TAHSILAT.get(k)) || 0; if (s >= n) return true; await env.TAHSILAT.put(k, String(s + 1), { expirationTtl: 120 }); return false; }
 
 export default {
@@ -100,6 +104,7 @@ async function yonlendir(req, env, ctx) {
   // ---- Personel girişi ----
   if (p === '/giris' && m === 'GET') return girisSayfasi(false, await botSiteAnahtari(env, 'giris'));
   if (p === '/kurulum' && m === 'GET') return (await env.TAHSILAT.get('kurulum:tamam')) ? Response.redirect(u.origin + '/giris', 302) : girisSayfasi(true, await botSiteAnahtari(env, 'giris'), !!env.KURULUM_KODU);
+  if ((p === '/api/kurulum' || p === '/api/giris') && m === 'POST' && girisSeli(req, p)) return new Response(JSON.stringify({ hata: 'Çok fazla deneme. Bir dakika sonra tekrar deneyin.' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60', 'Cache-Control': 'no-store' } });
   if (p === '/api/kurulum' && m === 'POST') return kurulum(env, req);
   if (p === '/api/giris' && m === 'POST') return giris(env, req);
   if (p === '/cikis') { await oturumKapat(env, req); return new Response('', { status: 302, headers: { Location: '/giris', 'Set-Cookie': cerezYaz('', 0) } }); }
