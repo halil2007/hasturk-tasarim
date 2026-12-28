@@ -46,6 +46,7 @@ import { modaPublic, modaPanel, modaStokBildir, modaAyar, MODA_TANIM } from './m
 import { MODA_JS } from './moda-site.js';
 import { fideEsitle } from './fide-esitle.js';
 import { serinovaTakip } from './serinova-takip.js';
+import { serinovaIkas } from './serinova-ikas.js';
 import { urunbulYanit, urunbulApi, urunbulHtml, urunbulOnizleme, URUNBUL_OZEL_JS, urunbulVeriHesapla, urunbulCanliHarita, urunbulAyar, URUNBUL_TANIM } from './urunbul.js';
 import { bilgeVekil } from './bilge.js';
 import { karisimYanit } from './karisim.js';
@@ -318,7 +319,7 @@ export default {
     // Tedarikçi takipleri; günlük tedarikçi özeti açıkken (varsayılan) modüller ayrı e-posta göndermez, hepsi tek günlük e-postada (tedarik-ozet.js)
     const sus = (a) => (ozetAcik(a) ? { bildir: () => 0 } : {});
     if (ev.cron === '12 * * * *') ctx.waitUntil((env.SIPARIS ? otoAyar(env).catch(() => ({})) : Promise.resolve({})).then((a) => fideEsitle(env, BASE, sus(a))).catch(() => 0)); // fide fiyat/stok: Perlit Market ile eşitle (saatte 6 ürün, günde bir tur)
-    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.serinova_takip === false ? null : serinovaTakip(env, { ayar: a, BASE, ...sus(a) }))).catch(() => 0)); // Serinova: günlük stok/ürün takibi; stok otomatik eşitlenir (serinova_otomatik)
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.serinova_takip === false ? null : serinovaTakip(env, { ayar: a, BASE, ...sus(a), ikas: (G) => serinovaIkas(env, G, { gorselAl: async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('görsel ' + r.status); return r.arrayBuffer(); } }) }))).catch(() => 0)); // Serinova: stok, fiyat (× çarpan) ve yeni seçenekler; Tohum Express + HasTürk/Tarım Dünyası (ikas); eklenen/eksik/hata hemen e-postalanır
     // bitkim.com canlı bitki takibi kaldırıldı (kullanıcı isteği, 28 Aralık 2026): bitkim.com ürünleri tüm mağazalardan silindi; tur ve saatlik eşik kapatma çalışmaz
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => tedarikOzet(env, { ayar: a })).catch(() => 0)); // her gün bir kez (TSİ saat ayarı) tedarikçi özeti // Canlı bitki tedarikçisi: günlük fiyat/stok takibi; fiyat (×1,20) ve stok otomatik eşitlenir, rapor e-postası
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula

@@ -19,7 +19,7 @@ test('eşitlenecek stoklar: tükenen 0, gelen açılır, okunamayan sayfaya doku
   assert.equal(eslesecek({}, cok, [], true).fazla, true, 'yarısından fazlası birden kapanırsa uygulanmaz');
 });
 
-test('Serinova turu bitince stok bizde eşitlenir (ilk turda değil), fiyata dokunulmaz', async () => {
+test('Serinova turu bitince stok bizde eşitlenir (ilk turda değil), fiyat Serinova × 1,25', async () => {
   let stokA = 9, stokB = 0; const S = 'https://www.serinovashop.com';
   const f = async (u) => { const y = u.replace(S, ''); const sf = { '/xml/sitemap_product_1.xml': `<loc>${S}/urun/a</loc><loc>${S}/urun/b</loc>`, '/urun/a': sayfa('1', 'A', stokA), '/urun/b': sayfa('2', 'B', stokB) };
     return { ok: !!sf[y], status: sf[y] ? 200 : 404, text: async () => sf[y] }; };
@@ -30,7 +30,7 @@ test('Serinova turu bitince stok bizde eşitlenir (ilk turda değil), fiyata dok
   stokA = 0; stokB = 25;
   await serinovaTakip(env, { ...o, zorla: true, simdi: Date.now() + 864e5 });
   const k = JSON.parse(env.SIPARIS.m.get('katalog')), r = JSON.parse(env.SIPARIS.m.get(SR));
-  assert.equal(k['serinova-a'].stok, 0); assert.equal(k['serinova-b'].stok, 25); assert.equal(k['serinova-a'].fiyat, 150);
+  assert.equal(k['serinova-a'].stok, 0); assert.equal(k['serinova-b'].stok, 25); assert.equal(k['serinova-a'].fiyat, 124.88, '99,90 × 1,25 = 124,875 → 124,88');
   assert.equal(r.uygulanan.stok.length, 2); assert.equal(r.celiski.length, 0); assert.equal(mail.length, 2);
   stokA = 5; await serinovaTakip(env, { ...o, zorla: true, simdi: Date.now() + 2 * 864e5, ayar: { serinova_otomatik: false } });
   assert.equal(JSON.parse(env.SIPARIS.m.get('katalog'))['serinova-a'].stok, 0, 'otomatik kapalıyken değişmez');

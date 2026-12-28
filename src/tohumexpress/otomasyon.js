@@ -6,10 +6,10 @@
 import { siparisOtoIptal } from './siparis-api.js';
 import { epostaOlay } from './eposta.js';
 import { katalogOku, urunDisa } from './katalog-api.js';
-import { RAPOR as SR_RAPOR, DURUM as SR_DURUM } from './serinova-takip.js';
+import { RAPOR as SR_RAPOR, DURUM as SR_DURUM, CARPAN as SR_CARPAN, HARIC as SR_HARIC } from './serinova-takip.js';
 import { tedarikOzet, SON as SON_OZET } from './tedarik-ozet.js';
 
-const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_otomatik: true, serinova_esik: 10, tedarik_ozet: true, tedarik_ozet_saat: 9, bitkim_takip: false, bitkim_otomatik: false, bitkim_esik: 5 }; // bitkim.com takibi kapalı (28 Aralık 2026: ürünler kaldırıldı)
+const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_otomatik: true, serinova_esik: 10, serinova_carpan: SR_CARPAN, serinova_haric: SR_HARIC, tedarik_ozet: true, tedarik_ozet_saat: 9, bitkim_takip: false, bitkim_otomatik: false, bitkim_esik: 5 }; // bitkim.com takibi kapalı (28 Aralık 2026: ürünler kaldırıldı)
 export async function otoAyar(env) { return { ...VARSAYILAN, ...((await env.SIPARIS.get('oto-ayar', 'json')) || {}) }; }
 
 async function sonSiparisler(env, n) { const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c); return ad.slice(-n); }
@@ -64,6 +64,8 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
     const sayi = (k, min, max, ad) => { if (v[k] === undefined) return null; const n = parseInt(v[k], 10); if (!(n >= min && n <= max)) return ad + ` ${min}–${max} arasında olmalı.`; a[k] = n; return null; };
     const h = sayi('havale_hatirlat_saat', 1, 168, 'Hatırlatma saati') || sayi('havale_iptal_saat', 6, 336, 'İptal süresi') || sayi('dusuk_stok_esik', 0, 1000, 'Stok eşiği') || sayi('serinova_esik', 0, 100000, 'Serinova stok eşiği') || sayi('bitkim_esik', 0, 1000, 'Canlı bitki stok eşiği') || sayi('tedarik_ozet_saat', 0, 23, 'Özet saati');
     if (h) return j({ hata: h }, 422);
+    if (v.serinova_carpan !== undefined) { const c = Math.round(parseFloat(String(v.serinova_carpan).replace(',', '.')) * 10000) / 10000; if (!(c >= 1 && c <= 5)) return j({ hata: 'Serinova fiyat çarpanı 1 ile 5 arasında olmalı (ör. 1,25 = %25 üstü).' }, 422); a.serinova_carpan = c; }
+    if (v.serinova_haric !== undefined) { const L = (Array.isArray(v.serinova_haric) ? v.serinova_haric : String(v.serinova_haric).split(/[\s,;]+/)).map((x) => String(x).trim().toUpperCase()).filter(Boolean); if (L.length > 500 || L.some((x) => !/^[A-Z0-9._-]{2,60}$/.test(x))) return j({ hata: 'Hariç tutulan Serinova stok kodları yalnız harf, rakam, nokta, tire ve alt çizgi içerebilir (en çok 500).' }, 422); a.serinova_haric = [...new Set(L)]; }
     if (a.havale_iptal && a.havale_hatirlat && a.havale_hatirlat_saat >= a.havale_iptal_saat) return j({ hata: 'Hatırlatma, iptalden önce gitmeli: hatırlatma saati iptal süresinden küçük olmalı.' }, 422);
     await env.SIPARIS.put('oto-ayar', JSON.stringify(a)); return j({ data: a });
   }
