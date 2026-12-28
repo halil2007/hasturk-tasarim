@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run(['node', os.path.join(KOK, 'scripts/gunomac-pompa-bataryasi-te.mjs'), f], check=True, stderr=subprocess.DEVNULL)
     KAYIT = json.load(open(f, encoding='utf-8'))
 for s, C in KAYIT.items():
-    assert C['aktif'] is True and C['kdv'] == 20 and C['kategori'] == 'ekipman' and C['marka'] == 'Gunomac' and C['fiyat'] == 1050 and C['eski'] is None and C['stok'] == 100, s
+    assert C['aktif'] is True and C['kdv'] == 20 and C['kategori'] == 'ekipman' and C['marka'] == 'Guno' and C['fiyat'] == 1050 and C['eski'] is None and C['stok'] == 100, s
     assert len(C['metab']) <= 60 and 120 <= len(C['meta']) <= 160, s
 assert KAYIT['te']['ad'] == KAYIT['tk']['ad'] == 'Gunomac 16 Lt Pompa Bataryası 12V 8Ah'
 

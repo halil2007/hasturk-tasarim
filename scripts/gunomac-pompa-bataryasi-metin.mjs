@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Gunomac 16 Lt Pompa Bataryası 12V 8Ah: dört mağazanın metinleri (HasTürk Gübre, Tarım Dünyası, Tohum Express, Toprak Karışımları).
 // Sahibinin kararı (Aralık 2026): ürün dört sitede aynı adla satılır; fiyat Gunomac sayfasındaki güncel fiyat (1.050 TL, KDV dahil),
-// stok 100, KDV %20, marka Gunomac. Gunomac görselleri izinli.
+// stok 100, KDV %20, marka Guno (sahibinin kararı: marka alanı Guno; Gunomac markası açılmaz). Gunomac görselleri izinli.
 // Bilgiler YALNIZ kaynak sayfadan ve ürün etiketinin fotoğrafından: https://gunomac.com.tr/urun/16lt-pompa-bataryasi-12v-8ah/
 // (Aralık 2026). Ölçü, ağırlık ve şarj süresi kaynakta yok; yazılmaz. Model no GNM-B02 etiket fotoğrafından.
 // Meta kuralı: başlık ≤60 karakter (marka + ürün tipi + 12V 8Ah), açıklama 120–160 karakter; fiyat, satış dili, boy listesi yok.
@@ -12,7 +12,7 @@ import { writeFileSync } from 'node:fs';
 export const AD = 'Gunomac 16 Lt Pompa Bataryası 12V 8Ah';
 export const SLUG = 'gunomac-16-lt-pompa-bataryasi-12v-8ah';
 export const SKU = 'GNM-BAT-12V8';
-export const FIYAT = 1050, STOK = 100, KDV = 20, MARKA = 'Gunomac', GOOGLE = '7333'; // Outdoor Power Equipment Batteries
+export const FIYAT = 1050, STOK = 100, KDV = 20, MARKA = 'Guno', GOOGLE = '7333'; // Outdoor Power Equipment Batteries
 export const KAYNAK = 'https://gunomac.com.tr/urun/16lt-pompa-bataryasi-12v-8ah/';
 export const GORSEL = 'https://gunomac.com.tr/wp-content/uploads/2026/12/16lt-pompa-bataryasi-12v-8ah.jpg';
 const POMPA = 'GUNO MAC 16 Litre Akülü Sırt İlaçlama Karıştırıcılı Pompa';

@@ -3,7 +3,7 @@
 // Yöntem scripts/hg-ozel-toprak-ikas.mjs ile aynı: saveProduct (aynı adres, ad ya da SKU varsa durur) → görsel → stok → geri okuma.
 // Tek seçenekli ürün (Gunomac sayfasında varyant yok). Fiyat 1.050 TL KDV dahil, indirim yok, stok 100, etiket kdv_20.
 // Kategori: Bahçe Ekipmanları › İlaçlama Pompaları › İlaçlama Pompası Yedek Parçası (mağazadaki pompa yedek parçalarıyla aynı).
-// Marka: Gunomac (yoksa açılır). Google: 7333 Outdoor Power Equipment Batteries.
+// Marka: mağazadaki mevcut Guno markası (sahibinin kararı; Gunomac markası açılmaz, Guno yoksa durur). Google: 7333 Outdoor Power Equipment Batteries.
 // Satış kanalı: yalnız mağazanın kendi vitrini (B2B, Hepsiburada ve uygulama kanalları kapalı); geri okunup denetlenir.
 // Metin: veri/tohumexpress/gunomac-16-lt-pompa-bataryasi-12v-8ah/metin.json (scripts/gunomac-pompa-bataryasi-metin.mjs üretir).
 //   node scripts/gunomac-pompa-bataryasi-ikas.mjs <hg|td> [--uygula]
@@ -37,10 +37,10 @@ const kdv = (await gql('{ listProductTag { id name } }')).listProductTag.find((t
 if (!kdv) throw new Error('kdv_20 etiketi yok');
 const kanal = (await gql('{ listSalesChannel { id name type } }')).listSalesChannel.find((k) => k.id === S.kanal && k.type === 'STOREFRONT');
 if (!kanal) throw new Error('vitrin kanalı bulunamadı');
-let marka = (await gql('{ listProductBrand { id name } }')).listProductBrand.find((b) => norm(b.name) === 'gunomac');
+let marka = (await gql('{ listProductBrand { id name } }')).listProductBrand.find((b) => norm(b.name) === 'guno');
 console.log(site, S.store, '| kategori:', kat.name, '| kanal:', kanal.name, '| marka:', marka ? marka.id : '(açılacak)', '|', D.fiyat, 'TL | stok', D.stok, '|', M.metab);
 if (!UYGULA) process.exit(0);
-if (!marka) { marka = (await gql('mutation($input: ProductBrandInput!) { saveProductBrand(input: $input) { id name } }', { input: { name: 'Gunomac', salesChannelIds: [kanal.id] } })).saveProductBrand; console.log('marka açıldı:', marka.id); }
+if (!marka) throw new Error('Guno markası bulunamadı');
 const inp = {
   name: D.ad, type: 'PHYSICAL', description: M.aciklama, metaData: { slug: D.slug, pageTitle: M.metab, description: M.meta },
   categoryIds: [kat.id], brandId: marka.id, tagIds: [kdv.id], googleTaxonomyId: D.google,

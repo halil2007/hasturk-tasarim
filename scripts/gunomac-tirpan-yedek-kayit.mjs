@@ -2,7 +2,7 @@
 // Gunomac Akülü Tırpan yedek parçaları: Tohum Express (te) ve Toprak Karışımları (tk) katalog kayıtları.
 // Yöntem tohumexpress-urun-ekle-serinova.mjs ile aynı: panelin "Yeni ürün" isteği (POST /api/v1/products → katalog-api.js urunApi)
 // bellekteki bir KV üzerinde çalıştırılır. Kategori ekipman › Bahçe El Aletleri (İlaçlama dışındaki ekipmanlar bu başlıkta;
-// tohumexpress-ekipman-ekle.py kuralı, Serinova yedek tekerleğiyle aynı). Marka Gunomac, KDV %20, stok 100, indirim yok.
+// tohumexpress-ekipman-ekle.py kuralı, Serinova yedek tekerleğiyle aynı). Marka Guno, KDV %20, stok 100, indirim yok.
 // Kimlikler adresten türetilir (UUIDv5); te ve tk kaydı aynı kimliği taşır, yalnız metinler farklıdır.
 //   node scripts/gunomac-tirpan-yedek-kayit.mjs <çıktı.json>
 import { urunApi } from '../src/tohumexpress/katalog-api.js';
@@ -22,7 +22,7 @@ const { urunler: U } = JSON.parse(readFileSync(new URL('../veri/tohumexpress/gun
 async function kayit(slug, u, site) {
   const K = {}, M = u[site];
   const GOVDE = {
-    name: u.ad, slug, brand: 'Gunomac', active: true, tax_rate: 20, category: 'ekipman', subcategories: ['Bahçe El Aletleri'],
+    name: u.ad, slug, brand: 'Guno', active: true, tax_rate: 20, category: 'ekipman', subcategories: ['Bahçe El Aletleri'],
     description: M.aciklama, meta_title: M.metab, meta_description: M.meta,
     images: u.gorsel.map((g) => 'https://tohumexpress.com/g/' + KLASOR + g + '/image_1080.webp'),
     price: u.fiyat, list_price: null, quantity: 100, sku: u.sku, barcode: '',

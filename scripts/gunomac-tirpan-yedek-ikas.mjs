@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Gunomac Akülü Tırpan yedek parçaları: HasTürk Gübre (hg) ve Tarım Dünyası (td) ikas mağazalarına YENİ ürün (sahibinin isteği, Aralık 2026).
 // Yöntem hg-ozel-toprak-ikas.mjs ile aynı: saveProduct (aynı adres, ad ya da SKU varsa durur) → görseller → stok → geri okuma ve denetim.
-// Tek seçenekli ürün. Kategori Bahçe Ekipmanları › Bahçe El Aletleri (Serinova yedek tekerleğiyle aynı yer); etiket kdv_20; marka Gunomac
-// (mağazada yoksa açılır; sahibinin kararı). Google kategorisi: adaptör 4564 (Elektrikli Bahçe Ekipman Aksesuarları), batarya 7333
+// Tek seçenekli ürün. Kategori Bahçe Ekipmanları › Bahçe El Aletleri (Serinova yedek tekerleğiyle aynı yer); etiket kdv_20; marka Guno
+// (mağazadaki mevcut Guno markası; sahibinin kararı, yoksa durur). Google kategorisi: adaptör 4564 (Elektrikli Bahçe Ekipman Aksesuarları), batarya 7333
 // (Dış Mekan Elektrikli Ekipman Bataryaları). Fiyat Gunomac sayfasındaki güncel fiyat (KDV dahil), indirim yok; stok 100.
 // Satış kanalı: yalnız mağazanın kendi vitrini; B2B, Hepsiburada ve uygulama kanalları kapalı.
 //   node scripts/gunomac-tirpan-yedek-ikas.mjs <hg|td> <adres> [--uygula]
@@ -40,11 +40,11 @@ const etiket = (await gql('{ listProductTag { id name } }')).listProductTag.find
 if (!etiket) throw new Error('kdv_20 etiketi yok');
 const kanal = (await gql('{ listSalesChannel { id name type } }')).listSalesChannel.find((k) => k.id === S.kanal && k.type === 'STOREFRONT');
 if (!kanal) throw new Error('vitrin kanalı bulunamadı');
-let marka = (await gql('{ listProductBrand { id name } }')).listProductBrand.filter((b) => b.name === 'Gunomac');
-if (marka.length > 1) throw new Error('birden fazla Gunomac markası: ' + JSON.stringify(marka));
-console.log(site, S.store, '|', D.ad, '|', D.sku, '|', D.fiyat, 'TL | kategori', kat.id, '| etiket', etiket.id, '| marka', marka[0] ? marka[0].id : 'YOK (açılacak)', '| kanal', kanal.name, '| google', D.google, '|', M.metab);
+let marka = (await gql('{ listProductBrand { id name } }')).listProductBrand.filter((b) => b.name === 'Guno');
+if (marka.length > 1) throw new Error('birden fazla Guno markası: ' + JSON.stringify(marka));
+console.log(site, S.store, '|', D.ad, '|', D.sku, '|', D.fiyat, 'TL | kategori', kat.id, '| etiket', etiket.id, '| marka', marka[0] ? marka[0].id : 'YOK', '| kanal', kanal.name, '| google', D.google, '|', M.metab);
 if (!UYGULA) process.exit(0);
-if (!marka.length) marka = [(await gql('mutation($input: ProductBrandInput!) { saveProductBrand(input: $input) { id name } }', { input: { name: 'Gunomac' } })).saveProductBrand], console.log('marka açıldı:', marka[0].id);
+if (!marka.length) throw new Error('Guno markası bulunamadı');
 const BRAND = marka[0].id;
 const inp = {
   name: D.ad, type: 'PHYSICAL', description: M.aciklama, metaData: { slug, pageTitle: M.metab, description: M.meta },

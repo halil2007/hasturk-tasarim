@@ -3,7 +3,7 @@
 # Adımlar hg-ozel-toprak-kv.py ile aynı: kilit → katalog yedeği (katalog-yedek-gunomac-akulu-tirpan-oncesi) → adres/ad/SKU denetimi
 # → tek kayıt eklenir, diğer kayıtların değişmediği denetlenir → urunbul-canli silinir → geri okuma.
 # Kayıt ekipman ürünlerinin biçiminde (tohumexpress-ekipman-ekle.py): urun_id/id = HasTürk ikas ürün/varyant kimliği (entegrasyon eşleşmesi),
-# kategori ekipman › Bahçe El Aletleri / Budama, Çim, Çit Makasları ve Testereleri, marka Gunomac, KDV 20, Google kategorisi 1223,
+# kategori ekipman › Bahçe El Aletleri / Budama, Çim, Çit Makasları ve Testereleri, marka Guno, KDV 20, Google kategorisi 1223,
 # 6.500 TL (indirimsiz), stok 100. Metin: veri/tohumexpress/gunomac-akulu-tirpan/metin.json (te / tk).
 #   python3 scripts/gunomac-tirpan-kv.py <te|tk> [--kv]
 import json, os, sys, tempfile, time, urllib.error, urllib.parse, urllib.request

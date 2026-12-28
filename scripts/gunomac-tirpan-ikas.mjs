@@ -2,7 +2,7 @@
 // Gunomac Akülü Tırpan: HasTürk Gübre (hg) ve Tarım Dünyası (td) ikas mağazalarına YENİ ürün (sahibinin onayıyla, Aralık 2026).
 // Yöntem hg-ozel-toprak-ikas.mjs ile aynı: yalnız saveProduct (yeni kayıt; aynı adres, ad ya da SKU varsa durur), görsel yükleme
 // ve bu ürünün stoğu; başka ürüne dokunmaz. Seçeneksiz tek ürün: 6.500 TL (KDV dahil, indirimsiz), stok 100, SKU GNM-TRP-21V.
-// Marka Gunomac (yoksa marka kaydı açılır; mağazadaki Gunomac pompaları "Guno" markasında, ona dokunulmaz), KDV etiketi kdv_20,
+// Marka: mağazadaki mevcut Guno markası (sahibinin kararı; pompalarla aynı marka, Guno yoksa durur), KDV etiketi kdv_20,
 // kategori Bahçe Ekipmanları › Budama, Çim, Çit Makasları ve Testereleri, Google kategorisi 1223 (Outdoor Power Equipment › Weed/String Trimmers).
 // Satış kanalı yalnız mağazanın kendi vitrini (HasTürk hasturkgubre, TD hasturktarimdunyasi); yazımdan sonra her şey geri okunur.
 // Metin: veri/tohumexpress/gunomac-akulu-tirpan/metin.json (hg / td). Görseller: gunomac-tirpan-gorsel.py --ikas <klasör> çıktısı (0.jpg … 5.jpg).
@@ -44,7 +44,7 @@ if (!kanal) throw new Error('vitrin kanalı bulunamadı');
 let marka = (await gql('{ listProductBrand { id name } }')).listProductBrand.find((b) => norm(b.name) === norm(D.marka));
 console.log(site, S.store, '| kategori:', KAT.join(' › '), '| marka:', marka ? marka.id : '(açılacak) ' + D.marka, '| kanal:', kanal.name, '|', M.metab);
 if (!UYGULA) process.exit(0);
-if (!marka) { marka = (await gql('mutation($input: ProductBrandInput!) { saveProductBrand(input: $input) { id name } }', { input: { name: D.marka } })).saveProductBrand; console.log('marka açıldı:', marka.id); }
+if (!marka) throw new Error('Guno markası bulunamadı');
 const inp = {
   name: D.ad, type: 'PHYSICAL', description: M.aciklama, metaData: { slug: D.slug, pageTitle: M.metab, description: M.meta },
   categoryIds: [alt.id], brandId: marka.id, tagIds: [tag.id], googleTaxonomyId: D.google,

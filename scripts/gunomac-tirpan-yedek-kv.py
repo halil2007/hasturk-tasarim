@@ -33,7 +33,7 @@ def al(k):
 def norm(t):
     t = unicodedata.normalize('NFKD', (t or '').replace('ı', 'i').replace('İ', 'i')).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', ' ', t).strip()
-assert C['aktif'] is True and C['kdv'] == 20 and C['marka'] == 'Gunomac' and C['kategori'] == 'ekipman' and C['alt'] == ['Bahçe El Aletleri']
+assert C['aktif'] is True and C['kdv'] == 20 and C['marka'] == 'Guno' and C['kategori'] == 'ekipman' and C['alt'] == ['Bahçe El Aletleri']
 assert C['stok'] == 100 and C['eski'] is None and C['fiyat'] in (400, 950) and len(C['metab']) <= 60 and 120 <= len(C['meta']) <= 160
 print('%s: %s | %s | %s TL | stok %s | %s' % (site, SLUG, C['ad'], C['fiyat'], C['stok'], C['metab']))
 if '--kv' not in sys.argv: sys.exit(0)
