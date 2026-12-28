@@ -1,75 +1,77 @@
 # Bilge Bey haftalık rapor
 
-Son 7 gün (2026-12-14 – bugün). Her pazartesi otomatik güncellenir; müşteri soru metinleri burada yoktur (şifreli inceleme sayfasında).
+Son 7 gün (2026-12-21 – bugün). Her pazartesi otomatik güncellenir; müşteri soru metinleri burada yoktur (şifreli inceleme sayfasında).
 
 | | |
 |---|---|
-| Sorulan soru | **119** |
-| Hazır cevaptan (ücretsiz, anında) | 67 (%56) |
-| Claude'dan | 47 |
-| Cevaplanamayan / yönlendirilen | 22 |
-| Tahmini Claude maliyeti | $1.048 |
-| Bilge Bey önerisinden sepete eklenen ürün | **5** |
-| "İşime yaradı" evet / hayır | 4 / 4 |
+| Sorulan soru | **131** |
+| Hazır cevaptan (ücretsiz, anında) | 69 (%53) |
+| Claude'dan | 56 |
+| Cevaplanamayan / yönlendirilen | 20 |
+| Tahmini Claude maliyeti | $1.36 |
+| Bilge Bey önerisinden sepete eklenen ürün | **7** |
+| "İşime yaradı" evet / hayır | 6 / 4 |
 
 ## Bilge Bey önerisinden en çok sepete eklenenler
 
-- HG Kaktüs ve Sukulent Toprağı: 1
-- İlposan 16 lt Akülü/Şarjlı Sırt Pulverizatörü İlaçlama Pompası: 1
-- HG Gül Toprağı – Güllere Özel Toprak Karışımı: 1
+- Arzuman Tatlı Kıl Biber Tohumu 10 Gr: 2
+- Fide Toprağı: 1
 - HasTürk Solucan Gübresi: 1
-- Guno 16 Lt Akülü Sırt Ilaçlama Pompası: 1
+- Florist Mantar Önleyici Bitki Spreyi: 1
+- Çiçek Toprağı Bakım Seti: 1
 
 ## En çok cevaplanan konular (hazır cevap)
 
-- ödeme seçenekleri neler: 7
-- siparişler ne zaman kargoya verilir: 5
-- (eski kayıt): 3
+- siparişler ne zaman kargoya verilir: 3
+- fide için hangi toprak: 3
+- sardunya için hangi toprak: 3
 - (eski kayıt): 2
 - (eski kayıt): 2
-- çim gübresi nasıl kullanılır: 2
-- aralık ayında ne ekilir: 2
-- chamaedorea için hangi toprak: 2
-- nilüfer için hangi toprak: 2
-- monstera için hangi toprak: 2
+- (eski kayıt): 2
+- (eski kayıt): 2
+- yapraklar sararıyor: 2
+- (eski kayıt): 1
+- (eski kayıt): 1
 
 ## Haftalık denetim (yapay zekâ değerlendirmesi)
 
-İncelenen cevap: **94** · doğru 57 · eksik 27 · yanlış 2 · alakasız 8
+İncelenen cevap: **93** · doğru 61 · eksik 15 · yanlış 10 · alakasız 7
 
 Yanlış / alakasız bulunan hazır cevaplar o sorulara artık verilmiyor; önerilen düzeltmeler şifreli inceleme sayfasında (Denetim sekmesi) onay bekliyor.
 
 Sorun çıkan konular:
 
-- ödeme: taksit: 3
-- toprak karışımı: salon çiçeği: 2
-- kargo süresi: 2
-- ekim takvimi: aralık: 2
-- ürün özelliği: pulverizatör: 1
-- ürün seçimi: besin: 1
-- ürün kullanımı: pulverizatör: 1
-- ürün fiyatı: kokopit: 1
-- çelik köklendirme: 1
-- yanlış sipariş: 1
-- viyol toprak miktarı: 1
-- toprak seçimi: salon bitkisi: 1
+- çimlendirme toprağı: 4
+- ürün içeriği: oran: 2
+- kargo ücreti: 2
+- ürün özelliği: taban: 1
+- ürün kullanımı: saksı: 1
+- ürün kullanımı: perlit: 1
+- ürün kullanımı: biochar: 1
+- ürün karşılaştırma: fide toprağı: 1
+- ürün bulunurluğu: sitrik asit: 1
+- zeytin dikim toprağı: 1
+- torf seçimi: leylandi: 1
+- toprak önerisi: sukulent: 1
 
 ## Konu dağılımı
 
-- diger: 30
-- Kargo/indirim: 12
-- Toprak: 8
-- Ürün kullanımı: 6
-- genel: 2
-- Ayın ekimi: 2
+- diger: 24
+- Toprak: 10
+- Ürün kullanımı: 8
+- Bitki sorunu: 6
+- Kargo/indirim: 4
+- Genel gübre: 3
 - bakim: 1
-- Bitki sorunu: 1
-- Gübre miktarı: 1
+- blog: 1
+- Pompa: 1
+- Ayın ekimi: 1
 
 ## Haftalar
 
 | Hafta başı | Soru | Hazır | Claude | Maliyet | Sepete eklenen | Evet/Hayır |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | 131 | 69 | 56 | $1.36 | 7 | 6/4 |
 | 2026-12-14 | 119 | 67 | 47 | $1.048 | 5 | 4/4 |
 | 2026-12-08 | 166 | 109 | 54 | $1.193 | 2 | 5/6 |
 | 2026-11-30 | 79 | 40 | 37 | $1.05 | 3 | 3/4 |
