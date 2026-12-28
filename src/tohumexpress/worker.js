@@ -55,6 +55,7 @@ import { UYG2_JS } from './uygulama-ek-site.js';
 import { magazaApi, magazaAyar, magazaUygula } from './magaza.js';
 import { otomasyonApi, havaleKontrol, dusukStokKontrol, otoAyar } from './otomasyon.js';
 import { ikasEsitleApi, ikasEsitleZamanla } from './ikas-esitle.js';
+import { ikasKatGorunurZamanla } from './ikas-kat-gorunur.js'; // HasTürk / Tarım Dünyası: boş kategori gizli, ürün gelince yeniden görünür (günde bir)
 import { fideIkasApi, fideIkasZamanla } from './fide-ikas.js';
 import { bahcekulesiApi, bahcekulesiZamanla } from './bahcekulesi-esitle.js'; // Bahçe Kulesi ürünleri: bahcekulesi.com ile 3 sitede günlük eşitleme
 import { kalkanSar, kalkanApi, uyariHtml } from './kalkan.js'; // saldırı/bot seli koruması, sayfa kenar önbelleği, Saldırı modu (Ayarlar › Güvenlik)
@@ -87,6 +88,7 @@ import { Gorsel, gorselVer, gorselYukleApi } from './gorsel.js';
 import { tasimaDisa } from './tasima.js';
 import { urunSayfasi, kategoriSayfasi, ogGenel, KAT_AD } from './seo-sunucu.js';
 import { ALT3, ALT3_UST, ALT3_METIN } from './alt3.js';
+import { katGorunurluk, ustAdres, gizliBaglantilariCikar, haritaSuz, urunbulSuz } from './kat-gorunur.js'; // boş kategoriler müşteriden gizli (hesaplanır; ürün gelince kendiliğinden görünür)
 import { KAT_YOL_ACIK, KAT_SLUG, ARA_YOL, altKaydet, altlariKaydet, ucuncuKaydet, markaKaydet, katalogKaydet, altAdlari, katYolu, eskiHedef, yolCoz, adresCevir, sorguKalan, katIstemciJs, katSablonYol } from './kat-yol.js'; // temiz kategori adresleri
 const ALT_BANNER = { 'gubre|Bitki Besinleri': { y: 'bitki-besinleri', w: 1950, h: 609, alt: 'Bitki Besinleri: kaktüs ve sukulent, çiçekli bitki, orkide ve tüm bitkiler için Florist konsantre sıvı bitki besinleri' } };
 const KAT_BANNER = { sebze: 'Sebze Tohumları: Arzuman ve Altınvadi domates, fasulye ve hıyar tohumu paketleri', fide: 'Fideler: viyollerde lahana, marul, pak choi ve kırmızı lahana fideleri', ata: 'Ata Tohumları: Topak ve Yamula patlıcan, Ayaş domatesi ve Şahnalı biber ata tohumu paketleri', cim: 'Çim ve Yonca: DSV Lippa çim tohumları ile Gold Valley süs yoncası ve fare kulağı', cicek: 'Çiçek Tohumları: hercai menekşe, portakal nergisi, lavanta ve karagöz tohumları', yatak: 'Bahçe Yatakları ve Kuleleri: galvaniz yükseltilmiş yataklar ve katlı bahçe kuleleri', gubre: 'Gübreler: HasTürk sıvı ve katı solucan gübresi, Hümix sıvı hümik asit ve leonardit', aroma: 'Aromatik ve Yeşillik: Arzuman dereotu, maydanoz, roka ve nane tohumları', saksi: 'Saksılar: farklı renk ve biçimlerde iç ve dış mekân saksıları', toprak: 'Topraklar: sebze yetiştirme toprağı, limon ağacı toprağı, perlit, asidik torf ve cocopeat', hasere: 'Halk Sağlığı Ürünleri: Chrysamed İnsektisit Max, Unicid C-10, Envira Effect ve Repellent D30' }; // kategori bannerları: /g/banner/<slug>/(900|1774).webp
@@ -206,6 +208,8 @@ async function katHazirla(env, K) { // bilinen alt kategoriler (yayın betiği K
   }
   try { katalogKaydet(K || (await katalogOku(env))); } catch (e) {}
 }
+// Boş kategoriler (kat-gorunur.js): satışta ürünü olmayan kategori menüde, listelerde, Ürün Bul'da ve site haritasında görünmez; adresi üst kategoriye 302
+async function katGizli(env, K) { try { if (!env || !env.SIPARIS || !(await katAcikMi(env))) return null; if (!K || typeof K !== 'object' || !Object.keys(K).length) K = await katalogOku(env); await katHazirla(env, K); return katGorunurluk({ BASE, K, ubStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], ALT3, ALT3_UST, adlar: typeof KAT_ALTLAR === 'undefined' ? {} : KAT_ALTLAR, onbellek: true }); } catch (e) { return null; } }
 const yonHedef = (y, search) => { if (!search || /^https:\/\//.test(y)) return y; const i = y.indexOf('#'), a = i < 0 ? y : y.slice(0, i), b = i < 0 ? '' : y.slice(i); return a + (a.includes('?') ? '&' : '?') + search.slice(1) + b; }; // 301'de sorgu parametreleri (gclid, utm_* …) korunur
 
 // Canlı fiyat/stok verisi (window.CANLI, ~500 KB) her sayfaya gömülmek yerine içerik özetli adresten verilir: veri değişmedikçe
@@ -227,7 +231,7 @@ async function siteHaritasiUrller(env) {
   const bh = await blogSiteHaritasi(env);
   const alt = typeof ALT_METIN === 'undefined' ? [] : Object.keys(ALT_METIN).filter((k) => k.split('|')[1]).map((k) => `${A}/kategori?k=${k.split('|')[0]}&alt=${encodeURIComponent(k.split('|')[1]).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`);
   let L = [A + '/', ...kat.map((k) => `${A}/kategori?k=${k}`), ...alt, ...Object.keys(ALT3).map((a) => `${A}/kategori?k=toprak&alt2=${encodeURIComponent(a).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`), ...[...URUNLER].filter((u) => !pasif.has(u)).concat(yeni).map((u) => `${A}/${u}`), ...KURUM.map((k) => A + '/' + k), A + '/blog', ...Object.keys(F).filter((k) => k.startsWith('/tohumexpress-blog-') && k !== '/tohumexpress-blog-sablon.html' && !bh.gizli.includes(k.slice(19, -5))).map((k) => A + '/blog/' + k.slice(19, -5)), ...bh.ek];
-  if (await katAcikMi(env)) { await katHazirla(env, K); L = [...new Set(L.map(adresCevir))]; } // temiz kategori adresleri
+  if (await katAcikMi(env)) { await katHazirla(env, K); L = [...new Set(L.map(adresCevir))]; const G = await katGizli(env, K); if (G) L = haritaSuz(L, G); } // temiz kategori adresleri; boş kategoriler çıkar
   return L;
 }
 async function siteHaritasi(env) {
@@ -321,6 +325,7 @@ export default {
     if (ev.cron === '12 * * * *') ctx.waitUntil((env.SIPARIS ? otoAyar(env).catch(() => ({})) : Promise.resolve({})).then((a) => fideEsitle(env, BASE, sus(a))).catch(() => 0)); // fide fiyat/stok: Perlit Market ile eşitle (saatte 6 ürün, günde bir tur)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => (a.serinova_takip === false ? null : serinovaTakip(env, { ayar: a, BASE, ...sus(a), ikas: (G) => serinovaIkas(env, G, { gorselAl: async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('görsel ' + r.status); return r.arrayBuffer(); } }) }))).catch(() => 0)); // Serinova: stok, fiyat (× çarpan) ve yeni seçenekler; Tohum Express + HasTürk/Tarım Dünyası (ikas); eklenen/eksik/hata hemen e-postalanır
     // bitkim.com canlı bitki takibi kaldırıldı (kullanıcı isteği, 28 Aralık 2026): bitkim.com ürünleri tüm mağazalardan silindi; tur ve saatlik eşik kapatma çalışmaz
+    if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(ikasKatGorunurZamanla(env).catch(() => 0)); // ikas: boş kategoriler gizlenir, satışta ürünü olan gizli kategori yeniden görünür (her mağaza günde bir)
     if (ev.cron === '12 * * * *' && env.SIPARIS) ctx.waitUntil(otoAyar(env).then((a) => tedarikOzet(env, { ayar: a })).catch(() => 0)); // her gün bir kez (TSİ saat ayarı) tedarikçi özeti // Canlı bitki tedarikçisi: günlük fiyat/stok takibi; fiyat (×1,20) ve stok otomatik eşitlenir, rapor e-postası
     if (ev.cron === '12 * * * *') ctx.waitUntil(baskiHatirlat(env).catch(() => 0)); // Baskı: dosya bekleyen siparişlere hatırlatma // Kur endeksli fiyat: ayara göre TCMB'den çek ve uygula
     if (!BASE.parca) BASE.parca = URUN_PARCA;
@@ -554,6 +559,7 @@ async function isle(req, env, ctx) {
         if (c && c.yonlen) return Response.redirect(url.origin + c.yonlen + url.search, 301);
         if (c && c.kanon !== url.pathname) return Response.redirect(url.origin + c.kanon + url.search, 301); // büyük harf, sondaki eğik çizgi
         if (c && c.ara && !(url.searchParams.get('q') || '').trim()) { const r = sorguKalan(url.search, ['q', 'k', 'alt', 'alt2', 'm']); return Response.redirect(url.origin + '/' + KAT_SLUG.toprak + (r ? '?' + r : ''), 301); }
+        if (c && c.k) { const G = await katGizli(env); if (G && G.bosMu(c.k, c.alt2 ? ALT3_UST : c.alt, c.alt2)) return new Response(null, { status: 302, headers: { Location: url.origin + ustAdres(G, c.k, c.alt2 ? ALT3_UST : c.alt, c.alt2) + url.search, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); } // boş kategori: üst kategoriye (ürün gelince sayfa yeniden açılır)
         if (c) {
           for (const x of ['k', 'alt', 'alt2', 'm', ...(c.ara ? [] : ['q'])]) url.searchParams.delete(x);
           const Q = c.k ? { k: c.k, ...(c.alt ? { alt: c.alt } : {}), ...(c.alt2 ? { alt2: c.alt2 } : {}) } : c.m ? { m: c.m } : {};
@@ -571,7 +577,7 @@ async function isle(req, env, ctx) {
       if (by && F['/~petshop/tohumexpress-blog-sablon.html'] && bns === 'petshop') psYazi = by; // Pet Shop teması: kendi yazı şablonu (aşağıda, tema katmanlarıyla)
       else if (by && F['/~giyim/tohumexpress-blog-sablon.html'] && bns === 'giyim') { psYazi = by; gyYazi = true; } // Giyim teması: stil rehberi yazı şablonu
       else if (by && F['/~market/tohumexpress-blog-sablon.html'] && (await havuzSec(env, url, '/tohumexpress-blog-sablon.html', F, { oturum: () => oturumVar(req, env) })).ns === 'market') mkYazi = by; // Market teması: tarif şablonu
-      else if (by && F['/tohumexpress-blog-sablon.html']) return new Response(await katCevir(env, url, blogSayfa(F['/tohumexpress-blog-sablon.html'][2], by), true), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
+      else if (by && F['/tohumexpress-blog-sablon.html']) return new Response(await (async () => { const t = await katCevir(env, url, blogSayfa(F['/tohumexpress-blog-sablon.html'][2], by), true), G = await katGizli(env); return G ? gizliBaglantilariCikar(t, G) : t; })(), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' } });
       p = psYazi || mkYazi ? '/tohumexpress-blog-sablon.html' : '/tohumexpress-blog-' + bs + '.html';
     }
     if (p === '/') p = '/tohumexpress-ana-sayfa.html';
@@ -596,7 +602,7 @@ async function isle(req, env, ctx) {
       if (oh && Date.now() - oh.t < 120000) return new Response(oh.s, { headers: oh.h });
       const ck = new Request('https://tohumexpress.com/__ub' + p + url.search);
       try { const cr = await caches.default.match(ck); if (cr) { const cs = await cr.text(), chh = Object.fromEntries(cr.headers); UB_HIZ.set(ok, { t: Date.now(), s: cs, h: chh }); return new Response(cs, { headers: chh }); } } catch (e) {}
-      const ur0 = await (async () => { let CM = null; const UBs = F['/urunbul/products.json'] && F['/urunbul/products.json'][2]; if (UBs && env.SIPARIS) { try { CM = await urunbulCanliHarita(env, UBs, () => katalogOku(env), (sl, K) => urunDisa(sl, BASE, K)); } catch (e) {} } const ur = await urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], canli: CM ? (sl) => CM[sl] || null : null }); return (await katAcikMi(env, url)) ? new Response(await katCevir(env, url, await ur.text()), ur) : ur; })();
+      const ur0 = await (async () => { let CM = null; const UBs = F['/urunbul/products.json'] && F['/urunbul/products.json'][2]; if (UBs && env.SIPARIS) { try { CM = await urunbulCanliHarita(env, UBs, () => katalogOku(env), (sl, K) => urunDisa(sl, BASE, K)); } catch (e) {} } const ur = await urunbulYanit(env, p, f[2], h, { urunlerStr: F['/urunbul/products.json'] && F['/urunbul/products.json'][2], canli: CM ? (sl) => CM[sl] || null : null }); if (!(await katAcikMi(env, url))) return ur; const G = await katGizli(env), us0 = await katCevir(env, url, await ur.text()); return new Response(G ? urunbulSuz(us0, G) : us0, ur); })(); // boş kategoriler Ürün Bul menüsünde de yok
       if (!ur0.ok) return ur0;
       const us = await ur0.text(), uh = Object.fromEntries(ur0.headers);
       if (UB_HIZ.size > 10) UB_HIZ.clear(); UB_HIZ.set(ok, { t: Date.now(), s: us, h: uh });
@@ -661,7 +667,7 @@ async function isle(req, env, ctx) {
         govde = govde.replace('</body>', '<script>(function(){var T=' + JSON.stringify(baslikEk(KAT_SEO[kk][0])).replace(/</g, '\\u003c') + ',u=function(){document.title=T};if(document.readyState!=="loading")setTimeout(u,0);else addEventListener("DOMContentLoaded",function(){setTimeout(u,0)});})();</script>\n</body>');
       }
       if (kk && !mq) { // "Alt kategori" filtre kutusu: işaretlenince alt kategorinin kendi sayfasına gider (kendi başlığı, açıklaması ve metni olan sayfa); kaldırılınca ana kategoriye döner
-        const ay = {}; for (const a of altAdlari(kk)) { const y = katYolu(kk, a); if (y && y !== '/' + KAT_SLUG[kk]) ay[a] = y; }
+        const G = await katGizli(env, K), ay = {}; for (const a of altAdlari(kk)) { const y = katYolu(kk, a); if (y && y !== '/' + KAT_SLUG[kk] && !(G && G.bosMu(kk, a))) ay[a] = y; }
         if (Object.keys(ay).length) govde = govde.replace('</body>', '<script>(function(){var Y=' + JSON.stringify(ay).replace(/</g, '\\u003c') + ',ANA=' + JSON.stringify('/' + KAT_SLUG[kk]) + ',CUR=' + JSON.stringify(am ? altAd : '').replace(/</g, '\\u003c') + ';document.addEventListener("change",function(e){var t=e.target;if(!t||!t.matches||!t.matches("input[data-k=alt],input[data-gk=alt]"))return;var v=t.value,h=t.checked?Y[v]:(v===CUR?ANA:null);if(!h||h===location.pathname)return;e.stopImmediatePropagation();location.href=h},true);})();</script>\n</body>');
       }
       if (am) { // alt kategori sayfası: başlık, açıklama, H1 ve giriş sunucuda
@@ -762,6 +768,7 @@ async function isle(req, env, ctx) {
     }
     if (/html/.test(f[0]) && KAT_YOL_ACIK && !(TS && TS.ns) && !/panel|eposta-/.test(p)) { // temiz kategori adresleri: sayfadaki eski bağlantılar, kategori sayfasının yolu
       govde = await katCevir(env, url, govde, true, K);
+      const G = await katGizli(env, K); if (G) govde = gizliBaglantilariCikar(govde, G); // boş kategori bağlantıları (menü, kutular, sayfa içi)
     }
     return new Response(govde, { headers: { ...h, 'Content-Type': f[0] } });
   }
