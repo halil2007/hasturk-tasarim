@@ -40,7 +40,7 @@ test('karşılaştırma: kapanan, açılan, yeni, değişen, eşik, çelişki', 
   const k = karsilastir(once, simdi, biz, 10, ['/urun/a', '/urun/c', '/urun/d'], ['/urun/a', '/urun/c', '/urun/yeni'], true);
   assert.deepEqual(k.kapanan.map((x) => x.sku).sort(), ['A', 'D']);
   assert.deepEqual(k.acilan.map((x) => x.sku), ['B']);
-  assert.deepEqual(k.yeni.map((x) => x.sku || x.ad), ['F', 'yeni']);
+  assert.deepEqual(k.yeni.map((x) => x.sku || x.ad), ['F']); // yeni sayfa ayrıca yazılmaz; satılabilir sayfanın stok kodu zaten yeni
   assert.deepEqual(k.degisen.map((x) => x.sku).sort(), ['C', 'E']);
   assert.deepEqual(k.esikAlti.map((x) => [x.sku, x.yeniDustu]), [['F', false], ['B', false], ['E', true]]);
   assert.deepEqual(k.celiski.map((x) => x.sku).sort(), ['A', 'B']);

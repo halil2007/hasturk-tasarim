@@ -99,7 +99,7 @@ export function karsilastir(once, simdi, biz, esik, oncekiYollar, yollar, guvenl
       else if (o.stok !== x.stok) degisen.push({ sku: s, ad: ad(s), d: `${o.stok} → ${x.stok} adet (${x.stok - o.stok > 0 ? '+' : ''}${x.stok - o.stok})` });
     }
     if (guvenli) for (const [s, o] of Object.entries(once)) if (!simdi[s]) kapanan.push({ sku: s, ad: ad(s), d: 'Serinova\'dan kaldırıldı' });
-    const oy = new Set(oncekiYollar || []); for (const y of yollar || []) if (oy.size && !oy.has(y)) yeni.push({ sku: '', ad: y.replace(/^\/urun\//, ''), d: 'Yeni ürün sayfası · ' + SITE + y });
+    // Yeni sayfa ayrıca yazılmaz: satılabilir her yeni sayfa yukarıda yeni stok kodu olarak çıkar (seçenek grubu olan üst sayfalar satılmaz)
   }
   for (const [s, x] of Object.entries(simdi)) if (x.stok > 0 && x.stok <= esik) esikAlti.push({ sku: s, ad: ad(s), stok: x.stok, d: `${x.stok} adet${(once[s] && once[s].stok > esik) ? ' · bugün eşiğin altına indi' : ''}`, yeniDustu: !!(once[s] && once[s].stok > esik) });
   esikAlti.sort((a, b) => a.stok - b.stok);
@@ -266,7 +266,7 @@ export async function serinovaTakip(env, opt = {}) {
 
 async function turBitti(env, D, simdi, opt) {
   const a = { ...(opt.ayar || {}) }, esik = Math.max(0, +(a.serinova_esik ?? 10) || 0), carpan = ayarCarpan(a), haric = ayarHaric(a);
-  for (const s of Object.keys(D.gorulen)) if (haric.has(BUYUK(s))) delete D.gorulen[s]; // satmadığımız kalemler hiç sayılmaz
+  for (const G of [D.gorulen, D.onceki || {}]) for (const s of Object.keys(G)) if (haric.has(BUYUK(s))) delete G[s]; // satmadığımız kalemler hiç sayılmaz (önceki turda da)
   const K0 = await katalogOku(env), biz = bizdekiler(K0), n = Object.keys(D.gorulen).length, no = Object.keys(D.onceki).length;
   const guvenli = n > 0 && (!no || n >= no * 0.8) && D.hata.length <= Math.max(3, D.yollar.length * 0.1);
   const k = karsilastir(D.onceki, D.gorulen, biz, esik, D.oncekiYollar, D.yollar, guvenli);
