@@ -9,10 +9,14 @@ ikas (HasTürk Gübre, Tarım Dünyası) her ürünün kendi ajanınca yapılır
 
 | Dosya | İçerik |
 |---|---|
-| `metin.json` | Metinler. Anahtarlar: `ad`, `slug`, `kod` (ör. `HG-ORK-`), `karisim` ([[malzeme, yüzde], …]), `ek_katki` (null ya da [ad, "3 g / litre"]), `te`, `tk`, `td`, `hg`, `hasturk_asil`; her biri `{ "aciklama": HTML, "metab": ≤60 karakter, "meta": 110–160 karakter }`. Meta başlık ve açıklamada "HG" yok. |
+| `metin.json` | Metinler. Anahtarlar: `ad`, `slug`, `kod` (ör. `HG-ORK-`), `karisim` ([[malzeme, yüzde], …]), `ek_katki` (null ya da [ad, "3 g / litre"]), `te`, `tk`, `td`, `hg`, `hasturk_asil`; her biri `{ "aciklama": HTML, "metab": ≤60 karakter, "meta": 110–160 karakter }`. Meta başlık ve açıklamada "HG" yok; paket boyu listesi de yok (aşağıdaki kural). |
 | `kaynak.webp` | Sahibinin paket görseli, olduğu gibi (kırpma/üretim yok). HG toprakları 1254×1254. |
 | `te.json` | TE KV `katalog[<slug>]` kaydının TAMAMI (aşağıdaki şema). |
 | `tk.json` | TK KV kaydı: `te.json` ile aynı, yalnız `aciklama`, `metab`, `meta` TK metni. |
+
+**Meta kuralı (sahibinin isteği, Aralık 2026):** Hiçbir sitede (TE, TK, HasTürk, Tarım Dünyası) meta başlık ya da meta açıklamada
+paket boyu listesi olmaz: "5-10-20-40 Lt", "5, 10, 20 ve 40 litre", "5–40 Lt", "| 5 Lt – 40 Lt" gibi ibareler yazılmaz.
+Boylar varyant seçeneğinde görünür; meta, ürünün ne olduğunu ve kime uygun olduğunu anlatır. `hg-ozel-toprak-paket.mjs` bu tür bir ibare görürse durur.
 
 `te.json` / `tk.json` elle yazılmaz; şu betik `metin.json`'dan panelin "Yeni ürün" koduyla üretir:
 

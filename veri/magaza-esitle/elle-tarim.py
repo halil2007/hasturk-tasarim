@@ -113,7 +113,7 @@ T['Ficus Ginseng Bonsai Ağacı'] = dict(
 
 T['HG Ham Torf'] = dict(
     pageTitle='HG Ham Torf, Toprak Karışımı ve Fide Ortamı | Tarım Dünyası',
-    description='HG ham torf: toprağın su tutmasını artırır, yapıyı hafifletir. Saksı ve bahçeye %20–40 karıştırılır, fide ortamında kullanılır. 5-10-20-40-50 litre.',
+    description='HG ham torf: toprağın su tutmasını artırır, yapıyı hafifletir. Saksı ve bahçeye %20–40 karıştırılır, fide ortamında kullanılır.',
     html='''<p>HG ham torf, saksı, bahçe ve sera topraklarına karıştırılan organik bir yetiştirme ortamı malzemesidir. Su tutma kapasitesi yüksektir; toprağa katıldığında nemi dengeler, yapıyı hafifletir ve kök bölgesinin yumuşak kalmasına yardım eder. Killi ve sıkışık topraklarda ise geçirgenlik kazandırır.</p>
 <h2>Nerede Kullanılır?</h2>
 <ul><li><strong>Toprak karışımı:</strong> saksı ve bahçe toprağına %20–40 oranında</li>

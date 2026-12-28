@@ -305,7 +305,7 @@
  },
  "cim-kapama-topragi-leonarditli-formul": {
   "metab": "Çim Kapama Toprağı | Leonarditli Formül",
-  "meta": "Çim tohumu ekiminden sonra üzerini örtmek için leonarditli, solucan gübreli kapama toprağı. 5, 10, 20, 40 litre."
+  "meta": "Çim tohumu ekiminden sonra üzerini örtmek için leonarditli, solucan gübreli kapama toprağı. Tohumu kurumaya ve kuşlara karşı örter."
  },
  "arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr": {
   "metab": "Arzuman Kevser-Sarıkız Fasulye Tohumu 50 Gr",
@@ -393,23 +393,23 @@
  },
  "hg-bol-verimli-sebze-topragi": {
   "metab": "HG Premium Sebze Yetiştirme Toprağı",
-  "meta": "Saksıda nemi uzun tutan, besleyici sebze toprağı. Domates, biber, patlıcan, kabak ve hıyar dikimden hasada aynı toprakta yetişir. 5, 10, 20, 40 litre."
+  "meta": "Saksıda nemi uzun tutan, besleyici sebze toprağı. Domates, biber, patlıcan, kabak ve hıyar dikimden hasada aynı toprakta yetişir."
  },
  "hg-cilek-topragi": {
   "metab": "HG Çilek Toprağı Özel Karışım | Saksı İçin",
   "meta": "Çilek kökleri için iyi süzülen ama nemi dengeli tutan özel toprak karışımı. Drenaj delikli saksıda ya da kulede çilek fidesi ve tohumu yetiştirmek için."
  },
  "hasturk-sivi-solucan-gubresi": {
-  "metab": "HasTürk Sıvı Solucan Gübresi | 250 ml–25 L",
-  "meta": "Sulama suyuna karıştırılarak ya da yapraktan uygulanan organik sıvı solucan gübresi. 250 ml ile 25 litre arası."
+  "metab": "HasTürk Sıvı Solucan Gübresi | Organik",
+  "meta": "Sulama suyuna karıştırılarak ya da yapraktan uygulanan organik sıvı solucan gübresi. Sebze, meyve, fide ve saksı bitkilerinde kullanılır."
  },
  "hg-premium-fide-topragi": {
   "metab": "Premium Fide Toprağı | Tohum Çimlendirme",
-  "meta": "Vermikülitli, solucan gübreli hafif fide toprağı. Viyolde tohum çimlendirme ve fide şaşırtma için; 5–40 litre seçenekleri."
+  "meta": "Vermikülitli, solucan gübreli hafif fide toprağı. Viyolde tohum çimlendirme ve fide şaşırtma için; sulanınca çamurlaşmaz, nemi dengeli tutar."
  },
  "hg-fide-topragi": {
   "metab": "Fide Toprağı | Tohumdan Dikime Kadar",
-  "meta": "Tohum çimlendirme ve genç fide dönemi için solucan gübresi, leonardit ve orman toprağı içeren fide toprağı. 5, 10, 20, 40 litre."
+  "meta": "Tohum çimlendirme ve genç fide dönemi için solucan gübresi, leonardit ve orman toprağı içeren fide toprağı. Viyol ve saksıda kullanılır."
  },
  "fide-sasirtma-topragi": {
   "metab": "Fide Şaşırtma Toprağı | Havadar Karışım",
@@ -421,11 +421,11 @@
  },
  "solucan-gubreli-sebze-topragi": {
   "metab": "HG Organik Sebze Yetiştirme Toprağı",
-  "meta": "Saksıda ve yatakta sebze yetiştirmek için solucan gübreli, leonarditli organik toprak. 5–40 litre seçenekleri."
+  "meta": "Saksıda ve yatakta sebze yetiştirmek için solucan gübreli, leonarditli organik toprak. Domates, biber, marul ve yeşillikler için uygundur."
  },
  "hg-aromatik-bitkiler-icin-saksi-topragi": {
   "metab": "HG Aromatik Bitkiler İçin Saksı Toprağı",
-  "meta": "Fesleğen, nane, maydanoz ve kekik gibi mutfak bitkileri için yumuşak, havadar saksı toprağı. 5–40 litre."
+  "meta": "Fesleğen, nane, maydanoz ve kekik gibi mutfak bitkileri için yumuşak, havadar saksı toprağı. Balkon ve pencere önü saksılarına uygundur."
  },
  "hindistan-cevizi-torfu-tablet-cocopeat-12-adet": {
   "metab": "Hindistan Cevizi Torfu Tablet 12 Adet",
@@ -433,7 +433,7 @@
  },
  "kullanima-hazir-cocopeat-torfu": {
   "metab": "Kullanıma Hazır Cocopeat Torfu | Yıkanmış",
-  "meta": "Yıkanmış, kullanıma hazır hindistan cevizi torfu. Tohum çimlendirme, fide ve toprak karışımları için 5, 10, 20 litre."
+  "meta": "Yıkanmış, kullanıma hazır hindistan cevizi torfu. Tohum çimlendirme, fide ve toprak karışımlarında nem tutucu olarak kullanılır."
  },
  "cocopeat-hindistan-cevizi-torfu-5-kg": {
   "metab": "Sıkıştırılmış Cocopeat Blok 4-5 Kg / 65 Lt",
@@ -441,31 +441,31 @@
  },
  "tarim-perliti": {
   "metab": "HG Tarım Perliti | Süzülme ve Havalanma",
-  "meta": "Toprağın sıkışmasını azaltan, fazla suyun süzülmesini kolaylaştıran tarım perliti. Fide ve çimlendirme karışımlarına %20–30 oranında katılır; 5–40 litre."
+  "meta": "Toprağın sıkışmasını azaltan, fazla suyun süzülmesini kolaylaştıran tarım perliti. Fide ve çimlendirme karışımlarına %20–30 oranında katılır."
  },
  "hg-vermikulit": {
   "metab": "HG Vermikülit | Tohum Örtüsü ve Fide",
-  "meta": "Suyu tutup yavaş veren hafif vermikülit. Tohum örtüsü, çimlendirme ve fide karışımları için 5, 10, 20, 40 litre."
+  "meta": "Suyu tutup yavaş veren hafif vermikülit. Tohum örtüsü, çimlendirme ve fide karışımları için; nem seven fidelerin toprağına katılır."
  },
  "leonardit-organik-toprak-duzenleyici": {
   "metab": "Leonardit Organik Toprak Düzenleyici",
-  "meta": "Hümik içeriği yüksek doğal leonardit. Bahçe, sebze yatağı ve saksı topraklarının yapısını iyileştirmek için 5, 10, 20 litre."
+  "meta": "Hümik içeriği yüksek doğal leonardit. Bahçe, sebze yatağı ve saksı topraklarının yapısını iyileştirir, su ve besin tutmasını artırır."
  },
  "hasturk-kati-solucan-gubresi": {
-  "metab": "HasTürk Solucan Gübresi | Organik, 1–20 Kg",
-  "meta": "Kırmızı Kaliforniya solucanlarından elde edilen organik katı solucan gübresi. Sebze, fide ve saksı için 1 kg ile 20 kg arası."
+  "metab": "HasTürk Solucan Gübresi | Organik Katı Gübre",
+  "meta": "Kırmızı Kaliforniya solucanlarından elde edilen organik katı solucan gübresi. Sebze, fide, bahçe ve saksı toprağına organik madde katar."
  },
  "guzelbahce-ithal-torf-genel-kullanim": {
   "metab": "Güzelbahçe İthal Torf Genel Kullanım",
-  "meta": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım. 5, 10, 20, 40 litre."
+  "meta": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım."
  },
  "hg-asidik-torf": {
   "metab": "HG Asidik Torf | pH 3,5–4,5, Katkısız",
-  "meta": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır. 5, 10, 20, 40 litre seçenekleri."
+  "meta": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır; asit seven bitkiler için."
  },
  "hg-ham-torf": {
-  "metab": "HG Ham Torf | Katkısız, 5–50 Litre",
-  "meta": "Katkısız doğal ham torf. Saksı ve bahçe toprağına %20–40 karıştırılır; su tutmayı artırır, killi toprağı gevşetir. 5, 10, 20, 40, 50 litre."
+  "metab": "HG Ham Torf | Katkısız Doğal Torf",
+  "meta": "Katkısız doğal ham torf. Saksı ve bahçe toprağına %20–40 karıştırılır; su tutmayı artırır, killi toprağı gevşetir."
  },
  "qts-ithal-sphagnum-ham-torf-220-lt-0-25mm": {
   "metab": "QTS İthal Sphagnum Ham Torf 220 Lt 0–25 mm",
@@ -473,15 +473,15 @@
  },
  "biochar-mese-odunu-bazli-karbon-toprak-duzenleyici": {
   "metab": "Biochar Meşe Odunu Toprak Düzenleyici",
-  "meta": "Meşe odunundan piroliz ile elde edilen biyoçar. %90 organik madde, 0–6 mm, pH 9,5; su ve besin tutar. Şarj edilmeden gelir. 1 ve 5 litre."
+  "meta": "Meşe odunundan piroliz ile elde edilen biyoçar. %90 organik madde, 0–6 mm, pH 9,5; su ve besin tutar. Şarj edilmeden gelir."
  },
  "hg-kil-bilyesi": {
   "metab": "HG Kil Bilyesi | Hidroponik ve Saksı Drenajı",
-  "meta": "Pişirilmiş doğal kilden gözenekli kil bilyesi. pH nötr; hidroponik ortam, saksı ve bahçe yatağı tabanında drenaj için. 5, 10, 20 litre."
+  "meta": "Pişirilmiş doğal kilden gözenekli kil bilyesi. pH nötr; hidroponik ortam, saksı ve bahçe yatağı tabanında drenaj için."
  },
  "kalin-tarim-perliti": {
-  "metab": "Kalın Tarım Perliti 1–3 mm | 40 ve 200 Litre",
-  "meta": "İri taneli 1–3 mm tarım perliti. Torf ve cocopeat karışımında havalanma ve drenaj sağlar, killi toprağı gevşetir. 40 ve 200 litre ambalaj."
+  "metab": "Kalın Tarım Perliti 1–3 mm | Drenaj ve Havalandırma",
+  "meta": "İri taneli 1–3 mm tarım perliti. Torf ve cocopeat karışımında havalanma ve drenaj sağlar, killi toprağı gevşetir."
  },
  "hg-cocopeat-blok-solucan-gubresi-emdirilmis-4-5-kg-65-lt": {
   "metab": "HG Cocopeat Blok Solucan Gübreli 4-5 Kg",
@@ -500,8 +500,8 @@
   "meta": "Hindistan cevizi kabuğu parçalarından 5 kg blok; suyla yaklaşık 55 litreye açılır. pH 5,5–6,5; orkide, saksı drenajı ve malç için kullanılır."
  },
  "hasturk-humix-sivi-humik-asit": {
-  "metab": "HasTürk Hümix Sıvı Hümik Asit | 250 ml–25 L",
-  "meta": "Sıvı hümik asit nedir, nasıl kullanılır? Damla sulama ve toprak uygulamasına uygun Hümix; sebze, meyve, sera ve saksı için 250 ml–25 L."
+  "metab": "HasTürk Hümix Sıvı Hümik Asit | Toprak Düzenleyici",
+  "meta": "Sıvı hümik asit nedir, nasıl kullanılır? Damla sulama ve toprak uygulamasına uygun Hümix; sebze, meyve, sera ve saksı yetiştiriciliği için."
  },
  "kati-solucan-gubresi-20-kg": {
   "metab": "HasTürk Katı Solucan Gübresi 20 Kg",
@@ -517,7 +517,7 @@
  },
  "limon-agaci-topragi-ozel-organik-karisim": {
   "metab": "Limon Ağacı Toprağı | Saksıda Limon İçin",
-  "meta": "Saksıda limon ağacı hangi toprağı ister? Süzek, nem tutan, leonardit ve solucan gübreli organik karışım. 5, 10, 20 ve 40 litre seçenekleri."
+  "meta": "Saksıda limon ağacı hangi toprağı ister? Süzek, nem tutan, leonardit ve solucan gübreli organik karışım; narenciye saksıları için."
  },
  "ortanca-bogurtlen-acelya-topragi": {
   "metab": "HG Asit Seven Bitkiler İçin Organik Torf",
@@ -545,7 +545,7 @@
  },
  "hg-fidan-topragi": {
   "metab": "HG Fidan Toprağı | Fidan Dikimi İçin",
-  "meta": "Fidan dikimi için orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren karışım. Kök tutunmasını destekler; 5, 10, 20 ve 40 litre."
+  "meta": "Fidan dikimi için orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren karışım. Kök tutunmasını destekler."
  },
  "hg-gul-topragi-gullere-ozel-toprak-karisimi": {
   "metab": "HG Gül Toprağı | Saksı ve Bahçe Gülleri",
@@ -553,7 +553,7 @@
  },
  "genel-saksi-topragi-ozel-karisim": {
   "metab": "Genel Saksı Toprağı | Çok Amaçlı Karışım",
-  "meta": "Salon bitkisi, balkon çiçeği ve sebze fidesi için tek karışım. Solucan gübresi, leonardit, orman toprağı, cocopeat ve perlit içerir; 5–40 litre."
+  "meta": "Salon bitkisi, balkon çiçeği ve sebze fidesi için tek karışım. Solucan gübresi, leonardit, orman toprağı, cocopeat ve perlit içerir."
  },
  "organik-toprak": {
   "metab": "Organik Toprak | Saksı ve Bahçe İçin",
@@ -561,7 +561,7 @@
  },
  "dogal-orman-topragi-humuslu": {
   "metab": "Doğal Orman Toprağı | Istranca, Humuslu",
-  "meta": "Kırklareli Istranca ormanlarından humuslu doğal orman toprağı. Kimyasal gübre içermez; saksı, bahçe ve çim alanında kullanılır. 5–40 litre."
+  "meta": "Kırklareli Istranca ormanlarından humuslu doğal orman toprağı. Kimyasal gübre içermez; saksı, bahçe ve çim alanında kullanılır."
  },
  "hg-cicek-topragi": {
   "metab": "HG Çiçek Toprağı | Salon ve Süs Bitkileri",
@@ -605,7 +605,7 @@
  },
  "mezar-topragi-perlit-ve-solucan-gubresi-karisimli": {
   "metab": "HG Mezar Toprağı | Üst Katman İçin",
-  "meta": "Elenmiş orman toprağı, perlit ve solucan gübresiyle hazırlanmış mezar toprağı. 5–10 cm üst katman olarak serilir; 5, 10, 20 ve 40 litre seçenekleri."
+  "meta": "Elenmiş orman toprağı, perlit ve solucan gübresiyle hazırlanmış mezar toprağı. 5–10 cm üst katman olarak serilir."
  },
  "kaktus-ve-sukulent-bakim-seti-20l-toprak-bitki-besini": {
   "metab": "Kaktüs ve Sukulent Bakım Seti 20 Lt",
@@ -617,7 +617,7 @@
  },
  "lotus-nilufer-cicegi-topragi": {
   "metab": "HG Lotus Nilüfer Çiçeği Toprağı | Su Bitkisi",
-  "meta": "Lotus ve nilüfer için torf, bentonit ve solucan gübreli su bitkisi toprağı. Hamur kıvamında hazırlanıp suya indirilir; 5, 10, 20 ve 40 litre."
+  "meta": "Lotus ve nilüfer için torf, bentonit ve solucan gübreli su bitkisi toprağı. Hamur kıvamında hazırlanıp suya indirilir."
  },
  "hg-bonsai-saksi-topragi": {
   "metab": "HG Bonsai Saksı Toprağı | İri Gözenekli",
@@ -645,7 +645,7 @@
  },
  "hg-ataturk-cicegi-topragi": {
   "metab": "HG Atatürk Çiçeği Toprağı | Noel Yıldızı",
-  "meta": "Atatürk çiçeği için sphagnum torf ve kalın perlitli süzek saksı toprağı. Kök çürümesi ve yaprak dökümüne karşı; 5, 10, 20 ve 40 litre seçenekleri."
+  "meta": "Atatürk çiçeği için sphagnum torf ve kalın perlitli süzek saksı toprağı. Kök çürümesi ve yaprak dökümüne karşı."
  },
  "bitki-topragi-ozel-karisim-20-lt": {
   "metab": "Bitki Toprağı Özel Karışım 40 Lt",
@@ -661,7 +661,7 @@
  },
  "pasa-kilici-sansevieria-topragi": {
   "metab": "HG Paşa Kılıcı (Sansevieria) Toprağı",
-  "meta": "Pomza ve perlit ağırlıklı, suyu çabuk bırakan paşa kılıcı toprağı. Sphagnum torf, cocopeat ve leonardit içerir; 5, 10, 20 ve 40 litre seçenekleri."
+  "meta": "Pomza ve perlit ağırlıklı, suyu çabuk bırakan paşa kılıcı toprağı. Sphagnum torf, cocopeat ve leonardit içerir."
  },
  "cocopeat-ve-tarim-perliti-avantaj-paketi": {
   "metab": "Cocopeat ve Tarım Perliti Avantaj Paketi",
@@ -681,19 +681,19 @@
  },
  "hg-benjamin-saksi-topragi": {
   "metab": "HG Benjamin Saksı Toprağı | Ficus İçin",
-  "meta": "Sphagnum torf, cocopeat, perlit, leonardit ve solucan gübreli benjamin toprağı. Nemi dengeli, çamurlaşmayan yapı; Ficus türleri için 5–40 litre."
+  "meta": "Sphagnum torf, cocopeat, perlit, leonardit ve solucan gübreli benjamin toprağı. Nemi dengeli, çamurlaşmayan yapı; Ficus türleri için uygundur."
  },
  "hg-dua-cicegi-saksi-topragi": {
   "metab": "HG Dua Çiçeği Toprağı | Calathea, Maranta",
-  "meta": "Calathea ve Maranta için %40 torflu, perlitle havalandırılmış dua çiçeği toprağı. Nemi korur, suyu tabanda biriktirmez; 5, 10, 20, 40 litre."
+  "meta": "Calathea ve Maranta için %40 torflu, perlitle havalandırılmış dua çiçeği toprağı. Nemi korur, suyu tabanda biriktirmez."
  },
  "hg-starlice-cennet-kusu-topragi": {
   "metab": "HG Starliçe & Cennet Kuşu Toprağı",
-  "meta": "Strelitzia reginae ve nicolai için perlitli, büyük saksıda sıkışmayan toprak. Torf, cocopeat, solucan gübresi ve leonardit içerir; 5–40 litre."
+  "meta": "Strelitzia reginae ve nicolai için perlitli, büyük saksıda sıkışmayan toprak. Torf, cocopeat, solucan gübresi ve leonardit içerir."
  },
  "hg-fil-kulagi-topragi": {
   "metab": "HG Fil Kulağı Toprağı | Alocasia, Colocasia",
-  "meta": "Alocasia ve Colocasia için nemli kalan ama çamurlaşmayan fil kulağı toprağı. %40 torf, %25 cocopeat, %20 perlit içerir; 5, 10, 20, 40 litre."
+  "meta": "Alocasia ve Colocasia için nemli kalan ama çamurlaşmayan fil kulağı toprağı. %40 torf, %25 cocopeat, %20 perlit içerir."
  },
  "bitki-torfu-5-lt": {
   "metab": "Yurtşah Bitki Torfu 5 Lt | Saksı Tazeleme",
@@ -701,11 +701,11 @@
  },
  "premium-ithal-torf-vermikulitli-ozel-karisim": {
   "metab": "Premium İthal Torf | Vermikülitli Karışım",
-  "meta": "Torf, vermikülit, cocopeat ve perlitten hazırlanmış dört bileşenli yetiştirme ortamı. Ek toprak katmadan viyol, saksı ve yatakta kullanılır; 5–40 litre."
+  "meta": "Torf, vermikülit, cocopeat ve perlitten hazırlanmış dört bileşenli yetiştirme ortamı. Ek toprak katmadan viyol, saksı ve yatakta kullanılır."
  },
  "hg-ejder-agaci-topragi": {
   "metab": "HG Ejder Ağacı Toprağı | Dracaena İçin",
-  "meta": "Kalın perlitli, suyu tabanda tutmayan ejder ağacı toprağı. Sphagnum torf, cocopeat, solucan gübresi ve leonardit içerir; Dracaena için 5–40 litre."
+  "meta": "Kalın perlitli, suyu tabanda tutmayan ejder ağacı toprağı. Sphagnum torf, cocopeat, solucan gübresi ve leonardit içerir; Dracaena türleri için."
  },
  "dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm": {
   "metab": "Doğal Podima Beyaz Tamburlu Taş 15-25 mm",
@@ -717,11 +717,11 @@
  },
  "hg-aloe-vera-topragi": {
   "metab": "HG Aloe Vera Toprağı | Hızlı Süzülen",
-  "meta": "Aloe vera için orman toprağı, pomza ve perlitli hızlı süzülen saksı toprağı. Torf, leonardit ve solucan gübresi içerir. 5, 10, 20, 40 litre."
+  "meta": "Aloe vera için orman toprağı, pomza ve perlitli hızlı süzülen saksı toprağı. Torf, leonardit ve solucan gübresi içerir."
  },
  "kaucuk-agaci-topragi": {
   "metab": "HG Kauçuk Ağacı Toprağı | Ficus Elastica",
-  "meta": "Ficus elastica için pomza ve perlitli drenajlı saksı toprağı. Torf ve cocopeat nemi korur, solucan gübresi besin verir. 5, 10, 20, 40 litre."
+  "meta": "Ficus elastica için pomza ve perlitli drenajlı saksı toprağı. Torf ve cocopeat nemi korur, solucan gübresi besin verir."
  },
  "gartengold-orkide-topragi": {
   "metab": "Gartengold Orkide Toprağı 2,5 Lt | Steril",
@@ -737,23 +737,23 @@
  },
  "baris-cicegi-spathiphyllum-topragi": {
   "metab": "Barış Çiçeği (Spathiphyllum) Toprağı",
-  "meta": "Barış çiçeği için sphagnum torf ve cocopeat ağırlıklı, perlitli saksı toprağı. Nemi dengeli tutar, suyu biriktirmez. 5, 10, 20, 40 litre."
+  "meta": "Barış çiçeği için sphagnum torf ve cocopeat ağırlıklı, perlitli saksı toprağı. Nemi dengeli tutar, suyu biriktirmez."
  },
  "hg-difenbahya-saksi-topragi": {
   "metab": "HG Difenbahya Saksı Toprağı | Dieffenbachia",
-  "meta": "Dieffenbachia'nın hassas kökleri için sphagnum torf, cocopeat ve %20 perlitli hafif saksı toprağı. Çamurlaşmaz, nemi dengeli tutar. 5–40 litre."
+  "meta": "Dieffenbachia'nın hassas kökleri için sphagnum torf, cocopeat ve %20 perlitli hafif saksı toprağı. Çamurlaşmaz, nemi dengeli tutar."
  },
  "hg-para-agaci-saksi-topragi": {
   "metab": "HG Para Ağacı Saksı Toprağı | Pachira",
-  "meta": "Pachira aquatica için torf, cocopeat ve %20 perlitli drenajlı saksı toprağı. Gövdede su depolayan para ağacında aşırı ıslaklığı önler. 5–40 litre."
+  "meta": "Pachira aquatica için torf, cocopeat ve %20 perlitli drenajlı saksı toprağı. Gövdede su depolayan para ağacında aşırı ıslaklığı önler."
  },
  "hg-seflera-schefflera-topragi": {
   "metab": "HG Şeflera (Schefflera) Toprağı",
-  "meta": "Şeflera için lifli sphagnum torf, cocopeat ve perlitli gevşek saksı toprağı. Sıkışmayı ve suyun dipte birikmesini azaltır. 5, 10, 20, 40 litre."
+  "meta": "Şeflera için lifli sphagnum torf, cocopeat ve perlitli gevşek saksı toprağı. Sıkışmayı ve suyun dipte birikmesini azaltır."
  },
  "hg-antoryum-cicegi-topragi": {
   "metab": "HG Antoryum Çiçeği Toprağı | Anthurium",
-  "meta": "Anthurium'un hava isteyen kökleri için %35 perlitli, torf ve cocopeatlı saksı toprağı. Nemi korur, suyu hızla süzer. 5, 10, 20, 40 litre."
+  "meta": "Anthurium'un hava isteyen kökleri için %35 perlitli, torf ve cocopeatlı saksı toprağı. Nemi korur, suyu hızla süzer."
  },
  "canna-hidroton-kil-bilyesi-45-lt": {
   "metab": "Canna Hidroton Kil Bilyesi 45 Lt",
@@ -1220,48 +1220,48 @@
   "meta": "Kozalak dokulu yuvarlak mini saksı 0,15 litre hacimli, 8 cm çapında ve 7 cm yüksekliğindedir. Mini kaktüs ve sukulentler için; en az 4 adet sipariş edilir."
  },
  "kozalak-tabakli-saksi": {
-  "metab": "Kozalak Tabaklı Bitki Saksısı 0,75–5,6 L",
+  "metab": "Kozalak Tabaklı Bitki Saksısı | Kabartma Desenli",
   "meta": "Kabartma kozalak desenli tabaklı saksı 0,75 litreden 5,6 litreye dört boyda gelir; UV dayanımlı plastiktir. Sukulent, kaktüs ve menekşe için 4 renk."
  },
  "line-tabakli-bitki-saksisi": {
-  "metab": "Line Tabaklı Bitki Saksısı 1,1–10 Litre",
-  "meta": "Line tabaklı saksı 1,1, 2,2, 5 ve 10 litre boylarında; 10 litrelik boy Ø26 cm. Tabak gövdeyle bütünleşik, 5 renk ve 4 torf seçeneğiyle iç ve dış mekâna uygun."
+  "metab": "Line Tabaklı Bitki Saksısı | 5 Renk, 4 Boy",
+  "meta": "Line tabaklı saksı dört boyda gelir; en büyük boy Ø26 cm. Tabak gövdeyle bütünleşik, 5 renk ve 4 torf seçeneğiyle iç ve dış mekâna uygun."
  },
  "line-saksi-acik-gri-ithal-torf-dahil": {
   "metab": "Line Tabaklı Bitki Saksısı Açık Gri",
-  "meta": "Line tabaklı saksı Açık Gri renkte 1,1, 2,2, 5 ve 10 litre boylarında sunulur; 10 litresi Ø26 cm'dir. Bütünleşik tabaklıdır ve ithal torf karışımıyla gelir."
+  "meta": "Line tabaklı saksı Açık Gri renkte dört boyda sunulur; en büyüğü Ø26 cm'dir. Bütünleşik tabaklıdır ve ithal torf karışımıyla gelir."
  },
  "line-saksi-acik-mint-yesili-ithal-torf-dahil": {
   "metab": "Line Tabaklı Bitki Saksısı Açık Mint Yeşili",
-  "meta": "Açık mint yeşili Line saksı gövdeyle bütünleşik tabaklıdır; 1,1, 2,2, 5 ve 10 litre boyları vardır. Ürünle birlikte ithal torf karışımı da gönderilir."
+  "meta": "Açık mint yeşili Line saksı gövdeyle bütünleşik tabaklıdır ve dört boyda gelir. Ürünle birlikte ithal torf karışımı da gönderilir."
  },
  "line-saksi-koyu-gri-ithal-torf-dahil": {
   "metab": "Line Tabaklı Bitki Saksısı Koyu Gri",
-  "meta": "Koyu gri Line tabaklı saksı 1,1, 2,2, 5 ve 10 litre boylarda; 10 litre boy Ø26 × 25,5 cm. Tabak gövdeyle bütünleşik, saksıyla ithal torf gönderilir."
+  "meta": "Koyu gri Line tabaklı saksı dört boyda gelir; en büyük boy Ø26 × 25,5 cm. Tabak gövdeyle bütünleşik, saksıyla ithal torf gönderilir."
  },
  "line-saksi-koyu-mavi-ithal-torf-dahil": {
   "metab": "Line Tabaklı Bitki Saksısı Koyu Mavi",
-  "meta": "Koyu mavi Line saksı 1,1, 2,2, 5 ve 10 litre boylarda, tabağı gövdeyle bütünleşik gelir. Pakette ithal torf karışımı bulunur; salon ve ofis bitkileri için."
+  "meta": "Koyu mavi Line saksı dört boyda, tabağı gövdeyle bütünleşik gelir. Pakette ithal torf karışımı bulunur; salon ve ofis bitkileri için."
  },
  "line-saksi-sari-hardal-ithal-torf-dahil": {
   "metab": "Line Tabaklı Bitki Saksısı Sarı Hardal",
-  "meta": "Sarı Hardal Line tabaklı saksı 1,1, 2,2, 5 ve 10 litre boylarında; tabak gövdeye bütünleşik. Saksıyla birlikte ithal torf karışımı gönderilir."
+  "meta": "Sarı Hardal Line tabaklı saksı dört boyda; tabak gövdeye bütünleşik. Saksıyla birlikte ithal torf karışımı gönderilir, salon bitkileri için."
  },
  "tripot-masa-ustu-dekoratif-ayakli-saksi": {
   "metab": "Tripot Masa Üstü Dekoratif Saksı | 3 Boy",
-  "meta": "Tripot masa üstü saksı 0,70, 1,30 ve 2,25 litre boylarında, katlanabilir üç ayaklı ve drenaj tablalıdır. Kaktüs ve sukulent toprağıyla birlikte gönderilir."
+  "meta": "Tripot masa üstü saksı üç boyda, katlanabilir üç ayaklı ve drenaj tablalıdır. Kaktüs ve sukulent toprağıyla birlikte gönderilir."
  },
  "ufo-saksi-serisi": {
-  "metab": "UFO Saksı Serisi | Üç Ayaklı 2, 5, 10 Litre",
-  "meta": "UFO üç ayaklı saksı 2, 5 ve 10 litre boylarda, mat yüzeyli ve UV ile dona dayanıklıdır. Seçilen bitki türüne uygun ithal torf karışımı pakete eklenir."
+  "metab": "UFO Saksı Serisi | Üç Ayaklı, Mat Yüzeyli",
+  "meta": "UFO üç ayaklı saksı üç boyda gelir, mat yüzeyli ve UV ile dona dayanıklıdır. Seçilen bitki türüne uygun ithal torf karışımı pakete eklenir."
  },
  "cesme-dis-mekan-dekoratif-saksi-buyuk-boy-renk-ve-litre-secenekli": {
   "metab": "Çeşme Serisi Dış Mekan Dekoratif Saksı",
-  "meta": "Çeşme dış mekân saksısı 28, 70 ve 130 litre boylarda; en büyüğü Ø62 × 60 cm. UV, yağmur ve dona dirençli kalın cidarlı gövde, antrasit ve bej renkli."
+  "meta": "Çeşme dış mekân saksısı üç boyda gelir; en büyüğü Ø62 × 60 cm. UV, yağmur ve dona dirençli kalın cidarlı gövde, antrasit ve bej renkli."
  },
  "seffaf-plastik-orkide-kaktus-saksisi": {
   "metab": "Şeffaf Plastik Orkide ve Kaktüs Saksısı",
-  "meta": "Şeffaf plastik orkide saksısı 0,75, 1,60 ve 3 litre boylarda gelir. Saydam gövde köklerin ışık almasını ve sulama zamanını görerek belirlemeyi sağlar."
+  "meta": "Şeffaf plastik orkide saksısı üç boyda gelir. Saydam gövde köklerin ışık almasını ve sulama zamanını görerek belirlemeyi sağlar."
  },
  "bahce-kulesi-tekerlek-seti-7-adet": {
   "metab": "Bahçe Kulesi Yediveren Tekerlek Seti 7 Adet",

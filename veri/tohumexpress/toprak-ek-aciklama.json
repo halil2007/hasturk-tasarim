@@ -14,7 +14,7 @@
   ],
   "uygun": "Sebze, meyve, fide ve fidan yetiştirme, saksı ve balkon çiçekleri, sera ve çim alanları için genel amaçlı bir torf karışımıdır.",
   "seo_baslik": "Güzelbahçe İthal Torf | Cocopeat ve Perlitli | Tohum Express",
-  "seo_aciklama": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım. 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Cocopeat ve perlitle karıştırılmış ithal torf. pH 5,9–7,0, ince yapı; saksı, fide, sebze ve çiçek için hazır kullanım.",
   "kul": [
    "Fide yetiştirme",
    "Saksıda sebze",
@@ -42,7 +42,7 @@
   ],
   "uygun": "Yaban mersini, böğürtlen, ortanca ve asidik toprak isteyen diğer bitkilerin dikimi ve saksı karışımları için uygundur.",
   "seo_baslik": "HG Asidik Torf | pH 3,5–4,5 Yaban Mersini Toprağı | Tohum Express",
-  "seo_aciklama": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır. 5, 10, 20, 40 litre seçenekleri.",
+  "seo_aciklama": "pH 3,5–4,5 doğal asidik torf. Yaban mersini, böğürtlen ve ortanca dikiminde toprağa %40–50 karıştırılır; asit seven bitkiler için.",
   "kul": [
    "Asidik bitkiler",
    "Meyve ağacı",
@@ -68,7 +68,7 @@
   ],
   "uygun": "Saksı, bahçe ve sera toprağını hafifletmek, killi toprağı iyileştirmek ve kendi fide karışımını hazırlamak isteyenler için uygundur.",
   "seo_baslik": "HG Ham Torf | Katkısız Doğal Torf, 5–50 Litre | Tohum Express",
-  "seo_aciklama": "Katkısız doğal ham torf. Saksı ve bahçe toprağına %20–40 karıştırılır; su tutmayı artırır, killi toprağı gevşetir. 5, 10, 20, 40, 50 litre.",
+  "seo_aciklama": "Katkısız doğal ham torf. Saksı ve bahçe toprağına %20–40 karıştırılır; su tutmayı artırır, killi toprağı gevşetir.",
   "kul": [
    "Toprak karışımı",
    "Fide yetiştirme",
@@ -122,7 +122,7 @@
   ],
   "uygun": "Sebze ve meyve yetiştiriciliği, kompost yığınları, tarla ve sera toprakları, ağaç ve fidan dikimi için uygundur.",
   "seo_baslik": "Biochar Meşe Odunu Toprak Düzenleyici | Tohum Express",
-  "seo_aciklama": "Meşe odunundan piroliz ile elde edilen biyoçar. %90 organik madde, 0–6 mm, pH 9,5; su ve besin tutar. Şarj edilmeden gelir. 1 ve 5 litre.",
+  "seo_aciklama": "Meşe odunundan piroliz ile elde edilen biyoçar. %90 organik madde, 0–6 mm, pH 9,5; su ve besin tutar. Şarj edilmeden gelir.",
   "kul": [
    "Sebze bahçesi",
    "Meyve ağacı",
@@ -148,7 +148,7 @@
   ],
   "uygun": "Hidroponik ve akuaponik sistemler, büyük saksılar ve yükseltilmiş bahçe yatakları ile killi toprakların iyileştirilmesi için uygundur.",
   "seo_baslik": "HG Kil Bilyesi | Hidroponik ve Saksı Drenajı | Tohum Express",
-  "seo_aciklama": "Pişirilmiş doğal kilden gözenekli kil bilyesi. pH nötr; hidroponik ortam, saksı ve bahçe yatağı tabanında drenaj için. 5, 10, 20 litre.",
+  "seo_aciklama": "Pişirilmiş doğal kilden gözenekli kil bilyesi. pH nötr; hidroponik ortam, saksı ve bahçe yatağı tabanında drenaj için.",
   "kul": [
    "Bahçe yatağı",
    "Çiçek ve süs bitkisi",
@@ -174,7 +174,7 @@
   ],
   "uygun": "Meyve ağacı ve fidan dikimi, çelikle üretim, drenaj isteyen büyük saksılar, hidroponik sistemler ve killi toprakların iyileştirilmesi için uygundur.",
   "seo_baslik": "Kalın Tarım Perliti 1.0–3.0 mm | Tohum Express",
-  "seo_aciklama": "İri taneli 1–3 mm tarım perliti. Torf ve cocopeat karışımında havalanma ve drenaj sağlar, killi toprağı gevşetir. 40 ve 200 litre ambalaj.",
+  "seo_aciklama": "İri taneli 1–3 mm tarım perliti. Torf ve cocopeat karışımında havalanma ve drenaj sağlar, killi toprağı gevşetir.",
   "kul": [
    "Toprak karışımı",
    "Meyve ağacı",
@@ -306,7 +306,7 @@
   ],
   "uygun": "Sebze, meyve ağacı, tarla bitkisi, sera, çim alanı ve saksı bitkilerinde toprağı desteklemek için kullanılır.",
   "seo_baslik": "HasTürk Hümix Sıvı Hümik Asit | Toprak Desteği | Tohum Express",
-  "seo_aciklama": "Sıvı hümik asit nedir, nasıl kullanılır? Damla sulama ve toprak uygulamasına uygun Hümix; sebze, meyve, sera ve saksı için 250 ml–25 L.",
+  "seo_aciklama": "Sıvı hümik asit nedir, nasıl kullanılır? Damla sulama ve toprak uygulamasına uygun Hümix; sebze, meyve, sera ve saksı yetiştiriciliği için.",
   "kul": [
    "Sebze bahçesi",
    "Sera",
@@ -418,7 +418,7 @@
   ],
   "uygun": "Balkon, teras, kış bahçesi ve iç avluda saksıda limon yetiştirmek için uygundur.",
   "seo_baslik": "Limon Ağacı Toprağı | Saksıda Limon İçin | Tohum Express",
-  "seo_aciklama": "Saksıda limon ağacı hangi toprağı ister? Süzek, nem tutan, leonardit ve solucan gübreli organik karışım. 5, 10, 20 ve 40 litre seçenekleri.",
+  "seo_aciklama": "Saksıda limon ağacı hangi toprağı ister? Süzek, nem tutan, leonardit ve solucan gübreli organik karışım; narenciye saksıları için.",
   "kul": [
    "Meyve ağacı",
    "Toprak karışımı"
@@ -619,7 +619,7 @@
   ],
   "uygun": "Meyve ve süs fidanlarının bahçeye ya da büyük saksıya dikimi için uygundur.",
   "seo_baslik": "HG Fidan Toprağı | Fidan Dikim Karışımı | Tohum Express",
-  "seo_aciklama": "Fidan dikimi için orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren karışım. Kök tutunmasını destekler; 5, 10, 20 ve 40 litre.",
+  "seo_aciklama": "Fidan dikimi için orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren karışım. Kök tutunmasını destekler.",
   "kul": [
    "Meyve ağacı",
    "Toprak karışımı"
@@ -677,7 +677,7 @@
   ],
   "uygun": "Monstera, ficus, paşa kılıcı gibi salon bitkileri, sardunya ve petunya gibi balkon çiçekleri, sebze fideleri ve tohum çimlendirme için uygundur.",
   "seo_baslik": "Genel Saksı Toprağı | Çok Amaçlı Karışım | Tohum Express",
-  "seo_aciklama": "Salon bitkisi, balkon çiçeği ve sebze fidesi için tek karışım. Solucan gübresi, leonardit, orman toprağı, cocopeat ve perlit içerir; 5–40 litre.",
+  "seo_aciklama": "Salon bitkisi, balkon çiçeği ve sebze fidesi için tek karışım. Solucan gübresi, leonardit, orman toprağı, cocopeat ve perlit içerir.",
   "kul": [
    "Saksıda sebze",
    "Çiçek ve süs bitkisi",
@@ -738,7 +738,7 @@
   ],
   "uygun": "Salon bitkileri, saksı çiçekleri, hobi bahçesinde sebze ve meyve, fidan dikimi, tohum çimlendirme ve çim alanları için uygundur.",
   "seo_baslik": "Doğal Orman Toprağı | Istranca Humuslu Toprak | Tohum Express",
-  "seo_aciklama": "Kırklareli Istranca ormanlarından humuslu doğal orman toprağı. Kimyasal gübre içermez; saksı, bahçe ve çim alanında kullanılır. 5–40 litre.",
+  "seo_aciklama": "Kırklareli Istranca ormanlarından humuslu doğal orman toprağı. Kimyasal gübre içermez; saksı, bahçe ve çim alanında kullanılır.",
   "kul": [
    "Toprak karışımı",
    "Sebze bahçesi",
@@ -1065,7 +1065,7 @@
   ],
   "uygun": "Mezar bakımı, mevsimlik çiçek dikimi, çiçeklik ve küçük peyzaj alanlarında üst katman dolgusu için uygundur.",
   "seo_baslik": "HG Mezar Toprağı | Perlit ve Solucan Gübreli | Tohum Express",
-  "seo_aciklama": "Elenmiş orman toprağı, perlit ve solucan gübresiyle hazırlanmış mezar toprağı. 5–10 cm üst katman olarak serilir; 5, 10, 20 ve 40 litre seçenekleri.",
+  "seo_aciklama": "Elenmiş orman toprağı, perlit ve solucan gübresiyle hazırlanmış mezar toprağı. 5–10 cm üst katman olarak serilir.",
   "kul": [
    "Çiçek ve süs bitkisi",
    "Toprak karışımı"
@@ -1147,7 +1147,7 @@
   ],
   "uygun": "Lotus (Nelumbo) ve nilüfer (Nymphaea) yetiştiriciliği, süs havuzları, su bahçeleri ve geniş su bitkisi kapları için uygundur.",
   "seo_baslik": "HG Lotus Nilüfer Toprağı | Bentonitli Karışım | Tohum Express",
-  "seo_aciklama": "Lotus ve nilüfer için torf, bentonit ve solucan gübreli su bitkisi toprağı. Hamur kıvamında hazırlanıp suya indirilir; 5, 10, 20 ve 40 litre.",
+  "seo_aciklama": "Lotus ve nilüfer için torf, bentonit ve solucan gübreli su bitkisi toprağı. Hamur kıvamında hazırlanıp suya indirilir.",
   "kul": [
    "Su bitkisi",
    "Çiçek ve süs bitkisi"
@@ -1336,7 +1336,7 @@
   ],
   "uygun": "Atatürk çiçeği ile hafif asidik (yaklaşık pH 5,5–6,5) ve süzek toprak seven benzer saksı çiçekleri için uygundur.",
   "seo_baslik": "HG Atatürk Çiçeği Toprağı | Noel Yıldızı İçin | Tohum Express",
-  "seo_aciklama": "Atatürk çiçeği için sphagnum torf ve kalın perlitli süzek saksı toprağı. Kök çürümesi ve yaprak dökümüne karşı; 5, 10, 20 ve 40 litre seçenekleri.",
+  "seo_aciklama": "Atatürk çiçeği için sphagnum torf ve kalın perlitli süzek saksı toprağı. Kök çürümesi ve yaprak dökümüne karşı.",
   "kul": [
    "Çiçek ve süs bitkisi",
    "Salon bitkisi"
@@ -1448,7 +1448,7 @@
   ],
   "uygun": "Paşa kılıcı (Sansevieria) türleri ile kuru toprağı seven benzer salon bitkileri için uygundur.",
   "seo_baslik": "HG Paşa Kılıcı (Sansevieria) Toprağı | Tohum Express",
-  "seo_aciklama": "Pomza ve perlit ağırlıklı, suyu çabuk bırakan paşa kılıcı toprağı. Sphagnum torf, cocopeat ve leonardit içerir; 5, 10, 20 ve 40 litre seçenekleri.",
+  "seo_aciklama": "Pomza ve perlit ağırlıklı, suyu çabuk bırakan paşa kılıcı toprağı. Sphagnum torf, cocopeat ve leonardit içerir.",
   "kul": [
    "Salon bitkisi",
    "Kaktüs ve sukulent",
@@ -1584,7 +1584,7 @@
   ],
   "uygun": "Benjamin için hazırlanmıştır; kauçuk ve keman yapraklı kauçuk gibi diğer Ficus türlerinde de kullanılabilir.",
   "seo_baslik": "HG Benjamin Saksı Toprağı | Ficus Toprağı | Tohum Express",
-  "seo_aciklama": "Sphagnum torf, cocopeat, perlit, leonardit ve solucan gübreli benjamin toprağı. Nemi dengeli, çamurlaşmayan yapı; Ficus türleri için 5–40 litre.",
+  "seo_aciklama": "Sphagnum torf, cocopeat, perlit, leonardit ve solucan gübreli benjamin toprağı. Nemi dengeli, çamurlaşmayan yapı; Ficus türleri için uygundur.",
   "kul": [
    "Salon bitkisi",
    "Toprak karışımı"
@@ -1612,7 +1612,7 @@
   ],
   "uygun": "Calathea, Maranta, Stromanthe ve Ctenanthe gibi aydınlık ama doğrudan güneş görmeyen yerde tutulan dua çiçekleri için uygundur.",
   "seo_baslik": "HG Dua Çiçeği Saksı Toprağı | Calathea, Maranta | Tohum Express",
-  "seo_aciklama": "Calathea ve Maranta için %40 torflu, perlitle havalandırılmış dua çiçeği toprağı. Nemi korur, suyu tabanda biriktirmez; 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Calathea ve Maranta için %40 torflu, perlitle havalandırılmış dua çiçeği toprağı. Nemi korur, suyu tabanda biriktirmez.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -1640,7 +1640,7 @@
   ],
   "uygun": "Strelitzia reginae ve Strelitzia nicolai için, iç mekânda ve dış mekân saksılarında kullanılır.",
   "seo_baslik": "HG Starliçe & Cennet Kuşu Toprağı | Strelitzia | Tohum Express",
-  "seo_aciklama": "Strelitzia reginae ve nicolai için perlitli, büyük saksıda sıkışmayan toprak. Torf, cocopeat, solucan gübresi ve leonardit içerir; 5–40 litre.",
+  "seo_aciklama": "Strelitzia reginae ve nicolai için perlitli, büyük saksıda sıkışmayan toprak. Torf, cocopeat, solucan gübresi ve leonardit içerir.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -1668,7 +1668,7 @@
   ],
   "uygun": "Alocasia ve Colocasia gibi geniş yapraklı tropikal bitkilerin iç mekân ve gölge dış mekân saksıları için uygundur.",
   "seo_baslik": "HG Fil Kulağı Toprağı | Alocasia ve Colocasia | Tohum Express",
-  "seo_aciklama": "Alocasia ve Colocasia için nemli kalan ama çamurlaşmayan fil kulağı toprağı. %40 torf, %25 cocopeat, %20 perlit içerir; 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Alocasia ve Colocasia için nemli kalan ama çamurlaşmayan fil kulağı toprağı. %40 torf, %25 cocopeat, %20 perlit içerir.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -1751,7 +1751,7 @@
   ],
   "uygun": "Dracaena marginata ile mutlu bambu ve Dracaena fragrans gibi benzer isteklere sahip Dracaena türleri için uygundur.",
   "seo_baslik": "HG Ejder Ağacı Toprağı | Dracaena Toprağı | Tohum Express",
-  "seo_aciklama": "Kalın perlitli, suyu tabanda tutmayan ejder ağacı toprağı. Sphagnum torf, cocopeat, solucan gübresi ve leonardit içerir; Dracaena için 5–40 litre.",
+  "seo_aciklama": "Kalın perlitli, suyu tabanda tutmayan ejder ağacı toprağı. Sphagnum torf, cocopeat, solucan gübresi ve leonardit içerir; Dracaena türleri için.",
   "kul": [
    "Salon bitkisi",
    "Toprak karışımı"
@@ -1828,7 +1828,7 @@
   ],
   "uygun": "Aloe vera başta olmak üzere fazla nemden hoşlanmayan etli yapraklı saksı bitkileri için uygundur.",
   "seo_baslik": "HG Aloe Vera Toprağı | Orman Topraklı Karışım | Tohum Express",
-  "seo_aciklama": "Aloe vera için orman toprağı, pomza ve perlitli hızlı süzülen saksı toprağı. Torf, leonardit ve solucan gübresi içerir. 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Aloe vera için orman toprağı, pomza ve perlitli hızlı süzülen saksı toprağı. Torf, leonardit ve solucan gübresi içerir.",
   "kul": [
    "Kaktüs ve sukulent",
    "Salon bitkisi"
@@ -1857,7 +1857,7 @@
   ],
   "uygun": "Kauçuk ağacı (Ficus elastica) ve kökünde su beklemesini sevmeyen diğer büyük yapraklı fikus türleri için uygundur.",
   "seo_baslik": "HG Kauçuk Ağacı Toprağı | Ficus Elastica | Tohum Express",
-  "seo_aciklama": "Ficus elastica için pomza ve perlitli drenajlı saksı toprağı. Torf ve cocopeat nemi korur, solucan gübresi besin verir. 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Ficus elastica için pomza ve perlitli drenajlı saksı toprağı. Torf ve cocopeat nemi korur, solucan gübresi besin verir.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -1968,7 +1968,7 @@
   ],
   "uygun": "Barış çiçeği ile kalatea, filodendron gibi nemli ama havadar toprak isteyen iç mekân bitkileri için uygundur.",
   "seo_baslik": "Barış Çiçeği (Spathiphyllum) Toprağı | Tohum Express",
-  "seo_aciklama": "Barış çiçeği için sphagnum torf ve cocopeat ağırlıklı, perlitli saksı toprağı. Nemi dengeli tutar, suyu biriktirmez. 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Barış çiçeği için sphagnum torf ve cocopeat ağırlıklı, perlitli saksı toprağı. Nemi dengeli tutar, suyu biriktirmez.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -1996,7 +1996,7 @@
   ],
   "uygun": "Difenbahya ile monstera, filodendron, aglaonema ve barış çiçeği gibi nemli ama havadar toprak isteyen yapraklı iç mekân bitkileri için uygundur.",
   "seo_baslik": "HG Difenbahya Saksı Toprağı | Dieffenbachia | Tohum Express",
-  "seo_aciklama": "Dieffenbachia'nın hassas kökleri için sphagnum torf, cocopeat ve %20 perlitli hafif saksı toprağı. Çamurlaşmaz, nemi dengeli tutar. 5–40 litre.",
+  "seo_aciklama": "Dieffenbachia'nın hassas kökleri için sphagnum torf, cocopeat ve %20 perlitli hafif saksı toprağı. Çamurlaşmaz, nemi dengeli tutar.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -2024,7 +2024,7 @@
   ],
   "uygun": "Para ağacı (Pachira aquatica) ve gövdesinde su depolayan benzeri iç mekân bitkileri için uygundur.",
   "seo_baslik": "HG Para Ağacı Saksı Toprağı | Pachira | Tohum Express",
-  "seo_aciklama": "Pachira aquatica için torf, cocopeat ve %20 perlitli drenajlı saksı toprağı. Gövdede su depolayan para ağacında aşırı ıslaklığı önler. 5–40 litre.",
+  "seo_aciklama": "Pachira aquatica için torf, cocopeat ve %20 perlitli drenajlı saksı toprağı. Gövdede su depolayan para ağacında aşırı ıslaklığı önler.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -2052,7 +2052,7 @@
   ],
   "uygun": "Şeflera (Schefflera) türleri ve gevşek, havadar toprak isteyen diğer yapraklı iç mekân bitkileri için uygundur.",
   "seo_baslik": "HG Şeflera (Schefflera) Toprağı | Lifli Torf | Tohum Express",
-  "seo_aciklama": "Şeflera için lifli sphagnum torf, cocopeat ve perlitli gevşek saksı toprağı. Sıkışmayı ve suyun dipte birikmesini azaltır. 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Şeflera için lifli sphagnum torf, cocopeat ve perlitli gevşek saksı toprağı. Sıkışmayı ve suyun dipte birikmesini azaltır.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"
@@ -2080,7 +2080,7 @@
   ],
   "uygun": "Antoryum (Anthurium, alev çiçeği) ve kökleri havadar ortam isteyen diğer tropik saksı bitkileri için uygundur.",
   "seo_baslik": "HG Antoryum Çiçeği Toprağı | %35 Perlitli | Tohum Express",
-  "seo_aciklama": "Anthurium'un hava isteyen kökleri için %35 perlitli, torf ve cocopeatlı saksı toprağı. Nemi korur, suyu hızla süzer. 5, 10, 20, 40 litre.",
+  "seo_aciklama": "Anthurium'un hava isteyen kökleri için %35 perlitli, torf ve cocopeatlı saksı toprağı. Nemi korur, suyu hızla süzer.",
   "kul": [
    "Salon bitkisi",
    "Çiçek ve süs bitkisi"

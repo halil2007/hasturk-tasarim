@@ -62,7 +62,7 @@ H['Doğal Taş Podima Beyaz Tamburlu Taş - 25/40 MM'] = dict(
 
 H['HG Fidan Toprağı'] = dict(
     pageTitle='HG Fidan Toprağı, Fidan Dikim Karışımı | HasTürk Gübre',
-    description='HG Fidan Toprağı: orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren dikim karışımı. Tüplü ve açık köklü fidanlar için; 5-10-20-40 Lt.',
+    description='HG Fidan Toprağı: orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren dikim karışımı. Tüplü ve açık köklü fidanlar için.',
     html='''<p>Fidanı toprağa alırken en önemli karar doğru dikim toprağıdır. Genç kökler hem besine hem de iyi havalanmaya ihtiyaç duyar. HG Fidan Toprağı, tohumdan çıkan ya da tüplü veya açık köklü alınan fidanların ilk gelişim dönemi için hazırlanmış bir karışımdır; amaç fidanın dikim şokunu azaltmak ve kök gelişimini desteklemektir.</p>
 <h2>Karışımda Neler Var?</h2>
 <ul><li><strong>Orman toprağı:</strong> karışımın ana gövdesi; organik orman florasını dikim çukuruna taşır, faydalı mikroorganizma etkinliğini artırır</li>
@@ -100,7 +100,7 @@ H['Pomsan 5 Litre Basınçlı Ilaçlama Pompası K-91'] = dict(
 
 H['Premium İthal Torf | Vermikülitli Özel Karışım'] = dict(
     pageTitle='Güzelbahçe Premium İthal Torf Vermikülitli | HasTürk Gübre',
-    description='Güzelbahçe premium ithal torf: perlit, cocopeat ve vermikülit katkılı hazır karışım. Tohum, fide, salon ve balkon bitkileri için; 5-10-20-40 litre.',
+    description='Güzelbahçe premium ithal torf: perlit, cocopeat ve vermikülit katkılı hazır karışım. Tohum, fide, salon ve balkon bitkileri için.',
     html='''<p>Güzelbahçe Premium İthal Torf, ithal organik torfun perlit, cocopeat ve vermikülit ile zenginleştirildiği hazır bir yetiştirme karışımıdır. Su tutma, havalanma ve drenajı bir arada sağlamak için hazırlanmıştır. 5, 10, 20 ve 40 litrelik ambalaj seçenekleriyle küçük saksılardan büyük bahçe işlerine kadar kullanılabilir.</p>
 <h2>Dört Bileşen</h2>
 <ul><li><strong>Vermikülit:</strong> doğal bir mineral; havalanmayı artırır, suyu ve besini tutup köklere yavaş verir, kalsiyum, magnezyum ve potasyum içerir</li>

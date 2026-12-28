@@ -16,6 +16,9 @@ if (!slug) throw new Error('kullanım: <slug>');
 const P = new URL('../veri/tohumexpress/yeni-topraklar/' + slug + '/', import.meta.url);
 const D = JSON.parse(readFileSync(new URL('metin.json', P), 'utf8'));
 if (D.slug !== slug) throw new Error('metin.json slug uyuşmuyor');
+// Meta başlık/açıklamada paket boyu listesi olmaz (sahibinin isteği, Aralık 2026): "5-10-20-40 Lt", "5, 10, 20 ve 40 litre", "5–40 Lt" vb.
+const OLCU = /\d+(?:[.,]\d+)?\s*(?:lt|l|litre|kg|g|gr|ml)?(?:\s*(?:[-–—/|]|,\s|\bve\b|\bile\b)\s*\d+(?:[.,]\d+)?\s*(?:lt|l|litre|kg|g|gr|ml)?)+\s*(?:lt|l|litre|litrelik|kg|g|gr|ml)\b/i;
+for (const s of ['te', 'tk', 'td', 'hg', 'hasturk_asil']) for (const a of ['metab', 'meta']) if (D[s] && OLCU.test(D[s][a] || '')) throw new Error(`metin.json ${s}.${a} içinde paket boyu listesi var: ${D[s][a]}`);
 
 async function kayit(M) {
   const G = KLASOR + slug;
