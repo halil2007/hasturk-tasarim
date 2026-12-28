@@ -52,7 +52,7 @@ export const URUNLER = {
     kaynak: 'https://gunomac.com.tr/urun/guno-mac-akulu-tirpan-sarj-adaptoru/',
     gorsel: ['gunomac-akulu-tirpan-sarj-adaptoru'],
     hg: {
-      metab: 'Gunomac Akülü Tırpan Şarj Adaptörü – 21V 4.0Ah Akü İçin',
+      metab: 'Gunomac Akülü Tırpan Şarj Adaptörü',
       meta: 'Gunomac akülü tırpanın 21V 4.0Ah Li-ion aküsünü (GNM-B01) şarj eden orijinal yedek adaptör. Duvar prizine takılır, yuvarlak DC fişle aküye bağlanır.',
       aciklama: [
         `<p><strong>Gunomac Akülü Tırpan Şarj Adaptörü</strong>, ${T}’ın 21V 4.0Ah Li-ion aküsünü (model GNM-B01) şarj etmek için üretilmiş orijinal yedek şarj adaptörüdür.</p>`,
@@ -89,7 +89,7 @@ export const URUNLER = {
       ].join(''),
     },
     td: {
-      metab: 'Gunomac Tırpan Şarj Adaptörü, 21V Li-ion Akü Uyumlu',
+      metab: 'Gunomac Akülü Tırpan Şarj Adaptörü',
       meta: 'Gunomac akülü tırpan için orijinal yedek şarj adaptörü: 21V 4.0Ah Li-ion GNM-B01 aküyü şarj eder. İki pimli priz fişi ve yuvarlak DC çıkış fişi vardır.',
       aciklama: [
         `<p>Bu ürün, ${T}’ın aküsünü şarj eden orijinal yedek adaptördür; 21V 4.0Ah Li-ion GNM-B01 aküyle kullanılır.</p>`,
@@ -115,7 +115,7 @@ export const URUNLER = {
       ].join(''),
     },
     te: {
-      metab: 'Gunomac Akülü Tırpan Şarj Cihazı (21V 4.0Ah Akü)',
+      metab: 'Gunomac Akülü Tırpan Şarj Adaptörü',
       meta: 'Gunomac akülü tırpan şarj adaptörü: 21V 4.0Ah Li-ion GNM-B01 aküyü şarj eden duvar tipi orijinal yedek parça. Aküye yuvarlak DC fişle bağlanır.',
       aciklama: [
         `<p><strong>Gunomac Akülü Tırpan Şarj Adaptörü</strong>, ${T} ile kullanılan 21V 4.0Ah Li-ion aküyü (GNM-B01) şarj eden orijinal yedek şarj cihazıdır.</p>`,
@@ -144,7 +144,7 @@ export const URUNLER = {
       ].join(''),
     },
     tk: {
-      metab: 'Gunomac Tırpan Şarj Adaptörü – Orijinal Yedek Parça',
+      metab: 'Gunomac Akülü Tırpan Şarj Adaptörü',
       meta: 'Gunomac akülü tırpanın 21V 4.0Ah Li-ion GNM-B01 aküsü için orijinal şarj adaptörü. Duvar prizine takılır, aküye yuvarlak DC fişle bağlanır.',
       aciklama: [
         `<p>Gunomac Akülü Tırpan Şarj Adaptörü, ${T}’ın 21V 4.0Ah Li-ion aküsünü (GNM-B01) şarj eden orijinal yedek parçadır.</p>`,
@@ -169,7 +169,7 @@ export const URUNLER = {
     kaynak: 'https://gunomac.com.tr/urun/guno-mac-akulu-tirpan-batarya/',
     gorsel: ['gunomac-akulu-tirpan-bataryasi', 'gunomac-akulu-tirpan-bataryasi-2'],
     hg: {
-      metab: 'Gunomac Akülü Tırpan Bataryası 21V 4.0Ah Li-ion GNM-B01',
+      metab: 'Gunomac Akülü Tırpan Bataryası',
       meta: 'Gunomac akülü tırpan için orijinal 21V 4.0Ah Li-ion yedek akü (GNM-B01). Tek şarjla 45 dakikaya kadar çalışır, kızaklı yapısıyla tırpana takılır.',
       aciklama: [
         `<p><strong>Gunomac Akülü Tırpan Bataryası</strong>, ${T} için üretilmiş orijinal 21V 4.0Ah lityum iyon (Li-ion) yedek aküdür (model GNM-B01) ve tek şarjla 45 dakikaya kadar kesintisiz çalışma sağlar.</p>`,
@@ -203,7 +203,7 @@ export const URUNLER = {
       ].join(''),
     },
     td: {
-      metab: 'Gunomac Tırpan Yedek Aküsü 21V 4Ah, 45 Dakika Çalışma',
+      metab: 'Gunomac Akülü Tırpan Bataryası',
       meta: 'Gunomac akülü tırpan için 21V 4.0Ah Li-ion yedek akü, model GNM-B01. Tek şarjla 45 dakikaya kadar çalışır; kızaklı yapısıyla tırpana kolayca takılır.',
       aciklama: [
         `<p>Bu ürün, ${T} için orijinal 21V 4.0Ah Li-ion yedek aküdür (GNM-B01); tek şarjla 45 dakikaya kadar çalışır.</p>`,
@@ -230,7 +230,7 @@ export const URUNLER = {
       ].join(''),
     },
     te: {
-      metab: 'Gunomac 21V 4.0Ah Tırpan Bataryası, Li-ion GNM-B01',
+      metab: 'Gunomac Akülü Tırpan Bataryası',
       meta: 'Gunomac akülü tırpan bataryası: 21V 4.0Ah Li-ion GNM-B01 orijinal yedek akü. Tek şarjla 45 dakikaya kadar çalışma, kızaklı takma yapısı, CE işaretli.',
       aciklama: [
         `<p><strong>Gunomac Akülü Tırpan Bataryası</strong>, ${T} ile kullanılan GNM-B01 model, 21V 4.0Ah Li-ion orijinal yedek aküdür; tek şarjla 45 dakikaya kadar çalışır.</p>`,
@@ -259,7 +259,7 @@ export const URUNLER = {
       ].join(''),
     },
     tk: {
-      metab: 'Gunomac Akülü Tırpan Yedek Akü – 21V 4.0Ah Li-ion',
+      metab: 'Gunomac Akülü Tırpan Bataryası',
       meta: 'Gunomac akülü tırpan için orijinal GNM-B01 yedek akü: 21V, 4.0Ah, Li-ion. Tek şarjla 45 dakikaya kadar çalışır; tırpana kızaklı yapıyla takılır.',
       aciklama: [
         `<p>Gunomac Akülü Tırpan Bataryası, ${T} için orijinal 21V 4.0Ah Li-ion yedek aküdür (GNM-B01); tek şarjla 45 dakikaya kadar kullanım sağlar.</p>`,
@@ -286,6 +286,7 @@ if (process.argv[1] && process.argv[1].endsWith('gunomac-tirpan-yedek-metin.mjs'
   for (const [s, u] of Object.entries(URUNLER)) for (const m of ['hg', 'td', 'te', 'tk']) {
     const x = u[m];
     if (x.metab.length > 60) hata.push(`${s} ${m} metab ${x.metab.length}`);
+    if (x.metab !== u.ad) hata.push(`${s} ${m} meta başlık satış adı değil`); // sahibinin kuralı, Aralık 2026: başlığa ek ayrıntı yazılmaz
     if (x.meta.length < 120 || x.meta.length > 160) hata.push(`${s} ${m} meta ${x.meta.length}`);
     if (/₺|TL\b|indirim|fırsat|kaçırma|en iyi|uygun fiyat|\d+\s*(?:Lt|lt|L)\b/.test(x.metab + ' ' + x.meta)) hata.push(`${s} ${m} meta yasak kelime`);
     if (/₺|\bTL\b|indirim|fırsat/.test(x.aciklama)) hata.push(`${s} ${m} açıklamada fiyat/satış dili`);

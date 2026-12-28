@@ -58,8 +58,8 @@ const BAKIM = [
 
 // ---------- HasTürk Gübre: en kapsamlı metin ----------
 const hg = {
-  metab: 'Gunomac 16 Lt Pompa Bataryası 12V 8Ah, Kapalı Tip SLA Akü',
-  meta: '16 litre akülü sırt ilaçlama pompası için Gunomac 12V 8Ah kapalı tip kurşun asit yedek batarya. Bakım gerektirmez, kablo soketleriyle pompaya bağlanır.',
+  metab: AD,
+  meta: '16 litre akülü sırt ilaçlama pompası için Gunomac 12V 8Ah kapalı tip kurşun asit yedek batarya. Pompaya kablo soketleriyle bağlanır.',
   aciklama: [
     `<p><strong>${AD}, 16 litrelik akülü sırt ilaçlama pompasında zayıflayan, şarj tutmayan ya da ömrünü tamamlamış bataryanın yerine takılan, bakım gerektirmeyen 12 V 8 Ah kapalı tip kurşun asit (SLA) yedek bataryadır.</strong> Gunomac bu bataryayı ${POMPA} için belirtir.</p>`,
     '<p>Akülü ilaçlama pompalarında zamanla en çok yıpranan parça bataryadır. Şarjı çabuk biten, basıncı düşen ya da hiç çalışmayan bir pompada çoğu zaman pompanın tamamını değil, yalnız bataryayı değiştirmek yeterlidir. Batarya pompanın batarya yuvasına doğrudan takılır ve kablo soketleri bağlanarak kullanılır.</p>',
@@ -87,8 +87,8 @@ const hg = {
 
 // ---------- Tarım Dünyası ----------
 const td = {
-  metab: 'Gunomac 12V 8Ah İlaçlama Pompası Aküsü, 16 Lt Sırt Tipi',
-  meta: 'Gunomac 12V 8Ah yedek akü, 16 litre akülü sırt ilaçlama pompası için. Bakım gerektirmeyen kapalı tip kurşun asit yapı; şarj değerleri ve değişim adımları.',
+  metab: AD,
+  meta: 'Gunomac 12V 8Ah yedek akü, 16 litre akülü sırt ilaçlama pompası için. Kapalı tip kurşun asit yapı; şarj değerleri ve değişim adımları.',
   aciklama: [
     `<p><strong>${AD}, 16 litre akülü sırt ilaçlama pompalarında şarj tutmayan bataryanın yerine takılan 12 V 8 Ah, bakım gerektirmeyen kapalı tip kurşun asit yedek bataryadır.</strong></p>`,
     `<p>Pompanın şarjı çabuk bitiyor, basınç düşüyor ya da motor hiç çalışmıyorsa sorun çoğu zaman bataryadadır; bu durumda yalnız bataryayı değiştirmek yeterlidir. Üretici bataryayı ${POMPA} için önerir.</p>`,
@@ -111,7 +111,7 @@ const td = {
 
 // ---------- Tohum Express ----------
 const te = {
-  metab: 'Gunomac Pompa Bataryası 12V 8Ah, Akülü Sırt Pompası İçin',
+  metab: AD,
   meta: 'Akülü sırt ilaçlama pompasının şarj tutmayan aküsü için Gunomac 12V 8Ah yedek batarya. Kapalı tip kurşun asit, grafen teknolojili ve CE işaretlidir.',
   aciklama: [
     `<p><strong>${AD}, şarjı çabuk biten ya da hiç çalışmayan 16 litre akülü sırt ilaçlama pompasına takılan 12 V 8 Ah yedek bataryadır.</strong> Kapalı tip kurşun asit (SLA) yapıdadır, bakım gerektirmez; etikette grafen teknolojisiyle üretildiği ve CE işareti yer alır.</p>`,
@@ -137,7 +137,7 @@ const te = {
 
 // ---------- Toprak Karışımları ----------
 const tk = {
-  metab: 'Gunomac 16 Lt Pompa Aküsü 12V 8Ah, Bakım Gerektirmez',
+  metab: AD,
   meta: 'Gunomac 12V 8Ah yedek batarya, 16 litre akülü sırt ilaçlama pompası için. Kapalı tip kurşun asit; orijinal adaptörle şarj, kışın 2 ayda bir bakım şarjı.',
   aciklama: [
     `<p><strong>${AD}, 16 litre akülü sırt ilaçlama pompasında yıpranan bataryanın yerine takılan 12 V 8 Ah kapalı tip kurşun asit yedek bataryadır.</strong> Bahçede ve serada kullandığınız pompa şarj tutmuyorsa çoğu zaman bataryayı değiştirmek yeterlidir.</p>`,
@@ -170,7 +170,9 @@ for (const s of ['hg', 'td', 'te', 'tk']) {
   if (!M.metab.includes('Gunomac') || !/12V 8Ah/.test(M.metab)) throw new Error(s + ' metab marka/12V 8Ah');
   if (YASAK.test(M.metab + ' ' + M.meta) || /\bTL\b|₺|fiyat|indirim/.test(M.aciklama)) throw new Error(s + ' yasak ibare');
 }
-if (new Set(['hg', 'td', 'te', 'tk'].map((s) => METIN[s].aciklama)).size !== 4 || new Set(['hg', 'td', 'te', 'tk'].map((s) => METIN[s].metab)).size !== 4) throw new Error('metinler aynı');
+if (new Set(['hg', 'td', 'te', 'tk'].map((s) => METIN[s].aciklama)).size !== 4 ) throw new Error('metinler aynı');
+// Meta başlık 4 mağazada satış adıyla birebir aynı (sahibinin kuralı, Aralık 2026: başlığa ek ayrıntı yazılmaz).
+if (['hg', 'td', 'te', 'tk'].some((s) => METIN[s].metab !== AD)) throw new Error('meta başlık satış adı değil');
 
 if (process.argv[1] && process.argv[1].endsWith('gunomac-pompa-bataryasi-metin.mjs')) {
   writeFileSync(new URL('../veri/tohumexpress/' + SLUG + '/metin.json', import.meta.url), JSON.stringify(METIN, null, 1));
