@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+# DEVRE DIŞI (28 Aralık 2026): bitkim.com ürünleri kaldırıldı; "bitkim" deposu kapatıldı (aktif/satış kapalı, geçmiş kayıtlar için duruyor).
 # bitkim.com deposu (Aralık 2026): "bitkim" adlı sanal depo açılır; Bitkiler kategorisindeki bitkim.com kaynaklı tüm ürünlerin
 # (SKU BK + 10 onaltılık) stoğu bu depoya taşınır. Toplam stok değişmez, katalog yazılmaz; yalnız "depolar", "depo-stok" ve
 # "depo-hareket" güncellenir. Önce üçünün yedeği alınır. Kuru çalıştırma varsayılan; --kv ile yazar.
 #   CLOUDFLARE_API_TOKEN=proxy-injected python3 scripts/tohumexpress-bitkim-depo.py [--kv]
 import importlib.util, json, os, re, sys, time, uuid
+sys.exit('bitkim.com deposu kapalı: ürünler 28 Aralık 2026\'da kaldırıldı')
 from datetime import datetime, timezone
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location('e', os.path.join(KOK, 'scripts/tohumexpress-ekipman-ekle.py')); E = importlib.util.module_from_spec(spec); spec.loader.exec_module(E)

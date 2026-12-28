@@ -1,3 +1,5 @@
+// KALDIRILDI (kullanıcı isteği, 28 Aralık 2026): bitkim.com ürünleri tüm mağazalardan silindi; takip, fiyat/stok eşitleme ve eşik kapatma
+// çalışmaz (worker zamanlayıcısından çağrılmaz, iki işlev de hemen döner). Kod yalnız geçmiş raporların biçimi için duruyor.
 // Canlı bitki tedarikçi takibi (kullanıcı isteği, 17 Aralık 2026; otomatik güncelleme aynı gün eklendi):
 // Bitkiler kategorisindeki (canlı ve yapay) ürünlerin tedarikçi sayfalarını (bitkim.com, ikas mağazası) günde üç tur (TSİ 06, 12, 21) okur ve
 // bir önceki turla karşılaştırır:
@@ -22,6 +24,7 @@ const SITE = 'https://bitkim.com';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; TohumExpressStokTakip)', 'Accept-Language': 'tr-TR,tr' };
 export const DURUM = 'bitkim-takip:durum', RAPOR = 'bitkim-takip:rapor', ISTEK = 40, KAR = 1.25, ESIK = 5;
 export const SLOTLAR = [3, 9, 18];
+export const KAPALI = true; // bitkim.com ürünleri kaldırıldı (28 Aralık 2026)
 // Şu andan önceki son tur başlangıç saati (ms)
 export function sonSlot(simdi) {
   const g = new Date(simdi); g.setUTCMinutes(0, 0, 0);
@@ -122,6 +125,7 @@ export async function bitkimUygula(env, BASE, simdi, guvenli, esik = ESIK) {
 
 // Saatlik: bizde (sipariş sonrası) eşiğin altına düşen bitkim seçeneklerini hemen kapat
 export async function bitkimEsikKapat(env, BASE, a = {}) {
+  if (KAPALI) return 0;
   if (!env || !env.SIPARIS || a.bitkim_otomatik === false) return 0; const esik = esikAl(a);
   const S = Object.values(bizdekiler(await katalogOku(env))).filter((b) => b.stok != null && b.stok > 0 && b.stok < esik).map((b) => [b.a, 0]);
   if (!S.length) return 0; const L = await depolarOku(env);
@@ -131,6 +135,7 @@ export async function bitkimEsikKapat(env, BASE, a = {}) {
 }
 
 export async function bitkimTakip(env, opt = {}) {
+  if (KAPALI) return null;
   if (!env || !env.SIPARIS) return null;
   const f = opt.fetch || fetch, simdi = opt.simdi || Date.now();
   const ara = opt.bekle ?? 1200, uyu = (ms) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : null);

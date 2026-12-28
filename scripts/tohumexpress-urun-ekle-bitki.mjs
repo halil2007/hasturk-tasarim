@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// DEVRE DIŞI (28 Aralık 2026): bitkim.com ürünleri kaldırıldı; veri/tohumexpress/bitki-urunler.json boş. KLASOR ve uuid5 başka betiklerde kullanılıyor.
 // Yeni ürünler (Tohum Express): Canlı Bitkiler kategorisi (salon, ofis, balkon bitkileri; tedarikçi bitkim.com, Aralık 2026).
 // Yöntem fide-hf / hibiscus betikleriyle aynı: her kayıt panelin "Yeni ürün" isteğiyle (POST /api/v1/products →
 // src/tohumexpress/katalog-api.js urunApi) bellekteki bir KV üzerinde oluşturulur, çıktı JSON'a yazılır.

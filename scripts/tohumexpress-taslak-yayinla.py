@@ -235,15 +235,13 @@ def _bitki_menu():
     except FileNotFoundError: return []
     M = []
     for ust, turler in A['agac']:
+        if not any(aktif for _t, _n, aktif in turler): continue   # satışta ürünü olmayan başlık menüde gösterilmez (28 Aralık 2026)
         M.append(('#' + ust, 'bitki', ust))
         M += [(t, 'bitki', t) for t, _n, aktif in turler if aktif > 3]
     return M
-BITKI_MENU = _bitki_menu() + [
-    ('#Yapay Bitkiler', 'bitki', None),
-    ('Yapay Ağaçlar ve Bitkiler', 'bitki', 'Yapay Ağaçlar ve Bitkiler'), ('Yapay Çiçekler ve Buketler', 'bitki', 'Yapay Çiçekler ve Buketler'),
-    ('Yapay Yılbaşı Ağaçları', 'bitki', 'Yapay Yılbaşı Ağaçları'),
-]
-BITKI_ACK = 'Salon, ofis, balkon ve bahçe için canlı bitkiler (iç mekân bitkileri, çiçekli saksı bitkileri, orkideler, kaktüs ve sukulentler, dış mekân ve bahçe bitkileri) ile bakım istemeyen yapay ağaçlar, çiçekler ve yılbaşı ağaçları.'
+# Yapay bitkiler (bitkim.com) ve bitkim.com canlı bitkileri 28 Aralık 2026'da kaldırıldı (kullanıcı isteği); yapay alt kategoriler 301 ile /bitkiler'e.
+BITKI_MENU = _bitki_menu()
+BITKI_ACK = 'Salon, balkon ve bahçe için canlı bitkiler: iç mekân bitkileri, kaktüs ve sukulentler, dış mekân ve bahçe bitkileri.'
 # Tek seçenekli ürün (kullanıcı isteği, 17 Aralık 2026): kartta "1 seçenek · Seç" yerine "Sepete ekle"; tıklayınca o seçenek doğrudan sepete girer, "'den başlayan" yazmaz
 def tek_secenek(h):
     h = h.replace("VARY[s] ? `${VARY[s].v.length} seçenek · Seç`", "VARY[s] && VARY[s].v.length > 1 ? `${VARY[s].v.length} seçenek · Seç`")
@@ -356,7 +354,7 @@ var kur=function(c,K){
  b.src=I(String(y).replace('image_1080','image_540'));a.after(b)};
 document.addEventListener('mouseover',function(e){var c=e.target&&e.target.closest&&e.target.closest('.card');if(!c||c.dataset.k2)return;c.dataset.k2='1';yukle().then(function(K){if(c.matches(':hover'))kur(c,K);else delete c.dataset.k2})},{passive:true})})();</script>"""
 # Masaüstü mega menüler: tüm menüler tek düzende (aynı sütun yapısı, yazı boyutu, başlık/alt bağlantı biçimi)
-# ve her birinde "Çok satanlar" kutusu. Kutuya satış sayısına göre (ONERI_EK.pop; bitkilerde bitkim sıralaması)
+# ve her birinde "Çok satanlar" kutusu. Kutuya satış sayısına göre (ONERI_EK.pop; bitkilerde veri/tohumexpress/bitki-sira.json sırası)
 # farklı alt kategorilerden adaylar konur; sayfada stokta olan ve gizli olmayan ilk 4 aday gösterilir.
 MEGA_GRUP = {'sebze': ('te-sebze', 'te-ata', 'te-aroma', 'te-cicek', 'te-cim', 'te-meyve', 'te-set'), 'fide': ('te-fide',), 'bitki': ('te-bitki',),
              'toprak': ('te-toprak',), 'gubre': ('te-gubre',), 'yatak': ('te-yatak', 'te-saksi'), 'saksi': ('te-yatak', 'te-saksi'), 'ekipman': ('te-ilaclama', 'te-elaleti', 'te-hasere')}
@@ -649,7 +647,7 @@ KAT_BASLIK = {
     'gubre': 'Gübreler: Solucan Gübresi, Hümik Asit, Leonardit, Bitki Besini', 'yatak': 'Bahçe Yatakları ve Kuleleri: Yükseltilmiş Sebze Yatağı',
     'saksi': 'Saksılar: İç ve Dış Mekân Dekoratif Saksı, Viyol', 'ekipman': 'Bahçe Ekipmanları: İlaçlama Pompası ve Bahçe El Aletleri',
     'hasere': 'Halk Sağlığı Ürünleri: Böcek, Sinek ve Fare İlaçları',
-    'bitki': 'Bitkiler: Canlı Salon Bitkileri ve Yapay Bitkiler',
+    'bitki': 'Canlı Bitkiler: Salon, Balkon ve Bahçe Bitkileri',
 }
 def kat_seo():
     h = open(os.path.join(TASLAK, 'tohumexpress-kategori.html'), encoding='utf-8').read()

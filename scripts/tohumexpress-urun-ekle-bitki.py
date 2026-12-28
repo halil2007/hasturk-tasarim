@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# DEVRE DIŞI (kullanıcı isteği, 28 Aralık 2026): bitkim.com ürünleri tüm mağazalardan kaldırıldı, bir daha eklenmez.
+# Veri dosyası boşaltıldı; betik çalıştırılınca hemen çıkar. (Aşağıdaki yardımcılar tohumexpress-urun-ekle-umut.py'de kullanılıyor.)
 # Yeni ürünler (Tohum Express): Canlı Bitkiler (tedarikçi bitkim.com; fiyat tedarikçi müşteri fiyatı × 1,20; Aralık 2026).
 # Kayıtlar scripts/tohumexpress-urun-ekle-bitki.mjs ile panelin "Yeni ürün" koduyla oluşturulur (yöntem fide-hf betiğiyle aynı).
 # Veri: veri/tohumexpress/bitki-urunler.json; görseller veri/tohumexpress/gorsel/<KLASOR>/<adres>[-n].webp (kare, beyaz kenarsız
@@ -6,6 +8,7 @@
 #   --kv: kilit → KV "katalog" yedeği "katalog-yedek-bitki-oncesi" → adres/ad/SKU/barkod çakışma denetimi → tek yazım → doğrulama.
 #   KATALOG_KILIT=<kilit klasörü> CLOUDFLARE_API_TOKEN=proxy-injected python3 scripts/tohumexpress-urun-ekle-bitki.py [--kv]
 import glob, importlib.util, json, os, re, subprocess, sys, tempfile, time, unicodedata, urllib.error
+if __name__ == '__main__': sys.exit('bitkim.com ürün ekleme kapalı: ürünler 28 Aralık 2026\'da kaldırıldı')
 from datetime import datetime, timezone
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location('e', os.path.join(KOK, 'scripts/tohumexpress-ekipman-ekle.py')); E = importlib.util.module_from_spec(spec); spec.loader.exec_module(E)

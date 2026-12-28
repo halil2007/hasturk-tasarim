@@ -7,10 +7,9 @@ import { siparisOtoIptal } from './siparis-api.js';
 import { epostaOlay } from './eposta.js';
 import { katalogOku, urunDisa } from './katalog-api.js';
 import { RAPOR as SR_RAPOR, DURUM as SR_DURUM } from './serinova-takip.js';
-import { RAPOR as BK_RAPOR, DURUM as BK_DURUM } from './bitkim-takip.js';
 import { tedarikOzet, SON as SON_OZET } from './tedarik-ozet.js';
 
-const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_otomatik: true, serinova_esik: 10, tedarik_ozet: true, tedarik_ozet_saat: 9, bitkim_takip: true, bitkim_otomatik: true, bitkim_esik: 5 };
+const VARSAYILAN = { havale_hatirlat: true, havale_hatirlat_saat: 24, havale_iptal: false, havale_iptal_saat: 48, dusuk_stok: true, dusuk_stok_esik: 5, serinova_takip: true, serinova_otomatik: true, serinova_esik: 10, tedarik_ozet: true, tedarik_ozet_saat: 9, bitkim_takip: false, bitkim_otomatik: false, bitkim_esik: 5 }; // bitkim.com takibi kapalı (28 Aralık 2026: ürünler kaldırıldı)
 export async function otoAyar(env) { return { ...VARSAYILAN, ...((await env.SIPARIS.get('oto-ayar', 'json')) || {}) }; }
 
 async function sonSiparisler(env, n) { const ad = []; let c; do { const r = await env.SIPARIS.list({ prefix: 'siparis:', cursor: c }); ad.push(...r.keys.map((x) => x.name)); c = r.list_complete ? null : r.cursor; } while (c); return ad.slice(-n); }
@@ -79,10 +78,9 @@ export async function otomasyonApi(req, env, p, j, BASE, URUNLER) {
   if (p === '/automations/supplier-summary/send' && req.method === 'POST') { const r = await tedarikOzet(env, { zorla: true, ayar: await otoAyar(env) }); if (!r) return j({ hata: 'Henüz tamamlanmış bir tarama yok.' }, 409); if (r.r && r.r.ok === false) return j({ hata: r.r.hata || 'E-posta gönderilemedi' }, 502); return j({ data: { ok: true } }); }
   if (p === '/automations/supplier-summary' && req.method === 'GET') return j({ data: (await env.SIPARIS.get(SON_OZET, 'json')) || null });
   if (p === '/automations/serinova/send' && req.method === 'POST') { const r = await env.SIPARIS.get(SR_RAPOR, 'json'); if (!r) return j({ hata: 'Henüz tamamlanmış bir tarama yok.' }, 409); await epostaOlay(env, 'serinova_degisim', r); return j({ data: { ok: true } }); }
-  if (p === '/automations/bitkim' && req.method === 'GET') { // canlı bitki tedarikçi takibi: son rapor ve süren tur
-    const [r, d] = await Promise.all([env.SIPARIS.get(BK_RAPOR, 'json'), env.SIPARIS.get(BK_DURUM, 'json')]);
-    return j({ data: { rapor: r || null, tur: d && d.yollar ? { i: d.i, n: d.yollar.length, basla: d.basla } : null, bitis: (d && d.bitis) || null, yok: !!(d && d.yok) } }); }
-  if (p === '/automations/bitkim/send' && req.method === 'POST') { const r = await env.SIPARIS.get(BK_RAPOR, 'json'); if (!r) return j({ hata: 'Henüz tamamlanmış bir tarama yok.' }, 409); await epostaOlay(env, 'bitkim_degisim', r); return j({ data: { ok: true } }); }
+  // bitkim.com canlı bitki takibi kaldırıldı (kullanıcı isteği, 28 Aralık 2026): panel kartı gizlenir (yok), rapor gönderilmez
+  if (p === '/automations/bitkim' && req.method === 'GET') return j({ data: { rapor: null, tur: null, bitis: null, yok: true } });
+  if (p === '/automations/bitkim/send' && req.method === 'POST') return j({ hata: 'Canlı bitki tedarikçi takibi kaldırıldı.' }, 410);
   if (p === '/automations/havale-preview' && req.method === 'GET') { // açıkken / açılırsa etkilenecek siparişler (önizleme, hiçbir şey değiştirmez)
     const a = await otoAyar(env), L = []; for (const k of await sonSiparisler(env, 400)) { const o = await env.SIPARIS.get(k, 'json'); if (!o || o.odeme !== 'eft' || o.durum !== 'odeme_bekleniyor' || ['odendi', 'kontrol'].includes(o.odeme_durum)) continue;
       const saat = (Date.now() - Date.parse(o.tarih)) / 3600e3, kapsam = a.havale_iptal && Date.parse(o.tarih) >= Date.parse(a.havale_iptal_t || 0);
