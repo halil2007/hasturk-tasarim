@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Tarım Dünyası: HG Vermikülit (6f972a38…) bozuk 40 Lt seçeneğini düzeltir ve boş 2 Lt seçeneğini kaldırır.
-// 40 Lt: stok kodu HG-VRM-40L, satışta, 1150 TL (HasTürk ile aynı); fiyatı 0 olan b2b fiyat listesi kaydı kaldırılır.
+// 40 Lt: stok kodu HG-VRM-40L, satışta, 1150 TL (HasTürk ile aynı). B2B fiyat listesine dokunulmaz (sahibinin kuralı).
 // saveProduct tam yazım: önce tam okunur, yalnız bu iki seçenek değişir, sonra geri okunup denetlenir.
 //   node --import ./tests/odeme/cf-yukle.mjs scripts/td-vermikulit-40lt-duzelt.mjs [--uygula]
 import { urunKaydet } from '../src/tohumexpress/fide-ikas.js';
@@ -23,7 +23,7 @@ const v40 = p.variants.find((v) => v.id === V40), v2 = p.variants.find((v) => v.
 if (!v40 || v40.sku || !v2 || v2.sku || v2.stocks.some((s) => s.stockCount)) throw new Error('beklenen durum değil');
 const yeni = { ...p,
   productVariantTypes: p.productVariantTypes.map((t) => ({ ...t, variantValueIds: t.variantValueIds.filter((x) => x !== DEGER2) })),
-  variants: p.variants.filter((v) => v.id !== V2).map((v) => v.id !== V40 ? v : { ...v, sku: 'HG-VRM-40L', isActive: true, prices: [{ sellPrice: 1150, discountPrice: null, buyPrice: null, currency: 'TRY', priceListId: null }] }) };
+  variants: p.variants.filter((v) => v.id !== V2).map((v) => v.id !== V40 ? v : { ...v, sku: 'HG-VRM-40L', isActive: true, prices: v.prices.map((x) => x.priceListId ? x : { ...x, sellPrice: 1150 }) }) };
 console.log('kanallar:', JSON.stringify(p.salesChannels.map((c) => c.id.slice(0, 8) + ':' + c.status)));
 if (!UYGULA) { console.log('plan hazır; yazmak için --uygula'); process.exit(0); }
 await urunKaydet({ gql }, yeni, {}, {});
