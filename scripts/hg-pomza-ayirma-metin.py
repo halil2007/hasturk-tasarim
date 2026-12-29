@@ -3,6 +3,7 @@
 # Aynı gün 5/10 Lt, 35 Lt ürününe varyant olarak eklenmişti (hg-pomza-varyant-metin.py); sahibi bunu istemedi.
 #  1) 35 Lt ürünlerinin metin.json'u varyant öncesine (a13e4064) döner: ad ve meta başlık "35 Lt" ile, 5/10 Lt anlatımı yok.
 #     Gönderim notu her sitede "Beyaz çuvalda gönderilecektir." (te/tk'daki eski not bununla değişir; hg/td/hasturk_asil'e eklenir).
+#     35 Lt metnine notun ardından küçük paket ürününe tek satır bağlantı (sahibinin onayı).
 #  2) Üç yeni ürün (5 Lt / 10 Lt, "Farklı Paket Seçeneği"): veri/tohumexpress/yeni-topraklar/<yeni-slug>/metin.json.
 #     Küçük paket açısı (ev bitkisi, balkon, saksı değiştirme, yüzey örtüsü, ilk deneme); 35 Lt sayfasıyla aynı arama niyetine girmez.
 #     Bilgi yalnız ürün metinlerinden: tane boyu, hacim ±%10; kırmızılarda ağırlık 35 Lt = ortalama 20 kg'a oranla yaklaşık (beyazda yok).
@@ -14,6 +15,7 @@ import json, os, re, subprocess
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, R, R2 = 'hg-premium-elenmis-beyaz-pomza-4-8-mm-35-lt', 'hg-premium-elenmis-kirmizi-pomza-lav-tasi-35-lt', 'hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm-35-lt'
 YENI = {W: 'hg-premium-elenmis-beyaz-pomza-4-8-mm', R: 'hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm', R2: 'hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm'}
+AD_YENI = {W: 'HG Premium Elenmiş Beyaz Pomza Volkanik Taş 4-8 mm', R: 'HG Premium Elenmiş Kırmızı Pomza Lav Taşı 4-8 mm', R2: 'HG Premium Elenmiş Kırmızı Pomza Lav Taşı 8-16 mm'}
 KOD = {W: 'HG-PMZ-', R: 'HG-KPZ-', R2: 'HG-KPZ816-'}
 F5, F10 = round(895 / 35 / 0.85 * 5, 2), round(895 / 35 / 0.90 * 10, 2)
 assert (F5, F10) == (150.42, 284.13)
@@ -35,6 +37,14 @@ for s in (W, R, R2):
             i = a.index('</tbody></table>') + len('</tbody></table>')
             a = a[:i] + '<p><strong>Not:</strong> ' + NOT + '</p>' + a[i:]
         assert a.count(NOT) == 1 and not re.search(r'(?<![–\-\d])\b(5|10) ?(Lt|litre)', a), (s, site)
+        # Küçük paket ürününe tek satır bağlantı (sahibinin onayı, 29 Aralık 2026); notun hemen ardından, her sitede farklı ifade
+        y = '<a href="/%s">%s</a>' % (YENI[s], AD_YENI[s])
+        bag = {'te': 'Saksı ve balkon için 5 Lt ve 10 Lt paketler ayrı üründe: %s.',
+               'tk': 'Az miktar gereken saksı işleri için 5 ve 10 litrelik paketler ayrı bir üründe bulunur: %s.',
+               'td': 'Küçük saksı ve balkon işleri için 5 Lt ve 10 Lt paketler ayrı bir üründür: %s.',
+               'hg': 'Birkaç saksı ya da balkon için 5 ve 10 litrelik paketler ayrı üründe sunulur: %s.'}[site if site in ('te', 'tk', 'td') else 'hg'] % y
+        i = a.index(NOT) + len(NOT); i = a.index('</p>', i) + 4
+        a = a[:i] + '<p>' + bag + '</p>' + a[i:]
         M[site]['aciklama'] = a
         assert M[site]['metab'] == M['ad'] and 'HG' not in M[site]['meta'], (s, site)
     open(os.path.join(paket(s), 'metin.json'), 'w', encoding='utf-8').write(json.dumps(M, ensure_ascii=False, indent=1) + '\n')
