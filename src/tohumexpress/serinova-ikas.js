@@ -18,6 +18,8 @@ const BUYUK = (s) => String(s || '').trim().toUpperCase();
 export const MARKA = ['Serinova', 'Dr. Plant'];
 // Eski kendi kodlarımız → Serinova stok kodu. Serinova Kaktüs Dikim Seti (HGSV01) antrasit settir; ikas, bir paket ürünün içindeki
 // ürünün seçeneklerini değiştirmeye izin vermediği için ("Kaktüs ve Sukulent 3'lü Dikim Bakım Seti") kod değiştirilmeden eşlenir.
+// Yeşil (20-KDS0110103-200100) bu yüzden iki mağazada ayrı ürün "Serinova Kaktüs Dikim Seti Yeşil" olarak açıldı (29 Aralık 2026);
+// seçenek stok kodu Serinova koduyla aynı olduğundan eşleme gerekmez: fiyatı ve stoğu kendiliğinden eşitlenir, "eklenemeyen"e düşmez.
 export const SKU_ESLE = { HGSV01: '20-KDS0111102-200100' };
 const kod = (s) => BUYUK(SKU_ESLE[BUYUK(s)] || s);
 const kucuk = (s) => String(s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim();

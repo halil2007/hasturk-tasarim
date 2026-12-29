@@ -130,3 +130,11 @@ test('ikas planı: fiyat ve stok farkları, kardeşli yeni seçenek', () => {
   assert.equal(P.ekle[0].fiyat, 249.88); assert.equal(P.ekle[0].depo, 'D');
   const P2 = ikasPlan([p], { ...G, hataYol: ['/a'] }, turler); assert.equal(P2.fiyat.length + P2.stok.length, 0, 'okunamayan sayfa uygulanmaz');
 });
+
+test('ikas planı: ayrı ürün olarak açılan seçenek (Serinova kodlu) eşleşir, eklenemeyene düşmez; HGSV01 Antrasit\'e eşlenir', () => {
+  const urun = (id, ad, sku, fiyat, stok) => ({ id, name: ad, productVariantTypes: [], variants: [{ id: id + 'v', sku, prices: [{ sellPrice: fiyat }], stocks: [{ stockCount: stok, stockLocationId: 'D' }], variantValueIds: [] }] });
+  const G = { simdi: { '20-KDS0111102-200100': { ad: 'Kaktüs Dikim Seti 1 NO - Antrasit', p: '5822', fiyat: 199.89996, stok: 48, u: '/a' }, '20-KDS0110103-200100': { ad: 'Kaktüs Dikim Seti 1 NO - Yeşil', p: '5822', fiyat: 199.89996, stok: 47, u: '/y' } }, onceki: {}, carpan: 1.25, haric: new Set() };
+  const P = ikasPlan([urun('A', 'Serinova Kaktüs Dikim Seti', 'HGSV01', 249.88, 48), urun('Y', 'Serinova Kaktüs Dikim Seti Yeşil', '20-KDS0110103-200100', 249.88, 49)], G, new Map());
+  assert.equal(P.eslesen, 2); assert.deepEqual(P.ekle, []); assert.deepEqual(P.bekle, []); assert.deepEqual(P.fiyat, []);
+  assert.deepEqual(P.stok.map((x) => [x.sku, x.productId, x.once, x.yeni]), [['20-KDS0110103-200100', 'Y', 49, 47]]);
+});
