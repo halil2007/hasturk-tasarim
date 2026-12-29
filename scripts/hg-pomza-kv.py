@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-# HG pomzalar (sahibinin isteği, 29 Aralık 2026): üç AYRI ürün, varyant/seçenek yok, hepsi 895 TL, stok 1000.
+# HG pomzalar (sahibinin isteği, 29 Aralık 2026): üç AYRI ürün (birleştirilmez). Aynı gün sahibi her birine hacim seçeneği istedi:
+# 5 Lt 150,42 / 10 Lt 284,13 / 35 Lt 895 TL, her biri stok 1000 (metin.json "varyant"; scripts/hg-pomza-varyant-metin.py).
+# Seçenekler HG topraklarıyla aynı biçimde: secenekTip "Farklı Paket Seçeneği", secenekler [{deger, fiyat, eski, stok, var, img, id, sku, barkod}],
+# üst düzey fiyat = en küçük seçenek; üst düzey sku/stok/id yok (35 Lt seçeneği eski kaydın id'sini taşır). Seçenek görselleri yeni yollarda (-5-lt, -10-lt).
 #   hg-premium-elenmis-beyaz-pomza-4-8-mm-35-lt            HG-PMZ-35L    (TE ve TK'da vardı: metin/meta güncellenir)
 #   hg-premium-elenmis-kirmizi-pomza-lav-tasi-35-lt         HG-KPZ-35L    (vardı: ad 4-8 mm ile, yeni görsel, stok 0 → 1000)
 #   hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm-35-lt HG-KPZ816-35L (yeni ürün)
@@ -19,7 +22,7 @@ assert site in NS, 'kullanım: <te|tk> [--kv]'
 W, R, R2 = 'hg-premium-elenmis-beyaz-pomza-4-8-mm-35-lt', 'hg-premium-elenmis-kirmizi-pomza-lav-tasi-35-lt', 'hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm-35-lt'
 GK = '953a2786-2703-4f73-8ce6-cd126f76e942/'
 GORSEL = {W: GK + W, R: GK + R + '-v2', R2: GK + R2}  # kırmızı 4-8: yeni görsel yeni yolda (eski yol önbellekte kalıcı)
-YEDEK = 'katalog-yedek-hg-pomza-oncesi'
+YEDEK = os.environ.get('KATALOG_YEDEK') or 'katalog-yedek-hg-pomza-oncesi'
 KILIT = os.environ.get('KATALOG_KILIT') or os.path.join(tempfile.gettempdir(), 'katalog.lock' if site == 'te' else 'katalog-tk.lock')
 API = 'https://api.cloudflare.com/client/v4/accounts/%s/storage/kv/namespaces/%s' % (HESAP, NS[site])
 def istek(yontem, yol, veri=None):
@@ -47,20 +50,31 @@ for s in (W, R, R2):
     E = K.get(s) or {'yeni': True, 'urun_id': str(uuid.uuid5(uuid.NAMESPACE_URL, 'hg-pomza:urun:' + s)), 'id': str(uuid.uuid5(uuid.NAMESPACE_URL, 'hg-pomza:id:' + s)), 'barkod': '', 'eski': None}
     C = {**E, 'aktif': True, 'ad': M['ad'], 'marka': 'HG', 'kategori': 'toprak', 'alt': ['Toprak Düzenleyiciler ve Katkı Maddeleri'], 'fiyat': 895, 'stok': 1000, 'kdv': 20,
          'sku': M['sku'], 'img': GORSEL[s] + '/image_540.webp', 'galeri': [GORSEL[s] + '/image_1080.webp'], 'aciklama': T['aciklama'], 'metab': T['metab'], 'meta': T['meta']}
-    C.pop('secenekler', None); C.pop('secenekTip', None)  # ayrı ürün: seçenek yok
+    C.pop('secenekler', None); C.pop('secenekTip', None)
+    if M.get('varyant'):
+        eskiS = {x.get('deger'): x for x in (E.get('secenekler') or [])}
+        def gv(d): return GORSEL[s] if d == '35 Lt' else GK + s + '-' + d.split()[0] + '-lt'
+        for d, f, k in M['varyant']: assert os.path.exists(os.path.join(KOK, 'veri/tohumexpress/gorsel', gv(d) + '.webp')), gv(d)
+        vid = lambda d: (eskiS.get(d) or {}).get('id') or (E.get('id') if d == '35 Lt' and E.get('id') else str(uuid.uuid5(uuid.NAMESPACE_URL, 'hg-pomza:secenek:' + s + ':' + d)))
+        C['secenekTip'] = 'Farklı Paket Seçeneği'
+        C['secenekler'] = [{'deger': d, 'fiyat': f, 'eski': None, 'stok': 1000, 'var': True, 'img': gv(d) + '/image_540.webp', 'id': vid(d), 'sku': k, 'barkod': ''} for d, f, k in M['varyant']]
+        C['fiyat'] = min(x['fiyat'] for x in C['secenekler'])
+        C['galeri'] = [gv(d) + '/image_1080.webp' for d in ('35 Lt', '5 Lt', '10 Lt')]
+        for k in ('sku', 'stok', 'id'): C.pop(k, None)
     C.pop('guncelleme', None)
     json.dump(C, open(os.path.join(paket(s), site + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     YENI[s] = C
-    print(site, s, '|', 'var' if s in K else 'YENİ', '|', C['ad'], '|', C['sku'], C['fiyat'], 'TL stok', C['stok'])
+    print(site, s, '|', 'var' if s in K else 'YENİ', '|', C['ad'], '|', ' / '.join('%s %s %s TL stok %s' % (x['deger'], x['sku'], x['fiyat'], x['stok']) for x in C.get('secenekler') or [dict(deger='-', sku=C['sku'], fiyat=C['fiyat'], stok=C['stok'])]))
 # SKU ve ad çakışması (bu üç kayıt dışında)
 diger = {k: c for k, c in K.items() if k not in YENI and isinstance(c, dict)}
 kod = {str(x.get('sku') or '').upper() for c in diger.values() for x in [c] + (c.get('secenekler') or [])}
-assert not kod & {c['sku'].upper() for c in YENI.values()}, 'SKU çakışması'
+yk = [str(x.get('sku') or '').upper() for c in YENI.values() for x in [c] + (c.get('secenekler') or []) if x.get('sku')]
+assert len(yk) == len(set(yk)) and not kod & set(yk), 'SKU çakışması'
 norm = lambda v: ' '.join(str(v or '').casefold().split())
 assert not {norm(c.get('ad')) for c in diger.values()} & {norm(c['ad']) for c in YENI.values()}, 'aynı adla başka ürün var'
 if site == 'te':
     KIMLIK = json.dumps(json.load(open(os.path.join(KOK, 'veri/tohumexpress/urun-kimlik.json'), encoding='utf-8')), ensure_ascii=False).upper()
-    assert '"HG-KPZ816-35L"' not in KIMLIK and '"' + R2.upper() + '"' not in KIMLIK, 'temel katalogda 8-16 mm adresi ya da SKU var'
+    assert '"' + R2.upper() + '"' not in KIMLIK and not any('"' + k + '"' in KIMLIK for k in yk), 'temel katalogda 8-16 mm adresi ya da SKU var'
 if '--kv' not in sys.argv: sys.exit(0)
 
 for i in range(120):
