@@ -1,0 +1,30 @@
+{
+ "pomsan-2-lt-basincli-ilaclama-pompasi-k-53": {
+  "yeni": true,
+  "aktif": true,
+  "urun_id": "c28da627-61e2-5fd8-b811-2ed5debe74f2",
+  "marka": "Pomsan",
+  "id": "43d8d410-0fd2-5585-8289-05b3bc5d014d",
+  "ad": "Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53)",
+  "gkat": "1967",
+  "kdv": 10,
+  "kategori": "pompa",
+  "alt": [
+   "Manuel İlaçlama Pompaları",
+   "El Tipi İlaçlama Pompaları"
+  ],
+  "aciklama": "<p><strong>Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53), el tipi pompalar arasında 2 litrelik depo hacmiyle yer alan, elle basınçlandırılan manuel bir püskürtücüdür.</strong> Sırt pompasının gereksiz kalacağı saksı, balkon, sera ve küçük bahçe işleri için tasarlanmıştır.</p><h2>Teknik özellikler</h2><table><tbody><tr><th>Marka / model</th><td>Pomsan / K-53</td></tr><tr><th>Pompa tipi</th><td>Manuel, el tipi basınçlı</td></tr><tr><th>Depo</th><td>2 litre</td></tr><tr><th>Basınç kaynağı</th><td>Üstte piston topuzu; elektrik ya da pil gerekmez</td></tr><tr><th>Basınç tahliyesi</th><td>Tahliye valfi</td></tr><tr><th>Uç</th><td>Çevrilerek ayarlanan meme başlığı</td></tr><tr><th>Sap</th><td>Oluklu, tetikli tutma sapı</td></tr><tr><th>Ölçek</th><td>500–2000 ml, 15–70 oz</td></tr><tr><th>Belge / menşe</th><td>CE / Türkiye</td></tr><tr><th>Kutu içeriği</th><td>Pompa, yedek meme başlığı, yedek conta</td></tr></tbody></table><h2>Hangi işe uygun?</h2><p>2 litre, birkaç saksıya, bir balkona ya da birkaç bahçe bitkisine yetecek, elde rahat taşınan bir hacimdir. Daha geniş alanlarda (bağ, bahçe, tarla) manuel ya da akülü sırt pompaları daha az dolum gerektirir. Yapraktan gübreleme, nemlendirme ve noktasal ilaçlamada el tipi pompa daha kontrollü çalışır.</p><h2>Kullanım</h2><ol><li>Karışımı etiketteki orana göre hazırlayın, depoyu 2000 ml çizgisine kadar doldurun.</li><li>Başlığı kapatın, piston topuzuyla basınç verin.</li><li>Memeyi ayarlayıp tetikle uygulayın; basınç düşünce yeniden pompalayın.</li><li>Kapağı açmadan önce tahliye valfiyle basıncı boşaltın.</li></ol><h2>Bakım ve yedek parça</h2><p>Kullanım sonrası depoyu ve memeyi temiz suyla çalkalayın. Kutudaki yedek meme başlığı tıkanan ya da aşınan uç, yedek conta ise kapaktaki sızdırma veya basınç kaçağı için kullanılır.</p><p>Bitki koruma ürünü uygularken o ürünün etiketindeki karışım oranına, koruyucu donanım ve bekleme süresi uyarılarına uyun. Kullanımdan sonra depoyu, memeyi ve tetiği temiz suyla çalkalayın; ilaç kalıntısı olan pompayı içme suyu ya da gıda için kullanmayın.</p><h2>Sık sorulan sorular</h2><h3>El tipi mi sırt tipi mi pompa almalıyım?</h3><p>Saksı, balkon ve küçük bahçede 2 litrelik el tipi pompa yeterlidir. Geniş alanlarda daha büyük depolu sırt pompaları dolum sayısını azaltır.</p><h3>Pomsan K-53 elektrik ister mi?</h3><p>Hayır. Basınç üstteki piston topuzuyla elle verilir.</p><h3>Basınç nasıl boşaltılır?</h3><p>Pistonun yanındaki tahliye valfine basarak.</p>",
+  "metab": "Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53)",
+  "meta": "2 litre depolu Pomsan K-53 el tipi basınçlı pompa. Pistonla basınç verilir, tetikle püskürtülür; tahliye valfi, ayarlı uç ve yedek conta ile meme başlığı.",
+  "img": "31bb53f8-0891-5f95-869f-fc3c7c4cd54f/pomsan-2-lt-basincli-ilaclama-pompasi-k-53/image_540.webp",
+  "galeri": [
+   "31bb53f8-0891-5f95-869f-fc3c7c4cd54f/pomsan-2-lt-basincli-ilaclama-pompasi-k-53/image_1080.webp",
+   "31bb53f8-0891-5f95-869f-fc3c7c4cd54f/pomsan-2-lt-basincli-ilaclama-pompasi-k-53-2/image_1080.webp"
+  ],
+  "fiyat": 299,
+  "eski": null,
+  "stok": 40,
+  "sku": "K-53",
+  "barkod": ""
+ }
+}

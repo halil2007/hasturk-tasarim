@@ -33,6 +33,12 @@ def main():
         a = ack.get(s) or {}
         u['aciklama'], u['metab'], u['meta'] = a.get('aciklama', ''), a.get('meta_baslik', ''), a.get('meta', '')
         U[s] = u
+    # Yalnız bu siteye (Tohum Express ekipman listesinin dışından) eklenen ürünler, ör. Pomsan K-53 (scripts/pomsan-k53-kv.py)
+    ek = os.path.join(V, 'ek-urunler.json')
+    for s, u in (json.load(open(ek, encoding='utf-8')) if os.path.exists(ek) else {}).items():
+        if s not in U:
+            a = ack.get(s) or {}
+            U[s] = {**u, 'aciklama': a.get('aciklama', u.get('aciklama', '')), 'metab': a.get('meta_baslik', u.get('metab', '')), 'meta': a.get('meta', u.get('meta', ''))}
     os.makedirs(V, exist_ok=True)
     json.dump(U, open(os.path.join(V, 'urunler.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     Y = json.load(open(os.path.join(KOK, 'veri', 'tohumexpress', 'yorumlar-ek.json'), encoding='utf-8'))
