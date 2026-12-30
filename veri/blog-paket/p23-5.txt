@@ -190,7 +190,7 @@ ozet: Bitkinin tepesini kesmek ilk bakışta zarar vermek gibi görünür; oysa 
 etiketler: uç alma, tepe kesimi, fesleğen, domates, biber, budama
 gorsel: p23-uc-alma
 gorsel_alt: Gür ve sık yapraklı bir fesleğen bitkisi
-urunler: budama-makasi, hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-sivi-solucan-gubresi, yonca-sabit-bahce-kulesi-6-kat-24-gozlu
+urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-sivi-solucan-gubresi, yonca-sabit-bahce-kulesi-6-kat-24-gozlu
 kisaca: Uç alma, bitkinin büyüyen tepe sürgününün kesilmesi ya da koparılmasıdır. Tepe alındığında bitki yan sürgün vermeye yönelir ve daha gür, dallı bir yapı kazanır. Fesleğen ve nanede bir yaprak çiftinin hemen üstünden yapılır. Domateste ise sezon sonunda tepe alınarak bitkinin enerjisi mevcut meyvelere yönlendirilir.
 @govde
 Saksıdaki fesleğen tek bir ince gövdeyle yukarı uzayıp birkaç yaprakla kalıyorsa ya da domates bitkisi yalnızca boyu uzayıp meyveyi geciktiriyorsa, çözüm çoğu zaman basit bir müdahalededir: uç alma. Bitkinin tepesini kesmek ilk bakışta bitkiye zarar vermek gibi görünür; oysa doğru zamanda ve doğru yerden yapılan uç alma, bitkiyi daha gür, daha dengeli ve daha verimli hâle getirir. Bu yazıda uç almanın nasıl çalıştığını ve farklı bitkilerde nasıl uygulanacağını anlatıyoruz.
@@ -232,8 +232,6 @@ Kadife çiçeği, petunya, sardunya, krizantem ve küpe çiçeği gibi çiçekli
 ## Uç alma nasıl yapılır?
 
 Yumuşak ve yeşil sürgünlerde bu iş parmaklarla yapılabilir: Başparmak ve işaret parmağınızla tepe sürgününü bir yaprak çiftinin hemen üzerinden koparın. Daha kalın ve sert gövdelerde ise temiz ve keskin bir makas kullanın. Ezilerek kesilen gövde daha geç iyileşir ve hastalığa açık hâle gelir. Budama makası, ürün açıklamasına göre 225 mm uzunluğunda ve 25 mm çapa kadar dalları kesebilen, çelikten üretilmiş bir bahçe makasıdır; ince sürgünlerden kalın dallara kadar bahçede kullanılabilir.
-
-[ürün:budama-makasi]
 
 Kesimden sonra bitki yeni sürgün vermek için enerji harcar. Bu dönemde bitkiyi ölçülü bir sıvı organik gübreyle desteklemek yeni sürgünlerin güçlü gelişmesine yardımcı olur.
 

@@ -9,7 +9,7 @@ seo_baslik: Yatak Güneş Yönü: Yatağı Hangi Yöne Koymalı?
 seo_aciklama: Yatak güneş yönü nasıl seçilir? Kuzey–güney ve doğu–batı yerleşimin farkı, uzun bitkinin yeri, gölge hesabı, balkon yatağı ve duvar dibi için güneş saati.
 ozet: Yatak güneş yönü, sebzenin aldığı ışık miktarını ve gölge düşmesini belirler. Kuzey–güney ve doğu–batı yerleşimi, uzun bitkilerin yeri, gölge hesabı, balkon ve duvar dibi için güneş saati ölçümünü anlattık.
 etiketler: yatak yönü, güneş saati, kuzey güney, yükseltilmiş yatak, gölge, uzun bitki, balkon yatağı
-gorsel: bekliyor
+gorsel: p31-yatak-gunes-yonu
 gorsel_alt: Bahçede kuzey–güney doğrultusunda uzanan iki yükseltilmiş yatak ve aralarındaki yol
 urunler: moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-34-190x60, moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, hg-bol-verimli-sebze-topragi
 kisaca: Yatak güneş yönü seçerken uzun kenarı kuzey–güney doğrultusunda yerleştirmek, gün boyu iki yanı da güneş almasını sağlar. Uzun bitkiler kuzey ucuna ya da kuzey kenarına alınır ki alçak bitkileri gölgelemesin. Çoğu sebze günde en az altı saat doğrudan güneş ister; yeri belirlemeden önce güneş saatlerini gün içinde izleyin.
@@ -52,7 +52,7 @@ Yatak kurulumunun diğer adımları (zemin, toprak miktarı, drenaj) için [yük
 
 ## Gün boyu gölge takibi
 
-Yatağı koyacağınız bölgeyi bir günlüğüne gözleyin: Sabah 9, öğlen 12, öğleden sonra 3 ve akşam 6'da güneşin düştüğü alanı bir kâğıda çizin ya da fotoğraflayın. Bu kayıttan yatağın gerçekten kaç saat güneş aldığını görürsünüz. Altı saatten az güneş alan yer, yaprak sebzeler için kabul edilebilir; domates ve biber için yetersizdir. İlkbaharın erken döneminde güneş alçaktır ve gölgeler uzundur; yaz ortasında güneş yükselir ve gölgeler kısalır. Bu yüzden nisanda gölgeli görünen yer yazın yeterli güneş alabilir; ama tam tersi de olabilir.
+Yatağı koyacağınız bölgeyi bir günlüğüne gözleyin: Sabah 9, öğlen 12, öğleden sonra 3 ve akşam 6'da güneşin düştüğü alanı bir kâğıda çizin ya da fotoğraflayın. Bu kayıttan yatağın gerçekten kaç saat güneş aldığını görürsünüz. Altı saatten az güneş alan yer, yaprak sebzeler için kabul edilebilir; domates ve biber için yetersizdir. İlkbaharın erken döneminde güneş alçaktır ve gölgeler uzundur; yaz ortasında güneş yükselir ve gölgeler kısalır. Bu yüzden nisanda gölgeli görünen yer yazın daha çok güneş alabilir; buna karşılık yazın yapraklanan ağaçlar, nisanda güneşli görünen bir yeri gölgede bırakabilir.
 
 Bir de rüzgâr var: Rüzgâr alan açık bir yerde yatak çabuk kurur ve uzun bitkiler yatar. Güneşli ama rüzgârsız bir köşe bulmak idealdir. Çit ve duvar önü rüzgâr korumasını sağlar ama gölge düşürebilir.
 
@@ -99,7 +99,7 @@ seo_baslik: Siklamen Yazlama: Çiçek Sonrası Dinlendirme Rehberi
 seo_aciklama: Siklamen yazlama nasıl yapılır? Çiçek bitince suyu azaltma, serin ve gölgede dinlenme, yumru çürümesinden kaçınma, eylülde yeni toprak ve yeniden çiçeklenme.
 ozet: Siklamen yazlama, çiçeği biten yumrunun yaz boyu kuru ve serin dinlendirilip sonbaharda yeniden uyandırılmasıdır. Suyu azaltmayı, dinlenme yerini, çürüme riskini, yeni toprağa alma zamanını ve yeniden çiçeklendirmeyi anlattık.
 etiketler: siklamen, sıklamen yazlama, yumru dinlenmesi, çiçek sonrası bakım, saksı çiçeği, yeniden çiçeklenme
-gorsel: bekliyor
+gorsel: p31-siklamen-yazlama
 gorsel_alt: Yaprakları sararmış siklamen saksısı ve toprak yüzeyinde görünen yumru
 urunler: hg-menekse-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hg-cicek-topragi
 kisaca: Siklamen yazlama, çiçek bitip yapraklar sararınca suyu kademeli azaltmak, saksıyı serin ve gölgeli bir yerde kuru tutmak ve yumruyu ağustos sonu ile eylülde yeni toprakta yeniden uyandırmaktır. Dinlenme sırasında sulamak yumruyu çürütür; yeni yapraklar belirince hafif sulamaya başlanır.

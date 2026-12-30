@@ -11,7 +11,7 @@ ozet: Ayak trafiği, yağmur ve biçme makinesi zamanla çim toprağını sıkı
 etiketler: çim havalandırma, çim bakımı, toprak sıkışması, sonbahar çim bakımı, çim tohumu
 gorsel: p2-cim-havalandir
 gorsel_alt: Çim alanında traktöre bağlı tapalı havalandırma makinesi
-urunler: cim-kapama-topragi-leonarditli-formul, dsv-lippa-tamu-5-mix-cim-tohumu, dogatech-sonbahar-cim-gubresi-14-14-17
+urunler: cim-kapama-topragi-leonarditli-formul, dsv-lippa-tamu-5-mix-cim-tohumu, hasturk-kati-solucan-gubresi
 kisaca: Çim havalandırma, sıkışmış toprağa küçük delikler açarak köklere hava, su ve besin ulaştırma işlemidir. Serin iklim çimlerinde en uygun zaman eylül–ekim ve ilkbahar başıdır. Toprak hafif nemliyken tapalı bir aletle yapılır; ardından ince kum ya da kapama toprağı serilir, seyrek yerlere tohum atılır.
 @govde
 Çim havalandırma, bakımlı görünen ama bir türlü gürleşmeyen çim alanlarının çoğunda eksik olan işlemdir. Çim yıllar içinde biçilir, sulanır, gübrelenir; ama toprak yüzeyinin altında yavaş yavaş başka bir şey olur: Ayak trafiği, yağmur damlaları ve biçme makinesinin ağırlığı toprağı sıkıştırır. Sıkışan toprakta gözenekler kapanır, kökler derine inemez, su yüzeyde birikir ya da akıp gider. Sonuçta ne kadar gübre verilirse verilsin çim soluk ve seyrek kalır. Bu yazıda çim toprağının ne zaman havalandırılması gerektiğini, hangi aletlerin kullanılacağını ve işlemden sonra yapılması gerekenleri adım adım anlatıyoruz.
@@ -110,7 +110,7 @@ Yeni ekilen ya da rulo çimle kurulan alanlarda ilk yıl havalandırma yapılmaz
 
 Sonbaharda yapılan çim havalandırma işleminin ardından verilen gübre, açılan deliklerden kök bölgesine kolayca ulaşır. Bu dönemde azotu düşük, potasyumu yüksek bir sonbahar çim gübresi seçmek, çimin kışa sağlam köklerle girmesini sağlar. Sonbahar gübresinin seçimi ve uygulama zamanı için [sonbahar çim gübresi](/sonbahar-cim-gubresi) yazımıza bakabilirsiniz.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Sık yapılan hatalar
 
@@ -150,7 +150,7 @@ gorsel_alt: Yapraklarında pas hastalığı görülen sarımsak bitkileri
 urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, hasturk-kati-solucan-gubresi
 kisaca: Sarımsak hastalıkları içinde en yaygın olanlar yapraklarda turuncu kabarcıklar yapan pas, dişleri beyaz küfle çürüten beyaz çürüklük, mildiyö ve depoda görülen mavi küftür. Korunmanın temeli sağlıklı tohumluk diş, 3–4 yıllık ekim nöbeti, süzek toprak, dengeli gübre ve iyi kurutmadır.
 @govde
-Sarımsak hastalıkları, özellikle sonbaharda dikilip kışı tarlada geçiren sarımsakta ilkbahara doğru kendini gösterir. Sarımsak uzun bir yetiştirme dönemine sahiptir: Ekim–kasımda dikilen dişler haziran–temmuzda hasat edilir. Bu sekiz-dokuz aylık süre boyunca bitki yağmurlu kış aylarını, nemli ilkbaharı ve ısınan havayı yaşar. Her dönemin kendine özgü sorunları vardır. Bu yazıda sarımsakta en sık görülen hastalıkları belirtileriyle anlatıyor ve ekimden depoya kadar alınabilecek önlemleri sıralıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün kullanılacaksa etiket talimatına uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Sarımsak hastalıkları, özellikle sonbaharda dikilip kışı tarlada geçiren sarımsakta ilkbahara doğru kendini gösterir. Sarımsak uzun bir yetiştirme dönemine sahiptir: Ekim–kasımda dikilen dişler haziran–temmuzda hasat edilir. Bu sekiz-dokuz aylık süre boyunca bitki yağmurlu kış aylarını, nemli ilkbaharı ve ısınan havayı yaşar. Her dönemin kendine özgü sorunları vardır. Bu yazıda sarımsakta en sık görülen hastalıkları belirtileriyle anlatıyor ve ekimden depoya kadar alınabilecek önlemleri sıralıyoruz. Kimyasal mücadele gerekirse ilaç seçimini ve dozunu bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne bırakın; ruhsatlı ürünün etiket talimatının dışına çıkmayın.
 
 ## Pas (Puccinia allii)
 
@@ -263,7 +263,7 @@ ozet: Atatürk çiçeği, kasım ayında açan kırmızı yapraklarıyla kışı
 etiketler: atatürk çiçeği, euphorbia pulcherrima, kış çiçekleri, salon bitkileri, kasım çiçeği
 gorsel: p2-ataturk-cicegi
 gorsel_alt: Kırmızı yapraklı Atatürk çiçeği (Euphorbia pulcherrima)
-urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-ataturk-cicegi-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Atatürk çiçeği bakımı için bitki aydınlık, 18–22 °C ve soğuk hava akımından uzak bir yerde tutulur. Toprağın üstü kuruyunca sulanır, tabakta su bırakılmaz. Yaprak dökümünün başlıca nedenleri soğuk, ani yer değişikliği ve aşırı sudur. Yeniden kızarması için ekimden itibaren 8–10 hafta, günde 14 saat karanlık gerekir.
 @govde
 Atatürk çiçeği bakımı, kasım ayıyla birlikte çiçekçilerde ve marketlerde sıkça karşılaştığımız bu bitkiyi evine alan herkesin merak ettiği konudur. Bilimsel adı Euphorbia pulcherrima olan bu bitki, Meksika kökenlidir. Ülkemizde Atatürk çiçeği adını, kırmızı renginin en parlak olduğu zamanın 10 Kasım'a denk gelmesinden almıştır. Dünyada ise yılbaşı yıldızı olarak bilinir. Bitkinin çiçek sandığımız kırmızı kısımları aslında renkli yapraklardır (brakte); asıl çiçekler ortadaki küçük sarı tomurcuklardır. Bu yazıda Atatürk çiçeğini eve getirdiğiniz andan itibaren nasıl bakmanız gerektiğini ve ertesi yıl yeniden kızartmanın yolunu anlatıyoruz.
@@ -307,7 +307,7 @@ Kaloriferli evlerin kuru havası yaprak kenarlarının kurumasına ve renkli yap
 
 Satın alınan bitkiler genellikle torf ağırlıklı, hafif bir toprakta gelir. Renkli dönemde saksı değiştirmek ve gübre vermek gerekmez. Saksı değişimi ilkbaharda, budamadan sonra yapılır. Yeni saksıda süzek, havadar ve organik maddesi yüksek bir toprak kullanılmalıdır.
 
-[ürün:salon-bitkilerine-ozel-toprak-karisimi]
+[ürün:hg-ataturk-cicegi-topragi]
 
 Bitki ilkbaharda yeni sürgün vermeye başladığında, yaz sonuna kadar 2–3 haftada bir dengeli bir sıvı besin verilebilir. Renklendirme döneminin başladığı ekimden itibaren beslemeyi ayda bire düşürmek yeterlidir.
 
@@ -608,7 +608,7 @@ ozet: Karadeniz kıyılarında kışlar ılıman ama çok yağışlıdır. Bu ik
 etiketler: karadeniz kış bahçesi, kışlık sebze, karalahana, ekim takvimi, asidik toprak
 gorsel: p2-karadeniz
 gorsel_alt: Rize yamaçlarında yeşil bahçeler ve dağınık köy evleri
-urunler: kara-lahana-fidesi-6-adet, kis-sebze-bahcesi-fide-paketi-24-fide, mor-kivircik-lahana-kale-fidesi-6-adet, arzuman-yaprak-karalahana-tohumu-10-gr, altinvadi-ispanak-tohumu-10-gr, altinvadi-bezelye-tohumu-25-gr
+urunler: kis-sebze-bahcesi-fide-paketi-24-fide, mor-kivircik-lahana-kale-fidesi-6-adet, arzuman-yaprak-karalahana-tohumu-10-gr, altinvadi-ispanak-tohumu-10-gr, altinvadi-bezelye-tohumu-25-gr
 kisaca: Karadeniz kış bahçesi için kıyı kesimlerde kasım başına kadar ıspanak, roka, maydanoz, bakla ve bezelye ekilebilir; lahana, karalahana ve pırasa fideleri dikilebilir. Kış yağmurları nedeniyle yükseltilmiş yatak ya da masura şarttır. Toprak genellikle asidik olduğundan pH 5,5'in altındaysa kireçleme yapılır.
 @govde
 Karadeniz kış bahçesi, ülkemizin diğer bölgelerinden oldukça farklı kurallarla yönetilir. Kıyı şeridinde kışlar ılıman geçer; kar yağsa bile genellikle uzun süre kalmaz ve sert donlar seyrektir. Buna karşılık yağış çok fazladır: Rize ve Artvin kıyılarında yıllık yağış 2.000 mm'yi aşar ve bunun önemli bir kısmı sonbahar ve kış aylarına düşer. Bu iklim, soğuğa dayanıklı yapraklı sebzeler için büyük bir fırsat, ama su birikmesine hassas bitkiler için bir risktir. Bu yazıda Karadeniz kıyılarında kış boyunca yetiştirilebilecek sebzeleri, ekim takvimini ve toprak hazırlığının püf noktalarını anlatıyoruz.
@@ -716,7 +716,7 @@ ozet: Karnabahar, lahanagillerin en titiz üyesidir. Düzenli su, dengeli besin 
 etiketler: karnabahar yetiştirme, karnabahar, lahanagiller, kışlık sebze, sebze bahçesi
 gorsel: p2-karnabahar
 gorsel_alt: Bahçede iri yapraklarının arasında başı oluşan karnabahar
-urunler: karnabahar-fidesi-6-adet, romanesco-piramit-karnabahar-fidesi-6-adet, solucan-gubreli-sebze-topragi, hasturk-kati-solucan-gubresi
+urunler: karnabahar-fidesi-6-adet, solucan-gubreli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Karnabahar yetiştirme için fideler yaz sonu ve sonbaharda, 50–60 cm arayla, organik maddece zengin ve pH 6–7,5 olan toprağa dikilir. Toprak sürekli hafif nemli tutulur. Baş yumurta büyüklüğüne ulaşınca dış yapraklar üzerine bağlanarak beyaz kalması sağlanır. Baş sıkı ve pürüzsüzken, çiçekler açılmadan hasat edilir.
 @govde
 Karnabahar yetiştirme, bahçede biraz özen göstermeye hazır olanlar için çok tatmin edici bir iştir. Lahana ve brokoliyle aynı türün bir çeşidi olan karnabahar, akrabalarına göre daha titizdir. Fide döneminde yaşanan bir kuraklık, ani bir sıcak dalgası ya da besin eksikliği, bitkinin erkenden küçük ve dağınık bir baş yapmasına yol açabilir. Buna karşılık serin havada düzenli sulanan ve iyi beslenen bir bitki, mutfakta çok değerli olan iri ve bembeyaz başlar verir. Bu yazıda karnabaharı fide dikiminden hasada kadar adım adım anlatıyoruz.
@@ -1057,7 +1057,7 @@ ozet: Lale, sümbül, nergis ve çiğdem soğanlarını tek tek kürekle dikmek 
 etiketler: soğan ekme aleti, lale dikimi, sümbül dikimi, soğanlı çiçekler, bahçe aletleri
 gorsel: p2-sogan-aleti
 gorsel_alt: Sığ bir hendeğe dikim derinliğinde dizilmiş çiçek soğanları
-urunler: raco-cicek-ve-bitki-sogani-ekme-aleti, raco-bahce-el-kuregi, hg-cicek-topragi
+urunler: raco-bahce-el-kuregi, hg-soganli-ve-yumrulu-bitkiler-topragi
 kisaca: Soğan ekme aleti, toprağa silindir şeklinde bir delik açıp toprak tapasını çıkaran bir bahçe aletidir. Alet işaretli derinliğe kadar bastırılır, döndürülerek çekilir, soğan sivri ucu yukarıda deliğe konur ve çıkan toprakla üzeri kapatılır. Soğan genellikle kendi boyunun 2–3 katı derinliğe dikilir.
 @govde
 Soğan ekme aleti, sonbaharda bahçesine onlarca lale, sümbül, nergis ya da çiğdem soğanı dikmek isteyenlerin işini kolaylaştıran basit ama çok kullanışlı bir alettir. Soğanlı çiçeklerin ilkbaharda düzgün ve aynı anda açması, büyük ölçüde doğru derinlikte dikilmelerine bağlıdır. Kürekle tek tek çukur açtığınızda bazı soğanlar fazla derine, bazıları fazla yüzeye girer; üstelik yüzlerce soğan dikmek bileklerinizi yorar. Bu yazıda soğan ekme aletinin ne olduğunu, nasıl kullanıldığını ve sonbahar dikiminde dikkat edilmesi gerekenleri anlatıyoruz.
@@ -1070,8 +1070,6 @@ Bu alet, alt ucu açık, konik ya da silindir şeklinde metal bir gövde ile bir
 
 - **El tipi:** Kısa saplıdır, diz çökerek ya da çömelerek kullanılır. Saksılar, çiçek tarhları ve küçük bahçeler için idealdir.
 - **Uzun saplı (ayaklı):** Ayakla basılarak kullanılır, ayakta durarak çalışılır. Çim alanlarına ve geniş alanlara çok sayıda soğan dikerken beli korur.
-
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
 
 ## Hangi soğanlar için kullanılır?
 
@@ -1115,7 +1113,7 @@ Saksı ve küçük tarhlarda farklı derinliklere farklı soğanlar dikerek ayn�
 
 Saksıda katmanlı dikimde en az 30 cm derinliğinde bir saksı ve süzek, kaliteli bir çiçek toprağı kullanın. Soğanlı çiçeklerin genel dikim bilgileri için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza göz atabilirsiniz.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 ## Aletin diğer kullanım alanları
 

@@ -9,7 +9,7 @@ seo_baslik: Mart Ayında Bahçede Yapılacaklar: Hafta Hafta Liste
 seo_aciklama: Mart ayında bahçede yapılacaklar: toprak hazırlığı, ilk ekimler, fide, meyve ağacı, çim, saksı ve sulama ekipmanı için kategori kategori kontrol listesi.
 ozet: Mart, bahçenin uyandığı ve işlerin yoğunlaştığı aydır. Mart ayında bahçede yapılacaklar; toprak hazırlığı, ilk ekimler, fide hazırlığı, meyve ağacı ve çim bakımı, saksılar ve ekipman kontrolü olarak, hafta hafta ve bölge farkıyla bir liste hâlinde anlatıldı.
 etiketler: mart bahçe işleri, mart ayı bahçe, bahçe kontrol listesi, bahar hazırlığı, mart ekimleri, bahçe bakımı
-gorsel: bekliyor
+gorsel: p29-mart-ayinda
 gorsel_alt: Mart başında bahçede kürekle toprağı çeviren ve yanında fide viyolleri duran bahçıvan
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi, raco-bahce-el-kuregi
 kisaca: Mart ayında bahçede yapılacaklar şunlardır: toprak tavda olunca gevşetip kompost karıştırmak, marul, ıspanak, havuç, turp ve bezelye gibi soğuğa dayanıklı sebzeleri ekmek, sıcak sevenler için fide hazırlamak, meyve ağaçlarını ve çimi kontrol etmek, saksı toprağını yenilemek ve sulama ekipmanını denemek. Sıcak seven fideleri mart sonunda dışarı dikmeyin.
@@ -24,7 +24,7 @@ Mart ayı, Türkiye'de en değişken aydır. Kıyıda bahar fiilen gelir, iç b�
 
 | Kategori | Yapılacaklar | Bölge notu |
 |---|---|---|
-| Temizlik | Kalan kuru sap ve yaprakları toplayın, yolları temizleyin | Gece sıcaklığı 10 derecenin üstündeyse tamamlayın |
+| Temizlik | Kalan kuru sap ve yaprakları toplayın, yolları temizleyin | Gündüz sıcaklığı 10 derecenin üstündeyse tamamlayın |
 | Toprak | Tavda gevşetin, olgun kompost ya da solucan gübresi karıştırın | Islak toprağı işlemeyin |
 | Sebze ekimi | Marul, ıspanak, roka, havuç, turp, bezelye, soğan arpacığı | Kıyıda ay başı, iç bölgede ay sonu |
 | Fide hazırlığı | Domates, biber, patlıcan tohumu (evde ya da seranın ısıtmalı köşesinde) | Fide dışarı nisan sonunda |
@@ -37,7 +37,7 @@ Mart ayı, Türkiye'de en değişken aydır. Kıyıda bahar fiilen gelir, iç b�
 
 Mart dört haftaya bölünerek yönetilir:
 
-**Birinci hafta:** Bahçeyi gözleyin. Kuru saplar ve yaprak yığınlarına, gece sıcaklığı sürekli 10 derecenin üstüne çıkmadıysa yarım yarım dokunun. Aletleri kontrol edin, hortumu ve ilaçlama pompasını temiz suyla deneyin. Toprak analizini yaptırmak için numune alın. Toprak hazırlığını [bahar temizliği bahçe](/bahar-temizligi-bahce) yazısındaki sıraya göre yürütün.
+**Birinci hafta:** Bahçeyi gözleyin. Kuru saplar ve yaprak yığınlarına, gündüz sıcaklığı sürekli 10 derecenin üstüne çıkmadıysa yarım yarım dokunun. Aletleri kontrol edin, hortumu ve ilaçlama pompasını temiz suyla deneyin. Toprak analizini yaptırmak için numune alın. Toprak hazırlığını [bahar temizliği bahçe](/bahar-temizligi-bahce) yazısındaki sıraya göre yürütün.
 
 **İkinci hafta:** Toprak tavdaysa tarhları gevşetin ve olgun organik madde karıştırın. İlk ekimleri yapın: ıspanak, marul, roka, turp, bezelye. Evde domates, biber ve patlıcan tohumu ekimini bitirin; fide bakımı için [domates fidesi yetiştirme](/domates-fidesi-yetistirme) yazısı yardımcı olur.
 
@@ -105,9 +105,9 @@ seo_baslik: Zararlı Tuzakları: Gözlem İçin Bahçe Tuzakları
 seo_aciklama: Zararlı tuzakları ne işe yarar? Bira, çukur, kuşak, su kabı ve ışık tuzaklarının gözlem amaçlı kullanımı, yerleştirme, sayım defteri ve tuzağın sınırları.
 ozet: Zararlı tuzakları, bahçede kimin ne zaman geldiğini göstermenin en ucuz yoludur; kontrol aracından çok gözlem aracıdır. Bira, çukur, karton kuşak, su kabı ve ışık tuzaklarının nasıl kurulduğunu, sayımın nasıl tutulacağını ve faydalı böceğe zarar vermeden nasıl kullanılacağını anlattık.
 etiketler: zararlı tuzağı, bira tuzağı, çukur tuzağı, bahçe gözlemi, sümüklü böcek, faydalı böcek
-gorsel: bekliyor
+gorsel: p29-zararli-tuzaklari
 gorsel_alt: Bahçe toprağına gömülü küçük bir kap ve yanında kâğıda not alan eller
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, hg-bol-verimli-sebze-topragi
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi
 kisaca: Zararlı tuzakları, zararlıyı yakalamak kadar, hangisinin ne zaman ve ne yoğunlukta geldiğini görmek için kullanılır. Sümüklü böcek için bira kabı, yer böceği için çukur tuzağı, gece kelebeği için ışık tuzağı ve ağaç gövdesine karton kuşak yaygındır. Tuzak kontrol değil gözlem aracıdır.
 @govde
 Bahçede zararlıyı fark ettiğimizde genellikle iş işten geçmiş olur: Yapraklar delinmiş, meyve kurtlanmış, fideler kesilmiştir. Tuzaklar bu geç fark etmeyi öne çeker. Yapışkan levha ve feromon tuzakları bilinen araçlardır; ama bahçede başka basit tuzaklar da vardır. Zararlı tuzakları, doğru yerleştirilip sayımı tutulduğunda, ne zaman ve neye karşı önlem alacağınızı gösterir. Aşağıda feromon ve yapışkan dışındaki tuzak türlerini, kurulumunu ve sınırlarını anlattık.
@@ -135,7 +135,7 @@ Tablonun bir uyarısı, "faydalı böcek" kavramıdır. Çukur tuzakları ve ı�
 
 Sümüklü böcek ve salyangoz, yağışlı havalarda genç fideleri kemirir. Bira ya da mayalı sıvı, bunları kokusuyla çeker. Tuzak basittir: Sığ bir kap, ağzı toprak yüzeyiyle aynı hizada olacak biçimde gömülür ve içine yarıya kadar bira, ya da su, şeker ve maya karışımı doldurulur. Sümüklü böcek gelir, kaba düşer ve boğulur. Her sabah kabı kontrol edin, sayın ve sıvıyı yenileyin; yağmurda taşar, sıcakta kurur.
 
-Bu tuzak, fidelerin etrafına ya da tarhın kenarına, yüz yüze üç dört metre aralıkla konabilir. Çok yakın yerleştirirseniz tuzak zararlıyı bitkiye çeker; hafif bir mesafe bırakın. Yağışlı bölgelerde ve nemli baharda özellikle işe yarar. Sebzelerin sümüklü böcekten korunması için [Karadeniz bahar bahçesi](/karadeniz-bahar-bahcesi) yazısındaki elle toplama ve temiz yüzey önerileri de aynı mantıkla uygulanır.
+Bu tuzak, fidelerin etrafına ya da tarhın kenarına, üç dört metre aralıkla konabilir. Çok yakın yerleştirirseniz tuzak zararlıyı bitkiye çeker; hafif bir mesafe bırakın. Yağışlı bölgelerde ve nemli baharda özellikle işe yarar. Sebzelerin sümüklü böcekten korunması için [Karadeniz bahar bahçesi](/karadeniz-bahar-bahcesi) yazısındaki elle toplama ve temiz yüzey önerileri de aynı mantıkla uygulanır.
 
 ## Çukur tuzağı: toprak yüzeyindeki yaşamı görmek
 
@@ -165,9 +165,9 @@ Bir tuzak, sayılmazsa yalnız bir kaptır. Sayarsanız karar aracına döner. H
 | 8 Nisan | Bira kabı | Marul tarhı | Sümüklü böcek: 2 | Yok | Kuru hafta |
 | 8 Nisan | Çukur | Domates altı | Yer böceği: 3 | Karınca: 5 | Faydalı çok |
 
-Defter, zarar eşiğini öğrenmeyi sağlar. Zararlı sayısı belli bir sayıyı geçince müdahale etmek, her görüşte müdahale etmekten daha ölçülüdür.
+Defter, zarar eşiğini öğrenmeyi sağlar. Zararlı sayısı belli bir sayıyı geçince müdahale etmek, her görüşte müdahale etmekten daha ölçülüdür. Eşik aşıldığında uygulamayı yalnız zararlının görüldüğü bitkiye yapmak, tüm bahçeyi ilaçlamaktan daha ölçülüdür. Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53) ürün açıklamasına göre saksı ve balkon bitkilerinde, serada ve küçük bahçede noktasal uygulama için kullanılan, tetikle püskürten 2 litrelik bir el pompasıdır. Hangi ürünün ve hangi dozun kullanılacağı için ürün etiketine ve ziraat mühendisine başvurun.
 
-[ürün:hg-bol-verimli-sebze-topragi]
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
 
 ## Tuzakla birlikte yapılacaklar
 
@@ -202,9 +202,9 @@ seo_baslik: Kauçuk Çoğaltma: Çelik ve Hava Daldırma Adımları
 seo_aciklama: Kauçuk çoğaltma nasıl yapılır? Ficus elastica çeliğini kesme, süt akışını durdurma, suda ve toprakta köklendirme, hava daldırma ve bakım adımları rehberi.
 ozet: Kauçuk çoğaltma, bahar başında uç çeliği ya da tek boğum çeliğiyle, büyük bitkilerde hava daldırmayla yapılır. Çeliği nasıl keseceğinizi, beyaz süt akışını nasıl yöneteceğinizi, suda ve toprakta köklendirmeyi, hava daldırmayı ve ilk bakımı anlattık.
 etiketler: kauçuk çoğaltma, ficus elastica, çelikle çoğaltma, hava daldırma, köklendirme, salon bitkisi
-gorsel: bekliyor
+gorsel: p29-kaucuk-cogaltma
 gorsel_alt: Cam kavanozda suda kök salmaya başlayan kauçuk bitkisi çeliği ve yanında makas
-urunler: kaucuk-agaci-topragi, yuvarlak-vakum-saksi-13-x-10-5-cm, tarim-perliti
+urunler: kaucuk-agaci-topragi, tarim-perliti
 kisaca: Kauçuk çoğaltma bahar başında uç çeliğiyle yapılır: 15-20 cm'lik, iki üç yapraklı bir uç kesilir, süt akışı durdurulur, çelik suda ya da nemli ve süzek ortamda 22-25 derecede köklendirilir. Büyük bitkide hava daldırma daha güvenlidir. Beyaz süt cildi tahriş edebilir; eldiven kullanın.
 @govde
 Kauçuk ağacı, evlerin en tanıdık yapraklı bitkilerinden biridir; koyu, parlak ve geniş yaprakları ile yıllar içinde büyür, tavana ulaşır ve alt dalları çıplaklaşır. Bu noktada çoğaltmak hem bitkiyi gençleştirir hem de bir yenisini kazandırır. Kauçuk çoğaltma çelikle yapıldığında basit görünür ama iki ayrıntı sonucu belirler: süt akışının yönetimi ve köklenme ortamının sıcaklığı. Aşağıda yöntemleri, adımları ve olası sorunları anlattık. Bitkinin genel bakımı için [kauçuk ağacı bakımı](/kaucuk-agaci-bakimi) yazısına bakabilirsiniz.
@@ -254,7 +254,7 @@ Büyük yaprak çok su kaybeder; kökü olmayan çeliğin suyu yetmez. Bu yüzde
 
 Suda köklendirmek isterseniz, temiz bir şişe ya da bardak kullanın, çeliğin alt boğumu suya girsin ama yapraklar suya değmesin. Suyu haftada bir değiştirin. Kökler birkaç santim uzayınca çeliği toprağa alın. Toprakta köklendirmek isterseniz, perlit ve torf karışımını nemlendirip çeliği içine dikin; tarım perliti havalanmayı sağlar. Köklendirme ortamında nemi sabit ve hafif tutun, ıslak bırakmayın.
 
-[ürün:tarim-perliti,yuvarlak-vakum-saksi-13-x-10-5-cm]
+[ürün:tarim-perliti]
 
 ## Hava daldırma: büyük bitkiyi bölmeden
 
@@ -263,6 +263,8 @@ Hava daldırma, bitkiyi kesmeden, gövdenin bir noktasında kök oluşturma yön
 ## Köklendikten sonra: saksı ve bakım
 
 Çelik köklendikten sonra, dikimde süzek bir toprak kullanın. Ürün açıklamasında kauçuk ağacı için pomza taşı ve perlit içeren yüksek drenajlı bir karışım tanıtılır; kauçuk köklerinin su tutmasına değil, havalanmasına ihtiyaç duyduğu vurgulanır. Toprak seçimini [kauçuk ağacı toprağı](/kaucuk-agaci-topragi) yazısında ayrıntılı anlattık. Küçük çelikler için küçük bir saksı yeterlidir; vakum saksı gibi hafif ve küçük kaplar, çelik köklendirmede kullanışlıdır: [vakum saksı](/vakum-saksi).
+
+[ürün:kaucuk-agaci-topragi]
 
 İlk haftalarda yeni bitkiyi parlak, doğrudan güneş almayan bir yere koyun ve toprağı hafif nemli tutun. Gübreyi köklendikten bir iki ay sonra, yarım dozla başlayın. Yaprak dökülmesi ya da sararması görülürse, çoğunlukla fazla su ya da ışık yetersizliği vardır; nedenleri için [kauçuk yaprak dökmesi](/kaucuk-yaprak-dokmesi) yazısına bakın.
 

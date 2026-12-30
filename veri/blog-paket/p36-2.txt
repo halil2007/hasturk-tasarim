@@ -9,7 +9,7 @@ seo_baslik: Saman Balyası Bahçesi: Balyada Sebze Yetiştirme
 seo_aciklama: Saman balyası bahçesi nasıl kurulur? Balyayı 10-14 günde hazırlama, azot takvimi, hangi sebzelerin uyduğu ve ilaçlı saman uyarısı; adım adım rehber.
 ozet: Saman balyası bahçesinde sebze, toprağa değil iki hafta önceden ıslatılıp azotla beslenen bir balyaya dikilir. Üniversite yayım servislerinin hazırlık takvimini, uygun sebzeleri, ot tohumu ve ilaç kalıntısı uyarısını ve balyanın bir sezon sonraki durumunu anlattık.
 etiketler: saman balyası bahçesi, balyada sebze, yükseltilmiş yatak alternatifi, kötü toprak, kiracı bahçe
-gorsel: bekliyor
+gorsel: saman-balyasi-bahcesi
 gorsel_alt: Bahçe duvarının önünde yan yana dizilmiş saman balyaları ve üzerlerinde yeni dikilmiş sebze fideleri
 urunler: solucan-gubreli-sebze-topragi, bahce-yatagi-ciceklik-no-2v2-110x35x30-cm
 kisaca: Saman balyası bahçesinde balya ekim tarihinden en az iki hafta önce yerine konur, 10-14 gün boyunca ıslatılıp azotlu gübreyle beslenir; içi serinleyince fide ya da tohum dikilir. Saman kullanılmalı, ot tohumu taşıyan kuru ot (hay) kullanılmamalı. Salatalık, fasulye, marul ve domates iyi gider; havuç ve mısır uygun değildir.

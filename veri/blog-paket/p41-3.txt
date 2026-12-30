@@ -9,7 +9,7 @@ seo_baslik: Balkonda Kuş Yuvası: Bulunca Ne Yapılır, Ne Yapılmaz?
 seo_aciklama: Balkonda kuş yuvası bulursanız dokunmayın: yumurta ve yavru varsa yuva kalır, saksıyı taşımayın. Yavrular uçunca temizlik ve yeniden yuva yapmayı önleme.
 ozet: Mayısta saksıların arasında çalı çırpı görürseniz kuşlar yuva kuruyor demektir. Yuvayı fark ettiğinizde neyi yapmanız, neyi yapmamanız gerektiğini, saksı sulamayı nasıl sürdüreceğinizi ve yavrular uçtuktan sonra balkonu nasıl temizleyeceğinizi anlattık.
 etiketler: kuş yuvası, balkon, yabani kuşlar, saksı bakımı, yuva temizliği, kuş dostu balkon
-gorsel: bekliyor
+gorsel: balkonda-kus-yuvasi-saksinin
 gorsel_alt: Balkondaki bir saksının kenarına çalı çırpıyla yapılmış küçük bir kuş yuvası
 urunler: sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, hg-cicek-topragi, genel-saksi-topragi-ozel-karisim
 kisaca: Balkonda kuş yuvası bulursanız yumurta ya da yavru varsa yuvaya ve çevresine dokunmayın, saksıyı taşımayın ve balkona girişi azaltın. Yuvalama dönemi çoğu küçük kuş türünde birkaç hafta sürer. Yavrular uçtuktan sonra yuvayı eldivenle temizleyip yeniden yuva yapılmasını önlemek için o köşeyi kapatabilirsiniz.
@@ -111,7 +111,7 @@ seo_baslik: Ficus Çeşitleri: Benjamin, Kauçuk ve Lyrata Farkı
 seo_aciklama: Ficus çeşitleri arasında benjamin değişime, lyrata ışık azlığına hassastır; kauçuk ise ihmale en dayanıklıdır. Evinizin ışığına göre doğru seçim.
 ozet: Çiçekçide aynı ailenin dört beş farklı bitkisi yan yana durur ve hepsine ficus denir. Benjamin, kauçuk, keman yapraklı ve ginseng ficusu yaprak yapısı, ışık isteği ve hassasiyet açısından karşılaştırdık; evin ışığına göre seçim yolu çizdik.
 etiketler: ficus, benjamin, kauçuk ağacı, keman yapraklı ficus, ficus ginseng, salon bitkisi seçimi
-gorsel: bekliyor
+gorsel: ficus-cesitleri-benjamin
 gorsel_alt: Aynı odada yan yana duran küçük yapraklı benjamin, kalın yapraklı kauçuk ve iri yapraklı keman yapraklı ficus
 urunler: hg-benjamin-saksi-topragi, kaucuk-agaci-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Ficus çeşitleri arasında en dayanıklısı genellikle kauçuk ağacı, en hassası yer değiştirince yaprak döken benjamin ve en çok ışık isteyeni keman yapraklı lyratadır. Ginseng ficusu küçük saksıda gövdesiyle öne çıkar. Seçim bitkinin güzelliğinden çok evinizin ışığına ve bakıma ayırabileceğiniz zamana bağlıdır.
@@ -212,7 +212,7 @@ seo_baslik: Marmelat Yapımı: Kıvam ve Acılık Sorununu Çözmek
 seo_aciklama: Marmelat yapımında kıvam için pektinli beyaz zar ve 104-105 derece pişirme gerekir; acılık kabuğun iç beyaz kısmından gelir. Haşlama, şeker ve test adımları.
 ozet: Evde yaptığınız portakal ya da limon marmelatı akışkan kaldıysa ya da ağzı acıttıysa nedeni çoğu zaman kabuğun beyaz kısmında ve pişirme derecesinde saklı. Pektin kaynağını, acılığı alma yollarını ve soğuk tabak testini adım adım anlattık.
 etiketler: marmelat, portakal marmelatı, narenciye kabuğu, pektin, ev yapımı reçel, kış hazırlığı
-gorsel: bekliyor
+gorsel: marmelat-yapimi-neden-kivam
 gorsel_alt: Cam kavanozda ince kabuk dilimleri görünen parlak turuncu bir portakal marmelatı
 urunler: hg-narenciye-topragi, limon-agaci-topragi-ozel-organik-karisim, limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi
 kisaca: Marmelatta kıvam, kabuğun altındaki beyaz zarın (albedo) pektininden gelir; bu yüzden onu tamamen atmayın, yalnızca ince dilimleyin. Kıvam tutması için karışım yaklaşık 104-105 °C'ye ya da soğuk tabak testinde jel verene kadar pişirilir. Acılık fazla kalın beyaz zardan gelir; kabuğu haşlayıp suyunu değiştirmek ve yeterli şeker kullanmak acılığı dengeler.
@@ -308,7 +308,7 @@ seo_baslik: Biber Bakteriyel Leke: Yağlı Lekeler Mantar mı?
 seo_aciklama: Biber bakteriyel leke yaprak altında yağlı, suya doymuş lekelerle başlar, nemli havada yayılır. Mantardan farkı, bulaşma yolları ve bahçede önlemler.
 ozet: Biber yapraklarında yağlı, sarı haleli lekeler görüyorsanız sorun mantar değil bakteri olabilir. Belirtiyi mantar lekesiyle nasıl karıştırmayacağınızı, bakterinin nasıl yayıldığını ve hobi bahçesinde hangi önlemlerin işe yaradığını üniversite kaynaklarına dayanarak anlattık.
 etiketler: biber, bakteriyel leke, Xanthomonas, biber hastalıkları, yaprak lekesi, sebze bahçesi
-gorsel: bekliyor
+gorsel: biber-bakteriyel-leke-yagli
 gorsel_alt: Alt yaprakları sararıp koyu lekeler oluşmuş, nemli havada duran bir biber bitkisinin yaprağı
 urunler: altinvadi-dolma-biber-tohumu-10-gr, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Biber bakteriyel leke, yaprak altında önce suya doymuş, yağlı görünen küçük lekelerle başlar; lekeler büyüyüp sarı-kahverengiye döner ve yapraklar dökülebilir. Nemli ve yağmurlu havada, yağmur sıçraması, alet ve el yoluyla yayılır. Hasta bitki iyileştirilemez; hasta bitkiyi uzaklaştırmak, aletleri temiz tutmak ve yaprağı ıslatmamak asıl korunmadır.
@@ -401,7 +401,7 @@ seo_baslik: Domates İçinde Beyaz Sert Kısım: Neden Olur, Yenir mi?
 seo_aciklama: Domates içinde beyaz sert kısım çoğunlukla sıcak, kurak hava ve potasyum eksikliği gibi stresten oluşur; zararsızdır, yenir. Nedenleri ve önleme yolları.
 ozet: Domatesi kestiğinizde ortada ya da kabuğa yakın beyaz, lifli ve sert bir doku görüyorsanız çoğu zaman bir hastalık değil fizyolojik bir sorun vardır. Nedenlerini, kokarca böceği lekesinden farkını, yenip yenmeyeceğini ve gelecek sezon nasıl önleneceğini anlattık.
 etiketler: domates, beyaz çekirdek, fizyolojik bozukluk, potasyum, kokarca böceği, domates sorunları
-gorsel: bekliyor
+gorsel: domates-icinde-beyaz-sert
 gorsel_alt: Ortadan kesilmiş kırmızı bir domatesin içinde duvar boyunca uzanan beyaz, lifli sert doku
 urunler: florist-tum-bitkiler-genel-kullanim-bitki-besini, hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Domates içinde beyaz sert kısım çoğunlukla bir hastalık değil fizyolojik bir bozukluktur; çok sıcak ve kurak hava, potasyum yetersizliği ya da azot-potasyum dengesizliği ve duyarlı çeşit en sık nedenlerdir. Meyve yenir; yalnızca beyaz sert doku kesilir. Kokarca böceği gibi emici böcekler ise kabuk altında beyaz benekler bırakır.

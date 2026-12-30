@@ -55,7 +55,7 @@ Para ağacı köklerinin saksıyı doldurmasından rahatsız olmaz. Köksaplar s
 
 Para ağacı az besinle yetinir. İlkbahar ve yaz aylarında ayda bir, yeşil yapraklı bitkiler için uygun sıvı besini etiketteki oranın yarısıyla vermek yeterlidir. Sonbahar ve kış aylarında besine ara verin.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Sık görülen sorunlar
 
@@ -115,11 +115,11 @@ Desenli (alacalı) çeşitler, düz yeşil olanlara göre daha fazla ışığa i
 
 ## Sulama
 
-1. Toprağın üst 3-4 santimi kuruduğunda sulayın.
+1. Toprağın üst 3-4 santimi kuruyana kadar bekleyin; pothos biraz kurumayı tolere eder.
 2. Suyu saksının dibinden süzülene kadar verin.
-3. Tabakta su bırakmayın.
+3. Asılı saksıda tabağı ve iç kabı sulamadan yarım saat sonra kontrol edip boşaltın.
 
-Salon sarmaşığı susadığında yapraklarını hafifçe sarkıtarak haber verir; sulandıktan sonra kısa sürede toparlanır. Yine de bunu düzenli bir alışkanlık haline getirmeyin. Yazın haftada bir, kışın 10-14 günde bir sulama çoğu evde yeterlidir.
+Salon sarmaşığı ([az ışıkta yaşayan salon bitkileri](/az-isikta-yasayan-salon-bitkileri) arasında en dayanıklılardandır) susadığında yapraklarını hafifçe sarkıtarak haber verir; sulandıktan sonra kısa sürede toparlanır. Yine de bunu düzenli bir alışkanlık haline getirmeyin. Yazın haftada bir, kışın 10-14 günde bir sulama çoğu evde yeterlidir.
 
 ## Toprak ve saksı
 
@@ -254,7 +254,7 @@ Benjamin süzek, havadar ve organik maddece zengin bir toprak ister. Ağır ve s
 
 İlkbahardan sonbahara kadar 3-4 haftada bir yeşil yapraklı bitkiler için uygun bir sıvı besin verin. Kış aylarında besine ara verin.
 
-[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini,tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Budama
 

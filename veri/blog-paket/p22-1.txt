@@ -11,7 +11,7 @@ ozet: Bahçe yapılarında, raflarda ve tellerde sık duyduğumuz galvaniz aslı
 etiketler: galvaniz, galvanizli çelik, paslanmaz, bahçe yapıları, çinko kaplama
 gorsel: p22-galvaniz-nedir
 gorsel_alt: Galvaniz kaplamadan yeni çıkmış, gümüş renkli parlak çelik borular
-urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, galvaniz-bahce-kemeri-duz-cati-1-bolum, galvaniz-genis-kiler-rafi-iskeleti-5-katli-131x46x196-cm
+urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, galvaniz-bahce-kemeri-duz-cati-1-bolum, sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Galvaniz, çeliğin üzerine kaplanan çinko tabakasıdır. Çinko havayla temas eden yüzeyi örter ve çizilen yerlerde bile alttaki çeliği korur; bu sayede galvanizli çelik açık havada boyasız çelikten çok daha uzun süre paslanmadan kalır. Yine de paslanmaz çelik değildir: tuzlu, asidik ya da sürekli ıslak ortamda kaplama zamanla incelir.
 @govde
 Bahçe için sera, raf, kafes ya da tel bakarken ürün açıklamalarında sık sık aynı kelimeyle karşılaşırız: galvaniz. Peki galvaniz nedir, çeliği nasıl korur ve galvanizli bir yapı yıllarca paslanmadan kalır mı? Bu sorunun cevabını bilmek, açık havada kullanılacak bir ürünü seçerken ve aldıktan sonra bakımını yaparken işinizi kolaylaştırır. Bu yazıda galvanizi teknik ayrıntıya boğmadan, bahçe ve ev kullanımı açısından anlatıyoruz.
@@ -88,7 +88,7 @@ Galvanizli çelik, açık havada fiyat ve dayanıklılık arasında dengeli bir 
 
 Galvaniz, çeliği çinkoyla kaplayarak pastan koruyan bir yöntemdir. Galvanizli çelik doğru kurulur ve suyla, toprakla, kimyasalla uzun süre temas etmezse açık havada uzun yıllar kullanılır. Sera kurmayı düşünüyorsanız [kışın serada ne yetiştirilir](/kisin-serada-ne-yetistirilir), bahçede yeni bir alan açacaksanız [yükseltilmiş bahçe yatağı kurulumu](/yukseltilmis-bahce-yatagi-kurulumu) yazılarımıza da göz atabilirsiniz.
 
-Hangi galvaniz yapının ihtiyacınıza uygun olduğundan emin değilseniz siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Hangi galvaniz yapının ihtiyacınıza uygun olduğundan emin değilseniz müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
 @sss
 S: Galvaniz nedir?
 C: Galvaniz, çelik ya da demirin yüzeyinin çinko ile kaplanmasıdır. Çinko hem çeliğin havayla temasını keser hem de çizildiğinde kendisi aşınarak alttaki çeliği bir süre daha korur.
@@ -118,7 +118,7 @@ gorsel_alt: Bahçede yeşil bitkilerin arasında duran küçük, camlı bir hobi
 urunler: galvaniz-moduler-sera-iskeleti-likya-2-23-x-3-08-m-6-9-m2-kapisiz-tarla-serasi, galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi
 kisaca: Hobi serası kurulumu dört adımda yapılır: güneşli ve rüzgârdan korunan bir yer seçilir, zemin düzlenir, iskelet kılavuza göre birleştirilip zemine sabitlenir, son olarak sera naylonu ya da polikarbon örtü gerilir. Kapı ve havalandırma hâkim rüzgârın tersine bakmalı, iskelet mutlaka zemine bağlanmalıdır.
 @govde
-Kışın taze yeşillik toplamak, ilkbaharda fideleri erkenden hazırlamak ya da soğuğa hassas bitkileri korumak isteyenlerin aklına gelen ilk çözüm küçük bir seradır. İyi haber şu ki hobi serası kurulumu için kalabalık bir ekip ya da kaynak makinesi gerekmez. Doğru yer, düz bir zemin ve dikkatle sıkılmış civatalarla bir hafta sonunda serayı kurup kullanmaya başlayabilirsiniz. Bu yazıda bahçede sera nasıl kurulur sorusunu sırasıyla cevaplıyoruz.
+Kışın taze yeşillik toplamak, ilkbaharda fideleri erkenden hazırlamak ya da soğuğa hassas bitkileri korumak isteyenlerin aklına gelen ilk çözüm küçük bir seradır. Hobi serası kurulumu için kalabalık bir ekip ya da kaynak makinesi gerekmez. Doğru yer, düz bir zemin ve dikkatle sıkılmış civatalarla bir hafta sonunda serayı kurup kullanmaya başlayabilirsiniz. Bu yazıda bahçede sera nasıl kurulur sorusunu sırasıyla cevaplıyoruz.
 
 ## Hobi serası kurulumu öncesi: doğru yeri seçmek
 
@@ -230,7 +230,7 @@ ozet: Bahçe aletleri, hortumlar, saksılar ve gübre çuvalları için ayrı bi
 etiketler: bahçe deposu, depo yapımı, konteyner iskeleti, sandviç panel, bahçe düzeni
 gorsel: p22-bahce-deposu-yapimi
 gorsel_alt: Bahçede sarmaşık yaprakları arasında duran metal bir bahçe deposu
-urunler: galvaniz-konteyner-iskeleti-standart-kisa-2-08-x-3-10-x-2-08-m, galvaniz-konteyner-iskeleti-saglam-uzun-yan-kapili-2-35-x-6-23-x-2-35-m
+urunler: galvaniz-konteyner-iskeleti-standart-kisa-2-08-x-3-10-x-2-08-m, galvaniz-konteyner-iskeleti-saglam-uzun-yan-kapili-2-35-x-6-23-x-2-35-m, serinova-bahce-depolama-sandigi-320-l-kapakli
 kisaca: Bahçe deposu yapımı için önce eşyalarınıza göre ölçü belirlenir, düz ve su tutmayan bir zemin hazırlanır, iskelet kurulup zemine sabitlenir, ardından duvar ve çatı sandviç panel ya da trapez sacla, taban OSB levhayla kaplanır. Çatıya hafif eğim verilir, kapı kilitlenir ve içeride raf ve askı düzeni kurulur.
 @govde
 Bahçesi olan herkes bir noktada aynı sorunla karşılaşır: Çapa, kürek, hortum, boş saksılar, gübre çuvalları ve kışın içeri alınması gereken minderler nereye konacak? Garaj dolar, balkon taşar, eşyalar yağmurda kalır. Çözüm bahçenin bir köşesine kurulan küçük bir depodur. Bu yazıda bahçe deposu yapımını, ölçü seçiminden iç düzene kadar adım adım anlatıyoruz.
@@ -269,8 +269,6 @@ Seri seçimi de önemlidir. Ürün bilgilerimize göre:
 
 Bu iskeletler yaşam ya da oturma amaçlı değildir. Ayrıca kurulum yerindeki imar ve izin kurallarına uymak alıcının sorumluluğundadır; kalıcı bir yapı kurmadan önce bunu kontrol edin.
 
-[ürün:galvaniz-konteyner-iskeleti-saglam-uzun-yan-kapili-2-35-x-6-23-x-2-35-m]
-
 ## Duvar, çatı ve taban kaplaması
 
 Duvar, çatı ve zemin kaplaması, yalıtım ve kilit pakete dahil değildir. Her ürün sayfasında alışveriş listesini hazırlamanıza yardımcı olacak bir malzeme hesabı vardır. Örneğin standart kısa modelde duvarlar 21,6 m², çatı 6,5 m², zemin 6,5 m²'dir; sandviç panel ya da trapez sac için 18 adet ve zemin için 3 adet 18 mm OSB levha önerilir.
@@ -289,6 +287,10 @@ Duvar, çatı ve zemin kaplaması, yalıtım ve kilit pakete dahil değildir. He
 - **Bölgelere ayırın.** Toprak ve saksı köşesi, alet köşesi, sulama köşesi gibi.
 - **Hava alsın.** Küçük bir havalandırma açıklığı nem ve küf oluşumunu azaltır.
 - **Kimyasalları kilitleyin.** Çocukların ve hayvanların ulaşamayacağı, kapalı bir dolapta saklayın.
+
+Minder, eldiven ve uzun saplı aletler için kapaklı bir depolama sandığı, depo kurulana kadar ya da depo içinde ayrı bir bölme olarak iş görür.
+
+[ürün:serinova-bahce-depolama-sandigi-320-l-kapakli]
 
 Aletleri depoya kaldırmadan önce temizleyip kurulayın, metal kısımları ince bir yağla silin. Kış öncesi işler için [kış öncesi bahçe temizliği ve malçlama](/kis-oncesi-bahce-temizligi-ve-malclama) yazımıza bakabilirsiniz. Bahçenin genel kış hazırlığı için [kasım ayında bahçede yapılacaklar](/kasim-ayinda-bahcede-yapilacaklar) yazımıza da göz atabilirsiniz.
 
@@ -334,7 +336,7 @@ gorsel_alt: Sarmaşık güllerle sarılmış kemerlerin altından geçen bir bah
 urunler: galvaniz-bahce-kemeri-duz-cati-1-bolum, galvaniz-bahce-kemeri-kesik-cati-2-bolum, galvaniz-bahce-kemeri-duz-cati-3-bolum
 kisaca: Gül kemeri yapmak için önce güneşli bir geçiş noktası seçilir, kemer kurulup rüzgâra karşı zemine sabitlenir, ardından her iki ayağın dibine kemerden 30–40 cm uzağa sarmaşık gül dikilir. Uzayan dallar yatay ya da hafif eğik bağlanarak kemere sarılır; böylece daha çok çiçek verir.
 @govde
-Bahçe kapısının üstünde ya da yürüme yolunun ortasında güllerle sarılmış bir kemer, bahçeyi bir anda masal gibi gösterir. Gül kemeri hem göz alıcı bir giriş oluşturur hem de tırmanıcı bitkileri yere yaymadan yukarı taşıyarak yerden kazandırır. İyi haber şu ki bir gül kemeri kurmak için özel bir ustalık gerekmez. Bu yazıda gül kemeri nasıl yapılır sorusunu yer seçiminden bitki dikimine ve dalların yönlendirilmesine kadar anlatıyoruz.
+Bahçe kapısının üstünde ya da yürüme yolunun ortasında güllerle sarılmış bir kemer, bahçeyi bir anda masal gibi gösterir. Gül kemeri hem göz alıcı bir giriş oluşturur hem de tırmanıcı bitkileri yere yaymadan yukarı taşıyarak yerden kazandırır. Bir gül kemeri kurmak için özel bir beceri gerekmez. Bu yazıda gül kemeri nasıl yapılır sorusunu yer seçiminden bitki dikimine ve dalların yönlendirilmesine kadar anlatıyoruz.
 
 ## Gül kemeri için doğru yeri seçmek
 

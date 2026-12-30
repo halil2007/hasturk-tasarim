@@ -31,7 +31,7 @@ Erik, kayısı ve kiraz gibi sert çekirdekli ağaçlardandır ve bu ağaçlar k
 - **Yaz budaması:** Yaz başında dikine çıkan su sürgünlerini almak, ağacın büyüme gücünü dengeler.
 - **Kaçınılması gereken:** Yağmurlu, nemli ve dondurucu günlerde budama yapmayın.
 
-Hangi bitkilerin kışın budanmaması gerektiğine dair genel bilgiler için [kışın budanmaz](/kisin-budanmaz-bitkiler) yazımıza göz atabilirsiniz.
+Erik gibi sert çekirdeklilerin yanında kış budamasından kaçınılan diğer bitkilerin listesi [kışın budanmaz](/kisin-budanmaz-bitkiler) yazısında yer alıyor.
 
 ## Genç erik ağacında şekil budaması
 
@@ -116,7 +116,7 @@ ozet: Aylardır yeni yaprak çıkarmayan bir ev bitkisi, her zaman bir sorun ya�
 etiketler: salon bitkileri, bitki büyümesi, kış dinlenmesi, saksı değişimi, bitki bakımı
 gorsel: p13-buyumuyor
 gorsel_alt: Beyaz saksıda duran, gümüşi desenli yuvarlak yapraklı küçük bir peperomia bitkisi
-urunler: salon-bitkilerine-ozel-toprak-karisimi, kalin-tarim-perliti, tarm-evergreen-pro-salon-bitkisi-besini-500-ml
+urunler: salon-bitkilerine-ozel-toprak-karisimi, kalin-tarim-perliti, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Ev bitkisi neden büyümüyor sorusunun kışın en sık cevabı doğal dinlenmedir: ışık azaldığında bitkiler büyümeyi yavaşlatır. Yıl boyu süren durgunluk ise genellikle yetersiz ışık, saksıyı doldurmuş kökler, yorgun ve sıkışmış toprak, yanlış sulama, besin eksikliği ya da zararlılardan kaynaklanır. Nedeni bulup düzeltmek bitkiyi yeniden büyütür.
 @govde
 Ev bitkisi neden büyümüyor sorusu, özellikle kış aylarında pek çok bitki sahibinin aklını kurcalar. Yaz boyunca hızla yeni yapraklar çıkaran monstera, salon sarmaşığı ya da kauçuk, sonbahardan itibaren adeta durur. Haftalar geçer ama tek bir yeni yaprak görünmez. Bu durum çoğu zaman endişe verici değildir; bitkiler de mevsimlere uyum sağlar. Ancak bitki ilkbahar ve yazın da büyümüyorsa, ortada çözülmesi gereken bir sorun vardır. Bu yazıda doğal durgunluğu sorunlardan ayırmayı ve bitkinizi yeniden büyütmenin yollarını anlatıyoruz.
@@ -160,7 +160,7 @@ Hem fazla hem de az sulama büyümeyi durdurur. Fazla sulamada kökler havasız 
 
 Uzun süre gübrelenmeyen bitkilerde toprak besin bakımından fakirleşir. Yeni yapraklar küçük ve soluk çıkar, büyüme yavaşlar. Büyüme döneminde düzenli ve dengeli besleme, bitkinin büyümesini destekler.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 Gübreleme zamanlaması için [saksı bitkileri gübreleme takvimi](/saksi-bitkileri-gubreleme-takvimi) yazımıza bakabilirsiniz.
 
@@ -234,7 +234,7 @@ ozet: Kışın çıplak duran ağaçlar ölü değil, derin bir uykudadır. Bu d
 etiketler: dormansi, kış uykusu, soğuklama, meyve ağaçları, tohum çimlenmesi
 gorsel: p13-dormansi
 gorsel_alt: Kışın çıplak bir dal üzerinde kapalı duran kırmızımsı bir tomurcuğun yakın görünümü
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Dormansi, bitkilerin olumsuz koşulları atlatmak için büyümelerini geçici olarak durdurdukları dinlenme halidir. Yaprak döken ağaçlar kışı bu uykuda geçirir; pek çoğu, ilkbaharda düzgün sürmek için belirli bir süre soğuk ister. Tohumlar ve soğanlar da benzer bir dinlenme yaşar. Kış budaması ve fidan dikimi bu döneme denk getirilir.
 @govde
 Dormansi, bahçecilikte sıkça duyulan ama tam olarak ne anlama geldiği her zaman bilinmeyen bir kavramdır. Kışın yapraklarını dökmüş bir elma ağacı, kuru bir dal gibi görünür; ama içinde ilkbaharı bekleyen canlı tomurcuklar vardır. Sonbaharda toprağa düşen bir meşe palamudu kış boyunca çimlenmez, ilkbaharda filizlenir. Lale soğanları yazın toprak altında sessizce bekler. Bütün bunların ortak noktası dormansidir: bitkilerin kendilerini korumak için girdikleri dinlenme hali. Bu yazıda dormansinin ne olduğunu, nasıl işlediğini ve bahçe işleri için neden önemli olduğunu anlatıyoruz.
@@ -288,7 +288,7 @@ Kış uykusu dönemi, bahçede bazı işler için en uygun zamandır:
 - **Aşı kalemi alma:** Kalem aşısı için kullanılacak kalemler, kış uykusunda alınıp serin bir yerde saklanır.
 - **Gübreleme zamanlaması:** Kış uykusundaki ağaçlar besini aktif olarak kullanmaz. Organik maddeyi kış sonunda toprağa eklemek, ilkbaharda uyanan ağaca hazır bir kaynak sunar.
 
-[ürün:budama-makasi,hasturk-kati-solucan-gubresi]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Kış uykusundaki ağacı tanımak
 
@@ -764,7 +764,7 @@ ozet: Marul ve ıspanak bir anda boy atıp çiçek sapı çıkardığında yapra
 etiketler: tohuma kaçma, marul, ıspanak, roka, yaprak sebzeler
 gorsel: p13-tohuma-kacma
 gorsel_alt: Bahçe toprağında yaprakları gevşemiş ve şekli bozulmaya başlamış marul bitkileri
-urunler: dev-kivircik-marul-fidesi-12-adet, yedikule-marul-fidesi-12-adet, altinvadi-marul-tohumu-yedikule-10-gr, altinvadi-ispanak-tohumu-10-gr, arzuman-rota-roka-tohumu-25-gr
+urunler: dev-kivircik-marul-fidesi-12-adet, paris-island-gobekli-marul-fidesi-12-adet, altinvadi-marul-tohumu-yedikule-10-gr, altinvadi-ispanak-tohumu-10-gr, arzuman-rota-roka-tohumu-25-gr
 kisaca: Tohuma kaçma, marul, ıspanak, roka ve benzeri yaprak sebzelerin yaprak vermeyi bırakıp çiçek sapı çıkarmasıdır. Uzayan günler, yükselen sıcaklıklar, susuzluk ve kök stresi en sık nedenlerdir. Tohuma kaçan bitkinin yaprakları sertleşir ve acılaşır. Serin mevsimde ekim, dayanıklı çeşitler, düzenli sulama ve kademeli ekim bu sorunu azaltır.
 @govde
 Tohuma kaçma, yaprak sebzeleri yetiştiren herkesin bir gün karşılaştığı bir durumdur. Bir gün marul baş bağlamak yerine ortasından hızla uzayan bir sap çıkarır; ıspanağın yaprakları küçülür ve tepesinde çiçek salkımları belirir; roka bir haftada sarı çiçeklerle dolar. Bu noktadan sonra yapraklar sertleşir, acılaşır ve sofra için değerini kaybeder. Tohuma kaçma, bitkinin doğal yaşam döngüsünün bir parçasıdır; ancak zamanından önce yaşandığında hasadı kısaltır. Bu yazıda tohuma kaçmanın nedenlerini ve önleme yollarını anlatıyoruz.

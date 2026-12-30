@@ -215,6 +215,7 @@ C: Soğuk bölgelerde açık alanda ekim için geçtir. Ilıman bölgelerde bakl
     kategori: 'gundem',
     tur: 'gundem',
     baslik: 'Sonbaharda Çim Bakımı: Gübreleme, Havalandırma ve Kışa Hazırlık',
+    seo_baslik: 'Sonbaharda Çim Bakımı: Gübreleme ve Kışa Hazırlık',
     ozet: 'Sonbahar, çimi kışa hazırlamak ve ilkbaharda gür bir başlangıç yapmak için en önemli dönemdir. Gübreleme, havalandırma, tamir ve son biçim önerileri.',
     seo_aciklama: 'Sonbaharda çim bakımı: sonbahar çim gübresi, havalandırma, seyrek alanlara tohum, kapama toprağı ve son biçim boyu. Çimi kışa hazırlamanın adımları.',
     odak: 'sonbaharda çim bakımı',
@@ -253,7 +254,7 @@ Sonbaharda çime verilen gübrenin amacı yaprak büyümesinden çok kökleri g�
 - Gübrelemeden sonra çimi sulayın ya da yağmurdan hemen önce uygulayın.
 - Etiketteki miktarı aşmayın.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17,tarm-grassmaster-cim-gubresi-500-ml]
+[ürün:leonardit-organik-toprak-duzenleyici,dsv-lippa-tamu-5-mix-cim-tohumu]
 
 Gübre etiketindeki 14-14-17 gibi sayıların ne anlama geldiğini [NPK nedir](/npk-nedir-gubre-etiketi) yazımızda anlattık.
 

@@ -9,7 +9,7 @@ seo_baslik: Oya Ağacı Yetiştirme: Soğuk, Budama ve Çiçeklenme
 seo_aciklama: Oya ağacı yetiştirme rehberi: tam güneş, geç ilkbahar dikimi, kış soğuğunda gövde zararı ve çiçeği artıran doğru budama zamanı adım adım anlatıldı.
 ozet: Temmuzda başka çalılar yorulurken pembe ve mor salkımlarla açan oya ağacı her bahçede yaşar mı? Soğuğun nerede sorun çıkardığını, dikim yerini, ilk yıl sulamasını ve ağacı bozan budama hatalarını anlattık.
 etiketler: oya ağacı, Lagerstroemia, yaz çiçeği, süs ağacı, budama, kış zararı
-gorsel: bekliyor
+gorsel: oya-agaci-yetistirme
 gorsel_alt: Yaz ortasında pembe salkımlarla dolu, gövdesi soyulan oya ağacı
 urunler: hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Oya ağacı (Lagerstroemia indica) tam güneş, süzek toprak ve ılık kış ister. Yaz boyunca yeni sürgünlerin ucunda çiçek açar. Kıyı bölgelerinde sorunsuz yaşar, iç bölgelerde ağır kışta gövde donabilir. Budama yalnızca kış sonunda, hafif ve yerinde yapılır.
@@ -125,7 +125,7 @@ seo_baslik: Pothos Yaprak Sararması: Yaprağın Yerine Göre Neden
 seo_aciklama: Pothos yaprak sararması alt yaprakta mı, uçta mı, tüm yaprakta mı? Sararan yaprağın yerine göre aşırı su, ışık, kök sorunu ve doğal yaşlanmayı ayırın.
 ozet: Pothosun bir yaprağı sarardığında panik gerekmeyebilir, ama üç yaprak birden sarardıysa köke bakmak gerekir. Sararmanın yerine, rengine ve yumuşaklığına göre nedeni bulmanız için ayırt etme tablosu ve adım adım kurtarma yolunu anlattık.
 etiketler: pothos, yaprak sararması, aşırı sulama, kök çürümesi, ev bitkisi, salon sarmaşığı
-gorsel: bekliyor
+gorsel: pothos-yaprak-sararmasi
 gorsel_alt: Alt yaprakları sararmaya başlamış pothos sarkıtı saksının kenarında
 urunler: hg-salon-sarmasigi-topragi, tarim-perliti
 kisaca: Pothos yaprak sararmasında önce yaprağın yerine bakın. Tek alt yaprak sararıyorsa çoğunlukla yaşlanmadır. Birkaç yaprak birden ve sap yumuşaksa aşırı sulama ve kök sorunu, uçlar kuruyorsa susuzluk ya da kuru hava, solgun sarılık varsa yetersiz ışık gündeme gelir.
@@ -229,7 +229,7 @@ seo_baslik: Kıvrık Salatalık: Bükülme Nedenleri ve Düzeltme
 seo_aciklama: Kıvrık salatalık neden oluşur? Eksik tozlaşma, düzensiz sulama, sıcak ve sarkıtılmayan meyve bükülmeye yol açar; nedenleri ve düzeltme adımları burada.
 ozet: Bahçeden toplanan salatalıkların yarısı yılan gibi kıvrıldıysa suçlu çoğu zaman tozlaşma ya da sulamadır. Bükülmeyi hangi belirtinin hangi nedene işaret ettiğini, yenip yenmeyeceğini ve gelecek meyveleri düzeltmenin yollarını anlattık.
 etiketler: salatalık, kıvrık meyve, tozlaşma, düzensiz sulama, sırık salatalık, meyve şekli
-gorsel: bekliyor
+gorsel: kivrik-salatalik
 gorsel_alt: Bahçede asılı duran düz salatalıkların yanında kıvrılmış bir salatalık
 urunler: altinvadi-salatalik-tohumu-sirik-f1-5-gr, sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin
 kisaca: Kıvrık salatalık çoğu zaman eksik tozlaşmadan, düzensiz sulamadan ve sıcaktan olur. Meyveye bir şey değmesi ya da çeşidin yapısı da bükebilir. Kıvrık salatalık zararsızdır ve yenir. Düzgün meyve için sulamayı eşit tutun, bitkiyi askıya alın ve tozlaşmayı destekleyin.
@@ -342,9 +342,9 @@ seo_baslik: Sebze Tohumu Kaç Günde Çıkar? Tür ve Sıcaklık Tablosu
 seo_aciklama: Sebze tohumu kaç günde çıkar? Turp bir haftada, biber üç haftada çıkabilir. Türe ve toprak sıcaklığına göre bekleme sürelerini tabloyla görün.
 ozet: Tohumu ektiniz, aradan on gün geçti ve toprak hâlâ boş. Bu normal mi? Tür ve toprak sıcaklığına göre çıkış sürelerini, ne zaman beklemeye devam edeceğinizi ve hangi noktada tohumu kontrol edeceğinizi tabloyla anlattık.
 etiketler: tohum çimlenme süresi, sebze tohumu, toprak sıcaklığı, fide, ekim takvimi, bekleme süresi
-gorsel: bekliyor
+gorsel: sebze-tohumu-kac-gunde-cikar
 gorsel_alt: Nemli toprağa ekilmiş sıralarda ilk çıkan sebze fideleri
-urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu
+urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit-superfine-50-lt
 kisaca: Sebze tohumunun çıkış süresi türe ve toprak sıcaklığına bağlıdır. Turp ve marul bir hafta içinde çıkabilir; fasulye ve domates yaklaşık bir hafta ile on gün, havuç ve biber üç hafta, maydanoz dört haftaya kadar sürebilir. Soğukta bu süreler katlanır.
 @govde
 Ekim yaptığınız satırın başında her sabah duruyorsunuz. Bir hafta geçti, on gün geçti, toprak hâlâ düz. Tohum mu çürüdü, yoksa sadece bekleme zamanı mı? Sebze tohumu kaç günde çıkar sorusunun tek cevabı yok; cevabı tür ve toprağın sıcaklığı belirler. Aşağıdaki tablo ve bekleme kuralı, "çıkmadı" paniğini hangi güne kadar erteleyebileceğinizi gösteriyor.
@@ -416,7 +416,7 @@ Viyolde ve fide toprağında ekim yapıyorsanız ortam sabit nem ve sıcaklık t
 
 Bahçeye doğrudan ekim yapıyorsanız toprak sıcaklığı tabloya uyana kadar bekleyin. Aceleyle ekilen sıcak sever bir sebze, soğuk toprakta haftalarca çimlenmeden bekleyip çürüyebilir. Ekimden önce üç gün üst üste aynı saatte toprağı ölçmek en güvenli yoldur.
 
-[ürün:45-goz-yuvarlak-fide-viyolu]
+[ürün:45-goz-yuvarlak-fide-viyolu,hg-vermikulit-superfine-50-lt]
 
 ## Çıkış sonrası: ilk iki haftada neye dikkat edilir?
 
@@ -579,9 +579,9 @@ seo_baslik: Mayıs Ayında Serada Yapılacaklar: Isı ve Nem Yönetimi
 seo_aciklama: Mayıs ayında serada yapılacaklar: havalandırma, gölgeleme, sabah sulaması, domates desteği ve nem dengesi için haftalık kontrol listesi ve tablo.
 ozet: Nisan sonunda serin duran sera mayısın ilk sıcak gününde fırına dönebilir. Havalandırma, gölgeleme, sulama saati, tozlaşma ve zararlı kontrolü için mayıs ayına özel haftalık sera iş listesini hazırladık.
 etiketler: mayıs serası, sera havalandırma, gölgeleme, sera nemi, domates, hobi serası
-gorsel: bekliyor
+gorsel: mayis-ayinda-serada
 gorsel_alt: Kapıları ve havalandırması açık, içinde domates fideleri sıralanmış küçük bahçe serası
-urunler: galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi, galvaniz-sera-fide-rafi-iskeleti-3-katli-131x46x111-cm
+urunler: galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi, hg-fide-topragi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Mayısta sera güneşle çabuk ısınır; asıl iş havalandırmayı erkenden açmak, gerekirse yalnız gereken kadar gölgelemek, sulamayı sabaha almak ve nemi dengelemektir. Domates ve biberde destek, yan sürgün ve tozlaşma kontrolü de bu aya düşer.
 @govde
 Nisan sonunda sera hâlâ serin, gece örtüsüyle yatan fideleri korur. Mayısın ilk güneşli öğleninde kapıyı açtığınızda yüzünüze fırın sıcağı çarpar. Mayıs ayında serada yapılacaklar listesi bu yüzden havalandırmayla başlar: sera yalnızca soğuktan koruyan bir kutu olmaktan çıkar, sıcaktan koruması gereken bir alana dönüşür. Aşağıda haftalara göre işleri ve ısı ile nemi yönetmenin yollarını bulacaksınız.
@@ -637,9 +637,9 @@ Mayıs, seradaki sebzeler için büyüme sürati ayıdır; bu hızı destek olma
 - **Salatalık ve kabak:** Askı ipini erken kurun; sürgünler günde bir iki boğum ilerleyebilir. Salatalığı askıya almanın ayrıntıları [serada salatalık yetiştirme](/serada-salatalik-yetistirme) yazısında.
 - **Marul ve yeşillik:** Sıcakta çiçek sapına kaçar; mayısta gölgeli bir köşeye taşıyın ya da yeni ekimi dışarıya yapın.
 
-Fide yetiştirme devam ediyorsa raf düzeni, zeminde yer kazandırır. Ürün açıklamasına göre 3 katlı bir sera fide rafı iskeleti nemli sera ortamına dayanıklı galvaniz profilden yapılır, tablalar ayrıca kestirilir.
+Fide yetiştirme devam ediyorsa raf düzeni, zeminde yer kazandırır. Nemli sera ortamında paslanmayan bir raf seçin ve katlar arasında ışığın alt tepsiye ulaşacağı kadar boşluk bırakın.
 
-[ürün:galvaniz-sera-fide-rafi-iskeleti-3-katli-131x46x111-cm]
+[ürün:hg-fide-topragi,45-goz-yuvarlak-fide-viyolu]
 
 ## Zararlı kontrolü: ısınmayla gelenler
 
@@ -651,7 +651,7 @@ Mayısın son haftasında serayı bir kere gezin: hangi köşe hep fazla ısın�
 
 ## Gün içi ritmi: sabah, öğle, akşam
 
-Mayıs ayında serada yapılacaklar günün saatine göre düşünülünce daha kolay akar. Sabah: kapı ve çatı kanatlarını açın, sulamayı yapın, yapraklara ve meyveye göz gezdirin. Öğle: sıcaklığa bir kez bakın; yükselmişse gölgeyi ve havalandırmayı gözden geçirin. Akşam: kanatları geceki sıcaklığa göre kapatın ya da aralık bırakın, düşen yaprakları ve ezilen meyveleri toplayın. Bu üç kısa uğrama, hobi serası için mayısta yeterli bakımdır; seraya her gün yarım saat ayırabilen biri yüzde doksan sorunu henüz küçükken yakalar.
+Mayıs ayında serada yapılacaklar günün saatine göre düşünülünce daha kolay akar. Sabah: kapı ve çatı kanatlarını açın, sulamayı yapın, yapraklara ve meyveye göz gezdirin. Öğle: sıcaklığa bir kez bakın; yükselmişse gölgeyi ve havalandırmayı gözden geçirin. Akşam: kanatları geceki sıcaklığa göre kapatın ya da aralık bırakın, düşen yaprakları ve ezilen meyveleri toplayın. Bu üç kısa uğrama, hobi serası için mayısta yeterli bakımdır; seraya her gün kısa bir süre ayırabilen biri sorunların çoğunu henüz küçükken yakalar.
 
 Bir de gece sıcaklığına dikkat edin: Mayıs başında geceler hâlâ soğuk olabilir. Termometrede 8-10 °C görüyorsanız kanatları tamamen kapatmayın ama fideleri örtüyle koruyun.
 

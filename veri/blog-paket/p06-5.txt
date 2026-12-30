@@ -11,7 +11,7 @@ ozet: Kayısı ağacınızda çiçekler birden kuruyup dalda asılı kalıyor, y
 etiketler: kayısı hastalıkları, monilya, çil hastalığı, meyve ağacı hastalıkları, kış bakımı
 gorsel: p6-kayisi
 gorsel_alt: Dalda olgunlaşmış turuncu kayısılar
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg
 kisaca: Kayısı hastalıkları arasında en yıkıcı olanı, çiçekleri ve genç sürgünleri kurutan ve meyvede çürüklük yapan monilyadır. Yapraklarda küçük lekelerin dökülüp delik bırakmasıyla tanınan çil hastalığı, dallarda kuruma ve zamk akıntısıyla görülen dal kanseri de yaygındır. Kışın mumyalaşmış meyveleri ve hastalıklı dalları temizlemek en etkili önlemdir.
 @govde
 Kayısı hastalıkları, özellikle Malatya, Elazığ ve Iğdır gibi kayısının ana yurdu sayılan bölgelerde çiftçilerin, ama aynı zamanda bahçesinde bir iki kayısı ağacı olan herkesin yakından bildiği bir konudur. Kayısı, erken çiçek açan ve ilkbahar yağmurlarına en açık meyve ağaçlarından biridir. Bu yüzden bir ilkbahar sabahı çiçeklerin kahverengiye dönüp dalda asılı kaldığını, birkaç hafta sonra yaprakların delik deşik olduğunu ya da dallardan reçine gibi zamk aktığını görmek şaşırtıcı değildir. Bu sorunların büyük kısmının kaynağı ise bir önceki yıldan ağaçta kalan hastalıklı dallar ve mumyalaşmış meyvelerdir. Kış ayları, bu kaynakları temizlemek için en uygun dönemdir. Bu yazıda kayısıda sık görülen hastalıkları ve önleme yollarını anlatıyoruz.
@@ -49,8 +49,6 @@ Kayısıda hastalıklarla mücadelenin en önemli kısmı kışın, ağaç dinle
 3. **Makas hijyeni:** Her hastalıklı kesimden sonra makasın ağzını alkolle silin.
 4. **Kesilenleri uzaklaştırın:** Kesilen dalları ve dökülen yaprakları bahçede bırakmayın.
 5. **Kuru günü seçin:** Kesimleri kuru ve donsuz günlerde yapın; ıslak havada açılan yaralar hastalık girişini kolaylaştırır.
-
-[ürün:budama-makasi]
 
 Kayısı, sert çekirdekli meyveler arasında budama yaralarına en hassas olanlardandır. Büyük kesimleri kış ortasında yapmak yerine kış sonuna, çiçeklenmeye yakın bir döneme bırakmak daha güvenlidir. Genel budama kuralları için [kış budaması](/kis-budamasi) yazımıza göz atabilirsiniz.
 
@@ -105,7 +103,7 @@ gorsel_alt: Tarlada sıralar hâlinde yetişen genç bakla bitkileri
 urunler: altinvadi-ispanak-tohumu-10-gr, altinvadi-roka-tohumu-toros-iri-yaprak, altinvadi-tere-tohumu-10-gr, altinvadi-marul-tohumu-yedikule-10-gr
 kisaca: Aralık ayında ılıman sahil bölgelerinde açık alana bakla, bezelye, sarımsak, kuru soğan, ıspanak ve roka ekilebilir; marul ve lahana fideleri dikilebilir. İç ve soğuk bölgelerde ise toprak donmamışsa sarımsak dikimi tamamlanır, ekim sera, balkon ve pencere önüne taşınır. Aralık aynı zamanda çıplak köklü meyve fidanlarını dikmek için uygun bir aydır.
 @govde
-Aralık ayında ne ekilir sorusu, kışın bahçenin tamamen durduğunu düşünenleri şaşırtabilir. Oysa ülkemizin iklim çeşitliliği sayesinde aralıkta bile toprağa tohum atmak, fide ve fidan dikmek mümkündür. Akdeniz ve Ege kıyılarında bahçeler kışın da yeşildir; ıspanak, marul ve bakla tarhları büyümeye devam eder. İç ve soğuk bölgelerde ise açık alan ekimi büyük ölçüde sona erse de seralar, soğuk çerçeveler, balkonlar ve pencere önleri küçük birer kış bahçesine dönüşür. Bu yazıda bölgelere göre aralıkta nelerin ekilip dikilebileceğini ve dikkat edilmesi gerekenleri anlatıyoruz. Ayın genel bahçe işleri için [aralık ayında bahçede yapılacaklar](/aralik-ayinda-bahcede-yapilacaklar) yazımıza da göz atabilirsiniz.
+Aralık ayında ne ekilir sorusu, kışın bahçenin tamamen durduğunu düşünenleri şaşırtabilir. Oysa ülkemizin iklim çeşitliliği sayesinde aralıkta bile toprağa tohum atmak, fide ve fidan dikmek mümkündür. Akdeniz ve Ege kıyılarında bahçeler kışın da yeşildir; ıspanak, marul ve bakla tarhları büyümeye devam eder. İç ve soğuk bölgelerde ise açık alan ekimi büyük ölçüde sona erse de seralar, soğuk çerçeveler, balkonlar ve pencere önleri küçük birer kış bahçesine dönüşür. Ayın genel bahçe işleri için [aralık ayında bahçede yapılacaklar](/aralik-ayinda-bahcede-yapilacaklar) yazımıza da göz atabilirsiniz.
 
 ## Aralıkta ekim yaparken dikkat edilecekler
 
@@ -189,10 +187,10 @@ ozet: Kışın çiçekçilerde renk renk görülen çuha çiçekleri, serin ve a
 etiketler: çuha çiçeği, primula, kış çiçekleri, saksı çiçekleri, balkon çiçekleri
 gorsel: p6-cuha
 gorsel_alt: Bol çiçek açmış açık sarı çuha çiçekleri
-urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, venus-askili-balkon-saksisi-1-75-litre, genel-saksi-topragi-ozel-karisim
+urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, serinova-kapadokya-balkon-saksi, genel-saksi-topragi-ozel-karisim
 kisaca: Çuha çiçeği (primula), kış sonu ve ilkbaharda açan, serin seven bir çiçektir. 10–15 °C civarında serin, aydınlık ama doğrudan güneş almayan bir yerde haftalarca çiçekte kalır. Toprağı hafif nemli tutulmalı, solan çiçekleri düzenli koparılmalıdır. Sıcak ve kuru odalarda çabuk solar. Çiçeklenme sonrası bahçede yarı gölgeli bir yere dikilebilir.
 @govde
-Çuha çiçeği, kış aylarının en neşeli çiçeklerinden biridir. Kasım ve aralıkla birlikte çiçekçilerde ve pazarlarda sarı, mor, kırmızı, pembe, beyaz ve turuncu tonlarda, ortası genellikle sarı gözlü küçük çiçekleriyle yığınlar hâlinde görünmeye başlar. Kırışık, yumuşak yaprakların ortasından buket gibi yükselen çiçekleri, gri kış günlerinde pencere önüne ve balkona bahar havası getirir. Ancak birçok kişi aldığı çuha çiçeğinin birkaç gün içinde solduğunu görüp hayal kırıklığına uğrar. Bunun nedeni çoğu zaman bitkinin değil, ona verilen sıcak ve kuru odanın sorunudur. Bu yazıda primulanın sevdiği koşulları, çiçeklenmeyi uzatmanın yollarını ve çiçek sonrası bakımı anlatıyoruz.
+Çuha çiçeği, kış aylarının en neşeli çiçeklerinden biridir. Kasım ve aralıkla birlikte çiçekçilerde ve pazarlarda sarı, mor, kırmızı, pembe, beyaz ve turuncu tonlarda, ortası genellikle sarı gözlü küçük çiçekleriyle yığınlar hâlinde görünmeye başlar. Kırışık, yumuşak yaprakların ortasından buket gibi yükselen çiçekleri, gri kış günlerinde pencere önüne ve balkona bahar havası getirir. Ancak birçok kişi aldığı çuha çiçeğinin birkaç gün içinde solduğunu görüp hayal kırıklığına uğrar. Bunun nedeni çoğu zaman bitkinin değil, ona verilen sıcak ve kuru odanın sorunudur.
 
 ## Çuha çiçeğini tanıyalım
 
@@ -229,7 +227,7 @@ Saksı çuha çiçekleri genellikle küçük saksılarda satılır. Çiçeklenme
 
 Askılı balkon saksıları ve pencere önü saksıları, çuha çiçeklerini menekşe ve sıklamen gibi diğer kış çiçekleriyle bir arada kullanmak için idealdir. Kış çiçekleriyle askılı saksı düzenlemeyi [askılı saksıda kış çiçekleri](/askili-saksida-kis-cicekleri) yazımızda anlattık.
 
-[ürün:venus-askili-balkon-saksisi-1-75-litre]
+[ürün:serinova-kapadokya-balkon-saksi]
 
 ## Çiçeklenmeyi uzatmanın yolları
 
@@ -284,10 +282,10 @@ ozet: Ceviz, bir kez dikildiğinde onlarca yıl gölge ve meyve veren, ama doğr
 etiketler: ceviz yetiştirme, ceviz fidanı, meyve ağaçları, fidan dikimi, sert kabuklu meyveler
 gorsel: p6-ceviz
 gorsel_alt: Dalda yeşil kabuklu cevizler ve ceviz yaprakları
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hg-fidan-topragi
 kisaca: Ceviz yetiştirme için derin, süzek ve verimli bir toprak, geç ilkbahar donlarından korunan bir yer ve geniş alan gerekir. Kasım–mart arasında aşılı fidanlar 8–12 m aralıkla dikilir. Genç ağaçlar ilk yıllarda düzenli sulanır. İlkbaharda budanan ceviz özsu akıtır; budama yaz sonunda ya da kış ortasında yapılır.
 @govde
-Ceviz yetiştirme, bugünden yarına değil, yıllar ve hatta kuşaklar sonrasına yapılan bir yatırımdır. Köy evlerinin avlularındaki dev ceviz ağaçları, onlarca yıl boyunca hem serin bir gölge hem de bereketli bir hasat vermiştir. Ancak cevizin kendine özgü istekleri vardır: geniş alan ister, derin toprak ister, ilkbahar donlarından hoşlanmaz ve yanlış zamanda budanmaya gelmez. Doğru yer ve doğru fidanla başlanırsa ise yıllarca az bakımla meyve verir. Kış ayları, ceviz fidanı dikmek için en uygun dönemdir. Bu yazıda yer seçiminden fidan seçimine, dikimden hasada kadar bilmeniz gerekenleri anlatıyoruz.
+Ceviz yetiştirme, bugünden yarına değil, yıllar ve hatta kuşaklar sonrasına yapılan bir yatırımdır. Köy evlerinin avlularındaki dev ceviz ağaçları, onlarca yıl boyunca hem serin bir gölge hem de bereketli bir hasat vermiştir. Ancak cevizin kendine özgü istekleri vardır: geniş alan ister, derin toprak ister, ilkbahar donlarından hoşlanmaz ve yanlış zamanda budanmaya gelmez. Doğru yer ve doğru fidanla başlanırsa ise yıllarca az bakımla meyve verir. Kış ayları, ceviz fidanı dikmek için en uygun dönemdir.
 
 ## Ceviz ağacını tanıyalım
 
@@ -377,7 +375,7 @@ gorsel_alt: Yosun topu içinde yetişen ve asılı duran bitki
 urunler: cocopeat-hindistan-cevizi-torfu-5-kg, guzelbahce-ithal-torf-genel-kullanim, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Kokedama, bitkinin kök topunun nemli toprak karışımıyla top hâline getirilip yosunla sarılması ve iple bağlanmasıyla yapılan Japon kökenli bir tekniktir. Saksı gerektirmez; tabak üzerinde durabilir ya da asılabilir. Eğrelti, salon sarmaşığı, fitonya ve barış çiçeği gibi bitkiler uygundur. Top hafifleyince birkaç dakika suya daldırılarak sulanır.
 @govde
-Kokedama, saksı yerine yosunla kaplı bir toprak topunun içinde yaşayan bitkilerdir. Japoncada "yosun topu" anlamına gelen bu teknik, bonsai geleneğinden doğmuştur ve son yıllarda evlerin en sevilen dekorasyon fikirlerinden biri hâline gelmiştir. Bir ipe asılı hâlde havada süzülen ya da küçük bir tabağın üzerinde duran yeşil bir top, sıradan bir salon bitkisini adeta bir sanat eserine dönüştürür. Üstelik yapımı kolaydır, pahalı malzeme gerektirmez ve bir öğleden sonra içinde birkaç tane hazırlanabilir. Kış ayları, evde vakit geçirdiğimiz ve elimizi toprağa değdirecek küçük projeler aradığımız dönemdir. Bu yazıda kokedama yapımını, uygun bitkileri ve bakımını anlatıyoruz.
+Kokedama, saksı yerine yosunla kaplı bir toprak topunun içinde yaşayan bitkilerdir. Japoncada "yosun topu" anlamına gelen bu teknik, bonsai geleneğinden doğmuştur ve son yıllarda evlerin en sevilen dekorasyon fikirlerinden biri hâline gelmiştir. Bir ipe asılı hâlde havada süzülen ya da küçük bir tabağın üzerinde duran yeşil bir top, sıradan bir salon bitkisini adeta bir sanat eserine dönüştürür. Üstelik yapımı kolaydır, pahalı malzeme gerektirmez ve bir öğleden sonra içinde birkaç tane hazırlanabilir. Kış ayları, evde vakit geçirdiğimiz ve elimizi toprağa değdirecek küçük projeler aradığımız dönemdir.
 
 ## Malzemeler
 
@@ -468,7 +466,7 @@ ozet: Areka palmiyesinin yaprak uçlarının kahverengileşmesi çoğu zaman kur
 etiketler: areka palmiyesi toprağı, areka palmiyesi, salon bitkileri, saksı toprağı, palmiye bakımı
 gorsel: p6-areka
 gorsel_alt: Areka palmiyesinin ince ve sarımsı yeşil yaprakları
-urunler: areka-palmiyesi-topragi, tarim-perliti, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre
+urunler: areka-palmiyesi-topragi, tarim-perliti, serinova-villa-saksi
 kisaca: Areka palmiyesi toprağı, suyu hızla süzen, havadar, hafif asidik ve organik maddece orta düzeyde zengin olmalıdır. Ağır ve sürekli ıslak toprakta kökler çürür; tuz ve gübre birikmesi ise yaprak uçlarının kahverengileşmesine yol açar. Perlitle hafifletilmiş, palmiyelere uygun bir karışım ve drenaj delikli, çok büyük olmayan bir saksı idealdir.
 @govde
 Areka palmiyesi toprağı, bu zarif ve tüy gibi yapraklı salon palmiyesinin sağlığını en çok belirleyen ama en az dikkat edilen konudur. Areka, salonlara tropik bir hava katan, hızlı büyüyen ve havayı ferahlatan görünümüyle en sevilen büyük salon bitkilerinden biridir. Ancak birçok areka sahibi bir süre sonra aynı sorunla karşılaşır: yaprak uçları kahverengileşir, alt yapraklar sararır ve bitki eski canlılığını kaybeder. Bu sorunun ilk akla gelen nedeni kuru havadır; oysa çoğu zaman toprağın yapısı, tuz birikmesi ve sulama dengesi de en az onun kadar etkilidir. Kış ayları, kalorifer yanan odalarda arekanın en çok zorlandığı dönemdir. Bu yazıda areka için doğru toprağın özelliklerini ve toprak kaynaklı sorunları anlatıyoruz.
@@ -564,7 +562,7 @@ gorsel_alt: Yükseltilmiş sebze yataklarında yetişen yeşillikler
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, solucan-gubreli-sebze-topragi
 kisaca: Balkon sebze yatağı, sebzeleri bel hizasında, geniş ve derin bir kapta yetiştirmeyi sağlayan ayaklı bir tarhtır. Güneş alan bir köşeye yerleştirilir, drenajı sağlanır ve organik maddece zengin bir sebze toprağıyla doldurulur. Kışın marul, roka ve ıspanak, yazın domates, biber ve fesleğen yetiştirilebilir.
 @govde
-Balkon sebze yatağı, apartmanda yaşayıp kendi sebzesini yetiştirmek isteyenler için saksılardan çok daha verimli bir çözümdür. Tek tek saksılar yerine geniş ve derin bir tarh, sebzelerin köklerine daha fazla alan, toprağa daha dengeli bir nem ve size de daha düzenli bir bahçe sunar. Ayaklı modeller sayesinde eğilmeden, diz çökmeden ekip biçebilir, sebzelerinizi kedilerden ve yerdeki soğuktan uzak tutabilirsiniz. Kış ayları, balkonda marul, roka ve ıspanak yetiştirmek için de, gelecek baharın domates ve biber planını yapmak için de uygun bir dönemdir. Bu yazıda doğru sebze yatağını seçmeyi, kurulumu, toprak doldurmayı ve mevsimlere göre ekim planını anlatıyoruz.
+Balkon sebze yatağı, apartmanda yaşayıp kendi sebzesini yetiştirmek isteyenler için saksılardan çok daha verimli bir çözümdür. Tek tek saksılar yerine geniş ve derin bir tarh, sebzelerin köklerine daha fazla alan, toprağa daha dengeli bir nem ve size de daha düzenli bir bahçe sunar. Ayaklı modeller sayesinde eğilmeden, diz çökmeden ekip biçebilir, sebzelerinizi kedilerden ve yerdeki soğuktan uzak tutabilirsiniz. Kış ayları, balkonda marul, roka ve ıspanak yetiştirmek için de, gelecek baharın domates ve biber planını yapmak için de uygun bir dönemdir.
 
 ## Neden saksı yerine sebze yatağı?
 
@@ -654,10 +652,10 @@ ozet: Patates, toprağın altında ne kadar iri ve bol yumru bağlayacağını b
 etiketler: patates gübreleme, patates yetiştirme, sebze gübreleme, potasyum, organik gübre
 gorsel: p6-patates
 gorsel_alt: Toprağın üzerinde yeni çıkarılmış patates
-urunler: kati-solucan-gubresi-20-kg, guanokalong-yarasa-gubresi-toz, leonardit-organik-toprak-duzenleyici
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Patates gübreleme, dikimden önce toprağa olgun organik gübre karıştırılmasıyla başlar. Patates özellikle potasyumu sever; yumru büyüme döneminde potasyum ihtiyacı artar. Fazla azot bol yaprak ama küçük yumru verir. Taze gübre ve kireç, yumruda kabuk hastalıklarını artırabilir. Hafif asidik, gevşek ve süzek toprak en iyi sonucu verir.
 @govde
-Patates gübreleme, bostanda en çok merak edilen konulardan biridir; çünkü patatesin asıl ürünü toprağın altında, gözden uzakta oluşur. Yapraklar yemyeşil ve gösterişli olsa da hasatta küçük ve az yumruyla karşılaşmak sık rastlanan bir hayal kırıklığıdır. Bunun en büyük nedenlerinden biri, bitkinin yaprak ve yumru arasındaki dengesini bozan yanlış beslemedir. Patates, ne zaman neyi istediği iyi bilinirse az emekle bol ürün veren bir sebzedir. Kış ayları, ilkbahar dikimi için tarlaların ve bahçelerin hazırlandığı, organik gübrelerin toprağa karıştırıldığı dönemdir. Bu yazıda dikim öncesinden hasada kadar patatesin besin takvimini anlatıyoruz.
+Patates gübreleme, bostanda en çok merak edilen konulardan biridir; çünkü patatesin asıl ürünü toprağın altında, gözden uzakta oluşur. Yapraklar yemyeşil ve gösterişli olsa da hasatta küçük ve az yumruyla karşılaşmak sık rastlanan bir hayal kırıklığıdır. Bunun en büyük nedenlerinden biri, bitkinin yaprak ve yumru arasındaki dengesini bozan yanlış beslemedir. Patates, ne zaman neyi istediği iyi bilinirse az emekle bol ürün veren bir sebzedir. Kış ayları, ilkbahar dikimi için tarlaların ve bahçelerin hazırlandığı, organik gübrelerin toprağa karıştırıldığı dönemdir.
 
 ## Patatesin besin ihtiyacı
 
@@ -759,7 +757,7 @@ gorsel_alt: Yabani otları temizlemek için kullanılan el çapası
 urunler: raco-iki-disli-bahce-el-capasi, sgs-capa-sivri-sapli, kati-solucan-gubresi-20-kg
 kisaca: Yabani otla doğal mücadelenin temeli, otların tohum bağlamasına izin vermemek ve toprağı çıplak bırakmamaktır. Otlar küçükken, toprak nemliyken çapayla ya da elle temizlenir. Tarhlar saman, yaprak ya da kompostla malçlanır, boş kalan alanlar örtü bitkileriyle kapatılır. Kökünden çoğalan inatçı otlar ise sabırla, kökleriyle birlikte sökülür.
 @govde
-Yabani ot, bahçe sahiplerinin en eski ve en yorucu dertlerinden biridir. Yağmurdan birkaç gün sonra tarhların arası yeşerir, bir hafta ihmal edilen bostan otların arasında kaybolur. Pek çok kişi bu mücadeleyi her yıl aynı şekilde, otlar büyüdükten sonra saatlerce eğilip sökerek verir. Oysa otlarla mücadelede asıl başarı, onları sökmekten çok yeniden çıkmalarını engellemekten geçer. Doğru zamanlama, toprağı örten bir malç tabakası ve birkaç basit alışkanlık, ilaç kullanmadan bahçenizi yıllar içinde çok daha temiz hâle getirir. Kış ayları, gelecek sezonun ot yükünü azaltacak hazırlıkları yapmak için ideal bir dönemdir. Bu yazıda yabani otla doğal mücadelenin yollarını anlatıyoruz.
+Yabani ot, bahçe sahiplerinin en eski ve en yorucu dertlerinden biridir. Yağmurdan birkaç gün sonra tarhların arası yeşerir, bir hafta ihmal edilen bostan otların arasında kaybolur. Pek çok kişi bu mücadeleyi her yıl aynı şekilde, otlar büyüdükten sonra saatlerce eğilip sökerek verir. Oysa otlarla mücadelede asıl başarı, onları sökmekten çok yeniden çıkmalarını engellemekten geçer. Doğru zamanlama, toprağı örten bir malç tabakası ve birkaç basit alışkanlık, ilaç kullanmadan bahçenizi yıllar içinde çok daha temiz hâle getirir. Kış ayları, gelecek sezonun ot yükünü azaltacak hazırlıkları yapmak için ideal bir dönemdir.
 
 ## Yabani otları tanımak
 
@@ -848,10 +846,10 @@ ozet: Bahçeniz küçükse ya da yalnızca bir balkonunuz varsa bile kendi elman
 etiketler: bodur meyve ağaçları, meyve fidanı, saksıda meyve, küçük bahçe, anaç
 gorsel: p6-bodur-meyve
 gorsel_alt: Dalda gelişen küçük elmalar
-urunler: cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre, kati-solucan-gubresi-20-kg, budama-makasi
+urunler: serinova-villa-saksi, kati-solucan-gubresi-20-kg, hg-fidan-topragi
 kisaca: Bodur meyve ağaçları, büyüme gücü zayıf anaçlar üzerine aşılanarak ya da doğal olarak küçük kalan çeşitlerden elde edilen, iki üç metreyi pek geçmeyen ağaçlardır. Erken meyveye yatar, az yer kaplar ve kolay budanıp hasat edilir. Kökleri zayıf olduğu için genellikle destek, düzenli sulama ve verimli toprak isterler. Büyük saksılarda da yetiştirilebilirler.
 @govde
-Bodur meyve ağaçları, küçük bahçelerde, avlularda ve hatta balkonlarda kendi meyvesini yetiştirmek isteyenler için en güzel çözümlerden biridir. Bir elma ağacı denince çoğumuzun aklına geniş taçlı, merdivensiz ulaşılamayan dev ağaçlar gelir. Oysa doğru anaç üzerine aşılanmış bir elma ağacı iki metre civarında kalabilir, dikimden sonraki ikinci ya da üçüncü yılda meyve verebilir ve büyük bir saksıda bile yetişebilir. Üstelik budaması, ilaçlanması ve hasadı yerden, merdivensiz yapılır. Kış ayları, meyve fidanı dikimi için en uygun dönemdir. Bu yazıda bodur ağaçların nasıl elde edildiğini, hangi meyvelerin uygun olduğunu, dikim ve bakımını anlatıyoruz.
+Bodur meyve ağaçları, küçük bahçelerde, avlularda ve hatta balkonlarda kendi meyvesini yetiştirmek isteyenler için en güzel çözümlerden biridir. Bir elma ağacı denince çoğumuzun aklına geniş taçlı, merdivensiz ulaşılamayan dev ağaçlar gelir. Oysa doğru anaç üzerine aşılanmış bir elma ağacı iki metre civarında kalabilir, dikimden sonraki ikinci ya da üçüncü yılda meyve verebilir ve büyük bir saksıda bile yetişebilir. Üstelik budaması, ilaçlanması ve hasadı yerden, merdivensiz yapılır. Kış ayları, meyve fidanı dikimi için en uygun dönemdir.
 
 ## Bodur ağaç nasıl elde edilir?
 
@@ -896,7 +894,7 @@ Bahçede bodur ağaçlar arasında genellikle 1,5–3 metre mesafe yeterlidir. D
 
 Saksıda yetiştirilecek bodur ağaçlar için en az 50–80 litre hacimde, drenaj delikli büyük bir saksı seçin. Saksı ne kadar büyük olursa toprak o kadar yavaş kurur ve ağaç o kadar sağlıklı büyür.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre]
+[ürün:serinova-villa-saksi]
 
 Saksıyı organik maddece zengin, süzek bir toprakla doldurun ve dikimden önce toprağa olgun solucan gübresi karıştırın. Saksıdaki ağaçlar besini daha çabuk tükettiği için her ilkbahar toprağın üst kısmını yenilemek ve büyüme döneminde düzenli beslemek gerekir.
 

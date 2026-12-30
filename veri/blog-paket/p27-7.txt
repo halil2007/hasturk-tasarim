@@ -9,7 +9,7 @@ seo_baslik: Bahçe Kulesi mi Yükseltilmiş Yatak mı? Seçim Rehberi
 seo_aciklama: Bahçe kulesi mi yükseltilmiş yatak mı? Alan, kök derinliği, sulama, ağırlık ve bitki sayısına göre iki sistemi karşılaştırdık; hangisinin uyduğunu anlattık.
 ozet: Bahçe kulesi mi yükseltilmiş yatak mı sorusunun cevabı, kaç metrekarenin olduğuna ve ne yetiştireceğinize bağlıdır. Taban alanı, kök derinliği, sulama, ağırlık ve bakım erişimi açısından iki sistemi tabloyla karşılaştırdık; hangi durumda hangisi, hangi durumda ikisi birden sorusunu yanıtladık.
 etiketler: bahçe kulesi, yükseltilmiş yatak, dikey bahçe, balkon bahçesi, sebze yatağı, karşılaştırma
-gorsel: bekliyor
+gorsel: bahce-kulesi-mi-yatak-mi
 gorsel_alt: Balkonda yan yana duran bir dikey bahçe kulesi ve alçak bir yükseltilmiş sebze yatağı
 urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, moduler-yukseltilmis-bahce-yatagi-217-litre, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Bahçe kulesi mi yükseltilmiş yatak mı: taban alanı çok dar (1 metrekareden az) ve yetiştireceğiniz yeşillik, aromatik bitki ve çilekse kule; domates, biber, kabak gibi derin köklü ve geniş bitkiler istiyorsanız yükseltilmiş yatak seçilir. Kule alanı dikeyde kullanır ama göz başına toprak azdır; yatak 30 cm toprak derinliği sunar ve daha çok yer kaplar.
@@ -115,7 +115,7 @@ seo_baslik: Bahçe Kulesi Nasıl Sulanır? Üstten Alta Eşit Nem
 seo_aciklama: Bahçe kulesi nasıl sulanır? Suyu üstten yavaş vermeyi, alt katlara ulaştığını kontrol etmeyi, tahliye tapalarını ve sıcak havada sulama sıklığını anlattık.
 ozet: Bahçe kulesi nasıl sulanır sorusunun özü, suyu üst noktadan yavaş vermek ve alt katlara ulaşıp ulaşmadığını izlemektir. Sulama adımlarını, sıklığı, tahliye tapalarını, üst ve alt katlar arasındaki nem farkını ve sorun giderme yollarını yazdık.
 etiketler: bahçe kulesi sulama, dikey bahçe, tek noktadan sulama, çilek kulesi, sulama sıklığı, tahliye
-gorsel: bekliyor
+gorsel: bahce-kulesi-nasil-sulanir
 gorsel_alt: Kulenin üst bölümüne ince uçlu sulama kabıyla yavaşça su verilirken alt katlardan süzülen damlalar
 urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, hg-bol-verimli-sebze-topragi
 kisaca: Bahçe kulesi nasıl sulanır: suyu kulenin üst bölümünden, yavaş ve birkaç seferde verin; alt katlardan su süzülmeye başlayınca durun. Küçük toprak hacmi yüzünden sıcak havada günlük, serin havada iki üç günde bir sulama gerekir. Üst ve alt katların nemini parmakla yoklayın; alt katlar kuru kalıyorsa suyu daha yavaş ve daha uzun verin.

@@ -9,12 +9,12 @@ seo_baslik: Akdeniz Mart Ekimi: Yazlık Sebzelere Geçiş
 seo_aciklama: Akdeniz mart ekimi kışlıktan yazlığa geçiştir. Domates, biber, patlıcan, kabak ve fasulye için tarih, toprak sıcaklığı, sera ve açık alan farkı.
 ozet: Akdeniz kıyısında mart, kışlık sebzelerin biterken yazlıkların başladığı geçiş ayıdır. Akdeniz mart ekimi için hangi sebzenin ne zaman ekilip dikileceğini, toprak sıcaklığı eşiğini, açık alan ile sera farkını, kışlıkların hasadını ve sıcağa hazırlığı anlattık.
 etiketler: akdeniz ekim takvimi, mart ekimi, yazlık sebze, antalya mersin adana, fide dikimi, sebze takvimi
-gorsel: bekliyor
+gorsel: p29-akdeniz-mart
 gorsel_alt: Akdeniz kıyısında mart güneşinde, yeni dikilmiş domates ve biber fideleri olan açık sebze tarhı
 urunler: hg-bol-verimli-sebze-topragi, altinvadi-patlican-tohumu-aydin-siyahi-10-gr, arzuman-oturak-barbunya-tohumu-50-gr
-kisaca: Akdeniz mart ekimi, kışlık sebzeden yazlığa geçişin tarihidir: Domates, biber ve patlıcan fideleri mart başında ılık kıyıda açığa dikilebilir; kabak, salatalık ve fasulye mart ortasından sonra, toprak 15 derecenin üstüne çıkınca ekilir. Kışlık yeşillikler tohuma kalkmadan hasat edilir. Rüzgâr ve ani soğuk hâlâ riskli; örtü hazır tutulmalı.
+kisaca: Akdeniz mart ekimi, kışlık sebzeden yazlığa geçişin tarihidir: Domates, biber ve patlıcan fideleri ılık kıyıda mart başında örtü altına, sonra açığa dikilir; kabak, salatalık ve fasulye mart ortasından sonra, toprak 15 derecenin üstüne çıkınca ekilir. Kışlık yeşillikler tohuma kalkmadan hasat edilir. Rüzgâr ve ani soğuk hâlâ riskli; örtü hazır tutulmalı.
 @govde
-Akdeniz kıyılarında bahar, ülkenin geri kalanından aylar önce başlar. Şubat sonunda ortanca çiçek açar, mart başında tarhlarda ilk yazlık fideler görünür. Ama ılıklık aldatıcıdır: Mart, kıyıda da son soğuk dalgaların ve sert rüzgârların ayıdır. Akdeniz mart ekimi bu yüzden iki yönlü bir geçiştir: Kışlıklar bitirilir, yazlıklar kontrollü biçimde başlatılır. Aşağıda hangi sebzenin hangi tarihte nereye gideceğini, hangi sıcaklık eşiğini bekleyeceğinizi ve hangi hataların kaybettirdiğini anlattık.
+Akdeniz kıyılarında bahar, ülkenin geri kalanından aylar önce başlar. Şubat sonunda kıyıda erik ve badem çiçeklenmiş olur, mart başında tarhlarda ilk yazlık fideler görünür. Ama ılıklık aldatıcıdır: Mart, kıyıda da son soğuk dalgaların ve sert rüzgârların ayıdır. Akdeniz mart ekimi bu yüzden iki yönlü bir geçiştir: Kışlıklar bitirilir, yazlıklar kontrollü biçimde başlatılır. Aşağıda hangi sebzenin hangi tarihte nereye gideceğini, hangi sıcaklık eşiğini bekleyeceğinizi ve hangi hataların kaybettirdiğini anlattık.
 
 ## Akdeniz'de mart neden geçiş ayı?
 
@@ -33,7 +33,7 @@ Yazlık sebzeleri ekmeden önce toprak sıcaklığını ölçün. Sabah saatinde
 | Domates, biber, patlıcan (fide) | Seraya ve korumalı açığa | Açığa, örtü hazır | Açığa rahat | Gece 12 derecenin altı riskli |
 | Salatalık, kabak | Serada | Açığa, örtüyle | Açığa | Toprak 15 derece üstü |
 | Fasulye | Bekleyin | Toprak ısınınca | Ekim | Soğuk toprakta çürür |
-| Karpuz, kavun | Serada fide | Açıkta fide | Doğrudan ekim | Sıcak sever |
+| Karpuz, kavun | Serada fide | Açıkta fide, örtüyle | Doğrudan ekim, toprak 18 derece üstüyse | Sıcak sever |
 | Mısır | Bekleyin | Ekim başlar | Ekim | Toprak 12-15 derece |
 | Marul, roka, ıspanak | Son ekimler | Hasat | Tohuma kalkma | Sıcak gelince biter |
 | Lahana, brokoli | Hasat | Hasat bitişi | Sökün | Yerine yazlık |
@@ -108,7 +108,7 @@ seo_baslik: Nohut Ekimi Bahar Planı: Yazlık Nohut Rehberi
 seo_aciklama: Nohut ekimi bahar planı: yazlık nohut ne zaman ekilir, mart ve nisanda tarla hazırlığı, toprak sıcaklığı, derinlik, tohum yatağı, aşılama ve ilk bakım.
 ozet: Nohut ekimi bahar planı, soğukta çimlenme gücü yüksek olan bu baklagili mart ve nisanda ekmenin yolunu anlatır. Yazlık nohutta tarla hazırlığını, toprak sıcaklığını, tohum yatağını, ekim derinliğini, tohum miktarının nasıl hesaplanacağını ve ilk bakımı anlattık.
 etiketler: yazlık nohut, nohut ekimi, bahar ekimi, tarla hazırlığı, baklagil, tohum yatağı
-gorsel: bekliyor
+gorsel: p29-nohut-ekimi
 gorsel_alt: Bahar başında hazırlanmış sıra sıra tarlada çıkmış küçük nohut fideleri
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Nohut ekimi bahar planında yazlık nohut, toprak işlenebilir hâle gelince, çoğu bölgede şubat sonundan nisan başına kadar ekilir. Tarla sonbaharda sürülür, ilkbaharda ince tohum yatağı hazırlanır; tohum 5-7 santim derine yerleştirilir. Nohut azotunu kendi bağlar; ağır ve su tutan toprakta çürür. Tohum miktarı, tane iriliği ve çıkış oranına göre hesaplanır.

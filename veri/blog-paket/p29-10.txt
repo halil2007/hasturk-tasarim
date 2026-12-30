@@ -9,7 +9,7 @@ seo_baslik: Çime Solucan Gübresi Serpmek: Bahar Rehberi
 seo_aciklama: Çime solucan gübresi bahar başında nasıl serpilir? Zamanı, metrekareye miktar hesabı, serpme tekniği, sulama, eksik yerlere tohum ve sık yapılan hatalar.
 ozet: Çime solucan gübresi, bahar başında çim büyümeye başlarken yavaş salınımlı ve yakma riski düşük bir besleme sağlar. Uygulama zamanını, metrekareye düşen miktarın hesabını, çimin nasıl hazırlanıp gübrenin nasıl eşit serpileceğini ve sulama düzenini anlattık.
 etiketler: çim gübresi, solucan gübresi, bahar çim bakımı, çim besleme, serpme, çim tohumu
-gorsel: bekliyor
+gorsel: p29-cime-solucan
 gorsel_alt: Bahar başında yeşillenen çimin üzerine elle serpilen koyu renkli solucan gübresi
 urunler: hasturk-kati-solucan-gubresi, cim-kapama-topragi-leonarditli-formul, dsv-lippa-special-4s-cim-tohumu
 kisaca: Çime solucan gübresi, çim büyümeye başladığında, toprak ısınınca ve ilk biçimden sonra serpilir. Ürün bilgisinde çim alanlar için serpme yöntemiyle dekara 100-125 kilogram, yani metrekareye 100-125 gram önerilir. Önce çim taranır, gübre eşit yayılır, ardından hafifçe sulanır. Yakma riski düşüktür ama yine de yığın bırakmadan, düzgün serpmek gerekir.
@@ -104,7 +104,7 @@ seo_baslik: Tarla Sulama Yöntemleri: Salma, Yağmurlama, Damla
 seo_aciklama: Tarla sulama yöntemleri nelerdir? Salma, yağmurlama ve damla sulamanın su verimi, toprak ve eğime uyumu, yatırım ve işçilik farkı, seçim ölçütleri.
 ozet: Tarla sulama yöntemleri üç ana grupta toplanır: salma, yağmurlama ve damla sulama. Her yöntemin nasıl çalıştığını, su verimini, toprak bünyesi, eğim ve ürüne uyumunu, işçilik ve bakım yükünü karşılaştırdık ve doğru yöntemi seçmenin ölçütlerini verdik.
 etiketler: tarla sulaması, salma sulama, yağmurlama, damla sulama, sulama verimi, su yönetimi
-gorsel: bekliyor
+gorsel: p29-tarla-sulama
 gorsel_alt: Tarlada sıra boyunca uzanan damla hortumu ve yanında yağmurlama başlığı
 urunler: leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi
 kisaca: Tarla sulama yöntemleri üçtür: Salma sulama, suyu karık ya da tavaya salıp yüzeyden yayar; yağmurlama, suyu yağmur gibi basınçla püskürtür; damla sulama, suyu bitki köküne damla damla verir. Damla en yüksek su verimine, salma en düşük yatırıma sahiptir. Seçim toprağa, eğime, ürüne, su kaynağına ve işçiliğe bağlıdır.
@@ -214,12 +214,12 @@ seo_baslik: Çavdar Yetiştirme: Fakir Toprakların Tahılı
 seo_aciklama: Çavdar yetiştirme rehberi: soğuğa ve fakir toprağa dayanımı, ekim zamanı, tohum miktarı hesabı, ilkbahar bakımı, tane, yem, yeşil gübre ve mahmuz uyarısı.
 ozet: Çavdar yetiştirme, soğuğa ve fakir toprağa en dayanıklı tahılla çalışmaktır. Çavdarın hangi toprak ve iklimde öne çıktığını, sonbahar ve yazlık ekimini, tohum miktarının hesabını, ilkbahar bakımını, tane, yem ve yeşil gübre olarak kullanımını ve mahmuz hastalığı uyarısını anlattık.
 etiketler: çavdar, çavdar ekimi, tahıl yetiştirme, yeşil gübre, fakir toprak, kışlık tahıl
-gorsel: bekliyor
+gorsel: p29-cavdar-yetistirme
 gorsel_alt: İlkbaharda yeşil, sık ve uzun yapraklı çavdar tarlasında esen rüzgâr
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Çavdar yetiştirme, tahılların en dayanıklısı olan çavdarın fakir, hafif ve asidik topraklarda, soğuk iklimde bile yetişmesinden yararlanır. Çoğunlukla sonbaharda ekilir ve ilkbaharda hızla büyür; tane, yem ve yeşil gübre amacıyla yetiştirilir. Azotu az ister, yatmaya yatkındır ve mahmuz hastalığı taşıyabilir.
 @govde
-Buğdayın tutunamadığı yerde çavdar tutunur. Kumlu, asidik, fakir ve soğuk toprakta, yağış ve gübre azken bile bir hasat verir. Bu yüzden çavdar yüzyıllarca yoksul toprağın ve soğuk iklimin ekmek tahılı olmuştur. Çavdar yetiştirme, bu dayanıklılığı kullanmaktır; ama yatma ve mahmuz gibi kendine özgü sorunları da vardır. Aşağıda çavdarın nerede ve nasıl yetiştiğini, ekim ve bakım ayrıntılarını anlattık. Genel tarım bilgileri için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına başvurabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Buğdayın tutunamadığı yerde çavdar tutunur. Kumlu, asidik, fakir ve soğuk toprakta, yağış ve gübre azken bile bir hasat verir. Bu yüzden çavdar yüzyıllarca yoksul toprağın ve soğuk iklimin ekmek tahılı olmuştur. Çavdar yetiştirme, bu dayanıklılığı kullanmaktır; ama yatma ve mahmuz gibi kendine özgü sorunları da vardır. Aşağıda çavdarın nerede ve nasıl yetiştiğini, ekim ve bakım ayrıntılarını anlattık. Çavdar ve diğer tahıl çeşitleri için [TAGEM araştırma enstitülerinin yayınlarına](https://arastirma.tarimorman.gov.tr/) başvurabilirsiniz.
 
 ## Çavdar yetiştirme neden fakir toprakta öne çıkar?
 
@@ -297,12 +297,12 @@ seo_baslik: Susam Yetiştirme: Ekim, Bakım ve Hasat Zamanı
 seo_aciklama: Susam yetiştirme nasıl yapılır? Sıcak isteği, toprak sıcaklığı, ekim zamanı, seyreltme, sulama, kapsül olgunluğu, tane dökülmesini önleyen hasat adımları.
 ozet: Susam yetiştirme, sıcağı seven ve az suyla yetişen yağlı tohum bitkisini toprak ısındığında ekmek, seyrek bırakmak ve kapsüller çatlamadan hasat etmektir. Sıcaklık isteğini, ekim derinliğini, seyreltme ve bakımı, hasat zamanını ve tane dökülmesini önleyen kurutma yolunu anlattık.
 etiketler: susam, susam ekimi, susam hasadı, yağlı tohum, sıcak seven bitki, kapsül olgunluğu
-gorsel: bekliyor
+gorsel: p29-susam-yetistirme
 gorsel_alt: Sıra hâlinde dikilmiş boyunlu, beyaz zil biçimli çiçek açan susam bitkileri
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Susam yetiştirme için toprak ısınmalı: Tohum, toprak sıcaklığı yaklaşık 21 dereceyi aşınca, genellikle mayıs ortasında, 1-3 santim derine ekilir. Bitki sıcağı sever, kuraklığa dayanır ama su fazlasını sevmez. Hasat, alt kapsüller sararıp çatlamadan önce kesilip demet yapılarak yapılır; geç kalan hasatta taneler dökülür.
 @govde
-Susam, insanlığın en eski yağ bitkilerinden biridir ve kuru, sıcak yerlerin bitkisidir. Çatlak topraklarda, yağmurun az olduğu yıllarda bile yaşamaya devam eder. Ama bu dayanıklılık, bakımsızlık anlamına gelmez: Ekim zamanı, seyreltme ve hasat anı verimi belirler. Susam yetiştirme planı şubatta, yani ekimden üç ay önce yapılır: Toprak, çeşit ve tarih belirlenir. Aşağıda susamın iklim isteğini, ekimden hasada adımları ve hasat sırasında tane kaybını nasıl önleyeceğinizi anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Susam, insanlığın en eski yağ bitkilerinden biridir ve kuru, sıcak yerlerin bitkisidir. Çatlak topraklarda, yağmurun az olduğu yıllarda bile yaşamaya devam eder. Ama bu dayanıklılık, bakımsızlık anlamına gelmez: Ekim zamanı, seyreltme ve hasat anı verimi belirler. Susam yetiştirme planı şubatta, yani ekimden üç ay önce yapılır: Toprak, çeşit ve tarih belirlenir. Aşağıda susamın iklim isteğini, ekimden hasada adımları ve hasat sırasında tane kaybını nasıl önleyeceğinizi anlattık. Bölgenize uygun susam çeşitleri için [Bakanlığın araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/) ile il tarım müdürlüğüne danışın.
 
 ## Susam nasıl bir bitki?
 
@@ -385,12 +385,12 @@ seo_baslik: Pamuk Ekimi: Toprak Sıcaklığı ve Ekim Zamanı
 seo_aciklama: Pamuk ekimi ne zaman yapılır? Toprak sıcaklığı eşiği, tohum yatağı, ekim derinliği, sıra aralığı, çıkış sorunları, sulama ve geç donun ilk haftalara etkisi.
 ozet: Pamuk ekimi, sıcağı seven bu bitki için toprak sıcaklığı ve geç donun bittiği tarihe bağlıdır. Ekim zamanını, toprak sıcaklığı eşiğini, tohum yatağı hazırlığını, derinliği, sıra aralığını, çıkış sorunlarını ve ilk sulamayı anlattık.
 etiketler: pamuk, pamuk ekimi, toprak sıcaklığı, tarla bitkisi, sıcak seven bitki, ekim zamanı
-gorsel: bekliyor
+gorsel: p29-pamuk-ekimi
 gorsel_alt: Nisan sonunda sıra hâlinde hazırlanmış pamuk tarlasında çıkmış iki yapraklı pamuk fideleri
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Pamuk ekimi, toprak sıcaklığı 14-15 dereceyi aşınca ve geç don tehlikesi geçince, çoğu bölgede nisan sonu ile mayıs başında yapılır. Tohum 3-4 santim derine, ince hazırlanmış tohum yatağına ekilir; sıra arası 70-80 santim bırakılır. Soğuk ve ıslak toprakta çıkış zayıf olur; erken ekim büyük riskir.
 @govde
-Pamuk, dünyanın en çok işlenen lif bitkisidir ve sıcak iklimin bitkisidir. Uzun bir yetişme dönemi, bol güneş ve yeterli su ister. Bu yüzden pamukta başarı, ekimin ilk haftalarında belirlenir: Soğuk toprağa ekilen tohum çıkamaz, geç donu gören fide kaybolur, geç ekilen bitki ise sonbahar yağmuruna yakalanır. Pamuk ekimi, bu iki uç arasında doğru tarihi bulmaktır. Aşağıda toprak sıcaklığı eşiğini, tohum yatağını, ekim ayrıntılarını ve çıkış sorunlarını anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerine bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Pamuk, dünyanın en çok işlenen lif bitkisidir ve sıcak iklimin bitkisidir. Uzun bir yetişme dönemi, bol güneş ve yeterli su ister. Bu yüzden pamukta başarı, ekimin ilk haftalarında belirlenir: Soğuk toprağa ekilen tohum çıkamaz, geç donu gören fide kaybolur, geç ekilen bitki ise sonbahar yağmuruna yakalanır. Pamuk ekimi, bu iki uç arasında doğru tarihi bulmaktır. Aşağıda toprak sıcaklığı eşiğini, tohum yatağını, ekim ayrıntılarını ve çıkış sorunlarını anlattık. Pamuk çeşitleri ve bölge önerileri için [Bakanlığın araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/) ile il tarım müdürlüğü yol gösterir.
 
 ## Pamuk nerede ve nasıl yetişir?
 

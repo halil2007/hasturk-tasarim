@@ -9,9 +9,9 @@ seo_baslik: Emekli Bahçıvan Bakım Planı: Haftada İki Saat
 seo_aciklama: Emekli bahçıvan bakım planı: yükseltilmiş sebze yatağında haftada iki saatlik iş takvimi, sulama, hasat ve mevsimlik işler; belden eğilmeden bahçe düzeni.
 ozet: Emekli bahçıvan bakım planı, yükseltilmiş bir sebze yatağını haftada iki saatlik düzenli işlerle yürütmeyi anlatır. Hangi işin hangi güne konacağını, sulama ve hasat ritmini, mola ve eğilmeyi azaltan yatak ölçüsünü, mevsimlik iş takvimini ve plan tutmayı üniversite yayımlarına dayanarak yazdık.
 etiketler: emekli bahçıvan, bahçe iş takvimi, yükseltilmiş yatak, haftalık bahçe planı, eğilmeden bahçecilik, sebze yatağı
-gorsel: bekliyor
+gorsel: emekli-bahcivan-bakim-plani
 gorsel_alt: Yükseltilmiş yatağın başında bir sandalyede oturarak fide bakımı yapan yaşlı bahçıvan
-urunler: moduler-yukseltilmis-bahce-yatagi-198-litre
+urunler: moduler-yukseltilmis-bahce-yatagi-198-litre, sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Emekli bahçıvan bakım planı için tek bir yükseltilmiş yatak (örneğin 110x60 cm) ve haftada iki kısa oturum yeterlidir: bir gün sulama ve kontrol, bir gün hasat ve bakım. Yatak kolay ulaşılır genişlikte, oturularak çalışılacak yükseklikte olmalı; sulama su kaynağına yakın kurulmalı ve işler mevsime göre sadeleştirilmelidir.
 @govde
 Emeklilik, bahçeye sonunda vakit ayırabilmenin zamanıdır; ama diz, bel ve sırt aynı hızla gençleşmez. İyi planlanmış küçük bir bahçe, yoran değil dinlendiren bir uğraş olur. Emekli bahçıvan bakım planı, tek bir yükseltilmiş yatak etrafında kurulan, haftada iki saati geçmeyen ve eğilmeyi azaltan düzendir. Aşağıdaki plan genel bir örnektir; sağlığınızla ilgili sınırlarınızı doktorunuzla konuşun ve kendi temponuza göre uyarlayın. Yatağın ergonomisine ilişkin ayrıntı için [eğilmeden bahçecilik](/egilmeden-bahcecilik) yazısına da bakabilirsiniz.
@@ -28,9 +28,9 @@ Emekli bahçıvan bakım planı yatağın kendisinden başlar, çünkü iş yük
 | Konum | Su musluğuna ve eve yakın, güneş alan yer | Hortumu uzağa taşımak zahmetlidir |
 | Zemin | Sert ve düz bir yüzey, yanında oturak | Yürümek ve oturmak güvenli olur |
 
-Yükseltilmiş yatağın bir yan etkisi, toprağın hızlı kuruması ve daha sık sulama gerektirmesidir. Wisconsin ve Oklahoma kaynakları bu noktaya dikkat çeker; bu yüzden suyu yatağa yakın tutun ve sulamayı basitleştirin.
+Yükseltilmiş yatağın bir yan etkisi, toprağın hızlı kuruması ve daha sık sulama gerektirmesidir. Wisconsin ve Oklahoma kaynakları bu noktaya dikkat çeker; bu yüzden suyu yatağa yakın tutun ve sulamayı basitleştirin. Ayakta çalışmayı tercih edenler için 60 × 112 cm ölçüsündeki sehpalı yataklar toprağı bel hizasına kaldırır; sehpayla birlikte toplam yükseklik yaklaşık 80 cm’dir.
 
-[ürün:moduler-yukseltilmis-bahce-yatagi-198-litre]
+[ürün:moduler-yukseltilmis-bahce-yatagi-198-litre,sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 ## Haftalık iş takvimi: iki kısa oturum
 
@@ -102,7 +102,7 @@ seo_baslik: Tarla Domatesi Yetiştirme: Aralık, Sulama, Destek
 seo_aciklama: Tarla domatesi yetiştirme: yer ve sırık çeşit, karık ve bitki aralığı, dekara fide sayısı, sulama ve destek için il tarım müdürlüğü verileriyle tarla planı.
 ozet: Tarla domatesi yetiştirme, açıkta ve geniş alanda domates üretimidir: çeşit tipine göre karık ve bitki aralığı, don bittikten sonra dikim, düzenli sulama, sırık çeşitte destek ve ekim nöbeti belirleyicidir. Dekara fide sayısını, aralık tablosunu, sulama ve gübre ilkelerini il müdürlüğü yayınlarıyla yazdık.
 etiketler: tarla domatesi, açıkta domates, yer çeşidi, sırık çeşit, dikim aralığı, dekara fide
-gorsel: bekliyor
+gorsel: tarla-domatesi
 gorsel_alt: Karıklarda sıralı genç domates fideleri ve tarla kenarında sulama borusu
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Tarla domatesi yetiştirme, çeşidin tipine göre planlanır: Ankara İl Tarım Müdürlüğü yayınında yer çeşitlerinde bitki aralığı 40–60 cm, karık aralığı 120–160 cm, sırık çeşitlerde sıra üzeri 30–40 cm verilir. Fideler don riski bittikten sonra dikilir, dikimden hemen sonra sulanır; sırık çeşit için kazık ve ip desteği gerekir.
@@ -192,9 +192,9 @@ seo_baslik: Zirai İlaç Etiketi Nasıl Okunur? Bekleme Süresi, Doz
 seo_aciklama: Zirai ilaç etiketi nasıl okunur? Ruhsat, doz, hasat öncesi bekleme süresi, uyarı simgeleri ve güvenlik bilgisini Bakanlık yayınlarına dayanarak anlattık.
 ozet: Zirai ilaç etiketi, ürünün hangi bitkide, hangi zararlıya karşı, hangi dozda ve hangi bekleme süresiyle kullanılacağını gösteren yasal belgedir. Ruhsat bilgisini, doz ve uygulama zamanını, son ilaçlama ile hasat arasındaki süreyi, uyarı simgelerini ve güvenlik ifadelerini Bakanlık yayınlarına dayanarak yazdık.
 etiketler: zirai ilaç etiketi, bekleme süresi, karenz, ruhsat, bitki koruma ürünü, ilaç güvenliği
-gorsel: bekliyor
+gorsel: zirai-ilac-etiketi
 gorsel_alt: Bitki koruma ürünü şişesinin etiketini okuyan eldivenli bir çiftçi ve yanında ölçü kabı
-urunler: hasturk-kati-solucan-gubresi
+urunler: guno-16-lt-akulu-sirt-ilaclama-pompasi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Zirai ilaç etiketi, ürünün ruhsat tarihi ve numarasını, hangi bitkide ve hangi zararlıya karşı kullanılacağını, dozu, uygulama zamanını, tekrar sayısını ve son ilaçlama ile hasat arasında beklenecek süreyi gösterir. Bakanlık yayınları etiketteki dozun ve bekleme süresinin kesinlikle uygulanmasını ister; ilaca başlamadan etiketin tamamını okuyun.
 @govde
 Bir bitki koruma ürününün şişesi, içindeki maddeden çok etiketiyle değer taşır; çünkü hangi bitkide, hangi zararlıya karşı, ne kadar ve ne zaman kullanılacağı orada yazar. Zirai ilaç etiketi bir tavsiye değil, ruhsatlı ürünün kullanım koşullarını belirten resmî bilgidir. Doz fazlalığı, yanlış bitki ve bekleme süresine uymama, hem insan sağlığını hem ürünün satılabilirliğini tehdit eder. Aşağıda etiketi bölüm bölüm nasıl okuyacağınızı anlatıyoruz. Bu yazı belirli bir ürün önermez; her ürün için kendi etiketi ve ziraat mühendisinin görüşü esastır.
@@ -245,6 +245,8 @@ Zirai ilaç etiketinin son bölümleri çoğu zaman atlanır, oysa kazaların bi
 
 Karışımı etikette yazan sıraya göre hazırlayın; ilaçlama için kullandığınız ekipmanı yemek ve içme kaplarıyla karıştırmayın. Hazırladığınız karışımı aynı gün kullanın ve artığı dere, kuyu ya da gider yerine etikete uygun biçimde bertaraf edin. Ürünü orijinal ambalajında, kilitli, serin ve kuru bir yerde, gıda ve yemden ayrı saklayın. Boş ambalajı başka amaçla kullanmayın; etikette yazan yönteme göre elden çıkarın. Pompanın temizliği için [ilaçlama pompası temizliği ve bakımı](/ilaclama-pompasi-temizligi-ve-bakimi) yazısına bakabilirsiniz.
 
+[ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi]
+
 ::: adimlar
 Ürünü doğrulayın | Ruhsat tarihi ve numarası, son kullanma tarihi ve orijinal ambalajı kontrol edin.
 Bitki ve zararlıyı eşleyin | Etiketteki hedef bitki ve zararlı ile kendi durumunuzu karşılaştırın.
@@ -256,8 +258,6 @@ Güvenle uygulayın | Koruyucu ekipman giyin, rüzgârsız havada uygulayın, ar
 ## İlacı seçmeden önce: ilaçsız önlemler
 
 İlaç son çaredir. Önce zararlı ve hastalığı doğru tanıyın, sağlıklı fide ve uygun sulama, ekim nöbeti ve temiz alet gibi önlemleri kullanın. Ürünü etiketle uyumlu kullanmanın yanı sıra, zararlıyı tanıyamıyorsanız ziraat mühendisine ve il ya da ilçe tarım müdürlüğüne danışın. Bitkinin dengeli beslenmesi ve sağlıklı toprak da stres altındaki bitkiyi destekler; organik madde için [gübre etiketi okuma](/gubre-etiketi-okuma) yazısındaki ilkeler gübre alırken de işinize yarar.
-
-[ürün:hasturk-kati-solucan-gubresi]
 
 Etiket ve gübre konusunda takıldığınız noktalar için müşteri hizmetlerimize danışabilirsiniz.
 @sss
@@ -284,7 +284,7 @@ seo_baslik: Mibzer Ayarı: Tohum Miktarı ve Derinlik Nasıl Yapılır?
 seo_aciklama: Mibzer ayarı nasıl yapılır? Dekara tohum miktarını makineye çevirme, ölçülü mesafeyle kalibrasyon, sıra aralığı ve ekim derinliğini hububatla anlattık.
 ozet: Mibzer ayarı, hedeflenen dekara tohum miktarını makinenin gerçekten attığı miktarla eşlemektir. Hedef kg/da'yı belirlemeyi, ölçülü mesafeyle kalibrasyonu, tohum partisi değişince ayarı tekrarlamayı, sıra aralığı ve ekim derinliğini üniversite yayımlarına dayanarak adım adım yazdık.
 etiketler: mibzer ayarı, ekim makinesi, kalibrasyon, tohum miktarı, ekim derinliği, hububat ekimi
-gorsel: bekliyor
+gorsel: mibzer-ayari
 gorsel_alt: Tarlada ekim yapan traktör arkasında mibzer ve açılmış sıralar
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Mibzer ayarı üç adımdır: hedef tohum miktarını (örneğin hububatta dekara 16–23 kg aralığı) belirlemek, makinenin attığı miktarı ölçülü bir mesafede tartarak kalibre etmek ve ekim derinliğini toprak nemine göre ayarlamak. Tohum partisi ya da iriliği değişince ayarı yeniden yapın; üretici çizelgesi yalnız başlangıç noktasıdır.
@@ -293,7 +293,7 @@ Ekim makinesinin kolu bir kademede sabit durur ama dekara atılan tohum miktarı
 
 ## Önce hedefi belirleyin: dekara ne kadar tohum?
 
-Mibzer ayarı, hedef tohum miktarının net bilinmesiyle başlar. Türkiye'de hububat için dekara atılan tohum miktarı çeşidin bin dane ağırlığına göre değişir ve yaklaşık 16–23 kg/da aralığındadır; sıra arası genellikle 17–18 cm kabul edilir ([Siirt Üniversitesi, buğdayda ekim sıklığı](https://www.siirt.edu.tr/dosya/personel/bugdayda-ekim-sikligi-siirt-2021114145013947.pdf)). Aynı kaynak, sıra aralığı daralırken tohum miktarının azaltılmadığına dikkat çeker: bir örnekte 20 cm sıra aralığında dekara 500 bin tohum önerilirken 14 cm aralıklı mibzerde bu sayının yaklaşık 700 bine çıktığı hesaplanır. Bu nedenle sıra aralığı değişiyorsa hedefi yeniden hesaplayın. Bölgeye göre doğru ekim zamanı ve miktarı için [buğday ekim zamanı ve tohum miktarı](/bugday-ekim-zamani), [arpa ekimi](/arpa-ekimi) ve [tahıllarda kardeşlenme ve ekim sıklığı](/tahillarda-kardeslenme) yazılarına bakın.
+Mibzer ayarı, hedef tohum miktarının net bilinmesiyle başlar. Türkiye'de hububat için dekara atılan tohum miktarı çeşidin bin dane ağırlığına göre değişir ve yaklaşık 16–23 kg/da aralığındadır; sıra arası genellikle 17–18 cm kabul edilir ([Siirt Üniversitesi, buğdayda ekim sıklığı](https://www.siirt.edu.tr/dosya/personel/bugdayda-ekim-sikligi-siirt-2021114145013947.pdf)). Hedefi kilogram yerine metrekareye düşen tohum sayısıyla düşünmek daha sağlıklıdır: sıra aralığı değiştiğinde metre sıraya bırakılan tohum aynı kalırsa dekara düşen tohum sayısı da değişir. Bu nedenle sıra aralığı farklı bir makineye geçiyorsanız hedefi yeniden hesaplayın. Bölgeye göre doğru ekim zamanı ve miktarı için [buğday ekim zamanı ve tohum miktarı](/bugday-ekim-zamani), [arpa ekimi](/arpa-ekimi) ve [tahıllarda kardeşlenme ve ekim sıklığı](/tahillarda-kardeslenme) yazılarına bakın.
 
 ## Tohum partisi ve çizelge: neden kalibrasyon gerekir?
 

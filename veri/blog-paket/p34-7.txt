@@ -11,7 +11,7 @@ ozet: Zirai ilaçlamada maske, eldiven, tulum, gözlük ve çizme etiketteki uya
 etiketler: koruyucu ekipman, ilaçlama güvenliği, maske filtresi, eldiven, koruyucu tulum, KKD
 gorsel: bekliyor
 gorsel_alt: Tarlada tek kullanımlık beyaz koruyucu tulum, lastik çizme ve eldiven yan yana duran ilaçlama hazırlığı
-urunler: guno-16-lt-akulu-sirt-ilaclama-pompasi, uzman-16-lt-manuel-ilaclama-pompasi-k-103, delta-20-lt-manuel-ilaclama-pompasi-k-205, ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi
+urunler: guno-16-lt-akulu-sirt-ilaclama-pompasi, uzman-16-lt-manuel-ilaclama-pompasi-k-103, ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: İlaçlamada koruyucu ekipman, ürün etiketindeki uyarıya göre seçilir: kimyasal koruyucu tulum, eldiven, çizme, gözlük ve uygun filtreli maske. Toz maskesi buhar ve gazdan korumaz; yüze tam oturan, etikette belirtilen tipte filtre gerekir. Ekipman her iş sonunda temizlenir, hasarlıysa değiştirilir.
 @govde
 İlaçlamada koruyucu ekipman, ilaç zehirlenmelerinin çoğunu önleyen en ucuz tedbirdir. Pompayı sırtlanıp sıkıştırdığınız andan itibaren deriden, soluktan ve gözden ilaç bulaşır. Eldiven, maske ve tulum yalnızca kural olduğu için değil, kimyasalın vücuda giriş yollarını kapattığı için giyilir. Bu yazı ilaç adı ya da doz vermez; ürün etiketini okumayı, ekipmanı seçmeyi ve temizlemeyi anlatır. Hangi ilacın hangi bitkiye uygulanacağı için ziraat mühendisine ve il ya da ilçe tarım müdürlüğüne danışın.
@@ -29,11 +29,11 @@ Mevzuat tarafı resmî kaynaklarda toplanır. Tarım ve Orman Bakanlığı'nın 
 | Maske | Soluma yoluyla giren sis, buhar ve toz | Yüze tam oturmalı; filtre etikete uygun olmalı |
 | Gözlük | Göze sıçrama ve sis | Yanlardan kapalı, buğulanmayan model |
 | Eldiven | Elin ve bileğin teması | Kimyasala dayanıklı; bileği örtmeli |
-| Tulum | Gövde ve kol temasi | Kimyasal koruyucu tip; kapüşonlu ya da tam örtücü |
-| Çizme | Ayak ve ayak bileği | Su geçirmez; paçanın dışında kalmamalı |
+| Tulum | Gövde ve kol teması | Kimyasal koruyucu tip; kapüşonlu ya da tam örtücü |
+| Çizme | Ayak ve ayak bileği | Su geçirmez; tulum paçası çizmenin üstüne gelmeli |
 | Şapka / başlık | Saç ve baş teması | Boyun ve yüz çevresini örten |
 
-Bakanlığa bağlı bir güvenli kullanım belgesi, hazırlama ve uygulama sırasında kimyasal koruyucu tulum, eldiven, çizme, koruyucu gözlük ve uygun filtreli maske kullanılmasını istiyor ve koruyucu ekipmanın CE işaretli ve Türkçe kullanım kılavuzlu olmasını vurguluyor ([Bitki koruma ürünlerinin güvenli kullanımı](https://projematik.ikg.gov.tr/upload/2022-07/58541a61-a138-4c8f-b389-2f71d5c7dfe9.pdf)). Satın alırken CE işareti ve kılavuz var mı bakın; markadan çok standarda uyan ürünü seçin.
+Kamu kaynaklı bir güvenli kullanım belgesi, hazırlama ve uygulama sırasında kimyasal koruyucu tulum, eldiven, çizme, koruyucu gözlük ve uygun filtreli maske kullanılmasını istiyor ve koruyucu ekipmanın CE işaretli ve Türkçe kullanım kılavuzlu olmasını vurguluyor ([Bitki koruma ürünlerinin güvenli kullanımı](https://projematik.ikg.gov.tr/upload/2022-07/58541a61-a138-4c8f-b389-2f71d5c7dfe9.pdf)). Satın alırken CE işareti ve kılavuz var mı bakın; markadan çok standarda uyan ürünü seçin.
 
 [ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi]
 

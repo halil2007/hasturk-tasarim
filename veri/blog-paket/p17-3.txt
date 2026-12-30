@@ -11,10 +11,10 @@ ozet: Espalier, meyve ağaçlarını bir duvar ya da tel çit boyunca tek düzle
 etiketler: espalier, meyve ağacı şekillendirme, duvar dibi meyvecilik, kordon budama, küçük bahçe
 gorsel: p17-espalier
 gorsel_alt: Taş duvardaki çıtalar boyunca yatay kollar halinde eğitilmiş, meyveli armut ağaçları
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Espalier, meyve ağacının dallarını bir duvar ya da tel çit boyunca tek düzlemde yönlendirerek yassı bir şekil verme yöntemidir. En çok elma ve armutta uygulanır. Bodur anaçlı tek dallı bir fidanla başlanır, dallar yatay tellere bağlanır, yazın yeni sürgünler kısaltılır ve kışın iskelet düzeltilir. Dar bahçelerde az yer kaplayıp bol meyve verir.
 @govde
-Espalier, meyve ağacını bir duvar, çit ya da tel sistemi boyunca tek düzlemde, yani yassı bir şekilde büyütme sanatıdır. Ağaç öne doğru değil, yana doğru büyür; dallar yatay, eğik ya da yelpaze biçiminde tellere bağlanarak yönlendirilir. Yüzyıllardır Avrupa'nın manastır ve saray bahçelerinde kullanılan bu yöntem bugün dar bahçeler, avlu duvarları, teras kenarları ve bahçe sınırları için yeniden çok sevilen bir çözüm. Bu yazıda espalierin ne olduğunu, hangi ağaçlara uygulandığını, telin nasıl kurulacağını ve ilk yıllardaki budama adımlarını sırasıyla anlatıyoruz.
+Espalier, meyve ağacını bir duvar, çit ya da tel sistemi boyunca tek düzlemde, yani yassı bir şekilde büyütme sanatıdır. Ağaç öne doğru değil, yana doğru büyür; dallar yatay, eğik ya da yelpaze biçiminde tellere bağlanarak yönlendirilir. Yüzyıllardır Avrupa'nın manastır ve saray bahçelerinde kullanılan bu yöntem bugün dar bahçeler, avlu duvarları, teras kenarları ve bahçe sınırları için yeniden çok sevilen bir çözüm.
 
 ## Espalier nedir, neden tercih edilir?
 
@@ -113,7 +113,7 @@ gorsel_alt: İnce çakıl serili toprakta yeni çimlenen küçük kaktüs fidele
 urunler: kaktus-ve-sukulent-topragi, tarim-perliti, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Tohumdan kaktüs yetiştirmek için ince ve iyi süzülen bir karışım nemlendirilir, tohumlar üstü kapatılmadan yüzeye serpilir ve kap şeffaf bir kapakla örtülür. 20-28 derece sıcaklık ve bol dolaylı ışıkta çoğu tür bir ila dört haftada çimlenir. Fideler ilk aylarda nemli tutulur, kapak yavaş yavaş açılır, şaşırtma 6-12 ay sonra yapılır.
 @govde
-Tohumdan kaktüs yetiştirme, sabır isteyen ama en keyifli bitki deneyimlerinden biridir. Toz tanesi kadar küçük bir tohumdan, birkaç hafta içinde yeşil bir top gibi minicik fidelerin çıktığını görmek kaktüs sevenler için gerçek bir ödüldür. Üstelik tohumla yetiştirilen kaktüsler, alışılmadık türlere ve çok sayıda bitkiye düşük maliyetle sahip olmanın da en kolay yoludur. Bu yazıda tohumdan kaktüs yetiştirmenin bütün adımlarını, gerekli malzemeleri ve en sık yapılan hataları anlatıyoruz.
+Tohumdan kaktüs yetiştirme, sabır isteyen ama en keyifli bitki deneyimlerinden biridir. Toz tanesi kadar küçük bir tohumdan, birkaç hafta içinde yeşil bir top gibi minicik fidelerin çıktığını görmek kaktüs sevenler için gerçek bir ödüldür. Üstelik tohumla yetiştirilen kaktüsler, alışılmadık türlere ve çok sayıda bitkiye düşük maliyetle sahip olmanın da en kolay yoludur.
 
 ## Ne zaman ekilir?
 
@@ -212,10 +212,10 @@ ozet: Armut, doğru çeşit ve anaçla dikildiğinde onlarca yıl ürün veren u
 etiketler: armut ağacı yetiştirme, armut fidanı, armut çeşitleri, meyve bahçesi, ayva anacı
 gorsel: p17-armut-agaci
 gorsel_alt: Mavi gökyüzü önünde meyveli, yaprakları yer yer kızarmış uzun bir armut ağacının tepesi
-urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Armut ağacı yetiştirme için kışı yeterince soğuk geçen, ilkbahar donu az olan güneşli bir yer ve derin, süzek bir toprak gerekir. Fidan kışın dikilir; çoğu çeşit tozlaşma için yakınında aynı zamanda çiçek açan başka bir çeşit ister. Çöğür anaçlı ağaçlar 5-7, ayva anaçlılar 3-4 yılda meyveye yatar.
 @govde
-Armut ağacı yetiştirme, bahçesine uzun ömürlü bir meyve ağacı dikmek isteyenler için en güzel seçeneklerden biridir. Anadolu, armudun yabani akrabalarının doğal olarak yetiştiği bölgelerden biridir ve köy bahçelerinde yüz yaşını geçmiş armut ağaçlarına hâlâ rastlanır. Doğru çeşit, uygun anaç ve iyi bir başlangıçla armut her yıl düzenli ürün verir. Bu yazıda armut ağacı yetiştirmenin iklim ve toprak isteklerini, fidan seçimini, tozlaşma ihtiyacını ve yıllık bakımını anlatıyoruz.
+Armut ağacı yetiştirme, bahçesine uzun ömürlü bir meyve ağacı dikmek isteyenler için en güzel seçeneklerden biridir. Anadolu, armudun yabani akrabalarının doğal olarak yetiştiği bölgelerden biridir ve köy bahçelerinde yüz yaşını geçmiş armut ağaçlarına hâlâ rastlanır. Doğru çeşit, uygun anaç ve iyi bir başlangıçla armut her yıl düzenli ürün verir.
 
 ## İklim ve yer seçimi
 
@@ -318,7 +318,7 @@ gorsel_alt: Kuru yapraklar arasında açmış lila renkli çiğdem çiçekleri
 urunler: hg-cicek-topragi, tarim-perliti, hasturk-kati-solucan-gubresi
 kisaca: Çiğdem yetiştirme için ilkbaharda açan türlerin yumruları sonbaharda, sonbaharda açanlarınki yaz sonunda 7-10 santimetre derinliğe ve 5-8 santimetre arayla dikilir. Güneşli ya da yarı gölge, suyu iyi süzen bir toprak ister. Çiçek sonrası yapraklar sararana kadar kesilmez; yumrular kendiliğinden çoğalır.
 @govde
-Çiğdem yetiştirme, bahçede kışın bitişini ilk haber veren renklere kavuşmanın en kolay yoludur. Kar yeni çekilmişken, hatta bazen karın arasından başını çıkaran mor, beyaz ve sarı çiğdemler, küçük boylarına rağmen bahçeye büyük bir canlılık katar. Türkiye, çiğdem türleri bakımından dünyanın en zengin ülkelerinden biridir; pek çok tür yalnızca Anadolu'da doğal olarak yetişir. Bu yazıda bahçede ve saksıda çiğdem yetiştirmenin bütün adımlarını anlatıyoruz.
+Çiğdem yetiştirme, bahçede kışın bitişini ilk haber veren renklere kavuşmanın en kolay yoludur. Kar yeni çekilmişken, hatta bazen karın arasından başını çıkaran mor, beyaz ve sarı çiğdemler, küçük boylarına rağmen bahçeye büyük bir canlılık katar. Türkiye, çiğdem türleri bakımından dünyanın en zengin ülkelerinden biridir; pek çok tür yalnızca Anadolu'da doğal olarak yetişir.
 
 ## Çiğdemi tanıyalım
 
@@ -332,6 +332,12 @@ kisaca: Çiğdem yetiştirme için ilkbaharda açan türlerin yumruları sonbaha
 Önemli bir uyarı: Sonbaharda açan ve halk arasında güz çiğdemi ya da acı çiğdem denen Colchicum türleri, çiğdeme benzese de ayrı bir cinstir ve zehirlidir. Safran yetiştirmek isteyenler yumrularını mutlaka güvenilir yerlerden almalıdır. Ayrıca doğadan çiğdem yumrusu sökmek hem türlerin yok olmasına yol açar hem de yasal olarak sınırlandırılmıştır; yumruları fidanlık ve çiçekçilerden temin edin.
 
 ## Dikim zamanı
+
+| Çiğdem tipi | Dikim zamanı | Çiçeklenme |
+| --- | --- | --- |
+| İlkbahar çiğdemleri | Eylül–kasım | Şubat–mart |
+| Sonbahar çiğdemleri | Ağustos sonu–eylül başı | Eylül–kasım |
+| Safran çiğdemi | Ağustos–eylül | Ekim–kasım |
 
 - **İlkbahar çiğdemleri:** Eylül sonundan kasım sonuna kadar dikilir. Yumruların kış soğuğunu toprakta geçirmesi çiçeklenme için gereklidir.
 - **Sonbahar çiğdemleri ve safran:** Ağustos ve eylül başında dikilir; birkaç hafta içinde çiçek açar.
@@ -426,7 +432,7 @@ gorsel_alt: Yaprak üzerinde turuncu kırmızı renkli, siyah benekli, uzun hort
 urunler: areka-palmiyesi-topragi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Kırmızı palmiye böceği, larvaları palmiyenin gövdesi içinde beslenen, 2-4 santimetre boyunda, uzun hortumlu bir böcektir. En çok Kanarya hurmasına saldırır. Ortadaki yaprakların solması, yaprak diplerinde delikler, talaş ve ekşi kokulu sızıntı ilk belirtilerdir. Şüphede il ya da ilçe tarım ve orman müdürlüğüne haber verilmelidir.
 @govde
-Kırmızı palmiye böceği, dünyanın pek çok bölgesinde palmiyelerin en tehlikeli zararlısı olarak bilinir. Güneydoğu Asya kökenli bu böcek, süs palmiyelerinin taşınmasıyla Akdeniz ülkelerine yayılmış ve Türkiye'nin Akdeniz ve Ege kıyılarında da tespit edilmiştir. Zararlının en sinsi yanı, bütün yaşamını gövdenin içinde geçirmesidir. Dışarıdan belirtiler görüldüğünde içerideki zarar çoğu zaman ilerlemiş olur. Bu yazıda kırmızı palmiye böceğinin nasıl tanınacağını, hangi palmiyeleri tehdit ettiğini, korunma yollarını ve şüphelendiğinizde neler yapmanız gerektiğini anlatıyoruz.
+Kırmızı palmiye böceği, dünyanın pek çok bölgesinde palmiyelerin en tehlikeli zararlısı olarak bilinir. Güneydoğu Asya kökenli bu böcek, süs palmiyelerinin taşınmasıyla Akdeniz ülkelerine yayılmış ve Türkiye'nin Akdeniz ve Ege kıyılarında da tespit edilmiştir. Zararlının en sinsi yanı, bütün yaşamını gövdenin içinde geçirmesidir. Dışarıdan belirtiler görüldüğünde içerideki zarar çoğu zaman ilerlemiş olur.
 
 ## Kırmızı palmiye böceği nedir?
 
@@ -534,7 +540,7 @@ gorsel_alt: Işıkta bekletilince filiz vermiş kırmızı soğan ve açık yeş
 urunler: genel-saksi-topragi-ozel-karisim, solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Mutfak artıklarından sebze yetiştirmek için yeşil soğan, pırasa, kereviz ve marulun kök tarafı suya konur, birkaç günde yeni yaprak verir. Filizlenmiş sarımsak ve patates saksıya dikilir, fesleğen ve nane çelikleri suda köklenir. Suda büyüme sınırlıdır; bitkiler bir iki hafta sonra toprağa aktarılırsa çok daha verimli olur.
 @govde
-Mutfak artıklarından sebze yetiştirme, hem israfı azaltan hem de çocuklarla birlikte yapılabilecek en eğlenceli bahçe deneylerinden biridir. Yeşil soğanın beyaz kökü, kerevizin dibi, filizlenmiş bir sarımsak ya da çimlenmiş bir patates, biraz su ve toprakla yeniden yeşerebilir. Ancak her artık aynı sonucu vermez ve bazı yöntemler yalnızca sınırlı bir hasat sağlar. Bu yazıda hangi mutfak artıklarından sebze yetiştirmenin gerçekten işe yaradığını, nasıl yapılacağını ve gerçekçi beklentileri anlatıyoruz.
+Mutfak artıklarından sebze yetiştirme, hem israfı azaltan hem de çocuklarla birlikte yapılabilecek en eğlenceli bahçe deneylerinden biridir. Yeşil soğanın beyaz kökü, kerevizin dibi, filizlenmiş bir sarımsak ya da çimlenmiş bir patates, biraz su ve toprakla yeniden yeşerebilir. Ancak her artık aynı sonucu vermez ve bazı yöntemler yalnızca sınırlı bir hasat sağlar.
 
 ## Suda yeniden büyüyen sebzeler
 
@@ -640,10 +646,10 @@ ozet: Elma, soğuk kışlara dayanıklı ve hemen her bölgede yetişebilen bir 
 etiketler: elma ağacı yetiştirme, elma fidanı, elma anaçları, elma çeşitleri, meyve bahçesi
 gorsel: p17-elma-agaci
 gorsel_alt: Dalları kırmızı ve pembe elmalarla dolu bir elma ağacı
-urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Elma ağacı yetiştirme için kışı soğuk geçen, güneşli bir yer ve derin, süzek bir toprak gerekir. Anaç ağacın boyunu ve meyveye yatma süresini belirler: M9 bodur ağaçlar 2-3, çöğür anaçlılar 6-8 yılda meyve verir. Çoğu çeşit tozlaşma için yakınında başka bir elma ister; fazla meyveler seyreltilmelidir.
 @govde
-Elma ağacı yetiştirme, Türkiye'nin hemen her bölgesinde yapılabilen ve bahçe sahiplerine yıllarca keyif veren bir uğraştır. Elma, ılıman iklim meyveleri arasında soğuğa en dayanıklı olanlardan biridir ve Amasya'dan Isparta'ya, Niğde'den Karaman'a pek çok bölgede yüzyıllardır yetiştirilir. Ancak verimli ve sağlıklı bir elma ağacı için doğru anaç, uygun çeşit ve düzenli bakım şarttır. Bu yazıda elma ağacı yetiştirmenin bütün temel adımlarını sırasıyla anlatıyoruz.
+Elma ağacı yetiştirme, Türkiye'nin hemen her bölgesinde yapılabilen ve bahçe sahiplerine yıllarca keyif veren bir uğraştır. Elma, ılıman iklim meyveleri arasında soğuğa en dayanıklı olanlardan biridir ve Amasya'dan Isparta'ya, Niğde'den Karaman'a pek çok bölgede yüzyıllardır yetiştirilir. Ancak verimli ve sağlıklı bir elma ağacı için doğru anaç, uygun çeşit ve düzenli bakım şarttır.
 
 ## İklim isteği
 
@@ -738,13 +744,13 @@ C: Aşırı yük bağlayan ağaçta meyveler küçük kalır, dallar kırılabil
 
 ### YAZI
 slug: hibrit-tohum-nedir
-baslik: Hibrit Tohum Nedir? F1 Tohum ile Ata Tohumu Arasındaki Farklar
+baslik: Hibrit Tohum Nedir? F1 Tohum Nasıl Üretilir, Neden Saklanmaz?
 yayin: 2027-01-16 16:35
 yazar: Ahmet Sacit Çelik
 kategori: bahce-ipuclari
 odak: hibrit tohum
-seo_baslik: Hibrit Tohum Nedir? F1 ve Ata Tohumu Farkı
-seo_aciklama: Hibrit tohum nedir, F1 ne demek? Melez azmanlığı, avantajları, neden her yıl yeniden alınır, GDO ile farkı ve ata tohumuyla karşılaştırma tablosu.
+seo_baslik: Hibrit Tohum Nedir? F1 Nasıl Üretilir, Kısır mı?
+seo_aciklama: Hibrit tohum nedir, F1 ne demek? İki saf hattan nasıl üretildiği, melez azmanlığı, kısır olup olmadığı, GDO ile farkı ve neden her yıl yeniden alındığı.
 ozet: Tohum paketlerinde sık gördüğümüz F1 ibaresi, o tohumun hibrit olduğunu gösterir. Hibrit tohumun nasıl üretildiğini, neden bu kadar yaygın kullanıldığını, tohumunun neden tutulmadığını ve GDO ile karıştırılmaması gerektiğini sade bir dille anlatıyoruz.
 etiketler: hibrit tohum, F1 tohum, melez tohum, ata tohumu, tohum seçimi
 gorsel: p17-hibrit-tohum
@@ -752,7 +758,7 @@ gorsel_alt: Pencere önünde turba saksılarda tohumdan yetiştirilmiş genç do
 urunler: ayas-beyaz-bodur-domates-ata-tohumu-50-adet, 45-goz-yuvarlak-fide-viyolu, hg-fide-topragi
 kisaca: Hibrit tohum, iki farklı saf ana hattın kontrollü olarak çaprazlanmasıyla elde edilen birinci kuşak (F1) tohumdur. Bitkileri tek tip, güçlü ve çoğu zaman hastalıklara dayanıklıdır. Bu bitkilerden alınan tohumlar ana bitkiye benzemez, bu yüzden her yıl yeniden alınır. Hibrit tohum genetiği değiştirilmiş (GDO) tohum değildir.
 @govde
-Hibrit tohum, bugün tarlalarda ve fidelerde yetişen sebzelerin büyük kısmının kaynağıdır. Tohum paketlerinde çeşit adının yanında gördüğünüz F1 ibaresi, o tohumun hibrit olduğunu gösterir. Ancak bu konuda yanlış bilgiler de çok yaygındır: Kimi onu GDO ile karıştırır, kimi kısır olduğunu düşünür. Bu yazıda hibrit tohumun ne olduğunu, nasıl üretildiğini, avantaj ve dezavantajlarını ve ata tohumuyla farkını sade bir dille anlatıyoruz.
+Hibrit tohum, bugün tarlalarda ve fidelerde yetişen sebzelerin büyük kısmının kaynağıdır. Tohum paketlerinde çeşit adının yanında gördüğünüz F1 ibaresi, o tohumun hibrit olduğunu gösterir. Ancak bu konuda yanlış bilgiler de çok yaygındır: Kimi onu GDO ile karıştırır, kimi kısır olduğunu düşünür.
 
 ## Hibrit tohum nedir?
 
@@ -848,7 +854,7 @@ gorsel_alt: Dibine kıyılmış ağaç kabuğu malcı serilmiş iki çam ağacı
 urunler: gartengold-orkide-topragi, orkide-topragi-besini-bakim-seti, hg-asidik-torf
 kisaca: Çam kabuğu, çam ağaçlarının dış kabuğunun kırılıp elenmesiyle elde edilen havadar ve yavaş çürüyen bir malzemedir. Orta boy parçalar orkide ortamında, iri parçalar malç olarak, ince ve olgunlaştırılmış kabuk ise saksı karışımlarında drenajı artırmak için kullanılır. Hafif asidiktir; taze ve ince kabuk toprakta azotu geçici olarak bağlayabilir.
 @govde
-Çam kabuğu, bahçecilikte en çok kullanılan doğal malzemelerden biridir. Orkide saksılarındaki iri parçalar, ağaç diplerine serilen kahverengi örtü ve bazı hazır saksı topraklarındaki küçük kabuk parçaları çoğu zaman çam kabuğudur. Hafif, havadar, yavaş çürüyen ve doğal görünümlü bir malzeme olduğu için hem saksıda hem bahçede değerlidir. Bu yazıda çam kabuğunun ne olduğunu, hangi tane boyunun nerede kullanıldığını ve kullanırken nelere dikkat edilmesi gerektiğini anlatıyoruz.
+Çam kabuğu, bahçecilikte en çok kullanılan doğal malzemelerden biridir. Orkide saksılarındaki iri parçalar, ağaç diplerine serilen kahverengi örtü ve bazı hazır saksı topraklarındaki küçük kabuk parçaları çoğu zaman çam kabuğudur. Hafif, havadar, yavaş çürüyen ve doğal görünümlü bir malzeme olduğu için hem saksıda hem bahçede değerlidir.
 
 ## Çam kabuğu nedir?
 
@@ -911,6 +917,12 @@ Ortanca, açelya, yaban mersini ve kamelya gibi asit seven bitkiler için bu mal
 
 ## Kabuk ne zaman yenilenmelidir?
 
+| Kullanım | Yenileme aralığı (yaklaşık) | Yenileme işareti |
+| --- | --- | --- |
+| Orkide saksısı | 1–2 yıl | Kabuk ufalanıp toprak gibi sıkışır, kökler çürür |
+| Saksı karışımı katkısı | Saksı değişiminde | Karışım sıkışır, su geç süzülür |
+| Bahçe malçı | Her yıl üstüne ince ekleme | Katman incelir, ot çıkmaya başlar |
+
 - **Orkide saksısında:** Genellikle iki yılda bir, kabuk parçalanıp toza dönüşmeye başladığında ya da kötü koku yaptığında.
 - **Malç olarak:** Kalınlık azaldıkça üstüne ekleme yapılır; tamamen yenilemek genellikle birkaç yılda bir gerekir.
 - **Saksı karışımında:** Bitkinin saksı değişimiyle birlikte karışım da yenilenir.
@@ -953,10 +965,10 @@ ozet: Şubat, balkon bahçesinde yeni sezonun hazırlık ayıdır. Soğuğa daya
 etiketler: şubatta balkonda ne ekilir, şubat ekimi, balkon sebzeciliği, fide takvimi, saksıda sebze
 gorsel: p17-subat-balkon
 gorsel_alt: Fide viyolünde yan yana büyüyen genç sebze fideleri
-urunler: 45-goz-yuvarlak-fide-viyolu, hg-fide-topragi, altinvadi-marul-tohumu-yedikule-10-gr
+urunler: 45-goz-yuvarlak-fide-viyolu, hg-fide-topragi, altinvadi-marul-tohumu-yedikule-10-gr, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Şubatta balkonda roka, tere, marul, ıspanak, turp ve maydanoz gibi soğuğa dayanıklı yeşillikler doğrudan saksıya ekilebilir; ılıman bölgelerde bezelye de eklenir. Domates, biber ve patlıcan tohumları ise içeride, sıcak ve aydınlık bir yerde fide viyollerine ekilir. Soğuk bölgelerde balkon ekimi için mart beklenmelidir.
 @govde
-Şubatta balkonda ne ekilir sorusu, balkon bahçecilerinin kış ortasında en çok merak ettiği konulardan biridir. Şubat hâlâ soğuk bir aydır, ama günler belirgin şekilde uzamaya başlamıştır. Bu ay hem soğuğa dayanıklı yeşilliklerin doğrudan ekimi hem de sıcak sever sebzelerin fidelerine içeride başlamak için idealdir. Bu yazıda bölgelere göre şubat ayında balkonda neler ekilebileceğini ve nelere dikkat etmeniz gerektiğini anlatıyoruz.
+Şubatta balkonda ne ekilir sorusu, balkon bahçecilerinin kış ortasında en çok merak ettiği konulardan biridir. Şubat hâlâ soğuk bir aydır, ama günler belirgin şekilde uzamaya başlamıştır. Bu ay hem soğuğa dayanıklı yeşilliklerin doğrudan ekimi hem de sıcak sever sebzelerin fidelerine içeride başlamak için idealdir.
 
 ## Şubatta balkonda ne ekilir? Önce iklime bakın
 

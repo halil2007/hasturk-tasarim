@@ -9,7 +9,7 @@ seo_baslik: Polikarbon Sera: Levha Kalınlığı ve Işık
 seo_aciklama: Polikarbon sera için levha kalınlığı, ışık geçirgenliği, yalıtım ve ömür arasındaki dengeyi anlatan rehber; UV yüzünü dışa çevirme ve naylonla karşılaştırma.
 ozet: Polikarbon sera, çift duvarlı levhalarla naylondan daha dayanıklı ve yalıtımlı bir kaplama sunar; karşılığında ışığın bir kısmını keser ve ilk kurulumu daha emek ister. Kalınlık seçimini, ışık ve yalıtım dengesini, UV yüzünü ve ömrü açıkladık.
 etiketler: polikarbon sera, polikarbon levha, sera kaplaması, çift duvarlı levha, ışık geçirgenliği, UV koruma, sera yalıtımı
-gorsel: bekliyor
+gorsel: p31-polikarbon-sera
 gorsel_alt: Çift duvarlı şeffaf polikarbon levhalarla kaplanmış galvaniz iskeletli hobi serası
 urunler: galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi
 kisaca: Polikarbon sera, çift duvarlı levhaların ısıyı naylondan daha iyi tutması ve uzun ömürlü olması nedeniyle seçilir; karşılığında ışık geçirgenliği tedarikçi bilgisine göre yaklaşık yüzde 80 civarına iner. Levha kalınlığı arttıkça yalıtım artar, ışık azalır; UV korumalı yüz dışa bakacak şekilde monte edilmelidir.
@@ -97,7 +97,7 @@ seo_baslik: Böcek Filesi Seçimi: Mesh ve Göz Aralığı
 seo_aciklama: Böcek filesi seçerken mesh sayısından çok göz aralığına bakın: yaprak biti, beyaz sinek ve trips için ayrı açıklık gerekir. Havalandırma ve tozlaşma notları.
 ozet: Böcek filesi, zararlının vücut ölçüsüne uygun göz aralığıyla çalışır: trips için çok ince, yaprak biti ve beyaz sinek için daha geniş bir açıklık gerekir. Daha ince file hava akışını da azaltır. Zararlıya göre seçimi, mesh sayısı yanılgısını, tozlaşma sorununu ve kurulumu anlattık.
 etiketler: böcek filesi, böcek ağı, mesh, göz aralığı, trips, beyaz sinek, yaprak biti, sera havalandırması
-gorsel: bekliyor
+gorsel: p31-bocek-filesi
 gorsel_alt: Sebze yatağının üzerine gerilmiş ince gözenekli böcek filesi ve altında yeşillikler
 urunler: galvaniz-sera-iskeleti-3-8-m2-ve-u-sekilli-sebze-yatagi-seti
 kisaca: Böcek filesinde belirleyici olan, zararlının geçemeyeceği göz aralığıdır: Üniversite tablolarına göre yaprak biti için yaklaşık 0,33 mm, beyaz sinek için yaklaşık 0,46 mm, trips için yaklaşık 0,19 mm açıklık yeterlidir. Daha ince file hava akışını azaltır; mesh sayısı iplik kalınlığına göre değiştiğinden açıklık milimetreyle kontrol edilmelidir.
@@ -183,7 +183,7 @@ seo_baslik: Hezaren Yetiştirme: Destek, Sulama ve Budama
 seo_aciklama: Hezaren yetiştirme rehberi: Delphinium'un uzun çiçek saplarını erken destekleme, yaprağı ıslatmadan sulama, solan sapları kesme ve zehirli olduğunu bilmek.
 ozet: Hezaren (Delphinium), bahçeye boylu mavi, mor ve beyaz çiçek başakları getirir; ama saplar rüzgârda kolayca kırılır. Erken destek, yaprağı ıslatmayan sulama, solan sapları dipten kesip ikinci çiçeklenme almak ve bitkinin zehirli olduğunu bilmek başarının temelidir.
 etiketler: hezaren yetiştirme, delphinium, çiçek desteği, çok yıllık çiçek, solan sap kesme, zehirli bitki, mavi çiçek
-gorsel: bekliyor
+gorsel: p31-hezaren-yetistirme
 gorsel_alt: Bahçe sınırında bambu desteklerle bağlanmış uzun mavi hezaren çiçek başakları
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Hezaren yetiştirmede uzun çiçek saplarını erken yerleştirilen destekle taşıyın, sulamayı toprak seviyesinden yapıp yaprağı ıslatmayın ve solan sapları RHS önerisine uygun biçimde dipten kesip ikinci çiçeklenme isteyin. Bitkinin tüm kısımları zehirlidir; çocuk ve hayvanlardan uzak tutun, eldiven kullanın.

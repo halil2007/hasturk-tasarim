@@ -9,7 +9,7 @@ seo_baslik: Mantar Yetiştirme Ortamı: Saman, Talaş, Kahve Telvesi
 seo_aciklama: Mantar yetiştirme ortamı nasıl hazırlanır? Saman, talaş ve kahve telvesinin farkı, sıcak su ile pastörizasyon, nem testi ve küf belirtileri adım adım.
 ozet: Istiridye mantarı için ortam olarak saman, sert ağaç talaşı ve kahve telvesi kullanılabilir; asıl iş malzemeyi ısıl işlemden geçirip doğru nemde tutmaktır. Üç malzemenin farkını, saman pastörizasyonunu, nem testini ve küf belirtilerini anlattık.
 etiketler: mantar yetiştirme, mantar ortamı, saman, talaş, kahve telvesi, istiridye mantarı, pastörizasyon
-gorsel: bekliyor
+gorsel: p28-mantar-yetistirme
 gorsel_alt: Plastik kovada kıyılmış saman ve üzerinde beyaz miselyum ağı oluşmuş istiridye mantarı ortamı
 urunler: uzman-2-lt-basincli-el-puskurtucu, kullanima-hazir-cocopeat-torfu, hg-fide-topragi
 kisaca: Mantar yetiştirme ortamı olarak kıyılmış saman, sert ağaç talaşı ve (saman ya da talaşla karıştırılmış) taze kahve telvesi kullanılır. İstiridye mantarında saman en kolay seçenektir: sıcak suda yaklaşık 74 °C'de 1–2 saat tutulur, süzülüp soğutulur, sonra miselyum tohumuyla karıştırılır. Ortam avuçta sıkılınca elde yalnızca birkaç damla bırakmalıdır.
@@ -108,7 +108,7 @@ seo_baslik: Shiitake Yetiştirme: Kütükte Adım Adım Rehber
 seo_aciklama: Shiitake yetiştirme kütükte nasıl yapılır? Meşe kütüğü seçimi, delik düzeni, miselyum tohumu, sulama ve ilk hasat süresi için ölçülü rehber.
 ozet: Shiitake mantarı bahçede meşe kütüğünde yetiştirilebilir ama sabır ister: ilk mantar kütük türüne göre 6–12 ay sonra çıkar. Kütük boyutunu, delik düzenini, tohum aşılamayı, bekletmeyi ve kütüğü suya batırarak mantar vermeye zorlamayı anlattık.
 etiketler: shiitake, kütükte mantar, meşe kütüğü, mantar yetiştirme, bahçede mantar, miselyum
-gorsel: bekliyor
+gorsel: p28-shiitake-yetistirme
 gorsel_alt: Gölgede dik yaslanmış meşe kütüğü üzerinde kahverengi şapkalı shiitake mantarları
 urunler: uzman-2-lt-basincli-el-puskurtucu, sgs-3-fonksiyonlu-sulama-tabancasi, raco-bahce-el-kuregi
 kisaca: Shiitake yetiştirme kütükte yapılır: 10–15 cm çapında, taze kesilmiş meşe kütüğüne delikler açılır, miselyum tohumu yerleştirilip mumla kapatılır, kütük gölgede 6–12 ay bekler. Kırmızı meşe grubunda ilk mantar daha erken, beyaz meşede daha geç çıkar. Mantar çıkmayan kütük 24 saat suya batırılarak uyarılır.
@@ -217,7 +217,7 @@ seo_baslik: Hidroponik Marul Yetiştirme: Evde Basit Düzenek
 seo_aciklama: Hidroponik marul evde nasıl yetişir? Kutu ve fide sepetiyle basit düzenek, pH 5,5–6 ve EC hedefi, sıcaklık sınırı, hasat ve sık sorunlar adım adım.
 ozet: Hidroponik marul, bir kapaklı kutu, birkaç fide sepeti ve dengeli besin çözeltisiyle mutfakta yetişir. Düzeneğin parçalarını, pH ve EC hedeflerini, marulun sıcaklık sınırını, hasat zamanını ve yaprak sorunlarını tablolarla anlattık.
 etiketler: hidroponik marul, topraksız tarım, evde marul, kratky, besin çözeltisi, fide sepeti
-gorsel: bekliyor
+gorsel: p28-hidroponik-marul
 gorsel_alt: Beyaz kapaklı plastik kutuda fide sepetlerinde büyüyen genç marul bitkileri ve altta sarkan beyaz kökler
 urunler: altinvadi-marul-tohumu-yedikule-10-gr, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti
 kisaca: Hidroponik marul için opak kapaklı bir kutu, fide sepetleri ve topraksız ortam yeter. Besin çözeltisi pH 5,5–6 aralığında ve yaklaşık 1,2–1,5 mS/cm EC'de tutulur; hava sıcaklığı gündüz 24 °C, gece 18 °C'yi geçmemelidir. Marul, serin ve aydınlık yerde tohumdan hasada birkaç haftada baş verir.
@@ -319,7 +319,7 @@ seo_baslik: Helen Tere Yetiştirme: Saksıda ve Bahçede Rehber
 seo_aciklama: Helen tere yetiştirme rehberi: geniş yapraklı terenin ekim zamanı, 20–25 °C çimlenme, toprak pH'ı, sulama, kesim ve yaklaşık 30–35 günde hasat.
 ozet: Helen tere, geniş ve parlak yapraklı, baharlı tadıyla sofralık yenen bir tere çeşididir. Ekim zamanını, çimlenme sıcaklığını, toprak seçimini, saksı ve bahçe düzenini, sulamayı, kesimle uzatılan hasadı ve sıcakta tohuma kaçma sorununu anlattık.
 etiketler: helen tere, tere yetiştirme, saksıda tere, geniş yapraklı tere, hızlı yeşillik, bahar ekimi
-gorsel: bekliyor
+gorsel: p28-helen-tere
 gorsel_alt: Saksıda büyüyen geniş yapraklı parlak yeşil tere yaprakları ve yanında toprak yüzeyinde fideler
 urunler: arzuman-helen-tere-tohumu-25-gr, hg-aromatik-bitkiler-icin-saksi-topragi, hg-fide-topragi
 kisaca: Helen tere yetiştirme ilkbahar ve sonbaharda yapılır; tohum 20–25 °C'de hızla çimlenir, ekimden hasada yaklaşık 30–35 gün geçer. Süzek, organik maddece zengin ve nemli bir toprak ister. Aşırı sıcak terenin tohuma kaçmasına ve acılaşmasına yol açtığı için yaz sıcaklarında gölge ya da serin dönem seçilir.
@@ -336,7 +336,7 @@ Roka ile tere sık karıştırılır; ikisinin tadı da acımsıdır. Aralarınd
 
 Ondokuz Mayıs Üniversitesi'nin tere yetiştiriciliği ders notuna göre besin maddelerince zengin, tınlı topraklar tere için idealdir ve pH 5,0–7,5 arası uygundur; optimum çimlenme sıcaklığı 20–25 °C'dir. Aynı notta tere, küçük tohumlu sebzeler arasında en hızlı çimlenen tür olarak anılıyor ve kışın çok düşük sıcaklıklarda zarar gördüğü yazılıyor ([OMÜ tere yetiştiriciliği ders notu](https://avys.omu.edu.tr/storage/app/public/haruno/66655/13.%20Hafta%20%28Tere%20Yeti%C5%9Ftiricili%C4%9Fi%29.pdf)).
 
-Bu iki bilgi bir arada okunmalı. Tere soğuk toprakta çimlenmez; tohum 20 °C'nin altında geç çıkar. Ama sıcak da onu bozar. Bu yüzden iki aylık sezon penceresi vardır: Şubat sonu–nisan ve eylül–ekim. Yaz sıcağında tere tohuma kalkar, yaprakları ufalır ve acılaşır.
+Bu iki bilgi bir arada okunmalı. Tere serin toprakta da çimlenir ama yavaşlar; 20 °C'nin altında çıkış birkaç gün gecikebilir. Ama sıcak da onu bozar. Bu yüzden iki aylık sezon penceresi vardır: Şubat sonu–nisan ve eylül–ekim. Yaz sıcağında tere tohuma kalkar, yaprakları ufalır ve acılaşır.
 
 Saksı için, drenajı iyi ve hafif bir karışım yeterlidir. Aromatik bitkiler için hazırlanmış saksı toprağı bu işe uygundur; kullanım amacını ürün sayfasında inceleyebilirsiniz.
 
@@ -392,7 +392,7 @@ Tohumunu da toplayabilirsiniz: Tohuma kaçan bir bitkiyi sökmeyin, kuruyup kahv
 |---|---|---|
 | Yapraklar acı ve küçük | Sıcak ve susuzluk | Serin döneme alın, gölgeleyin, daha sık sulayın |
 | Hızlı uzayan sap | Uzun gün ve ısı | Hasat edip yeniden ekin |
-| Çimlenmiyor | Toprak çok soğuk veya tohum fazla derin | Sıcaklığı 20 °C üzerine çıkarın, derinliği azaltın |
+| Çimlenmiyor | Toprak çok soğuk veya tohum fazla derin | Ilık bir yere alın, derinliği azaltın |
 | Yaprak sararıyor | Fazla su ya da besin eksikliği | Drenajı kontrol edin, hafif besin verin |
 | Delik deşik yaprak | Böcek | Tül örtüyle koruyun |
 
@@ -421,7 +421,7 @@ seo_baslik: Meyve Ağacına Solucan Gübresi Nasıl Verilir?
 seo_aciklama: Meyve ağacına solucan gübresi taç izdüşümüne nasıl verilir? Gövdeden uzak şerit, toprağa karıştırma, kış sonu zamanı, genç ve yetişkin ağaç farkı.
 ozet: Meyve ağacına solucan gübresi gövdeye yığılmaz; ince kökler taç izdüşümü civarındadır, gübre de orada toprağa karıştırılır. Kış sonu uygulama zamanını, genç ve yetişkin ağaç farkını, taç izdüşümünün nasıl bulunacağını ve doz konusundaki dürüst sınırı anlattık.
 etiketler: solucan gübresi, meyve ağacı gübresi, taç izdüşümü, kış sonu gübreleme, organik gübre, katı gübre
-gorsel: bekliyor
+gorsel: p28-meyve-agacina
 gorsel_alt: Meyve ağacının dalları altında, taç sınırı boyunca toprağa serpilmiş koyu renkli katı solucan gübresi şeridi
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, kati-solucan-gubresi-20-kg
 kisaca: Meyve ağacına solucan gübresi gövdenin dibine değil, taç izdüşümü boyunca açılan bir şeride verilir; ince besin kökleri oradadır. Gübre serpilip hafifçe toprağa karıştırılır, sulanır ve malçlanır. En uygun zaman, göz kabarmadan önceki kış sonudur. Yetişkin ağaçta miktar toprak ve yaprak analizine göre belirlenir.
@@ -525,7 +525,7 @@ seo_baslik: Çay Budaması: Çay Bahçesinde Zaman ve Yöntem
 seo_aciklama: Çay budaması ne zaman yapılır? ÇAYKUR raporuna göre Kasım–Aralık ve Şubat–Nisan pencereleri, budamanın amacı ve makas ile motorlu aletin farkı.
 ozet: Çay budaması, çalılaşmış ve verimi düşmüş çay ocaklarını tazeleyip sürgün verimini ve kalitesini artırmak için yapılır. ÇAYKUR raporları uygun zamanı Kasım–Aralık veya Şubat–Mart–Nisan olarak veriyor. Budamanın amacını, yıllık kademeli programı, makas ile motorlu aletin farkını ve kontrol listesini anlattık.
 etiketler: çay budaması, çay bahçesi, gençleştirme budaması, çay ocağı, ÇAYKUR, Rize, budama zamanı
-gorsel: bekliyor
+gorsel: p28-cay-budamasi
 gorsel_alt: Karadeniz yamacında sıra hâlinde çay ocakları ve budama sonrası düzleştirilmiş bir çay parseli
 urunler: budama-makasi
 kisaca: Çay budaması, çalılaşmış ve verimi düşmüş çay ocaklarını tazelemek için yapılır; ÇAYKUR raporu uygun zamanı Kasım–Aralık ya da Şubat–Mart–Nisan olarak veriyor. Çay çalıştayı kitapçığı motorlu budamada bitkilerin zarar gördüğünü belirtir. Kademeli yıllık oran için ÇAYKUR duyurusuna bakın.

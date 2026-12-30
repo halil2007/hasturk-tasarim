@@ -9,7 +9,7 @@ seo_baslik: Aeroponik Nedir? Hidroponikten Farkı ve Kurulum Riskleri
 seo_aciklama: Aeroponik nedir? Köklerin havada asılı durup sisle beslendiği topraksız yöntemin hidroponikten farkı, riskleri ve evde başlama değerlendirmesi.
 ozet: Aeroponik, bitki köklerinin havada asılı durup besin çözeltisi sisiyle beslendiği topraksız yöntemdir. Hidroponikten farkını, nasıl çalıştığını, kök kuruma riskini, hangi durumda anlamlı olduğunu ve yeni başlayanlar için daha kolay alternatifleri anlattık.
 etiketler: aeroponik, hidroponik, topraksız tarım, sisleme, kök bölgesi, dikey tarım
-gorsel: bekliyor
+gorsel: p28-aeroponik-nedir
 gorsel_alt: Kapalı bir hazne içinde havada asılı beyaz kökler ve onlara su sisi püskürten ince memeler
 urunler: hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti, kullanima-hazir-cocopeat-torfu
 kisaca: Aeroponik, bitki köklerinin kapalı bir haznede havada asılı durduğu ve besin çözeltisinin kısa aralıklarla ince sis olarak püskürtüldüğü topraksız yöntemdir. Hidroponikte kökler suda ya da nemli ortamdadır; aeroponikte havadadır. Sis kesilirse kökler dakikalar içinde kurur, bu yüzden pompa ve memeler yeni başlayan için riskli bir düzendir.
@@ -95,7 +95,7 @@ seo_baslik: Çatı Bahçesi Kurmak: Taşıma Yükü, Yalıtım ve Rüzgar
 seo_aciklama: Çatı bahçesi kurmadan önce taşıma yükü, su yalıtımı, drenaj, rüzgar ve ortak alan kararı nasıl kontrol edilir? Statik, membran ve güvenlik adımları.
 ozet: Çatı bahçesi güzel bir fikirdir ama önce üç şey sorulur: Çatı yükü taşır mı, yalıtım korunacak mı, rüzgar bitkiyi ve düzeneği götürür mü? Yapı mühendisi onayı, yalıtım katmanları, drenaj, rüzgar önlemleri ve ortak alan kararını sırayla anlattık.
 etiketler: çatı bahçesi, teras bahçesi, taşıma yükü, su yalıtımı, rüzgar, kat malikleri
-gorsel: bekliyor
+gorsel: p28-cati-bahcesi
 gorsel_alt: Yüksek bir terasta ahşap ızgara üzerine yerleştirilmiş sebze kasaları ve çevresinde güvenlik korkuluğu
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, hg-bol-verimli-sebze-topragi, moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60
 kisaca: Çatı bahçesi kurmadan önce çatının taşıma kapasitesi bir yapı mühendisiyle kontrol edilir; su yalıtımı membranı, kök bariyeri ve drenaj katmanı bitkiden önce gelir. Hafif kaplarla yapılan bir çatı bahçesi bile toprak ve su ağırlığı taşır. Rüzgâr için sabit kaplar, korkuluk ve dayanıklı bitkiler seçilir; apartman çatısında ortak alan kararı gerekir.
@@ -173,7 +173,7 @@ seo_baslik: Apartman Bahçesinde Sebze Bahçesi Nasıl Kurulur?
 seo_aciklama: Apartman bahçesinde ortak sebze bahçesi nasıl kurulur? Komşu izni, güneş ölçümü, toprak güvenliği, yükseltilmiş yatak, sulama düzeni ve iş paylaşımı.
 ozet: Apartman bahçesinde sebze yetiştirmek komşu izni, toprak güvenliği ve bakım paylaşımıyla başlar. Kat malikleriyle konuşmanın yolunu, güneş ve su kontrolünü, kirli toprağa karşı yükseltilmiş yatakları ve ortak bir sulama düzenini anlattık.
 etiketler: apartman bahçesi, ortak sebze bahçesi, yükseltilmiş yatak, komşu izni, kentsel tarım, toprak güvenliği
-gorsel: bekliyor
+gorsel: p28-apartman-bahcesi
 gorsel_alt: Apartman önündeki küçük bahçede yan yana dizilmiş modüler yükseltilmiş sebze yatakları ve sulama hortumu
 urunler: moduler-yukseltilmis-bahce-yatagi-sekilli-no-14-165x140, hg-bol-verimli-sebze-topragi, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu
 kisaca: Apartman bahçesinde sebze yetiştirmek için önce yönetim ve komşuların onayı alınır; sonra günde en az birkaç saat güneş alan, musluk yakını bir köşe seçilir. Toprağın geçmişi bilinmiyorsa kirlilik riskine karşı yükseltilmiş yatak ve temiz toprak kullanılır. Ekim, sulama ve hasat işleri baştan paylaştırılırsa küçük bir ortak bahçe sorunsuz yürür.
@@ -255,7 +255,7 @@ seo_baslik: Son Don Tarihi Nedir, Bölgeniz İçin Nasıl Bulunur?
 seo_aciklama: Son don tarihi nedir ve kendi bölgeniz için nasıl bulunur? Risk yüzdesi, MGM verileri, yerel gözlem ve domates, biber, fasulye gibi bitkilerin ekim zamanı.
 ozet: Son don tarihi, ilkbaharda bir bölgede donun görülebileceği en geç gündür ve ekim takvimini belirler. Nasıl bulunacağını, yüzde olasılığın ne demek olduğunu, MGM ve yerel gözlemle nasıl doğrulanacağını, soğuğa hassas bitkilerin zamanlamasını anlattık.
 etiketler: son don tarihi, don riski, ekim takvimi, zirai don, MGM, bahar ekimi
-gorsel: bekliyor
+gorsel: p28-son-don
 gorsel_alt: Sabah güneşinde bahçe toprağında ve fidelerin yapraklarında beyaz kırağı kristalleri
 urunler: hg-premium-fide-topragi, kis-sebze-bahcesi-fide-paketi-24-fide, hg-fide-topragi
 kisaca: Son don tarihi, ilkbaharda bir yerde donun görülme olasılığının belirli bir düzeye düştüğü günlerdir; çoğu kaynak ortalama (yüzde 50) tarihi baz alır. Tek bir ülke geneli tarih yoktur; kendi bölgeniz için MGM verilerini, yerel gözlemleri ve komşu bahçelerin tecrübesini birleştirin. Domates, biber ve patlıcan gibi hassas bitkileri bu tarihten sonra dikin.
@@ -292,7 +292,7 @@ bu tarihni seçmek aslında risk almayı seçmektir. Aşağıdaki tablo bir bah�
 | Bitki | Don toleransı | Ne zaman dikilir? |
 |---|---|---|
 | Domates, biber, patlıcan, hıyar | Düşük (hafif donda ölür) | Son don tarihinden sonra, toprak ısınınca |
-| Fasulye, kabak, mısır | Düşük | bu tarihnden sonra |
+| Fasulye, kabak, mısır | Düşük | bu tarihten sonra |
 | Marul, ıspanak, bezelye, turp | Yüksek | Son dondan 3–4 hafta önce bile |
 | Soğan, sarımsak, havuç | Orta | Toprak işlenebilir olunca |
 
@@ -314,7 +314,7 @@ Aynı mantık sonbahar için de geçerlidir. MGM'nin Zirai Meteoroloji kitabına
 
 Son don tarihine yakın bir gün hava tahmini aniden soğuk gösteriyorsa, fideleri örtün. Üstünü tülbent, keçe ya da agril örtüyle kaplamak, toprağın ısı kaybını azaltır; naylon örtü yaprağa değerse buzlanır, bu yüzden altına kazık koyun. Saksıdaki fideleri gece içeri alın. Bu yöntemleri [bitkileri dondan koruma yolları](/bitkileri-dondan-koruma-yollari) yazısında anlattık.
 
-Fidelerin dışarı hazırlanmasını (sertleştirme) don tarihinden bir iki hafta önce başlatın; fideler gündüz dışarıda, gece içeride birkaç gün kalır. Tohumları ise bu tarihnden 6–8 hafta önce evde başlatmak yaygındır; ekim zamanını bu tarihnden geriye saymak, bu yüzden bu tarihi bilmek şarttır.
+Fidelerin dışarı hazırlanmasını (sertleştirme) don tarihinden bir iki hafta önce başlatın; fideler gündüz dışarıda, gece içeride birkaç gün kalır. Tohumları ise bu tarihten 6–8 hafta önce evde başlatmak yaygındır; ekim zamanını bu tarihten geriye saymak, bu yüzden bu tarihi bilmek şarttır.
 @sss
 S: Son don tarihi nedir?
 C: İlkbaharda bir bölgede donun görülme olasılığının belirli bir düzeye düştüğü gündür. Çoğu kaynak yüzde 50 ortalama tarihi kullanır; bu tarihten sonra bile bir don gelme olasılığı vardır. Kesin bir tarih değil, olasılıktır.
@@ -322,7 +322,7 @@ C: İlkbaharda bir bölgede donun görülme olasılığının belirli bir düzey
 S: bu tarihmi nasıl bulurum?
 C: MGM'nin zirai don verilerine, yerel tarım müdürlüğüne ve komşu bahçelerin gözlemine bakın; kendi bahçenizde en düşük sıcaklığı kaydedin. Aynı ilçede çukur ve yüksek yerler arasında bile hafta farkı çıkabilir.
 
-S: Domates fidesi bu tarihnden önce dikilir mi?
+S: Domates fidesi son don tarihinden önce dikilir mi?
 C: Dikilmesi riskli. Domates hafif donda ölür. Son don tarihinden sonra, toprak ısınınca dikmek güvenlidir. Erken dikmek zorundaysanız geceleri örtü koyun ya da fideleri içeri alın.
 
 S: Hangi sebzeler don tarihini beklemeden ekilir?
@@ -339,7 +339,7 @@ seo_baslik: Bahar Gübresi Ne Zaman Atılır? Ağaç, Bahçe, Çim
 seo_aciklama: Bahar gübresi ne zaman atılır? Meyve ağacı, sebze bahçesi ve çim için kış sonu ile ilkbahar zamanlaması, toprak ısısı ve acele etmemenin nedeni.
 ozet: Bahar gübresinin zamanı bitki grubuna göre değişir: meyve ağaçları göz kabarmadan önce, sebze bahçesi ekimden önce, çim ise aktif büyüme başlayınca gübrelenir. Üç grup için takvimi, toprak ısısı ve toprak analizinin önemini anlattık.
 etiketler: bahar gübresi, ilkbahar gübrelemesi, meyve ağacı gübresi, çim gübresi, sebze bahçesi, toprak analizi
-gorsel: bekliyor
+gorsel: p28-bahar-gubresi
 gorsel_alt: İlkbaharda meyve ağacı altında toprağa serpilen gübre ve yanındaki el küreği
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-bol-verimli-sebze-topragi
 kisaca: Bahar gübresi ağaçlarda göz kabarmadan önce (şubat sonu–mart), sebze bahçesinde ekimden birkaç hafta önce toprağa karıştırılarak, çimde ise çim hızlı büyümeye başlayınca, toprak ısındığında verilir. Soğuk toprağa ya da çimin uyku döneminde verilen azotlu gübre boşa gider. Toprak analizi, gübre ihtiyacını gösterir.
@@ -425,7 +425,7 @@ seo_baslik: Fıstık Çamı Yetiştirme: Dikim, Verim ve Bakım
 seo_aciklama: Fıstık çamı yetiştirme uzun vadeli bir iştir: aşılı fidan, fidan kabı, 15–20 yılda verim, yağış etkisi, çam keseli kurdu ve budama. Kaynaklı beklentiler.
 ozet: Fıstık çamı yetiştirme, kısa sürede ürün beklenmeyen uzun vadeli bir yatırımdır. Araştırmalara göre ağaçlar 15–20 yaşından sonra meyve vermeye başlar; verim yağış rejimine, zararlılara ve ağaç bakımına bağlıdır. Aşılı fidanın önemi, fidan kabı, bakım ve zararlılar anlatıldı.
 etiketler: fıstık çamı, Pinus pinea, çam fıstığı, kozalak, aşılı fidan, çam keseli kurdu, uzun vadeli ağaç
-gorsel: bekliyor
+gorsel: p28-fistik-cami
 gorsel_alt: Geniş şemsiye biçimli taçlı fıstık çamı ve dalların arasında olgunlaşan iri kozalaklar
 urunler: hg-fidan-topragi
 kisaca: Fıstık çamı yetiştirme uzun vadelidir: Araştırmalar ağaçların 15–20 yaşından itibaren meyve vermeye başladığını bildiriyor. Verim yağışa, ağaç yaşına, zararlılara (çam keseli kurdu, batı kozalak böceği) ve bakıma bağlı. Türkiye'de verim kaybına karşı aşılı fidan yaygınlaştırılması öneriliyor; dikim aralığı için orman müdürlüğüne danışın.

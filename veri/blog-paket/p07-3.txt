@@ -11,10 +11,10 @@ ozet: Erik ağacınızın meyveleri şişip içi boş keselere dönüşüyor, ya
 etiketler: erik hastalıkları, meyve ağacı hastalıkları, şarka, monilya, kış bakımı
 gorsel: p7-erik
 gorsel_alt: Dalda olgunlaşan erikler
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg, pomsan-10-litre-basincli-ilaclama-pompasi-k-93
 kisaca: Erik hastalıkları arasında meyveleri şişirip içi boş keselere çeviren cep hastalığı, çiçek ve sürgünleri kurutup meyveyi çürüten monilya, yaprak ve meyvelerde halkalı lekeler yapan şarka virüsü, pas, çil ve dal kanseri öne çıkar. Kışın mumyalaşmış meyveleri ve hastalıklı dalları temizlemek, şarka şüphesinde tarım müdürlüğüne haber vermek önemlidir.
 @govde
-Erik hastalıkları, bahçesinde bir erik ağacı bulunan herkesin bir gün mutlaka karşılaştığı sorunlardır. Erik, can eriğinden mürdüm eriğine, papaz eriğinden üryani eriğine kadar Anadolu'nun hemen her bahçesinde yer alan, bol meyve veren ve uzun yaşayan bir ağaçtır. Ancak bazı yıllar meyveler şişip uzayarak içi boş, buruşuk keselere dönüşür; bazı yıllar çiçekler birden kurur ya da olgunlaşmaya yakın meyveler dalda çürür. Yapraklarda ve meyvelerde beliren soluk halkalar ise çok daha ciddi bir sorunun, şarka virüsünün işareti olabilir. Kış ayları, hastalık kaynaklarını budama ve temizlikle azaltmak için en uygun dönemdir. Bu yazıda erikte sık görülen hastalıkları, belirtilerini ve önleme yollarını anlatıyoruz.
+Erik hastalıkları, bahçesinde bir erik ağacı bulunan herkesin bir gün mutlaka karşılaştığı sorunlardır. Erik, can eriğinden mürdüm eriğine, papaz eriğinden üryani eriğine kadar Anadolu'nun hemen her bahçesinde yer alan, bol meyve veren ve uzun yaşayan bir ağaçtır. Ancak bazı yıllar meyveler şişip uzayarak içi boş, buruşuk keselere dönüşür; bazı yıllar çiçekler birden kurur ya da olgunlaşmaya yakın meyveler dalda çürür. Yapraklarda ve meyvelerde beliren soluk halkalar ise çok daha ciddi bir sorunun, şarka virüsünün işareti olabilir. Kış ayları, hastalık kaynaklarını budama ve temizlikle azaltmak için en uygun dönemdir.
 
 ## 1. Cep hastalığı
 
@@ -63,8 +63,6 @@ Dallarda ve gövdede çökük, koyu renkli yaralar ve bu yaralardan akan amber r
 3. **Makas hijyeni:** Hastalıklı her kesimden sonra makasın ağzını alkolle silin.
 4. **Kuru günde çalışın:** Kesimleri kuru ve donsuz günlerde yapın. Sert çekirdekli meyvelerde büyük kesimleri kış sonuna bırakmak daha güvenlidir.
 5. **Dökülen yaprakları toplayın:** Pas ve çil etkenleri bu yapraklarda kışı geçirir.
-
-[ürün:budama-makasi]
 
 Kış budamasının genel kurallarını [kış budaması](/kis-budamasi), kış uygulamalarının mantığını ise [kış ilaçlaması](/kis-ilaclamasi) yazımızda anlattık. Uygulamaların zamanlaması için bölgenizdeki tarım müdürlüğünün tahmin ve uyarı duyurularını takip etmek en güvenilir yoldur.
 
@@ -203,10 +201,10 @@ ozet: Yazın bahçeyi rengârenk çiçekleriyle dolduran yıldız çiçekleri (d
 etiketler: yıldız çiçeği yumrusu, dahlia, yumrulu çiçekler, kışlatma, bahçe çiçekleri
 gorsel: p7-yildiz-cicegi
 gorsel_alt: Kurutulmak üzere dizilmiş yıldız çiçeği yumruları
-urunler: cocopeat-hindistan-cevizi-torfu-5-kg, raco-cicek-ve-bitki-sogani-ekme-aleti, kati-solucan-gubresi-20-kg
+urunler: cocopeat-hindistan-cevizi-torfu-5-kg, hg-soganli-ve-yumrulu-bitkiler-topragi, kati-solucan-gubresi-20-kg
 kisaca: Yıldız çiçeği (dahlia) yumrusu dona dayanıksızdır. Soğuk bölgelerde ilk hafif donla yapraklar karardıktan sonra gövdeler kesilir, yumrular dikkatle sökülür, toprağı temizlenip birkaç gün kurutulur ve kuru turba, kokopit ya da talaş içinde 5–10 °C'de saklanır. Kış boyunca arada bir kontrol edilir; ilkbaharda bölünüp son donlardan sonra yeniden dikilir.
 @govde
-Yıldız çiçeği yumrusu, yazın bahçede tabak büyüklüğünde ya da düğme kadar küçük, sayısız renk ve biçimde çiçek açan dahliaların gizli hazinesidir. Halk arasında yıldız çiçeği, gıorgina ya da dalya olarak bilinen bu çiçekler, toprağın altında patatesi andıran, salkım hâlinde yumrular oluşturur. Ancak dahlialar Meksika'nın serin ama donsuz dağlık bölgelerinden geldiği için yumruları dona dayanıksızdır. Toprak donduğunda yumrular çürür ve sevdiğiniz çeşit bir sonraki yaz geri gelmez. Neyse ki yumruları sökmek ve kış boyunca saklamak oldukça kolaydır. Kasım ayı, ilk donların ardından yumruları topraktan çıkarmak için en uygun dönemdir. Bu yazıda yıldız çiçeği yumrusunun sökülmesini, kurutulmasını, saklanmasını ve ilkbaharda yeniden dikilmesini anlatıyoruz.
+Yıldız çiçeği yumrusu, yazın bahçede tabak büyüklüğünde ya da düğme kadar küçük, sayısız renk ve biçimde çiçek açan dahliaların gizli hazinesidir. Halk arasında yıldız çiçeği, gıorgina ya da dalya olarak bilinen bu çiçekler, toprağın altında patatesi andıran, salkım hâlinde yumrular oluşturur. Ancak dahlialar Meksika'nın serin ama donsuz dağlık bölgelerinden geldiği için yumruları dona dayanıksızdır. Toprak donduğunda yumrular çürür ve sevdiğiniz çeşit bir sonraki yaz geri gelmez. Neyse ki yumruları sökmek ve kış boyunca saklamak oldukça kolaydır. Kasım ayı, ilk donların ardından yumruları topraktan çıkarmak için en uygun dönemdir.
 
 ## Yumruları sökmek gerekli mi?
 
@@ -292,10 +290,10 @@ ozet: Bahçeniz olmasa bile büyük bir saksı ya da yetiştirme torbasında, ba
 etiketler: saksıda patates, balkonda sebze, patates yetiştirme, kent bahçeciliği, sebze yetiştirme
 gorsel: p7-saksi-patates
 gorsel_alt: Torbada yetişen gür yapraklı patates bitkisi
-urunler: solucan-gubreli-sebze-topragi, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre, kati-solucan-gubresi-20-kg
+urunler: solucan-gubreli-sebze-topragi, kati-solucan-gubresi-20-kg
 kisaca: Saksıda patates yetiştirmek için en az 30–40 litrelik, drenaj delikli bir saksı ya da yetiştirme torbası, filizlendirilmiş tohumluk patates ve organik maddece zengin, gevşek bir toprak gerekir. Patatesler önce az toprakla dikilir, bitki büyüdükçe üzerine toprak eklenir. Toprak düzenli nemli tutulur; yapraklar sararıp kuruyunca hasat yapılır.
 @govde
-Saksıda patates yetiştirmek, bahçesi olmayan ama kendi sebzesini toplamak isteyenler için en keyifli balkon projelerinden biridir. Patates, sanıldığının aksine geniş tarlalara ihtiyaç duymaz; büyük bir saksı, bir yetiştirme torbası ya da eski bir kova bile, doğru hazırlandığında bir ailenin birkaç öğününe yetecek kadar taze patates verebilir. Saksıda yetiştirmenin bir avantajı da hasadın son derece kolay olmasıdır: saksıyı devirmek, toprağın içinden sarı ya da kırmızı patatesleri tek tek toplamak, özellikle çocuklar için unutulmaz bir deneyimdir. Kış sonu, tohumluk patatesleri filizlendirmeye başlamak ve ilkbahar dikimine hazırlanmak için ideal bir dönemdir. Bu yazıda saksıda patates yetiştirmeyi adım adım anlatıyoruz.
+Saksıda patates yetiştirmek, bahçesi olmayan ama kendi sebzesini toplamak isteyenler için en keyifli balkon projelerinden biridir. Patates, sanıldığının aksine geniş tarlalara ihtiyaç duymaz; büyük bir saksı, bir yetiştirme torbası ya da eski bir kova bile, doğru hazırlandığında bir ailenin birkaç öğününe yetecek kadar taze patates verebilir. Saksıda yetiştirmenin bir avantajı da hasadın son derece kolay olmasıdır: saksıyı devirmek, toprağın içinden sarı ya da kırmızı patatesleri tek tek toplamak, özellikle çocuklar için unutulmaz bir deneyimdir. Kış sonu, tohumluk patatesleri filizlendirmeye başlamak ve ilkbahar dikimine hazırlanmak için ideal bir dönemdir.
 
 ## Saksıda patates için doğru zaman
 
@@ -321,8 +319,6 @@ Patatesin yumruları toprağın içinde, gövde boyunca oluşur. Bu yüzden deri
 - **Kova ve kasalar:** Dibine birkaç drenaj deliği açılmış büyük kovalar da kullanılabilir.
 
 Koyu renkli saksılar güneşte çok ısınabilir; açık renkli ya da kalın duvarlı kaplar tercih edilmelidir.
-
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre]
 
 ## Toprak
 
@@ -397,7 +393,7 @@ gorsel_alt: Pencere önünde kasada çeşitli sukulentler
 urunler: kaktus-ve-sukulent-topragi, kaktus-sukulent-3lu-dikim-bakim-seti, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Evde en kolay yetişen sukulent çeşitleri arasında echeveria, haworthia, aloe, yeşim bitkisi, kalanşo, sedum, inci dizisi, gasteria ve lithops bulunur. Haworthia ve gasteria az ışığa dayanır, echeveria ve sedum bol güneş ister. Hepsinin ortak ihtiyacı süzek toprak, drenaj delikli saksı ve seyrek sulamadır.
 @govde
-Sukulent çeşitleri, bitki dünyasının en renkli ve en çeşitli gruplarından birini oluşturur. Sukulent, yapraklarında, gövdesinde ya da köklerinde su depolayarak kurak dönemlere dayanabilen bitkilerin ortak adıdır. Bu tanımın içine, gül biçimli rozetler oluşturan echeveria'lardan çakıl taşına benzeyen lithops'lara, ağaç gibi dallanan yeşim bitkisinden saksıdan inci dizisi gibi sarkan türlere kadar yüzlerce farklı bitki girer. Az su istemeleri, küçük alanlara sığmaları ve kolay çoğalmaları, sukulentleri hem yeni başlayanların hem de koleksiyoncuların gözdesi yapar. Kış ayları, ışığın azaldığı ve sukulentlerin bakımında en çok dikkat edilmesi gereken dönemdir. Bu yazıda evde en kolay yetişen sukulent çeşitlerini ve ortak bakım kurallarını anlatıyoruz.
+Sukulent çeşitleri, bitki dünyasının en renkli ve en çeşitli gruplarından birini oluşturur. Sukulent, yapraklarında, gövdesinde ya da köklerinde su depolayarak kurak dönemlere dayanabilen bitkilerin ortak adıdır. Bu tanımın içine, gül biçimli rozetler oluşturan echeveria'lardan çakıl taşına benzeyen lithops'lara, ağaç gibi dallanan yeşim bitkisinden saksıdan inci dizisi gibi sarkan türlere kadar yüzlerce farklı bitki girer. Az su istemeleri, küçük alanlara sığmaları ve kolay çoğalmaları, sukulentleri hem yeni başlayanların hem de koleksiyoncuların gözdesi yapar. Kış ayları, ışığın azaldığı ve sukulentlerin bakımında en çok dikkat edilmesi gereken dönemdir.
 
 ## Sukulent çeşitleri ve ışık ihtiyaçları
 
@@ -504,10 +500,10 @@ ozet: Difenbahya, geniş ve benekli yapraklarıyla salonların en gösterişli b
 etiketler: difenbahya toprağı, difenbahya bakımı, salon bitkileri, saksı toprağı, gövde çürümesi
 gorsel: p7-difenbahya
 gorsel_alt: Pencere önünde saksıda büyük yapraklı difenbahya
-urunler: hg-difenbahya-saksi-topragi, tarim-perliti, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: hg-difenbahya-saksi-topragi, tarim-perliti, serinova-villa-saksi
 kisaca: Difenbahya toprağı organik maddece zengin, nemi dengeli tutan ama suyu iyi süzen ve havadar olmalıdır. Sürekli ıslak ve sıkışık toprakta gövde dibi yumuşar, kökler çürür ve yapraklar sararır. Perlitle hafifletilmiş bir karışım ve drenaj delikli, kök kütlesine uygun bir saksı idealdir. Özsuyu tahriş edici olduğu için saksı değişiminde eldiven kullanılmalıdır.
 @govde
-Difenbahya toprağı, bu geniş yapraklı salon bitkisinin uzun yıllar sağlıklı kalmasını sağlayan en önemli etkenlerden biridir. Difenbahya, krem, beyaz ve açık yeşil beneklerle süslü iri yapraklarıyla salonlara tropik bir hava katar; hızlı büyür ve az ışığa diğer birçok bitkiden daha iyi dayanır. Ancak bu bitkinin en zayıf noktası gövdesinin dibidir: sürekli ıslak kalan bir toprakta gövde yumuşar, kararır ve bitki bir süre sonra devrilir. Alt yaprakların birer birer sararıp dökülmesi de çoğu zaman topraktaki dengesizliğin işaretidir. Kış ayları, ışığın azaldığı ve toprağın daha yavaş kuruduğu, difenbahyanın en çok zorlandığı dönemdir. Bu yazıda difenbahya için doğru toprağın özelliklerini ve saksı değişiminin püf noktalarını anlatıyoruz.
+Difenbahya toprağı, bu geniş yapraklı salon bitkisinin uzun yıllar sağlıklı kalmasını sağlayan en önemli etkenlerden biridir. Difenbahya, krem, beyaz ve açık yeşil beneklerle süslü iri yapraklarıyla salonlara tropik bir hava katar; hızlı büyür ve az ışığa diğer birçok bitkiden daha iyi dayanır. Ancak bu bitkinin en zayıf noktası gövdesinin dibidir: sürekli ıslak kalan bir toprakta gövde yumuşar, kararır ve bitki bir süre sonra devrilir. Alt yaprakların birer birer sararıp dökülmesi de çoğu zaman topraktaki dengesizliğin işaretidir. Kış ayları, ışığın azaldığı ve toprağın daha yavaş kuruduğu, difenbahyanın en çok zorlandığı dönemdir.
 
 ## Difenbahyanın kökleri ne ister?
 
@@ -594,7 +590,7 @@ gorsel_alt: Ahşap yükseltilmiş çiçeklikte genç bitkiler
 urunler: bahce-yatagi-ciceklik-no-1v2-85x35x30-cm, bahce-yatagi-ciceklik-no-2v2-110x35x30-cm, bahce-yatagi-ciceklik-140x35x30cm-140-litre, genel-saksi-topragi-ozel-karisim
 kisaca: Bahçe yatağı çiçeklik, uzun, dar ve yaklaşık 30 cm derinliğinde, terasa, duvar dibine ya da bahçe yoluna yerleştirilen bir yetiştirme kabıdır. Drenajı sağlanıp organik maddece zengin bir toprakla doldurulduğunda kışın hercai menekşe ve çuha çiçeği, yazın sardunya ve petunya, yıl boyunca aromatik bitkiler ve yapraklı sebzeler yetiştirilebilir.
 @govde
-Bahçe yatağı çiçeklik, bahçede ya da terasta küçük bir alanı kısa sürede renkli ve düzenli bir tarha dönüştürmenin en pratik yollarından biridir. Uzun, dar ve sığ yapısıyla bu yataklar, bir duvarın dibine, terasın kenarına, giriş merdiveninin yanına ya da bahçe yolunun boyuna kolayca yerleşir. Toprağı yerden yüksekte tuttuğu için hem bakımı kolaylaştırır hem de yağmur suyunun birikmesini önler. Mevsimlik çiçeklerden aromatik bitkilere, çilekten salata yeşilliklerine kadar pek çok bitki bu yataklarda rahatça yetişir. Kış ayları, bahçe yataklarını hercai menekşe ve çuha çiçeği gibi kış çiçekleriyle doldurmak ve gelecek baharın planını yapmak için uygun bir dönemdir. Bu yazıda bahçe yatağı çiçeklik seçimini, doldurmayı ve mevsimlere göre bitki önerilerini anlatıyoruz.
+Bahçe yatağı çiçeklik, bahçede ya da terasta küçük bir alanı kısa sürede renkli ve düzenli bir tarha dönüştürmenin en pratik yollarından biridir. Uzun, dar ve sığ yapısıyla bu yataklar, bir duvarın dibine, terasın kenarına, giriş merdiveninin yanına ya da bahçe yolunun boyuna kolayca yerleşir. Toprağı yerden yüksekte tuttuğu için hem bakımı kolaylaştırır hem de yağmur suyunun birikmesini önler. Mevsimlik çiçeklerden aromatik bitkilere, çilekten salata yeşilliklerine kadar pek çok bitki bu yataklarda rahatça yetişir. Kış ayları, bahçe yataklarını hercai menekşe ve çuha çiçeği gibi kış çiçekleriyle doldurmak ve gelecek baharın planını yapmak için uygun bir dönemdir.
 
 ## Bahçe yatağı çiçeklik nedir?
 
@@ -690,7 +686,7 @@ ozet: Nohut, köklerindeki yararlı bakteriler sayesinde havadaki azotu toprağa
 etiketler: nohut gübreleme, nohut yetiştirme, baklagiller, tarla bitkileri, fosfor
 gorsel: p7-nohut
 gorsel_alt: Nohut bitkisinde yeşil nohut kabukları
-urunler: kati-solucan-gubresi-20-kg, guanokalong-yarasa-gubresi-toz, leonardit-organik-toprak-duzenleyici
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Nohut gübreleme, bitkinin baklagil olması nedeniyle azottan çok fosfora odaklanır. Kökleri yararlı bakterilerle ortak yaşayarak havadaki azotu bağlar; bu yüzden yalnızca ekimde az miktarda başlangıç azotu yeterlidir. Fosfor kök ve nodül gelişimi için kritiktir. Kireçli topraklarda çinko ve demir eksikliğine, organik madde düzeyine dikkat edilmelidir.
 @govde
 Nohut gübreleme, tarla bitkileri arasında en çok yanlış anlaşılan konulardan biridir. Buğday ya da mısır gibi bitkilerde bol azotlu gübre verimi doğrudan artırırken nohutta aynı yaklaşım çoğu zaman boşa harcanan bir masraf olur. Bunun nedeni, nohudun bir baklagil olmasıdır: kökleri, havadaki azotu toprağa bağlayan yararlı bakterilerle ortak yaşar. Bu özellik sayesinde nohut hem kendi azot ihtiyacının büyük bölümünü karşılar hem de kendisinden sonra ekilen bitkilere azotça zenginleşmiş bir toprak bırakır. Ülkemizde nohut, İç Anadolu'dan Güneydoğu'ya kadar geniş alanlarda yetiştirilir ve ılıman bölgelerde kışlık olarak da ekilir. Bu yazıda nohudun besin ihtiyacını, fosforun önemini ve sık yapılan hataları anlatıyoruz.
@@ -715,8 +711,6 @@ Kısacası nohutta azot, "az ve yalnızca başlangıçta" kuralıyla verilmelidi
 Nohut gübrelemenin asıl odağı fosfordur. Fosfor, kök gelişimi, nodül oluşumu, çiçeklenme ve bakla bağlama için gereklidir. Fosforu yetersiz topraklarda nohut zayıf kök geliştirir, nodüller azalır ve verim düşer. Fosfor toprakta yavaş hareket eden bir besin olduğu için ekimle birlikte, tohumun yakınına banda verilmesi en etkili yöntemdir.
 
 Organik bir fosfor kaynağı olarak toz guano, ekim öncesinde toprağa karıştırılabilir.
-
-[ürün:guanokalong-yarasa-gubresi-toz]
 
 Fosforun ve diğer besinlerin dengesini gübre etiketlerinden okumak için [NPK nedir, gübre etiketi](/npk-nedir-gubre-etiketi) yazımıza göz atabilirsiniz.
 
@@ -776,10 +770,10 @@ ozet: Yılbaşı yaklaşırken çiçekçiler kırmızı Atatürk çiçekleri, pe
 etiketler: yılbaşı bitkileri, Atatürk çiçeği, yılbaşı kaktüsü, kış çiçekleri, bitki hediyesi
 gorsel: p7-yilbasi
 gorsel_alt: Kırmızı yapraklı Atatürk çiçeği
-urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, genel-saksi-topragi-ozel-karisim, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, genel-saksi-topragi-ozel-karisim, hg-ataturk-cicegi-topragi
 kisaca: En sevilen yılbaşı bitkileri Atatürk çiçeği, yılbaşı kaktüsü, amarilis, sıklamen, kalanşo ve saksılı küçük çamlardır. Satın alırken sağlıklı, tomurcuklu ve soğuktan korunmuş bitkiler seçilmelidir. Bu bitkilerin çoğu sıcak ve kuru salon havasından hoşlanmaz; aydınlık, serin ve hava akımından uzak bir yer ve ölçülü sulama uzun ömürlerinin sırrıdır.
 @govde
-Yılbaşı bitkileri, kış aylarının en renkli ve en sıcak hediyelerinden biridir. Yılbaşı yaklaşırken çiçekçiler ve marketler kırmızı yapraklı Atatürk çiçekleri, pembe çiçekli yılbaşı kaktüsleri, kocaman çiçekli amarilisler, renk renk sıklamenler ve saksılı küçük çamlarla dolar. Bu bitkiler evi süsler, kış günlerine canlılık katar ve sevdiklerimize verilecek en anlamlı hediyelerden biri olur. Ancak çoğu zaman bayram geçtikten birkaç hafta sonra yapraklarını döker, solar ve çöpe gider. Oysa doğru seçim ve birkaç basit bakım kuralıyla bu bitkilerin pek çoğu aylarca, hatta yıllarca yaşayabilir. Bu yazıda en sevilen yılbaşı bitkilerini, satın alırken dikkat edilmesi gerekenleri ve bayram sonrası bakımlarını anlatıyoruz.
+Yılbaşı bitkileri, kış aylarının en renkli ve en sıcak hediyelerinden biridir. Yılbaşı yaklaşırken çiçekçiler ve marketler kırmızı yapraklı Atatürk çiçekleri, pembe çiçekli yılbaşı kaktüsleri, kocaman çiçekli amarilisler, renk renk sıklamenler ve saksılı küçük çamlarla dolar. Bu bitkiler evi süsler, kış günlerine canlılık katar ve sevdiklerimize verilecek en anlamlı hediyelerden biri olur. Ancak çoğu zaman bayram geçtikten birkaç hafta sonra yapraklarını döker, solar ve çöpe gider. Oysa doğru seçim ve birkaç basit bakım kuralıyla bu bitkilerin pek çoğu aylarca, hatta yıllarca yaşayabilir.
 
 ## Satın alırken dikkat edin
 
@@ -866,10 +860,10 @@ ozet: Salonun boş bir köşesini dolduran, tavana doğru uzanan büyük bir bit
 etiketler: büyük salon bitkileri, salon bitkileri, iç mekân tasarımı, büyük saksı, ev bitkileri
 gorsel: p7-buyuk-salon
 gorsel_alt: İç mekânda büyük saksılarda yetişen alacalı yapraklı ficus bitkileri
-urunler: cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre, salon-bitkilerine-ozel-toprak-karisimi
-kisaca: Büyük salon bitkileri arasında aydınlık köşeler için keman yapraklı ficus, cennet kuşu, monstera ve kentia palmiyesi; az ışıklı köşeler için kauçuk, paşa kılıcı, zamioculcas ve yuka öne çıkar. Büyük bitkiler ağır ve geniş tabanlı saksılar, kaliteli bir toprak, düzenli toz alma ve ölçülü sulama ister. Seçimde önce köşenin ışık durumu belirlenmelidir.
+urunler: serinova-villa-saksi, salon-bitkilerine-ozel-toprak-karisimi
+kisaca: Büyük salon bitkileri arasında aydınlık köşeler için keman yapraklı ficus, cennet kuşu, monstera ve kentia palmiyesi; az ışıklı köşeler için kauçuk, paşa kılıcı ve zamioculcas, orta ışık için yuka öne çıkar. Büyük bitkiler ağır, geniş tabanlı saksı, kaliteli toprak, toz alma ve ölçülü sulama ister. Seçimde önce köşenin ışık durumu belirlenmelidir.
 @govde
-Büyük salon bitkileri, bir evin içine canlı bir mimari öğe katmanın en etkili yoludur. Salonun boş bir köşesinde tavana doğru uzanan bir cennet kuşu, pencerenin yanında geniş yapraklarını açmış bir keman yapraklı ficus ya da koltuğun yanında zarif yapraklarıyla salınan bir kentia palmiyesi, tek başına mekânın havasını değiştirir. Büyük bir bitki, küçük saksıların dağınık görüntüsü yerine güçlü ve sakin bir odak noktası oluşturur. Ancak bu bitkiler aynı zamanda ciddi bir yatırımdır; doğru yere konmadıklarında birkaç ay içinde yaprak döküp sönükleşebilirler. Kış ayları, ışığın azaldığı ve büyük bitkilerin yerinin en dikkatli seçilmesi gereken dönemdir. Bu yazıda ışık koşullarına göre seçebileceğiniz büyük salon bitkilerini ve bakımlarını anlatıyoruz.
+Büyük salon bitkileri, bir evin içine canlı bir mimari öğe katmanın en etkili yoludur. Salonun boş bir köşesinde tavana doğru uzanan bir cennet kuşu, pencerenin yanında geniş yapraklarını açmış bir keman yapraklı ficus ya da koltuğun yanında zarif yapraklarıyla salınan bir kentia palmiyesi, tek başına mekânın havasını değiştirir. Büyük bir bitki, küçük saksıların dağınık görüntüsü yerine güçlü ve sakin bir odak noktası oluşturur. Ancak bu bitkiler aynı zamanda ciddi bir yatırımdır; doğru yere konmadıklarında birkaç ay içinde yaprak döküp sönükleşebilirler. Kış ayları, ışığın azaldığı ve büyük bitkilerin yerinin en dikkatli seçilmesi gereken dönemdir.
 
 ## Önce köşenin ışığını belirleyin
 
@@ -919,9 +913,9 @@ Büyük bitkiler için saksı, hem bitkinin sağlığı hem de güvenlik açıs�
 - **Boyut:** Saksıyı kök kütlesinden yalnızca bir boy büyük seçin. Çok büyük saksıdaki fazla toprak uzun süre ıslak kalır.
 - **Hareketlilik:** Tekerlekli bir altlık, temizlik ve mevsimlik yer değişikliklerinde işinizi kolaylaştırır.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre]
+[ürün:serinova-villa-saksi]
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre]
+[ürün:salon-bitkilerine-ozel-toprak-karisimi]
 
 ## Toprak
 

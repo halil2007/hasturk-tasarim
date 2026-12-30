@@ -9,7 +9,7 @@ seo_baslik: Kapı Önü ve Giriş Saksıları: Yıl Boyu Dayanıklı Bitkiler
 seo_aciklama: Kapı önü ve giriş saksıları için yıl boyu dayanıklı bitkiler, mevsimlik çiçek değişimi, rüzgâr ve dona uygun saksı, toprak ve sulama düzeni.
 ozet: Kapı önü ve giriş saksıları evin ilk izlenimidir ve bakımsız kalmaya, rüzgâra ve dona dayanmalıdır. Yıl boyu yeşil kalan çekirdek bitkileri, mevsimlik çiçek değişimini, saksı ve toprak seçimini, sulama düzenini ve güvenlik notlarını yazdık.
 etiketler: kapı önü saksıları, giriş saksısı, dayanıklı bitkiler, kışlık çiçekler, her dem yeşil bitkiler, saksı düzeni
-gorsel: bekliyor
+gorsel: kapi-onu-giris-saksilari
 gorsel_alt: Ev girişinde iki yana yerleştirilmiş ağır saksılarda her dem yeşil çalılar ve ön planda renkli kış çiçekleri
 urunler: hg-cicek-topragi, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Kapı önü ve giriş saksıları için yıl boyu yeşil kalan bir çekirdek bitki (şimşir, biberiye, bodur ardıç, süs çimi) seçin ve etrafını mevsimlik çiçekle değiştirin. Saksıyı ağır, geniş tabanlı ve delikli seçin; gölgeli girişte yaprağı süslü, güneşli girişte çiçekli bitki kullanın.
@@ -89,7 +89,7 @@ seo_baslik: Balkonda Ne Kadar Sebze Çıkar? Gerçekçi Verim
 seo_aciklama: Balkonda ne kadar sebze çıkar? Saksı başına domates, biber ve yeşillik verimini etkileyen ışık, saksı hacmi ve bakımı ile hasat kaydı yöntemini anlattık.
 ozet: Balkonda ne kadar sebze çıkar sorusunun tek bir sayısı yoktur; verim ışığa, saksı hacmine, çeşide ve bakıma bağlıdır. Kaba beklenti aralıklarını, verimi belirleyen etkenleri, hasat kaydı tutma yöntemini ve balkon ölçeğinde gerçekçi hedefleri yazdık.
 etiketler: balkonda sebze verimi, saksı verimi, balkon sebze bahçesi, domates verimi, hasat kaydı, gerçekçi beklenti
-gorsel: bekliyor
+gorsel: balkonda-ne-kadar-sebze
 gorsel_alt: Balkonda saksıda yetişen domates dalları ve yanında hasat edilmiş küçük bir sepet dolusu sebze
 urunler: solucan-gubreli-sebze-topragi, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Balkonda ne kadar sebze çıkar sorusunun kısa cevabı: yeşilliklerde birkaç haftada tekrar tekrar kesim, meyve veren sebzelerde sezon boyu saksı başına birkaç kilogram. Kaba aralıklar bile ışığa (en az 6 saat güneş), saksı hacmine (domates için 20–30 litre) ve düzenli bakıma bağlı; gerçek verimi ilk sezon kendi kaydınızla öğrenirsiniz.
@@ -175,7 +175,7 @@ seo_baslik: Cam Balkonda Bitki Yetiştirme: Isı, Işık, Havalandırma
 seo_aciklama: Cam balkonda bitki yetiştirme için ısı ve nem yönetimi, havalandırma, gölgelendirme, kış ve yaz bitkileri; sera etkisi, küf ve zararlı önlemleri.
 ozet: Cam balkon bitkiyi rüzgâr ve donun bir kısmından korur ama sera etkisiyle yazın ısıyı hapseder. Isı, ışık ve havalandırmayı dengelemenin yollarını, mevsime göre uygun bitkileri, nem, küf ve zararlı sorunlarını ve sulama düzenini yazdık.
 etiketler: cam balkon, balkonda bitki, sera etkisi, havalandırma, kışlık bahçe, gölgelendirme
-gorsel: bekliyor
+gorsel: cam-balkonda-bitki
 gorsel_alt: Cam balkonda pencerelere yakın sıralanmış saksılarda sebze fideleri ve yeşillikler, açık duran cam panel
 urunler: hg-fide-topragi, solucan-gubreli-sebze-topragi
 kisaca: Cam balkon bitkiyi dondan ve rüzgârdan korur, kışın yeşillik ve fide yetiştirmeye izin verir; ama yazın cam sera gibi ısınır ve havalandırma gerektirir. Cam panelleri açın, gölgelik kullanın, nemi ve havanın durağanlığını izleyin; küf ve beyaz sinek gibi sorunlar kapalı ortamda daha kolay çıkar.
@@ -261,7 +261,7 @@ seo_baslik: Bahçe Kulesinde Çiçek: Petunya, Surfinya ve Çilek
 seo_aciklama: Bahçe kulesinde çiçek yetiştirme: petunya, surfinya ve çilekle dikey renk, göze göre bitki seçimi, sulama, besleme ve ocakta tohum ekimi.
 ozet: Bahçe kulesinde çiçek yetiştirmek, küçük bir taban alanında dikey bir renk duvarı kurmak demektir. Hangi çiçeklerin göze uyduğunu, petunya ve surfinya bakımını, çilekle karışım düzenini, sulama ve besleme ritmini ve ocakta başlanacak hazırlığı yazdık.
 etiketler: bahçe kulesi, kulede çiçek, petunya, surfinya, çilek, dikey bahçe
-gorsel: bekliyor
+gorsel: bahce-kulesinde-cicek
 gorsel_alt: Güneşli balkonda dikey kulenin gözlerinden taşan pembe ve mor petunya çiçekleri ve çilek yaprakları
 urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, hg-cicek-topragi
 kisaca: Bahçe kulesinde çiçek için en uygun bitkiler sarkan ve sık çiçekli petunya, surfinya, hercai menekşe, sardunya ve alçak boylu çiçeklerdir; çilek yaprak ve meyve katar. Işığı bol bir yere koyun, kulenin üst kısmına güçlü kökleri, alt gözlere sarkanları yerleştirin; düzenli sulama ve ayda iki besleme gerekir. Tohumla başlamak için ocak ayı uygundur.
@@ -349,7 +349,7 @@ seo_baslik: Bahçe Yatağı Kurmanın Maliyeti: Yatak, Toprak, Fide
 seo_aciklama: Bahçe yatağı kurmanın maliyeti hangi kalemlerden oluşur? Yatak, toprak hacmi, fide ve sulama için hesap yöntemi ile tasarruf yolları; fiyat yok.
 ozet: Bahçe yatağı kurmanın maliyeti yatak, toprak, fide ve sulama kalemlerinden oluşur; en büyük ve en çok unutulan kalem topraktır. Yatak ölçüsüne göre toprak litresini hesaplama yöntemini, fide sayısını, tasarruf yollarını ve ilk yıl ile sonraki yılların farkını yazdık.
 etiketler: bahçe yatağı maliyeti, yükseltilmiş yatak, toprak hacmi, fide hesabı, bütçe, bahçe planı
-gorsel: bekliyor
+gorsel: bahce-yatagi-maliyeti
 gorsel_alt: Bahçe yatağının yanında dizili toprak çuvalları, fide tepsileri ve bir hesap defteri
 urunler: moduler-yukseltilmis-bahce-yatagi-217-litre, solucan-gubreli-sebze-topragi
 kisaca: Bahçe yatağı kurmanın maliyeti dört kalemdir: yatak, toprak, fide ve sulama. En büyük kalem topraktır ve hacmi uzunluk × genişlik × yükseklikten bulunur: 85×85×30 cm yatak yaklaşık 217 litre ister. Fiyatlar değiştiği için kalemleri kendi fiyatlarınızla çarpın.

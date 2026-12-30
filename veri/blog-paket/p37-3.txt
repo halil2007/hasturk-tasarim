@@ -9,7 +9,7 @@ seo_baslik: Min-Maks Termometre ile Gece Sıcaklığını Ölçmek
 seo_aciklama: Min-maks termometre bahçede gece en düşük sıcaklığı kaydeder. Nereye asılır, nasıl okunur, hava tahminiyle farkı nasıl çıkar? Kayıt tablosu ve adımlarla.
 ozet: Hava durumu uygulaması şehir merkezini söyler, fideleriniz ise sizin köşenizdeki gerçek soğuğu yaşar. Gece en düşük ve gündüz en yüksek değeri hatırlayan termometrenin nereye asılacağını ve kayıtla nasıl kullanılacağını anlattık.
 etiketler: min-maks termometre, gece sıcaklığı, don, balkon, bahçe ölçümü, fide
-gorsel: bekliyor
+gorsel: p37-min-maks-termometre
 gorsel_alt: Balkon korkuluğunda sabah çiyi taşıyan fide saksıları ve asılı küçük termometre
 urunler: tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, bahce-kulesi-tekerlek-seti-7-adet
 kisaca: Min-maks termometre, en düşük ve en yüksek sıcaklığı hafızasında tutan basit bir ölçerdir; sabah bakıp sıfırlarsınız. Bitki yüksekliğinde, güneşten ve duvardan uzak asılır. Birkaç hafta kayıt tutunca hava tahmininin köşenizde kaç derece şaştığını görür, fideleri içeri alma kararını ölçüme dayandırırsınız.
@@ -82,9 +82,9 @@ Sebzelerin soğuk toleransı birbirinden çok farklıdır. Aşağıdaki sınırl
 |---|---|---|
 | 10 °C ve üstü | Domates, biber, patlıcan, fasulye için rahat | Dışarıda bırakın |
 | 5-10 °C | Sıcak sevenlerde büyüme yavaşlar | Fideleri duvar dibine çekin, örtü atın |
-| 0-5 °C | Don riski yok ama zorlanma var | Hassas fideleri içeri alın |
+| 0-5 °C | Açık ve sakin gecede yüzeyde hafif don olabilir | Hassas fideleri içeri alın |
 | 0 °C ve altı | Sıcak seven fideler zarar görür | İçeri alın ya da örtü ve tünel kullanın |
-| -3 °C ve altı | Marul, ıspanak gibi serin bitkiler de yanar | Örtü şart |
+| -3 °C ve altı | Marul gibi serin bitkiler de zarar görebilir | Örtü şart |
 
 Soğuğa dayanıklı marul, ıspanak, bezelye ve turp hafif donu atlatır. Fide sertleştirme rehberinde anlattığımız gibi, dışarıya alıştırılmış fide aynı soğuğa daha iyi dayanır; ayrıntı için [fide sertleştirme](/fide-sertlestirme) yazısına bakın. Donu yemiş bitkiyi atmadan önce [don zararı belirtileri](/don-zarari-belirtileri) yazısında kurtarma ölçütlerini bulabilirsiniz. Bölgenizin son don zamanını tahmin etmek için ise [son don tarihi](/son-don-tarihi-nedir-bolgeniz-icin-nasil-bulunur) yazısı faydalı.
 

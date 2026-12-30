@@ -146,7 +146,7 @@ Depo hacmi büyüdükçe pompa dolu haldeyken ağırlaşır. 16 litrelik bir pom
 
 Yılda birkaç kez kısa süreli kullanacaksanız manuel bir pompa yeterli olur. Sık ve uzun süreli kullanımda ise akülü bir pompa zaman ve emek tasarrufu sağlar.
 
-[ürün:uzman-lityum-akulu-ilaclama-pompasi-8-lt,ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi,uzman-16-lt-manuel-ilaclama-pompasi-k-103]
+[ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi,ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi,uzman-16-lt-manuel-ilaclama-pompasi-k-103]
 
 ## Seçerken dikkat edilecek özellikler
 
@@ -154,13 +154,13 @@ Yılda birkaç kez kısa süreli kullanacaksanız manuel bir pompa yeterli olur.
 - **Lans (püskürtme çubuğu) uzunluğu:** Ağaçların üst dallarına ulaşmak için uzun ya da uzatılabilir lans tercih edin.
 - **Sırt askıları:** Geniş ve dolgulu askılar uzun kullanımda omuzları rahatlatır.
 - **Akü kapasitesi ve şarj süresi:** Bir şarjla kaç saat çalıştığını ve şarj süresini kontrol edin.
-- **Yedek parça ve garanti:** Conta, nozul gibi yedek parçaların bulunabilirliği önemlidir. Mağazamızdaki ilaçlama pompaları 24 ay garantilidir.
+- **Yedek parça ve garanti:** Conta, nozul gibi yedek parçaların bulunabilirliği önemlidir. Garanti süresini ve kapsamını satın almadan önce ürün sayfasından ve garanti belgesinden kontrol edin.
 
 > İpucu: Bitki besini ya da yaprak gübresi için kullandığınız pompayı, zirai ilaç için kullandığınız pompadan ayırmak en güvenli yoldur. Tek pompa kullanıyorsanız her kullanımdan sonra mutlaka iyice temizleyin.
 
 ## Güvenli kullanım
 
-Pompayla ne uygularsanız uygulayın, ürünün etiketindeki kullanım talimatlarına ve koruyucu ekipman önerilerine uyun. Rüzgârlı havalarda ve güneşin tepede olduğu saatlerde püskürtme yapmayın; sabah erken ya da akşamüstü en uygun zamanlardır. Çocukları ve evcil hayvanları uygulama alanından uzak tutun.
+Pompayla ne uygularsanız uygulayın, ürünün etiketindeki kullanım talimatlarına ve koruyucu ekipman önerilerine uyun. Rüzgârlı havalarda ve güneşin tepede olduğu saatlerde püskürtme yapmayın; sabah erken ya da akşamüstü en uygun zamanlardır. Çocukları ve evcil hayvanları uygulama alanından uzak tutun. Püskürtmeden önce sorunun ne olduğunu belirlemek de güvenliğin parçasıdır; ev bitkilerinde sık görülen zararlıların belirtileri için [salon bitkilerinde zararlılar](/salon-bitkilerinde-zararlilar) yazısına bakabilirsiniz.
 
 ## Pompanın ömrünü uzatmak
 
@@ -179,7 +179,7 @@ S: Balkon için hangi pompa uygun?
 C: Balkon ve saksı bitkileri için 1-2 litrelik el tipi basınçlı püskürtücüler pratik ve yeterlidir.
 
 S: İlaçlama pompalarının garantisi var mı?
-C: Mağazamızdaki ilaçlama pompaları 24 ay garantilidir.`,
+C: Garanti süresi markaya ve modele göre değişir. Satın almadan önce ürün sayfasındaki bilgiye ve garanti belgesine bakın; conta ve nozul gibi yedek parçaların bulunup bulunmadığını da sorun.`,
   },
   {
     slug: 'ilaclama-pompasi-temizligi-ve-bakimi',
@@ -246,7 +246,7 @@ Sızıntı yapan bir pompayı kullanmayın. Sızıntılar genellikle aşınmış
 
 Akülü ve manuel pompaların farklarını [ilaçlama pompası seçimi](/ilaclama-pompasi-secimi-akulu-mu-manuel-mi) yazımızda karşılaştırdık.
 
-[ürün:uzman-lityum-akulu-ilaclama-pompasi-5-lt,delta-16-lt-manuel-ilaclama-pompasi-k-203]
+[ürün:uzman-lityum-akulu-ilaclama-pompasi-5-lt,uzman-16-lt-manuel-ilaclama-pompasi-k-103]
 
 ## Kış öncesi saklama
 
@@ -436,7 +436,7 @@ Saksı değişimi 1-2 yılda bir, kökler saksının yüzeyine ve dibine çıkma
 
 İlkbahardan sonbahara kadar 3-4 haftada bir, çiçekli bitkiler için uygun bir sıvı besini etiketteki oranın yarısıyla verin. Kışın besine ara verin ya da ayda bire indirin. Fazla gübre yaprak uçlarında yanığa ve tuz birikimine neden olabilir.
 
-[ürün:florist-cicekli-bitkiler-sivi-konsantre-bitki-besini,tarm-petal-power-cicekli-bitki-besini-sprey-500-ml]
+[ürün:florist-cicekli-bitkiler-sivi-konsantre-bitki-besini]
 
 ## Antoryumu yeniden çiçek açtırmak
 

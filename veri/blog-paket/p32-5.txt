@@ -9,7 +9,7 @@ seo_baslik: Yatak İçin Kaç Metreküp Toprak Gerekir? Hacim Hesabı
 seo_aciklama: Yatak için kaç metreküp toprak gerekir? En × boy × yükseklik formülü, litre-metreküp çevirisi, birden çok yatak için toplam ve oturma payı örnekleriyle.
 ozet: Yatak için gereken toprak, en, boy ve derinliğin çarpımıdır; sonucu metreküp ya da litre olarak yazarsınız. Birden çok yatak, oturma payı ve dolgu katmanı için örnek hesaplar ve ürün ölçüleriyle çapraz kontrol tablosu verdik.
 etiketler: yatak toprağı, metreküp hesabı, toprak hacmi, yükseltilmiş yatak, toprak miktarı, litre
-gorsel: bekliyor
+gorsel: p32-yatak-toprak
 gorsel_alt: Yatak çerçevesinin içine kürekle dökülen kahverengi bahçe toprağı ve yanında şerit metre
 urunler: moduler-yukseltilmis-bahce-yatagi-545-litre, moduler-yukseltilmis-bahce-yatagi-363-litre, solucan-gubreli-sebze-topragi, hg-bol-verimli-sebze-topragi
 kisaca: Yatak için gereken toprak hacmi en × boy × yükseklik (metre cinsinden) ile bulunur; sonuç metreküptür ve 1 m³ = 1000 litredir. 110 × 60 cm tabanlı, 30 cm derinliğinde bir yatak 0,198 m³, yani yaklaşık 198 litre toprak ister. Oturma ve üst boşluk için sonucu yüzde 10–15 artırın.
@@ -73,7 +73,7 @@ Hazır torbalar litreyle satılır; dökme toprak ise genellikle metreküp ya da
 
 Yatağı yalnızca bahçe toprağıyla doldurmak çoğu zaman en iyisi değildir; hafif bir karışım sebzeye iyi gelir. Karışımın bileşenlerini hacimle bölüştürürseniz hesap kolaylaşır. Örneğin 1,05 m³'lük bir plan için %60 toprak, %30 olgun kompost, %10 havalandırıcı malzeme (perlit ya da kokopit) alırsanız 0,63 m³ toprak, 0,315 m³ kompost, 0,105 m³ havalandırıcı gerekir. Oranlar bitkiye ve topraktaki kil-kum dengesine göre değişir; karışım ayrıntıları için [bahçe yatağı toprağı](/bahce-yatagi-topragi) yazısına bakın.
 
-Derin yataklarda (50 cm ve üzeri) alt katmana kalın dal ya da odun parçası koymak, toprak hacmini azaltır ve zamanla ayrışarak besin kaynağı olur. Bu uygulamanın kuramı [hügelkultur](/yukseltilmis-bahce-yatagi-kurulumu) benzeri düzenlerde de görülür; yatak kurulumu için [yükseltilmiş bahçe yatağı kurulumu](/yukseltilmis-bahce-yatagi-kurulumu) yazısı adım adım anlatıyor.
+Derin yataklarda (50 cm ve üzeri) alt katmana kalın dal ya da odun parçası koymak, toprak hacmini azaltır ve zamanla ayrışarak besin kaynağı olur. Bu uygulamanın mantığı [hügelkultur yöntemi](/hugelkultur-nedir-odun-dolgulu-yatak-yontemi) gibi odun dolgulu düzenlerde de görülür; yatak kurulumu için [yükseltilmiş bahçe yatağı kurulumu](/yukseltilmis-bahce-yatagi-kurulumu) yazısı adım adım anlatıyor.
 
 ## Hesabı etkileyen üç ayrıntı
 
@@ -113,7 +113,7 @@ seo_baslik: Filodendron Bakımı: Tırmanıcı ve Kendiliğinden Tür
 seo_aciklama: Filodendron bakımı tür farkına göre değişir. Tırmanıcı türlere destek, kendiliğinden (self-heading) türlere geniş saksı gerekir; ışık, sulama ve nem ayarı.
 ozet: Filodendron bakımında önce türün tırmanıcı mı, kendiliğinden (dik büyüyen) mi olduğuna bakılır. İkisinin destek, saksı, ışık ve budama farklarını, ortak sulama ve nem kurallarını ve sararma, uzama gibi sorunları anlattık.
 etiketler: filodendron, tırmanıcı filodendron, kendiliğinden filodendron, salon bitkisi, destek çubuğu, yaprak sararması
-gorsel: bekliyor
+gorsel: p32-filodendron
 gorsel_alt: Yosunlu destek çubuğuna tırmanan kalp yapraklı filodendron ve yanında büyük yapraklı dik filodendron
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, hg-monstera-deve-tabani-topragi
 kisaca: Filodendron bakımı, türün büyüme alışkanlığına göre ikiye ayrılır: tırmanıcı türler (kalp yapraklı filodendron gibi) destek çubuğu ya da asılı saksı ister; kendiliğinden türler (hibrit, self-heading) dik büyür ve geniş, ağır saksı ister. İkisi de parlak dolaylı ışık sever, üst toprak kuruyunca sulanır.
@@ -222,9 +222,9 @@ seo_baslik: Terakota, Plastik ve Seramik Saksı: Hangisi Uygun?
 seo_aciklama: Terakota, plastik ve seramik saksı karşılaştırması: su kaybı, ağırlık, ömür ve drenaj farkı. Sukulent, orkide, domates ve fesleğen için hangi saksı?
 ozet: Terakota gözenekli olduğu için çabuk kurur, plastik ve sırlı seramik suyu uzun tutar. Bitkinin su ihtiyacına, bakıcının alışkanlığına ve yere göre saksı malzemesi seçimini; üç malzemenin ağırlık, ömür ve drenaj farklarını tabloyla anlattık.
 etiketler: terakota saksı, plastik saksı, seramik saksı, saksı seçimi, drenaj, sukulent saksısı
-gorsel: bekliyor
+gorsel: p32-saksi-turu
 gorsel_alt: Yan yana duran kiremit rengi terakota, beyaz sırlı seramik ve siyah plastik saksılar
-urunler: yuvarlak-vakum-saksi-13-x-10-5-cm, kaktus-ve-sukulent-topragi, hg-cicek-topragi
+urunler: serinova-klasik-saksi, kaktus-ve-sukulent-topragi, hg-cicek-topragi
 kisaca: Terakota gözenekli olduğu için suyu çabuk bırakır; fazla sulayanlara ve sukulentlere uygundur. Plastik ve sırlı seramik saksı suyu uzun tutar, sulamayı unutanlara, domates ve fesleğen gibi su seven bitkilere uygundur. Hangi malzemeyi seçerseniz seçin, dibinde drenaj deliği olması, malzemeden daha önemlidir.
 @govde
 Saksı sadece bitkinin durduğu bir kap değildir; toprağın ne kadar hızlı kuruyacağını belirleyen bir parçadır. Terakota, plastik ve seramik saksı aynı toprakla aynı bitkiye farklı sulama ihtiyacı yaratır. Aynı fesleğen, terakotada günde iki kez, plastikte günde bir sulama isteyebilir. Aşağıda üç malzemeyi su kaybı, ağırlık, ömür ve bitki uyumu açısından karşılaştırdık. Boyut, drenaj ve toprak seçimi gibi genel konular için [doğru saksı seçimi](/saksi-secimi-rehberi) yazısı daha geniş bir çerçeve çiziyor.
@@ -263,7 +263,7 @@ Saksı malzemesini bitkinin su ihtiyacına göre seçin:
 
 University of Illinois'un kap bahçeleri rehberi, kendi eğilimlerinize göre seçmeyi öneriyor: fazla sulama alışkanlığı olanlara terakota, sulamayı sık unutanlara ise plastik ya da sırlı seramik uygun.
 
-[ürün:yuvarlak-vakum-saksi-13-x-10-5-cm,kaktus-ve-sukulent-topragi]
+[ürün:serinova-klasik-saksi,kaktus-ve-sukulent-topragi]
 
 ## Drenaj deliği: malzemeden önemli
 
@@ -320,9 +320,9 @@ seo_baslik: Tohum Paketi Nasıl Okunur? Derinlik, Süre, Işık
 seo_aciklama: Tohum paketi nasıl okunur? Ekim derinliği, çimlenme süresi, hasada gün, aralık, ışık ihtiyacı, çimlenme oranı ve paketleme tarihi anlamları.
 ozet: Tohum paketinin arkası, minik bir ekim rehberidir. Ekim derinliği, çimlenme süresi, hasada kalan gün, aralık, ışık ve çimlenme oranı bilgilerinin ne anlama geldiğini, bölgenize göre nasıl uyarlayacağınızı ve paketsiz tohumda ne yapacağınızı anlattık.
 etiketler: tohum paketi, ekim derinliği, çimlenme süresi, paket etiketi, çimlenme oranı, ekim zamanı
-gorsel: bekliyor
+gorsel: p32-tohum-avuc
 gorsel_alt: Arka yüzü açık, ekim bilgileri yazılı tohum paketi ve avuçta birkaç sebze tohumu
-urunler: arzuman-nantes-havuc-tohumu-10-gr, altinvadi-roka-tohumu-toros-iri-yaprak, hg-fide-topragi
+urunler: arzuman-nantes-havuc-tohumu-10-gr, altinvadi-roka-tohumu-toros-iri-yaprak, hg-fide-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Tohum paketini okurken beş bilgiye bakın: ekim derinliği, çimlenme süresi, bitkiler arası aralık, ışık ihtiyacı ve hasada kalan gün. Paketteki çimlenme oranı ideal koşullardaki beklentidir; paketleme tarihi tohumun tazeliğini gösterir. Ekim zamanını paketteki iklime değil, kendi bölgenizin son don tarihine göre ayarlayın.
 @govde
 Paketin ön yüzü fotoğraf ve ad taşır; asıl bilgi arka yüzdedir. Küçük puntolu satırlar çoğu zaman okunmadan geçilir, ama yanlış derinlikte ekilen tohum çıkmaz, yanlış zamanda ekilen tohum donar. Tohum paketi nasıl okunur sorusunun cevabı sekiz satırdır: derinlik, süre, aralık, ışık, ekim zamanı, hasada gün, oran ve tarih. Aşağıda her birinin ne dediğini ve nasıl uyarlanacağını anlatıyoruz. Genel derinlik tablosu için [tohum ekim derinliği tablosu](/tohum-ekim-derinligi-tablosu) yazısı var; burada paketin kendisiyle ilgileniyoruz.
@@ -409,7 +409,7 @@ seo_baslik: Dönüme Kaç Kilo Gübre? Saf Besin Hesabı Nasıl Yapılır?
 seo_aciklama: Dönüme kaç kilo gübre atılır? Toprak analizinden gelen saf besin ihtiyacını torba oranına çeviren formül, 20-20-20, üre ve DAP için örnek hesaplar.
 ozet: Dönüme kaç kilo gübre atılacağı, toprak analizinin verdiği saf besin ihtiyacını gübre torbasındaki yüzdeye bölerek bulunur. Formülü, 20-20-20, üre ve DAP için örnek hesapları ve P2O5, K2O dönüşümünü anlattık.
 etiketler: dönüme kaç kilo gübre, saf besin, gübre hesabı, dekar, 20-20-20, toprak analizi
-gorsel: bekliyor
+gorsel: p32-gubre-hesap
 gorsel_alt: Tarla kenarında açık duran gübre çuvalları ve etiket üzerinde yazan besin yüzdeleri
 urunler: 1-ton-solucan-gubresi-fiyati, kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Dönüme kaç kilo gübre atılacağı iki adımda bulunur: önce toprak analizinden dönüm başına gereken saf besini (azot, P2O5, K2O) öğrenin, sonra bunu 100'e bölüp gübre torbasındaki yüzdeyle bölün. Örneğin dönüme 5 kg saf azot gerekiyorsa yüzde 20 azotlu gübrede 5 × (100 ÷ 20) = 25 kg gerekir.

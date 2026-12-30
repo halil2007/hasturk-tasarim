@@ -9,7 +9,7 @@ seo_baslik: Torfsuz Saksı Toprağı: Kokopit, Kompost ve Kabuk
 seo_aciklama: Torfsuz saksı toprağı torfun yerine kokopit, olgun kompost, ağaç kabuğu ve perlit kullanır. Her malzemenin işi, sulama ve besleme farkı ve hazırlık adımları.
 ozet: Torf yerine ne kullanılır, torfsuz karışım nasıl sulanır ve nasıl beslenir? Kokopit, kabuk, kompost ve perlitin işlerini, her birinin zayıf yanını, üniversite örneğiyle bir sebze karışımını ve hazır torfsuz toprak alırken etikette neye bakacağınızı anlattık.
 etiketler: torfsuz toprak, kokopit, kompost, ağaç kabuğu, perlit, saksı toprağı
-gorsel: bekliyor
+gorsel: p35-torfsuz-saksi-topragi
 gorsel_alt: Açık renkli kokopit lifleri, perlit taneleri ve koyu kompost ayrı yığınlar halinde bir tezgâhta
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti, hasturk-kati-solucan-gubresi
 kisaca: Torfsuz saksı toprağı, torf yerine kokopit, olgun kompost, ağaç kabuğu ve perlit ya da pomza gibi malzemeleri karıştırır. Kokopit su ve hava tutar ama besin tutmaz; kabuk hızlı kurur; kompost besin yüklüdür ama kök yakabilir. Bu yüzden torfsuz karışım biraz daha sık kontrol edilir, daha düzenli ve seyreltik beslenir.

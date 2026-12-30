@@ -117,7 +117,7 @@ seo_baslik: Yavaş Salınımlı Gübre: Çubuk ve Granül Ne Kadar Sürer?
 seo_aciklama: Yavaş salınımlı gübre ne kadar sürer? Kaplı granül, çubuk ve organik seçeneklerin süresi, sıcaklığın etkisi, saksı ve bahçede uygulama ve yenileme zamanı.
 ozet: Yavaş salınımlı gübre besini haftalara ya da aylara yayar, ama süresi ambalajdaki rakamdan çok sıcaklığa bağlıdır. Kaplı granül, çubuk ve organik seçenekleri, saksı ile bahçede kullanımı anlattık.
 etiketler: yavaş salınımlı gübre, kaplı gübre, gübre çubuğu, granül gübre, saksı gübresi, solucan gübresi
-gorsel: bekliyor
+gorsel: p34-yavas-gubre
 gorsel_alt: Saksı toprağına yerleştirilmiş küçük gübre çubukları ve yüzeye serpilmiş yuvarlak granüller
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, leonardit-organik-toprak-duzenleyici, organik-toprak
 kisaca: Yavaş salınımlı gübre besini ambalajda yazan süre boyunca, haftalardan birkaç aya kadar, kademeli olarak verir. Süreyi sıcaklık belirler: ısındıkça salınım hızlanır, yani güneşli balkon saksısında etiket süresi kısalabilir. Etiketi okuyun, dozu aşmayın ve süre bitince yenileyin.

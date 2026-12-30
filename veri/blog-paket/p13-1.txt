@@ -11,7 +11,7 @@ ozet: Kış ortasında bahçeyi kırmızı ve turuncu meyvelerle süsleyen ateş
 etiketler: ateş dikeni, pyracantha, çit bitkileri, kış bahçesi, kuş dostu bahçe
 gorsel: p13-ates-dikeni
 gorsel_alt: Yeşil yaprakların arasında salkımlar halinde parlak turuncu ve kırmızı meyveler taşıyan ateş dikeni dalları
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, hg-cicek-topragi
+urunler: hasturk-kati-solucan-gubresi, hg-cicek-topragi
 kisaca: Ateş dikeni (Pyracantha), ilkbaharda beyaz çiçek salkımları açan, sonbahardan kış sonuna kadar kırmızı, turuncu ya da sarı meyveler taşıyan, dikenli ve yaprak dökmeyen bir çalıdır. Güneşli ya da yarı gölge, iyi süzülen her toprakta yetişir; kurağa ve soğuğa dayanıklıdır. Çit, duvar kaplama ya da tek bitki olarak kullanılır; çiçeklenmeden sonra budanır.
 @govde
 Ateş dikeni, kış bahçesinin en canlı renklerinden birini sunan, az bakım isteyen ve çok yönlü bir çalıdır. Yapraklarını dökmeyen koyu yeşil dalları, ilkbaharda küçük beyaz çiçek salkımlarıyla kaplanır. Sonbaharda bu çiçeklerin yerini, kış boyunca dallarda kalan parlak kırmızı, turuncu ya da sarı meyveler alır. Gri kış günlerinde böyle bir çit, bahçeye adeta ışık saçar. Dikenli yapısı sayesinde güvenli bir sınır çiti oluşturur, meyveleri ise kışın besin bulmakta zorlanan kuşlar için değerli bir kaynaktır. Bu yazıda bitkinin özelliklerini, dikimini, budamasını ve bakımını anlatıyoruz.
@@ -95,7 +95,7 @@ Pyracantha genellikle sağlıklı bir bitkidir, ancak bazı sorunlar görülebil
 - **Kara leke ve pas:** Nemli ve havasız koşullarda yaprak ve meyvelerde lekeler görülebilir. Dayanıklı çeşitler seçmek ve bitkinin içini havadar tutmak riski azaltır.
 - **Yaprak bitleri:** Genç sürgünlerde koloniler oluşturabilir.
 
-Hastalık ve zararlı sorunlarında ilaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+Hastalık ve zararlı sorunlarında ilaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Çelikle çoğaltma
 
@@ -292,7 +292,7 @@ ozet: Kışın salon bitkilerinin yaprak dökmesi çok yaygın bir sorundur. Baz
 etiketler: salon bitkileri, yaprak dökümü, kışın bitki bakımı, benjamin, kalorifer
 gorsel: p13-yaprak-dokumu
 gorsel_alt: Parlak yeşil yaprakları ve küçük meyveleriyle benjamin (ficus) dalları
-urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-benjamin-saksi-topragi, tarm-evergreen-pro-salon-bitkisi-besini-500-ml
+urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-benjamin-saksi-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Kışın yaprak döken salon bitkisi çoğu zaman azalan ışığa, kapı ve pencereden gelen soğuk hava akımına, kaloriferin kuruttuğu havaya, fazla sulamaya ya da yer değişikliğine tepki veriyordur. Alttaki birkaç yaprağın sararıp dökülmesi doğal olabilir. Bitkiyi aydınlık, hava akımı almayan bir yere almak ve sulamayı azaltmak dökümü durdurur.
 @govde
 Kışın yaprak döken salon bitkisi, kaloriferli evlerde yaşayan hemen her bitki sahibinin tanıdığı bir manzaradır. Sonbaharda sağlıklı görünen bitki, aralık ve ocak aylarında birden yapraklarını dökmeye başlar. Benjamin dallarını çıplak bırakır, kauçuk alt yapraklarını sarartır, salon sarmaşığı seyrekleşir. Bu durum bazen bitkinin kış koşullarına verdiği doğal bir tepkidir, bazen de bakımla düzeltilebilecek bir sorunun işaretidir. Bu yazıda kışın yaprak dökümünün nedenlerini ve bitkinizi korumak için yapabileceklerinizi anlatıyoruz.
@@ -366,7 +366,7 @@ Kışın yaprak dökümüne en yatkın salon bitkileri arasında benjamin, kroto
 
 Kışın yaprak döken salon bitkisi, koşullar düzeltildiğinde ve ilkbaharda ışık arttığında genellikle hızla toparlanır. Yeni sürgünler çıkmaya başladığında düzenli beslemeye geçebilirsiniz. Bu dönemde salon bitkilerine uygun dengeli bir besin, yeni yaprakların sağlıklı gelişmesini destekler.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 Çıplak kalmış dalları hemen kesmeyin; ilkbaharda bu dallardaki gözlerden yeni yapraklar çıkabilir. Dalı hafifçe kazıyarak altının yeşil olup olmadığına bakabilirsiniz; yeşilse dal canlıdır.
 
@@ -820,7 +820,7 @@ ozet: Dışarıda kar yağarken pencere önünde açan bir sümbül, kışın en
 etiketler: soğanlı çiçekler, sümbül, nergis, kış çiçekleri, saksı çiçekleri
 gorsel: p13-sogan-zorlama
 gorsel_alt: Bahçede açmış mavi mor salkım çiçekli misk soğanları
-urunler: hg-cicek-topragi, kalin-tarim-perliti, raco-cicek-ve-bitki-sogani-ekme-aleti
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, kalin-tarim-perliti, raco-bahce-el-kuregi
 kisaca: Soğan zorlama, sümbül, nergis, lale ve çiğdem gibi soğanlı çiçeklerin, doğadaki kışı taklit eden bir soğuklama döneminden sonra ılık bir ortama alınarak normalden erken çiçek açtırılmasıdır. Çoğu soğan birkaç hafta serin ve karanlık bir ortamda bekletilir; kökler ve filizler gelişince aydınlık bir odaya alınır. Kokulu nergisler soğuklama gerektirmez.
 @govde
 Soğan zorlama, kış ortasında evinize bahar getirmenin en keyifli yollarından biridir. Sümbülün yoğun kokusu, nergisin zarif çiçekleri ya da renkli bir lale saksısı, gri kış günlerinde pencere önünü aydınlatır. Bu çiçekler doğada ilkbaharda açar; çünkü soğanlar kış boyunca toprakta soğuğu yaşar ve bu soğuk dönem onlara çiçek açma sinyalini verir. Soğan zorlama yöntemi, bu kışı yapay olarak taklit ederek çiçeklerin evde, istediğiniz zamanda açmasını sağlar. Bu yazıda hangi soğanların zorlanabileceğini, soğuklama sürecini ve adım adım uygulamayı anlatıyoruz.
@@ -847,7 +847,7 @@ Zorlama için iri, sağlam ve hastalıksız soğanlar seçin. Bazı soğanlar "z
 
 Drenaj delikli, soğanların boyuna göre yeterince derin bir saksı seçin. İyi süzülen bir saksı toprağı kullanın; drenajı artırmak için toprağa bir miktar perlit ekleyebilirsiniz. Soğanlar sürekli ıslak toprakta çürür.
 
-[ürün:hg-cicek-topragi,kalin-tarim-perliti]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi,kalin-tarim-perliti]
 
 ### 2. Soğanları dikin
 
@@ -882,9 +882,9 @@ Nergisler de çakıl taşları ve su dolu bir kapta zorlanabilir. Soğanları ç
 
 Zorlanmış soğanlar çiçeklendikten sonra genellikle zayıflar. Çiçekler solduğunda sapları kesin, ama yaprakları kendiliğinden sararıp kuruyana kadar bırakın ve hafifçe sulamaya devam edin; yapraklar soğanı bir sonraki yıl için besler. İlkbaharda soğanları bahçeye dikebilirsiniz. Ancak zorlanmış soğanların bahçede yeniden çiçek açması bir iki yıl sürebilir; özellikle laleler genellikle aynı gücü göstermez. Suda zorlanmış sümbüller ise çoğu zaman çok zayıfladığından kompost yığınına atılır.
 
-Bahçeye soğan dikimiyle ilgili ayrıntılar için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza bakabilirsiniz. Bahçede çok sayıda soğan dikecekseniz, bir soğan ekme aleti işinizi oldukça kolaylaştırır.
+Bahçeye soğan dikimiyle ilgili ayrıntılar için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza bakabilirsiniz. Bahçede çok sayıda soğan dikecekseniz, küçük bir el küreği çukurları aynı derinlikte açmanızı kolaylaştırır.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:raco-bahce-el-kuregi]
 
 ## Sık yapılan hatalar
 

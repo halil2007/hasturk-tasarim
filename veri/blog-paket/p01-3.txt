@@ -246,7 +246,7 @@ gorsel_alt: Mildiyö nedeniyle sararmış ve lekelenmiş salatalık yaprakları
 urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, hg-bol-verimli-sebze-topragi
 kisaca: En sık görülen salatalık hastalıkları külleme, mildiyö, köşeli yaprak lekesi, fusarium solgunluğu ve virüs hastalıklarıdır. Acı meyve, eğri meyve ve meyve dökümü ise sulama ve beslenme kaynaklıdır. Dayanıklı çeşit, geniş aralık, sabah saatlerinde dipten sulama ve hastalıklı yaprakların temizlenmesi en etkili önlemlerdir.
 @govde
-Salatalık hastalıkları, özellikle yaz sonu ve sonbahar başında bahçe ve seralarda hızla yayılır. Salatalık geniş yaprakları ve hızlı büyümesiyle bol ürün verir, ama aynı yapraklar nemli havada mantar hastalıklarına davetiye çıkarır. Bir hafta içinde yeşil ve sağlıklı görünen bir sıra, beyaz tozlu ya da sarı köşeli lekelerle kaplanabilir. Bu yazıda salatalıkta en sık görülen hastalıkları ve bakım kaynaklı sorunları belirtileriyle tanıtıyor, önleme yollarını anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerektiğinde etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Salatalık hastalıkları, özellikle yaz sonu ve sonbahar başında bahçe ve seralarda hızla yayılır. Salatalık geniş yaprakları ve hızlı büyümesiyle bol ürün verir, ama aynı yapraklar nemli havada mantar hastalıklarına davetiye çıkarır. Bir hafta içinde yeşil ve sağlıklı görünen bir sıra, beyaz tozlu ya da sarı köşeli lekelerle kaplanabilir. Bu yazıda salatalıkta en sık görülen hastalıkları ve bakım kaynaklı sorunları belirtileriyle tanıtıyor, önleme yollarını anlatıyoruz. Bu yazıda ilaç dozu yer almıyor; ruhsatlı ürün gerektiğinde il/ilçe tarım müdürlüğüne ya da bir ziraat mühendisine danışın, etiketteki talimata ve bekleme süresine uyun.
 
 ## Külleme
 
@@ -701,7 +701,7 @@ ozet: Marul serin havayı seven bir sebzedir ve doğru çeşitle kış boyunca b
 etiketler: marul, kışlık sebze, yeşillik, sonbahar ekimi, balkonda sebze
 gorsel: p1-kislik-marul
 gorsel_alt: Bahçede yetişmiş baş oluşturan marul
-urunler: dev-kivircik-marul-fidesi-12-adet, yedikule-marul-fidesi-12-adet, altinvadi-marul-tohumu-yedikule-10-gr, solucan-gubreli-sebze-topragi
+urunler: dev-kivircik-marul-fidesi-12-adet, altinvadi-marul-tohumu-yedikule-10-gr, solucan-gubreli-sebze-topragi, yonca-sabit-bahce-kulesi-6-kat-24-gozlu
 kisaca: Kışlık marul yetiştirme için Yedikule ve kıvırcık gibi soğuğa dayanıklı çeşitler seçilir. Fideler eylül sonu ile kasım arasında, sıra üzeri 25–30 cm aralıkla dikilir. Marul -3 / -4 °C'ye kadar dayanır; daha sert soğuklarda tülbent, tünel ya da soğuk çerçeveyle korunur. Kışın sulama azaltılır, sabah saatlerinde yapılır.
 @govde
 Kışlık marul yetiştirme, kış boyunca sofraya bahçeden taze yeşillik getirmenin en kolay yollarından biridir. Marul serin havayı sever; yazın sıcakta hızla tohuma kaçar ve acılaşırken sonbahar ve kışın tatlı, gevrek yapraklar verir. Ülkemizin kıyı bölgelerinde açıkta, iç bölgelerde ise basit bir koruma altında kış boyunca marul yetiştirmek mümkündür. Bu yazıda çeşit seçiminden hasada kadar kışlık marul yetiştirmeyi anlatıyoruz.
@@ -789,7 +789,7 @@ Kışlık marulun en büyük avantajlarından biri, küçük partiler hâlinde e
 
 ## Balkonda kışlık marul
 
-Balkon çiçeklikleri ve 15–20 cm derinliğindeki saksılar kışlık marul için yeterlidir. Güney ya da batıya bakan balkonlar kışın daha fazla güneş aldığı için idealdir. Kıvırcık ve yaprak marulları sık ekip genç yaprak olarak hasat etmek, küçük alanda en verimli yöntemdir. Balkonda kışın yetiştirilebilecek diğer sebzeler için [balkonda kışlık sebze yetiştirme](/balkonda-kislik-sebze-yetistirme) yazımıza bakabilirsiniz.
+Balkon çiçeklikleri ve 15–20 cm derinliğindeki saksılar kışlık marul için yeterlidir. Güney ya da batıya bakan balkonlar kışın daha fazla güneş aldığı için idealdir. Kıvırcık ve yaprak marulları sık ekip genç yaprak olarak hasat etmek, küçük alanda en verimli yöntemdir. Balkonda kışın yetiştirilebilecek diğer sebzeler için [balkonda kışlık sebze yetiştirme](/balkonda-kislik-sebze-yetistirme) yazımıza bakabilirsiniz. Yer darsa marul dikey bir kulede de yetişir; hangi katta neyin iyi gittiğini [bahçe kulesinde kış sebzeleri](/bahce-kulesi-kisin) yazımızda bulabilirsiniz.
 
 Kışlık marul yetiştirme, az emek ve az yerle kış boyunca taze salata demektir. Her 3–4 haftada bir küçük bir parti fide dikmek, kesintisiz hasat için en pratik yoldur.
 @sss
@@ -1033,7 +1033,7 @@ etiketler: sonbahar çiçekleri, kış çiçekleri, balkon çiçekleri, hercai m
 gorsel: p1-sonbahar-cicek
 gorsel_alt: Toprakta açmış açık sarı çuha çiçekleri
 urunler: hg-cicek-topragi, arzuman-sebboy-cicegi-tohumu-100-adet
-kisaca: Sonbaharda dikilecek çiçekler arasında hercai menekşe, çuha çiçeği, şebboy, süs lahanası, sıklamen, papatya fideleri ve lale, nergis, sümbül gibi soğanlılar öne çıkar. Fideler ve soğanlar ekim-kasım aylarında, toprak donmadan dikilir. Gelincik, gazanya ve aynısefa gibi bazı çiçeklerin tohumu da sonbaharda ekilebilir.
+kisaca: Sonbaharda dikilecek çiçekler arasında hercai menekşe, çuha çiçeği, şebboy, süs lahanası, sıklamen, papatya fideleri ve lale, nergis, sümbül gibi soğanlılar öne çıkar. Fideler ve soğanlar ekim-kasım aylarında, toprak donmadan dikilir. Gelincik, peygamber çiçeği ve aynısefa gibi bazı çiçeklerin tohumu da sonbaharda ekilebilir.
 @govde
 Sonbaharda dikilecek çiçekler, çoğu kişinin aklına gelmeyen ama bahçe ve balkonda en çok fark yaratan seçeneklerdir. Yaz çiçekleri ilk soğuklarla birlikte solarken bazı türler tam da bu serin havayı bekler. Bir kısmı kış boyunca açar ve gri günlerde balkona renk getirir; bir kısmı ise kışı toprakta kök salarak geçirir ve ilkbaharın ilk günlerinde çiçeklenir. Bu yazıda sonbaharda dikilebilecek en güvenilir çiçekleri, dikim zamanlarını ve bakım önerilerini topladık.
 

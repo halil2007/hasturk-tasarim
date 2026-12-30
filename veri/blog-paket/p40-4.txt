@@ -123,7 +123,7 @@ seo_baslik: Açelya Çiçek Sonrası Budama: Doğru Zaman ve Kesim
 seo_aciklama: Açelya çiçek sonrası budama çiçekler solar solmaz yapılmalı; temmuz başından sonraki kesim gelecek yılın tomurcuğunu alır. Zamanı ve adımları öğrenin.
 ozet: Açelya çiçeği bitti, dallar uzamış; kesmeli mi, bekleyeyim mi? Gelecek yılın tomurcuklarının yazın oluştuğunu, hangi tarihe kadar budanabileceğini, ağır gençleştirme kesiminin bedelini ve adım adım kesimi üniversite yayım kaynaklarıyla anlattık.
 etiketler: açelya, budama, çiçek sonrası, tomurcuk, asit seven bitkiler, bahçe çalısı
-gorsel: bekliyor
+gorsel: acelya-cicek-sonrasi-budama
 gorsel_alt: Çiçekleri solmuş açelya dalında budama makasıyla yapılan temiz kesim
 urunler: budama-makasi, ortanca-bogurtlen-acelya-topragi
 kisaca: Açelya çiçek sonrası budama, çiçekler solar solmaz yapılmalıdır. Gelecek yılın tomurcukları yaz başında oluşur; temmuz başından sonra kesmek çiçeği alır. Yalnızca uzayan uçları ve ölü dalları hafifçe kesin. Ağır gençleştirme için kış sonunu bekleyin.
@@ -242,7 +242,7 @@ seo_baslik: Su Seven Ev Bitkileri: Hangileri Sık Sulamaya Dayanır?
 seo_aciklama: Su seven ev bitkileri barış çiçeği, şemsiye bitkisi, eğrelti ve kalatya gibi nemli toprağı sever. Sık sulamaya dayananı ve çürüyeni tabloda ayırın.
 ozet: Her hafta sulamayı unutmayan biri için doğru bitki hangisi? Su seven ev bitkilerini, sık sulamayı kaldıramayanlardan ayırdık; toprak, saksı ve drenaj ayarlarını, aşırı sulama ile susuzluğu ayırt etmeyi tabloyla anlattık.
 etiketler: su seven bitkiler, ev bitkileri, barış çiçeği, eğrelti, sulama, nemli toprak
-gorsel: bekliyor
+gorsel: su-seven-ev-bitkileri
 gorsel_alt: Pencere önünde nemli topraklı saksılarda yeşil barış çiçeği ve eğrelti
 urunler: baris-cicegi-spathiphyllum-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Barış çiçeği, şemsiye bitkisi (Cyperus), eğrelti, kalatya ve maranta gibi türler sürekli nemli toprağı sever. Sukulent, yuka, paşa kılıcı ve ZZ bitkisi sık sulamada çürür. Su sevenler de suda durmaz; delikli saksı ve havadar toprak şarttır.
@@ -369,7 +369,7 @@ seo_baslik: Balık Gübresi Nedir? Koku, Kullanım ve Etkisi
 seo_aciklama: Balık gübresi balık atıklarından elde edilen sıvı organik gübredir. Azot ağırlıklıdır, kokar ve seyreltilerek kullanılır. Kimlere uygun olduğunu öğrenin.
 ozet: Balık gübresi sıvı, organik ve çok kokulu bir besin kaynağıdır. Nasıl yapıldığını, hangi bitkilere uygun olduğunu, kökten ya da yapraktan nasıl verildiğini, kokunun nasıl yönetileceğini ve solucan gübresiyle farkını kaynaklarla anlattık.
 etiketler: balık gübresi, sıvı organik gübre, balık emülsiyonu, azot, organik besin, bahçe gübresi
-gorsel: bekliyor
+gorsel: balik-gubresi
 gorsel_alt: Bahçede sulama kabına seyreltilmiş koyu renkli sıvı organik gübre katılırken
 urunler: biosas-home-genel-kullanim-sivi-bitki-besini-500-ml, hasturk-sivi-solucan-gubresi
 kisaca: Balık gübresi, balık ve balık atıklarının işlenmesiyle elde edilen sıvı organik gübredir. Azot ağırlıklıdır, hızlı etki eder ve kokar. Konsantre olduğu için etiketteki oranda seyreltilir; fazlası yaprağı yakar. Kokuyu azaltmak için kokusuz formüller seçilir, uygulama sonrası toprak malçlanır.

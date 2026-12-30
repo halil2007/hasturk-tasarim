@@ -9,7 +9,7 @@ seo_baslik: Fesleğen Hastalıkları: Sararma, Gri Tüylenme, Solgunluk
 seo_aciklama: Fesleğen hastalıkları nasıl ayırt edilir? Damar arası sararma, yaprak altında gri tüylenme, gri küf ve solgunluğun nedenleri ve evde yapılacaklar.
 ozet: Fesleğenin damar aralarındaki sararma çoğu zaman gübre eksikliği sanılır ama mildiyö olabilir. Yaprağın altındaki gri tüylenmeyi, gri küfü, solgunluğu ve yaprak lekelerini belirti, neden ve çözüm sırasıyla anlattık; dayanıklı çeşit, havalandırma ve sulama alışkanlığına da değindik.
 etiketler: fesleğen hastalıkları, fesleğen mildiyösü, gri küf, fusarium solgunluğu, fesleğen sararması, mutfak otu
-gorsel: bekliyor
+gorsel: p36-feslegen-hastaliklari
 gorsel_alt: Saksıdaki fesleğen yapraklarında damarlar arasında sarı lekeler ve yaprağın alt yüzeyinde gri tüylenme
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Fesleğen hastalıkları arasında en sık görüleni mildiyödür: damarlarla sınırlı sarı alanlar önce gübre eksikliği sanılır, sonra yaprağın altında gri-mor tüylenme belirir. Gri küf, solgunluk ve yaprak lekeleri de görülür. Hasta bitkiyi ayırın, üstten ve geceleyin sulamayı bırakın, bitkileri aralıklı dikin.

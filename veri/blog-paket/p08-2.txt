@@ -11,7 +11,7 @@ ozet: Ağaç dallarında kışa kadar asılı kalan buruşmuş, kahverengi meyve
 etiketler: monilya hastalığı, kahverengi çürüklük, mumya meyve, sert çekirdekli meyveler, kış budaması
 gorsel: p8-monilya
 gorsel_alt: Halka şeklinde küf kabarcıklarıyla kaplanmış, kahverengi çürüklüğe yakalanmış bir meyve
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Monilya hastalığı, sert çekirdekli meyvelerde ve elmada çiçek ve sürgün kurumasına, meyvelerde ise kahverengi çürüklüğe yol açan bir mantar hastalığıdır. Çürüyen meyveler dalda mumyalaşarak kışı geçirir. Mumya meyvelerin toplanması ve hastalıklı dalların kış budamasında kesilmesi en etkili önlemdir.
 @govde
 Kış ortasında yapraklarını dökmüş bir kiraz, erik ya da kayısı ağacına baktığınızda, dallarda asılı kalmış, buruşmuş ve kararmış meyveler görebilirsiniz. Pek çok bahçe sahibi bunları önemsiz kalıntılar olarak görür; oysa bu küçük "mumyalar", monilya hastalığının kışı geçirdiği evlerdir. Monilya hastalığı, ilkbaharda çiçekleri ve genç sürgünleri kurutan, yazın ise olgunlaşan meyveleri birkaç gün içinde çürüten, meyve bahçelerinin en yaygın sorunlarından biridir. Bu yazıda hastalığın belirtilerini, yaşam döngüsünü ve özellikle kış aylarında alınabilecek önlemleri anlatıyoruz.
@@ -48,8 +48,6 @@ Kış ayları, monilya ile mücadelede en etkili ve en az emek isteyen dönemdir
 2. **Hastalıklı dalları kesin:** İlkbaharda kurumuş, üzerinde kuru çiçek ve yaprak kalmış dalları, sağlıklı dokunun 10-15 santimetre altından kesin.
 3. **Artıkları uzaklaştırın:** Toplanan meyve ve dalları bahçede bırakmayın, kompost yığınına atmayın; bahçeden uzaklaştırın ya da toprağa derince gömün.
 4. **Aletleri temizleyin:** Hastalıklı dalları kestikten sonra makasın ağzını silin.
-
-[ürün:budama-makasi]
 
 Kış budamasının zamanı ve tekniği için [kış budaması](/kis-budamasi) yazımıza göz atabilirsiniz.
 
@@ -611,7 +609,7 @@ ozet: Çilek genellikle fide ya da kol bitkilerinden üretilir; ancak tohumdan y
 etiketler: tohumdan çilek yetiştirme, çilek tohumu, yaban çileği, çilek fidesi, balkonda çilek
 gorsel: p8-tohumdan-cilek
 gorsel_alt: Toprakta çiçek açmış küçük bir yaban çileği bitkisi
-urunler: arzuman-cilek-tohumu-100-adet, hg-cilek-topragi, 45-goz-yuvarlak-fide-viyolu
+urunler: arzuman-cilek-tohumu-100-adet, hg-cilek-topragi, 45-goz-yuvarlak-fide-viyolu, yonca-sabit-bahce-kulesi-6-kat-24-gozlu
 kisaca: Tohumdan çilek yetiştirme için tohumlar ocak-şubatta, birkaç haftalık soğuklamanın ardından toprağın yüzeyine örtülmeden ekilir. Tohumlar ışıkta, 18-22 derecede ve sürekli nemli ortamda 2-6 haftada düzensiz çimlenir. Üç dört gerçek yaprak çıkınca şaşırtılır; yaban çilekleri ilk yıl meyve verir.
 @govde
 Çilek denince akla genellikle fideler ve bitkinin uzattığı kollardan çıkan yavru bitkiler gelir. Gerçekten de bahçelerdeki çileklerin büyük çoğunluğu bu yollarla çoğaltılır. Ancak tohumdan çilek yetiştirme de mümkündür ve sabırlı bahçeciler için çok keyifli bir deneyimdir. Özellikle küçük meyveli, aromatik ve kol vermeyen yaban çilekleri, tohumdan kolayca yetiştirilebilir ve saksılarda bütün yaz boyunca ürün verir. Kış ayları, bu yolculuğa başlamak için en uygun zamandır. Bu yazıda tohumdan çilek yetiştirmenin adımlarını, soğuklamadan şaşırtmaya kadar anlatıyoruz.
@@ -810,7 +808,7 @@ ozet: Çıplak bir duvarı, sıradan bir çiti ya da boş bir pergoleyi birkaç 
 etiketler: sarmaşık bitkiler, tırmanıcı bitkiler, sarmaşık gül, duvar bitkileri, pergole
 gorsel: p8-sarmasik
 gorsel_alt: Tuğla duvarda kafese tırmanan pembe sarmaşık gül
-urunler: genel-saksi-topragi-ozel-karisim, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: genel-saksi-topragi-ozel-karisim, hasturk-kati-solucan-gubresi
 kisaca: Sarmaşık bitkiler, tırmanma biçimlerine göre kendiliğinden tutunanlar (duvar sarmaşığı, amerikan sarmaşığı), dolananlar (glisin, yasemin, hanımeli) ve desteğe bağlanması gerekenler (sarmaşık gül, begonvil) olarak ayrılır. Doğru tür seçimi için duvar yönü, iklim ve desteğin dayanımı dikkate alınmalıdır. Dikim için sonbahar ve ilkbahar en uygun dönemlerdir.
 @govde
 Bir bahçede sarmaşık bitkiler, adeta bir mimar gibi çalışır. Çıplak bir duvarı yeşil bir halıya, sıradan bir çiti çiçekli bir perdeye, boş bir pergoleyi yaz günlerinde serin bir gölgeliğe dönüştürür. Üstelik bunu yaparken zeminde çok az yer kaplar; bu yüzden küçük bahçeler ve balkonlar için de idealdir. Ancak her sarmaşık her duvara ya da her desteğe uygun değildir. Bazıları duvara kendiliğinden tutunurken, bazıları bir desteğe sarılarak, bazıları ise ancak bağlanarak yükselir. Bu yazıda sarmaşık bitkileri tırmanma biçimlerine göre tanıtıyor, bahçe ve balkon için en uygun türleri ve dikim inceliklerini anlatıyoruz.

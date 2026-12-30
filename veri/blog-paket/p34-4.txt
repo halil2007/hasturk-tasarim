@@ -9,7 +9,7 @@ seo_baslik: Sukulent Aranjmanı Nasıl Yapılır? Birlikte Yetiştirme
 seo_aciklama: Sukulent aranjmanı için hangi bitkiler aynı kapta yetişir? Uyumlu türler, süzek karışım, drenaj deliği, dikim sırası ve ilk sulama kuralları.
 ozet: Güzel bir sukulent aranjmanı, bitkileri yan yana dizmekten önce aynı suya ve aynı ışığa ihtiyaç duyan türleri seçmektir. Uyumlu bitki tablosunu, karışımı, dikim adımlarını ve bakım düzenini anlattık.
 etiketler: sukulent aranjmanı, sukulent saksı, tek kapta sukulent, sukulent dikimi, süzek toprak, hediye bitki
-gorsel: bekliyor
+gorsel: p34-sukulent-aranjman
 gorsel_alt: Geniş, sığ bir seramik kapta yan yana dikilmiş rozet, etli yapraklı ve sarkan sukulentler
 urunler: kaktus-ve-sukulent-topragi, kaktus-sukulent-3lu-dikim-bakim-seti, tarim-perliti, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Sukulent aranjmanı yapmak için aynı ışığı ve benzer sulamayı isteyen, hız bakımından birbirine yakın türleri seçin; drenaj delikli bir kaba süzek kaktüs ve sukulent karışımı doldurun, bitkileri sıkı ama kök bozmadan dikin ve ilk sulamayı bir hafta bekletin. Sonra toprak tamamen kuruyunca sulayın.
@@ -110,7 +110,7 @@ seo_baslik: Portakal Gübreleme: Narenciye Bahçesi Mevsimlik Plan
 seo_aciklama: Portakal gübreleme programı: azotun bölünerek verilmesi, fosfor ve potasyumun toprak analizine bağlanması, genç ve yetişkin ağaç farkı, nisan-ağustos takvimi.
 ozet: Portakalda azot tek seferde değil, ilkbahardan yaz başına bölünerek verilir; fosfor ve potasyum ise toprak analizine göre. Ağaç yaşına göre farkı, mevsimlik takvimi ve en sık yapılan hataları anlattık.
 etiketler: portakal gübreleme, narenciye gübresi, turunçgil, azot bölme, toprak analizi, mevsimlik program
-gorsel: bekliyor
+gorsel: p34-portakal-cicek
 gorsel_alt: Nisan ayında çiçeklenmiş portakal ağaçlarının sıralandığı, taç altı toprağı belirgin bir narenciye bahçesi
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit, organik-toprak
 kisaca: Portakal gübrelemede azotu tek seferde değil, kış sonundan yaz başına kadar bölerek verin; fosfor ve potasyumu toprak analizine göre ekleyin. Yaz sonunda azotu kesin, çünkü geç sürgün soğuğa ve zararlıya açıktır. Genç ağaçlara az ama sık, yetişkin ağaca ise yıllık dozu üç dört parçaya bölerek uygulayın.
@@ -121,7 +121,7 @@ Portakal gübreleme programı, tek bir "bahar gübresi"nden ibaret değildir. Po
 
 Üç ilke programı belirler. Birincisi azotun bölünmesidir. Arizona Üniversitesi, portakal, mandalina ve greyfurtta yıllık azotu üçe bölüp ocak-şubat, mart-nisan ve mayıs-haziranda vermeyi öneriyor ([Arizona Extension, narenciye gübrelemesi](https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1671-2015.pdf)). California'nın IPM programı da ilk azotu çiçek öncesi ocak-şubatta, ikincisini mayısta ve gerekirse üçüncüsünü haziranda vermeyi, sezon sonu beslemesinden kaçınmayı söylüyor ([UC IPM, narenciye gübreleme](https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/CULTURAL/citfertilization.html)). Texas A&M ise iki uygulamalı seçenekte üçte ikisini şubatta, kalanını mayısta veriyor ([Texas A&M, narenciye](https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/citrus/)).
 
-İkincisi fosfor ve potasyumun analize bağlanmasıdır. Adana'daki Biyolojik Mücadele Araştırma Enstitüsü'nün nisan ayı turunçgil takviminde potasyumlu gübrelemenin toprak analizi sonucuna dayandırılması gerektiği vurgulanıyor ([Adana, nisan ayı turunçgil tarım takvimi](https://adana.tarimorman.gov.tr/Belgeler/Turunçgillerde%20Bahçe%20Bakımı/NİSAN%20Ayı%20Turunçgil%20Tarım%20Takvimi.pdf)). Aynı kaynak, fosforun ve potasyumun toprağa gömülmesini, azotun ise toprağa karıştırılmasını öneriyor. Üçüncüsü, bahçenin yaşıdır: genç ağaç az ve sık, yetişkin ağaç daha büyük ama bölünmüş dozlar alır.
+İkincisi fosfor ve potasyumun analize bağlanmasıdır. Adana İl Tarım ve Orman Müdürlüğü'nün nisan ayı turunçgil tarım takviminde potasyumlu gübrelemenin toprak analizi sonucuna dayandırılması gerektiği vurgulanıyor ([Adana, nisan ayı turunçgil tarım takvimi](https://adana.tarimorman.gov.tr/Belgeler/Turunçgillerde%20Bahçe%20Bakımı/NİSAN%20Ayı%20Turunçgil%20Tarım%20Takvimi.pdf)). Aynı kaynak, fosforun ve potasyumun toprağa gömülmesini, azotun ise toprağa karıştırılmasını öneriyor. Üçüncüsü, bahçenin yaşıdır: genç ağaç az ve sık, yetişkin ağaç daha büyük ama bölünmüş dozlar alır.
 
 | Ağaç | Besleme biçimi | Not |
 |---|---|---|

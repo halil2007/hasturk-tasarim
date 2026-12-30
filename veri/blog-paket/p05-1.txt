@@ -14,7 +14,7 @@ gorsel_alt: Yapraklarında mor kenarlı lekeler bulunan çilek bitkisi
 urunler: albion-cilek-fidesi-6-adet, albion-cilek-fidesi-ciceli-12-adet, albion-cilek-fidesi-ciceli-30-adet, hg-cilek-topragi, florist-mantar-onleyici-bitki-spreyi-250-ml, cilek-yetistirme-seti
 kisaca: En sık görülen çilek hastalıkları kurşuni küf, yaprak lekesi, külleme, kök ve kök boğazı çürüklüğü ile solgunluktur. Çoğu fazla nem, sık dikim, havasız ortam ve su tutan topraktan kaynaklanır. Süzek toprak, seyrek dikim, dipten sulama, meyvenin toprağa değmemesi ve hastalıklı yaprakların toplanması en etkili önlemlerdir.
 @govde
-Çilek hastalıkları, hem bahçede hem de balkonda çilek yetiştirenlerin en sık karşılaştığı sorunların başında gelir. Bir gün yapraklarda küçük mor noktalar belirir, bir başka gün olgunlaşmak üzere olan meyvelerin üzerini gri bir küf kaplar ya da dün sağlıklı görünen bir bitki birden solar. Bu belirtilerin her biri farklı bir etkenden kaynaklanır; ama hemen hepsinin ortak bir noktası vardır: fazla nem, havasız ortam ve yorgun toprak. Kasım ayı, sonbaharda dikilen fidelerin köklendiği ve eski bitkilerin kışa girdiği bir dönemdir; yani gelecek yılın hasadını korumak için en doğru zaman şimdi. Bu yazıda en yaygın hastalıkları tek tek tanıtıyor ve çoğunu ilaca gerek kalmadan önlemenin yollarını anlatıyoruz.
+Çilek hastalıkları, hem bahçede hem de balkonda çilek yetiştirenlerin en sık karşılaştığı sorunların başında gelir. Bir gün yapraklarda küçük mor noktalar belirir, bir başka gün olgunlaşmak üzere olan meyvelerin üzerini gri bir küf kaplar ya da dün sağlıklı görünen bir bitki birden solar. Bu belirtilerin her biri farklı bir etkenden kaynaklanır; ama hemen hepsinin ortak bir noktası vardır: fazla nem, havasız ortam ve yorgun toprak. Kasım ayı, sonbaharda dikilen fidelerin köklendiği ve eski bitkilerin kışa girdiği bir dönemdir; yani gelecek yılın hasadını korumak için en doğru zaman şimdi.
 
 ## En sık görülen çilek hastalıkları
 
@@ -99,10 +99,10 @@ ozet: Ağaçların yapraklarını döktüğü kış ayları, toprağı gelecek s
 etiketler: kış gübrelemesi, meyve ağacı gübreleme, ahır gübresi, solucan gübresi, organik gübre
 gorsel: p5-kis-gubre
 gorsel_alt: Dibi organik malçla örtülmüş genç meyve ağacı ve sebzeler
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
-kisaca: Kış gübrelemesi, ağaçların dinlenmede olduğu aralık–şubat döneminde, toprak donmuş ve çok ıslak değilken yapılır. Amaç bitkiyi hemen beslemek değil, toprağı ilkbahara hazırlamaktır. Bu dönemde yanmış ahır gübresi, kompost ve solucan gübresi gibi yavaş çözünen organik gübreler taç izdüşümüne serilip toprağa hafifçe karıştırılır.
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit
+kisaca: Kış gübrelemesi, ağaçların dinlenmede olduğu aralık–şubat döneminde, toprak donmuş ya da aşırı ıslak değilken yapılır. Amaç bitkiyi hemen beslemek değil, toprağı ilkbahara hazırlamaktır. Bu dönemde yanmış ahır gübresi, kompost ve solucan gübresi gibi yavaş çözünen organik gübreler taç izdüşümüne serilip toprağa hafifçe karıştırılır.
 @govde
-Kış gübrelemesi, bahçede en çok ihmal edilen ama en çok karşılığını veren işlerden biridir. Ağaçlar yapraklarını döküp dinlenmeye çekildiğinde çoğumuz bahçeyi de unuturuz. Oysa toprağın altında hayat durmaz: kökler ılık günlerde çalışmaya devam eder, toprak canlıları organik maddeyi ayrıştırır ve ilkbaharda bitkinin kullanacağı besinler bu sessiz aylarda hazırlanır. Bu yüzden kış, ağaçlara hemen etki edecek bir gübre vermek için değil, toprağı gelecek sezona hazırlamak için en uygun zamandır. Bu yazıda kış aylarında meyve ağaçlarına, bağa ve bahçeye ne zaman, hangi gübrelerin ve nasıl verileceğini anlatıyoruz.
+Kış gübrelemesi, bahçede en çok ihmal edilen ama en çok karşılığını veren işlerden biridir. Ağaçlar yapraklarını döküp dinlenmeye çekildiğinde çoğumuz bahçeyi de unuturuz. Oysa toprağın altında hayat durmaz: kökler ılık günlerde çalışmaya devam eder, toprak canlıları organik maddeyi ayrıştırır ve ilkbaharda bitkinin kullanacağı besinler bu sessiz aylarda hazırlanır. Bu yüzden kış, ağaçlara hemen etki edecek bir gübre vermek için değil, toprağı gelecek sezona hazırlamak için en uygun zamandır.
 
 ## Kış gübrelemesinin amacı nedir?
 
@@ -191,10 +191,10 @@ ozet: Yasemin, kokusuyla evleri ve bahçeleri dolduran en sevilen çiçeklerdend
 etiketler: yasemin bakımı, salon yasemini, kış yasemini, kokulu çiçekler, sarılıcı bitkiler
 gorsel: p5-yasemin
 gorsel_alt: Pembe tomurcukları ve beyaz çiçekleriyle salon yasemini
-urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: hg-yasemin-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, serinova-villa-saksi
 kisaca: Yasemin bakımı türüne göre değişir. Salon yasemini parlak ışık ister ve tomurcuk bağlaması için kışın 10–15 °C'lik serin bir dinlenmeye ihtiyaç duyar. Kış yasemini bahçede ocak–mart arasında sarı çiçek açar. Hepsi süzek, organik maddece zengin toprak, düzenli ama ölçülü sulama ve çiçeklenmeden hemen sonra budama ister.
 @govde
-Yasemin bakımı, ilk bakışta zor gibi görünse de birkaç temel kuralı öğrendikten sonra oldukça keyifli bir uğraştır. Yaz akşamlarında bahçe kapılarını süsleyen beyaz çiçekler, kış sonunda salonu baştan başa kokuyla dolduran pembe tomurcuklar ve ocak ayının soğuğunda açan sarı çiçekler aynı ailenin farklı üyeleridir. Yaseminin en çok merak edilen sorusu ise neden çiçek açmadığıdır; bu sorunun cevabı çoğu zaman yanlış yer ve kışın fazla sıcak tutulan bir odadır. Bu yazıda hangi yaseminin nerede yetiştiğini, ışık, su ve toprak isteklerini, kış dinlenmesini ve budamayı anlatıyoruz.
+Yasemin bakımı, ilk bakışta zor gibi görünse de birkaç temel kuralı öğrendikten sonra oldukça keyifli bir uğraştır. Yaz akşamlarında bahçe kapılarını süsleyen beyaz çiçekler, kış sonunda salonu baştan başa kokuyla dolduran pembe tomurcuklar ve ocak ayının soğuğunda açan sarı çiçekler aynı ailenin farklı üyeleridir. Yaseminin en çok merak edilen sorusu ise neden çiçek açmadığıdır; bu sorunun cevabı çoğu zaman yanlış yer ve kışın fazla sıcak tutulan bir odadır.
 
 ## Hangi yasemin, nerede yetişir?
 
@@ -219,11 +219,11 @@ Bahçede yetiştirilen yaz ve kış yaseminleri için güneşli ya da yarı göl
 
 Yasemin, organik maddece zengin, nemi tutan ama suyu bekletmeyen süzek bir toprak ister. Saksıda yetiştirirken kaliteli bir çiçek toprağına bir miktar perlit eklemek drenajı iyileştirir. Saksının altında mutlaka drenaj deliği olmalıdır.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-yasemin-topragi]
 
 Salon yasemini hızlı büyüyen bir sarılıcıdır; iki üç yılda bir, ilkbaharda çiçeklenme bittikten sonra bir boy büyük saksıya alınması gerekir. Saksı değiştirme zamanı ve yöntemi için [saksı değiştirme rehberi](/saksi-degistirme-rehberi) yazımız yol gösterir.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre]
+[ürün:serinova-villa-saksi]
 
 ## Yasemin bakımında sulama ve nem
 
@@ -285,9 +285,9 @@ etiketler: brüksel lahanası, kışlık sebze, lahana yetiştirme, kış bahçe
 gorsel: p5-bruksel
 gorsel_alt: Kışın tarlada yetişen Brüksel lahanası bitkileri
 urunler: bruksel-lahanasi-fidesi-6-adet, solucan-gubreli-sebze-topragi, hasturk-kati-solucan-gubresi, moduler-yukseltilmis-bahce-yatagi-281-litre
-kisaca: Brüksel lahanası, uzun bir yetişme süresi isteyen soğuk sever bir lahanagildir. Tohumları mart–mayıs arasında ekilir, fideleri mayıs–haziranda 60 cm arayla dikilir. Organik maddece zengin, sıkı toprakta iyi gelişir. Hasat ekimden itibaren alttaki lahanalardan başlar; hafif donlardan sonra lahanalar daha tatlı olur.
+kisaca: Brüksel lahanası, uzun bir yetişme süresi isteyen soğuk sever bir lahanagildir. Tohumları mart–mayıs arasında ekilir, fideleri mayıs–haziranda 60 cm arayla dikilir. Organik maddece zengin, sıkı toprakta iyi gelişir. Hasat ekim sonundan itibaren alttaki lahanalardan başlar; hafif donlardan sonra lahanalar daha tatlı olur.
 @govde
-Brüksel lahanası, bahçede yetiştirilen sebzelerin belki de en sabırlısıdır. Tohumdan hasada kadar altı yedi ay süren yolculuğunun sonunda, kalın bir gövde boyunca yaprak koltuklarına dizilmiş, ceviz büyüklüğünde onlarca minik lahana verir. En güzel yanı ise hasadın, bahçenin büyük bölümünün boşaldığı kasım ile şubat arasına denk gelmesidir. Üstelik soğuk, bu sebzenin düşmanı değil dostudur: hafif donlardan sonra lahanaların tadı belirgin şekilde tatlanır. Bu yazıda ekim zamanından toprak hazırlığına, bakımdan hasada kadar Brüksel lahanası yetiştirmenin bütün aşamalarını anlatıyoruz. Bahçesinde şu an bitkileri olanlar için de hasat ve kış bakımı bölümleri yol gösterecek.
+Brüksel lahanası, bahçede yetiştirilen sebzelerin belki de en sabırlısıdır. Tohumdan hasada kadar altı yedi ay süren yolculuğunun sonunda, kalın bir gövde boyunca yaprak koltuklarına dizilmiş, ceviz büyüklüğünde onlarca minik lahana verir. En güzel yanı ise hasadın, bahçenin büyük bölümünün boşaldığı kasım ile şubat arasına denk gelmesidir. Üstelik soğuk, bu sebzenin düşmanı değil dostudur: hafif donlardan sonra lahanaların tadı belirgin şekilde tatlanır. Bahçesinde şu an bitkileri olanlar için de hasat ve kış bakımı bölümleri yol gösterecek.
 
 ## Brüksel lahanasını tanıyalım
 
@@ -379,7 +379,7 @@ gorsel_alt: Kalın gövdeli ve etli yapraklı yeşim bitkisi
 urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, kaktus-sukulent-3lu-dikim-bakim-seti
 kisaca: Yeşim bitkisi (Crassula ovata), bol ışık seven, gövdesinde ve yapraklarında su depolayan bir sukulenttir. Toprağı tamamen kuruduğunda sulanır, kışın sulama iyice azaltılır. Kaktüs ve sukulent toprağı gibi süzek bir karışım ve drenaj delikli saksı ister. Kışın serin ve aydınlık bir yerde tutulursa çiçek açabilir.
 @govde
-Yeşim bitkisi, kalın ve ağaç gibi dallanan gövdesi, parlak yeşil ve dolgun yapraklarıyla salonların en uzun ömürlü sakinlerinden biridir. Doğru bakıldığında onlarca yıl yaşayabilir, kuşaktan kuşağa aktarılan bir aile bitkisi hâline gelebilir. Az su istemesi ve dayanıklılığı sayesinde yeni başlayanlar için de idealdir. Yine de en sık yapılan hata, ona diğer salon bitkileri gibi davranıp sık sulamaktır. Kış ayları, bu bitkinin bakımında en dikkat edilmesi gereken dönemdir; çünkü hem sulama ihtiyacı en aza iner hem de doğru koşullar sağlandığında bu dönemde çiçek açar. Bu yazıda ışıktan sulamaya, topraktan çoğaltmaya kadar bakımın bütün inceliklerini anlatıyoruz.
+Yeşim bitkisi, kalın ve ağaç gibi dallanan gövdesi, parlak yeşil ve dolgun yapraklarıyla salonların en uzun ömürlü sakinlerinden biridir. Doğru bakıldığında onlarca yıl yaşayabilir, kuşaktan kuşağa aktarılan bir aile bitkisi hâline gelebilir. Az su istemesi ve dayanıklılığı sayesinde yeni başlayanlar için de idealdir. Yine de en sık yapılan hata, ona diğer salon bitkileri gibi davranıp sık sulamaktır. Kış ayları, bu bitkinin bakımında en dikkat edilmesi gereken dönemdir; çünkü hem sulama ihtiyacı en aza iner hem de doğru koşullar sağlandığında bu dönemde çiçek açar.
 
 ## Yeşim bitkisini tanıyalım
 
@@ -465,7 +465,7 @@ gorsel_alt: Drenaj deliklerinin üzerine ağ yerleştirilmiş saksılar
 urunler: tarim-perliti, kalin-tarim-perliti, genel-saksi-topragi-ozel-karisim
 kisaca: Saksı dibine serilen çakıl, kırık saksı parçası ya da kil topundan oluşan drenaj tabakası, sanıldığının aksine suyun aşağı inmesini kolaylaştırmaz. Su, ince topraktan iri parçacıklara kolay geçmediği için tabakanın hemen üstünde ıslak bir bölge oluşur. Asıl drenaj; drenaj deliği, süzek bir toprak karışımı ve tabakta su bırakmamakla sağlanır.
 @govde
-Drenaj tabakası, saksıya bitki dikerken en çok önerilen ama en az sorgulanan alışkanlıklardan biridir. Saksının dibine bir avuç çakıl, kırık saksı parçası ya da kil topu koymanın fazla suyu topraktan uzaklaştıracağı, kökleri çürümekten koruyacağı düşünülür. Kulağa son derece mantıklı gelir: iri taşların arasından su kolayca akar, öyleyse toprağın altına bir taş katmanı koymak suyun daha hızlı süzülmesini sağlamalıdır. Oysa toprak fiziği bize bunun tam tersini söylüyor. Kış aylarında bitkilerin az su tükettiği ve kök çürümesinin en sık görüldüğü bu dönemde, bu yanlış bilinen kuralı yakından incelemek için iyi bir zaman. Bu yazıda saksının içinde suyun nasıl hareket ettiğini, dipteki taş katmanının neden işe yaramadığını ve gerçek drenajı nasıl sağlayacağınızı anlatıyoruz.
+Drenaj tabakası, saksıya bitki dikerken en çok önerilen ama en az sorgulanan alışkanlıklardan biridir. Saksının dibine bir avuç çakıl, kırık saksı parçası ya da kil topu koymanın fazla suyu topraktan uzaklaştıracağı, kökleri çürümekten koruyacağı düşünülür. Kulağa son derece mantıklı gelir: iri taşların arasından su kolayca akar, öyleyse toprağın altına bir taş katmanı koymak suyun daha hızlı süzülmesini sağlamalıdır. Oysa toprak fiziği bize bunun tam tersini söylüyor. Kış aylarında bitkilerin az su tükettiği ve kök çürümesinin en sık görüldüğü bu dönemde, bu yanlış bilinen kuralı yakından incelemek için iyi bir zaman.
 
 ## Saksıda su nasıl hareket eder?
 
@@ -558,7 +558,7 @@ gorsel_alt: Çimenlik üzerinde kıvrılmış bahçe hortumu
 urunler: sgs-3-fonksiyonlu-sulama-tabancasi, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu
 kisaca: Sulama tabancası, hortumun ucuna takılarak suyun akışını ve şeklini ayarlayan başlıktır. Fide ve tohum yatakları için yumuşak duş, çim için geniş püskürtme, saksı ve ağaç dipleri için düz akış modu gerekir. Rahat bir tutuş, sızdırmayan bağlantı ve dayanıklı malzeme önemlidir. Kışın tabanca hortumdan çıkarılıp donmayan bir yerde saklanır.
 @govde
-Sulama tabancası, bahçe hortumunun ucuna takılan küçük ama işin kalitesini belirleyen bir alettir. Hortumun ucunu parmakla sıkıştırarak sulamak hem yorucudur hem de suyun gücünü kontrol etmeyi zorlaştırır. Sert bir su akışı yeni çimlenmiş tohumları topraktan söker, fideleri yatırır ve toprağın yüzeyini sıkıştırarak kabuk bağlamasına yol açar. Doğru seçilmiş bir başlık ise aynı hortumla fidelere yumuşak bir yağmur, çime geniş bir püskürtme, saksılara kontrollü bir akış verebilir; üstelik su israfını da azaltır. Bahçe aletlerinin elden geçirildiği ve gelecek sezona hazırlık yapılan kış ayları, eksikleri tamamlamak için iyi bir zamandır. Bu yazıda sulama tabancası seçerken nelere dikkat etmeniz gerektiğini ve onu uzun yıllar nasıl kullanacağınızı anlatıyoruz.
+Sulama tabancası, bahçe hortumunun ucuna takılan küçük ama işin kalitesini belirleyen bir alettir. Hortumun ucunu parmakla sıkıştırarak sulamak hem yorucudur hem de suyun gücünü kontrol etmeyi zorlaştırır. Sert bir su akışı yeni çimlenmiş tohumları topraktan söker, fideleri yatırır ve toprağın yüzeyini sıkıştırarak kabuk bağlamasına yol açar. Doğru seçilmiş bir başlık ise aynı hortumla fidelere yumuşak bir yağmur, çime geniş bir püskürtme, saksılara kontrollü bir akış verebilir; üstelik su israfını da azaltır. Bahçe aletlerinin elden geçirildiği ve gelecek sezona hazırlık yapılan kış ayları, eksikleri tamamlamak için iyi bir zamandır.
 
 ## Sulama tabancası ne işe yarar?
 
@@ -650,10 +650,10 @@ ozet: Çiçeklerde, meyvelerde ve yapraklarda beliren gri, tozlu küf tabakası 
 etiketler: kurşuni küf, botrytis, bitki hastalıkları, sera hastalıkları, mantar hastalıkları
 gorsel: p5-kursuni-kuf
 gorsel_alt: Ahududu meyvelerinde gri tozlu kurşuni küf
-urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-05-lt-basincli-sprey-puskurtucu-k-4, budama-makasi
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-05-lt-basincli-sprey-puskurtucu-k-4
 kisaca: Kurşuni küf, serin ve nemli havalarda çiçek, meyve, yaprak ve gövdelerde kahverengi çürüklük ve üzerinde gri, tozlu bir küf tabakası oluşturan yaygın bir mantar hastalığıdır. Yaralı ve yaşlı dokulardan girer. Havalandırma, seyrek dikim, dipten sulama, hastalıklı parçaların hemen uzaklaştırılması ve temizlik en etkili önlemlerdir.
 @govde
-Kurşuni küf, serin ve nemli aylarda bahçede, serada ve evde en sık karşılaşılan mantar hastalıklarından biridir. Adını, hastalanan dokunun üzerini kaplayan gri, kurşun renkli ve dokunduğunuzda toz gibi havalanan küf tabakasından alır. Çilekte olgunlaşan meyveyi bir gecede çürütebilir, seradaki domatesin gövdesini sarabilir, evdeki sıklamenin çiçeklerini kahverengi bir lapaya dönüştürebilir. Kış ve erken ilkbahar, bu hastalığın en çok görüldüğü dönemdir; çünkü kapalı tutulan seralar, iyi havalandırılmayan odalar ve kısa günler etken için ideal koşulları oluşturur. Bu yazıda hastalığı nasıl tanıyacağınızı, neden ortaya çıktığını ve ilaca gerek kalmadan büyük ölçüde nasıl önleyebileceğinizi anlatıyoruz.
+Kurşuni küf, serin ve nemli aylarda bahçede, serada ve evde en sık karşılaşılan mantar hastalıklarından biridir. Adını, hastalanan dokunun üzerini kaplayan gri, kurşun renkli ve dokunduğunuzda toz gibi havalanan küf tabakasından alır. Çilekte olgunlaşan meyveyi bir gecede çürütebilir, seradaki domatesin gövdesini sarabilir, evdeki sıklamenin çiçeklerini kahverengi bir lapaya dönüştürebilir. Kış ve erken ilkbahar, bu hastalığın en çok görüldüğü dönemdir; çünkü kapalı tutulan seralar, iyi havalandırılmayan odalar ve kısa günler etken için ideal koşulları oluşturur.
 
 ## Kurşuni küf nedir?
 
@@ -692,15 +692,13 @@ Bu hastalıkla mücadelenin en etkili yolu, ortamı mantar için elverişsiz hâ
 
 **Doğru budayın:** Budamayı kuru havada, temiz ve keskin bir makasla yapın; düzgün kesimler daha çabuk kapanır. Makası hastalıklı bitkiden sonra alkolle silin.
 
-[ürün:budama-makasi]
-
 **Ölçülü gübreleyin:** Aşırı azot, yumuşak ve hastalığa açık dokular oluşturur. Dengeli beslenen bitkiler hastalığa daha dirençlidir.
 
 ## Hastalık başladığında ne yapmalı?
 
 Belirtileri gördüğünüzde ilk iş, hastalıklı bütün parçaları dikkatlice kesip uzaklaştırmaktır. Ardından ortamın nemini azaltın, havalandırmayı artırın ve sulamayı gözden geçirin. Hafif durumlarda bu önlemler hastalığın ilerlemesini durdurmaya yeter.
 
-Mantar hastalıklarına karşı bitkiler için geliştirilmiş koruyucu spreyler, hastalığın erken döneminde ve etiket talimatına uygun kullanıldığında destek sağlar. Uygulamada yaprakların alt yüzünün ve sık dalların iç kısımlarının da ıslanması önemlidir; ince zerreli küçük bir püskürtücü bunu kolaylaştırır. Bahçe ve serada geniş çaplı bir sorun varsa, müşteri hizmetlerimize danışın.
+Mantar hastalıklarına karşı bitkiler için geliştirilmiş koruyucu spreyler, hastalığın erken döneminde ve etiket talimatına uygun kullanıldığında destek sağlar. Uygulamada yaprakların alt yüzünün ve sık dalların iç kısımlarının da ıslanması önemlidir; ince zerreli küçük bir püskürtücü bunu kolaylaştırır. Bahçe ve serada geniş çaplı bir sorun varsa ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın.
 
 [ürün:florist-mantar-onleyici-bitki-spreyi-250-ml]
 
@@ -749,10 +747,10 @@ ozet: Kocaman, rengârenk çiçekleriyle Çin gülü, yazı balkonda kışı evd
 etiketler: çin gülü, hibiskus bakımı, saksı çiçekleri, tropik bitkiler, kışın salon bitkileri
 gorsel: p5-cin-gulu
 gorsel_alt: Kırmızı iri çiçeği açmış Çin gülü
-urunler: hg-cicek-topragi, tarm-petal-power-cicekli-bitki-besini-sprey-500-ml, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi
+urunler: hg-hibiscus-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi
 kisaca: Çin gülü (Hibiscus rosa-sinensis), günde birkaç saat doğrudan güneş alan sıcak bir yer, düzenli nemli ama su tutmayan bir toprak ve büyüme döneminde düzenli gübre ister. Soğuğa dayanıksızdır; gece sıcaklıkları 10 °C'nin altına inmeden içeri alınır. Kışın aydınlık ve serin bir odada, daha az suyla dinlenir ve ilkbaharda budanır.
 @govde
-Çin gülü, tabak büyüklüğündeki parlak çiçekleriyle evlerin ve balkonların en gösterişli bitkilerinden biridir. Kırmızı, pembe, sarı, turuncu ve beyazın sayısız tonunda açan çiçekler tek tek yalnızca bir iki gün yaşar; ama sağlıklı bir bitki, ilkbahardan sonbahara kadar neredeyse aralıksız yeni tomurcuklar verir. Tropik bir bitki olduğu için ülkemizin büyük bölümünde kışı evde geçirmesi gerekir ve bakımda en çok zorlanılan dönem de budur. Sonbaharda içeri alınan bitkilerin tomurcuklarını dökmesi, yapraklarının sararması çok sık karşılaşılan sorunlardır. Bu yazıda ışıktan suya, kışlatmadan budamaya kadar bakımın bütün inceliklerini anlatıyoruz.
+Çin gülü, tabak büyüklüğündeki parlak çiçekleriyle evlerin ve balkonların en gösterişli bitkilerinden biridir. Kırmızı, pembe, sarı, turuncu ve beyazın sayısız tonunda açan çiçekler tek tek yalnızca bir iki gün yaşar; ama sağlıklı bir bitki, ilkbahardan sonbahara kadar neredeyse aralıksız yeni tomurcuklar verir. Tropik bir bitki olduğu için ülkemizin büyük bölümünde kışı evde geçirmesi gerekir ve bakımda en çok zorlanılan dönem de budur. Sonbaharda içeri alınan bitkilerin tomurcuklarını dökmesi, yapraklarının sararması çok sık karşılaşılan sorunlardır.
 
 ## Çin gülünü tanıyalım
 
@@ -774,11 +772,11 @@ Kalorifer yanan evlerde kuru hava, hem tomurcukların dökülmesine hem de kırm
 
 Çin gülü, organik maddece zengin, hafif asidik ile nötr arası, nemi tutan ama süzek bir toprak ister. Kaliteli bir çiçek toprağına bir miktar perlit eklemek drenajı iyileştirir. İki üç yılda bir, ilkbaharda bir boy büyük saksıya almak yeterlidir; çok büyük saksılar toprağın uzun süre ıslak kalmasına neden olur. Saksı değişiminin doğru yapılışı için [saksı değiştirme rehberi](/saksi-degistirme-rehberi) yazımıza göz atabilirsiniz.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-hibiscus-topragi]
 
 İlkbahardan sonbahara kadar, iki haftada bir çiçekli bitkiler için hazırlanmış bir besinle gübreleme yapın. Çin gülü potasyumu sever; potasyumca zengin gübreler çiçeklenmeyi destekler, fazla azot ise bol yaprak ama az çiçek verir. Kış dinlenmesi sırasında gübre verilmez.
 
-[ürün:tarm-petal-power-cicekli-bitki-besini-sprey-500-ml]
+[ürün:florist-cicekli-bitkiler-sivi-konsantre-bitki-besini]
 
 ## Çin gülünü kışa hazırlamak
 
@@ -831,10 +829,10 @@ ozet: Salon bitkilerinin en sık ölüm nedeni susuzluk değil, fazla sudur. Aş
 etiketler: aşırı sulama, kök çürümesi, salon bitkileri, bitki sulama, yaprak sararması
 gorsel: p5-asiri-sulama
 gorsel_alt: Kök çürüklüğünden kararmış bitki kökü
-urunler: tarim-perliti, genel-saksi-topragi-ozel-karisim, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: tarim-perliti, genel-saksi-topragi-ozel-karisim, serinova-villa-saksi
 kisaca: Aşırı sulamada toprak ıslakken bitki solar, alt yapraklar sararıp yumuşar, gövde dibi kararır, toprak kötü kokar ve mantar sinekleri çoğalır. Susuz kalan bitkide ise toprak kuru, yapraklar gevrek ve kurudur. Kurtarmak için sulama kesilir, saksı tabağı boşaltılır; kökler çürümüşse çürük kökler kesilip bitki süzek yeni toprağa dikilir.
 @govde
-Aşırı sulama, salon bitkilerinin en sık ölüm nedenidir. Çoğumuz bitkilerimizi sevdiğimiz için sularız ve yaprakları sarktığında ilk aklımıza gelen biraz daha su vermek olur. Oysa sarkan yaprak, her zaman susuzluğun değil, bazen de köklerin suda boğulduğunun işaretidir. Kış ayları bu açıdan en riskli dönemdir: ışık azalır, bitkiler yavaşlar ve daha az su tüketir; yaz alışkanlığıyla sulamaya devam ettiğimizde toprak haftalarca ıslak kalır. Bu yazıda fazla suyun belirtilerini, susuz kalmadan nasıl ayıracağınızı, hangi bitkilerin daha hassas olduğunu ve hasta bir bitkiyi nasıl kurtaracağınızı adım adım anlatıyoruz.
+Aşırı sulama, salon bitkilerinin en sık ölüm nedenidir. Çoğumuz bitkilerimizi sevdiğimiz için sularız ve yaprakları sarktığında ilk aklımıza gelen biraz daha su vermek olur. Oysa sarkan yaprak, her zaman susuzluğun değil, bazen de köklerin suda boğulduğunun işaretidir. Kış ayları bu açıdan en riskli dönemdir: ışık azalır, bitkiler yavaşlar ve daha az su tüketir; yaz alışkanlığıyla sulamaya devam ettiğimizde toprak haftalarca ıslak kalır.
 
 ## Fazla su köklere ne yapar?
 

@@ -9,7 +9,7 @@ seo_baslik: Tütün Çiçeği Yetiştirme: Akşam Kokusu ve Bakım
 seo_aciklama: Tütün çiçeği yetiştirme rehberi: tohumu ışıkta ekmek, mayısta fide dikmek, akşam kokan türü seçmek ve gündüz kapanan çiçeğin nedenini anlamak.
 ozet: Akşam balkonda mis gibi kokan, gündüz ise büzüşen tütün çiçeğini nasıl yetiştireceğinizi, hangi türün gerçekten koktuğunu, tohumu nasıl ekeceğinizi ve çiçek açmazsa nereye bakacağınızı anlattık.
 etiketler: tütün çiçeği, nicotiana, akşam kokulu çiçek, yazlık çiçek, tohumdan çiçek, balkon çiçeği
-gorsel: bekliyor
+gorsel: tutun-cicegi-yetistirme-aksam
 gorsel_alt: Alacakaranlıkta açmış beyaz yıldız biçimli tütün çiçekleri bahçe kenarında
 urunler: arzuman-petunya-boru-cicegi-tohumu-100-adet, hg-cicek-topragi
 kisaca: Tütün çiçeği (Nicotiana) güneşli, korunaklı yerde, verimli ve nemli ama süzülen toprakta yetişir. Tohumu çok ufaktır ve çimlenmek için ışık ister; üstü kapatılmaz. Kokulu türler akşam açar, gündüz büzüşür; gündüz açık kalan renkli melezlerin kokusu çoğunlukla zayıftır.
@@ -125,9 +125,9 @@ seo_baslik: Kaktüs ile Sukulent Farkı: Areol Testi ve Sulama
 seo_aciklama: Kaktüs ile sukulent farkı nedir? Her kaktüs sukulenttir, her sukulent kaktüs değildir. Areol testini ve iki grubun sulama ritmindeki farkı öğrenin.
 ozet: Markette yan yana duran dikenli ve etli bitkilerin hangisinin kaktüs, hangisinin sukulent olduğunu nasıl ayıracağınızı, areol testini ve bu farkın sulamaya nasıl yansıdığını anlattık.
 etiketler: kaktüs, sukulent, areol, kaktüs sukulent farkı, etli bitkiler, sukulent sulama
-gorsel: bekliyor
+gorsel: kaktus-ile-sukulent-farki-her
 gorsel_alt: Yan yana duran dikenli bir kaktüs ile yaprakları rozet biçimli bir sukulent bitkisi
-urunler: kaktus-ve-sukulent-topragi, serinova-kaktus-dikim-seti
+urunler: kaktus-ve-sukulent-topragi, serinova-kaktus-dikim-seti, hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm
 kisaca: Her kaktüs sukulenttir ama her sukulent kaktüs değildir. Sukulent, suyu dokusunda depolayan bitkilerin genel adıdır; kaktüs ise areol denen yastıkçıkları olan tek bir bitki ailesidir. Sulamada ortak kural, toprağın tamamen kurumasını beklemektir; sıklık türe ve mevsime göre değişir.
 @govde
 Kaktüs ile sukulent farkı, pazar tezgâhında bir saksıyı eline alan herkesin kafasını karıştırır: dikeni yok ama etli, dikenli ama yaprağı var, hangisi hangisi? Kısa cevap şu: sukulent geniş bir şemsiye, kaktüs ise o şemsiyenin altındaki tek bir aile. Bu yazıda ayırt etmenin kolay yolunu, ardından sulama düzeninin neden bazen aynı, bazen farklı olduğunu açıklıyoruz.
@@ -238,7 +238,7 @@ seo_baslik: Bahçe Mala Seti: Hangi Mala Hangi İşe Yarar?
 seo_aciklama: Bahçe mala seti nelerden oluşur, geniş mala, dar mala, fide dikme aleti ve çapa hangi işte kullanılır? Tek mala yeter mi sorusunun dürüst cevabı.
 ozet: Saksıda, yatakta ve patikada aynı küçük küreği kullanıp elinizi yoruyorsanız bu yazı size göre. Bahçe mala setindeki her aletin ne işe yaradığını, tek malanın nerede yetmediğini ve alet seçerken nelere bakılacağını anlattık.
 etiketler: bahçe mala seti, el küreği, fide dikme aleti, el çapası, bahçe el aletleri, saksı dikimi
-gorsel: bekliyor
+gorsel: bahce-mala-seti-hangi-mala
 gorsel_alt: Ahşap bir zeminde yan yana duran el küreği, el çapası ve fide dikme aleti
 urunler: raco-bahce-el-kuregi, raco-fide-dikme-aleti, raco-iki-disli-bahce-el-capasi, raco-yabani-ot-sokme-aleti
 kisaca: Bir bahçe mala seti genellikle geniş bir el küreği, bir fide dikme aleti ve bir el çapasından oluşur. Küçük bahçede tek mala çoğu işi görür, ama sık fide dikiyor, saksı dolduruyor ve ot söküyorsanız üç ayrı aleti taşımak eli de bitkiyi de yormaz.
@@ -484,7 +484,7 @@ seo_baslik: Turpgil Pire Böceği: Roka ve Turpta Delik Delik Yaprak
 seo_aciklama: Turpgil pire böceği roka ve turp yaprağında iğne ucu delikler açar. Zararlıyı tanıyın, fideyi örtüyle koruyun, ne zaman müdahale gerektiğini öğrenin.
 ozet: Roka ve turp yapraklarında bir sabah beliren iğne ucu deliklerin arkasındaki zıplayan küçük böceği, hangi bitkilere saldırdığını, ne zaman gerçekten zarar verdiğini ve ilaçsız önlemleri anlattık.
 etiketler: turpgil pire böceği, pire böceği, roka zararlısı, turp zararlısı, yaprakta delik, örtü ile koruma
-gorsel: bekliyor
+gorsel: turpgil-pire-bocegi-roka-ve
 gorsel_alt: Roka yaprağının yüzeyinde iğne ucu büyüklüğünde çok sayıda küçük delik
 urunler: arzuman-rota-roka-tohumu-25-gr, altinvadi-toros-kirmizisi-turp-tohumu
 kisaca: Turpgil pire böceği, roka, turp, lahana ve hardal gibi turpgil bitkilerinin yaprağını iğne ucu deliklerle delen, 2-3 mm boyunda, dokununca zıplayan küçük bir böcektir. En çok fideye ve yeni çıkan bitkiye zarar verir; ekimden hemen sonra serilen hafif bir örtü en güvenilir korumadır.
@@ -590,7 +590,7 @@ ozet: Küçük bir serada fideler yerde, saksılar köşede, çalışacak yer yo
 etiketler: sera raf ve masa düzeni, hobi serası, sera tezgahı, fide rafı, sera yerleşimi, küçük sera
 gorsel: bekliyor
 gorsel_alt: Küçük bir hobi serasının içinde iki yanda fide rafları ve ortada dar bir koridor
-urunler: galvaniz-kucuk-sera-rafi-iskeleti-3-katli-88x46x111-cm, galvaniz-saksi-ve-sasirtma-tezgahi-iskeleti-2-katli-128x66x88-cm, galvaniz-sera-fide-rafi-iskeleti-3-katli-131x46x111-cm
+urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, serinova-portatif-sehpa, 45-goz-yuvarlak-fide-viyolu, hg-fide-topragi
 kisaca: Küçük serada sera raf ve masa düzeni, ortada bir yürüme koridoru, iki yanda sığ raflar ve bir kenarda bel hizasında çalışma tezgâhı demektir. Raflar ışığı alt kata geçirecek biçimde seyrek, tabla ise havanın dolaşmasına izin verecek yapıda olmalıdır.
 @govde
 Hobi serasını kurdunuz, örtüyü gerdiniz, kapıyı taktınız. İlk hafta fideleri yere dizdiniz, saksıları köşeye yığdınız. Sulamak için eğilmekten belinizi tuttunuz, yerdeki fideler sulama suyuyla çamur oldu ve arka sıradaki bitkiye ulaşamıyorsunuz. Yani sera hazır ama sera raf ve masa düzeni henüz yok. Küçük bir alanda her köşenin işe yarayabilmesi için önce nerede ne yapılacağını çizmek gerekir.
@@ -623,9 +623,9 @@ Kurduktan sonra deneyin | Sulama kabıyla bir tur atın. Dirsek ya da fide tabla
 
 Sera raf ve masa düzeni için genel kural: dar serada tek yan duvara raf, geniş serada iki yan duvara raf ve ortada koridor. Clemson Üniversitesi'nin [hobi seraları yayım notu](https://hgic.clemson.edu/factsheet/hobby-greenhouses/) küçük seraların planlanmasında ve yerleşiminde bu tür düşünmenin önemini vurgular. Seranın kendisini nasıl kuracağınız için [hobi serası kurulumu yazısı](/hobi-serasi-kurulumu) başlangıç noktasıdır.
 
-[ürün:galvaniz-kucuk-sera-rafi-iskeleti-3-katli-88x46x111-cm]
+[ürün:galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi]
 
-Ürün sayfasına göre Galvaniz Küçük Sera Rafı İskeleti 88 × 46 × 111 cm ölçüsündedir, 3 katlıdır ve 88 cm genişlikte 6 bölmeli fide düzeni sunar. Raf tablaları pakete dahil değildir; tablayı istediğiniz malzemeden kestirirsiniz. Böylece tablayı su geçirmeyen bir malzemeden ya da delikli yapıda seçebilirsiniz.
+Planı seranın gerçek ölçüsüyle yapın: Olimpos hobi serası iskeleti, ürün sayfasına göre 1,58 × 2,35 m ölçüsünde ve 3,7 m² tabanlıdır; bu genişlikte bir yan duvara raf, karşısına dar bir tezgâh koyduğunuzda ortada kalan koridoru ölçerek kontrol edin. Raf tablasını su geçirmeyen bir malzemeden ya da delikli yapıda seçebilirsiniz.
 
 ## Raf yüksekliği: üst kat sıcak, alt kat gölge
 
@@ -639,13 +639,13 @@ Raflar arasında yeterli aralık bırakmak da şarttır: fide boy attıkça üst
 
 ## Tezgâh yüksekliği ve derinliği
 
-Çalışma tezgâhında iki ölçü önemlidir: yükseklik ve derinlik. Yükseklik bel hizasında olmalı ki eğilmeden saksı dolduruyor olasınız; çoğu hobi serası tezgâhı 80-90 cm arasında çalışma yüksekliği sunar. Derinlik ise kolun uzanabildiği yerle sınırlıdır; 60-70 cm derinlik, tek taraftan çalışırken rahat uzanılan bir mesafedir.
+Çalışma tezgâhında iki ölçü önemlidir: yükseklik ve derinlik. Yükseklik bel hizasında olmalı ki eğilmeden saksı doldurabilesiniz; çoğu hobi serası tezgâhı 80-90 cm arasında çalışma yüksekliği sunar. Derinlik ise kolun uzanabildiği yerle sınırlıdır; 60-70 cm derinlik, tek taraftan çalışırken rahat uzanılan bir mesafedir.
 
 Ürün sayfalarında standart köpük viyolün 66,5 × 32,8 cm olduğu yazılı; 70 cm derinlikli tezgâh, viyolü enine tam oturtur. Bu ölçüler, tohum çimlendirme için viyol kullanan hobi bahçıvanlar için kullanışlıdır.
 
-[ürün:galvaniz-saksi-ve-sasirtma-tezgahi-iskeleti-2-katli-128x66x88-cm]
+[ürün:serinova-portatif-sehpa]
 
-Galvaniz Saksı ve Şaşırtma Tezgâhı İskeleti ürün açıklamasında 128 × 66 × 88 cm ölçüsünde, 2 katlı olarak tanıtılır; 88 cm çalışma yüksekliği bel hizasında tezgâh, altında ise depolama sağlar. Tabla gerekirse kendiniz kestirirsiniz. Tezgâh altına toprak torbaları ve boş saksılar girer; böylece zemin boşalır.
+Bel hizasında, yaklaşık 85–90 cm yükseklikte bir tezgâh saksı doldurma ve şaşırtmayı kolaylaştırır; altına toprak torbaları ve boş saksılar girer, böylece zemin boşalır. Kalıcı bir tezgâh için yer yoksa katlanabilir bir sehpa iş bitince kaldırılan geçici bir çalışma yüzeyi olur: Serinova Portatif Sehpa, ürün açıklamasına göre katlanabilir hafif plastik bir sehpadır ve saksı sehpası ya da çalışma tezgâhı olarak kullanılır.
 
 ## Havalandırma ve hijyen: tabla yapısı fark yaratır
 
@@ -662,11 +662,11 @@ Havalandırma ve nem dengesini kapsamlı görmek isterseniz [sera havalandırmas
 
 ## Malzeme seçimi: galvaniz mi, ahşap mı?
 
-Serada nem yüksektir. Ahşap raf zamanla su emer, çürür ve mantar barındırabilir; boyalı ya da yağlanmış olsa bile bakım ister. Galvaniz iskelet ise nemli ortama dayanıklıdır ve sökülüp taşınabilir. Ürün açıklamalarında galvaniz kaplamanın nemli ortamda paslanmaya karşı dayanıklı olduğu, iskeletlerin kaynaksız ve civatalı kurulduğu yazılıdır.
+Serada nem yüksektir. Ahşap raf zamanla su emer, çürür ve mantar barındırabilir; boyalı ya da yağlanmış olsa bile bakım ister. Galvaniz iskelet ise nemli ortama dayanıklıdır ve sökülüp taşınabilir.
 
-[ürün:galvaniz-sera-fide-rafi-iskeleti-3-katli-131x46x111-cm]
+[ürün:45-goz-yuvarlak-fide-viyolu,hg-fide-topragi]
 
-Fide yetiştirenler için 131 × 46 × 111 cm ölçüsündeki 3 katlı sera fide rafı, ürün açıklamasında tohum çimlendirme ve fide için sera yan duvarına uygun olarak tanımlanır. Aynı profille genişletilebildiği için bir sezon sonra ihtiyaç büyürse iskeleti uzatabilirsiniz. Kendin yap projelerinde profilin nasıl kullanılacağı için [galvaniz kutu profil ile kendin yap yazısına](/galvaniz-kutu-profil-ile-kendin-yap) bakabilirsiniz.
+Fide rafını seranın en çok ışık alan yan duvarına kurmak, çimlenen fidelerin ışığa uzanıp boy atmasını azaltır. Fideyi kök sarmadan şaşırtmaya hazırlamak için gözlü bir viyol ve ince yapılı bir fide toprağı işi kolaylaştırır; 45 Göz Yuvarlak Fide Viyolü ürün açıklamasında kök sarmasını önleyen yapısıyla tanıtılır. Kendin yap projelerinde profilin nasıl kullanılacağı için [galvaniz kutu profil ile kendin yap yazısına](/galvaniz-kutu-profil-ile-kendin-yap) bakabilirsiniz.
 
 ## Sık yapılan altı hata
 

@@ -13,7 +13,7 @@ export const YENI_15 = [
     yazar: 'Halil İbrahim Çelik',
     yayin: '2026-10-22 14:05',
     kisaca: 'Bonsai, sığ saksıda yetiştirilen ve budamayla küçük tutulan gerçek bir ağaçtır. Toprağı hızlı kuruduğu için sık kontrol edilir ve yüzey kurumaya başlayınca bol sulanır. Hızlı süzen, taneli bir bonsai toprağı, türüne uygun ışık ve düzenli uç budaması bonsai bakımının temelidir.',
-    govde: `Bonsai bakımı, ilk bakışta usta işi gibi görünse de temel kuralları öğrenildiğinde yeni başlayanların da keyifle uygulayabileceği bir uğraştır. Bonsai bir bitki türü değil, bir yetiştirme sanatıdır: sığ bir saksıda, düzenli budama ve şekillendirmeyle küçük tutulan gerçek bir ağaçtır. Bu yazıda bonsai yetiştirmeye başlayanlar için sulama, toprak, ışık, budama ve saksı değişimi konularını sade bir dille anlatıyoruz.
+    govde: `Bonsai bakımı, ilk bakışta zor bir iş gibi görünse de temel kuralları öğrenildiğinde yeni başlayanların da keyifle uygulayabileceği bir uğraştır. Bonsai bir bitki türü değil, bir yetiştirme sanatıdır: sığ bir saksıda, düzenli budama ve şekillendirmeyle küçük tutulan gerçek bir ağaçtır. Bu yazıda bonsai yetiştirmeye başlayanlar için sulama, toprak, ışık, budama ve saksı değişimi konularını sade bir dille anlatıyoruz.
 
 ## İç mekân mı, dış mekân mı?
 
@@ -25,7 +25,7 @@ Bonsai bakımında ilk ve en önemli soru, ağacınızın türüdür. Çünkü h
 | Ilıman iklim yaprak döken | Akçaağaç, karaağaç (Ulmus), gürgen | Dışarıda; kışı serin geçirmeli |
 | İğne yapraklı | Ardıç, çam | Dışarıda, bol güneşte |
 
-Mağazalarda en sık bulunan iç mekân bonsaileri Ficus ve Carmona türleridir. Ardıç gibi dış mekân türleri ise evin içinde birkaç ay içinde zayıflar. Bonsainizin türünü bilmiyorsanız yaprak fotoğrafıyla bir uzmana danışmak ilk adım olmalıdır.
+Mağazalarda en sık bulunan iç mekân bonsaileri Ficus ve Carmona türleridir. Ardıç gibi dış mekân türleri ise evin içinde birkaç ay içinde zayıflar. Bonsainizin türünü bilmiyorsanız yaprak fotoğrafıyla satın aldığınız fidanlığa ya da bir ziraat mühendisine danışmak ilk adım olmalıdır.
 
 ## Işık
 
@@ -297,7 +297,7 @@ C: Ani sıcaklık değişimi, yer değiştirme, düzensiz sulama ve besin eksikl
     kategori: 'sebze-meyve',
     baslik: 'Nane Yetiştirme: Saksıda Çelikten ve Tohumdan Kolay Yöntem',
     ozet: 'Nanenin saksıda tohumdan ve çelikten nasıl yetiştirileceğini, toprak, ışık ve sulama ihtiyaçlarını, sürekli hasat ve kışın bakım yöntemlerini anlattık.',
-    seo_aciklama: 'Nane yetiştirme rehberi: saksıda tohum ve çelikle çoğaltma, saksı ve toprak seçimi, sulama, ışık, sürekli hasat, nanenin yayılmasını önleme ve kışın nane bakımı.',
+    seo_aciklama: 'Nane yetiştirme rehberi: saksıda tohum ve çelikle çoğaltma, saksı ve toprak seçimi, sulama, ışık, hasat, yayılmayı önleme ve kışın nane bakımı.',
     odak: 'nane yetiştirme',
     etiketler: 'nane, saksıda nane, nane yetiştirme, aromatik bitki, nane tohumu',
     gorsel: '/blog-statik/foto/nane.webp',

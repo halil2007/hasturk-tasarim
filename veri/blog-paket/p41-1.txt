@@ -9,7 +9,7 @@ seo_baslik: Spirea Bakımı: Gelin Duvağı Hangi Ayda Budanır?
 seo_aciklama: Spirea bakımı çiçeğin zamanına göre değişir: gelin duvağı çiçek bitince, yaz çiçekli spirea erken ilkbaharda budanır. Sulama, gübre ve sorunlar.
 ozet: Gelin duvağı çalınızın beyaz çiçekleri döküldüyse makas zamanı gelmiş olabilir; ama her spirea aynı ayda budanmaz. Çiçeğin hangi dalda açtığına göre budama ayını, sulamayı, gübreyi ve sık görülen sorunları anlattık.
 etiketler: spirea, gelin duvağı, süs çalısı, çalı budama, bahçe çiçekleri
-gorsel: bekliyor
+gorsel: spirea-bakimi-gelin-duvagi
 gorsel_alt: Beyaz küçük çiçek salkımlarıyla kemer gibi dalları sarkan çiçekli bir spirea çalısı
 urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi, hasturk-humix-sivi-humik-asit
 kisaca: Spirea bakımının püf noktası budama zamanıdır. Gelin duvağı gibi ilkbaharda beyaz açan türler çiçekleri bitince, yani mayıs sonu ile haziran başında budanır. Yazın pembe ya da kırmızı açan spirealar ise ilkbahar başında, sürgün vermeden önce kısaltılır. Düzenli derin sulama ve bir avuç organik gübre gerisini halleder.
@@ -121,7 +121,7 @@ seo_baslik: Saksı Kök Budama: Kökleri Kesmek Zarar Verir mi?
 seo_aciklama: Saksı kök budama doğru yapılırsa zarar vermez: köklerin en fazla üçte biri kesilir, dönen kökler çözülür. Adım adım yöntem ve hangi bitkide yapılmayacağı.
 ozet: Saksısı artık dar gelen ama bir boy büyük saksıya geçmek istemeyen bitki sahipleri için kök budamanın nasıl yapıldığını, nerede durulması gerektiğini ve hangi bitkilerin buna gelmediğini üniversite kaynaklarına dayanarak anlattık.
 etiketler: kök budama, saksı bitkisi, saksı değiştirme, kök sarma, ev bitkisi bakımı
-gorsel: bekliyor
+gorsel: saksi-kok-budama-kokleri
 gorsel_alt: Saksıdan çıkarılmış, kökleri topağın çevresinde daire çizen bir bitki ve yanında temiz bir makas
 urunler: budama-makasi, genel-saksi-topragi-ozel-karisim, tarim-perliti
 kisaca: Saksı kök budama doğru yapılırsa bitkiye zarar vermez; hatta sıkışmış kökleri yenileyerek büyümeyi canlandırır. Kök topağının en fazla üçte birini kesin, dönen kökleri çözün, ölü ve çürük kökleri ayıklayın. Kesimden sonra bitkiyi taze toprağa dikin, bir iki hafta loş yerde tutun ve gübre vermeyin.
@@ -347,7 +347,7 @@ seo_baslik: Kendine Verimli Meyve Ağaçları: Tek Fidan Yeter mi?
 seo_aciklama: Kendine verimli meyve ağaçları tek fidanla da meyve verir: şeftali, vişne, çoğu kayısı ve incir gibi. Hangi ağaç tek başına yeter, hangisine ortak gerekir?
 ozet: Küçük bahçeye ya da balkona yalnızca bir fidan dikecekseniz hangi ağacın meyve vereceğini bilmek şart. Şeftali, vişne, kayısı, incir ve limon gibi tek başına yetebilenleri, ortak isteyenleri ve fidan alırken sorulacak soruları tablolarla anlattık.
 etiketler: kendine verimli, tozlaşma, meyve fidanı, tek fidan, küçük bahçe, meyve ağacı seçimi
-gorsel: bekliyor
+gorsel: kendine-verimli-meyve-agaclari
 gorsel_alt: Küçük bir bahçede çiçek açmış tek bir meyve fidanı ve çevresinde arılar
 urunler: hg-fidan-topragi, limon-agaci-topragi-ozel-organik-karisim, hasturk-kati-solucan-gubresi
 kisaca: Kendine verimli meyve ağaçları aynı ağacın poleniyle meyve tutan türlerdir; tek fidan bahçesi için şeftali, nektarin, vişne, çoğu kayısı, yaygın incir çeşitleri ve limon uygundur. Elma, armut ve tatlı kirazın çoğunda ikinci bir uyumlu çeşit gerekir. Etiketteki çeşit adını mutlaka sorun; aynı türün çeşitleri farklı davranabilir.
@@ -445,7 +445,7 @@ seo_baslik: Maydanoz Sararması: Azot, Su ve Kök Sorunu Ayrımı
 seo_aciklama: Maydanoz sararması alt yapraklardan başlıyorsa azot, toprak ıslaksa fazla su ve kök çürümesi, lekeliyse mantar olabilir. Belirtiye göre teşhis ve çözüm.
 ozet: Balkondaki ya da bahçedeki maydanozun yaprakları sararmaya başladığında nedeni bulmak için yaprağın hangi bölgesinin sarardığına bakmak yeter. Azot açlığı, fazla su, kök sorunu, yaprak lekesi ve ikinci yıl çiçeklenmesini belirti belirti ayırdık.
 etiketler: maydanoz, sararma, azot eksikliği, aşırı sulama, yaprak lekesi, aromatik bitkiler
-gorsel: bekliyor
+gorsel: maydanoz-sararmasi-azot-su-ve
 gorsel_alt: Alt yaprakları sararmış, üst yaprakları yeşil duran düz yapraklı bir maydanoz bitkisi
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-sivi-solucan-gubresi, genis-yaprak-maydanoz-fidesi-12-adet
 kisaca: Maydanoz sararması yaprağın hangi bölgesinden başladığına göre okunur: yalnızca alt ve yaşlı yapraklar sarıysa azot eksikliği, tüm bitki soluk ve toprak ıslaksa fazla su ya da kök çürümesi, sarı zeminde köşeli kahverengi lekeler varsa yaprak lekesi mantarı söz konusudur. Önce toprağın nemini, sonra yaprağın konumunu kontrol edin.
@@ -547,7 +547,7 @@ seo_baslik: Bayram Tatilinde Bahçe Bakımı: Dört Gün Yokken Ne Olur?
 seo_aciklama: Bayram tatilinde bahçe bakımı için derin sulama, gölge, malç ve komşu notu yeter. Dört günlük yokluğu gün gün anlatan hazırlık listesi ve dönüş kontrolü.
 ozet: Mayıs ortasındaki bayram tatili, taze dikilmiş fide ve açık balkondaki saksılar için sıcak bir sınav olabilir. Dört gün yokken neyin bozulduğunu, tatilden önce hangi işleri sırayla yapmanız gerektiğini ve dönüşte neleri kontrol edeceğinizi anlattık.
 etiketler: bayram tatili, tatilde sulama, saksı bakımı, balkon, mayıs bahçesi, malç
-gorsel: bekliyor
+gorsel: bayram-tatilinde-bahce-bakimi
 gorsel_alt: Güneşli bir balkonda gölgeli köşeye toplanmış saksılar ve altlarında su dolu tepsiler
 urunler: chrysamed-envira-subon-akilli-su-boncuklari-400-gr, genel-saksi-topragi-ozel-karisim, tarim-perliti
 kisaca: Bayram tatilinde bahçe bakımı üç işe sığar: gitmeden bir gün önce derin sulama, saksıları öğle güneşinden uzak ve gölgeli bir köşeye toplamak ve toprak yüzeyine malç sermek. Dört günlük yokluk, bu üç hazırlıkla çoğu bitki için sorun olmaz; fide ve küçük saksılar için yazılı notla bir komşu desteği ise ek güvence sağlar.

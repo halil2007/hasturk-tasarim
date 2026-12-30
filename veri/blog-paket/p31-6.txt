@@ -9,7 +9,7 @@ seo_baslik: Yabani Arılar ve Tozlaşma: Bahçede Yuva ve Çiçek
 seo_aciklama: Yabani arılar tozlaşmaya nasıl yardım eder? Toprağa yuva yapanlar, oyuklarda barınanlar, çıplak toprak, kuru sap ve çiçek seçimiyle bahçeyi arılara açın.
 ozet: Yabani arılar bal arısı gibi kovan kurmaz ama bahçedeki tozlaşmanın önemli bir bölümünü yapar. Yuva türlerini, çıplak toprak ve kuru sap bırakmayı, arı oteli hakkındaki gerçekleri ve doğru çiçek seçimini anlattık.
 etiketler: yabani arı, tozlaşma, toprak arısı, bombus, arı oteli, çiçekli bitkiler, bahçe böcekleri
-gorsel: bekliyor
+gorsel: p31-yabani-arilar
 gorsel_alt: Lavanta çiçeğinde nektar toplayan tüylü, kahverengi bir yabani arı
 urunler: arzuman-lavanta-tohumu-100-adet, arzuman-papatya-tohumu-100-adet, hg-cicek-topragi
 kisaca: Yabani arılar, bal arısı dışındaki tek yaşayan ve koloni kuran tozlaştırıcı arılardır. Çoğu toprağa yuva yapar; bir bölümü kuru sap ve oyuklarda barınır. Bahçeye çıplak toprak parçası, kuru bitki sapı, mevsim boyu çiçek ve ilaçsız bir düzen bırakmak onları çeker.
@@ -102,7 +102,7 @@ seo_baslik: Bahçe Havuzu Kurbağa Dostu Nasıl Olur? Rehber
 seo_aciklama: Bahçe havuzu kurbağa için nasıl düzenlenir? Eğimli kenar, balıksız su, bitkiler, taş ve kütük yığını ile kurbağaları bahçeye çekmenin doğal denge yolları.
 ozet: Bahçe havuzu kurbağa yaşamına uygun yapıldığında salyangoz ve böcekleri dengeler. Eğimli bir kenarı, balıksız suyu, bitki ve barınak düzenini ve kaçınılacak hataları anlattık.
 etiketler: bahçe havuzu, kurbağa, yaban hayatı, doğal denge, salyangoz kontrolü, su bitkileri, bahçe göleti
-gorsel: bekliyor
+gorsel: p31-bahce-havuzu-kurbaga
 gorsel_alt: Kenarında taş ve su bitkileri bulunan, bir tarafı eğimli bahçe havuzu
 urunler: lotus-nilufer-cicegi-topragi, hasturk-kati-solucan-gubresi, raco-bahce-el-kuregi
 kisaca: Bahçe havuzu kurbağa dostu olsun diye en az bir kenarı uzun ve eğimli yapılır, içine balık konmaz, kenarlara bitki ve taş yığını yerleştirilir, havuzun yakınında nemli bir barınak (kütük, yaprak, taş) bırakılır. İlaç kullanımı bırakılırsa kurbağalar salyangoz ve böcekle bahçeyi dengelemeye yardım eder.
@@ -191,7 +191,7 @@ seo_baslik: Biyoçeşitlilik Bahçe Planı: Çok Türlü Bahçe Rehberi
 seo_aciklama: Biyoçeşitlilik bahçe nasıl kurulur? Tek tip çim ve bitkiden uzaklaşma, yerli bitki, çiçek mevsimi, su ve barınak katmanlarıyla çok türlü bahçe planı.
 ozet: Biyoçeşitlilik bahçe, tek tip çimden uzaklaşıp çok türlü bitki, su ve barınakla doğal dengeyi güçlendirir. Katmanları, çiçek takvimini, yaban hayatı unsurlarını ve ilaçsız bakımı anlattık.
 etiketler: biyoçeşitlilik, doğal bahçe, yerli bitki, tozlaşan böcekler, çeşitlilik, yaban hayatı bahçesi, tek tip bahçe
-gorsel: bekliyor
+gorsel: p31-biyocesitlilik-bahce
 gorsel_alt: Çiçekli bitkiler, çalılar ve bir taş yığını barındıran çok türlü bahçe
 urunler: altinvadi-gelincik-cicegi-tohumu, arzuman-kekik-zahter-tohumu-5-gr, hasturk-kati-solucan-gubresi
 kisaca: Biyoçeşitlilik bahçe, tek tür çim ya da süs bitkisi yerine farklı boy ve çiçek zamanlı yerli bitkileri, su kaynağını ve barınakları bir arada kullanır. Böylece böcek, kuş, arı ve kurbağa bahçeye gelir; zararlıların doğal düşmanları da çoğalır ve ilaç ihtiyacı azalır.
@@ -280,7 +280,7 @@ seo_baslik: Okul Bahçesi Kurmak: Öğretmenler İçin Adım Adım Plan
 seo_aciklama: Okul bahçesi nasıl kurulur? Yer seçimi, güneş ve su, yükseltilmiş yatak, sınıf etkinlikleri, yaz tatili bakımı ve güvenlik adımlarıyla öğretmenler için plan.
 ozet: Okul bahçesi, çocuklara bitkiyi ve toprağı yaşayarak öğretir. Yer ve su seçimini, yataklarını, bitki seçimini, sınıf etkinliklerini, yaz tatili bakımını ve güvenlik konularını öğretmenler için sıraladık.
 etiketler: okul bahçesi, öğretmen, çocuk bahçesi, yükseltilmiş yatak, sınıf etkinliği, yaz tatili bakımı, bahçe güvenliği
-gorsel: bekliyor
+gorsel: p31-okul-bahcesi
 gorsel_alt: Okul bahçesinde yükseltilmiş yatakta fide diken çocuklar ve öğretmen
 urunler: hg-4lu-bitki-yetistirme-seti, moduler-yukseltilmis-bahce-yatagi-108-litre, altinvadi-tere-tohumu-10-gr
 kisaca: Okul bahçesi kurmak için önce günde en az altı saat güneş alan, suya yakın bir yer seçilir; toprak analizi yapılır, çocuk boyuna uygun yükseltilmiş yataklar kurulur ve hızlı ürün veren bitkiler seçilir. Yaz tatili bakımı için görev paylaşımı ya da hasadı tatilden önce bitirecek bitkiler planlanır.
@@ -361,14 +361,14 @@ C: Çocuk boyuna uygun künt uçlu el aletleri kullanın, zehirli bitkileri koym
 
 ### YAZI
 slug: tavuklar-bahceye-zarar-verir-mi
-baslik: Tavuklar Bahçeye Zarar Verir mi? Sebze Bahçesiyle Birlikte Yaşam
+baslik: Tavuklar Bahçeye Zarar Verir mi? Zarar Türleri ve Korunma Yolları
 yayin: 2027-03-21 19:30
 yazar: Halil İbrahim Çelik
 kategori: bahce-ipuclari
 odak: tavuklar bahçeye zarar verir mi
-seo_baslik: Tavuklar Bahçeye Zarar Verir mi? Bahçe ve Kümes
-seo_aciklama: Tavuklar bahçeye zarar verir mi? Fide eşme ve yaprak yeme riskleri, korunan yatak, serbest dolaşma saati, gübre değeri ve hijyen kuralları.
-ozet: Tavuklar sebze bahçesine zarar verebilir ama doğru düzenle faydalı da olabilir. Fide eşme ve yaprak yeme riskini, korunan yatak çözümlerini, serbest saatleri, gübre kullanımını ve hijyen kurallarını anlattık.
+seo_baslik: Tavuklar Bahçeye Zarar Verir mi? Fide ve Yatak Koruma
+seo_aciklama: Tavuklar bahçeye zarar verir mi? Eşinme, fide ve yaprak yeme, kum banyosu çukuru gibi zarar türleri; tel kafes, çit, bölge ayırma ve mevsim planı.
+ozet: Tavuklar sebze bahçesine nasıl zarar verir ve bu zarar nasıl önlenir? Zarar türlerini belirti ve önlem tablosuyla, korunan yatak, çit, bölge ayırma ve mevsime göre serbest bırakma düzeniyle anlattık.
 etiketler: tavuk, bahçe ve kümes, fide koruma, tavuk gübresi, serbest gezen tavuk, yükseltilmiş yatak, hijyen
 gorsel: bekliyor
 gorsel_alt: Telli çerçeveyle korunan sebze yatağının yanında dolaşan tavuklar
@@ -389,9 +389,20 @@ Tavuğun içgüdüsü yerde eşinmek, kuma banyo yapmak ve yumuşak bitki yemekt
 
 Serbest dolaşan tavuğu bahçede gözetimsiz bırakmak, özellikle bahar başında yeni ekim yapılan dönemde kayıp getirir.
 
-## Faydaları da var
+## Zarar belirtisi ve önlem tablosu
 
-Tavuklar salyangoz, sümüklü böcek, kurtçuk ve bazı böcekleri yer; mutfak ve bahçe artığını değerlendirir; gübre üretir. Ama bunların hiçbiri onları bahçenin her yerinde serbest bırakmak için yeterli sebep değildir. Faydaları kontrollü bir düzende alın: Tavukları ürün olmayan ya da hasat bitmiş alanlara, sonbaharda boş yataklara ve meyve ağacı altlarına yönlendirin; sebze yatağını koruyun.
+Bahçede bir sabah karşılaştığınız izden hangi davranışın sorumlu olduğunu anlamak, doğru önlemi seçmeyi kolaylaştırır.
+
+| Gördüğünüz iz | Tavuk davranışı | Önlem |
+|---|---|---|
+| Tohum yatağında dağılmış toprak, açıkta tohum | Eşinme | Ekimden çimlenmeye kadar yatağı tel ya da ağla kapatın |
+| Kenarından kemirilmiş, delik delik yaprak | Yumuşak yaprak yeme | Marul, ıspanak, pazı yataklarını kafesle koruyun |
+| Yatakta yuvarlak, sığ çukur | Kum banyosu | Bahçe köşesinde ayrı bir kum banyosu alanı açın |
+| Gagalanmış domates, çilek | Meyve gagalama | Yere yakın meyveyi destekle kaldırın, çilek yatağını örtün |
+| Ezilmiş, devrilmiş fide | Ayakla ezme | Fide döneminde yatağı tavuk alanının dışında tutun |
+| Açılmış malç, kurumuş kök bölgesi | Malç eşeleme | Malçı ince ve yoğun serin, üstünü tel örgüyle bastırın |
+
+Tavukların böcek yemesi, gübre üretmesi gibi faydalarını ve kümes kurmayı [bahçede tavuk](/bahcede-tavuk) yazısında ayrıca anlattık. Bu yazı yalnız zararı ve korunmayı ele alıyor.
 
 ## Korumanın yolları
 
@@ -408,15 +419,9 @@ Yükseltilmiş yatak, tavuk koruması için pratik bir çözümdür: Yatağın �
 
 [ürün:moduler-yukseltilmis-bahce-yatagi-108-litre]
 
-## Tavuk gübresi: değerli ama dikkat ister
+## Gözden kaçan zarar: dışkı ve taze gübre
 
-Tavuk gübresi azot bakımından zengindir ve sebze için değerli bir besin kaynağıdır; ama taze hâlde bitkiye doğrudan verildiğinde köklere zarar verir ve yakar. Önce kompostlamak, yani olgunlaştırmak gerekir. Kullanım detayları, yakma riski ve kompostlama için [tavuk gübresi nasıl kullanılır](/tavuk-gubresi-nasil-kullanilir) yazısını okuyun. Kümes altlığından kompost yapmak ayrı bir konudur; ilerleyen günlerde ele alınacak.
-
-Taze gübreyi yenilen yeşilliklerin üstüne ya da hasada yakın bitkilerin yanına koymayın. Olgunlaşmış kompostu da hasattan önce yeterli süre toprakta bekletin.
-
-## Hijyen ve sağlık
-
-Tavuklar ve dışkıları bakteri taşıyabilir. Bu yüzden tavukla temastan sonra elleri sabunla yıkayın, kümes ayakkabılarını eve sokmayın ve yenilen sebzeyi iyice yıkayın. Çocukların tavukla temasını gözetim altında tutun. Tavukların yem kabını ve su kabını sebze yatağının ve mutfak giriş yerinin uzağında tutun. Hastalıklı görünen tavuk ya da ani ölümlerde veterinere başvurun; hayvan sağlığı ve aşı programı için veteriner hekim yetkilidir. Kuş gribi gibi bildirimi zorunlu hastalıklar konusunda il ya da ilçe tarım müdürlüğünün duyurularını izleyin.
+Tavuğun verdiği zararın bir kısmı gözle görülmez. Yenilen yeşilliklerin üstüne düşen dışkı bakteri taşıyabilir; tavuğun dolaştığı yataktan hasat edilen sebzeyi iyice yıkayın, hasada yakın dönemde tavuğu o yatağa almayın. Taze dışkı birikintisi de azotu yoğun olduğu için fide köklerini yakabilir. Tavuk gübresini bilinçli kullanmak isterseniz önce kompostlayın; yöntem ve bekleme süreleri [tavuk gübresi nasıl kullanılır](/tavuk-gubresi-nasil-kullanilir) yazısında. Tavukla temastan sonra elleri sabunla yıkayın; hasta görünen tavuk için veterinere, kuş gribi gibi bildirimi zorunlu hastalıklar için il ya da ilçe tarım müdürlüğüne başvurun.
 
 ## Tavuk ve toprak canlıları
 
@@ -438,11 +443,11 @@ Kümesi bahçenin kenarına, sebze yatağından uzağa kurmak hem kokuyu hem far
 
 En yaygın hata, tavukları bahçede kısıtsız bırakmaktır. İkincisi, yatakları koruyucu kafes olmadan ekmektir. Üçüncüsü, taze tavuk gübresini doğrudan yatağa serip bitkileri yakmaktır. Dördüncüsü, çiti kısa tutmaktır; tavuklar zıplar. Beşincisi, tavuk ve sebze alanını ayırmayıp yenilen sebzeye tavuk dışkısının bulaşmasına izin vermektir. Son olarak, yırtıcılara karşı akşam kümesi kapatmamak da sık görülen bir kayıptır.
 @sss
-S: Tavuklar sebze bahçesine zarar verir mi?
-C: Korunmasız bırakılırsa evet. Fide ve yumuşak yaprağı yer, toprağı eşer, yatağı bozar. Korunan yatakla, çitle ve sınırlı serbest saatle zarar büyük ölçüde azaltılabilir.
+S: Tavuklar en çok hangi sebzelere zarar verir?
+C: Marul, ıspanak, pazı gibi yumuşak yapraklılara, yeni çıkmış fidelere ve yere yakın olgunlaşan domates, çilek ve kabağa. Tohum yatakları da eşinmeyle bozulur.
 
-S: Tavuk gübresi doğrudan bitkiye verilir mi?
-C: Hayır. Taze tavuk gübresi bitkiyi yakar. Önce kompostlanıp olgunlaşması gerekir; hasada yakın bitkilere ve yenilen yaprakların üstüne verilmez.
+S: Tavuk eşinmesinden tohum yatağı nasıl korunur?
+C: Ekimden çimlenmeye kadar yatağın üstünü tel örgü ya da sık ağla kapatın. Yükseltilmiş yatakta bu kafes çerçeveye kolayca sabitlenir; fideler güçlenince kafes kaldırılabilir.
 
 S: Tavukları bahçeye hangi dönemde almak uygundur?
 C: Hasadı bitmiş sonbahar yatakları ve meyve ağacı altı en uygun yerlerdir. Fide ve yeni ekim döneminde yatakları korumak gerekir.

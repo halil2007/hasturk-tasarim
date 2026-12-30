@@ -9,7 +9,7 @@ seo_baslik: Kuş Banyosu: Bahçede ve Balkonda Kuşlar İçin Su Kabı
 seo_aciklama: Kuş banyosu nasıl kurulur? Su derinliği, taş yerleştirme, yer seçimi, temizlik sıklığı ve kışın donmayı önleme; bahçe ve balkon için adım adım rehber.
 ozet: Kuş banyosu, sığ bir su kabından ibarettir ama derinlik, yer ve temizlik sıklığı yanlış seçilirse kuşlar gelmez ya da hastalık yayılır. Üniversite yayım servislerinin önerdiği su derinliğini, taş yerleşimini, temizlik takvimini ve balkon çözümünü anlattık.
 etiketler: kuş banyosu, kuş suluğu, kuş dostu bahçe, balkon, kış, bahçe hayvanları
-gorsel: bekliyor
+gorsel: kus-banyosu
 gorsel_alt: Bahçede çimenin kenarında yassı taşlarla dolu sığ bir su kabına konmuş küçük bir kuş
 urunler: bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Kuş banyosu en çok iki santimetre derinliğinde, kenarı eğimli ve içine yassı taş konmuş bir kapla işe yarar. Yerden bir miktar yüksekte, kedinin pusu kuramayacağı açık bir köşeye konur; suyu iki üç günde bir değiştirmek, kabı haftada bir fırçalamak gerekir. Kışın buzu kırmak, yazın gölgeye almak yeter.
@@ -53,7 +53,7 @@ Suyu doldurun | Su derinliği en çok 5 cm olsun; kenar tarafı daha sığ kals�
 Takibi başlatın | İlk iki gün uzaktan izleyin. Kuş gelmezse kabı çalıya biraz yaklaştırın; gelen kuş çoksa ikinci bir kap koyun.
 :::
 
-Taşların bir kısmı suyun üstüne çıkmalı. Bu taşlar hem tünek, hem de çocuk yaştaki kuşların güvenle yıkanabileceği bir sığ alan oluşturur. Kabın tam ortasına büyük bir taş koymak da yaygın bir yöntemdir; Illinois Üniversitesi'nin kuşlar için bahçe düzenleme yazısı bahçedeki kuş dostu unsurları anlatıyor ([Illinois Extension, kuşlar için peyzaj](https://extension.illinois.edu/blogs/good-growing/2019-05-07-landscaping-its-birds)).
+Taşların bir kısmı suyun üstüne çıkmalı. Bu taşlar hem tünek, hem de genç kuşların güvenle yıkanabileceği bir sığ alan oluşturur. Kabın tam ortasına büyük bir taş koymak da yaygın bir yöntemdir; Illinois Üniversitesi'nin kuşlar için bahçe düzenleme yazısı bahçedeki kuş dostu unsurları anlatıyor ([Illinois Extension, kuşlar için peyzaj](https://extension.illinois.edu/blogs/good-growing/2019-05-07-landscaping-its-birds)).
 
 ## Temizlik ve su değişimi
 

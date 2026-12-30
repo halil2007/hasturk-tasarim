@@ -9,7 +9,7 @@ seo_baslik: Bahçe Sevene Hediye Fikirleri: 15 Öneri ve İpuçları
 seo_aciklama: Bahçe sevene hediye ararken tohumdan saksıya, el aletinden yetiştirme setine 15 fikir; alıcının balkon, bahçe ya da ev bitkisi düzenine göre seçim ipuçları.
 ozet: Bahçe sevene hediye seçerken önce kişinin bahçesine, balkonuna ya da evine bakın. Tohum ve fide setinden el aletine, yetiştirme setinden bahçe defterine kadar 15 fikri kime uyduğuyla ve dikkat edilecek noktalarla sıraladık; canlı bitki hediyesinde yapılan yanlışları da ekledik.
 etiketler: bahçe hediyesi, hediye fikirleri, bahçeci hediyesi, tohum seti, bitki hediyesi, bahçe aletleri
-gorsel: bekliyor
+gorsel: bahce-sevene-hediye
 gorsel_alt: Kraft kâğıda sarılı tohum paketleri, küçük el küreği, bahçe eldiveni ve ahşap kutuda saksıda bir sukulent
 urunler: cilek-yetistirme-seti, hg-4lu-bitki-yetistirme-seti, raco-bahce-el-kuregi
 kisaca: Bahçe sevene hediye için en güvenli fikirler tohum ve fide seti, kaliteli bir el küreği ya da budama makası, bahçe eldiveni, bitki yetiştirme seti, bahçe defteri ve bakımı kolay bir saksı bitkisidir. Hediye alacağınız kişinin balkon, bahçe ya da ev bitkisi düzenine ve deneyimine bakın; bakım isteyen büyük bitkiyi sormadan hediye etmeyin.
@@ -102,7 +102,7 @@ seo_baslik: Budama Aletleri Nasıl Dezenfekte Edilir? Yöntemler
 seo_aciklama: Budama aletleri nasıl dezenfekte edilir? Temizlik, alkol ve seyreltik çamaşır suyu, ateş yanıklığında farklı yöntem, güvenlik ve aşınma önlemleri.
 ozet: Budama aletleri nasıl dezenfekte edilir sorusunun cevabı iki adımdır: önce temizlik, sonra dezenfeksiyon. Genel budamada yüzde 70 alkol pratiktir; ateş yanıklığı gibi bakteriyel hastalıkta seyreltik çamaşır suyu gerekir. Bekleme süresini, aşınmayı, güvenliği ve ne zaman uygulanacağını üniversite yayımlarına dayanarak yazdık.
 etiketler: budama aletleri, dezenfeksiyon, makas temizliği, ateş yanıklığı, hastalık bulaşması, alkol
-gorsel: bekliyor
+gorsel: budama-aletleri-dezenfekte
 gorsel_alt: Budama makasının bıçağını alkollü bezle silen eldivenli el ve yanında dezenfektan şişesi
 urunler: budama-makasi
 kisaca: Budama aletleri nasıl dezenfekte edilir: önce bıçaktaki öz ve kiri temizleyin, sonra genel budamada yüzde 70 izopropil alkolle silin; ateş yanıklığı gibi bakteriyel hastalıklı bitkide ise yaklaşık yüzde 10 seyreltik çamaşır suyuna daldırıp durulayın ve yağlayın. Dezenfeksiyonu hastalıklı ve sağlıklı bitki arasında, her ağaçtan sonra uygulayın.
@@ -191,7 +191,7 @@ seo_baslik: Salçalık Kapya Biber Yetiştirme: Tohumdan Hasada
 seo_aciklama: Salçalık kapya biber yetiştirme için tohum ekimi, fide süresi, sıcaklık, dikim zamanı, sulama ve kırmızı olgun hasat takvimini kaynaklara dayanarak anlattık.
 ozet: Salçalık kapya biber yetiştirme, ocak sonu şubatta ısıtmalı ortamda tohum ekimiyle başlar; fide 7–8 haftada hazır olur, don geçince dikilir ve kırmızı olgunlukta hasat edilir. Ekim derinliğini, sıcaklık sınırlarını, dikim aralığını, sulamayı ve hasat süresini kaynaklara göre yazdık.
 etiketler: kapya biber, salçalık biber, biber tohumu, biber fidesi, salça, hasat
-gorsel: bekliyor
+gorsel: salcalik-kapya-biber
 gorsel_alt: Bahçede kırmızı olgunlaşmış uzun konik kapya biberleri ile dalda yeşil ve kırmızı meyveler
 urunler: arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik, hg-fide-topragi
 kisaca: Salçalık kapya biber yetiştirme tohumdan başlar: ocak sonu ile şubatta ısıtmalı ve aydınlık ortamda tohum ekilir, fide 7–8 haftada dikime hazır olur ve don tehlikesi geçince (nisan sonu–mayıs) 15 ile 32 derece arasında büyüyen bahçeye dikilir. Kapya geç olgunlaşır; salçalık için meyveler kırmızı olgunlukta hasat edilir.
@@ -233,7 +233,7 @@ Fidenin ışık ve ısı ihtiyacı için [fide aydınlatması](/fide-aydinlatmas
 
 ## Fide bakımı ve dışarı alıştırma
 
-Fide dikim öncesinde 7–10 gün boyunca kademeli olarak dış ortama alıştırılır: önce birkaç saat, sonra gün boyu, en son geceleri dışarıda tutulur. Dikim anında fidenin 15–20 cm boyunda ve 6–8 gerçek yapraklı olması beklenir. Dikimde toprak sıcaklığının 16 derecenin altına düşmemesi gerektiği de örtü altı üretici rehberlerinde belirtilir. Fidelerin ilk haftalarda sert rüzgâr ve soğuk gecelerden korunması gerekir; soğuk gecelerde bir örtü ya da tünel işe yarar.
+Fide dikim öncesinde 7–10 gün boyunca kademeli olarak dış ortama alıştırılır: önce birkaç saat, sonra gün boyu, en son geceleri dışarıda tutulur. Dikim anında fidenin 15–20 cm boyunda ve 6–8 gerçek yapraklı olması beklenir. Açıkta dikim için toprak sıcaklığının en az 14 derece olması beklenir; örtü altı rehberlerde bu eşik 16 derece civarında verilir. Fidelerin ilk haftalarda sert rüzgâr ve soğuk gecelerden korunması gerekir; soğuk gecelerde bir örtü ya da tünel işe yarar.
 
 ## Dikim aralığı ve bakım
 
@@ -284,9 +284,9 @@ seo_baslik: Vermikülitte Tohum Çimlendirme: Nemli ve Hafif Ortam
 seo_aciklama: Vermikülitte tohum çimlendirme nasıl yapılır? İnce vermikülitin nem tutma özelliği, viyolde kullanım, üst örtü, sulama dengesi ve fide besini.
 ozet: Vermikülitte tohum çimlendirme, suyu sünger gibi tutan hafif bir mineralin tohuma sabit nem sağlamasına dayanır. İnce vermikülitin viyolde nasıl kullanılacağını, tek başına ve karışım oranlarını, üst örtü uygulamasını, aşırı sulama riskini ve fide için besin geçişini yazdık.
 etiketler: vermikülit, tohum çimlendirme, fide ortamı, steril ortam, viyol, çimlenme
-gorsel: bekliyor
+gorsel: vermikulitte-tohum-cimlendirme
 gorsel_alt: Fide viyolünde ince taneli, altın renkli vermikülit içinde yeni çıkmış minik fide filizleri
-urunler: hg-vermikulit, hg-fide-topragi
+urunler: hg-vermikulit, hg-fide-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Vermikülitte tohum çimlendirme için ince taneli vermikülit nemlendirilip viyole doldurulur, tohumlar yüzeye ekilir ve gerekirse üstü ince bir vermikülit katmanıyla örtülür. Vermikülit suyu tutar ve hafiftir; ama besin içermediği için çimlenen fideler iki gerçek yaprakta besleyici fide toprağına alınmalıdır. Aşırı sulama en sık hatadır.
 @govde
 Tohum çimlenmek için üç şeye ihtiyaç duyar: nem, ısı ve (türüne göre) ışık ya da karanlık. Ortamın görevi, nemi dengeli tutmak ve havayı kesmemektir. Vermikülit bu iş için kullanılan hafif ve steril bir ortamdır. Vermikülitte tohum çimlendirme özellikle küçük ve sabit nem isteyen tohumlar için tercih edilir. Aşağıda ne olduğunu, nasıl kullanıldığını ve nelere dikkat edilmesi gerektiğini anlatıyoruz.
@@ -318,7 +318,7 @@ Vermikülitle tohum çimlendirmenin üç yaygın yolu vardır:
 
 Hangi tohumun örtülüp hangisinin yüzeyde bırakılacağı türe bağlıdır: ışıkla çimlenen çok küçük tohumlar (petunya, bazı otlar) hiç örtülmez ya da en fazla çok ince bir tabaka alır. Ekim derinliği için [tohum ekim derinliği tablosu](/tohum-ekim-derinligi-tablosu) yazısına bakın.
 
-[ürün:hg-vermikulit]
+[ürün:hg-vermikulit,hg-vermikulit-superfine-50-lt]
 
 ## Adım adım uygulama
 

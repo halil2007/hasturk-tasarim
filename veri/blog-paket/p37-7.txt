@@ -9,7 +9,7 @@ seo_baslik: Balkon Çiçeklerini Gübreleme: Sıklık ve Program
 seo_aciklama: Balkon çiçeklerini gübreleme programı: petunya ve begonyada nisandan eylüle sıklık, yavaş salınımlı ile sıvı gübre birlikteliği, eksiklik belirtileri.
 ozet: Mart sonunda dolu dolu aldığınız balkon çiçekleri mayısta neden soluk? Saksıdaki sınırlı toprakta besinin nasıl tükendiğini, hangi çiçeğin ne kadar beslenmesi gerektiğini ve nisandan eylüle kadar işleyen bir programı anlattık.
 etiketler: balkon çiçeği, gübreleme, petunya, begonya, saksı, sıvı gübre, yavaş salınımlı gübre
-gorsel: bekliyor
+gorsel: p37-balkon-cicek-gubre
 gorsel_alt: Balkon korkuluğunda sarkan pembe petunya ve beyaz begonya dolu saksılar
 urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hasturk-sivi-solucan-gubresi, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Balkon çiçeklerini gübreleme işi iki ayaklıdır: dikimde toprağa karışan yavaş salınımlı ya da organik bir temel, ardından petunya gibi çok çiçek veren türlerde haftada ya da iki haftada bir seyreltilmiş sıvı gübre. Saksıda toprak az, sulama sık olduğu için besin çabuk yıkanır. Gübreyi nemli toprağa, sabah ve etiketteki dozda verin.
@@ -20,7 +20,7 @@ Balkon çiçeklerini gübreleme, çoğu kişinin ilk iki ay sonra fark ettiği b
 
 Açık toprakta bir bitkinin kökleri metrelerce uzanır ve yağmurla yıkanan besinin bir kısmını derinden geri toplar. Saksıda ise tüm dünyası birkaç litredir. Aynı hacimde, çok daha sık sulanır; her sulamada bir miktar çözünebilir besin saksının dibinden taşar.
 
-Arkansas Üniversitesi Extension'ın saksı bahçeciliği notu, saksıdaki petunyaların iyi görünmesi için haftalık, suda çözünen gübre uygulaması gerektiğini söylüyor; ayrıca dikimde yavaş salınımlı bir gübre katılıp aralarda sıvı beslemenin yaklaşık iki haftada bir yapılabileceğini anlatıyor ([University of Arkansas Extension, saksı gübreleme](https://uaex.uada.edu/yard-garden/in-the-garden/reference-desk/container-gardening/fertilizing.aspx)). İki sayıyı karşılaştırdığınızda aslında çelişki yok: Petunya çok doymayan bir bitkidir ve besin istekli türdür; yavaş salınımlı gübre alt yapı sağlıyorsa sıvı gübre aralıkları uzayabilir.
+Arkansas Üniversitesi Extension'ın saksı bahçeciliği notu, saksıdaki petunyaların iyi görünmesi için haftalık, suda çözünen gübre uygulaması gerektiğini söylüyor; ayrıca dikimde yavaş salınımlı bir gübre katılıp aralarda sıvı beslemenin yaklaşık iki haftada bir yapılabileceğini anlatıyor ([University of Arkansas Extension, saksı gübreleme](https://uaex.uada.edu/yard-garden/in-the-garden/reference-desk/container-gardening/fertilizing.aspx)). İki sayıyı karşılaştırdığınızda aslında çelişki yok: Petunya besin isteği yüksek bir türdür; yavaş salınımlı gübre alt yapı sağlıyorsa sıvı gübre aralıkları uzayabilir.
 
 Hazır saksı topraklarının içinde çoğu zaman başlangıç besini bulunur ve bu birkaç hafta yeter. Ardından düzenli beslemeye geçilir. Balkonunuz güneşli ve rüzgârlıysa, saksı küçük ve sulama sık ise bu süre kısalır.
 

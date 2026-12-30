@@ -9,7 +9,7 @@ seo_baslik: Arı Su Kaynağı: Bahçede Güvenli Suluk Yapımı
 seo_aciklama: Arı su kaynağı nasıl hazırlanır? Sığ kap, taş ya da mantar ayaklık, temiz su, yer seçimi ve bakım; arıların boğulmadan su içebileceği güvenli suluk rehberi.
 ozet: Arı su kaynağı, arıların boğulmadan su içebilmesi için sığ bir kaba konan taş ya da mantar gibi tutunma noktalarından oluşur. Temiz suyun düzenli yenilenmesi ve doğru yer, sivrisinek ve hastalık riskini azaltır.
 etiketler: arı suluğu, arı su kaynağı, bahçede arı, tozlaşma, yararlı böcek, bal arısı
-gorsel: bekliyor
+gorsel: p32-ari-suluk
 gorsel_alt: Sığ bir seramik tabakta yarısı su altında kalan çakıl taşları, taşların üzerinde su içen birkaç arı
 urunler: arzuman-lavanta-tohumu-100-adet, arzuman-papatya-tohumu-100-adet
 kisaca: Arı su kaynağı için sığ bir kap alın, içine yarıya kadar çakıl taş ya da mantar parçaları koyun ve taşların üstü kuru kalacak kadar temiz su doldurun. Arılar yüzemez; tutunma noktası olmayan derin su onları boğar. Kabı gölgeli, rüzgârsız ve kovandan uzakça bir yere koyun, suyu sık değiştirin.
@@ -113,7 +113,7 @@ seo_baslik: Bahçede Güneş ve Kene Önlemi: Neler Yapılır?
 seo_aciklama: Bahçede güneş ve kene önlemi nasıl alınır? Kapalı giysi, çalışma saati, su ve mola; çalışma sonrası kene kontrolü ve kene tutunursa yapılacaklar.
 ozet: Bahçede güneş ve kene önlemi, bahar ve yaz çalışmasında iki ayrı riske karşı alınan basit tedbirlerdir: Güneşe karşı gölge, su ve kapalı giysi; keneye karşı örtücü giysi, çalışma sonrası vücut kontrolü ve doğru müdahale.
 etiketler: kene, güneş çarpması, bahçe güvenliği, kene ısırığı, sıcak çarpması, kapalı giysi
-gorsel: bekliyor
+gorsel: p32-kene
 gorsel_alt: Yüksek otların bulunduğu bahçe kenarında eldiven ve şapkalı bir bahçıvan, yanında su matarası
 urunler: raco-yabani-ot-sokme-aleti
 kisaca: Bahçede güneş ve kene önlemi iki ayrı tedbir ister. Güneşe karşı en sıcak saatlerde çalışmayın, gölge, su ve mola verin, şapka takın. Keneye karşı yüksek otlu alanda vücudu örten giysi giyin, pantolon paçalarını çoraba sokun, çalışma sonrası vücudu kontrol edin; tutunan keneyi sağlık kuruluşunda çıkarttırın.
@@ -168,7 +168,7 @@ Kene çıkarıldıktan sonra on günlük süre içinde halsizlik, iştahsızlık
 
 ## Bölgeye ve mevsime göre risk
 
-Kene, nemli ve bitki örtüsü yoğun bölgelerde (Karadeniz kıyıları, orman kenarları) ve tarla ve otlak yaygın bölgelerde (İç Anadolu, Doğu Anadolu) riskin yüksek olduğu yerlerde görülür. Ege ve Akdeniz'de de bahçe ve zeytinlik çalışmasında karşılaşılır. Güneş riski ise tüm Türkiye'de nisandan itibaren artar; güney bölgelerde mayıs ve haziranda, iç bölgelerde yaz ortasında en yüksektir. Bu yüzden bahçede güneş ve kene önlemi, bahardan itibaren alışkanlık hâline getirilmelidir.
+Kene, nemli ve bitki örtüsü yoğun bölgelerde (Karadeniz kıyıları, orman kenarları) ve tarla ve otlak yaygın bölgelerde (İç Anadolu, Doğu Anadolu) riskin yüksek olduğu yerlerde görülür. Ege ve Akdeniz'de de bahçe ve zeytinlik çalışmasında karşılaşılır. Güneş riski ise tüm Türkiye'de nisandan itibaren artar ve haziran–ağustos döneminde en yüksek düzeye çıkar; yüksek rakımlı iç bölgelerde serin havada bile güneş yakar. Bu yüzden bahçede güneş ve kene önlemi, bahardan itibaren alışkanlık hâline getirilmelidir.
 
 ## Kene ve bahçe düzeni: yaşam alanını küçültmek
 
@@ -210,7 +210,7 @@ seo_baslik: Evde Domates Konservesi: Kavanoz ve Sterilizasyon
 seo_aciklama: Evde domates konservesi nasıl yapılır? Kavanoz hazırlama, asit ekleme, haşlama süresi, kapak ve saklama; güvenli konserve için üniversite kaynaklı kurallar.
 ozet: Evde domates konservesi güvenli olsun diye asitlendirilir: Her kavanoza limon suyu ya da sitrik asit eklenir, kavanozlar kaynar suda haşlanır. Süre kavanoz boyutuna, dolgu biçimine ve rakıma göre değişir.
 etiketler: domates konservesi, kavanoz hazırlama, sterilizasyon, asitlendirme, kış hazırlığı, evde konserve
-gorsel: bekliyor
+gorsel: p32-domates-konserve
 gorsel_alt: Mutfak tezgâhında sıralı cam kavanozlarda bütün ve doğranmış domatesler, yanında limon ve kapaklar
 urunler: altinvadi-koy-tipi-domates-tohumu-5-gr, arzuman-marmande-domates-tohumu
 kisaca: Evde domates konservesi için kavanozlar temiz ve sıcak olmalı, her kavanoza limon suyu ya da sitrik asit eklenmeli ve kavanozlar kaynar su banyosunda haşlanmalıdır. Domatesin asitliği değişkendir; asit eklemeden yapılan konserve güvenli sayılmaz. Süre; kavanoz boyutuna, dolgu biçimine ve rakıma göre kaynaktan seçilir.

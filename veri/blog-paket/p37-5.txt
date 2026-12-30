@@ -9,10 +9,10 @@ seo_baslik: Mercanköşk Yetiştirme: Saksıda ve Bahçede Rehber
 seo_aciklama: Mercanköşk yetiştirme rehberi: kekikten farkı, tohum ya da fideyle başlama, güneşli süzek toprak, çiçeklenmeden önce hasat ve kışı geçirme yolları.
 ozet: Mercanköşk, kekik ailesinin daha yumuşak ve tatlı kokulu üyesidir ve en çok sıcak yazlarda mutfak saksısında mutlu olur. Tohumdan ve fideden nasıl başlanacağını, hasadın en iyi zamanını ve soğuk bölgede kışlatmayı anlattık.
 etiketler: mercanköşk, kekik, aromatik bitki, saksı, baharat, mutfak bahçesi
-gorsel: bekliyor
+gorsel: p37-mercankosk
 gorsel_alt: Terakota saksıda küçük oval yapraklı, yeşil mercanköşk bitkisi ve yanında makas
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-kati-solucan-gubresi
-kisaca: Mercanköşk yetiştirme, güneşli, süzek bir toprakta ve fazla sulamadan kaçınarak kolayca yapılır. Kekikle aynı cinsten olan bu bitki soğuğa dayanıksızdır; çoğu yerde tek yıllık gibi büyütülür. Çiçek tomurcukları açmadan önce kısa sürgün uçlarını kesin. Soğuk bölgede saksıda yetiştirip sonbaharda içeri almak, bitkiyi bir sonraki yıla taşıyabilir.
+kisaca: Mercanköşk yetiştirme, güneşli, süzek bir toprakta ve fazla sulamadan kaçınarak kolayca yapılır. İzmir kekiğiyle aynı cinsten (Origanum) olan bu bitki soğuğa dayanıksızdır; çoğu yerde tek yıllık gibi büyütülür. Çiçek tomurcukları açmadan önce kısa sürgün uçlarını kesin. Soğuk bölgede saksıda yetiştirip kışın içeri alabilirsiniz.
 @govde
 Mercanköşk yetiştirme fikri çoğu zaman bir tarifle başlar: Tarifte mercanköşk yazıyor, kavanozun üstünde ise kekik. İkisi aynı mı? Değil, ama akrabadır. Mercanköşk (Origanum majorana) kekikle aynı cinse girer; yaprakları daha yuvarlak ve yumuşak, kokusu ise daha tatlı ve hafiftir. Yemeklerde, özellikle et ve baklagil yemeklerinde, çorbalarda ve salatalarda kullanılır. Evde yetiştirmek kolaydır, ama bir noktayı baştan bilmek gerekir: Bu bitki ısıyı sever, soğukta zorlanır. Aşağıda mercanköşk yetiştirme işini tohumdan hasada, kışlatmaya kadar adım adım anlattık.
 
@@ -26,7 +26,7 @@ Koku farkı, mutfakta belirleyicidir. Kekik keskin ve baharatlıdır; mercankö�
 
 ## Tohumla mı fideyle mi başlamalı?
 
-Mercanköşk tohumları çok küçüktür; bu yüzden tohumdan başlamak sabır ister. Çimlenme genelde on beş yirmi günü bulur ve fideler başlangıçta çok incedir. Aceleniz yoksa tohumu sıcak bir pencere önünde, hafif bir ekim toprağında, yüzeye çok ince örtecek şekilde ekin. Toprağı sürekli nemli, ama sulu tutmayın.
+Mercanköşk tohumları çok küçüktür; bu yüzden tohumdan başlamak sabır ister. Çimlenme genelde bir iki hafta sürer ve fideler başlangıçta çok incedir. Aceleniz yoksa tohumu sıcak bir pencere önünde, hafif bir ekim toprağında, yüzeye çok ince örtecek şekilde ekin. Toprağı sürekli nemli, ama sulu tutmayın.
 
 Daha rahat bir başlangıç için hazır fide almak iyi bir yoldur. Fideyi almadan önce yapraklarının canlı yeşil olmasına, köklerin saksı deliğinden dışarı taşmamasına ve gövdede kararma ya da leke olmamasına bakın.
 

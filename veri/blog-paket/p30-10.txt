@@ -9,7 +9,7 @@ seo_baslik: Bitkiyi Dışarı Çıkarma Zamanı: Balkona Ne Zaman?
 seo_aciklama: Bitkiyi dışarı çıkarma zamanı gece sıcaklığına bağlıdır. Salon bitkileri için eşik sıcaklık, bölgeye göre takvim, kademeli alıştırma ve geri alma.
 ozet: Kış boyunca içeride duran saksı bitkilerini erken dışarı çıkarmak, geç kalmaktan daha tehlikelidir. Bitkiyi dışarı çıkarma zamanının gece sıcaklığına nasıl bağlandığını, bölgeye göre kaba takvimi, hangi bitkinin ilk, hangisinin son çıkacağını, ilk haftanın düzenini ve geri alma işaretlerini anlattık.
 etiketler: bitkiyi dışarı çıkarma, salon bitkisi balkon, ilkbahar bakımı, gece sıcaklığı, saksı bitkisi, bitki alıştırma
-gorsel: bekliyor
+gorsel: p30-bitkiyi-disari-cikarma-zamani
 gorsel_alt: Balkon korkuluğunun yanında sıralanmış saksılarda salon bitkileri ve yanda bir termometre
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-tum-bitkiler-genel-kullanim-bitki-besini
 kisaca: Bitkiyi dışarı çıkarma zamanı, gece sıcaklığı sürekli 15 °C civarının (yaklaşık 60 °F) üstüne çıktığında gelir; çoğu bölgede bu mayıs başı ile ortasıdır. İlk günlerde bitki serin gölgede başlar, birkaç hafta içinde kademeli olarak daha aydınlık yere alınır. 10 °C altı gece tropikal bitkiler için risklidir.
@@ -94,12 +94,12 @@ seo_baslik: İsot Biberi Yetiştirme: Urfa Biberi Bahçede Olur mu?
 seo_aciklama: İsot biberi yetiştirme için fide, sıcaklık, güneş, sulama, hasat ve isot yapımı. Urfa biberi Şanlıurfa dışında yetişir mi? Terletme ve kurutma.
 ozet: İsot, Şanlıurfa'nın koyu mor-siyah, hafif dumanlı kuru biberidir; yetişmesi kadar işlenmesi de ona özgüdür. İsot biberi yetiştirmenin fide ve dikim zamanını, sıcak ve kurak iklim isteğini, hasadı, güneşte kurutma ve terletmeyi, Şanlıurfa dışında nelerin beklenebileceğini anlattık.
 etiketler: isot, Urfa biberi, isot biberi, acı biber, kuru biber, Şanlıurfa
-gorsel: bekliyor
+gorsel: p30-isot-biberi-yetistirme
 gorsel_alt: Güneşte tabaklara serilmiş, koyu mor ve siyaha dönmüş kurutulmuş isot biberleri
 urunler: arzuman-aci-kil-biber-tohumu-10-gr, hg-bol-verimli-sebze-topragi
 kisaca: İsot biberi yetiştirme, Şanlıurfa'nın sıcak ve kurak iklimine uyumlu bir biberle yapılır: fide serada hazırlanır, mayıs civarında tarlaya dikilir, ağustos-ekim arası hasat edilir. Biber kırmızıya dönünce toplanır, güneşte kurutulur, terletilir ve koyu mor-siyah renk alır. Bu işlemin bölge iklimi ve geleneğiyle bağı güçlüdür.
 @govde
-İsot, Şanlıurfa mutfağının "acısı"dır: Kuru, koyu mor-siyah, hafif tatlı dumanlı kokulu pul biber. Güneşin ve ustalığın birlikte yarattığı bir üründür. İsot biberi yetiştirme, bu yüzden hem bir biber yetiştirme işi hem de bir işleme sanatıdır. Bu yazı bahçıvanın ilk yarısını, yani biberi yetiştirmeyi anlatıyor; ikinci yarıda ise isotun gerçekte nasıl oluştuğuna ve Şanlıurfa dışında nelerin beklenebileceğine bakıyoruz.
+İsot, Şanlıurfa mutfağının "acısı"dır: Kuru, koyu mor-siyah, hafif tatlı dumanlı kokulu pul biber. Güneşin ve emeğin birlikte yarattığı bir üründür. İsot biberi yetiştirme, bu yüzden hem bir biber yetiştirme işi hem de bir işleme sanatıdır. Bu yazı bahçıvanın ilk yarısını, yani biberi yetiştirmeyi anlatıyor; ikinci yarıda ise isotun gerçekte nasıl oluştuğuna ve Şanlıurfa dışında nelerin beklenebileceğine bakıyoruz.
 
 ## İsot nedir?
 
@@ -137,7 +137,7 @@ Ev ölçeğinde bu işlemi uygulamak mümkündür ama sonucun Şanlıurfa isotuy
 
 ## Gerçekçi beklentiler
 
-İsot biberi yetiştirme, iyi bir sıcak mevsim biberi yetiştirmektir; isot yapmak ise ayrı bir uzmanlıktır. Bahçenizde yetişen biber taze, kuru ya da pul biber olarak tadılabilir; Urfa isotunun kimliğini taşımaz. Bu bir kusur değil, bir sınırdır. Yerel çeşitleri yaşatmak için tohum saklamak istiyorsanız [ata tohumu saklama](/ata-tohumu-saklama) yazısına bakın; biber tohumu çapraz tozlaşmaya açıktır, farklı biberleri birbirinden uzak tutun.
+İsot biberi yetiştirme, iyi bir sıcak mevsim biberi yetiştirmektir; isot yapmak ise ayrı bir zanaattir. Bahçenizde yetişen biber taze, kuru ya da pul biber olarak tadılabilir; Urfa isotunun kimliğini taşımaz. Bu bir kusur değil, bir sınırdır. Yerel çeşitleri yaşatmak için tohum saklamak istiyorsanız [ata tohumu saklama](/ata-tohumu-saklama) yazısına bakın; biber tohumu çapraz tozlaşmaya açıktır, farklı biberleri birbirinden uzak tutun.
 
 Biber çeşitleri hakkında geniş bir bakış için [biber çeşitleri](/biber-cesitleri) yazısını okuyabilirsiniz.
 
@@ -166,10 +166,10 @@ seo_baslik: Nane Çeşitleri: Bahçe, Limon ve Çikolata Nanesi
 seo_aciklama: Nane çeşitleri arasındaki fark nedir? Bahçe, limon, portakal ve çikolata nanesinin aroma farkı, saksıda yetiştirme, yayılma kontrolü ve çoğaltma.
 ozet: Nane yüzlerce çeşide sahip bir cinstir ve bahçıvan için asıl ayrım aroma ve yayılmadır. Nane çeşitlerini bahçe nanesi, yarpuz, limon, portakal ve çikolata nanesi üzerinden karşılaştırdık; yayılma sorunu ve saksıda tutma, çoğaltma ve hangi çeşidin ne için uygun olduğunu anlattık.
 etiketler: nane çeşitleri, bahçe nanesi, çikolata nanesi, limon nanesi, portakal nanesi, nane yayılması
-gorsel: bekliyor
+gorsel: p30-nane-cesitleri
 gorsel_alt: Saksılarda yan yana büyüyen farklı yaprak biçimli ve renkli nane bitkileri
-urunler: cikolata-kokulu-nane-fidesi-6-adet, portakal-kokulu-nane-fidesi-6-adet, kokulu-nane-fidesi-karisik-set-6-adet
-kisaca: Nane çeşitleri iki ana grupta toplanır: yeşil (bahçe) nanesi ile yarpuz benzeri tatlı ve ferah aromalılar, bir de limon, portakal ve çikolata gibi meyve ve çikolata notalı melezler. Tüm naneler köksapla yayılır; bu yüzden çoğu zaman saksıda ya da sınırlandırılmış alanda yetiştirilir. Çikolata nanesi nane hibritidir ve genelde tohum yapmaz.
+urunler: cikolata-kokulu-nane-fidesi-6-adet, kokulu-nane-fidesi-karisik-set-6-adet, hg-aromatik-bitkiler-icin-saksi-topragi
+kisaca: Nane çeşitleri iki ana grupta toplanır: yeşil (bahçe) nanesi, biber nanesi ve yarpuz gibi klasik naneler, bir de limon, portakal ve çikolata gibi meyve ve çikolata notalı melezler. Tüm naneler köksapla yayılır; bu yüzden çoğu zaman saksıda ya da sınırlandırılmış alanda yetiştirilir. Çikolata nanesi nane hibritidir ve genelde tohum yapmaz.
 @govde
 Bir nane bitkisi aldığınızda hangi nane olduğunu bilmek çoğu zaman kolay değildir. Çay için, mojito için, çorbaya serpmek için ve süs olarak aynı bitkiyi kullanmak zorunda değilsiniz. Nane çeşitleri aroma, yaprak biçimi ve yayılma gücü açısından birbirinden belirgin ayrılır; hepsinin ortak noktası ise köksapla (yeraltı gövdesiyle) agresif biçimde yayılmalarıdır.
 
@@ -177,7 +177,7 @@ Bir nane bitkisi aldığınızda hangi nane olduğunu bilmek çoğu zaman kolay 
 
 Nane, Mentha cinsine aittir. Kaynaklar cinste yirmi beş kadar iyi tanımlı tür bulunduğunu ve adlandırılmış çeşit sayısının beş yüzü aştığını yazar; bazı kaynaklar 600'den çok çeşit sayar. Bu çeşitliliğin büyük bölümü melezlerden gelir; doğada nane türleri kolay melezleşir. Bu yüzden aynı ad iki farklı bitki için, iki farklı ad aynı bitki için kullanılabilir.
 
-Bahçıvan için üç temel grup yeterlidir: yeşil nane (Mentha spicata ve yakınları), biberiye ya da nane türü (Mentha piperita) ve meyve ya da başka notalı melezler. Yeşil nane yemeklerde ve çaylarda en yaygın kullanılandır; hafif tatlı ve ferah bir aroması vardır. Biberiyeli nane (peppermint) menten oranı yüksek, daha keskin ve serin bir aroma verir. Kaynaklar peppermint'in sıklıkla yemeklerde aroma için, spearmint'in ise taze taze yenen bir tür olarak anıldığını yazar.
+Bahçıvan için üç temel grup yeterlidir: yeşil nane (Mentha spicata ve yakınları), biber nanesi (Mentha × piperita) ve meyve ya da başka notalı melezler. Yeşil nane yemeklerde ve çaylarda en yaygın kullanılandır; hafif tatlı ve ferah bir aroması vardır. Biber nanesi (peppermint) mentol oranı yüksek, daha keskin ve serin bir aroma verir. Biber nanesi daha çok çay, tatlı ve aroma için; yeşil nane ise taze olarak yemekte ve salatada kullanılır.
 
 | Nane | Aroma | Kullanım |
 |---|---|---|
@@ -222,7 +222,7 @@ Nane çok kolay çoğalır. Sürgün ucundan 8–10 cm'lik bir çelik alıp alt 
 Birden çok nane çeşidi dikecekseniz her birini ayrı bir saksıya yerleştirin, etiketleyin ve zaman zaman yaprağını ezip kokusunu kontrol edin. Böylece hangi saksının hangi nane olduğunu karıştırmazsınız ve melezleşme kaynaklı aroma kaymasını fark edersiniz.
 @sss
 S: Nane çeşitleri arasında en yaygın olanları hangileridir?
-C: Yeşil bahçe nanesi (spearmint) ve biberiyeli nane (peppermint) en yaygınlardır; bunların yanında limon, portakal, greyfurt, bergamot ve çikolata gibi kokulu melez naneler de yetiştirilir.
+C: Yeşil bahçe nanesi (spearmint) ve biber nanesi (peppermint) en yaygınlardır; bunların yanında limon, portakal, greyfurt, bergamot ve çikolata gibi kokulu melez naneler de yetiştirilir.
 
 S: Çikolata nanesi tohumdan çıkar mı?
 C: Genellikle çıkmaz; çikolata nanesi bir peppermint melezi olarak tarif edilir ve kaynaklara göre steril, yani tohum üretmeyen bir çeşittir. Çelik ve bölmeyle çoğaltılır.
@@ -244,7 +244,7 @@ seo_baslik: Fesleğen Çeşitleri: Mor, Limonlu, Tarçınlı, Yeşil
 seo_aciklama: Fesleğen çeşitleri arasında fark nedir? Genovese, Tay, mor, limonlu ve tarçınlı çeşidin aroma farkı, soğuğa duyarlılık, çiçek koparma ve ekim zamanı.
 ozet: Fesleğen kardeşler gibi görünse de her çeşidin aroması, yaprak biçimi ve kullanımı farklıdır. Fesleğen çeşitlerini yeşil (pesto), Tay, mor, limonlu ve tarçınlı gruplarına ayırdık; ortak ihtiyaçlarını, soğuğa duyarlılığını, çiçek koparma ve uç alma kurallarını ve ekim zamanını anlattık.
 etiketler: fesleğen çeşitleri, Genovese fesleğen, mor fesleğen, limonlu fesleğen, Tay fesleğeni, tarçınlı fesleğen
-gorsel: bekliyor
+gorsel: p30-feslegen-cesitleri
 gorsel_alt: Aynı tezgâhta yeşil, mor ve küçük yapraklı farklı fesleğen çeşitleri saksılarda
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hg-fide-topragi
 kisaca: Fesleğen çeşitleri aromasına göre ayrılır: Genovese pesto ve salata, Tay çeşitleri baharatlı yemekler, mor çeşitler (Dark Opal, Osmin) renk ve süs, limonlu ve tarçınlı çeşitler çay ve tatlı içindir. Hepsi soğuğa duyarlıdır; 10 °C civarında yapraklar kararabilir. Çiçek tomurcuğunu koparmak yaprak üretimini sürdürür.
@@ -318,7 +318,7 @@ seo_baslik: Çilek Çeşitleri: Albion, Sabrina ve Yediveren
 seo_aciklama: Çilek çeşitleri arasında fark nedir? Kısa gün ve gün nötr (yediveren) tipler, Albion'un özellikleri, ilk yılda meyve alma ve saksı ya da bahçe için seçim.
 ozet: Çilek çeşidi seçmek, meyvenin tadından çok ne zaman ve kaç kez meyve vereceğiyle ilgilidir. Çilek çeşitlerini kısa gün ve gün nötr (yediveren) gruplarına ayırdık; Albion'un özelliklerini, stolon yönetimini, ilk yıl meyve alma farkını ve bahçe, saksı ve kule için seçim ölçütlerini anlattık.
 etiketler: çilek çeşitleri, Albion çileği, yediveren çilek, gün nötr çilek, kısa gün çileği, çilek fidesi
-gorsel: bekliyor
+gorsel: p30-cilek-cesitleri
 gorsel_alt: Beyaz çiçekli ve olgun kırmızı meyveli çilek bitkileri saksı kenarından sarkıyor
 urunler: albion-cilek-fidesi-6-adet, albion-cilek-fidesi-ciceli-12-adet, hg-cilek-topragi
 kisaca: Çilek çeşitleri iki ana grupta incelenir: Kısa gün (mayıs çileği) tipleri yılda bir kez, ilkbaharda büyük bir ürün verir; gün nötr (yediveren) tipleri sıcaklık uygun olduğu sürece sezon boyunca meyve verir ve dikim yılında meyve alınır. Albion gün nötr bir çeşittir; büyük, sert, güzel renkli meyveleriyle bilinir.
@@ -404,7 +404,7 @@ seo_baslik: Bağ Sulaması: Asmada Damla Sulama Dönemleri
 seo_aciklama: Bağ sulaması nasıl planlanır? Tomurcuk patlamasından hasada damla sulama dönemleri, çiçeklenmede stres ve ben düşme sonrası kısıntı.
 ozet: Asmanın su ihtiyacı dönemden döneme değişir; çiçeklenmede stres verimi düşürür, ben düşmeden sonra aşırı su meyve kalitesini bozar. Bağ sulamasının dönemlerini, damla sulamada sıklığı ve kısıntı mantığını Kaliforniya Üniversitesi ve FAO kaynaklarına dayanarak anlattık; kaynakların bölgesel sınırını belirttik.
 etiketler: bağ sulaması, asma sulama, damla sulama, ben düşme, çiçeklenme, sulama programı
-gorsel: bekliyor
+gorsel: p30-bag-sulamasi
 gorsel_alt: Asma sırası boyunca uzanan damla sulama borusu ve gelişen üzüm salkımları
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Bağ sulaması dönemlere göre ayarlanır: Tomurcuk patlaması ile çiçeklenme arasında su ihtiyacı büyük ölçüde kış nemiyle karşılanır; çiçeklenme ile ben düşme arası asma strese sokulmaz; ben düşmeden hasada aşırı su meyve boyutunu ve rengini bozabilir. UC kaynakları yaz ortasından sulamayı azaltmayı önerir; tarihler Kaliforniya'ya aittir.

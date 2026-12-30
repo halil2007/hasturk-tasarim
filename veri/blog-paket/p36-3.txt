@@ -9,7 +9,7 @@ seo_baslik: Dal Eğme: Genç Meyve Ağacında Dal Açısını Genişletme
 seo_aciklama: Dal eğme nasıl yapılır? Elma, armut ve kirazda dal açısı kaç derece olmalı, mandal, kürdan ve ağırlıkla ne zaman açılır, ne zaman çıkarılır; adım adım rehber.
 ozet: Dik çıkan dal ilk meyve yükünde gövdeden kopabilir; dal eğme bu riski dal daha incecikken ortadan kaldırır. Üniversite yayım servislerinin önerdiği açıları, zamanlamayı, mandal, kürdan ve ağırlık yöntemlerini ve ne zaman çıkarılacağını karşılaştırdık.
 etiketler: dal eğme, dal açısı, genç meyve ağacı, elma, armut, kiraz, ağaç terbiyesi
-gorsel: bekliyor
+gorsel: dal-egme
 gorsel_alt: Genç bir elma ağacının gövdesinden çıkan ince bir yan dalın mandalla dışarı doğru açılmış hali
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Dal eğme, gövdeye dik açıyla çıkan genç dalları mandal, kürdan, çıta ya da ağırlıkla yatıklaştırma işidir. Hedef gövdeye göre yaklaşık 45-60 derecelik açıdır. En kolay zaman dalın henüz 8-10 cm uzunlukta ve yeşil olduğu ilkbahardır; mandal çoğu yayımda altı hafta ile sezon sonu arasında takılı bırakılır.
@@ -33,7 +33,7 @@ Kaynaklar açı rakamlarında birbirinden biraz ayrılır, çünkü kimi gövded
 | Purdue Üniversitesi | ana gövde ile yan dal arasında 60-70 derece | [Purdue, meyve ağacı terbiyesi ve budama](https://extension.purdue.edu/county/vigo/_docs/Training-and-Pruning-Fruit-Trees.pdf) |
 | Missouri Üniversitesi | 60 dereceden dar tüm yan dallar 60 dereceye açılır | [Missouri Extension, meyve yetiştirme](https://extension.missouri.edu/publications/mg6) |
 
-Çok açmayın. Georgia Üniversitesi, 60 dereceden fazla açılan dalların üst yüzünde güçlü sürgünler (kollar) çıkardığını belirtiyor ([Georgia Extension, ev bahçesi meyve ağacı budama teknikleri](https://extension.uga.edu/publications/detail.html?number=C1087&title=home-fruit-orchard-pruning-techniques)). Yani dalı yere yatırmak, dalı değil sürgünü büyütür. Pratikte dalı gövdeden iki el eni kadar uzaklaştırıp yatay ile dik arasında, dik tarafa yakın tutmak makul bir hedeftir.
+Çok açmayın. Georgia Üniversitesi, 60 dereceden fazla açılan dalların üst yüzünde güçlü sürgünler (kollar) çıkardığını belirtiyor ([Georgia Extension, ev bahçesi meyve ağacı budama teknikleri](https://extension.uga.edu/publications/detail.html?number=C1087&title=home-fruit-orchard-pruning-techniques)). Yani dalı yere yatırmak, dalı değil sürgünü büyütür. Pratikte dalı gövdeden iki el eni kadar uzaklaştırıp yatay ile dik arasında, kabaca ortada tutmak makul bir hedeftir.
 
 ## Dal eğme ne zaman yapılır?
 

@@ -109,7 +109,7 @@ seo_baslik: Barış Çiçeği Bölme: Sıkışan Bitkiyi İkiye Ayırın
 seo_aciklama: Barış çiçeği bölme işlemi sıkışmış saksıdaki bitkiyi ikiye ayırarak gençleştirir. Zamanı, kök topağını ayırma adımlarını ve bölünen bitkinin bakımını öğrenin.
 ozet: Barış çiçeğiniz saksıdan taştı, kökler delikten çıktı ve yapraklar küçüldü. Barış çiçeği bölme işleminin ne zaman yapılacağını, kök topağını bozmadan nasıl ayıracağınızı ve iki yeni bitkinin ilk haftalarını nasıl geçireceğinizi adım adım anlattık.
 etiketler: barış çiçeği bölme, barış çiçeği, spathiphyllum, bitki bölme, saksı değiştirme, çoğaltma
-gorsel: bekliyor
+gorsel: baris-cicegi-bolme-saksida
 gorsel_alt: Saksıdan çıkarılmış barış çiçeğinin kök topağı iki parçaya ayrılmak üzere eldeki kökleriyle tutuluyor
 urunler: baris-cicegi-spathiphyllum-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Barış çiçeği bölme işlemi baharda, bitki çiçek açmıyorken yapılır. Kök topağı elle ya da temiz bir bıçakla ikiye ayrılır; her parçada yaprak ve sağlam kök olmalıdır. Parçalar daha küçük saksılara aynı derinlikte dikilir ve ilk günler fazla sulanmaz.
@@ -215,7 +215,7 @@ seo_baslik: Pastinak Yetiştirme: Tohum Neden Çıkmaz?
 seo_aciklama: Pastinak yetiştirme sabır ister: taze tohum, ılık toprak ve nemli yüzey şarttır. Çıkış süresini, çıkmama nedenlerini ve kökün ne zaman söküleceğini öğrenin.
 ozet: Pastinak tohumunu ektiniz ve üç hafta sonra hâlâ tek bir sürgün yok. Yeni tohumun neden bu kadar önemli olduğunu, çıkış sürenin ne kadar uzayabileceğini, nemli tutma püf noktalarını ve kökün hangi zaman sökülmesi gerektiğini anlattık.
 etiketler: pastinak, pastinak yetiştirme, kök sebze, tohum çimlenme, kış sebzesi, tohum ekimi
-gorsel: bekliyor
+gorsel: pastinak-yetistirme-tohum
 gorsel_alt: Toprak yüzeyinde sıralar halinde yeni çıkmış ince pastinak fideleri ve bir elde sökülmüş pastinak kökü
 urunler: arzuman-nantes-havuc-tohumu-10-gr, hg-bol-verimli-sebze-topragi
 kisaca: Pastinak yetiştirme taze tohumla başlar: tohum bir yıldan eskiyse çoğu zaman çimlenmez. Soğuk toprakta çıkış üç dört haftayı bulur, sıcak ve nemli yüzeyde daha hızlıdır. Kökler sonbaharda yapraklar sarardıktan sonra, ilk soğuklarda tatlanınca sökülür.
@@ -325,7 +325,7 @@ seo_baslik: Mandalinada Kabuk Kabarması: Nedenleri
 seo_aciklama: Mandalinada kabuk kabarması, kabuğun etten ayrılıp şişmesidir. İri meyve, geç hasat, azot ve düşük meyve yükü gibi nedenleri ve alınacak önlemleri öğrenin.
 ozet: Mandalinayı soyarken kabuğun etten ayrıldığını, meyvenin içinin boş gibi hafif kaldığını fark ettiniz. Mandalinada kabuk kabarmasının neden oluştuğunu, hangi ağaçlarda daha sık görüldüğünü ve hasat, gübre ve budamayla nasıl azaltılabileceğini anlattık.
 etiketler: mandalinada kabuk kabarması, kabuk kabarması, mandalina, narenciye, satsuma, meyve sorunu
-gorsel: bekliyor
+gorsel: mandalinada-kabuk-kabarmasi
 gorsel_alt: Kabuğu etinden ayrılmış şişkin görünümlü bir mandalina ve yanında normal sıkı bir mandalina
 urunler: hg-narenciye-topragi, limon-agaci-topragi-ozel-organik-karisim
 kisaca: Mandalinada kabuk kabarması, albedo denilen beyaz katmanın kalınlaşıp kabuğu etten uzaklaştırmasıdır. Meyve büyüdükçe, geç hasatla, geç azotlu gübrelemeyle, genç ağaçta ve meyve yükü az olduğunda daha sık görülür. Nedeni tek değildir; hasat zamanını erkene çekmek ve gübreyi dengelemek önlemdir.
@@ -426,7 +426,7 @@ seo_baslik: Karpuz Meyve Tutmuyor: Çiçek Var, Karpuz Yok
 seo_aciklama: Karpuz meyve tutmuyor ve çiçekler dökülüyorsa erkek-dişi çiçek ayrımına, arı eksikliğine ve sıcağa bakın. Elle tozlaştırmayı adım adım öğrenin.
 ozet: Karpuz asmasında sarı çiçekler açıyor ama hiçbirinden meyve çıkmıyor. Karpuz meyve tutmuyor sorununun çoğu zaman erkek ve dişi çiçek ayrımı, tozlaşma eksikliği ve sıcak stresinden geldiğini, elle tozlaştırmayı nasıl yapacağınızı anlattık.
 etiketler: karpuz meyve tutmuyor, karpuz tozlaşma, karpuz çiçeği, erkek çiçek, dişi çiçek, elle tozlaştırma
-gorsel: bekliyor
+gorsel: karpuz-meyve-tutmuyor-cicek
 gorsel_alt: Karpuz asmasında yan yana bir erkek çiçek ve altında küçük meyve ucu olan dişi çiçek
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Karpuz meyve tutmuyor ise çoğunlukla dişi çiçeklere polen ulaşmıyordur. Karpuzda erkek ve dişi çiçekler ayrıdır; ilk çiçekler erkektir ve dökülür. Arı azsa, hava çok sıcak ya da soğuksa meyve tutmaz. Sabah erken saatte erkek çiçeğin poleni dişi çiçeğe fırçayla aktarılabilir.

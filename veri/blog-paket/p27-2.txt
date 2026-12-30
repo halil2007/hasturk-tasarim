@@ -9,7 +9,7 @@ seo_baslik: Tezgâh Üstü Akıllı Bahçe Cihazları İşe Yarar mı?
 seo_aciklama: Tezgâh üstü akıllı bahçe cihazları ne sunar, ne sunamaz? Işık gücü, hazne, elektrik tüketimi ve hangi bitkilerin yetiştiğini kontrol listesiyle anlattık.
 ozet: Tezgâh üstü akıllı bahçe cihazları, ışık, su ve zamanlayıcıyı tek kutuda toplayan küçük hidroponik düzenlerdir. Fesleğen ve salata için işe yararlar; domates ve biberde ışık yetmez. Almadan önce bakılacak noktaları ve elektrik hesabını yazdık.
 etiketler: akıllı bahçe, tezgâh üstü bahçe, hidroponik cihaz, bitki lambası, mutfakta yeşillik, evde hidroponik
-gorsel: bekliyor
+gorsel: tezgah-ustu-akilli-bahce
 gorsel_alt: Mutfak tezgâhında LED ışık altında sıra sıra küçük yeşillik fideleri olan kompakt bahçe cihazı
 urunler: hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti, hg-kil-bilyesi
 kisaca: Tezgâh üstü akıllı bahçe cihazları fesleğen, marul, roka ve nane gibi yeşilliklerde gerçekten işe yarar; çünkü bu bitkiler az ışıkla yetişir. Domates, biber ve çilek gibi meyve veren bitkilerde küçük lamba yetmez. Cihazın faydası ışığın gücüne, hazne hacmine ve kullandığınız ortamın ya da kapsülün değiştirilebilir olmasına bağlıdır.
@@ -119,7 +119,7 @@ seo_baslik: Evde Hidroponik Ne Kadara Mal Olur? Gider Hesabı
 seo_aciklama: Evde hidroponik ne kadara mal olur? Kratky, fitilli ve gelgit sistemlerinin kurulum kalemlerini, elektrik ve besin giderini hesaplamanın yolu.
 ozet: Evde hidroponik maliyeti sisteme göre çok değişir: pompasız Kratky bir bardak kadar ucuz, ışıklı gelgit masası ise çok daha pahalıdır. Kurulum kalemlerini, aylık elektrik ve besin giderini ve nerede tasarruf edileceğini hesap tablosuyla verdik.
 etiketler: hidroponik maliyeti, evde hidroponik, kurulum gideri, elektrik tüketimi, kratky, topraksız tarım
-gorsel: bekliyor
+gorsel: evde-hidroponik-maliyet
 gorsel_alt: Masaya dizilmiş plastik kap, ağ saksı, su pompası ve küçük bitki lambası gibi hidroponik kurulum malzemeleri
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti, hg-kil-bilyesi
 kisaca: Evde hidroponik ne kadara mal olur sorusunun cevabı sisteme bağlıdır: Kratky ve fitilli sistem birkaç kap, ağ saksı ve besin çözeltisiyle kurulur ve elektrik harcamaz. Gelgit gibi pompalı ve ışıklı sistemlerde asıl gider kurulumdan çok aylık elektriktir. Hesabı kalem kalem kendi tarifenizle yapmak gerekir.
@@ -240,7 +240,7 @@ seo_baslik: Topraksız Tarım Hataları: Yeni Başlayanlar İçin 10 Uyarı
 seo_aciklama: Topraksız tarım hataları çoğu zaman pH, sıcaklık, ışık ve temizlikte başlar. Yeni başlayanların yaptığı 10 hatayı ve düzeltme yollarını anlattık.
 ozet: Topraksız tarımda yeni başlayanlar çoğunlukla aynı on hatayı yapar: pH ölçmemek, çözeltiyi çok yoğun hazırlamak, hazneyi ışığa açık bırakmak, yanlış bitki seçmek gibi. Her hatanın belirtisini ve düzeltmesini yazdık.
 etiketler: topraksız tarım hataları, hidroponik hatalar, pH ölçümü, çözelti sıcaklığı, yeni başlayanlar, hidroponik sorunlar
-gorsel: bekliyor
+gorsel: topraksiz-tarim-hatalari
 gorsel_alt: Hidroponik kapta solgun yapraklı marul fideleri ve yanında pH ölçüm çubuğu
 urunler: tarim-perliti, hg-kil-bilyesi
 kisaca: Topraksız tarım hataları çoğunlukla on başlıkta toplanır: pH ve çözelti yoğunluğunu ölçmemek, çözeltiyi sıcak ve ışığa açık bırakmak, yetersiz ışık vermek, ortamı sıkıştırmak, tohumu doğrudan sisteme ekmek, sistemi temizlememek ve bitkiyi sisteme uygun seçmemek. Her hata erken fark edilirse kolay düzelir.
@@ -326,7 +326,7 @@ Yaprağın verdiği işaret çoğu zaman hangi hatayı yaptığınızı gösteri
 
 Başlangıçta üç alet yeter: pH şeridi ya da küçük bir pH ölçer, çözelti termometresi ve priz zamanlayıcısı. pH aleti çözeltinin besini taşıyıp taşımadığını, termometre kökün boğulma riskini, zamanlayıcı ise ışık düzenini kontrol eder. EC ölçeri, yoğunluğu rakamla görmek istediğinizde ve birden fazla sisteminiz olduğunda anlamlıdır. Bu aletlerin hiçbiri pahalı sayılmaz; yaprak yanığı ya da kök çürümesi sonrası kaybedilen bitkiler genellikle bundan daha fazlasına mal olur.
 
-Şehir suyu bölgeye göre sert ya da yumuşak olabilir. Sert su pH'ı yükseltir ve çözeltiye beklenmedik mineraller ekler. Yeni başlıyorsanız ilk çözeltiyi hazırladıktan sonra pH'ı ölçün; sonuç şaşırtıcıysa suyu bir gün dinlendirmek ya da saf su kullanmak basit çözümlerdir.
+Şehir suyu bölgeye göre sert ya da yumuşak olabilir. Sert su pH'ı yükseltir ve çözeltiye beklenmedik mineraller ekler. Yeni başlıyorsanız ilk çözeltiyi hazırladıktan sonra pH'ı ölçün; sonuç yüksekse musluk suyunu arıtılmış ya da yağmur suyuyla karıştırmak basit bir çözümdür. Suyu dinlendirmek klorun bir kısmını uçurur ama sertliği ve pH'ı değiştirmez.
 
 [ürün:hg-kil-bilyesi]
 
@@ -355,7 +355,7 @@ seo_baslik: Hidroponikte Su Sıcaklığı ve Oksijen: Doğru Aralık
 seo_aciklama: Hidroponikte su sıcaklığı kaç derece olmalı? Oksijenin sıcaklıkla ilişkisini, hava taşı ve gölgeleme gibi serinletme yollarını ve kışın ısıtmayı anlattık.
 ozet: Hidroponikte su sıcaklığı yükseldikçe çözeltideki oksijen azalır ve kök çürümesi riski artar. Hedef aralığı, haznenin ısınma kaynaklarını, hava taşı ve yalıtımla serinletmeyi ve kışın soğuk suyun etkisini anlattık.
 etiketler: hidroponikte su sıcaklığı, çözünmüş oksijen, hava taşı, kök çürümesi, çözelti sıcaklığı, topraksız tarım
-gorsel: bekliyor
+gorsel: hidroponik-su-sicakligi-oksijen
 gorsel_alt: Gölgede duran hidroponik haznesinde çözelti içine batırılmış hava taşı ve yükselen hava kabarcıkları
 urunler: hg-kil-bilyesi, tarim-perliti
 kisaca: Hidroponikte su sıcaklığı çoğu yeşillik için yaklaşık 20–22 derece olmalıdır; 24 dereceyi aşan çözeltide çözünmüş oksijen azalır ve kök çürümesine yol açan organizmalar çoğalır. Hazneyi gölgede tutmak, hava taşı kullanmak ve kapağı kapatmak sıcaklığı ve oksijeni dengeler.
@@ -458,7 +458,7 @@ seo_baslik: Hidroponikte Besin Eksikliği Belirtileri ve Teşhis
 seo_aciklama: Hidroponikte besin eksikliği yaprakta nasıl görünür? Azot, demir, kalsiyum ve magnezyum eksikliğini eski ve yeni yapraktaki belirtilerle ayırmayı anlattık.
 ozet: Hidroponikte besin eksikliği belirtileri, yaprağın yaşına göre ayrılır: azot ve magnezyum eksikliği eski yapraklarda, demir ve kalsiyum eksikliği yeni yapraklarda görülür. Teşhis tablosunu, önce kontrol edilecekleri ve çözümü yazdık.
 etiketler: hidroponikte besin eksikliği, azot eksikliği, demir eksikliği, kalsiyum eksikliği, yaprak sararması, hidroponik teşhis
-gorsel: bekliyor
+gorsel: hidroponik-besin-eksikligi
 gorsel_alt: Hidroponikte yetişen marulda alt yaprakların sararması ve yeni yapraklarda damar arası açık renk
 urunler: hg-kil-bilyesi, tarim-perliti
 kisaca: Hidroponikte besin eksikliği, yaprağın yaşına göre teşhis edilir: eski yapraklar sararıyorsa azot ya da magnezyum, yeni yapraklar damar arası sararıyorsa demir, yeni yaprak uçları yanıyorsa kalsiyum eksiktir. Besin eklemeden önce pH, kök durumu ve çözelti yoğunluğu kontrol edilir; çünkü çoğu eksiklik aslında alım sorunudur.
@@ -557,7 +557,7 @@ seo_baslik: Balkonda Hidroponik: Güneş, Rüzgâr ve Sıcaklık Rehberi
 seo_aciklama: Balkonda hidroponik için güneş cephesi, rüzgâr koruması, sıcak ve soğuk günlerde çözelti yönetimi, ağırlık ve taşma önlemlerini mevsime göre anlattık.
 ozet: Balkonda hidroponik, pencere önünden daha çok ışık verir ama rüzgâr, ısı ve soğuk gibi dış etkenleri de getirir. Cephe seçimini, rüzgâr ve gölge çözümlerini, yaz ve kışta çözelti sıcaklığını ve su ağırlığını yazdık.
 etiketler: balkonda hidroponik, balkon bahçesi, topraksız tarım, rüzgâr koruması, çözelti sıcaklığı, balkon güneşi
-gorsel: bekliyor
+gorsel: balkonda-hidroponik
 gorsel_alt: Güneşli balkon korkuluğunun yanında rüzgâr perdesi arkasında duran hidroponik kaplar ve yeşillikler
 urunler: hg-kil-bilyesi, kullanima-hazir-cocopeat-torfu
 kisaca: Balkonda hidroponik yetiştirmenin üç düşmanı rüzgâr, öğle güneşi ve donudur. Güney ve doğu cepheli balkon yeşillik için yeterlidir; kapları rüzgârdan koruyup sabitleyin, yazın hazneyi gölgeleyin, kışın donma riski varsa sistemi içeri alın. Işık geçirmeyen, kapaklı ve hafif ama sabitlenmiş kaplar balkonda en az sorun çıkarır.
@@ -591,7 +591,7 @@ Balkon güneşi, haznenin yüzeyini ısıtır. Isınan çözeltide oksijen azal�
 
 ## Kışın: dona karşı
 
-Hidroponik çözelti 0 derecede donar ve kap çatlar. Ocak ve şubat aylarında iç bölgelerde balkon geceleri sıfırın altına iner; Akdeniz ve Ege kıyılarında ise donsuz geçen geceler çoktur. Balkon donuyorsa sistemi geceleri içeri alın ya da cam balkonda çalıştırın. Çözelti sıcaklığı 15 derecenin altına düşerse kök faaliyeti yavaşlar ve bitki büyümez; haznenin altına köpük ya da mantar altlık koyun. Cam balkonlarda sıcaklık, havalandırma ve ışık dengesi için [kışın pencere önündeki bitkiler](/kisin-pencere-onundeki-bitkiler) yazısı yol gösterir.
+Hidroponik çözelti sıfır derecenin biraz altında donar ve kap çatlayabilir. Ocak ve şubat aylarında iç bölgelerde balkon geceleri sıfırın altına iner; Akdeniz ve Ege kıyılarında ise donsuz geçen geceler çoktur. Balkon donuyorsa sistemi geceleri içeri alın ya da cam balkonda çalıştırın. Çözelti sıcaklığı 15 derecenin altına düşerse kök faaliyeti yavaşlar ve bitki büyümez; haznenin altına köpük ya da mantar altlık koyun. Cam balkonlarda sıcaklık, havalandırma ve ışık dengesi için [kışın pencere önündeki bitkiler](/kisin-pencere-onundeki-bitkiler) yazısı yol gösterir.
 
 [ürün:hg-kil-bilyesi]
 
@@ -634,13 +634,13 @@ Günlük bakım iki dakikadır: hazne seviyesine bakın, yapraklar dik mi diye k
 
 [ürün:kullanima-hazir-cocopeat-torfu]
 
-Genel bilgi için [Vikipedi hidroponik maddesine](https://tr.wikipedia.org/wiki/Hidroponik) bakabilirsiniz. Ekipman seçiminde takıldığınız noktalar için müşteri hizmetlerimize danışabilirsiniz.
+Topraksız yetiştiriciliğin tarihçesi ve yöntem türleri [Vikipedi hidroponik maddesinde](https://tr.wikipedia.org/wiki/Hidroponik) özetlenir. Sistem kurarken aklınıza takılan bir nokta olursa müşteri hizmetlerimize sorabilirsiniz.
 @sss
 S: Balkonda hidroponik yetişir mi?
 C: Evet. Doğu ve güney cepheli balkonlar fesleğen, marul ve nane gibi yeşillikler için yeterli ışık sağlar. Kapları rüzgârdan korumak, yazın gölgelemek ve kışın donmaya karşı içeri almak gerekir.
 
 S: Balkonda hidroponik çözelti donar mı?
-C: Evet, 0 derecede donar ve kap çatlayabilir. Balkon geceleri sıfırın altına iniyorsa sistemi içeri alın ya da cam balkonda çalıştırın; 15 derecenin altında kök faaliyeti de yavaşlar.
+C: Evet, sıfır derecenin biraz altında donar ve kap çatlayabilir. Balkon geceleri sıfırın altına iniyorsa sistemi içeri alın ya da cam balkonda çalıştırın; 15 derecenin altında kök faaliyeti de yavaşlar.
 
 S: Balkonda hidroponik kaplar rüzgârda devrilir mi?
 C: Hafif ve boş kaplar devrilir. Haznenin yarısını dolu tutun, kapları korkuluğa ya da bir çerçeveye sabitleyin ve rüzgâr geçirgen bir perde kullanın.
@@ -659,7 +659,7 @@ seo_baslik: Pamukta Fasulye Çimlendirme: Çocuklar İçin Deney
 seo_aciklama: Pamukta fasulye çimlendirme nasıl yapılır? Kavanoz, pamuk ve fasulyeyle günlük gözlem tablosu, ışık ve su karşılaştırması, fidenin toprağa dikilmesi.
 ozet: Pamukta fasulye çimlendirme, çocukların tohumun kök ve gövde çıkışını gözle izleyebildiği en kolay deneydir. Malzemeyi, günlük gözlem tablosunu, ışık ve su ile yapılan karşılaştırmaları ve fidenin toprağa taşınmasını anlattık.
 etiketler: fasulye çimlendirme, çocuk deneyi, pamuk, çimlenme gözlemi, tohum deneyi, bahçe etkinliği
-gorsel: bekliyor
+gorsel: pamukta-fasulye-cimlendirme
 gorsel_alt: Şeffaf kavanozda nemli pamuk içinde çimlenen fasulye, cama yakın görünen beyaz kök ve yeşil filiz
 urunler: arzuman-simbo-oturak-fasulye-tohumu-50-gr, hg-premium-fide-topragi
 kisaca: Pamukta fasulye çimlendirme için şeffaf bir kavanoza nemli pamuk doldurulur, cam ile pamuk arasına fasulye tanesi yerleştirilir ve kavanoz aydınlık bir yere konur. Pamuk nemli kaldıkça kök 2–4 günde, gövde bir haftada belirir. Çocuk kökün aşağı, gövdenin yukarı yöneldiğini cam üzerinden günlük izleyebilir.

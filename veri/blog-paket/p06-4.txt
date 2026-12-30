@@ -11,10 +11,10 @@ ozet: Bahçedeki çamın iğneleri kızarıp dökülüyor, sürgün uçları kur
 etiketler: çam ağacı hastalıkları, çam kese böceği, iğne yapraklı ağaçlar, ağaç hastalıkları, bahçe bakımı
 gorsel: p6-cam-hastalik
 gorsel_alt: İğneleri hastalık lekeleriyle kaplanmış çam dalı
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg
 kisaca: Çam ağacı hastalıkları arasında iğne yaprak dökümü, sürgün uçlarının kuruması, çam pası ve ağır topraklarda kök çürümesi en sık görülenlerdir. Kışın dallarda görülen beyaz ipeksi keseler ise bir hastalık değil, çam kese böceğinin yuvalarıdır. İğnelerin sararmasının nedeni çoğu zaman kuraklık, sıkışmış toprak ya da yanlış dikim yeridir.
 @govde
-Çam ağacı hastalıkları, bahçesinde bir ya da birkaç çam bulunan herkesin er geç karşılaştığı bir konudur. Yıl boyunca yeşil kalan çamlar, bahçelere gölge, rüzgâr perdesi ve kışın bile canlı bir görünüm kazandırır. Bu yüzden bir gün iğnelerin kahverengiye döndüğünü, sürgün uçlarının kuruyup sarktığını ya da dallarda beyaz, ipek gibi keselerin belirdiğini görmek bahçe sahiplerini endişelendirir. Bu belirtilerin bir kısmı gerçekten hastalık ya da zararlıdan kaynaklanır; bir kısmı ise ağacın yanlış yere dikilmesinin, kuraklığın ya da doğal yaşlanmanın sonucudur. Kış ayları, çamları yakından gözlemlemek ve özellikle keseleri temizlemek için en uygun zamandır. Bu yazıda çamlarda sık görülen sorunları ve neler yapabileceğinizi anlatıyoruz.
+Çam ağacı hastalıkları, bahçesinde bir ya da birkaç çam bulunan herkesin er geç karşılaştığı bir konudur. Yıl boyunca yeşil kalan çamlar, bahçelere gölge, rüzgâr perdesi ve kışın bile canlı bir görünüm kazandırır. Bu yüzden bir gün iğnelerin kahverengiye döndüğünü, sürgün uçlarının kuruyup sarktığını ya da dallarda beyaz, ipek gibi keselerin belirdiğini görmek bahçe sahiplerini endişelendirir. Bu belirtilerin bir kısmı gerçekten hastalık ya da zararlıdan kaynaklanır; bir kısmı ise ağacın yanlış yere dikilmesinin, kuraklığın ya da doğal yaşlanmanın sonucudur. Kış ayları, çamları yakından gözlemlemek ve özellikle keseleri temizlemek için en uygun zamandır.
 
 ## Önce doğal olanı tanıyın: iğnelerin yenilenmesi
 
@@ -33,8 +33,6 @@ Bu hastalıklar nemli ve serin havalarda, özellikle sık dikilmiş, havası az 
 İlkbaharda yeni sürgünlerin kısa kalması, eğilmesi ve kahverengiye dönerek kuruması, çamlarda görülen bir başka yaygın sorundur. Kuruyan sürgünlerin üzerindeki iğneler kısa kalır ve kolayca kopmaz. Bazen kozalakların üzerinde ve kabukta küçük siyah noktalar görülür. Hastalık özellikle kuraklık, dolu ya da budama yaralarıyla strese girmiş ağaçlarda daha şiddetli seyreder.
 
 Kuruyan sürgünleri, sağlam dokuya kadar ve kuru bir havada kesip bahçeden uzaklaştırmak hastalığın yayılmasını azaltır. Kesimden sonra makasın ağzını alkolle silmek, hastalığı sağlıklı dallara taşımanızı önler.
-
-[ürün:budama-makasi]
 
 ## 3. Çam pası
 
@@ -112,7 +110,7 @@ gorsel_alt: Duvarlı bir sebze bahçesinde tarhlar arasından geçen yol
 urunler: solucan-gubreli-sebze-topragi, kati-solucan-gubresi-20-kg
 kisaca: Ekim nöbeti, aynı aileden sebzeleri her yıl aynı yere ekmek yerine tarhları yıllara göre dönüşümlü kullanmaktır. Sebzeler domatesgiller, lahanagiller, baklagiller, kabakgiller, soğangiller ve kök sebzeler gibi ailelere ayrılır. Aynı aile aynı yere en erken üç dört yıl sonra döner. Bu düzen hastalık ve zararlıları azaltır, toprağın besin dengesini korur.
 @govde
-Ekim nöbeti, sebze bahçesinde verimi ve toprak sağlığını korumanın en eski ve en etkili yollarından biridir. Birçok bahçe sahibi domatesini, biberini her yıl aynı köşeye diker; çünkü o köşe güneşlidir, sulaması kolaydır ve alışkanlık olmuştur. İlk yıllarda her şey yolunda gider. Ancak birkaç yıl sonra aynı yerde yaprak hastalıkları artar, kökler zayıflar, verim düşer ve gübre miktarını artırmak da çözüm olmaz. Bunun nedeni, aynı aileden bitkilerin her yıl toprağın aynı katmanından aynı besinleri çekmesi ve kendilerine özgü hastalık ve zararlıların toprakta birikmesidir. Kış ayları, bahçe defterini açıp gelecek yılın planını yapmak için en uygun dönemdir. Bu yazıda ekim nöbetinin mantığını ve kolay uygulanır bir planı anlatıyoruz.
+Ekim nöbeti, sebze bahçesinde verimi ve toprak sağlığını korumanın en eski ve en etkili yollarından biridir. Birçok bahçe sahibi domatesini, biberini her yıl aynı köşeye diker; çünkü o köşe güneşlidir, sulaması kolaydır ve alışkanlık olmuştur. İlk yıllarda her şey yolunda gider. Ancak birkaç yıl sonra aynı yerde yaprak hastalıkları artar, kökler zayıflar, verim düşer ve gübre miktarını artırmak da çözüm olmaz. Bunun nedeni, aynı aileden bitkilerin her yıl toprağın aynı katmanından aynı besinleri çekmesi ve kendilerine özgü hastalık ve zararlıların toprakta birikmesidir. Kış ayları, bahçe defterini açıp gelecek yılın planını yapmak için en uygun dönemdir.
 
 ## Ekim nöbeti neden işe yarar?
 
@@ -300,7 +298,7 @@ gorsel_alt: Ağaç gövdesinde kümeler hâlinde büyüyen istiridye mantarları
 urunler: uzman-05-lt-basincli-sprey-puskurtucu-k-4, uzman-1-lt-basincli-sprey-puskurtucu-k-5
 kisaca: İstiridye mantarı, evde en kolay yetiştirilen mantarlardan biridir. Pastörize edilmiş saman ya da kahve telvesi, mantar miseli ile karıştırılıp delikli torbalara ya da kovalara doldurulur. Karanlık ve ılık bir yerde iki üç hafta beklenir; ardından serin, aydınlık ve nemli bir ortama alınan torbalarda bir iki hafta içinde mantarlar çıkar.
 @govde
-İstiridye mantarı, evde yetiştirmeye başlamak için en uygun mantardır. Hızlı büyür, farklı ortamlarda yaşayabilir, hastalıklara karşı oldukça dayanıklıdır ve hasat edildiğinde ince, yumuşak dokusu ve hafif aromasıyla mutfakta çok yönlü kullanılır. Üstelik yetiştirmek için bahçeye, toprağa ya da güneşe ihtiyacınız yoktur: biraz saman ya da biriktirdiğiniz kahve telvesi, mantar miseli ve mutfakta ya da depoda serin bir köşe yeterlidir. Kış ayları, bahçe işlerinin durduğu ve evde vakit geçirdiğimiz dönemdir; serin ev ortamı da bu mantarın meyve vermesi için oldukça uygundur. Bu yazıda evde istiridye mantarı yetiştirmeyi adım adım anlatıyoruz.
+İstiridye mantarı, evde yetiştirmeye başlamak için en uygun mantardır. Hızlı büyür, farklı ortamlarda yaşayabilir, hastalıklara karşı oldukça dayanıklıdır ve hasat edildiğinde ince, yumuşak dokusu ve hafif aromasıyla mutfakta çok yönlü kullanılır. Üstelik yetiştirmek için bahçeye, toprağa ya da güneşe ihtiyacınız yoktur: biraz saman ya da biriktirdiğiniz kahve telvesi, mantar miseli ve mutfakta ya da depoda serin bir köşe yeterlidir. Kış ayları, bahçe işlerinin durduğu ve evde vakit geçirdiğimiz dönemdir; serin ev ortamı da bu mantarın meyve vermesi için oldukça uygundur.
 
 ## Mantar nasıl büyür?
 
@@ -390,10 +388,10 @@ ozet: Şişkin, fil ayağını andıran gövdesi ve tepesinden çağlayan ince y
 etiketler: fil ayağı, beaucarnea, salon bitkileri, az bakım isteyen bitkiler, sukulent
 gorsel: p6-fil-ayagi
 gorsel_alt: İnce uzun yaprakları sarkan fil ayağı bitkisi
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Fil ayağı, şişkin gövdesinde su depolayan, bol ışık ve seyrek sulama isteyen bir salon bitkisidir. Toprağı tamamen kuruduğunda sulanır; kışın sulama iyice azaltılır. Süzek kaktüs ve sukulent toprağı ile kök kütlesine yakın, drenaj delikli bir saksı idealdir. En sık sorun aşırı sulamadan kaynaklanan gövde ve kök çürümesidir.
 @govde
-Fil ayağı, salon bitkileri arasında en kolay tanınan ve en az bakım isteyen türlerden biridir. Toprağın hemen üstünde soğan gibi şişen, kalın ve buruşuk kabuklu gövdesi gerçekten bir fil ayağını andırır. Bu gövdenin tepesinden ise ince, uzun ve kıvrımlı yapraklar bir çeşme gibi aşağı doğru dökülür. Halk arasında at kuyruğu palmiyesi olarak da bilinir; ama aslında bir palmiye değildir ve kuşkonmazgillerle akrabadır. Şişkin gövdesi bir su deposudur; bu sayede birkaç haftalık susuzluğa kolayca dayanır. Kış aylarında sulama unutulsa bile sorun çıkarmaz; asıl tehlike fazla ilgidir. Bu yazıda bitkinin ışık, sulama, toprak ve saksı ihtiyaçlarını ve sık görülen sorunları anlatıyoruz.
+Fil ayağı, salon bitkileri arasında en kolay tanınan ve en az bakım isteyen türlerden biridir. Toprağın hemen üstünde soğan gibi şişen, kalın ve buruşuk kabuklu gövdesi gerçekten bir fil ayağını andırır. Bu gövdenin tepesinden ise ince, uzun ve kıvrımlı yapraklar bir çeşme gibi aşağı doğru dökülür. Halk arasında at kuyruğu palmiyesi olarak da bilinir; ama aslında bir palmiye değildir ve kuşkonmazgillerle akrabadır. Şişkin gövdesi bir su deposudur; bu sayede birkaç haftalık susuzluğa kolayca dayanır. Kış aylarında sulama unutulsa bile sorun çıkarmaz; asıl tehlike fazla ilgidir.
 
 ## Fil ayağı bitkisini tanıyalım
 
@@ -428,8 +426,6 @@ Kaktüs ve sukulentlerde toprak, ışık ve su dengesini [kaktüs bakımı](/kak
 Bitkinin kökleri yüzeye yakın ve yanlara doğru yayılır. Bu yüzden derin saksılar yerine geniş ve sığ saksılar tercih edilir. Saksının kök kütlesinden yalnızca birkaç santim geniş olması yeterlidir; çok büyük bir saksıdaki fazla toprak uzun süre ıslak kalır ve kökleri çürütür. Bitki biraz dar saksıda daha sağlıklı büyür ve gövdesi daha belirgin şişer.
 
 Saksının dibinde mutlaka drenaj deliği olmalıdır. Ağır ve geniş tabanlı saksılar, büyüyen bitkinin devrilmesini de önler.
-
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre]
 
 Saksı değişimi genellikle iki üç yılda bir, kökler saksıyı tamamen doldurduğunda ilkbaharda yapılır. Dikimde şişkin gövdenin toprağa gömülmemesine dikkat edin; gövdenin şişkin kısmı her zaman toprak yüzeyinin üzerinde kalmalıdır.
 
@@ -477,10 +473,10 @@ ozet: Begonvil, zengin ve sürekli nemli toprakta yaprak verir, çiçek vermez. 
 etiketler: begonvil toprağı, begonvil bakımı, saksı toprağı, çiçekli sarmaşıklar, toprak karışımı
 gorsel: p6-begonvil
 gorsel_alt: Duvar üzerinde bol çiçek açmış mor pembe begonvil
-urunler: hg-begonvil-topragi, tarim-perliti, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre
+urunler: hg-begonvil-topragi, tarim-perliti, serinova-villa-saksi
 kisaca: Begonvil toprağı süzek, hafif, havadar ve hafif asidik olmalıdır. Begonvil kökleri sürekli ıslak toprakta çürür; aşırı zengin ve azotlu topraklarda ise bitki bol yaprak verip az çiçek açar. Saksıda perlit ya da iri kumla hafifletilmiş bir karışım, bahçede ise drenajı iyileştirilmiş dikim çukuru idealdir. Bitki biraz dar saksıda daha iyi çiçek açar.
 @govde
-Begonvil toprağı, bu gösterişli sarmaşığın çiçek açıp açmayacağını belirleyen en önemli etkenlerden biridir. Akdeniz ve Ege kıyılarında duvarları, pergoleleri ve balkonları mor, pembe, turuncu ve beyaz renklere boyayan begonvil, aslında oldukça mütevazı koşullarda yetişmeyi seven bir bitkidir. Pek çok bahçe sahibi bitkisini bol gübre, zengin toprak ve sık sulamayla şımartır; karşılığında ise yemyeşil ama çiçeksiz bir sarmaşık alır. Begonvil, doğduğu Güney Amerika'nın kuru ve süzek topraklarında olduğu gibi biraz "zorlandığında" en güzel çiçeklerini açar. Kış ayları, saksıdaki begonvilin dinlenmeye çekildiği ve ilkbahardaki saksı değişimi için hazırlık yapılan dönemdir. Bu yazıda begonvil için doğru toprağın özelliklerini anlatıyoruz.
+Begonvil toprağı, bu gösterişli sarmaşığın çiçek açıp açmayacağını belirleyen en önemli etkenlerden biridir. Akdeniz ve Ege kıyılarında duvarları, pergoleleri ve balkonları mor, pembe, turuncu ve beyaz renklere boyayan begonvil, aslında oldukça mütevazı koşullarda yetişmeyi seven bir bitkidir. Pek çok bahçe sahibi bitkisini bol gübre, zengin toprak ve sık sulamayla şımartır; karşılığında ise yemyeşil ama çiçeksiz bir sarmaşık alır. Begonvil, doğduğu Güney Amerika'nın kuru ve süzek topraklarında olduğu gibi biraz "zorlandığında" en güzel çiçeklerini açar. Kış ayları, saksıdaki begonvilin dinlenmeye çekildiği ve ilkbahardaki saksı değişimi için hazırlık yapılan dönemdir.
 
 ## Begonvil toprağı neden önemli?
 
@@ -568,18 +564,16 @@ ozet: Uzun ve dar yapısıyla separatör saksılar, bir terası komşudan, bir k
 etiketler: separatör saksı, fiber saksı, teras düzenleme, iç mekân bitkileri, bahçe tasarımı
 gorsel: p6-separator
 gorsel_alt: Uzun dikdörtgen saksıda sıra hâlinde dikilmiş bitkiler
-urunler: oval-fiber-separator-saksi-100x25x70-cm, buyuk-oval-fiber-separator-saksi-130x30x100-cm, genel-saksi-topragi-ozel-karisim
+urunler: genel-saksi-topragi-ozel-karisim, serinova-villa-bahce-saksi
 kisaca: Separatör saksı, alanları birbirinden ayırmak için kullanılan uzun, dar ve genellikle yüksek bir saksıdır. İçine sık ve dik büyüyen bitkiler dikildiğinde canlı bir bölme duvarı oluşturur. Dipte drenaj katmanı, üstte kaliteli saksı toprağı kullanılır. İç mekânda paşa kılıcı ve palmiyeler, dış mekânda mazı, şimşir ve bambu iyi seçeneklerdir.
 @govde
-Separatör saksı, bir alanı duvar örmeden, perde ya da paravan kullanmadan ikiye ayırmanın en doğal ve en şık yollarından biridir. Uzun, dar ve genellikle bel hizasına kadar yükselen bu saksılara dikilen bitkiler, birkaç ay içinde yeşil bir perde oluşturur. Bir terası komşu balkondan, bir kafenin masalarını kaldırımdan, bir ofisin çalışma alanını bekleme köşesinden ya da bir bahçenin oturma alanını çocuk oyun alanından ayırmak için kullanılabilir. Üstelik bu bölme nefes alır, mevsimle değişir ve bulunduğu alanın havasını tazeler. Kış ayları, iç mekân düzenlemelerinin ve gelecek baharın teras planlarının yapıldığı dönemdir. Bu yazıda separatör saksı seçimini, uygun bitkileri, doldurmayı ve bakımı anlatıyoruz.
+Separatör saksı, bir alanı duvar örmeden, perde ya da paravan kullanmadan ikiye ayırmanın en doğal ve en şık yollarından biridir. Uzun, dar ve genellikle bel hizasına kadar yükselen bu saksılara dikilen bitkiler, birkaç ay içinde yeşil bir perde oluşturur. Bir terası komşu balkondan, bir kafenin masalarını kaldırımdan, bir ofisin çalışma alanını bekleme köşesinden ya da bir bahçenin oturma alanını çocuk oyun alanından ayırmak için kullanılabilir. Üstelik bu bölme nefes alır, mevsimle değişir ve bulunduğu alanın havasını tazeler. Kış ayları, iç mekân düzenlemelerinin ve gelecek baharın teras planlarının yapıldığı dönemdir.
 
 ## Separatör saksı nedir?
 
 Separatör saksı, uzunluğu genişliğinden çok daha fazla olan, dar ve yüksek bir saksı türüdür. Boyu genellikle 70 cm ile 1 metre arasında değişir; böylece içine dikilen bitkilerle birlikte göz hizasına ulaşan bir perde oluşturur. Dar tabanı sayesinde az yer kaplar; bu da onu balkonlar, koridorlar ve kalabalık iç mekânlar için ideal kılar.
 
 Fiber malzemeden yapılan separatör saksılar hafiftir, kolay taşınır ve dona, güneşe, neme karşı dayanıklıdır. Bu yüzden hem iç hem de dış mekânda gönül rahatlığıyla kullanılabilir. Fiber saksıların genel özelliklerini [fiber saksı](/fiber-saksi) yazımızda anlattık.
-
-[ürün:oval-fiber-separator-saksi-100x25x70-cm]
 
 ## Nerede kullanılır?
 
@@ -666,10 +660,10 @@ ozet: Biber, uzun bir hasat dönemi boyunca sürekli çiçek açıp meyve bağla
 etiketler: biber gübreleme, biber yetiştirme, sebze gübreleme, sera, organik gübre
 gorsel: p6-biber-gubre
 gorsel_alt: Dalında olgunlaşan kırmızı ve yeşil biberler
-urunler: kati-solucan-gubresi-20-kg, guanokalong-extract-sivi-guano-gubresi, hasturk-humix-sivi-humik-asit
+urunler: kati-solucan-gubresi-20-kg, hasturk-humix-sivi-humik-asit, hasturk-sivi-solucan-gubresi
 kisaca: Biber gübreleme dikimden önce toprağa olgun organik gübre karıştırılmasıyla başlar. Fide döneminde kök gelişimi için dengeli ve hafif bir besleme yapılır; çiçeklenme ve meyve döneminde ise potasyum ve kalsiyum ihtiyacı artar. Fazla azot bol yaprak ama az meyveye, düzensiz sulama ve kalsiyum yetersizliği meyve ucu çürüklüğüne yol açar.
 @govde
-Biber gübreleme, sebze bahçesinde en çok emek verilen ama en sık da yanlış yapılan işlerden biridir. Biber, domatesle aynı aileden olsa da besin isteği bakımından kendine özgüdür: daha yavaş başlar, daha uzun süre üretir ve meyve döneminde besin dengesindeki küçük bozukluklara bile hemen tepki verir. Yapraklar sararır, çiçekler dökülür ya da meyvelerin ucunda kararmalar başlar. Kış ayları, serada biber yetiştiricilerinin hasatta olduğu, açık tarlada ise gelecek sezon için toprağın hazırlandığı dönemdir. Bu yazıda dikim öncesinden hasada kadar biberin besin takvimini ve sık yapılan hataları anlatıyoruz.
+Biber gübreleme, sebze bahçesinde en çok emek verilen ama en sık da yanlış yapılan işlerden biridir. Biber, domatesle aynı aileden olsa da besin isteği bakımından kendine özgüdür: daha yavaş başlar, daha uzun süre üretir ve meyve döneminde besin dengesindeki küçük bozukluklara bile hemen tepki verir. Yapraklar sararır, çiçekler dökülür ya da meyvelerin ucunda kararmalar başlar. Kış ayları, serada biber yetiştiricilerinin hasatta olduğu, açık tarlada ise gelecek sezon için toprağın hazırlandığı dönemdir.
 
 ## Biberin besin ihtiyacı neden farklı?
 
@@ -776,7 +770,7 @@ gorsel_alt: Malçlanmış tarhta çiçek açan gül çalıları
 urunler: budama-makasi, hg-gul-topragi-gullere-ozel-toprak-karisimi
 kisaca: Gül budama iki aşamada yapılır: sonbaharda solmuş çiçekler, kuru ve hastalıklı dallar alınarak uzun sürgünler hafifçe kısaltılır; asıl budama ise kış sonunda, tomurcuklar şişmeye başladığında yapılır. Kesimler dışa bakan bir gözün yarım santim üzerinden, eğik yapılır. Çalı güller sert, sarmaşık güller ise daha hafif budanır.
 @govde
-Gül budama, gül yetiştiren herkesin her yıl tekrarladığı ama çoğu zaman tedirginlikle yaptığı bir iştir. Fazla kesersem çiçek açmaz mı, az kesersem bitki dağılır mı, ne zaman kesmeliyim? Oysa güller budamaya çok iyi yanıt veren bitkilerdir: doğru zamanda yapılan cesur bir budama, ilkbaharda güçlü sürgünler ve bol çiçek olarak geri döner. Sonbahar ve kış, güllerin dinlenmeye çekildiği ve budama planının yapıldığı dönemdir. Kasım ayında yapılacak hafif bir temizlik gülleri kış rüzgârlarına ve hastalıklara karşı korur; asıl budama ise kış sonuna bırakılır. Bu yazıda gülde budamanın zamanlamasını, tekniğini ve gül çeşitlerine göre farklarını anlatıyoruz.
+Gül budama, gül yetiştiren herkesin her yıl tekrarladığı ama çoğu zaman tedirginlikle yaptığı bir iştir. Fazla kesersem çiçek açmaz mı, az kesersem bitki dağılır mı, ne zaman kesmeliyim? Oysa güller budamaya çok iyi yanıt veren bitkilerdir: doğru zamanda yapılan cesur bir budama, ilkbaharda güçlü sürgünler ve bol çiçek olarak geri döner. Sonbahar ve kış, güllerin dinlenmeye çekildiği ve budama planının yapıldığı dönemdir. Kasım ayında yapılacak hafif bir temizlik gülleri kış rüzgârlarına ve hastalıklara karşı korur; asıl budama ise kış sonuna bırakılır.
 
 ## Gül neden budanır?
 
@@ -879,7 +873,7 @@ gorsel_alt: Pembe ve beyaz desenli kaladyum yaprakları
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Kaladyum, renkli yaprakları için yetiştirilen, yumrudan büyüyen tropik bir bitkidir. Parlak ama dolaylı ışık, 20–27 °C sıcaklık, yüksek nem ve hafif nemli, süzek bir toprak ister. Sonbaharda ışık ve sıcaklık azalınca yapraklarını döküp dinlenmeye girer. Yumrular kışı kuru ve 15 °C civarında bir yerde geçirir, ilkbaharda yeniden dikilir.
 @govde
-Kaladyum, renkli yapraklı salon bitkilerinin belki de en gösterişlisidir. Ok ucu ya da kalp biçimindeki, kâğıt kadar ince yaprakları pembe, kırmızı, beyaz ve yeşilin sayısız tonunu ve desenini taşır. Işık yapraklardan süzüldüğünde adeta vitray gibi parlar. Ancak bu tropik güzelliğin bir de sürprizi vardır: kaladyum sonbaharda yapraklarını tek tek döker ve saksıda yalnızca toprak kalır. Pek çok kişi bu noktada bitkisinin öldüğünü düşünüp saksıyı boşaltır. Oysa toprağın altındaki yumru canlıdır ve yalnızca kış uykusuna yatmıştır. Kasım ayı, çoğu kaladyumun bu dinlenmeye geçtiği dönemdir. Bu yazıda büyüme dönemindeki bakımı, kış dinlenmesini ve yumruların saklanmasını anlatıyoruz.
+Kaladyum, renkli yapraklı salon bitkilerinin belki de en gösterişlisidir. Ok ucu ya da kalp biçimindeki, kâğıt kadar ince yaprakları pembe, kırmızı, beyaz ve yeşilin sayısız tonunu ve desenini taşır. Işık yapraklardan süzüldüğünde adeta vitray gibi parlar. Ancak bu tropik güzelliğin bir de sürprizi vardır: kaladyum sonbaharda yapraklarını tek tek döker ve saksıda yalnızca toprak kalır. Pek çok kişi bu noktada bitkisinin öldüğünü düşünüp saksıyı boşaltır. Oysa toprağın altındaki yumru canlıdır ve yalnızca kış uykusuna yatmıştır. Kasım ayı, çoğu kaladyumun bu dinlenmeye geçtiği dönemdir.
 
 ## Kaladyumu tanıyalım
 
@@ -966,4 +960,4 @@ kategori: bahce-ipuclari
 baslik: Bahçedeki defne ağacımın yapraklarında siyah bir tabaka oluştu, bu nedir?
 metin: Bahçemizdeki defne ağacının yapraklarının üstü is gibi siyah bir tabakayla kaplandı. Elimle sildiğimde kısmen çıkıyor. Yaprakların altında da küçük beyazımsı şeyler var. Ağaç hasta mı?
 @cevap Halil İbrahim Çelik | 4
-Anlattığınız siyah tabaka büyük olasılıkla halk arasında "fumajin" ya da "is mantarı" denen bir durumdur. Bu mantar yaprağın içine girmez; yaprak biti, kabuklu bit ya da defnede sık görülen defne pamuklu biti gibi emici zararlıların bıraktığı yapışkan, tatlı salgının üzerinde gelişir. Yaprak altındaki beyazımsı kümeler de büyük olasılıkla bu zararlılardır. Yani asıl sorun siyah tabaka değil, onu besleyen zararlılardır. Önce yaprakların altını ve genç sürgünleri dikkatle inceleyin. Küçük bir ağaçsa yoğun zararlı bulunan sürgünleri budayıp uzaklaştırabilir, yaprakları ılık sabunlu suyla silerek ya da tazyikli suyla yıkayarak tabakayı azaltabilirsiniz. Ağacın içini hafifçe seyreltmek havalanmayı artırır ve zararlıların çoğalmasını zorlaştırır. Zararlılar azaldığında siyah tabaka da yağmurlarla zamanla temizlenir. Yoğun bulaşmalarda müşteri hizmetlerimize danışmanızı tavsiye ederiz.
+Anlattığınız siyah tabaka büyük olasılıkla halk arasında "fumajin" ya da "is mantarı" denen bir durumdur. Bu mantar yaprağın içine girmez; yaprak biti, kabuklu bit ya da defnede sık görülen defne pamuklu biti gibi emici zararlıların bıraktığı yapışkan, tatlı salgının üzerinde gelişir. Yaprak altındaki beyazımsı kümeler de büyük olasılıkla bu zararlılardır. Yani asıl sorun siyah tabaka değil, onu besleyen zararlılardır. Önce yaprakların altını ve genç sürgünleri dikkatle inceleyin. Küçük bir ağaçsa yoğun zararlı bulunan sürgünleri budayıp uzaklaştırabilir, yaprakları ılık sabunlu suyla silerek ya da tazyikli suyla yıkayarak tabakayı azaltabilirsiniz. Ağacın içini hafifçe seyreltmek havalanmayı artırır ve zararlıların çoğalmasını zorlaştırır. Zararlılar azaldığında siyah tabaka da yağmurlarla zamanla temizlenir. Yoğun bulaşmalarda ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın.

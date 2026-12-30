@@ -354,7 +354,7 @@ ozet: Ağaçtan koparılmış olgun bir şeftalinin tadı başkadır. Şeftali, 
 etiketler: şeftali, meyve ağaçları, fidan dikimi, sert çekirdekliler, meyve bahçesi
 gorsel: p13-seftali
 gorsel_alt: Yeşil yaprakları arasında olgunlaşmakta olan şeftaliler taşıyan genç bir şeftali ağacı
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, hasturk-sivi-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Şeftali ağacı yetiştirme için güneşli, iyi süzülen ve geç donların az görüldüğü bir yer seçilir. Fidan kış sonunda ya da sonbahar sonunda dikilir. Şeftali her yıl budama ve meyve seyreltme ister; meyveyi bir yaşlı dallarda verir. Düzenli sulama, dengeli besleme ve yaprak kıvırcıklığı gibi hastalıklara karşı takip, verimli ve sağlıklı bir ağacın anahtarıdır.
 @govde
 Şeftali ağacı yetiştirme, ev bahçesine meyve ağacı dikmek isteyenlerin en sevdiği konulardan biridir. Şeftali, nispeten hızlı büyüyen, birkaç yıl içinde meyveye yatan ve yaz ortasında ağaçtan koparıldığında eşsiz bir tat sunan bir ağaçtır. Bursa'dan Mersin'e, pek çok bölgede bahçelerde yetiştirilir. Ancak şeftali, elma ya da armuda göre biraz daha özen ister: her yıl budama, meyve seyreltme ve bazı hastalıklara karşı takip gerektirir. Bu yazıda şeftali ağacı yetiştirmenin yer seçiminden hasada kadar tüm adımlarını anlatıyoruz.
@@ -396,8 +396,6 @@ Küçük bahçeler için bodur ya da yarı bodur anaçlar üzerine aşılı fida
 Şeftali, meyvelerini **bir önceki yıl büyüyen dallarda** verir. Aynı dal ikinci kez meyve vermez. Bu nedenle şeftalide her yıl yeni meyve dallarının oluşmasını teşvik eden bir budama yapılması şarttır. Budanmayan bir şeftali ağacında meyveler yıllar içinde dalların ucuna doğru kayar, ağacın içi boşalır ve verim düşer.
 
 Şeftali genellikle ortası açık goble (vazo) şeklinde budanır. Budama zamanı, sert çekirdekliler gibi kış sonunun kuru günleri ya da çiçeklenme dönemidir. Budamanın ayrıntıları için [şeftali budama](/seftali-budama) yazımıza göz atabilirsiniz.
-
-[ürün:budama-makasi]
 
 ## Meyve seyreltme
 
@@ -680,7 +678,7 @@ etiketler: bahçe terapisi, bahçecilik, ruh sağlığı, hobi bahçesi, doğa
 gorsel: p13-bahce-terapi
 gorsel_alt: Toprak yataklar ve bitki sıralarıyla dolu, ağaçlarla çevrili bir mahalle bahçesi
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, raco-bahce-el-kuregi, sgs-bahce-seti-3-parca
-kisaca: Bahçe terapisi, bitkilerle uğraşmanın ruh ve beden sağlığına destekleyici etkilerini anlatır. Araştırmalar bahçeciliğin stresi azaltmaya, hareketi artırmaya, dikkati toparlamaya ve sosyal bağları güçlendirmeye yardımcı olabileceğini gösteriyor. Bu yaklaşım tıbbi tedavinin yerini tutmaz, ama sağlıklı bir yaşamın değerli bir parçası olabilir.
+kisaca: Bahçe terapisi, bitkilerle uğraşmanın ruh ve beden sağlığına destekleyici etkilerini anlatır. Bahçecilik pek çok kişide stresi azaltmaya, hareketi artırmaya, dikkati toparlamaya ve sosyal bağları güçlendirmeye yardımcı olabilir. Bu yaklaşım tıbbi tedavinin yerini tutmaz, ama sağlıklı bir yaşamın değerli bir parçası olabilir.
 @govde
 Bahçe terapisi, son yıllarda sıkça duyulan ama aslında insanlığın çok eski bir deneyimine dayanan bir kavramdır. Toprağı kazmak, bir tohumu ekip filizlenmesini beklemek, bir domates fidesinin büyüdüğünü izlemek ya da yalnız bahçede bir saat sessizce oturmak, pek çok insana iyi gelir. Bahçeyle uğraşan biri, iş bittiğinde yorgun ama huzurlu hissettiğini sık sık anlatır. Bu yazıda bahçe terapisi kavramını, bahçeciliğin ruh ve beden sağlığına olası katkılarını ve her yaşta, her mekânda bahçeciliğe nasıl başlanabileceğini anlatıyoruz.
 
@@ -695,7 +693,7 @@ Bu yazıda daha çok gündelik anlamıyla, hepimizin hayatına katabileceği bah
 
 ## Bahçeciliğin olası faydaları
 
-Bahçecilik ve doğayla temas üzerine yapılan pek çok araştırma, bu etkinliklerin insanlar üzerinde olumlu etkileri olabileceğini gösteriyor. Öne çıkan başlıklar şunlardır:
+Bitkilerle uğraşmanın insana iyi gelebileceği fikri yeni değildir; hastane ve rehabilitasyon programlarında kullanılan bahçe terapisinin tarihçesi ve uygulama alanları [bahçe terapisi (Vikipedi)](https://en.wikipedia.org/wiki/Horticultural_therapy) sayfasında özetlenir. Gündelik bahçecilikte sık anlatılan katkılar şunlardır:
 
 ### Stresi azaltma
 
@@ -703,7 +701,7 @@ Doğal bir ortamda zaman geçirmek ve bitkilerle uğraşmak, pek çok kişide st
 
 ### Fiziksel hareket
 
-Kazmak, ekmek, sulamak, ot almak ve taşımak; bahçecilik, farkına bile varmadan yapılan hafif ve orta düzeyde bir fiziksel etkinliktir. Kasları çalıştırır, esnekliği ve dayanıklılığı destekler. Bahçede geçen bir öğleden sonra, düzenli bir yürüyüş kadar hareket sağlayabilir.
+Kazmak, ekmek, sulamak, ot almak ve taşımak; bahçecilik, farkına bile varmadan yapılan hafif ve orta düzeyde bir fiziksel etkinliktir. Kasları çalıştırır, esnekliği ve dayanıklılığı destekler. Kazmak, eğilmek, taşımak ve uzanmak farklı kas gruplarını çalıştırır.
 
 ### Dikkat ve odaklanma
 
@@ -775,7 +773,7 @@ S: Bahçe terapisi nedir?
 C: Bitkiler ve bahçe etkinlikleri aracılığıyla ruh ve beden sağlığını destekleme yaklaşımıdır. Profesyonel programlar olduğu gibi, kişinin kendi bahçesinde ya da balkonunda yaptığı bahçecilik de bu kapsamda düşünülebilir.
 
 S: Bahçecilik stresi azaltır mı?
-C: Araştırmalar, bahçecilik ve doğayla temasın pek çok kişide stres hissinin azalmasına yardımcı olabileceğini gösteriyor. Ancak bahçecilik tıbbi tedavinin yerini tutmaz.
+C: Bahçecilik ve doğayla temas, pek çok kişide stres hissinin azalmasına yardımcı olabilir; işin yavaş ritmi ve dikkati şimdiye toplaması bunda etkilidir. Ancak bahçecilik tıbbi tedavinin yerini tutmaz.
 
 S: Bahçesi olmayan biri bahçecilik yapabilir mi?
 C: Evet. Balkon, pencere önü, yükseltilmiş yataklar ve mahalle bahçeleri, bahçesi olmayanlar için iyi seçeneklerdir.
@@ -822,7 +820,7 @@ Evde ve serada kullanılan taşınabilir EC ölçüm cihazları da vardır. Bu c
 EC değerlerinin yorumu, ölçüm yöntemine ve yetiştirilen bitkiye göre değişir. Bu yüzden analiz raporundaki yorumlara ve laboratuvarın önerilerine bakmak en doğrusudur. Genel bir fikir vermek için:
 
 - **Toprakta:** Doymuş toprak çamurunda ölçülen EC değeri yaklaşık 4 dS/m'nin üzerindeyse toprak genellikle tuzlu kabul edilir. Ancak pek çok hassas bitki, bu değerin çok altındaki seviyelerde bile etkilenmeye başlar.
-- **Sulama suyunda:** Uluslararası rehberlerde, EC değeri yaklaşık 0,7 dS/m'nin altındaki sular genellikle sorunsuz kabul edilir; bu değerin üzerine çıktıkça hassas bitkiler için dikkatli olmak gerekir ve çok yüksek değerlerde ciddi kısıtlamalar söz konusudur.
+- **Sulama suyunda:** FAO'nun [sulama suyu kalitesi rehberinde](https://www.fao.org/3/t0234e/t0234e00.htm), EC değeri yaklaşık 0,7 dS/m'nin altındaki sular genellikle sorunsuz kabul edilir; bu değerin üzerine çıktıkça hassas bitkiler için dikkatli olmak gerekir ve çok yüksek değerlerde ciddi kısıtlamalar söz konusudur.
 
 Bitkilerin tuza dayanıklılığı da büyük farklılık gösterir. Fasulye, çilek, havuç ve pek çok meyve ağacı tuza hassastır; arpa, pancar ve bazı otlar ise daha dayanıklıdır.
 
@@ -875,7 +873,7 @@ S: Yüksek EC bitkilere ne yapar?
 C: Köklerin su almasını zorlaştırır, yaprak uçlarında ve kenarlarında yanmaya, büyümede gerilemeye ve verim kaybına yol açar.
 
 S: Sulama suyunun EC değeri ne olmalı?
-C: Uluslararası rehberlerde yaklaşık 0,7 dS/m'nin altındaki sular genellikle sorunsuz kabul edilir. Daha yüksek değerlerde hassas bitkiler için dikkatli olmak gerekir.
+C: FAO'nun sulama suyu kalitesi rehberine göre yaklaşık 0,7 dS/m'nin altındaki sular genellikle sorunsuz kabul edilir. Daha yüksek değerlerde hassas bitkiler için dikkatli olmak gerekir.
 
 S: Topraktaki tuz nasıl azaltılır?
 C: Drenajı iyi topraklarda bol ve derin yıkama sulaması, ölçülü gübre kullanımı, organik madde eklemek ve malç sermek tuzluluğu azaltmaya yardımcı olur.
@@ -893,7 +891,7 @@ ozet: Bitkinizin yaprakları parlak ve yapış yapış mı oldu? Bu çoğu zaman
 etiketler: yaprak biti, kabuklu bit, unlu bit, salon bitkileri, zararlılar
 gorsel: p13-yapiskan
 gorsel_alt: Yeşil bir bitki sapı üzerinde koloni halinde beslenen yaprak bitleri
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-05-lt-basincli-sprey-puskurtucu-k-4
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, uzman-05-lt-basincli-sprey-puskurtucu-k-4
 kisaca: Yapraklar yapış yapış oluyorsa en sık neden, yaprak biti, kabuklu bit, unlu bit ve beyaz sinek gibi özsu emen zararlıların salgıladığı ballımsı maddedir. Bu madde üzerinde zamanla siyah isli küf gelişir ve karıncalar toplanır. Zararlıyı bulup uzaklaştırmak, yaprakları ılık sabunlu suyla silmek ve bitkiyi düzenli kontrol etmek sorunu çözer.
 @govde
 Yapraklar yapış yapış olduğunda, bitki sahipleri çoğu zaman önce yaprağa bir şey döküldüğünü düşünür. Oysa yaprakların üzerindeki bu parlak, şekerli ve yapışkan tabaka genellikle bitkinin üzerinde yaşayan küçük zararlıların bir işaretidir. Bu tabaka bazen saksının altındaki zemine, rafa ya da pencere pervazına kadar damlar. Fark edilmediğinde üzerinde siyah bir küf tabakası gelişir ve bitkinin görünümü bozulur. Bu yazıda yaprakların neden yapış yapış olduğunu, hangi zararlıların buna yol açtığını ve bitkinizi nasıl temizleyeceğinizi anlatıyoruz.
@@ -960,9 +958,9 @@ Ballımsı madde ve isli küf tabakasını, ılık suya birkaç damla hafif sabu
 
 Mekanik temizliğin ardından, zararlılara karşı hazırlanmış bitki spreyleri ya da neem yağı içeren ürünler kullanılabilir. Her ürünün etiketindeki kullanım talimatlarına uyun, önce bir iki yaprakta deneyin ve uygulamayı serin saatlerde yapın. Birkaç gün arayla kontrol ederek gerekirse etikette belirtilen aralıkla tekrarlayın; yumurtalardan çıkan yeni nesil zararlılar ilk uygulamadan sonra görülebilir.
 
-[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi,tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey,uzman-05-lt-basincli-sprey-puskurtucu-k-4]
+[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi,uzman-05-lt-basincli-sprey-puskurtucu-k-4]
 
-Bahçede ve tarla ölçeğinde yoğun zararlı sorunları için ilaçlı mücadele düşünüyorsanız, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+Bahçede ve tarla ölçeğinde yoğun zararlı sorunları için ilaçlı mücadele düşünüyorsanız, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Bahçe bitkilerinde ve ağaçlarda yapışkanlık
 

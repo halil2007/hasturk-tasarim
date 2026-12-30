@@ -1,0 +1,943 @@
+### YAZI
+slug: lityum-aku-saklama-akulu-bahce-aletinin-bataryasi-kisi-nasil-gecirir
+baslik: Lityum Akü Saklama: Akülü Bahçe Aletinin Bataryası Kışı Nasıl Geçirir?
+yayin: 2027-01-28 21:40
+yazar: Mehmet Fatih Çelik
+kategori: bahce-ipuclari
+odak: lityum akü saklama
+seo_baslik: Lityum Akü Saklama: Bahçe Aleti Bataryası Kışın
+seo_aciklama: Lityum akü saklama için yarı dolu şarj, serin ve kuru yer, ayda bir kontrol yeterlidir. Tırpan ve pompa aküsünü kışa nasıl hazırlayacağınızı öğrenin.
+ozet: Akülü tırpan, çit makası ve ilaçlama pompası gibi bahçe aletlerinin lityum iyon bataryalarını kış boyunca nerede, hangi doluluk düzeyinde ve nasıl saklayacağınızı, ilkbaharda ilk şarjı nasıl yapacağınızı ve hangi belirtide aküyü kullanmamanız gerektiğini anlattık.
+etiketler: lityum akü saklama, li-ion batarya, akülü tırpan aküsü, bahçe aleti bataryası, kış saklama, akü ömrü
+gorsel: p43-lityum-aku-saklama
+gorsel_alt: Ahşap zemin üzerinde sarı tutuculara yerleştirilmiş iki silindir biçimli lityum iyon pil hücresi
+urunler: gunomac-akulu-tirpan-bataryasi, gunomac-akulu-tirpan-sarj-adaptoru
+kisaca: Lityum akü saklama için batarya aletten çıkarılır, yarıya yakın şarjlı bırakılır ve serin, kuru, donmayan bir yerde tutulur. Tam boş ya da tam dolu bekletmek, sıcak araçta ve ıslak depoda unutmak ömrü kısaltır. Uzun bekleyişte ayda bir doluluğa bakmak ve sezonun ilk işinden önce orijinal adaptörle tam şarj etmek yeterlidir.
+@govde
+Ekim sonunda son otları biçtiniz, tırpanı garaja astınız; bataryası da hâlâ üzerinde. Mart geldiğinde düğmeye basıyorsunuz ve hiçbir şey olmuyor. Bu tablo çoğu zaman bataryanın kötü değil, yanlış saklandığını gösterir. Lityum akü saklama birkaç basit kurala dayanır: doğru doluluk, doğru sıcaklık ve kuru bir yer. Aşağıda hepsini sırayla anlattık.
+
+## Lityum iyon akü neden saklamada yıpranır?
+
+Lityum iyon (Li-ion) piller, kullanılmadıkları dönemde de yavaş bir kimyasal yaşlanma geçirir. Bu yaşlanmayı en çok iki etken hızlandırır: yüksek sıcaklık ve aşırı doluluk ya da aşırı boşluk. [Lityum iyon pil maddesinde](https://en.wikipedia.org/wiki/Lithium-ion_battery) de belirtildiği gibi, bu piller serin ortamda ve kısmi şarjla beklediklerinde kapasitelerini daha iyi korur.
+
+Bir de kendi kendine boşalma vardır. Li-ion akü bu açıdan eski tip akülere göre daha yavaştır; ürün açıklamalarında da Li-ion yapının kullanılmadığı dönemde şarjını uzun süre koruduğu yazar. Yine de aylarca hiç bakılmayan akü, sonunda çok düşük bir düzeye inebilir. Elektronik koruma devresi olan bataryalar bu düzeyde şarjı kabul etmeyebilir ve "ölmüş" gibi görünür.
+
+Kısacası soruna yol açan şey kış değil; sıcak bir yerde, tam dolu ya da tam boş biçimde, ilgisiz kalan bataryadır.
+
+## Lityum akü saklama: doğru doluluk ve doğru yer
+
+Aşağıdaki tablo, kış boyunca bataryanızı nerede ve nasıl tutacağınızı özetler. Sıcaklık sınırları genel yönlendirmedir; kendi aletinizin kullanım kılavuzu farklı bir değer veriyorsa ona uyun.
+
+| Konu | Doğrusu | Kaçınılacak durum |
+|---|---|---|
+| Doluluk | Yarıya yakın şarj | Tam boş bırakmak, aylarca prizde tutmak |
+| Sıcaklık | Serin oda ya da donmayan depo | Kalorifer, soba yanı, güneş alan pencere, kapalı araç |
+| Nem | Kuru raf, kapalı kutu | Islak bodrum, toprak zemin, su borusu altı |
+| Yer | Aletten ayrı, kutupları açıkta kalmayacak şekilde | Çivi, anahtar ve metal parçalarla aynı kutu |
+| Kontrol | Ayda bir doluluk göstergesine bakmak | Altı ay hiç dokunmamak |
+
+Ürün etiketlerindeki uyarılar da aynı yönü gösterir. Örneğin akülü tırpan bataryasının açıklamasında, akünün 50 °C'nin üzerindeki sıcaklıklarda ve doğrudan güneş altında bırakılmaması, sezon sonunda serin ve kuru yerde saklanması ve yeni sezonun ilk işinden önce şarj edilmesi istenir.
+
+Soğuk ise ayrı bir konudur. Donan bir depoda bekleyen Li-ion akü çoğu zaman zarar görmez, ama soğukken şarj edilmemelidir. Bataryayı önce oda sıcaklığına getirin, sonra şarja takın.
+
+## Sezon sonunda bataryayı saklamaya almak: adım adım
+
+Kış saklaması son biçimden sonraki birkaç dakikalık bir iştir. Sırayı şöyle izleyin:
+
+::: adimlar
+Soğumasını bekleyin | Çalışmadan sonra ısınmış bataryayı hemen şarja takmayın; bir süre gölgede bekletin.
+Aletten çıkarın | Bataryayı tırpandan ya da pompadan ayırın. Alette takılı bırakmak hem küçük bir boşalmaya hem de kazayla çalışmaya yol açabilir.
+Yarıya yakın doldurun | Bataryayı tamamen boş bırakmayın. Göstergesi varsa yarı düzeye kadar şarj edin, yoksa kısa bir şarjla boşluktan çıkarın.
+Temizleyin | Kasadaki toz ve ot artıklarını kuru bezle alın. Kızağı ve kutup bölgesini suyla yıkamayın.
+Kuru yere kaldırın | Bataryayı kuru bir kutuya ya da rafa koyun. Kutuplarına metal değmeyecek şekilde yerleştirin.
+Adaptörü ayrı saklayın | Şarj adaptörünün kablosunu gevşek sarın, ezilmeyeceği ve nem almayacağı bir yere kaldırın.
+Takvime not düşün | Ayda bir doluluğa bakmak için telefonunuza bir hatırlatma kurun.
+:::
+
+Aynı mantık akülü ilaçlama pompasında da geçerlidir, ama pompa aküleri çoğu zaman farklı bir kimyadadır. Kapalı tip kurşun asit akülü pompalarda kurallar biraz değişir; bunun için [akülü pompa bakımı ve kışlatma yazısına](/akulu-pompa-bakimi-ve-kislatma) bakabilirsiniz.
+
+[ürün:gunomac-akulu-tirpan-bataryasi]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan Bataryası, GUNO MAC Akülü Tırpan için üretilmiş 21 V 4,0 Ah Li-ion yedek aküdür (model GNM-B01). Tırpana kızaklı yapıyla takılıp çıkarılır ve tek şarjla 45 dakikaya kadar çalışma bildirilir. İkinci bir akü, uzun işlerde biri şarj olurken diğeriyle devam etmeyi sağlar; kışın ise iki akünün de aynı kurallarla saklanması gerekir.
+
+## Kış boyunca ayda bir yapılacak kontrol
+
+Lityum akü saklama, rafa koyup unutmak demek değildir. Ayda bir kez şu üç şeye bakın:
+
+1. **Doluluk:** Göstergeye bakın. Belirgin biçimde düşmüşse kısa bir şarjla yarı düzeye çıkarın.
+2. **Kasa:** Çatlak, şişme, sızıntı ya da yanık kokusu olup olmadığını kontrol edin.
+3. **Ortam:** Depo ıslanmış mı, güneş mi almaya başlamış, yanına bir ısıtıcı mı konmuş, bakın.
+
+Bu kontrol iki dakikanızı alır ama ilkbaharda "akü bitmiş" sürprizini büyük ölçüde önler. Kışın garaj ve bodrumların düzenini değiştirdiğinizi düşünün; bataryanın yerini de buna göre gözden geçirin. Diğer el aletleriyle birlikte yapılan kış hazırlığı için [bahçe aletleri kış bakımı yazısı](/bahce-aletleri-kis-bakimi) iyi bir kontrol listesi sunar.
+
+## İlkbaharda ilk şarj
+
+Yeni sezonun ilk işinden bir gün önce bataryayı rafından alın. Soğuk bir depodan geliyorsa birkaç saat oda sıcaklığında bekletin. Ardından aletin orijinal adaptörüyle tam şarj edin. Başka bir cihazın şarj aletini, gerilimi tutsa bile kullanmayın; adaptör o akü için hazırlanmıştır.
+
+[ürün:gunomac-akulu-tirpan-sarj-adaptoru]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan Şarj Adaptörü, tırpanın 21 V 4,0 Ah Li-ion aküsünü (GNM-B01) şarj etmek için üretilmiş orijinal yedek adaptördür. Duvar tipidir; standart iki pimli prize takılır ve kablo ucundaki yuvarlak DC fişle aküye bağlanır. Üretici sayfasında çıkış değerleri ve şarj süresi belirtilmemiştir; şarj süresi için tırpanın kılavuzuna bakın.
+
+İlk şarjdan sonra kısa bir deneme yapın. Alet normal süre çalışıyorsa sorun yok. Çalışma süresi belirgin biçimde kısaldıysa ya da batarya hiç şarj almıyorsa nedenleri adım adım ayırmak gerekir. Bu sorunu ayrı bir yazıda ele alıyoruz. Akülü ya da benzinli alet arasında karar vermeye çalışıyorsanız [motorlu tırpan seçimi yazısı](/motorlu-tirpan-secimi-benzinli-mi-akulu-mu) da işinize yarar.
+
+## Hangi belirtide akü kullanılmamalı?
+
+Saklama sırasında aşağıdaki belirtilerden birini görürseniz bataryayı şarja takmayın ve alete de takmayın:
+
+::: belirti
+Kasa şişmiş ya da yüzeyi kabarmış | İç hücrelerde gaz birikmesi | Kullanmayın, şarj etmeyin; atık pil toplama noktasına teslim edin
+Kasada çatlak ya da kırık | Düşme ya da darbe | Kullanmayın; hasarlı akü kısa devreye açık olabilir
+Akü ıslanmış | Nemli depo, su sızıntısı | Şarj etmeyin; üreticinin kılavuzuna ve müşteri hizmetlerine danışın
+Şarjda aşırı ısınma ya da koku | Hücre hasarı ya da uygunsuz adaptör | Şarjı hemen kesin, adaptörü prizden çekin
+:::
+
+Ömrü dolan bataryayı evsel çöpe atmayın. Ürün açıklamalarında da belirtildiği gibi, bitmiş aküler atık pil ve akü toplama noktalarına teslim edilir.
+
+## Sık yapılan hatalar
+
+En yaygın hata, bataryayı alete takılı bırakıp garajda unutmaktır. İkinci hata, "dolu kalsın" diye bütün kış prizde bırakmaktır. Üçüncüsü ise bataryayı arabanın bagajında taşıyıp yaz ya da sonbahar güneşinde orada unutmaktır. Kapalı bir aracın içi kısa sürede çok ısınabilir.
+
+Bir de soğuk hatası vardır: buz gibi depodan alınan bataryayı hemen şarja takmak. Biraz beklemek hem akü hem adaptör için daha güvenlidir. Lityum akü saklama konusunda aklınızda kalması gereken tek cümle şu: yarı dolu, serin, kuru ve ayda bir bakılan batarya, ilkbaharda sizi yarı yolda bırakmaz.
+
+Akülü bir alet seçerken çalışma süresi de karar ölçütlerinden biridir. Pompalar için bu konuyu [ilaçlama pompası seçimi yazısında](/ilaclama-pompasi-secimi-akulu-mu-manuel-mi) ele aldık; temel el aletleri içinse [bahçe el aletleri rehberine](/bahce-el-aletleri) bakabilirsiniz.
+
+@sss
+S: Lityum akü kışın tam dolu mu saklanmalı?
+C: Hayır. Lityum iyon aküler için genel öneri, yarıya yakın şarjla serin bir yerde saklamaktır. Aylarca tam dolu ya da tam boş bekletmek kapasite kaybını hızlandırır.
+
+S: Akülü tırpanın bataryası soğuk garajda bekleyebilir mi?
+C: Donmayan, kuru bir garaj uygundur. Asıl dikkat edilecek nokta, bataryayı soğukken şarj etmemektir. Önce birkaç saat oda sıcaklığında bekletin, sonra orijinal adaptörle şarj edin.
+
+S: Kışın akü kaç ayda bir şarj edilmeli?
+C: Ayda bir doluluğa bakmak yeterlidir. Belirgin düşüş varsa kısa bir şarjla yarı düzeye çıkarın. Kapalı tip kurşun asit pompa akülerinde ise üretici en az iki ayda bir şarj önerir.
+
+S: Şişmiş akü şarj edilir mi?
+C: Hayır. Şişmiş, çatlamış ya da ıslanmış bir akü şarj edilmez ve kullanılmaz. Evsel çöpe atmadan atık pil ve akü toplama noktasına teslim edin.
+
+### YAZI
+slug: ilaclama-pompasi-akusu-ne-zaman-degisir-yenisi-nasil-secilir
+baslik: İlaçlama Pompası Aküsü: Ne Zaman Değişir, Yenisi Nasıl Seçilir?
+yayin: 2027-02-04 21:40
+yazar: Ahmet Sacit Çelik
+kategori: bahce-ipuclari
+odak: ilaçlama pompası aküsü
+seo_baslik: İlaçlama Pompası Aküsü: Değişim ve Seçim Rehberi
+seo_aciklama: İlaçlama pompası aküsü şarj tutmuyor mu? Değişim belirtilerini, etiketteki volt ve Ah değerlerini, doğru bağlantıyı ve ilk şarjı adım adım öğrenin.
+ozet: Akülü sırt ilaçlama pompasında akünün ne zaman değiştirilmesi gerektiğini, sorunun aküde mi yoksa pompada mı olduğunu nasıl ayıracağınızı, yeni aküyü etiketteki gerilim, kapasite ve bağlantı biçimine göre nasıl seçeceğinizi ve takarken nelere dikkat edeceğinizi anlattık.
+etiketler: ilaçlama pompası aküsü, pompa bataryası, 12V 8Ah akü, akülü sırt pompası, SLA akü, akü değişimi
+gorsel: p43-ilaclama-pompasi-akusu
+gorsel_alt: Taş duvar önünde sergilenen, bakır gövdeli eski tip sırt ilaçlama pompası ve basınç kolu
+urunler: gunomac-16-lt-pompa-bataryasi-12v-8ah, guno-16-lt-akulu-sirt-ilaclama-pompasi
+kisaca: İlaçlama pompası aküsü; tam şarjdan sonra çalışma süresi belirgin kısaldığında, basınç kısa sürede düştüğünde ya da akü hiç şarj almadığında değişir. Önce sorunun adaptörde veya hortumda olmadığından emin olun. Yeni akü eski akünün etiketindeki gerilim (ör. 12 V), kapasite (ör. 8 Ah) ve bağlantı biçimiyle aynı olmalıdır.
+@govde
+Geçen bahar bir sabahta üç depo ilaç atan pompanız, bu yıl ilk depoda yavaşlıyor. Motor çalışıyor ama memeden çıkan sis zayıf, birkaç dakika sonra da duruyor. Akla ilk gelen "pompa bozuldu" olur; oysa çoğu zaman yıpranan parça ilaçlama pompası aküsüdür. Bu yazıda akünün gerçekten bitip bitmediğini nasıl anlayacağınızı, yenisini nasıl seçeceğinizi ve nasıl takacağınızı anlattık.
+
+## İlaçlama pompası aküsü ne zaman değişir?
+
+Akülü sırt pompalarının çoğunda kapalı tip kurşun asit (SLA) akü bulunur; bazı modellerde lityum iyon akü kullanılır. İki türde de akü zamanla kapasite kaybeder. [Kurşun asit akü maddesinde](https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery) anlatıldığı gibi, bu tip aküler uzun süre boş bekletildiğinde plakalarda kalıcı bir yıpranma (sülfatlaşma) başlar ve akü eski kapasitesine dönmez.
+
+Değişim zamanının yaklaştığını gösteren belirtiler şunlardır:
+
+- Tam şarjdan sonra alet eskisine göre çok daha kısa çalışıyor.
+- Basınç ilk dakikalarda iyi, sonra hızla düşüyor.
+- Şarj göstergesi kısa sürede doluyor ama kullanımda hemen boşalıyor.
+- Akü hiç şarj almıyor ya da kasada şişme, sızıntı var.
+
+Bu belirtilerden biri tek başına yeterli değildir. Önce sorunun gerçekten aküde olduğundan emin olmak gerekir.
+
+## Sorun akü mü, pompa mı?
+
+Basınç düşmesi her zaman akü kaynaklı değildir. Tıkalı bir meme, kırık bir hortum ya da hava kaçıran bir conta da aynı belirtiyi verir. Aşağıdaki şerit en sık karışan durumları ayırmanıza yardım eder.
+
+::: belirti
+Motor güçlü çalışıyor ama püskürtme zayıf | Tıkalı meme ya da süzgeç | Memeyi ve süzgeci temiz suyla açın, sonra tekrar deneyin
+Motor yavaşlıyor, ses kalınlaşıyor | Akü kapasitesi düşmüş | Tam şarjdan sonra çalışma süresini ölçün
+Hiç çalışmıyor, gösterge yanmıyor | Gevşek soket, sigorta ya da tamamen boş akü | Kablo soketlerini ve adaptörü kontrol edin
+Şarja takılıyor ama dolmuyor | Adaptör arızası ya da akü ömrü bitmiş | Mümkünse başka bir uyumlu adaptörle deneyin
+Hortum ya da tetikten sıvı geliyor | Conta ya da bağlantı kaçağı | Akü değil, bağlantı parçası değişir
+:::
+
+Basıncın aküden bağımsız nedenleri için [ilaçlama pompası basınç düşmesi yazısı](/ilaclama-pompasi-basinc-dusmesi) daha ayrıntılı bir arıza listesi verir. Meme kaynaklı sorunlar için de [ilaçlama pompası memesi yazısına](/ilaclama-pompasi-memesi) bakabilirsiniz.
+
+Basit bir test yapın: aküyü orijinal adaptörle tam doldurun, pompaya yalnızca temiz su koyun ve tetiği sürekli açık tutarak çalışma süresini ölçün. Bu süre ürününüzün bildirilen değerinin çok altındaysa ve meme ile süzgeç temizse, akü büyük olasılıkla yıpranmıştır.
+
+## Yeni aküyü seçerken etikette neye bakılır?
+
+Yeni akünün "aşağı yukarı" uygun olması yetmez; etiket değerleri birebir uymalıdır. Eski akünün üzerindeki etiketi okuyun ve şu tabloyla karşılaştırın:
+
+| Etiket bilgisi | Ne anlama gelir? | Neden önemli? |
+|---|---|---|
+| Gerilim (V) | Akünün verdiği elektrik basıncı, ör. 12 V | Farklı gerilim motora ve devreye zarar verebilir |
+| Kapasite (Ah) | Akünün depoladığı enerji, ör. 8 Ah | Yuvaya sığma ve çalışma süresini belirler |
+| Tip kodu | Ör. 6-FMD-8 | Aynı sınıfı tanımaya yardım eder |
+| Akü tipi | SLA (kapalı tip kurşun asit) ya da Li-ion | Şarj adaptörü tipe göre hazırlanır |
+| Bağlantı | Kablo soketli, kutup başlı ya da kızaklı | Pompadaki kabloya uymalıdır |
+| Ölçü | Yuvanın eni, boyu, yüksekliği | Büyük akü kapağın kapanmasını engeller |
+
+Değerlerden emin değilseniz eski akünün etiketinin ve batarya yuvasının fotoğrafını çekin. Sipariş öncesinde müşteri hizmetlerine (+90 553 727 2929) bu fotoğrafla danışmak yanlış parça almanın önüne geçer.
+
+[ürün:gunomac-16-lt-pompa-bataryasi-12v-8ah]
+
+Ürün açıklamasına göre Gunomac 16 Lt Pompa Bataryası, 12 V 8 Ah kapalı tip kurşun asit (SLA) yedek aküdür; etiket model numarası GNM-B02, tip kodu 6-FMD-8'dir. Üretici bu aküyü GUNO MAC 16 Litre Akülü Sırt İlaçlama Karıştırıcılı Pompa için belirtir. Pompaya kablo soketleriyle bağlanır: kırmızı kablo artı (+), siyah kablo eksi (–) kutba takılır.
+
+## İlaçlama pompası aküsü nasıl takılır?
+
+Akü değişimi aletli bir iş değildir, ama sıra önemlidir. Pompanın içinde ilaç kalmamış, depo temiz suyla çalkalanmış olmalıdır.
+
+1. Pompanın şalterini kapatın ve şarj adaptörünü çıkarın.
+2. Batarya yuvasının kapağını açın; eski akünün kablo soketlerini kablodan değil soketten tutarak ayırın.
+3. Eski aküyü çıkarın ve yeni akünün etiketini bir kez daha eskisiyle karşılaştırın.
+4. Yeni aküyü yuvaya yerleştirin; kırmızı kabloyu artı (+), siyah kabloyu eksi (–) kutba takın.
+5. Kapağı kapatın ve ilk kullanımdan önce aküyü orijinal adaptörle tam şarj edin.
+6. Depoya yalnızca su koyup kısa bir deneme yapın.
+
+Kutupları ters bağlamak en ciddi hatadır; kablo renklerine dikkat edin. Kutupları birbirine ya da metal bir parçaya değdirmeyin.
+
+## Yeni akünün ömrünü uzatmak
+
+Kapalı tip kurşun asit akü su eklenmeyen, sızdırmaz bir yapıdadır; ama bu, kendi hâline bırakılabileceği anlamına gelmez. Ömrü büyük ölçüde şarj alışkanlığına bağlıdır. Ürün açıklamasındaki şarj önerileri şöyledir: şarj için pompanın orijinal adaptörünü kullanın, kullanmadığınız dönemlerde aküyü en az iki ayda bir şarj edin ve tamamen boş bekletmeyin. Kapalı bir kap içinde şarj etmeyin, yüksek sıcaklıkta saklamayın.
+
+Etiketteki şarj değerleri de bilgi olarak işe yarar: 25 °C'de döngüsel kullanımda (pompada olduğu gibi şarj edip boşaltarak) 14,5–14,9 V, başlangıç şarj akımı en fazla 2,4 A. Bu değerler adaptörün işidir; siz yalnızca başka bir şarj cihazı kullanmayarak bu sınırlara uymuş olursunuz.
+
+Kış boyunca pompa kullanılmayacaksa akünün nasıl bekletileceği için [lityum akü saklama yazısındaki](/lityum-aku-saklama-akulu-bahce-aletinin-bataryasi-kisi-nasil-gecirir) ortam kuralları SLA akülerde de geçerlidir: serin, kuru ve donmayan bir yer. Fark şudur: SLA akü yarı dolu değil, dolu tutulur ve düzenli aralıkla şarj edilir.
+
+## Pompa mı yenilenmeli?
+
+Akü değişimi çoğu zaman pompanın kendisini yenilemekten daha mantıklıdır. Ancak gövdede çatlak, motorda yanık kokusu, sürekli sızdıran bir depo ya da yedek parçası bulunmayan bir model varsa pompayı yenilemeyi düşünebilirsiniz. Hangi hacim ve tipin işinize uyacağını [ilaçlama pompası seçimi yazısında](/ilaclama-pompasi-secimi-akulu-mu-manuel-mi) ele aldık.
+
+[ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi]
+
+Ürün açıklamasına göre Guno 16 Lt Akülü Sırt İlaçlama Pompası, 12 V 8 A akülüdür ve tek şarjda 30 depoya kadar kullanım bildirir. Dijital göstergesi akü ve çalışma durumunu, şeffaf sıvı göstergesi depodaki seviyeyi gösterir; ilaç karıştırma motoru ve teleskopik borusu vardır. Sırt pompasını doğru taşıma ve eşit püskürtme için [sırt pulverizatörü kullanımı yazısı](/sirt-pulverizatoru-kullanimi) yol gösterir.
+
+@sss
+S: İlaçlama pompası aküsü kaç yılda değişir?
+C: Kesin bir süre yoktur; kullanım sıklığına, şarj alışkanlığına ve saklama koşullarına bağlıdır. Tam şarjdan sonra çalışma süresi belirgin kısaldığında ya da akü şarj almadığında değişim zamanı gelmiştir.
+
+S: Pompa aküsü yerine farklı amperli akü takılır mı?
+C: Gerilim mutlaka aynı olmalıdır. Kapasite de yuvaya sığma ve adaptör uyumu açısından eskisiyle aynı tutulmalıdır. Emin değilseniz eski etiketin ve yuvanın fotoğrafıyla müşteri hizmetlerine danışın.
+
+S: Yeni akü pompaya nasıl bağlanır?
+C: Şalteri kapatıp adaptörü çıkarın, eski akünün soketlerini ayırın. Yeni akünün kırmızı kablosunu artı (+), siyah kablosunu eksi (–) kutba takın ve ilk kullanımdan önce tam şarj edin.
+
+S: Kapalı tip pompa aküsüne su eklenir mi?
+C: Hayır. Kapalı tip kurşun asit (SLA) akü sızdırmaz yapıdadır ve su eklenmez. Ömrü için orijinal adaptörle düzenli şarj ve kullanılmayan dönemde en az iki ayda bir şarj gerekir.
+
+### YAZI
+slug: ot-ilaci-pompasi-ayri-mi-olmali-herbisit-kalintisi-bitkiye-nasil-bulasir
+baslik: Ot İlacı Pompası Ayrı mı Olmalı? Herbisit Kalıntısı Bitkiye Nasıl Bulaşır?
+yayin: 2027-02-11 21:40
+yazar: Halil İbrahim Çelik
+kategori: bahce-ipuclari
+odak: ot ilacı pompası
+seo_baslik: Ot İlacı Pompası Ayrı mı Olmalı? Kalıntı Riski
+seo_aciklama: Ot ilacı pompası neden ayrı tutulur? Herbisit kalıntısının depoda, hortumda ve contada nasıl kaldığını, pompaları nasıl ayırıp işaretleyeceğinizi öğrenin.
+ozet: Yabancı ot ilacı kullanılan pompanın neden sebze, çiçek ve fide pompasından ayrı tutulması gerektiğini, kalıntının pompanın hangi parçalarında kaldığını, birden fazla pompayı nasıl işaretleyip ayıracağınızı ve tek pompanız varsa hangi önlemleri alacağınızı anlattık.
+etiketler: ot ilacı pompası, herbisit kalıntısı, yabancı ot ilacı, pompa ayırma, basınçlı el pompası, ilaçlama hijyeni
+gorsel: p43-ot-ilaci-pompasi
+gorsel_alt: Toprak bir bahçe yolunun ortasında ve kenarında yer yer çıkmış genç yabani otlar
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53, guno-mac-2-lt-basincli-sprey-pompa-gnm-p01
+kisaca: Evet, ot ilacı pompası ayrı olmalıdır. Yabancı ot ilacı (herbisit) depo duvarında, hortumda, contada ve memede iz bırakabilir; aynı pompayla sonradan domatese ya da güle yapılan uygulama bu izi yapraklara taşıyabilir. En güvenli yol, herbisit için ayrı, işaretli bir pompa kullanmak ve onu başka işe hiç karıştırmamaktır.
+@govde
+Bahçe yolundaki otlara ilaç attınız, pompayı iyice çalkaladınız ve bir hafta sonra aynı pompayla domateslere yaprak gübresi verdiniz. Birkaç gün sonra genç yapraklar kıvrılıyor, uçları bükülüyor. Bu tablo, ot ilacı pompası ile bitki pompasının ayrı tutulmadığı bahçelerde sık görülür. Aşağıda kalıntının nasıl taşındığını ve pompaları nasıl ayıracağınızı anlattık.
+
+## Ot ilacı pompası neden ayrı tutulur?
+
+Herbisitler, yani yabancı ot ilaçları, bitkiyi öldürmek için tasarlanmış maddelerdir. [Herbisit maddesinde](https://en.wikipedia.org/wiki/Herbicide) anlatıldığı gibi bir kısmı yalnızca dar yapraklı ya da geniş yapraklı otları, bir kısmı ise temas ettiği her yeşil dokuyu etkiler. Sorun şu: hedef ot ile korumak istediğiniz sebze ya da çiçek çoğu zaman aynı bitki grubundandır. Ota zarar veren madde domatese, biber ya da güle de zarar verebilir.
+
+Pompa ne kadar çalkalanırsa çalkalansın, iç yüzeylerde ince bir iz kalabilir. Bu iz tek başına gözle görülmez; ama bir sonraki karışımla çözünüp hassas bir bitkinin yaprağına ulaşabilir. Bu yüzden pek çok ürün açıklaması ve bahçe kaynağı, yabancı ot ilacı kullanılan pompanın başka bitkilerde kullanılmamasını önerir. Örneğin Pomsan K-53 basınçlı el pompasının açıklamasında da bu öneri açıkça yer alır.
+
+Kısacası temizlik riski azaltır ama sıfırlamaz. Ayrı pompa ise riski kaynağında keser.
+
+## Kalıntı pompanın neresinde kalır?
+
+Bir basınçlı el pompasında sıvının dokunduğu her parça olası bir kalıntı noktasıdır. Aşağıdaki tablo, bu noktaları ve neden zor temizlendiklerini gösterir.
+
+| Parça | Neden kalıntı tutar? | Temizlikte dikkat |
+|---|---|---|
+| Depo iç yüzeyi | Plastik yüzey ince bir film tutabilir | Üç kez su ile çalkalama, her seferinde pompalayıp memeden geçirme |
+| Conta ve O-halka | Kauçuk ve benzeri malzemeler maddeyi emebilir | Contayı çıkarıp ayrı yıkama; eskimişse değiştirme |
+| Emme borusu ve hortum | İç çapı dar, gözle görülmez | Bol suyu tetikten geçirerek yıkama |
+| Meme ve süzgeç | Kurumuş damlalar birikir | Sökerek yumuşak fırçayla temizleme |
+| Tetik ve sap | Dış yüzeye damla bulaşır | Eldivenle silme, ellerin bulaşmasını önleme |
+
+Contalar ayrıca önemlidir. Kalıntının en uzun kaldığı yer çoğu zaman bu küçük parçalardır. Pompa temizliğinin genel adımları için [ilaçlama pompası temizliği ve bakımı yazısı](/ilaclama-pompasi-temizligi-ve-bakimi) ayrıntılı bir sıra verir.
+
+## Pompaları ayırmak ve işaretlemek: adım adım
+
+Ayrı pompa kullanmanın tek şartı, hangisinin ne için olduğunu karıştırmamaktır. Bunun için basit bir düzen yeter:
+
+::: adimlar
+İşleri ayırın | Bahçedeki püskürtme işlerini üç gruba ayırın: yabancı ot ilacı, bitki koruma ve yaprak gübresi, ev içi temizlik.
+Her işe bir pompa atayın | Ot ilacı için bir pompa ayırın ve onu başka hiçbir işte kullanmayın.
+Kalıcı işaret koyun | Ot ilacı pompasının gövdesine ve sapına renkli bant sarın, üzerine silinmeyen kalemle "OT İLACI" yazın.
+Ayrı yerde saklayın | Ot ilacı pompasını diğerlerinden ayrı bir raf ya da kutuda, çocukların ulaşamayacağı yerde tutun.
+Kayıt tutun | Pompaya en son ne konduğunu küçük bir etikete ya da deftere not edin.
+Yedek parçayı da ayırın | Yedek conta ve memeyi de pompaya göre ayırın; bir pompanın parçasını diğerine takmayın.
+:::
+
+Ev içi temizlik ve dezenfektan çözeltileri için de ayrı bir pompa tutmak gerekir. K-53'ün ürün açıklaması da bu işler için zirai ilaçta kullanılmamış, ayrı bir pompa tercih edilmesini önerir.
+
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
+
+Ürün açıklamasına göre Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53), üstteki piston topuzuyla basınçlandırılan, tetikle püskürten 2 litrelik el tipi pompadır. Pistonun yanında bir tahliye valfi, deponun arkasında 500–2000 ml ölçek çizgileri vardır; kutudan bir yedek meme başlığı ve bir yedek conta çıkar. Küçük hacmi, ot ilacı gibi az miktarda karışım gereken noktasal işlere ayrılacak pompa için uygundur.
+
+## Tek pompanız varsa ne yapmalı?
+
+İdeal olan iki pompa olsa da, elinizde tek pompa varsa şu kurallara uyun:
+
+1. Ot ilacını mümkünse en son iş olarak kullanın; sonrasında o pompayla hassas bitkilere uygulama yapmayın.
+2. Kullanımdan hemen sonra pompayı üç kez temiz suyla doldurup boşaltın; her seferinde biraz pompalayıp suyu memeden geçirin.
+3. Contayı ve memeyi söküp ayrı yıkayın.
+4. Durulama suyunu kanala, kuyuya, sebze yatağına ya da çocukların oynadığı yere dökmeyin. Uygulamayı yaptığınız ot alanına dağıtmak genel kabul gören yoldur; yine de ilacın etiketindeki talimat önceliklidir.
+5. Pompa sonradan bitkiye kullanılacaksa önce önemsiz bir yaprakta deneyin ve birkaç gün gözleyin.
+
+Bu önlemler riski azaltır ama tam güvence vermez. Etiketin kendisi her zaman ilk kaynaktır; ilaç etiketinde pompa temizliğine dair özel bir talimat varsa ona uyun. Etiketin nasıl okunacağı için [zirai ilaç etiketi yazısına](/zirai-ilac-etiketi) bakabilirsiniz. Hangi ilacın hangi ota uygun olduğu ise bu yazının konusu değildir; bunun için il veya ilçe tarım müdürlüğüne ve bir ziraat mühendisine danışın.
+
+## Herbisit kalıntısı bulaştıysa belirtiler
+
+Kalıntı bulaşmış bir bitkide şu belirtiler görülebilir. Bu belirtiler başka nedenlerle de oluşabileceği için tek başına kesin tanı değildir.
+
+::: belirti
+Genç yapraklar kıvrılıyor, bükülüyor | Hormon etkili bazı ot ilaçlarının izi | Aynı pompayla başka uygulama yapmayın; yeni yaprakları gözleyin
+Yaprakta açık renkli lekeler, kuruma | Temas etkili ilaç damlası | Lekeli yaprakları ayıklayın, bitkiyi bol suyla sulayın
+Sürgün ucu durmuş, büyüme yok | Sistemik ilaç izi ya da başka stres | Ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın
+:::
+
+Belirtiyi gördüğünüzde ilk iş, hangi pompanın kullanıldığını hatırlamak ve o pompayı hemen ayırmaktır.
+
+## İlaçsız yollar ve küçük alanlar
+
+Her ot için ilaç gerekmez. Yürüme yolu ve yatak kenarı gibi küçük alanlarda elle yolma, malç ve düzenli biçim çoğu zaman yeter. Bu yöntemleri [yabani otla doğal mücadele yazısında](/yabani-otla-dogal-mucadele) anlattık. Sirkenin işe yarayıp yaramadığını merak ediyorsanız [sirke ile yabani ot yazısı](/sirke-ile-yabani-ot-oldurmek) gerçekçi bir değerlendirme sunar. Ev yapımı karışımlar da pompada iz bırakır; onlar için de ayrı pompa kuralı geçerlidir.
+
+[ürün:guno-mac-2-lt-basincli-sprey-pompa-gnm-p01]
+
+Ürün açıklamasına göre Guno Mac 2 Lt Basınçlı Sprey Pompa (GNM-P01), el pompasıyla basınç oluşturan, tetikle püskürten ve elektrik ya da pil gerektirmeyen 2 litrelik bir pompadır. Açıklamada haznenin yaklaşık üçte ikisine kadar doldurulması ve iş bitince haznenin temiz suyla çalkalanması önerilir. İkinci bir pompa olarak yaprak gübresi ve bitki bakımı işlerine ayrılabilir. Bu pompayla sıvı gübre uygulamasının ayrıntıları için [pompayla sıvı gübre uygulaması yazısına](/pompayla-sivi-gubre-uygulamasi) bakabilirsiniz.
+
+Ot ilacı pompası konusunda kural basittir: bir pompa, bir iş. Ot ilacına ayrılan pompa, bahçenin geri kalanına bir daha dokunmaz.
+
+@sss
+S: Ot ilacı atılan pompa yıkanınca başka bitkide kullanılır mı?
+C: Önerilmez. Üç kez çalkalamak kalıntıyı azaltır ama depo, conta ve hortumda iz kalabilir. Ot ilacı için ayrı, işaretli bir pompa kullanmak en güvenli yoldur.
+
+S: Ot ilacı pompası nasıl işaretlenir?
+C: Gövdeye ve sapa renkli bant sarın, silinmeyen kalemle "OT İLACI" yazın. Pompayı diğerlerinden ayrı bir rafta saklayın ve yedek conta ile memesini de ayrı tutun.
+
+S: Pompa durulama suyu nereye dökülür?
+C: Kanala, kuyuya, sebze yatağına ve çocukların oynadığı yere dökülmez. Genellikle uygulamayı yaptığınız alana dağıtılır; ancak her zaman ilacın etiketindeki talimat önceliklidir.
+
+S: Domates yaprakları ot ilacından mı kıvrıldı?
+C: Genç yaprakların kıvrılıp bükülmesi bazı ot ilaçlarının izine işaret edebilir, ama virüs, sıcak ve su stresi de benzer belirti verir. Kesin tanı için ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın.
+
+### YAZI
+slug: akulu-tirpan-sarj-olmuyor-sorun-akude-mi-adaptorde-mi
+baslik: Akülü Tırpan Şarj Olmuyor: Sorun Aküde mi, Adaptörde mi?
+yayin: 2027-02-18 21:40
+yazar: Muhammed Hamza Çelik
+kategori: bahce-ipuclari
+odak: akülü tırpan şarj olmuyor
+seo_baslik: Akülü Tırpan Şarj Olmuyor: Akü mü, Adaptör mü?
+seo_aciklama: Akülü tırpan şarj olmuyor mu? Priz, fiş, sıcaklık, akü ve adaptör sırasıyla yapılacak kontrolleri ve hangi belirtide aküyü kullanmamanız gerektiğini öğrenin.
+ozet: Akülü tırpanın aküsü şarj almadığında sorunun prizde, adaptörde, fişte, sıcaklıkta ya da akünün kendisinde olup olmadığını sırayla nasıl ayıracağınızı, hangi durumda yalnızca adaptörü, hangisinde aküyü yenilemeniz gerektiğini ve güvenlik sınırlarını anlattık.
+etiketler: akülü tırpan şarj olmuyor, tırpan aküsü, şarj adaptörü, li-ion akü arızası, akü şarj almıyor, bahçe aleti
+gorsel: p43-tirpan-sarj-olmuyor
+gorsel_alt: Düzgün kesilmiş çim kenarı ile yan yana dizili kırmızımsı beton kaldırım taşları
+urunler: gunomac-akulu-tirpan-sarj-adaptoru, gunomac-akulu-tirpan-bataryasi
+kisaca: Akülü tırpan şarj olmuyorsa sırayla prizi, adaptörün kablosunu ve fişini, akünün sıcaklığını ve en son aküyü kontrol edin. Isınmış ya da çok soğuk akü şarjı geçici olarak kabul etmeyebilir. Başka bir akü aynı adaptörle doluyorsa sorun aküdedir; aynı akü başka bir uyumlu adaptörle doluyorsa sorun adaptördedir.
+@govde
+İlk sıcak hafta sonu geldi, tırpanı çıkardınız ve aküyü şarja taktınız. Bir saat sonra baktığınızda hiçbir değişiklik yok. Akülü tırpan şarj olmuyor diye hemen yeni akü almak çoğu zaman gereksiz bir masraftır; sorun bazen bir prizde, bazen kıvrılmış bir kabloda, bazen de akünün soğukta beklemiş olmasındadır. Aşağıdaki sıra, nedeni en kolaydan en zora doğru ayırmanızı sağlar.
+
+## Akülü tırpan şarj olmuyor: önce basit nedenler
+
+Arızayı ararken en ucuz ve en sık nedenden başlayın. Çoğu durumda bu ilk üç kontrol sorunu çözer:
+
+1. **Priz:** Adaptörü taktığınız prize başka bir cihaz takın. Uzatma kablosu ya da çoklu priz kullanıyorsanız adaptörü doğrudan duvar prizine takın.
+2. **Fiş ve yuva:** Adaptör aküye kablonun ucundaki yuvarlak DC fişle bağlanır. Fişin yuvaya sonuna kadar oturduğundan emin olun; yuvada toz, ot artığı ya da nem varsa kuru bir fırçayla temizleyin.
+3. **Kablo:** Kabloyu baştan sona elinizle yoklayın. Ezik, keskin bükülmüş, kabuğu soyulmuş bir bölüm varsa o adaptörle şarj etmeyin.
+
+Bu üç adım bir iki dakika sürer. Ardından akünün kendisine geçin.
+
+## Sıcaklık: geçici şarj reddi
+
+Lityum iyon aküler sıcaklığa duyarlıdır. [Lityum iyon pil maddesinde](https://en.wikipedia.org/wiki/Lithium-ion_battery) de belirtildiği gibi, bu piller donma noktasının altında şarj edildiğinde zarar görebilir; çoğu akü ve adaptör de çok soğuk ya da çok sıcak aküyü korumak için şarjı geçici olarak durdurur.
+
+Pratikte iki durum sık görülür:
+
+- **Çalışmadan hemen sonra şarj:** Akü ısınmıştır. Ürün açıklamalarında da çalışmadan sonra ısınmış akünün bir süre soğumaya bırakılması, sonra şarj edilmesi önerilir.
+- **Soğuk depodan gelen akü:** Kış boyunca soğuk garajda bekleyen akü birkaç saat oda sıcaklığında bekletilmeden şarja takılmamalıdır.
+
+Akü normal sıcaklığa geldiğinde şarj başlıyorsa arıza yoktur. Kış boyunca akünün nasıl bekletileceğini [lityum akü saklama yazısında](/lityum-aku-saklama-akulu-bahce-aletinin-bataryasi-kisi-nasil-gecirir) anlattık.
+
+## Akü mü, adaptör mü? Çapraz deneme
+
+Basit nedenler elendiyse geriye iki parça kalır: akü ve adaptör. Hangisinin arızalı olduğunu anlamanın en güvenilir yolu çapraz denemedir. Bunun için ikinci bir uyumlu akü ya da ikinci bir uyumlu adaptör gerekir; bir komşunuzda ya da aynı modeli kullanan bir tanıdığınızda bulunabilir.
+
+| Deneme | Sonuç | Olası arıza |
+|---|---|---|
+| Başka bir akü, sizin adaptörünüzle | Doluyor | Sizin aküde sorun var |
+| Başka bir akü, sizin adaptörünüzle | Dolmuyor | Adaptör arızalı olabilir |
+| Sizin akü, başka uyumlu adaptörle | Doluyor | Adaptör arızalı |
+| Sizin akü, başka uyumlu adaptörle | Dolmuyor | Akü arızalı ya da derin boşalmış |
+
+"Uyumlu" sözcüğü burada önemlidir. Gerilimi ve fişi tutuyor diye başka marka bir şarj aletiyle deneme yapmayın. Gunomac Akülü Tırpan için ürün açıklaması, akünün yalnızca tırpanın orijinal adaptörüyle şarj edilmesini ister.
+
+[ürün:gunomac-akulu-tirpan-sarj-adaptoru]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan Şarj Adaptörü, GUNO MAC Akülü Tırpan'ın 21 V 4,0 Ah Li-ion aküsünü (model GNM-B01) şarj etmek için üretilmiş orijinal yedek adaptördür. Standart iki pimli prize takılır, uzun kablosunun ucundaki yuvarlak DC fişle aküye bağlanır. Üretici sayfasında çıkış gerilimi, çıkış akımı ve şarj süresi belirtilmemiştir. Adaptör kaybolduğunda ya da kablosu hasar gördüğünde tırpanı değil, yalnızca adaptörü yenilemek yeterlidir.
+
+## Derin boşalma: uzun bekleyen akünün sorunu
+
+Bütün kış hiç bakılmadan, hatta alete takılı bırakılan akü çok düşük bir düzeye inebilir. Pek çok Li-ion akü, hücreleri korumak için bu düzeyde şarjı kabul etmez ve hiç dolmuyor gibi görünür. Bu durumda akü elektronik olarak "kilitlenmiş" olabilir.
+
+Böyle bir aküyü açmaya, uçlarına başka bir kaynak bağlayarak canlandırmaya çalışmayın. Bu hem tehlikelidir hem de akünün güvenlik devresini devre dışı bırakır. Önce orijinal adaptörle oda sıcaklığında uzunca bir süre bekletin; şarj yine başlamıyorsa akünün ömrü dolmuş sayılır.
+
+Bu tür sorunun önüne geçmenin yolu basittir: sezon sonunda aküyü aletten çıkarın, yarıya yakın şarjlı bırakın ve ayda bir doluluğuna bakın.
+
+## Hangi belirtide şarjı hemen bırakmalı?
+
+Bazı belirtiler arıza arayışını bırakıp güvenliği öne almanızı gerektirir. Ürün açıklamasındaki uyarılar da kasası çatlamış, şişmiş, ıslanmış ya da düşüp hasar görmüş bir akünün kullanılmamasını ve şarj edilmemesini ister.
+
+::: belirti
+Kasa şişmiş, kapak kapanmıyor | Hücrelerde gaz birikmesi | Şarja takmayın; atık pil toplama noktasına teslim edin
+Şarjda akü elle tutulamayacak kadar ısınıyor | Hücre hasarı ya da adaptör arızası | Adaptörü prizden çekin, aküyü yanıcı olmayan bir zemine alın
+Yanık kokusu ya da duman | Kısa devre | Şarjı hemen kesin, akünün yanında durmayın
+Akü düştükten sonra şarj almıyor | İç bağlantı ya da hücre hasarı | Kullanmayın; yenisiyle değiştirin
+Fiş ya da yuva kararmış | Gevşek temas, kıvılcım | Adaptörü ve akü yuvasını kontrol ettirin
+:::
+
+Şarjı her zaman kuru, serin, iyi havalanan ve yanıcı malzemelerden uzak bir yerde yapın. Şarj bitince adaptörü prizden çıkarın.
+
+## Akülü tırpan şarj oluyor ama çabuk bitiyorsa
+
+Bazen sorun şarj olmamak değil, şarjın kısa sürmesidir. Bu da akünün yaşlandığının işaretidir. Gunomac Akülü Tırpan için üretici, tek şarjla 45 dakikaya kadar kesintisiz çalışma bildirir. Tam şarjdan sonra bu sürenin çok altında kalıyorsanız ve tırpanın başlığında ot sarılması gibi motoru zorlayan bir neden yoksa akü değişimini düşünebilirsiniz.
+
+Çalışma süresini kısaltan başka etkenler de vardır: çok uzun ve ıslak ot, bıçağa sarılan sap ve lif, sürekli tam gazda çalışma. Bunları elemeden aküyü suçlamayın.
+
+[ürün:gunomac-akulu-tirpan-bataryasi]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan Bataryası, GUNO MAC Akülü Tırpan için üretilmiş orijinal 21 V 4,0 Ah Li-ion yedek aküdür (model GNM-B01); tırpana kızaklı yapıyla takılır. Almadan önce tırpanınızın etiketindeki marka ve modeli, eski akünüzdeki 21 V, 4,0 Ah, Li-ion ve GNM-B01 bilgilerini karşılaştırın. Akü değişiminin pompalardaki karşılığı için [ilaçlama pompası aküsü yazısına](/ilaclama-pompasi-akusu-ne-zaman-degisir-yenisi-nasil-secilir) bakabilirsiniz.
+
+## Kısa kontrol sırası
+
+Akülü tırpan şarj olmuyor sorununda bu sırayı izleyin: priz, kablo ve fiş, akü sıcaklığı, çapraz deneme, derin boşalma, en son akü değişimi. Diğer el aletlerinizin sezona hazırlığı için [bahçe aletleri kış bakımı yazısı](/bahce-aletleri-kis-bakimi) ve temel set için [bahçe el aletleri rehberi](/bahce-el-aletleri) işinize yarar. Kararsız kaldığınız bir durumda müşteri hizmetlerine (+90 553 727 2929) akünün ve adaptörün etiket fotoğrafıyla danışabilirsiniz.
+
+@sss
+S: Akülü tırpan aküsü neden şarj olmuyor?
+C: En sık nedenler arızalı priz, ezik kablo, yuvaya tam oturmayan fiş, çok sıcak ya da çok soğuk akü ve uzun süre boş beklemiş akünün derin boşalmasıdır. Bunlar elendikten sonra akü ya da adaptör arızası düşünülür.
+
+S: Tırpan aküsü mü bozuk, şarj aleti mi nasıl anlaşılır?
+C: Çapraz deneme yapın. Başka bir uyumlu akü sizin adaptörünüzle doluyorsa sorun aküdedir. Sizin akünüz başka bir uyumlu adaptörle doluyorsa sorun adaptördedir.
+
+S: Soğuk akü şarj edilir mi?
+C: Edilmemelidir. Lityum iyon aküler donma noktasının altında şarj edildiğinde zarar görebilir. Soğuk depodan gelen aküyü birkaç saat oda sıcaklığında bekletip sonra şarja takın.
+
+S: Şişen tırpan aküsü ne yapılır?
+C: Şarj edilmez ve kullanılmaz. Şişmiş, çatlamış ya da ıslanmış akü kısa devre ve ısınma riski taşır. Evsel çöpe atmadan atık pil toplama noktasına teslim edin.
+
+### YAZI
+slug: ilaclamadan-sonra-ne-yapilir-el-giysi-pompa-ve-alan-temizligi
+baslik: İlaçlamadan Sonra Ne Yapılır? El, Giysi, Pompa ve Alan Temizliği
+yayin: 2027-02-25 21:40
+yazar: Rümeysa Altınova
+kategori: bahce-ipuclari
+odak: ilaçlamadan sonra
+seo_baslik: İlaçlamadan Sonra Ne Yapılır? Sıralı Temizlik
+seo_aciklama: İlaçlamadan sonra ilk iş ellerinizi yıkamak, giysiyi ayrı yıkamak ve pompayı çalkalamaktır. Alana giriş, artan karışım ve bekleme süresini öğrenin.
+ozet: Bahçede ya da tarlada ilaçlama bittikten sonra eldiven, el, yüz, giysi, pompa, artan karışım, boş ambalaj ve uygulama alanı için yapılacakları doğru sırayla, etiketteki bekleme süresi ve alana yeniden giriş kurallarıyla birlikte anlattık.
+etiketler: ilaçlamadan sonra, ilaçlama hijyeni, iş giysisi yıkama, pompa çalkalama, bekleme süresi, ilaç ambalajı
+gorsel: p43-ilaclamadan-sonra
+gorsel_alt: Beton zemin üzerinde yan yana duran farklı renklerde kullanılmış bahçe eldivenleri
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53, guno-mac-2-lt-basincli-sprey-pompa-gnm-p01
+kisaca: İlaçlamadan sonra sırayla şunlar yapılır: eldiven çıkarılmadan yıkanır, sonra eller ve yüz sabunla yıkanır, iş giysisi diğer çamaşırlardan ayrı yıkanır, pompa üç kez temiz suyla çalkalanır, artan karışım ve boş ambalaj etiketteki talimata göre ele alınır. Alana ve ürüne dönüş için etiketteki bekleme süresine uyulur.
+@govde
+Son ağaca da püskürttünüz, pompa hafifledi ve iş bitti gibi görünüyor. Oysa ilaçlamadan sonra yapılan birkaç dakikalık temizlik, işin kendisi kadar önemlidir. Eldivenin dış yüzü, giysinin kolu, pompanın tetiği ve depoda kalan son yudum karışım, ilacı farkında olmadan eve, mutfağa ve çocuklara taşıyabilir. Aşağıda bu temizliği hangi sırayla yapacağınızı anlattık.
+
+## İlaçlamadan sonra neden sıra önemlidir?
+
+Bitki koruma ürünleri yalnızca bitkiye değil, temas ettiği her yüzeye bulaşır. Sorun genellikle uygulama sırasında değil, sonrasında başlar: kirli eldivenle kapı kolu tutulur, iş giysisi aile çamaşırıyla aynı makineye girer, pompa ertesi güne kadar dolu bekler. Tarım ve Orman Bakanlığı'nın üreticiler için hazırladığı [hasat öncesi bilgilendirme broşürü](https://www.tarimorman.gov.tr/GKGM/Belgeler/Uretici_Bilgi_Kosesi/Brosurler/Hasat_Oncesi_Brosur.pdf) de ilaç etiketindeki talimatlara ve bekleme sürelerine uyulmasını temel kural olarak öne çıkarır.
+
+Doğru sıra şudur: önce kendinizi, sonra ekipmanı, en son alanı düşünün. Kirli parçalar temiz olanlara dokunmadan ayrılmalıdır.
+
+## İlaçlamadan sonra adım adım temizlik
+
+Aşağıdaki sıra küçük bahçe işlerinden tarla uygulamasına kadar aynıdır; yalnızca ölçek değişir.
+
+::: adimlar
+Pompanın basıncını boşaltın | Basınçlı el pompasında tahliye valfine basarak havayı boşaltın; akülü pompada şalteri kapatın.
+Eldivenle eldiveni yıkayın | Eldivenleri çıkarmadan önce sabunlu suyla dış yüzlerini yıkayın; sonra içleri dışa gelmeden çıkarın.
+Elleri ve yüzü yıkayın | Bol su ve sabunla ellerinizi, bileklerinizi ve yüzünüzü yıkayın. Bundan önce yemeyin, içmeyin, sigara içmeyin.
+İş giysisini ayırın | Giysiyi ayrı bir torbaya koyun; aile çamaşırıyla birlikte yıkamayın.
+Duş alın | Özellikle uzun ya da rüzgârlı bir uygulamadan sonra duş alın ve temiz giysi giyin.
+Pompayı çalkalayın | Depoyu temiz suyla doldurun, biraz pompalayın, suyu memeden geçirin; bunu üç kez tekrarlayın.
+Artan karışımı ele alın | Artan karışımı kanala, lavaboya ya da toprağa gelişigüzel dökmeyin; etiketteki talimata uyun.
+Ambalajı kapatın | Kalan ilacın kapağını sıkıca kapatın ve orijinal kabında, kilitli bir yerde saklayın.
+:::
+
+Koruyucu ekipmanın seçimi ayrı bir konudur; maske, eldiven ve tulum türlerini [ilaçlamada koruyucu ekipman yazısında](/ilaclamada-koruyucu-ekipman-maske-eldiven-ve-tulum-secimi) anlattık.
+
+## Giysi ve eldiven nasıl yıkanır?
+
+İlaçlamada giyilen giysiyi ayrı yıkamak en önemli kuraldır. Pratik öneriler şunlardır:
+
+- Giysiyi gün içinde yıkayın; kirli giysiyi günlerce bekletmeyin.
+- Diğer çamaşırlardan ayrı, tek başına yıkayın.
+- Yıkamadan sonra makineyi boş olarak bir kez daha çalıştırmak, kalıntıyı makineden temizler.
+- Eldivenleri içi ve dışı ayrı ayrı yıkayıp ters çevirerek kurutun.
+- Konsantre ilacın döküldüğü bir giysiyi yıkamaya çalışmak yerine atmayı düşünün; bu konuda ilacın etiketine bakın.
+
+Bu kurallar küçük balkon işleri için de geçerlidir. İlaç azalınca risk de azalır ama sıfırlanmaz.
+
+## Pompa temizliği: ilaçlamadan sonra ilk saat
+
+Pompayı ertesi güne bırakmayın. Kuruyan karışım memeyi ve süzgeci tıkar, contaları yıpratır ve bir sonraki uygulamaya iz taşır. Üç kez çalkalama kuralı en basit ve en etkili yoldur. Ardından memeyi söküp süzgeçle birlikte yumuşak bir fırçayla temizleyin. Pompayı basınçsız, kapağı gevşek ve güneş almayan bir yerde kurutun.
+
+Ayrıntılı bakım ve parça parça temizlik için [ilaçlama pompası temizliği ve bakımı yazısına](/ilaclama-pompasi-temizligi-ve-bakimi) bakabilirsiniz. Yabancı ot ilacı kullandıysanız o pompanın başka bitkilere kullanılmaması gerekir; bunun nedenlerini [ot ilacı pompası yazısında](/ot-ilaci-pompasi-ayri-mi-olmali-herbisit-kalintisi-bitkiye-nasil-bulasir) ele aldık.
+
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
+
+Ürün açıklamasına göre Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53), pistonun yanındaki tahliye valfiyle basıncı boşaltılan, ayarlanabilir memeli 2 litrelik bir el pompasıdır. Açıklama, her kullanımdan sonra deponun boşaltılıp temiz suyla doldurulmasını ve biraz pompalanıp memeden su geçirilmesini önerir; böylece uçta kalıntı kurumaz. Kutudan çıkan yedek meme başlığı ve conta, en çok yıpranan iki parçanın yerine kullanılır.
+
+## Alana ve ürüne dönüş: bekleme süreleri
+
+İlaçlamadan sonra iki ayrı süre vardır ve ikisi de etikette yazar:
+
+| Süre | Ne anlama gelir? | Nereden öğrenilir? |
+|---|---|---|
+| Alana yeniden giriş süresi | Uygulama yapılan alana korumasız girilmemesi gereken süre | İlacın etiketi |
+| Hasat öncesi bekleme süresi | Son uygulama ile ürünün toplanması arasında geçmesi gereken gün | İlacın etiketi |
+| Hayvan otlatma süresi | Uygulanan alanda hayvan otlatılmaması gereken süre | İlacın etiketi |
+
+Bu süreler ilaçtan ilaca ve üründen ürüne değişir; bu yüzden burada sayı vermiyoruz. Etiketteki simge ve süreleri okumak için [zirai ilaç etiketi yazısına](/zirai-ilac-etiketi) bakın. Emin olmadığınız bir konuda il veya ilçe tarım müdürlüğüne ya da bir ziraat mühendisine danışın.
+
+Bahçede çocuk ve evcil hayvan varsa uygulama alanını belirgin biçimde işaretleyin ve yaprakların kuruduğundan emin olmadan girişe izin vermeyin. Kuru yaprak, bulaşma riskini azaltır ama etiketteki süreyi kısaltmaz.
+
+## Boş ambalaj ve artan karışım
+
+Doğru hesap yapılırsa karışım artmaz. Bunun için uygulayacağınız alanı ve pompanın debisini önceden bilmek gerekir. Büyük alanlarda bu hesabı [ilaçlama pompası kalibrasyonu yazısı](/ilaclama-pompasi-kalibrasyonu) anlatır. Küçük işlerde ise karışımı ayrı bir kapta, ihtiyacınız kadar hazırlamak yeterlidir.
+
+Boş ambalajlar evsel çöpe, dereye ya da tarla kenarına atılmaz, yakılmaz ve başka bir işte kullanılmaz. Ambalajın nasıl çalkalanacağı ve nereye teslim edileceği etikette yazar; bulunduğunuz bölgedeki toplama düzeni için il veya ilçe tarım müdürlüğüne danışın.
+
+[ürün:guno-mac-2-lt-basincli-sprey-pompa-gnm-p01]
+
+Ürün açıklamasına göre Guno Mac 2 Lt Basınçlı Sprey Pompa (GNM-P01), el pompasıyla basınçlandırılan ve elektrik ya da pil gerektirmeyen 2 litrelik bir pompadır. Açıklamada işin sonunda kalan sıvının boşaltılması ve haznenin içinin temiz suyla çalkalanması önerilir. Küçük hacmi, artan karışım riskini azaltmak için az miktarda hazırlanan işlere uygundur.
+
+## Sık yapılan hatalar
+
+İlaçlamadan sonra en sık görülen hatalar şunlardır: eldivenleri çıkarıp elleri yıkamadan telefona dokunmak, iş giysisiyle eve girmek, pompayı dolu bırakmak, artan karışımı lavaboya dökmek ve boş ambalajı çöpe atmak. Bunların her biri birkaç dakikalık bir düzenle önlenir. Sırt pompası kullanıyorsanız taşıma ve eşit püskürtme için [sırt pulverizatörü kullanımı yazısı](/sirt-pulverizatoru-kullanimi) iyi bir tamamlayıcıdır.
+
+@sss
+S: İlaçlamadan sonra ne zaman duş alınmalı?
+C: Uygulama ve ekipman temizliği biter bitmez. Önce eldivenin dışını yıkayıp çıkarın, ellerinizi ve yüzünüzü sabunla yıkayın, sonra duş alıp temiz giysi giyin. Bundan önce yemek ve içmekten kaçının.
+
+S: İlaçlama giysisi diğer çamaşırlarla yıkanır mı?
+C: Hayır. İş giysisi aynı gün, diğer çamaşırlardan ayrı yıkanmalıdır. Yıkamadan sonra makineyi boş olarak bir kez daha çalıştırmak kalıntıyı makineden uzaklaştırır.
+
+S: İlaçlamadan sonra bahçeye ne zaman girilir?
+C: Bu süre ilacın etiketinde "alana yeniden giriş" olarak yazar ve ilaca göre değişir. Çocuk ve evcil hayvanları en az yapraklar kuruyana kadar, etiketteki süre boyunca da alandan uzak tutun.
+
+S: Artan ilaçlı su nereye dökülür?
+C: Lavaboya, kanala, dereye ya da gelişigüzel toprağa dökülmez. İlacın etiketindeki talimata uyun; doğru miktarda karışım hazırlamak en iyi önlemdir. Emin değilseniz il veya ilçe tarım müdürlüğüne danışın.
+
+### YAZI
+slug: balkonda-ilaclama-komsu-camasir-evcil-hayvan-ve-ruzgar-kurallari
+baslik: Balkonda İlaçlama: Komşu, Çamaşır, Evcil Hayvan ve Rüzgâr İçin Kurallar
+yayin: 2027-03-04 21:40
+yazar: Hatice Kübra Çelik
+kategori: bitki-bakimi
+odak: balkonda ilaçlama
+seo_baslik: Balkonda İlaçlama: Komşu ve Evcil Hayvan Kuralları
+seo_aciklama: Balkonda ilaçlama rüzgârsız saatte, saksıyı yere indirip alçak püskürterek yapılır. Komşu çamaşırı, evcil hayvan ve mutfak için uygulanacak kuralları öğrenin.
+ozet: Balkon ve teras bitkilerinde zararlıya karşı uygulama yaparken püskürtmenin komşu balkona, asılı çamaşıra, evcil hayvana ve mutfağa ulaşmaması için hangi saatte, hangi yöntemle ve hangi sırayla çalışmanız gerektiğini, önce hangi ilaçsız yolları denemeniz gerektiğini anlattık.
+etiketler: balkonda ilaçlama, balkon bitkileri zararlı, püskürtme sürüklenmesi, komşuluk, evcil hayvan güvenliği, el püskürtücü
+gorsel: p43-balkonda-ilaclama
+gorsel_alt: Ahşap bir balkonun korkuluğu boyunca dizilmiş çiçekli saksılar ve açık yeşil cephe
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53, guno-mac-2-lt-basincli-sprey-pompa-gnm-p01
+kisaca: Balkonda ilaçlama yapılacaksa önce ilaçsız yollar denenir. Gerekirse uygulama rüzgârsız bir sabah ya da akşam, saksılar balkon zeminine indirilip alçaktan ve kısa püskürtmelerle yapılır. Komşu çamaşırı, açık pencereler, evcil hayvan, mama ve su kapları ile mutfak eşyası alandan uzak tutulur; ürün etiketindeki talimata uyulur.
+@govde
+Balkondaki biberlerin yaprak altı yaprak bitiyle dolmuş, sardunyalar yapış yapış. Bahçede olsanız pompayı alıp çıkardınız; ama balkonda üst katta çamaşır asılı, alt katta komşu kahvaltı ediyor, kedi de kapının önünde. Balkonda ilaçlama küçük bir iş gibi görünse de püskürtmenin gideceği yer çok yakındır. Aşağıdaki kurallar, bitkiyi korurken komşunuzu, hayvanınızı ve evinizi de korumanızı sağlar.
+
+## Balkonda ilaçlama neden bahçeden farklıdır?
+
+Bahçede püskürtme damlaları geniş bir alanda dağılır. Balkonda ise birkaç metre içinde duvar, cam, komşu balkonu, asılı çamaşır ve açık pencere vardır. Hafif bir esinti bile ince damlaları kolayca başka bir yere taşır. Bu olaya sürüklenme (drift) denir. Kentucky Üniversitesi'nin [püskürtme sürüklenmesi notunda](https://www.uky.edu/Ag/Entomology/PSEP/65drift.html) anlatıldığı gibi, damla ne kadar inceyse ve rüzgâr ne kadar güçlüyse sürüklenme o kadar artar; sıcak ve kuru hava da ince damlaların buharlaşıp uzağa gitmesini kolaylaştırır.
+
+Balkonun bir avantajı da vardır: bitki sayısı azdır, sorun çoğu zaman erken fark edilir ve birçok zararlı ilaç kullanmadan kontrol altına alınabilir.
+
+## Önce ilaçsız yollar
+
+Balkonda ilaçlama kararını vermeden önce şu basit yolları deneyin. Çoğu yaprak biti ve kırmızı örümcek sorunu bu aşamada çözülür.
+
+1. **Elle ve suyla temizlik:** Saksıyı lavaboya ya da duşa alıp yaprak altlarını ılık suyla yıkayın. Yaprak bitleri büyük ölçüde akıp gider.
+2. **Ayıklama:** Yoğun bulaşık yaprakları ve sürgün uçlarını kesip kapalı bir poşette atın.
+3. **Karantina:** Bulaşık saksıyı diğerlerinden ayırın.
+4. **Ortamı düzeltin:** Kırmızı örümcek kuru ve sıcak havayı sever; yaz öğlelerinde gölgeleme ve düzenli sulama yardımcı olur.
+
+Zararlıyı tanımak için [yaprak biti](/yaprak-biti) ve [kırmızı örümcek](/kirmizi-orumcek) yazılarına bakabilirsiniz. Bu yollar yetmezse bir ziraat mühendisine ya da il veya ilçe tarım müdürlüğüne hangi ürünün uygun olduğunu sorun. Ev yapımı karışımlar da etkisiz ya da bitkiye zararlı olabilir; bu konuda temkinli olun.
+
+## Balkonda ilaçlama: hazırlık ve uygulama adımları
+
+Uygulama kararı verildiyse aşağıdaki sırayı izleyin. Amaç, damlaların yalnızca bitkiye ulaşmasıdır.
+
+::: adimlar
+Saati seçin | Rüzgârsız bir sabah erken saat ya da akşam serinliği seçin. Güçlü güneşte yaprak yanabilir, esintide damla uçar.
+Komşuyu düşünün | Üst ve alt balkonda çamaşır asılıysa ya da biri oturuyorsa bekleyin; gerekirse komşunuza haber verin.
+Evi kapatın | Balkon kapısını ve yakın pencereleri kapatın. Evcil hayvanı içeride tutun.
+Eşyaları kaldırın | Mama ve su kaplarını, çocuk oyuncaklarını, minderleri ve mutfak eşyasını balkondan alın.
+Saksıları indirin | Korkuluktaki ve askıdaki saksıları balkon zeminine, duvar dibine indirin; korkuluk üstünden dışarıya püskürtmeyin.
+Alçak ve kısa püskürtün | Memeyi bitkiye yakın tutun, kısa basışlarla yaprak altına uygulayın; sis yerine biraz daha iri damla ayarı seçin.
+Bekletin ve temizleyin | Yapraklar kuruyana kadar saksıları yerinde bırakın; sonra pompayı çalkalayın, ellerinizi yıkayın.
+:::
+
+Korkuluğa asılı saksıları indirmek hem püskürtmeyi kontrol etmenizi hem de dışarıya damla gitmemesini sağlar. Korkuluktaki saksıların güvenliği için [balkon korkuluğuna saksı asmak yazısına](/balkon-korkuluguna-saksi-asmak-dusme-riski) da bakabilirsiniz.
+
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
+
+Ürün açıklamasına göre Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53), saksı ve balkon bitkilerinde noktasal ilaçlama, yapraktan gübre ve yaprak nemlendirme için kullanılan 2 litrelik el tipi basınçlı pompadır. Meme başlığı çevrilerek püskürtme biçimi değiştirilir; bu ayar, balkonda sis yerine daha kontrollü bir püskürtme seçmenize yardım eder. İş bitince başlık açılmadan önce tahliye valfine basılarak basınç boşaltılır.
+
+## Hangi durumda balkonda uygulama yapılmamalı?
+
+Bazı koşullar uygulamayı ertelemeyi gerektirir. Aşağıdaki tablo, kararı kolaylaştırır.
+
+| Durum | Neden riskli? | Ne yapılır? |
+|---|---|---|
+| Esinti var, yapraklar oynuyor | Damla komşu balkona ve pencereye gider | Rüzgârsız bir saati bekleyin |
+| Öğle sıcağı, doğrudan güneş | Yaprak yanığı, hızlı buharlaşma | Sabah erken ya da akşam uygulayın |
+| Üst ya da alt katta çamaşır asılı | Kalıntı giysiye bulaşır | Çamaşır toplanana kadar bekleyin |
+| Çiçek açmış bitki, arı geliyor | Tozlayıcılar etkilenebilir | Arıların olmadığı saati seçin, etiketi okuyun |
+| Balkonda yenecek sebze, hasada yakın | Bekleme süresi dolmadan toplanabilir | Etiketteki hasat öncesi bekleme süresine uyun |
+
+Balkonda sebze yetiştiriyorsanız son kural çok önemlidir. Domates, biber ve yeşillik gibi kısa sürede toplanan ürünlerde etiketteki bekleme süresine uyulmadan hasat yapılmaz.
+
+## Evcil hayvan ve çocuk güvenliği
+
+Kedi ve köpekler yaprak yalar, saksı toprağını eşeler, balkon zemininde yatar. Bu yüzden uygulamadan sonra balkonu yapraklar kuruyana ve etiketteki süre dolana kadar onlara kapalı tutun. Balkon zeminine damlayan karışımı nemli bir bezle silin ve bezi ayrı yıkayın. Hangi bitkilerin hayvanlar için güvenli olduğunu [evcil hayvan dostu bitkiler yazısında](/evcil-hayvan-dostu-bitkiler) bulabilirsiniz.
+
+Çocuklar için de aynı kural geçerlidir: oyuncaklar uygulamadan önce kaldırılır, sonra balkon temizlenmeden geri getirilmez.
+
+## Komşuluk: balkon kullanımının ortak kuralı
+
+Apartmanda balkon özel alan olsa da hava ortaktır. Damla, koku ve alt kata akan su komşuluk sorununa dönüşebilir. Sulamada da benzer bir durum vardır; [balkon sulamasında komşuluk yazısı](/balkon-sulamasinda-komsuluk) alt kata su akıtmamak için pratik öneriler verir. Uygulamadan önce kısa bir haber, çoğu zaman sorunu baştan önler.
+
+[ürün:guno-mac-2-lt-basincli-sprey-pompa-gnm-p01]
+
+Ürün açıklamasına göre Guno Mac 2 Lt Basınçlı Sprey Pompa (GNM-P01), balkon, saksı, sera ve küçük bahçe uygulamaları için taşınması kolay 2 litrelik hacimdedir; el pompasıyla basınçlandırılır, tetikle püskürtülür. Açıklama, püskürtmenin sabah erken ya da akşam serinliğinde yapılmasını, haznenin kapasitesinin üzerinde doldurulmamasını önerir.
+
+## Uygulamadan sonra
+
+Balkonda ilaçlama bittiğinde pompayı temiz suyla üç kez çalkalayın, memeyi söküp temizleyin, ellerinizi ve yüzünüzü yıkayın. Giysi ve ekipman temizliğinin ayrıntılı sırası için [ilaçlamadan sonra yapılacaklar yazısına](/ilaclamadan-sonra-ne-yapilir-el-giysi-pompa-ve-alan-temizligi) bakın. Basınçlı el pompasının genel kullanımı için de [basınçlı püskürtücü yazısı](/basincli-puskurtucu) iyi bir başlangıçtır. Uygulama saatini seçerken rüzgâr hızını nasıl değerlendireceğinizi ise [ilaçlama saati ve rüzgâr yazısında](/ilaclama-saati-ruzgar) anlattık.
+
+@sss
+S: Balkonda ilaçlama yapmak komşuya zarar verir mi?
+C: Esintide ve ince damla ayarında püskürtme komşu balkona, pencereye ve çamaşıra ulaşabilir. Rüzgârsız saati seçmek, saksıları zemine indirmek ve alçaktan kısa püskürtmek bu riski büyük ölçüde azaltır.
+
+S: Balkonda ilaçlama hangi saatte yapılır?
+C: Rüzgârsız bir sabahın erken saatleri ya da akşam serinliği uygundur. Öğle güneşinde yaprak yanabilir, damlalar hızla buharlaşıp uzağa taşınabilir.
+
+S: Balkon bitkisini ilaçladıktan sonra kedi balkona çıkabilir mi?
+C: Yapraklar tamamen kuruyana ve ürün etiketindeki süre dolana kadar çıkmamalıdır. Zemine damlayan karışımı nemli bir bezle silin, mama ve su kaplarını balkona sonra geri koyun.
+
+S: Balkondaki yaprak biti için ilaç şart mı?
+C: Çoğu zaman değil. Yaprak altlarını ılık suyla yıkamak, yoğun bulaşık uçları kesmek ve saksıyı ayırmak ilk adımlardır. Sorun sürerse ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın.
+
+### YAZI
+slug: akulu-tirpan-kullanimi-firlayan-tastan-korunma-ve-kesim-sirasi
+baslik: Akülü Tırpan Kullanımı: Fırlayan Taştan Korunma, Doğru Duruş ve Kesim Sırası
+yayin: 2027-03-11 21:40
+yazar: Mikdat Çelik
+kategori: bahce-ipuclari
+odak: akülü tırpan kullanımı
+seo_baslik: Akülü Tırpan Kullanımı: Güvenlik ve Kesim Sırası
+seo_aciklama: Akülü tırpan kullanımında önce alan temizlenir, gözlük ve kapalı ayakkabı giyilir, ot katman katman kesilir. Duruş, açı ayarı ve kesim sırasını öğrenin.
+ozet: Akülü tırpanla çim kenarı, yatak çevresi ve uzamış ot keserken alanı nasıl hazırlayacağınızı, hangi koruyucuları giyeceğinizi, makineyi nasıl tutacağınızı, başlık ve şaft açısını nasıl ayarlayacağınızı ve ağaç dibi, taşlık ve eğimli yerde nelere dikkat edeceğinizi anlattık.
+etiketler: akülü tırpan kullanımı, tırpan güvenliği, ot biçme, çim kenarı kesimi, koruyucu gözlük, bahçe makinesi
+gorsel: p43-tirpan-kullanimi
+gorsel_alt: Çimenin üzerinde yatan turuncu motorlu, uzun şaftlı ot kesme makinesi
+urunler: gunomac-akulu-tirpan
+kisaca: Akülü tırpan kullanımı üç kurala dayanır: önce alanı taş, tel ve daldan temizleyin; koruyucu gözlük, eldiven, kapalı ayakkabı ve uzun pantolon giyin; makineyi iki elle tutup otu üstten aşağı katman katman kesin. Çocuk ve hayvanları alandan uzak tutun, ıslak otta çalışmayın, ayar ve temizlik öncesi aküyü çıkarın.
+@govde
+Bahar geldi, çit dibinde ve yatak kenarında otlar diz boyuna yaklaştı. Akülü tırpanı ilk kez kullanacaksanız ya da geçen yıl taş fırlatıp cam kırma korkusu yaşadıysanız, işe başlamadan önce birkaç dakika ayırmak gerekir. Akülü tırpan kullanımı zor değildir; ama hızla dönen bir kesici başlık, yerdeki küçük bir taşı mermi gibi fırlatabilir. Aşağıda güvenli ve düzgün kesim için sırayı anlattık.
+
+## Akülü tırpan kullanımı: işe başlamadan önce
+
+Kesimin kalitesi de güvenliği de hazırlıkla başlar. İlk iş, keseceğiniz alanı yürüyerek gözden geçirmektir. Taş, tel, cam, çivi, dal parçası, bahçe hortumu, sulama damlatıcısı ve oyuncak gibi her şeyi toplayın. Uzun otun içinde görünmeyen bir sulama borusu, tırpanın en sık "kestiği" şeydir.
+
+Ardından akünün dolu olduğundan emin olun. İlk kullanımdan önce aküyü tam şarj etmek gerekir. Kesici başlığa bakın: bıçak sağlam ve yerine oturmuş olmalı. Çatlak, kırık ya da eğilmiş bıçakla çalışmayın.
+
+Kaliforniya Üniversitesi'nin yabancı ot kesimine dair [misinalı tırpan ve çalı kesme notu](https://weedcut.ipm.ucanr.edu/management-practices/cutting-string-trimmers-brush-cutters/), bu makinelerin taş ve parça fırlatabileceğini, bu yüzden göz ve vücut korumasının şart olduğunu vurgular.
+
+## Ne giyilir? Koruyucu donanım
+
+Aşağıdaki tablo, hangi koruyucunun neyi önlediğini gösterir.
+
+| Donanım | Neyi önler? | Not |
+|---|---|---|
+| Koruyucu gözlük ya da yüz siperi | Fırlayan taş, ot ve toprak parçası | Güneş gözlüğü yerine geçmez |
+| İş eldiveni | Titreşim, sıyrık, kesik | Kavrayışı artıran türü seçin |
+| Kapalı, sağlam ayakkabı | Ayak parmağına bıçak ve taş teması | Terlik ve sandaletle çalışmayın |
+| Uzun pantolon | Bacağa çarpan parça ve ot | Kalın kumaş daha iyi korur |
+| Şapka ve uzun kol | Güneş, sıçrayan ot | Sıcakta açık renk tercih edin |
+
+Akülü makineler benzinli olanlara göre sessiz olsa da uzun çalışmalarda kulak koruması da düşünülebilir.
+
+Donanım kadar çevre de önemlidir. Çalışırken çocukları, evcil hayvanları ve yanınıza yaklaşan kişileri alandan uzak tutun. Biri yaklaşırsa makineyi durdurun ve kesici başlığın tamamen durmasını bekleyin. Park etmiş bir araç, cam bir kapı ya da sera naylonu yakınındaysa bu tarafta başlığı daha alçak tutun ya da o bölümü elle temizleyin. Fırlayan küçük bir taş camı çatlatmaya yeter.
+
+## Duruş ve tutuş
+
+Makineyi her zaman iki elle tutun. Kollarınız rahat, sırtınız dik olmalı. Kesici başlık yerden hafifçe yukarıda, gövdenizin önünde ve bir yanında durmalıdır; asla ayaklarınızın önüne ya da arkanıza doğru savurmayın.
+
+Gunomac Akülü Tırpan'da üç ayar bu duruşu sağlamaya yardım eder: başlık 180° ayarlanır, şaft 90° döner ve tutma kolu 180° döner. Boyunuza göre tutma kolunu, keseceğiniz yere göre başlığı ayarlayın. Ayar yapmadan önce aküyü çıkarmayı unutmayın.
+
+[ürün:gunomac-akulu-tirpan]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan, 21 V 4 Ah Li-ion aküyle çalışan, kablo gerektirmeyen bir bahçe tırpanıdır ve tek şarjla 45 dakikaya kadar kesintisiz çalışır. Farklı kesim ihtiyaçları için 5 ayrı model bıçak, düz çim alanda daha dengeli ilerleme için çift yönlü tekerlekler belirtilir. Ev, site ve hobi bahçesinde çim, ot ve kenar kesimi için tasarlanmıştır.
+
+## Kesim sırası: adım adım
+
+Uzun otu tek seferde dibinden kesmeye çalışmak hem makineyi zorlar hem de otu başlığa sarar. Bunun yerine şu sırayı izleyin:
+
+::: adimlar
+Alanı bölün | Büyük alanı küçük şeritlere ayırın; her şeritten önce akü durumuna bakın.
+Üstten başlayın | Çok uzun otta önce üst yarıyı kesin, sonra ikinci geçişte istediğiniz boya indirin.
+Dışa doğru savurun | Başlığı yarım daire çizerek, kesilen otu çalıştığınız alanın dışına atacak yönde hareket ettirin.
+Yavaş ilerleyin | Bir adım atın, kesin, sonra bir adım daha atın; makineyi otun içine itmeyin.
+Kenarı en sona bırakın | Çim kenarı, yol ve yatak çevresini en son, şaftı çevirip kenar boyunca yürüyerek kesin.
+Başlığı temizleyin | Başlığa ot sarılırsa makineyi durdurun, aküyü çıkarın, sonra elle temizleyin.
+:::
+
+Çim kenarı ve yatak çevresi için şaftın 90° dönmesi, kesimi kenar boyunca yürütmenizi sağlar. Kenarların kalıcı olarak düzgün kalması için [bahçe kenar düzenleme](/bahce-kenar-duzenleme) ve [çim ayırıcı](/cim-ayirici-ile-bahce-duzeni) yazılarına bakabilirsiniz.
+
+## Zor yerler: ağaç dibi, taşlık ve eğim
+
+Bazı yerler ek dikkat ister:
+
+- **Ağaç ve fidan dibi:** Kesici başlık gövde kabuğuna çarptığında yara açar; genç ağaçlarda bu yara ciddi olabilir. Gövdenin çevresinde otsuz ve malçlı bir halka bırakın, tırpanı gövdeye yaklaştırmayın. Ayrıntılar için [ağaç gövdesi koruma yazısına](/agac-govdesi-koruma) bakın.
+- **Taşlık ve çakıllı yol kenarı:** Fırlama riskinin en yüksek olduğu yerdir. Başlığı yerden biraz yükseltin ve yakında cam, araba ya da insan varsa çalışmayın.
+- **Eğimli alan:** Başlığı zemine göre açılandırın, ayaklarınızın sağlam bastığından emin olun. Eğimde yukarı-aşağı değil, yan yana ilerlemek daha dengelidir.
+- **Bank ve mobilya altı:** Tutma kolunu çevirerek bileğinizi zorlamadan uzanın.
+
+## Hava ve zamanlama
+
+Islak çimde ve yağmur altında çalışmayın. Islak ot başlığa sarılır, kayma riski artar ve akülü makine için nem istenmez. Sabah çiyi kalktıktan sonraki saatler en uygun zamandır. Otun ne zaman ve hangi boyda biçileceğini ayrı bir yazıda ele alıyoruz. Geniş ve düz bir çim alanınız varsa [çim biçme makinesi seçimi yazısı](/cim-bicme-makinesi-secimi) hangi aletin nereye uyduğunu karşılaştırır.
+
+## Sık yapılan hatalar
+
+| Hata | Sonuç | Doğrusu |
+|---|---|---|
+| Alanı temizlemeden başlamak | Fırlayan taş, kesilen hortum | Önce yürüyüp toplayın |
+| Gözlüksüz çalışmak | Göz yaralanması riski | Her kesimde koruyucu gözlük |
+| Tek elle savurmak | Kontrol kaybı | Her zaman iki el |
+| Akü takılıyken bıçağa dokunmak | Kazayla çalışma | Önce aküyü çıkarın |
+| Uzun otu tek seferde kesmek | Ot sarılması, akü çabuk biter | Üstten aşağı katman katman |
+
+Akülü tırpan kullanımı sırasında akü beklenenden çabuk bitiyorsa nedenleri [akülü tırpan şarj olmuyor yazısında](/akulu-tirpan-sarj-olmuyor-sorun-akude-mi-adaptorde-mi) ele aldık. Henüz makine seçmediyseniz [motorlu tırpan seçimi yazısı](/motorlu-tirpan-secimi-benzinli-mi-akulu-mu) benzinli ve akülü türleri karşılaştırır.
+
+@sss
+S: Akülü tırpan kullanırken gözlük şart mı?
+C: Evet. Dönen kesici başlık taş, toprak ve ot parçası fırlatabilir. Koruyucu gözlük ya da yüz siperi her kesimde takılmalıdır; güneş gözlüğü bu korumayı sağlamaz.
+
+S: Akülü tırpanla ıslak çim biçilir mi?
+C: Önerilmez. Islak ot başlığa sarılır, kayma riski artar ve akülü makine için nem istenmez. Çiy kalktıktan sonra, kuru otta çalışın.
+
+S: Tırpanla ağaç dibi nasıl temizlenir?
+C: Kesici başlığı gövdeye yaklaştırmayın; kabuğa çarpması yara açar. Gövdenin çevresinde otsuz ve malçlı bir halka bırakın, halkanın içindeki otu elle temizleyin.
+
+S: Uzun ot tırpanla nasıl kesilir?
+C: Tek seferde dibinden değil, katman katman kesilir. Önce üst yarıyı kesin, sonra ikinci geçişte istediğiniz boya inin. Böylece ot başlığa daha az sarılır ve akü daha uzun gider.
+
+### YAZI
+slug: ot-bicme-zamani-bahcede-uzayan-ot-ne-zaman-ve-hangi-boyda-bicilir
+baslik: Ot Biçme Zamanı: Bahçede Uzayan Ot Ne Zaman ve Hangi Boyda Biçilir?
+yayin: 2027-03-18 21:40
+yazar: Mehmet Fatih Çelik
+kategori: bahce-ipuclari
+odak: ot biçme zamanı
+seo_baslik: Ot Biçme Zamanı: Uzayan Ot Ne Zaman Biçilir?
+seo_aciklama: Ot biçme zamanı, ot tohuma kaçmadan, toprak kuruyken ve kuşların yuva dönemi gözetilerek seçilir. Bahçe, çim kenarı ve çayır için ay ay takvimi öğrenin.
+ozet: Bahçede, çit dibinde, meyve ağaçlarının altında ve çiçek çayırında uzayan otun hangi ayda, günün hangi saatinde ve hangi boyda biçilmesi gerektiğini, neden tohuma kaçmadan kesmek gerektiğini ve kuş, kirpi ve tozlayıcılar için nelere dikkat edileceğini anlattık.
+etiketler: ot biçme zamanı, ot ne zaman biçilir, çayır biçimi, yabani ot kesimi, tırpan, bahar bakımı
+gorsel: p43-ot-bicme-zamani
+gorsel_alt: İlkbaharda yaprak açmaya başlayan meyve ağaçlarının altında boy atmış çayır otu
+urunler: gunomac-akulu-tirpan
+kisaca: Ot biçme zamanı, otun tohum bağlamadan önceki dönemidir: ılık kıyılarda çoğunlukla mart-nisan, iç bölgelerde nisan-mayıs ilk biçim için uygundur. Biçim kuru havada, çiy kalktıktan sonra yapılır. Uzun ot bir seferde değil, iki geçişte kısaltılır; çiçek çayırı ise yaz sonunda, tohumlar döküldükten sonra biçilir.
+@govde
+Kışın bahçeye pek çıkmadınız; mart sonunda baktığınızda çit dibi, meyve ağaçlarının altı ve bahçe yolunun kenarı yeşil bir halıya dönmüş. Hemen biçmek mi gerekir, yoksa beklemek mi? Ot biçme zamanı, yalnızca görüntü değil, gelecek yılın ot yükü, toprağın sağlığı ve bahçedeki canlılar açısından da önemlidir. Aşağıda alan alan ve ay ay ne zaman biçmeniz gerektiğini anlattık.
+
+## Ot biçme zamanı neye göre seçilir?
+
+Üç soru zamanı belirler: ot tohum bağladı mı, toprak ve ot kuru mu, alanda yuva yapan ya da saklanan canlı var mı?
+
+**Tohum:** Yabancı otların çoğu çiçek açtıktan kısa süre sonra tohum bağlar. Bu tohumlar toprağa düştüğünde yıllarca çimlenebilir. Kaliforniya Üniversitesi'nin [yabancı ot kesimi notu](https://weedcut.ipm.ucanr.edu/management-practices/cutting-string-trimmers-brush-cutters/), kesimin tohum oluşmadan önce yapılmasının sonraki ot yükünü azalttığını vurgular. Yani en önemli ölçüt otun boyu değil, çiçek ve tohum durumudur.
+
+**Kuruluk:** Islak otu biçmek hem zordur hem de makineyi zorlar. Islak toprakta yürümek de toprağı sıkıştırır.
+
+**Canlılar:** Uzun ot kirpi, kurbağa ve yer kuşları için sığınaktır. İlkbahar ve yaz başında, biçmeden önce alanı yürüyerek kontrol etmek gerekir.
+
+## Alan alan ot biçme takvimi
+
+Aşağıdaki şerit, farklı alanlar için genel biçim dönemlerini gösterir. Ilık kıyı bölgelerinde bu dönemler birkaç hafta erken, soğuk iç bölgelerde birkaç hafta geç başlar.
+
+::: takvim
+Çit dibi ve bahçe yolu kenarı | 3-6,9-10
+Meyve ağacı altı | 4-6,9
+Sebze yatağı çevresi | 3-9
+Çiçek çayırı (yıllık son biçim) | 8-9
+Çim alan (düzenli biçim) | 3-11
+:::
+
+Takvim bir yol göstericidir; asıl kararı otun kendisi verir. Çiçeklenme başladıysa ve tohum bağlamadan biçmek istiyorsanız beklemeyin.
+
+İlkbaharın ilk biçimi yılın en önemli biçimidir. Toprak yürünebilecek kadar kuruduğunda ve otlar boy atmaya başladığında yapılır. Ilık kıyılarda bu çoğu yıl mart ayına, iç bölgelerde nisana denk gelir. Erken bir sıcak hafta ardından gelen geç don, otun büyümesini durdurabilir; böyle bir dönemde aceleye gerek yoktur.
+
+Yaz ortasında otun büyümesi yavaşlar. Sulanmayan alanlarda bu dönemde sık biçim yapmak, toprağı kurutur ve otu zayıflatmaktan çok toprağı yorar. Sonbahar yağmurlarıyla otlar yeniden canlanır; eylül ve ekimde yapılan son biçim, bahçeyi kışa düzenli sokar ve ilkbaharda işi kolaylaştırır.
+
+## Hangi boyda biçilir?
+
+Çim alanda kural bellidir: bir biçimde boyun üçte birinden fazlasını almamak. Bu kural için [çim biçme yüksekliği yazısına](/cim-bicme-yuksekligi) bakabilirsiniz. Uzamış ot ise farklıdır; çim değildir ve aynı titizliği istemez. Yine de birkaç ölçü işe yarar:
+
+| Alan | Biçim yüksekliği | Neden? |
+|---|---|---|
+| Bahçe yolu ve yatak kenarı | Kısa, birkaç santim | Kenar temiz kalır, ot yatağa yayılmaz |
+| Meyve ağacı altı | Orta boy, toprağı açmadan | Toprak nemini korur, gövdeye yaklaşılmaz |
+| Çit dibi | Orta boy | Kuş ve böcek sığınağı korunur |
+| Çiçek çayırı | Yaz sonunda kısa | Tohumlar döküldükten sonra yeni sezona hazırlık |
+| Diz boyunu aşmış ot | İki geçişte | Tek seferde dibinden kesmek makineyi zorlar |
+
+Kısa biçilen ot, toprağı açık bırakıp güneşte kurutabilir. Özellikle yaz kuraklığında meyve ağacı altında otu tamamen toprağa sıfırlamak yerine orta boyda bırakmak toprağın nemini korur.
+
+## Günün hangi saatinde?
+
+En uygun saat, sabah çiyi kalktıktan sonraki öğleden önceki saatlerdir. Bu saatlerde ot kurudur, hava henüz çok sıcak değildir. Öğle sıcağında çalışmak hem sizi yorar hem de akülü makinenin aküsünü ısıtır. Akşamüstü de uygundur, ama alacakaranlıkta görüş azalır ve kirpi gibi gece canlıları ortaya çıkmaya başlar.
+
+Yaz sonunda kuru ot yangına açıktır. Kuru otu biçerken taşa çarpan metal bıçak kıvılcım çıkarabilir; çok kuru ve rüzgârlı günlerde biçim yapmayın. Yangın sezonunda bulunduğunuz bölgedeki uyarıları izleyin.
+
+[ürün:gunomac-akulu-tirpan]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan, 21 V 4 Ah Li-ion aküyle tek şarjda 45 dakikaya kadar çalışan, ev, site ve hobi bahçesinde çim, ot ve kenar kesimi için tasarlanmış bir tırpandır. Başlığı 180° ayarlanır, şaftı 90° ve tutma kolu 180° döner; bu ayarlar çit dibi, yatak çevresi ve eğimli kenar gibi çim biçme makinesinin giremediği yerlerde işe yarar. Açıklama, geniş alanı bölümlere ayırıp her bölümden önce akü durumunu kontrol etmeyi önerir.
+
+## Canlılar için dikkat: kuş, kirpi ve tozlayıcı
+
+Bahar ve yaz başı, birçok kuşun yuva dönemidir. Çit dibinde ve uzun otta yuva olabilir; biçmeden önce alanı dikkatle yürüyün. Bu dönemde çit ve ağaç işleriyle ilgili ayrıntıları [kuş yuvası dönemi yazısında](/kus-yuvasi-donemi-cit-ve-agac-budarken-dikkat) anlattık. Kirpiler gündüz uzun otun içinde dinlenir; RHS'nin [kirpi dostu bahçe rehberi](https://rhs.org.uk/wildlife/hedgehog-friendly-gardening), biçimden önce uzun otun elle kontrol edilmesini önerir.
+
+Çiçek açmış ot ve yaban çiçekleri tozlayıcıların besin kaynağıdır. Bahçenin bir köşesini biçmeden bırakmak, hem arılara hem de doğal düşmanlara alan açar. Bir köşeyi bilinçli olarak çiçek çayırına çevirmek isterseniz bakımı için [çiçek çayırı kurmak yazısına](/cicek-cayiri-kurmak-yaban-cicegi-tohum-karisimi-ve-bakim) bakabilirsiniz; RHS'nin [çayır bakımı sayfası](https://www.rhs.org.uk/lawns/wildflower-meadow-maintenance) da yaz sonu biçimini anlatır.
+
+## Biçilen otu ne yapmalı?
+
+Tohum bağlamamış ot, kompost ya da malç olarak kullanılabilir. Tohumlu ot ise kompost yığınında tohumlarını koruyabilir; bunları ayrı tutmak daha güvenlidir. Kısa çim kırpıntısı için seçenekleri [çim kırpıntısı yazısında](/cim-kirpintisi-ne-yapilir-cimde-birakma-malc-ve-kompost) anlattık.
+
+Biçimden sonra hangi otun geri geldiğine bakın. Kökünden sürgün veren otlar biçimle kolay kaybolmaz; bunları tanımak için [yabani ot tanıma yazısı](/yabani-ot-tanima-12-ot-koke-gore-mucadele) yardımcı olur. Biçim tekniği ve güvenlik için ise [akülü tırpan kullanımı yazısına](/akulu-tirpan-kullanimi-firlayan-tastan-korunma-ve-kesim-sirasi) bakabilirsiniz.
+
+## Kısa özet
+
+Ot biçme zamanı için aklınızda üç kural kalsın: tohum bağlamadan, kuru havada ve canlıları kontrol ederek biçin. Çim düzenli, kenarlar kısa, ağaç altı orta boy, çayır ise yaz sonunda biçilir.
+
+@sss
+S: Bahçedeki ot ne zaman biçilmeli?
+C: Ot çiçeklenip tohum bağlamadan önce biçilmelidir. Ilık kıyılarda bu çoğunlukla mart-nisan, iç bölgelerde nisan-mayıs dönemidir. Biçimi kuru havada, çiy kalktıktan sonra yapın.
+
+S: Uzun ot tek seferde dibinden biçilir mi?
+C: Önerilmez. Diz boyunu aşmış otu iki geçişte kısaltmak hem makineyi daha az zorlar hem de otun başlığa sarılmasını azaltır. Önce üst yarıyı, sonra istediğiniz boyu kesin.
+
+S: Çiçek çayırı ne zaman biçilir?
+C: Çiçek çayırı genellikle yaz sonunda, çiçekler tohumunu döktükten sonra biçilir. Biçilen otu birkaç gün yerinde bırakıp tohumların dökülmesine izin vermek, ertesi yıl çiçeklenmeyi destekler.
+
+S: Ot biçerken kirpiye zarar vermemek için ne yapılır?
+C: Biçmeden önce uzun otu yürüyerek ve elle kontrol edin. Kirpiler gündüz bu alanlarda dinlenir. Alacakaranlıkta biçim yapmayın ve bahçenin bir köşesini biçmeden bırakın.
+
+### YAZI
+slug: akulu-tirpan-bakimi-bicak-baslik-aku-ve-sezon-sonu-saklama
+baslik: Akülü Tırpan Bakımı: Bıçak, Başlık, Akü ve Sezon Sonu Saklama
+yayin: 2027-03-25 21:40
+yazar: Ahmet Sacit Çelik
+kategori: bahce-ipuclari
+odak: akülü tırpan bakımı
+seo_baslik: Akülü Tırpan Bakımı: Bıçak, Başlık ve Akü
+seo_aciklama: Akülü tırpan bakımı her kesimden sonra aküyü çıkarıp başlığı temizlemek, bıçağı kontrol etmek ve makineyi kuru yerde saklamaktır. Adım adım öğrenin.
+ozet: Akülü tırpanı her kullanımdan sonra nasıl temizleyeceğinizi, bıçağın ne zaman değişmesi gerektiğini, başlık ve havalandırma deliklerine nasıl bakacağınızı, akü ve adaptörü nasıl koruyacağınızı ve sezon sonunda makineyi nasıl saklayacağınızı adım adım anlattık.
+etiketler: akülü tırpan bakımı, kesici başlık temizliği, bıçak değişimi, li-ion akü bakımı, sezon sonu saklama, makine temizliği
+gorsel: p43-tirpan-bakimi
+gorsel_alt: Çimenin üzerinde duran, iki yanına misina uzanan tırpan kesici başlığı
+urunler: gunomac-akulu-tirpan, gunomac-akulu-tirpan-bataryasi
+kisaca: Akülü tırpan bakımı her kesimden sonra birkaç dakikalık bir iştir: aküyü çıkarın, başlık ve bıçak çevresindeki ot artıklarını kuru fırçayla temizleyin, bıçakta çatlak, kırık ya da eğilme olup olmadığına bakın ve makineyi kuru bir yerde saklayın. Akü ayrı, serin ve kuru yerde tutulur; makine yıkanmaz.
+@govde
+Bir hafta sonu çit dibini, ertesi hafta yatak kenarlarını biçtiniz ve tırpanı her seferinde ot artıklarıyla birlikte köşeye bıraktınız. Birkaç hafta sonra başlık zor dönüyor, makine eskisinden çabuk duruyor. Akülü tırpan bakımı motorlu bir makine için gerekenden çok daha basittir: yakıt, yağ ya da buji yoktur. Ama başlık, bıçak ve akü düzenli bakılmazsa sorun çıkar. Aşağıda neyi, ne sıklıkla yapmanız gerektiğini anlattık.
+
+## Akülü tırpan bakımı neden basit ama gereklidir?
+
+Akülü tırpanda yıpranan üç bölge vardır: kesici başlık ve bıçak, motor çevresi ve akü. Başlığa sarılan ot ve lif motoru zorlar. Motor gövdesindeki havalandırma aralıkları tozla dolarsa makine ısınır. Akü ise yanlış saklama ve şarjla kapasite kaybeder. Bu üç bölgeye düzenli bakmak, makinenin her kesimde aynı performansla çalışmasını sağlar.
+
+Her bakım işinden önce tek kural geçerlidir: aküyü çıkarın. Gunomac Akülü Tırpan'ın ürün açıklaması da bıçak değiştirme, ayar ve temizlik öncesinde akünün her zaman çıkarılmasını ve ürünle gelen kullanım talimatlarına uyulmasını ister.
+
+## Her kullanımdan sonra: adım adım
+
+Bu adımlar beş dakika sürer ve en çok fark yaratan bakım işidir.
+
+::: adimlar
+Aküyü çıkarın | Makineyi kapatın ve aküyü kızağından çekin. Bakım boyunca akü takılı olmasın.
+Ot artıklarını temizleyin | Başlık, bıçak ve koruyucu kapak çevresindeki ot, sap ve toprağı kuru bir fırçayla ya da tahta bir çubukla alın.
+Sarılan lifi sökün | Başlığın göbeğine sarılan uzun sap ve lifleri eldivenle söküp çıkarın.
+Gövdeyi silin | Motor gövdesini ve tutma kolunu nemli değil, hafif ıslak bir bezle silin. Makineyi hortumla yıkamayın.
+Havalandırmaya bakın | Motor gövdesindeki havalandırma aralıklarını tozdan arındırın; burada ot kalırsa makine ısınır.
+Bıçağı kontrol edin | Bıçağın yerine oturduğuna, çatlak, kırık ya da eğilme olmadığına bakın.
+Kuru yere kaldırın | Makineyi kuru, kapalı bir yere asın ya da yatırın. Aküyü ayrı saklayın.
+:::
+
+Islak çimde çalıştıysanız, makineyi kaldırmadan önce kendiliğinden kurumasını bekleyin. Nemli başlıkta kalan ot artığı kurudukça sertleşir ve sökülmesi zorlaşır.
+
+## Bıçak: ne zaman değişir?
+
+Kesici bıçak en çok yıpranan parçadır. Taşa, duvara ya da sert bir köke çarpan bıçak çatlayabilir veya eğilebilir. Ürün açıklaması, çatlak, kırık ya da eğilmiş bıçakla çalışılmamasını açıkça belirtir. Hasarlı bıçak dengesiz döner, titreşimi artırır ve parça fırlatma riski taşır.
+
+| Belirti | Olası neden | Ne yapılır? |
+|---|---|---|
+| Kesim düzensiz, ot eziliyor | Bıçak körleşmiş ya da yıpranmış | Bıçağı kılavuza göre değiştirin |
+| Makine titriyor, ses değişti | Eğik ya da kırık bıçak, dengesiz başlık | Hemen durun, aküyü çıkarın, bıçağı kontrol edin |
+| Başlık zor dönüyor | Göbeğe sarılan ot ve lif | Başlığı söküp temizleyin |
+| Bıçak sallanıyor | Yerine tam oturmamış | Kılavuza göre yeniden takın |
+
+Gunomac Akülü Tırpan için üretici, farklı kesim ihtiyaçları için 5 ayrı model bıçak belirtir. Hangi bıçağın nasıl takılacağı makinenin kullanım kılavuzunda yazar; bu yazıda olmayan bir yöntemle bıçak bilemeye ya da değiştirmeye çalışmayın.
+
+[ürün:gunomac-akulu-tirpan]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan (stok kodu GNM-TRP-21V), 21 V 4 Ah Li-ion aküyle çalışır ve tek şarjla 45 dakikaya kadar kesintisiz kullanılır. Başlığı 180° ayarlanır, şaftı 90°, tutma kolu 180° döner ve çift yönlü tekerlekleri vardır. Açıklamadaki kullanım adımları, iş bitince akünün çıkarılmasını, bıçak ve başlık çevresindeki ot artıklarının temizlenmesini ve makinenin kuru bir yerde saklanmasını ister.
+
+## Akü ve adaptörün bakımı
+
+Akülü tırpan bakımı akü olmadan tamamlanmaz. Kısa kurallar şunlardır:
+
+1. Çalışmadan sonra ısınmış aküyü bir süre soğumaya bırakın, sonra şarj edin.
+2. Yalnızca tırpanın orijinal şarj adaptörünü kullanın.
+3. Aküyü 50 °C'nin üzerindeki sıcaklıklarda, doğrudan güneşte ya da kapalı araçta bırakmayın.
+4. Aküyü suya sokmayın, ıslak ortamda bırakmayın.
+5. Akü kutuplarına metal nesnelerin değmesini önleyin; anahtar ve çiviyle aynı çantada taşımayın.
+6. Kasası çatlamış, şişmiş, ıslanmış ya da düşüp hasar görmüş aküyü kullanmayın ve şarj etmeyin.
+
+Akünün beklenenden kısa çalışması ya da hiç dolmaması durumunda yapılacak kontroller için [akülü tırpan şarj olmuyor yazısına](/akulu-tirpan-sarj-olmuyor-sorun-akude-mi-adaptorde-mi) bakabilirsiniz.
+
+[ürün:gunomac-akulu-tirpan-bataryasi]
+
+Ürün açıklamasına göre Gunomac Akülü Tırpan Bataryası, GUNO MAC Akülü Tırpan için üretilmiş orijinal 21 V 4,0 Ah Li-ion yedek aküdür (model GNM-B01). İkinci bir akü, uzun işlerde biri şarj olurken diğeriyle devam etmeyi sağlar. Açıklama, ömrü dolan akünün evsel çöpe değil, atık pil toplama noktalarına teslim edilmesini ister.
+
+## Sezon sonu saklama
+
+Son biçimden sonra makineyi kışa hazırlamak için her kullanım sonrası adımlarına şu üçünü ekleyin:
+
+- **Derin temizlik:** Başlığı ve koruyucu kapağı kılavuza göre söküp içindeki birikmiş otu temizleyin.
+- **Genel kontrol:** Vida ve bağlantıların gevşeyip gevşemediğine, tutma kolunun ve şaftın ayar kilitlerinin düzgün çalışıp çalışmadığına bakın.
+- **Ayrı saklama:** Makineyi kuru bir yere asın; aküyü çıkarıp yarıya yakın şarjlı olarak serin, kuru ve donmayan bir yerde saklayın.
+
+Akünün kışı nasıl geçireceği için ayrıntılı kurallar [lityum akü saklama yazısında](/lityum-aku-saklama-akulu-bahce-aletinin-bataryasi-kisi-nasil-gecirir) yer alır. Diğer bahçe aletleriyle birlikte yapılacak kış hazırlığı için [bahçe aletleri kış bakımı yazısına](/bahce-aletleri-kis-bakimi) bakın. Çim biçme makineniz de varsa bakım mantığı benzerdir; [çim biçme makinesi bakımı yazısı](/cim-bicme-makinesi-bakimi) o makineye özel adımları anlatır.
+
+## Sık yapılan bakım hataları
+
+En yaygın hatalar şunlardır: makineyi hortumla yıkamak, akü takılıyken başlığı elle temizlemek, eğik bıçakla "bir sezon daha" çalışmak, aküyü bütün kış makinede bırakmak ve makineyi ıslak ot artığıyla birlikte kapalı bir torbaya koymak. Akülü tırpan bakımı için düzenli beş dakika, bu hataların hepsini önler. Güvenli kullanım ve kesim sırası için [akülü tırpan kullanımı yazısını](/akulu-tirpan-kullanimi-firlayan-tastan-korunma-ve-kesim-sirasi) da okuyabilirsiniz.
+
+@sss
+S: Akülü tırpan suyla yıkanır mı?
+C: Hayır. Akülü makine hortumla ya da suyla yıkanmaz. Aküyü çıkardıktan sonra ot artıklarını kuru fırçayla alın, gövdeyi hafif ıslak bir bezle silin ve makineyi kurumaya bırakın.
+
+S: Tırpan bıçağı ne zaman değiştirilir?
+C: Bıçakta çatlak, kırık ya da eğilme görüldüğünde, kesim düzensizleştiğinde ve makine titremeye başladığında değiştirilir. Hasarlı bıçakla çalışmak parça fırlatma riski taşır.
+
+S: Akülü tırpan bakımı ne sıklıkla yapılır?
+C: Temel temizlik ve bıçak kontrolü her kullanımdan sonra yapılır ve beş dakika kadar sürer. Başlığın söküldüğü derin temizlik ve genel kontrol sezon sonunda yapılır.
+
+S: Kışın tırpan aküsü makinede bırakılır mı?
+C: Bırakılmamalıdır. Aküyü çıkarın, yarıya yakın şarjlı olarak serin, kuru ve donmayan bir yerde saklayın. Ayda bir doluluğuna bakın ve yeni sezondan önce orijinal adaptörle tam şarj edin.

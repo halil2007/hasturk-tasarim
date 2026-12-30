@@ -9,7 +9,7 @@ seo_baslik: Tekerlekli Bahçe Kulesi: Mevsime Göre Yer Değiştirme
 seo_aciklama: Tekerlekli bahçe kulesi güneşe, gölgeye ve rüzgârdan korunaklı köşeye nasıl taşınır? Mevsim mevsim yer planı, 175 kg sınırı ve zemin kontrolü.
 ozet: Tekerlekli bahçe kulesi, bitkileri sökmeden güneşe, gölgeye ya da kapalı köşeye taşımanızı sağlar. Mevsim mevsim yer planını, tekerlek takmadan önce ağırlık ve zemin kontrolünü ve taşırken yapılan hataları anlattık.
 etiketler: bahçe kulesi, tekerlek seti, dikey bahçe, kule taşıma, balkon bahçesi, mevsimlik yer değişimi
-gorsel: bekliyor
+gorsel: p32-kule-tekerlek
 gorsel_alt: Balkonda tekerlekler üzerinde duran, yeşilliklerle dolu dikey bahçe kulesi
 urunler: bahce-kulesi-tekerlek-seti-7-adet, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, yonca-sabit-bahce-kulesi-8-kat-32-gozlu
 kisaca: Tekerlekli bahçe kulesi, toprak dolu halde bile tek itişle taşınabildiği için bitkiyi mevsime göre güneşe, öğleden sonra gölgeye ve kışın korunaklı köşeye almanızı sağlar. Tekerlek setinin ürün bilgisindeki toplam taşıma kapasitesi 175 kg'dır; ıslak toprakla dolu kulenin ağırlığı bu sınırı aşmamalıdır.
@@ -115,7 +115,7 @@ seo_baslik: Mevsimlik Çiçek Fidesi Dikimi: Aralık ve Sulama
 seo_aciklama: Mevsimlik çiçek fidesi dikimi nasıl yapılır? Fideler arası aralık, dikim derinliği, kök topağını açma, ilk sulama ve besleme programı adım adım.
 ozet: Mevsimlik çiçek fidesi dikimi dört kararla başarılı olur: dikim günü, fideler arası aralık, dikim derinliği ve ilk haftanın sulaması. Kök topağının açılışını, besleme zamanını ve sık yapılan hataları anlattık.
 etiketler: mevsimlik çiçek, fide dikimi, petunya, kadife çiçeği, sardunya, çiçek fidesi
-gorsel: bekliyor
+gorsel: p32-cicek-fidesi
 gorsel_alt: Elle toprağa dikilen turuncu ve pembe çiçekli mevsimlik çiçek fideleri
 urunler: hg-cicek-topragi, raco-fide-dikme-aleti, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Mevsimlik çiçek fidesi dikimi için son don geçtikten sonra bulutlu bir gün ya da akşamüstü seçin. Fideleri saksıdaki seviyede, boylarının yarısı kadar aralıkla (genelde 15–30 cm) dikin, sıkışan kök topağını gevşetin ve hemen bolca sulayın. Besleme ilk haftadan sonra başlar.
@@ -152,7 +152,7 @@ Mevsimlik çiçek fidesi dikimi için yer seçimi de dikim kadar önemlidir. Aş
 |---|---|---|
 | Tam güneş | 6 saat ve üzeri | Petunya, sardunya, zinya, kadife çiçeği |
 | Yarım gölge | 3–5 saat | Begonya, fuşya, hercai menekşe |
-| Gölge | 3 saatten az | Düğün çiçeği (impatiens), begonya, kolyos |
+| Gölge | 3 saatten az | Camgüzeli (impatiens), begonya, kolyos |
 
 Petunya yetiştirme ve bakımı için [petunya yetiştirme](/petunya-yetistirme) yazısına bakın. Hercai menekşe serin mevsim çiçeği olduğu için yaz sıcağında zayıflar; [hercai menekşe yetiştirme](/hercai-menekse-yetistirme) rehberi sonbahar dikimi için de geçerli.
 
@@ -237,9 +237,9 @@ seo_baslik: Marulda Ardışık Ekim: İki Haftada Bir Ekim Planı
 seo_aciklama: Marulda ardışık ekim nasıl yapılır? İki haftada bir ekim takvimi, saksı ve yatakta kaç bitki, sıcakta tohuma kaçma ve ekimi durdurma zamanı.
 ozet: Marulda ardışık ekim, tüm marulların aynı hafta olgunlaşıp harcanmasını engeller. İki haftada bir küçük partiyle ekim takvimini, her seferde kaç bitki dikileceğini ve sıcak başlayınca nasıl durdurulacağını anlattık.
 etiketler: marul, ardışık ekim, süreli ekim, hasat planı, tohuma kaçma, yaprak marul
-gorsel: bekliyor
+gorsel: p32-marul-ardisik
 gorsel_alt: Yan yana, farklı olgunlukta sıralanmış yeşil ve kırmızı yaprak marul fideleri
-urunler: yedikule-marul-fidesi-12-adet, altinvadi-marul-tohumu-yedikule-10-gr, dev-kivircik-marul-fidesi-12-adet
+urunler: altinvadi-marul-tohumu-yedikule-10-gr, dev-kivircik-marul-fidesi-12-adet, paris-island-gobekli-marul-fidesi-12-adet
 kisaca: Marulda ardışık ekim, bir seferde değil iki haftada bir küçük partilerle marul ekerek haftalarca sürekli hasat etmektir. Her seferde 6–8 bitki yeterlidir. Sıcaklar birkaç gün 27–29 derecenin üstüne çıkınca marul tohuma kaçar; bu yüzden ekimi yaz başında durdurup sonbaharda yeniden başlatın.
 @govde
 Marul bahçecinin en hızlı hasat edilen ürünlerinden biridir ama aynı hızla da bozulur. Hepsini aynı gün ekerseniz iki hafta içinde on iki baş marul olgunlaşır, siz üç tanesini yersiniz, kalanı tohuma kaçar. Marulda ardışık ekim bunu düzeltir: iki haftada bir küçük bir parti ekersiniz, her hafta taze yaprak toplarsınız. Yöntem yeni gibi görünse de gerekli olan tek şey bir takvim ve biraz disiplindir.
@@ -281,7 +281,7 @@ Marulda ardışık ekim yapıyorsanız yaprak marulu ağırlıklı tutun; çünk
 
 İkisi de olur. Tohumu doğrudan ekmek daha ucuzdur, ama çimlenme sıcaklığı konusunda marul hassastır: Maryland Üniversitesi'ne göre sıcaklık yaklaşık 29 derecenin üstünde olunca marul tohumu dinlenme durumuna girer ve çimlenmez. Bu yüzden sıcak aylarda tohumları gölgede, serin bir yerde ekin ya da fide tercih edin. Fide ise bir iki hafta kazandırır; ardışık ekimde bir partiyi fide, bir partiyi tohum yapıp hasatı dengeleyebilirsiniz.
 
-[ürün:yedikule-marul-fidesi-12-adet,altinvadi-marul-tohumu-yedikule-10-gr]
+[ürün:altinvadi-marul-tohumu-yedikule-10-gr,dev-kivircik-marul-fidesi-12-adet]
 
 Fide yetiştirme ve dikim ayrıntıları için [marul fidesi yetiştirme](/marul-fidesi-yetistirme) rehberi var. Ekimi daha erkene almak isterseniz [kışlık marul yetiştirme](/kislik-marul-yetistirme) yazısındaki soğuğa dayanıklı çeşit seçimi işinize yarar.
 
@@ -339,7 +339,7 @@ seo_baslik: Bahçe Toprağı Ne Derinlikte Kazılır? Çapa mı Bel mi?
 seo_aciklama: Bahçe toprağı ne zaman ve ne derinlikte kazılır? Tava testi, 15–25 cm derinlik, çapa, bel ve yabanın farkı; kazmanın toprağa verdiği zarar.
 ozet: Bahçe toprağı tavına gelince, yani avuçta sıkınca dağılınca kazılır; derinlik çoğu sebze bahçesi için 15–25 cm'dir. Tava testini, çapa, bel ve yabanın farkını ve gereksiz kazmanın toprağa zararını anlattık.
 etiketler: toprak kazma, çapalama, bel, tava, toprak işleme, bahçe hazırlığı
-gorsel: bekliyor
+gorsel: p32-toprak-kazma
 gorsel_alt: Nisan toprağını bel ile çeviren eldivenli el ve yanında çapa
 urunler: sgs-capa-sivri-sapli, raco-iki-disli-bahce-el-capasi, leonardit-organik-toprak-duzenleyici
 kisaca: Bahçe toprağı tavına geldiğinde kazılır: avuçta sıkıp bıraktığınızda dağılıyorsa hazırdır, yapışıp top oluyorsa bekleyin. Derinlik çoğu sebze bahçesi için 15–25 cm'dir. Islak toprağı kazmak topaklaştırır. Her yıl derin kazmak şart değildir; çapa yüzeyi, bel ya da yaba derini gevşetir.

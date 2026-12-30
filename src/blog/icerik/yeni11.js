@@ -42,7 +42,7 @@ Temel kural şudur: toprak donmadan önce dişlerin kök salmasına 4-6 hafta za
 Sarımsak ve soğan, suyu iyi süzen, gevşek ve organik maddece zengin toprakları sever. Ağır ve su tutan topraklarda dişler kış boyunca çürüyebilir.
 
 1. Dikim alanını yabani otlardan temizleyin.
-2. Toprağı 20-25 cm derinliğe kadar bellleyin ya da çapalayın.
+2. Toprağı 20-25 cm derinliğe kadar belleyin ya da çapalayın.
 3. Toprağa katı solucan gübresi karıştırarak organik madde ekleyin.
 4. Ağır topraklarda biraz perlit ya da kum eklemek drenajı iyileştirir.
 5. Su birikmesini önlemek için hafif yükseltilmiş sıralar ya da bahçe yatağı kullanabilirsiniz.
@@ -333,7 +333,7 @@ Tohum çimlendirmenin genel püf noktalarını [fide viyolü ile tohum çimlendi
 
 Hercai menekşe, suyu iyi süzen ve organik maddece zengin bir toprak ister. Saksının dibinde mutlaka delik bulunmalıdır; kış aylarında su biriken saksılarda kökler çürür. Balkon saksılarında fideler arasında 15-20 cm boşluk bırakın. Askılı ve uzun balkon saksıları hercai menekşe için çok uygundur.
 
-[ürün:hg-cicek-topragi,venus-askili-balkon-saksisi-3-1-litre]
+[ürün:hg-cicek-topragi,serinova-tombik-askili-balkon-saksi]
 
 ## Işık ve konum
 

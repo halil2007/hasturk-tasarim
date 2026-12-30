@@ -9,7 +9,7 @@ seo_baslik: Gül Tomurcuğu Açmıyor: Nedenleri ve Çözümleri
 seo_aciklama: Gül tomurcuğu açmıyor, kağıt gibi kuruyup düşüyorsa yağmur sonrası topaklanma, gri küf, susuzluk ya da zararlı olabilir. Nedeni ve çözümü bulun.
 ozet: Tomurcuk şişti, renk verdi ama açılmadı; sonra kahverengileşip düştü. Yağmur sonrası topaklanmayı, gri küfü, susuzluğu, sıcak ve gölge etkisini belirtiye göre ayırdık ve bu hafta yapılacak adımları sıraladık.
 etiketler: gül, tomurcuk dökülmesi, topaklanma, gri küf, gül bakımı, çiçek açmama
-gorsel: bekliyor
+gorsel: gul-tomurcugu-acmiyor
 gorsel_alt: Dış yaprakları kahverengileşmiş, açılmadan kuruyan gül tomurcuğu
 urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, hasturk-sivi-solucan-gubresi
 kisaca: Gül tomurcuğu açmıyorsa en sık neden yağmur ve nemden dış yaprakların kağıt gibi yapışıp topaklanmasıdır. Gri küf, susuzluk, sıcak çarpması ve zararlı da tomurcuğu kurutur. Tomurcuğa dokunarak ve rengine bakarak nedeni ayırın, hastalıklı olanı hemen koparın.
@@ -120,7 +120,7 @@ seo_baslik: Tatilden Dönünce Bitki Bakımı: İlk Gün Ne Yapılır?
 seo_aciklama: Tatilden dönünce bitki bakımı için ilk gün sırası: toprağı yoklayın, kuruyanı alttan sulayın, ölü yaprağı alın, zararlıya bakın ve gübreyi bekletin.
 ozet: Kapıyı açtınız, saksılar kupkuru. Hemen bol su mu vermeli, yoksa beklemeli mi? Tatil dönüşü ilk gün, ilk hafta ve ilk ay için bitki bakımı sırasını, alttan sulama adımlarını ve toparlanmayı nasıl ölçeceğinizi anlattık.
 etiketler: tatil sonrası bitki, kuru toprak, alttan sulama, ev bitkisi, solgun bitki, bakım sırası
-gorsel: bekliyor
+gorsel: tatilden-donunce-bitki-bakimi
 gorsel_alt: Valizini yeni bırakmış birinin pencere önündeki solgun saksı bitkilerine baktığı sahne
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-tum-bitkiler-genel-kullanim-bitki-besini
 kisaca: Tatilden dönünce bitki bakımı toprağı yoklayarak başlar. Kuru toprağı alttan sulayın, tabana su çıkınca süzdürün; ölü yaprağı alın, zararlıya bakın. Gübreyi bir iki hafta bekletin. Solgun bitki ilk günde kurtulmadıysa sabırla izleyin.
@@ -242,7 +242,7 @@ seo_baslik: Hortum Makarası: Türleri ve Doğru Seçim Rehberi
 seo_aciklama: Hortum makarası seçerken duvar tipi, taşınabilir araba ve otomatik sarmalı modellerin farkını, hortum uzunluğu ve çapı uyumunu, montaj ve bakımı öğrenin.
 ozet: Hortumu her sulamada dolaştırıp kıvrılan yerleri çözmek yoruyorsa makara çözüm olabilir. Makara türlerini, hortum uzunluğu ve çapı uyumunu, montaj yerini, kış ve güneş bakımını ve makarasız alternatifleri anlattık.
 etiketler: hortum makarası, bahçe hortumu, hortum toplama, sulama, hortum bakımı, duvar makarası
-gorsel: bekliyor
+gorsel: hortum-makarasi
 gorsel_alt: Ev duvarına monte edilmiş hortum makarası ve sarılmış yeşil bahçe hortumu
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi
 kisaca: Hortum makarası hortumu düzenli sarıp kıvrılmasını ve yerde sürünmesini önler. Duvara monte, taşınabilir arabalı ve otomatik geri sarmalı türleri vardır. Seçerken hortumun uzunluğu ve çapı makaranın kapasitesine uymalı, makara gölgede ve hortum boşaltılmış olarak saklanmalıdır.
@@ -354,7 +354,7 @@ seo_baslik: Portakal Çeşitleri: Washington, Valencia, Kanlı
 seo_aciklama: Portakal çeşitleri arasında seçim: Washington göbekli sofralık, Valencia suyluk, kanlı portakal kırmızı etli. Tadı ve kullanımı tabloda.
 ozet: Fidancıda üç portakal çeşidi yan yana duruyor: Washington, Valencia ve kanlı. Hangisi sofraya, hangisi suya, hangisi saksıya uygun? Çeşitlerin etini, tadını, kullanımını ve ağaç seçerken sorulacak soruları anlattık.
 etiketler: portakal, Washington navel, Valencia, kanlı portakal, narenciye, meyve ağacı seçimi
-gorsel: bekliyor
+gorsel: portakal-cesitleri
 gorsel_alt: Dallarında olgun turuncu portakallar asılı duran narenciye ağacı
 urunler: hg-narenciye-topragi, hasturk-kati-solucan-gubresi
 kisaca: Washington göbekli sofralık portakaldır; çekirdeksiz ve kolay soyulur, suyu çabuk acılaşır. Valencia suyluk için tercih edilir ve geç olgunlaşır. Kanlı portakal, antosiyanin pigmentiyle kırmızı etlidir. Seçerken kullanım amacına, bölgenizin kışına ve ağacın boyuna bakın.
@@ -474,7 +474,7 @@ seo_baslik: Çilek Çoğaltma: Stolonlardan Fide Almanın Adımları
 seo_aciklama: Çilek çoğaltma stolonlarla kolaydır. İlk yavru bitkiyi seçin, saksıda köklendirin, kökleşince ayırın; ana bitkiyi yormadan fide almanın adımları.
 ozet: Çileğin ince, uzun sürgünleri yeni fide demektir; ama ana bitkiye de yük bindirir. Hangi stolonları bırakacağınızı, yavru bitkiyi saksıda nasıl köklendireceğinizi ve ne zaman ayıracağınızı, yediveren ve haziran çileklerindeki farkla birlikte anlattık.
 etiketler: çilek, stolon, çilek çoğaltma, yavru bitki, köklendirme, fide
-gorsel: bekliyor
+gorsel: cilek-cogaltma
 gorsel_alt: Ana çilek bitkisinden uzanan ince sürgünün ucunda küçük saksıda köklenen yavru çilek
 urunler: hg-cilek-topragi, albion-cilek-fidesi-6-adet
 kisaca: Çilek çoğaltma, stolon denen ince sürgünlerin ucundaki yavru bitkileri köklendirerek yapılır. Her stolonda yalnızca ilk yavruyu bırakın, küçük saksıya yerleştirip köklenince stolonu kesin. Stolonlar ana bitkiyi yorar; yediveren çeşitlerde çoğunu temizlemek verimi korur.

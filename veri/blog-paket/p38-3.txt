@@ -9,10 +9,10 @@ seo_baslik: Lale Çiçek Açtıktan Sonra Yapraklar Ne Zaman Kesilir?
 seo_aciklama: Lale çiçek açtıktan sonra yalnızca solan çiçeği ve sapı kesin, yaprağı sararana dek bırakın. Soğanın neden güç topladığını ve boşluğun nasıl dolduğunu bulun.
 ozet: Lale solunca bahçe çirkinleşir ve yapraklar gözünüze batar, ama kesmek soğanın gelecek yılki çiçeğini azaltır. Solan çiçeğin ne zaman alınacağını, yaprakların ne zaman çıkacağını, saksıdaki laleyi ve yaz boşluğunun nasıl doldurulacağını anlattık.
 etiketler: lale, lale bakımı, çiçek sonrası bakım, lale yaprağı, soğanlı çiçekler, solan çiçek kesme
-gorsel: bekliyor
+gorsel: p38-lale-sonrasi
 gorsel_alt: Çiçekleri solmuş laleler ve yeşil yapraklarının arasında yer alan kuruyan çiçek saplar
 urunler: arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, altinvadi-karagoz-kadife-cicegi-tohumu
-kisaca: Lale çiçek açtıktan sonra yalnızca solan çiçeği ve çiçek sapını kesin, yaprakları kesmeyin. Yeşil yapraklar fotosentezle soğanı besler; sararıp limp düşene kadar yerinde kalmalı. Bu süre çoğu bahçede dört altı haftayı bulur. Yaprakları erken kesmek, gelecek yılki çiçeği küçültür.
+kisaca: Lale çiçek açtıktan sonra yalnızca solan çiçeği ve çiçek sapını kesin, yaprakları kesmeyin. Yeşil yapraklar fotosentezle soğanı besler; sararıp yere yatana kadar yerinde kalmalı. Bu süre çoğu bahçede dört altı haftayı bulur. Yaprakları erken kesmek, gelecek yılki çiçeği küçültür.
 @govde
 Lale çiçek açtıktan sonra ilk kural şudur: solan çiçeği ve çiçek sapını kesin, ama yaprakları sararıp kuruyana kadar bırakın. Yeşil yapraklar güneşten enerji toplayıp soğana depolar ve gelecek yılki çiçek bu depodan çıkar. Yaprakları erken kesmek bahçeyi düzenli gösterir ama soğanı aç bırakır. Aşağıda solan çiçeğin nasıl alınacağını, yaprakların ne zaman çıkarılacağını, saksıdaki laleyi ve yaz boşluğunun nasıl dolduracağını anlattık.
 
@@ -37,7 +37,7 @@ Kesimi doğru yapmak için çiçeğin altında, ilk yaprağın üstünde kalan s
 | Solan çiçek ve sap ucu | Taç yaprakları döküldüğünde | Kapsül oluşmadan kesin |
 | Çiçek sapı (yaprağa kadar) | Sap sararıdığında | Dipten kesilebilir, yapraklara dokunmayın |
 | Yeşil yapraklar | Dört altı hafta, çoğu zaman haziran sonuna kadar | Bırakın, güneş görsün |
-| Sararıp limp düşen yapraklar | Tamamen kuruyunca | Hafifçe çekerek ya da kesip alın |
+| Sararıp yere yatan yapraklar | Tamamen kuruyunca | Hafifçe çekerek ya da kesip alın |
 
 Bu süre iklime ve çeşide göre değişir. Ilık bölgelerde yapraklar daha erken sarar, serin iç bölgelerde haziran sonunu bulabilir. Kendi bahçenizde yaprakların renginden ve sertliğinden karar verin.
 
@@ -93,7 +93,7 @@ Nisan sonu ve mayıs başında solan çiçeği ve sap ucunu kesin, yapraklara do
 Bahçeyi düzenli göstermek isteyip de yaprakları keseceğiniz günü sabırla bekleyin. Lale çiçek açtıktan sonra yapraklarla yaptığınız bu sakin bekleyiş, gelecek baharın çiçeklerini hazırlar.
 @sss
 S: Lale çiçek açtıktan sonra yaprakları kesilir mi?
-C: Hayır, yaprakları sararıp limp düşene kadar bırakın. Yeşil yapraklar fotosentezle soğanı besler. Erken kesmek ertesi yılki çiçeği azaltır. Yalnızca solan çiçeği ve sap ucunu kesin.
+C: Hayır, yaprakları sararıp yere yatana kadar bırakın. Yeşil yapraklar fotosentezle soğanı besler. Erken kesmek ertesi yılki çiçeği azaltır. Yalnızca solan çiçeği ve sap ucunu kesin.
 
 S: Lale yaprakları ne zaman sararıp kesilebilir?
 C: Çoğu bahçede çiçekten sonra dört altı hafta, kimi zaman haziran sonu ya da temmuz başı bulur. Yaprağı hafifçe çekince kolayca çıkıyorsa vakit gelmiştir; zorluyorsa bekleyin.
@@ -115,7 +115,7 @@ seo_baslik: Ev Bitkilerinde LED mi Floresan mı? Işık Seçimi Rehberi
 seo_aciklama: Ev bitkilerinde LED mi floresan mı? Isı, ömür, mesafe ve yerleşim farklarını karşılaştırdık; elinizdeki duruma göre hangi ışığın daha uygun olduğunu görün.
 ozet: LED ve floresan ışığın ev bitkisi açısından en belirgin farkları ısı, ömür ve yerleşim kolaylığıdır. İki tipin mesafe ve ışık özelliklerini tabloyla, mevcut floresanı kullanıp kullanamayacağınızı ve ışık rengi seçimini anlattık.
 etiketler: led bitki lambası, floresan tüp, ev bitkisi ışığı, yetiştirme lambası, ışık mesafesi, tam spektrum
-gorsel: bekliyor
+gorsel: p38-bitki-isik
 gorsel_alt: Raf üzerinde sıralı saksı bitkilerinin üstünde asılı uzun floresan tüp ve yanında küçük LED lamba
 urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-salon-sarmasigi-topragi
 kisaca: Ev bitkilerinde LED mi floresan mı sorusunda çoğu ev için LED daha pratiktir: az ısı verir, uzun ömürlüdür ve tek saksıdan rafa kadar her yere uyar. Floresan tüp ise geniş raflarda eşit ışık verir ve zaten elinizdeyse kullanılabilir. İkisinde de mesafe kuralına ve ışığın bitkiye ulaşmasına dikkat edin.
@@ -224,7 +224,7 @@ seo_baslik: Çilek Budama: Yaprak Kesimi Ne Zaman ve Nasıl Yapılır?
 seo_aciklama: Çilek budama sezona göre değişir: bahar temizliği, sürgün alma ve hasat sonrası biçme. Yaprağı ne zaman keseceğinizi ve neye dokunmayacağınızı öğrenin.
 ozet: Çilekte budama tek bir iş değildir; bahar temizliği, sürgün alma ve hasat sonrası yenileme ayrı adımlardır. Hangi çilek tipinde hangisinin uygulandığını, yaprağı kesmenin ne zaman zarar verdiğini ve doğru aleti anlattık.
 etiketler: çilek budama, çilek bakımı, stolon alma, hasat sonrası biçme, yaprak temizliği, yediveren çilek
-gorsel: bekliyor
+gorsel: p38-cilek-budama
 gorsel_alt: Çilek sırasında ölü yaprakları ve sürgünleri ayıklayan eller ve yanında küçük budama makası
 urunler: budama-makasi, albion-cilek-fidesi-6-adet, hg-cilek-topragi
 kisaca: Çilek budama üç ayrı iştir: baharda ölü ve hastalıklı yaprakları ayıklamak, uzayan sürgünleri (stolon) almak ve yalnızca bir kez meyve veren çeşitlerde hasattan hemen sonra yaprakları taçtan yukarı biçmek. Yediveren ve gün nötr çeşitlerde biçme yapılmaz. Yeşil sağlıklı yaprağı gereksiz kesmeyin.
@@ -325,7 +325,7 @@ seo_baslik: Asmada Salkım Dökülmesi: Çiçek Döneminde Nedenler
 seo_aciklama: Asmada salkım dökülmesi çoğunlukla çiçek dönemindeki soğuk, yağmur ve bulutlu havadan olur. Normal dökülmeyi, nedenleri ve alınabilecek önlemleri öğrenin.
 ozet: Asma çiçek açarken çiçeklerin ve küçük salkımların bir kısmı dökülür ve bu çoğu zaman normaldir. Soğuk, yağmur, bulut, aşırı kuvvetli sürgün ve besin eksikliğinin salkımı nasıl etkilediğini, ne zaman endişelenileceğini anlattık.
 etiketler: asmada salkım dökülmesi, asma çiçeklenmesi, meyve tutumu, üzüm bakımı, çiçek dönemi, bağ
-gorsel: bekliyor
+gorsel: p38-asma-cicek
 gorsel_alt: Çiçek açmış asma salkımları ve dibe dökülmüş küçük yeşil çiçek kalıntıları
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Asmada salkım dökülmesi çoğunlukla çiçek dönemindeki soğuk, yağmur, bulutlu hava ve aşırı kuvvetli sürgün büyümesinden olur. Salkımdaki çiçeklerin yaklaşık yarısının meyve bağlamaması normaldir. Sorun, hemen hemen bütün salkımın dökülmesidir; bu durumda hava koşulları, besin dengesi ve çeşit hassasiyeti kontrol edilir.
@@ -425,7 +425,7 @@ seo_baslik: Böğürtlen Çoğaltma: Uç Daldırma ve Diğer Yöntemler
 seo_aciklama: Böğürtlen çoğaltma en kolay uç daldırmayla yapılır: sürgün ucu toprağa gömülür ve kök salar. Zamanı, adımları ve diğer yöntemleri adım adım öğrenin.
 ozet: Böğürtlenin sarkan sürgün uçları toprağa değince kök salar; bu yüzden uç daldırma en kolay çoğaltma yoludur. Zamanlamayı, adımları, köklenen ucun ana bitkiden ne zaman ayrılacağını, kök sürgünü ve diğer yöntemleri anlattık.
 etiketler: böğürtlen çoğaltma, uç daldırma, böğürtlen fidanı, kök sürgünü, daldırma, böğürtlen yetiştirme
-gorsel: bekliyor
+gorsel: p38-bogurtlen
 gorsel_alt: Toprağa gömülmüş böğürtlen sürgün ucu ve köklenmiş genç bitkinin yanında küçük kürek
 urunler: hg-fidan-topragi, raco-bahce-el-kuregi
 kisaca: Böğürtlen çoğaltma en kolay uç daldırmayla yapılır: yaz sonunda uzayan sürgünün ucunu yaklaşık 5 cm derinliğe gömerseniz uç kök salar ve yeni bitki olur. Köklenen yeni bitki bahara kadar ana bitkide bırakılıp sonra ayrılır. Dik çeşitlerde ise kök sürgünü gibi yöntemler kullanılır.
@@ -546,7 +546,7 @@ ozet: Arı baharda söğüt ve akçaağaçla polen bulur, meyve ağaçlarında n
 etiketler: bal arısı için ağaçlar, arı dostu ağaçlar, nektar ve polen, meyve ağaçları, ıhlamur, söğüt
 gorsel: bekliyor
 gorsel_alt: Çiçek açmış meyve ağacının dallarında nektar toplayan bal arısı
-urunler: galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm
+urunler: hg-fidan-topragi, arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Bal arısı için ağaçlar erken baharda söğüt ve akçaağaçla polen, nisan-mayısta elma, armut, kiraz ve erik gibi meyve ağaçlarıyla nektar, yazın ıhlamurla uzun bir nektar akışı bulur. Bahçede farklı zamanlarda çiçek açan ağaçlar dikmek arıyı sezon boyunca besler. Çiçekteki ağaca ilaçlama yapmayın.
 @govde
 Bal arısı için ağaçlar baharda üç grupta toplanır: söğüt ve akçaağaç gibi erken polen kaynakları, elma, armut, kiraz ve erik gibi nektar akışını başlatan meyve ağaçları ve yazın uzun bir nektar akışı sağlayan ıhlamur. Bahçenizde farklı zamanlarda çiçek açan ağaçlar bulundurmak arıya tüm sezon boyunca yiyecek sağlar. Çiçek dönemindeki ağaca ilaçlama yapılmamalıdır. Aşağıda hangi ağacın ne zaman ne verdiğini, çiçek sırasının nasıl kurulacağını ve arı güvenliğini anlattık.
@@ -603,9 +603,7 @@ Su kaynağı da önemlidir. Arılar bahar boyunca su ister; bahçede kovan yakı
 
 Kendi kovanınız varsa ağaçların konumu kovan yerleşimini etkiler. Kovan giriş deliğinin sabah güneşi alması, rüzgârdan korunması ve çiçekli alanlara yakın olması genel prensiplerdir. Yerleşimin ayrıntıları [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazısında anlatılıyor; başlangıç için [arıcılığa başlamak](/ariciliga-baslamak-ilk-kovan) yazısı da yardımcıdır.
 
-Kovanı yerden yükseltmek nemi ve karıncayı azaltır. Ürün açıklamasına göre galvaniz arı kovanı sehpası, kovanı yerden yaklaşık 50 cm yüksekliğe kaldırıyor; kovan tabanı nemden, karıncadan ve kemirgenlerden uzak kalıyor ve alttan hava alıyor. İki kovanlık tek katlı model Langstroth ve 10 çerçeveli Dadant kovanlarla uyumlu olarak tanıtılıyor. Pakete kovanlar ve arıcılık ekipmanı dahil değil.
-
-[ürün:galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm]
+Kovanı yerden yükseltmek nemi ve karıncayı azaltır. Kovanı yerden 40–50 cm kadar kaldıran ve alttan hava alan bir sehpa, kovan tabanını nemden, karıncadan ve kemirgenlerden uzak tutar; sehpanın kovan tipinize (Langstroth ya da Dadant) uyduğuna bakın.
 
 Kovan ile ağaç arasındaki mesafe, arının uçuş yolunu ve insan trafiğini dengeler. Kovan girişinin yolunun yoğun geçiş alanına bakmamasını sağlayın. Arıcılığa ilişkin yerel kurallar ve komşuluk konularında bölgenizdeki arıcılar birliğine ya da tarım müdürlüğüne danışın.
 
@@ -613,13 +611,17 @@ Kovan ile ağaç arasındaki mesafe, arının uçuş yolunu ve insan trafiğini 
 
 Büyük ağaçlar arıya değerli kaynak sağlar ama küçük bahçelerde yer sorunu vardır. Bu durumda çalılar ve otsu çok yıllık bitkiler, çiçek sırasındaki boşlukları doldurur. Ağaçların çiçek açmadığı dönemlerde, yani yaz ortasında ve sonbaharda, arıyı lavanta, kekik, adaçayı ve benzeri çok yıllık bitkilerle desteklemek mümkündür. Bu tür bitkiler hem arıya hem mutfağa yarar. Ayrıntılar için [arı dostu bitkiler](/ari-dostu-bitkiler) yazısına bakın.
 
+[ürün:arzuman-lavanta-tohumu-100-adet,arzuman-kekik-zahter-tohumu-5-gr]
+
 Ağaç dibini temiz tutmak da arı sağlığına dolaylı katkı sağlar. Yabani otları ve çiçekli yabani bitkileri kökünden temizlemek yerine, çiçek döneminde ağaç altında çiçekli bitkilerin kalmasına izin vermek arıya ek kaynak sağlar. Elbette bu, bahçenin düzenini bozmayacak ölçüde yapılmalıdır.
 
 ## Bu sezon için yapılacaklar
 
 Mevcut ağaçlarınızı bir sezon izleyin: hangileri ne zaman çiçek açıyor, arı ziyareti ne düzeyde? Sonbaharda ya da erken baharda yeni ağaç eklemek için boşlukları belirleyin. Alan sınırlıysa meyve ağaçlarına ve çalı çiçeklere yönelin. Çiçek dönemini ilaçsız geçirin, su kaynağı sağlayın.
 
-Bal arısı için ağaçlar bir yılda büyümez; bugün diktiğiniz fidan birkaç yıl sonra arıya kaynak olur. Ama mevcut meyve ağaçlarınız bu bahar bile arıya sofra kuruyor; onları rahatsız etmemek ve çiçek döneminde korumak, en hızlı katkınızdır.
+Bal arısı için ağaçlar bir yılda büyümez; bugün diktiğiniz fidan birkaç yıl sonra arıya kaynak olur. Ama mevcut meyve ağaçlarınız bu bahar bile arıya sofra kuruyor; onları rahatsız etmemek ve çiçek döneminde korumak, en hızlı katkınızdır. Yeni fidanı dikerken dikim çukurunu gevşek, süzek bir fidan toprağıyla doldurmak ilk yılki kök gelişimini kolaylaştırır.
+
+[ürün:hg-fidan-topragi]
 @sss
 S: Bal arısı için hangi ağaçlar iyidir?
 C: Söğüt ve akçaağaç erken polen, elma-armut-kiraz-erik gibi meyve ağaçları bahar nektarı, ıhlamur ve yalancı akasya yaz başı nektarı verir. Farklı zamanlarda açan ağaçlar arıyı sezon boyunca besler.

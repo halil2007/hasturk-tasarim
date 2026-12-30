@@ -14,7 +14,7 @@ gorsel_alt: Güneş alan bir balkonda kaplarda yetişen marul, maydanoz ve küç
 urunler: solucan-gubreli-sebze-topragi, yonca-sabit-bahce-kulesi-6-kat-24-gozlu, moduler-yukseltilmis-bahce-yatagi-108-litre
 kisaca: Evde sebze yetiştirme için en az birkaç saat doğrudan güneş alan bir köşe, altında drenaj deliği olan yeterince derin bir kap ve havadar bir sebze toprağı yeterlidir. İlk sezonda marul, roka, maydanoz, nane ve çilek gibi kolay türlerle başlamak, domates ve biber gibi meyveli sebzeleri en güneşli noktaya ayırmak başarı şansını artırır.
 @govde
-Evde sebze yetiştirme, bahçesi olmayan pek çok kişinin hobi olarak başladığı ve kısa sürede vazgeçemediği bir uğraştır. Sabah kahvesini içerken balkondaki marulu kontrol etmek, yemeğe koyacağınız maydanozu pencere önünden koparmak küçük ama keyifli bir alışkanlığa dönüşür. İyi haber şu: Bunun için büyük bir alana ya da tarım bilgisine ihtiyacınız yok. Doğru köşeyi seçmek, uygun bir kap bulmak ve ilk sezonu kolay türlerle geçirmek yeterli. Bu yazıda evde sebze yetiştirmeye hiç bilgisi olmadan başlayan biri için yol haritasını adım adım anlatıyoruz.
+Evde sebze yetiştirme, bahçesi olmayan pek çok kişinin hobi olarak başladığı ve kısa sürede vazgeçemediği bir uğraştır. Sabah kahvesini içerken balkondaki marulu kontrol etmek, yemeğe koyacağınız maydanozu pencere önünden koparmak küçük ama keyifli bir alışkanlığa dönüşür. Bunun için büyük bir alana ya da tarım bilgisine ihtiyacınız yok. Doğru köşeyi seçmek, uygun bir kap bulmak ve ilk sezonu kolay türlerle geçirmek yeterli. Bu yazıda evde sebze yetiştirmeye hiç bilgisi olmadan başlayan biri için yol haritasını adım adım anlatıyoruz.
 
 ## Önce ışığı ölçün
 
@@ -316,7 +316,7 @@ ozet: Balkonda ya da pencere önünde kendi salatanızı yetiştirmek, markete g
 etiketler: evde salata yetiştirme, marul, roka, tere, aralıklı ekim, balkon bahçesi
 gorsel: p20-evde-salata
 gorsel_alt: Ahşap bir kasada yan yana yetişen yeşil ve kırmızı yapraklı marul, roka ve kıvırcık
-urunler: dev-kivircik-marul-fidesi-12-adet, yedikule-marul-fidesi-12-adet, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, hg-bol-verimli-sebze-topragi, altinvadi-marul-tohumu-yedikule-10-gr
+urunler: dev-kivircik-marul-fidesi-12-adet, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, hg-bol-verimli-sebze-topragi, altinvadi-marul-tohumu-yedikule-10-gr
 kisaca: Evde salata yetiştirme için marul, roka, tere ve kıvırcık gibi hızlı büyüyen yeşillikleri 2–3 haftada bir küçük partiler halinde ekmek yeterlidir. Yaprakları dıştan koparak ya da 3–4 cm bırakarak kesmek bitkinin yeniden sürmesini sağlar. Günde 3–5 saat güneş ve nemli ama ıslak olmayan hafif bir toprakla her hafta taze salata toplanabilir.
 @govde
 Evde salata yetiştirme, kendi sebzesini yetiştirmek isteyen biri için en hızlı geri dönüşü veren başlangıçtır. Domates ya da biber için aylarca beklemeniz gerekirken roka ve tere birkaç hafta içinde tabağınıza gelir. Üstelik salata yeşillikleri çok derin kap istemez, yarı gölgeye toleranslıdır ve balkonda, terasta ya da aydınlık bir pencere önünde yetişebilir. Bu yazıda tek seferlik bir hasat yerine, her hafta taze salata toplayabileceğiniz bir düzenin nasıl kurulacağını anlatıyoruz.

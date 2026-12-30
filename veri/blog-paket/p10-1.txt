@@ -68,7 +68,7 @@ Bazı avcı böcekler ve parazitoit arılar, bu güvenin yumurta ve larvalarıyl
 
 ## Kimyasal mücadele hakkında
 
-Bu zararlı, ilaçlara karşı hızla direnç geliştirebilen bir zararlıdır. Bu yüzden rastgele ve sık ilaç kullanımı hem etkisiz kalabilir hem de sorunu büyütebilir. Ticari üretimde doğru program için müşteri hizmetlerimizden destek almanızı öneririz. Ev bahçesinde ise kültürel önlemler ve düzenli kontrol çoğu zaman zararı kabul edilebilir düzeyde tutar.
+Bu zararlı, ilaçlara karşı hızla direnç geliştirebilen bir zararlıdır. Bu yüzden rastgele ve sık ilaç kullanımı hem etkisiz kalabilir hem de sorunu büyütebilir. Ticari üretimde doğru program için bir ziraat mühendisinden ya da il veya ilçe tarım müdürlüğünden destek almanızı öneririz. Ev bahçesinde ise kültürel önlemler ve düzenli kontrol çoğu zaman zararı kabul edilebilir düzeyde tutar.
 
 ## Güçlü bitki, daha az zarar
 
@@ -91,7 +91,7 @@ C: Temiz fide kullanmak, feromon tuzaklarla takip, seralarda böcek tülü, bula
 
 ### YAZI
 slug: bahcede-kostebek
-baslik: Bahçede Köstebek: Tümseklerin Arkasındaki Yeraltı Ustası
+baslik: Bahçede Köstebek: Tümsekler, Tüneller ve Zehirsiz Çözümler
 yayin: 2026-12-10 08:35
 yazar: Mikdat Çelik
 kategori: bahce-ipuclari
@@ -609,7 +609,7 @@ ozet: Nar, kuraklığa dayanıklı ama doğru beslendiğinde çok daha iri, renk
 etiketler: nar ağacı gübreleme, nar bakımı, meyve ağacı gübreleme, meyve çatlaması, organik gübre
 gorsel: p10-nar-gubre
 gorsel_alt: Nar dalında açmış bir çiçek ve gelişen meyve
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Nar ağacı gübreleme, kış aylarında taç izdüşümüne serilen organik gübreyle başlar. İlkbaharda azot birkaç parçaya bölünerek verilir; meyve büyürken potasyum ve kalsiyum önem kazanır. Fazla ve geç azot, meyve kalitesini düşürür ve çatlamayı artırabilir. Düzenli sulama ile dengeli besleme, iri ve sağlam narların anahtarıdır.
 @govde
 Nar ağacı gübreleme, bu kadim meyve ağacından her yıl iri, renkli ve çatlamamış meyveler almanın en önemli adımlarından biridir. Nar, kuraklığa, sıcağa ve fakir topraklara dayanıklı bir ağaç olduğu için çoğu zaman beslenmesi ihmal edilir. Gerçekten de bahçenin bir köşesinde hiç gübre almadan yıllarca meyve veren nar ağaçları vardır. Ancak bu ağaçların meyveleri çoğu zaman küçük kalır, rengi solgundur ve hasat zamanı çatlama sorunu yaşanır. Dengeli bir beslenme programı ise meyve kalitesini belirgin şekilde artırır. Aralık ayı, nar ağaçlarının dinlenmeye geçtiği ve kış beslemesinin planlandığı dönemdir. Bu yazıda narın besin ihtiyacını ve gübreleme takvimini anlatıyoruz.
@@ -782,7 +782,7 @@ etiketler: tel kurdu, toprak zararlıları, patates zararlıları, çayır sonra
 gorsel: p10-tel-kurdu
 gorsel_alt: Larvası tel kurdu olarak bilinen bir şıklatan böcek
 urunler: kati-solucan-gubresi-20-kg, raco-iki-disli-bahce-el-capasi
-kisaca: Tel kurdu, şıklatan böceklerin toprakta yaşayan, ince, sert ve sarımsı turuncu larvasıdır. Patates, havuç ve şeker pancarı gibi yumrularda ince delikler açar, mısır ve tahıl fidelerinin köklerini keser. Larva toprakta birkaç yıl yaşar. Çayırdan dönüştürülen alanlarda yoğundur; toprak işleme, ekim nöbeti, tuzaklar ve zamanında hasat başlıca önlemlerdir.
+kisaca: Tel kurdu, şıklatan böceklerin toprakta yaşayan, ince, sert, sarımsı turuncu larvasıdır. Patates yumrusunda, havuç ve pancar kökünde ince delikler açar, mısır ve tahıl fidelerinin köklerini keser. Larva toprakta birkaç yıl yaşar. Çayırdan dönüştürülen alanlarda yoğundur; toprak işleme, ekim nöbeti, tuzaklar ve zamanında hasat başlıca önlemlerdir.
 @govde
 Tel kurdu, toprağın altında sessizce çalışan ve çoğu zaman hasat zamanına kadar fark edilmeyen bir zararlıdır. Bahçede sökülen patateslerin üzerinde ince, yuvarlak delikler ve yumrunun içine doğru uzanan dar tüneller görüyorsanız, büyük olasılıkla bu larvalarla karşı karşıyasınız. Bu zararlılar patates, havuç, şeker pancarı, turp, soğan ve marul gibi pek çok sebzede, ayrıca mısır ve tahıl gibi tarla bitkilerinde zarar yapabilir. Toprak içinde yaşadıkları ve birkaç yıl süren uzun bir yaşam döngüleri olduğu için, onlarla başa çıkmak sabır ve planlama gerektirir. Aralık ayı, gelecek sezonun ekim planını yaparken tel kurdu riskini değerlendirmek için uygun bir dönemdir. Bu yazıda bu zararlıyı tanımayı ve kültürel önlemlerle korunma yollarını anlatıyoruz.
 
@@ -832,7 +832,7 @@ Tel kurdu riski bulunan bir bahçede patates ekecekseniz, birkaç basit önlem z
 
 ## Kimyasal mücadele hakkında
 
-Tel kurtları toprak içinde yaşadığı için kimyasal mücadele zordur ve çevreye etkileri açısından dikkatli değerlendirilmelidir. Ticari üretimde yoğun zarar beklenen alanlarda yapılacak uygulamalar için müşteri hizmetlerimizden destek almanızı öneririz. Ev bahçesinde ise kültürel yöntemler çoğu zaman yeterli olur.
+Tel kurtları toprak içinde yaşadığı için kimyasal mücadele zordur ve çevreye etkileri açısından dikkatli değerlendirilmelidir. Ticari üretimde yoğun zarar beklenen alanlarda yapılacak uygulamalar için bir ziraat mühendisinden ya da il veya ilçe tarım müdürlüğünden destek almanızı öneririz. Ev bahçesinde ise kültürel yöntemler çoğu zaman yeterli olur.
 
 ## Sağlıklı toprak, dengeli ekosistem
 

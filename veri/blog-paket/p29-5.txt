@@ -9,16 +9,16 @@ seo_baslik: Bahar Temizliği Bahçe Rehberi: Doğru Sıra ve Zaman
 seo_aciklama: Bahar temizliği bahçe için ne zaman başlanır, hangi sırayla yapılır? Kuru sap ve yaprak temizliği, böcek yuvalarını koruma, kompost, alet bakımı, toprak.
 ozet: Bahar temizliği bahçe işlerinin ilkidir ama aceleyle yapılırsa faydalı böceklere zarar verir. Temizliğe ne zaman başlanacağını, kuru bitki artıklarının hangi sırayla ve nasıl kaldırılacağını, nelerin komposta gidip nelerin gitmeyeceğini ve aletlerin bakımını anlattık.
 etiketler: bahar temizliği, bahçe temizliği, kuru sap, kompost, mart işleri, alet bakımı
-gorsel: bekliyor
+gorsel: p29-bahar-temizligi
 gorsel_alt: Bahar başında kuru yaprakları tırmıkla toplanmış, yeni filizli bir çiçek tarhı
 urunler: raco-bahce-el-tirmigi, raco-iki-disli-bahce-el-capasi, hg-bol-verimli-sebze-topragi
-kisaca: Bahar temizliği bahçe işlerine gece sıcaklıkları sürekli 10 dereceyi geçince başlanır; erken temizlik, kuru saplarda ve yaprak altında kışlayan faydalı böcekleri öldürür. Sıra şöyledir: yolları ve tarhları temizleyin, kuru yaprakları toplayın, saplara yarım boy bırakarak kesin, tarhları gevşetip kompostla besleyin, aletlerin bakımını yapın.
+kisaca: Bahar temizliği bahçe işlerine gündüz sıcaklıkları sürekli 10 dereceyi geçince başlanır; erken temizlik, kuru saplarda ve yaprak altında kışlayan faydalı böcekleri öldürür. Sıra şöyledir: yolları ve tarhları temizleyin, kuru yaprakları toplayın, saplara yarım boy bırakarak kesin, tarhları gevşetip kompostla besleyin, aletlerin bakımını yapın.
 @govde
 Güneşli ilk şubat günü bahçeye çıkıp kış artıklarını bir hamlede süpürmek isteriz. Çoğu bahçıvan bu iç sesi dinler ve dinlememesi gerekir. Kuru yaprakların altında ve içi boş saplarda, arılar, uğur böcekleri ve kelebek yumurtaları kışı geçirir; erken temizlik onları yok eder. Bahar temizliği bahçe işinde doğru sıra, takvimden kadar önemlidir. Aşağıda ne zaman başlayacağınızı ve neyi hangi sırayla yapacağınızı anlattık.
 
 ## Bahar temizliği ne zaman başlar?
 
-Temizliğin zamanını takvim değil sıcaklık belirler. Illinois Üniversitesi Extension servisi, gece sıcaklıkları sürekli 10 derecenin (50 °F) üzerine çıkana kadar beklemeyi önerir; bu ısı, kuru saplarda kışlayan böceklerin yumurtadan çıkıp uyandığı eşiktir: [bahar bahçe temizliği](https://extension.illinois.edu/blogs/garden-scoop/2021-02-26-spring-garden-cleanup). Oregon State Üniversitesi Extension servisi ise bu 10 derece kuralının kesin bir bilimsel eşik olmadığını, ama içi boş saplarda yuvalanan arılar için bekleme tavsiyesinin geçerli olduğunu belirtir: [bahçeyi temizlemek için beklemeli miyim](https://extension.oregonstate.edu/gardening/pollinators/should-i-wait-clean-garden-order-help-conserve-insects).
+Temizliğin zamanını takvim değil sıcaklık belirler. Illinois Üniversitesi Extension servisi, gündüz sıcaklıkları sürekli 10 derecenin (50 °F) üzerine çıkana kadar beklemeyi önerir; bu ısı, kuru saplarda kışlayan böceklerin yumurtadan çıkıp uyandığı eşiktir: [bahar bahçe temizliği](https://extension.illinois.edu/blogs/garden-scoop/2021-02-26-spring-garden-cleanup). Oregon State Üniversitesi Extension servisi ise bu 10 derece kuralının kesin bir bilimsel eşik olmadığını, ama içi boş saplarda yuvalanan arılar için bekleme tavsiyesinin geçerli olduğunu belirtir: [bahçeyi temizlemek için beklemeli miyim](https://extension.oregonstate.edu/gardening/pollinators/should-i-wait-clean-garden-order-help-conserve-insects).
 
 Pratik çıkarım: Ege ve Akdeniz kıyılarında şubat sonu, Marmara'da mart ortası, iç bölgelerde mart sonu ve nisan başı uygun başlangıçtır. Ama hepsini aynı gün yapmak zorunda değilsiniz; yoldan başlayıp tarhlara doğru ilerlemek, hem işi dağıtır hem de böceklere süre tanır.
 
@@ -73,7 +73,7 @@ Temizlik işini aletlerle yaptığınıza göre, bir de onların bakımını yap
 ## Bahar temizliği bahçe için kısa kontrol listesi
 
 ::: adimlar
-Sıcaklığı bekleyin | Gece sıcaklığı sürekli 10 derecenin üzerine çıkana kadar sap ve yaprak yığınlarına dokunmayın.
+Sıcaklığı bekleyin | Gündüz sıcaklığı sürekli 10 derecenin üzerine çıkana kadar sap ve yaprak yığınlarına dokunmayın.
 Yolları temizleyin | Teras, patika ve oturma alanını hemen süpürün.
 Hastalıklıyı ayırın | Küflü yaprak ve çürük meyveyi bahçe dışına çıkarın.
 Saplara yarım boy bırakın | Çiçek saplarını 30-45 cm bırakarak kesin; kesilenleri gevşek yığında bekletin.
@@ -84,7 +84,7 @@ Aletleri hazırlayın | Çapa, tırmık, hortum ve pompayı kontrol edin.
 Bahçenizin ne zaman hazır olduğunu anlamak için toprağın sıcaklığına da bakın; ekim için [toprak sıcaklığı ve ekim](/toprak-sicakligi-ve-ekim) yazısı hangi eşiğin hangi tohuma uygun olduğunu gösterir.
 @sss
 S: Bahçe temizliğine ne zaman başlanır?
-C: Gece sıcaklıkları sürekli 10 derecenin üzerine çıkınca başlayın. Kuru saplarda ve yaprak altında kışlayan faydalı böcekler bu ısıda uyanır. Kıyıda şubat sonu, iç bölgede mart sonu ve nisan başı uygundur.
+C: Gündüz sıcaklıkları sürekli 10 derecenin üzerine çıkınca başlayın. Kuru saplarda ve yaprak altında kışlayan faydalı böcekler bu ısıda uyanır. Kıyıda şubat sonu, iç bölgede mart sonu ve nisan başı uygundur.
 
 S: Kuru sapları tamamen mi kesmeliyim?
 C: Hayır, yarım boy bırakın; yaklaşık 30-45 santim. İçi boş saplar arılar için yuvadır. Kesilenleri gevşek bir yığında bekletip bütün böcekler çıktıktan sonra, mayıs ortasında değerlendirin.
@@ -106,7 +106,7 @@ seo_baslik: Sebze Bahçesinde Gölgeleme: Gölge Ağı ve Yöntemler
 seo_aciklama: Sebze bahçesinde gölgeleme ne zaman ve nasıl yapılır? Yüzde 30 ve 50'lik gölge ağı, marul ile domateste farklar, ağın yerleşimi ve doğal gölge çözümleri.
 ozet: Sebze bahçesinde gölgeleme, yaz sıcağında yaprak yanığı ve çiçek dökülmesini önler; ama fazla gölge verimi düşürür. Hangi sebzeye yüzde kaç gölge gerektiğini, gölge ağının ne zaman ve nasıl gerileceğini ve doğal gölge çözümlerini anlattık.
 etiketler: gölge ağı, yaz sıcağı, sebze bahçesi, güneş yanığı, tül perde, sıcak koruma
-gorsel: bekliyor
+gorsel: p29-sebze-bahcesinde
 gorsel_alt: Bahçedeki sebze tarhının üstünde direklere gerilmiş açık renkli gölge ağı
 urunler: golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel
 kisaca: Sebze bahçesinde gölgeleme için çoğu sebze türünde yüzde 30, marul ve ıspanak gibi yeşilliklerde yüzde 50 gölge sağlayan ağ yeterlidir. Ağı hava sıcaklığı sürekli 27-30 dereceye ulaştığında, bitkilerden ayrı direklere gerin. Fazla gölge verimi düşürür, yetersiz gölge yaprak yanığına ve çiçek dökülmesine yol açar.
@@ -194,7 +194,7 @@ seo_baslik: Organik Gübre Ne Zaman Verilir? Mevsime Göre Rehber
 seo_aciklama: Organik gübre ne zaman verilir? Sonbahar mı ilkbahar mı, toprak ve yağış durumuna göre zamanlama, saksı, sebze ve meyve ağacı için mevsim mevsim takvim.
 ozet: Organik gübre ne zaman verilir sorusunun cevabı toprağa, yağışa ve gübrenin cinsine bağlıdır: Ağır ve az yağışlı topraklarda sonbahar, hafif ve yağışlı yerlerde ilkbahar uygundur. Saksı, sebze ve meyve ağacı için mevsim mevsim takvimi ve doğru zamanlama kurallarını anlattık.
 etiketler: organik gübre zamanı, sonbahar gübresi, ilkbahar gübresi, solucan gübresi, kompost, ahır gübresi
-gorsel: bekliyor
+gorsel: p29-organik-gubre
 gorsel_alt: Bahçe tarhında elle serpilen koyu renkli olgun organik gübre ve yeşil filizler
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Organik gübre ne zaman verilir: Ağır ve az yağışlı topraklarda sonbahar, hafif ve yağışlı topraklarda ilkbahar uygundur; sebze için ekimden iki üç hafta önce, meyve ağacı için sonbahar ya da erken ilkbahar, saksı bitkisi için büyüme mevsimi boyunca. Gübre mutlaka olgun olmalı ve toprağa karıştırılmalıdır.
@@ -281,7 +281,7 @@ kategori: bahce-ipuclari
 baslik: Şubatın sonunda bahçedeki kuru sapları ve yaprakları topladım, geç mi kaldım yoksa erken mi?
 metin: Hava birkaç gündür çok güzel. Çiçek tarhındaki kuru sapları dipten kesip yaprakları süpürdüm. Sonra faydalı böcekleri öldürdüğümü okudum. Yanlış bir şey mi yaptım, bundan sonra ne yapmalıyım?
 @cevap Halil İbrahim Çelik | 2
-Yaptığınız işin kendisi yanlış değil, zamanı biraz erken olabilir. Kuru saplar ve yaprak yığınları arılar, uğur böcekleri ve kelebek yumurtaları için kış yuvasıdır; bunlar gece sıcaklığı sürekli yaklaşık 10 dereceyi geçince uyanır. Bundan sonra kalan sapları dipten değil, yarım boy, yani 30-45 santim kadar bırakarak kesin. Topladığınız saplar ve yaprakları hemen komposta atmak yerine gevşek bir yığında bahçenin bir köşesinde bekletin; içindeki böcekler çıkabilsin. Mayıs ortasından sonra kompost kutusuna ya da malç olarak değerlendirebilirsiniz. Hastalıklı ve küflü yaprakları ise yığına koymayın, bahçeden uzaklaştırın.
+Yaptığınız işin kendisi yanlış değil, zamanı biraz erken olabilir. Kuru saplar ve yaprak yığınları arılar, uğur böcekleri ve kelebek yumurtaları için kış yuvasıdır; bunlar gündüz sıcaklığı sürekli yaklaşık 10 dereceyi geçince uyanır. Bundan sonra kalan sapları dipten değil, yarım boy, yani 30-45 santim kadar bırakarak kesin. Topladığınız saplar ve yaprakları hemen komposta atmak yerine gevşek bir yığında bahçenin bir köşesinde bekletin; içindeki böcekler çıkabilsin. Mayıs ortasından sonra kompost kutusuna ya da malç olarak değerlendirebilirsiniz. Hastalıklı ve küflü yaprakları ise yığına koymayın, bahçeden uzaklaştırın.
 
 ### SORU
 yayin: 2027-02-19 15:45

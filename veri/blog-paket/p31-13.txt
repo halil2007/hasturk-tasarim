@@ -9,7 +9,7 @@ seo_baslik: Kuru Fasulye Hasadı ve Saklama: Zamanı ve Yöntem
 seo_aciklama: Kuru fasulye hasadı ne zaman yapılır? Kabukların kuruması, tane sertliği, bitkiyi baş aşağı kurutma, ayıklama, böcek önleme ve doğru saklama adımları.
 ozet: Kuru fasulye hasadı, fasulyenin bitkide kurumasını bekleyip kabuğu çatlamadan toplamayı gerektirir. Hasat işaretlerini, kurutma ve ayıklamayı, böceğe karşı dondurucu yöntemini ve saklama kurallarını anlattık.
 etiketler: kuru fasulye, fasulye hasadı, fasulye saklama, barbunya, böcek önleme, tane kurutma, sebze bahçesi
-gorsel: bekliyor
+gorsel: p31-kuru-fasulye-hasadi
 gorsel_alt: Bitkide kurumuş, sararmış kabuklarıyla fasulye ve yerde serilmiş kuru taneler
 urunler: arzuman-oturak-barbunya-tohumu-50-gr, arzuman-sirik-barbunya-tohumu-50-gr, hasturk-kati-solucan-gubresi
 kisaca: Kuru fasulye hasadı, kabuklar sararıp kuruyunca ve içindeki taneler sert ve sallandığında yapılır; kabuklar çatlayıp tanelerini yere dökmeden toplanır. Kabuk iyice kurutulur, taneler ayıklanır, tamamen kuruyana kadar bekletilir; böceklere karşı dondurucuda bekletilip kavanozda serin ve kuru saklanır.
@@ -100,7 +100,7 @@ seo_baslik: Sarımsak Örme: Hasat, Kürleme ve Örgüyle Saklama
 seo_aciklama: Sarımsak örme nasıl yapılır? Hasat zamanı, yaprakların yarısı sararınca sökme, kürleme, yumuşak saplı çeşitte örgü adımları ve serin kuru saklama koşulları.
 ozet: Sarımsak örme, yumuşak saplı sarımsağı hasattan hemen sonra örüp kurutarak saklamanın hem pratik hem süslü yoludur. Hasat işaretini, kürlemeyi, örgü adımlarını ve saklama koşullarını anlattık.
 etiketler: sarımsak örme, sarımsak hasadı, sarımsak saklama, kürleme, sarımsak örgüsü, yumuşak saplı sarımsak, mutfak
-gorsel: bekliyor
+gorsel: p31-sarimsak-orme
 gorsel_alt: Mutfak duvarında asılı, uzun örülmüş sarımsak demeti
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-bol-verimli-sebze-topragi
 kisaca: Sarımsak örme yalnız yumuşak saplı sarımsakta yapılır. Alt yapraklar sararınca (yaklaşık üçte biri) sarımsak sökülür, yapraklar henüz yeşilken örgü yapılır ve örgü gölgeli, havadar yerde iki dört hafta kurutulur. Kuru örgü serin ve nemsiz yerde asılarak saklanır.
@@ -154,7 +154,7 @@ Oregon Eyalet Üniversitesi Yayım Servisi'nin [sarımsak saklama sayfası](http
 
 ## Sert saplı sarımsakla ne yapılır?
 
-Sert saplı sarımsakta örgü yapılmaz; ama saklama mümkündür. Hasattan sonra kürlenir, kökler ve saplar bir iki santim bırakılarak kesilir, kasada ya da file torbada asılarak saklanır. Sert saplı sarımsak yumuşak saplıya göre daha kısa ömürlüdür; bu yüzden önce onu tüketin. Sarımsağın hasat sonrası sapı (çiçek sapı) olan sert saplı çeşitlerde sap sürgünü hasat öncesi toplanabilir ve mutfakta kullanılır.
+Sert saplı sarımsakta örgü yapılmaz; ama saklama mümkündür. Hasattan sonra kürlenir, kökler ve saplar bir iki santim bırakılarak kesilir, kasada ya da file torbada asılarak saklanır. Sert saplı sarımsak yumuşak saplıya göre daha kısa ömürlüdür; bu yüzden önce onu tüketin. Sert saplı çeşitlerin ilkbaharda çıkardığı çiçek sapı (sap sürgünü) ise hasattan önce koparılıp mutfakta kullanılabilir.
 
 ## Örgü yapmadan asmak: file ve demet
 
@@ -193,7 +193,7 @@ seo_baslik: Kabak Çiçeği Hasadı: Erkek ve Dişi Çiçek Farkı
 seo_aciklama: Kabak çiçeği hasadı nasıl yapılır? Erkek ve dişi çiçeği ayırt etme, tozlaşma için bırakılacak çiçek, hasat saati, kesim yöntemi ve çiçek dökülmesi nedenleri.
 ozet: Kabak çiçeği hasadı, erkek çiçeği toplayıp dişi çiçeği meyve için bırakmayı gerektirir. Çiçekleri ayırt etmeyi, kaç erkek çiçeğin bırakılacağını, hasat saatini, kesim yöntemini ve çiçek dökülmesini anlattık.
 etiketler: kabak çiçeği, erkek çiçek, dişi çiçek, tozlaşma, kabak çiçeği hasadı, çiçek dökülmesi, sakız kabağı
-gorsel: bekliyor
+gorsel: p31-kabak-cicegi-hasadi
 gorsel_alt: Kabak bitkisinde uzun saplı erkek çiçek ve dibinde küçük kabuk taşıyan dişi çiçek yan yana
 urunler: arzuman-beyaz-sakiz-kabak-tohumu-10-gr, arzuman-siyah-kabak-tohumu, hasturk-kati-solucan-gubresi
 kisaca: Kabak çiçeği hasadında çoğunlukla erkek çiçekler toplanır: ince, uzun saplı olanlardır. Dişi çiçeğin dibinde küçük, şişkin bir kabak (yumurtalık) vardır ve tozlaşırsa meyveye dönüşür; bu yüzden dişi çiçek meyve için bırakılır. Tozlaşma için bitkide bir iki erkek çiçek bırakılır; öğlene doğru, çiçekler açıkken kesilir.

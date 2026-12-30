@@ -9,7 +9,7 @@ seo_baslik: Hedera Bakımı: Işık, Sulama ve Kırmızı Örümcek
 seo_aciklama: Hedera bakımı parlak dolaylı ışık, üst toprak kurunca sulama ve nemli hava ister. Duvar sarmaşığının sararması, uzaması ve kırmızı örümceğe karşı adımlar.
 ozet: Duvar sarmaşığı olarak bilinen Hedera helix, ev içinde askıda ve rafta kolayca yetişir ama kuru havada kırmızı örümceğe yakalanır. Işık, sulama, nem, budama ve alacalı yaprakların yeşile dönmesi gibi sık karşılaşılan sorunları üniversite kaynaklarıyla anlattık.
 etiketler: hedera, duvar sarmaşığı, sarmaşık bakımı, kırmızı örümcek, sarkan ev bitkisi, alacalı yaprak
-gorsel: bekliyor
+gorsel: p35-hedera-bakimi
 gorsel_alt: Beyaz saksıdan sarkan, damarları açık renkli, dilimli sarmaşık yaprakları
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, hg-cicek-topragi
 kisaca: Hedera bakımında parlak ama dolaylı ışık, üst toprağın kurumasını bekleyen sulama ve ortalamanın üstünde hava nemi hedeflenir. Sıcak ve kuru havada kırmızı örümcek hızla yayılır; yaprak altında benek ve ince ağ görülürse bitkiyi duşta yıkayın. Az ışıkta alacalı yapraklar yeşile döner ve sapları uzar.
@@ -111,10 +111,10 @@ seo_baslik: Zantedeschia Bakımı: Kala Çiçeği İçin Işık ve Su
 seo_aciklama: Zantedeschia bakımı büyüme döneminde bol su ve parlak ışık, çiçekten sonra yumru dinlenmesi ister. Kala çiçeğinde saksı, gübre, kışlatma ve sararma çözümleri.
 ozet: Huni biçimli beyaz ya da renkli çiçekleriyle kala, saksıda yetişir ama yıllık bir döngüyü izler: büyüme, çiçek, yumru dinlenmesi. Dikimi, sulama ve besleme düzenini, çiçekten sonra yumruyu dinlendirmeyi ve don riskine karşı kışlatmayı RHS ve üniversite kaynaklarıyla anlattık.
 etiketler: zantedeschia, kala çiçeği, kala bakımı, yumru, saksı çiçeği, dinlenme dönemi
-gorsel: bekliyor
+gorsel: p35-zantedeschia-bakimi
 gorsel_alt: Saksıda büyüyen, huni biçimli beyaz çiçekler ve geniş yeşil yapraklar
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hasturk-sivi-solucan-gubresi
-kisaca: Zantedeschia bakımı iki döneme ayrılır. Büyüme ve çiçek döneminde parlak ışık, bol su ve iki üç haftada bir sıvı besin verilir. Çiçekten sonra yapraklar sararıp yatınca sulama kesilir, yumru kuru ve donsuz yerde dinlendirilir. Dinlenmede fazla su yumruyu çürütür; 5 °C altındaki soğuk bitkiyi öldürebilir.
+kisaca: Zantedeschia bakımı iki döneme ayrılır. Büyüme ve çiçek döneminde parlak ışık, bol su ve iki üç haftada bir sıvı besin verilir. Çiçekten sonra yapraklar sararıp yatınca sulama kesilir, yumru kuru ve donsuz yerde dinlendirilir. Dinlenmede fazla su yumruyu çürütür; renkli melez kalalar 5 °C altındaki soğuktan zarar görür.
 @govde
 Zantedeschia bakımı, kala çiçeğinin yıllık döngüsünü anlamakla başlar. Bitki ilkbaharda yumrusundan uyanır, yaz boyunca yaprak ve huni biçimli çiçek verir, sonbaharda yapraklarını kaybedip dinlenmeye çekilir. Bu dinlenmeyi atlayıp sürekli sulayan kişi yumruyu çürütür. Aşağıda dikimi, ışığı ve sulamayı, çiçek sonrası dinlenmeyi ve kışı nasıl geçireceğinizi anlattık. Son bölümde sararma ve çiçek açmama sorunlarının çözümü var.
 
@@ -187,7 +187,7 @@ Balkonda ya da terasta saksıyı ısı ve rüzgâra göre yönlendirin. Öğlede
 
 ## Kış soğuğu ve don riski
 
-RHS 5 °C'nin altındaki sıcaklıkların hassas kalayı öldürebileceğini belirtir. Ilık kıyılarda bahçede yetişen kala çoğu kış dayanır; ama sert don gelen yerlerde saksıyı sonbaharda içeri almak gerekir. Balkonda saksıdaki kalaya donlu gecelerde örtü yetmez; kapalı alana taşıyın. Bitkileri dondan koruma yolları için [bitkileri dondan koruma yolları](/bitkileri-dondan-koruma-yollari) yazısına bakın.
+RHS renkli melez kalaların soğuğa hassas olduğunu, 5 °C'nin altındaki sıcaklıklarda zarar görebileceğini belirtir; beyaz kala (Zantedeschia aethiopica) daha dayanıklıdır. Ilık kıyılarda bahçede yetişen kala çoğu kış dayanır; ama sert don gelen yerlerde saksıyı sonbaharda içeri almak gerekir. Balkonda saksıdaki kalaya donlu gecelerde örtü yetmez; kapalı alana taşıyın. Bitkileri dondan koruma yolları için [bitkileri dondan koruma yolları](/bitkileri-dondan-koruma-yollari) yazısına bakın.
 
 ## Sık görülen sorunlar: sararma ve çiçek açmama
 
@@ -205,7 +205,7 @@ S: Kala çiçeği çiçek açtıktan sonra ne yapılır?
 C: Çiçekten sonra yapraklar sararıp yatınca sulama kesilir, saksı kuru ve donsuz bir yerde dinlendirilir. İlkbaharda yeni toprağa alınıp sulamaya yeniden başlanır.
 
 S: Kala çiçeği kışın dışarıda kalır mı?
-C: Hassastır; RHS 5 °C altındaki sıcaklığın bitkiyi öldürebileceğini söyler. Don olan yerlerde saksıyı kapalı ve donsuz alana alın. Ilık kıyılarda bahçede yetişebilir.
+C: Renkli melez kalalar hassastır ve 5 °C altında zarar görebilir; beyaz kala daha dayanıklıdır. Don olan yerlerde saksıyı kapalı ve donsuz alana alın. Ilık kıyılarda bahçede yetişebilir.
 
 S: Kala çiçeği için hangi ışık uygundur?
 C: Parlak ışık sever; iç mekânda dolaylı ışık güvenlidir. Çok sıcak ve doğrudan öğle güneşi yapraklarını yakabilir. Az ışıkta bol yaprak ama az çiçek verir.
@@ -221,7 +221,7 @@ seo_baslik: Toprak İşlemesiz Tarım: Anıza Doğrudan Ekim Rehberi
 seo_aciklama: Toprak işlemesiz tarım pulluk yerine doğrudan ekimle anızı toprakta bırakır. FAO'nun üç ilkesi, yakıt ve nem faydası, ot ve sıkışma sorunları ve geçiş planı.
 ozet: Toprak işlemesiz tarım, tarlayı sürmeden doğrudan ekim yapan ve anızı yüzeyde bırakan bir yöntemdir. FAO'nun üç ilkesini, toprakta ne değiştiğini, yakıt ve zaman tasarrufunu, ot ve sıkışma gibi sınırları ve ilk yıllarda geçiş planını anlattık.
 etiketler: toprak işlemesiz tarım, doğrudan ekim, anız, koruyucu tarım, toprak sağlığı, mibzer
-gorsel: bekliyor
+gorsel: p35-toprak-islemesiz
 gorsel_alt: Hasattan sonra anızı yerinde bırakılmış, sürülmemiş bir tarlada sıralar halinde çıkmış yeşil fideler
 urunler: leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit, 1-ton-solucan-gubresi-fiyati
 kisaca: Toprak işlemesiz tarım, tarlayı sürmeden özel mibzerle doğrudan ekim yapmak ve anızı yüzeyde bırakmaktır. FAO koruyucu tarımın üç ilkesini sayar: asgari toprak bozulması, sürekli toprak örtüsü ve ürün rotasyonu. Yöntem yakıt, zaman ve toprak nemini korur; ot kontrolü, sıkışma ve geçiş yıllarındaki verim dalgalanması başlıca sınırlardır.

@@ -131,7 +131,7 @@ seo_baslik: Su Teresi Yetiştirme: Kapta Sürekli Nemli Toprak
 seo_aciklama: Su teresi yetiştirme sürekli ıslak toprak ya da su dolu altlık ister. Tohumdan ve çelikten nasıl büyüdüğünü, kap, ışık ve hasat düzenini adım adım öğrenin.
 ozet: Su teresi sürekli ıslak toprağı seven nadir sebzelerden. Saksıda, altlıkta su tutarak nasıl yetiştirileceğini, tohum ve çelikle başlamayı, ışığı, hasadı, güvenliği ve toprakta büyüyen bahçe teresinden farkını anlattık.
 etiketler: su teresi, yeşillik, nemli toprak, saksıda yeşillik, çelikle çoğaltma, balkon
-gorsel: bekliyor
+gorsel: su-teresi-yetistirme
 gorsel_alt: Su dolu altlık üzerinde duran saksıda parlak yeşil yapraklı su teresi
 urunler: kullanima-hazir-cocopeat-torfu, altinvadi-tere-tohumu-10-gr
 kisaca: Su teresi (Nasturtium officinale), sürekli ıslak ve organik maddece zengin toprağı sever. Kapta yetiştirmek için altlığı suyla dolu tutun, yarı gölge ve temiz, akan ya da sık yenilenen su sağlayın. Tohumu yüzeye yakın eker, ya da dal çeliğini suda köklendirip dikersiniz.
@@ -249,9 +249,9 @@ seo_baslik: Sebze Dondurma: Haşlamak Neden Gerekli, Nasıl Yapılır?
 seo_aciklama: Sebze dondurma öncesi kısa haşlama enzimleri durdurur; haşlamadan dondurulan sebze renk, doku ve tat kaybeder. Süreleri, soğutmayı ve paketlemeyi öğrenin.
 ozet: Hasat bolluğunda sebzeyi doğrudan dondurucuya atmak kolay görünür; ama sonra renk soluyor, doku yumuşuyor. Haşlamanın enzimleri nasıl durdurduğunu, süreleri, soğutmayı, tepside dondurmayı, paketlemeyi ve haşlama gerektirmeyen sebzeleri anlattık.
 etiketler: sebze dondurma, haşlama, enzim, dondurucu, taze fasulye, bezelye
-gorsel: bekliyor
+gorsel: sebze-dondurma
 gorsel_alt: Kaynar suyun yanında buzlu suda soğutulan yeşil fasulyeler ve dondurucu poşetleri
-urunler: altinvadi-bezelye-tohumu-25-gr, galvaniz-kurutma-tezgahi-107-5-x-67-5-cm-kapakli-1-bolmeli
+urunler: altinvadi-bezelye-tohumu-25-gr, arzuman-oz-ayse-fasulye-tohumu-50-gr
 kisaca: Sebzeyi haşlamadan dondurursanız dondurucuda da çalışan enzimler renk, doku, tat ve besin kaybına yol açar. Çoğu sebze doğranıp kısa süre kaynar suda haşlanır, hemen buzlu suda soğutulur, kurulanır ve hava almayan poşette dondurulur. Biber, soğan ve otlar haşlamasız dondurulabilir.
 @govde
 Hasat bol geldi: iki kasa taze fasulye, bir sepet bezelye. Hepsini yemek mümkün değil; dondurucuya atmak en kolay çözüm gibi görünüyor. Üç ay sonra poşeti açtığınızda fasulye soluk, yumuşak ve tatsız çıkıyor. Sebze dondurma işinin kritik adımı dondurmadan önceki kısa haşlamadır. Aşağıda haşlamanın ne işe yaradığını, süreleri ve paketleme düzenini bulacaksınız.
@@ -315,9 +315,7 @@ Haşlanmış ve doğru paketlenmiş sebze, -18 °C'de genellikle sekiz on iki ay
 
 ## Dondurmak yerine başka yöntemler
 
-Bütün sebze dondurucuya sığmayabilir ya da elektrik kesintisi riskiniz olabilir. Bazı ürünler için kurutma iyi bir alternatiftir. Ürün açıklamasına göre kapaklı galvaniz kurutma tezgâhı, 0,69 m² kurutma alanına bir seferde yaklaşık 4 kg dilimlenmiş domates ya da elma serilen, yerden 78,5 cm yükseklikte duran bir iskelettir; sinek telli kapak böcek ve kuşları uzak tutar. Kurutma yöntemini [güneşte kurutma tezgâhı](/kurutma-tezgahi) yazısında ayrıntılı anlattık.
-
-[ürün:galvaniz-kurutma-tezgahi-107-5-x-67-5-cm-kapakli-1-bolmeli]
+Bütün sebze dondurucuya sığmayabilir ya da elektrik kesintisi riskiniz olabilir. Bazı ürünler için kurutma iyi bir alternatiftir. Yerden yükseltilmiş, üstü sinek telli ve alttan hava alan bir kurutma yüzeyi, domates ve meyve dilimlerini böcek, kuş ve tozdan uzak tutar. Kurutma yöntemini [güneşte kurutma tezgâhı](/kurutma-tezgahi) yazısında ayrıntılı anlattık.
 
 Yeşillikleri taze saklamak için [yeşillik saklama](/yesillik-saklama) yazısındaki buzdolabı yöntemleri, kök sebzeler için ise [kışlık sebze saklama](/kislik-sebze-saklama) yazısındaki kiler yöntemleri iş görür. Her yöntemin ürünü farklıdır: dondurma çoğu yaprak ve baklagil için, kiler kök sebze için, kurutma domates ve meyve için.
 
@@ -482,7 +480,7 @@ seo_baslik: Havuç Sineği: Havuçtaki Tüneller ve Korunma Yolları
 seo_aciklama: Havuç sineği larvaları havucun kökünde paslı tüneller açar. Belirtileri, yaşam döngüsünü ve örtü, ekim zamanı ve dönüşümlü ekimle korunma yollarını öğrenin.
 ozet: Hasatta havucu ikiye böldünüz ve içinde paslı, kurtçuklu tüneller çıktı. Havuç sineğinin yaşam döngüsünü, belirtilerini, hasarlı havucun yenip yenmeyeceğini ve örtü, ekim zamanı, hijyen ve dönüşümle nasıl önlendiğini üniversite kaynaklarıyla anlattık.
 etiketler: havuç sineği, havuç zararlısı, kurtçuk, tünel, örtü, dönüşümlü ekim
-gorsel: bekliyor
+gorsel: havuc-sinegi
 gorsel_alt: Ortadan ikiye bölünmüş havucun içinde kahverengi kurtçuk yolları
 urunler: arzuman-nantes-havuc-tohumu-10-gr, hg-bol-verimli-sebze-topragi
 kisaca: Havuç sineği larvası, havucun kökünde paslı kahverengi tüneller açar. Dişi sinek, fide dönemindeki havucun dibine yumurta bırakır. Korunmak için ekimden hemen sonra kenarları sabit ince bir örtü kullanın, zarar görmüş artıkları çıkarın ve havucu aynı yere art arda ekmeyin.
@@ -491,7 +489,7 @@ Yetiştirdiğiniz havucu ikiye böldüğünüzde içinden kahverengi, paslı yol
 
 ## Havuç sineği nedir, nasıl zarar verir?
 
-Havuç sineği (Psila rosae), larvası havuç ve aynı ailedeki bitkilerin köklerini kemiren küçük bir sineğdir. Dişi sinek yumurtalarını havucun dibine, toprağa bırakır. Çıkan larvalar köke girer ve içinde ilerleyerek tüneller açar. [Oregon Eyalet Üniversitesi Extension](https://extension.oregonstate.edu/node/98086) ve [UC IPM](https://ipm.ucanr.edu/home-and-landscape/carrot-rust-fly/) bu zararlıyı ve belirtilerini tanıtır; [RHS'nin havuç sineği sayfası](https://www.rhs.org.uk/advice/profile?pid=485) de bahçe ölçeğinde önlemleri anlatır.
+Havuç sineği (Psila rosae), larvası havuç ve aynı ailedeki bitkilerin köklerini kemiren küçük bir sinektir. Dişi sinek yumurtalarını havucun dibine, toprağa bırakır. Çıkan larvalar köke girer ve içinde ilerleyerek tüneller açar. [Oregon Eyalet Üniversitesi Extension](https://extension.oregonstate.edu/node/98086) ve [UC IPM](https://ipm.ucanr.edu/home-and-landscape/carrot-rust-fly/) bu zararlıyı ve belirtilerini tanıtır; [RHS'nin havuç sineği sayfası](https://www.rhs.org.uk/advice/profile?pid=485) de bahçe ölçeğinde önlemleri anlatır.
 
 Hasar ilk bakışta fark edilmez. Bitki bazen sağlıklı görünür, yalnızca kök yüzeyinde kahverengi çizgiler ya da çürük noktalar olur. Hasat zamanı kök kesildiğinde paslı tüneller ve larvalar ortaya çıkar. Genç fidelerde ağır saldırı ise yaprakların kızarmasına, sararmasına ve bitkinin kuruyup ölmesine yol açar.
 
@@ -593,7 +591,7 @@ seo_baslik: Yazlıkta Az Bakım İsteyen Bahçe: Bitki ve Düzen
 seo_aciklama: Yazlıkta az bakım isteyen bahçe için kuraklığa dayanıklı bitkiler, kalın malç ve zamanlı damla sulama düzenini öğrenin; haftada bir gelseniz yeter.
 ozet: Yazlığa haftada bir ya da iki haftada bir gidiyorsanız bahçenin kendi kendine yaşaması gerekir. Dayanıklı çok yıllık bitkileri, kalın malçı, zamanlı damla sulamayı, çimin yerine seçenekleri ve ziyaret günü yapılacakları anlattık.
 etiketler: yazlık bahçe, az bakım, kuraklığa dayanıklı, malç, damla sulama, çok yıllık bitki
-gorsel: bekliyor
+gorsel: yazlikta-az-bakim-isteyen
 gorsel_alt: Malçla örtülü toprakta lavanta ve kekik bitkileri olan sakin bir yazlık bahçe
 urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Yazlıkta az bakım isteyen bahçe, kuraklığa dayanıklı çok yıllık bitkilerden, kalın malçlı topraktan ve zamanlı damla sulamadan kurulur. Lavanta, kekik, biberiye, civanperçemi ve süs otları iyi adaylardır. İlk yıl derin sulama şarttır; bitki yerleşince bakım çok azalır.

@@ -9,7 +9,7 @@ seo_baslik: Bahçede Çıkan Mantarlar: Zararlı mı, Ne Yapılır?
 seo_aciklama: Bahçede çıkan mantarlar bitkiye zarar verir mi, yenir mi? Yağmur sonrası çimde ve malçta biten mantarların nedeni, çocuk ve hayvan güvenliği, kontrol yolları.
 ozet: Bir hafta yağmur yağdı, çimde ve yatak malçında beyaz, kahverengi şapkalar belirdi. Çoğu bitkiye zarar vermez ama yenmemelidir. Neden çıktıklarını, ne zaman müdahale gerektiğini ve çocuk ile evcil hayvan güvenliği için yapılacakları anlattık.
 etiketler: mantar, yağmur, çim, malç, güvenlik, çocuk, evcil hayvan
-gorsel: bekliyor
+gorsel: p37-bahce-mantar
 gorsel_alt: Yağmur sonrası ıslak çimde yan yana biten küçük kahverengi şapkalı mantarlar
 urunler: raco-bahce-el-tirmigi, raco-bahce-el-kuregi
 kisaca: Bahçede çıkan mantarlar çoğunlukla çürüyen organik maddeyi parçalayan zararsız ayrıştırıcılardır ve bitki köküne zarar vermez. Yağmurlu, serin hava onları ortaya çıkarır. Asıl risk yenmesidir: Kesin tanıyamıyorsanız hiçbirini yemeyin, çocuk ve hayvanları uzak tutun. Müdahale gerekmez; toplamak ya da biçmek yeterlidir.
@@ -65,7 +65,7 @@ Mantarı tamamen yok etmek mümkün değildir ve çoğu zaman gerek de yoktur; a
 
 | Neden | Ne yapılır? |
 |---|---|
-| Çim kırpıntısı ve ölü ot birikimi | Tırmıklayın, çim altındaki keçeleşmeyi (kesinti) temizleyin |
+| Çim kırpıntısı ve ölü ot birikimi | Tırmıklayın, çim altındaki keçe tabakasını temizleyin |
 | Yoğun gölge ve nem | Dalları açıp ışık ve hava girmesini sağlayın |
 | Çok sık sulama | Sulamayı seyreltin, sabah yapın; yüzeyin kurumasına izin verin |
 | Eski malç | Çürümüş katmanı alın, yerine taze ve ince bir kat serin |

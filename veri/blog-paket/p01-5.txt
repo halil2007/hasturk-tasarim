@@ -11,7 +11,7 @@ ozet: Rulo çim birkaç saatte yeşil bir bahçe sunar, tohum ise daha ekonomik 
 etiketler: rulo çim, çim tohumu, çim ekimi, bahçe düzenleme, çim karşılaştırma
 gorsel: p1-rulo-cim
 gorsel_alt: Paletler üzerinde rulo hâlinde hazır çim
-urunler: dsv-lippa-lisuna-6-mix-cim-tohumu, cim-kapama-topragi-leonarditli-formul
+urunler: dsv-lippa-tamu-5-mix-cim-tohumu, cim-kapama-topragi-leonarditli-formul
 kisaca: Rulo çim anında yeşil görünüm sağlar, erozyonu ve yabani otu hemen önler, 2–3 haftada kullanılabilir; ancak maliyeti tohumun birkaç katıdır ve tür seçeneği sınırlıdır. Tohum ekonomiktir, alana özel karışım seçmeye izin verir, kökleri baştan yerinde gelişir; ama kapanması 6–10 hafta sürer ve ilk haftalarda yoğun sulama ister.
 @govde
 Rulo çim mi tohum mu sorusu, yeni bir bahçe kuran ya da eski çimini yenilemek isteyen herkesin karşılaştığı ilk karardır. Bir yanda birkaç saat içinde yeşile bürünen, anında bitmiş görünen bir bahçe; diğer yanda daha ekonomik, alana göre özelleştirilebilen ama sabır isteyen bir yöntem var. İki seçeneğin de güçlü ve zayıf yönleri bulunuyor ve "en iyisi" diye tek bir cevap yok. Bu yazıda maliyet, süre, alan koşulları ve bakım açısından iki yöntemi karşılaştırıyor, hangi durumda hangisinin daha mantıklı olduğunu anlatıyoruz.
@@ -63,7 +63,7 @@ Tohumla çim, hazırlanmış toprağa çim tohumu karışımının serpilmesi ve
 - **Esnek iş planı:** Toprak hazırlığını ve ekimi kendi zamanınıza göre yapabilirsiniz.
 - **Kolay onarım:** İleride seyrekleşen yerleri aynı karışımla takviye etmek kolaydır.
 
-[ürün:dsv-lippa-lisuna-6-mix-cim-tohumu]
+[ürün:dsv-lippa-tamu-5-mix-cim-tohumu]
 
 ## Tohumun dezavantajları
 
@@ -148,7 +148,7 @@ gorsel_alt: Toprak üstünde kök ve soğan zararı görülen soğan bitkileri
 urunler: solucan-gubreli-sebze-topragi, florist-mantar-onleyici-bitki-spreyi-250-ml
 kisaca: En yaygın soğan hastalıkları mildiyö, mor leke (Alternaria), beyaz çürüklük, fusarium dip çürüklüğü ve boyun çürüklüğüdür (Botrytis). Soğan sineği ve trips de önemli zararlılardır. Sağlıklı arpacık ve tohum, en az 3–4 yıllık ekim nöbeti, süzek toprak, dengeli azot ve hasattan sonra iyi kurutma en etkili önlemlerdir.
 @govde
-Soğan hastalıkları, hem tarlada büyüyen bitkiyi hem de hasattan sonra depoda saklanan soğanı etkiler. Ekim ve kasım aylarında kışlık soğan dikenler için bu konu özellikle önemlidir: Hastalıkların önemli bir kısmı topraktan, arpacıktan ya da yanlış kurutma ve saklamadan kaynaklanır. Bir sezon boyunca emek verdiğiniz soğanların depoda birkaç hafta içinde çürümesi, tarlada yaşanan kayıp kadar can sıkıcıdır. Bu yazıda soğanda en sık görülen hastalıkları, zararlıları ve önleme yollarını anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerektiğinde etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Soğan hastalıkları, hem tarlada büyüyen bitkiyi hem de hasattan sonra depoda saklanan soğanı etkiler. Ekim ve kasım aylarında kışlık soğan dikenler için bu konu özellikle önemlidir: Hastalıkların önemli bir kısmı topraktan, arpacıktan ya da yanlış kurutma ve saklamadan kaynaklanır. Bir sezon boyunca emek verdiğiniz soğanların depoda birkaç hafta içinde çürümesi, tarlada yaşanan kayıp kadar can sıkıcıdır. Bu yazıda soğanda en sık görülen hastalıkları, zararlıları ve önleme yollarını anlatıyoruz. Kimyasal mücadele gerekirse ilaç seçimini ve dozunu bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne bırakın; ruhsatlı ürünün etiket talimatının dışına çıkmayın.
 
 ## Soğanı neden hastalıklar sever?
 
@@ -380,7 +380,7 @@ ozet: Çıplak köklü fidanlar daha ekonomik, daha geniş çeşit seçenekli ve
 etiketler: fidan dikimi, çıplak köklü fidan, meyve fidanı, sonbahar dikimi, kök budama
 gorsel: p1-ciplak-kok
 gorsel_alt: Fidanlıkta sıra hâlinde genç ağaç fidanları
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Çıplak köklü fidan dikimi, fidan yaprak döktükten sonra ve toprak donmadan, kasım-mart arasında yapılır. Kökler dikime kadar nemli tutulur, dikimden önce 2–6 saat suda bekletilir. Kırık ve kurumuş kök uçları kesilir, kökler çukurda bir tümseğin üzerine yayılır, aşı noktası toprak üstünde kalır ve bol can suyu verilir.
 @govde
 Çıplak köklü fidan dikimi, meyve bahçesi kuranların ve fidanlıklardan toplu alım yapanların en sık kullandığı yöntemdir. Bu fidanlar tarlada yetiştirilir, sonbaharda yaprak döktükten sonra sökülür ve kökleri topraksız olarak satılır. Saksılı (tüplü) fidanlara göre daha ekonomiktir, taşınması kolaydır ve fidanlıklarda çok daha geniş çeşit seçeneği sunar. Ancak bu fidanların kökleri korunmasız olduğu için birkaç saat güneşte ya da rüzgârda kalmaları bile kurumalarına yol açabilir. Bu yazıda çıplak köklü fidanların seçiminden dikimine ve ilk yıl bakımına kadar her adımı anlatıyoruz.
@@ -444,8 +444,6 @@ Dikimden hemen önce kökleri kontrol edin:
 - Saçak kökleri gereksiz yere kesmeyin; su ve besini bu kökler alır.
 
 Kesimleri temiz ve keskin bir budama makasıyla yapın. Ezik kesikler çürümeye daha açıktır.
-
-[ürün:budama-makasi]
 
 ## Çıplak köklü fidan dikimi adım adım
 
@@ -863,7 +861,7 @@ ozet: Balkon bitkileri kışın bahçedekilerden daha fazla risk altındadır, �
 etiketler: balkon bahçesi, kış hazırlığı, saksı bitkileri, balkon çiçekleri, dondan koruma
 gorsel: p1-balkon-kis
 gorsel_alt: Balkon çiçekliğinde açmış beyaz ve pembe şebboylar
-urunler: genel-saksi-topragi-ozel-karisim, venus-askili-balkon-saksisi-3-1-litre
+urunler: genel-saksi-topragi-ozel-karisim, serinova-tombik-askili-balkon-saksi
 kisaca: Balkon bahçesi kışa hazırlık; dona hassas bitkileri (sardunya, begonvil, limon, sukulentler) içeri almak, dayanıklı bitkilerin saksılarını duvar dibine toplayıp sarmak, boşalan saksılara kışlık çiçek ve sebze dikmek, saksı toprağını yenilemek ve kış sulamasını azaltmak adımlarından oluşur. Saksı tabaklarında kışın su bırakılmaz.
 @govde
 Balkon bahçesi kışa hazırlık, şehirde yaşayan bitki severlerin her sonbahar yapması gereken bir iştir. Balkon, bahçeden farklı olarak hem daha korunaklı hem de daha risklidir. Bina duvarı ısı yayar ve rüzgârı keser, ama saksıdaki toprak bahçe toprağına göre çok daha hızlı donar ve kurur. Yüksek katlardaki balkonlar sert rüzgâra açıktır; kuzey cepheleri kış boyunca neredeyse hiç güneş almaz. Bu yazıda balkonunuzdaki bitkileri kışa hazırlamak için yapmanız gerekenleri adım adım anlatıyoruz.
@@ -920,7 +918,7 @@ Yaz çiçeklerinin bittiği saksıları kışa boş bırakmak zorunda değilsini
 
 Askılı balkon saksıları, korkuluklarda yer kaplamadan kış çiçekleri ve yeşillikler için fazladan alan sağlar.
 
-[ürün:venus-askili-balkon-saksisi-3-1-litre]
+[ürün:serinova-tombik-askili-balkon-saksi]
 
 ## Adım 5: Saksı toprağını yenilemek
 

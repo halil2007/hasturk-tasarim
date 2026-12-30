@@ -9,7 +9,7 @@ seo_baslik: Hügelkultur Nedir? Odun Dolgulu Yatak Nasıl Kurulur?
 seo_aciklama: Hügelkultur nedir? Çürüyen odun ve dalların üzerine kurulan höyük yatağın nasıl çalıştığı, azot kaybı ve çökme sorunları, kurulum adımları ve uygun bitkiler.
 ozet: Hügelkultur, kütük ve dalların toprak altına gömülüp üzerine yatak kurulduğu bir yöntemdir. Odunun nem tuttuğunu ve yavaş yavaş beslediğini, azot kaybı ve çökme gibi sorunları, adım adım kurulumu ve hangi bitkilerin uyduğunu anlattık.
 etiketler: hügelkultur, odun dolgulu yatak, höyük yatak, kompost yatak, kütük yatak, organik yatak
-gorsel: bekliyor
+gorsel: p32-hugelkultur
 gorsel_alt: Bahçede kütük ve dalların üzerine toprak yığılarak kurulmuş yuvarlak höyük sebze yatağı
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, moduler-yukseltilmis-bahce-yatagi-545-litre
 kisaca: Hügelkultur (Almanca "höyük kültürü"), toprağa serilen kütük ve dalların üstüne yığılan toprak ve kompostla yapılan yükseltilmiş yatak yöntemidir. Çürüyen odun nem tutar ve yıllar içinde yavaşça besin verir. Azotu geçici olarak bağlaması ve zamanla çökmesi sorunlarını azaltmak için ince odun, kompost ve ilk yıl baklagil kullanın.
@@ -112,7 +112,7 @@ seo_baslik: Toprak Nem Sensörü ile Akıllı Sulama: Ne Zaman Değer?
 seo_aciklama: Toprak nem sensörü ile akıllı sulama ne zaman işe yarar? Sensör türleri, eşik ayarı, saksıda ve bahçede kullanım, kalibrasyon ve zamanlayıcıya bağlama.
 ozet: Toprak nem sensörü, sulamayı saate göre değil toprağın gerçek nemine göre başlatır. Sensör türlerini, zamanlayıcıyla bağlantısını, eşik ayarını ve hangi bahçelerde işe yarayıp hangilerinde gereksiz kaldığını anlatıyoruz.
 etiketler: toprak nem sensörü, akıllı sulama, otomatik sulama, sulama zamanlayıcı, kapasitif sensör, su tasarrufu
-gorsel: bekliyor
+gorsel: p32-nem-sensoru
 gorsel_alt: Sebze yatağı toprağına saplanmış ince toprak nem sensörü probu ve bağlı sulama vanası
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, hg-bol-verimli-sebze-topragi
 kisaca: Toprak nem sensörü ile akıllı sulama, zamanlayıcı çalışmadan önce kök bölgesinin nemini ölçer ve toprak yeterince nemliyse sulamayı atlar. Düzenli bakım yapamayan, çok vanalı ya da kurak iklimde yaşayanlar için işe yarar; küçük bir balkonda elle yoklamak çoğu zaman yeterlidir. Eşik ayarı ve kalibrasyon şarttır.
@@ -216,7 +216,7 @@ seo_baslik: Asma (Üzüm) Fidanı Dikimi: Çukur, Destek, İlk Budama
 seo_aciklama: Asma fidanı dikimi: çukur ölçüsü, sıra ve bitki aralığı, destek direği ve tel, dikimde iki göze budama, sulama ve ilk yıl bakımı adım adım.
 ozet: Asma fidanı dikimi, çukur ve destek hazırlığıyla başlar; fidan iki göze kısaltılır, tek sürgün bırakılıp desteğe bağlanır. Aralık ve çukur ölçüsünü, tel sistemini, ilk yıl sulama ve budama kurallarını anlattık.
 etiketler: asma dikimi, üzüm fidanı, asma çukuru, asma desteği, asma budaması, bağ kurmak
-gorsel: bekliyor
+gorsel: p32-asma-fidan
 gorsel_alt: Toprağa dikilmiş genç asma fidanı, yanında çakılı destek kazığı ve gerilmiş tel
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, budama-makasi
 kisaca: Asma fidanı dikimi için 40–50 cm derinliğinde çukur açın, fidanı hafifçe kökleri açılacak biçimde yerleştirin, dikimden sonra iki göze kadar budayıp bol su verin. Sıra içinde yaklaşık 2–2,5 m aralık bırakın, yanına destek direği ve tel çekin. İlk yıl en güçlü tek sürgünü desteğe bağlayıp diğerlerini alın.

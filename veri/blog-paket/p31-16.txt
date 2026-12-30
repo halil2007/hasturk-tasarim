@@ -9,7 +9,7 @@ seo_baslik: Çok Yıllık Çiçekler: Seçim, Dikim ve Bölme Rehberi
 seo_aciklama: Çok yıllık çiçekler nasıl seçilir ve dikilir? Güneş ve toprak ihtiyacı, çiçek mevsimi planı, dikim zamanı, bölme aralığı ve bakımıyla yıllarca açan yatak.
 ozet: Çok yıllık çiçekler her yıl yeniden dikmeden, yıllarca açan bitkilerdir. Yer ve toprağa göre seçimi, çiçek mevsimi planını, dikim zamanını, ilk yıl bakımını ve birkaç yılda bir bölmeyi anlattık.
 etiketler: çok yıllık çiçekler, kalıcı bitkiler, çiçek yatağı, bölme, ekinezya, adaçayı, süsen, bahçe planı
-gorsel: bekliyor
+gorsel: p31-cok-yillik-cicekler
 gorsel_alt: Ekinezya, adaçayı ve lavantadan oluşan bahar sonu çiçek yatağı
 urunler: hg-cicek-topragi, bahce-yatagi-ciceklik-140x35x30cm-140-litre, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Çok yıllık çiçekler her yıl yeniden dikilmeden sürüp açan bitkilerdir: ekinezya, adaçayı, lavanta, süsen, kediotu ve sedum gibi. Doğru yer (ışık ve toprak) seçilir, sonbahar ya da ilkbaharda dikilir, ilk yıl düzenli sulanır; üç beş yılda bir kalabalıklaşınca bölünerek yenilenir.
@@ -29,9 +29,9 @@ Tek yıllık çiçekler (kadife çiçeği, zinnia, petunya gibi) bir sezonda do�
 | Koşul | Uygun çok yıllıklar |
 |---|---|
 | Tam güneş, süzek toprak | Lavanta, adaçayı, kediotu, ekinezya, sedum, kekik |
-| Tam güneş, ağır ve nemli toprak | Süsen, kardelen çiçeği, bazı saz türleri |
+| Tam güneş, ağır ve nemli toprak | Süsen (Sibirya süseni), su nanesi, bazı saz türleri |
 | Yarı gölge | Hosta, çuha çiçeği, eğrelti otları, yüksükotu |
-| Gölge | Hosta, eğrelti otları, çiğdem ve bazı yer örtücüler |
+| Gölge | Hosta, eğrelti otları, kardelen ve bazı yer örtücüler |
 | Kurak ve fakir toprak | Sedum, lavanta, biberiye, kekik, süs otları |
 
 Bölge farkını unutmayın: İç Anadolu ve yüksek rakım gibi sert kışlı yerlerde seçtiğiniz bitkinin kışa dayanıklılığını yerel fidanlıktan sorun. Ilık kıyılarda ise yaz kuraklığına dayanıklı türler öne çıkar. Toprağı iyileştirmek için [kendi toprak karışımınızı oluşturma](/kendi-toprak-karisimini-olusturma) yazısı oranları gösterir; ağır toprak için [killi toprak nasıl iyileştirilir](/killi-toprak-nasil-iyilestirilir) yazısına bakın.

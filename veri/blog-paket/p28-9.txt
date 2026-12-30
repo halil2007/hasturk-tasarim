@@ -9,7 +9,7 @@ seo_baslik: Ceviz Gübreleme: Ağaç Ne Zaman ve Neyle Beslenir?
 seo_aciklama: Ceviz gübreleme zamanı ve yöntemi: azotu bölme, temmuz yaprak analizi, çinko eksikliği belirtisi, taç izdüşümüne uygulama ve genç ağaçla yetişkin ağaç farkı.
 ozet: Ceviz ağacı azota ve çinkoya duyarlıdır; gübre ihtiyacı en güvenilir şekilde temmuzda alınan yaprak analiziyle ve toprak analiziyle belirlenir. Azotun mart–haziran arasında bölünerek verilmesini, çinko eksikliği belirtisini ve genç ağaçla yetişkin ağaç farkını anlattık.
 etiketler: ceviz gübreleme, ceviz ağacı, azot, çinko, yaprak analizi, taç izdüşümü, meyve bahçesi
-gorsel: bekliyor
+gorsel: p28-ceviz-gubreleme
 gorsel_alt: Ceviz ağacı altında taç izdüşümü hattında toprağa serpilmiş organik gübre ve yanında yaprak örneği torbası
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, kati-solucan-gubresi-20-kg
 kisaca: Ceviz gübreleme, yaprak ve toprak analizine göre planlanır: En güvenilir yaprak örneği temmuzda alınır. Azotun büyük kısmı mart ile haziran arasında, bölünerek ve taç izdüşümüne verilir; sonbahar ve kışta verilmez. Çinko eksikliği yaprakta erken sezonda görülür ve çoğunlukla kumlu topraklarda ortaya çıkar.
@@ -97,7 +97,7 @@ seo_baslik: Topraksız Çilek Üretimi: Oluk ve Torba Sistemi
 seo_aciklama: Topraksız çilek üretimi nasıl kurulur? Yükseltilmiş oluk ve torba sistemleri, kokopit-torf-perlit ortamı, damla besleme ve gün nötr çeşit seçimi.
 ozet: Topraksız çilek üretimi, çilek fidelerini toprak yerine torba ya da oluk içindeki kokopit, torf ve perlit karışımında, damla sulamayla yetiştirir. Oluk ve torba sistemlerinin farkını, ortam seçimini, sık besleme gereğini, gün nötr çeşitleri ve sistemin maliyet ile zahmet dengesini anlattık.
 etiketler: topraksız çilek, çilek oluk sistemi, torba kültürü, kokopit, gün nötr çilek, yükseltilmiş çilek, damla sulama
-gorsel: bekliyor
+gorsel: p28-topraksiz-cilek
 gorsel_alt: Yükseltilmiş beyaz olukta sıra sıra dizilmiş çilek bitkileri, sarkan kırmızı meyveler ve damla sulama hattı
 urunler: albion-cilek-fidesi-6-adet, hg-cilek-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Topraksız çilek üretimi, çileği torba ya da yükseltilmiş oluk içindeki kokopit, torf ve perlit ortamında damla sulamayla yetiştirmektir. Kök hacmi sınırlı olduğu için düzenli ve sık besleme gerekir; yükseltilmiş sistemler hasadı ve hijyeni kolaylaştırır. Gün nötr çeşitler (örneğin Albion) uzun süre meyve verir. Su kültürü sistemlerinde verim düşük kalır.
@@ -190,7 +190,7 @@ seo_baslik: Kara Asker Sineği Larvası ile Kompost Nasıl Yapılır?
 seo_aciklama: Kara asker sineği larvası ile kompost nasıl yapılır? Larva kutusu, uygun ve uygunsuz atıklar, sıcaklık sınırı, kaçış önlemi ve frass kullanımı.
 ozet: Kara asker sineği larvaları nemli mutfak ve bahçe artıklarını birkaç haftada işleyip bitkiye uygun bir kalıntıya (frass) çevirir. Larva kutusunu, hangi atıkların uygun olduğunu, sıcaklık sınırını, kaçış ve koku önlemini, frass kullanımını ve sınırları anlattık.
 etiketler: kara asker sineği, larva kompostu, frass, mutfak atığı, kompost kutusu, sıfır atık, solucan kompostu
-gorsel: bekliyor
+gorsel: p28-kara-asker
 gorsel_alt: Kapaklı plastik kutuda mutfak artıklarını yiyen krem renkli kara asker sineği larvaları ve yanında elek
 urunler: hasturk-kati-solucan-gubresi, hg-fide-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Kara asker sineği larvası ile kompost, larvaların nemli mutfak artığını birkaç haftada yiyip bitkiye uygun kalıntıya (frass) dönüştürmesidir. Kapaklı, süzmeli bir kutu gerekir; larvalar çok iyi tırmandığı için kapak şarttır. Sıcaklık yaklaşık 13 °C altına düşerse larvalar ölür. Et, yağ ve çok sert atıklar önceden ezilmeli ya da kutuya girmemelidir.
@@ -284,7 +284,7 @@ seo_baslik: Mikro Yeşillik Satmak: Küçük Ölçekli Üretim Rehberi
 seo_aciklama: Mikro yeşillik satmak için ne gerekir? Yerel restoran pazarı, gıda güvenliği, tohum ve ortam hijyeni, kayıt ve belgeler, küçük üretim planı.
 ozet: Mikro yeşillik satmak, hızlı döngüsü ve küçük alanı nedeniyle cazip görünür; ama bir gıda ürünüdür ve gıda güvenliği kurallarına bağlıdır. Pazar yapısını, tohum ve ortam hijyenini, kaydı, ambalaj ve soğuk zinciri ve evde üretimden satışa geçişte gereken izin sorularını anlattık.
 etiketler: mikro yeşillik, küçük ölçekli üretim, gıda güvenliği, restoran pazarı, ev girişimciliği, hijyen
-gorsel: bekliyor
+gorsel: p28-mikro-yesillik
 gorsel_alt: Kesilmeye hazır tepsilerde bezelye ve turp mikro yeşillikleri ve yanında temiz makas ve kapaklı kutu
 urunler: hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti
 kisaca: Mikro yeşillik satmak, küçük alanda hızlı hasat veren ama gıda güvenliği kuralları olan bir iştir. Pazar çoğunlukla yakın restoran ve kafelerdir; üretim temiz tohum, ortam, su ve soğuk zincirle yapılmalıdır. Satıştan önce yerel tarım müdürlüğünden kayıt ve izin şartlarını öğrenin.
@@ -299,7 +299,7 @@ Bu pazar yapısı bir sınırdır da: Birkaç müşteriyi kaybetmek, geliri cidd
 
 ## Gıda güvenliği: sprout değil, microgreen
 
-Mikro yeşillik, filizden (sprout) farklıdır: Filizde tohum ve filiz tamamen suda büyür ve yenir; mikro yeşillikte ise tohum ortamda ya da tepside büyür ve yalnızca üst kısım kesilip tüketilir. Tennessee Üniversitesi'nin yayını, filizlerin mikro yeşilliklerden daha yüksek gıda güvenliği riski taşıdığını, çünkü tohumların tamamen suya batırılmış olduğunu belirtiyor ([Tennessee Üniversitesi mikro yeşillik ve filiz düzenlemeleri yayını](https://utia.tennessee.edu/publications/wp-content/uploads/sites/269/2024/11/W1261.pdf)). Bu ayrım önemli: Kavanozda filiz yetiştirme konusundaki riskleri [kavanozda filiz yetiştirme](/kavanozda-filiz-yetistirme-mercimek-mung-yonca) yazısında anlattık; mikro yeşillik daha düşük riskli ama risksiz değildir.
+Mikro yeşillik, filizden (sprout) farklıdır: Filizde tohum ve filiz tamamen suda büyür ve yenir; mikro yeşillikte ise tohum ortamda ya da tepside büyür ve yalnızca üst kısım kesilip tüketilir. Tennessee Üniversitesi'nin yayını, filizlerin mikro yeşilliklerden daha yüksek gıda güvenliği riski taşıdığını, çünkü tohumların tamamen suya batırılmış olduğunu belirtiyor ([Tennessee Üniversitesi mikro yeşillik ve filiz düzenlemeleri yayını](https://utia.tennessee.edu/publications/wp-content/uploads/sites/269/2024/11/W1261.pdf)). Bu ayrım önemli: Çiğ filizin risklerini [kavanozda filiz güvenliği](/kavanozda-filiz-yetistirme-mercimek-mung-yonca) yazısında anlattık; mikro yeşillik daha düşük riskli ama risksiz değildir.
 
 Penn State Üniversitesi'nin yayını da mikro yeşillik üretiminde gıda güvenliğinin sağlanmasına odaklanıyor ([Penn State mikro yeşillik güvenliği yayını](https://extension.psu.edu/ensuring-food-safety-in-microgreens-production)). Kuzey Karolina'nın üretici güvenliği bilgi notu, yazılı temizlik prosedürleri ve alet ile gıda ile temas eden yüzeylerin temizliğini öneriyor. Yani küçük üretici de olsanız, hijyen bir kural değil bir üretim süreci olmalı.
 
@@ -363,7 +363,7 @@ seo_baslik: Kuşkonmaz Tohumdan Nasıl Yetiştirilir? Adım Adım
 seo_aciklama: Kuşkonmaz tohumdan nasıl yetiştirilir? Tohumu ıslatma, ilkbahar başında fide ekimi, hafif kumlu toprak, dikim, ilk yıl bakımı ve ikinci üçüncü yıl hasat.
 ozet: Kuşkonmaz tohumdan yetişir, ama çok yıllıktır ve hasat için sabır ister. Tohumu 12–24 saat ıslatıp ilkbahar başında fide olarak ekmeyi, hafif kumlu organik madde zengin toprağı, ilk yıl köklenmeyi ve ikinci üçüncü yıl hasat başlangıcını anlattık.
 etiketler: kuşkonmaz, tohumdan yetiştirme, çok yıllık sebze, fide ekimi, sebze yatağı, ilk hasat
-gorsel: bekliyor
+gorsel: p28-kuskonmaz-tohumdan
 gorsel_alt: Küçük saksılarda çimlenmiş ince, ipliksi kuşkonmaz fideleri ve yanında tohum paketi
 urunler: altinvadi-kuskonmaz-tohumu, hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Kuşkonmaz tohumdan yetiştirmek için tohumu ekimden önce 12–24 saat oda sıcaklığındaki suda bekletin, ilkbahar başında fide olarak ekin ve fideleri hafif, kumlu, organik madde zengin ve iyi süzen toprağa dikin. İlk yıl kök gelişimine bırakılır; en dolgun hasat bitki yerleştikten sonra, ikinci ya da üçüncü yıl başlar.
@@ -450,9 +450,9 @@ seo_baslik: İlaçlama Pompası Kontrol Listesi: Sezon Öncesi
 seo_aciklama: İlaçlama pompası kontrol listesi: sezon öncesi sızıntı, hortum, tetik, meme, filtre ve conta kontrolü, suyla deneme püskürtmesi ve güvenli saklama.
 ozet: İlaçlama pompasını sezona başlamadan kontrol etmek, tarlada yarı yolda kalmayı ve eşitsiz püskürtmeyi önler. Görsel muayene, yıkama, meme ve filtre temizliği, sızıntı ve conta kontrolü, suyla deneme, kalibrasyon ve güvenli saklama adımlarını liste hâlinde anlattık.
 etiketler: ilaçlama pompası, sırt pulverizatörü, meme, conta, kalibrasyon, sezon öncesi bakım, ekipman
-gorsel: bekliyor
+gorsel: p28-ilaclama-pompasi
 gorsel_alt: Masa üzerinde sökülmüş sırt ilaçlama pompası, yedek conta, meme ve temiz hortum parçaları
-urunler: uzman-20-lt-manuel-ilaclama-pompasi-k-105, uzman-2-lt-basincli-el-puskurtucu, delta-16-lt-manuel-ilaclama-pompasi-k-203
+urunler: uzman-20-lt-manuel-ilaclama-pompasi-k-105, uzman-2-lt-basincli-el-puskurtucu, uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca
 kisaca: İlaçlama pompası kontrol listesi sezon başlamadan şu sırayla yapılır: görsel muayene, temiz suyla yıkama, meme ve filtre temizliği, sızıntı ve conta kontrolü, saf suyla deneme püskürtmesi ve püskürtme düzeninin kontrolü. Bu iş ilaçsız, yalnızca suyla yapılır; ilaç türü ve dozu için etiket ve ziraat mühendisi esastır.
 @govde
 İlaçlama zamanı geldiğinde çalışmayan bir pompa en kötü sürprizdir. Fıskiye tıkanmış, hortum sızıntı yapıyor, conta kurumuş. Bu sorunların tamamı, sezon başlamadan bir akşam yapılacak bir kontrolle yakalanır. İlaçlama pompası kontrol listesi, bahçıvanın ve çiftçinin sezon öncesi yapması gereken en ucuz yatırımdır; bu ilaçlama pompası kontrol listesi bir akşamda tamamlanır. Aşağıda adım adım bir liste veriyoruz; hepsi yalnızca suyla yapılır, ilaç kullanılmaz.

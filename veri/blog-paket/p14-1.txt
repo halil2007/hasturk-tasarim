@@ -141,7 +141,7 @@ ozet: Meyve ağaçlarının gövde ve dallarını kaplayan yeşil yosunlar ve gr
 etiketler: yosun, liken, ağaç bakımı, meyve ağaçları, ağaç gövdesi
 gorsel: p14-govde-yosun
 gorsel_alt: Ağaç gövdesini kaplayan yoğun yeşil yosun tabakası
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Ağaç gövdesinde yosun ve liken, ağaçtan besin almayan, yalnız kabuğu tutunma yeri olarak kullanan canlılardır; çoğu zaman ağaca zarar vermez. Nemli, gölgeli ve havası temiz yerlerde çoğalırlar. Ancak likenlerin aniden yoğunlaştığı, tacı seyrelmiş yaşlı ağaçlarda asıl sorun, ağacın zayıflamasıdır ve bunun nedeni araştırılmalıdır.
 @govde
 Ağaç gövdesinde yosun görmek, özellikle nemli bölgelerde yaşayan bahçe sahiplerinin sıkça karşılaştığı bir durumdur. Kış aylarında yapraklar döküldüğünde, meyve ağaçlarının gövde ve dalları yeşil bir yosun tabakası ya da gri, yeşil, sarı renkli yassı lekelerle kaplı görünür. Pek çok kişi bunların ağacı hasta ettiğini düşünerek kabuğu kazımaya başlar. Oysa bu canlıların büyük çoğunluğu ağaca zarar vermez. Bu yazıda ağaç gövdesindeki yosun ve likenlerin ne olduğunu, neden oluştuğunu, ne zaman bir sorunun işareti olabileceğini ve ne yapılması gerektiğini anlatıyoruz.
@@ -195,7 +195,7 @@ Temizlik yapmak isterseniz şu kurallara dikkat edin:
 1. **Kabuğa zarar vermeyin.** Tel fırça, bıçak ya da sert kazıyıcılar kabuğu yaralar ve hastalıklara kapı açar. Bu, yosundan çok daha büyük bir zarardır.
 2. **Yumuşak fırça kullanın.** Kalın yosun tabakalarını, yağmurdan sonra nemli olduklarında yumuşak bir fırçayla hafifçe alabilirsiniz.
 3. **Genç ağaçlara dokunmayın.** İnce kabuklu genç ağaçların kabuğu çok hassastır.
-4. **Kimyasal kullanmadan önce danışın.** Yosun ve likenlere karşı kimyasal bir uygulama düşünüyorsanız, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+4. **Kimyasal kullanmadan önce danışın.** Yosun ve liken çoğu zaman ağaca zarar vermediği için kimyasal uygulama genellikle gerekmez; yine de düşünüyorsanız önce il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 Kış aylarında meyve ağaçlarının gövdesine uygulanan kireç badanası, kabuğu güneş yanığından korurken yüzeydeki bazı canlıları da azaltabilir. Ayrıntılar için [ağaç gövdesine kireç badanası](/agac-govdesine-kirec-badanasi) yazımıza bakabilirsiniz.
 
@@ -209,7 +209,7 @@ Ağaç gövdesinde yosun ve likenlerin aşırı yoğunlaşmasını azaltmanın e
 - **Besleme:** İlkbaharda ağacın taç izdüşümüne organik madde vermek, ağacın gelişimini destekler.
 - **Malç:** Kurak dönemlerde toprağın nemini korur.
 
-[ürün:budama-makasi,hasturk-kati-solucan-gubresi]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Çimde ve toprakta yosun
 
@@ -246,7 +246,7 @@ ozet: Bir meyve ağacının ömrü boyunca vereceği verim, büyük ölçüde fi
 etiketler: fidan, fidan seçimi, meyve fidanı, aşılı fidan, fidanlık
 gorsel: p14-fidan-secimi
 gorsel_alt: Bir fidanlıkta sıra halinde yetiştirilen genç ağaç fidanları
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Doğru fidan seçimi için önce bölgenize ve bahçenizin büyüklüğüne uygun çeşit ve anaç belirlenir. Sağlıklı bir fidanın kökleri bol saçak köklü ve nemli, gövdesi düz ve yarasız, aşı yeri iyi kaynamış, tomurcukları canlı olmalıdır. Güvenilir ve kayıtlı fidanlıklardan sertifikalı fidan almak, yıllarca sürecek hayal kırıklıklarını önler.
 @govde
 Fidan seçimi, bir meyve bahçesi kurarken ya da bahçeye tek bir ağaç dikerken verilen en önemli karardır. Bir fidanı yalnız bir mevsim değil, belki otuz kırk yıl boyunca bahçenizde göreceksiniz. Yanlış çeşit, bölgeye uymayan bir anaç ya da hastalıklı bir fidan, yıllarca emek verdikten sonra hayal kırıklığıyla sonuçlanabilir. Doğru seçilmiş sağlıklı bir fidan ise hızla tutar, erken meyveye yatar ve uzun yıllar verimli kalır. Bu yazıda fidan alırken nelere dikkat etmeniz gerektiğini, sağlıklı fidanı nasıl tanıyacağınızı ve satıcıya sormanız gereken soruları anlatıyoruz.
@@ -340,7 +340,7 @@ Pek çok kişi en büyük ve en kalın fidanı seçmek ister. Oysa çok büyük 
 
 Fidanı aldığınız gün dikemiyorsanız, çıplak köklü fidanların köklerini nemli bir çuval ya da toprakla örterek kurumaktan koruyun. Fidanları rüzgâr ve güneşte bırakmayın. Dikimden önce çukuru hazırlamak için [fidan çukuru nasıl hazırlanır](/fidan-cukuru-nasil-hazirlanir) yazımıza göz atabilirsiniz. Dikimden sonra fidanın tacını dengelemek için hafif bir budama ve bol can suyu gerekir.
 
-[ürün:hasturk-kati-solucan-gubresi,budama-makasi]
+[ürün:hasturk-kati-solucan-gubresi]
 
 Fidan seçimi, birkaç dakikalık dikkatle yıllarca sürecek bir yatırımın temelini atar. Doğru çeşit, uygun anaç ve sağlıklı bir fidanla başladığınızda, bahçeniz size uzun yıllar bol meyveyle karşılık verir.
 @sss
@@ -377,7 +377,7 @@ ozet: Kaktüs, sukulent ve bonsai karışımlarında sıkça adı geçen pomza t
 etiketler: pomza, saksı toprağı, drenaj, kaktüs toprağı, bonsai
 gorsel: p14-pomza
 gorsel_alt: Gözenekli yapısı belirgin gri pomza taşı parçaları
-urunler: kaktus-ve-sukulent-topragi, tarim-perliti, hg-kil-bilyesi, hg-bonsai-saksi-topragi
+urunler: hg-premium-elenmis-beyaz-pomza-4-8-mm, hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm, kaktus-ve-sukulent-topragi, tarim-perliti, hg-kil-bilyesi, hg-bonsai-saksi-topragi, hg-premium-elenmis-beyaz-pomza-4-8-mm-35-lt
 kisaca: Pomza taşı, volkanik lavın hızla soğuyup içindeki gazların kaçmasıyla oluşan, hafif ve çok gözenekli bir kayaçtır. Saksı karışımlarında süzülmeyi ve havalanmayı artırır, ayrışmaz ve yapısını uzun yıllar korur. Kaktüs, sukulent ve bonsai karışımlarında, köklerin hava almasını isteyen bitkilerde özellikle faydalıdır.
 @govde
 Pomza taşı, son yıllarda kaktüs, sukulent ve bonsai meraklıları arasında giderek daha çok bilinen bir saksı malzemesidir. Ülkemiz, volkanik geçmişi sayesinde pomza açısından zengin bir ülkedir; özellikle Kapadokya ve çevresi, pomza yataklarıyla bilinir. Bu hafif, gözenekli taş, inşaat sektöründen tekstile kadar pek çok alanda kullanılır. Bahçecilikte ise saksı toprağının süzülmesini ve havalanmasını artırmak için tercih edilir. Bu yazıda pomza taşının ne olduğunu, saksı karışımlarında ne işe yaradığını, perlit ve kil bilyesi gibi malzemelerden farkını ve doğru kullanımını anlatıyoruz.
@@ -418,7 +418,7 @@ Pomza, toprağın pH değerini belirgin şekilde değiştirmez ve kendi başına
 - **Akdeniz bitkileri:** Lavanta, biberiye ve kekik gibi süzek topraklarda yetişen aromatik bitkilerin saksı karışımlarında faydalıdır.
 - **Saksı tabanı:** Pomzanın kalın tane boyları saksı karışımının içinde kullanılabilir.
 
-[ürün:kaktus-ve-sukulent-topragi,hg-bonsai-saksi-topragi]
+[ürün:hg-premium-elenmis-beyaz-pomza-4-8-mm,hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm,kaktus-ve-sukulent-topragi]
 
 ## Pomza taşı, perlit ve kil bilyesi
 
@@ -544,7 +544,7 @@ Erginler kışı bir önceki yılın patates tarlasında geçirdiği için patat
 
 ### Malç
 
-Patates sıralarının arasına kalın bir saman malçı sermek, bazı araştırmalarda patates böceği yoğunluğunu azalttığı gözlenmiştir. Malç aynı zamanda toprağın nemini korur ve yabancı otları azaltır.
+Patates sıralarının arasına kalın bir saman malçı sermek, böceklerin sıralar arasında dolaşmasını zorlaştırabilir ve yaprak böceğini yiyen faydalı canlılara saklanacak yer sağlar. Malç aynı zamanda toprağın nemini korur ve yabancı otları azaltır.
 
 ### Doğal düşmanlar
 
@@ -1055,7 +1055,7 @@ ozet: Uzun başakları ve rengârenk çiçekleriyle glayöl, yaz bahçelerinin v
 etiketler: glayöl, kılıç çiçeği, soğanlı çiçekler, kesme çiçek, yaz çiçekleri
 gorsel: p14-glayol
 gorsel_alt: Yeşil yaprakları arasında pembe-mor çiçekler açmış glayöl kümesi
-urunler: raco-cicek-ve-bitki-sogani-ekme-aleti, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Glayöl yetiştirme, ilkbaharda don tehlikesi geçtikten sonra soğanların güneşli bir yere, boylarının birkaç katı derinliğe dikilmesiyle başlar. Kademeli dikim, yaz boyunca çiçek sağlar. Uzun başaklar desteklenir, kesme çiçek için alttaki ilk çiçekler açarken kesilir. Soğuk bölgelerde soğanlar sonbaharda sökülüp kuru ve serin yerde saklanır.
 @govde
 Glayöl yetiştirme, yaz bahçesine renk ve yükseklik katmak isteyenler için harika bir seçimdir. Halk arasında kılıç çiçeği olarak da bilinen glayöl, kılıç biçimli dik yaprakları ve uzun bir başak boyunca sıralanan iri çiçekleriyle tanınır. Beyazdan kırmızıya, sarıdan mora, hatta yeşilimsi ve iki renkli tonlara kadar çok geniş bir renk yelpazesi vardır. Hem bahçede hem de vazoda uzun süre dayanan glayöl, kesme çiçek olarak da çok değerlidir. Bu yazıda glayöl yetiştirmeyi soğan seçiminden kışlatmaya kadar adım adım anlatıyoruz.
@@ -1096,9 +1096,9 @@ Kormlar dikildikten yaklaşık iki üç ay sonra çiçek açar. Bu nedenle yaz b
 4. **Aralık:** Kormlar arasında bir karış kadar mesafe bırakabilirsiniz. Kesme çiçek için sıralar halinde, bahçede görsellik için ise beş on kormluk gruplar halinde dikmek güzel bir etki yaratır.
 5. **Sulayın.** Dikimden sonra toprağı sulayın.
 
-Soğan ve korm dikimini kolaylaştıran aletler, çukurları eşit derinlikte açmanızı sağlar.
+Glayöl kormları sürekli ıslak toprakta çürüyebilir; saksıda ya da yükseltilmiş yatakta yetiştirecekseniz suyu hızlı süzen bir karışım seçin.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 Soğanlı çiçeklerin dikiminin genel ilkeleri için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza göz atabilirsiniz.
 
@@ -1154,7 +1154,7 @@ Kışı ılık geçen kıyı bölgelerinde, iyi süzülen topraklarda kormlar to
 - **Trips:** Glayölün en yaygın zararlısıdır. Yapraklarda ve çiçeklerde gümüşi lekeler, çiçeklerde renk bozulmaları ve açılamayan tomurcuklara yol açar. Trips kormlarda da kışı geçirebilir. Ayrıntılar için [trips zararlısı](/trips-zararlisi) yazımıza bakabilirsiniz.
 - **Korm çürüklükleri:** Islak topraklarda ve hasarlı kormlarda görülür. İyi süzülen toprak ve sağlıklı kormlar en iyi önlemdir.
 
-İlaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+İlaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 Glayöl yetiştirme, birkaç basit kurala uyulduğunda kolay ve keyiflidir. Kademeli dikimle yaz boyunca hem bahçenizi hem de vazolarınızı rengârenk başaklarla doldurabilirsiniz.
 @sss

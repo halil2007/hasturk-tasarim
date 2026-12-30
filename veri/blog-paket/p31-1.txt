@@ -9,7 +9,7 @@ seo_baslik: Nevruz ve Bahar: Toprak Uyanırken Bahçede İlk İşler
 seo_aciklama: Nevruz ve bahar bahçede neyi değiştirir? Ekinoksun anlamı, toprağın ısınması, son don riski ve mart sonunda yapılacak ilk bahçe işleri bölge bölge.
 ozet: Nevruz ve bahar, gece ile gündüzün eşitlendiği ekinoksla birlikte bahçede işlerin hızlandığı dönemi başlatır. Toprağın uyanışını, don riskini ve mart sonu bahçe işlerini sırayla anlattık.
 etiketler: nevruz, ilkbahar, ekinoks, mart bahçe işleri, son don, toprak ısınması, bahçe hazırlığı
-gorsel: bekliyor
+gorsel: p31-nevruz-ve-bahar
 gorsel_alt: Nevruz sabahı çiğle ıslanmış bahçe toprağında yeni çıkan yeşil filizler
 urunler: leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi, bahce-topragi-canlandirma-seti
 kisaca: Nevruz ve bahar, 20–21 Mart civarındaki ilkbahar ekinoksuyla başlar: gece ile gündüz eşitlenir, gün uzar, toprak ısınmaya başlar. Bahçede bu hafta toprak hazırlanır, soğuğa dayanıklı sebzeler ekilir; hassas fideler ise son don geçene kadar bekler.
@@ -27,7 +27,7 @@ Aynı tarihte kıyıda ile iç bölgede bahçeye girmek aynı anlama gelmez. Aş
 
 | Bölge | Mart sonunda durum | Bahçede ne yapılır? |
 |---|---|---|
-| Akdeniz ve Ege kıyıları | Don riski genellikle geride kalmıştır | Yazlık sebze fideleri için hazırlık, domates ve biber tohumu |
+| Akdeniz ve Ege kıyıları | Don riski genellikle geride kalmıştır | Yazlık sebze fidelerinin sertleştirilmesi ve korumalı dikimi |
 | Marmara ve Karadeniz kıyıları | Ara ara don, sık yağış | Toprak tavına gelince soğuğa dayanıklı sebzeler |
 | İç Anadolu ve Göller | Gece donları sürebilir | Toprak hazırlığı, bezelye ve ıspanak; hassas fideler beklemede |
 | Doğu ve yüksek rakım | Toprak yeni çözülür | Alet bakımı, bahçe temizliği, yatak planı |
@@ -120,7 +120,7 @@ seo_baslik: Bahçe Yolu Bitkileri: Taş Arası Yer Örtücü Seçimi
 seo_aciklama: Bahçe yolu bitkileri hangileridir? Taş aralarına ekilen kekik, Korsika nanesi ve sedum gibi yer örtücüleri, ışık ihtiyacını ve dikim adımlarını anlattık.
 ozet: Bahçe yolu bitkileri, basma taşlarının arasını yeşil ve düzgün tutar. Hangi yer örtücülerin yürüyüşe dayandığını, güneş ve su ihtiyaçlarını ve taş arasına dikimi adım adım anlattık.
 etiketler: bahçe yolu, taş arası bitki, yer örtücü, kekik, basma taş, yürünebilen bitki
-gorsel: bekliyor
+gorsel: p31-bahce-yolu-bitkileri
 gorsel_alt: Bahçede düzenli basma taşların arasında yeşil yer örtücü bitkiler
 urunler: raco-bahce-el-kuregi, dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm, hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Bahçe yolu bitkileri olarak taş aralarına bodur kekik, Korsika nanesi, sedum ve yer yoncası gibi alçak, yayılan yer örtücüler ekilir. Hafif ayak trafiğine dayanırlar; güneşli ve süzek aralıklarda kekik, gölgeli ve nemli yerlerde nane ve gümüş düğme uygundur.
@@ -221,7 +221,7 @@ seo_baslik: Ön Bahçe Düzenleme: Az Bakım İsteyen Bitkiler
 seo_aciklama: Ön bahçe düzenleme nasıl yapılır? Az bakım isteyen bitki seçimi, çim alanını küçültme, malç, damla sulama ve planlama adımlarını tek rehberde topladık.
 ozet: Ön bahçe düzenleme, evin görünen yüzünü düzenlerken bakım yükünü de hesaba katmayı gerektirir. Az bakımlı bitki seçimini, çim alanını küçültmeyi, malç ve sulamayı adım adım anlattık.
 etiketler: ön bahçe, bahçe düzenleme, az bakımlı bitki, peyzaj, malç, damla sulama, çim alanı
-gorsel: bekliyor
+gorsel: p31-on-bahce-duzenleme
 gorsel_alt: Evin önünde lavanta, süs otu ve çakıl malçla düzenlenmiş sade bir bahçe
 urunler: envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre, dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm, leonardit-organik-toprak-duzenleyici
 kisaca: Ön bahçe düzenleme, az bakımlı olması için yerin ışığına ve toprağına uyan, yetişkin boyu alanı aşmayan bitkilerle yapılır. Çim alanını küçültmek, açık toprağı malçla kapatmak ve damla sulamaya geçmek bakım yükünü en çok azaltan üç adımdır.
@@ -329,7 +329,7 @@ seo_baslik: Gece Bahçesi: Bahçe Aydınlatma Bitkiler ve Kokular
 seo_aciklama: Gece bahçesi için bahçe aydınlatma bitkiler nelerdir? Akşam açılan beyaz çiçekler, koku veren türler, ışıkla birlikte yerleşim ve bakım ipuçları.
 ozet: Akşam saatlerinde parlayan beyaz çiçekler ve kokular, gece bahçesinin asıl aydınlatmasıdır. Bahçe aydınlatma bitkiler arasından hangilerinin seçileceğini, nasıl yerleştirileceğini ve nasıl bakılacağını anlattık.
 etiketler: gece bahçesi, beyaz çiçekler, akşam kokusu, bahçe aydınlatma, yasemin, hanımeli, gece sefası
-gorsel: bekliyor
+gorsel: p31-bahce-aydinlatma-bitkiler
 gorsel_alt: Alacakaranlıkta loş ışıkta parlayan beyaz çiçekli bahçe köşesi
 urunler: hg-cicek-topragi, hasturk-sivi-solucan-gubresi, hg-fidan-topragi
 kisaca: Bahçe aydınlatma bitkiler, akşam saatlerinde açılan, açık renkli ve kokulu türlerdir: yasemin, hanımeli, gece sefası, tütün çiçeği, gece şebboyu ve beyaz petunya. Loş ışıkta beyaz çiçekler öne çıkar, kokular da gece sıcak ve durgun havada daha belirgin hissedilir.
@@ -434,7 +434,7 @@ seo_baslik: Japon Bahçesi İlkeleri ve Küçük Alana Uyarlama
 seo_aciklama: Japon bahçesi nasıl kurulur? Taş, su ve bitki üçlüsü, boşluk ilkesi, yosun ve çakıl kullanımı ile küçük bahçe ve balkona uyarlama adımları.
 ozet: Japon bahçesi, taş, su ve bitkiyi sade bir düzende buluşturur. Temel ilkeleri, çakıl ve yosun kullanımını ve bu düzeni küçük bir bahçe, avlu ya da balkona uyarlamanın yollarını anlattık.
 etiketler: japon bahçesi, zen bahçesi, çakıl bahçe, küçük bahçe, yosun, taş, minimal bahçe
-gorsel: bekliyor
+gorsel: p31-japon-bahcesi
 gorsel_alt: Tırmıklanmış çakıl, yosunlu taşlar ve kısa boylu bir çalıyla sade bahçe köşesi
 urunler: dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm, hg-bonsai-saksi-topragi, hg-kil-bilyesi
 kisaca: Japon bahçesi, taş, su ve bitkiyi sade ve dengeli bir düzende bir araya getiren bahçe tarzıdır. Küçük alanda bir kaya grubu, tırmıklanmış çakıl, bir su kabı ve birkaç yaprağını yıl boyu koruyan bitkiyle kurulabilir; sadelik ve boş bırakılan alan temel ilkedir.
@@ -536,7 +536,7 @@ seo_baslik: Akdeniz Bahçesi Tasarımı: Zeytin, Lavanta, Çakıl
 seo_aciklama: Akdeniz bahçesi tasarımı nasıl yapılır? Zeytin, lavanta ve biberiye gibi kurağa dayanıklı bitkiler, çakıl ve taş kullanımı ile sulama ve toprak hazırlığı.
 ozet: Akdeniz bahçesi tasarımı güneşi seven, az su isteyen bitkileri çakıl ve taşla bir araya getirir. Bitki seçimini, toprak ve drenaj hazırlığını, çakıl malçı ve ilk yıl sulamasını anlattık.
 etiketler: akdeniz bahçesi, kurağa dayanıklı bahçe, zeytin, lavanta, çakıl bahçe, biberiye, güneşli bahçe
-gorsel: bekliyor
+gorsel: p31-akdeniz-bahcesi-tasarimi
 gorsel_alt: Güneşli bahçede çakıl zemin üzerinde lavanta, zeytin ağacı ve taş duvar
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hg-kil-bilyesi, hg-fidan-topragi
 kisaca: Akdeniz bahçesi tasarımı güneşli, süzek ve düşük su gerektiren bir düzene dayanır: zeytin, lavanta, biberiye, kekik gibi bitkiler çakıl malçla ve taş detaylarla birleştirilir. Başarının sırrı bitkiyi kurutmak değil, toprağın suyu bekletmemesidir.

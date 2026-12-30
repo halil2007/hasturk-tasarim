@@ -11,7 +11,7 @@ ozet: Domates, ıspanak, pazı ve kasımpatı yapraklarında beliren beyaz, kıv
 etiketler: yaprak galeri sineği, yaprak zararlıları, domates zararlıları, sera zararlıları, doğal mücadele
 gorsel: p11-galeri-sinegi
 gorsel_alt: Yaprak üzerinde galeri sineği larvasının açtığı kıvrımlı tüneller
-urunler: tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, kati-solucan-gubresi-20-kg
+urunler: guno-mac-2-lt-basincli-sprey-pompa-gnm-p01, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, kati-solucan-gubresi-20-kg
 kisaca: Yaprak galeri sineği, larvaları yaprağın iki yüzeyi arasında tünel açan küçük bir sinektir. Yapraklarda beyaz, kıvrımlı çizgiler ve iğne deliği gibi noktalar görülür. Bulaşık yaprakları erken toplamak, sarı yapışkan tuzaklar, sera girişlerine tül, faydalı böcekleri korumak ve güçlü bitki yetiştirmek en etkili önlemlerdir.
 @govde
 Yaprak galeri sineği, bahçede ve serada yaprakları adeta bir harita gibi çizen küçük ama inatçı bir zararlıdır. Domates, ıspanak, pazı, fasulye, kavun, krizantem ve gerbera gibi pek çok bitkinin yapraklarında beliren beyaz, kıvrımlı çizgiler, bu sineğin larvalarının yaprak dokusunun içinde açtığı tünellerdir. Hafif bulaşmalar bitkiye büyük zarar vermez, ancak yoğun salgınlarda yapraklar kurur, bitki zayıflar ve verim düşer. Özellikle seralarda kış aylarında da etkinliğini sürdürebilen bu zararlı, aralık ayında örtü altında yetiştirilen sebzelerde dikkat isteyen konuların başında gelir. Bu yazıda yaprak galeri sineğini nasıl tanıyacağınızı, yaşam döngüsünü ve bitkilerinizi nasıl koruyacağınızı anlatıyoruz.
@@ -54,9 +54,7 @@ Bahçede ara sıra görülen birkaç galeri çoğu zaman bitkinin verimini etkil
 
 **Neem yağı:** Neem yağı, larvaların beslenmesini ve gelişimini olumsuz etkileyerek hafif bulaşmalarda destek sağlar. Uygulamayı akşam serinliğinde, yaprakların her iki yüzüne yapın. Ayrıntılar için [neem yağı](/neem-yagi) yazımıza göz atabilirsiniz.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
-
-[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
+[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi,guno-mac-2-lt-basincli-sprey-pompa-gnm-p01]
 
 ## Faydalı böcekleri korumak
 
@@ -365,7 +363,7 @@ ozet: Saksısından dökülen ince sapları ve yeşil boncuğa benzeyen yaprakla
 etiketler: inci dizisi bakımı, sarkan sukulentler, sukulent bakımı, askılı saksı bitkileri, salon bitkileri
 gorsel: p11-inci-dizisi
 gorsel_alt: İnci tanelerini andıran yuvarlak yapraklı inci dizisi bitkisi
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, tarim-perliti
+urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: İnci dizisi parlak ışık, süzek bir sukulent toprağı ve az sulama ister. Toprak tamamen kuruduğunda sulanmalı, kışın sulama iyice azaltılmalıdır. Sığ ve geniş, drenaj delikli saksılar idealdir. Buruşan boncuklar susuzluğu, yumuşayıp sararan boncuklar aşırı sulamayı gösterir. Sap çelikleriyle kolayca çoğaltılır. Evcil hayvanlar için zehirlidir.
 @govde
 İnci dizisi bakımı, ilk bakışta zor gibi görünse de bitkinin birkaç temel isteğini öğrendiğinizde oldukça kolaydır. Güneybatı Afrika'nın kurak bölgelerinden gelen inci dizisi, ince ve uzun sapları üzerinde dizilen, bezelye büyüklüğündeki yuvarlak yapraklarıyla gerçekten bir boncuk dizisini andırır. Bu yuvarlak yapraklar bitkinin su depolarıdır; her birinin üzerinde ışığı içeri alan ince, şeffaf bir çizgi bulunur. Askılı saksılardan ya da yüksek raflardan aşağıya doğru bir metreye kadar sarkabilen saplarıyla evin her köşesine zarif bir görünüm katar. İlkbaharda tarçın kokulu, küçük beyaz çiçekler de açabilir. Kış aylarında ışığın azaldığı ve evlerin ısındığı bu dönem, inci dizisinin en çok hata yapılan zamanıdır. Bu yazıda inci dizisini nasıl sağlıklı tutacağınızı anlatıyoruz.
@@ -382,15 +380,13 @@ kisaca: İnci dizisi parlak ışık, süzek bir sukulent toprağı ve az sulama 
 
 İnci dizisi hızla su süzen, havadar bir toprak ister. Kaktüs ve sukulent toprakları, bir miktar ek perlit ya da pomzayla birlikte idealdir. Normal saksı toprağı suyu uzun süre tuttuğu için kök çürümesine yol açar.
 
-[ürün:kaktus-ve-sukulent-topragi]
-
-[ürün:tarim-perliti]
+[ürün:kaktus-ve-sukulent-topragi,tarim-perliti,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 İnci dizisinin kökleri yüzeysel ve incedir. Bu yüzden derin saksılar yerine sığ ve geniş, mutlaka drenaj delikli saksılar tercih edilmelidir. Toprak saksısı suyun buharlaşmasını kolaylaştırdığı için plastik saksıya göre daha güvenlidir. Saplar saksının kenarından sarkarken toprağa değen boğumlardan yeni kökler oluşturur ve bitki toprak yüzeyini kapladıkça daha gür görünür.
 
 ## Sıcaklık
 
-İnci dizisi ilkbahar ve yazda 18-26 °C arasında rahat eder. Kışın 10-15 °C arasındaki serin ve aydınlık bir ortam bitkinin dinlenmesine ve ilkbaharda çiçek açmasına yardımcı olur. 5 °C'nin altındaki sıcaklıklar ve dondan zarar görür. Kalorifer peteklerinin hemen üzerindeki sıcak ve kuru hava, bitkinin çabuk kurumasına yol açar.
+İnci dizisi ilkbahar ve yazda 18-26 °C arasında rahat eder. Kışın 10-15 °C arasındaki serin ve aydınlık bir ortam bitkinin dinlenmesine ve ilkbaharda çiçek açmasına yardımcı olur. 5 °C'nin altındaki sıcaklıklardan ve dondan zarar görür. Kalorifer peteklerinin hemen üzerindeki sıcak ve kuru hava, bitkinin çabuk kurumasına yol açar.
 
 ## Besleme
 
@@ -551,7 +547,7 @@ ozet: Kışın yiyecek arayan fareler, toprağa dikilen soğanları, kökleri ve
 etiketler: bahçede fare, tarla faresi, kemirgen zararı, soğanlı çiçek koruma, doğal bahçe
 gorsel: p11-fare
 gorsel_alt: Kuru yapraklar arasında duran küçük bir orman faresi
-urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, raco-cicek-ve-bitki-sogani-ekme-aleti, raco-bahce-el-tirmigi
+urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, raco-bahce-el-tirmigi
 kisaca: Bahçede fare varlığı kemirilmiş soğan ve yumrular, toprak yüzeyindeki küçük delikler ve ağaç gövdesinin dibinde soyulmuş kabukla anlaşılır. Soğanları tel kafesle dikmek, genç ağaçların gövdesine tel koruyucu sarmak, kompostu kapalı tutmak, malçı gövdeden uzak tutmak ve baykuş gibi doğal avcıları desteklemek, zehre gerek kalmadan zararı azaltır.
 @govde
 Bahçede fare görmek, özellikle kış aylarında sanıldığından çok daha yaygındır. Tarla faresi, orman faresi ve benzeri küçük kemirgenler, soğuk havalarda yiyecek ve barınak aramak için bahçelere, kompost yığınlarına ve kulübelere yönelir. Yazın tohumlar, meyveler ve böceklerle beslenen bu hayvanlar, kışın doğada besin azaldığında toprağa yeni dikilmiş lale ve sümbül soğanlarını, havuç ve patates gibi kök sebzeleri, hatta genç meyve ağaçlarının gövde kabuğunu kemirebilir. Bahçede fare zararı çoğu zaman ilkbaharda, beklenen çiçekler çıkmadığında ya da bir ağacın gövdesinin dibinin soyulmuş olduğu görüldüğünde fark edilir. Bu yazıda fare varlığını nasıl anlayacağınızı ve bitkilerinizi zehir kullanmadan nasıl koruyacağınızı anlatıyoruz.
@@ -577,8 +573,6 @@ Fareleri bahçeye çeken üç şey vardır: yiyecek, su ve barınak. Açıkta b�
 ## Soğanlı çiçekleri korumak
 
 Lale, sümbül ve çiğdem gibi soğanlar farelerin en sevdiği besinlerdendir. Soğanları dikerken çukurun içine ince gözenekli galvaniz tel ile yapılmış bir kafes ya da sepet yerleştirip soğanları bunun içine dikmek en etkili korumadır. Kafesin üstünü de telle kapatabilir ya da üst kısmı açık bırakıp toprağı iyice bastırabilirsiniz. Nergis soğanları farelerin pek tercih etmediği zehirli bileşikler içerdiği için, nergisleri daha hassas soğanların çevresine dikmek de bir miktar koruma sağlar. Soğanları dikerken çevrede soğan kabukları ve artıkları bırakmamak, farelerin dikkatini çekmemek için önemlidir. Soğan dikimi hakkında ayrıntılar için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza göz atabilirsiniz.
-
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
 
 ## Ağaçları ve fidanları korumak
 
@@ -736,7 +730,7 @@ ozet: Siyah göbekli kırmızı, mor, mavi ve beyaz çiçekleriyle anemon, kış
 etiketler: anemon yetiştirme, dağ lalesi, yumrulu çiçekler, kesme çiçek, ilkbahar çiçekleri
 gorsel: p11-anemon
 gorsel_alt: Bahçede açmış kırmızı anemon çiçekleri
-urunler: raco-cicek-ve-bitki-sogani-ekme-aleti, genel-saksi-topragi-ozel-karisim, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: raco-bahce-el-kuregi, hg-soganli-ve-yumrulu-bitkiler-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Anemon, kuru ve sert yumrulardan yetişen bir ilkbahar çiçeğidir. Yumrular 3-4 saat ılık suda bekletilip 5 santimetre derinliğe dikilir. Kışı ılık bölgelerde sonbaharda, soğuk bölgelerde ilkbaharda ya da saksıda dikilir. Güneş, süzek toprak ve ölçülü sulama ister. Çiçeklenmeden sonra yapraklar kuruyunca yumrular dinlenir.
 @govde
 Anemon yetiştirme, kışın griliğinden sıkılmış bahçeler ve balkonlar için müjdeci bir renk demektir. Siyah ya da koyu mor göbeklerinin çevresinde açan kırmızı, mor, mavi, pembe ve beyaz taç yapraklarıyla anemon, gelinciği andıran neşeli bir görünüme sahiptir. Anadolu dahil Akdeniz havzasının doğal bitkisi olan anemonun bazı türleri, kış sonunda kayalık yamaçları ve tarla kenarlarını renge boyar; halk arasında dağ lalesi gibi adlarla da anılır. Bahçelerde yetiştirilen anemonlar, küçük, kuru ve sert yumrulardan çıkar. Kışı ılık geçen bölgelerde sonbaharda dikilen yumrular, ocak sonundan nisana kadar çiçek açar. Aralık ayında da ılıman bölgelerde dikim yapılabilir, soğuk bölgelerde ise saksılarda başlatılabilir. Bu yazıda anemonu yumrudan çiçeğe nasıl yetiştireceğinizi anlatıyoruz.
@@ -763,15 +757,15 @@ Anemon güneşi sever. Günde en az 6 saat güneş alan yerlerde en bol çiçeğ
 
 ## Dikim
 
-Islatılmış yumrular yaklaşık 5 santimetre derinliğe ve 10-15 santimetre aralıklarla dikilir. Toplu dikimler, tek tek dağınık dikimlerden çok daha etkileyici bir görüntü verir. Dikimden sonra toprağı hafifçe bastırıp bir kez sulayın. Soğan ve yumru dikim aletleri, özellikle çok sayıda yumru dikerken işinizi kolaylaştırır.
+Islatılmış yumrular yaklaşık 5 santimetre derinliğe ve 10-15 santimetre aralıklarla dikilir. Toplu dikimler, tek tek dağınık dikimlerden çok daha etkileyici bir görüntü verir. Dikimden sonra toprağı hafifçe bastırıp bir kez sulayın. Çok sayıda yumru dikerken küçük bir el küreği, çukurları aynı derinlikte açmayı kolaylaştırır.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:raco-bahce-el-kuregi]
 
 ## Saksıda anemon
 
 Anemon saksıda da kolayca yetişir. 20-25 santimetre derinliğinde, drenaj delikli bir saksı ve süzek bir saksı toprağı yeterlidir. Orta boy bir saksıya beş altı yumru dikilebilir. Saksılar kışın serin ve aydınlık bir balkonda tutulur, sert donlarda korunaklı bir köşeye alınır. Saksıda yetiştirilen anemonlar, çiçeklendiklerinde balkonun ve kapı önünün en dikkat çekici süsü olur.
 
-[ürün:genel-saksi-topragi-ozel-karisim]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 ## Sulama
 
@@ -833,7 +827,7 @@ ozet: Küçük çiçeklerin bir araya gelerek oluşturduğu renkli demetleriyle 
 etiketler: mine çiçeği yetiştirme, verbena, balkon çiçekleri, yazlık çiçekler, sarkan çiçekler
 gorsel: p11-mine-cicegi
 gorsel_alt: Saksıda açmış kırmızı-beyaz mine çiçekleri
-urunler: hg-fide-topragi, genel-saksi-topragi-ozel-karisim, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-fide-topragi, genel-saksi-topragi-ozel-karisim, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, bahce-yatagi-ciceklik-no-0-60x35x30-cm
 kisaca: Mine çiçeği güneş seven, kuraklığa dayanıklı bir yaz çiçeğidir. Tohumlar şubat-mart aylarında içeride, karanlıkta ve ılık ortamda çimlendirilir; çelikle de kolayca çoğaltılır. Süzek toprak, günde en az 6 saat güneş ve toprak kuruyunca yapılan sulama ister. Uç almak gür bir bitki, solan çiçekleri temizlemek yaz boyu çiçek sağlar.
 @govde
 Mine çiçeği yetiştirme, balkonunu yaz boyunca renkli tutmak isteyenler için en keyifli seçeneklerden biridir. Verbena olarak da bilinen mine çiçeği, küçük, beş taç yapraklı çiçeklerin bir araya gelerek oluşturduğu yuvarlak demetleriyle tanınır. Kırmızı, mor, pembe, beyaz, şeftali rengi ve ortası beyaz gözlü çeşitleri vardır. Yayılarak ya da sarkarak büyüyen yapısıyla balkon saksılarında, askılı saksılarda, tarh kenarlarında ve kaya bahçelerinde kullanılır. Güneşe ve sıcağa dayanıklıdır, kelebekleri ve arıları bahçeye çeker. Bahçe yeniden canlanmadan önce, kış aylarında tohum siparişi vermek ve ekim takvimini hazırlamak için doğru zamandasınız. Bu yazıda mine çiçeğini tohumdan ve çelikten nasıl yetiştireceğinizi anlatıyoruz.

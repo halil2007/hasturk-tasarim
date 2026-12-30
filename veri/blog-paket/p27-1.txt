@@ -9,7 +9,7 @@ seo_baslik: Fitilli Hidroponik Sistem Nasıl Kurulur? Pompasız Rehber
 seo_aciklama: Fitilli hidroponik sistem nedir, nasıl kurulur? Pompa ve elektrik istemeyen bu düzende fitil, besin çözeltisi, ortam seçimi, bakım ve uygun bitkiler.
 ozet: Fitilli hidroponik sistem, besin çözeltisini fitille köklere ulaştıran, pompa ve elektrik gerektirmeyen en basit topraksız yetiştirme yöntemidir. Kurulum adımlarını, fitil ve ortam seçimini, hangi bitkilerin uyduğunu ve sık yapılan hataları anlattık.
 etiketler: fitilli sistem, hidroponik, topraksız tarım, pompasız hidroponik, fitil, evde hidroponik
-gorsel: bekliyor
+gorsel: fitilli-hidroponik-sistem
 gorsel_alt: Pencere önünde plastik kapta büyüyen fesleğen ve kabın dibine uzanan beyaz fitil
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti
 kisaca: Fitilli hidroponik sistemde bitki, besin çözeltisi dolu bir haznenin üstündeki saksıda büyür; haznedeki sıvı kılcallıkla fitil boyunca yukarı çıkıp köklere ulaşır. Pompa, elektrik ve zamanlayıcı gerekmez. Sistem fesleğen, nane, marul ve maydanoz gibi az su isteyen yeşilliklere uyar; domates gibi çok su tüketen bitkilerde fitil yetersiz kalır.
@@ -127,7 +127,7 @@ seo_baslik: Gelgit Sistemi Nedir? Masa Tipi Hidroponik Kurulumu
 seo_aciklama: Gelgit sistemi (ebb and flow) nedir, nasıl çalışır? Masa tipi hidroponikte pompa, zamanlayıcı, taşma borusu, ortam seçimi ve uygun bitkiler.
 ozet: Gelgit sistemi, bitki tablasını zamanlayıcılı bir pompayla periyodik olarak besin çözeltisiyle dolduran ve boşaltan masa tipi topraksız yetiştirme düzenidir. Çalışma mantığını, parçalarını, kurulum adımlarını ve ayar hatalarını anlattık.
 etiketler: gelgit sistemi, ebb and flow, hidroponik masa, zamanlayıcı, topraksız tarım, evde hidroponik
-gorsel: bekliyor
+gorsel: gelgit-sistemi-topraksiz
 gorsel_alt: Plastik yetiştirme tablasında sıralı marul fideleri ve altındaki besin çözeltisi deposu
 urunler: kalin-tarim-perliti, tarim-perliti
 kisaca: Gelgit sistemi, bitkilerin durduğu tablayı bir pompayla günde birkaç kez besin çözeltisiyle doldurup taşma borusu üzerinden geri boşaltan düzendir. Kökler dönüşümlü olarak ıslanır ve havalanır. Marul, fesleğen, çilek ve biber gibi bitkilere uyar; zamanlayıcı ve taşma borusu doğru ayarlanmazsa kökler çürür ya da susuz kalır.
@@ -238,7 +238,7 @@ seo_baslik: Hidroponik Fesleğen Yetiştirme: Mutfak Otları Rehberi
 seo_aciklama: Hidroponik fesleğen nasıl yetiştirilir? Işık süresi, çözelti ayarı, uç alma ve hasat sıklığı ile nane, maydanoz ve kekik için tezgâh üstü topraksız düzen.
 ozet: Fesleğen ve diğer mutfak otları, hidroponik düzende tezgâhta yıl boyu yetişir. Çimlendirme, ışık süresi, çözelti ve pH hedefi, uç alma ve hasat sıklığıyla birlikte hangi otların hidroponiğe uyduğunu anlattık.
 etiketler: hidroponik fesleğen, mutfak otları, topraksız tarım, tezgâh bahçesi, uç alma, bitki lambası
-gorsel: bekliyor
+gorsel: hidroponik-feslegen
 gorsel_alt: Mutfak tezgâhında hidroponik kapta yetişen sık yapraklı fesleğen ve altında bitki lambası
 urunler: kullanima-hazir-cocopeat-torfu, kalin-tarim-perliti
 kisaca: Hidroponik fesleğen, tohumdan çıkan fidenin kokopit ve perlit karışımında ya da doğrudan çözeltide yetiştirildiği topraksız düzendir. Günde 12–14 saat ışık, 18–24 derece çözelti sıcaklığı ve pH 5,5–6,5 hedefiyle fesleğen 6–8 haftada ilk hasada gelir; üstten uç alarak yıl boyu tezgâhta sürekli yaprak verir.
@@ -275,7 +275,7 @@ Bitki lambası için sabit ışık süresi önemlidir. Priz zamanlayıcısı kul
 
 ## Tohumdan fideye: çimlendirme
 
-Fesleğen tohumu küçüktür ve ışıkla çimlenir; üzerini kalın bir ortamla örtmeyin. Nemli kokopit ya da çimlendirme küpüne tohumu yüzeye serin, ince bir tabaka hâlinde örtüp ılık (22–25 derece) bir yerde tutun. 5–10 gün içinde çimlenir. Küplerle çimlendirme adımlarını [hidroponik fide küpü](/hidroponik-fide-kupu) yazısında ayrıca anlatıyoruz.
+Fesleğen tohumu küçüktür ve yüzeye yakın ekilmelidir; üzerini kalın bir ortamla örtmeyin. Nemli kokopit ya da çimlendirme küpüne tohumu yüzeye serin, ince bir tabaka hâlinde örtüp ılık (22–25 derece) bir yerde tutun. 5–10 gün içinde çimlenir. Küplerle çimlendirme adımlarını [hidroponik fide küpü](/hidroponik-fide-kupu) yazısında ayrıca anlatıyoruz.
 
 İki gerçek yaprak çıktığında fideyi hidroponik sisteme taşıyın. Kökler ortamdan geçmişse fidenin ortamla birlikte sisteme yerleştirilmesi köke zarar vermez.
 
@@ -350,7 +350,7 @@ seo_baslik: Hidroponik Sistem Temizliği: Yosun ve Tıkanma Bakımı
 seo_aciklama: Hidroponik sistem temizliği nasıl yapılır? Yosun, biyofilm ve boru tıkanıklığına karşı çözelti değişimi, ortam yıkama ve ekipman bakımı için adım adım rehber.
 ozet: Hidroponik sistemlerde yosun, biyofilm ve tuz birikmesi kökleri ve boruları tıkar. Temizlik sıklığını, parçaları nasıl söküp yıkayacağınızı, ortamın nasıl durulanacağını ve sistemi temiz tutan alışkanlıkları adım adım anlattık.
 etiketler: hidroponik temizlik, yosun, biyofilm, boru tıkanması, çözelti değişimi, topraksız tarım
-gorsel: bekliyor
+gorsel: hidroponik-sistem-temizligi
 gorsel_alt: Hidroponik sistemin borularının fırçayla temizlendiği ve durulandığı çalışma tezgâhı
 urunler: kalin-tarim-perliti, tarim-perliti
 kisaca: Hidroponik sistem temizliği, çözelti değişiminden ayrı olarak düzenli yapılan bir bakımdır: her çözelti değişiminde hazneyi ve boruları durulayın, ayda bir parçaları sökerek fırçalayın, ortamdaki tuz birikimini saf suyla yıkayın. Işığın sızdığı yerler yosun, boruların içi biyofilm üretir; temizlik bu ikisini kökenlerinden keser.
@@ -448,7 +448,7 @@ seo_baslik: Hidroponikte Kök Çürüklüğü: Belirtiler ve Önlem
 seo_aciklama: Hidroponikte kök çürüklüğü neden olur? Kahverengi ve sümüksü kökler, sıcak çözelti, havasızlık, ilk müdahale adımları ve çürümeyi önleyen düzen.
 ozet: Hidroponikte kök çürüklüğü, çoğunlukla sıcak ve havasız çözeltide gelişir. Sağlıklı beyaz köklerle çürüyen kahverengi köklerin farkını, belirtileri, nedenleri, ilk müdahale adımlarını ve önlemenin yollarını anlattık.
 etiketler: hidroponikte kök çürüklüğü, kahverengi kök, çözelti sıcaklığı, oksijen, hidroponik sorunlar, pythium
-gorsel: bekliyor
+gorsel: hidroponikte-kok-curuklugu
 gorsel_alt: Hidroponik kapta bitkinin kökleri; yan yana sağlıklı beyaz kökler ve kahverengileşmiş kökler
 urunler: kalin-tarim-perliti, tarim-perliti
 kisaca: Hidroponikte kök çürüklüğü, kökler kahverengileşip sümüksüleşerek kötü koku verdiğinde fark edilir. En sık nedeni 24 dereceyi aşan sıcak çözelti ve köklerin yeterli oksijen almamasıdır. İlk müdahale çözeltiyi yenilemek, çürük kökleri temiz makasla kesmek, hazneyi serin ve havadar tutmaktır; hastalığın türü için il tarım müdürlüğüne danışılmalıdır.
@@ -550,7 +550,7 @@ seo_baslik: Hidroponik Fide Küpü: Çimlendirme ve Ortam Seçimi
 seo_aciklama: Hidroponik fide küpü nedir? Cocopeat, sünger ve taş yünü küplerde tohum çimlendirme, nem ve ışık ayarı, pH hazırlığı ve fideyi sisteme taşıma adımları.
 ozet: Hidroponik fide küpü, tohumun çimlendiği ve fidenin sisteme taşınana kadar büyüdüğü küçük ortam bloğudur. Cocopeat, sünger ve taş yünü seçeneklerini, çimlendirme adımlarını, nem ve ışık ayarını ve fideyi sisteme taşıma zamanını anlattık.
 etiketler: hidroponik fide küpü, çimlendirme küpü, taş yünü, cocopeat, sünger, fide
-gorsel: bekliyor
+gorsel: hidroponik-fide-kupu
 gorsel_alt: Plastik tepsiye dizilmiş küp ortamlarda yeni çıkmış minik marul ve fesleğen fideleri
 urunler: kullanima-hazir-cocopeat-torfu, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Hidroponik fide küpü, tohumun çimlenmesi için nemli ve havalı kalan küçük bir ortam bloğudur; cocopeat, sünger ya da taş yününden yapılır. Tohum küpün üstündeki oyuğa konur, ılık ve nemli bir yerde 3–10 günde çimlenir. İki gerçek yaprak açan fide, küpüyle birlikte hidroponik sisteme taşınır.
@@ -574,7 +574,7 @@ Tennessee ve Florida üniversitelerinin hidroponik rehberi, taş yünü, perlit,
 
 ## Hidroponik fide küpü hazırlığı
 
-Küpleri kullanmadan önce hazırlayın. Cocopeat tabletleri ılık suda bekletin ve tamamen şişmesini bekleyin; fazla suyu hafifçe sıkın. Taş yünü küplerini pH'ı 5,5 civarına ayarlanmış suda yarım saat bekletin; taş yünü doğal olarak bazik karakterlidir ve hazırlanmadan kullanılırsa tohum çimlenmez. Sünger küpleri ise suyla doyurun ve fazlasını sıkın.
+Küpleri kullanmadan önce hazırlayın. Cocopeat tabletleri ılık suda bekletin ve tamamen şişmesini bekleyin; fazla suyu hafifçe sıkın. Taş yünü küplerini pH'ı 5,5 civarına ayarlanmış suda yarım saat bekletin; taş yünü doğal olarak bazik karakterlidir ve hazırlanmadan kullanılırsa çimlenme ve ilk gelişme zayıflayabilir. Sünger küpleri ise suyla doyurun ve fazlasını sıkın.
 
 Tohumu küpün üstündeki oyuğa koyun. Çok küçük tohumları (fesleğen, marul) oyuğa bırakıp üzerini incecik örtmek yeterlidir; büyük tohumları (fasulye, kabak) oyuğa derin itin. Ekim derinliği tohumun boyunun yaklaşık iki katıdır; farklı tohumlar için [tohum ekim derinliği tablosu](/tohum-ekim-derinligi-tablosu) işinize yarar.
 
@@ -594,7 +594,7 @@ Fide boyu uzuyorsa ışık yetersizdir. Işığın mesafesi ve süresi için [fi
 
 Küp hiçbir zaman tamamen kurumamalı ama su içinde de durmamalıdır. Tepsinin dibindeki suyu 1 cm civarında tutun; küpler suyu alttan çeker. Üstten sulamak tohumu yerinden oynatır. İlk gerçek yaprak çıkana kadar yalnızca saf su kullanın; sonra çok seyreltik bir besin çözeltisi ekleyin. Besin yoğunluğunu etiketteki oranın yarısıyla başlayın ve fide güçlendikçe artırın.
 
-Küpün alt tarafından beyaz köklerin dışarı çıktığını gördüğünüzde fide sisteme taşınmaya hazırdır. Bu genellikle ilk iki gerçek yaprak çıktıktan 1–2 hafta sonra olur.
+Küpün alt tarafından beyaz köklerin dışarı çıktığını gördüğünüzde fide sisteme taşınmaya hazırdır. Bu genellikle ilk iki gerçek yaprak açtığında, ekimden 2–3 hafta sonra olur.
 
 ## Fideyi hidroponik sisteme taşımak
 
@@ -628,7 +628,7 @@ S: Hidroponik fide küpü nedir?
 C: Tohumun çimlendiği ve fidenin büyüdüğü küçük ortam bloğudur. Cocopeat, sünger ya da taş yününden yapılır; fide küpüyle birlikte sisteme taşındığı için kök incinmez.
 
 S: Taş yünü küpü neden asitli suda bekletilir?
-C: Taş yününün pH değeri doğal olarak yüksektir. Hazırlanmadan kullanılırsa tohum çimlenmez; pH 5,5 civarındaki suda yarım saat bekletmek ortamı bitkiye uygun hâle getirir.
+C: Taş yününün pH değeri doğal olarak yüksektir. Hazırlanmadan kullanılırsa çimlenme ve ilk gelişme zayıflayabilir; pH 5,5 civarındaki suda yarım saat bekletmek ortamı bitkiye uygun hâle getirir.
 
 S: Fide küpünde tohum kaç günde çimlenir?
 C: Marul 2–4 günde, fesleğen 5–10 günde, maydanoz ise 2–4 haftada çimlenir. Ortam sıcaklığı 22–25 derecede ve küp nemli tutulursa süre kısalır.
@@ -647,7 +647,7 @@ seo_baslik: Yarıyıl Tatilinde Bitki Etkinliği: 7 Çocuk Deneyi
 seo_aciklama: Yarıyıl tatilinde bitki etkinliği arıyorsanız: fasulye çimlendirme, suda sebze kökü, mini sera, tohum karşılaştırması gibi 7 evde yapılabilir çocuk deneyi.
 ozet: Yarıyıl tatilinde çocuklarla evde yapılabilecek 7 bitki etkinliğini; gerekli malzemeyi, adımları, kaç günde sonuç alınacağını ve çocuğa sorulacak merak sorularını bir arada topladık. Hepsi pencere önünde ve günlük malzemeyle yapılır.
 etiketler: yarıyıl tatili, çocuk etkinliği, bitki deneyi, fasulye çimlendirme, mini sera, çocukla bahçe
-gorsel: bekliyor
+gorsel: yariyil-tatilinde-bitki-etkinligi
 gorsel_alt: Pencere kenarında yan yana dizilmiş şeffaf bardaklarda fasulye çimlenmesini izleyen çocuk elleri
 urunler: hg-premium-fide-topragi, arzuman-simbo-oturak-fasulye-tohumu-50-gr
 kisaca: Yarıyıl tatilinde bitki etkinliği için en uygun 7 deney şunlardır: pamukta fasulye çimlendirme, bardakta tohum karşılaştırma, suda sebze kökü uzatma, mini sera yapma, çim kafa yetiştirme, çelik köklendirme ve bitkinin ışığa dönüşünü izleme. Hepsi evde, pencere önünde ve birkaç günlük sonuçla yapılır.
@@ -709,7 +709,7 @@ Eski bir çorabın içine bir avuç çim tohumu, üzerine toprak doldurup ucunu 
 
 ## 6. Çelik köklendirme
 
-Bir salon bitkisinin (pothos, sarmaşık) bir dalını makasla kesip suya koyun. İki dört hafta içinde su içinde beyaz kökler çıkar. Çocuğa bitkinin bir parçasından yeni bir bitki üretilebildiğini gösterin. Kökler 3–4 cm olduğunda toprağa dikilir. Kesim yaparken makası yetişkin kullanmalıdır; çocuk yalnızca bardağı yerleştirir ve suyu değiştirir.
+Bir salon bitkisinin (pothos, sarmaşık) bir dalını makasla kesip suya koyun. İki dört hafta içinde su içinde beyaz kökler çıkar. Çocuğa bitkinin bir parçasından yeni bir bitki üretilebildiğini gösterin. Kökler 3–4 cm olduğunda toprağa dikilir. Pothos ve sarmaşık yaprakları ağza alınmamalıdır. Kesim yaparken makası yetişkin kullanmalıdır; çocuk yalnızca bardağı yerleştirir ve suyu değiştirir.
 
 ## 7. Işığa dönüş gözlemi
 

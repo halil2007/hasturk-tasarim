@@ -9,7 +9,7 @@ seo_baslik: Kornişon Yetiştirme: Turşuluk Mini Hıyar Rehberi
 seo_aciklama: Kornişon yetiştirme için turşuluk çeşit seçin, bitkiyi dikey destekle büyütün ve meyveyi küçükken sık sık toplayın. Ekim, sulama ve hasat boyu tablosu.
 ozet: Kornişon, turşu için küçükken toplanan hıyardır. Çeşidi nasıl seçeceğinizi, fideyi ne zaman dikeceğinizi, bitkiyi dikey büyütmenin nedenini, düzenli sulamayı ve hasat boyunu kaynaklara göre karşılaştırarak anlattık. Meyvenin kaç günde bir toplanması gerektiğini de ekledik.
 etiketler: kornişon, turşuluk hıyar, mini hıyar, hasat boyu, dikey yetiştirme, turşu
-gorsel: bekliyor
+gorsel: p35-kornison-yetistirme
 gorsel_alt: Destek ipine tırmanmış sarmal dallarda küçük koyu yeşil turşuluk meyveler
 urunler: sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin, solucan-gubreli-sebze-topragi, moduler-yukseltilmis-bahce-yatagi-153-litre
 kisaca: Kornişon yetiştirme, turşuluk çeşidi ılık havada ekip bitkiyi dikey büyütmek ve meyveyi küçükken sık toplamaktır. Fide son donlardan sonra dikilir, toprak sürekli ve eşit nemli tutulur. Üniversite kaynaklarında turşuluk hıyar çoğunlukla 5-10 cm boyunda, iki üç günde bir toplanır; geç kalınan meyve irileşir.
@@ -36,7 +36,7 @@ Yerel ve ata tohumu hıyar çeşitleri turşuluk olarak da kullanılır; çeşit
 
 Hıyar soğuğa ve donla temasa karşı hassastır. Son don riski bittikten ve toprak ısındıktan sonra dışarı dikilir. Fide yetiştirecekseniz tohumu dikimden birkaç hafta önce, kökü sarmasın diye ayrı kaplara ekin; kök bozulmasını sevmeyen bir bitki olduğu için fideyi kabından köküne dokunmadan çıkarıp dikin. Ayrıntı için [salatalık fidesi yetiştirme](/salatalik-fidesi-yetistirme) ve [fide sertleştirme](/fide-sertlestirme) rehberlerine bakabilirsiniz.
 
-Doğrudan tohum ekecekseniz, ürün sayfalarında hıyar tohumunun tavlı toprağa yaklaşık 2 cm derinliğe ekildiği ve hasadın 60-70 gün sonra başladığı yazılıdır. Tohum yüzlek ekildiği için tazyikli sulamayla yerinden oynatılmamalıdır.
+Doğrudan tohum ekecekseniz, ürün sayfalarında hıyar tohumunun tavlı toprağa yaklaşık 2 cm derinliğe ekildiği ve hasadın 60-70 gün sonra başladığı yazılıdır. Tohum sığ ekildiği için tazyikli sulamayla yerinden oynatılmamalıdır.
 
 ## Kornişonu neden dikey büyütmeli?
 
@@ -79,7 +79,7 @@ Aşağıdaki liste, kornişon bahçesinde en sık görülen sorunları ve olası
 |---|---|---|
 | Çiçek var, meyve yok | Arı azlığı, sıcak ya da soğuk stresi | Sıcakta gölgeleyin, çiçeklerin yakınına arı dostu bitki ekin |
 | Meyve eğri ve ucu şişkin | Düzensiz sulama, besin dengesizliği | Toprağı eşit nemli tutun, malç serin |
-| Meyve acı | Susuzluk ve sıcaklık dalgalanması | Sulamayı düzene sokun, ilk hasadı atın |
+| Meyve acı | Susuzluk ve sıcaklık dalgalanması | Sulamayı düzene sokun, acı meyveleri ayıklayın |
 | Yapraklarda beyaz toz | Külleme | Havalandırmayı artırın, hastalıklı yaprağı alın |
 | Bitki sararıyor | Fazla su ya da azot eksikliği | Drenajı kontrol edin, dengeli besleyin |
 

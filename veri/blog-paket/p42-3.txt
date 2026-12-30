@@ -9,7 +9,7 @@ seo_baslik: Verbena Yetiştirme: Yaz Boyu Çiçek İçin Çeşit ve Bakım
 seo_aciklama: Verbena yetiştirme rehberi: tohumdan ve fideden verbena, güneş ve sulama isteği, külleme sorunu ve bazı çeşitlerin neden erken bittiğini öğrenin.
 ozet: Aynı mayısta aldığınız iki verbenadan biri ağustosa kadar çiçekte, öteki haziranda bitiyorsa nedeni çoğu zaman çeşit, güneş ve sulamadır. Tohumla fide arasındaki farkı, külleme sorununu ve yaz boyu çiçek için bakım düzenini anlattık.
 etiketler: verbena yetiştirme, verbena, yazlık çiçek, külleme, sarkan çiçek, balkon çiçeği
-gorsel: bekliyor
+gorsel: verbena-yetistirme-tum-yaz
 gorsel_alt: Balkon saksısında taşan pembe ve mor verbena çiçek kümeleri
 urunler: arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, arzuman-meramli-kiz-gazanya-cicegi-tohumu-20-adet
 kisaca: Verbena güneşi çok seven, kurak toprağa dayanıklı bir yaz çiçeğidir; günde 6-8 saat güneşte, süzülen toprakta ve sabah tabandan sulamayla yaz boyu çiçek açar. Tohumdan yetişen tek yıllık tipler sıcak ve nemde erken biter; vejetatif üretilen, külleme dayanıklı seriler uzun süre çiçekte kalır.
@@ -121,7 +121,7 @@ seo_baslik: Renkli Yapraklı Ev Bitkileri ve Işık İhtiyacı
 seo_aciklama: Renkli yapraklı ev bitkileri hangi ışıkta rengini korur, hangisinde solar? Kroton, begonya, kalatya ve mor yapraklı türler için pencere ve mesafe rehberi.
 ozet: Kırmızı, mor ya da desenli yapraklı bir ev bitkisinin rengini evde neden kaybettiğini, hangi türün ne kadar ışık istediğini, pencereden kaç adım uzakta durması gerektiğini ve rengin kurtarılıp kurtarılamayacağını anlattık.
 etiketler: renkli yapraklı ev bitkileri, kroton, begonya, kalatya, ışık ihtiyacı, yaprak rengi
-gorsel: bekliyor
+gorsel: renkli-yaprakli-ev-bitkileri
 gorsel_alt: Pencere kenarında duran kırmızı, turuncu ve yeşil benekli yapraklı kroton ve mor yapraklı bir bitki
 urunler: salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Renkli yapraklı ev bitkilerinin rengi ışıkla doğrudan ilişkilidir: kırmızı, turuncu ve mor yapraklar parlak ışıkta canlı kalır, loş ortamda yeşile kayar; çok güçlü güneşte ise solar ya da yanar. Çoğu tür için en iyi koşul, parlak ve dolaylı ışıktır; desenli kalatya gibi türler ise daha yumuşak ışık ister.
@@ -231,9 +231,9 @@ seo_baslik: Bahçe Testeresi Seçimi: Katlanır, Çekmeli, Yay
 seo_aciklama: Bahçe testeresi seçimi dal kalınlığıyla başlar: katlanır, çekmeli ve yay testerenin hangi dalda işe yaradığını, bıçak boyunu ve güvenli kesimi öğrenin.
 ozet: Makasın yetmediği, motorlu testerenin fazla geldiği dalda hangi aleti seçeceğinizi anlattık. Katlanır, çekmeli ve yay testerenin farkını, dal kalınlığına göre alet tablosunu, üç kesim yöntemini ve bakımı bulacaksınız.
 etiketler: bahçe testeresi seçimi, katlanır testere, çekmeli testere, yay testere, dal kesme, bahçe aletleri
-gorsel: bekliyor
+gorsel: bahce-testeresi-secimi
 gorsel_alt: Yan yana duran katlanır bahçe testeresi, kavisli çekmeli testere ve yay testere
-urunler: galvaniz-odunluk-1-58-x-1-08-x-2-10-m-besik-cati
+urunler: hasturk-kati-solucan-gubresi
 kisaca: El makası yaklaşık 1,3 cm, uzun saplı kesici yaklaşık 4-5 cm'ye kadar işe yarar; bunun üzerindeki dallar için testere gerekir. Dar ve sık yerde katlanır ya da çekmeli (kavisli) testere, kalın ve açıkta duran dalda yay testere, yüksek dalda sırıklı testere daha uygundur.
 @govde
 Elma ağacının alt dalı artık ağaca çarpıyor, kalınlığı bir bilek kadar. Makasla başlıyorsunuz; makas yarım dalda ağzını bırakıyor, kabuk ezildi, dal sarkıyor. Bahçe testeresi seçimi tam bu noktada önem kazanıyor: yanlış alet hem sizi hem ağacı yorar, doğru alet ise kesimi temiz ve kısa tutar. Bu yazıda hangi testerenin hangi dalda işe yaradığını ve seçerken nelere bakacağınızı anlatıyoruz.
@@ -308,9 +308,7 @@ Testere, bahçedeki en tehlikeli elle çalışan aletlerden biridir. Kesime baş
 
 Kesim bittiğinde ortada bir dal yığını var. Kalın dallar odun olarak değerlendirilebilir; ince dallar ise malça, kompost yığınına ya da yakacak kıymığa çevrilir. Dal öğütme için [dal öğütme makinesi yazısı](/dal-ogutme-makinesi) bir yol gösterir.
 
-Odun olarak değerlendirmek isterseniz kurutma ve istif önem kazanır. Odunun yağmurdan korunup havalandırılması, küflenmeyi önler. Ürün açıklamasına göre galvaniz odunluk iskeleti üç yanı açık yapısıyla havayı dolaştırır ve beşik çatısıyla istifi yağmurdan korur; Galvaniz Odunluk 1,58 × 1,08 × 2,10 m ölçüsündedir ve 2,4 ster istif odun alır. Çatı örtüsü ve odun pakete dahil değildir.
-
-[ürün:galvaniz-odunluk-1-58-x-1-08-x-2-10-m-besik-cati]
+Odun olarak değerlendirmek isterseniz kurutma ve istif önem kazanır. Odunun yağmurdan korunup havalandırılması, küflenmeyi önler. Üstü kapalı, yanları açık bir istif yeri odunu yağmurdan korurken havanın dolaşmasına izin verir; istifi yerden birkaç karış yukarıda tutmak alt sıranın nem çekmesini önler.
 
 Ne kadar odun biriktiğini anlamak için [ster hesabı yazısına](/ster-hesabi), düzgün istif için [odun istifleme yazısına](/odun-istifleme) bakabilirsiniz.
 
@@ -387,7 +385,7 @@ Aşağıdaki tablo, ılıman iklimlerde küçük bahçeler için sık önerilen,
 | Erguvan | 5-8 m | Orta; ilkbaharda çiçek, yazın geniş yaprak | Kurağa dayanıklı; derine inen kök, güneşli yer sever |
 | Trabzon hurması | 4-6 m | Orta-yoğun | Meyve verir, drenajlı toprak ister, olgun meyve düşer |
 | Nar | 3-5 m | Hafif | Sıcak ve güneş sever, gölgesi seyrek, meyve çatlaması sulamayla ilgilidir |
-| Vişne (bodur anaçlı) | 3-5 m | Orta | Meyvesi için bakım ister; sulu toprağı sever |
+| Vişne (bodur anaçlı) | 3-5 m | Orta | Meyvesi için bakım ister; süzek, su tutmayan toprak ister |
 | Süs eriği (kırmızı yapraklı) | 5-8 m | Orta | Yaprak rengi için güneş ister; dalları kırılgan olabilir |
 | Japon akçaağacı | 3-6 m | Hafif, süzülmüş | Rüzgâr ve öğle güneşinden korunaklı, serin yer sever |
 
@@ -451,7 +449,7 @@ seo_baslik: Ahududu Hastalıkları: Sürgün Kuruması ve Küf
 seo_aciklama: Ahududu hastalıkları: sürgün kuruması (kanser, mor leke, antraknoz), meyvede gri küf ve kök çürüklüğünü ayırt edin; hava akışı ve hijyenle önlemeyi öğrenin.
 ozet: Ahudududa sürgünün yarıdan kuruması, gövdede mor lekeler ve meyvede gri küf farklı hastalıkların işaretidir. Belirtiyi hangi hastalıkla eşleştireceğinizi, mayısta nelere dikkat edeceğinizi ve ilaç dışı önlemleri anlattık.
 etiketler: ahududu hastalıkları, ahududu sürgün kuruması, gri küf, antraknoz, kök çürüklüğü, meyve çürümesi
-gorsel: bekliyor
+gorsel: ahududu-hastaliklari-surgun
 gorsel_alt: Ahududu sürgününde koyu mor leke ve kabukta çatlak, yanında sağlıklı yeşil sürgün
 urunler: tarim-perliti
 kisaca: Ahudududa sürgün kuruması çoğunlukla kanser, mor leke ya da antraknoz gibi sürgün hastalıklarıyla, meyve küfü gri küfle, ani solgunluk ise kök çürüklüğüyle ilgilidir. Hava akışını artırmak, eski sürgünleri çıkarmak, yaprağı ıslatmamak ve suyun biriktiği yerden kaçınmak ilk önlemdir.
@@ -571,7 +569,7 @@ seo_baslik: Şekilli Yatakta Ekim Deseni: Bitkiler Nereye?
 seo_aciklama: Şekilli yatakta ekim deseni merkez, halka, kol ve köşe mantığıyla kurulur. Yıldız, daire ve üçgen düzende uzun, orta ve alçak bitkilerin yerini öğrenin.
 ozet: Dikdörtgen olmayan bir yatakta sıralar yerine bölgelerle düşünmek gerekir. Merkez, halka, kol ve iç köşelerin ışığa, suya ve erişime nasıl farklı davrandığını, her desene hangi bitkinin yakıştığını ve 140x140 cm örnek planı anlattık.
 etiketler: şekilli yatakta ekim deseni, şekilli yatak, ekim planı, yükseltilmiş yatak, bitki yerleşimi, bahçe düzeni
-gorsel: bekliyor
+gorsel: sekilli-yatakta-ekim-deseni
 gorsel_alt: Üstten bakıldığında merkezden dışa halkalar halinde domates, biber ve fesleğenle dikilmiş kare yükseltilmiş yatak
 urunler: moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140, sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin
 kisaca: Şekilli yatakta ekim deseni sıralarla değil bölgelerle kurulur: uzun bitkiler merkeze ya da gölge düşürmeyecek tarafa, orta boylular halkaya, alçak ve sık hasat edilenler kenara ve ulaşılması kolay uçlara yerleşir. Bölgelerin her birine bir sebze ailesi vermek, ikinci ürün ve nöbet planını da kolaylaştırır.

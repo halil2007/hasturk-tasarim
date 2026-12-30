@@ -9,7 +9,7 @@ seo_baslik: Tohum Bombası Yapımı: Kil, Kompost ve Doğru Tohum
 seo_aciklama: Tohum bombası nasıl yapılır? Kil, olgun kompost ve tohum oranı, şekil verme, kurutma ve ekim zamanı; yabancı tür ve korunan alan riskine karşı tohum seçimi.
 ozet: Tohum bombası, tohumu kil ve kompostla küçük bir topa saran, kuruyunca saklanan ve yağmurla çimlenen bir ekim yöntemidir. Malzeme oranını, adımları, kurutmayı, ekim zamanını ve en önemlisi hangi tohumun nereye atılabileceğini; yabancı tür ve korunan alan riskini yazdık.
 etiketler: tohum bombası, tohum topu, kil, kompost, yabani çiçek, arı dostu bahçe
-gorsel: bekliyor
+gorsel: tohum-bombasi-yapimi
 gorsel_alt: Elle yuvarlanmış, kurumaya bırakılmış küçük toprak renkli tohum topları ve yanında bir kâse kil ve kompost
 urunler: altinvadi-gelincik-cicegi-tohumu, arzuman-papatya-tohumu-100-adet
 kisaca: Tohum bombası, kil, olgun kompost ve tohumun suyla yoğrulup küçük toplar hâlinde kurutulmasıyla yapılır; ilkbahar ya da sonbahar yağmurundan önce toprağa bırakılır. Yalnızca kendi bahçenize atın ve bölgenin yerli yabani çiçeklerini (gelincik, papatya, peygamber çiçeği) seçin.
@@ -106,7 +106,7 @@ seo_baslik: Baharat Kurutma: Kekik, Nane ve Fesleğen Nasıl Saklanır?
 seo_aciklama: Baharat kurutma nasıl yapılır? Kekik, nane ve fesleğeni hasat, havada ve makinede kurutma, kuruma kontrolü ve hava almayan kapta saklamayla anlattık.
 ozet: Baharat kurutma, bahçeden toplanan otların tazeliğini uzun süre korumanın yoludur. Kekik gibi sert otlar havada, nane ve fesleğen gibi nemli otlar düşük ısılı makinede daha güvenli kurur. Hasat zamanını, yöntemleri, kuruma kontrolünü ve saklamayı üniversite yayımlarına dayanarak yazdık.
 etiketler: baharat kurutma, kekik, nane, fesleğen, ot kurutma, saklama
-gorsel: bekliyor
+gorsel: baharat-kurutma
 gorsel_alt: Mutfakta ip üzerinde asılı kekik demetleri ve tepsi üzerinde kurutulan nane yaprakları, yanında cam kavanozlar
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Baharat kurutma yönteminde kekik, adaçayı gibi sert otlar demet yapılıp havada kurutulabilir; nane, fesleğen ve melisa gibi nemli otlar küf yapmaması için hızlı ve düşük ısıda (yaklaşık 35–43 derece) makinede kurutulur. Yapraklar kolayca ufalanınca kurumuştur; hava almayan cam kavanozda, serin ve karanlık yerde saklanır.
@@ -199,7 +199,7 @@ seo_baslik: Bitki Fotoğrafı Çekmek: Telefonla Bahçe Fotoğrafı
 seo_aciklama: Bitki fotoğrafı çekmek için telefonla ışık, arka plan, açı ve odak ipuçları; yakın çekim, bahçe günlüğü ve hastalık teşhisi için doğru fotoğraf çekme yolları.
 ozet: Bitki fotoğrafı çekmek için pahalı ekipman gerekmez; telefon, doğru ışık ve temiz arka plan yeter. Sabah ve akşam ışığını, açı ve yakın çekim ayarını, bahçe günlüğü için düzenli fotoğraf almayı ve hastalıklı bitkiyi tarım müdürlüğüne gösterecek biçimde çekmeyi yazdık.
 etiketler: bitki fotoğrafı, telefon fotoğrafı, bahçe fotoğrafı, yakın çekim, bahçe günlüğü, bitki teşhisi
-gorsel: bekliyor
+gorsel: bitki-fotografi-cekmek
 gorsel_alt: Elinde telefon tutan biri bahçede çiçeğe yakın mesafeden sabah ışığında fotoğraf çekerken
 urunler: arzuman-petunya-boru-cicegi-tohumu-100-adet, hg-cicek-topragi
 kisaca: Bitki fotoğrafı çekmek için telefonla en önemli üç şey ışık, arka plan ve mesafedir: sabah ve akşam yumuşak ışığında çekin, bitkiyi sade bir arka planın önüne alın ve çiçek ya da yaprağa yakın durup odağı ekrandan dokunarak ayarlayın. Hastalık teşhisi için hem tüm bitkiyi hem sorunlu yaprağı, ön ve arka yüzleriyle çekin.

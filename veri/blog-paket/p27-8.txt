@@ -9,7 +9,7 @@ seo_baslik: Bahçe Yatağında Dikey Destek: Hıyar, Fasulye, Domates
 seo_aciklama: Bahçe yatağında dikey destek nasıl kurulur? Hıyar, fasulye ve domates için ağ, ip ve çardak seçimi, montaj, bitkiyi yönlendirme ve dayanım kontrolü.
 ozet: Bahçe yatağında dikey destek, sarılıcı ve sırık sebzeleri yukarı taşıyarak aynı alana daha çok bitki sığdırır ve meyveyi topraktan uzak tutar. Ağ, ip ve çardak seçeneklerini, bitkiye göre destek tipini, kurulum zamanını, bitkiyi yönlendirmeyi ve ağırlığa dayanımı yazdık.
 etiketler: dikey destek, çardak, ip ve ağ, hıyar yetiştirme, sırık fasulye, domates desteği, sebze yatağı
-gorsel: bekliyor
+gorsel: bahce-yataginda-dikey-destek
 gorsel_alt: Sebze yatağının kısa kenarlarına bağlı galvaniz çerçevede ipe sarılmış domates, hıyar ve fasulye bitkileri
 urunler: sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin, sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel, moduler-yukseltilmis-bahce-yatagi-217-litre
 kisaca: Bahçe yatağında dikey destek için sarılıcı ve sırık sebzeler (sırık fasulye, bezelye, hıyar, sırık domates) yatağın kenarına kurulan bir çerçeveye ip ya da ağla bağlanır. Desteği ekimden önce kurun, ipleri yaklaşık 20 cm aralıkla gerin ve çerçevenin dolu bitki ağırlığını taşıyacak kadar sağlam olduğundan emin olun; bodur çeşitlere yalnızca kafes yeter.
@@ -104,7 +104,7 @@ seo_baslik: Küçük Meyve Bahçesi Planı: 10 Ağaçla Yıl Boyu Meyve
 seo_aciklama: Küçük meyve bahçesi planı nasıl yapılır? 10 ağaçla yaz başından sonbahara meyve zinciri, anaç, dikim mesafesi, tozlayıcı çeşit ve bölge farkı.
 ozet: Küçük meyve bahçesi planı, 10 ağaçla mayıstan kasıma uzanan bir hasat zinciri kurmayı ve her ağaç için doğru anaç, mesafe ve tozlayıcıyı seçmeyi içerir. Örnek 10 ağaç listesini, alan hesabını, tozlayıcı kuralını ve ılık ile soğuk bölge farkını yazdık.
 etiketler: meyve bahçesi planı, bodur fidan, tozlayıcı çeşit, dikim mesafesi, ev bahçesi, meyve takvimi
-gorsel: bekliyor
+gorsel: kucuk-meyve-bahcesi-plani
 gorsel_alt: Küçük bir bahçede düzenli aralıklarla dikilmiş genç meyve fidanları ve aralarında yürüme yolu
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Küçük meyve bahçesi planı için bodur ya da yarı bodur anaçlı fidanlar seçin, ağaç başına yaklaşık 12–25 m² ayırın ve olgunlaşma zamanları farklı türleri karıştırın: kiraz, kayısı, şeftali, erik, incir, elma, armut ve nar gibi. Elma ve armut gibi türlerde farklı çeşitle tozlayıcı sağlayın; bölgenizin iklimine uymayan türleri listeye almayın.

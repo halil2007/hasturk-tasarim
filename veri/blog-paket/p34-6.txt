@@ -9,7 +9,7 @@ seo_baslik: Turfanda Sebze: Tünel, Malç ve Fide ile Erken Hasat
 seo_aciklama: Turfanda sebze için erken hasat planı: siyah malçla toprağı ısıtma, alçak tünel ve örtü, soğuğa dayanıklı fide seçimi, don riski ve tünelin açılma zamanı.
 ozet: Turfanda sebze, mevsiminden önce hasat edilen sebzedir. Toprağı malçla ısıtmak, alçak tünelle havayı korumak ve doğru fideyi doğru tarihte dikmek bunun üç ayağıdır. Plan, takvim ve risk tablosuyla anlatıldı.
 etiketler: turfanda sebze, erken hasat, alçak tünel, siyah malç, fide dikimi, don koruması
-gorsel: bekliyor
+gorsel: p34-turfanda
 gorsel_alt: Siyah plastik malç serili sıralarda yarım daire demirlerle desteklenmiş beyaz tünel örtüsü altında genç sebze fideleri
 urunler: dev-kivircik-marul-fidesi-12-adet, jersey-lahana-fidesi-6-adet, hg-fide-topragi, hasturk-kati-solucan-gubresi
 kisaca: Turfanda sebze üretiminin üç ayağı vardır: siyah malçla toprağı ısıtmak, alçak tünel ya da örtüyle havayı korumak ve soğuğa dayanıklı, erkenci fideleri doğru tarihte dikmek. Soğuk toprak erken üretimin asıl engelidir. Sıcak seven sebzelerde don riskini ve tünelin havalandırmasını planlamadan erken dikim yapmayın.
@@ -29,7 +29,7 @@ Oregon State Üniversitesi alçak tüneli, tek bir sıranın üstüne çemberler
 | Seçenek | Isı kazancı | Artısı | Eksisi |
 |---|---|---|---|
 | Alçak plastik tünel | Orta-yüksek | Isıyı tutar, rüzgârı keser | Güneşli günde aşırı ısınır, havalandırma ister |
-| Yüzen örtü (agril) | Düşük | Hafif, havalı, böceri uzak tutar | Sert donda yetmez |
+| Yüzen örtü (agril) | Düşük | Hafif, havalı, böcekleri uzak tutar | Sert donda yetmez |
 | Tünel + malç birlikte | En yüksek | Hem toprak hem hava korunur | Kurulum emeği ve masraf |
 | Sera | Yüksek | Tam kontrol | Yatırım büyük |
 
@@ -85,7 +85,7 @@ Turfanda ürünün değeri ilk haftalardadır; hasadı pazara göre planlayın. 
 
 ## Turfandada sık yapılan hatalar
 
-Birinci hata, tüneli açmayı unutmaktır. Güneşli bir nisan öğleninde tünel içinde fideler birkaç saatte pişebilir; sabahı kapalı bırakıp iş başına gitmek en pahalı hatadır. İkinci hata, plastiği delik deşik bırakmaktır; Penn State, örtülerdeki deliklerin ısıyı kaçırdığını ve böceri çağırdığını belirtiyor ([Penn State Extension, sezon uzatıcılar](https://extension.psu.edu/season-extenders-and-growing-fall-vegetables)). Üçüncü hata, toprağı hazırlamadan tünel kurmaktır; soğuk toprak üzerindeki sıcak havadan fide yararlanamaz. Dördüncü hata, tüm alana tek ürün dikmek: don riskine karşı farklı tarihlerde dikim yaparak riski dağıtın.
+Birinci hata, tüneli açmayı unutmaktır. Güneşli bir nisan öğleninde tünel içinde fideler birkaç saatte pişebilir; sabahı kapalı bırakıp iş başına gitmek en pahalı hatadır. İkinci hata, plastiği delik deşik bırakmaktır; Penn State, örtülerdeki deliklerin ısıyı kaçırdığını ve böceklerin içeri girmesine yol açtığını belirtiyor ([Penn State Extension, sezon uzatıcılar](https://extension.psu.edu/season-extenders-and-growing-fall-vegetables)). Üçüncü hata, toprağı hazırlamadan tünel kurmaktır; soğuk toprak üzerindeki sıcak havadan fide yararlanamaz. Dördüncü hata, tüm alana tek ürün dikmek: don riskine karşı farklı tarihlerde dikim yaparak riski dağıtın.
 
 Erken üretimin bir diğer yönü işgücüdür. Tünel açma ve kapama, dikim ve kontrol işleri, normal sezondan daha yoğundur. Küçük parselde denemeden önce bir sıra tünel kurup bir sezon gözlemlemek, tüm araziye yatırım yapmaktan çok daha güvenlidir. Toprağa organik madde eklemeyi de unutmayın; zengin bir toprak erken dikimde fidenin stresini azaltır. Katı solucan gübresi gibi organik düzenleyiciler bu amaçla kullanılır.
 @sss

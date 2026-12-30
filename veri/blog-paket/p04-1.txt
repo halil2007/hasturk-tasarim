@@ -217,7 +217,7 @@ ozet: Saksı değişiminin en iyi zamanı ilkbahardır; ama bazı durumlarda kı
 etiketler: kışın saksı değişimi, saksı değiştirme, kök çürümesi, salon bitkileri, kış bakımı
 gorsel: p4-saksi-degisim
 gorsel_alt: Eldivenli elde kök topuyla tutulan genç fide
-urunler: genel-saksi-topragi-ozel-karisim, salon-bitkilerine-ozel-toprak-karisimi, line-dekoratif-saksi-5-litre
+urunler: genel-saksi-topragi-ozel-karisim, salon-bitkilerine-ozel-toprak-karisimi, serinova-villa-saksi
 kisaca: Kışın saksı değişimi genellikle önerilmez; büyümesi yavaşlayan bitki yeni toprağa yerleşmekte zorlanır. Ancak kök çürümesi, su tutup kokuşan toprak, kırılan saksı, yoğun zararlı ya da tamamen kökle dolmuş ve suyu tutamayan saksı varsa beklenmez. Bu durumda bitki yalnızca bir boy büyük saksıya, ılık bir odada alınır ve 4–6 hafta gübre verilmez.
 @govde
 Kışın saksı değişimi, bitki severlerin en çok tereddüt ettiği konulardan biridir: Saksının dibinden çıkan kökleri ya da toprağın üstünde beliren beyaz lekeleri fark edince insan hemen harekete geçmek ister. Oysa saksı değişimi bitki için küçük bir ameliyattır: Kökler zedelenir, ortam değişir ve bitki bir süre yeni koşullara uyum sağlamaya çalışır. Büyümenin hızlı olduğu ilkbaharda bu süreç kolayca atlatılır; kışın ise yavaşlayan bitki için zorlu olabilir. Bu yüzden kış için genel kural "mümkünse bekleyin" şeklindedir. Ama her kural gibi bunun da istisnaları vardır. Bu yazıda kışın saksı değişiminin ne zaman gerekli olduğunu, ne zaman ilkbaharı beklemeniz gerektiğini ve gerektiğinde bitkiyi yormadan nasıl yapılacağını anlatıyoruz.
@@ -267,7 +267,7 @@ Zorunlu bir saksı değişimini bitkiyi en az yoracak şekilde yapmak için şu 
 
 [ürün:genel-saksi-topragi-ozel-karisim]
 
-[ürün:line-dekoratif-saksi-5-litre]
+[ürün:serinova-villa-saksi]
 
 ## Kök çürümesi varsa
 
@@ -526,7 +526,7 @@ etiketler: kara turp yetiştirme, kışlık turp, kök sebzeler, kış sebzeleri
 gorsel: p4-kara-turp
 gorsel_alt: Topraktan çıkarılmış bir kara turp
 urunler: altinvadi-japon-beyazi-turp-tohumu, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
-kisaca: Kara turp yetiştirme için tohumlar temmuz sonu–eylül arasında, ılıman bölgelerde ekime kadar, 1,5–2 cm derinliğe ve 30–40 cm sıra arasıyla ekilir. Fideler 10–15 cm arayla seyreltilir, toprak düzenli nemli tutulur. Kökler ekimden 8–12 hafta sonra, ekim–aralık aylarında hasat edilir ve nemli kumda serin yerde saklanır.
+kisaca: Kara turp yetiştirme için tohumlar temmuz sonu–eylül arasında, ılıman bölgelerde ekim ayına kadar, 1,5–2 cm derinliğe ve 30–40 cm sıra arasıyla ekilir. Fideler 10–15 cm arayla seyreltilir, toprak düzenli nemli tutulur. Kökler ekimden 8–12 hafta sonra, ekim–aralık aylarında hasat edilir ve nemli kumda serin yerde saklanır.
 @govde
 Kara turp, kış aylarında pazarların ve kilerlerin vazgeçilmez sebzelerinden biridir. Kömür karası kabuğu, bembeyaz ve gevrek içi, burnu sızlatan keskin tadıyla salatalara, mezelere ve turşulara karakter katar. Kırmızı turptan farklı olarak yavaş büyür, iri kökler yapar ve kış boyunca saklanabilir. Kara turp yetiştirme, yaz sonunda boşalan tarhları değerlendirmek ve kışa kilerde taze bir sebzeyle girmek için en kolay yollardan biridir. Bu yazıda kara turpu tanıtıyor, ekim zamanından hasada, sık karşılaşılan sorunlardan kış boyu saklamaya kadar adım adım anlatıyoruz.
 
@@ -643,7 +643,7 @@ ozet: Akdeniz'in simgesi defne, hem mutfakta hem bahçede değerli, her dem yeş
 etiketler: defne yetiştirme, defne ağacı, defne yaprağı, akdeniz bitkileri, saksıda ağaç
 gorsel: p4-defne
 gorsel_alt: Parlak koyu yeşil yapraklı defne dalı
-urunler: budama-makasi, genel-saksi-topragi-ozel-karisim, dekoratif-kure-fiber-saksi-50x40-cm
+urunler: genel-saksi-topragi-ozel-karisim, serinova-villa-saksi
 kisaca: Defne yetiştirme için güneşli ya da yarı gölge, rüzgârdan korunaklı bir yer ve süzek bir toprak seçilir. Defne kireçli toprağa ve kuraklığa dayanıklıdır, yaklaşık –10 °C'ye kadar soğuğa dayanır. Fidanlar sonbaharda ya da ilkbaharda dikilir, şekil budaması ilkbaharda yapılır. Yapraklar yıl boyu toplanabilir ve gölgede kurutulur.
 @govde
 Defne, Akdeniz havzasının binlerce yıllık sembollerinden biridir ve defne yetiştirme hem bahçe hem balkon için kolay ve keyifli bir iştir. Antik çağda zaferin ve onurun simgesi olarak taç yapılan dalları, bugün mutfaklarımızda çorbalara, yemeklere ve turşulara aromasını veriyor. Ülkemiz, dünyanın en önemli defne yaprağı üreticilerinden biridir; Akdeniz ve Ege kıyılarında doğal olarak yetişen defne ormanları bu üretimin kaynağıdır. Bahçe için de çok değerli bir bitkidir: Her dem yeşildir, budamayla istenilen şekle sokulur, çit olarak kullanılır ve saksıda yıllarca yaşar. Bu yazıda bilmeniz gerekenleri; yer seçiminden dikime, budamadan yaprak hasadına kadar anlatıyoruz.
@@ -682,7 +682,7 @@ Defne, saksıda yetiştirmeye en uygun ağaçlardan biridir. Yavaş büyür, bud
 - **Sulama:** Toprağın üst birkaç santimetresi kuruduğunda sulayın. Defne fazla suya kuraklıktan daha hassastır.
 - **Kış:** Soğuk bölgelerde saksılı defneyi kışın ısıtılmayan ama donmayan, aydınlık bir yere alın.
 
-[ürün:dekoratif-kure-fiber-saksi-50x40-cm]
+[ürün:serinova-villa-saksi]
 
 [ürün:genel-saksi-topragi-ozel-karisim]
 
@@ -854,7 +854,7 @@ ozet: Yıldız şeklindeki mumsu ve kokulu çiçekleriyle hoya, bakımı kolay a
 etiketler: hoya bakımı, mum çiçeği, hoya carnosa, sarkan salon bitkileri, çiçekli salon bitkileri
 gorsel: p4-hoya
 gorsel_alt: Yıldız şeklinde pembe-beyaz hoya çiçekleri
-urunler: salon-bitkilerine-ozel-toprak-karisimi, gartengold-orkide-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-hoya-balmumu-cicegi-topragi, gartengold-orkide-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Hoya bakımı için parlak, dolaylı ışık, toprak tamamen kuruyunca yapılan sulama ve orkide kabuğu ile perlit katkılı havadar bir toprak gerekir. Hoya çiçeklerini aynı saplardan tekrar tekrar açar; bu yüzden solan çiçeklerin sapları kesilmez. Kışın serin ve az sulanan bir dinlenme dönemi, ilkbaharda bol çiçeklenmeyi destekler.
 @govde
 Hoya bakımı, birkaç basit kural bilindiğinde çok kolaydır. Halk arasında mum çiçeği olarak bilinen hoya, etli yaprakları ve yıldız şeklindeki mumsu çiçekleriyle salon bitkilerinin en zarif üyelerinden biridir. Çiçekleri porselenden yapılmış gibi kusursuz görünür, akşamları tatlı bir koku yayar ve bazen üzerinde damlacıklar hâlinde nektar biriktirir. Hoya, uzun ömürlü ve bakımı kolay bir bitkidir; ama birçok kişi yıllarca bakıp bir türlü çiçek göremediğinden yakınır. Çiçeklenmenin anahtarı da işte bu kurallardadır. Bu yazıda hoyanın ışık, su ve toprak isteğini, çiçek açtırmanın sırlarını, çoğaltma yöntemini ve sık görülen sorunların çözümünü anlatıyoruz.
@@ -887,7 +887,7 @@ Sulama sıklığını mevsime göre ayarlamanın ipuçları için [bitkiler ne s
 
 Hoyanın kökleri havadar ve hızlı kuruyan bir ortam ister. Sıradan bir saksı toprağı tek başına fazla su tutar. En iyi sonuç, salon bitkisi toprağının orkide kabuğu ve perlitle karıştırılmasıyla alınır; örneğin yarı yarıya saksı toprağı ve orkide kabuğu, üzerine bir miktar perlit.
 
-[ürün:salon-bitkilerine-ozel-toprak-karisimi]
+[ürün:hg-hoya-balmumu-cicegi-topragi]
 
 [ürün:gartengold-orkide-topragi]
 

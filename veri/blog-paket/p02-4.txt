@@ -11,7 +11,7 @@ ozet: Ak üçgül olarak da bilinen süs yoncası, az su ve gübreyle yeşil kal
 etiketler: süs yoncası, ak üçgül, çim alternatifi, trifolium repens, az bakımlı bahçe
 gorsel: p2-sus-yoncasi
 gorsel_alt: Çim arasında çiçek açmış ak üçgül (süs yoncası)
-urunler: cim-kapama-topragi-leonarditli-formul, sgs-profesyonel-plastik-tirmik
+urunler: sus-yoncasi-tohumu-ak-ucgul, cim-kapama-topragi-leonarditli-formul
 kisaca: Süs yoncası, bilimsel adıyla Trifolium repens (ak üçgül), çim yerine ya da çimle karışık ekilen alçak boylu bir örtü bitkisidir. Havadaki azotu toprağa bağladığı için gübre gerektirmez, çime göre daha az su ister ve seyrek biçilir. Ekim için en uygun zamanlar eylül–ekim ve mart–nisandır.
 @govde
 Süs yoncası, son yıllarda çim bakımının zahmetinden ve su tüketiminden yorulan bahçe sahiplerinin giderek daha çok ilgilendiği bir bitkidir. Ak üçgül olarak da bilinen bu bitki, aslında uzun yıllar boyunca çim karışımlarının doğal bir parçasıydı. Yabancı ot ilaçlarının yaygınlaşmasıyla çim alanlarından uzaklaştırıldı; bugün ise az su, az gübre ve az biçim isteyen yapısıyla yeniden gündemde. Bu yazıda süs yoncasının ne olduğunu, çime göre avantajlarını ve dezavantajlarını, nasıl ekileceğini ve bakımını anlatıyoruz.
@@ -77,7 +77,7 @@ Yonca tohumu çok küçüktür ve 7–10 günde çimlenir. Çimlenme için topra
 
 Mevcut çim alanına yonca eklemek için en iyi zaman sonbahardır. Önce çimi kısa biçin ve keçe tabakasını sert bir tırmıkla temizleyin. Toprak sıkışmışsa havalandırma yapın; açılan delikler tohumun toprağa ulaşmasını kolaylaştırır. Havalandırmanın adımları için [çim havalandırma nasıl yapılır](/cim-havalandirma) yazımıza bakabilirsiniz. Ardından yonca tohumunu kumla karıştırıp serpin ve ince bir kapama toprağıyla örtün.
 
-[ürün:sgs-profesyonel-plastik-tirmik]
+[ürün:sus-yoncasi-tohumu-ak-ucgul]
 
 ## Bakım
 
@@ -126,7 +126,7 @@ ozet: Yaprak bitleri, genç sürgünlerin özsuyunu emerek yaprakları kıvıran
 etiketler: yaprak biti, bitki zararlıları, doğal mücadele, uğur böceği, neem yağı
 gorsel: p2-yaprak-biti
 gorsel_alt: Gül goncası üzerinde toplanmış yaprak biti kolonisi
-urunler: tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Yaprak biti, 1–3 mm boyunda, yeşil, siyah, gri ya da pembe renkli, genç sürgün ve yaprak altlarında koloni oluşturan bir zararlıdır. Yapraklarda kıvrılma, yapışkan bal özü ve karınca hareketi en belirgin işaretlerdir. İlk adım tazyikli suyla yıkamak, uğur böceği gibi doğal düşmanları korumak ve aşırı azotlu gübreden kaçınmaktır.
 @govde
 Yaprak biti, bahçede, balkonda ve evde bitki yetiştiren herkesin er ya da geç karşılaştığı bir zararlıdır. Küçük boyutlarına rağmen inanılmaz bir hızla çoğalırlar: Uygun koşullarda bir dişi, çiftleşmeden günde birkaç yavru doğurabilir ve bu yavrular bir hafta içinde kendileri doğurmaya başlar. Birkaç gün önce fark edilmeyen bir koloni, kısa sürede bütün sürgün uçlarını kaplayabilir. Bu yazıda yaprak bitlerini nasıl tanıyacağınızı, neden çoğaldıklarını ve ilaç kullanmadan nasıl kontrol altına alabileceğinizi anlatıyoruz.
@@ -179,7 +179,7 @@ Saf, katkısız arap sabunu ya da potas sabunuyla hazırlanan hafif sabunlu su, 
 
 Neem yağı, yaprak bitlerinin beslenmesini ve gelişmesini bozan bitkisel kökenli bir üründür. Faydalı böceklere etkisi geniş etkili ilaçlara göre daha sınırlıdır. Uygulama sıklığı ve miktarı için ürün etiketindeki talimata uyun ve güneşli öğle saatlerinde değil, akşam uygulayın.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
 
 ### 5. Doğal düşmanları korumak
 
@@ -217,7 +217,7 @@ Birçok yaprak biti türü kışı meyve ağaçlarının dallarında, tomurcuk d
 
 ## Ne zaman ruhsatlı ürün gerekir?
 
-Yoğun ve yayılan kolonilerde, özellikle ticari üretimde ve virüs taşıma riskinin yüksek olduğu durumlarda ruhsatlı bir ürün gerekebilir. Bu durumda etiket talimatına, hasat öncesi bekleme süresine mutlaka uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır. Uygulama için doğru pompa seçimi hakkında [ilaçlama pompası seçimi](/ilaclama-pompasi-secimi-akulu-mu-manuel-mi) yazımız bilgi verir.
+Yoğun ve yayılan kolonilerde, özellikle ticari üretimde ve virüs taşıma riskinin yüksek olduğu durumlarda ruhsatlı bir ürün gerekebilir. Bu durumda etiket talimatına, hasat öncesi bekleme süresine mutlaka uyulmalı, uygulama kararı için bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışılmalıdır. Uygulama için doğru pompa seçimi hakkında [ilaçlama pompası seçimi](/ilaclama-pompasi-secimi-akulu-mu-manuel-mi) yazımız bilgi verir.
 
 ## Önleme için kısa liste
 
@@ -593,7 +593,7 @@ ozet: Tohumun kaç santimetre derine ekildiği, çimlenip çimlenmeyeceğini bel
 etiketler: tohum ekim derinliği, tohum ekimi, sebze tohumu, çiçek tohumu, ekim tablosu
 gorsel: p2-tohum-derinlik
 gorsel_alt: Tohum ekilmiş ve üzeri ince çakılla örtülmüş saksılar
-urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, raco-fide-dikme-aleti
+urunler: hg-fide-topragi, hg-vermikulit-superfine-50-lt, raco-fide-dikme-aleti
 kisaca: Tohum ekim derinliği için genel kural, tohumu kendi çapının 2–3 katı derinliğe ekmektir. Fasulye ve bakla gibi iri tohumlar 3–5 cm, domates ve biber 0,5–1 cm derine ekilir. Marul, petunya ve aslanağzı gibi ışıkta çimlenen tohumlar ise toprağın üzerine serpilip yalnızca hafifçe bastırılır.
 @govde
 Tohum ekim derinliği, tohumdan bitki yetiştirmeye başlayanların en sık hata yaptığı konulardan biridir. Çok derine ekilen bir tohum, içindeki sınırlı besinle toprak yüzeyine ulaşamadan tükenir. Çok yüzeye ekilen tohum ise kurur, kuşlara yem olur ya da kökü toprağa tutunamaz. Bazı tohumlar ise çimlenmek için ışığa ihtiyaç duyar ve toprakla örtüldüğünde hiç çimlenmez. Bu yazıda sebze, çiçek ve aromatik bitkiler için tohum ekim derinliği tablosunu ve derinliği etkileyen etkenleri bir arada sunuyoruz.
@@ -847,10 +847,10 @@ ozet: Ağaç gövdelerine sürülen beyaz kireç badanası en çok kış güneş
 etiketler: kireç badanası, ağaç bakımı, meyve ağacı, kış bakımı, kabuk çatlaması
 gorsel: p2-kirec-badana
 gorsel_alt: Gövdeleri beyaz kireçle badanalanmış ağaçlar
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Ağaç gövdesine kireç badanası, kışın güneşli günlerde ısınıp gece donan kabuğun çatlamasını önlemek için yapılır. Beyaz renk güneş ışığını yansıtarak kabuğu serin tutar. En uygun zaman kasım–aralıktır. Sönmüş kireç ve suyla hazırlanan karışım, toprak seviyesinden ilk dallara kadar gövdeye sürülür.
 @govde
-Kireç badanası, köy bahçelerinde, yol kenarlarındaki ağaçlarda ve meyve bahçelerinde sıkça gördüğümüz beyaz gövdelerin nedenidir. Kimi bunu süs için yapıldığını düşünür, kimi böceklere karşı bir ilaç gibi görür. Oysa ağaç gövdesine kireç sürmenin en önemli ve bilimsel olarak en iyi bilinen faydası, kış güneşinin yol açtığı kabuk hasarını önlemektir. Bu yazıda kireç badanasının gerçekte ne işe yaradığını, hangi ağaçlara gerektiğini, karışımın nasıl hazırlandığını ve ne zaman uygulandığını anlatıyoruz.
+Kireç badanası, köy bahçelerinde, yol kenarlarındaki ağaçlarda ve meyve bahçelerinde sıkça gördüğümüz beyaz gövdelerin nedenidir. Kimi bunu süs için yapıldığını düşünür, kimi böceklere karşı bir ilaç gibi görür. Oysa ağaç gövdesine kireç sürmenin en önemli ve en iyi açıklanmış faydası, kış güneşinin yol açtığı kabuk hasarını önlemektir. Bu yazıda kireç badanasının gerçekte ne işe yaradığını, hangi ağaçlara gerektiğini, karışımın nasıl hazırlandığını ve ne zaman uygulandığını anlatıyoruz.
 
 ## Kış güneşi ağaca nasıl zarar verir?
 
@@ -913,8 +913,6 @@ Kireç yerine, ağaçlar için üretilmiş, su bazlı beyaz bahçe boyaları da 
 ## Kireç badanasıyla birlikte yapılacak kış işleri
 
 Kireç badanası genellikle kış budaması ve bahçe temizliğiyle aynı döneme denk gelir. Kuru, hastalıklı ve birbirine sürtünen dalların temiz ve keskin bir makasla kesilmesi, ağacın kışa sağlıklı girmesini sağlar.
-
-[ürün:budama-makasi]
 
 Ağacın dibine serilen organik malç ve sonbaharda verilen organik gübre, kökleri de kışa hazırlar. Ağaç dibi malçının doğru yapılışı için [ağaç dibi malçlama](/agac-dibi-malclama) yazımıza, sonbahar beslemesi için ise [meyve ağaçlarında sonbahar gübrelemesi](/meyve-agaclarinda-sonbahar-gubrelemesi) yazımıza bakabilirsiniz.
 
@@ -1080,7 +1078,7 @@ ozet: Balkona kurulan küçük bir mini sera, kışın marul, roka, ıspanak ve 
 etiketler: mini sera, balkon serası, kış ekimi, balkonda sebze, fide hazırlama
 gorsel: p2-mini-sera
 gorsel_alt: Bahçede plastik örtülü alçak mini sera
-urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
+urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, hg-fide-topragi, serinova-ayakli-bahce-sera-saksisi-fanuslu
 kisaca: Mini sera, balkon ya da bahçede bitkileri soğuk, rüzgâr ve yağmurdan koruyan, şeffaf örtülü küçük bir yetiştirme alanıdır. Kışın marul, roka, ıspanak, tere ve maydanoz yetiştirmek için kullanılır. Güney ya da doğuya bakan bir köşeye kurulmalı, güneşli günlerde mutlaka havalandırılmalı ve toprak aşırı ıslak tutulmamalıdır.
 @govde
 Mini sera, bahçesi olmayan ama balkonunda kış boyunca taze yeşillik yetiştirmek isteyenler için en pratik çözümlerden biridir. Şeffaf bir örtünün altında güneş ışığı içeri girer, toprak ve hava ısınır; örtü bu ısıyı, nemi ve bitkileri soğuk rüzgârdan korur. Böylece açık balkonda kış ortasında büyümeyi durduran marul ve roka, örtünün altında yavaş yavaş da olsa gelişmeye devam eder. Bu yazıda balkonda mini sera kurmanın püf noktalarını, kışın yetiştirilebilecek bitkileri ve en sık yapılan hataları anlatıyoruz.

@@ -9,7 +9,7 @@ seo_baslik: Yağmur Ölçer: Sulamayı Yağışa Göre Ayarlama
 seo_aciklama: Yağmur ölçer bahçeye düşen yağışı milimetre olarak gösterir; 1 mm metrekareye 1 litre demektir. Yer seçimi, okuma, kendin yap ölçer ve sulama hesabı.
 ozet: Yağmur ölçer, bahçenize ne kadar su düştüğünü sayıyla söyleyen ucuz bir araçtır. Milimetreyi litreye çevirmeyi, ölçeri nereye koyacağınızı, günlük kaydı, kendin yap şişe ölçerini ve yağış bilgisini sulama kararına dönüştürmenizi örnek hesaplarla anlattık.
 etiketler: yağmur ölçer, yağış ölçümü, sulama planı, milimetre, bahçe sulama, kendin yap ölçer
-gorsel: bekliyor
+gorsel: p35-yagmur-olcer
 gorsel_alt: Bahçe tarhının kenarında yağmur suyu biriken şeffaf, dereceli ölçüm silindiri
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi, hasturk-kati-solucan-gubresi
 kisaca: Yağmur ölçer, bahçenize düşen yağışı milimetre olarak gösterir. 1 mm yağış, metrekareye 1 litre su demektir. Ölçeri ağaç ve duvardan uzak, açık bir yerde yerden yaklaşık 1-1,5 metre yükseklikte tutun, her sabah okuyup boşaltın. Haftalık yağışı bitkinin su ihtiyacıyla karşılaştırıp eksik kısmı sulayın.

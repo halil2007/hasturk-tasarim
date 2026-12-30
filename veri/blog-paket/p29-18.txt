@@ -9,7 +9,7 @@ seo_baslik: Yatakta Toprak Çökmesi: Takviye Zamanı ve Karışımı
 seo_aciklama: Yatakta toprak çökmesi normal mi? Yükseltilmiş yatakta toprağın neden alçaldığı, takviye zamanı, kompost ve toprak karışım oranları ve yıllık bakım.
 ozet: Yükseltilmiş yatakta toprak çökmesi, organik maddenin çürüyüp hacim kaybetmesinin doğal sonucudur. İlk yıl en belirgindir. Çökmenin nedenlerini, takviyenin zamanını, kompost ve toprak karışım oranlarını ve fazla kompostun riskini anlattık.
 etiketler: yatakta toprak çökmesi, yükseltilmiş yatak, toprak takviyesi, kompost, yatak toprağı, yıllık bakım
-gorsel: bekliyor
+gorsel: p29-yatakta-toprak
 gorsel_alt: Kenarından birkaç santim alçalmış toprak ve yanında kompost dolu bir kürek
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Yükseltilmiş yatakta toprak çökmesi normaldir: Organik madde çürür, hava boşlukları kapanır ve seviye düşer; ilk yıl birkaç santim kayıp beklenir. Her ilkbaharda kenara kadar yeni toprak ve kompost karışımıyla takviye edin. Uzantı kaynakları 70:30 toprak-kompost gibi karışımları başlangıç olarak verir; fazla kompost fosfor ve tuz biriktirebilir.
@@ -151,7 +151,7 @@ seo_baslik: Yatağı Sonradan Genişletme: Uzatma Parçasıyla Büyütme
 seo_aciklama: Yatağı sonradan genişletme nasıl yapılır? Modüler yatağa uzatma parçası eklemenin sırası, 120 cm erişim sınırı, yol payı ve toprağın birleştirilmesi.
 ozet: Yatağı sonradan genişletme, modüler yükseltilmiş yatağa uzatma parçası ekleyerek alanı büyütmektir. Erişim genişliği sınırını, yatak ve yol payını, parçanın sökmeden eklenme sırasını, yeni bölümün toprağının eski bölümle birleştirilmesini ve ilk sezon bakımını anlattık.
 etiketler: yatağı sonradan genişletme, modüler yatak, uzatma parçası, yükseltilmiş yatak, bahçe düzeni, yatak ölçüsü
-gorsel: bekliyor
+gorsel: p29-yatagi-sonradan
 gorsel_alt: Yan yana iki modüler yükseltilmiş yatak, ortada yeni eklenmiş bir uzatma parçası
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, hasturk-kati-solucan-gubresi
 kisaca: Yatağı sonradan genişletme, modüler yataklarda uyumlu uzatma parçasıyla yapılır; ürün bilgisine göre No:2 yatak (85x60x30 cm, 153 litre) ek parçalarla büyütülebilir. Genişlik en çok yaklaşık 120 cm olmalı ki ortaya iki yandan uzanılabilsin; yeni bölümü eski bölümle aynı karışımla doldurun ve yolları unutmayın.

@@ -9,7 +9,7 @@ seo_baslik: Açıkta Biber Yetiştirme: Dikim, Sulama ve Hasat
 seo_aciklama: Açıkta biber yetiştirme: don bitince fide dikimi, 80x30 cm aralık, dekara bitki sayısı, damla sulama, bakım ve hasadı Bakanlık yayınlarıyla anlattık.
 ozet: Açıkta biber yetiştirme, don riski bittikten sonra sağlam fide dikmekle başlar; Bakanlık araştırma enstitüsü broşürleri tek sıra dikimde 80x30 cm aralığı ve dekara yaklaşık 4200 bitkiyi verir. Dikim zamanı, aralık, damla sulama ve sulama sıklığı, besleme, hastalık takibi ve hasat adımlarını dolmalık, sivri ve çarliston tipleri için yazdık.
 etiketler: biber yetiştirme, açıkta biber, dolmalık biber, sivri biber, fide dikimi, damla sulama
-gorsel: bekliyor
+gorsel: acikta-biber
 gorsel_alt: Sıra sıra dikilmiş biber fideleri ve karık kenarında damla sulama borusu
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Açıkta biber yetiştirme için fide ilkbahar don tehlikesi tamamen geçtikten sonra dikilir. Bakanlık araştırma enstitüsü broşürleri tek sıralı dikimde sıra arasını 80 cm, sıra üzerini 30 cm ve dekara yaklaşık 4200 bitkiyi verir. En uygun sulama damla sulamadır; biber suyu sever ama fazla suya hassastır, bu yüzden toprağı su tutmayacak biçimde hazırlayın.
@@ -95,7 +95,7 @@ seo_baslik: Kayısı Bahçesi Kurmak: Dikim, Tozlaşma ve Don
 seo_aciklama: Kayısı bahçesi kurmak için yer seçimi, geç don riski, çeşit ve tozlayıcı, dikim aralığı ve dikim zamanını Kayısı Araştırma Enstitüsü yayınlarıyla anlattık.
 ozet: Kayısı bahçesi kurmak, ağaçtan önce yeri seçmekle başlar: kayısı erken çiçek açtığı için ilkbahar geç donları en büyük risktir. Yer seçimini, geç çiçek açan çeşidi, kendine verimlilik ve tozlayıcıyı, 7x7 ve 8x8 gibi dikim aralıklarını, anaç ve dikim zamanını resmî yayınlara dayanarak yazdık.
 etiketler: kayısı bahçesi, kayısı dikimi, çiçek donu, tozlayıcı çeşit, dikim aralığı, meyve bahçesi kurma
-gorsel: bekliyor
+gorsel: kayisi-bahcesi-kurmak
 gorsel_alt: Çiçek açmış genç kayısı ağaçları sıralı bir bahçede, arkada karlı dağlar
 urunler: hg-fidan-topragi
 kisaca: Kayısı bahçesi kurmak için ilk kural yer seçimidir: Kayısı Araştırma Enstitüsü, ilkbahar geç don riski olan bölgelerde kayısı yetiştirilmemesini ve soğuk havanın biriktiği vadi ve çukurların seçilmemesini önerir. Geç çiçek açan çeşit seçin; dikim aralığı yayınlarda çoğunlukla 7x7 ile 8x8 m verilir.
@@ -182,7 +182,7 @@ seo_baslik: Sera Sıcaklık Tablosu: Domates, Salatalık, Biber, Marul
 seo_aciklama: Sera sıcaklık tablosu: domates, salatalık, biber ve marul için gündüz ve gece hedef sıcaklıkları, gece gündüz farkı ve alt ve üst sınırlar.
 ozet: Sera sıcaklık tablosu, her sebzenin gündüz ve gece için hedef sıcaklığını tek yerde toplar. Domates ve biberde gece asgarisi yaklaşık 13 derece, salatalıkta yaklaşık 10 derece, marulda gündüz 21 derecenin altı gibi değerleri Colorado, Maryland ve Arizona üniversite yayınlarıyla; Türkçe ders notlarındaki aralıklarla birlikte yazdık.
 etiketler: sera sıcaklığı, gece gündüz farkı, sera iklimi, domates, salatalık, biber, marul
-gorsel: bekliyor
+gorsel: sera-sicaklik-tablosu
 gorsel_alt: Sera içinde asılı sıcaklık ve nem ölçer ve arkada sıra sıra domates fideleri
 urunler: galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi
 kisaca: Sera sıcaklık tablosunda gündüz hedefi bitkiye göre yaklaşık 18–27 derece, gece asgarisi domates ve biberde yaklaşık 13, salatalıkta yaklaşık 10 derecedir; marul daha serin sever. Gece gündüzden 5–8 derece serin tutulur. Kaynaklar arasında farklar vardır, tablo bir başlangıç noktasıdır.

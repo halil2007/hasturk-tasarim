@@ -9,7 +9,7 @@ seo_baslik: Hidroponik Besin Çözeltisi: EC ve pH Nedir, Nasıl Ayarlanır?
 seo_aciklama: Hidroponik besin çözeltisi nasıl hazırlanır? EC ve pH ne demek, marul ve domates için hedef aralıklar, ölçüm sırası, çökelme ve yenileme zamanı.
 ozet: Hidroponik besin çözeltisi, topraksız bitkinin tek besin kaynağıdır ve iki sayıyla izlenir: EC (tuz yoğunluğu) ve pH (asitlik). Marul, otlar ve domates için hedef aralıkları, ölçüm sırasını, çözeltinin neden çöktüğünü ve ne zaman yenileneceğini anlattık.
 etiketler: hidroponik, besin çözeltisi, EC, pH, topraksız tarım, TDS, çözelti yenileme
-gorsel: bekliyor
+gorsel: p28-hidroponik-besin
 gorsel_alt: Su dolu şeffaf bardakta dijital pH ölçerin ucu ve yanında EC ölçüm cihazı
 urunler: kullanima-hazir-cocopeat-torfu, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti
 kisaca: Hidroponik besin çözeltisi, bitkinin ihtiyaç duyduğu besinleri suda çözünmüş halde veren karışımdır. İki sayıyla izlenir: pH çoğu bitkide 5,5–6,5 arasında, EC ise marulda yaklaşık 1,2–1,5, domateste 2–4 mS/cm olmalıdır. Önce çözeltiyi karıştırın, sonra pH'ı ayarlayın; her ayarda yeniden ölçün.
@@ -110,7 +110,7 @@ seo_baslik: NFT Sistemi Nedir? Su Kanalı Yöntemi Nasıl Kurulur?
 seo_aciklama: NFT sistemi nedir, nasıl çalışır? Kanal eğimi, debi, hangi bitkiler uyar, pompa arızasına karşı önlemler ve evde küçük bir düzeneğin kurulumu.
 ozet: NFT sistemi, ince bir besin çözeltisi filminin eğimli kanallarda sürekli akarak köklere ulaştığı topraksız yöntemdir. Çalışma mantığını, kanal eğimi ve debi ayarını, hangi bitkilere uyduğunu, riskleri ve evde kurulum adımlarını anlattık.
 etiketler: NFT, topraksız tarım, hidroponik, besin filmi, eğimli kanal, marul yetiştirme
-gorsel: bekliyor
+gorsel: p28-nft-sistemi
 gorsel_alt: Eğimli beyaz plastik kanallarda sıra sıra büyüyen marul fideleri ve kanal ucunda çözelti haznesi
 urunler: tarim-perliti, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, kullanima-hazir-cocopeat-torfu
 kisaca: NFT (besin filmi tekniği) sistemi, besin çözeltisinin hafif eğimli kanallarda ince bir film olarak sürekli akıp kök uçlarını ıslattığı topraksız yöntemdir. Kanal eğimi en az yüzde 2 olmalı; marul, fesleğen ve çilek gibi hafif bitkiler uyar. Pompa durursa kökler dakikalar içinde kurur; bu yüzden en riskli kısmı elektriktir.
@@ -201,7 +201,7 @@ seo_baslik: Derin Su Kültürü (DWC) ile Sebze Yetiştirme Rehberi
 seo_aciklama: Derin su kültürü (DWC) nedir? Köklerin çözeltide durduğu, hava taşıyla oksijenlenen sistemin kurulumu, su sıcaklığı, hangi sebzeler uyar ve riskler.
 ozet: Derin su kültürü, bitki köklerinin hava taşıyla oksijenlenen besin çözeltisinin içinde durduğu topraksız yöntemdir. Kurulumu, su sıcaklığı ve oksijen ihtiyacını, hangi sebzelerin uyduğunu, elektrik kesintisi riskini ve bakım rutinini anlattık.
 etiketler: DWC, derin su kültürü, hidroponik, hava taşı, besin çözeltisi, evde marul
-gorsel: bekliyor
+gorsel: p28-derin-su
 gorsel_alt: Su dolu siyah kovada köpük levha üzerinde yetişen marul fideleri ve çözeltiye sarkan beyaz kökler
 urunler: hg-kil-bilyesi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti
 kisaca: Derin su kültürü (DWC), bitki köklerinin hava taşı ya da pompayla oksijenlenen besin çözeltisinde asılı durduğu topraksız yöntemdir. Marul, fesleğen ve çilek gibi hafif bitkiler uyar. Su sıcaklığı yaklaşık 18–24 °C'de tutulmalı; ısınan su oksijeni azaltır, elektrik kesilirse kökler birkaç saatte zarar görür.
@@ -299,7 +299,7 @@ seo_baslik: Yeni Dikilen Fidan Sulama: İlk Yıl Planı ve Sıklık
 seo_aciklama: Yeni dikilen fidan sulama sıklığı nedir? İlk haftalar, ilk ay ve ilk yıl için sulama planı, litre hesabı, toprak parmak testi ve aşırı sulama riski.
 ozet: Yeni dikilen fidan ilk haftalarda sık, sonra aralıklı ve derin sulanır. Üniversite yayımlarına göre ilk hafta sık, ilk aydan sonra haftada bir derin sulama temel çerçevedir. Su miktarını, parmak testini, malçı ve fazla sulamanın zararını anlattık.
 etiketler: fidan sulama, yeni dikilen fidan, ilk yıl bakımı, derin sulama, malç, damla sulama
-gorsel: bekliyor
+gorsel: p28-yeni-dikilen
 gorsel_alt: Yeni dikilmiş fidanın çevresinde sulama çanağı ve hortumdan akan su, üzerinde saman malç
 urunler: sgs-3-fonksiyonlu-sulama-tabancasi, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, hg-fidan-topragi
 kisaca: Yeni dikilen fidan sulama, dikim gününde bol can suyuyla başlar; ilk 1–2 hafta sık, ilk aydan sonra haftada bir derin sulama yapılır. Minnesota Üniversitesi gövde çapının her 2,5 cm'si için yaklaşık 4–6 litre su önerir; asıl ölçüt sulama öncesi toprağın parmakla yoklanmasıdır. Aşırı sulama da fidanı öldürür.
@@ -384,7 +384,7 @@ seo_baslik: Meyve Ağaçlarında Hümik Asit Ne Zaman Verilir?
 seo_aciklama: Meyve ağaçlarında hümik asit ne zaman verilir? Kış sonu ve ilkbahar uygulaması, taç izdüşümü, damla ile verme, kanıtlar ve sınırlar tarafsız anlatıldı.
 ozet: Hümik asit gübre değil, toprak düzenleyicidir; meyve ağaçlarında kış sonu ve ilkbaharda kök bölgesine verilir. Araştırma sonuçlarının karışık olduğunu, hangi toprakta işe yaradığını, uygulama zamanını ve yöntemini ve beklentiyi nasıl ayarlayacağınızı anlattık.
 etiketler: meyve ağacı bakımı, kış sonu uygulaması, taç izdüşümü, damla sulama, uygulama zamanı, kök bölgesi
-gorsel: bekliyor
+gorsel: p28-meyve-agaclarinda
 gorsel_alt: Meyve ağacı altında taç hizasında toprağa serpilen koyu renkli leonardit ve toprak yüzeyi
 urunler: hasturk-humix-sivi-humik-asit, leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi
 kisaca: Meyve ağaçlarında hümik asit, kış sonundan çiçeklenmeye kadar kök bölgesine, taç izdüşümüne verilir; damla sulamayla da uygulanır. Hümik asit gübre değil toprak düzenleyicidir ve etkisi toprağa göre değişir: bazı meyve çalışmaları olumlu, sebze tarlalarındaki bir Kaliforniya çalışması ise düşük ve kayda değer olmayan etki gösterdi.
@@ -476,7 +476,7 @@ seo_baslik: Tarla Toprak İşleme Aletleri: Pulluk, Diskaro, Rotovatör
 seo_aciklama: Tarla toprak işleme aletleri ne işe yarar? Pulluk, diskaro, kültivatör ve rotovatör farkı, birincil ve ikincil işleme, derinlik ve aşırı işleme riski.
 ozet: Tarla toprak işleme aletleri birincil (pulluk, riper) ve ikincil (diskaro, kültivatör, rotovatör) olarak ayrılır. Pulluk toprağı 20–30 cm derinlikte çevirir, rotovatör son tohum yatağını hazırlar. Alet farklarını, derinlik ve anız örtüsü etkisini, aşırı işleme ve sıkışma riskini üniversite kaynaklarıyla anlattık.
 etiketler: pulluk, diskaro, kültivatör, rotovatör, toprak işleme, tohum yatağı, anız, tarla hazırlığı
-gorsel: bekliyor
+gorsel: p28-tarla-toprak
 gorsel_alt: Tarlada traktöre bağlı pulluk ve arkasında çevrilmiş kahverengi toprak şeritleri
 urunler: raco-iki-disli-bahce-el-capasi
 kisaca: Tarla toprak işleme aletleri birincil ve ikincil diye ayrılır: Kulaklı pulluk toprağı yaklaşık 20–30 cm derinlikte çevirir ve en agresif alettir; riper (iskelet pulluk) toprağı kırar ama bütünüyle çevirmez; diskaro ve kültivatör ikincil işlemde, rotovatör ise son tohum yatağı için kullanılır. Aşırı ve ıslak toprakta işleme yapı bozar.

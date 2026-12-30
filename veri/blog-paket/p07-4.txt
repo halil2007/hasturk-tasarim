@@ -11,7 +11,7 @@ ozet: İncir dayanıklı bir ağaç olarak bilinir ama yaprak pası, mozaik, mey
 etiketler: incir hastalıkları, incir pası, incir mozaik virüsü, incir ekşimesi, meyve ağacı hastalıkları
 gorsel: p7-incir-hastalik
 gorsel_alt: İncir yaprağında pas hastalığının yaydığı kahverengi noktalar
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: İncir hastalıkları arasında en sık görülenler yaprak pası, mozaik virüsü, olgun meyvenin ekşimesi, dal kuruması ve ağır topraklarda kök çürüklüğüdür. Çoğu sorun nemli, havasız taç yapısı ve yanlış sulamayla başlar. Düzenli budama, dökülen yaprak ve meyvelerin toplanması, süzek toprak ve dengeli besleme en etkili korunma yollarıdır.
 @govde
 İncir, Ege'den Akdeniz'e, Marmara'dan Karadeniz kıyılarına kadar pek çok bahçenin vazgeçilmez ağacıdır. Kuraklığa dayanıklı, az bakımla ürün veren bir meyve olarak bilinir; bu ün büyük ölçüde haklıdır. Yine de incir hastalıkları hiç görülmez diye bir kural yoktur. Özellikle nemli yazlarda yaprakların paslanması, olgunlaşan meyvelerin ekşiyip akması ya da kış sonrası bazı dalların kuruması, bahçe sahiplerinin en sık sorduğu sorular arasındadır. Bu yazıda incirde görülen başlıca hastalıkları, belirtilerini ve kimyasala başvurmadan önce alınabilecek bahçe önlemlerini anlatıyoruz.
@@ -47,8 +47,6 @@ Kurutmalık incirde ise ağaç altında uzun süre bekleyen meyvelerde iç küfl
 Kış sonunda bazı dalların uçtan geriye doğru kuruduğunu, kabukta çökmüş, koyu renkli ve çatlak alanlar oluştuğunu fark edebilirsiniz. Bu belirtiler çoğunlukla budama yaralarından, don çatlaklarından ya da kırık dallardan giren mantarlarla ilgilidir. Önce soğuktan zarar görüp zayıflayan dallar, mantarlar için kolay bir hedeftir.
 
 Kuruyan dalları, sağlıklı dokunun birkaç santimetre altından keskin ve temiz bir makasla kesmek gerekir. Kesimden sonra makasın ağzını silmek, hastalığın diğer dallara taşınmasını önler. Kalın dalları yağmurlu ve nemli günlerde kesmemek, kesimi dalı ezmeden düzgün bir açıyla yapmak da yaraların hızlı kapanmasına yardımcı olur.
-
-[ürün:budama-makasi]
 
 Kabukta oluşan yaraların ve sızıntıların nedenlerini [ağaçta zamk akması](/agacta-zamk-akmasi) yazımızda, doğru budama zamanını ise [kış budaması](/kis-budamasi) yazımızda bulabilirsiniz.
 
@@ -96,7 +94,7 @@ ozet: Bahçedeki domatesin, kabağın ve meyve ağaçlarının verimi büyük ö
 etiketler: arı dostu bitkiler, tozlayıcılar, bal arısı, balkon bahçesi, aromatik bitkiler
 gorsel: p7-ari
 gorsel_alt: Sarı çiçek salkımlarında nektar toplayan bir bal arısı
-urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr, arzuman-biberiye-tohumu-30-adet, arzuman-papatya-tohumu-100-adet, arzuman-mor-reyhan-tohumu
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr, arzuman-biberiye-tohumu-30-adet, arzuman-papatya-tohumu-100-adet
 kisaca: Arı dostu bitkiler, bal arıları ve yaban arıları gibi tozlayıcılara nektar ve polen sağlayan, tek katlı ve açık yapılı çiçekler açan bitkilerdir. Lavanta, kekik, biberiye, fesleğen, papatya ve meyve ağaçları en bilinenleridir. İlkbahardan sonbahara kesintisiz çiçek planlamak ve bahçede kimyasal kullanımını azaltmak tozlayıcıları bahçede tutar.
 @govde
 Arı dostu bitkiler, bir bahçenin verimini belirleyen en önemli işçileri, yani fark etmediğimiz küçük tozlayıcıları beslenmeye çağırır. Domates, kabak, salatalık, çilek ve meyve ağaçlarının büyük bölümü, çiçeklerinin tozlaşması için arılara ve diğer tozlayıcılara ihtiyaç duyar. Kentleşme, çiçekli alanların azalması ve bilinçsiz ilaç kullanımı nedeniyle tozlayıcılar her yıl daha az besin bulabiliyor. İyi haber şu ki küçük bir bahçe, hatta birkaç saksılık bir balkon bile arılar için gerçek bir durak hâline gelebilir. Bu yazıda arı dostu bitkiler listesini mevsimlere göre hazırladık ve bahçenizi tozlayıcılar için nasıl daha davetkâr hâle getirebileceğinizi anlatıyoruz.
@@ -581,7 +579,7 @@ ozet: Evde yetiştirdiğiniz domates fideleri hem çeşit seçiminde özgürlük
 etiketler: domates fidesi yetiştirme, domates tohumu, fide toprağı, fide viyolü, şaşırtma
 gorsel: p7-domates-fide
 gorsel_alt: Fide viyolünde çimlenmiş genç domates fideleri
-urunler: hg-fide-topragi, hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, altinvadi-pembe-domates-tohumu-5-gr, arzuman-marmande-domates-tohumu
+urunler: hg-fide-topragi, hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, altinvadi-pembe-domates-tohumu-5-gr, arzuman-marmande-domates-tohumu, hg-vermikulit-superfine-50-lt
 kisaca: Domates fidesi yetiştirme, tohumların bahçeye dikimden 6-8 hafta önce, ince ve steril bir fide toprağına ekilmesiyle başlar. Tohumlar 20-25 derecede bir haftada çimlenir. Çıkıştan sonra bol ışık ve biraz daha serin bir ortam, bodur ve güçlü fideler sağlar. Gerçek yapraklar çıkınca şaşırtma yapılır, dikimden önce fideler dış ortama alıştırılır.
 @govde
 Bahçede ya da balkonda domates yetiştirmenin en keyifli yollarından biri, fideleri kendiniz hazırlamaktır. Hazır fide almak pratik olsa da kendi fidelerinizi yetiştirdiğinizde, sevdiğiniz bir köy domatesinin ya da pembe domatesin tohumunu seçebilir, fidelerin ne kadar sağlıklı büyüdüğünü baştan sona takip edebilirsiniz. Domates fidesi yetiştirme, birkaç temel kurala dikkat edildiğinde yeni başlayanların bile kolayca başarabileceği bir iştir. Kasım ve aralık ayları, ilkbahar için çeşit seçmek, tohum ve malzeme hazırlamak için de ideal bir zamandır. Bu yazıda tohumdan dikime hazır, güçlü bir fideye uzanan yolu adım adım anlatıyoruz.
@@ -682,7 +680,7 @@ ozet: Mercimek, kurak ve kireçli topraklarda yetişebilen, kendi azotunun büy�
 etiketler: mercimek gübreleme, kırmızı mercimek, yeşil mercimek, baklagiller, tarla bitkileri
 gorsel: p7-mercimek
 gorsel_alt: Tarlada sık sıralar hâlinde büyüyen mercimek bitkileri
-urunler: guanokalong-yarasa-gubresi-toz, kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Mercimek gübreleme, baklagil olan bu bitkinin azotunu kendisinin bağlaması nedeniyle fosfora ve toprak sağlığına odaklanır. Ekimde fosfor tohum yakınına verilir, azot yalnızca başlangıç için ve çok az miktarda gerekir. Kireçli topraklarda demir ve çinko eksikliği, tuzlu ve su biriken alanlar mercimekte verimi en çok düşüren etkenlerdir.
 @govde
 Mercimek, Anadolu'nun en eski kültür bitkilerinden biridir ve mercimek gübreleme konusu, bu yüzden çiftçilerimizin en çok tartıştığı başlıklardandır. Güneydoğu Anadolu'nun geniş tarlalarında kışlık olarak ekilen kırmızı mercimek ile İç Anadolu'da yazlık ekilen yeşil mercimek, hem sofralarımızın hem de ekim nöbetinin vazgeçilmez parçalarıdır. Kurak koşullara ve fakir topraklara uyum sağlayabilen bu bitki, çoğu zaman "gübre istemez" denilerek ihmal edilir. Oysa doğru planlanmış bir mercimek gübreleme programı, az girdiyle verimi ve dane kalitesini belirgin şekilde artırabilir. Bu yazıda mercimeğin besin ihtiyacını, hangi besinlerin gerçekten önemli olduğunu ve gübrede yapılan pahalı hataları anlatıyoruz.
@@ -706,8 +704,6 @@ Bir önceki yıl tarlaya bol azotlu gübre verilmişse ya da mercimek, iyi gübr
 Mercimek gübrelemenin asıl konusu fosfordur. Fosfor, kök gelişimini, nodül oluşumunu, çiçeklenmeyi ve dane dolumunu doğrudan etkiler. Fosforu yetersiz topraklarda mercimek kısa boylu kalır, az bakla bağlar ve verim düşer. Ülkemizin mercimek tarlalarının büyük bölümünü oluşturan kireçli topraklarda fosfor, toprakta kalsiyumla bağlanarak bitkinin alamayacağı forma geçme eğilimindedir. Bu yüzden fosforlu gübrenin serpme yerine ekimle birlikte, tohumun yakınına banda verilmesi çok daha etkilidir.
 
 Küçük tarlalarda ve bahçelerde organik bir fosfor kaynağı olarak toz guano, ekimden önce toprağa karıştırılabilir.
-
-[ürün:guanokalong-yarasa-gubresi-toz]
 
 Gübre etiketindeki besin oranlarını doğru okumak için [NPK nedir, gübre etiketi](/npk-nedir-gubre-etiketi) yazımıza göz atabilirsiniz.
 

@@ -9,7 +9,7 @@ seo_baslik: Bahçe Topluluğu Kurmak: Mahallede Adım Adım Rehber
 seo_aciklama: Bahçe topluluğu kurmak için çekirdek ekip, ortak alan ve izin, toprak testi, kurallar, tohum ve fide takası ile bilgi paylaşımı adımlarını anlattık.
 ozet: Bahçe topluluğu kurmak, mahalledeki bahçıvanları, balkon yetiştiricilerini ve meraklıları bir araya getirip tohum, fide ve bilgi paylaşımına dönüştürmektir. Çekirdek ekibi, ortak alan arayışını ve izni, toprak testini, kuralları ve etkinlik fikirlerini yazdık.
 etiketler: bahçe topluluğu, mahalle bahçesi, tohum takası, ortak bahçe, kent bostanı, bilgi paylaşımı
-gorsel: bekliyor
+gorsel: bahce-toplulugu-kurmak
 gorsel_alt: Mahalle sakinlerinin ortak bir bahçede yükseltilmiş yataklara fide dikip birlikte sulama kabı taşıdığı bir gün
 urunler: moduler-yukseltilmis-bahce-yatagi-217-litre, bahce-topragi-canlandirma-seti
 kisaca: Bahçe topluluğu kurmak için önce 5–10 kişilik bir çekirdek ekip, ortak bir amaç ve basit kurallar belirleyin; ardından bir alan bulup sahibinden yazılı izin alın, toprağı test ettirin ve işleyişi (sulama, tohum takası, sorumluluk) netleştirin. Alan olmasa da tohum takası ve bilgi paylaşımıyla balkon düzeyinde topluluk kurulabilir.
@@ -114,7 +114,7 @@ seo_baslik: Minyatür Bahçe: Saksıda Küçük Peyzaj ve Peri Bahçesi
 seo_aciklama: Minyatür bahçe nasıl yapılır? Kap ve drenaj seçimi, yavaş büyüyen bitkiler, toprak katmanı, taş ve figür yerleşimi ile sulama ve bakım ipuçlarını anlattık.
 ozet: Minyatür bahçe, bir saksıda ya da sığ bir kapta küçük bir peyzaj kurmaktır. Kap ve drenaj seçimini, yavaş büyüyen ve küçük bitkileri, toprak katmanlarını, taş ve yol yerleşimini, sulama ve bakımı yazdık; peri bahçesi için figür ve süs önerilerini ekledik.
 etiketler: minyatür bahçe, peri bahçesi, küçük peyzaj, sukulent bahçe, saksı bahçesi, çocukla bahçe
-gorsel: bekliyor
+gorsel: minyatur-bahce
 gorsel_alt: Geniş sığ bir kapta küçük sukulentler, ince çakıl yol, küçük taşlar ve minik bir ahşap köprüden oluşan minyatür bahçe
 urunler: kaktus-ve-sukulent-topragi, dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm
 kisaca: Minyatür bahçe için drenaj deliği olan sığ ve geniş bir kap seçin, altına drenaj katmanı ve hafif bir toprak koyun; küçük ve yavaş büyüyen bitkileri (sukulentler, mini çimler, yosun) gruplayın. Aynı su isteğindeki bitkileri birlikte kullanın, taş ve çakılla yollar çizin, sulamayı ölçülü yapın; aşırı sulama en sık hatadır.
@@ -206,7 +206,7 @@ seo_baslik: Arpada Gübreleme: Taban, Üst Gübre ve Kardeşlenme
 seo_aciklama: Arpada gübreleme nasıl yapılır? Taban ve üst gübre ayrımı, azotun kardeşlenme dönemindeki yeri, kuru ve sulu koşul farkı ve toprak analizinin önemi.
 ozet: Arpada gübreleme, ekimde taban gübresi ve kardeşlenme döneminde azotlu üst gübre olarak iki aşamada yürür. Azotun nasıl bölüneceğini, kuru ve sulu koşulda farkı, toprak analizinin ve resmî yayınların rolünü, aşırı azotun riskini ve ocak şubat dönemi kontrolünü yazdık.
 etiketler: arpa gübreleme, kardeşlenme, azotlu gübre, taban gübresi, üst gübre, hububat
-gorsel: bekliyor
+gorsel: arpada-gubreleme
 gorsel_alt: Kış sonunda yeşeren arpa tarlasında kardeşlenmiş bitkiler ve yanında kardeş sayımı için kazılmış bir bitki
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Arpada gübreleme iki aşamalıdır: ekimde fosforlu gübrenin tamamı ve azotun bir bölümü taban gübresi olarak, kalan azot kardeşlenme döneminde üst gübre olarak verilir. Kuru koşulda azot daha az, sulu koşulda daha çok gerekir; doz toprak analizine ve bölgeye göre belirlenir. Kardeşlenme dönemi (kış sonu, erken ilkbahar) üst gübre için kritik zamandır.

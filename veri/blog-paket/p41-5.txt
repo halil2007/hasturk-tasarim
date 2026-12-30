@@ -9,7 +9,7 @@ seo_baslik: Balkon Domatesi Çeşitleri: Saksıda Boy Atmayanlar
 seo_aciklama: Balkon domatesi çeşitleri arasında bodur, oturak ve kiraz tipleri saksıya en uygunlardır. Sırık çeşit de büyük kapta olur; saksı hacmi ve destek tablosu.
 ozet: Balkon için domates seçerken çeşidin boyunu ve büyüme tipini bilmek, saksı hacmi kadar önemlidir. Bodur, oturak, yarı sırık ve sırık tiplerini, saksı hacimlerini ve balkonda hangi tipin sorunsuz yetişeceğini üniversite kaynakları ışığında karşılaştırdık.
 etiketler: balkon domatesi, bodur domates, oturak domates, kiraz domates, saksıda domates, domates çeşitleri
-gorsel: bekliyor
+gorsel: balkon-domatesi-cesitleri
 gorsel_alt: Balkon korkuluğunun yanında kırmızı meyve vermiş bodur bir domates bitkisi ve geniş bir saksı
 urunler: ayas-beyaz-bodur-domates-ata-tohumu-50-adet, solucan-gubreli-sebze-topragi, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Balkonda saksı domatesi için en uygun tipler bodur ve oturak (sınırlı boylu) çeşitler ile küçük meyveli kiraz tipleridir; sırık gerektirmez ve küçük kapta meyve verir. Sırık çeşitler büyük kap ve düzenli sürgün alma ister. Kiraz tipleri için yaklaşık 8-20, orta boy oturak çeşitler için en az 20 litre toprak düşünün.
@@ -34,7 +34,7 @@ Tablodaki boy değerleri kaba bir fikir içindir; çeşit, ışık ve kap büyü
 
 ## Saksı hacmi ne olmalı?
 
-Üniversite yayım servislerinin saksı domatesi rehberleri, küçük kiraz tiplerinin yaklaşık 12-18 inç (30-45 cm) derinlikte ve iki beş galonluk (yaklaşık 8-19 litre) bir kapta yetiştirilebildiğini, sınırlı boylu büyük meyveli çeşitler için ise en az beş galonluk (yaklaşık 19 litre) kap gerektiğini belirtiyor. Bu bilgiler [Clemson Üniversitesi'nin saksıda domates yayınında](https://hgic.clemson.edu/tomatoes-in-containers/) ve [Tennessee Üniversitesi'nin saksı domatesi notunda](https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/D142.pdf) görülen çerçeveyle uyumlu. Daha büyük hacim, daha geniş nem tamponu demektir: sıcak balkonda küçük bir saksı bir iki saatte kururken büyük saksı daha uzun idare eder.
+Üniversite yayım servislerinin saksı domatesi rehberleri, küçük kiraz tiplerinin yaklaşık 12-18 inç (30-45 cm) derinlikte ve iki ile beş galonluk (yaklaşık 8-19 litre) bir kapta yetiştirilebildiğini, sınırlı boylu büyük meyveli çeşitler için ise en az beş galonluk (yaklaşık 19 litre) kap gerektiğini belirtiyor. Bu bilgiler [Clemson Üniversitesi'nin saksıda domates yayınında](https://hgic.clemson.edu/tomatoes-in-containers/) ve [Tennessee Üniversitesi'nin saksı domatesi notunda](https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/D142.pdf) görülen çerçeveyle uyumlu. Daha büyük hacim, daha geniş nem tamponu demektir: sıcak balkonda küçük bir saksı bir iki saatte kururken büyük saksı daha uzun idare eder.
 
 Pratik kural: bitki ne kadar iri olacaksa kap o kadar büyük olsun. Pencere önündeki mini kiraz için 8 litre, bodur çeşitler için yirmi litre, sırık çeşitler için kırk litreye yakın bir kap, sezon boyu daha az sulama ve daha sağlıklı bir bitki demektir. Kabın dibinde mutlaka drenaj deliği olmalı; su kökte birikirse domates çürür.
 
@@ -108,7 +108,7 @@ seo_baslik: Solan Çiçekleri Temizleme: Yeniden Çiçek Açtırma
 seo_aciklama: Solan çiçekleri temizleme petunya, sardunya, kadife ve zinya gibi yazlıkları yeniden çiçeğe zorlar. Hangi bitkide, nasıl ve ne sıklıkla yapılacağını öğrenin.
 ozet: Saksıdaki çiçeklerin yarısı solduğunda makası almalı mı? Solan çiçekleri temizlemenin hangi yazlıkları yeniden çiçeklendirdiğini, hangi bitkide işe yaramadığını, petunyada neden başka bir yöntem gerektiğini ve temizlikten sonra neler yapılacağını anlattık.
 etiketler: solan çiçek, çiçek temizleme, yazlık çiçekler, petunya, sardunya, çiçek açtırma
-gorsel: bekliyor
+gorsel: solan-cicekleri-temizleme
 gorsel_alt: Bir saksıdaki sardunya çiçek başlarının arasında solmuş çiçeği parmaklarıyla koparan el
 urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hg-cicek-topragi, hasturk-kati-solucan-gubresi
 kisaca: Solan çiçekleri temizlemek, tohum yapmaya yönelen enerjiyi yeni tomurcuğa çevirdiği için petunya, sardunya, kadife, zinya ve aslanağzı gibi yazlıklarda yeniden çiçek açtırır. Solan çiçeği sapıyla birlikte, yaprak ya da yan sürgünün hemen üstünden kesin; petunyada ise uzayan sürgünleri kırparak toparlayın. Sümbül, nergis ve çiğdemde yapraklar kesilmez.
@@ -208,7 +208,7 @@ seo_baslik: Tırmanıcı Bitki Filesi: Göz Aralığı ve Kurulum
 seo_aciklama: Tırmanıcı bitki filesi seçerken fasulye ve salatalık için 10-15 cm kareli ağ, bezelye için daha sık ağ uygundur. Göz aralığı, malzeme, kurulum ve sezon sonu.
 ozet: Fasulye, bezelye ve salatalık için file alırken göz aralığı, kalınlık ve malzeme sorusu karışık gelir. Hangi sebzenin hangi ağ aralığında rahat tırmandığını, kurulumun doğru gerginlikte nasıl yapılacağını ve sezon sonunda filenin nasıl sökülüp saklanacağını anlattık.
 etiketler: tırmanıcı file, fasulye desteği, salatalık desteği, dikey bahçe, bitki ağı, bahçe düzeni
-gorsel: bekliyor
+gorsel: tirmanici-bitki-filesi-fasulye
 gorsel_alt: Bir bahçe yatağının kenarına gerilmiş kareli ağın üstünde tırmanan fasulye sürgünleri
 urunler: sebze-yatagi-bitki-destek-unitesi-110-cm-genislikteki-yataklar-icin, arzuman-genis-sirik-fasulye-tohumu-helda-tipi-50-gr, altinvadi-salatalik-tohumu-sirik-f1-5-gr
 kisaca: Tırmanıcı bitki filesinde fasulye ve salatalık için yaklaşık 10-15 cm kareli (4-6 inç) ağ genellikle uygundur; bezelye ve ince tutunma kollu bitkiler için daha sık, 5-10 cm göz aralığı iş görür. Çok ince göz hasadı zorlaştırır, çok geniş göz sürgünü tutmaz. Fileyi gergin kurun, rüzgâra karşı sağlam direklere bağlayın.
@@ -315,10 +315,10 @@ seo_baslik: Huş Ağacı Yetiştirme: Yer, Kök ve Bakım Rehberi
 seo_aciklama: Huş ağacı yetiştirme serin, nemli ve güneşli yerde başarılır; sığ kökleri yapıdan uzak, kök bölgesi malçlı ve sulu tutulmalıdır. Tür seçimi, dikim ve budama.
 ozet: Beyaz gövdeli huş ağacı bahçede güzel görünür ama her yerde yaşamaz. Hangi iklim ve toprakta yetiştiğini, kökleri yüzünden evden ne kadar uzağa dikilmesi gerektiğini, doğru tür seçimini, dikim ve sulamayı, bronz huş delicisi riskini anlattık.
 etiketler: huş ağacı, beyaz gövdeli ağaç, kök sistemi, bahçe ağacı seçimi, huş delicisi, ağaç dikimi
-gorsel: bekliyor
+gorsel: hus-agaci-yetistirme-beyaz
 gorsel_alt: Beyaz kabuğu bantlar halinde soyulan, ince dallı genç bir huş ağacı ve çevresine serilmiş malç
 urunler: hg-fidan-topragi, dogal-orman-topragi-humuslu, hasturk-humix-sivi-humik-asit
-kisaca: Huş ağacı yetiştirme serin iklimde, güneşli ama kök bölgesi nemli ve gölgeli kalan bir yerde başarılır. Kökleri sığ ve yaygındır; kuru, sıcak ve sıkışık toprakta stres görür, bu yüzden dibine çim ya da başka bitki dikmeyip malç serin ve kuraklıkta derin sulayın. Beyaz gövdeli türler bronz huş delicisine açıktır; budamayı geç sonbahar ile mart arasında yapın.
+kisaca: Huş ağacı yetiştirme serin iklimde, güneşli ama kök bölgesi nemli ve gölgeli kalan bir yerde başarılır. Kökleri sığ ve yaygındır; kuru, sıcak ve sıkışık toprakta stres görür, dibine malç serin ve kuraklıkta derin sulayın. Budamayı yaprak dökümünden kış ortasına kadar yapın; ilkbaharda kesilen huş özsu akıtır.
 @govde
 Bir bahçe dergisinin kapağında beyaz gövdeli, ince dallı bir huş ağacı gördünüz ve kendi bahçenize bir tane dikmek istiyorsunuz. Güzel bir hayal, ama huş ağacı yetiştirme sandığınızdan daha çok iklim, toprak ve yer seçimi işidir. Serin ve nemli yörelerin ağacı olan huş, sıcak ve kurak yaz bölgelerinde zorlanır; sığ kökleri de bahçe düzeninizde bazı sınırlar koyar. Aşağıda hangi koşulda yaşadığını, kökleri hakkındaki gerçekleri, tür seçimini ve temel bakım adımlarını anlatıyoruz.
 
@@ -344,7 +344,7 @@ Kök sistemi yapıya zarar verir mi sorusunun doğru cevabı mesafedir. Huşun k
 
 ## Doğru tür seçimi: beyaz görünenler her zaman en iyisi değil
 
-Huş türleri arasında en çok istenen, kar gibi beyaz gövdeli olanlardır; ama beyaz gövdeli türlerin en büyük sorunu bronz huş delicisidir. [California Üniversitesi'nin entegre zararlı yönetimi sayfası](https://ipm.ucanr.edu/PMG/GARDEN/PLANTS/INVERT/bronzebirchborer.html), beyaz kabuklu huş türlerinin (örneğin Betula jacquemontii ve B. pendula) bu böceğe özellikle açık olduğunu belirtiyor ve bu türlerden kaçınılmasını öneriyor. [Rutgers Üniversitesi'nin yayını](https://plant-pest-advisory.rutgers.edu/native-white-birches-their-resistance-to-the-bronze-birch-borer) ise nehir huşunun (Betula nigra) bu böceğe karşı güçlü bir direnç gösterdiğini aktarıyor.
+Huş türleri arasında en çok istenen, kar gibi beyaz gövdeli olanlardır. Kuzey Amerika'da bu türlerin en büyük sorunu bronz huş delicisidir; bu böcek Türkiye'de yaygın bir zararlı olarak bilinmez, ama kaynaklar stres altındaki huşun böceklere açık hâle geldiğini anlatırken iyi bir ders verir. [California Üniversitesi'nin entegre zararlı yönetimi sayfası](https://ipm.ucanr.edu/PMG/GARDEN/PLANTS/INVERT/bronzebirchborer.html), beyaz kabuklu huş türlerinin (örneğin Betula jacquemontii ve B. pendula) bu böceğe özellikle açık olduğunu belirtiyor ve bu türlerden kaçınılmasını öneriyor. [Rutgers Üniversitesi'nin yayını](https://plant-pest-advisory.rutgers.edu/native-white-birches-their-resistance-to-the-bronze-birch-borer) ise nehir huşunun (Betula nigra) bu böceğe karşı güçlü bir direnç gösterdiğini aktarıyor.
 
 | Tür | Gövde | Böcek riski | Not |
 |---|---|---|---|
@@ -381,11 +381,11 @@ Huş kuraklığa gelmez. UF/IFAS yayını kurak havalarda su stresini önlemek i
 
 Gübre konusunda abartmayın. Aşırı azot yumuşak sürgün verir ve ağacı stres ve böceklere daha açık hale getirir. Genç ağaca ilk yıl gübre vermek yerine kök bölgesini organik maddeyle beslemek yeterlidir.
 
-## Bronz huş delicisi: tepeden kuruma
+## Tepe kuruması: stres altındaki huşu böcekler bulur
 
-Bronz huş delicisi (Bronze birch borer), huş ağaçlarının en ciddi böcek zararlısıdır. Rutgers kaynağına göre bu böcek bir inçten kalın dallara saldırır ve özellikle kabuk yaralarına çekilir; zarar gören ağaçlar önce tepede gerilemeye başlar. Oregon'un orman kurumu bilgi notu da kuraklığın ve böcek zararının birlikte hareket ettiğini belirtiyor. Yani sulanan ve stres görmeyen ağaç, böceğe karşı daha dirençlidir.
+Bronz huş delicisi (Bronze birch borer), Kuzey Amerika'da huş ağaçlarının en ciddi böcek zararlısıdır. Rutgers kaynağına göre bu böcek bir inçten kalın dallara saldırır ve özellikle kabuk yaralarına çekilir; zarar gören ağaçlar önce tepede gerilemeye başlar. Oregon'un orman kurumu bilgi notu da kuraklığın ve böcek zararının birlikte hareket ettiğini belirtiyor. Yani sulanan ve stres görmeyen ağaç, böceğe karşı daha dirençlidir.
 
-California kaynağı budamayı geç sonbahar ile mart arasında yapmayı, çünkü bu dönemde erişkin böceklerin uçmadığını ve taze budama yaralarına çekildiklerini belirtiyor. Mayıs ayında budama yapmaktan kaçının; hem bu nedenle hem de ilkbaharda ağaçtan özsuyu aktığı için. Böcek şüphesi varsa tepe dallarında kuruma, kabukta D şeklinde küçük çıkış delikleri ve dallarda ölüm arayın; ilaç ve uygulama için il/ilçe tarım müdürlüğüne ve ziraat mühendisine başvurun.
+Huşu budamak için en uygun dönem yapraklar döküldükten sonra başlayan ve kış ortasına kadar süren dönemdir. Kış sonu ve ilkbaharda kesilen huşun yarasından bol özsu akar; California kaynağı da büyüme mevsiminde açılan taze yaraların böcekleri çektiğini belirtiyor. Bu yüzden mayısta yalnızca kırık ve ölü dalı alın. Tepe dallarında kuruma, kabukta küçük çıkış delikleri ya da dallarda ölüm görürseniz ilaç ve uygulama kararı için il/ilçe tarım müdürlüğüne ve ziraat mühendisine başvurun.
 
 ## Saksıda ve küçük bahçede huş olur mu?
 
@@ -402,10 +402,10 @@ S: Huş ağacının kökleri evin temeline zarar verir mi?
 C: Kökleri sığ ve yayvandır; çoğunlukla temelden çok yola, çite ve boruya zarar verme riski taşır. Güvenlik için binalardan ve borulardan en az ağaç boyunun yarısı kadar, mümkünse beş altı metre uzağa dikin.
 
 S: Huş ağacı ne zaman budanır?
-C: Geç sonbahar ile mart arasında. Bu dönemde bronz huş delicisi uçmaz; mayıs gibi bahar ve yaz aylarında budama hem böcek riski hem de özsuyu akışı nedeniyle önerilmez.
+C: Yapraklar döküldükten sonra, kış ortasına kadar. Kış sonu ve ilkbaharda kesilen huş yarasından bol özsu akıtır; yazın açılan taze yaralar da böcekleri çeker. Mayısta yalnızca kırık ve ölü dallar alınır.
 
 S: Huş ağacı için en dayanıklı tür hangisidir?
-C: Beyaz gövdeli türler bronz huş delicisine açıktır. Nehir huşu (Betula nigra) bu böceğe karşı güçlü bir direnç gösterdiği için riski düşük, sıcak ve nemli koşullara daha toleranslı bir seçenektir.
+C: Kuzey Amerika kaynakları beyaz gövdeli türlerin bronz huş delicisine açık olduğunu belirtir; bu böcek Türkiye'de yaygın değildir ama kuraklık stresi her huşu zayıflatır. Nehir huşu (Betula nigra) bu böceğe karşı güçlü bir direnç gösterdiği için riski düşük, sıcak ve nemli koşullara daha toleranslı bir seçenektir.
 
 ### YAZI
 slug: gul-yaprak-arisi-yapragi-delik-desik-eden-larva-ve-sarmal-kivrilmalar
@@ -418,7 +418,7 @@ seo_baslik: Gül Yaprak Arısı: Larva Zararı ve Elle Mücadele
 seo_aciklama: Gül yaprak arısı larvaları mayısta yaprağın yumuşak dokusunu yer, damarlar kalır. Tırtıldan farkı, sarmal yapraklar ve ilaçsız mücadele yolları.
 ozet: Mayısta gül yapraklarında pencere camı gibi şeffaflaşan alanlar ya da tüp gibi sarılan yapraklar görüyorsanız sorumlu gül yaprak arısı olabilir. Larvanın nasıl tanındığını, tırtıl ve yaprak biti ile farkını, elle toplama ve su jetiyle mücadeleyi anlattık.
 etiketler: gül yaprak arısı, gül zararlıları, roseslug, yaprak kıvrılması, larva, gül bakımı
-gorsel: bekliyor
+gorsel: gul-yaprak-arisi-yapragi-delik
 gorsel_alt: Üst yüzeyi yenmiş, damarları kalmış şeffaflaşmış bir gül yaprağı ve üzerinde küçük yeşil bir larva
 urunler: sgs-3-fonksiyonlu-sulama-tabancasi, hg-gul-topragi-gullere-ozel-toprak-karisimi, hasturk-kati-solucan-gubresi
 kisaca: Gül yaprak arısı larvaları mayısta yaprağın yumuşak dokusunu yiyip damarları bırakarak şeffaf pencere gibi bölgeler oluşturur; bazı arı türleri yaprak kenarını tüp gibi sarar. Yılda çoğunlukla tek kuşak olur ve bitkinin sağlığını çoğunlukla ciddi bozmaz. Az larva elle toplanır ya da güçlü su jetiyle düşürülür.
@@ -520,7 +520,7 @@ ozet: Cam balkon sera gibi görünür ama sera değildir. Cam balkonun hangi iş
 etiketler: balkon serası, cam balkon, mini sera, fide yetiştirme, balkon bahçesi, sera havalandırma
 gorsel: bekliyor
 gorsel_alt: Cam balkonda iki katlı galvaniz rafta dizilmiş fide tepsileri ve güneş ışığı
-urunler: galvaniz-kucuk-sera-rafi-iskeleti-3-katli-88x46x111-cm, galvaniz-oda-ve-balkon-rafi-iskeleti-4-katli-88x46x153-cm, galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm
+urunler: serinova-fide-yetistirme-fanusu, golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60
 kisaca: Balkon serası cam balkonda kısmen mümkündür: cam balkon rüzgârı ve soğuğu keser, fide ve erken sebze için güvenli bir ortam sağlar. Ama gerçek bir sera kadar havalandırılamadığı için yaz ısısında aşırı ısınır; bu yüzden açılabilir paneller, dışarıdan gölgeleme ve termometre şarttır. Raf düzeniyle dikey alanı kullanın.
 @govde
 Nisan sonunda cam balkon kapandı, güneş içeriyi bir sera gibi ısıttı ve aklınızdan şu geçti: "Burada fide yetiştirsem, hatta domatesi erkenden alsam?" Balkon serası fikri cazip; çünkü gerçekten de cam balkon, sera ile ortak özelliklere sahip. Ama aralarındaki farklar, özellikle mayıstan sonra, bitkiler için ciddi sonuçlar doğurabiliyor. Aşağıda cam balkonun sera olarak hangi işleri iyi yaptığını, nerede zorlandığını ve bunu yönetmenin yollarını anlattık.
@@ -574,13 +574,13 @@ Balkon serası aynı zamanda ev bitkilerini mayısta dışarıya hazırlamak iç
 
 ## Dikey kullanım: raf düzeni
 
-Cam balkonun genelde dar olması, raflı bir düzeni zorunlu kılar. Yere düz yerleştirilen saksılar hem yer kaplar hem de gün boyu aynı ışığı almaz; katlı bir raf ışığı ve alanı yönetir. Galvaniz iskeletli raflar nemli ortamda paslanmaya dayanıklıdır; üzerlerine istediğiniz malzemeden tabla kestirerek yerleştirebilirsiniz. Ürün sayfasına göre 88 × 46 × 111 cm'lik küçük sera rafı iskeleti 3 katlı, 2 bölümlü; küçük alanda 6 bölmeli fide düzeni sağlıyor ve balkon serası gibi alanlar için uygun olarak anılıyor. Tablalar pakete dahil değil, yalnızca galvaniz iskelet gönderiliyor.
+Cam balkonun genelde dar olması, raflı bir düzeni zorunlu kılar. Yere düz yerleştirilen saksılar hem yer kaplar hem de gün boyu aynı ışığı almaz; katlı bir raf ışığı ve alanı yönetir. Nemli ortamda paslanmayan metal ya da plastik raflar uzun ömürlüdür; derinliği 35–45 cm civarında bir raf dar balkonda geçişi kapatmaz. Tohum çimlendirecekseniz rafın bir katına şeffaf kapaklı bir fide fanusu koymak işe yarar: Serinova Fide Yetiştirme Fanusu, ürün açıklamasına göre drenaj delikli hazne ve şeffaf kapaktan oluşan bir mini seradır; kapak kapalıyken nem yüksek kalır.
 
-[ürün:galvaniz-kucuk-sera-rafi-iskeleti-3-katli-88x46x111-cm]
+[ürün:serinova-fide-yetistirme-fanusu]
 
-Daha uzun bir raf gerekiyorsa, aynı serinin oda ve balkon rafı 88 × 46 × 153 cm ölçülerinde ve 4 katlı; ürün açıklamasında hem iç hem dış mekânda kullanıldığı ve galvaniz profilin paslanmaya dayanıklı olduğu belirtiliyor. Çok dar balkonlar için derinliği 36 cm olan dar balkon rafı iskeleti de 12 saksı yeri sunuyor.
+Sebzeyi saksı yerine tek bir yatakta toplamak isterseniz tekerlekli bir balkon yatağı ışığa göre yer değiştirebilir. Gölgelikli Tekerlekli Sehpalı Sebze Yatağı, ürün açıklamasına göre 60 × 112 × 30 cm'lik yatağı bel hizasında taşır; frenli tekerlekleri yatağı güneşe ya da gölgeye kaydırıp sabitlemeye, yatağın üstündeki gölgelik çerçevesi de yazın gölge filesi germeye yarar.
 
-[ürün:galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm]
+[ürün:golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 Raf düzenlerken en çok ışık alan katı fideler ve ışık seven bitkiler için ayırın; alt katlara yeşillik ve gölgeye dayanıklı bitkileri koyun. Üst katlar daha sıcak olur, bu yüzden duvara yakın ve en üst rafa ısıya hassas bitki koymayın. Rafın yükünü ve balkonun taşıma kapasitesini bilmeden ağır, ıslak toprak dolu kaplar yerleştirmeyin; yük konusunda emin değilseniz hafif kapları tercih edin.
 

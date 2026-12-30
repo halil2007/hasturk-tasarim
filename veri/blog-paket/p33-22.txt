@@ -9,7 +9,7 @@ seo_baslik: Mikroklima Nedir? Bahçede Farklı İklim Köşeleri
 seo_aciklama: Mikroklima nedir? Bahçede soğuk hava gölü, güneye bakan duvar, rüzgâr ve gölge köşelerinin bitkiye etkisi; kendi bahçenizin iklim haritasını çıkarma adımları.
 ozet: Mikroklima, aynı bahçenin içinde bile farklı sıcaklık, rüzgâr, nem ve ışık koşullarına sahip küçük alanlardır. Güneye bakan duvar sıcak, çukur köşe soğuk, çit arkası rüzgârsızdır. Bu köşeleri tanıyan bahçıvan hassas bitkiyi doğru yere dikip don zararından korunur.
 etiketler: mikroklima, bahçe iklimi, soğuk hava gölü, don cebi, güneye bakan duvar, rüzgâr
-gorsel: bekliyor
+gorsel: p33-mikroklima
 gorsel_alt: Güneşli taş duvar dibinde açmış bitkiler ve gölgede kalan serin bahçe köşesi
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, hg-fide-topragi, solucan-gubreli-sebze-topragi
 kisaca: Mikroklima, bir bahçenin içindeki küçük alanların kendine özgü sıcaklık, rüzgâr, nem ve ışık koşuludur. Güneye bakan duvar dibi daha sıcak, alçak köşe ve çukur daha soğuk, çit arkası daha korunaklıdır. Bu farkları ölçüp haritalamak, hassas bitkiyi doğru yere dikmenin en ucuz yoludur.
@@ -110,9 +110,9 @@ seo_baslik: Pergola Yapımı: Ahşap Ölçüler ve Bağlantılar
 seo_aciklama: Pergola yapımı nasıl yapılır? Ahşap direk, kiriş ve mertek ölçüleri, mertek aralığı, temel ve bağlantı detayları ile 3 x 3 metrelik örnek malzeme listesi.
 ozet: Ahşap pergola, dört direk, iki kiriş ve üst mertek sırasından oluşur. Direk kesiti, direk aralığı ve mertek aralığı yapının dayanımını ve gölge miktarını belirler. Bağlantılar civata ve köşebentle, direk ayağı toprakla temas etmeyecek biçimde yapılır.
 etiketler: pergola yapımı, ahşap pergola, pergola ölçüleri, direk, kiriş, mertek, bahçe gölgeliği
-gorsel: bekliyor
+gorsel: p33-pergola
 gorsel_alt: Bahçede dört direk üzerine kurulmuş, üstü ince merteklerle örtülü ahşap pergola iskeleti
-urunler: galvaniz-kutu-profil-30x30x1-2-mm-150-cm, 30x30-mm-kutu-profillerde-uyumlu-dort-kollu-profil-konnektoru-no-10-1, m6-x-35-bombe-basli-civata-ve-flansli-somun-seti-galvaniz-profil-baglantisi
+urunler: galvaniz-bahce-kemeri-duz-cati-1-bolum, galvaniz-bahce-kemeri-kesik-cati-1-bolum
 kisaca: Pergola yapımında dört ana parça vardır: direkler, ana kirişler, mertekler ve bağlantılar. 3 x 3 metrelik bir ahşap pergola için pratikte en az 10 x 10 cm direk, 5 x 15 cm kiriş ve 30-50 cm aralıklı mertek kullanılır; direk ayağı toprağa gömülmez, temel üzerine metal ayakla bağlanır. Kesin ölçüler yerel yük ve yönetmeliğe bağlıdır.
 @govde
 Bahçede gölge istediğinizde en çabuk akla gelen çözüm pergoladır; ama rüzgârda sallanan, ilk kışta çürüyen, bitki ağırlığını taşıyamayan pergola yapmak da çok kolaydır. Pergola yapımı bir marangoz işi gibi görünse de arkasındaki mantık basittir: Yükü direklere taşıtmak, direkleri çürümeden zemine bağlamak ve bağlantıları rüzgâra karşı sağlam yapmak. Aşağıda ahşap pergola için pratik ölçüleri, bağlantı yöntemlerini, bir örnek malzeme listesini ve sık yapılan hataları anlatıyoruz.
@@ -188,9 +188,9 @@ Boyayın ve koruyun | Tüm yüzeyleri ve kesim uçlarını vernik ya da yağla i
 
 Ahşabın bakım gerektirmesinden çekinenler için galvaniz profil iskeleti bir seçenektir.
 
-[ürün:galvaniz-kutu-profil-30x30x1-2-mm-150-cm, 30x30-mm-kutu-profillerde-uyumlu-dort-kollu-profil-konnektoru-no-10-1]
+[ürün:galvaniz-bahce-kemeri-duz-cati-1-bolum]
 
-Galvaniz Kutu Profil 30x30x1,2 mm (150 cm), ürün açıklamasına göre gölgelik ve kafes gibi kaynaksız yapı projelerinde kullanılan bir profildir; kare delikleri M6 civatalı konnektörlerle birleşir. Dört kollu profil konnektörü aynı profillerle kaynaksız birleşim sağlar. Bu parçaların yük taşıma sınırları üründe verilmediği için büyük açıklıklı bir pergolada kullanmadan önce tasarımınızı doğrulayın; hafif gölgelik ve kemer gibi yapılar için uygun olabilir.
+Tam boy bir pergola yerine bahçe girişine ya da iki yatak arasına bir geçiş kemeri yetiyorsa hazır metal kemer pratik bir ara çözümdür. Galvaniz Bahçe Kemeri Düz Çatı 1 Bölüm, ürün açıklamasına göre 158 × 81 × 234 cm ölçüsündedir; iskeleti aynı boyda 30 × 30 × 1,2 mm galvaniz kutu profillerden oluşur, profiller konnektörlere oturtulup civata ve somunla sabitlenir, kaynak gerekmez. Sarmaşık gül ve yasemin gibi tırmanıcıları taşımak için kullanılır; oturma alanını gölgeleyen geniş bir pergolanın yerini tutmaz.
 
 ## Pergolaya bitki yetiştirmek
 
@@ -232,9 +232,9 @@ seo_baslik: Ürün Depolama Koşulları: Sıcaklık ve Nem Tablosu
 seo_aciklama: Ürün depolama koşulları sebze ve meyveye göre değişir. Marul, lahana, soğan, elma, armut, domates ve kabak için sıcaklık ve nem tablosu ile etilen uyarıları.
 ozet: Sebze ve meyve aynı depoda aynı koşulda saklanmaz: Yaprak ve lahana sıfıra yakın ve çok nemli, kuru soğan sıfıra yakın ama kuru, domates ve kabak ise daha ılık ister. Tablo, her ürünün sıcaklık ve nem aralığını kaynaklarıyla verir.
 etiketler: ürün depolama koşulları, depolama sıcaklığı, nem oranı, etilen, soğuk zararı, sebze saklama, meyve saklama
-gorsel: bekliyor
+gorsel: p33-urun-depolama
 gorsel_alt: Serin depoda kasalara dizilmiş elmalar ve yanda asılı duran kuru soğan örgüleri
-urunler: galvaniz-depo-rafi-iskeleti-4-katli-191x66x213-cm, galvaniz-kurutma-tezgahi-107-5-x-67-5-cm-kapakli-1-bolmeli, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Ürün depolama koşulları tek değerle verilemez: Yaprak sebzeler, lahana, elma ve armut sıfıra yakın sıcaklıkta ve yüksek nemde, kuru soğan sıfıra yakın ama düşük nemde, domates ve kış kabağı ise daha ılık saklanır. Etilen veren meyveyi sebzeden ayırın, soğuktan zarar gören ürünü sıfıra yakın depoya koymayın.
 @govde
 Hasat ettiğiniz ürünün raf ömrü, hasadın bittiği andan itibaren depodaki sıcaklık ve nemle belirlenir. Aynı soğuk odada marul parlar, domates tadını yitirir; aynı kuru odada soğan günlerce durur, havuç buruşur. Ürün depolama koşulları ürüne göre ayrı yazıldığı için kaynaklı değerlerden bir karşılaştırma tablosu çıkardık ve her değerin hangi yayından geldiğini belirttik. Değerler Amerikan çalışmalarının Fahrenheit tablolarının Celsius karşılığıdır; yerel çeşit ve bölgeye göre küçük farklar olabilir.
@@ -281,9 +281,7 @@ Havalandırın | Kasaları yere koymayın; hava dolaşımına izin verin.
 Düzenli kontrol edin | Haftada bir çürüyeni ayıklayın.
 :::
 
-Kasa ve rafla depo düzeni sağlamak ürünü yerden ve nemden korur. Galvaniz Depo Rafı İskeleti (4 katlı, 191×66×213 cm), ürün açıklamasına göre depo ve dükkân stoğu gibi alanlarda eşyaları yerden kaldırır, nemli ortamda paslanmaya karşı galvaniz kaplamalıdır; tablalar pakete dahil değildir.
-
-[ürün:galvaniz-depo-rafi-iskeleti-4-katli-191x66x213-cm]
+Kasa ve rafla depo düzeni sağlamak ürünü yerden ve nemden korur. Nemli depoda paslanmayan malzemeden bir raf seçin ve en alt kasayı yerden en az bir karış yukarıda tutun.
 
 Depoda tablaların yerini ve kasaların aralığını, hava akışını engellemeyecek biçimde yapın; kasaları duvara yaslamak nem birikmesine yol açar.
 
@@ -329,9 +327,9 @@ seo_baslik: Bal Mumu Nedir? Nasıl Oluşur, Peteğin Yapısı
 seo_aciklama: Bal mumu nedir? İşçi arıların mum bezlerinden salgıladığı mumun oluşumu, altıgen petek gözlerinin yapısı, gereken sıcaklık ve arıcı için pratik anlamı.
 ozet: Bal mumu, işçi arıların karnının altındaki mum bezlerinden salgıladığı ve petek yapımında kullandığı doğal maddedir. Arılar mumu pul pul çıkarır, çiğneyip şekillendirir ve altıgen gözlerden oluşan peteği örer. Mum üretimi arıya çok enerjiye mal olduğu için arıcı peteği korur.
 etiketler: bal mumu, petek, mum bezi, arıcılık, altıgen göz, çerçeve
-gorsel: bekliyor
+gorsel: p33-bal-mumu
 gorsel_alt: Çerçevede taze örülmüş açık renkli petek ve altıgen göz dizisi
-urunler: galvaniz-ari-kovani-sehpasi-2-li-2-katli-4-kovanlik-128x41x152-cm, galvaniz-ari-kovani-sehpasi-6-li-tek-katli-6-kovanlik-378x41x49-5-cm
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Bal mumu nedir sorusunun cevabı: İşçi arıların karın altındaki bezlerden salgıladığı, hava ile temas edince pul gibi katılaşan ve petek yapımında kullanılan doğal maddedir. Arılar mum pullarını çiğneyip şekillendirir ve altıgen gözlerden oluşan peteği örer. Mum üretimi çok bal tükettiği için arıcı petek ömrünü uzatmaya çalışır.
 @govde
 Kovanı açtığınızda gördüğünüz bütün düzen, arıların kendi vücutlarından çıkardığı bir malzemenin üzerine kurulur: bal mumu. Petek, balın, poleninin ve yavrunun üzerinde durduğu rafın tamamıdır. Bal mumu nedir diye soranlar çoğu zaman mumu "petekteki sarı şey" olarak bilir; oysa o, bir canlının salgısı olan, belli sıcaklıkta işlenen ve arıya pahalıya mal olan bir yapı malzemesidir. Aşağıda mumun nasıl oluştuğunu, petek gözlerinin yapısını, arıcı için sonuçlarını ve güvenli kullanımını anlatıyoruz.
@@ -340,7 +338,7 @@ Kovanı açtığınızda gördüğünüz bütün düzen, arıların kendi vücut
 
 Kentucky State Üniversitesi'nin arıcılık yayını, her işçi arının karın altında sekiz küçük mum bezi bulunduğunu anlatır ([Kentucky State Üniversitesi, arıcılık yayını](https://www.kysu.edu/documents/college-of-agriculture-communities-the-sciences/bees_01_2019.pdf)). Bu bezler, genç işçi arılarda gelişir; arı bal ve nektar tükettiğinde mum, karnın altındaki ince plakalarda küçük, şeffaf pul biçiminde belirir. Pul, hava ile temas edince sertleşir. Arı bu pulu arka bacaklarıyla alıp ağzına taşır, çiğneyerek yumuşatır ve peteğe ekler.
 
-Vikipedi'nin bal mumu maddesine göre arıların mum salgılayabilmesi için kovanın içinin yaklaşık 33-36 °C sıcaklıkta olması gerekir ([Vikipedi, Beeswax](https://en.wikipedia.org/wiki/Beeswax)). Aynı madde, bir kilo mum için arının tükettiği bal miktarının kaynaklara göre farklı verildiğini belirtir; değer yirmi kilonun üzerindedir ve başka kaynaklar daha düşük rakamlar verir. Ortak sonuç şudur: Mum üretimi çok bal ister; bu yüzden bal akımı olmayan, soğuk ya da zayıf bir kolonide petek örülmez.
+Vikipedi'nin bal mumu maddesine göre arıların mum salgılayabilmesi için kovanın içinin yaklaşık 33-36 °C sıcaklıkta olması gerekir ([Vikipedi, Beeswax](https://en.wikipedia.org/wiki/Beeswax)). Aynı madde, bir kilo mum için arının tükettiği bal miktarının kaynaklara göre farklı verildiğini belirtir; verilen rakamlar birkaç kilodan yirmi kilonun üzerine kadar uzanır. Ortak sonuç şudur: Mum üretimi çok bal ister; bu yüzden bal akımı olmayan, soğuk ya da zayıf bir kolonide petek örülmez.
 
 ## Peteğin yapısı
 
@@ -377,7 +375,7 @@ Mum sıcaklığa duyarlıdır. Yaz sıcağında kovan içi çok ısınırsa pete
 
 ## Bal mumu nerelerde kullanılır?
 
-Bal mumu insanlar tarafından da yüzyıllardır kullanılır. Mum, süs ve yaşam mumu yapımında, temel petek levhası üretiminde, bazı bez kaplamalarda, cilt ve dudak bakım ürünlerinde ve ahşap cilalamada kullanılır. Vikipedi maddesi bal mumunun gıda katkı maddesi olarak E901 koduyla geçtiğini de belirtir. FAO'nun arıcılık el kitabındaki mum bölümü, arıcılıkta mumun işlenmesi ve kullanımı konusunda ayrıntılı bilgi verir ([FAO, mum bölümü](https://www.fao.org/4/w0076e/w0076e12.htm)). Satışa yönelik üretimde etiket, hijyen ve gıda mevzuatı için il ya da ilçe tarım müdürlüğüne başvurun.
+Bal mumu insanlar tarafından da yüzyıllardır kullanılır. Mum ve süs eşyası yapımında, temel petek levhası üretiminde, bazı bez kaplamalarda, cilt ve dudak bakım ürünlerinde ve ahşap cilalamada kullanılır. Vikipedi maddesi bal mumunun gıda katkı maddesi olarak E901 koduyla geçtiğini de belirtir. FAO'nun arıcılık el kitabındaki mum bölümü, arıcılıkta mumun işlenmesi ve kullanımı konusunda ayrıntılı bilgi verir ([FAO, mum bölümü](https://www.fao.org/4/w0076e/w0076e12.htm)). Satışa yönelik üretimde etiket, hijyen ve gıda mevzuatı için il ya da ilçe tarım müdürlüğüne başvurun.
 
 ## Mum eritirken dikkat
 
@@ -414,7 +412,7 @@ seo_baslik: Çiçek Çayırı Kurmak: Tohum Karışımı ve Bakım
 seo_aciklama: Çiçek çayırı nasıl kurulur? Gübre vermeden fakir toprakta yaban çiçeği tohum karışımı ekimi, doğru ekim zamanı, ilk yıl bakımı ve sonbahar biçimi adım adım.
 ozet: Çiçek çayırı, yaban çiçeklerinin bir arada açtığı, az bakımlı ve arı dostu bir alandır. Güneşli, gübrelenmemiş toprakta, toprağa uygun bir tohum karışımıyla kurulur. İlk yıl yabani ot kontrolü, sonrasında yılda bir ya da birkaç kez biçim yeterlidir.
 etiketler: çiçek çayırı, yaban çiçeği, tohum karışımı, gelincik, papatya, arı dostu bahçe, çayır bakımı
-gorsel: bekliyor
+gorsel: p33-cicek-cayiri
 gorsel_alt: Gelincik, papatya ve sarı kız gözlerinin karışık açtığı küçük bir bahçe çayırı
 urunler: altinvadi-gelincik-cicegi-tohumu, arzuman-kiz-gozu-cicegi-tohumu-100-adet, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Çiçek çayırı kurmak için güneşli bir alan seçin, çimi ve ağır otları temizleyin, gübre vermeyin ve toprağınıza uygun bir yaban çiçeği tohum karışımını ilkbaharın ortasında ya da sonbahar başında serpin. Yıllık çayırlar aynı yıl çiçek açar; yıl sonunda tohum döküldükten sonra biçip tırmıkla toplayın.

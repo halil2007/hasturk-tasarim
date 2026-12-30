@@ -9,7 +9,7 @@ seo_baslik: Bitki Etiketi Okuma: Simgeler Ne Anlatır?
 seo_aciklama: Bitki etiketi okuma rehberi: güneş, su ve soğuk dayanıklılığı simgeleri, Latince ad, boy ve yayılma bilgisi. Fidanlıkta alıştan önce neye bakılır, adım adım.
 ozet: Fidanlık tezgâhındaki küçük plastik etiket, bitkinin nereye uyacağını söyleyen en ucuz danışmandır. Etiketteki güneş, su ve soğuk simgelerini, bitki adını ve boy bilgisini nasıl okuyacağınızı anlattık.
 etiketler: bitki etiketi, fidanlık, bitki seçimi, dayanıklılık, güneş simgesi, çok yıllık
-gorsel: bekliyor
+gorsel: p37-bitki-etiketi
 gorsel_alt: Fidanlık tezgâhında renkli çiçekli saksıların içine saplanmış küçük plastik bitki etiketleri
 urunler: hg-cicek-topragi, hg-gul-topragi-gullere-ozel-toprak-karisimi
 kisaca: Bitki etiketi okuma dört bilgiyle başlar: Latince ad, ışık simgesi, su ihtiyacı ve soğuğa dayanıklılık. Güneş dolu ya da yarım çizilir, damla sulamayı, H harfli kod ya da derece ise en düşük kış sıcaklığını gösterir. Balkonunuzun ışığı ve kışı etikete uymuyorsa bitki ne kadar güzel olursa olsun bırakın.
@@ -132,7 +132,7 @@ seo_baslik: Dolu Sonrası Bahçe: İlk Gün Ne Yapılır?
 seo_aciklama: Dolu sonrası bahçe nasıl toparlanır? Yırtık yaprakları hemen kesmeyin; ilk günde yapılacaklar, sebze ve çiçekte kurtarma kararı, gübre ve hastalık takibi.
 ozet: Beş dakikalık bir dolu, bahçedeki bir sezonluk emeği yırtık yapraklara çevirebilir. Dolu sonrası ilk gün neyin yapılacağını, neye dokunulmaması gerektiğini ve hangi bitkinin kurtarılabileceğini sırayla anlattık.
 etiketler: dolu, fırtına, bahçe kurtarma, yırtık yaprak, nisan, sebze
-gorsel: bekliyor
+gorsel: p37-dolu-sonrasi
 gorsel_alt: Dolu sonrası yaprakları delik deşik olmuş marul ve fasulye sıraları
 urunler: dev-kivircik-marul-fidesi-12-adet, hasturk-sivi-solucan-gubresi
 kisaca: Dolu sonrası bahçede ilk kural acele etmemektir. Yatmış bitkileri kaldırıp destekleyin, yalnızca tamamen kırılmış ya da ezilmiş kısımları kesin, yırtık yaprakları sökmeyin; yaprak, bitkinin yeniden toparlanma gücüdür. Toprağı nemli tutun, yeni sürgün çıkana kadar gübre vermeyin ve bir ay boyunca hastalık belirtilerini izleyin.

@@ -9,9 +9,9 @@ seo_baslik: Çit Makası Seçimi: Elektrikli, Akülü ve Benzinli
 seo_aciklama: Çit makası seçimi nasıl yapılır? Elektrikli, akülü ve benzinli modellerin güç, ağırlık ve bakım farkı, bıçak boyu, diş yapısı ve güvenlik kuralları.
 ozet: Çit makası seçimi, çitinizin uzunluğuna, dal kalınlığına ve elektrik erişimine göre yapılır. Elektrikli, akülü ve benzinli tipin güç, ağırlık ve bakım farkını, bıçak boyu ve diş yapısının etkisini, güvenlik kurallarını ve bakım adımlarını anlattık.
 etiketler: çit makası, akülü çit makası, benzinli çit makası, elektrikli çit makası, bıçak boyu, çit bakımı
-gorsel: bekliyor
+gorsel: p29-cit-makasi
 gorsel_alt: Düzgün kesilmiş yeşil çit boyunca iki elle çit makası tutan bahçıvan
-urunler: hasturk-kati-solucan-gubresi
+urunler: gunomac-akulu-tirpan, hasturk-kati-solucan-gubresi
 kisaca: Çit makası seçimi çitin uzunluğuna ve dal kalınlığına bağlıdır. Benzinli model en güçlü ama en ağır olandır; kablolu elektrikli hafif ve sessizdir ama kabloyla sınırlıdır; akülü model kablo ve yakıt gerektirmez, küçük ve orta çitte pratiktir. Kısa bıçak (45-60 cm) ince şekillendirmeye, uzun bıçak uzun çite uygundur.
 @govde
 Şimşir topu, leylandi duvarı ya da mazı sırası: Çit her yıl birkaç kez kesilmeye ihtiyaç duyar ve elle makasla yapılan kesim, uzun bir çitte saatler alır. Motorlu çit makası bu işi kısaltır ama yanlış model seçimi hem yorar hem de çiti bozar. Çit makası seçimi dört soruya dayanır: Çit ne kadar uzun? Dallar ne kadar kalın? Elektrik erişimi var mı? Makineyi kim, ne kadar süre taşıyacak? Aşağıda güç kaynağı türlerini, bıçak uzunluğu ve diş yapısını, güvenlik kurallarını ve bakımı anlatıyoruz. Çit bitkilerinin kendisi için [çit bitkileri](/cit-bitkileri) yazısına da bakabilirsiniz.
@@ -56,9 +56,9 @@ Güvenlik donanımını alın | Gözlük, kulaklık, eldiven ve gerekirse sağla
 
 Makine kadar kesimin zamanı da önemlidir. Çitleri çoğunlukla ilkbahar sonu ile yaz başında, ana büyüme tamamlandıktan sonra ve kuş yuvalama dönemine dikkat ederek kesmek yaygın bir uygulamadır; bölgenize ve çit türüne göre değişir. Çiti hafif yamuk, yani üstü alttan biraz dar bir kesitle kesmek, alt dalların da ışık almasını sağlar ve çitin dipten seyrelmesini engeller. Sıkı bir çit için yılda birkaç hafif kesim, yılda bir ağır kesimden daha iyidir. Çok sert kesimden sonra özellikle iğne yapraklılar çıplak kalabilir ve toparlanmayabilir.
 
-Kesimden sonra çit toparlanırken besin desteği gerekir. Çit bitkisi gübrelemesi için [çit bitkisi gübreleme](/cit-bitkisi-gubreleme) yazısına bakabilirsiniz; ürün bilgisinde katı solucan gübresinin toprağın organik madde içeriğini artırdığı ve kök gelişimini desteklediği belirtilir. Yıl sonunda aleti temizleyip saklamak için [bahçe aletleri kış bakımı](/bahce-aletleri-kis-bakimi) yazısındaki adımlar bıçak için de geçerlidir.
+Kesimden sonra çit toparlanırken besin desteği gerekir. Çit bitkisi gübrelemesi için [çit bitkisi gübreleme](/cit-bitkisi-gubreleme) yazısına bakabilirsiniz; ürün bilgisinde katı solucan gübresinin toprağın organik madde içeriğini artırdığı ve kök gelişimini desteklediği belirtilir. Yıl sonunda aleti temizleyip saklamak için [bahçe aletleri kış bakımı](/bahce-aletleri-kis-bakimi) yazısındaki adımlar bıçak için de geçerlidir. Çit makası dalı keser; çit dibindeki ot ve çimin kenar kesimi ise ayrı bir alet ister. Gunomac Akülü Tırpan ürün açıklamasına göre 21 V 4 Ah aküyle çalışıyor, tek şarjla 45 dakikaya kadar kesintisiz çalışıyor ve çim biçme makinesinin giremediği kenar, köşe ve dar alanlar için tasarlanmış.
 
-[ürün:hasturk-kati-solucan-gubresi]
+[ürün:gunomac-akulu-tirpan,hasturk-kati-solucan-gubresi]
 
 ## Bakım: bıçak temizliği ve yağlama
 
@@ -87,7 +87,7 @@ seo_baslik: Azot Kaybı: Yıkanma, Buharlaşma ve Zamanlama
 seo_aciklama: Azot kaybı nasıl olur? Yıkanma, üre buharlaşması ve denitrifikasyon, kumlu ve killi toprakta fark, bölerek verme ve zamanlama ile kaybı azaltma yolları.
 ozet: Azot kaybı, verdiğiniz gübrenin bitkiye ulaşmadan yıkanma, buharlaşma ve denitrifikasyonla toprağı terk etmesidir. Her yolun nasıl işlediğini, kumlu ve killi toprakta farkı, üreyi yağmura ve toprağa karıştırma zamanlamasını ve gübreyi bölerek verme mantığını anlattık.
 etiketler: azot kaybı, yıkanma, üre buharlaşması, denitrifikasyon, gübre zamanlaması, bölerek gübreleme
-gorsel: bekliyor
+gorsel: p29-azot-kaybi
 gorsel_alt: Yağmurdan sonra su dolu tarla izlerinde ve üstte serpilmiş beyaz gübre taneleri
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Azot kaybı dört yolla olur: yıkanma, üre ve amonyağın buharlaşması, havasız toprakta denitrifikasyon ve yüzey akışı. Kumlu toprakta yıkanma, killi ve sulak toprakta denitrifikasyon, serpilmiş ürede buharlaşma baskındır. Gübreyi bölerek vermek, toprağa karıştırmak ve yağmuru gözetmek kaybı azaltır.

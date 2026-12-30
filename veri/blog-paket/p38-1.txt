@@ -9,7 +9,7 @@ seo_baslik: Ölen Bitkiyi Kurtarma: Vazgeçmeden Önce 4 Kontrol
 seo_aciklama: Ölen bitkiyi kurtarma için çizik testi, kök kontrolü ve bekleme süresi: bitkinin gerçekten ölü mü, uykuda mı olduğunu çöpe atmadan önce anlayın.
 ozet: Kahverengi yapraklar ve boynu bükük bir gövde bitkinin bittiği anlamına gelmeyebilir. Çizik testi, saksıdan çıkarıp kök bakışı ve sabırlı gözlemle bitkinin gerçekten ölü olup olmadığını nasıl anlayacağınızı ve ne zaman bırakmanız gerektiğini anlattık.
 etiketler: ölen bitki, bitki kurtarma, çizik testi, kök çürümesi, don zararı, saksı bitkisi
-gorsel: bekliyor
+gorsel: p38-olen-bitki
 gorsel_alt: Kuru yapraklı bir saksı bitkisi ve elde tutulan, kökleri incelenen toprak bloğu
 urunler: genel-saksi-topragi-ozel-karisim, tarim-perliti
 kisaca: Ölen bitkiyi kurtarma işine gövdede çizik testi ve kök kontrolüyle başlayın. Kabuk altı yeşilse ve kökler beyaz, sert kalmışsa bitki canlıdır; kahverengi ve yumuşak köklerde yalnızca sağlam kısım kurtarılır. Karar vermeden önce en az iki üç hafta bekleyin, bu sürede gübre vermeyin.
@@ -245,7 +245,7 @@ seo_baslik: Vişne Hastalıkları: Yaprak Delinmesi ve Meyve Çürümesi
 seo_aciklama: Vişne hastalıkları arasında yaprak lekesi ve meyve çürüklüğü en sık görülenlerdir; belirtileri, nedenlerini ve bahçe temizliğiyle önlemeyi öğrenin.
 ozet: Vişnede yaprakta kırmızımsı lekeler ve delikler ile meyvede kahverengi çürüme çoğunlukla mantar kaynaklıdır. Belirtilerin nasıl ayırt edileceğini, dökülen yaprakların neden önemli olduğunu ve ilaç yerine bahçe temizliğiyle neler yapılabileceğini anlattık.
 etiketler: vişne hastalıkları, vişne yaprak lekesi, vişne çürüklüğü, yaprak delinmesi, bahçe temizliği, vişne bakımı
-gorsel: bekliyor
+gorsel: p38-visne-hastalik
 gorsel_alt: Küçük kırmızı lekeler ve delikler oluşmuş bir vişne ağacı yaprağı, altta çürümüş meyveler
 urunler: raco-tel-tirmik-kucuk, hasturk-kati-solucan-gubresi
 kisaca: Vişne hastalıkları içinde yaprak lekesi (yaprakta delinme) ve meyve çürüklüğü en yaygın olanlardır. Yaprakta önce küçük kırmızımsı lekeler çıkar, sonra bu bölümler düşüp delikler bırakır. Dökülen yaprakları toplamak ve ağacı havadar tutmak ilk adımdır; ilaç kararı için ziraat mühendisine danışın.
@@ -350,7 +350,7 @@ seo_baslik: Bezelye Çeşitleri: Bodur, Sırık ve Şeker Bezelye Farkı
 seo_aciklama: Bezelye çeşitleri bodur ve sırık, bakla ayıklanan, şeker ve kar bezelyesi diye ayrılır; bahçe ve saksı için hangisini seçeceğinizi tabloyla görün.
 ozet: Bezelyede iki ayrı seçim var: boyuna göre bodur ya da sırık, kullanıma göre bakla ayıklanan, şeker ve kar bezelyesi. Her tipin ekim, destek ve hasat farkını, bahçe ve saksı için uygun seçimi anlattık.
 etiketler: bezelye çeşitleri, bodur bezelye, sırık bezelye, şeker bezelye, kar bezelyesi, bezelye ekimi
-gorsel: bekliyor
+gorsel: p38-bezelye-cesit
 gorsel_alt: Telli çerçeveye tırmanan sırık bezelye ve yanında bodur bezelye sırası
 urunler: altinvadi-bezelye-tohumu-25-gr, hg-bol-verimli-sebze-topragi
 kisaca: Bezelye çeşitleri boya göre bodur (yaklaşık 40-75 cm) ve sırık (90 cm ve üzeri) diye ayrılır; kullanıma göre ise bakla ayıklanan taze bezelye, kabuğuyla yenen şeker bezelye ve yassı kar bezelyesi vardır. Küçük bahçe ve saksıda bodur, sıra dikimde sırık tür rahat eder.
@@ -394,7 +394,7 @@ Balkonda iki üç saksı bezelyeyle bir salata öğününü çıkarmak zordur; b
 
 ## Ekim zamanı, derinliği ve sıcaklık sınırı
 
-Bezelye serin iklim bitkisidir. Ürün açıklamasına göre Altınvadi Bezelye Tohumu (Nihal çeşidi) ılık iklim bitkisi olarak tarif ediliyor; bakla gelişiminde 20-25 °C istiyor, 27-32 °C'de çiçeklerini döküyor, düşük sıcaklıkta gelişme duruyor. Bu yüzden sıcak yazın ortasına yetişen ekim bezelyede verim kaybına yol açar.
+Bezelye serin iklim bitkisidir. Ürün açıklamasına göre Altınvadi Bezelye Tohumu (Nihal çeşidi) bakla gelişiminde 20-25 °C istiyor, 27-32 °C'de çiçeklerini döküyor, düşük sıcaklıkta gelişme duruyor. Bu yüzden sıcak yazın ortasına yetişen ekim bezelyede verim kaybına yol açar.
 
 Aynı ürün sayfası ekim derinliğini 4-6 cm, çimlenme süresini 6-10 gün, sıra aralığını 50-60 cm, sıra üzerini 5-8 cm olarak veriyor; hasat ekimden yaklaşık 70-120 gün sonra. Bu değerler çeşide özgüdür; başka bir çeşit için paketteki bilgiye bakın. Soğuk geçen bölgelerde erken ilkbahar, ılık kıyılarda sonbahar ve kış ekimi yaygındır. Sonbahar ekimi için [bezelye ekimi](/bezelye-ekimi-sonbahar) yazısı takvim veriyor.
 
@@ -453,7 +453,7 @@ seo_baslik: İlk Ay Bahçe Planı: İlk Dört Haftada Yapılacaklar
 seo_aciklama: İlk ay bahçe planı: hiç başlamamış biri için alan seçimi, toprak, küçük yatak ve kolay bitkilerle dört haftalık sade bir yol haritası.
 ozet: İlk bahçeyi kurarken en büyük risk fazla büyük başlamaktır. Dört haftalık bir planla alan seçimini, toprak hazırlığını, küçük bir yatağı, kolay bitkileri ve ilk bakım rutinini hafta hafta anlattık.
 etiketler: ilk ay bahçe planı, yeni başlayan bahçe, sebze bahçesi, bahçe planı, ilk bahçe, hafta hafta bahçe
-gorsel: bekliyor
+gorsel: p38-ilk-ay
 gorsel_alt: Yeni kurulmuş küçük bir bahçe yatağı, yanında tırmık ve fide tepsisi
 urunler: moduler-yukseltilmis-bahce-yatagi-217-litre, hg-bol-verimli-sebze-topragi, raco-bahce-el-kuregi
 kisaca: İlk ay bahçe planı küçük başlamayı gerektirir: birinci hafta güneşli bir alan ve su yolunu belirleyin, ikinci hafta toprağı ya da yatağı hazırlayın, üçüncü hafta kolay sebze ve fideleri dikin, dördüncü hafta sulama ve gözlem rutinini oturtun. Tek bir yatak ya da birkaç saksı yeterlidir.

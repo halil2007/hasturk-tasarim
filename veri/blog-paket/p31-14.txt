@@ -9,7 +9,7 @@ seo_baslik: İlaçlama Saati Rüzgar Kuralı: Sabah mı, Akşam mı?
 seo_aciklama: İlaçlama saati rüzgar durumuna göre nasıl seçilir? Sabah ve akşam saatleri, rüzgâr hızı sınırı, sıcaklık, savrulma riski, arı ve komşu güvenliği.
 ozet: İlaçlama saati rüzgar hızına, sıcaklığa ve çevreye göre belirlenir. Sabah ve akşamın neden tercih edildiğini, rüzgâr hızının neden sınır olduğunu, savrulmayı azaltan ayarları ve arı ile komşu güvenliğini ilaç adı ve dozu vermeden anlattık.
 etiketler: ilaçlama saati, rüzgar, savrulma, sırt pompası, arı güvenliği, püskürtme, bitki koruma
-gorsel: bekliyor
+gorsel: p31-ilaclama-saati-ruzgar
 gorsel_alt: Sabah erken saatte sakin havada sırt pompasıyla bahçede püskürtme yapan kişi
 urunler: uzman-16-lt-manuel-ilaclama-pompasi-k-103, uzman-pomsan-delta-uyumlu-plastik-tetik, uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca
 kisaca: İlaçlama saati rüzgar durumuna göre seçilir: sabah erken ya da akşamüstü, rüzgârın hafif olduğu (yaklaşık 5–16 km/sa) ve sıcaklığın yüksek olmadığı saatte yapılır. Rüzgârlı havada ve sıcak öğlede püskürtme komşu bahçeye, arıya ve yanındaki bitkiye savrulur. Ürünün etiketi, rüzgâr sınırı konusunda son sözdür.
@@ -105,7 +105,7 @@ seo_baslik: Sardunya Bahar Budaması: Kışlama Sonrası Toparlama
 seo_aciklama: Sardunya bahar budaması nasıl yapılır? Kışlamış sardunyayı kontrol, kökü suda bekletme, sapları kısaltma, uç alma, yeni toprak ve ilk hafta sulaması.
 ozet: Sardunya bahar budaması, kışı geçirmiş uzamış sardunyayı toparlayıp yeniden gür çiçeklenmeye hazırlar. Kontrolü, kökü suda bekletmeyi, budama boyunu, uç almayı, yeni toprağı ve ilk haftalardaki bakımı anlattık.
 etiketler: sardunya budama, kışlatılmış sardunya, uç alma, saksı değiştirme, bahar bakımı, çiçeklenme
-gorsel: bekliyor
+gorsel: p31-sardunya-bahar-budamasi
 gorsel_alt: Kışlamış sardunyanın sapları kısaltılmış, yeni toprağa dikilmiş ve ilk yapraklarını veren hali
 urunler: sardunya-pelargonium-cicegi-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, budama-makasi
 kisaca: Sardunya bahar budaması, kışlamış sardunyanın kökünü birkaç saat suda bekletip yeni toprağa dikmek ve sapları yaklaşık 10 cm'ye kadar kısaltmaktır. Filiz verince uçlar alınarak dallanma sağlanır. Budamadan sonra bitki filiz verene kadar çok az sulanır; hava ısınınca besleme başlar.

@@ -9,7 +9,7 @@ seo_baslik: Dolu Filesi: Kuruluş, Maliyet Kalemleri ve Ömür
 seo_aciklama: Dolu filesi meyve bahçesinde örtü ya da tavan ağı olarak kurulur. İki sistemin farkı, maliyet kalemleri, rüzgâr ve kar yükü ile ömür.
 ozet: Dolu filesi, meyveyi dolu darbesinden koruyan bir ağ sistemidir ve iki biçimde kurulur: ağacın üstünü örten ya da ağaç sıralarının üzerine gerilen yapıya asılan ağ. Hangisinin ne işe yaradığını, maliyetin hangi kalemlerden oluştuğunu, rüzgâr ve kar yükünü ve ömür beklentisini anlattık.
 etiketler: dolu filesi, dolu ağı, meyve bahçesi, ağ sistemi, elma bahçesi, koruyucu örtü, rüzgâr yükü
-gorsel: bekliyor
+gorsel: p31-dolu-filesi
 gorsel_alt: Elma bahçesinde sıraların üzerine çelik direklerle gerilmiş dolu filesi
 urunler: hg-fidan-topragi
 kisaca: Dolu filesi iki biçimde kurulur: ağaç sıralarının üstüne gerilen yapıya asılan örtü ya da yalnız üst kısmı kapatan tavan ağı. Minnesota Üniversitesi'ne göre örtü tipi daha ekonomiktir ve böceği de dışarıda tutar, tavan ağı ise böcek eleme sağlamaz. Maliyet; direk, tel, ağ ve işçilikten oluşur; ömür üretici beyanına ve montaja bağlıdır.
@@ -100,7 +100,7 @@ seo_baslik: Karık Sulama: Debi, Süre ve Eşit Dağılım
 seo_aciklama: Karık sulamada su akımı, karık uzunluğu, eğim ve sulama süresi birlikte ayarlanır. Kesme oranı, erozyon sınırı ve eşit su dağılımı için temel hesap ve örnek.
 ozet: Karık sulama, suyu sıra aralarındaki karıklardan akıtarak bitkiye ulaştıran yüzey sulamadır. Başarı, karığın başına ve sonuna eşit su ulaşmasına bağlıdır: Debi, karık uzunluğu, eğim ve sulama süresi birlikte ayarlanır. Kesme oranı kavramını ve basit hesap örneğini anlattık.
 etiketler: karık sulama, yüzey sulama, kesme oranı, karık eğimi, sıra bitkileri, sulama süresi, su dağılımı
-gorsel: bekliyor
+gorsel: p31-karik-sulama
 gorsel_alt: Sıra bitkileri arasındaki karıklarda ilerleyen sulama suyu
 urunler: raco-bahce-el-kuregi
 kisaca: Karık sulamada su, sıra arası karıklardan akar; eşit dağılım için karığa verilen debi, karık uzunluğu, eğim ve sulama süresi birlikte ayarlanır. Nebraska Üniversitesi'ne göre suyun karık sonuna ulaşma süresinin toplam sulama süresine oranı (kesme oranı) tasarımın anahtar ölçüsüdür; eğim arttıkça erozyonsuz azami debi azalır.

@@ -9,7 +9,7 @@ seo_baslik: Ege'de Şubat Ekimi: Kıyıda ve İç Bölgede Ne Ekilir?
 seo_aciklama: Ege'de şubat ekimi kıyıda ve iç bölgede farklı yürür. Açıkta bezelye, ıspanak ve bakla, fide yastığında domates ve biber; don riskine göre takvim.
 ozet: Ege kıyısında şubat, açıkta ekimin başladığı ay olabilir; iç kesimlerde ise hâlâ don ayıdır. Hangi sebzenin doğrudan toprağa, hangisinin fide yastığına gittiğini, toprağın ne zaman ekime hazır olduğunu ve don gelirse neyin korunacağını bölgeye göre anlattık.
 etiketler: ege şubat ekimi, şubatta ne ekilir, ege bölgesi, fide yastığı, erken ekim, kıyı ve iç bölge
-gorsel: bekliyor
+gorsel: ege-subat-ekimi
 gorsel_alt: Zeytin ağaçları arasında yeşeren, kış sonu sulanmış sebze tarhları
 urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, altinvadi-bezelye-tohumu-25-gr, altinvadi-ispanak-tohumu-10-gr
 kisaca: Ege'de şubat ekimi kıyıda ve iç bölgede farklıdır. Kıyıda toprağı çamurlaşmamış günlerde bezelye, bakla, ıspanak, marul, roka ve turp doğrudan ekilir; domates, biber ve patlıcan ise fide yastığında ya da evde başlatılır. İç ve yüksek kesimlerde şubat don ayıdır; açıkta ekim mart ortasına kalır, şubatta fide ve örtü hazırlığı yapılır.
@@ -117,7 +117,7 @@ seo_baslik: Pamukta Gübreleme: Taban, Üst Gübre ve Azot Dengesi
 seo_aciklama: Pamukta gübreleme toprak analiziyle başlar. Taban gübresi, kareleşme ve çiçeklenmedeki üst gübre, azot fazlasının zararı ve saf besin hesabı örnekle.
 ozet: Pamukta gübre fazlası da eksiği kadar sorun çıkarır. Toprak analizinden başlayıp taban ve üst gübreyi, azotun zamanlamasını, aşırı azotun belirtilerini ve etiketteki saf besini gübre miktarına çevirmeyi örnek hesapla anlattık.
 etiketler: pamuk gübreleme, taban gübresi, üst gübre, azot, pamuk, tarla bitkileri
-gorsel: bekliyor
+gorsel: pamukta-gubreleme
 gorsel_alt: Çiçek açmış ve koza bağlamaya başlamış pamuk bitkilerinin sıra arası görüntüsü
 urunler: leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit, 1-ton-solucan-gubresi-fiyati
 kisaca: Pamukta gübreleme toprak analizine göre planlanır. Fosfor ve varsa potasyum ile azotun bir bölümü taban gübresi olarak ekim öncesi verilir; azotun kalanı kareleşme ve çiçeklenme döneminde üst gübre olarak bölünür. Geç ve fazla azot, bitkiyi boylandırır, olgunlaşmayı geciktirir ve koza tutumunu bozar.

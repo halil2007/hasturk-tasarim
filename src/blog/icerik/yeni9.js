@@ -12,7 +12,7 @@ export const YENI_9 = [
     gorsel_alt: 'Saksıda yetişen, olgun meyveli yaban mersini çalısı',
     yazar: 'Mikdat Çelik',
     yayin: '2026-10-19 14:05',
-    kisaca: 'Saksıda yaban mersini yetiştirmenin sırrı asidik topraktır; pH 4,5-5,5 arası olmalıdır. En az 30-40 litrelik saksı, asidik torf esaslı yaban mersini toprağı, kireçsiz su ve günde en az 6 saat güneş gerekir. Tozlaşma için iki farklı çeşit yan yana konursa verim artar.',
+    kisaca: 'Saksıda yaban mersini yetiştirmenin sırrı asidik topraktır; pH 4,5-5,5 arası olmalıdır. Genç fidan için 25-30 litrelik, büyüdükçe 40-60 litrelik saksı, asidik torf esaslı yaban mersini toprağı, kireçsiz su ve günde en az 6 saat güneş gerekir. Tozlaşma için iki farklı çeşit yan yana konursa verim artar.',
     govde: `Saksıda yaban mersini yetiştirmek, balkonu ya da terası olan herkes için mümkündür. Hatta bahçe toprağı kireçli olan bölgelerde yaban mersinini saksıda yetiştirmek, toprağa dikmekten çok daha kolaydır. Çünkü bu bitkinin en önemli isteği olan asidik toprağı saksıda tamamen kontrol edebilirsiniz. Bu yazıda saksı seçiminden toprağa, sulama suyundan budamaya kadar yaban mersini yetiştiriciliğinin püf noktalarını anlatıyoruz.
 
 ## Yaban mersini neden asidik toprak ister?
@@ -312,7 +312,7 @@ Serin iklim çimleri için en iyi onarım zamanı Eylül ortasından Kasım baş
 - Tırmık ve bahçe çatalı
 - İnce delikli sulama başlığı ya da hortum ucu
 
-[ürün:cim-kapama-topragi-leonarditli-formul,dsv-lippa-lisuna-6-mix-cim-tohumu,sgs-profesyonel-plastik-tirmik]
+[ürün:cim-kapama-topragi-leonarditli-formul,dsv-lippa-tamu-5-mix-cim-tohumu,sgs-profesyonel-plastik-tirmik]
 
 ## Adım adım onarım
 
@@ -341,7 +341,7 @@ Serin iklim çimleri için en iyi onarım zamanı Eylül ortasından Kasım baş
 
 Kapama toprağının içindeki organik madde ve leonardit, genç köklerin gelişimini destekler. Çim biraz kuvvetlendikten sonra, kış öncesinde potasyumu yüksek bir sonbahar çim gübresi kullanmak, çimin soğuğa dayanıklılığını artırır. Gübreyi ambalajda belirtilen miktarda ve eşit şekilde serpin; fazla gübre genç çimi yakabilir. Leonarditin toprağa katkısını ayrıca [leonardit nedir](/leonardit-nedir) yazımızda anlattık.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:leonardit-organik-toprak-duzenleyici]
 
 ## Gölgeli alanlar için özel not
 

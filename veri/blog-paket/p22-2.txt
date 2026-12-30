@@ -125,7 +125,7 @@ ozet: Bir metre genişliğindeki balkon bile doğru düzenle hem dinlenme köşe
 etiketler: küçük balkon, balkon düzenleme, balkon rafı, balkon sebze yatağı, dikey bahçe
 gorsel: p22-kucuk-balkon-duzenleme
 gorsel_alt: Balkon korkuluğunun önüne dizilmiş saksılarda çiçekler ve yeşillikler
-urunler: galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm, moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
+urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm, tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Küçük balkon düzenleme işine ölçü alarak başlanır; zemin yerine duvar ve yükseklik kullanılır. Dar ve katlı bir raf saksıları toplar, alt tepsili bir balkon sebze yatağı zemini kirletmeden sebze yetiştirmeyi sağlar, dikey bahçe kulesi ise az yerde çok bitki alır. Geçiş için en az 60 cm boşluk bırakılır.
 @govde
 Şehirde yaşayanların çoğu için balkon evin tek açık alanıdır; ama genellikle dardır ve kısa sürede kullanılmayan eşyaların deposuna dönüşür. Oysa küçük bir balkon bile doğru bir planla kahve içilecek bir köşe, birkaç saksı çiçek ve hatta domates, biber, yeşillik yetiştirilen küçük bir bahçe olabilir. Bu yazıda küçük balkon düzenleme için uygulanabilir, adım adım bir yol haritası sunuyoruz.
@@ -150,9 +150,7 @@ Küçük bir balkonda en değerli alan zemindir. Saksıları yere yaymak yerine 
 - **Dikey bahçe kulesi:** Tek bir taban alanında katlar hâlinde çok sayıda bitki yetiştirir.
 - **Korkuluk saksıları:** Korkuluğa takılan saksılar zemini hiç kullanmaz; ama yüksek katlarda sağlam bağlanmaları şarttır.
 
-Ürün bilgilerimize göre galvaniz dar balkon rafı 101 × 36 × 123 cm ölçüsündedir; 36 cm derinliği dar balkonlara uygundur ve 4 katta 12 saksı yeri sunar. Yalnızca iskelet gönderilir, tablaları kestirirsiniz; balkonda suya dayanıklı tabla önerilir.
-
-[ürün:galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm]
+Dar bir raf seçerken derinliğin geçiş alanını daraltmamasına, tablaların suya dayanıklı olmasına ve rafın duvara sabitlenmesine dikkat edin. Raf ölçüleri ve saksıların yerleşimi için [bitki rafı seçimi](/bitki-rafi) yazımıza göz atabilirsiniz.
 
 ## Saksıları akıllıca yerleştirin
 
@@ -169,7 +167,9 @@ Balkonda sebze yetiştirmenin en büyük sorunu, sulama suyunun zemine akıp lek
 
 Tekerlekli modeli toprakla dolu ve sulanmış hâldeyken bile yerinden kolayca hareket ettirilebilir. Güneşi takip etmek, balkonu temizlemek ya da kışın bitkileri korunaklı bir köşeye almak için yatağı boşaltmanız gerekmez.
 
-[ürün:moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60]
+Eğilmeden çalışmak isteyenler için sehpalı modeller yatağı bel hizasına taşır; yatak altlığı süzülen suyu ve toprağı tutar, balkon zemini temiz kalır.
+
+[ürün:moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60,tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 Saksı mı yatak mı karar vermekte zorlanıyorsanız [bahçe yatağı mı toprağa ekim mi](/bahce-yatagi-mi-topraga-ekim-mi) yazımızdaki karşılaştırma yol gösterir. Balkonda domatesle başlamak isteyenler için [balkonda domates yetiştirme](/balkonda-domates-yetistirme) yazımız da hazır.
 

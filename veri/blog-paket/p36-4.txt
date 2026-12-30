@@ -9,7 +9,7 @@ seo_baslik: Palet Bahçe: Paletten Dikey Sebze Yatağı Nasıl Yapılır?
 seo_aciklama: Palet bahçe kurmadan önce paletin damgasına bakın: HT güvenli, MB kaçınılacak, damgasız riskli. Seçim, temizlik, astar, toprak, bitki ve sulama adımları.
 ozet: Palet bahçe bedava malzemeyle dikey yatak kurmanın yolu gibi görünür, ama her palet sebze için uygun değildir. Üniversite yayımlarına göre paletin damga kodunu, güvenli ve kaçınılacak paletleri, hazırlık adımlarını, uygun bitkileri ve sulama düzenini anlattık.
 etiketler: palet bahçe, dikey bahçe, palet yatak, HT damgası, balkon, kiracı bahçe
-gorsel: bekliyor
+gorsel: p36-palet-bahce
 gorsel_alt: Duvara yaslanmış dikey bir ahşap palet ve boşluklarına dikilmiş marul ile çilek fideleri
 urunler: genel-saksi-topragi-ozel-karisim, bahce-yatagi-ciceklik-no-2v2-110x35x30-cm
 kisaca: Palet bahçe için önce paletin yan tarafındaki damgaya bakın: HT (ısıl işlem) kodlu palet bahçe için en güvenli seçenektir; MB (metil bromür) kodlu ya da damgasız palet sebze bahçesinde kullanılmamalıdır. Güvenli palet temizlenir, arkası astarlanır, hafif saksı toprağıyla doldurulur; marul, roka, çilek ve otlar boşluklara dikilir.
@@ -69,7 +69,7 @@ Dolu palet ağırlaşır. Bir palet yatak kabaca 50-80 litre toprak alabilir; ı
 
 ## Güvenli palet bulamazsanız
 
-Damgasız ya da şüpheli palet dışında seçenek bırakmıyorsa paleti dikey bahçe için bırakın. Dikey ya da yükseltilmiş yatak için hazır modüler bir yapı, malzeme geçmişi konusundaki kaygıyı ortadan kaldırır. Ürün bilgisine göre modüler çiçeklik No:2V2 110×34×30 cm ölçüsünde, dayanıklı plastikten, 10 parçalı ve kolay montajlıdır; ev bahçesinde, balkonda ve terasta çiçek ya da aromatik bitki için kullanılır. Ahşap palet ise çürüme ve yıllık bakım isteyen bir malzeme olarak kalır; ömür sorusunu [bahçe yatağı malzemesi](/bahce-yatagi-malzemesi) yazısındaki karşılaştırmayla tartabilirsiniz.
+Elinizde yalnız damgasız ya da şüpheli palet varsa onu sebze bahçesinde kullanmayın. Dikey ya da yükseltilmiş yatak için hazır modüler bir yapı, malzeme geçmişi konusundaki kaygıyı ortadan kaldırır. Ürün bilgisine göre modüler çiçeklik No:2V2 110×34×30 cm ölçüsünde, dayanıklı plastikten, 10 parçalı ve kolay montajlıdır; ev bahçesinde, balkonda ve terasta çiçek ya da aromatik bitki için kullanılır. Ahşap palet ise çürüme ve yıllık bakım isteyen bir malzeme olarak kalır; ömür sorusunu [bahçe yatağı malzemesi](/bahce-yatagi-malzemesi) yazısındaki karşılaştırmayla tartabilirsiniz.
 
 ## Palet bahçede sık yapılan hatalar
 

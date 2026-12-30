@@ -11,10 +11,10 @@ ozet: Saksı toprağını havalandırmak için kum mu yoksa perlit mi eklemek ge
 etiketler: perlit, kum, saksı toprağı, drenaj, kaktüs toprağı
 gorsel: p16-kum-perlit
 gorsel_alt: Açık gri renkli, gözenekli ve iri genleştirilmiş perlit taneleri
-urunler: tarim-perliti, kalin-tarim-perliti, kaktus-ve-sukulent-topragi
+urunler: tarim-perliti, kalin-tarim-perliti, kaktus-ve-sukulent-topragi, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Kum mu perlit mi sorusunun cevabı amaca göre değişir. Perlit hafif, gözenekli ve steril olduğu için saksı toprağını havalandırmada ve süzülmeyi artırmada daha etkilidir. Kum ağırdır; yıkanmış iri dere kumu kaktüs gibi ağır saksı isteyen bitkilerde işe yarar. İnce kum toprağı tıkayabilir, deniz kumu ise tuz içerir.
 @govde
-Kum mu perlit mi sorusu, kendi saksı toprağını hazırlamak isteyen herkesin karşılaştığı bir sorudur. İki malzeme de toprağın süzülmesini artırmak için kullanılır ve ilk bakışta aynı işi görüyor gibi görünür. Oysa kum ile perlit, ağırlıkları, yapıları ve toprak içindeki davranışları bakımından birbirinden çok farklıdır. Yanlış seçilen bir kum, toprağı havalandırmak yerine tıkayabilir; perlit ise bazı bitkiler için fazla hafif kalabilir. Bu yazıda iki malzemenin özelliklerini karşılaştırıyor, hangi bitkide hangisinin daha doğru olduğunu ve sık yapılan hataları anlatıyoruz.
+Kum mu perlit mi sorusu, kendi saksı toprağını hazırlamak isteyen herkesin karşılaştığı bir sorudur. İki malzeme de toprağın süzülmesini artırmak için kullanılır ve ilk bakışta aynı işi görüyor gibi görünür. Oysa kum ile perlit, ağırlıkları, yapıları ve toprak içindeki davranışları bakımından birbirinden çok farklıdır. Yanlış seçilen bir kum, toprağı havalandırmak yerine tıkayabilir; perlit ise bazı bitkiler için fazla hafif kalabilir.
 
 ## Perlit nedir?
 
@@ -38,6 +38,15 @@ Kum, kayaçların aşınmasıyla oluşan mineral tanelerdir. Bahçecilikte kulla
 - **Kireçli kumlar:** Bazı kumlar kireç taşından oluşur ve toprağın pH değerini yükseltebilir.
 
 ## Kum mu perlit mi: temel farklar
+
+| Özellik | Perlit | Kum (iri, yıkanmış) |
+| --- | --- | --- |
+| Ağırlık | Çok hafif | Ağır |
+| Havalandırma | Çok iyi | İyi, tane iriyse |
+| Su tutma | Yüzeyinde az miktarda | Çok az |
+| Saksıda yüzeye çıkma | Sulamayla yüzebilir | Yüzmez |
+| Uygun kullanım | Saksı ve fide karışımları, asılı saksılar | Kaktüs ve sukulent karışımları, devrilmesi istenmeyen saksılar |
+| Kaçınılacak tür | Toz halindeki ince perlit | İnce inşaat kumu ve deniz kumu |
 
 ### Ağırlık
 
@@ -77,7 +86,7 @@ Bu bitkiler çok iyi süzülen bir toprak ister. Burada iki malzeme de kullanıl
 
 Sukulentlerde çürümeyi önlemenin yolları için [sukulent neden çürür](/sukulent-neden-curur) yazımıza göz atabilirsiniz.
 
-[ürün:kaktus-ve-sukulent-topragi]
+[ürün:kaktus-ve-sukulent-topragi,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 ### Fide ve çelik köklendirme
 
@@ -137,10 +146,10 @@ ozet: Erik, ülkemizin hemen her bölgesinde yetişebilen, bol meyve veren ve ba
 etiketler: erik, erik ağacı, meyve ağaçları, can eriği, meyve bahçesi
 gorsel: p16-erik
 gorsel_alt: Genç bir erik ağacının dalında olgunlaşan koyu mor erikler
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, dogal-orman-topragi-humuslu
+urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Erik ağacı yetiştirme, bölgeye uygun çeşit seçimiyle başlar. Avrupa erikleri ve Japon erikleri farklı iklim ve tozlaşma ihtiyaçlarına sahiptir; can erikleri ise erken olgunlaşır. Erik güneşli, iyi süzülen bir yer sever. Fidan kış sonunda dikilir, ilk yıllarda düzenli sulanır. Bol meyve yılında seyreltme, meyvelerin iri olmasını sağlar.
 @govde
-Erik ağacı yetiştirme, ev bahçesinde meyve ağacı yetiştirmeye başlamak isteyenler için iyi bir başlangıçtır. Erik, ülkemizin pek çok bölgesinde kolayca yetişir, bakımı görece kolaydır ve genellikle bol ürün verir. İlkbaharda beyaz çiçekleriyle bahçeyi süsler, yaz başında can erikleri, yaz ortası ve sonunda ise mürdüm ve diğer erik çeşitleri sofraya gelir. Taze tüketiminin yanı sıra reçel, marmelat, pestil, kurutma ve ekşi gibi pek çok şekilde değerlendirilir. Bu yazıda erik çeşitlerini, dikimini, tozlaşmasını ve bakımını anlatıyoruz.
+Erik ağacı yetiştirme, ev bahçesinde meyve ağacı yetiştirmeye başlamak isteyenler için iyi bir başlangıçtır. Erik, ülkemizin pek çok bölgesinde kolayca yetişir, bakımı görece kolaydır ve genellikle bol ürün verir. İlkbaharda beyaz çiçekleriyle bahçeyi süsler, yaz başında can erikleri, yaz ortası ve sonunda ise mürdüm ve diğer erik çeşitleri sofraya gelir. Taze tüketiminin yanı sıra reçel, marmelat, pestil, kurutma ve ekşi gibi pek çok şekilde değerlendirilir.
 
 ## Erik çeşitleri
 
@@ -192,6 +201,14 @@ Dikim adımlarının ayrıntıları için [meyve fidanı dikimi](/meyve-fidani-d
 
 ## Bakım
 
+| Dönem | Bakım işi |
+| --- | --- |
+| Kış sonu | Şekil ve bakım budaması, kuru dalların temizliği |
+| İlkbahar | Gübreleme, çiçeklenmede don takibi |
+| Meyve tutumundan sonra | Çok yüklü dallarda meyve seyreltme |
+| Yaz | Düzenli derin sulama, malç |
+| Hasattan sonra | Hafif budama, dökülen meyvelerin temizliği |
+
 ### Sulama
 
 İlk iki üç yıl, özellikle yaz aylarında düzenli ve derin sulama yapın. Yerleşmiş ağaçlar kuraklığa daha dayanıklıdır, ancak meyve büyüme döneminde düzenli sulama meyvelerin iri ve sulu olmasını sağlar. Olgunlaşma döneminde düzensiz sulama, meyvelerin çatlamasına yol açabilir.
@@ -220,7 +237,7 @@ Meyveler fındık büyüklüğüne ulaştığında, çok sık olanları seyrelte
 
 - **Meyve dökümü:** Tozlaşma eksikliği, su stresi ya da aşırı yük meyve dökümüne yol açabilir. Ayrıntılar için [meyve dökümü neden olur](/meyve-dokumu-neden-olur) yazımıza bakabilirsiniz.
 - **Zamk akması:** Gövde ve dallardan zamk akması, yaralanma, stres ya da hastalık belirtisi olabilir.
-- **Hastalıklar ve zararlılar:** Erikte görülen başlıca hastalıklar ve zararlılar için [erik hastalıkları](/erik-hastaliklari) yazımıza göz atabilirsiniz. İlaçlı mücadele gerektiğinde müşteri hizmetlerimize danışın.
+- **Hastalıklar ve zararlılar:** Erikte görülen başlıca hastalıklar ve zararlılar için [erik hastalıkları](/erik-hastaliklari) yazımıza göz atabilirsiniz. İlaçlı mücadele gerektiğinde il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 - **Geç don:** Erken açan çeşitlerde çiçekler dondan zarar görebilir. Bu konuda [erken çiçeklenme](/erken-ciceklenme) yazımız fikir verecektir.
 
 ## Hasat
@@ -261,12 +278,19 @@ ozet: Küçük bir bahçe havuzu bile doğru bitkilerle canlı bir yaşam alanı
 etiketler: bahçe havuzu, su bitkileri, nilüfer, gölet, bahçe tasarımı
 gorsel: p16-havuz-bitki
 gorsel_alt: Yüzeyinde küçük su bitkileri, kenarında sazlar bulunan bir bahçe havuzu
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm
 kisaca: Bahçe havuzu bitkileri; derin suda yetişen nilüferler, yüzen bitkiler, su altında yaşayan oksijen bitkileri ve havuz kenarında sığ suda yetişen kenar bitkileri olarak gruplanır. Bitkiler, verimli bahçe toprağı yerine ağır ve besince fakir bir toprakla doldurulmuş sepetlere dikilir. Dengeli bir bitki örtüsü yosunları azaltır ve suyu berrak tutar.
 @govde
-Bahçe havuzu bitkileri, bir havuzu yalnız bir su birikintisi olmaktan çıkarıp canlı bir yaşam alanına dönüştürür. Küçük bir gölet ya da bir varilden yapılmış mini havuz bile, doğru bitkilerle kuşları, kelebekleri, yusufçukları ve kurbağaları bahçeye çeker. Bitkiler aynı zamanda suyun dengesini korur: Güneş ışığını keserek suyu serin tutar, sudaki besinleri kullanarak yosunların aşırı çoğalmasını önler ve suya oksijen kazandırır. Bu yazıda havuz bitkilerinin türlerini, nasıl dikileceğini ve havuzun dengesini korumak için nelere dikkat etmek gerektiğini anlatıyoruz.
+Bahçe havuzu bitkileri, bir havuzu yalnız bir su birikintisi olmaktan çıkarıp canlı bir yaşam alanına dönüştürür. Küçük bir gölet ya da bir varilden yapılmış mini havuz bile, doğru bitkilerle kuşları, kelebekleri, yusufçukları ve kurbağaları bahçeye çeker. Bitkiler aynı zamanda suyun dengesini korur: Güneş ışığını keserek suyu serin tutar, sudaki besinleri kullanarak yosunların aşırı çoğalmasını önler ve suya oksijen kazandırır.
 
 ## Bahçe havuzu bitkileri: dört ana grup
+
+| Grup | Örnek bitkiler | Dikim derinliği |
+| --- | --- | --- |
+| Derin su bitkileri | Nilüfer | Saksı yüzeyi su altında, türe göre derinde |
+| Yüzen bitkiler | Su mercimeği gibi küçük türler; istilacı türlerden kaçının | Kökleri suda serbest, toprağa tutunmaz |
+| Oksijen bitkileri | Boynuz yaprak gibi su altı bitkileri | Tamamen su altında |
+| Kenar ve bataklık bitkileri | Su süseni, sazlar, kurbağa otu | Sığ kenar, birkaç santim su |
 
 Havuz bitkileri, suyun hangi derinliğinde yaşadıklarına göre gruplanır. Sağlıklı bir havuzda genellikle bu grupların her birinden bitkiler bulunur.
 
@@ -319,8 +343,6 @@ Havuzun çevresindeki bitkileri gübrelerken gübrenin havuza ulaşmamasına dik
 - **Seyreltme:** Hızla çoğalan oksijen ve yüzen bitkileri düzenli olarak azaltın. Çıkardığınız bitkileri, içinde canlı kalmadığından emin olduktan sonra kompost yığınınıza atabilirsiniz; asla doğal su kaynaklarına bırakmayın.
 - **Bölme:** Sepetlere sığmayan kenar bitkilerini ve nilüferleri birkaç yılda bir ilkbaharda bölün.
 
-[ürün:budama-makasi]
-
 ## Kışın havuz bitkileri
 
 - Dayanıklı nilüferler ve kenar bitkilerinin çoğu, kökleri donmayan bir derinlikte olduğu sürece kışı havuzda geçirir.
@@ -334,8 +356,6 @@ Bitkili bir havuz, bahçenin en canlı köşesi olur. Havuzun bir kenarını sı
 ## Güvenlik
 
 Küçük çocukların bulunduğu evlerde, sığ bile olsa her havuz risk oluşturabilir. Havuzun çevresini güvenli hale getirin ve çocukları gözetimsiz bırakmayın.
-
-[ürün:hasturk-kati-solucan-gubresi]
 
 Bahçe havuzu bitkileri, havuzu güzelleştirmenin yanı sıra suyun sağlıklı kalmasını da sağlar. Her gruptan dengeli bir seçim yapıp bitkileri doğru şekilde sepetlere diktiğinizde, birkaç ay içinde kendi dengesini kurmuş, berrak ve canlı bir havuza sahip olursunuz.
 @sss
@@ -367,7 +387,7 @@ gorsel_alt: Koyu damarlı pembe mor çiçekleriyle açmış bir ebegümeci bitki
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Ebegümeci yetiştirme oldukça kolaydır. Tohumlar ilkbaharda ya da sonbaharda doğrudan toprağa ekilir; bitki güneşli ya da yarı gölge yerlerde, fakir topraklarda bile gelişir. Az bakım ister ve kendi kendine tohumlayarak yayılır. Yemeklik için genç ve taze yapraklar hasat edilir. Yaprakların altında görülen turuncu kabarcıklar pas hastalığının belirtisidir.
 @govde
-Ebegümeci yetiştirme, bahçesinde az emekle yeşillik yetiştirmek isteyenler için harika bir seçenektir. Ebegümeci, Anadolu'nun pek çok yöresinde yaprakları yemeklerde, sarmalarda ve çorbalarda kullanılan, köy bahçelerinin ve tarla kenarlarının tanıdık bir bitkisidir. Pembe mor, koyu damarlı çiçekleriyle aynı zamanda güzel bir bahçe bitkisidir ve arıları, kelebekleri bahçeye çeker. Doğada kendiliğinden yetişmesi, onun ne kadar dayanıklı ve kolay yetiştirilebilir olduğunu gösterir. Bu yazıda ebegümecini bahçede tohumdan nasıl yetiştireceğinizi, bakımını ve hasadını anlatıyoruz.
+Ebegümeci yetiştirme, bahçesinde az emekle yeşillik yetiştirmek isteyenler için harika bir seçenektir. Ebegümeci, Anadolu'nun pek çok yöresinde yaprakları yemeklerde, sarmalarda ve çorbalarda kullanılan, köy bahçelerinin ve tarla kenarlarının tanıdık bir bitkisidir. Pembe mor, koyu damarlı çiçekleriyle aynı zamanda güzel bir bahçe bitkisidir ve arıları, kelebekleri bahçeye çeker. Doğada kendiliğinden yetişmesi, onun ne kadar dayanıklı ve kolay yetiştirilebilir olduğunu gösterir.
 
 ## Ebegümeci nedir?
 
@@ -499,7 +519,7 @@ gorsel_alt: Küçük saksılarda yeni çimlenmiş genç domates fideleri
 urunler: hg-premium-fide-topragi, hasturk-sivi-solucan-gubresi, 45-goz-yuvarlak-fide-viyolu
 kisaca: Domates fidesinde mor yaprak çoğu zaman soğuk toprak ve serin havadan kaynaklanır. Soğukta kökler fosforu yeterince alamaz ve yapraklarda mor renk maddesi birikir. Gerçek fosfor eksikliği, besinsiz ortamlarda uzun süre bekleyen fidelerde görülür. Fideleri ılık ve aydınlık bir yere almak çoğu zaman sorunu çözer; yeni yapraklar yeşil çıkar.
 @govde
-Domates fidesinde mor yaprak, kış sonunda evde fide yetiştirenlerin sıkça karşılaştığı ve genellikle endişeyle karşılanan bir durumdur. Fideler sağlıklı görünürken bir gün yaprakların alt yüzlerinin, damarlarının ya da gövdenin morumsu bir renge döndüğünü fark edersiniz. İnternette yapılan aramalar çoğu zaman sizi fosfor eksikliği sonucuna götürür ve hemen gübre vermeye yönlendirir. Oysa domates fidelerindeki morarmanın en yaygın nedeni soğuktur ve çoğu durumda gübreye gerek yoktur. Bu yazıda morarmanın nedenlerini, gerçek bir besin eksikliğini nasıl ayırt edeceğinizi ve neler yapmanız gerektiğini anlatıyoruz.
+Domates fidesinde mor yaprak, kış sonunda evde fide yetiştirenlerin sıkça karşılaştığı ve genellikle endişeyle karşılanan bir durumdur. Fideler sağlıklı görünürken bir gün yaprakların alt yüzlerinin, damarlarının ya da gövdenin morumsu bir renge döndüğünü fark edersiniz. İnternette yapılan aramalar çoğu zaman sizi fosfor eksikliği sonucuna götürür ve hemen gübre vermeye yönlendirir. Oysa domates fidelerindeki morarmanın en yaygın nedeni soğuktur ve çoğu durumda gübreye gerek yoktur.
 
 ## Mor renk nereden gelir?
 
@@ -540,6 +560,12 @@ Gerçek fosfor eksikliğinde morarmaya genellikle büyümede belirgin bir yavaş
 - **Aşırı sulama:** Sürekli ıslak ve soğuk toprakta kökler havasız kalır ve besin alımı yavaşlar.
 
 ## Ne yapmalı?
+
+1. Fidelerin durduğu yerin gece sıcaklığını ölçün; kök bölgesi soğuksa viyolü ılık bir yere alın.
+2. Viyolü soğuk mermer ya da pencere pervazından kaldırıp altına yalıtım koyun.
+3. Toprağın sürekli ıslak kalmasını önleyin; soğuk ve ıslak toprak fosfor alımını zorlaştırır.
+4. Gerçek yapraklar çıktıysa ve fide uzun süredir aynı topraktaysa seyreltik bir sıvı besin verin.
+5. Isınan fidelerde yeni yaprakların yeşil çıkıp çıkmadığını bir iki hafta izleyin.
 
 ### 1. Sıcaklığı kontrol edin
 
@@ -613,7 +639,7 @@ gorsel_alt: Yeşil bir yaprağın üzerinde duran kırmızı ve siyah benekli bi
 urunler: hasturk-kati-solucan-gubresi, arzuman-dereotu-derem-tohumu-25-gr
 kisaca: Uğur böceği, hem yetişkin hem de larva döneminde yaprak bitleri ve diğer yumuşak gövdeli zararlılarla beslenen faydalı bir böcektir. Sarı yumurta kümeleri, timsahı andıran koyu renkli larvaları ve yapraklara tutunan pupaları tanınırsa korunabilir. Çiçekli bitkiler, ilaçsız bir bahçe ve kışlama yerleri uğur böceklerini bahçede tutar.
 @govde
-Uğur böceği, kırmızı üzerine siyah benekli sırtıyla çocukların bile tanıdığı, bahçenin en sevimli canlılarından biridir. Ancak uğur böceğinin değeri yalnız görünüşünden gelmez; bahçıvanlar için o, yaprak bitlerine karşı doğanın sunduğu en etkili yardımcılardan biridir. Hem yetişkin uğur böcekleri hem de onların pek tanınmayan larvaları, gün boyu yaprak biti ve diğer küçük zararlıları avlar. Bu yazıda uğur böceğinin yaşam döngüsünü, her evresini nasıl tanıyacağınızı, bahçeye sağladığı faydaları ve onu bahçenizde tutmanın yollarını anlatıyoruz. Bahçedeki diğer faydalı canlılar için [faydalı böcekler](/faydali-bocekler) yazımıza da göz atabilirsiniz.
+Uğur böceği, kırmızı üzerine siyah benekli sırtıyla çocukların bile tanıdığı, bahçenin en sevimli canlılarından biridir. Ancak uğur böceğinin değeri yalnız görünüşünden gelmez; bahçıvanlar için o, yaprak bitlerine karşı doğanın sunduğu en etkili yardımcılardan biridir. Hem yetişkin uğur böcekleri hem de onların pek tanınmayan larvaları, gün boyu yaprak biti ve diğer küçük zararlıları avlar. Bahçedeki diğer faydalı canlılar için [faydalı böcekler](/faydali-bocekler) yazımıza da göz atabilirsiniz.
 
 ## Uğur böceği faydaları
 
@@ -625,6 +651,13 @@ Uğur böceği, kırmızı üzerine siyah benekli sırtıyla çocukların bile t
 Yaprak bitleri hakkında bilgi için [yaprak biti](/yaprak-biti) yazımıza bakabilirsiniz.
 
 ## Uğur böceğinin yaşam döngüsü
+
+| Evre | Görünüş | Bahçedeki işi |
+| --- | --- | --- |
+| Yumurta | Yaprak altında sarı, küçük kümeler | Koloninin yakınına bırakılır |
+| Larva | Siyah gri, turuncu benekli, uzunca | En çok yaprak biti yiyen evre |
+| Pupa | Yaprağa yapışık, kubbemsi | Beslenmez |
+| Ergin | Kırmızı ya da turuncu, benekli | Beslenir, çoğalır, kışlar |
 
 Uğur böceğinin dört evresi vardır. Her evreyi tanımak, bu faydalı canlıyı yanlışlıkla zararlı sanıp yok etmenizi önler.
 
@@ -662,7 +695,7 @@ Kulağa ters gelse de, bahçede hiç yaprak biti olmazsa uğur böcekleri de olm
 
 ### İlaçsız bahçe
 
-Geniş etkili böcek ilaçları, uğur böceklerini ve larvalarını da öldürür. Uğur böcekleri yaprak bitlerinden daha yavaş çoğaldığı için, ilaçlamadan sonra yaprak bitleri çok daha hızlı geri gelir. Gerekirse yalnız sorunlu bitkiye, en hafif yöntemle müdahale edin. Ciddi sorunlarda müşteri hizmetlerimize danışın.
+Geniş etkili böcek ilaçları, uğur böceklerini ve larvalarını da öldürür. Uğur böcekleri yaprak bitlerinden daha yavaş çoğaldığı için, ilaçlamadan sonra yaprak bitleri çok daha hızlı geri gelir. Gerekirse yalnız sorunlu bitkiye, en hafif yöntemle müdahale edin. Ciddi sorunlarda il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ### Su ve barınak
 
@@ -720,7 +753,7 @@ gorsel_alt: Yapraklarının arasında olgunlaşan kırmızı ve siyah dutlarla b
 urunler: budama-makasi, hasturk-kati-solucan-gubresi
 kisaca: Dut budama, ağaç yapraksızken, kış ortası ile kış sonu arasında yapılır. Dut, ilkbaharda budandığında kesik yerlerden bol öz su akıtır; bu yüzden geç budamadan kaçınılır. Meyve dutlarında ölçülü budama, gölge dutlarında ise her yıl tepe sürgünlerinin kesildiği şemsiye taç budaması uygulanır. Yaşlı ağaçlar birkaç yıla yayılan budamayla gençleştirilir.
 @govde
-Dut budama, Anadolu'nun hemen her köyünde, avlusunda ya da bahçesinde bir dut ağacı bulunan evler için yüzyıllardır yapılan geleneksel bir bahçe işidir. Dut ağacı hızlı büyür, budamaya çok iyi tepki verir ve doğru budandığında hem bol meyve hem de geniş, serin bir gölge sağlar. Pek çok köy meydanında ve evin önünde görülen yayvan, şemsiye biçimli dut ağaçları, yıllar boyunca düzenli budamanın eseridir. Ancak dut ağacını yanlış zamanda budamak, ağacın öz su kaybetmesine ve zayıflamasına yol açabilir. Bu yazıda dut budamanın doğru zamanını, meyve ve gölge dutları için farklı budama şekillerini ve yaşlı ağaçların gençleştirilmesini anlatıyoruz.
+Dut budama, Anadolu'nun hemen her köyünde, avlusunda ya da bahçesinde bir dut ağacı bulunan evler için yüzyıllardır yapılan geleneksel bir bahçe işidir. Dut ağacı hızlı büyür, budamaya çok iyi tepki verir ve doğru budandığında hem bol meyve hem de geniş, serin bir gölge sağlar. Pek çok köy meydanında ve evin önünde görülen yayvan, şemsiye biçimli dut ağaçları, yıllar boyunca düzenli budamanın eseridir. Ancak dut ağacını yanlış zamanda budamak, ağacın öz su kaybetmesine ve zayıflamasına yol açabilir.
 
 ## Dut budama ne zaman yapılır?
 
@@ -832,7 +865,7 @@ gorsel_alt: Saksıda turuncu, kese biçimli çiçekler açmış bir terlik çiç
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Terlik çiçeği bakımı serinlik, bol ama dolaylı ışık ve dengeli nem üzerine kuruludur. Kalseolarya sıcak odalarda ve doğrudan güneşte çiçeklerini çabuk kaybeder. Toprağı hafif nemli tutulmalı, ama saksı suda bekletilmemelidir. Çoğu zaman tek sezonluk bir saksı çiçeği olarak yetiştirilir; çiçeklenme bitince yeni bitki almak en pratik yoldur.
 @govde
-Terlik çiçeği bakımı, kış sonu ve ilkbaharda çiçekçilerde gördüğümüz bu neşeli bitkiyi eve getiren pek çok kişinin merak ettiği bir konudur. Terlik çiçeği, bilimsel adıyla Calceolaria, halk arasında kalseolarya ya da kese çiçeği olarak da bilinir. Çiçekleri, adını aldığı küçük bir terliğe ya da şişkin bir keseye benzer. Sarı, turuncu, kırmızı ve bordo tonlarında, çoğu zaman benekli ya da desenli bu çiçekler, kış sonunun gri günlerinde eve renk katar. Ancak terlik çiçeği, salon bitkilerinin çoğundan farklı olarak serinliği sever ve sıcak bir odada çiçeklerini kısa sürede kaybedebilir. Bu yazıda terlik çiçeğinin çiçeklerini uzun süre korumak için bilmeniz gerekenleri anlatıyoruz.
+Terlik çiçeği bakımı, kış sonu ve ilkbaharda çiçekçilerde gördüğümüz bu neşeli bitkiyi eve getiren pek çok kişinin merak ettiği bir konudur. Terlik çiçeği, bilimsel adıyla Calceolaria, halk arasında kalseolarya ya da kese çiçeği olarak da bilinir. Çiçekleri, adını aldığı küçük bir terliğe ya da şişkin bir keseye benzer. Sarı, turuncu, kırmızı ve bordo tonlarında, çoğu zaman benekli ya da desenli bu çiçekler, kış sonunun gri günlerinde eve renk katar. Ancak terlik çiçeği, salon bitkilerinin çoğundan farklı olarak serinliği sever ve sıcak bir odada çiçeklerini kısa sürede kaybedebilir.
 
 ## Terlik çiçeği hakkında
 
@@ -845,6 +878,13 @@ Saksı çiçeği olarak satılan terlik çiçekleri, genellikle melez çeşitler
 Bahçelerde yetiştirilen bazı terlik çiçeği türleri ise daha dayanıklıdır ve çok yıllık olabilir; ancak saksıda satılan iri çiçekli melezler genellikle çiçeklenmeden sonra atılır.
 
 ## Terlik çiçeği bakımı: yer seçimi
+
+| İhtiyaç | Uygun koşul |
+| --- | --- |
+| Işık | Aydınlık, doğrudan öğle güneşi almayan yer |
+| Sıcaklık | Serin oda; sıcak kalorifer yakınından uzak |
+| Sulama | Toprak hafif nemli; saksı suda bekletilmez |
+| Nem | Orta; yapraklar ıslatılmaz |
 
 ### Serinlik
 
@@ -961,7 +1001,7 @@ gorsel_alt: Saksılarda yetişen ince ve uzun yapraklı genç hurma fideleri
 urunler: genel-saksi-topragi-ozel-karisim, tarim-perliti, hg-premium-fide-topragi
 kisaca: Çekirdekten hurma yetiştirmek için kurutulmuş hurmanın çekirdeği temizlenir, birkaç gün suda bekletilir ve ılık, nemli bir ortamda çimlendirilir. Çimlenme birkaç hafta ile birkaç ay sürebilir. Hurma derin bir kazık kök geliştirdiği için fide derin bir saksıya alınır. Bitki yavaş büyür; saksıda meyve vermesi beklenmez, ama güzel bir salon palmiyesi olur.
 @govde
-Çekirdekten hurma yetiştirmek, mutfakta başlayan ve yıllarca süren keyifli bir yolculuktur. Ramazan sofralarından, kahvaltılardan ya da atıştırmalık olarak yediğimiz hurmaların çekirdekleri, doğru koşullar sağlandığında çimlenebilir ve zamanla zarif bir palmiyeye dönüşebilir. Hurma palmiyesi, binlerce yıldır çöl vahalarında yetiştirilen, uzun ömürlü ve dayanıklı bir bitkidir. Ev ortamında meyve vermesi beklenmese de, ince ve uzun yapraklarıyla salonunuza egzotik bir hava katar. Üstelik bu süreç, özellikle çocuklar için tohumun nasıl bitkiye dönüştüğünü izlemenin harika bir yoludur. Bu yazıda hurma çekirdeğini çimlendirmeyi ve genç palmiyenin bakımını adım adım anlatıyoruz.
+Çekirdekten hurma yetiştirmek, mutfakta başlayan ve yıllarca süren keyifli bir yolculuktur. Ramazan sofralarından, kahvaltılardan ya da atıştırmalık olarak yediğimiz hurmaların çekirdekleri, doğru koşullar sağlandığında çimlenebilir ve zamanla zarif bir palmiyeye dönüşebilir. Hurma palmiyesi, binlerce yıldır çöl vahalarında yetiştirilen, uzun ömürlü ve dayanıklı bir bitkidir. Ev ortamında meyve vermesi beklenmese de, ince ve uzun yapraklarıyla salonunuza egzotik bir hava katar. Üstelik bu süreç, özellikle çocuklar için tohumun nasıl bitkiye dönüştüğünü izlemenin harika bir yoludur.
 
 ## Hangi hurmanın çekirdeği çimlenir?
 
@@ -972,6 +1012,12 @@ Marketlerde satılan kurutulmuş hurmaların çekirdeklerinin önemli bir kısm�
 - Dolgun, sağlam ve çatlaksız çekirdekleri seçin.
 
 ## Çekirdekten hurma çimlendirme adımları
+
+1. Taze ya da kurutulmamış hurmaların çekirdeklerini çıkarın, etini iyice temizleyin.
+2. Çekirdekleri bir iki gün ılık suda bekletin, suyu her gün değiştirin.
+3. Nemli bir kâğıt havluya sarıp kapaklı bir kaba ya da poşete koyun.
+4. Kabı ılık bir yerde tutun; havlunun kurumamasına ve küflenmemesine dikkat edin.
+5. Kök çıkan çekirdekleri derin bir saksıya, iyi süzülen bir toprağa dikin.
 
 ### 1. Temizleyin
 
@@ -1092,10 +1138,10 @@ ozet: Şişkin gövdesi ve pembe kırmızı çiçekleriyle çöl gülü, sukulen
 etiketler: çöl gülü, adenium, sukulent, saksı bitkileri, kaudeks
 gorsel: p16-col-gulu
 gorsel_alt: Pembe kırmızı taç yapraklı, açmış bir çöl gülü çiçeği
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, tarim-perliti
+urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Çöl gülü bakımı, bol güneş, çok iyi süzülen bir toprak ve toprak tamamen kuruduğunda yapılan sulama üzerine kuruludur. Adenium sıcağı sever ve soğuğa hassastır; kışın ılık ama aydınlık bir yerde dinlenmeye alınır, yapraklarını dökebilir ve çok az sulanır. Bitkinin özsuyu zehirlidir; budama ve saksı değişiminde eldiven kullanılmalıdır.
 @govde
-Çöl gülü bakımı, son yıllarda sukulent ve kaktüs meraklıları arasında giderek daha çok ilgi gören bir konudur. Çöl gülü, bilimsel adıyla Adenium, şişkin ve heykel gibi görünen gövdesi ile pembe, kırmızı, beyaz ve iki renkli tonlardaki gösterişli çiçekleriyle tanınır. Gövdenin alt kısmındaki bu şişkinlik, bitkinin su depoladığı bölümdür ve yıllar içinde kalınlaşarak bitkiye bonsai benzeri ilginç bir görünüm kazandırır. Afrika ve Arap Yarımadası'nın sıcak ve kurak bölgelerinden gelen bu bitki, doğru koşullar sağlandığında yıllarca yaşar ve her yıl çiçek açar. Bu yazıda çöl gülünün ışık, sulama, toprak ve kış bakımını anlatıyoruz.
+Çöl gülü bakımı, son yıllarda sukulent ve kaktüs meraklıları arasında giderek daha çok ilgi gören bir konudur. Çöl gülü, bilimsel adıyla Adenium, şişkin ve heykel gibi görünen gövdesi ile pembe, kırmızı, beyaz ve iki renkli tonlardaki gösterişli çiçekleriyle tanınır. Gövdenin alt kısmındaki bu şişkinlik, bitkinin su depoladığı bölümdür ve yıllar içinde kalınlaşarak bitkiye bonsai benzeri ilginç bir görünüm kazandırır. Afrika ve Arap Yarımadası'nın sıcak ve kurak bölgelerinden gelen bu bitki, doğru koşullar sağlandığında yıllarca yaşar ve her yıl çiçek açar.
 
 ## Çöl gülü hakkında
 
@@ -1140,11 +1186,17 @@ Gövde yumuşamışsa kök ve gövde çürümesi başlamış olabilir. Sukulentl
 - Toprak saksılar fazla nemin buharlaşmasına yardımcı olur.
 - Çöl gülü, gövdesinin şişkin kısmını sergilemek için zaman zaman köklerinin bir kısmı toprak üstünde kalacak şekilde sığ ve geniş saksılara dikilir.
 
-[ürün:kaktus-ve-sukulent-topragi,tarim-perliti]
+[ürün:kaktus-ve-sukulent-topragi,tarim-perliti,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 Kaktüs ve sukulentlerin genel bakımı için [kaktüs bakımı](/kaktus-bakimi-sulama-isik-ve-toprak) yazımıza bakabilirsiniz.
 
 ## Sıcaklık ve kış bakımı
+
+| Mevsim | Işık | Sulama |
+| --- | --- | --- |
+| İlkbahar ve yaz | Bol, doğrudan güneş | Toprak kuruyunca derin sulama |
+| Sonbahar | Bol ışık | Aralık açılır |
+| Kış | Aydınlık, serin oda | Çok seyrek ya da hiç; gövde buruşmadıkça su verilmez |
 
 Çöl gülü sıcağı sever ve soğuğa hassastır.
 

@@ -9,10 +9,10 @@ seo_baslik: Bahçede Oturma Köşesi: Yer, Gölge ve Zemin
 seo_aciklama: Bahçede oturma köşesi nasıl kurulur? Akşam güneşine göre yer seçimi, zemin türleri, gölge ve rüzgâr çözümleri, bitkiyle çevreleme ve yatakla ayırma önerileri.
 ozet: Bahçe yalnızca bakılan değil, oturulan bir yer olunca değer kazanır. Küçük bir oturma köşesinin yerini, zeminini, gölgesini ve çevresindeki bitkileri nasıl seçeceğinizi, yatak ve kuleyi ayırıcı olarak nasıl kullanacağınızı anlattık.
 etiketler: oturma köşesi, bahçe planı, gölge, zemin, çit, bahçe düzeni
-gorsel: bekliyor
+gorsel: p37-oturma-kosesi
 gorsel_alt: Çakıl zeminli bahçede küçük bir masa ve iki sandalye, arkasında çiçekli yüksek yatak
 urunler: bahce-yatagi-ciceklik-140x35x30cm-140-litre, yonca-sabit-bahce-kulesi-8-kat-32-gozlu
-kisaca: Bahçede oturma köşesi için önce akşam güneşinin geldiği yönü ve rüzgârı gözleyin, ardından masa ve sandalyeler için yaklaşık 2,5 × 2,5 metrelik düz bir zemin ayırın. Gölgeyi pergole, ağaç ya da tentelerle sağlayın; kenarı çit, çiçeklik ya da yükseltilmiş yatakla çevirin. Köşenin kokulu bitkilere yakın olması, kullanma sıklığını artırır.
+kisaca: Bahçede oturma köşesi için önce akşam güneşinin geldiği yönü ve rüzgârı gözleyin, ardından masa ve sandalyeler için yaklaşık 2,5 × 2,5 metrelik düz bir zemin ayırın. Gölgeyi pergola, ağaç ya da tentelerle sağlayın; kenarı çit, çiçeklik ya da yükseltilmiş yatakla çevirin. Köşenin kokulu bitkilere yakın olması, kullanma sıklığını artırır.
 @govde
 Bahçeniz var, ama içinde hiç oturmuyorsunuz. Çimin ortasında plastik bir sandalye duruyor, öğleden sonra güneş tam tepenizde, akşam ise komşunun balkonunun gölgesi her şeyi kaplıyor. Çay bardağını elinize alıp çıkıyor, beş dakika sonra içeri dönüyorsunuz. Sorun bahçe değil, oturma yerinin kendisi. Bahçede oturma köşesi küçük bir planla çok değişir: İyi seçilmiş bir yer, bir parça zemin, gölge ve bir yeşil çerçeve, bahçeyi bakılan bir yerden yaşanan bir yere çevirir. Aşağıda adım adım nasıl yapılacağını anlattık.
 

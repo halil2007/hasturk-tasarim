@@ -9,7 +9,7 @@ seo_baslik: Mikro Tarım Nedir? Küçük Alanda Planlı Üretim
 seo_aciklama: Mikro tarım nedir? Balkon ve küçük bahçede yoğun, planlı sebze üretiminin ilkelerini; ardışık ekim, münavebe, dikey büyüme ve kayıt tutmayı anlattık.
 ozet: Mikro tarım, balkon ve küçük bahçe gibi dar alanlarda yoğun, planlı ve kayıtlı sebze üretimidir. Planlama sorularını, ardışık ve röle ekimi, münavebeyi, dikey büyümeyi, toprak ve sulama düzenini, örnek bir plan tablosunu ve gerçekçi verim beklentisini üniversite ve bakanlık kaynaklarıyla yazdık.
 etiketler: mikro tarım, küçük alan tarımı, ardışık ekim, münavebe, yoğun üretim, dikey yetiştirme
-gorsel: bekliyor
+gorsel: mikro-tarim-nedir
 gorsel_alt: Küçük bir bahçede yükseltilmiş yataklarda sıralı yeşillikler, ipe sarılan fasulye ve köşede dikey kule
 urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, moduler-yukseltilmis-bahce-yatagi-217-litre
 kisaca: Mikro tarım, küçük bir alanı (balkon, teras, birkaç metrekarelik bahçe) planlı ve yoğun işleyerek sezon boyunca sürekli sebze almaktır. Dört temel ilke vardır: ne, ne kadar, ne zaman ve nereye sorularıyla plan yapmak; hasat biter bitmez yeni ürünü ekmek (ardışık ekim); aynı bitki ailesini aynı yere üst üste ekmemek (münavebe); dikey alanı kullanmak.
@@ -41,8 +41,8 @@ Küçük alanı verimli tutmanın yolu, hasadı biten yere hemen yeni ürün ekm
 |---|---|---|
 | Erken ilkbahar | Mart–nisan | Turp, marul, roka, ıspanak |
 | Yaz | Mayıs–eylül | Domates, biber, fasulye, salatalık, fesleğen |
-| Sonbahar | Ağustos sonu–ekim | Ispanak, marul, turp, kale, pazı |
-| Kış (ılık bölge ya da korumalı) | Kasım–şubat | Kale, pazı, yeşillik, soğanlı sebzeler |
+| Sonbahar | Ağustos sonu–ekim | Ispanak, marul, turp, karalahana, pazı |
+| Kış (ılık bölge ya da korumalı) | Kasım–şubat | Karalahana, pazı, yeşillik, soğanlı sebzeler |
 
 Her dilimin ekimini bir önceki dilim bitmeden hazırlayın: fide ocak ve şubatta, yazlık fide mart sonunda, sonbahar fidesi temmuz sonunda başlatılır. Bölge farkı büyüktür: Akdeniz ve Ege kıyılarında kış dilimi gerçek bir üretim mevsimidir; iç bölgelerde ve soğuk yerlerde ise kış dilimi korumalı alan (mini sera, cam balkon) gerektirir. Mevsim planı için [şubatta balkonda ne ekilir](/subatta-balkonda-ne-ekilir) ve [ocak ayında ne ekilir](/ocak-ayinda-ne-ekilir) yazıları ayları ayrıntılı gösterir.
 
@@ -52,7 +52,7 @@ Aynı bitki ailesini aynı yere üst üste ekmek toprağı yorar ve hastalık ve
 
 Küçük alanda münavebe, bahçeyi dört bölüme ayırıp her yıl bölümleri döndürmekle yapılır. Gruplar şunlardır:
 
-1. **Lahanagiller** (lahana, brokoli, karnabahar, turp, roka, kale)
+1. **Lahanagiller** (lahana, brokoli, karnabahar, turp, roka, karalahana)
 2. **Patlıcangiller** (domates, biber, patlıcan)
 3. **Baklagiller** (fasulye, bezelye, bakla)
 4. **Kök ve yapraklı sebzeler** (havuç, pancar, marul, ıspanak, soğan)
@@ -79,7 +79,7 @@ Aşağıdaki tablo, bir bahçenin 6 metrekarelik köşesi ya da iki yatak için 
 
 | Yatak | Mart–Mayıs | Haziran–Ağustos | Eylül–Kasım |
 |---|---|---|---|
-| A (güneşli) | Marul, turp | Domates (ipe), fesleğen | Ispanak, kale |
+| A (güneşli) | Marul, turp | Domates (ipe), fesleğen | Ispanak, karalahana |
 | B (yarı güneşli) | Roka, ıspanak | Sırık fasulye, salatalık | Marul, turp |
 | C (dikey kule) | Çilek, yeşillik | Yeşillik, aromatik otlar | Yeşillik |
 

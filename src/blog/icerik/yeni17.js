@@ -350,7 +350,7 @@ Areka palmiyesi süzek, havadar ve organik maddece zengin bir toprak ister. Palm
 
 İlkbahardan sonbahara kadar 3-4 haftada bir yeşil yapraklı bitkiler için uygun bir sıvı besini etiketteki oranın yarısıyla verin. Kışın besine ara verin. Fazla gübre, yaprak uçlarında yanığa neden olabilir.
 
-[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini,tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Yaprak sararması
 
@@ -432,7 +432,7 @@ Saksı seçiminde ağır, geniş tabanlı saksılar tercih edin; uzun boylu yuka
 
 Yuka az besinle yetinir. İlkbahar ve yaz aylarında ayda bir, yeşil yapraklı bitkiler için uygun bir sıvı besini etiketteki oranın yarısıyla vermek yeterlidir. Sonbahar ve kışta besine ara verin.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Gövde çürümesi
 

@@ -9,7 +9,7 @@ seo_baslik: Lisyantus Yetiştirme: Tohumdan Vazoya Rehber
 seo_aciklama: Lisyantus yetiştirme yavaş ve hassas bir iştir: ince tohum yüzeye serpilir, fide serin tutulur. Çimlenme, bodurlaşma ve dikim zamanını adım adım okuyun.
 ozet: Vazoda iki hafta bozulmayan lisyantusu bahçede yetiştirmek isteyenlerin ilk sorusu, bu incecik tohumun neden bu kadar yavaş büyüdüğüdür. Tohumu nasıl ekeceğinizi, fideyi bodurlaşmadan nasıl büyüteceğinizi ve bahçeye ne zaman çıkaracağınızı anlattık.
 etiketler: lisyantus yetiştirme, lisyantus, eustoma, kesme çiçek, tohumdan çiçek, bahçe çiçeği
-gorsel: bekliyor
+gorsel: lisyantus-yetistirme-vazoda
 gorsel_alt: Bahçe yatağında açmış pembe, mor ve beyaz lisyantus çiçekleri ve tomurcukları
 urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu
 kisaca: Lisyantus yetiştirme tohumla yapılırsa ilk çiçeğe kadar yaklaşık beş altı ay sürer. İnce tohum toprağa gömülmeden yüzeye serilir, ışıkta ve 20-22 derecede 10-15 günde çimlenir. Fide serin (10-18 derece) ve havadar tutulursa bodur rozet kalmaz; don tehlikesi geçince bahçeye çıkarılır.
@@ -120,7 +120,7 @@ seo_baslik: Mayıs Ayında Ev Bitkisi Bakımı ve Balkona Çıkış
 seo_aciklama: Mayıs ayında ev bitkisi bakımı: gece sıcaklığı 15 derecenin üstündeyse bitkiler balkona çıkabilir. Güneş yanığından kaçınma, sulama ve gübre takvimi.
 ozet: Hava ısındı ve ev bitkilerini balkona çıkarmak istiyorsunuz ama tek bir soğuk gece hepsini harap edebilir. Mayıs ayında ev bitkisi bakımında balkona çıkış zamanını, güneş yanığını önleyen kademeli alışmayı, sulama, gübre ve saksı değişimi işlerini anlattık.
 etiketler: mayıs ayında ev bitkisi bakımı, ev bitkisi balkon, güneş yanığı, saksı değiştirme, ev bitkisi gübre, ilkbahar bakımı
-gorsel: bekliyor
+gorsel: mayis-ayinda-ev-bitkisi-bakimi
 gorsel_alt: Balkonun gölgeli köşesinde sıralanmış ev bitkileri ve yeni sürgün veren monstera yaprağı
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Mayıs ayında ev bitkisi bakımı, bitkileri balkona çıkarmakla başlar: gece sıcaklığı 15 derecenin (60 °F) altına düşmüyorsa çıkabilirler. Önce gölgeye koyun, güneşi bir iki haftada kademeli artırın. Aynı dönemde sulama sıklaşır, gübre ve gerekirse saksı değişimi yapılır.
@@ -226,7 +226,7 @@ seo_baslik: Pak Choi Yetiştirme: Çiçeğe Kalkmayı Önleyin
 seo_aciklama: Pak choi yetiştirme serin mevsim işidir: uzun gün, sıcak ve susuzluk bitkiyi çiçeğe kaldırır. Doğru ekim zamanı, nem ve gölgeyle sapa kalkmayı önleyin.
 ozet: Pak choi tohumunu ektiniz, bir ay sonra bitki bir anda uzun bir sap çıkarıp sarı çiçek açtı. Pak choi yetiştirmenin neden sıcak ve uzun günlere duyarlı olduğunu, hangi dönemde ekeceğinizi ve çiçeğe kalkışı geciktiren uygulamaları anlattık.
 etiketler: pak choi yetiştirme, pak choi, bok choy, çiçeğe kalkma, Çin lahanası, serin mevsim sebzesi
-gorsel: bekliyor
+gorsel: pak-choi-yetistirme-neden
 gorsel_alt: Sapları beyaz ve yaprakları koyu yeşil olan pak choi bitkileri bahçe yatağında sıra halinde
 urunler: cin-lahanasi-fidesi-6-adet, hg-bol-verimli-sebze-topragi
 kisaca: Pak choi yetiştirme serin mevsimde yapılır: uzun gün, sıcak hava, kuruyup ıslanan toprak ve kök stresi bitkiyi hemen çiçeğe kaldırır. İlkbaharın erken döneminde ya da sonbaharda ekin, toprağı sürekli nemli tutun, yavaş çiçeğe kalkan çeşit seçin ve sıcak basarsa gölgeleyin.
@@ -333,7 +333,7 @@ seo_baslik: Kabak Budama: Yaprak ve Sürgün Ne Zaman Alınır?
 seo_aciklama: Kabak budama verimi artırmaz ama hava akışını iyileştirir ve külleme riskini azaltır. Hangi yaprakları, ne zaman ve ne kadar keseceğinizi adım adım öğrenin.
 ozet: Kabak bitkisi dev yapraklarıyla bahçeyi kapladı ve alt yapraklar beyaz tozla kaplanıyor. Kabak budamanın verimi artırıp artırmadığını, hangi yaprağın ne zaman alınacağını, bir seferde ne kadar kesileceğini ve makası nasıl temiz tutacağınızı anlattık.
 etiketler: kabak budama, kabak yaprağı, sürgün alma, külleme, sakız kabağı, bahçe makası
-gorsel: bekliyor
+gorsel: kabak-budama-yaprak-ve-surgun
 gorsel_alt: Bahçe makasıyla kabak bitkisinin eski ve lekeli alt yaprağının sapından kesilmesi
 urunler: budama-makasi, arzuman-beyaz-sakiz-kabak-tohumu-10-gr
 kisaca: Kabak budama verimi kanıtlanmış biçimde artırmaz; asıl yararı hava akışını sağlamak, külleme riskini azaltmak ve yer açmaktır. Önce meyve tuttuktan sonra, yalnızca yaşlı, hasta ve gölge yapan yaprakları kesin; bir seferde yaprak alanının üçte birini geçmeyin ve temiz makas kullanın.
@@ -445,7 +445,7 @@ seo_baslik: Bahçe Renk Planı: Çiçeklerde Uyum Nasıl Kurulur?
 seo_aciklama: Bahçe renk planı yaparken zıt, komşu ve tek renk düzenlerini tanıyın. Çiçekler neden dağınık görünür, yaprak rengi nasıl dengeler, adım adım öğrenin.
 ozet: Bahçede her çiçek güzel ama bir arada kalabalık ve dağınık duruyor. Bahçe renk planının üç temel düzenini, yaprak renginin rolünü, yatağı nasıl sadeleştireceğinizi ve ilk yıl hangi çiçek tohumlarıyla deneme yapabileceğinizi anlattık.
 etiketler: bahçe renk planı, çiçek rengi uyumu, renk çarkı, tamamlayıcı renk, bahçe tasarımı, çiçek yatağı
-gorsel: bekliyor
+gorsel: bahce-renk-plani-cicekler
 gorsel_alt: Mor, sarı ve beyaz çiçeklerin uyumlu biçimde bir arada açtığı bahçe yatağı
 urunler: arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, altinvadi-karagoz-kadife-cicegi-tohumu
 kisaca: Bahçe renk planı üç temel düzene dayanır: zıt (tamamlayıcı) renkler canlı kontrast, komşu (analog) renkler yumuşak uyum, tek renk tonları sakin bütünlük verir. Çiçekler dağınık görünüyorsa renk sayısını azaltın, yaprak yeşilini zemin sayın ve tekrarlayan renk gruplarıyla yatağa ritim verin.
@@ -493,7 +493,7 @@ Beyaz çiçekler yatakta bir dinlenme noktasıdır; parlak renkleri birbirinden 
 
 ## Çiçek zamanını planlamak
 
-Renk uyumu zamana da bağlıdır. İlkbaharda açan lale ile yazın açan zinya aynı yatakta aynı anda renk vermez. Yatağı mevsimlere böldüğünüzü hayal edin: ilkbahar için soğanlı çiçekler, yaz için tek yıllık çiçekler ve çok yıllık bitkiler, sonbahar için kasımpati ve süs otları. Yatakta aralarda boşluk kalıyorsa tek yıllık çiçekler bunları doldurur. Tek yıllık çiçek tohumları, birkaç hafta içinde renk veren hızlı bir çözümdür.
+Renk uyumu zamana da bağlıdır. İlkbaharda açan lale ile yazın açan zinya aynı yatakta aynı anda renk vermez. Yatağı mevsimlere böldüğünüzü hayal edin: ilkbahar için soğanlı çiçekler, yaz için tek yıllık çiçekler ve çok yıllık bitkiler, sonbahar için kasımpatı ve süs otları. Yatakta aralarda boşluk kalıyorsa tek yıllık çiçekler bunları doldurur. Tek yıllık çiçek tohumları, birkaç hafta içinde renk veren hızlı bir çözümdür.
 
 Ürün açıklamasına göre zinya (kirli hanım) karışık renkli, yaz boyu çiçek açan, tek yıllık bir süs bitkisidir; karagöz kadife çiçeği ise bahçelerde, saksılarda ya da bordür olarak kullanılan karışık renkli tohumlarla sunulur. Karışık renkli tohum paketi, renk düzeni planlamak isteyenler için ilk yıl deneme alanıdır: hangi renklerin yatağınıza uyduğunu görür, ertesi yıl seçici ekim yaparsınız.
 
@@ -563,7 +563,7 @@ seo_baslik: Soğan Çiçek Sapı Atıyor: Yenir mi, Neden Olur?
 seo_aciklama: Soğan çiçek sapı atıyorsa bitki soğuk stresi ya da büyük soğan başı yüzünden tohuma kalkmıştır. Soğanın yenip yenmediğini, nedenini ve önlemi öğrenin.
 ozet: Soğanın ortasından sert bir sap fırladı ve başında çiçek tomurcuğu var. Soğan çiçek sapı atınca baş yenir mi, sapı kesmek işe yarar mı, neden oldu ve bir dahaki sefere nasıl önlenir, bunları anlattık.
 etiketler: soğan çiçek sapı, soğan tohuma kalkması, soğan çiçeklenmesi, soğan hasadı, arpacık soğan, soğan soğuk stresi
-gorsel: bekliyor
+gorsel: sogan-cicek-sapi-atiyor-bu
 gorsel_alt: Bahçe yatağında ortasından uzun çiçek sapı fırlamış soğan bitkisi ve yanındaki normal soğanlar
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Soğan çiçek sapı atıyorsa bitki soğuk stresi, büyük arpacık ya da dalgalı hava nedeniyle tohuma kalkmıştır. Baş yenir ama sapın geçtiği orta kısım odunsu ve çürümeye yatkındır; kısa sürede tüketilmeli, saklanmamalıdır. Önlem küçük arpacık, doğru zamanda dikim ve soğuk korumasıdır.
@@ -578,7 +578,7 @@ Missouri Üniversitesi'nin [soğan neden tohuma kalkar sayfası](https://ipm.mis
 
 ## Hangi nedenler soğanı çiçeğe kaldırır?
 
-Birkaç etken birlikte çalışır. Birincisi soğuk dalgalanmasıdır: sıcak havada büyümeye başlayan bitki sonra soğuğa maruz kalınca çiçek yapma sinyali alır. İkincisi arpacık boyudur: büyük arpacıklar (yarım inçten, yani yaklaşık 1,3 santimden büyük) küçüklere göre daha çok tohuma kalkar; Bazı bahçe kaynakları bu nedenle mümkün olan en küçük arpacığı seçmeyi önerir. Üçüncüsü çeşittir: bazı çeşitler çiçeklenmeye daha yatkındır, bazıları ise sapa kalkmaya dayanıklı olacak şekilde ıslah edilmiştir. Dördüncüsü genel stres: kuraklık, aşırı sıcak, kök zedelenmesi ve besin eksikliği de tetikleyebilir.
+Birkaç etken birlikte çalışır. Birincisi soğuk dalgalanmasıdır: sıcak havada büyümeye başlayan bitki sonra soğuğa maruz kalınca çiçek yapma sinyali alır. İkincisi arpacık boyudur: büyük arpacıklar (yarım inçten, yani yaklaşık 1,3 santimden büyük) küçüklere göre daha çok tohuma kalkar; bazı bahçe kaynakları bu nedenle mümkün olan en küçük arpacığı seçmeyi önerir. Üçüncüsü çeşittir: bazı çeşitler çiçeklenmeye daha yatkındır, bazıları ise sapa kalkmaya dayanıklı olacak şekilde ıslah edilmiştir. Dördüncüsü genel stres: kuraklık, aşırı sıcak, kök zedelenmesi ve besin eksikliği de tetikleyebilir.
 
 | Neden | Nasıl çalışır | Önlem |
 |---|---|---|

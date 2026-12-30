@@ -9,9 +9,9 @@ seo_baslik: Sukulent Toprağı: Karışım Oranları ve Seçim
 seo_aciklama: Sukulent toprağı nasıl olmalı? Torf, perlit, pomza ve kum ile karışım oranları, hazır toprak seçerken bakılacak noktalar ve saksıda drenaj ipuçları.
 ozet: Sukulent toprağı, suyu hızlı süzen ve köklerin nefes aldığı mineral ağırlıklı bir karışımdır. Yaklaşık yarı yarıya organik madde ve gözenekli inorganik malzeme, genel bir başlangıçtır; oran bitki türüne göre değişir.
 etiketler: sukulent toprağı, kaktüs toprağı, perlit, pomza, drenaj, saksı karışımı
-gorsel: bekliyor
+gorsel: p32-sukulent-toprak
 gorsel_alt: Beyaz bir kapta yan yana duran perlit, pomza taşı, torf ve kum karışımı ile küçük sukulent saksıları
-urunler: kaktus-ve-sukulent-topragi, kalin-tarim-perliti
+urunler: kaktus-ve-sukulent-topragi, hg-premium-elenmis-beyaz-pomza-4-8-mm, kalin-tarim-perliti
 kisaca: Sukulent toprağı suyu hızla süzmeli ve köklere hava vermelidir. Genel başlangıç, yaklaşık yarı yarıya saksı toprağı ya da torf gibi organik taban ile perlit, pomza ya da iri kum gibi gözenekli mineral malzemedir. Düz bahçe toprağı ve nem tutan torf tek başına kök çürümesine yol açar.
 @govde
 Sukulentlerin ölüm sebebi çoğu zaman susuzluk değil, kök çürümesidir; çürümenin ardında ise genellikle suyu tutan toprak yatar. Sukulent toprağı bitkinin doğal çöl ve kayalık ortamını taklit eder: Su saniyeler içinde süzülür, kökler bir sonraki sulamaya kadar kurur. Aşağıda iyi bir karışımın bileşenlerini, farklı oranları, hazır toprak seçerken nelere bakılacağını ve ev yapımı karışımı nasıl deneyeceğinizi anlatıyoruz.
@@ -50,9 +50,9 @@ Karışımı bir kapta kuru malzemeyle kabaca ölçülerle yapın, elinize alıp
 
 Hazır toprak pratik bir seçimdir; ama etiket her zaman karışımı anlatmaz. Seçerken şu soruları sorun: İçinde perlit, pomza ya da iri kum gibi mineral malzeme var mı? Karışım elinize alınca gevşek ve gözenekli mi, yoksa torf gibi sıkı ve nemli mi? Etikette "kaktüs ve sukulent için" yazması drenaj konusunda yeterli garanti değildir; torf ağırlıklı bir "kaktüs toprağı" yine de fazla nem tutabilir.
 
-[ürün:kaktus-ve-sukulent-topragi]
+[ürün:kaktus-ve-sukulent-topragi,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
-Ürün açıklamasına göre HG Kaktüs ve Sukulent Toprağı pomza taşı (4-8 mm), perlit (1-3 mm), torf ve orman toprağı, leonardit ve solucan gübresi içeren, yüksek drenaj hedefleyen bir karışımdır. Hazır karışımı, saksıdaki drenaj deliğiyle birlikte kullanmak çürüme riskini azaltır.
+Ürün açıklamasına göre HG Kaktüs ve Sukulent Toprağı pomza taşı (4-8 mm), perlit (1-3 mm), torf ve orman toprağı, leonardit ve solucan gübresi içeren, yüksek drenaj hedefleyen bir karışımdır. Hazır karışımı, saksıdaki drenaj deliğiyle birlikte kullanmak çürüme riskini azaltır. Karışımı kendiniz hazırlayacaksanız pomzayı saksı ölçeğinde de bulabilirsiniz: HG Premium Elenmiş Beyaz Pomza 4-8 mm, ürün açıklamasına göre kaktüs ve sukulent karışımına katmak ve saksı yüzeyini örtmek için 5 ve 10 litrelik paketlerde gelir.
 
 ## Saksı ve drenaj: toprak kadar önemli
 
@@ -114,7 +114,7 @@ seo_baslik: Motopomp Seçimi: Debi, Basınç ve Çekiş Derinliği
 seo_aciklama: Motopomp seçimi nasıl yapılır? Sulama için gereken debi, toplam basınç yüksekliği, çekiş derinliği ve boru kayıpları; santrifüj pompa seçim ilkeleri.
 ozet: Motopomp seçimi, gereken debi ile toplam basınç yüksekliğini bilerek başlar. Çekiş derinliği pratikte yaklaşık 4,5 metreyle sınırlıdır; boru boyu, çap ve sürtünme kaybı pompanın gerçek performansını belirler.
 etiketler: motopomp, sulama pompası, debi, basınç, çekiş derinliği, santrifüj pompa
-gorsel: bekliyor
+gorsel: p32-motopomp
 gorsel_alt: Dere kenarında su çeken küçük benzinli motopomp, ucunda süzgeç, arkasında sulanan bahçe
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu
 kisaca: Motopomp seçimi iki sayıyla başlar: Gereken debi (dakikada litre) ve toplam basınç yüksekliği (suyu kaldırma, boru sürtünmesi ve çıkış basıncı). Çekiş derinliği pratikte yaklaşık 4,5 metreyi geçmez. Pompanın verim eğrisi bu iki değerle karşılaştırılır; boru çapı ve boyu da seçimi etkiler.

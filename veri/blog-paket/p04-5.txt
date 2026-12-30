@@ -11,10 +11,10 @@ ozet: Ani bir soğuk gecenin ardından kararmış yapraklar, bitkinin öldüğü
 etiketler: don zararı, dondan zarar gören bitki, kış bakımı, ayaz, bitki kurtarma
 gorsel: p4-don-zarari
 gorsel_alt: Dondan zarar görüp kararan ve sarkan incir yaprakları
-urunler: budama-makasi, hasturk-sivi-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-sivi-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Don zararı, yapraklarda önce koyu yeşil ve sulu lekeler, ardından kararma ve kurumayla kendini gösterir; genç sürgünler sarkar ve kurur. Bitkinin canlı olup olmadığı, gövde ve dalların kabuğu hafifçe kazınarak yeşil dokuya bakılarak anlaşılır. Dondan sonra hemen budama yapılmaz; zarar gören kısımlar ilkbaharda, yeni sürgünler başlayınca kesilir.
 @govde
-Don zararı, kış ve erken ilkbahar aylarında bahçe sahiplerinin en sık karşılaştığı sorunlardan biridir. Bir akşam sağlıklı görünen limon ağacı, begonvil ya da sardunya, ayazlı bir gecenin ardından kararmış, sarkmış ve yanmış gibi görünür. İlk tepki genellikle bitkinin öldüğünü düşünüp hemen budamak ya da sökmektir. Oysa dondan zarar görmüş birçok bitkinin kökleri ve gövdesi canlıdır ve doğru bakımla ilkbaharda yeniden sürer. Asıl hata, aceleyle yapılan müdahalelerdir. Bu yazıda don zararının belirtilerini, bitkinin yaşayıp yaşamadığını nasıl anlayacağınızı ve dondan sonra adım adım neler yapmanız gerektiğini anlatıyoruz.
+Don zararı, kış ve erken ilkbahar aylarında bahçe sahiplerinin en sık karşılaştığı sorunlardan biridir. Bir akşam sağlıklı görünen limon ağacı, begonvil ya da sardunya, ayazlı bir gecenin ardından kararmış, sarkmış ve yanmış gibi görünür. İlk tepki genellikle bitkinin öldüğünü düşünüp hemen budamak ya da sökmektir. Oysa dondan zarar görmüş birçok bitkinin kökleri ve gövdesi canlıdır ve doğru bakımla ilkbaharda yeniden sürer. Asıl hata, aceleyle yapılan müdahalelerdir.
 
 ## Don bitkiye nasıl zarar verir?
 
@@ -60,8 +60,6 @@ Dondan zarar gören bir bitkinin ölüp ölmediğini anlamak için ilkbaharı be
 
 Dondan zarar gören kısımların budanması, son donların geçtiği ve bitkinin yeni sürgün vermeye başladığı ilkbahara bırakılır. Bu dönemde bitkinin hangi kısımlarının canlı olduğu net olarak görülür. Kuru dallar, canlı dokunun başladığı yerin hemen üzerinden, bir gözün biraz üzerinden kesilir. Temiz ve keskin bir makas kullanmak, kesimlerin hızlı iyileşmesini sağlar.
 
-[ürün:budama-makasi]
-
 İlkbaharda yeni sürgünler başladığında, bitkiyi seyreltilmiş bir sıvı organik besinle desteklemek toparlanmayı hızlandırır.
 
 [ürün:hasturk-sivi-solucan-gubresi]
@@ -101,10 +99,10 @@ ozet: Meyve ağaçlarının ve genç fidanların gövdesinde beliren uzun çatla
 etiketler: ağaç kabuğu çatlaması, don çatlağı, güneş yanığı, meyve ağacı bakımı, kireç badanası
 gorsel: p4-kabuk-catlak
 gorsel_alt: Ağaç gövdesinde boyuna uzanan don çatlağı
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Ağaç kabuğu çatlaması en sık, kışın güneşli günlerde gövdenin güneybatı yüzünün ısınıp gece aniden donmasıyla oluşur. Genç ve ince kabuklu ağaçlar daha hassastır. Hızlı büyüme, mekanik yaralar ve bazı hastalıklar da çatlağa yol açabilir. Çatlak temiz tutulur, kenarlar düzeltilir; gövdeye sonbaharda kireç badanası yapmak korur.
 @govde
-Ağaç kabuğu çatlaması, özellikle kış sonu ve ilkbahar başında bahçede dolaşırken fark edilen ve çoğu zaman endişeyle karşılanan bir sorundur. Meyve ağaçlarının ya da genç fidanların gövdesinde, genellikle güneye ya da güneybatıya bakan yüzde, yukarıdan aşağıya uzanan bir yarık belirir. Bazen kabuk bu yarık boyunca kalkar ve altındaki odun açığa çıkar. Bu çatlaklar ağacı hemen öldürmez; ancak bakımsız kalırsa hastalıkların ve zararlıların girişine kapı açar ve ağacı yıllar içinde zayıflatır. Bu yazıda ağaç kabuğunun neden çatladığını, hangi ağaçların daha hassas olduğunu, çatlayan kabuğa nasıl bakılacağını ve ağaçları nasıl koruyabileceğinizi anlatıyoruz.
+Ağaç kabuğu çatlaması, özellikle kış sonu ve ilkbahar başında bahçede dolaşırken fark edilen ve çoğu zaman endişeyle karşılanan bir sorundur. Meyve ağaçlarının ya da genç fidanların gövdesinde, genellikle güneye ya da güneybatıya bakan yüzde, yukarıdan aşağıya uzanan bir yarık belirir. Bazen kabuk bu yarık boyunca kalkar ve altındaki odun açığa çıkar. Bu çatlaklar ağacı hemen öldürmez; ancak bakımsız kalırsa hastalıkların ve zararlıların girişine kapı açar ve ağacı yıllar içinde zayıflatır.
 
 ## Ağaç kabuğu çatlaması neden olur?
 
@@ -190,7 +188,7 @@ gorsel_alt: Gümüşi ve mor çizgili telgraf çiçeği yaprakları
 urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-salon-sarmasigi-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Telgraf çiçeği bakımı için parlak, dolaylı ışık, toprağın üst 2–3 cm'si kuruyunca sulama ve süzek bir toprak yeterlidir. Renkli yapraklar az ışıkta solar ve yeşilleşir. Bitki hızla uzayıp dipten seyrekleştiği için sürgün uçları düzenli kesilir; kesilen parçalar suda birkaç günde köklenir. Özsuyu bazı kişilerde ve evcil hayvanlarda tahriş yapabilir.
 @govde
-Telgraf çiçeği bakımı, salon bitkileriyle yeni tanışan biri için bile oldukça kolaydır. Telgraf çiçeği, mor, gümüşi, pembe ve yeşil çizgili yaprakları, hızlı büyüyen sarkan sürgünleri ve kolay çoğaltılmasıyla evlerin en tanıdık bitkilerinden biridir. Gezgin Yahudi, mor kraliçe ve inç bitkisi gibi farklı adlarla da bilinir. Asma saksılardan, raf kenarlarından ve kitaplıklardan sarkan renkli sürgünleri, kısa sürede evin her köşesine canlılık katar. Ancak hızlı büyümesinin bir bedeli vardır: Düzenli bakılmazsa birkaç ay içinde uzar, dipten seyrekleşir ve yapraklarının rengi solar. Bu yazıda telgraf çiçeğinin ışık, su ve toprak isteklerini, gür tutmanın yolunu ve çoğaltma yöntemini anlatıyoruz.
+Telgraf çiçeği bakımı, salon bitkileriyle yeni tanışan biri için bile oldukça kolaydır. Telgraf çiçeği, mor, gümüşi, pembe ve yeşil çizgili yaprakları, hızlı büyüyen sarkan sürgünleri ve kolay çoğaltılmasıyla evlerin en tanıdık bitkilerinden biridir. Gezgin Yahudi, mor kraliçe ve inç bitkisi gibi farklı adlarla da bilinir. Asma saksılardan, raf kenarlarından ve kitaplıklardan sarkan renkli sürgünleri, kısa sürede evin her köşesine canlılık katar. Ancak hızlı büyümesinin bir bedeli vardır: Düzenli bakılmazsa birkaç ay içinde uzar, dipten seyrekleşir ve yapraklarının rengi solar.
 
 ## Telgraf çiçeğini tanıyalım
 
@@ -273,8 +271,8 @@ ozet: Yaşlı yaprakların kenarlarından başlayan kahverengi yanıklık, çoğ
 etiketler: potasyum eksikliği, bitki besin eksikliği, yaprak kenarı yanıklığı, meyve kalitesi, gübreleme
 gorsel: p4-potasyum
 gorsel_alt: Kenarlarından kahverengileşen patates yaprakları
-urunler: hasturk-kati-solucan-gubresi, guanokalong-yarasa-gubresi-toz, hasturk-sivi-solucan-gubresi
-kisaca: Potasyum eksikliği, önce yaşlı yaprakların kenarlarında ve uçlarında sararma, ardından kahverengi yanık görünümüyle kendini gösterir. Meyveler küçük, renksiz ve tatsız kalır; bitki kuraklık, soğuk ve hastalıklara karşı zayıflar. Kumlu topraklar, bol yağış ve aşırı kalsiyum ya da magnezyum eksikliği artırır; organik madde ve dengeli gübreleme ile giderilir.
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
+kisaca: Potasyum eksikliği, önce yaşlı yaprakların kenarlarında ve uçlarında sararma, ardından kahverengi yanık görünümüyle kendini gösterir. Meyveler küçük, renksiz ve tatsız kalır; bitki kuraklık, soğuk ve hastalıklara karşı zayıflar. Kumlu topraklar, bol yağış ve kalsiyum ya da magnezyum fazlası eksikliği artırır; organik madde ve dengeli gübreleme ile giderilir.
 @govde
 Potasyum eksikliği, bitkilerde sık görülen ama çoğu zaman susuzluk, gübre yakması ya da hastalıkla karıştırılan bir besin sorunudur. Domatesin alt yapraklarının kenarları kahverengileşip kıvrılıyorsa, meyveler bir türlü renk almıyor ya da tatsız kalıyorsa, salatalıklar şekilsiz oluyorsa, bunun arkasında potasyum eksikliği olabilir. Potasyum, bitkinin su dengesini, şeker taşınmasını ve hastalıklara direncini yöneten temel bir besindir. Özellikle meyve ve çiçek veren bitkilerde verim ve kaliteyi doğrudan belirler. Bu yazıda potasyumun bitkideki rolünü, eksikliğin belirtilerini, diğer sorunlardan nasıl ayırt edileceğini ve nasıl giderileceğini anlatıyoruz.
 
@@ -314,15 +312,13 @@ Kumlu ve hafif topraklar potasyumu iyi tutamaz; bol yağış ve aşırı sulamay
 
 **Doğal potasyum kaynakları:** Yarasa gübresi gibi bazı organik gübreler fosfor ve potasyum bakımından zengindir ve özellikle çiçek ve meyve döneminde destek sağlar. Odun külü de potasyum içerir; ancak toprağın pH'sını yükselttiği için kireçli topraklarda dikkatli ve az miktarda kullanılmalıdır. Odun külünün doğru kullanımı için [odun külü gübre](/odun-kulu-gubre) yazımıza bakabilirsiniz.
 
-[ürün:guanokalong-yarasa-gubresi-toz]
-
 **Dengeli gübreleme:** Meyve ve çiçek veren bitkilerde, çiçeklenme ve meyve döneminde potasyumu biraz daha yüksek, dengeli gübreler tercih edin. Gübre etiketlerindeki oranları doğru okumak için [NPK nedir, gübre etiketi nasıl okunur](/npk-nedir-gubre-etiketi) yazımız yol gösterir.
 
 **Saksı bitkilerinde:** Büyüme döneminde dengeli bir sıvı besinle düzenli besleme yapmak ve toprağı 1–2 yılda bir yenilemek çoğu zaman yeterlidir.
 
 ## Potasyuma ihtiyacı yüksek bitkiler
 
-Bazı bitkiler potasyuma diğerlerinden çok daha fazla ihtiyaç duyar. Domates, biber, patlıcan, salatalık, kabak, kavun ve karpuz gibi meyve sebzeleri, ki bunlar potasyumu en çok tüketen bitkilerdir; patates, havuç ve pancar gibi kök ve yumru sebzeler; muz, üzüm, elma ve narenciye gibi meyve bitkileri potasyumu bol isteyen bitkilerdir. Bu bitkilerde özellikle meyve tutumundan sonra potasyum ihtiyacı belirgin şekilde artar. Bu dönemde dengeli ve potasyumu biraz yüksek bir besleme, hem verimi hem de meyve kalitesini artırır. Elma ağacının yıllık besleme takvimi için [elma ağacı gübreleme](/elma-agaci-gubreleme) yazımıza göz atabilirsiniz.
+Bazı bitkiler potasyuma diğerlerinden çok daha fazla ihtiyaç duyar. Potasyumu en çok tüketenler domates, biber, patlıcan, salatalık, kabak, kavun ve karpuz gibi meyve sebzeleridir. Patates, havuç ve pancar gibi kök ve yumru sebzeler ile muz, üzüm, elma ve narenciye gibi meyve bitkileri de potasyumu bol ister. Bu bitkilerde özellikle meyve tutumundan sonra potasyum ihtiyacı belirgin şekilde artar. Bu dönemde dengeli ve potasyumu biraz yüksek bir besleme, hem verimi hem de meyve kalitesini artırır. Elma ağacının yıllık besleme takvimi için [elma ağacı gübreleme](/elma-agaci-gubreleme) yazımıza göz atabilirsiniz.
 
 ## Potasyum ve kışa dayanıklılık
 
@@ -358,7 +354,7 @@ gorsel_alt: Eğrelti otları arasında yaprak çürüntüsüyle kaplı orman zem
 urunler: dogal-orman-topragi-humuslu, hg-asidik-torf, ortanca-bogurtlen-acelya-topragi
 kisaca: Orman toprağı, ağaç altlarında dökülen yaprak ve dalların çürümesiyle oluşan, koyu renkli, hafif ve humusça zengin topraktır. Hafif asidiktir; açelya, ortanca, kamelya ve eğrelti otu için uygundur. Ormandan toplamak zararlıdır; üretimden gelen ürünler ya da yaprak kompostu tercih edilmelidir.
 @govde
-Orman toprağı, bahçecilikte en çok aranan ama en az bilinen malzemelerden biridir. Birçok kişi açelyası, ortancası ya da salon bitkisi için "orman toprağı" arar; çünkü bu toprağın koyu rengi, hafifliği ve verimliliği yıllardır dilden dile anlatılır. Peki orman toprağı gerçekte nedir, hangi bitkiler için uygundur ve her bitkiye iyi gelir mi? Ayrıca ormandan toprak almanın neden doğru olmadığını ve aynı faydayı nasıl elde edebileceğinizi bilmek de önemlidir. Bu yazıda orman toprağının nasıl oluştuğunu, özelliklerini, kullanım alanlarını ve sürdürülebilir alternatiflerini anlatıyoruz.
+Orman toprağı, bahçecilikte en çok aranan ama en az bilinen malzemelerden biridir. Birçok kişi açelyası, ortancası ya da salon bitkisi için "orman toprağı" arar; çünkü bu toprağın koyu rengi, hafifliği ve verimliliği yıllardır dilden dile anlatılır. Peki orman toprağı gerçekte nedir, hangi bitkiler için uygundur ve her bitkiye iyi gelir mi? Ayrıca ormandan toprak almanın neden doğru olmadığını ve aynı faydayı nasıl elde edebileceğinizi bilmek de önemlidir.
 
 ## Orman toprağı nasıl oluşur?
 
@@ -438,7 +434,7 @@ gorsel_alt: Tüy gibi ince yapraklı taze dereotu
 urunler: dereotu-fidesi-12-adet, altinvadi-dereotu-tohumu-10-gr, arzuman-dereotu-derem-tohumu-25-gr, hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Dereotu yetiştirme için tohumlar sonbaharda ve ilkbaharda doğrudan yetişeceği yere, 0,5–1 cm derinliğe ekilir; dereotu şaşırtılmayı sevmez. Tohumlar 10–14 günde çimlenir, 6–8 hafta sonra hasat başlar. Toprak düzenli nemli tutulur. Sıcak havada hızla tohuma kalktığı için en iyi sonuç serin aylarda alınır; 2–3 haftada bir yeniden ekim sürekli hasat sağlar.
 @govde
-Dereotu yetiştirme, mutfağına taze aroma katmak isteyen herkes için kolay ve keyifli bir iştir. İnce, tüy gibi yaprakları ve kendine özgü ferah kokusuyla dereotu; cacıktan börek iç harcına, balık yemeklerinden turşulara ve zeytinyağlı sebzelere kadar Türk mutfağının vazgeçilmez yeşilliklerinden biridir. Serin havayı sever, hızlı büyür ve bahçede olduğu kadar balkondaki bir saksıda da başarıyla yetişir. Ancak dereotunun bir huyu vardır: Havalar ısınınca ya da kök bölgesi rahatsız edildiğinde hızla çiçeğe kalkar ve yaprak vermeyi bırakır. Bu yazıda dereotunun ekim zamanından hasadına, saksıda yetiştirmeden tohum toplamaya kadar bilmeniz gerekenleri anlatıyoruz.
+Dereotu yetiştirme, mutfağına taze aroma katmak isteyen herkes için kolay ve keyifli bir iştir. İnce, tüy gibi yaprakları ve kendine özgü ferah kokusuyla dereotu; cacıktan börek iç harcına, balık yemeklerinden turşulara ve zeytinyağlı sebzelere kadar Türk mutfağının vazgeçilmez yeşilliklerinden biridir. Serin havayı sever, hızlı büyür ve bahçede olduğu kadar balkondaki bir saksıda da başarıyla yetişir. Ancak dereotunun bir huyu vardır: Havalar ısınınca ya da kök bölgesi rahatsız edildiğinde hızla çiçeğe kalkar ve yaprak vermeyi bırakır.
 
 ## Dereotunu tanıyalım
 
@@ -532,7 +528,7 @@ gorsel_alt: Fide sırası boyunca uzanan damla sulama borusu
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, moduler-yukseltilmis-bahce-yatagi-217-litre
 kisaca: Damla sulama, suyu ince borular ve damlatıcılarla doğrudan kök bölgesine yavaş yavaş veren bir sistemdir. Temel parçaları musluk bağlantısı, filtre, basınç düşürücü, ana hat, damla borusu ya da damlatıcılardır. Sebzelerde 20–30 cm arayla damlatıcılı boru, ağaçlarda taç çevresinde halka şeklinde damlatıcı kullanılır.
 @govde
-Damla sulama, bahçede su ve zaman tasarrufu sağlamanın en etkili yollarından biridir. Hortumla ya da yağmurlama ile yapılan sulamada suyun önemli bir kısmı buharlaşır, yapraklara ve yürüme yollarına gider ya da toprağın derinlerine sızarak kaybolur. Damla sulamada ise su, ince borular ve küçük damlatıcılarla doğrudan bitkinin kök bölgesine, yavaş yavaş verilir. Bu sayede su kullanımında yüzde ellilere varan tasarruf sağlanabilir, yapraklar ıslanmadığı için mantar hastalıkları azalır ve yabani otlar daha az çimlenir. Kış ayları, bahçenin boş olduğu ve yazın telaşının olmadığı bir dönem olarak, damla sulama sistemini planlamak ve kurmak için idealdir. Bu yazıda bir ev bahçesi için bu sistemi adım adım nasıl kuracağınızı anlatıyoruz.
+Damla sulama, bahçede su ve zaman tasarrufu sağlamanın en etkili yollarından biridir. Hortumla ya da yağmurlama ile yapılan sulamada suyun önemli bir kısmı buharlaşır, yapraklara ve yürüme yollarına gider ya da toprağın derinlerine sızarak kaybolur. Damla sulamada ise su, ince borular ve küçük damlatıcılarla doğrudan bitkinin kök bölgesine, yavaş yavaş verilir. Bu sayede su kullanımında yüzde ellilere varan tasarruf sağlanabilir, yapraklar ıslanmadığı için mantar hastalıkları azalır ve yabani otlar daha az çimlenir. Kış ayları, bahçenin boş olduğu ve yazın telaşının olmadığı bir dönem olarak, damla sulama sistemini planlamak ve kurmak için idealdir.
 
 ## Neden bu yöntem?
 
@@ -620,7 +616,7 @@ gorsel_alt: Aydınlık pencere önünde saksıdaki aloe vera
 urunler: pasa-kilici-sansevieria-topragi, baris-cicegi-spathiphyllum-topragi, areka-palmiyesi-topragi
 kisaca: Havayı temizleyen bitkiler fikri, kapalı küçük deney odalarında yapılan araştırmalara dayanır. Gerçek bir evde, havadaki kirleticileri belirgin şekilde azaltmak için çok fazla bitki gerekir; iç mekân havası için asıl çözüm düzenli havalandırmadır. Yine de bitkiler nemi dengeler, ruh hâlini iyileştirir ve evi canlandırır.
 @govde
-Havayı temizleyen bitkiler, son yıllarda salon bitkileri hakkında en çok paylaşılan konulardan biri hâline geldi. Paşa kılıcının geceleri oksijen ürettiği, barış çiçeğinin evdeki zehirli gazları emdiği, birkaç saksıyla evin havasının tertemiz olacağı sıkça söylenir. Bu bilgilerin bir kısmı gerçek araştırmalara dayanır; ama araştırmaların sonuçları zamanla abartılmış ve bağlamından koparılmıştır. Kış aylarında pencerelerin kapalı kaldığı ve evde daha çok vakit geçirdiğimiz bu dönemde, iç mekân havası ve bitkilerin bu konudaki rolü hakkında doğru bilgiye sahip olmak önemlidir. Bu yazıda havayı temizleyen bitkiler fikrinin nereden geldiğini, gerçekte ne kadar etkili olduğunu ve bitkilerin evimize sağladığı gerçek faydaları anlatıyoruz.
+Havayı temizleyen bitkiler, son yıllarda salon bitkileri hakkında en çok paylaşılan konulardan biri hâline geldi. Paşa kılıcının geceleri oksijen ürettiği, barış çiçeğinin evdeki zehirli gazları emdiği, birkaç saksıyla evin havasının tertemiz olacağı sıkça söylenir. Bu bilgilerin bir kısmı gerçek araştırmalara dayanır; ama araştırmaların sonuçları zamanla abartılmış ve bağlamından koparılmıştır. Kış aylarında pencerelerin kapalı kaldığı ve evde daha çok vakit geçirdiğimiz bu dönemde, iç mekân havası ve bitkilerin bu konudaki rolü hakkında doğru bilgiye sahip olmak önemlidir.
 
 ## Bu fikir nereden çıktı?
 
@@ -713,10 +709,10 @@ ozet: Kırmızıdan altın sarısına dönen dantel gibi yapraklarıyla Japon ak
 etiketler: japon akçaağacı, acer palmatum, süs ağaçları, sonbahar renkleri, saksıda ağaç
 gorsel: p4-japon-akcaagac
 gorsel_alt: Sonbaharda kırmızıya dönmüş Japon akçaağacı yaprakları
-urunler: ortanca-bogurtlen-acelya-topragi, dekoratif-buyuk-fiber-comlek-saksi-85x60-cm, hasturk-kati-solucan-gubresi
+urunler: ortanca-bogurtlen-acelya-topragi, hasturk-kati-solucan-gubresi, serinova-villa-saksi
 kisaca: Japon akçaağacı yarı gölge, rüzgârdan korunaklı bir yer ve hafif asidik, organik maddece zengin, süzek bir toprak ister. Sıcak öğleden sonra güneşi ve kuru rüzgâr yaprak kenarlarını yakar. Toprak düzenli nemli tutulur, dibine malç serilir. Yavaş büyüdüğü için büyük saksıda da yetişir; budama kış sonunda hafifçe yapılır.
 @govde
-Japon akçaağacı, sonbaharda bahçelerin en çok dikkat çeken ağacıdır. İnce dilimli, el ya da dantel gibi yaprakları ilkbaharda yeşil, kırmızı ya da bordo açar; sonbaharda ise ateş kırmızısından turuncuya, altın sarısından mora kadar uzanan renklerle bahçeyi bir tabloya dönüştürür. Yavaş büyümesi ve küçük kalması sayesinde küçük bahçeler, avlular ve teraslar için idealdir; büyük bir saksıda da yıllarca yaşayabilir. Ancak bu zarif ağaç, yer seçimi konusunda biraz seçicidir. Kasım ayı, hem sonbahar renklerinin tadını çıkarmak hem de yeni bir fidan dikmek için en uygun zamanlardan biridir. Bu yazıda bu ağacın yer, toprak ve su isteklerini, saksıda yetiştirmeyi, budamayı ve sık görülen sorunları anlatıyoruz.
+Japon akçaağacı, sonbaharda bahçelerin en çok dikkat çeken ağacıdır. İnce dilimli, el ya da dantel gibi yaprakları ilkbaharda yeşil, kırmızı ya da bordo açar; sonbaharda ise ateş kırmızısından turuncuya, altın sarısından mora kadar uzanan renklerle bahçeyi bir tabloya dönüştürür. Yavaş büyümesi ve küçük kalması sayesinde küçük bahçeler, avlular ve teraslar için idealdir; büyük bir saksıda da yıllarca yaşayabilir. Ancak bu zarif ağaç, yer seçimi konusunda biraz seçicidir. Kasım ayı, hem sonbahar renklerinin tadını çıkarmak hem de yeni bir fidan dikmek için en uygun zamanlardan biridir.
 
 ## Bu zarif ağacı tanıyalım
 
@@ -807,10 +803,10 @@ ozet: Yaprak altlarında ve gövdelerde beliren küçük kahverengi kabarcıklar
 etiketler: kabuklu bit, salon bitkisi zararlıları, yapışkan yaprak, doğal zararlı kontrolü, bitki zararlıları
 gorsel: p4-kabuklu-bit
 gorsel_alt: Bitki gövdesinde kahverengi kabuklu bit kümeleri
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-05-lt-basincli-sprey-puskurtucu-k-4
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, uzman-05-lt-basincli-sprey-puskurtucu-k-4
 kisaca: Kabuklu bit, yaprak altlarına, damarlar boyunca ve gövdelere yapışarak özsu emen, üzeri kabukla örtülü küçük bir zararlıdır. Kahverengi ya da beyaz kabarcıklar, yapışkan yapraklar ve üzerinde siyah küf tipik belirtilerdir. Az sayıdaysa alkollü pamukla silinerek temizlenir; yayılmışsa yağ bazlı ürünlerle ve tekrarlı uygulamalarla mücadele edilir.
 @govde
-Kabuklu bit, salon bitkilerinde ve bahçe ağaçlarında sıkça görülen ama çoğu zaman geç fark edilen bir zararlıdır. Bir bitkinin yapraklarında ve gövdesinde küçük, kahverengi, yuvarlak ya da oval kabarcıklar görüyorsanız ve bunlar bitkinin bir parçası gibi duruyorsa, büyük ihtimalle kabuklu bitle karşı karşıyasınız. Bu küçük zararlılar, üzerlerindeki koruyucu kabuk sayesinde hem gözden kaçar hem de birçok yönteme karşı dayanıklıdır. Kış aylarında kalorifer yanan kuru evlerde salon bitkilerinde hızla çoğalabilirler. Bu yazıda bu zararlıyı nasıl tanıyacağınızı, bitkiye verdiği zararı ve hem salon bitkilerinde hem de bahçede nasıl temizleyeceğinizi anlatıyoruz.
+Kabuklu bit, salon bitkilerinde ve bahçe ağaçlarında sıkça görülen ama çoğu zaman geç fark edilen bir zararlıdır. Bir bitkinin yapraklarında ve gövdesinde küçük, kahverengi, yuvarlak ya da oval kabarcıklar görüyorsanız ve bunlar bitkinin bir parçası gibi duruyorsa, büyük ihtimalle kabuklu bitle karşı karşıyasınız. Bu küçük zararlılar, üzerlerindeki koruyucu kabuk sayesinde hem gözden kaçar hem de birçok yönteme karşı dayanıklıdır. Kış aylarında kalorifer yanan kuru evlerde salon bitkilerinde hızla çoğalabilirler.
 
 ## Kabuklu biti tanıyalım
 
@@ -852,8 +848,6 @@ Bu zararlılar çok sayıda bitkide görülebilir. Salon bitkilerinden kauçuk a
 
 **4. Yağ bazlı ürünler kullanın:** Yaygın bulaşmalarda, bitkiler için geliştirilmiş yağ bazlı ürünler ve neem yağı böceklerin solunumunu engelleyerek etkili olur. Özellikle gezginci yavrular bu ürünlere karşı çok hassastır. Uygulama yaprakların her yerine, özellikle alt yüzlere ve gövdeye ulaşacak şekilde ve etiket talimatına uygun yapılmalıdır. Neem yağının doğru kullanımı için [neem yağı](/neem-yagi) yazımıza bakabilirsiniz.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
-
 [ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
 İnce zerreli küçük bir basınçlı püskürtücü, yaprak altlarına ve gövdenin her yerine ulaşmayı kolaylaştırır.
@@ -864,7 +858,7 @@ Bu zararlılar çok sayıda bitkide görülebilir. Salon bitkilerinden kauçuk a
 
 ## Bahçede ve ağaçlarda mücadele
 
-Ağaçlarda ve çalılarda mücadele, salon bitkilerine göre daha zordur. Kış döneminde, ağaçlar yapraksızken yapılan budamada yoğun bulaşmış dalların kesilmesi, zararlı yoğunluğunu azaltır. Kış sonunda yapılan yağ bazlı uygulamalar, kabuk altında kışlayan zararlıları ve yumurtaları hedefler; bu uygulamalar için müşteri hizmetlerimizin önerilerine ve ürün etiketine uyun. Uğur böcekleri ve parazitoit eşekarıları gibi doğal düşmanlar da bu zararlıların önemli düşmanlarıdır; bahçede geniş etkili ilaçlardan kaçınmak bu faydalı canlıları korur. Zeytinde ve meyve ağaçlarında görülen hastalıklar için [zeytin hastalıkları](/zeytin-hastaliklari) yazımıza göz atabilirsiniz.
+Ağaçlarda ve çalılarda mücadele, salon bitkilerine göre daha zordur. Kış döneminde, ağaçlar yapraksızken yapılan budamada yoğun bulaşmış dalların kesilmesi, zararlı yoğunluğunu azaltır. Kış sonunda yapılan yağ bazlı uygulamalar, kabuk altında kışlayan zararlıları ve yumurtaları hedefler; bu uygulamalar için ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın ve ürün etiketine uyun. Uğur böcekleri ve parazitoit eşekarıları gibi doğal düşmanlar da bu zararlıların önemli düşmanlarıdır; bahçede geniş etkili ilaçlardan kaçınmak bu faydalı canlıları korur. Zeytinde ve meyve ağaçlarında görülen hastalıklar için [zeytin hastalıkları](/zeytin-hastaliklari) yazımıza göz atabilirsiniz.
 
 ## Yeniden bulaşmayı önlemek
 

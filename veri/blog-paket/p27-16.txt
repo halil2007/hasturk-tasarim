@@ -9,7 +9,7 @@ seo_baslik: Tahılda Tohum İlaçlama: Ne Zaman ve Nasıl Yapılır?
 seo_aciklama: Tahılda tohum ilaçlama sürme, rastık ve kök çürüklüğüne karşı ekimden önce yapılır. Zamanı, ruhsatlı ürün ve etiket kontrolü, güvenlik kurallarını anlattık.
 ozet: Tahılda tohum ilaçlama, buğday ve arpada tohumla ve toprakla taşınan hastalıklara karşı ekimden önce tohuma uygulanan koruyucu işlemdir. Hangi hastalıkları hedeflediğini, zamanlamayı, ruhsatlı ürün ve etiket kontrolünü, güvenlik kurallarını ve ekim nöbeti gibi tamamlayıcı önlemleri Bakanlık yayınlarına dayanarak yazdık.
 etiketler: tohum ilaçlama, buğday hastalıkları, arpa, sürme, kök çürüklüğü, ruhsatlı ürün, hububat
-gorsel: bekliyor
+gorsel: tahilda-tohum-ilaclama
 gorsel_alt: Ekim öncesi tohumluk buğday çuvalları ve yanında tohum karıştırma kabı
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Tahılda tohum ilaçlama, buğday ve arpada sürme, rastık ve kök çürüklüğü gibi hastalıklara karşı ekimden önce tohuma bir kez uygulanan işlemdir. Yalnız Bakanlıkça ruhsatlı ürün ve etiketteki doz kullanılır; ruhsat durumu zamanla değiştiği için güncel listeyi Bakanlığın Bitki Koruma Ürünleri sisteminden kontrol edin.
@@ -30,7 +30,7 @@ Tohum ilaçlaması her hastalığı çözmez. Yaprak hastalıkları ve havadan g
 
 ## Tahılda tohum ilaçlama ne zaman yapılır?
 
-Zamanlama basit bir kurala dayanır: ekimden önce, bir kez. Bakanlığın hububat hastalıkları standart ilaç deneme yöntemleri belgesi, ilaçlamanın ekimden önce tohum ilaçlaması olarak bir defa yapıldığını ve ekimin toprak sıcaklığı 10 derecenin altına indiğinde yapılmasının daha uygun olduğunu kaydeder ([TAGEM hububat hastalıkları standart ilaç deneme metotları](https://www.tarimorman.gov.tr/TAGEM/Belgeler/BitkiSagligi/Hububat%20Hastalıkları%20Standart%20İlaç%20Deneme%20Metotları.pdf)). Ekim tarihini bölgenize göre belirlemek için [buğday ekim zamanı ve tohum miktarı](/bugday-ekim-zamani) ve [arpa ekimi](/arpa-ekimi) yazılarına bakın. İlaçlı tohumu ekimden çok önce hazırlayıp bekletmeyin; ekim planlandıktan sonra, ekimden kısa süre önce hazırlamak daha güvenlidir.
+Zamanlama basit bir kurala dayanır: ekimden önce, bir kez. Bakanlığın hububat hastalıkları standart ilaç deneme yöntemleri belgesi de sürme ve rastığa karşı ilaçlamanın ekimden önce tohum ilaçlaması olarak bir defa yapıldığını kaydeder ([TAGEM hububat hastalıkları standart ilaç deneme metotları](https://www.tarimorman.gov.tr/TAGEM/Belgeler/BitkiSagligi/Hububat%20Hastalıkları%20Standart%20İlaç%20Deneme%20Metotları.pdf)). Ekim tarihini bölgenize göre belirlemek için [buğday ekim zamanı ve tohum miktarı](/bugday-ekim-zamani) ve [arpa ekimi](/arpa-ekimi) yazılarına bakın. İlaçlı tohumu ekimden çok önce hazırlayıp bekletmeyin; ekim planlandıktan sonra, ekimden kısa süre önce hazırlamak daha güvenlidir.
 
 ## Tohum ilaçlamayı kimler düşünmeli?
 
@@ -63,14 +63,14 @@ Ekin ve kayıt tutun | Tohumu ekime yakın zamanda ekin; ürün adı, tarih ve d
 
 ## İlaçsız tamamlayıcı önlemler
 
-Tohum ilaçlama tek başına yeterli değildir; hastalık baskısını azaltan yöntemlerle birlikte kullanıldığında anlam kazanır. Sertifikalı tohum kullanmak hastalıklı ve karışık tohum riskini azaltır ([sertifikalı tohum nedir](/sertifikali-tohum-nedir)). Ekim nöbeti hastalık etmenlerinin toprakta birikmesini kırar; aynı tarlaya her yıl buğday ekmek kök çürüklüklerini artırır. Ekimi toprak yeterince soğuyunca yapmak ve aşırı derin ya da sıkışık ekimden kaçınmak çıkışı güçlendirir; ayrıca ıslak, drenajı kötü tarlada kök hastalıkları artar ([tarlada su göllenmesi](/tarlada-su-gollenmesi)). Yabancı ot ve bitki artığı yönetimi de önemlidir; ayrıntılar için [tarlada yabancı ot yönetimi](/tarlada-yabanci-ot-yonetimi) yazısına bakın. Toprağın organik maddesini artırmak da kök sağlığını destekler.
+Tohum ilaçlama tek başına yeterli değildir; hastalık baskısını azaltan yöntemlerle birlikte kullanıldığında anlam kazanır. Sertifikalı tohum kullanmak hastalıklı ve karışık tohum riskini azaltır ([sertifikalı tohum nedir](/sertifikali-tohum-nedir)). Ekim nöbeti hastalık etmenlerinin toprakta birikmesini kırar; aynı tarlaya her yıl buğday ekmek kök çürüklüklerini artırır. Ekimi bölgeye uygun zamanda yapmak ve aşırı derin ya da sıkışık ekimden kaçınmak çıkışı güçlendirir; ayrıca ıslak, drenajı kötü tarlada kök hastalıkları artar ([tarlada su göllenmesi](/tarlada-su-gollenmesi)). Yabancı ot ve bitki artığı yönetimi de önemlidir; ayrıntılar için [tarlada yabancı ot yönetimi](/tarlada-yabanci-ot-yonetimi) yazısına bakın. Toprağın organik maddesini artırmak da kök sağlığını destekler.
 
 [ürün:leonardit-organik-toprak-duzenleyici]
 
 Hastalık ya da çimlenme sorunu yaşıyorsanız ziraat mühendisine ve il ya da ilçe tarım müdürlüğüne danışın; doz ve ürün kararı için yalnız ruhsatlı ürünün etiketi esastır. Toprak düzenleyici ve gübre konusunda takıldığınız noktalar için müşteri hizmetlerimize danışabilirsiniz.
 @sss
 S: Tahılda tohum ilaçlama ne zaman yapılır?
-C: Ekimden önce, bir kez yapılır. Bakanlığın hububat hastalıkları deneme yöntemi, ekimin toprak sıcaklığı 10 derecenin altında yapılmasını daha uygun bulur. İlaçlı tohumu ekime yakın hazırlayın.
+C: Ekimden önce, tohuma bir kez uygulanır. Ekim tarihi bölgeye ve çeşide göre belirlenir; ilaçlı tohumu ekimden çok önce hazırlayıp bekletmeyin, ekime yakın hazırlayın ve kuru, kapalı bir yerde saklayın.
 
 S: Tohum ilaçlama hangi hastalıklara karşıdır?
 C: Sürme ve rastık gibi tohumla taşınan hastalıklara ve kök ve kök boğazı çürüklüklerine karşı koruma sağlamak için uygulanır. Yaprak hastalıklarını (pas, septorya) önlemez; onlar için ayrı yöntemler gerekir.
@@ -92,7 +92,7 @@ seo_baslik: Tarlada Patates Yetiştirme: Ekimden Söküme Plan
 seo_aciklama: Tarlada patates yetiştirme: tohumluk, toprak ısısı, sıra arası, derinlik, boğaz doldurma, gübre ve söküm için dekar planı, il tarım müdürlüğü kaynaklarıyla.
 ozet: Tarlada patates yetiştirme, sertifikalı tohumluk ve ısınmış toprakla başlar; sıra arası 70–75 cm, sıra üzeri 20–40 cm, boğaz doldurma düzenli çapalarla yapılır. Dekar için tohumluk ve yumru hesabını, dikim derinliği ve sırtı, gübre ve sulama zamanını, sökümü il tarım müdürlüğü yayınlarına dayanarak yazdık.
 etiketler: patates yetiştirme, tarla patatesi, boğaz doldurma, tohumluk patates, sıra arası, söküm
-gorsel: bekliyor
+gorsel: tarlada-patates
 gorsel_alt: Sıra sıra boğazı doldurulmuş patates tarlası ve yanında filizlenmiş tohumluk yumrular
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Tarlada patates yetiştirme, toprağın 8–10 derece ısındığı ve geç donların bittiği dönemde sertifikalı, filizlenmiş tohumlukla başlar. İl müdürlüğü yayınlarında sıra arası 70–75 cm, sıra üzeri 20–40 cm verilir; bitkiler yaklaşık 10 cm boylanınca her çapayla boğaz doldurulur. Bir dekarlık alan için tohumluk ve yumru sayısını önceden hesaplayın.

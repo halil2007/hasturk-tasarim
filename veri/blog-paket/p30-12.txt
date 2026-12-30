@@ -66,11 +66,11 @@ Bir önceki yıl hangi sebzeyi hangi yerde yetiştirdiğinizi de unutmayın. Ayn
 
 ## Nisan ekim ve dikim özeti
 
-::: takvim
-Nisan başı | Serin sebzelerin tohumu, soğan arpacığı, patates dikimi | 1-2
-Nisan ortası | Brokoli ve lahana fidesi, ikinci marul serisi, toprak termometresi kontrolü | 1-2
-Nisan sonu | Toprak 16 °C üzerindeyse fasulye, kabak, salatalık; sıcak bölgede domates ve biber fidesi | 1-2
-:::
+| Dönem | Ekim ve dikim |
+|---|---|
+| Nisan başı | Serin sebzelerin tohumu, soğan arpacığı, patates dikimi |
+| Nisan ortası | Brokoli ve lahana fidesi, ikinci marul serisi, toprak termometresi kontrolü |
+| Nisan sonu | Toprak 16 °C üzerindeyse fasulye, kabak, salatalık; sıcak bölgede domates ve biber fidesi |
 
 Bu tablo kabaca bir iskelettir; kendi yerinizdeki son don tarihi ve sabah toprak ölçümü bu tarihleri öne ya da arkaya alır. Takvimi aceleye getirmek yerine bir hafta fazla beklemek, ekimi baştan yapmaktan her zaman ucuzdur.
 
@@ -107,7 +107,7 @@ seo_baslik: Badem Çeşitleri: Ferragnes, Ferraduel, Texas
 seo_aciklama: Badem çeşitleri arasında geç çiçeklenenler geç dondan daha az zarar görür. Ferragnes, Ferraduel, Texas, Nonpareil ve Guara; tozlayıcı ve bölge seçimi.
 ozet: Badem erken çiçek açan bir meyvedir ve geç ilkbahar donunda çiçeğini kaybedebilir; bu yüzden çeşit seçiminde çiçeklenme zamanı en önemli ölçüdür. Badem çeşitlerini Ferragnes, Ferraduel, Texas, Nonpareil ve Guara üzerinden, tozlayıcı ihtiyacı ve bölge farklarıyla anlattık.
 etiketler: badem çeşitleri, Ferragnes, Ferraduel, Texas, Nonpareil, geç çiçeklenen badem
-gorsel: bekliyor
+gorsel: p30-badem-cesitleri
 gorsel_alt: Erken ilkbaharda pembe beyaz çiçek açmış badem ağacı dalları
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Badem çeşitleri arasında en önemli ayrım çiçeklenme zamanıdır; bademin geç ilkbahar donundan en çok etkilenen meyvelerden biri olduğu belirtilir. Türkiye'de en yaygın çeşit geç çiçeklenen Ferragnes'tir; Ferraduel de geç çiçeklenir ve Ferragnes ile birbirini tozlar. Ticari çeşitlerin çoğu kendine kısır olduğu için bahçede en az iki üç çeşit bulunmalıdır.
@@ -130,7 +130,7 @@ Ferraduel de geç çiçeklenen bir çeşittir ve broşürlerde Ferragnes'in tozl
 |---|---|---|---|
 | Ferragnes | Geç | Ferraduel ve başka uyumlu çeşitler | Türkiye'de en yaygın |
 | Ferraduel | Geç | Ferragnes ve başka uyumlu çeşitler | Ferragnes ile birlikte dikilir |
-| Texas (Mission) | Geç | Bölgeye göre | Kaliforniya kökenli, Manisa'da iyi performans göstermiş |
+| Texas (Mission) | Geç | Bölgeye göre | ABD kökenli, Manisa'da iyi performans göstermiş |
 | Nonpareil | Erken | Bölgeye göre | Bir çalışmada erken çiçeklenen referans çeşit |
 | Guara | Çalışmalarda değişken | Bölgeye göre | Gaziantep'te iyi performans göstermiş |
 
@@ -181,7 +181,7 @@ seo_baslik: Armut Çeşitleri: Deveci, Santa Maria, Ankara
 seo_aciklama: Armut çeşitleri arasındaki fark nedir? Deveci, Santa Maria, Ankara armudu ve Williams; hasat zamanı, depolama, tozlaşma ve bahçe için seçim ölçütleri.
 ozet: Armut çeşidi seçimi, meyveyi ne zaman yiyeceğinize ve ne kadar saklayacağınıza bağlıdır; bazı çeşitler yazın hemen yenir, bazıları kışa kadar bekler. Armut çeşitlerini Deveci, Santa Maria, Ankara armudu ve Williams üzerinden hasat, depolama ve tozlaşma açısından karşılaştırdık.
 etiketler: armut çeşitleri, Deveci armudu, Santa Maria, Ankara armudu, Williams armudu, kış armudu
-gorsel: bekliyor
+gorsel: p30-armut-cesitleri
 gorsel_alt: Dalda olgunlaşan iri sarı yeşil armut meyveleri ve yeşil yapraklar
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Armut çeşitleri hasat zamanına göre yaz, sonbahar ve kış armutlarına ayrılır. Deveci iri, sert ve gevrek bir kış armududur ve en geç hasat edilenlerdendir; Santa Maria tatlı ve erken çiçeklenir; Ankara armudu dayanıklıdır ve uzun saklanır. Williams tatlıdır; bir çalışmada meyve tutma oranı düşük bulunmuştur.
@@ -213,7 +213,7 @@ Williams armudu tatlıdır ve genellikle tatlılarda ve konservede kullanılır.
 | Çeşit | Grup | Öne çıkan özellik |
 |---|---|---|
 | Santa Maria | Yaz/sonbahar | Tatlı, erken çiçeklenir |
-| Williams | Yaz/sonbahar | Tatlı, tatlı ve konservede kullanılır; meyve tutma oranı bir çalışmada düşük |
+| Williams | Yaz/sonbahar | Tatlı; taze ve konservede kullanılır; meyve tutma oranı bir çalışmada düşük |
 | Ankara | Kış | Dayanıklı, uzun saklanır |
 | Deveci | Kış | İri, sert ve gevrek; en geç hasat edilenlerden |
 
@@ -260,7 +260,7 @@ seo_baslik: Şeftali Çeşitleri: Erkenci, Geççi ve Nektarin
 seo_aciklama: Şeftali çeşitleri arasında soğuklama ihtiyacı ve hasat zamanı belirleyicidir. Erkenci, geççi şeftaliler ve nektarin; bölgenize uygun çeşit nasıl seçilir?
 ozet: Şeftalide çeşit seçiminin iki belirleyicisi vardır: Soğuklama ihtiyacı ve hasat zamanı. Şeftali çeşitlerini erkenci, orta mevsim, geççi ve nektarin gruplarıyla, Ege, Akdeniz ve Marmara örnekleriyle ve soğuklama saatleriyle karşılaştırdık.
 etiketler: şeftali çeşitleri, nektarin, erkenci şeftali, geççi şeftali, soğuklama ihtiyacı, Redhaven
-gorsel: bekliyor
+gorsel: p30-seftali-cesitleri
 gorsel_alt: Dalda olgunlaşan kırmızı sarı şeftali ve yanında tüysüz nektarin meyveleri
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Şeftali çeşitleri hasat zamanına göre erkenci, orta mevsim ve geççi olarak ayrılır; nektarin tüysüz kabuklu şeftalidir. Çeşit seçiminde soğuklama ihtiyacı belirleyicidir: Bakanlık kaynağına göre çeşitler 250–1250 saat soğuklama ister. Akdeniz ve Ege'nin ılık kışlarında düşük soğuklama isteyen çeşitler tercih edilmelidir.
@@ -329,7 +329,7 @@ seo_baslik: Lavanta Çeşitleri: İngiliz, Fransız, Lavandin
 seo_aciklama: Lavanta çeşitleri arasındaki fark nedir? İngiliz (angustifolia), Fransız-İspanyol (stoechas) ve lavandin; soğuğa dayanım, koku ve bahçe için seçim ölçütleri.
 ozet: Lavantanın üç ana grubu vardır: İngiliz, Fransız ya da İspanyol (stoechas) ve lavandin. Lavanta çeşitlerini soğuğa dayanım, koku ve kullanım açısından karşılaştırdık ve bahçe, saksı ve tarla için hangi grubun uygun olduğunu anlattık.
 etiketler: lavanta çeşitleri, Lavandula angustifolia, Lavandula stoechas, lavandin, İngiliz lavantası, Fransız lavantası
-gorsel: bekliyor
+gorsel: p30-lavanta-cesitleri
 gorsel_alt: Bahçe kenarında yan yana mor çiçekli sivri başaklı lavanta ve tepesinde tüycükleri olan stoechas lavanta
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-kati-solucan-gubresi
 kisaca: Lavanta çeşitleri üç ana grupta toplanır. İngiliz lavanta (Lavandula angustifolia) en dayanıklı gruptur ve yağı yumuşak kokuludur; Fransız-İspanyol lavanta (L. stoechas) Akdeniz kökenli, daha az dayanıklı ve kısa ömürlüdür; lavandin (L. × intermedia) iki türün melezidir, büyük çiçekli ve keskin kokuludur. Hepsi süzek toprak ister.

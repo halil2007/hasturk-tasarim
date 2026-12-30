@@ -9,7 +9,7 @@ seo_baslik: Gölgede Sebze Yetiştirme: Hangi Sebze Olur?
 seo_aciklama: Gölgede sebze yetiştirme için günde 3-4 saat güneş çoğu yeşilliğe yeter; kök sebze küçük kalır, meyveli sebze en az 6 saat ister. Seçim ve bakım.
 ozet: Gölgede sebze yetiştirme mümkündür ama sebzeye göre değişir: Yeşillikler günde 3-4 saat güneşle idare eder, kök sebzeler daha küçük ve geç olgunlaşır, domates ve biber gibi meyveli sebzeler en az 6 saat güneş ister. Üniversite yayımlarına göre hangi sebzenin ne kadar ışık istediğini anlattık.
 etiketler: gölgede sebze yetiştirme, gölge bahçe, yeşillik, marul, ıspanak, kök sebze, güneş saati
-gorsel: bekliyor
+gorsel: p31-golgede-sebze-yetistirme
 gorsel_alt: Ağaç gölgesinde sıralı yaprak marul, ıspanak ve roka yatağı
 urunler: altinvadi-ispanak-tohumu-10-gr, altinvadi-roka-tohumu-toros-iri-yaprak
 kisaca: Gölgede sebze yetiştirme için iyi haber, yaprak sebzelerin günde 3-4 saat güneşle yetişebilmesidir (Iowa Eyalet ve UC üniversite yayımları); kök sebzeler daha küçük ve yavaş gelişir, domates, biber, salatalık ve kabak gibi meyveli sebzeler ise günde en az 6 saat güneş ister. Önce bahçenin güneş saatlerini ölçün.
@@ -101,7 +101,7 @@ ozet: Yeşilliklerde nitrat, bitkinin topraktan aldığı nitratı proteine çev
 etiketler: yeşilliklerde nitrat, nitrat birikimi, azotlu gübre, marul, ıspanak, roka, gübre zamanlaması
 gorsel: bekliyor
 gorsel_alt: Bahçede ölçülü gübrelenmiş marul ve ıspanak sıraları sabah ışığında
-urunler: yedikule-marul-fidesi-12-adet
+urunler: altinvadi-marul-tohumu-yedikule-10-gr
 kisaca: Yeşilliklerde nitrat, bitki nitratı aldığı hızda protein yapamazsa yapraklarda birikir; fazla azotlu gübre, düşük ışık ve yavaş büyüme bunu artırır. Önlem, azotu analize göre ölçülü ve erkenden vermek, hasada yakın azot uygulamamak, ışık alan yer seçmek ve ürünü gün ışığında hasat etmektir.
 @govde
 Yeşillikleri kışın bol gübreyle, gölgeli bir köşede, yavaş yavaş büyüttüğünüzü düşünün: Yapraklar iri ve koyu yeşil olur, ama içlerinde fazla nitrat birikmiş olabilir. Nitrat bitki besini olarak zararsızdır; ancak yapraklarda aşırı biriktiğinde yenilen yeşilliğin kalitesi açısından istenmez ve bu yüzden ticari üretimde sınırlanır. Bu yazı, ev bahçesinde yeşilliklerde nitrat birikiminin nedenlerini ve gübre yönetimiyle nasıl azaltılabileceğini anlatıyor. Tıbbi ya da yasal sınır değerleri vermiyoruz; ticari üretim için güncel mevzuat Tarım ve Orman Bakanlığı'nın düzenlemelerindedir.
@@ -126,7 +126,7 @@ Gübre yönetimi nitrat birikimini azaltmanın en doğrudan yoludur. Yeşilliği
 
 Bir ıspanak ve pancar çalışması azotlu gübrenin nitrat düzeyi üzerinde en büyük etkiyi yaptığını, fosforun ise etkisinin olmadığını bildirmiştir; bu da asıl denetim kolunun azot olduğunu gösterir. Başka bir araştırma da koyu yapraklı marul çeşitlerinin daha fazla nitrat biriktirme eğiliminde olduğunu ve ekim tarihinin de riski etkilediğini söyler. Marul beslemesi için [marul gübreleme](/marul-gubreleme) ve ıspanak için [ıspanak gübreleme](/ispanak-gubreleme) yazıları dengeli bir program veriyor.
 
-[ürün:yedikule-marul-fidesi-12-adet]
+[ürün:altinvadi-marul-tohumu-yedikule-10-gr]
 
 ## Işığın rolü: hasat öncesi
 
@@ -180,10 +180,10 @@ seo_baslik: Kompostlanmayan Maddeler: Yığına Atmayın
 seo_aciklama: Kompostlanmayan maddeler arasında et, balık, süt ürünü, evcil hayvan dışkısı, hastalıklı bitki ve yağ vardır. Neden yığına atılmadıkları ve ne yapılacağı.
 ozet: Kompostlanmayan maddeler, ev tipi yığında ya koku ve hayvan çeker ya hastalık ve parazit taşır ya da çok yavaş ayrışır: et, balık, kemik, süt ürünleri, yağlar, evcil hayvan dışkısı, hastalıklı bitkiler ve tohumlu otlar. Listeyi, nedenleriyle ve alternatif atık yollarıyla anlattık.
 etiketler: kompostlanmayan maddeler, kompost, et ve süt ürünü, evcil hayvan dışkısı, hastalıklı bitki, yağ, tohumlu ot
-gorsel: bekliyor
+gorsel: p31-kompostlanmayan-maddeler
 gorsel_alt: Kompost yığınının yanında ayrılmış yağ, et ve hastalıklı bitki atıkları
 urunler: raco-tel-tirmik-kucuk
-kisaca: Ev tipi kompost yığınına et, balık ve kemik, süt ürünleri, yağlar, evcil hayvan dışkısı ve kedi kumu, hastalıklı bitkiler, tohum bağlamış yabani otlar ile kömür ve kül atılmamalıdır; bunlar koku ve hayvan çeker, parazit ve hastalık taşır ya da evde ulaşılabilen sıcaklıkta temizlenmez.
+kisaca: Ev tipi kompost yığınına et, balık ve kemik, süt ürünleri, yağlar, evcil hayvan dışkısı ve kedi kumu, hastalıklı bitkiler, tohum bağlamış yabani otlar ile mangal kömürü ve kömür külü atılmamalıdır; bunlar koku ve hayvan çeker, parazit ve hastalık taşır ya da evde ulaşılabilen sıcaklıkta temizlenmez.
 @govde
 Kompost yığını, mutfak ve bahçe atığını toprağa çeviren harika bir döngüdür; ama her şey o döngüye uymaz. Yanlış maddeler yığını kokutur, sıçan ve sinek çeker, bahçeye hastalık ya da yabani ot tohumu taşır. Bu yazı kompostlanmayan maddelerin listesini, neden yığına atılmaması gerektiğini ve bunların yerine ne yapılabileceğini üniversite yayımlarına dayanarak anlatıyor. Kompost yığınının genel kurulumu için [bahçede kompost yığını](/bahcede-kompost-yigini) yazısına bakabilirsiniz.
 
@@ -268,9 +268,9 @@ seo_baslik: Euphorbia Bakımı: Işık, Sulama ve Özsuyu
 seo_aciklama: Euphorbia bakımı bol ışık, süzek toprak ve az sulama ister; kesince akan sütlü özsu göz ve cildi tahriş eder. Güvenli budama, eldiven ve ilk yardım notları.
 ozet: Euphorbia (sütleğen) bakımı, bol ışık, süzek toprak ve ölçülü sulamayla basittir; asıl dikkat, kesilince ya da kırılınca akan sütlü özsudur. Özsu cildi ve özellikle gözü tahriş edebildiği için budama ve saksı değiştirirken eldiven ve gözlük kullanılmalıdır.
 etiketler: euphorbia bakımı, sütleğen, özsu, kalem kaktüs, sukulent, zehirli bitki, güvenli budama
-gorsel: bekliyor
+gorsel: p31-euphorbia-bakimi
 gorsel_alt: Eldivenli bir elin sukulent euphorbia gövdesini keserken akan beyaz özsu
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
+urunler: kaktus-ve-sukulent-topragi, hg-premium-elenmis-beyaz-pomza-4-8-mm, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Euphorbia bakımında bol ışık, süzek kaktüs-sukulent toprağı ve toprak kurudukça az sulama yeterlidir; asıl risk sütlü özsudur. SDSU ve NC State yayımları budama ve saksı değiştirirken eldiven ve koruyucu gözlük kullanmayı önerir; göze temas ederse hemen suyla yıkayıp tıbbi yardım alın.
 @govde
 Euphorbia bakımı, sütleğengiller ailesi (Euphorbia) için kolaydır ama özsu yüzünden dikkat ister; bu aile bahçe ve ev bitkileri arasında en farklı biçimli gruplardan biridir: Dikenli gövdeli, kalem gibi dallı, sütunlu ya da bildiğimiz kırmızı yapraklı Atatürk çiçeği gibi yüzlerce tür vardır. Çoğu bakımı kolay, kuraklığa dayanıklı bitkilerdir; ama hepsinin ortak bir özelliği, kesilince ya da kırılınca akan sütlü özsuyudur ve bu özsu dikkat ister. Bu yazı euphorbia bakımını, özellikle sukulent tipteki sütleğenler için, ışık, sulama ve toprak açısından ve özsuya karşı güvenlik önlemleriyle birlikte anlatıyor. Atatürk çiçeği (Euphorbia pulcherrima) için ayrı bir rehber var: [Atatürk çiçeği bakımı](/ataturk-cicegi-bakimi).
@@ -300,7 +300,9 @@ Euphorbia bakımında ilk kural bol ışıktır: Sukulent euphorbialar bol ış�
 
 Sukulent euphorbialar gövdelerinde su depoladığı için az sulanır; fazla su kök ve gövde çürümesinin ilk nedenidir. Toprak iyice kuruyunca sulayın, saksıda su birikmesine izin vermeyin ve dibi delikli kap kullanın. Süzek bir toprak seçin: Üretici bilgisine göre HG Kaktüs ve Sukulent Toprağı kaktüs ve sukulentler için hazırlanmış bir karışımdır. Çürümenin belirtileri ve kurtarma yolları için [sukulent neden çürür](/sukulent-neden-curur) yazısı, kaktüs ve sukulent bakımının genelleri için [kaktüs bakımı: sulama, ışık ve toprak](/kaktus-bakimi-sulama-isik-ve-toprak) yazısı yararlıdır.
 
-[ürün:kaktus-ve-sukulent-topragi]
+Süzekliği artırmak ya da saksının dibine drenaj katmanı sermek için pomza kullanılabilir. HG Beyaz Pomza 4-8 mm ürün açıklamasına göre kaktüs ve sukulent saksılarının karışımına katılan, saksı dibine drenaj katmanı olarak serilen gözenekli, çürümeyen doğal volkanik taştır.
+
+[ürün:kaktus-ve-sukulent-topragi,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 Besleme konusunda sukulentler az besin ister; ilkbahar ve yaz aylarında seyreltilmiş, kaktüs ve sukulentler için hazırlanmış sıvı gübre yeterlidir. Üretici bilgisine göre Florist Konsantre Sıvı Kaktüs ve Sukulent Bitki Besini kaktüs ve sukulentler için geliştirilmiş bir sıvı gübredir; talimattaki seyreltmeyi aşmayın. Sukulentlerin beslenmesi için [sukulent gübreleme](/sukulent-gubreleme) yazısı az ama doğru besleme mantığını anlatıyor.
 

@@ -9,7 +9,7 @@ seo_baslik: Aşı Tutmama Nedenleri: En Sık Yapılan 8 Hata
 seo_aciklama: Aşı tutmama nedenleri nelerdir? Yanlış zaman, kambiyum temasının kaçması, uyumsuz anaç, gevşek bağ, kuruma, kirli bıçak ve kötü kalem: 8 hata ve çözümü.
 ozet: Aşı tutmama nedenleri çoğunlukla teknik küçük hatalardan gelir: Kambiyum katmanlarının temas etmemesi, yanlış zaman, kuruyan kesim yüzeyi, gevşek ya da geç çözülen bağ, uyumsuz anaç-kalem ve kötü kalem. En sık yapılan 8 hatayı, belirtilerini ve düzeltmesini anlattık.
 etiketler: aşı tutmaması, kalem aşısı, aşı hataları, kambiyum, meyve ağacı aşısı, anaç kalem uyumu
-gorsel: bekliyor
+gorsel: p29-asi-tutmama
 gorsel_alt: Aşı yeri bağlı ve macunlanmış ağaç dalı, yanında kurumuş tutmamış bir kalem
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Aşı tutmama nedenleri çoğunlukla sekiz hatada toplanır: yanlış zaman, kambiyum katmanlarının denk gelmemesi, anaç ile kalemin uyumsuzluğu, gevşek ya da sıkı bağ, kesim yüzeyinin kuruması, kirli bıçak, zayıf kalem ve aşı sonrası bakımın ihmali. Aşının tutması için canlı doku katmanları birbirine tam temas etmeli ve kurumamalıdır.
@@ -113,12 +113,12 @@ seo_baslik: Kimyon Yetiştirme: Ekim, Bakım ve Hasat Rehberi
 seo_aciklama: Kimyon yetiştirme nasıl yapılır? Sıcak ve kurak yazı seven bitkinin ekim zamanı, sığ ekim, seyreltme, sulama, solgunluk önleme ve hasat adımları.
 ozet: Kimyon yetiştirme, kısa ömürlü ve sıcak seven bu baharat bitkisini ilkbaharda sığ ekmek, fide aralığını geniş tutmak ve tohumlar kahverengileşince yaz ortasında biçmektir. Ekim zamanını, toprak ve iklim isteğini, bakım ve hastalık önlemini, hasat ve kurutmayı anlattık.
 etiketler: kimyon, kimyon ekimi, baharat bitkisi, kimyon hasadı, kuru iklim bitkisi, şemsiye çiçekli
-gorsel: bekliyor
+gorsel: p29-kimyon-yetistirme
 gorsel_alt: İnce yapraklı, küçük pembe beyaz şemsiye çiçekleri olan kimyon bitkilerinin yetiştiği tarla
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Kimyon yetiştirme, mart sonu-nisanda toprak ısınınca, tohumun 1-2 santim derine, sıra arası 30-40 santim bırakılarak ekilmesiyle başlar. Bitki kısa boylu, sıcağı ve kuru havayı seven bir baharattır; yetişme süresi yaklaşık dört aydır. Yağış ve nem solgunluk hastalığını artırır. Tohumlar kahverengileşince, temmuzda bitkiler biçilir ve kurutulur.
 @govde
-Kimyon, mutfağın en tanıdık baharatlarından biridir; ama bitkisi çoğu insan için yabancıdır. İnce, tüysü yapraklı, boyu elli santimi geçmeyen bu bitki, şemsiye çiçekli ailedendir ve havuç, maydanoz, anasonla akrabadır. Kimyon yetiştirme zor değildir; ama sıcak ve kuru yaz ister ve yağışlı, nemli havada hastalığa yenilir. Aşağıda ekimden hasada adımları anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/). Benzer şemsiye çiçekli bir bitki olan anason için [anason yetiştirme](/anason-yetistirme) yazısına da göz atabilirsiniz.
+Kimyon, mutfağın en tanıdık baharatlarından biridir; ama bitkisi çoğu insan için yabancıdır. İnce, tüysü yapraklı, boyu elli santimi geçmeyen bu bitki, şemsiye çiçekli ailedendir ve havuç, maydanoz, anasonla akrabadır. Kimyon yetiştirme zor değildir; ama sıcak ve kuru yaz ister ve yağışlı, nemli havada hastalığa yenilir. Aşağıda ekimden hasada adımları anlattık. Kimyon gibi baharat bitkilerindeki denemeler [TAGEM araştırma enstitülerinin yayınlarında](https://arastirma.tarimorman.gov.tr/) bulunur. Benzer şemsiye çiçekli bir bitki olan anason için [anason yetiştirme](/anason-yetistirme) yazısına da göz atabilirsiniz.
 
 ## Kimyon nasıl bir bitki?
 
@@ -209,12 +209,12 @@ seo_baslik: Keten Yetiştirme: Lif ve Tohum İçin Rehber
 seo_aciklama: Keten yetiştirme nasıl yapılır? Lif keteni ile tohum keteni farkı, serin ilkbahar ekimi, ekim sıklığı, ot kontrolü, hasat zamanı ve lif için ıslatma adımları.
 ozet: Keten yetiştirme, serin ve nemli ilkbaharı seven bu bitkiyi amaca göre ekmektir: Lif için sık, tohum için seyrek. Lif ve tohum keteninin farkını, ekim zamanı ve sıklığını, bakımı, hasat zamanını ve liflerin elde edilmesindeki ıslatma işlemini anlattık.
 etiketler: keten, lif keteni, tohum keteni, keten ekimi, keten hasadı, lif bitkisi
-gorsel: bekliyor
+gorsel: p29-keten-yetistirme
 gorsel_alt: Mavi çiçekli, ince ve uzun saplı keten bitkilerinin yetiştiği tarla
 urunler: hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Keten yetiştirme, amaca göre iki yolla yapılır: Lif keteni sık ekilir, uzun ve dallanmayan sap verir; tohum keteni seyrek ekilir ve çok kapsül yapar. Keten serin ve nemli ilkbaharı sever, mart sonu-nisanda 1-3 santim derine ekilir. Lif için çiçek sonrası, tohum için kapsüller kahverengileşince hasat yapılır.
 @govde
-Keten, insanlığın en eski kültür bitkilerinden biridir. Gövdesinden dayanıklı lif, tohumundan yağ ve gıda elde edilir. İnce, boyu bir metreyi bulan ve mavi çiçekli bu bitki, serin iklimi sever. Keten yetiştirme bu yüzden iki farklı amaçla yapılır ve her amacın ekim yöntemi farklıdır. Aşağıda lif ve tohum ketenini, ekim ve bakım adımlarını ve hasadı anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Keten, insanlığın en eski kültür bitkilerinden biridir. Gövdesinden dayanıklı lif, tohumundan yağ ve gıda elde edilir. İnce, boyu bir metreyi bulan ve mavi çiçekli bu bitki, serin iklimi sever. Keten yetiştirme bu yüzden iki farklı amaçla yapılır ve her amacın ekim yöntemi farklıdır. Aşağıda lif ve tohum ketenini, ekim ve bakım adımlarını ve hasadı anlattık. Keten çeşitleri ve ekim önerileri için [Bakanlığın araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/) ile il müdürlüğüne başvurabilirsiniz.
 
 ## Lif keteni ve tohum keteni
 
@@ -309,12 +309,12 @@ seo_baslik: Şerbetçiotu Yetiştirme: Tırmanıcı Çok Yıllık Bitki
 seo_aciklama: Şerbetçiotu yetiştirme rehberi: kök sürgünüyle dikim, destek, toprak ve su isteği, sürgün yönlendirme, budama, hasat zamanı ve kurutma adımları.
 ozet: Şerbetçiotu yetiştirme, çok yıllık tırmanıcı bu bitkiyi kök sürgünüyle dikmek, beş altı metrelik bir desteğe sarmak ve her yıl yeniden sürgün vermesine izin vermektir. Dikim zamanını, toprak ve destek isteğini, sulama ve budamayı, hasadı ve kurutmayı anlattık.
 etiketler: şerbetçiotu, humulus lupulus, tırmanıcı bitki, çok yıllık bitki, rizom dikimi, bira bitkisi
-gorsel: bekliyor
+gorsel: p29-serbetciotu-yetistirme
 gorsel_alt: Beş metrelik destek ipine sarılmış, yeşil kozalak biçimli çiçekleri sarkan şerbetçiotu bitkisi
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi, hg-fidan-topragi
 kisaca: Şerbetçiotu yetiştirme, çok yıllık ve tırmanıcı bitkiyi mart-nisanda kök sürgünüyle (rizom) dikmekle başlar. Bitki derin, süzek ve organik maddece zengin toprağı, güneşi ve beş altı metrelik bir desteği sever. Her sezon sürgünler yeniden çıkar; sarmaları yönlendirilir. Dişi çiçek konileri ağustos-eylülde toplanıp kurutulur.
 @govde
-Şerbetçiotu, yüksek bir desteğe saat yönünde sarılarak tırmanan, yılda altı yedi metreye ulaşan çok yıllık bir sarmaşıktır. Kış boyunca toprak altında dinlenir, her ilkbaharda yeniden sürgün verir ve bir kez dikildikten sonra yıllarca ürün verebilir. Dişi bitkilerin kozalağa benzeyen çiçek konileri, tadı ve kokusuyla bira yapımında kullanılan şerbetçiotu olarak bilinir. Şerbetçiotu yetiştirme için sabırlı olmak gerekir: Bitki ilk yıl yavaş gelişir. Aşağıda dikimi, bakımı ve hasadı anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/). Alkollü içki üretimi ayrıca mevzuata tabidir; bu yazı yalnızca bitkinin yetiştirilmesini anlatır.
+Şerbetçiotu, yüksek bir desteğe saat yönünde sarılarak tırmanan, yılda altı yedi metreye ulaşan çok yıllık bir sarmaşıktır. Kış boyunca toprak altında dinlenir, her ilkbaharda yeniden sürgün verir ve bir kez dikildikten sonra yıllarca ürün verebilir. Dişi bitkilerin kozalağa benzeyen çiçek konileri, tadı ve kokusuyla bira yapımında kullanılan şerbetçiotu olarak bilinir. Şerbetçiotu yetiştirme için sabırlı olmak gerekir: Bitki ilk yıl yavaş gelişir. Aşağıda dikimi, bakımı ve hasadı anlattık. Şerbetçiotu gibi az bilinen bitkilerde bölgesel bilgi için [TAGEM araştırma enstitülerine](https://arastirma.tarimorman.gov.tr/) bakın. Alkollü içki üretimi ayrıca mevzuata tabidir; bu yazı yalnızca bitkinin yetiştirilmesini anlatır.
 
 ## Şerbetçiotu nasıl bir bitki?
 
@@ -407,7 +407,7 @@ seo_baslik: Dekara Tohum Miktarı: Hesap Formülü ve Tablo
 seo_aciklama: Dekara tohum miktarı nasıl hesaplanır? Hedef bitki sayısı, bin tane ağırlığı ve çıkış oranıyla formül; buğday, arpa, nohut, mercimek ve soya örnek tablosu.
 ozet: Dekara tohum miktarı tek bir rakam değil, bir hesaptır: Hedef bitki sayısı, bin tane ağırlığı ve çıkış oranına göre bulunur. Formülü, çıkış oranı ve saflık düzeltmesini, tahıl ve baklagil için örnek hesap tablosunu ve ekim makinesi ayarını anlattık.
 etiketler: tohum miktarı, dekar hesabı, bin tane ağırlığı, çıkış oranı, ekim normu, tahıl ekimi
-gorsel: bekliyor
+gorsel: p29-dekara-tohum
 gorsel_alt: Ölçü kabına konmuş tahıl tohumu, hesap defteri ve terazi
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Dekara tohum miktarı şu formülle hesaplanır: hedef bitki sayısı (bitki/m²) × bin tane ağırlığı (g) ÷ 1000 ÷ çıkış oranı. Örneğin hedef 450 bitki/m², bin tane ağırlığı 38 g ve çıkış yüzde 85 olan buğdayda yaklaşık 20 kg/dekar çıkar. Bu örnek bir hesaptır; kendi tohumunuzun değerlerini ve bölge önerisini kullanın.

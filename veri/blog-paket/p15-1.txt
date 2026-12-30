@@ -14,7 +14,7 @@ gorsel_alt: Kışın yapraksız bir ağacın dallarından dikine yükselen çok 
 urunler: budama-makasi, hasturk-kati-solucan-gubresi
 kisaca: Su sürgünü, ağacın gövdesinden ya da kalın dallarından dimdik yukarı doğru hızla büyüyen, ince ve uzun sürgünlerdir. Genellikle sert budama, yaralanma ya da strese tepki olarak ortaya çıkar. Çoğu az meyve verir ve tacın içini sıklaştırır; bu yüzden kış budamasında ya da yaz başında dibinden alınır. Bazen yaşlı bir dalı yenilemek için biri bırakılabilir.
 @govde
-Su sürgünü, meyve ağacı sahiplerinin her yıl karşılaştığı ve çoğu zaman şaşırdığı bir durumdur. Kışın sert bir şekilde budanan bir elma ya da erik ağacı, ilkbaharda kalın dallarından onlarca uzun, ince ve dimdik sürgün çıkarır. Bu sürgünler tek bir yazda metreyi aşabilir ve ağacın tacını karmakarışık bir hale getirir. Halk arasında su sürgünü ya da obur dal olarak bilinen bu dallar, ağacın bir şeye tepki verdiğinin işaretidir. Bu yazıda su sürgünlerinin ne olduğunu, neden çıktıklarını, onlarla ne yapılması gerektiğini ve yeniden çıkmalarını nasıl azaltabileceğinizi anlatıyoruz.
+Su sürgünü, meyve ağacı sahiplerinin her yıl karşılaştığı ve çoğu zaman şaşırdığı bir durumdur. Kışın sert bir şekilde budanan bir elma ya da erik ağacı, ilkbaharda kalın dallarından onlarca uzun, ince ve dimdik sürgün çıkarır. Bu sürgünler tek bir yazda metreyi aşabilir ve ağacın tacını karmakarışık bir hale getirir. Halk arasında su sürgünü ya da obur dal olarak bilinen bu dallar, ağacın bir şeye tepki verdiğinin işaretidir.
 
 ## Su sürgünü nedir?
 
@@ -142,7 +142,7 @@ gorsel_alt: Bahçede bitkilerin arasında oturan gri bir kedi
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m
 kisaca: Kediler en çok yumuşak, çıplak ve yeni işlenmiş toprağı tuvalet olarak kullanmak için bahçeye gelir. Toprağı malç, dal ya da tel örgüyle örtmek, ekim yataklarını geçici olarak kapatmak, hareketle çalışan su püskürtücüler ve kedilere ayrı bir köşe ayırmak etkili ve zararsız yöntemlerdir. Zehir, naftalin ve hayvana zarar veren yöntemler kullanılmamalıdır.
 @govde
-Bahçeye kedi girmesin diye çözüm arayanların sayısı, özellikle ilkbaharda ekim zamanı geldiğinde artar. Özenle hazırlanmış bir tohum yatağının bir sabah eşelenmiş, tohumların dağılmış ve kokulu bir sürprizle karşılaşmak can sıkıcıdır. Mahalle kedileri ve komşu kedileri bahçelerin doğal ziyaretçileridir; onlara zarar vermeden, birlikte yaşamanın yollarını bulmak mümkündür. Bu yazıda kedilerin bahçeye neden geldiğini, onları ekim alanlarından uzak tutmanın zararsız ve etkili yollarını ve kesinlikle kullanılmaması gereken yöntemleri anlatıyoruz.
+Bahçeye kedi girmesin diye çözüm arayanların sayısı, özellikle ilkbaharda ekim zamanı geldiğinde artar. Özenle hazırlanmış bir tohum yatağının bir sabah eşelenmiş, tohumların dağılmış ve kokulu bir sürprizle karşılaşmak can sıkıcıdır. Mahalle kedileri ve komşu kedileri bahçelerin doğal ziyaretçileridir; onlara zarar vermeden, birlikte yaşamanın yollarını bulmak mümkündür.
 
 ## Kediler bahçeye neden gelir?
 
@@ -156,6 +156,14 @@ Kedilerin bahçeye gelmesinin birkaç nedeni vardır:
 Bu nedenleri anlamak, doğru çözümü seçmenizi kolaylaştırır. Sorun çoğu zaman bahçenin tamamı değil, çıplak ve yumuşak topraklı bölgelerdir.
 
 ## Bahçeye kedi girmesin: zararsız ve etkili yöntemler
+
+| Yöntem | Nerede işe yarar? | Etkisi |
+| --- | --- | --- |
+| Malç, dal ya da çakılla toprağı örtmek | Yataklar ve ağaç dipleri | Kalıcı, en etkili yöntemlerden biri |
+| Tel örgü ya da file ile geçici kapatma | Yeni ekilmiş yataklar | Tohumlar çıkana kadar çok etkili |
+| Hareketle çalışan su püskürtücü | Açık bahçe | Kediyi ürkütür, zarar vermez |
+| Kediler için ayrı kum köşesi | Büyük bahçeler | Kediyi istediğiniz yere yönlendirir |
+| Sık dikim ve yer örtücü bitkiler | Çiçek tarhları | Çıplak toprak kalmaz |
 
 ### 1. Toprağı çıplak bırakmayın
 
@@ -258,7 +266,7 @@ gorsel_alt: Kurutulmuş yeşil çay yaprakları
 urunler: hasturk-kati-solucan-gubresi, sgs-karistirma-kabi-35-lt-siyah
 kisaca: Çay posası, az miktarda azot ve diğer besinler içeren organik bir maddedir; ancak tek başına güçlü bir gübre değildir. En faydalı kullanımı, kompost yığınına eklemektir. Toprağa ince bir katman halinde karıştırıldığında organik madde sağlar. Saksılarda yüzeye yığılan ıslak posa küflenebilir. Poşet çaylardaki plastik içerikli poşetler komposta atılmamalıdır.
 @govde
-Çay posası, Türkiye'de neredeyse her evde her gün ortaya çıkan bir mutfak artığıdır. Sabah kahvaltısından akşam sohbetine kadar demlenen çayların posası çoğu zaman çöpe gider. Pek çok kişi ise bu posayı saksılara döker ya da bahçeye serper; çünkü posanın bitkilere iyi geldiği yaygın bir inanıştır. Peki bu inanış ne kadar doğru? Bu yazıda posanın besin değerini, bahçede ve saksıda nasıl kullanılması gerektiğini, sık yapılan hataları ve yaygın yanlış bilgileri anlatıyoruz.
+Çay posası, Türkiye'de neredeyse her evde her gün ortaya çıkan bir mutfak artığıdır. Sabah kahvaltısından akşam sohbetine kadar demlenen çayların posası çoğu zaman çöpe gider. Pek çok kişi ise bu posayı saksılara döker ya da bahçeye serper; çünkü posanın bitkilere iyi geldiği yaygın bir inanıştır. Peki bu inanış ne kadar doğru?
 
 ## Çay posasında neler var?
 
@@ -330,6 +338,13 @@ Komposta ya da toprağa yalnız sade, demlenmiş çay yapraklarını ekleyin. Ş
 
 ## Çay posası ile kahve telvesi
 
+| Özellik | Çay posası | Kahve telvesi |
+| --- | --- | --- |
+| Besin içeriği | Az miktarda azot ve mineral | Az miktarda azot, biraz daha fazla |
+| En iyi kullanım | Kompost | Kompost |
+| Toprağa doğrudan | İnce katman, toprağa karıştırılarak | İnce katman; kalın serilirse kabuk bağlar |
+| pH etkisi | Demlenmiş posada çok sınırlı | Demlenmiş telvede çok sınırlı |
+
 Bu iki malzeme, bahçede benzer şekilde değerlendirilen mutfak artıklarıdır. İkisi de az miktarda besin içerir, komposta katkı sağlar ve doğrudan saksıya döküldüğünde küflenme sorununa yol açabilir. Kahve telvesi hakkında bilgi için [kahve telvesi gübre](/kahve-telvesi-gubre) yazımıza göz atabilirsiniz. Diğer mutfak artıkları için [muz kabuğu gübresi](/muz-kabugu-gubresi) ve [yumurta kabuğu gübre](/yumurta-kabugu-gubre) yazılarımız da fikir verecektir.
 
 ## Posayı biriktirmek ve kurutmak
@@ -374,7 +389,7 @@ gorsel_alt: Farklı renkte yapraklara sahip, düzgün budanmış sık bir bahçe
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Çit bitkisi gübreleme, sık budanan ve dar bir şeritte yoğun dikilen çitlerin yaprak kaybını telafi etmesi için önemlidir. Ana besleme ilkbaharda, büyüme başlarken yapılır; gerekirse yaz başında hafif bir destek verilir. Gübre, çitin iki yanına, kök bölgesine yayılarak verilir. Yaz sonundan sonra azotlu gübreden kaçınılır.
 @govde
-Çit bitkisi gübreleme, sık, yeşil ve sağlıklı bir çit için çoğu zaman gözden kaçan bir bakım adımıdır. Çit bitkileri, bahçedeki diğer bitkilerden farklı koşullarda yaşar. Dar bir şerit boyunca birbirine çok yakın dikilir ve yılda bir ya da birkaç kez budanır. Her budamada bitkiler yaprak ve sürgünlerinin önemli bir kısmını kaybeder ve bu kaybı yerine koymak için enerji harcar. Ayrıca çok sayıda bitki aynı toprak şeridindeki besin ve su için birbiriyle yarışır. Bu yüzden düzenli ve doğru beslenmeyen çitler zamanla seyrekleşir, alt kısımları çıplaklaşır ve yaprakları solgunlaşır. Bu yazıda çit bitkilerini doğru zamanda ve doğru şekilde beslemenin yollarını anlatıyoruz. Çit bitkilerinin seçimi ve genel bakımı için [çit bitkileri](/cit-bitkileri) yazımıza göz atabilirsiniz.
+Çit bitkisi gübreleme, sık, yeşil ve sağlıklı bir çit için çoğu zaman gözden kaçan bir bakım adımıdır. Çit bitkileri, bahçedeki diğer bitkilerden farklı koşullarda yaşar. Dar bir şerit boyunca birbirine çok yakın dikilir ve yılda bir ya da birkaç kez budanır. Her budamada bitkiler yaprak ve sürgünlerinin önemli bir kısmını kaybeder ve bu kaybı yerine koymak için enerji harcar. Ayrıca çok sayıda bitki aynı toprak şeridindeki besin ve su için birbiriyle yarışır. Bu yüzden düzenli ve doğru beslenmeyen çitler zamanla seyrekleşir, alt kısımları çıplaklaşır ve yaprakları solgunlaşır. Çit bitkilerinin seçimi ve genel bakımı için [çit bitkileri](/cit-bitkileri) yazımıza göz atabilirsiniz.
 
 ## Çit bitkisi gübreleme neden önemli?
 
@@ -395,6 +410,13 @@ Yeni dikilen çit bitkilerinde amaç, köklerin hızla toprağa yerleşmesidir. 
 Fidan ve genç bitkilerin beslenmesinin genel ilkeleri için [fidan gübreleme](/fidan-gubreleme) yazımıza bakabilirsiniz.
 
 ## Yerleşmiş çitlerde besleme
+
+| Dönem | Yapılacak iş |
+| --- | --- |
+| İlkbahar, büyüme başlarken | Ana besleme: dengeli gübre ya da olgun organik gübre, çitin iki yanına |
+| Yaz başı, ilk budamadan sonra | Sık budanan ya da hızlı büyüyen çitlerde hafif destek |
+| Yaz sonu ve sonbahar | Azotlu gübre verilmez; malç yenilenebilir |
+| Kış | Gübreleme yapılmaz |
 
 ### Ne zaman?
 
@@ -496,10 +518,10 @@ ozet: Saksı toprağının yüzeyinde yeşil, kadifemsi bir tabaka mı oluştu? 
 etiketler: saksı toprağı, yosun, alg, salon bitkileri, sulama
 gorsel: p15-saksi-yosun
 gorsel_alt: Bir saksıda toprağın yüzeyini kaplayan yeşil ve turuncu tonlu yosun tabakası
-urunler: salon-bitkilerine-ozel-toprak-karisimi, tarim-perliti
+urunler: salon-bitkilerine-ozel-toprak-karisimi, tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Saksı toprağında yosun ve yeşil alg tabakası, genellikle toprağın yüzeyinin sürekli nemli kalmasının ve ışık almasının sonucudur. Kendi başına bitkiye ciddi zarar vermez, ama aşırı sulama ve zayıf drenajın bir işaretidir. Tabakayı kazıyıp atmak, sulamayı azaltmak, drenajı ve hava dolaşımını iyileştirmek sorunu çözer.
 @govde
-Saksı toprağında yosun görmek, salon bitkisi ve fide yetiştirenlerin sıkça karşılaştığı bir durumdur. Toprağın yüzeyinde zamanla yeşil, kadifemsi ya da kaygan bir tabaka oluşur. Bazen bu tabaka saksının kenarlarına ve hatta saksının dış yüzeyine de yayılır. Pek çok kişi bu yeşilliğin bitkiye zarar verip vermediğini merak eder. Aslında bu tabaka, bitkiden çok saksının ve sulamanın durumu hakkında bilgi verir. Bu yazıda yeşil tabakanın neden oluştuğunu, bitkiye etkisini ve nasıl temizlenip önleneceğini anlatıyoruz.
+Saksı toprağında yosun görmek, salon bitkisi ve fide yetiştirenlerin sıkça karşılaştığı bir durumdur. Toprağın yüzeyinde zamanla yeşil, kadifemsi ya da kaygan bir tabaka oluşur. Bazen bu tabaka saksının kenarlarına ve hatta saksının dış yüzeyine de yayılır. Pek çok kişi bu yeşilliğin bitkiye zarar verip vermediğini merak eder. Aslında bu tabaka, bitkiden çok saksının ve sulamanın durumu hakkında bilgi verir.
 
 ## Yeşil tabaka nedir?
 
@@ -547,6 +569,11 @@ Asıl dikkat edilmesi gereken, yeşil tabakanın kendisi değil, ona neden olan 
 
 ## Temizleme
 
+1. Yeşil tabakayı ve altındaki bir iki santimlik toprağı bir kaşıkla kazıyın.
+2. Kazınan toprağı çöpe atın, başka saksıya koymayın.
+3. Eksilen yeri taze, iyi süzülen bir saksı toprağıyla tamamlayın.
+4. Bir sonraki sulamayı üst toprak kuruyana kadar erteleyin.
+
 1. **Kazıyın:** Yeşil tabakayı ve yüzeydeki birkaç santimlik toprağı bir kaşık ya da küçük bir kürekle kazıyarak alın.
 2. **Yeni toprak ekleyin:** Alınan toprağın yerine taze ve iyi süzülen bir saksı toprağı koyun.
 3. **Kurumaya bırakın:** Bir sonraki sulamadan önce toprağın üst katmanının kurumasını bekleyin.
@@ -569,7 +596,7 @@ Saksı toprağının tamamen yorulduğu durumlarda bitkiyi yeni bir toprağa akt
 - Saksının dibinde yeterli drenaj deliği bulunsun.
 - Toprağa perlit gibi süzülmeyi artıran malzemeler ekleyin. Perlit hakkında bilgi için [perlit nedir](/perlit-nedir-nasil-kullanilir) yazımıza bakabilirsiniz.
 
-[ürün:tarim-perliti]
+[ürün:tarim-perliti,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 ### Toprak yüzeyini örtün
 
@@ -620,10 +647,10 @@ ozet: Bambu, hızlı büyüyen yeşil bir perde ve bahçeye egzotik bir hava kat
 etiketler: bambu, çit bitkileri, bahçe tasarımı, kök bariyeri, perde bitkileri
 gorsel: p15-bambu
 gorsel_alt: Bahçede sık gövdeli yeşil bir bambu topluluğu
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Bahçede bambu yetiştirmeden önce türünü bilmek çok önemlidir. Koşucu bambular yer altı gövdeleriyle metrelerce uzağa yayılır ve kök bariyeri olmadan kontrol edilemez; kümelenen bambular ise yavaş genişleyen sık kümeler oluşturur. Bambu güneşli ya da yarı gölgeli yerlerde, nemli ama iyi süzülen topraklarda iyi gelişir.
 @govde
-Bahçede bambu yetiştirmek, hızlı bir yeşil perde oluşturmak, rüzgârı kesmek ve bahçeye uzak doğu havası katmak isteyenler için cazip bir seçenektir. Bambu, dünyanın en hızlı büyüyen bitkilerinden biridir; bazı türlerin genç sürgünleri ilkbaharda günde birkaç santim uzayabilir. Rüzgârda hışırdayan zarif yaprakları ve yıl boyu yeşil kalan gövdeleriyle çok sevilir. Ancak bambunun bir de karanlık yüzü vardır: bazı türler, yer altından yayılarak birkaç yıl içinde bahçenin tamamını, hatta komşu bahçeleri kaplayabilir. Bu yazıda bambu türlerini, dikimini, bakımını ve en önemlisi yayılmasını kontrol etmenin yollarını anlatıyoruz.
+Bahçede bambu yetiştirmek, hızlı bir yeşil perde oluşturmak, rüzgârı kesmek ve bahçeye uzak doğu havası katmak isteyenler için cazip bir seçenektir. Bambu, dünyanın en hızlı büyüyen bitkilerinden biridir; bazı türlerin genç sürgünleri ilkbaharda günde birkaç santim uzayabilir. Rüzgârda hışırdayan zarif yaprakları ve yıl boyu yeşil kalan gövdeleriyle çok sevilir. Ancak bambunun bir de karanlık yüzü vardır: bazı türler, yer altından yayılarak birkaç yıl içinde bahçenin tamamını, hatta komşu bahçeleri kaplayabilir.
 
 ## Koşucu mu, kümelenen mi?
 
@@ -686,8 +713,6 @@ Bambu her dem yeşil olsa da, ilkbaharda yeni yapraklar çıkarken yaşlı yapra
 - Kümeyi inceltmek, hava ve ışık girişini artırır, bitkinin daha zarif görünmesini sağlar.
 - Bambu gövdeleri, kesildikleri yükseklikten sonra boylanmaz; bu yüzden üstten kesmek boyu kalıcı olarak kısaltır.
 
-[ürün:budama-makasi]
-
 ## Yayılmayı kontrol etmek
 
 Kök bariyeri olsa bile, bahçede bambu yetiştiriyorsanız düzenli kontrol yapmanız gerekir:
@@ -749,7 +774,7 @@ gorsel_alt: Tepsilerde yetişen, bir kısmının yaprakları açık renge dönm�
 urunler: hg-premium-fide-topragi, fide-sasirtma-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Fide yaprakları; çenek yapraklarının doğal yaşlanması, aşırı sulama, fide toprağındaki besinlerin tükenmesi, soğuk, yetersiz ışık, kök sıkışması ya da gübre yakması nedeniyle sararabilir. Sararmanın hangi yapraklarda başladığına ve toprağın durumuna bakmak, nedeni bulmanın anahtarıdır. Çoğu sorun sulama, ışık ve şaşırtma düzenlemesiyle çözülür.
 @govde
-Fide yaprakları sararmaya başladığında, kış sonunda domates, biber ve patlıcan fidesi yetiştiren pek çok kişi endişelenir. Haftalardır özenle bakılan fidelerin sararması, emeğin boşa gideceği korkusunu doğurur. Oysa sararma her zaman ciddi bir sorunun işareti değildir; bazen tamamen doğal bir süreçtir. Bazen de sulama, ışık ya da besinle ilgili kolayca düzeltilebilecek bir dengesizliği gösterir. Bu yazıda fidelerde sararmanın en yaygın nedenlerini, her birini nasıl tanıyacağınızı ve çözüm yollarını anlatıyoruz.
+Fide yaprakları sararmaya başladığında, kış sonunda domates, biber ve patlıcan fidesi yetiştiren pek çok kişi endişelenir. Haftalardır özenle bakılan fidelerin sararması, emeğin boşa gideceği korkusunu doğurur. Oysa sararma her zaman ciddi bir sorunun işareti değildir; bazen tamamen doğal bir süreçtir. Bazen de sulama, ışık ya da besinle ilgili kolayca düzeltilebilecek bir dengesizliği gösterir.
 
 ## Önce: hangi yapraklar sararıyor?
 
@@ -761,11 +786,13 @@ Doğru teşhis için önce sararmanın nerede başladığına bakın:
 - **Tüm fide birden:** Aşırı sulama, kök çürümesi, soğuk ya da ani bir şok.
 - **Lekeler halinde, beyazımsı ya da kurumuş alanlar:** Güneş yanığı ya da gübre yakması.
 
-## 1. Çenek yapraklarının doğal sararması
+## Sararmanın sekiz yaygın nedeni
+
+### 1. Çenek yapraklarının doğal sararması
 
 Tohumdan ilk çıkan iki küçük yaprağa çenek yaprakları denir. Bu yapraklar, tohumun içinde depolanmış besinleri fideye aktarır. Fide birkaç gerçek yaprak çıkardıktan sonra çenek yaprakları görevini tamamlar ve yavaş yavaş sararıp dökülür. Bu tamamen doğaldır ve endişe edilecek bir durum değildir.
 
-## 2. Aşırı sulama
+### 2. Aşırı sulama
 
 Fidelerde en sık görülen sorundur. Sürekli ıslak toprakta kökler oksijensiz kalır, besin alamaz ve çürümeye başlar. Belirtiler:
 
@@ -775,7 +802,7 @@ Fidelerde en sık görülen sorundur. Sürekli ıslak toprakta kökler oksijensi
 
 **Çözüm:** Toprağın yüzeyi kuruyana kadar sulamayı bırakın. Viyol ve saksıların altında su bırakmayın. Alttan sulamayı tercih edin. Fide sulamanın ayrıntıları için [fide sulama](/fide-sulama) yazımıza göz atabilirsiniz.
 
-## 3. Besin eksikliği
+### 3. Besin eksikliği
 
 Fide toprakları genellikle ilk birkaç hafta için yeterli besin içerir. Fideler büyüdükçe ve uzun süre küçük viyol gözlerinde kaldıkça bu besinler tükenir. En sık görülen, azot eksikliğidir:
 
@@ -787,7 +814,7 @@ Fide toprakları genellikle ilk birkaç hafta için yeterli besin içerir. Fidel
 
 [ürün:hasturk-sivi-solucan-gubresi]
 
-## 4. Soğuk
+### 4. Soğuk
 
 Domates, biber ve patlıcan gibi sıcak seven fideler, soğuğa hassastır. Soğuk bir pencere camına yaslanan ya da soğuk bir odada kalan fidelerde:
 
@@ -796,13 +823,13 @@ Domates, biber ve patlıcan gibi sıcak seven fideler, soğuğa hassastır. Soğ
 
 **Çözüm:** Fideleri soğuk camdan uzaklaştırın ve ılık bir ortama alın. Gece sıcaklığının çok düşmediğinden emin olun.
 
-## 5. Yetersiz ışık
+### 5. Yetersiz ışık
 
 Işık eksikliğinde fideler ince, uzun ve açık renkli olur. Yapraklar soluk yeşil ya da sarımsı görünür.
 
 **Çözüm:** Fideleri daha aydınlık bir yere taşıyın ya da bir fide aydınlatması kullanın. Ayrıntılar [fide aydınlatması](/fide-aydinlatmasi) yazımızda.
 
-## 6. Kök sıkışması
+### 6. Kök sıkışması
 
 Küçük viyol gözlerinde ya da saksılarda uzun süre kalan fidelerin kökleri, kabın içinde sarmal döner ve sıkışır. Kökler yeni toprağa ulaşamadığı için fide besin alamaz ve sararmaya başlar.
 
@@ -810,7 +837,7 @@ Küçük viyol gözlerinde ya da saksılarda uzun süre kalan fidelerin kökleri
 
 [ürün:fide-sasirtma-topragi]
 
-## 7. Gübre yakması
+### 7. Gübre yakması
 
 Fidelere fazla ya da yoğun gübre vermek, köklerin yanmasına yol açar. Belirtiler:
 
@@ -819,7 +846,7 @@ Fidelere fazla ya da yoğun gübre vermek, köklerin yanmasına yol açar. Belir
 
 **Çözüm:** Gübrelemeyi durdurun ve toprağı bol suyla yıkayın ya da fideyi yeni bir toprağa aktarın. Fide döneminde besleme her zaman hafif ve seyreltik olmalıdır.
 
-## 8. Güneş yanığı ve sertleştirme şoku
+### 8. Güneş yanığı ve sertleştirme şoku
 
 İç mekânda yetişen fideler aniden doğrudan güneşe çıkarıldığında yapraklarında beyazımsı, solgun ya da kurumuş lekeler oluşabilir. Bu bir güneş yanığıdır.
 
@@ -838,6 +865,15 @@ Biber ve patlıcan fideleri, domates fidelerine göre daha yavaş büyür ve so�
 Bahçe toprağı ya da yoğun saksı toprağıyla yetiştirilen fideler, sıkışan toprak nedeniyle kök sorunları yaşar ve daha kolay sararır. Fideler için hafif, ince yapılı ve iyi süzülen, fidelere özel hazırlanmış bir toprak kullanmak, pek çok sorunu baştan önler.
 
 ## Sararmayı önlemek için
+
+| Görünen belirti | Olası neden | Ne yapılır? |
+| --- | --- | --- |
+| Yalnız çenek yaprakları sarardı | Doğal yaşlanma | Bir şey yapmaya gerek yok |
+| Alt yapraklar sararıyor, toprak hep ıslak | Aşırı sulama | Sulama aralığını açın, drenajı kontrol edin |
+| Alt yapraklar açık yeşil, gelişme yavaş | Azot eksikliği | Gerçek yapraklar çıktıktan sonra seyreltik sıvı besin |
+| Yapraklar morumsu ve soluk | Soğuk kök bölgesi | Viyolü ılık bir yere alın |
+| Uzun, ince, soluk fide | Yetersiz ışık | Daha aydınlık bir pencere ya da ek ışık |
+| Beyaz, kâğıt gibi lekeler | Güneş yanığı | Sertleştirmeyi kademeli yapın |
 
 - Temiz, ince yapılı ve iyi süzülen bir fide toprağı kullanın.
 - Toprağın yüzeyi kuruduğunda sulayın.
@@ -880,9 +916,17 @@ gorsel_alt: Cam bir seranın içinde sıralanmış tropik bitkiler ve eğrelti o
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Salon bitkisi alırken önce evinizin ışık koşullarına ve ayırabileceğiniz bakım süresine uygun bir tür seçin. Yaprakların alt yüzünü zararlılar için, saksının dibini kök sağlığı için kontrol edin. Kışın bitkiyi soğuktan koruyarak taşıyın. Eve geldikten sonra bitkiyi birkaç hafta diğerlerinden ayrı tutun, saksı değiştirmeyin ve gübre vermeyin.
 @govde
-Salon bitkisi alırken çoğumuz bitkinin görünüşüne, rengine ve fiyatına odaklanırız. Çiçekçide ya da markette gür, parlak ve sağlıklı görünen bir bitki, eve geldikten birkaç hafta sonra yaprak dökmeye, sararmaya ya da solmaya başlayabilir. Bunun nedeni çoğu zaman bitkinin kötü olması değil, evinizin koşullarına uygun olmaması, zararlı taşıması ya da yeni ortama uyum sağlamakta zorlanmasıdır. Birkaç dakikalık dikkatli bir inceleme ve doğru bir seçim, bu hayal kırıklığını büyük ölçüde önler. Bu yazıda salon bitkisi alırken dikkat etmeniz gereken noktaları ve bitki eve geldikten sonra yapmanız gerekenleri anlatıyoruz.
+Salon bitkisi alırken çoğumuz bitkinin görünüşüne, rengine ve fiyatına odaklanırız. Çiçekçide ya da markette gür, parlak ve sağlıklı görünen bir bitki, eve geldikten birkaç hafta sonra yaprak dökmeye, sararmaya ya da solmaya başlayabilir. Bunun nedeni çoğu zaman bitkinin kötü olması değil, evinizin koşullarına uygun olmaması, zararlı taşıması ya da yeni ortama uyum sağlamakta zorlanmasıdır. Birkaç dakikalık dikkatli bir inceleme ve doğru bir seçim, bu hayal kırıklığını büyük ölçüde önler.
 
 ## Satın almadan önce: evinizi tanıyın
+
+| Evinizin durumu | Uygun salon bitkileri |
+| --- | --- |
+| Güneye bakan, çok aydınlık pencere | Sukulentler, kaktüsler, kauçuk, yeşim bitkisi |
+| Doğu ya da batı penceresi | Monstera, filodendron, orkide, barış çiçeği |
+| Kuzey cephe, az ışık | Zamia, paşa kılıcı, salon sarmaşığı |
+| Bakıma az zaman ayırabilen | Zamia, paşa kılıcı, kaktüs |
+| Kedi ya da köpek olan ev | Evcil hayvan için zararsız olduğu bilinen türler |
 
 ### Işık
 
@@ -1023,7 +1067,7 @@ gorsel_alt: Kırmızı renkli koruyucu kaplamayla kaplanmış yer fıstığı to
 urunler: arzuman-koy-tipi-domates-tohumu, 45-goz-yuvarlak-fide-viyolu
 kisaca: Kaplı tohum, dış yüzeyi ince bir film ya da kalın bir pelet tabakasıyla kaplanmış tohumdur. Pelet kaplama küçük tohumları daha kolay ekilebilir hale getirir; ilaçlı kaplama ise tohumu toprakta hastalık ve zararlılardan korur ve genellikle renkli boyayla belirtilir. İlaçlı tohumlar eldivenle ekilmeli, yenmemeli ve çocuklardan uzak tutulmalıdır.
 @govde
-Kaplı tohum, bahçe tohumu alan pek çok kişinin bir gün karşılaştığı ama ne olduğunu tam bilmediği bir konudur. Bir tohum paketini açtığınızda pembe, mavi, yeşil ya da kırmızı renkli tohumlar görebilirsiniz. Bazen de küçük tohumlar yerine, içinde tohum bulunan yuvarlak, düzgün küçük toplar çıkar. Bu tohumlar neden böyledir, güvenli midir ve normal tohumlardan farklı mı ekilir? Bu yazıda bu tohumların türlerini, kaplamanın amacını ve bu tohumları güvenle kullanmanın yollarını anlatıyoruz.
+Kaplı tohum, bahçe tohumu alan pek çok kişinin bir gün karşılaştığı ama ne olduğunu tam bilmediği bir konudur. Bir tohum paketini açtığınızda pembe, mavi, yeşil ya da kırmızı renkli tohumlar görebilirsiniz. Bazen de küçük tohumlar yerine, içinde tohum bulunan yuvarlak, düzgün küçük toplar çıkar. Bu tohumlar neden böyledir, güvenli midir ve normal tohumlardan farklı mı ekilir?
 
 ## Kaplı tohum nedir?
 
@@ -1146,7 +1190,7 @@ gorsel_alt: Açmış sarı ve kırmızı desenli çiçekleriyle bir orkide
 urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini, orkide-topragi-besini-bakim-seti
 kisaca: Evde en çok yetiştirilen orkide çeşitleri; phalaenopsis (kelebek orkide), dendrobium, cattleya, oncidium, cymbidium, paphiopedilum ve vandadır. Phalaenopsis, bakımı en kolay ve yeni başlayanlar için en uygun olanıdır. Her çeşidin ışık, sıcaklık ve dinlenme isteği farklıdır; doğru çeşidi seçmek başarılı bir orkide yetiştiriciliğinin anahtarıdır.
 @govde
-Orkide çeşitleri, bitki dünyasının en zengin ve en büyüleyici gruplarından birini oluşturur. Orkide ailesi, dünyada on binlerce türü ve sayısız melezi olan en büyük bitki ailelerinden biridir. Tropik ormanların ağaç dallarından Anadolu'nun çayırlarına kadar çok farklı ortamlarda yaşarlar. Evlerimizde en sık gördüğümüz orkide, marketlerde ve çiçekçilerde satılan kelebek orkidedir; ancak bunun dışında da evde yetiştirilebilen pek çok güzel orkide vardır. Her birinin ışık, sıcaklık ve sulama isteği farklıdır. Bu yazıda evde yetiştirilebilen popüler orkide çeşitlerini, özelliklerini ve bakım farklarını anlatıyoruz.
+Orkide çeşitleri, bitki dünyasının en zengin ve en büyüleyici gruplarından birini oluşturur. Orkide ailesi, dünyada on binlerce türü ve sayısız melezi olan en büyük bitki ailelerinden biridir. Tropik ormanların ağaç dallarından Anadolu'nun çayırlarına kadar çok farklı ortamlarda yaşarlar. Evlerimizde en sık gördüğümüz orkide, marketlerde ve çiçekçilerde satılan kelebek orkidedir; ancak bunun dışında da evde yetiştirilebilen pek çok güzel orkide vardır. Her birinin ışık, sıcaklık ve sulama isteği farklıdır.
 
 ## Orkideler nasıl yaşar?
 
@@ -1216,6 +1260,16 @@ Uzun, şerit gibi yaprakları ve dik çiçek dallarıyla bilinir. Kesme çiçek 
 [ürün:gartengold-orkide-topragi]
 
 ## Hangi orkide çeşidi size uygun?
+
+| Çeşit | Işık | Sıcaklık | Zorluk |
+| --- | --- | --- | --- |
+| Phalaenopsis | Orta, dolaylı | Ilık oda | Kolay |
+| Dendrobium | Bol, dolaylı | Kışın serin dinlenme isteyen türleri var | Orta |
+| Oncidium | Bol, dolaylı | Ilık | Orta |
+| Cattleya | Bol | Ilık, gece biraz serin | Orta |
+| Paphiopedilum | Az ile orta | Ilık ya da serin, türe göre | Orta |
+| Cymbidium | Bol | Sonbaharda serin geceler | Orta, balkon ister |
+| Vanda | Çok bol | Sıcak, yüksek nem | Zor |
 
 - **Yeni başlıyorsanız:** Phalaenopsis.
 - **Az ışıklı bir eviniz varsa:** Phalaenopsis ya da paphiopedilum.

@@ -9,9 +9,9 @@ seo_baslik: Yasemin Çoğaltma: Çelik mi, Daldırma mı?
 seo_aciklama: Yasemin çoğaltma için daldırma en güvenli, çelik en hızlı yoldur. Mayıs-haziranda daldırmayı, yaz sonunda yarı odun çeliğini nasıl yapacağınızı öğrenin.
 ozet: Balkon ya da bahçe yaseminizden yeni bitki elde etmek için çelik mi daldırma mı seçmeniz gerektiğini, hangi ayda hangisinin tuttuğunu, adım adım nasıl yapıldığını ve yeni fidanı saksıya nasıl alacağınızı anlattık.
 etiketler: yasemin çoğaltma, yasemin çeliği, daldırma, yasemin fidanı, çelik köklendirme, sarılıcı çiçek
-gorsel: bekliyor
+gorsel: yasemin-cogaltma-celik-mi
 gorsel_alt: Toprağa yatırılıp tel tutturulmuş yasemin dalı ve yanında perlit dolu küçük saksıda köklenen çelik
-urunler: cocopeat-ve-tarim-perliti-avantaj-paketi, yuvarlak-vakum-saksi-13-x-10-5-cm
+urunler: cocopeat-ve-tarim-perliti-avantaj-paketi, hg-vermikulit-superfine-50-lt, serinova-klasik-saksi
 kisaca: Yasemin çoğaltma için en güvenilir yol daldırmadır: sürgün ana bitkiye bağlıyken toprağa yatırılır ve kök salınca ayrılır. Çelik daha çok yeni bitki verir ama nemli, havadar ve ışıklı bir köklendirme ortamı ister. Bahar ve yaz başında daldırma, yaz sonunda yarı odun çeliği, kışın odun çeliği uygundur.
 @govde
 Komşunuzun duvarını saran yasemin her yaz balkonunuza kadar kokuyor. Bir dal kesip suya koydunuz; beş gün sonra yapraklar sarardı, dalın dibi yumuşadı. Şimdi aklınızda tek soru var: Yasemin çoğaltma işini çelikle mi, daldırmayla mı yapmalıyım? İkisi de olur, ama farklı zamanlarda ve farklı özenle. Aşağıda hangisinin ne zaman tuttuğunu ve nasıl yapılacağını anlattık.
@@ -90,9 +90,9 @@ Takvimden görüldüğü gibi mayıs ayı daldırma için en uygun penceredir. Y
 
 Kökleri tutan daldırma ya da çelik yeni bir saksıya alınır. İlk saksı küçük olmalı; çünkü büyük saksıdaki toprak yavaş kurur ve genç kökler çürüyebilir. 13 cm civarı, 900 cc hacimli bir saksı ilk dönem için yeterli olur.
 
-[ürün:yuvarlak-vakum-saksi-13-x-10-5-cm]
+[ürün:hg-vermikulit-superfine-50-lt]
 
-Ürün açıklamasında Yuvarlak Vakum Saksı'nın 13 × 10,5 cm ölçüsünde, ağız çapının 130 mm, derinliğinin 105 mm ve hacminin 900 cc olduğu belirtilir; hafif ve dayanıklı malzemeden üretilmiştir. Küçük saksı, kök gelişimini izlemek ve ilk haftalarda sulamayı kontrol etmek için uygundur. Saksı değiştirmenin genel adımları için [saksı değiştirme rehberine](/saksi-degistirme-rehberi) göz atın.
+Çelik ortamını nemli ama havalı tutmak için ince taneli vermikülit de kullanılabilir: HG Vermikülit Superfine, ürün açıklamasına göre suyu emip köklere yavaş yavaş verir, karışımı hafifletip havalandırır ve çelik köklendirmede kullanılır. Köklenen çeliği ilk saksısına alırken küçük bir kap seçin; küçük saksı kök gelişimini izlemeyi ve ilk haftalarda sulamayı kontrol etmeyi kolaylaştırır. Saksı değiştirmenin genel adımları için [saksı değiştirme rehberine](/saksi-degistirme-rehberi) göz atın.
 
 Yeni yaseminin ilk haftalarında şunlara dikkat edin: doğrudan öğle güneşinden koruyun, sulamayı toprağın üstü hafif kuruyunca yapın, gübreyi ilk bir iki ay vermeyin ve sarılıcı bir bitki olduğunu hatırlayıp küçük bir destek çubuğu ya da tel kafes ekleyin. İlk kışta soğuğa dayanıksız türleri içeride tutun; dışarıda yetişen türleri ise kalın bir malçla koruyun. Yasemin bakımının genel çerçevesi için [yasemin bakımı yazısı](/yasemin-bakimi) uygun bir devam noktasıdır.
 
@@ -126,7 +126,7 @@ seo_baslik: Antre ve Koridor Bitkileri: Pencere Yoksa Ne Olur?
 seo_aciklama: Antre ve koridor bitkileri için pencere yoksa ne yapılır? Işığı ölçmeyi, dayanıklı türleri, lamba süresini ve dönüşümlü yer değiştirmeyi öğrenin.
 ozet: Pencere olmayan antre ve koridorda hangi bitkinin dayanabileceğini, hangisinin yalnızca birkaç ay idare edeceğini, lambanın kaç saat yanması gerektiğini ve dönüşümlü yer değiştirme planının nasıl yapılacağını dürüstçe anlattık.
 etiketler: antre ve koridor bitkileri, penceresiz ortam bitkileri, loş ışık, zamioculcas, paşa kılıcı, bitki lambası
-gorsel: bekliyor
+gorsel: antre-ve-koridor-bitkileri
 gorsel_alt: Penceresiz bir koridorda konsolun üzerinde duran, tavandan gelen yumuşak ışık altındaki yılan bitkisi
 urunler: pasa-kilici-sansevieria-topragi
 kisaca: Pencere yoksa hiçbir bitki kalıcı olarak ışıksız yaşayamaz; antre ve koridor bitkileri için çözüm dayanıklı türler (zamioculcas, paşa kılıcı, aspidistra), düzenli bir bitki lambası ya da bitkiyi aylarca dönüşümlü pencereli odaya almaktır. Işık düzeyini elle gölge testiyle ölçmek ilk adımdır.
@@ -238,7 +238,7 @@ seo_baslik: Damla Sulama mı Elle Sulama mı? Küçük Bahçe Seçimi
 seo_aciklama: Damla sulama mı elle sulama mı? Küçük bahçede su verimini, hastalık riskini, emeği ve kurulum zahmetini karşılaştırın; hangisinin kime uyduğunu öğrenin.
 ozet: Küçük bir sebze bahçesi ya da balkon için damla sulama kurmaya değip değmediğini, elle sulamanın nerede yetersiz kaldığını, üniversite yayım kaynaklarının tasarruf rakamlarını ve ikisini birlikte kullanan pratik düzeni anlattık.
 etiketler: damla sulama mı elle sulama mı, damla sulama, elle sulama, bahçe sulaması, su tasarrufu, küçük bahçe
-gorsel: bekliyor
+gorsel: damla-sulama-mi-elle-sulama-mi
 gorsel_alt: Bir yanda bitki dibine yerleştirilmiş damla sulama borusu, öbür yanda hortumla elle sulanan sebze yatağı
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi
 kisaca: Küçük bahçede doğru yapılırsa elle sulama yeterli olabilir; damla sulama ise düzenli sıralı bitkide, çok saksıda ya da sık evden uzak kalanlarda zaman ve su kazandırır. Üniversite yayım kaynakları damlanın sprinklere göre yaklaşık yüzde 30-50 daha az su kullandığını söyler; asıl fark suyu yaprağa değil köke vermektir.
@@ -345,7 +345,7 @@ seo_baslik: Yaz Öncesi Bahçe Kontrol Listesi: 10 Madde
 seo_aciklama: Yaz öncesi bahçe kontrol listesi: malç, sulama hattı, gölgelik, destek, ot ve alet kontrolünü sıcaklar başlamadan yapın; atlanan her maddenin sonucunu görün.
 ozet: Temmuz sıcağında bahçe bir günde değişir; hazırlık mayıs sonunda yapılır. Malçtan sulama hattına, gölgelikten desteğe kadar on maddelik bir listeyi, her maddenin atlandığında ne yaşatacağıyla birlikte anlattık.
 etiketler: yaz öncesi bahçe kontrol listesi, yaz hazırlığı, malç, sulama, gölgeleme, bahçe bakımı
-gorsel: bekliyor
+gorsel: yaz-oncesi-bahce-kontrol
 gorsel_alt: Mayıs sonunda malçlanmış sebze yatakları, açılmış bir hortum ve üstüne gerili hafif gölge filesi
 urunler: golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, raco-iki-disli-bahce-el-capasi
 kisaca: Yaz öncesi bahçe kontrol listesinin ana maddeleri şunlardır: toprağı 5-8 cm malçla örtmek, sulama hattını ve hortumları sızıntıya karşı denemek, sabah derin sulamaya geçmek, gölgelik hazırlamak, bitkileri desteklemek, otları temizlemek ve saksıları günlük sulamaya hazırlamak. Bunlar sıcaklar başlamadan yapılırsa bahçe yaza stressiz girer.
@@ -411,7 +411,7 @@ Ot mücadelesinin ilaçsız yöntemleri için [yabani otla doğal mücadele yaz�
 
 Mayıs sonu aynı zamanda erken ürünlerin bittiği dönemdir. Boşalan yeri hemen yeni bir ürünle doldurmak otları engeller; hangi ürünün ekileceği için [ikinci ürün sebzeleri yazısı](/ikinci-urun-sebzeleri-hasat-bitti-bosalan-yere-ne-ekilir) bir takvim sunar. Marul ve ıspanak gibi yeşillikler sıcakta tohuma kalkar; Kansas Eyalet Üniversitesi bu nedenle sıcağa dayanıklı çeşitleri ve gölge ağını önerir.
 
-Yağmur suyu biriktirmek de yaz hazırlığının bir parçası olabilir; [yağmur suyu toplama yazısı](/yagmur-suyu-toplama) kireçsiz su kaynağı için fikir verir. Çim alanınız varsa biçme yüksekliğini yaz için biraz artırmak (yaklaşık 2,5-4 cm) çimin sıcağa daha iyi dayanmasına yardım eder.
+Yağmur suyu biriktirmek de yaz hazırlığının bir parçası olabilir; [yağmur suyu toplama yazısı](/yagmur-suyu-toplama) kireçsiz su kaynağı için fikir verir. Çim alanınız varsa yazın biçme yüksekliğini bir iki santim artırmak ve çimi daha uzun bırakmak, toprağı gölgelediği için çimin sıcağa daha iyi dayanmasına yardım eder.
 
 ## Hızlı bir hafta sonu planı
 
@@ -447,7 +447,7 @@ ozet: Nisanda tatlı çıkan marul mayısta acı geliyorsa nedeni çoğunlukla s
 etiketler: marul neden acı olur, acı marul, marul tohuma kalkma, marul sıcak, marul sulama, marul çeşitleri
 gorsel: bekliyor
 gorsel_alt: Yan yana duran tatlı kıvırcık marul ile sapa kalkmış uzun gövdeli acı marul
-urunler: yedikule-marul-fidesi-12-adet, altinvadi-arapsaci-marul-tohumu-kivircik
+urunler: dev-kivircik-marul-fidesi-12-adet, altinvadi-arapsaci-marul-tohumu-kivircik
 kisaca: Marul çoğunlukla sıcak, susuzluk ve bitkinin yaşlanıp sapa kalkması nedeniyle acılaşır. Serin mevsimde tatlı olan aynı çeşit, sıcak günlerde ve kuru toprakta acı yaprak üretir. Gölgeleme, düzenli sulama, genç yaprağı toplama ve sıcağa dayanıklı çeşit seçimi acılığı en aza indirir.
 @govde
 Nisanda yediğiniz marul tereyağı gibiydi; hasat ettiğiniz ilk baş, aynı sıradaki fidelerden. Mayıs sonunda aynı sıradan koparıp ağzınıza attığınızda dilinizde keskin bir acılık. Tohum aynı, toprak aynı, emek aynı. Marul neden acı olur sorusunun cevabı çoğu zaman tohumda değil, takvimde ve suda saklı. Aşağıda acılığın nedenlerini ve kurtarma yollarını anlatıyoruz.
@@ -502,9 +502,9 @@ Genç yaprağı alın | Dış yaprakları dıştan içe doğru, küçükken topl
 Seri ekim yapın | Her iki üç haftada bir yeni tohum ya da fide ekin; böylece hep genç bitkiniz olur.
 :::
 
-Fide kullanmak ya da tohumu kapalı yerde çimlendirmek sıcak dönemde işi kolaylaştırır. Yedikule marul fidesinin ürün sayfasında soğuğa dayanıklı olduğu, ideal koşulun gece 10, gündüz yaklaşık 20°C olduğu, birkaç gün üst üste 24°C'yi aşan sıcaklıkların çiçeğe kalkmaya yol açabileceği ve sıcak bölgelerde öğleden sonra hafif gölgenin iyi geldiği belirtilir.
+Fide kullanmak ya da tohumu kapalı yerde çimlendirmek sıcak dönemde işi kolaylaştırır. Dev Kıvırcık Marul Fidesi'nin ürün sayfasında da marulun sıcak ve uzun günlerde sapa kalktığı, dikimin sonbahar ve ilkbaharda yapıldığı ve sıcak bölgelerde öğleden sonra hafif gölgenin iyi geldiği belirtilir.
 
-[ürün:yedikule-marul-fidesi-12-adet]
+[ürün:dev-kivircik-marul-fidesi-12-adet]
 
 Marulun sıcakta ne zaman ekilebileceğini, ardışık ekimi ve fide kullanımını [marulda ardışık ekim yazısı](/marulda-ardisik-ekim-iki-haftada-bir-ekim-plani), [marul fidesi yetiştirme yazısı](/marul-fidesi-yetistirme) ve [marul tohumu bahar ekimi yazısı](/marul-tohumu-bahar-ekimi) ayrıntılı anlatıyor.
 

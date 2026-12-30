@@ -9,7 +9,7 @@ seo_baslik: Güneydoğu Anadolu Bahar Ekimi: Hangi Ay, Hangi Sebze?
 seo_aciklama: Güneydoğu Anadolu bahar ekimi serin sebzelerle şubat sonunda, sıcak severlerle toprak ısındıktan sonra başlar. Kısa serin dönem, don ve yaz sıcağı planı.
 ozet: Güneydoğu'da bahar çabuk gelir ve yaz sıcağı erken bastırır; serin mevsim sebzelerinin ekim penceresi kısadır. Ekimi şubat sonundan mayısa üç dalgaya bölen takvimi, toprak sıcaklığına göre fide dikimini, ani don ve yaz sıcağı önlemlerini anlattık.
 etiketler: güneydoğu anadolu, bahar ekimi, ekim takvimi, şanlıurfa, diyarbakır, gaziantep, fide dikimi
-gorsel: bekliyor
+gorsel: p35-guneydogu-anadolu
 gorsel_alt: Ilık bahar sabahında sulanan, sıralı sebze fideleri dikilmiş geniş bir ova bahçesi
 urunler: sahnali-aci-sivri-biber-ata-tohumu-50-adet, arzuman-bamya-tohumu-sultani, hg-premium-fide-topragi
 kisaca: Güneydoğu Anadolu bahar ekimi üç dalgada yürür. Şubat sonu ile mart başında ıspanak, marul, bezelye, soğan ve turp açıkta ekilir. Son don geçtikten sonra, mart ortası ile nisanda domates, biber ve patlıcan fideleri dikilir. Toprak iyice ısınınca bamya, karpuz, kavun ve fasulye gelir. Serin sebzelerin hasadı yaz sıcağından önce bitmelidir.
@@ -18,7 +18,7 @@ Güneydoğu Anadolu bahar ekimi, bölgenin iklimine uyan bir hızla yapılmalıd
 
 ## Güneydoğu Anadolu bahar ekimi neden farklı işler?
 
-Meteoroloji Genel Müdürlüğü'nün [Türkiye iklimi yayınında](https://mgm.gov.tr/FILES/iklim/yayinlar/turkiye_iklimi.pdf) Güneydoğu Anadolu karasal iklim alt tipi olarak ele alınır. Yayında ocak ortalaması 2,8 °C, temmuz ortalaması 23,9 °C ve yıllık yağış yaklaşık 560 mm olarak verilir. Bölgenin batısında karasallık Akdeniz ikliminin etkisiyle yumuşar, doğusunda kışın daha belirgin olur.
+Meteoroloji Genel Müdürlüğü'nün [Türkiye iklimi yayınında](https://mgm.gov.tr/FILES/iklim/yayinlar/turkiye_iklimi.pdf) Güneydoğu Anadolu karasal iklim alt tipi olarak ele alınır. Kışlar soğuk ve yağışlı, yazlar ise çok sıcak ve kurak geçer; Diyarbakır ve Şanlıurfa gibi ovalarda temmuz ortalaması 30 °C'yi aşar. Bölgenin batısında karasallık Akdeniz ikliminin etkisiyle yumuşar, doğusunda kışın daha belirgin olur.
 
 Bu tablo bahçeci için iki şey anlatır. Birincisi, kış soğuktur ve don şubat sonuna kadar sürebilir. İkincisi, kış bittikten sonra ısınma hızlıdır; mart ile mayıs arasında sıcaklık hızla yükselir. Aynı mevsimde bir yanda don, bir yanda erken sıcak yaşanır. Bu yüzden takvimi sabit bir tarihe değil, toprak sıcaklığına bağlamak güvenlidir; yöntemi [toprak sıcaklığı ve ekim](/toprak-sicakligi-ve-ekim) yazımızda anlattık.
 

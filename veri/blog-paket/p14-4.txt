@@ -11,10 +11,10 @@ ozet: Elma, kiraz, şeftali gibi meyve ağaçlarının ilkbaharda düzgün çiç
 etiketler: soğuklama, meyve ağaçları, dormansi, çeşit seçimi, ılıman iklim
 gorsel: p14-soguklama
 gorsel_alt: Karla kaplı bir meyve bahçesinde sıra halinde duran yapraksız ağaçlar
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Soğuklama ihtiyacı, pek çok meyve ağacının kış uykusundan düzgün şekilde çıkıp ilkbaharda sağlıklı çiçek ve yaprak verebilmesi için kışın belirli bir süre serin sıcaklıklarda kalması gereğidir. Bu ihtiyaç karşılanmazsa çiçeklenme düzensizleşir, yapraklanma gecikir ve verim düşer. Ilık bölgelerde düşük soğuklama ihtiyaçlı çeşitler seçilmelidir.
 @govde
-Soğuklama ihtiyacı, meyve ağacı yetiştiriciliğinin en önemli ama en az bilinen kavramlarından biridir. Kış ortasında, ılık ve güneşli bir günde bahçedeki meyve ağaçlarına bakıp "Hava bu kadar güzelken neden uyanmıyorlar?" diye düşünebilirsiniz. Ya da ılık bir kıyı kasabasına diktiğiniz kiraz ağacının neden bir türlü düzgün çiçek açmadığını merak edebilirsiniz. Her iki sorunun cevabı da aynı kavramda gizlidir. Bu yazıda meyve ağaçlarının neden kışın soğuğa ihtiyaç duyduğunu, bu ihtiyaç karşılanmadığında neler olduğunu ve bahçeniz için doğru çeşidi nasıl seçeceğinizi anlatıyoruz.
+Soğuklama ihtiyacı, meyve ağacı yetiştiriciliğinin en önemli ama en az bilinen kavramlarından biridir. Kış ortasında, ılık ve güneşli bir günde bahçedeki meyve ağaçlarına bakıp "Hava bu kadar güzelken neden uyanmıyorlar?" diye düşünebilirsiniz. Ya da ılık bir kıyı kasabasına diktiğiniz kiraz ağacının neden bir türlü düzgün çiçek açmadığını merak edebilirsiniz. Her iki sorunun cevabı da aynı kavramda gizlidir.
 
 ## Kış uykusu ve soğuk
 
@@ -53,6 +53,16 @@ Son yıllarda kışların ılık geçtiği dönemlerde, özellikle kıyı bölge
 
 ## Bahçeniz için doğru çeşidi seçmek
 
+Türlerin soğuklama ihtiyacı çeşide göre çok değişir. Aşağıdaki tablo yalnız genel bir sıralama verir; çeşidin kendi değeri için fidanlığa ya da çeşit kataloğuna bakın.
+
+| Tür grubu | Genel soğuklama ihtiyacı | Ilık kıyı bölgeleri için not |
+| --- | --- | --- |
+| Elma, kiraz, vişne | Yüksek | Düşük ihtiyaçlı çeşit seçilmezse çiçeklenme bozulur |
+| Armut, erik, kayısı | Orta ile yüksek | Çeşit seçimi belirleyicidir |
+| Şeftali, nektarin | Çeşide göre düşükten yükseğe | Düşük ihtiyaçlı çeşitler yaygındır |
+| İncir, nar, zeytin | Düşük | Ilık kışlara iyi uyar |
+| Turunçgiller | Soğuklama gerekmez | Asıl risk dondur |
+
 Bir meyve fidanı almadan önce, o çeşidin soğuklama ihtiyacının bölgenizin kış koşullarına uygun olup olmadığını öğrenmek çok önemlidir.
 
 - **Soğuk iç bölgeler:** Uzun ve soğuk kışların yaşandığı yerlerde çok soğuk isteyen çeşitler sorunsuz yetişir. Ancak bu bölgelerde erken çiçek açan ve az soğukla yetinen çeşitler, ılık bir kış ortası döneminde erken uyanıp sonraki donlarda zarar görebilir.
@@ -69,7 +79,7 @@ Soğuklama ihtiyacı çeşidin genetik bir özelliğidir ve bahçede değiştiri
 - **Kış budaması:** Kış budamasını ağaç tam dinlenmedeyken yapmak, ağacın ilkbahar uyanışını olumsuz etkilemez. Ayrıntılar [kış budaması](/kis-budamasi) yazımızda.
 - **Dengeli besleme:** Sonbaharın sonlarına kadar süren aşırı azotlu gübreleme, ağacın kış uykusuna düzgün girmesini zorlaştırabilir. Besleme ilkbaharda yapılmalıdır.
 
-[ürün:hasturk-kati-solucan-gubresi,budama-makasi]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Saksıdaki meyve ağaçları
 
@@ -113,7 +123,7 @@ gorsel_alt: Sonbaharda yaprakları sararmış geniş taçlı bir ceviz ağacı
 urunler: budama-makasi, hasturk-kati-solucan-gubresi
 kisaca: Ceviz budama, diğer meyve ağaçlarına göre çok daha hafif tutulur. Ceviz, kış sonunda ve ilkbahar başında budandığında kesik yerlerden yoğun özsu akar; bu yüzden budama genellikle yaz sonunda ya da hasattan sonra yapılır. Genç ağaçta sağlam bir iskelet kurulur, yetişkin ağaçta yalnız kuru, kırık ve iç içe geçmiş dallar alınır.
 @govde
-Ceviz budama, meyve ağacı sahiplerinin en çok tereddüt ettiği konulardan biridir. Ceviz, uzun ömürlü, büyük ve görkemli bir ağaçtır; bir ceviz ağacı doğru koşullarda yüz yılı aşkın bir süre yaşayabilir. Elma ya da şeftali gibi her yıl düzenli budama isteyen ağaçların aksine ceviz, doğal olarak dengeli bir taç oluşturur ve az budamayla verimli kalır. Ancak yanlış zamanda ya da yanlış şekilde yapılan budama, cevize ciddi zarar verebilir. Bu yazıda ceviz ağacının ne zaman ve nasıl budanacağını, genç ve yaşlı ağaçlarda dikkat edilmesi gerekenleri anlatıyoruz. Ceviz yetiştiriciliğinin genel bilgileri için [ceviz yetiştirme](/ceviz-yetistirme) yazımıza göz atabilirsiniz.
+Ceviz budama, meyve ağacı sahiplerinin en çok tereddüt ettiği konulardan biridir. Ceviz, uzun ömürlü, büyük ve görkemli bir ağaçtır; bir ceviz ağacı doğru koşullarda yüz yılı aşkın bir süre yaşayabilir. Elma ya da şeftali gibi her yıl düzenli budama isteyen ağaçların aksine ceviz, doğal olarak dengeli bir taç oluşturur ve az budamayla verimli kalır. Ancak yanlış zamanda ya da yanlış şekilde yapılan budama, cevize ciddi zarar verebilir. Ceviz yetiştiriciliğinin genel bilgileri için [ceviz yetiştirme](/ceviz-yetistirme) yazımıza göz atabilirsiniz.
 
 ## Ceviz neden az budanır?
 
@@ -122,6 +132,12 @@ Ceviz budama, meyve ağacı sahiplerinin en çok tereddüt ettiği konulardan bi
 - **Yara kapatma:** Cevizde büyük kesikler yavaş kapanır ve bu kesiklerden çürüklük gelişebilir.
 
 ## Ceviz budama ne zaman yapılır?
+
+| Dönem | Budama için uygunluk | Neden? |
+| --- | --- | --- |
+| Kış sonu ve ilkbahar başı | Uygun değil | Kesiklerden yoğun özsu akar |
+| Yaz sonu, hasat öncesi ya da sonrası | En uygun | Özsu akıntısı en azdır, kesik hızlı kapanır |
+| Sonbahar sonu ve kış | Yalnız kırık ve kuru dallar | Büyük kesikler ilkbahara kadar kapanmaz |
 
 Ceviz, ilkbahara yaklaşırken ve ilkbahar başında budandığında kesik yerlerden yoğun miktarda özsu akar. Bu özsu kaybı, ağacı zayıflatır ve kesik yerlerin geç kapanmasına yol açabilir. Bu yüzden:
 
@@ -213,10 +229,10 @@ ozet: Kış aylarında budanan dallar çöpe gitmek zorunda değil. Yapraksız d
 etiketler: odun çeliği, çelik ile çoğaltma, fidan üretimi, kış budaması, bitki çoğaltma
 gorsel: p14-odun-celigi
 gorsel_alt: Toprağa yerleştirilmiş söğüt çelikleri ve dal demetleri
-urunler: budama-makasi, hg-premium-fide-topragi, tarim-perliti
+urunler: hg-premium-fide-topragi, tarim-perliti
 kisaca: Odun çeliği, bitki kış dinlenmesindeyken, yapraksız ve olgunlaşmış bir yaşlı dallardan alınan çeliklerdir. Kalem kalınlığında, bir karış uzunluğunda kesilen çelikler toprağa ya da bir köklendirme ortamına dikilir ve ilkbahara kadar kök oluşturur. İncir, nar, asma, söğüt, frenk üzümü ve pek çok süs çalısı bu yöntemle kolayca çoğaltılır.
 @govde
-Odun çeliği ile çoğaltma, bahçecilikteki en kolay ve en ekonomik çoğaltma yöntemlerinden biridir. Kış aylarında budama yaparken kestiğiniz dalların pek çoğu, aslında yeni bir bitkiye dönüşmeyi bekleyen birer fidandır. Yapraksız ve dinlenmedeki dallardan alınan bu çelikler, özel bir ekipman ya da sera gerektirmeden toprakta kök salabilir. Bir incir ağacından, bir nar fidanından ya da sevdiğiniz bir asmadan, hiçbir masraf yapmadan yeni bitkiler elde edebilirsiniz. Bu yazıda odun çeliğinin ne olduğunu, hangi bitkilerde kullanıldığını ve adım adım nasıl yapıldığını anlatıyoruz.
+Odun çeliği ile çoğaltma, bahçecilikteki en kolay ve en ekonomik çoğaltma yöntemlerinden biridir. Kış aylarında budama yaparken kestiğiniz dalların pek çoğu, aslında yeni bir bitkiye dönüşmeyi bekleyen birer fidandır. Yapraksız ve dinlenmedeki dallardan alınan bu çelikler, özel bir ekipman ya da sera gerektirmeden toprakta kök salabilir. Bir incir ağacından, bir nar fidanından ya da sevdiğiniz bir asmadan, hiçbir masraf yapmadan yeni bitkiler elde edebilirsiniz.
 
 ## Odun çeliği nedir?
 
@@ -229,6 +245,13 @@ Odun çeliği ile çoğaltma, bahçecilikteki en kolay ve en ekonomik çoğaltma
 Odun çeliklerinin en büyük avantajı, yaprak taşımadıkları için su kaybetmemeleri ve bu yüzden sisleme, nem çadırı gibi özel düzeneklere ihtiyaç duymamalarıdır. Salon ve bahçe bitkilerinin diğer çoğaltma yöntemleri için [salon bitkisi çoğaltma](/salon-bitkisi-cogaltma) yazımıza göz atabilirsiniz.
 
 ## Hangi bitkiler odun çeliğiyle çoğaltılır?
+
+| Bitki | Köklenme kolaylığı | Not |
+| --- | --- | --- |
+| İncir, nar, söğüt | Çok kolay | Doğrudan toprağa dikilebilir |
+| Asma, frenk üzümü | Kolay | Çelikte üç dört göz bırakılır |
+| Kartopu, forsythia, gül çeşitleri | Orta | Korunaklı bir köşede ya da kasada tutulur |
+| Elma, armut, kiraz | Zor | Genellikle aşıyla çoğaltılır |
 
 Odun çeliğiyle kolayca köklenen pek çok bitki vardır:
 
@@ -261,8 +284,6 @@ Donlu günlerde çelik almaktan kaçının; donmuş dallar zarar görebilir.
 4. Her çelikte en az üç dört göz bulunmalıdır.
 
 Temiz ve keskin bir makas kullanmak, kesik yüzeylerin ezilmesini önler.
-
-[ürün:budama-makasi]
 
 ### 3. Köklendirme hormonu
 
@@ -341,10 +362,10 @@ ozet: Bonsai meraklılarının en çok konuştuğu saksı malzemelerinden biri o
 etiketler: akadama, bonsai toprağı, bonsai, saksı karışımı, kil granülü
 gorsel: p14-akadama
 gorsel_alt: Bonsai için hazırlanmış granül yapılı mineral toprak karışımı
-urunler: hg-bonsai-saksi-topragi, hg-kil-bilyesi, tarim-perliti
+urunler: hg-bonsai-saksi-topragi, hg-kil-bilyesi, tarim-perliti, hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm
 kisaca: Akadama, Japonya'da çıkarılan, volkanik kökenli kilin kurutulup elenmesiyle elde edilen granül bir bonsai toprağıdır. Su ve besin tutarken taneler arasındaki boşluklar sayesinde köklerin hava almasını sağlar. Islandığında koyulaşan rengi sulama zamanını gösterir. Zamanla ufalandığı için birkaç yılda bir saksı değişimiyle yenilenir.
 @govde
-Akadama, bonsai dünyasında neredeyse bir efsane gibi anılan bir saksı malzemesidir. Bonsai ile ilgilenmeye başlayan herkes, kısa sürede bu Japonca kelimeyle karşılaşır. Kelimenin anlamı "kırmızı top" ya da "kırmızı tane"dir ve malzemenin kızıl kahverengi renginden gelir. Japonya'da yüzyıllardır bonsai yetiştiriciliğinde kullanılan bu granül toprak, bugün dünyanın dört bir yanındaki bonsai meraklılarının da tercihidir. Bu yazıda bu malzemenin ne olduğunu, bonsai için neden bu kadar değerli olduğunu, nasıl kullanıldığını ve alternatiflerini anlatıyoruz.
+Akadama, bonsai dünyasında neredeyse bir efsane gibi anılan bir saksı malzemesidir. Bonsai ile ilgilenmeye başlayan herkes, kısa sürede bu Japonca kelimeyle karşılaşır. Kelimenin anlamı "kırmızı top" ya da "kırmızı tane"dir ve malzemenin kızıl kahverengi renginden gelir. Japonya'da yüzyıllardır bonsai yetiştiriciliğinde kullanılan bu granül toprak, bugün dünyanın dört bir yanındaki bonsai meraklılarının da tercihidir.
 
 ## Akadama nedir?
 
@@ -419,7 +440,7 @@ Akadama bulamıyorsanız ya da daha ekonomik bir seçenek arıyorsanız, benzer 
 
 Bu malzemelerin uygun oranlarda karıştırılması, akadamaya yakın bir denge sağlayabilir. Kendi karışımınızı hazırlamanın ilkeleri için [kendi toprak karışımını oluşturma](/kendi-toprak-karisimini-olusturma) yazımıza göz atabilirsiniz.
 
-[ürün:hg-kil-bilyesi,tarim-perliti]
+[ürün:hg-kil-bilyesi,tarim-perliti,hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm]
 
 ## Akadama ile saksı değişimi
 
@@ -474,10 +495,10 @@ ozet: Dünyada fındığın büyük kısmı Karadeniz kıyılarımızda yetişir
 etiketler: fındık, Karadeniz, meyve bahçesi, fındık ocağı, kabuklu meyveler
 gorsel: p14-findik
 gorsel_alt: Yeşil yaprakları arasında dalında olgunlaşan fındıklar
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Fındık yetiştirme için ılıman, nemli iklim ve derin, iyi süzülen, hafif asidik topraklar idealdir. Fındık kış ortasında çiçek açar ve rüzgârla tozlanır; çoğu çeşit kendine verimsiz olduğu için bahçede birden fazla çeşit bulunmalıdır. Ocak sisteminde her ocakta birkaç gövde bırakılır, dip sürgünleri düzenli temizlenir.
 @govde
-Fındık yetiştirme, ülkemiz için özel bir anlam taşır. Dünyada üretilen fındığın büyük bölümü Karadeniz'in yeşil yamaçlarında yetişir ve fındık, bölgede yüzyıllardır pek çok ailenin geçim kaynağıdır. Ancak fındık yalnız Karadeniz'e özgü değildir; uygun iklim ve toprak koşullarında Marmara'da, İç Anadolu'nun bazı korunaklı bölgelerinde ve ev bahçelerinde de yetiştirilebilir. Kış ortasında açan ilginç çiçekleri, ocak halinde büyüyen yapısı ve sonbaharda verdiği lezzetli meyveleriyle fındık, bahçeye kazandırılacak keyifli bir bitkidir. Bu yazıda fındık yetiştirmenin temel adımlarını anlatıyoruz.
+Fındık yetiştirme, ülkemiz için özel bir anlam taşır. Dünyada üretilen fındığın büyük bölümü Karadeniz'in yeşil yamaçlarında yetişir ve fındık, bölgede yüzyıllardır pek çok ailenin geçim kaynağıdır. Ancak fındık yalnız Karadeniz'e özgü değildir; uygun iklim ve toprak koşullarında Marmara'da, İç Anadolu'nun bazı korunaklı bölgelerinde ve ev bahçelerinde de yetiştirilebilir. Kış ortasında açan ilginç çiçekleri, ocak halinde büyüyen yapısı ve sonbaharda verdiği lezzetli meyveleriyle fındık, bahçeye kazandırılacak keyifli bir bitkidir.
 
 ## İklim ve toprak
 
@@ -531,8 +552,6 @@ Fındık, her yıl dipten çok sayıda sürgün verir. Bu sürgünler temizlenme
 - Verimi düşmüş yaşlı gövdeler, yerine yetiştirilen genç gövdelerle birkaç yıl içinde kademeli olarak yenilenir.
 - Budama, kış ortasında yapılabilir; ancak çiçeklerin açık olduğu dönemde erkek püsküllerin çoğunu kesmemeye dikkat edin.
 
-[ürün:budama-makasi]
-
 ### Sulama
 
 Fındık, yaz aylarında, özellikle meyvenin dolduğu dönemde yeterli suya ihtiyaç duyar. Kurak bölgelerde ve kurak geçen yazlarda düzenli sulama, iç doluluğunu ve verimi artırır.
@@ -545,7 +564,7 @@ Fındık bahçelerinde toprak analizine dayalı bir besleme programı en doğrus
 
 ## Hastalık ve zararlılar
 
-Fındıkta fındık kurdu, fındık kozalak akarı ve bazı yaprak ve dal hastalıkları görülebilir. Belirtiler ve korunma yolları için [fındık hastalıkları](/findik-hastaliklari) yazımıza göz atabilirsiniz. İlaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+Fındıkta fındık kurdu, fındık kozalak akarı ve bazı yaprak ve dal hastalıkları görülebilir. Belirtiler ve korunma yolları için [fındık hastalıkları](/findik-hastaliklari) yazımıza göz atabilirsiniz. İlaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Fındıktan fidan elde etmek
 
@@ -599,7 +618,7 @@ gorsel_alt: İnce yeşil gövdeleri üzerinde küçük beyaz çiçekler açmış
 urunler: kaktus-ve-sukulent-topragi, gartengold-orkide-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Rhipsalis bakımı, bitkinin doğada ağaçların üzerinde yaşayan bir orman kaktüsü olduğunu bilmekle başlar. Parlak ama dolaylı ışık, gevşek ve hızlı süzülen bir toprak, üst toprak kuruyunca yapılan sulama ve orta nem ister. Çöl kaktüslerinden daha fazla su ister, ama ıslak toprağa dayanamaz. Gövde parçalarıyla kolayca çoğaltılır.
 @govde
-Rhipsalis bakımı, kaktüs denince akla gelen dikenli çöl bitkilerinin bakımından oldukça farklıdır. Rhipsalis, ince, uzun ve çoğu zaman dikensiz gövdeleri aşağı doğru sarkan, yeşil bir şelaleyi andıran bir kaktüs cinsidir. Halk arasında orman kaktüsü ya da ökse otu kaktüsü olarak da bilinir. Askılı saksılarda, yüksek raflarda ya da makrome askılarda çok güzel görünür. Bakımı kolaydır, ancak çöl kaktüsü gibi bakılırsa sorun çıkarabilir. Bu yazıda rhipsalis'in doğal yaşam alanını, ışık, su ve toprak isteğini, çoğaltılmasını ve sık görülen sorunları anlatıyoruz.
+Rhipsalis bakımı, kaktüs denince akla gelen dikenli çöl bitkilerinin bakımından oldukça farklıdır. Rhipsalis, ince, uzun ve çoğu zaman dikensiz gövdeleri aşağı doğru sarkan, yeşil bir şelaleyi andıran bir kaktüs cinsidir. Halk arasında orman kaktüsü ya da ökse otu kaktüsü olarak da bilinir. Askılı saksılarda, yüksek raflarda ya da makrome askılarda çok güzel görünür. Bakımı kolaydır, ancak çöl kaktüsü gibi bakılırsa sorun çıkarabilir.
 
 ## Rhipsalis nasıl bir bitkidir?
 
@@ -628,6 +647,12 @@ Rhipsalis, gevşek, havadar ve çok hızlı süzülen bir ortam ister. Kökleri 
 [ürün:kaktus-ve-sukulent-topragi,gartengold-orkide-topragi]
 
 ## Sulama
+
+| Mevsim | Sulama sıklığı | Kontrol |
+| --- | --- | --- |
+| İlkbahar ve yaz | Üst iki üç santim kuruyunca | Saksı hafifleyince su verin |
+| Sonbahar | Aralık açılır | Toprağın yarısı kurumuş olmalı |
+| Kış | Seyrek | Çiçek tomurcuğu varsa toprağı tamamen kurutmayın |
 
 Rhipsalis, çöl kaktüslerinden daha fazla su ister; ancak ıslak toprağa dayanamaz.
 
@@ -724,7 +749,7 @@ gorsel_alt: Pencere kenarındaki saksıda yaprakları ışığa doğru yönelmi�
 urunler: hg-premium-fide-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Bitki neden eğilir sorusunun en sık cevabı ışığa yönelmedir: bitkiler tek yönden gelen ışığa doğru büyür. Yetersiz ışıkta boylanan zayıf gövdeler, susuzluk, kök çürümesi, ağır çiçekler ve dengesiz saksılar da eğilmeye yol açar. Saksıyı düzenli döndürmek, ışığı artırmak ve doğru sulamak çoğu sorunu çözer.
 @govde
-Bitki neden eğilir sorusu, salon bitkisi ve fide yetiştiren hemen herkesin bir gün sorduğu bir sorudur. Pencere önündeki bitkinizin bütün yapraklarıyla cama doğru döndüğünü, fidelerinizin yana yattığını ya da bir zamanlar dimdik duran bitkinizin sarkmaya başladığını görebilirsiniz. Bu eğilmenin bazen tamamen doğal ve zararsız bir nedeni vardır, bazen de bitkinin bir sorunu olduğunun habercisidir. Bu yazıda bitkilerin eğilmesinin başlıca nedenlerini ve her biri için çözüm yollarını anlatıyoruz.
+Bitki neden eğilir sorusu, salon bitkisi ve fide yetiştiren hemen herkesin bir gün sorduğu bir sorudur. Pencere önündeki bitkinizin bütün yapraklarıyla cama doğru döndüğünü, fidelerinizin yana yattığını ya da bir zamanlar dimdik duran bitkinizin sarkmaya başladığını görebilirsiniz. Bu eğilmenin bazen tamamen doğal ve zararsız bir nedeni vardır, bazen de bitkinin bir sorunu olduğunun habercisidir.
 
 ## 1. Işığa yönelme
 
@@ -807,6 +832,15 @@ Bahçedeki genç ağaçlar ve çalılar da eğilebilir. Sürekli tek yönden ese
 
 ## Bitki neden eğilir: hızlı teşhis
 
+| Belirti | Olası neden | Çözüm |
+| --- | --- | --- |
+| Bütün bitki pencereye doğru yatık | Işığa yönelme | Saksıyı haftada bir çeyrek tur döndürün |
+| Uzun, ince, soluk gövdeler | Yetersiz ışık | Daha aydınlık yere alın, gerekirse ek ışık |
+| Yapraklar sarkık, toprak kupkuru | Susuzluk | Derin sulayın, saksıyı suya oturtun |
+| Gövde dibi yumuşak, toprak ıslak | Kök çürümesi | Sulamayı kesin, kökleri kontrol edin |
+| Fide dipten incelip devrildi | Fide devrilmesi | Sulamayı azaltın, havalandırın, temiz toprak kullanın |
+| Ağır çiçekli dal yere yattı | Taşıma sorunu | Destek çubuğu ve gevşek bağ |
+
 - **Bitki pencereye doğru dönmüşse:** Işığa yönelme; saksıyı döndürün.
 - **Gövdeler ince, uzun ve soluksa:** Yetersiz ışık; daha aydınlık bir yer bulun.
 - **Toprak kuru ve yapraklar sarkıksa:** Susuzluk; sulayın.
@@ -846,7 +880,7 @@ gorsel_alt: Kâğıt rulolardan yapılmış küçük saksılarda yetişen genç 
 urunler: hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Gazete kağıdından saksı, şerit halinde kesilen gazetenin bir şişe ya da kavanoz etrafına sarılıp tabanının katlanmasıyla kolayca yapılır. Fide toprağıyla doldurulan bu saksılar, fide büyüdüğünde saksıyla birlikte toprağa dikilir; böylece kökler zarar görmez. Parlak ve renkli dergi kâğıtları yerine düz gazete kâğıdı kullanılmalıdır.
 @govde
-Gazete kağıdından saksı yapmak, fide yetiştirmeye başlayanların çok sevdiği, ekonomik ve çevre dostu bir yöntemdir. Kış sonu, domates, biber ve patlıcan gibi yazlık sebzelerin fidelerinin hazırlandığı dönemdir. Bu iş için onlarca fide saksısına ihtiyaç duyabilirsiniz. Plastik viyoller ve saksılar yerine, evde biriken eski gazetelerden birkaç dakikada fide saksıları yapabilirsiniz. Bu saksıların en büyük avantajı, fide büyüdüğünde saksıyla birlikte toprağa dikilebilmesi ve köklerin hiç zarar görmemesidir. Bu yazıda kâğıttan fide saksısının nasıl yapıldığını, nasıl kullanılacağını ve dikkat edilecek noktaları anlatıyoruz.
+Gazete kağıdından saksı yapmak, fide yetiştirmeye başlayanların çok sevdiği, ekonomik ve çevre dostu bir yöntemdir. Kış sonu, domates, biber ve patlıcan gibi yazlık sebzelerin fidelerinin hazırlandığı dönemdir. Bu iş için onlarca fide saksısına ihtiyaç duyabilirsiniz. Plastik viyoller ve saksılar yerine, evde biriken eski gazetelerden birkaç dakikada fide saksıları yapabilirsiniz. Bu saksıların en büyük avantajı, fide büyüdüğünde saksıyla birlikte toprağa dikilebilmesi ve köklerin hiç zarar görmemesidir.
 
 ## Neden gazete kağıdından saksı?
 
@@ -880,11 +914,11 @@ Gazete kağıdından saksı yapmak, fide yetiştirmeye başlayanların çok sevd
 
 Yapıştırıcı ya da bant kullanmanıza gerek yoktur. Toprakla doldurulduğunda saksı şeklini korur.
 
-## Katlama yöntemi
+### Katlama yöntemi
 
 Gazeteyi origami gibi katlayarak da kutu biçimli saksılar yapabilirsiniz. Bu yöntem biraz daha fazla pratik gerektirir, ancak daha sağlam ve kare tabanlı saksılar elde edilir. Kare saksılar, bir tepside daha az boşluk bırakarak yan yana dizilebilir.
 
-## Rulo karton alternatifi
+### Rulo karton alternatifi
 
 Tuvalet kâğıdı ve kâğıt havlu rulolarının karton kısımları da benzer şekilde fide saksısı olarak kullanılabilir. Ruloyu ikiye kesip bir ucunu dört yerden kesip içe katlayarak taban oluşturabilirsiniz. Bu karton rulolar gazeteye göre biraz daha sağlamdır.
 
@@ -968,7 +1002,7 @@ gorsel_alt: Çayırlık bir alanda büyüyen genç kavak fidanları
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Fidan gübreleme, dikim yılında çok ölçülü yapılmalıdır. Dikim çukuruna güçlü kimyasal gübre ya da taze hayvan gübresi konulmaz; bunun yerine olgun organik madde toprakla karıştırılır. İlk besleme, fidan ilkbaharda sürmeye başladıktan sonra yapılır. Gübre gövdenin dibine değil, kök bölgesine yayılarak verilir.
 @govde
-Fidan gübreleme, yeni bir meyve bahçesi kuran ya da bahçesine birkaç fidan diken herkesin merak ettiği bir konudur. Pek çok kişi, fidanın hızla büyümesi ve erken meyveye yatması için dikim çukuruna bol miktarda gübre koyar. Ancak bu iyi niyetli uygulama, çoğu zaman fidanın köklerinin yanmasına ve kurumasına yol açar. Yeni dikilen bir fidanın asıl ihtiyacı yoğun besin değil, köklerinin toprağa yerleşmesi için uygun bir ortam ve düzenli sudur. Bu yazıda fidanları dikim sırasında ve ilk yıllarda doğru şekilde beslemenin yollarını anlatıyoruz.
+Fidan gübreleme, yeni bir meyve bahçesi kuran ya da bahçesine birkaç fidan diken herkesin merak ettiği bir konudur. Pek çok kişi, fidanın hızla büyümesi ve erken meyveye yatması için dikim çukuruna bol miktarda gübre koyar. Ancak bu iyi niyetli uygulama, çoğu zaman fidanın köklerinin yanmasına ve kurumasına yol açar. Yeni dikilen bir fidanın asıl ihtiyacı yoğun besin değil, köklerinin toprağa yerleşmesi için uygun bir ortam ve düzenli sudur.
 
 ## Yeni dikilen fidanın ihtiyacı nedir?
 
@@ -1014,6 +1048,13 @@ Gübreyi gövdenin dibine yığmak, sık yapılan bir hatadır. Gövdeye temas e
 - Gübrelemeden sonra mutlaka sulayın; su, besinlerin köklere ulaşmasını sağlar ve gübre yakması riskini azaltır.
 
 ## İkinci ve üçüncü yıl
+
+| Dönem | Ne verilir? | Nereye? |
+| --- | --- | --- |
+| Dikimde | Olgun kompost ya da solucan gübresi, toprakla karışık | Dikim çukuru toprağına |
+| İlk yıl, sürgünler çıkınca | Az miktarda dengeli gübre | Gövdeden bir karış uzağa, halka şeklinde |
+| İkinci ve üçüncü yıl, ilkbahar | Biraz artırılmış dengeli besleme | Taç izdüşümüne kadar genişleyen halka |
+| Yaz sonu ve sonbahar | Azot verilmez | — |
 
 Fidan yerleştikten sonra besin ihtiyacı yavaş yavaş artar.
 
@@ -1085,7 +1126,7 @@ gorsel_alt: Bahçede gür büyümüş, iri ve delikli yapraklı deve tabanı bit
 urunler: florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, hasturk-sivi-solucan-gubresi, hg-monstera-deve-tabani-topragi
 kisaca: Monstera gübreleme, bitkinin aktif büyüdüğü ilkbahar ve yaz aylarında yapılır; kışın ara verilir ya da çok azaltılır. Yeşil yapraklı bitkiler için hazırlanmış dengeli bir sıvı besin, etiketteki talimatlara göre sulama suyuyla verilir. Yeni saksılanmış bitkiler birkaç hafta gübrelenmez. Fazla gübre yaprak uçlarında yanmaya yol açar.
 @govde
-Monstera gübreleme, deve tabanını büyük, sağlıklı ve gösterişli yapraklarla büyütmek isteyenlerin dikkat etmesi gereken bir bakım adımıdır. Monstera, doğada tropik ormanların zengin topraklarında hızla büyüyen bir bitkidir. Saksıda ise besinler zamanla tükenir ve bitkinin düzenli olarak desteklenmesi gerekir. Ancak salon bitkilerinde en sık yapılan hatalardan biri de aşırı gübrelemedir. Az gübre bitkiyi zayıf bırakırken, fazlası köklerine zarar verir. Bu yazıda monstera'nın ne zaman, ne sıklıkla ve nasıl besleneceğini, aşırı gübrenin belirtilerini ve sık yapılan hataları anlatıyoruz. Monstera'nın genel bakımı için [monstera deve tabanı bakımı](/monstera-deve-tabani-bakimi) yazımıza göz atabilirsiniz.
+Monstera gübreleme, deve tabanını büyük, sağlıklı ve gösterişli yapraklarla büyütmek isteyenlerin dikkat etmesi gereken bir bakım adımıdır. Monstera, doğada tropik ormanların zengin topraklarında hızla büyüyen bir bitkidir. Saksıda ise besinler zamanla tükenir ve bitkinin düzenli olarak desteklenmesi gerekir. Ancak salon bitkilerinde en sık yapılan hatalardan biri de aşırı gübrelemedir. Az gübre bitkiyi zayıf bırakırken, fazlası köklerine zarar verir. Monstera'nın genel bakımı için [monstera deve tabanı bakımı](/monstera-deve-tabani-bakimi) yazımıza göz atabilirsiniz.
 
 ## Monstera neden beslenmeli?
 
@@ -1098,6 +1139,13 @@ Saksı toprağındaki besinler, bitki tarafından kullanıldıkça ve sulama suy
 besin eksikliğine işaret edebilir. Ancak bu belirtiler ışık eksikliği, sulama hataları ve kök sorunlarıyla da ortaya çıkabilir; gübre vermeden önce bu etkenleri de gözden geçirin.
 
 ## Monstera gübreleme ne zaman yapılır?
+
+| Dönem | Besleme | Not |
+| --- | --- | --- |
+| İlkbahar ve yaz | Etiketteki aralıkla düzenli | Yeni yaprak çıkıyorsa bitki aktiftir |
+| Sonbahar | Aralık açılır | Işık azaldıkça büyüme yavaşlar |
+| Kış | Ara verilir ya da çok seyrek | Sıcak ve çok aydınlık evlerde hafif devam edilebilir |
+| Saksı değişiminden sonra | Birkaç hafta verilmez | Taze toprak zaten besin içerir |
 
 ### İlkbahar ve yaz
 

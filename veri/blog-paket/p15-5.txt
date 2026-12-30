@@ -11,10 +11,10 @@ ozet: Kış ortasında birkaç ılık günün ardından badem, kayısı ya da er
 etiketler: erken çiçeklenme, ılık kış, don zararı, meyve ağaçları, badem
 gorsel: p15-erken-cicek
 gorsel_alt: Kış sonunda beyaz çiçeklerle kaplanmış sıra sıra badem ağaçları
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Erken çiçeklenme, kışın ılık geçen günlerde soğuklama ihtiyacı düşük meyve ağaçlarının beklenenden önce çiçek açmasıdır. Badem, kayısı, erik ve şeftali en sık görülen türlerdir. Asıl risk, açan çiçeklerin sonradan gelen donla zarar görmesidir. Küçük ağaçlar don gecelerinde örtülebilir, toprak nemli tutulur; bu dönemde sert budama ve gübrelemeden kaçınılır.
 @govde
-Erken çiçeklenme, son yıllarda kışları ılık geçen bölgelerde bahçe sahiplerinin giderek daha sık karşılaştığı bir durumdur. Ocak ya da şubat ayında birkaç gün güneşli ve ılık geçince, bahçedeki badem, kayısı ya da erik ağacı bir anda çiçeklerle kaplanabilir. İlk bakışta güzel bir manzara olsa da bu durum, bahçıvanları endişelendirir: Ya ardından don gelirse? Ağaç zarar görür mü, o yıl meyve alınabilir mi? Bu yazıda ağaçların neden erken çiçek açtığını, asıl riskin ne olduğunu ve ev bahçesinde alınabilecek pratik önlemleri anlatıyoruz.
+Erken çiçeklenme, son yıllarda kışları ılık geçen bölgelerde bahçe sahiplerinin giderek daha sık karşılaştığı bir durumdur. Ocak ya da şubat ayında birkaç gün güneşli ve ılık geçince, bahçedeki badem, kayısı ya da erik ağacı bir anda çiçeklerle kaplanabilir. İlk bakışta güzel bir manzara olsa da bu durum, bahçıvanları endişelendirir: Ya ardından don gelirse? Ağaç zarar görür mü, o yıl meyve alınabilir mi?
 
 ## Ağaçlar neden erken çiçek açar?
 
@@ -81,8 +81,6 @@ Büyük ağaçları örtmek pratik değildir. Ticari bahçelerde rüzgâr makine
 - **Azotlu gübre vermeyin:** Bu dönemde verilen azot, ağacı daha da erken ve hızlı büyümeye teşvik eder; genç sürgünler dona daha açık hale gelir.
 - **Çiçekleri koparmayın:** Ağaç kendi dengesini bulur; don zarar verirse zarar gören çiçekler kendiliğinden dökülür.
 
-[ürün:budama-makasi]
-
 ## Arılar ve tozlaşma
 
 Kışın erken açan çiçekler, soğuk havalarda arıların az uçması nedeniyle yeterince tozlanamayabilir. Arılar genellikle ılık ve güneşli günlerde aktiftir. Bahçenizde kışın çiçek açan diğer bitkiler bulunması, arıların bahçenize daha sık uğramasını sağlayabilir. Arıları destekleyen bitkiler için [arı dostu bitkiler](/ari-dostu-bitkiler) yazımıza göz atabilirsiniz.
@@ -133,9 +131,15 @@ gorsel_alt: Çiçekli ve yeşil yapraklı bitkilerle kaplanmış dikey bir bitki
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, hg-salon-sarmasigi-topragi
 kisaca: İç mekânda yeşil duvar, bitkilerin cepli keçe paneller, modüler saksı sistemleri ya da duvar rafları üzerinde dikey olarak yetiştirilmesiyle yapılır. Başarının anahtarı yeterli ışık, düzenli sulama ve duvarın nemden korunmasıdır. Pothos, philodendron, eğrelti otları ve kurdele çiçeği gibi az ışığa dayanıklı, sarkan ve yayılan bitkiler en uygun seçeneklerdir.
 @govde
-Yeşil duvar, son yıllarda evlerde, ofislerde, kafelerde ve otel lobilerinde sıkça karşılaştığımız bir dekorasyon fikri haline geldi. Bir duvarın bitkilerle kaplanması, mekâna hem canlılık hem de huzur katar. Yer kaplamadan çok sayıda bitkiyi bir arada yetiştirmeyi sağladığı için küçük evler için de cazip bir çözümdür. Ancak iç mekânda bitki duvarı kurmak, birkaç saksıyı duvara asmaktan biraz daha fazlasını gerektirir. Işık, sulama, duvarın korunması ve doğru bitki seçimi, sistemin uzun ömürlü olması için kritik konulardır. Bu yazıda iç mekânda yeşil duvar kurmanın yollarını, uygun bitkileri ve bakımını anlatıyoruz.
+Yeşil duvar, son yıllarda evlerde, ofislerde, kafelerde ve otel lobilerinde sıkça karşılaştığımız bir dekorasyon fikri haline geldi. Bir duvarın bitkilerle kaplanması, mekâna hem canlılık hem de huzur katar. Yer kaplamadan çok sayıda bitkiyi bir arada yetiştirmeyi sağladığı için küçük evler için de cazip bir çözümdür. Ancak iç mekânda bitki duvarı kurmak, birkaç saksıyı duvara asmaktan biraz daha fazlasını gerektirir. Işık, sulama, duvarın korunması ve doğru bitki seçimi, sistemin uzun ömürlü olması için kritik konulardır.
 
 ## Yeşil duvar sistemleri
+
+| Sistem | Kurulum | Sulama | Uygun yer |
+| --- | --- | --- | --- |
+| Cepli keçe panel | Kolay | Sık, elle ya da damla | Hafif, küçük duvarlar |
+| Modüler saksı sistemi | Orta | Saksı başına, daha kolay kontrol | Salon, ofis |
+| Duvar rafı ve askılı saksılar | Çok kolay | Her saksı ayrı sulanır | Kiracılar, değişken düzenler |
 
 ### Cepli keçe paneller
 
@@ -256,9 +260,14 @@ gorsel_alt: Bahçede yan yana yetişen çeşitli mutfak otları ve aromatik bitk
 urunler: cikolata-kokulu-nane-fidesi-6-adet, kokulu-nane-fidesi-karisik-set-6-adet, hasturk-sivi-solucan-gubresi, hasturk-kati-solucan-gubresi, arzuman-nane-tohumu
 kisaca: Aromatik bitki gübreleme, bitkinin kökenine göre farklı yapılır. Fesleğen, nane, maydanoz ve dereotu gibi yaprakları sık hasat edilen bitkiler düzenli ama hafif besleme ister. Kekik, biberiye, adaçayı ve lavanta gibi Akdeniz kökenli bitkiler ise fakir topraklarda daha kokulu olur ve çok az besinle yetinir. Aşırı azot, yaprakların kokusunu azaltır.
 @govde
-Aromatik bitki gübreleme, mutfak bahçesi kuranların en çok yanlış yaptığı konulardan biridir. Fesleğen, nane, kekik, biberiye, adaçayı, maydanoz ve dereotu çoğu zaman aynı saksıya ya da aynı yatağa dikilir ve aynı şekilde beslenir. Oysa bu bitkilerin besin ihtiyaçları birbirinden çok farklıdır. Bazıları bol yaprak vermek için düzenli besin isterken, bazıları fakir ve kuru topraklarda çok daha kokulu ve lezzetli olur. Yanlış besleme, bitkinin bol ama kokusuz yapraklar vermesine ya da zayıf kalmasına yol açar. Bu yazıda aromatik bitkileri iki gruba ayırarak, her birini nasıl besleyeceğinizi anlatıyoruz.
+Aromatik bitki gübreleme, mutfak bahçesi kuranların en çok yanlış yaptığı konulardan biridir. Fesleğen, nane, kekik, biberiye, adaçayı, maydanoz ve dereotu çoğu zaman aynı saksıya ya da aynı yatağa dikilir ve aynı şekilde beslenir. Oysa bu bitkilerin besin ihtiyaçları birbirinden çok farklıdır. Bazıları bol yaprak vermek için düzenli besin isterken, bazıları fakir ve kuru topraklarda çok daha kokulu ve lezzetli olur. Yanlış besleme, bitkinin bol ama kokusuz yapraklar vermesine ya da zayıf kalmasına yol açar.
 
 ## Aromatik bitkileri iki gruba ayırmak
+
+| Grup | Bitkiler | Besleme |
+| --- | --- | --- |
+| Besin isteyen | Fesleğen, nane, maydanoz, dereotu, kişniş, frenk soğanı | Büyüme döneminde düzenli ve hafif |
+| Az besinle yetinen | Kekik, biberiye, adaçayı, lavanta, oregano | İlkbaharda bir kez hafif ya da hiç |
 
 ### Yaprak için yetiştirilen, besin isteyen bitkiler
 
@@ -396,9 +405,9 @@ etiketler: toprak analizi, toprak pH, organik madde, kireç, gübreleme planı
 gorsel: p15-toprak-analiz
 gorsel_alt: Laboratuvarda eldivenli bir elle toprak örneklerinin analiz edildiği cam kaplar
 urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit, organik-toprak
-kisaca: Toprak analizi sonuçları; toprağın bünyesini, pH değerini, kireç ve tuz içeriğini, organik maddesini ve fosfor, potasyum gibi besinlerle mikro elementlerin düzeyini gösterir. Her değer genellikle düşük, yeterli ya da yüksek gibi sınıflarla birlikte verilir. Sonuçlar, yetiştirilecek bitkiye göre müşteri hizmetlerimizle gübreleme planına dönüştürülmelidir.
+kisaca: Toprak analizi sonuçları; toprağın bünyesini, pH değerini, kireç ve tuz içeriğini, organik maddesini ve fosfor, potasyum gibi besinlerle mikro elementlerin düzeyini gösterir. Her değer genellikle düşük, yeterli ya da yüksek gibi sınıflarla birlikte verilir. Sonuçlar, yetiştirilecek bitkiye göre bir ziraat mühendisiyle gübreleme planına dönüştürülmelidir.
 @govde
-Toprak analizi sonuçları, bahçenizin ya da tarlanızın görünmeyen yüzünü ortaya koyan değerli bir belgedir. Pek çok kişi toprak analizi yaptırır ama elindeki raporu nasıl okuyacağını bilemez. Sayılar, birimler ve kısaltmalar karışık görünebilir. Oysa raporu doğru okumak, gereksiz gübre harcamasını önler, bitkilerinizin gerçekten neye ihtiyaç duyduğunu gösterir ve uzun vadede toprağınızın sağlığını korur. Bu yazıda bir toprak analizi raporunda sık yer alan değerleri ve bunların ne anlattığını anlatıyoruz. Unutmayın, buradaki bilgiler genel bir rehberdir; kesin gübreleme önerisi için sonuçları müşteri hizmetlerimizle değerlendirmeniz en doğrusudur.
+Toprak analizi sonuçları, bahçenizin ya da tarlanızın görünmeyen yüzünü ortaya koyan değerli bir belgedir. Pek çok kişi toprak analizi yaptırır ama elindeki raporu nasıl okuyacağını bilemez. Sayılar, birimler ve kısaltmalar karışık görünebilir. Oysa raporu doğru okumak, gereksiz gübre harcamasını önler, bitkilerinizin gerçekten neye ihtiyaç duyduğunu gösterir ve uzun vadede toprağınızın sağlığını korur. Unutmayın, buradaki bilgiler genel bir rehberdir; kesin gübreleme önerisi için sonuçları bir ziraat mühendisiyle ya da analizi yapan laboratuvarla değerlendirmeniz en doğrusudur.
 
 ## Analizden önce: doğru örnek
 
@@ -494,7 +503,7 @@ Ayrıca yetiştireceğiniz bitkiyi de hesaba katmalısınız. Aynı toprak, bir 
 
 ## Sonraki adımlar
 
-1. Raporunuzu müşteri hizmetlerimizle birlikte değerlendirin.
+1. Raporunuzu bir ziraat mühendisiyle birlikte değerlendirin.
 2. Yetiştirmek istediğiniz bitkileri ve hedeflerinizi belirtin.
 3. Önerilen gübreleme ve toprak iyileştirme planını uygulayın.
 4. Birkaç yıl arayla analizi tekrarlayarak değişimi takip edin.
@@ -503,7 +512,7 @@ Toprak yapısını ve besinlerin tutulmasını desteklemek için organik madde v
 
 [ürün:hasturk-humix-sivi-humik-asit]
 
-Toprak analizi sonuçları, bahçenizi tahminle değil bilgiyle yönetmenin ilk adımıdır. Raporu doğru okuyup tahmine dayalı kararlar yerine müşteri hizmetlerimizle birlikte değerlendirdiğinizde, hem bitkileriniz daha sağlıklı büyür hem de gereksiz gübre harcamasından kurtulursunuz.
+Toprak analizi sonuçları, bahçenizi tahminle değil bilgiyle yönetmenin ilk adımıdır. Raporu doğru okuyup tahmine dayalı kararlar yerine bir ziraat mühendisiyle birlikte değerlendirdiğinizde, hem bitkileriniz daha sağlıklı büyür hem de gereksiz gübre harcamasından kurtulursunuz.
 @sss
 S: Toprak analizi raporunda neler yazar?
 C: Genellikle toprak bünyesi, pH, kireç, tuzluluk, organik madde, fosfor, potasyum ve mikro elementlerin değerleri ile bu değerlerin düşük, yeterli ya da yüksek sınıfları yer alır.
@@ -533,7 +542,7 @@ gorsel_alt: Saksısından çıkarılmış bir bitkinin sık ve iç içe geçmiş
 urunler: 45-goz-yuvarlak-fide-viyolu, hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Fide kök sarması, viyol gözünde ya da küçük saksıda uzun süre kalan fidenin köklerinin kabın kenarlarında dönerek sıkı bir yumak oluşturmasıdır. Kökler drenaj deliğinden çıkıyor, kök topu tamamen beyaz köklerle sarılmışsa fide büyük kaba alınmalıdır. Aktarırken sarmal kökler hafifçe açılır; doğru zamanlama ve uygun boy viyol kök sarmasını önler.
 @govde
-Fide kök sarması, evde fide yetiştirenlerin sıkça karşılaştığı ama çoğu zaman fark etmediği bir sorundur. Tohumu viyole ekip fideleri büyüttükten sonra, havalar dikime uygun hale gelene kadar fideler viyolde beklemeye devam eder. Bu sürede kökler büyümeye devam eder, gözün duvarlarına ulaşır ve kenarlar boyunca dönmeye başlar. Sonunda kök topu, sıkıca sarılmış beyaz bir yumağa dönüşür. Bu durumdaki fideler dikildikten sonra köklerini toprağa yaymakta zorlanır, geç tutar ve yavaş gelişir. Bu yazıda kök sarmasının nasıl fark edileceğini, fidelerin ne zaman büyük kaplara alınması gerektiğini ve bu sorunu nasıl önleyebileceğinizi anlatıyoruz.
+Fide kök sarması, evde fide yetiştirenlerin sıkça karşılaştığı ama çoğu zaman fark etmediği bir sorundur. Tohumu viyole ekip fideleri büyüttükten sonra, havalar dikime uygun hale gelene kadar fideler viyolde beklemeye devam eder. Bu sürede kökler büyümeye devam eder, gözün duvarlarına ulaşır ve kenarlar boyunca dönmeye başlar. Sonunda kök topu, sıkıca sarılmış beyaz bir yumağa dönüşür. Bu durumdaki fideler dikildikten sonra köklerini toprağa yaymakta zorlanır, geç tutar ve yavaş gelişir.
 
 ## Fide kök sarması nedir?
 
@@ -613,6 +622,8 @@ Bu önlemler, fidelerin dikim gününe kadar kök sarmasına girmeden sağlıkl�
 
 ## Dikimden önce son kontrol
 
+Dikim gününe kadar fidelerin kökleri hâlâ büyür. Bu yüzden kontrolü dikimden bir gün önce değil, dikim sabahı yapmak daha doğrudur.
+
 Fideleri bahçeye dikmeden önce kök topunu bir kez daha kontrol edin. Kökler sarmal dönmüşse, dikim çukurunda kök topunu hafifçe açarak köklerin dışa doğru yönelmesini sağlayın. Ayrıca dikimden önce fideleri dış koşullara alıştırmayı unutmayın. Bu konuda [fide sertleştirme](/fide-sertlestirme) yazımıza göz atabilirsiniz.
 
 Fide kök sarması, doğru zamanlama ve birkaç basit önlemle kolayca önlenebilir. Kök topunu düzenli kontrol edip fideleri zamanında büyük kaplara aldığınızda, dikimden sonra hızla tutan ve güçlü gelişen fidelerle sezona başlarsınız.
@@ -645,7 +656,7 @@ gorsel_alt: Dalında salkım halinde duran küçük ve henüz yeşil domatesler
 urunler: hasturk-sivi-solucan-gubresi, solucan-gubreli-sebze-topragi
 kisaca: Domates neden kızarmaz sorusunun en sık cevabı sıcaklıktır. Çok sıcak günlerde ve serin havalarda kırmızı rengi veren pigment yeterince oluşmaz. Fazla azot, potasyum eksikliği, sık yaprak, çeşidin geç olgunlaşması ve sezon sonunun kısa günleri de olgunlaşmayı geciktirir. Olgun yeşil domatesler evde ılık bir yerde kızarabilir.
 @govde
-Domates neden kızarmaz sorusu, yaz ortasında ya da sonbahar başında bahçesine bakan pek çok kişinin aklına gelir. Bitkiler sağlıklı görünür, meyveler normal büyüklüğe ulaşmıştır, ama haftalardır yeşil kalırlar. Bazen de meyvelerin yalnız bir kısmı kızarır, sap tarafı sarı ya da yeşil kalır. Domatesin olgunlaşması, sanıldığından daha hassas bir süreçtir ve özellikle sıcaklıktan çok etkilenir. Bu yazıda domateslerin kızarmamasının başlıca nedenlerini ve yeşil kalan meyveleri olgunlaştırmanın yollarını anlatıyoruz.
+Domates neden kızarmaz sorusu, yaz ortasında ya da sonbahar başında bahçesine bakan pek çok kişinin aklına gelir. Bitkiler sağlıklı görünür, meyveler normal büyüklüğe ulaşmıştır, ama haftalardır yeşil kalırlar. Bazen de meyvelerin yalnız bir kısmı kızarır, sap tarafı sarı ya da yeşil kalır. Domatesin olgunlaşması, sanıldığından daha hassas bir süreçtir ve özellikle sıcaklıktan çok etkilenir.
 
 ## Domates nasıl kızarır?
 
@@ -702,6 +713,8 @@ Balkonlarda ve seralarda sıcaklık, açık bahçeye göre çok daha yüksek sev
 Sıcaklık biraz düştüğünde meyvelerin kısa sürede kızardığını göreceksiniz.
 
 ## Sezon sonu planı
+
+Sonbaharda gece sıcaklıkları düşmeye başladığında bitkideki yeni çiçekler artık olgun meyveye dönüşecek kadar zaman bulamaz.
 
 Sonbaharda ilk serin geceler başladığında bitkide hâlâ çok sayıda yeşil domates varsa, olgun yeşil döneme ulaşmış olanları toplayıp evde olgunlaştırmak en akıllıca yoldur. Don tehlikesi olan gecelerden önce bütün meyveleri toplamayı unutmayın; dondan zarar gören meyveler hızla bozulur.
 
@@ -771,7 +784,7 @@ gorsel_alt: Şehir parkında ahşap yükseltilmiş yataklardan oluşan bir toplu
 urunler: yonca-sabit-bahce-kulesi-6-kat-24-gozlu, moduler-yukseltilmis-bahce-yatagi-153-litre, solucan-gubreli-sebze-topragi
 kisaca: Kent bahçeciliği, şehirde balkon, teras, çatı, avlu, belediye hobi bahçeleri ve topluluk bahçeleri gibi alanlarda sebze, meyve ve aromatik bitki yetiştirmektir. Sınırlı alan, ışık, su ve toprak kirliliği başlıca sorunlardır. Saksı, yükseltilmiş yatak ve dikey kuleler, temiz toprakla şehirde verimli bir bahçe kurmayı mümkün kılar.
 @govde
-Kent bahçeciliği, şehirde yaşayan ve kendi yiyeceğinin bir kısmını kendisi yetiştirmek isteyen insanların giderek daha fazla ilgi gösterdiği bir uğraştır. Apartman balkonlarında domates, teraslarda biber ve patlıcan, çatılarda sebze yatakları, belediyelerin hobi bahçelerinde kendi parselini işleyen aileler artık şehir hayatının bir parçası. Kent bahçeciliği yalnız taze ve güvenilir sebze yetiştirmek için değil, doğayla bağ kurmak, stres atmak, çocuklara toprağı ve emeği öğretmek ve komşularla bir araya gelmek için de güzel bir fırsattır. Bu yazıda şehirde bahçe kurmanın yollarını, karşılaşılan sorunları ve çözümlerini anlatıyoruz.
+Kent bahçeciliği, şehirde yaşayan ve kendi yiyeceğinin bir kısmını kendisi yetiştirmek isteyen insanların giderek daha fazla ilgi gösterdiği bir uğraştır. Apartman balkonlarında domates, teraslarda biber ve patlıcan, çatılarda sebze yatakları, belediyelerin hobi bahçelerinde kendi parselini işleyen aileler artık şehir hayatının bir parçası. Kent bahçeciliği yalnız taze ve güvenilir sebze yetiştirmek için değil, doğayla bağ kurmak, stres atmak, çocuklara toprağı ve emeği öğretmek ve komşularla bir araya gelmek için de güzel bir fırsattır.
 
 ## Kent bahçeciliği nerelerde yapılır?
 
@@ -902,7 +915,7 @@ gorsel_alt: Ağaçlar ve sebze parselleriyle düzenlenmiş bir organik tarım al
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Organik tarım sertifikası, Tarım ve Orman Bakanlığı tarafından yetkilendirilmiş bir kontrol ve sertifikasyon kuruluşuyla sözleşme yapılarak alınır. Üretici, geçiş dönemi boyunca organik tarım kurallarına uyar, kayıt tutar ve düzenli denetlenir. Geçiş dönemi tamamlanıp denetimlerden başarıyla geçildiğinde ürünler organik olarak etiketlenebilir.
 @govde
-Organik tarım sertifikası, ürünlerini organik olarak pazarlamak isteyen her üretici için gerekli bir belgedir. Bir ürünün organik olarak satılabilmesi için, yalnız kimyasal ilaç ve sentetik gübre kullanmamak yeterli değildir; üretimin baştan sona belirli kurallara göre yapıldığının bağımsız bir kuruluş tarafından denetlenmesi ve belgelenmesi gerekir. Ülkemizde organik tarım, ilgili kanun ve yönetmeliklerle düzenlenir. Bu yazıda organik tarım sertifikası almanın genel adımlarını, geçiş dönemini, denetim sürecini ve üreticilerin dikkat etmesi gereken noktaları anlatıyoruz. Mevzuat zaman zaman güncellendiği için başvuru öncesinde il ve ilçe tarım müdürlüklerinden güncel bilgi almanızı öneririz.
+Organik tarım sertifikası, ürünlerini organik olarak pazarlamak isteyen her üretici için gerekli bir belgedir. Bir ürünün organik olarak satılabilmesi için, yalnız kimyasal ilaç ve sentetik gübre kullanmamak yeterli değildir; üretimin baştan sona belirli kurallara göre yapıldığının bağımsız bir kuruluş tarafından denetlenmesi ve belgelenmesi gerekir. Ülkemizde organik tarım, ilgili kanun ve yönetmeliklerle düzenlenir. Mevzuat zaman zaman güncellendiği için başvuru öncesinde il ve ilçe tarım müdürlüklerinden güncel bilgi almanızı öneririz.
 
 ## Organik tarım nedir?
 
@@ -915,6 +928,15 @@ Organik tarım, sentetik kimyasal ilaçlar, sentetik gübreler, genetiği deği�
 Ev bahçesinde organik yöntemlerle sebze yetiştirmek için [organik sebze yetiştirme](/organik-sebze-yetistirme) yazımıza göz atabilirsiniz. Ev bahçeniz için sertifika gerekmez; sertifika, ürünü organik olarak satmak isteyen üreticiler içindir.
 
 ## Organik tarım sertifikası nasıl alınır?
+
+| Adım | Ne yapılır? |
+| --- | --- |
+| Bilgi edinme | İl ya da ilçe tarım müdürlüğünden güncel kurallar öğrenilir |
+| Kuruluş seçimi | Bakanlıkça yetkilendirilmiş bir kontrol ve sertifikasyon kuruluşu seçilir |
+| Sözleşme | Arazi ve ürünler kayda geçirilir |
+| Geçiş dönemi | Kurallara uyulur, ürün henüz organik satılamaz |
+| Kayıt ve denetim | Girdiler ve işler kaydedilir, kuruluş denetler |
+| Sertifika | Geçiş biter ve denetim geçilirse ürün organik etiketlenir |
 
 ### 1. Bilgi edinin
 
@@ -1003,7 +1025,7 @@ C: Evet. Bireysel başvurunun yanı sıra üreticiler bir araya gelerek ortak bi
 
 ### Hastalıklara karşı direnç
 
-Aspirin suyunun bitkileri hastalıklardan koruduğu iddia edilir. Araştırmalar, salisilik asidin bitkinin savunma tepkilerini tetikleyebileceğini gösterse de ev uygulamalarının bir hastalığı önleyeceği ya da tedavi edeceği garanti değildir. Hastalık sorunlarında doğru teşhis ve uygun yöntemler için müşteri hizmetlerimize danışmak daha doğrudur. Mantar hastalıklarına karşı önleyici bakım için [mantar önleyici sprey ne zaman kullanılır](/mantar-onleyici-sprey-ne-zaman-kullanilir) yazımıza göz atabilirsiniz.
+Aspirin suyunun bitkileri hastalıklardan koruduğu iddia edilir. Araştırmalar, salisilik asidin bitkinin savunma tepkilerini tetikleyebileceğini gösterse de ev uygulamalarının bir hastalığı önleyeceği ya da tedavi edeceği garanti değildir. Hastalık sorunlarında doğru teşhis ve organik tarımda izin verilen yöntemler için kontrol kuruluşunuza ve il ya da ilçe tarım müdürlüğüne danışmak daha doğrudur. Mantar hastalıklarına karşı önleyici bakım için [mantar önleyici sprey ne zaman kullanılır](/mantar-onleyici-sprey-ne-zaman-kullanilir) yazımıza göz atabilirsiniz.
 
 ### Çelik köklendirme
 
@@ -1076,7 +1098,7 @@ gorsel_alt: Bir yaprak üzerinde yaprak bitleriyle beslenen uğur böceği larva
 urunler: hasturk-kati-solucan-gubresi, altinvadi-karagoz-kadife-cicegi-tohumu
 kisaca: Faydalı böcekler, zararlı böceklerle beslenen, onları parazitleyen ya da çiçekleri tozlayan böceklerdir. Uğur böcekleri ve larvaları, altın gözlü böcek larvaları, sirfid sinekleri, parazitoit arılar, yer böcekleri ve örümcekler bahçenin doğal savunucularıdır. Çiçekli bitkiler, su kaynağı ve geniş etkili ilaçlardan kaçınmak, bu canlıları bahçeye çeker.
 @govde
-Faydalı böcekler, bahçenizin görünmeyen bekçileridir. Bir yaprakta yaprak biti kolonisi gördüğümüzde ilk tepkimiz genellikle ilaç aramak olur. Oysa çoğu zaman o kolonilerin hemen yanında, onlarla beslenen uğur böceği larvaları, altın gözlü böcek larvaları ya da sirfid sineği kurtçukları zaten çalışmaktadır. Bahçedeki böceklerin büyük çoğunluğu ya zararsızdır ya da bahçeye fayda sağlar. Bu yazıda bahçedeki faydalı böcekleri nasıl tanıyacağınızı, hangilerinin dost hangilerinin düşman olduğunu ve faydalı canlıları bahçenize nasıl çekeceğinizi anlatıyoruz.
+Faydalı böcekler, bahçenizin görünmeyen bekçileridir. Bir yaprakta yaprak biti kolonisi gördüğümüzde ilk tepkimiz genellikle ilaç aramak olur. Oysa çoğu zaman o kolonilerin hemen yanında, onlarla beslenen uğur böceği larvaları, altın gözlü böcek larvaları ya da sirfid sineği kurtçukları zaten çalışmaktadır. Bahçedeki böceklerin büyük çoğunluğu ya zararsızdır ya da bahçeye fayda sağlar.
 
 ## Faydalı böcekler neden önemlidir?
 
@@ -1125,6 +1147,16 @@ Bal arıları, yaban arıları, bombus arıları ve kelebekler, çiçeklerin toz
 
 ## Kim dost, kim düşman?
 
+| Canlı | Bahçedeki rolü | Neyle beslenir? |
+| --- | --- | --- |
+| Uğur böceği ve larvası | Dost | Yaprak biti, kabuklu bit, akar |
+| Altın gözlü böcek larvası | Dost | Yaprak biti, beyaz sinek larvası, böcek yumurtası |
+| Sirfid sineği larvası | Dost | Yaprak biti |
+| Parazitoit arılar | Dost | Zararlıların içinde gelişerek onları öldürür |
+| Yer böcekleri | Dost | Sümüklü böcek, salyangoz, toprak zararlıları |
+| Yaprak biti | Düşman | Bitki özsuyu |
+| Kırmızı örümcek | Düşman | Bitki özsuyu |
+
 Bahçede gördüğünüz bir böceği hemen yok etmeden önce onu tanımaya çalışın:
 
 - **Hareket şekli:** Hızlı hareket eden, diğer böceklerin arasında dolaşan canlılar genellikle avcıdır. Zararlılar çoğu zaman bir yerde kümelenerek beslenir.
@@ -1165,7 +1197,7 @@ Organik maddece zengin, canlı bir toprak, hem bitkileri hem de toprakta yaşaya
 
 - **Geniş etkili ilaçlardan kaçının:** Bu ilaçlar zararlılarla birlikte dost böcekleri de öldürür. Avcı böcekler genellikle zararlılardan daha yavaş çoğaldığı için, ilaçlamadan sonra zararlılar çok daha hızlı geri gelebilir.
 - **Sabırlı olun:** Bir zararlı kolonisi gördüğünüzde, birkaç gün bekleyip avcıların gelip gelmediğini gözlemleyin.
-- **Hedefli müdahale:** Gerekirse yalnız sorunlu bitkiye ya da bölgeye, mümkün olan en hafif yöntemle müdahale edin. Ciddi zararlı sorunlarında müşteri hizmetlerimize danışın.
+- **Hedefli müdahale:** Gerekirse yalnız sorunlu bitkiye ya da bölgeye, mümkün olan en hafif yöntemle müdahale edin. Ciddi zararlı sorunlarında il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 - **Gece ışıkları:** Bahçedeki gereksiz aydınlatmalar, gece uçan böcekleri olumsuz etkileyebilir.
 
 Faydalı böcekler, bahçenizin doğal dengesinin en önemli parçasıdır. Onları tanıyıp koruduğunuzda, zararlılarla mücadele etmek için daha az emek harcar, daha sağlıklı ve canlı bir bahçenin keyfini çıkarırsınız. Kuşları da bahçenize çekmek için [kuş dostu bahçe](/kus-dostu-bahce) yazımıza göz atabilirsiniz.

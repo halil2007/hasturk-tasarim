@@ -9,7 +9,7 @@ seo_baslik: Yazlık Çiçek Tohumu Ne Zaman Ekilir? Hafta Hesabı
 seo_aciklama: Yazlık çiçek tohumu ne zaman ekilir? Son don tarihinden geriye 4-10 hafta sayın: petunya, kadife ve zinya için hafta tablosu ve örnek tarih hesabı.
 ozet: Yazlık çiçekler tarihle değil, son dona göre ekilir. Petunya, aslanağzı, kadife ve zinya için üniversite kaynaklarındaki hafta aralıklarını, bölgenizin son don tarihinden geriye nasıl sayacağınızı ve fideyi dışarı çıkarma zamanını örnek tarihlerle anlattık.
 etiketler: yazlık çiçek, çiçek tohumu, ekim takvimi, son don, petunya, kadife çiçeği, zinya, fide
-gorsel: bekliyor
+gorsel: p35-yazlik-cicek
 gorsel_alt: Ilık pencere kenarında fide kaplarında yeni çıkmış yazlık çiçek fideleri
 urunler: hg-fide-topragi, arzuman-petunya-boru-cicegi-tohumu-100-adet, altinvadi-karagoz-kadife-cicegi-tohumu, arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet
 kisaca: Yazlık çiçek tohumu, bölgenizin son don tarihinden geriye doğru sayılarak ekilir. Petunya yaklaşık 8-10 hafta, aslanağzı 8-10 hafta, kadife çiçeği yaklaşık 6 hafta, zinya 4-6 hafta önce iç mekânda başlatılır. Genel kural 4-8 hafta öncedir. Fide son don geçince, sertleştirildikten sonra dışarı dikilir.
@@ -41,7 +41,7 @@ Son don tarihi bölgeden bölgeye çok değişir. Sizin yeriniz için bunu bulma
 | 15 Nisan | 4 Şubat | 4 Mart | 18 Mart |
 | 5 Mayıs | 24 Şubat | 24 Mart | 7 Nisan |
 
-Sıcak kıyılarda son don mart ortasında sayılıyorsa petunya şimdiden geçmiş olabilir; kadife çiçeği ve zinya ise mart başında hâlâ yetişir. İç bölgelerde ise bugün ekilebilecek çiçek az, şubat sonu petunya başlamak için uygun bir dönemdir. Kendi bölgenize özel ekim dönemlerini [fide takvimi](/fide-takvimi) rehberinden de takip edebilirsiniz.
+Sıcak kıyılarda son don mart ortasında sayılıyorsa petunya ocak başında, kadife çiçeği ve zinya şubatta iç mekânda ekilir; bu tarihleri kaçırdıysanız kadife ve zinyayı son dondan sonra doğrudan toprağa ekebilirsiniz. İç bölgelerde son don nisan sonu ile mayısa uzadığı için petunya ekimi şubat ayına denk gelir. Kendi bölgenize özel ekim dönemlerini [fide takvimi](/fide-takvimi) rehberinden de takip edebilirsiniz.
 
 ## Tohum ekme adımları
 
@@ -114,7 +114,7 @@ seo_baslik: Sardunya Gübreleme: Ne Sıklıkla ve Hangi Besinle?
 seo_aciklama: Sardunya gübreleme saksıda mart-ekim arası 2-3 haftada bir yapılır. Üniversite sıklıkları, dengeli besin seçimi ve fazla gübre belirtilerini okuyun.
 ozet: Sardunya çok çiçek açar ama saksıdaki toprak çabuk tükenir. Üniversite yayım servislerinin önerdiği gübreleme sıklıklarını, dengeli ya da çiçek yönlü besin seçimini, sıvı ve yavaş salınımlı gübre farkını ve fazla gübrenin belirtilerini adım adım anlattık.
 etiketler: sardunya gübreleme, sardunya besin, çiçekli bitki gübresi, sıvı gübre, balkon çiçeği, pelargonium
-gorsel: bekliyor
+gorsel: p35-sardunya-gubreleme
 gorsel_alt: Balkon saksısında bol pembe çiçek açmış sardunya
 urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, sardunya-pelargonium-cicegi-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Saksıdaki sardunya, aktif büyüme mevsiminde yaklaşık iki üç haftada bir seyreltilmiş sıvı gübreyle ya da yavaş salınımlı granülle beslenir. Üniversite kaynaklarında sıklık haftada bir ile ayda bir arasında değişir; kışın dinlenme döneminde gübre verilmez. Fazla azot yaprağı çoğaltıp çiçeği azaltır.
@@ -226,9 +226,9 @@ seo_baslik: Eşek Kuyruğu Bakımı: Işık, Sulama ve Çoğaltma
 seo_aciklama: Eşek kuyruğu bakımı bol ışık, seyrek sulama ve süzek toprak ister. Sedum morganianum'un yaprak dökmesi, sulama aralığı ve yapraktan çoğaltma adımları.
 ozet: Sarkan, dolgun yapraklı eşek kuyruğu sukulenti kolay görünür ama yapraklarını en ufak dokunuşta döker. Hangi ışıkta tutulacağını, ne zaman sulanacağını, yaprak dökülmesinin nedenlerini, un biti sorununu ve düşen yapraklardan yeni bitki çoğaltmayı anlattık.
 etiketler: eşek kuyruğu, sedum morganianum, sarkan sukulent, askılı saksı, sukulent bakımı, yaprakla çoğaltma
-gorsel: bekliyor
+gorsel: p35-esek-kuyrugu
 gorsel_alt: Askılı saksıdan aşağı sarkan, dolgun mavi yeşil yapraklı uzun sukulent sapları
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, kaktus-sukulent-3lu-dikim-bakim-seti
+urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Eşek kuyruğu bakımı üç şeye dayanır: parlak ışık, toprağın tamamen kurumasını bekleyen seyrek sulama ve süzek sukulent toprağı. Fazla su köklerde çürüme yapar, az ışık yaprak aralarını açar. Yapraklar çok kolay döküldüğü için bitkiyi taşırken dokunmayın; düşen yapraklar kurutulup toprağa konarak çoğaltılabilir.
 @govde
 Eşek kuyruğu bakımı sulama kadar dokunmamakla ilgilidir. Sedum morganianum, ucu sarkan dolgun yapraklarıyla askılı saksıların favorisidir ama yaprakları kırılgandır. Bitki parlak ışığı sever, kuruyan toprağı tercih eder ve fazla suda çürür. Aşağıda ışığı, sulama aralığını, toprağı, yaprak dökülmesini ve çoğaltmayı sırayla anlattık. Un biti sorunu için de bir bölüm var.
@@ -329,7 +329,7 @@ seo_baslik: Adiantum Bakımı: Venüs Saçı İçin Nem, Işık ve Su
 seo_aciklama: Adiantum bakımı nemli toprak, dolaylı ışık ve yüksek hava nemi ister. Venüs saçı eğreltisinde yaprak kuruması, sulama ve gübreleme için adım adım rehber.
 ozet: Venüs saçı olarak bilinen Adiantum, eğrelti otlarının en narin olanlarından biridir. Toprağı bir kere kurusa yaprakları kıvrılır. Işığını, sulama dengesini, nem ihtiyacını, kuruyan yapraklarda yapılacakları ve aylık besleme düzenini üniversite ve RHS kaynaklarıyla anlattık.
 etiketler: adiantum, venüs saçı, eğrelti otu, nem sever bitki, salon bitkisi, yaprak kuruması
-gorsel: bekliyor
+gorsel: p35-adiantum-bakimi
 gorsel_alt: İnce siyah saplar üzerinde yelpaze biçiminde küçük yeşil yaprakçıkları olan eğrelti otu saksısı
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, hg-cicek-topragi
 kisaca: Adiantum bakımında toprak hiç kurumamalı ama sürekli ıslak da kalmamalı. Bitkiyi dolaylı ışıkta, yüksek hava neminde ve cereyansız bir köşede tutun. Yapraklar kuruyorsa en sık neden susuzluk ve kuru havadır. Aylık yarı doz besleme büyüme mevsiminde yeterlidir.
@@ -431,7 +431,7 @@ seo_baslik: Delphinium Yetiştirme: Güneş, Destek ve Bakım Rehberi
 seo_aciklama: Delphinium yetiştirme için tam güneş, süzek toprak ve zamanında destek gerekir. Mavi çiçek başakları, gübreleme, çiçek sonrası budama ve zehirlilik uyarısı.
 ozet: Gökyüzü mavisi çiçek başaklarıyla Delphinium, çiçek tarhının arka sırasının yıldızıdır. Ne kadar güneş istediğini, desteğin neden erken takılması gerektiğini, nasıl beslendiğini, çiçekten sonra nasıl kesileceğini ve bitkinin zehirli olduğunu anlattık.
 etiketler: delphinium, mavi çiçek, çok yıllık çiçek, çiçek tarhı, destek, zehirli bitki
-gorsel: bekliyor
+gorsel: p35-delphinium-yetistirme
 gorsel_alt: Bahçe tarhında dik, mavi ve mor çiçek başakları açmış uzun boylu delphinium sıraları
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hasturk-kati-solucan-gubresi
 kisaca: Delphinium yetiştirme tam güneş, süzek ve zengin toprak ister. Uzun çiçek başakları rüzgârda kırılır; destek mevsimin başında takılmalıdır. Büyüme döneminde düzenli beslenir, çiçekten sonra başaklar tabana kesilirse geç yaz çiçeklenmesi gelir. Bitkinin her yeri zehirlidir; çocuk ve evcil hayvandan uzak ekin.
@@ -530,7 +530,7 @@ seo_baslik: Çan Çiçeği Yetiştirme: Campanula İçin Işık ve Toprak
 seo_aciklama: Çan çiçeği yetiştirme için nemli ama süzek toprak, güneş ya da yarı gölge ve çiçek sonrası budama gerekir. Campanula türleri, çoğaltma ve salyangoz önlemi.
 ozet: Çan biçimli mavi, mor ve beyaz çiçekleriyle Campanula, tarhın kenarından kaya bahçesine kadar kullanılan sevimli bir çok yıllıktır. Hangi ışıkta açacağını, nasıl bir toprak istediğini, çiçekten sonra nasıl kesileceğini, bölerek nasıl çoğaltılacağını ve türler arasındaki farkı anlattık.
 etiketler: çan çiçeği, campanula, çok yıllık çiçek, kaya bahçesi, tarh kenarı, bölerek çoğaltma
-gorsel: bekliyor
+gorsel: p35-can-cicegi
 gorsel_alt: Taş duvar önünde açmış mor çan biçimli çiçeklerle dolu bir tarh kenarı
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Çan çiçeği yetiştirme için nemli ama süzek toprak, güneş ya da yarı gölge yeterlidir; asıl düşman kış ıslaklığı ve su birikmesidir. Solan çiçekler alınırsa çiçeklenme uzar; bazı türlerde çiçekten sonra budama ikinci çiçeklenme getirir. Bölerek ilkbaharda ya da sonbaharda çoğaltılır. Salyangoz en sık zararlıdır.
@@ -549,7 +549,7 @@ Campanula cinsi yüzlerce türü kapsar. Boy, yayılma ve dayanım farklıdır. 
 
 | Tür | Boy | Kullanım | Not |
 |---|---|---|---|
-| Campanula carpatica | 10-50 cm | Tarh kenarı, kaya bahçesi | Bodur, kompakt yığınlar yapar |
+| Campanula carpatica | 15-30 cm | Tarh kenarı, kaya bahçesi | Bodur, kompakt yığınlar yapar |
 | Campanula persicifolia | Orta boy | Çiçek tarhı | Yarı gölgede rengi korur; çiçek sonrası kesilir |
 | Campanula latifolia | 1-1,5 m | Tarhın arkası | Geniş yapraklı, yarı gölgeyi sever |
 | Campanula poscharskyana | Yer örtücü | Duvar ve taş arası | Yeraltı sürgünleriyle yayılır; kontrol gerekir |

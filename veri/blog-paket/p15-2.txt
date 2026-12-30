@@ -14,7 +14,7 @@ gorsel_alt: Dağ yamacında yükselen yaşlı ve geniş taçlı sedir ağaçlar�
 urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Sedir ağacı, kalın gövdesi, yatay katmanlar halinde açılan dalları ve yüzyıllarca süren ömrüyle bilinen iğne yapraklı bir ağaçtır. Ülkemizde Toroslar'da doğal olarak yetişen Toros sediri, kurağa ve kireçli topraklara dayanıklıdır. Bahçede geniş, güneşli ve iyi süzülen bir alan ister; ilk yıllarda düzenli sulama gerekir.
 @govde
-Sedir ağacı, Anadolu'nun en görkemli ve en tarihi ağaçlarından biridir. Toros Dağları'nın yüksek yamaçlarında yüzyıllardır ayakta duran sedir ormanları, ülkemizin doğal mirasının en değerli parçalarından biridir. Antik çağlardan beri dayanıklı ve hoş kokulu odunuyla tapınaklarda, gemilerde ve saraylarda kullanılan sedir, bugün de park ve büyük bahçelerin en asil ağaçları arasında yer alır. Yatay katmanlar halinde açılan dalları, mavimsi yeşil iğneleri ve fıçı biçimli kozalaklarıyla, yaşlandıkça daha da etkileyici bir görünüm kazanır. Bu yazıda sedir türlerini, sedirin bahçede yetiştirilmesini ve bakımını anlatıyoruz.
+Sedir ağacı, Anadolu'nun en görkemli ve en tarihi ağaçlarından biridir. Toros Dağları'nın yüksek yamaçlarında yüzyıllardır ayakta duran sedir ormanları, ülkemizin doğal mirasının en değerli parçalarından biridir. Antik çağlardan beri dayanıklı ve hoş kokulu odunuyla tapınaklarda, gemilerde ve saraylarda kullanılan sedir, bugün de park ve büyük bahçelerin en asil ağaçları arasında yer alır. Yatay katmanlar halinde açılan dalları, mavimsi yeşil iğneleri ve fıçı biçimli kozalaklarıyla, yaşlandıkça daha da etkileyici bir görünüm kazanır.
 
 ## Sedir türleri
 
@@ -96,7 +96,7 @@ Sedirin yatay dalları, yoğun ve ıslak karı tutabilir. Kar yükü altında da
 
 - **İğnelerde kahverengileşme:** Kışın kuru rüzgâr ve güneşle oluşan kış yanığı, kuraklık ya da kök sorunlarının belirtisi olabilir. Kış yanığı için [iğne yapraklılarda kış yanığı](/igne-yapraklilarda-kis-yanigi) yazımıza bakabilirsiniz.
 - **Kök çürümesi:** Su tutan ağır topraklarda görülür.
-- **Zararlılar:** Yaprak bitleri ve bazı iğne yaprak zararlıları görülebilir. Ciddi bir zararlı sorunu fark ederseniz müşteri hizmetlerimize danışın.
+- **Zararlılar:** Yaprak bitleri ve bazı iğne yaprak zararlıları görülebilir. Ciddi bir zararlı sorunu fark ederseniz il ya da ilçe tarım ve orman müdürlüğüne danışın.
 
 ## Sedir ağacı neden bu kadar değerli?
 
@@ -143,7 +143,7 @@ gorsel_alt: Hindistan cevizi kabuğundan elde edilen lifli kahverengi malzeme
 urunler: cocopeat-hindistan-cevizi-torfu-5-kg, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, cocopeat-ve-tarim-perliti-avantaj-paketi
 kisaca: Hindistan cevizi torfu, üretim sürecinde ve hammaddenin deniz kenarındaki kökeni nedeniyle bir miktar tuz içerebilir. Kaliteli ürünler genellikle önceden yıkanmış ve tamponlanmış olarak satılır. Tuzu yüksek ya da yıkanmamış cocopeat, kullanılmadan önce bol temiz suyla birkaç kez ıslatılıp süzülerek yıkanmalıdır.
 @govde
-Cocopeat yıkama, hindistan cevizi torfu kullanan pek çok kişinin duyduğu ama tam olarak neden gerekli olduğunu bilmediği bir işlemdir. Hindistan cevizi torfu, ya da yaygın adıyla cocopeat, son yıllarda torfun yerine ya da onunla birlikte kullanılan popüler bir yetiştirme ortamıdır. Hafif, havadar, su tutma kapasitesi yüksek ve yenilenebilir bir kaynaktan elde edilir. Ancak bazı cocopeat ürünleri, içerdikleri tuzlar nedeniyle hassas fidelere ve köklere zarar verebilir. Bu yazıda bu malzemenin neden tuz içerebildiğini, hangi ürünlerin yıkama gerektirdiğini ve yıkamanın nasıl yapıldığını anlatıyoruz.
+Cocopeat yıkama, hindistan cevizi torfu kullanan pek çok kişinin duyduğu ama tam olarak neden gerekli olduğunu bilmediği bir işlemdir. Hindistan cevizi torfu, ya da yaygın adıyla cocopeat, son yıllarda torfun yerine ya da onunla birlikte kullanılan popüler bir yetiştirme ortamıdır. Hafif, havadar, su tutma kapasitesi yüksek ve yenilenebilir bir kaynaktan elde edilir. Ancak bazı cocopeat ürünleri, içerdikleri tuzlar nedeniyle hassas fidelere ve köklere zarar verebilir.
 
 ## Cocopeat nedir?
 
@@ -226,6 +226,13 @@ Cocopeat su tutma kapasitesi yüksek bir malzemedir. Perlitle karıştırıldı�
 
 ## Hangi işlerde yıkama daha önemli?
 
+| Kullanım | Yıkama gereği |
+| --- | --- |
+| Tohum çimlendirme ve fide | Çok önemli; genç kökler tuza hassastır |
+| Topraksız yetiştirme | Çok önemli; besin çözeltisinin dengesi bozulmasın |
+| Saksı toprağına az oranda katkı | Önemli; yıkanmış ürün tercih edilir |
+| Malç olarak yüzeye serme | Daha az önemli |
+
 Her kullanımda aynı titizlik gerekmez. Tuza en hassas olan aşamalar şunlardır:
 
 - **Tohum ekimi:** Çimlenen tohumun ilk kökleri tuza karşı çok savunmasızdır. Fide viyollerinde kullanılacak malzemeyi mutlaka iyi hazırlayın.
@@ -278,9 +285,17 @@ gorsel_alt: Beyaz çiçekleri ve küçük kırmızı meyveleriyle bir yaban çil
 urunler: albion-cilek-fidesi-6-adet, albion-cilek-fidesi-ciceli-12-adet, albion-cilek-fidesi-ciceli-30-adet, hg-cilek-topragi, hasturk-sivi-solucan-gubresi, cilek-yetistirme-seti
 kisaca: Çilek neden küçük kalır sorusunun en sık cevapları; bitkilerin yaşlanması, yetersiz tozlaşma, meyve döneminde susuzluk, sık dikim ve fazla kol bırakılmasıdır. Besin dengesizliği, aşırı sıcak ve çeşidin kendisi de meyve iriliğini etkiler. Bitkileri birkaç yılda bir yenilemek ve düzenli sulamak iri meyvenin anahtarıdır.
 @govde
-Çilek neden küçük kalır sorusu, çilek yetiştiren pek çok kişinin bir süre sonra karşılaştığı bir sorudur. İlk yıl iri ve lezzetli meyveler veren çilek bitkileri, birkaç yıl sonra küçük, şekilsiz ve az sayıda meyve vermeye başlayabilir. Bazen de daha ilk sezondan meyveler beklenenden küçük çıkar. Bu durumun tek bir nedeni yoktur; bitkinin yaşı, tozlaşma, sulama, bakım ve çeşit gibi pek çok etken meyve iriliğini belirler. Bu yazıda çileklerin küçük kalmasının başlıca nedenlerini ve iri, düzgün çilek yetiştirmenin yollarını anlatıyoruz.
+Çilek neden küçük kalır sorusu, çilek yetiştiren pek çok kişinin bir süre sonra karşılaştığı bir sorudur. İlk yıl iri ve lezzetli meyveler veren çilek bitkileri, birkaç yıl sonra küçük, şekilsiz ve az sayıda meyve vermeye başlayabilir. Bazen de daha ilk sezondan meyveler beklenenden küçük çıkar. Bu durumun tek bir nedeni yoktur; bitkinin yaşı, tozlaşma, sulama, bakım ve çeşit gibi pek çok etken meyve iriliğini belirler.
 
 ## Çilek neden küçük kalır: kısa teşhis
+
+| Gözlem | En olası neden |
+| --- | --- |
+| Meyveler yıldan yıla küçülüyor | Bitkiler yaşlandı |
+| Meyve şekli bozuk, bir tarafı gelişmemiş | Yetersiz tozlaşma |
+| Meyve dönemi sıcak ve kuru geçti | Susuzluk ve sıcak stresi |
+| Bitkiler birbirine girmiş, her yer kol dolu | Sık dikim ve fazla kol |
+| Yapraklar çok gür, meyve az | Fazla azot |
 
 Sorunun kaynağını bulmak için önce meyvelere ve bitkiye yakından bakın. Meyveler küçük ama düzgün şekilliyse genellikle bitki yaşı, susuzluk, sıklık ya da sıcak öne çıkar. Meyveler küçük ve çarpık, bir tarafı gelişmemiş ise en olası neden tozlaşma eksikliğidir. Yapraklar bol, kollar uzun ama meyve az ve küçükse fazla azottan şüphelenin. Yapraklarda leke, kuruma ya da bitkilerde genel bir çöküş varsa hastalık ihtimalini değerlendirin. Aşağıda her nedeni ve çözümünü ayrı ayrı anlatıyoruz.
 
@@ -396,10 +411,10 @@ ozet: Bazı bitkiler çelikle zor köklenir ama dalları toprağa değdiğinde k
 etiketler: daldırma, bitki çoğaltma, hava daldırması, fidan üretimi, bahçe teknikleri
 gorsel: p15-daldirma
 gorsel_alt: Bir ficus dalında yapılmış, nemli malzemeyle sarılı hava daldırması
-urunler: budama-makasi, hg-premium-fide-topragi, hasturk-kati-solucan-gubresi
+urunler: hg-premium-fide-topragi, hasturk-kati-solucan-gubresi
 kisaca: Daldırma ile çoğaltma, bir dalın ana bitkiden ayrılmadan toprakla ya da nemli bir ortamla örtülerek köklendirilmesidir. Dal, köklenme süresince ana bitkiden beslendiği için başarı oranı yüksektir. Basit daldırma, uç daldırma, tepe daldırma ve hava daldırması başlıca yöntemlerdir. Kökler oluştuktan sonra dal kesilip yeni yerine dikilir.
 @govde
-Daldırma ile çoğaltma, bahçecilikte bilinen en eski ve en güvenilir çoğaltma yöntemlerinden biridir. Doğada da kendiliğinden gerçekleşir: yere değen bir böğürtlen dalı ya da toprağa yaslanan bir hanımeli sürgünü, kısa süre sonra temas ettiği yerden kök salar. Bu yöntemin en büyük avantajı, dalın köklenme süresince ana bitkiye bağlı kalması ve ondan su ve besin almaya devam etmesidir. Bu sayede çelikle zor köklenen pek çok bitki bile daldırmayla kolayca çoğaltılabilir. Bu yazıda farklı daldırma yöntemlerini, hangi bitkilerde kullanıldığını ve adım adım nasıl yapıldığını anlatıyoruz.
+Daldırma ile çoğaltma, bahçecilikte bilinen en eski ve en güvenilir çoğaltma yöntemlerinden biridir. Doğada da kendiliğinden gerçekleşir: yere değen bir böğürtlen dalı ya da toprağa yaslanan bir hanımeli sürgünü, kısa süre sonra temas ettiği yerden kök salar. Bu yöntemin en büyük avantajı, dalın köklenme süresince ana bitkiye bağlı kalması ve ondan su ve besin almaya devam etmesidir. Bu sayede çelikle zor köklenen pek çok bitki bile daldırmayla kolayca çoğaltılabilir.
 
 ## Daldırma neden işe yarar?
 
@@ -475,7 +490,7 @@ Daldırılan dalın köklendiğini anlamak için dalı hafifçe çekin; direnç 
 3. Ardından kök topunu bozmadan sökün ve yeni yerine ya da saksıya dikin.
 4. Bol can suyu verin ve ilk haftalarda doğrudan güneşten koruyun.
 
-[ürün:budama-makasi,hg-premium-fide-topragi]
+[ürün:hg-premium-fide-topragi]
 
 ## Daldırma ile çoğaltmada sık yapılan hatalar
 
@@ -528,7 +543,7 @@ gorsel_alt: Bir baklagil bitkisinin köklerinde görülen azot bağlayan bakteri
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Bakteriyel gübre, toprağa ya da tohuma uygulanan, bitkilere faydalı canlı mikroorganizmaları içeren bir üründür. Bu canlılar havadaki azotu bağlayabilir, bağlı fosforu çözebilir ve kök gelişimini destekleyebilir. Besin gübrelerinin yerini tamamen tutmaz; organik maddece zengin, canlı bir toprakla birlikte en iyi sonucu verir.
 @govde
-Bakteriyel gübre, son yıllarda sürdürülebilir tarım ve organik bahçecilikle ilgilenenlerin sıkça duyduğu bir kavramdır. Mikrobiyal gübre ya da biyolojik gübre olarak da bilinen bu ürünler, klasik gübreler gibi doğrudan besin vermez; bunun yerine bitkilere besin sağlayan ya da besin almalarını kolaylaştıran canlı mikroorganizmalar içerir. Toprakta doğal olarak yaşayan milyarlarca bakteri ve mantar, bitkilerle sürekli bir iş birliği içindedir. Bu yazıda bu mikroorganizmaların toprakta ne işe yaradığını, mikrobiyal gübrelerin türlerini, nasıl kullanılması gerektiğini ve onlardan ne beklenip ne beklenmemesi gerektiğini anlatıyoruz.
+Bakteriyel gübre, son yıllarda sürdürülebilir tarım ve organik bahçecilikle ilgilenenlerin sıkça duyduğu bir kavramdır. Mikrobiyal gübre ya da biyolojik gübre olarak da bilinen bu ürünler, klasik gübreler gibi doğrudan besin vermez; bunun yerine bitkilere besin sağlayan ya da besin almalarını kolaylaştıran canlı mikroorganizmalar içerir. Toprakta doğal olarak yaşayan milyarlarca bakteri ve mantar, bitkilerle sürekli bir iş birliği içindedir.
 
 ## Toprak canlıları ve bitkiler
 
@@ -642,9 +657,15 @@ gorsel_alt: Toprakta iki çenek yaprağı ve ilk gerçek yaprağını çıkarmı
 urunler: arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet, hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu
 kisaca: Salatalık fidesi, bahçeye dikimden yalnız üç dört hafta önce, ılık bir ortamda tek tek küçük saksılara ekilerek yetiştirilir. Salatalık köklerinin bozulmasını sevmediği için şaşırtmadan kaçınılır. Bol ışık, ılık ortam ve ölçülü sulama sağlıklı fidelerin anahtarıdır. Fideler, son don geçip toprak ısındıktan sonra sertleştirilerek dikilir.
 @govde
-Salatalık fidesi yetiştirmek, yaz sofralarının vazgeçilmezi olan salatalığı erkenden hasat etmenin en iyi yoludur. Salatalık, kabakgiller ailesinden hızlı büyüyen, sıcağı seven bir sebzedir. Tohumu doğrudan bahçeye de ekilebilir; ancak fideden başlamak, özellikle serin ilkbaharların yaşandığı bölgelerde hasadı birkaç hafta öne çeker ve genç bitkileri ilk haftalarda soğuktan ve zararlılardan korur. Ancak salatalık, domates ve biber fidelerinden farklı olarak fide döneminde uzun süre bekletilmeyi ve köklerinin bozulmasını sevmez. Bu yazıda salatalık fidesini doğru zamanda ekmeyi, bakımını ve bahçeye dikimini anlatıyoruz. Salatalığın genel yetiştiriciliği için [salatalık yetiştirme](/salatalik-yetistirme) yazımıza göz atabilirsiniz.
+Salatalık fidesi yetiştirmek, yaz sofralarının vazgeçilmezi olan salatalığı erkenden hasat etmenin en iyi yoludur. Salatalık, kabakgiller ailesinden hızlı büyüyen, sıcağı seven bir sebzedir. Tohumu doğrudan bahçeye de ekilebilir; ancak fideden başlamak, özellikle serin ilkbaharların yaşandığı bölgelerde hasadı birkaç hafta öne çeker ve genç bitkileri ilk haftalarda soğuktan ve zararlılardan korur. Ancak salatalık, domates ve biber fidelerinden farklı olarak fide döneminde uzun süre bekletilmeyi ve köklerinin bozulmasını sevmez. Salatalığın genel yetiştiriciliği için [salatalık yetiştirme](/salatalik-yetistirme) yazımıza göz atabilirsiniz.
 
 ## Salatalık fidesi ne zaman ekilir?
+
+| Bölge | Fide ekimi (korunaklı ortamda) | Bahçeye dikim |
+| --- | --- | --- |
+| Ilık kıyı bölgeleri | Mart | Nisan |
+| Geçit bölgeleri | Nisan başı | Mayıs başı |
+| İç ve soğuk bölgeler | Nisan sonu–mayıs başı | Mayıs sonu–haziran başı |
 
 Salatalık fide yetiştiriciliğindeki en önemli kural, tohumları çok erken ekmemektir. Salatalık çok hızlı büyür ve viyolde uzun süre beklediğinde boylanır, kökleri sıkışır ve dikimden sonra zor tutar.
 
@@ -766,7 +787,7 @@ gorsel_alt: Sebzelerle dolu ahşap yükseltilmiş bahçe yatakları ve araların
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, moduler-yukseltilmis-bahce-yatagi-sekilli-no-11-140x85, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Yükseltilmiş yatak ölçüsü belirlenirken en önemli kural, yatağın ortasına üzerine basmadan uzanabilmektir. Her iki taraftan erişilen yataklar genellikle bir metreyi biraz aşan genişlikte, duvara dayalı yataklar daha dar yapılır. Yükseklik, yetiştirilecek bitkiye ve kullanıcının ihtiyacına göre seçilir. Yataklar arasında rahat bir yürüme yolu bırakılmalıdır.
 @govde
-Yükseltilmiş yatak ölçüsü, bahçe yatağı kurmaya karar verenlerin ilk sorduğu sorulardan biridir. Yükseltilmiş bahçe yatakları, toprağın sıkışmasını önler, drenajı iyileştirir, ilkbaharda toprağın daha erken ısınmasını sağlar ve eğilmeyi azaltarak bahçe işlerini kolaylaştırır. Ancak bu avantajlardan tam olarak yararlanmak için yatağın doğru ölçülerde kurulması gerekir. Çok geniş bir yatağın ortasına ulaşamazsınız, çok alçak bir yatak bel ağrısı yapabilir, çok yüksek bir yatak ise gereğinden fazla toprak ister. Bu yazıda yükseltilmiş yatakların en, boy ve yüksekliğini nasıl belirleyeceğinizi ve ne kadar toprağa ihtiyaç duyacağınızı anlatıyoruz.
+Yükseltilmiş yatak ölçüsü, bahçe yatağı kurmaya karar verenlerin ilk sorduğu sorulardan biridir. Yükseltilmiş bahçe yatakları, toprağın sıkışmasını önler, drenajı iyileştirir, ilkbaharda toprağın daha erken ısınmasını sağlar ve eğilmeyi azaltarak bahçe işlerini kolaylaştırır. Ancak bu avantajlardan tam olarak yararlanmak için yatağın doğru ölçülerde kurulması gerekir. Çok geniş bir yatağın ortasına ulaşamazsınız, çok alçak bir yatak bel ağrısı yapabilir, çok yüksek bir yatak ise gereğinden fazla toprak ister.
 
 ## Yükseltilmiş yatak ölçüsü: önce genişlik
 
@@ -850,6 +871,14 @@ Yükseltilmiş yatağın kurulum adımları, zemin hazırlığı ve doldurma kat
 
 ## Hızlı özet
 
+| Ölçü | Her iki yandan erişilen yatak | Duvara dayalı yatak |
+| --- | --- | --- |
+| Genişlik | Yaklaşık 100–120 cm | Yaklaşık 60–80 cm |
+| Uzunluk | Alana göre; 2–3 m taşıması ve dolaşması kolaydır | Alana göre |
+| Yükseklik (yapraklı sebze, ot) | 25–30 cm | 25–30 cm |
+| Yükseklik (kök sebzeler, domates) | 40 cm ve üzeri | 40 cm ve üzeri |
+| Yürüme yolu | En az 45–60 cm, el arabası için daha geniş | — |
+
 - İki taraftan erişilen yataklarda genişlik: yaklaşık bir metre ile bir metre yirmi santim.
 - Tek taraftan erişilen yataklarda genişlik: yaklaşık altmış ile yetmiş santim.
 - Pratik uzunluk: iki ile dört metre.
@@ -887,7 +916,7 @@ gorsel_alt: Yeşil yaprakları arasında olgunlaşan kırmızı ve olgunlaşmam�
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, ortanca-bogurtlen-acelya-topragi
 kisaca: Ahududu gübreleme, ilkbaharda yeni sürgünler çıkmaya başladığında yapılan ana besleme ve bol organik malç üzerine kuruludur. Ahududu hafif asidik, organik maddece zengin ve nemli toprakları sever. Meyve döneminde potasyumu gözeten bir besleme meyve kalitesini artırır. Aşırı azot ve yaz sonundan sonra verilen gübre zarar verebilir.
 @govde
-Ahududu gübreleme, bu lezzetli meyveyi bahçesinde yetiştirenlerin verimi artırmak için dikkat etmesi gereken bakım adımlarından biridir. Ahududu, çok yıllık bir kök sistemi üzerinde her yıl yeni sürgünler çıkaran ve bu sürgünlerde meyve veren bir bitkidir. Yazlık çeşitlerde sürgünler bir yıl büyür, ikinci yıl meyve verip kurur; güzlük çeşitler ise aynı yılın sürgünlerinde meyve verir. Bu sürekli yenilenme, bitkinin her yıl yeterli besin almasını gerektirir. Ancak ahududu aşırı beslemeyi de sevmez. Bu yazıda ahududuyu doğru zamanda, doğru malzemeyle ve doğru miktarda beslemenin yollarını anlatıyoruz. Ahududu yetiştiriciliğinin genel bilgileri için [ahududu yetiştirme](/ahududu-yetistirme) yazımıza göz atabilirsiniz.
+Ahududu gübreleme, bu lezzetli meyveyi bahçesinde yetiştirenlerin verimi artırmak için dikkat etmesi gereken bakım adımlarından biridir. Ahududu, çok yıllık bir kök sistemi üzerinde her yıl yeni sürgünler çıkaran ve bu sürgünlerde meyve veren bir bitkidir. Yazlık çeşitlerde sürgünler bir yıl büyür, ikinci yıl meyve verip kurur; güzlük çeşitler ise aynı yılın sürgünlerinde meyve verir. Bu sürekli yenilenme, bitkinin her yıl yeterli besin almasını gerektirir. Ancak ahududu aşırı beslemeyi de sevmez. Ahududu yetiştiriciliğinin genel bilgileri için [ahududu yetiştirme](/ahududu-yetistirme) yazımıza göz atabilirsiniz.
 
 ## Ahududu hangi toprağı sever?
 
@@ -910,6 +939,13 @@ Ahududu uzun yıllar aynı yerde kalacağı için dikimden önce toprağı iyi h
 [ürün:ortanca-bogurtlen-acelya-topragi]
 
 ## Ahududu gübreleme ne zaman yapılır?
+
+| Dönem | Besleme |
+| --- | --- |
+| İlkbahar, sürgünler çıkarken | Ana besleme: olgun kompost ya da dengeli gübre ve malç |
+| Çiçeklenme ve meyve dönemi | Potasyumu gözeten hafif destek, düzenli sulama |
+| Hasattan sonra | Gerekirse hafif organik besleme |
+| Yaz sonu ve sonrası | Azotlu gübre verilmez |
 
 ### İlkbahar: ana besleme
 
@@ -960,7 +996,7 @@ Kuru toprakta besinler köklere ulaşamaz; bu yüzden en iyi besleme bile düzen
 - **Demir eksikliği:** Özellikle kireçli topraklarda, genç yapraklarda damarlar yeşil kalırken damar aralarının sararması. Ayrıntılar için [bitkilerde demir eksikliği](/bitkilerde-demir-eksikligi) yazımıza bakabilirsiniz.
 - **Magnezyum eksikliği:** Yaşlı yapraklarda damar arası sararma ve kızarma.
 
-Belirtiler birbirine karışabileceği için, ciddi sorunlarda toprak ve yaprak analizi yaptırmak ve sonucu müşteri hizmetlerimizle değerlendirmek en doğrusudur.
+Belirtiler birbirine karışabileceği için, ciddi sorunlarda toprak ve yaprak analizi yaptırmak ve sonucu bir ziraat mühendisiyle değerlendirmek en doğrusudur.
 
 ## Ahududu gübreleme hataları
 
@@ -1008,7 +1044,7 @@ gorsel_alt: Ortadan kesilmiş bir domatesin içinde filizlenmeye başlamış toh
 urunler: ayas-beyaz-bodur-domates-ata-tohumu-50-adet, turuncu-salkim-domates-ata-tohumu-50-adet
 kisaca: Domates tohumu almak için açık tozlaşan bir çeşidin tam olgun ve sağlıklı meyvesi seçilir. Tohumlar jöle kısmıyla birlikte bir kaba alınır ve birkaç gün fermente edilir. Ardından yıkanan tohumlar tabak ya da süzgeç üzerinde iyice kurutulur ve etiketlenerek serin, kuru ve karanlık bir yerde saklanır.
 @govde
-Domates tohumu alma, kendi bahçesinde ata tohumu domates yetiştirenlerin en keyifli uğraşlarından biridir. Bir yaz boyunca tadına doyamadığınız bir domatesin tohumunu almak, gelecek yıl aynı lezzeti yeniden yaşamanın ve bu çeşidi yaşatmanın en güzel yoludur. Domates, kendi kendini tozlayan bir bitki olduğu için tohumu almak en kolay sebzelerden biridir. Ancak tohumların sağlıklı ve uzun ömürlü olması için birkaç önemli adıma dikkat etmek gerekir. Bu yazıda doğru meyveyi seçmekten tohumları saklamaya kadar tüm adımları anlatıyoruz.
+Domates tohumu alma, kendi bahçesinde ata tohumu domates yetiştirenlerin en keyifli uğraşlarından biridir. Bir yaz boyunca tadına doyamadığınız bir domatesin tohumunu almak, gelecek yıl aynı lezzeti yeniden yaşamanın ve bu çeşidi yaşatmanın en güzel yoludur. Domates, kendi kendini tozlayan bir bitki olduğu için tohumu almak en kolay sebzelerden biridir. Ancak tohumların sağlıklı ve uzun ömürlü olması için birkaç önemli adıma dikkat etmek gerekir.
 
 ## Hangi domatesten tohum alınır?
 
@@ -1034,6 +1070,13 @@ Marketten alınan domateslerin çoğu hibrit çeşitlerdir. Ayrıca hangi çeşi
 [ürün:ayas-beyaz-bodur-domates-ata-tohumu-50-adet,turuncu-salkim-domates-ata-tohumu-50-adet]
 
 ## Domates tohumu alma adım adım
+
+1. Tam olgun, sağlıklı bir meyveyi ikiye kesin.
+2. Tohumları jöle kısmıyla birlikte bir kavanoza alın, biraz su ekleyin.
+3. Kavanozu oda sıcaklığında iki üç gün bekletin; üstte ince bir küf tabakası oluşabilir.
+4. Dibe çöken tohumları bol suyla yıkayın, yüzenleri atın.
+5. Tohumları tabak ya da ince süzgeç üzerinde, güneş almayan havadar bir yerde bir iki hafta kurutun.
+6. Kuruyan tohumları etiketli bir zarfa koyup serin, kuru ve karanlık bir yerde saklayın.
 
 ### 1. Meyveyi kesin
 
@@ -1127,10 +1170,10 @@ ozet: Zarif çiçekleri ve kılıç biçimli yapraklarıyla süsen, az bakım is
 etiketler: süsen, iris, rizomlu bitkiler, bahçe çiçekleri, kurağa dayanıklı bitkiler
 gorsel: p15-susen
 gorsel_alt: Beyaz ve mor tonlarında açmış iri bir sakallı süsen çiçeği
-urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, raco-cicek-ve-bitki-sogani-ekme-aleti, hasturk-kati-solucan-gubresi
+urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hg-soganli-ve-yumrulu-bitkiler-topragi, hasturk-kati-solucan-gubresi
 kisaca: Süsen yetiştirme, özellikle sakallı süsenlerde oldukça kolaydır. Rizomlar yaz sonunda, güneşli ve iyi süzülen bir yere, üst kısmı toprak yüzeyinde kalacak şekilde sığ dikilir. Süsen kurağa dayanıklıdır ve aşırı sulamayı sevmez. Çiçeklenmeden sonra çiçek sapları kesilir; kalabalıklaşan kümeler birkaç yılda bir bölünür.
 @govde
-Süsen yetiştirme, bahçesine her ilkbahar sonu gösterişli çiçekler katmak isteyen ama çok fazla bakıma vakit ayıramayanlar için harika bir seçimdir. Süsen, ya da yaygın adıyla iris, mor, mavi, beyaz, sarı, turuncu, bordo ve iki renkli tonlarıyla çok geniş bir renk yelpazesine sahiptir. Kılıç biçimli dik yaprakları, çiçek açmadığı dönemde bile bahçeye düzenli bir görünüm verir. Ülkemizde de doğal olarak yetişen pek çok süsen türü bulunur; eski mezarlıklarda ve köy bahçelerinde yıllarca bakımsız kalmasına rağmen her yıl açan süsenler, bu bitkinin dayanıklılığının en güzel örneğidir. Bu yazıda süsen yetiştirmeyi, özellikle bahçelerde en yaygın olan sakallı süsen üzerinden anlatıyoruz.
+Süsen yetiştirme, bahçesine her ilkbahar sonu gösterişli çiçekler katmak isteyen ama çok fazla bakıma vakit ayıramayanlar için harika bir seçimdir. Süsen, ya da yaygın adıyla iris, mor, mavi, beyaz, sarı, turuncu, bordo ve iki renkli tonlarıyla çok geniş bir renk yelpazesine sahiptir. Kılıç biçimli dik yaprakları, çiçek açmadığı dönemde bile bahçeye düzenli bir görünüm verir. Ülkemizde de doğal olarak yetişen pek çok süsen türü bulunur; eski mezarlıklarda ve köy bahçelerinde yıllarca bakımsız kalmasına rağmen her yıl açan süsenler, bu bitkinin dayanıklılığının en güzel örneğidir.
 
 ## Süsen türleri
 
@@ -1169,7 +1212,7 @@ Sakallı süsenler için en uygun dikim zamanı, çiçeklenmeden sonra yaz ortas
 
 Rizomları derine dikmek, süsenin çiçek açmamasının en yaygın nedenlerinden biridir.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 Soğanlı ve rizomlu çiçeklerin dikimi hakkında genel bilgiler için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza göz atabilirsiniz.
 

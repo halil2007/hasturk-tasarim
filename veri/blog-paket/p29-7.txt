@@ -9,7 +9,7 @@ seo_baslik: Serada Biber Yetiştirme: Dikimden Hasada Rehber
 seo_aciklama: Serada biber yetiştirme nasıl yapılır? Fide dikimi, sera sıcaklığı, destek, sulama, çiçek dökümü, hastalık kontrolü ve hasat için adım adım rehber.
 ozet: Serada biber yetiştirme, sıcağı seven bitkiye kontrollü bir ortam sağlar ama çiçek dökümü, nem ve kalsiyum sorunlarını yönetmeyi ister. Fide dikimini, sıcaklık aralığını, desteklemeyi, sulama ve beslemeyi, hastalık önlemlerini ve hasat dönemini anlattık.
 etiketler: sera biberi, serada biber, biber fidesi, çiçek dökümü, dolma biber, kapya biber
-gorsel: bekliyor
+gorsel: p29-serada-biber
 gorsel_alt: Sera içinde destek ipine bağlanmış, yeşil ve kırmızı meyveli biber bitkileri
 urunler: altinvadi-dolma-biber-tohumu-10-gr, arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik, hg-bol-verimli-sebze-topragi
 kisaca: Serada biber yetiştirme, fideyi gece sıcaklığı 15 derecenin altına inmediğinde sıraya dikip desteğe bağlamakla başlar. Biber 20-28 derecede rahat eder; 32 derecenin üstünde ve 15 derecenin altında çiçek döker. Düzenli sulama, kalsiyum dengesi, havalandırma ve sık hasat verimi korur. Dolma ve kapya tipleri ısıtmasız seranın en yaygın biberleridir.
@@ -103,10 +103,10 @@ seo_baslik: Tuzak Bitkiler: Zararlıyı Asıl Bitkiden Uzak Tutmak
 seo_aciklama: Tuzak bitkiler nedir, nasıl çalışır? Kapuçin, turp ve hardal gibi bitkilerin zararlıyı yönlendirme mantığı, ekim yeri, sınırlar ve ne zaman işe yaramadığı.
 ozet: Tuzak bitkiler, zararlının tercih ettiği bir bitkiyi asıl ürünün yakınına ekerek zararı oraya yönlendirme yöntemidir. Nasıl çalıştığını, hangi bitkilerin hangi zararlı için denendiğini, ekim yerini, yönetimi ve yöntemin sınırlarını dürüstçe anlattık.
 etiketler: tuzak bitki, zararlı yönetimi, arkadaş bitkiler, kadife çiçeği, hardal, bahçe ekolojisi
-gorsel: bekliyor
+gorsel: p29-tuzak-bitkiler
 gorsel_alt: Sebze tarhının kenarında yetişen turuncu kadife çiçekleri ve kırmızı yapraklı hardal otu
 urunler: altinvadi-karagoz-kadife-cicegi-tohumu, kirmizi-yaprakli-hardal-otu-fidesi-6-adet, altinvadi-toros-kirmizisi-turp-tohumu
-kisaca: Tuzak bitkiler, zararlının asıl bitkiden daha çok tercih ettiği bir bitkiyi tarhın kenarına ekerek zararı oraya çekme yöntemidir. Örneğin yaprak bitinin hoşlandığı bitkiler, turp ve hardal yapraklarını yiyen pire böceğine yem olur. Etkisi koşula bağlıdır ve tek başına bir çözüm değildir; gözlem ve temizlikle birlikte işe yarar.
+kisaca: Tuzak bitkiler, zararlının asıl bitkiden daha çok tercih ettiği bir bitkiyi tarhın kenarına ekerek zararı oraya çekme yöntemidir. Örneğin kapuçin yaprak bitini, turp ve hardal ise lahanaya gelen pire böceğini kendine çeker. Etkisi koşula bağlıdır ve tek başına bir çözüm değildir; gözlem ve temizlikle birlikte işe yarar.
 @govde
 Bahçede zararlıyla uğraşmanın iki yolu vardır: Onu yok etmeye çalışmak ya da yönünü değiştirmek. Tuzak bitkiler ikinci yolu seçer. Zararlıya asıl ürününden daha cazip bir bitki sunar, zararın oraya yoğunlaşmasını sağlar ve böylece sebzeyi korur. Yöntem kâğıt üzerinde şık görünür; uygulamada ise dikkatli düşünmeyi, gözlemi ve gerçekçi beklentiyi gerektirir. Aşağıda tuzak bitkilerin mantığını, örneklerini ve sınırlarını anlattık.
 

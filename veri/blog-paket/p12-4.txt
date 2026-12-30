@@ -215,16 +215,16 @@ ozet: Patlıcan, fidesi en yavaş ve en sıcakta gelişen sebzelerden biridir. D
 etiketler: patlıcan, patlıcan fidesi, fide yetiştirme, viyol, sebze bahçesi
 gorsel: p12-patlican-fide
 gorsel_alt: Küçük saksılarda gelişen genç patlıcan fideleri
-urunler: altinvadi-patlican-tohumu-aydin-siyahi-10-gr, hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu
-kisaca: Patlıcan fidesi yetiştirme, tohumların dikimden yaklaşık 45–60 gün önce sıcak bir ortamda viyole ekilmesiyle başlar. Tohumlar toprak sıcaklığı 19 °C'nin üzerindeyken 8–15 günde çimlenir. Fideler bol ışık, ılık ortam ve düzenli ama aşırı olmayan sulama ister. Gece sıcaklığı 10 °C'nin üzerine çıkınca, sertleştirilmiş fideler bahçeye dikilir.
+urunler: altinvadi-patlican-tohumu-aydin-siyahi-10-gr, hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit-superfine-50-lt
+kisaca: Patlıcan fidesi yetiştirme, tohumların dikimden yaklaşık 55–70 gün önce sıcak bir ortamda viyole ekilmesiyle başlar. Tohumlar toprak sıcaklığı 19 °C'nin üzerindeyken 8–15 günde çimlenir. Fideler bol ışık, ılık ortam ve düzenli ama aşırı olmayan sulama ister. Gece sıcaklığı 10 °C'nin üzerine çıkınca, sertleştirilmiş fideler bahçeye dikilir.
 @govde
 Patlıcan fidesi yetiştirme, sebze bahçesi sezonunun en erken başlayan işlerinden biridir. Patlıcan, domates ve biberle aynı aileden olmasına rağmen fidesi daha yavaş gelişir ve sıcaklığa daha duyarlıdır. Bu nedenle tohumların erken ekilmesi, sıcak tutulması ve sabırla büyütülmesi gerekir. Kışın son haftaları ve ilkbahar başı, patlıcan tohumlarını ekmek için doğru zamandır. Bu yazıda tohumdan dikime kadar patlıcan fidesi yetiştirmenin tüm adımlarını anlatıyoruz.
 
 ## Patlıcan fidesi yetiştirme: ne zaman ekilmeli?
 
-Patlıcan fidesinin bahçeye dikilmeye hazır hale gelmesi, ekimden itibaren yaklaşık 45–60 gün sürer. Serin ortamlarda bu süre uzayabilir. Fideler, son don tehlikesi geçtikten ve gece sıcaklığı sürekli olarak 10 °C'nin üzerine çıktıktan sonra dikilir. Bölgelere göre bu tarih genellikle nisan sonu ile mayıs ortası arasındadır.
+Patlıcan fidesinin bahçeye dikilmeye hazır hale gelmesi, ekimden itibaren yaklaşık 55–70 gün, yani 8–10 hafta sürer. Serin ortamlarda bu süre uzayabilir. Fideler, son don tehlikesi geçtikten ve gece sıcaklığı sürekli olarak 10 °C'nin üzerine çıktıktan sonra dikilir. Bölgelere göre bu tarih genellikle nisan sonu ile mayıs ortası arasındadır.
 
-Ekim tarihini belirlemek için bölgenizdeki dikim tarihinden geriye doğru yaklaşık iki ay sayın. Çok erken ekim, fidelerin küçük viyol gözlerinde fazla beklemesine ve boylanmasına yol açar. Çok geç ekim ise sezonun kısalmasına ve hasadın gecikmesine neden olur. Boylanma sorununu önlemek için [fide neden boylanır](/fide-neden-boylanir) yazımızdaki önerilere göz atabilirsiniz.
+Ekim tarihini belirlemek için bölgenizdeki dikim tarihinden geriye doğru yaklaşık 8–10 hafta sayın. Çok erken ekim, fidelerin küçük viyol gözlerinde fazla beklemesine ve boylanmasına yol açar. Çok geç ekim ise sezonun kısalmasına ve hasadın gecikmesine neden olur. Boylanma sorununu önlemek için [fide neden boylanır](/fide-neden-boylanir) yazımızdaki önerilere göz atabilirsiniz.
 
 ## Tohum seçimi
 
@@ -323,7 +323,7 @@ ozet: Yazın serin bir köşe için tente yerine yaşayan bir gölgelik kurmaya 
 etiketler: pergole, sarmaşık, bahçe tasarımı, asma, begonvil
 gorsel: p12-pergole
 gorsel_alt: Mor salkım çiçekleriyle kaplanmış ahşap pergole altında gölgeli bahçe yolu
-urunler: hg-begonvil-topragi, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hg-begonvil-topragi, hasturk-kati-solucan-gubresi
 kisaca: Bahçede gölgelik oluşturmanın en doğal yolu, pergole ya da kameriyeyi hızlı büyüyen sarmaşıklarla kaplamaktır. Asma yazın gölge, sonbaharda üzüm verir; mor salkım ilkbaharda görkemli çiçek açar; begonvil ve yasemin sıcak bölgelerde renk ve koku katar. Sağlam bir destek, uygun dikim yeri ve düzenli budama başarının anahtarıdır.
 @govde
 Bahçede gölgelik, yaz aylarında bahçenin en çok kullanılan köşesini oluşturur. Kahvaltı masası, kitap okunan bir sandalye ya da çocukların oyun alanı, güneşin yakıcı olduğu saatlerde serin bir gölge ister. Bu gölgeyi tente ya da şemsiyeyle sağlamak mümkündür; ama yaşayan bir gölgelik, yani sarmaşıklarla kaplı bir pergole ya da kameriye, bahçeye bambaşka bir hava katar. Yaprakların altındaki hava, kumaş bir örtünün altındakinden belirgin şekilde daha serindir; çiçekler, kokular ve hatta meyveler de cabası. Kış ayları, gelecek yaz için böyle bir köşe planlamak ve dikim yapmak için ideal bir zamandır.
@@ -620,7 +620,7 @@ ozet: Doğru seçilmiş bir süs ağacı bahçenin karakterini belirler; yanlı�
 etiketler: süs ağaçları, bahçe tasarımı, ağaç dikimi, erguvan, manolya
 gorsel: p12-sus-agac
 gorsel_alt: Bakımlı çim alan üzerinde tek başına duran, yuvarlak taçlı çiçekli bir süs ağacı
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
+urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Bahçeye uygun süs ağaçları seçilirken ağacın olgun boyu ve taç genişliği, kök yapısı, gölge yoğunluğu, iklime uyumu ve bakım ihtiyacı birlikte düşünülmelidir. Küçük bahçeler için erguvan, süs eriği, manolya ve japon akçaağacı gibi sınırlı boylu ağaçlar; daha geniş alanlar için ıhlamur ve çınar gibi büyük ağaçlar uygundur.
 @govde
 Bahçeye uygun süs ağaçları seçmek, bahçe tasarımının en uzun vadeli kararlarından biridir. Bir çiçeği beğenmezseniz gelecek yıl değiştirebilirsiniz; ama bir ağaç onlarca yıl, belki de sizden sonra da bahçede kalacaktır. Doğru seçilmiş bir süs ağacı bahçeye gölge, renk ve karakter katar, kuşlara yuva olur ve mevsimleri bahçenize taşır. Yanlış seçilmiş bir ağaç ise duvarlara, borulara ve komşu bahçelere uzanan kökleri, aşırı büyüyen tacı ve sürekli budama ihtiyacıyla bir yük haline gelebilir. Kış ayları, çıplak köklü fidanların dikimi ve bahçe planlaması için en uygun dönemlerden biridir.
@@ -690,8 +690,6 @@ Dikim çukurunu kök kütlesinin iki katı genişliğinde açın, çukurdan çı
 ## Şekil budaması
 
 Süs ağaçlarında budama, ağacın doğal formunu korumak ve sağlıklı bir taç yapısı oluşturmak için yapılır. İlk yıllarda birbirine sürtünen, içe doğru büyüyen ve zayıf açılı dallar alınır. Kurumuş ve hastalıklı dallar her zaman kesilmelidir. Erguvan ve süs kirazı gibi ilkbaharda çiçek açan ağaçlar, çiçeklenmeden sonra budanmalıdır; aksi halde o yılın çiçek gözleri kesilmiş olur.
-
-[ürün:budama-makasi]
 
 ## Saksıda süs ağacı
 
@@ -793,7 +791,7 @@ Saksı toprağında küf oluşumunun nedenleri için [saksı toprağı neden kü
 - Spreyi çocukların ve evcil hayvanların ulaşamayacağı yerde saklayın.
 - Uygulama sırasında spreyi yüzünüze ve gözlerinize gelmeyecek şekilde kullanın; kapalı ve küçük alanlarda uygulama yaparken ortamı havalandırın.
 - Yenilebilir bitkilerde (sebze, meyve ve mutfak bitkileri) kullanmadan önce ürünün bu bitkiler için uygun olup olmadığını etiketten kontrol edin.
-- Bahçe ve tarla ölçeğindeki mantar hastalıklarında hangi ürünün nasıl kullanılacağını belirlemek için müşteri hizmetlerimize danışın.
+- Bahçe ve tarla ölçeğindeki mantar hastalıklarında hangi ürünün nasıl kullanılacağını belirlemek için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Sık yapılan hatalar
 

@@ -14,7 +14,7 @@ gorsel_alt: Hasattan sonra sapları tarlada bırakılmış, kenarı ormanla çev
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Anız yakma, hasattan sonra tarlada kalan sap ve artıkların ateşe verilmesidir. Bu uygulama toprağın organik maddesini ve toprak canlılarını yok eder, toprağı erozyona açık bırakır, yangın ve hava kirliliğine yol açar. Ülkemizde anız yakmak yasal olarak yasaktır. Anızı toprağa karıştırmak, malç olarak bırakmak ya da balyalamak daha verimli seçeneklerdir.
 @govde
-Anız yakma, ülkemizde ve dünyanın pek çok yerinde hasattan sonra tarlayı hızla temizlemek için başvurulan eski bir alışkanlıktır. Buğday, arpa ya da mısır hasadından sonra tarlada kalan saplar, bir sonraki ekim için engel gibi görülür ve kibritle birkaç saatte yok edilir. Ancak bu kolay görünen yöntemin bedeli, toprak için çok ağırdır. Yanan yalnız saplar değildir; toprağın en değerli varlığı olan organik madde, toprakta yaşayan sayısız canlı, tarla kenarındaki ağaçlar, kuş yuvaları ve zaman zaman da ormanlar bu ateşin içinde kalır. Bu yazıda anız yakmanın zararlarını ve anızı değerlendirmenin daha verimli yollarını anlatıyoruz.
+Anız yakma, ülkemizde ve dünyanın pek çok yerinde hasattan sonra tarlayı hızla temizlemek için başvurulan eski bir alışkanlıktır. Buğday, arpa ya da mısır hasadından sonra tarlada kalan saplar, bir sonraki ekim için engel gibi görülür ve kibritle birkaç saatte yok edilir. Ancak bu kolay görünen yöntemin bedeli, toprak için çok ağırdır. Yanan yalnız saplar değildir; toprağın en değerli varlığı olan organik madde, toprakta yaşayan sayısız canlı, tarla kenarındaki ağaçlar, kuş yuvaları ve zaman zaman da ormanlar bu ateşin içinde kalır.
 
 ## Anız nedir?
 
@@ -55,13 +55,20 @@ Yanma sırasında bitki artıklarındaki azot ve kükürt gibi besinlerin öneml
 
 ## Anız yakma yerine ne yapılabilir?
 
+| Yöntem | Ne sağlar? | Dikkat |
+| --- | --- | --- |
+| Anızı parçalayıp toprağa karıştırmak | Organik madde ve besin geri döner | Ayrışma için nem ve zaman gerekir |
+| Anızı yüzeyde malç olarak bırakmak | Erozyonu ve buharlaşmayı azaltır | Uygun ekim makinesi gerekir |
+| Anıza doğrudan ekim | Toprak işlemeden ekim, yakıt tasarrufu | Ekipman ve deneyim ister |
+| Saman olarak toplamak | Hayvan yemi ve altlık | Toprağa dönen organik madde azalır |
+
 ### Toprağa karıştırmak
 
 Anızı parçalayıp toprağa karıştırmak, organik maddeyi toprağa geri kazandırmanın en doğrudan yoludur. Saplar parçalandıkça daha hızlı ayrışır. Karbonca zengin sapların ayrışması sırasında toprak azotunun bir kısmı geçici olarak bağlanabilir; bu yüzden bir sonraki ekimde bitkinin besin ihtiyacı göz önünde bulundurulmalıdır.
 
 ### Yüzeyde malç olarak bırakmak
 
-Doğrudan ekim ve azaltılmış toprak işleme yöntemlerinde anız yüzeyde bırakılır ve bir sonraki ürün bu artıkların arasına ekilir. Bu yöntem toprağı erozyona karşı korur, nemi saklar ve toprak canlılarını destekler. Bu yöntemleri uygulamak için uygun ekipman ve bilgi gerekir; müşteri hizmetlerimiz yol gösterebilir.
+Doğrudan ekim ve azaltılmış toprak işleme yöntemlerinde anız yüzeyde bırakılır ve bir sonraki ürün bu artıkların arasına ekilir. Bu yöntem toprağı erozyona karşı korur, nemi saklar ve toprak canlılarını destekler. Bu yöntemleri uygulamak için uygun ekipman ve bilgi gerekir; il ve ilçe tarım müdürlükleri yol gösterebilir.
 
 ### Balyalamak
 
@@ -120,7 +127,7 @@ gorsel_alt: Damla sulama borusunun yanında büyüyen, dibine malç serilmiş bi
 urunler: solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Domates sulama, sık ve az yerine derin ve seyrek yapılmalıdır. Toprağın üst birkaç santimi kuruduğunda kök bölgesini iyice ıslatacak bir sulama, köklerin derine inmesini sağlar. Sabah saatleri, damla sulama ve malç idealdir. Düzensiz sulama, meyvelerde çatlama ve çiçek burnu çürüklüğüne yol açar. Saksı domatesleri yazın daha sık su ister.
 @govde
-Domates sulama, domates yetiştiriciliğinde verimi ve meyve kalitesini en çok etkileyen bakım işlerinden biridir. Domates bitkisinin ve meyvelerinin büyük bir kısmı sudur; ancak domates, sanıldığı gibi her gün az az sulanmayı sevmez. Yanlış sulama, sağlıklı görünen bir bitkinin meyvelerinin çatlamasına, ucundan çürümesine ya da tatsız olmasına yol açabilir. Bu yazıda domatesi ne sıklıkla ve ne kadar sulamanız gerektiğini, bahçede ve saksıda doğru sulama yöntemlerini ve en sık yapılan hataları anlatıyoruz.
+Domates sulama, domates yetiştiriciliğinde verimi ve meyve kalitesini en çok etkileyen bakım işlerinden biridir. Domates bitkisinin ve meyvelerinin büyük bir kısmı sudur; ancak domates, sanıldığı gibi her gün az az sulanmayı sevmez. Yanlış sulama, sağlıklı görünen bir bitkinin meyvelerinin çatlamasına, ucundan çürümesine ya da tatsız olmasına yol açabilir.
 
 ## Domates sulama: temel kural
 
@@ -130,6 +137,14 @@ Domates için en önemli sulama kuralı şudur: **sık ve az değil, derin ve se
 - Derin bir sulama ise suyun kök bölgesinin tamamına ulaşmasını sağlar. Kökler suyu takip ederek derine iner ve bitki kuraklığa daha dayanıklı hale gelir.
 
 ## Ne sıklıkla sulanmalı?
+
+| Durum | Yaklaşık sulama sıklığı | Kontrol |
+| --- | --- | --- |
+| Dikimden sonraki ilk iki hafta | Toprak kurumadan, sık ve hafif | Kök topu nemli kalmalı |
+| Bahçede, ılık hava | Haftada iki üç kez, derin | Parmakla 5 cm derinlikte kontrol |
+| Bahçede, çok sıcak hava | Daha sık, sabah erken | Malç kullanın |
+| Saksıda, yaz | Çoğu zaman her gün | Saksı hafiflediyse sulayın |
+| Olgunlaşma dönemi | Düzenli, ani bol sulamadan kaçınarak | Çatlamayı önler |
 
 Domatesin sulama sıklığı sabit bir takvime göre değil, toprağın nemine ve havaya göre belirlenir:
 
@@ -248,7 +263,7 @@ gorsel_alt: Toprakta yeni çimlenmiş genç bir gelincik fidesi
 urunler: altinvadi-gelincik-cicegi-tohumu, arzuman-lavanta-tohumu-100-adet, hg-premium-fide-topragi
 kisaca: Kışın ekilen çiçek tohumları, çimlenmek için bir süre soğuk ve nemli koşullar yaşaması gereken ya da serin havada güçlü fideler oluşturan türlerdir. Gelincik, peygamber çiçeği, hezaren, çörekotu ve bazı çok yıllık çiçekler kışın toprağa ya da dışarıdaki saksılara ekilebilir. İlkbaharda kendiliğinden çimlenen fideler sağlam ve dayanıklı olur.
 @govde
-Kışın ekilen çiçek tohumları, bahçecilikte pek çok kişinin şaşırdığı ama doğanın kendi ritmine çok uygun bir uygulamadır. Doğada pek çok çiçek, tohumlarını yaz sonunda ya da sonbaharda döker. Bu tohumlar kış boyunca toprakta yağmur, kar ve soğukla karşılaşır ve ilkbaharda tam zamanında çimlenir. Bazı tohumlar için bu soğuk dönem bir zorunluluktur; soğuğu yaşamadan çimlenmezler. Bazıları ise serin havada çimlenip ilkbahara güçlü bir başlangıç yapar. Bu yazıda kışın ekilebilecek çiçek tohumlarını, soğuklamanın ne olduğunu ve kış ekiminin yollarını anlatıyoruz.
+Kışın ekilen çiçek tohumları, bahçecilikte pek çok kişinin şaşırdığı ama doğanın kendi ritmine çok uygun bir uygulamadır. Doğada pek çok çiçek, tohumlarını yaz sonunda ya da sonbaharda döker. Bu tohumlar kış boyunca toprakta yağmur, kar ve soğukla karşılaşır ve ilkbaharda tam zamanında çimlenir. Bazı tohumlar için bu soğuk dönem bir zorunluluktur; soğuğu yaşamadan çimlenmezler. Bazıları ise serin havada çimlenip ilkbahara güçlü bir başlangıç yapar.
 
 ## Soğuklama nedir?
 
@@ -257,6 +272,14 @@ Pek çok çiçek tohumunun içinde, tohumun uygun olmayan zamanda çimlenmesini 
 Soğuklama, tohumun kışın geçtiğini anlamasını ve ilkbaharda güvenle çimlenmesini sağlar. Kışın dışarıda ekilen tohumlar bu süreci doğal olarak yaşar. Aynı mekanizmayı ağaçlarda da görürüz; meyve ağaçlarının kış ihtiyacı için [soğuklama ihtiyacı](/soguklama-ihtiyaci) yazımıza göz atabilirsiniz.
 
 ## Kışın ekilen çiçek tohumları
+
+| Çiçek | Ekim şekli | Not |
+| --- | --- | --- |
+| Gelincik | Doğrudan bahçeye serpme | Şaşırtma sevmez |
+| Peygamber çiçeği | Doğrudan bahçeye | Soğuğa dayanıklıdır |
+| Nigella (çörek otu çiçeği) | Doğrudan bahçeye | Kendi kendine tohumlanır |
+| Hüsnüyusuf | Saksı ya da bahçe | İkinci yıl çiçek açar |
+| Lupin | Kabuğu hafif çizilip ekilir | Derin kök yapar |
 
 ### Tek yıllık çiçekler
 
@@ -364,7 +387,7 @@ gorsel_alt: Destek çubuklarına tırmanan genç bezelye bitkileri
 urunler: altinvadi-bezelye-tohumu-25-gr, arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr, hasturk-kati-solucan-gubresi
 kisaca: Baklagiller, köklerindeki nodüllerde yaşayan bakteriler sayesinde havadaki azotu bağlar. Bu azotun çoğu bitkide kalır ve tohum hasadıyla tarladan çıkar. Baklagiller toprağa en çok azotu, çiçeklenme döneminde yeşil gübre olarak toprağa karıştırıldığında bırakır. Ekim nöbetinde baklagilden sonra azot seven bitkiler ekmek faydalıdır.
 @govde
-Baklagiller, bahçecilikte ve tarımda toprağı zenginleştiren bitkiler olarak bilinir. Fasulye, nohut, mercimek, bezelye, bakla ve yonca gibi bitkilerin toprağa azot kazandırdığı, bu yüzden ekim nöbetinde mutlaka yer alması gerektiği sıkça söylenir. Bu bilgi temelde doğrudur; ancak çoğu zaman eksik ya da abartılı anlaşılır. Baklagillerin bağladığı azotun ne kadarının toprakta kaldığı, bitkinin nasıl yetiştirildiğine ve hasattan sonra ne yapıldığına bağlıdır. Bu yazıda baklagillerin azot bağlama mekanizmasını, toprağa gerçekte ne kadar katkı sağladıklarını ve bu katkıyı artırmanın yollarını anlatıyoruz.
+Baklagiller, bahçecilikte ve tarımda toprağı zenginleştiren bitkiler olarak bilinir. Fasulye, nohut, mercimek, bezelye, bakla ve yonca gibi bitkilerin toprağa azot kazandırdığı, bu yüzden ekim nöbetinde mutlaka yer alması gerektiği sıkça söylenir. Bu bilgi temelde doğrudur; ancak çoğu zaman eksik ya da abartılı anlaşılır. Baklagillerin bağladığı azotun ne kadarının toprakta kaldığı, bitkinin nasıl yetiştirildiğine ve hasattan sonra ne yapıldığına bağlıdır.
 
 ## Baklagiller azotu nasıl bağlar?
 
@@ -391,6 +414,12 @@ Fasulye, nohut ya da mercimek tohum için hasat edildiğinde, bitkinin bağladı
 Baklagil bitkileri çiçeklenme döneminde, tohum bağlamadan önce biçilip toprağa karıştırıldığında, bağladıkları azotun büyük kısmı toprağa geri döner. Bu yöntem yeşil gübreleme olarak bilinir ve toprağa hem azot hem de organik madde kazandırmanın en etkili yollarından biridir. Ayrıntılar için [yeşil gübreleme](/yesil-gubreleme) yazımıza bakabilirsiniz.
 
 ## Baklagillerden en çok nasıl yararlanılır?
+
+| Kullanım şekli | Toprağa kalan azot | Sonraki ürüne katkı |
+| --- | --- | --- |
+| Tohum için hasat (fasulye, nohut, mercimek) | Az | Sınırlı |
+| Taze hasat sonrası saplar toprağa karıştırılırsa | Orta | Orta |
+| Çiçeklenmede biçilip toprağa karıştırma (yeşil gübre) | Çok | Belirgin |
 
 ### Kökleri toprakta bırakın
 
@@ -483,10 +512,10 @@ ozet: Sukulentlerin renkleri mevsime ve bakıma göre değişebilir. Bu değişi
 etiketler: sukulent, renk değişimi, sukulent bakımı, ev bitkileri, kaktüs
 gorsel: p16-sukulent-renk
 gorsel_alt: Uçları kırmızıya dönmüş etli yapraklı sedum sukulentleri
-urunler: kaktus-ve-sukulent-topragi, tarm-cactus-core-kaktus-ve-sukulent-besini-sprey-500-ml
+urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Sukulent renk değişimi her zaman sorun değildir. Bol güneş, serin geceler ve hafif susuzlukta yaprakların kırmızı, turuncu ya da mor tonlara dönmesi sağlıklı bir stres tepkisidir. Az ışıkta ise renkler solar ve bitki uzar. Yaprakların sararıp yumuşaması aşırı sulamaya, kahverengi kuru lekeler güneş yanığına işaret eder.
 @govde
-Sukulent renk değişimi, bu bitkileri yetiştirenlerin en çok merak ettiği konulardan biridir. Bir sukulent, yazın balkonda kıpkırmızı ya da turuncu tonlara bürünürken, kışın pencere önünde soluk yeşile dönebilir. Bazen de yaprakların sararması, kararması ya da şeffaflaşması gibi daha endişe verici değişiklikler görülür. Sukulentlerin renkleri, bulundukları ortamın ve aldıkları bakımın bir aynası gibidir. Bu yazıda sukulentlerde görülen renk değişimlerinin ne anlama geldiğini, hangilerinin sağlıklı, hangilerinin ise müdahale gerektiren işaretler olduğunu anlatıyoruz.
+Sukulent renk değişimi, bu bitkileri yetiştirenlerin en çok merak ettiği konulardan biridir. Bir sukulent, yazın balkonda kıpkırmızı ya da turuncu tonlara bürünürken, kışın pencere önünde soluk yeşile dönebilir. Bazen de yaprakların sararması, kararması ya da şeffaflaşması gibi daha endişe verici değişiklikler görülür. Sukulentlerin renkleri, bulundukları ortamın ve aldıkları bakımın bir aynası gibidir.
 
 ## Sağlıklı renk değişimi: stres renkleri
 
@@ -507,6 +536,14 @@ Sulama aralığının biraz uzaması da renklerin yoğunlaşmasını sağlayabil
 Bu renkler, bitki koşullar değiştiğinde yeniden yeşile dönebilir. Örneğin yazın kızaran bir sukulent, kışın içeride daha az ışık aldığında yeşillenir. Bu tamamen doğaldır.
 
 ## Sukulent renk değişimi ne zaman sorun işaretidir?
+
+| Renk değişimi | Olası neden | Durum |
+| --- | --- | --- |
+| Uçlarda kızarıklık, pembe ya da turuncu ton | Bol ışık, serin gece, hafif susuzluk | Sağlıklı stres rengi |
+| Solgun, açık yeşil ve uzayan gövde | Yetersiz ışık | Daha aydınlık yere alın |
+| Beyaz ya da kahverengi kuru lekeler | Ani güneş yanığı | Güneşe kademeli alıştırın |
+| Sararan, yumuşayan, saydamlaşan yapraklar | Aşırı sulama, çürüme | Sulamayı kesin, kökü kontrol edin |
+| Buruşan, incelen yapraklar | Uzun susuzluk | Derin sulayın |
 
 ### Solma ve uzama: yetersiz ışık
 
@@ -553,7 +590,7 @@ Bazı sukulentlerin yapraklarında beyazımsı ya da mavimsi gri, toz gibi bir t
 - **İyi süzülen toprak:** Kaktüs ve sukulent toprağı kullanın.
 - **Ölçülü besleme:** Aşırı beslenen sukulentler yeşil kalır ve gevşek büyür. Büyüme döneminde seyrek ve hafif besleme yeterlidir. Ayrıntılar için [sukulent gübreleme](/sukulent-gubreleme) yazımıza göz atabilirsiniz.
 
-[ürün:kaktus-ve-sukulent-topragi,tarm-cactus-core-kaktus-ve-sukulent-besini-sprey-500-ml]
+[ürün:kaktus-ve-sukulent-topragi,florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini]
 
 ## Renk değişimini takip etmek
 
@@ -590,16 +627,18 @@ ozet: Gül dünyası, yüzlerce çeşidiyle oldukça geniştir. Bahçenize uygun
 etiketler: gül çeşitleri, gül, sarmaşık gül, bahçe çiçekleri, peyzaj
 gorsel: p16-gul-cesit
 gorsel_alt: Bir gül bahçesinde tarhlar halinde açmış beyaz ve kırmızı güller
-urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, budama-makasi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Gül çeşitleri büyüme şekline ve kökenine göre gruplanır. Çay melezleri iri tek çiçekleriyle, floribundalar çiçek kümeleriyle, sarmaşık güller duvar ve pergolelerle, minyatür ve yer örtücü güller küçük alan ve şevlerle öne çıkar. Eski bahçe gülleri koku, yaban gülleri dayanıklılık sunar. Seçimde yer, hastalık direnci ve tekrar çiçeklenme önemlidir.
 @govde
-Gül çeşitleri, bahçe sevenler için bitmeyen bir keşif alanıdır. Gül, binlerce yıldır bahçelerin, şiirlerin ve kültürlerin vazgeçilmez çiçeği olmuştur ve bugün dünyada sayısız çeşidi bulunur. Ancak bu çeşitlilik, bahçesine gül dikmek isteyen biri için kafa karıştırıcı da olabilir. Hangi gül duvarı kaplar, hangisi küçük bir balkon saksısına sığar, hangisi bütün yaz çiçek açar, hangisi en güzel kokar? Bu yazıda başlıca gül gruplarını, özelliklerini ve bahçenizde nerede kullanılabileceklerini anlatıyoruz.
+Gül çeşitleri, bahçe sevenler için bitmeyen bir keşif alanıdır. Gül, binlerce yıldır bahçelerin, şiirlerin ve kültürlerin vazgeçilmez çiçeği olmuştur ve bugün dünyada sayısız çeşidi bulunur. Ancak bu çeşitlilik, bahçesine gül dikmek isteyen biri için kafa karıştırıcı da olabilir. Hangi gül duvarı kaplar, hangisi küçük bir balkon saksısına sığar, hangisi bütün yaz çiçek açar, hangisi en güzel kokar?
 
 ## Gül çeşitleri neye göre gruplanır?
 
 Güller genellikle büyüme şekillerine, çiçek yapılarına ve kökenlerine göre gruplandırılır. Bu gruplar kesin sınırlarla ayrılmaz; ancak bahçe için doğru gülü seçmede iyi bir rehberdir.
 
-## Çay melezi güller
+## Gelişme biçimine göre gül grupları
+
+### Çay melezi güller
 
 Çiçekçilerde gördüğümüz klasik, uzun saplı güller bu gruptandır.
 
@@ -608,7 +647,7 @@ Güller genellikle büyüme şekillerine, çiçek yapılarına ve kökenlerine g
 - **Kullanım:** Kesme çiçek için idealdir.
 - **Bakım:** Düzenli budama, besleme ve hastalık takibi ister; bazı çeşitler hastalıklara hassas olabilir.
 
-## Floribunda güller
+### Floribunda güller
 
 Adı bol çiçekli anlamına gelen bu güller, çiçeklerini kümeler halinde açar.
 
@@ -617,7 +656,7 @@ Adı bol çiçekli anlamına gelen bu güller, çiçeklerini kümeler halinde a�
 - **Kullanım:** Tarhlarda, kenarlıklarda ve toplu dikimlerde renkli bir etki yaratır.
 - **Bakım:** Genellikle çay melezlerine göre daha dayanıklıdır.
 
-## Sarmaşık güller
+### Sarmaşık güller
 
 Uzun ve güçlü dallar oluşturan, duvarları, çitleri, pergoleleri ve kemerleri kaplayan güllerdir.
 
@@ -628,7 +667,7 @@ Uzun ve güçlü dallar oluşturan, duvarları, çitleri, pergoleleri ve kemerle
 
 Sarmaşık güllere benzeyen ama daha esnek dallı ve genellikle yılda bir kez bolca çiçek açan sarkan güller de vardır. Pergole bitkileri için [gölgelik ve pergole bitkileri](/bahcede-golgelik-sarmasik-ve-pergole-bitkileri) yazımıza göz atabilirsiniz.
 
-## Minyatür ve bodur güller
+### Minyatür ve bodur güller
 
 Küçük çiçekli, kısa boylu güllerdir.
 
@@ -639,18 +678,18 @@ Küçük çiçekli, kısa boylu güllerdir.
 
 Çiçekçilerde saksı gülü olarak satılan minyatür güller, ev içinde uzun süre yaşamaz; aydınlık bir balkona ya da bahçeye alınmalıdır.
 
-## Yer örtücü güller
+### Yer örtücü güller
 
 Yatay yayılan, alçak boylu güllerdir.
 
 - **Kullanım:** Şevleri, eğimli alanları, geniş kenarlıkları kaplamak için idealdir.
 - **Bakım:** Genellikle dayanıklıdır ve az budama ister.
 
-## Çalı ve peyzaj gülleri
+### Çalı ve peyzaj gülleri
 
 Dayanıklılığı, hastalık direnci ve az bakım istemesiyle öne çıkan, orta ya da büyük boylu çalı formundaki güllerdir. Parklarda ve büyük bahçelerde toplu dikimlerde sıkça kullanılır. Bakıma fazla vakit ayıramayanlar için iyi bir seçenektir.
 
-## Eski bahçe gülleri
+### Eski bahçe gülleri
 
 Modern güllerin geliştirilmesinden önce var olan, tarihî gül gruplarıdır.
 
@@ -660,11 +699,20 @@ Modern güllerin geliştirilmesinden önce var olan, tarihî gül gruplarıdır.
 
 Ülkemizde Isparta yöresinde yağı için yetiştirilen yağ gülü de bu grubun en tanınan örneklerinden biridir.
 
-## Yaban gülleri
+### Yaban gülleri
 
 Doğada kendiliğinden yetişen, genellikle tek katlı ve beş taç yapraklı çiçekleri olan güllerdir. Çok dayanıklıdırlar ve çiçeklerinin ardından kuşların sevdiği renkli meyveler oluştururlar. Kuşburnu bu grubun en bilinen örneğidir. Ayrıntılar için [kuşburnu yetiştirme](/kusburnu-yetistirme) yazımıza bakabilirsiniz.
 
 ## Gül çeşitleri arasından seçim yaparken
+
+| Grup | Çiçeklenme | Uygun kullanım |
+| --- | --- | --- |
+| Çay melezi | Uzun saplı, tek iri çiçek | Kesme çiçek, gül yatağı |
+| Floribunda | Salkım halinde, uzun süre | Tarh, bordür, saksı |
+| Sarmaşık | Uzun sürgünlerde bol çiçek | Çit, pergola, duvar |
+| Minyatür ve bodur | Küçük çiçekler, sık | Balkon, saksı, küçük bahçe |
+| Yer örtücü | Yayılan dallarda bol çiçek | Şev, geniş alan, kenar |
+| Eski bahçe gülleri | Çoğu yılda bir kez, çok kokulu | Koku bahçesi, geleneksel bahçe |
 
 - **Yer:** Gülün ulaşacağı boyu ve genişliği hesaba katın. Duvar için sarmaşık, saksı için minyatür, şev için yer örtücü gül seçin.
 - **Güneş:** Güllerin çoğu günde en az altı saat güneş ister.
@@ -682,8 +730,6 @@ Güller fidanlıklarda genellikle iki şekilde satılır. Çıplak köklü güll
 Hangi çeşidi seçerseniz seçin, güller iyi hazırlanmış, organik maddece zengin ve iyi süzülen bir toprakta en iyi sonucu verir. Bol çiçek için bakım önerileri [gül bakımı](/gul-bakimi-bol-cicek-icin-oneriler), budama için [gül budama](/gul-budama), besleme için [gül gübreleme](/gul-gubreleme) yazılarımızda.
 
 [ürün:hg-gul-topragi-gullere-ozel-toprak-karisimi,florist-cicekli-bitkiler-sivi-konsantre-bitki-besini]
-
-[ürün:budama-makasi]
 
 ## Küçük bahçe için öneriler
 
@@ -723,7 +769,7 @@ gorsel_alt: Yüksek bir apartmanın balkonlarında saksılarda açmış çiçekl
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, arzuman-lavanta-tohumu-100-adet, genel-saksi-topragi-ozel-karisim
 kisaca: Rüzgarlı balkon bitkileri, küçük, sert ya da ince yapraklı, alçak boylu ve kuraklığa dayanıklı türlerdir. Lavanta, biberiye, kekik, adaçayı, dam koruğu ve süs otları rüzgara iyi dayanır. Ağır ve geniş tabanlı saksılar, rüzgar perdesi ve daha sık sulama, rüzgarlı bir balkonda başarının anahtarıdır.
 @govde
-Rüzgarlı balkon bitkileri, yüksek katlarda oturan ya da balkonu açık bir cepheye bakan pek çok kişinin aradığı bir konudur. Rüzgâr, balkon bahçeciliğinin en çok hafife alınan sorunlarından biridir. Sürekli esen rüzgâr toprağı ve yaprakları hızla kurutur, ince dalları kırar, çiçekleri parçalar ve hafif saksıları devirebilir. Ancak doğru bitkileri seçip birkaç basit önlem aldığınızda, rüzgarlı bir balkon da yeşil ve çiçekli bir köşeye dönüşebilir. Bu yazıda rüzgara dayanıklı balkon bitkilerini ve rüzgarlı balkonlarda bitki yetiştirmenin püf noktalarını anlatıyoruz.
+Rüzgarlı balkon bitkileri, yüksek katlarda oturan ya da balkonu açık bir cepheye bakan pek çok kişinin aradığı bir konudur. Rüzgâr, balkon bahçeciliğinin en çok hafife alınan sorunlarından biridir. Sürekli esen rüzgâr toprağı ve yaprakları hızla kurutur, ince dalları kırar, çiçekleri parçalar ve hafif saksıları devirebilir. Ancak doğru bitkileri seçip birkaç basit önlem aldığınızda, rüzgarlı bir balkon da yeşil ve çiçekli bir köşeye dönüşebilir.
 
 ## Rüzgâr bitkileri nasıl etkiler?
 
@@ -746,6 +792,14 @@ Rüzgara dayanıklı bitkilerin genellikle şu özellikleri vardır:
 Bu özellikler, pek çok Akdeniz bitkisinde ve kıyı bitkisinde bulunur.
 
 ## Rüzgarlı balkon bitkileri
+
+| Bitki | Neden dayanıklı? | Not |
+| --- | --- | --- |
+| Lavanta, biberiye, kekik | Küçük, sert, yağlı yapraklar | Güneşli ve rüzgârlı balkona uygundur |
+| Süs otları | Esnek ince yapraklar | Rüzgârda kırılmadan eğilir |
+| Sedum ve diğer sukulentler | Kalın, su depolayan yapraklar | Sığ saksıda da yetişir |
+| Ardıç, şimşir | Sık ve sert yapraklı | Rüzgâr perdesi olarak kullanılır |
+| Sardunya | Gövdesi sağlam | Korunaklı köşeye konmalıdır |
 
 ### Aromatik bitkiler
 
@@ -851,10 +905,10 @@ ozet: Bahçede birkaç tavuk beslemek hem taze yumurta hem de bahçeye katkı sa
 etiketler: bahçede tavuk, tavuk gübresi, kümes, organik bahçe, böcek kontrolü
 gorsel: p16-tavuk
 gorsel_alt: Bahçede toprağı eşeleyen tavuklar
-urunler: hasturk-kati-solucan-gubresi, kati-solucan-gubresi-20-kg
+urunler: galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-1-05-m-5-tavuk-cekilebilir-tabansiz, hasturk-kati-solucan-gubresi, kati-solucan-gubresi-20-kg
 kisaca: Bahçede tavuk beslemek; böcek ve yabani ot kontrolü, toprağın eşelenmesi ve değerli bir gübre kaynağı gibi faydalar sağlar. Ancak tavuklar fide ve sebzeleri eşeleyip yer, taze gübreleri kökleri yakabilir. Sebze bahçesini çitle korumak, tavukları dönüşümlü alanlarda dolaştırmak, gübreyi kompostlaştırmak ve hijyen kurallarına uymak gerekir.
 @govde
-Bahçede tavuk beslemek, son yıllarda kırsalda olduğu kadar şehir çevresindeki bahçeli evlerde de yeniden ilgi gören eski bir alışkanlıktır. Birkaç tavuk, aileye taze yumurta sağlamanın yanı sıra bahçenin doğal dengesine de katkıda bulunabilir. Tavuklar böcekleri ve yabani ot tohumlarını yer, toprağı eşeler ve değerli bir gübre bırakır. Ancak sebze bahçesine kontrolsüz giren birkaç tavuk, bir sabah içinde fideleri yerinden sökebilir, marul ve lahanaları yiyebilir. Bu yazıda bahçede tavuk beslemenin faydalarını, risklerini ve bahçe ile tavukları uyum içinde yaşatmanın yollarını anlatıyoruz.
+Bahçede tavuk beslemek, son yıllarda kırsalda olduğu kadar şehir çevresindeki bahçeli evlerde de yeniden ilgi gören eski bir alışkanlıktır. Birkaç tavuk, aileye taze yumurta sağlamanın yanı sıra bahçenin doğal dengesine de katkıda bulunabilir. Tavuklar böcekleri ve yabani ot tohumlarını yer, toprağı eşeler ve değerli bir gübre bırakır. Ancak sebze bahçesine kontrolsüz giren birkaç tavuk, bir sabah içinde fideleri yerinden sökebilir, marul ve lahanaları yiyebilir.
 
 ## Bahçede tavuk beslemenin faydaları
 
@@ -930,6 +984,10 @@ Meyve ağaçlarının altı, tavuklar için en uygun dolaşma alanlarından biri
 - **Yırtıcılar:** Tilki, sansar, köpek ve yırtıcı kuşlara karşı kümesi ve gezinme alanını güvenli hale getirin.
 - **Kış:** Kümesin soğuk ve nemden korunması, rüzgar almaması önemlidir.
 
+Çimin üstüne kurulan tabansız ve hafif kümes iskeletleri birkaç tavuklu küçük sürüler için kullanılır: Kümes bir iki günde bir boyu kadar ileri çekildiğinde tavuklar taze çimde otlar, geride kalan alan gübrelenmiş olur. Kümes ölçüsü ve kurulumu için [küçük kümes kurmak](/kucuk-kumes-kurmak) yazımıza bakabilirsiniz.
+
+[ürün:galvaniz-hareketli-tavuk-kumesi-iskeleti-2-06-x-1-05-m-5-tavuk-cekilebilir-tabansiz]
+
 ## Kümes gübresini değerlendirmek
 
 Kümesten çıkan gübre ve altlık karışımını doğrudan bahçeye sermek yerine kompost yığınında olgunlaştırın. Olgunlaşmış kompost, kokusuz, ufalanabilir ve toprak kokuludur. Kompostun hazır olup olmadığını anlamak için [kompost ne zaman hazır olur](/kompost-ne-zaman-hazir-olur) yazımıza göz atabilirsiniz.
@@ -939,6 +997,13 @@ Tavuk beslemeyen ama bahçesine temiz ve kullanımı kolay bir organik gübre ar
 [ürün:hasturk-kati-solucan-gubresi,kati-solucan-gubresi-20-kg]
 
 ## Kaç tavuk, ne kadar alan?
+
+| Alan | Ne kadar gerekir? (yaklaşık, tavuk başına) |
+| --- | --- |
+| Kümes içi | En az bir metrekareye yakın, havadar alan |
+| Gezinti alanı | Birkaç metrekare; ne kadar geniş olursa toprak o kadar az çıplaklaşır |
+| Folluk | Birkaç tavuğa bir folluk |
+| Tünek | Tavuk başına bir karış tünek uzunluğu |
 
 Bahçede tavuk beslemeye karar vermeden önce alanınızı gerçekçi şekilde değerlendirin. Az sayıda tavuk bile kısa sürede küçük bir alanı çıplak toprağa dönüştürebilir. Tavukların dönüşümlü olarak kullanabileceği birkaç farklı alan ayırmak, hem bitki örtüsünün korunmasını hem de tavukların sağlıklı kalmasını sağlar. Başlangıç için birkaç tavukla başlamak, bakım yükünü ve bahçeye etkisini görmenizi kolaylaştırır. Tavukların ihtiyaç duyduğu gölge, toz banyosu yapabilecekleri kuru bir köşe ve yağmurdan korunabilecekleri bir sundurma da planınızda yer almalıdır.
 
@@ -984,7 +1049,7 @@ gorsel_alt: Avuç içinde koyu renkli solucan gübresi ve bir toprak solucanı
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, kati-solucan-gubresi-20-kg
 kisaca: Solucan gübresi etkisi, kullanılan forma, bitkiye ve koşullara göre farklı sürelerde görülür. Sıvı form besinleri köklere hızlı ulaştırdığı için etkisi daha çabuk fark edilir. Katı solucan gübresi besinlerini yavaş bırakır; etkisi haftalar içinde belirginleşir. Toprak yapısındaki iyileşme ise düzenli kullanımla aylar ve yıllar içinde ortaya çıkar.
 @govde
-Solucan gübresi etkisi, bu organik gübreyi ilk kez kullananların en çok sorduğu sorulardan biridir. Kimyasal gübrelerin bazıları birkaç gün içinde yaprak renginde belirgin bir değişiklik yaratabilir. Solucan gübresi ise farklı çalışır: hem bitkiye besin sağlar hem de toprağın yapısını ve canlılığını iyileştirir. Bu iki etkinin ortaya çıkma süreleri birbirinden farklıdır. Bu yazıda solucan gübresinin etkisinin ne zaman ve nasıl görüldüğünü, sıvı ve katı formlar arasındaki farkı ve beklentilerinizi gerçekçi tutmanız için bilmeniz gerekenleri anlatıyoruz.
+Solucan gübresi etkisi, bu organik gübreyi ilk kez kullananların en çok sorduğu sorulardan biridir. Kimyasal gübrelerin bazıları birkaç gün içinde yaprak renginde belirgin bir değişiklik yaratabilir. Solucan gübresi ise farklı çalışır: hem bitkiye besin sağlar hem de toprağın yapısını ve canlılığını iyileştirir. Bu iki etkinin ortaya çıkma süreleri birbirinden farklıdır.
 
 ## Solucan gübresi nasıl çalışır?
 
@@ -1058,6 +1123,13 @@ Solucan gübresinin etkisini kendi bitkilerinizde görmek istiyorsanız basit bi
 
 ## Solucan gübresinden ne beklenmeli, ne beklenmemeli?
 
+| Beklenebilir | Beklenmemeli |
+| --- | --- |
+| Toprağın daha gevrek ve canlı hale gelmesi | Birkaç günde belirgin büyüme |
+| Saksı toprağının suyu daha dengeli tutması | Ağır besin eksikliğinin tek başına giderilmesi |
+| Sıvı formda birkaç hafta içinde daha canlı yaprak rengi | Hastalık ve zararlıların ortadan kalkması |
+| Birkaç sezonda organik maddenin artması | Kimyasal gübre gibi ani etki |
+
 ### Beklenebilecekler
 
 - Daha canlı ve sağlıklı görünen yapraklar.
@@ -1069,7 +1141,7 @@ Solucan gübresinin etkisini kendi bitkilerinizde görmek istiyorsanız basit bi
 
 - Bir gecede mucizevi değişimler.
 - Işık, su ve bakım eksikliklerinin telafisi.
-- Ciddi bir besin eksikliğinin tek başına hızla giderilmesi; bu durumda toprak analizi ve müşteri hizmetlerimizin önerisi daha doğru bir yol olur.
+- Ciddi bir besin eksikliğinin tek başına hızla giderilmesi; bu durumda toprak analizi ve bir ziraat mühendisinin önerisi daha doğru bir yol olur.
 
 ## Saksı bitkilerinde gözlem
 
@@ -1106,10 +1178,10 @@ ozet: Feromon tuzakları, zararlı böceklerin bahçede ne zaman ve ne yoğunluk
 etiketler: feromon tuzağı, zararlı takibi, meyve bahçesi, entegre mücadele, organik bahçe
 gorsel: p16-feromon
 gorsel_alt: Tarlada bir sırığa asılmış üçgen biçimli feromon tuzağı
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: guno-16-lt-akulu-sirt-ilaclama-pompasi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Feromon tuzağı, bir zararlı türün dişilerinin salgıladığı kokunun yapay benzerini içeren ve bu türün erkeklerini yapışkan bir yüzeye çeken tuzaktır. Her tuzak yalnız bir türü çeker. Asıl amacı zararlının bahçede ne zaman ortaya çıktığını ve yoğunluğunu takip etmektir. Bu bilgi, müdahale gerekip gerekmediğine karar vermeye yardımcı olur.
 @govde
-Feromon tuzağı, meyve bahçelerinde ve seralarda giderek daha yaygın kullanılan, zararlılarla bilinçli mücadelenin önemli araçlarından biridir. Pek çok bahçe sahibi, ilaçlamayı takvime göre ya da komşusu ilaçladığı için yapar. Oysa zararlının bahçede ne zaman ortaya çıktığını ve ne kadar yoğun olduğunu bilmeden yapılan ilaçlamalar çoğu zaman ya erken ya geç kalır ya da gereksizdir. Feromon tuzakları, bu soruya cevap vermenin pratik bir yoludur. Bu yazıda feromon tuzağının ne olduğunu, nasıl çalıştığını, meyve bahçesinde nasıl kullanılacağını ve sınırlarını anlatıyoruz.
+Feromon tuzağı, meyve bahçelerinde ve seralarda giderek daha yaygın kullanılan, zararlılarla bilinçli mücadelenin önemli araçlarından biridir. Pek çok bahçe sahibi, ilaçlamayı takvime göre ya da komşusu ilaçladığı için yapar. Oysa zararlının bahçede ne zaman ortaya çıktığını ve ne kadar yoğun olduğunu bilmeden yapılan ilaçlamalar çoğu zaman ya erken ya geç kalır ya da gereksizdir. Feromon tuzakları, bu soruya cevap vermenin pratik bir yoludur.
 
 ## Feromon nedir?
 
@@ -1138,11 +1210,18 @@ Bu bilgiler, müdahalenin gerekip gerekmediğine ve doğru zamanlamaya karar ver
 
 ## Meyve bahçesinde hangi zararlılar için kullanılır?
 
+| Zararlı | Ağaç | Tuzağın asılma dönemi (genel) |
+| --- | --- | --- |
+| Elma içkurdu | Elma, armut, ayva | Çiçeklenme sonu |
+| Doğu meyve güvesi | Şeftali, kayısı, erik | İlkbahar başı |
+| Salkım güvesi | Asma | İlkbahar, sürgünler uzarken |
+| Zeytin güvesi | Zeytin | İlkbahar |
+
 Feromon tuzakları, pek çok önemli meyve zararlısı için kullanılır. Örneğin elma ve armut ağaçlarında meyveye giren bazı kelebek türlerinin larvaları, sert çekirdekli meyvelerde görülen bazı güveler ve serada domates yapraklarında galeri açan güveler için türe özgü feromon kapsülleri bulunur.
 
 Akdeniz meyve sineği gibi bazı zararlılar için ise eşey feromonu yerine besin ya da başka cezbedici maddeler içeren tuzaklar kullanılır. Bu zararlı hakkında bilgi için [Akdeniz meyve sineği](/akdeniz-meyve-sinegi) yazımıza göz atabilirsiniz.
 
-Hangi zararlı için hangi kapsülün kullanılacağını bilmek önemlidir. Bölgenizde hangi zararlıların sorun olduğunu öğrenmek için müşteri hizmetlerimize danışabilirsiniz.
+Hangi zararlı için hangi kapsülün kullanılacağını bilmek önemlidir. Bölgenizde hangi zararlıların sorun olduğunu öğrenmek için il ya da ilçe tarım müdürlüğüne danışabilirsiniz.
 
 ## Feromon tuzağı nasıl kullanılır?
 
@@ -1169,7 +1248,7 @@ Kapsüllerin etkisi zamanla azalır. Ürün etiketinde belirtilen sürelerde kap
 
 ## Kayıtları yorumlamak
 
-Yakalanan böcek sayısının artmaya başladığı dönem, dikkat edilmesi gereken dönemdir. Ancak bir tuzağa birkaç böcek yakalanması, her zaman müdahale gerektiği anlamına gelmez. Hangi sayının bir müdahale gerektirdiği, zararlının türüne, bölgeye ve ürüne göre değişir. Kayıtlarınızı tarım müdürlüğünün uyarıları ve müşteri hizmetlerimizin değerlendirmesiyle birlikte yorumlamanız en doğru yoldur.
+Yakalanan böcek sayısının artmaya başladığı dönem, dikkat edilmesi gereken dönemdir. Ancak bir tuzağa birkaç böcek yakalanması, her zaman müdahale gerektiği anlamına gelmez. Hangi sayının bir müdahale gerektirdiği, zararlının türüne, bölgeye ve ürüne göre değişir. Kayıtlarınızı tarım müdürlüğünün tahmin ve uyarı duyurularıyla birlikte yorumlamanız en doğru yoldur.
 
 ## Ev bahçesinde pratik kullanım
 
@@ -1191,8 +1270,9 @@ Feromon tuzakları, bütüncül bir zararlı yönetiminin parçası olarak en iy
 - Faydalı böcekleri koruyun. Bu konuda [faydalı böcekler](/faydali-bocekler) yazımıza göz atabilirsiniz.
 - Ağaçlarınızı dengeli besleyin.
 - Sarı yapışkan tuzaklar gibi diğer takip araçlarını da kullanabilirsiniz.
+- Tuzak sayımları ilaçlama gerektiğini gösterirse uygulamayı ruhsatlı bir ürünle, etiketine uygun biçimde ve tacı eşit kaplayan bir pülverizatörle yapın.
 
-[ürün:budama-makasi,hasturk-kati-solucan-gubresi]
+[ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi]
 
 Meyve ağaçlarında görülen hastalıklar ve zararlılar için [elma ağacı hastalıkları](/elma-agaci-hastaliklari) ve [erik hastalıkları](/erik-hastaliklari) yazılarımıza da bakabilirsiniz.
 

@@ -9,9 +9,9 @@ seo_baslik: Bitkilerden Doğal Boya: Ceviz, Soğan, Kökboya
 seo_aciklama: Bitkilerden doğal boya nasıl elde edilir? Ceviz kabuğu, soğan kabuğu ve kökboya ile yünü şap mordanıyla boyama, renk ve haslık beklentisi, güvenlik.
 ozet: Bitkilerden doğal boya, ceviz, soğan kabuğu ve kökboya gibi bitkilerle yünü ve pamuğu kahverengi, sarı ve kırmızı tonlarda boyamaktır. Elyafın hazırlanmasını, şap mordanını, boyama adımlarını, renk ve haslık beklentisini, boya atığını ve güvenlik kurallarını yazdık.
 etiketler: doğal boya, ceviz kabuğu, soğan kabuğu, kökboya, şap mordan, bitkisel boyama
-gorsel: bekliyor
+gorsel: bitkilerden-dogal-boya
 gorsel_alt: Soğan kabuğu ve ceviz kabuğu dolu boya kazanı, yanında ipe asılmış sarı, kahverengi ve kırmızı boyanmış yün çileler
-urunler: hg-fidan-topragi, arzuman-papatya-tohumu-100-adet
+urunler: arzuman-papatya-tohumu-100-adet
 kisaca: Bitkilerden doğal boya için temiz yün ya da pamuk önce şap mordanıyla hazırlanır, sonra ceviz kabuğu (kahverengi), soğan kabuğu (sarı–turuncu) ya da kökboya (kırmızı) kaynatılarak elde edilen boya banyosunda ısıtılır. Yalnızca şap kullanın, boya kapları yemek için kullanılmasın, eldiven takın; soğan kabuğunun ışık haslığı düşüktür.
 @govde
 Bahçede yere düşen ceviz kabuğu, mutfakta biriken soğan kabuğu ya da kökboya bitkisinin kurutulmuş kökü; üçü de yüzyıllardır Anadolu'da yün ve ipliği renklendirmek için kullanılan boya kaynaklarıdır. Bitkilerden doğal boya, bahçeciliğin ve el sanatlarının kesiştiği bir uğraştır: bahçede ya da mutfakta çıkan atığı renge çevirirsiniz. Ama kimya ve güvenlik tarafı vardır; renk de her zaman beklediğiniz gibi çıkmaz. Aşağıda adım adım ve dürüstçe anlatıyoruz.
@@ -85,8 +85,6 @@ Doğal boya için bahçede yetiştirilecek bitkiler de vardır: papatya ve ceviz
 Çocuklarla yapılacak güvenli bir etkinlik de vardır: şapsız, yalnızca soğan kabuğu ile beyaz pamuk bez ya da yumurta kabuğu boyamak. Ancak kaynayan sıvı çocuk için tehlikelidir; kaynatma ve ısıtma yetişkinin işidir, çocuk soğuyan boyayı karıştırıp kumaşı batırabilir. Şap kullanılacaksa çocuğun ağzına ve cildine temasına izin vermeyin; mordan çözeltisini çocukla birlikte hazırlamayın. Soğan kabuğuyla boyanan yumurtalar (yenmeyecekse) ve beyaz kumaş parçaları güzel ve güvenli bir başlangıçtır.
 
 Bitkilerden doğal boya bir kez denendiğinde bir bahçe alışkanlığına dönüşür: sonbaharda ceviz kabuğunu, yıl boyu soğan kabuğunu, yaz sonunda kuru çiçekleri biriktirir ve kışın boyama gününe çevirirsiniz. Boyadığınız ipliklerin her birine bitki adı, tarih ve şap oranını yazan bir etiket takarsanız, ertesi yıl aynı rengi yeniden üretmek mümkün olur.
-
-[ürün:hg-fidan-topragi]
 
 Bahçe bitkisi ve toprak seçiminde takıldığınız noktalar için müşteri hizmetlerimize danışabilirsiniz. Boya kimyasalları ve atık yönetimi konusunda yerel belediye ve çevre birimlerinin kuralları geçerlidir.
 @sss

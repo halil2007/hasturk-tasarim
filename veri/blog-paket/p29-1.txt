@@ -9,7 +9,7 @@ seo_baslik: Marmara Bahar Ekim Takvimi: Ay Ay Sebze Ekimi
 seo_aciklama: Marmara bahar ekim takvimi: şubat, mart ve nisanda hangi sebzeler açıkta, hangileri örtü altında ekilir? Son don, toprak sıcaklığı ve yağışlı bahar planı.
 ozet: Marmara'da bahar ekimi, ılıman ama yağışlı ve son donları geç biten bir iklimde yapılır. Şubat, mart ve nisanda açıkta ve örtü altında neyin ekileceğini, ekim gününü toprak sıcaklığına göre seçmenin yolunu ve en sık yapılan hataları ay ay anlattık.
 etiketler: marmara ekim takvimi, bahar ekimi, şubat ekimi, mart ekimi, sebze bahçesi, son don
-gorsel: bekliyor
+gorsel: p29-marmara-bahar
 gorsel_alt: Marmara'da bahar başında toprağı hazırlanmış, nemli ve sıra sıra ekim yapılmış sebze tarhı
 urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, altinvadi-marul-tohumu-yedikule-10-gr
 kisaca: Marmara bahar ekim takvimi üç aşamalıdır. Şubatta soğuğa dayanıklı bezelye, ıspanak, soğan ve turp açıkta, domates ile biber fideleri örtü altında başlar. Mart, marul, havuç, lahana ve patates ayıdır. Soğuğa hassas domates, biber, patlıcan ve kabak nisan sonu ile mayıs başında, son don geçtikten sonra dikilir.
@@ -121,7 +121,7 @@ seo_baslik: Marul Tohumu Bahar Ekimi: Zamanı, Derinliği ve Bakımı
 seo_aciklama: Marul tohumu bahar ekimi ne zaman yapılır? Toprak sıcaklığı, ekim derinliği, seyreltme, roka ile birlikte ekim ve sıcakla çiçeğe kalkmayı önleme ipuçları.
 ozet: Marul tohumu bahar ekimi, soğuk topraklarda şubat sonundan itibaren başlar ve sıcaklar basmadan biter. Ekim zamanını, derinliği, seyreltmeyi, roka ile birlikte ekimi ve sıcakla çiçeğe kalkmayı geciktirmenin yollarını anlattık.
 etiketler: marul ekimi, roka ekimi, bahar ekimi, marul tohumu, seyreltme, çiçeğe kalkma
-gorsel: bekliyor
+gorsel: p29-marul-tohumu
 gorsel_alt: Tarhta yeni çıkmış küçük marul ve roka fideleri sıra hâlinde
 urunler: altinvadi-marul-tohumu-yedikule-10-gr, altinvadi-roka-tohumu-toros-iri-yaprak, hg-bol-verimli-sebze-topragi
 kisaca: Marul tohumu bahar ekimi, toprak çözülüp tava geldiğinde şubat sonu ile mart başında başlar ve hava ısınana kadar iki üç haftada bir tekrarlanır. Tohum yüzeye yakın, yaklaşık yarım santimetre derinliğe ekilir. Marul 25-30 dereceyi aşan sıcaklıkta zor çimlenir ve çiçeğe kalkar; bu yüzden erken ve serin dönemde ekmek gerekir.
@@ -236,7 +236,7 @@ seo_baslik: Salon Bitkisi Bahar Gübrelemesi: Ne Zaman Başlanır?
 seo_aciklama: Salon bitkisi bahar gübrelemesi ne zaman başlar? Yeni yaprak, gün uzunluğu ve saksı değişimi işaretlerine göre gübreye dönüş, doz ve ilk gübreleme sırası.
 ozet: Salon bitkisi bahar gübrelemesi, bitki yeni yaprak ve sürgün verdiğinde ve gün uzadığında başlar, takvimdeki bir tarihe bakılarak değil. Gübreye dönüş işaretlerini, dozu, saksı değişiminden sonra bekleme süresini ve türlere göre farkı anlattık.
 etiketler: salon bitkisi gübresi, bahar gübrelemesi, ev bitkisi besini, yeni sürgün, kış dinlenmesi, sıvı gübre
-gorsel: bekliyor
+gorsel: p29-salon-bitkisi
 gorsel_alt: Pencere önünde yeni yaprak açmış salon bitkisi ve yanında küçük bir sulama kabı
 urunler: florist-tum-bitkiler-genel-kullanim-bitki-besini, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Salon bitkisi bahar gübrelemesine, bitki yeni yaprak ya da sürgün vermeye başladığında ve gün belirgin biçimde uzadığında dönülür; çoğu bölgede bu mart sonu ile nisandır. İlk gübre etiketteki dozun yarısıyla verilir. Kışı dinlenerek geçiren bitkiye şubatta gübre vermek, kökleri zorlar ve yaprak uçlarını kurutur.
@@ -352,7 +352,7 @@ seo_baslik: Leonardit ve Kireçli Toprak: Ne İşe Yarar, Ne Yapmaz?
 seo_aciklama: Leonardit ve kireçli toprak: leonardit kireci çözmez ama yapıyı iyileştirir. Sirke testi, demir sararması, uygulama adımları ve pH için gerçekçi beklenti.
 ozet: Leonardit kireçli toprağın pH'ını hızla düşürmez; asıl katkısı toprak yapısına, su tutmaya ve organik madde artışına gelir. Kireçli toprağı tanımanın yolunu, demir sararmasını, leonarditin gerçek etkisini ve uygulama sırasını anlattık.
 etiketler: leonardit, kireçli toprak, toprak pH, demir klorozu, toprak düzenleyici, alkali toprak
-gorsel: bekliyor
+gorsel: p29-leonardit-kirecli
 gorsel_alt: Elde tutulan açık renkli, kireç parçacıklı kuru bahçe toprağı ve yanında koyu leonardit
 urunler: leonardit-organik-toprak-duzenleyici, hg-asidik-torf, hasturk-kati-solucan-gubresi
 kisaca: Leonardit kireçli toprağın kirecini çözmez ve pH'ını tek başına düşürmez. Kireçli toprakta işe yaradığı yer yapıdır: organik maddeyi artırır, suyu tutar, toprağı gevşetir. pH'ı kalıcı düşürmek için kükürt, asidik gübre ve yıllara yayılan organik madde gerekir. Leonardit bu işin yardımcısıdır, çözümü değil.
@@ -451,7 +451,7 @@ seo_baslik: Leonardit Dekara Ne Kadar Atılır? Hesap Tablosu
 seo_aciklama: Leonardit dekara ne kadar atılır? Etiket dozunu metrekareden dekara çevirme, şerit ve çukur uygulaması, hacim-ağırlık farkı ve tarla hesap örnekleri.
 ozet: Leonardit dekara ne kadar atılır sorusunun tek rakamlı cevabı yoktur; doz ürüne, toprağa ve uygulama biçimine göre değişir. Etiket dozunu dekara çevirmenin hesabını, tüm alan ile şerit uygulama farkını ve hacim-ağırlık dönüşümünü örneklerle gösterdik.
 etiketler: leonardit dozu, dekara leonardit, toprak düzenleyici dozu, tarla hesabı, şerit uygulama, hesap
-gorsel: bekliyor
+gorsel: p29-leonardit-dekara
 gorsel_alt: Tarlada ölçü ipiyle işaretlenmiş dekarlık parsel ve yanında leonardit çuvalları
 urunler: leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Leonardit dekara ne kadar atılır sorusunun cevabı ürün etiketindeki orandır; ortak bir tarla dozu yoktur. Etiket metrekare başına verilmişse bin ile çarpın: 1 m² için 1 litre ya da kilogram, dekarda 1000 litre ya da kilogram eder. Bu miktar çok büyük olduğundan tarlada çoğunlukla yalnız sıra üstü şerit veya dikim çukuru uygulanır.
@@ -563,7 +563,7 @@ seo_baslik: Torf pH Değeri: Asidik Torf ile Nötr Torf Farkı
 seo_aciklama: Torf pH değeri çeşide göre 3,5 ile 7 arasında değişir. Asidik, ham ve fide torfunun pH farkı, kireçlenme, hangi bitkiye hangi torfun uyduğu ve etiket okuma.
 ozet: Torf pH değeri her torfta aynı değildir: Doğal sphagnum torfu çok asidik, fide ve genel kullanım torfları kireçlenerek nötre yaklaştırılmış olabilir. Asidik ve nötr torf farkını, hangi bitkiye hangisinin uyduğunu ve etiketi nasıl okuyacağınızı anlattık.
 etiketler: torf ph, asidik torf, nötr torf, fide torfu, sphagnum, yetiştirme ortamı
-gorsel: bekliyor
+gorsel: p29-torf-ph
 gorsel_alt: Yan yana iki kapta, koyu kahverengi ham torf ile daha açık renkli fide torfu
 urunler: hg-asidik-torf, guzelbahce-ithal-torf-genel-kullanim, qts-ithal-sphagnum-ham-torf-220-lt-0-25mm
 kisaca: Torf pH değeri çeşide göre değişir: Doğal sphagnum torfu 3,5-4,5 arasında çok asidiktir; fide ve genel kullanım torfları ise kireçle yükseltilmiş, genellikle 5,5-7 aralığındadır. Asit seven bitkiler (yaban mersini, ortanca, aronya) asidik torfu, sebze ve fide ise pH'ı düzeltilmiş torfu ister.

@@ -11,10 +11,10 @@ ozet: Mis kokulu ve zarif çiçekleriyle frezya, hem bahçede hem saksıda yeti�
 etiketler: frezya, soğanlı çiçekler, kesme çiçek, saksı çiçekleri, kokulu çiçekler
 gorsel: p16-frezya
 gorsel_alt: Yan yana açmış sarı renkli frezya çiçekleri
-urunler: raco-cicek-ve-bitki-sogani-ekme-aleti, hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Frezya yetiştirme, küçük yumruların sivri uçları yukarı bakacak şekilde birkaç santim derinliğe dikilmesiyle başlar. Ilık bölgelerde sonbaharda bahçeye, soğuk bölgelerde ilkbaharda ya da saksıya dikilir. Bol ışık, serin geceler ve iyi süzülen toprak ister. İnce sapları destekle tutulur; çiçeklenmeden sonra yapraklar sararana kadar sulamaya devam edilir.
 @govde
-Frezya yetiştirme, kokulu çiçek sevenler için en keyifli uğraşlardan biridir. Frezya, ince ve kavisli sapları üzerinde tek yöne dizilen boru biçimli çiçekleriyle tanınır. Beyaz, sarı, pembe, kırmızı, mor ve turuncu tonlarındaki çiçekleri, özellikle sarı ve beyaz çeşitlerde çok güçlü ve tatlı bir koku yayar. Çiçekçilerde kesme çiçek olarak sıkça gördüğümüz frezyayı, birkaç yumruyla kendi bahçenizde ya da balkonunuzda yetiştirmek oldukça kolaydır. Bu yazıda frezya yumrularının dikim zamanını, bakımını ve çiçeklenmeden sonra yapılması gerekenleri anlatıyoruz.
+Frezya yetiştirme, kokulu çiçek sevenler için en keyifli uğraşlardan biridir. Frezya, ince ve kavisli sapları üzerinde tek yöne dizilen boru biçimli çiçekleriyle tanınır. Beyaz, sarı, pembe, kırmızı, mor ve turuncu tonlarındaki çiçekleri, özellikle sarı ve beyaz çeşitlerde çok güçlü ve tatlı bir koku yayar. Çiçekçilerde kesme çiçek olarak sıkça gördüğümüz frezyayı, birkaç yumruyla kendi bahçenizde ya da balkonunuzda yetiştirmek oldukça kolaydır.
 
 ## Frezya hakkında
 
@@ -49,8 +49,6 @@ Kışları soğuk geçen bölgelerde frezya kışı bahçede geçiremez. Bu böl
 5. **Aralık:** Yumrular arasında birkaç santim boşluk bırakın. Frezya gruplar halinde dikildiğinde daha gösterişli görünür.
 6. **Sulama:** Dikimden sonra bir kez sulayın; filizler görünene kadar toprağı yalnız hafif nemli tutun. Aşırı ıslak toprak yumruların çürümesine yol açar.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
-
 Soğanlı ve yumrulu çiçeklerin dikimi hakkında genel bilgi için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımıza göz atabilirsiniz.
 
 ## Saksıda frezya
@@ -62,7 +60,7 @@ Frezya, saksıda yetiştirmeye çok uygundur:
 - Bir saksıya birkaç yumru birlikte dikerek dolgun bir görünüm elde edin.
 - Saksıyı serin ve bol ışık alan bir yere koyun. Isıtılan sıcak odalarda frezya uzun ve zayıf büyür, çiçeklenme azalır.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 ## Bakım
 
@@ -143,7 +141,7 @@ gorsel_alt: Ayrışmakta olan organik gübre malzemesinin yakından görünümü
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Kan unu gübresi, hayvan kanının kurutulup öğütülmesiyle elde edilen, azotça zengin bir organik gübredir. Organik gübreler arasında görece hızlı etki eder ve yaprak gelişimini destekler. Ancak yoğun olduğu için fazla kullanıldığında bitkileri yakabilir, kokusu köpek ve yaban hayvanlarını çekebilir. Ölçülü ve etiketteki talimatlara uygun kullanılmalıdır.
 @govde
-Kan unu gübresi, organik bahçecilikle ilgilenenlerin karşılaştığı ama hakkında çoğu zaman az şey bilinen bir gübredir. Organik gübrelerin çoğu besinlerini yavaş bırakırken, kan unu görece hızlı etki eden ve azot bakımından çok zengin bir kaynaktır. Bu özelliğiyle yapraklı sebzelerde ve azot eksikliği belirtileri gösteren bitkilerde kullanılır. Ancak kan unu, yoğun yapısı, kokusu ve hayvansal kökeni nedeniyle dikkatli kullanılması gereken bir üründür. Bu yazıda kan ununun ne olduğunu, nasıl kullanıldığını, hangi risklere dikkat etmek gerektiğini ve alternatiflerini anlatıyoruz.
+Kan unu gübresi, organik bahçecilikle ilgilenenlerin karşılaştığı ama hakkında çoğu zaman az şey bilinen bir gübredir. Organik gübrelerin çoğu besinlerini yavaş bırakırken, kan unu görece hızlı etki eden ve azot bakımından çok zengin bir kaynaktır. Bu özelliğiyle yapraklı sebzelerde ve azot eksikliği belirtileri gösteren bitkilerde kullanılır. Ancak kan unu, yoğun yapısı, kokusu ve hayvansal kökeni nedeniyle dikkatli kullanılması gereken bir üründür.
 
 ## Kan unu gübresi nedir?
 
@@ -175,6 +173,13 @@ Kan unu, azot ihtiyacı yüksek olan ve yaprak gelişimi istenen bitkilerde kull
 - **Kaktüs, sukulent ve Akdeniz bitkileri:** Az besinle yetinen bu bitkiler için uygun değildir.
 
 ## Kan unu nasıl kullanılır?
+
+| Kullanım | Dikkat edilecek nokta |
+| --- | --- |
+| Ekimden önce toprağa karıştırma | Az miktarda, toprakla iyice karıştırarak |
+| Büyüme döneminde yüzeye serpme | Toprağa hafifçe karıştırıp sulayın |
+| Saksı bitkileri | Çok dikkatli ve çok az; yakma riski yüksektir |
+| Kompost yığını | Azotu düşük, kuru malzemeyle dengelemek için az miktar |
 
 - **Etiketi okuyun:** Her ürünün içeriği ve yoğunluğu farklıdır. Önerilen miktarlara ve uygulama şekline mutlaka uyun.
 - **Toprağa karıştırın:** Kan ununu toprağın yüzeyine serpip bırakmak yerine, üst katmana hafifçe karıştırın. Bu, hem etkiyi artırır hem de kokuyu ve hayvanların ilgisini azaltır.
@@ -255,7 +260,7 @@ gorsel_alt: Topraktan yeni çıkmış genç bir turp fidesi
 urunler: altinvadi-renkli-havuc-tohumu-5-gr, altinvadi-toros-kirmizisi-turp-tohumu, hg-bol-verimli-sebze-topragi
 kisaca: Fide seyreltme, doğrudan toprağa ekilen ve sık çıkan fidelerin bir kısmının ayıklanarak kalanlara yeterli alan bırakılmasıdır. Fideler ilk gerçek yapraklarını çıkardığında yapılır. Fazla fideleri çekmek yerine makasla toprak hizasından kesmek, kalan bitkilerin köklerini korur. Havuç ve pancar gibi bitkilerde seyreltme iki aşamada yapılabilir.
 @govde
-Fide seyreltme, sebze bahçesinde en çok ertelenen ama en çok fark yaratan işlerden biridir. Havuç, turp, pancar, marul ve ıspanak gibi doğrudan toprağa ekilen sebzelerin tohumları çok küçüktür ve ekim sırasında genellikle gereğinden sık düşer. Çimlenmeden sonra fideler birbirine çok yakın çıkar. Bu fideler seyreltilmezse ışık, su ve besin için birbiriyle yarışır; sonuçta havuçlar ince ve çatallı, turplar küçük ve odunsu, marullar ise zayıf kalır. Pek çok bahçıvan sağlıklı görünen fideleri koparmaya kıyamaz; ama seyreltme, kalan bitkilerin güçlü ve verimli olmasının anahtarıdır. Bu yazıda fide seyreltmenin zamanını, aralıklarını ve doğru yöntemini anlatıyoruz.
+Fide seyreltme, sebze bahçesinde en çok ertelenen ama en çok fark yaratan işlerden biridir. Havuç, turp, pancar, marul ve ıspanak gibi doğrudan toprağa ekilen sebzelerin tohumları çok küçüktür ve ekim sırasında genellikle gereğinden sık düşer. Çimlenmeden sonra fideler birbirine çok yakın çıkar. Bu fideler seyreltilmezse ışık, su ve besin için birbiriyle yarışır; sonuçta havuçlar ince ve çatallı, turplar küçük ve odunsu, marullar ise zayıf kalır. Pek çok bahçıvan sağlıklı görünen fideleri koparmaya kıyamaz; ama seyreltme, kalan bitkilerin güçlü ve verimli olmasının anahtarıdır.
 
 ## Fide seyreltme neden gereklidir?
 
@@ -378,7 +383,7 @@ gorsel_alt: Solucan kutusunun kenarında dolaşan kırmızı kompost solucanlar�
 urunler: cocopeat-hindistan-cevizi-torfu-5-kg, hasturk-kati-solucan-gubresi, kati-solucan-gubresi-20-kg
 kisaca: Evde solucan kutusu, delikli bir kap, nemli yatak malzemesi ve kompost solucanlarıyla kurulur. Solucanlara sebze ve meyve artıkları, kahve telvesi ve ezilmiş yumurta kabuğu verilir; et, süt ürünleri ve yağlı yiyecekler verilmez. Yatak sıkılmış bir sünger kadar nemli tutulmalıdır. Birkaç ay sonra kutunun dibinde koyu renkli solucan gübresi birikir.
 @govde
-Evde solucan kutusu kurmak, mutfak atıklarını değerlendirmenin ve kendi solucan gübrenizi üretmenin en pratik yollarından biridir. Bahçesi olmayan ya da kompost yığını kuracak yeri bulunmayan kişiler için idealdir; doğru kurulmuş bir solucan kutusu kokmaz ve balkonda, mutfak dolabının altında ya da bodrumda rahatlıkla durabilir. Kompost solucanları, her gün sebze ve meyve artıklarını yiyerek onları koyu renkli, ufalanabilir ve besince zengin bir toprak düzenleyiciye dönüştürür. Bu yazıda evde solucan kutusu kurmanın adımlarını, bakımını ve sık karşılaşılan sorunları anlatıyoruz.
+Evde solucan kutusu kurmak, mutfak atıklarını değerlendirmenin ve kendi solucan gübrenizi üretmenin en pratik yollarından biridir. Bahçesi olmayan ya da kompost yığını kuracak yeri bulunmayan kişiler için idealdir; doğru kurulmuş bir solucan kutusu kokmaz ve balkonda, mutfak dolabının altında ya da bodrumda rahatlıkla durabilir. Kompost solucanları, her gün sebze ve meyve artıklarını yiyerek onları koyu renkli, ufalanabilir ve besince zengin bir toprak düzenleyiciye dönüştürür.
 
 ## Hangi solucanlar kullanılır?
 
@@ -521,10 +526,10 @@ ozet: Yaz sıcaklarında seralar, fideler ve bazı sebzeler güçlü güneşten 
 etiketler: gölge filesi, sera, gölgeleme, yaz bakımı, sebze bahçesi
 gorsel: p16-golge-filesi
 gorsel_alt: Sebze yataklarının üzerine gerilmiş yeşil tarım gölge filesi
-urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu
+urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Gölge filesi, güneş ışığının bir kısmını keserek bitkileri aşırı ısı ve güneş yanığından koruyan, örgü yapılı bir örtüdür. Gölgeleme oranı bitkiye göre seçilir; sebzeler için düşük ve orta, gölge seven bitkiler için daha yüksek oranlar uygundur. File bitkilerin üzerinde, hava dolaşımına izin verecek bir yükseklikte ve gergin olarak kurulmalıdır.
 @govde
-Gölge filesi, sıcak yaz aylarında bahçe, sera ve fidelik sahiplerinin en çok başvurduğu yardımcılardan biridir. Ülkemizin pek çok bölgesinde yaz güneşi, bazı bitkiler için fazla güçlü olabilir. Seralarda sıcaklık hızla yükselir, genç fideler kavrulur, marul ve ıspanak gibi serin seven sebzeler erkenden tohuma kalkar, domates ve biber meyvelerinde güneş yanıkları görülür. Bu file, güneş ışığının bir kısmını süzerek bu sorunları azaltır. Ancak yanlış oranda ya da yanlış şekilde kurulan bir file, bitkilerin ihtiyaç duyduğu ışığı da keserek verimi düşürebilir. Bu yazıda gölge filesinin nasıl seçileceğini, nasıl kurulacağını ve nerelerde kullanılacağını anlatıyoruz.
+Gölge filesi, sıcak yaz aylarında bahçe, sera ve fidelik sahiplerinin en çok başvurduğu yardımcılardan biridir. Ülkemizin pek çok bölgesinde yaz güneşi, bazı bitkiler için fazla güçlü olabilir. Seralarda sıcaklık hızla yükselir, genç fideler kavrulur, marul ve ıspanak gibi serin seven sebzeler erkenden tohuma kalkar, domates ve biber meyvelerinde güneş yanıkları görülür. Bu file, güneş ışığının bir kısmını süzerek bu sorunları azaltır. Ancak yanlış oranda ya da yanlış şekilde kurulan bir file, bitkilerin ihtiyaç duyduğu ışığı da keserek verimi düşürebilir.
 
 ## Gölge filesi nedir?
 
@@ -540,6 +545,13 @@ Gölge filesi, genellikle güneşe dayanıklı plastik ipliklerden örülmüş, 
 - **Dolu ve rüzgârdan kısmen korur:** Sık örgülü fileler, hafif dolu ve rüzgârın etkisini azaltabilir.
 
 ## Gölge filesi seçimi
+
+| Gölgeleme oranı | Uygun kullanım |
+| --- | --- |
+| Yüzde 30–40 | Sebze serası ve fideler için yaz ortası hafif gölge |
+| Yüzde 50 | Sıcak bölgelerde sebze, çilek, fide alanları |
+| Yüzde 60–70 | Süs bitkileri, eğrelti, yarı gölge seven türler |
+| Yüzde 80 ve üzeri | Otopark, oturma alanı, gölgeye ihtiyaç duyan çok hassas bitkiler |
 
 ### Gölgeleme oranı
 
@@ -600,7 +612,9 @@ Yeni dikilen fideler, kökleri yerleşene kadar güçlü güneşe karşı hassas
 
 ### Yapraklı sebzeler
 
-Marul, ıspanak ve roka gibi sebzeleri yaz aylarında da yetiştirmek istiyorsanız, öğleden sonra güneşini kesen bir gölge filesi yaprakların daha uzun süre taze kalmasına yardımcı olur.
+Marul, ıspanak ve roka gibi sebzeleri yaz aylarında da yetiştirmek istiyorsanız, öğleden sonra güneşini kesen bir gölge filesi yaprakların daha uzun süre taze kalmasına yardımcı olur. Balkonda gölgelik çerçeveli sehpalı bir sebze yatağı kullanıyorsanız file doğrudan yatağın üstündeki çerçeveye gerilir; çerçeveyi yatak toprakla dolup oturduktan sonra takmak önerilir.
+
+[ürün:golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 ### Meyveli sebzeler
 
@@ -653,7 +667,7 @@ gorsel_alt: Asmasında asılı duran yeşil, şişe biçimli su kabakları
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Su kabağı yetiştirme, bu sıcak seven kabakgilin tohumlarının toprak iyice ısındıktan sonra ekilmesiyle başlar. Bitki uzun sürgünler oluşturduğu için sağlam bir çardak ya da tel desteği ister. Akşam açan beyaz çiçekleri elle tozlanabilir. Genç meyveler sebze olarak yenir; olgun meyveler aylarca kurutularak kap ve süs eşyası yapılır.
 @govde
-Su kabağı yetiştirme, bahçesinde farklı bir bitki denemek isteyenler için hem eğlenceli hem de geleneksel bir uğraştır. Su kabağı, Anadolu'da yüzyıllardır yetiştirilen, şişe, armut, uzun boyun ya da yuvarlak biçimli meyveler veren bir kabakgildir. Kurutulmuş meyveleri, eskiden su ve yağ taşımak için kap olarak kullanılır, bugün ise süs eşyası, kuş yuvası, lamba ve çeşitli el sanatlarında değerlendirilir. Genç ve taze meyveleri ise bazı yörelerde sebze olarak pişirilir. Bu yazıda su kabağını tohumdan yetiştirmeyi, desteğini, tozlaşmasını ve meyvelerin kurutulmasını anlatıyoruz.
+Su kabağı yetiştirme, bahçesinde farklı bir bitki denemek isteyenler için hem eğlenceli hem de geleneksel bir uğraştır. Su kabağı, Anadolu'da yüzyıllardır yetiştirilen, şişe, armut, uzun boyun ya da yuvarlak biçimli meyveler veren bir kabakgildir. Kurutulmuş meyveleri, eskiden su ve yağ taşımak için kap olarak kullanılır, bugün ise süs eşyası, kuş yuvası, lamba ve çeşitli el sanatlarında değerlendirilir. Genç ve taze meyveleri ise bazı yörelerde sebze olarak pişirilir.
 
 ## Su kabağı hakkında
 
@@ -780,7 +794,7 @@ gorsel_alt: İplerle karelere bölünmüş ahşap bir yükseltilmiş sebze yata�
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Metrekare bahçeciliği, bahçe yatağının bir ızgarayla karelere bölünüp her kareye bitkinin büyüklüğüne göre belirli sayıda bitki dikildiği bir yöntemdir. Büyük bitkiler bir kareye bir, orta boylular dört, küçükler dokuz ya da on altı adet dikilir. Sıra arası yollar olmadığı için küçük alanda daha fazla ürün alınır, bakım ve planlama kolaylaşır.
 @govde
-Metrekare bahçeciliği, küçük bir bahçede, balkonda ya da teras köşesinde bol ve düzenli sebze yetiştirmek isteyenler için geliştirilmiş, basit ama etkili bir yöntemdir. Geleneksel sebze bahçelerinde bitkiler uzun sıralar halinde ekilir ve sıraların arasında yürümek için geniş yollar bırakılır. Bu yollar, bahçe alanının önemli bir kısmını boşa harcar. Metrekare bahçeciliğinde ise bahçe yatağı küçük karelere bölünür ve her kareye, o bitkinin ihtiyacına göre belirli sayıda bitki dikilir. Böylece küçük bir alandan şaşırtıcı miktarda ürün alınabilir. Bu yazıda metrekare bahçeciliğinin temel kurallarını, planlamasını ve bakımını anlatıyoruz.
+Metrekare bahçeciliği, küçük bir bahçede, balkonda ya da teras köşesinde bol ve düzenli sebze yetiştirmek isteyenler için geliştirilmiş, basit ama etkili bir yöntemdir. Geleneksel sebze bahçelerinde bitkiler uzun sıralar halinde ekilir ve sıraların arasında yürümek için geniş yollar bırakılır. Bu yollar, bahçe alanının önemli bir kısmını boşa harcar. Metrekare bahçeciliğinde ise bahçe yatağı küçük karelere bölünür ve her kareye, o bitkinin ihtiyacına göre belirli sayıda bitki dikilir. Böylece küçük bir alandan şaşırtıcı miktarda ürün alınabilir.
 
 ## Metrekare bahçeciliğinin temel fikri
 
@@ -814,7 +828,7 @@ Bitki sayısı, bitkinin olgunlaştığında kaplayacağı alana göre belirleni
 
 - **Bir kareye bir bitki:** Domates, biber, patlıcan, lahana, brokoli, karnabahar gibi büyük bitkiler. Bazı çok büyük bitkiler, örneğin kabak, birden fazla kare kaplayabilir.
 - **Bir kareye dört bitki:** Baş marul, pazı, maydanoz, fesleğen, kadife çiçeği gibi orta boylu bitkiler.
-- **Bir kareye dokuz bitki:** Ispanak, pancar, çalı fasulyesi, kökü yenen sarımsak gibi daha küçük bitkiler.
+- **Bir kareye dokuz bitki:** Ispanak, pancar, çalı fasulyesi, sarımsak gibi daha küçük bitkiler.
 - **Bir kareye on altı bitki:** Havuç, turp, taze soğan gibi ince ve küçük bitkiler.
 
 Tohum paketlerindeki bitki arası mesafe bilgileri, kendi kararlarınızı vermenizde de yardımcı olur.
@@ -863,6 +877,8 @@ Dört kare genişliğinde ve dört kare uzunluğunda küçük bir yatak düşün
 
 ## Sınırları
 
+Her yöntem gibi metrekare bahçeciliğinin de her bahçeye ve her bitkiye uymayan yanları vardır.
+
 - Çok büyük bitkiler, örneğin balkabağı ve karpuz, bu düzene zor sığar.
 - Verimli ve gevşek bir toprak karışımı hazırlamak başlangıçta emek ve maliyet gerektirir.
 - Sık dikimde hava dolaşımına dikkat edilmezse hastalıklar artabilir.
@@ -899,7 +915,7 @@ gorsel_alt: Yeşil yaprakların arasında olgunlaşmış siyah frenk üzümü ta
 urunler: budama-makasi, hasturk-kati-solucan-gubresi
 kisaca: Frenk üzümü budama, kışın bitki yapraksızken yapılır. Siyah frenk üzümü en çok bir yaşlı dallarda meyve verdiği için her yıl en yaşlı dalların bir kısmı dipten kesilerek yenilenir. Kırmızı ve beyaz frenk üzümü ise yaşlı dallar üzerindeki kısa meyve dallarında meyve verir; ortası açık bir vazo şeklinde budanır ve yan dallar kısaltılır.
 @govde
-Frenk üzümü budama, bu lezzetli meyve çalısından her yıl bol ve iri meyve almanın en önemli adımıdır. Frenk üzümü, serin iklimleri seven, kışa dayanıklı ve küçük bahçelerde bile kolayca yetiştirilebilen bir çalıdır. Ancak budanmadan bırakılan frenk üzümü çalıları zamanla sıklaşır, yaşlı ve verimsiz dallarla dolar, meyveler küçülür ve hastalıklar artar. Doğru budama ise çalıyı genç tutar, ışığın ve havanın içeri girmesini sağlar ve verimi artırır. Siyah frenk üzümü ile kırmızı ve beyaz frenk üzümü, meyve verdikleri dallar bakımından farklı olduğu için farklı şekilde budanır. Bu yazıda her iki grubun budamasını adım adım anlatıyoruz.
+Frenk üzümü budama, bu lezzetli meyve çalısından her yıl bol ve iri meyve almanın en önemli adımıdır. Frenk üzümü, serin iklimleri seven, kışa dayanıklı ve küçük bahçelerde bile kolayca yetiştirilebilen bir çalıdır. Ancak budanmadan bırakılan frenk üzümü çalıları zamanla sıklaşır, yaşlı ve verimsiz dallarla dolar, meyveler küçülür ve hastalıklar artar. Doğru budama ise çalıyı genç tutar, ışığın ve havanın içeri girmesini sağlar ve verimi artırır. Siyah frenk üzümü ile kırmızı ve beyaz frenk üzümü, meyve verdikleri dallar bakımından farklı olduğu için farklı şekilde budanır.
 
 ## Frenk üzümü budama ne zaman yapılır?
 
@@ -1009,7 +1025,7 @@ gorsel_alt: Orman zeminini kaplayan, çürümekte olan yaprak tabakası
 urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit, leonardit-organik-toprak-duzenleyici
 kisaca: Humus, bitki ve hayvan artıklarının toprak canlılarınca uzun sürede ayrıştırılmasıyla oluşan, koyu renkli ve kararlı organik maddedir. Toprağa koyu rengini verir, suyu ve besinleri tutar, toprak yapısını iyileştirir. Humus kompostla aynı şey değildir; düzenli organik madde eklenerek, toprağı örterek ve az işleyerek zamanla artırılır.
 @govde
-Humus nedir diye merak ediyorsanız, verimli bir bahçe toprağını avucunuza aldığınızda hissettiğiniz o koyu renkli, yumuşak, hafif ve toprak kokulu yapıyı düşünün; bu yapının arkasındaki en önemli bileşen humustur. Orman zeminini düşünün: Yıllarca dökülen yaprakların altında, koyu kahverengi ya da siyaha yakın, ufalanabilir bir tabaka bulunur. Bu tabakanın büyük kısmı humustur. Humus, toprağın su tutmasını, besinleri saklamasını ve canlı kalmasını sağlar. Bu yazıda humusun ne olduğunu, nasıl oluştuğunu, kompost ve organik maddeden farkını, toprağa sağladığı faydaları ve bahçenizde humusu artırmanın yollarını anlatıyoruz.
+Humus nedir diye merak ediyorsanız, verimli bir bahçe toprağını avucunuza aldığınızda hissettiğiniz o koyu renkli, yumuşak, hafif ve toprak kokulu yapıyı düşünün; bu yapının arkasındaki en önemli bileşen humustur. Orman zeminini düşünün: Yıllarca dökülen yaprakların altında, koyu kahverengi ya da siyaha yakın, ufalanabilir bir tabaka bulunur. Bu tabakanın büyük kısmı humustur. Humus, toprağın su tutmasını, besinleri saklamasını ve canlı kalmasını sağlar.
 
 ## Humus nedir ve nasıl oluşur?
 
@@ -1022,6 +1038,12 @@ Toprağa düşen yapraklar, bitki kökleri, hayvan gübreleri ve diğer organik 
 Humus, toprakta uzun yıllar boyunca kalabilen kararlı bir yapıdadır; ancak yine de çok yavaş da olsa ayrışmaya devam eder. Bu yüzden toprağa düzenli olarak organik madde eklemek gerekir.
 
 ## Humus, kompost ve organik madde arasındaki fark
+
+| Kavram | Ne demek? |
+| --- | --- |
+| Organik madde | Topraktaki canlı ve ölü bütün bitki ve hayvan kökenli maddeler |
+| Kompost | Bahçe ve mutfak atıklarının kontrollü ayrışmasıyla elde edilen olgun malzeme |
+| Humus | Organik maddenin uzun süre ayrışması sonucu oluşan, koyu renkli ve kararlı kısım |
 
 Bu üç kavram sıkça karıştırılır:
 
@@ -1141,7 +1163,7 @@ gorsel_alt: Derin dilimli ve kokulu yapraklara sahip limon kokulu bir sardunya
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, arzuman-lavanta-tohumu-100-adet, arzuman-biberiye-tohumu-30-adet
 kisaca: Sivrisinek kovan bitkiler olarak bilinen lavanta, fesleğen, limon otu ve kokulu sardunya gibi bitkilerin yaprak yağları sivrisinekleri sınırlı ölçüde uzaklaştırabilir. Ancak saksıda duran bir bitkinin çevresini koruma etkisi çok zayıftır. Sivrisineklerle mücadelede asıl etkili yol, durgun suları ortadan kaldırmak ve sineklik kullanmaktır.
 @govde
-Sivrisinek kovan bitkiler, yaz akşamlarını balkonda ya da bahçede rahatça geçirmek isteyenlerin sıkça araştırdığı bir konudur. İnternette ve sosyal medyada lavanta, fesleğen, biberiye, limon otu ve özellikle sivrisinek sardunyası olarak satılan kokulu sardunyaların sivrisinekleri uzaklaştırdığı sık sık söylenir. Bu bitkilerin kokusu gerçekten güzeldir ve balkona canlılık katar. Peki sivrisineklere karşı ne kadar etkilidirler? Bu yazıda bu bitkiler hakkında bilinenleri, beklentilerinizi gerçekçi tutmanız için bilmeniz gerekenleri ve sivrisinekleri azaltmanın asıl etkili yollarını anlatıyoruz.
+Sivrisinek kovan bitkiler, yaz akşamlarını balkonda ya da bahçede rahatça geçirmek isteyenlerin sıkça araştırdığı bir konudur. İnternette ve sosyal medyada lavanta, fesleğen, biberiye, limon otu ve özellikle sivrisinek sardunyası olarak satılan kokulu sardunyaların sivrisinekleri uzaklaştırdığı sık sık söylenir. Bu bitkilerin kokusu gerçekten güzeldir ve balkona canlılık katar. Peki sivrisineklere karşı ne kadar etkilidirler?
 
 ## Sivrisinekler kokulara nasıl tepki verir?
 
@@ -1184,6 +1206,12 @@ Bu bitkileri yetiştirmek isterseniz, iyi süzülen bir toprak ve bol güneş ye
 [ürün:hg-aromatik-bitkiler-icin-saksi-topragi,arzuman-lavanta-tohumu-100-adet,arzuman-biberiye-tohumu-30-adet]
 
 ## Sivrisineklerle asıl etkili mücadele
+
+1. Saksı tabaklarında, kovalarda ve oluklarda biriken suyu haftada bir boşaltın.
+2. Yağmur suyu bidonlarının ağzını ince tülle kapatın.
+3. Pencere ve balkon kapılarına sineklik takın.
+4. Bahçe havuzunda suyu hareketli tutun ya da balık bulundurun.
+5. Akşamüstü dışarıda otururken uzun kollu, açık renkli giysiler tercih edin.
 
 ### Durgun suları ortadan kaldırın
 

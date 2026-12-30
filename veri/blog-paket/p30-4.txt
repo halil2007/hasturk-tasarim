@@ -9,7 +9,7 @@ seo_baslik: Renkli Mısır Yetiştirme: Süs ve Patlak Mısır Rehberi
 seo_aciklama: Renkli mısır yetiştirme için ekim zamanı, toprak sıcaklığı, blok dikim, çapraz tozlanmayı önleme, hasat ve kurutma. Süs ve patlak mısır rehberi.
 ozet: Renkli mısır süs olarak da patlak mısır olarak da yetiştirilir, ama tatlı mısırın yanına dikilirse renk ve tat bozulur. Ekim zamanını, tozlaşmayı, ayrı dikim mesafesini, hasat ve kurutmayı ve süs ile patlak mısırın farkını anlattık.
 etiketler: renkli mısır, süs mısırı, patlak mısır, mısır tohumu, çapraz tozlaşma, mısır kurutma
-gorsel: bekliyor
+gorsel: p30-renkli-misir-yetistirme
 gorsel_alt: Kabukları açılmış, sarı, kırmızı, mor ve lacivert taneli renkli mısır koçanları yan yana dizilmiş
 urunler: altinvadi-renkli-misir-tohumu, hg-bol-verimli-sebze-topragi
 kisaca: Renkli mısır yetiştirme, toprak yaklaşık 16 °C'ye ısındığında ekimle başlar; en az dört sıralık blok hâlinde dikilir, çünkü mısır rüzgârla tozlanır. Tatlı mısırdan ve başka mısır tiplerinden uzakta durmak ya da çiçeklenmeyi 2 hafta kaydırmak gerekir. Koçanlar kabukları kuruyunca toplanır ve iki üç hafta kurutulur.
@@ -95,7 +95,7 @@ seo_baslik: Kavak Yetiştiriciliği: Dikim, Aralık ve Bakım Rehberi
 seo_aciklama: Kavak yetiştiriciliği için dikim zamanı, sıra aralığı, sulama, budama ve tarla kenarına dikimde dikkat edilecekler. Başlamadan önce neye bakılır?
 ozet: Kavak, nemli ve derin toprakta hızlı büyüyen bir ağaçtır. Kavak yetiştiriciliğinde dikim zamanını, sıra aralıklarını, sulama ve budama programını, tarla kenarı ve derede komşu parseller açısından dikkat edilecekleri ve hangi kurumlara danışılacağını anlattık.
 etiketler: kavak, kavak yetiştiriciliği, hızlı büyüyen ağaç, tarla kenarı, ağaçlandırma, odun üretimi
-gorsel: bekliyor
+gorsel: p30-kavak-yetistiriciligi
 gorsel_alt: Sulak tarla kenarında düz sıra hâlinde yetişen uzun gövdeli genç kavak ağaçları
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Kavak yetiştiriciliği için derin, nemli ve süzek toprak, bol su ve dormant dönemde dikilen sağlıklı fidan gerekir. Melez kavaklarda yaygın aralıklar 6×6, 5×7 ve 5×5 m; ince odun için 2×4 m gibi sık dikimler uygulanır. Dikim kasım sonundan mart ortasına kadar yapılır. Dikimden önce il müdürlüğüne ve kavak araştırma enstitüsüne danışın.
@@ -175,7 +175,7 @@ seo_baslik: Paulownia Yetiştirme: Hızlı Büyüme Efsanesi mi?
 seo_aciklama: Paulownia yetiştirme öncesi gerçekler: büyüme hızı, soğuk dayanımı, çiçek tomurcuğu donu, istilacılık ve pazarlama vaatlerinin nasıl sorgulanacağı.
 ozet: Paulownia için "yılda üç metre" gibi vaatler sık duyulur. Büyüme hızının doğru ve yanıltıcı yanlarını, soğuğa dayanımı, çiçek tomurcuğu donunu, istilacılık ve sürgün riskini ve ağaç almadan önce sorulacak soruları üniversite kaynaklarıyla anlattık.
 etiketler: paulownia, kiri ağacı, prenses ağacı, hızlı büyüyen ağaç, istilacı bitki, gölge ağacı
-gorsel: bekliyor
+gorsel: p30-paulownia-yetistirme
 gorsel_alt: Geniş kalp biçimli yapraklı genç paulownia ağacı ve baharda mor çiçek salkımları
 urunler: hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Paulownia yetiştirme öncesi bilinmesi gereken: ağaç gerçekten hızlı büyür (Arkansas Üniversitesi yılda 2,5–3 metre sürgün verdiğini bildirir), ama Florida Üniversitesi onu istilacı sayar; kökten sürgün verir, odunu zayıf, çiçek tomurcukları don alır. USDA 5b–9b bölgelerinde yaşar. "Mucize ağaç" vaatlerini ve garantili gelir sözlerini sorgulayın.
@@ -261,7 +261,7 @@ seo_baslik: Saksıda Tarhun Yetiştirme: Çeşit, Toprak ve Hasat
 seo_aciklama: Saksıda tarhun yetiştirme için Rus ve Fransız tarhun farkı, saksı boyu, toprak, sulama, hasat ve kurutma. Mutfak otunu balkonda yetiştirin.
 ozet: Tarhun anasonumsu aromasıyla salatalara ve et yemeklerine kendine özgü bir lezzet katar. Saksıda tarhun yetiştirmek için tohumla çıkan Rus tarhunu ile çelikle çoğalan Fransız tarhunu arasındaki farkı, saksı boyunu, toprağı, sulamayı ve hasat ile kurutmayı anlattık.
 etiketler: tarhun, saksıda tarhun, mutfak otu, Fransız tarhunu, Rus tarhunu, aromatik bitki
-gorsel: bekliyor
+gorsel: p30-saksida-tarhun
 gorsel_alt: Balkon saksısında ince, parlak yeşil, uzun yapraklı taze tarhun sürgünleri
 urunler: altinvadi-tarhun-otu-tohumu-50-adet, hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Saksıda tarhun yetiştirmek için en az 20 cm genişlik ve derinlikte, delikli bir saksı ve süzek toprak yeterlidir. Tohumdan çıkan tarhun Rus tarhunudur; Fransız tarhunu tohum vermez, bölme ya da çelikle çoğalır ve aroması daha güçlüdür. Sürgünler yazın boyunca kesilerek hasat edilir, kurutma gölgede yapılır.
@@ -346,7 +346,7 @@ seo_baslik: Safran Yetiştiriciliği: Soğan, Dikim ve Hasat Rehberi
 seo_aciklama: Safran yetiştiriciliği için soğan seçimi, dikim zamanı ve derinliği, toprak, çiçeklenme, tepecik (stigma) hasadı ve kurutma. Safranbolu geleneğinden bahçeye.
 ozet: Safran, bir mor çiğdemin üç kırmızı tepeciğidir ve yetiştiriciliği emek ister. Soğan seçimini, dikim zamanını ve derinliğini, toprağı, sonbahardaki çiçeklenmeyi, sabah hasadını ve gölgede kurutmayı anlattık.
 etiketler: safran, safran soğanı, Crocus sativus, Safranbolu, baharat bitkisi, sonbahar çiçeği
-gorsel: bekliyor
+gorsel: p30-safran-yetistiriciligi
 gorsel_alt: Toprakta açmış mor safran çiçeği ve ortasındaki üç koyu kırmızı tepecik
 urunler: hg-cicek-topragi, hasturk-kati-solucan-gubresi
 kisaca: Safran yetiştiriciliği, Crocus sativus soğanlarının yazın sonu ve sonbahar başında süzek toprağa dikilmesiyle başlar; çiçekler ekim ve kasımda açar. Baharat, çiçeğin üç kırmızı tepeciğidir; sabah erken toplanıp gölgede kurutulur. Bir kilogram safran için on binlerce çiçek gerekir. Soğan boyutu ve toprak drenajı verimi belirler.
@@ -443,16 +443,16 @@ seo_baslik: Çim Biçme Makinesi Seçimi: Akülü, Elektrikli, Benzinli
 seo_aciklama: Çim biçme makinesi seçimi için çim alanı, arazi, gürültü ve bakım ölçütleri; akülü, kablolu elektrikli, benzinli ve el biçerin avantaj ve sınırları.
 ozet: Çim biçme makinesi seçimi, çim alanının büyüklüğüne, arazinin düzgünlüğüne ve bakım tercihine bağlıdır. Çim biçme makinesi seçimini akülü, kablolu elektrikli, benzinli ve el biçer arasındaki farklarla, üniversite ve EPA kaynaklarına dayanarak karşılaştırdık; fiyat ve marka vermedik.
 etiketler: çim biçme makinesi seçimi, akülü çim biçme, elektrikli çim biçme, benzinli çim biçme, el biçer, çim alanı
-gorsel: bekliyor
+gorsel: p30-cim-bicme-makinesi-secimi
 gorsel_alt: Küçük bir bahçede yan yana duran akülü, kablolu ve benzinli çim biçme makineleri
-urunler: cim-kapama-topragi-leonarditli-formul
+urunler: gunomac-akulu-tirpan, cim-kapama-topragi-leonarditli-formul
 kisaca: Çim biçme makinesi seçimi önce çim alanına bakar. Oregon State ve Illinois kaynakları akülü makinelerin orta boyutlu çimlere yettiğini, sınırın pil süresi olduğunu, kablolu elektriklinin kablo yönetimi istediğini, benzinlinin her boyutta çalıştığını ama gürültülü ve egzozlu olduğunu belirtir. El biçer düz ve ince çimde işe yarar.
 @govde
 Çim sezonu başlarken ilk soru çoğu zaman şudur: Hangi biçme makinesini almalıyım? Cevap, markadan önce üç şeye bağlıdır: Çim alanınızın büyüklüğü, arazinin düzgünlüğü ve bakıma ayıracağınız zaman. Bu yazı çim biçme makinesi seçimini fiyat ya da marka vermeden, üniversite uzatma servislerinin ve EPA'nın bilgilerine dayanarak anlatıyor.
 
 ## Çim biçme makinesi seçimi: önce alanı ölçün
 
-Kaliforniya Üniversitesi bahçe rehberi, benzinli makinelerin her büyüklükteki çim alanında kullanılabileceğini, akülü makinelerin ise bugün yaklaşık çeyrek dönümlük kentsel bir parseli (orta boy çim) idare edebildiğini, küçük çim için ise itme tipi makinenin uygun olduğunu yazar. Illinois uzatma servisi, büyük ya da uzak arazilerde benzinli aletlerin hâlâ daha iyi seçenek olabileceğini belirtir. Önce alanınızı ölçün: Çim kaç metrekare, düz mü eğimli mi, çalışma yeri ve elektrik prizinden uzaklık ne? Bu üç cevap seçimi daraltır. Kaynaklar: [Oregon State, yardınıza uygun biçme makinesi](https://extension.oregonstate.edu/news/choose-right-lawn-mower-your-yard) ve [Illinois Üniversitesi, benzinli mi elektrikli mi](https://extension.illinois.edu/blogs/good-growing/2022-11-24-whats-better-gas-or-electric-powered-lawn-and-garden-tools).
+Oregon State Üniversitesi'nin rehberi, benzinli makinelerin her büyüklükteki çim alanında kullanılabileceğini, akülü makinelerin ise bugün yaklaşık çeyrek akrelik (1.000 m² civarı) kentsel bir parseli idare edebildiğini, küçük çim için ise itme tipi makinenin uygun olduğunu yazar. Illinois uzatma servisi, büyük ya da uzak arazilerde benzinli aletlerin hâlâ daha iyi seçenek olabileceğini belirtir. Önce alanınızı ölçün: Çim kaç metrekare, düz mü eğimli mi, çalışma yeri ve elektrik prizinden uzaklık ne? Bu üç cevap seçimi daraltır. Kaynaklar: [Oregon State, yardınıza uygun biçme makinesi](https://extension.oregonstate.edu/news/choose-right-lawn-mower-your-yard) ve [Illinois Üniversitesi, benzinli mi elektrikli mi](https://extension.illinois.edu/blogs/good-growing/2022-11-24-whats-better-gas-or-electric-powered-lawn-and-garden-tools).
 
 | Tür | Ne zaman uygun | Sınırı |
 |---|---|---|
@@ -469,7 +469,9 @@ UC IPM'in silindirli biçme sayfası, bu makinelerin düz ve düzgün zeminde, i
 
 Oregon State uzatma servisi, akülü modellerin başlıca sınırının çalışma süresi olduğunu, kablolu modellerin bu sınırı aşıp kablo yönetimi gerektirdiğini yazar. Küçük ya da orta boy, prize yakın bir bahçede kablolu elektrikli makine basit ve düşük bakımlıdır. Akülü makine kablo derdini ortadan kaldırır ama pil, hem maliyet hem de çalışma süresi açısından belirleyicidir; Illinois uzatma servisi pillerin pahalı olduğunu uyarır. Alanınızı tek şarjla biçip biçemeyeceğinizi satın almadan önce hesaplayın ve üreticinin verdiği çalışma süresiyle metrekareyi karşılaştırın.
 
-[ürün:cim-kapama-topragi-leonarditli-formul]
+Hangi makineyi seçerseniz seçin, çit dibi, ağaç çevresi ve yatak kenarı gibi yerler biçme makinesiyle temiz kesilmez; bu kenarlar için ayrı bir tırpan ya da kenar kesici gerekir. Gunomac Akülü Tırpan ürün açıklamasına göre 21 V 4 Ah aküyle tek şarjla 45 dakikaya kadar çalışan, başlığı 180° ayarlanabilen ve çim biçme makinesinin giremediği kenar, köşe ve dar alanlar için tasarlanmış kablosuz bir tırpandır.
+
+[ürün:gunomac-akulu-tirpan]
 
 ## Benzinli: güçlü ama gürültülü
 
@@ -497,7 +499,7 @@ S: Çim biçme makinesi seçimi nasıl yapılır?
 C: Önce çim alanını, arazinin düzgünlüğünü, prize uzaklığı ve gürültü tercihinizi belirleyin. Küçük düz çimde el biçer ya da kablolu elektrikli, orta çimde akülü, büyük ya da uzak alanda benzinli makine çoğunlukla uygun olur.
 
 S: Akülü çim biçme makinesi yeter mi?
-C: Kaliforniya Üniversitesi rehberine göre akülü makineler bugün yaklaşık çeyrek dönümlük orta boy bir çimi idare edebilir. Başlıca sınır pil süresidir; alanınızı tek şarjla biçip biçemeyeceğinizi satın almadan hesaplayın.
+C: Oregon State Üniversitesi rehberine göre akülü makineler bugün yaklaşık 1.000 m² (çeyrek akre) civarındaki orta boy bir çimi idare edebilir. Başlıca sınır pil süresidir; alanınızı tek şarjla biçip biçemeyeceğinizi satın almadan hesaplayın.
 
 S: Benzinli çim biçme makinesinin dezavantajı nedir?
 C: Gürültülü olması ve egzoz üretmesi. EPA, benzinli motorların önemli miktarda kirletici saldığını belirtir ve daha temiz ve sessiz çalışma için elektrikli ya da akülü makineleri önerir.

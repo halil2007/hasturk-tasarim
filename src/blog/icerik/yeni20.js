@@ -413,7 +413,7 @@ C: Yetersiz güneş, aşırı besinli toprak ve solan çiçeklerin koparılmamas
     kategori: 'cicekler',
     baslik: 'Papatya Yetiştirme: Tohumdan Saksıya ve Bahçeye Rehber',
     ozet: 'Papatyanın (Matricaria) tohumdan nasıl yetiştirileceğini, sonbahar ve ilkbahar ekimini, saksı ve toprak seçimini, bakım ve çiçek toplama yöntemlerini anlattık.',
-    seo_aciklama: 'Papatya yetiştirme rehberi: tohum ekimi, sonbahar ve ilkbahar ekim zamanı, saksıda papatya, toprak, sulama, bakım ve papatya çiçeklerinin toplanıp kurutulması.',
+    seo_aciklama: 'Papatya yetiştirme rehberi: tohum ekimi, sonbahar ve ilkbahar ekim zamanı, saksıda papatya, toprak, sulama, bakım ve çiçeklerin toplanıp kurutulması.',
     odak: 'papatya yetiştirme',
     etiketler: 'papatya, papatya yetiştirme, papatya tohumu, matricaria, bahçe çiçekleri',
     gorsel: '/blog-statik/foto/papatya.webp',

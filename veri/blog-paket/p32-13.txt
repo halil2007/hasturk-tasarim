@@ -9,7 +9,7 @@ seo_baslik: Traktör Günlük Bakım: Yağ, Su, Hava Filtresi
 seo_aciklama: Traktör günlük bakım nasıl yapılır? Motor yağı, soğutma suyu, hava filtresi, hidrolik yağ ve lastik kontrolünü sırayla, işe başlamadan önce anlattık.
 ozet: Traktör günlük bakım, motoru çalıştırmadan önce yapılan on dakikalık bir turdur: motor yağı, soğutma suyu, hava filtresi, yakıt, hidrolik yağ, lastikler ve sızıntılar sırayla kontrol edilir.
 etiketler: traktör bakımı, motor yağı, hava filtresi, soğutma suyu, günlük kontrol, çiftlik makinesi
-gorsel: bekliyor
+gorsel: p32-traktor-bakim
 gorsel_alt: Açık kaputlu bir traktörün yanında motor yağı çubuğuna bakan eldivenli eller, arkada sürülmüş tarla
 urunler: kati-solucan-gubresi-20-kg
 kisaca: Traktör günlük bakım, motor çalışmadan önce yapılan kısa bir kontrol turudur. Sırayla motor yağı seviyesi, soğutma suyu, hava filtresi, yakıt ve su ayırıcı, hidrolik yağ, lastik basıncı, sızıntı ve emniyet donanımına bakılır. Eksik ya da kirli bir kalem varsa traktör o gün işe çıkmaz.
@@ -122,9 +122,9 @@ seo_baslik: Evde Pekmez Yapımı: Üzüm ve Dut Pekmezi
 seo_aciklama: Evde pekmez yapımı nasıl olur? Üzüm ve dut şırasının sıkılması, durultulması, kaynatılması ve kavanozlanması; koyuluk, köpük ve saklama ipuçları.
 ozet: Pekmez yapımı, taze meyve şırasının sıkılıp durultulması ve açık kazanda koyulaşana kadar kaynatılmasıdır. Üzüm ve dutta adımlar benzer, durultma ve kıvam kontrolü farklıdır.
 etiketler: pekmez, üzüm pekmezi, dut pekmezi, şıra, meyve işleme, kış hazırlığı
-gorsel: bekliyor
+gorsel: p32-pekmez
 gorsel_alt: Bakır bir kazanda kaynayan koyu renkli meyve şırası, yanında tahta kepçe ve boş cam kavanozlar
-urunler: hasturk-kati-solucan-gubresi
+urunler: hg-fidan-topragi
 kisaca: Pekmez yapımı beş adımdır: meyveyi ezip sıkarak şıra çıkarmak, şırayı durultmak, süzmek, kısık ateşte köpüğünü alarak koyulaşana kadar kaynatmak ve sıcakken temiz kavanoza doldurmak. Üzümde şıra daha asitli, dutta daha tatlıdır; kıvam kaşıkta ince bir iplik gibi akınca tamamdır.
 @govde
 Pekmez, meyvenin şekerini kışa taşıyan en eski yöntemlerden biridir. Evde pekmez yapımı için çok ekipman gerekmez: Bir ezme ve sıkma düzeni, temiz bir kazan, bez ve sabır yeterlidir. Asıl iş, şırayı durultmak ve kaynatma sırasında ocaktan ayrılmamaktır. Aşağıda üzüm ve dut pekmezini adım adım, hangi aşamada ne yanlış gidebilir ve kıvamın nasıl anlaşılacağı ile birlikte anlatıyoruz.
@@ -173,7 +173,7 @@ Kıvam tutturulamadığında iki hata görülür: Çok erken ocaktan almak (pekm
 | Köpük | Çok, sürekli alınır | Az ama yapışkan |
 | Kıvam | Sıvı ya da koyu | Genellikle daha koyu ve yapışkan |
 | Renk | Koyu kahve | Koyu mor ya da kahve |
-| Kullanım | Tahin, yoğurt, kahvaltı | Kahvaltı, tatlı, öksürüğe geleneksel ev kullanımı |
+| Kullanım | Tahin, yoğurt, kahvaltı | Kahvaltı, tatlı, şerbet |
 
 Tabloda yazanlar yöresel uygulamalar için genel çerçevedir; "öksürüğe iyi gelir" gibi sağlık iddiaları için bir doktora danışın, gelenekten öte bir bilgi veremeyiz.
 
@@ -222,7 +222,7 @@ seo_baslik: Ağaç Dibi Tava Nasıl Açılır? Çap ve Derinlik
 seo_aciklama: Ağaç dibi tava açmak: sulama suyunu köke yönlendiren çukurun çapı, derinliği ve kenar seti nasıl ayarlanır; genç ve yaşlı ağaçta farklar nelerdir?
 ozet: Ağaç dibi tava, ağacın etrafına açılan sığ ve halka biçimli bir sulama çanağıdır. Genç ağaçta dikim çukurunun biraz dışında, yaşlı ağaçta taç izdüşümünde açılır; su kenarlardan akıp gitmez, köke iner.
 etiketler: ağaç dibi tava, sulama çanağı, fidan sulama, meyve ağacı, taç izdüşümü, malç
-gorsel: bekliyor
+gorsel: p32-agac-tava
 gorsel_alt: Yeni dikilmiş bir meyve fidanının etrafında toprak setle çevrilmiş yuvarlak sulama çanağı, içinde saman malç
 urunler: raco-bahce-el-kuregi, raco-iki-disli-bahce-el-capasi
 kisaca: Ağaç dibi tava, ağacın gövdesinden belli bir uzaklıkta, alçak bir toprak set ile çevrilen halka biçimli sulama çanağıdır. Genç fidanda çap dikim çukurunun biraz dışına, yetişkin ağaçta taç izdüşümüne kadar genişletilir; derinlik sığ tutulur, su gövdeye değil kök bölgesine yönlendirilir.
@@ -331,7 +331,7 @@ seo_baslik: Basınç Düşürücü Regülatör: Sulamada Ne İşe Yarar?
 seo_aciklama: Basınç düşürücü regülatör sulama hattında ne işe yarar? Damla sulama için doğru basınç, regülatör seçimi, takma sırası ve sık yapılan hatalar.
 ozet: Basınç düşürücü regülatör, şebeke ya da pompa basıncını damla sulama hattının kaldırabileceği değere indirir. Damlatıcı ve bant için doğru basınç, düzgün su dağılımı ve hortum ömrü demektir.
 etiketler: basınç düşürücü regülatör, damla sulama basıncı, sulama regülatörü, damla bant, filtre
-gorsel: bekliyor
+gorsel: p32-basinc-regulator
 gorsel_alt: Bahçe musluğuna bağlı pirinç regülatör, yanında filtre ve ince siyah damla sulama borusu
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu
 kisaca: Basınç düşürücü regülatör, hatta giren suyun basıncını damla sulamanın istediği değere indirir. Damla bant yaklaşık 10 psi, damlatıcılı boru 20-30 psi civarında çalışır; şebeke ise bunun çok üstündedir. Regülatörsüz hat yırtılır, uç damlatıcılar kopar, su düzgün dağılmaz.
@@ -362,7 +362,7 @@ Hattı çalıştırmadan önce regülatör takmak, bu sorunların çoğunu başt
 
 ## Basıncı hesaplamak: bar, psi ve gerçek hat
 
-Bir örnek üzerinden gidelim. Musluk manometresi 4 bar gösteriyorsa bu yaklaşık 58 psi eder. Damla bant 10 psi (yaklaşık 0,7 bar) ister; aradaki fark neredeyse sekiz katıdır. Regülatör olmadan bu basınçla bandı çalıştırmak, bandı birkaç dakikada patlatmak demektir. Damlatıcılı boru için 30 psi'lik (yaklaşık 2 bar) bir regülatör aradaki farkı kapatır.
+Bir örnek üzerinden gidelim. Musluk manometresi 4 bar gösteriyorsa bu yaklaşık 58 psi eder. Damla bant 10 psi (yaklaşık 0,7 bar) ister; aradaki fark yaklaşık altı katıdır. Regülatör olmadan bu basınçla bandı çalıştırmak, bandı birkaç dakikada patlatmak demektir. Damlatıcılı boru için 30 psi'lik (yaklaşık 2 bar) bir regülatör aradaki farkı kapatır.
 
 Önemli bir ayrıntı: Regülatör giriş basıncı çıkışta istenen değerden en az birkaç psi yüksek olduğunda çalışır. Girişte basınç zaten çok düşükse (örneğin yerçekimiyle beslenen bir depo) regülatör işe yaramaz, hat düşük basınçla zaten çalışır. Depodan sulama ayrıntıları için [su deposuyla sulama](/su-deposuyla-sulama) yazısına bakın. Damlatıcı sayısı ve debi hesabı için [damla sulama hesabı](/damla-sulama-hesabi) yazısı yardımcı olur.
 

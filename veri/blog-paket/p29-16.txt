@@ -9,10 +9,10 @@ seo_baslik: Dekara Fidan Sayısı: Meyve Ağacı Dikim Mesafeleri
 seo_aciklama: Dekara fidan sayısı nasıl hesaplanır? Sıra arası ve sıra üzeri mesafeden formül, elma, şeftali ve kiraz için örnek tablo ve sık dikim farkı.
 ozet: Dekara fidan sayısı, 1000 metrekareyi bir ağacın kapladığı alana bölerek bulunur. Sıra arası ve sıra üzeri mesafeden formülü, klasik ve sık dikimde elma, şeftali ve kirazın örnek rakamlarını, tabloyu ve hesabı bozan hataları anlattık.
 etiketler: dekara fidan sayısı, dikim mesafesi, meyve bahçesi, sıra arası, sık dikim, fidan hesabı
-gorsel: bekliyor
+gorsel: p29-dekara-fidan
 gorsel_alt: Meyve bahçesinde ip ve kazıkla işaretlenmiş dikim sıraları ve yan yana duran fidanlar
 urunler: hg-fidan-topragi
-kisaca: Dekara fidan sayısı, 1000 m² değerini sıra arası ile sıra üzeri mesafenin çarpımına bölerek bulunur; 5x5 m dikimde dekara 40 fidan düşer. Kuvvetli anaçlı klasik elma bahçesinde dekara yaklaşık 30-35, sık dikimde 80-100 ve üzeri ağaç sayılır. Mesafe, anaç, çeşit ve toprağa göre değişir.
+kisaca: Dekara fidan sayısı, 1000 m² değerini sıra arası ile sıra üzeri mesafenin çarpımına bölerek bulunur; 5x5 m dikimde dekara 40 fidan düşer. Kuvvetli anaçlı klasik elma bahçesinde dekara yaklaşık 30, sık dikimde 80-100 ve üzeri ağaç sayılır. Mesafe, anaç, çeşit ve toprağa göre değişir.
 @govde
 Fidan siparişi vermeden önce bir sayıya ihtiyacınız vardır: Arazime kaç fidan girer? Cevap, ağacın ulaşacağı boyuta bağlıdır; çünkü fidanlar bugünkü küçük halleriyle değil, yirmi yıl sonraki taç genişlikleriyle dizilmelidir. Dekara fidan sayısı hesabı basit bir bölme işlemidir, ama dikim mesafesi seçimi bahçenin gelecek yıllarını belirler. Aşağıda formülü, farklı meyvelerin örnek mesafelerini, bir tabloyu ve hesabı bozan yaygın hataları anlatıyoruz. Dikim öncesi çukur hazırlığı için [fidan çukuru nasıl hazırlanır](/fidan-cukuru-nasil-hazirlanir) yazısına da bakabilirsiniz.
 
@@ -41,7 +41,7 @@ Aşağıdaki tablo uzantı kaynaklarındaki örnek rakamları metreye ve dekara 
 
 | Meyve ve dikim biçimi | Mesafe (yaklaşık) | Dekara fidan |
 |---|---|---|
-| Elma, klasik kuvvetli anaç | 6,7 x 4,9 m | yaklaşık 33 |
+| Elma, klasik kuvvetli anaç | 6,7 x 4,9 m | yaklaşık 30 |
 | Elma, sık dikim (cüce anaç) | 4,9 x 2,4 m | yaklaşık 82 |
 | Elma, çok sık dikim | 4,6 x 2,1 m | yaklaşık 100 |
 | Şeftali, kayısı, erik (vazo, küçük alan) | 3 x 4,6 m | yaklaşık 72 |
@@ -76,7 +76,7 @@ Dekara fidan sayısı hesabında bir de zaman boyutu vardır: Sık dikilen bahç
 Meyve ağaçlarının kök ve çukur bakımının ardından, dikim sonrası sulama ve gübreleme için [meyve fidanı dikimi](/meyve-fidani-dikimi) yazısı sıralı adımları gösterir. Ürün bilgisinde meyve fidanı dikiminde çukura fidan başına 1,5-2 kg solucan gübresi önerilir; miktarı toprak analizine göre ayarlayın.
 @sss
 S: Dekara kaç fidan dikilir?
-C: Sıra arası ile sıra üzeri mesafenin çarpımına 1000'i bölerek bulunur; 5x5 m dikimde dekara 40 fidan düşer. Klasik elma bahçesinde yaklaşık 30-35, sık dikimde 80-100 ve üzeri ağaç sayılır. Mesafe anaca, çeşide ve toprağa göre değişir.
+C: Sıra arası ile sıra üzeri mesafenin çarpımına 1000'i bölerek bulunur; 5x5 m dikimde dekara 40 fidan düşer. Klasik elma bahçesinde yaklaşık 30, sık dikimde 80-100 ve üzeri ağaç sayılır. Mesafe anaca, çeşide ve toprağa göre değişir.
 
 S: Fidan sıra arası kaç metre olmalı?
 C: Meyvenin türüne ve anacına bağlıdır; cüce anaçlı elmada 4-5 m, kuvvetli anaçta 6-7 m ve kirazda daha geniş mesafe verilir. Makine geçişi için sıra arası traktörün genişliğine göre ayarlanmalıdır. Üreticiden ve fidancıdan anaç bilgisini alın.
@@ -98,7 +98,7 @@ seo_baslik: Gübre Serpme Makinesi: Seçimi ve Kalibrasyonu
 seo_aciklama: Gübre serpme makinesi nasıl seçilir ve ayarlanır? Savurmalı ve damlamalı tip farkı, çalışma genişliği, kalibrasyon adımları ve pas aralığı.
 ozet: Gübre serpme makinesi, granül gübrenin eşit dağılmasını sağlar; ama etiket ayarına güvenmek yetmez, kalibrasyon gerekir. Savurmalı ve damlamalı tipin farkını, çalışma genişliğini, toplama tepsisiyle ayar adımlarını ve pas aralığını anlattık.
 etiketler: gübre serpme makinesi, kalibrasyon, savurmalı serpici, damlamalı serpici, çim gübreleme, tarla gübreleme
-gorsel: bekliyor
+gorsel: p29-gubre-serpme
 gorsel_alt: Çimde yürürken önde bir gübre serpme makinesini iten kişi ve yerdeki şeritler
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Gübre serpme makinesi iki ana tiptir: Savurmalı tip hızlıdır ama dağılımı kenarlarda zayıflar; damlamalı tip daha düzgün serer ama dar şeritle çalışır. Etiketteki ayar yalnız başlangıçtır; makineyi bilinen alanda, tepsili toplama testiyle kalibre edin, pasları etkili çalışma genişliğine göre geçin.

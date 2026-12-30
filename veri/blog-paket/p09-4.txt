@@ -11,7 +11,7 @@ ozet: Ayva, kokulu meyveleriyle sevilen ama bazı hastalıklara oldukça açık 
 etiketler: ayva hastalıkları, ateş yanıklığı, ayva yaprak lekesi, monilya, meyve ağacı bakımı
 gorsel: p9-ayva-hastalik
 gorsel_alt: Ayva ağacının yaprakları ve genç sürgünleri
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Ayva hastalıklarının başında sürgünleri yanmış gibi karartan ateş yanıklığı, yapraklarda kırmızımsı kahverengi lekeler yapan ayva yaprak lekesi (entomosporiyoz), meyveleri çürüten monilya, külleme ve kök boğazı çürüklüğü gelir. Hastalıklı dalların kesilmesi, dökülen yaprak ve mumya meyvelerin toplanması, havadar taç ve ölçülü azot en etkili önlemlerdir.
 @govde
 Ayva hastalıkları, bu kokulu ve bereketli meyve ağacını yetiştirenlerin en çok dikkat etmesi gereken konulardan biridir. Ayva, Anadolu'nun yüzyıllardır bahçelerinde yetiştirilen, sonbaharda altın sarısı meyveleriyle evleri mis gibi kokutan bir ağaçtır. Ancak ayva, elma ve armutla aynı aileden geldiği için onların bazı ciddi hastalıklarını da paylaşır. Özellikle ilkbaharın yağışlı ve ılık geçtiği yıllarda, hastalıklar hızla yayılabilir. İyi haber şu ki ayva hastalıklarının pek çoğunun kaynağı, kış boyunca ağaçta ve ağaç dibinde bekleyen hastalıklı yapraklar, dallar ve meyvelerdir. Aralık ve ocak aylarında yapılacak bir temizlik, gelecek yılın hastalık yükünü önemli ölçüde azaltır. Bu yazıda ayvada en sık görülen hastalıkları ve korunma yollarını anlatıyoruz.
@@ -47,8 +47,6 @@ Ağır ve su tutan topraklarda, ağaç dibinde su birikmesi kök boğazı çür�
 **Mumya meyveleri toplayın.** Dalda ve yerde kalan buruşmuş, kurumuş meyveleri mutlaka toplayıp imha edin.
 
 **Hastalıklı dalları kesin.** Ateş yanıklığı ve monilyadan kurumuş dalları, sağlıklı odunun en az 20-30 santimetre altından kesin. Her kesimden sonra budama aletlerinizi alkollü bir bezle silin; aksi hâlde hastalığı sağlıklı dallara taşıyabilirsiniz. Kesilen hastalıklı dalları bahçede bırakmayın.
-
-[ürün:budama-makasi]
 
 **Tacı havadar tutun.** Kış budamasında tacın içini açmak, ilkbaharda yaprakların daha çabuk kurumasını sağlar ve mantar hastalıklarını azaltır.
 
@@ -100,7 +98,7 @@ ozet: Bahçe, çocuklar için doğayı tanıdıkları, sabrı ve sorumluluğu ö
 etiketler: çocuklarla bahçe, çocuk bahçesi, aile etkinliği, tohum ekimi, doğa eğitimi
 gorsel: p9-cocuk-bahce
 gorsel_alt: Bahçe işleri için kullanılan beyaz renkli küçük bir sulama kabı
-urunler: hg-4lu-bitki-yetistirme-seti, raco-iki-disli-bahce-el-capasi, solucan-gubreli-sebze-topragi
+urunler: hg-4lu-bitki-yetistirme-seti, raco-iki-disli-bahce-el-capasi, solucan-gubreli-sebze-topragi, moduler-yukseltilmis-bahce-yatagi-108-litre
 kisaca: Çocuklarla bahçe işleri, hızlı sonuç veren kolay bitkilerle ve küçük bir alanla başladığında en keyifli hâlini alır. Turp, roka, fasulye, ayçiçeği ve kadife çiçeği gibi bitkiler idealdir. Çocuğa kendi küçük tarhını ya da saksısını vermek sorumluluk duygusunu güçlendirir. Kışın evde tohum çimlendirme ve kompost gözlemi gibi etkinlikler yapılabilir.
 @govde
 Çocuklarla bahçe işleri, ekranlardan uzaklaşıp doğayla bağ kurmanın en keyifli ve kalıcı yollarından biridir. Bir tohumu toprağa gömüp birkaç gün sonra başını uzatan minik filizi görmek, bir çocuğun gözünde gerçek bir sihirdir. Bahçe, çocuklara sabrı, sorumluluğu, mevsimleri, toprağın ve suyun değerini, yiyeceklerin nereden geldiğini kitaplardan çok daha etkili bir şekilde öğretir. Üstelik bir bahçeye sahip olmanız da şart değildir; bir balkon, bir pencere önü ya da birkaç saksı bile bu yolculuğa başlamak için yeterlidir. Kış ayları, bahçede pek iş yokmuş gibi görünse de çocuklarla evde yapılabilecek pek çok bahçe etkinliği vardır. Bu yazıda çocuklarla bahçe işlerine nasıl başlayacağınızı ve mevsim mevsim neler yapabileceğinizi anlatıyoruz.
@@ -562,7 +560,7 @@ Modern tüketici, yediği gıdanın nerede, nasıl ve hangi koşullarda üretild
 
 Türkiye'de iyi tarım uygulamaları, Tarım ve Orman Bakanlığı'nın düzenlemeleri çerçevesinde yürütülür. Sertifika almak isteyen üreticiler, bakanlık tarafından yetkilendirilmiş kontrol ve sertifikasyon kuruluşlarından biriyle sözleşme yapar. Kuruluş, üretim sürecini yerinde denetler; kayıtları, uygulamaları ve gerekli durumlarda ürün analizlerini inceler. Kurallara uygun üretim yapıldığı tespit edilirse ürün için sertifika verilir ve ürün özel logoyla piyasaya sunulabilir. Sertifikalar belirli bir süre için geçerlidir ve denetimler düzenli olarak tekrarlanır.
 
-Sertifikasyon bireysel olarak yapılabildiği gibi, küçük üreticilerin bir araya gelerek oluşturduğu üretici grupları hâlinde de yapılabilir. Grup sertifikasyonu, maliyetleri paylaşarak küçük işletmelerin bu sisteme katılımını kolaylaştırır. Güncel kurallar, destekler ve yetkilendirilmiş kuruluşların listesi hakkında bilgi almak için il ve ilçe tarım müdürlüklerine başvurmanızı öneririz.
+Sertifikasyon bireysel olarak yapılabildiği gibi, küçük üreticilerin bir araya gelerek oluşturduğu üretici grupları hâlinde de yapılabilir. Grup sertifikasyonu, maliyetleri paylaşarak küçük işletmelerin bu sisteme katılımını kolaylaştırır. Güncel mevzuat, destekler ve yetkilendirilmiş kuruluşların listesi değişebildiği için bilgiyi [Tarım ve Orman Bakanlığı](https://www.tarimorman.gov.tr) sayfalarından ve il ya da ilçe tarım müdürlüklerinden almanızı öneririz.
 
 ## Organik tarım ile farkı nedir?
 
@@ -575,7 +573,7 @@ Sertifika almayı düşünmeseniz bile, bu yaklaşımın ilkeleri her bahçede u
 - **Bahçe defteri tutun.** Ne zaman ne ektiğinizi, hangi gübreyi verdiğinizi ve hangi sorunlarla karşılaştığınızı not edin. Bu konuda [bahçe defteri](/bahce-defteri) yazımız size fikir verecektir.
 - **Toprağınızı tanıyın.** Birkaç yılda bir toprak analizi yaptırmak, gereksiz gübre masrafını önler.
 - **Önce önleyin.** Ekim nöbeti, dayanıklı çeşitler, temiz fideler ve havadar bir bahçe düzeni, hastalık ve zararlı sorunlarının büyük kısmını önler.
-- **İlacı son çare olarak görün ve etiket talimatına uyun.** Kullanacağınız ürün ve doz konusunda müşteri hizmetlerimize danışın.
+- **İlacı son çare olarak görün ve etiket talimatına uyun.** Kullanacağınız ürün ve uygulama konusunda bir ziraat mühendisine ya da il veya ilçe tarım müdürlüğüne danışın.
 - **Organik maddeyi artırın.** Kompost, solucan gübresi ve toprak düzenleyiciler, toprağın sağlığını uzun vadede korur.
 
 [ürün:leonardit-organik-toprak-duzenleyici]
@@ -612,7 +610,7 @@ ozet: Badem, çok erken çiçek açan ve kuraklığa dayanıklı bir ağaçtır;
 etiketler: badem ağacı gübreleme, badem bakımı, meyve ağacı gübreleme, organik gübre, kuru tarım
 gorsel: p9-badem-gubre
 gorsel_alt: Düzenli sıralar hâlinde dikilmiş yeşil yapraklı badem ağaçları
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Badem ağacı gübreleme, kışın toprağa verilen organik gübreyle başlar; çünkü badem çok erken çiçek açar. Çiçeklenme sonrası ölçülü azot, iç dolumu döneminde potasyum önemlidir. Bor ve çinko çiçek ve meyve tutumunda rol oynar. Program toprak analizine ve sulama durumuna göre ayarlanmalıdır.
 @govde
 Badem ağacı gübreleme, son yıllarda yeni kurulan badem bahçelerinin artmasıyla birlikte üreticilerin en çok merak ettiği konulardan biri hâline geldi. Badem, kış sonunda, çoğu zaman şubat ayında, beyaz ve pembe çiçeklerle donanan ve ilkbaharın ilk habercisi olan bir ağaçtır. Kuraklığa ve fakir topraklara dayanıklı olması, onu uzun yıllar boyunca kıraç arazilerin ağacı yapmıştır. Ancak kuraklığa dayanıklı olmak, beslenmeye ihtiyaç duymamak anlamına gelmez. Özellikle modern, sulu badem bahçelerinde dengeli bir beslenme, verim ve iç kalitesi üzerinde belirleyici rol oynar. Aralık ayı, badem bahçesinde kış beslemesinin planlandığı ve uygulandığı dönemdir. Bu yazıda bademin besin ihtiyacını ve gübreleme takvimini anlatıyoruz.
@@ -687,7 +685,7 @@ ozet: Bir bağ, doğru kurulduğunda onlarca yıl ürün veren bir mirastır. Ba
 etiketler: bağ kurmak, asma dikimi, üzüm yetiştirme, aşılı fidan, telli terbiye
 gorsel: p9-bag
 gorsel_alt: Kış aylarında sıra sıra dikilmiş genç asmaların bulunduğu bir bağ
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Bağ kurmak için güneşli, hava akımı olan, suyu iyi süzen ve don cebi oluşturmayan bir arazi seçilmelidir. Bölgeye uygun çeşit ve filoksera ile toprağa dayanıklı anaç üzerine aşılı, sağlıklı fidanlar kullanılır. Dikim kış sonu ya da erken ilkbaharda yapılır. İlk üç yıl terbiye budamasına, sulamaya ve yabani ot kontrolüne odaklanılır.
 @govde
 Bağ kurmak, sabır ve planlama isteyen ama karşılığını onlarca yıl boyunca veren bir yatırımdır. Anadolu, binlerce yıllık bağcılık geçmişiyle üzümün anavatanlarından biridir. Ege'den İç Anadolu'ya, Güneydoğu'dan Trakya'ya kadar pek çok bölgede bağlar, hem geçim kaynağı hem de kültürel mirasın önemli bir parçasıdır. İyi kurulmuş bir bağ, elli yıl ve daha uzun süre ürün verebilir. Bu yüzden bağ kurarken verilen ilk kararlar, yani yer, çeşit, anaç ve sistem seçimi, gelecekteki onlarca yılın verimini belirler. Aralık ayı, bağ kurmayı düşünenler için araziyi incelemek, toprağı hazırlamak ve fidan siparişi vermek için en uygun dönemdir. Bu yazıda bir bağ kurarken dikkat edilmesi gereken temel adımları anlatıyoruz.
@@ -830,7 +828,7 @@ Seralar, bu zararlı için ideal bir ortamdır. Sıcak ve nemli koşullar nemato
 
 ## Kimyasal mücadele hakkında
 
-Ticari seralarda ve tarlalarda bu nematod ciddi bir sorundur ve mücadele programı müşteri hizmetlerimizin desteğiyle belirlenmelidir. Kullanılacak yöntem ve ürünler konusunda il ve ilçe tarım müdürlüklerine danışmanızı öneririz. Ev bahçesinde ise yukarıdaki kültürel önlemler çoğu zaman sorunu kabul edilebilir düzeyde tutar.
+Ticari seralarda ve tarlalarda bu nematod ciddi bir sorundur ve mücadele programı toprak ya da kök analiziyle belirlenmelidir. Kullanılacak yöntem ve ürünler konusunda bir ziraat mühendisine ya da il ve ilçe tarım müdürlüklerine danışmanızı öneririz. Ev bahçesinde ise yukarıdaki kültürel önlemler çoğu zaman sorunu kabul edilebilir düzeyde tutar.
 
 ## Saksıda nematod olur mu?
 

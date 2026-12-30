@@ -9,7 +9,7 @@ seo_baslik: Balkon Jardinyeri Seçimi: Derinlik, Hacim, Ağırlık
 seo_aciklama: Balkon jardinyeri seçimi hacim ve derinliğe göre yapılır: yeşillik için 15-20 cm, domates ve biber için 30 cm. Ölçü, ağırlık ve drenaj hesabını öğrenin.
 ozet: Balkon jardinyerinin uzunluğu değil derinliği ve toprak hacmi bitkiyi belirler. Marul, domates ve biber için kaynakların verdiği hacimleri, jardinyerde kaç bitki sığacağını ve dolu jardinyerin ağırlığını nasıl hesaplayacağınızı anlattık.
 etiketler: balkon jardinyeri seçimi, jardinyer ölçüsü, saksı hacmi, balkon sebze, toprak derinliği, balkon yatağı
-gorsel: bekliyor
+gorsel: balkon-jardinyeri-secimi
 gorsel_alt: Balkon korkuluğu önünde uzun bir jardinyerde marul, fesleğen ve kiraz domates sıraları
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Balkon jardinyeri seçimi uzunluğa değil derinlik ve toplam toprak hacmine göre yapılır: yeşillik için 15-20 cm derinlik ve birkaç litre, domates ve biber için yaklaşık 30 cm derinlik ve bitki başına 8-19 litre gerekir. Dar jardinyer, bitkinin kökünü sıkıştırır ve sık sulama ister; dolu jardinyerin ağırlığını da hesaba katın.
@@ -110,7 +110,7 @@ seo_baslik: Hosta Yetiştirme: Gölge, Su ve Salyangoz Önlemi
 seo_aciklama: Hosta yetiştirme rehberi: gölgeyi, nemli toprağı, yaprak yanığını ve salyangoz zararını öğrenin. Bölerek çoğaltma ve saksı için pratik ipuçları.
 ozet: Hosta gölge bahçenin en cömert yapraklı bitkisidir; ama yaprağı güneşte yanar, salyangoz ise bir gecede delik deşik eder. Hangi yerin uygun olduğunu, sulamayı, çeşit farkını, bölerek çoğaltmayı ve salyangoz önlemlerini anlattık.
 etiketler: hosta yetiştirme, hosta, gölge bitkisi, salyangoz, bölerek çoğaltma, gölge bahçesi
-gorsel: bekliyor
+gorsel: hosta-yetistirme-golgede
 gorsel_alt: Ağaç altındaki gölgede geniş yeşil ve mavi yapraklı hosta bitkileri
 urunler: dogal-orman-topragi-humuslu
 kisaca: Hosta yetiştirme için gölge ya da süzülmüş ışık, sürekli nemli ve humuslu toprak gerekir. Yaprak kenarlarının kahverengileşmesi çoğu zaman güneş ve kuruluk yüzünden; yaprakta delik ise salyangozdan olur. Bölerek çoğaltma bahar ya da sonbaharda yapılır.
@@ -131,7 +131,7 @@ Hosta için en uygun yer yarı gölge ya da süzülmüş ışıktır: sabah gün
 
 Royal Horticultural Society'nin [hosta yetiştirme rehberi](https://www.rhs.org.uk/plants/hosta/growing-guide), kahverengi ve yanmış yaprakların toprağın kuruduğu ya da çok güneş alınan yerlerde sık görüldüğünü ve en kalıcı çözümün bitkiyi daha gölgeli bir yere taşımak olduğunu söyler. Güney Dakota Eyalet Üniversitesi'nin [hosta notu](https://extension.sdstate.edu/hosta-shade-loving-perennial) ise gölgede yetişen hostada bile sıcak ve kuru toprakta uzun süre kalındığında yanık görülebildiğini, önlem için bitkinin iyi sulanıp gölgede tutulması gerektiğini anlatır.
 
-Toprak için kural: humuslu, gevşek ve nemi tutan ama su yapmayan. Orman toprağı hosta'nın doğal yaşam alanına yakındır. Ürün açıklamasına göre Doğal Orman Toprağı, ağaç yapraklarının çürümesiyle oluşan yüksek humus içeriğine ve gevşek yapıya sahiptir; kök çevresinde su birikmesini önleyip toprağın nefes almasını sağladığı belirtilir.
+Toprak için kural: humuslu, gevşek ve nemi tutan ama su yapmayan. Orman toprağı hostanın doğal yaşam alanına yakındır. Ürün açıklamasına göre Doğal Orman Toprağı, ağaç yapraklarının çürümesiyle oluşan yüksek humus içeriğine ve gevşek yapıya sahiptir; kök çevresinde su birikmesini önleyip toprağın nefes almasını sağladığı belirtilir.
 
 [ürün:dogal-orman-topragi-humuslu]
 
@@ -162,7 +162,7 @@ Hosta'da en sık görülen sorunlardan biri yaprak kenarlarının kahverengi ve 
 
 Mavi-gümüş yapraklı çeşitler genellikle daha fazla gölge ister, sarı ve altın tonlular ise sabah güneşini sever; bu, genel bahçecilik deneyimidir ve çeşide göre değişir.
 
-## Salyangoz ve sümüklü böcek: hosta'nın baş düşmanı
+## Salyangoz ve sümüklü böcek: hostanın baş düşmanı
 
 RHS, salyangoz ve sümüklü böceklerin önlem alınmazsa hosta yapraklarını yiyip bitirebildiğini söyler. Hosta, geniş ve yumuşak yapraklarıyla onların favorisidir. Özellikle nemli ve gölgeli ortam salyangoz için ideal yaşam alanıdır; yani hosta'yı sevdiğiniz yer, salyangozu da sever.
 
@@ -178,13 +178,13 @@ Daha kapsamlı bir plan için [salyangoz ve sümüklü böcek yazısı](/salyang
 
 ## Bölerek çoğaltma: bir bitkiden iki üç bitki
 
-Hosta yıllar içinde büyür; öbeğin ortası seyrelirse ya da yeni bitki istiyorsanız bölmek zamanı gelmiştir. Iowa Eyalet Üniversitesi hosta'nın bahar başında, sürgünler yerden yeni çıkarken bölünmesini önerir; RHS bahar ya da sonbahar olarak belirtir. Clemson Üniversitesi'nin [hosta bilgi notu](https://hgic.clemson.edu/factsheet/hosta/), bölme işlemine türe ve saksıda ya da toprakta yetişmesine göre beş on yılda bir ihtiyaç duyulabileceğini söyler.
+Hosta yıllar içinde büyür; öbeğin ortası seyrelirse ya da yeni bitki istiyorsanız bölmek zamanı gelmiştir. Iowa Eyalet Üniversitesi hostanın bahar başında, sürgünler yerden yeni çıkarken bölünmesini önerir; RHS bahar ya da sonbahar olarak belirtir. Clemson Üniversitesi'nin [hosta bilgi notu](https://hgic.clemson.edu/factsheet/hosta/), bölme işlemine türe ve saksıda ya da toprakta yetişmesine göre beş on yılda bir ihtiyaç duyulabileceğini söyler.
 
 Mayıs sonunda yapraklar açıldığı için en rahat zaman sonbahar. Bölmek için: öbeği çevresinden bir bel ya da kürekle kazın, toprağı hafifçe silkeleyin, kökleri birkaç parçaya ayırın (her parçada sürgün ve kök kalsın), hemen yeni yerine dikin ve bol sulayın. Genel çoğaltma mantığı için [bölerek çoğaltma yazısı](/bolerek-cogaltma) çok yıllık bitkilerin bölünmesini anlatır.
 
 ## Hosta ile gölgede kimler yan yana yetişir?
 
-Hosta tek başına güzeldir, ama gölge köşesinde birlikte yaşayan başka bitkilerle zenginleşir. Yaprak biçimi ve rengi farklı olan bitkiler hosta'nın yaprağını vurgular: ince yapraklı eğrelti otları, çiçekli gölge bitkileri ve yer örtücüler bu düzene uyar. Önemli olan, komşuların aynı nemi ve gölgeyi sevmesidir. Böyle bir düzende toprak çıplak kalmaz, ot çıkışı azalır ve nem daha uzun süre korunur.
+Hosta tek başına güzeldir, ama gölge köşesinde birlikte yaşayan başka bitkilerle zenginleşir. Yaprak biçimi ve rengi farklı olan bitkiler hostanın yaprağını vurgular: ince yapraklı eğrelti otları, çiçekli gölge bitkileri ve yer örtücüler bu düzene uyar. Önemli olan, komşuların aynı nemi ve gölgeyi sevmesidir. Böyle bir düzende toprak çıplak kalmaz, ot çıkışı azalır ve nem daha uzun süre korunur.
 
 Hosta'nın yanına çok güneş isteyen ya da kuru toprağı seven bitkileri dikmeyin; ikisinin sulama ihtiyacı çakışır ve biri hep zorlanır.
 
@@ -220,7 +220,7 @@ seo_baslik: Yaban Mersini Budama: Eski Dallar ve Verim
 seo_aciklama: Yaban mersini budama her yıl eski dalların bir kısmını çıkarmaktır; verimi korur. Hangi dalın kesileceğini, zamanını ve saksıda nasıl yapılacağını öğrenin.
 ozet: Yaban mersininde yıllık dal yenilemesinin neden verimi artırdığını, hepsini birden kesmenin neden düşürdüğünü, hangi dalların çıkarılacağını, ne zaman budanacağını ve mayıs ayında yalnızca neyin yapılabileceğini anlattık.
 etiketler: yaban mersini budama, yaban mersini, dal yenileme, meyve çalısı, saksıda yaban mersini, kış budaması
-gorsel: bekliyor
+gorsel: yaban-mersini-budama-eski
 gorsel_alt: Yaban mersini çalısının dibinde kalın gri eski bir dal ve yanında genç kırmızımsı sürgünler
 urunler: budama-makasi, yaban-mersini-ve-ortanca-topragi
 kisaca: Yaban mersini budama, her yıl en eski ve en kalın dalların yaklaşık beşte birini dipten çıkarıp yerine genç sürgünleri bırakmaktır; bu, meyveyi azaltmaz, verimi korur. Budama bitki dinlenmedeyken (kış sonu) yapılır; mayısta yalnızca ölü, kırık ve hastalıklı dallar alınır. Bütün çalıyı birden kesmek ise 1-2 sezon verimi düşürür.
@@ -335,7 +335,7 @@ seo_baslik: Saksıya Kaç Gram Gübre Atılır? Hacme Göre Tablo
 seo_aciklama: Saksıya kaç gram gübre atılır? Granül gübre için kaynaklarda litre başına yaklaşık 1,3-2 ml verilir. Hacme göre dozaj tablosu ve fazla gübre belirtileri.
 ozet: Saksıya gübre koyarken tek bir gram değeri yoktur; saksının hacmine, gübrenin türüne ve toprağın zaten gübreli olup olmadığına bağlıdır. Üniversite kaynaklarındaki oranları litreye çevirdik, kendi kaşığınızı tartma yöntemini ve fazla gübre belirtilerini anlattık.
 etiketler: saksıya kaç gram gübre atılır, saksı gübresi, yavaş salınımlı gübre, gübre dozu, gübre yanığı, sıvı gübre
-gorsel: bekliyor
+gorsel: saksiya-kac-gram-gubre-atilir
 gorsel_alt: Bir ölçü kaşığıyla saksının toprağının üstüne serpilen granül gübre
 urunler: florist-tum-bitkiler-genel-kullanim-bitki-besini, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Üniversite kaynaklarında yavaş salınımlı granül gübre için saksı toprağının galon (3,8 litre) başına yaklaşık 1 çay kaşığı ile yarım yemek kaşığı verilir; bu, litre başına yaklaşık 1,3-2 ml eder. Sıvı gübrede ürün etiketi esastır. Emin değilseniz yarım dozla başlayın; fazlası köklere zarar verir.
@@ -453,7 +453,7 @@ seo_baslik: Fidan Tuttu mu Nasıl Anlaşılır? İlk Haftalar
 seo_aciklama: Fidan tuttu mu nasıl anlaşılır? Yeni sürgün, yeşil kabuk altı ve toprak nemi ilk işaretlerdir; asıl kanıt yıllık büyümedir. İlk haftalar için kontrol listesi.
 ozet: Yeni dikilen fidanın tutup tutmadığını ilk haftalarda hangi işaretlerden anlayacağınızı, yaprak sarkmasının ne zaman normal olduğunu, toprak nemini nasıl ölçeceğinizi ve kesin tutma kanıtının neden bir yıl sonra geleceğini anlattık.
 etiketler: fidan tuttu mu nasıl anlaşılır, fidan dikimi, yeni dikilen fidan, dikim şoku, fidan bakımı, kök salma
-gorsel: bekliyor
+gorsel: fidan-tuttu-mu-nasil-anlasilir
 gorsel_alt: Yeni dikilmiş genç meyve fidanının dalında açılan ilk yeşil yapraklar ve çevresinde sulama çanağı
 urunler: hasturk-humix-sivi-humik-asit
 kisaca: Fidanın tuttuğunu ilk haftalarda yeni yaprak ve sürgün, kabuk altında yeşil doku, esnek dal ve nemli toprak gösterir; ama kesin kanıt, ilk yılın sonunda yıllık sürgün büyümesinin artmasıdır. Dikim şoku nedeniyle ilk yıl yavaş büyümek normaldir; yapraklar sürekli sarkıyorsa önce toprak nemine bakın.
@@ -559,9 +559,9 @@ seo_baslik: Serada LED Aydınlatma: Kış Fidesi İçin Işık
 seo_aciklama: Serada LED aydınlatma kış fidesinde ince ve uzamış gövdeyi önler. Işık takviyesinin ne zaman gerektiğini, kaç saat yakılacağını ve lamba mesafesini öğrenin.
 ozet: Kış sonunda seradaki fide ince ve uzuyorsa sorun ısıdan çok ışıktır. LED takviyenin ne zaman gerektiğini, günlük ışık miktarının nasıl hesaplanacağını, lambanın mesafesinin süreyi nasıl değiştirdiğini ve nemli seradaki elektrik güvenliğini anlattık.
 etiketler: serada led aydınlatma, bitki lambası, fide ışığı, hobi sera, kış fidesi, günlük ışık integrali
-gorsel: bekliyor
+gorsel: serada-led-aydinlatma-kis
 gorsel_alt: Hobi serasında rafın üzerinde asılı LED ışık çubuğunun altındaki yeşil fide tepsileri
-urunler: galvaniz-sera-fide-rafi-iskeleti-3-katli-131x46x111-cm, galvaniz-sera-tezgahi-iskeleti-alt-rafli-110x70x80-cm
+urunler: 45-goz-yuvarlak-fide-viyolu, hg-fide-topragi, serinova-fide-yetistirme-fanusu
 kisaca: Serada LED aydınlatma, kış sonunda gün kısa ve hava bulutluyken fide ince ve uzuyorsa gerekir. Kapalı alanda fide için günde yaklaşık 12-16 saat ışık, lambayı bitkiye ne kadar yaklaştırırsanız o kadar kısa süre yeter; 24 saat sürekli ışık bitkiye zarar verir. Nemli ortamda elektrik güvenliği şarttır.
 @govde
 Ocak sonunda serada ektiğiniz domates fideleri iki haftada boy attı, ama ince, soluk ve uzun; yaprakları küçük, gövdeleri bir bükülse kırılacak gibi. Isı ve su yerinde. Eksik olan şey ışık. Serada LED aydınlatma, tam da bu durumda devreye girer. Mayıs ayında "kış" konuşmak erken görünebilir, ama gelecek kışın fide planı için bugünden hesap yapmak ve ekipmanı yerleştirmek en rahat zaman. Aşağıda ışık takviyesinin ne zaman gerektiğini ve nasıl hesaplanacağını anlatıyoruz.
@@ -626,13 +626,13 @@ Bu konuda kendi başınıza deneme yapmayın; sera tesisatı yetkili bir elektri
 
 Işık takviyesi çoğu zaman fide rafında yapılır. Her kat için ayrı bir ışık gerekir ve kat arası yükseklik lambanın mesafesine göre belirlenir. Raf düzeni için [sera raf ve masa düzeni yazısı](/sera-raf-ve-masa-duzeni-kucuk-seranin-her-kosesi) yerleşimi ayrıntılı anlatır.
 
-Ürün açıklamasına göre Galvaniz Sera Fide Rafı İskeleti 131 × 46 × 111 cm ölçüsünde, 3 katlı ve 3 bölümlüdür; tohum çimlendirme ve fide için sera yan duvarına uygundur, raf tablaları pakete dahil değildir.
+Lambayı rafın her katına ayrı asmak, ışığı yalnız fidenin bulunduğu katta toplar. Nemli serada paslanmayan bir raf seçin; tablayı delikli tutun ki sulama suyu alt kattaki lambaya ve bağlantılara damlamasın, fideler de ışığın altında aynı boyda viyollerde dursun.
 
-[ürün:galvaniz-sera-fide-rafi-iskeleti-3-katli-131x46x111-cm]
+[ürün:45-goz-yuvarlak-fide-viyolu,hg-fide-topragi]
 
-Çalışma tezgâhında doğrudan ışık altında şaşırtma yapmak da mümkündür. Ürün açıklamasına göre Galvaniz Sera Tezgâhı İskeleti 110 × 70 cm tabla ölçüsüne göre üretilmiştir, çalışma yüksekliği 80 cm olur ve standart köpük viyolün (66,5 × 32,8 cm) enine oturmasını sağlayan 70 cm derinliğe sahiptir.
+Çalışma tezgâhında doğrudan ışık altında şaşırtma yapmak da mümkündür. Bel hizasında, yaklaşık 80 cm yükseklikte ve bir viyolün enine oturacak derinlikte bir tezgâh, fideyi ışığın altından çıkarmadan şaşırtmayı kolaylaştırır. Çimlenme aşamasında şeffaf kapaklı bir fide fanusu, lamba altında toprağın hızla kurumasını önler; Serinova Fide Yetiştirme Fanusu ürün açıklamasına göre kapak kapalıyken nemi yüksek tutar.
 
-[ürün:galvaniz-sera-tezgahi-iskeleti-alt-rafli-110x70x80-cm]
+[ürün:serinova-fide-yetistirme-fanusu]
 
 Fide yetiştirmenin genel akışı için [evde fide yetiştirme yazısı](/evde-fide-yetistirme), serada sıcaklık hedefleri için [sera sıcaklık tablosu yazısı](/sera-sicaklik-tablosu) yardımcıdır. Seranın kendisini kurmak için [hobi serası kurulumu yazısına](/hobi-serasi-kurulumu) bakabilirsiniz.
 

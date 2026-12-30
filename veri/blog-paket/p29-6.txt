@@ -9,7 +9,7 @@ seo_baslik: Serada Salatalık Yetiştirme: Dikim, Askı ve Bakım
 seo_aciklama: Serada salatalık yetiştirme nasıl yapılır? Fide dikimi, askıya alma, yan sürgün alma, sıcaklık, nem, sulama, hastalık önleme ve sık hasat adımları.
 ozet: Serada salatalık yetiştirme, bitkiyi ipe asarak dikine büyütmeyi, yan sürgünleri almayı ve sıcaklık ile nemi dengelemeyi ister. Fide dikimini, askıya almayı, sulama ve besleme düzenini, sera hastalıklarını ve sık hasat kuralını adım adım anlattık.
 etiketler: sera salatalığı, askıya alma, salatalık dikimi, yan sürgün, sera nemi, sırık salatalık
-gorsel: bekliyor
+gorsel: p29-serada-salatalik
 gorsel_alt: Sera içinde tavandan sarkan iplere sarılmış, meyvelerle dolu salatalık bitkileri
 urunler: altinvadi-salatalik-tohumu-sirik-f1-5-gr, arzuman-nasuhi-f1-sirik-hiyar-tohumu-10-adet, hg-bol-verimli-sebze-topragi
 kisaca: Serada salatalık yetiştirme, fideyi dikip tavan telinden sarkan ipe asarak dikine büyütmekle yapılır. Alt yan sürgünler alınır, gövde ipe sarılır, sera sıcak ve nemli tutulurken havalandırma ihmal edilmez. Meyve sık, iki üç günde bir toplanır; sulama düzenli ve derin olmalıdır. Sırık (askı) çeşitleri dar serada maksimum meyve verir.
@@ -199,7 +199,7 @@ seo_baslik: Kireç Çözücü Toprak Ürünleri: Kireç Nasıl Azaltılır?
 seo_aciklama: Kireç çözücü toprak ürünleri gerçekte ne yapar? Kükürt, asitli gübre, organik madde ve asidik torfun pH'a etkisi, süresi, sınırları ve gerçekçi beklentiler.
 ozet: Kireç çözücü toprak düzenleyiciler kireci hızla yok etmez; kükürt, asit karakterli gübre ve organik madde pH'ı aylar ve yıllar içinde yavaşça düşürür. Her yöntemin ne kadar etkili olduğunu, ne kadar sürdüğünü, saksı ve bahçede farkını ve gerçekçi beklentiyi anlattık.
 etiketler: kireçli toprak, toprak pH düşürme, elementel kükürt, asitli gübre, asidik torf, toprak düzeltme
-gorsel: bekliyor
+gorsel: p29-kirec-cozucu
 gorsel_alt: Elde tutulan açık gri renkli kireçli toprak ve yanında koyu renkli asidik torf
 urunler: hg-asidik-torf, ortanca-bogurtlen-acelya-topragi, hasturk-kati-solucan-gubresi
 kisaca: Kireç çözücü toprak ürünleri kirecin kendisini hızla ortadan kaldırmaz; elementel kükürt, asit karakterli gübre, organik madde ve asidik torf pH'ı yavaş ve kısmen düşürür. Etki aylar ve yıllar sürer; çok kireçli toprakta tam düzeltme pratik değildir. En kolay çözüm, asit seven bitkiyi saksıda asidik torfla yetiştirmektir.
@@ -286,7 +286,7 @@ seo_baslik: Yeni Evin Bahçe Toprağı: Moloz ve Dolgu Toprak
 seo_aciklama: Yeni evin bahçe toprağı neden sorunludur? İnşaat molozu, sıkışma, dolgu toprak ve ince üst toprak sorunu, deneme çukuru, düzeltme ve yükseltilmiş yatak.
 ozet: Yeni evin bahçe toprağı çoğu zaman bahçe toprağı değil, inşaatın bıraktığı sıkışmış, molozlu ve dolgu bir zemindir. Sorunları nasıl teşhis edeceğinizi, deneme çukurunun ne gösterdiğini, toprağı adım adım nasıl iyileştireceğinizi ve ne zaman yükseltilmiş yatağa geçeceğinizi anlattık.
 etiketler: yeni ev bahçesi, inşaat molozu, dolgu toprak, sıkışmış toprak, toprak iyileştirme, yükseltilmiş yatak
-gorsel: bekliyor
+gorsel: p29-yeni-evin
 gorsel_alt: Yeni bitmiş bir evin önünde taşlı, sıkışmış, çıplak bahçe toprağı ve kazılmış deneme çukuru
 urunler: moduler-yukseltilmis-bahce-yatagi-363-litre, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Yeni evin bahçe toprağı genellikle inşaat sırasında sıkışmış, üst toprağı sıyrılmış ve moloz, alçı, çimento kalıntısı ya da dolgu toprakla karışmıştır. Deneme çukuruyla katmanlara bakın, taş ve molozu ayıklayın, derin gevşetin, olgun organik madde ekleyin. Toprak çok bozuksa ya da şüpheli ise sebzeyi yükseltilmiş yatakta yetiştirin.
@@ -378,7 +378,7 @@ seo_baslik: Kum Mil Kil Oranı Nasıl Anlaşılır? Toprak Bünyesi
 seo_aciklama: Kum mil kil oranı toprak bünyesini belirler. Kavanoz ve şerit testiyle oranı bulma, kumlu, killi ve balçıklı toprağın özellikleri ve düzeltme yolları.
 ozet: Kum mil kil oranı, toprağın su tutmasını, havalanmasını ve besin tutmasını belirleyen bünye bilgisidir. Üç parçacığın boyutunu, kavanoz ve şerit testiyle oranı nasıl bulacağınızı, kumlu, killi ve balçık topraktaki sorunları ve her biri için çözümü anlattık.
 etiketler: toprak bünyesi, kum mil kil, balçık toprak, kavanoz testi, şerit testi, toprak iyileştirme
-gorsel: bekliyor
+gorsel: p29-kum-mil
 gorsel_alt: Kavanozda üç ayrı katman oluşturmuş kum, mil ve kil çökeltisi ve yanında ölçü cetveli
 urunler: hg-bol-verimli-sebze-topragi, tarim-perliti, hasturk-kati-solucan-gubresi
 kisaca: Kum mil kil oranı, toprağın bünyesini belirler. Kum iri (0,05-2 mm), mil orta, kil çok ince (0,002 mm altı) tanelerdir. Kumlu toprak suyu çabuk süzer, killi toprak suyu tutar ama sıkışır; dengeli karışım balçıktır. Oran, kavanoz testinde katman kalınlıklarının toplama bölünmesiyle bulunur.

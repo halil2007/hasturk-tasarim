@@ -11,7 +11,7 @@ ozet: Bitki sapının üzerinde pamuk gibi beyaz bir küf, içinde de fare pisli
 etiketler: beyaz çürüklük, sclerotinia, mantar hastalıkları, fasulye hastalıkları, marul hastalıkları
 gorsel: p11-beyaz-curukluk
 gorsel_alt: Bitki sapı üzerinde beyaz pamuksu küf (beyaz çürüklük)
-urunler: organik-toprak, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: organik-toprak, hasturk-kati-solucan-gubresi
 kisaca: Beyaz çürüklük, Sclerotinia mantarının serin ve nemli havalarda yaptığı bir hastalıktır. Sap ve yapraklarda su emmiş lekeler, ardından pamuksu beyaz küf ve içinde siyah, sert tanecikler (sklerot) oluşur. Mantar bu taneciklerle toprakta yıllarca yaşar. Seyrek dikim, kuru yapraklar, hastalıklı bitkileri uzaklaştırma ve ekim nöbeti en etkili önlemlerdir.
 @govde
 Beyaz çürüklük, bahçede ve serada birçok sebzeyi ve süs bitkisini etkileyen, serin ve nemli havaları seven bir mantar hastalığıdır. Hastalığa neden olan Sclerotinia sclerotiorum mantarı, yüzlerce farklı bitki türünü hastalandırabilir; fasulye, marul, lahana, havuç, kereviz, domates, biber, patates, ayçiçeği ve kanola bunların arasındadır. Hastalığın en tanınır belirtisi, etkilenen dokuları saran pamuk gibi beyaz küf ve bu küfün içinde zamanla oluşan siyah, sert taneciklerdir. Bu tanecikler mantarın toprakta yıllarca yaşamasını sağlar. Kış ve ilkbaharın serin, yağışlı günlerinde, özellikle sık dikilmiş marul ve lahana tarlalarında ve seralarda sık görülür. Bu yazıda beyaz çürüklüğü nasıl tanıyacağınızı ve bahçenizde yayılmasını nasıl önleyeceğinizi anlatıyoruz.
@@ -62,8 +62,6 @@ Beyaz çürüklük bir kez bahçeye yerleştikten sonra sklerotlar sayesinde yı
 
 **Hastalıklı bitkileri hemen uzaklaştırın.** Belirti görülen bitkileri, sklerotlar toprağa dökülmeden, kökleriyle birlikte dikkatlice sökün ve bahçeden uzaklaştırın. Bu bitkileri kompost yığınına atmayın.
 
-[ürün:budama-makasi]
-
 **Bitki artıklarını temizleyin.** Hasattan sonra tarlada kalan artıklar sklerotların taşıyıcısıdır.
 
 **Ekim nöbeti yapın.** Hassas bitkileri aynı parsele art arda ekmeyin; araya mısır, soğan ve buğdaygiller gibi dayanıklı bitkileri koyun. Sklerotların toprakta uzun süre yaşadığını düşünürsek, uzun bir ekim nöbeti gerekir. Bu konuda [ekim nöbeti](/ekim-nobeti) yazımıza göz atabilirsiniz.
@@ -92,7 +90,7 @@ Sklerotlar toprak yüzeyine yakın olduğunda spor üretebilir. Toprağı derin 
 
 ## Kimyasal mücadele gerekirse
 
-Hastalığın sık görüldüğü ticari üretim alanlarında koruyucu ilaçlamalar gerekebilir. Kullanılacak ürün ve uygulama zamanı, müşteri hizmetlerimizin değerlendirmesiyle belirlenmelidir.
+Hastalığın sık görüldüğü ticari üretim alanlarında koruyucu ilaçlamalar gerekebilir. Kullanılacak ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 @sss
 S: Beyaz çürüklük toprakta ne kadar yaşar?
@@ -212,7 +210,7 @@ ozet: İnce, tüy gibi yaprakları ve rüzgârda dans eden pembe, beyaz ve bordo
 etiketler: kozmos yetiştirme, cosmos, yaz çiçekleri, kesme çiçek, arı dostu çiçekler
 gorsel: p11-kozmos
 gorsel_alt: Pembe yapraklı, sarı ortalı kozmos çiçeği
-urunler: hg-cicek-topragi, budama-makasi, 45-goz-yuvarlak-fide-viyolu
+urunler: hg-cicek-topragi, 45-goz-yuvarlak-fide-viyolu
 kisaca: Kozmos, tohumdan kolayca yetişen, güneşli yerleri seven ve yazdan ilk donlara kadar çiçek açan tek yıllık bir çiçektir. Son donlardan sonra doğrudan bahçeye ya da önceden viyole ekilir. Fakir ve süzek topraklarda daha bol çiçek açar; fazla gübre yaprak büyütür. Solan çiçekleri kesmek çiçeklenmeyi uzatır. Kuruyan tohumlar toplanıp gelecek yıl ekilebilir.
 @govde
 Kozmos yetiştirme, bahçeye az emekle bol renk katmak isteyenler için en iyi seçeneklerden biridir. Meksika kökenli kozmos (Cosmos bipinnatus), ince, dantel gibi parçalı yaprakları ve uzun saplar üzerinde açan, papatyayı andıran pembe, beyaz, bordo ve çizgili çiçekleriyle yaz bahçesine hafif ve doğal bir görünüm kazandırır. Tohumdan çok kolay yetişir, fakir topraklara dayanır, kuraklığı tolere eder ve yaz başından ilk sonbahar donlarına kadar aralıksız çiçek açar. Arıların, kelebeklerin ve diğer faydalı böceklerin en sevdiği çiçeklerden biridir. Aralık ayı, gelecek yaz için tohum seçmek ve bahçe planı yapmak için güzel bir zamandır. Bu yazıda tohumdan bol çiçekli bir bahçeye uzanan kozmos yetiştirme sürecini anlatıyoruz.
@@ -357,13 +355,13 @@ Bölgenize göre kış ekimi için [Akdeniz kış ekimi](/akdeniz-kis-ekimi), [�
 
 ## Sera ve soğuk çerçevede ekilebilecekler
 
-Isıtılmayan seralar ve soğuk çerçeveler, soğuk bölgelerde bile kış boyunca taze yeşillik yetiştirmeyi mümkün kılar. Ocak ayında bu alanlarda marul, ıspanak, roka, tere, semizotu, maydanoz, dereotu ve yeşil soğan ekilebilir. Bu bitkiler soğukta yavaş büyür, ama düzenli hasat sağlar. Soğuk çerçevenin nasıl kurulacağı ve kullanılacağı için [soğuk çerçeve](/soguk-cerceve) yazımıza, balkonda küçük bir sera kurmak için de [mini sera ile balkonda kış ekimi](/mini-sera-ile-balkonda-kis-ekimi) yazımıza göz atabilirsiniz.
+Isıtılmayan seralar ve soğuk çerçeveler, soğuk bölgelerde bile kış boyunca taze yeşillik yetiştirmeyi mümkün kılar. Ocak ayında bu alanlarda marul, ıspanak, roka, tere, maydanoz, dereotu ve yeşil soğan ekilebilir. Bu bitkiler soğukta yavaş büyür, ama düzenli hasat sağlar. Soğuk çerçevenin nasıl kurulacağı ve kullanılacağı için [soğuk çerçeve](/soguk-cerceve) yazımıza, balkonda küçük bir sera kurmak için de [mini sera ile balkonda kış ekimi](/mini-sera-ile-balkonda-kis-ekimi) yazımıza göz atabilirsiniz.
 
 ## Evde fide hazırlığı: Yaz sebzelerine erken başlangıç
 
 Ocak, özellikle uzun gelişme süresine ihtiyaç duyan yaz sebzelerinin fidelerini planlamak için önemli bir aydır.
 
-**Biber ve patlıcan:** Bu sebzelerin tohumları yavaş çimlenir ve fideleri yavaş gelişir. Dikimden 10-12 hafta önce ekilmeleri gerekir. Ilık bölgelerde ocak sonunda, diğer bölgelerde şubatta ekim yapılabilir. Biber fidesi yetiştirme için [biber fidesi yetiştirme](/biber-fidesi-yetistirme) yazımıza göz atabilirsiniz.
+**Biber ve patlıcan:** Bu sebzelerin tohumları yavaş çimlenir ve fideleri yavaş gelişir. Dikimden yaklaşık 8-10 hafta önce ekilmeleri gerekir. Ilık bölgelerde ocak sonunda, diğer bölgelerde şubatta ekim yapılabilir. Biber fidesi yetiştirme için [biber fidesi yetiştirme](/biber-fidesi-yetistirme) yazımıza göz atabilirsiniz.
 
 **Domates:** Genellikle dikimden 6-8 hafta önce ekilir; ılık bölgelerde ve sera üretiminde ocak sonu-şubat başı uygundur. Ayrıntılar için [domates fidesi yetiştirme](/domates-fidesi-yetistirme) yazımıza göz atabilirsiniz.
 
@@ -828,7 +826,7 @@ ozet: Dallardan küpe gibi sarkan iki renkli çiçekleriyle fuşya, gölgeli bal
 etiketler: fuşya bakımı, küpe çiçeği, gölge çiçekleri, asma saksı, kışlatma
 gorsel: p11-fusya
 gorsel_alt: Dallardan sarkan kırmızı-mor küpe çiçekleri
-urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, budama-makasi
+urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, bahce-yatagi-ciceklik-no-0-60x35x30-cm
 kisaca: Fuşya (küpe çiçeği) serin ve nemli havayı, yarı gölge ya da sabah güneşi alan yerleri sever. Toprağı hafif nemli tutulmalı, yaz boyunca düzenli beslenmelidir. Sıcak öğle güneşi ve 30 °C üzeri sıcaklıklar çiçek dökümüne yol açar. Kışın 5-10 °C'de, az sulanarak dinlendirilir; ilkbaharda budanıp yeniden büyümeye bırakılır. Çelikle kolayca çoğaltılır.
 @govde
 Fuşya bakımı, gölgeli bir balkona ya da kuzey cepheli bir bahçeye renk katmak isteyenler için öğrenilmeye değer bir konudur. Orta ve Güney Amerika'nın serin dağ ormanlarından gelen fuşya, Türkiye'de küpe çiçeği olarak bilinir. Bu ismi, ince saplardan sarkan, genellikle iki renkli, küpeyi andıran çiçeklerinden alır. Kırmızı, pembe, mor ve beyazın farklı tonlarını bir arada taşıyan çiçekleri hem asma saksılarda hem de balkon çiçekliklerinde çok zarif görünür. Fuşya, birçok yaz çiçeğinin aksine gölgeyi sever ve sıcaktan hoşlanmaz; bu yüzden güneşli balkonlarda zorlanırken serin ve yarı gölgeli köşelerde mevsim boyu çiçek açar. Aralık ayı, fuşyaların kış dinlenmesinde olduğu dönemdir. Bu yazıda fuşya bakımını ve doğru kışlatma yöntemini anlatıyoruz.
@@ -922,7 +920,7 @@ ozet: Parlak, el biçiminde, derin parçalı iri yapraklarıyla fatsia, hem göl
 etiketler: fatsia bakımı, japon aralyası, gölge bitkileri, salon bitkisi bakımı, büyük yapraklı bitkiler
 gorsel: p11-fatsia
 gorsel_alt: Parlak, el biçiminde derin parçalı fatsia yaprakları
-urunler: genel-saksi-topragi-ozel-karisim, hasturk-sivi-solucan-gubresi, budama-makasi
+urunler: genel-saksi-topragi-ozel-karisim, hasturk-sivi-solucan-gubresi
 kisaca: Fatsia (Fatsia japonica) yarı gölgeyi ve serin ortamları seven, iri ve parlak yapraklı bir bitkidir. Bahçede ılıman bölgelerde kışı geçirebilir, içeride ise serin ve aydınlık odalarda iyi yetişir. Toprağın üst kısmı kuruduğunda sulanmalı, doğrudan güneşten ve sıcak, kuru havadan korunmalıdır. Uzayan dallar ilkbaharda budanarak bitki gür tutulur.
 @govde
 Fatsia bakımı, büyük ve gösterişli yapraklı bir bitkiyi az ışıklı ve serin bir köşede yetiştirmek isteyenler için ideal bir başlangıçtır. Japonya ve Kore kökenli fatsia (Fatsia japonica), Japon aralyası olarak da bilinir. Uzun saplar üzerindeki parlak, koyu yeşil, el gibi yedi dokuz parçaya ayrılmış iri yaprakları, ona hem bahçede hem de evde egzotik bir görünüm kazandırır. Fatsianın en güzel özelliklerinden biri, birçok tropik görünümlü bitkinin aksine serinliği sevmesi ve hafif donlara dayanabilmesidir. Ilıman bölgelerde gölgeli bahçe köşelerinde dışarıda, soğuk bölgelerde ise serin salonlarda, merdiven boşluklarında ve girişlerde saksıda yetiştirilebilir. Sonbaharda açan beyaz, top şeklindeki çiçek kümeleri ve ardından gelen siyah meyveleri de ayrı bir güzellik katar. Bu yazıda fatsia bakımı için gereken koşulları anlatıyoruz.

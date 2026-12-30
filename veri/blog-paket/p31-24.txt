@@ -9,7 +9,7 @@ seo_baslik: Sera Otomasyonu: Termostatlı Fan ve Pencere
 seo_aciklama: Sera otomasyonu hobi serasında sıcaklığı siz yokken yönetir: termostatlı fan, otomatik pencere açıcı ve kademeli kontrolcü. Hangisi nerede işe yarar?
 ozet: Sera otomasyonu, siz yokken seranın aşırı ısınmasını önleyen termostatlı fan, elektriksiz otomatik pencere açıcı ve kademeli kontrolcü gibi çözümleri kapsar. Üniversite yayımına göre kademeli kontrol basit termostattan daha dengelidir. Seçim kriterlerini, giriş menfezi ihtiyacını ve elektrik güvenliğini anlattık.
 etiketler: sera otomasyonu, termostatlı fan, otomatik pencere açıcı, sera sıcaklığı, kademeli kontrol, menfez, hobi serası
-gorsel: bekliyor
+gorsel: p31-sera-otomasyonu
 gorsel_alt: Sera tepesindeki otomatik pencere açıcı ve duvardaki termostatlı egzoz fanı
 urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, yaprak-mentese-6-vidali-galvaniz-yapi-kapi-ve-pencere-kanatlari-icin
 kisaca: Sera otomasyonu üç basamakta düşünülür: elektriksiz ısıya duyarlı pencere açıcı, termostatla çalışan egzoz fanı ve fanı kademeli çalıştıran kontrolcü. Fan kullanıyorsanız dışarıdan hava alacak bir giriş menfezi şarttır; elektrik bağlantısını kaçak akım korumalı ve su geçirmez yapın.

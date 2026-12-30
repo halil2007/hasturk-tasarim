@@ -9,7 +9,7 @@ seo_baslik: Anahtar Deliği Bahçe: Kompost Sepetli Yatak Planı
 seo_aciklama: Anahtar deliği bahçe nedir, nasıl kurulur? Yatak çapı, ortadaki kompost sepeti, giriş boşluğu, katmanlı dolgu, sulama ve bitki yerleşimi. Adım adım.
 ozet: Anahtar deliği bahçe, yuvarlak bir yükseltilmiş yatağın ortasına kompost sepeti koyan ve kenarından içeri bir giriş boşluğu açan bir düzendir. Ölçüleri, katmanlı dolguyu, kompost sepetinin işlevini, sulamayı ve bitki yerleşimini anlattık; kimin için uygun olduğunu ve zayıf yanlarını da yazdık.
 etiketler: anahtar deliği bahçe, keyhole garden, yükseltilmiş yatak, kompost sepeti, yuvarlak yatak, dairesel bahçe
-gorsel: bekliyor
+gorsel: p30-anahtar-deligi-bahce
 gorsel_alt: Ortasında tel kompost sepeti bulunan, kenarından bir çentik açılmış yuvarlak taş duvarlı yükseltilmiş bahçe yatağı
 urunler: moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140, hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Anahtar deliği bahçe, çapı yaklaşık 1,8–2,4 m ve yüksekliği 60–90 cm olan yuvarlak bir yatağın ortasına 30–45 cm çapında tel kompost sepeti koyan, kenarından yaklaşık 60 cm genişliğinde bir giriş boşluğu açan düzendir. Ortadaki sepete mutfak atığı ve su verilir; besin ve nem yatağa yayılır. Her noktaya sepetin dibinden uzanmak mümkündür.
@@ -110,7 +110,7 @@ seo_baslik: Amarant Yetiştirme: Tohum, Yaprak ve Süs Olarak
 seo_aciklama: Amarant yetiştirme için ekim zamanı, ısı isteği, yer seçimi, tohum hasadı ve harmanlama, yaprak kullanımı ve kendiliğinden yayılma. Horoz ibiği tahılı.
 ozet: Amarant, tohumu tahıl gibi kullanılan, yaprağı yeşillik olarak yenen ve renkli başaklarıyla bahçeyi süsleyen bir bitkidir. Amarant yetiştirmenin ekim zamanını, yer ve toprak isteğini, uzun sezon gerekliliğini, tohum hasadını ve kendiliğinden yayılmasını anlattık.
 etiketler: amarant, horoz ibiği tahılı, amaranthus, tohum hasadı, yaprak sebzesi, süs bitkisi
-gorsel: bekliyor
+gorsel: p30-amarant-yetistirme
 gorsel_alt: Yoğun kırmızı ve altın renkli, sarkık başaklı uzun amarant bitkileri
 urunler: hg-bol-verimli-sebze-topragi, hg-fide-topragi
 kisaca: Amarant yetiştirme için son donlardan sonra, toprak ısınınca doğrudan ekim yapılır; tohum hasadı için ekimden yaklaşık 100–120 gün gerekir, yani uzun ve sıcak bir sezon şarttır. Bitki yoksul toprağa dayanır, ama iyi süzen verimli toprakta gelişir. Gelişen başaklar tohumları döker; bu yüzden kendiliğinden yayılır. Küçük bahçede ürün azdır.
@@ -194,7 +194,7 @@ seo_baslik: Mahlep Yetiştirme: Ağaç, Anaç Kullanımı ve Çoğaltma
 seo_aciklama: Mahlep yetiştirme için ağaç özellikleri, kireçli ve eğimli toprağa uyumu, kiraz anacı olarak kullanımı, çekirdekten çoğaltma ve baharat hasadı.
 ozet: Mahlep ağacı (Prunus mahaleb), Türkiye'de kiraz anacı olarak çok yaygın, çekirdeğiyle baharat olarak da bilinen bir ağaçtır. Mahlep yetiştirmenin ağaç özelliklerini, kireçli ve eğimli toprağa uyumunu, anaç olarak önemini, çekirdekten çoğaltmayı ve hobi bahçesinde beklentileri anlattık.
 etiketler: mahlep, Prunus mahaleb, kiraz anacı, mahlep ağacı, baharat ağacı, kireçli toprak
-gorsel: bekliyor
+gorsel: p30-mahlep-yetistirme
 gorsel_alt: Beyaz çiçekli, küçük yapraklı mahlep ağacı dalı ve olgun, koyu renkli küçük meyveler
 urunler: hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Mahlep yetiştirme için tam güneş, süzek ve kireçli toprak uygundur; ağaç eğimli ve kıraç alanlarda yaşar. Türkiye'deki kiraz ağaçlarının büyük bölümü mahlep anacı üzerine aşılıdır. Mahlep çekirdekle çoğaltılır; çöğürler birbirinden farklı gelişir. Baharat için çekirdek içi kullanılır; bahçede ağaç yavaş büyür ve meyve vermeye yıllar sonra başlar.
@@ -268,7 +268,7 @@ seo_baslik: Yamula Patlıcanı: Kayseri'nin Yerli Çeşidi Rehberi
 seo_aciklama: Yamula patlıcanı nedir? Kayseri Yemliha'nın coğrafi işaretli çeşidi, çizgili ve yumurta biçimli meyvesi, fide ve dikim zamanı, toprak ve sulama.
 ozet: Yamula patlıcanı, Kayseri'nin Yemliha çevresinde yetişen, mor çizgili ve yumurta biçimli, coğrafi işaretli yerel bir çeşittir. Çeşidin özelliklerini, hangi koşulda yetiştiğini, fide hazırlığı ve dikim zamanını, toprak, sulama ve hastalık uyarılarını anlattık.
 etiketler: Yamula patlıcanı, yerel patlıcan, Kayseri, coğrafi işaret, ata tohumu, çizgili patlıcan
-gorsel: bekliyor
+gorsel: p30-yamula-patlicani
 gorsel_alt: Mor-beyaz çizgili, yumurta biçimli küçük patlıcanlar dalda yan yana sarkıyor
 urunler: yamula-patlicani-ata-tohumu-50-adet, hg-premium-fide-topragi, hg-bol-verimli-sebze-topragi
 kisaca: Yamula patlıcanı, Kayseri'nin Yemliha kasabası ve Yamula Barajı çevresinde yetişen, mor çizgili, yumurta biçimli ve en fazla 13 cm uzunluğundaki yerel bir çeşittir; coğrafi işaretle tescillidir. Sıcak seven bitki, patlıcan gibi fide ile başlar ve son donlardan sonra dikilir. Bölgede ilk hasat temmuz sonunda başlar.

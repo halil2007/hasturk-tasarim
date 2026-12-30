@@ -9,7 +9,7 @@ seo_baslik: Topraksız Domates Yetiştirme: Hobi Serası Rehberi
 seo_aciklama: Topraksız domates nasıl yetiştirilir? Kokopit ve perlit ortamı, çözelti pH ve EC hedefi, çeşit seçimi, destek, uç alma ve tozlaşma için hobi serası rehberi.
 ozet: Topraksız domates, kokopit ve perlit gibi inert bir ortamda besin çözeltisiyle yetiştirilen domatestir. Hangi sistemin uyduğunu, çeşit seçimini, çözelti hedeflerini, destek ve tozlaşmayı, sık görülen kalsiyum sorununu anlattık.
 etiketler: topraksız domates, hidroponik domates, kokopit, perlit, hobi serası, besin çözeltisi
-gorsel: bekliyor
+gorsel: topraksiz-domates
 gorsel_alt: Serada kokopit dolu torbada yetişen, ipe sarılı ve salkımında yeşil ve kırmızı meyveler olan domates bitkisi
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti, coco-husk-chips-blok-5-kg
 kisaca: Topraksız domates, kokopit ve perlit gibi inert ortamda, pH 5,5–6,5 aralığında tutulan besin çözeltisiyle yetiştirilir. Fitilli ve Kratky gibi küçük sistemler domatese yetmez; en az 10–20 litrelik ortam hacmi, damlama ya da gelgit düzeni, güçlü ışık ve ipe sarılan sırık çeşit gerekir. Kiraz domates ev ve hobi serası için en kolay başlangıçtır.
@@ -49,7 +49,7 @@ Sırık domates tek gövdeye ve ipe alınır. Bitkinin dibinden bir ip salıp g�
 
 ## Tozlaşma ve meyve tutumu
 
-Kapalı ortamda rüzgâr ve böcek olmadığı için domates çiçeği kendiliğinden tozlaşmaz. Çiçek salkımına her gün ya da gün aşırı hafifçe vurmak ya da salkımı nazikçe sallamak polen dağıtımını sağlar. Ticari seralarda titreşimli tozlaştırıcı aletler kullanılır. Sıcaklık gece 13 derecenin altına ya da gündüz 30 derecenin üstüne çıkarsa çiçek tutmaz; bu aralığı sera içinde izleyin.
+Domates çiçeği kendi kendini tozlar, ama polenin dökülmesi için titreşim gerekir; kapalı ortamda rüzgâr ve böcek olmadığı için tozlaşma yetersiz kalır. Çiçek salkımına her gün ya da gün aşırı hafifçe vurmak ya da salkımı nazikçe sallamak polen dağıtımını sağlar. Ticari seralarda titreşimli tozlaştırıcı aletler kullanılır. Sıcaklık gece 13 derecenin altına ya da gündüz 30 derecenin üstüne çıkarsa çiçek tutmaz; bu aralığı sera içinde izleyin.
 
 ## Kalsiyum ve çiçek burnu çürüklüğü
 
@@ -84,7 +84,7 @@ S: Hidroponik domateste çözelti pH'ı kaç olmalı?
 C: pH'ı 5,5–6,5 aralığında tutmak hedeflenir. Bu aralıkta besinlerin çoğu bitkiye alınabilir; aralığın dışında eksiklik belirtileri çıkar. pH haftada en az bir kez ölçülür.
 
 S: Topraksız domateste meyve neden tutmaz?
-C: Kapalı ortamda rüzgâr olmadığı için çiçekler kendiliğinden tozlaşmaz; salkımı sallamak gerekir. Gece 13 derecenin altı ya da gündüz 30 derecenin üstü de çiçek tutumunu bozar.
+C: Domates kendi kendini tozlar ama polenin dökülmesi için titreşim ister; kapalı ortamda rüzgâr olmadığından salkımı sallamak gerekir. Gece 13 derecenin altı ya da gündüz 30 derecenin üstü de çiçek tutumunu bozar.
 
 ### YAZI
 slug: ogrenci-evi-icin-bitkiler
@@ -97,7 +97,7 @@ seo_baslik: Öğrenci Evi İçin Bitkiler: Az Işık ve Az Bakım
 seo_aciklama: Öğrenci evi için bitkiler: yurt odası, loş oda ve küçük masa için az ışıkla yaşayan, ihmale dayanan türler ile hafta sonu ve tatil sulama önlemleri.
 ozet: Öğrenci evi için bitkiler az ışık, az su ve küçük alan koşuluna dayanmalıdır. Yurt ve kiralık odada yaşayan türleri, tatilde ve hafta sonunda bitkinin susuz kalmaması için önlemleri, taşınırken bitkiyi korumanın yollarını anlattık.
 etiketler: öğrenci evi bitkileri, yurt odası bitkisi, az ışık, kolay bitki, küçük masa bitkisi, kiracı
-gorsel: bekliyor
+gorsel: ogrenci-evi-icin-bitkiler
 gorsel_alt: Öğrenci odasında çalışma masası üzerinde küçük bir sukulent ve pencere kenarındaki salon sarmaşığı
 urunler: kaktus-ve-sukulent-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Öğrenci evi için en uygun bitkiler az ışıkta ve haftalarca ihmalde yaşayan türlerdir: salon sarmaşığı, paşa kılıcı, ZZ bitkisi, sukulentler ve haworthia. Yurt odasında pencere yoksa ya da ışık zayıfsa bitki lambası ekleyin; hafta sonu ve tatilde sulama için sulu toprak yerine hacmi büyük saksı ve su tutan karışım seçin.
@@ -192,7 +192,7 @@ seo_baslik: Bitkilerle Ev Dekorasyonu: Oda Oda Yerleşim Rehberi
 seo_aciklama: Bitkilerle ev dekorasyonu için salon, mutfak ve yatak odasında hangi bitkinin nereye konacağını; ışık, saksı yüksekliği ve grup düzeniyle yerleşim önerileri.
 ozet: Bitkilerle ev dekorasyonu güzel görünmekten önce ışığa uymak zorundadır. Salon, mutfak, yatak odası ve banyo için hangi bitkinin nereye uyduğunu, yükseklik ve grup düzenini, saksı seçimini ve yerleşimde yapılan hataları yazdık.
 etiketler: bitkilerle ev dekorasyonu, salon bitkisi yerleşimi, saksı düzeni, ev bitkileri, oda bitkileri, iç mekan bitki
-gorsel: bekliyor
+gorsel: bitkilerle-ev-dekorasyonu
 gorsel_alt: Salonda büyük yapraklı bitki, rafta sarkan sarmaşık ve sehpada küçük saksı gruplarıyla düzenlenmiş köşe
 urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-monstera-deve-tabani-topragi
 kisaca: Bitkilerle ev dekorasyonu ışıkla başlar: bitkiyi güzel durduğu yere değil, ışığın olduğu yere koyun; sonra yükseklik ve grup düzeniyle şekillendirin. Salonda büyük bir bitkiyi köşeye, mutfakta otları pencereye, yatak odasında az ışıkla yaşayanları rafa yerleştirmek bakımı da dekoru da kolaylaştırır.
@@ -280,7 +280,7 @@ seo_baslik: Koleksiyonluk Ev Bitkileri: Alacalı ve Nadir Türler
 seo_aciklama: Koleksiyonluk ev bitkileri nedir? Alacalı yaprağın nasıl oluştuğunu, nadir bitki alırken dikkat edilecekleri, karantina ve ilk bakım kurallarını anlattık.
 ozet: Koleksiyonluk ev bitkileri, alacalı ya da nadir türlerdir ve çoğu normal ev bitkisinden daha çok bakım ister. Alacalığın nasıl oluştuğunu, nadir bitki alırken nelere bakılacağını, karantina süresini ve ilk koleksiyon için güvenli bir sırayı anlattık.
 etiketler: koleksiyonluk bitkiler, alacalı bitki, nadir ev bitkisi, variegata, bitki koleksiyonu, karantina
-gorsel: bekliyor
+gorsel: koleksiyonluk-ev-bitkileri
 gorsel_alt: Beyaz ve yeşil alacalı yapraklı bir monstera ile yanında krem benekli bir philodendron
 urunler: hg-monstera-deve-tabani-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Koleksiyonluk ev bitkileri; alacalı yapraklı, nadir ya da zor bulunan türlerdir. Alacalılık bir kimera, yani aynı bitkide iki farklı doku demektir ve kararsızdır; bitki yeşile dönebilir. Yeni bir koleksiyoncu önce sağlam ve bol bulunan türlerle başlamalı, aldığı her bitkiyi 2–4 hafta ayrı bir yerde karantinaya almalıdır.
@@ -370,9 +370,9 @@ seo_baslik: Kuş Evi Nasıl Yapılır? Delik Çapı ve Yükseklik
 seo_aciklama: Kuş evi nasıl yapılır? İşlem görmemiş ahşap, doğru delik çapı, drenaj ve havalandırma, tünek koymama kuralı, asma yüksekliği ve yönünü adım adım anlattık.
 ozet: Kuş evi, doğru ölçüyle yapılınca baştankara gibi küçük kuşlara yuva olur. Delik çapını, tahta kalınlığını, drenaj ve havalandırmayı, tünek koymama kuralını, asma yüksekliğini, yönünü ve temizliğini şubattan önce hazırlanacak şekilde anlattık.
 etiketler: kuş evi, yuva kutusu, delik çapı, baştankara, kuş dostu bahçe, kendin yap
-gorsel: bekliyor
+gorsel: kus-evi-nasil-yapilir
 gorsel_alt: Ağaç gövdesine asılmış, küçük yuvarlak girişli işlenmemiş ahşap kuş yuvası kutusu
-urunler: raco-bahce-el-tirmigi, sgs-bahce-seti-3-parca
+urunler: altinvadi-karagoz-kadife-cicegi-tohumu, arzuman-lavanta-tohumu-100-adet
 kisaca: Kuş evi, işlem görmemiş ve kalın ahşaptan, küçük kuşlar için 28–29 mm çapında yuvarlak girişle yapılır. Tünek konmaz, tabana drenaj, yanlara havalandırma delikleri açılır ve çatı öne taşırılır. Kutu 1,5–4,5 metre yüksekliğe, kedilerin erişemediği ve rüzgâr almayan bir yere asılır; yuva mevsimi öncesi, ocak–şubatta hazır olmalıdır.
 @govde
 Ocak sonu, kuş evi yapmak için tam zamanıdır: kuşlar şubat–mart aylarında yuva yeri aramaya başlar ve hazır bir kutuyu gören çift, o yılın yuva yerini seçmiş olur. Kuş evi nasıl yapılır sorusunun cevabı üç ölçüye sığar: delik çapı, kutunun iç boyutu ve asma yüksekliği. Yanlış çapta açılan delik ya hiçbir kuşu içeri sokmaz ya da yırtıcıların ve rakiplerin girmesine izin verir. Aşağıda ölçüleri ve yapım adımlarını sıralıyoruz.
@@ -407,11 +407,9 @@ Tünek koymayın | Giriş deliğinin altına tünek takmayın; kuşların ihtiya
 
 NC State Extension'a göre tabana en az dört küçük drenaj deliği açılmalı, tünek konmamalı ve temizlik için çatı ya da yan kapak menteşelenmelidir (aynı yayın). Bu üç ayrıntı, kutunun kullanılabilir ve sağlıklı olmasını belirleyen en önemli noktalardır.
 
-[ürün:sgs-bahce-seti-3-parca]
-
 ## Nereye, ne yükseklikte asılır?
 
-Kutuyu kediler, sincaplar ve rakun gibi yırtıcıların kolay erişemediği yere asın. Missouri Extension, baştankara için 1,5–4,5 metrelik bir yükseklik aralığı verir. Pratikte 2 metrenin üstü iyi bir başlangıçtır; böylece kedi sıçraması engellenir ve siz de temizlik için kolay uzanabilirsiniz. Giriş deliği, hâkim rüzgâr ve yağmurun tersine, genelde doğuya ya da güneydoğuya baksın. Kutu hafifçe öne eğik olursa yağmur girişten içeri sızmaz. Dal ucuna ya da sallanan yerlere asmayın; sağlam bir gövdeye ya da direğe sabitleyin.
+Kutuyu kediler, sincaplar ve sansar gibi yırtıcıların kolay erişemediği yere asın. Missouri Extension, baştankara için 1,5–4,5 metrelik bir yükseklik aralığı verir. Pratikte 2 metrenin üstü iyi bir başlangıçtır; böylece kedi sıçraması engellenir ve siz de temizlik için kolay uzanabilirsiniz. Giriş deliği, hâkim rüzgâr ve yağmurun tersine, genelde doğuya ya da güneydoğuya baksın. Kutu hafifçe öne eğik olursa yağmur girişten içeri sızmaz. Dal ucuna ya da sallanan yerlere asmayın; sağlam bir gövdeye ya da direğe sabitleyin.
 
 Bir bahçede birden fazla kutu varsa aralarında mümkün olduğunca mesafe bırakın; kuşlar yuva çevresini savunur ve birbirine çok yakın kutulara yerleşmez. Ayrıca kutuyu yem istasyonundan biraz uzak tutun; yem istasyonunun kalabalığı yuvaya yerleşecek çifti rahatsız eder. Bahçeyi kuşlar için daha elverişli hâle getirmek için [kuş dostu bahçe](/kus-dostu-bahce) yazısındaki bitki ve su önerilerine bakabilirsiniz.
 
@@ -432,11 +430,11 @@ Yuva kutusunu yuva mevsiminden önce asmak en iyisidir; Türkiye'nin ılık kıy
 
 Kutuyu yapmak işin yarısıdır; kuşun yuvayı seçmesi için çevrenin de uygun olması gerekir. Yakında su (sığ bir kap), çalı ya da ağaç örtüsü ve kış boyunca yiyecek bulunmalıdır. Böcek yiyen kuşlar için ilaçsız bir bahçe en iyi besindir: bahçenizi kimyasal ilaçlamadan uzak tutmak yavruların beslenmesini sağlar. Kuş dostu bitkiler, kutunun etrafındaki yaşam alanını zenginleştirir; [alıç yetiştirme](/alic-yetistirme) ve [kuşburnu yetiştirme](/kusburnu-yetistirme) yazıları kuşların sevdiği meyveli çalıları anlatır. Çiçekli bitkiler böcek çağırdığı için yavru beslenmesine katkı yapar; [arı dostu bitkiler](/ari-dostu-bitkiler) yazısı bu açıdan bakmaya değer.
 
+[ürün:altinvadi-karagoz-kadife-cicegi-tohumu]
+
 ## Yuva mevsiminde ne yapılır, ne yapılmaz?
 
 Kutu asıldıktan sonra yuvaya fazla yaklaşmayın. Kuşlar insanın yakınlığından rahatsız olur ve yuvayı terk edebilir. Yuvanın içine bakmak gerekiyorsa (kontrol için) bunu kısa tutun ve yalnızca yavrular henüz tüylenmemişken yapın; çoğu zaman uzaktan gözlem yeterlidir. Yem vermek isterseniz yuvaya yakın değil, uzaktaki bir yem istasyonunu seçin. Yuvaya giren kuşun türü beklediğinizden farklı çıkarsa kutuyu sökmeyin; yerel kuşlar için bir yuva, hangi kuş yerleşirse onun içindir.
-
-[ürün:raco-bahce-el-tirmigi]
 
 Bahçe aleti ve malzeme seçiminde takıldığınız noktalar için müşteri hizmetlerimize danışabilirsiniz.
 @sss

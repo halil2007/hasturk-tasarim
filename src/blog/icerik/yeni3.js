@@ -157,7 +157,7 @@ En sık yapılan hata çok büyük bir saksıya geçmektir. Büyük saksıda top
 
 Saksı malzemeleri ve boyutları hakkında ayrıntılı bilgi için [saksı seçimi](/saksi-secimi-rehberi) yazımıza bakabilirsiniz.
 
-[ürün:line-dekoratif-saksi-5-litre,line-dekoratif-saksi-10-litre]
+[ürün:serinova-klasik-saksi,serinova-villa-saksi]
 
 ## Hazırlık: neler gerekli?
 

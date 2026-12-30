@@ -9,7 +9,7 @@ seo_baslik: Bahçe Kulesine Kat Eklerken Dikkat Edilecekler
 seo_aciklama: Bahçe kulesine kat eklerken neye bakılır? Seri uyumu, yükseklik hesabı, denge, ağırlık, tek noktadan sulamanın alt katlara ulaşması ve yeni katlara dikim.
 ozet: Kat ilavesi, mevcut kuleyi sökmeden dikim sayısını artırmanın yoludur ama yükseldikçe denge, ağırlık ve sulama dağılımı değişir. Eklemeden önce yapılacak kontrolleri, yükseklik hesabını ve yeni katlara hangi bitkilerin gittiğini anlattık.
 etiketler: bahçe kulesi, kat ilavesi, dikey bahçe, yediveren, yonca, balkon
-gorsel: bekliyor
+gorsel: p32-kule-kat
 gorsel_alt: Balkon köşesinde yeşilliklerle dolu, birkaç katlı plastik dikey bahçe kulesi
 urunler: yediveren-bahce-kulesi-kat-ilavesi-55-cm, yonca-bahce-kulesi-kat-ilavesi-35-cm, bahce-kulesi-tekerlek-seti-7-adet, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi
 kisaca: Bahçe kulesine kat eklerken üç şeye bakın: ilavenin kulenizle aynı seriden olması, yükselen kulenin devrilmeden duracağı bir yer ve ıslak toprakla artan ağırlık. Su yolu uzayacağı için ilk sulamada alt katlara su ulaşıp ulaşmadığını izleyin. Kat ilavesi tek başına kule değildir; yalnızca uyumlu ana kuleye eklenir.
@@ -122,7 +122,7 @@ seo_baslik: Balkonu İlkbahara Hazırlama: Temizlik, Toprak, Ekim
 seo_aciklama: Balkonu ilkbahara hazırlama rehberi: saksı ve zemin temizliği, eski toprağı yenileme, drenaj kontrolü, kış hasarlı bitkiler ve nisanda ilk ekim sırası.
 ozet: Balkonu ilkbahara hazırlama işi bir hafta sonuna sığar: zemin ve saksı temizliği, toprağın yenilenmesi, kış hasarlı bitkilerin ayıklanması ve ilk ekim. Hafta hafta bir iş listesi ve nisanda neyin ekilebileceğini anlattık.
 etiketler: balkon, ilkbahar hazırlığı, saksı temizliği, balkon bahçesi, nisan ekimi, toprak yenileme
-gorsel: bekliyor
+gorsel: p32-balkon-ilkbahar
 gorsel_alt: Nisan güneşinde temizlenmiş balkonda sıra sıra duran saksılar ve fide tepsisi
 urunler: hg-cicek-topragi, solucan-gubreli-sebze-topragi, raco-fide-dikme-aleti
 kisaca: Balkonu ilkbahara hazırlamak için sırasıyla zemini ve saksıları temizleyin, kış boyu duran toprağı yenileyin ya da besleyin, drenaj deliklerini açın, donmuş bitkileri ayıklayın ve son don geçince fideleri dışarıya alıştırarak dikin. Ilık bölgelerde mart sonu, soğuk bölgelerde nisan ortası uygundur.

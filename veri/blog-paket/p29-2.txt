@@ -9,7 +9,7 @@ seo_baslik: Anaç Sürgünü Nedir? Aşılı Ağaçta Tanıma ve Temizleme
 seo_aciklama: Anaç sürgünü nedir, aşılı fidanda nasıl tanınır ve nasıl temizlenir? Aşı noktasının altından çıkan sürgünün nedenleri, su sürgününden farkı ve önleme yolları.
 ozet: Anaç sürgünü, aşılı bitkide aşı noktasının altındaki anaçtan çıkan ve asıl çeşide ait olmayan sürgündür. Nasıl tanındığını, su sürgününden farkını, neden çıktığını, temizlenme biçimini ve ağacı bozmadan önlemenin yolunu anlattık.
 etiketler: anaç sürgünü, aşı noktası, aşılı fidan, meyve ağacı, gül, sürgün temizleme
-gorsel: bekliyor
+gorsel: p29-anac-surgunu
 gorsel_alt: Aşılı fidan gövdesinde aşı noktasının altından çıkan ince yeşil sürgün
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Anaç sürgünü, aşılı bir bitkide aşı noktasının altındaki kökten ya da gövdeden çıkan sürgündür. Asıl çeşide değil anaca aittir; yaprağı, dikeni ve meyvesi farklı olabilir. Ağacı zayıflatır, besini çeker. Genç ve yumuşakken dipten koparılır ya da kesilir; yalnız aşı noktasının üstündeki sürgünler bırakılır.
@@ -114,7 +114,7 @@ seo_baslik: Sebze Bahçesi Taban Gübresi: Ekimden Önce Ne Verilir?
 seo_aciklama: Sebze bahçesi taban gübresi ekimden önce nasıl verilir? Toprak analizi, olgun organik madde, fosfor ve potasyum, azotu bölme ve karıştırma derinliği rehberi.
 ozet: Sebze bahçesi taban gübresi, ekim ya da dikimden önce toprağa karıştırılan temel besindir. Toprak analizini okumayı, olgun organik maddeyi, fosfor ve potasyumun yerini, azotun neden bölündüğünü ve gübreyi nasıl karıştıracağınızı anlattık.
 etiketler: taban gübresi, sebze bahçesi, organik madde, fosfor potasyum, ekim öncesi, toprak hazırlığı
-gorsel: bekliyor
+gorsel: p29-sebze-bahcesi
 gorsel_alt: Bahçe küreğiyle gevşetilmiş toprağa serpilen koyu renkli olgun organik gübre
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-bol-verimli-sebze-topragi
 kisaca: Sebze bahçesi taban gübresi, ekim ya da dikimden önce toprağa karıştırılan temel gübredir. Olgun organik madde, fosfor ve potasyum burada verilir; çünkü bu besinler toprakta yavaş hareket eder. Azot ise bölünür: bir kısmı tabana, kalanı bitki büyürken verilir. Miktar toprak analizine bağlıdır, tahmin etmek yerine analiz yaptırın.
@@ -224,7 +224,7 @@ seo_baslik: İthal Torf ile Yerli Torf: Farklar ve Seçim Rehberi
 seo_aciklama: İthal torf ile yerli torf farkı: kaynak, ayrışma derecesi, pH, tuzluluk ve tane yapısı. Fide, saksı ve sebze için hangi torfun uygun olduğunu anlattık.
 ozet: İthal torf, genellikle az ayrışmış sphagnum torfudur ve üretici tarafından kireçlenip analiz edilerek satılır; yerli torf bölgeye göre farklı özelliktedir. Kaynak, ayrışma, pH, tuz ve tane yapısı farklarını ve hangi iş için hangisini seçeceğinizi anlattık.
 etiketler: ithal torf, yerli torf, sphagnum, ayrışma derecesi, fide torfu, yetiştirme ortamı
-gorsel: bekliyor
+gorsel: p29-ithal-torf
 gorsel_alt: Yan yana iki yığın torf, soldaki açık kahverengi lifli, sağdaki koyu ve ince yapılı
 urunler: klasmann-potgrond-h-70-litre-ithal-fide-torfu, qts-ithal-sphagnum-ham-torf-220-lt-0-25mm, hg-ham-torf
 kisaca: İthal torf, çoğunlukla Kuzey Avrupa'dan gelen, az ayrışmış, lifli sphagnum torfudur; üretici kireçler, gübreler ve pH ile tuzluluğu etikete yazar. Yerli torf bölgeye göre daha çok ayrışmış, daha koyu ve değişken olabilir. Tohum ve fide gibi hassas işlerde analizi belli ithal torf, saksı ve toprak düzeltmede yerli torf tercih edilir.

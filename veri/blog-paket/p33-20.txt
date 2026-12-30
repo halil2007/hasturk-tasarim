@@ -9,7 +9,7 @@ seo_baslik: Sudan Otu Yetiştirme: Ekim, Sulama ve Biçim
 seo_aciklama: Sudan otu yetiştirme rehberi: toprak sıcaklığı ve ekim zamanı, tohum miktarı, sıra aralığı, ilk biçim, prusik asit riski ve biçim sonrası bakım adımları.
 ozet: Sudan otu, sıcak mevsimde hızla büyüyen ve birkaç kez biçilebilen yazlık bir yem bitkisidir. Toprak yeterince ısındığında ekilir, boyu belli bir seviyeye gelince biçilir; genç dönemde prusik asit riski nedeniyle otlatılmaz.
 etiketler: sudan otu, yem bitkisi, yazlık yem, biçim, prusik asit, sorgum
-gorsel: bekliyor
+gorsel: p33-sudan-otu
 gorsel_alt: Ağustos sıcağında sıra sıra uzayan sudan otu tarlası ve biçilmiş şeritler
 urunler: 1-ton-solucan-gubresi-fiyati, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Sudan otu yetiştirme, toprağın yeterince ısındığı mayıs ayı civarında (Akdeniz ve Ege'de daha erken) sıraya ekimle başlar. İlk biçim ekimden yaklaşık 50-55 gün sonra yapılır; genç bitkide prusik asit bulunduğu için yaklaşık 100 cm boyun altındaki otu hayvana yedirmeyin ya da otlatmayın.
@@ -107,9 +107,9 @@ seo_baslik: Lavanta Toprağı: Kireçli ve Kumlu Karışım
 seo_aciklama: Lavanta toprağı nasıl olmalı? Hafif kireçli, kumlu ve süzek yapı, pH aralığı, saksı karışımı oranları ve ağır toprağı lavanta için düzeltme adımları.
 ozet: Lavanta ağır, nemli ve asidik toprağı sevmez; hafif kireçli, kumlu, taşlı ve süzek bir ortam ister. Üniversite yayım servisleri yaklaşık pH 6,5-7,5 aralığını önerir. Saksıda torf oranı düşük, perlit ve kum payı yüksek bir karışım gerekir.
 etiketler: lavanta toprağı, kireçli toprak, kumlu toprak, saksı karışımı, süzek toprak, pH
-gorsel: bekliyor
+gorsel: p33-lavanta-toprak
 gorsel_alt: Kumlu ve taşlı bir yatakta ince çakılla örtülmüş lavanta sırası
-urunler: kalin-tarim-perliti, kaktus-ve-sukulent-topragi, hasturk-kati-solucan-gubresi
+urunler: kalin-tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm, kaktus-ve-sukulent-topragi
 kisaca: Lavanta toprağı süzek, kumlu ve hafif kireçli olmalı; yayım servisleri yaklaşık pH 6,5-7,5 arasını (Michigan State 6,5-8'e kadar) önerir. Ağır kil ve sürekli nemli toprakta kök çürür. Saksıda torf azaltılıp perlit ve kaba kum artırılır; bahçede ağır toprak yükseltilmiş sırtla düzeltilir.
 @govde
 Lavantayı bahçeye diken çoğu kişi aynı sonla karşılaşır: İlk yıl güzel büyüyen bitki, ikinci yaz dipten kurumaya başlar. Suç çoğu zaman bakımda değil, toprağın suyu tutmasındadır. Lavanta toprağı, bu bitkinin kıyı yamaçlarındaki kuru, taşlı ve kireçli yetişme koşulunu taklit etmelidir. Aşağıda pH aralığını, bahçe ve saksı karışımını, ağır toprağı nasıl iyileştireceğinizi ve belirtileri nasıl okuyacağınızı anlatıyoruz.
@@ -208,7 +208,7 @@ seo_baslik: Don Uyarısı Tahmin: Hava Tahmini Nasıl Okunur?
 seo_aciklama: Don uyarısı tahmin nasıl yapılır? Gece en düşük sıcaklık, bulut, rüzgâr ve nemi okuyup Meteoroloji uyarısıyla zirai donu önceden anlama adımları.
 ozet: Zirai don, tahminde yazan en düşük sıcaklıktan daha sinsi işler. Açık gökyüzü, durgun hava ve düşük nem gece yüzey sıcaklığını tahminden birkaç derece aşağı çekebilir. Tahmin tablosunu doğru okuyan bahçıvan, gece örtüyü önceden hazırlar.
 etiketler: don uyarısı, zirai don, hava tahmini, radyasyon donu, MGM, bahçe takvimi
-gorsel: bekliyor
+gorsel: p33-don-uyari
 gorsel_alt: Sabah erken saatte kırağı tutmuş yaprakların üzerinde buz kristalleri
 urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Don uyarısı tahmin edilirken yalnızca gece en düşük sıcaklığa değil, bulut örtüsüne, rüzgâra ve havanın kuruluğuna bakılır. Açık, durgun ve kuru bir gecede yüzey sıcaklığı tahmin edilen hava sıcaklığından daha düşük olabilir. Meteoroloji'nin zirai don uyarılarını ve kendi bahçenizin soğuk köşelerini birlikte izleyin.
@@ -297,7 +297,7 @@ seo_baslik: Tozlaşma Çeşitleri: Kendine ve Çapraz Tozlaşma
 seo_aciklama: Tozlaşma çeşitleri nelerdir? Kendine tozlaşma ile çapraz tozlaşmanın farkı, rüzgâr ve böcek tozlaşması; elma, armut, kiraz, erik ve sebzeler hangi grupta?
 ozet: Tozlaşma, polenin çiçeğin dişi organına ulaşmasıdır. Kendine verimli bitki tek başına meyve tutarken, kendine kısır bitki başka bir çeşidin poleniyle çapraz tozlaşmaya ihtiyaç duyar. Meyve ağaçları ve sebzelerde hangisi hangi grupta olduğunu bilmek dikim planını belirler.
 etiketler: tozlaşma çeşitleri, kendine tozlaşma, çapraz tozlaşma, tozlayıcı çeşit, meyve tutumu, arı
-gorsel: bekliyor
+gorsel: p33-tozlasma
 gorsel_alt: Kiraz çiçeğine konmuş arı ve yanında açmış komşu çeşidin dalı
 urunler: arzuman-siyah-kabak-tohumu, albion-cilek-fidesi-6-adet, bahce-topragi-canlandirma-seti
 kisaca: Tozlaşma çeşitleri iki ana gruba ayrılır: kendine tozlaşma (aynı çiçekte ya da aynı bitkide) ve çapraz tozlaşma (başka çeşit ya da bitkinin poleniyle). Elma, çoğu Avrupa armudu ve tatlı kiraz çapraz tozlaşma ister; vişnenin çoğu kendine verimlidir. Çiçeklenme zamanlarının çakışması şarttır.

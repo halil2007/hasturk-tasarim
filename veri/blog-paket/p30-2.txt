@@ -9,7 +9,7 @@ seo_baslik: Domates Fidesine Solucan Gübresi: Çukura Ne Kadar?
 seo_aciklama: Domates fidesine solucan gübresi dikimde nasıl verilir? Çukur başına hacim oranı, saksı ve sera farkı, kök teması, ilk sulama ve sık yapılan hatalar.
 ozet: Dikim günü domates fidesine verilen solucan gübresi köklerin ilk haftalarını belirler. Miktarı hacim oranıyla hesapladık; açık toprak, saksı ve sera için farkları, gübrenin kökle temas sorununu ve dikim sonrası ilk sulamayı anlattık.
 etiketler: domates fidesi, solucan gübresi, dikim çukuru, domates dikimi, organik gübre, kök gelişimi
-gorsel: bekliyor
+gorsel: p30-domates-fidesine-solucan-gubresi
 gorsel_alt: Toprakta açılmış dikim çukuru, yanında ince kıvrımlı koyu solucan gübresi yığını ve domates fidesi
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Domates fidesine solucan gübresi, dikim çukuruna çıkan toprağın hacmen yaklaşık %10–20'si kadar eklenip toprakla iyice karıştırılarak verilir. Gübre fidenin köküne yığın olarak değil, çukur toprağının içinde dağınık dursun. Saksıda aynı oran karışımın %20–30'unu geçmemelidir. Dikimden sonra bol su verilir.
@@ -111,7 +111,7 @@ seo_baslik: Çarkıfelek Meyvesi Yetiştirme: İklim, Destek, Tozlaşma
 seo_aciklama: Çarkıfelek meyvesi yetiştirme için iklim sınırı, destek ve tel sistemi, tozlaşma, sulama ve kışlatma. Passiflora edulis Türkiye'de hangi koşulda meyve verir?
 ozet: Çarkıfelek meyvesi sıcak seven, hızlı büyüyen bir sarmaşıktır. Soğuk sınırını, telli destek sistemini, tozlaşma sorununu, saksıda ve bahçede bakımı ve Türkiye'de hangi bölgelerde meyve verebileceğini anlattık.
 etiketler: çarkıfelek, passiflora, tropikal meyve, sarmaşık meyve, marakuya, Akdeniz bahçesi
-gorsel: bekliyor
+gorsel: p30-carkifelek-meyvesi-yetistirme
 gorsel_alt: Telli destek üzerine sarılmış çarkıfelek asması, yaprak arasında sarkan mor kabuklu meyveler
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Çarkıfelek meyvesi yetiştirme için ılık, don görmeyen bir yer, tam güneş ve güçlü bir tel ya da kafes desteği gerekir. Passiflora edulis ancak yaklaşık USDA 9b ve üstü iklimlerde dışarıda kışlar; Türkiye'de güney kıyı şeridi uygundur. Soğuk bölgelerde saksıda yetiştirilip kışın serada saklanır. Sarı formlar kendine kısırdır, ikinci bitki gerekir.
@@ -211,9 +211,9 @@ seo_baslik: Ejder Meyvesi Yetiştirme: Pitaya Saksıda Olur mu?
 seo_aciklama: Ejder meyvesi yetiştirme saksıda mümkün mü? Pitaya kaktüsünün ışık, toprak, direk desteği, gece açan çiçek ve elle tozlaştırma ile kış koruması anlatılıyor.
 ozet: Ejder meyvesi, aslında tırmanıcı bir kaktüstür. Saksıda yetişebilir, ama direk desteği, bol ışık ve elle tozlaştırma ister. Toprak ve su dengesini, soğuk sınırını, gece açan çiçeği ve ilk meyveye kadar ne kadar beklemek gerektiğini anlattık.
 etiketler: ejder meyvesi, pitaya, dragon fruit, hylocereus, kaktüs meyve, saksıda tropikal meyve
-gorsel: bekliyor
+gorsel: p30-ejder-meyvesi-yetistirme
 gorsel_alt: Uzun üç köşeli yeşil pitaya gövdesinden sarkan pembe kabuklu ejder meyveleri
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
+urunler: kaktus-ve-sukulent-topragi, hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Ejder meyvesi yetiştirme saksıda mümkündür: pitaya, direğe tırmanan bir kaktüstür; bol güneş, çok süzek kaktüs toprağı ve büyük, derin bir saksı ister. Uzun süreli −2 °C altı dondan zarar görür. Çiçekleri geceleri açar; meyve için bazen elle tozlaştırma ve iki farklı çeşit gerekir.
 @govde
 Ejder meyvesi çiçeği geceleri açan, gövdesi üç köşeli bir kaktüstür. Pembe, kırmızı ya da sarı kabuklu meyvesi bunun ürünüdür. Ejder meyvesi yetiştirme, ışığı ve don riskini yönetebilen herkes için saksıda bile mümkündür. Ancak yeni başlayanlar iki şeyle şaşırır: bitki yıllarca meyve vermeden yalnızca büyür ve tozlaşma kendiliğinden olmayabilir.
@@ -237,7 +237,9 @@ Pitaya kökleri sığ ve havayı sever. Toprak çok süzek olmalıdır: kaktüs 
 
 Kaktüs toprağının mantığı için [kaktüs bakımı: sulama, ışık ve toprak](/kaktus-bakimi-sulama-isik-ve-toprak) yazısına, drenaj malzemeleri için [perlit nedir, nasıl kullanılır](/perlit-nedir-nasil-kullanilir) yazısına bakabilirsiniz.
 
-[ürün:kaktus-ve-sukulent-topragi]
+Ejder meyvesi büyük saksıda yetiştiği için drenaj katmanı ve iri taneli katkı işe yarar. HG Kırmızı Pomza Lav Taşı 8-16 mm ürün açıklamasına göre büyük saksılardaki bitkiler, kaktüs ve sukulentler için uygun, gözenekli ve çürümeyen doğal volkanik taştır; karışıma katılarak ya da saksı dibine serilerek kullanılır.
+
+[ürün:kaktus-ve-sukulent-topragi,hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm]
 
 ## Direk ve şekillendirme
 
@@ -299,7 +301,7 @@ seo_baslik: Greyfurt Ağacı Yetiştirme: Don Eşiği ve Bakım
 seo_aciklama: Greyfurt ağacı yetiştirme için don sınırı, çeşit seçimi, dikim yeri, sulama, gübre ve saksıda yetiştirme. Altıntop hangi bölgelerde dışarıda kışlar?
 ozet: Greyfurt, turunçgiller arasında soğuğa en duyarlı olanlardan biridir. Don eşiğini, Türkiye'de yetiştirilen çeşitleri, dikim zamanını ve yerini, sulama ve gübre bakımını ve saksıda yetiştirme koşullarını anlattık.
 etiketler: greyfurt, altıntop, greyfurt ağacı, turunçgil, Star Ruby, Rio Red
-gorsel: bekliyor
+gorsel: p30-greyfurt-agaci-yetistirme
 gorsel_alt: Güneşli bahçede yeşil yapraklar arasında sarkan sarı ve pembe iri greyfurt meyveleri
 urunler: hg-narenciye-topragi, limon-agaci-topragi-ozel-organik-karisim
 kisaca: Greyfurt ağacı yetiştirme için meyve yaklaşık −4 ile −5 °C'de, ağaç birkaç derece daha soğukta zarar görür; bu yüzden Akdeniz ve Ege kıyısının donsuz bölgeleri uygundur. Tam güneş, süzek toprak ve düzenli sulama gerekir. Soğuk bölgede saksıda yetiştirilip kışın korunur. Ağaç meyveyi sonbaharda ve kışta olgunlaştırır.
@@ -385,7 +387,7 @@ seo_baslik: Limon Çeşitleri: Lamas, Interdonato, Mayer, Yediveren
 seo_aciklama: Limon çeşitleri arasındaki fark nedir? Interdonato, Lamas, Kütdiken (Eureka), Mayer ve yediveren limonun meyve, kabuk, don dayanımı ve saksıya uygunluğu.
 ozet: Interdonato, Lamas, Mayer ve yediveren limon aynı ağaca benzese de bahçede ve saksıda ayrı davranır. Türkiye'de yetiştirilen limon çeşitlerinin olgunlaşma zamanını, meyve özelliğini, soğuğa dayanımını ve saksıya uygunluğunu karşılaştırdık.
 etiketler: limon çeşitleri, Interdonato, Lamas, Meyer limonu, yediveren limon, Kütdiken
-gorsel: bekliyor
+gorsel: p30-limon-cesitleri
 gorsel_alt: Dalda yan yana duran uzun, memeli ve yuvarlak olmak üzere farklı biçimli limonlar
 urunler: limon-agaci-topragi-ozel-organik-karisim, limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi
 kisaca: Limon çeşitleri arasında Türkiye'de en yaygın olan Interdonato'dur; Lamas ve Kütdiken (Eureka) onu izler. Meyer gerçek bir limon değildir, daha tatlı, ince kabuklu ve saksıya uygundur. Yediveren, yıl boyu çiçek ve meyve verme eğilimi taşıyan tiplere denir. Çeşit seçimi bölgeye, saksı ya da bahçeye ve don riskine göre yapılır.
@@ -406,7 +408,7 @@ Bahçıvanın işine yarayan karşılaştırma, ağacın sizdeki davranışıdı
 |---|---|---|
 | Interdonato | Lisbon grubu; Türkiye'de en büyük pay | Ticari ana çeşit; Doğu ve Batı Akdeniz'de yaygın |
 | Lamas | Lisbon grubu | Doğu Akdeniz'de yetiştirilir; ihracatta önemli |
-| Kütdiken | Eureka grubu, İtalya kökenli | Yıl boyu aralıklı çiçeklenme eğilimi |
+| Kütdiken | Eureka grubu | Yıl boyu aralıklı çiçeklenme eğilimi |
 | Meyer | Çin kökenli, gerçek limon değil | Küçük ağaç, yuvarlak meyve; saksıya sık seçilir |
 | Yediveren (yerel ad) | Çeşit değil, davranış adı | Satıcıdan hangi çeşit olduğunu sorun |
 
@@ -443,7 +445,7 @@ Hasat zamanı da çeşitle değişir. Erken çeşitler sonbahar sonunda toplanab
 
 ## Çeşit seçerken sorulacak son sorular
 
-Fidancıya şu üç soruyu sorun: "Bu çeşit sizde dona nasıl dayandı?", "Aşılı mı, anacı nedir?" ve "Bu ağaç kaç yaşında?" Alata'nın BATEM'de seçtiği BATEM Sarısı ve BATEM Pınarı gibi yerel seçilmiş çeşitler de var; bu çeşitler 2011'de tescillenmiştir ve Interdonato'dan daha iyi sonuç veren adaylardandır. Böyle çeşitlere erişim sınırlı olabilir. Önemli olan, ağacın bölgenize uyum sağlamış bir kökene ve doğru çeşit adına sahip olmasıdır. Limon çeşitleri arasında seçim yaparken bütün bu bilgileri bir kâğıda yazıp fidancıyla karşılaştırmak, ilk yıldaki pişmanlığı önler. Fidan aldıktan sonra etiketi saklayın; yıllar sonra çeşit adını öğrenmek istediğinizde işinize yarar. Etiket yoksa dikim tarihini ve fidancının adını bir deftere yazın. Çeşit adı bilinen ağaçta budama zamanı, besleme ve don koruması kararlarını daha doğru verirsiniz; bilinmeyen ağaçta ise her yıl deneme yanılmaya yeniden başlarsınız.
+Fidancıya şu üç soruyu sorun: "Bu çeşit sizde dona nasıl dayandı?", "Aşılı mı, anacı nedir?" ve "Bu ağaç kaç yaşında?" Araştırma enstitülerinin Türkiye koşulları için seçip tescil ettirdiği yerli limon çeşitleri de vardır; bunlara erişim sınırlı olabilir, güncel listeyi enstitünün yayınlarından öğrenebilirsiniz. Önemli olan, ağacın bölgenize uyum sağlamış bir kökene ve doğru çeşit adına sahip olmasıdır. Limon çeşitleri arasında seçim yaparken bütün bu bilgileri bir kâğıda yazıp fidancıyla karşılaştırmak, ilk yıldaki pişmanlığı önler. Fidan aldıktan sonra etiketi saklayın; yıllar sonra çeşit adını öğrenmek istediğinizde işinize yarar. Etiket yoksa dikim tarihini ve fidancının adını bir deftere yazın. Çeşit adı bilinen ağaçta budama zamanı, besleme ve don koruması kararlarını daha doğru verirsiniz; bilinmeyen ağaçta ise her yıl deneme yanılmaya yeniden başlarsınız.
 @sss
 S: Türkiye'de en çok hangi limon çeşidi yetişir?
 C: Interdonato, üretim ve ihracatta en büyük paya sahip çeşittir. Onu Lamas, Kütdiken (Eureka) ve Meyer izler; bölgeye göre İtalyan memeli ve Karalimon da yetiştirilir.
@@ -484,7 +486,7 @@ seo_baslik: Ağaç Hatmisi: Dikim, Budama ve Çiçeklenme Rehberi
 seo_aciklama: Ağaç hatmisi (Hibiscus syriacus) nasıl dikilir, budanır ve çiçek açar? Güneşli yer, toprak, yaz çiçeklenmesi, çoğaltma ve kış koruması.
 ozet: Ağaç hatmisi, yaz sonunda büyük çiçek açan, açık bahçeye uygun bir çalı ya da küçük ağaçtır ve saksıda yetişen çin gülünden farklı bir türdür. Ağaç hatmisinin yer ve toprak ihtiyacını, dikimini, çok az gerektiren budamasını, çiçeklenme zamanını ve çoğaltma yollarını RHS kaynaklarına dayanarak anlattık.
 etiketler: ağaç hatmisi, Hibiscus syriacus, hatmi, bahçe çalısı, yaz çiçeği, hatmi budama
-gorsel: bekliyor
+gorsel: p30-agac-hatmisi-yetistirme
 gorsel_alt: Bahçede güneşli yerde, dalları boyunca büyük beyaz ve pembe çiçek açmış ağaç hatmisi çalısı
 urunler: hg-fidan-topragi, hg-cicek-topragi
 kisaca: Ağaç hatmisi (Hibiscus syriacus), tam güneşte ve korunaklı yerde yetişen, yaz sonundan sonbahara çiçek açan bir çalıdır. RHS'ye göre kil, kum, tebeşirli ve tınlı toprağı tolere eder, 2,5–4 metreye ulaşır ve uzun sıcak yazlara ihtiyaç duyar. Çiçekten sonra yalnızca kırık ve ölü dallar alınır. Saksıda yetişen çin gülü ayrı bir türdür.

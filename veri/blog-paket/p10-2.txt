@@ -11,7 +11,7 @@ ozet: Haziranda dalından kopardığınız kirazın içinden çıkan küçük be
 etiketler: kiraz sineği, kurtlu kiraz, kiraz zararlıları, meyve sineği, sarı yapışkan tuzak
 gorsel: p10-kiraz-sinegi
 gorsel_alt: Olgunlaşmakta olan bir kiraz meyvesinin üzerinde duran kiraz sineği
-urunler: kati-solucan-gubresi-20-kg, budama-makasi, raco-iki-disli-bahce-el-capasi
+urunler: kati-solucan-gubresi-20-kg, raco-iki-disli-bahce-el-capasi
 kisaca: Kiraz sineği, yumurtasını olgunlaşmaya başlayan kiraz ve vişnelerin içine bırakan küçük bir sinektir. Larvalar meyve etini yer, meyveler yumuşar ve çürür. Sinek kışı toprakta pupa olarak geçirir. Sarı yapışkan tuzaklarla takip, dökülen meyvelerin toplanması, erken çeşitler, zamanında hasat ve ağaç altında toprak işleme başlıca önlemlerdir.
 @govde
 Kiraz sineği, kiraz ve vişne yetiştiricilerinin en çok bilinen ve en çok zarar veren zararlısıdır. Haziran ayında dalından kopardığınız parlak, kırmızı bir kirazı ısırdığınızda içinden küçük, beyaz bir kurtçuk çıkıyorsa, bu bir meyve sineği larvasıdır. Bu küçük sinek, Türkiye'nin kiraz yetiştirilen hemen her bölgesinde görülür ve özellikle orta ve geç olgunlaşan çeşitlerde ciddi kayıplara yol açabilir. Kurtlu kirazlar hem sofralık değerini hem de ihracat şansını kaybeder. Bu sineğin yaşam döngüsünün önemli bir bölümü toprakta geçtiği için, kış ayları da onunla mücadelede önemli bir dönemdir. Bu yazıda bu zararlıyı tanımayı, belirtilerini ve bahçede alınabilecek önlemleri anlatıyoruz.
@@ -68,8 +68,6 @@ Sinek yılın büyük bölümünü toprakta pupa olarak geçirdiği için, ağa�
 **Erken çeşitler:** Yeni bir bahçe kuruyorsanız, kiraz sineğinin yoğun olduğu bölgelerde erken olgunlaşan çeşitler tercih edilebilir.
 
 **Ağacın boyunu kontrol edin:** Çok yükselmiş ağaçlarda hasat zorlaşır ve toplanamayan meyveler sinek kaynağına dönüşür. Düzenli budama, hasadı kolaylaştırır. Budamanın ayrıntıları için [kiraz budama](/kiraz-budama) yazımızı okuyabilirsiniz.
-
-[ürün:budama-makasi]
 
 ## Komşu ağaçlar ve yabani konukçular
 
@@ -718,7 +716,7 @@ ozet: Bromelyalar, rozet şeklindeki yaprakları ve haftalarca süren renkli çi
 etiketler: bromelya bakımı, guzmania, vriesea, tropik bitkiler, salon çiçekleri
 gorsel: p10-bromelya
 gorsel_alt: Saksıda rozet şeklinde yaprakları olan bir bromelya
-urunler: gartengold-orkide-topragi, tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml, tarim-perliti
+urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini, tarim-perliti
 kisaca: Bromelya bakımı kolaydır: Bitki parlak ama doğrudan olmayan ışık, havadar ve süzek bir dikim ortamı ve ölçülü sulama ister. Pek çok türde su, toprağa değil rozetin ortasındaki yaprak çanağına verilir ve sık sık tazelenir. Her bitki yalnızca bir kez çiçek açar; çiçeklenmeden sonra ana bitki yavaşça ölürken dibinden çıkan yavrular yeni bitkilere dönüşür.
 @govde
 Bromelya bakımı, bu egzotik ve renkli bitkiyi ilk kez eve getirenlerin merak ettiği bir konudur. Bromelyalar, Orta ve Güney Amerika'nın tropik ormanlarından gelen, çoğu ağaçların dallarına tutunarak yaşayan bitkilerdir. En bilinen türleri Guzmania, Vriesea ve Aechmea'dır. Rozet şeklinde dizilmiş yaprakları ve ortalarından yükselen kırmızı, turuncu, sarı ya da pembe renkli çiçek başlarıyla salonlara canlı bir tropik hava katarlar. Renkli kısımlar aslında brakte adı verilen değişmiş yapraklardır ve haftalarca, hatta aylarca renklerini korur. Bromelyaların en ilginç özelliklerinden biri, yapraklarının ortasında bir su çanağı oluşturmalarıdır. Bu yazıda bromelya bakımının temel kurallarını ve çiçeklenmeden sonra yavru bitkileri nasıl yetiştireceğinizi anlatıyoruz.
@@ -742,8 +740,6 @@ Bromelyaların sulanması diğer salon bitkilerinden farklıdır. Doğal ortamla
 Bromelyaların çoğu doğada toprakta değil, ağaçların üzerinde yaşar. Kökleri daha çok tutunmaya yarar ve az miktarda suyla besini emer. Bu yüzden bromelyalar normal saksı toprağında değil, orkide toprağına benzeyen havadar, süzek ve kabuklu bir ortamda yetiştirilmelidir. Orkide dikim ortamı ya da kabuk, perlit ve az miktarda torf karışımı uygundur. Saksı küçük ve dibi delikli olmalıdır; bromelyaların kökleri sınırlıdır ve büyük saksılarda toprak uzun süre ıslak kalır. Orkide dikim ortamının özellikleri için [orkide toprağı](/orkide-topragi) yazımıza göz atabilirsiniz.
 
 [ürün:gartengold-orkide-topragi]
-
-[ürün:tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
 
 ## Sıcaklık ve nem
 
@@ -803,7 +799,7 @@ ozet: Hava bitkileri, toprağa ihtiyaç duymadan yaşayan, suyunu ve besinini ya
 etiketler: hava bitkisi, tillandsia, topraksız bitkiler, salon bitkileri, teraryum
 gorsel: p10-tillandsia
 gorsel_alt: Pembe ve mor tonlu çiçek açmış bir tillandsia hava bitkisi
-urunler: tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml, florist-konsantre-orkide-besini
+urunler: florist-konsantre-orkide-besini
 kisaca: Hava bitkisi (Tillandsia), toprağa dikilmeden yaşayan ve suyunu yapraklarındaki küçük pullarla alan bir bitkidir. Parlak ama doğrudan olmayan ışık, haftada bir 20-30 dakika suya batırma ya da düzenli püskürtme ve sulamadan sonra iyice kurutma ister. Ayda bir çok seyreltilmiş besin yeterlidir. Islak kalan bitkinin ortası çürüyebilir.
 @govde
 Hava bitkisi, adından da anlaşılacağı gibi toprağa ihtiyaç duymadan, havadan ve yağmurdan aldığı nem ve besinlerle yaşayan, büyüleyici bir bitki grubudur. Tillandsia cinsine ait bu bitkiler, Orta ve Güney Amerika'nın ormanlarında, dağlarında ve hatta çöllerinde, ağaçların dallarına, kayalara ve tellere tutunarak yaşar. Kökleri yalnızca tutunmaya yarar; suyu ve besinleri ise yapraklarının üzerindeki trikom adı verilen küçük pullar sayesinde emerler. Bu özellikleri onları ev dekorasyonunda çok sevilen, yaratıcı şekillerde sergilenebilen bitkiler yapar. Ancak "hava bitkisi" adı yanıltıcı olabilir; bu bitkiler yalnızca havayla yaşamaz, düzenli suya ve ışığa ihtiyaç duyar. Bu yazıda hava bitkilerinin bakımını, doğru sulama yöntemini ve sergileme fikirlerini anlatıyoruz.
@@ -870,8 +866,6 @@ Kış günleri kısa olduğu için ışık da azalır. Hava bitkisini pencereye 
 - **Kapalı kaplarda tutmak:** Nem hapsolur ve bitki çürür.
 - **Yetersiz ışık:** Bitki yavaşça zayıflar.
 - **Toprağa dikmek:** Hava bitkilerinin kökleri toprakta çürür.
-
-[ürün:tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
 @sss
 S: Hava bitkisi nasıl sulanır?
 C: Haftada bir oda sıcaklığındaki suya 20-30 dakika batırılır, ardından fazla suyu silkelenip baş aşağı iyice kurumaya bırakılır. Kuru ortamlarda arada püskürtme de yapılabilir.

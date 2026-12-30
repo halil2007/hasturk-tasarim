@@ -11,7 +11,7 @@ ozet: Badem, erken çiçek açtığı için ilkbaharın serin ve yağışlı gü
 etiketler: badem hastalıkları, çil hastalığı, monilya, badem bakımı, sert çekirdekli meyveler
 gorsel: p8-badem-hastalik
 gorsel_alt: Sert çekirdekli meyve yaprağında çil hastalığının açtığı küçük delikler
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Badem hastalıklarının başında yapraklarda delikler açan çil hastalığı, çiçek ve sürgünleri kurutan monilya, kabuk yaralarından gelen zamk akması ve genç yaprakları kıvıran yaprak kıvırcıklığı gelir. Erken çiçeklenme nedeniyle yağışlı ilkbaharlarda risk artar. Mumya meyvelerin toplanması, hastalıklı dalların kesilmesi ve havadar taç en etkili önlemlerdir.
 @govde
 Badem hastalıkları, kış sonunda bembeyaz ve pembe çiçeklerle ilkbaharı müjdeleyen bu güzel ağacın en büyük sınavıdır. Badem, meyve ağaçları arasında en erken çiçek açanlardan biridir; şubat ve mart aylarında, havalar henüz serin ve yağışlıyken çiçeklenir. Bu erken uyanış, bademi mantar hastalıklarına karşı oldukça açık hâle getirir. Yağışlı bir ilkbaharda çiçekler kuruyabilir, yapraklar delik delik olabilir ve hasat ciddi şekilde düşebilir. İyi haber şu ki bu hastalıkların büyük bölümü, kış aylarında yapılan temizlik ve doğru bahçe düzeniyle önemli ölçüde azaltılabilir. Bu yazıda bademde görülen başlıca hastalıkları ve önlemleri anlatıyoruz.
@@ -51,8 +51,6 @@ Kış, bademde hastalık kaynaklarını azaltmak için en uygun zamandır:
 3. **Dökülen yaprakları temizleyin:** Çil hastalığı ve diğer mantarlar dökülen yapraklarda da kışlayabilir.
 4. **Aletleri temizleyin:** Hastalıklı dalları kestikten sonra makasın ağzını silin.
 5. **Budamayı kuru günlerde yapın:** Yağışlı havada açılan budama yaraları hastalıklara kapı açar.
-
-[ürün:budama-makasi]
 
 Kış budamasının genel kuralları için [kış budaması](/kis-budamasi) yazımıza göz atabilirsiniz.
 
@@ -143,7 +141,7 @@ Organik maddesi azalmış ve sıkışmış tarlalarda hümik madde içeren topra
 
 ## Kanolanın toprağa katkısı ve ekim nöbeti
 
-Kanola, kazık köküyle toprağın derin katmanlarına iner ve sıkışmış tabakaları gevşetir. Hasattan sonra toprakta kalan kökler ve sap artıkları toprağa organik madde kazandırır. Tahıl ağırlıklı ekim sistemlerinde kanola, buğday ve arpanın hastalık ve zararlı döngüsünü kıran mükemmel bir ara üründür; kanoladan sonra ekilen buğdayda genellikle verim artışı görülür. Ekim nöbetinin mantığını [ekim nöbeti](/ekim-nobeti) yazımızda anlattık.
+Kanola, kazık köküyle toprağın derin katmanlarına iner ve sıkışmış tabakaları gevşetir. Hasattan sonra toprakta kalan kökler ve sap artıkları toprağa organik madde kazandırır. Tahıl ağırlıklı ekim sistemlerinde kanola, buğday ve arpanın hastalık ve zararlı döngüsünü kırmaya yardımcı olan iyi bir ara üründür; kanoladan sonra ekilen buğdayda genellikle verim artışı görülür. Ekim nöbetinin mantığını [ekim nöbeti](/ekim-nobeti) yazımızda anlattık.
 
 ## Arılar için kanola
 
@@ -185,7 +183,7 @@ ozet: Kaktüsler susuzluğa dayanıklıdır ama fazla suya hiç dayanamaz. Kakt�
 etiketler: kaktüs çürümesi, kaktüs bakımı, kök çürüklüğü, sukulent çürümesi, kaktüs kurtarma
 gorsel: p8-kaktus-curume
 gorsel_alt: Gövdesinin alt kısmı kararıp çürümeye başlamış saksıda bir kaktüs (çizim)
-urunler: kaktus-ve-sukulent-topragi, kaktus-kozalak-yuvarlak-saksi-015l, tarim-perliti
+urunler: kaktus-ve-sukulent-topragi, serinova-elvan-kaktus-saksi, tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Kaktüs çürümesi, çoğunlukla aşırı sulama, suyu tutan toprak, drenaj deliği olmayan saksı ve kışın soğukta yapılan sulamadan kaynaklanır. Gövde dibinde yumuşama, kararma ve kötü koku tipik belirtilerdir. Çürüme erken fark edilirse çürük kısım kesilip sağlıklı üst kısım kurutularak yeniden köklendirilebilir.
 @govde
 Kaktüs çürümesi, kaktüs sahiplerinin en sık yaşadığı ve en çok üzüldüğü sorundur. Kaktüsler aylarca susuz kalabilecek kadar dayanıklı bitkilerdir; ancak bu dayanıklılık yalnızca kuraklık için geçerlidir. Fazla suya, ıslak toprağa ve özellikle kışın soğukta kalan nemli köklere karşı son derece hassastırlar. Çoğu zaman bir kaktüs, susuzluktan değil, sevgiyle verilen fazla sudan ölür. Bu yazıda kaktüslerde çürümenin nedenlerini, erken belirtilerini, çürümeye başlamış bir kaktüsü nasıl kurtarabileceğinizi ve bu sorunu bir daha yaşamamak için neler yapmanız gerektiğini anlatıyoruz.
@@ -231,9 +229,9 @@ Yeni kökler genellikle birkaç hafta ile birkaç ay arasında oluşur. Değerli
 
 [ürün:kaktus-ve-sukulent-topragi]
 
-Toprağın süzekliğini daha da artırmak isterseniz karışıma perlit ekleyebilirsiniz.
+Toprağın süzekliğini daha da artırmak isterseniz karışıma perlit ya da elenmiş pomza ekleyebilirsiniz.
 
-[ürün:tarim-perliti]
+[ürün:tarim-perliti,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 **Doğru saksı:** Drenaj deliği olan, kök kütlesine uygun boyutta saksılar seçin. Pişmiş toprak saksılar nefes alır ve toprağın daha hızlı kurumasını sağlar.
 
@@ -368,7 +366,7 @@ ozet: Bitkilere müzik dinletmenin ya da onlarla konuşmanın büyümelerini hı
 etiketler: bitkiler müzikten hoşlanır mı, bitki bakımı, bitkiler ve ses, salon bitkileri, bitki efsaneleri
 gorsel: p8-muzik
 gorsel_alt: Bir radyo ve müzik notalarının yanında duran saksı bitkileri (çizim)
-urunler: salon-bitkilerine-ozel-toprak-karisimi, tarm-evergreen-pro-salon-bitkisi-besini-500-ml
+urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Bitkiler müzikten hoşlanır mı sorusunun kısa cevabı şudur: Bitkilerin müzik zevki yoktur, ancak bazı araştırmalar ses titreşimlerinin bitkilerde küçük etkiler yaratabildiğini gösteriyor. Evde müziğin ya da konuşmanın bitkiye etkisi, ışık, su ve toprağın yanında çok küçüktür. Asıl fayda, bitkiye ayrılan zamanın bakımı iyileştirmesidir.
 @govde
 Bitkiler müzikten hoşlanır mı sorusu, bitki severlerin en sevdiği sohbet konularından biridir. Kimi her sabah çiçeklerine klasik müzik dinletir, kimi onlarla konuşarak daha gür büyüdüklerine inanır. Bu inanışlar o kadar yaygındır ki zaman zaman "bitkiler müzik türlerine göre farklı tepki verir" gibi iddialar da dolaşır. Peki bilim bu konuda ne söylüyor? Bitkiler gerçekten müzik duyar mı, sesten etkilenir mi? Bu yazıda bu sorunun cevabını, araştırmaların gerçekte ne gösterdiğini, efsanelerin nereden çıktığını ve bitkilerinize gerçekten iyi gelecek şeyleri anlatıyoruz.
@@ -379,7 +377,7 @@ Bitkilerin kulakları ya da sinir sistemi yoktur; bu yüzden insanlar gibi ses d
 
 ## Bitkiler müzikten hoşlanır mı, araştırmalar ne gösteriyor?
 
-Bitkiler ve ses üzerine yapılan araştırmalar son yıllarda artmıştır. Bazı laboratuvar çalışmalarında belirli frekanslardaki ses titreşimlerinin tohumların çimlenmesini, bazı genlerin etkinliğini ya da bitkinin strese karşı tepkisini değiştirebildiği gözlemlenmiştir. Bazı çalışmalar, bitkilerin köklerinin akan suyun titreşimlerine doğru yönelebildiğini, bazıları ise tozlayıcı arıların kanat sesine benzer titreşimlere maruz kalan çiçeklerin nektarındaki şeker oranının kısa sürede arttığını öne sürmüştür.
+Bitkiler ve ses üzerine yapılan araştırmalar son yıllarda artmıştır. Bazı laboratuvar çalışmalarında belirli frekanslardaki ses titreşimlerinin tohumların çimlenmesini, bazı genlerin etkinliğini ya da bitkinin strese karşı tepkisini değiştirebildiği gözlemlenmiştir. Bazı çalışmalar, bitkilerin köklerinin akan suyun titreşimlerine doğru yönelebildiğini, bazıları ise tozlayıcı arıların kanat sesine benzer titreşimlere maruz kalan çiçeklerin nektarındaki şeker oranının kısa sürede arttığını öne sürmüştür. Bu alandaki çalışmaların kaynaklı bir özeti Vikipedi'deki [bitki biyoakustiği](https://en.wikipedia.org/wiki/Plant_bioacoustics) maddesinde bulunabilir.
 
 Ancak bu bulguların büyük bölümü kontrollü laboratuvar koşullarında, belirli frekanslarda ve yoğunluklarda yapılan deneylere dayanır. Bir oturma odasında hoparlörden çalan müziğin bir salon bitkisinin büyümesi üzerinde ölçülebilir ve tekrarlanabilir bir etkisi olduğunu gösteren güçlü bir kanıt yoktur. Bitkilerin belirli müzik türlerini "sevdiği" ya da "sevmediği" yönündeki iddialar ise bilimsel olarak desteklenmemektedir.
 
@@ -404,7 +402,7 @@ Müzik ve konuşma bitkiler için zararsızdır ve sizin için keyifli olabilir;
 - **Nem ve sıcaklık:** Kışın kalorifer havasından korunan, sıcaklık değişimlerinden uzak bir köşe. Kış bakımı için [kışın salon bitkisi bakımı](/kisin-salon-bitkisi-bakimi) yazımız yol gösterebilir.
 - **Dengeli besleme:** Büyüme döneminde seyreltilmiş bir sıvı besin.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Titreşim ve hareketin bilinen etkileri
 
@@ -600,8 +598,8 @@ Marmara'nın ılıman bir bölgesinde, son donun nisan ortasında görüldüğü
 
 | Sebze | Fide ekimi (evde) | Bahçeye dikim / ekim |
 | --- | --- | --- |
-| Biber, patlıcan | Şubat ortası | Mayıs başı |
-| Domates | Mart başı | Nisan sonu – mayıs başı |
+| Biber, patlıcan | Şubat sonu – mart başı | Mayıs başı |
+| Domates | Mart başı – mart ortası | Nisan sonu – mayıs başı |
 | Kabak, salatalık | Nisan başı (isteğe bağlı) | Mayıs başı |
 | Fasulye | – | Mayıs başı – haziran |
 | Mısır | – | Mayıs |
@@ -656,7 +654,7 @@ ozet: Ayva, kokulu ve iri meyveleriyle bahçelerin vazgeçilmez ağaçlarından 
 etiketler: ayva ağacı gübreleme, ayva bakımı, meyve ağacı gübreleme, demir eksikliği, organik gübre
 gorsel: p8-ayva
 gorsel_alt: Dalında olgunlaşan tüylü, yeşil-sarı bir ayva meyvesi
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-extract-sivi-guano-gubresi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Ayva ağacı gübreleme, kış sonunda organik gübre ve toprak düzenleyicilerle başlar, ilkbaharda ölçülü azotla sürer ve meyve döneminde potasyumla desteklenir. Ayva, kireçli topraklarda demir eksikliğine çok duyarlıdır. Fazla azot, ateş yanıklığı riskini artırır ve meyve kalitesini düşürür. Programı toprak analizi belirlemelidir.
 @govde
 Ayva ağacı gübreleme, kokulu ve iri meyveler veren bu ağacın sağlıklı kalmasında en çok dikkat isteyen işlerden biridir. Ayva, sonbaharda dallarında olgunlaşan altın sarısı, mis kokulu meyveleriyle bahçelerin ve köy evlerinin vazgeçilmez ağaçlarından biridir. Reçeli, tatlısı ve kışın odaya yayılan kokusuyla da sofralarımızda ayrı bir yere sahiptir. Ancak ayva, besin dengesine karşı hassas bir ağaçtır: Kireçli topraklarda demir eksikliğine, fazla azotla beslendiğinde ise ateş yanıklığı hastalığına kolayca yakalanır. Bu yazıda ayva ağacının besin ihtiyacını, gübreleme takvimini ve dikkat edilmesi gereken noktaları anlatıyoruz.
@@ -682,7 +680,7 @@ Ayva ağacının dikimi ve genel bakımı için [ayva yetiştirme](/ayva-yetisti
 
 **Meyve büyüme dönemi:** Potasyum ve kalsiyum ihtiyacı artar. Sıvı organik gübreler bu dönemde hızlı bir destek sağlayabilir.
 
-[ürün:guanokalong-extract-sivi-guano-gubresi]
+[ürün:hasturk-sivi-solucan-gubresi]
 
 **Yaz ortasından sonra:** Azotlu gübreleme yapılmaz. Geç verilen azot, sürgünlerin kışa olgunlaşmadan girmesine ve hastalıklara açık kalmasına yol açar.
 
@@ -835,7 +833,7 @@ ozet: Elma ve armut meyvelerinde zeytin yeşili ya da siyah lekeler, çatlak ve 
 etiketler: karaleke hastalığı, elma hastalıkları, armut hastalıkları, meyve lekesi, kış temizliği
 gorsel: p8-karaleke
 gorsel_alt: Karaleke lekeleri ve çatlaklar bulunan iki elma
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Karaleke hastalığı, elma ve armutta yaprak ve meyvelerde zeytin yeşili ile siyah arası lekeler, meyvelerde çatlama ve şekil bozukluğu oluşturan bir mantar hastalığıdır. Mantar kışı dökülen yapraklarda geçirir ve ilkbahar yağmurlarıyla yeni yapraklara bulaşır. Dökülen yaprakların toplanması, havadar taç ve dayanıklı çeşit en etkili önlemlerdir.
 @govde
 Karaleke hastalığı, elma ve armut yetiştiricilerinin en eski ve en yaygın sorunlarından biridir. Sonbaharda toplanan elmaların kabuğunda zeytin yeşili ya da siyah renkli, kabuklu lekeler, bazen bu lekelerin çevresinde çatlaklar ve şekilsiz meyveler görülür. Bu lekeler meyvenin yenebilirliğini çoğu zaman etkilemese de görünümünü, satış değerini ve saklama ömrünü düşürür. Ağır enfeksiyonlarda yapraklar erken dökülür ve ağaç zayıflar. İyi haber şu ki karaleke hastalığının yaşam döngüsü iyi bilinir ve kış aylarında yapılan basit bir temizlik hastalığın kaynağını önemli ölçüde azaltır. Bu yazıda hastalığın belirtilerini, yaşam döngüsünü ve önlemleri anlatıyoruz.
@@ -863,8 +861,6 @@ Bu döngüden çıkan en önemli sonuç şudur: Kışın bahçede kalan her hast
 **Yaprakların ayrışmasını hızlandırın:** Toplanamayan yaprakların çim biçme makinesiyle parçalanması, ayrışmayı hızlandırır ve sporların olgunlaşmasını azaltır.
 
 **Kış budaması:** Tacı seyreltmek, ilkbaharda yağmurdan sonra yaprakların daha hızlı kurumasını sağlar. Hastalıklı ve kabuklu lekeli sürgünleri de budama sırasında çıkarın.
-
-[ürün:budama-makasi]
 
 Elma ağacının budamasını [elma ağacı budama](/elma-agaci-budama) yazımızda adım adım anlattık.
 

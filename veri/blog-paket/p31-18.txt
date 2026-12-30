@@ -9,7 +9,7 @@ seo_baslik: Süs Adaçayı (Salvia): Dikim, Bakım ve Budama
 seo_aciklama: Süs adaçayı güneşli bahçede kuraklığa dayanır, uzun süre mor çiçek açar ve arıları çeker. Dikim aralığı, toprak, sulama ve ikinci çiçeklenme için budama.
 ozet: Süs adaçayı, mutfak adaçayından farklı olarak çiçeği için yetiştirilen Salvia türlerinin ortak adıdır. Güneş, süzek toprak, aralıklı sulama ve ilk çiçekten sonra yapılan budamayla yaz boyunca mor, mavi ya da kırmızı çiçek verir; arıları ve kelebekleri bahçeye çeker.
 etiketler: süs adaçayı, salvia, salvia nemorosa, çok yıllık çiçek, arı dostu bitki, kuraklığa dayanıklı, ananas adaçayı
-gorsel: bekliyor
+gorsel: p31-sus-adacayi
 gorsel_alt: Güneşli bir bahçe kenarında mor çiçek başaklı süs adaçayı sıraları ve üzerinde bir arı
 urunler: ananas-adacayi-fidesi-6-adet, hg-cicek-topragi
 kisaca: Süs adaçayı (Salvia) tam güneşte, süzek ve orta verimli toprakta yetişir; yerleştikten sonra kuraklığa dayanır ve yaz boyunca arı ile kelebek çeker. İlk çiçek başakları solunca kesmek ikinci çiçeklenmeyi getirir; ağır budama ilkbaharda yeni sürgün başlarken yapılır.
@@ -100,7 +100,7 @@ seo_baslik: Narenciye Hasat Zamanı: Brix ve Olgunluk Ölçütleri
 seo_aciklama: Narenciye hasat zamanı rengin ötesinde Brix, asit ve suyluluğa bakılarak belirlenir. Meyve ağaçta olgunlaşır, kesince tatlanmaz; ölçütler ve testler.
 ozet: Narenciye hasat zamanı yalnızca kabuk rengiyle belirlenmez. Meyvenin şeker (Brix) ve asit dengesi, suyluluğu ve tadı olgunluğu gösterir. Narenciye kesildikten sonra olgunlaşmadığı için bu testleri ağaçta yapmak gerekir; hobi bahçesi için pratik yöntemleri anlattık.
 etiketler: narenciye hasat zamanı, brix, portakal hasadı, mandalina hasadı, olgunluk ölçütü, refraktometre, limon hasadı
-gorsel: bekliyor
+gorsel: p31-narenciye-hasat-zamani
 gorsel_alt: Ağaçta olgunlaşmış mandalinalar ve yanında kesilmiş dilimle tadım örneği
 urunler: hg-narenciye-topragi
 kisaca: Narenciye hasat zamanı için kabuk rengi tek başına yetmez; meyvenin şeker (Brix), asit ve su oranına bakılır. Narenciye ağaçtan koparıldıktan sonra olgunlaşmaz, bu yüzden tadım ve ölçüm ağaçtaki meyvede yapılır. Brix değerinin asit değerine oranı yüksek olgunluğu işaret eder.
@@ -191,7 +191,7 @@ seo_baslik: Mısırda Koçan Kurdu: Belirti, Tuzak ve Önlemler
 seo_aciklama: Mısırda koçan kurdu koçan ucundan girer ve tanelerde beslenir. İpek püskül dönemi, feromon tuzağıyla takip, erken ekim ve sıkı kabuklu çeşit gibi önlemler.
 ozet: Mısırda koçan kurdu, ipek püskül döneminde yumurta bırakan bir güvenin larvasıdır ve koçan ucunda taneleri yer. Belirtileri, feromon tuzağıyla takip, erken ekim, sıkı kabuklu çeşit seçimi ve ruhsatlı ürün için doğru adres konusunda üniversite yayımlarına dayanan bir rehber.
 etiketler: mısırda koçan kurdu, helicoverpa, tatlı mısır, feromon tuzağı, ipek püskül, mısır zararlıları, erken ekim
-gorsel: bekliyor
+gorsel: p31-misirda-kocan-kurdu
 gorsel_alt: Koçan ucundaki kabuğu açılmış mısırda tanelerde beslenen yeşil larva
 urunler: arzuman-tatli-misir-tohumu-25-gr
 kisaca: Mısırda koçan kurdu koçan ucundaki taneleri yiyen larvadır; yumurtalar taze ipek püsküllere bırakılır. Püsküller yeşilken feromon tuzağıyla güve uçuşunu izlemek, erken ekim ve sıkı kabuklu çeşit seçmek en temel önlemlerdir. Larva kendi türünü yediği için koçanda genellikle tek larva bulunur.
@@ -234,13 +234,13 @@ Mısırın ekimi, ekim aralığı ve bakımı için [mısır yetiştirme](/misir
 
 Çalışma takvimini püskül dönemine göre kurun. Zamanlama genel çerçevesi şöyledir.
 
-::: takvim
-Ekimden önce | Çeşit ve ekim tarihini seçin; mümkünse hasadı yoğun güve döneminden önceye alın | 3
-Püskül çıkmadan | Feromon tuzağını kurun ve çalıştırın | 4
-Yeşil püskül döneminde | Tuzağı haftada birkaç kez kontrol edin; koçanları sık gözleyin | 5
-Püskül kahverengileşince | Yumurta bırakma riski azalır; kontrolü gevşetebilirsiniz | 3
-Hasatta | Koçanı açıp larvayı arayın, hasarlı ucu kesin | 4
-:::
+| Dönem | Yapılacak iş |
+|---|---|
+| Ekimden önce | Çeşit ve ekim tarihini seçin; mümkünse hasadı yoğun güve döneminden önceye alın |
+| Püskül çıkmadan | Feromon tuzağını kurun ve çalıştırın |
+| Yeşil püskül döneminde | Tuzağı haftada birkaç kez kontrol edin; koçanları sık gözleyin |
+| Püskül kahverengileşince | Yumurta bırakma riski azalır; kontrolü gevşetebilirsiniz |
+| Hasatta | Koçanı açıp larvayı arayın, hasarlı ucu kesin |
 
 Kimyasal mücadele gerekirse, Delaware yayımı ürünlerin püskül çıkışından itibaren, püskül üzerine yönelik ve aralıklı uygulanmasını anlatır; Nebraska ve Wisconsin yayımları da püsküller kahverengileşene kadar üç dört günde bir tekrar öneriyor. Bu aralıklar ABD'de kayıtlı ürünler ve koşullar için yazılmıştır. Türkiye'de hangi ürünün, hangi doz ve bekleme süresiyle ruhsatlı olduğu değişkendir; bu yüzden ürün adı ve dozu için yerel il ya da ilçe tarım müdürlüğüne ya da ziraat mühendisine danışın. Ev bahçesinde, tutar zararın az olduğu küçük alanlarda yukarıdaki fiziksel ve kültürel önlemler çoğunlukla yeterlidir. İlaçlamanın zamanlama, rüzgâr ve güvenlik ilkeleri için ilgili yazılarımızı da inceleyebilirsiniz; ilaçlama ekipmanı bakımı [ilaçlama pompası temizliği ve bakımı](/ilaclama-pompasi-temizligi-ve-bakimi) yazısında anlatılıyor.
 

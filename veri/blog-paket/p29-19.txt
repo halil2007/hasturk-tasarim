@@ -9,7 +9,7 @@ seo_baslik: Yer Örtücü Çiçekler: Sedum, Vinka ve Mine Çiçeği
 seo_aciklama: Yer örtücü çiçekler hangi bahçeye uyar? Sedum, vinka ve mine çiçeğinin ışık, toprak ve su isteği, dikim aralığı, yayılma riski ve kuruluş adımları.
 ozet: Yer örtücü çiçekler, çim yerine ya da çit dibinde toprağı kaplayan, çiçek açan alçak bitkilerdir. Sedum güneşli ve kurak, vinka gölgeli, mine çiçeği nemli yarı gölge yerlere uyar. Seçimi, dikim aralığını, yayılma riskini ve kuruluş adımlarını uzantı kaynaklarıyla anlattık.
 etiketler: yer örtücü çiçekler, sedum, vinka, mine çiçeği, çim alternatifi, bahçe tasarımı
-gorsel: bekliyor
+gorsel: p29-yer-ortucu
 gorsel_alt: Taş kenarlı bir tarhı yeşil yapraklı ve sarı çiçekli alçak sedum örtüsünün kaplaması
 urunler: fare-kulagi-tohumu-500-gr
 kisaca: Yer örtücü çiçekler yeri ışığa göre seçilir: Sedum tam güneşte ve çok süzek toprakta, vinka gölgede ve yarı gölgede, mine çiçeği (mazus) nemli yarı gölgede iyi gelişir. Dikim aralığı çoğunlukla 15-45 cm'dir; sık dikim daha hızlı kapatır. Vinka bazı bölgelerde istilacıdır; yerel listeye bakın.
@@ -92,7 +92,7 @@ seo_baslik: Rhaphidophora Bakımı: Mini Monstera'nın Isık ve Suyu
 seo_aciklama: Rhaphidophora bakımı nasıl yapılır? Mini monstera denen tırmanıcı ev bitkisinin ışık, sulama, nem, destek çubuğu, toprak ve yaprak sorunları.
 ozet: Rhaphidophora bakımı, parlak dolaylı ışık, üst toprak kuruyunca sulama ve tırmanabileceği bir destek üzerine kuruludur. Mini monstera diye aranan bu tür, gerçek monsteradan farkını, ışık ve nem isteğini, desteği, toprağı ve yaprak sorunlarını anlatır.
 etiketler: rhaphidophora, mini monstera, tırmanıcı ev bitkisi, destek çubuğu, salon bitkisi, yaprak bakımı
-gorsel: bekliyor
+gorsel: p29-rhaphidophora-bakimi
 gorsel_alt: Yosunlu destek çubuğuna tırmanan yarık yapraklı rhaphidophora, bir pencerenin yanında
 urunler: salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Rhaphidophora bakımında parlak dolaylı ışık, üst toprak kuruyunca sulama, 18-27 °C arası sıcaklık, cereyandan uzak yer ve bir destek çubuğu gerekir. Bitki mini monstera olarak bilinir ama Monstera cinsinden değildir. Az ışıkta bodur ve cılız uzar; fazla suda kök çürür.
@@ -168,7 +168,7 @@ seo_baslik: Ev Bitkisinde Yaprak Kıvrılması: Nedenler ve Ayrım
 seo_aciklama: Ev bitkisinde yaprak kıvrılması neden olur? Susuzluk, kuru hava, sıcak ve soğuk hava akımı, kök sorunu ve zararlıları tanıma, ayırt etme ve düzeltme adımları.
 ozet: Ev bitkisinde yaprak kıvrılması, bitkinin su kaybını azaltmak için yaprağını bükmesidir; ama nedeni susuzluktan kuru havaya, hava akımından zararlıya kadar değişir. Belirtiye göre ayrım tablosunu, kontrol sırasını ve düzeltme adımlarını anlattık.
 etiketler: ev bitkisinde yaprak kıvrılması, yaprak kıvrılması, kuru hava, hava akımı, emici zararlı, sulama
-gorsel: bekliyor
+gorsel: p29-ev-bitkisinde
 gorsel_alt: İçe doğru kıvrılmış yapraklı bir salon bitkisi, yanında bir parmak toprakta nemi ölçüyor
 urunler: salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Ev bitkisinde yaprak kıvrılması çoğunlukla su kaybını azaltma tepkisidir: Önce toprağı kontrol edin (kuru mu, aşırı ıslak mı), sonra havanın kuru olup olmadığına, hava akımına, ısıya ve yaprak altındaki zararlılara bakın. Kıvrılmış yaprak eski hâline dönmez; hedef yeni yaprakların sağlıklı çıkmasıdır.
@@ -248,7 +248,7 @@ seo_baslik: Cereyan ve Ev Bitkisi: Yaprak Dökümü ve Kıvrılma
 seo_aciklama: Cereyan ve ev bitkisi ilişkisi: Pencere, kapı, klima ve kalorifer akımının yaprak dökümüne ve kıvrılmaya etkisi, hassas türler ve korunma yolları.
 ozet: Cereyan ve ev bitkisi uyumsuzdur: Pencere ve kapıdan gelen soğuk akım ile kalorifer ve klima çıkışındaki sıcak ya da kuru akım yaprakları sarartır, döker ve kıvırır. Hangi türlerin hassas olduğunu, evde cereyan hatlarını bulmayı ve bitkiyi korumanın yollarını anlattık.
 etiketler: cereyan ve ev bitkisi, hava akımı, yaprak dökümü, soğuk pencere, klima, kalorifer
-gorsel: bekliyor
+gorsel: p29-cereyan-ev
 gorsel_alt: Pencere pervazında perdenin arkasında duran saksı bitkisi ve açık pencereden giren soğuk hava oku
 urunler: salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Cereyan ve ev bitkisi birlikte kötü gider: Kapı, pencere ve hava kanallarından gelen ani soğuk ya da sıcak akım yaprakların sararıp dökülmesine ve kıvrılmasına yol açar. Tropik türler en hassastır. Bitkiyi pencere aralığından, kalorifer ve klima çıkışından uzaklaştırın; geceleri perde ile cam arasında kalan soğuk hava da risktir.

@@ -9,9 +9,9 @@ seo_baslik: Kaşpot Nedir? İç Saksı ve Dış Saksı Nasıl Kullanılır?
 seo_aciklama: Kaşpot nedir, deliksiz süs saksısında bitki nasıl yaşar? İç saksı ölçüsü, boşluk bırakma, sulama sonrası suyu boşaltma ve yaygın hatalar; adım adım rehber.
 ozet: Kaşpot, bitkinin plastik saksısını içine sokup gizlediğiniz deliksiz dış saksıdır. Doğru kullanılırsa evi güzelleştirir, yanlış kullanılırsa kökleri suda bırakır. İç saksının ölçüsünü, boşluk ve altlık düzenini, sulama sonrası suyu boşaltmayı ve deliksiz saksıya doğrudan dikmenin sakıncasını anlattık.
 etiketler: kaşpot, iç saksı, dış saksı, drenaj, ev bitkisi, deliksiz saksı, sulama
-gorsel: bekliyor
+gorsel: p36-kaspot-nedir
 gorsel_alt: Beyaz seramik bir kaşpotun içine yerleştirilmiş, yanında su damlası biriken küçük bir tabak bulunan yeşil yapraklı ev bitkisi
-urunler: salon-bitkilerine-ozel-toprak-karisimi
+urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-premium-elenmis-beyaz-pomza-4-8-mm, serinova-luna-saksi
 kisaca: Kaşpot, bitkinin delikli plastik saksısını içine yerleştirdiğiniz, deliksiz bir süs saksısıdır. Kuralı basit: bitki kaşpota değil iç saksıya dikilir, kaşpotun dibinde su birikmemelidir. Sulamadan sonra on beş dakika bekleyip dış saksıdaki suyu boşaltın ve iç saksının tabanının suyla temas etmemesine dikkat edin.
 @govde
 Çiçekçiden güzel bir seramik saksıda alıp getirdiğiniz kalanşo üç hafta sonra yaprak dökmeye başlıyor. Sular tam kıvamında, ışık yeterli, ama saksının altı bir türlü kurumuyor. Parmağınızı toprağa batırdığınızda ıslak. Büyük olasılıkla bitki, deliksiz bir saksının içinde, dipte biriken suyun üstünde duruyor. Kaşpot bu sorunu çözmek için vardır, ama doğru kullanılırsa; yanlış kullanılırsa sorunun kaynağı olur.
@@ -54,7 +54,9 @@ Bu sırayı her sulamada yapmak ilk başta zahmetli görünür. İki üç deneme
 
 En çok konuşulan şey, dibe çakıl dökmektir. Illinois Üniversitesi'nin kap seçimi yayımı, tek bir saksının dibine çakıl koymanın doygunluğu önlemediğini, ama bir dış saksının içindeki çakıl tabakasının bir miktar fazla suyu tutabileceğini ve köklerin suda kalmasını önleyebileceğini belirtiyor ([Illinois Extension, kap bitkilerinde drenaj](https://web.extension.illinois.edu/containergardening/choosing_drainage.cfm)). Yani çakıl, bitkinin toprağına değil, dış kabın dibine konur. Daha ayrıntılı tartışma için [saksıda drenaj tabakası](/saksida-drenaj-tabakasi) yazısı var.
 
-Dikkat: Çakıl tabakası suyu uzaklaştırmaz, yalnızca kökten uzak tutar. Tabakanın yüksekliği iç saksının dibinden aşağıda kalmalı, çakılın üstünde su görürseniz mutlaka boşaltılmalı. Çakıl zamanla kirlenir ve yosunlanır; ayda bir yıkayın.
+Dikkat: Çakıl tabakası suyu uzaklaştırmaz, yalnızca kökten uzak tutar. Tabakanın yüksekliği iç saksının dibinden aşağıda kalmalı, çakılın üstünde su görürseniz mutlaka boşaltılmalı. Çakıl zamanla kirlenir ve yosunlanır; ayda bir yıkayın. Çakıl yerine iri taneli pomza da kullanılabilir: HG Premium Elenmiş Beyaz Pomza 4-8 mm, ürün açıklamasına göre çürümeyen, besin içermeyen gözenekli bir volkanik taştır ve saksı dibine drenaj katmanı sermek için 5 ve 10 litrelik paketlerde gelir.
+
+[ürün:hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 ## Deliksiz saksıya doğrudan dikmek
 

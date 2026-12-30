@@ -11,7 +11,7 @@ ozet: Serin ve nemli aylar, çim alanlarında mantar hastalıklarının en sık 
 etiketler: çim hastalıkları, kar küfü, çim pası, kahverengi yama, çim bakımı
 gorsel: p3-cim-hastalik
 gorsel_alt: Çim alanında halka şeklinde oluşmuş hastalık lekesi
-urunler: dogatech-sonbahar-cim-gubresi-14-14-17, cim-kapama-topragi-leonarditli-formul, dsv-lippa-tamu-5-mix-cim-tohumu
+urunler: hasturk-kati-solucan-gubresi, cim-kapama-topragi-leonarditli-formul, dsv-lippa-tamu-5-mix-cim-tohumu
 kisaca: Çim hastalıkları çoğunlukla mantar kaynaklıdır ve nemli, serin havada, sıkışmış ve aşırı azotlu alanlarda çıkar. Sonbahar ve kışta en sık kar küfü, pas, dolar lekesi ve kahverengi yama görülür. Önlemenin yolu havalandırma, keçe temizliği, akşam sulamasından kaçınma, dengeli gübreleme ve yaprakları alanda bırakmamaktır.
 @govde
 Çim hastalıkları çoğu zaman bir sabah fark edilir: Dün yemyeşil görünen alanda, tabak büyüklüğünde soluk bir leke ya da turuncu bir toz belirmiştir. İlk tepki genellikle panik ve "hemen bir şey atmak" olur. Oysa çim hastalıklarının büyük çoğunluğu mantar kaynaklıdır ve mantarlar yalnızca uygun koşulları bulduklarında çoğalır. Bu koşulları ortadan kaldırdığınızda çim kendini çoğu zaman toparlar. Bu yazıda sonbahar ve kış aylarında en sık karşılaşılan çim hastalıklarını belirtileriyle tanıtıyor, hangisinin neden ortaya çıktığını ve alanı nasıl koruyacağınızı anlatıyoruz.
@@ -71,7 +71,7 @@ Hastalıkla mücadelede en etkili yöntemler, ilaç değil bakım alışkanlıkl
 6. **Kışa doğru yükseklikte girin:** Son biçimde çimi 4–5 cm'de bırakın; çok uzun çim kar küfüne, çok kısa çim strese açıktır.
 7. **Gölgeyi azaltın:** Ağaçların alt dallarını budamak hava dolaşımını ve ışığı artırır.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 Sonbahar gübrelemesinin zamanı ve miktarı için [sonbahar çim gübresi](/sonbahar-cim-gubresi) yazımıza göz atabilirsiniz.
 
@@ -83,7 +83,7 @@ Sonbahar gübrelemesinin zamanı ve miktarı için [sonbahar çim gübresi](/son
 - **Azotu kesin:** Hastalık aktifken azotlu gübre vermeyin.
 - **Bekleyin:** Hava kuruyup ısındığında birçok leke kendiliğinden kapanır.
 
-Yoğun ve yayılan durumlarda ruhsatlı bir fungisit gerekebilir. Bu durumda ürün etiketindeki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır; yanlış zamanda ve yanlış ürünle yapılan uygulama hem para hem emek kaybıdır.
+Yoğun ve yayılan durumlarda ruhsatlı bir fungisit gerekebilir. Bu durumda ürün etiketindeki talimata uyulmalı, uygulama kararı için bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışılmalıdır; yanlış zamanda ve yanlış ürünle yapılan uygulama hem para hem emek kaybıdır.
 
 ## İlkbaharda onarım
 
@@ -127,10 +127,10 @@ ozet: Elmada hastalıkların çoğu kışı dökülen yapraklarda, mumyalaşmı�
 etiketler: elma ağacı hastalıkları, karaleke, külleme, ateş yanıklığı, meyve ağacı bakımı
 gorsel: p3-elma-hastalik
 gorsel_alt: Kabuğunda karaleke lekeleri görülen elma
-urunler: budama-makasi, uzman-16-lt-manuel-ilaclama-pompasi-k-103, hasturk-kati-solucan-gubresi
+urunler: uzman-16-lt-manuel-ilaclama-pompasi-k-103, hasturk-kati-solucan-gubresi
 kisaca: Elma ağacı hastalıkları içinde en yaygın olanlar yaprak ve meyvede zeytin yeşili lekeler yapan karaleke, sürgünleri beyaz tozla kaplayan külleme, dalları yanmış gibi gösteren ateş yanıklığı ve meyveyi çürüten monilyadır. Önlemenin temeli sonbaharda dökülen yaprakları ve mumya meyveleri toplamak, hastalıklı dalları kışın budamak ve tacı havadar tutmaktır.
 @govde
-Elma ağacı hastalıkları, bahçesinde birkaç elma ağacı olan herkesin bir noktada karşılaştığı bir konudur. Yazın lekeli yapraklar, çatlamış meyveler ya da birden kuruyan sürgünler görülür ve çoğu zaman o yıl için yapılabilecek pek bir şey kalmamıştır. İyi haber şu ki elmadaki hastalıkların büyük kısmı kışı ağacın kendisinde ve çevresinde geçirir. Yani kasım ayında yapacağınız birkaç iş, gelecek yazın hasadını doğrudan etkiler. Bu yazıda elmada en sık görülen hastalıkları tanıtıyor ve sonbahardan başlayan bir önleme takvimi sunuyoruz. İlaç dozu vermiyoruz; ruhsatlı ürün gerektiğinde etiket talimatına uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Elma ağacı hastalıkları, bahçesinde birkaç elma ağacı olan herkesin bir noktada karşılaştığı bir konudur. Yazın lekeli yapraklar, çatlamış meyveler ya da birden kuruyan sürgünler görülür ve çoğu zaman o yıl için yapılabilecek pek bir şey kalmamıştır. İyi haber şu ki elmadaki hastalıkların büyük kısmı kışı ağacın kendisinde ve çevresinde geçirir. Yani kasım ayında yapacağınız birkaç iş, gelecek yazın hasadını doğrudan etkiler. Bu yazıda elmada en sık görülen hastalıkları tanıtıyor ve sonbahardan başlayan bir önleme takvimi sunuyoruz. Bu yazıda ilaç dozu yer almıyor; ruhsatlı ürün gerektiğinde il/ilçe tarım müdürlüğüne ya da bir ziraat mühendisine danışın, etiketteki talimata ve bekleme süresine uyun.
 
 ## Karaleke (Venturia inaequalis)
 
@@ -156,7 +156,7 @@ Bakteriyel ve çok hızlı yayılan bir hastalıktır; elma, armut ve ayvada gö
 
 **Belirtiler:** Çiçek ve sürgünler aniden kahverengi-siyaha döner, sanki ateşle yanmış gibi görünür. Sürgün uçları çoban değneği gibi kıvrılır. Nemli havada dallardan sarımsı bir akıntı sızabilir.
 
-**Önlem:** Hastalıklı dalları, görünen sınırın 30–40 cm altından kesin ve yakın ya da bahçeden uzaklaştırın. Her kesimden sonra makası alkol ya da sulandırılmış çamaşır suyuyla temizleyin. Aşırı azotlu gübreleme hastalığı kolaylaştırır. Ateş yanıklığı şüphesinde il ya da ilçe tarım müdürlüğüne bilgi vermek doğru olur.
+**Önlem:** Hastalıklı dalları, görünen sınırın en az 20–30 cm altından kesin ve yakın ya da bahçeden uzaklaştırın. Her kesimden sonra makası alkol ya da sulandırılmış çamaşır suyuyla temizleyin. Aşırı azotlu gübreleme hastalığı kolaylaştırır. Ateş yanıklığı şüphesinde il ya da ilçe tarım müdürlüğüne bilgi vermek doğru olur.
 
 ## Monilya (meyve çürüklüğü)
 
@@ -194,8 +194,6 @@ Doğru budama, ilaçtan bile önce gelir. Havadar bir taç, yağmurdan sonra yap
 - Kesimleri temiz ve keskin bir makasla, dala yakın ama dal yakasını zedelemeden yapın.
 - Hastalıklı dalları kompost yığınına atmayın.
 
-[ürün:budama-makasi]
-
 ## Kış ilaçlaması hakkında
 
 Kış ilaçlaması, tomurcuklar uyanmadan önce kabuk ve tomurcuklarda kışlayan zararlı ve hastalık etkenlerini azaltmak için yapılır. Ürün seçimi, zamanı ve dozu bölgeye ve bahçenin geçmişine göre değişir. Ruhsatlı bir ürünü etiket talimatına uygun kullanın; ağacın tamamını, kabuk çatlaklarına kadar ıslatacak şekilde ve rüzgârsız bir günde uygulayın. Bu iş için doğru bir pompa seçimi uygulamanın kalitesini belirler.
@@ -221,7 +219,7 @@ S: Elmada karaleke nasıl önlenir?
 C: Sonbaharda dökülen yaprakları toplamak, tacı budayarak havadar tutmak ve dayanıklı çeşit seçmek en etkili önlemlerdir; gerektiğinde ruhsatlı ürün etiket talimatına göre kullanılır.
 
 S: Elma ağacında dallar neden yanmış gibi kurur?
-C: Çiçek ve sürgünlerin aniden kararıp çoban değneği gibi kıvrılması ateş yanıklığı belirtisidir. Hastalıklı dallar sağlam dokunun 30–40 cm altından kesilip uzaklaştırılmalıdır.
+C: Çiçek ve sürgünlerin aniden kararıp çoban değneği gibi kıvrılması ateş yanıklığı belirtisidir. Hastalıklı dallar görünen sınırın en az 20–30 cm altından kesilip uzaklaştırılmalıdır.
 
 S: Dalda kalan çürük elmalar toplanmalı mı?
 C: Mutlaka toplanmalıdır. Mumyalaşan meyveler monilya hastalığının kışlama yeridir ve ertesi yıl yeni bulaşmalara kaynak olur.

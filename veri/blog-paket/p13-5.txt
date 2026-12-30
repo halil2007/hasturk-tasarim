@@ -11,7 +11,7 @@ ozet: Yoğun bir kar yağışından sonra bahçede kırık dallar görmek üzüc
 etiketler: kar, kış bakımı, dal kırılması, ağaç bakımı, çit bitkileri
 gorsel: p13-kar-dal
 gorsel_alt: Yoğun kar altında aşağı doğru eğilmiş ağaç dalları
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Kar yükü, özellikle ıslak ve ağır kar yağdığında dalları aşağı büker ve kırabilir. En çok risk altında olanlar her dem yeşil ağaçlar, çok gövdeli çalılar ve genç fidanlardır. Karı dallar aşağıdan yukarı hafifçe silkeleyerek almak, dik çalıları önceden bağlamak ve kırılan dalları temiz bir kesimle düzeltmek zararı en aza indirir.
 @govde
 Kar yükü, kış aylarında bahçelerde en sık görülen fiziksel zararlardan biridir. Kar, bahçeye güzel bir görünüm verir ve toprağı soğuğa karşı yalıtır; ancak dalların üzerinde biriken kar, birkaç saat içinde yüzlerce kilogramlık bir ağırlığa ulaşabilir. Özellikle ıslak ve yapışkan kar, dalları aşağı büker, ağacın tacını yarabilir ve kalın dalları bile kırabilir. Bir gecede şekli bozulan bir çit, ortasından açılan bir servi ya da kırılan bir meyve dalı, yılların emeğinin zarar görmesi demektir. Bu yazıda karın bitkilere nasıl zarar verdiğini, hangi bitkilerin risk altında olduğunu ve kar yükünün zararını azaltmak için yapabileceklerinizi anlatıyoruz.
@@ -44,8 +44,6 @@ Karın bitkilere genel etkileri için [karın bitkilere etkisi](/karin-bitkilere
 ### Budama ve dal yapısı
 
 Sağlam bir dal yapısı, karın en iyi önlemidir. Meyve ağaçlarında ve süs ağaçlarında, dar açıyla çıkan, birbirine sürtünen ve aşırı uzamış dalları uygun zamanda budamak, ağacın kar yükünü daha iyi taşımasını sağlar. Ölü, çürük ve çatlak dallar ise kar yağmadan önce alınmalıdır. Kış budamasının genel ilkeleri için [kış budaması](/kis-budamasi) yazımıza bakabilirsiniz.
-
-[ürün:budama-makasi]
 
 ### Dik çalıları bağlamak
 
@@ -143,7 +141,7 @@ ozet: Bir ağacın gövdesi, kökleri ile yaprakları arasındaki hayati yoldur.
 etiketler: ağaç bakımı, gövde koruma, don çatlağı, fidan bakımı, meyve ağaçları
 gorsel: p13-govde-koruma
 gorsel_alt: Ormanlık alanda genç bir fidanın çevresine yerleştirilmiş eski bir ağaç koruyucusu
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Ağaç gövdesi koruma, özellikle genç ağaçlarda kışın don çatlağına ve güneş yanığına, kemirgen ve tavşanların kabuğu kemirmesine, çim biçme ve ot alma aletlerinin açtığı yaralara karşı önlem almayı kapsar. Gövde koruyucu kılıflar, açık renkli badana, dibe bırakılan otsuz bir halka ve doğru budama kesimleri gövdeyi sağlıklı tutar.
 @govde
 Ağaç gövdesi koruma, bahçe bakımında çoğu zaman gözden kaçan ama ağacın uzun ömrü için çok önemli bir konudur. Bir ağacın gövdesinde, kabuğun hemen altında, suyu ve besinleri köklerden yapraklara, yapraklarda üretilen şekerleri de köklere taşıyan ince ve canlı bir doku bulunur. Bu doku zarar gördüğünde ağacın beslenmesi aksar. Kabuğun gövdenin çevresinde bir halka halinde tamamen soyulması ise ağacın ölümüne bile yol açabilir. Genç ağaçların kabuğu ince ve hassastır; bu yüzden ilk yıllarda gövdeyi korumak özellikle önemlidir. Bu yazıda ağaç gövdesine zarar veren başlıca etkenleri ve gövdeyi korumanın pratik yollarını anlatıyoruz.
@@ -215,8 +213,6 @@ Yanlış budama da gövdede kalıcı yaralara yol açar:
 - Kalın dalları keserken kabuğun yırtılmasını önlemek için önce dalın altından kısa bir kesik açın.
 - Keskin ve temiz aletler kullanın; ezilmiş ve parçalı kesimler daha geç kapanır.
 
-[ürün:budama-makasi]
-
 ## Gövdede yara oluştuysa ne yapmalı?
 
 1. **Yırtık kabuğu temizleyin.** Yaranın kenarındaki gevşek ve parçalanmış kabuğu keskin bir bıçakla düzeltin; sağlam kabuğu kesmeyin.
@@ -257,7 +253,7 @@ ozet: Kışın çam ağaçlarının dallarında beyaz, pamuksu keseler görüyor
 etiketler: çam kese böceği, çam zararlıları, iğne yapraklılar, ağaç bakımı, bahçe güvenliği
 gorsel: p13-kese-bocegi
 gorsel_alt: Çam iğnelerinin arasında ipeksi bir çam kese böceği yuvası
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Çam kese böceği, tırtılları çam ve sedir iğnelerini yiyen bir güvedir. Tırtıllar kışı dalların ucunda ördükleri beyaz, ipeksi keselerde geçirir. Bu tırtılların kılları insanlarda ve evcil hayvanlarda ciddi kaşıntı ve alerjik tepkilere yol açabilir. Keseler çıplak elle tutulmamalı, uygun korunmayla kışın uzaklaştırılmalıdır.
 @govde
 Çam kese böceği, ülkemizde çam ormanlarının, park ve bahçelerdeki çam ağaçlarının en bilinen zararlılarından biridir. Kışın çam dallarının uçlarında görülen, beyaz, ipeksi ve pamuk yumağına benzeyen keseler, bu zararlının tırtıllarının yuvalarıdır. Bu tırtıllar çam iğnelerini yiyerek ağacı zayıflatır. Ancak bu zararlıyı asıl dikkat edilmesi gereken bir zararlı yapan şey, tırtılların vücudunu kaplayan kaşındırıcı kıllardır. Bu kıllar insanlarda, özellikle çocuklarda ve evcil hayvanlarda ciddi sağlık sorunlarına yol açabilir. Bu yazıda çam kese böceğinin yaşam döngüsünü, belirtilerini ve bahçenizde alınabilecek güvenli önlemleri anlatıyoruz.
@@ -315,8 +311,6 @@ Kış aylarında, tırtıllar kesenin içindeyken keselerin dal ucuyla birlikte 
 - Toplanan keselerin yerel kurallara uygun şekilde güvenle imha edilmesi için belediyenizin ya da orman işletmesinin önerilerini öğrenin.
 - Yüksek dallardaki keseler ve büyük ağaçlar için kendinizi riske atmayın; belediyenizin park bahçeler birimine ya da ilgili orman işletmesine başvurun.
 
-[ürün:budama-makasi]
-
 ### İlkbaharda yürüyen tırtıllar
 
 Kış sonu ve ilkbaharda sıra halinde yürüyen tırtıllara dokunmayın ve onları ezmeye çalışmayın; ezilen tırtılların kılları da kaşındırıcıdır. Bahçede yoğun tırtıl hareketi varsa, çocukları ve evcil hayvanları o alandan uzak tutun.
@@ -331,7 +325,7 @@ Baştankara gibi bazı kuş türleri, keselerdeki tırtıllarla beslenir. Bahçe
 
 ### İlaçlı mücadele
 
-Ormanlık alanlarda ve geniş çam alanlarında çam kese böceğiyle mücadele, ilgili kurumlar tarafından planlanır ve uygun dönemde biyolojik ya da kimyasal yöntemlerle yapılır. Bahçenizdeki ağaçlar için ilaçlı mücadele düşünüyorsanız, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın. Bilinçsiz ilaç kullanımı, kuşlara ve faydalı böceklere zarar verir.
+Ormanlık alanlarda ve geniş çam alanlarında çam kese böceğiyle mücadele, ilgili kurumlar tarafından planlanır ve uygun dönemde biyolojik ya da kimyasal yöntemlerle yapılır. Bahçenizdeki ağaçlar için ilaçlı mücadele düşünüyorsanız, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın. Bilinçsiz ilaç kullanımı, kuşlara ve faydalı böceklere zarar verir.
 
 ## Ağacı güçlü tutmak
 
@@ -488,7 +482,7 @@ ozet: Lahana, karnabahar ve brokoli gibi lahanagillerin başarısı, sağlıklı
 etiketler: lahana, fide yetiştirme, lahanagiller, tohum ekimi, sebze bahçesi
 gorsel: p13-lahana-fide
 gorsel_alt: Toprakta sıra halinde yetişen genç lahana fideleri
-urunler: beyaz-lahana-fidesi-6-adet, kirmizi-lahana-fidesi-6-adet, jersey-lahana-fidesi-6-adet, 45-goz-yuvarlak-fide-viyolu, hg-premium-fide-topragi, fide-sasirtma-topragi
+urunler: beyaz-lahana-fidesi-6-adet, kirmizi-lahana-fidesi-6-adet, jersey-lahana-fidesi-6-adet, 45-goz-yuvarlak-fide-viyolu, hg-premium-fide-topragi, fide-sasirtma-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Lahana fidesi, tohumun viyole ya da küçük saksılara ekilmesiyle yetiştirilir. Tohumlar serin ve aydınlık bir ortamda birkaç gün içinde çimlenir ve fide yaklaşık dört altı haftada, dört beş gerçek yaprağa ulaştığında dikime hazır olur. Yeterli ışık, serin sıcaklık ve dikimden önce sertleştirme, sağlam ve boylanmamış fidelerin anahtarıdır.
 @govde
 Lahana fidesi yetiştirmek, kendi sebze bahçesini kuran herkesin kolayca öğrenebileceği bir iştir. Lahana, karnabahar, brokoli, Brüksel lahanası ve karalahana gibi lahanagil sebzelerin hepsi benzer şekilde fideden yetiştirilir. Hazır fide almak pratik olsa da, kendi fidenizi yetiştirdiğinizde istediğiniz çeşidi seçebilir, ekim zamanını kendiniz belirleyebilir ve sağlıklı, köklü fidelerle başlayabilirsiniz. Bu yazıda lahana fidesini tohumdan yetiştirmeyi, ekim zamanını, bakımı ve bahçeye dikimi anlatıyoruz. Lahananın tarladaki yetiştiriciliği için [lahana ve karalahana yetiştirme](/lahana-ve-karalahana-yetistirme) yazımıza göz atabilirsiniz.
@@ -677,7 +671,7 @@ Soğuk bölgelerde yaşayanlar ya da bahçesi olmayanlar zakkumu büyük bir sak
 - **Kabuklu bitler ve unlu bitler:** Dallarda ve yaprak altlarında görülebilir. Ayrıntılar [kabuklu bit](/kabuklu-bit) yazımızda.
 - **Zakkum dal uru:** Bakteriyel bir hastalıktır; dallarda ve yapraklarda siğil benzeri urlar oluşur. Urlu dallar temiz bir makasla kesilip uzaklaştırılmalı, makas kesimler arasında temizlenmelidir.
 
-Yoğun zararlı sorunlarında ilaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın. Bitkinizin fotoğraflarını ve gözlemlerinizi paylaşmanız, size uygun önerinin daha hızlı ve doğru verilmesini sağlar.
+Yoğun zararlı sorunlarında ilaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın. Bitkinizin fotoğraflarını ve gözlemlerinizi paylaşmanız, doğru teşhisi kolaylaştırır.
 
 Zakkum yetiştirme, doğru yerde ve güvenlik kurallarına uyulduğunda kolay ve keyifli bir uğraştır. Güneşli bir köşede, yaz boyunca açan çiçekleriyle zakkum, az bakımla bahçenize renk katar.
 @sss
@@ -819,7 +813,7 @@ ozet: Bitkinizde sararıp kuruyan yaprakları görünce hemen kesmek isteyebilir
 etiketler: yaprak kuruması, salon bitkileri, bitki bakımı, budama, yaprak temizliği
 gorsel: p13-kuru-yaprak
 gorsel_alt: Bir bitki sapında kuruyup kıvrılmış kahverengi yapraklar
-urunler: budama-makasi, florist-mantar-onleyici-bitki-spreyi-250-ml
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml
 kisaca: Kuruyan yaprak, tamamen kahverengi ve kuru olduğunda temiz bir makasla sapın dibinden kesilebilir; bu, bitkiyi düzenli gösterir ve hastalık riskini azaltır. Kısmen kurumuş yapraklarda yalnız kuru kısım kesilir, yeşil kısım bırakılır. Soğanlı çiçeklerin yaprakları ise sararana kadar kesilmez. Asıl önemli olan kurumanın nedenini bulmaktır.
 @govde
 Kuruyan yaprak, hemen her bitki sahibinin bir gün karşılaştığı bir durumdur. Salon bitkinizin alt yaprakları sararıp kuruyabilir, orkidenizin en yaşlı yaprağı kahverengileşebilir ya da bahçedeki lalelerin yaprakları çiçekten sonra sararabilir. Bu yaprakları kesmek mi, yoksa kendi haline bırakmak mı gerekir? Cevap, bitkiye, yaprağın ne kadar kuruduğuna ve kurumanın nedenine göre değişir. Bu yazıda kuru yaprakların ne zaman ve nasıl kesileceğini, hangi durumlarda kesilmemesi gerektiğini ve yaprakların neden kuruduğunu anlatıyoruz.
@@ -860,8 +854,6 @@ Yaprağın yalnız ucu ya da kenarı kurumuşsa, yaprağın tamamını kesmek ge
 3. Yeşil dokunun hemen dışında, çok ince bir kuru şerit bırakın. Yeşil dokuya kadar kesmek, kesik kenarın yeniden kurumasına yol açabilir.
 
 Bu yöntem, özellikle uzun yapraklı salon bitkilerinde, palmiyelerde ve kurdele çiçeğinde iyi sonuç verir.
-
-[ürün:budama-makasi]
 
 ## Hangi yapraklar kesilmemeli?
 
@@ -997,7 +989,7 @@ Kiraz budamasının ayrıntıları için [kiraz budama](/kiraz-budama) yazımız
 - **Yaprak delen ve yaprak lekesi hastalıkları:** Yapraklarda lekeler ve delikler oluşturabilir.
 - **Yaprak bitleri:** Genç sürgünlerde görülebilir.
 
-Kiraz ve vişnede görülen hastalıklar için [kiraz hastalıkları](/kiraz-hastaliklari) yazımıza göz atabilirsiniz. İlaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+Kiraz ve vişnede görülen hastalıklar için [kiraz hastalıkları](/kiraz-hastaliklari) yazımıza göz atabilirsiniz. İlaçlı mücadele gerekiyorsa, ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Kuşlara karşı önlem
 
@@ -1048,7 +1040,7 @@ ozet: Marul, fideden yetiştirildiğinde bahçede daha hızlı hasada ulaşır v
 etiketler: marul, fide yetiştirme, yeşillikler, tohum ekimi, sebze bahçesi
 gorsel: p13-marul-fide
 gorsel_alt: Fide viyolünde yetişen genç yeşil marul fideleri
-urunler: dev-kivircik-marul-fidesi-12-adet, yedikule-marul-fidesi-12-adet, 45-goz-yuvarlak-fide-viyolu, hg-premium-fide-topragi, raco-fide-dikme-aleti
+urunler: dev-kivircik-marul-fidesi-12-adet, paris-island-gobekli-marul-fidesi-12-adet, 45-goz-yuvarlak-fide-viyolu, hg-premium-fide-topragi, raco-fide-dikme-aleti, hg-vermikulit-superfine-50-lt
 kisaca: Marul fidesi, tohumun viyol gözlerine çok yüzeysel ekilmesiyle yetiştirilir; marul tohumu çimlenmek için ışığa ihtiyaç duyar ve çok sıcak ortamlarda çimlenmez. Serin ve aydınlık bir yerde fideler üç beş haftada dört beş yapraklı olur. Dikimde fide, tepe noktası gömülmeden viyoldeki seviyesinde dikilmelidir.
 @govde
 Marul fidesi yetiştirmek, sebze bahçesine başlamanın en kolay ve en keyifli yollarından biridir. Marul, hızlı büyüyen, serin havayı seven ve kısa sürede hasada gelen bir sebzedir. Tohumu doğrudan bahçeye de ekilebilir, ancak fideden yetiştirmek daha düzenli sıralar, daha az tohum kaybı ve daha erken hasat sağlar. Ayrıca fideler, bahçedeki salyangoz ve kuşlar gibi tehditlerden ilk haftalarda korunmuş olur. Bu yazıda marul fidesini tohumdan yetiştirmenin püf noktalarını, fide bakımını ve bahçeye dikimi anlatıyoruz.

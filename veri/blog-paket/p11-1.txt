@@ -40,11 +40,11 @@ Septorya, yapraklarda önce açık renkli, sonra kahverengileşen, uzunca lekele
 
 ## Sürme hastalıkları
 
-Sürme, başaktaki tanelerin yerini siyah, tozlu ya da kötü kokulu spor kütlelerinin aldığı hastalıklardır.
+Sürme ve rastık, başaktaki tanelerin yerini siyah, tozlu ya da kötü kokulu spor kütlelerinin aldığı hastalıklardır.
 
-**Rastık (sürme):** Tanelerin içi siyah, balık kokusunu andıran kötü kokulu tozlarla dolar. Hastalıklı taneler hasat ve harman sırasında sağlam tanelere bulaşır.
+**Sürme (kokulu sürme):** Tanelerin içi siyah, balık kokusunu andıran kötü kokulu tozlarla dolar. Hastalıklı taneler hasat ve harman sırasında sağlam tanelere bulaşır.
 
-**Rastık türü açık sürme:** Başaklar çiçeklenme döneminde siyah toz kütlelerine dönüşür ve bu tozlar rüzgârla çiçeklenen komşu başaklara geçer.
+**Rastık (açık rastık):** Başaklar çiçeklenme döneminde siyah toz kütlelerine dönüşür ve bu tozlar rüzgârla çiçeklenen komşu başaklara geçer.
 
 Sürme hastalıkları tohumla taşındığı için en önemli önlem temiz, sertifikalı tohum kullanmaktır.
 
@@ -83,7 +83,7 @@ Fusarium ve diğer toprak kaynaklı mantarlar, kök ve kökboğazında kahvereng
 
 ## Kimyasal mücadele gerekirse
 
-Pas ve külleme gibi hastalıklar hızla yayılabildiği için bazı yıllarda ilaçlama gerekebilir. İlaçlama kararı ve kullanılacak ürünler, bölgenizdeki il ya da ilçe tarım müdürlüğünün uyarıları ve müşteri hizmetlerimizin önerisi doğrultusunda belirlenmelidir. Tarım müdürlükleri, hastalık riskinin arttığı dönemlerde çiftçileri bilgilendiren uyarılar yayınlar; bu uyarıları takip etmek doğru zamanda müdahale edilmesini sağlar.
+Pas ve külleme gibi hastalıklar hızla yayılabildiği için bazı yıllarda ilaçlama gerekebilir. İlaçlama kararı ve kullanılacak ürünler, bölgenizdeki il ya da ilçe tarım müdürlüğünün uyarıları ve bir ziraat mühendisinin önerisi doğrultusunda belirlenmelidir. Tarım müdürlükleri, hastalık riskinin arttığı dönemlerde çiftçileri bilgilendiren uyarılar yayınlar; bu uyarıları takip etmek doğru zamanda müdahale edilmesini sağlar.
 
 ## Hastalıklı tarlayı erken fark etmek
 
@@ -215,7 +215,7 @@ ozet: Ortasındaki turuncu-kahverengi kubbe ve etrafındaki pembe-mor yapraklar�
 etiketler: ekinezya yetiştirme, echinacea, çok yıllık çiçekler, arı dostu bitkiler, kuraklığa dayanıklı çiçekler
 gorsel: p11-ekinezya
 gorsel_alt: Turuncu ortalı, pembe-mor yapraklı açmış ekinezya çiçekleri
-urunler: hg-cicek-topragi, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hg-cicek-topragi, hasturk-kati-solucan-gubresi
 kisaca: Ekinezya (Echinacea purpurea) güneşli yer ve süzek toprak isteyen, kuraklığa dayanıklı çok yıllık bir çiçektir. Tohumlar kışın soğuklamaya bırakılınca daha iyi çimlenir; fideler ilkbaharda ya da sonbaharda dikilir. Az gübre ister, ıslak toprakta kökleri çürür. Kuru çiçek başları kuşlar için kışa bırakılabilir.
 @govde
 Ekinezya yetiştirme, az bakımla bahçeye uzun süre renk katmak isteyenler için harika bir seçimdir. Kuzey Amerika'nın çayırlarından gelen ekinezya (Echinacea purpurea), ortasında kirpi gibi dikenli, turuncu-kahverengi bir kubbe ve etrafında aşağı doğru hafifçe sarkan pembe-mor yapraklarıyla yaz bahçesinin en tanınan çiçeklerinden biridir. Temmuzdan sonbahara kadar açar, kuraklığa ve sıcağa dayanıklıdır, arıları ve kelebekleri bahçeye çeker. Kış aylarında kurumuş çiçek başları ise ispinoz gibi tohum yiyen kuşlar için bir sofra olur. Aralık, ekinezya tohumlarını kış soğuklamasına bırakmak ve bahar dikimlerini planlamak için uygun bir zamandır. Bu yazıda ekinezyayı nasıl yetiştireceğinizi anlatıyoruz.
@@ -597,7 +597,7 @@ ozet: Bir önceki sezondan kalan saksılar, gözle görülmeyen mantar sporları
 etiketler: saksı dezenfeksiyonu, saksı temizliği, fide hastalıkları, kış bahçe işleri, saksı bakımı
 gorsel: p11-saksi-temizlik
 gorsel_alt: Üst üste dizilmiş boş pişmiş toprak saksılar
-urunler: genel-saksi-topragi-ozel-karisim, fide-sasirtma-topragi, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: genel-saksi-topragi-ozel-karisim, fide-sasirtma-topragi
 kisaca: Saksı dezenfeksiyonu, kullanılmış saksıların toprak kalıntısı, tuz kabuğu, mantar sporu ve zararlı yumurtalarından arındırılmasıdır. Saksılar fırçalanıp sabunlu suyla yıkanır, tuz kabuğu sirkeli suyla yumuşatılır, durulanıp güneşte kurutulur. Fide yetiştirilecek ve hastalıklı bitki çıkmış saksılarda bu işlem şarttır.
 @govde
 Saksı dezenfeksiyonu, deneyimli bahçıvanların sessizce uyguladığı ama çoğu zaman atlanan bir kış işidir. Bir sezon boyunca kullanılan saksıların iç yüzeyinde toprak kalıntıları, kök parçaları, mantar sporları, bakteriler ve bazı zararlıların yumurtaları kalabilir. Pişmiş toprak saksıların dış yüzeyinde ise sulama suyundan ve gübrelerden gelen beyaz tuz kabukları birikir. Bu saksılara temizlemeden yeni bir bitki dikildiğinde, özellikle hassas fideler fide çökertmesi gibi hastalıklara yakalanabilir. Kışın bahçe işlerinin azaldığı bu dönem, saksıları gözden geçirip temizleyerek ilkbahara hazırlamak için idealdir. Bu yazıda saksıları nasıl temizleyip dezenfekte edeceğinizi anlatıyoruz.
@@ -649,8 +649,6 @@ Hastalıklı bir bitkinin çıktığı saksılar, fide yetiştirmede kullanılac
 **Seramik ve sırlı saksılar:** Sırlı yüzey kolay temizlenir; sırsız iç kısımlara dikkat edin.
 
 **Viyoller ve fide kapları:** Her sezon mutlaka temizlenmelidir; genç fideler hastalıklara en hassas bitkilerdir.
-
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre]
 
 ## Temiz saksı, taze toprak
 
@@ -795,7 +793,7 @@ ozet: Asma saksılardan ve balkon çiçekliklerinden taşan rengârenk çiçekle
 etiketler: petunya yetiştirme, balkon çiçekleri, asma saksı, yaz çiçekleri, çiçek tohumu
 gorsel: p11-petunya
 gorsel_alt: Pembe ve mor tonlarda açmış bol çiçekli petunyalar
-urunler: arzuman-petunya-boru-cicegi-tohumu-100-adet, hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: arzuman-petunya-boru-cicegi-tohumu-100-adet, hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Petunya güneşli yerleri seven, ilkbahardan sonbahara kadar açan bir balkon çiçeğidir. Tohumlar çok küçüktür; şubat-mart aylarında toprağın üzerine serpilip örtülmeden, aydınlık ve ılık bir yerde çimlendirilir. Süzek, besince zengin toprak, düzenli sulama ve haftalık sıvı besin bol çiçek sağlar. Solan çiçekleri temizlemek ve uç almak çiçeklenmeyi uzatır.
 @govde
 Petunya yetiştirme, balkonunu yaz boyunca çiçek içinde görmek isteyen herkesin denemesi gereken keyifli bir uğraştır. Güney Amerika kökenli petunya, boru şeklindeki çiçekleri ve neredeyse her rengi içeren geniş çeşit yelpazesiyle dünyanın en çok yetiştirilen yaz çiçeklerinden biridir. Halk arasında boru çiçeği olarak da bilinir. Mayıstan ekime kadar aralıksız çiçek açabilir, asma saksılardan taşan sarkık çeşitleri ve balkon çiçekliklerini dolduran gür çeşitleriyle her mekâna uyum sağlar. Aralık ayı, gelecek yazın balkon planını yapmak ve tohum seçmek için idealdir; petunya tohumları ise kış sonunda ekilir. Bu yazıda petunyayı tohumdan bol çiçekli bir balkona kadar nasıl yetiştireceğinizi anlatıyoruz.

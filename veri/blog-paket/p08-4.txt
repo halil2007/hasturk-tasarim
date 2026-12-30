@@ -11,7 +11,7 @@ ozet: Ceviz uzun ömürlü ve güçlü bir ağaçtır; ancak ilkbaharı yağış
 etiketler: ceviz hastalıkları, ceviz yanıklığı, ceviz antraknozu, ceviz bakımı, meyve ağacı hastalıkları
 gorsel: p8-ceviz-hastalik
 gorsel_alt: Lekelenip kahverengileşmiş ceviz yaprakları
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Ceviz hastalıklarının başında bakteriyel yanıklık ve antraknoz gelir. Her ikisi de ilkbaharın yağışlı geçtiği yıllarda yapraklarda, genç sürgünlerde ve meyve kabuğunda koyu lekeler oluşturur; ağır vakalarda meyve içi boş kalır ya da kararır. Dökülen yaprak ve meyvelerin toplanması, havadar taç ve su birikmeyen toprak en etkili önlemlerdir.
 @govde
 Ceviz hastalıkları, bu uzun ömürlü ve değerli ağacın verimini bazı yıllar beklenmedik şekilde düşürebilir. Ceviz genellikle dayanıklı bir ağaç olarak bilinir; ancak ilkbaharın serin ve yağışlı geçtiği yıllarda yapraklarda koyu lekeler, genç meyvelerde kararmalar ve olgunlukta içi boş ya da kararmış cevizler görülebilir. Bu sorunların büyük bölümü, kışı ağaçta ve bahçede kalan hastalıklı artıklarda geçiren bakteri ve mantarlardan kaynaklanır. Bu yazıda cevizde görülen başlıca hastalıkları, belirtilerini ve özellikle kış aylarında yapılabilecek bahçe önlemlerini anlatıyoruz.
@@ -55,8 +55,6 @@ Kış, ceviz hastalıklarının kaynağını azaltmak için en uygun zamandır.
 2. **Hastalıklı meyveleri temizleyin:** Ağaçta ve yerde kalan kararmış, buruşmuş meyveler bakteriyel yanıklığın kaynağıdır.
 3. **Kuru ve hastalıklı dalları kesin:** Ucu kurumuş sürgünleri ve yaralı dalları kış sonunda kesin. Cevizde büyük budamalardan kaçının; ağaç büyük yaralara iyi tepki vermez.
 4. **Aletleri temizleyin:** Hastalıklı dalları kestikten sonra makasın ağzını silin.
-
-[ürün:budama-makasi]
 
 Budamanın zamanlaması ve tekniği için [kış budaması](/kis-budamasi) yazımıza göz atabilirsiniz.
 
@@ -397,7 +395,7 @@ ozet: Ev değiştirirken en çok endişe duyulan eşyalardan biri, yıllardır b
 etiketler: saksı bitkisi taşıma, ev taşıma, salon bitkileri, kışın bitki taşıma, bitki bakımı
 gorsel: p8-saksi-tasima
 gorsel_alt: Yeni taşınılmış boş bir dairede yerde duran saksı bitkisi
-urunler: salon-bitkilerine-ozel-toprak-karisimi, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: salon-bitkilerine-ozel-toprak-karisimi, serinova-yali-saksi-tabakli
 kisaca: Saksı bitkisi taşıma, taşınmadan birkaç hafta önce başlayan bir hazırlık ister: Saksı değişimi yapılmaz, kuru ve kırık dallar temizlenir, bitkiler taşınmadan bir iki gün önce hafifçe sulanır. Yolda saksılar sabitlenmeli, kışın soğuktan, yazın sıcaktan korunmalıdır. Yeni evde birkaç yaprak dökmeleri normaldir; bitkilere alışmaları için zaman tanınmalıdır.
 @govde
 Saksı bitkisi taşıma, ev değiştirirken çoğu zaman son dakikaya kalan ama en çok kayba yol açan işlerden biridir. Koliler, mobilyalar ve beyaz eşyalar dikkatle paketlenirken, yıllardır büyüttüğümüz kauçuk ağacı, anneannemizden kalma sardunya ya da çelikten yetiştirdiğimiz salon sarmaşığı kamyonun bir köşesine sıkıştırılır. Oysa bitkiler canlıdır; taşınma sürecindeki ani sıcaklık değişimleri, karanlık, sarsıntı ve kırılmalar onları ciddi şekilde zorlayabilir. Biraz planlamayla bu süreci bitkileriniz için çok daha kolay hâle getirebilirsiniz. Bu yazıda taşınmadan önce, yolculuk sırasında ve yeni evde yapılması gerekenleri anlatıyoruz.
@@ -462,9 +460,9 @@ Taşınma sırasında saksısı kırılan ya da yeni evde daha büyük bir saks�
 
 [ürün:salon-bitkilerine-ozel-toprak-karisimi]
 
-Yeni evinizde bitkileriniz için dekoratif ve tabaklı büyük saksılar, hem bitkileri korur hem de yeni yaşam alanınıza uyum sağlar.
+Yeni evde daha büyük bir saksıya geçecek bitkiler için drenaj delikli, tabaklı bir saksı seçmek, sulama suyunun zemine taşmasını önler.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre]
+[ürün:serinova-yali-saksi-tabakli]
 
 Saksı değişiminin adımlarını [saksı değiştirme rehberi](/saksi-degistirme-rehberi) yazımızda anlattık.
 
@@ -593,7 +591,7 @@ ozet: Kendi sebzesini kimyasal gübre ve ilaç kullanmadan yetiştirmek isteyenl
 etiketler: organik sebze yetiştirme, organik bahçe, kompost, ekim nöbeti, doğal gübre
 gorsel: p8-organik
 gorsel_alt: Sıralar hâlinde yetişen organik sebze tarlası
-urunler: kati-solucan-gubresi-20-kg, solucan-gubreli-sebze-topragi, leonardit-organik-toprak-duzenleyici
+urunler: kati-solucan-gubresi-20-kg, solucan-gubreli-sebze-topragi, leonardit-organik-toprak-duzenleyici, moduler-yukseltilmis-bahce-yatagi-153-litre
 kisaca: Organik sebze yetiştirme, sentetik gübre ve ilaç yerine canlı ve organik maddece zengin bir toprağa, ekim nöbetine, kompost ve solucan gübresi gibi doğal besin kaynaklarına ve zararlıların doğal düşmanlarına dayanır. Sağlıklı toprak, güçlü bitkiler ve çeşitlilik bu yöntemin üç temelidir. Kış ayları planlama ve toprak hazırlığı için idealdir.
 @govde
 Organik sebze yetiştirme, kendi sofrasına giden sebzenin nasıl yetiştiğini bilmek isteyenlerin her geçen yıl daha çok ilgi gösterdiği bir yöntemdir. Bu yaklaşımın temelinde basit bir fikir yatar: Bitkiyi değil, toprağı beslemek. Sağlıklı ve canlı bir toprakta yetişen güçlü bitkiler, hastalık ve zararlılara karşı daha dirençli olur; böylece sentetik gübre ve ilaçlara olan ihtiyaç büyük ölçüde azalır. Organik sebze yetiştirmek ilk başta zor görünebilir; ancak birkaç temel kural öğrenildiğinde küçük bir bahçede bile uygulanabilir. Kış ayları, bu yolculuğa başlamak ve toprağı ilkbahara hazırlamak için en uygun zamandır.
@@ -787,7 +785,7 @@ ozet: Yeşil bir gövdenin üzerinde duran kırmızı, sarı ya da pembe yuvarla
 etiketler: kaktüs aşılama, ay kaktüsü, aşılı kaktüs, kaktüs bakımı, kaktüs çoğaltma
 gorsel: p8-kaktus-asi
 gorsel_alt: Yeşil anaç üzerine aşılanmış kırmızı renkli bir ay kaktüsü
-urunler: kaktus-ve-sukulent-topragi, kaktus-kozalak-yuvarlak-saksi-015l, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
+urunler: kaktus-ve-sukulent-topragi, serinova-elvan-kaktus-saksi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Kaktüs aşılama, bir kaktüsün üst kısmının (kalem) başka bir kaktüsün gövdesi (anaç) üzerine yerleştirilerek iki bitkinin birleştirilmesidir. Klorofili olmadığı için kendi başına yaşayamayan renkli ay kaktüsleri ancak aşıyla yaşar. Yavaş büyüyen türleri hızlandırmak ve çürüyen kaktüsleri kurtarmak için de kullanılır. Aşı ilkbahar ve yaz başında yapılır.
 @govde
 Kaktüs aşılama, çiçekçilerde sıkça gördüğümüz renkli "ay kaktüslerinin" sırrıdır. Yeşil bir gövdenin üzerinde duran kırmızı, turuncu, sarı ya da pembe yuvarlak kaktüsler, aslında iki ayrı bitkiden oluşur. Alttaki yeşil gövde, üstteki renkli kaktüsü besleyen bir taşıyıcıdır. Kaktüs aşılama, yalnızca bu renkli kaktüsleri yaşatmak için değil, yavaş büyüyen nadir türleri hızlandırmak ve çürümeye yüz tutmuş kaktüsleri kurtarmak için de kullanılan eski ve ilginç bir bahçecilik tekniğidir. Bu yazıda kaktüs aşılamanın neden yapıldığını, aşılı kaktüslerin nasıl bakılacağını ve evde basit bir aşılamanın adımlarını anlatıyoruz.
@@ -838,7 +836,7 @@ Bir iki hafta sonra lastik bandı çıkarın. Kalem anaca sıkıca tutunmuşsa v
 
 [ürün:kaktus-ve-sukulent-topragi]
 
-[ürün:kaktus-kozalak-yuvarlak-saksi-015l]
+[ürün:serinova-elvan-kaktus-saksi]
 
 - **Besleme:** İlkbahar ve yaz aylarında ayda bir seyreltilmiş kaktüs besini, hem anacın hem de kalemin büyümesini destekler.
 

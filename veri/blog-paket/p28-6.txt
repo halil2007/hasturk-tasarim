@@ -9,7 +9,7 @@ seo_baslik: Zeytinde Bahar Gübrelemesi: Ne Zaman, Ne Kadar?
 seo_aciklama: Zeytinde bahar gübrelemesi ne zaman ve nasıl yapılır? Azotu bölme, taç izdüşümüne verme, çiçeklenme öncesi fosfor, potasyum, bor ve analize dayalı doz.
 ozet: Zeytinde bahar gübrelemesi şubat sonu–mart başında, çiçeklenmeden önce başlar. Azotun tek seferde değil bölünerek verilmesini, taç izdüşümüne serpip toprağa karıştırmayı, çiçeklenme öncesi fosfor, potasyum ve bor desteğini ve miktarın neden analizle belirlendiğini anlattık.
 etiketler: zeytin gübreleme, bahar gübrelemesi, azot, bor, taç izdüşümü, zeytin bakımı, yaprak analizi
-gorsel: bekliyor
+gorsel: p28-zeytinde-bahar
 gorsel_alt: Çiçek tomurcukları şişmeye başlamış zeytin dalı ve ağaç altında taç hizasında toprağa serpilmiş gübre
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Zeytinde bahar gübrelemesi şubat sonu–mart başında, çiçeklenme öncesinde yapılır. Azotlu gübre tek seferde değil bölünerek, taç izdüşümüne serpilip toprakla karıştırılarak verilir; çiçeklenme öncesi fosfor, potasyum ve bor desteği faydalı bulunmuştur. Ağaç başına doz yaşa, verime ve toprak ile yaprak analizine göre belirlenir; aşırı azottan kaçınılır.
@@ -109,7 +109,7 @@ seo_baslik: Böcek Oteli Nasıl Yapılır? Ölçü ve Yerleştirme
 seo_aciklama: Böcek oteli nasıl yapılır? Yalnız yaşayan arılar için delik çapı, derinlik, kasa ölçüsü, güneşe bakan yön, asma yüksekliği ve yıllık bakım adım adım.
 ozet: Böcek oteli, yalnız yaşayan yaban arılarına yuva olan delikli tahta ve kamış kümesidir. Kasa ve delik ölçülerini, delik derinliğini, yön ve yükseklik seçimini, hangi malzemeden kaçınılacağını ve yıllık bakımı üniversite ve RHS yayınlarına dayanarak anlattık.
 etiketler: böcek oteli, yaban arısı, tozlayıcı, yalnız arı, bahçe yapımı, doğa dostu bahçe
-gorsel: bekliyor
+gorsel: p28-bocek-oteli
 gorsel_alt: Güneş alan bahçe duvarında asılı, delikli tahta bloklar ve kamış tüplerle dolu ahşap kasa
 urunler: arzuman-papatya-tohumu-100-adet, arzuman-lavanta-tohumu-100-adet, altinvadi-karagoz-kadife-cicegi-tohumu
 kisaca: Böcek oteli, yalnız yaşayan yaban arıları için bir kasa içine yerleştirilmiş delikli tahta blok ve kamış tüplerdir. Delikler çok sayıda çapta açılır, arkası kapalı bırakılır, kenarları pürüzsüz tutulur. Kasa güneye ya da güneydoğuya bakan, öğleye kadar güneş alan, yerden yaklaşık 1–1,5 metre yükseklikte bir yere ilkbahar başında asılır.
@@ -198,7 +198,7 @@ seo_baslik: Sıfır Atık Bahçecilik: Evdeki Atıklardan Bahçe
 seo_aciklama: Sıfır atık bahçe nasıl kurulur? Mutfak artığından kompost, karton ve gazeteyle ot kontrolü, yumurta kolisinde fide ve kapları saksıya çevirme.
 ozet: Sıfır atık bahçe, evde çöpe giden malzemelerin bahçede ikinci bir iş görmesini sağlar: mutfak artığı kompost, karton malç, yumurta kolisi fide kabı, kavanoz sulama kabı. Neyin işe yaradığını, neyin zarar verdiğini ve evdeki atığı bahçe malzemesine çevirmenin sınırlarını anlattık.
 etiketler: sıfır atık, kompost, geri dönüşüm, karton malç, fide kabı, mutfak atığı, sürdürülebilir bahçe
-gorsel: bekliyor
+gorsel: p28-sifir-atik
 gorsel_alt: Bahçe masasında yumurta kolisinde filizlenen fideler, kavanoz, kuru kahve telvesi ve karton parçaları
 urunler: hg-fide-topragi, kullanima-hazir-cocopeat-torfu, hasturk-kati-solucan-gubresi
 kisaca: Sıfır atık bahçe, evdeki atığın çöpe gitmeden bahçede kullanılmasıdır: sebze ve meyve artıkları kompost olur, karton ve gazete ot bastıran örtü olur, yumurta kolisi ve yoğurt kabı fide kabına dönüşür. Etli ve yağlı yemek artıkları ile boyalı, kimyasal işlemli malzeme bahçeye girmez.
@@ -288,7 +288,7 @@ seo_baslik: Kedi Saksı Toprağını Kazıyor: Bitki ve Kediyi Koru
 seo_aciklama: Kedi saksı toprağını kazıyor, ne yapmalı? Nedenleri, toprağı kapatma yöntemleri, kum kutusu ve kedi çimi alternatifi ile kaçınılacak tehlikeli yöntemler.
 ozet: Kedi saksı toprağını kazıyorsa nedeni çoğunlukla merak, oyun ya da tuvalet ihtiyacıdır. Nedeni anlamanın yolunu, toprağı kapatan zararsız yöntemleri, kedinin kazma dürtüsünü yönlendirmeyi, kullanılmaması gereken tehlikeli çözümleri ve bitki zehirliliği konusunda dikkat edilecekleri anlattık.
 etiketler: kedi, saksı toprağı, kedi çimi, kil bilyesi, evcil hayvan güvenliği, ev bitkisi, kum kutusu
-gorsel: bekliyor
+gorsel: p28-kedi-saksi
 gorsel_alt: Saksı toprağının üstü iri çakıl taşlarıyla kaplanmış bitki ve yanında pencerede oturan tekir kedi
 urunler: hg-kil-bilyesi, quik-dogal-kedi-cimi--fileli-, hg-cicek-topragi
 kisaca: Kedi saksı toprağını kazıyorsa kaza gevşek toprağın kazma ve tuvalet içgüdüsünü çağırmasıdır. Toprağın üstünü iri taş, kil bilyesi ya da kafes ile kapatmak, kediye kedi çimi ve temiz bir kum kutusu sunmak çoğu zaman işe yarar. Naftalin, uçucu yağ ve sirke gibi yöntemler hem kediye hem bitkiye zarar verebilir.
@@ -379,7 +379,7 @@ seo_baslik: Sera Toprağı Yorgunluğu: Yenileme ve Solarizasyon
 seo_aciklama: Sera toprağı yorgunluğu nedir, nasıl anlaşılır? Tuz birikimi, hastalık yükü, organik madde kaybı, yıkama, solarizasyon ve toprak yenileme adımları.
 ozet: Sera toprağı yorgunluğu, aynı yerde yıllarca üretimden sonra verimin düşmesidir; nedenleri tuz birikimi, hastalık yükü ve organik madde kaybıdır. Belirtileri, toprak analiziyle tanıyı, yıkama, organik madde takviyesi ve güneşle ısıl işlem olan solarizasyon adımlarını anlattık.
 etiketler: sera toprağı, toprak yorgunluğu, solarizasyon, tuz birikimi, toprak yenileme, sera bakımı
-gorsel: bekliyor
+gorsel: p28-sera-topragi
 gorsel_alt: Sera içinde nemli toprağın üstüne gerilmiş şeffaf polietilen örtü ve kenarları toprakla gömülü
 urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi
 kisaca: Sera toprağı yorgunluğu, yıllarca üretimden sonra tuz birikmesi, toprak kaynaklı hastalıkların artması ve organik maddenin azalması yüzünden verimin düşmesidir. Çözüm; toprak ve EC analizi, tuzlu toprağın yıkanması, bol olgun organik madde ve sıcak mevsimde 4–6 hafta şeffaf örtüyle solarizasyondur.
@@ -465,7 +465,7 @@ seo_baslik: Yabani Ot Tanıma: 12 Sık Ot ve Köküne Göre Mücadele
 seo_aciklama: Yabani ot tanıma rehberi: bahçede sık görülen 12 otu ömür döngüsüne ve köke göre tanıyın; tek yıllık, kazık ve sürünen köklü otlarla mücadele.
 ozet: Yabani ot tanıma, mücadelenin ilk adımıdır; çünkü otlar ömür döngüsüne (tek yıllık, çok yıllık) ve köke (kazık, sürünen kök) göre farklı yöntem ister. Bahçede sık görülen 12 otu bu iki ölçüte göre sıraladık, her grup için sökme, kesme ve örtme yöntemlerini anlattık.
 etiketler: yabani ot, ot tanıma, ayrık otu, karahindiba, tarla sarmaşığı, semizotu, sirken, bahçe otları
-gorsel: bekliyor
+gorsel: p28-yabani-ot
 gorsel_alt: Bahçe tarhında yan yana bırakılmış söküm sonrası kazık köklü karahindiba ve ince sürünen kökleriyle ayrık otu
 urunler: raco-yabani-ot-sokme-aleti
 kisaca: Yabani ot tanıma iki soruya dayanır: Ot tek yıllık mı çok yıllık mı, kökü kazık mı sürünen mi? Tek yıllıklar (semizotu, sirken, çoban çantası) tohum bağlamadan sökülür; kazık köklü çok yıllıklar (karahindiba, labada) kökle birlikte; sürünen köklüler (ayrık otu, tarla sarmaşığı) ise tekrar tekrar sökülüp köküne ulaşılarak yorulur.
@@ -563,7 +563,7 @@ seo_baslik: Pulluk Tabanı: Sıkışmış Alt Katmanı Dip Kazanla Kırmak
 seo_aciklama: Pulluk tabanı nedir, nasıl anlaşılır, dip kazanla nasıl kırılır? Sıkışmış katmanı bulma, derinlik ayarı, kuru toprak şartı ve gereklilik uyarısı.
 ozet: Pulluk tabanı, aynı derinlikte tekrarlanan sürüm ve ağır makine trafiğiyle oluşan sıkışmış alt katmandır; kök ve suyun inmesini engeller. Önce katmanın yerini bulmak, sonra dip kazanı sıkışık bölgeden 2,5–5 cm derine ayarlamak ve toprak kuruyken çalışmak gerekir. Minnesota Üniversitesi, sıkışma yoksa derin işlemenin karşılığını vermeyebileceğini belirtiyor.
 etiketler: pulluk tabanı, dip kazan, toprak sıkışması, derin işleme, riper, toprak yapısı, tarla toprağı
-gorsel: bekliyor
+gorsel: p28-pulluk-tabani
 gorsel_alt: Kesilmiş toprak profilinde üst gevşek katmanın altında yatay uzanan sıkı gri-kahverengi tabaka ve kökün orada yana dönmesi
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Pulluk tabanı, aynı derinlikte tekrarlanan sürüm ve ağır makine geçişiyle oluşan sıkışık alt katmandır; kök ve su geçemez. Dip kazan, katmanın 2,5–5 cm altına ayarlanır ve toprak kuruyken çalışır. Minnesota Üniversitesi derin işlemenin yalnızca sıkışma varsa karşılık verdiğini belirtiyor.

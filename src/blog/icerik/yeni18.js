@@ -25,9 +25,9 @@ export const YENI_18 = [
 
 ## Sulama
 
-1. Toprağın üst 3-4 santimi kuruduğunda sulayın.
-2. Suyu saksının dibinden süzülene kadar verin.
-3. Tabakta su bırakmayın.
+1. Büyük saksılarda toprağın üst 3-4 santimi kuruyana kadar bekleyin.
+2. Suyu saksının her yanına dağıtarak, dipten süzülene kadar verin.
+3. Şeflera tabakta su bekletmeye en duyarlı bitkilerdendir; biriken suyu mutlaka dökün.
 
 Şeflerada en sık yapılan hata fazla sulamadır. Sürekli ıslak toprak kök çürüklüğüne ve hızlı yaprak dökümüne neden olur. Yazın haftada bir, kışın 10-14 günde bir sulama çoğu evde yeterlidir.
 
@@ -122,11 +122,11 @@ Pilea ışığa doğru belirgin şekilde eğilir. Bitkinin dik ve dengeli büyü
 
 ## Sulama
 
-1. Toprağın üst 2-3 santimi kuruduğunda sulayın.
-2. Suyu saksının dibinden süzülene kadar verin.
-3. Tabakta su bırakmayın.
+1. Pilea'nın küçük saksısında üst 2-3 santim kuruyunca sulayın.
+2. Yaprakları ıslatmadan, suyu dipten süzülene kadar verin.
+3. Küçük saksı tabakta su bekletirse kökler hızla bozulur; tabağı boşaltın.
 
-Pilea'nın yaprakları biraz sarkıp yumuşadığında susamıştır. Bununla birlikte sürekli ıslak toprak, kök çürüklüğüne ve yaprak dökümüne yol açar. Yazın haftada bir, kışın 10-14 günde bir sulama çoğu evde yeterlidir.
+Pilea'nın yaprakları biraz sarkıp yumuşadığında susamıştır. Bununla birlikte sürekli ıslak toprak, kök çürüklüğüne ve yaprak dökümüne yol açar. Yazın haftada bir, kışın 10-14 günde bir sulama çoğu evde yeterlidir. Kalorifer döneminde ışık ve nem ayarı için [kışın salon bitkisi bakımı](/kisin-salon-bitkisi-bakimi) yazısı yol gösterir.
 
 ## Toprak ve saksı
 
@@ -219,11 +219,11 @@ C: Aydınlık ortamı sever ama doğrudan güneş yapraklarda yanığa neden olu
 
 ## Sulama
 
-1. Toprağın üst 2-3 santimi kuruduğunda sulayın.
-2. Suyu saksının dibinden süzülene kadar verin.
-3. Tabakta su bırakmayın.
+1. Toprak tamamen kurumadan, üst 2-3 santim kuruduğunda sulayın.
+2. Ilık ya da oda sıcaklığındaki suyu dipten süzülene kadar verin.
+3. Yumru ıslak kalırsa çürür; tabakta su bırakmayın, nemi tabak yerine nem tepsisiyle sağlayın.
 
-Fil kulağı toprağın tamamen kurumasını sevmez ama sürekli ıslak toprakta yumru ve kökleri kolayca çürür. Bu denge, bakımın en önemli noktasıdır. Yazın haftada bir iki, kışın çok daha seyrek sulama yeterlidir.
+Fil kulağı toprağın tamamen kurumasını sevmez ama sürekli ıslak toprakta yumru ve kökleri kolayca çürür. Bu denge, bakımın en önemli noktasıdır; sulama sıklığını mevsime göre ayarlamak için [bitkiler ne sıklıkla sulanmalı](/bitkiler-ne-siklikla-sulanmali) yazısındaki tabloya bakabilirsiniz. Yazın haftada bir iki, kışın çok daha seyrek sulama yeterlidir.
 
 ## Nem: Fil kulağının en büyük ihtiyacı
 
@@ -234,7 +234,7 @@ Fil kulağı tropikal ormanların nemli havasından gelir. Kaloriferli evlerde h
 - Kalorifer peteğinden ve klimanın doğrudan esmesinden uzak tutun.
 - Banyo gibi doğal olarak nemli ve aydınlık odalar fil kulağı için uygun olabilir.
 
-Kil bilyesiyle nem tepsisi hazırlamayı [kil bilyesi nedir, nasıl kullanılır](/kil-bilyesi-nedir-nasil-kullanilir) yazımızda anlattık.
+Fil kulağının büyük yaprakları için nem tepsisi geniş olmalıdır; tepsinin nasıl kurulacağını [kil bilyesi kullanımı](/kil-bilyesi-nedir-nasil-kullanilir) yazısında adım adım bulabilirsiniz.
 
 ## Toprak ve saksı
 

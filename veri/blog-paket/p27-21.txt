@@ -9,7 +9,7 @@ seo_baslik: Fosfor Tutulumu: Kireçli Toprakta DAP Neden Etki Etmez?
 seo_aciklama: Fosfor tutulumu kireçli toprakta fosforun kalsiyumla bağlanması demektir. DAP neden yetmez, pH ve organik madde ne yapar, gübre nasıl verilir? Anlattık.
 ozet: Fosfor tutulumu, toprağa verilen fosforun bir bölümünün kalsiyum, demir ve alüminyumla bağlanıp bitkiye yarayışlı olmaktan çıkmasıdır. Kireçli ve yüksek pH'lı Anadolu topraklarında DAP'ın neden beklenen etkiyi vermediğini, tutulumu azaltan yöntemleri ve organik maddenin rolünü üniversite kaynaklarına dayanarak yazdık.
 etiketler: fosfor tutulumu, kireçli toprak, DAP, fosfor yarayışlılığı, fosfor fiksasyonu, taban gübresi
-gorsel: bekliyor
+gorsel: fosfor-tutulumu
 gorsel_alt: Kireçli beyaz topraklı tarlada fide diplerinde morumsu yapraklar ve yanında toprak numunesi kabı
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Fosfor tutulumu, verilen fosforun toprakta kalsiyum, demir ve alüminyumla bağlanıp bitkiye yarayışlı olmaktan çıkmasıdır. Kireçli ve pH'ı yüksek topraklarda fosfor kalsiyum fosfat olarak tutulur; bu yüzden DAP verilse bile bitki fosfor eksikliği gösterebilir. Gübreyi köke yakın vermek ve organik madde eklemek tutulumu azaltır.
@@ -89,7 +89,7 @@ seo_baslik: Yaban Domuzu Zararı ve Tavşan: Korunma Yolları
 seo_aciklama: Yaban domuzu zararı nasıl anlaşılır, tarlada ve bahçede hangi önlemler alınır, zarar hâlinde kime bildirilir? Tavşan zararı ve korunma yollarını anlattık.
 ozet: Yaban domuzu zararı, tarlada ve bahçede eşelenmiş toprak, devrilmiş bitki ve yenmiş ürün olarak görülür. Zararı tanımanın ipuçlarını, çit ve caydırıcı önlemleri, zarar hâlinde il ya da ilçe tarım müdürlüğüne zamanında bildirimi, avlanmanın yasal çerçevesini ve tavşan zararından korunmayı yazdık.
 etiketler: yaban domuzu, tavşan zararı, bahçe koruma, tarla koruma, zarar tespiti, TARSİM
-gorsel: bekliyor
+gorsel: yaban-domuzu-zarari
 gorsel_alt: Sebze tarlasında eşelenmiş toprak ve devrilmiş bitkiler ve kenarda tel çit
 urunler: moduler-yukseltilmis-bahce-yatagi-198-litre
 kisaca: Yaban domuzu zararı, toprağın eşelenmesi, yumrulu bitkilerin sökülmesi ve mısır ve buğdayın yatırılmasıyla anlaşılır. Önlem olarak sağlam çit ve caydırıcılar kullanılır; zarar olunca vakit kaybetmeden il ya da ilçe tarım ve orman müdürlüğüne bildirin. Avlanma mevzuata bağlıdır, kendiniz avlanmayın; TARSİM kapsamını kontrol edin.
@@ -113,11 +113,11 @@ Yaban domuzuna karşı en etkili önlem, fiziksel engeldir. Sağlam ve yere göm
 
 Ürün seçimi ve ekim zamanı da etkilidir: domuzların en çok sevdiği ürünlere (mısır, yumrulu bitkiler, olgunlaşan meyveler) yakın zamanda ve orman kenarında dikkat edin; tarla kenarını açık tutmak, çalılık ve saklanma alanını azaltır. Tarlanın yakınında yem bırakmayın; hasat artığını bırakmayın ve sulama sızıntısı gibi cazip su kaynaklarını yönetin.
 
-[ürün:moduler-yukseltilmis-bahce-yatagi-198-litre]
-
 ## Tavşan zararı: bahçede küçük ölçekli koruma
 
 Bahçede tavşan fidelerin gövdesini ve genç yaprakları kemirir. En kesin yol, bitkinin çevresini hayvanın geçemeyeceği bir engelle sarmaktır: yere yakın sık gözlü bir tel ya da file, yatağın etrafına yerleştirilebilir. Yükseltilmiş sebze yatağı yerdeki erişimi azaltır ama tek başına yetmez; yatağın üstünü tavşanın zıplayıp ulaşmayacağı yükseklikte kapatmak ya da yatağın çevresine file takmak gerekir. Genç ağaç gövdelerini koruyucu bir boruyla sarmak da kış aylarında tavşan ve fare zararını azaltır. Yeni ekilen yataklarda ağ ve örtü kullanımı için [agril örtü kullanımı](/agril-ortu-kullanimi) yazısına bakabilirsiniz.
+
+[ürün:moduler-yukseltilmis-bahce-yatagi-198-litre]
 
 ## Zarar olduğunda: ne yapılır?
 

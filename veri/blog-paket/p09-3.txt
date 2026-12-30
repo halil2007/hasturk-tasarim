@@ -11,7 +11,7 @@ ozet: Zeytin sineği, zeytin üreticilerinin en çok çekindiği zararlıdır; m
 etiketler: zeytin sineği, zeytin zararlıları, zeytin bakımı, zeytinyağı kalitesi, tuzak
 gorsel: p9-zeytin-sinegi
 gorsel_alt: Açık renkli bir yüzey üzerinde duran iki zeytin sineği
-urunler: kati-solucan-gubresi-20-kg, budama-makasi
+urunler: kati-solucan-gubresi-20-kg
 kisaca: Zeytin sineği, yumurtasını zeytinin içine bırakan ve larvası meyve etinde tüneller açan küçük bir sinektir. Meyvede sokma izleri, kahverengi lekeler ve erken dökülme görülür; zarar gören zeytinlerin yağında asitlik yükselir. Zamanında hasat, yerde kalan meyvelerin toplanması ve tuzaklarla takip temel önlemlerdir.
 @govde
 Zeytin sineği, Akdeniz havzasında zeytinin binlerce yıllık yol arkadaşı ve en inatçı düşmanıdır. Ege'den Akdeniz'e, Marmara'dan Güneydoğu'ya kadar zeytin yetiştirilen hemen her bölgede görülür. Boyu yalnızca birkaç milimetre olan bu küçük sinek, yumurtalarını zeytin meyvesinin içine bırakır; yumurtadan çıkan larva da meyvenin etini yiyerek büyür. Sonuçta zeytinler erken dökülür, sofralık zeytinlerin görünümü bozulur ve en önemlisi, zarar görmüş zeytinlerden elde edilen yağın kalitesi düşer. Aralık ayı, pek çok bölgede zeytin hasadının sürdüğü ya da yeni bittiği dönemdir. Bu dönemde alınacak önlemler, gelecek yılın zarar düzeyini doğrudan etkiler. Bu yazıda bu zararlıyı tanımayı ve korunma yollarını anlatıyoruz.
@@ -58,7 +58,7 @@ Bu zararlıyla mücadelede en önemli adımlardan biri, sineğin ne zaman ve ne 
 
 ## Kimyasal mücadele hakkında
 
-Bu sinek ticari zeytinliklerde önemli bir zararlıdır ve mücadele programı tuzak sayımlarına, meyve sokma oranına ve bölgenin koşullarına göre belirlenir. Hangi uygulamanın ne zaman ve hangi dozda yapılacağı konusunda il ve ilçe tarım müdürlüklerinin tahmin ve uyarı hizmetlerini takip etmenizi ya da müşteri hizmetlerimize danışmanızı öneririz. Hasada yakın dönemde yapılacak uygulamalarda bekleme sürelerine uymak, hem sağlık hem de yağ kalitesi açısından çok önemlidir.
+Bu sinek ticari zeytinliklerde önemli bir zararlıdır ve mücadele programı tuzak sayımlarına, meyve sokma oranına ve bölgenin koşullarına göre belirlenir. Hangi uygulamanın ne zaman ve hangi dozda yapılacağı konusunda il ve ilçe tarım müdürlüklerinin tahmin ve uyarı hizmetlerini takip etmenizi ya da bir ziraat mühendisine danışmanızı öneririz. Hasada yakın dönemde yapılacak uygulamalarda bekleme sürelerine uymak, hem sağlık hem de yağ kalitesi açısından çok önemlidir.
 
 ## Bölgeye göre değişen risk
 
@@ -67,8 +67,6 @@ Zeytin sineğinin yoğunluğu, bölgeden bölgeye ve yıldan yıla büyük farkl
 ## Sağlıklı ağaç, dengeli verim
 
 İyi beslenen, düzenli budanan ve havadar bir taca sahip zeytin ağaçları, zararlılara karşı daha dayanıklıdır. Dengeli bir budama, tuzakların ve gözlemlerin daha etkili olmasını da sağlar. Zeytinin yıldan yıla değişen verimi hakkında bilgi almak için [zeytinde periyodisite](/zeytinde-periyodisite) yazımıza göz atabilirsiniz. Zeytinde görülen hastalıkları ise [zeytin hastalıkları](/zeytin-hastaliklari) yazımızda ayrıntılı olarak anlattık.
-
-[ürün:budama-makasi]
 
 ## Saksıdaki zeytin ağaçları
 
@@ -181,7 +179,7 @@ ozet: Semizotu, sıcağı ve kuraklığı seven, tohumdan hızla yetişen ve bir
 etiketler: semizotu yetiştirme, semizotu ekimi, yazlık yeşillikler, saksıda yeşillik, kolay sebzeler
 gorsel: p9-semizotu
 gorsel_alt: Toprağı kaplayan etli yapraklı semizotu bitkileri
-urunler: altinvadi-semizotu-tohumu-10-gr, solucan-gubreli-sebze-topragi
+urunler: altinvadi-semizotu-tohumu-10-gr, solucan-gubreli-sebze-topragi, sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Semizotu yetiştirme son derece kolaydır: Tohumlar toprak ısındıktan sonra, ilkbahar sonundan yaz ortasına kadar toprağın yüzeyine serpilir ve üzeri örtülmez, çünkü ışıkta çimlenir. Güneşli yer, süzek toprak ve az su yeterlidir. Ekimden 4-6 hafta sonra sürgün uçları kesilerek hasat edilir; çiçeklenmeden toplamak yayılmayı önler.
 @govde
 Semizotu yetiştirme, sebze bahçesine yeni başlayanlar için en kolay ve en hızlı sonuç veren denemelerden biridir. Semizotu, etli yaprakları, hafif ekşimsi tadı ve gevrek yapısıyla yaz sofralarının vazgeçilmezidir. Yoğurtlu semizotu salatası, zeytinyağlı semizotu ve kıymalı semizotu yemeği, akla ilk gelen lezzetlerdendir. Doğada pek çok bahçede ve tarlada kendiliğinden biten bu bitki, aslında son derece dayanıklı ve az bakım isteyen bir türdür. Sıcağa, kuraklığa ve fakir topraklara kolayca uyum sağlar. Aralık ayı semizotu ekimi için uygun bir dönem değildir; ama gelecek yazın sebze planına bu kolay yeşilliği eklemek ve tohumları temin etmek için iyi bir zamandır.
@@ -597,7 +595,7 @@ ozet: Can eriğinden mürdüm eriğine, erik ağaçları cömert ama dengeli bir
 etiketler: erik ağacı gübreleme, erik bakımı, meyve ağacı gübreleme, organik gübre, sert çekirdekli meyveler
 gorsel: p9-erik-gubre
 gorsel_alt: Dalında olgunlaşan mor erikler
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Erik ağacı gübreleme, kış aylarında taç izdüşümüne serilen organik gübreyle başlar. Çiçeklenmeden sonra ölçülü azot, meyveler büyürken potasyum desteklenir. Erik, fazla azotla beslendiğinde bol sürgün yapar, meyve kalitesi düşer ve hastalıklara açık hâle gelir. Yaz sonunda azotlu gübre verilmez; program toprak analizine göre ayarlanmalıdır.
 @govde
 Erik ağacı gübreleme, bahar başında beyaz çiçeklerle donanan, yazın da dalları eğilecek kadar meyve veren bu cömert ağacın sağlığını korumanın temel adımlarından biridir. Erik, Türkiye'nin hemen her bölgesinde yetişen, iklim ve toprak konusunda oldukça uyumlu bir meyve ağacıdır. İlkbaharın ilk müjdecisi ekşi can eriğinden, yaz sonunda olgunlaşan mor mürdüm eriğine ve sarı papaz eriğine kadar pek çok çeşidi vardır. Bu çeşitlilik, beslenme ihtiyacında da küçük farklılıklar yaratır; ama temel ilkeler aynıdır. Aralık ayı, erik ağaçlarının dinlendiği ve kış beslemesinin yapıldığı en uygun dönemdir. Bu yazıda eriğin besin ihtiyacını ve gübreleme takvimini anlatıyoruz.

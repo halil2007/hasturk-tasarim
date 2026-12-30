@@ -9,7 +9,7 @@ seo_baslik: Serada Gübre Eriyiği: Damla Gübreleme, EC ve pH
 seo_aciklama: Serada gübre eriyiği hazırlarken stok tankı ve enjektör oranı, tartıyla çözme, EC ölçümü, pH ve tıkanma önlemini üniversite yayınlarıyla adım adım anlattık.
 ozet: Serada gübre eriyiği, damla sulama hattına enjektörle karıştırılan konsantre besin çözeltisidir; stok tankı enjektör oranına göre hazırlanır, gübre hacimle değil tartıyla çözülür ve eriyik gerçekte hatta ne kadar gübre gittiği EC ölçümüyle kontrol edilir. Hazırlık, pH ve tıkanma, tank oranı hesabını ve ölçüm adımlarını yazdık.
 etiketler: gübre eriyiği, fertigasyon, damla gübreleme, EC ölçümü, enjektör, stok tankı, sera gübreleme
-gorsel: bekliyor
+gorsel: serada-gubre-eriyigi
 gorsel_alt: Serada damla hattına bağlı gübre enjektörü, stok tankı ve elde EC ölçer
 urunler: hasturk-sivi-solucan-gubresi
 kisaca: Serada gübre eriyiği, gübreyi stok tankında konsantre çözüp enjektörle damla hattına karıştırma düzenidir. Stok konsantrasyonu enjektör oranına göre belirlenir, gübre hacimle değil tartıyla ve çözünürlük sınırını aşmadan çözülür. Hatta gerçekte ne kadar gübre gittiğini gübre torbasındaki EC değeri değil, enjektör sonrası sulama suyunun EC ölçümü gösterir.

@@ -48,7 +48,7 @@ Sardunya süzek, besince orta düzeyde bir toprak ister. Fazla zengin ve su tuta
 
 Büyüme döneminin başında dengeli bir besinle başlayın, çiçeklenme başladıktan sonra iki üç haftada bir fosfor ve potasyum ağırlıklı bir çiçek besini verin. Azotu yüksek gübreler sardunyayı gürleştirir ama çiçek sayısını azaltır. Gübre etiketindeki sayıların anlamını [NPK nedir](/npk-nedir-gubre-etiketi) yazımızda anlattık.
 
-[ürün:florist-cicekli-bitkiler-sivi-konsantre-bitki-besini,tarm-petal-power-cicekli-bitki-besini-sprey-500-ml]
+[ürün:florist-cicekli-bitkiler-sivi-konsantre-bitki-besini]
 
 ## Solan çiçekleri koparın
 
@@ -221,6 +221,7 @@ C: En sık neden fazla su ve ağır, ıslak topraktır. Kökler suda kaldığın
     slug: 'lale-sogani-dikimi',
     kategori: 'ekim-takvimi',
     baslik: 'Lale Soğanı Dikimi: Zamanı, Derinliği ve Saksıda Katmanlı Dikim',
+    seo_baslik: 'Lale Soğanı Dikimi: Zamanı, Derinliği ve Saksıda Dikim',
     ozet: 'İlkbaharda renk cümbüşü için soğanlar sonbaharda dikilir. Lale, sümbül ve nergis soğanlarının dikim zamanı, derinliği ve saksıda dikimini anlattık.',
     seo_aciklama: 'Lale soğanı dikimi ne zaman ve nasıl yapılır? Dikim zamanı, derinliği ve aralığı, saksıda katmanlı dikim ve çiçeklenme sonrası lale bakımı.',
     odak: 'lale soğanı dikimi',
@@ -276,7 +277,7 @@ Soğanların en büyük düşmanı ıslak topraktır; su biriken toprakta soğan
 - Toprağı organik maddeyle zenginleştirmek kök gelişimini destekler; ancak taze ve olgunlaşmamış gübre kullanmayın.
 - Saksıda dikimde mutlaka drenaj delikli bir saksı ve süzek bir çiçek toprağı kullanın.
 
-[ürün:hg-cicek-topragi,raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi,raco-bahce-el-kuregi]
 
 ## Adım adım dikim
 

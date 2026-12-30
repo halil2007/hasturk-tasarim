@@ -96,7 +96,7 @@ ozet: Kışın camın dibindeki bitki üşür mü, kalorifer başındaki bitki n
 etiketler: salon bitkileri, sıcaklık, soğuk zararı, kış bakımı, kalorifer
 gorsel: p23-salon-bitkisi-sicaklik
 gorsel_alt: Pencere kenarında saksılarda duran kaktüsler
-urunler: florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, galvaniz-oda-ve-balkon-rafi-iskeleti-4-katli-88x46x153-cm
+urunler: florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Salon bitkilerinin çoğu gündüz 18–24 °C, gece biraz daha serin bir ortamda rahat eder. Tropikal türlerin önemli bir kısmı 12–15 °C'nin altında üşüme belirtileri göstermeye başlar. Soğuk cama değen yapraklar, kapı önü cereyanı ve kalorifer başındaki sıcak kuru hava en sık sorunlardır.
 @govde
 Kışın evdeki bitkilere en çok sorulan sorulardan biri: "Bitkim üşüyor mu?" Pencerenin dibindeki monsteranın yaprakları kararır, kapının yanındaki kauçuk yapraklarını döker, kaloriferin üstündeki pothos ise kurur. Bu sorunların ortak noktası sıcaklıktır. Salon bitkisi sıcaklık ihtiyacını bilmek, kış aylarında bitkileri doğru yere yerleştirmenin ve kayıpları önlemenin ilk adımıdır. Bu yazıda salon bitkilerinin hangi sıcaklıkta rahat ettiğini, kaç derecede üşüdüğünü ve evde doğru yeri nasıl bulacağınızı anlatıyoruz.
@@ -147,9 +147,7 @@ Soğuk zararı gören yapraklar genellikle eski hâline dönmez. Bitkiyi daha s�
 
 Salon bitkisi sıcaklık açısından evin her köşesinde aynı koşulları bulamaz. Kışın salon bitkisi için ideal yer; aydınlık, soğuk cama değmeyen, ısı kaynağından en az bir iki metre uzak ve cereyansız bir köşedir. Evinizde böyle bir yer bulmak zorsa birkaç basit ölçüm yapabilirsiniz: Bir oda termometresini birkaç gün farklı noktalara koyarak gece ve gündüz sıcaklıklarını not edin. Bu küçük deney, evinizin hangi köşesinin bitkiler için en uygun olduğunu gösterir.
 
-Pencere önüne konan bir bitki rafı, kış güneşinden en iyi şekilde yararlanırken bitkileri camdan uygun mesafede tutmanın pratik bir yoludur. Oda ve balkon rafı, ürün açıklamasına göre 88 × 46 × 153 cm ölçüsünde, 4 katlı ve hem iç hem dış mekânda kullanılabilen galvaniz bir raf iskeletidir; tablaları ihtiyaca göre kestirilir.
-
-[ürün:galvaniz-oda-ve-balkon-rafi-iskeleti-4-katli-88x46x153-cm]
+Pencere önüne konan katlı bir bitki rafı, kış güneşinden en iyi şekilde yararlanırken bitkileri camdan uygun mesafede tutmanın pratik bir yoludur. Raf ölçüleri ve yerleşim için [bitki rafı seçimi](/bitki-rafi) yazımıza göz atabilirsiniz.
 
 ## Sıcaklığa göre sulama ve besleme
 
@@ -370,7 +368,7 @@ ozet: Yaprak koltuklarında pamuk gibi beyaz kümeler mi gördünüz? Bu, salon 
 etiketler: unlu bit, salon bitkisi zararlıları, sukulent, orkide, bitki bakımı
 gorsel: p23-unlu-bit
 gorsel_alt: Bitki gövdesine yapışmış beyaz, mumsu bir unlu bit
-urunler: genel-saksi-topragi-ozel-karisim, kaktus-ve-sukulent-topragi, hasturk-sivi-solucan-gubresi
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53, genel-saksi-topragi-ozel-karisim, kaktus-ve-sukulent-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Unlu bit, bitki özsuyunu emen, beyaz mumsu bir tabakayla kaplı küçük bir zararlıdır. Yaprak koltuklarında, gövde boğumlarında ve yaprak altlarında pamuk gibi kümeler oluşturur, yaprakları yapışkan bırakır. Hafif bulaşmada bitki diğerlerinden ayrılır, kümeler ıslak bir pamukla tek tek silinir ve kontrol düzenli olarak tekrarlanır.
 @govde
 Bir sabah bitkinizin yaprak koltuklarında küçük, pamuk ya da un serpilmiş gibi görünen beyaz kümeler fark ettiniz. İlk bakışta toz ya da küf sanılabilir; ancak yakından baktığınızda bu kümelerin içinde küçük, beyaz, yavaş hareket eden böcekler görürsünüz. Bu, salon bitkilerinin en inatçı zararlılarından biri olan unlu bittir. Bu yazıda bu zararlıyı nasıl tanıyacağınızı, neden çoğaldığını ve kimyasal ilaç kullanmadan nasıl temizleyebileceğinizi anlatıyoruz.

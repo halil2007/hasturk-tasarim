@@ -9,7 +9,7 @@ seo_baslik: Dünya Su Günü: Bahçede Su İhtiyacı ve Tasarruf
 seo_aciklama: Dünya Su Günü 22 Mart'ta anılır; tarım tatlı su çekimlerinin yaklaşık %70'ini kullanır. Sebze bahçesinin haftalık su ihtiyacı ve beş tasarruf yolu.
 ozet: 22 Mart Dünya Su Günü'nde bahçede en çok işe yarayan soru şu: sebzem haftada gerçekte ne kadar suya ihtiyaç duyar? FAO'nun tarım ve su verisini, üniversite kaynaklarındaki haftalık 25 mm başlangıç değerini, litre hesabını ve beş somut tasarruf yöntemini anlattık.
 etiketler: dünya su günü, su tasarrufu, bahçe sulama, malç, damla sulama, sebze su ihtiyacı
-gorsel: bekliyor
+gorsel: p35-dunya-su-gunu-bahcede
 gorsel_alt: Damla sulama hattından sebze sırasına sızan su damlaları ve malçla örtülü toprak
 urunler: leonardit-organik-toprak-duzenleyici, chrysamed-envira-subon-akilli-su-boncuklari-400-gr, moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-38-190x85
 kisaca: Dünya Su Günü her yıl 22 Mart'ta anılır. FAO, tarımın tatlı su çekimlerinin yaklaşık yüzde 70'ini kullandığını belirtir. Bahçede çoğu sebze için haftalık yaklaşık 25 mm (metrekareye 25 litre) su başlangıç değerdir; kumlu toprakta ve sıcak rüzgârda daha fazlası gerekir. Derin ve seyrek sulama, malç ve damla sulama suyu en çok koruyan üç yoldur.

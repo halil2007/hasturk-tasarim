@@ -9,7 +9,7 @@ seo_baslik: Ortanca Çoğaltma: Çelik ve Daldırmayla Yeni Bitki
 seo_aciklama: Ortanca çoğaltma çelikle ve daldırmayla yapılır: yaz başında çiçeksiz yeşil sürgünden 8-13 cm kesin, nemli ortamda köklendirin. Zamanı ve adımları öğrenin.
 ozet: Ortanca bir dal kesilip köklendirilebilir ama zamanı ve ortamı önemlidir. Yaz başı yeşil sürgün çeliğini, bahardan başlayan daldırmayı, köklenme ortamını, ilk haftaların gölge ve nem bakımını ve ilk kış koruması ile ilk çiçek beklentisini anlattık.
 etiketler: ortanca çoğaltma, ortanca çeliği, daldırma, yeşil çelik, köklendirme, bahçe çiçeği
-gorsel: bekliyor
+gorsel: p38-ortanca
 gorsel_alt: Nemli ortamda köklenmeye bırakılmış genç ortanca çelikleri ve yanında ana bitkiden kesilen dal
 urunler: tarim-perliti, yaban-mersini-ve-ortanca-topragi
 kisaca: Ortanca çoğaltma mümkündür: yaz başında çiçek açmamış yeşil bir sürgünden 8-13 cm uzunlukta, en az iki boğumlu bir çelik alıp nemli ve süzek ortamda parlak gölgede köklendirin. Birkaç hafta içinde kök gelişir. Bahardan başlayarak daldırma yöntemi de uygulanır; özel alet gerekmez.
@@ -135,7 +135,7 @@ seo_baslik: Pothos Çeşitleri: Neon, Marble Queen ve Golden Farkı
 seo_aciklama: Pothos çeşitleri aynı türün formlarıdır; bakım temeli aynı, fark ışıkta: alacalı Marble Queen daha çok ışık ister, Golden ve Neon daha toleranslıdır.
 ozet: Golden, Marble Queen, Neon ve Pearls and Jade aynı tür bitkinin farklı formlarıdır. Bakımın büyük bölümü ortaktır; fark ışık ihtiyacı, alacanın korunması, büyüme hızı ve güneş yanığı riskindedir. Çeşitlerin yaprak ve ışık farkını tabloyla anlattık.
 etiketler: pothos çeşitleri, golden pothos, marble queen, neon pothos, salon sarmaşığı, alacalı yaprak
-gorsel: bekliyor
+gorsel: p38-pothos
 gorsel_alt: Yan yana sıralanmış altın benekli, krem alacalı ve parlak limon yeşili yapraklı üç pothos saksısı
 urunler: hg-salon-sarmasigi-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Pothos çeşitleri aynı türün (Epipremnum aureum) formlarıdır ve temel bakımları aynıdır: parlak dolaylı ışık, toprak kuruyunca sulama, süzek toprak. Fark ışıktadır: alacalı Marble Queen ve Pearls and Jade desenlerini korumak için daha çok ışık ister, Neon yaprak rengini parlak ışıkta en iyi gösterir, Golden en toleranslı olandır.
@@ -233,7 +233,7 @@ seo_baslik: Meyve Ağacı Dal Desteği: Kırılan Dalı Nasıl Kurtarırsınız?
 seo_aciklama: Meyve ağacı dal desteği için önce meyveyi seyreltin, sonra eğik direk ya da bağla dalı taşıyın. Kırılma riskini ve kurtarma adımlarını öğrenin.
 ozet: Meyve yükü, rüzgâr ya da ıslak kar altında bükülen dalı kurtarmanın yolu önce meyve seyreltmek, sonra çatallı direk, ip ya da tel sistemiyle desteklemektir. Hangi ağaçta ne gerektiğini, güvenli kurulumu, yarılmış dalı toparlamayı ve kış budamasıyla önlemeyi anlattık.
 etiketler: meyve ağacı dal desteği, dal kırılması, meyve seyreltme, çatallı direk, genç ağaç, ağaç yükü
-gorsel: bekliyor
+gorsel: p38-dal-destek
 gorsel_alt: Meyve yüküyle yere doğru eğilmiş bir dalın altına yerleştirilmiş çatallı ahşap direk
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Meyve ağacı dal desteği için ilk çare yükü azaltmaktır: dalın ucundaki meyveyi seyreltin. Sonra eğik yerleştirilmiş, tepesi çatallı ya da oluklu bir direk, ağacın gövdesine bağlanan ip ya da tel sistemiyle dalı taşıyın. Gövde güçlüyse ip kullanılır; yarılmış dalı tel yerine yumuşak bağla toparlayın.
@@ -336,7 +336,7 @@ seo_baslik: Domates Alt Yaprak Sararması: Normal mi, Alarm mı?
 seo_aciklama: Domates alt yaprak sararması bazen yaşlanmanın doğal sonucudur, bazen yaprak lekesi ya da su ve besin dengesizliği işaretidir. Lekeye bakarak ayırın.
 ozet: Alt yaprakların sararması domateste her zaman hastalık değildir. Lekesiz, yavaş ve yalnız en alt yapraklarda olan sararma çoğu zaman doğaldır; lekeli, halkalı ya da hızlı yayılan sararma ise Septoria, erken yanıklık, aşırı su ya da besin eksikliğine işaret edebilir. Ayırma yöntemini anlattık.
 etiketler: domates alt yaprak sararması, septoria, erken yanıklık, azot eksikliği, domates bakımı, yaprak lekesi
-gorsel: bekliyor
+gorsel: p38-domates-sararma
 gorsel_alt: Alt yaprakları sararmış genç bir domates bitkisi ve üst yapraklarda taze yeşil sürgünler
 urunler: biosas-home-genel-kullanim-sivi-bitki-besini-500-ml
 kisaca: Domates alt yaprak sararması lekesizse, yalnız en alttaki bir iki yaprakla sınırlıysa ve yavaş ilerliyorsa çoğunlukla doğaldır. Yapraklarda halkalı büyük lekeler ya da küçük yuvarlak lekeler ve siyah noktalar varsa mantar hastalığı (erken yanıklık, Septoria) alarmdır. Aşırı su, azot ve magnezyum eksikliği de kontrol edilir.
@@ -442,7 +442,7 @@ seo_baslik: Elmada Acı Benek: Meyvede Kahverengi Çukurlar
 seo_aciklama: Elmada acı benek, meyvede kalsiyum eksikliğiyle ilişkili kahverengi çukur lekeleridir. Nedenleri, düzensiz sulama ve fazla azotun rolünü, önlemleri öğrenin.
 ozet: Elma kabuğunda çökük kahverengi lekeler ve altında kuru, süngerimsi et acı benek belirtisidir ve meyvede kalsiyum yetersizliğiyle ilişkilidir. Nedenlerini, risk etkenlerini, düzensiz sulamanın ve fazla azotun etkisini, karaleke ile ayırımını ve ev bahçesinde önlemleri anlattık.
 etiketler: elmada acı benek, bitter pit, kalsiyum eksikliği, elma hastalığı, düzensiz sulama, fazla azot
-gorsel: bekliyor
+gorsel: p38-aci-benek
 gorsel_alt: Kabuğunda koyu kahverengi çökük lekeler bulunan kesilmiş bir elma ve yanındaki sağlam elma
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Elmada acı benek, meyve kabuğunda çökük kahverengi lekeler ve altında kuru, süngerimsi et oluşturan fizyolojik bir bozukluktur; meyvedeki kalsiyum yetersizliğiyle ilişkilidir. Fazla azot, düzensiz sulama, iri meyve ve az meyve yükü riski artırır. Dengeli beslenme, düzenli sulama ve meyve yükünün ayarlanması temel önlemlerdir.
@@ -551,7 +551,7 @@ seo_baslik: Mayıs Ayında Hangi Meyve Fidanları Dikilir? Tüplü Fidan
 seo_aciklama: Mayıs ayında hangi meyve fidanları dikilir? Çıplak köklü fidan mevsimi geçti; tüplü fidan, çilek ve ılık bölge türleri su ve gölge desteğiyle dikilebilir.
 ozet: Mayısta çıplak köklü fidan dönemi bitmiştir ama tüplü fidan, çilek ve ılık bölgede bazı türler sulama ve gölge desteğiyle dikilebilir. Hangi fidanın dikilebileceğini, sıcakta nasıl dikim yapılacağını, ilk haftaların sulama düzenini ve geç kalındıysa bekleme seçeneğini anlattık.
 etiketler: mayıs ayında hangi meyve fidanları dikilir, tüplü fidan, meyve fidanı dikimi, çilek fidesi, geç dikim, sulama
-gorsel: bekliyor
+gorsel: p38-tuplu-fidan
 gorsel_alt: Tüpünden çıkarılmış kök topaklı genç meyve fidanı ve yanında hazırlanmış dikim çukuru
 urunler: hg-fidan-topragi, albion-cilek-fidesi-6-adet
 kisaca: Mayıs ayında çıplak köklü fidan dönemi geçmiştir; dikilebilecek olanlar tüplü, kök topaklı fidanlardır. Tüplü elma, armut, erik, çilek ve ılık bölgelerde incir gibi türler düzenli sulama ve gölgeyle dikilebilir. Çok sıcak ve kuru günlerde dikimi ertelemek ya da fidanı gölgede kabında tutmak daha güvenlidir.
@@ -579,7 +579,7 @@ Aşağıdaki tablo mayısta hangi fidan tipinin dikilebileceğini ve dikkat nokt
 | Narenciye, incir, nar (ılık bölgelerde tüplü) | Don riski geçtikten sonra uygun | Sıcak günlerde gölge ve sulama |
 | Meyve ağacı fidanı (sıcak dalga öngörülüyorsa) | Ertelemek daha güvenli | Fidanı gölgede kabında bekletin |
 
-Bu tablo genel bir çerçevedir; bölgenin iklimi ve o yılın havası belirleyicidir. Iç bölgelerde mayıs hâlâ serin ve yağışlı olabilir, ılık kıyılarda ise sıcaklar başlamıştır. Yerel fidan satıcısının önerisi ve tarım müdürlüğünün bölge bilgisi bu konuda değerlidir.
+Bu tablo genel bir çerçevedir; bölgenin iklimi ve o yılın havası belirleyicidir. İç bölgelerde mayıs hâlâ serin ve yağışlı olabilir, ılık kıyılarda ise sıcaklar başlamıştır. Yerel fidan satıcısının önerisi ve tarım müdürlüğünün bölge bilgisi bu konuda değerlidir.
 
 ## Mayıs ve sıcak: asıl sınav sulamadır
 

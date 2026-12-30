@@ -42,8 +42,6 @@ Bu düzenin pratik anlamı şudur: Depo ürünü soğutmak için değil, soğuk 
 
 Bu tablo, her ürüne tek bir değer uygulanamayacağını gösterir. Domates gibi bazı sebzeler soğuğa duyarlıdır; buzdolabı gibi çok soğuk bir ortamda tadı ve dokusu bozulur. Armut ve elma gibi meyveler ise donma noktasına yakın sıcaklıkta aylarca bekleyebilir. Bu değerler örnektir; kendi ürününüz ve çeşidiniz için güncel teknik kaynaklara ya da bölgenizdeki il tarım müdürlüğüne danışın.
 
-[ürün:hasturk-kati-solucan-gubresi]
-
 ## Hasat sonrası hızlı soğutma
 
 Soğuk depolamanın en önemli kuralı, ürünün hasattan sonra mümkün olan en kısa sürede soğutulmasıdır. Kaynaklar meyvelerin hasattan sonra birkaç saat içinde soğutulması gerektiğini ve sebzelerde de hasat sonrası işletmeye gelir gelmez soğutmanın kalite kaybını azalttığını belirtir. Tarlada güneşte bekleyen kasa, saatler içinde değerinin bir kısmını kaybeder. Bu nedenle ürünü hasat ederken gölgeye alın, kasaları serin saatlerde toplayın ve mümkünse depoya yakın bir noktadan taşıyın.
@@ -161,7 +159,7 @@ seo_baslik: Çimde Mantar Çıkması: Peri Halkası ve Nedenleri
 seo_aciklama: Çimde mantar neden çıkar? Gömülü odun ve organik madde, nemli hava, peri halkası türleri, mantarları temizleme ve çimi koruma yolları.
 ozet: Yağmurdan sonra çimde bir gecede beliren mantarlar çoğu zaman çimin hastalığı değil, toprağın altındaki organik maddeyle beslenen mantarın meyvesidir. Çimde mantar çıkmasının nedenlerini, peri halkası türlerini, mantarları temizleme ve altındaki odun ya da çürüntüyü bulup giderme yollarını üniversite uzatma kaynaklarına dayanarak anlattık.
 etiketler: çimde mantar, peri halkası, çim mantarı, gömülü odun, nemli çim, mantar temizleme
-gorsel: bekliyor
+gorsel: p30-cimde-mantar-cikmasi
 gorsel_alt: Nemli yeşil çimde halka biçiminde sıralanmış küçük açık renkli mantarlar
 urunler: cim-kapama-topragi-leonarditli-formul
 kisaca: Çimde mantar, toprak altındaki gömülü odun, kök, çim keçesi ya da inşaat artığı gibi organik maddeyle beslenen mantarların meyvesidir; uzun nemli havadan sonra belirir. Peri halkası, bu mantarların halka biçiminde yayılmasıdır: Bazı halkalar çimi koyu yeşil yapar, bazıları kurutur. Mantarlar toplanabilir; kalıcı çözüm gömülü organik maddeyi gidermektir.

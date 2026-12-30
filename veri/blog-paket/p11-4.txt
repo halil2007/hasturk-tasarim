@@ -79,7 +79,7 @@ Kök boğazı çürüklüğünün belirtileri; susuzluk, verticillium ve fusariu
 
 Erken fark edilen durumlarda, özellikle ağaçlarda, gövde dibindeki toprağı birkaç santimetre uzaklaştırarak kök boğazının havalanmasını ve kurumasını sağlamak ilerlemeyi yavaşlatabilir. Sulamayı azaltın ve drenajı iyileştirin. Saksı bitkilerinde bitkiyi saksıdan çıkarın, çürük kökleri temiz bir makasla kesin, sağlıklı kısımları yeni, süzek bir toprağa ve temiz bir saksıya dikin. Kök boğazı tamamen çevrelenmiş ve kararmışsa bitkiyi kurtarmak genellikle mümkün değildir.
 
-Ticari meyve bahçelerinde kimyasal mücadele gerekebilir; bu durumda uygulanacak yöntem ve ürünler müşteri hizmetlerimizin önerisine göre belirlenmelidir.
+Ticari meyve bahçelerinde kimyasal mücadele gerekebilir; bu durumda uygulanacak yöntem ve ürünler için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Saksı bitkilerinde sık görülen hata
 
@@ -212,7 +212,7 @@ Her analiz sonucunu tarihiyle birlikte saklayın. Birkaç yıl arayla yapılan a
 
 ## Analizden sonra
 
-Analiz sonuçlarını müşteri hizmetlerimize danışarak değerlendirin. Sonuçlar organik maddenin düşük olduğunu gösteriyorsa, toprağa düzenli olarak olgun kompost ve organik gübre eklemek uzun vadede en etkili iyileştirmedir. Organik maddenin önemi için [toprakta organik madde](/toprakta-organik-madde) yazımıza göz atabilirsiniz.
+Analiz sonuçlarını analizi yapan laboratuvarla ya da bir ziraat mühendisiyle birlikte değerlendirin. Sonuçlar organik maddenin düşük olduğunu gösteriyorsa, toprağa düzenli olarak olgun kompost ve organik gübre eklemek uzun vadede en etkili iyileştirmedir. Organik maddenin önemi için [toprakta organik madde](/toprakta-organik-madde) yazımıza göz atabilirsiniz.
 
 [ürün:organik-toprak]
 
@@ -239,7 +239,7 @@ ozet: Fırfırlı, kokulu çiçekleriyle karanfil, hem bahçelerin hem de çiçe
 etiketler: karanfil yetiştirme, dianthus, kesme çiçek, çok yıllık çiçekler, çiçek tohumu
 gorsel: p11-karanfil
 gorsel_alt: Pembe, fırfırlı yapraklı karanfil çiçekleri
-urunler: arzuman-karanfil-cicegi-tohumu-100-adet, hg-cicek-topragi, budama-makasi
+urunler: arzuman-karanfil-cicegi-tohumu-100-adet, hg-cicek-topragi
 kisaca: Karanfil, tam güneş ve çok süzek, hafif kireçli toprak seven bir çiçektir. Tohumdan ilkbaharda ya da yaz sonunda, çelikten ise ilkbahar ve yaz başında kolayca çoğaltılır. Kökleri ıslak toprağa dayanmaz; toprak kuruyunca sulanır. Uzun saplı çeşitlerde yan tomurcuklar alınarak tek ve iri çiçek, solan çiçekler kesilerek uzun çiçeklenme sağlanır.
 @govde
 Karanfil yetiştirme, hem güzel hem de kokulu bir bahçe isteyenler için yüzyıllardır sevilen bir uğraştır. Karanfiller (Dianthus), fırfırlı kenarlı çiçekleri ve çoğu türde baharatı andıran tatlı kokularıyla tanınır. Anadolu'da da çok sayıda yabani karanfil türü doğal olarak yetişir ve Osmanlı döneminden beri karanfil, motiflerde ve bahçelerde önemli bir yer tutar. Bugün hem bahçede çok yıllık bir çiçek olarak hem de kesme çiçek olarak yetiştirilir. Karanfil güneşi, süzek toprağı ve serin geceleri sever; doğru yerde ve doğru toprakta oldukça az bakımla yıllarca çiçek açar. Bu yazıda karanfili tohumdan ve çelikten nasıl yetiştireceğinizi, bakımını ve bol çiçek almanın püf noktalarını anlatıyoruz.
@@ -338,7 +338,7 @@ ozet: Yazın bahçeden koparılan çıtır salatalığın tadı bambaşkadır. S
 etiketler: salatalık yetiştirme, sırık salatalık, yazlık sebzeler, balkonda sebze, kabakgiller
 gorsel: p10-salatalik
 gorsel_alt: Yaprakları arasında küçük salatalıklar gelişen yeşil salatalık bitkisi
-urunler: altinvadi-salatalik-tohumu-sirik-f1-5-gr, solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi
+urunler: altinvadi-salatalik-tohumu-sirik-f1-5-gr, solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Salatalık sıcak seven, hızlı büyüyen bir yazlık sebzedir; toprak sıcaklığı 16-18 °C'yi geçince ekilir. Sırık çeşitler destekle dikey, yer çeşitleri yayılarak yetişir. Verimli, süzek toprak ve özellikle meyve döneminde düzenli sulama ister; susuzluk acılaşmaya yol açar. Meyveler çok büyümeden, düzenli toplanmalıdır.
 @govde
 Salatalık yetiştirme, yaz bahçesinin en keyifli ve en hızlı sonuç veren işlerinden biridir. Tohum ekildikten sadece birkaç hafta sonra bitkiler çiçek açar ve kısa süre içinde ilk salatalıklar sofraya gelir. Hindistan kökenli salatalık, kabak, kavun ve karpuzla aynı aileden, kabakgillerden gelir ve sıcağı, güneşi, suyu çok sever. Bahçede sırıklara sardırarak dikey, ya da yere yayarak yetiştirilebilir; balkonda büyük bir saksıda bile bol ürün verebilir. Aralık ve ocak ayları tohum seçmek ve bahçe planını yapmak için idealdir; ılık bölgelerde ve seralarda ise kış sonunda fide hazırlığına başlanabilir. Bu yazıda salatalığı tohumdan hasada nasıl yetiştireceğinizi anlatıyoruz.
@@ -625,7 +625,7 @@ ozet: Karıncalar bahçenin en çalışkan canlılarıdır; toprağı havalandı
 etiketler: bahçede karınca, karınca ve yaprak biti, saksıda karınca, doğal zararlı yönetimi, bahçe ekosistemi
 gorsel: p11-karinca
 gorsel_alt: Yeşil yapraklar üzerinde dolaşan karıncalar
-urunler: tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi
 kisaca: Karıncalar çoğu zaman bitkilere doğrudan zarar vermez; toprağı havalandırır ve ayrışmaya katkı sağlar. Asıl sorun, tatlı salgıları için yaprak bitlerini korumalarıdır. Bitlerle mücadele edildiğinde karıncalar da azalır. Ağaç gövdesine yapışkan bant, saksı yuvalarında toprak yenileme ve düzenli sulama, kimyasala gerek kalmadan dengeyi sağlar.
 @govde
 Bahçede karınca görmek çoğu kişiyi hemen telaşlandırır. Oysa karıncalar bahçenin en çalışkan ve çoğu zaman en faydalı sakinlerindendir. Toprakta açtıkları tüneller havalanmayı ve suyun derinlere inmesini kolaylaştırır, taşıdıkları yaprak ve böcek kalıntıları organik maddeye dönüşür, bazı türleri de zararlı böceklerin yumurta ve larvalarıyla beslenir. Sorun, karıncaların belirli koşullarda dengeyi bozmasıyla başlar: yaprak bitlerini koruyup çoğaltmaları, saksıların içine yuva kurmaları, tohum yataklarından tohum taşımaları gibi. Kış aylarında karıncalar toprağın derinliklerinde dinlenir; bu sakin dönem, bahar gelmeden önce sorunun kaynağını anlamak ve planı kurmak için iyi bir zamandır. Bu yazıda karıncaların bahçedeki rolünü, hangi durumlarda sorun olduklarını ve toprağa zarar vermeden nasıl dengelenebileceklerini anlatıyoruz.
@@ -650,7 +650,7 @@ Karınca yuvaları küçük birer toprak işleme makinesi gibidir. Her gün yüz
 
 Bahçede karınca sorununun çözümü çoğu zaman karıncaların kendisinde değil, besin kaynaklarındadır. Yaprak biti, unlu bit ve kabuklu bit kontrol altına alındığında karıncaların bitki üzerindeki trafiği kendiliğinden azalır. Yaprak bitlerini tazyikli suyla yıkamak, ağır bulaşık sürgünleri kesmek ve neem yağı gibi bitki dostu uygulamaları düzenli yapmak ilk adımdır. Uğur böceği ve diğer doğal düşmanların bahçeye gelmesini sağlamak da dengeyi destekler. Yaprak bitiyle mücadele hakkında ayrıntılı bilgi için [yaprak biti](/yaprak-biti) ve [neem yağı](/neem-yagi) yazılarımıza göz atabilirsiniz.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
 
 Unlu bit ve kabuklu bit de karıncaları çeken tatlı salgılar bırakır. Özellikle narenciye, zakkum ve salon bitkilerinde bu zararlılar karıncalarla birlikte görülür. Kabuklu bit için [kabuklu bit](/kabuklu-bit) yazımız yol gösterecektir.
 

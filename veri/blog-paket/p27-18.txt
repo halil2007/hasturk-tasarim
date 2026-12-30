@@ -9,7 +9,7 @@ seo_baslik: Çerezlik Kabak Yetiştirme: Ekim, Sulama ve Hasat
 seo_aciklama: Çerezlik kabak yetiştirme: çekirdek kabağının ekim zamanı, toprak ısısı, kuru ve sulu koşul, hasat ve çekirdeği kurutma adımlarını anlattık.
 ozet: Çerezlik kabak yetiştirme, etinden çok çekirdeği için kabak üretmektir; yarı kurak bölgelerde nisan sonu ve mayıs başında, toprak yeterince ısınınca ekilir. Ekim zamanını, kuru ve sulu koşul farkını, gübre ve bakımı, hasat olgunluğunu ve çekirdeğin ayrılıp güneşte kurutulmasını yazdık.
 etiketler: çerezlik kabak, çekirdek kabağı, kabak çekirdeği, kabak ekimi, Kayseri, hasat ve kurutma
-gorsel: bekliyor
+gorsel: cerezlik-kabak
 gorsel_alt: Tarlada olgunlaşmış çerezlik kabaklar ve yanında kurumaya serilmiş kabak çekirdekleri
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Çerezlik kabak yetiştirme, çekirdek için yapılan kabak üretimidir ve Türkiye'de ağırlıkla Orta Anadolu'da, özellikle Kayseri'de yapılır. Tohum nisan sonu ile mayıs başında, toprak ısındıktan sonra ekilir; üretim büyük ölçüde kuru koşulda yapılır. Hasatta meyveler olgunlaşınca toplanır, çekirdek meyveden ayrılıp yıkanır ve güneşte kurutulur.
@@ -92,7 +92,7 @@ seo_baslik: Hardal Yetiştirme: Yeşil Gübre ve Tohum İçin
 seo_aciklama: Hardal yetiştirme: yeşil gübre, baharat ve yağ için ekim zamanı, tohum miktarı, sulama, çiçeklenmeden önce toprağa karıştırma ve hasat adımlarını anlattık.
 ozet: Hardal yetiştirme üç amaca hizmet eder: toprağı örten yeşil gübre, baharat olarak tohum ve yağ ile yeşillik. Her amaçta ekim zamanı, tohum miktarı ve hasat farklıdır; yeşil gübrede bitki tohum oluşturmadan sonlandırılır. USDA kaynağına dayalı ekim bilgilerini, ekim nöbeti ilişkisini ve bakımı yazdık.
 etiketler: hardal, yeşil gübre, örtü bitkisi, baharat, ekim nöbeti, Brassicaceae
-gorsel: bekliyor
+gorsel: hardal-yetistirme
 gorsel_alt: Sarı çiçek açmış hardal tarlası ve yakın planda hardal bitkisinin tohum kapsülleri
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Hardal yetiştirme, üç amaç için yapılır: yeşil gübre, baharat olarak tohum ve yağ. Yeşil gübre olarak USDA, hardalın tohum oluşturmadan sonlandırılmasını önerir; ABD koşullarında sonbahar ekimi için serpmede dekara yaklaşık 1–1,7 kg, mibzerde yaklaşık 0,6–1,3 kg tohum verilir. Türkiye için ilinizin tarım müdürlüğünden bölgesel öneri alın.

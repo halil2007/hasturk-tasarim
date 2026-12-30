@@ -9,7 +9,7 @@ seo_baslik: Biber Kırmızıya Dönmüyor: Yeşil Biber Ne Zaman Toplanır?
 seo_aciklama: Biber kırmızıya dönmüyor mu? Yeşil biberin olgunlaşma evresi, renk beklemenin tadı ve veriminize etkisi, ne zaman toplanacağı; üniversite kaynaklarıyla.
 ozet: Biber kırmızıya dönmüyorsa çoğu zaman sorun yoktur: Yeşil, olgunlaşmamış evredir ve renkli çeşitler daha sonra döner. Üniversite yayımlarına göre yeşil biber toplamak geçerlidir, renk beklemek tatlılık getirir ama zaman ve bazen verim kaybettirir. Karar tablosuyla anlattık.
 etiketler: biber kırmızıya dönmüyor, yeşil biber, biber olgunlaşması, biber hasadı, renkli biber, saksıda biber
-gorsel: bekliyor
+gorsel: p36-biber-kirmiziya-donmuyor
 gorsel_alt: Dalında yarısı yeşil, yarısı kırmızıya dönmüş bir dolmalık biber ve yanında henüz yeşil iki meyve
 urunler: arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik
 kisaca: Biber kırmızıya dönmüyorsa çoğunlukla hastalık yoktur; yeşil biber olgunlaşmamış evredir ve renkli çeşitler daha sonra kızarır. Üniversite yayımları yeşil toplamayı geçerli sayar; kırmızıyı beklemek tatlı ve vitaminli meyve getirir ama uzun sürer. Renkli çeşit ekmişseniz bekleyin, kızaran meyveyi hemen toplayın.
@@ -87,7 +87,7 @@ seo_baslik: Lifli Fasulye: Fasulye Neden Sert ve İplikli Olur?
 seo_aciklama: Lifli fasulye neden olur? Geç hasat, kuraklık stresi ve çeşit etkisi; fasulyenin ne zaman toplanması gerektiği ve kılçıksız çeşit seçimi için pratik rehber.
 ozet: Lifli fasulyenin üç nedeni vardır: geç hasat, çiçeklenmede su stresi ve lifli çeşit. Üniversite yayımlarına göre fasulyeyi tohum şişmeden, ince ve esnekken ve birkaç günde bir toplamak hem liften korur hem de verimi artırır. Nedenleri, hasat ölçüsünü ve önlemleri anlattık.
 etiketler: lifli fasulye, sert fasulye, taze fasulye hasadı, kılçıksız fasulye, fasulye sulama, oturak fasulye
-gorsel: bekliyor
+gorsel: p36-lifli-fasulye
 gorsel_alt: Elde tutulan ince ve düzgün yeşil taze fasulyelerin yanında kalın, kabarık tohumlu sert fasulyeler
 urunler: arzuman-simbo-oturak-fasulye-tohumu-50-gr
 kisaca: Lifli fasulyenin başlıca üç nedeni vardır: geç hasat, çiçeklenme döneminde kuraklık stresi ve lifli bir çeşit. Fasulyeyi tohumlar belirginleşip şişmeden, ince ve esnekken toplayın, birkaç günde bir kontrol edin ve çiçek açma döneminde toprağı kurutmayın. Kılçıksız bir çeşit lifi azaltır.

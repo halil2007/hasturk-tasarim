@@ -9,9 +9,9 @@ seo_baslik: Fidanlık Kurma: Çelik, Tohum ve Aşı Yatakları
 seo_aciklama: Fidanlık kurma rehberi: su ve yer seçimi, tohum yatağı, çelik yatağı ve aşı alanı düzeni, gölgeleme, sulama ve satıştan önce fidan üretici belgesi konusu.
 ozet: Küçük bir fidanlık, su kaynağına yakın, korunaklı ve düz bir alanda tohum yatağı, çelik yatağı ve şaşırtma-aşı bölümleriyle kurulur. Her bölümün toprağı, gölgesi ve sulaması farklıdır. Satış amaçlı fidan üretimi için fidan üretici belgesi konusu il müdürlüğünden öğrenilmelidir.
 etiketler: fidanlık kurma, fidanlık, tohum yatağı, çelik yatağı, aşı, şaşırtma, fidan üretimi
-gorsel: bekliyor
+gorsel: p33-fidanlik
 gorsel_alt: Hafif gölgelikle örtülmüş sıralı çelik yatakları ve tüplere dizilmiş genç fidanlar
-urunler: hg-fidan-topragi, galvaniz-saksi-ve-sasirtma-tezgahi-iskeleti-2-katli-128x66x88-cm, 45-goz-yuvarlak-fide-viyolu
+urunler: hg-fidan-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit-superfine-50-lt
 kisaca: Fidanlık kurma işi önce su ve yer seçimiyle başlar: Düz, korunaklı, taşkın olmayan ve temiz suya yakın bir yer seçin. Sonra tohum yatağı, çelik yatağı ve şaşırtma-aşı alanını ayrı bölümler olarak kurun; her yatağı gölgeleyin ve sulayın. Satış yapacaksanız fidan üretici belgesi için il müdürlüğüne başvurun.
 @govde
 Bahçesindeki iki üç meyve ağacından çelik alıp çoğaltan biri, bir süre sonra "bunu düzenli bir yerde yapsam" diye düşünür. Küçük bir fidanlık, bu düşüncenin planlı hâlidir: Tohum, çelik ve aşılı fidanların hepsinin kendi yatağı ve bakım düzeni vardır. Fidanlık kurma kararı verince en önemli sorular şunlardır: Yer neresi, su nereden gelecek, hangi yatak ne kadar yer kaplayacak ve ürettiğiniz fidanı satacak mısınız? Aşağıda küçük ölçekli bir fidanlık için adımları sırayla veriyoruz.
@@ -50,15 +50,17 @@ Tohum yatağının toprağı ince, hafif ve süzek olmalıdır. Ağır toprağı
 
 Çelikle çoğaltma, fidanlıkta en yaygın yöntemdir. USDA kitabına göre açık köklü fidanlıklarda çelikler hazırlanmış yataklara sıra hâlinde dikilir, konteyner fidanlıklarda ise özel tepsilerde köklendirilir ya da doğrudan kaplara dikilir. Küçük fidanlıkta hem yatak hem kap yöntemi uygulanabilir. Çelik dikildikten sonra en az iki hafta güneşten ve rüzgârdan korunmalıdır; USDA kaynağı bu süreyi bir gölgelik altında geçirmeyi önerir. Hormon ve ortam konusunda [odun çeliği ile çoğaltma](/odun-celigi), [perlitte çelik köklendirme](/perlitte-celik-koklendirme) ve [gül çeliği köklendirme](/gul-celigi-koklendirme) yazıları ayrıntı verir.
 
-[ürün:hg-fidan-topragi]
+[ürün:hg-fidan-topragi,hg-vermikulit-superfine-50-lt]
 
-Fidan toprağı ihtiyacı için HG Fidan Toprağı, ürün açıklamasında tohumdan çıkan, tüplü ya da açık köklü fidanların ilk gelişim dönemi için hazırlanan, orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren bir karışım olarak tanıtılıyor.
+Fidan toprağı ihtiyacı için HG Fidan Toprağı, ürün açıklamasında tohumdan çıkan, tüplü ya da açık köklü fidanların ilk gelişim dönemi için hazırlanan, orman toprağı, solucan gübresi, leonardit, pomza ve perlit içeren bir karışım olarak tanıtılıyor. Çelik yatağında ise ince taneli vermikülit işe yarar: HG Vermikülit Superfine, ürün açıklamasına göre suyu emip köklere yavaş yavaş verir, karışımı hafifletip havalandırır ve çelik köklendirmede kullanılır.
 
 ## Şaşırtma ve aşı alanı
 
 Fide ya da köklenmiş çelik, boyutu arttıkça daha büyük kaplara ya da tarlaya şaşırtılır. Bu alanda sulama, gölge ve çalışma yüksekliği önemlidir. Aşı yapmak için temiz bir tezgâh, keskin bıçak ve aşı bandı gerekir. Aşılı fidanın anaç ve kalem ilişkisini [aşılı fidan nedir](/asili-fidan-nedir) yazısında anlattık.
 
-Galvaniz Saksı ve Şaşırtma Tezgâhı İskeleti (2 katlı, 128×66×88 cm), ürün açıklamasına göre bel hizasında 88 cm çalışma yüksekliği sağlar, saksı doldurma ve şaşırtma için tasarlanmıştır ve altında depolama yeri bulunur; tablalar pakete dahil değildir. 45 Göz Yuvarlak Fide Viyolü ise kök sarmasını önleyen yapısıyla tohum çimlendirme ve fide yetiştirme için tanıtılıyor.
+Saksı doldurma ve şaşırtma bel hizasında, 85–90 cm yükseklikte bir tezgâhta daha az yorar; tezgâhın altı toprak torbası ve boş saksı için depo olur. Tohumdan fide çıkaracaksanız 45 Göz Yuvarlak Fide Viyolü, ürün açıklamasında kök sarmasını önleyen yapısıyla tohum çimlendirme ve fide yetiştirme için tanıtılıyor.
+
+[ürün:45-goz-yuvarlak-fide-viyolu]
 
 ## Gölgeleme, sulama ve hijyen
 
@@ -73,7 +75,7 @@ Galvaniz Saksı ve Şaşırtma Tezgâhı İskeleti (2 katlı, 128×66×88 cm), �
 ::: takvim
 Tohum soğuklama ve ekim | 11-3
 Odun çeliği alma ve dikme | 12-2
-Aşı | 2-4
+Aşı | 2-4,7-8
 Şaşırtma ve tüpe alma | 3-5
 Gölgeleme ve sık sulama | 5-9
 Fidan sökümü ve satış | 10-12
@@ -117,9 +119,9 @@ seo_baslik: Motorlu Tırpan Seçimi: Benzinli mi, Akülü mü?
 seo_aciklama: Motorlu tırpan seçimi nasıl yapılır? Benzinli ve akülü tırpanın alan, süre, ağırlık, gürültü ve bakım farkı; misina ve bıçak başlığı ile güvenlik kuralları.
 ozet: Motorlu tırpan seçiminde karar, alanın büyüklüğüne, otun cinsine ve çalışma süresine bağlıdır. Akülü tırpan küçük ve orta bahçede sessiz ve bakımsızdır; benzinli tırpan geniş alan ve sert ot için süre ve güç sunar. Hangisini seçerseniz seçin gözlük ve kulak koruması şarttır.
 etiketler: motorlu tırpan, tırpan seçimi, benzinli tırpan, akülü tırpan, misina, ot biçme, bahçe aletleri
-gorsel: bekliyor
+gorsel: p33-motorlu-tirpan
 gorsel_alt: Bahçe kenarında yabani otları kesen omuz askılı tırpan ve yanında yedek akü
-urunler: raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m, envaplas-esnek-yesil-cim-ayirici-ve-sinirlayici-25-metre, raco-bahce-el-kuregi
+urunler: gunomac-akulu-tirpan, gunomac-akulu-tirpan-bataryasi, raco-plastik-kenar-citi-bahce-cim-ve-cicek-ayraci-20-cm-x-9-m
 kisaca: Motorlu tırpan seçimi için üç soruya cevap verin: Alan ne kadar büyük, hangi ot kesilecek ve kaç saat çalışılacak? Küçük ve orta bahçe için akülü sessiz ve bakımsız bir seçimdir; geniş alan, sık çalı ve uzun çalışma için benzinli tırpan güç ve süre sunar. Gözlük, kulaklık ve güvenli mesafe her ikisinde de gereklidir.
 @govde
 Bahçenin kenarındaki otlar, ağaç dipleri, çit altları ve çim makinesinin giremediği köşeler için bir tırpan lazım olur. Ama mağazada iki ayrı raf vardır: benzinli ve akülü. Motorlu tırpan seçimi çoğu kişide fiyat ve marka karşılaştırmasına dönüşür; oysa asıl belirleyici, aleti nerede ve ne kadar süre kullanacağınızdır. Aşağıda iki tipi karşılaştırıyor, kesici başlıkları, ergonomiyi, bakımı ve güvenlik kurallarını anlatıyoruz.
@@ -155,7 +157,7 @@ Tırpanı saatlerce taşıdığınız için ağırlık ve denge önemlidir. Omuz
 
 ## Güvenlik: gözlük, kulaklık, mesafe
 
-Tırpan, taş ve çakıl fırlatan bir alettir. Connecticut Üniversitesi'nin güvenlik kısa notu, tırpan kullanırken gözlük takılmasını ve üstüne yüz siperi eklenmesini önerir ([UConn, tırpanın güvenli kullanımı](https://www.cti.uconn.edu/Document.asp?DocID=8862)). Virginia Tech'in yayım servisi, tırpan yaralanmalarının yaklaşık üçte birinin göz yaralanması olduğunu belirtir ([Virginia Tech Extension, elektrikli el aletleri güvenliği](https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/BSE/BSE-50/BSE-322.pdf)). Buffalo State Üniversitesi'nin güvenlik kuralı, tırpan ve çalı kesici kullanırken kulak koruması takılmasını ister ve kulaklık ya da müzik kulaklığı takmayı yasaklar ([Buffalo State, çim biçme makinesi ve tırpan güvenliği](https://environmentalhealth.buffalostate.edu/sites/environmentalhealth/files/documents/mowerandtrimmersafetyrev2.pdf)). UConn kaynağı, yakındaki kişilerin en az yaklaşık 9 metre (30 fit) uzakta olmasını belirtir.
+Tırpan, taş ve çakıl fırlatan bir alettir. Connecticut Üniversitesi'nin güvenlik kısa notu, tırpan kullanırken gözlük takılmasını ve üstüne yüz siperi eklenmesini önerir ([UConn, tırpanın güvenli kullanımı](https://www.cti.uconn.edu/Document.asp?DocID=8862)). Virginia Tech'in yayım servisi, tırpan yaralanmalarının yaklaşık üçte birinin göz yaralanması olduğunu belirtir ([Virginia Tech Extension, elektrikli el aletleri güvenliği](https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/BSE/BSE-50/BSE-322.pdf)). Buffalo State Üniversitesi'nin güvenlik kuralı, tırpan ve çalı kesici kullanırken kulak koruması takılmasını ister, müzik dinlemek için kulaklık takmayı ise yasaklar ([Buffalo State, çim biçme makinesi ve tırpan güvenliği](https://environmentalhealth.buffalostate.edu/sites/environmentalhealth/files/documents/mowerandtrimmersafetyrev2.pdf)). UConn kaynağı, yakındaki kişilerin en az yaklaşık 9 metre (30 fit) uzakta olmasını belirtir.
 
 ::: adimlar
 Gözlük ve yüz siperi takın | Fırlayan taş ve parçalara karşı.
@@ -172,7 +174,9 @@ Benzinli tırpanların çoğunda iki zamanlı motor bulunur ve yakıt ile yağ k
 
 ## Akülü tırpanda akü yönetimi
 
-Akülü tırpanda çalışma süresi aküye bağlıdır. Aküyü kullanmadan önce tam şarj edin, yedek akü kullanıyorsanız dönüşümlü şarj edin. Aküyü aşırı sıcakta ve soğukta saklamayın; kışın ısıtılmayan bir depoda bırakmak ömrünü kısaltabilir. Akü bakımı ve kışlatma konusunda [akülü pompa bakımı ve kışlatma](/akulu-pompa-bakimi-ve-kislatma) yazısındaki ilkeler, aletlerin akülerine de uyar.
+Akülü tırpanda çalışma süresi aküye bağlıdır. Aküyü kullanmadan önce tam şarj edin, yedek akü kullanıyorsanız dönüşümlü şarj edin. Aküyü aşırı sıcakta ve soğukta saklamayın; kışın ısıtılmayan bir depoda bırakmak ömrünü kısaltabilir. Akü bakımı ve kışlatma konusunda [akülü pompa bakımı ve kışlatma](/akulu-pompa-bakimi-ve-kislatma) yazısındaki ilkeler, aletlerin akülerine de uyar. Örnek vermek gerekirse Gunomac Akülü Tırpan, ürün açıklamasına göre 21 V 4 Ah aküyle çalışır ve tek şarjla 45 dakikaya kadar kesintisiz çalışır; daha uzun işlerde aynı modelin yedek aküsü, biri biterken diğerini şarj ederek ara vermeden devam etmeyi sağlar.
+
+[ürün:gunomac-akulu-tirpan,gunomac-akulu-tirpan-bataryasi]
 
 ## Satın almadan önce kontrol listesi
 
@@ -216,7 +220,7 @@ seo_baslik: Sebze Kök Derinliği Tablosu: Saksı ve Yatak
 seo_aciklama: Sebze kök derinliği tablosu: sığ, orta ve derin köklü sebzeler, santimetre karşılıkları ve saksı ile yükseltilmiş yatak derinliğinin nasıl seçileceği.
 ozet: Sebzeler kök derinliğine göre üç gruba ayrılır: sığ (yaklaşık 30 cm'ye kadar), orta (30-90 cm) ve derin (90 cm ve fazlası). Saksı ya da yatak derinliği kök grubuna uymazsa bitki küçük kalır ya da susuzluktan zarar görür. Tablo hangi sebzeye ne kadar derinlik gerektiğini gösterir.
 etiketler: kök derinliği, sebze kökü, saksı derinliği, yükseltilmiş yatak, sığ köklü, derin köklü, balkon sebze
-gorsel: bekliyor
+gorsel: p33-kok-derinligi
 gorsel_alt: Toprak kesiti gösterilen bir kap içinde marul, havuç ve domatesin farklı derinliklere inen kökleri
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, moduler-yukseltilmis-bahce-yatagi-153-litre, hg-bol-verimli-sebze-topragi
 kisaca: Kök derinliği tablosuna göre marul, ıspanak, turp, soğan ve lahana sığ; fasulye, havuç, salatalık ve biber orta; domates, kabak ve karpuz derin köklüdür. 30 cm'lik bir yatak ya da saksıda sığ köklüler rahat eder; derin köklü sebzeler için daha derin kap ya da doğrudan toprağa dikim gerekir.
@@ -265,7 +269,7 @@ Modüler Balkon ve Teras Sabit Sebze Yatağı No:4 (110×60 cm), ürün açıkla
 
 ## Karışık ekim planı
 
-Aynı yatakta farklı kök derinliklerini birleştirmek, toprağı verimli kullanır. Sığ köklü marul ya da turpu, derin köklü domatesin gölgesine, ayrı derinliklerden besin ve su almasına dikmek mümkündür. Ama komşu bitkilerin su ihtiyacı farklıdır; sığ köklü bitkiyi seyrek ve derin sulamaya zorlamayın. Bitki ailelerini ve rotasyon mantığını [ekim nöbeti](/ekim-nobeti) yazısında bulabilirsiniz. Aralık düzeni için [sebze ekim aralıkları](/sebze-ekim-araliklari) yazısı, her sebzenin sıra arası ve üzeri ölçülerini verir.
+Aynı yatakta farklı kök derinliklerini birleştirmek, toprağı verimli kullanır. Sığ köklü marul ya da turpu derin köklü domatesin yanına dikmek mümkündür; iki bitki farklı derinliklerden su ve besin alır. Ama komşu bitkilerin su ihtiyacı farklıdır; sığ köklü bitkiyi seyrek ve derin sulamaya zorlamayın. Bitki ailelerini ve rotasyon mantığını [ekim nöbeti](/ekim-nobeti) yazısında bulabilirsiniz. Aralık düzeni için [sebze ekim aralıkları](/sebze-ekim-araliklari) yazısı, her sebzenin sıra arası ve üzeri ölçülerini verir.
 
 ## Kendi bahçenizde kök derinliğini kontrol edin
 

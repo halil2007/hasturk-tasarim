@@ -199,7 +199,7 @@ ozet: Sıkıldığında ağzını açıp kapayan bir aslanı andıran çiçekler
 etiketler: aslanağzı yetiştirme, antirrhinum, kesme çiçek, serin mevsim çiçekleri, çiçek tohumu
 gorsel: p11-aslanagzi
 gorsel_alt: Uzun saplar üzerinde açmış rengârenk aslanağzı çiçekleri
-urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, budama-makasi
+urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Aslanağzı serin havayı seven, güneşli yerde ve süzek toprakta yetişen bir çiçektir. Tohumları kış sonunda içeride ekilir; ılık bölgelerde fideler sonbaharda dikilip ilkbaharda erken çiçek alınabilir. Fideler 10 cm olunca uç alınması dallanmayı artırır. Düzenli sulama, solan çiçeklerin kesilmesi ve uzun çeşitlerde destekleme uzun süreli çiçeklenme sağlar.
 @govde
 Aslanağzı yetiştirme, bahçede ve balkonda uzun süre renk isteyenler için klasik ama hep sevilen bir seçimdir. Akdeniz kökenli aslanağzı (Antirrhinum majus), uzun saplar üzerinde aşağıdan yukarıya doğru açan, ejderha ya da aslan ağzını andıran çiçekleriyle tanınır. Çiçeğin yanlarını hafifçe sıktığınızda "ağzını" açar; bu özelliği yüzünden çocukların en sevdiği çiçeklerden biridir. Beyaz, sarı, pembe, kırmızı, turuncu ve bordo gibi neredeyse her renkte çeşidi bulunur. Aslanağzı serin havayı sevdiği için ilkbaharda ve sonbaharda en güzel halini alır; ılık bölgelerde sonbaharda dikilen fideler kışı geçirerek ilkbaharda erkenden çiçek açar. Bu yazıda aslanağzını tohumdan çiçeğe nasıl yetiştireceğinizi anlatıyoruz.
@@ -380,7 +380,7 @@ Sıvı berraksa koçan henüz olmamıştır; macun kıvamındaysa geç kalınmı
 
 **Devrilen bitkiler:** Rüzgâr, zayıf kök ve boğaz doldurma yapılmaması.
 
-**Mısır kurdu:** Koçanların ucunda tırtıl zararı görülebilir; yoğun durumlarda müşteri hizmetlerimize danışın.
+**Mısır kurdu:** Koçanların ucunda tırtıl zararı görülebilir; yoğun durumlarda il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 **Kuş ve hayvan zararı:** Olgunlaşan koçanları kuşlar ve diğer hayvanlar sever; gerekirse koçanları file ya da kâğıt torbayla koruyun.
 
@@ -603,7 +603,7 @@ ozet: Sert rüzgârlar bitkileri kurutur, dalları kırar, meyve ve çiçekleri 
 etiketler: rüzgâr kıran, çit bitkileri, rüzgâr koruması, bahçe tasarımı, ağaç dikimi
 gorsel: p11-ruzgar-kiran
 gorsel_alt: Tarla kenarında sıra halinde dikilmiş genç ağaçlardan oluşan rüzgâr kıran
-urunler: organik-toprak, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: organik-toprak, hasturk-kati-solucan-gubresi
 kisaca: Rüzgâr kıran, hâkim rüzgârın geldiği yöne dikilen ağaç ve çalı sıralarıdır. Rüzgârı tamamen kesmek yerine yaklaşık yarısını geçiren yarı geçirgen bir perde en iyi sonucu verir. Korunan alan, perdenin yüksekliğinin yaklaşık on katı uzaklığa kadar uzanır. Her dem yeşil ve yaprağını döken türlerin karışımı, iki üç sıralı dikim ve kış dikimi önerilir.
 @govde
 Rüzgâr kıran, rüzgârlı bölgelerde bahçe ya da tarla sahibi olanların en değerli yatırımlarından biridir. Özellikle kıyı bölgelerinde, açık ovalarda, yaylalarda ve tepelerdeki bahçelerde sert ve sürekli esen rüzgâr, bitkiler üzerinde sanıldığından çok daha büyük bir etki yaratır. Rüzgâr yaprakları ve toprağı kurutur, genç fidanları eğer, dalları kırar, çiçekleri ve meyveleri döker, arıların uçuşunu zorlaştırır ve toprağın verimli üst katmanını savurur. Doğru planlanmış bir rüzgâr kıran ise bahçenin mikroklimasını değiştirerek bitkilerin daha sağlıklı büyümesini, daha az su tüketmesini ve daha fazla ürün vermesini sağlar. Kış dinlenme dönemi, rüzgâr kıran ağaçlarını dikmek için en uygun zamandır. Bu yazıda rüzgâr kıranın nasıl çalıştığını, hangi bitkilerin kullanılabileceğini ve nasıl dikileceğini anlatıyoruz.
@@ -687,7 +687,7 @@ ozet: Kemik unu, fosfor ve kalsiyumu yavaş yavaş bırakan, organik bahçecilik
 etiketler: kemik unu, fosforlu gübre, organik gübre, soğanlı çiçekler, kök gelişimi
 gorsel: p11-kemik-unu
 gorsel_alt: Petri kabında toz halindeki kemik unu
-urunler: guanokalong-yarasa-gubresi-toz, hasturk-kati-solucan-gubresi, organik-toprak
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: Kemik unu, hayvan kemiklerinin öğütülüp işlenmesiyle elde edilen, fosfor ve kalsiyumca zengin, yavaş etkili organik bir gübredir. Kök gelişimini ve çiçeklenmeyi destekler; soğanlı çiçek ve fidan dikiminde toprağa karıştırılır. Fosforu asidik ve nötr topraklarda daha iyi çözünür; kireçli topraklarda etkisi sınırlıdır.
 @govde
 Kemik unu, organik bahçecilikle uğraşanların uzun yıllardır kullandığı, özellikle soğanlı çiçeklerin ve fidanların dikiminde sıkça önerilen bir besin kaynağıdır. Hayvan kemiklerinin temizlenip ısıl işlemden geçirilmesi ve toz haline getirilmesiyle elde edilir. Kimyasal gübrelerin aksine besinlerini hızla değil, toprak canlılarının etkisiyle yavaş yavaş serbest bırakır. Bu özelliği onu dikim sırasında toprağa karıştırılan uzun süreli bir destek haline getirir. Ancak bu gübrenin her toprakta ve her bitkide aynı etkiyi göstermediğini bilmek gerekir. Bu yazıda kemik ununun ne olduğunu, ne zaman işe yaradığını ve nasıl kullanılacağını anlatıyoruz.
@@ -731,8 +731,6 @@ Bu ürün, kokusu nedeniyle köpekleri ve diğer hayvanları cezbedebilir. Hayva
 ## Alternatif fosfor kaynakları
 
 Kireçli topraklarda ya da bu ürün bulunamadığında, fosfor ihtiyacını karşılamak için başka organik kaynaklar da kullanılabilir. Yarasa gübresi (guano) fosfor açısından zengin bir doğal kaynaktır. Solucan gübresi ve olgun kompost ise fosfor dahil tüm besinleri dengeli şekilde içerir ve toprağın canlılığını artırarak mevcut fosforun bitkilere ulaşmasını kolaylaştırır. Guano hakkında bilgi için [yarasa gübresi (guano) nasıl kullanılır](/yarasa-gubresi-guano-nasil-kullanilir) yazımıza göz atabilirsiniz.
-
-[ürün:guanokalong-yarasa-gubresi-toz]
 
 [ürün:hasturk-kati-solucan-gubresi]
 

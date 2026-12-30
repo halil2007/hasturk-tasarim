@@ -11,7 +11,7 @@ ozet: Elmayı ısırdığınızda karşınıza çıkan tünel ve kurt, çoğu za
 etiketler: elma iç kurdu, kurtlu elma, elma zararlıları, meyve ağacı bakımı, kış temizliği
 gorsel: p9-ic-kurdu
 gorsel_alt: Ağaç kabuğu üzerinde duran gri kahverengi elma iç kurdu güvesi
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg
 kisaca: Elma iç kurdu, larvası elma, armut ve ayva meyvelerinin içine girip çekirdek evine kadar tünel açan küçük bir güvedir. Meyvede küçük bir giriş deliği ve dışarı atılmış kahverengi talaş görülür. Larvalar kışı ağaç kabuğu altında ve çatlaklarda koza içinde geçirir. Kurtlu meyvelerin toplanması, gövde temizliği ve oluklu karton bantlar önemli önlemlerdir.
 @govde
 Elma iç kurdu, bahçesinde elma ağacı olan hemen herkesin bir gün karşılaştığı, adı kadar meşhur bir zararlıdır. Dalından kopardığınız güzel görünümlü bir elmayı ikiye böldüğünüzde, çekirdek evine kadar uzanan kahverengi bir tünel ve bazen içinde pembemsi beyaz bir tırtıl görürsünüz. Bu tırtıl, gece uçan küçük, gri kahverengi bir güvenin larvasıdır. Bu zararlı yalnızca elmada değil, armut, ayva ve cevizde de zarar yapabilir. İyi haber şu ki bu zararlının yaşam döngüsü çok iyi bilinir ve kış aylarında yapılacak basit işlerle bahçedeki nüfusu önemli ölçüde azaltılabilir. Bu yazıda bu zararlıyı tanımayı ve ondan korunmanın yollarını anlatıyoruz.
@@ -66,7 +66,7 @@ Aralık, ocak ve şubat ayları, larvaların ağaç üzerinde kozası içinde ha
 
 ## Kimyasal mücadele hakkında
 
-Ticari elma bahçelerinde bu güve en önemli zararlılardan biridir ve mücadele programı ergin uçuşuna ve sıcaklık toplamına göre belirlenir. Hangi uygulamanın ne zaman ve hangi dozda yapılacağı bölgeye göre değişir. Doğru program için il ve ilçe tarım müdürlüklerinin tahmin ve uyarı hizmetlerinden ya da müşteri hizmetlerimizden destek almanızı öneririz. Ev bahçesinde ise yukarıdaki kültürel yöntemler çoğu zaman kabul edilebilir bir sonuç verir.
+Ticari elma bahçelerinde bu güve en önemli zararlılardan biridir ve mücadele programı ergin uçuşuna ve sıcaklık toplamına göre belirlenir. Hangi uygulamanın ne zaman ve hangi dozda yapılacağı bölgeye göre değişir. Doğru program için il ve ilçe tarım müdürlüklerinin tahmin ve uyarı hizmetlerinden ya da bir ziraat mühendisinden destek almanızı öneririz. Ev bahçesinde ise yukarıdaki kültürel yöntemler çoğu zaman kabul edilebilir bir sonuç verir.
 
 ## Komşu bahçelerle birlikte düşünün
 
@@ -79,8 +79,6 @@ Larvanın açtığı tünel ve çevresi kesilip atıldıktan sonra meyvenin sağ
 ## Sağlıklı bir ağaç, daha az sorun
 
 Dengeli beslenen, düzenli budanan ve havadar bir taca sahip ağaçlar hem zararlılara hem de hastalıklara karşı daha dayanıklıdır. Elmada görülen hastalıkları [elma ağacı hastalıkları](/elma-agaci-hastaliklari) yazımızda, beslemeyi ise [elma ağacı gübreleme](/elma-agaci-gubreleme) yazımızda ayrıntılı olarak bulabilirsiniz. Kış aylarında yapacağınız küçük bir temizlik, gelecek yaz sepetinize daha çok sağlam elma girmesini sağlar.
-
-[ürün:budama-makasi]
 
 [ürün:kati-solucan-gubresi-20-kg]
 @sss
@@ -546,7 +544,7 @@ ozet: Biber, uzun sürede gelişen ve sıcak seven bir sebze olduğu için fidel
 etiketler: biber fidesi yetiştirme, biber tohumu ekimi, fide yetiştirme, fide viyolü, sebze fidesi
 gorsel: p9-biber-fidesi
 gorsel_alt: Viyol gözlerinde sıra sıra büyüyen genç biber fideleri
-urunler: arzuman-tatli-kil-biber-tohumu-10-gr, altinvadi-dolma-biber-tohumu-10-gr, hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu
+urunler: arzuman-tatli-kil-biber-tohumu-10-gr, altinvadi-dolma-biber-tohumu-10-gr, hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit-superfine-50-lt
 kisaca: Biber fidesi yetiştirme, dikimden 8-10 hafta önce, genellikle şubat ve mart aylarında içeride başlar. Biber tohumları 25-30 °C civarında sıcak bir ortamda daha hızlı çimlenir. Fideler bol ışık, ölçülü sulama ve iki üç gerçek yaprak döneminde saksıya şaşırtma ister. Dikimden önce dış ortama alıştırma şarttır.
 @govde
 Biber fidesi yetiştirme, kış ortasında yazın tadını hayal etmeye başlamanın en keyifli yoludur. Biber, domatesle birlikte bahçelerin ve balkonların en sevilen sebzelerinden biridir. Tatlı kıl biberden dolmalığa, sivri biberden acı biberlere kadar sayısız çeşidi vardır. Ancak biber, tohumdan hasada kadar uzun bir süreye ihtiyaç duyan ve sıcağı çok seven bir bitkidir. Bu yüzden bahçeye dikilecek fidelerin, havalar ısınmadan haftalar önce içeride hazırlanması gerekir. Aralık ayı ekim için biraz erken olsa da tohumları seçmek, malzemeleri hazırlamak ve ekim takvimini planlamak için ideal bir dönemdir. Bu yazıda biber fidesini tohumdan nasıl yetiştireceğinizi adım adım anlatıyoruz.
@@ -635,7 +633,7 @@ ozet: Vişne, bakımı kolay ve cömert bir meyve ağacıdır; ama düzenli ve k
 etiketler: vişne ağacı gübreleme, vişne bakımı, meyve ağacı gübreleme, organik gübre, sert çekirdekli meyveler
 gorsel: p9-visne
 gorsel_alt: İlkbaharda beyaz çiçeklerle kaplanmış bir vişne ağacı
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Vişne ağacı gübreleme, kış aylarında taç izdüşümüne serilen organik gübre ve toprak düzenleyicilerle başlar. Çiçeklenme sonrasında ölçülü azot, meyve büyürken potasyum desteklenir. Vişne kirazdan daha az besin ister; fazla azot sürgünü artırıp meyveyi azaltır. Yaz sonunda azotlu gübre verilmemelidir.
 @govde
 Vişne ağacı gübreleme, bu cömert meyve ağacından her yıl dolu dolu sepetler doldurmanın en kolay sırlarından biridir. Vişne, reçelinden şerbetine, kompostosundan tatlılarına kadar mutfağımızın vazgeçilmez meyvelerindendir. Kiraza göre daha küçük boylu, soğuğa daha dayanıklı ve daha az bakım isteyen bir ağaçtır; bu yüzden hem köy bahçelerinde hem de şehirdeki küçük bahçelerde sıkça yetiştirilir. Ancak her meyve ağacı gibi vişne de doğru zamanda ve doğru miktarda beslendiğinde gerçek potansiyelini gösterir. Aralık ayı, ağacın dinlendiği ve kış beslemesinin planlandığı en uygun dönemdir. Bu yazıda vişnenin besin ihtiyacını ve gübreleme takvimini anlatıyoruz.
@@ -767,7 +765,7 @@ Lavanta genel olarak dayanıklı bir bitkidir; ancak kötü drenajlı topraklard
 
 ## Maliyet ve iş gücü
 
-Lavanta tarlasının ilk kurulum yılı, en fazla emek ve masrafın gerektiği dönemdir. Toprak hazırlığı, fide alımı, sulama sistemi ve ilk yılın yabani ot mücadelesi önemli bir bütçe ve iş gücü ister. Hasat dönemi ise kısa ama yoğundur; kuru çiçek için yapılan elle hasat çok emek gerektirir. Kurutma için gölgeli, havadar ve temiz bir alan, yağ üretimi için ise damıtma imkânı gerekir. Bu giderleri ve ürününüzü nasıl satacağınızı önceden hesaplamak, sürpriz yaşamamanızı sağlar. Kırsal kalkınma ve tarımsal destek programları hakkında bilgi almak için bölgenizdeki tarım müdürlüğüne başvurabilirsiniz.
+Lavanta tarlasının ilk kurulum yılı, en fazla emek ve masrafın gerektiği dönemdir. Toprak hazırlığı, fide alımı, sulama sistemi ve ilk yılın yabani ot mücadelesi önemli bir bütçe ve iş gücü ister. Hasat dönemi ise kısa ama yoğundur; kuru çiçek için yapılan elle hasat çok emek gerektirir. Kurutma için gölgeli, havadar ve temiz bir alan, yağ üretimi için ise damıtma imkânı gerekir. Bu giderleri ve ürününüzü nasıl satacağınızı önceden hesaplamak, sürpriz yaşamamanızı sağlar. Kırsal kalkınma ve tarımsal destek programlarının şartları ve tarihleri her yıl değişebildiği için güncel bilgiyi [Tarım ve Orman Bakanlığı](https://www.tarimorman.gov.tr) sayfalarından ve bölgenizdeki il ya da ilçe tarım müdürlüğünden alın.
 
 ## Küçük başlayın
 

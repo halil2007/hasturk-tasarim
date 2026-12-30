@@ -118,10 +118,10 @@ ozet: Bel ya da diz ağrısı bahçe hobisinden vazgeçmek için bir neden deği
 etiketler: eğilmeden bahçecilik, yükseltilmiş yatak, emeklilik hobisi, ergonomik bahçe, dikey bahçe
 gorsel: p20-egilmeden
 gorsel_alt: Bel hizasına yakın yükseltilmiş bir sebze yatağında yetişen yeşillikler ve yanında bahçe aletleri
-urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, moduler-yukseltilmis-bahce-yatagi-217-litre, bahce-yatagi-ciceklik-140x35x30cm-140-litre
+urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, moduler-yukseltilmis-bahce-yatagi-217-litre, bahce-yatagi-ciceklik-140x35x30cm-140-litre, sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Eğilmeden bahçecilik için bitkiyi size yaklaştırmak gerekir. Yükseltilmiş bahçe yatağı eğilme mesafesini kısaltır, dikey kule hasadı ayakta yapmanızı sağlar. Yatak genişliğini kolunuzun uzandığı ölçüde tutmak, alçak bir tabure ve uzun saplı aletler kullanmak bel ve diz yükünü belirgin şekilde azaltır.
 @govde
-Eğilmeden bahçecilik, toprakla uğraşmayı seven ama beli, dizi ya da sırtı artık eskisi gibi izin vermeyen pek çok kişinin aradığı çözümdür. Emeklilikte hobi bahçesi kurmak isteyenler, uzun süre ayakta çalışamayanlar ya da bir ameliyat sonrası toparlanan biri için klasik tarla düzeni yorucudur: sürekli çömelmek, diz çökmek ve eğilerek ot ayıklamak. İyi haber şu ki bahçeyi bedene göre düzenlemek mümkündür. Bu yazıda bitkiyi size yaklaştıran yöntemleri ve günlük alışkanlıkları paylaşıyoruz.
+Eğilmeden bahçecilik, toprakla uğraşmayı seven ama beli, dizi ya da sırtı artık eskisi gibi izin vermeyen pek çok kişinin aradığı çözümdür. Emeklilikte hobi bahçesi kurmak isteyenler, uzun süre ayakta çalışamayanlar ya da bir ameliyat sonrası toparlanan biri için klasik tarla düzeni yorucudur: sürekli çömelmek, diz çökmek ve eğilerek ot ayıklamak. Bahçeyi bedene göre düzenlemek mümkündür. Bu yazıda bitkiyi size yaklaştıran yöntemleri ve günlük alışkanlıkları paylaşıyoruz.
 
 ## Eğilmeden bahçecilik neden önemli?
 
@@ -135,7 +135,7 @@ Yükseltilmiş bir bahçe yatağı, toprağın yüzeyini zeminden yukarı taşı
 
 Yatak kurulumunun adımlarını [yükseltilmiş bahçe yatağı kurulumu](/yukseltilmis-bahce-yatagi-kurulumu) yazımızda anlattık. Toprağın yükseltilmiş olması bir avantaj daha sağlar: Yatağın içine basmadığınız için toprak sıkışmaz ve çapa ihtiyacı azalır.
 
-[ürün:moduler-yukseltilmis-bahce-yatagi-217-litre]
+[ürün:moduler-yukseltilmis-bahce-yatagi-217-litre,sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 ## Yatak genişliği: kolunuz nereye uzanıyor?
 
@@ -160,7 +160,7 @@ Kuleye hangi bitkilerin hangi kata dikileceğini [bahçe kulesine ne ekilir](/ba
 
 ## Doğru yükseklikte saksı ve kasalar
 
-Balkon ve terasta eğilmeyi azaltmanın bir yolu da kapları yükseğe almaktır. Ayaklı sebze yatakları toprağı zeminden birkaç santimetre yukarıda tutar; sağlam bir sehpa ya da raf üzerine yerleştirilen hafif kasalar ise bitkiyi bel hizasına yaklaştırır. Bu durumda raf ya da sehpanın dolu ve ıslak toprağın ağırlığını taşıyabilecek kadar sağlam olduğundan emin olun. Ağır kapları yüksek ve dar yüzeylere koymaktan kaçının; devrilme riski hem bitkiye hem size zarar verebilir. Saksı seçiminde hafif malzemeler tercih etmek, kapların taşınmasını da kolaylaştırır. Saksı türlerinin karşılaştırmasını [saksı seçimi rehberi](/saksi-secimi-rehberi) yazımızda bulabilirsiniz.
+Balkon ve terasta eğilmeyi azaltmanın bir yolu da kapları yükseğe almaktır. Ayaklı sebze yatakları toprağı zeminden birkaç santimetre yukarıda tutar; sehpalı sebze yatakları ise toprağı bel hizasına kaldırır (60 × 112 cm’lik bir yatak sehpasıyla birlikte yaklaşık 80 cm yüksekliğe ulaşır); sağlam bir sehpa ya da raf üzerine yerleştirilen hafif kasalar ise bitkiyi bel hizasına yaklaştırır. Bu durumda raf ya da sehpanın dolu ve ıslak toprağın ağırlığını taşıyabilecek kadar sağlam olduğundan emin olun. Ağır kapları yüksek ve dar yüzeylere koymaktan kaçının; devrilme riski hem bitkiye hem size zarar verebilir. Saksı seçiminde hafif malzemeler tercih etmek, kapların taşınmasını da kolaylaştırır. Saksı türlerinin karşılaştırmasını [saksı seçimi rehberi](/saksi-secimi-rehberi) yazımızda bulabilirsiniz.
 
 ## Bedeni koruyan alet ve alışkanlıklar
 
@@ -174,7 +174,7 @@ Düzen kadar alışkanlıklar da önemlidir:
 
 ## Malç: ot ayıklamaya veda
 
-Ot ayıklama, eğilmeyi en çok gerektiren bahçe işidir. Toprağın üstünü saman, kuru yaprak ya da kompostla örtmek yabani otların çıkmasını büyük ölçüde engeller ve toprağın nemini korur. Bu da hem eğilme hem de sulama ihtiyacını azaltır. Malçlama yöntemlerini [kış öncesi bahçe temizliği ve malçlama](/kis-oncesi-bahce-temizligi-ve-malclama) yazımızda anlattık.
+Ot ayıklama, eğilmeyi en çok gerektiren bahçe işidir. Toprağın üstünü saman, kuru yaprak ya da kompostla örtmek yabani otların çıkmasını büyük ölçüde engeller ve toprağın nemini korur. Bu da hem eğilme hem de sulama ihtiyacını azaltır. Malç katmanını 5–8 cm kalınlıkta serin ve bitkinin gövdesine yaslamayın; gövde dibinde birkaç santim boşluk kalırsa çürüme riski azalır. Malçlama yöntemlerini [kış öncesi bahçe temizliği ve malçlama](/kis-oncesi-bahce-temizligi-ve-malclama) yazımızda anlattık.
 
 ## Az bakım isteyen bitkiler seçin
 
@@ -242,7 +242,7 @@ Kuleyi duvar önüne koyacaksanız güneş almayan arka yüzdeki gözleri çilek
 - **Haziran çileği (tek seferlik):** İlkbahar sonunda birkaç hafta boyunca yoğun ürün verir, sonra durur. Reçel için toplu hasat isteyenler için uygundur.
 - **Dört mevsim (yediveren) çilek:** İlkbahardan sonbahara kadar dalgalar halinde ürün verir. Bir anda çok değil ama sürekli az az çilek toplamak isteyen ev bahçeleri için daha keyiflidir.
 
-Çilek kulesi için çoğu kişi dört mevsim çeşitleri tercih eder; böylece balkonda bütün yaz atıştırmalık çilek bulunur. Tohumdan çilek denemek isterseniz [tohumdan çilek yetiştirme](/tohumdan-cilek-yetistirme) yazımıza bakabilirsiniz, ancak fideyle başlamak ilk yıl hasadı garantiler.
+Çilek kulesi için çoğu kişi dört mevsim çeşitleri tercih eder; böylece balkonda bütün yaz atıştırmalık çilek bulunur. Tohumdan çilek denemek isterseniz [tohumdan çilek yetiştirme](/tohumdan-cilek-yetistirme) yazımıza bakabilirsiniz, ancak fideyle başlamak ilk yıl hasat alma şansını belirgin biçimde artırır.
 
 ## Toprak: hafif, hafif asidik ve süzek
 
@@ -312,7 +312,7 @@ ozet: Kirada oturmak ya da birkaç yılda bir taşınmak, sebze yetiştirmekten 
 etiketler: taşınabilir bahçe, kiracı bahçesi, tekerlekli sebze yatağı, modüler bahçe yatağı, balkon bahçesi
 gorsel: p20-tasinabilir
 gorsel_alt: Bir balkonda tekerlekler üzerinde duran sebze yatağı ve yanında kaplarda yetişen yeşillikler
-urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, bahce-kulesi-tekerlek-seti-7-adet, moduler-yukseltilmis-bahce-yatagi-153-litre
+urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, bahce-kulesi-tekerlek-seti-7-adet, moduler-yukseltilmis-bahce-yatagi-153-litre, tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Taşınabilir bahçe, sökülüp yeniden kurulabilen modüler yataklar ile tekerlekli kule ve yataklardan oluşan, zemine kalıcı bir şey yapmadan kurulan bahçedir. Kiradaysanız duvara ve zemine delik açmayan, suyu zemine sızdırmayan ve taşınırken boşaltılıp parçalara ayrılabilen ürünler seçmek işinizi kolaylaştırır.
 @govde
 Taşınabilir bahçe, kirada oturan, birkaç yılda bir şehir değiştiren ya da bir gün daha büyük bir eve geçmeyi planlayan herkes için akıllıca bir başlangıçtır. Pek çok kişi “nasılsa taşınacağım” diyerek sebze yetiştirmeyi erteler. Oysa doğru ürünlerle kurulan bir bahçe yeni eve de sizinle birlikte gelir. Bu yazıda kiralık bir evde zemine ve duvara zarar vermeden bahçe kurmayı, taşınma günü bitkileri ve toprağı nasıl taşıyacağınızı anlatıyoruz.
@@ -442,7 +442,7 @@ Geniş bir şekilli yatak seçerken en önemli soru, yatağın her noktasına ü
 
 Modüler yükseltilmiş bahçe yatağı sistemi için bir de uzatma seti bulunur. 25x30 cm ölçüsündeki bu set iki parçadan oluşur ve mevcut modüler yatağa 25 cm ek genişlik kazandırır. Yüksekliği yatakla aynı, 30 cm'dir. Uzatma seti tek başına bir yatak olarak kullanılmaz; yalnızca mevcut modüler yatak sistemini genişletmek için tasarlanmıştır.
 
-Uzatma setinin hangi modelinize uyduğunu ve kaç adet gerektiğini netleştirmek için sipariş öncesinde müşteri hizmetlerimize danışmanızı öneririz.
+Uzatma setinin hangi modelinize uyduğunu ve kaç adet gerektiğini netleştirmek için müşteri hizmetlerimize danışabilirsiniz.
 
 ## Kurulum ve toprak miktarı
 

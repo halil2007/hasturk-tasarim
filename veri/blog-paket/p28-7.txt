@@ -7,11 +7,11 @@ kategori: bahce-ipuclari
 odak: arıcılığa başlamak
 seo_baslik: Arıcılığa Başlamak: İlk Kovan İçin Bilinmesi Gerekenler
 seo_aciklama: Arıcılığa başlamak için önce eğitim, sonra ekipman: ilk yıl hedefi bal değil kolonin sağ çıkması, kaç kovanla başlanır, kovan türü ve zamanlama.
-ozet: Arıcılığa başlamak, kovan almaktan önce bilgi edinmektir. Üniversite yayımlarına göre ilk yılın hedefi bal değil kolonin sağ çıkmasıdır. Eğitim ve usta arıcı desteğini, kaç kovanla başlanacağını, kovan türünü, koruyucu giysiyi, zamanlamayı ve kayıt işlerini anlattık.
+ozet: Arıcılığa başlamak, kovan almaktan önce bilgi edinmektir. Üniversite yayımlarına göre ilk yılın hedefi bal değil kolonin sağ çıkmasıdır. Eğitim ve deneyimli arıcı desteğini, kaç kovanla başlanacağını, kovan türünü, koruyucu giysiyi, zamanlamayı ve kayıt işlerini anlattık.
 etiketler: arıcılık, ilk kovan, Langstroth, arı yetiştirme, koruyucu giysi, kovan sehpası, hobi arıcılığı
-gorsel: bekliyor
+gorsel: p28-ariciliga-baslamak
 gorsel_alt: Beyaz koruyucu giysili bir kişi çayırlık bahçede açık bir kovanın çerçevesini inceliyor
-urunler: galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm, arzuman-lavanta-tohumu-100-adet, arzuman-papatya-tohumu-100-adet
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-papatya-tohumu-100-adet
 kisaca: Arıcılığa başlamak için önce bir başlangıç eğitimi alın ve deneyimli bir arıcıyla çalışın; ekipman ve arıyı ondan sonra alın. İlk yıl hedef bal değil, kolonin kışı geçirmesidir. Yeni başlayana iki–beş kovan, sekiz ya da on çerçeveli standart kovan, koruyucu giysi ve kovan aleti önerilir. Hazırlık ilkbahardan değil, önceki sonbahar ve kıştan başlar.
 @govde
 Bir bahçıvanın arıyla ilgisi çoğunlukla meyve ağacının çiçeklenmesine bakmakla başlar. Bir süre sonra "kendi kovanım olsa" düşüncesi gelir. Arıcılığa başlamak güzel bir hevestir, ama sebze yetiştirmekten çok farklı bir iştir: Karşınızda bir canlı koloni var, onun hastalıkları, mevsimleri ve kayıtları var. Bu yazı bir ilk kovan için gereken temel bilgileri, üniversite yayımlarının ortak noktalarına dayanarak sıralıyor.
@@ -42,9 +42,7 @@ Utah Eyalet Üniversitesi yeni başlayanlara Langstroth tipi kovanı öneriyor; 
 | Dadant | Geniş çerçeveli, daha büyük yavru odası | Yerel arıcılar kullanıyorsa uygun |
 | Üstten çubuklu kovan | Basit, ekipman azdır | Deneyim gerektirir, kontrol zor |
 
-Kovan boyutu ve ağırlığı da önemlidir. Dolu bir bal süpermi çok ağırdır; bel sağlığı için yükseltilmiş bir sehpa ya da standart yararlıdır. Ürün açıklamasına göre bir galvaniz arı kovanı sehpası kovanı yerden yaklaşık 50 cm kaldırır, tabanı nemden, karıncadan ve kemirgenlerden uzak tutar ve alttan hava alır.
-
-[ürün:galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm]
+Kovan boyutu ve ağırlığı da önemlidir. Dolu bir bal süpermi çok ağırdır; bel sağlığı için yükseltilmiş bir sehpa ya da standart yararlıdır. Kovanı yerden kaldıran bir sehpa tabanı nemden uzak tutar, alttan hava almasını sağlar ve kontrol sırasında eğilmeyi azaltır; sehpanın düz ve sağlam bir zemine oturduğundan emin olun.
 
 ## Temel ekipman
 
@@ -117,7 +115,7 @@ seo_baslik: Akvaryum Bitkileri: Başlangıç İçin Kolay Türler
 seo_aciklama: Akvaryum bitkileri başlangıç için hangileri kolay? Anubias, java eğreltisi, java yosunu ve kriptokorin için ışık, zemin, gübre ve yeni başlayanın hataları.
 ozet: Akvaryum bitkileri balığa barınak olur ve suyu temiz tutmaya yardım eder. Zemine ihtiyaç duymayan anubias ve java eğreltisi, java yosunu, kökle beslenen kriptokorin gibi kolay türleri, ışık ve gübre ayarını ve yeni başlayanın en sık hatalarını anlattık.
 etiketler: akvaryum bitkileri, anubias, java eğreltisi, java yosunu, kriptokorin, su bitkisi, akvaryum ışığı
-gorsel: bekliyor
+gorsel: p28-akvaryum-bitkileri
 gorsel_alt: Dolu akvaryumda taşa bağlı anubias, odun üzerinde java eğreltisi ve zeminde kriptokorin yaprakları
 urunler: genel-saksi-topragi-ozel-karisim, hg-cicek-topragi, florist-tum-bitkiler-genel-kullanim-bitki-besini
 kisaca: Başlangıç için en kolay akvaryum bitkileri anubias, java eğreltisi ve java yosunudur: Üçü de zemine gömülmeden taşa ya da odunun üzerine bağlanır, düşük ışıkta yaşar. Kriptokorin gibi köklü bitkiler zeminde yetişir ve besine daha çok ihtiyaç duyar. Yeni başlayanın en büyük hatası fazla ışık ve fazla gübredir; ikisi yosunu çoğaltır.
@@ -209,7 +207,7 @@ seo_baslik: Ağaçlar Ne Zaman Uyanır? Göz Kabarmasından Çiçeğe
 seo_aciklama: Ağaçlar ne zaman uyanır? Soğuklama saati, göz kabarması, yeşil uç ve çiçeklenme aşamaları ile erken uyanmanın don riski ve bahçede yapılacak işler.
 ozet: Meyve ağaçları kışı dinlenme hâlinde geçirir; yeterli soğuğu aldıktan sonra ısınmayla uyanır. Soğuklama saatini, göz kabarması, yeşil uç, pembe tomurcuk ve çiçeklenme aşamalarını, uyanmanın erken gelmesindeki don riskini ve her aşamada bahçede yapılacakları anlattık.
 etiketler: ağaç uyanması, göz kabarması, soğuklama saati, çiçeklenme, don riski, meyve ağacı, fenoloji
-gorsel: bekliyor
+gorsel: p28-agaclar-zaman
 gorsel_alt: Elma dalında şişmiş gözlerden çıkan ilk yeşil uç ve yanında kapalı çiçek tomurcukları
 urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Meyve ağaçları önce belirli bir süre soğuğu (soğuklama saati) alarak dinlenmeyi tamamlar; ardından ısınan havayla uyanır: gözler kabarır, yeşil uç görünür, tomurcuk açılır ve çiçek patlar. Her aşamada soğuğa dayanım düşer; bu yüzden şubat–mart sıcak dalgalarından sonra gelen don en çok zarar verir.
@@ -300,7 +298,7 @@ seo_baslik: Tohumluk Patates Nasıl Seçilir? Sertifikalı mı, Kendi mi?
 seo_aciklama: Tohumluk patates nasıl seçilir? Sertifikalı ve kendi tohumluğun farkı, virüs ve hastalık riski, yumru boyutu, dikim öncesi bekletme ve market patatesi.
 ozet: Patates tohumdan değil yumrudan çoğalır ve yumrular hastalığı bir sezondan ötekine taşır. Sertifikalı tohumluk ile kendi yumrunu ayırmanın farkını, hastalık birikimini, yumru boyutu ve sağlığını, market patatesi kullanmanın riskini ve ilkbahar dikimine hazırlığı anlattık.
 etiketler: tohumluk patates, sertifikalı tohumluk, patates dikimi, virüs, yumru seçimi, patates yetiştirme
-gorsel: bekliyor
+gorsel: p28-tohumluk-patates
 gorsel_alt: Ahşap kasada filizlenmeye başlamış sağlam tohumluk patates yumruları ve yanında dikim çuvalı
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Tohumluk patates için sertifikalı, hastalıktan ari yumru en güvenli seçimdir; çünkü patates yumruyla çoğaldığı için virüs ve hastalıklar nesilden nesile birikir. Kendi tohumluğunuzu ayırıyorsanız sağlıklı bitkilerden alın, bir ya da birkaç yılda bir sertifikalı tohumlukla yenileyin. Market patatesi tohumluk olarak önerilmez.
@@ -384,9 +382,9 @@ seo_baslik: Bahçe Çiti Yapımı: Tel Örgü, Direk Aralığı, Gerginlik
 seo_aciklama: Bahçe çiti yapımı için tel örgü seçimi, 3–3,7 m direk aralığı, köşe ve uç direk takviyesi, tel gerginliği ve zımba kuralları.
 ozet: Bahçe çiti yapımında çitin ömrünü köşe ve uç direkleri belirler: tel gerildiğinde köşeye yüzlerce kilogramlık çekme gelir. Ara direkler 3–3,7 m aralıkla dikilir; küçük hayvan için tel dikme araları 15 cm olmalıdır. Köşe takviyesi, zımba boyu, gerginlik ve yıllık bakım için Georgia, Iowa State, Purdue ve Oklahoma State yayınlarına dayandık.
 etiketler: bahçe çiti, tel örgü, çit direği, köşe takviyesi, H-takviye, tel germe, çit yapımı
-gorsel: bekliyor
+gorsel: p28-bahce-citi
 gorsel_alt: Bahçe sınırında gerilmiş tel örgü, köşede eğik takviye direği ve düzenli aralıkla dikilmiş ara direkler
-urunler: galvaniz-gezinmeli-kopek-kulubesi-iskeleti-1-05-x-2-08-m-rafli-kulube-ve-tel-alan
+urunler: moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34, serinova-istanbul-bahce-citi-4lu
 kisaca: Bahçe çiti yapımında çitin gücü köşe ve uç direklerindedir: Georgia Üniversitesi tel ilk gerildiğinde köşeye yaklaşık 1360 kg (3000 lb) çekme geldiğini, kışın soğukta 2040 kg'a (4500 lb) çıkabildiğini yazıyor. Ara direkler 3–3,7 m (10–12 ft) arayla dikilir; tel yılda en az bir kez, özellikle ilkbaharda yeniden gerilir.
 @govde
 Bir çit, ara direklerinin sağlamlığından değil köşe direklerinin sağlamlığından düşer. Yeni gerilmiş tel örgü çok sıkı görünür, ama birkaç ay sonra bir yanda sarkar, bir köşede direk eğilir; çünkü tel, gerildiği her yerden köşelere ve uç direklere dev bir çekme uygular. Bahçe çiti yapımı bu yüzden önce köşenin hesabıdır, tel ve direk aralığı ondan sonra gelir. Aşağıda tel örgü seçimini, direk aralığını, köşe ve uç takviyesini, tel germeyi ve bakımı üniversite yayım kaynaklarının verdiği ölçülerle anlatıyoruz. Önemli bir not: Aradığımız kaynaklar çoğunlukla hayvan çitleri (büyük ve küçük baş hayvan, at) içindir; bahçe çiti için ilkeler aynıdır ama ölçü ve mesh seçimi amaca göre küçülür. Ayrıca komşu sınırı, çit yüksekliği ve imar kuralları belediyeye ve tapu kayıtlarına bağlıdır; bu yazı hukuki bir rehber değildir.
@@ -439,11 +437,11 @@ Iowa State örneğinde ara direkler çelik T-direkler ile basınçlı ağaç dir
 
 Direk çukurunu kazarken toprağı kenarda tutun ve direğin etrafına kademeli doldurup sıkıştırın; aksi hâlde direk zamanla eğilir. Zemin kayalıksa ya da çok sert ise çukur açmak ayrı alet gerektirir; bu iş için tarım makinesi ya da çukur burgusu kiralanabilir. Bahçe küçükse el aletleri ve sabır yeterlidir.
 
-## Evcil hayvan için tel kafesli alan
+## Çit dibini değerlendirmek
 
-Bahçe çitinin bir türevi, köpek ya da başka evcil hayvan için tel kafesle çevrilmiş küçük bir alandır. Galvaniz Gezinmeli Köpek Kulübesi İskeleti (1,05 × 2,08 m) ürün açıklamasına göre kulübe bölümünde zeminden 30 cm yüksekte bir yatak rafı ve önünde 1,03 m uzunluğunda, 1,50 m yüksekliğinde gezinme alanı bulunuyor; gezinme alanının yan ve ön yüzlerine tel kafes sabitlenmesi gerekiyor. Tel kafes, duvar kaplaması, raf tablası, çatı örtüsü ve zemin sabitleme malzemesi pakete dahil değil; kutudan galvaniz iskelet ve kapı çıkıyor. Bu, çit yapımının küçük ölçekli bir örneğidir: İskelet direkleri, tel ise dolgu görevi görür, ve burada da tel gerginliği ve zımba/klips bağlantısı aynı ilkelerle uygulanır.
+Çit kurulduktan sonra dibindeki şerit çoğu zaman ot bağlar; tel örgünün altına giren otlar teli zorlar ve kontrolü zorlaştırır. Bu şeridi ya düzenli biçip temiz tutun ya da çitten 20–30 cm içeride dar bir ekim alanı kurun. Çite yaslanan bir yatak, örgüyü tırmanıcı bitkiler için destek olarak da kullanmanızı sağlar; ancak bitkinin ağırlığı teli sarkıtabileceği için ağır sarılıcıları köşe direklerine yakın tutun. Modüler Yükseltilmiş Bahçe Sebze Yatağı No:30 ürün açıklamasına göre 190 cm uzunluğu ve 34 cm genişliğiyle çit dibi ve duvar kenarı gibi dar alanlar için tasarlanmış; 30 cm yüksekliğinde ve doldurmak için yaklaşık 180 litre toprak gerekiyor. Çit dibi için uygun bitkileri seçerken güneş yönüne bakın; çitin gölge yaptığı tarafa gölgeye dayanıklı türleri koyun.
 
-[ürün:galvaniz-gezinmeli-kopek-kulubesi-iskeleti-1-05-x-2-08-m-rafli-kulube-ve-tel-alan]
+[ürün:moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34]
 
 ## Çit yerine canlı çit
 

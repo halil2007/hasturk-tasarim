@@ -9,9 +9,9 @@ seo_baslik: Balkonda Trafik Tozu: Yaprak Neden Kirlenir?
 seo_aciklama: Balkonda trafik tozu yaprakları kaplar, ışığı keser ve gözenekleri tıkar. Yol kenarındaki balkonda yaprak temizliği ve bitki perdesi önerileri.
 ozet: Ana caddeye bakan balkonda sabah sildiğiniz yapraklar akşam yine gri bir tabakayla kaplanıyor. Balkonda trafik tozunun bitkiye ne yaptığını, yaprağı nasıl ve ne sıklıkla temizleyeceğinizi, saksıları nereye yerleştirip tozu nasıl azaltacağınızı anlattık.
 etiketler: balkonda trafik tozu, yaprak tozu, balkon bitkileri, yaprak temizliği, yol kenarı balkon, balkon koruma
-gorsel: bekliyor
+gorsel: balkonda-trafik-tozu-yol
 gorsel_alt: Ana yola bakan balkon korkuluğunda saksı bitkilerinin yaprakları üzerinde ince gri toz tabakası
-urunler: subon-plus-dogal-yaprak-parlatici-sprey
+urunler: subon-plus-dogal-yaprak-parlatici-sprey, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Balkonda trafik tozu yaprak yüzeyine yapışır, ışığı keser, gözenekleri tıkar ve bitkinin büyümesini yavaşlatır. Çözüm tozu bitkiye ulaşmadan kesmek ve ulaşanı düzenli yıkamaktır: saksıları korkuluğun içine alın, sık yapraklı bir perde kurun, yaprakları haftada bir duş gibi suyla yıkayın.
 @govde
 Balkonda trafik tozu bitkinin yaprak yüzeyine yapışır, güneş ışığının bir kısmını keser ve yaprağın gaz alışverişini yapan küçük gözenekleri tıkar. Sonuç, sürekli hafif solgun ve gelişimi yavaş bir bitkidir. Yol kenarındaki balkonda toz sorununu tamamen yok etmek mümkün değildir, ama üç basit alışkanlık farkı çok büyütür: saksıları rüzgâr yönünden geri çekmek, tozu tutan bir bitki sırası kurmak ve yaprakları düzenli yıkamak. Aşağıda her birini sırasıyla bulacaksınız.
@@ -118,7 +118,7 @@ seo_baslik: Tırmanıcı Ev Bitkileri: Destekle Büyütme Rehberi
 seo_aciklama: Tırmanıcı ev bitkileri destekle büyüyünce daha dik ve gösterişli durur. Monstera, pothos ve filodendronda yosun çubuk, kafes ve bağlama yöntemlerini öğrenin.
 ozet: Monstera ya da filodendronunuz saksıdan aşağı sarkıyor, yaprakları küçük kalıyor ve gövde yan yatıyor. Tırmanıcı ev bitkileri için doğru desteğin ne olduğunu, yosun çubuk ve kafes arasındaki farkı, bitkiyi nasıl bağlayacağınızı ve sık yapılan hataları anlattık.
 etiketler: tırmanıcı ev bitkileri, yosun çubuk, monstera, filodendron, pothos, bitki desteği
-gorsel: bekliyor
+gorsel: tirmanici-ev-bitkileri
 gorsel_alt: Yosunlu bir destek çubuğuna tutunmuş monstera gövdesi ve geniş yeşil yapraklar
 urunler: hg-monstera-deve-tabani-topragi, hg-salon-sarmasigi-topragi
 kisaca: Tırmanıcı ev bitkileri doğada ağaç gövdesine tutunarak yükselir. Evde dik bir destek (yosun çubuk, kafes, bambu) bu doğal alışkanlığı taklit eder; bitki dik durur, gövde yan yatmaz ve yetiştiriciler çoğunlukla daha iri, olgun yaprak gözlemler. Desteği nemli tutun, bağı yumuşak ipten yapın.
@@ -147,7 +147,7 @@ Her bitki aynı desteği istemez. Kalın gövdeli ve ağır yapraklı olanlar sa
 | Filodendron (tırmanıcı türler) | Hava kökü ile tutunur | Yosun çubuk, tahta panel |
 | Pothos (salon sarmaşığı) | Hava kökü ile tırmanır, sarkabilir | Yosun çubuk, duvar kancası, ip |
 | Hoya (mum çiçeği) | İnce sarılgan sürgün | Halka, ince kafes |
-| Salon sarmaşığı (hedera) | Hava kökü, duvara tutunur | Kafes, ip, ince bambu |
+| Duvar sarmaşığı (Hedera helix) | Tutunma kökleriyle yüzeye yapışır | Kafes, ip, ince bambu |
 | Yasemin | Sarılgan sürgün | Halka ya da kemer |
 
 Pothos hem tırmanabilir hem sarkabilir; ikisi de doğru yöntemdir. Tırmandırırsanız yaprakları büyür ve bitki dik bir yapı kurar. Sarkıtırsanız yaprakları küçük kalır ve bitki daha dökük görünür. Pothos bakımı için [salon sarmaşığı (pothos) bakımı](/salon-sarmasigi-pothos-bakimi) yazısı yararlıdır.
@@ -230,7 +230,7 @@ seo_baslik: Şeker Pancarı Yaprak Lekesi: Cercospora Belirtileri
 seo_aciklama: Şeker pancarı yaprak lekesi Cercospora mantarından gelir; yaprakta yuvarlak lekeler ve verim kaybı yapar. Belirtileri ve önlemleri okuyun.
 ozet: Pancar yapraklarında kahverengi çerçeveli küçük yuvarlak lekeler belirdi ve sıcak, nemli günlerle birlikte yapraklar kurumaya başladı. Şeker pancarı yaprak lekesinin nasıl tanındığını, neden yayıldığını ve ekim nöbeti, hijyen ve ziraat mühendisi desteğiyle nasıl yönetileceğini anlattık.
 etiketler: şeker pancarı yaprak lekesi, cercospora, pancar hastalığı, yaprak lekesi, ekim nöbeti, pancar bakımı
-gorsel: bekliyor
+gorsel: seker-pancari-yaprak-lekesi
 gorsel_alt: Şeker pancarı yapraklarında kahverengi çerçeveli yuvarlak lekeler ve kurumaya başlamış yaşlı yapraklar
 urunler: altin-pancar-fidesi-6-adet
 kisaca: Şeker pancarı yaprak lekesi, Cercospora beticola mantarının yaptığı, sıcak ve nemli havada yayılan bir hastalıktır. Önce yaşlı yapraklarda koyu çerçeveli, açık merkezli küçük yuvarlak lekeler görülür. Önlem ekim nöbeti, artık temizliği, dayanıklı çeşit ve düzenli gözlemdir; ilaçlama kararını ziraat mühendisine bırakın.
@@ -342,7 +342,7 @@ seo_baslik: Fesleğen Budama: Tomurcuk ve Doğru Kesim Hizası
 seo_aciklama: Fesleğen budama nasıl yapılır? Tomurcuğu koparmanın etkisini, yaprak çifti üstünden kesim hizasını ve sürekli hasat için takvimi adım adım öğrenin.
 ozet: Fesleğenin ucunda çiçek tomurcukları belirdi ve yapraklar sertleşmeye başladı. Fesleğen budamanın neden gerektiğini, tomurcuğu koparınca ne olduğunu, hangi hizadan kesileceğini ve bitkiyi kaç haftada bir budayacağınızı anlattık.
 etiketler: fesleğen budama, fesleğen tomurcuk, fesleğen kesim, uç alma, mutfak otu, bahçe makası
-gorsel: bekliyor
+gorsel: feslegen-budama-tomurcugu
 gorsel_alt: Bir fesleğen sürgününün yaprak çiftinin hemen üstünden makasla kesilişi ve yeni yan sürgünler
 urunler: budama-makasi, hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Fesleğen budama, yaprak çiftinin yaklaşık 5-6 mm üstünden yapılır; kesilen sürgünün iki yanından yeni dal çıkar. Çiçek tomurcuğunu yalnızca koparmak çiçeklenmeyi durdurmaz; sapı en az dört boğum aşağıdan kesin. Fesleğenin yarısına kadar budanır ve alt iki üç çift yaprak bırakılır.
@@ -549,9 +549,7 @@ Balkonda hasat edilecek ürünler daha sınırlıdır ama mayıs yine verimli bi
 
 Her yıl benzer zamanlarda aynı ürünleri topluyorsanız küçük bir hasat defteri, ertesi yıl için güvenilir bir takvim olur. Defterde ekim tarihi, ilk hasat tarihi, hasat işareti ve hava durumu ile ilgili kısa notlar yeterlidir. Birkaç yıl sonra bölgenize özgü kendi takviminizi elde edersiniz; bu takvim genel tablolardan daha güvenilirdir. Bu alışkanlık için [bahçe defteri](/bahce-defteri) yazısı fikir verir.
 
-## Kısaca
-
-Mayıs ayı hasat takvimi serin mevsim ürünlerinin zirvesini gösterir: bakla, bezelye, enginar, çilek, turp, marul, ıspanak, yeşil soğan ve taze sarımsak toplanır. Yazlık sebzeler ise bu ay dikim aşamasındadır. Hasat zamanını tarihten çok olgunluk işaretlerine bakarak belirleyin ve boşalan yatağa hemen yeni ürün dikin.
+Kendi mayıs ayı hasat takviminizde en yararlı sütun hasat işaretidir: tarihten çok olgunluk işaretine bakarak toplamak, aynı ürünü her yıl doğru günde almanızı sağlar. Boşalan yatağı da aynı gün not edip yeni ürünle doldurun.
 @sss
 S: Mayıs ayında bahçeden neler toplanır?
 C: Bakla, bezelye, enginar, çilek, turp, marul, roka, ıspanak, yeşil soğan ve taze sarımsak toplanır. Bölgeye göre bir iki hafta kayar. Domates, biber ve patlıcan henüz hasada gelmez.
@@ -576,7 +574,7 @@ seo_baslik: Salatalık Çeşitleri: Hangisi Bahçenize Uyar?
 seo_aciklama: Salatalık çeşitleri çengelköy, kornişon, seralık ve oturak tipleriyle ayrılır. Dilimlik ve turşuluk farkı ile tozlaşma tiplerini tabloda görün.
 ozet: Tohum reyonunda çengelköy, kornişon, beith alpha, oturak ve sırık yazıyor; hangisini seçeceğinizi bilemiyorsunuz. Salatalık çeşitlerini kullanım amacına, tozlaşma tipine ve bahçe boyutuna göre ayırdık; balkon, açık bahçe ve sera için hangi tipin uygun olduğunu anlattık.
 etiketler: salatalık çeşitleri, çengelköy, kornişon, beith alpha, oturak hıyar, sırık salatalık
-gorsel: bekliyor
+gorsel: salatalik-cesitleri-cengelkoy
 gorsel_alt: Yan yana dizilmiş kısa kornişon, uzun seralık ve kısa Çengelköy tipi salatalıklar
 urunler: arzuman-cengelkoy-hiyar-tohumu-10-gr, altinvadi-salatalik-tohumu-beith-alpha-10-gr
 kisaca: Salatalık çeşitleri iki ana kullanıma ayrılır: dilimlik (uzun, ince kabuklu; çengelköy, beith alpha) ve turşuluk (kısa, sert, dikenli; kornişon). Seralık tipler arı gerektirmeyen uzun, çekirdeksiz meyve verir. Oturak çeşitler balkon ve dar alan, sırık çeşitler sera ve askı sistemi içindir.

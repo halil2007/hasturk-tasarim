@@ -9,9 +9,9 @@ seo_baslik: Evde Meyve Sirkesi: Elma Sirkesi Aşamaları
 seo_aciklama: Evde meyve sirkesi nasıl yapılır? Elma sirkesinin iki fermantasyon aşaması, sirke anası, kap seçimi, küf riski ve hazır olduğunu anlamanın yolları.
 ozet: Meyve sirkesi iki aşamada olur: Önce maya şekeri alkole çevirir, sonra asetik asit bakterileri alkolü sirkeye dönüştürür. Evde elma artıklarıyla yapılır; küf ve asitlik kontrolü şarttır.
 etiketler: meyve sirkesi, elma sirkesi, fermantasyon, sirke anası, evde sirke, mutfak atığı
-gorsel: bekliyor
+gorsel: p32-elma-sirkesi
 gorsel_alt: Ağzı bezle örtülü geniş bir cam kavanozda elma dilimleri ve sarı-kehribar renkte fermente olan sıvı
-urunler: hasturk-kati-solucan-gubresi
+urunler: hg-fidan-topragi
 kisaca: Meyve sirkesi iki aşamalı bir fermantasyondur. Önce elma gibi şekerli meyve suyu mayayla alkole dönüşür, sonra havadan oksijen alan asetik asit bakterileri alkolü sirkeye çevirir. Kap bezle örtülür, ağzı kapatılmaz; yüzeyde oluşan jelatinimsi tabaka sirke anasıdır, küf ise atılır.
 @govde
 Elma sezonunda kabuk ve çekirdek yığınları mutfakta birikir; kompost kovasına gitmeden önce bir kavanozda sirkeye dönebilirler. Meyve sirkesi yapımı ilk bakışta çok basit görünür: Elma, su, biraz şeker, bez ve bekleme. Ama arkasında iki ayrı mikrop grubu çalışır ve ikisinin de koşulu farklıdır. Aşağıda elma sirkesinin fermantasyon aşamalarını, hangi kabın uygun olduğunu, kavanozda ne gördüğünüzde neyin normal olduğunu ve küfün ne zaman atılması gerektiğini anlatıyoruz.
@@ -128,7 +128,7 @@ seo_baslik: Bahçe Kıyafeti: Bot, Eldiven, Güneş Koruması
 seo_aciklama: Bahçe kıyafeti nasıl seçilir? Uzun kollu sıkı dokuma giysi, şapka, eldiven türleri, su geçirmez bot ve güneşten korunma için iş türüne göre seçim rehberi.
 ozet: Bahçe kıyafeti, işe göre seçilir: Güneşte uzun kollu, sıkı dokulu ve açık renkli giysi ile şapka; toprakta su geçirmez bot; diken ve kimyasalda uygun eldiven. Tek bir kıyafet her işe uymaz.
 etiketler: bahçe kıyafeti, bahçe eldiveni, bahçe botu, güneş koruması, şapka, iş giysisi
-gorsel: bekliyor
+gorsel: p32-bahce-kiyafet
 gorsel_alt: Çalışma tezgâhında düzgünce katlanmış uzun kollu gömlek, geniş kenarlı hasır şapka, deri eldiven ve lastik bot
 urunler: raco-bahce-el-kuregi, raco-iki-disli-bahce-el-capasi
 kisaca: Bahçe kıyafeti işe göre seçilir. Güneşte uzun kollu, sıkı dokunmuş giysi, geniş kenarlı şapka ve gözlük; ıslak toprakta su geçirmeyen, kaymaz tabanlı bot; diken, kıymık ve kimyasalda işe uygun eldiven giyin. Giysi güneş kremasının yerini tutmaz, onu tamamlar.
@@ -235,7 +235,7 @@ seo_baslik: Turunçgil Bahçesi İklimi: Nerede Yetişir, Don Riski
 seo_aciklama: Turunçgil bahçesi iklimi nasıl olmalı? Narenciyenin soğuk sınırı, tür bazında don dayanımı, bölgeye göre risk ve don riskini azaltan yer seçimi.
 ozet: Turunçgil bahçesi iklimi, kış soğuğunun sınırladığı bir iklimdir: Limon en hassas, portakal ve mandalina daha dayanıklıdır. Akdeniz ve Ege kıyıları uygundur; iç ve soğuk kış bölgelerinde saksı çözüm olur.
 etiketler: turunçgil iklimi, narenciye yetiştirme, don riski, limon, portakal, mandalina, bölge seçimi
-gorsel: bekliyor
+gorsel: p32-narenciye-iklim
 gorsel_alt: Deniz kıyısındaki yamaçta sıralı portakal ağaçları, dallarda olgun turuncu meyveler, arkada dağlar
 urunler: limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi, limon-agaci-topragi-ozel-organik-karisim
 kisaca: Turunçgil bahçesi iklimi, kış soğuğunun belirlediği bir iklimdir. Kaynaklara göre portakal yaklaşık -5, limon yaklaşık -3,5 derecede zarar görür; limon en hassas türdür. Kıyı Akdeniz ve Ege uygundur, soğuk kışlı iç bölgelerde bahçe riskli, saksıda taşınabilir kültür daha güvenlidir.
@@ -346,7 +346,7 @@ seo_baslik: PVC PE Boru Farkı: Sulama Hattı İçin Seçim
 seo_aciklama: PVC PE boru farkı nedir? Sulama hattında sert PVC ile esnek PE borunun esneklik, UV, basınç, ek yöntemi ve ömür farkları; hangi hatta hangisi seçilir?
 ozet: PVC PE boru farkı esneklik ve montajda ortaya çıkar: PVC sert, düz ve yapıştırmalı ek ister; PE esnek, rulo hâlinde gelir ve mekanik bağlantıyla birleşir. Basınç sınıfı ve UV dayanımı etiketten okunur.
 etiketler: pvc boru, pe boru, sulama borusu, damla sulama, basınç sınıfı, boru seçimi
-gorsel: bekliyor
+gorsel: p32-pvc-pe
 gorsel_alt: Yan yana duran beyaz sert PVC boru parçaları ve siyah rulo PE sulama borusu, yanında bağlantı parçaları
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu
 kisaca: PVC PE boru farkı üç noktada görülür: PVC sert ve düz hat içindir, yapıştırıcıyla birleşir; PE esnek ve rulo hâlindedir, mekanik bağlantıyla birleşir ve eğimli ya da taşlı arazide kolaydır. İkisinde de seçimi basınç sınıfı ve açıkta kalan kısmın UV dayanımı belirler.

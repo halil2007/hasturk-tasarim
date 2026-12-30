@@ -9,7 +9,7 @@ seo_baslik: Kuş Yuvası Dönemi: Çit ve Ağaç Budarken Dikkat
 seo_aciklama: Kuş yuvası dönemi nisanda başlar; çit ve ağaç budamadan önce yuva kontrolü nasıl yapılır, hangi işler beklemeli, hangileri sürebilir? Adım adım rehber.
 ozet: Hafta sonu çit makasını eline alan her bahçıvan, sık yapraklar arasında bir yuvayla karşılaşabilir. Yuva dönemini, kontrol yöntemini, hangi işlerin ertelenebileceğini ve gelecek yıl budamayı nasıl planlayacağınızı anlattık.
 etiketler: kuş yuvası, çit budama, nisan, bahçe, kuş dostu bahçe, ağaç budama
-gorsel: bekliyor
+gorsel: p37-kus-yuvasi
 gorsel_alt: Sık yapraklı bir çitin içinde ince dallar arasına örülmüş küçük bir kuş yuvası
 urunler: budama-makasi
 kisaca: Kuş yuvası dönemi, çoğu bölgede nisandan temmuz sonuna kadar sürer ve çit, çalı ve ağaç budamasını riskli hale getirir. Kesmeden önce yaprakların arasına bakın, gün içinde içeri girip çıkan kuş olup olmadığını izleyin. Yuva varsa o bölüme dokunmayın; yavrular uçana kadar bekleyin. Sert budamayı kış sonuna bırakmak en güvenli yoldur.
@@ -96,7 +96,7 @@ Kesilen dalları da hemen kaldırmayın. Dalı yere bıraktığınızda içinde 
 
 Bir sezonu yuva korkusuyla geçirmek zorunda değilsiniz. Aşağıdaki küçük düzenleme sizi bir sonraki yıl rahatlatır.
 
-Takvime iki not düşün: Ocak sonu-şubat başı sert budama, ağustos sonu ya da eylül başı hafif şekil budaması. İkisi arasında bitkinin gelişimine yardımcı olur, kuş dönemine denk gelmez.
+Takvime iki not düşün: Ocak sonu-şubat başı sert budama, ağustos sonu ya da eylül başı hafif şekil budaması. İkisi de bitkinin gelişimini destekler ve yoğun yuvalama dönemine denk gelmez.
 
 Bahçenize ayrıca güvenli bir yuva alanı açın. Bir köşede budanmayan, doğal kalan, dikenli ve yoğun bir çalı grubu bırakmak, kuşlar için cazip bir yer sunar ve ana çitten uzakta tutar. Kış aylarında kuşları nasıl besleyeceğinizi ve bahçeye nasıl çekeceğinizi [kuş dostu bahçe](/kus-dostu-bahce) yazısında anlattık; yapay yuva kutusu yapmak isterseniz [kuş evi nasıl yapılır](/kus-evi-nasil-yapilir) yazısında delik çapı ve asma yüksekliği var.
 

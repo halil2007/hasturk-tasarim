@@ -11,7 +11,7 @@ ozet: Kauçuk ağacı genellikle dayanıklı bir bitkidir; ama ışığı azald�
 etiketler: kauçuk yaprak dökmesi, kauçuk ağacı, ficus elastica, salon bitkisi bakımı, kış bakımı
 gorsel: p4-kaucuk
 gorsel_alt: Kırmızımsı yeni sürgünleriyle kauçuk ağacı yaprakları
-urunler: kaucuk-agaci-topragi, tarm-evergreen-pro-salon-bitkisi-besini-500-ml, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
+urunler: kaucuk-agaci-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Kauçuk yaprak dökmesi çoğunlukla yer değişikliği, yetersiz ışık, soğuk hava akımı ve düzensiz sulamadan kaynaklanır. Sararan alt yapraklar aşırı sulamaya, yeşilken düşen yapraklar soğuğa işaret eder. Bitkiyi aydınlık ve sabit bir yere koymak, toprağın üst 3–4 cm'si kuruyunca sulamak ve soğuk camdan uzak tutmak çoğu zaman yeterlidir.
 @govde
 Kauçuk yaprak dökmesi, özellikle kış aylarında en sık karşılaşılan salon bitkisi sorunlarından biridir. Kauçuk ağacı (Ficus elastica), iri, parlak ve deri gibi yapraklarıyla salonların en gösterişli bitkilerinden biridir ve genellikle uzun ömürlü, dayanıklı bir bitki olarak bilinir. Ancak bu dayanıklı bitki, koşulları beğenmediğinde bunu çok net bir şekilde gösterir: yapraklarını döker. Bir sabah saksının dibinde birkaç büyük yaprak görmek endişe verici olabilir; ama çoğu zaman sorun bitkinin ölmekte olması değil, bir şeylerin değiştiğini size söylemesidir. Bu yazıda kauçuğun neden yaprak döktüğünü, belirtilerden nedeni nasıl anlayacağınızı ve bitkiyi nasıl toparlayacağınızı anlatıyoruz.
@@ -69,7 +69,7 @@ Ficus cinsinin diğer üyeleri gibi kauçuk da ortam değişikliklerine hassast�
 
 Kışın büyümesi yavaşlayan kauçuğa gübre verilmez. Yaprak döken bir bitkiye "güçlensin" diye gübre vermek, zaten zayıflamış kökleri yakabilir ve sorunu büyütür. Besleme, ilkbaharda yeni yapraklar çıkmaya başladığında, yeşil yapraklı bitkiler için hazırlanmış bir sıvı besinle ayda bir kez olacak şekilde yeniden başlatılır.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Çıplak kalan gövde ne olacak?
 
@@ -683,7 +683,7 @@ ozet: Saksı ya da tüp içinde satılan fidanlar, kökleri toprağıyla birlikt
 etiketler: tüplü fidan dikimi, saksılı fidan, fidan dikimi, meyve fidanı, bahçe ağaçları
 gorsel: p4-tuplu-fidan
 gorsel_alt: Serada sıralanmış saksılı fidanlar
-urunler: hasturk-kati-solucan-gubresi, organik-toprak, raco-bahce-el-kuregi
+urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi, raco-bahce-el-kuregi
 kisaca: Tüplü fidan dikimi, toprak donmuş ya da çok kuru değilse yıl boyu yapılabilir; en uygun dönem sonbahar ve ilkbahardır. Kök topunun iki katı genişlikte çukur açılır, dolanmış kökler açılır, fidan saksıdaki derinliğinde dikilir ve bol can suyu verilir. İlk yıl düzenli sulama, köklerin bahçe toprağına yerleşmesi için şarttır.
 @govde
 Tüplü fidan dikimi, fidancılardan ve bahçe marketlerinden alınan saksılı ağaç ve çalıları bahçeye aktarmanın en kolay yoludur. Çıplak köklü fidanlar yalnızca kış uykusu döneminde dikilebilirken, tüplü fidanlar kökleri toprağıyla birlikte geldiği için çok daha geniş bir zaman aralığında dikilebilir. Ancak "nasıl olsa saksılı" rahatlığı, birçok kişinin dikimi aceleyle yapmasına neden olur. Saksıda dolanmış kökler açılmadan, yanlış derinlikte ya da küçük bir çukura dikilen fidanlar yıllarca gelişmez, hatta kuruyabilir. Bu yazıda tüplü fidanın ne zaman ve nasıl dikileceğini, kök topunda nelere dikkat edileceğini ve ilk yıl bakımını adım adım anlatıyoruz.
@@ -731,7 +731,7 @@ Kasım ayında meyve fidanı dikiminin ayrıntıları için [kasımda fidan diki
 
 [ürün:hasturk-kati-solucan-gubresi]
 
-[ürün:organik-toprak]
+[ürün:hg-fidan-topragi]
 
 Çukur hazırlığının ayrıntıları için [fidan çukuru nasıl hazırlanır](/fidan-cukuru-nasil-hazirlanir) yazımıza bakabilirsiniz.
 
@@ -786,7 +786,7 @@ ozet: Sonbaharda turuncu-kırmızı meyveleriyle bahçeyi renklendiren kuşburnu
 etiketler: kuşburnu yetiştirme, kuşburnu, yabani gül, meyve çalıları, sonbahar hasadı
 gorsel: p4-kusburnu
 gorsel_alt: Dalda olgunlaşmış kırmızı kuşburnu meyveleri
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, hg-gul-topragi-gullere-ozel-toprak-karisimi
+urunler: hasturk-kati-solucan-gubresi, hg-gul-topragi-gullere-ozel-toprak-karisimi
 kisaca: Kuşburnu yetiştirme kolaydır: Bu yabani gül türü güneşli bir yerde, süzek hemen her toprakta yetişir; soğuğa ve kuraklığa dayanıklıdır. Fidanlar kasım–mart arasında 1–1,5 m arayla dikilir. Meyveler ekim–kasımda kızarıp hafif yumuşadığında, tercihen ilk dondan sonra toplanır; çekirdekleri ve tüyleri ayıklanıp gölgede kurutulur.
 @govde
 Kuşburnu yetiştirme, bahçesine hem güzel hem de faydalı bir çalı eklemek isteyenler için harika bir seçimdir. Anadolu'nun dağ yamaçlarında, yol kenarlarında ve tarla sınırlarında kendiliğinden yetişen kuşburnu, aslında yabani bir güldür. İlkbaharda pembe-beyaz, kokulu çiçekler açar; sonbaharda ise dalları parlak turuncu-kırmızı meyvelerle dolar. Bu meyveler, kış aylarında çay, marmelat, pekmez ve şerbet olarak sofralarımıza gelir. Az bakım isteyen, soğuğa ve kuraklığa dayanıklı bu çalıyı bahçede yetiştirmek oldukça kolaydır. Bu yazıda kuşburnunu tanıtıyor, dikimden budamaya, hasattan kurutmaya kadar bilmeniz gerekenleri anlatıyoruz.
@@ -1004,7 +1004,7 @@ ozet: Armut ağacında yapraklarda ve meyvelerde görülen lekeler, kararan sür
 etiketler: armut hastalıkları, armut karalekesi, ateş yanıklığı, armut psillidi, meyve ağacı bakımı
 gorsel: p4-armut-hastalik
 gorsel_alt: Lekeli yapraklarıyla dalda armut meyveleri
-urunler: budama-makasi, uzman-lityum-akulu-ilaclama-pompasi-5-lt, hasturk-kati-solucan-gubresi
+urunler: uzman-lityum-akulu-ilaclama-pompasi-5-lt, hasturk-kati-solucan-gubresi
 kisaca: En sık görülen armut hastalıkları karaleke, ateş yanıklığı, beyaz yaprak lekesi ve armut pasıdır; armut psillidi ise en önemli zararlıdır. Karaleke yaprak ve meyvede siyah, kadifemsi lekeler yapar; ateş yanıklığı çiçek ve sürgünleri yanmış gibi karartır. Dökülen yaprakları toplamak, havadar budama ve aletleri dezenfekte etmek en etkili önlemlerdir.
 @govde
 Armut hastalıkları, bahçede armut yetiştiren herkesin er ya da geç karşılaştığı bir konudur. Armut, sulu ve aromatik meyveleriyle bahçelerimizin en sevilen ağaçlarından biridir; ama yapraklarında beliren siyah lekeler, aniden kararan sürgünler ya da yapışkanlaşan yapraklar, ağacın ve hasadın sağlığını tehdit eder. Bu sorunların çoğu, doğru tanındığında ve doğru zamanda önlem alındığında kontrol altına alınabilir. Kasım ve kış ayları, armut ağacında hastalıklara karşı en önemli temizlik ve hazırlık işlerinin yapıldığı dönemdir. Bu yazıda armutta en sık görülen hastalıkları ve zararlıları belirtileriyle anlatıyor, kış ve ilkbaharda yapılacakları sıralıyoruz.
@@ -1035,8 +1035,6 @@ Ateş yanıklığı, armudun en tehlikeli bakteriyel hastalığıdır.
 - Her kesimden sonra makası alkol ya da seyreltilmiş çamaşır suyuyla dezenfekte edin.
 - Kesilen dalları bahçeden uzaklaştırın.
 - Aşırı azotlu gübrelemeden ve yaz ortasındaki sert budamalardan kaçının; yumuşak ve sulu sürgünler hastalığa daha açıktır.
-
-[ürün:budama-makasi]
 
 Ateş yanıklığı ayva ve elmada da görülür; ayvadaki belirtiler için [ayva yetiştirme](/ayva-yetistirme) yazımıza bakabilirsiniz.
 
@@ -1077,7 +1075,7 @@ Armut hastalıklarına karşı en önemli işlerin bir kısmı, ağaç yapraksı
 1. **Dökülen yaprakları toplayın:** Karaleke ve yaprak lekeleri dökülen yapraklarda kışlar.
 2. **Ağaçta kalan mumya meyveleri temizleyin:** Kuruyup dalda kalan meyveler hastalık kaynağıdır.
 3. **Kış budaması:** Ağacın içini açan, hastalıklı ve kuru dalları çıkaran bir budama yapın. Ateş yanıklığı görülen dalları sağlıklı odundan kesin.
-4. **Koruyucu uygulamalar:** Hastalığın yaygın olduğu bahçelerde, kış sonunda gözler kabarmadan önce yapılan koruyucu uygulamalar için müşteri hizmetlerimizin önerilerine ve ürün etiketine uyun. Bahçe ölçeğinde püskürtme için akülü bir pompa işinizi kolaylaştırır.
+4. **Koruyucu uygulamalar:** Hastalığın yaygın olduğu bahçelerde, kış sonunda gözler kabarmadan önce yapılan koruyucu uygulamalar için bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın ve ürün etiketine uyun. Bahçe ölçeğinde püskürtme için akülü bir pompa işinizi kolaylaştırır.
 5. **Dengeli besleme:** Sonbaharda olgun organik gübre verin, aşırı azottan kaçının.
 
 [ürün:uzman-lityum-akulu-ilaclama-pompasi-5-lt]

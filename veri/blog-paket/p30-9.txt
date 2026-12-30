@@ -9,7 +9,7 @@ seo_baslik: Bağ Bahar Bakımı: Göz Uyanmasından Çiçeğe
 seo_aciklama: Bağ bahar bakımı göz uyanmasında başlar. Geç don riski, sürgün seyreltme, sulama, gübre, ot ve hastalık takibiyle çiçeklenmeye kadar yapılacaklar.
 ozet: Asma ilkbaharda uyanırken bağda yapılacak işler sırayla gelir: Don gözetimi, göz patlaması, sürgün seyreltme, sulama ve çiçeklenme öncesi hazırlık. Bağ bahar bakımını evrelere ayırarak, hangi işin ne zaman yapıldığını ve nelerden kaçınılacağını anlattık.
 etiketler: bağ bakımı, asma, göz patlaması, sürgün seyreltme, geç don, üzüm bağı
-gorsel: bekliyor
+gorsel: p30-bag-bahar-bakimi
 gorsel_alt: Bahar başında asma dalında patlamış yeşil gözler ve açılmaya başlayan küçük yapraklar
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Bağ bahar bakımı, asmanın gözleri patlarken başlar: Önce geç don riski izlenir, sürgünler yaklaşık 12–15 cm boya gelip don tehlikesi geçince fazla sürgünler seyreltilir, sulama ve besleme dengelenir, çiçeklenmeye kadar ot ve hastalık takibi yapılır. Genç sürgünler kolay kırıldığı için bu dönemde tel ve sıra işlemleri dikkatli yapılır.
@@ -107,10 +107,10 @@ seo_baslik: Kavun Çeşitleri: Kırkağaç, Hasanbey, Ananas
 seo_aciklama: Kavun çeşitleri arasındaki fark nedir? Kırkağaç, Hasanbey, Ananas, Galia ve kışlık kavunun kabuk, aroma, hasat ve saklama özellikleri.
 ozet: Türkiye'de yaygın kavun çeşitlerinin kabuğu, aroması, hasat zamanı ve saklanabilirliği birbirinden çok farklıdır. Kırkağaç, Hasanbey, Ananas, Galia ve kışlık sarı kavunun özelliklerini, bahçede hangisinin kimin için uygun olduğunu ve tohum seçerken nelere bakılacağını anlattık.
 etiketler: kavun çeşitleri, Kırkağaç kavunu, Hasanbey kavunu, Ananas kavunu, Galia kavunu, kışlık kavun
-gorsel: bekliyor
+gorsel: p30-kavun-cesitleri
 gorsel_alt: Tezgâhta yan yana duran kabuğu pürüzsüz, ağlı ve koyu yeşil farklı kavun çeşitleri
 urunler: hg-premium-fide-topragi, hasturk-kati-solucan-gubresi
-kisaca: Kavun çeşitleri arasında Kırkağaç sert kabuklu, kokulu ve uzun saklanabilen geç bir kavundur; Hasanbey ince kabuklu, aromatik, koyu yeşil renklidir ve yaz sonunda gelir; Ananas orta erkenci ve tatlıdır; Galia yazın ilk tezgâhlara çıkar. Çeşit seçerken hasat zamanı, saklama süresi ve bölgeye uyum öncelikli ölçüttür.
+kisaca: Kavun çeşitleri arasında Kırkağaç sert kabuklu, kokulu ve uzun saklanabilen geç bir kavundur; Hasanbey ince kabuklu, aromatik ve sulu bir yazlıktır, uzun saklanmaz; Ananas orta erkenci ve tatlıdır; Galia yazın ilk tezgâhlara çıkar. Çeşit seçerken hasat zamanı, saklama süresi ve bölgeye uyum öncelikli ölçüttür.
 @govde
 Kavun denince çoğu kişi tek bir meyve düşünür; oysa Türkiye'de yaygın kavun çeşitleri kabuğundan aromasına, hasat zamanından saklanma süresine kadar birbirinden belirgin biçimde ayrılır. Kırkağaç ile Galia aynı bahçede yan yana durmaz, aynı sezonu da paylaşmaz. Bahçeye kavun dikecekseniz hangi çeşidin hangi amaç için uygun olduğunu bilmek, ekim ve dikim kararını kolaylaştırır.
 
@@ -121,7 +121,7 @@ Türkiye'de kavun üretiminin büyük bölümü birkaç yerel ve yerli-yabancı 
 | Çeşit | Genel özellik | Hasat ve saklama notu |
 |---|---|---|
 | Kırkağaç | Sert kabuklu, güçlü kokulu, geç | Ağustos ortasından sonra hasat; uzun saklanır |
-| Hasanbey | İnce kabuklu, aromatik, sulu, koyu yeşil | Yaz sonunda gelir |
+| Hasanbey | İnce kabuklu, aromatik, sulu | Yazlık; kısa sürede tüketilir |
 | Ananas | Orta erkenci, tatlı, orta boy | 2–2,5 kg civarı meyve, yüksek şeker |
 | Galia | Yazın ilk tezgâhlarda görülen tip | Erken; saklama süresi kısa |
 | Kışlık sarı (Kuşçular) | Kışlık depolanabilen kavun | Sonbaharda toplanıp saklanır |
@@ -132,9 +132,9 @@ Kırkağaç kavunu, Manisa'nın Kırkağaç ilçesinde yetişen ve coğrafi işa
 
 Sert kabuğu ve kalın eti, kavunu serin bir yerde haftalarca saklamaya izin verir; bu özellik, Kırkağaç'ı kışlık kavun grubuna yaklaştırır. Bahçede yetiştirmek isterseniz uzun, sıcak ve kurak bir sezon, derin ve süzek toprak ve kuru hava gerekir; kavun yaprak hastalıklarına karşı nemli iklimde savunmasızdır.
 
-## Hasanbey: aromatik ve geç yazlık
+## Hasanbey: aromatik ve ince kabuklu
 
-Hasanbey kavunu ince kabuklu, aromatik ve sulu bir çeşit olarak tarif edilir; koyu yeşil rengiyle ayırt edilir ve yazın sonlarına doğru tezgâha çıkar. İnce kabuklu olduğu için kolay zedelenir ve uzun saklanmaz; hasattan sonra kısa sürede tüketilmelidir. Bahçıvan için bu, hasat zamanını sıkı izlemek demektir: Çok olgun kalan kavun yumuşar ve çabuk bozulur.
+Hasanbey kavunu ince kabuklu, aromatik ve sulu bir yazlık çeşit olarak tarif edilir. İnce kabuklu olduğu için kolay zedelenir ve uzun saklanmaz; hasattan sonra kısa sürede tüketilmelidir. Bahçıvan için bu, hasat zamanını sıkı izlemek demektir: Çok olgun kalan kavun yumuşar ve çabuk bozulur.
 
 ## Ananas ve Galia: erken ve tatlı
 
@@ -167,7 +167,7 @@ S: Kırkağaç kavunu ne zaman hasat edilir?
 C: Kırkağaç'ta hasat ağustos ortasından sonra başlar ve eylülde biter. Kabuğu sert olduğu için uzun süre saklanabilir; geç olgunlaştığı için uzun ve sıcak sezon ister.
 
 S: Hasanbey kavunu uzun saklanır mı?
-C: Hayır; kabuğu ince olduğu için kolay zedelenir ve kısa sürede tüketilmelidir. Yaz sonunda gelen aromatik bir çeşittir.
+C: Hayır; kabuğu ince olduğu için kolay zedelenir ve kısa sürede tüketilmelidir. Serin ve gölge bir yerde birkaç gün bekletilebilir.
 
 S: Kavun kabakla çapraz tozlaşır mı?
 C: Hayır; kavun yalnızca kavunla çapraz tozlaşır. Acur ise kavunun bir formu olduğu için kavunla çapraz tozlaşabilir; tohum saklıyorsanız bu çeşitleri birbirinden uzak tutun.
@@ -183,7 +183,7 @@ seo_baslik: Karpuz Çeşitleri: Tip, Boy ve Bölgeye Uygunluk
 seo_aciklama: Karpuz çeşitleri arasındaki fark nedir? Crimson Sweet, Sugar Baby, Jubilee, çekirdeksiz ve yerel tipler; boy, olgunlaşma süresi ve bölgeye göre seçim.
 ozet: Karpuz çeşidi seçmek, bahçenin sezon uzunluğuna, yetiştirme alanına ve tüketim biçimine göre yapılır. Karpuz çeşitlerini tip, boy ve olgunlaşma süresine göre karşılaştırdık; çekirdeksiz karpuzun özel isteklerini, yerel çeşitleri ve bölgeye uygun seçimin ölçütlerini anlattık.
 etiketler: karpuz çeşitleri, Crimson Sweet, Sugar Baby, çekirdeksiz karpuz, Diyarbakır karpuzu, erkenci karpuz
-gorsel: bekliyor
+gorsel: p30-karpuz-cesitleri
 gorsel_alt: Bahçede çimenin üzerinde duran koyu yeşil çizgili iri ve küçük karpuzlar
 urunler: hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, hasturk-kati-solucan-gubresi
 kisaca: Karpuz çeşitleri tipine göre ayrılır: Crimson Sweet iri, oval ve yaygın; Sugar Baby küçük, erkenci ve bahçe için kolay; Jubilee geç ve büyük; çekirdeksiz karpuz daha sıcak ve dikkatli ister. Kısa yazlı bölgede erkenci ve küçük meyveli çeşit, uzun sıcak yazlı bölgede iri ve geç çeşit seçilir.
@@ -279,7 +279,7 @@ seo_baslik: Dar Yatakta Ne Yetişir? 34 cm Sebze ve Aromatik Planı
 seo_aciklama: Dar yatakta ne yetişir? 34 cm genişlik ve 30 cm derinlikte tek sıra ekim, bitki aralıkları, marul, turp, fasulye ve aromatik bitkiler için gerçekçi bir plan.
 ozet: Çit dibi, duvar kenarı ya da balkon kenarındaki 34 cm genişliğindeki dar yatak, tek sıralı ve düzenli bir ekim alanı demektir. Dar yatakta ne yetişir sorusunu kök derinliği ve bitki aralığı verileriyle, marul, turp, fasulye ve aromatik bitkiler için tek sıra planıyla yanıtladık.
 etiketler: dar yatakta ne yetişir, dar yatak, yükseltilmiş yatak, çit dibi bahçe, balkon yatağı, ekim aralığı
-gorsel: bekliyor
+gorsel: p30-dar-yatakta-ne-yetisir
 gorsel_alt: Çit dibine yerleştirilmiş uzun ve dar yükseltilmiş yatakta tek sıra marul, turp ve maydanoz fideleri
 urunler: moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-30-190x34, hg-bol-verimli-sebze-topragi
 kisaca: Dar yatakta ne yetişir sorusunun cevabı genişlik ve derinliğe bağlıdır. 34 cm genişlik tek sıra, 30 cm derinlik ise köklenme için yaklaşık asgari derinlik demektir. Marul, turp, yaprak sebzeler ve aromatik bitkiler rahat yetişir; fasulye gibi derin köklü ürünler için derinlik sınırdadır.
@@ -313,7 +313,7 @@ Fasulye için durum biraz farklıdır. Los Angeles County Master Gardeners tablo
 
 ## Aromatik bitkiler: dar yatağın doğal sakinleri
 
-Maydanoz, fesleğen, dereotu, kekik ve benzeri aromatik bitkiler çoğunlukla az derinlik isteyen ve küçük alanda yetişen bitkilerdir. Kaynaklarımızda aromatik bitkiler için ayrıca kök derinliği ve aralık verisi bulamadık; bu nedenle bu bitkileri paket üzerindeki ya da fidanın etiketindeki aralıkla yerleştirin. Yatağın bir bölümünü ayırıp yan yana üç dört bitki dikmek, mutfağa kapıdan çıkıp koparabileceğiniz bir yeşillik şeridi sağlar. Nane gibi yayılan bitkileri ayrı saksıda ya da yatağın bir ucunda sınırlı tutun; [maydanoz yetiştirme](/maydanoz-yetistirme) ve [nane çeşitleri](/nane-cesitleri) yazıları ayrıntı verir.
+Maydanoz, fesleğen, dereotu, kekik ve benzeri aromatik bitkiler çoğunlukla az derinlik isteyen ve küçük alanda yetişen bitkilerdir. Kabaca maydanoz ve dereotu 15–20 cm, fesleğen 20–25 cm, kekik 25–30 cm aralıkla rahat eder; çeşidin paket ya da etiket bilgisi bu aralığı değiştirebilir. Yatağın bir bölümünü ayırıp yan yana üç dört bitki dikmek, mutfağa kapıdan çıkıp koparabileceğiniz bir yeşillik şeridi sağlar. Nane gibi yayılan bitkileri ayrı saksıda ya da yatağın bir ucunda sınırlı tutun; [maydanoz yetiştirme](/maydanoz-yetistirme) ve [nane çeşitleri](/nane-cesitleri) yazıları ayrıntı verir.
 
 Dar yatak aynı zamanda çit dibi için uygundur: Çitin gölgesi ve rüzgâr etkisini yatağın yönüne göre değerlendirin. Güneye bakan çit dibinde ışık bol olur, kuzeyde ise yatak gün boyu gölgede kalır ve yalnızca yaprak sebzeler ve bazı aromatik bitkiler rahat eder.
 
@@ -352,7 +352,7 @@ seo_baslik: Serada Çilek Yetiştirme: Tünel ve Erken Hasat
 seo_aciklama: Serada çilek yetiştirme için tünel türleri, ideal sıcaklık, havalandırma, tozlaşma ve erken hasat; yüksek sıcaklık ve geç don riskleri için kaynaklı rehber.
 ozet: Tünel ve sera, çilek sezonunu uzatır ve verimli meyve oranını artırır; ama sıcaklık ve havalandırma yönetimi şarttır. Serada çilek yetiştirmede ideal sıcaklığı, alçak ve yüksek tünel farkını, havalandırmanın tozlaşma ve hastalıktaki rolünü ve geç don riskini üniversite kaynaklarına dayanarak anlattık.
 etiketler: serada çilek yetiştirme, yüksek tünel, alçak tünel, gün nötr çilek, sera havalandırma, erken çilek
-gorsel: bekliyor
+gorsel: p30-serada-cilek-yetistirme
 gorsel_alt: Plastik tünel altında siyah malçlı sıralarda dikilmiş çilek bitkileri ve olgunlaşan kırmızı meyveler
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Serada çilek yetiştirme sezonu uzatır: Oregon State araştırması tünel sistemlerinin gün nötr çilekte sezonu uzattığını ve satılabilir meyve oranını artırdığını bildirir. NC State rehberine göre ideal sıcaklık yaklaşık 21–24 °C'dir; havalandırma tozlaşmayı destekler, hastalığı azaltır. Gün nötr çilek sıcağa duyarlıdır.
@@ -430,12 +430,12 @@ kategori: sebze-meyve
 odak: serada patlıcan yetiştirme
 seo_baslik: Serada Patlıcan Yetiştirme: Fide ve Meyve Tutumu
 seo_aciklama: Serada patlıcan yetiştirme için fide dikimi, sıcaklık, destek, tozlaşma ve meyve tutumu, sulama ve hasat; kaynaklara dayalı sade bir rehber ve bilinmeyenler.
-ozet: Patlıcan sıcağı seven ve meyve tutumunda sıcaklık ve tozlaşmaya duyarlı bir bitkidir; sera bu ihtiyaçları karşılayabilir ama yönetim ister. Serada patlıcan yetiştirme için fide dikimi, destek, el ile tozlaşma, sulama, hasat ve kaynakların cevaplayamadığı budama sorusunu anlattık.
+ozet: Patlıcan sıcağı seven ve meyve tutumunda sıcaklık ve tozlaşmaya duyarlı bir bitkidir; sera bu ihtiyaçları karşılayabilir ama yönetim ister. Serada patlıcan yetiştirme için fide dikimi, destek, el ile tozlaşma, gövde terbiyesi ve budama, sulama ve hasadı anlattık.
 etiketler: serada patlıcan yetiştirme, patlıcan fidesi, sera patlıcan, meyve tutumu, el ile tozlaşma, patlıcan desteği
-gorsel: bekliyor
+gorsel: p30-serada-patlican-yetistirme
 gorsel_alt: Sera içinde destek ipine bağlanmış patlıcan bitkileri ve dalda asılı parlak mor meyveler
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
-kisaca: Serada patlıcan yetiştirme sıcak sever bitkiye uygun ortam sağlar; sorun çoğunlukla meyve tutumudur. Üniversite kaynakları dalları desteklemeyi, olgun meyveyi bitkide bırakmamayı, düzenli sulamayı, çiçek döneminde yapraktan sulamamayı ve gerekirse sabah erken el ile tozlaşmayı önerir. Serada budama için güvenilir kaynak bulamadık.
+kisaca: Serada patlıcan yetiştirme sıcak sever bitkiye uygun ortam sağlar; sorun çoğunlukla meyve tutumudur. Üniversite kaynakları dalları desteklemeyi, olgun meyveyi bitkide bırakmamayı, düzenli sulamayı ve gerekirse el ile tozlaşmayı önerir. Bitki iki üç ana gövdeye iple terbiye edilir, ilk çatalın altındaki sürgünler alınır.
 @govde
 Patlıcan, sebze bahçesinde sıcağın en çok işine yaradığı bitkilerden biridir. Açık alanda serin bir yaz uzun bir bekleyişe yol açar; sera bu bekleyişi kısaltır. Serada domates ve biber serileri bu sitede ayrıca anlatıldı; patlıcan ise daha az konuşulan, ama aynı sera düzeninde rahatça yetişen bir sebzedir. Serada patlıcan yetiştirme konusunda uzatma kaynaklarının çoğu açık alan bilgisi verir; bu yazı sera için neyin bilindiğini, neyin bilinmediğini açıkça yazıyor.
 
@@ -461,7 +461,7 @@ Patlıcan çiçeği hem erkek hem dişi organ taşır ve genellikle rüzgâr ya 
 
 Patlıcan meyve yükü arttıkça dalları kırılabilir. UC Master Gardeners rehberi, dalların kırılmasını önlemek ve meyvenin toprağa değmesini engellemek için bitkilerin kazık ya da kafesle desteklenmesini önerir. Serada sıkça kullanılan ip ve tel sistemleri aynı amaca hizmet eder; bitkiyi dikey tutmak hava dolaşımı için de iyidir. Olgun meyveyi bitkide bırakmayın: Rehber, olgun meyvenin bitkide kalmasının yeni meyve oluşumunu baskıladığını yazar. Bu nedenle düzenli hasat ve sık kontrol önemlidir.
 
-Serada budama konusunda (gövde sayısı, yan sürgün temizliği, yaprak alma) güvenilir bir uzatma kaynağı bulamadık. Bu konuda yerel uygulamalar ve çeşitler değiştiğinden kesin kural yazmıyoruz; bölgenizdeki sera üreticilerine ya da bir ziraat mühendisine danışın. Genel bir fikir için patlıcan hastalıkları ve bakım yazıları: [patlıcan hastalıkları](/patlican-hastaliklari) ve [patlıcan gübreleme](/patlican-gubreleme).
+Serada budama, bitkiyi ışığa ve havaya açmak içindir; ayrıntı çeşide ve sera sistemine göre değişir. Yaygın uygulama şöyledir: Bitkinin ilk çatallandığı yerin altındaki yan sürgünler ve toprağa değen yapraklar alınır, ilk çataldan çıkan iki ya da üç güçlü dal ana gövde olarak bırakılır ve her biri ayrı bir ipe sarılır. Sezon ilerledikçe sararan, hastalıklı ve meyvelerin altında kalan yaşlı yapraklar temizlenir; bir seferde çok yaprak almak bitkiyi zayıflatır. Kendi seranıza uygun gövde sayısı için bölgenizdeki sera üreticilerine ya da bir ziraat mühendisine danışabilirsiniz. Bakım ve beslemenin geri kalanı için: [patlıcan hastalıkları](/patlican-hastaliklari) ve [patlıcan gübreleme](/patlican-gubreleme).
 
 ## Serada neler değişir? Açık alanla fark
 
@@ -494,4 +494,4 @@ S: Patlıcanda el ile tozlaşma nasıl yapılır?
 C: Sabah erken, çiçekler tam açıkken bitkiyi hafifçe silkeleyin ya da küçük bir fırçayla çiçeğe dokunun. Serada rüzgâr ve arı olmadığında bu işlem meyve tutumuna yardım eder.
 
 S: Serada patlıcan budanır mı?
-C: Güvenilir bir uzatma kaynağı bulamadık. Uygulama çeşide ve sera sistemine göre değiştiği için bölgenizdeki sera üreticilerine ya da bir ziraat mühendisine danışın; desteklemek ve olgun meyveyi toplamak ise kaynaklarda önerilir.
+C: Evet. Serada patlıcan genellikle iki üç ana gövdeye iple terbiye edilir; ilk çatalın altındaki sürgünler, toprağa değen ve sararan yaşlı yapraklar alınır. Gövde sayısı çeşide ve sera sistemine göre değişir.

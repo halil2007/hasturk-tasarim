@@ -9,7 +9,7 @@ seo_baslik: Kabak Tohumu Ekimi: Toprak Sıcaklığı ve Doğru Zaman
 seo_aciklama: Kabak tohumu ekimi ne zaman yapılır? Çimlenme için gereken toprak sıcaklığı, ekim derinliği, doğrudan ekim ile fide arasındaki fark ve bölgelere göre takvim.
 ozet: Kabak tohumu ekimi takvime değil toprak sıcaklığına bağlıdır. Tohumun çimlenmesi için gereken en düşük sıcaklığı, doğrudan ekim ile fide yetiştirmenin ne zaman tercih edileceğini, ekim derinliğini ve bölgelere göre ekim ve dikim aylarını anlattık.
 etiketler: kabak ekimi, kabak tohumu, toprak sıcaklığı, kabak fidesi, sakız kabağı, ekim zamanı
-gorsel: bekliyor
+gorsel: p30-kabak-tohumu-ekimi
 gorsel_alt: Bahçe toprağında yan yana açılmış ekim çukurları ve çimlenmeye başlayan iri kabak tohumları
 urunler: arzuman-beyaz-sakiz-kabak-tohumu-10-gr, arzuman-siyah-kabak-tohumu, hg-premium-fide-topragi
 kisaca: Kabak tohumu ekimi, toprak sıcaklığı en az 18 °C olunca yapılır; bu da çoğu bölgede son donlardan sonra, nisan sonu ile mayıs arasına denk gelir. Tohum 2–4 cm derinliğe, çukur başına 2–3 adet ekilir. Fide yetiştirecekseniz ekim, dikim tarihinden yaklaşık 3–4 hafta önce yapılır. Kabak soğuğa ve çürümeye çok hassastır.
@@ -137,7 +137,7 @@ seo_baslik: Serada Tozlaşma: Arı Yokken Meyve Nasıl Tutar?
 seo_aciklama: Serada tozlaşma nasıl sağlanır? Domates, biber, patlıcan ve kabakgillerde elle tozlaştırma, titreşim, nem ve sıcaklık sınırları, çiçek dökülmesinin nedenleri.
 ozet: Kapalı serada arı yoktur, rüzgâr da zayıftır. Serada tozlaşma için domates, biber, patlıcan ve kabakgillerin tozlanma biçimlerini, elle ve titreşimle tozlaştırmayı, nem ve sıcaklığın etkisini ve çiçek dökülmesinde nelere bakılacağını anlattık.
 etiketler: serada tozlaşma, elle tozlaştırma, domates çiçek dökümü, sera nemi, meyve tutumu, kabak tozlaşma
-gorsel: bekliyor
+gorsel: p30-serada-tozlasma
 gorsel_alt: Sera içinde sıralı domates bitkileri, sarı çiçek salkımları ve havalandırma açıklığı
 urunler: hg-bol-verimli-sebze-topragi, sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin
 kisaca: Serada tozlaşma için domates ve patlıcan çiçekleri her gün hafifçe sallanır, kabakgillerde erkek çiçek dişi çiçeğe sürülür. Gece 13 °C altı, gündüz 32 °C üstü ve %80 üstü nem meyve tutumunu bozar. Yalnızca dişi çiçekli salatalık çeşitleri tozlaşma istemez. Hormon spreyi tozlaşmanın yerini tutmaz.
@@ -245,7 +245,7 @@ seo_baslik: Yaban Mersini Bahçesi Kurmak: Toprak ve Torf Hesabı
 seo_aciklama: Yaban mersini bahçesi kurmak için pH hedefi, kükürt zamanı, çukur başına torf hesabı, sıra aralığı ve ilk yıl sulaması. Örnek hesap tablosuyla adım adım.
 ozet: Yaban mersini bahçesi kurmak, çoğu yerde toprağı baştan değiştirmek demektir. Hedef pH'yı, kükürtün neden dikimden aylar önce verildiğini, çukur başına torf hesabını ve sıra aralıklarını bir örnek hesapla anlattık.
 etiketler: yaban mersini bahçesi, açık arazi dikimi, torf hesabı, kükürt uygulaması, sıra aralığı, dikim şeridi
-gorsel: bekliyor
+gorsel: p30-yaban-mersini-bahcesi-kurmak
 gorsel_alt: Bahçede yan yana açılmış geniş dikim çukurları ve yanlarında torf balyaları
 urunler: hg-asidik-torf, yaban-mersini-ve-ortanca-topragi, yaban-mersini-bakim-seti-20-lt-toprak-500-ml-solucan-gubresi
 kisaca: Yaban mersini bahçesi kurmak için toprak pH'sı 4,5–5,0 aralığına getirilir; pH yüksekse kükürt dikimden en az üç ay önce uygulanır. Her çukurdaki toprağın yaklaşık yarısı ıslatılmış asidik torfla değiştirilir. Örnek: 60×60×40 cm'lik bir çukur 144 litredir ve yaklaşık 72 litre torf ister. İki farklı çeşit dikmek verimi artırır.
@@ -348,7 +348,7 @@ seo_baslik: Pekan Cevizi Yetiştirme: Bölge, Soğuk ve Tozlaşma
 seo_aciklama: Pekan cevizi yetiştirme Türkiye'de hangi bölgede olur? Vejetasyon süresi, soğuklama ihtiyacı, iki tozlaşma tipi, dikim ve kara leke hastalığına karşı bakım.
 ozet: Pekan cevizi her bahçede yetişmez. Vejetasyon süresini, kışın ve ilkbaharda donla ilişkisini, neden en az iki çeşit dikilmesi gerektiğini ve dikim ile ilk yıllarda nelere dikkat edileceğini Alata araştırma enstitüsü yayınlarına dayanarak anlattık.
 etiketler: pekan cevizi, pikan, ceviz yetiştirme, tozlaşma, kara leke, Akdeniz meyve
-gorsel: bekliyor
+gorsel: p30-pekan-cevizi-yetistirme
 gorsel_alt: Uzun yapraklı pekan ağacı dalında yeşil kabuklu, uzun pekan meyveleri
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Pekan cevizi yetiştirme, ilkbahar geç donu ile sonbahar erken donu arasında en az 210 gün kalan, ılıman Akdeniz ve Ege kıyılarında en güvenlidir. Ağaç dinlenmedeyken −18 °C'ye dayanır ama yapraklıyken −2 °C'de zarar görür. Tozlaşma için birbirini tamamlayan iki tip çeşit birlikte dikilir. En büyük hastalık sorunu kara lekedir.
@@ -451,7 +451,7 @@ seo_baslik: Yenidünya Yetiştirme: Malta Eriği Dikimi ve Don Riski
 seo_aciklama: Yenidünya yetiştirme için iklim, kışın açan çiçeğin don riski, çeşit seçimi, dikim, meyve seyreltme ve hasat. Malta eriğini bahçede ve kıyıda doğru başlatın.
 ozet: Yenidünya, çiçeğini sonbaharda açan ve meyvesini ilkbaharda veren ender meyvelerden biridir. Bu yüzden asıl risk kış donudur. Çiçeklenme takvimini, don eşiğini, çeşit farkını, dikim ve bakımı, meyve seyreltme ve hasadı anlattık.
 etiketler: yenidünya, malta eriği, yenidünya çeşitleri, kış çiçeklenmesi, don zararı, Akdeniz meyvesi
-gorsel: bekliyor
+gorsel: p30-yenidunya-yetistirme
 gorsel_alt: Parlak, kalın yapraklı yenidünya dalında turuncu sarı meyve salkımı
 urunler: hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Yenidünya (Malta eriği) ılıman kıyılarda yetişen, ekim-kasımda çiçek açıp nisan-mayısta meyve veren yaprağını dökmeyen bir ağaçtır. Çiçek ve genç meyve yaklaşık −3 °C civarında zarar görür; ağacın kendisi daha dayanıklıdır. Bu yüzden don almayan, korunaklı bir güney yamaç seçilir. Meyve salkımı seyreltilirse iri olur.
@@ -558,7 +558,7 @@ seo_baslik: Feijoa Yetiştirme: Kaymak Ağacı, Don ve Tozlaşma
 seo_aciklama: Feijoa yetiştirme için iklim, don dayanımı, tozlaşma için iki çeşit gerekliliği, dikim ve bakım. Kaymak ağacının bahçede nasıl yetişeceğini öğrenin.
 ozet: Feijoa (kaymak ağacı) bahçeye hem çiçeği hem meyvesiyle değer katar, ama çoğu çeşit kendi kendini tozlayamaz. Don dayanımını, tozlaşma için neden iki çeşit gerektiğini, dikim, sulama ve budamanın nasıl yapılacağını anlattık.
 etiketler: feijoa, kaymak ağacı, acca sellowiana, feijoa çeşitleri, subtropik meyve, çit bitkisi
-gorsel: bekliyor
+gorsel: p30-feijoa-yetistirme
 gorsel_alt: Gri yeşil yapraklı feijoa dalında kırmızı fırçalı çiçek ve yeşil yumurta biçimli meyve
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Feijoa yetiştirme için ılıman iklim, güneşli yer ve süzek toprak gerekir. Ağaç dinlenmedeyken yaklaşık −10 °C'ye dayanır, ama sonbaharda −1 °C'de zarar görür. Çoğu çeşit kendine uyuşmaz; meyve için iki farklı çeşit ya da kendine verimli bir çeşit dikilir. Kökler yüzeydedir, çevresi çapalanmaz, malçlanır.

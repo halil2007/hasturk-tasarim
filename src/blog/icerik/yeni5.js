@@ -43,7 +43,7 @@ Domates derin köklü ve çok su isteyen bir bitkidir. Küçük saksılar hızla
 
 Toprak organik maddece zengin, nemi iyi tutan ama süzek olmalıdır. Sebzeler için hazırlanmış, solucan gübresiyle zenginleştirilmiş bir karışım domatesin hızlı büyümesini destekler.
 
-[ürün:solucan-gubreli-sebze-topragi,cornet-ic-dis-mekan-tabakli-dekoratif-saksi-25-litre]
+[ürün:solucan-gubreli-sebze-topragi,serinova-villa-saksi]
 
 ## Tohum ekimi ve fide
 

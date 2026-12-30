@@ -267,7 +267,7 @@ ozet: Balkonda sebze ve çiçek yetiştirmek için büyük bir bütçeye gerek y
 etiketler: balkon bahçesi, az bütçe, balkonda sebze, saksı, tohum, kiracı bahçesi
 gorsel: p23-az-butceyle-balkon-bahcesi
 gorsel_alt: Apartman balkonunda saksılarla dolu küçük bir bahçe
-urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm, organik-toprak, altinvadi-roka-tohumu-toros-iri-yaprak, altinvadi-ispanak-tohumu-10-gr
+urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, organik-toprak, altinvadi-roka-tohumu-toros-iri-yaprak, altinvadi-ispanak-tohumu-10-gr
 kisaca: Az bütçeyle balkon bahçesi kurmanın sırrı, parayı toprağa ve doğru kaba harcayıp gerisinde tasarruf etmektir. Önce balkonun kaç saat güneş aldığı belirlenir, ona uygun bitkiler seçilir. Tohumdan başlamak, kolay yetişen yeşilliklerle denemek, dikey alanı kullanmak ve ilk sezonu küçük tutmak maliyeti düşürür.
 @govde
 Balkonda kendi domatesini, rokasını ya da fesleğenini yetiştirmek isteyen çoğu kişi ilk adımı atmadan vazgeçer; çünkü balkon bahçesi gözünde pahalı ve karmaşık bir iştir. Oysa doğru önceliklerle başladığınızda az bütçeyle balkon bahçesi kurmak hem mümkün hem de keyiflidir. Sır, parayı gerçekten fark yaratan yerlere harcamak ve geri kalanında yaratıcı olmaktır. Bu yazıda ilk sezon için gerçekçi bir alışveriş listesi ve önceliklerinizi belirlemenize yardımcı olacak ipuçları paylaşıyoruz.
@@ -425,7 +425,7 @@ ozet: Çiçekçiden ya da marketten aldığınız bitki eve gelince birkaç yapr
 etiketler: yeni alınan bitki, salon bitkileri, uyum süreci, saksı değişimi, bitki bakımı
 gorsel: p23-yeni-alinan-bitki
 gorsel_alt: Bir mağazada saksısında duran yeni bir palmiye
-urunler: genel-saksi-topragi-ozel-karisim, florist-tum-bitkiler-genel-kullanim-bitki-besini, galvaniz-oda-ve-balkon-rafi-iskeleti-4-katli-88x46x153-cm
+urunler: genel-saksi-topragi-ozel-karisim, florist-tum-bitkiler-genel-kullanim-bitki-besini
 kisaca: Yeni alınan bitki, seradan eve geçtiği için ilk haftalarda ışık ve nem değişimine uyum sağlar; birkaç yaprak dökmesi normaldir. İlk iki hafta bitki aydınlık ama sert güneş almayan bir yere konur, diğer bitkilerden ayrı tutulur, toprak kuruyunca sulanır. Bu dönemde saksı değişimi, gübreleme ve sık yer değiştirme yapılmaz.
 @govde
 Çiçekçinin ışıl ışıl rafından ya da marketin bitki köşesinden aldığınız bitki, eve geldiğinde de aynı canlılıkla durmasını beklersiniz. Ancak birkaç gün sonra bir iki yaprak sararır, belki birkaç tomurcuk düşer. Bu durum çoğu bitki sahibini endişelendirir ve hemen bir şeyler yapma isteği doğurur: saksı değiştirmek, gübre vermek, bitkiyi başka bir odaya taşımak. Oysa yeni alınan bitki için ilk iki hafta, en az müdahale ile geçirilmesi gereken bir uyum dönemidir. Bu yazıda bu dönemde neler olduğunu ve neler yapmanız gerektiğini anlatıyoruz.
@@ -448,9 +448,7 @@ Bu yüzden ilk haftalarda birkaç alt yaprağın sararması ya da dökülmesi ge
 
 Yeni alınan bitkiyi, türüne uygun ışık alan ama ilk günlerde sert öğle güneşine maruz kalmayan bir yere koyun. Kalorifer, soba ve klima gibi ısı kaynaklarından ve sık açılan kapıların cereyanından uzak tutun. Kışın soğuk camla temas etmemesine dikkat edin. Uygun yeri bulduktan sonra bitkiyi sabit tutun; her gün yer değiştirmek uyum sürecini uzatır. Sıcaklıkla ilgili ipuçlarını [salon bitkisi sıcaklık](/salon-bitkisi-sicaklik) yazımızda anlattık.
 
-Birden fazla yeni bitkiyi aynı pencere önünde düzenli bir şekilde tutmak isterseniz bir bitki rafı işinizi kolaylaştırır. Oda ve balkon rafı, ürün açıklamasına göre 88 × 46 × 153 cm ölçüsünde ve 4 katlı, hem iç hem dış mekânda kullanılabilen galvaniz bir raf iskeletidir.
-
-[ürün:galvaniz-oda-ve-balkon-rafi-iskeleti-4-katli-88x46x153-cm]
+Birden fazla yeni bitkiyi aynı pencere önünde düzenli bir şekilde tutmak isterseniz katlı bir bitki rafı işinizi kolaylaştırır. Raf seçerken nelere bakılacağını [bitki rafı seçimi](/bitki-rafi) yazımızda anlattık. Rafı cama çok yaklaştırmayın: Kışın soğuk camla temas eden yapraklar üşüyebilir, yazın ise camın hemen arkasında kalan bitki fazla ısınabilir.
 
 ## Diğer bitkilerden ayrı tutun
 

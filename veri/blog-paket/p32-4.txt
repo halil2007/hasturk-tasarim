@@ -9,7 +9,7 @@ seo_baslik: Bahçe Planı Nasıl Çizilir? Ölçek, Güneş, Su Noktası
 seo_aciklama: Bahçe planı nasıl çizilir? Şerit metreyle ölçüm, kareli kâğıtta ölçek seçimi, güneş ve gölge haritası, su noktası, yürüme yolu ve yatak yerleşimi adım adım.
 ozet: Bahçe planı çizmek için şerit metre, kareli kâğıt ve bir gün gözlem yeterlidir. Ölçek seçimini, güneş ve gölgenin işaretlenmesini, su noktasının yerini, yürüme yollarını ve yatak yerleşimini adım adım anlattık.
 etiketler: bahçe planı, bahçe çizimi, ölçek, güneş haritası, su noktası, sebze bahçesi
-gorsel: bekliyor
+gorsel: p32-bahce-plani
 gorsel_alt: Kareli kâğıda çizilmiş bahçe planı, yanında şerit metre ve kurşun kalem
 urunler: moduler-yukseltilmis-bahce-yatagi-545-litre, moduler-yukseltilmis-bahce-yatagi-108-litre, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu
 kisaca: Bahçe planı çizmek için önce alanı şerit metreyle ölçüp kareli kâğıda sabit bir ölçekle (örneğin 1 cm = 50 cm) aktarın, sonra gün boyu güneş ve gölgeyi, su musluğunu, ağaçları ve yapıları işaretleyin. Yatakları, yolları ve kompost köşesini bu haritanın üstüne yerleştirin; en az 6 saat güneş alan yeri sebzeye ayırın.
@@ -114,7 +114,7 @@ seo_baslik: Süt Kutusunda Fide Yetiştirme: Geri Dönüşümlü Kaplar
 seo_aciklama: Süt kutusunda fide yetiştirme ve yumurta kolisi kullanımı: delik açma, temizlik, kap derinliği, hangi bitkiye hangi kap ve dikimde karşılaşılan hatalar.
 ozet: Yumurta kolisi, süt kutusu ve yoğurt kabı fide kabı olarak kullanılabilir; şartı dipte delik ve temiz kaptır. Hangi kabın hangi fideye uyduğunu, delik açma ve dezenfekte adımlarını ve kartonun çözülme sorununu anlattık.
 etiketler: geri dönüşüm, fide kabı, yumurta kolisi, süt kutusu, fide yetiştirme, tohum ekimi
-gorsel: bekliyor
+gorsel: p32-yumurta-kolisi
 gorsel_alt: Pencere önünde sıra sıra duran yumurta kolisi gözleri ve kesilmiş süt kutusu içinde minik fideler
 urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Süt kutusunda fide yetiştirme mümkündür: kutuyu ya da plastik süt bidonunu yarım kesin, dibine drenaj delikleri açın, sabunlu suyla yıkayıp seyreltik çamaşır suyuyla dezenfekte edin ve steril fide toprağıyla doldurun. Yumurta kolisi küçük tohumlar için uygundur; çürüyen kartonu fideyle birlikte dikmeyin.
@@ -208,7 +208,7 @@ seo_baslik: Damlama Bant ile Damla Boru Arasındaki Fark
 seo_aciklama: Damlama bant ile damla boru arasındaki fark: et kalınlığı, ömür, damlatıcı yapısı ve esneklik. Sebze sırası, fidan ve saksı için hangi hat seçilir?
 ozet: Damlama bant ince cidarlı, genellikle tek sezonluk ve düz sıra sebzeye uygundur; damla boru kalın cidarlı, uzun ömürlü ve kıvrılabilir yapıdadır. Et kalınlığı, damlatıcı aralığı, ömür ve kullanım yerine göre farkları tablo ile karşılaştırdık.
 etiketler: damlama bant, damla boru, damla sulama, sulama hattı, damlatıcı, sebze sulama
-gorsel: bekliyor
+gorsel: p32-damla-bant
 gorsel_alt: Sebze sırasının üzerine serilmiş siyah damla sulama bandı ve yan yana duran kalın damla boru bobini
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu
 kisaca: Damlama bant ince cidarlı, düz, genellikle tek sezon kullanılan ve sıra sebzeye uygun bir hattır; damla boru kalın cidarlıdır, kıvrılabilir, yıllarca kullanılabilir ve fidan, çiçek tarhı ve saksı gibi karışık yerleşimlerde tercih edilir. Seçim, ömre, esnekliğe ve damlatıcı aralığına göre yapılır.

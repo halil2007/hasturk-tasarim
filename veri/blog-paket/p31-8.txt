@@ -9,7 +9,7 @@ seo_baslik: Fide Dikim Derinliği: Domates Derin, Biber Sığ
 seo_aciklama: Fide dikim derinliği her sebzede aynı değil. Domates gövdesi neden gömülür, biber ve patlıcan neden saksı seviyesinde, marul ve lahanada derinlik nasıl?
 ozet: Fide dikim derinliği, sebzenin gövdesinden kök atıp atmamasına göre belirlenir. Domates gövdesini gömerek, biber ise saksıdaki seviyede dikilir. Tür tür derinliği, sık hataları ve uzamış fide için çözümü anlattık.
 etiketler: fide dikimi, dikim derinliği, domates fidesi, biber fidesi, gövdeden kök, fide bakımı, sebze fidesi
-gorsel: bekliyor
+gorsel: p31-fide-dikim-derinligi
 gorsel_alt: Toprağa gövdesinin yarısına kadar gömülerek dikilen uzamış bir domates fidesi
 urunler: raco-fide-dikme-aleti, hg-fide-topragi, hasturk-kati-solucan-gubresi
 kisaca: Fide dikim derinliği türe göre değişir: Domates gövdesinden kök attığı için ilk yapraklara kadar derin gömülür; biber, patlıcan, kabak, marul ve çilek ise saksıdaki kök topağı seviyesinde dikilir, gövde ve taç gömülmez. Brokoli ve lahana gibi bazı türler biraz daha derine gömülebilir.

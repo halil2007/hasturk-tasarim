@@ -9,7 +9,7 @@ seo_baslik: Koyu Renk Saksı Yazın Kökleri Pişirir mi?
 seo_aciklama: Koyu renk saksı güneşte kök bölgesini ısıtabilir. Siyah plastik saksının riskini, açık renk, gölge, malç ve çift saksı gibi çözümleri öğrenin.
 ozet: Güneş alan balkonda siyah plastik saksı öğleden sonra elinizi yakacak kadar ısınıyor ve bitki akşama doğru sarkıyor. Koyu renk saksının kök bölgesini ne kadar ısıttığını, hangi bitkilerin etkilendiğini ve ucuz önlemlerle sıcaklığı nasıl düşüreceğinizi anlattık.
 etiketler: koyu renk saksı, siyah saksı, kök sıcaklığı, balkon sıcaklığı, saksı rengi, yaz bakımı
-gorsel: bekliyor
+gorsel: koyu-renk-saksi-kokleri-yazin
 gorsel_alt: Güneşli balkon korkuluğunda sıralanmış siyah ve beyaz plastik saksılarda yetişen bitkiler
 urunler: leonardit-organik-toprak-duzenleyici, hg-kil-bilyesi
 kisaca: Koyu renk saksı güneşte yan duvarından ısı toplar ve kök bölgesini havadan çok daha sıcak yapabilir; kökler yüksek sıcaklıkta büyümeyi yavaşlatır ve zarar görebilir. Açık renkli saksı kullanın, kabı öğleden sonra güneşinden koruyun, yüzeyi malçlayın ve çift saksı ya da gölgeyle yan duvarı serinletin.
@@ -18,7 +18,7 @@ Koyu renk saksı güneş altında yan duvarından ısı toplar ve kök bölgesin
 
 ## Koyu renk saksı kökleri gerçekten pişirir mi?
 
-Yazın güneşli bir balkonda siyah plastik saksıya elinizi dayarsanız sıcaklığı hemen hissedersiniz. Peki bu ısınma bitkiye ne yapar? Fidanlık üretimi üzerine yapılan araştırmaların büyük bölümü bu soruyu konteyner bitkileri için incelemiştir. Kuzey Karolina Eyalet Üniversitesi'nin [sıcak saksılar yazısı](https://swain.ces.ncsu.edu/news/hot-pots-what) saksı sıcaklığını fidanlık sorunu olarak ele alır ve ısınan konteynerin kök bölgesini zorladığını anlatır. Fidanlık literatüründe, güneş gören koyu konteynerlerin yan duvarında toprak sıcaklığının hava sıcaklığından yüzlerce derece fahrenhayt kadar değil, ama yirmi otuz derece fahrenhayt (yaklaşık 11-17 °C) kadar yüksek olabildiği aktarılır.
+Yazın güneşli bir balkonda siyah plastik saksıya elinizi dayarsanız sıcaklığı hemen hissedersiniz. Peki bu ısınma bitkiye ne yapar? Fidanlık üretimi üzerine yapılan araştırmaların büyük bölümü bu soruyu konteyner bitkileri için incelemiştir. Kuzey Karolina Eyalet Üniversitesi'nin [sıcak saksılar yazısı](https://swain.ces.ncsu.edu/news/hot-pots-what) saksı sıcaklığını fidanlık sorunu olarak ele alır ve ısınan konteynerin kök bölgesini zorladığını anlatır. Fidanlık literatüründe, güneş gören koyu konteynerlerin yan duvarında toprak sıcaklığının hava sıcaklığından yirmi otuz derece fahrenhayt (yaklaşık 11-17 °C) kadar yüksek olabildiği aktarılır.
 
 Kök büyümesinin yaklaşık 38 °C'den itibaren yavaşladığı, kısa süreli bile olsa 46 °C'nin üzerine çıkan kök bölgesi sıcaklıklarının kalıcı hasar verebildiği de kaynaklarda geçen eşiklerdir. Bu rakamlar ticari fidanlık çalışmalarına dayanır; balkondaki tek saksı için birebir geçerli olmayabilir. Ama yönü açıktır: koyu renkli ve güneşe dönük saksıda kök bölgesi, bitkinin zorlanacağı sıcaklıklara çıkabilir.
 
@@ -114,7 +114,7 @@ seo_baslik: Soğuk İklimde Yetişen Meyve Ağaçları ve Seçimi
 seo_aciklama: Soğuk iklimde yetişen meyve ağaçları arasında elma, vişne ve bazı erik ve armut çeşitleri öne çıkar. Kışa dayanım, geç çiçeklenme ve çeşit seçimini öğrenin.
 ozet: Erzurum, Kars ya da Sivas gibi sert kışlı bir yerde meyve ağacı dikmek istiyorsanız her fidan yaşamaz. Soğuk iklimde yetişen meyve ağaçlarını kışa dayanımına göre sıraladık, çiçeklenme zamanının önemini, don cebi riskini ve fidan seçerken sorulacak soruları anlattık.
 etiketler: soğuk iklimde yetişen meyve ağaçları, soğuğa dayanıklı meyve, elma, vişne, erik, kışa dayanım
-gorsel: bekliyor
+gorsel: soguk-iklimde-yetisen-meyve
 gorsel_alt: Karla örtülü bahçede kış uykusundaki çıplak dallı bir elma ağacı ve fidan
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Soğuk iklimde yetişen meyve ağaçlarında en dayanıklı tür elmadır; ekşi (vişne tipi) kiraz tatlı kirazdan, Amerikan tipi erikler Avrupa eriklerinden daha dayanıklıdır; armut çeşitleri değişkendir. Fidan seçerken kış dayanımı kadar geç çiçeklenmeyi ve don cebinden kaçınmayı da hesaba katın.
@@ -225,7 +225,7 @@ seo_baslik: Zeolit Nedir? Toprağa Katılınca Ne Yapar?
 seo_aciklama: Zeolit nedir? Gözenekli bir mineralin toprağa katılınca besin ve suyu tutmasını, kumlu topraklarda yararını ve alkali toprakta pH riskini öğrenin.
 ozet: Toprak katkıları arasında adını sık duyduğunuz zeolit, besini ve suyu tutan gözenekli bir mineral olarak tanıtılıyor. Zeolit nedir, toprağa karışınca ne olur, kumlu toprak ve saksıda işe yarar mı, hangi riskleri taşır ve alternatifleri nelerdir, bunları anlattık.
 etiketler: zeolit nedir, zeolit toprak, toprak düzenleyici, katyon değişimi, kumlu toprak, su tutma
-gorsel: bekliyor
+gorsel: zeolit-nedir-topraga
 gorsel_alt: Elde tutulan açık renkli gözenekli mineral parçacıkları ve yanında koyu bahçe toprağı
 urunler: hg-vermikulit, leonardit-organik-toprak-duzenleyici
 kisaca: Zeolit, gözenekli ve yüksek katyon değişim kapasiteli bir mineral grubudur; toprağa katılınca amonyum gibi besinleri ve suyu tutabilir. En çok kumlu, besin tutmayan topraklarda yarar sağlayabilir; kireçli, alkali topraklarda pH'ı yükseltme riski vardır. Doz ve ürün için etiketi ve yerel tavsiyeyi esas alın.
@@ -432,7 +432,7 @@ seo_baslik: Yatakta Ardışık Ekim: Hasattan Sonra Ne Ekilir?
 seo_aciklama: Yatakta ardışık ekim, hasat edilen yeri hemen yeni ürünle doldurmaktır. Hangi sebzenin ardından ne ekileceğini ve kompost takviyesini tabloda görün.
 ozet: Yükseltilmiş yatakta marul ve turp toplanınca boş kalan kareye ne ekileceğini bilemiyorsunuz. Yatakta ardışık ekimi, hasattan sonra yerine ne konacağını gösteren eşleşme tablosunu, aynı aileyi ardı ardına ekmeme kuralını ve toprağın nasıl yenileneceğini anlattık.
 etiketler: yatakta ardışık ekim, ardışık ekim, yükseltilmiş yatak, ekim nöbeti, hasat sonrası ekim, sebze planı
-gorsel: bekliyor
+gorsel: yatakta-ardisik-ekim-ayni
 gorsel_alt: Yükseltilmiş sebze yatağında bir karede hasat edilmiş marul yerine yeni dikilmiş sıcak sever fideler
 urunler: moduler-yukseltilmis-bahce-yatagi-198-litre, moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-34-190x60
 kisaca: Yatakta ardışık ekim, bir ürün hasat edilir edilmez aynı yere uygun yeni ürünü ekmektir. Hızlı ve serin mevsim ürünlerini (turp, marul, ıspanak) topladıktan sonra yerine sıcak sever fide ya da hızlı yeni ürün gelir. Aynı aileyi art arda ekmeyin ve araya kompost katın.

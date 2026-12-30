@@ -107,7 +107,7 @@ seo_baslik: Monstera Çeşitleri: Deliciosa ile Adansonii Farkı
 seo_aciklama: Monstera çeşitleri arasında deliciosa büyük, adansonii küçük ve ince yapraklıdır; yaprak, boy ve bakım farklarına göre eviniz için doğru türü seçin.
 ozet: Deliciosa ve adansonii çoğu zaman karıştırılır ama farklı bitkilerdir. Yaprak ve boy farkını, albo gibi alacalı formları, benzer görünen ama farklı türleri ve eviniz için hangisinin uygun olduğunu karşılaştırmalı anlattık.
 etiketler: monstera çeşitleri, monstera deliciosa, monstera adansonii, deve tabanı, alacalı monstera, ev bitkisi seçimi
-gorsel: bekliyor
+gorsel: p38-monstera-cesit
 gorsel_alt: Yan yana duran büyük yarıklı yapraklı bir monstera ve küçük delikli yapraklı sarkan bir monstera
 urunler: hg-monstera-deve-tabani-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Monstera çeşitleri aynı cinsten farklı türlerdir. Deliciosa (deve tabanı) büyük, kalın ve kenara kadar yarılan yapraklı bir dev; adansonii ise küçük, ince, ortası delikli yapraklı ve sarkan ya da tırmanan bir türdür. Geniş salon için deliciosa, raf ve küçük köşe için adansonii uygundur.
@@ -214,7 +214,7 @@ seo_baslik: Ardıç Yetiştirme: Yavaş Büyüyen Çalı İçin Dikim Rehberi
 seo_aciklama: Ardıç yetiştirme için güneşli, süzek bir yer ve sabır yeter; dikim, sulama, budama ve türe göre boy farklarını adım adım anlatan bahçe rehberi.
 ozet: Ardıç yavaş büyür ama bakımı azdır, kurağa ve fakir toprağa dayanır, kışın da yeşil kalır. Yer ve toprak seçimini, dikim adımlarını, ilk yıl sulamasını, budamadaki dikkat noktalarını ve türlere göre boy farkını anlattık.
 etiketler: ardıç yetiştirme, ardıç dikimi, ardıç bakımı, iğne yapraklı çalı, bahçe çalıları, süzek toprak
-gorsel: bekliyor
+gorsel: p38-ardic
 gorsel_alt: Güneşli bahçede iğne yapraklı koyu yeşil bir ardıç çalısı ve altında çakıllı toprak
 urunler: hg-fidan-topragi, tarim-perliti
 kisaca: Ardıç yetiştirme kolaydır: tam güneş, iyi süzen bir toprak ve ilk yıl düzenli can suyu yeter. Yavaş büyür; ulaşacağı boy türe göre değişir, bu yüzden dikim yerini son boyuna göre seçin. Budamada yaşlı, yapraksız odunlaşmış dallardan kesmeyin, çünkü bu dallardan sürgün çıkmayabilir.
@@ -321,9 +321,9 @@ seo_baslik: Ev Yapımı Salça: Küflenmeden Saklamanın 5 Adımı
 seo_aciklama: Ev yapımı salça için domatesi süzüp yoğunlaştırın, küçük kavanozlara doldurun ve soğukta saklayın; küflenmeyi önleyen adımlar ve güvenli saklama yolları.
 ozet: Salçanın küflenmesi çoğunlukla fazla su, temiz olmayan kavanoz ve havayla temastan olur. Domatesi süzüp yoğunlaştırmayı, kavanozu hazırlamayı, yağ tabakasının sınırını, dondurma ve buzdolabını, küf görüldüğünde ne yapılacağını anlattık.
 etiketler: ev yapımı salça, domates salçası, salça saklama, kavanoz, küf önleme, domates kurutma
-gorsel: bekliyor
+gorsel: p38-salca
 gorsel_alt: Cam kavanozlara doldurulmuş koyu kırmızı ev yapımı domates salçası ve yanında doğranmış domatesler
-urunler: galvaniz-kurutma-tezgahi-107-5-x-67-5-cm-kapakli-1-bolmeli
+urunler: arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik, altinvadi-koy-tipi-domates-tohumu-5-gr
 kisaca: Ev yapımı salça küflenmesin diye domatesin suyunu iyice uzaklaştırın, salçayı temiz ve sıcak kavanozlara doldurun, havayla temasını azaltın ve soğuk saklayın. En güvenli yol küçük porsiyonlara bölüp dondurmak ya da buzdolabında kısa sürede tüketmektir; yağ ve tuz tek başına güvenlik sağlamaz.
 @govde
 Ev yapımı salça küflenmesin diye üç şeye dikkat edin: domatesin suyunu iyice uzaklaştırın, kavanozu temiz ve sıcak hazırlayın, bitmiş salçayı soğukta saklayın. Küf çoğu zaman fazla nemden, yetersiz yoğunlaşmadan, kapakta kalan havadan ya da kapağın tam kapanmamasından çıkar. Geleneksel yöntemlerde tuz ve yağ tabakası kullanılır, ama bunlar tek başına güvence değildir. Aşağıda sürecin her adımını ve güvenli saklama seçeneklerini anlattık.
@@ -348,9 +348,11 @@ Ayrıca tuz, yoğunlaştırma sürecinde eklenir. Tuz geleneksel bir saklama yar
 
 Süzülmüş domates suyu iki yoldan yoğunlaştırılır. Ocakta geniş bir tencerede sık sık karıştırarak kaynatırsınız; yanmaması için kısık ateş ve geniş yüzey önemlidir. Geleneksel yöntemde ise geniş tepsilere yayılan domates masası güneşte günlerce kurutulur ve sık sık karıştırılır. Güneşte yoğunlaştırma açık havada böceklere, toza ve kuşlara açıktır; üstünü sinek tel ile örtmek şarttır.
 
-Güneşte kurutma için yerden yükseltilmiş, havalanan bir yüzey kullanmak ürünü toprak ve tozdan korur. Ürün açıklamasına göre mağazadaki galvaniz kurutma tezgâhı, ürünü yerden 78,5 cm yükseklikte tutuyor, sinek telli menteşeli bir kapağı var ve alttan da hava aldığı için eşit kuruma sağlıyor; 0,69 m² kurutma alanında tek seferde yaklaşık 4 kg dilimlenmiş domates ya da elma serilebiliyor (tahmini). Alt tel, sinek teli ve kurutulacak ürünler pakete dahil değil. Salçadan çok kuru domates yapmak istiyorsanız bu tür bir tezgâh işe yarar; kurutma ayrıntıları için [güneşte kurutma tezgâhı](/kurutma-tezgahi) yazısına bakın.
+Güneşte kurutma için yerden yükseltilmiş, havalanan bir yüzey kullanmak ürünü toprak ve tozdan korur. Üstü sinek teliyle örtülen ve alttan hava alan bir kurutma yüzeyi ürünü böcekten korur ve eşit kurutur. Salçadan çok kuru domates yapmak istiyorsanız bu tür bir düzen işe yarar; kurutma ayrıntıları için [güneşte kurutma tezgâhı](/kurutma-tezgahi) yazısına bakın.
 
-[ürün:galvaniz-kurutma-tezgahi-107-5-x-67-5-cm-kapakli-1-bolmeli]
+Salçalık domates ve biberi kendiniz yetiştirecekseniz etli, az sulu çeşitler seçin; suyu az olan meyve ocakta daha kısa sürede koyulaşır.
+
+[ürün:arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik,altinvadi-koy-tipi-domates-tohumu-5-gr]
 
 Yoğunlaşma tamamlandığında salça kaşıktan zor akar, kaşığı yüzeye bıraktığınızda su toplamaz. Suyu hâlâ ayrışan ya da kenarda sıvı bırakan salça, yeterince yoğunlaşmamıştır; küflenme riski yüksektir.
 
@@ -430,7 +432,7 @@ seo_baslik: Sulama Sistemini Yeniden Devreye Alma: Bahar Kontrolü
 seo_aciklama: Sulama sistemini yeniden devreye alma sırası: hortum ve bağlantıları kontrol edin, hattı yıkayın, filtreyi temizleyin ve sızıntıları yavaş açılışla bulun.
 ozet: Kışı geçiren hortum ve damla hattı ilk sulamada çoğu zaman sızıntı, tıkanma ya da çatlakla karşılaştırır. Hattı yıkamayı, filtre temizliğini, basınç ve sızıntı kontrolünü ve damlatıcı denetimini adım adım anlattık.
 etiketler: sulama sistemi, damla sulama, bahar kontrolü, hortum, filtre temizliği, sızıntı kontrolü
-gorsel: bekliyor
+gorsel: p38-sulama-devreye
 gorsel_alt: Bahçede açılmış damla sulama borusu üzerinde damlatıcılara bakan eller ve yanında bahçe hortumu
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi
 kisaca: Sulama sistemini yeniden devreye alma sırası şöyledir: önce hortum ve bağlantıları gözle kontrol edin, sonra su kaynağını yavaşça açın, uç kapakları açarak hattı berrak su gelene kadar yıkayın, filtreyi temizleyin, kapakları kapatıp sızıntı ve damlatıcıları kontrol edin. Basıncı yavaş yükseltmek bağlantıları korur.
@@ -536,7 +538,7 @@ seo_baslik: Biber Çiçek Dökümü: Sıcak, Soğuk ve Su Nedenleri
 seo_aciklama: Biber çiçek dökümü çoğunlukla gece ve gündüz sıcaklığından olur; fazla azot, düzensiz sulama ve rüzgâr da yol açar. Nedenleri ve çözümü öğrenin.
 ozet: Biber çiçek açıyor ama meyve bağlamadan döküyorsa suçlu çoğunlukla sıcaklıktır: çok serin geceler ya da çok sıcak günler polen ve çiçeği zorlar. Nedenleri, ayırt etme yolunu ve bahçe, saksı ve sera için çözümleri anlattık.
 etiketler: biber çiçek dökümü, biber meyve tutumu, çiçek dökülmesi, sıcaklık stresi, biber bakımı, fazla azot
-gorsel: bekliyor
+gorsel: p38-biber-cicek
 gorsel_alt: Dalda dökülmeye başlamış küçük beyaz çiçekler taşıyan genç bir biber bitkisi
 urunler: sahnali-aci-sivri-biber-ata-tohumu-50-adet, hg-bol-verimli-sebze-topragi
 kisaca: Biber çiçek dökümü çoğunlukla sıcaklık stresinden olur: gece sıcaklığı yaklaşık 15 °C'nin altına inince ya da 24 °C'nin üstüne çıkınca, gündüz 29-32 °C'yi aşınca çiçekler dökülebilir. Fazla azot, düzensiz sulama ve sert rüzgâr da neden olur. Bir miktar döküm normaldir.

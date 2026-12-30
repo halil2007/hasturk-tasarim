@@ -11,7 +11,7 @@ ozet: Çiçeklenmeden sonra sürgün uçlarının kıvrılıp yanmış gibi kara
 etiketler: ateş yanıklığı, armut hastalıkları, elma hastalıkları, bakteriyel hastalıklar, kış budaması
 gorsel: p8-ates-yanikligi
 gorsel_alt: Ateş yanıklığına yakalanmış bir elma dalında kararıp kurumuş yapraklar
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Ateş yanıklığı, armut, elma, ayva ve muşmulada görülen bakteriyel bir hastalıktır. Çiçek ve sürgünler yanmış gibi kararır, sürgün uçları çoban değneği gibi kıvrılır. Bakteri kışı dal yaralarında geçirir; hastalıklı dalları 30 santimetre aşağıdan kesmek ve fazla azottan kaçınmak temel önlemlerdir.
 @govde
 Ateş yanıklığı, meyve bahçelerinin en hızlı ilerleyen hastalıklarından biridir. İlkbaharda çiçeklenmesi biten bir armut ağacında birkaç hafta içinde bazı sürgünlerin ucunun kıvrıldığını, yaprakların sanki ateşe tutulmuş gibi kararıp dalda asılı kaldığını görmek, meyve yetiştiricileri için tanıdık ve korkutucu bir manzaradır. Bu hastalık, armut ve ayvada çok hızlı ilerleyebilir ve bir mevsimde ağacın önemli bir kısmını kurutabilir. Hastalığın belirtileri ilkbahar ve yazda görülse de mücadelenin en önemli kısmı kışın, budama döneminde yapılır. Bu yazıda hastalığı nasıl tanıyacağınızı, nasıl yayıldığını ve bahçenizde alabileceğiniz önlemleri anlatıyoruz.
@@ -54,8 +54,6 @@ Ağaç yapraklarını döktüğünde, kararmış ve dalda asılı kalmış yapra
 4. **Artıkları uzaklaştırın:** Kesilen dalları bahçede bırakmayın, kompost yığınına atmayın.
 5. **Kuru havada çalışın:** Budamayı yağmursuz, kuru günlerde yapın.
 
-[ürün:budama-makasi]
-
 Kış budamasının genel kuralları için [kış budaması](/kis-budamasi) yazımıza göz atabilirsiniz.
 
 ## İlkbahar ve yaz aylarında yapılacaklar
@@ -74,7 +72,7 @@ Armutta besin dengesini [armut ağacı gübreleme](/armut-agaci-gubreleme) yazı
 
 ## Kimyasal mücadele hakkında
 
-Ateş yanıklığına karşı çiçeklenme döneminde koruyucu uygulamalar yapılabilir; ancak bu uygulamaların zamanlaması, kullanılacak ürün ve dozu bölgeye, ağaç türüne ve hava koşullarına göre değişir. Hastalık bazı bölgelerde yasal olarak bildirimi gereken hastalıklar arasında yer alabilir. Doğru teşhis ve mücadele programı için müşteri hizmetlerimize danışmanızı öneririz.
+Ateş yanıklığına karşı çiçeklenme döneminde koruyucu uygulamalar yapılabilir; ancak bu uygulamaların zamanlaması, kullanılacak ürün ve dozu bölgeye, ağaç türüne ve hava koşullarına göre değişir. Hastalık bazı bölgelerde yasal olarak bildirimi gereken hastalıklar arasında yer alabilir. Doğru teşhis ve mücadele programı için bir ziraat mühendisine ya da il veya ilçe tarım müdürlüğüne danışmanızı öneririz.
 
 ## Hastalıklı ağacı kurtarmak mümkün mü?
 
@@ -482,7 +480,7 @@ ozet: Para ağacı, kalın yumruları sayesinde haftalarca susuz kalabilen ama f
 etiketler: para ağacı toprağı, zamioculcas, zz bitkisi, sukulent toprağı, saksı değişimi
 gorsel: p8-para-agaci
 gorsel_alt: Parlak, koyu yeşil yapraklı bir para ağacı (Zamioculcas)
-urunler: hg-para-agaci-saksi-topragi, kalin-tarim-perliti, kaktus-ve-sukulent-topragi
+urunler: hg-para-agaci-saksi-topragi, kalin-tarim-perliti, kaktus-ve-sukulent-topragi, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Para ağacı toprağı, suyu çok hızlı süzen, havadar ve az organik maddeli olmalıdır. Zamioculcas kalın yumrularında su depolar; sürekli ıslak toprakta bu yumrular hızla çürür. Bolca kalın perlit eklenmiş karışım, drenaj delikli saksı ve toprak tamamen kuruyunca sulama idealdir.
 @govde
 Para ağacı toprağı, bu dayanıklı bitkinin tek zayıf noktasını koruyan en önemli etkendir. Para ağacı, ya da bilinen adıyla Zamioculcas, salon bitkileri arasında "öldürülmesi en zor" bitkilerden biri olarak bilinir. Az ışığa, kuru havaya ve unutulan sulamalara şaşırtıcı bir dayanıklılık gösterir. Ancak bu dayanıklı bitkinin tek bir zayıf noktası vardır: fazla su. Para ağacının kaybedilmesinin en yaygın nedeni, susuzluk değil, aşırı sulama ve suyu tutan yanlış topraktır. Doğru bir para ağacı toprağı, bitkinin bu tek zayıf noktasını korur. Bu yazıda para ağacının toprak ihtiyacını, iyi bir karışımın bileşenlerini ve saksı değişiminin inceliklerini anlatıyoruz.
@@ -689,7 +687,7 @@ ozet: Şeftali, hızlı büyüyen ve her yıl yeni sürgünlerinde meyve veren b
 etiketler: şeftali ağacı gübreleme, meyve ağacı gübreleme, şeftali bakımı, demir eksikliği, organik gübre
 gorsel: p8-seftali-gubre
 gorsel_alt: Tomurcukları açmaya başlamış pembe şeftali çiçekleri
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-extract-sivi-guano-gubresi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Şeftali ağacı gübreleme, kış sonunda organik gübreyle başlar, ilkbaharda azotun bölünerek verilmesiyle sürer ve meyve döneminde potasyumla desteklenir. Şeftali bir önceki yılın sürgünlerinde meyve verdiği için her yıl sağlıklı sürgün gerekir. Yaz ortasından sonra azot verilmez.
 @govde
 Şeftali ağacı gübreleme, bu hızlı büyüyen ve cömert meyve ağacından her yıl düzenli ürün almanın temelidir. Şeftali, meyvesini bir önceki yaz gelişen genç sürgünler üzerinde verir. Bu yüzden ağacın her yıl yeterli sayıda ve güçte yeni sürgün geliştirmesi, bir sonraki yılın hasadını doğrudan belirler. Bu sürekli yenilenme, şeftaliyi diğer pek çok meyve ağacından daha fazla beslenmeye ihtiyaç duyan bir ağaç yapar. Ancak fazla beslenme, özellikle fazla azot, şeftalide hastalıkları artırır ve meyve kalitesini düşürür. Bu yazıda şeftali ağacının besin ihtiyacını, gübreleme takvimini ve dikkat edilmesi gereken noktaları anlatıyoruz.
@@ -714,7 +712,7 @@ kisaca: Şeftali ağacı gübreleme, kış sonunda organik gübreyle başlar, il
 
 **Meyve büyüme dönemi:** Potasyum ve kalsiyum ağırlıklı besleme meyve kalitesini destekler. Sıvı organik gübreler bu dönemde hızlı bir destek sağlayabilir.
 
-[ürün:guanokalong-extract-sivi-guano-gubresi]
+[ürün:hasturk-sivi-solucan-gubresi]
 
 **Yaz ortasından sonra:** Azotlu gübreleme yapılmamalıdır. Geç verilen azot, sürgünlerin kışa olgunlaşmadan girmesine ve don zararına yol açar.
 
@@ -784,7 +782,7 @@ ozet: Zeytin, onlarca hatta yüzlerce yıl yaşayan, doğru kurulduğunda kuşak
 etiketler: zeytin bahçesi kurmak, zeytin fidanı, zeytin dikimi, zeytin çeşitleri, zeytinlik
 gorsel: p8-zeytinlik
 gorsel_alt: Yamaçta yaşlı bir zeytin ağacının altında yeni hazırlanmış dikim alanı
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Zeytin bahçesi kurmak için güneşli, süzek ve su birikmeyen bir arazi, bölgeye uygun çeşit ve sağlıklı, sertifikalı fidan gerekir. Dikim aralığı çeşide ve sulama imkânına göre genellikle 6x6 ile 8x8 metredir. İlk yıllarda düzenli sulama, yabancı ot kontrolü ve şekil budaması önemlidir; ağaçlar genellikle 4-6 yılda ürüne başlar.
 @govde
 Zeytin bahçesi kurmak, bugün dikilen fidanların torunlara kalacağı uzun soluklu bir yatırımdır. Zeytin ağacı onlarca, hatta yüzlerce yıl yaşayabilir ve doğru kurulmuş bir zeytinlik kuşaklar boyunca ürün verir. Ancak bu uzun ömrün temelleri, dikimden önce verilen kararlarda atılır: arazinin seçimi, çeşidin belirlenmesi, dikim aralığı ve ilk yılların bakımı. Bu kararlarda yapılan hatalar, yıllar sonra düzeltilmesi zor sorunlara dönüşebilir. Bu yazıda zeytin bahçesi kurmak isteyenler için yer seçiminden ilk hasada kadar temel adımları anlatıyoruz.

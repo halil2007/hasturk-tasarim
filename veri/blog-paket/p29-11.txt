@@ -9,7 +9,7 @@ seo_baslik: 8 Mart Bitki Hediyesi: Seçenekler ve Bakım Kartı
 seo_aciklama: 8 mart bitki hediyesi seçerken ışığa, bakım süresine ve evcil hayvana bakın. Orkide, sardunya, kalanşo ve menekşe seçenekleri, bakım kartı ve paketleme.
 ozet: 8 Mart bitki hediyesi seçmek, çiçek buketinden daha uzun ömürlü bir jest demektir; ama bitkiyi alacak kişinin evindeki ışığa, bakım zamanına ve evcil hayvanına uyması gerekir. Hediyelik bitki seçeneklerini, bakım kartı örneğini ve paketleme ipuçlarını anlattık.
 etiketler: 8 mart hediyesi, kadınlar günü, bitki hediyesi, orkide, bakım kartı, saksı çiçeği
-gorsel: bekliyor
+gorsel: p29-8-mart
 gorsel_alt: Üzerinde el yazısı bakım kartı bulunan, mor çiçekli orkide saksısı ve kâğıda sarılmış hediye
 urunler: orkide-topragi-besini-bakim-seti, florist-konsantre-orkide-besini, sardunya-pelargonium-cicegi-topragi
 kisaca: 8 Mart bitki hediyesi için bakımı kolay, çiçekli ve alacak kişinin evine uyan bir bitki seçin: Orkide ve menekşe dolaylı ışıkta, sardunya güneşli balkonda, kalanşo az suyla çiçek verir. Evcil hayvanı olanlara zararsız türleri seçin ve saksıya bir bakım kartı ekleyin: ışık, sulama sıklığı ve ne zaman sulanmayacağı yazılı olsun.
@@ -105,12 +105,12 @@ seo_baslik: Şeker Pancarı Yetiştirme: Ekimden Söküme Rehber
 seo_aciklama: Şeker pancarı yetiştirme rehberi: toprak ve iklim isteği, mart-nisan ekimi, toprak sıcaklığı, derinlik, seyreltme, sulama, bor eksikliği ve sökme zamanı.
 ozet: Şeker pancarı yetiştirme, ilkbaharda toprak çözülünce başlar ve sonbaharda kök sökümüyle biter. Toprak ve iklim isteğini, ekim zamanı ve derinliğini, bitki sıklığını, seyreltmeyi, sulama ve gübreyi, bor eksikliğini, hastalıkları ve sökme zamanını anlattık.
 etiketler: şeker pancarı, pancar ekimi, pancar sökümü, tarla bitkisi, bor eksikliği, kök bitkisi
-gorsel: bekliyor
+gorsel: p29-seker-pancari
 gorsel_alt: Sonbahar tarlasında sökülmüş, büyük beyaz şeker pancarı kökleri ve yeşil yaprakları
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Şeker pancarı yetiştirme, mart-nisanda toprak 5-8 dereceyi aşınca derin ve süzek toprağa tohum ekmekle başlar. Tohum 2-3 santim derine, tek tek ekilir; bitkiler 4-6 yapraklıyken seyreltilir. Düzenli su, ölçülü azot ve bor desteği kök verimini ve şeker oranını korur. Söküm eylül-kasımda yapılır; üretim çoğunlukla fabrika sözleşmesiyle yürür.
 @govde
-Şeker pancarı, tarlada iki yıllık bir bitkidir ama tarımda tek yılda biter: İlk yıl yeşil bir yaprak rozetinin altında, toprağın içinde şişen, şekerle dolu bir kök biriktirir. Çiftçinin istediği bu köktür. Şeker pancarı yetiştirme, bu kökün büyümesini destekleyen derin toprak, düzenli su ve zamanında yapılan işlerden oluşur. Aşağıda toprak ve iklim isteğini, ekim ve bakım adımlarını ve sökümü anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına başvurabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Şeker pancarı, tarlada iki yıllık bir bitkidir ama tarımda tek yılda biter: İlk yıl yeşil bir yaprak rozetinin altında, toprağın içinde şişen, şekerle dolu bir kök biriktirir. Çiftçinin istediği bu köktür. Şeker pancarı yetiştirme, bu kökün büyümesini destekleyen derin toprak, düzenli su ve zamanında yapılan işlerden oluşur. Aşağıda toprak ve iklim isteğini, ekim ve bakım adımlarını ve sökümü anlattık. Bölgenizdeki pancar çeşitleri için [TAGEM araştırma enstitülerinin yayınlarına](https://arastirma.tarimorman.gov.tr/) bakabilirsiniz.
 
 ## Şeker pancarı bahçe pancarından nasıl ayrılır?
 
@@ -192,12 +192,12 @@ seo_baslik: Çeltik Yetiştiriciliği: Ekim, Su ve Hasat Rehberi
 seo_aciklama: Çeltik yetiştiriciliği nasıl yapılır? Pirinç bitkisinin su isteği, fide ve doğrudan ekim, tava hazırlığı, gübre, yabani ot, hasat ve izin gereklilikleri.
 ozet: Çeltik yetiştiriciliği, pirinç bitkisini su altında ya da sürekli nemli toprakta büyütmektir. Su ve sıcaklık isteğini, tarla ve tava hazırlığını, fide ve doğrudan ekim yöntemini, su yönetimini, gübre ve yabani otu, hasadı ve yerel düzenlemeleri anlattık.
 etiketler: çeltik, pirinç, çeltik ekimi, sulu tarım, tava hazırlığı, tahıl yetiştirme
-gorsel: bekliyor
+gorsel: p29-celtik-yetistiriciligi
 gorsel_alt: Su altında yeşil sıralar halinde büyüyen çeltik fideleri olan bir pirinç tarlası
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Çeltik yetiştiriciliği, sıcak ve su bol bölgelerde yapılır: Tarla tavalara bölünür, düzlenir, çamurlanır; çeltik fide ya da doğrudan ekimle başlar ve bitki ekimden hasada kadar yüzlerce metreküp suya ihtiyaç duyar. Su yönetimi, yabani ot ve azot dengesi verimi belirler. Ekim alanı, su ve düzenlemeler bakımından yerel kuruluşlara danışılmalıdır.
 @govde
-Çeltik, pirinç bitkisinin kabuklu tane hâlidir. Kabuğu soyulunca beyaz pirinç ortaya çıkar. Dünyada milyarlarca insanın temel gıdasıdır ve Türkiye'de de Trakya, Marmara ve Orta Karadeniz gibi su ve sıcaklığı yeterli bölgelerde yetiştirilir. Çeltik yetiştiriciliği, diğer tahıllardan çok farklıdır: Bitki büyümesinin büyük bölümünde su altında yaşar. Bu yüzden iş, su yönetiminin etrafında döner. Aşağıda bitkinin isteklerini, tarla hazırlığını, ekim yöntemlerini ve hasadı anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Çeltik, pirinç bitkisinin kabuklu tane hâlidir. Kabuğu soyulunca beyaz pirinç ortaya çıkar. Dünyada milyarlarca insanın temel gıdasıdır ve Türkiye'de de Trakya, Marmara ve Orta Karadeniz gibi su ve sıcaklığı yeterli bölgelerde yetiştirilir. Çeltik yetiştiriciliği, diğer tahıllardan çok farklıdır: Bitki büyümesinin büyük bölümünde su altında yaşar. Bu yüzden iş, su yönetiminin etrafında döner. Aşağıda bitkinin isteklerini, tarla hazırlığını, ekim yöntemlerini ve hasadı anlattık. Çeltik çeşitleri ve bölge önerileri [Tarım ve Orman Bakanlığı araştırma enstitülerinin](https://arastirma.tarimorman.gov.tr/) yayınlarında yer alır.
 
 ## Çeltik nasıl bir bitki?
 
@@ -277,12 +277,12 @@ seo_baslik: Sorgum Yetiştirme: Yem ve Tane İçin Rehber
 seo_aciklama: Sorgum yetiştirme nasıl yapılır? Kuraklık dayanımı, ekim zamanı, toprak sıcaklığı, derinlik, sulama, yem ve tane sorgumu farkı, hasat ve genç bitki uyarısı.
 ozet: Sorgum yetiştirme, sıcağa ve kuraklığa dayanıklı bu tahılı yem, silaj ya da tane için yetiştirmektir. Çeşit gruplarını, ekim zamanını ve toprak sıcaklığını, derinlik ve sıklığı, sulama ve gübreyi, hasat zamanını ve genç sorgumun hayvanlar için taşıdığı riski anlattık.
 etiketler: sorgum, yem sorgumu, tane sorgumu, silaj, kuraklığa dayanıklı bitki, sudan otu
-gorsel: bekliyor
+gorsel: p29-sorgum-yetistirme
 gorsel_alt: Yazın güneşinde yüksek boylu, başaklı sorgum bitkilerinin yetiştiği tarla
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Sorgum yetiştirme, toprak 15-18 dereceyi aşınca, mayısta, 3-5 santim derine ekimle başlar. Sorgum sıcağı sever, kuraklığa mısırdan dayanıklıdır; yem, silaj ve tane amaçlı çeşitleri vardır. Genç ve stresli bitki zehirli bileşik taşıyabileceğinden, hayvanlara otlatma ve yeşil yemde bitki yeterince büyümeden verilmemelidir.
 @govde
-Sorgum, mısırın kurak kuzeni gibidir. Sıcak ve az sulu yazlarda, mısırın yaprağını kıvırdığı yerde yeşil kalır. Bu dayanıklılığı yüzünden dünyanın birçok kurak bölgesinde gıda ve yem bitkisi olarak yetiştirilir. Sorgum yetiştirme, Türkiye'de özellikle yem ve silaj amacıyla ve sıcak bölgelerde yapılır. Aşağıda sorgumun türlerini, ekim ve bakımını ve hayvan yemi olarak kullanırken dikkat edilecek önemli bir uyarıyı anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Sorgum, mısırın kurak kuzeni gibidir. Sıcak ve az sulu yazlarda, mısırın yaprağını kıvırdığı yerde yeşil kalır. Bu dayanıklılığı yüzünden dünyanın birçok kurak bölgesinde gıda ve yem bitkisi olarak yetiştirilir. Sorgum yetiştirme, Türkiye'de özellikle yem ve silaj amacıyla ve sıcak bölgelerde yapılır. Aşağıda sorgumun türlerini, ekim ve bakımını ve hayvan yemi olarak kullanırken dikkat edilecek önemli bir uyarıyı anlattık. Sorgum çeşit denemeleri için [Bakanlığın araştırma enstitüleri sayfası](https://arastirma.tarimorman.gov.tr/) iyi bir başlangıçtır.
 
 ## Sorgum çeşit grupları
 
@@ -374,12 +374,12 @@ seo_baslik: Soya Fasulyesi Yetiştirme: Ekim, Aşı ve Hasat
 seo_aciklama: Soya fasulyesi yetiştirme rehberi: sıcak isteği, ekim zamanı, toprak sıcaklığı, tohum aşılama, derinlik, sıra aralığı, sulama ve hasat zamanı adımları.
 ozet: Soya fasulyesi yetiştirme, sıcak seven bu baklagili toprak ısındıktan sonra ekmek, tohumu azot bağlayan bakteriyle aşılamak ve sulamayı çiçeklenme-bakla döneminde ihmal etmemekle başarılır. Ekim zamanını, derinliği, aşılamayı, bakımı, yabani otu ve hasadı anlattık.
 etiketler: soya, soya fasulyesi, tohum aşılama, baklagil, yağlı tohum, tarla bitkisi
-gorsel: bekliyor
+gorsel: p29-soya-fasulyesi
 gorsel_alt: Sıra sıra yeşil yapraklı, tüylü baklalarla dolu soya fasulyesi bitkileri
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Soya fasulyesi yetiştirme, toprak 12-15 dereceyi aşınca, nisan sonu ile mayısta, 3-5 santim derine ekimle başlar. Soya baklagildir; tohumu uygun bakteriyle aşılamak azot bağlamayı artırır, azotlu gübreye pek gerek bırakmaz. Çiçeklenme ve bakla dolum döneminde su verimi belirler. Hasat, yapraklar dökülüp baklalar kuruyunca eylül-ekimde yapılır.
 @govde
-Soya fasulyesi, hem insan hem hayvan beslenmesinde önemli, yağ ve protein bakımından zengin bir baklagildir. Süt, tofu, yağ ve yem küspesi soyadan elde edilir. Türkiye'de ilkbahar sonunda ekilir ve sonbaharda hasat edilir; sıcak ve sulanabilen bölgeler en uygunudur. Soya fasulyesi yetiştirme üç şeye dayanır: toprak ısındıktan sonra ekim, tohumun aşılanması ve çiçeklenme döneminde su. Aşağıda bunları adım adım anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Soya fasulyesi, hem insan hem hayvan beslenmesinde önemli, yağ ve protein bakımından zengin bir baklagildir. Süt, tofu, yağ ve yem küspesi soyadan elde edilir. Türkiye'de ilkbahar sonunda ekilir ve sonbaharda hasat edilir; sıcak ve sulanabilen bölgeler en uygunudur. Soya fasulyesi yetiştirme üç şeye dayanır: toprak ısındıktan sonra ekim, tohumun aşılanması ve çiçeklenme döneminde su. Aşağıda bunları adım adım anlattık. Soya çeşitleri ve aşılama bakterisi hakkında [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/) ve il müdürlükleri bilgi verir.
 
 ## İklim ve toprak isteği
 
@@ -460,12 +460,12 @@ seo_baslik: Anason Yetiştirme: Ekim, Bakım ve Tohum Hasadı
 seo_aciklama: Anason yetiştirme nasıl yapılır? Ilkbahar ekimi, toprak ve güneş isteği, sığ ekim, seyreltme, sulama, şemsiye çiçeklerin olgunluğu, hasat ve kurutma adımları.
 ozet: Anason yetiştirme, yavaş çimlenen tohumu ilkbaharda sığ ekmek, fideyi seyrek bırakmak ve şemsiye çiçeklerdeki tohumlar kahverengileşince hasat etmektir. Toprak ve güneş isteğini, ekim ayrıntısını, sulama ve ot kontrolünü, hasat ve kurutmayı anlattık.
 etiketler: anason, anason ekimi, baharat bitkisi, şemsiye çiçekli, tohum hasadı, aromatik bitki
-gorsel: bekliyor
+gorsel: p29-anason-yetistirme
 gorsel_alt: Beyaz şemsiye biçimli çiçekleriyle yeşil tüylü yapraklı anason bitkilerinin bahçe tarhı
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Anason yetiştirme, mart-nisanda, toprak işlenebilir olunca, tohumun 1-2 santim derine, sıra arası 30-40 santim bırakılarak ekilmesiyle başlar. Tohum yavaş çimlenir ve fide ilk haftalarda zayıf büyür; ot kontrolü önemlidir. Bitki güneşli, süzek toprağı sever. Şemsiyelerdeki tohumlar yeşilimsi kahveye dönünce, yaz sonunda kesilip kurutulur.
 @govde
-Anason, kokusuyla tanınan bir baharat bitkisidir. Yeşil, tüylü yaprakları ve beyaz şemsiye çiçekleriyle havuç ve maydanozun akrabasıdır. Tohumları çay, gıda ve aroma sanayisinde kullanılır. Anason yetiştirme hobi bahçesinde de yapılabilir; yalnız tohumun yavaş çimlenmesi ve fidenin zayıf başlangıcı sabır ister. Aşağıda ekimden hasada adımları anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/). Rezene ve anason sık karıştırılır; sebze olarak yetişen rezene için [rezene yetiştirme](/rezene-yetistirme) yazısına bakın.
+Anason, kokusuyla tanınan bir baharat bitkisidir. Yeşil, tüylü yaprakları ve beyaz şemsiye çiçekleriyle havuç ve maydanozun akrabasıdır. Tohumları çay, gıda ve aroma sanayisinde kullanılır. Anason yetiştirme hobi bahçesinde de yapılabilir; yalnız tohumun yavaş çimlenmesi ve fidenin zayıf başlangıcı sabır ister. Aşağıda ekimden hasada adımları anlattık. Tıbbi ve aromatik bitki çalışmaları için [Bakanlığın araştırma enstitülerine](https://arastirma.tarimorman.gov.tr/) göz atabilirsiniz. Rezene ve anason sık karıştırılır; sebze olarak yetişen rezene için [rezene yetiştirme](/rezene-yetistirme) yazısına bakın.
 
 ## Anason nasıl bir bitki?
 

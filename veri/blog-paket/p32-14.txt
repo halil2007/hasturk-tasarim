@@ -9,7 +9,7 @@ seo_baslik: Mayıs Ayında Ne Ekilir? Sebze, Çiçek ve Balkon
 seo_aciklama: Mayıs ayında ne ekilir? Fasulye, mısır, kabak, salatalık tohumu; domates, biber, patlıcan fidesi; yaz çiçekleri ve balkon için toprak sıcaklığına göre takvim.
 ozet: Mayıs ayında ne ekilir sorusunun cevabı toprak sıcaklığıdır: Fasulye, mısır, kabak ve salatalık doğrudan tohumla, domates, biber ve patlıcan fideyle, zinya ve kadife çiçeği tohumla ekilir.
 etiketler: mayıs ekim takvimi, sıcak sever sebzeler, fide dikimi, yaz çiçekleri, balkon sebze, toprak sıcaklığı
-gorsel: bekliyor
+gorsel: p32-mayis-ekim
 gorsel_alt: Isınmış koyu toprağa açılmış sıralar, yanında domates fideleri ve bir avuç fasulye tohumu
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, arzuman-simbo-oturak-fasulye-tohumu-50-gr
 kisaca: Mayısta toprak ısındığı için sıcak sever sebzeler ekilir: fasulye, mısır, kabak ve salatalık doğrudan tohumla, domates, biber ve patlıcan hazır fideyle dikilir. Çiçeklerde zinya, kadife çiçeği ve ayçiçeği ekilir. Balkonda yatak ya da saksıya aynı bitkiler, kompakt çeşitlerle sığar.
@@ -18,7 +18,7 @@ Takvimde mayıs yazıyor diye her şeyi aynı hafta ekmek hata olur. Sıcak seve
 
 ## Mayıs ayında ne ekilir: kısa liste
 
-Mayıs ayında ne ekilir diye bakınca liste uzundur, ama hepsi aynı gün ekilmez. Mayıs, açık alanda yazlık ekim ve dikimin yoğun ayıdır. Fasulye, mısır, kabak, salatalık, bamya ve kavun karpuz gibi sıcak sever türler tohumla; domates, biber ve patlıcan hazır fideyle başlar. Çiçek tarafında zinya, kadife çiçeği, ayçiçeği, kozmos ve yaz sardunyası sıralanır. Aromatik bitkilerden fesleğen, nane ve maydanoz her ay ekilir; fesleğen özellikle toprak ısındıktan sonra hızlanır.
+Mayıs ayında ne ekilir diye bakınca liste uzundur, ama hepsi aynı gün ekilmez. Mayıs, açık alanda yazlık ekim ve dikimin yoğun ayıdır. Fasulye, mısır, kabak, salatalık, bamya ve kavun karpuz gibi sıcak sever türler tohumla; domates, biber ve patlıcan hazır fideyle başlar. Çiçek tarafında zinya, kadife çiçeği, ayçiçeği, kozmos ve yaz sardunyası sıralanır. Aromatik bitkilerden maydanoz ve nane mayısta da ekilir ya da dikilir; fesleğen ise toprak ısındıktan sonra hızlanır.
 
 | Grup | Mayısta ne ekilir? | Nasıl? |
 |---|---|---|
@@ -26,7 +26,7 @@ Mayıs ayında ne ekilir diye bakınca liste uzundur, ama hepsi aynı gün ekilm
 | Kabakgil | Kabak, salatalık, kavun, karpuz | Tohum ya da fide |
 | Patlıcangil | Domates, biber, patlıcan | Fide, fidesiz bahçede erken tohumla |
 | Tahıl | Tatlı mısır | Blok ekim, tohum |
-| Yeşillik | Bamya, fesleğen, maydanoz, marul (serin saatlerde) | Tohum |
+| Bamya ve yeşillik | Bamya, fesleğen, maydanoz, marul (yarım gölgede) | Tohum |
 | Çiçek | Zinya, kadife, ayçiçeği, kozmos | Tohum |
 
 ## Toprak sıcaklığı: ekimin gerçek takvimi
@@ -117,7 +117,7 @@ seo_baslik: Oğul Nedir? Arı Oğulu ve Oğul Verme Nedenleri
 seo_aciklama: Oğul nedir? Bal arısı kolonisinin ikiye bölünerek ayrılması olan oğul vermenin nedenleri, zamanı, belirtileri ve önlemek için yapılacaklar.
 ozet: Oğul, bal arısı kolonisinin eski ana arıyla birlikte işçilerin yaklaşık yarısının kovandan ayrılıp yeni yuva aramasıdır. Kalabalık, yumurtlama alanının azalması ve ana arı kokusunun seyrelmesi tetikler.
 etiketler: oğul, arı oğulu, oğul verme, bal arısı, ana arı, arıcılık
-gorsel: bekliyor
+gorsel: p32-ogul
 gorsel_alt: Bir ağaç dalına asılmış, birbirine kenetlenmiş arı kümesi, arkada çiçek açmış meyve bahçesi
 urunler: arzuman-lavanta-tohumu-100-adet, arzuman-papatya-tohumu-100-adet
 kisaca: Oğul, bal arısı kolonisinin üreme biçimidir: Eski ana arı, işçilerin büyük bölümüyle birlikte kovanı terk edip yeni bir yuva arar, kovanda yeni ana arı yetişir. Kalabalık, yumurtlama yerinin azalması ve ana arı kokusunun seyrelmesi oğulu tetikler; en sık ilkbaharda görülür.
@@ -217,7 +217,7 @@ seo_baslik: Çörek Otu Ekimi: Toprak, Sıra Aralığı, Hasat
 seo_aciklama: Çörek otu ekimi nasıl yapılır? Ekim zamanı, drenajlı toprak, tohum miktarı, sıra aralığı ve kapsül sararınca hasat; bahçe ve tarla ölçeğinde rehber.
 ozet: Çörek otu ekimi serin mevsim ekimidir: Drenajı iyi, ağır olmayan toprakta, dekara yaklaşık 1,5-2 kg tohumla, dar sıralarla yapılır; kapsüller sarardığında ve tohum siyahlaşınca hasat edilir.
 etiketler: çörek otu, çörek otu ekimi, tohum miktarı, sıra aralığı, hasat, baharat bitkisi
-gorsel: bekliyor
+gorsel: p32-corek-otu
 gorsel_alt: Mavimsi çiçekli çörek otu bitkisi ve yanında şişmiş yeşil kapsüller, arkada sıralı ekili tarla
 urunler: solucan-gubreli-sebze-topragi
 kisaca: Çörek otu ekimi serin mevsimde, drenajı iyi bir toprakta yapılır. Kaynaklara göre tohumluk dekara yaklaşık 1,5-2 kg, mibzerle ekimde sıra arası 15-20 cm, sıra üzeri 10 cm'dir. Hasat, bitki sararıp kapsüldeki tohum siyahlaşınca ve kapsül çatlamadan yapılır.
@@ -246,7 +246,7 @@ Bu değerler araştırma denemelerinden gelir; sizin bahçenizin sonucu yerel mi
 
 Antalya ders notunda tohum miktarı dekara 1,5-2 kg olarak veriliyor. Tarım ve Orman Bakanlığı Tarımsal Araştırmalar Genel Müdürlüğü'nün 2025 tarihli çörek otu tarımı yayını, mibzerle ekimde sıra arasını 15-20 cm, sıra üzerini 10 cm olarak öneriyor ([TAGEM, çörek otu tarımı](https://arastirma.tarimorman.gov.tr/ktae/Belgeler/BGT/bgt_2025_2_corekotu_tarimi.pdf)). Başka denemelerde 30 cm sıra arası da uygulanmış; yani aralık konusunda tek bir doğru yoktur.
 
-Bahçe ölçeğine çevirelim: Dekar 1000 metrekaredir. Dekara 2 kg tohum, metrekareye yaklaşık 2 gram demektir. Dört metrekarelik bir yatak için 8 gram, yani bir çay kaşığının biraz üstü tohum yeterlidir.
+Bahçe ölçeğine çevirelim: Dekar 1000 metrekaredir. Dekara 2 kg tohum, metrekareye yaklaşık 2 gram demektir. Dört metrekarelik bir yatak için 8 gram, yani iki üç çay kaşığı kadar tohum yeterlidir.
 
 1. Yatağı ufalayıp tırmıkla düzeltin.
 2. 15-20 cm aralıkla sığ (1-2 cm) oluklar açın.
@@ -285,7 +285,7 @@ Hasattan sonra hasadı bekletmeden harmanlayın; nemli yığında tohum ısını
 
 Çörek otu, bir iki metrekarelik bir yatakta da yetişir. Bahçede bu bitkiyi üç nedenle severiz: Mavimsi beyaz çiçekleri süs değeri taşır, kapsülleri kurutma çiçeği olarak kullanılabilir ve tohumu mutfakta baharat olarak kalır. Yetiştirme tek yıllık olduğu için yatağı sezon sonunda başka bitkiye bırakırsınız.
 
-Küçük yatakta düzen şöyle olabilir: Kenara 15-20 cm aralıklı üç dört sıra ekin, aralarına kadife çiçeği ya da fesleğen gibi komşu bitkiler yerleştirin. Çörek otunun serin mevsim bitkisi olduğunu, sıcak yazın içinde tohum bağlamasının zorlaşacağını aklınızda tutun. Yazın en sıcak döneminde olgunlaşması için ekimi zamanında yapın; geç ekilirse bitki ısıdan olgunlaşmaya erken girer ve tohum az kalır.
+Küçük yatakta düzen şöyle olabilir: Kenara 15-20 cm aralıklı üç dört sıra ekin, aralarına kadife çiçeği ya da fesleğen gibi komşu bitkiler yerleştirin. Çörek otunun serin mevsim bitkisi olduğunu, sıcak yazın içinde tohum bağlamasının zorlaşacağını aklınızda tutun. Tohumun yazın en sıcak dönemi gelmeden olgunlaşması için ekimi zamanında yapın; geç ekilirse bitki ısıdan olgunlaşmaya erken girer ve tohum az kalır.
 
 ## Sık yapılan hatalar
 

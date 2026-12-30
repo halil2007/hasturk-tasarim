@@ -410,11 +410,11 @@ Difenbahya ışığa doğru eğilerek büyür. Bitkinin dengeli gelişmesi için
 
 ## Sulama
 
-1. Toprağın üst 2-3 santimi kuruduğunda sulayın.
-2. Suyu saksının dibinden süzülene kadar verin.
-3. Tabakta su bırakmayın.
+1. Parmağınızı toprağa batırın; üst 2-3 santim kuruysa sulama zamanıdır.
+2. Suyu gövdeye değil toprağa, saksının dibinden süzülene kadar verin.
+3. On beş dakika sonra tabakta biriken suyu dökün.
 
-Yazın haftada bir iki, kışın 8-12 günde bir sulama çoğu evde yeterlidir. Difenbahya sürekli ıslak toprağı sevmez; en sık görülen sorunların başında aşırı sulama gelir. Kışın sulamayı belirgin şekilde azaltın.
+Yazın haftada bir iki, kışın 8-12 günde bir sulama çoğu evde yeterlidir. Difenbahya sürekli ıslak toprağı sevmez; en sık görülen sorunların başında aşırı sulama gelir. Kışın sulamayı belirgin şekilde azaltın. Mevsime ve bitki grubuna göre genel ölçüler için [bitkiler ne sıklıkla sulanmalı](/bitkiler-ne-siklikla-sulanmali) yazısına bakabilirsiniz.
 
 ## Nem ve sıcaklık
 

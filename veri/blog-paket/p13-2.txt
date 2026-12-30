@@ -126,14 +126,14 @@ ozet: Halk takviminde kışın en sert günleri zemheri ve erbain diye anılır.
 etiketler: zemheri, erbain, kış soğuğu, don koruması, halk takvimi
 gorsel: p13-zemheri
 gorsel_alt: Yaprak ve taç yaprakları kırağıyla kaplanmış donmuş bir kadife çiçeği
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
-kisaca: Zemheri, halk dilinde kışın en dondurucu günlerini anlatan bir sözcüktür; eski takvimlerde ocak ayının da adıdır. Halk takviminde 22 Aralık'ta başlayan kırk günlük erbain dönemi bu soğukların en sert olduğu zamandır. Bu günlerde bahçede amaç, ağaçları, saksıları, kışlık sebzeleri ve seraları dondan, kar yükünden ve kurutucu rüzgârlardan korumaktır.
+urunler: hasturk-kati-solucan-gubresi
+kisaca: Zemheri, halk dilinde kışın en dondurucu günlerini anlatan bir sözcüktür; bazı yörelerde ocak ayına da bu ad verilir. Halk takviminde 22 Aralık'ta başlayan kırk günlük erbain dönemi bu soğukların en sert olduğu zamandır. Bu günlerde bahçede amaç, ağaçları, saksıları, kışlık sebzeleri ve seraları dondan, kar yükünden ve kurutucu rüzgârlardan korumaktır.
 @govde
 Zemheri, kışın en dondurucu günlerini anlatmak için kullanılan eski ve güzel bir sözcüktür. Halk arasında "zemheri soğuğu" denildiğinde, kemikleri sızlatan, suları donduran, ağaçların dallarını kırağıyla kaplayan o sert soğuklar akla gelir. Bahçe sahipleri için bu dönem, toprağın dinlendiği, bitkilerin uykuya çekildiği ama aynı zamanda dondan korunmaları gereken bir zamandır. Bu yazıda zemherinin halk takvimindeki yerini kısaca anlatıyor ve bu en soğuk günlerde bahçeyi korumak için yapılabilecekleri sıralıyoruz.
 
 ## Zemheri ne demek?
 
-Zemheri, Arapça ve Farsça kökenli, şiddetli soğuk anlamına gelen bir sözcükten dilimize geçmiştir. Eski takvimlerde ocak ayının adı olarak da kullanılmıştır. Günümüzde ise daha çok kışın en sert, en dondurucu günlerini anlatmak için kullanılır.
+Zemheri, Arapça ve Farsça kökenli, şiddetli soğuk anlamına gelen bir sözcükten dilimize geçmiştir. Bazı yörelerde halk ağzında ocak ayının adı olarak da kullanılır. Günümüzde ise daha çok kışın en sert, en dondurucu günlerini anlatmak için kullanılır.
 
 Halk takviminde kış, belirli dönemlere ayrılır. 22 Aralık'tan itibaren yaklaşık kırk gün süren dönem "erbain" olarak bilinir ve kışın en soğuk günlerinin bu döneme denk geldiğine inanılır. Erbainin ardından elli gün süren "hamsin" dönemi gelir; bu dönemde cemrelerin düşmesiyle havanın yavaş yavaş ısınmaya başladığı kabul edilir. Bu takvim, yüzyıllar boyunca çiftçilerin ve bahçıvanların işlerini planlamasına yardım etmiştir. Elbette bugün hava durumunu takip etmek çok daha kesin bilgi verir, ama halk takvimi mevsimin ritmini hatırlatmaya devam ediyor.
 
@@ -155,8 +155,6 @@ En soğuk günlerde bahçede şu tablolarla karşılaşabilirsiniz:
 - **Kırılan dalları temizleyin.** Kar ya da rüzgârla kırılan dalları, yarılmış ve parçalanmış kısımlardan temiz bir kesimle alın. Bu kesimler, yaraların düzgün kapanmasını sağlar.
 - **Genç gövdeleri koruyun.** Genç ağaçların gövdeleri, gündüz güneşle ısınıp gece donunca çatlayabilir. Gövdeyi beyaz renkle örtmek bu riski azaltır; ayrıntılar [ağaç gövdesine kireç badanası](/agac-govdesine-kirec-badanasi) yazımızda.
 - **Büyük budamadan kaçının.** Dondurucu soğukta yapılan büyük budama kesimleri, yaraların kapanmasını geciktirir. Kış budaması için daha ılıman, kuru ve donsuz günleri bekleyin.
-
-[ürün:budama-makasi]
 
 ### Saksılar ve balkon bitkileri
 
@@ -204,7 +202,7 @@ Erbainin sonuna doğru günler uzamaya, güneş daha yüksekten doğmaya başlar
 Zemheri, bahçenin en sessiz ama en dikkat isteyen dönemidir. Birkaç basit önlemle bu soğuk günleri bitkileriniz için güvenli hale getirebilir, ilkbaharı sağlıklı bir bahçeyle karşılayabilirsiniz.
 @sss
 S: Zemheri ne demek?
-C: Zemheri, şiddetli soğuk anlamına gelen bir sözcüktür ve kışın en dondurucu günlerini anlatmak için kullanılır. Eski takvimlerde ocak ayının adıdır.
+C: Zemheri, şiddetli soğuk anlamına gelen bir sözcüktür ve kışın en dondurucu günlerini anlatmak için kullanılır. Bazı yörelerde ocak ayına da bu ad verilir.
 
 S: Erbain ne zaman başlar?
 C: Halk takviminde erbain, 22 Aralık'ta başlayan ve yaklaşık kırk gün süren dönemdir. Kışın en soğuk günlerinin bu döneme denk geldiğine inanılır.
@@ -229,7 +227,7 @@ etiketler: erika, funda çiçeği, kış çiçekleri, asidik toprak, saksı çi�
 gorsel: p13-erika
 gorsel_alt: İğne gibi ince yeşil yaprakların arasında pembe çan biçimli çiçekler açmış erika dalı
 urunler: ortanca-bogurtlen-acelya-topragi, hg-asidik-torf, yaban-mersini-ve-ortanca-topragi
-kisaca: Erika bakımı için asidik ve nemli ama iyi süzülen bir toprak, serin ve aydınlık bir yer ve toprağın asla tamamen kurumaması gerekir. Erika köklerine ince ve kurumaya çok hassastır; bir kez tamamen kuruyan bitki çoğu zaman toparlanamaz. Kireçli sudan kaçınmak, sıcak odadan uzak tutmak ve çiçeklenme sonrası hafif budama, bitkinin ömrünü uzatır.
+kisaca: Erika bakımı için asidik ve nemli ama iyi süzülen bir toprak, serin ve aydınlık bir yer ve toprağın asla tamamen kurumaması gerekir. Erikanın kökleri ince ve kurumaya çok hassastır; bir kez tamamen kuruyan bitki çoğu zaman toparlanamaz. Kireçli sudan kaçınmak, sıcak odadan uzak tutmak ve çiçeklenme sonrası hafif budama, bitkinin ömrünü uzatır.
 @govde
 Erika bakımı, kış aylarında balkon ve pencere önlerini renklendirmek isteyenlerin sıkça araştırdığı bir konudur. Funda çiçeği olarak da bilinen erika, iğne gibi ince yaprakları ve küçük, çan biçimli pembe, mor, kırmızı ya da beyaz çiçekleriyle sonbahar ve kış aylarının en sevilen saksı bitkilerindendir. Ancak pek çok kişi, aldığı erikanın birkaç hafta içinde kuruyup kahverengileştiğini görür. Bunun en yaygın nedeni, bitkinin özel toprak ve su ihtiyacının bilinmemesidir. Bu yazıda erika bakımının püf noktalarını anlatıyoruz.
 
@@ -480,7 +478,7 @@ Gece sıcaklıkları birkaç dereceye düşmeye başladığında, ilk donlardan 
 - **Serin:** Kaloriferli ve sıcak bir salon yerine, serin bir oda daha iyidir. Serin ve aydınlık ortam, ağacın dinlenmesini ve ilkbaharda çiçeklenmesini destekler.
 - **Hava akımından uzak:** Kapı ve pencerelerden gelen soğuk hava akımı ile kaloriferin sıcak hava akımı yaprak dökümüne yol açar.
 
-Kış bahçesi kurmayı düşünüyorsanız [kış bahçesi nasıl yapılır](/kis-bahcesi-nasil-yapilir) yazımız size fikir verecektir.
+Saksı limonunu her kış taşımak yerine kalıcı, camlı ve aydınlık bir köşe hazırlamak isterseniz [kış bahçesi nasıl yapılır](/kis-bahcesi-nasil-yapilir) yazısındaki ışık ve havalandırma önerileri işinize yarar.
 
 ### Kışın sulama ve besleme
 
@@ -852,7 +850,7 @@ Armut, ateş yanıklığı adı verilen bakteriyel hastalığa karşı hassastı
 - Kesilen dalları bahçede bırakmayın.
 - Aşırı azotlu gübrelemeden kaçının; yumuşak ve hızlı büyüyen sürgünler hastalığa daha açıktır.
 
-Armutta görülen hastalıklar için [armut hastalıkları](/armut-hastaliklari) yazımıza bakabilirsiniz. İlaçlı mücadele gerekiyorsa ürün ve uygulama zamanı için müşteri hizmetlerimize danışın.
+Armutta görülen hastalıklar için [armut hastalıkları](/armut-hastaliklari) yazımıza bakabilirsiniz. İlaçlı mücadele gerekiyorsa ürün ve uygulama zamanı için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 ## Kesim tekniği
 

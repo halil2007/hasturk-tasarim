@@ -11,10 +11,10 @@ ozet: Yaprakların üstünde sarı, köşeli lekeler ve altında gri mor bir kü
 etiketler: mildiyö, mantar hastalıkları, asma hastalıkları, sebze hastalıkları, külleme
 gorsel: p6-mildiyo
 gorsel_alt: Asma yaprağında sarı yağlı görünümlü mildiyö lekeleri
-urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-2-lt-basincli-el-puskurtucu, budama-makasi
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-2-lt-basincli-el-puskurtucu
 kisaca: Mildiyö, serin ve nemli havalarda yaprağın üst yüzünde sarı, yağlı görünümlü, damarlarla sınırlı köşeli lekeler, alt yüzünde gri mor tüylü bir küf oluşturan hastalıktır. Asma, domates, patates, salatalık, kabak, marul ve ıspanakta sık görülür. Havalandırma, dipten sulama, seyrek dikim ve hastalıklı yaprakların temizlenmesi en etkili önlemlerdir.
 @govde
-Mildiyö, sebze bahçelerinde ve bağlarda en çok korkulan hastalıklardan biridir. Yağmurlu bir haftanın ardından asma yapraklarında yağ damlası gibi parlak sarı lekeler belirir, birkaç gün içinde yaprakların altını beyaz bir küf kaplar ve salkımlar kurumaya başlar. Domates ve patateste ise yapraklar ve gövdeler kahverengileşip çürür; serin ve nemli havalarda bütün bir tarla birkaç gün içinde zarar görebilir. Salatalık ve kabakta yapraklar köşeli sarı lekelerle dolar ve kurur. Mildiyö, çoğu zaman benzer ismi nedeniyle küllemeyle karıştırılır; oysa ikisi farklı koşullarda gelişen ve farklı önlemler gerektiren hastalıklardır. Sonbaharın nemli günleri ve kış sebzeleri bu hastalık için uygun bir ortam oluşturur. Bu yazıda mildiyöyü nasıl tanıyacağınızı, külleme ile farkını ve bahçenizi nasıl koruyacağınızı anlatıyoruz.
+Mildiyö, sebze bahçelerinde ve bağlarda en çok korkulan hastalıklardan biridir. Yağmurlu bir haftanın ardından asma yapraklarında yağ damlası gibi parlak sarı lekeler belirir, birkaç gün içinde yaprakların altını beyaz bir küf kaplar ve salkımlar kurumaya başlar. Domates ve patateste ise yapraklar ve gövdeler kahverengileşip çürür; serin ve nemli havalarda bütün bir tarla birkaç gün içinde zarar görebilir. Salatalık ve kabakta yapraklar köşeli sarı lekelerle dolar ve kurur. Mildiyö, çoğu zaman benzer ismi nedeniyle küllemeyle karıştırılır; oysa ikisi farklı koşullarda gelişen ve farklı önlemler gerektiren hastalıklardır. Sonbaharın nemli günleri ve kış sebzeleri bu hastalık için uygun bir ortam oluşturur.
 
 ## Mildiyö nedir?
 
@@ -62,8 +62,6 @@ Hastalık için en uygun koşullar, 10–22 °C arasındaki serin sıcaklıklar 
 **Seyrek dikin ve havalandırın:** Bitkiler arasında yeterli mesafe bırakın, sık yaprakları ve sürgünleri seyreltin. Seralarda havalandırmayı artırın ve yoğuşmayı azaltın.
 
 **Hastalıklı kısımları uzaklaştırın:** Belirti görülen yaprakları ve bitki kısımlarını hemen kesip bahçeden uzaklaştırın; kompost yığınına atmayın. Temiz ve keskin bir makas, hastalıklı kısımları ezmeden kesmenizi sağlar.
-
-[ürün:budama-makasi]
 
 **Bahçe temizliği:** Sezon sonunda bütün bitki artıklarını toplayın. Patateste sağlıklı ve sertifikalı tohumluk yumrular kullanın.
 
@@ -116,10 +114,10 @@ ozet: Beyaz, kara ve mor meyveleriyle dut, hem serin gölgesi hem de tatlı meyv
 etiketler: dut ağacı, dut yetiştirme, meyve ağaçları, gölge ağacı, fidan dikimi
 gorsel: p6-dut
 gorsel_alt: Dalında olgunlaşmış kara ve kırmızı dut meyveleri
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Dut ağacı, kurağa ve soğuğa dayanıklı, hızlı büyüyen, toprak seçmeyen uzun ömürlü bir meyve ağacıdır. Beyaz dut, kara dut ve şam dutu en yaygın türlerdir. Fidanlar kasım–mart arasında güneşli ve geniş bir yere dikilir. İlk yıllarda şekil budaması yapılır; meyveler haziran–temmuzda olgunlaşır. Meyvesiz süs dutları gölge için tercih edilir.
 @govde
-Dut ağacı, Anadolu'nun hemen her köşesinde köy meydanlarını, avluları ve bağ kenarlarını gölgeleyen, hem serinliği hem de meyvesiyle bilinen cömert bir ağaçtır. Haziran ayında dalları beyaz, mor ve kara meyvelerle dolar; bu meyveler taze yenir, kurutulur, pekmeze ve pestile dönüşür. Dut ağacı kurağa, soğuğa ve fakir topraklara şaşırtıcı derecede dayanıklıdır, hızlı büyür ve yüz yılı aşkın yaşayabilir. Geniş tacı ile yaz sıcağında bahçenin en serin köşesini oluşturur. Fidan dikiminin en uygun dönemi olan kış ayları, bahçenize bir dut ağacı eklemek için doğru zamandır. Bu yazıda dut çeşitlerini, dikimi, bakımı, budamayı ve hasadı anlatıyoruz.
+Dut ağacı, Anadolu'nun hemen her köşesinde köy meydanlarını, avluları ve bağ kenarlarını gölgeleyen, hem serinliği hem de meyvesiyle bilinen cömert bir ağaçtır. Haziran ayında dalları beyaz, mor ve kara meyvelerle dolar; bu meyveler taze yenir, kurutulur, pekmeze ve pestile dönüşür. Dut ağacı kurağa, soğuğa ve fakir topraklara şaşırtıcı derecede dayanıklıdır, hızlı büyür ve yüz yılı aşkın yaşayabilir. Geniş tacı ile yaz sıcağında bahçenin en serin köşesini oluşturur. Fidan dikiminin en uygun dönemi olan kış ayları, bahçenize bir dut ağacı eklemek için doğru zamandır.
 
 ## Dut çeşitlerini tanıyalım
 
@@ -213,7 +211,7 @@ gorsel_alt: Saksılarda yetişen genç lavanta bitkileri
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, tarim-perliti, arzuman-lavanta-tohumu-100-adet
 kisaca: Lavanta çoğaltma için en kolay yöntem çelik almaktır. Sonbahar başında ya da ilkbaharda, çiçek açmamış sürgünlerden 8–10 cm'lik yarı odunsu çelikler alınır, alt yaprakları temizlenir ve süzek, perlitli bir karışıma dikilir. Daldırma yönteminde dal toprağa gömülerek köklendirilir. Tohumdan yetiştirme mümkündür ama yavaştır ve bitkiler anaya benzemeyebilir.
 @govde
-Lavanta çoğaltma, bahçesinde ya da balkonunda bir lavanta bulunan herkesin kolayca öğrenebileceği keyifli bir uğraştır. Lavanta tohumdan da yetişebilir; ama en hızlı ve en güvenilir yol, mevcut bir bitkiden çelik almaktır. Bu sayede annesiyle aynı renkte, aynı kokuda ve aynı formda yeni bitkiler elde edersiniz. Tek bir sağlıklı lavanta, birkaç yıl içinde bir bahçe yolunu çevreleyen mor ve kokulu bir çite dönüşebilir. Üstelik köklendirilen küçük lavantalar, sevdiklerinize verilebilecek zarif ve anlamlı hediyelerdir. Sonbaharın ılık günleri ve ilkbahar, lavanta çoğaltmak için en uygun dönemlerdir; kışın ise sonbaharda alınan çelikler serin ve aydınlık bir köşede yavaş yavaş kök salar. Bu yazıda lavanta çoğaltmanın üç yöntemini ve yeni bitkilerin bakımını anlatıyoruz.
+Lavanta çoğaltma, bahçesinde ya da balkonunda bir lavanta bulunan herkesin kolayca öğrenebileceği keyifli bir uğraştır. Lavanta tohumdan da yetişebilir; ama en hızlı ve en güvenilir yol, mevcut bir bitkiden çelik almaktır. Bu sayede annesiyle aynı renkte, aynı kokuda ve aynı formda yeni bitkiler elde edersiniz. Tek bir sağlıklı lavanta, birkaç yıl içinde bir bahçe yolunu çevreleyen mor ve kokulu bir çite dönüşebilir. Üstelik köklendirilen küçük lavantalar, sevdiklerinize verilebilecek zarif ve anlamlı hediyelerdir. Sonbaharın ılık günleri ve ilkbahar, lavanta çoğaltmak için en uygun dönemlerdir; kışın ise sonbaharda alınan çelikler serin ve aydınlık bir köşede yavaş yavaş kök salar.
 
 ## Lavanta çoğaltma için en uygun zaman
 
@@ -299,10 +297,10 @@ ozet: Marketten aldığınız bir ananasın yapraklı tepesi, birkaç yıl için
 etiketler: ananas, ananas yetiştirme, evde meyve, tropik bitkiler, saksıda meyve
 gorsel: p6-ananas
 gorsel_alt: Saksıda yetişen ve ortasında meyve oluşan ananas bitkisi
-urunler: kaktus-ve-sukulent-topragi, tarim-perliti, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: kaktus-ve-sukulent-topragi, tarim-perliti, serinova-villa-saksi
 kisaca: Ananas, meyvenin yapraklı tepesinden kolayca yetiştirilebilir. Tepe kısmı meyve etinden ayrılıp alt yaprakları temizlenir, birkaç gün kurutulur ve suda ya da süzek bir toprakta köklendirilir. 20–30 °C sıcaklık, bol ışık ve seyrek sulama ister. Bitki ancak iki üç yıl sonra çiçek açıp meyve verir; meyveden sonra yavru bitkiler oluşur.
 @govde
-Ananas, tropik bir meyve olmasına rağmen evde, bir saksıda yetiştirilebilen ilginç bitkilerden biridir. Üstelik bunun için fidan ya da tohum almanıza da gerek yoktur: marketten aldığınız bir ananasın yapraklı tepesi, yeni bir bitkinin başlangıcı olabilir. Doğru şekilde köklendirilen bu tepe, sert ve dikenli kenarlı yapraklarıyla birkaç ay içinde dekoratif bir salon bitkisine dönüşür; iki üç yıl sonra ise ortasından pembe mor çiçekler açar ve küçük ama gerçek bir ananas meyvesi verir. Bu süreç sabır ister; ama her aşaması keyiflidir. Kış ayları, sıcak bir evde ananas tepesini köklendirmeye başlamak için uygundur. Bu yazıda ananas tepesini köklendirmeyi, saksıda bakımı ve meyve aldırmanın püf noktalarını anlatıyoruz.
+Ananas, tropik bir meyve olmasına rağmen evde, bir saksıda yetiştirilebilen ilginç bitkilerden biridir. Üstelik bunun için fidan ya da tohum almanıza da gerek yoktur: marketten aldığınız bir ananasın yapraklı tepesi, yeni bir bitkinin başlangıcı olabilir. Doğru şekilde köklendirilen bu tepe, sert ve dikenli kenarlı yapraklarıyla birkaç ay içinde dekoratif bir salon bitkisine dönüşür; iki üç yıl sonra ise ortasından pembe mor çiçekler açar ve küçük ama gerçek bir ananas meyvesi verir. Bu süreç sabır ister; ama her aşaması keyiflidir. Kış ayları, sıcak bir evde ananas tepesini köklendirmeye başlamak için uygundur.
 
 ## Ananası tanıyalım
 
@@ -391,10 +389,10 @@ ozet: Banyonun nemli havası, tropik ormanlardan gelen pek çok bitki için idea
 etiketler: banyo bitkileri, nem seven bitkiler, az ışıkta yetişen bitkiler, salon bitkileri, eğrelti otu
 gorsel: p6-banyo
 gorsel_alt: Fayans zeminli banyoda nem seven saksı bitkileri
-urunler: baris-cicegi-spathiphyllum-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, venus-askili-balkon-saksisi-1-75-litre
+urunler: baris-cicegi-spathiphyllum-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, serinova-damla-makrome-askili-saksi
 kisaca: Banyo bitkileri, yüksek nemi seven ve az ya da orta ışığa dayanan türlerden seçilmelidir. Eğrelti otları, barış çiçeği, kalathea, kelebek orkide, salon sarmaşığı ve şans bambusu iyi seçeneklerdir. Pencereli banyolar bitkiler için uygundur; penceresiz banyolarda bitkiler lambayla desteklenmeli ya da düzenli olarak ışıklı bir yere alınmalıdır.
 @govde
-Banyo bitkileri, evin en nemli odasını küçük bir tropik köşeye dönüştürmenin en kolay yoludur. Duş sonrasında yükselen buhar, pek çok salon bitkisinin doğal ortamı olan yağmur ormanlarının nemli havasını andırır. Salonda yaprak uçları kuruyan bir eğrelti otu ya da kıvrılan yapraklı bir kalathea, aydınlık bir banyonun penceresinde adeta yeniden doğar. Kış aylarında, kalorifer yanan odalarda hava kururken banyo, nem seven bitkiler için evin en konforlu yeri hâline gelir. Ancak banyonun bir de zorlukları vardır: genellikle küçük ve az ışıklıdır, sıcaklık gün içinde değişir. Bu yazıda banyo için en uygun bitkileri, ışık durumuna göre seçimi ve bakım ipuçlarını anlatıyoruz.
+Banyo bitkileri, evin en nemli odasını küçük bir tropik köşeye dönüştürmenin en kolay yoludur. Duş sonrasında yükselen buhar, pek çok salon bitkisinin doğal ortamı olan yağmur ormanlarının nemli havasını andırır. Salonda yaprak uçları kuruyan bir eğrelti otu ya da kıvrılan yapraklı bir kalathea, aydınlık bir banyonun penceresinde adeta yeniden doğar. Kış aylarında, kalorifer yanan odalarda hava kururken banyo, nem seven bitkiler için evin en konforlu yeri hâline gelir. Ancak banyonun bir de zorlukları vardır: genellikle küçük ve az ışıklıdır, sıcaklık gün içinde değişir.
 
 ## Banyo bitkiler için neden iyi bir yer?
 
@@ -448,7 +446,7 @@ Salondaki bir bitkiyi banyoya taşımadan önce birkaç şeyi kontrol etmek iyi 
 
 Banyolar genellikle küçük olduğu için bitkileri yerleştirmek bir sorun olabilir. Pencere pervazları, raflar, küvet kenarı ve duvar rafları en uygun yerlerdir. Tavana ya da duvara asılan askılı saksılar, salon sarmaşığı ve eğrelti otları gibi sarkan bitkiler için idealdir ve yerde hiç yer kaplamaz. Askılı saksıların hafif ve sulandığında damlatmayan modeller olmasına dikkat edin.
 
-[ürün:venus-askili-balkon-saksisi-1-75-litre]
+[ürün:serinova-damla-makrome-askili-saksi]
 
 Sarkan bitkiler hakkında daha fazla öneri için [sarkan ev bitkileri](/sarkan-ev-bitkileri) yazımıza göz atabilirsiniz.
 
@@ -487,7 +485,7 @@ ozet: Bonsai ağacını sığ bir saksıda yıllarca sağlıklı tutan şey, sı
 etiketler: bonsai toprağı, bonsai bakımı, saksı toprağı, toprak karışımı, saksı değişimi
 gorsel: p6-bonsai
 gorsel_alt: Sığ saksıda taneli toprağa dikilmiş küçük bonsai ağacı
-urunler: hg-bonsai-saksi-topragi, tarim-perliti, budama-makasi
+urunler: hg-bonsai-saksi-topragi, tarim-perliti, hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm
 kisaca: Bonsai toprağı, sığ saksıda köklerin hem su hem hava bulabilmesi için taneli, çok süzek ve sıkışmayan bir yapıda olmalıdır. Sıradan saksı toprağı küçük kapta uzun süre ıslak kalır, sıkışır ve kökleri boğar. İyi bir karışım suyu hızla geçirir ama tanelerin içinde nem tutar. Toprak genellikle iki üç yılda bir, kış sonunda saksı değişimiyle yenilenir.
 @govde
 Bonsai toprağı, minyatür bir ağacı sığ bir saksıda onlarca yıl yaşatmanın en az konuşulan ama en önemli sırrıdır. Budama tekniklerine, tel sarmaya, saksının biçimine çok emek harcanır; oysa ağacın sağlığını asıl belirleyen, birkaç parmak derinliğindeki o küçük toprak katmanıdır. Bahçedeki bir ağacın kökleri metrelerce yayılıp su ve hava arayabilir. Bonsai ağacı ise bütün hayatını bir tepsiden biraz derin bir kapta geçirir. Bu küçük alanda kökler hem su hem hava bulmak zorundadır ve bu dengeyi kuran tek şey doğru seçilmiş topraktır. Bu yazıda iyi bir karışımın nasıl olması gerektiğini, türlere göre farkları ve toprağı ne zaman yenilemeniz gerektiğini anlatıyoruz.
@@ -550,7 +548,7 @@ Suyun yüzeyde beklemesi sorununu ayrıntılı olarak [toprak su çekmiyor](/top
 
 Genç ve hızlı büyüyen ağaçlarda toprak genellikle iki yılda bir, yaşlı ağaçlarda üç beş yılda bir yenilenir. En uygun zaman, kış sonu ile ilkbahar başı arasında tomurcuklar şişmeye başladığı dönemdir. Bu sırada ağaç saksısından çıkarılır, eski toprağın bir kısmı çubukla taranarak temizlenir, kalın ve uzun kökler kesilir ve ağaç taze toprakla aynı ya da biraz farklı bir saksıya yeniden dikilir. Kesilen köklerin yerini ilkbaharda hızla yeni ince kökler alır. Kök budaması sırasında keskin ve temiz bir makas kullanmak, köklerde ezilme ve çürümeyi önler.
 
-[ürün:budama-makasi]
+[ürün:hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm]
 
 Kış ortasında, ağaç tam dinlenmedeyken ya da yazın en sıcak günlerinde toprak değiştirmekten kaçının. Kışın saksı değişimi konusundaki genel kurallar için [kışın saksı değişimi](/kisin-saksi-degisimi) yazımıza bakabilirsiniz.
 
@@ -591,7 +589,7 @@ gorsel_alt: Zemin üzerinde kıvrılmış bahçe hortumu
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi
 kisaca: Bahçe hortumu seçerken önce musluk ile en uzak sulama noktası arasındaki mesafeyi ölçün ve birkaç metre pay ekleyin. Ev bahçeleri için 1/2 inç çap çoğu zaman yeterlidir. Örgülü, çok katlı hortumlar katlanmaya ve basınca daha dayanıklıdır. Esneklik, güneşe ve soğuğa dayanım ile sağlam bağlantı parçaları da uzun ömrü belirler.
 @govde
-Bahçe hortumu, bahçedeki en sık kullanılan ama en az düşünülerek alınan araçlardan biridir. Çoğumuz hortumu ilk gördüğümüz rafta, rengine ya da fiyatına bakarak seçeriz. Sonra her sulamada katlanan, güneşte sertleşip çatlayan, musluk bağlantısından fışkıran ya da bahçenin ucuna bir türlü yetişmeyen bir hortumla yıllarca uğraşırız. Oysa birkaç basit ölçüye dikkat ederek, yıllarca sorunsuz kullanacağınız bir hortum seçmek mümkün. Kış ayları, bahçe işlerinin azaldığı ve gelecek sezonun hazırlığının yapıldığı dönemdir; eskiyen hortumu yenilemek için de iyi bir zamandır. Bu yazıda doğru hortumu seçmenin püf noktalarını anlatıyoruz.
+Bahçe hortumu, bahçedeki en sık kullanılan ama en az düşünülerek alınan araçlardan biridir. Çoğumuz hortumu ilk gördüğümüz rafta, rengine ya da fiyatına bakarak seçeriz. Sonra her sulamada katlanan, güneşte sertleşip çatlayan, musluk bağlantısından fışkıran ya da bahçenin ucuna bir türlü yetişmeyen bir hortumla yıllarca uğraşırız. Oysa birkaç basit ölçüye dikkat ederek, yıllarca sorunsuz kullanacağınız bir hortum seçmek mümkün. Kış ayları, bahçe işlerinin azaldığı ve gelecek sezonun hazırlığının yapıldığı dönemdir; eskiyen hortumu yenilemek için de iyi bir zamandır.
 
 ## Önce ölçün: hortum ne kadar uzun olmalı?
 
@@ -678,7 +676,7 @@ gorsel_alt: Dalda olgunlaşmış kırmızı kirazlar
 urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit
 kisaca: Kiraz ağacı gübreleme takvimi üç döneme dayanır: kışın taç izdüşümüne organik gübre ve toprak düzenleyici verilir, ilkbaharda çiçek öncesi dengeli besleme yapılır, hasattan sonra gelecek yılın tomurcukları için ağaç yeniden beslenir. Fazla azot sürgünü artırıp meyveyi azaltır; düzenli sulama meyve çatlamasını azaltır.
 @govde
-Kiraz ağacı gübreleme, çoğu bahçe sahibinin ya hiç yapmadığı ya da elma, armut gibi diğer meyve ağaçlarıyla aynı takvime koyduğu bir iştir. Oysa kiraz, meyvesini mayıs ve haziran gibi çok erken bir dönemde olgunlaştırır. Bu yüzden ağacın kullandığı besinin büyük kısmı, daha yapraklar bile tam açılmadan, bir önceki yıldan depoladığı yedeklerden gelir. Yani bu yılın hasadını, büyük ölçüde geçen yaz ve sonbaharda ağaca verdiğiniz bakım belirler. Kış ayları, kiraz ağacınızın toprağını beslemek ve gelecek sezonu hazırlamak için tam zamanıdır. Bu yazıda kirazın besin takvimini, hangi dönemde neye ihtiyaç duyduğunu ve sık yapılan hataları anlatıyoruz.
+Kiraz ağacı gübreleme, çoğu bahçe sahibinin ya hiç yapmadığı ya da elma, armut gibi diğer meyve ağaçlarıyla aynı takvime koyduğu bir iştir. Oysa kiraz, meyvesini mayıs ve haziran gibi çok erken bir dönemde olgunlaştırır. Bu yüzden ağacın kullandığı besinin büyük kısmı, daha yapraklar bile tam açılmadan, bir önceki yıldan depoladığı yedeklerden gelir. Yani bu yılın hasadını, büyük ölçüde geçen yaz ve sonbaharda ağaca verdiğiniz bakım belirler. Kış ayları, kiraz ağacınızın toprağını beslemek ve gelecek sezonu hazırlamak için tam zamanıdır.
 
 ## Kirazın besin takvimi neden farklı?
 
@@ -779,7 +777,7 @@ gorsel_alt: Ortanca yaprakları arasında gelişen çiçek tomurcuğu
 urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, yaban-mersini-ve-ortanca-topragi, uzman-1-lt-basincli-sprey-puskurtucu-k-5
 kisaca: Ortanca hastalıkları arasında en sık görülenler yaprak lekesi, külleme, gri küf, pas ve kök çürümesidir. Yapraklarda damarlar arası sararma ise çoğu zaman hastalık değil, kireçli topraktan kaynaklanan demir eksikliğidir. Hastalıkların çoğu nemli yaprak, havasızlık ve fazla sudan beslenir; dipten sulama ve havalandırma en etkili önlemdir.
 @govde
-Ortanca hastalıkları, bu gösterişli çalının kocaman çiçek toplarının tadını kaçıran en büyük sorunlardan biridir. Bir sabah yapraklarda kahverengi lekeler, beyaz un gibi bir tabaka ya da damarları yeşil kalıp aralarının sararması fark edersiniz. Bazen bu belirtiler gerçekten bir mantar hastalığına işaret eder; bazen de sorunun kaynağı toprak, su ya da güneştir. Ortancada hastalık ile bakım hatasını ayırt etmek, doğru çözümü bulmanın ilk adımıdır. Sonbahar ve kış, yaprakları dökülen ortancanın çevresini temizlemek ve gelecek yıla sağlıklı başlamak için en iyi zamandır. Bu yazıda ortancada en sık karşılaşılan hastalıkları, belirtilerini ve önleme yollarını anlatıyoruz.
+Ortanca hastalıkları, bu gösterişli çalının kocaman çiçek toplarının tadını kaçıran en büyük sorunlardan biridir. Bir sabah yapraklarda kahverengi lekeler, beyaz un gibi bir tabaka ya da damarları yeşil kalıp aralarının sararması fark edersiniz. Bazen bu belirtiler gerçekten bir mantar hastalığına işaret eder; bazen de sorunun kaynağı toprak, su ya da güneştir. Ortancada hastalık ile bakım hatasını ayırt etmek, doğru çözümü bulmanın ilk adımıdır. Sonbahar ve kış, yaprakları dökülen ortancanın çevresini temizlemek ve gelecek yıla sağlıklı başlamak için en iyi zamandır.
 
 ## Ortanca hastalıkları neden ortaya çıkar?
 
@@ -871,10 +869,10 @@ ozet: Beyaz çizgili, sivri yapraklı küçük rozetleriyle zebra kaktüsü olar
 etiketler: haworthia, sukulent bakımı, zebra kaktüsü, kaktüs toprağı, sukulent çoğaltma
 gorsel: p6-haworthia
 gorsel_alt: Beyaz çizgili yapraklı küçük haworthia sukulenti
-urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, kaktus-kozalak-yuvarlak-saksi-015l
+urunler: kaktus-ve-sukulent-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, serinova-elvan-kaktus-saksi
 kisaca: Haworthia, parlak ama dolaylı ışık seven, az sulama isteyen küçük bir sukulenttir. Toprağı tamamen kuruduğunda sulanır; kışın ve yazın en sıcak günlerinde sulama seyrekleşir. Süzek kaktüs ve sukulent toprağı ile drenaj delikli küçük saksılar idealdir. Bitki dibinden çıkan yavrularla kolayca çoğaltılır.
 @govde
-Haworthia, sukulent sevenlerin pencere önündeki en sadık dostlarından biridir. Koyu yeşil, sivri ve kalın yapraklarının üzerindeki kabarık beyaz çizgiler nedeniyle halk arasında zebra kaktüsü olarak bilinir; ama aslında bir kaktüs değil, aloe ile akraba bir sukulenttir. Avuç içine sığan rozetleri, yavaş büyümesi ve az bakım istemesi onu küçük evler, çalışma masaları ve dar pencere pervazları için ideal kılar. Diğer sukulentlerin çoğundan farklı olarak yoğun güneşe değil, parlak ama dolaylı ışığa ihtiyaç duyar. Bu da onu kışın ışığı azalan evlerde bile kolayca yaşayan bir bitki yapar. Bu yazıda ışık, sulama, toprak ve çoğaltma konularında bilmeniz gerekenleri anlatıyoruz.
+Haworthia, sukulent sevenlerin pencere önündeki en sadık dostlarından biridir. Koyu yeşil, sivri ve kalın yapraklarının üzerindeki kabarık beyaz çizgiler nedeniyle halk arasında zebra kaktüsü olarak bilinir; ama aslında bir kaktüs değil, aloe ile akraba bir sukulenttir. Avuç içine sığan rozetleri, yavaş büyümesi ve az bakım istemesi onu küçük evler, çalışma masaları ve dar pencere pervazları için ideal kılar. Diğer sukulentlerin çoğundan farklı olarak yoğun güneşe değil, parlak ama dolaylı ışığa ihtiyaç duyar. Bu da onu kışın ışığı azalan evlerde bile kolayca yaşayan bir bitki yapar.
 
 ## Haworthia türlerini tanıyalım
 
@@ -917,7 +915,7 @@ Bu sukulentin kökleri, suyun hızla süzüldüğü, havadar ve taneli bir topra
 
 Saksı seçiminde en önemli özellik, drenaj deliğinin olmasıdır. Bitki küçük ve yavaş büyüdüğü için saksının da küçük olması gerekir; rozetin çapından biraz geniş bir saksı yeterlidir. Çok büyük bir saksıdaki fazla toprak uzun süre ıslak kalır ve kökleri çürütür. Haworthia'nın kökleri genellikle yanlara değil aşağı doğru uzandığı için biraz derin saksılar da iyi bir seçimdir.
 
-[ürün:kaktus-kozalak-yuvarlak-saksi-015l]
+[ürün:serinova-elvan-kaktus-saksi]
 
 ## Besleme
 

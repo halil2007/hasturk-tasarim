@@ -109,7 +109,7 @@ seo_baslik: Kayısı Çeşitleri: Hacıhaliloğlu, Kabaaşı, Soğancı
 seo_aciklama: Kayısı çeşitleri arasındaki fark nedir? Hacıhaliloğlu, Kabaaşı, Soğancı, kurutmalık ve sofralık çeşitler ile bahçe için seçim ölçütleri.
 ozet: Türkiye'de kayısı üretiminin merkezi Malatya'dır ve çeşit seçimi büyük ölçüde kurutma mı, taze tüketim mi sorusuna bağlıdır. Kayısı çeşitlerini kurutmalık ve sofralık gruplarına ayırdık; Hacıhaliloğlu'nun payını ve özelliklerini, Kabaaşı ve Soğancı'yı ve bahçe için bölge uyumunu anlattık.
 etiketler: kayısı çeşitleri, Hacıhaliloğlu, Kabaaşı, Soğancı, Çataloğlu, Malatya kayısısı
-gorsel: bekliyor
+gorsel: p30-kayisi-cesitleri
 gorsel_alt: Dalda olgunlaşmış, bir yüzü kırmızımsı turuncu, orta iri kayısı meyveleri ve yeşil yapraklar
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Kayısı çeşitleri kurutmalık ve sofralık olarak ayrılır. Malatya'da Hacıhaliloğlu çeşidi üretimin yaklaşık yüzde 90'ını oluşturur; Kabaaşı, Soğancı ve Çataloğlu da kurutmalık tiplerdir. Hasanbey, Çöloğlu, Şekerpare, Yeğen, Hacıkız ve Paşamişmişi sofralıktır. Bahçe için çeşit, bölgenin geç don riskine ve kullanım amacına göre seçilir.
@@ -135,7 +135,7 @@ Malatya'da yapılan bir çalışmada meyve boyutu ve şeker değerlerinin en yü
 
 Kabaaşı ve Soğancı, son yıllarda Hacıhaliloğlu'nun yanında yaygınlaşan kurutmalık çeşitlerdir. Çeşitleştirme, tek bir çeşide bağımlılığı azaltır; çünkü aynı çeşit aynı zamanda çiçek açar ve hasat edilir, bu da geç donda ya da hasat döneminde yoğunluk yaratır. Birkaç çeşidi bir arada yetiştirmek hasat dönemini yayar ve geç don riskini dağıtır. Çataloğlu da kurutmalığa elverişli sayılan çeşitlerden biridir.
 
-Bu çeşitlerin çiçeklenme zamanı, kendine verimlilik ve don toleransı konusunda kaynaklarda doğrudan karşılaştırma bulamadık. Bu bilgi bahçe için kritiktir; fidan alırken fidancıdan ve bölgenizdeki il tarım müdürlüğünden çeşidin çiçeklenme zamanını ve tozlanma özelliğini öğrenin.
+Bu çeşitlerin çiçeklenme zamanı, kendine verimliliği ve don toleransı birbirinden farklıdır; örneğin Hacıhaliloğlu gibi bazı yerli çeşitler kendine uyuşmaz ve yakınında tozlayıcı bir çeşit ister. Bu bilgi bahçe için kritiktir; fidan alırken fidancıdan ve bölgenizdeki il tarım müdürlüğünden çeşidin çiçeklenme zamanını ve tozlanma özelliğini öğrenin.
 
 ## Sofralık kayısılar
 
@@ -186,7 +186,7 @@ seo_baslik: Nar Çeşitleri: Hicaz, Katırbaşı, Fellahyemez
 seo_aciklama: Nar çeşitleri arasındaki fark nedir? Hicaz, Katırbaşı, Fellahyemez, Silifke Aşısı; ekşi ve tatlı narlar ile bahçe için seçim ölçütleri.
 ozet: Nar çeşidi seçimi tat, kabuk rengi, çekirdek yumuşaklığı ve depolama ömrüne bağlıdır. Nar çeşitlerini Hicaz, Katırbaşı, Fellahyemez ve Silifke Aşısı üzerinden karşılaştırdık; ekşi ve tatlı narların nasıl ayrıldığını, depolama farkını, dona duyarlılığı ve bahçe için seçimi anlattık.
 etiketler: nar çeşitleri, Hicaz narı, Katırbaşı, Fellahyemez, Silifke Aşısı, ekşi nar, tatlı nar
-gorsel: bekliyor
+gorsel: p30-nar-cesitleri
 gorsel_alt: Dalda sarkan kırmızı ve pembe kabuklu iri nar meyveleri ve çiçek
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Nar çeşitleri tat ve kullanıma göre tatlı, ekşi-tatlı ve ekşi gruplarında incelenir. Türkiye'de Hicaz, Katırbaşı, Fellahyemez, Silifke Aşısı ve çekirdeksiz tipler yaygındır. Hicaz BATEM tescilli bir çeşittir; Katırbaşı Adıyaman'da yaygındır ve meyvesi dört ay saklanabilmiştir. Fellahyemez tatlı ve yumuşak çekirdekli olarak tarif edilir.
@@ -203,7 +203,7 @@ Tarım ve Orman Bakanlığı Alata Bahçe Kültürleri Araştırma Enstitüsü'n
 | Katırbaşı | Dört ay depolanabilmiş | Güneydoğu Anadolu (Adıyaman) |
 | Fellahyemez | Tatlı, yumuşak çekirdekli; verimli | Akdeniz |
 | Silifke Aşısı | Antalya'da seleksiyon çalışmalarında umut verici bulunmuş | Mersin, Antalya |
-| Çekirdeksiz | Yumuşak çekirdekli ve tatlı olarak bilinir; ayrıntı kaynak bulunamadı | Çeşitli |
+| Çekirdeksiz tipler | Çekirdeği yumuşak, taze tüketime uygun | Çeşitli bölgeler |
 
 ## Ekşi mi, tatlı mı?
 
@@ -262,7 +262,7 @@ seo_baslik: İncir Çeşitleri: Sarılop, Bursa Siyahı, Göklop
 seo_aciklama: İncir çeşitleri arasındaki fark nedir? Kurutmalık Sarılop, sofralık Bursa Siyahı, Göklop; ilekleme ihtiyacı ve bahçe için seçim ölçütleri.
 ozet: İncir çeşitleri kurutmalık ve sofralık olarak ayrılır, ama bahçıvan için asıl ayrım tozlaşmadır: Bazı çeşitler ilekleme ister, bazıları istemez. İncir çeşitlerini Sarılop, Sarızeybek, Bursa Siyahı ve Göklop örnekleriyle karşılaştırdık ve bahçe için seçim ölçütlerini anlattık.
 etiketler: incir çeşitleri, Sarılop, Bursa Siyahı, Göklop, Sarızeybek, ilekleme
-gorsel: bekliyor
+gorsel: p30-incir-cesitleri
 gorsel_alt: Dalda olgunlaşmış mor-siyah ve sarı yeşil incir meyveleri ve geniş parmaklı yapraklar
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: İncir çeşitleri kurutmalık (Sarılop, Sarızeybek) ve sofralık (Bursa Siyahı) olarak ayrılır. Sarılop Türkiye'nin ana kurutmalık çeşididir ve Aydın ile İzmir'de yetişir; Bursa Siyahı ana sofralık çeşit ve ihracat çeşididir. Çeşit grubuna göre ilekleme (yabani incir tozlaşması) gerekebilir; bahçe için ilekleme istemeyen çeşit daha kolaydır.
@@ -278,7 +278,7 @@ Türkiye'deki incir araştırma kuruluşlarının yayınları incir çeşitlerin
 | Sarılop | Kurutmalık | Türkiye'nin ana kurutmalık çeşidi; Aydın ve İzmir'de yetişir |
 | Sarızeybek | Kurutmalık | Meyve kalitesi Sarılop'a yakın; ana dalları kırılmaya yatkın |
 | Bursa Siyahı | Sofralık | Ana sofralık çeşit; ihracatın neredeyse tamamı; ambalaja ve taşımaya dayanıklı |
-| Göklop | Yaygın çeşitler arasında | Ayrıntılı özellik için Alata broşürü incelenmeli |
+| Göklop | Ege'de yetiştirilen yerel çeşit | İlekleme ihtiyacını fidancıdan öğrenin |
 
 ## Sarılop: kurutmanın ana çeşidi
 
@@ -339,7 +339,7 @@ seo_baslik: Ceviz Çeşitleri: Chandler, Kaman, Şebin, Bilecik
 seo_aciklama: Ceviz çeşitleri arasındaki fark nedir? Chandler, Kaman, Şebin, Bilecik ve Yalova çeşitleri; geç yapraklanma, geç don ve tozlaşma ölçütleri.
 ozet: Ceviz çeşidi seçimi, ağaç yıllar sonra meyve verdiği için bahçıvanın verdiği en uzun vadeli karardır. Ceviz çeşitlerini Chandler, Kaman, Şebin, Bilecik ve Yalova serisi üzerinden karşılaştırdık; geç yapraklanma, geç don riski, tozlayıcı çeşit ve kuş zararı gibi ölçütlerle seçimi anlattık.
 etiketler: ceviz çeşitleri, Chandler cevizi, Kaman cevizi, Şebin cevizi, Bilecik cevizi, Yalova cevizi
-gorsel: bekliyor
+gorsel: p30-ceviz-cesitleri
 gorsel_alt: Dalda yeşil kabuğu çatlamış ceviz meyveleri ve geniş yaprakları
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Ceviz çeşitleri arasında Şebin, Bilecik ve Yalova serisi seleksiyonla elde edilmiş ilk ulusal tescilli çeşitlerdir; Chandler ithal ve geç yapraklanan bir çeşittir. Yalova–1 ile –4 geç donun risk olmadığı yörelere, Şebin ve Bilecik geç donlu bölgelere önerilir. Kuşlar ince kabuklu çeşitleri tercih eder.
@@ -431,7 +431,7 @@ seo_baslik: Cissus Bakımı: Işık, Sulama ve Budama Rehberi
 seo_aciklama: Cissus bakımı: üzüm yaprağı sarmaşığının ışık, sulama, budama ve besleme ihtiyacı; gölgeye toleransı, yaprak dökümü nedenleri ve zararlılar.
 ozet: Cissus, üzüm yaprağına benzeyen yapraklarıyla sarkan ya da tırmanan bir ev bitkisidir ve loş ışığa diğer birçok sarmaşıktan iyi dayanır. Cissus bakımının ışık, sulama, budama ve besleme adımlarını NC State ve RHS kaynaklarına dayanarak, hangi koşulda yaprağın döküldüğüyle birlikte anlattık.
 etiketler: cissus bakımı, Cissus antarctica, Cissus rhombifolia, üzüm yaprağı sarmaşığı, sarkan ev bitkisi, gölge bitkisi
-gorsel: bekliyor
+gorsel: p30-cissus-bakimi
 gorsel_alt: Pencere kenarındaki rafta sarkan, dişli yeşil yapraklı cissus sarmaşığı
 urunler: hg-cicek-topragi
 kisaca: Cissus bakımı ışıklı ama dağınık ışık, toprak üstü kuruyunca sulama ve ara sıra uç alma ile yürür. NC State kanguru sarmaşığı için dağınık güneş ile yarı gölgeyi, az ila orta su ve büyüme döneminde yaklaşık 16–24 °C'yi belirtir. Üzüm yaprağı sarmaşığı orta ışıkta yetişir; aşırı ıslak ya da kuru toprak yaprak dökümüne yol açabilir.

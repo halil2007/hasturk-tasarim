@@ -9,7 +9,7 @@ seo_baslik: Sera Zemini: Beton mu, Çakıl mı, Malç Örtü mü?
 seo_aciklama: Sera zemini nasıl olmalı? Beton, çakıl ve geçirgen örtünün su birikimi, soğuk, ot ve hastalık açısından karşılaştırması ile hobi serası için zemin seçimi.
 ozet: Sera zemini, suyun nereye gideceğini, hastalığın nasıl yayılacağını ve ayağınızın ne kadar rahat edeceğini belirler. Beton, çakıl ve geçirgen örtünün artı ve eksilerini, eğim ve drenajı, yürüme yolu ve yatak düzenini anlattık.
 etiketler: sera zemini, sera tabanı, çakıl zemin, beton zemin, malç örtü, drenaj, hobi serası
-gorsel: bekliyor
+gorsel: p31-sera-zemini
 gorsel_alt: Serada geçirgen örtü üzerine serilmiş çakıl yürüme yolu ve iki yanında yatak
 urunler: galvaniz-sera-iskeleti-3-8-m2-ve-u-sekilli-sebze-yatagi-seti, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Sera zemini için hobi serada en yaygın çözüm, geçirgen malç örtü (ot önleyici) üzerine serilmiş çakıldır: su süzülür, ot kontrol altında kalır, değişimi kolaydır. Düz beton su biriktirir, soğuk tutar ve nemi hastalığa dönüştürebilir; beton ancak çalışma ve saksı alanında, eğimli ve süzgeçli yapılırsa anlamlıdır.

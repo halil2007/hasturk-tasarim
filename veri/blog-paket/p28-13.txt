@@ -9,7 +9,7 @@ seo_baslik: 4 Kişilik Aile İçin Sebze Bahçesi Ne Kadar Olmalı?
 seo_aciklama: Aile için sebze bahçesi kaç metrekare olmalı? İlk yıl 5–7 m², saklama dahil yaklaşık 84 m², bitki başına sıra ölçüleri ve yatakla planlama.
 ozet: Aile için sebze bahçesi büyüklüğü, ne kadar sebzeyi taze, ne kadarını saklamak için yetiştireceğinize bağlıdır. Oregon State dört kişilik aile için yaklaşık 900 ft² (84 m²) veriyor; Maryland Üniversitesi ilk bahçe için 50–75 ft² (5–7 m²) öneriyor. Kaynaklı ölçüler, bitki bazlı sıra metreleri ve yatakla planlama anlatıldı.
 etiketler: sebze bahçesi, bahçe boyutu, aile bahçesi, metrekare, yükseltilmiş yatak, bahçe planı, ev bahçesi
-gorsel: bekliyor
+gorsel: p28-aile-sebze
 gorsel_alt: Üstten görünümde düzenli tarhlara bölünmüş küçük aile sebze bahçesi ve yürüme yolu
 urunler: moduler-yukseltilmis-bahce-yatagi-sekilli-no-18-300x300, moduler-yukseltilmis-bahce-yatagi-545-litre
 kisaca: Dört kişilik bir aile için sebze bahçesi büyüklüğü hedefe bağlıdır: Oregon State, taze tüketim ve saklama dahil yaklaşık 900 ft² (yaklaşık 84 m²) bir bahçeyi yeterli buluyor; Maryland Üniversitesi ise ilk yıl için 50–75 ft² (yaklaşık 5–7 m²) ile başlayıp büyütmeyi öneriyor. Yalnız taze tüketim için çok daha küçük alan yeter.
@@ -100,7 +100,7 @@ seo_baslik: Karagöz Çiçeği (Rudbeckia) Tohumdan Yetiştirme
 seo_aciklama: Karagöz çiçeği tohumdan nasıl yetiştirilir? Rudbeckia tohumunu yüzeye ekme, ışık ve soğuk ihtiyacı, fide, dışarı dikim ve kadife çiçeği karışıklığı.
 ozet: Karagöz çiçeği (Rudbeckia) tohumdan yetiştirilebilir; ışıkla çimlenir, bu yüzden tohum yüzeye serpilir. Penn State soğuk muamelenin çimlenmeyi artırabileceğini, RHS ise ılık başlangıç önerdiğini yazıyor. Ekim zamanı, fide, güneş, bakım ve karagöz adının kadife çiçeğiyle karışıklığını anlattık.
 etiketler: karagöz çiçeği, rudbeckia, tohumdan yetiştirme, tozlayıcı, çok yıllık, soğuk muamele, kesme çiçek
-gorsel: bekliyor
+gorsel: p28-karagoz-cicegi
 gorsel_alt: Güneşli çiçek tarhında koyu merkezli sarı Rudbeckia çiçekleri ve üzerinde konmuş bir arı
 urunler: hg-fide-topragi
 kisaca: Karagöz çiçeği (Rudbeckia) tohumdan yetişir; tohum ışıkla çimlendiği için toprağa gömülmeden yüzeye serpilir. RHS ilkbaharda hafif sıcakla ekimi, Penn State ise son dondan yaklaşık on hafta önce iç mekânda ve gerekirse soğuk muameleyle başlamayı öneriyor. Bitki tam güneşi sever, kendi tohumunu bırakır. Türkiyede karagöz adı kadife çiçeği için de kullanılır.
@@ -273,7 +273,7 @@ seo_baslik: Domates Çiçek Dökümü: Sıcaklık, Nem ve Meyve Tutumu
 seo_aciklama: Domates çiçek dökümü neden olur? Gece 13–21 °C dışı sıcaklık, yüksek gündüz sıcağı, yüzde 80 üzeri nem, rüzgâr, kuru toprak ve fazla azot.
 ozet: Domates çiçek dökümü çoğunlukla sıcaklıktan kaynaklanır: Oklahoma State gece sıcaklığı 55–70 °F (yaklaşık 13–21 °C) dışına çıktığında tozlaşmanın bozulduğunu söylüyor. Maryland yüksek gündüz sıcağında polenin yapışkan ve işlevsiz hale geldiğini, yüzde 80 üzeri nemin polen salımını engellediğini belirtiyor. Nedenleri ve alınacak önlemleri anlattık.
 etiketler: domates, çiçek dökümü, meyve tutumu, tozlaşma, sıcaklık, nem, azot, sera domatesi
-gorsel: bekliyor
+gorsel: p28-domates-cicek
 gorsel_alt: Domates dalında dökülmüş sararmış çiçekler ve yanında meyve bağlamış sağlam salkım
 urunler: altinvadi-sirik-domates-tohumu-5-gr
 kisaca: Domates çiçek dökümü genellikle sıcaklıktan olur: Gece 55–70 °F (13–21 °C) dışındaki sıcaklıklar tozlaşmayı bozar; gündüz yüksek sıcakta polen yapışkan ve işlevsiz kalır. Yüzde 80'in üzerindeki nem, sert rüzgâr, kuru toprak ve fazla azot da etkili. Çiçek açtıktan yaklaşık 50 saat içinde tozlaşmazsa dökülür; hava düzelince meyve tutumu toparlanır.
@@ -358,9 +358,9 @@ seo_baslik: Sera Temizliği: Sezon Başı Dezenfeksiyon Listesi
 seo_aciklama: Sera temizliği nasıl yapılır? Bitki artığı ve ot temizliği, deterjanla yıkama, çamaşır suyu ve dezenfektan temas süreleri ve sezon başı hazırlık listesi.
 ozet: Sera temizliği sezon başında bitki artığı ve otların temizlenmesi, yüzeylerin deterjanla yıkanması ve ardından dezenfekte edilmesiyle yapılır. Purdue, UMass, Maryland ve NC State yayınlarına göre çamaşır suyu uçucu, metali aşındırır ve bitkiye zararlıdır; amonyum bazlı ürünler ahşaba işlemez ve sabunla etkisizleşir. Adımları ve güvenlik önlemlerini anlattık.
 etiketler: sera, sera temizliği, dezenfeksiyon, çamaşır suyu, sera sanitasyonu, sezon başı, hastalık önleme
-gorsel: bekliyor
+gorsel: p28-sera-temizligi
 gorsel_alt: Boşaltılmış serada deterjanlı suyla yıkanan tezgâh ve yanında dezenfekte edilmeyi bekleyen saksılar
-urunler: galvaniz-kucuk-sera-rafi-iskeleti-3-katli-88x46x111-cm
+urunler: pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Sera temizliği sıralıdır: Önce bitki artığı, ot ve kalıntıyı çıkarın, sonra yüzeyleri deterjanla yıkayın, ardından dezenfekte edin. Çamaşır suyu uçucudur, metali aşındırır ve bitkiye zarar verir; amonyum bazlı ürünler ahşaba işlemez ve sabunla etkisizleşir. Etiketteki temas süresine uyun, iyi havalandırın, ürünleri karıştırmayın.
 @govde
 Hastalık serada bir sezondan diğerine sessizce taşınır: Kuru bir yaprak parçasında, tezgâhın çatlağında, saksının kenarında saklanan spor, yeni fideyi sezon başında bulur. Sera temizliği bu zinciri kırmanın en ucuz yoludur; hastalık çıktıktan sonra ilaçla uğraşmak yerine sezon başında bir iki gün ayırmak çok daha etkilidir. Bu yazı sera temizliğini ve dezenfeksiyonunu üniversite yayınlarına dayanarak sıraya koyuyor: ne temizlenir, hangi sırayla, hangi dezenfektan hangi yüzeyde kullanılır ve hangi güvenlik kurallarına uyulur. Yazıdaki seyreltme oranları yabancı yayınlardandır; ülkemizde satılan ürünlerin aktif madde oranları farklıdır. Bu yüzden ürün etiketindeki talimat her zaman önceliklidir.
@@ -385,7 +385,7 @@ Yeniden kurun | Temiz tezgâh ve saksılarla seranın düzenini kurun.
 
 ## Hangi dezenfektan, hangi yüzeye?
 
-Purdue, bitki tezgâhı sanitasyonunda yüzde 10'luk ticari çamaşır suyu (sodyum hipoklorit) çözeltisinin beş dakikalık temasla etkili olduğunu ama çamaşır suyunun uçucu, bitkiye zararlı (fitotoksik) ve metali aşındırıcı olduğunu belirtiyor. UMass, aletler, saksılar ve tezgâh üstleri için 5,25'lik çamaşır suyunun 1:9 seyreltmesini öneriyor ve poinsettia gibi hassas bitkileri zarardan korumak için havalandırma gerektiğini söylüyor. Maryland önerileri çamaşır suyunu duvarlar, tezgâhlar ve zeminler yerine saksı ve tepsiler için sınırlıyor ve çamaşır suyunun gücünün saatler içinde azaldığını belirtiyor; yani seyreltilmiş çözeltiyi hazırlanır hazırlanmaz kullanın, bekletmeyin.
+Purdue, bitki tezgâhı sanitasyonunda yüzde 10'luk ticari çamaşır suyu (sodyum hipoklorit) çözeltisinin beş dakikalık temasla etkili olduğunu ama çamaşır suyunun uçucu, bitkiye zararlı (fitotoksik) ve metali aşındırıcı olduğunu belirtiyor. UMass, aletler, saksılar ve tezgâh üstleri için yüzde 5,25'lik çamaşır suyunun 1:9 seyreltmesini öneriyor ve poinsettia gibi hassas bitkileri zarardan korumak için havalandırma gerektiğini söylüyor. Maryland önerileri çamaşır suyunu duvarlar, tezgâhlar ve zeminler yerine saksı ve tepsiler için sınırlıyor ve çamaşır suyunun gücünün saatler içinde azaldığını belirtiyor; yani seyreltilmiş çözeltiyi hazırlanır hazırlanmaz kullanın, bekletmeyin.
 
 Amonyum bazlı (kuaterner amonyum, "quat") ürünler ise bunun alternatifidir. Purdue bu ürünlerin çamaşır suyuna göre daha az uçucu ve daha kararlı olduğunu ama ahşaba iyi işlemediğini, bu nedenle ahşap tezgâhlarda kullanılmaması gerektiğini söylüyor. NC State Üniversitesi, bu tür ürünlerin evde kullanılan sabun gibi anyonik deterjanlar tarafından etkisizleştirildiğini, bu nedenle yüzeylerin sabundan arındırılması gerektiğini belirtiyor ([NC State: sera sanitasyonu ve zararlı dışlama](https://hortscans.ces.ncsu.edu/uploads/g/r/greenhou_51dd8dc523117.pdf)). NC State'in toprak kaynaklı hastalık rehberi hem amonyum bazlı ürünler hem çamaşır suyu için 10–15 dakikalık temas süresi veriyor; peroksijen ürünleri (hidrojen peroksit, peroksiasetik asit) ile yüzde 70–90'lık etanol de etkili dezenfektanlar arasında sayılıyor ([NC State: seralarda toprak kaynaklı hastalıkların önlenmesi](https://content.ces.ncsu.edu/prevention-and-management-of-soilborne-diseases-of-ornamental-plants-and-vegetables-in-the-greenhouse)).
 
@@ -404,9 +404,9 @@ Dezenfektanlarla çalışırken genel güvenlik kuralları geçerlidir. Hiçbir 
 
 Saksı ve tepsiler: Üzerlerinde kalan toprak ve kök artığını fırçayla temizleyin, deterjanlı suda yıkayın, sonra uygun dezenfektanla bekletin, durulayın ve kurutun. Aletler: Makas, bıçak, kürek gibi aletleri yıkayıp dezenfekte edin; metal aşınmasına karşı çamaşır suyu sonrası durulayıp kurutun ve hafifçe yağlayın. Tezgâh ve raflar: Yıkayıp dezenfekte edin; ahşapta amonyum bazlı üründen kaçının. Metal profiller ve iskelet: Çamaşır suyu metali aşındırır; çözeltiyi kısa temasla kullanıp durulayın ya da metal için uygun ürün seçin.
 
-Galvaniz Küçük Sera Rafı İskeleti ürün açıklamasına göre galvaniz kaplama nemli ortamda paslanmaya karşı dayanıklı; raf sökülüp taşınabiliyor, tablaları ayrı olarak istediğiniz malzemeden kestiriyorsunuz (OSB, kontrplak ya da MDF; serada suya dayanıklı tabla önerilir). Bu da temizlik açısından avantajdır: Rafı söküp yıkamak, kıvrımlı kalıcı yapılardan daha kolaydır. Ahşap tabla gözenekli olduğu için çamaşır suyu ya da peroksijen gibi uygun ürünü ve temas süresini etikete göre seçin.
+Raf, tezgâh ve iskelet gibi geniş yüzeylere çözeltiyi eşit uygulamak için küçük bir basınçlı püskürtücü işe yarar. Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53) ürün açıklamasına göre piston topuzuyla depoya hava basılarak çalışan, tetikle püskürten 2 litrelik bir el pompası; başlık çevrilerek püskürtme biçimi değişiyor ve deponun arkasında 500, 1000, 1500 ve 2000 ml çizgileri var. Bu çizgiler etiketteki seyreltme oranını ölçmeyi kolaylaştırır. Temizlikte kullandığınız pompayı üzerine yazarak ayırın ve bitkiye gübre ya da başka bir uygulama için kullanmayın; iş bitince temiz suyla birkaç kez çalkalayıp basıncını tahliye ederek saklayın.
 
-[ürün:galvaniz-kucuk-sera-rafi-iskeleti-3-katli-88x46x111-cm]
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
 
 ## Örtü, cam ve havalandırma
 

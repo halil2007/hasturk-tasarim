@@ -11,7 +11,7 @@ ozet: Suda kökleri çıkan sürgünü saksıya aldığınız hafta yapraklar sa
 etiketler: suda köklendirme, çelik, pothos, monstera, saksıya alma, bitki çoğaltma
 gorsel: bekliyor
 gorsel_alt: Bardakta uzun beyaz kökler salmış bir sürgün ve yanında hazır duran küçük saksı ile toprak
-urunler: salon-bitkilerine-ozel-toprak-karisimi, yuvarlak-vakum-saksi-13-x-10-5-cm, hg-salon-sarmasigi-topragi
+urunler: salon-bitkilerine-ozel-toprak-karisimi, serinova-klasik-saksi, hg-salon-sarmasigi-topragi
 kisaca: Suda köklenen bitkiyi toprağa alma işlemi, ince beyaz kökler değil dallanmış, sağlam köklerin oluşmasından sonra ve kademeli yapılırsa başarılı olur. Su köklerinin toprak ortamına alışması zaman alır; yeni saksıyı nemli tutun, bitkiyi parlak ama doğrudan güneş görmeyen yerde bekletin ve ilk iki hafta gübre vermeyin. Geçişte hafif solma normaldir.
 @govde
 Pothos sürgününüzü bir bardak suda haftalarca beklettiniz; beyaz kökler uzadı, bardağın dibini doldurdu. Sonunda cesaret edip saksıya aldınız ve üç gün sonra yapraklar yatmaya başladı. İlk tepki "bitkiyi öldürdüm" olur. Oysa suda köklenen bitkiyi toprağa alma, kökün bir ortamdan ötekine geçmesi anlamına gelir ve bu geçişin kendi kuralları vardır. Doğru zamanda ve kademeli yapılırsa solma hafif ve geçici olur. Aşağıda taşıma zamanını, su kökü ile toprak kökü arasındaki farkı ve geçişi kolaylaştıran adımları anlattık.
@@ -52,9 +52,9 @@ Bazı kaynaklar suya her birkaç günde bir çay kaşığı toprak ekleyerek ge�
 
 ## Saksı ve toprak seçimi: küçük başlayın
 
-Suda köklenen çeliğin kök kütlesi küçüktür; bu yüzden hacmi büyük bir saksıda toprağın çoğu kök dışında kalır ve suyu uzun süre tutar. Bu durum köklerin çürümesine yol açar. İlk saksı için yaklaşık bir yumruk büyüklüğünde, kökü rahat saran ve yanlarda biraz boşluk bırakan bir kap yeterlidir. Ürün sayfasına göre 13 × 10,5 cm ölçülerinde, 900 cc hacimli yuvarlak vakum saksı hafif ve dayanıklı yapıdadır; ilk saksı olarak yeterince küçük bir seçenektir.
+Suda köklenen çeliğin kök kütlesi küçüktür; bu yüzden hacmi büyük bir saksıda toprağın çoğu kök dışında kalır ve suyu uzun süre tutar. Bu durum köklerin çürümesine yol açar. İlk saksı için yaklaşık bir yumruk büyüklüğünde, kökü rahat saran ve yanlarda biraz boşluk bırakan bir kap yeterlidir. Ürün sayfasına göre Serinova Klasik Saksı'nın en küçük boyu 12 cm çapında ve 0,8 litre hacimlidir, tabanı deliklidir; ilk saksı olarak yeterince küçük bir seçenektir.
 
-[ürün:yuvarlak-vakum-saksi-13-x-10-5-cm]
+[ürün:serinova-klasik-saksi]
 
 Toprak olarak torf, cocopeat, perlit, pomza ve solucan gübresinden hazırlanmış, kullanıma hazır salon bitkisi karışımı uygundur; ürün sayfası bu karışımın nem tutarken hava geçirgenliğini ve drenajı koruduğunu belirtiyor. Sarkıcı ve tırmanıcı bitkiler için özel bir salon sarmaşığı karışımı da mevcut. Toprak hazırlığı için [saksı toprağı nasıl hazırlanır](/saksi-topragi-nasil-hazirlanir) yazısı işe yarar.
 
@@ -311,10 +311,10 @@ seo_baslik: Kiraz Hasat Zamanı: Ne Zaman ve Nasıl Toplanır?
 seo_aciklama: Kiraz hasat zamanı renk, sertlik ve tat testiyle belirlenir; kiraz ağaçta olgunlaşır, toplandıktan sonra tatlanmaz. Doğru toplama, saklama ve kuş önlemi.
 ozet: Kirazın hangi gün toplanacağı kısa ve riskli bir penceredir: çok erken toplarsanız ekşi ve cılız, geç kalırsanız kuşlara ve yağmura kaptırırsınız. Renk, sertlik ve tat işaretlerini, doğru toplama tekniğini, saklamayı ve kuş önlemini üniversite kaynaklarıyla anlattık.
 etiketler: kiraz, hasat zamanı, kiraz toplama, meyve olgunluğu, kuş filesi, kiraz saklama
-gorsel: bekliyor
+gorsel: kiraz-hasat-zamani-ne-zaman
 gorsel_alt: Dalda parlak koyu kırmızı olgun kirazlar ve elinde saplı toplanmış bir avuç kiraz
 urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit, hg-fidan-topragi
-kisaca: Kiraz hasat zamanı için en güvenilir işaret renktir: meyve çeşidinin tam olgun rengine ulaştığında, sert ve parlak olduğunda ve tadı tatlıya döndüğünde toplayın. Kiraz, elma gibi toplandıktan sonra olgunlaşmaz; erken toplananın tadı gelişmez. Toplama penceresi birkaç günle sınırlıdır, bu yüzden kuş önlemini renk dönmeden önce kurun.
+kisaca: Kiraz hasat zamanı için en güvenilir işaret renktir: meyve çeşidinin tam olgun rengine ulaştığında, sert ve parlak olduğunda ve tadı tatlıya döndüğünde toplayın. Kiraz, elmanın aksine toplandıktan sonra olgunlaşmaz; erken toplananın tadı gelişmez. Toplama penceresi birkaç günle sınırlıdır, bu yüzden kuş önlemini renk dönmeden önce kurun.
 @govde
 Sabah kiraz ağacına baktınız: yarısı kırmızı, yarısı pembe. Kuşlar ağacın tepesinden başlamış bile. "Bir iki gün daha beklesem mi?" sorusu her kiraz bahçıvanının sınandığı andır. Kiraz hasat zamanı gerçekten dar bir penceredir: çok erken toplarsanız kiraz küçük, ekşi ve renksiz kalır; çok geç kalırsanız meyve yumuşar, kuşlara gider ya da yağmurla çatlar. Aşağıda hangi işaretlere bakacağınızı, nasıl toplayacağınızı ve kuşlardan nasıl koruyacağınızı anlattık.
 
@@ -393,7 +393,7 @@ S: Kiraz ne zaman toplanır?
 C: Çeşidin tam olgun rengine ulaştığında, sert ve parlak olduğunda ve tatlıya döndüğünde. Renk en güvenilir işarettir; tat testi son karardır. Bölgeye göre mayıs ortası ile temmuz arasında değişir.
 
 S: Kiraz toplandıktan sonra olgunlaşır mı?
-C: Hayır. Kiraz elma gibi toplandıktan sonra tatlanmaz; ağaçtaki olgunluğunu korur. Erken toplanan kiraz ekşi ve renksiz kalır, bu yüzden hasatı ağaçta bekletmek gerekir.
+C: Hayır. Kiraz, elmanın aksine toplandıktan sonra tatlanmaz; ağaçtaki olgunluğunu korur. Erken toplanan kiraz ekşi ve renksiz kalır, bu yüzden hasatı ağaçta bekletmek gerekir.
 
 S: Kirazı kuşlardan nasıl koruyabilirim?
 C: En etkili yol, renk dönmeye başlarken ağacı ince gözlü bir file ile kaplamaktır. Parlak şerit ve korkuluk kısa süre işe yarar; kuşlar zamanla alışır. File kenarlarını gövdeye bağlayın.
@@ -412,7 +412,7 @@ seo_baslik: Nar Çiçek Dökümü: Erkek Çiçek mi, Stres mi?
 seo_aciklama: Nar çiçek dökümü çoğu zaman normaldir: meyve çift cinsiyetli çiçeklerden gelir, erkek çiçekler düşer. Stres dökümünü ayırt etme ve azaltma yolları.
 ozet: Nar ağacında çiçeklerin çoğu düşünce ağaç hasta sanılır. Oysa bir nar ağacında iki tür çiçek bulunur ve yalnızca biri meyve verir. Normal dökümün nasıl tanınacağını, sıcak, kuraklık ve tozlaşmanın etkisini ve gerçek stres dökümünün nasıl azaltılacağını anlattık.
 etiketler: nar, çiçek dökümü, erkek çiçek, meyve tutumu, nar bakımı, tozlaşma
-gorsel: bekliyor
+gorsel: nar-cicek-dokumu-erkek-cicek
 gorsel_alt: Nar ağacında dalda yan yana duran, biri şişkin yumurtalıklı kırmızı çiçek ve biri ince yapılı düşmüş çiçekler
 urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit, hg-fidan-topragi
 kisaca: Nar çiçek dökümünün büyük bölümü normaldir: ağaçta hem meyve bağlayabilen çift cinsiyetli hem de meyve bağlayamayan erkek çiçekler açar ve erkek çiçekler düşünce meyve oluşmaz. Şişkin yumurtalıklı çiçeklerin düşmesi ise sıcak, kuraklık, tozlaşma eksikliği ya da dengesiz gübre stresine işaret eder.
@@ -512,7 +512,7 @@ ozet: Yazın sebzeyle dolan hobi sera, kışın çiçek odasına dönüşebilir 
 etiketler: hobi sera, süs bitkisi, kış serası, sıklamen, hercai menekşe, sardunya kışlatma
 gorsel: bekliyor
 gorsel_alt: Küçük bir hobi serasının içinde raflara dizilmiş çiçekli saksılar ve loş kış ışığı
-urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, galvaniz-sera-tezgahi-iskeleti-alt-rafli-110x70x80-cm, hg-cicek-topragi
+urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, hg-cicek-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Serada süs bitkisi yetiştirme, donsuz tutulabilen hobi serada kışın da mümkündür: ısıtmasız sera sıklamen, hercai menekşe ve kasımpatı gibi dayanıklı çiçekleri, gece sıcaklığı en az yaklaşık 5 °C kalan serin sera ise sardunya ve fuşya gibi dona hassas bitkileri barındırır. Kışın sulamayı azaltın, havalandırmayı ihmal etmeyin ve bitkileri gruplandırın.
 @govde
 Mayıs ayında hobi seranız domates ve fideyle dolu; kışa daha çok var. Ama sonbaharda sebze bitip sera boşalınca aklınıza şu soru gelecek: Bu yapıyı kışın çiçek odasına çevirebilir miyim? Serada süs bitkisi yetiştirme, doğru sıcaklık ve doğru bitki seçimiyle gerçekten mümkündür. Her sera aynı değildir: bir sera dona karşı korumalıdır, bir sera sıcak tutulur, bir diğeri yalnızca soğuktan uzak durur. Aşağıda kendi seranızın hangi gruba girdiğini, hangi süs bitkilerinin orada yaşayabileceğini ve düzenin nasıl kurulacağını anlattık.
@@ -572,9 +572,9 @@ Hobi serada alan kısıtlıdır; yere dizilen saksılar hem yer kaplar hem de ı
 
 [ürün:galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi]
 
-Tezgâh için galvaniz sera tezgâhı iskeleti 110 × 70 cm tabla ölçüsüne göre üretiliyor ve 80 cm çalışma yüksekliği veriyor; ürün sayfası, 70 cm derinliğin standart köpük viyolün enine tam oturduğunu ve yüzeye 3 viyol sığdığını belirtiyor. Saksı doldurma, şaşırtma ve çelik hazırlama için bel hizasında bir çalışma yüzeyi sağlıyor.
+Tezgâh için yaklaşık 80 cm yükseklikte, bir viyolün enine oturacak derinlikte bir yüzey yeterlidir; saksı doldurma, şaşırtma ve çelik hazırlama bel hizasında daha rahat yapılır. Çelik köklendirirken ince taneli vermikülit kullanılabilir: HG Vermikülit Superfine, ürün açıklamasına göre suyu emip köklere yavaş yavaş verir, karışımı hafifletir ve havalandırır.
 
-[ürün:galvaniz-sera-tezgahi-iskeleti-alt-rafli-110x70x80-cm]
+[ürün:hg-vermikulit-superfine-50-lt]
 
 Sera içi raf ve masa düzeni üzerine daha fazla fikir için [hobi serası kurulumu](/hobi-serasi-kurulumu) yazısına göz atın.
 

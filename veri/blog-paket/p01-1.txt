@@ -11,7 +11,7 @@ ozet: Sonbahar, çim ekimi için yılın en verimli dönemi. Toprağı doğru ha
 etiketler: çim, çim ekimi, çim tohumu, sonbahar bahçe
 gorsel: p1-cim-tohum
 gorsel_alt: Avuçta çim tohumu taneleri
-urunler: dsv-lippa-lisuna-6-mix-cim-tohumu, cim-kapama-topragi-leonarditli-formul
+urunler: dsv-lippa-tamu-5-mix-cim-tohumu, cim-kapama-topragi-leonarditli-formul
 kisaca: Çim tohumu, toprak sıcaklığı 10–20 °C iken ekilir. Toprak 15–20 cm işlenir, taşlar toplanır ve tesviye edilir. Tohum metrekareye 30–40 gram olacak şekilde ikiye bölünüp çapraz iki yönde serpilir, 0,5 cm kapama toprağıyla örtülür, bastırılır ve çimlenene kadar günde birkaç kez kısa süreli sulanır.
 @govde
 Çim tohumu nasıl ekilir sorusunun cevabı aslında tohumdan çok toprakla ilgilidir. Tohum ne kadar kaliteli olursa olsun, sıkışmış, taşlı ya da yabani otla dolu bir zemine atıldığında seyrek ve lekeli bir çim çıkar. Sonbahar ise çim ekimi için en uygun dönemdir: Toprak yazdan kalma ılıklığını korur, hava serinler ve yağmurlar düzenli sulamanın yükünü hafifletir. Bu yazıda ekimi adım adım, hangi işi neden yaptığımızı da anlatarak sıraladık.
@@ -42,7 +42,7 @@ Toprak hazırsa sıra tohuma gelir. Rüzgârsız bir gün seçin.
 3. **Kenarlar:** Yol ve sınır kenarlarına biraz daha fazla tohum atın; buralar hem kurur hem de daha çok çiğnenir.
 4. **Toprağa karıştırma:** Tırmığı ters çevirip yüzeyi hafifçe tarayın. Tohum en fazla 0,5–1 cm derine girmelidir; daha derine gömülen tohum çıkamaz.
 
-[ürün:dsv-lippa-lisuna-6-mix-cim-tohumu]
+[ürün:dsv-lippa-tamu-5-mix-cim-tohumu]
 
 ## Kapama, bastırma ve ilk sulama
 
@@ -124,7 +124,7 @@ ozet: Sonbaharda verilen gübre çimi kışa hazırlar, köklerin güçlenmesini
 etiketler: çim gübresi, çim bakımı, sonbahar, potasyum
 gorsel: p1-cim-gubre
 gorsel_alt: Granül çim gübresi taneleri
-urunler: dogatech-sonbahar-cim-gubresi-14-14-17
+urunler: hasturk-kati-solucan-gubresi, cim-kapama-topragi-leonarditli-formul
 kisaca: Sonbahar çim gübresi, ekim ve kasım aylarında, çim hâlâ büyürken verilir. Potasyumu azottan yüksek olan gübreler çimin hücre dokusunu güçlendirir, don ve hastalıklara dayanıklılığı artırır. Granül gübre ambalajdaki orana göre (genellikle metrekareye 25–35 gram) iki yönde eşit serpilir ve hemen sulanır.
 @govde
 Sonbahar çim gübresi, yılın en verimli gübrelemesidir ama en çok ihmal edileni de odur. Yaz boyunca biçilen, çiğnenen ve sıcakla yorulan çim, sonbaharda yaprak büyümesini yavaşlatıp enerjisini köklere yönlendirir. Bu dönemde verilen doğru besin, çimin kışı sağlıklı geçirmesini ve ilkbaharda komşu bahçelerden önce yeşermesini sağlar. Aşağıda zamanlamayı, miktarı ve gübre seçimini sırayla anlattık.
@@ -150,7 +150,7 @@ Pratik ölçü şudur: Çim hâlâ haftada bir biçilecek kadar uzuyorsa gübre 
 
 Yeni ekilmiş bir alanınız varsa gübreyi ilk biçimden sonra verin. Ekimin ayrıntıları için [çim tohumu nasıl ekilir](/cim-tohumu-nasil-ekilir) yazımıza göz atabilirsiniz.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Ne kadar sonbahar çim gübresi atılır?
 
@@ -240,7 +240,7 @@ gorsel_alt: Mildiyö nedeniyle kahverengi lekeler oluşmuş domates yaprağı
 urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, solucan-gubreli-sebze-topragi
 kisaca: En yaygın domates hastalıkları mildiyö, erken yanıklık, külleme, solgunluk ve bakteriyel lekelerdir. Çiçek burnu çürüklüğü ve meyve çatlaması ise sulama kaynaklı sorunlardır. Önlemenin temeli havalandırma, yaprağı ıslatmadan sulama, ekim nöbeti ve hastalıklı artıkları bahçeden çıkarmaktır.
 @govde
-Domates hastalıkları, bahçede ve balkonda sebze yetiştirenlerin en sık karşılaştığı sorundur. Bir sabah yapraklarda kahverengi halkalar, birkaç gün sonra meyvede çökük bir leke ya da öğleden sonra boynunu büken bir bitki görebilirsiniz. Bu belirtilerin her biri farklı bir nedene işaret eder ve çözümleri de farklıdır. Bu yazıda en yaygın domates hastalıklarını belirtileriyle tanıtıyor, her birinde neler yapılabileceğini anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerektiğinde etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Domates hastalıkları, bahçede ve balkonda sebze yetiştirenlerin en sık karşılaştığı sorundur. Bir sabah yapraklarda kahverengi halkalar, birkaç gün sonra meyvede çökük bir leke ya da öğleden sonra boynunu büken bir bitki görebilirsiniz. Bu belirtilerin her biri farklı bir nedene işaret eder ve çözümleri de farklıdır. Bu yazıda en yaygın domates hastalıklarını belirtileriyle tanıtıyor, her birinde neler yapılabileceğini anlatıyoruz. İlaç adı ve dozu vermiyoruz; ruhsatlı bir ürün gerekiyorsa uygulama kararını bir ziraat mühendisiyle ya da il/ilçe tarım müdürlüğüyle birlikte verin ve etiket talimatına uyun.
 
 ## Mildiyö (geç yanıklık)
 
@@ -351,7 +351,7 @@ ozet: Aloe vera'nın en büyük düşmanı fazla sudur ve fazla su çoğu zaman 
 etiketler: aloe vera, sukulent toprağı, saksı toprağı, perlit
 gorsel: p1-aloe-toprak
 gorsel_alt: Toprak saksıda dolgun yapraklı aloe vera bitkisi
-urunler: hg-aloe-vera-topragi, tarim-perliti
+urunler: hg-aloe-vera-topragi, tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Aloe vera toprağı hafif, süzek ve besin bakımından orta olmalıdır. İyi bir karışım yaklaşık yarı yarıya mineral (perlit, pomza, iri kum) ve organik malzemeden oluşur. Suyu tutan yoğun bahçe toprağı ya da saf torf kök çürümesine yol açar. Saksının mutlaka drenaj deliği olmalı ve sulama toprak tamamen kuruduğunda yapılmalıdır.
 @govde
 Aloe vera toprağı, bitkinin sağlığını sulamadan bile daha fazla etkiler. Bu bitki yapraklarında su depolayan bir sukulenttir ve doğada kumlu, taşlı, yağmurdan sonra hızla kuruyan zeminlerde yaşar. Evde ise çoğu zaman sıradan bir toprağa dikilir; toprak günlerce nemli kalır, kökler havasız kalır ve bitki dipten yumuşamaya başlar. Bu yazıda aloe vera için doğru toprağın özelliklerini, hazır ve ev yapımı karışım seçeneklerini ve saksı seçimini anlatıyoruz. Genel bakım için [aloe vera bakımı ve çoğaltma](/aloe-vera-bakimi-ve-cogaltma) yazımıza da göz atabilirsiniz.
@@ -473,7 +473,7 @@ ozet: Sıklamen kışın çiçek açan nadir saksı bitkilerinden biridir. Serin
 etiketler: sıklamen, kış çiçekleri, saksı çiçekleri, çiçekli bitkiler
 gorsel: p1-siklamen
 gorsel_alt: Pembe ve beyaz çiçekli saksıda sıklamen
-urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-siklamen-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Sıklamen bakımında en önemli üç kural serin ortam (10–18 °C), bol ama doğrudan olmayan ışık ve yumruyu ıslatmadan alttan sulamadır. Çiçeklenme döneminde iki haftada bir çiçekli bitki besini verilir. Solan çiçek ve yapraklar sapından çevrilerek koparılır. Yazın bitki yaprak döküp dinlenir; bu dönemde az sulanır.
 @govde
 Sıklamen bakımı, sıcak evlerde yaşayan pek çok kişi için hayal kırıklığıyla sonuçlanır: Çiçekçiden alınan bitki birkaç hafta sonra sararır, sapları sarkar ve yumru çürür. Oysa sorun çoğu zaman bitkide değil, ortamdadır. Sıklamen Akdeniz'in serin ve yağışlı kışlarına uyum sağlamış bir bitkidir. Bu koşulları evde taklit ettiğinizde ekimden nisana kadar çiçek açar. Aşağıda adım adım doğru bakımı anlatıyoruz.
@@ -517,7 +517,7 @@ Solan çiçeği ya da sararan yaprağı makasla kesmeyin. Sapı tutup hafifçe �
 
 Sıklamen hafif asidik, havadar ve süzek bir toprak ister. Saksı değişimi yaz sonunda, bitki uykudan uyanırken yapılır. Yumru yeni toprağa yarısı ya da üçte biri dışarıda kalacak şekilde yerleştirilir. Bu, yumrunun üst kısmının ıslak kalmasını önler. Saksı yumrudan sadece 2–3 cm geniş olmalıdır; sıklamen biraz dar saksıda daha iyi çiçek açar.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-siklamen-topragi]
 
 Toprak karışımlarının genel mantığını [hangi bitki hangi toprağı sever](/hangi-bitki-hangi-topragi-sever) yazımızda bulabilirsiniz.
 
@@ -809,10 +809,10 @@ ozet: Kasım, yaprak döken meyve fidanlarını dikmek için yılın en iyi ayla
 etiketler: fidan dikimi, meyve fidanı, kasım, bahçe takvimi
 gorsel: p1-fidan-kasim
 gorsel_alt: Toprağa fide diken eller
-urunler: hasturk-kati-solucan-gubresi, raco-bahce-el-kuregi
+urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi
 kisaca: Kasımda fidan dikimi; elma, armut, ayva, erik, kiraz, vişne, kayısı, şeftali, nar, incir (ılık bölgelerde), ceviz, badem ve asma gibi yaprak döken türler için idealdir. Fidanlar yaprak döktükten sonra, toprak donmadan dikilir. Çukur en az 60×60 cm açılır, aşı noktası toprak üstünde kalır ve dikimden sonra bol can suyu verilir.
 @govde
-Kasımda fidan dikimi, deneyimli bahçıvanların en çok tercih ettiği yöntemdir. Bunun basit bir nedeni var: Yaprağını döken fidan artık su kaybetmez, ama toprak hâlâ yaz ılıklığını korur. Fidan kış boyunca yeni kökler oluşturur ve ilkbaharda tomurcuklar açıldığında suyu ve besini alabilecek bir kök sistemine sahip olur. İlkbaharda dikilen fidan ise hem kök salmaya hem yaprak çıkarmaya aynı anda çalışmak zorunda kalır. Bu yazıda kasım ayında hangi fidanların dikileceğini ve dikimin nasıl yapılacağını anlatıyoruz.
+Kasımda fidan dikimi, yaprak döken meyve fidanları için en elverişli dönemlerden biridir. Bunun basit bir nedeni var: Yaprağını döken fidan artık su kaybetmez, ama toprak hâlâ yaz ılıklığını korur. Fidan kış boyunca yeni kökler oluşturur ve ilkbaharda tomurcuklar açıldığında suyu ve besini alabilecek bir kök sistemine sahip olur. İlkbaharda dikilen fidan ise hem kök salmaya hem yaprak çıkarmaya aynı anda çalışmak zorunda kalır. Bu yazıda kasım ayında hangi fidanların dikileceğini ve dikimin nasıl yapılacağını anlatıyoruz.
 
 ## Neden kasımda fidan dikimi?
 
@@ -866,7 +866,7 @@ Kural basittir: Toprak donmuş, karla kaplı ya da çamur gibi ıslaksa dikim ya
 - **Budama:** Dikimden sonra fidanı formuna göre budayın. Çıplak köklü fidanlarda tepe genellikle 70–90 cm'den kesilir.
 - **Sulama:** Kış yağışlıysa ek sulama gerekmez. Kurak geçen haftalarda toprak derinden kontrol edilir.
 
-[ürün:raco-bahce-el-kuregi]
+[ürün:hg-fidan-topragi]
 
 ## Fidan seçerken nelere bakılmalı?
 
@@ -1006,7 +1006,7 @@ Fazla hazırladığınız karışımı sonraki saksı değişimleri için saklay
 
 Aynı bitki için kullanacağınız karışım mevsime göre küçük değişiklikler isteyebilir. Kış başında yapılan saksı değişimlerinde perlit oranını biraz artırmak, toprağın soğuk ve az ışıklı günlerde uzun süre ıslak kalmasını önler. Yaz başında ise balkonda güneş alan saksılarda kokopit ve vermikülit oranını artırmak, sık sulama ihtiyacını azaltır. Bu ayarlar küçüktür, yaklaşık bir ölçü fark yeterlidir.
 
-## Hazır karışım siparişi
+## Hazır karışım seçeneği
 
 Malzemeleri ayrı ayrı almak, depolamak ve karıştırmak herkes için pratik olmayabilir. Mağazamızdaki "Kendi Toprak Karışımını Oluştur" seçeneğinde oranları siz belirliyorsunuz, istediğiniz litrede karışım hazır olarak gönderiliyor. Böylece yarım torba perlit ya da artan torf gibi fazlalıklar oluşmuyor.
 
@@ -1088,7 +1088,7 @@ Dekara tohum miktarı tohumun bin dane ağırlığına, çimlenme gücüne ve ek
 - **Geç ekim:** Yüzde 10–20 artırılır
 - **Kurak ve verimsiz alanlar:** Daha düşük sıklık tercih edilebilir
 
-Hedef, metrekarede yaklaşık 400–550 çimlenebilir tohumdur. Sertifikalı tohum kullanmak hem çimlenme garantisi hem de hastalıksız başlangıç sağlar.
+Hedef, metrekarede yaklaşık 400–550 çimlenebilir tohumdur. Sertifikalı tohum, belirli bir çimlenme oranı ve hastalıksız bir başlangıç için güvence verir.
 
 ## Tohum yatağı hazırlığı
 

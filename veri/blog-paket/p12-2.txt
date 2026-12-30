@@ -11,7 +11,7 @@ ozet: Gövdede saçma tanesi büyüklüğünde delikler, dipte ince talaş ve ka
 etiketler: kabuk böceği, meyve ağacı zararlıları, ağaç gövdesi, ağaç bakımı, kış budaması
 gorsel: p12-kabuk-bocegi
 gorsel_alt: Ağaç kabuğu kaldırıldığında altında görülen kabuk böceği yolları ve küçük çıkış delikleri
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit
+urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Kabuk böcekleri kabukla odun arasındaki canlı dokuda yaşar. Gövdede saçma büyüklüğünde delikler, dipte ince talaş, reçine ya da zamk akıntısı başlıca belirtilerdir. Çoğunlukla susuzluk, yara ya da hastalıkla zayıflamış ağaçları seçerler; düzenli derin sulama, doğru budama ve delikli dalların bahçeden uzaklaştırılması en etkili korunmadır.
 @govde
 Ağaçlarda kabuk böceği, bahçe sahiplerinin çoğu zaman geç fark ettiği bir sorundur. Böcek küçüktür, kabuğun altında yaşar ve ilk belirtiler gözden kaçacak kadar sessizdir. Bir gün gövdede iğne başından biraz büyük delikler, dipte un gibi ince bir talaş ya da dallardan birinin yaprakları bir anda kurumuş halde görülür. Bu yazıda kabuk böceğini tanımayı, hangi ağaçları neden seçtiğini ve bahçede neler yapılabileceğini anlatıyoruz.
@@ -57,8 +57,6 @@ Ev bahçelerinde kabuk böceğiyle mücadelenin temeli temizlik ve ağacın dire
 3. **Ağır saldırıya uğramış ağacı değerlendirin.** Gövdenin büyük kısmı delik doluysa ve ağaç kurumaya başladıysa, bu ağaç çevresi için bir kaynak haline gelir. Kesip uzaklaştırmak, diğer ağaçları korumanın tek yolu olabilir.
 4. **Budamayı doğru zamanda yapın.** Kış budaması kesim yaralarının ilkbaharda hızla kapanmasını sağlar. Ayrıntılar için [kış budaması](/kis-budamasi) yazımızı okuyabilirsiniz.
 
-[ürün:budama-makasi]
-
 Kimyasal mücadele konusunda bilinmesi gereken önemli bir nokta var: kabuk böceği kabuğun altında yaşadığı için yüzeye uygulanan ilaçlar çoğu zaman larvaya ulaşmaz. Hangi ürünün, hangi dönemde ve nasıl kullanılacağı türlere ve bölgeye göre değişir. Bu nedenle ilaçlı mücadele düşünüyorsanız il veya ilçe müşteri hizmetlerimize danışın; ruhsatlı ürünler ve doğru uygulama zamanı konusunda size yerel bilgi verebilirler.
 
 ## Ağacı güçlü tutmak: en iyi korunma
@@ -78,7 +76,7 @@ Kış, yaprakların döküldüğü ve gövdelerin rahatça görüldüğü dönem
 
 ## Ne zaman yardım almalı?
 
-Birden fazla ağaçta aynı anda delikler görüyorsanız, çamlarda geniş alanda kızaran tepeler fark ettiyseniz ya da değerli ve yaşlı bir ağaç hızla kuruyorsa, fotoğraflarıyla müşteri hizmetlerimize danışmak en doğrusudur. Kabuk böceği türünü belirlemek ve doğru zamanı seçmek, uygulanacak her yöntemin başarısını artırır. Aklınıza takılan konularda müşteri hizmetlerimize de yazabilirsiniz; ağacınızın toprağı ve beslenmesiyle ilgili sorularınızda yardımcı olmaya çalışırız.
+Birden fazla ağaçta aynı anda delikler görüyorsanız, çamlarda geniş alanda kızaran tepeler fark ettiyseniz ya da değerli ve yaşlı bir ağaç hızla kuruyorsa, fotoğraflarıyla il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışmak en doğrusudur. Kabuk böceği türünü belirlemek ve doğru zamanı seçmek, uygulanacak her yöntemin başarısını artırır. Aklınıza takılan konularda müşteri hizmetlerimize de yazabilirsiniz; ağacınızın toprağı ve beslenmesiyle ilgili sorularınızda yardımcı olmaya çalışırız.
 @sss
 S: Kabuk böceği sağlıklı ağaca da saldırır mı?
 C: Türlerin çoğu zayıflamış ağaçları tercih eder. Sağlıklı ağaç reçine ya da öz suyuyla savunma yapar. Ancak böcek sayısı çok arttığında, özellikle kurak yıllarda, sağlam görünen ağaçlar da saldırıya uğrayabilir.
@@ -87,7 +85,7 @@ S: Delikli dalları kesip odun olarak bahçede saklayabilir miyim?
 C: Önerilmez. Kesilen dalların içindeki larvalar gelişmesini tamamlayıp çıkabilir ve çevredeki ağaçlara geçebilir. Bu dalları bahçeden uzaklaştırmak daha güvenlidir.
 
 S: Kabuk böceğine karşı ilaç kullanmalı mıyım?
-C: Böcek kabuğun altında yaşadığı için yüzeysel uygulamalar çoğu zaman etkili olmaz. İlaçlı mücadele düşünüyorsanız ürün ve zaman seçimi için müşteri hizmetlerimize danışın.
+C: Böcek kabuğun altında yaşadığı için yüzeysel uygulamalar çoğu zaman etkili olmaz. İlaçlı mücadele düşünüyorsanız ürün ve zaman seçimi için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 S: Kabuk böceği ile kabuklu bit aynı şey mi?
 C: Hayır. Kabuklu bit dal ve yaprak yüzeyinde yaşar, küçük kalkanlar gibi görünür. Kabuk böceği ise kabuğun içinde yaşar ve dışarıdan delikleri ve talaşıyla fark edilir.
@@ -805,7 +803,7 @@ Doğru patlıcan çeşidini seçmek için şu soruları sorun:
 
 ## Tüm patlıcan çeşitlerinde ortak bakım
 
-Hangi çeşidi seçerseniz seçin, patlıcanın temel ihtiyaçları benzerdir. Tohumlar dikimden 45–50 gün önce sıcak bir ortamda viyole ekilir; çimlenme için toprak sıcaklığının 19 °C'nin üzerinde olması gerekir. Fideler, son don tehlikesi geçtikten ve gece sıcaklığı 10 °C'nin üzerine çıktıktan sonra bahçeye dikilir. Sıra arası 60–70 cm, sıra üzeri 50–60 cm mesafe bırakmak, bitkilerin rahat gelişmesini ve hava almasını sağlar. Fideyi dikimden sonra yaklaşık 75–90 günde ilk hasat başlar.
+Hangi çeşidi seçerseniz seçin, patlıcanın temel ihtiyaçları benzerdir. Tohumlar dikimden yaklaşık 8–10 hafta önce sıcak bir ortamda viyole ekilir; çimlenme için toprak sıcaklığının 19 °C'nin üzerinde olması gerekir. Fideler, son don tehlikesi geçtikten ve gece sıcaklığı 10 °C'nin üzerine çıktıktan sonra bahçeye dikilir. Sıra arası 60–70 cm, sıra üzeri 50–60 cm mesafe bırakmak, bitkilerin rahat gelişmesini ve hava almasını sağlar. Fideyi dikimden sonra yaklaşık 75–90 günde ilk hasat başlar.
 
 Patlıcan, toprağın organik maddece zengin ve iyi süzülen olmasını, düzenli sulamayı ve meyve döneminde dengeli beslenmeyi ister. Yetiştirmenin ayrıntıları için [patlıcan yetiştirme](/patlican-yetistirme) yazımıza, besleme için [patlıcan gübreleme](/patlican-gubreleme) yazımıza göz atabilirsiniz. Karşılaşabileceğiniz sorunlar için ise [patlıcan hastalıkları](/patlican-hastaliklari) yazımız yol gösterecektir.
 
@@ -847,7 +845,7 @@ etiketler: yabancı ot, tarla, ekim nöbeti, çapa, organik tarım
 gorsel: p12-yabanci-ot
 gorsel_alt: Toprak üzerinde yeşeren ince yapraklı yabancı otlar
 urunler: sgs-capa-sivri-sapli, raco-yabani-ot-sokme-aleti, raco-iki-disli-bahce-el-capasi
-kisaca: Yabancı ot, ürünle su, ışık, besin ve alan için yarışarak verimi düşürür. Kalıcı mücadelenin temeli önlemedir: temiz tohum, ekim nöbeti, doğru ekim zamanı ve sıklığıyla ürünün toprağı erken kapatması. Ürünün ilk haftalarında yapılan çapa en verimli müdahaledir. İlaçlı mücadele için müşteri hizmetlerimize danışılmalıdır.
+kisaca: Yabancı ot, ürünle su, ışık, besin ve alan için yarışarak verimi düşürür. Kalıcı mücadelenin temeli önlemedir: temiz tohum, ekim nöbeti, doğru ekim zamanı ve sıklığıyla ürünün toprağı erken kapatması. Ürünün ilk haftalarında yapılan çapa en verimli müdahaledir. İlaçlı mücadele için il ya da ilçe tarım müdürlüğüne danışılmalıdır.
 @govde
 Tarlada yabancı ot, her çiftçinin ve büyük bahçe sahibinin yıllarca uğraştığı bir konudur. Bir yıl temizlenen tarla, ertesi yıl yeniden yeşil bir halıyla kaplanabilir. Bunun nedeni, toprağın içinde yıllarca canlı kalabilen binlerce yabancı ot tohumudur. Bu yazıda yabancı otların neden bu kadar dirençli olduğunu ve onları kalıcı olarak azaltmanın, kimyasala başvurmadan önce düşünülmesi gereken yollarını anlatıyoruz.
 
@@ -921,4 +919,4 @@ S: Sahte tohum yatağı nedir?
 C: Toprak ekime hazırlandıktan sonra birkaç hafta beklenir, bu sürede çimlenen otlar yüzeysel işlemeyle temizlenir ve ardından ekim yapılır. Böylece ilk ot dalgası ürün ekilmeden önce yok edilir.
 
 S: Yabancı ot ilacı kullanmalı mıyım?
-C: İlaç seçimi ürüne, ot türüne ve döneme göre değişir. İlaçlı mücadele düşünüyorsanız müşteri hizmetlerimize danışın.
+C: İlaç seçimi ürüne, ot türüne ve döneme göre değişir. İlaçlı mücadele düşünüyorsanız il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.

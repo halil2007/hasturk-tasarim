@@ -198,7 +198,7 @@ ozet: İri, kokulu ve katmerli çiçekleriyle şakayık, doğru yere doğru deri
 etiketler: şakayık yetiştirme, şakayık, paeonia, çok yıllık çiçekler, bahar çiçekleri
 gorsel: p10-sakayik
 gorsel_alt: Bahçede açmış iri ve katmerli pembe şakayık çiçekleri
-urunler: organik-toprak, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: organik-toprak, hasturk-kati-solucan-gubresi
 kisaca: Şakayık güneşli, süzek ve verimli toprağı sever. Otsu şakayık kökleri sonbaharda ya da kış başında, göz denen pembe tomurcuklar toprak yüzeyinin en fazla 3-5 cm altında kalacak şekilde dikilir; derin dikim çiçek açmamanın bir numaralı nedenidir. Bir kez yerleşen şakayık yer değiştirilmekten hoşlanmaz ve yıllarca az bakımla çiçek verir.
 @govde
 Şakayık yetiştirme, sabırlı bahçıvanı cömertçe ödüllendiren bir uğraştır. İlk yıl biraz bekletir, ama yerleştikten sonra her mayıs ayında iri, ipeksi, çoğu zaman güzel kokulu çiçeklerle bahçenin en gösterişli köşesini oluşturur. Üstelik şakayık son derece uzun ömürlüdür; doğru yere dikilmiş bir bitki elli yıl, hatta daha uzun süre aynı yerde çiçek açabilir. Anadolu'nun dağlık bölgelerinde doğal olarak yetişen yabani şakayık türleri de bu bitkinin iklimimize ne kadar uyumlu olduğunu gösterir. Bu yazıda şakayığı nereye, ne zaman ve nasıl dikeceğinizi, yıl boyu bakımını ve çiçek açmamasının nedenlerini anlatıyoruz.
@@ -303,7 +303,7 @@ ozet: Serin iklimi seven, gölgeye toleranslı ve bakımı kolay frenk üzümü,
 etiketler: frenk üzümü yetiştirme, kuşüzümü, siyah frenk üzümü, meyve çalıları, kış dikimi
 gorsel: p10-frenk-uzumu
 gorsel_alt: Yeşil yapraklar arasında sarkan parlak kırmızı frenk üzümü salkımları
-urunler: hasturk-kati-solucan-gubresi, organik-toprak, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: Frenk üzümü serin iklimi seven, kışa dayanıklı bir meyve çalısıdır. Kışın, toprak donmadığı günlerde fidan olarak dikilir. Nemli ama süzek, organik maddece zengin toprak ve yarı gölgeli bir yer idealdir. Kırmızı çeşitler iki-üç yaşlı, siyah çeşitler bir yaşlı dallarda daha çok meyve verir; budama buna göre yapılır.
 @govde
 Frenk üzümü yetiştirme, özellikle serin ve yağışlı bölgelerde yaşayan bahçe sahipleri için hem kolay hem de verimli bir seçenektir. Kuşüzümü olarak da bilinen bu küçük meyve çalısı, Avrupa'nın kuzeyinde yüzyıllardır bahçelerin vazgeçilmezidir. Parlak kırmızı, inci gibi beyaz ya da koyu mor-siyah salkımları hem göze hoş görünür hem de reçel, şurup, jöle ve tatlılarda eşsiz bir ekşi-tatlı lezzet sunar. Siyah frenk üzümü, C vitamini bakımından en zengin meyvelerden biridir. Bu yazıda frenk üzümünü nasıl dikeceğinizi, bakımını ve en önemli konu olan budamasını anlatıyoruz.
@@ -389,7 +389,7 @@ ozet: Yere basan kalın, yumru kökleri ve küçük parlak yapraklarıyla ficus 
 etiketler: ficus ginseng bakımı, ficus microcarpa, bonsai, salon bitkisi bakımı, yaprak dökümü
 gorsel: p10-ficus-ginseng
 gorsel_alt: Geniş bir bonsai saksısında kalın gövdeli, sık yapraklı ficus microcarpa
-urunler: hg-bonsai-saksi-topragi, hasturk-sivi-solucan-gubresi, budama-makasi
+urunler: hg-bonsai-saksi-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Ficus ginseng bol ama süzülmüş ışık, 16-24 °C sıcaklık ve sabit bir yer ister. Toprağın üst 2-3 santimetresi kuruduğunda sulanmalı, saksıda su bırakılmamalıdır. Yer değişikliği, soğuk hava akımı ve aşırı sulama yaprak dökümünün başlıca nedenleridir. Hafif ve süzek bir toprak, büyüme döneminde hafif besleme ve düzenli uç alma bitkiyi sağlıklı ve sık tutar.
 @govde
 Ficus ginseng bakımı, bonsai dünyasına adım atmak isteyenler için en iyi başlangıç noktalarından biridir. Bu bitki aslında Ficus microcarpa türünün, kökleri kalın ve yumru şeklinde gelişecek biçimde yetiştirilmiş bir formudur. Saksının üstünde yükselen bu iri kökler ginseng köklerine benzediği için bu adı almıştır. Üzerinden çıkan ince dallar ve küçük, parlak, koyu yeşil yapraklar ise ona minyatür bir ağaç görünümü verir. İyi haber şu ki ficus ginseng, klasik bonsailere göre çok daha affedicidir; ev koşullarına kolay uyum sağlar. Yine de ficus ailesinin tipik bir huyunu taşır: değişiklikten hoşlanmaz ve stres yaşadığında yapraklarını döker. Bu yazıda bitkinizi sağlıklı ve gür tutmak için gereken bakımı anlatıyoruz.
@@ -481,7 +481,7 @@ ozet: Bahar geldiğinde pergolelerden ve duvarlardan sarkan uzun, mor, kokulu sa
 etiketler: morsalkım yetiştirme, wisteria, sarmaşık bitkiler, pergole bitkileri, budama
 gorsel: p10-morsalkim
 gorsel_alt: Dallardan sarkan uzun mor morsalkım çiçek salkımları
-urunler: budama-makasi, organik-toprak, hasturk-kati-solucan-gubresi
+urunler: organik-toprak, hasturk-kati-solucan-gubresi
 kisaca: Morsalkım güneşli bir yer, sağlam bir destek ve süzek, orta verimli bir toprak ister. Kış dinlenmesinde dikilebilir. Çiçeklenmenin anahtarı budamadır: yazın uzun sürgünler beş altı yaprağa, kışın da iki üç göze kadar kısaltılır. Fazla azot ve gölge, morsalkımın yaprak verip çiçek açmamasının en yaygın nedenleridir.
 @govde
 Morsalkım yetiştirme, bahçesinde bir pergole, kameriye ya da güneşli bir duvar bulunan herkesin hayalidir. Nisan ve mayıs aylarında yapraklar daha tam açılmadan dallardan sarkan, otuz santimetreyi bulabilen mor, lila ya da beyaz salkımlar hem göz hem burun için bir şölendir. Çin ve Japonya kökenli olan bu güçlü, odunsu sarmaşık (Wisteria) doğru bakıldığında yüz yıldan uzun yaşayabilir. Ancak morsalkım aynı zamanda çok güçlü büyüyen, desteğini sıkıca saran ve budanmazsa yalnızca yaprak üreten bir bitkidir. Bu yazıda morsalkımı nasıl dikeceğinizi, neye sardıracağınızı ve her yıl çiçek açtırmanın sırrı olan budamayı anlatıyoruz.
@@ -734,7 +734,7 @@ ozet: Kuraklığa, sıcağa ve soğuğa dayanıklı, toprak seçmeyen ve hastal�
 etiketler: hünnap yetiştirme, hünnap ağacı, çiğde, kuraklığa dayanıklı meyve, meyve fidanı dikimi
 gorsel: p10-hunnap
 gorsel_alt: Olgunlaşmış parlak kırmızı-kahverengi hünnap meyveleri
-urunler: hasturk-kati-solucan-gubresi, organik-toprak, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: Hünnap, sıcak yazları seven ama kışın -20 °C'ye kadar soğuğa dayanabilen, kuraklığa çok dayanıklı bir meyve ağacıdır. Güneşli bir yer ve süzek bir toprak yeterlidir. Kış dinlenmesinde fidan olarak dikilir, ilk yıllarda düzenli sulanır, sonra az bakımla yetinir. Meyveler eylül-ekim aylarında kızarmaya başladığında toplanır; taze ya da kurutularak tüketilir.
 @govde
 Hünnap yetiştirme, az suyla, az bakımla ve neredeyse hiç ilaç kullanmadan meyve almak isteyen bahçe sahipleri için mükemmel bir seçenektir. Anadolu'da bazı yörelerde çiğde ya da çiçe olarak da bilinen hünnap (Ziziphus jujuba), binlerce yıldır Asya'da ve Akdeniz çevresinde yetiştirilen, ama son yıllarda neredeyse unutulmuş bir meyvedir. Kurakçıl iklimlere uyumu sayesinde, iklim değişikliğiyle birlikte yeniden ilgi görmeye başladı. Elma ile hurma arasında bir tada sahip olan meyveleri taze yenildiğinde gevrek ve tatlı, kurutulduğunda ise yumuşak ve bal gibidir. Bu yazıda hünnap ağacını nasıl dikeceğinizi, bakımını ve hasadını anlatıyoruz.
@@ -814,7 +814,7 @@ ozet: Mayıs akşamlarında bütün sokağı saran leylak kokusu, birçoğumuz i
 etiketler: leylak bakımı, leylak, syringa, çiçekli çalılar, budama
 gorsel: p10-leylak
 gorsel_alt: Bahçede yeşil yapraklar arasında açmış mor leylak salkımları
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, organik-toprak
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: Leylak güneşli bir yer, süzek ve hafif kireçli ile nötr arası bir toprak ister. Kış dinlenmesinde dikilir, yerleştikten sonra az sulamayla yetinir. En önemli kural budama zamanıdır: leylak çiçek tomurcuklarını yazdan oluşturduğu için budama, çiçekler solduktan hemen sonra yapılmalıdır. Kışın yapılan budama ertesi baharın çiçeklerini yok eder.
 @govde
 Leylak bakımı, bahçesinde bu kokulu çalıyı yetiştiren ya da yetiştirmek isteyen herkesin bilmesi gereken birkaç basit ama önemli kurala dayanır. Leylak (Syringa vulgaris), Balkanlar kökenli, soğuğa son derece dayanıklı, onlarca yıl yaşayabilen bir çalıdır. Mayıs ayında açan mor, lila, beyaz ya da pembe çiçek salkımları hem bahçeyi süsler hem de etrafı nefis bir kokuyla doldurur. Kesme çiçek olarak vazoda da çok sevilir. Leylak bakımı zor değildir; ancak budama zamanında yapılan bir hata, bir yıllık çiçeği kaybetmeye yeter. Bu yazıda leylağı nereye dikeceğinizi, nasıl besleyeceğinizi ve en önemlisi ne zaman budayacağınızı anlatıyoruz.

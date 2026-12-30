@@ -105,7 +105,7 @@ ozet: Bir teras, doğru planlandığında şehrin ortasında küçük bir bahçe
 etiketler: teras bahçesi, çatı bahçesi, balkon bahçesi, büyük saksı, şehir bahçeciliği
 gorsel: p7-teras
 gorsel_alt: Saksı bitkileri, masa ve sandalyelerle düzenlenmiş bir teras bahçesi
-urunler: cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, tarim-perliti, chrysamed-envira-subon-akilli-su-boncuklari-400-gr
+urunler: serinova-yali-saksi-tabakli, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, tarim-perliti, chrysamed-envira-subon-akilli-su-boncuklari-400-gr
 kisaca: Teras bahçesi kurmadan önce terasın taşıma kapasitesi, su yalıtımı ve drenajı kontrol edilmelidir. Hafif saksılar ve perlitle hafifletilmiş toprak karışımları yükü azaltır. Rüzgâr ve güçlü güneş nedeniyle dayanıklı bitkiler seçilmeli, saksılar hızlı kuruduğu için düzenli bir sulama sistemi kurulmalıdır. Kışın saksılar dona karşı korunmalıdır.
 @govde
 Şehirde yaşayanlar için bir teras, evin en değerli alanlarından biridir. Çatı katındaki geniş bir teras ya da apartmanların üst katlarındaki büyük balkonlar, doğru planlandığında sebzelerin, aromatik bitkilerin ve çiçeklerin bir arada yetiştiği küçük bir bahçeye dönüşebilir. Ancak teras bahçesi, yerdeki bir bahçeden farklı kurallara sahiptir: ağırlık, rüzgâr, yoğun güneş ve hızlı kuruyan saksılar, planlamada mutlaka hesaba katılması gereken konulardır. Bu yazıda bir teras bahçesini güvenle ve keyifle nasıl kurabileceğinizi adım adım anlatıyoruz.
@@ -130,7 +130,7 @@ Yüksek katlardaki teraslar, yerdeki bahçelere göre çok daha fazla rüzgâr v
 
 Teras bahçesinde saksı seçimi, hem ağırlık hem de dayanıklılık açısından önemlidir. Pişmiş toprak saksılar doğal ve nefes alan bir yapıya sahiptir ama ağırdır ve donda çatlayabilir. Plastik ve fiber saksılar ise hafif, dona dayanıklı ve uzun ömürlüdür. Büyük bitkiler için geniş hacimli, tabaklı saksılar toprağın daha yavaş kurumasını sağlar.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre]
+[ürün:serinova-yali-saksi-tabakli]
 
 Toprak karışımı da teraslarda özel bir önem taşır. Bahçe toprağı ağırdır ve saksıda kısa sürede sıkışır. Bunun yerine kaliteli bir saksı toprağını perlitle hafifletmek, hem ağırlığı azaltır hem de köklerin havalanmasını sağlar.
 
@@ -284,7 +284,7 @@ ozet: Hurma palmiyeleri, Akdeniz bahçelerinin simgesi olduğu kadar saksıda ye
 etiketler: hurma palmiyesi bakımı, cüce hurma, kanarya hurması, palmiye bakımı, saksıda palmiye
 gorsel: p7-hurma
 gorsel_alt: Cüce hurma palmiyesinin tüy gibi yayılan yaprakları
-urunler: areka-palmiyesi-topragi, tarim-perliti, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre
+urunler: areka-palmiyesi-topragi, tarim-perliti, serinova-yali-saksi-tabakli
 kisaca: Hurma palmiyesi bakımı, bol ışık, iyi süzülen bir toprak ve kuruyunca derin sulama üzerine kuruludur. Kanarya hurması ve meyve hurması bahçede hafif donlara dayanır; cüce hurma ise saksıda ve iç mekânda yetiştirilir. Kuru yapraklar gövdeye yakın değil, biraz mesafe bırakılarak kesilmeli, genç bitkiler sert ayazlardan korunmalıdır.
 @govde
 Antalya'nın caddelerinden İzmir'in kordon boylarına kadar hurma palmiyeleri, sıcak iklimlerin ve tatil havasının simgesidir. Ancak bu bitkiler yalnızca kıyı şehirlerinin bahçelerinde değil, evlerin aydınlık köşelerinde de saksıda yetiştirilebilir. Doğru tür seçildiğinde ve temel ihtiyaçlar karşılandığında, hurma palmiyeleri yıllarca, hatta onlarca yıl yaşayabilir. Bu yazıda hurma palmiyesi bakımı ile ilgili bilmeniz gerekenleri, bahçede ve saksıda yetiştirme farklarını ve kış koruma yöntemlerini anlatıyoruz.
@@ -295,7 +295,7 @@ Hurma palmiyeleri, ortak bir cinse ait birkaç farklı türü kapsar. Bakım iht
 
 - **Kanarya hurması:** Kalın gövdesi ve geniş, kemer gibi açılan koyu yeşil yapraklarıyla en gösterişli türdür. Kıyı şehirlerimizin park ve caddelerinde sıkça görülür. Hafif donlara dayanır.
 - **Meyve hurması:** Yenilen hurmayı veren türdür. İnce ve uzun gövdeli, gri-yeşil yapraklıdır. Bol meyve vermesi için çok sıcak ve kurak yazlara ihtiyaç duyar.
-- **Cüce hurma:** Boyu birkaç metreyi geçmeyen, ince ve tüy gibi yumuşak yapraklı zarif bir türdür. Saksıda ve iç mekânda yetiştirmeye en uygun hurma palmiyesidir. Kapaktaki fotoğrafta yaprakları görülen tür budur.
+- **Cüce hurma:** Boyu birkaç metreyi geçmeyen, ince ve tüy gibi yumuşak yapraklı zarif bir türdür. Saksıda ve iç mekânda yetiştirmeye en uygun hurma palmiyesidir.
 
 Benzer bakım isteyen diğer palmiyeler için [areka palmiyesi bakımı](/areka-palmiyesi-bakimi) ve [kentia palmiyesi](/kentia-palmiyesi) yazılarımıza göz atabilirsiniz.
 
@@ -347,6 +347,7 @@ Bahçedeki genç palmiyeleri sert soğuklarda korumak için yaprakları gevşek�
 - **Yaprak uçlarının kahverengileşmesi:** İç mekânda kuru hava ya da düzensiz sulamaya işaret eder.
 - **Yaprakların sararması:** Alt yapraklarda doğal yaşlanma olabilir; yaygın sararma ise aşırı sulama ya da besin eksikliğini gösterir.
 - **Yapraklarda beyaz pamuksu kümeler:** Unlu bit gibi zararlılara işaret eder. Bu zararlılarla mücadele için [salon bitkilerinde zararlılar](/salon-bitkilerinde-zararlilar) yazımız yol gösterebilir.
+- **Tepe yapraklarının çökmesi, gövdede delikler ve lifli talaş:** Kıyı illerimizde palmiyelere zarar veren kırmızı palmiye böceğinin belirtisi olabilir. Bu durumda il ya da ilçe tarım müdürlüğüne haber verin.
 - **Tepe sürgününün çürümesi:** Palmiyenin büyüme noktası çürürse bitki kurtarılamaz. Tepe sürgününe su doldurmamaya ve sulama sırasında suyu toprağa vermeye özen gösterin.
 
 Doğru hurma palmiyesi bakımı ile bu zarif bitkiler, bahçenize ya da evinize yıllarca Akdeniz'in sıcak havasını taşır. Bol ışık, derin ama seyrek sulama ve sabırla, palmiyeniz her yıl birkaç yeni yaprakla büyümeye devam edecektir.
@@ -672,7 +673,7 @@ ozet: Zeytin ağacının bir yıl dallarını büküp ertesi yıl neredeyse hiç
 etiketler: zeytinde periyodisite, var yılı yok yılı, zeytin gübreleme, zeytin budama, zeytin verimi
 gorsel: p7-zeytin-gubre
 gorsel_alt: Yamaçta yaşlı ve kalın gövdeli zeytin ağaçlarının bulunduğu bir zeytinlik
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-extract-sivi-guano-gubresi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Zeytinde periyodisite, ağacın bir yıl bol, ertesi yıl az ürün vermesidir. Bol ürünlü yılda meyveler besinleri tüketir ve ertesi yılın çiçek tomurcuklarının oluşumu baskılanır. Dengeli besleme, her yıl düzenli yapılan hafif budama, kritik dönemlerde sulama ve gecikmeden yapılan hasat bu dalgalanmayı azaltır.
 @govde
 Ege ve Akdeniz'in zeytinliklerinde dilden dile dolaşan bir söz vardır: "Zeytin bir yıl verir, bir yıl dinlenir." Bir yıl dalları yere eğilecek kadar bol ürün veren ağaçların ertesi yıl neredeyse boş kalması, zeytin üreticilerinin yüzyıllardır bildiği bir durumdur. Zeytinde periyodisite ya da halk arasındaki adıyla var yılı yok yılı, hem çiftçinin gelirini hem de bahçesinde birkaç zeytin ağacı olanların sofrasını doğrudan etkiler. Bu dalgalanma tamamen ortadan kaldırılamasa da doğru bakımla belirgin şekilde azaltılabilir. Bu yazıda periyodisitenin nedenlerini ve bu döngüyü yumuşatmanın yollarını anlatıyoruz.
@@ -758,7 +759,7 @@ ozet: Bahçenin en sessiz aylarında çıplak yeşil dallarında sarı çiçekle
 etiketler: kış yasemini, kışın çiçek açan bitkiler, sarmaşık, bahçe çalıları, jasminum nudiflorum
 gorsel: p7-kis-yasemini
 gorsel_alt: Kış yasemininin yeşil dalları üzerinde açmış sarı çiçekler
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, genel-saksi-topragi-ozel-karisim
+urunler: hasturk-kati-solucan-gubresi, genel-saksi-topragi-ozel-karisim
 kisaca: Kış yasemini, aralık ile mart arasında yapraksız yeşil dalları üzerinde sarı çiçekler açan, soğuğa dayanıklı ve az bakım isteyen bir çalı ya da yarı sarmaşıktır. Güneş veya yarı gölgede, süzek toprakta yetişir. Kokusu yoktur. Budama, çiçeklenme biter bitmez ilkbaharda yapılmalıdır; dallar toprağa değdiği yerden kolayca köklenir.
 @govde
 Kasımın sonunda bahçeler sessizleşir ve kış yasemini sahneye çıkmaya hazırlanır. Yapraklar dökülür, çiçekler çoktan solmuştur ve kış uzun bir bekleyiş gibi görünür. İşte tam bu günlerde, bir duvarın üzerinden sarkan ya da bir çitin kenarında yayılan yeşil dallarda küçük sarı yıldızlar belirmeye başlar. Bu bitki, en soğuk aylarda çiçek açan, neredeyse hiç bakım istemeyen ve bahçeye kış ortasında bir güneş parçası taşıyan bir bitkidir. Bu yazıda onu nasıl tanıyacağınızı, nereye dikeceğinizi, nasıl budayıp çoğaltacağınızı anlatıyoruz.

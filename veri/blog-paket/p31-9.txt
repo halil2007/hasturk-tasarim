@@ -9,7 +9,7 @@ seo_baslik: Nisan Ayı Hasat Takvimi: Sebze ve Yeşillik Listesi
 seo_aciklama: Nisan ayı hasat takvimi: bölgeye göre nisanda hangi sebze ve yeşillikler toplanır? Yeşil soğan, turp, ıspanak, roka, enginar ve bakla için hasat işaretleri.
 ozet: Nisan ayı hasat takvimi, kışın ekilen sebzelerin toplandığı ve ilkbahar yeşilliklerinin ilk ürünü verdiği dönemi gösterir. Bölgeye göre nisanda toplanan sebzeleri, hasat işaretlerini ve toplama ipuçlarını anlattık.
 etiketler: nisan hasadı, hasat takvimi, ilkbahar sebzeleri, yeşillik hasadı, turp hasadı, ıspanak hasadı, enginar
-gorsel: bekliyor
+gorsel: p31-nisan-ayi-hasat-takvimi
 gorsel_alt: Nisan sabahı bahçeden toplanmış yeşil soğan, turp ve ıspanak sepeti
 urunler: hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi, altinvadi-toros-kirmizisi-turp-tohumu
 kisaca: Nisan ayı hasat takvimi yeşillik ve kök sebzeye dayanır: Kıyılarda ıspanak, marul, roka, tere, turp, yeşil soğan, maydanoz, dereotu, pazı, bakla ve enginar nisanda toplanır; iç bölgelerde nisan hasadı kışlık soğan ve sarımsak yeşili, soğuğa dayanıklı yeşilliklerle sınırlıdır.

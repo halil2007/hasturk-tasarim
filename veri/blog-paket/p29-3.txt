@@ -9,7 +9,7 @@ seo_baslik: Çengelköy Salatalığı Yetiştirme: Ekim, Bakım, Hasat
 seo_aciklama: Çengelköy salatalığı nasıl yetiştirilir? Tohum ekimi, sıcaklık, destek, sulama, acılaşmayı önleme ve genç meyveyi toplama zamanı; bahçe ve balkon rehberi.
 ozet: Çengelköy salatalığı, ince kabuklu, kısa ve kıtır yerli hıyar tipidir. Tohumun ne zaman ve nasıl ekileceğini, ısı ve sulama isteğini, desteğe alma işini, acılaşmayı önleme yollarını ve meyveyi hangi boyda toplayacağınızı anlattık.
 etiketler: çengelköy hıyarı, yerli salatalık, salatalık yetiştirme, hıyar tohumu, ince kabuklu salatalık, bahçe sebzesi
-gorsel: bekliyor
+gorsel: p29-cengelkoy-salataligi
 gorsel_alt: Kısa boylu, ince kabuklu salatalıklar sarmaşıkta asılı, yanında sarı çiçekler
 urunler: arzuman-cengelkoy-hiyar-tohumu-10-gr, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Çengelköy salatalığı, ince kabuklu, kısa ve kıtır meyvesiyle bilinen yerli bir hıyar tipidir. Ilık iklimi sever, soğuğa ve aşırı sıcağa dayanmaz. Tohum son dondan sonra yaklaşık 2 cm derine, tavlı toprağa ya da viyole ekilir. Düzenli sulama ve genç meyveyi erken toplamak, acılaşmayı ve iri tohumlu meyveyi önler.
@@ -104,7 +104,7 @@ seo_baslik: Serada Domates Yetiştirme: Dikimden Hasada Rehber
 seo_aciklama: Serada domates yetiştirme nasıl yapılır? Sera sıcaklığı, dikim sıklığı, destek ve koltuk alma, tozlaşma, havalandırma ve hasada kadar adım adım rehber.
 ozet: Serada domates yetiştirme, açık alandan daha erken ve uzun bir hasat sağlar ama sıcaklık, nem ve tozlaşmayı yönetmeyi ister. Dikim zamanını, sıklığı, desteği, koltuk almayı, sera havalandırmasını ve hasat dönemini adım adım anlattık.
 etiketler: sera domatesi, serada domates, domates dikimi, koltuk alma, tozlaşma, sera havalandırma
-gorsel: bekliyor
+gorsel: p29-serada-domates
 gorsel_alt: Sera içinde ipe sarılmış, meyve salkımları dolu domates sıraları
 urunler: altinvadi-pembe-domates-tohumu-5-gr, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Serada domates yetiştirme, fideyi toprak ve hava ısındıktan sonra sıraya dikmekle başlar. Gündüz 17-26, gece 14-18 derece idealdir; metrekareye 2,5-3 bitki düşecek biçimde dikilir. Bitki ipe sarılır, koltuk sürgünleri alınır, tozlaşma için havalandırma ve hafif sarsma yapılır. Hasat, dikimden yaklaşık iki üç ay sonra başlar.
@@ -198,7 +198,7 @@ seo_baslik: Soğan Arpacık Dikimi: Zamanı, Derinliği, Aralığı
 seo_aciklama: Soğan arpacık dikimi ilkbaharda nasıl yapılır? Arpacık boyu, dikim derinliği, sıra aralığı, bakım ve baş soğan hasadı için şubat-nisan dikim rehberi.
 ozet: Soğan arpacık dikimi, tohumdan bir önceki yıl yetiştirilmiş küçük soğanların ilkbaharda dikilmesidir. Arpacığın ne olduğunu, boyuna göre seçimini, derinlik ve aralık ölçüsünü, bakımı ve baş soğan hasadını anlattık.
 etiketler: arpacık soğan, soğan dikimi, bahar ekimi, baş soğan, soğan yetiştirme, şubat dikimi
-gorsel: bekliyor
+gorsel: p29-sogan-arpacik
 gorsel_alt: Toprağa sıra hâlinde dikilmiş, uçları toprak yüzeyinde görünen küçük arpacık soğanlar
 urunler: hg-bol-verimli-sebze-topragi, raco-bahce-el-kuregi, hasturk-kati-solucan-gubresi
 kisaca: Soğan arpacık dikimi şubat sonundan nisana kadar, toprak işlenebildiğinde yapılır. Dikimde 1,5-2 cm çapında sağlam arpacıklar seçilir; sıra arası yaklaşık 25, sıra üstü 5-10 cm bırakılır. Arpacığın ucu toprak yüzeyinde görünecek kadar sığ dikilir. Baş soğan hasadı yaz sonunda, yaprakları yattığında yapılır.
@@ -292,7 +292,7 @@ seo_baslik: Hidroponik Kule mi Topraklı Kule mi? Seçim Rehberi
 seo_aciklama: Hidroponik kule ile topraklı bahçe kulesi arasındaki fark: pompa ve elektrik, besin çözeltisi, bakım yükü, uygun bitkiler ve balkon için doğru seçim.
 ozet: Hidroponik kule pompa, zamanlayıcı ve besin çözeltisiyle çalışır; topraklı kule ise toprağa ve tek noktadan sulamaya dayanır. İki sistemin kurulum, bakım, elektrik ihtiyacı, uygun bitkiler ve hata payı farkını, kime hangisinin uyduğunu anlattık.
 etiketler: hidroponik kule, topraklı kule, dikey bahçe, balkon bahçesi, topraksız tarım, bahçe kulesi seçimi
-gorsel: bekliyor
+gorsel: p29-hidroponik-kule
 gorsel_alt: Balkonda yan yana iki dikey kule, birinde yeşil yapraklı bitkiler ve içinde boru hatları
 urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, yonca-sabit-bahce-kulesi-6-kat-24-gozlu, hg-bol-verimli-sebze-topragi
 kisaca: Hidroponik kule, besin çözeltisini pompayla köklere ileten, topraksız ve elektrik isteyen bir dikey sistemdir; topraklı kule ise toprak ve tek noktadan elle sulamayla çalışır. Hidroponik kule hızlı ve su tasarruflu ama bilgi, ölçüm ve elektrik gerektirir. Topraklı kule yeni başlayanlar için daha affedicidir. Seçim, bakım için ayıracağınız zamana bağlıdır.
@@ -382,7 +382,7 @@ ozet: Şarjlı ilaçlama pompası kaç saat çalışır sorusunun cevabı akü k
 etiketler: şarjlı ilaçlama pompası, akülü pompa, akü süresi, şarj süresi, depo sayısı, sırt pompası
 gorsel: bekliyor
 gorsel_alt: Şarj kablosu bağlı, yanında dijital akü göstergesi olan akülü sırt ilaçlama pompası
-urunler: litolan-16-lt-akulu-ilaclama-pompasi, ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi, uzman-lityum-akulu-ilaclama-pompasi-5-lt
+urunler: guno-16-lt-akulu-sirt-ilaclama-pompasi, litolan-16-lt-akulu-ilaclama-pompasi, ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi, gunomac-16-lt-pompa-bataryasi-12v-8ah
 kisaca: Şarjlı ilaçlama pompasının çalışma süresi modele göre değişir. Ürün bilgilerinde küçük 2 litrelik bir modelde yaklaşık 2 saat, 8-16 litrelik 2000 mAh modellerde tek şarjla 4 saate kadar, 12V 8A sırt modellerinde ise 20-30 depo ilaçlama belirtilir. Gerçek süre basınca, memeye ve akünün yaşına bağlıdır.
 @govde
 Akülü pompa almayı düşünen herkesin ilk sorusu aynıdır: Şarj bana yetecek mi? Cevap tek bir saat değerinden çok, birkaç değişkenin bileşkesidir. Şarjlı ilaçlama pompası kaç saat çalışır sorusunu yanıtlamak için üretici bilgilerini, depo sayısı ölçüsünü ve süreyi etkileyen etkenleri bir araya getirdik. Aşağıda örnek değerler, bir hesap yöntemi ve akü ömrünü uzatma yolları var.
@@ -432,7 +432,7 @@ Depo sayısını yazın | Akü göstergesi bitene kadar kaç depo boşalttığı
 Hesaplayın | Depo sayısı çarpı depo litresi, o akünün gerçek kapasitesidir.
 :::
 
-[ürün:litolan-16-lt-akulu-ilaclama-pompasi,ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi]
+[ürün:litolan-16-lt-akulu-ilaclama-pompasi,ilposan-16-lt-akulu-sarjli-sirt-pulverizatoru-ilaclama-pompasi,guno-16-lt-akulu-sirt-ilaclama-pompasi]
 
 ## Örnek bir gün hesabı
 
@@ -449,6 +449,10 @@ Akünün kışlatılması, şarj alışkanlıkları ve batarya bakımının ayr�
 ## Akülü mü, manuel mi? Süre bir ölçüt
 
 Çalışma süresi, akülü pompayı manuele göre değerlendirirken tek ölçüt değildir. Küçük bir bahçede birkaç depoyla iş biten kullanıcı için manuel pompa yeterlidir ve şarj gerektirmez. Geniş alanda ya da sık ilaçlamada akülü pompa yorgunluğu azaltır. Yedek akü olup olmadığına, aküyü sahada şarj edebilmenize ve bir dolumun işi bitirmeye yetip yetmediğine bakın. Büyük arazide bir günde iki şarj gerekiyorsa, yedek aküyle çalışmak mantıklıdır. Ürün seçerken bu soruyu da sorun: Şarjlı ilaçlama pompası kaç saat çalışır yetmiyorsa, yedek akü satılıyor mu?
+
+Yedek ya da yenileme aküsü alırken uyumluluk her şeydir. Gunomac 16 Lt Pompa Bataryası ürün açıklamasına göre GUNO MAC 16 litre akülü sırt pompası için belirtilen, 12 V 8 Ah, bakım gerektirmeyen kapalı tip kurşun asit (SLA) bir bataryadır. Başka bir pompa için almadan önce eski bataryanın etiketindeki gerilimi, kapasiteyi ve bağlantı tipini karşılaştırın.
+
+[ürün:gunomac-16-lt-pompa-bataryasi-12v-8ah]
 @sss
 S: Şarjlı ilaçlama pompası kaç saat çalışır?
 C: Modele göre değişir. Ürün bilgilerinde küçük 2 litrelik modelde yaklaşık 2 saat, 8-16 litre 2000 mAh modellerde tek şarjla 4 saate kadar, 12V 8A sırt modellerde 20-30 depo ilaçlama belirtilir. Gerçek süre kullanım biçimine bağlıdır.

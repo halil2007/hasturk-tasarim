@@ -236,7 +236,7 @@ seo_baslik: Turşu Yapımı: Yumuşama, Köpürme ve Tuz Oranı
 seo_aciklama: Turşu yapımında yumuşama, köpürme ve bulanıklığın nedenlerini öğrenin; tuz oranını gram olarak hesaplayın ve hangi kavanozun atılacağını görün.
 ozet: Kavanozdaki turşu yumuşadıysa, köpürdüyse ya da suyu bulandıysa ne olduğunu, hangisinin normal hangisinin tehlike işareti olduğunu ve tuz oranını gram olarak nasıl hesaplayacağınızı anlattık. Tarif vermiyoruz; sorunu okumayı öğretiyoruz.
 etiketler: turşu yapımı, turşu yumuşaması, turşu köpürmesi, salamura, tuz oranı, fermantasyon
-gorsel: bekliyor
+gorsel: tursu-yapimi-neden-yumusar
 gorsel_alt: Salamurası bulanık, içinde gevrek hıyar ve sarımsak dilimleri olan cam kavanoz
 urunler: beyaz-lahana-fidesi-6-adet
 kisaca: Turşu yapımında yumuşama genellikle zayıf salamura, yüksek ısı ya da sebzenin sıvı yüzeyine çıkmasıyla; köpürme ve bulanıklık ise çoğu zaman normal fermantasyonla ilgilidir. Kaygan, kötü kokulu ya da yumuşamış turşu yenmez. Tuz oranı, test edilmiş bir tarifteki ağırlıkla uygulanmalı, gözle ayarlanmamalıdır.
@@ -279,7 +279,7 @@ Yüzeydeki tabaka için kaynaklar şöyle der: yabani maya, küf ve bakteriler a
 
 ## Tuz oranını doğru tutmak: yüzde nasıl hesaplanır?
 
-Tarifler tuzu çoğu zaman "yüzde" olarak verir: "yüzde 3'lük salamura" gibi. Bu, 100 gram suya 3 gram tuz anlamındadır. Gözle ya da avuçla tuz atmak, tekrarlanabilir sonuç vermez; terazi kullanmak en güvenli yoldur. Aşağıdaki tablo yalnızca matematiği gösterir; hangi yüzdeyi seçeceğinizi tarifiniz belirler.
+Tarifler tuzu çoğu zaman "yüzde" olarak verir: "yüzde 3'lük salamura" gibi. Pratikte bu, 1 litre suya yaklaşık 30 gram tuz demektir (kesin hesapta yüzde, su ve tuzun toplam ağırlığına göre alınır). Gözle ya da avuçla tuz atmak, tekrarlanabilir sonuç vermez; terazi kullanmak en güvenli yoldur. Aşağıdaki tablo yalnızca matematiği gösterir; hangi yüzdeyi seçeceğinizi tarifiniz belirler.
 
 | Hedef oran | 1 litre su için tuz | 2 litre su için tuz |
 |---|---|---|
@@ -349,7 +349,7 @@ seo_baslik: İkinci Ürün Sebzeleri: Boşalan Yere Ne Ekilir?
 seo_aciklama: İkinci ürün sebzeleri hangileri? Marul, bezelye ve erken ürün sonrası boşalan yere ne ekileceğini, ekim tarihini sonbahar donundan geriye hesaplamayı öğrenin.
 ozet: Bezelyeyi, marulu ya da erken soğanı söktünüz ve tarhın yarısı boş kaldı. Boşalan yere hangi sebzenin ekileceğini, tarihi sonbahar donundan geriye doğru nasıl hesaplayacağınızı ve sıcağı nasıl yöneteceğinizi anlattık.
 etiketler: ikinci ürün sebzeleri, ikinci ürün, ardışık ekim, boşalan tarh, sonbahar sebzesi, ekim takvimi
-gorsel: bekliyor
+gorsel: ikinci-urun-sebzeleri-hasat
 gorsel_alt: Hasat sonrası boşalmış sebze yatağında yeni ekilmiş fasulye sıraları ve dizilmiş fideler
 urunler: arzuman-simbo-oturak-fasulye-tohumu-50-gr, arzuman-nantes-havuc-tohumu-10-gr
 kisaca: İkinci ürün sebzeleri, erken ürün hasat edildikten sonra aynı yere ekilen kısa süreli sebzelerdir: sıcak seven fasulye, salatalık ve kabak yazın başında; lahana, havuç, turp ve marul gibi serinliği seven türler yaz sonunda. Ekim tarihi, ilk sonbahar donundan olgunlaşma gününü ve 2-3 haftalık payı geriye sayarak bulunur.
@@ -387,7 +387,7 @@ Aşağıdaki tablo, mayıs ayı sonlarından yaz ortasına kadar tarhı boşalta
 
 | Boşalan ürün | Hasat zamanı | İkinci ürün adayları | Not |
 |---|---|---|---|
-| Marul, ıspanak, roka | Mayıs - haziran | Fasulye, salatalık, kabak, fesleğen fidesi | Sıcak sever; toprağa serin tohum ekmeyin |
+| Marul, ıspanak, roka | Mayıs - haziran | Fasulye, salatalık, kabak, fesleğen fidesi | Sıcak sever türler; serin sever tohumu yaz sıcağında ekmeyin |
 | Turp | Mayıs | Fasulye, pazı, fide dikimi | Turp sonrası turpgil ekmeyin |
 | Bezelye | Haziran | Oturak fasulye, salatalık, kabak | Bezelye azot bırakır; ağır yiyici sonraki ürün olabilir |
 | Taze soğan, sarımsak | Haziran - temmuz | Lahana, brokoli ve karnabahar fidesi (temmuz), havuç (yaz sonu) | Soğansıllar sonrasında lahanagiller uygundur |
@@ -402,7 +402,7 @@ Mayıs sonu ve haziranda toprak ısınmıştır; fasulye gibi sıcak severler i�
 
 [ürün:arzuman-simbo-oturak-fasulye-tohumu-50-gr]
 
-Bu bilgi bir şeyi gösterir: haziran ortasından sonra sıcaklar 30 derecenin üstüne çıkan bölgelerde fasulye ekimini ağustosa bırakıp serin döneme denk getirmek gerekebilir. Ilık kıyı bölgelerinde yazlık fasulye, iç bölgelerde ise haziran başı ekim daha güvenlidir. Fasulyenin ne zaman ve nasıl ekileceği için [mayıs ayında ne ekilir yazısına](/mayis-ayinda-ne-ekilir-sicak-sever-sebze-cicek-balkon) göz atabilirsiniz.
+Bu bilgi bir şeyi gösterir: haziran ortasından sonra sıcaklar 30 derecenin üstüne çıkan bölgelerde fasulye ekimini ağustosa bırakıp serin döneme denk getirmek gerekebilir. Ilık kıyı bölgelerinde yazlık fasulyeyi mayıs sonuna kadar, iç bölgelerde ise haziran başına kadar ekmek daha güvenlidir. Fasulyenin ne zaman ve nasıl ekileceği için [mayıs ayında ne ekilir yazısına](/mayis-ayinda-ne-ekilir-sicak-sever-sebze-cicek-balkon) göz atabilirsiniz.
 
 Salatalık ya da kabak ekecekseniz fide kullanmak, ikinci ürünün süresini kısaltır. Fide zaten birkaç haftalık olduğundan hasat daha erken başlar.
 
@@ -429,7 +429,7 @@ Yaz sonunda ekilecek lahana, brokoli ve karnabahar için ise tohumdan başlamak 
 
 ## Sıcağı yönetmek: yaz sonu ekiminin asıl sorunu
 
-Yazın ortasında ekilen serin sebzenin en büyük düşmanı sıcak toprak ve kuruluktur. Ardışık ekim yayım notları, marul tohumunun toprak yaklaşık 15-16 derecenin üstüne çıktığında kötü çimlendiğini, bu yüzden ekimden sonra yatağın gölge ağıyla örtülmesini ya da fidenin kapalı ortamda yetiştirilip dikilmesini önerir.
+Yazın ortasında ekilen serin sebzenin en büyük düşmanı sıcak toprak ve kuruluktur. Ardışık ekim yayım notları, marul tohumunun toprak yaklaşık 25-27 derecenin üstüne çıktığında kötü çimlendiğini, bu yüzden ekimden sonra yatağın gölge ağıyla örtülmesini ya da fidenin kapalı ortamda yetiştirilip dikilmesini önerir.
 
 Pratik önlemler:
 
@@ -586,9 +586,9 @@ seo_baslik: Lahana Çeşitleri: Beyaz, Kırmızı, Kıvırcık Seçimi
 seo_aciklama: Lahana çeşitleri arasında seçim: beyaz, kırmızı, kıvırcık ve sivri lahananın baş yapısı, boyu, mutfak kullanımı ve küçük bahçeye uygunluğu tek tabloda.
 ozet: Beyaz, kırmızı, kıvırcık (savoy), sivri ve kara lahana arasında nasıl karar vereceğinizi, her çeşidin baş boyunu, mutfaktaki yerini, bahçede kapladığı alanı ve ne zaman dikileceğini karşılaştırmalı anlattık.
 etiketler: lahana çeşitleri, beyaz lahana, kırmızı lahana, kıvırcık lahana, sivri lahana, kara lahana
-gorsel: bekliyor
+gorsel: lahana-cesitleri-beyaz-kirmizi
 gorsel_alt: Yan yana duran beyaz, mor ve kıvırcık yapraklı lahana başları
-urunler: kirmizi-lahana-fidesi-6-adet, jersey-lahana-fidesi-6-adet, kara-lahana-fidesi-6-adet
+urunler: kirmizi-lahana-fidesi-6-adet, jersey-lahana-fidesi-6-adet, arzuman-yaprak-karalahana-tohumu-10-gr
 kisaca: Lahana çeşitleri baş yapısına göre ayrılır: beyaz lahana sarma, turşu ve yemeklik için standarttır; kırmızı lahana salata ve renk için; kıvırcık (savoy) lahana yumuşak yapraklı bir alternatiftir; sivri tipler küçük bahçeye uyar. Kara lahana ise baş yapmaz, yaprak yaprak toplanır.
 @govde
 Sebze tezgâhında yan yana dizilmiş üç lahana: biri bembeyaz ve sıkı, biri mor, biri kıvrım kıvrım ve koyu yeşil. Bahçenize bir lahana dikecekseniz hangisini seçersiniz? Cevap, ne pişireceğinize ve bahçenizde ne kadar yeriniz olduğuna bağlı. Lahana çeşitleri sadece renk değil; baş boyu, yaprak yapısı, olgunlaşma süresi ve dayanıklılık bakımından da ayrılır. Aşağıda seçim yapmanıza yetecek karşılaştırmayı bulacaksınız.
@@ -641,11 +641,11 @@ Saksıya gelince, ürün sayfaları büyük boylu baş lahanalar için tek bitki
 
 ## Baş yapmayan kara lahana: parça parça hasat
 
-Lahana yetiştirmek isteyen ama baş ağırlığından çekinen okurlar için kara lahana (Karadeniz lahanası) rahat bir seçenektir. Ürün açıklamasında göbek yapmadığı, yaprakların tek tek toplandığı, soğuğa dayanıklı olduğu ve tüm bölgelerde yetiştirilebildiği yazılı. Ortalama 60-120 günde olgunlaşır.
+Lahana yetiştirmek isteyen ama baş ağırlığından çekinen okurlar için kara lahana (Karadeniz lahanası) rahat bir seçenektir. Baş bağlamaz; koyu yeşil yaprakları alttan koparılarak kış boyunca toplanır. Kışlık üretim için tohum temmuz–ağustosta viyole ekilir, fideler sonra yerine dikilir.
 
 Bu bitkiyle bir kez ekip aylarca yaprak toplayabilirsiniz; yeni yapraklar çıktıkça yenisi gelir. Küçük bir aile için bir iki bitki yeterli olur. Kara lahana ve akrabası kalenin ayrıntısı için [lahana ve karalahana yetiştirme yazısı](/lahana-ve-karalahana-yetistirme) ile [kale yetiştirme yazısı](/kale-yetistirme) iyi başlangıçtır.
 
-[ürün:kara-lahana-fidesi-6-adet]
+[ürün:arzuman-yaprak-karalahana-tohumu-10-gr]
 
 ## Ne zaman dikilir? Seçimi mevsime bağlamak
 

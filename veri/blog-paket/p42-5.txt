@@ -9,7 +9,7 @@ seo_baslik: Kediotu Yetiştirme: Yer, Su ve Bölerek Çoğaltma
 seo_aciklama: Kediotu yetiştirme rehberi: güneşte ya da yarı gölgede, nemli ve süzülen toprakta yetişir. Boy, bölerek çoğaltma ve kök konusunda dikkat edilecekler.
 ozet: Yazın pembe-beyaz çiçek başları açan, bir metreyi aşan kediotunun bahçede nasıl yetiştiğini, hangi yeri sevdiğini, nasıl çoğaltılacağını ve kökünün ne olduğunu anlattık. Bitkisel kullanım konusunda neden dikkatli olmak gerektiğini de açıkladık.
 etiketler: kediotu yetiştirme, kediotu, Valeriana officinalis, çok yıllık çiçek, tozlayıcı bitki, bölerek çoğaltma
-gorsel: bekliyor
+gorsel: kediotu-yetistirme-pembe-cicek
 gorsel_alt: Uzun saplar üzerinde yuvarlak pembe-beyaz çiçek salkımları açmış kediotu bitkileri bahçe kenarında
 urunler: arzuman-papatya-tohumu-100-adet, hg-cicek-topragi
 kisaca: Kediotu (Valeriana officinalis), 1-1,5 m boylanan, yazın pembe ya da beyaz çiçek salkımları açan çok yıllık bir bitkidir. Güneşte ya da yarı gölgede, nemli ama süzülen toprakta yetişir, sonbaharda toprak seviyesine çöker ve baharda yeniden sürer. Bahar ya da sonbaharda bölerek çoğaltılır; kökün sağlık amaçlı kullanımı için hekime danışılmalıdır.
@@ -20,7 +20,7 @@ Bahçenin nemli köşesinde, bir metreyi aşan ince saplar ve tepelerinde pamuk 
 
 Kediotu, Valeriana officinalis adıyla bilinen çok yıllık otsu bir bitkidir. Royal Horticultural Society'nin [Valeriana officinalis sayfası](https://www.rhs.org.uk/plants/18738/wd/details), bitkiyi 1-1,5 metre boylanan, öbek yapan, yazın küçük pembe ya da beyaz çiçeklerini yuvarlak kümeler halinde açan bir çok yıllık olarak tanımlar. Aynı kaynağa göre bitki tam güneşten yarı gölgeye kadar yetişir, nemli ama iyi süzülen kil ya da tınlı toprağı sever, asidik, nötr ya da alkali pH'ye uyum sağlar ve soğuğa dayanıklıdır. Sayfada bitkinin genel olarak zararlı ve hastalıktan ari olduğu da belirtilir.
 
-Kediotuyla karıştırılan iki bitki var. Birincisi kedi nanesi (Nepeta cataria): adı benzer, ama kedilerin sevdiği nane ailesinden ayrı bir bitkidir. İkincisi kedi çimi: kedilere verilmek üzere yetiştirilen tahıl filizidir ve tamamen farklı bir konudur; onun için [kedi çimi yetiştirme yazısına](/kedi-cimi-yetistirme) bakabilirsiniz. Kediotu ise geniş yapraklı, uzun sapı olan bahçe bitkisidir.
+Kediotuyla karıştırılan iki bitki var. Birincisi kedi nanesi (Nepeta cataria): adı benzer ama kedilerin sevdiği, nanegillerden ayrı bir bitkidir; kediotuyla akrabalığı yoktur. İkincisi kedi çimi: kedilere verilmek üzere yetiştirilen tahıl filizidir ve tamamen farklı bir konudur; onun için [kedi çimi yetiştirme yazısına](/kedi-cimi-yetistirme) bakabilirsiniz. Kediotu ise geniş yapraklı, uzun sapı olan bahçe bitkisidir.
 
 Sonbaharda toprak üstü kısımlar kurur ve bitki toprak seviyesine çöker. Baharda yeniden sürgün verir. Bu döngü çok yıllık bitkiler için normaldir; [çok yıllık çiçekler yazısı](/cok-yillik-cicekler) benzer bitkileri anlatır.
 
@@ -136,7 +136,7 @@ seo_baslik: Ayçiçeği Hastalıkları: Tabla Çürümesi ve Leke
 seo_aciklama: Ayçiçeği hastalıkları: tablada yumuşak çürüme, yaprakta pas, mildiyö ve leke nasıl ayırt edilir? Belirtiden hastalığa giden tablo ve ilaçsız önlemler.
 ozet: Ayçiçeği tablasının arkasındaki sulu çürüme, yaprak altındaki tüylü küf, turuncu kabarcıklar ve kahverengi lekeler farklı hastalıkların işaretidir. Belirtiyi hastalıkla eşleştirmeyi, ayırt etmenin püf noktasını ve ilaçsız önlemleri anlattık.
 etiketler: ayçiçeği hastalıkları, tabla çürümesi, pas, mildiyö, beyaz çürüklük, yaprak lekesi
-gorsel: bekliyor
+gorsel: aycicegi-hastaliklari
 gorsel_alt: Ayçiçeği tablasının arka yüzünde kahverengi sulu çürüme ve yaprakta turuncu pas kabarcıkları
 urunler: raco-tel-tirmik-kucuk
 kisaca: Ayçiçeğinde tabla çürümesi çoğunlukla Rhizopus ve Sclerotinia mantarlarından kaynaklanır ve çiçeklenme sonrası yağmurlu havada artar; yapraktaki belirtiler pas, mildiyö ve lekelerdir. Tablayı kesince gri iplik ve siyah noktalar Rhizopus'u, tohum boyunda sert yapılar Sclerotinia'yı gösterir.
@@ -178,7 +178,7 @@ Tabla çürümesi, ayçiçeğinin en çok korkulan hastalıklarıdır, çünkü 
 
 ## Yaprak hastalıkları: pas, mildiyö ve lekeler
 
-**Pas.** NDSU yayınına göre yaprağın altında çevresi sararmış, küçük, koyu kahverengi, tozlu kabarcıklar pas işaretidir; yapraklarda turuncu kabartılar da tanı koydurur. Orta sıcaklıklarda (yaklaşık 13-29 derece) ve yakında kendiliğinden bitmiş (gönüllü) ayçiçekleri ya da önceki yıldan kalan artık varsa risk artar. Genel pas bilgisi için [pas hastalığı yazısı](/pas-hastaligi) yararlı.
+**Pas.** NDSU yayınına göre yaprağın altında çevresi sararmış, küçük, koyu kahverengi, tozlu kabarcıklar pas işaretidir; yapraklarda turuncu kabartılar da tanı koydurur. Orta sıcaklıklarda (yaklaşık 13-29 derece) ve yakınlarda kendiliğinden çıkmış (gönüllü) ayçiçekleri ya da önceki yıldan kalan artık varsa risk artar. Genel pas bilgisi için [pas hastalığı yazısı](/pas-hastaligi) yararlı.
 
 **Mildiyö.** Yaprağın orta damarından yayılan soluk yeşil ya da sarımsı alanlar ve nemli havada yaprak altında tüylü bir örtü mildiyönün işaretidir. Enfekte bitkiler bodur kalabilir ya da ölebilir; dayanıklı çeşitler vardır. Genel mildiyö tanımı için [mildiyö nedir yazısına](/mildiyo-nedir) bakabilirsiniz.
 
@@ -359,7 +359,7 @@ seo_baslik: Taş Arası Bitkileri: Patikada Ezilmeye Dayanan
 seo_aciklama: Taş arası bitkileri patika derzinde hangi bitkinin ezilmeye dayandığını gösterir: kekik, mazus ve yer örtücüler; dikim, aralık ve ot kontrolü için adımlar.
 ozet: Patika taşlarının arasını yabani otlara bırakmak yerine bilinçli seçilmiş bitkilerle doldurmak mümkündür. Hangi bitkinin hafif, hangisinin orta yürüyüş trafiğine dayandığını, derzin nasıl hazırlanacağını ve mayısta nasıl dikileceğini anlattık.
 etiketler: taş arası bitkileri, patika bitkisi, derz bitkisi, yer örtücü kekik, yürünebilir yer örtücü, bahçe patikası
-gorsel: bekliyor
+gorsel: tas-arasi-bitkileri-patika
 gorsel_alt: Düz taş basamakların arasındaki derzlerde yeşil, alçak, yer örtücü kekik halısı
 urunler: arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Taş arası bitkileri düşük boylu, yayılan ve hafif ya da orta düzey yürümeye dayanan yer örtücülerdir; üniversite kaynaklarında en çok önerilen tür yer örtücü kekiktir. Güneşli, süzülen derzlerde kekik, yarı gölgeli ve nemli derzlerde mazus ya da Korsika nanesi gibi bitkiler işe yarar; yoğun trafikte ise hiçbir bitki tek başına yeterli olmaz.

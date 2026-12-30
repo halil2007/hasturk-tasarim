@@ -9,7 +9,7 @@ seo_baslik: Forsitya Yetiştirme: Güneş, Budama ve Çiçek Rehberi
 seo_aciklama: Forsitya yetiştirme için günde 6-8 saat güneş, süzek toprak ve çiçek bittikten sonra budama yeter. Çiçek açmama nedenleri, dikim ve bakım adımları.
 ozet: Erken ilkbaharda yapraksız dallarını sarıya boyayan forsityayı bahçeye nasıl dikeceğinizi, ne zaman budayacağınızı ve çiçek açmamasının nedenlerini üniversite yayım kaynaklarına dayanarak adım adım anlattık.
 etiketler: forsitya, altın çan, sarı çiçekli çalı, çalı budama, bahçe çalıları, ilkbahar çiçekleri
-gorsel: bekliyor
+gorsel: forsitya-yetistirme-yapraktan
 gorsel_alt: Yapraksız uzun dallarının her yanı sarı çiçeklerle kaplanmış bir forsitya çalısı
 urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi, dogal-orman-topragi-humuslu
 kisaca: Forsitya yetiştirmek kolaydır: günde en az 6-8 saat güneş alan, iyi süzülen bir yere dikin ve yalnızca çiçek bittikten hemen sonra budayın. Çiçek tomurcuklarını bir önceki yılın dallarında oluşturduğu için kış budaması çiçeği götürür. Çiçek açmıyorsa nedeni genellikle gölge, yanlış zamanda budama ya da sert kış soğuğudur.
@@ -118,7 +118,7 @@ seo_baslik: Pothos ile Filodendron Farkı: Yaprakla Ayırt Etme
 seo_aciklama: Pothos ile filodendron farkı yeni yaprakta görülür: pothosta yaprak doğrudan açılır, filodendronda koruyucu kılıf bulunur. Kalp şekli ve kök farkı.
 ozet: Çiçekçide aynı sarmaşık bazen pothos, bazen filodendron diye satılıyor. İkisini yaprak şeklinden, yeni yaprağın çıkış biçiminden ve hava köklerinden nasıl ayıracağınızı, bunu bilmenin bakıma ne kattığını anlattık.
 etiketler: pothos, filodendron, salon sarmaşığı, ev bitkisi tanıma, sarkan bitkiler, aroid
-gorsel: bekliyor
+gorsel: pothos-ile-filodendron-farki
 gorsel_alt: Aynı rafta yan yana duran kalp yapraklı bir filodendron ile sarı benekli bir pothos sarkıtı
 urunler: hg-salon-sarmasigi-topragi, salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Pothos ile filodendron farkını en güvenilir biçimde yeni yaprağın çıkışı gösterir: filodendronda genç yaprak, ince bir koruyucu kılıfın (cataphyll) içinden çıkar ve kılıf sonra kurur; pothosta yaprak doğrudan bir önceki yaprağın tabanından açılır. Filodendron yaprakları belirgin kalp şeklindedir, pothos yaprakları daha kalın ve parlaktır.
@@ -219,7 +219,7 @@ seo_baslik: Mısırda Sulama Programı: Su Kaçırılmaması Gereken Dönem
 seo_aciklama: Mısırda sulama programı püskül ve ipek döneminde en kritik hale gelir; bu aralıkta su kaçırılırsa koçan boş kalır. Dönem dönem sulama planı ve belirtiler.
 ozet: Mısırı ekmek kolay, sulamak ise zamanlama işi. Çimlenmeden süt dönemine kadar hangi aşamada ne kadar suya ihtiyaç olduğunu, püskül ve ipek dönemindeki kritik pencereyi ve koçanın neden dolmadığını üniversite kaynaklarına dayanarak anlattık.
 etiketler: mısır, sulama, tatlı mısır, püskül dönemi, koçan, tarla mısırı, bahçe mısırı
-gorsel: bekliyor
+gorsel: misirda-sulama-programi-hangi
 gorsel_alt: Boyu insan boyunu geçmiş, püskülleri çıkmış mısır sıraları ve yerde damlama hortumu
 urunler: arzuman-tatli-misir-tohumu-25-gr, hasturk-humix-sivi-humik-asit, hasturk-kati-solucan-gubresi
 kisaca: Mısırın su ihtiyacı en yüksek dönem püskül (tepe çiçeği) ve ipek (koçan püskülü) dönemidir. Bu aralıkta su kaçırılırsa ipekler kurur, polen ulaşamaz ve koçan boş kalır. Mısırda sulama programı püskülden bir hafta önce başlayıp süt dönemi boyunca toprağı nemli tutmaya göre kurulur.
@@ -323,7 +323,7 @@ seo_baslik: Toprak Eleği: Hazır mı, Kendin Yap mı, Göz Boyutu
 seo_aciklama: Toprak eleği seçerken göz boyutu işi belirler: tohum yatağı için 6 mm, genel bahçe ve kompost için 12 mm. Hazır model mi, kendin yap mı? Adım adım rehber.
 ozet: Taş, kök ve topak dolu bahçe toprağını ya da kompostu elemek için hangi göz boyutuna ihtiyacınız olduğunu, hazır eleğin mi yoksa ahşap çerçeve ve telle yapılan eleğin mi daha mantıklı olduğunu ve elerken yapılan hataları anlattık.
 etiketler: toprak eleği, kompost eleği, bahçe aletleri, toprak hazırlığı, kendin yap, tohum yatağı
-gorsel: bekliyor
+gorsel: toprak-elegi-hazir-almak-mi
 gorsel_alt: Ahşap çerçeveli bir elek üzerinde taşları ve kökleri ayrılan ince bahçe toprağı
 urunler: sgs-karistirma-kabi-35-lt-siyah, raco-bahce-el-kuregi, kullanima-hazir-cocopeat-torfu
 kisaca: Toprak eleği seçerken göz boyutu belirleyicidir: tohum yatağı ve fide karışımı için yaklaşık 6 mm (¼ inç), genel bahçe toprağı ve olgun kompost için yaklaşık 12 mm (½ inç) yeterlidir. Küçük bahçe için ahşap çerçeve ve galvaniz tel ile kendin yapılan elek, hazır eleğe pahalı olmadan iyi bir alternatiftir.
@@ -428,7 +428,7 @@ seo_baslik: Domates Gövde Kararması: Siyah Leke Nedenleri
 seo_aciklama: Domates gövde kararması her zaman ölüm demek değildir. Toprak hattındaki, gövdeyi saran ya da içi çizgili siyah lekeleri ayırt edin; neden ve yapılacaklar.
 ozet: Gövdede beliren siyah bir leke hem fideyi hem yetişkin domatesi tedirgin eder. Lekenin yerine, şekline ve gövde kesitine bakarak hangisinin tehlikeli olduğunu ve hangi durumda bitkiyi söküp hangi durumda beklemeniz gerektiğini anlattık.
 etiketler: domates, gövde kararması, siyah leke, domates hastalıkları, gövde çürümesi, kök boğazı
-gorsel: bekliyor
+gorsel: domates-govde-kararmasi-siyah
 gorsel_alt: Alt gövdesinde koyu kahverengi ve siyah çizgili lekesi olan bir domates bitkisi
 urunler: hg-bol-verimli-sebze-topragi, altinvadi-sirik-domates-tohumu-5-gr, hasturk-kati-solucan-gubresi
 kisaca: Domates gövde kararması, gövdeyi tamamen saran ya da içinde kahverengi çizgiler olan lekeler ise bitkiyi öldürebilen bir mantar ya da bakteri hastalığına işaret eder. Yüzeysel, kuru ve gövdeyi sarmayan siyah lekeler ise çoğu zaman mekanik yaralanmadır ve bitki yaşar. Gövdeyi kesip içine bakmak, ikisini ayırmanın en güvenilir yoludur.
@@ -531,7 +531,7 @@ seo_baslik: Havuç Çatlaması: Ani Sulama ve Sert Toprak Nedenleri
 seo_aciklama: Havuç çatlaması çoğunlukla kuru dönemden sonra gelen ani sulama ya da yağmurla başlar. Sert toprak ve geç azot da etkili; nedenler ve önleme yolları.
 ozet: Söktüğünüz havuçlar boydan boya yarılmış ya da yüzeyinde ince çatlaklar varsa suçlu çoğu zaman düzensiz sudur. Çatlağın türüne göre nedenleri, sulama düzenini, toprak hazırlığını ve çatlak havucun nasıl değerlendirileceğini anlattık.
 etiketler: havuç, havuç çatlaması, düzensiz sulama, kök sebzeler, toprak hazırlığı, sebze bahçesi
-gorsel: bekliyor
+gorsel: havuc-catlamasi-ani-sulama
 gorsel_alt: Boydan boya yarılmış turuncu bir havuç ve yanında sağlam, düzgün havuçlar
 urunler: arzuman-nantes-havuc-tohumu-10-gr, hg-ham-torf, hg-bol-verimli-sebze-topragi
 kisaca: Havuç çatlaması çoğunlukla kuru bir dönemin ardından gelen ani sulama ya da yağmurla oluşur; kök suyu hızla çeker, şişer ve dış yüzeyi yarılır. Sert, taşlı toprak ve geç dönemde verilen azot da çatlak ve çatallanmaya katkıda bulunur. Çözüm toprağı gevşek hazırlamak, nemi sabit tutmak ve hasadı geciktirmemektir.

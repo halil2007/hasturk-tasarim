@@ -99,7 +99,7 @@ seo_baslik: Portulaka Yetiştirme: Güneş ve Süzek Toprak
 seo_aciklama: Portulaka yetiştirme rehberi: tam güneş, süzek toprak, az sulama ve yaz boyu açan renkli çiçekler. Dikim, bakım ve kendiliğinden tohumlanma.
 ozet: Portulaka, sıcak ve kurak yerlerin yer örtücü yıllık çiçeğidir. Tam güneşi, süzek toprağı ve az suyu sever; ıslak toprakta çürür. Tohumdan ya da fideden dikimi, saksıda ve taş aralarında kullanımı, bakımı ve kendi kendine tohumlanmasını üniversite kaynaklarıyla anlattık.
 etiketler: portulaka yetiştirme, portulaca grandiflora, yer örtücü, kuraklığa dayanıklı çiçek, yıllık çiçek, güneş seven çiçek, saksı çiçeği
-gorsel: bekliyor
+gorsel: p31-portulaka-yetistirme
 gorsel_alt: Güneşli taş duvar kenarında pembe, sarı ve turuncu çiçekli portulaka halısı
 urunler: hg-cicek-topragi, tarim-perliti
 kisaca: Portulaka (Portulaca grandiflora) tam güneşte, süzek kumlu ya da taşlı toprakta yetişen, kuraklığa ve sıcağa dayanıklı bir yıllık yer örtücüdür; ıslak ve ağır toprakta kökleri çürür. Düşük boylu halı gibi yayılır, tohumdan dikilir; kendi kendine tohumlanabilir ama yeni bitkiler ana bitkiye benzemeyebilir.
@@ -185,7 +185,7 @@ seo_baslik: Ayçiçeğinde Canavar Otu: Belirti ve Çeşit
 seo_aciklama: Ayçiçeğinde canavar otu kök paraziti bir bitkidir; belirtisi bitki dibinde çıkan soluk saplardır. Dayanıklı hibrit seçimi, ırklar ve ekim nöbeti.
 ozet: Ayçiçeğinde canavar otu (orobanş), ayçiçeği köküne tutunan, klorofilsiz bir kök parazitidir. Başlıca korunma yolu ırklara dayanıklı hibrit seçimi ve nadas ya da konukçu olmayan bitkilerle uzun ekim nöbetidir. Belirtileri, ırkların aşılması ve resmî önerilere başvuru yolunu anlattık.
 etiketler: ayçiçeğinde canavar otu, orobanş, Orobanche cumana, ayçiçeği hastalığı, dayanıklı hibrit, ekim nöbeti, kök paraziti
-gorsel: bekliyor
+gorsel: p31-ayciceginde-canavar-otu
 gorsel_alt: Ayçiçeği bitkisinin dibinde topraktan çıkan soluk sarı-kahverengi canavar otu sapları
 urunler: hg-bol-verimli-sebze-topragi
 kisaca: Ayçiçeğinde canavar otu, ayçiçeği köküne bağlanıp besin çeken ve bitki dibinde soluk, yapraksız saplar çıkaran bir kök parazitidir. En etkili korunma, tohumluk paketinde belirtilen ırklara dayanıklı hibrit seçmek ve konukçu olmayan bitkilerle uzun bir ekim nöbeti uygulamaktır. Kimyasal önlem için yetkili kurumlara danışın.
@@ -271,7 +271,7 @@ seo_baslik: Tarım Kireci: Kireçleme ve Dekara Miktar
 seo_aciklama: Tarım kireci asit toprağın pH'ını yükseltir. Miktar toprak analizindeki tampon pH ve kirecin kalitesine göre belirlenir; karıştırma ve zamanlama.
 ozet: Tarım kireci, asit toprağın pH'ını yükseltmek için kullanılan öğütülmüş kireçtaşıdır. Gereken miktar tahminle değil, toprak analizindeki tampon pH ve kirecin nötralize gücüne göre belirlenir. Üniversite kaynaklarındaki hesap mantığını, dekara örnek dönüşümü, karıştırma ve zamanlamayı anlattık.
 etiketler: tarım kireci, kireçleme, asit toprak, tampon pH, dekara kireç, toprak pH, kireç miktarı
-gorsel: bekliyor
+gorsel: p31-tarim-kireci
 gorsel_alt: Tarlaya serilmiş toz tarım kireci ve toprak analiz raporu
 urunler: hg-asidik-torf
 kisaca: Tarım kireci, asit toprağın pH'ını yükselten öğütülmüş kireçtaşıdır; miktar tahminle değil toprak analizindeki tampon pH ve kirecin kalitesine göre hesaplanır. Nebraska Üniversitesi örneğinde tampon pH her 0,1 azaldıkça yaklaşık 112–134 kg/da kireç önerilir; kireç yüzeyde kalırsa yalnız üst birkaç santimde etkili olur, bu yüzden toprağa karıştırılmalıdır.

@@ -9,7 +9,7 @@ seo_baslik: Nisan Ayında Bahçede Yapılacaklar: Bölge Listesi
 seo_aciklama: Nisan ayında bahçede yapılacaklar neler? Sebze ve çiçek ekimi, fide sertleştirme, çim ve meyve ağacı bakımı ile geç don önlemlerini bölgelere göre sıraladık.
 ozet: Nisan, bahçenin gerçekten başladığı aydır ama hâlâ geç don riski taşır. Ekim, dikim, fide sertleştirme, çim ve ağaç bakımı ve don gecesi önlemlerini bölgelere göre listeledik.
 etiketler: nisan bahçe işleri, nisan ekimi, fide sertleştirme, geç don, ilkbahar bahçe, çim bakımı, sebze ekimi
-gorsel: bekliyor
+gorsel: p31-nisan-ayinda-bahcede-yapilacaklar
 gorsel_alt: Nisan sabahında yeni sürmüş sebze yatakları ve yanında bahçe aletleri
 urunler: hasturk-kati-solucan-gubresi, raco-fide-dikme-aleti, leonardit-organik-toprak-duzenleyici
 kisaca: Nisan ayında bahçede yapılacaklar şunlardır: toprağı tava gelince hazırlamak, soğuğa dayanıklı sebzeleri ekmek, yazlık fideleri açığa alıştırmak ve çimi ilk gübre ve biçime hazırlamak. Domates, biber ve patlıcan fideleri son don geçmeden dikilmez; kıyılarda nisan başında, iç bölgelerde nisan sonunda dikim başlar.
@@ -123,7 +123,7 @@ seo_baslik: Çim Biçme Yüksekliği: Kaç Santim Biçilir, Mevsim
 seo_aciklama: Çim biçme yüksekliği ne kadar olmalı? Soğuk ve sıcak iklim çimleri için santim değerleri, üçte bir kuralı ve yazın biçim yüksekliğini artırma nedeni.
 ozet: Çim biçme yüksekliği, çimin kök gücünü, yabani ot baskısını ve yazlık dayanıklılığını belirler. Çim türüne ve mevsime göre kaç santim biçileceğini, üçte bir kuralını ve sık yapılan hataları anlattık.
 etiketler: çim biçme, biçme yüksekliği, çim bakımı, üçte bir kuralı, bıçak ayarı, çim yüksekliği
-gorsel: bekliyor
+gorsel: p31-cim-bicme-yuksekligi
 gorsel_alt: Yeşil çim üzerinde biçme makinesinin bıçak yüksekliği ayarlanırken görüntü
 urunler: dsv-lippa-special-4s-cim-tohumu, cim-kapama-topragi-leonarditli-formul, hasturk-kati-solucan-gubresi
 kisaca: Çim biçme yüksekliği çimin türüne bağlıdır: soğuk iklim çimleri (kamış yumak, çayır salkım otu, İngiliz çimi) genellikle 6–9 cm, sıcak iklim çimleri (bermuda, zoysia) yaklaşık 2,5–5 cm yükseklikte tutulur. Her biçimde boyun en fazla üçte biri alınır; yazın yükseklik artırılır.
@@ -223,7 +223,7 @@ seo_baslik: Süs Otları: Bahçede Hareket, Doku ve Bakım Rehberi
 seo_aciklama: Süs otları bahçeye hareket ve doku katar. Soğuk ve sıcak iklim türleri, dikim yeri, ilkbaharda kırpma zamanı, sulama ve saksıda yetiştirme adımları.
 ozet: Süs otları rüzgârla hareket eden, çok mevsim görünür ve az bakım isteyen bitkilerdir. Türleri, nereye dikileceğini, ilkbaharda ne zaman kırpılacağını ve saksıda nasıl yetişeceğini anlattık.
 etiketler: süs otları, pampas otu, çeşme otu, miscanthus, festuca, bahçe dokusu, az bakımlı bitki
-gorsel: bekliyor
+gorsel: p31-sus-otlari
 gorsel_alt: Bahçede rüzgârda sallanan tüylü başaklı süs otu kümeleri
 urunler: bitki-topragi-ozel-karisim-20-lt, hasturk-sivi-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Süs otları çiçekten çok yaprağı ve başağıyla öne çıkan, rüzgârda hareket eden çok yıllık bitkilerdir. Güneşli yerde, süzek toprakta az bakımla yaşarlar; yılda bir kez, ilkbaharda yeni sürgün çıkmadan dipten kırpılırlar. Hem bahçe yatağında hem büyük saksıda yetişir.
@@ -419,7 +419,7 @@ seo_baslik: Damla Sulama Hesabı: Damlatıcı Debisi ve Süre
 seo_aciklama: Damla sulama hesabı nasıl yapılır? Damlatıcı debisini ölçme, bitkinin haftalık su ihtiyacı, yatak alanı ve sulama süresini örnekli hesapla gösterdik.
 ozet: Damla sulama hesabı, bir yatağa ne kadar su gerektiğini ve bunun kaç dakikada verileceğini bulmayı sağlar. Damlatıcı debisini ölçmeyi, süreyi hesaplamayı ve sık yapılan hataları örnekle anlattık.
 etiketler: damla sulama, damlatıcı debisi, sulama süresi, sebze sulaması, sulama hesabı, litre saat
-gorsel: bekliyor
+gorsel: p31-damla-sulama-hesabi
 gorsel_alt: Sebze sırasının dibinde damlatıcıdan çıkan su damlaları
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, chrysamed-envira-subon-akilli-su-boncuklari-400-gr, hasturk-kati-solucan-gubresi
 kisaca: Damla sulama hesabı üç adımdır: yatağın haftalık su ihtiyacını bulun (çoğu sebze için haftada 25–50 litre/m²), hattaki toplam damlatıcı debisini hesaplayın ve ihtiyacı debiye bölerek süreyi çıkarın. Standart damlatıcılar saatte 2, 4 ya da 8 litre verir.
@@ -456,9 +456,9 @@ Aşağıdaki tablo, 25 mm'lik haftalık ihtiyaç ve 20 cm aralıklı tek hat iç
 
 | Damlatıcı debisi | Tek hat (1 m) için saatte | 1 m²'ye 25 litre verme süresi (iki hat) |
 |---|---|---|
-| 2 L/saat | 10 L | yaklaşık 37 dakika |
-| 4 L/saat | 20 L | yaklaşık 19 dakika |
-| 8 L/saat | 40 L | yaklaşık 9 dakika |
+| 2 L/saat | 10 L | yaklaşık 75 dakika |
+| 4 L/saat | 20 L | yaklaşık 37 dakika |
+| 8 L/saat | 40 L | yaklaşık 19 dakika |
 
 Tablo, hesabın mantığını görmek içindir; kendi hat aralığınıza ve toprak yapınıza göre yeniden hesaplayın. Kumlu toprakta süreler kısalıp seans sayısı artar, killi toprakta süre uzar ama seanslar seyrekleşir.
 

@@ -9,7 +9,7 @@ seo_baslik: Pivot Sulama: Kimler İçin Uygun, Maliyet Nasıl Hesaplanır
 seo_aciklama: Pivot sulama büyük, düz ve tek ürünlü tarlalar içindir. Parsel şekli, köşe kaybı, debi, pompa gücü ve dekar başına maliyet hesabı örnekle anlatılıyor.
 ozet: Pivot sulama, merkezden dönen bir boru hattıyla dairesel alanı sulayan sistemdir; büyük, düz ve tek ürünlü tarlalara uyar. Parsel şeklini, köşe kaybını, debi ve enerji hesabını örnekle gösterdik.
 etiketler: pivot sulama, merkezi eksenli sulama, yağmurlama, tarla sulaması, sulama maliyeti, debi hesabı
-gorsel: bekliyor
+gorsel: p34-pivot
 gorsel_alt: Düz bir buğday tarlasının üzerinde merkezden dönen uzun metal kollu ve tekerlekli pivot sulama sistemi
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit, organik-toprak
 kisaca: Pivot sulama, merkezde sabit bir noktadan dönen tekerlekli boru hattıyla dairesel alanı yağmurlama yapar. Büyük, düz, engelsiz ve tek ürün ekilen parsellere uyar; parsel kare ise köşeler sulanmaz. Maliyeti sulanan alan, debi, pompa gücü ve enerji bedeli üzerinden dekara bölerek hesaplayın.
@@ -109,7 +109,7 @@ seo_baslik: Okaliptüs Saksıda: Işık, Sulama ve Budama Rehberi
 seo_aciklama: Okaliptüs saksıda nasıl yetişir? En parlak ışık, süzek hafif asidik toprak, ölçülü sulama, yıllık sert budama ve kış koruması ile mavi yaprakları canlı tutun.
 ozet: Okaliptüs saksıda yetişir ama bu hızlı büyüyen ağaçtır: tam güneş, süzek toprak, ölçülü sulama ve her yıl erken ilkbaharda sert budama ister. Işık, su, besin, kışlatma ve yaygın sorunları anlattık.
 etiketler: okaliptüs, saksıda okaliptüs, mavi yapraklı bitki, aromatik bitki, saksı ağacı, budama
-gorsel: bekliyor
+gorsel: p34-okaliptus
 gorsel_alt: Beyaz saksıda yuvarlak, gümüşi mavi yapraklı genç okaliptüs fidanı güneşli bir pencere önünde
 urunler: genel-saksi-topragi-ozel-karisim, hasturk-sivi-solucan-gubresi, hasturk-kati-solucan-gubresi, hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Okaliptüs saksıda tam güneşte, süzek ve hafif asidik toprakta, nemli ama su tutmayan bir karışımla yetişir. Kışın sulama azaltılır, her yıl erken ilkbaharda sert budama yapılır; yoksa ağaç saksıya sığmayacak kadar uzar. En parlak pencereyi ya da güneşli balkonu seçin.

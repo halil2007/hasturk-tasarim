@@ -9,7 +9,7 @@ seo_baslik: Gül Toprağı: Saksı ve Bahçe Gülü Karışımı
 seo_aciklama: Gül toprağı nasıl olmalı? Bahçe ve saksı gülü için pH, süzek yapı, organik madde ve karışım oranları; kil ile kumlu toprağı gül için düzeltme adımları.
 ozet: Gül toprağı hem nemi tutan hem suyu fazla bekletmeyen, organik maddece zengin ve hafif asidik bir ortamdır. Bahçede toprağı derin işleyip olgun organik madde katmak, saksıda ise bahçe toprağı yerine havadar bir karışım kullanmak gerekir.
 etiketler: gül toprağı, gül saksı toprağı, bahçe gülü toprağı, gül toprağı karışımı, toprak pH
-gorsel: bekliyor
+gorsel: p33-gul-topragi
 gorsel_alt: Bahçede yeni dikilmiş gül fidanının dibinde koyu renkli, gevşek ve nemli toprak
 urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, tarim-perliti, hasturk-kati-solucan-gubresi
 kisaca: Gül toprağı nemli ama süzek, organik maddece zengin, hafif asidik (yaklaşık pH 6,0-6,5) bir ortam olmalıdır. Bahçede toprağı 20-30 cm derinde işleyip olgun organik madde karıştırın; saksıda bahçe toprağı yerine torf, perlit ve olgun kompost içeren havadar bir karışım kullanın.
@@ -116,7 +116,7 @@ seo_baslik: Su Sayacı Sulama Hesabı: Suyu Litreyle Ölçmek
 seo_aciklama: Su sayacı sulama için nasıl okunur? Sayaç, kova testi ve kavanoz yöntemiyle bahçeye verdiğiniz suyu litre ve milimetre olarak hesaplamanın adımları.
 ozet: Bahçeye ne kadar su verdiğinizi ölçmenin üç yolu var: su sayacı, kova testi ve kavanoz (catch can) testi. Sayaçtaki metreküpü litreye, litreyi metrekare başına milimetreye çevirdiğinizde sulama tahminden hesaba döner.
 etiketler: su sayacı, sulama hesabı, litre hesabı, kova testi, sulama suyu ölçümü, milimetre
-gorsel: bekliyor
+gorsel: p33-su-sayaci
 gorsel_alt: Bahçe musluğuna takılmış küçük su sayacı ve yanında on litrelik kova
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi, hg-bol-verimli-sebze-topragi
 kisaca: Su sayacı sulama hesabında iki okuma arasındaki farktır: sulamadan önceki ve sonraki rakamı yazın, farkı litreye çevirin (1 m³ = 1000 litre). Bu litreyi sulanan alana bölerseniz metrekareye düşen suyu bulursunuz; 1 litre/m² = 1 mm sudur. Sayaç yoksa kova testi aynı işi görür.
@@ -156,7 +156,7 @@ Yağmurlama başlığı ya da sulama tabancasıyla verilen suyu ölçmek için a
 Kaplar eşit dolmuyorsa bazı yerler fazla, bazıları az sulanıyordur. Minnesota yayım servisi, dağılım düzgünlüğü yüzde 60'ın altındaki sistemlerin ayarlanması gerektiğini belirtiyor. Evde bunun karşılığı şudur: En az dolan kaplar ortalamanın çok altındaysa başlıkları sıklaştırın ya da yerini değiştirin.
 
 ::: adimlar
-Aynı boyda 8-12 kap alın | Tuna kutusu, bardak ya da kesilmiş şişe olabilir; kenarlar düz olsun.
+Aynı boyda 10-12 kap alın | Tuna kutusu, bardak ya da kesilmiş şişe olabilir; kenarlar düz olsun.
 Kapları eşit aralıkla dizin | Sulanan alana ızgara düzeninde yayın.
 Sistemi sabit sürede çalıştırın | Örneğin 30 dakika; süreyi not edin.
 Su derinliklerini cetvelle ölçün | Her kabın değerini yazıp ortalamasını alın.
@@ -215,7 +215,7 @@ seo_baslik: Tohum Yapısı: Kabuk, Besin Deposu ve Embriyo
 seo_aciklama: Tohum yapısı nasıldır? Tohum kabuğu, endosperm ya da çenek yaprağı ve embriyonun görevleri; fasulye ile mısır tohumunun farkı ve ekime yansıması.
 ozet: Bir tohum üç parçadan oluşur: koruyan kabuk, besin deposu ve minik bir bitki olan embriyo. Parçaların görevini bilmek ekim derinliğini, ıslatma ihtiyacını ve tohumun neden bazen çimlenmediğini açıklar.
 etiketler: tohum yapısı, tohum kabuğu, embriyo, endosperm, çenek yaprağı, çimlenme
-gorsel: bekliyor
+gorsel: p33-tohum-yapisi
 gorsel_alt: Ortadan ikiye açılmış ıslak fasulye tohumunda çenek yaprakları ve küçük embriyo
 urunler: hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, arzuman-oturak-barbunya-tohumu-50-gr
 kisaca: Tohum yapısı üç parçaya ayrılır: embriyo (minik bitki), besin deposu (endosperm ya da çenek yaprakları) ve koruyucu tohum kabuğu. Çimlenme, kabuğun su alıp çatlamasıyla başlar; önce kökçük çıkar, sonra sürgün yukarı yönelir ve depodaki besin tükenene kadar fideyi besler.
@@ -253,7 +253,7 @@ Bahçıvan açısından anlamı şudur: Depo ne kadar büyükse fide o kadar uzu
 | Çimlenme sonrası | Çenekler toprak üstüne çıkıp yeşillenebilir | Çenek toprak altında kalır, yaprak kını çıkar |
 | Pratik sonuç | Çimlenen fideyi tutarken çenekleri koparmayın | İnce sürgün ucu toprak kabuğunu zor deler |
 
-Bu fark, aynı sulama ve ekim düzeninin neden her tohumda aynı sonucu vermediğini açıklar. Fasulyede çenek yapraklarını koparan ya da kemirgen tarafından yenen fide güçsüz kalır; mısırda ise ince sürgüğün sıkı toprak kabuğunu delmesi güçleşir, bu yüzden ekimden sonra yüzeyi hafif nemli ve gevşek tutmak gerekir.
+Bu fark, aynı sulama ve ekim düzeninin neden her tohumda aynı sonucu vermediğini açıklar. Fasulyede çenek yapraklarını koparan ya da kemirgen tarafından yenen fide güçsüz kalır; mısırda ise ince sürgünün sıkı toprak kabuğunu delmesi güçleşir, bu yüzden ekimden sonra yüzeyi hafif nemli ve gevşek tutmak gerekir.
 
 ## Embriyo: kök, gövde ve ilk yapraklar
 
@@ -326,9 +326,9 @@ seo_baslik: Bal Hasat Zamanı: Petek Doluluk ve Nem Ölçütleri
 seo_aciklama: Bal hasat zamanı nasıl anlaşılır? Petekte mum kapak oranı, sallama testi ve refraktometre ile nem ölçümü; olgunlaşmamış balı almamanın nedenleri.
 ozet: Bal, petek gözlerinin büyük bölümü mumla kapatıldığında ve nem oranı yaklaşık yüzde 18 civarına indiğinde hasat edilir. Kapalı petek oranı, sallama testi ve refraktometre birlikte kullanılırsa olgunlaşmamış bal tavandan ayrılır.
 etiketler: bal hasat zamanı, petek, kapalı petek, bal nemi, refraktometre, arıcılık
-gorsel: bekliyor
+gorsel: p33-bal-hasat
 gorsel_alt: Üstü mumla kapanmış doluluğa yakın bir bal peteği çerçevede tutuluyor
-urunler: galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm, galvaniz-ari-kovani-sehpasi-4-lu-tek-katli-4-kovanlik-253x41x49-5-cm
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Bal hasat zamanı, petek gözlerinin yaklaşık yüzde 80'inin arılar tarafından mumla kapatıldığı ve çerçeve sallandığında gözlerden bal damlamadığı andır. Nem, refraktometreyle ölçülür; yaklaşık yüzde 18,6 ve altı güvenli kabul edilir. Daha ıslak balı almak mayalanma riski doğurur.
 @govde
 Arı kovanında çerçeveyi kaldırdığınızda göz önünde dolu görünen petek her zaman hasada hazır değildir. Arı, nektarı baldan çok suya yakın bir hâlde getirir ve kanat çırparak suyunu uçurur; su yeterince çekilince göz mumla kapatılır. Bal hasat zamanını belirleyen şey takvim değil, bu kapatma ve nem durumudur. Aşağıda üç ölçütü, mevsim ve bölge farkını, adım adım hasat işlemini ve en yaygın hataları anlatıyoruz.
@@ -343,7 +343,7 @@ Arı kovanında çerçeveyi kaldırdığınızda göz önünde dolu görünen pe
 | Sallama testi | Çerçeve sallanınca bal fırlamaz | Gözlerden bal sıçrar ya da damlar |
 | Nem (refraktometre) | Yaklaşık yüzde 18,6 ve altı | Yüzde 20'nin üzeri |
 
-Oklahoma State Üniversitesi yayım servisi, bir çerçevenin yaklaşık yüzde 80 gözü mumla kapandığında hasada hazır sayılabileceğini yazar ve çerçeveyi hafifçe sallamayı önerir: Gözlerden bal sızıyorsa bal olgunlaşmamıştır ve çerçeve kovanda bırakılmalıdır ([OSU Extension, bal hasat yöntemleri](https://extension.okstate.edu/fact-sheets/beekeeping-honey-harvest-methods-costs-and-breakeven-calculations)). Hawaii Üniversitesi'nin arıcılık kitapçığı ([Hawaii Üniversitesi Hilo, arıcılık kitapçığı](https://hilo.hawaii.edu/academics/cafnrm/faculty/documents/BeekeepingInHawaiiBooklet.pdf)) ise daha sıkı bir ölçüt kullanır ve yaklaşık yüzde 75 kapalı göz yeterli sayılır; yani kaynaklar yüzde 75-80 arasında değişir ve ne kadar tam kapalı olursa o kadar güvenlidir.
+Oklahoma State Üniversitesi yayım servisi, bir çerçevenin yaklaşık yüzde 80 gözü mumla kapandığında hasada hazır sayılabileceğini yazar ve çerçeveyi hafifçe sallamayı önerir: Gözlerden bal sızıyorsa bal olgunlaşmamıştır ve çerçeve kovanda bırakılmalıdır ([OSU Extension, bal hasat yöntemleri](https://extension.okstate.edu/fact-sheets/beekeeping-honey-harvest-methods-costs-and-breakeven-calculations)). Hawaii Üniversitesi'nin arıcılık kitapçığı ([Hawaii Üniversitesi Hilo, arıcılık kitapçığı](https://hilo.hawaii.edu/academics/cafnrm/faculty/documents/BeekeepingInHawaiiBooklet.pdf)) ise biraz daha esnek bir ölçüt kullanır ve yaklaşık yüzde 75 kapalı gözü yeterli sayar; yani kaynaklar yüzde 75-80 arasında değişir ve ne kadar tam kapalı olursa o kadar güvenlidir.
 
 ## Kapalı petek ne anlatır?
 
@@ -365,13 +365,13 @@ Karar verin | Sızıntı varsa çerçeveyi kovana geri koyun, birkaç gün bekle
 
 Bal refraktometresi, bir damla balın ışığı kırma açısından su oranını okur. Kullanmadan önce cihazı kalibre edin (üreticinin yönergesi), balı oda sıcaklığında ölçün ve birkaç farklı çerçeveden numune alın. Ölçüm yüzde 18-18,6 civarındaysa balı almakta sakınca yoktur. Yüzde 20'nin üstünü almadan önce çerçeveleri kovanda biraz daha bekletin ya da kuru ve havadar bir odada nemini düşürün. Satışa sunulan balın nem ve diğer ölçütleri Türk Gıda Kodeksi Bal Tebliği'yle belirlenir; arıcılar için hazırlanan resmî çiftçi broşürü tebliğin ana başlıklarını özetler ([Tarım ve Orman Bakanlığı, Bal Tebliği çiftçi broşürü](https://arastirma.tarimorman.gov.tr/etae/Belgeler/EgitimBrosur/119-ciftcibro.pdf)). Güncel nem sınırı için tebliğin yürürlükteki metnine bakın.
 
-[ürün:galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm]
-
-Hasat sırasında çerçeveleri kaldırmak bel ve dizi yorar. Galvaniz arı kovanı sehpası ürün açıklamasına göre kovanı yerden yaklaşık 50 cm yükseğe kaldırır, kovan tabanını nemden ve kemirgenden uzak tutar ve eğilmeden çalışmaya izin verir. Sehpa yalnız iskeleti içerir; kovan ve arıcılık ekipmanı pakete dahil değildir.
+Hasat sırasında çerçeveleri kaldırmak bel ve dizi yorar. Kovanı yerden 40–50 cm kadar kaldıran bir sehpa eğilmeden çalışmayı kolaylaştırır, tabanı da nemden ve kemirgenden uzak tutar.
 
 ## Mevsim ve bölge etkisi
 
-Bal hasat zamanı bölgeye ve çiçek akımına göre değişir. Akdeniz kıyısında ilkbaharda narenciye çiçek akımı erken başlar; iç Anadolu'da hasat çoğunlukla yaz aylarına denk gelir; yayla ve orman bölgelerinde geç akımlar yaz sonuna uzayabilir. Oregon State Üniversitesi yayım servisinin arıcılık podcast'inde temmuzda alınan balın nem oranının haziranda alınandan genellikle daha düşük olduğu belirtilir ([OSU Extension, arıcılık görüşmesi](https://extension.oregonstate.edu/podcast/pollination-podcast/56-dr-ramesh-sagili-how-make-lot-honey-year)). Yağışlı ve nemli yıllarda akım uzar, bal geç olgunlaşır. Yerel arıcılar ve il ya da ilçe tarım müdürlüğü, bölgenizin akım takvimi için en iyi kaynaktır. Çevrenizdeki çiçek çeşitliliği de akımı etkiler; bal arısının yanında çalışan diğer tozlayıcıları [yabani arılar ve tozlaşma](/yabani-arilar) yazısında anlattık.
+Bal hasat zamanı bölgeye ve çiçek akımına göre değişir. Akdeniz kıyısında ilkbaharda narenciye çiçek akımı erken başlar; iç Anadolu'da hasat çoğunlukla yaz aylarına denk gelir; yayla ve orman bölgelerinde geç akımlar yaz sonuna uzayabilir. Oregon State Üniversitesi yayım servisinin arıcılık podcast'inde temmuzda alınan balın nem oranının haziranda alınandan genellikle daha düşük olduğu belirtilir ([OSU Extension, arıcılık görüşmesi](https://extension.oregonstate.edu/podcast/pollination-podcast/56-dr-ramesh-sagili-how-make-lot-honey-year)). Yağışlı ve nemli yıllarda akım uzar, bal geç olgunlaşır. Yerel arıcılar ve il ya da ilçe tarım müdürlüğü, bölgenizin akım takvimi için en iyi kaynaktır. Çevrenizdeki çiçek çeşitliliği de akımı etkiler; bal arısının yanında çalışan diğer tozlayıcıları [yabani arılar ve tozlaşma](/yabani-arilar) yazısında anlattık. Kovan çevresine lavanta ve kekik gibi yaz başında çiçek açan aromatik bitkiler ekmek, ana akımlar arasındaki boşlukları doldurmaya yardım eder.
+
+[ürün:arzuman-lavanta-tohumu-100-adet,arzuman-kekik-zahter-tohumu-5-gr]
 
 İlk yıl yeni kovan açan biri için "ilk hasat" beklentisi de gerçekçi olmalıdır. İlk sezon koloni petek ve kışlık stok yapmakla meşguldür; kovanın hazırlığı için [ilk arı kovanı hazırlığı](/ilk-ari-kovani-hazirligi-nisanda-yapilacaklar) yazısına, kovanın yerleşimi için [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazısına bakabilirsiniz.
 

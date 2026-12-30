@@ -9,7 +9,7 @@ seo_baslik: Yazlık Bahçe: Haftada Bir Gelinen Bahçe Bakımı
 seo_aciklama: Yazlık bahçe haftada bir gelince nasıl yaşar? Sulama, malç, bitki seçimi ve hafta sonu bakım düzeni; sebze ve çiçeklerin hangisi seyrek ziyarete uyar.
 ozet: Cuma akşamı yazlığa varıp bahçeyi kurumuş bulmak yaygın bir hayal kırıklığıdır. Haftada bir gelinen bahçede sulama, malç, bitki seçimi ve yerleşim nasıl planlanır; hangi sebze ve çiçekler seyrek ziyarete uyar, hangileri uymaz, anlattık.
 etiketler: yazlık bahçe, seyrek bakım, sulama, malç, damla sulama, hafta sonu bahçesi
-gorsel: bekliyor
+gorsel: p37-yazlik-bahce
 gorsel_alt: Yazlık evin önünde malçlı sebze yatağı, iri saksılar ve damla sulama hattı
 urunler: moduler-yukseltilmis-bahce-yatagi-363-litre, chrysamed-envira-subon-akilli-su-boncuklari-400-gr
 kisaca: Yazlık bahçe haftada bir bakılıyorsa üç şey şart: büyük hacimli kap ya da yatak, kalın malç ve zaman ayarlı ya da kendi kendine sulayan bir düzen. Marul ve fide gibi düzenli su isteyenleri değil; kabak, biber, aromatik otlar ve sardunya gibi kuraklığa dayanıklıları seçin. Hafta sonu sadece kontrol, hasat ve hafif bakım yapın.
@@ -107,7 +107,7 @@ S: Yazlık bahçe haftada bir sulanırsa yaşar mı?
 C: Doğru düzenle evet. Büyük hacimli yatak ya da saksı, kalın malç ve damla sulama yedi günlük aralığı kaldırır. Kuraklığa dayanıklı bitkiler (biberiye, sardunya, biber) seçin; marul ve fesleğen gibi düzenli su isteyenleri yazlığa bırakmayın.
 
 S: Yazlık bahçede en çok işe yarayan şey nedir?
-C: Üçlü bir düzen: büyük hacimli toprak, 5-8 cm kalınlığında malç ve zaman ayarlı damla sulama. Bu üçü birleşince hata payı büyür; hafta sonu işiniz kontrol, hasat ve hafif bakıma iner.
+C: Üçlü bir düzen: büyük hacimli toprak, 5-8 cm kalınlığında malç ve zaman ayarlı damla sulama. Bu üçü birleşince bahçe bir haftalık aralığı rahatça kaldırır; hafta sonu işiniz kontrol, hasat ve hafif bakıma iner.
 
 S: Kendi kendine sulayan kaplar yazlık için uygun mu?
 C: Evet. Illinois ve Maryland Extension, bu kapların hafta sonu evleri ve sık gidemeyen bahçıvanlar için yararlı olduğunu belirtiyor. Haznesi hafta boyunca su verir; yalnızca hazneyi doldurmanız gerekir.

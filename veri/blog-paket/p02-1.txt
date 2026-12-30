@@ -11,7 +11,7 @@ ozet: Yeni ekilen çimin ilk biçimi, köklerin tutunup tutunmadığını sınay
 etiketler: çim biçme, yeni çim, çim bakımı, sonbahar çim
 gorsel: p2-ilk-bicim
 gorsel_alt: Çim biçme makinesiyle biçilen yeşil çim alan
-urunler: dogatech-sonbahar-cim-gubresi-14-14-17, sgs-profesyonel-plastik-tirmik
+urunler: hasturk-kati-solucan-gubresi, sgs-profesyonel-plastik-tirmik
 kisaca: İlk çim biçimi, yeni ekilen çim 8–10 cm boya ulaştığında yapılır; sonbahar ekiminde bu genellikle ekimden 4–6 hafta sonradır. Biçimde yaprak boyunun üçte birinden fazlası alınmaz, çim 5–6 cm'ye indirilir. Bıçaklar keskin, yapraklar kuru, toprak sıkı olmalıdır. İlk biçimden sonra sonbahar gübresi verilebilir.
 @govde
 İlk çim biçimi, yeni bir çim alanı kuran herkesin heyecanla ve biraz da tedirginlikle beklediği andır. Haftalardır sulanan, korunan ve üzerine basılmayan genç çim artık biçme makinesiyle tanışacaktır. Bu biçim doğru yapıldığında çim yan sürgünler vermeye başlar, sıklaşır ve güçlenir. Yanlış zamanda, kör bıçakla ya da ıslak toprakta yapıldığında ise genç bitkiler kökünden sökülür, yapraklar ezilir ve alanda lekeler oluşur. Bu yazıda ilk çim biçiminin zamanını, yöntemini ve sonrasında yapılması gerekenleri anlatıyoruz. Ekimin kendisi için [çim tohumu nasıl ekilir](/cim-tohumu-nasil-ekilir) yazımıza bakabilirsiniz.
@@ -60,7 +60,7 @@ Biçme makineniz yoksa ya da alan çok küçükse keskin bir çim makası da kul
 
 **Gübre:** İlk biçimden yaklaşık bir hafta sonra genç çimi beslemek, köklenmeyi ve kışa dayanıklılığı artırır. Sonbaharda potasyumu yüksek bir çim gübresi tercih edin. Doz ve zamanlama için [sonbahar çim gübresi](/sonbahar-cim-gubresi) yazımız yol gösterecektir.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 **Kullanım:** İlk biçimden sonra hafif kullanım başlayabilir. Yoğun oyun ve futbol gibi kullanımlar için 6–8 hafta daha beklemek gerekir.
 
@@ -125,10 +125,10 @@ ozet: Lahana, brokoli ve karnabahar aynı aileden gelir ve aynı hastalıkları 
 etiketler: lahana, brokoli, karnabahar, lahanagiller, sebze hastalıkları
 gorsel: p2-lahana-hastalik
 gorsel_alt: Kara çürüklük görülen lahana yaprağı
-urunler: beyaz-lahana-fidesi-6-adet, kirmizi-lahana-fidesi-6-adet, jersey-lahana-fidesi-6-adet, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, solucan-gubreli-sebze-topragi
+urunler: beyaz-lahana-fidesi-6-adet, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, solucan-gubreli-sebze-topragi
 kisaca: En yaygın lahana hastalıkları siyah çürüklük (bakteriyel), kök uru (Plasmodiophora), mildiyö, Alternaria yaprak lekesi ve beyaz çürüklüktür. Lahana kurdu, yaprak biti, lahana sineği ve salyangoz ise başlıca zararlılardır. En az 4 yıllık ekim nöbeti, sağlıklı fide, süzek ve kireci dengeli toprak ve hastalıklı bitkilerin uzaklaştırılması en etkili önlemlerdir.
 @govde
-Lahana hastalıkları, kış bahçesinde lahanagil yetiştiren herkesin bilmesi gereken bir konudur. Lahana, karalahana, brokoli, karnabahar ve brüksel lahanası aynı bitki ailesine (Brassicaceae) aittir. Bu yüzden aynı hastalık ve zararlıları paylaşırlar; birinde başlayan sorun kısa sürede diğerlerine geçebilir. Sonbaharda dikilen ve kış boyunca hasat edilen bu sebzeler, uzun yetiştirme dönemleri boyunca farklı risklerle karşılaşır. Bu yazıda lahanagillerde en sık görülen hastalıkları ve zararlıları belirtileriyle tanıtıyor, önleme yollarını anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerektiğinde etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır. Lahananın yetiştirilmesi için [lahana ve karalahana yetiştirme](/lahana-ve-karalahana-yetistirme) yazımıza göz atabilirsiniz.
+Lahana hastalıkları, kış bahçesinde lahanagil yetiştiren herkesin bilmesi gereken bir konudur. Lahana, karalahana, brokoli, karnabahar ve brüksel lahanası aynı bitki ailesine (Brassicaceae) aittir. Bu yüzden aynı hastalık ve zararlıları paylaşırlar; birinde başlayan sorun kısa sürede diğerlerine geçebilir. Sonbaharda dikilen ve kış boyunca hasat edilen bu sebzeler, uzun yetiştirme dönemleri boyunca farklı risklerle karşılaşır. Bu yazıda lahanagillerde en sık görülen hastalıkları ve zararlıları belirtileriyle tanıtıyor, önleme yollarını anlatıyoruz. Bu yazıda ilaç dozu yer almıyor; ruhsatlı ürün gerektiğinde il/ilçe tarım müdürlüğüne ya da bir ziraat mühendisine danışın, etiketteki talimata ve bekleme süresine uyun. Lahananın yetiştirilmesi için [lahana ve karalahana yetiştirme](/lahana-ve-karalahana-yetistirme) yazımıza göz atabilirsiniz.
 
 ## Siyah çürüklük (Xanthomonas campestris)
 
@@ -170,7 +170,7 @@ Lahana hastalıkları, kış bahçesinde lahanagil yetiştiren herkesin bilmesi 
 
 Sonbaharda dikilen lahanalarda kelebek tırtılları ilk haftalarda çok zarar verir. Fideleri ince bir tülle örtmek kelebeklerin yumurta bırakmasını engeller. Yaprak bitlerine karşı ilk adım su püskürtmek ve uğur böceği gibi doğal düşmanları korumaktır.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
 ## Fide döneminde lahanagiller
 
@@ -824,7 +824,7 @@ Pazı ile ıspanak mutfakta benzer şekilde kullanılsa da bahçede farklı davr
 
 Pazının yaprakları ıspanak gibi pişirilir; kalın sapları ise ayrı olarak kavrulabilir ya da zeytinyağlı yemeklerde kullanılabilir. Karadeniz mutfağında pazı çorbası, sarması ve böreği çok sevilir. Genç yapraklar çiğ olarak salatalara da eklenebilir.
 
-Pazı yetiştirme, yeni başlayan bahçıvanlar için bile neredeyse garantili bir başarıdır. Bir kez ekin, aylarca toplayın. Benzer yapraklı sebzeler için [saksıda ıspanak yetiştirme](/saksida-ispanak-yetistirme) yazımıza da göz atabilirsiniz.
+Pazı yetiştirme, yeni başlayan bahçıvanların bile kolayca başarabileceği bir iştir. Bir kez ekip dış yaprakları kademeli toplarsanız aylarca hasat alırsınız. Benzer yapraklı sebzeler için [saksıda ıspanak yetiştirme](/saksida-ispanak-yetistirme) yazımıza da göz atabilirsiniz.
 @sss
 S: Pazı ne zaman ekilir?
 C: İlkbaharda mart-mayıs, sonbaharda ağustos-ekim arasında ekilir. Kıyı bölgelerinde sonbahar ekimi kış boyunca hasat verir.
@@ -968,7 +968,7 @@ ozet: Muşmula, sonbaharın sonunda ağaçtan sert olarak toplanan ve birkaç ha
 etiketler: muşmula, meyve ağacı, sonbahar meyveleri, bahçe ağaçları, unutulmuş meyveler
 gorsel: p2-musmula
 gorsel_alt: Dalında olgunlaşmış kahverengi muşmula meyveleri
-urunler: hasturk-kati-solucan-gubresi, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi
 kisaca: Muşmula yetiştirme kolaydır: Ağaç soğuğa dayanıklıdır, birçok toprakta yetişir ve az hastalık görür. Fidanlar kasım-mart arasında dikilir. Meyveler kasımda, ilk hafif donlardan sonra sert hâlde toplanır ve serin, havadar bir yerde 2–4 hafta bekletilerek yumuşatılır; kahverengileşip yumuşayan meyve yenmeye hazırdır.
 @govde
 Muşmula yetiştirme, eski bahçelerin ve köy evlerinin unutulmaya yüz tutmuş geleneklerinden biridir. Muşmula (Mespilus germanica), anavatanı Anadolu ve Kafkasya olan, binlerce yıldır yetiştirilen bir meyve ağacıdır. Meyvesi diğer meyvelerden farklıdır: Ağaçta asla tam olgunlaşmaz, sert ve buruk hâlde toplanır, ardından birkaç hafta bekletilerek "yumuşatılır". Bu süreçte meyvenin içi kahverengileşir, şekeri artar ve elma püresi ile hurma arasında bir tada kavuşur. Muşmula ağacı soğuğa dayanıklı, az bakım isteyen ve bahçeye süs ağacı gibi görünüm katan bir bitkidir; bu yüzden muşmula yetiştirme yeni başlayanlar için de uygundur. Bu yazıda muşmulanın dikiminden hasadına kadar her şeyi anlatıyoruz.
@@ -1018,8 +1018,6 @@ Muşmula doğal olarak güzel bir form alır ve yoğun budama gerektirmez.
 - **Form budaması:** İlk 3–4 yıl, ağaca 3–4 ana dallı, ortası açık bir form verin.
 - **Bakım budaması:** Kışın, yaprak dökümünden sonra kuru, hastalıklı, birbirine sürtünen ve içe doğru büyüyen dalları kesin.
 - **Meyve dalları:** Muşmula meyvelerini kısa sürgünlerin ucunda verir. Bu sürgünleri gereksiz yere kısaltmayın.
-
-[ürün:budama-makasi]
 
 ## Hasat zamanı
 

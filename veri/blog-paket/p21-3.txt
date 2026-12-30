@@ -87,7 +87,7 @@ Kasım ve aralık aylarında fırtına ve kar riski artar. Branda örtülü göl
 
 ## Özet
 
-Araç gölgeliği seçerken önce aracınızı ölçün, sonra iç genişlik ve giriş yüksekliğini karşılaştırın. Örtüyü iklime göre seçin ve tüm dikmeleri zemine sağlam biçimde sabitleyin. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Araç gölgeliği seçerken önce aracınızı ölçün, sonra iç genişlik ve giriş yüksekliğini karşılaştırın. Örtüyü iklime göre seçin ve tüm dikmeleri zemine sağlam biçimde sabitleyin. Yerinizin ölçüsüyle ürün ölçüsünü karşılaştırırken takılırsanız müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
 @sss
 S: Araç gölgeliği hangi araçlar için uygun?
 C: Kompakt model (3,76 × 4,61 m) hatchback ve kompakt araçlar, uzun model (3,76 × 6,13 m) sedan, SUV ve uzun araçlar içindir. Kendi aracınızın boyunu ve aynalar dahil genişliğini mutlaka ölçün.
@@ -114,7 +114,7 @@ ozet: Kaynak makinesi ya da atölye olmadan kendi ölçünüzde iskelet kurmak m
 etiketler: galvaniz kutu profil, kendin yap, profil konnektörü, kaynaksız raf, modüler iskelet
 gorsel: p21-kutu-profil
 gorsel_alt: Bir atölye tezgâhı üzerinde ölçü şeridi ve kesilmiş metal profiller
-urunler: galvaniz-kutu-profil-30x30x1-2-mm-100-cm, 30x30-mm-kutu-profillerde-uyumlu-dort-kollu-profil-konnektoru-no-4, galvaniz-kutu-profil-30x30x1-2-mm-50-cm
+urunler: 10-mm-kombine-anahtar-acik-agiz-ve-yildiz-uclu, galvaniz-kutu-profil-30x30x1-2-mm-100-cm, 30x30-mm-kutu-profillerde-uyumlu-dort-kollu-profil-konnektoru-no-4, galvaniz-kutu-profil-30x30x1-2-mm-50-cm
 kisaca: Galvaniz kutu profil ve uyumlu konnektörlerle kaynak yapmadan, yalnızca civata ve somunla raf, tezgâh, fide rafı ve gölgelik gibi iskeletler kurulabilir. 30 × 30 × 1,2 mm delikli profiller 10 cm'den 150 cm'ye kadar 15 boyda bulunur ve konnektörlere M6 civatayla bağlanır.
 @govde
 Hazır raflar ve tezgâhlar çoğu zaman ya bir santim büyük ya da bir santim küçük gelir. Garajdaki bir girintiye, seradaki bir duvara ya da balkondaki bir köşeye tam oturan bir iskelet ise genellikle kaynak, kesim ve atölye gerektirir. Galvaniz kutu profil ve uyumlu konnektörlerle bu işi kaynak yapmadan, yalnızca civata ve somunla halledebilirsiniz. Bu yazıda sistemin nasıl çalıştığını, profil ve konnektör seçimini ve birkaç proje fikrini anlatıyoruz.
@@ -148,8 +148,9 @@ Konnektörler kol sayısına ve kolların yönüne göre ayrılır. Mağazamızd
 - Profilinizin 30 × 30 × 1,2 mm ölçüsünde olduğunu kontrol edin.
 - Kol yönlerini görsellerden karşılaştırın; aynı kol sayısındaki konnektörler farklı açılarda ve yönlerde olabilir.
 - Parça numarasını kurulum kılavuzunuzdaki numarayla eşleştirin.
+- M6 civata ve somunlar 10 mm anahtarla sıkılır; iki kişiyle kurulum yapacaksanız ikinci bir anahtar işi hızlandırır.
 
-[ürün:30x30-mm-kutu-profillerde-uyumlu-dort-kollu-profil-konnektoru-no-4]
+[ürün:10-mm-kombine-anahtar-acik-agiz-ve-yildiz-uclu]
 
 ## Proje fikirleri
 
@@ -184,7 +185,7 @@ Profil uçlarındaki kare delikler M6 dibi dört köşe civata ile konnektöre t
 
 ## Özet
 
-Galvaniz kutu profil ve konnektör sistemi, kaynak ve atölye olmadan kendi ölçünüzde sağlam iskeletler kurmanın pratik bir yoludur. İyi bir çizim, doğru profil boyları ve doğru konnektör numaralarıyla raf, tezgâh ve bahçe projelerinizi kendiniz tamamlayabilirsiniz. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Galvaniz kutu profil ve konnektör sistemi, kaynak ve atölye olmadan kendi ölçünüzde sağlam iskeletler kurmanın pratik bir yoludur. İyi bir çizim, doğru profil boyları ve doğru konnektör numaralarıyla raf, tezgâh ve bahçe projelerinizi kendiniz tamamlayabilirsiniz. Hangi boyutun işinize yarayacağını netleştirmek için müşteri hizmetlerimizi (+90 553 727 2929) arayabilirsiniz.
 @sss
 S: Galvaniz kutu profil hangi boylarda bulunur?
 C: 10 cm'den 150 cm'ye kadar 10 cm aralıklarla 15 farklı boy bulunur. Her boy delikli ya da deliksiz seçilebilir; fiyat aynıdır.
@@ -291,7 +292,7 @@ Birkaç günlük bir yolculuğa çıkacaksanız gitmeden önce yatağı derin bi
 
 ## Özet
 
-Bahçe yatağı sulama, takvime değil toprağa bakarak yapılır. Parmak testiyle nemi kontrol edin, seyrek ama derin sulayın, sabah saatlerini tercih edin, malç kullanın ve kışın sulamayı azaltın. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Bahçe yatağı sulama, takvime değil toprağa bakarak yapılır. Parmak testiyle nemi kontrol edin, seyrek ama derin sulayın, sabah saatlerini tercih edin, malç kullanın ve kışın sulamayı azaltın. Ölçü ve kurulum konusundaki sorularınız için müşteri hizmetlerimiz (+90 553 727 2929) hizmetinizdedir.
 @sss
 S: Bahçe yatağı ne sıklıkla sulanmalı?
 C: Sabit bir gün sayısı yoktur. Parmağınızı 3–5 cm toprağa sokun; kuru geliyorsa sulayın. Yazın sık, kışın çok daha seyrek sulama gerekir.
@@ -394,7 +395,7 @@ Pencere kenarında yetiştirdiğiniz bitkilerden birinin hızla zayıfladığın
 
 ## Özet
 
-Pencere önü bahçesi; doğru ışık, drenajlı kaplar, hafif bir toprak ve kolay türlerle kurulur. Taban alanı dar yerlerde dikey bir kule, uzun ve dar bir pencere kenarında ise bir çiçeklik aynı alanda daha fazla bitki yetiştirmeyi sağlar. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Pencere önü bahçesi; doğru ışık, drenajlı kaplar, hafif bir toprak ve kolay türlerle kurulur. Taban alanı dar yerlerde dikey bir kule, uzun ve dar bir pencere kenarında ise bir çiçeklik aynı alanda daha fazla bitki yetiştirmeyi sağlar. Ölçü seçiminde kararsız kalırsanız müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
 @sss
 S: Pencere önü bahçesinde hangi bitkiler yetişir?
 C: Nane, maydanoz, frenk soğanı ve roka yarı gölgeye dayanıklı ve kolay türlerdir. Güney ya da batıya bakan, bol güneş alan pencerelerde fesleğen, kekik ve biberiye de iyi gelişir.

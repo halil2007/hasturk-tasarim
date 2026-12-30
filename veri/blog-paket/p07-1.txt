@@ -11,10 +11,10 @@ ozet: Bahçenizdeki asmanın yaprakları beyaz bir tozla kaplanıyor, salkımlar
 etiketler: asma hastalıkları, bağ bakımı, külleme, mildiyö, üzüm
 gorsel: p7-asma
 gorsel_alt: Sonbaharda sararan yapraklar arasında üzüm salkımı
-urunler: budama-makasi, uzman-2-lt-basincli-el-puskurtucu, kati-solucan-gubresi-20-kg
+urunler: uzman-2-lt-basincli-el-puskurtucu, kati-solucan-gubresi-20-kg
 kisaca: Asma hastalıkları arasında en yaygın olanları külleme, mildiyö ve salkımlarda kurşuni küftür. Küllemede yaprak ve salkımlar beyaz bir tozla kaplanır; mildiyöde yaprak üstünde sarı yağ lekeleri, altında beyaz küf oluşur; kurşuni küf olgun salkımları çürütür. Kış budaması ve bağ temizliği en etkili önlemlerdir.
 @govde
-Asma hastalıkları, köy bağlarından şehirdeki çardaklara kadar üzüm yetiştiren herkesin yakından tanıdığı bir sorundur. Asma, Anadolu'nun binlerce yıllık kültür bitkisidir; ama aynı zamanda hastalıklara en duyarlı meyve türlerinden biridir. Bir yaz sabahı yaprakların beyaz bir tozla kaplandığını, salkımlardaki tanelerin çatlayıp çürüdüğünü ya da yıllardır meyve veren bir kolun aniden kuruduğunu görmek, bağ sahiplerinin en sık yaşadığı hayal kırıklıklarıdır. Bu hastalıkların büyük kısmının kaynağı ise bir önceki yıldan bağda kalan hastalıklı sürgünler, yapraklar ve salkım artıklarıdır. Kış ayları, budama ve temizlikle bu kaynakları azaltmak için en uygun dönemdir. Bu yazıda asmada sık görülen hastalıkları, belirtilerini ve önleme yollarını anlatıyoruz.
+Asma hastalıkları, köy bağlarından şehirdeki çardaklara kadar üzüm yetiştiren herkesin yakından tanıdığı bir sorundur. Asma, Anadolu'nun binlerce yıllık kültür bitkisidir; ama aynı zamanda hastalıklara en duyarlı meyve türlerinden biridir. Bir yaz sabahı yaprakların beyaz bir tozla kaplandığını, salkımlardaki tanelerin çatlayıp çürüdüğünü ya da yıllardır meyve veren bir kolun aniden kuruduğunu görmek, bağ sahiplerinin en sık yaşadığı hayal kırıklıklarıdır. Bu hastalıkların büyük kısmının kaynağı ise bir önceki yıldan bağda kalan hastalıklı sürgünler, yapraklar ve salkım artıklarıdır. Kış ayları, budama ve temizlikle bu kaynakları azaltmak için en uygun dönemdir.
 
 ## 1. Külleme
 
@@ -64,8 +64,6 @@ Asma hastalıklarıyla mücadelenin en önemli bölümü, asmanın yapraksız ol
 4. **Makas hijyeni:** Hastalıklı kolları kestikten sonra makasın ağzını alkolle silin.
 5. **Kesilenleri uzaklaştırın:** Budama artıklarını bağda bırakmayın.
 
-[ürün:budama-makasi]
-
 Kış budamasının genel kurallarını [kış budaması](/kis-budamasi) yazımızda anlattık.
 
 ## Büyüme döneminde önlemler
@@ -108,7 +106,7 @@ gorsel_alt: Toprağa serilmiş odun yongası malçı
 urunler: dogal-tas-podima-beyaz-tamburlu-tas-15-25-mm, biochar-mese-odunu-bazli-karbon-toprak-duzenleyici, kati-solucan-gubresi-20-kg
 kisaca: Malç çeşitleri organik ve inorganik olarak ikiye ayrılır. Saman, kuru yaprak, ağaç kabuğu, kompost ve biçilmiş çim gibi organik malçlar zamanla çürüyerek toprağı besler; sebze ve çiçek tarhları için idealdir. Taş, çakıl ve dekoratif kırma taş gibi inorganik malçlar uzun ömürlüdür; sukulent bahçeleri ve süs alanları için uygundur.
 @govde
-Malç çeşitleri arasında doğru seçimi yapmak, bahçede hem emeğinizi hem de suyunuzu ciddi ölçüde azaltabilir. Malç, toprağın yüzeyini bir örtü gibi kaplayan her türlü malzemeye verilen addır. Doğada ormanın tabanını kaplayan yaprak tabakası, aslında en kusursuz malçtır: toprağı güneşten ve dondan korur, nemi tutar, otların çıkmasını engeller ve çürüdükçe toprağı besler. Bahçede de aynı faydaları sağlamak mümkündür; yeter ki doğru malzemeyi doğru yerde kullanın. Kış ayları, malçın toprağı dondan ve kış yağmurlarının aşındırmasından korumak için en çok işe yaradığı dönemdir. Bu yazıda malç çeşitlerini, avantajlarını ve nerede kullanılmaları gerektiğini anlatıyoruz.
+Malç çeşitleri arasında doğru seçimi yapmak, bahçede hem emeğinizi hem de suyunuzu ciddi ölçüde azaltabilir. Malç, toprağın yüzeyini bir örtü gibi kaplayan her türlü malzemeye verilen addır. Doğada ormanın tabanını kaplayan yaprak tabakası, aslında en kusursuz malçtır: toprağı güneşten ve dondan korur, nemi tutar, otların çıkmasını engeller ve çürüdükçe toprağı besler. Bahçede de aynı faydaları sağlamak mümkündür; yeter ki doğru malzemeyi doğru yerde kullanın. Kış ayları, malçın toprağı dondan ve kış yağmurlarının aşındırmasından korumak için en çok işe yaradığı dönemdir.
 
 ## Malç ne işe yarar?
 
@@ -206,7 +204,7 @@ gorsel_alt: Kışın ortanca dallarında kurumuş çiçek başları
 urunler: budama-makasi, yaban-mersini-ve-ortanca-topragi
 kisaca: Ortanca budama, türüne göre farklı yapılır. En yaygın iri yapraklı ortancalar çiçek tomurcuklarını bir önceki yılın dallarında oluşturur; bu yüzden sonbaharda ve kışta sert budanmaz, yalnızca kış sonunda solmuş çiçek başları ilk sağlıklı göz çiftinin üzerinden kesilir. Yeni dalda çiçek açan salkım ve top ortancalar ise kış sonunda daha sert budanabilir.
 @govde
-Ortanca budama, bahçe sahiplerinin en çok kafasını karıştıran konulardan biridir. Bir yıl kocaman çiçek toplarıyla bahçeyi süsleyen ortanca, ertesi yıl yemyeşil yapraklarına rağmen tek bir çiçek bile açmayabilir. Bu durumun en yaygın nedeni, iyi niyetle ama yanlış zamanda yapılan bir budamadır. Ortanca türlerinin bir kısmı çiçek tomurcuklarını bir önceki yılın dallarında hazırlar; sonbaharda ya da kışın bu dallar kesildiğinde, gelecek yazın çiçekleri de onlarla birlikte gider. Kasım ayı, ortancanın yapraklarını döktüğü ve pek çok kişinin elinin makasa gittiği dönemdir. Bu yazıda ortanca türlerine göre budamanın ne zaman ve nasıl yapılacağını anlatıyoruz.
+Ortanca budama, bahçe sahiplerinin en çok kafasını karıştıran konulardan biridir. Bir yıl kocaman çiçek toplarıyla bahçeyi süsleyen ortanca, ertesi yıl yemyeşil yapraklarına rağmen tek bir çiçek bile açmayabilir. Bu durumun en yaygın nedeni, iyi niyetle ama yanlış zamanda yapılan bir budamadır. Ortanca türlerinin bir kısmı çiçek tomurcuklarını bir önceki yılın dallarında hazırlar; sonbaharda ya da kışın bu dallar kesildiğinde, gelecek yazın çiçekleri de onlarla birlikte gider. Kasım ayı, ortancanın yapraklarını döktüğü ve pek çok kişinin elinin makasa gittiği dönemdir.
 
 ## Önce ortancanızı tanıyın
 
@@ -297,7 +295,7 @@ ozet: Yol kenarlarındaki yabani böğürtlenin tadını bilenler, bahçede yeti
 etiketler: böğürtlen yetiştirme, meyve çalıları, dikensiz böğürtlen, bahçe meyveleri, budama
 gorsel: p7-bogurtlen
 gorsel_alt: Dalda olgun, olgunlaşan ve yeşil böğürtlenler
-urunler: kati-solucan-gubresi-20-kg, budama-makasi, ortanca-bogurtlen-acelya-topragi
+urunler: kati-solucan-gubresi-20-kg, ortanca-bogurtlen-acelya-topragi
 kisaca: Böğürtlen yetiştirme için güneşli, suyu süzen, organik maddece zengin ve hafif asidik bir toprak gerekir. Fideler kasım–mart arasında 1,5–2 m aralıkla dikilir ve bir tel sistemine bağlanır. Böğürtlen meyveyi iki yaşındaki dallarda verir; meyve veren dallar hasattan sonra dipten kesilir, yeni sürgünler gelecek yıla bırakılır.
 @govde
 Böğürtlen yetiştirme, bahçeye kolayca uyum sağlayan, az bakımla bol meyve veren ve neredeyse her bölgede başarıyla yapılabilen bir meyvecilik türüdür. Çocukluğunda yol kenarlarındaki dikenli çalılardan böğürtlen toplamış olanlar, bahçede yetiştirilen dikensiz ve iri meyveli çeşitlerin bambaşka bir deneyim olduğunu kısa sürede fark eder. Böğürtlen yazın hem taze tüketilir hem de reçel, marmelat, şurup ve dondurulmuş meyve olarak yıl boyunca sofraya gelir. Kış ayları, böğürtlen fidanı dikmek ve var olan çalıları düzene sokmak için en uygun dönemdir. Bu yazıda çeşit seçiminden dikime, destek sisteminden budamaya kadar bilmeniz gerekenleri anlatıyoruz.
@@ -390,10 +388,10 @@ ozet: Gül biçimindeki dolgun rozetleri ve pastel renkleriyle echeveria, sukule
 etiketler: echeveria, taş gülü, sukulent bakımı, kaktüs toprağı, sukulent çoğaltma
 gorsel: p7-echeveria
 gorsel_alt: Taşların arasında mavimsi yeşil echeveria rozetleri
-urunler: kaktus-ve-sukulent-topragi, kaktus-kozalak-kare-saksi-015l, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
+urunler: kaktus-ve-sukulent-topragi, serinova-elvan-kaktus-saksi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini
 kisaca: Echeveria, bol ve doğrudan ışık, süzek bir sukulent toprağı ve seyrek sulama isteyen, gül biçimli rozetler oluşturan bir sukulenttir. Toprak tamamen kuruduğunda bolca sulanır; kışın sulama iyice azaltılır. Işık yetersiz kalırsa rozet açılır ve gövde uzar. Yapraktan ve yavru rozetlerden kolayca çoğaltılır.
 @govde
-Echeveria, sukulent sevenlerin en çok ilgi duyduğu bitkilerden biridir. Etli yaprakları açmış bir gül gibi rozet şeklinde dizilir; pembe, mavi, gri, mor ve yeşilin pastel tonlarını taşır. Bazı türlerin yaprakları ince bir pudrayla kaplıdır, bazılarının kenarları kırmızıya çalar. Halk arasında taş gülü olarak da bilinen bu bitki, doğru ışık ve sulamayla yıllarca sıkı ve renkli kalır. Ancak kış aylarında, ışığın azaldığı evlerde rozetlerin açılıp gövdenin uzaması, echeveria sahiplerinin en sık karşılaştığı sorundur. Bu yazıda bu güzel sukulentin ışık, sulama ve toprak ihtiyaçlarını, kış bakımını ve çoğaltmayı anlatıyoruz.
+Echeveria, sukulent sevenlerin en çok ilgi duyduğu bitkilerden biridir. Etli yaprakları açmış bir gül gibi rozet şeklinde dizilir; pembe, mavi, gri, mor ve yeşilin pastel tonlarını taşır. Bazı türlerin yaprakları ince bir pudrayla kaplıdır, bazılarının kenarları kırmızıya çalar. Halk arasında taş gülü olarak da bilinen bu bitki, doğru ışık ve sulamayla yıllarca sıkı ve renkli kalır. Ancak kış aylarında, ışığın azaldığı evlerde rozetlerin açılıp gövdenin uzaması, echeveria sahiplerinin en sık karşılaştığı sorundur.
 
 ## Echeveria türlerini tanıyalım
 
@@ -425,7 +423,7 @@ Echeveria için toprak, suyu birkaç dakika içinde süzen, taneli ve havadar ol
 
 Saksı mutlaka drenaj delikli olmalıdır. Echeveria'nın kökleri yüzeysel olduğu için sığ ve geniş saksılar uygundur. Rozetten biraz geniş bir saksı yeterlidir; çok büyük saksılardaki fazla toprak uzun süre ıslak kalır.
 
-[ürün:kaktus-kozalak-kare-saksi-015l]
+[ürün:serinova-elvan-kaktus-saksi]
 
 ## Besleme
 
@@ -480,7 +478,7 @@ gorsel_alt: Meyve vermiş küçük portakal ağacı
 urunler: hg-narenciye-topragi, limon-agaci-topragi-ozel-organik-karisim, tarim-perliti
 kisaca: Narenciye toprağı süzek, havadar, hafif asidik ve organik maddece orta düzeyde zengin olmalıdır. Narenciye kökleri su birikmesine çok hassastır; ağır ve sürekli ıslak toprakta çürür. Kireçli toprakta ve kireçli suyla sulamada demir alınamaz, genç yapraklar damarlar arasından sararır. Saksıda perlitle hafifletilmiş, narenciyeye uygun bir karışım idealdir.
 @govde
-Narenciye toprağı, saksıda limon, mandalina, portakal ya da kumkuat yetiştirenlerin en çok gözden kaçırdığı konudur. Narenciyeler, parlak yaprakları, mis kokulu çiçekleri ve renkli meyveleriyle evlerin ve balkonların en sevilen bitkilerindendir. Ancak saksıdaki narenciyelerde yaprakların sararması, çiçeklerin ve küçük meyvelerin dökülmesi ve bitkinin yıllar içinde zayıflaması çok sık görülür. Bu sorunların önemli bir kısmının kaynağı ışık ya da gübre değil, köklerin yaşadığı topraktır. Kış ayları, saksıdaki narenciyelerin içeride ya da kapalı balkonda kışı geçirdiği ve toprak sorunlarının en çok ortaya çıktığı dönemdir. Bu yazıda narenciye için doğru toprağın özelliklerini anlatıyoruz.
+Narenciye toprağı, saksıda limon, mandalina, portakal ya da kumkuat yetiştirenlerin en çok gözden kaçırdığı konudur. Narenciyeler, parlak yaprakları, mis kokulu çiçekleri ve renkli meyveleriyle evlerin ve balkonların en sevilen bitkilerindendir. Ancak saksıdaki narenciyelerde yaprakların sararması, çiçeklerin ve küçük meyvelerin dökülmesi ve bitkinin yıllar içinde zayıflaması çok sık görülür. Bu sorunların önemli bir kısmının kaynağı ışık ya da gübre değil, köklerin yaşadığı topraktır. Kış ayları, saksıdaki narenciyelerin içeride ya da kapalı balkonda kışı geçirdiği ve toprak sorunlarının en çok ortaya çıktığı dönemdir.
 
 ## Narenciye kökleri ne ister?
 
@@ -572,9 +570,9 @@ etiketler: ince ve kalın perlit, perlit, toprak karışımı, saksı toprağı,
 gorsel: p7-perlit
 gorsel_alt: Beyaz tanecikli tarım perliti
 urunler: tarim-perliti-200-lt, kalin-tarim-perliti, tarim-perliti, cocopeat-ve-tarim-perliti-avantaj-paketi
-kisaca: İnce ve kalın perlit arasındaki temel fark tane boyudur. İnce perlit (yaklaşık 0,5–2 mm) tohum ekimi, çelik köklendirme ve fide toprakları için uygundur; daha fazla nem tutar. Kalın perlit (yaklaşık 1–3 mm ve üzeri) saksı bitkileri, sukulentler, orkide ve bonsai karışımlarında süzekliği ve havalanmayı artırır.
+kisaca: İnce ve kalın perlit arasındaki temel fark tane boyudur. İnce perlit (yaklaşık 0,5–2 mm) tohum ekimi, çelik köklendirme ve fide toprakları için uygundur; daha fazla nem tutar. Kalın perlit (yaklaşık 2–8 mm) saksı bitkileri, sukulentler, orkide ve bonsai karışımlarında süzekliği ve havalanmayı artırır.
 @govde
-İnce ve kalın perlit, aynı malzemenin iki farklı tane boyudur; ama saksınızdaki etkileri birbirinden oldukça farklıdır. Perlit, volkanik bir camın yüksek sıcaklıkta ısıtılıp patlamış mısır gibi genleşmesiyle elde edilen, beyaz, hafif ve gözenekli bir malzemedir. Toprağa karıştırıldığında havalanmayı ve süzekliği artırır, toprağın sıkışmasını önler ve köklerin nefes almasını sağlar. Ancak tohumdan fide yetiştiren biriyle sukulent ya da orkide yetiştiren birinin ihtiyacı aynı değildir. Kış ayları, ilkbahar ekimleri ve saksı değişimleri için malzemelerin hazırlandığı dönemdir. Bu yazıda perlit tane boylarını, hangi bitki ve karışım için hangisinin uygun olduğunu anlatıyoruz. Perlitin genel özellikleri için [perlit nedir, nasıl kullanılır](/perlit-nedir-nasil-kullanilir) yazımıza göz atabilirsiniz.
+İnce ve kalın perlit, aynı malzemenin iki farklı tane boyudur; ama saksınızdaki etkileri birbirinden oldukça farklıdır. Perlit, volkanik bir camın yüksek sıcaklıkta ısıtılıp patlamış mısır gibi genleşmesiyle elde edilen, beyaz, hafif ve gözenekli bir malzemedir. Toprağa karıştırıldığında havalanmayı ve süzekliği artırır, toprağın sıkışmasını önler ve köklerin nefes almasını sağlar. Ancak tohumdan fide yetiştiren biriyle sukulent ya da orkide yetiştiren birinin ihtiyacı aynı değildir. Kış ayları, ilkbahar ekimleri ve saksı değişimleri için malzemelerin hazırlandığı dönemdir. Perlitin genel özellikleri için [perlit nedir, nasıl kullanılır](/perlit-nedir-nasil-kullanilir) yazımıza göz atabilirsiniz. Bu yazıda perlit tane boylarını, hangi bitki ve karışım için hangisinin uygun olduğunu anlatıyoruz.
 
 ## Tane boyu neyi değiştirir?
 
@@ -674,7 +672,7 @@ gorsel_alt: Sıra hâlinde dikilmiş fındık bahçesi
 urunler: kati-solucan-gubresi-20-kg, 1-ton-solucan-gubresi-fiyati, leonardit-organik-toprak-duzenleyici
 kisaca: Fındık gübreleme, toprak analizine göre planlanmalıdır. Kış aylarında ocak çevresine olgun organik gübre verilir; ilkbaharda, sürgünler uyanmadan önce azotlu besleme iki parçaya bölünerek uygulanır. Potasyum iç doluluğu ve kaliteyi artırır. Gübre ocak dibine değil, dalların izdüşümüne, toprağa karıştırılarak verilmelidir.
 @govde
-Fındık gübreleme, Karadeniz'in yamaçlarında nesiller boyu fındıkla geçinen ailelerin en çok konuştuğu konulardan biridir. Fındık, dünyanın en çok bizim topraklarımızda yetiştirilen meyvelerinden biridir ve verimi, bahçenin bakımına doğrudan bağlıdır. Eğimli araziler, bol yağış ve asitli topraklar fındık için hem avantaj hem de zorluk yaratır: yağmurlar besinleri yıkar, eğim gübrenin akıp gitmesine yol açar. Bu yüzden ne zaman, neyin, nereye verileceğini bilmek, hem verimi hem de gübre harcamasını belirler. Kış ayları, fındık bahçelerinde organik gübre uygulamasının ve ilkbahar beslemesine hazırlığın dönemidir. Bu yazıda fındığın besin takvimini ve uygulama yöntemlerini anlatıyoruz.
+Fındık gübreleme, Karadeniz'in yamaçlarında nesiller boyu fındıkla geçinen ailelerin en çok konuştuğu konulardan biridir. Fındık, dünyanın en çok bizim topraklarımızda yetiştirilen meyvelerinden biridir ve verimi, bahçenin bakımına doğrudan bağlıdır. Eğimli araziler, bol yağış ve asitli topraklar fındık için hem avantaj hem de zorluk yaratır: yağmurlar besinleri yıkar, eğim gübrenin akıp gitmesine yol açar. Bu yüzden ne zaman, neyin, nereye verileceğini bilmek, hem verimi hem de gübre harcamasını belirler. Kış ayları, fındık bahçelerinde organik gübre uygulamasının ve ilkbahar beslemesine hazırlığın dönemidir.
 
 ## Önce toprağı tanıyın
 
@@ -761,10 +759,10 @@ ozet: Kış henüz bitmeden karın içinden beyaz çanlarını sallayan kardelen
 etiketler: kardelen, soğanlı çiçekler, kış çiçekleri, bahçe çiçekleri, galanthus
 gorsel: p7-kardelen
 gorsel_alt: Ağaç altında küme hâlinde açmış kardelenler
-urunler: raco-cicek-ve-bitki-sogani-ekme-aleti, genel-saksi-topragi-ozel-karisim, kati-solucan-gubresi-20-kg
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, kati-solucan-gubresi-20-kg
 kisaca: Kardelen, kış sonunda açan, küçük soğanlı ve çok yıllık bir çiçektir. Soğanlar sonbaharda, eylülden kasım sonuna kadar 7–10 cm derinliğe, yarı gölge ve nemli ama suyu süzen bir yere dikilir. Çiçeklenmeden sonra yapraklar kendiliğinden sararana kadar kesilmez. Doğadaki kardelenler koruma altındadır; soğanlar yalnızca üretim yapan fidanlıklardan alınmalıdır.
 @govde
-Kardelen, kış bahçesinin en zarif ve en sevilen çiçeklerinden biridir. Ocak ve şubat aylarında, bazen karın içinden baş uzatarak açan küçük, beyaz, çan biçimli çiçekleri, baharın yaklaştığını haber veren ilk işaretlerdendir. Ağaçların altında, çit diplerinde ve çim kenarlarında yıllar içinde çoğalarak beyaz bir halıya dönüşen bu küçük kümeler, bahçeye kışın ortasında bile canlılık katar. Kasım ayı, bu minik soğanları toprakla buluşturmak için son fırsatlardan biridir. Bu yazıda kardelen yetiştirmeyi, soğan dikimini ve bakımını anlatıyoruz.
+Kardelen, kış bahçesinin en zarif ve en sevilen çiçeklerinden biridir. Ocak ve şubat aylarında, bazen karın içinden baş uzatarak açan küçük, beyaz, çan biçimli çiçekleri, baharın yaklaştığını haber veren ilk işaretlerdendir. Ağaçların altında, çit diplerinde ve çim kenarlarında yıllar içinde çoğalarak beyaz bir halıya dönüşen bu küçük kümeler, bahçeye kışın ortasında bile canlılık katar. Kasım ayı, bu minik soğanları toprakla buluşturmak için son fırsatlardan biridir.
 
 ## Kardeleni tanıyalım
 
@@ -797,8 +795,6 @@ Sürekli ıslak ve su birikmesi olan yerleri sevmez; soğanlar çürür. Aynı �
 [ürün:kati-solucan-gubresi-20-kg]
 
 Soğan ekme aleti, toprakta aynı derinlikte düzgün çukurlar açarak dikimi hızlandırır ve kolaylaştırır.
-
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
 
 Soğanlı çiçeklerin genel dikim kurallarını [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımızda anlattık.
 
@@ -854,10 +850,10 @@ ozet: Evdeki bitkilerin bir kısmı, ağza alındığında çocuklarda ve evcil 
 etiketler: zehirli ev bitkileri, çocuk güvenliği, evcil hayvan, salon bitkileri, bitki güvenliği
 gorsel: p7-zehirli-bitki
 gorsel_alt: Beyaz desenli geniş yapraklı difenbahya
-urunler: venus-askili-balkon-saksisi-3-1-litre, venus-askili-balkon-saksisi-1-75-litre
+urunler: quik-dogal-kedi-cimi--fileli-, serinova-damla-makrome-askili-saksi
 kisaca: Zehirli ev bitkileri arasında difenbahya, salon sarmaşığı, monstera ve zamioculcas gibi ağızda yanma yapan türler, zakkum gibi ciddi zehirlenmeye yol açan bitkiler ve kediler için çok tehlikeli zambaklar bulunur. Bu bitkiler ulaşılamayacak yerlere konmalı, düşen yapraklar toplanmalıdır. Şüphede 114 aranmalıdır.
 @govde
-Zehirli ev bitkileri konusu, çocuklu ve evcil hayvanlı evlerde bitki seven herkesin bilmesi gereken bir konudur. Salonlarımızı süsleyen pek çok popüler bitki, ağza alındığında ya da çiğnendiğinde ağızda yanma, şişlik, kusma ya da daha ciddi sorunlara yol açabilecek maddeler içerir. Bu, o bitkileri evden çıkarmak gerektiği anlamına gelmez; doğru yerleşim ve birkaç basit önlemle bitkilerle güvenle yaşamak mümkündür. Önemli olan, hangi bitkinin hangi riski taşıdığını bilmek ve buna göre davranmaktır. Kış aylarında çocuklar ve evcil hayvanlar evde daha fazla vakit geçirir; yılbaşına doğru eve yeni bitkiler de girer. Bu yazıda riskli ev bitkilerini, belirtileri ve alınabilecek önlemleri anlatıyoruz.
+Zehirli ev bitkileri konusu, çocuklu ve evcil hayvanlı evlerde bitki seven herkesin bilmesi gereken bir konudur. Salonlarımızı süsleyen pek çok popüler bitki, ağza alındığında ya da çiğnendiğinde ağızda yanma, şişlik, kusma ya da daha ciddi sorunlara yol açabilecek maddeler içerir. Bu, o bitkileri evden çıkarmak gerektiği anlamına gelmez; doğru yerleşim ve birkaç basit önlemle bitkilerle güvenle yaşamak mümkündür. Önemli olan, hangi bitkinin hangi riski taşıdığını bilmek ve buna göre davranmaktır. Kış aylarında çocuklar ve evcil hayvanlar evde daha fazla vakit geçirir; yılbaşına doğru eve yeni bitkiler de girer.
 
 ## Bitkiler neden zehirli olabilir?
 
@@ -904,9 +900,7 @@ Riskli bitkileri evden çıkarmadan da güvenle yaşamak mümkündür:
 - **Çocuklara öğretin:** Çocuklara bitkilerin yenmeyeceğini, toprağın ağza alınmayacağını erkenden öğretin.
 - **Kedilere alternatif sunun:** Kedilerin ot çiğneme ihtiyacını karşılamak için kedi çimi yetiştirmek, salon bitkilerine olan ilgilerini azaltır; yapımını [kedi çimi yetiştirme](/kedi-cimi-yetistirme) yazımızda anlattık.
 
-[ürün:venus-askili-balkon-saksisi-3-1-litre]
-
-[ürün:venus-askili-balkon-saksisi-1-75-litre]
+[ürün:quik-dogal-kedi-cimi--fileli-]
 
 ## Bakım sırasında da dikkat
 

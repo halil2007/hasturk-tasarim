@@ -11,10 +11,10 @@ ozet: Yapraklarda gümüşi, parlak lekeler ve aralarında küçük siyah noktal
 etiketler: trips, salon bitkisi zararlıları, sera zararlıları, gümüşi leke, doğal zararlı kontrolü
 gorsel: p5-trips
 gorsel_alt: Trips zararından gümüşi lekeler oluşmuş fesleğen yaprakları
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-05-lt-basincli-sprey-puskurtucu-k-4
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, uzman-05-lt-basincli-sprey-puskurtucu-k-4
 kisaca: Trips, 1–2 mm boyunda, ince ve uzun yapılı, bitki hücrelerini delip içini emen küçük bir zararlıdır. Yapraklarda gümüşi ya da sarımsı lekeler, lekelerin üzerinde siyah dışkı noktaları, çiçeklerde renk bozulması ve genç yapraklarda şekil bozukluğu tipik belirtilerdir. Bitki ayrılır, yapraklar yıkanır ve doğal ürünler birkaç hafta tekrarlanarak uygulanır.
 @govde
-Trips, salon bitkilerinde, serada ve bahçede sıkça görülen ama küçüklüğü nedeniyle çoğu zaman geç fark edilen bir zararlıdır. Monstera, kauçuk, ficus, orkide, sardunya ya da gül gibi bitkilerinizin yapraklarında gümüşi, parlak lekeler belirmeye başladıysa ve bu lekelerin üzerinde küçük siyah noktalar görüyorsanız, büyük ihtimalle bu zararlıyla karşı karşıyasınız. Bu küçük böcekler hızla çoğalır, uçarak ya da rüzgârla bir bitkiden diğerine kolayca geçer ve toprakta saklanan evreleri sayesinde mücadeleyi zorlaştırır. Kalorifer yanan sıcak ve kuru evler, kış aylarında çoğalmaları için ideal bir ortam sunar. Bu yazıda trips zararını nasıl tanıyacağınızı, yaşam döngüsünü ve onu nasıl kontrol altına alacağınızı anlatıyoruz.
+Trips, salon bitkilerinde, serada ve bahçede sıkça görülen ama küçüklüğü nedeniyle çoğu zaman geç fark edilen bir zararlıdır. Monstera, kauçuk, ficus, orkide, sardunya ya da gül gibi bitkilerinizin yapraklarında gümüşi, parlak lekeler belirmeye başladıysa ve bu lekelerin üzerinde küçük siyah noktalar görüyorsanız, büyük ihtimalle bu zararlıyla karşı karşıyasınız. Bu küçük böcekler hızla çoğalır, uçarak ya da rüzgârla bir bitkiden diğerine kolayca geçer ve toprakta saklanan evreleri sayesinde mücadeleyi zorlaştırır. Kalorifer yanan sıcak ve kuru evler, kış aylarında çoğalmaları için ideal bir ortam sunar.
 
 ## Trips nedir?
 
@@ -52,8 +52,6 @@ Sıcak ortamlarda bu döngü yalnızca iki üç hafta sürer. Bu yüzden tek bir
 
 [ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
-
 **6. Tekrarlayın:** Uygulamaları birkaç hafta boyunca, etikette belirtilen aralıklarla tekrarlayın. Yeni belirti görülmeyene kadar bitkiyi ayrı tutmaya devam edin.
 
 Neem yağının doğru kullanımı için [neem yağı](/neem-yagi) yazımıza bakabilirsiniz.
@@ -68,7 +66,7 @@ Trips mavi renge çekilir. Bitkilerin yakınına asılan mavi yapışkan tuzakla
 
 ## Serada ve bahçede trips
 
-Seralarda trips, domates, biber, salatalık ve çilek gibi sebzelerde ve kesme çiçeklerde önemli bir zararlıdır. Bazı türleri bitki virüslerini de taşıyabilir. Serada yabani otları temizlemek, giriş kapılarına ve havalandırma açıklıklarına ince tül germek, yeni fideleri dikkatle kontrol etmek ve mavi tuzaklarla düzenli izleme yapmak önemlidir. Faydalı böceklerden yırtıcı akarlar ve böcekler, seralarda trips kontrolünde yaygın olarak kullanılır. Geniş çaplı sorunlarda müşteri hizmetlerimize danışın.
+Seralarda trips, domates, biber, salatalık ve çilek gibi sebzelerde ve kesme çiçeklerde önemli bir zararlıdır. Bazı türleri bitki virüslerini de taşıyabilir. Serada yabani otları temizlemek, giriş kapılarına ve havalandırma açıklıklarına ince tül germek, yeni fideleri dikkatle kontrol etmek ve mavi tuzaklarla düzenli izleme yapmak önemlidir. Faydalı böceklerden yırtıcı akarlar ve böcekler, seralarda trips kontrolünde yaygın olarak kullanılır. Geniş çaplı sorunlarda ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın.
 
 Bahçede ise kuru ve sıcak yaz aylarında gül, soğan ve bazı süs bitkilerinde görülür. Doğal düşmanlarını korumak için geniş etkili ilaçlardan kaçınmak, bahçede uzun vadeli bir denge sağlar.
 
@@ -105,10 +103,10 @@ ozet: İlkbaharda yapraklardan önce dallarını ve gövdesini mor pembe çiçek
 etiketler: erguvan, erguvan ağacı, süs ağaçları, çiçekli ağaçlar, fidan dikimi
 gorsel: p5-erguvan
 gorsel_alt: Dalları mor pembe çiçeklerle kaplanmış erguvan
-urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-fidan-topragi
 kisaca: Erguvan (Cercis siliquastrum), güneşli ya da hafif yarı gölge bir yer ve süzek, su tutmayan bir toprak ister; kireçli topraklara ve kurağa dayanıklıdır. Fidanları sonbaharda ya da kış sonunda dikilir. Kökleri derin ve hassas olduğu için genç yaşta dikilmeli, sonradan taşınmamalıdır. İlk yıllarda düzenli sulanır, budamaya pek ihtiyaç duymaz.
 @govde
-Erguvan, ilkbaharın en çarpıcı ağaçlarından biridir. Nisan ayında, henüz tek bir yaprak açmamışken dallarını, hatta gövdesini mor pembe çiçeklerle kaplar ve uzaktan bakıldığında bir renk bulutu gibi görünür. İstanbul'un Boğaz kıyılarını her bahar mora boyayan bu ağaç, Akdeniz havzasının ve ülkemizin doğal bitkilerindendir. Kurağa ve kireçli topraklara dayanıklı olması, uzun ömrü ve az bakım istemesi, onu hem büyük bahçeler hem de küçük avlular için ideal kılar. Yaprakların döküldüğü sonbahar ve kış ayları ise yeni bir erguvan fidanı dikmek için en uygun dönemdir. Bu yazıda yer ve toprak seçiminden dikime, bakımdan tohumdan yetiştirmeye kadar bilmeniz gerekenleri anlatıyoruz.
+Erguvan, ilkbaharın en çarpıcı ağaçlarından biridir. Nisan ayında, henüz tek bir yaprak açmamışken dallarını, hatta gövdesini mor pembe çiçeklerle kaplar ve uzaktan bakıldığında bir renk bulutu gibi görünür. İstanbul'un Boğaz kıyılarını her bahar mora boyayan bu ağaç, Akdeniz havzasının ve ülkemizin doğal bitkilerindendir. Kurağa ve kireçli topraklara dayanıklı olması, uzun ömrü ve az bakım istemesi, onu hem büyük bahçeler hem de küçük avlular için ideal kılar. Yaprakların döküldüğü sonbahar ve kış ayları ise yeni bir erguvan fidanı dikmek için en uygun dönemdir.
 
 ## Erguvanı tanıyalım
 
@@ -196,7 +194,7 @@ gorsel_alt: Saksılarda açmış pembe kasımpatı çiçekleri
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, florist-mantar-onleyici-bitki-spreyi-250-ml
 kisaca: Kasımpatı (krizantem), gün kısaldıkça çiçek açan bir sonbahar bitkisidir. Bol ışık, serin bir ortam ve toprağı düzenli nemli tutan ama su biriktirmeyen sulama ister. Çiçekler bittikten sonra saplar toprağa yakın kesilir; bitki bahçede malçla, saksıda serin ve aydınlık bir yerde kışlatılır. İlkbaharda çelikle ya da bölerek kolayca çoğaltılır.
 @govde
-Kasımpatı, adını açtığı aydan alan ve sonbaharın sonunda bahçelere, balkonlara ve mezarlıklara son rengi taşıyan çiçektir. Sarıdan bordoya, beyazdan mora uzanan renkleri ve küçük papatyalardan iri ponponlara kadar çeşit çeşit formlarıyla, diğer çiçeklerin çoktan solduğu günlerde bile canlılığını korur. Pek çok kişi kasımpatını bir mevsimlik süs bitkisi olarak görüp çiçekleri bittiğinde atar; oysa doğru bakıldığında yıllarca yaşayan ve her sonbahar yeniden çiçek açan çok yıllık bir bitkidir. Bu yazıda çiçeklenme döneminde kasımpatını nasıl uzun süre açık tutacağınızı, çiçekler bittikten sonra ne yapacağınızı ve bitkiyi gelecek yıla nasıl hazırlayacağınızı anlatıyoruz.
+Kasımpatı, adını açtığı aydan alan ve sonbaharın sonunda bahçelere, balkonlara ve mezarlıklara son rengi taşıyan çiçektir. Sarıdan bordoya, beyazdan mora uzanan renkleri ve küçük papatyalardan iri ponponlara kadar çeşit çeşit formlarıyla, diğer çiçeklerin çoktan solduğu günlerde bile canlılığını korur. Pek çok kişi kasımpatını bir mevsimlik süs bitkisi olarak görüp çiçekleri bittiğinde atar; oysa doğru bakıldığında yıllarca yaşayan ve her sonbahar yeniden çiçek açan çok yıllık bir bitkidir.
 
 ## Kasımpatını tanıyalım
 
@@ -228,7 +226,7 @@ Kasımpatı, organik maddece zengin, nemi tutan ama süzek bir toprak ister. Sat
 
 Çiçeklenme sona erdiğinde kasımpatını atmak yerine gelecek yıl için saklayabilirsiniz. Solmuş çiçekleri ve sapları toprağa yakın, 10–15 cm kalacak şekilde kesin. Bitkinin dibinde yeni küçük sürgünler görünüyorsa bu, kasımpatının sağlıklı olduğunu gösterir.
 
-**Bahçede:** Bahçeye dikili kasımpatılarının çoğu kışa dayanıklıdır. Saplar kesildikten sonra bitkinin dibine kalın bir malç tabakası serin; bu, kökleri dondan ve kış yağmurlarının fazla nemi nedeniyle oluşabilecek çürümeden korur. Su biriken yerlerde kasımpatı kışın kolayca çürür; bu yüzden süzek bir yer seçmek önemlidir. Kışa hazırlıkta malçın faydaları için [kış öncesi bahçe temizliği ve malçlama](/kis-oncesi-bahce-temizligi-ve-malclama) yazımıza göz atabilirsiniz.
+**Bahçede:** Bahçe kasımpatılarının çoğu kışa dayanıklıdır; marketten alınan ve serada yetiştirilmiş saksı çeşitleri ise soğuk bölgelerde kışı zor geçirebilir. Saplar kesildikten sonra bitkinin dibine kalın bir malç tabakası serin; bu, kökleri dondan ve kış yağmurlarının fazla nemi nedeniyle oluşabilecek çürümeden korur. Su biriken yerlerde kasımpatı kışın kolayca çürür; bu yüzden süzek bir yer seçmek önemlidir. Kışa hazırlıkta malçın faydaları için [kış öncesi bahçe temizliği ve malçlama](/kis-oncesi-bahce-temizligi-ve-malclama) yazımıza göz atabilirsiniz.
 
 **Saksıda:** Saksıdaki kasımpatı köklerinin donmasını önlemek için saksıyı serin ama donmayan, aydınlık bir yere, örneğin kapalı bir balkona ya da ısıtılmayan bir odaya alın. Kış boyunca toprağı yalnızca hafif nemli tutun; çok az su yeterlidir. İlkbaharda yeni sürgünler başladığında saksıyı yeniden dışarı çıkarın.
 
@@ -282,7 +280,7 @@ gorsel_alt: Yükseltilmiş yatakta yetişen tüy yapraklı kuşkonmaz bitkileri
 urunler: kuskonmaz-fidesi-6-adet, kati-solucan-gubresi-20-kg, moduler-yukseltilmis-bahce-yatagi-363-litre, solucan-gubreli-sebze-topragi
 kisaca: Kuşkonmaz çok yıllık bir sebzedir; bir yatak 15–20 yıl verim verir. Kök pençeler kış sonunda ya da ilkbaharda, süzek ve organik maddece zengin toprakta 15–20 cm derinliğe, 30–40 cm arayla dikilir. İlk iki yıl hasat yapılmaz; üçüncü yıl birkaç hafta, sonraki yıllarda 6–8 hafta hasat edilir. Sonbaharda kuruyan saplar kesilir ve malç serilir.
 @govde
-Kuşkonmaz, sebze bahçesinin en sabırlı ama en cömert bitkilerinden biridir. Çoğu sebze her yıl yeniden ekilirken, kuşkonmaz bir kez doğru yere dikildiğinde on beş, hatta yirmi yıl boyunca her ilkbahar topraktan taze ve gevrek sürgünler verir. Marketlerde pahalı bir sebze olarak görülmesine rağmen, ev bahçesinde yetiştirilmesi oldukça kolaydır; tek gerektirdiği şey başlangıçta doğru hazırlık ve ilk iki yıl boyunca biraz sabırdır. Kış ayları, kuşkonmaz yatağı için yer seçmek, toprağı hazırlamak ve kış sonunda yapılacak dikimi planlamak için en uygun dönemdir. Yatağı olanlar için de kış bakımının zamanıdır. Bu yazıda yer seçiminden dikime, ilk hasattan uzun yıllar sürecek bakıma kadar bilmeniz gerekenleri anlatıyoruz.
+Kuşkonmaz, sebze bahçesinin en sabırlı ama en cömert bitkilerinden biridir. Çoğu sebze her yıl yeniden ekilirken, kuşkonmaz bir kez doğru yere dikildiğinde on beş, hatta yirmi yıl boyunca her ilkbahar topraktan taze ve gevrek sürgünler verir. Marketlerde pahalı bir sebze olarak görülmesine rağmen, ev bahçesinde yetiştirilmesi oldukça kolaydır; tek gerektirdiği şey başlangıçta doğru hazırlık ve ilk iki yıl boyunca biraz sabırdır. Kış ayları, kuşkonmaz yatağı için yer seçmek, toprağı hazırlamak ve kış sonunda yapılacak dikimi planlamak için en uygun dönemdir. Yatağı olanlar için de kış bakımının zamanıdır.
 
 ## Kuşkonmazı tanıyalım
 
@@ -373,10 +371,10 @@ ozet: Zarif, kemerli yapraklarıyla kentia palmiyesi, salon palmiyeleri arasınd
 etiketler: kentia palmiyesi, salon palmiyesi, howea forsteriana, büyük salon bitkileri, az ışıkta yetişen bitkiler
 gorsel: p5-kentia
 gorsel_alt: Kemerli yapraklı kentia palmiyesi
-urunler: areka-palmiyesi-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre
+urunler: areka-palmiyesi-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, serinova-villa-saksi
 kisaca: Kentia palmiyesi (Howea forsteriana), parlak dolaylı ışıkta en iyi gelişir ama az ışığa diğer palmiyelerden daha iyi dayanır. Toprağın üst 3–5 cm'si kuruduğunda sulanır, su birikmesine izin verilmez. Süzek bir toprak ve derin, drenaj delikli bir saksı ister. Yavaş büyür; yaprak uçlarındaki kahverengileşme çoğunlukla kuru hava ya da düzensiz sulamadandır.
 @govde
-Kentia palmiyesi, salon palmiyeleri arasında belki de en zarif ve en uzun ömürlü olanıdır. Koyu yeşil, ince yaprakçıklardan oluşan uzun ve kemerli yaprakları, bir salona tropik bir hava katarken aynı zamanda sade ve şık bir görünüm sunar. Viktorya döneminden beri Avrupa'nın otel lobilerinde, salonlarında ve kış bahçelerinde yetiştirilen bu palmiye, az ışığa, kuru havaya ve serin ortamlara diğer palmiyelerden çok daha iyi dayanır. Bu özellikleri, onu kışın kalorifer yanan evler ve pencereden uzak köşeler için iyi bir seçenek yapar. Bu yazıda kentia palmiyesinin ışık, su ve toprak isteklerini, kahverengi yaprak uçlarının nedenlerini ve uzun yıllar sağlıklı kalması için yapmanız gerekenleri anlatıyoruz.
+Kentia palmiyesi, salon palmiyeleri arasında belki de en zarif ve en uzun ömürlü olanıdır. Koyu yeşil, ince yaprakçıklardan oluşan uzun ve kemerli yaprakları, bir salona tropik bir hava katarken aynı zamanda sade ve şık bir görünüm sunar. Viktorya döneminden beri Avrupa'nın otel lobilerinde, salonlarında ve kış bahçelerinde yetiştirilen bu palmiye, az ışığa, kuru havaya ve serin ortamlara diğer palmiyelerden çok daha iyi dayanır. Bu özellikleri, onu kışın kalorifer yanan evler ve pencereden uzak köşeler için iyi bir seçenek yapar.
 
 ## Kentia palmiyesini tanıyalım
 
@@ -410,7 +408,7 @@ Kentia palmiyesi, süzek, havadar ve organik maddece zengin bir toprak ister. Pa
 
 Palmiyelerin kökleri derine iner ve hassastır; köklerin zedelenmesi bitkiyi uzun süre geriletebilir. Bu yüzden kentia, saksı değişimini sevmez. İki üç yılda bir, kökler saksının altından çıkmaya başladığında, ilkbaharda ve kök topunu bozmadan bir boy büyük, derin bir saksıya alınmalıdır. Saksı mutlaka drenaj delikli olmalıdır.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre]
+[ürün:serinova-villa-saksi]
 
 ## Besleme
 
@@ -465,7 +463,7 @@ gorsel_alt: Çiçek açmış Fransız lavantası
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, tarim-perliti, arzuman-biberiye-tohumu-30-adet
 kisaca: Aromatik bitki toprağı süzek, havadar ve görece fakir olmalı; pH 7–8 idealdir. Lavanta, biberiye, kekik ve adaçayı sürekli ıslak ve aşırı zengin toprakta çürür, kokusunu kaybeder. Saksı toprağına üçte bir perlit ya da iri kum karıştırmak ve drenaj delikli pişmiş toprak saksı kullanmak en iyi sonucu verir.
 @govde
-Aromatik bitki toprağı, balkonda ve bahçede lavanta, biberiye, kekik ya da adaçayı yetiştiren herkesin üzerinde durması gereken bir konudur. Bu bitkilerin çoğu kişinin sandığının aksine zengin, nemli ve bol gübreli bir toprak istemediğini biliyor muydunuz? Akdeniz kıyılarının kurak, taşlık ve güneşli yamaçlarında yetişen bu bitkiler, kökleri sürekli ıslak kaldığında hızla çürür; aşırı beslendiklerinde ise yumuşak, uzun ve kokusu zayıf sürgünler verir. Saksıda lavantasını ya da biberiyesini kaybedenlerin büyük çoğunluğu, sorunun yanlış toprak ve fazla sudan kaynaklandığını bilmez. Kış ayları, bu bitkilerin en çok çürüdüğü dönemdir. Bu yazıda aromatik bitkiler için doğru toprağın özelliklerini, kendi karışımınızı nasıl hazırlayacağınızı ve saksı seçimini anlatıyoruz.
+Aromatik bitki toprağı, balkonda ve bahçede lavanta, biberiye, kekik ya da adaçayı yetiştiren herkesin üzerinde durması gereken bir konudur. Bu bitkilerin çoğu kişinin sandığının aksine zengin, nemli ve bol gübreli bir toprak istemediğini biliyor muydunuz? Akdeniz kıyılarının kurak, taşlık ve güneşli yamaçlarında yetişen bu bitkiler, kökleri sürekli ıslak kaldığında hızla çürür; aşırı beslendiklerinde ise yumuşak, uzun ve kokusu zayıf sürgünler verir. Saksıda lavantasını ya da biberiyesini kaybedenlerin büyük çoğunluğu, sorunun yanlış toprak ve fazla sudan kaynaklandığını bilmez. Kış ayları, bu bitkilerin en çok çürüdüğü dönemdir.
 
 ## Akdeniz bitkileri ne ister?
 
@@ -563,7 +561,7 @@ ozet: Balkonda birkaç saksıdan küçük bir sebze bahçesine kadar, doğru el 
 etiketler: bahçe el aletleri, bahçe seti, el çapası, el küreği, budama makası
 gorsel: p5-el-aletleri
 gorsel_alt: Toprak dolu bahçe el küreği ve küçük saksılar
-urunler: sgs-bahce-seti-3-parca, raco-iki-disli-bahce-el-capasi, budama-makasi
+urunler: sgs-bahce-seti-3-parca, raco-iki-disli-bahce-el-capasi, raco-bahce-el-kuregi
 kisaca: Saksı, balkon ve küçük bahçe için temel bahçe el aletleri; dikim ve saksı doldurma için el küreği, toprağı kabartmak ve ot temizlemek için el çapası, yüzeyi düzeltmek için el tırmığı, budama için keskin bir budama makası ve koruyucu eldivendir. Sağlam bağlantılı, ele oturan saplı ve paslanmaya dayanıklı aletler uzun ömürlüdür.
 @govde
 Bahçe el aletleri, toprakla ilgilenmeye yeni başlayanların ilk ve en önemli yatırımıdır. Balkonda birkaç saksı, terasta bir yükseltilmiş yatak ya da küçük bir sebze bahçesi; hepsinde işin büyük kısmı elde tutulan birkaç aletle yapılır. Doğru aletle yapılan dikim, kökleri zedelemez; ot temizliği kolaylaşır, toprak daha iyi havalanır ve bahçede geçirdiğiniz zaman bir uğraş olmaktan çıkıp keyfe dönüşür. Yanlış ya da kalitesiz aletler ise hem eli yorar hem de kısa sürede kırılıp kullanılamaz hâle gelir. Kış ayları, eksik aletleri tamamlamak ve ilkbahar telaşından önce hazırlıklı olmak için iyi bir zamandır. Bu yazıda temel bir el aleti setini oluşturan parçaları, her birinin ne işe yaradığını ve seçerken nelere dikkat edeceğinizi anlatıyoruz.
@@ -658,10 +656,10 @@ ozet: Bol ve lezzetli domates hasadının sırrı, bitkinin gelişim dönemlerin
 etiketler: domates gübreleme, domates yetiştirme, sebze gübreleme, solucan gübresi, potasyum
 gorsel: p5-domates-gubre
 gorsel_alt: Salkım hâlinde kırmızı domatesler
-urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, guanokalong-extract-sivi-guano-gubresi
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Domates gübreleme üç döneme ayrılır: dikimden önce toprağa bol organik gübre karıştırılır; fide döneminde ölçülü azot verilir; çiçeklenme ve meyve tutumundan sonra potasyum ve kalsiyum ihtiyacı artar, azot azaltılır. Fazla azot bol yaprak ama az meyve verir. Düzenli sulama, çiçek burnu çürüklüğünü önlemek için gübreleme kadar önemlidir.
 @govde
-Domates gübreleme, sebze bahçesi sahiplerinin en çok merak ettiği konulardan biridir. Domates, bahçenin en çok besin isteyen sebzelerindendir; kısa sürede büyük bir bitkiye dönüşür, aylar boyunca çiçek açar ve kilolarca meyve verir. Bu süreçte topraktan çok miktarda besin çeker. Ancak besin ihtiyacı her dönemde aynı değildir: fide döneminde bitki yaprak ve kök oluşturmak için azota, çiçeklenme ve meyve döneminde ise potasyuma ve kalsiyuma ihtiyaç duyar. Bu dengeyi kurmayanlar ya yaprağa kaçmış ama meyve vermeyen bitkilerle ya da çiçek burnu çürük, tatsız meyvelerle karşılaşır. Kış ayları, bir sonraki yılın domates tarhını hazırlamak ve beslemeyi planlamak için en doğru zamandır. Bu yazıda dikim öncesinden hasada kadar domates gübrelemenin takvimini anlatıyoruz.
+Domates gübreleme, sebze bahçesi sahiplerinin en çok merak ettiği konulardan biridir. Domates, bahçenin en çok besin isteyen sebzelerindendir; kısa sürede büyük bir bitkiye dönüşür, aylar boyunca çiçek açar ve kilolarca meyve verir. Bu süreçte topraktan çok miktarda besin çeker. Ancak besin ihtiyacı her dönemde aynı değildir: fide döneminde bitki yaprak ve kök oluşturmak için azota, çiçeklenme ve meyve döneminde ise potasyuma ve kalsiyuma ihtiyaç duyar. Bu dengeyi kurmayanlar ya yaprağa kaçmış ama meyve vermeyen bitkilerle ya da çiçek burnu çürük, tatsız meyvelerle karşılaşır. Kış ayları, bir sonraki yılın domates tarhını hazırlamak ve beslemeyi planlamak için en doğru zamandır.
 
 ## Domatesin besin ihtiyacı
 
@@ -756,10 +754,10 @@ ozet: Yıllardır budanmamış, dalları sıklaşmış ve meyvesi küçülmüş 
 etiketler: ağaç gençleştirme, yaşlı ağaç budama, meyve ağacı budama, kış budaması, meyve ağacı bakımı
 gorsel: p5-genclestirme
 gorsel_alt: Kışın yapraksız ve dalları yayılmış yaşlı elma ağacı
-urunler: budama-makasi, kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Ağaç gençleştirme, yaşlanmış ve sıklaşmış bir meyve ağacının kuru, hastalıklı ve sık dallarını birkaç yıla yayılan bir budamayla çıkararak ışık alan, verimli yeni dallar oluşturmasını sağlamaktır. Budama kışın, ağaç dinlenmedeyken yapılır; bir yılda tacın en fazla üçte biri çıkarılır. Kök bölgesine organik madde eklemek ağacın toparlanmasını hızlandırır.
 @govde
-Ağaç gençleştirme, eski bahçelerde ve yazlık evlerde yıllardır kendi hâline bırakılmış meyve ağaçlarına yeniden hayat vermenin yoludur. Pek çoğumuzun bahçesinde dedemizden, babamızdan kalma, gövdesi kalınlaşmış, dalları birbirine girmiş, tacının içi karanlık ve kurumuş dallarla dolu bir elma, armut ya da erik ağacı vardır. Bu ağaçlar her yıl çiçek açsa da meyveleri küçük, kurtlu ve az olur; meyveler tacın yalnızca en dış ve en üst kısımlarında, ulaşılamayacak yüksekliklerde oluşur. Bu ağaçları kesip yerine yenilerini dikmek yerine, doğru planlanmış bir gençleştirme budamasıyla birkaç yıl içinde yeniden verimli hâle getirmek çoğu zaman mümkündür. Ağaçların dinlendiği kış ayları, bu iş için en doğru zamandır. Bu yazıda yaşlı bir meyve ağacını adım adım nasıl gençleştireceğinizi anlatıyoruz.
+Ağaç gençleştirme, eski bahçelerde ve yazlık evlerde yıllardır kendi hâline bırakılmış meyve ağaçlarına yeniden hayat vermenin yoludur. Pek çoğumuzun bahçesinde dedemizden, babamızdan kalma, gövdesi kalınlaşmış, dalları birbirine girmiş, tacının içi karanlık ve kurumuş dallarla dolu bir elma, armut ya da erik ağacı vardır. Bu ağaçlar her yıl çiçek açsa da meyveleri küçük, kurtlu ve az olur; meyveler tacın yalnızca en dış ve en üst kısımlarında, ulaşılamayacak yüksekliklerde oluşur. Bu ağaçları kesip yerine yenilerini dikmek yerine, doğru planlanmış bir gençleştirme budamasıyla birkaç yıl içinde yeniden verimli hâle getirmek çoğu zaman mümkündür. Ağaçların dinlendiği kış ayları, bu iş için en doğru zamandır.
 
 ## Gençleştirme neden gerekir?
 
@@ -803,8 +801,6 @@ Yaşlı bir ağacı tek bir kışta sert bir şekilde budamak, en sık yapılan 
 Büyük dalları keserken kabuğun yırtılmasını önlemek için üç aşamalı kesim yapın: önce dalın altından, gövdeden 20–30 cm uzakta, dal kalınlığının üçte biri kadar bir kesik açın; ardından bu noktanın biraz dışından üstten keserek dalı düşürün; son olarak kalan kütüğü, dalın gövdeye bağlandığı kabarık halkanın hemen dışından temiz bir kesimle alın. Bu halkaya zarar vermemek, yaranın kendiliğinden kapanmasını sağlar. Kütük bırakmayın; kütükler çürür ve hastalıkların girişine kapı açar.
 
 İnce dallar ve sürgünler için temiz ve keskin bir budama makası, kalın dallar için ise budama testeresi kullanın. Aletleri hastalıklı dallardan sonra alkolle silin.
-
-[ürün:budama-makasi]
 
 Kış budamasının genel kuralları için [budama makası seçimi](/budama-makasi-secimi) yazımıza da göz atabilirsiniz.
 
@@ -851,10 +847,10 @@ ozet: Tatlı ve aromatik meyveleriyle ahududu, ev bahçesinde kolayca yetişen v
 etiketler: ahududu, ahududu yetiştirme, üzümsü meyveler, meyve bahçesi, saksıda meyve
 gorsel: p5-ahududu
 gorsel_alt: Dalında olgunlaşan kırmızı ahududu
-urunler: ortanca-bogurtlen-acelya-topragi, hasturk-kati-solucan-gubresi, budama-makasi
+urunler: ortanca-bogurtlen-acelya-topragi, hasturk-kati-solucan-gubresi
 kisaca: Ahududu güneşli bir yer, hafif asidik, organik maddece zengin ve süzek bir toprak ister. Fidanlar kasım–mart arasında 40–50 cm arayla dikilir ve tel destekle desteklenir. Yazlık çeşitlerde meyve veren iki yıllık saplar hasattan sonra dipten kesilir; iki ürünlü çeşitlerde ise bütün saplar kışın kesilebilir. Düzenli sulama ve malç verimi artırır.
 @govde
-Ahududu, ev bahçesinde yetiştirilebilecek en ödüllendirici meyvelerden biridir. Marketlerde pahalı ve birkaç gün içinde bozulan bu narin meyve, bahçede kolayca yetişir ve doğru bakıldığında dikimden sonraki ikinci yıldan itibaren her yıl kilolarca ürün verir. Dalından yeni koparılmış, güneşle ısınmış bir avuç ahududunun tadı, kutudan çıkanlarla kıyaslanamaz. Ahududu çok yıllık bir bitkidir; bir kez kurulan bir ahududu sırası on yıl ve daha uzun süre verimli kalabilir. Fidanların dinlendiği kış ayları, yeni bir ahududu sırası kurmak için en uygun dönemdir. Bu yazıda çeşit seçiminden dikime, budamadan hasada kadar ahududu yetiştirmenin bütün aşamalarını anlatıyoruz.
+Ahududu, ev bahçesinde yetiştirilebilecek en ödüllendirici meyvelerden biridir. Marketlerde pahalı ve birkaç gün içinde bozulan bu narin meyve, bahçede kolayca yetişir ve doğru bakıldığında dikimden sonraki ikinci yıldan itibaren her yıl kilolarca ürün verir. Dalından yeni koparılmış, güneşle ısınmış bir avuç ahududunun tadı, kutudan çıkanlarla kıyaslanamaz. Ahududu çok yıllık bir bitkidir; bir kez kurulan bir ahududu sırası on yıl ve daha uzun süre verimli kalabilir. Fidanların dinlendiği kış ayları, yeni bir ahududu sırası kurmak için en uygun dönemdir.
 
 ## Ahududuyu tanıyalım
 

@@ -36,11 +36,11 @@ Aynı yıl toprağınızı tanıyın: Toprak analizi yaptırın, su kaynağını
 
 Üçüncüsü fazla ürünün nereye gideceğidir. Üretmek yarı iştir; hasat bir anda geldiğinde elinizdeki kasanın akıbeti de planlanmalıdır. Bir kısmı sofraya, bir kısmı komşuya ve akrabaya gider; kalanı kurutulur, turşu ya da konserve yapılır, kök sebzeler serin yerde saklanır. Saklama yöntemleri için [kışlık sebze saklama](/kislik-sebze-saklama) ve [güneşte kurutma tezgâhı](/kurutma-tezgahi) yazılarına bakın. Bu yıl hangi ürünün gereğinden fazla geldiğini not edin; gelecek sezon ekim miktarını buna göre ayarlayın.
 
-::: takvim
-Birinci yıl | Küçük alanda 2–3 ürün denemesi; toprak ve su ölçümü; zaman ve gider kaydı | 1-12
-İkinci yıl | Kayıt defteri, arazi kullanım hakkının netleşmesi, fazla ürünün paylaşımı ve saklanması | 1-12
-Üçüncü yıl | Büyütme ya da küçük kalma kararı; yeni yatak, hobi serası ya da ek alan planı | 1-12
-:::
+| Yıl | Odak |
+|---|---|
+| Birinci yıl | Küçük alanda 2–3 ürün denemesi; toprak ve su ölçümü; zaman ve gider kaydı |
+| İkinci yıl | Kayıt defteri, arazi kullanım hakkının netleşmesi, fazla ürünün paylaşımı ve saklanması |
+| Üçüncü yıl | Büyütme ya da küçük kalma kararı; yeni yatak, hobi serası ya da ek alan planı |
 
 ## Üçüncü yıl: büyütme kararı
 
@@ -88,9 +88,9 @@ seo_baslik: Köye Taşınmadan Önce: Pratik Hazırlık Listesi
 seo_aciklama: Köye taşınmadan önce su, elektrik, yol, sağlık, internet ve geçim planı nasıl kontrol edilir? Deneme dönemi ve kış hazırlığı için pratik liste.
 ozet: Köye taşınmak güzel bir hayal olabilir, ama kış yolu, su aboneliği, sağlık kuruluşuna uzaklık ve geçim planı gibi sorular önceden cevaplanmazsa pahalıya mal olur. Köye taşınmadan önce kontrol edilecek altyapı, ev, arazi, geçim ve topluluk başlıklarını pratik bir listeye dönüştürdük.
 etiketler: köye taşınmadan önce, köye taşınmak, kırsalda yaşam, hazırlık listesi, köy evi, geçim planı
-gorsel: bekliyor
+gorsel: p30-koye-tasinmadan-once
 gorsel_alt: Karla kaplı bir köy yolunun kenarında taş duvarlı küçük bir ev ve önünde odun yığını
-urunler: hg-bol-verimli-sebze-topragi
+urunler: hg-bol-verimli-sebze-topragi, moduler-yukseltilmis-bahce-yatagi-217-litre
 kisaca: Köye taşınmadan önce su kaynağı ve abonelik, elektrik, kışın yol, en yakın sağlık kuruluşu, internet, ısınma, ev ve arazinin hukuki durumu ve geçim planı kontrol edilir. En güvenli yol, önce kiralık evde bir kış geçirmektir. Bakanlık belgeleri kırsalda yol, su, enerji ve sağlık erişiminin iyileştirilmesi gereken başlıklar olduğunu belirtir.
 @govde
 Şehirden köye taşınmak çoğu kişi için yaz aylarında bir hayaldir: Sabah kuş sesi, kendi domatesi, sessizlik. Kış geldiğinde ise sorular değişir: Yol kapanırsa ne olacak? Su donarsa? En yakın hastane kaç kilometre? Köye taşınmadan önce bu soruları cevaplamak, hayali sürdürülebilir bir yaşama dönüştürmenin ilk adımıdır. Bu yazı bir hazırlık listesidir; geçim ve arazi konuları için bu sitedeki ilgili yazılara bağlantı veriyoruz.
@@ -114,8 +114,6 @@ Isınma | Ev nasıl ısınıyor, yakıt nereden ve ne kadar maliyetle temin edil
 
 Bu listedeki her madde için "evet" ya da "hayır" demek yetmez; kışı hangi koşulda geçireceğinizi gözünüzde canlandırın. Kar yağdı, yol kapandı, elektrik gitti, çocuk ya da yaşlı bir yakınınız hastalandı: Bu senaryoların her birinde ne yapacağınızı yazın. Yedek ısınma, depolanmış su, bir haftalık gıda ve eczane ihtiyaçları için bir hazırlık stoku, kırsalda yaşamın olağan bir parçasıdır. Köy sakinleri kışı böyle geçirir ve size en iyi öneriyi onlar verir. Köy evlerinde güneş enerjisi, elektrik iç tesisatı yenileme ve ısı yalıtımı gibi iyileştirmeleri Bakanlığın bazı projelerinin desteklediği kaynaklarda anlatılır; hangi desteğin sizin için geçerli olduğunu il tarım ve orman müdürlüğünden sorun.
 
-[ürün:hg-bol-verimli-sebze-topragi]
-
 ## Çocuklu ve yaşlı aileler için ek sorular
 
 Çocuğunuz varsa okul durumunu önceden öğrenin: Köyde okul var mı, yoksa en yakın okula ulaşım nasıl sağlanıyor, kışın servis çalışıyor mu? Bakanlık belgelerinin işaret ettiği gibi bazı köylerde okul ve sağlık birimleri kapanmıştır; bu nedenle varsayımla değil, o köy için güncel bilgiyle karar verin. Yaşlı ya da kronik rahatsızlığı olan bir yakınınızla taşınıyorsanız düzenli kullanılan ilaçların temini, kontrol randevuları ve acil durum ulaşımı ilk sırada düşünülmesi gereken başlıklardır.
@@ -130,7 +128,9 @@ Bahçe deposu, sera ya da ek bina düşünüyorsanız önce izin gereklilikleri 
 
 Köye taşınmak, şehirdeki gelirinizi bırakmak anlamına geliyorsa geçim planı hayati önemdedir. Üç soruyu yazılı cevaplayın: Aylık sabit giderlerim ne kadar? Köyde nereden gelir sağlayacağım (uzaktan iş, tarım, hizmet)? Gelir düzensizse ne kadar birikimle ne kadar dayanabilirim? Tarımdan geçinmek istiyorsanız ilk yıllarda başka bir gelir kaynağını sürdürmek en güvenli yoldur; [hobi bahçesinden küçük çiftliğe](/hobi-bahcesinden-kucuk-ciftlige) yazısı üç yıllık bir geçişi anlatıyor.
 
-Kırsalda ilk sezon bahçe kurmak için [hobi bahçesi nasıl kurulur](/hobi-bahcesi-nasil-kurulur) yazısı iyi bir çıkış noktasıdır; ilk yıl az sayıda sebzeyle başlayıp köyün toprağını ve suyunu tanımak, büyük bir ekim planından daha güvenlidir.
+Kırsalda ilk sezon bahçe kurmak için [hobi bahçesi nasıl kurulur](/hobi-bahcesi-nasil-kurulur) yazısı iyi bir çıkış noktasıdır; ilk yıl az sayıda sebzeyle başlayıp köyün toprağını ve suyunu tanımak, büyük bir ekim planından daha güvenlidir. Toprağı tanıyana kadar küçük bir yükseltilmiş yatak, ekimi kontrollü bir alanda başlatmanın kolay bir yoludur.
+
+[ürün:moduler-yukseltilmis-bahce-yatagi-217-litre,hg-bol-verimli-sebze-topragi]
 
 ## Topluluk: komşuluk ve yerel bilgi
 

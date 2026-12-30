@@ -9,7 +9,7 @@ seo_baslik: Mayıs Ayında Gül Bakımı: Besleme, Malç ve Sulama
 seo_aciklama: Mayıs ayında gül bakımı: bahar gübresi, malç, derin sulama, solan çiçek kesimi ve yaprak biti kontrolü için haftalık liste ve tablo.
 ozet: Güllerde tomurcuklar şişmeye başladığında yapılan birkaç iş yaz boyu çiçeği belirler. Mayısta besleme, malçlama, derin sulama, solan çiçek kesimi ve ilk zararlı kontrolünü RHS yönergeleriyle ve haftalık tabloyla anlattık.
 etiketler: gül bakımı, mayıs, gül gübreleme, malç, solan çiçek, yaprak biti, tırmanıcı gül
-gorsel: bekliyor
+gorsel: mayis-ayinda-gul-bakimi
 gorsel_alt: İlk tomurcukları açmak üzere olan pembe bir gül çalısı ve dibinde serili malç
 urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, galvaniz-bahce-kemeri-duz-cati-1-bolum
 kisaca: Mayısta güle üç iş yapılır: bahar besini verilip üzeri malçlanır, kök bölgesi haftada bir derin sulanır ve solan çiçekler düzenli kesilir. Tomurcukta yaprak biti ve yapraktaki leke de bu ayın kontrol listesindedir. Fazla gübre çiçeği değil yaprağı büyütür.
@@ -123,9 +123,9 @@ seo_baslik: Aloe Vera Sararması: Yumuşama ve Pörsüme Nedenleri
 seo_aciklama: Aloe vera sararması yumuşak yaprakla birlikte geliyorsa çoğunlukla aşırı sulama ve kök çürümesidir. Yaprağa dokunarak nedeni ayırın, adım adım kurtarın.
 ozet: Aloe veranın yaprakları sarardı, yumuşadı ya da pörsüdü. Yaprağın sertliğine, renk tonuna ve kök kokusuna bakarak aşırı sulamayı, susuzluğu ve güneş yanığını nasıl ayıracağınızı ve çürüyen bitkiyi nasıl kurtaracağınızı anlattık.
 etiketler: aloe vera, yaprak sararması, kök çürümesi, aşırı sulama, sukulent, saksı toprağı
-gorsel: bekliyor
+gorsel: aloe-vera-sararmasi
 gorsel_alt: Alt yaprakları sararıp yumuşamış aloe vera saksıda, toprak yüzeyi nemli
-urunler: hg-aloe-vera-topragi, tarim-perliti
+urunler: hg-aloe-vera-topragi, tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Aloe vera sararması yumuşak, sulu ve saydam yaprakla birlikte görülüyorsa çoğunlukla aşırı sulama ve kök çürümesidir. Sert ama sararmış yaprak güneş yanığına, ince ve kıvrık yaprak susuzluğa işaret eder. Önce yapraklara dokunun, sonra kökü kontrol edin.
 @govde
 Aloe vera "ölmez bitki" diye bilinir ve tam da bu yüzden sulanır. Bir hafta sonra alt yapraklar sararır, yaprak tutunca elinizde jöle gibi hissedilir. Aloe vera sararması panik gerektirmez ama doğru okunması gerekir: yaprağın sertliğine, sarının tonuna ve kökün kokusuna bakarak nedenini ayırabilirsiniz. Aşağıdaki sınama ve adımlar, bitkiyi sorun yerine neden olarak okumanızı sağlar.
@@ -243,7 +243,7 @@ seo_baslik: Civanperçemi Yetiştirme: Güneş, Toprak ve Bölme
 seo_aciklama: Civanperçemi yetiştirme rehberi: tam güneş, fakir süzek toprak, az sulama ve üç yılda bir bölme ile kuraklığa dayanıklı çok yıllık bitki.
 ozet: Hiç bakmadığınız bahçe köşesinde bile yaz boyu çiçek açan bir çok yıllık arıyorsanız civanperçemi iyi bir aday. Güneş, toprak, sulama, bölerek çoğaltma ve yayılmasını sınırlamayı üniversite ve RHS kaynaklarıyla anlattık.
 etiketler: civanperçemi, Achillea, çok yıllık çiçek, kuraklığa dayanıklı, bölme, kesme çiçek
-gorsel: bekliyor
+gorsel: civanpercemi-yetistirme
 gorsel_alt: Güneşli bir tarhta açmış sarı ve beyaz yassı çiçek salkımlı civanperçemi kümesi
 urunler: tarim-perliti, bahce-yatagi-ciceklik-140x35x30cm-140-litre
 kisaca: Civanperçemi (Achillea) tam güneşte, fakir ve süzek toprakta yetişir. Yerleştikten sonra kuraklığa dayanır. Çok yıllıktır; üç yılda bir bölünerek çoğaltılır. Zengin toprak, fazla gübre ve fazla su bitkiyi gevşetir ve çürütür.
@@ -452,7 +452,7 @@ Tohumdan fideye geçince yön tartışması biter: kök topağı toprağa, gövd
 
 Ekimden önce şu soruları cevaplayın: toprak gevşek ve nemli mi, derinlik paketteki ölçüye uygun mu, toprak sıcaklığı tohumun istediği aralıkta mı, ekim sonrası yüzey kuruyacak mı? Dört soruya "evet" derseniz tohumun yönü artık düşünmeniz gereken konular listesinin en altına iner. Yönü merak ettiğiniz tohum varsa denemeden önce bir iki tohumu şeffaf bir kapta, nemli toprakta ters ve düz ekip büyümesini gözlemek eğlenceli ve öğretici bir yol olur.
 
-## Sorulan yanlış düşünceler
+## Tohum ekimiyle ilgili yaygın yanlış inanışlar
 
 Bahçıvanlar arasında yayılan iki yanlış inanış var. Birincisi, tohumun mutlaka "doğru" yönde ekilmesi gerektiği; oysa bitki yönünü kendisi bulur. İkincisi, ters ekilen tohumun hastalıklı bitki vereceği; böyle bir etki gözlenmez, yalnızca çıkış biraz gecikebilir. Doğru olan, yön kaygısını bırakıp çıkışı belirleyen gerçek etmenlere, yani derinliğe, neme ve sıcaklığa odaklanmaktır.
 
@@ -480,7 +480,7 @@ seo_baslik: Patates Boğaz Doldurma: Zamanı, Yüksekliği, Yeşillenme
 seo_aciklama: Patates boğaz doldurma ne zaman yapılır? Sap 15-20 cm olunca ilk toprak yığma, çiçekten önce ikinci; yeşillenme ve solanin riskini önleyen adımlar burada.
 ozet: Patates sıralarına neden toprak yığdığımız merak edilir; cevap yumruyu ışıktan saklamak. Boğaz doldurmanın zamanını, yüksekliğini, yeşillenen yumruda ne yapılacağını ve kova, çuval ve yatakta nasıl uygulanacağını anlattık.
 etiketler: patates, boğaz doldurma, toprak yığma, yeşillenme, solanin, çapa
-gorsel: bekliyor
+gorsel: patates-bogaz-doldurma
 gorsel_alt: Sıralar halinde yığılmış toprak sırtları ve aralarında yeşil patates bitkileri
 urunler: raco-iki-disli-bahce-el-capasi, hg-bol-verimli-sebze-topragi
 kisaca: Patates boğaz doldurma, bitkinin gövde dibine toprak yığmaktır. Sap 15-20 cm olunca ilk yığma, üç hafta sonra ya da çiçeklenirken ikincisi yapılır. Amaç yumruyu ışıktan saklamaktır; ışık gören yumru yeşillenir ve acılaşır, solanin biriktirir.

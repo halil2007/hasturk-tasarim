@@ -9,7 +9,7 @@ seo_baslik: Yatak Kenarına Kadife ve Nasturtium: Çiçek Şeridi
 seo_aciklama: Koruyucu çiçek şeridi nedir? Yatak kenarına kadife çiçeği ve nasturtium dikmenin nematod ve yaprak biti üzerindeki etkisi, ekim aralığı ve sınırları.
 ozet: Yatak kenarına dikilen kadife çiçeği ve nasturtium (latin çiçeği), sebzeyi tamamen korumaz ama yararlı böcekleri çeker, bazı zararlıları oyalar ve nematod baskısını azaltabilir. Hangi çiçeğin neyi yaptığını, ekim aralığını ve bu yöntemin sınırlarını anlattık.
 etiketler: kadife çiçeği, nasturtium, latin çiçeği, refakatçi bitki, yatak kenarı, çiçek bordür
-gorsel: bekliyor
+gorsel: p32-kadife-latin
 gorsel_alt: Sebze yatağının kenarında sıralanmış turuncu kadife çiçekleri ve yuvarlak yapraklı nasturtium
 urunler: altinvadi-karagoz-kadife-cicegi-tohumu, moduler-yukseltilmis-bahce-yatagi-363-litre, hg-bol-verimli-sebze-topragi
 kisaca: Koruyucu çiçek şeridi, sebze yatağının kenarına dikilen kadife çiçeği ve nasturtium sırasıdır. Kadife toprakta yaşayan nematodlara karşı en iyi destekli seçimdir; nasturtium ise yaprak biti gibi zararlıyı kendine çekip yararlı böcekleri çağırabilir. Böcek sorununu tek başına çözmez; sebze çeşitliliğiyle birlikte destek verir.
@@ -113,9 +113,9 @@ seo_baslik: Maydanoz Neden Geç Çıkar? Çimlenme Süresi ve Püf Noktası
 seo_aciklama: Maydanoz neden geç çıkar? Tohumun yavaş çimlenme nedeni, 2–4 haftalık süre, toprak sıcaklığı, ıslatma, derinlik ve sulama ile çıkışı hızlandırma yolları.
 ozet: Maydanoz tohumu yavaş çimlenir; bu çoğu zaman tohumun bozuk olduğunu değil, soğuk toprak ve kuru yüzeyle uzayan bir süreyi gösterir. Çimlenme süresini, sıcaklık etkisini, ıslatmanın yararını ve çıkmayan tohumda yapılacakları anlattık.
 etiketler: maydanoz, maydanoz tohumu, çimlenme süresi, geç çıkış, tohum ıslatma, toprak sıcaklığı
-gorsel: bekliyor
+gorsel: p32-maydanoz-cimlenme
 gorsel_alt: Nemli toprakta yeni çıkmış, iki ince yapraklı minik maydanoz fideleri
-urunler: arzuman-giant-italiana-maydanoz-tohumu-25-gr, genis-yaprak-maydanoz-fidesi-12-adet, hg-fide-topragi
+urunler: arzuman-giant-italiana-maydanoz-tohumu-25-gr, genis-yaprak-maydanoz-fidesi-12-adet, hg-fide-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Maydanoz tohumu yavaş çimlendiği için geç çıkar: ideal koşullarda 2–4 hafta, soğuk toprakta daha uzun sürer. Tohumu bir gece ılık suda bekletmek, nemli ve ılık toprağa sığ ekmek ve yüzeyi hiç kurutmamak çıkışı hızlandırır. Dört haftada çıkmazsa toprağın sıcaklığına ve ekim derinliğine bakın.
 @govde
 Maydanoz ekersiniz, bir hafta geçer, iki hafta geçer, toprak yine bomboş. Marul üç günde çıkarken maydanoz neden oyalanıyor? Çoğu zaman tohum bozuk değildir; maydanoz kendi doğası gereği yavaş çimlenir. Maydanoz neden geç çıkar sorusunun cevabı üç parçalıdır: tohumun yapısı, toprak sıcaklığı ve yüzeyin nemi. Aşağıda her birini ve çıkışı hızlandırmanın yollarını anlatıyoruz. Maydanozun tüm yetiştirme evreleri için [maydanoz yetiştirme](/maydanoz-yetistirme) yazısına bakabilirsiniz; burada yalnızca çıkış süreci üzerinde duruyoruz.
@@ -217,7 +217,7 @@ seo_baslik: Ev Bitkileri ve Polen Alerjisi: Hangi Bitki Seçilir?
 seo_aciklama: Ev bitkileri ve polen alerjisi: çiçek açan bitkiler polen salar, yaprak bitkileri daha güvenlidir. Küf, toz ve öz suyu da hesaba katan seçim önerileri.
 ozet: Polen alerjisi olanlar için ev bitkisi seçerken çiçek açmayan yaprak bitkileri, rüzgârla değil böcekle tozlaşan türleri ve düşük nemli toprak bakımını öne çıkarmak gerekir. Polen, toprak küfü, toz ve bitki öz suyunun ayrı ayrı nasıl etkileyebileceğini anlattık.
 etiketler: polen alerjisi, ev bitkisi, alerji, yaprak bitkisi, toprak küfü, bitki seçimi
-gorsel: bekliyor
+gorsel: p32-polen-ev
 gorsel_alt: Beyaz duvar önünde, çiçeksiz yeşil yapraklı birkaç salon bitkisi ve temiz saksı yüzeyi
 urunler: salon-bitkilerine-ozel-toprak-karisimi, tarim-perliti, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Polen alerjisi olanlar için evde yaprak bitkileri (çiçek açmayan ya da seyrek açan türler) çiçek açan bitkilerden daha güvenlidir; çünkü polen çiçekten gelir. Rüzgârla yayılan polen alerjiye yol açan asıl polendir; böcekle tozlaşan bitkilerin polenleri ağır ve yapışkandır. Toprak küfü ve toz da ayrı sorun kaynaklarıdır.

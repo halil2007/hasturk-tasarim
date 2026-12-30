@@ -9,7 +9,7 @@ seo_baslik: Bitki Hormonları: Oksin, Sitokinin, Giberellin
 seo_aciklama: Bitki hormonları nedir? Oksin, sitokinin, giberellin ve etilenin köklenme, uç alma, uzama ve olgunlaşmaya etkisi; bahçede nasıl kullanılır?
 ozet: Bitki hormonları, bitkinin kök, sürgün, çiçek ve meyve kararlarını yöneten kimyasal habercilerdir. Oksin köklenmeyi ve uç baskınlığını, sitokinin yan tomurcuğu, giberellin boy uzamasını, etilen olgunlaşmayı yönetir. Her birinin bahçedeki pratik karşılığını anlattık.
 etiketler: bitki hormonları, oksin, sitokinin, giberellin, etilen, uç alma, köklendirme
-gorsel: bekliyor
+gorsel: p32-bitki-hormon
 gorsel_alt: Filizlenen bir çeliğin köklerini gösteren cam kavanoz ve yanında pens edilmiş genç fesleğen
 urunler: tarim-perliti, hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Bitki hormonları, bitkinin kendi ürettiği kimyasal habercilerdir. Oksin köklenmeyi destekler ve tepe tomurcuğunun yan tomurcukları baskılamasını sağlar; sitokinin yan tomurcukları uyandırır; giberellin boy uzamasını artırır; etilen gazı meyve olgunlaşmasını ve yaprak dökümünü tetikler. Uç alma ve çelik köklendirme bu bilgilerin pratiğidir.
@@ -113,9 +113,9 @@ seo_baslik: Taze Sebze Ambalajlama: Kasa, Etiket ve Görünüm
 seo_aciklama: Taze sebze ambalajlama: hasattan sonra soğutma, temizlik, sınıflama, kasa seçimi, etiket ve görünüm. Hobi bahçıvanı için kasaya hazırlama rehberi.
 ozet: Taze sebzeyi kasaya ya da hediye sepetine koyarken ambalajlama, hasat sonrası işlemlerin son halkasıdır. Hasattan hemen sonra serin tutmayı, temizlik ve sınıflamayı, kasa ve ambalaj seçimini, etiket bilgisini ve görünümü anlattık.
 etiketler: sebze ambalajlama, kasa, etiket, hasat sonrası, soğutma, küçük üretici
-gorsel: bekliyor
+gorsel: p32-sebze-kasa
 gorsel_alt: Pazar tezgahında temiz plastik kasalarda sıralanmış taze marul, turp ve salatalık
-urunler: galvaniz-kargo-hazirlama-masasi-iskeleti-alt-rafli-160x85x80-cm, galvaniz-sera-tezgahi-iskeleti-alt-rafli-110x70x80-cm
+urunler: kati-solucan-gubresi-20-kg, hg-bol-verimli-sebze-topragi
 kisaca: Taze sebze ambalajlamada sıra şudur: hasatla birlikte soğutma ve gölge, temizlik, bozuk ürünü ayıklama ve boyuta göre sınıflama, sonra temiz, havalandırmalı ve ezmeyen bir kasaya ya da ambalaja yerleştirme ve etiketleme. Soğutmadaki gecikme çürümeyi belirgin biçimde artırır. Kasaya ürün adı ve hasat tarihi yazmak, önce tüketilecek sebzeyi gösterir.
 @govde
 Güzel yetişmiş sebze, kötü paketlenince hak ettiği değeri bulmaz. Komşuya götürülen bir kasada, bahçe arkadaşlarıyla yapılan bir hasat paylaşımında ya da bayram ziyaretine giden bir sepette alan kişi önce görünüme, ardından tazeliğe ve en sonunda tada bakar. Taze sebze ambalajlama bu yüzden hasadın bittiği değil, emeğin korunduğu aşamadır: Doğru zamanda soğutma, temizlik, sınıflama, kasa ve etiket. Aşağıda hobi bahçıvanının hasat sonrası zincirini adım adım anlatıyoruz.
@@ -168,11 +168,9 @@ Kasa, ürünün korunduğu ve pazara taşındığı kaptır. FAO ambalajın içi
 
 Yaprak sebzeler için sığ ve havalandırmalı kasa, kök sebzeler için derin ve sağlam kasa; yumuşak ürün (domates, çilek) için tek ya da iki kat sıra ve ayırıcı malzeme tercih edilir. Poşet ve film ambalaj, nem kaybını azaltır ama fazla nem çürümeyi artırır; ince delikli poşet iyi bir ara çözümdür. Kasa kullanıyorsanız her kullanımdan sonra yıkayıp kurutun.
 
-[ürün:galvaniz-kargo-hazirlama-masasi-iskeleti-alt-rafli-160x85x80-cm]
-
 ## Paketleme alanını düzenlemek
 
-Paketleme işi, yer ve masa düzeniyle kolaylaşır. Temiz bir tezgah, kasaları sıralayacak raf ve tartı için alan hız kazandırır ve hatayı azaltır. Ürün bilgisine göre galvaniz kargo hazırlama masası iskeleti 160 × 85 cm tabla ölçüsüne göre üretilir; çalışma yüksekliği 80 cm olur ve tabla üzerinde koli, bant, tartı ve etiket aynı yüzeyde durur. Tabla ve alt raf levhası pakete dahil değildir; yıkanabilir bir yüzey seçmek hijyen açısından önemlidir. Seranın ya da bahçenin köşesinde sera tezgahı da ürün ayıklama alanı olarak kullanılabilir. Alan küçük bile olsa temiz ve düzenli olması, ürün kalitesini korur.
+Paketleme işi, yer ve masa düzeniyle kolaylaşır. Temiz bir tezgah, kasaları sıralayacak raf ve tartı için alan hız kazandırır ve hatayı azaltır. Bel hizasında, yaklaşık 80 cm yüksekliğinde bir tezgâh koli, bant, tartı ve etiketi aynı yüzeyde toplar; yıkanabilir bir yüzey seçmek hijyen açısından önemlidir. Seranın ya da bahçenin köşesindeki bir çalışma tezgâhı da ürün ayıklama alanı olarak kullanılabilir. Alan küçük bile olsa temiz ve düzenli olması, ürün kalitesini korur.
 
 ## Etiket: neyi yazmalı?
 
@@ -225,9 +223,9 @@ seo_baslik: Ana Arı Nedir? Kolonide Görevi ve Yaşam Süresi
 seo_aciklama: Ana arı nedir? Kolonideki tek yumurtlayan dişinin görevi, günlük yumurta sayısı, feromon yönetimi, yaşam süresi ve ana arı yenileme nedenleri.
 ozet: Ana arı, kolonide yumurtlayan tek verimli dişidir; yumurtalarıyla koloniyi sürdürür ve feromonlarıyla işçi arıları yönetir. Görevini, günlük yumurta kapasitesini, yaşam süresini, yaşlandığında nasıl değiştirildiğini ve arıcının ne gözlemesi gerektiğini anlattık.
 etiketler: ana arı, arıcılık, kraliçe arı, koloni, ana arı yenileme, arı feromonu
-gorsel: bekliyor
+gorsel: p32-ana-ari
 gorsel_alt: Petek üzerinde işçi arılarla çevrili, işaretli ana arı
-urunler: galvaniz-ari-kovani-sehpasi-4-lu-tek-katli-4-kovanlik-253x41x49-5-cm, galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr
 kisaca: Ana arı, kolonide yumurtlayan tek verimli dişi arıdır. Sağlıklı bir ana arı iyi koşullarda günde 2000'e kadar yumurta bırakabilir; salgıladığı feromonlarla işçi arıların düzenini korur. Yıllarca yaşayabilir ama verimi bir iki yıldan sonra düşer; işçiler zayıflayan ana arıyı yenisiyle değiştirir.
 @govde
 Bir kovanda onbinlerce arı yaşar ama yalnızca bir tanesi koloninin geleceğini belirler: ana arı. Boyu işçilerden uzundur, karnı belirgin biçimde iridir ve bütün gün yumurta bırakır. Ana arı nedir sorusunun cevabı bu yüzden bir "kraliçe" tanımından fazlasıdır; ana arı nedir diye soran herkes aslında koloninin tüm düzenini sormuş olur: Koloninin üreme organı, düzen belirleyicisi ve genetik mirasıdır. Aşağıda görevini, yumurtlama düzenini, feromonlarla koloniyi nasıl yönettiğini, yaşam süresini ve ne zaman değiştirildiğini anlatıyoruz. Arıcılığa yeni başlayanlar için hazırlık için [ilk arı kovanı hazırlığı](/ilk-ari-kovani-hazirligi-nisanda-yapilacaklar), kovan yeri ve sehpa için [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazılarına bakabilirsiniz. Arı sağlığı ve hastalık konusunda veteriner hekime ve il/ilçe tarım müdürlüğüne başvurun.
@@ -246,7 +244,7 @@ Bal arısı kolonisi üç kasttan oluşur: ana arı (dişi, yumurtlar), işçi a
 
 ## Günde kaç yumurta?
 
-University of Florida'nın ana arı yönetimi yayını, sağlıklı bir ana arının günde 2000'e kadar yumurta bırakabildiğini bildiriyor ([UF/IFAS, arıcılıkta ana arı yönetiminin temelleri](https://ask.ifas.ufl.edu/publication/IN1457)). Bu, ana arının bir günde kendi vücut ağırlığının yaklaşık iki katı yumurtası demektir. Yumurtlama mevsime göre değişir: İlkbaharda çiçeklenmeyle birlikte hızlanır, yazın zirve yapar, sonbaharda yavaşlar, kışın neredeyse durur.
+University of Florida'nın ana arı yönetimi yayını, sağlıklı bir ana arının günde 2000'e kadar yumurta bırakabildiğini bildiriyor ([UF/IFAS, arıcılıkta ana arı yönetiminin temelleri](https://ask.ifas.ufl.edu/publication/IN1457)). Bu kadar yumurtanın toplam ağırlığı, ana arının kendi vücut ağırlığına yaklaşır ya da onu aşar. Yumurtlama mevsime göre değişir: İlkbaharda çiçeklenmeyle birlikte hızlanır, yazın zirve yapar, sonbaharda yavaşlar, kışın neredeyse durur.
 
 Yumurtlama hızı koloninin gelişim hızını belirler. Güçlü bir koloni nisan–mayısta hızlı büyür; ana arı zayıfsa koloni küçük kalır ve bal toplama gücü düşer. Bu yüzden arıcı ilkbahar kontrolünde yumurtlama düzenine (petekte düzenli kapalı yavru) bakar.
 
@@ -258,7 +256,7 @@ Pratikte şunu bilmek yeter: Ana arının feromonu azalırsa ya da ana arı öl�
 
 ## Yaşam süresi: kaç yıl?
 
-Bal arısı ana arısı işçiden çok daha uzun yaşar. UF/IFAS yayımı ana arının yedi yılı aşan sürelerde yaşayabildiğini ama verimliliğinin bir iki yıldan sonra belirgin biçimde düştüğünü yazıyor. Tarım arıcılığında bu yüzden ana arılar genellikle bir ya da iki yılda bir değiştirilir. İşçi arılar ise yaz aylarında yalnızca haftalar yaşar; yaz işçileri yaklaşık altı hafta, kışlayan işçiler aylarca yaşar. Bazı kaynaklarda verilen "6 hafta–6 ay" gibi kısa süreler işçi ve erkek arıya aittir, ana arı için geçerli değildir; bu ayrımı karıştırmayın.
+Bal arısı ana arısı işçiden çok daha uzun yaşar. UF/IFAS yayımı ana arının yedi yılı aşan sürelerde yaşayabildiğini ama verimliliğinin bir iki yıldan sonra belirgin biçimde düştüğünü yazıyor. Ticari arıcılıkta bu yüzden ana arılar genellikle bir ya da iki yılda bir değiştirilir. İşçi arılar ise yaz aylarında yalnızca haftalar yaşar; yaz işçileri yaklaşık altı hafta, kışlayan işçiler aylarca yaşar. Bazı kaynaklarda verilen "6 hafta–6 ay" gibi kısa süreler işçi ve erkek arıya aittir, ana arı için geçerli değildir; bu ayrımı karıştırmayın.
 
 | Arı | Tipik ömür |
 |---|---|
@@ -267,11 +265,9 @@ Bal arısı ana arısı işçiden çok daha uzun yaşar. UF/IFAS yayımı ana ar
 | Erkek arı | Sezon (haftalar–aylar) |
 | Ana arı | Yıllar (verim 1–2 yıl sonra düşer) |
 
-[ürün:galvaniz-ari-kovani-sehpasi-4-lu-tek-katli-4-kovanlik-253x41x49-5-cm]
-
 ## Ana arı nasıl yetişir?
 
-Ana arı ve işçi arı aynı yumurtadan çıkar; fark larvanın beslenmesindedir. Ana arı olacak larva, tüm gelişimi boyunca arı sütü (ana arı sütü) ile beslenir; işçi larvaları ise kısa süre arı sütü alıp sonra polen ve bal karışımına geçer. Ana arı larvası özel, aşağı sarkan, fıstık biçimli bir ana arı gözünde gelişir. Yumurtadan çıkması yaklaşık 16 gün sürer. Çıkan genç ana arı, birkaç gün içinde çiftleşme uçuşuna çıkar; havada birkaç erkek arıyla çiftleşir ve hayatı boyunca yumurtlamak için yeterli sperm depolar. Çiftleşmemiş ya da yetersiz çiftleşmiş ana arı döllenmemiş yumurta bırakır; bu yumurtalardan yalnızca erkek arı çıkar ve koloni zayıflar.
+Ana arı ve işçi arı aynı yumurtadan çıkar; fark larvanın beslenmesindedir. Ana arı olacak larva, tüm gelişimi boyunca arı sütü (ana arı sütü) ile beslenir; işçi larvaları ise kısa süre arı sütü alıp sonra polen ve bal karışımına geçer. Ana arı larvası özel, aşağı sarkan, fıstık biçimli bir ana arı gözünde gelişir. Yumurtadan ergin ana arı olarak gözden çıkması yaklaşık 16 gün sürer. Çıkan genç ana arı, birkaç gün içinde çiftleşme uçuşuna çıkar; havada birkaç erkek arıyla çiftleşir ve hayatı boyunca yumurtlamak için yeterli sperm depolar. Çiftleşmemiş ya da yetersiz çiftleşmiş ana arı döllenmemiş yumurta bırakır; bu yumurtalardan yalnızca erkek arı çıkar ve koloni zayıflar.
 
 ## Ana arı neden değiştirilir? (Yenileme)
 
@@ -332,10 +328,10 @@ seo_baslik: Çemen Otu Yetiştirme: Ekim Zamanı ve Hasat
 seo_aciklama: Çemen otu yetiştirme: serin iklim bitkisi, ekim zamanı, sıra ve bitki aralığı, toprak, sulama, yaprak ve tohum hasadı. Bahçe ve saksı için rehber.
 ozet: Çemen otu, serin mevsimi seven tek yıllık bir baklagildir; yaprakları taze, tohumları baharat ve çemen için kullanılır. Ekim zamanını, aralıkları, toprak ve sulama isteğini, yaprak ve tohum hasadını anlattık; kaynakların bölgesel rakamlarını karşılaştırdık.
 etiketler: çemen otu, çemen, Trigonella, baharat bitkisi, baklagil, yeşil yem
-gorsel: bekliyor
+gorsel: p32-cemen
 gorsel_alt: Bahçe yatağında sıra halinde büyüyen üç yapraklı çemen otu fideleri
 urunler: hg-bol-verimli-sebze-topragi, hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-kati-solucan-gubresi
-kisaca: Çemen otu (Trigonella foenum-graecum) serin mevsim bitkisidir; ilkbaharda ya da sonbaharda, güneşli ve süzek toprağa sıra arası yaklaşık 25–30 cm, bitkiler arası 5–10 cm bırakılarak ekilir. Sıcaklar artınca tohuma kalkar. Taze yaprak 4–6 haftada toplanır; tohum için bitki çiçek açıp bakla yapınca ve baklalar renk değiştirince hasat edilir.
+kisaca: Çemen otu (Trigonella foenum-graecum) serin mevsim bitkisidir; ilkbaharda ya da sonbaharda, güneşli ve süzek toprağa sıra arası yaklaşık 25–30 cm, bitkiler arası 5–10 cm bırakılarak ekilir. Sıcaklar artınca tohuma kalkar. Taze yaprak ekimden 3–5 hafta sonra toplanır; tohum için bitki çiçek açıp bakla yapınca ve baklalar renk değiştirince hasat edilir.
 @govde
 Çemen deyince çoğumuzun aklına pastırma kaplanan hamur gelir; oysa çemen aynı zamanda yetiştirilmesi kolay, hızlı büyüyen bir baklagildir. Taze yaprağı sebze ve çorba baharatı, tohumu baharat ve çemen karışımı, otu yem ve yeşil gübre olarak kullanılır. Çemen otu yetiştirme için üç şeyi bilmek yeter: Serin mevsimi sevdiği, sıcakta çabuk tohuma kalktığı ve güneşli, süzek bir toprak istediği. Aşağıda ekim zamanını, aralığı, bakımı ve hasadı kaynaklarla birlikte anlatıyoruz. Kaynak bölgesel olduğu için rakamlarda aralık veriyoruz; kendi bölgenizde yerel tarım müdürlüğünün ve komşu çiftçilerin deneyimini de sorun.
 
@@ -360,7 +356,7 @@ Türkiye'de çemen genellikle Ege, Akdeniz ve Güneydoğu bölgelerinde tarla ve
 
 ## Ekim zamanı
 
-Ekim zamanı iklime bağlıdır. UC Master Gardener'lar Kaliforniya'da yaz sonunda doğrudan ekim yapılmasını öneriyor; Hindistan'ın kuzeyinde ekim ekim sonu–kasım başında, güneyinde ekim ayında ya da haziran–temmuzda yapılıyor; Florida'nın güneyinde eylül–nisan arası ekim yapılır. Yani ortak mantık: Serin dönemde ekin.
+Ekim zamanı iklime bağlıdır. UC Master Gardener'lar Kaliforniya'da yaz sonunda doğrudan ekim yapılmasını öneriyor; Hindistan'ın kuzeyinde tohum ekim ayı sonu ile kasım başında, güneyinde ekim ayında ya da haziran–temmuzda yapılıyor; Florida'nın güneyinde eylül–nisan arası ekim yapılır. Yani ortak mantık: Serin dönemde ekin.
 
 | Bölge | Ekim dönemi (genel) | Not |
 |---|---|---|

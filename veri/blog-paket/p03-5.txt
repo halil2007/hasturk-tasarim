@@ -11,7 +11,7 @@ ozet: Zeytin dayanıklı bir ağaçtır ama birkaç hastalık verimi ciddi şeki
 etiketler: zeytin hastalıkları, halkalı leke, zeytin dal kanseri, verticillium solgunluğu, zeytin bakımı
 gorsel: p3-zeytin-hastalik
 gorsel_alt: Halkalı leke hastalığı görülen zeytin yaprakları
-urunler: budama-makasi, uzman-16-lt-sarjli-ilaclama-pompasi-usr-403, hasturk-kati-solucan-gubresi
+urunler: uzman-16-lt-sarjli-ilaclama-pompasi-usr-403, hasturk-kati-solucan-gubresi
 kisaca: En önemli zeytin hastalıkları halkalı leke (kuş gözü), zeytin dal kanseri, verticillium solgunluğu, kurşuni yaprak lekesi ve antraknozdur. Halkalı leke yağışlı aylarda yaprak döktürür; dal kanseri hasat ve dolu yaralarından girip ur yapar. Havadar budama, yarasız hasat ve hasat sonrası koruma en etkili önlemlerdir.
 @govde
 Zeytin, binlerce yıldır Anadolu'nun taşlı ve kurak yamaçlarında yaşayan, dayanıklılığıyla bilinen bir ağaçtır. Ancak dayanıklı olması, hastalıklardan etkilenmediği anlamına gelmez. Bazı zeytin hastalıkları yaprakları döktürerek verimi yarıya indirebilir, bazıları dallarda urlar oluşturarak ağacı yıllar içinde zayıflatır, bazıları ise genç bir ağacı tek sezonda kurutabilir. Kasım ayı, zeytinde hem hasadın hem de sonbahar yağmurlarının zamanıdır; bu iki etken bir araya geldiğinde birçok hastalık için kapı aralanır. Bu yazıda en sık görülen zeytin hastalıklarını belirtileriyle anlatıyor, hasat ve sonrasında alınacak önlemleri sıralıyoruz.
@@ -54,8 +54,6 @@ Zeytin dal kanseri, bakteriyel bir hastalıktır ve ağaçta açılan yaralardan
 - Urlu dalları kesip bahçeden uzaklaştırın.
 - Her ağaçtan sonra budama aletlerini alkol ya da çamaşır suyuyla dezenfekte edin.
 - Hasat ve dolu sonrası yaraların kapanması için koruyucu uygulamaları ihmal etmeyin.
-
-[ürün:budama-makasi]
 
 ## Verticillium solgunluğu
 
@@ -130,7 +128,7 @@ ozet: Kışın çim büyümeyi yavaşlatır ama bakımı bitmez. Donlu çime bas
 etiketler: kışın çim bakımı, kış çim bakımı, donlu çim, kar küfü, çim makinesi bakımı
 gorsel: p3-kis-cim
 gorsel_alt: Sabah kırağısıyla beyazlamış çim
-urunler: sgs-profesyonel-plastik-tirmik, dogatech-sonbahar-cim-gubresi-14-14-17, cim-kapama-topragi-leonarditli-formul
+urunler: sgs-profesyonel-plastik-tirmik, hasturk-kati-solucan-gubresi, cim-kapama-topragi-leonarditli-formul
 kisaca: Kışın çim bakımında en önemli kurallar şunlardır: Donlu ve kırağılı çime basılmaz, dökülen yapraklar haftalık toplanır, çim kışa 5–6 cm boyda girer, kışın yalnızca kuru ve ılık günlerde hafifçe biçilir, azotlu gübre verilmez ve su biriken yerler havalandırılır. Kar küfüne karşı alan temiz ve havadar tutulur.
 @govde
 Kasımın ortasından itibaren çim büyümesini belirgin şekilde yavaşlatır, soğuk bölgelerde ise neredeyse durdurur; kışın çim bakımı da tam bu noktada başlar. Birçok bahçe sahibi için bu, çim makinesini depoya kaldırıp ilkbahara kadar alanı unutmak demektir. Oysa kış, çimin en savunmasız olduğu dönemdir: Donlu yapraklar kırılgandır, ıslak toprak kolayca sıkışır ve alanda bekleyen yaprak tabakası mantar hastalıklarına davetiye çıkarır. Kış bakımı, yaz bakımı kadar emek istemez, ama birkaç basit kurala uymak ilkbaharda alanın ne kadar hızlı ve düzgün yeşereceğini belirler. Bu yazıda kış aylarında çiminizi korumanın sekiz temel kuralını anlatıyoruz.
@@ -167,7 +165,7 @@ Ilıman bölgelerde çim kış boyunca yavaş da olsa büyür. Boyu 8 cm'yi geç
 
 Kışın verilen azotlu gübre, çimi soğukta yumuşak ve sulu yapraklar üretmeye zorlar; bu yapraklar dondan çabuk etkilenir ve hastalığa açık hâle gelir. Kış öncesi son besleme, potasyumu yüksek ve azotu dengeli bir sonbahar gübresiyle ekim sonu ya da kasım başında tamamlanmış olmalıdır. Ayrıntılar için [sonbahar çim gübresi](/sonbahar-cim-gubresi) yazımıza göz atabilirsiniz.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## 6. Suyu yönetin: Sulama değil, drenaj
 
@@ -267,7 +265,7 @@ Bu bitkiler, uluslararası hayvan sağlığı kuruluşlarının listelerinde ked
 | Pothos (salon sarmaşığı) | Orta | Ağız ve mide tahrişi |
 | Monstera, filodendron | Orta | Ağız ve mide tahrişi |
 | Barış çiçeği (Spathiphyllum) | Orta | Ağız ve mide tahrişi |
-| Zamia (ZZ bitkisi) | Orta | Ağız ve mide tahrişi |
+| ZZ bitkisi (Zamioculcas) | Orta | Ağız ve mide tahrişi |
 | Aloe vera | Orta | Kusma ve ishal |
 | Kalanşo | Orta–yüksek | Kalbi etkileyen maddeler içerir |
 | Kroton | Orta | Süt özsuyu tahriş eder |
@@ -756,7 +754,7 @@ ozet: Yeni bir bahçede gölge ve mahremiyet için hızlı büyüyen bir ağaç 
 etiketler: hızlı büyüyen ağaçlar, gölge ağacı, bahçe ağaçları, çit bitkileri, fidan dikimi
 gorsel: p3-hizli-agac
 gorsel_alt: Bahar başında mor çiçekler açmış pavlonya ağacı
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-fidan-topragi
 kisaca: Bahçe için hızlı büyüyen ağaçlar arasında pavlonya, kavak, söğüt, yalancı akasya, çınar, meyvesiz dut, gladiçya ve leylandi öne çıkar. Bu ağaçlar birkaç yılda gölge verir, ancak çoğunun odunu kırılgan, kökleri yayılgan ve su ihtiyacı yüksektir. Binalardan, borulardan ve kanalizasyondan yeterli uzaklıkta, kasım–mart arasında dikilmelidir.
 @govde
 Yeni bir eve taşındınız, bahçe çıplak ve güneş her yeri kavuruyor. Komşunun penceresi tam karşıda, yazın oturacak gölgeli bir köşe yok. Bu durumda akla gelen ilk istek, birkaç yıl içinde büyüyüp gölge verecek bir ağaçtır. Hızlı büyüyen ağaçlar bu isteğe cevap verir; ama hızın bir bedeli vardır. Çok hızlı büyüyen ağaçların çoğu kırılgan oduna, yayılgan köklere ve yüksek su ihtiyacına sahiptir; bazıları da birkaç on yıl sonra yaşlanıp sorun çıkarmaya başlar. Bu yazıda bahçeler için en çok tercih edilen hızlı büyüyen ağaçları avantaj ve dezavantajlarıyla birlikte anlatıyor, doğru seçim ve doğru yerleşim için ipuçları veriyoruz.

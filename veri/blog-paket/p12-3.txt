@@ -490,7 +490,7 @@ ozet: Orkidede sararan bir yaprak her zaman kötü haber değildir; bazen yalnı
 etiketler: orkide, phalaenopsis, orkide bakımı, kök çürümesi, sararan yaprak
 gorsel: p12-orkide-sari
 gorsel_alt: Beyaz çiçekli, geniş yeşil yapraklı phalaenopsis orkide bitkisi
-urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini, tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml
+urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini
 kisaca: Orkidede en alttaki tek yaprağın yavaşça sararıp düşmesi çoğu zaman doğal yaşlanmadır. Birden fazla yaprağın aynı anda sararması ise genellikle fazla su ve kök çürümesine, doğrudan güneşe, soğuğa, besin eksikliğine ya da yaprak arasında kalan suya bağlıdır. Önce köklere bakmak, sarı yaprağın yerini ve dokusunu incelemek doğru teşhisin anahtarıdır.
 @govde
 Orkide yaprakları neden sararır sorusu, orkide sahiplerinin en sık sorduğu sorulardan biridir. Phalaenopsis orkidelerin geniş, parlak yeşil yaprakları bitkinin sağlığını en açık şekilde gösteren göstergedir. Bir yaprak sarardığında endişelenmek doğaldır. Ancak her sararan yaprak bir sorunun işareti değildir. Bu yazıda doğal yaşlanmayı gerçek sorunlardan ayırmayı, sararmanın nedenlerini ve orkidenizi kurtarmak için yapmanız gerekenleri anlatıyoruz.
@@ -555,7 +555,7 @@ Işık konusunda orkideler aydınlık ama doğrudan güneş almayan yerleri seve
 
 Uzun süre aynı kabukta kalan orkidelerde kabuk zamanla çürür, sıkışır ve besin değeri azalır. Orkideleri genellikle iki yılda bir yeni kabuğa almak sağlıklı kalmalarını sağlar. Büyüme döneminde orkide besinini önerilen oranın yarısı kadar sulandırarak iki üç haftada bir kullanmak, yaprakların canlı ve yeşil kalmasına yardım eder. Orkide beslemesinin ayrıntıları için [orkide gübreleme](/orkide-gubreleme) yazımıza bakabilirsiniz.
 
-[ürün:florist-konsantre-orkide-besini,tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
+[ürün:florist-konsantre-orkide-besini]
 
 ## Kışın orkide yaprakları
 
@@ -685,7 +685,7 @@ ozet: Ağacın altında küçük meyveler görmek her bahçe sahibini üzer. Ama
 etiketler: meyve dökümü, haziran dökümü, meyve ağacı bakımı, tozlanma, seyreltme
 gorsel: p12-meyve-dokumu
 gorsel_alt: Meyve ağacının altında çimenlerin üzerine dökülmüş küçük ham meyveler
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, hasturk-sivi-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Meyve dökümünün bir kısmı doğaldır: ağaç taşıyamayacağı fazla meyveyi, özellikle ilkbahar sonunda yaşanan haziran dökümüyle bırakır. Sorunlu döküm ise tozlanma eksikliği, çiçeklenmede don, susuzluk, besin dengesizliği, aşırı ürün yükü, zararlılar ve hastalıklardan kaynaklanır. Düzenli sulama, dengeli besleme, doğru budama ve seyreltme dökümü azaltır.
 @govde
 Meyve dökümü, meyve ağacı yetiştiren herkesin bir gün yaşadığı bir durumdur. İlkbaharda ağaç çiçeklerle donanır, küçük meyveler belirmeye başlar ve bol bir hasat hayal edilir. Sonra bir sabah ağacın altında onlarca küçük, yeşil meyve görülür. Bu manzara endişe verici olsa da her meyve dökümü bir sorun değildir. Bu yazıda doğal dökümü sorunlu dökümden ayırmayı ve dökümü azaltmak için neler yapılabileceğini anlatıyoruz. Kış, gelecek sezonun bakım planını yapmak için en uygun zamandır.
@@ -727,9 +727,9 @@ Döküm çok fazlaysa, ağaçta neredeyse hiç meyve kalmıyorsa ya da meyveler 
 3. **Doğru budama:** Kış budaması, ağacın içine ışık ve hava girmesini sağlar, meyve dallarını yeniler ve aşırı ürün yükünü dengeler. Elma için [elma ağacı budama](/elma-agaci-budama) yazımız iyi bir rehberdir.
 4. **Meyve seyreltme:** Çok fazla meyve bağlayan ağaçlarda, haziran dökümünden sonra elle seyreltme yaparak her salkımda bir iki meyve bırakın. Kalan meyveler daha iri olur ve ağaç ertesi yıl da düzenli ürün verir.
 5. **Tozlayıcı çeşit:** Meyve bağlamayan bir ağacınız varsa, yakına uyumlu bir tozlayıcı çeşit dikmeyi düşünün.
-6. **Zararlı takibi:** Dökülen meyveleri düzenli toplayıp bahçeden uzaklaştırın; içlerindeki larvaların toprağa geçip yeni nesil oluşturmasını engellersiniz. İlaçlı mücadele gerekiyorsa ürün ve zamanlama için müşteri hizmetlerimize danışın.
+6. **Zararlı takibi:** Dökülen meyveleri düzenli toplayıp bahçeden uzaklaştırın; içlerindeki larvaların toprağa geçip yeni nesil oluşturmasını engellersiniz. İlaçlı mücadele gerekiyorsa ürün ve zamanlama için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
-[ürün:hasturk-kati-solucan-gubresi,budama-makasi]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Genç ağaçlarda döküm
 

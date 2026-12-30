@@ -14,7 +14,7 @@ gorsel_alt: Altından ısıtılan, şeffaf kapaklı bir fide çimlendirme kabı
 urunler: 45-goz-yuvarlak-fide-viyolu, hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
 kisaca: Fide ısıtma matı, viyol ya da tepsinin altına konan ve toprağı birkaç derece ısıtan ince bir elektrikli ısıtıcıdır. Domates, biber ve patlıcan gibi sıcak seven sebzelerin tohumları ılık toprakta çok daha hızlı ve düzenli çimlenir. Mat yalnız çimlenme döneminde kullanılır; fideler çıkınca kapatılıp bol ışık verilmelidir.
 @govde
-Fide ısıtma matı, kış sonunda evde fide yetiştirmeye başlayanların sıkça duyduğu ama gerçekten gerekli olup olmadığından emin olamadığı bir araçtır. Ocak ve şubat aylarında evlerin pencere önleri, özellikle geceleri, sandığımızdan çok daha soğuktur. Oda sıcaklığı rahat görünse bile camın dibindeki bir viyolün toprağı birkaç derece daha serin kalır. Domates, biber ve patlıcan gibi sıcağı seven sebzelerin tohumları bu serin toprakta ya çok geç çimlenir ya da hiç çimlenmeden çürür. İşte bu noktada toprağı alttan hafifçe ısıtan bir mat büyük fark yaratabilir. Bu yazıda ısıtma matının ne işe yaradığını, hangi tohumlarda gerçekten gerektiğini ve nasıl doğru kullanılacağını anlatıyoruz.
+Fide ısıtma matı, kış sonunda evde fide yetiştirmeye başlayanların sıkça duyduğu ama gerçekten gerekli olup olmadığından emin olamadığı bir araçtır. Ocak ve şubat aylarında evlerin pencere önleri, özellikle geceleri, sandığımızdan çok daha soğuktur. Oda sıcaklığı rahat görünse bile camın dibindeki bir viyolün toprağı birkaç derece daha serin kalır. Domates, biber ve patlıcan gibi sıcağı seven sebzelerin tohumları bu serin toprakta ya çok geç çimlenir ya da hiç çimlenmeden çürür. İşte bu noktada toprağı alttan hafifçe ısıtan bir mat büyük fark yaratabilir.
 
 ## Toprak sıcaklığı neden bu kadar önemli?
 
@@ -139,10 +139,10 @@ ozet: Serada domates yetiştirenlerin sık karşılaştığı yaprak küfü, yap
 etiketler: domates, yaprak küfü, sera hastalıkları, mantar hastalıkları, havalandırma
 gorsel: p15-yaprak-kufu
 gorsel_alt: Bir yaprakta mantar hastalığının oluşturduğu sarımsı ve kahverengi lekeler
-urunler: hasturk-sivi-solucan-gubresi, solucan-gubreli-sebze-topragi
+urunler: hasturk-sivi-solucan-gubresi, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Domates yaprak küfü, özellikle seralarda yüksek nem ve zayıf havalandırmada görülen bir mantar hastalığıdır. Yaprağın üst yüzünde soluk sarı lekeler, alt yüzünde ise kadifemsi, zeytin yeşili ile kahverengi arası bir küf tabakası oluşur. Havalandırma, seyrek dikim, alt yaprakların temizlenmesi ve dayanıklı çeşitler en etkili önlemlerdir.
 @govde
-Domates yaprak küfü, özellikle serada ve tünelde domates yetiştirenlerin karşılaştığı, ilk bakışta besin eksikliğiyle karıştırılabilen bir mantar hastalığıdır. Hastalık genellikle alt yapraklarda başlar ve koşullar uygun olduğunda hızla yukarı doğru yayılır. Yapraklar sararıp kurudukça bitkinin fotosentez yapan alanı azalır; meyveler küçük kalır ve verim düşer. İyi haber şu ki yaprak küfü, büyük ölçüde nem ve havalandırmayla ilgili bir sorundur ve doğru sera yönetimiyle çoğu zaman önlenebilir. Bu yazıda hastalığı nasıl tanıyacağınızı, hangi koşulların onu tetiklediğini ve alınabilecek önlemleri anlatıyoruz.
+Domates yaprak küfü, özellikle serada ve tünelde domates yetiştirenlerin karşılaştığı, ilk bakışta besin eksikliğiyle karıştırılabilen bir mantar hastalığıdır. Hastalık genellikle alt yapraklarda başlar ve koşullar uygun olduğunda hızla yukarı doğru yayılır. Yapraklar sararıp kurudukça bitkinin fotosentez yapan alanı azalır; meyveler küçük kalır ve verim düşer. İyi haber şu ki yaprak küfü, büyük ölçüde nem ve havalandırmayla ilgili bir sorundur ve doğru sera yönetimiyle çoğu zaman önlenebilir.
 
 ## Domates yaprak küfü nasıl tanınır?
 
@@ -186,6 +186,13 @@ Bu nedenle hastalık açık tarlada nadiren ciddi sorun olurken, seralarda, öze
 
 ## Seranın nem yönetimi
 
+| Saat | Seradaki iş |
+| --- | --- |
+| Sabah | Havalandırmayı açın, gece biriken nemi dışarı atın; sulamayı bu saatte yapın |
+| Öğle | Güneşli günlerde yan ve çatı havalandırmaları açık kalsın |
+| Akşamüstü | Sulama yapmayın; serayı soğumadan önce kademeli kapatın |
+| Gece | Soğuk gecelerde hafif ısıtma ile yoğuşmayı azaltın |
+
 Domates yaprak küfü ile mücadelenin temeli, seradaki nemi düşürmektir:
 
 - **Havalandırma:** Güneşli günlerde yan ve çatı havalandırmalarını açın. Sabahları seranın havalandırılması, gece biriken nemin dışarı atılmasını sağlar.
@@ -221,11 +228,11 @@ Hastalık etmeni bitki artıklarında ve sera yüzeylerinde kışı geçirebilir
 
 Kışın serada hangi bitkilerin yetiştirilebileceği için [kışın serada ne yetiştirilir](/kisin-serada-ne-yetistirilir) yazımıza göz atabilirsiniz.
 
-[ürün:solucan-gubreli-sebze-topragi]
-
 ## İlaçlı mücadele hakkında
 
-Hastalık yoğunlaştığında ilaçlı mücadele gündeme gelebilir. Ancak hangi ürünün, hangi dönemde ve nasıl kullanılacağı; yetiştirdiğiniz yere, hasat zamanına ve bölgenizdeki ruhsatlı ürünlere göre değişir. Bu konuda müşteri hizmetlerimize danışmanızı öneririz. Unutmayın ki seradaki nem sorunu çözülmeden yapılan ilaçlama genellikle kalıcı sonuç vermez.
+Hastalık yoğunlaştığında ilaçlı mücadele gündeme gelebilir. Ancak hangi ürünün, hangi dönemde ve nasıl kullanılacağı; yetiştirdiğiniz yere, hasat zamanına ve bölgenizdeki ruhsatlı ürünlere göre değişir. Bu konuda il ya da ilçe tarım ve orman müdürlüğüne veya bir ziraat mühendisine danışın. Unutmayın ki seradaki nem sorunu çözülmeden yapılan ilaçlama genellikle kalıcı sonuç vermez.
+
+[ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi]
 
 ## Ev bahçesinde domates yaprak küfü
 
@@ -243,7 +250,7 @@ S: Domates yaprak küfü açık bahçede görülür mü?
 C: Görülebilir ama nadiren ciddi sorun olur. Hastalık özellikle havalandırması zayıf seralarda ve tünellerde yaygındır.
 
 S: Yaprak küfüne karşı ne yapılmalı?
-C: Sera havalandırılmalı, sulama sabah ve damla ile yapılmalı, bitkiler seyrek dikilmeli, alt ve hastalıklı yapraklar temizlenmeli. İlaçlı mücadele için müşteri hizmetlerimize danışılmalıdır.
+C: Sera havalandırılmalı, sulama sabah ve damla ile yapılmalı, bitkiler seyrek dikilmeli, alt ve hastalıklı yapraklar temizlenmeli. İlaçlı mücadele için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışılmalıdır.
 
 ### YAZI
 slug: ispanak-gubreleme
@@ -261,7 +268,7 @@ gorsel_alt: Toprakta büyüyen, koyu yeşil yapraklı genç ıspanak bitkileri
 urunler: altinvadi-ispanak-tohumu-10-gr, hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Ispanak gübreleme, ekimden önce toprağa karıştırılan olgun organik madde ve gerekirse büyüme döneminde verilen hafif bir destek beslemesinden oluşur. Ispanak yaprak sebzesi olduğu için azota ihtiyaç duyar; ancak aşırı azot yapraklarda nitrat birikmesine ve hastalıklara yol açar. Ispanak nötre yakın, organik maddece zengin toprakları sever.
 @govde
-Ispanak gübreleme, kışlık sebze bahçesi kuranların en çok merak ettiği konulardan biridir. Ispanak, serin havayı seven, kısa sürede hasat edilebilen ve yaprağı için yetiştirilen bir sebzedir. Bu yüzden besin ihtiyacı, meyve için yetiştirilen domates ya da biber gibi sebzelerden farklıdır. Ispanağın en çok ihtiyaç duyduğu besin, yaprak büyümesini sağlayan azottur. Ancak bu, ıspanağa bol miktarda gübre vermek gerektiği anlamına gelmez. Bu yazıda ıspanağı ne zaman, ne ile ve ne ölçüde beslemeniz gerektiğini, yaprak sararmasının nedenlerini ve aşırı beslemenin risklerini anlatıyoruz.
+Ispanak gübreleme, kışlık sebze bahçesi kuranların en çok merak ettiği konulardan biridir. Ispanak, serin havayı seven, kısa sürede hasat edilebilen ve yaprağı için yetiştirilen bir sebzedir. Bu yüzden besin ihtiyacı, meyve için yetiştirilen domates ya da biber gibi sebzelerden farklıdır. Ispanağın en çok ihtiyaç duyduğu besin, yaprak büyümesini sağlayan azottur. Ancak bu, ıspanağa bol miktarda gübre vermek gerektiği anlamına gelmez.
 
 ## Ispanak hangi toprağı sever?
 
@@ -343,6 +350,13 @@ Ispanak sığ köklü bir bitkidir ve toprağın kurumasını sevmez. Kuru topra
 
 ## Hızlı özet
 
+| Aşama | Besleme |
+| --- | --- |
+| Ekimden önce | Olgun kompost ya da solucan gübresi toprağa karıştırılır |
+| Dört beş yapraklı dönem | Yapraklar soluksa hafif bir azot desteği |
+| Kışlık ıspanak | Sonbaharda temel besleme, ilkbaharda büyüme başlayınca hafif destek |
+| Hasattan önceki son haftalar | Azotlu gübre verilmez |
+
 - Ekimden önce toprağa olgun kompost ya da solucan gübresi karıştırın.
 - Büyüme yavaşlarsa hafif bir sıvı destek verin.
 - Kışın soğuk günlerde gübre vermeyin; ilkbaharda büyüme başlayınca destekleyin.
@@ -387,7 +401,7 @@ gorsel_alt: Açık pembe taç yapraklarının ortasında koyu pembe şerit bulun
 urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hasturk-kati-solucan-gubresi, budama-makasi
 kisaca: Akasma yetiştirme için bitkinin yaprakları güneşte, kökleri ise serin ve gölgede olmalıdır. Clematis biraz derine dikilir, ince bir destek ya da tel üzerinde yaprak saplarıyla sarılarak tırmanır. Düzenli sulama, organik maddece zengin toprak ve dipte malç ister. Budama zamanı, çeşidin ait olduğu budama grubuna göre değişir.
 @govde
-Akasma yetiştirme, bahçesindeki çiti, pergolesi ya da çıplak bir duvarı çiçeklerle kaplamak isteyenler için harika bir seçimdir. Akasma, bilimsel adıyla Clematis, çok geniş bir türe ve çeşide sahip, tırmanıcı bir bitkidir. Mor, mavi, pembe, beyaz ve bordo tonlarında, bazen avuç içi büyüklüğünde açan çiçekleri, ilkbahardan sonbahara kadar farklı dönemlerde bahçeyi renklendirir. Ülkemizde de doğal olarak yetişen akasma türleri bulunur; orman kenarlarında ve çalılıklarda ağaçlara tırmanan beyaz çiçekli yabani akasmalara sık rastlanır. Bu yazıda akasmanın dikimini, desteğini, bakımını ve pek çok kişinin kafasını karıştıran budama gruplarını anlatıyoruz.
+Akasma yetiştirme, bahçesindeki çiti, pergolesi ya da çıplak bir duvarı çiçeklerle kaplamak isteyenler için harika bir seçimdir. Akasma, bilimsel adıyla Clematis, çok geniş bir türe ve çeşide sahip, tırmanıcı bir bitkidir. Mor, mavi, pembe, beyaz ve bordo tonlarında, bazen avuç içi büyüklüğünde açan çiçekleri, ilkbahardan sonbahara kadar farklı dönemlerde bahçeyi renklendirir. Ülkemizde de doğal olarak yetişen akasma türleri bulunur; orman kenarlarında ve çalılıklarda ağaçlara tırmanan beyaz çiçekli yabani akasmalara sık rastlanır.
 
 ## Akasma yetiştirme için altın kural
 
@@ -502,10 +516,10 @@ ozet: Yeni dikilen bir meyve fidanından ne zaman meyve alacağınızı merak ed
 etiketler: meyve fidanı, aşılı fidan, ilk meyve, meyve ağaçları, bahçe planlama
 gorsel: p15-fidan-meyve
 gorsel_alt: Genç bir armut fidanının dalında gelişen ilk küçük meyveler
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
+urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Fidan kaç yılda meyve verir sorusunun cevabı türe, aşılı olup olmamasına ve anaca göre değişir. Aşılı fidanların çoğu dikimden sonra iki ile beş yıl içinde ilk meyvelerini verir. Bodur anaçlı fidanlar daha erken, çekirdekten yetişen çöğür fidanlar ise çok daha geç meyveye yatar. Doğru dikim ve ölçülü budama süreyi kısaltır.
 @govde
-Fidan kaç yılda meyve verir, bahçesine yeni bir meyve ağacı diken herkesin aklındaki ilk sorudur. Fidanı diktikten sonra her ilkbahar dallarda çiçek aramak, sabırsızlıkla beklemek çok doğaldır. Ancak meyve ağaçlarının meyveye yatma süresi, bir sebze gibi birkaç ay değil, birkaç yıldır ve bu süre pek çok etkene bağlıdır. Aynı türden iki fidan bile, aşılı olup olmamasına, hangi anaç üzerine aşılandığına ve nasıl bakıldığına göre farklı yıllarda meyve verebilir. Bu yazıda türlere göre yaklaşık bekleme sürelerini, bu süreyi neyin belirlediğini ve meyveyi geciktiren yaygın hataları anlatıyoruz.
+Fidan kaç yılda meyve verir, bahçesine yeni bir meyve ağacı diken herkesin aklındaki ilk sorudur. Fidanı diktikten sonra her ilkbahar dallarda çiçek aramak, sabırsızlıkla beklemek çok doğaldır. Ancak meyve ağaçlarının meyveye yatma süresi, bir sebze gibi birkaç ay değil, birkaç yıldır ve bu süre pek çok etkene bağlıdır. Aynı türden iki fidan bile, aşılı olup olmamasına, hangi anaç üzerine aşılandığına ve nasıl bakıldığına göre farklı yıllarda meyve verebilir.
 
 ## Meyveye yatma süresini ne belirler?
 
@@ -534,20 +548,23 @@ Fidanlıklardan alınan fidanlar genellikle bir ya da iki yaşındadır. İki ya
 
 Aşağıdaki süreler, aşılı fidanlar için dikimden itibaren yaklaşık değerlerdir. Bölge, anaç, çeşit ve bakıma göre değişebilir.
 
-- **Şeftali ve nektarin:** Genellikle iki üç yıl. En erken meyve veren meyve ağaçlarındandır.
-- **Erik:** İki ile dört yıl.
-- **Kayısı:** Üç ile dört yıl.
-- **Elma:** Bodur anaçlarda iki üç yıl, kuvvetli anaçlarda beş yıl ve üzeri.
-- **Armut:** Elmaya göre biraz daha geç; genellikle dört ile altı yıl.
-- **Kiraz ve vişne:** Vişne üç dört yılda, kiraz ise genellikle dört ile altı yılda meyve verir.
-- **İncir:** Çelikle üretilen fidanlarda iki üç yıl.
-- **Nar:** İki ile dört yıl.
-- **Ayva:** Üç ile beş yıl.
-- **Trabzon hurması:** Üç ile beş yıl.
-- **Limon ve mandalina:** Aşılı fidanlarda iki ile dört yıl.
-- **Zeytin:** Aşılı fidanlarda dört ile beş yıl; tam verime ulaşması çok daha uzun sürer.
-- **Ceviz:** Aşılı fidanlarda dört ile yedi yıl; çöğür cevizlerde on yıl ve üzeri.
-- **Fındık:** Dört ile beş yıl.
+| Tür | İlk meyve (dikimden sonra, yaklaşık) | Not |
+| --- | --- | --- |
+| Şeftali ve nektarin | 2–3 yıl | En erken meyve veren ağaçlardandır |
+| Erik | 2–4 yıl | |
+| Kayısı | 3–4 yıl | |
+| Elma | Bodur anaçta 2–3 yıl, kuvvetli anaçta 5 yıl ve üzeri | Anaç belirleyicidir |
+| Armut | 4–6 yıl | Elmaya göre biraz geç |
+| Vişne | 3–4 yıl | |
+| Kiraz | 4–6 yıl | |
+| İncir | 2–3 yıl | Çelikle üretilen fidanlar |
+| Nar | 2–4 yıl | |
+| Ayva | 3–5 yıl | |
+| Trabzon hurması | 3–5 yıl | |
+| Limon ve mandalina | 2–4 yıl | Aşılı fidanlar |
+| Zeytin | 4–5 yıl | Tam verim çok daha uzun sürer |
+| Ceviz | Aşılıda 4–7 yıl, çöğürde 10 yıl ve üzeri | |
+| Fındık | 4–5 yıl | |
 
 İlk yıllarda alınan meyve az olur; ağaç büyüdükçe verim artar ve birkaç yıl içinde tam verime ulaşır. Aynı tür için bile soğuk ve yüksek bölgelerde süreler biraz uzayabilir, ılık ve uzun yaz geçiren bölgelerde ise kısalabilir. Bu yüzden listeyi kesin bir takvim değil, yaklaşık bir rehber olarak görün.
 
@@ -565,6 +582,8 @@ Erken meyve her zaman iyi değildir. Genç bir fidanın ilk yıllarda enerjisini
 - **Soğuklama ihtiyacı:** Ilık bölgelerde, soğuklama ihtiyacı yüksek çeşitler düzenli çiçek açmayabilir. Bu konuda [soğuklama ihtiyacı](/soguklama-ihtiyaci) yazımıza göz atabilirsiniz.
 - **Tozlayıcı eksikliği:** Bazı kiraz, elma ve armut çeşitleri kendine kısırdır; yakında uyumlu bir tozlayıcı çeşit yoksa çiçek açsa bile meyve tutmaz.
 
+Bu hataların çoğu ilk iki üç yılda yapılır ve etkisi birkaç yıl sonra görülür. Bu yüzden fidanın ilk yıllarında yaptığınız her budamayı, gübrelemeyi ve sulamayı bir deftere not etmek, gecikmenin nedenini sonradan bulmanızı kolaylaştırır. Örneğin her kış sert budanan bir elma fidanı, aynı yaşta ölçülü budanan bir fidana göre bir iki yıl geç meyveye yatabilir. Benzer şekilde, çimle çevrili ve çim kadar sık sulanan genç bir ağaç, kökleri derine inmediği için kurak yazlarda strese girer.
+
 Ağaç büyüdüğü halde meyve vermiyorsa diğer nedenler için [meyve ağacı neden meyve vermez](/meyve-agaci-neden-meyve-vermez) yazımıza bakabilirsiniz.
 
 ## Meyveye yatmayı hızlandırmak için
@@ -577,8 +596,6 @@ Ağaç büyüdüğü halde meyve vermiyorsa diğer nedenler için [meyve ağacı
 - **Düzenli sulama:** Özellikle ilk yıllarda kurak dönemlerde düzenli sulayın.
 
 [ürün:dogal-orman-topragi-humuslu,hasturk-kati-solucan-gubresi]
-
-[ürün:budama-makasi]
 
 Fidan kaç yılda meyve verir sorusunun tek bir cevabı yoktur; ama doğru fidanı seçip doğru yere diktiğinizde ve ilk yıllarda sabırla baktığınızda, çoğu meyve ağacı birkaç yıl içinde emeğinizin karşılığını ilk meyveleriyle verir.
 @sss
@@ -607,10 +624,10 @@ ozet: Kiraz, üzüm ve incir olgunlaştığında bahçeye gelen kuşlar, hasadı
 etiketler: kuş filesi, meyve koruma, kiraz, üzüm, bahçe ipuçları
 gorsel: p15-kus-ag
 gorsel_alt: Kuşlardan korumak için file ile örtülmüş, meyveleri olgunlaşan bir şeftali ağacı
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Meyveleri kuşlardan koruma için en güvenilir yöntem, meyveler renk almaya başlamadan önce ağacın ya da asmanın uygun gözlü bir fileyle tamamen örtülmesidir. Parlak şeritler, maketler ve sesli kovucular kısa süre etkilidir; kuşlar zamanla alışır. Küçük ağaçlarda salkım ve meyve torbalama da işe yarar. Kuşlara zarar veren yöntemlerden kaçınılmalıdır.
 @govde
-Meyveleri kuşlardan koruma, bahçesinde kiraz, üzüm, incir ya da dut yetiştiren herkesin bir noktada uğraşmak zorunda kaldığı bir konudur. Bütün yıl budayıp, sulayıp beklediğiniz meyveler tam olgunlaştığı günlerde, kuş sürüleri bir sabah içinde hasadın büyük kısmını alabilir. Kuşlar bahçenin değerli dostlarıdır; zararlı böcekleri yerler ve doğanın dengesine katkı sağlarlar. Bu yüzden amaç, kuşları uzaklaştırmak ya da onlara zarar vermek değil, meyveleri onlarla dengeli bir şekilde paylaşmaktır. Bu yazıda kuşlara zarar vermeden meyveleri korumanın en etkili yollarını anlatıyoruz.
+Meyveleri kuşlardan koruma, bahçesinde kiraz, üzüm, incir ya da dut yetiştiren herkesin bir noktada uğraşmak zorunda kaldığı bir konudur. Bütün yıl budayıp, sulayıp beklediğiniz meyveler tam olgunlaştığı günlerde, kuş sürüleri bir sabah içinde hasadın büyük kısmını alabilir. Kuşlar bahçenin değerli dostlarıdır; zararlı böcekleri yerler ve doğanın dengesine katkı sağlarlar. Bu yüzden amaç, kuşları uzaklaştırmak ya da onlara zarar vermek değil, meyveleri onlarla dengeli bir şekilde paylaşmaktır.
 
 ## Kuşlar hangi meyveleri sever?
 
@@ -655,8 +672,6 @@ Küçük ağaçlarda, çalılarda ve çilek yataklarında, fileyi doğrudan bitk
 - Bodur ya da yarı bodur anaçlı fidanlar tercih edin. Ayrıntılar için [bodur meyve ağaçları](/bodur-meyve-agaclari) yazımıza bakabilirsiniz.
 - Ağaçları düzenli budayarak ulaşılabilir bir yükseklikte tutun. Kiraz budaması için [kiraz budama](/kiraz-budama) yazımıza göz atabilirsiniz.
 
-[ürün:budama-makasi]
-
 ## Torbalama
 
 Az sayıda ağacınız varsa ya da yalnız belirli salkımları korumak istiyorsanız, meyve ve salkımları torbalayabilirsiniz:
@@ -696,8 +711,6 @@ Kuşlara zarar veren yöntemlerden kesinlikle kaçının:
 - Çok ince ve göze görünmeyen ipler ve misinalar, kuşların takılıp yaralanmasına neden olabilir.
 - Gevşek ve yere kadar sarkan fileler, kuşların ve küçük hayvanların içine sıkışmasına yol açabilir; fileyi gergin ve düzgün kurun.
 
-[ürün:hasturk-kati-solucan-gubresi]
-
 Meyveleri kuşlardan koruma, doğru zamanda kurulan bir file ve zamanında yapılan hasatla büyük ölçüde çözülebilir. Biraz emek ve doğanın dengesine saygıyla, hem kuşlar bahçenizde kalmaya devam eder hem de siz emeğinizin meyvesini toplarsınız.
 @sss
 S: Meyveleri kuşlardan korumanın en etkili yolu nedir?
@@ -728,7 +741,7 @@ gorsel_alt: Tepside sık ve dik büyümüş parlak yeşil buğday çimi
 urunler: hg-premium-fide-topragi, cocopeat-hindistan-cevizi-torfu-5-kg
 kisaca: Buğday çimi, buğday tohumlarının ıslatılıp toprak ya da cocopeat dolu bir tepsiye sık ekilmesiyle yaklaşık bir iki haftada yetişir. Tohumlar ekimden önce birkaç saat ıslatılır, ilk günler üstü örtülerek karanlıkta tutulur, sonra aydınlık bir yere alınır. Çimler bir karış boya ulaştığında makasla kesilerek hasat edilir.
 @govde
-Buğday çimi yetiştirmek, evde yeşillik yetiştirmeye başlamak isteyenler için en kolay ve en hızlı projelerden biridir. Bir tepsi, bir avuç toprak ve bir miktar buğday tohumu ile, bir iki hafta içinde mutfağınızda parlak yeşil, sık ve canlı bir çim halısı elde edebilirsiniz. Bu yeşillik; taze olarak tüketenler, sıkıp suyunu çıkaranlar ve kedilerine taze çim sunmak isteyenler tarafından evde yetiştirilir. Pencere önünde duran bir tepsi çim, kışın ortasında bile eve bahar havası getirir. Bu yazıda buğday çimini evde adım adım nasıl yetiştireceğinizi, en sık karşılaşılan küf sorununu ve hasat zamanını anlatıyoruz.
+Buğday çimi yetiştirmek, evde yeşillik yetiştirmeye başlamak isteyenler için en kolay ve en hızlı projelerden biridir. Bir tepsi, bir avuç toprak ve bir miktar buğday tohumu ile, bir iki hafta içinde mutfağınızda parlak yeşil, sık ve canlı bir çim halısı elde edebilirsiniz. Bu yeşillik; taze olarak tüketenler, sıkıp suyunu çıkaranlar ve kedilerine taze çim sunmak isteyenler tarafından evde yetiştirilir. Pencere önünde duran bir tepsi çim, kışın ortasında bile eve bahar havası getirir.
 
 ## Buğday çimi nedir?
 
@@ -793,6 +806,13 @@ Küflenmiş bir tepsiyi tüketmeyin; atıp temiz bir tepsiyle yeniden başlayın
 
 ## Hasat zamanı
 
+| Gün | Aşama |
+| --- | --- |
+| 1. gün | Tohumlar 8–12 saat suda bekletilir |
+| 2.–3. gün | Tohumlar tepsiye sık ekilir, üstü örtülür, karanlıkta tutulur |
+| 4.–5. gün | Filizler görününce örtü kaldırılır, aydınlık yere alınır |
+| 8.–12. gün | Çimler bir karış boya ulaşınca makasla kesilir |
+
 Çimler genellikle ekimden yaklaşık bir iki hafta sonra, bir karış kadar boya ulaştığında hasat edilir. Bu dönemde yapraklar en taze ve yumuşak halindedir.
 
 - Çimleri temiz bir makasla, toprağın biraz üzerinden kesin.
@@ -847,7 +867,7 @@ gorsel_alt: Bir tarlada sıraların arasından geçerek gübre uygulayan traktö
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Gübreleme zamanı, bitkinin büyüme dönemine, günün saatine ve hava koşullarına göre seçilmelidir. Gübre en iyi, bitki aktif büyürken, nemli toprağa ve serin saatlerde verilir. Sabah erken ya da akşamüstü idealdir. Şiddetli yağmur öncesi, kuru toprak, aşırı sıcak, rüzgâr ve don dönemlerinde gübreleme yapılmamalıdır.
 @govde
-Gübreleme zamanı, çoğu zaman gübrenin türü kadar önemlidir ama sıklıkla göz ardı edilir. Aynı gübre, doğru zamanda verildiğinde bitkiyi güçlendirirken, yanlış zamanda verildiğinde ya boşa gider ya da bitkiye zarar verebilir. Kuru toprağa atılan granül gübre köklere ulaşmaz, sağanak öncesi verilen gübre yağmurla yıkanıp gider, sıcak bir öğle vakti yaprağa püskürtülen besin yaprakları yakabilir. Bu yazıda gübre ne zaman atılır sorusunu üç düzeyde ele alıyoruz: mevsim ve bitkinin büyüme dönemi, günün saati ve hava ile toprağın durumu.
+Gübreleme zamanı, çoğu zaman gübrenin türü kadar önemlidir ama sıklıkla göz ardı edilir. Aynı gübre, doğru zamanda verildiğinde bitkiyi güçlendirirken, yanlış zamanda verildiğinde ya boşa gider ya da bitkiye zarar verebilir. Kuru toprağa atılan granül gübre köklere ulaşmaz, sağanak öncesi verilen gübre yağmurla yıkanıp gider, sıcak bir öğle vakti yaprağa püskürtülen besin yaprakları yakabilir.
 
 ## Mevsim ve büyüme dönemi
 
@@ -934,6 +954,16 @@ Saksı bitkilerinde aynı kurallar daha da önemlidir, çünkü sınırlı topra
 
 ## Hızlı kontrol listesi
 
+| Koşul | Gübre verilir mi? |
+| --- | --- |
+| Bitki aktif büyüyor, toprak nemli, hava serin | Evet, en uygun zaman |
+| Sabah erken ya da akşamüstü | Evet |
+| Toprak kupkuru | Hayır; önce sulayın |
+| Öğle sıcağı, güçlü güneş | Hayır |
+| Şiddetli yağmur bekleniyor | Hayır; besin yıkanır |
+| Toprak donmuş ya da don bekleniyor | Hayır |
+| Bitki yeni dikildi ya da saksısı değişti | Birkaç hafta bekleyin |
+
 Gübre atmadan önce kendinize şu soruları sorun:
 
 - Bitki aktif büyüme döneminde mi?
@@ -969,10 +999,10 @@ ozet: Fejoa, yeşil kabuklu, mis kokulu ve tatlı ekşi meyveleriyle son yıllar
 etiketler: fejoa, kaymak ağacı, subtropik meyveler, meyve ağaçları, Karadeniz
 gorsel: p15-fejoa
 gorsel_alt: Bütün ve ortadan kesilmiş yeşil kabuklu fejoa meyveleri
-urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu, budama-makasi
+urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Fejoa yetiştirme, ılıman ve nemli iklimlerde oldukça kolaydır. Kaymak ağacı hafif donlara dayanıklıdır, güneşli ya da yarı gölge, iyi süzülen ve hafif asidik toprakları sever. Kurağa orta düzeyde dayanır ama meyve döneminde düzenli sulama ister. Pek çok çeşitte iyi verim için yakına ikinci bir fejoa dikmek faydalıdır. Meyveler sonbaharda olgunlaşır.
 @govde
-Fejoa yetiştirme, son yıllarda özellikle Karadeniz ve Marmara bölgelerinde giderek yaygınlaşan bir uğraştır. Güney Amerika kökenli olan fejoa, ülkemizde kaymak ağacı ya da kaymak meyvesi olarak da bilinir. Yumurta büyüklüğündeki yeşil meyvelerinin içi kremsi, mis kokulu ve tatlı ekşi bir lezzete sahiptir. Gümüşi yaprakları ve kırmızı beyaz renkli, gösterişli çiçekleriyle hem meyve ağacı hem de süs bitkisi olarak değerlidir. Hastalık ve zararlılara oldukça dayanıklı olması, onu ev bahçeleri için çekici bir seçenek yapar. Bu yazıda fejoanın iklim isteklerinden hasadına kadar yetiştirme sürecini anlatıyoruz.
+Fejoa yetiştirme, son yıllarda özellikle Karadeniz ve Marmara bölgelerinde giderek yaygınlaşan bir uğraştır. Güney Amerika kökenli olan fejoa, ülkemizde kaymak ağacı ya da kaymak meyvesi olarak da bilinir. Yumurta büyüklüğündeki yeşil meyvelerinin içi kremsi, mis kokulu ve tatlı ekşi bir lezzete sahiptir. Gümüşi yaprakları ve kırmızı beyaz renkli, gösterişli çiçekleriyle hem meyve ağacı hem de süs bitkisi olarak değerlidir. Hastalık ve zararlılara oldukça dayanıklı olması, onu ev bahçeleri için çekici bir seçenek yapar.
 
 ## Fejoa nedir?
 
@@ -1037,8 +1067,6 @@ Fejoa yoğun bir çalı formunda büyür. Hasattan sonra ya da kış sonunda:
 
 Fejoa, sert budamaya dayanıklıdır ve çit olarak da şekillendirilebilir. Ancak her yıl sert budamak meyve verimini azaltır.
 
-[ürün:budama-makasi]
-
 ## Hasat
 
 - Fejoa meyveleri sonbaharda olgunlaşır.
@@ -1053,7 +1081,7 @@ Soğuk bölgelerde ya da bahçesi olmayanlar için fejoa büyük bir saksıda da
 
 ## Hastalık ve zararlılar
 
-Fejoa, hastalık ve zararlılara karşı oldukça dayanıklı bir bitkidir. Bazı bölgelerde kabuklu bitler ve meyve sinekleri görülebilir. Ciddi bir zararlı sorunu fark ederseniz müşteri hizmetlerimize danışın.
+Fejoa, hastalık ve zararlılara karşı oldukça dayanıklı bir bitkidir. Bazı bölgelerde kabuklu bitler ve meyve sinekleri görülebilir. Ciddi bir zararlı sorunu fark ederseniz il ya da ilçe tarım müdürlüğüne danışın.
 
 ## Fejoa yetiştirme ve diğer subtropik meyveler
 
@@ -1086,10 +1114,10 @@ ozet: Yeni dikilen fidanlar rüzgârda sallanarak köklerini toprağa tutturmakt
 etiketler: fidan kazığı, fidan dikimi, ağaç bağlama, meyve fidanı, rüzgâr
 gorsel: p15-fidan-kazigi
 gorsel_alt: Bahçede bir kazığa bağlanmış genç bir mandalina fidanı
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
+urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Fidan kazığı, yeni dikilen fidanın rüzgârda devrilmesini ve kök topunun sallanmasını önlemek için kullanılır. Kazık, dikim sırasında kök topuna zarar vermeden, hâkim rüzgâr yönüne çakılır. Fidan, gövdeye sürtünmeyecek esnek bir bağla, sekiz şeklinde ve hafif gevşek bağlanır. Kazık genellikle bir iki yıl sonra, fidan yerleşince sökülür.
 @govde
-Fidan kazığı, fidan dikiminin küçük ama önemli bir parçasıdır. Yeni dikilen bir fidanın kökleri henüz toprağa tutunmamıştır. Rüzgârlı bir günde fidan sallandıkça kök topu da toprakta oynar; yeni oluşan ince kökler kopar, fidanın tutması gecikir ya da fidan yana yatar. Doğru çakılmış ve doğru bağlanmış bir kazık, fidanın ilk yıllarında bu sorunu önler. Ancak yanlış bağlanan bir kazık, gövdede yara açarak, gövdeyi boğarak ya da fidanı tembelleştirerek yarardan çok zarar verebilir. Bu yazıda fidana kazığın ne zaman gerektiğini, nasıl çakılacağını ve nasıl bağlanacağını anlatıyoruz.
+Fidan kazığı, fidan dikiminin küçük ama önemli bir parçasıdır. Yeni dikilen bir fidanın kökleri henüz toprağa tutunmamıştır. Rüzgârlı bir günde fidan sallandıkça kök topu da toprakta oynar; yeni oluşan ince kökler kopar, fidanın tutması gecikir ya da fidan yana yatar. Doğru çakılmış ve doğru bağlanmış bir kazık, fidanın ilk yıllarında bu sorunu önler. Ancak yanlış bağlanan bir kazık, gövdede yara açarak, gövdeyi boğarak ya da fidanı tembelleştirerek yarardan çok zarar verebilir.
 
 ## Her fidana kazık gerekir mi?
 
@@ -1111,6 +1139,13 @@ Hayır. Kazık, gerekmediği durumlarda kullanılmamalıdır. Hafifçe sallanabi
 - Çalılar ve çok gövdeli bitkiler.
 
 ## Fidan kazığı seçimi
+
+| Fidan | Kazık önerisi |
+| --- | --- |
+| Çıplak köklü, ince gövdeli fidan | Tek kazık, gövdenin hâkim rüzgâr tarafında |
+| Bodur anaçlı meyve fidanı | Kalıcı ya da uzun süreli destek gerekebilir |
+| Tüplü, kök topu büyük fidan | Kök topunu delmemek için iki kazık ya da çapraz destek |
+| Rüzgârlı, açık arazi | Daha sağlam ve biraz daha uzun kazık |
 
 - **Malzeme:** Ahşap kazıklar en yaygın olanıdır. Kabuğu soyulmuş, düz ve sağlam bir kazık tercih edin. Toprağa girecek kısmın çürümeye dayanıklı olması kazığın ömrünü uzatır.
 - **Kalınlık:** Fidanı taşıyacak kadar sağlam olmalıdır; çok ince kazıklar rüzgârda fidanla birlikte sallanır.
@@ -1183,8 +1218,6 @@ Kazık kalıcı değildir. Fidan köklerini toprağa yerleştirdikten sonra kaz�
 - Dikim sonrası şekil budaması için [fidan şekil budaması](/fidan-sekil-budamasi) yazımıza göz atabilirsiniz.
 
 [ürün:dogal-orman-topragi-humuslu,hasturk-kati-solucan-gubresi]
-
-[ürün:budama-makasi]
 
 Meyve fidanı dikiminin tüm adımları için [meyve fidanı dikimi](/meyve-fidani-dikimi) yazımıza göz atabilirsiniz.
 

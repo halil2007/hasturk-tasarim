@@ -9,10 +9,10 @@ seo_baslik: Hindiba Yetiştirme: Endive Ekimi, Sulama ve Beyazlatma
 seo_aciklama: Hindiba yetiştirme serin havada başarılır. Kıvırcık endive için dikim aralığı, haftalık su, beyazlatma ile acılığı azaltma ve hasat zamanını okuyun.
 ozet: Hindiba (endive), serin mevsim salatasının hafif acı, gevrek yapraklı bitkisidir. Ne zaman ekileceğini, iki ayrı dikim aralığıyla hangi baş tipinin elde edileceğini, haftalık su ihtiyacını, acılığı azaltan beyazlatmayı ve hasat zamanını üniversite kaynaklarıyla anlattık.
 etiketler: hindiba, endive, kıvırcık hindiba, salata yeşillikleri, beyazlatma, serin mevsim sebzesi
-gorsel: bekliyor
+gorsel: p35-hindiba-yetistirme
 gorsel_alt: Bahçe tarhında kıvırcık yapraklı, ortası açık yeşil hindiba başları
-urunler: rhodos-kivircik-hindiba-endive-fidesi-6-adet, solucan-gubreli-sebze-topragi, hg-bol-verimli-sebze-topragi
-kisaca: Hindiba yetiştirme serin havada yapılır: erken ilkbahar ve sonbahar dikimi en iyi sonucu verir. Fideler 20-30 cm arayla dikilir, haftada yaklaşık 25 mm su verilir. Acılığı azaltmak için iç yapraklar baş olgunlaşırken 2-3 hafta kuru yapraklarla bağlanarak beyazlatılır; 60-90 gün sonra hasat edilir.
+urunler: solucan-gubreli-sebze-topragi, hg-bol-verimli-sebze-topragi, kirmizi-hindiba-radicchio-rosso-fidesi-6-adet
+kisaca: Hindiba yetiştirme serin havada yapılır: erken ilkbahar ve sonbahar dikimi en iyi sonucu verir. Fideler 20-30 cm arayla dikilir, haftada yaklaşık 25 mm su verilir. Acılığı azaltmak için baş olgunlaşırken dış yapraklar toplanıp 2-3 hafta bağlanır ve iç yapraklar beyazlatılır; 60-90 gün sonra hasat edilir.
 @govde
 Hindiba yetiştirme, serin mevsim salata yeşilliklerinin en eğlenceli işlerinden biridir. Yaprakları kıvırcık, tadı hafif acı ve gevrektir; iyi yetişen bir baş salataya hem doku hem tat katar. Sıcak havada acılaşır ve çabuk çiçek sapı çıkarır; bu yüzden zamanı doğru seçmek gerekir. Aşağıda önce zamanlamayı, sonra dikim aralığını, suyu ve acılığı azaltan beyazlatma yöntemini anlattık. Son bölümde hasat ve sık sorulan sorunlar var.
 
@@ -27,8 +27,6 @@ Pratikte şubat sonunda ya da mart başında, toprağı işlenebilir olduğunda 
 Tohumdan ekim mümkündür, fideyle dikim ise daha hızlıdır ve sıra düzeni daha rahat kurulur. Tohumu fide kabında ekip sertleştirdikten sonra dikebilirsiniz; ayrıntı için [fide sertleştirme](/fide-sertlestirme) rehberine göz atın. Hazır fide alıyorsanız kök topaklı, yaprakları taze ve boyu çok uzamamış olanları seçin.
 
 Hindiba, marul gibi ayçiçeğigiller (Asteraceae) grubundandır. Aynı aileden olduğu için marulda görülen sorunlar burada da görülebilir; marul bakımından edindiğiniz deneyim doğrudan işe yarar. Marul yetiştirme ayrıntıları için [marul fidesi yetiştirme](/marul-fidesi-yetistirme) ve [marul hastalıkları](/marul-hastaliklari) yazılarına bakabilirsiniz.
-
-[ürün:rhodos-kivircik-hindiba-endive-fidesi-6-adet]
 
 ## Dikim aralığı baş tipini belirler
 
@@ -80,7 +78,9 @@ Hindiba adı Türkçede birkaç yakın bitkiyi kapsar. Salata için yetiştirile
 | Eskarol | Geniş, düz, hafif dalgalı | Soğuğa endive'den daha dayanıklı |
 | Radiçyo | Kırmızı, sıkı baş | Serin hava ister, acı tadı belirgin |
 
-Kıvırcık tip dar yapraklı olduğu için salatada doku verir; eskarol daha yumuşak, geniş yapraklıdır. Kışı ılık geçen bölgelerde eskarol sonbahardan ilkbahara kadar uzun hasat verebilir. Soğuk iklimde erken ilkbahar ve sonbahar ekimi daha güvenlidir.
+Kıvırcık tip dar yapraklı olduğu için salatada doku verir; eskarol daha yumuşak, geniş yapraklıdır. Kışı ılık geçen bölgelerde eskarol sonbahardan ilkbahara kadar uzun hasat verebilir. Soğuk iklimde erken ilkbahar ve sonbahar ekimi daha güvenlidir. Radiçyo denemek isteyenler için kırmızı yapraklı, uzun tip radicchio rosso fidesi de bulunur; bakımı kıvırcık endive ile benzerdir.
+
+[ürün:kirmizi-hindiba-radicchio-rosso-fidesi-6-adet]
 
 ## Mutfakta hindiba: acılığı dengelemek
 

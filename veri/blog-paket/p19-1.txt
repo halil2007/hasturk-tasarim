@@ -226,7 +226,7 @@ ozet: Perlit ve vermikülit, saksı toprağında en çok kullanılan iki mineral
 etiketler: perlit mi vermikülit mi, vermikülit, perlit, saksı karışımı, tohum çimlendirme
 gorsel: p19-perlit-vermikulit
 gorsel_alt: Genleştirilmiş, altın kahverengi pul pul vermikülit taneleri
-urunler: tarim-perliti, hg-vermikulit, hg-fide-topragi
+urunler: tarim-perliti, hg-vermikulit, hg-fide-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Perlit mi vermikülit mi sorusunun cevabı ihtiyaca göre değişir. Perlit suyu az tutar, toprağı havalandırır ve fazla suyu uzaklaştırır; kaktüs, sukulent ve çürümeye hassas bitkiler için uygundur. Vermikülit ise suyu ve besinleri tutar; tohum çimlendirme ve nem seven bitkiler için idealdir. Çoğu saksı karışımında ikisi birlikte kullanılabilir.
 @govde
 Perlit mi vermikülit mi sorusu, kendi saksı karışımını hazırlamaya başlayan herkesin karşısına çıkar. İkisi de yüksek sıcaklıkta genleştirilmiş, hafif, mineral kökenli toprak katkılarıdır ve raflarda genellikle yan yana durur. Ancak toprağa yaptıkları etki neredeyse birbirinin tersidir: Perlit toprağı havalandırır ve kurutur, vermikülit ise suyu ve besini tutar. Bu yazıda iki malzemenin farklarını, güçlü ve zayıf yönlerini ve hangi durumda hangisini seçmeniz gerektiğini anlatıyoruz.
@@ -551,7 +551,7 @@ gorsel_alt: Beyaz, iri taneli süzek bir karışımda yetişen taş bitkileri
 urunler: tarim-perliti, kalin-tarim-perliti, genel-saksi-topragi-ozel-karisim
 kisaca: Perlit tekrar kullanılabilir, çünkü çürümez ve yapısını yıllarca korur. Eski karışımdaki perlit kökler ayıklanıp elenerek ayrılır, bol suyla yıkanarak birikmiş tuzlardan arındırılır ve kurutulur. Hastalıklı ya da zararlı görülmüş bitkiden çıkan perlit temizlenmeden kullanılmamalıdır. Kuru ve ağzı kapalı torbada saklanan perlit bozulmaz.
 @govde
-Perlit tekrar kullanılır mı sorusu, saksı değişiminde ya da sezon sonunda eski toprağı boşaltan herkesin aklına gelir. Toprağın içindeki beyaz perlit taneleri çoğu zaman ilk günkü gibi görünür ve atmak israf gibi gelir. İyi haber şu ki perlit, organik malzemeler gibi çürüyüp bozulmaz; doğru şekilde temizlendiğinde yeniden kullanılabilir. Bu yazıda eski karışımdaki perliti nasıl ayıracağınızı, nasıl temizleyeceğinizi, hangi durumlarda yeniden kullanmamanız gerektiğini ve perliti nasıl saklayacağınızı anlatıyoruz.
+Perlit tekrar kullanılır mı sorusu, saksı değişiminde ya da sezon sonunda eski toprağı boşaltan herkesin aklına gelir. Toprağın içindeki beyaz perlit taneleri çoğu zaman ilk günkü gibi görünür ve atmak israf gibi gelir. Perlit, organik malzemeler gibi çürüyüp bozulmaz; doğru şekilde temizlendiğinde yeniden kullanılabilir. Bu yazıda eski karışımdaki perliti nasıl ayıracağınızı, nasıl temizleyeceğinizi, hangi durumlarda yeniden kullanmamanız gerektiğini ve perliti nasıl saklayacağınızı anlatıyoruz.
 
 ## Perlit tekrar kullanılır mı, neden?
 

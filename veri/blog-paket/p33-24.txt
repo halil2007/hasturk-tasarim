@@ -9,7 +9,7 @@ seo_baslik: Toprak Analizi Nerede Yaptırılır? Laboratuvar ve Süre
 seo_aciklama: Toprak analizi nerede yaptırılır? İl müdürlüğü, araştırma enstitüsü ve yetkili özel laboratuvarlar; numune teslimi, süre ve destek için nereye bakılacağı.
 ozet: Toprak analizi, il ve ilçe tarım müdürlüklerinin bağlı olduğu Tarım ve Orman Bakanlığı laboratuvarlarında, araştırma enstitülerinde ve Bakanlıktan yetki almış özel laboratuvarlarda yaptırılır. Numune bizzat ya da il-ilçe müdürlüğü aracılığıyla teslim edilir; ücret, süre ve destek durumu ile ilgili güncel bilgi il müdürlüğündedir.
 etiketler: toprak analizi, toprak analiz laboratuvarı, numune teslimi, il tarım müdürlüğü, analiz desteği, toprak numunesi
-gorsel: bekliyor
+gorsel: p33-toprak-analiz
 gorsel_alt: Laboratuvar tezgâhında etiketli toprak numune torbaları ve analiz formu
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, kendi-toprak-karisimini-olustur
 kisaca: Toprak analizi nerede yaptırılır sorusunun cevabı: Tarım ve Orman Bakanlığı'na bağlı il müdürlüklerinin toprak analiz laboratuvarları, araştırma enstitüleri ve Bakanlıktan yetki almış özel laboratuvarlar. Numune bizzat ya da il ve ilçe müdürlüğü kanalıyla teslim edilir. Ücret, süre ve destek koşulları için ilinizin müdürlüğüne bakın.
@@ -60,7 +60,7 @@ Analiz süresi laboratuvara, analiz kapsamına ve dönemin yoğunluğuna göre d
 
 ## Ücret ve destek
 
-Özel istek numunelerinde analiz bedeli, numune kabul edilmeden önce yatırılır; Kocaeli İl Kontrol Laboratuvarı'nın analiz başvurusu sayfası bu uygulamayı anlatır ([Kocaeli Gıda Kontrol Laboratuvarı, analiz başvurusu](https://gidalab.tarimorman.gov.tr/kocaeli/Menu/28/Analiz-Basvurusu)). Her ilin ve laboratuvarın uygulaması farklı olabilir. Bazı il müdürlükleri toprak analizi için destek ya da hibe uygulamasından söz eder; kimlerin yararlanabileceği ve koşulları ilgili il müdürlüğünün güncel duyurularında yer alır. Tarımsal desteklerin mantığı için [tarımsal destekler nedir](/tarimsal-destekler-nedir) yazısına bakın; tutar ve şartlar için resmî duyuruları kontrol edin.
+Özel istek numunelerinde analiz bedeli, numune kabul edilmeden önce yatırılır; Kocaeli Gıda Kontrol Laboratuvarı'nın analiz başvurusu sayfası bu uygulamayı anlatır ([Kocaeli Gıda Kontrol Laboratuvarı, analiz başvurusu](https://gidalab.tarimorman.gov.tr/kocaeli/Menu/28/Analiz-Basvurusu)). Her ilin ve laboratuvarın uygulaması farklı olabilir. Bazı il müdürlükleri toprak analizi için destek ya da hibe uygulamasından söz eder; kimlerin yararlanabileceği ve koşulları ilgili il müdürlüğünün güncel duyurularında yer alır. Tarımsal desteklerin mantığı için [tarımsal destekler nedir](/tarimsal-destekler-nedir) yazısına bakın; tutar ve şartlar için resmî duyuruları kontrol edin.
 
 ## Sonucu nasıl kullanırsınız?
 
@@ -102,7 +102,7 @@ seo_baslik: Bahçe Çatalı ile Toprak Havalandırma
 seo_aciklama: Bahçe çatalı ile toprak nasıl havalandırılır? Toprağı çevirmeden gevşetme tekniği, doğru nem, derinlik, adımlar ve bel ile çapa makinesine göre farkı.
 ozet: Bahçe çatalı, toprağı ters çevirmeden sıkışmış katmanı kıran ve hava girişi sağlayan bir alettir. Nemli ama ıslak olmayan toprağa batırılıp hafifçe geri itilir; toprak çevrilmez, solucan yolları ve kökler yerinde kalır. Küçük ve orta yatakta hızlı ve sessiz bir hazırlık yöntemidir.
 etiketler: bahçe çatalı, toprak havalandırma, kazmadan gevşetme, sıkışmış toprak, yatak hazırlığı, kazmasız bahçe
-gorsel: bekliyor
+gorsel: p33-bahce-catali
 gorsel_alt: Bahçe çatalı toprağa batırılmış, gevşeyen koyu toprakta çıkan solucanlar
 urunler: raco-iki-disli-bahce-el-capasi, raco-tel-tirmik-kucuk, hasturk-kati-solucan-gubresi
 kisaca: Bahçe çatalı, toprağı çevirmeden gevşeten alettir. Nemli toprağa dişleri tamamen batırın, sapı hafifçe geriye yatırıp toprağı kaldırmadan çatlatın, 15-20 cm geri adım atıp tekrarlayın. Böylece sıkışmış katman kırılır, solucan yolları ve kökler bozulmaz. Çok sert alt toprak için çift kazma gerekebilir.
@@ -201,7 +201,7 @@ seo_baslik: Sulama Hattı Kaçak: Su Kaybı Nasıl Bulunur?
 seo_aciklama: Sulama hattı kaçak nasıl bulunur ve onarılır? Basınç düşmesi, ıslak nokta, sayaç ve blok blok kontrolle sızıntıyı bulma, onarım adımları ve önleme yolları.
 ozet: Sulama hattında kaçağın ilk işareti düşen basınç, yer yer çamurlaşan toprak ve sulamadan sonra uzayan sürelerdir. Sayaç, basınç ölçümü ve hattı bloklara ayırarak yapılan kontrol kaçağın yerini daraltır. Onarımdan sonra hattı yıkamak gerekir.
 etiketler: sulama hattı kaçak, damla sulama, su kaybı, basınç düşmesi, boru onarımı, kaçak tespiti
-gorsel: bekliyor
+gorsel: p33-sulama-kacak
 gorsel_alt: Bahçede toprak üstüne taşan küçük su fıskiyesi ve boru bağlantısından sızan su
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi, sgs-bahce-seti-3-parca
 kisaca: Sulama hattı kaçak belirtisi: sulama sırasında düşen basınç, toprakta yer yer çamurlaşan ya da hep ıslak kalan noktalar, uzayan sulama süresi ve sayaçta beklenenden fazla su. Bulmak için sulamayı bloklara ayırıp hat boyunca yürüyün, basınç ve sayaç değerlerini karşılaştırın; onardıktan sonra hattı yıkayın.
@@ -300,7 +300,7 @@ seo_baslik: Çiftçi Mobil Uygulamaları: Hava, Don, Hal Fiyatı
 seo_aciklama: Çiftçi mobil uygulamaları hangi işe yarar? Meteoroloji hava ve zirai don uyarıları, Hal Kayıt Sistemi fiyat takibi, kayıt defteri ve güvenli uygulama seçimi.
 ozet: Çiftçi ve bahçıvan için telefon üç işte işe yarar: hava ve zirai don uyarısını takip etmek, hal fiyatlarını izlemek ve üretim kayıtlarını tutmak. Resmî kaynaklar (Meteoroloji, Hal Kayıt Sistemi) ücretsiz ve güvenilir başlangıçtır. Ticari uygulamalarda kaynak, izin ve veri güvenliği kontrol edilmelidir.
 etiketler: çiftçi mobil uygulamaları, zirai don uyarısı, hal fiyatları, hava durumu, MGM, Hal Kayıt Sistemi, tarım kayıt defteri
-gorsel: bekliyor
+gorsel: p33-ciftci-uygulama
 gorsel_alt: Tarla kenarında telefon ekranında hava tahmini ve fiyat tablosuna bakan çiftçi
 urunler: hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi, bitki-topragi-ozel-karisim-20-lt
 kisaca: Çiftçi mobil uygulamaları arasında en güvenilir başlangıç resmî kaynaklardır: Meteoroloji'nin hava durumu ve zirai don uyarıları ile Ticaret Bakanlığı'nın Hal Kayıt Sistemi fiyat sayfaları. Kayıt tutmak ve sulama hesabı için ek uygulamalar kullanılabilir; izin, kaynak ve veri güvenliğine bakın.
@@ -390,7 +390,7 @@ seo_baslik: Tohum İzolasyon Mesafesi: Çapraz Tozlaşma
 seo_aciklama: Tohum izolasyon mesafesi kaç metre olmalı? Mısır, salatalık ve kabakta çapraz tozlaşmayı önleyen aralıklar, torbalama, zaman ayrımı ve elle tozlaştırma.
 ozet: Kendi tohumunu toplayan bahçıvanın aynı türün farklı çeşitlerini çapraz tozlaşmadan koruması gerekir. Kaynaklar mısır için yüzlerce metreden kilometrelere, kabakgillerde birkaç yüz metreden daha fazlasına kadar değişen mesafeler verir. Mesafe yoksa torbalama, ağ ve zaman ayrımı kullanılır.
 etiketler: tohum izolasyon mesafesi, çapraz tozlaşma, tohum saklama, ata tohumu, mısır, kabak, salatalık
-gorsel: bekliyor
+gorsel: p33-tohum-izolasyon
 gorsel_alt: Bahçede iki kabak çeşidi arasında gerilmiş tül ağ ve torbalanmış kabak çiçeği
 urunler: ayas-beyaz-bodur-domates-ata-tohumu-50-adet, kocas-patlicani-ata-tohumu-50-adet, arzuman-siyah-kabak-tohumu
 kisaca: Tohum izolasyon mesafesi, aynı türün iki çeşidi arasında polen alışverişini önleyen uzaklıktır. Rüzgârla tozlaşan mısırda yüzlerce metre ile kilometreler, böcekle tozlaşan kabakgillerde genellikle birkaç yüz metre önerilir; kaynaklar arasında büyük fark vardır. Mesafe yoksa çiçekleri torbalayıp elle tozlaştırın ya da çiçeklenme zamanlarını ayırın.

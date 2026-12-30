@@ -9,7 +9,7 @@ seo_baslik: Karpuz Tohumu Ekimi ve Çimlendirme: Isı ve Yöntem
 seo_aciklama: Karpuz tohumu ekimi için en düşük çimlenme sıcaklığı, nemli kâğıtta ve fide kabında çimlendirme, çekirdeksiz karpuzda farklar, çimlenmeme nedenleri.
 ozet: Karpuz tohumu soğuk toprakta saatlerce, günlerce bekler ve çoğu zaman çürür. Çimlenmenin gerektirdiği sıcaklığı, nemli kâğıtta ve fide toprağında çimlendirmeyi, çekirdeksiz karpuzun neden zor çıktığını ve tohum çimlenmediğinde nelere bakılacağını anlattık.
 etiketler: karpuz tohumu, karpuz ekimi, tohum çimlendirme, çekirdeksiz karpuz, toprak sıcaklığı, karpuz fidesi
-gorsel: bekliyor
+gorsel: p30-karpuz-tohumu-ekimi
 gorsel_alt: Nemli kâğıt havlu üzerinde çatlayıp beyaz kök çıkaran karpuz tohumları
 urunler: hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, 45-goz-yuvarlak-fide-viyolu
 kisaca: Karpuz tohumu ekimi, toprak sıcaklığı en az 20–21 °C olduğunda yapılır; 25–30 °C'de tohum yaklaşık beş günde çıkar. Soğuk toprakta tohum çimlenmez, çürür. Erken başlamak için tohum 25–30 °C'de nemli kâğıtta ya da fide toprağında çimlendirilip kökü çıkınca saksıya alınır. Çekirdeksiz karpuz tohumu daha sıcak ister.
@@ -104,7 +104,7 @@ seo_baslik: Zeytin Çeşitleri: Ayvalık, Gemlik, Memecik, Domat
 seo_aciklama: Zeytin çeşitleri arasında fark nedir? Ayvalık, Gemlik, Memecik ve Domat'ın sofralık ve yağlık kullanımı, yağ oranı ve yetiştiği bölge.
 ozet: Dört yaygın zeytin çeşidinin hangisinin sofralık, hangisinin yağlık olduğunu, hangi bölgede yetiştiğini ve yağ oranı farkını anlattık. Fidan almadan önce kendi amacınıza göre çeşit seçmenin yollarını ve tozlayıcı konusunu özetledik.
 etiketler: zeytin çeşitleri, Ayvalık zeytini, Gemlik zeytini, Memecik, Domat, sofralık zeytin, zeytin fidanı
-gorsel: bekliyor
+gorsel: p30-zeytin-cesitleri
 gorsel_alt: Dalda sıralı duran yeşilden mora geçen zeytin meyveleri ve gümüşi yeşil yapraklar
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Zeytin çeşitleri amaca göre seçilir: Gemlik ve Domat ağırlıkla sofralık, Memecik ağırlıkla yağlık, Ayvalık ise hem sofralık hem yağlık kullanılır. Marmara'da Gemlik, Ege'de Ayvalık, Memecik ve Domat öne çıkar. Bir çalışmada yağ oranı en yüksek Gemlik'te, en düşük Domat'ta bulunmuştur. Bahçeye çeşit seçerken bölge ve amaç belirleyicidir.
@@ -190,7 +190,7 @@ seo_baslik: Kiraz Çeşitleri: Ziraat 0900 ve Tozlayıcı Seçimi
 seo_aciklama: Kiraz çeşitleri arasında 0900 Ziraat, Lambert ve Starks Gold: hangi çeşit hangisini tozlar, bahçe planı nasıl yapılır, hangi bölgede tutar?
 ozet: Kirazda çeşit seçmek aslında tozlayıcı seçmektir; çünkü 0900 Ziraat dahil çoğu çeşit kendine kısırdır. Kiraz çeşitlerinin tozlayıcı eşleşmesini, bahçe planını, olgunlaşma sırasını ve bölgeye göre seçim ölçütlerini anlattık.
 etiketler: kiraz çeşitleri, 0900 Ziraat, tozlayıcı çeşit, Lambert kirazı, Starks Gold, kiraz bahçesi
-gorsel: bekliyor
+gorsel: p30-kiraz-cesitleri
 gorsel_alt: Ağaç dalında sarkan koyu kırmızı ve sarı pembe kiraz meyveleri ve yeşil yapraklar
 urunler: hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Kiraz çeşitleri seçilirken önce tozlayıcı eşleşmesine bakılır: 0900 Ziraat ve çoğu kiraz çeşidi kendine kısırdır, bu yüzden bahçeye en az iki farklı ve uyumlu çeşit dikilir. Yalova enstitüsü 0900 Ziraat için Lambert, Noble, Bigarreau Gaucher, Merton Late ya da Starks Gold'dan en az ikisini önerir. Bölgeye uyum ve çiçeklenme zamanı ikinci ölçüttür.
@@ -206,8 +206,8 @@ Tozlayıcı önerileri kaynağa göre değişebilir. Antalya İl Tarım Müdürl
 | Ana çeşit | Önerilen tozlayıcılar (kaynaklara göre) | Not |
 |---|---|---|
 | 0900 Ziraat | Lambert, Noble, Bigarreau Gaucher, Merton Late, Starks Gold (Yalova); Bing (Antalya); Vista (Isparta çalışması) | En az iki tozlayıcı çeşit |
-| Lambert | Bing, Starks Gold gibi uyumlu çeşitler | Çiçeklenme zamanı örtüşmeli |
-| Bing | Lambert, Napolyon tipi çeşitler | Uyumsuz gruplara dikkat |
+| Lambert | Starks Gold gibi farklı uyuşma grubundan çeşitler | Bing ve Napolyon ile aynı uyuşmazlık grubundadır, birbirini tozlamaz |
+| Bing | Starks Gold gibi farklı uyuşma grubundan çeşitler | Lambert ve Napolyon ile birbirini tozlamaz |
 
 Tablodaki ikinci ve üçüncü satırdaki öneriler genel bahçecilik bilgisidir; sizin bölgenizdeki gerçek uyumu yöredeki bahçeler ve il müdürlüğü doğrular.
 
@@ -272,10 +272,10 @@ seo_baslik: Fındık Çeşitleri: Tombul, Palaz, Çakıldak Farkları
 seo_aciklama: Fındık çeşitleri arasındaki fark nedir? Tombul, Palaz, Çakıldak, Foşa ve Kalınkara'nın yetiştiği bölge, tat farkı ve depolama süresi.
 ozet: Türkiye'de onlarca yerel fındık çeşidi vardır; yaygın olanlar Tombul, Palaz ve Çakıldak'tır. Bu çeşitlerin hangi bölgede yetiştiğini, tat ve yağ farkını, depolama süresini ve yeni bahçe ya da hobi dikimi için nasıl seçileceğini anlattık.
 etiketler: fındık çeşitleri, Tombul fındık, Palaz fındık, Çakıldak, Foşa, Kalınkara, fındık bahçesi
-gorsel: bekliyor
+gorsel: p30-findik-cesitleri
 gorsel_alt: Dalda yeşil yapraklı kabuklu fındık kümeleri ve yere düşmüş olgun fındıklar
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
-kisaca: Fındık çeşitleri arasında Giresun'da yetişen fındığın büyük kısmı Tombul'dur; Tombul'dan sonra en çok Palaz yetiştirilir. Çakıldak geç yapraklanır, yağ oranı düşüktür. Foşa ve Mincane ağırlıkla Trabzon'da yetişir. Palaz, Çakıldak ve Kalınkara kabuklu hâlde 12 ay, Tombul yaklaşık 9 ay depolanabilir. Çeşit, rakım ve bölgeye göre seçilir.
+kisaca: Fındık çeşitleri arasında Giresun'da yetişen fındığın büyük kısmı Tombul'dur; Türkiye genelinde Tombul'dan sonra en çok Palaz yetiştirilir. Çakıldak geç yapraklanır, yağ oranı düşüktür. Foşa ve Mincane ağırlıkla Trabzon'da yetişir. Palaz, Çakıldak ve Kalınkara kabuklu hâlde 12 ay, Tombul yaklaşık 9 ay depolanabilir. Çeşit, rakım ve bölgeye göre seçilir.
 @govde
 Fındık deyince çoğu kişi tek bir ürün düşünür; oysa Karadeniz'in kıyı şeridinde birbirinden farklı onlarca çeşit yetişir. Çeşit farkı hem kabuğun biçiminde hem iç tadında hem de ağacın davranışında görülür. Fındık çeşitleri bahçe kuracaklar için bölgeye, kullanım amacına ve depolama olanağına göre seçilmesi gereken bir karardır.
 
@@ -333,7 +333,7 @@ Fındık rüzgârla tozlanır ve çoğu çeşit kendine kısırdır ya da kısme
 Çiçeklenme kış sonunda başlar; erkek çiçekler (kedicikler) kışın sallanıp polen yayar. Çiçeklenme döneminde don ya da yoğun yağış tozlaşmayı zayıflatır. Bu yüzden çiçeklenme zamanı farklı iki üç çeşit bulundurmak riski dağıtır. Hobi bahçesinde ocakları rastgele karıştırmak yerine, her üç dört ocaktan birini ikinci çeşide ayırmak rüzgârın polen taşımasını kolaylaştırır.
 @sss
 S: Türkiye'de en çok yetiştirilen fındık çeşidi hangisidir?
-C: Tombul en yaygın ve en çok tercih edilen çeşittir. Giresun'da bahçelerin yaklaşık %76'sı Tombul'dur; Palaz ikinci sırada gelir.
+C: Tombul en yaygın ve en çok tercih edilen çeşittir. Giresun'da bahçelerin yaklaşık %76'sı Tombul'dur; Türkiye genelinde Palaz ikinci sırada gelir.
 
 S: Çakıldak fındığının özelliği nedir?
 C: Çakıldak geç yapraklanır ve yağ oranı düşüktür. Duyusal tat testlerinde en düşük puanlı çeşitler arasında yer almıştır; ama kabuklu hâlde 12 ay depolanabilmesi avantajdır.
@@ -355,7 +355,7 @@ seo_baslik: Elma Çeşitleri: Amasya, Starking, Granny Smith
 seo_aciklama: Elma çeşitleri arasında Amasya, Starking, Golden ve Granny Smith nasıl seçilir? Tozlayıcı eşleşmesi, depolama sıcaklığı ve bahçe planı.
 ozet: Bahçeye elma dikerken çeşit seçimi hem tadı hem tozlaşmayı hem de depolamayı belirler. Amasya, Starking, Golden Delicious, Granny Smith ve Gala'nın tozlayıcı eşleşmesini, depolama sıcaklıklarını ve bahçe düzenini özetledik.
 etiketler: elma çeşitleri, Amasya elması, Starking Delicious, Granny Smith, Golden Delicious, tozlayıcı elma
-gorsel: bekliyor
+gorsel: p30-elma-cesitleri
 gorsel_alt: Dalda yan yana duran kırmızı, sarı ve yeşil elma meyveleri ve yeşil yapraklar
 urunler: hg-fidan-topragi, kati-solucan-gubresi-20-kg
 kisaca: Elma çeşitleri seçilirken ağacın tozlayıcısı ve meyvenin depolanma özelliği önceliklidir. Amasya için Golden Delicious, Granny Smith ve Starking tozlayıcı önerilir; Gala'nın tozlayıcısı Granny Smith'tir. Golden ve Starking yaklaşık 0 °C'de, Granny Smith ise yaklaşık +3 °C'de saklanır. Bahçeye en az iki uyumlu çeşit dikilmelidir.
@@ -461,15 +461,15 @@ yazar: Muhammed Hamza Çelik
 kategori: cicekler
 odak: alisum ve lobelya
 seo_baslik: Alisum ve Lobelya: Kenar ve Balkon Çiçekleri
-seo_aciklama: Alisum ve lobelya balkon kenarları ve çiçeklik için nasıl yetiştirilir? Güneş, drenaj, budama, tohumla çoğalma ve alisumun bakımı; lobelya için kaynak sınırı.
-ozet: Alisum ve lobelya, balkon saksılarının kenarını ve çiçeklik yatağının ön sırasını dolduran küçük çiçekli yıllık bitkilerdir. Alisum ve lobelya yazısında alisumun güneş, drenaj ve budama ihtiyacını üniversite kaynaklarına dayanarak, lobelyayı ise kaynak sınırımızı açıkça belirterek anlattık.
+seo_aciklama: Alisum ve lobelya balkon kenarı ve çiçeklik için nasıl yetiştirilir? Güneş, drenaj, kırpma, tohumla çoğalma ve lobelyanın yaz sıcağında bakımı.
+ozet: Alisum ve lobelya, balkon saksılarının kenarını ve çiçeklik yatağının ön sırasını dolduran küçük çiçekli yıllık bitkilerdir. Alisum ve lobelya yazısında iki bitkinin güneş, toprak, sulama ve kırpma ihtiyacını ve aynı saksıda nasıl birlikte tutulacağını anlattık.
 etiketler: alisum ve lobelya, alisum, lobelya, balkon çiçeği, çiçeklik kenarı, yıllık çiçek
-gorsel: bekliyor
+gorsel: p30-alisum-ve-lobelya
 gorsel_alt: Balkon saksısının kenarından taşan beyaz alisum ve mavi lobelya çiçekleri
 urunler: hg-cicek-topragi
-kisaca: Alisum (Lobularia maritima), tam güneşte ve iyi süzülen toprakta yetişen, kenar ve boşluk doldurmaya uygun bir yıllıktır. Illinois ve UC kaynaklarına göre drenaj en önemli koşuldur; ilk çiçek dalgasından sonra kırpmak çiçeklenmeyi sürdürür. Lobelya için güvenilir kaynak bulamadık; etiket bilgisini izleyin.
+kisaca: Alisum (Lobularia maritima), tam güneşte ve iyi süzülen toprakta yetişen, kenar doldurmaya uygun bir yıllıktır. Illinois ve UC kaynaklarına göre drenaj en önemli koşuldur; ilk çiçek dalgasından sonra kırpmak çiçeklenmeyi sürdürür. Lobelya (Lobelia erinus) güneş ile yarı gölgeyi, serin havayı ve sürekli hafif nemli toprağı sever; yaz sıcağında duraklar.
 @govde
-Büyük çiçekli petunyalar ve sardunyalar saksıların ortasını doldurur; peki kenarlar? İşte alisum ve lobelya gibi küçük çiçekli, sarkan ya da yayılan bitkiler bu boşlukları kapatır. Balkon çiçekliğinin kenarında taşan beyaz ya da mor bir örtü görünümü, çoğunlukla alisumla elde edilir. Bu yazıda alisum ve lobelya ikilisini, önce alisumun sağlam kaynaklara dayanan bakımıyla, sonra lobelyayla ilgili kaynak sınırımızla anlatıyoruz.
+Büyük çiçekli petunyalar ve sardunyalar saksıların ortasını doldurur; peki kenarlar? İşte alisum ve lobelya gibi küçük çiçekli, sarkan ya da yayılan bitkiler bu boşlukları kapatır. Balkon çiçekliğinin kenarında taşan beyaz ya da mor bir örtü görünümü, çoğunlukla alisumla elde edilir. Aşağıda alisum ve lobelya ikilisini önce ayrı ayrı, sonra aynı saksıda birlikte ele alıyoruz.
 
 ## Alisum nedir?
 
@@ -495,7 +495,7 @@ Illinois kaynakları alisum için mildiyö ve gövde-taç çürüklüğünü sor
 
 ## Alisum ve lobelya birlikte nasıl dikilir?
 
-Alisum ve lobelya ikilisi çoğu zaman aynı saksıda ya da aynı yatak kenarında bir arada görülür. Lobelya, alisumla sık birlikte dikilen, mavi, mor ya da beyaz küçük çiçekli bir bitkidir. Yaptığımız aramalarda lobelyanın güneş, sıcak ve kırpma ihtiyacına ilişkin güvenilir bir üniversite ya da RHS kaynağı bulamadık; bu nedenle burada sayı ya da kesin kural vermiyoruz. Pratik öneri şudur: Lobelya fidesini alırken etiketteki güneş, sulama ve çiçeklenme bilgisini izleyin ve alisumdan farklı davranabileceğini varsayın; özellikle sıcak yazlarda lobelya ve alisumu aynı saksıda tutmanın uyumunu bir sezon gözleyerek öğrenin. Balkon saksısında birleştirme fikirleri için [balkon çiçekliği seçimi](/balkon-cicekligi-secimi) ve [petunya yetiştirme](/petunya-yetistirme) yazıları orta ve kenar bitkilerin nasıl eşleştirileceğini gösterir.
+Alisum ve lobelya ikilisi çoğu zaman aynı saksıda ya da aynı yatak kenarında bir arada görülür. Lobelya (Lobelia erinus), alisumla sık birlikte dikilen, mavi, mor ya da beyaz küçük çiçekli bir bitkidir; dik duran tipleri kenar şeridine, sarkan tipleri askılı saksıya ve çiçeklik kenarına uyar. Alisumdan iki farkı vardır. Birincisi su: Lobelya kuruyunca çabuk söner, toprağı sürekli hafif nemli ister; alisum ise kısa kurumaya dayanır. İkincisi sıcak: Lobelya serin ilkbahar ve sonbaharda en bol çiçeği verir, yaz sıcağında çiçeği azalır. Bu yüzden ikisini aynı saksıya koyacaksanız sabah güneşi alıp öğleden sonra gölgelenen bir yer seçin, toprağı malç ya da sık kontrolle nemli tutun. Lobelya da ilk çiçek dalgasından sonra yarı boyuna kadar kırpılırsa serinlikle birlikte yeniden çiçeklenir. Balkon saksısında birleştirme fikirleri için [balkon çiçekliği seçimi](/balkon-cicekligi-secimi) ve [petunya yetiştirme](/petunya-yetistirme) yazıları orta ve kenar bitkilerin nasıl eşleştirileceğini gösterir.
 
 ## Dikim zamanı ve fide ya da tohum
 
@@ -505,7 +505,7 @@ Alisum soğuğa hassas bir yıllıktır; açık havaya fide dikimi için son don
 
 Alisumu saksının ya da çiçeklik yatağının ön sırasına, yatak kenarının taşmasını istediğiniz yere dikin. Bahçe yatağında çiçekler için [bahçe yatağı çiçeklik](/bahce-yatagi-ciceklik) yazısı yatak düzenini anlatır; balkon için hazırlık adımları [balkon bahçesi kısa hazırlık](/balkon-bahcesi-kisa-hazirlik) yazısında bulunur. Saksıda alisum yan taraftan taşarken, ortadaki daha uzun bitkiler dikey ritim sağlar. Çok sık dikmeyin; bitkiler arası hava dolaşımı hastalık riskini azaltır. Balkonda kenar bitkisi olarak kullanırken saksının dış yüzeyine yakın dikin ki dalları kenardan sarkabilsin. Sulamayı toprağa yapın, çiçeklere ve yapraklara değil; çünkü ıslak yaprak mantar sorununu artırır. Saksıda ilk çiçek dalgasından sonra yaptığınız kırpma, bitkiyi yazın ortasına kadar toparlayıp ikinci kez çiçek açtırır. Yaz sıcağı yoğun olan yerlerde öğleden sonra hafif gölge veren bir köşeye taşımak, çiçeklenmenin sürmesine yardım eder.
 
-Bir de renk planı yapın: Beyaz alisum her rengin yanında durur ve koyu renkli çiçekleri ışıldatır; mor ve pembe alisum ise daha belirgin bir kenar şeridi çizer. Aynı saksıda üç farklı renkten fazlasını birleştirmemek, görüntüyü sade tutar. Çiçeklik yatağında kenar şeridi olarak kullanıyorsanız bir sıra tek renk dikmek, düzenli bir çerçeve etkisi yaratır. Sonuç olarak alisum ve lobelya ikilisi balkon kenarı için güzel bir tamamlayıcıdır; ancak ikisini aynı kabul etmeyin. Alisumu tam güneşe ve süzek toprağa, lobelyayı ise etiketine göre yerleştirin; kırpma ve sulama düzenini bir iki hafta gözleyerek öğrenin.
+Bir de renk planı yapın: Beyaz alisum her rengin yanında durur ve koyu renkli çiçekleri ışıldatır; mor ve pembe alisum ise daha belirgin bir kenar şeridi çizer. Aynı saksıda üç farklı renkten fazlasını birleştirmemek, görüntüyü sade tutar. Çiçeklik yatağında kenar şeridi olarak kullanıyorsanız bir sıra tek renk dikmek, düzenli bir çerçeve etkisi yaratır. Sonuç olarak alisum ve lobelya ikilisi balkon kenarı için güzel bir tamamlayıcıdır; ancak ikisini aynı kabul etmeyin. Alisumu tam güneşe ve süzek toprağa, lobelyayı ise öğleden sonra gölgelenen, nemi koruyan bir yere yerleştirin; kırpma ve sulama düzenini bir iki hafta gözleyerek öğrenin.
 @sss
 S: Alisum nasıl yetiştirilir?
 C: Tam güneşte (sıcak iklimde öğleden sonra hafif gölgede) ve iyi süzülen toprakta yetişir. Orta düzeyde sulanır; ilk çiçek dalgasından sonra kırpmak çiçeklenmeyi sürdürür.
@@ -516,5 +516,5 @@ C: Kaynaklara göre drenaj en önemli koşuldur; kötü süzülen toprakta mildi
 S: Alisum kendi kendine tohumlanır mı?
 C: Evet; UC IPM tek yıllık türlerin bozulmadan bırakılırsa kendi kendine tohumlandığını yazar. İlkbaharda çok sayıda fide belirebilir, fazlasını söküp ayırabilirsiniz.
 
-S: Lobelya için bakım bilgisi var mı?
-C: Yaptığımız aramalarda lobelya için güvenilir bir üniversite ya da RHS kaynağı bulamadık. Fide etiketindeki güneş, sulama ve çiçeklenme bilgisini izleyin ve alisumdan farklı olabileceğini varsayın.
+S: Lobelya yazın neden çiçek açmayı bırakır?
+C: Lobelya serin havayı sever; yaz sıcağında ve toprak kuruduğunda çiçeği azalır. Öğleden sonra gölge alan bir yere taşıyın, toprağı hafif nemli tutun ve bitkiyi yarı boyuna kadar kırpın; serinlikle yeniden çiçeklenir.

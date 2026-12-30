@@ -9,7 +9,7 @@ seo_baslik: Arı Sokması İlk Yardım: Ne Yapılır, Alerji Uyarısı
 seo_aciklama: Arı sokması ilk yardım nasıl yapılır? İğneyi kazıyarak çıkarma, yarayı yıkama, soğuk uygulama; nefes darlığı ve yüz şişmesinde 112'yi arama.
 ozet: Arı sokması ilk yardım adımları şunlardır: Sakin kalıp alandan uzaklaşmak, iğneyi tutmadan kazıyarak çıkarmak, yarayı sabunlu suyla yıkamak ve soğuk uygulamak. Nefes darlığı ve yüzde şişme alerjik reaksiyon belirtisidir; 112 aranır.
 etiketler: arı sokması, ilk yardım, arı iğnesi, alerjik reaksiyon, anafilaksi, bahçe güvenliği
-gorsel: bekliyor
+gorsel: p32-ari-sokma
 gorsel_alt: Çiçek açmış bir meyve ağacının dalında çalışan bal arıları, yakın çekim
 urunler: raco-yabani-ot-sokme-aleti
 kisaca: Arı sokması ilk yardım: Önce sakin kalıp arıdan uzaklaşın, iğne yarada kaldıysa parmakla sıkmadan kenarı düz bir cisimle (tırnak, kart kenarı) kazıyarak çıkarın, yarayı sabunlu suyla yıkayıp soğuk uygulayın. Nefes darlığı, boğazda ya da yüzde şişme, baş dönmesi varsa derhal 112'yi arayın.
@@ -110,9 +110,9 @@ seo_baslik: Evde Zeytin Salamurası: Acılığı Alma Yöntemleri
 seo_aciklama: Evde zeytin salamurası nasıl yapılır? Suda bekletme, tuzlu suda ve kuru tuzla acılık alma yöntemleri, kostik riski ve güvenli saklama kuralları.
 ozet: Zeytin salamurası, zeytinin acılığını veren maddeyi uzaklaştırmak için suda, tuzlu suda ya da kuru tuzla bekletme yöntemidir. Evde en güvenli yollar su ve tuzlu su yöntemleridir; kostik gibi güçlü maddeler yanık riski taşır.
 etiketler: zeytin salamurası, zeytin acılığı, salamura, siyah zeytin, yeşil zeytin, evde zeytin
-gorsel: bekliyor
+gorsel: p32-zeytin-salamura
 gorsel_alt: Geniş bir cam kavanozda tuzlu suyla dolu yeşil ve siyah zeytinler, üstünde limon dilimi ve defne yaprağı
-urunler: hasturk-kati-solucan-gubresi
+urunler: hg-zeytin-agaci-topragi
 kisaca: Zeytin salamurası, taze zeytinin acılığını uzaklaştırmak için zeytini birkaç hafta boyunca düzenli değiştirilen suda ve ardından tuzlu suda bekletmektir. Evde en güvenli yol su ve tuzlu su yöntemleridir; kostik (lye) kullanımı yanık riski taşır. Kavanozlanan zeytinde güvenlik için tuz ve asit dengesi gerekir.
 @govde
 Ağaçtan yeni toplanmış bir zeytini ısırmak denemeyin: Acılığı ağzınızı büzer. Bu acılık, zeytinin doğal olarak içerdiği ve yenilebilir hâle gelmesi için uzaklaştırılması gereken bir maddeden gelir. Zeytin salamurası bu acılığı suyla, tuzlu suyla ya da kuru tuzla alma yoludur. Evde yapmak mümkündür, ama güvenlik kuralları vardır: Yanlış yöntem hem tadı bozar hem de sağlık riski yaratır. Aşağıda yöntemleri ve saklamada bilmeniz gerekenleri anlatıyoruz.
@@ -206,9 +206,9 @@ seo_baslik: Ev Yapımı Bitki Spreyi: Gerçekten İşe Yarar mı?
 seo_aciklama: Ev yapımı bitki spreyi gerçekten işe yarar mı? Sarımsak, sabun ve sirke spreylerinin üniversite kaynaklarına göre kanıtı, riskleri ve güvenli adımlar.
 ozet: Ev yapımı bitki spreyi, üniversite kaynaklarına göre çoğunlukla bilimsel olarak denenmemiştir. Sabunlu su sınırlı işe yarayabilir ama bulaşık deterjanı bitkiye zarar verir; sarımsak ve sirke için kanıt zayıftır. Önce basit ve zararsız yöntemler denenir.
 etiketler: ev yapımı bitki spreyi, sarımsak spreyi, sabunlu su, sirke spreyi, yaprak biti, doğal mücadele
-gorsel: bekliyor
+gorsel: p32-ev-spreyi
 gorsel_alt: Mutfak tezgâhında sarımsak başları, sıvı sabun şişesi, sprey şişesi ve yaprağında bit olan bir saksı bitkisi
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, florist-mantar-onleyici-bitki-spreyi-250-ml
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, florist-mantar-onleyici-bitki-spreyi-250-ml, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: Ev yapımı bitki spreyi için kanıt zayıftır: Kaliforniya Üniversitesi'nin IPM programı, ev yapımı pestisitlerin çoğunun denemelerle test edilmediğini ve etkisinin kanıtlanmadığını söylüyor. Sabun spreyi çok seyreltik ve sınırlı işe yarayabilir ama bulaşık deterjanı yaprağı yakar. Önce suyla yıkamak ve elle temizlemek gibi zararsız yolları deneyin.
 @govde
 İnternette dolaşan her tarif aynı iddiayı taşır: Sarımsak, bulaşık sabunu ve sirkeyi karıştır, yapraklara sık, bütün zararlılar gitsin. Ev yapımı bitki spreyi cazip görünür: Ucuz, "doğal", ve elinizin altında. Ama üniversite yayım servisleri bu konuda temkinli. Aşağıda ev yapımı bitki spreyi tariflerinden sarımsak, sabun ve sirkenin kaynaklara göre ne kadar işe yaradığını, bitkiye zarar riskini ve önce denenecek daha güvenli adımları anlatıyoruz. Bu yazıda ilaç adı ve doz yazmıyoruz; kimyasal mücadele için ziraat mühendisine ve il ya da ilçe tarım müdürlüğüne danışın.
@@ -260,7 +260,9 @@ Zararlıyı püskürtmeden önlemek çoğu zaman daha ucuz ve güvenlidir. Bitki
 
 ## Güvenlik: evcil hayvan, çocuk ve gıda bitkileri
 
-"Doğal" kelimesi "zararsız" demek değildir. Sarımsak ve soğan kedi ve köpek için zehirlidir; sarımsaklı spreyin yapraktan yalanması hayvanda sorun yaratabilir. Sabunlu su ve sirke gözü ve cildi tahriş edebilir. Yenen bitkilere (sebze, aromatik bitki) uygulama yapıyorsanız hasattan önce yıkamak ve bekleme süresi bırakmak gerekir. Evcil hayvanlı evde bitki ve gübre güvenliği için [evcil hayvanlı evde gübre ve saksı güvenliği](/evcil-hayvanli-evde-gubre-guvenligi) yazısına bakın. Spreyi kapalı ve işaretli bir şişede saklayın; yiyecek şişesi kullanmayın ve çocukların ulaşamayacağı bir yerde tutun.
+"Doğal" kelimesi "zararsız" demek değildir. Sarımsak ve soğan kedi ve köpek için zehirlidir; sarımsaklı spreyin yapraktan yalanması hayvanda sorun yaratabilir. Sabunlu su ve sirke gözü ve cildi tahriş edebilir. Yenen bitkilere (sebze, aromatik bitki) uygulama yapıyorsanız hasattan önce yıkamak ve bekleme süresi bırakmak gerekir. Evcil hayvanlı evde bitki ve gübre güvenliği için [evcil hayvanlı evde gübre ve saksı güvenliği](/evcil-hayvanli-evde-gubre-guvenligi) yazısına bakın. Spreyi kapalı ve işaretli bir şişede saklayın; yiyecek şişesi kullanmayın ve çocukların ulaşamayacağı bir yerde tutun. Uygulama için de ayrı bir püskürtücü ayırın; Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53), ürün açıklamasına göre saksı ve balkon bitkilerinde noktasal uygulama ve yaprak nemlendirme için kullanılan, ayarlı memeli küçük bir el pompasıdır.
+
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
 
 ## Sık yapılan hatalar
 

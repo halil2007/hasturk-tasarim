@@ -11,7 +11,7 @@ ozet: Gülün yapraklarındaki siyah lekeler, beyaz toz ya da turuncu kabarcıkl
 etiketler: gül hastalıkları, gülde kara leke, gülde külleme, gül pası, gül bakımı
 gorsel: p3-gul-hastalik
 gorsel_alt: Kara leke hastalığı görülen gül yaprakları
-urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, florist-mantar-onleyici-bitki-spreyi-250-ml, budama-makasi
+urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, florist-mantar-onleyici-bitki-spreyi-250-ml
 kisaca: En sık görülen gül hastalıkları kara leke, külleme, pas, mildiyö ve gri küftür. Kara leke saçaklı kenarlı siyah lekeler ve yaprak dökümü, pas yaprak altında turuncu kabarcıklar, külleme beyaz bir toz yapar. Sonbaharda dökülen yaprakları toplamak, dibi malçlamak ve havadar budama yapmak hastalık baskısını belirgin şekilde azaltır.
 @govde
 Gül, bahçenin en gösterişli bitkisi olduğu kadar, hastalıklarıyla da en çok konuşulan bitkisidir. Yaz ortasında yaprakları siyah lekelerle kaplanıp dökülen, sonbaharda sürgünleri beyaz tozla örtülen ya da yaprak altlarında turuncu kabarcıklar beliren bir gül, bahçe sahibini haklı olarak endişelendirir. İyi haber şu ki gül hastalıkları büyük ölçüde tanınabilir ve önlenebilir hastalıklardır. Üstelik en etkili önlemlerin çoğu, tam da şu günlerde, gül kışa girerken yapılır. Bu yazıda gülde en sık karşılaşılan hastalıkları belirtileriyle anlatıyor, hangi koşulların onları beslediğini ve bahçede neler yapabileceğinizi adım adım sıralıyoruz.
@@ -73,8 +73,6 @@ Gül hastalıkları ile mücadelede en verimli zaman, çoğu kişinin bahçeyi u
 5. **Kuru ve hastalıklı dalları kesin:** Kararmış, çatlamış ya da kurumuş dalları sağlıklı dokuya kadar kesin.
 
 Kesimlerde temiz ve keskin bir makas kullanmak, yaraların hızlı kapanmasını sağlar. Hastalıklı dalları kestikten sonra makası alkollü bir bezle silmek, hastalığın diğer dallara taşınmasını önler.
-
-[ürün:budama-makasi]
 
 Bahçenin kışa genel hazırlığı için [kış öncesi bahçe temizliği ve malçlama](/kis-oncesi-bahce-temizligi-ve-malclama) yazımız yol gösterir.
 
@@ -182,7 +180,7 @@ Bitkilerin çevresine serilen malzemeler konusunda birçok öneri dolaşır. Bun
 |---|---|---|
 | Bakır şerit (saksı ve yatak kenarında) | Orta | Kenar kesintisiz olmalı, temiz tutulmalı |
 | Kuru odun külü ya da kalın kum şeridi | Kuruyken düşük–orta | Yağmurda etkisini kaybeder; kül toprağın pH'sını yükseltebilir |
-| Kırılmış yumurta kabuğu | Düşük | Araştırmalar belirgin bir koruma göstermemiştir |
+| Kırılmış yumurta kabuğu | Düşük | Salyangozları güvenilir biçimde durdurmaz |
 | Kahve telvesi | Düşük | Kalın tabaka küflenir |
 | Tuz | Kullanılmamalı | Toprağı tuzlandırır, bitkilere zarar verir |
 
@@ -207,7 +205,7 @@ S: Salyangozlar doğal yollarla nasıl uzaklaştırılır?
 C: Yağmurlu gecelerde el feneriyle toplamak, tahta ve kiremit tuzakları kurmak, sulamayı sabah yapmak, saklanma yerlerini azaltmak ve fideleri şeffaf kaplarla korumak en etkili doğal yöntemlerdir.
 
 S: Yumurta kabuğu salyangozları uzaklaştırır mı?
-C: Yaygın bir öneri olsa da araştırmalar kırılmış yumurta kabuğunun salyangozlara karşı belirgin bir koruma sağlamadığını göstermiştir. Toplama, tuzaklar ve sabah sulaması çok daha etkilidir.
+C: Yaygın bir öneri olsa da kırılmış yumurta kabuğu salyangozları güvenilir biçimde durdurmaz; hayvanlar keskin kenarların üzerinden kolayca geçebilir. Toplama, tuzaklar ve sabah sulaması çok daha etkilidir.
 
 S: Salyangoz ilaçları evcil hayvanlar için tehlikeli mi?
 C: Bazı salyangoz yemleri ve granülleri kedi, köpek, kirpi ve kuşlar için ciddi zehirlenme riski taşır. Evcil hayvanların bulunduğu bahçelerde doğal yöntemler tercih edilmeli, ürün kullanılacaksa etikete mutlaka uyulmalıdır.
@@ -225,7 +223,7 @@ ozet: Sarı, kırmızı ve turuncu desenli yapraklarıyla kroton, salonların en
 etiketler: kroton bakımı, kroton, codiaeum, salon bitkileri, yaprak dökümü
 gorsel: p3-kroton
 gorsel_alt: Sarı, kırmızı ve yeşil desenli kroton yaprakları
-urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, tarm-evergreen-pro-salon-bitkisi-besini-500-ml
+urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Kroton bakımı için bol ışık (tercihen sabah güneşi alan bir pencere), 18–27 °C sıcaklık, soğuk hava akımından korunma, nemli hava ve toprağın üst 2–3 cm'si kuruyunca düzenli sulama gerekir. Yaprak dökümü çoğunlukla yer değişikliği, soğuk ya da kuru topraktan; renklerin solması ise yetersiz ışıktan kaynaklanır.
 @govde
 Kroton, sarı, turuncu, kırmızı, mor ve yeşilin neredeyse her tonunu aynı yaprakta buluşturan, renk denince ilk akla gelen salon bitkisidir; doğru kroton bakımı ile bu renkler yıl boyu canlı kalır. Ancak çiçekçide göz kamaştıran bu bitki, eve geldikten birkaç gün sonra yapraklarını tek tek dökmeye başlayabilir. Bu, kroton yetiştirenlerin en sık yaşadığı hayal kırıklığıdır ve çoğu zaman bitkinin ölmekte olduğu anlamına gelmez. Bitkinin birkaç temel isteğini bilmek işi kolaylaştırır: bol ışık, sabit bir sıcaklık, düzenli su ve nemli hava. Bu yazıda bu istekleri tek tek anlatıyor, yaprak dökümü ve renk kaybı gibi sorunların nedenlerini ve çözümlerini sıralıyoruz.
@@ -348,7 +346,7 @@ Kabuğun ayrışma hızını belirleyen şey parça büyüklüğüdür. İri par
 | Yumurta kabuğu güçlü bir gübredir | Azot, fosfor ve potasyum içermez denecek kadar azdır; bir kalsiyum kaynağıdır |
 | Domatesteki çiçek burnu çürüklüğünü önler | Çoğu durumda neden topraktaki kalsiyum eksikliği değil, düzensiz sulamadır |
 | Fide dibine konunca hemen etki eder | İri kabuklar yıllarca ayrışmaz; ancak ince toz yavaş yavaş etki eder |
-| Salyangozları uzaklaştırır | Araştırmalar belirgin bir koruma sağlamadığını göstermiştir |
+| Salyangozları uzaklaştırır | Belirgin bir koruma sağlamaz; bakır şerit ve elle toplama daha etkilidir |
 | Her bitkiye faydalıdır | Kireç kaynağı olduğu için asit seven bitkilere uygun değildir |
 
 ## Domateste çiçek burnu çürüklüğü ve kalsiyum
@@ -561,7 +559,7 @@ Yonca tohumu çok küçüktür ve bu yüzden en sık yapılan hata derin ekimdir
 
 ## Bakteri aşılama
 
-Yonca, köklerinde yaşayan özel bir bakteri türüyle birlikte havanın azotunu kullanır. Daha önce yonca ekilmemiş tarlalarda bu bakteri toprakta bulunmayabilir. Tohumu ekimden hemen önce yoncaya özgü bakteri aşısıyla aşılamak, köklerde nodül oluşumunu ve bitkinin azotla beslenmesini garanti altına alır. Aşılanmış tohum güneşte bekletilmemeli ve aynı gün ekilmelidir.
+Yonca, köklerinde yaşayan özel bir bakteri türüyle birlikte havanın azotunu kullanır. Daha önce yonca ekilmemiş tarlalarda bu bakteri toprakta bulunmayabilir. Tohumu ekimden hemen önce yoncaya özgü bakteri aşısıyla aşılamak, köklerde nodül oluşumunu ve bitkinin azotla beslenmesini büyük ölçüde güvenceye alır. Aşılanmış tohum güneşte bekletilmemeli ve aynı gün ekilmelidir.
 
 ## Gübreleme
 
@@ -623,7 +621,7 @@ ozet: Kale, yani kıvırcık lahana, soğuğa en dayanıklı yaprak sebzelerinde
 etiketler: kale yetiştirme, kıvırcık lahana, karalahana, kışlık sebzeler, yaprak sebzeler
 gorsel: p3-kale
 gorsel_alt: Kırağı tutmuş kale yaprakları
-urunler: mor-kivircik-lahana-kale-fidesi-6-adet, palmiye-kale-fidesi-dinozor-lahanasi-6-adet, kara-lahana-fidesi-6-adet, arzuman-yaprak-karalahana-tohumu-10-gr, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
+urunler: mor-kivircik-lahana-kale-fidesi-6-adet, palmiye-kale-fidesi-dinozor-lahanasi-6-adet, arzuman-yaprak-karalahana-tohumu-10-gr, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Kale yetiştirme için tohumlar haziran–ağustos arasında viyolde ekilir, fideler 5–6 yapraklı olunca 40–50 cm arayla dikilir. Kale –10 °C'ye kadar dayanır ve hafif donlar yapraklarını tatlandırır. Hasatta alttaki yaşlı yapraklardan başlanır, büyüme noktası kesilmez; böylece aynı bitkiden bütün kış yaprak toplanır.
 @govde
 Kale, son yıllarda salatalardan smoothie'lere kadar sofralarımıza giren, besin değeriyle öne çıkan bir yaprak sebzedir. Aslında ülkemize hiç de yabancı değildir: Karadeniz mutfağının vazgeçilmezi karalahana, kale ile aynı lahana grubundandır. Kıvırcık yapraklı kale ise bahçede hem süs bitkisi kadar güzel görünür hem de soğuğa çok dayanıklıdır. Kale yetiştirme, kış bahçesi kurmak isteyenler için en kolay ve en verimli başlangıçlardan biridir. Bu yazıda kale ile karalahananın farkını, ekim ve dikim zamanını, bakımını ve aynı bitkiden bütün kış yaprak toplamanızı sağlayacak hasat yöntemini anlatıyoruz.
@@ -740,7 +738,7 @@ ozet: Geç çiçek açması sayesinde ilkbahar donlarından kolay kurtulan ayva,
 etiketler: ayva yetiştirme, ayva ağacı, meyve ağacı bakımı, ateş yanıklığı, fidan dikimi
 gorsel: p3-ayva
 gorsel_alt: Dalda olgunlaşmış sarı ayvalar
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Ayva yetiştirme için güneşli bir yer, derin ve süzek bir toprak seçilir; fidanlar kasım–mart arasında 4–5 m arayla dikilir. Ayva çoğunlukla kendine verimlidir ve geç çiçek açtığı için ilkbahar donlarından az etkilenir. En önemli hastalığı ateş yanıklığıdır. Meyveler ekim–kasımda sararıp tüyleri kolayca silindiğinde hasat edilir.
 @govde
 Ayva, kokusuyla mutfağı, rengiyle sonbahar bahçesini dolduran, ülkemizin köklü meyvelerinden biridir ve ayva yetiştirme küçük bir bahçede bile kolayca başarılır. Türkiye, dünyanın önde gelen ayva üreticileri arasında yer alır; Sakarya, Bursa, Bilecik ve Ege'nin pek çok ilçesi ayvasıyla tanınır. Ev bahçeleri için de çok değerli bir ağaçtır: Geç çiçek açtığı için ilkbahar donlarından az etkilenir, tek başına meyve verebilir ve birçok meyve ağacından daha az bakım ister. Kasım ayı ise ayva fidanı dikmek için en uygun dönemlerden biridir. Bu yazıda iklim ve toprak seçiminden dikim ve budamaya, en önemli hastalığı olan ateş yanıklığından hasat ve saklamaya kadar her adımı anlatıyoruz.
@@ -786,8 +784,6 @@ Ayvanın meyveleri, o yıl büyüyen kısa sürgünlerin ucunda oluşan çiçekl
 - **Dip sürgünleri:** Gövdenin dibinden ve aşı noktasının altından çıkan sürgünleri düzenli olarak kesin.
 
 Budamada temiz ve keskin bir makas kullanmak ve hastalıklı dalları kestikten sonra makası dezenfekte etmek çok önemlidir.
-
-[ürün:budama-makasi]
 
 ## Gübreleme ve sulama
 
@@ -847,7 +843,7 @@ ozet: Kış bahçesi boş ve gri olmak zorunda değil. Aralıktan marta kadar ç
 etiketler: kışın çiçek açan bitkiler, kış bahçesi, noel gülü, kış yasemini, soğuğa dayanıklı çiçekler
 gorsel: p3-kis-cicek
 gorsel_alt: Kışın açmış beyaz Noel gülü çiçekleri
-urunler: hg-cicek-topragi, raco-cicek-ve-bitki-sogani-ekme-aleti, bahce-yatagi-ciceklik-no-2v2-110x35x30-cm
+urunler: hg-cicek-topragi, hg-soganli-ve-yumrulu-bitkiler-topragi, bahce-yatagi-ciceklik-no-2v2-110x35x30-cm
 kisaca: Kışın çiçek açan bitkiler arasında kış yasemini, Noel gülü (Helleborus), kokulu kış çiçeği, defne yapraklı kartopu, kış erikası, kış sıklameni, hercai menekşe, kardelen ve çiğdem öne çıkar. Çalılar ve çok yıllıklar en iyi kasımda dikilir; soğanlılar ise kasım sonuna kadar toprağa gömülür. Çoğu güneşli ya da yarı gölge, süzek bir yer ister.
 @govde
 Kış geldiğinde çoğu bahçe uykuya dalar: Ağaçlar yapraklarını döker, çiçek tarhları boşalır ve bahçe aylarca gri ve kahverengiye bürünür. Oysa doğada kışı bekleyen ve tam da bu aylarda çiçek açan bir grup bitki vardır. Kışın çiçek açan bitkiler, hem bahçeye renk ve koku katar hem de kış ortasında güneşli bir günde uyanan arılara değerli bir besin sunar. Üstelik bu bitkilerin çoğunu dikmek için en doğru zaman tam şu günlerdir. Bu yazıda ülkemizin farklı bölgelerinde rahatlıkla yetişebilecek, aralıktan marta kadar çiçek açan 12 türü, özellikleri ve bakım ipuçlarıyla birlikte tanıtıyoruz.
@@ -890,8 +886,6 @@ Kış geldiğinde çoğu bahçe uykuya dalar: Ağaçlar yapraklarını döker, �
 **12. Bodur süsen (Iris reticulata):** Şubatta açan mavi-mor, küçük ama çok çarpıcı çiçekleriyle saksı ve kaya bahçeleri için idealdir. Güneşli ve çok süzek bir yer ister.
 
 Soğanlıların dikimi kasım sonuna kadar sürebilir. Dikim derinliği ve aralıkları için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımız yol gösterir. Soğanları eşit derinliğe dikmek için bir soğan ekme aleti işinizi kolaylaştırır.
-
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
 
 ## Hangi bölgede hangisi?
 
@@ -949,7 +943,7 @@ ozet: Terasta bir zeytin, balkonda bir limon ya da avluda bir nar ağacı; büy�
 etiketler: büyük saksıda ağaç, saksıda ağaç yetiştirme, teras bahçesi, saksı toprağı, balkonda ağaç
 gorsel: p3-buyuk-saksi
 gorsel_alt: Terasta büyük ahşap saksılarda yetiştirilen ağaçlar
-urunler: cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre, dekoratif-buyuk-fiber-comlek-saksi-85x60-cm, genel-saksi-topragi-ozel-karisim
+urunler: serinova-villa-saksi, genel-saksi-topragi-ozel-karisim
 kisaca: Büyük saksıda ağaç yetiştirmek için genç ağaçlarda en az 40–50 litre, büyüyen ağaçlarda 80–100 litre ve üzeri saksı seçilir. Saksıda mutlaka drenaj deliği olmalı, dibe çakıl katmanı yapılmamalıdır. Toprak sıkışmayan, perlit ve kompostlu bir karışım olmalıdır. Kışın saksı sarılmalı ve duvara yaklaştırılmalıdır.
 @govde
 Bahçesi olmayan pek çok kişi, bir ağacın gölgesini, çiçeğini ve meyvesini terasında ya da balkonunda yaşamak ister; büyük saksıda ağaç yetiştirmek bunun en kolay yoludur. İyi haber şu ki birçok ağaç, doğru koşullar sağlandığında yıllarca saksıda yaşayabilir. Kötü haber ise saksıdaki bir ağacın, toprağa dikilmiş bir ağaçtan çok daha fazla size bağımlı olmasıdır: Kökleri sınırlı bir alanda yaşar, suyu ve besini yalnızca sizin verdiğiniz kadardır, kışın soğuğa ve yazın sıcağa çok daha açıktır. Bu yüzden işin birkaç temel kuralı vardır. Bu yazıda saksı seçiminden toprak karışımına, ağırlık ve rüzgâr güvenliğinden sulama ve kış korumasına kadar bu kuralları anlatıyoruz.
@@ -982,7 +976,7 @@ Saksıda zeytin yetiştirmeyi düşünüyorsanız [zeytin fidanı dikimi](/zeyti
 
 Saksı hacmini hesaplamak ve doğru toprak miktarını bulmak için [saksıya kaç litre toprak gider](/saksiya-kac-litre-toprak-gider) yazımızdan yararlanabilirsiniz.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-85-litre]
+[ürün:serinova-villa-saksi]
 
 ## Saksı malzemesi
 
@@ -995,8 +989,6 @@ Saksı hacmini hesaplamak ve doğru toprak miktarını bulmak için [saksıya ka
 | Beton | Çok dayanıklı, rüzgârda devrilmez | Çok ağırdır, taşınamaz |
 
 Teras ve balkonlarda hafif, dayanıklı ve kışın çatlamayan fiber saksılar genellikle en iyi dengeyi sunar. Saksı seçiminin genel kuralları için [saksı seçimi rehberi](/saksi-secimi-rehberi) yazımıza bakabilirsiniz.
-
-[ürün:dekoratif-buyuk-fiber-comlek-saksi-85x60-cm]
 
 ## Drenaj: Çakıl katmanı efsanesi
 

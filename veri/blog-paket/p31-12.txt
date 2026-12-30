@@ -9,7 +9,7 @@ seo_baslik: Silajlık Mısır Yetiştirme: Ekim, Bakım, Hasat
 seo_aciklama: Silajlık mısır yetiştirme nasıl yapılır? Ekim zamanı, çeşit seçimi, gübreleme, sulama, hasat nemi, süt çizgisi ve parçalama boyuyla küçük işletme rehberi.
 ozet: Silajlık mısır yetiştirme, bütün bitkinin hayvan yemi olarak fermente edildiği bir üretimdir. Ekim ve bakımı, hasat nemini, süt çizgisini, parçalama boyunu ve silaj yapımında güvenlik konularını anlattık.
 etiketler: silajlık mısır, silaj, hayvan yemi, mısır hasadı, süt çizgisi, yem bitkisi, büyükbaş yemi
-gorsel: bekliyor
+gorsel: p31-silajlik-misir-yetistirme
 gorsel_alt: Tarlada yeşil, boylu mısır bitkileri ve hasat makinesinin kenarda beklemesi
 urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit
 kisaca: Silajlık mısır yetiştirme, bütün bitkinin koçan ve gövdesiyle hasat edilip fermente edildiği yem üretimidir. Ekim, toprak ısınınca yapılır; hasat tane süt çizgisi yaklaşık yüzde 20'lik evreye geldiğinde ve bitki nemi silo türüne göre yüzde 60–70 civarındayken yapılır; bitki 1 cm civarı parçalanır ve sıkıştırılarak havasız kapatılır.
@@ -68,7 +68,7 @@ Silajlama sırasında oluşan gazlar kapalı alanlarda tehlikeli olabilir; silo 
 
 ## Küçük işletme için hesap
 
-Küçük bir hayvancılık işletmesi için önce yıllık silaj ihtiyacını hesaplayın: Hayvan sayısı, günlük silaj miktarı ve besleme süresi toplam silaj hacmini belirler. Dekara verim çeşide, toprağa ve sulamaya göre çok değişir; yerel verim değerlerini il ya da ilçe tarım müdürlüğünden öğrenin. Makine (biçerdöver ya da silaj makinesi) ve silo kapasitesi yoksa kiralama, ortak kullanım ya da hizmet alımı planlayın; küçük ölçekte makine yatırımı çoğu zaman karşılığını vermez. Ekim ve hasat zamanları yoğun işgücü ister; takvimi önceden planlayın.
+Küçük bir hayvancılık işletmesi için önce yıllık silaj ihtiyacını hesaplayın: Hayvan sayısı, günlük silaj miktarı ve besleme süresi toplam silaj hacmini belirler. Dekara verim çeşide, toprağa ve sulamaya göre çok değişir; yerel verim değerlerini il ya da ilçe tarım müdürlüğünden öğrenin. Silaj hasat makinesi ve silo kapasitesi yoksa kiralama, ortak kullanım ya da hizmet alımı planlayın; küçük ölçekte makine yatırımı çoğu zaman karşılığını vermez. Ekim ve hasat zamanları yoğun işgücü ister; takvimi önceden planlayın.
 
 ## Hastalık, zararlı ve yabani ot
 
@@ -101,7 +101,7 @@ seo_baslik: Turşuluk Sebze Yetiştirme: Hıyar, Lahana, Biber
 seo_aciklama: Turşuluk sebze yetiştirme nasıl yapılır? Kornişon ve hıyar, lahana ve biber çeşidi, ekim zamanı, hasat boyu ve sık toplama ile ev turşusu için bahçe planı.
 ozet: Turşuluk sebze yetiştirme, hıyar, lahana ve biberi turşuya uygun boyda ve olgunlukta toplamayı gerektirir. Çeşit seçimini, ekim zamanını, hasat boyunu ve toplama sıklığını, turşu hijyenini anlattık.
 etiketler: turşuluk hıyar, kornişon, turşuluk lahana, turşuluk biber, ev turşusu, hıyar hasadı, bahçe planı
-gorsel: bekliyor
+gorsel: p31-tursuluk-sebze-yetistirme
 gorsel_alt: Bahçede küçük boylu hıyarlar ve yanında sıkı başlı lahana ve yeşil biber
 urunler: arzuman-cengelkoy-hiyar-tohumu-10-gr, beyaz-lahana-fidesi-6-adet, hg-bol-verimli-sebze-topragi
 kisaca: Turşuluk sebze yetiştirme için hıyarın küçük, sert ve dikenli (kornişon tipi) çeşitleri, lahananın sıkı başlı geç çeşitleri ve etli, kalın kabuklu biberler seçilir. Hıyar ve biber küçükken sık toplanır; lahana başı sıkılaşınca kesilir. Hasadı turşu zamanına göre planlayın.
@@ -276,7 +276,7 @@ seo_baslik: Sebze Hasat Zamanı Nasıl Anlaşılır? Rehber Tablo
 seo_aciklama: Sebze hasat zamanı nasıl anlaşılır? Domates, kabak, salatalık, havuç, soğan ve biberde renk, sertlik ve boy işaretleri; sabah hasadı ve paket günü tuzağı.
 ozet: Hasat zamanı nasıl anlaşılır sorusunun cevabı sebzeden sebzeye değişir: Domateste renk, kabakta genç boy, havuçta tat, soğanda yaprak sarılması. Tek tek işaretleri, tablo ve hasat saati ipuçlarını anlattık.
 etiketler: hasat zamanı, sebze olgunluğu, domates hasadı, kabak hasadı, havuç hasadı, soğan hasadı, hasat işaretleri
-gorsel: bekliyor
+gorsel: p31-sebze-hasat-zamani-nasil-anlasilir
 gorsel_alt: Sebze bahçesinde elde tutulan olgunlaşmış kırmızı domates ve genç kabak
 urunler: hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi, moduler-yukseltilmis-bahce-yatagi-108-litre
 kisaca: Hasat zamanı nasıl anlaşılır: Her sebzenin kendine özgü işareti vardır; domateste tam renk, kabakta genç ve sert meyve, havuçta kökün omuz çapı ve tadı, soğanda yaprakların sararıp yatması, kış kabağında kabuk sertleşmesi. Tohum paketindeki gün sayısı yalnızca kaba rehberdir; sabah serinliğinde ve bitki kuruyken hasat edilir.

@@ -9,7 +9,7 @@ seo_baslik: Topraksız Tarım Nedir? Yöntemler ve Evde Başlangıç
 seo_aciklama: Topraksız tarım nedir? Hidroponik ve diğer yöntemleri, avantaj ve sınırlarını, uygun bitkileri ve evde en kolay başlangıç sistemini anlattık.
 ozet: Topraksız tarım nedir sorusunun cevabı, bitkinin toprak yerine kokopit, perlit gibi inert bir ortamda ya da doğrudan suda, besin çözeltisiyle yetiştirilmesidir. Yöntemleri, avantaj ve sınırlarını, evde başlangıç için en kolay sistemleri ve bu konudaki ayrıntılı yazılara giden yolu yazdık.
 etiketler: topraksız tarım, hidroponik, ortam kültürü, kratky, besin çözeltisi, evde hidroponik
-gorsel: bekliyor
+gorsel: topraksiz-tarim-nedir
 gorsel_alt: Pencere önünde yan yana duran bir Kratky kabı, fitilli bir saksı ve ağ saksıda marul fideleri
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti
 kisaca: Topraksız tarım, bitkinin toprak yerine kokopit, perlit ya da kil bilye gibi inert bir ortamda veya doğrudan besin çözeltisinde yetiştirilmesidir; bu yöntemin geniş adı hidroponiktir. Evde en kolay başlangıç pompasız Kratky kabı ve fitilli sistemdir; yeşillik ve otlar için uygundur, domates gibi büyük bitkiler daha büyük ve güçlü ışıklı sistem ister.
@@ -91,21 +91,21 @@ C: Bitkiler hızlı büyüyebilir ve küçük alanda çok sayıda yetişir, ama 
 
 ### YAZI
 slug: sehir-tarimi
-baslik: Şehir Tarımı: Balkon, Çatı ve Ortak Alanlarda Üretim
+baslik: Şehir Tarımı Nedir? Kent ve Kent Çevresi Tarımının Biçimleri
 yayin: 2027-01-31 11:35
 yazar: Ahmet Sacit Çelik
 kategori: bahce-ipuclari
 odak: şehir tarımı
-seo_baslik: Şehir Tarımı: Balkon, Çatı ve Ortak Alanlarda Üretim
+seo_baslik: Şehir Tarımı Nedir? FAO Tanımı, Biçimleri ve Kuralları
 seo_aciklama: Şehir tarımı nedir? FAO tanımına göre kentte üretimi; balkon, çatı, topluluk bahçesi ve dikey sistemleri, izin, yapı yükü, toprak ve su konularını anlattık.
 ozet: Şehir tarımı, kent içindeki balkon, çatı, bahçe ve ortak alanlarda yapılan gıda üretimidir. FAO tanımını, başlıca biçimlerini, hangi alanda hangi yöntemin uyduğunu, izin ve yapı yükü, toprak ve su konularını ve ilk adımları yazdık.
 etiketler: şehir tarımı, kent tarımı, çatı bahçesi, balkon bahçesi, topluluk bahçesi, dikey tarım
-gorsel: bekliyor
+gorsel: sehir-tarimi
 gorsel_alt: Şehirde bina çatısında yükseltilmiş yataklarda sebze yetiştirilen bir bahçe ve arkasında apartman blokları
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi
 kisaca: Şehir tarımı, kent içinde ve çevresinde gıda ve diğer ürünlerin yetiştirilmesidir; FAO tanımı arka bahçedeki küçük sebze bahçesinden mahalle derneğinin ortak arazideki üretimine kadar uzanır. Evde balkon ve çatı, mahallede topluluk bahçesi başlıca biçimlerdir. Başlarken izin, yapı taşıma gücü, temiz toprak ve su erişimini kontrol edin.
 @govde
-Şehirde yaşayan biri için bahçe çoğu zaman bir balkon, bir çatı ya da bir pencere önüdür. Buna rağmen binlerce kişi şehirlerde domates, yeşillik ve aromatik bitki yetiştirir ve bu üretim son yıllarda hem bir hobi hem bir politika başlığı olmuştur. Şehir tarımı bu üretimin genel adıdır. Aşağıda tanımı, biçimleri ve pratik konuları sıralıyoruz; her başlığın ayrıntısı için ilgili yazılara yönlendiriyoruz.
+Şehirde yaşayan biri için bahçe çoğu zaman bir balkon, bir çatı ya da bir pencere önüdür. Buna rağmen binlerce kişi şehirlerde domates, yeşillik ve aromatik bitki yetiştirir ve bu üretim son yıllarda hem bir hobi hem bir politika başlığı olmuştur. Şehir tarımı bu üretimin genel adıdır. Aşağıda kavramın tanımını, biçimlerini, neden yaygınlaştığını ve izin konularını sıralıyoruz. Şehirde kendi sebzenizi yetiştirmeye adım adım başlamak istiyorsanız uygulama rehberi [kent bahçeciliği](/kent-bahceciligi) yazısındadır.
 
 ## Şehir tarımı nedir?
 
@@ -180,7 +180,7 @@ seo_baslik: Suda Bitki Yetiştirme: Mutfak ve Salon Bitkileri
 seo_aciklama: Suda bitki yetiştirme: pothos, philodendron ve nane çeliklerinin suda köklenmesi, şans bambusu, su değişimi, ışık ve toprağa geçiş zamanını anlattık.
 ozet: Suda bitki yetiştirme iki farklıdır: çeliği suda köklendirip toprağa geçirmek ve bazı bitkileri kalıcı olarak suda tutmak. Hangi bitkilerin suyu sevdiğini, su değişimini, ışık ve besin ihtiyacını, suda köklenmiş çeliği toprağa alma zamanını ve riskleri üniversite yayımlarıyla yazdık.
 etiketler: suda bitki yetiştirme, suda köklendirme, pothos, philodendron, şans bambusu, vazoda bitki
-gorsel: bekliyor
+gorsel: suda-bitki-yetistirme
 gorsel_alt: Pencere önünde şeffaf cam vazolarda suya konmuş pothos dalları, şans bambusu ve nane çelikleri
 urunler: hg-kil-bilyesi, hg-salon-sarmasigi-topragi
 kisaca: Suda bitki yetiştirme iki biçimde yapılır: pothos, philodendron, nane, fesleğen ve coleus gibi çelikler suda köklendirilip köklenince toprağa alınır; şans bambusu gibi birkaç bitki ise kalıcı suda tutulur. Suyu birkaç günde bir yenileyin, çelikleri parlak dolaylı ışıkta tutun; suda oluşan kökler zayıf olduğundan çoğu bitkiyi uzun süre suda bırakmayın.
@@ -267,7 +267,7 @@ seo_baslik: Fidelere Solucan Gübresi Verilir mi? Oran ve Zaman
 seo_aciklama: Fidelere solucan gübresi verilir mi? Çimlendirmede kullanılmaz; şaşırtmada fide toprağına karışım oranı, sıvı seyreltme, zamanlama ve yanık riskini anlattık.
 ozet: Fidelere solucan gübresi verilebilir; ama çimlendirme ortamında tek başına kullanılmaz, şaşırtma ve gelişme döneminde fide toprağına hacmen yaklaşık onda bir ile beşte bir oranında karıştırılır. Oran, zaman, katı ve sıvı biçim farkı, yanık ve tuz riski ve bitki tepkisi için üniversite kaynaklarını ve pratik ölçüleri yazdık.
 etiketler: solucan gübresi, fide gübreleme, fide toprağı, şaşırtma, sıvı solucan gübresi, organik fide
-gorsel: bekliyor
+gorsel: fidelere-solucan-gubresi
 gorsel_alt: Fide viyollerinde genç domates fideleri ve yanında karıştırma kabında koyu renkli solucan gübresi
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hg-fide-topragi
 kisaca: Fidelere solucan gübresi verilir; ama çimlendirme ortamında kullanılmaz ve fide toprağına hacmen yaklaşık onda bir ile beşte bir oranında karıştırılır. Şaşırtma ve ilk gerçek yapraklardan sonra uygulanır; sıvı solucan gübresi seyreltilerek verilir. Cornell ve LSU kaynakları yaklaşık yüzde 10 ve 1:4 oranlarını anar; fazlası tuz birikimi ve yanık riski taşır.
@@ -350,7 +350,7 @@ seo_baslik: Buğdayda Üst Gübreleme: Kardeşlenmede Azot Zamanı
 seo_aciklama: Buğdayda üst gübreleme ne zaman yapılır? Kardeşlenme ve sapa kalkmada azotun bölünmesi, kuru ve sulu koşul farkı, analiz ve il müdürlüğü önerisi.
 ozet: Buğdayda üst gübreleme, azotun bitkinin gelişme durumuna göre kardeşlenme ve sapa kalkma döneminde parçalı verilmesidir. Kuru ve sulu koşul farkını, azotun en çok alındığı dönemi, protein ve kalite ilişkisini, toprak analizi ve il müdürlüğü önerilerinin önemini bakanlık yayınlarına dayanarak yazdık.
 etiketler: buğday gübreleme, üst gübre, azot, kardeşlenme, sapa kalkma, hububat
-gorsel: bekliyor
+gorsel: bugdayda-ust-gubreleme
 gorsel_alt: Kış sonunda kardeşlenmiş yeşil buğday tarlasında gübre serpen römork ve yakın plan buğday başakları
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Buğdayda üst gübreleme, azotlu gübrenin ekimden sonra bitkinin gelişmesine göre, kardeşlenme sonu ile sapa kalkma başlangıcında verilmesidir. İl müdürlükleri kuru koşulda tek, yağışlı ya da sulu koşulda iki seferde uygulamayı önerir. Doz toprak analizine göre belirlenir; azot en çok sapa kalkma ile başaklanma arasında alınır.

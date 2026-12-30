@@ -9,7 +9,7 @@ seo_baslik: Yerli Bitkilerle Bahçe: Türkiye Florasından Süs Bitkileri
 seo_aciklama: Yerli bitkilerle bahçe nasıl kurulur? Türkiye florasından gelincik, papatya, lavanta ve soğanlı bitkiler, arılara yarar ve doğadan toplamama kuralı.
 ozet: Yerli bitkilerle bahçe, Türkiye'nin zengin florasından seçilen, iklime uyumlu ve az bakım isteyen süs bitkileriyle kurulur. Neden yerli bitki seçilmesi gerektiğini, bahçeye uygun türleri, ekim ve bakım ilkelerini, arı ve böcek yararını ve doğadan bitki toplamama kuralını anlattık.
 etiketler: yerli bitki, Türkiye florası, doğal bahçe, gelincik, papatya, geofit, az sulu bahçe, tozlayıcı
-gorsel: bekliyor
+gorsel: p28-yerli-bitkilerle
 gorsel_alt: Taş yol kenarında açmış kırmızı gelincikler, beyaz papatyalar ve mor lavanta ile doğal görünümlü bahçe
 urunler: altinvadi-gelincik-cicegi-tohumu, arzuman-papatya-tohumu-100-adet, arzuman-lavanta-tohumu-100-adet
 kisaca: Yerli bitkilerle bahçe, Türkiye florasında doğal yayılış gösteren türleri (gelincik, papatya, lavanta, kekik, soğanlı çiğdem ve sümbül türleri) bahçeye taşımaktır. Bu bitkiler iklime ve toprağa uyumludur, az sulama ister ve arılara yarar. Doğadan bitki ya da soğan toplamayın; tohum ya da fideyi üretici kaynaktan alın.
@@ -102,7 +102,7 @@ seo_baslik: Fidan Neden Kurur? Yaprak Sararmasının Nedenleri
 seo_aciklama: Fidan neden kurur, yaprakları neden sararır? Dikim şoku, derin dikim, susuzluk, fazla sulama ve kök hasarı; toprakta kontrol edilecekler adım adım.
 ozet: Fidan kuruması ve yaprak sararması çoğunlukla dikim şoku, derin dikim, susuzluk ya da fazla sulama ve kök hasarından kaynaklanır. Belirtileri nedene göre ayırmanın yolunu, toprak ve kök boğazı kontrolünü, sulama dengesini ve fidanı kurtarma adımlarını anlattık.
 etiketler: fidan kuruması, yaprak sararması, dikim şoku, derin dikim, aşırı sulama, kök boğazı, meyve fidanı
-gorsel: bekliyor
+gorsel: p28-fidan-neden
 gorsel_alt: Yeni dikilmiş fidanın kenarı kahverengi ve sarı yaprakları ile yanında kök boğazı için kazılmış küçük çukur
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Fidan kurumasının başlıca nedenleri dikim şoku, çok derin dikim, susuzluk ya da fazla sulama ve zarar görmüş köklerdir. Belirtiler benzer görünür: yaprak sararır, kenarları yanar, solar. Önce toprağı birkaç santim aşağıda yoklayın, kök boğazının gömülü olup olmadığına bakın, sonra yaprağı ve dalları kontrol edin.
@@ -191,7 +191,7 @@ seo_baslik: Kışın Boy Atan Salon Bitkisi Nasıl Toparlanır?
 seo_aciklama: Kışın boy atan salon bitkisi neden uzar? Işık yetersizliği, pencereye taşıma, budama, çevirme, ek ışık ve gübre vermeme kuralı adım adım.
 ozet: Kışın boy atan salon bitkisinin nedeni genellikle ışık yetersizliğidir: Bitki ışığa uzanır, gövde solgun ve boğum araları açık kalır. Işığı artırmayı, uzamış sürgünü budamayı, çelikten yeni bitki elde etmeyi, bitkiyi çevirmeyi ve gübreyi ne zaman vermemeyi anlattık.
 etiketler: salon bitkisi, kışın uzama, ışık yetersizliği, etiyolasyon, budama, çelik, bitki lambası
-gorsel: bekliyor
+gorsel: p28-kisin-boy
 gorsel_alt: Pencere kenarında ışığa doğru uzamış, boğum araları açık ve soluk renkli salon bitkisi sürgünleri
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, hg-fide-topragi
 kisaca: Kışın boy atan salon bitkisinde neden ışık yetersizliğidir: Bitki ışığa ulaşmak için uzar, gövde ince, soluk ve boğum araları açık kalır. Bitkiyi parlak, ama doğrudan güneş almayan pencereye taşıyın, ışığı kademeli artırın, haftada bir çevirin. Uzamış gövde eski hâline dönmez; budama yeni, kompakt sürgün çıkarır. Işıksız bitkiye gübre vermek sorunu artırır.
@@ -282,9 +282,9 @@ seo_baslik: Tarhun Tohumu Ekimi: Çok Küçük Tohumlar İçin Yöntem
 seo_aciklama: Tarhun tohumu ekimi nasıl yapılır? Fransız ve Rus tarhunu farkı, yüzeye serpme, 15–20 °C çimlenme, fide bakımı ve dışarı dikim adımları.
 ozet: Tarhun tohumu ekimi çok küçük tohum yüzünden hassas bir iştir. Fransız tarhunu tohum vermediğinden tohumla gelen bitki Rus tarhunudur. Yüzeye ince serpmeyi, 15–20 °C çimlenme sıcaklığını, nemli ve ışıklı ortamı, fide bakımını, dışarı dikimi ve hasatı anlattık.
 etiketler: tarhun, tarhun tohumu, Rus tarhunu, Fransız tarhunu, aromatik bitki, küçük tohum ekimi
-gorsel: bekliyor
+gorsel: p28-tarhun-tohumu
 gorsel_alt: Fide kabında yüzeye serpilmiş çok ince tarhun tohumları ve yanında püskürtme şişesi
-urunler: altinvadi-tarhun-otu-tohumu-50-adet, hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
+urunler: altinvadi-tarhun-otu-tohumu-50-adet, hg-vermikulit-superfine-50-lt, hg-premium-fide-topragi
 kisaca: Tarhun tohumu ekimi, çok küçük tohumun ince fide toprağının yüzeyine serpilip hafifçe bastırılmasıyla yapılır; çimlenme 15–20 °C'de birkaç hafta sürebilir. Tohumdan gelen bitki çoğunlukla Rus tarhunudur; Fransız tarhunu tohum vermez, bölünerek ya da çelikle çoğaltılır. Fideler don geçince dışarı dikilir.
 @govde
 Tarhun, mutfağın en keskin ve en ayırt edilebilir otlarından biridir: Anasonu andıran hafif bir tat. Tohumdan yetiştirmek cazip görünür, ama tohum o kadar küçüktür ki kaba bir elin ekimi çimlenmeyi bitirir. Tarhun tohumu ekimi, küçük tohumun kurallarına uymayı gerektirir: çok sığ, nemli ve sabırlı. Ayrıca bir sürprizi vardır: Tohumdan çıkan tarhun, çoğu zaman mutfaktaki "Fransız tarhunu" değildir. Aşağıda bu farkı ve ekim yöntemini anlatıyoruz.
@@ -314,7 +314,9 @@ Seyreltin | Çıkan fideler 2–3 cm olunca güçlü olanı bırakın.
 
 Çok küçük tohumları sulamak için kaba bir fısfıs kullanmak yerine alttan sulama (kabın tabağa su koyma) ya da ince sisleme yapın; tohum su akışıyla bir köşeye toplanır. Derinlik ve ekim ilkeleri için [tohum ekim derinliği tablosu](/tohum-ekim-derinligi-tablosu) yazısına, kap ve çimlendirme düzeni için [fide viyolü ile tohum çimlendirme](/fide-viyolu-ile-tohum-cimlendirme) yazısına bakın. Çimlenmeyen tohumun nedenlerini [tohum neden çimlenmez](/tohum-neden-cimlenmez) yazısında anlattık.
 
-[ürün:altinvadi-tarhun-otu-tohumu-50-adet]
+Tohumu örtmeden bırakmak istemiyorsanız toprak yerine çok ince bir vermikülit katı kullanın; ışığı ve havayı daha kolay geçirir, yüzeyin nemini korur. HG Vermikülit Superfine ürün açıklamasına göre çok ince tanesi küçük tohumların üzerini eşit örttüğü için tohum örtüsü ve çimlendirmede kullanılır.
+
+[ürün:altinvadi-tarhun-otu-tohumu-50-adet,hg-vermikulit-superfine-50-lt]
 
 ## Fide bakımı ve dışarı dikim
 
@@ -330,7 +332,7 @@ Tarhun tohumu ekimi yapıp fideyi büyüttükten sonra ilk hasatı acele etmeyin
 
 ## Tohumla mı, bölmeyle mi?
 
-Çimlenmeyen tohum için üç şeye bakın: sıcaklık (15–20 °C'nin altında çimlenme durur), nem (yüzey bir kez kurursa mikroskobik kökçük ölür) ve ışık (çok derin örtülürse çıkamaz). Tohumların çıkması üç haftayı bulsa da vazgeçmeyin; kabı kapalı tutup ılık ve aydınlık bir köşede bekletin.
+Çimlenmeyen tohum için üç şeye bakın: sıcaklık (15 °C'nin altında çimlenme belirgin yavaşlar), nem (yüzey bir kez kurursa mikroskobik kökçük ölür) ve ışık (çok derin örtülürse çıkamaz). Tohumların çıkması üç haftayı bulsa da vazgeçmeyin; kabı kapalı tutup ılık ve aydınlık bir köşede bekletin.
 
 Mutfakta Fransız tarhununun aromasını istiyorsanız tohum yerine fide ya da kök bölmesi almak daha doğrudur; bu tür vejetatif olarak çoğaltılır. Tohum ise çok sayıda bitki üretmek ya da deneme amaçlı kullanım içindir. İki yolu da denemek, aroma farkını kendi damağınızla görmenin yoludur. Tohumdan elde ettiğiniz bitkiyi bahçedeki diğer aromatik bitkilerle birlikte düşünmek için [pencere önü bahçesi](/pencere-onu-bahcesi) ve [balkonda bitki çayı bahçesi](/balkonda-bitki-cayi-bahcesi) yazıları fikir verir.
 @sss
@@ -357,9 +359,9 @@ seo_baslik: Balkon Korkuluğuna Saksı Asmak: Risk, Yük, Yönetim Planı
 seo_aciklama: Balkon korkuluğuna saksı asmak güvenli mi? Düşme riski, ıslak toprakla artan yük, rüzgâr, sabitleme kontrolü ve apartman yönetim planı ile komşu hakları.
 ozet: Balkon korkuluğuna saksı asmak, düşme riski taşıyan bir uygulamadır: Sulanmış saksı ağırlaşır, rüzgâr ve çarpma saksıyı düşürebilir. Yük hesabını, sabitleme kontrolünü, rüzgârda alınacak önlemleri ve apartman yönetim planı ile Kat Mülkiyeti Kanunu çerçevesindeki komşuluk yükümlülüklerini anlattık.
 etiketler: balkon, korkuluk, saksı asmak, düşme riski, yönetim planı, kat mülkiyeti, balkon güvenliği
-gorsel: bekliyor
+gorsel: p28-balkon-korkuluguna
 gorsel_alt: Balkon korkuluğunun iç tarafına kıskaçla sabitlenmiş saksılıklar ve altında zemine yerleştirilmiş damlama tabağı
-urunler: galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm
+urunler: sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Balkon korkuluğuna saksı asmak düşme riski taşır: Sulanmış saksı ağırlaşır (1 litre su yaklaşık 1 kg), rüzgâr ve çarpma saksıyı düşürebilir. Askıyı ve sabitlemeyi saksıyı doldurmadan kontrol edin, saksıyı korkuluğun balkon içine bakan tarafına takın, fırtınada içeri alın. Apartman yönetim planı bağlayıcıdır; dış cepheyi etkileyen düzenlemelerden önce okuyun.
 @govde
 Balkonda yer bitince çoğu kişi korkuluğa bakar: Orada boş bir sıra duruyor, oraya saksı asılabilir. Mantık doğru, risk de aynı yerde. Korkuluktaki saksı, balkonun içinden bakıldığında bahçedir; aşağıdan, sokaktan ya da bir alt kat balkonundan bakıldığında ise düşebilecek bir ağırlıktır. Balkon korkuluğuna saksı asmak bu yüzden önce güvenlik, sonra komşuluk, en sonda süs konusudur. Bu yazı yük hesabını, sabitleme kontrolünü, rüzgâr ve apartman kurallarını anlatıyor. Kiracılar için delmeden çözümleri ayrı anlattık: [delmeden balkon bahçesi](/delmeden-balkon-bahcesi-kiraci-icin).
@@ -389,9 +391,9 @@ Balkon korkuluğuna saksı asmak zorunda kalıyorsanız, yönü seçmek güvenli
 
 Korkuluğun balkon içine bakan yüzüne takılan saksı, düşerse balkonun içine düşer; sokağa ya da alt kata bakan dış yüze takılan ise yola düşer. Bu fark güvenlik açısından büyüktür. Mümkünse saksıları iç yüze, balkonun zeminine yakın ve düşük konumlara yerleştirin. Dış yüzeye asmak, hem düşme hem komşu sorunu hem de görünüş açısından en riskli seçenektir.
 
-Alternatif olarak korkuluğa hiç dokunmadan, zeminde duran raf kullanın. Galvaniz Dar Balkon Rafı İskeleti ürün açıklamasına göre 101 × 36 × 123 cm ölçüsünde, 4 katlı, 12 saksı yeri olan, sökülüp taşınabilen bir iskelet; tabla pakete dahil değil. Zemindeki raf düşme riskini ortadan kaldırmaz ama ağırlığı zemine verir ve korkuluğa yük bindirmez; ağır saksıları alt katlara koyun.
+Alternatif olarak korkuluğa hiç dokunmadan, zeminde duran bir düzen kurun: kendi ayağında duran raf ya da ayaklı bir yetiştirme yatağı. Sehpalı balkon sebze yatağının ürün açıklamasına göre 60 × 112 × 30 cm'lik yatak galvaniz profil sehpanın üstünde bel hizasında durur, toplam yüksekliği 80 cm'dir ve altındaki yatak altlığı süzülen suyu ve toprağı tutar. Zeminde duran bir düzen ağırlığı korkuluğa değil zemine verir; yine de duvar dibine yakın yerleştirin ve balkonun taşıma gücünü hesaba katın.
 
-[ürün:galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm]
+[ürün:sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 ## Sabitleme kontrolü: dolmadan önce deneyin
 
@@ -441,7 +443,7 @@ seo_baslik: Korunga Yetiştirme: Kıraç Alan İçin Ekim ve Biçim
 seo_aciklama: Korunga yetiştirme: kıraç alanda çok yıllık baklagil yem bitkisi, ekim zamanı, 8–15 kg/da tohum, ekim derinliği, biçim zamanı ve ot verimi.
 ozet: Korunga yetiştirme, kıraç ve düşük verimli alanlarda çok yıllık baklagil yem bitkisi elde etmenin yoludur. Samsun İl Müdürlüğü yayınlarına göre ekim zamanı iklime bağlı olarak sonbahar ya da ilkbahardır; ot için 12–15 kg/da serpme tohum önerilir. Ekim, biçim, ot ve tohum verimi ile gübreleme anlatıldı.
 etiketler: korunga, Onobrychis viciifolia, yem bitkisi, baklagil, kıraç arazi, ot verimi, biçim zamanı
-gorsel: bekliyor
+gorsel: p28-korunga-yetistirme
 gorsel_alt: Kıraç yamaçta pembe salkımlarla çiçek açmış korunga tarlası ve çiçekler üzerinde arılar
 urunler: kati-solucan-gubresi-20-kg
 kisaca: Korunga, kıraç alanlara uyan çok yıllık bir baklagil yem bitkisidir. Samsun İl Müdürlüğü yayınları ot için serpme 12–15 kg/da, mibzerle 6–8 kg/da tohum, ekim derinliği olarak 3–4 cm öneriyor; soğuk bölgelerde ilkbahar, ılıman yerlerde sonbahar ekimi güvenlidir. Biçim çiçeklenme başlangıcında yapılır; en yüksek ot verimi ekimi izleyen yıldadır.

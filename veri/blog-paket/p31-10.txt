@@ -105,7 +105,7 @@ seo_baslik: Hobi Bıldırcın Yetiştirme: Yer, Isı, Yem, Bakım
 seo_aciklama: Hobi bıldırcın yetiştirme nasıl yapılır? Kafes alanı, civciv ısısı, yem, yumurta başlangıç yaşı, hijyen, gübre değeri ve veteriner kontrolüyle rehber.
 ozet: Bıldırcın yetiştirme küçük alanda yumurta almak isteyen hobi bahçıvanı için uygun bir uğraştır. Barınak alanını, civciv ısısını, yumurta başlangıç yaşını, hijyeni, gübre kullanımını ve sağlık kurallarını anlattık.
 etiketler: bıldırcın, hobi hayvancılık, bıldırcın yumurtası, civciv bakımı, kafes, küçük kümes, bahçe gübresi
-gorsel: bekliyor
+gorsel: p31-bildircin-yetistirme
 gorsel_alt: Bahçede kurulu geniş telli bıldırcın kafesi içinde yürüyen kahverengi benekli bıldırcınlar
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-bol-verimli-sebze-topragi
 kisaca: Bıldırcın yetiştirme küçük bir kafes ya da koşuyla başlar. Civciv ilk hafta yaklaşık 35–36 °C sıcaklık ister ve ısı her hafta kademeli düşürülür; yetişkin bıldırcın genellikle 6–8 haftalıkken yumurtlamaya başlar. Barınak kuru, havadar, yırtıcıdan korunmuş ve temiz tutulmalı; hastalıkta veteriner çağrılmalıdır.
@@ -156,11 +156,11 @@ Bıldırcınları kafesin yanında sınırlı bir gün ışığı alanına almak
 
 Kuru ve temiz altlık, havalandırma ve düzenli temizlik hastalığı önleyen üç unsurdur. Islak altlık amonyak üretir ve solunum sorununa yol açar. Hastalık belirtileri: iştahsızlık, tüylerde dökülme, solunum sesi, sulu dışkı ve ani ölümler. Böyle durumlarda hasta kuşu ayırın ve veteriner hekime başvurun; kendi başınıza antibiyotik ya da ilaç vermeyin. Ani ve toplu ölümlerde il ya da ilçe tarım müdürlüğüne bildirim gerekebilir. Yeni kuşları sürüye katmadan önce iki üç hafta karantinada tutun.
 
-[ürün:hasturk-kati-solucan-gubresi]
-
 ## Bıldırcın gübresi: bahçeye değeri
 
 Bıldırcın dışkısı azotça zengindir ve bahçe için değerli bir organik gübre olabilir; ama taze hâlde bitkiyi yakar. Altlık ve dışkıyı komposta alıp olgunlaştırın. Kompostlama ve kullanım kuralları için [tavuk gübresi nasıl kullanılır](/tavuk-gubresi-nasil-kullanilir) yazısı, benzer kümes gübrelerinin yakma riskini ve miktarını anlatır. Olgunluk için [kompost ne zaman hazır olur](/kompost-ne-zaman-hazir-olur) yazısına bakın. Çiğ yenen sebzelerde taze gübre kullanmayın.
+
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Hobi bıldırcın yetiştirme maliyeti ve emek
 

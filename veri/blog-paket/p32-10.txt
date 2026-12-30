@@ -9,16 +9,16 @@ seo_baslik: Aronia Yetiştirme: Dikim, Budama ve Hasat Rehberi
 seo_aciklama: Aronia yetiştirme: dikim aralığı, toprak ve güneş isteği, çalı budaması, kök sürgünü ve ağustos–eylül hasadı. Bahçede çalı meyvesi için adım adım rehber.
 ozet: Aronia (kara üvez), toprak seçmeyen, soğuğa dayanıklı ve bakımı kolay bir çalı meyvesidir. Dikim aralığını, toprak ve güneş isteğini, kış sonu budamasını, kök sürgünlerini ve ağustos sonu hasat zamanını kaynaklara dayanarak anlattık.
 etiketler: aronia, kara üvez, çalı meyvesi, aronia budama, aronia hasat, meyve çalısı
-gorsel: bekliyor
+gorsel: p32-aronia
 gorsel_alt: Dalında koyu mor, parlak meyve salkımları taşıyan aronia çalısı
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, budama-makasi
 kisaca: Aronia yetiştirme kolaydır: Tam güneşte, süzek ve hafif asidik topraka kış sonu ya da erken ilkbaharda dikilir, çalılar arası en az 1,2–1,8 m bırakılır. Her yıl gübre gerekmez. Budama kış sonunda yaşlı dalları ve kalabalığı alır; meyve ağustos sonundan eylüle kadar kırışmadan önce toplanır.
 @govde
-Aronia, Kuzey Amerika kökenli, koyu mor-siyah meyveli bir çalıdır. Bitkisel anlamda kara üvez (Aronia melanocarpa) diye de bilinir. Zorlu bir toprak istemez, soğuğa dayanır, hastalık ve zararlıya karşı görece dirençlidir ve her yıl düzenli bir ürün verir. Meyveleri çiğ yenmesi zor (ekşi ve buruk) olsa da reçel, meyve suyu, kurutma ve karışık meyve bahçesi için değerlidir. Aronia yetiştirme bu yüzden hem yeni başlayanlar hem de farklı bir meyve çalısı arayanlar için uygun bir seçimdir. Aşağıda dikim zamanını, aralığı, toprak ve ışığı, budamayı ve hasadı sırayla anlatıyoruz. Genel meyve çalısı örneklerinden vişne için [vişne ağacı yetiştirme](/visne-agaci-yetistirme) yazısına, çalı meyveleri için [frenk üzümü yetiştirme](/frenk-uzumu-yetistirme) yazısına bakabilirsiniz.
+Aronia (Aronia melanocarpa, aronya), Kuzey Amerika kökenli, koyu mor-siyah meyveli bir çalıdır. Zorlu bir toprak istemez, soğuğa dayanır, hastalık ve zararlıya karşı görece dirençlidir ve her yıl düzenli bir ürün verir. Meyveleri çiğ yenmesi zor (ekşi ve buruk) olsa da reçel, meyve suyu, kurutma ve karışık meyve bahçesi için değerlidir. Aronia yetiştirme bu yüzden hem yeni başlayanlar hem de farklı bir meyve çalısı arayanlar için uygun bir seçimdir. Aşağıda dikim zamanını, aralığı, toprak ve ışığı, budamayı ve hasadı sırayla anlatıyoruz. Genel meyve çalısı örneklerinden vişne için [vişne ağacı yetiştirme](/visne-agaci-yetistirme) yazısına, çalı meyveleri için [frenk üzümü yetiştirme](/frenk-uzumu-yetistirme) yazısına bakabilirsiniz.
 
 ## Aronia yetiştirme: toprak, ışık ve iklim
 
-Aronia toprak seçmez. Iowa State University'nin yayım servisi, hafif asidik ve yüzde 2–3 organik madde içeren toprağı tercih ettiğini, ama zayıf ve aşırı süzek topraklarda da yetiştiğini belirtiyor ([Iowa State Extension, Iowa'da aronia](https://yardandgarden.extension.iastate.edu/article/2015/02-13/aronia.htm)). University of Maryland, bitkinin çeşitli toprak türlerine ve pH değerlerine dayandığını, dikimden önce toprak analizi yapıp toprağı meyve ağaçlarındaki gibi iyileştirmeyi önerdiğini yazıyor ([Maryland Extension, aronia](https://extension.umd.edu/programs/agriculture-food-systems/program-areas/fruit-vegetable-production/alternative-crops/aronia)). Maryland'in yerli bitki listesinde kara üvez için toleransın pH 5,0–8,0 aralığında olduğu görülüyor.
+Aronia toprak seçmez. Iowa State University'nin yayım servisi, hafif asidik ve yüzde 2–3 organik madde içeren toprağı tercih ettiğini, ama zayıf ve aşırı süzek topraklarda da yetiştiğini belirtiyor ([Iowa State Extension, Iowa'da aronia](https://yardandgarden.extension.iastate.edu/article/2015/02-13/aronia.htm)). University of Maryland, bitkinin çeşitli toprak türlerine ve pH değerlerine dayandığını, dikimden önce toprak analizi yapıp toprağı meyve ağaçlarındaki gibi iyileştirmeyi önerdiğini yazıyor ([Maryland Extension, aronia](https://extension.umd.edu/programs/agriculture-food-systems/program-areas/fruit-vegetable-production/alternative-crops/aronia)). Maryland'in yerli bitki listesinde kara aronya için toleransın pH 5,0–8,0 aralığında olduğu görülüyor.
 
 Işık konusunda tam güneş en iyi verimi ve en eşit olgunlaşmayı verir; yarı gölgede de yetişir ama verim düşer. Aronia soğuğa dayanıklıdır; bu yüzden Türkiye'nin kışı soğuk geçen bölgelerinde (İç Anadolu, Karadeniz iç kesimleri) de denenebilir. Aşırı kuru ve sıcak iklimlerde ise sulama gerekir.
 
@@ -84,10 +84,6 @@ Aronia görece sorunsuzdur ama nemli, havasız yerlerde yaprak lekesi ve küllem
 
 Aronia büyük bir çalıdır; ama büyük bir saksıda (50–70 litre) birkaç yıl yetiştirilebilir. Saksıda sulama ve besleme daha sık gerekir, verim düşük olur. Bahçeniz varsa toprağa dikim çok daha verimlidir. Balkonda saksılı meyve için daha küçük alternatifler (çilek, ahududu) düşünülebilir.
 
-## Mevsim ve ürüne göre hal stratejisi
-
-Erken mevsimde (nisan–mayıs) ilk çıkan ürün genelde daha iyi fiyatlandırılır; yoğun hasat döneminde (temmuz–ağustos) arz artar ve fiyat düşer. Bu yüzden erkenci çeşit, serada yetiştirme ya da hasat zamanlaması üreticinin rekabet gücünü etkiler. Ürünün raf ömrü kısa ise kademeli hasat; uzun ise depolayıp daha uygun dönemde satma seçeneği düşünülebilir. Ürün planı için ekim zamanı ve çeşit seçimi ayrı bir iştir; fide seçimi için [sağlıklı fide nasıl seçilir](/saglikli-fide-nasil-secilir-fide-alirken-kontrol-listesi) yazısı başlangıç noktasıdır.
-
 ## Sık yapılan hatalar
 
 - Çalıları fazla sık dikmek: Işık girmez, verim düşer.
@@ -119,7 +115,7 @@ seo_baslik: Fotosentez: Işık, Su ve Karbondioksit Dengesi
 seo_aciklama: Fotosentez nedir, bahçıvan için ne anlama gelir? Işık, su ve karbondioksitten biri eksikse bitki büyümez. Gölge, sulama ve sera havalandırması.
 ozet: Fotosentez, bitkinin ışık, su ve karbondioksitten şeker ürettiği süreçtir; bu üçünden biri eksikse diğerleri bol olsa bile hız düşer. Bahçıvan için ışık, su, havalandırma ve sıcaklık ayarlarının fotosentezi nasıl etkilediğini örneklerle anlattık.
 etiketler: fotosentez, bitki fizyolojisi, ışık, karbondioksit, sulama, sera havalandırma
-gorsel: bekliyor
+gorsel: p32-fotosentez
 gorsel_alt: Güneş ışığı alan geniş yeşil yapraklar ve üzerinde ışık huzmeleri
 urunler: hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi, sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu
 kisaca: Fotosentez, bitkinin klorofil sayesinde ışık enerjisiyle su ve karbondioksitten şeker ve oksijen ürettiği süreçtir. Işık, su ve karbondioksit birlikte çalışır; birinin kıtlığı diğerlerinin bolluğuna rağmen hızı sınırlar. Bahçede bu, yeterli güneş, düzenli sulama, havalandırma ve aşırı sıcaktan korumak demektir.
@@ -196,7 +192,7 @@ Fotosentez gün boyu sabit değildir. Sabah ışık arttıkça hız yükselir, �
 
 ## Fotosentez, solunum ve büyüme dengesi
 
-Bitki gündüz fotosentezle şeker üretir, hem gündüz hem gece solunumla bir kısmını yakıp enerjiye çevirir. Gece sıcaklığı çok yüksekse solunum artar ve gündüz biriken şekerin daha büyük kısmı yanar; bu yüzden aşırı sıcak gecelerde meyve tutumu ve verim düşer. Serin geceler şekerin meyveye ve köke yönelmesine yardım eder. Bu, dağ ve iç bölgelerde yetişen sebzelerin tadının neden daha yoğun olduğunu da kısmen açıklar.
+Bitki gündüz fotosentezle şeker üretir, hem gündüz hem gece solunumla bir kısmını yakıp enerjiye çevirir. Gece sıcaklığı çok yüksekse solunum artar ve gündüz biriken şekerin daha büyük kısmı yanar; bu yüzden aşırı sıcak gecelerde meyve tutumu ve verim düşer. Serin geceler, gündüz üretilen şekerin daha büyük kısmının meyvede ve kökte kalmasına yardım eder.
 
 ## Sık yapılan yanlış anlayışlar
 
@@ -228,9 +224,9 @@ seo_baslik: İlk Arı Kovanı Hazırlığı: Nisanda Yapılacaklar
 seo_aciklama: İlk arı kovanı hazırlığı: kovan yeri, ekipman, koloni kaynağı, kayıt, koruyucu giysi, su ve nisan kontrol listesi. Arıcılığa başlamadan önceki adımlar.
 ozet: İlk arı kovanı hazırlığı koloni gelmeden haftalar önce başlar: yer seçimi, kovan ve ekipman, su kaynağı, koruyucu giysi, kayıt ve çevre ile görüşme. Nisan için kontrol listesini, koloni kaynağı seçeneklerini ve yeni başlayanların sık hatalarını anlattık.
 etiketler: arıcılık, ilk kovan, hobi arıcılığı, kovan hazırlığı, koloni, arılık
-gorsel: bekliyor
+gorsel: p32-ilk-kovan
 gorsel_alt: Bahçe köşesinde sehpa üzerine yerleştirilmiş ilk ahşap arı kovanı ve çevresindeki çiçekli ağaçlar
-urunler: galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm, galvaniz-ari-kovani-sehpasi-2-li-2-katli-4-kovanlik-128x41x152-cm
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr, sus-yoncasi-tohumu-ak-ucgul
 kisaca: İlk arı kovanı hazırlığı, koloni gelmeden en az bir ay önce kovanı ve sehpayı yerine koymakla başlar. Nisanda yerini seçin, kovanı ve ekipmanı hazırlayın, su kaynağını düzenleyin, arıcılık kaydı ve çevre kuralları için il/ilçe tarım müdürlüğüne danışın, arı sokmasına alerjiniz olup olmadığını öğrenin. Koloniyi yerel bir arıcıdan alın.
 @govde
 Arıcılık, bir kovan alıp bahçeye koymaktan fazlasıdır. Arı canlı bir koloni olduğu için hazırlıkta yapılan hatalar sezon boyunca hissedilir. İlk arı kovanı hazırlığı için nisan, koloni gelmeden önce yer, ekipman, kayıt ve eğitim işlerinin tamamlandığı ay olarak düşünülebilir. Aşağıda adım adım kontrol listesini, koloni kaynağı seçeneklerini ve başlangıçta sık yapılan hataları anlatıyoruz. Kovan yerleşimi, yön, aralık ve sehpa için ayrı ve ayrıntılı bir yazımız var: [arı kovanı yerleşimi](/ari-kovani-yerlesimi); burada hazırlık sırasına odaklanıyoruz. Arı hastalıkları ve ilaç konularını kendi başınıza yönetmeyin: arı sağlığı için veteriner hekime ve il/ilçe tarım müdürlüğüne başvurun.
@@ -276,31 +272,31 @@ Temel ekipman listesi:
 - Besleme kabı (yem için)
 - Kovan sehpası
 
-Kovanı yerden yükseltmek hem nemi hem karınca ve kemirgenleri azaltır, hem de çalışırken bel yükünü azaltır. Ürün bilgisine göre galvaniz arı kovanı sehpası kovanı yerden yaklaşık 50 cm yükseğe kaldırır, kovan tabanını nemden, karıncadan ve kemirgenlerden uzak tutar ve alttan hava almasını sağlar. İki kovanlık tek katlı model 128 × 41 × 49,5 cm ölçüsünde, kovan yeri 2 × 62,5 cm'dir ve Langstroth (41,3 × 50,5 cm) ile 10 çerçeveli Dadant kovanlarına uygundur; ürün sayfasında kovanların ve arıcılık ekipmanının pakete dahil olmadığı yazıyor. Sehpa yalnızca iskelet olarak gönderilir.
-
-[ürün:galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm]
+Kovanı yerden yükseltmek hem nemi hem karınca ve kemirgenleri azaltır, hem de çalışırken bel yükünü azaltır. Kovanı yerden 40–50 cm kadar kaldıran sağlam bir sehpa ya da altlık, tabanın nemden, karıncadan ve kemirgenlerden uzak kalmasına ve alttan hava almasına yardım eder. Sehpayı seçerken kullandığınız kovan tipinin (Langstroth ya da Dadant) taban ölçüsüne uyduğuna ve zeminde sallanmadan durduğuna bakın.
 
 ## Koloni kaynağı: nereden alınır?
 
 Missouri yayımına göre koloni almanın dört yolu var: kurulu koloni, çekirdek koloni (nuc), paket arı ve oğul yakalama. Çekirdek koloniler genellikle gönderilemez, yerel olarak alınır. Yeni başlayan için en güvenli yol, yerel bir arıcıdan çerçeveli, kraliçesi çalışan, hastalık kontrolü yapılmış koloni almaktır. Koloniyi sezon başında almak, arının güçlenip bal biriktirmesi için zaman verir. Satıcıyla görüşürken koloninin yaşını, ana arı durumunu, hastalık kontrol geçmişini ve çerçeve sayısını sorun; kovan ve çerçeve temiz olmalıdır.
 
-Arının akıl hocası bir arıcı bulmak başlangıçta çok değerlidir. Yerel arıcılık birliği ya da kooperatifleri hem eğitim hem tanışma imkânı sağlar.
+Size yol gösterecek deneyimli bir arıcı bulmak başlangıçta çok değerlidir. Yerel arıcılık birliği ya da kooperatifleri hem eğitim hem tanışma imkânı sağlar.
 
 ## Yer, su ve mevsim
 
-Kovan yerini seçerken güneş, rüzgâr ve su gibi etkenleri düşünün; ayrıntılar için [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazısı yön, aralık ve su konusunda adım adım rehber veriyor. Ürün bilgisinde önerilen kurulum: Kovan girişleri güneye ya da doğuya çevrilsin (sabah güneşi arıları erken harekete geçirir), arılığın yaklaşık 800 m içinde su kaynağı yoksa suluk konsun, sehpalar 1 m arayla dizilsin. Nisan ayı, çiçeklenmenin başladığı dönemdir; arıların nektar ve polen bulabileceği bitkiler yakında olmalı. Arı dostu bitkiler için [arı dostu bitkiler](/ari-dostu-bitkiler) yazısı bahçenize ne ekeceğinizi anlatıyor.
+Kovan yerini seçerken güneş, rüzgâr ve su gibi etkenleri düşünün; ayrıntılar için [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazısı yön, aralık ve su konusunda adım adım rehber veriyor. Sık önerilen kurulum şöyledir: Kovan girişleri güneye ya da doğuya çevrilsin (sabah güneşi arıları erken harekete geçirir), arılığın yaklaşık 800 m içinde su kaynağı yoksa suluk konsun, kovanlar arasında yaklaşık 1 m bırakılsın. Nisan ayı, çiçeklenmenin başladığı dönemdir; arıların nektar ve polen bulabileceği bitkiler yakında olmalı. Arı dostu bitkiler için [arı dostu bitkiler](/ari-dostu-bitkiler) yazısı bahçenize ne ekeceğinizi anlatıyor.
 
 ## Nisanda kovan kontrolü (var olan koloni için)
 
-Zaten kolonisi olanlar için nisan, kış sonrası ilk detaylı kontrol zamanıdır: Ana arı yumurtlıyor mu, yeterli bal ve polen var mı, kolonide hastalık belirtisi var mı? Kış sonrası zayıf kalmış koloniler için besleme düşünülebilir. Hastalık ve zararlı konusunda (varroa gibi) tedavi kararlarını veteriner hekim ve il/ilçe tarım müdürlüğü yönlendirir; kendi başınıza ilaç kullanmayın.
+Zaten kolonisi olanlar için nisan, kış sonrası ilk detaylı kontrol zamanıdır: Ana arı yumurtluyor mu, yeterli bal ve polen var mı, kolonide hastalık belirtisi var mı? Kış sonrası zayıf kalmış koloniler için besleme düşünülebilir. Hastalık ve zararlı konusunda (varroa gibi) tedavi kararlarını veteriner hekim ve il/ilçe tarım müdürlüğü yönlendirir; kendi başınıza ilaç kullanmayın.
 
 ## İlk arı kovanı hazırlığı: bütçe ve zaman planı
 
-İlk arı kovanı hazırlığı yapılırken harcamaları sıralamak yararlıdır; fiyat bilgisi yazmıyoruz, çünkü fiyat değişir. Kalemler: kovan ve çerçeveler, sehpa, koruyucu giysi, tütsü aleti, besleme kabı, koloni, kayıt ve eğitim giderleri. İki kovanla başlamak ve ikinci yıl büyütmek, bir sezonda öğrenmek için yeterlidir. Zaman planı: nisanda hazırlık, mayısta koloni teslimi, haziranda ilk kontroller, yaz sonunda ilk bal hasadı kararı (ilk yıl koloni güçlenirse). İlk yıl bal hasadı yerine kolonin kışlama gücüne odaklanın.
+İlk arı kovanı hazırlığı yapılırken harcamaları sıralamak yararlıdır; fiyat bilgisi yazmıyoruz, çünkü fiyat değişir. Kalemler: kovan ve çerçeveler, sehpa, koruyucu giysi, tütsü aleti, besleme kabı, koloni, kayıt ve eğitim giderleri. İki kovanla başlamak ve ikinci yıl büyütmek, bir sezonda öğrenmek için yeterlidir. Zaman planı: nisanda hazırlık, mayısta koloni teslimi, haziranda ilk kontroller, yaz sonunda ilk bal hasadı kararı (ilk yıl koloni güçlenirse). İlk yıl bal hasadı yerine koloninin kışlama gücüne odaklanın.
 
 ## Bahçedeki bitkiler ve arı
 
-Arıların nektar ve polenle beslendiği dönem nisan–mayıs çiçeklenmesidir. Meyve ağaçları, çiçek açan çalılar ve ot bitkileri arıya iyi kaynaktır. İlaçlama yapılan alanlar arıya zarar verir; çiçekteki bitkilere ilaç uygulamasından kaçının ve komşularınızı arı varlığından haberdar edin. Bahçenizde arı dostu bitki sayısını artırmak hem koloni sağlığına hem meyve verimine yarar; bal arısının yanında yabani arılar da tozlaşmaya katkı verir, bu konuda [yabani arılar ve tozlaşma](/yabani-arilar) yazısına bakabilirsiniz.
+Arıların nektar ve polenle beslendiği dönem nisan–mayıs çiçeklenmesidir. Meyve ağaçları, çiçek açan çalılar ve ot bitkileri arıya iyi kaynaktır. İlaçlama yapılan alanlar arıya zarar verir; çiçekteki bitkilere ilaç uygulamasından kaçının ve komşularınızı arı varlığından haberdar edin. Bahçenizde arı dostu bitki sayısını artırmak hem koloni sağlığına hem meyve verimine yarar; bal arısının yanında yabani arılar da tozlaşmaya katkı verir, bu konuda [yabani arılar ve tozlaşma](/yabani-arilar) yazısına bakabilirsiniz. Lavanta ve kekik gibi aromatik bitkiler, meyve ağaçlarının çiçeği bittikten sonra yaz başında da nektar verir.
+
+[ürün:arzuman-lavanta-tohumu-100-adet,arzuman-kekik-zahter-tohumu-5-gr]
 
 ## Güvenlik
 

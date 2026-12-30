@@ -11,7 +11,7 @@ ozet: Çim ekenlerin en çok sorduğu soru, ilk yeşilin ne zaman görüneceğid
 etiketler: çim tohumu, çimlenme, çim ekimi, yeni çim
 gorsel: p2-cim-cimlenme
 gorsel_alt: Viyolde topraktan yeni çıkan ince çim filizleri
-urunler: dsv-lippa-lisuna-6-mix-cim-tohumu, cim-kapama-topragi-leonarditli-formul
+urunler: dsv-lippa-tamu-5-mix-cim-tohumu, cim-kapama-topragi-leonarditli-formul
 kisaca: Çim tohumu uygun koşullarda 7–21 günde çıkar. İngiliz çimi 7–10 günde, kamışsı ve kırmızı yumak 10–14 günde, çayır salkım otu 14–28 günde çimlenir. Toprak sıcaklığı 10 °C'nin altına indiğinde süre uzar. Sonbahar ekiminde ilk filizler 10–20 gün içinde görülür; tam kapanma 6–10 hafta sürer.
 @govde
 Çim tohumu kaç günde çıkar sorusu, tohumu serpip sulamaya başlayan herkesin her sabah toprağa bakarken aklından geçen sorudur. İlk birkaç gün hiçbir şey görünmez, ardından bir sabah alanın üzerinde hafif bir yeşil sis belirir. Bu süre, ekilen türlere ve koşullara göre birkaç günden birkaç haftaya kadar değişebilir. Süreyi bilmek, sabırsızlanıp gereksiz yere tekrar tohum atmanızı ya da sulamayı erken bırakmanızı önler. Bu yazıda çim türlerine göre çimlenme sürelerini, süreyi etkileyen etkenleri ve çimlenme gecikirse yapılacakları anlatıyoruz.
@@ -86,7 +86,7 @@ Tohumun canlı olup olmadığını anlamak için basit bir çimlenme testi yapab
 
 Kasım ortasından sonra yapılan ekimlerde tohumun bir kısmı sonbaharda, bir kısmı ise toprak ısınınca ilkbaharda çimlenir. Bu, "uyku ekimi" olarak da bilinen bir yöntemdir ve soğuk bölgelerde bilinçli olarak uygulanır. Tohum kış boyunca toprakta bekler, ilkbaharın ilk ılık günlerinde erken çimlenir. Ancak bu yöntemde kuş zararı ve yağmurla sürüklenme riski daha yüksektir; tohumun üstünü ince bir kapama toprağıyla örtmek önemlidir.
 
-[ürün:dsv-lippa-lisuna-6-mix-cim-tohumu]
+[ürün:dsv-lippa-tamu-5-mix-cim-tohumu]
 
 ## Çimlenmeyi hızlandırmak için neler yapılabilir?
 
@@ -137,7 +137,7 @@ gorsel_alt: Yaprak lekesi hastalığı görülen ıspanak yaprakları
 urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, solucan-gubreli-sebze-topragi
 kisaca: En yaygın ıspanak hastalıkları mildiyö (yalancı külleme), beyaz pas, Cladosporium ve Stemphylium yaprak lekeleri, kök ve kök boğazı çürüklüğü ile virüslerdir. Yaprak sararması ayrıca azot eksikliği, su birikmesi ve soğuk zararından da kaynaklanabilir. Dayanıklı çeşit, geniş aralık, iyi drenaj ve sabah sulaması en etkili önlemlerdir.
 @govde
-Ispanak hastalıkları, kış bahçesinde en çok ıspanak yetiştirenlerin karşılaştığı bir sorundur. Ispanak serin havayı sever ve soğukta yaprakları daha tatlı olur; ama aynı serin hava sis, çiy ve yağmurla birleştiğinde mantar hastalıkları için ideal bir ortam oluşur. Yapraklarda sarı lekeler, alt yüzde gri-mor bir küf ya da birkaç gün içinde çöken fideler görebilirsiniz. Bu yazıda ıspanakta en sık görülen hastalıkları belirtileriyle tanıtıyor ve önleme yollarını anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerektiğinde etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır. Ispanağın yetiştirilmesi için [saksıda ıspanak](/saksida-ispanak-yetistirme) yazımıza da göz atabilirsiniz.
+Ispanak hastalıkları, kış bahçesinde en çok ıspanak yetiştirenlerin karşılaştığı bir sorundur. Ispanak serin havayı sever ve soğukta yaprakları daha tatlı olur; ama aynı serin hava sis, çiy ve yağmurla birleştiğinde mantar hastalıkları için ideal bir ortam oluşur. Yapraklarda sarı lekeler, alt yüzde gri-mor bir küf ya da birkaç gün içinde çöken fideler görebilirsiniz. Bu yazıda ıspanakta en sık görülen hastalıkları belirtileriyle tanıtıyor ve önleme yollarını anlatıyoruz. İlaç adı ve dozu vermiyoruz; ruhsatlı bir ürün gerekiyorsa uygulama kararını bir ziraat mühendisiyle ya da il/ilçe tarım müdürlüğüyle birlikte verin ve etiket talimatına uyun. Ispanağın yetiştirilmesi için [saksıda ıspanak](/saksida-ispanak-yetistirme) yazımıza da göz atabilirsiniz.
 
 ## Mildiyö (Peronospora effusa)
 
@@ -256,7 +256,7 @@ ozet: Amarilis, kışın en gösterişli saksı çiçeklerinden biridir. Doğru 
 etiketler: amarilis, hippeastrum, soğanlı çiçekler, kış çiçekleri, saksı çiçekleri
 gorsel: p2-amarilis
 gorsel_alt: Kırmızı iri çiçekli amarilis
-urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Amarilis bakımı için soğan, üçte biri toprak üstünde kalacak şekilde soğandan 2–3 cm geniş bir saksıya dikilir. İlk filiz görülene kadar az, sonra düzenli sulanır; 6–8 haftada çiçek açar. Çiçek sonrası yapraklar bırakılır ve bitki yaz boyunca beslenir. Sonbaharda 8–10 haftalık serin ve kuru bir dinlenme verilirse yeniden çiçek açar.
 @govde
 Amarilis bakımı, kış aylarında evde en büyük çiçekleri görmek isteyenler için öğrenmeye değer bir konudur. Amarilis olarak bilinen bitki aslında Güney Amerika kökenli Hippeastrum cinsidir. İri bir soğandan çıkan kalın bir sapın ucunda, 15–20 cm çapa ulaşabilen kırmızı, beyaz, pembe ya da çizgili dört-altı çiçek açar. Yılbaşı ve kış aylarında çok sevilen bu bitki, çoğu zaman çiçekleri bittikten sonra atılır. Oysa doğru bakımla aynı soğan yıllarca, her yıl daha da büyüyerek çiçek açar. Bu yazıda amarilisin dikiminden yeniden çiçeklendirilmesine kadar bütün aşamaları anlatıyoruz.
@@ -274,7 +274,7 @@ Amarilis biraz dar saksıda daha iyi çiçek açar. Soğanın her yanında 2–3
 
 Toprak hafif, süzek ve besince orta düzeyde olmalıdır. İyi bir çiçek toprağına bir avuç [perlit](/perlit-nedir-nasil-kullanilir) eklemek drenajı artırır.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 ## Amarilis bakımı: dikim adımları
 
@@ -371,7 +371,7 @@ ozet: Marul hızlı büyüyen, yüzeysel köklü bir yaprak sebzesidir. Azota ih
 etiketler: marul, gübreleme, yapraklı sebze, kışlık sebze, azot
 gorsel: p2-marul-gubre
 gorsel_alt: Viyolde büyüyen genç marul fideleri
-urunler: dev-kivircik-marul-fidesi-12-adet, yedikule-marul-fidesi-12-adet, hasturk-sivi-solucan-gubresi, solucan-gubreli-sebze-topragi
+urunler: dev-kivircik-marul-fidesi-12-adet, hasturk-sivi-solucan-gubresi, solucan-gubreli-sebze-topragi
 kisaca: Marul gübreleme dikimden önce toprağa metrekareye 2–3 kg olgun kompost ya da solucan gübresi karıştırarak başlar. Dikimden 2–3 hafta sonra hafif bir azot desteği verilir. Kışın ve düşük ışıkta azot azaltılır, çünkü yapraklarda nitrat birikebilir. Saksıda 2–3 haftada bir düşük dozda sıvı besin yeterlidir.
 @govde
 Marul gübreleme, ilk bakışta basit görünse de dikkat isteyen bir konudur. Marul kısa sürede büyür, yaprak için yetiştirilir ve bu yüzden azota ihtiyaç duyar. Ancak marul aynı zamanda azotu yapraklarında nitrat olarak biriktirebilen sebzelerden biridir; özellikle kışın, ışığın az olduğu dönemlerde fazla azot hem sağlık hem de lezzet açısından istenmeyen sonuçlar doğurur. Doğru beslenen marul gevrek, tatlı ve uzun süre taze kalır; aşırı beslenen marul ise yumuşak, çabuk bozulan ve hastalıklara açık olur. Bu yazıda marulun besin ihtiyacını ve mevsime göre gübreleme yöntemini anlatıyoruz. Kışlık marulun yetiştirilmesi için [kışlık marul yetiştirme](/kislik-marul-yetistirme) yazımıza göz atabilirsiniz.
@@ -493,7 +493,7 @@ ozet: Balkonda sebze yetiştirmenin başarısı, büyük ölçüde saksıdaki to
 etiketler: saksıda sebze, balkon bahçesi, sebze toprağı, toprak karışımı
 gorsel: p2-saksi-sebze
 gorsel_alt: Bahçede büyük saksıda yetişen patates bitkisi
-urunler: hg-bol-verimli-sebze-topragi, solucan-gubreli-sebze-topragi
+urunler: hg-bol-verimli-sebze-topragi, solucan-gubreli-sebze-topragi, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Saksıda sebze toprağı hafif, gevşek, organik maddece zengin ve nemi dengeli tutan bir yapıda olmalıdır. İyi bir karışım torf ve kokopit, solucan gübresi ve perlitten oluşur. Bahçe toprağı saksıda sıkışır ve önerilmez. Domates ve biber için bitki başına en az 15–20 litre, yapraklı sebzeler için 15–20 cm derinlik gerekir.
 @govde
 Saksıda sebze toprağı, balkon bahçeciliğinde en çok ihmal edilen ama sonucu en çok belirleyen etkendir. Bahçede bir bitkinin kökleri metrelerce yayılabilir, besin ve su arayabilir. Saksıdaki bitki ise birkaç litrelik bir toprağa mahkûmdur; bütün su, hava ve besin ihtiyacını bu sınırlı hacimden karşılamak zorundadır. Bu yüzden saksı toprağının bahçe toprağından çok daha kaliteli ve dengeli olması gerekir. Bu yazıda saksıda sebze yetiştirmek için toprağın nasıl olması gerektiğini, karışım oranlarını ve sebzeye göre saksı hacmini anlatıyoruz.
@@ -548,7 +548,7 @@ Saksı küçük kaldığında toprak çabuk kurur, besin hızla tükenir ve bitk
 - **Drenaj deliği şart.** Deliksiz kaplarda su birikir ve kökler çürür.
 - **Renk:** Siyah plastik saksılar yazın güneşte çok ısınır; açık renkli saksılar ya da çift katmanlı saksılar kökleri korur.
 - **Malzeme:** Pişmiş toprak saksılar nefes alır ama çabuk kurur; plastik saksılar nemi daha uzun tutar.
-- **Yükseltilmiş yatak ve çiçeklikler:** Balkonda birden fazla sebzeyi bir arada yetiştirmek için pratik çözümlerdir.
+- **Yükseltilmiş yatak ve çiçeklikler:** Balkonda birden fazla sebzeyi bir arada yetiştirmek için pratik çözümlerdir. Ayaklı modellerin ölçüleri ve kullanımı [balkon sebze yatağı](/balkon-sebze-yatagi) yazımızda anlatılıyor.
 
 ## Toprağı sezon sonunda yenilemek
 
@@ -863,7 +863,7 @@ ozet: Zeytin, doğru yere ve doğru zamanda dikildiğinde yüzyıllarca yaşayan
 etiketler: zeytin, zeytin fidanı, fidan dikimi, meyve bahçesi, akdeniz bitkileri
 gorsel: p2-zeytin-fidan
 gorsel_alt: Tarlada yetişen zeytin ağaçları
-urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, hg-zeytin-agaci-topragi
 kisaca: Zeytin fidanı dikimi kıyı bölgelerinde kasım-mart, dona açık iç kesimlerde şubat sonu-nisan arasında yapılır. Geleneksel bahçelerde 7×7 ya da 8×8 metre, sık dikimde 6×4 metre aralık bırakılır. Süzek toprağa, en az 60×60×60 cm çukura, kök boğazı toprak seviyesinde kalacak şekilde dikilir ve kazığa bağlanır. İlk yıllarda düzenli sulama şarttır.
 @govde
 Zeytin fidanı dikimi, nesiller boyu sürecek bir bahçenin temelini atmak demektir. Zeytin ağacı yüzlerce, hatta binlerce yıl yaşayabilir ve Ege ile Akdeniz'in simgesidir. Kurağa, fakir topraklara ve sıcağa son derece dayanıklıdır. Ancak bu dayanıklılık yerleşmiş ağaçlar içindir; genç fidan, ilk yıllarında su, dondan koruma ve doğru budama ister. Bu yazıda zeytin fidanı dikiminin zamanını, aralıklarını ve ilk yıllarda yapılması gerekenleri anlatıyoruz. Saksıda zeytin yetiştirmek isteyenler [saksıda zeytin ağacı](/saksida-zeytin-agaci-yetistirme) yazımıza göz atabilir.
@@ -921,7 +921,7 @@ Kuru tarım yapılan yerlerde ağaçlar arasındaki geniş aralık, her ağacın
 
 [ürün:hasturk-kati-solucan-gubresi]
 
-[ürün:leonardit-organik-toprak-duzenleyici]
+[ürün:hg-zeytin-agaci-topragi]
 
 ## İlk yıllarda sulama
 
@@ -984,7 +984,7 @@ ozet: Sevdiğiniz bir gülü çoğaltmanın en kolay ve ucuz yolu çeliktir. Son
 etiketler: gül, gül çoğaltma, çelik, köklendirme, sonbahar bahçe işleri
 gorsel: p2-gul-celik
 gorsel_alt: Saksılarda köklendirilmiş gül çelikleri
-urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, budama-makasi
+urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, tarim-perliti
 kisaca: Gül çeliği köklendirme için sonbaharda, o yıl çiçek açmış, kalem kalınlığında ve 20–25 cm uzunluğunda sağlıklı dallar kesilir. Alt yapraklar alınır, alt kesim bir gözün hemen altından eğik yapılır. Çelikler üçte ikisi toprağa gömülecek şekilde süzek bir karışıma dikilir, nemli tutulur ve gerekirse şişe altına alınır. Köklenme 6–10 hafta sürer.
 @govde
 Gül çeliği köklendirme, bahçede sevdiğiniz bir gülün aynısını elde etmenin en kolay ve en ekonomik yoludur. Komşunuzun bahçesindeki kokulu bir gül, aile bahçesinden kalma eski bir çeşit ya da kendi gülünüzden yedek bir fidan elde etmek için birkaç dal parçası yeterlidir. Sonbahar, gül çeliği almak için en uygun dönemlerden biridir: Dallar o yılki büyümesini tamamlamış, olgunlaşmıştır ve kış boyunca yavaşça kök salabilir. Bu yazıda gül çeliklerinin nasıl hazırlanacağını ve köklendirileceğini adım adım anlatıyoruz.
@@ -1020,7 +1020,7 @@ Patentli (tescilli) gül çeşitlerinin ticari amaçla çoğaltılması yasal ol
 5. **Yaralama (isteğe bağlı):** Alt uçta, kabuğu 2–3 cm boyunca hafifçe kazımak köklenmeyi kolaylaştırabilir.
 6. **Köklendirme hormonu (isteğe bağlı):** Alt ucu köklendirme tozuna batırmak başarı oranını artırır, ama zorunlu değildir.
 
-[ürün:budama-makasi]
+[ürün:tarim-perliti]
 
 ## Toprakta köklendirme
 

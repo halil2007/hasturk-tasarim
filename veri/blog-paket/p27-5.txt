@@ -9,7 +9,7 @@ seo_baslik: Balkonda Saksı Ağırlığı: Toprak, Su ve Güvenli Yük
 seo_aciklama: Balkonda saksı ağırlığı nasıl hesaplanır? Islak toprak ve suyun yükünü, ağırlığı yayma ve hafifletme yollarını, balkon kenarına ve köşeye yerleşimi anlattık.
 ozet: Balkonda saksı ağırlığı çoğu zaman hafife alınır: ıslak toprak ve su, kuru saksının birkaç katı yük bindirir. Hacme göre kaba ağırlık tablosunu, yükü yayma ve hafifletme yollarını ve balkonun taşıma gücü için kime danışılacağını yazdık.
 etiketler: balkonda saksı ağırlığı, balkon yükü, ıslak toprak ağırlığı, hafif saksı, balkon güvenliği, tekerlekli yatak
-gorsel: bekliyor
+gorsel: balkonda-saksi-agirligi
 gorsel_alt: Balkon zemininde duvar dibine sıralanmış büyük saksılar ve yanlarında tekerlekli bir yetiştirme kasası
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-tekerlekli-110x60, tarim-perliti
 kisaca: Balkonda saksı ağırlığı hesabında kural şudur: 1 litre su 1 kilogramdır ve ıslak saksı toprağı litre başına kabaca 0,6–1 kg gelir. 40 litrelik bir saksı bitkisiyle 30–45 kg'ı bulabilir. Ağır kapları duvar yanına yayın, perlit ve hafif karışımla yükü azaltın; balkonun taşıma gücü için inşaat mühendisine danışın.
@@ -111,7 +111,7 @@ seo_baslik: Balkon Damla Sulama Seti Nasıl Kurulur ve Kullanılır?
 seo_aciklama: Balkon damla sulama seti nasıl kurulur? Zamanlayıcı, ana hat, damlatıcı sayısı, kova ve musluk seçenekleri ile test sulamasını anlattık.
 ozet: Balkon damla sulama seti, saksıların dibine küçük debili damlatıcılarla zamanlayıcılı su verir. Parçaları, musluğu olmayan balkona kovayla kurulum seçeneğini, saksı başına damlatıcı hesabını, test sulamasını ve taşma risklerini yazdık.
 etiketler: balkon damla sulama seti, damla sulama, zamanlayıcı, tatilde sulama, saksı sulama, balkon bahçesi
-gorsel: bekliyor
+gorsel: balkon-damla-sulama-seti
 gorsel_alt: Balkon saksılarının toprağına yerleştirilmiş damlatıcılı ince hortum ve musluğa bağlı zamanlayıcı
 urunler: hg-kil-bilyesi, chrysamed-envira-subon-akilli-su-boncuklari-400-gr
 kisaca: Balkon damla sulama seti; zamanlayıcı, ana hortum, ince dağıtım borusu ve her saksıya bir ya da birkaç damlatıcıdan oluşur. Saksı büyüdükçe damlatıcı sayısı artar. Kurulumdan sonra 5–10 dakikalık test sulaması yapın, tabağa su birikmediğini ve alt kata damlamadığını kontrol edin; set tatilde bitkiyi susuz bırakmamanın en güvenilir yoludur.
@@ -206,9 +206,9 @@ seo_baslik: Balkonda Güvercin Sorunu: Zarar Vermeden Uzak Tutma
 seo_aciklama: Balkonda güvercin sorunu nasıl çözülür? Fileyle kapatma, tel ve misina, yuvayı erken kaldırma, dışkıyı güvenle temizleme ve bitki koruma yöntemleri.
 ozet: Balkonda güvercin tünediğinde dışkı, yuva ve bitkilere zarar gelir. Üniversite yayım servislerinin önerdiği öncelik, kuşu fiziksel olarak uzak tutmaktır: file, tünek engelleme ve yuva kaldırma. Dışkı temizliğinde sağlık önlemlerini ve yapılmaması gerekenleri yazdık.
 etiketler: balkonda güvercin, güvercin engelleme, balkon filesi, kuş dışkısı, balkon bitkileri, yuva
-gorsel: bekliyor
+gorsel: balkonda-guvercin
 gorsel_alt: Balkon korkuluğu boyunca gerilmiş ince tel ve açık kenarlarda file ile korunmuş bitkili balkon
-urunler: hg-kil-bilyesi, tarim-perliti
+urunler: hg-kil-bilyesi, golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm
 kisaca: Balkonda güvercin sorununun en etkili çözümü kuşu fiziksel olarak uzak tutmaktır: açık kenarlara file ya da tel germek, korkuluk ve çıkıntı üstüne ince tel ya da misina geçirmek, yuvayı yumurtlamadan önce kaldırmak ve yem vermemek. Dışkıyı kuruyken süpürmeyin; nemlendirip eldiven ve maskeyle temizleyin. Zarar verici yöntemlerden kaçının.
 @govde
 Güvercin balkonu sever: korunaklı, kuru ve yemek bulabileceği bir yer. Bir kez yuva yaptığında dışkı bitkilerin üstüne düşer, saksılar devrilir, fidelerin yaprağı yenir ve balkon kullanılamaz hâle gelir. Balkonda güvercin sorununu çözmek için sabır gerekir; ama hem kuşa hem bitkiye zarar vermeyen yöntemler vardır ve en etkilisi de bunlardır.
@@ -233,9 +233,9 @@ Missouri Üniversitesi Extension, filenin işe yaradığını ama her yerde kabu
 
 ## Bitkileri korumak
 
-Balkonun tamamını kapatamıyorsanız yalnızca değerli bitkileri koruyun. Fideleri ve yeşillikleri hafif bir çerçeve üstüne gerilmiş ince fileyle örtün; yaprak yiyen güvercin ve diğer kuşlar fileyi aşamaz. Saksıların üstüne konan kuşlar toprağı eşeler ve saksıyı devirir; saksı yüzeyini kil bilye ya da iri çakılla kapatmak eşelemeyi zorlaştırır. Balkon sebze bahçesinde bu önlem kuşların filizlere zarar vermesini de azaltır.
+Balkonun tamamını kapatamıyorsanız yalnızca değerli bitkileri koruyun. Fideleri ve yeşillikleri hafif bir çerçeve üstüne gerilmiş ince fileyle örtün; yaprak yiyen güvercin ve diğer kuşlar fileyi aşamaz. Saksıların üstüne konan kuşlar toprağı eşeler ve saksıyı devirir; saksı yüzeyini kil bilye, pomza taşı ya da iri çakılla kapatmak eşelemeyi zorlaştırır. HG Kırmızı Pomza Lav Taşı 4-8 mm'nin ürün açıklaması da saksı yüzeyine örtü yapmayı kullanım yerleri arasında sayıyor. Balkon sebze bahçesinde bu önlem kuşların filizlere zarar vermesini de azaltır.
 
-[ürün:hg-kil-bilyesi]
+[ürün:hg-kil-bilyesi,hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm]
 
 ## Yuva kurulmuşsa ne yapılır?
 
@@ -269,9 +269,9 @@ Bitkiler kapalı alanı kuşa sevdiren başka bir etkendir. Büyük, sık yaprak
 
 ## Sebze ve meyve bitkilerini korumak
 
-Balkonda sebze yetiştiriyorsanız güvercin ve diğer kuşlar filizleri yiyebilir. Genç fideleri çerçeveli fileyle korumak ve olgunlaşan meyveyi sarıp örtmek yaygın yöntemlerdir; meyve koruma yöntemleri için [meyveleri kuşlardan koruma](/meyveleri-kuslardan-koruma) yazısındaki file ve kovucu bilgileri balkonda da uygulanabilir. Çerçeveyi bitkiden 10–15 cm yukarıda kurun ki file yapraklara değmesin; fileye değen yaprağı kuş gagalayabilir.
+Balkonda sebze yetiştiriyorsanız güvercin ve diğer kuşlar filizleri yiyebilir. Genç fideleri çerçeveli fileyle korumak ve olgunlaşan meyveyi sarıp örtmek yaygın yöntemlerdir; meyve koruma yöntemleri için [meyveleri kuşlardan koruma](/meyveleri-kuslardan-koruma) yazısındaki file ve kovucu bilgileri balkonda da uygulanabilir. Çerçeveyi bitkiden 10–15 cm yukarıda kurun ki file yapraklara değmesin; fileye değen yaprağı kuş gagalayabilir. Hazır bir iskelet isterseniz Gölgelikli Sehpalı Sebze Yatağı'nın ürün açıklamasına göre yatağın 1,12 m üstünde 61 × 115 cm'lik bir gölgelik çerçevesi bulunuyor; açıklama bu çerçeveye yazın gölge filesi gerilmesini anlatıyor, aynı çerçeve fidelerin üstüne ince file germek için de kullanılabilir.
 
-[ürün:tarim-perliti]
+[ürün:golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak]
 
 Balkon bahçesi ve bitki koruma ürünleri konusunda takıldığınız noktalar için müşteri hizmetlerimize danışabilirsiniz.
 @sss
@@ -298,7 +298,7 @@ seo_baslik: Balkonunuz Kaç Saat Güneş Alıyor? Ölçüm ve Bitki
 seo_aciklama: Balkonunuz kaç saat güneş alıyor? Saat saat işaretlemeyle güneşi ölçmeyi, tam güneş ve yarı gölge sınıflarını ve uygun bitkileri anlattık.
 ozet: Balkonunuz kaç saat güneş alıyor sorusunun cevabı, bitki seçiminin temelidir. Saat başı işaretleme yöntemini, tam güneş, yarı güneş ve gölge sınıflarını, mevsim ve cephe etkisini ve her sınıfa uygun sebze, çiçek ve otları yazdık.
 etiketler: balkon güneşi, güneş ölçümü, tam güneş, yarı gölge, balkon bitkileri, bitki seçimi
-gorsel: bekliyor
+gorsel: balkon-gunes-saati
 gorsel_alt: Balkon zeminine düşen güneş ışığı ve gölge sınırı, yanında telefonla not tutan el
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hg-cicek-topragi
 kisaca: Balkonunuz kaç saat güneş alıyor öğrenmek için aynı gün sabahtan akşama her saat başı balkonun hangi bölgesinin güneşte olduğunu işaretleyin. Doğrudan güneş 6 saat ve üstüyse tam güneş, 3–6 saat yarı güneş, 3 saatin altı gölge sayılır. Domates ve biber tam güneş, yeşillik ve otlar yarı güneş ister.
@@ -382,7 +382,7 @@ seo_baslik: Şehirde Yetişen Sebze Güvenli mi? Toprak ve Toz
 seo_aciklama: Şehirde yetişen sebze güvenli mi? Toprak kirliliği, kurşun, trafik tozu ve yıkama kuralları; yükseltilmiş yatak ve toprak analiziyle riski azaltma.
 ozet: Şehirde yetişen sebze çoğu durumda güvenle yenebilir; ama toprak kirliliği, trafik tozu ve eski boyalı yüzeyler risk taşıyabilir. Toprak analizinin, temiz saksı toprağının, konum seçiminin ve doğru yıkamanın riski nasıl azalttığını üniversite yayımlarına dayanarak yazdık.
 etiketler: şehir tarımı, toprak kirliliği, kurşun, trafik tozu, sebze yıkama, yükseltilmiş yatak
-gorsel: bekliyor
+gorsel: sehirde-sebze-guvenli-mi
 gorsel_alt: Binaların arasında ayaklı kasada yetişen marul ve roka, yanında musluk altında yıkanan yeşillikler
 urunler: solucan-gubreli-sebze-topragi, moduler-yukseltilmis-bahce-yatagi-217-litre
 kisaca: Şehirde yetişen sebze, temiz toprak ve doğru uygulamayla güvenli olabilir; asıl risk eski binaların yakınındaki kurşunlu toprak ve yoğun trafiğin tozudur. Toprağı test ettirin, şüpheli toprakta yükseltilmiş yatak ya da saksı ve temiz karışım kullanın, bitkileri yoldan uzak ve korunaklı yetiştirin; sebzeyi bol suda yıkayıp dış yaprakları atın.
@@ -463,7 +463,7 @@ seo_baslik: Balkon Sulamasında Komşuluk: Alt Kata Su Damlatmama
 seo_aciklama: Balkon sulamasında komşuluk için su damlatmama yöntemleri: tepsi, süzdürme, saat ve miktar ayarı, korkuluk saksıları ve komşuyla iletişim önerileri.
 ozet: Balkon sulamasında komşuluk, alt kata ve yan balkona su damlatmamakla başlar. Tepsi kullanımı, sulamayı kısa ve yavaş yapmak, korkuluk saksılarının tahliyesi, uygun saat seçimi ve komşuyla önceden konuşma gibi pratik yöntemleri ve sorun çıkarsa izlenecek yolu yazdık.
 etiketler: balkon sulaması, komşuluk, alt kata su, saksı tepsisi, korkuluk saksısı, balkon bahçesi
-gorsel: bekliyor
+gorsel: balkon-sulamasinda-komsuluk
 gorsel_alt: Balkon korkuluğu boyunca sıralı saksılar ve her birinin altında geniş tepsiler, zeminde ince bir havlu
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, hg-kil-bilyesi
 kisaca: Balkon sulamasında komşuluk kuralı basittir: suyu saksıdan balkon zeminine ya da alt kata taşırmayın. Her saksının altına geniş tepsi koyun, sulamayı yavaş ve kısa yapın, tepsiyi boşaltın, korkuluk saksılarını iç tarafa asın ve sabah erken sulayın. Komşunuzla önceden konuşmak, sorun çıkmadan çoğu sürtüşmeyi önler.
@@ -545,7 +545,7 @@ seo_baslik: Balkonda Bitki Çayı Bahçesi: Melisa, Nane, Adaçayı
 seo_aciklama: Balkonda bitki çayı bahçesi nasıl kurulur? Melisa, nane, adaçayı, kekik ve papatya için saksı, ışık, hasat, kurutma ve ıhlamurun gerçekçi durumu.
 ozet: Balkonda bitki çayı bahçesi küçük saksılarla kurulabilir: melisa, nane, adaçayı, kekik, papatya ve limon otu uygun adaylardır. Her bitkinin ışık ve su ihtiyacını, hasat ve kurutma zamanını, ıhlamurun neden balkonda zor olduğunu ve çay tüketirken dikkat edilecekleri yazdık.
 etiketler: bitki çayı, balkon bahçesi, melisa, nane, adaçayı, kekik, papatya
-gorsel: bekliyor
+gorsel: balkonda-bitki-cayi-bahcesi
 gorsel_alt: Balkon korkuluğunda sıralanmış saksılarda melisa, nane, adaçayı ve kekik; yanında bir demet kurutulmuş otlar
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm
 kisaca: Balkonda bitki çayı bahçesi için melisa, nane, adaçayı, kekik, papatya ve limon otu uygundur; hepsi saksıda yetişir ve yarım güneşten tam güneşe kadar ışıkla idare eder. Ihlamur büyük bir ağaçtır, balkonda yetişmez. Yaprakları sabah çiy kalktıktan sonra toplayıp gölgede kurutun; bitki çayını bilinçli ve ölçülü tüketin.
@@ -620,7 +620,7 @@ kategori: bahce-ipuclari
 baslik: Balkonda 3-4 tane büyük saksım var, balkon taşır mı diye nasıl anlarım?
 metin: Dördüncü katta eski bir binada oturuyorum. Balkonda birkaç büyük saksı ve bir ağaç var; ıslak toprakla çok ağır olmuş olmalı. Balkonun bunu taşıyıp taşımadığını nasıl anlarım, hangi belirtilere dikkat etmeliyim?
 @cevap Halil İbrahim Çelik | 3
-Balkonun taşıma gücünü gözle anlamak mümkün değildir; ancak bazı uyarı belirtileri vardır. Balkon zemininde ya da duvarla birleştiği yerde yeni çatlaklar, zeminde belirgin sarkma ya da eğim değişikliği, beton yüzeyde kabarma ve dökülme, paslı donatının görünmesi, korkulukta oynama gibi belirtilerden herhangi birini görürseniz yükü hemen azaltın ve bir inşaat mühendisine kontrol ettirin. Eski binalarda donatı korozyonu ve beton kalitesi bilinmediği için dikkat daha da önemlidir. Önce yükünüzü hesaplayın: her saksının hacmini litre olarak bulun, ıslak toprağı litre başına yaklaşık 0,6–1 kg alıp saksının kendi ağırlığını ekleyin; toplam birkaç yüz kilogram ediyorsa bir uzman görüşü şarttır. Genel bir önlem olarak ağır saksıları duvara yakın ve taşıyıcı kolonun yakınına koyun, korkuluğa ve balkon ucuna hafif kaplar yerleştirin. Bina projesine yönetimden ya da belediyeden ulaşabilirsiniz; projedeki balkon yükü bilgisi mühendisin işini kolaylaştırır. Hiç emin değilseniz ağaç gibi büyük saksıyı zemine, daha sağlam bir yere ya da daha hafif bir saksıya taşımak güvenli çözümdür.
+Balkonun taşıma gücünü gözle anlamak mümkün değildir; ancak bazı uyarı belirtileri vardır. Balkon zemininde ya da duvarla birleştiği yerde yeni çatlaklar, zeminde belirgin sarkma ya da eğim değişikliği, beton yüzeyde kabarma ve dökülme, paslı donatının görünmesi, korkulukta oynama gibi belirtilerden herhangi birini görürseniz yükü hemen azaltın ve bir inşaat mühendisine kontrol ettirin. Eski binalarda donatı korozyonu ve beton kalitesi bilinmediği için dikkat daha da önemlidir. Önce yükünüzü hesaplayın: her saksının hacmini litre olarak bulun, ıslak toprağı litre başına yaklaşık 0,6–1 kg alıp saksının kendi ağırlığını ekleyin; toplam birkaç yüz kilogram ediyorsa bina yönetiminden ve bir inşaat mühendisinden görüş alın. Genel bir önlem olarak ağır saksıları duvara yakın ve taşıyıcı kolonun yakınına koyun, korkuluğa ve balkon ucuna hafif kaplar yerleştirin. Bina projesine yönetimden ya da belediyeden ulaşabilirsiniz; projedeki balkon yükü bilgisi mühendisin işini kolaylaştırır. Hiç emin değilseniz ağaç gibi büyük saksıyı zemine, daha sağlam bir yere ya da daha hafif bir saksıya taşımak güvenli çözümdür.
 
 ### SORU
 yayin: 2027-01-22 16:30

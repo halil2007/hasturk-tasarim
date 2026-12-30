@@ -195,7 +195,7 @@ gorsel_alt: Saksıda bol çiçek açmış pembe sıklamen
 urunler: florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, florist-konsantre-orkide-besini
 kisaca: Kışın çiçek açan salon bitkilerinin başında kelebek orkide, Atatürk çiçeği, yılbaşı kaktüsü, sıklamen, antoryum, kalanşo, begonya, açelya, amarilis ve bromelya gelir. Bu bitkiler bol ama dolaylı ışık, kalorifere uzak bir yer ve toprağa göre ölçülü sulama ister. Çiçekli dönemde düşük dozlu çiçekli bitki besini kullanılabilir.
 @govde
-Kasımdan itibaren günler kısalır, balkon çiçekleri solar ve bahçe dinlenmeye çekilir. Bu dönemde evin içinde açan bir çiçek, gri günlere beklenmedik bir renk katar. İyi haber şu ki kış, bazı salon bitkileri için tam da çiçeklenme zamanıdır. Bu yazıda kışın çiçek açan salon bitkileri arasından en kolay bulunan ve evde en iyi sonuç veren on bitkiyi, bakım ipuçlarıyla birlikte tanıtıyoruz.
+Kasımdan itibaren günler kısalır, balkon çiçekleri solar ve bahçe dinlenmeye çekilir. Bu dönemde evin içinde açan bir çiçek, gri günlere beklenmedik bir renk katar. Kış, bazı salon bitkileri için tam da çiçeklenme zamanıdır. Bu yazıda kışın çiçek açan salon bitkileri arasından en kolay bulunan ve evde en iyi sonuç veren on bitkiyi, bakım ipuçlarıyla birlikte tanıtıyoruz.
 
 ## Kışın çiçek açan salon bitkileri neden farklı?
 
@@ -294,7 +294,7 @@ ozet: Saksının dibine taş koymak kuşaktan kuşağa aktarılan bir alışkanl
 etiketler: saksı drenajı, saksı dibine taş, kök çürümesi, saksı toprağı, perlit
 gorsel: p23-saksi-dibine-tas-koymak
 gorsel_alt: Beyaz çakıl serilmiş bir kapta duran taş bitkileri
-urunler: tarim-perliti, genel-saksi-topragi-ozel-karisim
+urunler: tarim-perliti, genel-saksi-topragi-ozel-karisim, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Saksı dibine taş koymak drenajı sanıldığı gibi artırmaz. Su, ince topraktan kaba taş katmanına kolayca geçmediği için taşın hemen üstünde ıslak bir bölge oluşur ve kökler bu bölgede çürüyebilir. Asıl drenajı saksının dibindeki delik ve toprağın kendisi sağlar. Süzek toprak kullanmak, perlit karıştırmak ve delikli saksı seçmek daha etkilidir.
 @govde
 Saksı değiştirirken çoğumuzun yaptığı ilk şey, saksının dibine bir avuç çakıl, kırık saksı parçası ya da kil bilyesi koymaktır. Bu alışkanlık annelerimizden, çiçekçilerden, bahçecilerden bize geçmiştir ve amacı bellidir: Fazla su taşların arasından aksın, kökler çürümesin. Ancak saksı dibine taş koymak, bilinenin aksine drenajı her zaman artırmaz; bazı durumlarda tam tersine kök bölgesinin daha ıslak kalmasına yol açar. Bu yazıda bu yaygın uygulamanın arkasındaki fiziği sade bir dille anlatıyor ve saksıda gerçekten işe yarayan drenaj yöntemlerini sıralıyoruz.
@@ -331,7 +331,7 @@ Saksıda iyi drenajın üç temel unsuru vardır:
 
 [ürün:genel-saksi-topragi-ozel-karisim]
 
-[ürün:tarim-perliti]
+[ürün:tarim-perliti,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 ## Taş ya da kil bilyesi hiç kullanılmamalı mı?
 

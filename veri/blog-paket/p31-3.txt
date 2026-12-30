@@ -9,7 +9,7 @@ seo_baslik: Orman Haftası Fidan Dikimi: Bölgene Uygun Tür Seçimi
 seo_aciklama: Orman haftası fidan dikerken doğru tür nasıl seçilir? Bölgeye uygun ağaçlar, tüplü fidan, dikim adımları ve ilk yıl bakımı ile 21–26 Mart rehberi.
 ozet: Orman Haftası'nda dikilen fidanın tutması, doğru türün doğru yere seçilmesine bağlıdır. Bölgeye göre tür seçimini, fidan temin yolunu, dikim adımlarını ve ilk yılın bakımını anlattık.
 etiketler: orman haftası, fidan dikimi, 21 mart, yerli ağaç, tüplü fidan, tür seçimi, ağaçlandırma
-gorsel: bekliyor
+gorsel: p31-orman-haftasi-fidan
 gorsel_alt: Eğimli bir arazide toprağa dikilmiş genç tüplü fidan ve yanında kazık
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, raco-bahce-el-kuregi
 kisaca: Orman haftası fidan dikiminde başarı için fidan bölgenin iklimine, toprağına ve rakımına uygun yerli ya da uyumlu bir türden seçilmelidir. Fidan tüplü ve sağlıklı olmalı, dikimden sonra can suyu verilmeli ve ilk yaz sulanmalıdır. Soğuk bölgelerde mart dikimi uygundur; sıcak kıyılarda dikim sonbaharda yapılır.
@@ -210,7 +210,7 @@ seo_baslik: Yağmurlama Başlığı Seçimi: Döner ve Sabit Tip
 seo_aciklama: Yağmurlama başlığı seçimi nasıl yapılır? Sabit ve döner başlıkların farkı, yarıçap, basınç, rüzgâr ve yerleşim aralığı ile bahçe boyutuna uygun seçim.
 ozet: Yağmurlama başlığı seçimi, bahçenin boyutuna, şekline ve su basıncına göre yapılır. Sabit ve döner başlıkların farkını, yerleşim aralığını ve rüzgâr etkisini anlattık.
 etiketler: yağmurlama, sprinkler, döner başlık, sabit başlık, çim sulama, sulama sistemi
-gorsel: bekliyor
+gorsel: p31-yagmurlama-basligi-secimi
 gorsel_alt: Çim alanda açılmış döner yağmurlama başlığından saçılan su damlaları
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi, hasturk-kati-solucan-gubresi
 kisaca: Yağmurlama başlığı seçimi iki ana tipe dayanır: küçük ve düzensiz alanlarda sabit (spray) başlıklar, geniş ve düz çim alanlarda döner (rotor) başlıklar kullanılır. İkisi aynı vana hattında karıştırılmaz; çünkü su verme hızları farklıdır. Başlıklar yarıçap kadar aralıkla yerleştirilir, rüzgârda daha sık dizilir.
@@ -398,7 +398,7 @@ seo_baslik: Sulama Suyu Kalitesi: Kuyu Suyunda Tuz ve Kireç
 seo_aciklama: Sulama suyu kalitesi nasıl kontrol edilir? Kuyu suyunda tuzluluk (EC), pH, kireç ve sodyum değerleri, su analizi örneği alma ve bitkiye etkileri.
 ozet: Sulama suyu kalitesi, tuz, kireç ve pH değerlerine bağlıdır. Kuyu suyunun nasıl analiz ettirileceğini, EC değerlerinin ne anlama geldiğini ve kötü suyun bitkiye etkilerini anlattık.
 etiketler: sulama suyu, kuyu suyu, tuzluluk, EC değeri, su analizi, kireç, pH
-gorsel: bekliyor
+gorsel: p31-sulama-suyu-kalitesi
 gorsel_alt: Bahçe kuyusundan alınan su numunesi şişesi ve ölçüm cihazı
 urunler: hasturk-humix-sivi-humik-asit, leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi
 kisaca: Sulama suyu kalitesi başlıca tuzluluk (EC), pH, kireç (bikarbonat) ve sodyum değerleriyle ölçülür. FAO sınıflamasına göre EC 0,7 dS/m altı genelde kısıtlama getirmez, 0,7–3 dS/m arası bitkiye göre dikkat ister, 3 dS/m üstü ciddi kısıtlamadır. Kuyu suyu kullanıyorsanız mutlaka analiz yaptırın.
@@ -490,7 +490,7 @@ seo_baslik: Çim Biçme Makinesi Bakımı ve Bıçak Bileme Rehberi
 seo_aciklama: Çim biçme makinesi bakımı sezon başında nasıl yapılır? Bıçak bileme, yağ ve hava filtresi, buji, gövde temizliği ve güvenlik adımlarını sırayla anlattık.
 ozet: Çim biçme makinesi bakımı, sezon başında yapılan birkaç işlemle makinenin ömrünü uzatır ve çimin temiz kesilmesini sağlar. Güvenlik, bıçak bileme, yağ, filtre ve buji kontrolünü adım adım anlattık.
 etiketler: çim biçme makinesi, bıçak bileme, makine bakımı, buji, hava filtresi, motor yağı, sezon başı bakım
-gorsel: bekliyor
+gorsel: p31-cim-bicme-makinesi-bakimi
 gorsel_alt: Ters çevrilmiş çim biçme makinesinde bıçağın bileme işlemi
 urunler: cim-kapama-topragi-leonarditli-formul, dsv-lippa-special-4s-cim-tohumu, hasturk-kati-solucan-gubresi
 kisaca: Çim biçme makinesi bakımı her sezon başında yapılır: önce buji kablosu çıkarılır, sonra bıçak bilenir ve dengelenir, motor yağı ve hava filtresi kontrol edilir, buji değiştirilir, gövde altı temizlenir. Keskin bıçak çimi yırtmadan keser; bu yüzden en önemli adım bıçak bakımıdır.

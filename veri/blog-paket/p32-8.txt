@@ -9,7 +9,7 @@ seo_baslik: Yeni Yatakta İlk Yıl Ne Kadar Hasat Beklenir?
 seo_aciklama: Yeni yatakta ilk yıl ne kadar hasat beklenir? Bitki başına verim aralıkları, yatağa kaç bitki sığar, ilk yılı düşüren toprak ve ışık etkenleri.
 ozet: Yeni kurulan bir yatakta ilk yıl verim, kaynaklardaki ideal rakamların altında kalabilir; çünkü toprak canlılığı, besin dengesi ve sulama düzeni henüz oturmamıştır. Bitki başına verim aralıklarını, yatağa sığacak bitki sayısını ve beklentiyi düşüren etkenleri anlattık.
 etiketler: yeni yatak, ilk yıl verimi, hasat beklentisi, bitki başına verim, yükseltilmiş yatak, sebze yatağı
-gorsel: bekliyor
+gorsel: p32-yeni-yatak
 gorsel_alt: Yeni kurulmuş yükseltilmiş yatakta sıra sıra sebze fideleri ve ilk yapraklar
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, solucan-gubreli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Yeni yatakta ilk yıl ne kadar hasat beklenir sorusunun tek rakamı yoktur; bitkiye göre değişir. Domates bitki başına birkaç kilo, yeşillik 10 fidede birkaç kilo verebilir; ama yeni toprak, düzensiz sulama ve eksik güneş bu değerleri düşürür. İlk yılı verim yılı değil, öğrenme yılı olarak planlayın.
@@ -136,7 +136,7 @@ seo_baslik: Fasulye Ne Zaman Ekilir? Toprak Sıcaklığı Eşiği
 seo_aciklama: Fasulye ne zaman ekilir? Toprak 15–16 dereceyi bulunca; termometreyle ölçme, soğuk toprakta çürüme riski, bölgeye göre ekim ayı ve ekim sonrası bakım.
 ozet: Fasulye tarihe değil toprak sıcaklığına göre ekilir: toprak 10 cm civarında 15–16 °C'yi geçmeli. Soğuk ve ıslak toprakta tohum çürür. Sıcaklığı nasıl ölçeceğinizi, bölgelere göre takvimi ve ekim sonrası bakımı anlattık.
 etiketler: fasulye ekimi, toprak sıcaklığı, oturak fasulye, sırık fasulye, ekim zamanı, çimlenme
-gorsel: bekliyor
+gorsel: p32-fasulye-ekim
 gorsel_alt: Toprağa saplanmış toprak termometresi ve yanındaki avuçta fasulye tohumları
 urunler: arzuman-fasulye-tohumu-kevser-sarikiz-tipi-50-gr, arzuman-oturak-barbunya-tohumu-50-gr, arzuman-simbo-oturak-fasulye-tohumu-50-gr
 kisaca: Fasulye ne zaman ekilir sorusunun cevabı takvimde değil termometrededir: toprak sıcaklığı yaklaşık 15–16 °C'yi (60 °F) bulunca ve son don geçince ekilir. Bazı kaynaklar 13 °C'ye kadar izin verir. Soğuk ve ıslak toprakta tohum çatlar, çürür. Ilık kıyılarda nisan, iç bölgelerde mayıs başı genel zamandır.
@@ -245,7 +245,7 @@ seo_baslik: Mısır Ekimi: Blok Ekim Neden Tozlaşmayı Artırır?
 seo_aciklama: Mısır ekimi neden blok halinde yapılır? Rüzgârla taşınan polen, sıra aralığı, ekim zamanı, eksik tane nedenleri ve küçük yatakta el ile tozlaştırma.
 ozet: Mısır rüzgârla tozlaşır ve her tane kendi polenini ister. Tek uzun sıra yerine en az dört kısa sıradan oluşan blok, poleni koçan püsküllerine ulaştırır. Blok boyutu, aralık, ekim zamanı ve eksik tane sorununun nedenlerini anlattık.
 etiketler: mısır ekimi, blok ekim, tozlaşma, tatlı mısır, eksik tane, koçan
-gorsel: bekliyor
+gorsel: p32-misir-blok
 gorsel_alt: Bahçede dört sıra halinde dikilmiş genç mısır bitkileri ve üstlerinde püskül çiçekleri
 urunler: arzuman-tatli-misir-tohumu-25-gr, altinvadi-renkli-misir-tohumu, hg-bol-verimli-sebze-topragi
 kisaca: Mısır rüzgârla tozlaşır; her tane püskülüne ulaşan bir polen tanesiyle oluşur. Mısır ekimini tek uzun sıra yerine en az 3–4 kısa sıradan oluşan blok halinde yapın; böylece polen kaybolmadan püsküllere ulaşır ve koçanlar dolu olur. Sıra arası 60–80 cm, sıra üzeri 20–25 cm bırakın.
@@ -322,7 +322,7 @@ Mısırı balkon yatağında ya da küçük kapta yetiştirmeye çalışırsanı
 
 ## Hasat zamanı: olgunluk nasıl anlaşılır?
 
-Tatlı mısır püskülleri kahverengileşip kuruduktan yaklaşık 18–24 gün sonra hasada hazır olur. Koçanın kabuğunu hafifçe açıp bir tanenin üzerine tırnağınızla bastırın: Sütlü, bulanık sıvı akıyorsa hasat zamanıdır; sıvı şeffafsa erkendir, hamur gibi ise geçtir. Hasattan sonra şekerler nişastaya döner; koçanı mümkünse hemen tüketin ya da dondurun. Hasat süresi ve ayrıntıları için mısır yetiştirme yazısına bakın.
+Tatlı mısır, koçan püskülleri ilk göründükten yaklaşık 18–24 gün sonra, püsküller kahverengileşip kurumaya başladığında hasada hazır olur. Koçanın kabuğunu hafifçe açıp bir tanenin üzerine tırnağınızla bastırın: Sütlü, bulanık sıvı akıyorsa hasat zamanıdır; sıvı şeffafsa erkendir, hamur gibi ise geçtir. Hasattan sonra şekerler nişastaya döner; koçanı mümkünse hemen tüketin ya da dondurun. Hasat süresi ve ayrıntıları için mısır yetiştirme yazısına bakın.
 
 ## Sık yapılan hatalar
 
@@ -355,9 +355,9 @@ seo_baslik: Sağlıklı Fide Nasıl Seçilir? Fide Alırken Kontrol Listesi
 seo_aciklama: Sağlıklı fide nasıl seçilir? Gövde, yaprak ve kök kontrolü, çiçekli fideden kaçınma, kök sıkışması, kap tipi ve eve getirince yapılacaklar.
 ozet: Sağlıklı fide kısa ve tombul gövdeli, yeşil yapraklı, beyaz ve dağılmayan kök topaklıdır. Fide alırken bakılacak gövde, yaprak, kök ve zararlı belirtilerini, çiçeklenmiş ve kök sıkışmış fidelerden neden kaçınılacağını ve kontrol listesini anlattık.
 etiketler: fide seçimi, sağlıklı fide, fide kontrolü, kök sıkışması, domates fidesi, fide alışverişi
-gorsel: bekliyor
+gorsel: p32-saglikli-fide
 gorsel_alt: Reyonda sıralanmış tüplü fideler arasında eliyle bir fidenin kök topağını kontrol eden kişi
-urunler: yedikule-marul-fidesi-12-adet, brokoli-fidesi-6-adet, hg-fide-topragi
+urunler: dev-kivircik-marul-fidesi-12-adet, brokoli-fidesi-6-adet, hg-fide-topragi
 kisaca: Sağlıklı fide kısa, tombul ve koyu yeşil yapraklıdır; kök topağı beyaz köklerle sıkıca tutunmuştur ama kök dolanmamıştır. Uzun, ince, sararmış, lekeli, çiçeklenmiş ya da drenaj deliğinden kök çıkaran fideden kaçının. Kontrol: gövde, yaprak, kök, zararlı ve kap tipi.
 @govde
 Fide alırken bir tane eksik yaprak, bir tane sararmış yaprak gözünüzü yanıltabilir; asıl bilgi tüpün içinde ve gövdenin boyunda saklıdır. Sağlıklı fide nasıl seçilir sorusunun cevabını beş kontrole indirebiliriz: gövde, yaprak, kök, zararlı belirtileri ve olgunluk. Aşağıdaki liste bir pazar yerinde, fidanlıkta ya da internetten sipariş edilen fidede aynı biçimde kullanılabilir. Fide kök topağındaki sıkışma ve yeniden dikim için [fide kök sarması](/fide-kok-sarmasi) yazısı, dikim zamanı için [fide dikim zamanı](/fide-dikim-zamani) yazısı tamamlayıcıdır.
@@ -394,7 +394,7 @@ Koklayın | Çürük ya da küf kokusu varsa almayın.
 
 Drenaj deliğinden kök çıkan fide genelde kök sıkışmıştır. Oregon State kök sıkışmış fidenin saksıda uzun süre kalıp köklerinin birbirine dolandığını söylüyor; Maryland da aşırı olgun fidelerde sert, neredeyse odunsu gövde ve kalın, dolanmış kök kütlesi görüldüğünü belirtiyor ([Maryland Extension, sebze fidesi dikimi](https://extension.umd.edu/resource/planting-vegetable-transplants)). Hafif kök sıkışması dikimde köklerin gevşetilmesiyle düzelir; ileri düzey sıkışma verimi düşürebilir.
 
-[ürün:yedikule-marul-fidesi-12-adet,brokoli-fidesi-6-adet]
+[ürün:dev-kivircik-marul-fidesi-12-adet,brokoli-fidesi-6-adet]
 
 ## Çiçekli ya da meyveli fide almayın
 

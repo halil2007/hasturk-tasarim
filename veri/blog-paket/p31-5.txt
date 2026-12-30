@@ -11,7 +11,7 @@ ozet: Pompayla sıvı gübre uygulaması, besini yaprağa ve kök bölgesine eş
 etiketler: sıvı gübre, yaprak gübresi, ilaçlama pompası, kök bölgesi besleme, yaprak yanığı, sıvı solucan gübresi
 gorsel: bekliyor
 gorsel_alt: Sırt tipi pompayla bitkilerin yaprağına ince sis hâlinde sıvı besin uygulanması
-urunler: hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit, delta-5-lt-basincli-ilaclama-pompasi-k-81
+urunler: hasturk-sivi-solucan-gubresi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53, hasturk-humix-sivi-humik-asit, delta-5-lt-basincli-ilaclama-pompasi-k-81
 kisaca: Pompayla sıvı gübre uygulaması için sıvı gübre etiketteki oranda seyreltilir, serin saatte (sabah erken ya da akşam) ve ince sisle uygulanır. Yaprak beslemesi toprak gübrelemesinin yerine geçmez, onu destekler. Gübre için ilaçlamada kullanılan pompadan ayrı bir pompa tercih edin ve her kullanımdan sonra bol suyla yıkayın.
 @govde
 Bahçesi ya da sebze yatağı büyüyen kişi bir noktada şunu fark eder: Her bitkinin dibine kovayla gübre taşımak yorucu ve düzensizdir. Sırt pompası ya da basınçlı el pompası bu işi hızlandırır; besini aynı oranda yaprağa ve toprağa dağıtır. Ancak pompayla sıvı gübre uygulaması, yanlış yapıldığında yaprak yanığına ve pompanın bozulmasına yol açar. Doğru saat, doğru seyreltme ve doğru ekipman bu işin üç temelidir.
@@ -30,7 +30,7 @@ Yaprak beslemesi için verimlilik iddiaları tartışmalıdır: Bazı kaynaklar 
 
 ## Doğru saat: serin ve rüzgârsız
 
-Iowa Eyalet Üniversitesi, yüksek sıcaklık beklenirken yaprak gübrelemesinden kaçınmayı, bunun yerine akşam uygulamayı önerir. Terim olarak yaklaşık 80–85 °F (27–29 °C) altı düşük tuzlu ürünler için güvenli sayılır. Çünkü sıcakta su hızla buharlaşır, gübre tuzu yaprakta kalır ve yanık oluşturur. Bu nedenle sabah erken ya da akşamüstü, rüzgârsız bir zaman seçin.
+Iowa Eyalet Üniversitesi, yüksek sıcaklık beklenirken yaprak gübrelemesinden kaçınmayı, bunun yerine akşam uygulamayı önerir. Genel bir ölçü olarak hava yaklaşık 27–29 °C'nin (80–85 °F) altındayken uygulamak daha güvenlidir; çünkü sıcakta su hızla buharlaşır, gübre tuzu yaprakta kalır ve yanık oluşturur. Bu nedenle sabah erken ya da akşamüstü, rüzgârsız bir zaman seçin.
 
 ::: adimlar
 Etiketi okuyun | Ürünün yaprak ya da kök uygulamasına uygun olduğunu, seyreltme oranını doğrulayın.
@@ -56,6 +56,10 @@ Pompayı yalnız yaprak için değil, kök bölgesine yakın uygulamada da kulla
 ## Ayrı pompa kullanın
 
 Gübre için kullanılan pompa, bitki koruma amaçlı ilaçlamada kullanılan pompayla aynı olmamalıdır. İlaç kalıntısı bitkiye gübreyle birlikte gidebilir; gübre kalıntısı da ilaçlamada sorun çıkarabilir. En güvenli çözüm, gübre için ayrı, işaretli bir pompa kullanmaktır. Pompanın etiketinde ya da gövdesinde "gübre" yazabilirsiniz. Karışık kullanılan pompa varsa her seferinde çok iyi yıkayın; ama ilaç kalıntısı için tam güven sağlamaz.
+
+Küçük bahçe ve saksı için ayrı bir gübre pompası olarak 2 litrelik bir el pompası yeterlidir. Pomsan 2 Lt Basınçlı İlaçlama Pompası (K-53) ürün açıklamasına göre yapraktan sıvı gübre verme ve yaprak nemlendirme için kullanılır; başlık çevrilerek püskürtme biçimi değişir ve deponun arkasındaki 500–2000 ml çizgileri seyreltmeyi ölçmeyi kolaylaştırır.
+
+[ürün:pomsan-2-lt-basincli-ilaclama-pompasi-k-53]
 
 Sıvı gübreyi ilaçla aynı tankta karıştırmak da yanlıştır. Hangi ürünlerin birlikte kullanılabileceği konusunda ziraat mühendisine ve il ya da ilçe tarım müdürlüğüne danışın.
 
@@ -103,7 +107,7 @@ seo_baslik: Orman Bahçesi Nasıl Kurulur? Yenilebilir Orman Planı
 seo_aciklama: Orman bahçesi nasıl kurulur? Yenilebilir ormanın katmanları, tür seçimi, dikim sırası, malç ve ilk yıllarda bakım ile küçük bahçeye uyarlama adımları.
 ozet: Orman bahçesi, çoğu yenilebilir bitkiyi bir ormanın katmanlarına göre dikmektir. Katmanları, tür seçimini, dikim sırasını, malçı ve ilk yıllarda bakım yükünü anlattık; küçük bahçeye uyarlamayı da ekledik.
 etiketler: orman bahçesi, yenilebilir orman, permakültür, meyve ağacı, katmanlı bahçe, çok yıllık bitki
-gorsel: bekliyor
+gorsel: p31-orman-bahcesi
 gorsel_alt: Meyve ağaçları, çalılar ve yer örtücülerin katman katman büyüdüğü yenilebilir bahçe
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, albion-cilek-fidesi-6-adet
 kisaca: Orman bahçesi, meyve ağacı, çalı, otsu bitki, yer örtücü, sarmaşık ve kök bitkilerini bir ormanın katmanlarına göre birlikte dikmektir. Çoğu bitki çok yıllık ve yenilebilir seçilir; malç, düzgün tür karışımı ve ilk yıllarda sulamayla kurulduktan sonra yıllık bakım yükü azalır.
@@ -122,10 +126,10 @@ Katman ve boy değerleri kaynağa göre değişir; UF/IFAS yüksek ağaçları g
 
 | Katman | Boy | Örnek türler |
 |---|---|---|
-| Yüksek ağaç | 8 m ve üzeri | Ceviz, kestane, dut, erik, kiraz |
-| Alt ağaç | 3–8 m | Elma, armut, ayva, incir, nar, badem |
-| Çalı | 1–3 m | Ahududu, böğürtlen, kuşburnu, frenk üzümü, kuşkonmaz |
-| Otsu | 0,3–1 m | Nane, kekik, biberiye, adaçayı, ısırgan, kişniş |
+| Yüksek ağaç | 8 m ve üzeri | Ceviz, kestane, dut, kiraz (çöğür anaçlı) |
+| Alt ağaç | 3–8 m | Elma, armut, ayva, erik, incir, nar, badem |
+| Çalı | 1–3 m | Ahududu, böğürtlen, kuşburnu, frenk üzümü, biberiye |
+| Otsu | 0,3–1 m | Nane, adaçayı, ısırgan, kişniş, kuşkonmaz |
 | Yer örtücü | 0–30 cm | Çilek, yer yoncası, kekik, mercanköşk |
 | Kök bitkileri | Toprak altı | Sarımsak, soğan, havuç, pancar, turp |
 | Tırmanıcı | Değişken | Asma, hanımeli, fasulye, bezelye, kabak |
@@ -201,7 +205,7 @@ seo_baslik: Kirpi Dostu Bahçe: Doğal Zararlı Mücadelesi Rehberi
 seo_aciklama: Kirpi dostu bahçe nasıl kurulur? Çit altı geçit, yaprak ve odun yığını, ilaçsız mücadele, havuz çıkışı ve ağ tehlikesi ile kirpiyi bahçeye çekme yolları.
 ozet: Kirpi dostu bahçe, kirpiye geçit, barınak ve zehirsiz besin sağlar. Çit altı açıklığı, yaprak yığını, havuz çıkışı, ağ ve ilaçtan kaçınma gibi uygulamaları ve doğal mücadeleye katkısını anlattık.
 etiketler: kirpi, doğal mücadele, yaban hayatı, bahçe zararlıları, salyangoz, yaprak yığını, ilaçsız bahçe
-gorsel: bekliyor
+gorsel: p31-kirpi-dostu-bahce
 gorsel_alt: Bahçede çit dibindeki yaprak yığınının yanında dolaşan kirpi
 urunler: hasturk-kati-solucan-gubresi, raco-bahce-el-tirmigi, leonardit-organik-toprak-duzenleyici
 kisaca: Kirpi dostu bahçe, çitte geçit açıklığı, yaprak ve odun yığını, açık su için çıkış rampası ve ilaçsız zararlı mücadelesiyle kurulur. Kirpi gece dolaşır; böcek, salyangoz ve sümüklü böcek yer. Ağ, böcek ilacı ve salyangoz ilacı kirpiye zarar verdiği için kullanılmaz.
@@ -216,13 +220,15 @@ Kirpiyi bahçeye çekmek, ona yardım etmekle birlikte bahçenin dengeli işleyi
 
 ## Geçit açın: bahçeniz kapalı bir kutu olmasın
 
-Kraliyet Bahçıvanlık Derneği'nin [kirpi dostu bahçecilik rehberi](https://rhs.org.uk/wildlife/hedgehog-friendly-gardening) ve diğer yaban hayatı kuruluşlarının ortak önerisi, çit ya da duvarın dibinde kirpinin geçebileceği bir açıklık bırakmaktır. Yaygın öneri, yerden yaklaşık 13 santimetrekarelik, yani yaklaşık 13 × 13 santimlik bir delik ya da çitin altında açılmış kısa bir kanaldır. Komşularla anlaşıp bu geçitleri birbirine bağlarsanız kirpi birkaç bahçeyi dolaşabilir.
+Kraliyet Bahçıvanlık Derneği'nin [kirpi dostu bahçecilik rehberi](https://rhs.org.uk/wildlife/hedgehog-friendly-gardening) ve diğer yaban hayatı kuruluşlarının ortak önerisi, çit ya da duvarın dibinde kirpinin geçebileceği bir açıklık bırakmaktır. Yaygın öneri, yerden yaklaşık 13 × 13 santimlik bir delik ya da çitin altında açılmış kısa bir kanaldır. Komşularla anlaşıp bu geçitleri birbirine bağlarsanız kirpi birkaç bahçeyi dolaşabilir.
 
 Geçitler, evcil hayvanlarınızı kaçırmayacak kadar küçük ama kirpinin geçeceği kadar geniş olmalıdır. Yol kenarında bir geçit açmaktan kaçının; kirpinin yola çıkmasını istemezsiniz.
 
 ## Barınak: yaprak yığını ve odun yığını
 
-Kirpi yuva yapmak için yaprak, çalı ve kuru ot kullanır. Bahçenin sakin ve çalılıklı bir köşesine yaprak yığını ve kütük yığını bırakmak hem kış uykusu için hem gündüz dinlenmesi için uygun barınak sağlar. Yığın böcekleri çeker; bunlar kirpinin ana besinidir. Yaprakları toplayıp atmak yerine bir köşede yığmak, aynı zamanda yaprak kompostuna da dönüşür; yöntem için [yaprak kompostu](/yaprak-kompostu) yazısına bakın.
+Kirpi yuva yapmak için yaprak, çalı ve kuru ot kullanır. Bahçenin sakin ve çalılıklı bir köşesine yaprak yığını ve kütük yığını bırakmak hem kış uykusu için hem gündüz dinlenmesi için uygun barınak sağlar. Yığın böcekleri çeker; bunlar kirpinin ana besinidir. Yaprakları toplayıp atmak yerine bir köşede yığmak, aynı zamanda yaprak kompostuna da dönüşür; yöntem için [yaprak kompostu](/yaprak-kompostu) yazısına bakın. Yaprakları bir el tırmığıyla çalı diplerine doğru toplamak, yığını kirpinin ulaşabileceği bir köşede bırakmayı kolaylaştırır; yığına tırmık ya da yabayla dalmadan önce içini kontrol edin.
+
+[ürün:raco-bahce-el-tirmigi]
 
 Bahçedeki odun yığınını ve yaprak yığınını yakmadan önce içine bakın. Yığın kirpi barındırıyor olabilir; ilkbaharda ve sonbaharda bahçe temizliği yaparken, yığınları yakmadan ya da taşımadan önce kontrol edin.
 
@@ -246,8 +252,6 @@ Zararlıyla mücadele gerekiyorsa il ya da ilçe tarım müdürlüğünden ya da
 ## Ağ ve ip tuzakları
 
 Bahçe ağları ve plastik filelerde kirpiler ve diğer küçük hayvanlar takılıp boğulabilir. Ağları yerden en az bir karış yükseğe asmayın; yere uzanan gevşek ağ tuzak olur. Yaban hayatı kuruluşları ağı sıkıca germeyi ya da yerine sert bir yapı kullanmayı önerir. Ip kesici ve çim biçme makineleri de hayvanlara zarar verir; çalıları ve uzun otları kontrol ederek çalışın.
-
-[ürün:raco-bahce-el-tirmigi]
 
 ## Su: ama çıkışı olsun
 
@@ -292,7 +296,7 @@ seo_baslik: Yağmur Bahçesi Nasıl Yapılır? Boyut, Derinlik
 seo_aciklama: Yağmur bahçesi nasıl yapılır? Oluk suyunu toplayan çukurun yeri, boyutu, derinliği, süzülme testi ve nemi seven bitki seçimiyle adım adım kurulum.
 ozet: Yağmur bahçesi, çatıdan ve yoldan gelen suyu toplayıp toprağa süzdüren bitkili bir çukurdur. Yerini, boyutunu, derinliğini ve süzülme testini, bitki seçimini ve bakımını adım adım anlattık.
 etiketler: yağmur bahçesi, su birikintisi, oluk suyu, süzülme testi, nemi seven bitki, yağmur suyu
-gorsel: bekliyor
+gorsel: p31-yagmur-bahcesi
 gorsel_alt: Oluk çıkışının hemen önünde taş kanalla beslenen yağmur bahçesi çukuru
 urunler: leonardit-organik-toprak-duzenleyici, hasturk-kati-solucan-gubresi, hg-kil-bilyesi
 kisaca: Yağmur bahçesi, oluk ve yüzey akış suyunu toplayıp birkaç saat içinde toprağa süzdüren sığ, bitkili bir çukurdur. Binadan yaklaşık 3 metre uzağa kurulur; boyutu toplanan suya ve toprağın süzülme hızına göre hesaplanır; su 24–48 saatte çekilmelidir. İçine nemi ve kuruyu kaldıran bitkiler dikilir.
@@ -374,7 +378,7 @@ S: Yağmur bahçesi ne kadar büyük olmalı?
 C: Çatı alanının, biriktirme derinliği 7,5 cm ise onda biri; 15 cm ise yirmide biri kadardır. Toprağın süzülme hızı ve su toplama alanı büyüklüğü bu hesabı etkiler.
 
 S: Yağmur bahçesinde sivrisinek olur mu?
-C: Su 24–48 saat içinde çekiliyorsa sivrisinek üremez. Daha uzun süre bekliyorsa süzülme zayıftır; çukuru sığlaştırın, toprağı iyileştirin ya da taşma yolunu açın.
+C: Su 24–48 saat içinde çekiliyorsa sivrisinek larvasının gelişmesine yetecek süre kalmaz. Daha uzun süre bekliyorsa süzülme zayıftır; çukuru sığlaştırın, toprağı iyileştirin ya da taşma yolunu açın.
 
 ### YAZI
 slug: yarasa-kutusu
@@ -387,10 +391,10 @@ seo_baslik: Yarasa Kutusu: Sivrisinek Kontrolü ve Doğru Yerleşim
 seo_aciklama: Yarasa kutusu sivrisinek kontrolü için işe yarar mı? Güneş, yükseklik, yer seçimi ve kutu yapısıyla yarasaları bahçeye çekmek ve gerçek faydaları.
 ozet: Yarasa kutusu, bahçedeki yarasalara barınak sağlar. Sivrisinekle mücadeledeki gerçek rolünü, kutunun yerini, yüksekliğini, güneş ihtiyacını ve yarasalar için yasal korumayı anlattık.
 etiketler: yarasa kutusu, yarasa, sivrisinek, doğal mücadele, yaban hayatı, bahçe böcekleri
-gorsel: bekliyor
+gorsel: p31-yarasa-kutusu
 gorsel_alt: Evin duvarına yüksekte monte edilmiş ahşap yarasa kutusu
-urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, raco-bahce-el-tirmigi
-kisaca: Yarasa kutusu yarasalara gün içi barınak sağlar. Yarasalar sivrisinek de yer ama uzmanlar, çoğunun bahçedeki sivrisinek sayısını belirgin biçimde düşürmeyeceğini söylüyor; asıl faydası bahçe ve tarla zararlıları ile tozlaşma ve ekosistemdir. Kutu güneye bakan, günde 6–8 saat güneş alan bir duvara yaklaşık 4,5 metre yükseğe asılır.
+urunler: hg-yasemin-topragi, hasturk-kati-solucan-gubresi
+kisaca: Yarasa kutusu yarasalara gün içi barınak sağlar. Yarasalar sivrisinek de yer ama üniversite yayınları, çoğunun bahçedeki sivrisinek sayısını belirgin biçimde düşürmeyeceğini söylüyor; asıl faydası bahçe ve tarla zararlıları ile tozlaşma ve ekosistemdir. Kutu güneye bakan, günde 6–8 saat güneş alan bir duvara yaklaşık 4,5 metre yükseğe asılır.
 @govde
 Yaz akşamları sivrisinek ısırığından bıkan herkes bir yerde "yarasa kutusu asın, bütün sivrisinekleri yerler" tavsiyesini duymuştur. Gerçek biraz daha karmaşıktır: Yarasalar sivrisinek de yer, ama tek başına bahçenizi sivrisinekten kurtarmaz. Buna rağmen yarasa kutusu, bu faydalı hayvanlara barınak sağlamak için değerlidir. Bu yazı kutunun gerçekte ne yaptığını, nasıl kurulacağını ve nelere dikkat edileceğini anlatıyor.
 
@@ -421,11 +425,11 @@ Kutu hiç dolmuyor | Yer ya da tasarım uygun değil | Güneş, yükseklik ve su
 
 Kaliteli bir yarasa kutusu, dar ve dikey bölmelere sahiptir; yarasalar bu aralıklara tutunur. İç yüzey pürüzlü ya da çizgili olmalı, yarasanın tırmanabilmesi için ahşap ya da işlenmiş yüzey kullanılmalıdır. UF/IFAS, hazır kutuların birçoğunun kötü tasarım ya da yapım nedeniyle yarasaları çekmediğini belirtir; kutuyu bilgi sahibi bir kaynaktan ya da standart planlara göre yapılmış üreticiden almak ya da yapmak önemlidir. Boyayı güneşe göre seçin: Az güneş alan yerde koyu, çok güneş alan sıcak bölgede açık ton daha uygundur; çünkü kutu içi ısı yarasaları rahat ettirmelidir.
 
-[ürün:raco-bahce-el-tirmigi]
-
 ## Bahçeyi yarasa için daha çekici yapmak
 
-Yarasaları çekmek için kutudan başka yapılacak şeyler vardır. Yakınlarda su kaynağı (havuz, küçük gölet) olması önemlidir; yarasalar uçarken su içer. Gece açılan ve böcek çeken çiçekler (yasemin, hanımeli, gece sefası) böcek sayısını artırır. Böcek ilaçları yarasanın yiyeceğini azaltır ve onları zehirler; bu yüzden ilaçsız bahçe yarasa için de değerlidir. Gece bahçesi için uygun bitkilere [bahçe aydınlatma bitkiler](/bahce-aydinlatma-bitkiler) yazısından bakabilirsiniz. Parlak aydınlatma yarasaları ve böcekleri uzak tutar; gece ışığını kısık ve sıcak tonlu tutun.
+Yarasaları çekmek için kutudan başka yapılacak şeyler vardır. Yakınlarda su kaynağı (havuz, küçük gölet) olması önemlidir; yarasalar uçarken su içer. Gece açılan ve böcek çeken çiçekler (yasemin, hanımeli, gece sefası) böcek sayısını artırır. Böcek ilaçları yarasanın yiyeceğini azaltır ve onları zehirler; bu yüzden ilaçsız bahçe yarasa için de değerlidir. Gece bahçesi için uygun bitkilere [bahçe aydınlatma bitkiler](/bahce-aydinlatma-bitkiler) yazısından bakabilirsiniz. Parlak aydınlatma yarasaları ve böcekleri uzak tutar; gece ışığını kısık ve sıcak tonlu tutun. Yasemini saksıda yetiştirecekseniz, HG Yasemin Toprağı ürün açıklamasına göre saksıdaki yasemin için hazırlanmış, nemi dengeli tutan ve kök bölgesini havalı bırakan bir karışımdır.
+
+[ürün:hg-yasemin-topragi]
 
 ## Kutu kaç yarasa barındırır, ne zaman dolar?
 

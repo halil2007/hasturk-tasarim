@@ -84,7 +84,7 @@ Domates hastalıklarının genel bir listesi için [domates hastalıkları](/dom
 - **Ölçülü budama:** Koltukları küçükken ve azar azar alın; aynı anda çok sayıda yaprak koparmayın.
 - **Gölgeleme:** Çok sıcak bölgelerde öğle saatlerinde hafif bir gölge filesi stresi azaltır.
 - **Temiz fide ve dayanıklı çeşit:** Virüs sorunlarının yaygın olduğu bölgelerde dayanıklı çeşitleri tercih edin ve sağlıklı fideler kullanın.
-- **Zararlı takibi:** Yaprak altlarını düzenli kontrol edin. İlaçlı mücadele gerekiyorsa ürün ve uygulama için müşteri hizmetlerimize danışın.
+- **Zararlı takibi:** Yaprak altlarını düzenli kontrol edin. İlaçlı mücadele gerekiyorsa ürün ve uygulama için il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın.
 
 [ürün:solucan-gubreli-sebze-topragi,hasturk-sivi-solucan-gubresi]
 
@@ -314,7 +314,7 @@ Dikimden önceki sertleştirme döneminde ise sulama biraz seyrekleştirilir. Bu
 
 Fazla sulama ayrıca fidelerin ince ve uzun büyümesine de katkıda bulunabilir. Bu konuyu [fide neden boylanır](/fide-neden-boylanir) yazımızda anlattık. Evde fide yetiştirmenin tüm adımları için [evde fide yetiştirme](/evde-fide-yetistirme) yazımıza göz atabilirsiniz.
 
-Fide sulama, biraz dikkat ve gözlemle kısa sürede ustalaşabileceğiniz bir iştir. Toprağın rengine, viyolün ağırlığına ve fidelerin görünümüne bakmayı alışkanlık haline getirdiğinizde, sağlıklı ve güçlü fideler yetiştirmek çok daha kolay hale gelir.
+Fide sulama, biraz dikkat ve gözlemle kısa sürede öğrenebileceğiniz bir iştir. Toprağın rengine, viyolün ağırlığına ve fidelerin görünümüne bakmayı alışkanlık haline getirdiğinizde, sağlıklı ve güçlü fideler yetiştirmek çok daha kolay hale gelir.
 @sss
 S: Fideler ne sıklıkla sulanmalı?
 C: Sabit bir sıklık yoktur. Toprağın yüzeyi hafifçe kuruduğunda ve viyol belirgin şekilde hafiflediğinde sulanır. Sıcak ve aydınlık ortamlarda daha sık, serin ortamlarda daha seyrek sulama gerekir.
@@ -349,7 +349,7 @@ ozet: Salon bitkileri için satılan spreylerin hepsi aynı işi yapmaz. Yaprak 
 etiketler: salon bitkileri, yaprak bakımı, yaprak parlatıcı, yapraktan besleme, kışın bitki bakımı
 gorsel: p12-yaprak-sprey
 gorsel_alt: Üzerinde su damlaları bulunan parlak yeşil bitki yaprağının yakın görünümü
-urunler: tarm-evergreen-pro-salon-bitkisi-besini-500-ml, tarm-petal-power-cicekli-bitki-besini-sprey-500-ml, uzman-05-lt-basincli-sprey-puskurtucu-k-4
+urunler: florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, chrysamed-subon-bitki-yaprak-bakim-spreyi-500-ml, uzman-05-lt-basincli-sprey-puskurtucu-k-4
 kisaca: Yaprak bakım spreyi adıyla satılan ürünler üç gruba ayrılır: yapraklara parlaklık veren parlatıcılar, yapraktan besin sağlayan besin spreyleri ve nemi artırmak için kullanılan su spreyleri. Parlatıcılar görünümü iyileştirir ama sık kullanılırsa gözenekleri tıkayabilir. Besin spreyleri hızlı destek verir, kök beslemesinin yerini tutmaz. Önce toz silinir.
 @govde
 Yaprak bakım spreyi, salon bitkisi bakımı için satılan ürünler arasında en çok merak edilenlerden biridir. Raflarda "yaprak parlatıcı", "yaprak besini", "bitki bakım spreyi" gibi farklı isimlerle onlarca ürün bulunur. Bu ürünlerin hepsi aynı işi yapmaz ve her bitki için uygun da değildir. Bu yazıda yaprak bakım spreylerinin türlerini, ne işe yaradıklarını, ne zaman kullanılmaları gerektiğini ve dikkat edilmesi gereken noktaları anlatıyoruz.
@@ -385,7 +385,7 @@ Yapraktan besleme hakkında bilinmesi gerekenler:
 - **Etiketteki talimatlara uyun.** Yoğun uygulama yapraklarda yanmaya yol açabilir.
 - **Doğru bitki için doğru ürün:** Çiçekli bitkiler, yeşil yapraklı bitkiler, orkideler ve sukulentler için farklı formüller bulunur.
 
-[ürün:tarm-petal-power-cicekli-bitki-besini-sprey-500-ml,tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:chrysamed-subon-bitki-yaprak-bakim-spreyi-500-ml]
 
 ### Nem spreyleri
 
@@ -558,7 +558,7 @@ ozet: Bahçelerimizi süsleyen bazı bitkiler, çocuklar ve evcil hayvanlar içi
 etiketler: zehirli bitkiler, çocuklarla bahçe, evcil hayvan güvenliği, bahçe güvenliği, zakkum
 gorsel: p12-zehirli
 gorsel_alt: Uzun sapı üzerinde çan biçimli mor çiçekler açmış yüksük otu bitkisi
-urunler: raco-yabani-ot-sokme-aleti, budama-makasi, raco-bahce-el-kuregi
+urunler: raco-yabani-ot-sokme-aleti, raco-bahce-el-kuregi
 kisaca: Bahçede zehirli bitkiler arasında zakkum, yüksük otu, boru çiçeği, keneotu, porsuk ve mor salkım tohumları en bilinenlerdir; nergis soğanı, şimşir ve ormangülü de risklidir. Zambak türleri kediler için çok tehlikelidir. Bitkileri tanımak, çocuk alanlarında riskli türlerden kaçınmak ve şüphede hemen yardım almak gerekir.
 @govde
 Bahçede zehirli bitkiler, çoğu zaman bahçenin en güzel köşelerinde karşımıza çıkar. Yüksük otunun çan biçimli çiçekleri, zakkumun pembe ve beyaz salkımları ya da mor salkımın sarkan çiçekleri bahçeye büyük bir güzellik katar. Ancak bu bitkilerin bazı kısımları, yanlışlıkla yendiğinde ya da çiğnendiğinde, çocuklar ve evcil hayvanlar için ciddi sağlık sorunlarına yol açabilir. Bu yazının amacı korku yaratmak değil, bilinçli bir bahçe sahibi olmanıza yardım etmektir. Hangi bitkinin riskli olduğunu bilmek, güvenli ve güzel bir bahçeyi bir arada kurmanın ilk adımıdır.
@@ -604,7 +604,7 @@ Bazı bitkiler insanlardan çok evcil hayvanlar için tehlikelidir:
 6. **Soğanları güvenli saklayın.** Dikilmeyi bekleyen çiçek soğanlarını mutfaktan ve hayvanların ulaşamayacağı yerden uzakta tutun.
 7. **Dökülen meyve ve tohumları toplayın.** Porsuk, mor salkım ve keneotu gibi bitkilerin yere düşen tohum ve meyvelerini düzenli olarak toplayın.
 
-[ürün:raco-yabani-ot-sokme-aleti,budama-makasi]
+[ürün:raco-yabani-ot-sokme-aleti]
 
 Bahçede kendiliğinden çıkan ve tanımadığınız bitkileri, özellikle tatula gibi zehirli yabani türleri, kökleriyle birlikte sökmek ve bahçeden uzaklaştırmak güvenliği artırır.
 
@@ -992,7 +992,7 @@ ozet: Ocak, bahçenin en sakin ama hazırlık açısından en verimli aylarında
 etiketler: ocak ayı, bahçe takvimi, kış budaması, fidan dikimi, kış bakımı
 gorsel: p12-ocak-bahce
 gorsel_alt: Kış ortasında yaprakları dökülmüş ağaçlar ve dinlenmeye çekilmiş sakin bir bahçe
-urunler: budama-makasi, raco-tel-tirmik-kucuk, hasturk-kati-solucan-gubresi
+urunler: raco-tel-tirmik-kucuk, hasturk-kati-solucan-gubresi
 kisaca: Ocak ayında bahçe işleri arasında kuru ve donsuz günlerde meyve ağaçlarının kış budaması, çıplak köklü fidan dikimi, gövdeleri kış güneşinden ve dondan korumak, kar yükünü dallardan almak ve kurak geçen kışta genç ağaçları sulamak yer alır. Aletlerin bakımı, tohum listesinin hazırlanması ve sıcak bölgelerde ilk fide ekimleri de bu ayın işleridir.
 @govde
 Ocak ayında bahçe işleri, ilk bakışta azmış gibi görünür. Ağaçlar çıplak, toprak soğuk, günler kısadır. Ancak bu sakin ay, bahçıvan için hem bakım hem de hazırlık açısından son derece değerlidir. Ocakta yapılan doğru işler, ilkbaharda bahçenin güçlü ve sağlıklı uyanmasını sağlar. Bu yazıda ocak ayında bahçede yapılacak işleri, bölgesel farklılıkları da göz önünde bulundurarak anlatıyoruz. Bir önceki ayın işleri için [aralık ayında bahçede yapılacaklar](/aralik-ayinda-bahcede-yapilacaklar) yazımıza göz atabilirsiniz.
@@ -1008,8 +1008,6 @@ Ocak, yaprak döken meyve ağaçlarının kış budaması için en uygun aylarda
 - **Kayısı ve kiraz gibi sert çekirdeklilerde dikkatli olun.** Bu türler kış budamasına karşı daha hassastır ve bazı bölgelerde budamanın kış sonuna ya da hasat sonrasına bırakılması önerilir.
 
 Kış budamasının ayrıntıları için [kış budaması](/kis-budamasi) yazımıza, elma için [elma ağacı budama](/elma-agaci-budama) yazımıza bakabilirsiniz. Asma budaması da ocak ve şubat aylarının işidir; ayrıntılar [asma budama](/asma-budama) yazımızda.
-
-[ürün:budama-makasi]
 
 ## Çıplak köklü fidan dikimi
 
@@ -1044,7 +1042,7 @@ Ocak, yeni sezonun planlamasını tamamlamak için de en uygun aydır. Geçen se
 
 ## İlk fide ekimleri
 
-Sıcak bölgelerde ve ısıtılan seralarda, ocak ayının sonuna doğru ilk fide ekimlerine başlanabilir. Patlıcan ve biber gibi yavaş gelişen sebzeler, dikim tarihinden yaklaşık iki ay önce ekilmelidir. Soğuk bölgelerde ise bu ekimler şubat ve mart aylarına kalır. Fide yetiştirmeye başlamadan önce [evde fide yetiştirme](/evde-fide-yetistirme) yazımızdan yararlanabilirsiniz.
+Sıcak bölgelerde ve ısıtılan seralarda, ocak ayının sonuna doğru ilk fide ekimlerine başlanabilir. Patlıcan ve biber gibi yavaş gelişen sebzeler, dikim tarihinden yaklaşık 8-10 hafta önce ekilmelidir. Soğuk bölgelerde ise bu ekimler şubat ve mart aylarına kalır. Bahçeye, seraya ve evde viyole bu ay ekilebilecek bitkilerin bölgelere göre listesi [ocak ayında ne ekilir](/ocak-ayinda-ne-ekilir) yazısında. Fide yetiştirmeye başlamadan önce [evde fide yetiştirme](/evde-fide-yetistirme) yazımızdan yararlanabilirsiniz.
 
 ## Saksı ve balkon bitkileri
 
@@ -1068,4 +1066,4 @@ S: Kışın bahçe sulanmalı mı?
 C: Kış kurak geçiyorsa genç ağaçlar, yeni dikilmiş fidanlar ve yaprak dökmeyen bitkiler sulanmalıdır. Sulama toprak donmuyorken, günün ılık saatlerinde yapılmalıdır.
 
 S: Ocak ayında hangi tohumlar ekilir?
-C: Sıcak bölgelerde ve ısıtılan seralarda ay sonuna doğru patlıcan ve biber gibi yavaş gelişen sebzelerin fide ekimlerine başlanabilir. Soğuk bölgelerde bu ekimler şubat ve marta kalır.
+C: Sıcak bölgelerde ve ısıtılan seralarda ay sonuna doğru patlıcan ve biber gibi yavaş gelişen sebzelerin fide ekimlerine başlanabilir. Ilık kıyılarda bakla, bezelye ve ıspanak gibi serin mevsim sebzeleri de ekilebilir. Soğuk bölgelerde bu ekimler şubat ve marta kalır.

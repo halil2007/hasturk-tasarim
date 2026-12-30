@@ -9,7 +9,7 @@ seo_baslik: Rekolte Tahmini: Ağaç ve Parsel Bazında Yöntem
 seo_aciklama: Rekolte tahmini nasıl yapılır? Örnek ağaçlarda meyve sayımı, ortalama meyve ağırlığı ve kayıp payıyla parselin ürününü önceden hesaplamanın adımları.
 ozet: Rekolte tahmini, hasattan önce parselden kaç kilo ürün çıkacağını örnek ağaç sayımıyla hesaplamaktır. Ağaç başına ortalama meyve sayısını, ortalama meyve ağırlığını ve ağaç sayısını çarpıp kayıp payını düşersiniz; örnek sayısı arttıkça hata azalır.
 etiketler: rekolte tahmini, verim tahmini, meyve sayımı, parsel, örnekleme, hasat planı
-gorsel: bekliyor
+gorsel: p33-rekolte
 gorsel_alt: Meyve bahçesinde dalındaki meyveleri sayan çiftçi elinde not defteriyle ağacın yanında
 urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Rekolte tahmini için parseli benzer bloklara ayırın, her blokta mümkün olduğunca çok ağacın birkaç dalında meyve sayın, ağaç başına ortalamayı bulun. Ortalama meyve sayısı × ortalama meyve ağırlığı × ağaç sayısı ham tahmini verir; dökülme ve hasat kaybı düşülür.
@@ -103,9 +103,9 @@ seo_baslik: Polen Propolis Nedir? Kovandaki Rolü
 seo_aciklama: Polen propolis nedir? Polen koloninin protein kaynağı, propolis reçineden yapılan koruyucu tabakadır; kovandaki işlevleri ve arıcının dikkat edeceği noktalar.
 ozet: Polen, çiçeklerden toplanan ve koloninin protein ihtiyacını karşılayan tozdur; arılar onu işleyip arı ekmeğine çevirir. Propolis ise bitki reçinesinin mum ve salgıyla karışmış hâlidir; kovan içinde koruyucu bir tabaka oluşturur. İkisi de kovanın sağlığı için vazgeçilmezdir.
 etiketler: polen, propolis, arı ekmeği, kovan, arıcılık, bal arısı
-gorsel: bekliyor
+gorsel: p33-polen
 gorsel_alt: Arının arka bacaklarında sarı polen topakları taşıyarak kovana dönüşü
-urunler: galvaniz-ari-kovani-sehpasi-4-lu-tek-katli-4-kovanlik-253x41x49-5-cm, galvaniz-ari-kovani-sehpasi-2-li-tek-katli-2-kovanlik-128x41x49-5-cm
+urunler: arzuman-lavanta-tohumu-100-adet, arzuman-kekik-zahter-tohumu-5-gr, sus-yoncasi-tohumu-ak-ucgul
 kisaca: Polen propolis nedir sorusunun kısa cevabı: Polen, arıların çiçeklerden topladığı ve koloninin ana protein kaynağı olan tozdur; arılar onu nektar ve salgıyla karıştırıp petek gözlerinde arı ekmeğine dönüştürür. Propolis, bitki reçinesini mum ve salgıyla karıştırarak yaptıkları, kovan içini koruyan yapışkan tabakadır.
 @govde
 Kovan açıldığında göze ilk çarpan şey baldır; oysa kolonide iki sessiz ürün daha çalışır. Polen arılar için et, süt ve yumurta işlevi görür; propolis ise kovanın duvarına çekilmiş bir koruma boyası gibidir. Polen propolis nedir diye soranlar çoğunlukla ikisini aynı şey sanır; halbuki kaynakları, işlevleri ve kovandaki yerleri birbirinden çok farklıdır. Aşağıda ikisini ayrı ayrı, arıcılık uygulamasıyla birlikte anlatıyoruz.
@@ -137,6 +137,8 @@ Arıcılıkta propolis, kovan yüzeylerindeki çatlakları ve delikleri kapatan,
 
 Polen akışı mevsime ve bölgeye göre farklıdır. Akdeniz ve Ege kıyısında çiçeklenme erken başlar; iç bölgelerde ve yaylalarda geç başlar ve daha kısadır. Kovanınızın bulunduğu yerde ilkbaharda hangi bitkilerin ilk çiçek açtığını bir sezon boyunca not edin: Meyve ağaçları, söğüt, badem ve kır çiçekleri ilk polen kaynaklarıdır. Polen akışı kesintiye uğrarsa (soğuk, yağış ya da çiçek eksikliği) koloni yavru yetiştirmeyi yavaşlatır; bu dönemde kovanın içine bakıp arı ekmeği stoğunu görmek önem kazanır. Polen propolis nedir sorusunu bu açıdan düşünürseniz, birincisi koloninin gelişim yakıtı, ikincisi ise kovanın hastalıklara karşı kalkanıdır. İkisi birlikte sağlıklı kovanı oluşturur. Bahçenize ya da yakın alana arıların kolay ulaşacağı çiçekler ve temiz su kaynağı sağlamak, hem kendi kolonilerinizi hem de çevredeki yabani tozlayıcıları destekler.
 
+[ürün:arzuman-lavanta-tohumu-100-adet,arzuman-kekik-zahter-tohumu-5-gr]
+
 ## Arıcı polen ve propolisle ne yapar?
 
 Kovan bakımında birkaç alışkanlık fark yaratır.
@@ -147,9 +149,7 @@ Kovan bakımında birkaç alışkanlık fark yaratır.
 4. Propolisi çerçeve araları ve kapak kenarlarında olduğu gibi bırakın; kovanın kendi koruma tabakasıdır. Çerçeveleri ayırmak için gereken kadarını kazıyın.
 5. Kovan sağlığı konusunda veteriner hekime ve arıcılık danışmanına başvurun.
 
-[ürün:galvaniz-ari-kovani-sehpasi-4-lu-tek-katli-4-kovanlik-253x41x49-5-cm]
-
-Kovanı yerden kaldırmak nemi azaltır; kovan sehpası ürün açıklamasına göre kovanı yerden yaklaşık 50 cm yükseğe kaldırır, kovan tabanını nemden, karıncadan ve kemirgenlerden uzak tutar. Sehpa yalnızca iskelet olarak gelir, kovan ve arıcılık ekipmanı pakete dahil değildir. Kovanın yeri ve konumu için [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazısı rehberdir.
+Kovanı yerden kaldırmak nemi azaltır; yerden 40–50 cm yükseltilmiş bir sehpa kovan tabanını nemden, karıncadan ve kemirgenlerden uzak tutar. Kovanın yeri ve konumu için [arı kovanı yerleşimi](/ari-kovani-yerlesimi) yazısı rehberdir.
 
 ## Ürün olarak polen ve propolis
 
@@ -188,7 +188,7 @@ seo_baslik: Çayır Mera Islahı: Ot Karışımı ve Yöntemler
 seo_aciklama: Çayır mera ıslahı nasıl yapılır? Önce otlatma düzeni, sonra gübreleme, üst tohumlama ve ot karışımı seçimi; buğdaygil ve baklagil dengesi ile adım adım plan.
 ozet: Çayır mera ıslahı, doğal bitki örtüsünü verimli hâle getirme çalışmasıdır. İlk adım otlatmayı düzenlemek, sonra gübreleme, üst tohumlama ve gerekirse yeni ekimdir. Ot karışımında buğdaygil ve baklagil dengesi bölgenin iklim ve toprağına göre seçilir.
 etiketler: çayır mera ıslahı, mera, çayır, ot karışımı, üst tohumlama, otlatma
-gorsel: bekliyor
+gorsel: p33-mera
 gorsel_alt: İlkbaharda yeşeren geniş bir mera yamacında otlayan koyun sürüsü ve çayır çiçekleri
 urunler: sus-yoncasi-tohumu-ak-ucgul, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Çayır mera ıslahı, önce otlatmanın düzenlenmesiyle başlar; ardından gübreleme, boşluklara üst tohumlama ve gerekirse yeni ekim uygulanır. Ot karışımı iklime ve toprağa uygun buğdaygil ve baklagillerden seçilir. Mera kamu mülküdür; ıslah kararları il ya da ilçe tarım müdürlüğüyle yürütülür.

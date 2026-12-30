@@ -9,9 +9,9 @@ seo_baslik: Bahçede Ördek ve Kaz Yetiştirme: Barınak ve Su
 seo_aciklama: Ördek ve kaz yetiştirme bahçede nasıl yapılır? Salyangoz ve ot kontrolüne katkısı, fideyi koruma, su ihtiyacı, barınak, yırtıcılar ve komşuluk kuralları.
 ozet: Ördek ve kaz yetiştirme küçük bahçede salyangozu ve otu dengelemeye yardım eder ama fideyi de yer, çamur yapar. Fideyi koruma, su, barınak, yırtıcı güvenliği, gürültü ve veteriner kuralları adım adım anlatıldı.
 etiketler: ördek, kaz, bahçe hayvanları, salyangoz kontrolü, hobi hayvancılığı, çamur, barınak
-gorsel: bekliyor
+gorsel: p31-ordek-ve-kaz-yetistirme
 gorsel_alt: Sebze yatağının çitinin dışında dolaşan iki ördek ve bir kaz
-urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-bol-verimli-sebze-topragi
+urunler: moduler-yukseltilmis-bahce-yatagi-217-litre, hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Ördek ve kaz yetiştirme bahçede salyangoz, sümüklü böcek ve ot kontrolüne yardım eder; ama genç fideleri, marul ve çileği yerler. Bu yüzden fide döneminde sebze yatağından uzak tutulur, çitle ayrılır. Ördek ve kaz için temiz su, kuru barınak, yırtıcıdan korunma ve veteriner desteği şarttır.
 @govde
 Bahçesinde salyangoz sorunu yaşayan herkes bir noktada ördek düşünür. Yaygın inanış, ördeğin salyangozu yiyen, bitkiyi bırakan kusursuz bir temizlikçi olduğu yönündedir. Gerçek biraz daha karışıktır: Ördek ve kaz salyangoz yer, ama yeni dikilmiş fideleri ve yumuşak yeşillikleri de yer, yatağı eşeler ve çamura çevirir. Ördek ve kaz yetiştirme bahçede ancak iyi bir düzenle işe yarar.
@@ -38,7 +38,9 @@ Pratik kural şu: Fideler ve yeni ekilmiş yatak, bitkiler iyice büyüyüp yapr
 
 ## Çit ve yatak koruması
 
-Çiftlik tecrübesine dayanan kaynaklar, ördek ve kaz için çitin yaklaşık 90–120 cm (3–4 feet) yüksekliğinde olmasını yeterli bulur; ördekler uçmaya meyilli türden değildir ama kazlar zıplayabilir. Çit sağlam ve alta gömülü olmalıdır; aksi hâlde yırtıcılar altından girer. Yükseltilmiş yatakları tel kafesle kapatmak, ördek ve kazın marulu ve çileği yemesini önler. Yatak seçimi ve dikim düzeni için [bahçe yatağı mı toprağa ekim mi](/bahce-yatagi-mi-topraga-ekim-mi) yazısına bakabilirsiniz.
+Çiftlik tecrübesine dayanan kaynaklar, ördek ve kaz için çitin yaklaşık 90–120 cm (3–4 feet) yüksekliğinde olmasını yeterli bulur; ördekler uçmaya meyilli türden değildir ama kazlar zıplayabilir. Çit sağlam ve alta gömülü olmalıdır; aksi hâlde yırtıcılar altından girer. Yükseltilmiş yatakları tel kafesle kapatmak, ördek ve kazın marulu ve çileği yemesini önler. Yatak seçimi ve dikim düzeni için [bahçe yatağı mı toprağa ekim mi](/bahce-yatagi-mi-topraga-ekim-mi) yazısına bakabilirsiniz. Modüler Yükseltilmiş Bahçe Sebze Yatağı No:3 (85x85) gibi küçük ölçülü bir yatak, üstüne tel kafes ya da ağ germeyi kolaylaştırır; ölçü ve toprak hacmini ürün sayfasından kontrol edin.
+
+[ürün:moduler-yukseltilmis-bahce-yatagi-217-litre]
 
 Tavuk için yazdığımız koruma yöntemlerinin çoğu burada da geçerlidir; ayrıntı için [tavuklar bahçeye zarar verir mi](/tavuklar-bahceye-zarar-verir-mi) yazısını okuyun.
 
@@ -47,8 +49,6 @@ Tavuk için yazdığımız koruma yöntemlerinin çoğu burada da geçerlidir; a
 Ördeğin su ihtiyacı tavuktan farklıdır. Su kabı, ördeğin gagasını ve burnunu suya sokup temizleyebileceği derinlikte olmalıdır; bu davranış sağlıklarının parçasıdır. Yüzmek için büyük bir havuz şart değildir; yarım metre çapında sığ bir leğen yeterlidir. Ama su çabuk kirlenir; her gün değiştirmek gerekir. Kirli su suyu ve çamuru bahçeye taşır; su kabını bahçeden uzak bir köşede, drenajı iyi bir yere koyun. Kullanılmış su, bahçedeki ağaç ve çalılar için gübre değeri taşır, ama taze yeşilliklere doğrudan dökülmemelidir.
 
 Bahçe havuzu varsa ördek ve kaz havuzdaki canlılara zarar verir; kurbağa ve yaban hayatı için kurulan havuzda bu hayvanları bulundurmayın. Bu düzen için [bahçe havuzu kurbağa](/bahce-havuzu-kurbaga) yazısına bakabilirsiniz.
-
-[ürün:hg-bol-verimli-sebze-topragi]
 
 ## Barınak ve yırtıcılardan korunma
 
@@ -97,7 +97,7 @@ seo_baslik: Tavuklar İçin Yeşil Yem Bitkileri: Bahçeden Kümese
 seo_aciklama: Tavuklar için yeşil yem olarak hangi bitkiler verilir, hangileri verilmez? Bahçede yetişen yeşillikler, ekim planı, zehirli bitki uyarıları ve yemle denge.
 ozet: Tavuklar için yeşil yem, bahçede yetişen yeşilliklerle sürüyü beslemenin ucuz ve doğal yoludur. Güvenli yeşilleri, kaçınılacak bitki ve yiyecekleri, bahçede nasıl yetiştirileceğini ve yemle dengeyi anlattık.
 etiketler: tavuk yemi, yeşil yem, kümes, karalahana, pazı, bahçe yeşillikleri, zehirli bitkiler
-gorsel: bekliyor
+gorsel: p31-tavuklar-icin-yesil-yem
 gorsel_alt: Kümesin yanında yetişen karalahana ve pazı yatağı ve yeşillik yiyen tavuklar
 urunler: arzuman-yaprak-karalahana-tohumu-10-gr, altinvadi-pazi-tohumu-10-gr, hasturk-kati-solucan-gubresi
 kisaca: Tavuklar için yeşil yem olarak karalahana, pazı, lahana yaprağı, yonca, çim ve genç yabani otlar verilebilir; avokado, yeşil patates ve çiğ kuru fasulye gibi bazı yiyecekler tavuğa zararlıdır. Yeşil yem ana yemin yerine geçmez, onu tamamlar; zehirli bitkileri kümes çevresinden uzak tutun.
@@ -201,7 +201,7 @@ seo_baslik: Salçalık Domates Yetiştirme: Çeşit, Dikim, Hasat
 seo_aciklama: Salçalık domates yetiştirme nasıl yapılır? Roma tipi bodur çeşitler, dikim zamanı, aralık, destek, sulama ve toplu hasatla salça ve sos domatesi rehberi.
 ozet: Salçalık domates yetiştirme, etli ve az sulu domatesi toplu hasat ve işleme amacıyla yetiştirmektir. Çeşit seçimini, bodur ve sırık farkını, dikim ve bakımı, sulama dengesini ve hasatı anlattık.
 etiketler: salçalık domates, roma domates, sos domatesi, domates çeşidi, bodur domates, toplu hasat, salça yapımı
-gorsel: bekliyor
+gorsel: p31-salcalik-domates-yetistirme
 gorsel_alt: Bahçede olgunlaşmış, uzunca etli kırmızı salçalık domateslerle dolu bitkiler
 urunler: arzuman-msc-50-yer-domatesi-tohumu-5-gr, arzuman-yaglik-kapya-biber-tohumu-10-gr-salcalik, hg-bol-verimli-sebze-topragi
 kisaca: Salçalık domates yetiştirmek için etli, az tohumlu, az sulu Roma tipi çeşitler seçilir. Bodur (belirli büyüyen) çeşitler meyvelerini kısa sürede topluca olgunlaştırdığı için salça ve sos için uygundur; koltuk alınmaz, destek verilir. Son dondan sonra dikilir, düzenli sulanır, tam kırmızıyken toplanır.

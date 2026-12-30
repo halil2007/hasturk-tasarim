@@ -117,7 +117,7 @@ ozet: Doğru çim tohumu, alanın güneş durumuna, kullanım yoğunluğuna ve s
 etiketler: çim tohumu, çim karışımı, çim türleri, bahçe düzenleme
 gorsel: p1-cim-cesit
 gorsel_alt: Biçilmiş şeritli çim alan ve çevresindeki bahçe tarhları
-urunler: dsv-lippa-lisuna-6-mix-cim-tohumu, dsv-lippa-tamu-5-mix-cim-tohumu
+urunler: dsv-lippa-special-4s-cim-tohumu, dsv-lippa-tamu-5-mix-cim-tohumu
 kisaca: Başlıca çim tohumu çeşitleri İngiliz çimi (hızlı çimlenir, çiğnenmeye dayanıklı), kamışsı yumak (derin köklü, kuraklığa dayanıklı), kırmızı yumak (gölgeye ve az bakıma toleranslı) ve çayır salkım otudur (boşlukları kendiliğinden kapatır). Bahçeler için bu türlerin karışımları kullanılır; seçim güneş süresi, kullanım yoğunluğu ve sulama imkânına göre yapılır.
 @govde
 Çim tohumu çeşitleri, bahçe sahiplerinin en çok kafasını karıştıran konulardan biridir. Ambalajların üzerinde Latince isimler, yüzde oranları ve "mix" ifadeleri görürsünüz. Oysa seçim aslında üç basit soruya dayanır: Alan ne kadar güneş alıyor, ne kadar kullanılıyor ve ne kadar sulanabiliyor? Bu yazıda en yaygın çim türlerini, birbirlerinden farklarını ve alanınıza göre karışım seçimini anlatıyoruz.
@@ -171,7 +171,7 @@ Tek bir çim türü her koşulda başarılı olamaz. Biri hızlı çimlenir ama 
 
 **Dekoratif ön bahçe:** İnce yapraklı yumak türleri ve salkım otu; az çiğnenen ama göze hitap eden alanlar için.
 
-[ürün:dsv-lippa-lisuna-6-mix-cim-tohumu]
+[ürün:dsv-lippa-special-4s-cim-tohumu]
 
 Kullanım yoğunluğu yüksek alanlarda farklı bir karışım daha uygun olabilir:
 
@@ -227,10 +227,10 @@ ozet: Kışlık marul serin havayı sever ama nemli havada hastalıklara açıkt
 etiketler: marul, sebze hastalıkları, mildiyö, kışlık sebze, yeşillik
 gorsel: p1-marul-hastalik
 gorsel_alt: Çürüklük belirtisi görülen göbekli marul başları
-urunler: dev-kivircik-marul-fidesi-12-adet, yedikule-marul-fidesi-12-adet, florist-mantar-onleyici-bitki-spreyi-250-ml, hg-bol-verimli-sebze-topragi
+urunler: dev-kivircik-marul-fidesi-12-adet, florist-mantar-onleyici-bitki-spreyi-250-ml, hg-bol-verimli-sebze-topragi
 kisaca: En yaygın marul hastalıkları mildiyö, kurşuni küf, beyaz çürüklük (Sclerotinia), dip çürüklüğü (Rhizoctonia) ve virüslerdir. Yaprak kenarlarındaki kahverengileşme (uç yanığı) ise düzensiz sulamadan kaynaklanır. Geniş aralık, sabah sulaması, iyi drenaj ve hastalıklı bitkilerin hemen uzaklaştırılması en etkili önlemlerdir.
 @govde
-Marul hastalıkları, özellikle sonbahar ve kış yetiştiriciliğinde sık karşılaşılan bir sorundur. Marul serin havada en lezzetli hâline ulaşır, ama aynı serin hava nem ve çiyle birleştiğinde mantarlar için ideal bir ortam oluşturur. Yapraklarda sarı köşeli lekeler, dipte gri bir küf ya da birkaç gün içinde çöken bir bitki görebilirsiniz. Bu yazıda marulda en sık görülen hastalıkları belirtileriyle tanıtıyor, önleme yollarını anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerektiğinde etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır. Kışlık marulun genel yetiştiriciliği için [kışlık marul yetiştirme](/kislik-marul-yetistirme) yazımıza bakabilirsiniz.
+Marul hastalıkları, özellikle sonbahar ve kış yetiştiriciliğinde sık karşılaşılan bir sorundur. Marul serin havada en lezzetli hâline ulaşır, ama aynı serin hava nem ve çiyle birleştiğinde mantarlar için ideal bir ortam oluşturur. Yapraklarda sarı köşeli lekeler, dipte gri bir küf ya da birkaç gün içinde çöken bir bitki görebilirsiniz. Bu yazıda marulda en sık görülen hastalıkları belirtileriyle tanıtıyor, önleme yollarını anlatıyoruz. İlaç adı ve dozu vermiyoruz; ruhsatlı bir ürün gerekiyorsa uygulama kararını bir ziraat mühendisiyle ya da il/ilçe tarım müdürlüğüyle birlikte verin ve etiket talimatına uyun. Kışlık marulun genel yetiştiriciliği için [kışlık marul yetiştirme](/kislik-marul-yetistirme) yazımıza bakabilirsiniz.
 
 ## Mildiyö (Bremia lactucae)
 
@@ -335,7 +335,7 @@ ozet: İç Anadolu'nun karasal iklimi, sert ve kuru kışlarıyla bahçeciliği 
 etiketler: iç anadolu, kış ekimi, karasal iklim, bahçe takvimi, don koruma
 gorsel: p1-don-bahce
 gorsel_alt: Kırağı tutmuş sonbahar yaprakları
-urunler: kati-solucan-gubresi-20-kg, raco-cicek-ve-bitki-sogani-ekme-aleti
+urunler: kati-solucan-gubresi-20-kg, raco-bahce-el-kuregi
 kisaca: İç Anadolu kış ekimi ekim ayı içinde tamamlanmalıdır: Sarımsak, kışlık soğan, buğday, arpa ve lale gibi soğanlılar ekim başı ile kasım başı arasında, toprak donmadan dikilir. Ispanak ve marul gibi yapraklı sebzeler ise tünel ya da soğuk çerçeve altında kışı geçirir. Ağaç dipleri malçlanır, genç fidanlar don ve kuru rüzgâra karşı korunur.
 @govde
 İç Anadolu kış ekimi, karasal iklimin sert koşullarını bilerek planlanması gereken bir iştir. Ankara, Konya, Kayseri, Sivas ve Eskişehir gibi şehirlerde kışlar soğuk, uzun ve çoğu zaman kurak geçer. Gece sıcaklıkları -10 °C'nin altına inebilir, kar örtüsü her yıl düzenli olmayabilir, kuru ve soğuk rüzgârlar bitkileri kurutabilir. Bu koşullarda kıyı bölgelerinde rahatça yetişen birçok sebze açıkta kışı geçiremez. Ama doğru türleri doğru zamanda ekmek ve bahçeyi soğuğa hazırlamak, İç Anadolu'da da kış bahçeciliğini mümkün kılar.
@@ -372,7 +372,7 @@ Sarımsak, İç Anadolu'nun soğuğuna en iyi uyum sağlayan kış sebzesidir. E
 
 Lale, sümbül, çiğdem ve nergis soğanları İç Anadolu'da ekim ayında dikilmelidir. Kasım ortasından sonra toprak donmaya başlayabilir ve soğanlar kök salamadan kışa girer. Soğanları kumlu topraklarda biraz daha derin dikmek dondan korunmalarını sağlar. Dikim derinlikleri için [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımızdaki tabloyu kullanabilirsiniz.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:raco-bahce-el-kuregi]
 
 ## Yapraklı sebzeler için koruma
 
@@ -452,7 +452,7 @@ ozet: Nergis, kışın sonunda ilk açan, bakımı en kolay soğanlı çiçekler
 etiketler: nergis, soğanlı çiçekler, kış çiçekleri, narcissus, sonbahar dikimi
 gorsel: p1-nergis
 gorsel_alt: Mavi gökyüzü önünde açmış sarı nergis çiçekleri
-urunler: hg-cicek-topragi, raco-cicek-ve-bitki-sogani-ekme-aleti
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, raco-bahce-el-kuregi
 kisaca: Nergis yetiştirme için soğanlar ekim ve kasım aylarında, sivri uçları yukarı bakacak şekilde 12–15 cm derinliğe ve 10–15 cm aralıkla dikilir. Güneşli ya da yarı gölge, süzek bir yer seçilir. Çiçeklenmeden sonra yapraklar sararana kadar kesilmez. Kokulu nergis (Narcissus tazetta) suda ve saksıda zorlanarak kışın evde de açtırılabilir.
 @govde
 Nergis yetiştirme, bahçeciliğe yeni başlayanlar için bile en ödüllendirici işlerden biridir. Nergis soğanları sonbaharda toprağa girer, kışı sessizce geçirir ve şubattan nisana kadar sarı, beyaz ya da turuncu taçlı çiçeklerle bahçeyi aydınlatır. Lale gibi her yıl sökülmesine gerek yoktur; doğru yere dikilen nergis yıllar içinde çoğalarak kümeler oluşturur. Üstelik soğanlarının acı tadı nedeniyle fareler ve diğer kemirgenler nergise genellikle dokunmaz. Bu yazıda nergisin bahçede, saksıda ve suda nasıl yetiştirileceğini anlatıyoruz.
@@ -492,7 +492,7 @@ Nergis köklerini sonbaharda geliştirir; bu yüzden soğanları çok geç dikme
 4. **Aralık:** 10–15 cm. Doğal bir görünüm için 7–15'lik gruplar hâlinde dikin.
 5. **Örtme:** Toprakla örtüp hafifçe bastırın, kuru toprakta bir kez sulayın.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:raco-bahce-el-kuregi]
 
 Diğer soğanlı çiçeklerle birlikte dikim derinliklerini [soğanlı çiçek dikimi](/soganli-cicek-dikimi) yazımızdaki tabloda bulabilirsiniz.
 
@@ -506,7 +506,7 @@ Nergis saksıda da çok iyi sonuç verir. Saksı en az 20–25 cm derinliğinde 
 - Saksıyı kış boyunca balkonda tutun; nergisin çiçek açması için soğuk döneme ihtiyacı vardır.
 - Çok sert soğuklarda saksının donmaması için duvar dibine yaklaştırın.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 ## Suda nergis (zorlama)
 

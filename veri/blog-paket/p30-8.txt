@@ -109,7 +109,7 @@ seo_baslik: Yonca Tarlası Bakımı: Bahar Kontrolü ve İlk Biçim
 seo_aciklama: Yonca tarlası bakımı baharda nasıl yapılır? Kışlama zararı kontrolü, bitki sayımı, ot, gübreleme ve ilk biçimin tomurcuk ve çiçek evresine göre zamanı.
 ozet: Yonca tarlasında ilkbaharda ilk iş, kışı nasıl geçirdiğini kontrol etmektir. Yonca tarlası bakımı için bitki ve tomurcuk sayımı, kışlama zararına göre ilk biçim zamanı, ot ve zararlı kontrolü, gübreleme ve sulamayı üniversite uzatma yayınlarına dayanarak anlattık.
 etiketler: yonca, yonca bakımı, ilk biçim, kışlama zararı, yem bitkisi, çok yıllık yem bitkisi
-gorsel: bekliyor
+gorsel: p30-yonca-tarlasi-bakimi
 gorsel_alt: Erken ilkbaharda yeşermeye başlayan yonca tarlasında dipten çıkan genç sürgünler ve çiy damlaları
 urunler: kati-solucan-gubresi-20-kg, 1-ton-solucan-gubresi-fiyati
 kisaca: Yonca tarlası bakımı, bahar uyanırken bitki sayımı ve tomurcuk kontrolüyle başlar; kışlama zararı yoksa ilk biçim geç tomurcuk ile ilk çiçek evresi arasında yapılır. Zarar görmüş tarlada ilk biçim yüzde 20 çiçek evresine ya da daha geç bırakılır, kesim yüksekliği artırılır. Yeni sürgünlere zarar verilmez; ot, zararlı ve kök sağlığı izlenir.
@@ -194,7 +194,7 @@ seo_baslik: Ayaş Domatesi: Ata Tohumu, Tescil ve Yetiştirme
 seo_aciklama: Ayaş domatesi nedir? Ankara Ayaş'ın coğrafi işaretli ata tohumu domatesi, tescili, tohum saklama, fide, dikim ve bahçede yetiştirme önerileri.
 ozet: Ayaş domatesi, Ankara'nın Ayaş ilçesinde nesiller boyu ata tohumuyla yetiştirilen, coğrafi işaretli bir yerel çeşittir. Çeşidin tescilini, görünümünü, ata tohumu olmasının anlamını, tohumunu saklamayı, fide hazırlığını, dikimi, sulamayı ve bahçede bu çeşitle karşılaşabilecekleriniz sorunları anlattık.
 etiketler: Ayaş domatesi, ata tohumu, yerel domates, coğrafi işaret, Ankara, domates fidesi
-gorsel: bekliyor
+gorsel: p30-ayas-domatesi
 gorsel_alt: Ankara Ayaş'ta bahçede olgunlaşmış oluklu, kırmızı iri domatesler asma üstünde
 urunler: ayas-beyaz-bodur-domates-ata-tohumu-50-adet, hg-premium-fide-topragi, hg-bol-verimli-sebze-topragi
 kisaca: Ayaş domatesi, Ankara'nın Ayaş ilçesine özgü, ata tohumuyla yetiştirilen yerel bir domates çeşididir; 5 Ekim 2022'de menşe adı olarak coğrafi işaret tescili almış, sonradan AB koruması da kazanmıştır. Dış görünüşünde belirgin oluklar vardır. Tohumu saklanıp ekilebilir; yetiştirme fide, güneş, destek ve düzenli sulama ister.
@@ -280,7 +280,7 @@ seo_baslik: Marmande Domates: Dilimli İri Fransız Çeşidi
 seo_aciklama: Marmande domates çeşidi nedir? Fransız kökenli iri, oluklu ve etli domatesin özellikleri, büyüme tipi, destek, budama ve tohum saklama.
 ozet: Marmande, güneybatı Fransa'dan gelen, iri, oluklu ve etli bir ata domatesidir. Marmande domates çeşidinin özelliklerini, büyüme alışkanlığı konusundaki farkları, destek ve budama ihtiyacını, tohum saklamayı ve satılan tohumlarda dikkat edilecekleri anlattık.
 etiketler: Marmande, Marmande domates, iri domates, dilimlik domates, ata tohumu, domates çeşidi
-gorsel: bekliyor
+gorsel: p30-marmande-domates
 gorsel_alt: Dalda olgunlaşmış, dilimlere ayrılmış gibi görünen iri, oluklu kırmızı Marmande domatesleri
 urunler: arzuman-marmande-domates-tohumu, hg-fide-topragi, hg-bol-verimli-sebze-topragi
 kisaca: Marmande domates çeşidi, güneybatı Fransa kökenli, iri, hafif oluklu, etli ve az tohumlu bir ata domatesidir. Büyüme alışkanlığı kaynaklara göre yarı belirsiz ya da belirsiz olarak tarif edilir; bu yüzden destek ve koltuk almaya ihtiyaç duyar. Dilimlik ve salatalık kullanımı için uygundur. Tohumu serbest tozlaşır, saklanabilir.
@@ -359,7 +359,7 @@ seo_baslik: Yerli Kabak Çeşitleri: Tür Farkı ve Tohum Saklama
 seo_aciklama: Yerli kabak çeşitleri hangi türlere ait? Bal, helvacı, sakız ve siyah kabak, tür farkı, çapraz tozlaşma riski ve tohumu karışmadan saklama.
 ozet: Türkiye'de yetişen yerli kabakların çoğu üç beş türe dağılır ve çeşit adı çoğu zaman yöreye göre değişir. Yerli kabak çeşitlerini türlerine göre tanımanın yolunu, hangilerinin birbirini tozlayabileceğini, elle tozlaştırmayı ve tohumu temiz saklamayı, kabuk ve sap ipuçlarını anlattık.
 etiketler: yerli kabak, bal kabağı, helvacı kabağı, sakız kabağı, kabak tohumu saklama, çapraz tozlaşma
-gorsel: bekliyor
+gorsel: p30-yerli-kabak-cesitleri
 gorsel_alt: Sıra sıra dizilmiş farklı biçim ve renkte yerli kabaklar: yeşil, sarı, bej ve koyu renkli
 urunler: arzuman-bal-kabagi-tohumu-10-gr, arzuman-siyah-kabak-tohumu, arzuman-beyaz-sakiz-kabak-tohumu-10-gr
 kisaca: Yerli kabak çeşitleri birkaç türe ayrılır: yaygın sakız kabağı çoğunlukla Cucurbita pepo, bal kabağı çoğunlukla Cucurbita moschata, helvacı tipi iri kabaklar ise çoğunlukla Cucurbita maxima'dır. Aynı türün çeşitleri kolayca çapraz tozlaşır; tohum saklamak için bahçede tek çeşit yetiştirin, elle tozlaştırın ya da yalıtın.

@@ -9,7 +9,7 @@ seo_baslik: Kapta Meyve Çalıları: Balkonda Meyve Alınır mı?
 seo_aciklama: Kapta meyve çalıları balkonda meyve verir; frenk üzümü ve yaban mersini için kap boyutu, toprak, sulama ve ilk hasat süresi beklentisini tabloda öğrenin.
 ozet: Balkona frenk üzümü ya da yaban mersini dikmek isteyenler önce meyve alıp alamayacaklarını sorar. Kapta meyve çalıları için gereken kap boyutunu, asidik ve nötr toprak ayrımını, sulama düzenini ve ilk hasadı beklerken gerçekçi bir beklentiyi anlattık.
 etiketler: kapta meyve çalıları, frenk üzümü, yaban mersini, balkonda meyve, saksıda meyve, küçük meyveler
-gorsel: bekliyor
+gorsel: kapta-meyve-calilari-balkonda
 gorsel_alt: Balkonda geniş saksılarda yetişen meyve dolu yaban mersini ve kırmızı frenk üzümü çalıları
 urunler: yaban-mersini-ve-ortanca-topragi, hg-fidan-topragi
 kisaca: Kapta meyve çalıları balkonda meyve verir ama hasat bahçedekinden küçüktür. Yaban mersini için derin ve geniş kap (yaklaşık 60 cm) ile asidik toprak, frenk üzümü için en az 45 cm genişliğinde kap ve düzenli sulama gerekir. İlk dolgun hasat için bir iki yıl sabretmek gerekir.
@@ -109,7 +109,7 @@ seo_baslik: Sümbülteber Yetiştirme: Yumru Dikimi ve Gece Kokusu
 seo_aciklama: Sümbülteber yetiştirme soğuğa hassas yumrularla yapılır: don geçince dikilir, kışın sökülüp saklanır. Gece yoğunlaşan koku ve çiçek zamanını öğrenin.
 ozet: Sümbülteber yumrusunu dikmeden önce bilinmesi gerekenler çoktur: don duyarlılığı, kışın saklama ve çiçeğin neden akşam daha çok koktuğu. Yumrunun her yıl çiçek açıp açmadığını, dikim zamanını, bakımı ve kış saklamasını anlattık.
 etiketler: sümbülteber yetiştirme, sümbülteber, tuberoz, yumrulu çiçek, kokulu çiçek, yaz çiçeği
-gorsel: bekliyor
+gorsel: sumbulteber-yetistirme-yumru
 gorsel_alt: Uzun saplı beyaz mumsu sümbülteber çiçekleri akşam ışığında bahçede açıyor
 urunler: hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Sümbülteber yetiştirme soğuğa hassas yumrularla yapılır: don tehlikesi geçince 5-8 cm derine dikilir, yaz sonunda çiçek verir ve soğuk bölgelerde sonbaharda sökülüp kuru ve serin saklanır. Kokunun akşam yoğunlaşması gece açılan çiçeklerin gözenek yapısıyla ilişkilidir. Aynı yumru her yıl aynı güçte çiçek vermeyebilir.
@@ -418,7 +418,7 @@ seo_baslik: Salatalık Yaprak Sararması: Nedenini Ayırt Edin
 seo_aciklama: Salatalık yaprak sararması alttan başlıyorsa genelde azot ya da yaşlanma, her yerdeyse su, kök ve hastalık sorunudur. Sararmanın yerine göre nedeni bulun.
 ozet: Salatalığın yaprakları sararıyor ama sorunun yaşlanma mı, susuzluk mu, azot eksikliği mi, hastalık mı olduğunu bilemiyorsunuz. Salatalık yaprak sararmasını sararmanın yerine ve biçimine göre ayırdık ve her neden için ne yapacağınızı tabloyla anlattık.
 etiketler: salatalık yaprak sararması, salatalık sararma, azot eksikliği, aşırı sulama, mildiyö, salatalık bakımı
-gorsel: bekliyor
+gorsel: salatalik-yaprak-sararmasi
 gorsel_alt: Alt yaprakları sararmış ve üst yaprakları yeşil kalmış bahçedeki salatalık bitkisi
 urunler: hg-bol-verimli-sebze-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Salatalık yaprak sararması alttan başlıyorsa en sık neden normal yaşlanma ya da azot eksikliği, bitkinin her yerinde ve hızlıysa su stresi (susuzluk ya da aşırı sulama), damar arası sararma ise magnezyum ya da demir eksikliğidir. Yapraktaki lekeler ve altındaki tüylenme hastalığa işaret eder.
@@ -528,9 +528,9 @@ seo_baslik: Havuç Tohumu Çimlenme: Neden Çıkmıyor?
 seo_aciklama: Havuç tohumu çimlenme süresi 14-21 gündür; soğuk toprak, kuruyan yüzey ve kabuk bağlama çıkışı geciktirir. Çıkmayan havuç için nedenleri ve çözümleri okuyun.
 ozet: Havuç tohumlarını ektiniz, iki hafta geçti ve yüzeyde tek bir fide yok. Havuç tohumu çimlenmenin neden bu kadar uzun sürdüğünü, toprak sıcaklığı, nem ve kabuk bağlama sorununu, çıkışı hızlandıran yöntemleri ve ne zaman yeniden ekmeniz gerektiğini anlattık.
 etiketler: havuç tohumu çimlenme, havuç ekimi, havuç çıkmıyor, toprak kabuğu, tohum çimlenme süresi, kök sebze
-gorsel: bekliyor
+gorsel: havuc-tohumu-cimlenme-iki
 gorsel_alt: Toprak yüzeyinde sıra halinde yeni çıkmış ince havuç fideleri ve nemli bir kapak
-urunler: arzuman-nantes-havuc-tohumu-10-gr, altinvadi-renkli-havuc-tohumu-5-gr
+urunler: arzuman-nantes-havuc-tohumu-10-gr, altinvadi-renkli-havuc-tohumu-5-gr, hg-vermikulit-superfine-50-lt
 kisaca: Havuç tohumunun çıkması normalde 14-21 gün sürer; soğuk toprakta daha da uzar. İki hafta geçmesi sorun değildir ama yüzeyin üç hafta boyunca sürekli nemli kalması ve toprakta sert kabuk bağlamaması şarttır. Kuru yüzey, derin ekim, kabuk ve çok soğuk ya da sıcak toprak çıkışı engeller.
 @govde
 Havuç tohumu çimlenme süresi normalde iki üç haftadır; ekimin üzerinden iki hafta geçip hiç fide görmemek çoğu zaman sorun değildir. Asıl şartlar, yüzeyin üç hafta boyunca sürekli nemli kalması, toprağın çok soğuk ya da sıcak olmaması ve tohumun sert bir kabuğun altında sıkışmamasıdır. Bu yazıda havucun neden geç çıktığını, çıkışı hızlandıran yöntemleri ve ne zaman yeniden ekmeniz gerektiğini bulacaksınız.

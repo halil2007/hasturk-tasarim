@@ -9,7 +9,7 @@ seo_baslik: Fide Dikim Zamanı: Toprak Sıcaklığı Nasıl Ölçülür?
 seo_aciklama: Fide dikim zamanı takvimle değil toprak sıcaklığıyla belirlenir. Domates, biber ve kabakgil için eşik sıcaklıklar, ölçüm yöntemi ve soğuk gece önlemi.
 ozet: Fideyi erken dikmek, geç dikmekten çok daha pahalıya patlar. Fide dikim zamanını toprak sıcaklığına göre nasıl belirleyeceğinizi, domates, biber, patlıcan ve kabakgiller için eşik değerleri, soğuk geceyi atlatma yollarını ve dikimden sonra ilk haftayı anlattık.
 etiketler: fide dikim zamanı, toprak sıcaklığı, fide dikimi, domates fidesi, biber fidesi, son don
-gorsel: bekliyor
+gorsel: p30-fide-dikim-zamani
 gorsel_alt: Toprağa batırılmış küçük bahçe termometresi ve yanında sıra bekleyen genç domates fideleri
 urunler: hg-fide-topragi, raco-fide-dikme-aleti, hg-bol-verimli-sebze-topragi
 kisaca: Fide dikim zamanı, son don bittikten sonra toprak sıcaklığı sebzenin eşiğine ulaşınca gelir: domates ve salatalık için yaklaşık 16 °C, biber, karpuz ve kabak için yaklaşık 21 °C. Eşiğin altında dikilen fide durur, biberde bütün sezonu geride kalabilir. Sabah 8–10 cm derinlikte ölçüm yapın, gece 10 °C'nin altına düşecekse fideyi örtün.
@@ -29,7 +29,7 @@ Georgia Üniversitesi'nin yayımladığı sebze dikim sıcaklıkları, fide diki
 | Sebze | En düşük toprak sıcaklığı | Not |
 |---|---|---|
 | Domates, salatalık, taze fasulye | yaklaşık 16 °C (60 °F) | Soğuğa görece dayanıklı grup |
-| Tatlı mısır, kırmızı mercimek, hardal | yaklaşık 18 °C (65 °F) | Doğrudan ekim için de eşik |
+| Tatlı mısır, börülce | yaklaşık 18 °C (65 °F) | Doğrudan ekim için de eşik |
 | Biber, karpuz, kabak | yaklaşık 21 °C (70 °F) | Erken dikim bodurlaştırabilir |
 | Bamya, kavun, tatlı patates | yaklaşık 24 °C (75 °F) | En sıcak seven grup |
 
@@ -92,7 +92,7 @@ seo_baslik: Balkon Çiçek Kombinasyonu: Dik, Dolgu, Sarkan Üçlüsü
 seo_aciklama: Balkon çiçek kombinasyonu nasıl kurulur? Dik, dolgu ve sarkan bitki seçimi, güneşli ve gölge balkon için örnek karışımlar, saksı boyu ve sulama.
 ozet: Kalabalık bir saksı bilinçli seçimle şık, rastgele seçimle karışık görünür. Dik, dolgu ve sarkan çiçeklerden oluşan balkon çiçek kombinasyonunun mantığını, güneşli ve gölgeli balkon için örnek karışımları, saksı boyunu ve ortak sulama kuralını anlattık.
 etiketler: balkon çiçek kombinasyonu, saksıda çiçek düzeni, sarkan çiçek, sardunya, petunya, balkon çiçekleri
-gorsel: bekliyor
+gorsel: p30-balkon-cicek-kombinasyonu
 gorsel_alt: Balkon korkuluğunda uzun kırmızı sardunyalar, orta kısımda kadife çiçekleri ve kenardan sarkan pembe petunyalar
 urunler: hg-cicek-topragi, bahce-yatagi-ciceklik-no-1v2-85x35x30-cm, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Balkon çiçek kombinasyonu kurmak için saksıya üç katman bitki konur: ortada ya da arkada boyu uzayan dik bitki, ortasında dolgu, kenarda sarkan. Bitkilerin güneş ve su ihtiyacı aynı olmalıdır; güneş seven ve gölge seven bitkiyi aynı saksıya koymayın. Geniş ve derin saksıda üç beş bitki yeter.
@@ -172,7 +172,7 @@ seo_baslik: Safran Soğanı: Nasıl Seçilir, Nasıl Saklanır?
 seo_aciklama: Safran soğanı alırken nelere bakılır, güvenilir kaynak nasıl bulunur, boyut neden önemli, yaz uykusunda nasıl saklanır, Colchicum ile karışmasın.
 ozet: Safran soğanı aslında soğan değil yumrudur ve doğru boyutta, doğru kaynaktan alınmazsa ilk sonbaharda çiçek vermez. Güvenilir kaynak bulmanın yollarını, soğan boyutunu, yaz uykusunda saklamayı, benzeyen zehirli türle karışıklığı ve soğan bölmeyi anlattık.
 etiketler: safran soğanı, Crocus sativus, safran yumrusu, soğan saklama, safran dikimi, sonbahar çiğdemi
-gorsel: bekliyor
+gorsel: p30-safran-sogani
 gorsel_alt: Kuru kahverengi kabuklu safran yumruları kasada yan yana, yanında küçük bir terazi
 urunler: hg-cicek-topragi, hg-vermikulit
 kisaca: Safran soğanı (Crocus sativus yumrusu) çiçek vermek için yeterince büyük olmalıdır; 2 cm'den küçük yumrular ilk yıl çiçek açmayabilir. Güvenilir üreticiden, bitki adı ve sağlık durumu bilinen yumru alın; benzer görünen zehirli Colchicum ile karıştırmayın. Yaz uykusunda kuru, havadar ve serin saklayın; nemde çürür.
@@ -183,7 +183,7 @@ Safran bitkisinin "soğanı" aslında bir yumrudur (cormdur); ama bahçıvanlar 
 
 Safran (Crocus sativus), mor çiğdem akrabasıdır. Kahverengi, lifli kabuklu bir yumru oluşturur. Bu yumru her yıl yeni yavru yumrular verir; ana yumru büyüdükçe daha çok çiçek açar. Vermont Üniversitesi'nin safran araştırma sayfaları, yumru boyutunun çiçek sayısı üzerinde çok etkili olduğunu gösterir. Ayrıntılar [Vermont Üniversitesi safran dikim bilgi notunda](https://www.uvm.edu/~saffron/pages/factsheets/SaffronplantingSept2021.pdf) yer alır.
 
-Bu nedenle yumru boyutu pazarlıkta kritik ölçüttür. Ticari bahçecilik kaynaklarında çapı 2 cm'den küçük yumruların ilk sezon çiçek vermeyebileceği, 1–2 yıl içinde çiçek boyutuna ulaşacağı belirtilir. Başka bir rehber, yeniden dikim için en büyük ve en sağlıklı yumruların seçilmesini, yaklaşık 25 gram ve üzeri ağırlıktakilerin tercih edilmesini önerir. Bu sayılar ticari rehberlerdendir; bölgesel üretici bilgisi ve yerel deneyim de gerekir. Büyük yumru daha çok çiçek verir, ama çiçek başına tepecik sayısı değişmez.
+Bu nedenle yumru boyutu pazarlıkta kritik ölçüttür. Ticari bahçecilik kaynaklarında çapı 2 cm'den küçük yumruların ilk sezon çiçek vermeyebileceği, 1–2 yıl içinde çiçek boyutuna ulaşacağı belirtilir. Yeniden dikim için de en büyük ve en sağlıklı yumruları seçmek, ertesi yılın çiçek sayısını artırır. Bu sayılar ticari rehberlerdendir; bölgesel üretici bilgisi ve yerel deneyim de gerekir. Büyük yumru daha çok çiçek verir, ama çiçek başına tepecik sayısı değişmez.
 
 ## Safran soğanı nereden bulunur?
 
@@ -231,7 +231,7 @@ S: Safran soğanı nereden alınır?
 C: Güvenilir üreticiden, tür adı (Crocus sativus), boyutu ve sağlık durumu bilinen yumru alın. Safranbolu çevresindeki üreticiler, tarım müdürlüğünün yönlendirdiği örgütler ve sertifikalı fidancılar seçenektir; yazılı fatura isteyin.
 
 S: Safran soğanı ne kadar büyük olmalı?
-C: Çapı 2 cm'den küçük yumrular ilk sezon çiçek vermeyebilir; ticari rehberler yeniden dikim için yaklaşık 25 gram ve üzerindeki yumruları önerir. Büyük yumru daha çok çiçek verir.
+C: Çapı 2 cm'den küçük yumrular ilk sezon çiçek vermeyebilir; yeniden dikim için en büyük ve sağlıklı yumruları seçin. Büyük yumru daha çok çiçek verir.
 
 S: Safran soğanı yaz boyunca nasıl saklanır?
 C: Yapraklar tamamen kuruyunca kazılıp temizlenir, gölgede kurutulur ve havadar, serin, kuru bir yerde ağzı açık kasada ya da kâğıt torbada saklanır. Plastik torba nemi hapseder ve küf yapar.
@@ -250,7 +250,7 @@ seo_baslik: Isırgan Yetiştirme: Bahçede Kontrollü Dikim Rehberi
 seo_aciklama: Isırgan yetiştirme bahçede mümkün mü? Köksapla yayılmayı kontrol etme, toprak ve nem isteği, ilkbahar hasadı, eldiven ve güvenlik, tohum önleme ve kullanım.
 ozet: Isırgan kendiliğinden yayılan, bu yüzden bahçede kontrolü zor bir bitkidir. Isırgan yetiştirmenin kuralını, kapta ya da bariyerle sınırlamayı, toprak ve nem isteğini, ilkbahar hasadını, eldivenle güvenliğini ve tohumu önlemeyi anlattık.
 etiketler: ısırgan, ısırgan otu, Urtica dioica, yabani yeşillik, bahçede ısırgan, köksap
-gorsel: bekliyor
+gorsel: p30-isirgan-yetistirme
 gorsel_alt: Bahçe köşesinde genç, tırtıklı yapraklı ısırgan fideleri ve yanında kalın bahçe eldivenleri
 urunler: solucan-gubreli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Isırgan yetiştirme mümkündür, ama bitki köksap ve tohumla yayılır ve yoğun koloniler kurar; bu yüzden büyük saksıda ya da bariyerle sınırlı bir köşede yetiştirilir. Derin, zengin ve nemli toprağı sever, kuraklıktan hoşlanmaz. Genç yapraklar erken ilkbaharda eldivenle toplanır. Çiçeklenmeden önce kesmek tohum yayılmasını önler.
@@ -326,7 +326,7 @@ seo_baslik: Yağ Gülü Yetiştirme: Isparta Gülü Dikim ve Hasat
 seo_aciklama: Yağ gülü yetiştirme için iklim ve toprak, dikim, kış budaması, sulamanın verime etkisi ve sabah hasadı. Isparta gülünü bahçede yetiştirmenin rehberi.
 ozet: Yağ gülü (Rosa damascena), Isparta'nın simgesi olan kokulu bir gül çeşididir. Yağ gülü yetiştirme için toprak ve iklim isteğini, dikim ve çırpma budamasını, sulamanın verime etkisini, hasat zamanını ve küçük bahçede nasıl yetiştirileceğini anlattık.
 etiketler: yağ gülü, Isparta gülü, Rosa damascena, gül yetiştiriciliği, gül hasadı, kokulu gül
-gorsel: bekliyor
+gorsel: p30-yag-gulu-yetistirme
 gorsel_alt: Sabah ışığında açmış pembe katmerli yağ gülü çiçekleri ve ön plandaki sepet
 urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, hasturk-kati-solucan-gubresi
 kisaca: Yağ gülü yetiştirme için tam güneş, derin ve süzek toprak ve kış sonuna kadar yapılan budama gerekir. Isparta'da çiçekler mayıs-haziranda sabah erken toplanır. Araştırma yayınlarına göre sulama verimi belirgin artırır: susuz koşulda 350–500 kg/da, sulu koşulda 900–1000 kg/da. Bahçede üç beş çalıyla başlamak mümkündür.
@@ -406,7 +406,7 @@ seo_baslik: Kekik Tarımı: Tarla Kurulumu, Dikim ve Hasat
 seo_aciklama: Kekik tarımı için fide yastığı, tarlaya dikim zamanı, dikim sıklığı, yabancı ot mücadelesi, sulama ve çiçeklenmede hasat. Tarla kurulum rehberi.
 ozet: Kekik tarımı, fide hazırlığı ile başlar ve çiçeklenme döneminde yapılan hasatla biter. Fide yastığına ekimi, mart-nisanda tarlaya dikimi, dikim sıklığını, ot kontrolünü, sulamayı, hasat zamanını ve gölgede kurutmayı Tarım ve Orman Bakanlığı ve üniversite çalışmalarına dayanarak anlattık.
 etiketler: kekik tarımı, Origanum onites, İzmir kekiği, kekik fidesi, kekik hasadı, aromatik bitki tarlası
-gorsel: bekliyor
+gorsel: p30-kekik-tarimi
 gorsel_alt: Düz tarlada sıra sıra dizilmiş mor çiçek açmış kekik bitkileri
 urunler: arzuman-kekik-zahter-tohumu-5-gr, hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Kekik tarımı için tohum, ekim-aralıkta fide yastığına ekilir; fideler 10 cm olunca mart başı ile nisan ortası arasında tarlaya dikilir. Bursa'da 45×15 cm sıklık yüksek verim için uygun bulunmuştur. Hasat çiçeklenmenin başladığı ya da yarıya ulaştığı dönemde, bitki yerden 10–15 cm yükseklikten biçilerek yapılır. Yabancı ot en büyük sorundur.

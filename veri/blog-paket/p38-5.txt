@@ -9,7 +9,7 @@ seo_baslik: Hızlı Büyüyen Sebzeler: 30-45 Günde Hasat Tablosu
 seo_aciklama: Hızlı büyüyen sebzeler arasında tere, roka, ıspanak, turp ve yaprak marul 30-45 günde hasada gelir; çimlenme ve hasat süreleri, ekim sırası ve sıcak uyarısı.
 ozet: Bahçede ya da balkonda boşluk kaldıysa ve hasadı beklemek istemiyorsanız 30-45 günde toplanan yeşillikler ve kökler işe yarar. Tere, roka, ıspanak, turp ve yaprak marulun süre tablosunu, ardışık ekimi, sıcakta tohuma kaçma sorununu ve saksıda ekimi anlattık.
 etiketler: hızlı büyüyen sebzeler, kısa sürede hasat, roka, tere, ıspanak, turp, ardışık ekim
-gorsel: bekliyor
+gorsel: p38-hizli-sebze
 gorsel_alt: Sıralı ekilmiş genç roka ve tere yeşillikleri ile yanında hasat için hazır küçük turp sırası
 urunler: altinvadi-roka-tohumu-toros-iri-yaprak, altinvadi-tere-tohumu-10-gr, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60
 kisaca: Hızlı büyüyen sebzeler arasında tere (ürün bilgisine göre ekimden 25-30 gün), roka (30-40 gün), ıspanak (35-40 gün), turp ve yaprak marul 30-45 günde hasat edilir. Serin dönemde iyi büyürler, mayıs sıcağında tohuma kaçabilir. İki haftada bir kademeli ekim, sürekli taze yeşillik sağlar.
@@ -129,7 +129,7 @@ seo_baslik: Hatmi Yetiştirme: Boylu Çiçek Kulelerini Tohumdan Büyütün
 seo_aciklama: Hatmi yetiştirme tohumdan yapılır: güneşli yere ekin, ilk yıl rozet bekleyin, ikinci yıl iki metrelik çiçek kulelerini görün; pas hastalığına dikkat edin.
 ozet: Gül hatmisi duvar ve çit önünde iki metreyi bulan çiçek kuleleri yapar ama genellikle ikinci yıl çiçek açar ve yaprak altında pas hastalığına yakalanabilir. Tohum ekimini, yer ve destek seçimini, pas ile başa çıkmayı ve her yıl çiçek için ardışık ekimi anlattık.
 etiketler: hatmi yetiştirme, gül hatmisi, boylu çiçekler, iki yıllık çiçekler, tohumdan çiçek, pas hastalığı
-gorsel: bekliyor
+gorsel: p38-hatmi
 gorsel_alt: Çit önünde yan yana yükselen pembe ve beyaz çiçekli uzun hatmi sapları
 urunler: hg-fide-topragi, raco-fide-dikme-aleti
 kisaca: Hatmi yetiştirme tohumdan yapılır ve genellikle ikinci yıl çiçek verir: ilk yıl yaprak rozeti oluşur. Güneşli, rüzgârdan korunmuş bir yere ekin, uzun sapları destekleyin ve yaprak altındaki pas lekelerini izleyin. Çiçeği her yıl görmek için her yıl yeni tohum ekin.
@@ -234,7 +234,7 @@ seo_baslik: Monstera Budama: Kesim Yeri ve Kesik Parçanın Köklenmesi
 seo_aciklama: Monstera budama boğumun hemen üstünden yapılır; kesik dal yeniden sürer ve boğumlu parça suda ya da süzek ortamda köklenir. Kesim, süt ve hava kökü kuralları.
 ozet: Monsterayı budamak boyu kısaltır, yaprakları toparlar ve kesik parçadan yeni bitki çıkarmanızı sağlar. Hangi boğumdan kesileceğini, hava köküne ne yapılacağını, bitkinin üçte birinden fazlasını neden kesmemek gerektiğini ve kesik parçanın köklenme şartını anlattık.
 etiketler: monstera budama, deve tabanı budama, boğum kesimi, hava kökü, kesik parça köklendirme, ev bitkisi budama
-gorsel: bekliyor
+gorsel: p38-monstera-budama
 gorsel_alt: Boğum üstünden kesilmiş monstera gövdesi ve yanında hava kökü taşıyan kesik parça
 urunler: budama-makasi, tarim-perliti
 kisaca: Monstera budama bir boğumun hemen üstünden yapılır; kesim altındaki gözden yeni sürgün çıkar. Kesik parçanın köklenmesi için üzerinde en az bir boğum bulunmalıdır; boğumsuz parça köklenmez, çürür. Bitkinin yapraklarının üçte birinden fazlasını bir seferde kesmeyin ve süt tahrişine karşı eldiven kullanın.
@@ -352,7 +352,7 @@ seo_baslik: Kantaron Yetiştirme: Sarı Çiçekli Bitki Nasıl Yayılır?
 seo_aciklama: Kantaron yetiştirme kolaydır ama bitki tohum, kök sürgünü ve yatık gövdesiyle yayılır; bahçede kontrol, hayvan ve çocuk güvenliği ile yer seçimi.
 ozet: Sarı kantaron güneşli ve kuru yerlerde kendi kendine yetişir ve tohum, kök sürgünü ve yatık gövdesiyle yayılabilir. Bahçeye almanın artılarını, yayılmayı sınırlamanın yollarını, hayvan ve ilaç etkileşimi uyarılarını ve hasat yerine süs amaçlı kullanımı anlattık.
 etiketler: kantaron yetiştirme, sarı kantaron, Hypericum perforatum, yayılan bitki, yabani ot kontrolü, arı dostu
-gorsel: bekliyor
+gorsel: p38-kantaron
 gorsel_alt: Güneşli otlak kenarında sarı çiçekli kantaron bitkileri
 urunler: raco-yabani-ot-sokme-aleti
 kisaca: Kantaron yetiştirme kolaydır: güneşli, kuru ve fakir toprakta kendi kendine yetişir. Ama tohum, kök sürgünü ve yatık gövdesiyle yayılır; tohumları toprakta on yıldan uzun canlı kalabilir. Hayvan otlatılan alanda dikmeyin, çiçeği tohum bırakmadan kesin ve yayılmasını bir bariyerle sınırlayın.
@@ -456,7 +456,7 @@ seo_baslik: Şeftali Hastalıkları: Yaprak, Meyve ve Dal Belirtileri
 seo_aciklama: Şeftali hastalıkları yaprakta kıvrılma ve delik, meyvede kahverengi çürük ve uyuz lekesi, dalda kanser olarak görülür; belirtiyi tanıma ve bahçe temizliği.
 ozet: Şeftalide yaprak kıvrılması, delik delik yaprak, meyvede kahverengi çürüme ve kabukta uyuz lekesi farklı hastalıkların izidir. Belirtinin neye işaret ettiğini, zamanlamanın neden belirleyici olduğunu ve ilaçsız temizlik adımlarını anlattık.
 etiketler: şeftali hastalıkları, yaprak kıvırcıklığı, kahverengi çürüklük, uyuz, bakteriyel leke, meyve ağacı bakımı
-gorsel: bekliyor
+gorsel: p38-seftali-hastalik
 gorsel_alt: Kıvrılmış kırmızımsı yaprakların ve kahverengi çürük bir şeftali meyvesinin yan yana gösterildiği şeftali dalı
 urunler: raco-tel-tirmik-kucuk
 kisaca: Şeftali hastalıkları belirtiyle tanınır: yaprakta kalınlaşıp kıvrılan kırmızımsı yapraklar yaprak kıvırcıklığını, meyvede genişleyen kahverengi çürük kahverengi çürüklüğü, meyve ve yaprakta koyu lekeler uyuzu, delik delik yapraklar bakteriyel lekeyi gösterir. Belirti çıktıktan sonra çoğu hastalıkta müdahale zordur; önlem bahçe temizliği ve zamanlamadır.

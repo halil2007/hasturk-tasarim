@@ -9,7 +9,7 @@ seo_baslik: Teleskopik Budama: Yüksek Dallar İçin Güvenli Çalışma
 seo_aciklama: Teleskopik budama: merdivensiz yüksek dal kesimi için alet seçimi, üç kesim yöntemi, elektrik hattı mesafesi ve baret ve gözlük gibi güvenlik kuralları.
 ozet: Teleskopik budama, uzayan saplı makas ve testereyle merdiven kullanmadan yüksek dalları kesmektir. Hangi alet hangi dala uygun, ağır dalda üç kesim yöntemi, elektrik hattı ve düşen dal riski, koruyucu ekipman, kış sonu budama sezonunda çalışma düzeni ve alet bakımını üniversite güvenlik yayınlarına dayanarak yazdık.
 etiketler: teleskopik budama, yüksek dal budama, uzun saplı testere, budama güvenliği, kış budaması, meyve ağacı budama
-gorsel: bekliyor
+gorsel: teleskopik-budama
 gorsel_alt: Bahçede uzun saplı teleskopik testereyle yüksek bir meyve ağacı dalını kesen kişi ve yerde duran baret
 urunler: budama-makasi
 kisaca: Teleskopik budama, yüksek dalları merdiven kullanmadan uzayan saplı makas ya da testereyle kesmektir; ince dallar için makas, kalın dallar için testere başlığı kullanılır. En büyük risk elektrik hattıdır: Ohio State Extension akım olduğunu varsayıp en az yaklaşık 3 metre uzak durmayı önerir; üretici kılavuzları daha geniş mesafe isteyebilir.
@@ -123,7 +123,7 @@ seo_baslik: Üre, DAP ve Amonyum Nitrat Farkı: Hangi Dönemde?
 seo_aciklama: Üre DAP amonyum nitrat farkı: azot ve fosfor oranları, kardeşlenme ve sapa kalkmada hangisi, kireçli toprakta DAP ve gübre miktarı hesabını anlattık.
 ozet: Üre DAP amonyum nitrat farkı, gübrenin içindeki besin ve etki hızıyla başlar: üre yaklaşık yüzde 46 azot, amonyum nitrat yaklaşık yüzde 33 azot, DAP yüzde 18 azot ve yüzde 46 P2O5 içerir. Hangisinin taban, hangisinin üst gübre olarak kullanıldığını, kireçli toprağı, miktar hesabını ve güvenli kullanımı kaynaklara dayanarak yazdık.
 etiketler: üre, DAP, amonyum nitrat, taban gübresi, üst gübre, azotlu gübre, fosforlu gübre
-gorsel: bekliyor
+gorsel: ure-dap-amonyum-nitrat
 gorsel_alt: Üç ayrı çuvalda üre, DAP ve amonyum nitrat granülleri ve yanında ölçü kabı
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Üre yaklaşık yüzde 46, amonyum nitrat yaklaşık yüzde 33 azot içerir; DAP (18-46-0) ise yüzde 18 azot ve yüzde 46 fosfor (P2O5) taşır. DAP ekimde taban gübresi olarak, üre ve amonyum nitrat ilkbaharda üst gübre olarak kullanılır; ders kaynaklarında kardeşlenmede üre, sapa kalkmada amonyum nitrat anılır. Dozu toprak analizi belirler.
@@ -207,7 +207,7 @@ seo_baslik: İlkbaharda Tarla Hazırlığı: Tav, Gübre, Kontrol Listesi
 seo_aciklama: İlkbaharda tarla hazırlığı: toprak tavı, tohum yatağı, gübre planı, alet ve mibzer bakımı, drenaj ve sulama kontrolü için ekim öncesi kontrol listesi.
 ozet: İlkbaharda tarla hazırlığı, toprağın tavına gelmesini beklemek, iyi bir tohum yatağı hazırlamak, gübreyi analize göre planlamak ve ekim öncesi aletleri, drenajı ve sulamayı kontrol etmektir. Tavı elle anlamayı, alet sırasını, gübre ve tohum hazırlığını ve kontrol listesini yazdık.
 etiketler: ilkbahar tarla hazırlığı, toprak tavı, tohum yatağı, ekim öncesi kontrol, toprak işleme, tarla işleri
-gorsel: bekliyor
+gorsel: ilkbaharda-tarla-hazirligi
 gorsel_alt: Erken ilkbaharda tavına gelmiş tarlada tırmıkla düzeltilmiş tohum yatağı ve arkada traktör
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: İlkbaharda tarla hazırlığı, toprağın tavına gelmesini beklemekle başlar: Bakanlık broşürü, toprak tavındayken iyi bir tohum yatağı hazırlamanın yüksek verimin en önemli bileşenlerinden biri olduğunu söyler. Sonra gübre planı, alet ve mibzer bakımı, drenaj ve sulama kontrolü gelir. Islak toprakta işleme sıkışma yapar; acele etmeyin.

@@ -9,7 +9,7 @@ seo_baslik: Bahçe Kulesinde Domates Yetişir mi? Çeşit ve Göz
 seo_aciklama: Bahçe kulesinde domates yetişir mi? Göz hacmi, bodur kiraz çeşitleri, kaç bitki dikilir, sulama ve destek sorunları ile domates için daha uygun yerler.
 ozet: Kulede çilek ve fesleğen sorunsuz yetişir; peki domates? Dikim gözünün küçüklüğü, kök hacmi, sulama ve ağırlık açısından hangi domates çeşitlerinin deneme değerinde olduğunu, hangilerinin yatağa bırakılması gerektiğini anlattık.
 etiketler: bahçe kulesi, domates, bodur domates, kiraz domates, dikey bahçe, balkon
-gorsel: bekliyor
+gorsel: p37-kule-domates
 gorsel_alt: Balkon köşesindeki dikey kulenin üst gözlerinde küçük meyveli bodur domates fideleri
 urunler: yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, yonca-sabit-bahce-kulesi-8-kat-32-gozlu, tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Bahçe kulesinde domates sınırlı yetişir: Göz yaklaşık 15 cm genişlik ve 16 cm derinlikte olduğu için yalnızca bodur ve sarkan kiraz çeşitleri denenebilir; sırık domates uygun değildir. Üst gözlere en fazla iki üç bitki dikin, kalanını yeşillik ve çilek için bırakın. Asıl domates bahçesi için derin bir yatak ya da büyük saksı gerekir.
@@ -75,7 +75,7 @@ Kule küçük bir mutfak bahçesi, yeşillik ve çilek için harika bir araçtı
 | Seçenek | Kök hacmi | Uygun domates |
 |---|---|---|
 | 15-20 litrelik saksı | 15-20 L | Bodur ve balkon çeşitleri |
-| Balkon sebze yatağı (60×112 cm) | Yaklaşık 200 L | 2-3 domates; derin kökler için yeterli |
+| Balkon sebze yatağı (60×112 cm) | Yaklaşık 200 L | 2-3 bodur ya da orta boy domates; düzenli sulamayla yeterli |
 | Yükseltilmiş bahçe yatağı | 217 L ve üstü | Sırık dahil çoğu çeşit |
 
 Bel hizasında bir balkon yatağı, ürün bilgisine göre yaklaşık 200 litre hacimlidir ve domates, biber, çilek ve fasulye gibi kökü 30 cm derinliğe sığan sebzeler için uygundur. Alan seçimi ve kule ile yatak arasındaki farklar için [bahçe kulesi mi yükseltilmiş yatak mı](/bahce-kulesi-mi-yukseltilmis-yatak-mi) yazısı karşılaştırma yapıyor. Balkonda saksı denemek isterseniz [balkonda domates yetiştirme](/balkonda-domates-yetistirme) yazısı adım adım rehberlik eder.
@@ -138,7 +138,7 @@ seo_baslik: Güneşte Isınan Saksı: Kökleri Serin Tutmanın Yolları
 seo_aciklama: Güneşte ısınan saksı kökleri nasıl etkiler? Koyu renkli kapların sorunu, çift saksı, malç ve yerleşim ile kök bölgesini serin tutmanın pratik yolları.
 ozet: Nisanın ilk sıcak öğleden sonrasında güneye bakan korkulukta duran koyu saksı, içindeki kökleri sessizce pişirebilir. Kök bölgesinin neden ısındığını ve onu serin tutan çift saksı, açık renkli kap, malç ve yerleşim yöntemlerini anlattık.
 etiketler: saksı, kök sıcaklığı, balkon, malç, çift saksı, yaz hazırlığı
-gorsel: bekliyor
+gorsel: p37-sicak-saksi
 gorsel_alt: Güneşli korkulukta yan yana duran koyu plastik saksı ile açık renkli seramik saksı
 urunler: chrysamed-envira-subon-akilli-su-boncuklari-400-gr, hg-cicek-topragi
 kisaca: Güneşte ısınan saksı, özellikle koyu renkli plastik kapta toprağı bitkinin köklerini rahatsız edecek kadar ısıtır. Önlem için açık renkli ya da büyük hacimli kap seçin, kabı bir dış saksıya koyarak (çift saksı) yalıtın, yüzeyi malçlayın ve öğleden sonra güneşini gölgeleyin. İlk sıcak günlerde toprağa parmakla bakmak en hızlı kontroldür.
@@ -171,7 +171,7 @@ Aşağıdaki yöntemler ucuzdan pahalıya, kolaydan zora doğru sıralıdır. He
 | Malç | Yüzeyi serin ve nemli tutar | Saman ya da kuru yaprak, 3-5 cm |
 | Yerleşim ve gölge | Öğleden sonra güneşi keser | Sabah güneş, öğleden sonra gölge |
 
-UC Master Gardeners, büyük kapların küçüklere göre daha yavaş kuruduğunu ve açık renkli kapların koyu renklilerden daha az ısındığını yazıyor; aynı kaynak kap tabanında 3-4 inç (7-10 cm) organik malç kullanılmasını öneriyor ([UC Master Gardeners, saksıda su tasarrufu](https://ucanr.edu/site/uc-master-gardener-program-contra-costa-county/article/container-gardening-water-saving)). Malç ister küçük bir saksıda ister yatakta olsun, yüzeyin ısınmasını ve nemin kaçmasını azaltır. Hangi örtü hangi bahçeye uygun? [Malç çeşitleri](/malc-cesitleri) yazısı seçenekleri karşılaştırıyor.
+UC Master Gardeners, büyük kapların küçüklere göre daha yavaş kuruduğunu ve açık renkli kapların koyu renklilerden daha az ısındığını yazıyor; aynı kaynak kap yüzeyinde 3-4 inç (7-10 cm) organik malç kullanılmasını öneriyor ([UC Master Gardeners, saksıda su tasarrufu](https://ucanr.edu/site/uc-master-gardener-program-contra-costa-county/article/container-gardening-water-saving)). Malç ister küçük bir saksıda ister yatakta olsun, yüzeyin ısınmasını ve nemin kaçmasını azaltır. Hangi örtü hangi bahçeye uygun? [Malç çeşitleri](/malc-cesitleri) yazısı seçenekleri karşılaştırıyor.
 
 ## Çift saksı nasıl kurulur?
 
@@ -210,7 +210,7 @@ Her bitki aynı ölçüde hassas değildir. Fideler, marul, ıspanak ve nane gib
 
 Nisan sonunda, mayıs başında yeni dikilen fideleri iki hafta boyunca yarı gölgede tutup yavaş yavaş güneşe çıkarmak, kökün alışmasını kolaylaştırır; bu, fide sertleştirmenin bir parçasıdır.
 
-Mevsim ilerledikçe güneşte ısınan saksı sorunu büyür. Haziran ve temmuzda aynı kap, nisandakinden bir iki kat daha çok ısınır; bu yüzden nisandaki ilk düzenlemeyi yaz başı bir kez daha gözden geçirin. Çift saksıya henüz geçmediyseniz mayıs sonundan önce yapmak iyi bir plandır. Gölgeleme için hafif bir gölge bezi ya da şemsiye, öğleden sonra batı güneşini kesmeye yeter; Minnesota rehberi yüzde 30-40 oranında gölge bezi kullanımını öneriyor.
+Mevsim ilerledikçe güneşte ısınan saksı sorunu büyür. Haziran ve temmuzda aynı kap, nisandakinden belirgin biçimde daha çok ısınır; bu yüzden nisandaki ilk düzenlemeyi yaz başı bir kez daha gözden geçirin. Çift saksıya henüz geçmediyseniz mayıs sonundan önce yapmak iyi bir plandır. Gölgeleme için hafif bir gölge bezi ya da şemsiye, öğleden sonra batı güneşini kesmeye yeter; Minnesota rehberi yüzde 30-40 oranında gölge bezi kullanımını öneriyor.
 
 Küçük ipucu: Yaz boyunca saksıları her hafta bir çeyrek tur çevirin. Güneşe bakan yüzü sürekli aynı kalan kapta o kenarın toprağı, öbür kenardan belirgin biçimde daha sıcak olur.
 @sss

@@ -507,7 +507,7 @@ Fesleğen (reyhan) sıcak iklim bitkisidir. Soğuğa dayanıksızdır, gece sıc
 3. Sıcak bir ortamda tohumlar genellikle 1–2 hafta içinde çimlenir.
 4. Fideler 4–6 yapraklı olunca seyreltin ya da ayrı saksılara alın.
 
-[ürün:arzuman-mor-reyhan-tohumu]
+[ürün:hg-aromatik-bitkiler-icin-saksi-topragi]
 
 ## Saksı ve Toprak
 

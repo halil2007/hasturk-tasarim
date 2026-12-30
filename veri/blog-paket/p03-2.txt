@@ -11,7 +11,7 @@ ozet: Sararan bir çim alanı çoğu zaman tek bir sorunun değil, birkaç etken
 etiketler: çim neden sararır, çim sararması, çim bakımı, çim gübresi, çim sulama
 gorsel: p3-cim-sararma
 gorsel_alt: Kuruma ve sararma görülen çim alanı
-urunler: dogatech-sonbahar-cim-gubresi-14-14-17, cim-kapama-topragi-leonarditli-formul
+urunler: hasturk-kati-solucan-gubresi, cim-kapama-topragi-leonarditli-formul
 kisaca: Çim neden sararır sorusunun en sık cevapları susuzluk, aşırı sulama ve su birikmesi, azot eksikliği, kireçli toprakta demir eksikliği, köpek idrarı, gübre yanığı, gölge, kalın keçe tabakası ve mantar hastalıklarıdır. Sararmanın şekli nedeni gösterir: Geniş alan su ya da besin, keskin sınırlı lekeler idrar ya da gübre, halkalı lekeler hastalık işaretidir.
 @govde
 Çim neden sararır sorusu, çim bakımında belki de en sık sorulan sorudur. Bir hafta önce koyu yeşil görünen alan solgunlaşır, bazı yerlerde sarı lekeler belirir ya da bütün alan samana dönmeye başlar. İlk akla gelen genellikle "gübre lazım" ya da "daha çok sulamalıyım" olur. Oysa sararmanın nedeni bazen tam tersidir: fazla su, fazla gübre ya da yanlış zamanda yapılan bir uygulama. Bu yazıda çim sararmasının en yaygın dokuz nedenini, her birini nasıl tanıyacağınızı ve ne yapmanız gerektiğini anlatıyoruz.
@@ -49,7 +49,7 @@ Uzun süredir gübre verilmemiş, kumlu ya da yoğun yağış alan alanlarda çi
 
 **Ne yapılır:** Mevsime uygun bir çim gübresi verin. İlkbahar ve yaz başında azotu dengeli, sonbaharda ise azotu düşük, potasyumu yüksek gübreler tercih edilir. Sonbaharda yüksek azot, kış hastalıklarını kolaylaştırır.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 Sonbahar gübrelemesinin zamanı için [sonbahar çim gübresi](/sonbahar-cim-gubresi) yazımıza bakabilirsiniz.
 
@@ -150,10 +150,10 @@ ozet: Limon ağacında görülen sorunların bir kısmı gerçek hastalık, bir 
 etiketler: limon ağacı hastalıkları, narenciye hastalıkları, saksıda limon, uçkuruması, kök çürüklüğü
 gorsel: p3-limon-hastalik
 gorsel_alt: Narenciye yaprağında kanser hastalığının oluşturduğu lekeler
-urunler: hg-narenciye-topragi, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi
+urunler: hg-narenciye-topragi, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi
 kisaca: Limon ağacı hastalıkları içinde en ciddileri sürgün uçlarını kurutan uçkuruması, su biriken topraklarda görülen kök boğazı çürüklüğü (zamklanma) ve yaprak ile meyvede kabarık lekeler yapan kanserdir. Saksıda en sık görülen sorunlar ise aşırı sulamaya bağlı kök çürüklüğü, unlu bit, kabuklu bit ve bunların bal özü üzerinde gelişen fumajindir.
 @govde
-Limon ağacı hastalıkları, hem Akdeniz ve Ege bahçelerinde hem de evlerde saksıda limon yetiştirenlerin sık karşılaştığı bir konudur. Saksıdaki limonun yaprakları birden dökülür, bahçedeki ağacın sürgün uçları kurur ya da gövde dibinde zamk akmaya başlar. Bu belirtilerin bir kısmı gerçek hastalık, bir kısmı ise sulama, ışık ya da beslenme hatasıdır. Bu yazıda limonda en sık görülen hastalık ve zararlıları belirtileriyle tanıtıyor, bahçe ve saksı için ayrı ayrı önlemleri anlatıyoruz. İlaç dozu vermiyoruz; ruhsatlı ürün gerektiğinde etiket talimatına uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Limon ağacı hastalıkları, hem Akdeniz ve Ege bahçelerinde hem de evlerde saksıda limon yetiştirenlerin sık karşılaştığı bir konudur. Saksıdaki limonun yaprakları birden dökülür, bahçedeki ağacın sürgün uçları kurur ya da gövde dibinde zamk akmaya başlar. Bu belirtilerin bir kısmı gerçek hastalık, bir kısmı ise sulama, ışık ya da beslenme hatasıdır. Bu yazıda limonda en sık görülen hastalık ve zararlıları belirtileriyle tanıtıyor, bahçe ve saksı için ayrı ayrı önlemleri anlatıyoruz. İlaç adı ve dozu vermiyoruz; ruhsatlı bir ürün gerekiyorsa uygulama kararını bir ziraat mühendisiyle ya da il/ilçe tarım müdürlüğüyle birlikte verin ve etiket talimatına uyun.
 
 ## Önce bakım hatalarını ayırın
 
@@ -223,7 +223,7 @@ Bu zararlıların çoğu tatlı bir bal özü salgılar. Bal özünün üzerinde
 
 **Ne yapılır:** Küçük kolonileri alkollü pamukla silin, yaprakları ılık suyla yıkayın. Neem yağı gibi bitkisel ürünler, etiket talimatına göre akşam serinliğinde uygulandığında yumuşak gövdeli zararlılara karşı etkilidir.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
 Kırmızı örümcek ve yaprak bitiyle doğal mücadele için [kırmızı örümcek](/kirmizi-orumcek) ve [yaprak biti](/yaprak-biti) yazılarımıza göz atabilirsiniz.
 
@@ -269,7 +269,7 @@ ozet: Dracaena, az bakımla yıllarca yaşayan, gölgeye dayanıklı ve şık bi
 etiketler: dracaena bakımı, ejderha ağacı, dracaena marginata, salon bitkileri, kolay bakım
 gorsel: p3-dracaena
 gorsel_alt: İnce ve uzun yapraklı dracaena marginata
-urunler: salon-bitkilerine-ozel-toprak-karisimi, tarm-evergreen-pro-salon-bitkisi-besini-500-ml
+urunler: hg-ejder-agaci-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Dracaena bakımı için bitki doğrudan güneş almayan aydınlık bir yerde, 18–24 °C'de tutulur. Toprağın üst yarısı kuruyunca sulanır; aşırı sulama kök çürüklüğünün en sık nedenidir. Kireçli ve klorlu su yaprak uçlarını kurutur. Süzek bir toprak ve iyi drenaj gerekir. Uzayan gövdeler ilkbaharda budanır, kesilen parçalar çelik olarak köklendirilir.
 @govde
 Dracaena bakımı, salon bitkileriyle yeni tanışanlar için en güzel başlangıçlardan biridir. Ejderha ağacı olarak da bilinen dracaena, ince ve uzun yaprakları, zamanla ağaçsı bir görünüm kazanan gövdesiyle hem modern hem de klasik dekorasyonlara uyum sağlar. Az ışığa dayanır, birkaç kez sulamayı unutmanızı affeder ve yıllarca yaşar. Ancak birkaç hassasiyeti vardır: Islak topraktan, kireçli sudan ve soğuk hava akımından hoşlanmaz. Bu yazıda evde dracaena yetiştirmenin temel kurallarını ve en sık görülen yaprak sorunlarının nedenlerini anlatıyoruz.
@@ -307,7 +307,7 @@ Dracaena normal ev nemine iyi uyum sağlar, ama kaloriferin hemen yanında yapra
 
 Dracaena süzek, havadar ve hafif asidik bir toprak ister. Torf ya da kokopit esaslı, perlitle havalandırılmış bir karışım idealdir. Saksı, kök topundan biraz geniş olmalı ve mutlaka drenaj deliği bulunmalıdır. Saksı değişimi 2–3 yılda bir, ilkbaharda yapılır.
 
-[ürün:salon-bitkilerine-ozel-toprak-karisimi]
+[ürün:hg-ejder-agaci-topragi]
 
 Saksı değişiminin adımları için [saksı değiştirme rehberi](/saksi-degistirme-rehberi) yazımıza bakabilirsiniz.
 
@@ -315,7 +315,7 @@ Saksı değişiminin adımları için [saksı değiştirme rehberi](/saksi-degis
 
 İlkbahar ve yaz boyunca ayda bir, yeşil yapraklı bitkiler için hazırlanmış bir sıvı besini önerilen dozun yarısıyla verin. Dracaena yavaş büyüyen bir bitkidir ve fazla gübreye ihtiyaç duymaz; aşırı besleme, tuz birikimine ve yaprak ucu kurumasına yol açar. Sonbahar ve kışta besleme yapılmaz.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Yaprak sorunları ve çözümleri
 
@@ -384,7 +384,7 @@ ozet: Orkideler doğada ağaç kabukları üzerinde, yağmurla gelen çok az bes
 etiketler: orkide gübreleme, orkide besini, phalaenopsis, orkide bakımı, salon bitkileri
 gorsel: p3-orkide-gubre
 gorsel_alt: Saksıda çiçek açmış beyaz phalaenopsis orkide
-urunler: florist-konsantre-orkide-besini, tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml, gartengold-orkide-topragi
+urunler: florist-konsantre-orkide-besini, gartengold-orkide-topragi
 kisaca: Orkide gübreleme için orkideye özel sıvı besin, etikette önerilen dozun yarısı ya da dörtte biri oranında seyreltilerek kullanılır. Büyüme döneminde her 2–3 sulamada bir, kışın ve çiçeklenmede daha seyrek verilir. Kuru köklere gübre verilmez; önce sade suyla sulanır. Ayda bir sade suyla bol yıkama, tuz birikimini önler.
 @govde
 Orkide gübreleme, orkide sahiplerinin en çok kafasını karıştıran konulardan biridir. Kimi hiç gübre vermez ve orkidesinin yıllarca çiçek açmamasına şaşırır; kimi her sulamada gübre verir ve köklerin kuruyup kararmasıyla karşılaşır. Gerçek, bu iki uç arasındadır. Doğada orkidelerin çoğu ağaç gövdelerine tutunarak yaşar; besinlerini yağmur suyuyla gelen çok az miktardaki mineralden ve çürüyen yapraklardan alırlar. Bu yüzden saksıda da "az ama düzenli" beslenmeyi severler. Bu yazıda evde en yaygın yetiştirilen orkide olan phalaenopsis başta olmak üzere orkidelerin nasıl gübreleneceğini adım adım anlatıyoruz.
@@ -439,8 +439,6 @@ Orkideler yapraklarından da besin alabilir. Yapraktan besleme, özellikle kökl
 - Yaprakların alt yüzüne ve kök çevresine ince bir sis şeklinde püskürtün.
 - Yaprak koltuklarında ve tepe noktasında su birikmemesine dikkat edin; burada biriken su çürümeye yol açabilir.
 - Uygulamayı sabah yapın, böylece yapraklar gün içinde kurur.
-
-[ürün:tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
 
 ## Aşırı gübrelemenin belirtileri
 
@@ -870,7 +868,7 @@ ozet: Kivi, güçlü büyüyen bir sarmaşıktır ve meyve vermesi için hem erk
 etiketler: kivi yetiştirme, kivi fidanı, erkek dişi kivi, çardak, meyve yetiştirme
 gorsel: p3-kivi
 gorsel_alt: Çardakta salkım hâlinde olgunlaşan kiviler
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, aronya-bitkisi-topragi-ozel-asidik-torf-karisimi
+urunler: hasturk-kati-solucan-gubresi, hg-fidan-topragi
 kisaca: Kivi yetiştirme için ılıman, nemli ve kışları çok sert geçmeyen bölgeler seçilir; Karadeniz ve Marmara kıyıları en uygun yerlerdir. Meyve için her 6–8 dişi bitkiye en az bir erkek bitki dikilir. Fidanlar kasım–mart arasında, sağlam bir çardak ya da tel sistemine, hafif asidik ve süzek toprağa dikilir. Hasat ekim sonu–kasımda yapılır.
 @govde
 Kivi yetiştirme, son yıllarda özellikle Karadeniz ve Marmara'da bahçe sahiplerinin ilgisini çeken bir konu hâline geldi. Yalova, Ordu, Rize ve Giresun gibi illerde ticari kivi bahçeleri kuruldu; birçok ev bahçesinde de kivi çardakları yükseldi. Kivi, Çin kökenli, güçlü büyüyen ve odunlaşan bir sarmaşıktır. Doğru koşullarda bir bitkiden 30–50 kg meyve alınabilir. Ancak kivinin birkaç önemli özelliği vardır: Meyve için hem erkek hem dişi bitkiye ihtiyaç duyar, sağlam bir taşıyıcı sistem ister ve su birikmesine hiç dayanamaz. Bu yazıda kivi yetiştirmenin bütün aşamalarını ve kasım ayında hasat ve dikimle ilgili püf noktalarını anlatıyoruz.
@@ -904,7 +902,7 @@ Meyve ağaçlarında tozlaşma ve meyve tutumu sorunları için [meyve ağacı n
 
 Toprak tepkimesi hakkında bilgi için [toprak pH nedir](/toprak-ph-nedir) yazımıza göz atabilirsiniz.
 
-[ürün:aronya-bitkisi-topragi-ozel-asidik-torf-karisimi]
+[ürün:hg-fidan-topragi]
 
 ## Çardak ve taşıyıcı sistem
 
@@ -1100,7 +1098,7 @@ ozet: Doğru seçilmiş bir balkon çiçekliği, küçük bir balkonu yıl boyu 
 etiketler: balkon çiçekliği, balkon saksısı, balkon bahçesi, kış çiçekleri, saksı seçimi
 gorsel: p3-ciceklik
 gorsel_alt: Balkon korkuluğundaki çiçeklikte açan rengârenk çiçekler
-urunler: bahce-yatagi-ciceklik-no-1v2-85x35x30-cm, venus-askili-balkon-saksisi-3-1-litre, hg-cicek-topragi
+urunler: bahce-yatagi-ciceklik-no-1v2-85x35x30-cm, serinova-tombik-askili-balkon-saksi, hg-cicek-topragi
 kisaca: Balkon çiçekliği seçerken en az 18–20 cm derinlik, bitki sayısına uygun uzunluk, mutlaka drenaj deliği ve balkonun taşıyabileceği ağırlık dikkate alınır. Plastik ve fiber modeller hafif ve dayanıklıdır. Süzek bir çiçek toprağı kullanılır; kışın hercai menekşe, şebboy ve süs lahanası, yazın sardunya ve petunya uygundur.
 @govde
 Balkon çiçekliği, şehirde yaşayan ve bahçesi olmayan birçok kişi için doğayla kurulan en yakın bağdır. Birkaç metrekarelik bir balkon, doğru seçilmiş çiçeklikler ve mevsime uygun bitkilerle yıl boyu renkli bir köşeye dönüşebilir. Ancak yanlış bir seçim, kökleri sığ bir kapta boğulan, rüzgârda devrilen ya da her yağmurda su biriktiren çiçeklerle hayal kırıklığına dönüşebilir. Bu yazıda balkon çiçekliği seçerken nelere dikkat etmeniz gerektiğini, doğru toprağı ve kışın ve yazın balkonda çiçek açacak bitkileri anlatıyoruz.
@@ -1150,7 +1148,7 @@ Islak toprakla dolu bir çiçeklik sanıldığından çok daha ağırdır. 85 cm
 
 Askılı balkon saksıları korkuluğa takılarak yer kaplamadan çiçek alanı oluşturur. Küçük balkonlar için idealdir. Kancalarının korkuluk kalınlığına uygun olduğundan ve sağlam oturduğundan emin olun. Askılı saksılar daha küçük hacimli olduğu için yazın daha sık sulama gerektirir.
 
-[ürün:venus-askili-balkon-saksisi-3-1-litre]
+[ürün:serinova-tombik-askili-balkon-saksi]
 
 Kış aylarında askılı saksılarda yetiştirilebilecek çiçekler için [askılı saksıda kış çiçekleri](/askili-saksida-kis-cicekleri) yazımıza bakabilirsiniz.
 

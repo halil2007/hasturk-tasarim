@@ -170,7 +170,7 @@ Aşağıdaki tablo, yüksekliği çapına yakın olan standart, hafif konik saks
 
 Saksı ürünlerinde litre değeri genellikle belirtilir. Ancak bu değer çoğu zaman saksının ağzına kadar olan toplam hacimdir; toprak payını ve drenaj katmanını hesaba katarak biraz daha az toprak gerekeceğini unutmayın.
 
-[ürün:line-dekoratif-saksi-10-litre,cornet-ic-dis-mekan-tabakli-dekoratif-saksi-25-litre]
+[ürün:serinova-klasik-saksi,serinova-villa-saksi]
 
 ## Dipte bilye ya da çakıl kullanacaksanız
 
@@ -321,8 +321,9 @@ C: Bitkiler için üretilmiş ürünler seyrek ve yalnızca yaprağın üst yüz
     slug: 'su-boncugu-hidrojel-nasil-kullanilir',
     kategori: 'bahce-ipuclari',
     baslik: 'Su Boncuğu (Hidrojel) Nasıl Kullanılır? Sulama Aralığını Uzatın',
+    seo_baslik: 'Su Boncuğu (Hidrojel) Nasıl Kullanılır? Doğru Oran',
     ozet: 'Su boncuklarının nasıl çalıştığını, saksı ve bahçede doğru kullanım oranlarını, tatilde ve sıcak yazlarda sulama aralığını uzatmanın yollarını anlattık.',
-    seo_aciklama: 'Su boncuğu (hidrojel) nasıl kullanılır? Çalışma şekli, saksı ve bahçede kullanım oranı, toprağa karıştırma, tatil sulaması ve dikkat edilmesi gerekenler.',
+    seo_aciklama: 'Su boncuğu (hidrojel) nasıl kullanılır? Çalışma şekli, saksı ve bahçede kullanım oranı, toprağa karıştırma, tatil sulaması ve dikkat edilecekler.',
     odak: 'su boncuğu',
     etiketler: 'su boncuğu, hidrojel, sulama, tatilde sulama, toprak nemi',
     gorsel: '/blog-statik/foto/su-boncugu.webp',
@@ -419,7 +420,7 @@ C: Sulama gerekir ama aralık uzar. Toprağın nemini kontrol ederek sulamaya de
     kategori: 'bahce-ipuclari',
     baslik: 'Çim Ayırıcı ile Bahçe Düzeni: Temiz Kenarlar ve Kolay Bakım',
     ozet: 'Çim ayırıcının ne işe yaradığını, çim ile çiçek tarhı ve yürüme yolları arasında nasıl döşeneceğini ve dekoratif taşlarla birlikte kullanımını anlattık.',
-    seo_aciklama: 'Çim ayırıcı nedir, nasıl döşenir? Çim ile çiçek tarhı arasında sınır, plastik ve esnek ayırıcı farkları, döşeme adımları, dekoratif taş ve malçla düzenli bahçe.',
+    seo_aciklama: 'Çim ayırıcı nedir, nasıl döşenir? Çim ile çiçek tarhı arasında sınır, plastik ve esnek ayırıcı farkı, döşeme adımları, taş ve malçla düzenli bahçe.',
     odak: 'çim ayırıcı',
     etiketler: 'çim ayırıcı, bahçe kenar çiti, bahçe düzeni, çiçek tarhı, dekoratif taş',
     gorsel: '/blog-statik/foto/cim-ayirici.webp',

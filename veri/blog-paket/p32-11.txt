@@ -9,7 +9,7 @@ seo_baslik: Tritikale Nedir? Buğday ve Çavdar Melezi Kullanımı
 seo_aciklama: Tritikale nedir? Buğday ile çavdarın insan eliyle elde edilmiş melezi; yem, silaj, yeşil gübre ve taneyle kullanımı, toprak isteği ve nerede ekilebileceği.
 ozet: Tritikale, buğday ile çavdarın insan eliyle üretilmiş melezidir; çavdarın dayanıklılığını ve buğdayın tane ve ot kalitesini birleştirmeyi amaçlar. En çok yem, silaj ve örtü bitkisi olarak değerlendirilir. Kullanım alanlarını, sınırlarını ve ekim koşullarını anlattık.
 etiketler: tritikale, buğday çavdar melezi, yem bitkisi, silaj, örtü bitkisi, tahıl
-gorsel: bekliyor
+gorsel: p32-tritikale
 gorsel_alt: Rüzgârda dalgalanan yeşil başaklı tritikale tarlası ve ufukta bulutlu gökyüzü
 urunler: leonardit-organik-toprak-duzenleyici, kati-solucan-gubresi-20-kg, 1-ton-solucan-gubresi-fiyati
 kisaca: Tritikale (Triticosecale), buğday ile çavdarın insan eliyle üretilmiş melezidir. Çavdarın hastalığa ve olumsuz koşullara dayanıklılığını buğdayın tane ve yem kalitesiyle birleştirir. Çoğunlukla hayvan yemi, silaj, yeşil ot ve örtü bitkisi olarak yetiştirilir; ekmeklik un için buğday kadar uygun değildir.
@@ -88,7 +88,7 @@ Tritikale nedir diye merak eden küçük üretici için pratik özet şöyledir:
 
 ## Tritikale ile diğer tahılların karşılaştırması
 
-Tritikale, arpa, buğday ve çavdarla aynı ekim takvimine yakındır ama kullanım hedefi farklıdır. Arpa daha erken olgunlaşır ve yem ile bira sanayisinde yer alır; buğday gıda için standarttır; çavdar fakir topraklara en dayanıklıdır ve soğuğa çok dirençlidir. Tritikale, çavdarın dayanıklılığı ile buğdayın verimini birleştirmeyi hedefler. Bu yüzden yem üretimi yapan işletmelerde yeşil yem ve silaj için tercih edilir. Örtü bitkisi olarak tritikale ve çavdar benzer iş görür; yumuşak çavdar daha erken, tritikale daha verimli ot verir.
+Tritikale, arpa, buğday ve çavdarla aynı ekim takvimine yakındır ama kullanım hedefi farklıdır. Arpa daha erken olgunlaşır ve yem ile bira sanayisinde yer alır; buğday gıda için standarttır; çavdar fakir topraklara en dayanıklıdır ve soğuğa çok dirençlidir. Tritikale, çavdarın dayanıklılığı ile buğdayın verimini birleştirmeyi hedefler. Bu yüzden yem üretimi yapan işletmelerde yeşil yem ve silaj için tercih edilir. Örtü bitkisi olarak tritikale ve çavdar benzer iş görür; çavdar daha erken, tritikale ise çoğu zaman daha uzun süre kaliteli ot verir.
 
 ## Sık yapılan hatalar
 
@@ -121,9 +121,9 @@ seo_baslik: Traktör Kullanımında Güvenlik: Devrilme, Mil Koruması
 seo_aciklama: Traktör kullanımında güvenlik: devrilme koruma yapısı ve kemer, kuyruk mili (PTO) koruyucusu, yokuş ve çamur kuralı, alet bağlama ve çocuk güvenliği.
 ozet: Traktör kazalarının başında devrilme ve dönen mile takılma gelir. Devrilme koruma yapısı ile emniyet kemerinin birlikte kullanımını, kuyruk mili koruyucusunu, yokuş ve çamurda sürüşü, alet bağlama ve çocuk yasağı kurallarını anlattık.
 etiketler: traktör güvenliği, devrilme koruma yapısı, kuyruk mili, PTO koruyucusu, emniyet kemeri, çiftlik güvenliği
-gorsel: bekliyor
+gorsel: p32-traktor-guvenlik
 gorsel_alt: Tarlada koruma çerçevesi ve kuyruk mili koruyucusu görünen bir traktör
-urunler: galvaniz-atolye-tezgahi-iskeleti-alt-rafli-250x85x80-cm, galvaniz-depo-rafi-iskeleti-4-katli-191x66x213-cm
+urunler: kati-solucan-gubresi-20-kg, 1-ton-solucan-gubresi-fiyati
 kisaca: Traktör kazalarının en ölümcülü devrilmedir; devrilme koruma yapısı (ROPS) ve emniyet kemeri birlikte kullanıldığında ölüm ya da ağır yaralanma riskini büyük ölçüde azaltır. Kuyruk mili (PTO) koruyucusu her zaman yerinde olmalı, yokuşta ve çamurda yavaş gidilmeli, traktörde yolcu ve çocuk taşınmamalıdır.
 @govde
 Traktör, küçük çiftlikte en çok iş gören makinedir; aynı zamanda en çok ağır kazaya neden olan makinedir. Traktör kullanımında güvenlik bu yüzden ilk öğrenilmesi gereken derstir. Kazaların büyük kısmı iki nedenden gelir: devrilme ve dönen parçalara (özellikle kuyruk miline) kapılma. İkisi de önlenebilir. Traktör kullanımında güvenlik, sürücünün kişisel dikkatine değil, makinenin koruyucu donanımına ve doğru çalışma alışkanlığına dayanır. Aşağıda devrilme korumasını, mil koruyucusunu, yokuş ve çamurda kuralları, alet bağlamayı ve çocuk güvenliğini sırayla anlatıyoruz. Bu yazı yalnızca traktöre odaklanıyor. Motorlu çapa ve diğer makineler için bakım ve güvenlik notlarını [çapa makinesi kış bakımı](/capa-makinesi-kis-bakimi) ve [çim biçme makinesi bakımı](/cim-bicme-makinesi-bakimi) yazılarında bulabilirsiniz.
@@ -176,11 +176,9 @@ Alet bağlarken traktörle alet arasında durmak, geri hareket halinde sıkışm
 
 Traktör tek kişilik bir makinedir. Sürücü koltuğunun yanına ya da çamurluğa çocuk ve yolcu bindirmeyin; devrilmede ve frenlemede düşme olur. Çocukları çalışan traktörün çevresinde bulundurmayın. OSHA'nın tarımda gençler için traktör rehberi, çocukların traktör çalıştırma ve çevresinde bulunma kurallarını ayrıntılandırıyor. Anahtarı traktörden çıkarıp çocukların erişemeyeceği yerde tutmak, istenmeyen çalıştırmayı önler.
 
-[ürün:galvaniz-atolye-tezgahi-iskeleti-alt-rafli-250x85x80-cm]
-
 ## Çalışma düzeni ve bakım
 
-Güvenli traktör kullanımı, bakım düzeniyle birleşir. Her çalışmadan önce lastik basıncı, fren, direksiyon, ışıklar ve koruyucular kontrol edilmeli (lastikler, yağ, yakıt, fren ve koruyucular için kısa bir günlük kontrol listesi tutun). Yorgunluk, alkol ve acele kazaları artırır; yorgun sürücü yokuşta ya da yolda hata yapar. Bakım ve aletlerin düzenli saklanması için atölye tezgahı ve raf gibi düzenleme çözümleri çalışma alanını sade tutar: yerde dolaşan kablo, zincir ve alet tökezleme ve takılma riskini artırır. Ürün bilgisine göre galvaniz atölye tezgahı iskeleti 250 × 85 cm tabla ölçüsüne göre üretilmiştir ve alt kuşağı raf olarak kullanılabilir; tabla ve raf levhası pakete dahil değildir.
+Güvenli traktör kullanımı, bakım düzeniyle birleşir. Her çalışmadan önce lastik basıncı, fren, direksiyon, ışıklar ve koruyucular kontrol edilmeli (lastikler, yağ, yakıt, fren ve koruyucular için kısa bir günlük kontrol listesi tutun). Yorgunluk, alkol ve acele kazaları artırır; yorgun sürücü yokuşta ya da yolda hata yapar. Bakım ve aletlerin düzenli saklanması için atölye tezgahı ve raf gibi düzenleme çözümleri çalışma alanını sade tutar: yerde dolaşan kablo, zincir ve alet tökezleme ve takılma riskini artırır.
 
 ## Yağmurda, gece ve yolda sürüş
 
@@ -230,7 +228,7 @@ seo_baslik: Evde Reçel: Meyve, Şeker ve Pektin Dengesi
 seo_aciklama: Evde reçel nasıl kıvam alır? Meyve, şeker, asit ve pektin dengesi, kaynama noktası, sterilize kavanoz ve su banyosunda işlem süresi, sık yapılan hatalar.
 ozet: Evde reçelin kıvam alması için meyve, şeker, asit ve pektin dengede olmalıdır. Şeker yalnızca tatlandırmaz, kıvam ve saklamayı da sağlar. Dengeyi, pişirme sıcaklığını, sterilize kavanozu, işlem süresini ve eski yöntemlerin riskini anlattık.
 etiketler: reçel, pektin, şeker oranı, kavanoz sterilizasyonu, evde konserve, meyve reçeli
-gorsel: bekliyor
+gorsel: p32-recel
 gorsel_alt: Tezgâhta sıralanmış sıcak kavanozlarda parlak kırmızı çilek reçeli ve yanında kaşık
 urunler: albion-cilek-fidesi-6-adet, hg-cilek-topragi, hasturk-kati-solucan-gubresi
 kisaca: Evde reçelin kıvam alması için meyve, şeker, asit ve pektin dengede olmalıdır; tarifteki şeker oranını düşürmeyin, çünkü şeker hem jelleşmeyi hem saklamayı sağlar. Reçel yüksek ateşte hızla kaynatılır, sıcak ve steril kavanoza doldurulur ve su banyosunda işlem görür. Eski yöntemler (parafin, kavanozu ters çevirme) güvenli değildir.
@@ -254,7 +252,7 @@ Pektin, meyvelerin hücre duvarındaki doğal bir madde. Elma, limon ve böğür
 
 ## Asit: limon suyu neden eklenir?
 
-Asit hem jelleşmeyi destekler hem lezzeti dengeler hem de konservenin güvenliğini sağlar. Minnesota Üniversitesi, su banyosunda konservelemenin yalnızca asitli gıdalarda (pH 4,6 ve altı) uygun olduğunu ve meyvelerin asit düzeyinin değişken olması nedeniyle genellikle şişelenmiş limon suyu eklenmesini önerdiğini yazıyor ([Minnesota Extension, meyve ezmeleri](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/fruit-spreads)). Taze limon suyunun asitliği değişkendir; tarifte yazan miktarı tarif belirtilen limon suyuyla kullanın.
+Asit hem jelleşmeyi destekler hem lezzeti dengeler hem de konservenin güvenliğini sağlar. Minnesota Üniversitesi, su banyosunda konservelemenin yalnızca asitli gıdalarda (pH 4,6 ve altı) uygun olduğunu ve meyvelerin asit düzeyinin değişken olması nedeniyle genellikle şişelenmiş limon suyu eklenmesini önerdiğini yazıyor ([Minnesota Extension, meyve ezmeleri](https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/fruit-spreads)). Taze limon suyunun asitliği değişkendir; tarifte yazan miktarı şişelenmiş limon suyuyla kullanın.
 
 ## Pişirme: hızlı ve tam kaynama
 
@@ -309,7 +307,8 @@ Ticari pektinler toz ve sıvı olarak bulunur ve birbirinin yerine kullanılamaz
 | Meyve | Pektin | Dikkat |
 |---|---|---|
 | Çilek, kiraz, şeftali, kayısı | Düşük | Limon suyu ve pektin gerekir |
-| Vişne, erik | Orta | Asit zaten yüksek; denge iyi |
+| Vişne | Düşük | Asit yüksek; pektin ya da elma gibi pektinli meyve gerekir |
+| Ekşi erik | Yüksek | Asit ve pektin yeterli; olgunluk derecesine dikkat |
 | Elma, ayva | Yüksek | Karışımlarda jel kurucu |
 | Böğürtlen, ahududu | Orta–yüksek | Tohum varsa süzülebilir |
 | Aronia | Orta | Ekşi ve buruk; şeker oranı iyi ayarlanmalı |
@@ -345,7 +344,7 @@ seo_baslik: Meyve Seyreltme: Ağaçta Fazla Meyve Neden Alınır?
 seo_aciklama: Meyve seyreltme neden yapılır? Elma, armut ve şeftalide fazla meyveyi almanın irilik, dal kırılması ve yıl atlama etkisi; ne zaman, hangi aralıkla?
 ozet: Meyve seyreltme, ağaçtaki fazla meyveyi çiçeklenmeden birkaç hafta sonra alarak meyve irisini artırır, dal kırılmasını önler ve ağacın bir yıl çok, ertesi yıl az ürün vermesini (yıl atlama) azaltır. Zamanını, aralığını ve yöntemini anlattık.
 etiketler: meyve seyreltme, elma, şeftali, yıl atlama, meyve irisi, meyve ağacı bakımı
-gorsel: bekliyor
+gorsel: p32-seyreltme
 gorsel_alt: Elma ağacı dalında küçük yeşil meyve salkımı ve elin seyreltme için tuttuğu tek meyve
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Meyve seyreltme, çiçeklenmeden 2–4 hafta sonra ağaçtaki fazla küçük meyveleri elle almaktır. Böylece kalan meyveler iri ve kaliteli olur, dallar yük altında kırılmaz ve ağaç ertesi yıl da çiçek yapar (yıl atlamayı önler). Elma ve armutta salkımda tek meyve ve meyveler arası 15–20 cm, şeftalide 15–25 cm bırakılır.
@@ -370,7 +369,7 @@ Royal Horticultural Society de yıl atlamanın nedenini açıklıyor: Meyveler g
 
 Zamanlama kritiktir. Penn State Extension, meyve seyreltmenin çiçeklenmeden sonraki 2–4 hafta içinde yapılmasını ve bundan geç yapılırsa yarar sağlamadığını belirtiyor ([Penn State Extension, ev bahçesinde neden meyve yok](https://extension.psu.edu/home-orchards-why-is-there-no-fruit-on-my-tree)). Oregon State, elmada tam çiçeklenmeden 3–4 hafta içinde; sabit gün kuralıyla elma ve Asya armudunda tam çiçekten itibaren 45 gün, şeftalide 60 gün içinde yapılmasını öneriyor. Erken seyreltme yıl atlayan çeşitlerde ertesi yılın çiçeğini de artırır.
 
-Pratik yaklaşım: Doğal meyve dökümü (haziran dökümü) bittikten sonra, meyve fındık ile ceviz arası büyüklükte iken yapın. Hava ılıksa bu çiçeklenmeden yaklaşık 3–5 hafta sonrasıdır. Türkiye'de ılık kıyılarda nisanın sonu–mayıs, iç bölgelerde mayıs–haziran uygun olabilir; kendi ağacınızın çiçeklenme tarihini not edip buna göre sayın.
+Pratik yaklaşım: Haziran dökümünü beklemeden, meyve fındık büyüklüğüne geldiğinde başlayın. Hava ılıksa bu çiçeklenmeden yaklaşık 2–4 hafta sonrasıdır; doğal döküm sonrasına bırakılan seyreltme hem irilik hem ertesi yılın çiçeği için geç kalır. Türkiye'de ılık kıyılarda nisanın sonu–mayıs, iç bölgelerde mayıs–haziran uygun olabilir; kendi ağacınızın çiçeklenme tarihini not edip buna göre sayın.
 
 ## Meyve seyreltme: aralık nasıl bırakılır?
 
@@ -382,12 +381,12 @@ Aralık meyve türüne göre değişir. Oregon State ve Penn State kaynakları �
 | Şeftali, nektarin | 15–25 cm (6–10 inç) | Oregon State; Penn State 20–30 cm (8–12 inç) |
 | Kayısı, erik | Dalda 5–10 cm meyve arası | Genel uygulama; çeşide göre |
 
-Kaynaklar arasında kısmi farklar var; en iri meyvenin hedeflendiği durumda geniş aralığı, bol ürünün istendiği durumda dar aralığı seçersiniz. Ayrıca Illinois yayımlarına göre dalın çevresine göre hesaplanan ölçüt (yaklaşık 8–10 meyve/cm dal çevresi) de kullanılıyor. Büyük, düzgün ve sağlam meyveyi bırakmak, konumundan önce gelir.
+Kaynaklar arasında kısmi farklar var; en iri meyvenin hedeflendiği durumda geniş aralığı, bol ürünün istendiği durumda dar aralığı seçersiniz. Büyük, düzgün ve sağlam meyveyi bırakmak, konumundan önce gelir.
 
 ## Elle seyreltme adım adım
 
 ::: adimlar
-Doğru zamanı bekleyin | Haziran dökümü bittiğinde, meyve fındık boyundayken başlayın.
+Doğru zamanı seçin | Çiçeklenmeden 2–4 hafta sonra, meyve fındık boyundayken başlayın.
 Hasarlı ve küçük meyveleri alın | Kurtlu, bozuk, deforme ve çok küçük meyveleri önce ayıklayın.
 Salkımda en iri olanı bırakın | Elma ve armutta salkımın ortasındaki kral meyve ya da en iri ve düzgün olanı tutun.
 Aralığı ölçün | Eliniz ya da bir cetvelle meyveler arası mesafeyi ayarlayın.
@@ -405,7 +404,7 @@ Meyveyi çekip koparmak yerine sapından makas ya da başparmakla çevirerek al�
 
 ## Seyreltmeyi ağaç türüne ve yaşa göre planlamak
 
-Genç ağaç (1–3 yıl) ilk yıllarda meyve yükünü taşımaya hazır değildir; ilk meyveleri tamamen almak köklenmeyi güçlendirir. Dört beş yaşından itibaren ağaç kapasitesinin yarısı kadar meyveye izin verilir. Olgun ağaçta seyreltme her yıl rutin hale gelir. Elma ağacının dikimi ve genel bakımı için [elma ağacı yetiştirme](/elma-agaci-yetistirme) yazısına, şeftali ağacının budanması ve meyve dallarının yönetimi için [şeftali budama](/seftali-budama) yazısına bakabilirsiniz. Budama ve seyreltme birlikte ağacın dengesini kurar.
+Genç ağaç (1–3 yıl) ilk yıllarda meyve yükünü taşımaya hazır değildir; ilk meyveleri tamamen almak köklenmeyi güçlendirir. Ağaç büyüdükçe meyve yükü yavaş yavaş artırılır; ilk verim yıllarında ağacı tam yükle bırakmamak gelişimini korur. Olgun ağaçta seyreltme her yıl rutin hale gelir. Elma ağacının dikimi ve genel bakımı için [elma ağacı yetiştirme](/elma-agaci-yetistirme) yazısına, şeftali ağacının budanması ve meyve dallarının yönetimi için [şeftali budama](/seftali-budama) yazısına bakabilirsiniz. Budama ve seyreltme birlikte ağacın dengesini kurar.
 
 ## Seyreltme sonrası bakım
 
@@ -439,10 +438,10 @@ S: Meyve seyreltme neden yapılır?
 C: Kalan meyvelerin iri ve kaliteli olması, dalların yük altında kırılmaması ve ağacın ertesi yıl da çiçek yapması (yıl atlamanın önlenmesi) için. Seyreltilmeyen ağaç çok sayıda küçük meyve tutar.
 
 S: Meyve seyreltme ne zaman yapılır?
-C: Çiçeklenmeden yaklaşık 2–4 hafta sonra, doğal haziran dökümünden sonra, meyve fındık ile ceviz arası olunca. Elmada tam çiçekten 3–4 hafta, şeftalide en geç yaklaşık 60 gün içinde. Geç seyreltme yarar sağlamaz.
+C: Çiçeklenmeden yaklaşık 2–4 hafta sonra, meyve fındık büyüklüğündeyken; haziran dökümünü beklemeden. Elmada tam çiçekten 3–4 hafta, şeftalide en geç yaklaşık 60 gün içinde. Geç seyreltme yarar sağlamaz.
 
 S: Elmada meyveler arası kaç cm bırakılır?
-C: Salkımda tek meyve bırakılır ve meyveler arası yaklaşık 15–20 cm (6–8 inç) olur; Penn State 15–25 cm öneriyor. Şeftalide 15–25 cm bırakılır. Çeşide ve hedeflenen irilige göre ayarlayın.
+C: Salkımda tek meyve bırakılır ve meyveler arası yaklaşık 15–20 cm (6–8 inç) olur; Penn State 15–25 cm öneriyor. Şeftalide 15–25 cm bırakılır. Çeşide ve hedeflenen iriliğe göre ayarlayın.
 
 S: Yıl atlama nedir?
 C: Ağacın bir yıl çok, ertesi yıl az meyve vermesidir. Bol ürün yılında meyvelerin tohumları ertesi yılın çiçek tomurcuğu oluşumunu baskılar. Erken ve yeterli seyreltme bu döngüyü kırmaya yardım eder.
@@ -458,7 +457,7 @@ seo_baslik: Ağaç Domatesi Yetiştirmek: Soğuk ve Verim Rehberi
 seo_aciklama: Ağaç domatesi yetiştirmek için iklim, don sınırı, rüzgâr, toprak, ilk meyve süresi ve verim. Türkiye'de hangi bölgede, saksıda nasıl denenir?
 ozet: Ağaç domatesi (tamarillo, Solanum betaceum), subtropikal iklimi seven, dona ve rüzgâra duyarlı, birkaç yılda meyveye giren bir çalıdır. İklim isteğini, don sınırını, toprağı, sulamayı, verim bilgilerini ve Türkiye'de saksıda deneme yolunu kaynak sınırlarıyla anlattık.
 etiketler: ağaç domatesi, tamarillo, Solanum betaceum, subtropikal meyve, saksıda meyve, soğuğa dayanım
-gorsel: bekliyor
+gorsel: p32-agac-domatesi
 gorsel_alt: Dalında asılı duran kırmızı oval ağaç domatesi meyveleri ve geniş yeşil yapraklar
 urunler: hg-fidan-topragi, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Ağaç domatesi (tamarillo) subtropikal iklimi sever; yıllık ortalama sıcaklığın 15–20 °C olduğu, donsuz, rüzgârsız yerlerde yetişir. Bir ansiklopedik kaynağa göre −2 °C altındaki donu ve kuraklığı kaldırmaz; genç bitki özellikle hassastır. Ağaç 1,5–2 yılda meyveye girer. Soğuk bölgelerde saksıda ve korumalı denenebilir.

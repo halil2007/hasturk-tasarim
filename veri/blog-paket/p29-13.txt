@@ -9,12 +9,12 @@ seo_baslik: Meyve Ağacı Çiçek Dönemi Bakımı: Ne Yapılmaz?
 seo_aciklama: Meyve ağacı çiçek dönemi bakımı nasıl yapılır? Çiçeklenmede ilaçlama, azot, budama ve sulama hataları, arı ve tozlaşma, çiçek donu önlemleri ve yağmur riski.
 ozet: Meyve ağacı çiçek dönemi bakımı, yapılacak işlerden çok yapılmayacak şeylerle ilgilidir: Çiçekteyken ilaçlama, fazla azot, sert budama ve ani su değişimi meyve tutumunu bozar. Arıya ve tozlaşmaya yer açmanın, çiçek donuna karşı hazırlığın ve yağışlı havanın riskinin yollarını anlattık.
 etiketler: çiçeklenme dönemi, meyve ağacı bakımı, tozlaşma, çiçek donu, arı, meyve tutumu
-gorsel: bekliyor
+gorsel: p29-meyve-agaci
 gorsel_alt: Beyaz ve pembe çiçeklerle dolu bir elma ağacı dalında konan arı
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Meyve ağacı çiçek dönemi bakımında dört şeyden kaçının: çiçek açmışken ilaçlama yapmak (arılara zarar verir), aşırı azotlu gübre vermek, sert budama yapmak ve ani, aşırı sulama. Arıyı ve tozlaşmayı koruyun, çiçek donu için örtü ya da koruma hazırlayın. Çiçeklerin çoğunun dökülmesi normaldir; meyve tutumu çiçeğin yalnız küçük bir bölümüdür.
 @govde
-Mart sonu ve nisan, meyve bahçelerinin en güzel, aynı zamanda en nazik zamanıdır. Ağaçlar çiçekle kaplanır; bu çiçeklerin bir kısmı meyve olacaktır. Çiçeklenme dönemi, yılın verimini belirleyen birkaç haftadır ve bu haftalarda yapılacak yanlışlar hasadı doğrudan etkiler. Meyve ağacı çiçek dönemi bakımı bu yüzden "ne yapılmalı"dan çok "ne yapılmamalı" ile ilgilidir. Aşağıda çiçeklenmede en sık yapılan hataları, tozlaşmayı nasıl destekleyeceğinizi ve çiçek donu ile yağmura karşı ne yapacağınızı anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Mart sonu ve nisan, meyve bahçelerinin en güzel, aynı zamanda en nazik zamanıdır. Ağaçlar çiçekle kaplanır; bu çiçeklerin bir kısmı meyve olacaktır. Çiçeklenme dönemi, yılın verimini belirleyen birkaç haftadır ve bu haftalarda yapılacak yanlışlar hasadı doğrudan etkiler. Meyve ağacı çiçek dönemi bakımı bu yüzden "ne yapılmalı"dan çok "ne yapılmamalı" ile ilgilidir. Aşağıda çiçeklenmede en sık yapılan hataları, tozlaşmayı nasıl destekleyeceğinizi ve çiçek donu ile yağmura karşı ne yapacağınızı anlattık. Meyve türlerinde bölgesel öneriler için [Bakanlığın araştırma enstitüleri sayfası](https://arastirma.tarimorman.gov.tr/) yol gösterir.
 
 ## Meyve ağacı çiçek dönemi bakımının temeli: çiçekten meyveye
 
@@ -107,7 +107,7 @@ seo_baslik: Asma Terbiye Sistemleri: Goble, Telli ve Çardak
 seo_aciklama: Asma terbiye sistemleri nelerdir? Goble, telli (kordon) ve çardak sistemlerinin verim, işçilik, budama ve iklim farkı, kuruluş adımları ve seçim ölçütleri.
 ozet: Asma terbiye sistemleri, asmanın hangi biçimde büyüyüp budanacağını belirler. Goble, telli ve çardak sistemlerinin nasıl çalıştığını, verim, işçilik, makine ve iklim farkını, kuruluş adımlarını ve bahçenize hangisinin uyduğunu karşılaştırdık.
 etiketler: asma terbiye, goble, telli terbiye, çardak, bağ kurmak, asma budama
-gorsel: bekliyor
+gorsel: p29-asma-terbiye
 gorsel_alt: Üç yanda sıralanmış goble biçiminde, telle yükseltilmiş ve çardak biçimli asma sistemleri
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Asma terbiye sistemleri üçe ayrılır: Goble, asmayı desteksiz, kısa gövdeli çalı biçiminde büyütür; kuru ve sıcak bölgelerde yaygındır. Telli sistem asmayı sıralı tellere yönlendirir ve makineli işe uyar. Çardak, asmayı yüksek bir tavanda yayar; yüksek verim ve gölge sağlar ama işçilik ister. Seçim iklime, çeşide ve işçiliğe bağlıdır.
@@ -201,12 +201,12 @@ seo_baslik: Zeytin Aylık Bakım Takvimi: Aylara Göre İşler
 seo_aciklama: Zeytin aylık bakım takvimi: budama, gübreleme, sulama, zararlı gözlemi, çiçeklenme, hasat ve hasat sonrası işleri ay ay, bölge farkıyla anlatıldı.
 ozet: Zeytin aylık bakım takvimi, ağacın yıl boyu ihtiyaç duyduğu işleri aylara dağıtır: Kış sonu budama ve gübre, ilkbaharda sulama ve çiçeklenme hazırlığı, yazın su ve zararlı gözlemi, sonbaharda hasat ve hasat sonrası bakım. Ay ay işleri ve bölge farkını tablo ile verdik.
 etiketler: zeytin bakımı, zeytin takvimi, zeytin budama, zeytin gübreleme, zeytin hasadı, zeytin sulama
-gorsel: bekliyor
+gorsel: p29-zeytin-aylik
 gorsel_alt: Ege'de eski bir zeytin bahçesinde ilkbahar günü, toprağı işlenmiş ağaçlar
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-fidan-topragi
 kisaca: Zeytin aylık bakım takvimi şöyle özetlenir: Ocak-şubatta budama ve gübre planı, mart-nisanda toprak işleme ve ilk gübre, mayısta çiçeklenme ve sulama hazırlığı, haziran-ağustosta sulama ve zararlı gözlemi, eylülde hasat hazırlığı, ekim-aralıkta hasat ve hasat sonrası bakım. Tarihler Ege ve Marmara için yaklaşıktır; bölgeye göre kayar.
 @govde
-Zeytin ağacı yıllarca yaşar ve bakımsız da ürün verir; ama düzenli bakım gören ağaç daha çok ve daha düzenli verim verir. Bakımın zorluğu, işlerin yıla dağılmasındadır: Her mevsimin kendi görevi vardır ve bir görevi atlamak bir sonraki mevsime yansır. Zeytin aylık bakım takvimi bu işleri ay ay sıralar. Tarihler Ege ve Marmara kıyısı için yaklaşıktır; Akdeniz ve Güneydoğu'da bir iki hafta erken, iç kesimde ve yüksek rakımlıda geç olur. Aşağıda her dönemin işlerini ve nedenlerini anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Zeytin ağacı yıllarca yaşar ve bakımsız da ürün verir; ama düzenli bakım gören ağaç daha çok ve daha düzenli verim verir. Bakımın zorluğu, işlerin yıla dağılmasındadır: Her mevsimin kendi görevi vardır ve bir görevi atlamak bir sonraki mevsime yansır. Zeytin aylık bakım takvimi bu işleri ay ay sıralar. Tarihler Ege ve Marmara kıyısı için yaklaşıktır; Akdeniz ve Güneydoğu'da bir iki hafta erken, iç kesimde ve yüksek rakımlıda geç olur. Aşağıda her dönemin işlerini ve nedenlerini anlattık. Zeytin çalışmaları için [Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına](https://arastirma.tarimorman.gov.tr/) de bakabilirsiniz.
 
 ## Zeytinin yıllık döngüsü
 
@@ -222,7 +222,7 @@ Florida Üniversitesi (UF/IFAS) zeytini bir yıl bol, ertesi yıl hafif ürün v
 | Şubat | Budama (soğuk bölgede mart), gübre planı, toprak analizi | Don bitmeden sert budama yapmayın |
 | Mart | Budamayı bitirin, ilk gübre, toprak işleme | Ağaç uyanıyor |
 | Nisan | Toprak işleme, ot kontrolü, hastalık gözlemi | Tomurcuklar şişiyor |
-| Mayıs | Çiçeklenme, gübre (azot), sulama hazırlığı | Çiçekte ilaçlama yapmayın |
+| Mayıs | Çiçeklenme, sulama hazırlığı | Çiçekte ilaçlama yapmayın; azotu abartmayın |
 | Haziran | Meyve tutumu, ilk sulama | Kurak bölgede sulama başlar |
 | Temmuz | Düzenli sulama, zararlı gözlemi | Zeytin sineği takibi |
 | Ağustos | Sulama, zararlı ve hastalık gözlemi | Meyve irileşiyor |
@@ -292,12 +292,12 @@ seo_baslik: Antep Fıstığı Bahar Bakımı: Tomurcuktan Çiçeğe
 seo_aciklama: Antep fıstığı bahar bakımı nasıl yapılır? Tomurcuk uyanışı, don riski, erkek ve dişi ağaçta tozlaşma, gübre, sulama ve budama için ilkbahar planı.
 ozet: Antep fıstığı bahar bakımı, tomurcuk uyanışından çiçeklenmeye kadar olan dönemdeki don riski, erkek ve dişi ağacın tozlaşması, gübre ve sulama kararları ve zararlı gözlemini kapsar. İki evcikli bu ağacın ilkbahar işlerini sırayla ve dikkat edilecek noktalarla anlattık.
 etiketler: antep fıstığı, fıstık bahçesi, ilkbahar bakımı, tozlaşma, çiçek donu, periyodisite
-gorsel: bekliyor
+gorsel: p29-antep-fistigi
 gorsel_alt: İlkbaharda tomurcukları açılmaya başlayan, kuru ve taşlı yamaçta duran antep fıstığı ağaçları
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hg-fidan-topragi
 kisaca: Antep fıstığı bahar bakımı, tomurcuklar uyanırken başlar: Don riskini izleyin, erkek ve dişi ağaçların çiçeklenme zamanını kontrol edin, olgun organik madde ve ölçülü azot verin, gerekirse hafif sulayın ve zararlıları gözleyin. Antep fıstığı iki evciklidir; dişi ağaçların meyve vermesi rüzgârla taşınan erkek ağaç poleniyle olur.
 @govde
-Antep fıstığı, kurak ve sıcak yamaçların ağacıdır. Kış boyunca yaprağını döker ve dinlenir; mart-nisanda tomurcukları şişer, çiçekler ve yeni yapraklar birlikte çıkar. Ağacın bir yılda alacağı verim, bu birkaç haftada belirlenir. Antep fıstığı bahar bakımı bu yüzden don, tozlaşma ve besin dengesi etrafında dönen bir iştir. Aşağıda antep fıstığı bahar bakımının işlerini sırayla anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/).
+Antep fıstığı, kurak ve sıcak yamaçların ağacıdır. Kış boyunca yaprağını döker ve dinlenir; mart-nisanda tomurcukları şişer, çiçekler ve yeni yapraklar birlikte çıkar. Ağacın bir yılda alacağı verim, bu birkaç haftada belirlenir. Antep fıstığı bahar bakımı bu yüzden don, tozlaşma ve besin dengesi etrafında dönen bir iştir. Aşağıda antep fıstığı bahar bakımının işlerini sırayla anlattık. Antep fıstığı çeşitleri ve bakımı üzerine çalışmalar [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/) sayfasından izlenebilir.
 
 ## Antep fıstığı nasıl bir ağaç?
 
@@ -372,12 +372,12 @@ seo_baslik: Nar Bahçesi Kurmak: Çeşit, Mesafe ve Sulama
 seo_aciklama: Nar bahçesi kurmak için iklim ve toprak seçimi, çeşit, dikim aralığı, çukur hazırlığı, damla sulama ve ilk yıllarda şekil verme için adım adım plan.
 ozet: Nar bahçesi kurmak, sıcak yazlı ve ılık kışlı bir bölgede süzek toprağı, uygun çeşidi, sağlıklı fidanı ve damla sulamayı bir araya getirmektir. İklim ve toprak isteğini, çeşit seçimini, dikim aralığını, çukur hazırlığını, sulamayı ve ilk yıllarda şekil vermeyi anlattık.
 etiketler: nar bahçesi, nar fidanı, hicaz nar, damla sulama, meyve bahçesi kurmak, dikim aralığı
-gorsel: bekliyor
+gorsel: p29-nar-bahcesi
 gorsel_alt: Sıra sıra dizilmiş genç nar fidanları ve her birinin yanından geçen damla sulama hortumu
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Nar bahçesi kurmak için sıcak yazlı, ılık kışlı bir yer, süzek ve derin toprak seçin. Fidanlar sertifikalı fidanlıktan alınır, çoğunlukla 4,5-6 metre aralıkla dikilir ve damla sulamayla beslenir. Nar çok gövdeli şekillendirilir. Soğuk kışlar genç ağaca zarar verir; ilk yıllarda koruma ve düzenli su önemlidir.
 @govde
-Nar, Anadolu'nun en eski meyvelerinden biridir; sıcak, güneşli yamaçlarda ve kurak yazlarda bile iyi verim verir. Bir nar bahçesi bir kez kurulduğunda onlarca yıl ürün verir; bu yüzden kuruluş aşamasındaki kararlar uzun vadeli sonuçlar doğurur. Nar bahçesi kurmak yer seçimi, çeşit, fidan, dikim ve sulama olmak üzere beş adımdan oluşur. Aşağıda her adımı sırayla anlattık. Genel tarım bilgisi için Tarım ve Orman Bakanlığı araştırma enstitülerinin yayınlarına bakabilirsiniz: [TAGEM araştırma enstitüleri](https://arastirma.tarimorman.gov.tr/). Ağacın bakımı için [nar ağacı bakımı](/nar-agaci-bakimi) ve budama için [nar budama](/nar-budama) yazılarına da bakabilirsiniz.
+Nar, Anadolu'nun en eski meyvelerinden biridir; sıcak, güneşli yamaçlarda ve kurak yazlarda bile iyi verim verir. Bir nar bahçesi bir kez kurulduğunda onlarca yıl ürün verir; bu yüzden kuruluş aşamasındaki kararlar uzun vadeli sonuçlar doğurur. Nar bahçesi kurmak yer seçimi, çeşit, fidan, dikim ve sulama olmak üzere beş adımdan oluşur. Aşağıda her adımı sırayla anlattık. Nar çeşitleri ve bölge uyumu için [Bakanlığın araştırma enstitülerinin yayınları](https://arastirma.tarimorman.gov.tr/) faydalı bir kaynaktır. Ağacın bakımı için [nar ağacı bakımı](/nar-agaci-bakimi) ve budama için [nar budama](/nar-budama) yazılarına da bakabilirsiniz.
 
 ## Nar bahçesi kurmak: yer seçimi, iklim ve toprak
 

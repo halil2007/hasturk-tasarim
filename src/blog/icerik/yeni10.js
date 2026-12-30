@@ -119,7 +119,9 @@ Guano, içeriği yarasaların beslenme şekline ve olgunlaşma süresine göre d
 | Uygun zaman | Dikim, saksı değişimi, sezon başı | Çiçeklenme ve meyve dönemi |
 | Kullanım sıklığı | Sezonda 1-2 kez | Etikete göre 2-3 haftada bir |
 
-[ürün:guanokalong-yarasa-gubresi-toz,guanokalong-extract-sivi-guano-gubresi]
+Guano yerine daha yumuşak etkili organik bir seçenek arıyorsanız katı ve sıvı solucan gübresi de aynı iki kullanım biçimini sunar: toprağa karıştırmak ve sulama suyuyla vermek.
+
+[ürün:hasturk-sivi-solucan-gubresi]
 
 ## Toz guano nasıl kullanılır?
 
@@ -183,7 +185,7 @@ C: Hayır, yarasa gübresi doğal kaynaklı bir organik gübredir.`,
     kategori: 'toprak-rehberi',
     baslik: 'Torf Nedir, Hangi Torf Seçilmeli? Ham, Asidik ve Fide Torfu',
     ozet: 'Torfun ne olduğunu, ham, asidik ve fide torfu arasındaki farkları, hangi bitki için hangi torfun seçileceğini ve kullanım ipuçlarını anlattık.',
-    seo_aciklama: 'Torf nedir, hangi torf seçilmeli? Ham torf, asidik torf ve fide torfu farkları; saksı, fide ve asit seven bitkiler için doğru torf seçimi ve kullanım ipuçları.',
+    seo_aciklama: 'Torf nedir, hangi torf seçilmeli? Ham torf, asidik torf ve fide torfu farkları; saksı, fide ve asit seven bitkiler için doğru torf seçimi.',
     odak: 'torf',
     etiketler: 'torf, asidik torf, fide torfu, ham torf, saksı toprağı',
     gorsel: '/blog-statik/foto/torf.webp',
@@ -418,7 +420,7 @@ Paşa kılıcı köklerinin saksıyı sıkıca doldurmasından hoşlanır; çok 
 
 İlkbahar ve yaz aylarında ayda bir, yeşil yapraklı bitkiler için uygun bir sıvı besini etiketteki oranın yarısıyla vermek yeterlidir. Sonbahar ve kış aylarında gübreye ara verin.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Paşa kılıcı nasıl çoğaltılır?
 

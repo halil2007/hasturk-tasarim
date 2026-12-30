@@ -9,7 +9,7 @@ seo_baslik: Akvaryum Bitki Toprağı ve Kum Seçimi
 seo_aciklama: Akvaryum bitki toprağı mı kum mu? Besin tutan toprak, inert kum ve çakılın farkı, köklü bitkiler için katmanlama, zemin derinliği ve kök tableti.
 ozet: Akvaryum bitki toprağı, kök yoluyla beslenen bitkiler için besin tutan zemindir; kum ve çakıl ise besin tutmaz. Hangi bitkinin hangi zemini istediğini, tane büyüklüğünü, zemin derinliğini, katmanlamayı, kök tabletiyle takviyeyi ve bahçe toprağını neden kullanmamak gerektiğini anlattık.
 etiketler: akvaryum, akvaryum toprağı, akvaryum kumu, su bitkisi, kök tableti, zemin derinliği, kılıç bitkisi, kriptokorin
-gorsel: bekliyor
+gorsel: p28-akvaryum-bitki
 gorsel_alt: Yarısı kesit görünümlü akvaryumda alt katmanda koyu besin toprağı, üstünde ince kum ve kökleri zemine inen su bitkileri
 urunler: genel-saksi-topragi-ozel-karisim
 kisaca: Akvaryum bitki toprağı (killi, besin tutan aktif zemin), kök yoluyla beslenen bitkilere (kılıç bitkisi, kriptokorin, vallisneria) uygundur; düz kum ve çakıl ise besin tutmaz, gövde ve rizomla beslenen bitkiler ile sıvı gübrede yeterli olur. Yaygın öneri 5–10 cm zemin derinliğidir; bahçe toprağı kullanılmaz.
@@ -59,9 +59,7 @@ Zeminin su kimyasına etkisi de unutulmamalıdır. Kireç içeren çakıl ve kum
 
 ## Bahçe toprağı ve saksı toprağı neden kullanılmaz?
 
-Sık yapılan hata, bahçeden ya da saksı toprağından zemin yapmaktır. Bahçe toprağı su altında dağılır, suyu bulandırır, çürüyen organik madde nedeniyle amonyak ve yosun artışı yaratabilir. Gübre katkılı saksı toprakları ise suya hızla besin salar; balık ve yosun dengesi bozulur. Akvaryum zemini olarak tasarlanmış ürünler, suda dağılmayacak ve suya kontrolsüz madde vermeyecek şekilde hazırlanır. Saksı bitkileriniz için toprak seçimini [hangi bitki hangi toprağı sever](/hangi-bitki-hangi-topragi-sever) ve [saksı toprağı nasıl hazırlanır](/saksi-topragi-nasil-hazirlanir) yazılarında bulabilirsiniz; ama akvaryumda ayrı bir zemin kullanın. Saksı bitkileri için genel amaçlı karışımın ürün açıklamasında solucan gübreli özel karışım olarak tanımlanması da onun akvaryum değil saksı kullanımına göre hazırlandığını gösterir.
-
-[ürün:genel-saksi-topragi-ozel-karisim]
+Sık yapılan hata, bahçeden ya da saksı toprağından zemin yapmaktır. Bahçe toprağı su altında dağılır, suyu bulandırır, çürüyen organik madde nedeniyle amonyak ve yosun artışı yaratabilir. Gübre katkılı saksı toprakları ise suya hızla besin salar; balık ve yosun dengesi bozulur. Akvaryum zemini olarak tasarlanmış ürünler, suda dağılmayacak ve suya kontrolsüz madde vermeyecek şekilde hazırlanır. Saksı bitkileriniz için toprak seçimini [hangi bitki hangi toprağı sever](/hangi-bitki-hangi-topragi-sever) ve [saksı toprağı nasıl hazırlanır](/saksi-topragi-nasil-hazirlanir) yazılarında bulabilirsiniz; ama akvaryumda ayrı bir zemin kullanın.
 
 Bu bölümdeki uyarı kesin bir yasak değil, güvenli bir varsayılandır: Deneyimli akvaristlerin bazıları ince bir bahçe toprağı tabakasını bir kum örtüsüyle birlikte kullanır; ancak bu yöntem dikkatli hazırlık, çürüme riskini bilmeyi ve yosun yönetimini gerektirir. Yeni başlayanlar için hazır akvaryum zemini ya da düz kum ve çakıl daha güvenlidir.
 
@@ -82,6 +80,10 @@ Karışık tanklarda (bir kısım köklü, bir kısım bağlanan bitki) katmanla
 ## İlk haftalar ve yeni kurulum
 
 Yeni kurulan akvaryumda besin toprağı suya amonyak ve besin salabilir; bu ilk haftalarda yosunu ve su bulanıklığını artırır. Zemini suya koymadan önce üreticinin talimatına göre yıkamak ya da ıslatmak, kurulumdan sonra kısmi su değişimleri yapmak ve ışık süresini kısa tutmak ilk dönemin riskini azaltır. Balık eklemeden önce suyu birkaç gün döngüye bırakmak da iyi bir pratiktir. Bu aşamada acele, çoğu başlangıç akvaryumunun sorunlarının kaynağıdır.
+
+Kısmi su değişiminde çıkan akvaryum suyunu dökmek yerine saksı bitkilerini sulamakta kullanabilirsiniz; balık tedavisi için ilaç eklenmiş suyu bitkiye vermeyin. Bu saksılar için gübre katkılı, genel amaçlı bir saksı toprağı uygundur; aynı toprak, yukarıda anlatılan nedenlerle akvaryumun içine konmaz.
+
+[ürün:genel-saksi-topragi-ozel-karisim]
 @sss
 S: Akvaryum bitki toprağı mı kum mu seçmeliyim?
 C: Köklü bitkiler (kılıç bitkisi, kriptokorin, vallisneria) için besin tutan akvaryum toprağı ya da katmanlama daha uygundur. Anubias, java eğreltisi ve java yosunu gibi bağlanan bitkiler için düz kum ya da ince çakıl ve sıvı gübre yeterlidir.
@@ -106,7 +108,7 @@ seo_baslik: Yaban Turpu Yetiştirme: Kökten Çoğaltma ve Hasat
 seo_aciklama: Yaban turpu yetiştirme nasıl yapılır? Kök parçasıyla çoğaltma, erken ilkbahar dikimi, aralık ve derinlik, sonbahar hasadı ve yayılmayı sınırlama.
 ozet: Yaban turpu yetiştirme tohumla değil kök parçalarıyla yapılır. Erken ilkbaharda 20–23 cm kök parçası dikilir, sonbaharda don sonrası hasat edilir. Dikim aralığı ve derinliği, yan köklerin yeniden dikimi, nemli kumda saklama ve toprakta kalan parçadan yayılmayı sınırlama yöntemleri anlatıldı.
 etiketler: yaban turpu, horseradish, kök parçası, kök çoğaltma, hasat, saklama, işgalci bitki
-gorsel: bekliyor
+gorsel: p28-yaban-turpu
 gorsel_alt: Toprağa eğik dikilmiş yaban turpu kök parçaları ve yanında sökülmüş kalın beyaz-kahverengi kök
 urunler: hg-bol-verimli-sebze-topragi
 kisaca: Yaban turpu yetiştirme kök parçasıyla (set) yapılır: Erken ilkbaharda toprak işlenebilir olunca yaklaşık 20–23 cm kök parçaları 30 cm aralıkla dikey ya da 45 derece eğik dikilir, kökün üst ucu toprak seviyesinde ya da hemen altında olur. Don sonrası sonbaharda hasat edilir. Toprakta kalan küçük parça yeniden sürdüğü için yayılma kontrol edilmelidir.
@@ -193,7 +195,7 @@ seo_baslik: Kullanılmış Mantar Kompostu Bahçede Nasıl Kullanılır?
 seo_aciklama: Mantar kompostu bahçede nasıl kullanılır? Tuz ve pH riski, 6 ay dinlendirme, asit seven bitkilerden uzak tutma, toprak testi ve alternatif kompostlar.
 ozet: Kullanılmış mantar kompostu organik madde sağlar ama taze hâlinde çözünür tuz içerebilir ve toprağı alkalileştirebilir. Penn State en az altı ay dinlendirmeyi, RHS ölçülü kullanımı ve asit seven bitkilerden uzak tutmayı öneriyor. Toprak testi, kullanım yerleri ve dikkat edilecekler anlatıldı.
 etiketler: mantar kompostu, kullanılmış mantar substratı, toprak düzenleyici, organik madde, tuzluluk, pH, malç, kompost
-gorsel: bekliyor
+gorsel: p28-mantar-kompostu
 gorsel_alt: Elle tutulan koyu renkli, nemli ve ufalanan kullanılmış mantar kompostu ile arkasında sebze tarhı
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Mantar kompostu (kullanılmış mantar substratı) organik madde kazandırır, ama taze hâlinde çözünür tuz taşıyabilir. Penn State tuza duyarlı bitkilerde taze kullanımdan kaçınmayı ve çoğu bahçe için en az altı ay dinlendirilmiş materyali öneriyor; RHS sık ve ağır kullanımın toprağı alkalileştirebileceğini, asit seven bitkilerden uzak tutulmasını söylüyor.
@@ -271,9 +273,9 @@ seo_baslik: Kimyasal Gübre Depolama: Nem, Isı ve Yanıcılık
 seo_aciklama: Kimyasal gübre depolama nasıl yapılır? Kuru ve havadar yer, yerden yükseltme, yanıcı maddelerden ayırma, topaklanma, yangın riski ve etiket bilgisi.
 ozet: Kimyasal gübre depolama üç risk etrafında kurulur: nem (topaklanma ve bozulma), ısı ve yanıcı maddeyle temas (yangın) ile kirlenme. Gübreleri kuru, havadar bir yerde yerden yükseltilmiş olarak, yanıcı malzemelerden ayrı saklamak gerekir. Missouri Üniversitesi amonyum nitrat yangınlarında köpük ve kuru kimyasalın etkisiz kaldığını belirtiyor.
 etiketler: gübre depolama, kimyasal gübre, topaklanma, yangın güvenliği, nem, depo, güvenlik bilgi formu
-gorsel: bekliyor
+gorsel: p28-kimyasal-gubre
 gorsel_alt: Kuru ve havadar depoda yerden yükseltilmiş raflarda sıralanmış etiketli gübre çuvalları
-urunler: galvaniz-depo-rafi-iskeleti-4-katli-191x66x213-cm
+urunler: serinova-bahce-depolama-sandigi-320-l-kapakli
 kisaca: Kimyasal gübre depolamada üç risk vardır: nem (topaklanma), ısı ve yanıcı maddeyle temas (yangın), kirlenme. Gübreyi kuru, havadar bir yerde, yerden yükseltilmiş ve ağzı kapalı saklayın; yakıt ve organik malzemeden ayırın, farklı gübreleri karıştırmayın. Amonyum nitrat yangınlarında köpük ve kuru kimyasal etkisizdir.
 @govde
 Gübre çuvalı evin garajında, tarlanın kenarındaki depoda, hatta balkonda bir köşede uzun süre bekler. Çoğu kişi bunu bir güvenlik konusu olarak düşünmez; oysa gübre, doğru saklanmadığında bozulur, topaklaşır, bitkiye zarar veren bir hâle gelir ve bazı türlerinde yangın riski taşır. Kimyasal gübre depolama bu yüzden hem tasarruf hem güvenlik konusudur: Nemlenmiş gübrenin yarısı çöpe gider, kontrolsüz depolanan bir gübre ise bir yangında ciddi sorun yaratır. Bu yazı depolamanın üç temel riskini, ev ve küçük çiftlik ölçeğinde alınacak önlemleri ve kaynaklarda bulduğumuz bilgileri anlatıyor. Önemli uyarı: Bu yazı genel güvenlik ilkelerini anlatır; belirli gübrelerin (özellikle amonyum nitrat gibi riskli türlerin) satışı, taşınması ve depolanması ülkemizde ayrıca düzenlenmiş olabilir. Bu düzenlemeleri satıcıdan, il ya da ilçe tarım ve orman müdürlüğünden ve itfaiyeden öğrenin; biz tarih, miktar ya da mesafe sınırı vermiyoruz.
@@ -310,9 +312,9 @@ Yığın yapmayın | Çok yüksek yığınlar altındaki gübreyi sıkıştırı
 Sızıntıyı kontrol edin | Çatı ve zemin sızıntısını periyodik gözden geçirin.
 :::
 
-Çuvalları yerden kaldırmak için sağlam raflar işe yarar. Galvaniz Depo Rafı İskeleti (191 × 66 × 213 cm) ürün açıklamasına göre 4 katlı, 3 bölümlü; depo ve dükkân stoğu, garaj ve bahçe ekipmanı gibi alanlarda eşyaları yerden kaldırmak için tasarlanmış; galvaniz kaplaması nemli ortamda paslanmaya karşı dayanıklı. Raf tablaları pakete dahil değil ve OSB, kontrplak ya da MDF'den kestirilerek tamamlanıyor; açıklama serada, balkonda ve banyoda suya dayanıklı tabla öneriyor. Rafın yük kapasitesi ürün açıklamasında verilmediği için ağır gübre çuvallarını rafa koymadan önce kapasiteyi üreticiden öğrenin; ağır çuvalları alt kata, hafifleri üst kata yerleştirin.
+Çuvalları yerden kaldırmak için palet ya da sağlam, paslanmaya dayanıklı raflar işe yarar; ağır çuvalları alt kata, hafifleri üst kata koyun ve rafın taşıma kapasitesini üreticiden öğrenin. Hobi bahçesinde ise genellikle birkaç açılmış paket vardır; bunları kapaklı bir kapta toplamak hem nemi hem çocuk ve evcil hayvan erişimini sınırlar. Serinova Bahçe Depolama Sandığı 320 L Kapaklı ürün açıklamasına göre 117 × 51 × 54 cm ölçüsünde, kapalı yapısı içeriği yağmur ve tozdan koruyor ve kulp yapısına asma kilit takılabiliyor (kilit ürüne dahil değil). Sandığın içinde de farklı gübreleri ağzı kapalı, ayrı torbalarda tutun ve sandığı yakıt ile yanıcı malzemeden uzak, gölgeli bir yere koyun.
 
-[ürün:galvaniz-depo-rafi-iskeleti-4-katli-191x66x213-cm]
+[ürün:serinova-bahce-depolama-sandigi-320-l-kapakli]
 
 ## Isı ve konum
 

@@ -9,7 +9,7 @@ seo_baslik: Muhabbet Kuşu ve Bitkiler: Kafes Yakınında Güvenli Türler
 seo_aciklama: Muhabbet kuşu ve bitkiler bir arada olur mu? Kafes yakınında zararlı bitkiler, daha güvenli seçimler, toprak ve gübre riski, yerleşim ve veteriner onayı.
 ozet: Muhabbet kuşu ve bitkiler aynı odada yaşayabilir, ama her yeşil yaprak kuş için güvenli değildir. Kafesin yakınında sakınılması gereken bitkileri, daha güvenli sayılan seçenekleri, saksı toprağı ile gübre ve ilaç riskini ve bitkileri nereye koymak gerektiğini anlattık.
 etiketler: muhabbet kuşu, kafes kuşu, güvenli bitki, zehirli bitki, salon bitkisi, evcil kuş, saksı toprağı
-gorsel: bekliyor
+gorsel: p28-muhabbet-kusu
 gorsel_alt: Pencere önünde kafesteki muhabbet kuşunun yanında kafese ulaşamayacak mesafede duran yeşil salon bitkileri
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Muhabbet kuşu ve bitkiler aynı odada yaşayabilir, ama kafes kuşları yaprak kemirir. Filodendron, kalla, atatürk çiçeği gibi bilinen zehirli türleri evden uzak tutun; kalan bitkileri de kafesin ulaşamayacağı yere koyun. Saksı toprağındaki gübre ve ilaç kalıntısı da risktir. Emin olmadığınız her bitkiyi bir kuş veterinerine sorun.
@@ -20,7 +20,7 @@ Kafesin yanındaki saksı çoğu evde tesadüfen oluşur: Kuş pencere önüne k
 
 Kuşlar, kedi ve köpeğe göre çok daha az araştırılmış bir grup. Veteriner hastane zincirlerinin yayımladığı genel rehberler bile bitki zehirliliğinde kuşlar için bilimsel çalışmanın az olduğunu ve yüzlerce kuş türünün her birinin bazı bitkilere farklı tepki verebildiğini yazıyor. Bu yüzden internette gördüğünüz "güvenli bitkiler" listeleri kesinlik taşımaz; bir başlangıç noktasıdır. Aynı bitki bir listede güvenli, bir başkasında riskli görünebilir.
 
-Bu belirsizlik size iki şey söyler. Birincisi, listede "güvenli" yazan bir bitkiyi bile kuşun rahatça kemirebileceği yere koymayın. İkincisi, evdeki bir bitkiden emin olamıyorsanız kuşa yaklaştırmayın ve kuş doktoruna sorun. Çiçekçi etiketi, "zehirsiz" ibaresi ya da bir forum cevabı doğrulama değildir.
+Bu belirsizlik size iki şey söyler. Birincisi, listede "güvenli" yazan bir bitkiyi bile kuşun rahatça kemirebileceği yere koymayın. İkincisi, evdeki bir bitkiden emin olamıyorsanız kuşa yaklaştırmayın ve kuş veterinerine sorun. Çiçekçi etiketi, "zehirsiz" ibaresi ya da bir forum cevabı doğrulama değildir.
 
 Bir de kuşun kendi davranışı var. Muhabbet kuşu doğada tohum ve otlarla beslenen, gagasıyla her şeyi tadan bir hayvandır. Kafeste canı sıkılan kuş yaprak, çiçek ve dal kemirmeye eğilimlidir. Bu yüzden "kuş zaten yemez" varsayımı güvenli değildir.
 
@@ -86,10 +86,10 @@ Bu yazıdaki "daha güvenli" ifadesi bilinçli seçildi. Kuşlar için bitki gü
 
 ## Kuş için yeşillik: bitki yerine ne verilir?
 
-Muhabbet kuşunuza taze yeşillik vermek istiyorsanız bunu bahçedeki süs bitkisinden değil, yem olarak bilinen ve temiz yetiştirilmiş yeşilliklerden sağlayın; hangi yeşilliğin ne miktarda verileceğini kuş doktoruna sorun. Kendi yetiştirdiğiniz otları (maydanoz gibi) kuşa vermek istiyorsanız ilaçsız ve gübresiz yetiştirdiğinizden, yıkandığından emin olun. Dışarıdan toplanan ot, egzoz ve ilaç kalıntısı taşıyabilir; bu yüzden yol kenarından toplamayın. Kuşun kendi yeşilliğini sağlamak, onu dekoratif bitkiden uzak tutmayı da kolaylaştırır: Kuşun elinde ona ait bir şey olursa, süs bitkisine olan ilgisi azalabilir; bu bir güvence değil, kolaylaştırıcı bir etkendir.
+Muhabbet kuşunuza taze yeşillik vermek istiyorsanız bunu bahçedeki süs bitkisinden değil, yem olarak bilinen ve temiz yetiştirilmiş yeşilliklerden sağlayın; hangi yeşilliğin ne miktarda verileceğini kuş veterinerine sorun. Kendi yetiştirdiğiniz otları (maydanoz gibi) kuşa vermek istiyorsanız ilaçsız ve gübresiz yetiştirdiğinizden, yıkandığından emin olun. Dışarıdan toplanan ot, egzoz ve ilaç kalıntısı taşıyabilir; bu yüzden yol kenarından toplamayın. Kuşun kendi yeşilliğini sağlamak, onu dekoratif bitkiden uzak tutmayı da kolaylaştırır: Kuşun elinde ona ait bir şey olursa, süs bitkisine olan ilgisi azalabilir; bu bir güvence değil, kolaylaştırıcı bir etkendir.
 @sss
 S: Muhabbet kuşu ve bitkiler aynı odada olur mu?
-C: Olur, ama bitkiler kuşun kemirebileceği mesafede olmamalı ve zehirli bilinen türler (filodendron, kalla, atatürk çiçeği gibi) hiç olmamalı. Kuş bitki güvenliği konusunda bilimsel çalışma az olduğundan emin olmadığınız bitkiyi kuş doktoruna sorun.
+C: Olur, ama bitkiler kuşun kemirebileceği mesafede olmamalı ve zehirli bilinen türler (filodendron, kalla, atatürk çiçeği gibi) hiç olmamalı. Kuş bitki güvenliği konusunda bilimsel çalışma az olduğundan emin olmadığınız bitkiyi kuş veterinerine sorun.
 
 S: Kafes yanına hangi bitki konur?
 C: Hiçbir bitkiyi kafesin ulaşabileceği yere koymayın. Daha güvenli sayılan bitkiler (bambu, aspidistra, ruj bitkisi gibi) bile kafes dışında, ayrı bir rafta tutulmalıdır. Kuş yaprak kemirebilir ve sindirim sorunu yaşayabilir.
@@ -111,7 +111,7 @@ seo_baslik: İç Anadolu Bahar Ekimi: Son Don Tarihine Göre Plan
 seo_aciklama: İç Anadolu bahar ekimi ne zaman başlar? Geç ilkbahar donu, soğuğa dayanıklı ve sıcak seven sebzelerin ekim sırası, fide dikim zamanı ve don korumasıyla plan.
 ozet: İç Anadolu bahar ekimi için tek bir tarih yoktur; plan son ilkbahar donuna göre kurulur. Soğuğa dayanıklı sebzeleri erken, sıcak seven domates, biber ve patlıcanı don riski geçince ekmek gerekir. Gece donu, rakım farkı, fide dikimi ve koruma önlemleri ile ekim sırasını anlattık.
 etiketler: İç Anadolu, bahar ekimi, son don tarihi, ekim takvimi, zirai don, fide dikimi, kontinental iklim
-gorsel: bekliyor
+gorsel: p28-ic-anadolu
 gorsel_alt: Sabah ayazında kırağı tutmuş sebze tarhı ve yanında örtülü fideler, arkada İç Anadolu bozkırı
 urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu
 kisaca: İç Anadolu bahar ekimi, tarihe değil son ilkbahar donuna göre planlanır. Bezelye, ıspanak, marul, soğan gibi soğuğa dayanıklı sebzeler toprak işlenir işlenmez, domates, biber, patlıcan, hıyar gibi sıcak severler ise geç don riski geçtikten sonra dikilir. Bölgede nisanda bile zirai don görülebilir; il veya ilçe tarım müdürlüğünden yerel tarihi doğrulayın.
@@ -213,7 +213,7 @@ seo_baslik: Oturak Hıyar Yetiştirme: Sırık Gerektirmeyen Salatalık
 seo_aciklama: Oturak hıyar yetiştirme nasıl yapılır? Bodur çeşidin farkı, toprak sıcaklığı, 2 cm ekim derinliği, sıra aralığı, sulama ve hasat adımları.
 ozet: Oturak hıyar yetiştirme, sırık ve ip düzeni kurmadan salatalık almak isteyenler için uygun bir yöntemdir. Çeşidin sırıklı hıyardan farkını, ekim zamanı ve toprak sıcaklığını, 2 cm ekim derinliğini, sıra aralığını, sulama ve gübre dengesini, hasat ve hastalık önlemlerini anlattık.
 etiketler: oturak hıyar, bodur salatalık, sırıksız hıyar, hıyar ekimi, salatalık, tarla sebzeciliği, sulama
-gorsel: bekliyor
+gorsel: p28-oturak-hiyar
 gorsel_alt: Toprak üzerinde yayılan bodur hıyar bitkisi ve yapraklar arasında olgunlaşmış küçük meyveler
 urunler: arzuman-selen-f1-oturak-hiyar-tohumu, hg-bol-verimli-sebze-topragi
 kisaca: Oturak hıyar yetiştirme, sırık ve ip düzeni gerektirmeyen, yere yayılan kısa bitkilerle yapılır. Toprak ısındıktan sonra tohum 2 cm derinliğe nemli toprağa ekilir; ürün açıklamasına göre hasat 60–70 gün sürer. Düzenli sulama, ölçülü azot ve havalı sıra aralığı gerekir; meyveler yerde durduğu için temiz ve kuru zemin önemlidir.
@@ -290,7 +290,7 @@ S: Oturak hıyar ile sırık hıyar arasındaki fark nedir?
 C: Oturak hıyar yere yayılan kısa bir bitki yapar ve destek gerektirmez; sırık hıyar yukarı tırmanır ve ip ya da tel ister. Oturakta meyve yere yakın olduğundan hastalık riski daha yüksektir.
 
 S: Hıyar ne zaman ekilir?
-C: Toprak ısınınca. Oregon Eyalet Üniversitesi en az 65 °F (yaklaşık 18 °C) toprak sıcaklığı bekliyor; soğuk toprakta tohum çimlenmez. Son don geçmeden dışarı ekmeyin.
+C: Toprak ısınınca. Oregon Eyalet Üniversitesi en az 65 °F (yaklaşık 18 °C) toprak sıcaklığı bekliyor; soğuk toprakta tohum çimlenmeyebilir. Son don geçmeden dışarı ekmeyin.
 
 S: Hıyar neden acı ya da şekilsiz olur?
 C: Düzensiz sulama, kötü tozlaşma, düşük besin ya da sıcak stresi şekilsiz ya da acı meyveye yol açabilir. Toprağı düzenli nemli tutun, dipten sulayın ve azotu aşırıya kaçırmayın.
@@ -306,7 +306,7 @@ seo_baslik: Serada Mantar Hastalıkları: Havalandırmayla Önleme
 seo_aciklama: Serada mantar hastalıkları nem ve yoğuşmayla artar. Gri küf, yaprak küfü ve külleme için nem eşikleri, havalandırma saatleri ve hava akışı.
 ozet: Serada mantar hastalıkları büyük oranda nem, yoğuşma ve durgun havayla ilgilidir. Gri küf, yaprak küfü ve küllemenin hangi koşulda arttığını, üniversite yayımlarındaki nem eşiklerini, günlük havalandırma ve yoğuşma yönetimini, hava akışı ve hastalıklı dokunun temizlenmesini anlattık.
 etiketler: sera, mantar hastalığı, gri küf, yaprak küfü, külleme, havalandırma, nem, yoğuşma
-gorsel: bekliyor
+gorsel: p28-serada-mantar
 gorsel_alt: Sera içinde sabah erken saatte yaprak yüzeyinde yoğuşma damlaları ve açık yan pencereden giren hava
 urunler: galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi
 kisaca: Serada mantar hastalıkları nemli, durgun ve soğuk-nemli gecelerde artar. Kentucky Üniversitesi gündüz bağıl nemi yüzde 70'in altında tutmayı hastalığı baskılayan bir hedef olarak veriyor; gri küf için UConn yüzde 90'ın altını öneriyor. Öğleden sonra havalandırma, hava akışı ve hastalıklı doku temizliği birlikte uygulanır.
@@ -390,20 +390,20 @@ kategori: bahce-ipuclari
 odak: bahçede yılan
 seo_baslik: Bahçede Yılan: Tanıma, Uzaklaştırma, Güvenli Çalışma
 seo_aciklama: Bahçede yılan görürseniz ne yapmalı? Zehirli tür azlığı, barınak ve kemirgen temizliği, bot ve pantolon, yılana müdahale etmeme ve ısırıkta yapılacaklar.
-ozet: Bahçede yılan çoğu zaman tehlike değil, kemirgen avcısıdır; ama Türkiye'de zehirli türler de vardır. Sağlık Bakanlığı hastane duyurularına göre 54 türden yalnızca biri zehirli ve riskli dönem haziran–eylüldür. Barınak ve yem kaynağını azaltma, güvenli çalışma giysisi, yılana dokunmama ve ısırık sonrası 112 adımlarını anlattık.
+ozet: Bahçede yılan çoğu zaman tehlike değil, kemirgen avcısıdır; ama Türkiye'de zehirli türler de vardır. Türkiye'deki yılanların çoğu zehirsizdir; zehirli türlerin başında engerekler gelir ve riskli dönem yaz aylarıdır. Barınak ve yem kaynağını azaltma, güvenli çalışma giysisi, yılana dokunmama ve ısırık sonrası 112 adımlarını anlattık.
 etiketler: yılan, bahçe güvenliği, zehirli yılan, engerek, yılan ısırığı, kemirgen, güvenli çalışma
-gorsel: bekliyor
+gorsel: p28-bahcede-yilan
 gorsel_alt: Bahçede kesilmiş kısa çim ve yerden yükseltilmiş odun istifi yanında bot giymiş bir bahçıvanın ayakları
-urunler: galvaniz-cop-kovasi-muhafazasi-120-l-kapakli-0-66-x-0-81-x-1-28-m
+urunler: gunomac-akulu-tirpan
 kisaca: Bahçede yılanı uzaklaştırmanın kalıcı yolu ortamı çekici olmaktan çıkarmaktır: çimi kısa tutun, odun ve taş yığınlarını yerden kaldırın, kemirgen çeken yem ve çöpü kapalı saklayın. Yılana dokunmayın ve öldürmeye çalışmayın. Isırık olursa kişiyi sakin ve hareketsiz tutun, 112'yi arayın; turnike, kesme, emme ya da buz uygulamayın.
 @govde
 Şubat sonunda, ilk ılık günde bahçeyi toplamaya çıkan biri taş yığınının arasında bir yılan görürse ne yapar? Çoğu insan ya kaçar ya da elindeki aletle saldırır; ikisi de doğru değildir. Bahçede yılan korkusu yaygındır ama çoğu zaman gerçek riskle orantısızdır. Bu yazı, hangi yılanların gerçekten tehlikeli olduğunu, onları bahçeden nasıl uzak tutacağınızı, çalışırken nasıl korunacağınızı ve bir ısırık olursa yapılacakları kaynaklara dayanarak anlatıyor. Tıbbi bilgiler Sağlık Bakanlığı'na bağlı hastanelerin duyurularına dayanıyor; ancak bu yazı bir ilk yardım kılavuzunun yerini tutmaz, acil durumda 112'yi arayın. Şu an yılanlar kış uykusunda olabilir; ilk ılık günler gelmeden önce yapılacak hazırlık en etkili zamandır.
 
 ## Bahçede yılan: ne kadar tehlikeli?
 
-Sağlık Bakanlığı'na bağlı hastanelerin halka yönelik duyurularında ülkemizdeki 54 yılan türünden yalnızca birinin zehirli, üçünün yarı zehirli, geri kalanının zehirsiz olduğu belirtiliyor; zehirli ısırıkların büyük bölümünden engerekler sorumlu tutuluyor ([Ofdh Sağlık Bakanlığı: yılan ve akrep sokmalarına dikkat](https://ofdh.saglik.gov.tr/TR-1161409/yilan-ve-akrep-sokmalarina--dikkat.html); [Arsuz Devlet Hastanesi: yılan ve akrep sokması](https://arsuzdh.saglik.gov.tr/TR-1335836/yilan-ve-akrep-sokmasi.html)). Aynı duyurulara göre ısırıklar sonbahar ve kış aylarında nadirdir, çünkü yılanlar ekim–mart arasında kış uykusundadır; en dikkatli olunacak dönem haziran–eylül arasıdır. Bölgeye göre türler ve yoğunluk değişir; bazı illerde zehirli türlerin daha yaygın olduğu belirtiliyor.
+Sağlık Bakanlığı'na bağlı hastanelerin halka yönelik duyurularında ülkemizdeki yılan türlerinin büyük çoğunluğunun zehirsiz olduğu, zehirli ısırıkların büyük bölümünden ise engereklerin sorumlu olduğu belirtiliyor ([Ofdh Sağlık Bakanlığı: yılan ve akrep sokmalarına dikkat](https://ofdh.saglik.gov.tr/TR-1161409/yilan-ve-akrep-sokmalarina--dikkat.html); [Arsuz Devlet Hastanesi: yılan ve akrep sokması](https://arsuzdh.saglik.gov.tr/TR-1335836/yilan-ve-akrep-sokmasi.html)). Aynı duyurulara göre ısırıklar sonbahar ve kış aylarında nadirdir, çünkü yılanlar ekim–mart arasında kış uykusundadır; en dikkatli olunacak dönem haziran–eylül arasıdır. Bölgeye göre türler ve yoğunluk değişir; bazı illerde zehirli türlerin daha yaygın olduğu belirtiliyor.
 
-Bu rakamlar rahatlatıcı olsa da şunu söylemez: Bir yılanın zehirli mi zehirsiz mi olduğunu uzaktan ayırt etmek zor. Illinois Üniversitesi Uzantı Servisi, baş şeklinin tek başına zehirli yılanı ayırt etmek için güvenilir olmadığını söylüyor ([Illinois Extension: yılanları bahçeden uzak tutmak](https://extension.illinois.edu/blogs/good-growing/2026-05-29-how-discourage-snakes-living-your-yard)). Dolayısıyla kuralı basit tutun: Tanıyamıyorsanız zehirli varsayın, uzak durun, dokunmayın.
+Bu bilgi rahatlatıcı olsa da şunu söylemez: Bir yılanın zehirli mi zehirsiz mi olduğunu uzaktan ayırt etmek zor. Illinois Üniversitesi Uzantı Servisi, baş şeklinin tek başına zehirli yılanı ayırt etmek için güvenilir olmadığını söylüyor ([Illinois Extension: yılanları bahçeden uzak tutmak](https://extension.illinois.edu/blogs/good-growing/2026-05-29-how-discourage-snakes-living-your-yard)). Dolayısıyla kuralı basit tutun: Tanıyamıyorsanız zehirli varsayın, uzak durun, dokunmayın.
 
 Bir de yılanın bahçedeki faydası vardır: Oregon Eyalet Üniversitesi yılanları bahçelerin doğal zararlı kontrol unsuru olarak tanıtıyor ([OSU: yılanlar doğal zararlı kontrolüdür](https://extension.oregonstate.edu/news/welcome-snakes-theyre-natural-pest-control-oregon-gardens)); kemirgenleri avlarlar. Bu, yılan görmenin her zaman sorun olmadığı anlamına gelir; sorun, onlarla temasa girecek biçimde çalışmaktır.
 
@@ -427,9 +427,9 @@ Colorado State, Missouri ve Utah Eyalet Üniversitesi yayınlarının ortak öne
 
 Kovucu ve ev ilaçları işe yaramıyor: Colorado State kara fare yılanları üzerinde birkaç ev yöntemini denemiş ve hiçbirinin yılanları kovmadığını bildiriyor. Naftalin, sarımsak, kükürt gibi halk arasında yaygın yöntemlere güvenmeyin.
 
-Kemirgenleri azaltmak çöp düzeniyle de ilgilidir. Galvaniz Çöp Kovası Muhafazası 120 L Kapaklı ürün açıklamasına göre kedi, köpek ve kuşların çöpü dağıtmasını önleyen, kilitlenebilir kapılı bir muhafaza; yılan ya da kemirgen konusunda özel bir iddiası yok, ama çöpün açıkta kalmaması, genel olarak hayvan çekimini azaltmanın bir parçasıdır. Kompost yığınını da düzenli ve kapalı tutmak kemirgen çekimini azaltır; [bahçede kompost yığını](/bahcede-kompost-yigini) yazısında yığına neler girmemesi gerektiğini anlattık.
+Kemirgenleri azaltmak çöp düzeniyle de ilgilidir: çöpü ve hayvan yemini kapalı kapta tutun. Yılanın saklanabileceği uzun otu kısa tutmak da aynı ölçüde önemlidir; çit dibi, yatak kenarı ve köşeler biçme makinesinin giremediği yerlerdir. Gunomac Akülü Tırpan ürün açıklamasına göre 21 V 4 Ah aküyle çalışan, kablo gerektirmeyen bir bahçe tırpanı; tek şarjla 45 dakikaya kadar çalışıyor ve çim biçme makinesinin giremediği kenar, köşe ve dar alanlar için tasarlanmış. Uzun otu biçerken bot ve uzun pantolon giyin, önce otu bir sopayla yoklayın. Kompost yığınını da düzenli ve kapalı tutmak kemirgen çekimini azaltır; [bahçede kompost yığını](/bahcede-kompost-yigini) yazısında yığına neler girmemesi gerektiğini anlattık.
 
-[ürün:galvaniz-cop-kovasi-muhafazasi-120-l-kapakli-0-66-x-0-81-x-1-28-m]
+[ürün:gunomac-akulu-tirpan]
 
 ## Yılana dokunmayın, öldürmeye çalışmayın
 
@@ -470,7 +470,7 @@ S: Bahçede yılan görürsem ne yapmalıyım?
 C: Yavaşça geri çekilin, yılana dokunmayın ve öldürmeye çalışmayın; çoğu yılan kaçar. Florida Üniversitesi (IFAS) öldürmeye çalışmanın ısırılma ihtimalini artırdığını belirtiyor. Evde ya da çocuk bahçesindeyse belediye ya da itfaiye gibi yetkili kuruma haber verin.
 
 S: Türkiye'de bütün yılanlar zehirli mi?
-C: Hayır. Sağlık Bakanlığı hastane duyurularına göre 54 türden yalnızca biri zehirli, üçü yarı zehirli, kalanı zehirsizdir. Zehirli ısırıkların çoğundan engerekler sorumludur. Yine de uzaktan ayırt etmek zor olduğundan tanıyamadığınız yılana yaklaşmayın.
+C: Hayır. Sağlık Bakanlığı hastane duyurularına göre Türkiye'deki yılan türlerinin büyük çoğunluğu zehirsizdir. Zehirli ısırıkların çoğundan engerek türleri sorumludur. Yine de uzaktan ayırt etmek zor olduğundan tanıyamadığınız yılana yaklaşmayın.
 
 S: Yılanı bahçeden uzak tutmak için ne yapılır?
 C: Barınak ve av kaynağını azaltın: Çimi kısa tutun, odun ve taş yığınlarını yerden kaldırın, kemirgen çeken yem ve çöpü kapalı saklayın, duvar boşluklarını kapatın. Üniversite yayınlarına göre ev yapımı kovucular işe yaramıyor.
@@ -489,7 +489,7 @@ seo_baslik: Sera Rüzgâr Dayanımı: Sabitleme, Kuşak ve Kar Yükü
 seo_aciklama: Sera rüzgâr dayanımı nasıl artırılır? Temel ve sabitleme, rüzgârın yukarı ve yana yükü, kar yükü, örtü bağlantıları ve fırtına öncesi kontrol listesi.
 ozet: Sera rüzgâr dayanımı iskeletin zemine ne kadar iyi bağlandığına ve örtünün ne kadar iyi tutturulduğuna bağlıdır. Rüzgâr yukarı ve yana, kar ise aşağı yük bindirir. Temel ve sabitleme, kar yükü hesabında dikkat edilecekler, örtü bağlantıları ve fırtına öncesi kontrol listesini üniversite yayınlarıyla anlattık.
 etiketler: sera, rüzgâr dayanımı, sabitleme, kar yükü, sera örtüsü, temel, fırtına
-gorsel: bekliyor
+gorsel: p28-sera-ruzgar
 gorsel_alt: Rüzgârlı bir arazide zemine ankrajlı galvaniz sera iskeleti ve örtü kenarında sıkıştırılmış tutturma hattı
 urunler: galvaniz-moduler-sera-iskeleti-olimpos-2-98-x-4-13-m-12-3-m2-hobi-bahce-serasi
 kisaca: Sera rüzgâr dayanımının temeli sabitlemedir: rüzgâr serayı yana iter ve yukarı kaldırır, kar ise aşağı yük bindirir. Oklahoma State temelin devrilmeye direnmesini ve don derinliğinin altına uzanmasını, NRAES-33 kenar kirişlerinin temele cıvatalanmasını öneriyor. Fırtına ve kar öncesi kontrol şarttır.

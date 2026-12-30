@@ -209,7 +209,7 @@ Zeytin için geniş ve ağır bir saksı seçmek hem kökler hem de rüzgâra ka
 - Saksının altında mutlaka geniş drenaj delikleri olmalıdır.
 - Rüzgârlı balkonlarda saksının devrilmemesi için tabanı geniş modeller tercih edin.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-50-litre]
+[ürün:serinova-villa-saksi]
 
 ## Toprak: süzek ve havadar
 
@@ -302,7 +302,7 @@ Rüzgârlı balkonlarda saksıları duvara yakın yerleştirin; çiçekler sert 
 - Asma saksılar ve dikey yetiştirme düzenekleri yer kazandırır; meyveler toprağa değmediği için çürüme de azalır.
 - Saksının altında mutlaka drenaj deliği olmalıdır.
 
-[ürün:cilek-yetistirme-seti,venus-askili-balkon-saksisi-3-1-litre]
+[ürün:cilek-yetistirme-seti,serinova-tombik-askili-balkon-saksi]
 
 ## Toprak
 
@@ -401,7 +401,7 @@ Fesleğen sıcak iklim bitkisidir. Soğuğa ve gölgeye karşı hassastır.
 3. Toprağı püskürtme ile nemli tutun; tohumlar sıcak ortamda 5–10 günde çimlenir.
 4. Fideler 4–6 yapraklı olunca en güçlülerini bırakıp seyreltin ya da ayrı saksılara alın.
 
-[ürün:arzuman-mor-reyhan-tohumu,hg-aromatik-bitkiler-icin-saksi-topragi]
+[ürün:hg-aromatik-bitkiler-icin-saksi-topragi]
 
 ## Saksı ve toprak
 

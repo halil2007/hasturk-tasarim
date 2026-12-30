@@ -128,7 +128,7 @@ seo_baslik: Leylak Budama: Çiçekten Hemen Sonra, Doğru Kesim
 seo_aciklama: Leylak budama çiçekler solar solmaz yapılır; geç budamak gelecek yılın tomurcuğunu keser. Solan salkım, gençleştirme ve kök sürgünü adımları burada.
 ozet: Leylak, gelecek yılın çiçeğini bu yılın sonunda hazırlar. Bu yüzden yanlış ayda budama bir sonraki baharı çiçeksiz bırakabilir. Doğru zamanı, solan salkım kesimini, üç yılda gençleştirmeyi, kök sürgünü temizliğini ve aşılı bitkide dikkat edilecekleri anlattık.
 etiketler: leylak, budama, çiçek sonrası, gençleştirme, kök sürgünü, süs çalısı
-gorsel: bekliyor
+gorsel: leylak-budama
 gorsel_alt: Solmuş mor salkımları budama makasıyla kesilen leylak çalısı
 urunler: budama-makasi, hasturk-kati-solucan-gubresi
 kisaca: Leylak budama çiçekler solar solmaz, yeni tomurcuklar oluşmadan yapılır. Gelecek yılın çiçekleri eski dallarda oluşur; kış ya da yaz sonu budamak çiçeği alır. Solan salkımları alın, yaşlı dalları üç yılda yenileyin, kök sürgünlerini temizleyin.
@@ -248,7 +248,7 @@ seo_baslik: Difenbahya Çoğaltma: Tepe Çeliği ve Gövde Parçası
 seo_aciklama: Difenbahya çoğaltma uzamış gövdeyi tepe çeliği ve gövde parçalarına ayırarak yapılır. Suda ve toprakta köklendirme ile özsuya karşı önlemleri öğrenin.
 ozet: Difenbahyanın alt yaprakları dökülüp gövdesi uzadıysa bitki gençleştirilebilir: tepeyi keser, köklendirir, gövde dibinden yeni sürgün alırsınız. Çeliği suda ve toprakta köklendirmeyi, hava daldırmayı ve tahriş edici özsuya karşı önlemleri anlattık.
 etiketler: difenbahya, çelik, hava daldırma, kök salma, ev bitkisi, çoğaltma
-gorsel: bekliyor
+gorsel: difenbahya-cogaltma
 gorsel_alt: Uzamış difenbahya gövdesinden kesilmiş tepe çeliği ve gövde parçaları yan yana
 urunler: hg-difenbahya-saksi-topragi, hg-vermikulit
 kisaca: Difenbahya çoğaltma, uzamış gövdenin tepe çeliği ve gövde parçalarına ayrılıp köklendirilmesiyle yapılır; ana bitkinin dibi yeniden sürer, böylece iki bitki elde edilir. Köklenme birkaç hafta sürer. Özsuyu cildi tahriş eder; eldiven takın ve ağıza götürmeyin.
@@ -362,7 +362,7 @@ seo_baslik: Yenilebilir Yabani Otlar: Tanıma ve Güvenlik Kuralları
 seo_aciklama: Yenilebilir yabani otlar arasında semizotu, karahindiba, ısırgan var; ama zehirli benzerleri de. Emin olmadan yemeyin: tanıma kuralları ve güvenli yol.
 ozet: Bahçedeki bazı otlar yüzyıllardır sofraya girer, bazıları ise ciddi zehirlenmeye yol açabilir. Yenilebilir yabani otları tanıma kurallarını, zehirli benzerlerini, toplamadan önce kontrol edilecekleri ve en güvenli yol olan bilinçli yetiştirmeyi üniversite kaynaklarıyla anlattık.
 etiketler: yenilebilir ot, yabani ot, semizotu, karahindiba, ısırgan, zehirli bitki
-gorsel: bekliyor
+gorsel: yenilebilir-yabani-otlar
 gorsel_alt: Bahçe kenarında yetişen yabani otlar arasında semizotu ve karahindiba yaprakları
 urunler: altinvadi-semizotu-tohumu-10-gr, raco-yabani-ot-sokme-aleti
 kisaca: Semizotu, karahindiba, ısırgan, ebegümeci ve labada gibi bazı yabani otlar yenir; ancak zehirli benzerleri vardır ve yanlış tanıma ciddi zehirlenmeye yol açar. Kesin olarak tanımadığınız hiçbir otu yemeyin. En güvenli yol, tanıdığınız yenilebilir otu bilinçli olarak kendiniz yetiştirmektir.
@@ -580,7 +580,7 @@ seo_baslik: 12 Ay Çiçek Açan Bahçe Planı: Aylık Çiçek Takvimi
 seo_aciklama: 12 ay çiçek açan bahçe planı için ay ay çiçek takvimi: kardelenden gülden kasımpatıya sıraya giren tablo, boşluk kontrolü ve bölgeye göre ayarlar.
 ozet: Bahçeniz mayısta şölen, ocakta ise bomboş mu? Her ay bir çiçeğin sahneye çıkması için ay ay çiçek takvimini, boşluk kontrolünü, uzun çiçek açan bitkileri, ağaç ve çalı iskeletini ve ılıman ile soğuk bölge farkını anlattık.
 etiketler: bahçe planı, çiçek takvimi, 12 ay çiçek, çok yıllık çiçek, soğanlı çiçek, bahçe tasarımı
-gorsel: bekliyor
+gorsel: 12-ay-cicek-acan-bahce-plani
 gorsel_alt: Mevsimlere göre farklı çiçeklerin sıralandığı renkli bir bahçe tarhı
 urunler: arzuman-hercai-menekse-tohumu, arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, bahce-yatagi-ciceklik-140x35x30cm-140-litre
 kisaca: Yıl boyu çiçek için her aya en az bir bitki seçin: kışın kış yasemini ve Noel gülü, erken baharda soğanlılar, mayısta gül ve leylak, yazın lavanta, zinya ve sardunya, sonbaharda kasımpatı. Ay ay listeleyin, boşlukları uzun çiçek açanlarla doldurun. Takvim iklime göre bir iki hafta kayar.
@@ -594,7 +594,7 @@ Yıl boyu çiçek tek bir "mucize bitki"den gelmez; her ayı farklı bitkilerin 
 Mississippi Eyalet Üniversitesi'nin [bitki çizelgesi hazırlama yayını](https://extension.msstate.edu/lawn-and-garden/landscape-architecture/landscape-design-and-management/landscape-and-garden-design/developing-plant-schedule-for-your-landscape) da peyzajda bitki listesi ve takvimi hazırlamanın tasarımın temeli olduğunu anlatır. Önce mevcut bahçenizdeki bitkileri yazın, hangi ayların boş kaldığını görün, sonra boşlukları doldurun.
 
 ::: adimlar
-Ay ay bir tablo çizin | Ocak'tan aralığa 12 satır; her satıra o ayda çiçek açan bitkileri yazın.
+Ay ay bir tablo çizin | Ocaktan aralığa 12 satır; her satıra o ayda çiçek açan bitkileri yazın.
 Mevcut bitkileri işleyin | Bahçenizde zaten olan bitkilerin çiçek aylarını girin.
 Boş ayları bulun | Hiçbir bitkinin çiçek açmadığı ayları işaretleyin.
 Boşlukları doldurun | Her boş aya en az iki bitki seçin; biri uzun çiçek açan, biri aromalı olsun.

@@ -104,7 +104,7 @@ ozet: Yapraklarında saçma ile delinmiş gibi küçük delikler olan kayısı, 
 etiketler: çil hastalığı, coryneum, sert çekirdekli meyveler, kayısı hastalıkları, şeftali hastalıkları
 gorsel: p12-cil
 gorsel_alt: Üzerinde küçük kahverengi lekeler ve yer yer delikler bulunan sert çekirdekli meyve ağacı yaprakları
-urunler: budama-makasi, uzman-16-lt-sarjli-ilaclama-pompasi-usr-403, hasturk-kati-solucan-gubresi
+urunler: uzman-16-lt-sarjli-ilaclama-pompasi-usr-403, hasturk-kati-solucan-gubresi
 kisaca: Çil hastalığı kayısı, şeftali, kiraz, vişne, erik ve bademde görülen bir mantar hastalığıdır. Yapraklarda kırmızı halkalı küçük lekeler oluşur, sonra lekelerin ortası düşer ve yaprak saçmayla delinmiş gibi görünür. Mantar kışı tomurcuk ve sürgün yaralarında geçirdiği için kış budaması ve bahçe temizliği en önemli önlemlerdir.
 @govde
 Çil hastalığı, bahçesinde kayısı, şeftali ya da kiraz yetiştirenlerin sıkça karşılaştığı ama çoğu zaman böcek zararı sanılan bir sorundur. Yaprakların üzerinde sanki biri saçma ile ateş etmiş gibi küçük, yuvarlak delikler görürseniz büyük ihtimalle bu hastalıkla karşı karşıyasınız. Halk arasında "delik yaprak" olarak da bilinen hastalığın etkeni bir mantardır ve sert çekirdekli meyve ağaçlarının hemen hepsinde görülebilir. Bu yazıda hastalığın belirtilerini, yayılma koşullarını ve kış döneminden başlayarak alınabilecek önlemleri anlatıyoruz.
@@ -144,7 +144,7 @@ Kış dönemi, çil hastalığıyla mücadelede en çok iş yapılabilecek zaman
 3. **Aletleri temizleyin:** Hastalıklı dalı kestikten sonra makası alkol ya da sabunlu suyla silerek sağlıklı dallara taşımayın.
 4. **Kış ilaçlaması için danışın:** Dökümden sonra ve tomurcuklar kabarmadan önce yapılan koruyucu uygulamalar bu hastalıkta önemlidir. Kullanılacak ürün ve zamanlama için bölgenizdeki il ya da ilçe tarım müdürlüğünün tahmin-uyarı duyurularını takip edin, müşteri hizmetlerimize danışın.
 
-[ürün:budama-makasi,uzman-16-lt-sarjli-ilaclama-pompasi-usr-403]
+[ürün:uzman-16-lt-sarjli-ilaclama-pompasi-usr-403]
 
 ## İlkbahar ve yaz önlemleri
 
@@ -183,7 +183,7 @@ S: Yapraklardaki delikler böcekten mi yoksa çil hastalığından mı?
 C: Çil hastalığında delikler yuvarlak ve kenarları düzgündür, deliklerden önce kırmızımsı halkalı lekeler görülür. Böcek yeniklerinde delikler düzensizdir ve yaprakta böcek ya da dışkısı bulunabilir.
 
 S: Çil hastalığı için en önemli dönem hangisidir?
-C: Yaprak dökümünden ilkbaharda tomurcukların kabarmasına kadar geçen dönem önemlidir. Bu dönemde hastalıklı dallar budanır, bahçe temizlenir ve gerekiyorsa müşteri hizmetlerimizin önerisiyle koruyucu uygulama yapılır.
+C: Yaprak dökümünden ilkbaharda tomurcukların kabarmasına kadar geçen dönem önemlidir. Bu dönemde hastalıklı dallar budanır, bahçe temizlenir ve gerekiyorsa il ya da ilçe tarım müdürlüğünün önerisiyle koruyucu uygulama yapılır.
 
 S: Çil hastalığı ağacı kurutur mu?
 C: Genellikle ağacı tek başına kurutmaz ama yaprakları erken döktürüp tomurcukları öldürerek ağacı zayıflatır ve verimi düşürür. Birkaç yıl üst üste ağır geçerse ağaç ciddi şekilde zarar görebilir.
@@ -299,7 +299,7 @@ ozet: Kendi fidenizi evde yetiştirmek hem ekonomik hem de istediğiniz çeşidi
 etiketler: evde fide yetiştirme, fide yetiştirme, tohum ekimi, fide toprağı, viyol
 gorsel: p12-evde-fide
 gorsel_alt: Kırmızımsı toprakla dolu küçük bir kapta yeni çıkmış genç fide
-urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit
+urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit-superfine-50-lt
 kisaca: Evde fide yetiştirme için ince yapılı bir fide toprağı, drenaj delikli viyol, bol ışık ve 20-25 °C sıcaklık gerekir. Tohumlar büyüklüğünün iki üç katı derinliğe ekilir, toprak nemli ama ıslak tutulmaz. Çimlenmeden sonra en önemli etken ışıktır. Dikimden önce fideler birkaç gün dış ortama alıştırılır.
 @govde
 Evde fide yetiştirme, bahçesi ya da balkonu olan herkesin deneyebileceği, keyifli ve öğretici bir iştir. Kendi fidenizi yetiştirdiğinizde hangi çeşidi ekeceğinize siz karar verirsiniz, ata tohumlarınızı yaşatırsınız ve dikim zamanı geldiğinde elinizde sağlıklı, güçlü fideler olur. Domates, biber ve patlıcan gibi sıcak seven sebzelerin fideleri, bölgeye göre kış sonunda evde başlatılır. Bu yazıda tohum seçiminden dikime hazır fideye kadar bilmeniz gerekenleri adım adım anlatıyoruz.
@@ -318,7 +318,7 @@ Fide toprağının neden önemli olduğunu ve nasıl olması gerektiğini [fide 
 
 ## Ne zaman başlamalı?
 
-Fide ekim zamanı, fideyi dışarı dikeceğiniz tarihe göre geriye doğru hesaplanır. Domates ve biber fidelerinin dikim boyuna gelmesi genellikle 6-8 hafta, patlıcanda 8-10 hafta sürer. Son don tarihinden sonra dikim yapılacağı düşünülürse, ılıman bölgelerde şubat başı, serin bölgelerde mart başı ekim için uygun zamandır. Çok erken ekilen fideler evde fazla bekleyip uzar ve zayıflar; bu yüzden acele etmemek gerekir.
+Fide ekim zamanı, fideyi dışarı dikeceğiniz tarihe göre geriye doğru hesaplanır. Domates fidelerinin dikim boyuna gelmesi genellikle 6-8 hafta, biber ve patlıcanda 8-10 hafta sürer. Son don tarihinden sonra dikim yapılacağı düşünülürse, ılıman bölgelerde şubat başı, serin bölgelerde mart başı ekim için uygun zamandır. Çok erken ekilen fideler evde fazla bekleyip uzar ve zayıflar; bu yüzden acele etmemek gerekir.
 
 [ürün:hg-premium-fide-topragi,45-goz-yuvarlak-fide-viyolu]
 
@@ -330,7 +330,7 @@ Fide ekim zamanı, fideyi dışarı dikeceğiniz tarihe göre geriye doğru hesa
 4. **Üzerini örtün:** Tohumların üzerini ince bir fide toprağı ya da vermikülit tabakasıyla örtün. Vermikülit nemi korur ve yüzeyde kabuk oluşmasını engeller.
 5. **Nemlendirin ve örtün:** Püskürtücüyle nemlendirip viyolün üzerini şeffaf bir kapak ya da streç filmle örterek nemi koruyun.
 
-[ürün:hg-vermikulit]
+[ürün:hg-vermikulit-superfine-50-lt]
 
 ## Çimlenme dönemi: sıcaklık ve nem
 
@@ -396,7 +396,7 @@ ozet: Kelebekler bahçeye renk katar, tozlaşmaya da katkı sağlar. Onları çe
 etiketler: kelebek bahçesi, kelebek çeken bitkiler, tozlayıcı bitkiler, doğal bahçe, çiçek bahçesi
 gorsel: p12-kelebek
 gorsel_alt: Mor çiçeklerin üzerinde nektar emen renkli bir kelebek
-urunler: hg-cicek-topragi, arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, arzuman-lavanta-tohumu-100-adet
+urunler: hg-cicek-topragi, arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, arzuman-lavanta-tohumu-100-adet, bahce-yatagi-ciceklik-140x35x30cm-140-litre
 kisaca: Kelebek bahçesi için günde en az altı saat güneş alan, rüzgârdan korunan bir alan seçilir. Lavanta, zinya, kadife çiçeği, mine, ekinezya ve kelebek çalısı gibi bol nektarlı çiçekler farklı dönemlerde açacak şekilde birlikte dikilir. Tırtılların beslendiği bitkilere de yer verilir, sığ bir su kabı konur ve bahçede kimyasal ilaç kullanılmaz.
 @govde
 Kelebek bahçesi, hem göze hitap eden hem de doğaya katkı sağlayan en keyifli bahçe düzenlerinden biridir. Kelebekler çiçekten çiçeğe uçarken bahçeye renk ve hareket katar, aynı zamanda tozlaşmaya da yardımcı olur. Kış ayları, bahar ve yaz için bahçe planı yapmanın tam zamanıdır; hangi çiçekleri nereye dikeceğinizi şimdiden belirlerseniz ilkbaharda tohum ve fide işini zamanında yaparsınız. Bu yazıda kelebekleri bahçenize çekmek için gereken bitkileri ve düzeni anlatıyoruz.

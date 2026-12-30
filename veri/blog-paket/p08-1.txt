@@ -11,7 +11,7 @@ ozet: Yaprakta kenarı koyu, ortası çökmüş lekeler; meyvede yumuşayıp kar
 etiketler: antraknoz, mantar hastalıkları, yaprak lekesi, meyve çürüklüğü, bahçe hastalıkları
 gorsel: p8-antraknoz
 gorsel_alt: Antraknoz nedeniyle yaprak üzerinde oluşmuş koyu kenarlı lekeler
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, hg-fide-topragi
+urunler: hasturk-kati-solucan-gubresi, hg-fide-topragi
 kisaca: Antraknoz, yapraklarda, gövdede ve meyvelerde koyu kenarlı, ortası çökük lekeler oluşturan bir grup mantar hastalığının ortak adıdır. Fasulye, domates, biber, kabakgiller, ceviz, çınar ve pek çok süs bitkisinde görülür. Yağmur damlası ve yağmurlama sulamayla yayılır; hastalıklı artıkların temizlenmesi, dipten sulama ve temiz tohum en etkili önlemlerdir.
 @govde
 Antraknoz, bahçelerde en sık karşılaşılan ama adı en az bilinen hastalıklardan biridir. Yaz sonunda fasulye baklalarında beliren kahverengi çukurlar, olgunlaşan domateslerde içe çöken yuvarlak lekeler, ilkbaharda yaprakları vaktinden önce dökülen bir çınar ya da cevizin kararan yaprakları... Bunların hepsi, farklı bitkilerde aynı ada sahip bir hastalık grubunun belirtileri olabilir. Bu yazıda antraknozun ne olduğunu, hangi bitkilerde nasıl göründüğünü, neden bazı yıllar çok yaygınlaştığını ve bahçede kimyasala başvurmadan önce alınabilecek önlemleri anlatıyoruz.
@@ -62,8 +62,6 @@ Antraknozla mücadelenin temeli, mantarın kışı geçirdiği kaynakları azalt
 **Bahçe temizliği:** Sonbaharda dökülen hastalıklı yaprakları, mumyalaşmış meyveleri ve sebze artıklarını toplayıp bahçeden uzaklaştırın. Bu artıkları kompost yığınına atmayın; ev kompostu çoğu zaman mantarları öldürecek kadar ısınmaz.
 
 **Budama:** Ağaçlarda ve çalılarda kurumuş, lekeli dalları kış budamasında kesin. Tacı seyreltmek, yağmurdan sonra yaprakların daha çabuk kurumasını sağlar. Kesimden sonra makasın ağzını silmek hastalığın taşınmasını önler.
-
-[ürün:budama-makasi]
 
 Budamanın zamanı ve tekniği için [kış budaması](/kis-budamasi) yazımıza göz atabilirsiniz.
 
@@ -218,7 +216,7 @@ ozet: Kaktüsler yalnızca dikenli yeşil sütunlardan ibaret değildir; minik t
 etiketler: kaktüs çeşitleri, kaktüs türleri, mammillaria, noel kaktüsü, saksı kaktüsleri
 gorsel: p8-kaktus-cesit
 gorsel_alt: Küçük saksılarda farklı biçimlerde kaktüslerden oluşan bir koleksiyon
-urunler: kaktus-ve-sukulent-topragi, kaktus-sukulent-3lu-dikim-bakim-seti, kaktus-kozalak-yuvarlak-saksi-015l
+urunler: kaktus-ve-sukulent-topragi, kaktus-sukulent-3lu-dikim-bakim-seti, serinova-elvan-kaktus-saksi, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Kaktüs çeşitleri, çöl kaktüsleri ve orman kaktüsleri olarak iki ana gruba ayrılır. Mammillaria, Echinocactus, Opuntia, Cereus, Gymnocalycium ve Astrophytum gibi çöl kaktüsleri bol ışık ve çok az su ister. Noel kaktüsü gibi orman kaktüsleri ise dolaylı ışık, daha sık sulama ve hafif nemli toprak sever. Tür seçimi bakımı belirler.
 @govde
 Kaktüsler, çoğumuzun ilk bitkisidir. Bir masa köşesinde, bir pencere önünde ya da bir hediye paketinin içinde evimize giren bu dayanıklı bitkiler, az bakımla yıllarca yaşayabilir. Ancak kaktüs çeşitleri sanıldığından çok daha fazladır ve her biri birbirinden farklı ihtiyaçlara sahiptir. Bir çöl kaktüsüyle tropik ormanda ağaçların üzerinde yaşayan bir kaktüsü aynı şekilde bakmak, bitkilerden birinin mutlaka zarar görmesi demektir. Bu yazıda evde kolayca yetişen kaktüs çeşitlerini, nasıl tanınacaklarını ve bakımlarındaki önemli farkları anlatıyoruz.
@@ -273,11 +271,11 @@ Tüm kaktüsler sukulenttir, yani gövde ya da yapraklarında su depolar; ancak 
 
 Çöl kaktüsleri için toprağın en önemli özelliği hızla süzülmesidir. Kaktüs ve sukulentler için hazırlanmış karışımlar, perlit, pomza ya da iri kum gibi mineral katkılar sayesinde suyu tutmaz ve köklerin çürümesini önler.
 
-[ürün:kaktus-ve-sukulent-topragi]
+[ürün:kaktus-ve-sukulent-topragi,hg-premium-elenmis-beyaz-pomza-4-8-mm]
 
 Saksı seçiminde drenaj deliği şarttır. Küçük kaktüsler için kök kütlesine uygun küçük saksılar yeterlidir; çok büyük saksıdaki fazla toprak uzun süre ıslak kalır.
 
-[ürün:kaktus-kozalak-yuvarlak-saksi-015l]
+[ürün:serinova-elvan-kaktus-saksi]
 
 Yeni başlayanlar için toprak, saksı ve besinin bir arada sunulduğu setler pratik bir başlangıç sağlar.
 
@@ -407,7 +405,7 @@ ozet: Bitki etiketlerinde yazan "orta ışık" ya da "parlak dolaylı ışık" i
 etiketler: bitkilerin ışık ihtiyacı, salon bitkileri, pencere yönü, az ışık bitkileri, bitki yerleşimi
 gorsel: p8-isik
 gorsel_alt: Pencere kenarında gün ışığı alan saksı bitkileri
-urunler: salon-bitkilerine-ozel-toprak-karisimi, tarm-evergreen-pro-salon-bitkisi-besini-500-ml
+urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Bitkilerin ışık ihtiyacı türden türe değişir ve evdeki ışık, pencereden uzaklaştıkça hızla azalır. Bol ışık doğrudan güneşi, orta ışık parlak ama dolaylı ışığı, az ışık ise pencereden uzak, gölgeli alanları anlatır. Işık azlığı uzama ve solgunlukla, fazlalığı ise yanık lekeleriyle kendini gösterir. Kışın bitkiler pencereye yaklaştırılmalıdır.
 @govde
 Bir salon bitkisinin sağlıklı yaşaması için gereken her şeyin başında ışık gelir. Su, toprak ve gübre ne kadar doğru olursa olsun, yeterli ışık alamayan bir bitki besin üretemez, zayıflar ve zamanla yaprak döker. Ancak bitkilerin ışık ihtiyacı, etiketlerde yazan "orta ışık", "parlak dolaylı ışık" gibi ifadelerle anlatıldığında, bunların evimizde hangi köşeye karşılık geldiğini kestirmek zordur. Bu yazıda ışık türlerini, pencere yönlerine göre bitki yerleşimini, kış aylarında ışığın nasıl değiştiğini ve bitkinin ışıkla ilgili sorunlarını nasıl anlayacağınızı anlatıyoruz.
@@ -460,7 +458,7 @@ Kış aylarında günler kısalır, güneş daha alçaktan gelir ve bulutlu gün
 
 Kışın büyümesi yavaşlayan bitkiler daha az besine ve suya ihtiyaç duyar. İlkbaharda ışık arttığında ise beslemeye yeniden başlamak, yeni büyümeyi destekler.
 
-[ürün:tarm-evergreen-pro-salon-bitkisi-besini-500-ml]
+[ürün:florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini]
 
 ## Doğru yerleşim için pratik ipuçları
 
@@ -716,7 +714,7 @@ ozet: Armut ağacı, iyi beslendiğinde onlarca yıl bereketli meyve verir; anca
 etiketler: armut ağacı gübreleme, meyve ağacı gübreleme, armut bakımı, demir eksikliği, organik gübre
 gorsel: p8-armut
 gorsel_alt: Dallarında olgunlaşmış meyveler bulunan bir armut ağacı
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-extract-sivi-guano-gubresi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Armut ağacı gübreleme, kış sonunda organik gübre ve toprak düzenleyicilerle başlar, ilkbaharda azot ve potasyumla dengeli şekilde sürdürülür. Fazla azot ateş yanıklığı riskini ve meyve bozukluklarını artırır. Kireçli topraklarda demir eksikliği, çiçeklenme döneminde bor ve meyve kalitesi için kalsiyum önemlidir. Programı toprak analizi belirlemelidir.
 @govde
 Armut ağacı gübreleme, bahçede en çok dengeye dikkat edilmesi gereken işlerden biridir. Armut, bahçelerimizin en uzun ömürlü meyve ağaçlarından biridir. Doğru bakıldığında onlarca yıl boyunca her sonbahar sulu ve aromatik meyvelerle sofraları süsler. Ancak armut, besleme konusunda dengeye çok önem veren bir ağaçtır. Az beslenen bir armut zayıf sürgünler ve küçük meyveler verirken, aşırı beslenen, özellikle fazla azot alan bir armut hastalıklara açık hâle gelir ve meyve kalitesi düşer. Bu yazıda armut ağacı gübreleme konusunda bilmeniz gerekenleri, gübreleme takvimini ve sık yapılan hataları anlatıyoruz.
@@ -744,7 +742,7 @@ Armut, diğer meyve ağaçları gibi azot, fosfor ve potasyumun yanı sıra kals
 
 **Meyve büyüme dönemi (mayıs – temmuz):** Potasyum ve kalsiyum ihtiyacı artar. Sıvı organik gübreler bu dönemde hızlı bir destek sağlayabilir.
 
-[ürün:guanokalong-extract-sivi-guano-gubresi]
+[ürün:hasturk-sivi-solucan-gubresi]
 
 **Yaz ortasından sonra:** Azotlu gübreleme yapılmamalıdır. Geç dönemde verilen azot, sürgünlerin kışa olgunlaşmadan girmesine ve don zararına yol açar.
 
@@ -811,7 +809,7 @@ ozet: Kar yağdığında bahçedeki bitkiler için endişelenmek doğaldır; oys
 etiketler: karın bitkilere etkisi, kar ve bitkiler, kış bahçesi, don koruması, dal kırılması
 gorsel: p8-kar
 gorsel_alt: Kar örtüsü altında kalmış bahçe bitkileri
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi
 kisaca: Karın bitkilere etkisi çoğunlukla olumludur: Kar, toprağın üzerinde yalıtkan bir örtü oluşturarak kökleri sert ayazdan korur ve eridikçe toprağa nem kazandırır. Zarar ise ağır ve ıslak karın dalları kırması, yaprak dökmeyen bitkilerin ezilmesi ve yollara dökülen tuzun bitkilere ulaşmasıyla ortaya çıkar. Ağır kar dallardan nazikçe silkelenmelidir.
 @govde
 Kış sabahı perdeyi açtığınızda bahçenin bembeyaz bir örtüyle kaplandığını görmek, hem büyüleyici hem de biraz endişe verici bir andır. Gül fidanları, genç ağaçlar, kışlık sebzeler ve yaprak dökmeyen çalılar bu karın altında ne durumda? Karın bitkilere etkisi, çoğumuzun sandığından çok daha olumludur; kar, doğanın kendi yorganıdır. Ancak bazı durumlarda, özellikle ağır ve ıslak kar yağışlarında, bahçeye ciddi zararlar da verebilir. Bu yazıda karın bitkiler için hangi durumlarda koruyucu, hangi durumlarda zarar verici olduğunu ve kar öncesi ve sonrası yapılması gerekenleri anlatıyoruz.
@@ -858,8 +856,6 @@ Kaldırım ve yollara dökülen tuz, eriyen karla birlikte bahçe toprağına ka
 **Hafif karı yerinde bırakın:** Alçak bitkilerin ve çiçek tarhlarının üzerindeki hafif kar, koruyucu bir örtüdür; onu temizlemeyin.
 
 **Kırılan dalları temiz kesin:** Kar yükü altında kırılan dalları, hava açıldıktan sonra keskin bir makasla kırık noktanın altından temiz bir kesimle düzeltin. Yırtılmış ve sarkan kabuk parçaları hastalıklara kapı açar.
-
-[ürün:budama-makasi]
 
 **Seralar ve örtüler:** Plastik seralar ve tünellerin üzerindeki karı düzenli olarak temizleyin; ağır kar örtüyü yırtabilir ya da iskeleti çökertebilir.
 

@@ -9,10 +9,10 @@ seo_baslik: Çilek Stolonu: Kamçıları Kesmek mi, Köklendirmek mi?
 seo_aciklama: Çilek stolonu (kamçı) kesilir mi, köklendirilir mi? Saksıda ve yatakta ne yapılır, yavru bitki ne zaman ayrılır, gün nötr çeşitte neden az çıkar.
 ozet: Çilek stolonu, ana bitkiden uzayan ve ucunda yavru bitki oluşturan ince daldır. Saksıda ve yükseltilmiş yatakta çoğu yayım kesmeyi, yeni fide istiyorsanız ise küçük bir kapta köklendirmeyi öneriyor. Zamanlamayı, ayırma yöntemini ve gün nötr çeşitlerin farkını anlattık.
 etiketler: çilek stolonu, çilek kamçısı, çilek çoğaltma, saksıda çilek, yavru fide, gün nötr çilek
-gorsel: bekliyor
+gorsel: p36-cilek-stolonu
 gorsel_alt: Saksıdaki çilek bitkisinden dışarı uzanıp küçük bir kapın toprağına tutturulmuş ince bir stolon ve ucundaki yavru yaprak
 urunler: albion-cilek-fidesi-6-adet, hg-cilek-topragi
-kisaca: Çilek stolonu, ana bitkiden yatay uzanan ve ucunda yavru bitki yapan ince daldır. Saksıda ve yükseltilmiş yatakta çoğu zaman kesilir, çünkü yavru bitki ana bitkinin enerjisini harcar. Yeni fide isterseniz yavru bitki iki üç yaprak yaptığında, köklenmeden önce küçük bir kapta toprağa tutturulur ve birkaç gün sonra ayrılır.
+kisaca: Çilek stolonu, ana bitkiden yatay uzanan ve ucunda yavru bitki yapan ince daldır. Saksıda ve yükseltilmiş yatakta çoğu zaman kesilir, çünkü yavru bitki ana bitkinin enerjisini harcar. Yeni fide isterseniz yavru bitki iki üç yaprak yaptığında, ana bitkiye bağlıyken küçük bir kapta toprağa tutturulur ve kök tutunca ayrılır.
 @govde
 Mayıs sonunda saksıdaki çilek bitkinizden ince, ip gibi bir dal uzayıp yere sarkıyor, ucunda minik bir yaprak rozeti var. Bırakırsanız birkaç hafta içinde saksının dışına dönüp toprağa kök salacak. İşte çilek stolonu bu. Kimi bahçıvan ona dokunmaz, kimi acıyarak keser; ikisinin de haklı olduğu durumlar vardır. Önce neden oluştuğuna, sonra ne zaman kesilip ne zaman köklendirileceğine bakalım.
 

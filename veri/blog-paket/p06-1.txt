@@ -11,7 +11,7 @@ ozet: Yaprakların alt yüzünde parmağınıza turuncu toz bulaştıran kabarc�
 etiketler: pas hastalığı, mantar hastalıkları, gül hastalıkları, bahçe hastalıkları, yaprak lekesi
 gorsel: p6-pas
 gorsel_alt: Yaprak altında turuncu pas kabarcıkları
-urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, budama-makasi, uzman-1-lt-basincli-sprey-puskurtucu-k-5
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-1-lt-basincli-sprey-puskurtucu-k-5
 kisaca: Pas hastalığı, yaprak altında turuncu, sarı ya da kahverengi tozlu kabarcıklar, üst yüzde sarı lekeler oluşturan bir mantar hastalığıdır. Gül, sardunya, sarımsak, fasulye, buğday ve çimde sık görülür. Hastalıklı yaprakları toplamak, dipten sulamak ve havalandırmak en etkili önlemlerdir.
 @govde
 Pas hastalığı, adını hastalanan yapraklarda oluşan ve demir pasını andıran turuncu, kahverengi tozdan alır. Gülünüzün ya da sardunyanızın yapraklarını çevirdiğinizde alt yüzde küçük, kabarık, turuncu noktalar görüyorsanız ve bu noktalara dokunduğunuzda parmağınıza turuncu bir toz bulaşıyorsa, bitkiniz pasla karşı karşıyadır. Bu toz, hastalığı yayan milyonlarca spordan oluşur. Pas, yalnızca süs bitkilerinde değil, sarımsak, soğan, fasulye ve tahıllar gibi sebzelerde ve tarla bitkilerinde, hatta çimlerde de görülür. Nemli sonbahar günleri ve ılık kışlar, hastalığın yayılmasını kolaylaştırır. Bu yazıda pas hastalığını nasıl tanıyacağınızı, neden ortaya çıktığını ve bahçenizi nasıl koruyacağınızı anlatıyoruz.
@@ -60,8 +60,6 @@ Sporlar rüzgârla, sulama ve yağmur sularının sıçramasıyla, aletler ve el
 
 **Havalandırın:** Bitkiler arasında hava dolaşımı için yeterli boşluk bırakın, sık dalları budayarak seyreltin. Temiz ve keskin bir makasla yapılan budama, aynı zamanda hastalıklı sürgünleri de uzaklaştırır.
 
-[ürün:budama-makasi]
-
 **Ölçülü gübreleyin:** Aşırı azottan kaçının; dengeli beslenen bitkiler hastalıklara daha dirençlidir.
 
 **Dayanıklı çeşitler seçin:** Gül, sarımsak ve tahıllarda pasa dayanıklı çeşitler bulunur. Yeni dikim yaparken bu çeşitleri tercih etmek, uzun vadede sorunu azaltır.
@@ -74,7 +72,7 @@ Belirtiler görüldüğünde önce hastalıklı yaprakları uzaklaştırın ve b
 
 [ürün:florist-mantar-onleyici-bitki-spreyi-250-ml]
 
-Tarlalarda ve büyük bahçelerde geniş çaplı sorunlarda müşteri hizmetlerimize danışın.
+Tarlalarda ve büyük bahçelerde geniş çaplı sorunlarda ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın.
 
 ## Pas ile karıştırılan belirtiler
 
@@ -111,10 +109,10 @@ ozet: Dik ve sık yapısıyla mazı, dar alanlarda yeşil perde oluşturmak içi
 etiketler: mazı, thuja, çit bitkileri, iğne yapraklı ağaçlar, bahçe düzenleme
 gorsel: p6-mazi
 gorsel_alt: Sıra hâlinde dikilmiş dik formlu mazı çiti
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Mazı (Thuja), güneşli ya da hafif yarı gölge bir yer, nemli ama su tutmayan, organik maddece zengin bir toprak ister. Sonbaharda ya da ilkbaharda dikilir; çitte 50–70 cm arayla sıralanır. Kuraklığa hassastır; özellikle ilk yıllarda düzenli sulanmalıdır. Hafif budama ilkbahar sonu ve yaz başında yapılır, yaşlı ve kahverengi kısımlara kadar kesilmez.
 @govde
-Mazı, bahçelerde, site girişlerinde ve villaların çevresinde en sık gördüğümüz iğne yapraklı bitkilerden biridir. Dik, sık ve düzenli yapısı sayesinde yan yana dikildiğinde kısa sürede yeşil bir duvar oluşturur; yer kaplamadığı için dar şeritlerde bile perde görevi görür. Yaprakları ezildiğinde hoş bir koku yayar ve yıl boyu yeşil kalır. Ancak mazı, göründüğü kadar her koşula dayanıklı değildir: kuraklıkta, su biriken toprakta ya da yanlış budamada kolayca sararır ve kahverengileşir. Sonbahar, yeni bir mazı çiti kurmak için en uygun dönemlerden biridir. Bu yazıda mazının yer ve toprak isteklerini, dikimini, bakımını ve sık karşılaşılan sorunları anlatıyoruz.
+Mazı, bahçelerde, site girişlerinde ve villaların çevresinde en sık gördüğümüz iğne yapraklı bitkilerden biridir. Dik, sık ve düzenli yapısı sayesinde yan yana dikildiğinde kısa sürede yeşil bir duvar oluşturur; yer kaplamadığı için dar şeritlerde bile perde görevi görür. Yaprakları ezildiğinde hoş bir koku yayar ve yıl boyu yeşil kalır. Ancak mazı, göründüğü kadar her koşula dayanıklı değildir: kuraklıkta, su biriken toprakta ya da yanlış budamada kolayca sararır ve kahverengileşir. Sonbahar, yeni bir mazı çiti kurmak için en uygun dönemlerden biridir.
 
 ## Mazıyı tanıyalım
 
@@ -210,7 +208,7 @@ gorsel_alt: Pembe çiçekli sardunya (Pelargonium) bitkisi
 urunler: hg-cicek-topragi, florist-mantar-onleyici-bitki-spreyi-250-ml, tarim-perliti
 kisaca: En sık görülen sardunya hastalıkları pas, kurşuni küf, gövde ve kök çürüklüğü ile yaprak lekesidir; ödem ve yaprak sararması da sık görülen bakım kaynaklı sorunlardır. Çoğu fazla sudan, havasız ortamdan ve yaprakların ıslak kalmasından kaynaklanır. Süzek toprak, ölçülü sulama, havalandırma ve hastalıklı yaprakların temizlenmesi en etkili önlemlerdir.
 @govde
-Sardunya hastalıkları, balkonlarımızın en sevilen çiçeğini yetiştirenlerin özellikle sonbahar ve kış aylarında sık karşılaştığı sorunlardır. Yaz boyunca rengârenk açan sardunyalar, havaların serinleyip nemin arttığı, bitkilerin içeri alındığı ve ışığın azaldığı dönemde çeşitli hastalıklara yakalanabilir. Yaprak altlarında kahverengi halkalar, gövdenin dipten kararması, çiçek ve yaprakların gri bir küfle kaplanması ya da yaprakların bir anda sararması bunların en tipik örnekleridir. İyi haber şu ki sardunyalarda görülen sorunların büyük çoğunluğu bakım koşullarıyla ilgilidir ve doğru önlemlerle kolayca önlenebilir. Bu yazıda en sık görülen hastalıkları tanıtıyor, kışlatma döneminde dikkat edilmesi gerekenleri anlatıyoruz.
+Sardunya hastalıkları, balkonlarımızın en sevilen çiçeğini yetiştirenlerin özellikle sonbahar ve kış aylarında sık karşılaştığı sorunlardır. Yaz boyunca rengârenk açan sardunyalar, havaların serinleyip nemin arttığı, bitkilerin içeri alındığı ve ışığın azaldığı dönemde çeşitli hastalıklara yakalanabilir. Yaprak altlarında kahverengi halkalar, gövdenin dipten kararması, çiçek ve yaprakların gri bir küfle kaplanması ya da yaprakların bir anda sararması bunların en tipik örnekleridir. İyi haber şu ki sardunyalarda görülen sorunların büyük çoğunluğu bakım koşullarıyla ilgilidir ve doğru önlemlerle kolayca önlenebilir.
 
 ## En sık görülen sardunya hastalıkları
 
@@ -300,7 +298,7 @@ ozet: İnce, içi boş yaprakları ve hafif soğan aromasıyla frenk soğanı, m
 etiketler: frenk soğanı, mutfak bahçesi, saksıda yeşillik, aromatik bitkiler, çok yıllık sebzeler
 gorsel: p6-frenk-sogani
 gorsel_alt: Saksıda yetişen ince yapraklı frenk soğanı
-urunler: solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi, venus-askili-balkon-saksisi-3-1-litre
+urunler: solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi, serinova-kapadokya-balkon-saksi
 kisaca: Frenk soğanı, ince ve içi boş yaprakları için yetiştirilen çok yıllık bir soğangildir. Tohumla ilkbaharda ya da saksıda yıl boyu ekilebilir; öbekler bölünerek de kolayca çoğaltılır. Güneşli bir yer, nemli ve organik maddece zengin bir toprak ister. Hasatta yapraklar dipten 3–5 cm kalacak şekilde kesilir; bitki kısa sürede yeniden uzar.
 @govde
 Frenk soğanı, mutfak bahçesinin en zahmetsiz ve en cömert bitkilerinden biridir. İnce, içi boş, çimen gibi yaprakları, yeşil soğana göre çok daha zarif ve hafif bir soğan aroması taşır. Omletlere, salatalara, yoğurtlu mezelere, çorbalara ve patates yemeklerine doğranarak kullanılır. Bir kez ekildiğinde yıllarca yaşar, kesildikçe yeniden uzar ve ilkbaharda açtığı mor ponpon çiçekleriyle bahçeye ayrı bir güzellik katar. Üstelik saksıda, mutfak penceresinin önünde kolayca yetişir; kış aylarında bile taze yeşillik almak mümkündür. Bu yazıda frenk soğanını tohumdan ve öbekten yetiştirmeyi, bakımını ve doğru hasadı anlatıyoruz.
@@ -331,7 +329,7 @@ Bitki, organik maddece zengin, nemi tutan ama süzek bir toprak ister. Saksıda 
 
 Mutfak penceresinin önüne ya da balkon korkuluğuna asılan bir saksı, frenk soğanını hasat sırasında elinizin altında tutar.
 
-[ürün:venus-askili-balkon-saksisi-3-1-litre]
+[ürün:serinova-kapadokya-balkon-saksi]
 
 ## Işık, sulama ve gübreleme
 
@@ -394,10 +392,10 @@ ozet: Parlak yapraklı ve neredeyse ölümsüz zamioculcas, tek bir yaprağında
 etiketler: zamioculcas çoğaltma, zz bitkisi, salon bitkisi çoğaltma, yaprak çeliği, rizom
 gorsel: p6-zamioculcas
 gorsel_alt: Koyu renkli parlak yapraklı zamioculcas bitkisi
-urunler: kaktus-ve-sukulent-topragi, tarim-perliti, genel-saksi-topragi-ozel-karisim
+urunler: hg-zamia-saksi-topragi, tarim-perliti
 kisaca: Zamioculcas çoğaltma için üç yöntem vardır: tek yaprak ya da yaprakçık çeliği, sap çeliği ve rizom bölme. Rizom bölme en hızlı sonucu verir. Yaprak ve sap çelikleri suda ya da hafif nemli, süzek bir toprakta köklendirilir; önce yumrucuk ve kök, aylar sonra yeni sürgün oluşur. En uygun zaman ilkbahar ve yazdır.
 @govde
-Zamioculcas çoğaltma, bitki severlerin en çok merak ettiği konulardan biridir; çünkü bu bitki, tek bir yaprağından bile yeni bir bitki verebilecek kadar şaşırtıcıdır. Parlak, koyu yeşil ve mumsu yaprakları, az ışığa ve unutulan sulamalara gösterdiği dayanıklılıkla zamioculcas, ofislerin ve evlerin en sevilen salon bitkilerinden biri hâline geldi. Halk arasında para ağacı ya da ZZ bitkisi olarak da bilinen bu bitkiyi çoğaltmak kolaydır; ama sabır ister. Çünkü zamioculcas, köklendirme sürecinde önce toprağın altında yumru ve kök oluşturur, yeni sürgünleri ise aylar sonra verir. Bu yazıda üç farklı çoğaltma yöntemini, köklendirme sürecini ve yavru bitkilerin bakımını anlatıyoruz.
+Zamioculcas çoğaltma, bitki severlerin en çok merak ettiği konulardan biridir; çünkü bu bitki, tek bir yaprağından bile yeni bir bitki verebilecek kadar şaşırtıcıdır. Parlak, koyu yeşil ve mumsu yaprakları, az ışığa ve unutulan sulamalara gösterdiği dayanıklılıkla zamioculcas, ofislerin ve evlerin en sevilen salon bitkilerinden biri hâline geldi. Halk arasında para ağacı ya da ZZ bitkisi olarak da bilinen bu bitkiyi çoğaltmak kolaydır; ama sabır ister. Çünkü zamioculcas, köklendirme sürecinde önce toprağın altında yumru ve kök oluşturur, yeni sürgünleri ise aylar sonra verir.
 
 ## Zamioculcas nasıl büyür?
 
@@ -439,7 +437,7 @@ Birkaç hafta içinde yaprakçığın dibinde küçük bir yumru ve kökler olu�
 
 Zamioculcas çelikleri, sürekli ıslak kalan topraklarda kolayca çürür. Kaktüs ve sukulent toprağı ya da kaliteli bir saksı toprağının perlitle karıştırılmasıyla hazırlanan süzek bir karışım en uygunudur.
 
-[ürün:kaktus-ve-sukulent-topragi]
+[ürün:hg-zamia-saksi-topragi]
 
 [ürün:tarim-perliti]
 
@@ -493,7 +491,7 @@ gorsel_alt: Ağaç gövdesine tutunarak yaşayan çiçekli orkideler
 urunler: gartengold-orkide-topragi, orkide-topragi-besini-bakim-seti, kalin-tarim-perliti
 kisaca: Orkide toprağı aslında toprak değil, köklerin hava almasını sağlayan iri parçalı bir ortamdır. Kelebek orkideler için temel malzeme çam kabuğudur; nemi dengelemek için sfagnum yosunu, havalanma için iri perlit ve az miktarda bitkisel kömür eklenir. Ortam iki üç yılda bir ya da ufalanıp toprak gibi olduğunda yenilenir.
 @govde
-Orkide toprağı, adına rağmen bildiğimiz anlamda toprak değildir. Evlerimizde en çok yetiştirilen kelebek orkideler doğada ağaç gövdelerine ve dallarına tutunarak yaşar; kökleri toprağa değil, havaya, yağmura ve ağaç kabuğunun üzerinde biriken az miktardaki organik maddeye alışmıştır. Bu yüzden orkideyi normal bir saksı toprağına diktiğinizde kökler kısa sürede havasız kalır ve çürür. Orkideleri yaşatmanın ilk kuralı, köklerin nefes almasına izin veren, suyu hızla süzen ama bir miktar nemi de tutan doğru ortamı kullanmaktır. Kış aylarında saksı değişimi önerilmese de bu dönem, ortamın durumunu kontrol etmek ve ilkbahar için hazırlık yapmak için uygundur. Bu yazıda orkide ortamının içindeki malzemeleri, doğru karışımı ve ortamın ne zaman yenilenmesi gerektiğini anlatıyoruz.
+Orkide toprağı, adına rağmen bildiğimiz anlamda toprak değildir. Evlerimizde en çok yetiştirilen kelebek orkideler doğada ağaç gövdelerine ve dallarına tutunarak yaşar; kökleri toprağa değil, havaya, yağmura ve ağaç kabuğunun üzerinde biriken az miktardaki organik maddeye alışmıştır. Bu yüzden orkideyi normal bir saksı toprağına diktiğinizde kökler kısa sürede havasız kalır ve çürür. Orkideleri yaşatmanın ilk kuralı, köklerin nefes almasına izin veren, suyu hızla süzen ama bir miktar nemi de tutan doğru ortamı kullanmaktır. Kış aylarında saksı değişimi önerilmese de bu dönem, ortamın durumunu kontrol etmek ve ilkbahar için hazırlık yapmak için uygundur.
 
 ## Orkideler neden normal toprakta yaşayamaz?
 
@@ -589,7 +587,7 @@ gorsel_alt: Beyaz saksıda küçük altın dikenli kaktüs
 urunler: kaktus-sukulent-3lu-dikim-bakim-seti, hg-4lu-bitki-yetistirme-seti, serinova-kaktus-dikim-seti
 kisaca: Öğretmenler Günü için en uygun bitki hediyeleri; az bakım isteyen, az ışığa dayanıklı ve küçük alanda yer kaplamayan türlerdir. Paşa kılıcı, zamioculcas, salon sarmaşığı, kaktüs ve sukulentler, şans bambusu ve küçük orkideler iyi seçeneklerdir. Kaktüs ve sukulent dikim setleri ise öğrencilerle birlikte yapılan anlamlı bir hediye olabilir.
 @govde
-Öğretmenler Günü, bize bir şeyler öğretmiş, yolumuzu aydınlatmış insanlara teşekkür etmenin en güzel fırsatlarından biridir. Her yıl 24 Kasım'da öğretmenlere çiçek, kart ve küçük hediyeler verilir. Kesme çiçekler birkaç gün içinde solar; oysa bir saksı bitkisi, sınıfın penceresinde ya da öğretmenler odasının bir köşesinde yıllarca yaşar ve büyüdükçe o teşekkürü hatırlatır. Üstelik doğru seçildiğinde öğretmene bakım yükü de getirmez. Bu yazıda Öğretmenler Günü için en uygun bitkileri, öğrencilerle birlikte hazırlanabilecek hediyeleri ve hediyeyi anlamlı kılacak küçük ayrıntıları anlatıyoruz.
+Öğretmenler Günü, bize bir şeyler öğretmiş, yolumuzu aydınlatmış insanlara teşekkür etmenin en güzel fırsatlarından biridir. Her yıl 24 Kasım'da öğretmenlere çiçek, kart ve küçük hediyeler verilir. Kesme çiçekler birkaç gün içinde solar; oysa bir saksı bitkisi, sınıfın penceresinde ya da öğretmenler odasının bir köşesinde yıllarca yaşar ve büyüdükçe o teşekkürü hatırlatır. Üstelik doğru seçildiğinde öğretmene bakım yükü de getirmez.
 
 ## Hediye bitki seçerken nelere dikkat etmeli?
 
@@ -684,10 +682,10 @@ ozet: Yaprakların koyu yeşilden morumsu bir renge dönmesi, bitkinin büyümes
 etiketler: fosfor eksikliği, bitki besleme, besin eksikliği, kök gelişimi, gübreleme
 gorsel: p6-fosfor
 gorsel_alt: Fosfor eksikliği nedeniyle yaprakları morumsu renge dönmüş genç mısır
-urunler: guanokalong-yarasa-gubresi-toz, hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Fosfor eksikliği önce yaşlı yapraklarda koyu, mat yeşil renk ve yaprak altında ya da saplarda morumsu renk olarak görülür. Kökler zayıflar, büyüme durur, çiçeklenme gecikir. En sık nedenler soğuk ve ıslak toprak, uygun olmayan pH ve organik madde azlığıdır; fosforca zengin organik gübreler çözüm sağlar.
 @govde
-Fosfor eksikliği, bitkilerde en zor fark edilen besin sorunlarından biridir. Azot eksikliğinde yapraklar belirgin şekilde sararır, demir eksikliğinde genç yapraklar sapsarı olur; fosfor eksikliğinde ise bitki çoğu zaman yeşil kalır ama büyümez. Yapraklar koyu ve mat bir yeşile döner, zamanla yaprak altlarında ve saplarda morumsu, kırmızımsı bir renk belirir. Kökler cılız kalır, çiçeklenme gecikir ve meyveler küçük olur. Bu belirtiler özellikle kış ve erken ilkbahar aylarında, soğuk topraklarda yetişen genç bitkilerde ve fidelerde sık görülür. Bu yazıda fosforun bitkideki görevlerini, eksikliğin belirtilerini, nedenlerini ve çözüm yollarını anlatıyoruz.
+Fosfor eksikliği, bitkilerde en zor fark edilen besin sorunlarından biridir. Azot eksikliğinde yapraklar belirgin şekilde sararır, demir eksikliğinde genç yapraklar sapsarı olur; fosfor eksikliğinde ise bitki çoğu zaman yeşil kalır ama büyümez. Yapraklar koyu ve mat bir yeşile döner, zamanla yaprak altlarında ve saplarda morumsu, kırmızımsı bir renk belirir. Kökler cılız kalır, çiçeklenme gecikir ve meyveler küçük olur. Bu belirtiler özellikle kış ve erken ilkbahar aylarında, soğuk topraklarda yetişen genç bitkilerde ve fidelerde sık görülür.
 
 ## Fosfor ne işe yarar?
 
@@ -744,8 +742,6 @@ Topraklarımızın çoğunda aslında yeterince fosfor bulunur; ancak bu fosforu
 
 **Fosforca zengin organik gübreler:** Guano, kemik unu ve kompost gibi organik kaynaklar fosforu yavaş ve dengeli bir şekilde sağlar. Yarasa gübresi fosforca zengin bir organik gübredir ve dikim sırasında toprağa ya da büyüme döneminde bitkinin dibine karıştırılabilir.
 
-[ürün:guanokalong-yarasa-gubresi-toz]
-
 Guanonun doğru kullanımı için [yarasa gübresi guano](/yarasa-gubresi-guano-nasil-kullanilir) yazımıza göz atabilirsiniz.
 
 **Organik maddeyi artırın:** Solucan gübresi ve kompost, toprağın biyolojik canlılığını artırarak fosforun alınabilirliğini iyileştirir. Humik asit içeren ürünler de kök çevresinde besinlerin bitki tarafından alınmasını kolaylaştırır.
@@ -789,7 +785,7 @@ ozet: Kış sonunda yapraklardan önce açan sarı çiçekleri ve yaz sonunda ol
 etiketler: kızılcık, meyve ağacı, fidan dikimi, yerli meyveler, bahçe ağaçları
 gorsel: p6-kizilcik
 gorsel_alt: Dalında olgunlaşmış kırmızı kızılcık meyveleri
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Kızılcık (Cornus mas), soğuğa ve kurağa dayanıklı, uzun ömürlü bir meyve ağacıdır. Fidanlar kasım–mart arasında güneşli ya da yarı gölge, süzek bir yere dikilir. Şubat–mart aylarında sarı çiçekler açar; daha iyi tozlanma için iki ağaç birlikte dikilir. Meyveler ağustos–eylülde koyu kırmızıya döndüğünde, hafifçe yumuşamışken hasat edilir.
 @govde
 Kızılcık, ülkemizin dağlarında, orman kenarlarında ve köy bahçelerinde yüzyıllardır yetişen, yerli ve son derece dayanıklı bir meyve ağacıdır. Kışın sonunda, şubat ayında, henüz başka hiçbir ağaç uyanmamışken çıplak dallarını küçük, sarı çiçek kümeleriyle kaplar; arılar için yılın ilk besin kaynaklarından biri olur. Yaz sonunda ise dallar, zeytin büyüklüğünde, parlak kırmızı ve ekşi meyvelerle dolar. Bu meyveler marmelattan şerbete, tarhanadan turşuya kadar mutfağımızda geniş bir yer tutar. Kızılcık az bakım ister, hastalıklara dayanıklıdır ve yüz yılı aşkın bir süre yaşayabilir. Fidan dikiminin en uygun dönemi olan kış ayları, bahçenize bir kızılcık ağacı eklemek için doğru zamandır. Bu yazıda kızılcık yetiştirmenin bütün aşamalarını anlatıyoruz.
@@ -836,7 +832,7 @@ Kızılcık doğal olarak güzel bir form oluşturur ve sert budamaya ihtiyaç d
 
 Kızılcık meyveleri ağustos sonu ile eylül arasında olgunlaşır. Meyveler koyu kırmızıya dönüp hafifçe yumuşadığında hasat zamanı gelmiştir. Tam olgun meyveler dalından kendiliğinden düşer; bu yüzden ağacın altına bir örtü sererek dalları hafifçe sallamak, geleneksel ve pratik bir hasat yöntemidir. Erken toplanan sert ve açık renkli meyveler çok ekşidir; birkaç gün serin bir yerde bekletildiğinde olgunlaşmaya devam eder ve tatlanır.
 
-Kızılcık meyvesi marmelat, reçel, şerbet, pestil, tarhana ve turşu yapımında kullanılır. Kurutularak da saklanabilir. Meyveler, C vitamini ve antioksidanlar bakımından zengindir.
+Kızılcık meyvesi marmelat, reçel, şerbet, pestil, tarhana ve turşu yapımında kullanılır. Kurutularak da saklanabilir. Meyveler ekşimsi tatlarıyla ve C vitamini içerikleriyle bilinir.
 
 ## Kızılcıktan çoğaltma
 
@@ -873,10 +869,10 @@ ozet: Parlak kırmızı meyveleriyle goji berry, kurağa ve soğuğa dayanıklı
 etiketler: goji berry, kurt üzümü, meyve yetiştirme, saksıda meyve, çalı meyveler
 gorsel: p6-goji
 gorsel_alt: Dallarında kırmızı goji meyveleri olan çalı
-urunler: kati-solucan-gubresi-20-kg, budama-makasi, moduler-yukseltilmis-bahce-yatagi-281-litre
+urunler: kati-solucan-gubresi-20-kg, moduler-yukseltilmis-bahce-yatagi-281-litre
 kisaca: Goji berry (Lycium barbarum), güneşli bir yer ve süzek, hafif kireçli bir toprak isteyen, kurağa ve soğuğa dayanıklı bir çalıdır. Fidanlar kasım–mart arasında 1–1,5 metre arayla dikilir ve bir desteğe bağlanır. Meyve veren dallar her yıl kış sonunda seyreltilip kısaltılır. İkinci yıldan itibaren yaz ve sonbaharda kırmızı meyveler verir.
 @govde
-Goji berry, son yıllarda sağlıklı beslenme akımıyla birlikte en çok tanınan meyvelerden biri hâline geldi. Marketlerde genellikle kurutulmuş olarak bulunan bu küçük, parlak kırmızı meyvelerin, aslında ev bahçesinde kolayca yetişebilen bir çalının ürünü olduğunu çok kişi bilmez. Ülkemizde kurt üzümü adıyla da bilinen bu bitki, kuraklığa, soğuğa ve fakir topraklara şaşırtıcı derecede dayanıklıdır; doğru bakıldığında ikinci yıldan itibaren yaz ve sonbahar boyunca meyve verir. Fidan dikimi için en uygun dönem olan kış ayları, bahçenize ya da büyük bir saksıya bir goji berry çalısı eklemek için doğru zamandır. Bu yazıda dikimden budamaya, hasattan saksıda yetiştirmeye kadar goji berry yetiştirmenin bütün aşamalarını anlatıyoruz.
+Goji berry, son yıllarda sağlıklı beslenme akımıyla birlikte en çok tanınan meyvelerden biri hâline geldi. Marketlerde genellikle kurutulmuş olarak bulunan bu küçük, parlak kırmızı meyvelerin, aslında ev bahçesinde kolayca yetişebilen bir çalının ürünü olduğunu çok kişi bilmez. Ülkemizde kurt üzümü adıyla da bilinen bu bitki, kuraklığa, soğuğa ve fakir topraklara şaşırtıcı derecede dayanıklıdır; doğru bakıldığında ikinci yıldan itibaren yaz ve sonbahar boyunca meyve verir. Fidan dikimi için en uygun dönem olan kış ayları, bahçenize ya da büyük bir saksıya bir goji berry çalısı eklemek için doğru zamandır.
 
 ## Goji berry'yi tanıyalım
 
@@ -915,8 +911,6 @@ Budama, hem bitkiyi düzenli tutmak hem de verimi artırmak için önemlidir. Bi
 **İlk yıllar:** Fidanın gövdesinden güçlü bir ya da birkaç ana dal seçin ve bunları desteğe bağlayın. Dipten çıkan zayıf sürgünleri temizleyin. Ana dallar 50–60 cm boya ulaştığında uçlarını kesmek, yan dalların çıkmasını teşvik eder.
 
 **Yetişkin bitkiler:** Her yıl kış sonunda, bitki uyanmadan önce kuru, zayıf ve birbirine dolanan dalları çıkarın; çok uzayan dalları kısaltın ve tacın içini seyreltin. Yaşlı ve verimsiz dalları yenileriyle değiştirin. Kökten çıkan ve istenmeyen yerlere yayılan sürgünleri düzenli olarak temizleyin.
-
-[ürün:budama-makasi]
 
 ## Saksıda goji berry
 

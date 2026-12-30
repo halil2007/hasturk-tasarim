@@ -9,7 +9,7 @@ seo_baslik: Balkon Gölge Yelkeni: Bitkileri Güneşten Korur mu?
 seo_aciklama: Balkon gölge yelkeni öğleden sonra güneşini keser ama doğru yüzdede ve yükseklikte asılmazsa ışığı da keser; bitkiye göre seçim ve güvenli kurulum.
 ozet: Gölge yelkeni balkondaki sebze ve çiçekleri yaz öğleden sonrasında yanmaktan korur, ama yanlış yüzdede ya da çok alçak asılırsa ışığı ve havayı da keser. Bitkiye göre gölge yüzdesini, kurulum yüksekliğini ve rüzgâr güvenliğini anlattık.
 etiketler: balkon gölge yelkeni, gölge filesi, balkon bitkileri, güneş yanığı, öğleden sonra güneşi, sebze balkonu
-gorsel: bekliyor
+gorsel: p38-golge-yelken
 gorsel_alt: Balkonda saksı sırasının üstünde gerilmiş açık renkli bir gölge yelkeni ve altında yeşil bitkiler
 urunler: golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Balkon gölge yelkeni öğleden sonra güneşini kesip bitkilerin yanmasını önler ama bir bedeli vardır: ışık azalır. Çoğu sebze ve meyveli bitki için yaklaşık yüzde 30-40 gölge yeterli, marul gibi serin sever yeşillikler için yüzde 50 civarı uygundur. Yelkeni bitkilerin yeterince üstüne asın ki hava dolaşsın; rüzgâr için sağlam bağlayın.
@@ -109,7 +109,7 @@ seo_baslik: Phlox Yetiştirme: Beyaz Toz Sorununu Önleme Rehberi
 seo_aciklama: Phlox yetiştirme için güneş, havadar dikim ve dayanıklı çeşit gerekir; alev çiçeğinde yaprakta beyaz toz yapan külleme nedenlerini ve önlemeyi öğrenin.
 ozet: Alev çiçeği (phlox) yaz boyu renkli salkımlar verir ama nemli, havasız ve gölgeli yerlerde yaprakları beyaz tozla kaplanır. Doğru yer, dikim aralığı, seyreltme, sulama ve dayanıklı çeşit seçimiyle külleme riskini azaltmayı anlattık.
 etiketler: phlox yetiştirme, alev çiçeği, külleme, çok yıllık çiçekler, bahçe çiçeği, çeşit seçimi
-gorsel: bekliyor
+gorsel: p38-phlox
 gorsel_alt: Pembe ve beyaz salkımlı uzun boylu phlox çiçekleri ve yaprak üzerinde beyaz toz oluşmuş bir sap
 urunler: hg-cicek-topragi
 kisaca: Phlox yetiştirme için güneşli, havadar bir yer, bitkiler arasında yeterli aralık ve süzek toprak gerekir. Yaprakta beyaz toz (külleme) çoğunlukla gölge, sık dikim ve havasız ortamda ortaya çıkar. Baharda sapları seyreltmek, dipten sulamak ve külleme dayanıklı çeşit seçmek en etkili önlemlerdir.
@@ -206,7 +206,7 @@ seo_baslik: Kauçuk Ağacı Budama: Tepe Kesince Dallanma Olur mu?
 seo_aciklama: Kauçuk ağacı budama baharda yapılır; tepeyi boğumun üstünden kesmek yan dalları uyandırır. Kesim yeri, süt akışı önlemi ve kesilen tepenin kullanımı.
 ozet: Kauçuk ağacının tepesini kesmek boyunu durdurur ve kesim altındaki gözlerden yeni dallar çıkmasını sağlar. Hangi mevsimde, hangi boğumun üstünden kesileceğini, süt akışının nasıl yönetileceğini ve kesilen tepenin çelik olarak nasıl kullanılacağını anlattık.
 etiketler: kauçuk ağacı budama, ficus elastica, tepe kesme, dallandırma, süt akışı, ev bitkisi budama
-gorsel: bekliyor
+gorsel: p38-kaucuk
 gorsel_alt: Boğumun hemen üstünden kesilmiş kauçuk ağacı gövdesi, kesikten sızan süt ve yanında budama makası
 urunler: budama-makasi, kaucuk-agaci-topragi
 kisaca: Kauçuk ağacı budama bahar ve erken yazda yapılır. Tepeyi bir boğumun hemen üstünden keserseniz boy uzaması durur ve kesim altındaki gözlerden yeni dallar çıkar; sonuç birkaç haftada görülür. Kesim sırasında akan süt tahriş edicidir: eldiven takın, bezle silin ve cildiniz bulaşırsa sabunlu suyla yıkayın.
@@ -317,7 +317,7 @@ seo_baslik: Domates Mozaik Virüsü: Belirtiler ve Bulaşma Yolları
 seo_aciklama: Domates mozaik virüsü tedavi edilemez; yapraktaki mozaik desen, tohum ve ellerle bulaşma yolları, hastalıklı bitkinin sökülmesi ve temizlik kuralları.
 ozet: Yaprakta açık ve koyu yeşil mozaik desen, kıvrılma ve bodurlaşma domates mozaik virüsünün işaretidir ve virüs tedavi edilemez. Bulaşma yollarını, tohum ve ellerin rolünü, hastalıklı bitkiyle ne yapılacağını ve gelecek sezon için hijyen adımlarını anlattık.
 etiketler: domates mozaik virüsü, mozaik desen, bitki virüsü, el hijyeni, tohum bulaşması, dayanıklı çeşit
-gorsel: bekliyor
+gorsel: p38-mozaik
 gorsel_alt: Açık ve koyu yeşil mozaik desenli, hafif kıvrılmış bir domates yaprağı
 urunler: altinvadi-koy-tipi-domates-tohumu-5-gr
 kisaca: Domates mozaik virüsü bir virüs olduğu için tedavisi yoktur; belirtili bitki sökülüp atılır. Yaprakta açık ve koyu yeşil mozaik desen, kıvrılma ve bodurlaşma görülür. Virüs tohumla, ellerle, aletlerle ve giysiyle bulaşır; bu yüzden el yıkama, alet temizliği ve dayanıklı çeşit seçimi korunmanın temelidir.
@@ -412,7 +412,7 @@ seo_baslik: Karnabahar Baş Bağlamama: Nedenler ve Çözüm Yolları
 seo_aciklama: Karnabahar baş bağlamama çoğunlukla sıcaklık, yaşlı fide, kuraklık ve azot dengesizliğinden olur. Yaprak çıkıp baş yapmayan bitkinin nedenleri ve çözümü.
 ozet: Karnabahar yaprak yapıp baş vermiyorsa ya da bitki daha küçükken minik bir baş çıkarıyorsa stres vardır. Soğuk, sıcak, yaşlı fide, kuraklık ve azot dengesizliğinin başı nasıl etkilediğini, önlenmesini ve ekim zamanını anlattık.
 etiketler: karnabahar baş bağlamama, karnabahar yetiştirme, düğmeleşme, azot, fide yaşı, sıcaklık
-gorsel: bekliyor
+gorsel: p38-karnabahar
 gorsel_alt: Büyük yeşil yapraklı bir karnabahar bitkisi ve ortasında çok küçük kalmış bir baş
 urunler: karnabahar-fidesi-6-adet, hg-bol-verimli-sebze-topragi
 kisaca: Karnabahar baş bağlamama çoğunlukla stresten olur: dikim sonrası soğuk, yaşlı ve köklenmiş fide, kuraklık, kök zedelenmesi ve azot dengesizliği başı küçültür ya da hiç oluşturmaz. Çok sıcak havada da bitki yaprakta kalır. Genç fide, düzenli sulama, dengeli azot ve serin dönemde baş oluşacak ekim zamanı çözümdür.
@@ -522,7 +522,7 @@ seo_baslik: Çok Yıllık Çiçekler Tohumdan: İlk Yıl Beklentisi
 seo_aciklama: Çok yıllık çiçekler tohumdan yetiştirilebilir ama ilk yıl çoğu çiçek açmaz; ekim zamanı, soğuklama ihtiyacı ve fide bakımını adım adım anlatıyoruz.
 ozet: Çok yıllık çiçekler tohumdan hem ucuz hem verimli çoğalır ama çoğu ilk yıl çiçek açmaz; yaprak ve kök biriktirir. Ekim zamanını, iç mekân ve sonbahar ekimini, soğuklama ihtiyacını, fide bakımını ve iki yıllık türlerin farkını anlattık.
 etiketler: çok yıllık çiçekler tohumdan, tohum ekimi, soğuklama, iki yıllık çiçekler, karanfil, lavanta
-gorsel: bekliyor
+gorsel: p38-cok-yillik-fide
 gorsel_alt: Fide viyollerinde yeşeren çok yıllık çiçek fideleri ve yanlarında ekim etiketleri
 urunler: arzuman-lavanta-tohumu-100-adet, arzuman-karanfil-cicegi-tohumu-100-adet
 kisaca: Çok yıllık çiçekler tohumdan yetiştirilebilir ama çoğu ilk yıl çiçek açmaz; ilk sezonu yaprak ve kök geliştirmeye harcar, çiçeği ikinci yıl verir. Erken iç mekân ekimi çiçek şansını artırır, sonbaharda açık ekim ise doğal soğuklamayı sağlar. Bazı türler çiçek için kış soğuğuna ihtiyaç duyar.

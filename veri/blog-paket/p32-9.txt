@@ -9,7 +9,7 @@ seo_baslik: Yazın Yatağa Gölge Bezi: Ne Zaman, Hangi Bitkiye?
 seo_aciklama: Yatağa gölge bezi ne zaman gerilir? Yüzde 30 ve 50 gölge oranı, domates, biber ve marul için ayrım, 32 derece eşiği ve çerçeveyle kurulum.
 ozet: Yatağa gölge bezi, sıcaklar sürekli 32 dereceyi aştığında, bitkiye değmeyecek bir çerçeveyle gerilir. Meyveli sebzelerde yüzde 30, yapraklı sebzelerde yüzde 30–50 gölge oranı kullanılır. Zamanlamayı, bez seçimini ve kurulum hatalarını anlattık.
 etiketler: gölge bezi, gölge filesi, yaz sıcağı, yükseltilmiş yatak, sıcak stresi, güneş yanığı
-gorsel: bekliyor
+gorsel: p32-golge-bezi
 gorsel_alt: Yükseltilmiş yatağın üzerinde çerçeveye gerilmiş yeşil gölge bezi ve altındaki sebze fideleri
 urunler: golgelikli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak, moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, hg-bol-verimli-sebze-topragi
 kisaca: Yatağa gölge bezi, sıcaklar birkaç gün üst üste yaklaşık 32 °C'nin (90 °F) üzerinde kalınca gerilir ve sonbaharda kaldırılır. Domates, biber gibi meyveli sebzelerde yüzde 30'luk, marul ve ıspanak gibi yapraklılarda yüzde 30–50'lik bez kullanılır. Bez bitkiye değmemeli, çerçeveye gerilmelidir.
@@ -128,9 +128,9 @@ seo_baslik: Fide Kabı Seçimi: Viyol, Torf Saksı, Küçük Saksı
 seo_aciklama: Fide kabı seçimi: viyol, torf saksı ve küçük plastik saksının kök, sulama ve dikim açısından farkı. Hangi bitki hangi kapta, ne zaman büyük kaba geçilir?
 ozet: Fide kabı seçimi, bitkinin kök yapısına ve ne kadar süre kapta kalacağına göre yapılır. Viyol çok sayıda fide için pratiktir, torf saksı kök sevmeyen bitkilere uygundur, küçük saksı ise büyük fideye yer açar. Üç kabın artı ve eksilerini karşılaştırdık.
 etiketler: fide kabı, fide viyolü, torf saksı, plastik saksı, fide yetiştirme, kök sarması
-gorsel: bekliyor
+gorsel: p32-fide-kabi
 gorsel_alt: Yan yana duran 45 gözlü fide viyolü, torf saksılar ve küçük plastik saksılarda genç fideler
-urunler: 45-goz-yuvarlak-fide-viyolu, yuvarlak-vakum-saksi-13-x-10-5-cm, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
+urunler: 45-goz-yuvarlak-fide-viyolu, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, serinova-fide-yetistirme-fanusu, hg-vermikulit-superfine-50-lt
 kisaca: Fide kabı seçimi üç soruya dayanır: Fide kapta kaç hafta kalacak, kökü dikimde bozulmaya dayanıklı mı, kaç fide yetiştirilecek? Çok sayıda ve kısa süreli fide için viyol, kök bozulmasını sevmeyenler (kabak, salatalık) için torf ya da kâğıt saksı, büyük ve uzun süre kalan fideler için 10–13 cm'lik saksı uygundur.
 @govde
 Tohumu ektiniz, çimlendi, sıra geldi doğru kaba. Fide kabı seçimi basit bir ayrıntı gibi görünür ama köklerin sarmal yapıp yapmayacağını, sulamanın ne sıklıkla gerektiğini ve dikimde fidenin ne kadar zarar göreceğini belirler. Üç kap tipi öne çıkıyor: viyol (hücreli tepsi), torf (ya da lif) saksı ve küçük plastik saksı. Hangi bitkiye hangisinin uyduğunu, kaç santimetre hacmin yeterli olduğunu ve ne zaman büyük kaba geçileceğini aşağıda anlatıyoruz. Evdeki kapları kullanmak isteyenler için [yumurta kolisi ve süt kutusunda fide yetiştirme](/yumurta-kolisi-ve-sut-kutusunda-fide-yetistirme-geri-donusumlu-kaplar) yazısı ayrı bir rehber; viyolle çimlendirme için [fide viyolü ile tohum çimlendirme](/fide-viyolu-ile-tohum-cimlendirme) yazısına bakın.
@@ -245,7 +245,7 @@ seo_baslik: Turp Neden Acı Olur? Sıcaklık ve Düzensiz Sulama
 seo_aciklama: Turp neden acı olur? Sıcak hava, geç hasat, düzensiz sulama ve yavaş büyüme turpu acılaştırır ve çatlatır. Önlemek için ekim, sulama, hasat zamanı.
 ozet: Turp acılığı çoğunlukla sıcaktan, yavaş büyümeden ve geç hasattan gelir; düzensiz sulama da kökü çatlatır ve sertleştirir. Acılığın nedenini, ideal ekim ve hasat zamanını, sulama düzenini ve acı turpu tüketmenin yollarını anlattık.
 etiketler: turp, acı turp, turp ekimi, turp hasadı, düzensiz sulama, sıcak hava
-gorsel: bekliyor
+gorsel: p32-turp-aci
 gorsel_alt: Toprak üstünde sıralanmış taze kırmızı yuvarlak turplar ve yeşil yaprakları
 urunler: altinvadi-toros-kirmizisi-turp-tohumu, altinvadi-japon-beyazi-turp-tohumu, hg-bol-verimli-sebze-topragi
 kisaca: Turp çoğunlukla sıcak havada, yavaş büyüdüğünde ve geç hasat edildiğinde acılaşır; düzensiz sulama kökü sertleştirir ve çatlatır. Serin mevsimde (nisan, mayıs başı, eylül) ekin, toprağı sürekli nemli tutun ve kök yaklaşık 2,5 cm çapa gelince hasat edin.
@@ -314,7 +314,7 @@ Yavaş büyüme yalnızca sıcaktan gelmez; toprağın besin ve nem durumu da be
 
 ## Turpun çeşide göre acılığı
 
-Her turp aynı acılıkta değildir. Yuvarlak kırmızı turplar (Toros kırmızısı gibi) hızlı büyür ve kısa sürede hasat edilir; hafif keskin olur. Uzun beyaz (Japon beyazı, daikon) çeşitler daha iri olur, daha geç hasat edilir ve genelde daha yumuşak ve tatlıdır. Kara turp ise doğası gereği acıdır ve acılığı depolamada azalır. Ürün bilgilerinde bu çeşitler ayrı tohum olarak sunuluyor; ekim süresi ve iklim isteğini paketten okuyun. Kara turp için [kara turp yetiştirme](/kara-turp-yetistirme) yazısı, Çin turpu için [Çin turpu yetiştirme](/cin-turpu-yetistirme-daikon) yazısı var.
+Her turp aynı acılıkta değildir. Yuvarlak kırmızı turplar hızlı büyür ve kısa sürede hasat edilir; hafif keskin olur. Uzun beyaz (Japon beyazı, daikon) çeşitler daha iri olur, daha geç hasat edilir ve genelde daha yumuşak ve tatlıdır. Kara turp ise doğası gereği acıdır ve acılığı depolamada azalır. Ürün bilgilerinde bu çeşitler ayrı tohum olarak sunuluyor; ekim süresi ve iklim isteğini paketten okuyun. Kara turp için [kara turp yetiştirme](/kara-turp-yetistirme) yazısı, Çin turpu için [Çin turpu yetiştirme](/cin-turpu-yetistirme-daikon) yazısı var.
 
 ## Saksıda ve yatakta turp
 
@@ -351,7 +351,7 @@ seo_baslik: Limon Ağacında Yaprak Sararması: Kök, Su, Besin
 seo_aciklama: Limon ağacında yaprak sararması nedenleri: aşırı sulama, soğuk, azot, demir ve çinko eksikliği. Sararmanın yerine bakarak teşhis tablosu.
 ozet: Limon ağacında yaprak sararmasının nedeni, sararmanın eski mi yeni yapraklarda mı başladığına ve damarların rengine bakılarak ayrılır. Aşırı su, soğuk, azot, demir ve çinko eksikliğini ayıran bir teşhis tablosu ve sırayla yapılacak kontrolleri anlattık.
 etiketler: limon ağacı, yaprak sararması, demir eksikliği, azot eksikliği, aşırı sulama, narenciye
-gorsel: bekliyor
+gorsel: p32-limon-sararma
 gorsel_alt: Damarları yeşil kalıp yaprak ayası sararmış limon yaprağı ve yanında sağlıklı koyu yeşil yaprak
 urunler: limon-agaci-topragi-ozel-organik-karisim, limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Limon ağacında yaprak sararması üç ana nedenden gelir: köklerin soğuk ya da fazla suyla çalışamaması, azot eksikliği (eski yapraklar eşit sararır) ve demir ya da çinko eksikliği (yeni yapraklarda damarlar yeşil kalır). Önce sulama ve drenajı kontrol edin, sonra sararmanın yaprağın neresinden başladığına bakın.
@@ -446,10 +446,10 @@ seo_baslik: Limon Ağacı Neden Çiçek Açmaz? Işık, Budama, Sıcaklık
 seo_aciklama: Limon ağacı neden çiçek açmaz? Yetersiz ışık, fazla azot, aşırı su, sert budama, çekirdekten yetişme ve sıcaklık. Teşhis tablosu ve düzeltme adımları.
 ozet: Limon ağacı çiçek açmıyorsa nedenler genellikle ışık eksikliği, fazla azot, aşırı su, sert budama, ağacın genç ya da çekirdekten yetişmiş olması ve sıcaklık düzenidir. Nedenleri teşhis tablosuyla ayırdık ve en kolay değişenden başlayan bir düzeltme planı verdik.
 etiketler: limon ağacı, çiçek açmama, ışık, azot, budama, çekirdekten limon
-gorsel: bekliyor
+gorsel: p32-limon-saksi
 gorsel_alt: Pencere önünde yeşil yapraklı ama çiçeksiz genç limon ağacı saksısı
 urunler: limon-agaci-topragi-ozel-organik-karisim, limon-agaci-bakim-seti-20-lt-toprak-500-ml-sivi-solucan-gubresi, hg-narenciye-topragi
-kisaca: Limon ağacı çoğunlukla yetersiz ışıktan (günde 8–10 saat doğrudan güneş gerekir), fazla azottan, aşırı sudan ya da sert budamadan çiçek açmaz. Çekirdekten yetişmiş limon yıllarca çiçeklenmeyebilir; aşılı ağaç genelde üçüncü yıl çiçek verir. Önce ışığı artırın, sulamayı azaltın, azotu dengeleyin.
+kisaca: Limon ağacı çoğunlukla yetersiz ışıktan (günde 8–10 saat doğrudan güneş gerekir), fazla azottan, aşırı sudan ya da sert budamadan çiçek açmaz. Çekirdekten yetişmiş limon yıllarca çiçeklenmeyebilir; aşılı ağaç genelde dikimden sonraki birkaç yıl içinde çiçeğe başlar. Önce ışığı artırın, sulamayı azaltın, azotu dengeleyin.
 @govde
 Yemyeşil, gürbüz bir limon ağacı, ama çiçeksiz. Yıllardır baktığınız ağaç yaprak üstüne yaprak verir, tek bir tomurcuk görünmez. Limon ağacı neden çiçek açmaz sorusunun cevabı çoğu zaman ağaçta değil, ağacın yerinde ve bakımındadır. Florida Üniversitesi'nin yayımlarına göre ışık, azot, su, budama, yaş ve sıcaklık düzeni çiçeklenmeyi belirleyen altı etkendir. Aşağıda hepsini ve en kolay düzeltilen sıradan başlayarak ne yapılacağını anlatıyoruz. Saksıda limonun genel bakımı için [saksıda limon ağacı bakımı](/saksida-limon-agaci-bakimi), genel çiçek açmama nedenleri için [bitki neden çiçek açmaz](/bitki-neden-cicek-acmaz) yazıları var.
 

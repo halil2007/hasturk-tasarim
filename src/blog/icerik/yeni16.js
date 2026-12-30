@@ -40,7 +40,7 @@ Solucan gübresi, organik atıkların kırmızı solucanlar tarafından sindiril
 
 ## Kimyasal gübrenin avantajlı olduğu durumlar
 
-Kimyasal gübrelerin de yeri vardır. Büyük ölçekli tarımda, toprak analizine göre belirli bir besin eksikliğinin hızla giderilmesi gereken durumlarda tercih edilebilir. Ancak bu kullanım, toprak analizine ve uzman önerisine dayanmalıdır. Biz mağazamızda kimyasal kompoze gübre satmıyoruz ve ev bahçesi ile saksı kullanımı için organik besinleri öneriyoruz.
+Kimyasal gübrelerin de yeri vardır. Büyük ölçekli tarımda, toprak analizine göre belirli bir besin eksikliğinin hızla giderilmesi gereken durumlarda tercih edilebilir. Ancak bu kullanım, toprak analizine ve ziraat mühendisi önerisine dayanmalıdır. Biz mağazamızda kimyasal kompoze gübre satmıyoruz ve ev bahçesi ile saksı kullanımı için organik besinleri öneriyoruz.
 
 ## Solucan gübresinin öne çıktığı durumlar
 
@@ -95,7 +95,7 @@ C: Besinleri yavaş bıraktığı için etkisi birkaç hafta içinde görülmeye
     kategori: 'gubreleme',
     baslik: 'Meyve Ağaçlarında Sonbahar Gübrelemesi: Ne Zaman, Nasıl?',
     ozet: 'Meyve ağaçlarında hasat sonrası sonbahar gübrelemesinin önemini, doğru zamanlamayı, organik gübre uygulamasını ve kışa hazırlık adımlarını anlattık.',
-    seo_aciklama: 'Meyve ağaçlarında sonbahar gübrelemesi: hasat sonrası neden önemli, ne zaman yapılır, solucan gübresi nasıl uygulanır, taç izdüşümü ve kışa hazırlık önerileri.',
+    seo_aciklama: 'Meyve ağaçlarında sonbahar gübrelemesi: hasat sonrası neden önemli, ne zaman yapılır, solucan gübresi nasıl uygulanır, taç izdüşümü ve kışa hazırlık.',
     odak: 'sonbahar gübrelemesi',
     etiketler: 'meyve ağacı gübreleme, sonbahar gübrelemesi, hasat sonrası, solucan gübresi, bahçe bakımı',
     gorsel: '/blog-statik/foto/meyve-agaci-gubre.webp',
@@ -358,7 +358,7 @@ Nar doğal olarak çok gövdeli, çalımsı bir yapıda büyür. Kış sonunda, 
 
 Nar, iki üç yaşındaki dallarda meyve verdiği için ağır budamadan kaçının.
 
-[ürün:budama-makasi]
+[ürün:hg-fidan-topragi]
 
 ## Saksıda nar
 

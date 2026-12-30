@@ -9,7 +9,7 @@ seo_baslik: 1 Dönüm Kaç Metrekare? Dekar ve Hektar Çevirisi
 seo_aciklama: 1 dönüm kaç metrekare? Bugünkü dönüm 1.000 m², yani 1 dekardır. Hektar, ar ve eski 919 m² dönüm farkıyla tarla ve bahçe alanını doğru çevirin.
 ozet: Tarla ilanında dönüm, tapuda metrekare, gübre torbasında dekar yazıyor ve her biri başka bir şey gibi duruyor. Birimlerin birbirine nasıl çevrildiğini, 919 metrekarelik eski dönümün nereden geldiğini ve kendi arazinizin alanını nasıl hesaplayacağınızı anlattık.
 etiketler: dönüm, dekar, hektar, metrekare, arazi ölçüsü, alan hesabı
-gorsel: bekliyor
+gorsel: dekar-hektar-donum
 gorsel_alt: Düzenli sıralar halinde ekilmiş geniş bir tarla parseli
 urunler: moduler-yukseltilmis-bahce-yatagi-uzun-seri-no-38-190x85, moduler-yukseltilmis-bahce-yatagi-153-litre
 kisaca: Bugün 1 dönüm 1.000 metrekaredir; dekarla aynı alandır. Hektar 10.000 metrekare, yani 10 dönümdür. Eski Osmanlı dönümü ise yaklaşık 919 metrekare sayılırdı. Alış verişte ve gübre ya da tohum hesabında 1.000 m² değerini kullanın, tapuda yazan metrekareyi esas alın.
@@ -104,7 +104,7 @@ Yamaçta şerit metreyi yere paralel çekmek zordur. Eğimli zeminde yüzeyi izl
 
 ## Birimleri karıştırmamak için kısa hatırlatma
 
-Yeniden sorarsak, 1 dönüm kaç metrekare? Cevap yine 1.000 m². Dönüm ile dekarı aynı sayın ve bu değeri aklınızda tutun. Hektarın 10 dönüm, arın 0,1 dönüm olduğunu aklınızda tutun. Eski ölçüler ve acre için dönüşüm gerekiyorsa tablodan ya da hesap makinesinden bakın; tahminle hesap yapmayın.
+Yeniden sorarsak, 1 dönüm kaç metrekare? Cevap yine 1.000 m². Dönüm ile dekarı aynı sayın. Hektarın 10 dönüm, arın 0,1 dönüm olduğunu da unutmayın. Eski ölçüler ve acre için dönüşüm gerekiyorsa tablodan ya da hesap makinesinden bakın; tahminle hesap yapmayın.
 
 Aynı bahçeye çok sayıda yatak planlıyorsanız her yatağın dış ölçüsünü ve aralarındaki geçiş yollarını yazın. Bahçe düzeni için 60-90 cm'lik yürüme aralığı bırakmak çoğu zaman rahat bir ölçüdür.
 
@@ -131,12 +131,12 @@ kategori: bahce-ipuclari
 odak: yükseltilmiş yatağın altına ne serilir
 seo_baslik: Yükseltilmiş Yatağın Altına Ne Serilir? Zemine Göre Seçim
 seo_aciklama: Yükseltilmiş yatağın altına ne serilir? Çimenli zeminde karton, beton zeminde drenaj, köstebekli bahçede tel; zemin türüne göre doğru taban katmanı.
-ozet: Yatağı kurmadan önce zemine bir şey sermek gerekir mi? Çimenli, otlu, betonlu ve köstebekli zeminler için hangi taban katmanının işe yaradığını, landscape kumaşın neden sorun çıkarabildiğini ve kartonun nasıl serileceğini anlattık.
+ozet: Yatağı kurmadan önce zemine bir şey sermek gerekir mi? Çimenli, otlu, betonlu ve köstebekli zeminler için hangi taban katmanının işe yaradığını, peyzaj kumaşının neden sorun çıkarabildiğini ve kartonun nasıl serileceğini anlattık.
 etiketler: yükseltilmiş yatak, yatak zemini, karton, yabani ot, drenaj, bahçe yatağı
-gorsel: bekliyor
+gorsel: yatagin-altina-ne-serilir
 gorsel_alt: Çimenli zemine serilmiş düz karton üzerinde kurulmayı bekleyen yükseltilmiş bahçe yatağı
 urunler: moduler-yukseltilmis-bahce-yatagi-153-litre, hg-bol-verimli-sebze-topragi, hasturk-kati-solucan-gubresi
-kisaca: Çimenli ya da otlu zeminde yatağın altına üst üste 3-4 kat düz karton serin ve kenarları birkaç santim bindirin. Beton ya da fayans zeminde taban serilmez, drenaj düşünülür. Plastik landscape kumaş çoğu bahçede gerekmez; ot kökleri içinden geçer, su ve kökler de sınırlanır.
+kisaca: Çimenli ya da otlu zeminde yatağın altına üst üste 3-4 kat düz karton serin ve kenarları 10-15 cm bindirin. Beton ya da fayans zeminde taban serilmez, drenaj düşünülür. Plastik ya da dokuma peyzaj kumaşı çoğu bahçede gerekmez; ot kökleri içinden geçer, su ve kökler de sınırlanır.
 @govde
 Yükseltilmiş yatağın altına ne serilir sorusunun cevabı zemine bağlıdır. Çimenli ya da otlu zeminde üst üste birkaç kat düz karton serilir; beton ya da fayans üzerinde taban katmanı yerine drenajı düşünmek gerekir. Köstebek ve fare bulunan bahçelerde ince gözlü tel işe yarar. Plastik kumaş ise çoğu durumda yatağa yarardan çok zarar verir. Aşağıda her zemin türü için ne yapılacağını, kartonun nasıl serileceğini ve nelerden kaçınılacağını anlattık.
 

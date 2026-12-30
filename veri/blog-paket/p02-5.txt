@@ -11,7 +11,7 @@ ozet: Çim alanında yayılan yosun, aslında bir sorunun değil bir belirtinin 
 etiketler: çimde yosun, çim bakımı, gölge çim, toprak pH, çim havalandırma
 gorsel: p2-cim-yosun
 gorsel_alt: Gün batımında çim arasında yayılmış yosun
-urunler: sgs-profesyonel-plastik-tirmik, dsv-lippa-special-4s-cim-tohumu, dogatech-sonbahar-cim-gubresi-14-14-17
+urunler: sgs-profesyonel-plastik-tirmik, dsv-lippa-special-4s-cim-tohumu, hasturk-kati-solucan-gubresi
 kisaca: Çimde yosun; gölge, sürekli nem, sıkışmış toprak, düşük pH, çok kısa biçim ve besin eksikliği nedeniyle çimin zayıfladığı yerlerde oluşur. Kalıcı çözüm için yosun tırmıkla temizlenir, toprak havalandırılır, gerekirse pH düzeltilir, seyrek alanlara uygun tohum atılır ve biçme yüksekliği artırılır.
 @govde
 Çimde yosun, özellikle sonbahar ve kış aylarında birçok bahçede fark edilen ve can sıkan bir görüntüdür. Yeşil, kadifemsi yosun ilk bakışta zararsız görünse de zamanla çimin yerini alır, alanı süngerimsi ve kaygan hâle getirir. Çoğu kişi yosunu bir hastalık gibi görüp doğrudan ona karşı bir çözüm arar. Oysa yosun çimi öldürmez; çimin zayıfladığı yerlere yerleşir. Bu yazıda çim alanında yosunun neden oluştuğunu, nasıl temizleneceğini ve en önemlisi geri gelmesini nasıl önleyeceğinizi anlatıyoruz.
@@ -120,7 +120,7 @@ ozet: Kırmızı örümcek, gözle zor görülen, yaprak altlarında yaşayan ve
 etiketler: kırmızı örümcek, akar, bitki zararlıları, salon bitkileri, doğal mücadele
 gorsel: p2-kirmizi-orumcek
 gorsel_alt: Yaprak üzerinde ağ ören kırmızı örümcek akarı (Tetranychus urticae)
-urunler: tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-1-lt-basincli-sprey-puskurtucu-k-5
+urunler: uzman-1-lt-basincli-sprey-puskurtucu-k-5, hg-kil-bilyesi
 kisaca: Kırmızı örümcek, 0,5 mm boyunda, yaprak altlarında yaşayan bir akardır. Yaprak üstünde ince, soluk benekler, ardından bronzlaşma ve sürgün uçlarında ince ağ görülür. Sıcak ve kuru havada çoğalır. Yaprak altlarını düzenli yıkamak, nemi artırmak ve neem yağı gibi bitkisel ürünler kullanmak ilk adımlardır.
 @govde
 Kırmızı örümcek, adına rağmen gerçek bir örümcek değil, örümceklerle akraba olan küçük bir akardır. Bilimsel adıyla Tetranychus urticae olarak bilinen ve iki noktalı kırmızı örümcek de denilen bu zararlı, hem bahçede hem de evdeki saksı bitkilerinde çok yaygındır. Boyu yarım milimetre kadardır; çıplak gözle bir toz zerresi gibi görünür. Bu yüzden çoğu zaman bitki belirgin şekilde zarar gördükten sonra fark edilir. Bu yazıda kırmızı örümceği nasıl tanıyacağınızı, neden çoğaldığını ve doğal yollarla nasıl kontrol altına alabileceğinizi anlatıyoruz.
@@ -180,8 +180,6 @@ Büyük yapraklı bitkilerde yaprak altlarını nemli, yumuşak bir bezle tek te
 
 Neem yağı ve saf potas sabunlu su, akarların yumuşak gövdelerini etkiler. Bu ürünler yalnızca temas ettikleri akarları etkilediği için uygulamanın yaprak altlarına ulaşması çok önemlidir. Uygulamayı akşam serinliğinde yapın, önce birkaç yaprakta deneyin ve etiket talimatına uyun. Yumurtalar bu uygulamalardan genellikle etkilenmediği için 5–7 gün arayla birkaç kez tekrar gerekir.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
-
 İnce ve eşit bir püskürtme, yaprak altlarına ulaşmayı kolaylaştırır. Ayarlanabilir memeli küçük bir basınçlı püskürtücü, saksı bitkileri için pratik bir araçtır.
 
 [ürün:uzman-1-lt-basincli-sprey-puskurtucu-k-5]
@@ -200,7 +198,7 @@ Yaprak bitleri gözle kolayca görülür, bal özü salgılar ve karıncaları �
 
 ## Ne zaman ruhsatlı ürün gerekir?
 
-Seralarda, ticari üretimde ve çok yoğun bulaşmalarda akarlara özgü ruhsatlı bir ürün gerekebilir. Kırmızı örümcek direnç geliştirmeye çok yatkın olduğu için farklı etki mekanizmalı ürünlerin dönüşümlü kullanılması önerilir. Bu durumda etiket talimatına, hasat öncesi bekleme süresine uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Seralarda, ticari üretimde ve çok yoğun bulaşmalarda akarlara özgü ruhsatlı bir ürün gerekebilir. Kırmızı örümcek direnç geliştirmeye çok yatkın olduğu için farklı etki mekanizmalı ürünlerin dönüşümlü kullanılması önerilir. Bu durumda etiket talimatına, hasat öncesi bekleme süresine uyulmalı, uygulama kararı için bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışılmalıdır.
 
 ## Önleme
 
@@ -349,7 +347,7 @@ ozet: Tavuk gübresi, azot ve fosfor bakımından en zengin hayvan gübrelerinde
 etiketler: tavuk gübresi, organik gübre, hayvan gübresi, kompost, gübre yanığı
 gorsel: p2-tavuk-gubre
 gorsel_alt: Gübre yığını üzerinde eşelenen tavuk
-urunler: hasturk-kati-solucan-gubresi, guanokalong-yarasa-gubresi-toz
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Tavuk gübresi, azot, fosfor ve potasyum açısından zengin bir organik gübredir. Taze gübre amonyak içerdiği için kökleri yakar; en az 2–3 ay kompostlanarak ya da olgunlaştırılarak kullanılmalıdır. Olgun tavuk gübresi sonbaharda ya da ekimden birkaç hafta önce metrekareye 0,5–1 kg toprağa karıştırılır.
 @govde
 Tavuk gübresi, köy bahçelerinde ve kümes hayvanı besleyen evlerde kolayca bulunan, yüzyıllardır kullanılan güçlü bir organik gübredir. "Sıcak gübre" olarak da bilinir; çünkü besin içeriği yüksektir ve taze hâldeyken bitkilere doğrudan verildiğinde yakıcı olabilir. Doğru şekilde olgunlaştırılıp ölçülü kullanıldığında ise sebze bahçesine, meyve ağaçlarına ve çime büyük fayda sağlar. Bu yazıda tavuk gübresinin içeriğini, yakma riskini, nasıl kompostlanacağını, hangi miktarda kullanılacağını ve hijyen kurallarını anlatıyoruz.
@@ -434,8 +432,6 @@ Kümes hayvanı olmayanlar ya da gübreyle uğraşmak istemeyenler için solucan
 [ürün:hasturk-kati-solucan-gubresi]
 
 Benzer şekilde fosforca zengin, toz hâlinde ve az miktarda etkili bir gübre arıyorsanız yarasa gübresi de bir seçenektir. Yarasa gübresinin kullanımı için [yarasa gübresi nasıl kullanılır](/yarasa-gubresi-guano-nasil-kullanilir) yazımıza bakabilirsiniz.
-
-[ürün:guanokalong-yarasa-gubresi-toz]
 
 Organik ve kimyasal gübrelerin farkları için [solucan gübresi mi kimyasal gübre mi](/solucan-gubresi-mi-kimyasal-gubre-mi) yazımız yol gösterecektir.
 
@@ -607,7 +603,7 @@ Birçok tohumda birden fazla engel bir arada bulunur. Örneğin bazı meyve çek
 | Tohum | Soğuklama süresi | Not |
 |---|---|---|
 | Lavanta | 3–4 hafta | Soğuklama çimlenme oranını belirgin şekilde artırır |
-| Enginar | 2–3 hafta | Ayrıca fidenin ilk yıl baş vermesini sağlar |
+| Enginar | 2–3 hafta | İlk yıl baş için fidenin de serin bir dönem geçirmesi gerekir |
 | Ekinezya | 4 hafta | |
 | Yabani menekşe | 4–6 hafta | |
 | Hezaren (delphinium) | 2–3 hafta | |
@@ -1045,7 +1041,7 @@ ozet: Akülü ilaçlama pompası doğru temizlenip bataryası doğru saklandığ
 etiketler: akülü pompa bakımı, ilaçlama pompası, batarya bakımı, pompa kışlatma, bahçe aletleri
 gorsel: p2-pompa-bakim
 gorsel_alt: Basınçlı bahçe püskürtücüsünün meme ucu yakın plan
-urunler: uzman-lityum-akulu-ilaclama-pompasi-8-lt, uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca
+urunler: uzman-lityum-akulu-ilaclama-pompasi-5-lt, uzman-pomsan-delta-uyumlu-ilaclama-hortumu-yedek-parca
 kisaca: Akülü pompa bakımı için her kullanımdan sonra depo, hortum ve meme temiz suyla çalıştırılarak yıkanır. Kışlatmada depo tamamen boşaltılıp kurutulur, filtre ve meme temizlenir. Lityum bataryalar yaklaşık yarı dolu, kurşun asit bataryalar tam dolu olarak serin ve kuru yerde saklanır ve 1–2 ayda bir kontrol edilir.
 @govde
 Akülü pompa bakımı, ilaçlama pompasının ömrünü belirleyen en önemli etkendir. Akülü pompalar el pompalı modellere göre büyük kolaylık sağlar: Sürekli pompalama gerekmez, basınç sabittir ve geniş alanlar yorulmadan ilaçlanır. Ancak bu pompaların bir elektrik motoru, bir pompa ünitesi ve şarj edilebilir bir bataryası vardır. Kullanımdan sonra içinde bırakılan ilaç kalıntıları contaları ve membranı bozar; kışı boş bataryayla geçiren bir pompa ise ilkbaharda hiç çalışmayabilir. Bu yazıda her kullanımdan sonra yapılması gerekenleri ve kış öncesi kışlatma adımlarını anlatıyoruz.
@@ -1127,7 +1123,7 @@ Hortum, tetik, ilaçlama çubuğu ve contalar zamanla aşınan parçalardır. Y�
 
 Batarya artık şarj tutmuyorsa, pompa ünitesi sık arıza veriyorsa ve depo çatlamışsa yeni bir pompa düşünmek mantıklı olabilir. Yeni pompa seçerken lityum bataryalı modeller hafiflikleri, hızlı şarjları ve daha uzun ömürleriyle öne çıkar.
 
-[ürün:uzman-lityum-akulu-ilaclama-pompasi-8-lt]
+[ürün:uzman-lityum-akulu-ilaclama-pompasi-5-lt]
 
 ## Güvenlik notları
 

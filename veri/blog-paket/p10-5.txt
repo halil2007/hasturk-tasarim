@@ -390,7 +390,7 @@ ozet: Her gün içtiğimiz çay, aslında kamelyanın yakın akrabası olan bir 
 etiketler: çay bitkisi yetiştirme, camellia sinensis, asidik toprak, Karadeniz bahçesi, kamelya
 gorsel: p10-cay
 gorsel_alt: Tepelere yayılmış düzenli sıralar halinde yeşil çay bahçeleri
-urunler: ortanca-bogurtlen-acelya-topragi, hg-asidik-torf, budama-makasi
+urunler: ortanca-bogurtlen-acelya-topragi, hg-asidik-torf
 kisaca: Çay bitkisi (Camellia sinensis) asidik (pH 4,5-6), süzek ve organik maddece zengin toprak, düzenli nem ve ılıman iklim ister. Doğu Karadeniz idealdir; diğer bölgelerde korunaklı bahçelerde ya da büyük saksılarda yetişir. Budamayla alçak tutulur; sürgün ucundaki iki yaprak ve bir tomurcuk toplanarak çay yapılır.
 @govde
 Çay bitkisi yetiştirme, çay tutkunlarının bir gün mutlaka denemek istediği bir deneyimdir. Siyah, yeşil ve beyaz çayın hepsi aynı bitkiden, kamelyanın yakın akrabası olan Camellia sinensis adlı her dem yeşil bir çalıdan elde edilir. Aradaki fark, yaprakların nasıl işlendiğidir. Türkiye'de çay tarımı Doğu Karadeniz'de, özellikle Rize ve çevresinde, bol yağışlı ve asidik topraklı yamaçlarda yapılır. Ancak çay bitkisi, asidik toprak ve yeterli nem sağlandığında başka bölgelerde de bahçede ya da büyük bir saksıda yetiştirilebilir. Üstelik sonbahar sonu ve kış başında açan beyaz, kokulu çiçekleri ve parlak yapraklarıyla süs bitkisi olarak da çok güzeldir. Bu yazıda çay bitkisini evde nasıl yetiştireceğinizi ve kendi yapraklarınızdan basit bir çay nasıl hazırlayacağınızı anlatıyoruz.
@@ -635,7 +635,7 @@ Danaburnu nemli, gevşek ve organik maddece zengin toprakları sever. Bol gübre
 
 ## Kimyasal mücadele gerekirse
 
-Danaburnu yoğunluğu çok yüksekse ve doğal yöntemler yeterli olmuyorsa, kimyasal mücadeleye karar vermeden önce mutlaka müşteri hizmetlerimize danışın. Toprağa uygulanan zehirli yemler ve ilaçlar kuşlara, evcil hayvanlara ve toprak canlılarına da zarar verebilir; bu yüzden yalnızca müşteri hizmetlerimizin önerdiği ruhsatlı ürünler, etiket talimatına uygun şekilde kullanılmalıdır.
+Danaburnu yoğunluğu çok yüksekse ve doğal yöntemler yeterli olmuyorsa, kimyasal mücadeleye karar vermeden önce mutlaka bir ziraat mühendisine ya da il veya ilçe tarım müdürlüğüne danışın. Toprağa uygulanan zehirli yemler ve ilaçlar kuşlara, evcil hayvanlara ve toprak canlılarına da zarar verebilir; bu yüzden yalnızca ruhsatlı ürünler, etiket talimatına uygun şekilde kullanılmalıdır.
 
 ## Seralarda ve fide yastıklarında dikkat
 
@@ -763,7 +763,7 @@ ozet: Kurak yamaçlarda, taşlı topraklarda ve deniz kenarında yetişen, yüzy
 etiketler: keçiboynuzu yetiştirme, harnup, Akdeniz ağaçları, kuraklığa dayanıklı ağaçlar, keçiboynuzu pekmezi
 gorsel: p10-keciboynuzu
 gorsel_alt: Beyaz zemin üzerinde kurumuş koyu kahverengi keçiboynuzu kabukları ve tohumları
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, organik-toprak
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: Keçiboynuzu (harnup), sıcak ve kurak Akdeniz iklimini seven, her dem yeşil, çok uzun ömürlü bir ağaçtır. Süzek, hatta taşlı ve kireçli topraklarda yetişir; soğuğa ise hassastır. Çoğu ağaç erkek ya da dişidir, meyve için dişi ya da aşılı ağaç gerekir. Tohumdan yetiştirmek için tohumlar sıcak suda bekletilir. Kabuklar yaz sonunda kahverengileşince toplanır.
 @govde
 Keçiboynuzu yetiştirme, Akdeniz ve Ege kıyılarında bahçesi olanlar için hem kolay hem de uzun vadede çok ödüllendirici bir uğraştır. Harnup olarak da bilinen keçiboynuzu (Ceratonia siliqua), Akdeniz havzasının binlerce yıldır tanıdığı, kurak yamaçlarda, taşlık arazilerde ve deniz kenarında kendiliğinden yetişen, her dem yeşil bir ağaçtır. Koyu yeşil, parlak, deri gibi yaprakları yıl boyu gölge sağlar. Uzun, yassı ve olgunlaştığında koyu kahverengiye dönen kabukları ise doğal olarak tatlıdır; pekmezi, unu ve kurutulmuş hali sağlıklı bir atıştırmalık olarak sevilir. İlginç bir bilgi olarak, tohumlarının ağırlığının çok düzenli olduğuna inanıldığı için eski çağlarda değerli taşları tartmak için kullanıldığı ve "karat" kelimesinin buradan geldiği anlatılır. Bu yazıda keçiboynuzunu nasıl yetiştireceğinizi anlatıyoruz.
@@ -843,7 +843,7 @@ ozet: İlkbaharda beyaz çiçek kümeleriyle arıları, sonbaharda kırmızı me
 etiketler: alıç yetiştirme, alıç ağacı, yemişen, çit bitkileri, yaban meyveleri
 gorsel: p10-alic
 gorsel_alt: Parçalı yeşil yapraklar arasında olgunlaşmış kırmızı alıç meyveleri
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, organik-toprak
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: Alıç soğuğa, kuraklığa ve fakir topraklara dayanıklı, dikenli bir ağaç ya da çalıdır. Güneşli ya da yarı gölgeli bir yerde, kış dinlenmesinde fidan olarak dikilir. Yerleştikten sonra nadiren sulama ve gübre ister. Sık dallı yapısıyla iyi bir çit olur. Kırmızı ya da sarı meyveleri sonbaharda olgunlaşır ve kuşlar için değerli bir kış besinidir.
 @govde
 Alıç yetiştirme, hem kendisi az emek isteyen hem de bahçeye pek çok canlıyı davet eden bir uğraştır. Alıç (Crataegus), Anadolu'nun dağlarında, orman kenarlarında ve tarla sınırlarında kendiliğinden yetişen, dikenli bir ağaç ya da büyük bir çalıdır. Bazı yörelerde yemişen ya da geyik elması olarak da bilinir. İlkbaharın sonunda beyaz ya da pembemsi çiçek kümeleriyle örtülür; sonbaharda ise kırmızı, turuncu ya da sarı renkli küçük, elmayı andıran meyveler verir. Bu meyveler hem insanlar tarafından taze olarak ya da reçel ve pekmez yapılarak tüketilir hem de kuşların kış boyunca en önemli besin kaynaklarından birini oluşturur. Bu yazıda alıcı bahçenizde nasıl yetiştireceğinizi anlatıyoruz.

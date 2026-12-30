@@ -9,7 +9,7 @@ seo_baslik: Yaprak Ödemi: Yaprak Altındaki Kabarcıklar Neden Oluşur?
 seo_aciklama: Yaprak ödemi (edema) nedir? Yaprağın altındaki kabarcıklar hastalık ya da zararlı değildir; nedenleri, ayırt etme ve sulamayı ayarlama yolları.
 ozet: Yaprak ödemi, kökün kullanılandan fazla su alması yüzünden yaprağın altında oluşan kabarcık ve mantarsı lekelerdir. Hastalık ya da böcek değildir; serin, bulutlu ve nemli havada sulamayı azaltmak ve havalandırmak yeter. Belirtileri, nedenlerini ve benzer sorunlardan ayrılışını anlattık.
 etiketler: yaprak ödemi, edema, yaprak altı kabarcık, aşırı sulama, sardunya, sera, ev bitkisi
-gorsel: bekliyor
+gorsel: p36-yaprak-odemi
 gorsel_alt: Bir sardunya yaprağının alt yüzünde küçük, kabarık, açık kahverengi mantarsı lekeler
 urunler: tarim-perliti
 kisaca: Yaprak ödemi, kökün kullanılandan fazla su alması sonucu yaprak altında oluşan küçük kabarcıkların sonradan kahverengi ve mantarsı lekelere dönüşmesidir. Hastalık ya da zararlı değildir. Sıcak ve ıslak toprak, serin ve nemli hava bir araya gelince görülür; çözüm, bulutlu ve serin günlerde sulamayı azaltmak ve havalandırmayı artırmaktır.
@@ -102,7 +102,7 @@ seo_baslik: Nane Hastalıkları: Pas, Yaprak Lekesi ve Solgunluk
 seo_aciklama: Nane hastalıkları nelerdir? Yaprak altında turuncu pas, solgunluk ve külleme belirtileri, yabani nane ve anızın rolü, saksıda ve bahçede alınacak önlemler.
 ozet: Nane hastalıkları arasında en çok pas, verticillium solgunluğu ve külleme anılır. Üniversite yayımlarına göre pas anızda ve yabani nanede kışı geçirir; solgunluğu temiz kökle önlersiniz. Belirtileri, nedenlerini ve saksıda ve bahçede yapılacakları anlattık.
 etiketler: nane hastalıkları, nane pası, nane solgunluğu, külleme, mutfak otu, saksıda nane
-gorsel: bekliyor
+gorsel: p36-nane-hastaliklari
 gorsel_alt: Nane yaprağının alt yüzünde dizilmiş turuncu pas kabarcıkları
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi
 kisaca: Nane hastalıkları içinde en sık pas (yaprak altında turuncu kabarcıklar), solgunluk ve külleme görülür. Pas mantarı kışı anızda ve yabani nanede geçirir: sonbaharda anızı kesip temizleyin, yabani nanelerden kurtulun, ıslak ilkbaharda gübre vermeyin. Solgunlukta temiz kök ve temiz toprak esastır.
@@ -268,7 +268,7 @@ seo_baslik: Gutasyon: Yaprak Ucunda Su Damlası Neden Oluşur?
 seo_aciklama: Gutasyon nedir? Monstera ve ev bitkilerinin yaprak ucunda biriken damlalar kök basıncından gelir, hastalık değildir. Nedenleri ve ne zaman sorun sayılacağı.
 ozet: Gutasyon, bitkinin yaprak uçlarından sabaha doğru su damlatmasıdır. Toprak nemliyken gece kök basıncıyla su dışarı itilir; çoğunlukla zararsızdır. Çiğden ve hastalık lekesinden ayrımını, hangi bitkilerde görüldüğünü ve ne zaman sulamayı gözden geçirmek gerektiğini anlattık.
 etiketler: gutasyon, yaprak ucu damla, monstera, kök basıncı, ev bitkisi, sulama
-gorsel: bekliyor
+gorsel: p36-gutasyon
 gorsel_alt: Monstera yaprağının sivri ucunda sabah ışığında parlayan tek bir su damlası
 urunler: genel-saksi-topragi-ozel-karisim
 kisaca: Gutasyon, bitkinin gece ve sabaha karşı yaprak ucu ve kenarlarından su damlatmasıdır. Toprak nemliyken kökler suyu itmeye devam eder, yaprak gözenekleri kapalıyken su özel su gözeneklerinden dışarı çıkar. Genellikle zararsızdır; ama sürekli ve bol damlıyorsa sulama sıklığını ve toprağın kuruma süresini kontrol edin.

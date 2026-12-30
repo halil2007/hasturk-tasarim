@@ -9,7 +9,7 @@ seo_baslik: Balkon Bahçesi Planı: Yatak, Kule ve Saksı Düzeni
 seo_aciklama: Balkon bahçesi planı nasıl yapılır? Güneş haritası, yürüme payı, yatağın, kulenin ve saksıların yerleşimi, ağırlık ve sulama için ölçülü örnek düzenler.
 ozet: Balkon bahçesi planı kâğıt üzerinde ölçülerle başlar: güneşin düştüğü yer, yürüme payı, yatak, kule ve saksıların sırası. Üç farklı balkon genişliği için yerleşim örneklerini, ağırlık ve sulama kontrolünü anlattık.
 etiketler: balkon bahçesi, balkon planı, sebze yatağı, bahçe kulesi, saksı düzeni, dikey bahçe
-gorsel: bekliyor
+gorsel: p32-balkon-plan
 gorsel_alt: Duvar dibinde sebze yatağı, köşede dikey kule ve korkulukta saksılar olan düzenli bir balkon
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, yediveren-bahce-kulesi-42-gozlu-dikey-tarim-kulesi, genel-saksi-topragi-ozel-karisim, sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Balkon bahçesi planı yaparken önce güneşin gün içinde hangi köşeye düştüğünü ölçün, ortada en az 60 cm yürüme payı bırakın, uzun boylu ve ağır olanı (yatak, kule) duvar dibine, hafif saksıları korkuluğa ve ortaya yerleştirin. Dolu yatak ve kulenin toplam ağırlığını taşıyıcı zemin açısından da hesaplayın.
@@ -54,7 +54,7 @@ Balkonda bölgeler üç tür ışık alır. Tabloda bu ışık seviyelerine gör
 | Yarı gölge (3–5 saat) | Doğu ya da korkuluk altı | Marul, roka, maydanoz, nane, ıspanak |
 | Gölge | Kuzey duvarı dibi | Nane, frenk soğanı, sukulent olmayan yaprak bitkiler |
 
-Yatakta toprak derinliği 30 cm olduğundan kökü derin gitmeyen domates ve biber için yeterlidir; yeşillik ve otlar zaten sığ köklüdür. Kule ise çilek, yeşillik ve aromatik bitkiler için tasarlanmıştır. Bu iki yapının hangi bitkiye uyduğunu [bahçe kulesine ne ekilir](/bahce-kulesine-ne-ekilir) ve [balkon sebze yatağı](/balkon-sebze-yatagi) yazıları ayrıntılandırır.
+Yatakta toprak derinliği 30 cm'dir; bu, domates ve biber için alt sınıra yakın ama düzenli sulamayla yeterli bir derinliktir, yeşillik ve otlar için ise rahattır. Kule ise çilek, yeşillik ve aromatik bitkiler için tasarlanmıştır. Bu iki yapının hangi bitkiye uyduğunu [bahçe kulesine ne ekilir](/bahce-kulesine-ne-ekilir) ve [balkon sebze yatağı](/balkon-sebze-yatagi) yazıları ayrıntılandırır.
 
 ## Ağırlık ve zemin kontrolü
 
@@ -123,7 +123,7 @@ seo_baslik: Meyve Ağacında Gübre Nereye Verilir? Taç İzdüşümü
 seo_aciklama: Meyve ağacında gübre nereye verilir? Taç izdüşümü, gövdeden uzaklık, genç ağaçta dikkat, çimli bahçede delik açma ve gübreyi suyla yedirme yolları.
 ozet: Meyve ağacında gübre gövdenin dibine değil, taç izdüşümünün çevresine, yani yağmur damlama hattına verilir. Gövdeden uzaklığı, genç ağaç ve damla sulama durumlarını, çimli bahçede yöntemi ve sık yapılan yanlışları anlattık.
 etiketler: meyve ağacı gübreleme, taç izdüşümü, damlama hattı, gübre uygulama, genç fidan, ağaç dibi
-gorsel: bekliyor
+gorsel: p32-tac-izdusumu
 gorsel_alt: Elma ağacının tacının çevresine dairesel serpilmiş granül gübre ve ayak izleri
 urunler: hasturk-kati-solucan-gubresi, kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Meyve ağacında gübre, gövdenin dibine değil taç izdüşümüne, yani dalların ucundan düşen yağmur çizgisinin çevresine verilir. Gövdeden en az 45 cm uzak durun, gübreyi halka gibi eşit serpin, toprağa hafifçe karıştırıp sulayın. Genç fidanlara ilk sezon azotlu gübre verilmez.
@@ -241,7 +241,7 @@ seo_baslik: Kargoyla Gelen Fide ve Bitki: Açma ve İlk Bakım
 seo_aciklama: Kargoyla gelen fide ve bitkilerin paketi nasıl açılır? Kök topağı kontrolü, ilk su, aydınlık serin bekletme, sertleştirme ve dikim sırası adım adım.
 ozet: Kargoyla gelen fide canlı bir ürün olduğu için koli teslim alınır alınmaz açılır, kök topağı ve yapraklar kontrol edilir. İlk sulama, bekletme yeri, sertleştirme ve dikim sırasını anlattık.
 etiketler: kargoyla fide, fide teslim alma, fide bakımı, sertleştirme, çıplak köklü bitki, bitki kargo
-gorsel: bekliyor
+gorsel: p32-kargo-fide
 gorsel_alt: Karton koliden çıkarılmış, kök topaklı tüplü sebze fideleri tepsi içinde yan yana
 urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, raco-fide-dikme-aleti
 kisaca: Kargoyla gelen fide canlı üründür: koliyi teslim alınca hemen açın, yaprak ve kök topağını kontrol edin, kök topağı kuruysa suyla nemlendirin, fideleri serin, aydınlık ve rüzgârsız bir yerde bekletin. Hemen dikemiyorsanız birkaç gün bekletebilirsiniz; dikmeden önce dışarıya 3–7 günde alıştırın.
@@ -343,7 +343,7 @@ seo_baslik: Maranta ve Kalatyada Yaprak Kenarı Neden Kurur?
 seo_aciklama: Maranta ve kalatyada yaprak kenarı neden kurur? Düşük nem, musluk suyundaki klor ve flor, kuruluk ve fazla gübre; belirtiden nedene teşhis tablosu.
 ozet: Maranta ve kalatyada yaprak kenarı kuruması çoğu zaman düşük nem ve musluk suyundan gelir. Nedenleri belirtiye göre ayırdık: kenar mı, uç mu, orta mı kuruyor? Hangi önlemin hangi neden için gerektiğini anlattık.
 etiketler: maranta, kalatya, calathea, yaprak kuruması, nem, musluk suyu
-gorsel: bekliyor
+gorsel: p32-maranta-kenar
 gorsel_alt: Desenli yeşil yaprağın kahverengi kuru kenarı ve kenara yakın sararmış alan
 urunler: florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, salon-bitkilerine-ozel-toprak-karisimi, subon-plus-dogal-yaprak-parlatici-sprey
 kisaca: Maranta ve kalatyada yaprak kenarı kuruması çoğunlukla düşük nemden olur; yaprak kenarı ve ucu kahverengileşir. İkinci neden, musluk suyundaki klor ve flordur; suyu 24 saat bekletmek ya da yağmur suyu kullanmak yardım eder. Sulama düzensizliği ve fazla gübre de kenar kurutur.
@@ -445,7 +445,7 @@ seo_baslik: Gül Fidanı Dikimi: Çıplak Köklü mü, Saksılı mı?
 seo_aciklama: Gül fidanı dikimi: çıplak köklü ve saksılı gülün farkı, dikim zamanı, kök bekletme, aşı noktası derinliği ve ilk sulama. Hangisi sizin için uygun?
 ozet: Gül fidanı dikimi çıplak köklü ve saksılı fidanda farklı zamanlarda yapılır. Her iki tipin avantajını, çukur ölçüsünü, aşı noktası derinliğini, köklerin suda bekletilmesini ve dikimden sonraki ilk bakımı anlattık.
 etiketler: gül dikimi, çıplak köklü gül, saksılı gül, aşı noktası, gül fidanı, gül çukuru
-gorsel: bekliyor
+gorsel: p32-gul-fidani
 gorsel_alt: Toprağa dikilmek üzere kökleri suda bekletilen çıplak köklü gül fidanı
 urunler: hg-gul-topragi-gullere-ozel-toprak-karisimi, hg-fidan-topragi, hasturk-kati-solucan-gubresi
 kisaca: Gül fidanı dikimi için çıplak köklü gül yalnızca uyku döneminde, kış sonu ve erken ilkbaharda dikilir; saksılı gül, toprak donmuş ya da çok kuru olmadığı sürece yıl boyu dikilebilir. Çıplak köklü fidanın kökleri dikimden önce birkaç saat, en fazla 24 saat suda bekletilir. Aşı noktası bölgeye göre toprak seviyesinde ya da birkaç santim altında kalır.
@@ -514,7 +514,7 @@ S: Çıplak köklü gül ne zaman dikilir?
 C: Uyku döneminde, yani yaprak dökümünden kış sonuna kadar ve büyüme başlamadan erken ilkbaharda dikilir. Toprak donmuş ya da çamurlaşmış olmamalı. Sürgün vermiş gül çıplak köklü sayılmaz, saksıya alınmalıdır.
 
 S: Çıplak köklü gülün kökleri suda ne kadar bekletilir?
-C: Dikimden önce birkaç saat ya da bir gece bekletilir; 24 saati aşmamalıdır. Uzun süre suda kalan kökler havasız kalıp zarar görür. Bekleteceğiniz fidanı bekletmeden aynı gün dikecek şekilde planlayın.
+C: Dikimden önce birkaç saat ya da bir gece bekletilir; 24 saati aşmamalıdır. Uzun süre suda kalan kökler havasız kalıp zarar görür. Fidanı suya yatırdığınız gün ya da ertesi sabah dikecek şekilde planlayın.
 
 S: Gülün aşı noktası toprağa gömülür mü?
 C: Soğuk bölgelerde aşı noktası toprak seviyesinin birkaç santim altında, ılık kıyılarda toprak seviyesinde bırakılır. Soğuk bölgelerde gömmek aşı noktasını dondan korur.

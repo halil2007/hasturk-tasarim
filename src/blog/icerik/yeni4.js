@@ -143,7 +143,7 @@ Saksı değiştirirken bu kuralı uygulamak için [saksı değiştirme rehberimi
 
 **Pişmiş toprak** kaktüs, sukulent, zeytin ve lavanta gibi kuru seven bitkiler için idealdir. **Plastik** ve **fiber** saksılar nem seven bitkiler, sık sulama yapılamayan durumlar ve büyük, taşınması gereken bitkiler için pratiktir.
 
-[ürün:line-dekoratif-saksi-10-litre,cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre]
+[ürün:serinova-klasik-saksi,serinova-villa-saksi]
 
 ## Renk ve sıcaklık
 
@@ -156,7 +156,7 @@ Koyu renkli saksılar güneşte çok ısınır. Yaz aylarında güneşli bir bal
 - **Ağırlık:** Büyük saksılar toprakla birlikte çok ağırlaşır. Balkon taşıma kapasitesini düşünerek hafif fiber saksılar tercih edilebilir.
 - **Asma saksılar:** Çilek, sarkan çiçekler ve aromatikler için yer kazandırır; ancak daha hızlı kurur.
 
-[ürün:venus-askili-balkon-saksisi-3-1-litre,dekoratif-kure-fiber-saksi-40x32-cm]
+[ürün:serinova-tombik-askili-balkon-saksi,serinova-kure-saksi]
 
 ## Saksı altlığı
 
@@ -280,7 +280,7 @@ Sararma her zaman zararlı demek değildir; diğer nedenleri ayırt etmek için 
 
 [ürün:salon-bitkilerine-ozel-toprak-karisimi]
 
-> Unutmayın: Zararlıyla mücadelede kimyasal ürün kullanmanız gerekirse mutlaka ürün etiketindeki talimata uyun ve yetkili bir uzmana danışın. Evde, çocukların ve evcil hayvanların bulunduğu ortamda dikkatli olun.
+> Unutmayın: Zararlıyla mücadelede kimyasal ürün kullanmanız gerekirse mutlaka ürün etiketindeki talimata uyun ve bir ziraat mühendisine danışın. Evde, çocukların ve evcil hayvanların bulunduğu ortamda dikkatli olun.
 
 ## Ciddi bulaşmada ne yapılmalı?
 

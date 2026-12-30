@@ -11,10 +11,10 @@ ozet: Kirazda çiçeklerin bir anda kuruması, yapraklarda saçma deliği gibi d
 etiketler: kiraz hastalıkları, kiraz ağacı, monilya, çil hastalığı, meyve ağacı bakımı
 gorsel: p5-kiraz-hastalik
 gorsel_alt: Lekeli ve sararmış kiraz yaprakları
-urunler: budama-makasi, florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-2-lt-basincli-el-puskurtucu
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, uzman-2-lt-basincli-el-puskurtucu
 kisaca: En sık görülen kiraz hastalıkları monilya (çiçek ve dal yanıklığı, meyve çürüklüğü), çil (yaprakta saçma deliği), bakteriyel kanser, yaprak lekesi ve külleme ile meyve çatlamasıdır. Hastalıkların çoğu dökülen yapraklarda, mumyalaşmış meyvelerde ve hastalıklı dallarda kışlar. Kış temizliği, doğru budama ve havadar bir taç en etkili önlemlerdir.
 @govde
-Kiraz hastalıkları, bahçesinde kiraz ağacı olanların en çok merak ettiği konuların başında gelir. Bir ilkbahar sabahı bembeyaz açan çiçeklerin birkaç gün içinde kahverengileşip dallarda asılı kaldığını, yaz başında yaprakların saçma tanesiyle vurulmuş gibi delik deşik olduğunu ya da olgunlaşmak üzere olan meyvelerin dalda çürüdüğünü görmek can sıkıcıdır. Bu sorunların çoğu bir gecede ortaya çıkmış gibi görünse de aslında kışın hazırlanır: hastalık etkenleri dökülen yapraklarda, dalda kalan kurumuş meyvelerde ve hastalıklı dallarda kışı geçirir ve ilkbaharın ilk ılık ve yağışlı günlerinde harekete geçer. Bu yüzden kiraz hastalıklarıyla mücadele, yapraklar döküldükten sonra başlar. Bu yazıda en sık görülen hastalıkları tanıtıyor ve kış aylarından itibaren alınabilecek önlemleri anlatıyoruz.
+Kiraz hastalıkları, bahçesinde kiraz ağacı olanların en çok merak ettiği konuların başında gelir. Bir ilkbahar sabahı bembeyaz açan çiçeklerin birkaç gün içinde kahverengileşip dallarda asılı kaldığını, yaz başında yaprakların saçma tanesiyle vurulmuş gibi delik deşik olduğunu ya da olgunlaşmak üzere olan meyvelerin dalda çürüdüğünü görmek can sıkıcıdır. Bu sorunların çoğu bir gecede ortaya çıkmış gibi görünse de aslında kışın hazırlanır: hastalık etkenleri dökülen yapraklarda, dalda kalan kurumuş meyvelerde ve hastalıklı dallarda kışı geçirir ve ilkbaharın ilk ılık ve yağışlı günlerinde harekete geçer. Bu yüzden kiraz hastalıklarıyla mücadele, yapraklar döküldükten sonra başlar.
 
 ## En sık görülen kiraz hastalıkları
 
@@ -61,8 +61,6 @@ Kiraz hastalıklarının çoğu kışı ağacın üzerinde ya da altında geçir
 
 **Doğru zamanda budayın:** Kiraz, budama yaralarına hassastır. Büyük budamaları soğuk ve yağışlı kış ortasında değil, kuru havada, kış sonunda ya da hasattan hemen sonra yapın. Kesimlerin düzgün ve temiz olması yaraların çabuk kapanmasını sağlar.
 
-[ürün:budama-makasi]
-
 **Gövdeyi koruyun:** Genç ağaçlarda sonbaharda gövdeye yapılan badana, don çatlaklarını ve dolayısıyla hastalıkların girebileceği yaraları azaltır. Bunun nasıl yapılacağını [ağaç gövdesine kireç badanası](/agac-govdesine-kirec-badanasi) yazımızda bulabilirsiniz.
 
 ## İlkbahar ve yaz önlemleri
@@ -106,10 +104,10 @@ ozet: Aşılama, bir ağacın meyve çeşidini değiştirmenin, yaşlı bir ağa
 etiketler: ağaç aşılama, aşı yöntemleri, göz aşısı, yarma aşı, meyve ağacı
 gorsel: p5-asilama
 gorsel_alt: Yarma aşıyla aşılanmış ağaçta kaynamış aşı yeri
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Ağaç aşılama, istenen çeşitten alınan kalemin ya da gözün başka bir ağaca, yani anaca yerleştirilip kaynaştırılmasıdır. Kalemler kışın alınıp serin ve nemli saklanır. Yarma, kakma ve dilcikli aşılar ilkbaharda, göz aşıları ilkbaharda ya da yaz sonunda yapılır. Başarı için kambiyum katmanları çakışmalıdır.
 @govde
-Ağaç aşılama, bahçecilikte yüzyıllardır uygulanan ve hâlâ en çok merak edilen işlerden biridir. Bahçenizdeki verimsiz bir ağacı lezzetli bir çeşide çevirmek, tek bir ağaçta birden fazla meyve çeşidi yetiştirmek, komşunuzun bahçesindeki eşsiz armudu kendi bahçenize taşımak ya da tohumdan çıkmış bir fidanı verimli bir ağaca dönüştürmek, aşılamayla mümkündür. İlk bakışta ustalık isteyen bir iş gibi görünse de temel prensibi anladığınızda ve biraz pratik yaptığınızda evde de başarıyla uygulanabilir. Kış ayları ise aşılamanın ilk adımı olan kalem almanın tam zamanıdır. Bu yazıda aşılamanın nasıl çalıştığını, kalemlerin nasıl alınıp saklanacağını, en yaygın yöntemleri ve aşıdan sonraki bakımı anlatıyoruz.
+Ağaç aşılama, bahçecilikte yüzyıllardır uygulanan ve hâlâ en çok merak edilen işlerden biridir. Bahçenizdeki verimsiz bir ağacı lezzetli bir çeşide çevirmek, tek bir ağaçta birden fazla meyve çeşidi yetiştirmek, komşunuzun bahçesindeki eşsiz armudu kendi bahçenize taşımak ya da tohumdan çıkmış bir fidanı verimli bir ağaca dönüştürmek, aşılamayla mümkündür. İlk bakışta ustalık isteyen bir iş gibi görünse de temel prensibi anladığınızda ve biraz pratik yaptığınızda evde de başarıyla uygulanabilir. Kış ayları ise aşılamanın ilk adımı olan kalem almanın tam zamanıdır.
 
 ## Ağaç aşılama nasıl çalışır?
 
@@ -137,8 +135,6 @@ Kalemleri bir önceki yılın büyüdüğü, kalem kalınlığında, düz ve sa�
 Kalemler aşı zamanına kadar canlı ve uyanmamış olarak saklanmalıdır. En pratik yöntem, kalemleri hafif nemli bir kâğıt havluya ya da talaşa sarıp bir poşete koyarak buzdolabının sebzeliğinde 1–4 °C'de saklamaktır. Kalemlerin kurumamasına ama küflenmemesine de dikkat edin; ara sıra kontrol edin. Meyvelerle aynı bölmede saklamayın; olgunlaşan meyvelerin saldığı gaz tomurcukları uyandırabilir.
 
 Temiz ve keskin bir makas, kalemlerin ezilmeden kesilmesini sağlar. Doğru makası seçmenin ipuçları için [budama makası seçimi](/budama-makasi-secimi) yazımıza göz atabilirsiniz.
-
-[ürün:budama-makasi]
 
 ## En yaygın aşı yöntemleri
 
@@ -200,7 +196,7 @@ gorsel_alt: Koyu yapraklar arasında kırmızı ve siyah meyveli süs biberi
 urunler: altinvadi-toros-sus-biberi-tohumu, hg-cicek-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Süs biberi, küçük ve renkli meyveleri için yetiştirilen bir biber çeşididir. Günde birkaç saat doğrudan güneş alan aydınlık bir pencere, 15–24 °C sıcaklık ve toprağın üst kısmı kurudukça yapılan sulama ister. Meyve ve yaprak dökümü genellikle ışık azlığı, soğuk cereyan ya da düzensiz sulamadan kaynaklanır. Tohumdan kolayca yeniden yetiştirilebilir.
 @govde
-Süs biberi, sonbahar ve kış aylarında çiçekçilerde ve marketlerde en çok göze çarpan saksı bitkilerinden biridir. Koyu yeşil yapraklarının arasında yukarı doğru dikilmiş, krem renginden mora, sarıdan turuncuya ve parlak kırmızıya dönen minik meyveleri, aynı bitkide birkaç rengi bir arada gösterir ve pencere önüne neşeli bir hava katar. Çoğu kişi onu birkaç haftalık bir süs olarak görüp meyveler döküldüğünde atar; oysa doğru bakıldığında aylarca dayanır ve tohumlarından yeni bitkiler yetiştirmek de çok kolaydır. Bu yazıda süs biberinin ışık, su ve sıcaklık isteklerini, meyve dökümünün nedenlerini ve tohumdan yetiştirmeyi anlatıyoruz.
+Süs biberi, sonbahar ve kış aylarında çiçekçilerde ve marketlerde en çok göze çarpan saksı bitkilerinden biridir. Koyu yeşil yapraklarının arasında yukarı doğru dikilmiş, krem renginden mora, sarıdan turuncuya ve parlak kırmızıya dönen minik meyveleri, aynı bitkide birkaç rengi bir arada gösterir ve pencere önüne neşeli bir hava katar. Çoğu kişi onu birkaç haftalık bir süs olarak görüp meyveler döküldüğünde atar; oysa doğru bakıldığında aylarca dayanır ve tohumlarından yeni bitkiler yetiştirmek de çok kolaydır.
 
 ## Süs biberini tanıyalım
 
@@ -290,7 +286,7 @@ gorsel_alt: Ahşap yükseltilmiş yataklara ayrılmış sebze bahçesi
 urunler: moduler-yukseltilmis-bahce-yatagi-198-litre, solucan-gubreli-sebze-topragi, hasturk-kati-solucan-gubresi
 kisaca: Sebze bahçesi planı yaparken önce güneş alan, suya yakın ve rüzgârdan korunaklı bir alan seçilir. Tarhlar ortadan ulaşılabilecek genişlikte (en fazla 120 cm) çizilir. Sebzeler aile gruplarına ayrılıp her yıl yer değiştirerek ekim nöbeti uygulanır; uzun ve kısa süreli ürünler, arkadaş bitkiler ve ardışık ekimle alan en verimli şekilde kullanılır.
 @govde
-Sebze bahçesi planı, bahçeciliğin en keyifli ama en çok ihmal edilen işidir. Çoğumuz ilkbaharın ilk ılık günlerinde fidelikten aldığımız fideleri bahçenin boş bir köşesine dikeriz; yaz ortasında domatesler fasulyelerin üzerine devrilir, kabaklar yolları kapatır, güneş sevmeyen marul en sıcak köşede yanar ve bir sonraki yıl hangi sebzeyi nereye diktiğimizi hatırlamayız. Oysa kışın birkaç saatinizi ayırarak çizeceğiniz basit bir plan, aynı alandan çok daha fazla ürün almanızı, hastalık ve zararlıları azaltmanızı ve bahçede geçirdiğiniz zamanı daha keyifli hâle getirmenizi sağlar. Bahçenin dinlendiği bu aylar, kâğıt kalemi alıp gelecek yılı düşünmek için en uygun zamandır. Bu yazıda bir sebze bahçesini adım adım nasıl planlayacağınızı anlatıyoruz.
+Sebze bahçesi planı, bahçeciliğin en keyifli ama en çok ihmal edilen işidir. Çoğumuz ilkbaharın ilk ılık günlerinde fidelikten aldığımız fideleri bahçenin boş bir köşesine dikeriz; yaz ortasında domatesler fasulyelerin üzerine devrilir, kabaklar yolları kapatır, güneş sevmeyen marul en sıcak köşede yanar ve bir sonraki yıl hangi sebzeyi nereye diktiğimizi hatırlamayız. Oysa kışın birkaç saatinizi ayırarak çizeceğiniz basit bir plan, aynı alandan çok daha fazla ürün almanızı, hastalık ve zararlıları azaltmanızı ve bahçede geçirdiğiniz zamanı daha keyifli hâle getirmenizi sağlar. Bahçenin dinlendiği bu aylar, kâğıt kalemi alıp gelecek yılı düşünmek için en uygun zamandır.
 
 ## 1. Yeri tanıyın
 
@@ -388,7 +384,7 @@ gorsel_alt: Keman yapraklı ficusun iri ve dalgalı yaprakları
 urunler: kaucuk-agaci-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, chrysamed-subon-bitki-yaprak-bakim-spreyi-500-ml
 kisaca: Keman yapraklı ficus (Ficus lyrata) bol ve parlak dolaylı ışık, sabit bir yer ve toprağın üst 3–5 cm'si kuruduğunda yapılan derin sulama ister. Sık yer değiştirme, soğuk cereyan ve düzensiz sulama yaprak dökümüne yol açar. Kahverengi lekeler çoğunlukla fazla sudan ya da kuraklıktan kaynaklanır. Süzek bir toprak ve drenaj delikli saksı şarttır.
 @govde
-Keman yapraklı ficus, son yıllarda dekorasyon dergilerinin ve sosyal medyanın en sevilen bitkisi oldu. Bir kemanın gövdesini andıran, kalın, parlak ve damarları belirgin iri yaprakları, bir salonu tek başına doldurabilecek kadar etkileyicidir. Ancak bu gösterişli bitki, kolay bakılan bir bitki olarak bilinmez; eve geldikten birkaç hafta sonra yapraklarını dökmeye başlaması, yapraklarında kahverengi lekeler belirmesi pek çok bitki severin karşılaştığı bir durumdur. İşin sırrı, bitkinin neyi sevmediğini bilmekte saklıdır: değişiklik. Doğru yeri bulup alışkanlıklarını oturttuğunuzda, yıllarca büyüyen ve tavana uzanan bir salon ağacına dönüşür. Bu yazıda ışıktan suya, toprak seçiminden sorunların çözümüne kadar bakımın bütün inceliklerini anlatıyoruz.
+Keman yapraklı ficus, son yıllarda dekorasyon dergilerinin ve sosyal medyanın en sevilen bitkisi oldu. Bir kemanın gövdesini andıran, kalın, parlak ve damarları belirgin iri yaprakları, bir salonu tek başına doldurabilecek kadar etkileyicidir. Ancak bu gösterişli bitki, kolay bakılan bir bitki olarak bilinmez; eve geldikten birkaç hafta sonra yapraklarını dökmeye başlaması, yapraklarında kahverengi lekeler belirmesi pek çok bitki severin karşılaştığı bir durumdur. İşin sırrı, bitkinin neyi sevmediğini bilmekte saklıdır: değişiklik. Doğru yeri bulup alışkanlıklarını oturttuğunuzda, yıllarca büyüyen ve tavana uzanan bir salon ağacına dönüşür.
 
 ## Keman yapraklı ficusu tanıyalım
 
@@ -479,7 +475,7 @@ gorsel_alt: Kuruyup çatlamış toprak yüzeyi
 urunler: genel-saksi-topragi-ozel-karisim, cocopeat-hindistan-cevizi-torfu-5-kg, hasturk-humix-sivi-humik-asit
 kisaca: Toprak su çekmiyorsa genellikle torf bazlı karışım tamamen kuruyup suyu iten bir yapı kazanmış, saksı kenarından çekilmiş ya da sıkışmıştır. Su kenardan akıp gider, kök topu kuru kalır. Saksıyı 20–30 dakika su dolu bir kaba oturtarak dipten sulamak toprağı yeniden ıslatır. Kalıcı çözüm, toprağı tamamen kurutmamak ve gerekirse yenilemektir.
 @govde
-Toprak su çekmiyor sorunu, saksı bitkisi yetiştiren hemen herkesin bir gün karşılaştığı ama çoğu zaman fark edilmeyen bir durumdur. Bitkinizi bol bol sularsınız, su birkaç saniye içinde saksının altından akıp tabağa dolar; siz de toprağın iyice ıslandığını düşünürsünüz. Oysa birkaç gün sonra bitki susuz kalmış gibi sarkar. Saksıyı kaldırdığınızda hafif olduğunu, toprağın kenarlardan ayrılıp içinin tamamen kuru kaldığını görürsünüz. Yani su toprağa girmemiş, toprağın kenarından ve çatlaklarından süzülüp gitmiştir. Bu durum, kalorifer yanan kuru evlerde ve sulama aralığının uzadığı kış aylarında daha sık görülür. Bu yazıda toprağın neden suyu ittiğini, bunu nasıl anlayacağınızı ve hem anında hem kalıcı olarak nasıl çözeceğinizi anlatıyoruz.
+Toprak su çekmiyor sorunu, saksı bitkisi yetiştiren hemen herkesin bir gün karşılaştığı ama çoğu zaman fark edilmeyen bir durumdur. Bitkinizi bol bol sularsınız, su birkaç saniye içinde saksının altından akıp tabağa dolar; siz de toprağın iyice ıslandığını düşünürsünüz. Oysa birkaç gün sonra bitki susuz kalmış gibi sarkar. Saksıyı kaldırdığınızda hafif olduğunu, toprağın kenarlardan ayrılıp içinin tamamen kuru kaldığını görürsünüz. Yani su toprağa girmemiş, toprağın kenarından ve çatlaklarından süzülüp gitmiştir. Bu durum, kalorifer yanan kuru evlerde ve sulama aralığının uzadığı kış aylarında daha sık görülür.
 
 ## Toprak neden su çekmez?
 
@@ -576,7 +572,7 @@ gorsel_alt: Yaprak üzerinde ince su damlacıkları
 urunler: uzman-05-lt-basincli-sprey-puskurtucu-k-4, uzman-1-lt-basincli-sprey-puskurtucu-k-5, uzman-2-lt-basincli-el-puskurtucu
 kisaca: Basınçlı püskürtücü, haznedeki havayı pompayla sıkıştırarak sıvıyı sürekli ve ince zerreler hâlinde püskürten küçük bir alettir. Salon bitkileri için 0,5–1 litrelik, balkon için 2 litrelik modeller uygundur. Meme ayarıyla sisten düz akışa geçilir; kullanım sonrası temiz suyla çalkalanıp basıncı boşaltılır.
 @govde
-Basınçlı püskürtücü, bitki bakımında en çok işe yarayan ama en az önemsenen aletlerden biridir. Salon bitkilerinin yapraklarını temizlemek, bitki besinlerini yapraktan uygulamak, zararlılara karşı doğal ürünleri yaprakların altına kadar ulaştırmak ya da fide ve çeliklerin üzerine ince bir nem vermek için kullanılır. Pek çoğumuz bu işleri tetiğe her basışta biraz sıvı fışkırtan sıradan sprey şişelerle yapmaya çalışır; birkaç dakika sonra eliniz yorulur, sıvı damla damla akar ve yaprakların ancak bir kısmı ıslanır. Pompalı ve basınçlı bir model ise birkaç pompalamayla saniyelerce sürekli ve ince bir sis verir. Bitkilerin daha çok içeride vakit geçirdiği kış aylarında, yaprak temizliği ve zararlı kontrolü için bu aleti elinizin altında bulundurmak büyük kolaylık sağlar. Bu yazıda doğru modeli seçmeyi, kullanımı ve uzun ömürlü olması için bakımını anlatıyoruz.
+Basınçlı püskürtücü, bitki bakımında en çok işe yarayan ama en az önemsenen aletlerden biridir. Salon bitkilerinin yapraklarını temizlemek, bitki besinlerini yapraktan uygulamak, zararlılara karşı doğal ürünleri yaprakların altına kadar ulaştırmak ya da fide ve çeliklerin üzerine ince bir nem vermek için kullanılır. Pek çoğumuz bu işleri tetiğe her basışta biraz sıvı fışkırtan sıradan sprey şişelerle yapmaya çalışır; birkaç dakika sonra eliniz yorulur, sıvı damla damla akar ve yaprakların ancak bir kısmı ıslanır. Pompalı ve basınçlı bir model ise birkaç pompalamayla saniyelerce sürekli ve ince bir sis verir. Bitkilerin daha çok içeride vakit geçirdiği kış aylarında, yaprak temizliği ve zararlı kontrolü için bu aleti elinizin altında bulundurmak büyük kolaylık sağlar.
 
 ## Basınçlı püskürtücü nasıl çalışır?
 
@@ -674,7 +670,7 @@ gorsel_alt: Demir eksikliğinden yaprakları sararmış şeftali ağaçları
 urunler: hasturk-humix-sivi-humik-asit, hasturk-sivi-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Mikro elementler; demir, çinko, mangan, bor, bakır, molibden ve klor gibi bitkilerin çok az miktarda ihtiyaç duyduğu besinlerdir. Eksiklikleri çoğunlukla genç yapraklarda sararma, küçülme ve şekil bozukluğu olarak görülür. En sık neden toprakta yokluk değil, kireçli ve yüksek pH'lı topraklarda bitkinin bu besinleri alamamasıdır.
 @govde
-Mikro element eksikliği, bitki yetiştiricilerinin çoğu zaman en son aklına gelen ama sanıldığından çok daha sık görülen bir sorundur. Bitkileriniz düzenli gübrelendiği hâlde genç yaprakları sarı çıkıyor, yapraklar küçülüyor, sürgün uçları kıvrılıyor ya da meyveler şekilsiz büyüyorsa, sorun azot, fosfor ve potasyum gibi ana besinlerde değil, bitkinin çok az miktarda ihtiyaç duyduğu besinlerde olabilir. Ülkemizin büyük bölümünde topraklar kireçli ve pH değeri yüksek olduğu için bu sorun özellikle yaygındır. Kış ayları, bir önceki sezonda gözlemlediğiniz belirtileri değerlendirmek, toprağınızı tanımak ve gelecek yılın beslemesini planlamak için iyi bir zamandır. Bu yazıda başlıca mikro elementleri, eksiklik belirtilerini ve çözüm yollarını anlatıyoruz.
+Mikro element eksikliği, bitki yetiştiricilerinin çoğu zaman en son aklına gelen ama sanıldığından çok daha sık görülen bir sorundur. Bitkileriniz düzenli gübrelendiği hâlde genç yaprakları sarı çıkıyor, yapraklar küçülüyor, sürgün uçları kıvrılıyor ya da meyveler şekilsiz büyüyorsa, sorun azot, fosfor ve potasyum gibi ana besinlerde değil, bitkinin çok az miktarda ihtiyaç duyduğu besinlerde olabilir. Ülkemizin büyük bölümünde topraklar kireçli ve pH değeri yüksek olduğu için bu sorun özellikle yaygındır. Kış ayları, bir önceki sezonda gözlemlediğiniz belirtileri değerlendirmek, toprağınızı tanımak ve gelecek yılın beslemesini planlamak için iyi bir zamandır.
 
 ## Mikro element nedir?
 
@@ -760,7 +756,7 @@ ozet: Kelebek orkidenin çiçekleri döküldükten sonra elinizde kalan uzun dal
 etiketler: orkide çiçek dalı, orkide bakımı, phalaenopsis, orkide çiçek açtırma, salon çiçekleri
 gorsel: p5-orkide-dal
 gorsel_alt: Çiçek dalında açmış beyaz kelebek orkideler ve tomurcuklar
-urunler: florist-konsantre-orkide-besini, tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml, gartengold-orkide-topragi
+urunler: florist-konsantre-orkide-besini, gartengold-orkide-topragi
 kisaca: Kelebek orkidede çiçekler döküldükten sonra orkide çiçek dalı yeşilse, alttan ikinci ya da üçüncü gözün 1–2 cm üzerinden kesilebilir; bu gözden birkaç ay içinde yan dal çıkabilir. Dal kahverengileşip kuruduysa dibinden kesilir. Yeni bir çiçek dalı için sonbaharda birkaç hafta gece ile gündüz arasında 5–8 °C'lik serinlik gerekir.
 @govde
 Orkide çiçek dalı, kelebek orkide sahiplerinin en çok soru sorduğu konuların başında gelir. Aylarca açık kalan çiçekler birer birer döküldüğünde, saksının ortasında uzun ve çıplak bir dal kalır. Bu dalı kesmeli misiniz, yoksa yeniden çiçek açacağını umarak beklemeli misiniz? Dalın rengi yeşilken mi, kuruduktan sonra mı kesilmeli? Doğru cevap, dalın durumuna ve bitkinin gücüne bağlıdır. Kış başı, hem bir önceki çiçeklenmenin sona erdiği hem de yeni çiçek dallarının oluşmaya başladığı dönemdir. Bu yazıda orkide çiçek dalını tanımayı, ne zaman ve nereden keseceğinizi, yeni bir dal çıkarmak için neler yapabileceğinizi ve dalları nasıl destekleyeceğinizi anlatıyoruz.
@@ -804,8 +800,6 @@ Yeni yaprak ve çiçek dalı oluşturma döneminde orkidenin düzenli ama hafif 
 
 Hafif ve pratik bir besleme isteyenler için yaprak ve köklere püskürtülen hazır orkide besinleri de kullanılabilir.
 
-[ürün:tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
-
 ## Yeni çiçek dalını desteklemek
 
 Yeni çiçek dalı 10–15 cm uzunluğa ulaştığında, saksıya ince bir destek çubuğu yerleştirin ve dalı gevşek klipslerle ya da yumuşak bir bağla çubuğa tutturun. Çubuğu köklere zarar vermeden, saksının kenarına yakın bir yerden kabuk ortamına batırın. Dal büyüdükçe birkaç santimetrede bir yeni bir klips ekleyin.
@@ -847,10 +841,10 @@ ozet: Evinize yeni gelen bir bitki, yanında görünmez misafirler de getirebili
 etiketler: bitki karantinası, salon bitkisi zararlıları, yeni bitki, zararlı kontrolü, bitki bakımı
 gorsel: p5-karantina
 gorsel_alt: Pencere önünde tek başına duran saksı bitkisi
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-05-lt-basincli-sprey-puskurtucu-k-4
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, uzman-05-lt-basincli-sprey-puskurtucu-k-4
 kisaca: Bitki karantinası, yeni alınan ya da dışarıdan içeri alınan bir bitkiyi 3–4 hafta diğer bitkilerden ayrı tutup zararlı ve hastalık belirtileri açısından düzenli kontrol etmektir. Yaprak altları, sap dipleri, yaprak koltukları ve toprak yüzeyi incelenir; yapraklar ılık suyla yıkanır. Belirti görülürse bitki tedavi edilene kadar ayrı kalır.
 @govde
-Bitki karantinası, salon bitkisi yetiştiren herkesin edinmesi gereken ama çoğumuzun ancak bir sorun yaşadıktan sonra öğrendiği bir alışkanlıktır. Çiçekçiden, marketten ya da bir arkadaşınızdan yeni bir bitki aldığınızda, onu hemen en güzel köşeye, diğer bitkilerinizin yanına koymak istersiniz. Oysa birkaç hafta sonra o yeni bitkiyle birlikte gelen küçük siyah sineklerin bütün saksılarda uçuştuğunu, yaprak altlarında beyaz pamuksu kümeler belirdiğini ya da ince ağların yayıldığını fark edebilirsiniz. Zararlıların çoğu yumurta ya da çok küçük yavru evrelerinde gözle neredeyse görünmez ve ilk günlerde hiçbir belirti vermez. Kış aylarında hem hediye bitkiler hem de balkondan içeri alınan saksılar nedeniyle bu risk artar. Bu yazıda yeni bir bitkiyi nasıl ve ne kadar süre ayrı tutacağınızı, nelere bakacağınızı ve bir sorun fark ettiğinizde ne yapacağınızı anlatıyoruz.
+Bitki karantinası, salon bitkisi yetiştiren herkesin edinmesi gereken ama çoğumuzun ancak bir sorun yaşadıktan sonra öğrendiği bir alışkanlıktır. Çiçekçiden, marketten ya da bir arkadaşınızdan yeni bir bitki aldığınızda, onu hemen en güzel köşeye, diğer bitkilerinizin yanına koymak istersiniz. Oysa birkaç hafta sonra o yeni bitkiyle birlikte gelen küçük siyah sineklerin bütün saksılarda uçuştuğunu, yaprak altlarında beyaz pamuksu kümeler belirdiğini ya da ince ağların yayıldığını fark edebilirsiniz. Zararlıların çoğu yumurta ya da çok küçük yavru evrelerinde gözle neredeyse görünmez ve ilk günlerde hiçbir belirti vermez. Kış aylarında hem hediye bitkiler hem de balkondan içeri alınan saksılar nedeniyle bu risk artar.
 
 ## Bitki karantinası neden gerekli?
 
@@ -892,8 +886,6 @@ Bu zararlıların her biri hakkında ayrıntılı bilgi için [salon bitkilerind
 Karantina sırasında bir zararlı ya da hastalık belirtisi görürseniz, bitki tedavi edilene ve en az birkaç hafta belirti görülmeyene kadar ayrı kalmaya devam etmelidir. Az sayıdaki zararlıyı alkole batırılmış bir pamukla silerek ya da yaprakları sabunlu suyla yıkayarak temizleyebilirsiniz. Yaygın bulaşmalarda bitkiler için geliştirilmiş doğal içerikli ürünler, etiket talimatına uygun ve tekrarlanarak kullanılmalıdır. Uygulamada yaprak altlarına ulaşmak için ince zerreli küçük bir püskürtücü işi kolaylaştırır.
 
 [ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
-
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
 
 Neem yağının doğru kullanımı için [neem yağı](/neem-yagi) yazımıza bakabilirsiniz. Çok yoğun bulaşmış ve kurtarılması zor görünen bir bitkiyi, diğer bitkilerinizi riske atmak yerine vazgeçmek de bazen en doğru karardır.
 

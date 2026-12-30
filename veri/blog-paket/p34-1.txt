@@ -117,7 +117,7 @@ seo_baslik: Toprak Sağlığı Testi: Solucan, Kavanoz ve Çorap Testi
 seo_aciklama: Toprak sağlığı testi evde yapılır: solucan sayımı, kavanozda parçalanma ve pamuklu kumaş gömme denemesiyle toprağın canlılığı ve yapısı nasıl okunur.
 ozet: Toprağın canlı ve dayanıklı olup olmadığını laboratuvar olmadan görmek için üç basit deneme anlatıyoruz: bir kürek toprakta solucan sayımı, kavanozda topak dağılma testi ve toprağa gömülen pamuklu kumaşın çürüme hızı.
 etiketler: toprak sağlığı, solucan sayımı, parçalanma testi, pamuk gömme testi, toprak canlılığı, organik madde
-gorsel: bekliyor
+gorsel: p34-toprak-sagligi
 gorsel_alt: Kürekle açılmış bahçe toprağında kıvrılmış iki yağmur solucanı ve nemli, kırıntılı koyu toprak
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, organik-toprak, hasturk-humix-sivi-humik-asit
 kisaca: Toprak sağlığı testi için üç deneme yeterlidir: bir küp toprakta solucan sayın, kuru bir topağı kavanozda suya bırakıp dağılma süresine bakın, pamuklu bir kumaşı iki ay gömüp ne kadar çürüdüğünü görün. Üçü de toprağın canlılığını ve yapısını gösterir, ama pH ya da besin ölçmez.
@@ -222,7 +222,7 @@ seo_baslik: Gübre Karışım Uyumu: Hangi Gübreler Karıştırılmaz?
 seo_aciklama: Gübre karışım uyumu tabloda: kalsiyum nitrat ile sülfat ve fosfat neden aynı tankta çökelir, hangi gübreler torbada topaklanır, kavanoz testi nasıl yapılır.
 ozet: Gübreleri aynı tankta ya da torbada karıştırmadan önce bilinmesi gereken kural basittir: kalsiyum, sülfat ve fosfatı ayrı tutun. Uyumlu ve uyumsuz çiftleri, A ve B tankı düzenini ve kavanoz denemesini anlattık.
 etiketler: gübre karışımı, gübre uyumu, damla sulamada gübre, A B tankı, kavanoz testi, çökelme
-gorsel: bekliyor
+gorsel: p34-gubre-uyum
 gorsel_alt: Üç şeffaf kavanozda farklı gübre çözeltileri, birinde dipte beyaz çökelti oluşmuş
 urunler: hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Gübre karışım uyumunda temel kural şudur: kalsiyum içeren gübre ile sülfat ya da fosfat içeren gübre aynı konsantre tankta durmaz, çünkü suda çözünmeyen tuz çöker ve damlatıcıyı tıkar. Emin değilseniz, kullanacağınız oranda küçük bir kavanoz denemesi yapıp bir gece bekleyin.

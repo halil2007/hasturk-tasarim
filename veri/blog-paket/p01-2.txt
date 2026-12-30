@@ -123,10 +123,10 @@ ozet: Biberde yaprak dökümü, meyvede leke ya da bitkinin birden solması fark
 etiketler: biber, sebze hastalıkları, külleme, kök boğazı yanıklığı
 gorsel: p1-biber-hastalik
 gorsel_alt: Dalında çürüklük görülen biber meyvesi
-urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, pomsan-2-lt-basincli-ilaclama-pompasi-k-53
 kisaca: En sık görülen biber hastalıkları kök boğazı yanıklığı (Phytophthora), külleme, bakteriyel leke, solgunluk ve virüs hastalıklarıdır. Meyvedeki güneş yanığı ve çiçek burnu çürüklüğü ise bakım kaynaklıdır. Ekim nöbeti, süzek toprak, dipten sulama ve hastalıklı bitkilerin bahçeden çıkarılması en etkili önlemlerdir.
 @govde
-Biber hastalıkları, domatesle aynı aileden gelen bu sebzeyi yetiştirenlerin sık karşılaştığı bir sorundur. Biber sıcak sever, ama sıcakla birlikte gelen nem ve düzensiz sulama birçok hastalığa kapı açar. Bir bitkide yaprakların birden sarkması, bir diğerinde meyvede kâğıt gibi beyaz lekeler ya da yapraklarda mozaik desenler görebilirsiniz. Bu yazıda biberde en sık görülen hastalıkları, zararlıları ve bakım kaynaklı sorunları belirtileriyle tanıtıyoruz. İlaç dozu vermiyoruz; ruhsatlı bir ürün gerekirse etiketteki talimata uyulmalı, ürün seçimi için müşteri hizmetlerimize danışılmalıdır.
+Biber hastalıkları, domatesle aynı aileden gelen bu sebzeyi yetiştirenlerin sık karşılaştığı bir sorundur. Biber sıcak sever, ama sıcakla birlikte gelen nem ve düzensiz sulama birçok hastalığa kapı açar. Bir bitkide yaprakların birden sarkması, bir diğerinde meyvede kâğıt gibi beyaz lekeler ya da yapraklarda mozaik desenler görebilirsiniz. Bu yazıda biberde en sık görülen hastalıkları, zararlıları ve bakım kaynaklı sorunları belirtileriyle tanıtıyoruz. Kimyasal mücadele gerekirse ilaç seçimini ve dozunu bir ziraat mühendisine ya da il/ilçe tarım müdürlüğüne bırakın; ruhsatlı ürünün etiket talimatının dışına çıkmayın.
 
 ## Kök boğazı yanıklığı (Phytophthora capsici)
 
@@ -171,7 +171,7 @@ Biber hastalıkları, domatesle aynı aileden gelen bu sebzeyi yetiştirenlerin 
 | Trips | Gümüşi lekeler, bozuk çiçek ve meyve | Mavi yapışkan tuzaklar, yabani ot temizliği |
 | Beyaz sinek | Yaprak altında beyaz küçük sinekler | Sarı yapışkan tuzaklar |
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
 Salon ve balkon bitkilerindeki zararlılarla ilgili genel bilgileri [salon bitkilerinde zararlılar](/salon-bitkilerinde-zararlilar) yazımızda bulabilirsiniz.
 
@@ -459,7 +459,7 @@ ozet: İlkbaharın ilk renkleri sonbaharda toprağa giren soğanlardan gelir. Do
 etiketler: soğanlı çiçekler, sümbül, nergis, çiğdem, sonbahar dikimi
 gorsel: p1-sogan-cicek
 gorsel_alt: Filizlenmiş sümbül soğanları
-urunler: raco-cicek-ve-bitki-sogani-ekme-aleti, hg-cicek-topragi
+urunler: hg-soganli-ve-yumrulu-bitkiler-topragi, raco-bahce-el-kuregi
 kisaca: İlkbaharda çiçek açan soğanlar ekim sonu ile aralık başı arasında, toprak sıcaklığı 10 °C'nin altına inince dikilir. Genel kural, soğanı kendi boyunun 2–3 katı derinliğe ve sivri ucu yukarı bakacak şekilde dikmektir. Süzek toprak şarttır; su biriken yerde soğan çürür.
 @govde
 Soğanlı çiçek dikimi, bahçecilikte "şimdi ek, sonra unut" mantığının en güzel örneğidir. Sonbaharda toprağa yerleştirdiğiniz kahverengi, kurumuş görünen soğanlar kış boyunca kök salar, soğuk dönemi geçirir ve ilkbaharın ilk sıcak günlerinde renkli çiçeklerle karşınıza çıkar. Bu yazıda en sevilen soğanlı çiçekler için dikim zamanını, derinliğini ve saksıda katmanlı dikim yöntemini anlatıyoruz. Lale için ayrıntılı rehberi [lale soğanı dikimi](/lale-sogani-dikimi) yazımızda bulabilirsiniz.
@@ -510,7 +510,7 @@ Kardelen gibi doğal türlerin doğadan sökülmesi yasaktır; yalnızca üretim
 6. **Can suyu:** Toprak kuruysa bir kez sulayın. Sonbahar yağmurları genellikle yeterlidir.
 7. **İşaretleyin:** Dikim yerine küçük bir etiket koyun; ilkbahara kadar nereye diktiğinizi unutabilirsiniz.
 
-[ürün:raco-cicek-ve-bitki-sogani-ekme-aleti]
+[ürün:raco-bahce-el-kuregi]
 
 ## Doğal görünüm için gruplu dikim
 
@@ -530,7 +530,7 @@ Balkonu olanlar için en keyifli yöntemlerden biri, aynı saksıya farklı zama
 
 Böylece şubattan mayısa kadar aynı saksıda arka arkaya çiçek görürsünüz. Saksıda süzek ve hafif bir toprak kullanmak çürümeyi önler.
 
-[ürün:hg-cicek-topragi]
+[ürün:hg-soganli-ve-yumrulu-bitkiler-topragi]
 
 Saksı soğuk aylarda balkonda kalabilir, ama çok sert donlarda saksı toprağı tamamen donabilir. Böyle günlerde saksıyı duvar dibine yaklaştırın ya da çuval bezine sarın. Balkonu kışa hazırlarken diğer önlemler için [saksı bitkilerini kışa hazırlama zamanı](/saksi-bitkilerini-kisa-hazirlama-zamani) yazımıza göz atabilirsiniz.
 

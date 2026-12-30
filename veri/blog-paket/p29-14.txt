@@ -9,7 +9,7 @@ seo_baslik: Siyah Naylon Malç: Tarlada Kullanım ve Damla ile Serim
 seo_aciklama: Siyah naylon malç sebze tarlasında nasıl serilir? Toprak ısısı, ot kontrolü, damla borusu, delik açma, sökme ve atık sorunu ile vazgeçme ölçüsü.
 ozet: Siyah naylon malç, sebze sırasının üstüne serilen ve damla borusuyla birlikte çalışan bir örtüdür. Toprağı ısıtır, otu bastırır, nemi korur; karşılığında sezon sonunda sökülmesi ve atık olarak yönetilmesi gerekir. Serim sırasını, delik aralıklarını ve vazgeçme ölçüsünü anlattık.
 etiketler: siyah naylon malç, plastik malç, damla sulama, sebze tarlası, yabani ot, toprak ısısı
-gorsel: bekliyor
+gorsel: p29-siyah-naylon
 gorsel_alt: Sebze tarlasında bombeli tarhın üstüne gerilmiş siyah naylon ve içinden çıkan domates fideleri
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Siyah naylon malç, sebze tarhının üstüne gerilen siyah plastik örtüdür; toprağı birkaç derece ısıtır, ot çıkışını büyük ölçüde keser ve nemi korur. Damla borusunun naylonun altına, fide delikleriyle aynı hatta döşenmesi gerekir, çünkü naylon yağmuru geçirmez. Sezon sonunda tamamen sökülür; toprağa karıştırılmaz.
@@ -87,7 +87,7 @@ seo_baslik: Tarla Kapasitesi ve Solma Noktası: Toprak Su Tutumu
 seo_aciklama: Tarla kapasitesi nedir? Solma noktası, faydalanılabilir su, kum, tın ve kil toprağın su tutumu, kök derinliğiyle hesap ve sulama kararına uygulanışı.
 ozet: Tarla kapasitesi, toprağın yerçekimiyle süzülen fazla su gittikten sonra tuttuğu su düzeyidir; solma noktası ise bitkinin artık su alamadığı alt sınırdır. İkisi arasındaki fark bitkiye yarayan sudur. Toprak bünyesine göre değişimi, hesabı ve sulama kararına etkisini anlattık.
 etiketler: tarla kapasitesi, solma noktası, faydalanılabilir su, toprak bünyesi, sulama planı, kök derinliği
-gorsel: bekliyor
+gorsel: p29-tarla-kapasitesi
 gorsel_alt: Üç kapta kum, tın ve kil toprak ve her birinden süzülen su miktarını gösteren kavramsal çizim
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Tarla kapasitesi, fazla su süzüldükten sonra toprağın tuttuğu en yüksek su düzeyidir; kalıcı solma noktası ise bitkinin artık su alamadığı alt sınırdır. İkisi arasındaki fark bitkiye yarayan sudur. Kumlu toprakta bu aralık dar, tınlı toprakta geniştir; sulama, aralığın alt yarısına inmeden yapılır.

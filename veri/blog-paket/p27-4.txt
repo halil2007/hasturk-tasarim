@@ -9,7 +9,7 @@ seo_baslik: Kokulu Ev Bitkileri: Doğal Kokulu 9 Tür ve Bakımı
 seo_aciklama: Kokulu ev bitkileri hangileri? Yasemin, gardenya, hoya, lavanta ve nane gibi türlerin koku zamanı, ışık isteği ve evcil hayvanlı evde dikkat edilecekler.
 ozet: Kokulu ev bitkilerinin kimi çiçeğiyle, kimi yaprağıyla koku verir. Dokuz türü koku kaynağı, ışık isteği ve bakım zorluğuyla karşılaştırdık; kokunun şiddeti, baş ağrısı yapan türler ve evcil hayvanlı evde seçim üzerine notlar ekledik.
 etiketler: kokulu ev bitkileri, yasemin, gardenya, hoya, lavanta, kokulu yapraklı sardunya, nane
-gorsel: bekliyor
+gorsel: kokulu-ev-bitkileri
 gorsel_alt: Pencere kenarında beyaz çiçek açmış yasemin, mor lavanta saksısı ve yeşil nane yan yana
 urunler: hg-cicek-topragi, hg-aromatik-bitkiler-icin-saksi-topragi, hg-gul-topragi-gullere-ozel-toprak-karisimi
 kisaca: Kokulu ev bitkileri arasında yasemin, gardenya, hoya, lavanta, kokulu yapraklı sardunya, nane, biberiye ve sümbül öne çıkar. Çiçekleri kokanlar çok ışık ister; yaprağı kokanlar (nane, sardunya, biberiye) dokununca koku verir ve daha bağışlayıcıdır. Kokunun şiddeti kişiden kişiye değişir; yatak odasına yoğun kokulu çiçekli türleri koymayın.
@@ -101,7 +101,7 @@ seo_baslik: Ev Bitkisi Bakım Takvimi: Haftalık, Aylık, Mevsimlik
 seo_aciklama: Ev bitkisi bakım takvimi: haftalık kontrol, aylık işler ve mevsime göre sulama, gübre, saksı değiştirme ve temizlik düzeni. Kışın seyrek sulama dahil.
 ozet: Ev bitkisi bakım takvimi, bitkiyi unutmadan ve ölçüsüzce ilgilenmeden yönetmenin yoludur. Haftalık beş dakikalık kontrolü, aylık işleri, mevsime göre sulama ve gübre ritmini ve saksı değiştirme zamanını bir kontrol listesinde topladık.
 etiketler: ev bitkisi bakım takvimi, bitki bakımı, sulama takvimi, saksı değiştirme, bitki gübreleme, kontrol listesi
-gorsel: bekliyor
+gorsel: ev-bitkisi-bakim-takvimi
 gorsel_alt: Duvarda asılı takvimin yanında pencere önünde sıralı salon bitkileri ve sulama kabı
 urunler: salon-bitkilerine-ozel-toprak-karisimi, florist-tum-bitkiler-genel-kullanim-bitki-besini
 kisaca: Ev bitkisi bakım takvimi üç katmanlıdır: haftada bir kontrol (toprak nemi, yaprak, zararlı), ayda bir iş (yaprak silme, yer çevirme) ve mevsime göre ritim. Kışın sulama ve gübre azalır, ilkbaharda besleme ve saksı değiştirme başlar. Sabit bir günü olmayan bakım unutulur; bu yüzden takvimi telefona yazın.
@@ -212,7 +212,7 @@ seo_baslik: Çocuk Odası Bitkileri: Güvenli ve Kolay Türler
 seo_aciklama: Çocuk odası bitkileri nasıl seçilir? Kurdele çiçeği, Boston eğreltisi ve afrika menekşesi gibi daha güvenli türler, saksı yerleşimi ve alerji önlemleri.
 ozet: Çocuk odası bitkileri seçilirken önce zehirlilik, sonra ışık ve bakım kolaylığı düşünülür. Daha güvenli türleri, kaynakların çeliştiği bitkileri, saksının ulaşılmazlığı ve toprak küfü gibi pratik riskleri ve alerjisi olan çocuk için önlemleri yazdık.
 etiketler: çocuk odası bitkileri, güvenli ev bitkileri, kurdele çiçeği, Boston eğreltisi, bebek odası, alerji
-gorsel: bekliyor
+gorsel: cocuk-odasi-bitkileri
 gorsel_alt: Çocuk odasında raf üstünde sarkan kurdele çiçeği saksısı ve pencere kenarında küçük eğrelti
 urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-menekse-topragi
 kisaca: Çocuk odası bitkileri için kurdele çiçeği, Boston eğreltisi, afrika menekşesi ve yılbaşı kaktüsü üniversite yayım servislerinde daha güvenli türler arasında sayılır. Saksıyı çocuğun erişemeyeceği yüksekliğe koyun, toprağı çakılla örtün ve bakımı küçük dozlarla yapın. Çocuk bitkiyi ağzına götürebilir; kuşkuda zehir danışma hattına başvurun.
@@ -294,7 +294,7 @@ seo_baslik: Dükkân ve Kafe İçin Bitkiler: Dayanıklı Türler
 seo_aciklama: Dükkân ve kafe için bitkiler: vitrin, masa ve giriş için dayanıklı türler, loş ışık ve klima akımı, sulama düzeni, toprak sineği ve müşteri güvenliği.
 ozet: Dükkân ve kafe için bitkiler loş ışığa, klima akımına, düzensiz bakıma ve müşteri teması gibi zorlu koşullara dayanmalıdır. Vitrin, masa, giriş ve tezgâh arkası için tür seçimini, sulama düzenini ve gıda alanında dikkat edilecekleri yazdık.
 etiketler: kafe bitkileri, dükkân bitkileri, vitrin bitkisi, ticari mekan bitkisi, dayanıklı bitki, iç mekan
-gorsel: bekliyor
+gorsel: dukkan-ve-kafe-icin-bitkiler
 gorsel_alt: Kafe masasında küçük bir paşa kılıcı, vitrin önünde büyük ZZ bitkisi ve duvar rafında sarkan sarmaşık
 urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-kil-bilyesi
 kisaca: Dükkân ve kafe için bitkiler loşluğa ve düzensiz bakıma dayanan türlerden seçilir: paşa kılıcı, ZZ bitkisi, salon sarmaşığı, dracaena ve yuka. Vitrin güneşi, klima akımı ve müşteri teması bitkinin yaşamını belirler; gıda servisi yapılan masalara koku, toprak sineği ve devrilme riskine karşı küçük, kapalı yüzeyli bitkiler konur.
@@ -378,7 +378,7 @@ seo_baslik: Zor Ölmeyen Ev Bitkileri: Yeni Başlayanlar İçin 12 Tür
 seo_aciklama: Zor ölmeyen ev bitkileri hangileri? Yeni başlayanlar için 12 dayanıklı türü ışık, sulama ve zorlandıkları noktayla karşılaştırdık; en sık beş hatayı yazdık.
 ozet: Zor ölmeyen ev bitkileri susuzluğa, loş ışığa ve ihmale dayanır; ama hiçbir bitki her hataya dayanmaz. On iki dayanıklı türü ışık ve sulama gereksinimiyle tabloya döktük ve yeni başlayanın bitkiyi öldürmesine yol açan beş hatayı anlattık.
 etiketler: zor ölmeyen ev bitkileri, dayanıklı ev bitkisi, yeni başlayanlar, kolay bitki, paşa kılıcı, salon sarmaşığı
-gorsel: bekliyor
+gorsel: zor-olmeyen-ev-bitkileri
 gorsel_alt: Pencere önünde sıra sıra paşa kılıcı, salon sarmaşığı, ZZ bitkisi ve aloe vera saksıları
 urunler: salon-bitkilerine-ozel-toprak-karisimi, hg-aloe-vera-topragi
 kisaca: Zor ölmeyen ev bitkileri arasında salon sarmaşığı, paşa kılıcı, ZZ bitkisi, kurdele çiçeği, yuka, aloe vera, haworthia, peperomia, aglaonema, dracaena, barış çiçeği ve kauçuk sayılır. Bu bitkiler susuzluğu ve loşluğu iyi tolere eder; onları en sık öldüren şey ihmal değil, fazla sulamadır.
@@ -475,7 +475,7 @@ seo_baslik: Balkon Zemini Nasıl Korunur? Altlık ve Su Tahliyesi
 seo_aciklama: Balkon zemini nasıl korunur? Saksı altlığı, ahşap ızgara, alt tepsili yatak ve su tahliyesiyle leke, kireç, pas ve alt kata damlamayı önleme yolları.
 ozet: Balkon zemini nasıl korunur sorusunun cevabı su ve ağırlığı zeminle temas ettirmemektir. Saksı altlığı, ahşap ızgara, alt tepsili yetiştirme kasası, gider eğimi ve temizlik düzeniyle leke, kireç, pas ve alt kata damlamayı önleme yollarını yazdık.
 etiketler: balkon zemini koruma, saksı altlığı, ahşap ızgara, su tahliyesi, balkon bitkileri, kiracı
-gorsel: bekliyor
+gorsel: balkon-zemini-nasil-korunur
 gorsel_alt: Balkon zemininde ahşap ızgara üzerinde duran saksılar ve altlarında tepsiler
 urunler: moduler-balkon-teras-sebze-yatagi-no-4-sabit-ayakli-110x60, hg-kil-bilyesi
 kisaca: Balkon zemini korumanın yolu suyu ve ağırlığı zeminle temas ettirmemektir: her saksının altına tepsi ya da altlık koyun, zeminle saksı arasına hava boşluğu bırakacak ahşap ızgara serin, gider deliğini açık tutun ve ağır kapları duvara yakın yerleştirin. Alt tepsili kapalı gövdeli yataklar sulama suyunun zemine akmasını önler.
@@ -566,7 +566,7 @@ seo_baslik: Rüzgârlı Balkon İçin Bitkiler ve Saksı Sabitleme
 seo_aciklama: Rüzgârlı balkon için bitkiler: lavanta, biberiye, kekik ve süs çimleri gibi dayanıklı türler, rüzgâr filtresi, ağır tabanlı saksı ve güvenli sabitleme.
 ozet: Rüzgârlı balkon için bitkiler kısa boylu, dar yapraklı ve kuraklığa dayanıklı olmalıdır; saksı da ağır ve sabit olmalıdır. Rüzgârı kesmeden süzen perde, saksı ağırlığı ve sabitleme noktalarıyla düşme riskini azaltmanın yollarını anlattık.
 etiketler: rüzgârlı balkon, balkon bitkileri, saksı sabitleme, rüzgâr perdesi, dayanıklı bitki, güvenlik
-gorsel: bekliyor
+gorsel: ruzgarli-balkon-icin-bitkiler
 gorsel_alt: Rüzgâr alan balkonda ağır tabanlı saksılarda lavanta, süs çimleri ve biberiye
 urunler: bahce-yatagi-ciceklik-no-0-60x35x30-cm, hg-kil-bilyesi
 kisaca: Rüzgârlı balkon için bitkiler kısa boylu, dar ya da tüylü yapraklı ve kuraklığa dayanıklı türlerdir: lavanta, biberiye, kekik, adaçayı, süs çimleri ve sukulentler. RHS rüzgârı tamamen kesmek yerine yüzde 50–60 süzen geçirgen perde önerir. Saksıyı ağır, geniş tabanlı seçin ve korkuluğa sabitleyin; düşen saksı aşağıdakilere zarar verir.

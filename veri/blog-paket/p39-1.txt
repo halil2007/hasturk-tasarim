@@ -9,7 +9,7 @@ seo_baslik: Lupin Yetiştirme: Tohumdan Çiçeğe Kaç Yıl Sürer?
 seo_aciklama: Lupin yetiştirme tohumla yapılırsa çiçek çoğu zaman ikinci yıl açar. Sert kabuğu çatlatma, serin ekim, çürüme ve salyangoz riskini adım adım okuyun.
 ozet: Mart ayında ektiğiniz lupin tohumları bahçede kalın yapraklı bir rozete dönüşüyor ama çiçek başağı yok. Bunun normal olup olmadığını, sert tohum kabuğunu nasıl yumuşatacağınızı ve fideyi çürütmeden nasıl büyüteceğinizi anlattık.
 etiketler: lupin, lupin yetiştirme, çok yıllık çiçek, tohumdan çiçek, çiçek başağı, bahçe çiçeği
-gorsel: bekliyor
+gorsel: lupin-yetistirme-tohumdan
 gorsel_alt: Uzun mor ve pembe başaklar halinde çiçek açmış lupin bitkileri bahçe kenarında
 urunler: tarim-perliti, genel-saksi-topragi-ozel-karisim
 kisaca: Tohumdan lupin yetiştirme sabır ister: bitki çoğunlukla ilk yıl yalnızca yaprak rozeti yapar, çiçek başağını ikinci yıl verir. Sert kabuğu ekimden önce çizip bir gece ıslatın, serin ve nemli ama sulak olmayan ortamda ekin, kökü bozmadan taşıyın.
@@ -117,7 +117,7 @@ seo_baslik: Hortum Bağlantı Parçaları: Sızıntı ve Adaptör Seçimi
 seo_aciklama: Hortum bağlantı parçaları nasıl seçilir? Musluktan sızan hortumun nedenini, conta, dişli adaptör ve hızlı bağlantı farkını kontrol listesiyle öğrenin.
 ozet: Hortumu musluğa taktınız, açtınız ve bileğinize su fışkırdı. Sızıntının çoğu zaman contadan geldiğini, adaptör ölçülerini, hızlı bağlantıyla dişli bağlantı farkını ve mevsim başında yapılacak kontrolleri adım adım anlattık.
 etiketler: hortum bağlantı parçaları, hortum adaptörü, musluk bağlantısı, conta, hızlı bağlantı, bahçe sulama
-gorsel: bekliyor
+gorsel: hortum-baglanti-parcalari
 gorsel_alt: Bahçe musluğuna bağlı yeşil hortumun ucunda metal ve plastik bağlantı parçaları
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu, sgs-3-fonksiyonlu-sulama-tabancasi
 kisaca: Hortum bağlantı parçalarında sızıntının ilk nedeni çoğu zaman eskimiş ya da yerinden oynamış contadır; diş zarar görmemişse yeni conta çözer. Adaptör alırken musluk dişinin ölçüsüne, hortum iç çapına ve hızlı bağlantıyla dişli bağlantı farkına bakın.
@@ -225,9 +225,9 @@ seo_baslik: Taş Duvar Bitkileri: Hangisi Zarar Verir, Hangisi Yaşar?
 seo_aciklama: Taş duvar bitkileri çatlakta kök salınca duvara zarar verir mi? Sarmaşık gibi odunsu köklü türlerin riskini, zararsız bitkileri ve dikimi okuyun.
 ozet: Taş duvarın derzinde kendiliğinden bir bitki çıkmış ve onu sökmeli mi bırakmalı mı bilmiyorsunuz. Hangi köklerin taşı ittiğini, hangi bitkilerin duvara dost olduğunu ve derze nasıl dikim yapılacağını anlattık.
 etiketler: taş duvar bitkileri, duvar bitkisi, derz bitkisi, kaya bahçesi, sarmaşık, duvar çatlağı
-gorsel: bekliyor
+gorsel: tas-duvar-bitkileri-catlakta
 gorsel_alt: Yosun ve küçük çiçekli bitkilerle kaplı eski taş duvarın derzleri
-urunler: kaktus-ve-sukulent-topragi, kalin-tarim-perliti
+urunler: kaktus-ve-sukulent-topragi, kalin-tarim-perliti, hg-premium-elenmis-beyaz-pomza-4-8-mm
 kisaca: Taş duvar bitkilerinin çoğu duvara zarar vermez; asıl risk odunsu kök yapan ve derze giren türlerdir (sarmaşık, buddleia, incir ve asma fideleri gibi). İnce saçak köklü, kısa boylu bitkiler güvenlidir. Duvar sağlamsa bırakın, derz bozuksa önce onarın.
 @govde
 Taş duvar bitkilerinin çoğu duvara zarar vermez, ama odunsu kök yapan türler derzi açıp taşı oynatabilir. Kısa boylu, saçak köklü bir bitki duvarın çatlağında yıllarca yaşar ve duvara yük olmaz. Sarmaşık, incir ya da buddleia gibi gövde kalınlaştıran bitkiler ise zamanla derze girer ve hasar verir. Aşağıda hangi bitkinin hangi gruba girdiğini, duvar sağlamsa neyi bırakacağınızı ve nasıl dikim yapacağınızı bulacaksınız.
@@ -334,7 +334,7 @@ seo_baslik: Marul Çeşitleri: Sıcağa Dayanan Marul Hangisi?
 seo_aciklama: Marul çeşitleri arasında sıcağa en çok dayanan yaprak ve romaine tipleridir; göbekli marul sıcakta hızla sapa kalkar. Tipleri tabloyla karşılaştırın.
 ozet: Mayısta ektiğiniz marul bir ay sonra sapa kalktı ve acılaştı; komşunun marulu ise yerinde duruyor. Yaprak, kıvırcık, romaine, tereyağı ve göbekli marulun sıcak, soğuk ve acılaşma karşısındaki farkını ve hangi tipi ne zaman ekeceğinizi anlattık.
 etiketler: marul çeşitleri, kıvırcık marul, göbekli marul, yaprak marul, romaine, sıcağa dayanıklı marul
-gorsel: bekliyor
+gorsel: marul-cesitleri-kivircik
 gorsel_alt: Yan yana sıralanmış kıvırcık, yaprak ve göbekli marul başları bahçe yatağında
 urunler: altinvadi-marul-tohumu-yedikule-10-gr, altinvadi-arapsaci-marul-tohumu-kivircik
 kisaca: Sıcağa en iyi dayanan marul çeşitleri genellikle yaprak (kesilerek toplanan) ve romaine tipleridir; tereyağı marulu orta, göbekli marul ise sıcakta en kolay sapa kalkan tiptir. Yine de çeşit adı, tipten daha belirleyicidir; mayıstan sonra erkenci ve sapa kalkmaya dirençli çeşit seçin.

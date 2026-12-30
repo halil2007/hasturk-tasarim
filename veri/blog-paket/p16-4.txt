@@ -14,7 +14,7 @@ gorsel_alt: Gece gökyüzünde ağaç dallarının arasından görünen dolunay
 urunler: hg-premium-fide-topragi, 45-goz-yuvarlak-fide-viyolu
 kisaca: Ay takvimine göre ekim, tohumların ayın evrelerine göre, örneğin yaprak sebzelerin büyüyen ayda, kök sebzelerin küçülen ayda ekilmesi gerektiğini savunan geleneksel bir yaklaşımdır. Bilimsel çalışmalar ayın ekim başarısına belirgin bir etkisini tutarlı şekilde göstermemiştir. Ekimde asıl belirleyici olan toprak sıcaklığı, nem, mevsim ve tohum kalitesidir.
 @govde
-Ay takvimine göre ekim, Anadolu'da ve dünyanın pek çok yerinde kuşaktan kuşağa aktarılan, köklü bir bahçecilik geleneğidir. Pek çok büyüğümüz, belirli sebzeleri ayın belirli günlerinde ekmenin, ağaçları ayın belirli evrelerinde budamanın daha iyi sonuç verdiğine inanır. Son yıllarda bu gelenek, ay takvimli bahçe ajandaları ve mobil uygulamalarla yeniden ilgi görüyor. Peki ay takvimine göre ekimin gerçek payı nedir? Bu yazıda bu geleneğin dayandığı fikirleri, bilimsel çalışmaların söylediklerini ve ekimde başarıyı asıl belirleyen etkenleri saygılı ve dengeli bir şekilde ele alıyoruz.
+Ay takvimine göre ekim, Anadolu'da ve dünyanın pek çok yerinde kuşaktan kuşağa aktarılan, köklü bir bahçecilik geleneğidir. Pek çok büyüğümüz, belirli sebzeleri ayın belirli günlerinde ekmenin, ağaçları ayın belirli evrelerinde budamanın daha iyi sonuç verdiğine inanır. Son yıllarda bu gelenek, ay takvimli bahçe ajandaları ve mobil uygulamalarla yeniden ilgi görüyor. Peki ay takvimine göre ekimin gerçek payı nedir?
 
 ## Ay takvimine göre ekim nedir?
 
@@ -129,10 +129,10 @@ ozet: Bambuya benzeyen gövdeleri boyunca açan çiçekleriyle dendrobium, salon
 etiketler: dendrobium, orkide, orkide bakımı, salon çiçekleri, kış dinlenmesi
 gorsel: p16-dendrobium
 gorsel_alt: Saksıda açmış beyaz ve yeşilimsi çiçekli bir dendrobium orkidesi
-urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini, tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml
+urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini
 kisaca: Dendrobium bakımı, bitkinin türüne göre değişir. Kışın serin ve kuru bir dinlenme isteyen nobile tipi dendrobiumlar, bu dönemde az sulanır ve beslenmez; böylece gövdeler boyunca çiçek tomurcukları oluşur. Phalaenopsis tipi dendrobiumlar ise yıl boyu ılık ortam ister. Her iki tip de bol ışık, havadar kabuk ortamı ve kökler kuruyunca sulama sever.
 @govde
-Dendrobium bakımı, orkide sevenlerin phalaenopsisten sonra en çok merak ettiği konulardan biridir. Dendrobium, dünyanın en büyük orkide cinslerinden biridir ve yüzlerce türü bulunur. Çiçekçilerde en sık gördüğümüz dendrobiumlar, bambuya benzeyen dik ve boğumlu gövdeleri boyunca ya da gövdelerin ucundaki uzun saplarda açan beyaz, pembe, mor ve iki renkli çiçekleriyle tanınır. Bu orkideler bakım açısından phalaenopsisten biraz farklıdır; özellikle bazı türleri, çiçek açmak için kışın serin ve kuru bir dinlenme dönemine ihtiyaç duyar. Bu yazıda dendrobium türlerini, bakımını ve yeniden çiçek açtırmanın sırlarını anlatıyoruz.
+Dendrobium bakımı, orkide sevenlerin phalaenopsisten sonra en çok merak ettiği konulardan biridir. Dendrobium, dünyanın en büyük orkide cinslerinden biridir ve yüzlerce türü bulunur. Çiçekçilerde en sık gördüğümüz dendrobiumlar, bambuya benzeyen dik ve boğumlu gövdeleri boyunca ya da gövdelerin ucundaki uzun saplarda açan beyaz, pembe, mor ve iki renkli çiçekleriyle tanınır. Bu orkideler bakım açısından phalaenopsisten biraz farklıdır; özellikle bazı türleri, çiçek açmak için kışın serin ve kuru bir dinlenme dönemine ihtiyaç duyar.
 
 ## Dendrobium bakımı için önce türü tanıyın
 
@@ -177,6 +177,13 @@ Orkidelerde doğru sulama yöntemleri için [orkideye buz küpüyle su vermek](/
 
 ## Kış dinlenmesi: dendrobiumu çiçeğe getirmenin sırrı
 
+| Dönem | Sıcaklık | Sulama | Besleme |
+| --- | --- | --- | --- |
+| İlkbahar ve yaz | Ilık | Düzenli | Düzenli, hafif |
+| Sonbahar | Geceleri serin | Azaltılır | Kesilir |
+| Kış dinlenmesi | Serin, aydınlık | Çok az | Yok |
+| Çiçek tomurcukları görününce | Serin ya da ılık | Yavaşça artırılır | Hafif başlanır |
+
 Nobile tipi dendrobiumların çiçek açmaması genellikle kış dinlenmesinin yapılmamasından kaynaklanır. Doğru dinlenme için:
 
 1. **Serin geceler:** Sonbaharda bitkiyi gece sıcaklığının belirgin şekilde düştüğü, serin ama donmayan bir yere alın. Kapalı bir balkon, ısıtılmayan bir oda ya da serin bir pencere önü uygundur.
@@ -193,7 +200,7 @@ Dinlenme döneminde bol sulanan ve beslenen nobile tipi dendrobiumlar, boğumlar
 - Yaz sonuna doğru beslemeyi azaltın ve nobile tipinde dinlenme döneminde tamamen durdurun.
 - Aşırı besleme köklerde tuz birikmesine yol açabilir; ayda bir saksıyı bol suyla yıkamak bu birikimi azaltır.
 
-[ürün:florist-konsantre-orkide-besini,tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
+[ürün:florist-konsantre-orkide-besini]
 
 ## Saksı ve yetiştirme ortamı
 
@@ -252,7 +259,7 @@ gorsel_alt: Ağaçlarla çevrili, otlarla kaplı ve ekilmeden bırakılmış bir
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Nadas, tarlanın bir sezon boyunca ekilmeden bırakılmasıdır. Kurak bölgelerde toprakta nem biriktirmek ve yabani otları kontrol etmek amacıyla uygulanır. Ancak toprağın çıplak bırakıldığı nadas, erozyona ve organik madde kaybına yol açabilir. Baklagil ya da örtü bitkileriyle yapılan ekim nöbeti, toprağı dinlendirmenin daha verimli bir yoludur.
 @govde
-Nadas nedir sorusu, tarımla ilgilenen herkesin bir noktada karşılaştığı bir sorudur. Anadolu'nun pek çok bölgesinde, özellikle İç Anadolu'nun kurak tahıl tarlalarında, tarlanın bir yıl ekilip ertesi yıl boş bırakılması yüzyıllardır uygulanan bir yöntemdir. Bu uygulamaya nadas denir. Halk arasında toprağın dinlenmesi olarak bilinir. Nadas, belirli koşullarda gerçekten işe yarayan bir yöntemdir; ancak yanlış uygulandığında toprağa zarar da verebilir. Bu yazıda nadasın ne olduğunu, neden uygulandığını, faydalarını ve sakıncalarını, ayrıca ev bahçesinde toprağı dinlendirmenin daha verimli yollarını anlatıyoruz.
+Nadas nedir sorusu, tarımla ilgilenen herkesin bir noktada karşılaştığı bir sorudur. Anadolu'nun pek çok bölgesinde, özellikle İç Anadolu'nun kurak tahıl tarlalarında, tarlanın bir yıl ekilip ertesi yıl boş bırakılması yüzyıllardır uygulanan bir yöntemdir. Bu uygulamaya nadas denir. Halk arasında toprağın dinlenmesi olarak bilinir. Nadas, belirli koşullarda gerçekten işe yarayan bir yöntemdir; ancak yanlış uygulandığında toprağa zarar da verebilir.
 
 ## Nadas nedir ve neden uygulanır?
 
@@ -300,6 +307,13 @@ Nadas yılında tarladan ürün alınmaz; bu da arazinin yarısının her yıl b
 
 ## Nadas alanlarını değerlendirmek
 
+| Yöntem | Toprağa etkisi | Uygun koşul |
+| --- | --- | --- |
+| Çıplak nadas | Nem biriktirir ama erozyon ve organik madde kaybı riski yüksektir | Çok kurak, tek ürünlü sistemler |
+| Baklagil ile nadas alanı değerlendirme | Azot ve organik madde kazandırır | Yağışı biraz daha iyi bölgeler |
+| Örtü bitkisi | Toprağı korur, yapıyı iyileştirir | Kış yağışı alan alanlar |
+| Anızlı nadas | Toprak yüzeyi örtülü kalır, buharlaşma azalır | Uygun ekim makinesi olan işletmeler |
+
 Son yıllarda tarımda, nadas alanlarının daraltılması ve bu alanların daha verimli değerlendirilmesi teşvik edilmektedir. Bunun başlıca yolları şunlardır:
 
 ### Baklagillerle ekim nöbeti
@@ -314,7 +328,7 @@ Nadas yılında nohut, mercimek, fiğ ya da yonca gibi baklagiller ekmek, hem ü
 
 Nadas yılında toprağı sık sık sürmek yerine, anızı yüzeyde bırakarak ve toprak işlemeyi azaltarak nem korunabilir ve erozyon azaltılabilir. Anızın değerlendirilmesi için [anız yakma](/aniz-yakma-zararlari) yazımıza bakabilirsiniz.
 
-Hangi yöntemin bölgeniz için uygun olduğu, yağış miktarına, toprak yapısına ve yetiştirilen ürünlere bağlıdır. Bu konuda müşteri hizmetlerimizden bilgi alabilirsiniz.
+Hangi yöntemin bölgeniz için uygun olduğu, yağış miktarına, toprak yapısına ve yetiştirilen ürünlere bağlıdır. Bu konuda il ya da ilçe tarım müdürlüğünden bilgi alabilirsiniz.
 
 ## Ev bahçesinde toprağı dinlendirmek
 
@@ -355,7 +369,7 @@ kategori: bahce-ipuclari
 baslik: Bahçedeki erik ağacımın gövdesinden zamk gibi bir sıvı akıyor, ne yapmalıyım?
 metin: Beş yaşındaki erik ağacımın gövdesinde ve bir kalın dalında, kehribar renginde, jöle gibi yapışkan bir madde birikmiş. Geçen yaz da biraz görmüştüm ama bu kış daha fazla oldu. Ağaç geçen yıl iyi meyve verdi. Bu bir hastalık mı, ağacı kurtarmak için ne yapabilirim?
 @cevap Mehmet Fatih Çelik | 2
-Anlattığınız durum zamk akması olarak bilinir ve erik, kiraz, şeftali ve kayısı gibi sert çekirdekli ağaçlarda çok sık görülür. Zamk akması tek başına bir hastalığın adı değil, ağacın bir yaralanmaya ya da strese verdiği bir tepkidir. En yaygın nedenler; budama yaraları, dona bağlı kabuk çatlakları, alet ya da çim biçme makinesinin açtığı yaralar, bazı kabuk zararlıları ve kabuktaki bazı hastalıklardır. Su birikmesi ya da uzun kuraklık gibi stresler de zamk akmasını artırabilir. Önce zamkın aktığı yere yakından bakın: Kabukta delikler, talaş benzeri döküntüler ya da çökmüş, koyulaşmış lekeler varsa durum bir zararlı ya da hastalıkla ilgili olabilir. Bu durumda bir fotoğrafla il veya ilçe müşteri hizmetlerimize danışmanızı öneririm; uygun bir müdahale gerekip gerekmediğini yerinde değerlendirebilirler. Kabuk sağlam görünüyorsa, ağacın genel bakımına odaklanın: kökler çevresinde su birikmesini önleyin, kurak dönemlerde düzenli sulayın, aşırı azotlu gübrelemeden kaçının ve budamayı kuru havada yapıp kesik yerlerini koruyun. Zamkı zorla kazımaya çalışmayın, kabuğu daha fazla yaralayabilirsiniz.
+Anlattığınız durum zamk akması olarak bilinir ve erik, kiraz, şeftali ve kayısı gibi sert çekirdekli ağaçlarda çok sık görülür. Zamk akması tek başına bir hastalığın adı değil, ağacın bir yaralanmaya ya da strese verdiği bir tepkidir. En yaygın nedenler; budama yaraları, dona bağlı kabuk çatlakları, alet ya da çim biçme makinesinin açtığı yaralar, bazı kabuk zararlıları ve kabuktaki bazı hastalıklardır. Su birikmesi ya da uzun kuraklık gibi stresler de zamk akmasını artırabilir. Önce zamkın aktığı yere yakından bakın: Kabukta delikler, talaş benzeri döküntüler ya da çökmüş, koyulaşmış lekeler varsa durum bir zararlı ya da hastalıkla ilgili olabilir. Bu durumda bir fotoğrafla il veya ilçe tarım ve orman müdürlüğüne danışmanızı öneririm; uygun bir müdahale gerekip gerekmediğini yerinde değerlendirebilirler. Kabuk sağlam görünüyorsa, ağacın genel bakımına odaklanın: kökler çevresinde su birikmesini önleyin, kurak dönemlerde düzenli sulayın, aşırı azotlu gübrelemeden kaçının ve budamayı kuru havada yapıp kesik yerlerini koruyun. Zamkı zorla kazımaya çalışmayın, kabuğu daha fazla yaralayabilirsiniz.
 
 ### YAZI
 slug: havuc-gubreleme
@@ -370,10 +384,10 @@ ozet: Havuç, yanlış beslendiğinde çatallı, kıllı ve şekilsiz kökler ol
 etiketler: havuç, gübreleme, kök sebzeler, sebze bahçesi, toprak hazırlığı
 gorsel: p16-havuc
 gorsel_alt: Yeni hasat edilmiş, yeşil yapraklı turuncu havuç demetleri
-urunler: nantes-havuc-fidesi-6-adet, altinvadi-renkli-havuc-tohumu-5-gr, hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
+urunler: altinvadi-renkli-havuc-tohumu-5-gr, hasturk-kati-solucan-gubresi, hg-bol-verimli-sebze-topragi
 kisaca: Havuç gübreleme, ekimden hemen önce değil, önceki sezondan iyi hazırlanmış, gevşek ve olgun organik madde içeren bir toprakla başlar. Taze hayvan gübresi ve yoğun azot havucun çatallanmasına, kıllanmasına ve yaprak ağırlıklı büyümesine yol açar. Ölçülü azot ve yeterli potasyum, düzgün ve tatlı kökler için önemlidir.
 @govde
-Havuç gübreleme, pek çok bahçıvanın bilmeden hata yaptığı konulardan biridir. Havuç, toprağın altında büyüyen kökü için yetiştirilen bir sebzedir ve bu kök, toprağın yapısına ve içindeki besinlere çok hassastır. Taze gübreyle zenginleştirilmiş bir toprakta yetişen havuçlar, çoğu zaman iki üç kola ayrılmış, kıllı ve şekilsiz kökler oluşturur. Aşırı azotla beslenen havuçlar ise gür yapraklar ama ince ve küçük kökler verir. Bu yazıda düzgün, uzun ve tatlı havuç yetiştirmek için toprağı nasıl hazırlayacağınızı ve havucu nasıl besleyeceğinizi anlatıyoruz.
+Havuç gübreleme, pek çok bahçıvanın bilmeden hata yaptığı konulardan biridir. Havuç, toprağın altında büyüyen kökü için yetiştirilen bir sebzedir ve bu kök, toprağın yapısına ve içindeki besinlere çok hassastır. Taze gübreyle zenginleştirilmiş bir toprakta yetişen havuçlar, çoğu zaman iki üç kola ayrılmış, kıllı ve şekilsiz kökler oluşturur. Aşırı azotla beslenen havuçlar ise gür yapraklar ama ince ve küçük kökler verir.
 
 ## Havuç nasıl bir toprak ister?
 
@@ -412,6 +426,13 @@ Havuç için en iyi besleme, toprağın önceki sezonda hazırlanmasıdır:
 Ekim nöbeti planlaması için [ekim nöbeti](/ekim-nobeti) yazımıza bakabilirsiniz.
 
 ## Havucun besin ihtiyaçları
+
+| Besin | Havuçtaki rolü | Fazlası ya da eksikliği |
+| --- | --- | --- |
+| Azot | Yaprak gelişimi | Fazlası bol yaprak, ince ve çatallı kök |
+| Fosfor | Kök gelişimi | Eksikliğinde kökler küçük kalır |
+| Potasyum | Kök kalitesi, tat, renk | Eksikliğinde tat ve dayanıklılık azalır |
+| Bor | Kökün iç dokusu | Eksikliğinde kökte çatlama ve iç bozulması |
 
 ### Azot
 
@@ -495,7 +516,7 @@ gorsel_alt: Pullu yaprakları arasında küçük yuvarlak kozalakları bulunan b
 urunler: budama-makasi, hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Servi bakımı, güneşli ve iyi süzülen bir yer, ilk yıllarda düzenli sulama ve ölçülü budamayla kolaydır. Servilerin yaşlı, kahverengi kısımları yeniden sürgün vermediği için budama yalnız yeşil kısımlarda yapılmalıdır. Servide sararma; kuraklık, su birikmesi, kış yanığı, kök zararı ya da bazı hastalık ve zararlılardan kaynaklanabilir.
 @govde
-Servi bakımı, bahçesinde servi ağacı ya da servi çiti bulunan pek çok kişinin merak ettiği bir konudur. Servi, dik ve sütun gibi yükselen formu, koyu yeşil ve sık yapraklarıyla Akdeniz peyzajının simgelerinden biridir. Ülkemizde parklarda, yol kenarlarında, mezarlıklarda, bahçe girişlerinde ve rüzgâr kıran olarak sıkça kullanılır. Hızlı büyüyen çit servileri ise bahçelerin çevresinde sık ve yeşil duvarlar oluşturmak için tercih edilir. Serviler genellikle dayanıklı ve az bakım isteyen bitkilerdir; ancak yanlış budama ve sulama hataları, servilerde geri dönüşü zor sorunlara yol açabilir. Bu yazıda servi bakımını, doğru budamayı ve servilerde sık görülen sararmanın nedenlerini anlatıyoruz.
+Servi bakımı, bahçesinde servi ağacı ya da servi çiti bulunan pek çok kişinin merak ettiği bir konudur. Servi, dik ve sütun gibi yükselen formu, koyu yeşil ve sık yapraklarıyla Akdeniz peyzajının simgelerinden biridir. Ülkemizde parklarda, yol kenarlarında, mezarlıklarda, bahçe girişlerinde ve rüzgâr kıran olarak sıkça kullanılır. Hızlı büyüyen çit servileri ise bahçelerin çevresinde sık ve yeşil duvarlar oluşturmak için tercih edilir. Serviler genellikle dayanıklı ve az bakım isteyen bitkilerdir; ancak yanlış budama ve sulama hataları, servilerde geri dönüşü zor sorunlara yol açabilir.
 
 ## Servi türleri
 
@@ -580,7 +601,7 @@ Servilerin iç kısımlarındaki yaşlı yaprakların sonbaharda sararıp dökü
 
 ### Hastalık ve zararlılar
 
-Bazı mantar hastalıkları dallarda kanser yaraları ve dal kurumalarına, bazı yaprak bitleri ve kabuklu bitler ise sararma ve kurumalara yol açabilir. Dallarda reçine akıntısıyla birlikte görülen çökük yaralar ve hızla yayılan dal kurumaları fark ederseniz, müşteri hizmetlerimize danışın.
+Bazı mantar hastalıkları dallarda kanser yaraları ve dal kurumalarına, bazı yaprak bitleri ve kabuklu bitler ise sararma ve kurumalara yol açabilir. Dallarda reçine akıntısıyla birlikte görülen çökük yaralar ve hızla yayılan dal kurumaları fark ederseniz, il ya da ilçe tarım müdürlüğüne danışın.
 
 ## Sararan servi kurtarılabilir mi?
 
@@ -627,7 +648,7 @@ gorsel_alt: Yeşil yapraklar arasında açmış, top biçimli beyaz kartopu çi�
 urunler: hasturk-kati-solucan-gubresi, budama-makasi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Kartopu çiçeği, ilkbahar sonunda top biçimli beyaz çiçek kümeleri açan, kolay yetişen bir viburnum çalısıdır. Güneşli ya da yarı gölge, nemli ama iyi süzülen bir yer sever. Budama çiçeklenmeden hemen sonra yapılır; çünkü çiçekler önceki yılın dallarında oluşur. Kartopu çiçeğinin süs formu meyve vermez; meyveli akrabası gilaburu olarak bilinir.
 @govde
-Kartopu çiçeği yetiştirme, bahçesine gösterişli ve az bakım isteyen bir çalı eklemek isteyenler için harika bir başlangıçtır. Bu bitki, ilkbahar sonunda dallarını kar topuna benzeyen iri, beyaz çiçek kümeleriyle kaplayan, bahçelerin en sevilen çalılarından biridir. Çiçekler açarken açık yeşil renktedir, tamamen açıldığında saf beyaza döner ve çalı uzaktan bakıldığında karla kaplanmış gibi görünür. Kartopu çiçeği, viburnum cinsine ait bir bitkidir ve bu cinsin pek çok farklı türü bulunur. Ülkemizde Kayseri ve çevresinde meyvesiyle ünlü gilaburu da bu ailenin bir üyesidir. Bu yazıda kartopu çiçeğinin türlerini, dikimini, bakımını ve budamasını anlatıyoruz.
+Kartopu çiçeği yetiştirme, bahçesine gösterişli ve az bakım isteyen bir çalı eklemek isteyenler için harika bir başlangıçtır. Bu bitki, ilkbahar sonunda dallarını kar topuna benzeyen iri, beyaz çiçek kümeleriyle kaplayan, bahçelerin en sevilen çalılarından biridir. Çiçekler açarken açık yeşil renktedir, tamamen açıldığında saf beyaza döner ve çalı uzaktan bakıldığında karla kaplanmış gibi görünür. Kartopu çiçeği, viburnum cinsine ait bir bitkidir ve bu cinsin pek çok farklı türü bulunur. Ülkemizde Kayseri ve çevresinde meyvesiyle ünlü gilaburu da bu ailenin bir üyesidir.
 
 ## Kartopu çiçeği ve viburnum türleri
 
@@ -699,7 +720,7 @@ Kartopu çiçeğinde ilkbaharda, özellikle genç sürgünlerin uçlarında siya
 
 ### Yaprak böcekleri
 
-Bazı yaprak böcekleri ve larvaları yaprakları kemirerek dantel görünümü bırakabilir. Ciddi bir zararlı sorunu fark ederseniz müşteri hizmetlerimize danışın.
+Bazı yaprak böcekleri ve larvaları yaprakları kemirerek dantel görünümü bırakabilir. Ciddi bir zararlı sorunu fark ederseniz il ya da ilçe tarım müdürlüğüne danışın.
 
 ### Külleme
 
@@ -751,7 +772,7 @@ gorsel_alt: Bahçede duran yeşil bir sulama kabı
 urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Gri su, banyo, lavabo, duş ve çamaşır makinesinden çıkan, tuvalet atığı içermeyen kullanılmış sudur. Bazı koşullarda süs bitkilerinin sulanmasında kullanılabilir; ancak deterjanlardaki tuzlar, sodyum ve diğer maddeler zamanla toprakta birikerek bitkilere zarar verebilir. Yenilen sebzelerde, saksı bitkilerinde ve asit seven bitkilerde kullanılmamalıdır.
 @govde
-Gri su ile sulama, kurak yaz aylarında su faturalarını ve su tüketimini azaltmak isteyen pek çok kişinin aklına gelen bir yöntemdir. Her gün banyoda, mutfakta ve çamaşır makinesinde büyük miktarda su kullanırız ve bu suyun çoğu doğrudan kanalizasyona gider. Bu suyu bahçede değerlendirmek mantıklı görünse de, kullanılmış su temiz su değildir. İçindeki deterjanlar, sabunlar, tuzlar ve diğer maddeler, yanlış kullanıldığında toprağa ve bitkilere zarar verebilir. Bu yazıda gri suyun ne olduğunu, bitkiler için risklerini, hangi durumlarda ve nasıl daha güvenli kullanılabileceğini anlatıyoruz.
+Gri su ile sulama, kurak yaz aylarında su faturalarını ve su tüketimini azaltmak isteyen pek çok kişinin aklına gelen bir yöntemdir. Her gün banyoda, mutfakta ve çamaşır makinesinde büyük miktarda su kullanırız ve bu suyun çoğu doğrudan kanalizasyona gider. Bu suyu bahçede değerlendirmek mantıklı görünse de, kullanılmış su temiz su değildir. İçindeki deterjanlar, sabunlar, tuzlar ve diğer maddeler, yanlış kullanıldığında toprağa ve bitkilere zarar verebilir.
 
 ## Gri su nedir?
 
@@ -879,7 +900,7 @@ gorsel_alt: Pembe çiçekleriyle açmış bir gün güzeli bitkisi
 urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Bölerek çoğaltma, kalabalıklaşmış çok yıllık bir bitki kümesinin sökülüp her parçada sürgün ve kök kalacak şekilde ayrılarak yeniden dikilmesidir. İlkbaharda açan bitkiler genellikle sonbaharda, yaz ve sonbaharda açanlar ise ilkbaharda bölünür. Bölme, ortası boşalan yaşlı kümeleri gençleştirir ve ana bitkinin aynısı olan yeni bitkiler sağlar.
 @govde
-Bölerek çoğaltma, bahçecilikte en kolay ve en hızlı sonuç veren çoğaltma yöntemlerinden biridir. Pek çok çok yıllık bitki, yıllar içinde genişleyerek kalabalık kümeler oluşturur. Bu kümeler zamanla o kadar sıklaşır ki ortaları boşalır, çiçeklenme azalır ve bitki yorulmuş görünür. Kümeyi söküp parçalara ayırarak yeniden dikmek, hem bitkiyi gençleştirir hem de size ana bitkinin tıpatıp aynısı olan yeni bitkiler kazandırır. Üstelik tohum ya da çelikle çoğaltmaya göre çok daha hızlıdır; bölünen parçalar genellikle aynı yıl ya da bir sonraki yıl çiçek açar. Bu yazıda bölerek çoğaltmanın zamanını, adımlarını ve hangi bitkilerde kullanıldığını anlatıyoruz.
+Bölerek çoğaltma, bahçecilikte en kolay ve en hızlı sonuç veren çoğaltma yöntemlerinden biridir. Pek çok çok yıllık bitki, yıllar içinde genişleyerek kalabalık kümeler oluşturur. Bu kümeler zamanla o kadar sıklaşır ki ortaları boşalır, çiçeklenme azalır ve bitki yorulmuş görünür. Kümeyi söküp parçalara ayırarak yeniden dikmek, hem bitkiyi gençleştirir hem de size ana bitkinin tıpatıp aynısı olan yeni bitkiler kazandırır. Üstelik tohum ya da çelikle çoğaltmaya göre çok daha hızlıdır; bölünen parçalar genellikle aynı yıl ya da bir sonraki yıl çiçek açar.
 
 ## Bölerek çoğaltma neden yapılır?
 
@@ -1017,7 +1038,7 @@ gorsel_alt: Saksıda büyüyen, kırmızı ve yeşil meyveler taşıyan bodur bi
 urunler: ayas-beyaz-bodur-domates-ata-tohumu-50-adet, solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Yer domatesi, belirli bir boya ulaşınca büyümesi duran, sık ve yere yakın gelişen bodur domates çeşitlerine verilen isimdir. Sırık gerektirmez ya da kısa bir destekle yetinir. Koltukları alınmaz, çünkü meyveler bu dallarda oluşur. Meyveleri kısa bir dönemde toplu olarak olgunlaşır. Altına serilen malç, meyvelerin toprağa değip çürümesini önler.
 @govde
-Yer domatesi, sırık ve ip bağlama derdi olmadan domates yetiştirmek isteyenlerin en sevdiği seçeneklerden biridir. Bodur ya da sırıksız domates olarak da bilinen bu çeşitler, belirli bir boya ulaştıktan sonra büyümeyi durdurur ve yere yakın, sık bir çalı formunda gelişir. Köy bahçelerinde ve tarlalarda yüzyıllardır yetiştirilen pek çok yerel domates, bu gruptandır. Yer domatesleri, salçalık ve konservelik domates yetiştirenler, küçük bahçesi olanlar ve balkonda saksıda domates yetiştirmek isteyenler için ideal bir seçimdir. Bu yazıda yer domatesinin özelliklerini, dikimini, bakımını ve hasadını anlatıyoruz.
+Yer domatesi, sırık ve ip bağlama derdi olmadan domates yetiştirmek isteyenlerin en sevdiği seçeneklerden biridir. Bodur ya da sırıksız domates olarak da bilinen bu çeşitler, belirli bir boya ulaştıktan sonra büyümeyi durdurur ve yere yakın, sık bir çalı formunda gelişir. Köy bahçelerinde ve tarlalarda yüzyıllardır yetiştirilen pek çok yerel domates, bu gruptandır. Yer domatesleri, salçalık ve konservelik domates yetiştirenler, küçük bahçesi olanlar ve balkonda saksıda domates yetiştirmek isteyenler için ideal bir seçimdir.
 
 ## Yer domatesi nedir?
 
@@ -1158,7 +1179,7 @@ gorsel_alt: Dallarında olgun mavi ve yeşil meyveler bulunan bir yaban mersini 
 urunler: hg-asidik-torf, yaban-mersini-bakim-seti-20-lt-toprak-500-ml-solucan-gubresi, aronya-bitkisi-topragi-ozel-asidik-torf-karisimi
 kisaca: Yaban mersini gübreleme, önce toprağın asidik kalmasını sağlamakla başlar. Bitki ilkbaharda büyüme başlarken ve gerekirse çiçeklenmeden sonra az miktarda beslenir. Asit seven bitkilere uygun besinler ve çam kabuğu gibi asidik malçlar tercih edilir. Kireçli toprak ve sert su, besin alımını bozarak yapraklarda sararmaya yol açar.
 @govde
-Yaban mersini gübreleme, bu sağlıklı ve lezzetli meyveyi yetiştirmek isteyenlerin en çok yanlış yaptığı konulardan biridir. Yaban mersini, pek çok meyve bitkisinden farklı olarak asidik toprakları sever ve köklerinin yapısı nedeniyle besinleri farklı şekilde alır. Normal bir bahçe toprağında ve sıradan gübrelerle beslenen yaban mersini, yaprakları sararan, büyümesi duran ve meyve vermeyen bir bitkiye dönüşebilir. Bu yazıda yaban mersininin besin ihtiyaçlarını, toprağın asitliğini korumanın yollarını ve doğru besleme takvimini anlatıyoruz.
+Yaban mersini gübreleme, bu sağlıklı ve lezzetli meyveyi yetiştirmek isteyenlerin en çok yanlış yaptığı konulardan biridir. Yaban mersini, pek çok meyve bitkisinden farklı olarak asidik toprakları sever ve köklerinin yapısı nedeniyle besinleri farklı şekilde alır. Normal bir bahçe toprağında ve sıradan gübrelerle beslenen yaban mersini, yaprakları sararan, büyümesi duran ve meyve vermeyen bir bitkiye dönüşebilir.
 
 ## Yaban mersini neden farklı beslenir?
 
@@ -1190,6 +1211,12 @@ Yaban mersini için en önemli besleme, doğru topraktır. Dikimden önce:
 Toprağın nasıl asitlendirileceği hakkında bilgi için [toprak nasıl asitlendirilir](/toprak-nasil-asitlendirilir) yazımıza bakabilirsiniz.
 
 ## Besleme takvimi
+
+| Dönem | Besleme |
+| --- | --- |
+| İlkbahar, gözler kabarırken | Ana besleme: asit seven bitkiler için besin ya da olgun organik madde |
+| Çiçeklenmeden sonra | Gerekirse hafif ikinci besleme |
+| Yaz ortasından sonra | Besleme yapılmaz |
 
 ### İlkbahar: ana besleme
 

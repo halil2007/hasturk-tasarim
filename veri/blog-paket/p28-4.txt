@@ -1,90 +1,87 @@
 ### YAZI
 slug: kavanozda-filiz-yetistirme-mercimek-mung-yonca
-baslik: Kavanozda Filiz Yetiştirme: Mercimek, Mung ve Yonca
+baslik: Kavanozda Filiz Güvenli mi? Çiğ Filizde Bakteri Riski ve Korunma
 yayin: 2027-02-04 08:45
 yazar: Hatice Kübra Çelik
 kategori: sebze-meyve
-odak: kavanozda filiz yetiştirme
-seo_baslik: Kavanozda Filiz Yetiştirme: Mercimek, Mung, Yonca
-seo_aciklama: Kavanozda filiz yetiştirme adım adım: mercimek, mung fasulyesi ve yonca için ıslatma, durulama, süre ve gıda güvenliği. Çiğ filiz riskleri.
-ozet: Kavanozda filiz yetiştirmek ucuz, hızlı ve topraksızdır; ama filiz çiğ yenince gıda güvenliği riski taşır. Mercimek, mung fasulyesi ve yonca için kavanoz yöntemini, ıslatma ve durulama düzenini, doğru tohum seçimini ve riskleri azaltan alışkanlıkları anlattık.
-etiketler: filiz, kavanozda filiz, mercimek filizi, mung filizi, yonca filizi, topraksız yetiştirme, gıda güvenliği
-gorsel: bekliyor
+odak: kavanozda filiz
+seo_baslik: Kavanozda Filiz Güvenli mi? Çiğ Filizde Bakteri Riski
+seo_aciklama: Kavanozda filiz güvenli mi? Çiğ filizde bakteri riski tohumdan gelir. Mercimek, mung ve yonca filizinde hijyen, saklama ve pişirerek tüketim.
+ozet: Çiğ filiz, gıda güvenliği kurumlarının özellikle uyardığı bir yiyecektir; risk çoğunlukla tohumdan gelir ve evde yetiştirmek bu riski ortadan kaldırmaz. Mercimek, mung ve yonca filizinde riskin nereden geldiğini, evde riski azaltan alışkanlıkları, bozulma belirtilerini ve hangi durumda pişirmenin şart olduğunu anlattık.
+etiketler: filiz, filiz güvenliği, çiğ filiz, mercimek filizi, mung filizi, yonca filizi, gıda güvenliği
+gorsel: p28-kavanozda-filiz
 gorsel_alt: Cam kavanozda mercimek filizleri ve kavanozun ağzında tül kapak ile süzme standı
-urunler: hg-fide-topragi, altinvadi-tere-tohumu-10-gr, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
-kisaca: Kavanozda filiz yetiştirmek için tohum gece boyu suda bekletilir, süzülür ve kavanoz ağzı tülle kapalı, eğik bir şekilde ışıktan uzak bırakılır. Günde iki kez durulanır; mercimek ve mung 3–5 günde, yonca biraz daha uzun sürede yenebilir hale gelir. Filiz çiğ yendiğinde bakteri taşıyabileceği için riskli kişiler pişirerek yemelidir.
+urunler: altinvadi-tere-tohumu-10-gr, hg-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
+kisaca: Kavanozda filiz çiğ yendiğinde risklidir: ılık ve nemli ortam, tohumdaki az sayıdaki bakterinin hızla çoğalmasına yol açar; yıkamak bunu gidermez. Gıda amaçlı tohum, temiz kap, durgun su bırakmamak ve soğukta saklamak riski azaltır. Çocuklar, yaşlılar, hamileler ve bağışıklığı zayıf kişiler filizi pişirerek yemelidir.
 @govde
-Bir kavanoz, bir avuç tohum, birkaç gün. Kavanozda filiz yetiştirme, topraksız bahçeciliğin en hızlı ve en ucuz girişidir; mutfakta pencere kenarında çalışır ve ilk günden sonuç gösterir. Ama bir gerçeği baştan söylemek gerekir: Filiz, yetiştirmesi en kolay ama gıda güvenliği bakımından en dikkat isteyen sebzelerden biridir. Aşağıda yöntemi de, riskin nereden geldiğini de açık anlatıyoruz.
+Filiz, evde yetiştirmesi en kolay yiyeceklerden biridir; ama gıda güvenliği bakımından en çok dikkat isteyenlerden de biridir. Kavanozda filiz yapanlar için asıl konu şudur: Riskin kaynağı çoğu zaman mutfak değil tohumdur ve filizlenme koşulları bu riski büyütür. Kavanozda filiz yapmanın adımlarını [evde filiz çimlendirme](/evde-filiz-cimlendirme) yazısında ayrıntılı anlattık; burada çiğ filizin neden riskli olduğuna, hangi filizin daha çok dikkat istediğine ve evde riski nasıl azaltabileceğinize odaklanıyoruz.
 
-## Kavanozda filiz yetiştirme için ne gerekir?
+## Kavanozda filiz çiğ yenince neden riskli?
 
-Malzeme listesi kısadır. Geniş ağızlı temiz bir cam kavanoz, ağzını kapatacak tül ya da ince tel süzgeç ve lastik, tohum ve içme kalitesinde su. Kavanozun yan yatık durduğu bir süzme standı işi kolaylaştırır; yoksa ters çevrilmiş bir kâse üzerine eğik yaslayabilirsiniz. Kavanoz ve tül, kullanmadan önce sıcak sabunlu suyla yıkanıp iyice durulanmalıdır; kirli kavanoz tohumdan gelen bakterileri yerleştirir.
+Tohumun filizlenmesi için ılık, nemli ve havası az değişen bir ortam gerekir. Aynı koşullar bakteriler için de uygundur. Maine Üniversitesi yayım servisi, tohumda çok az sayıda bakteri olsa bile filizlenme sırasında bu sayının çok artabileceğini ve evde yetiştirmenin güvenliği artırmadığını belirtiyor ([Maine Üniversitesi filiz güvenliği yayını](https://extension.umaine.edu/food-health/2024/08/08/sprout-safety/)). Bakteri tohumun yüzeyindeki çatlaklara ve kabuğun altına yerleşebildiği için yıkamak da onu gidermez. Yeni Zelanda gıda otoritesi de filizi yıkamanın bakteriyi gidermeyeceğini, en etkili yolun iyice pişirmek olduğunu yazıyor.
 
-Tohum en önemli parçadır. Filiz için özel olarak satılan, gıda amaçlı tohumları seçin. Bahçe ekimi için satılan tohumlar bazen mantar ilacı gibi işlemlerden geçmiş olabilir ve yenmek için üretilmemiştir; filiz yapmak için bu tohumları kullanmayın. Tohumun kaynağı bilinmiyorsa ve etiketinde "filiz için" yazmıyorsa başka bir tohum seçin.
+Dünya Sağlık Örgütü ve FAO, filizler için tohum üretiminden satışa kadar alınması gereken önleyici tedbirleri bir toplantı raporunda toplamış ([WHO filiz raporu](https://www.who.int/publications/i/item/9789240067677)). Bu tedbirlerin çoğu üretici ve tohum düzeyindedir; evde elinizin altında değildir. Bu yüzden ev mutfağında riski azaltmanın en güvenilir yolu pişirmektir.
 
-## Mercimek, mung ve yonca: farkları
+## Hangi filiz ne kadar dikkat ister?
 
-| Tohum | Islatma | Filiz süresi | Not |
+| Filiz | Tüketim biçimi | Risk notu | Önerilen kullanım |
 |---|---|---|---|
-| Yeşil/kahverengi mercimek | Gece boyunca | 3–5 gün | En kolay ve en az sorun çıkaran tür |
-| Mung fasulyesi | Gece boyunca | 3–5 gün | Gevrek ve su içeriği yüksek; sıcakta çabuk bozulur |
-| Yonca (alfalfa) | 4–6 saat | 5–7 gün | İnce, ince tohum; riskli sayılan filizlerden biridir |
+| Yeşil veya kahverengi mercimek | Çorba, pilav, sote | Kalın kabuklu, kısa sürede hazır olur | Hafif haşlayarak ya da sıcak yemeğe ekleyerek |
+| Mung fasulyesi | Sote, çorba, wok | Su içeriği yüksek, sıcakta çabuk bozulur | Son dakikada sıcak yemeğe ekleyerek |
+| Yonca (alfalfa) | Çoğunlukla salata ve sandviçte çiğ | İnce tohumlu, çiğ yendiği için riskli sayılır | Hassas kişiler için yalnızca pişmiş yemekte |
+| Nohut | Humus, salata, haşlama | Uzun ıslatma ister, ıslak kalırsa ekşir | Haşlayarak |
 
-Süreler ortam sıcaklığına göre değişir. Oda ısısında (20–24 °C) çoğu tohum bir kaç günde filizlenir; serin odada gecikir, sıcak mutfakta çabuk bozulur. Pencere önünde doğrudan güneş altında kavanoz ısınır ve bakteri çoğalır; kavanozu aydınlık ama güneşsiz bir yerde tutun.
+Tabloda görüldüğü gibi risk yalnızca türe bağlı değildir; filizin nasıl yendiği de belirleyicidir. Çiğ yenen her filiz aynı dikkati ister. Yonca filizinin riskli anılmasının nedeni çoğunlukla salata ve sandviçte çiğ tüketilmesidir.
 
-## Adım adım uygulama
+## Kimler filizi çiğ yememeli?
+
+Virginia Tech yayım servisi, çocukların, yaşlıların, hamilelerin ve bağışıklığı zayıf kişilerin hiçbir filizi çiğ yememesini öneriyor ([Virginia Tech filiz güvenliği yayını](https://pubs.ext.vt.edu/FST/FST-344/FST-344.html)). Bu gruplarda gıda kaynaklı hastalıklar daha ağır seyredebilir. Evde bu gruplardan biri varsa filizi her zaman pişirerek kullanmak en doğru yoldur. Mercimek filizi çorbaya, mung filizi sote yemeklerine son dakikada eklenirse hem tadını hem gevrekliğini korur.
+
+## Kavanozda filiz yaparken riski azaltan düzen
+
+Filizi evde yapacaksanız yöntemin her adımı riski artırabilir ya da azaltabilir. Aşağıdaki sıra, riski azaltmaya yönelik alışkanlıkları gösterir:
 
 ::: adimlar
-Tohumu yıkayın | Bir iki yemek kaşığı tohumu süzgeçte soğuk suyla durulayıp taş ve kırık taneleri ayıklayın.
-Suda bekletin | Kavanoza koyup tohumun üç katı kadar su ekleyin, mercimek ve mung için bir gece, yonca için birkaç saat bekletin.
-Süzün | Tülle kavanozun suyunu boşaltın ve tohumu birkaç kez durulayıp iyice süzün.
-Eğik bırakın | Kavanozu ağzı aşağıya doğru eğik olacak şekilde yatırın; fazla su akarken hava girişi de sürsün.
-Günde iki kez durulayın | Sabah ve akşam soğuk suyla durulayıp yine iyice süzün; tohum hiçbir zaman suda durmamalı.
-Hasat edin | Filizler birkaç cm olunca durulayın, süzün, kâğıt havluyla kurulayın ve buzdolabına alın.
+Gıda amaçlı tohum seçin | Filiz için satılan, gıda amaçlı tohum kullanın; bahçe ekimi için satılan tohumlar ilaçlı olabilir ve yemek için üretilmemiştir.
+Kabı temizleyin | Kavanozu ve tülü her partiden önce sıcak sabunlu suyla yıkayıp iyice durulayın.
+İçme suyu kullanın | Islatma ve durulama için içme kalitesinde, soğuk su kullanın.
+Durgun su bırakmayın | Her durulamadan sonra kavanozu ağzı aşağıda eğik bırakın; tohum suda beklememeli.
+Serin ve güneşsiz yerde tutun | Kavanozu aydınlık ama doğrudan güneş almayan, ısıtıcıdan uzak bir yerde bekletin.
+Hemen soğuğa alın | Hasat edilen filizi durulayıp iyice süzün ve hemen buzdolabına koyun.
 :::
 
-Virginia Tech'in yayım servisi filizi nemli, ama kavanozun içinde durgun su bırakmadan yetiştirmeyi öneriyor ([Virginia Tech filiz güvenliği yayını](https://pubs.ext.vt.edu/FST/FST-344/FST-344.html)). Duran su, bakterilerin hızla çoğaldığı ortamdır.
+Virginia Tech, filizin nemli tutulmasını ama kavanozun içinde durgun su bırakılmamasını öneriyor. Duran su ve ılık ortam, bakterilerin en hızlı çoğaldığı koşuldur. Pencere önünde güneş alan kavanoz kısa sürede ısınır; bu yüzden aydınlık ama gölgeli bir köşe daha güvenlidir.
 
-## Riski anlamak: sorun filizde değil, tohumda
+## Bozulmuş filiz nasıl anlaşılır?
 
-Çiğ yenen filiz, gıda güvenliği uzmanlarının sürekli uyardığı bir üründür. Sebebi şudur: Filizlenme için gereken sıcak ve nemli ortam bakteriler için de uygundur. Maine Üniversitesi, evde filiz yetiştirmenin güvenliği artırmadığını belirtiyor ([Maine Üniversitesi filiz güvenliği yayını](https://extension.umaine.edu/food-health/2024/08/08/sprout-safety/)). Salgınlarda genellikle kaynak tohumdur; tohumda çok az bakteri varsa bile filizlenme sırasında sayı çok artabilir. Yeni Zelanda gıda otoritesi, filizi yıkamanın bakteriyi gidermeyeceğini, çözümün iyice pişirmek olduğunu yazıyor.
+Filiz bozulduğunda çoğu zaman kendini belli eder. Ekşi ya da çürük koku, yapışkan ve sümüksü doku, kahverengileşmiş uçlar ve kavanozun dibinde bulanık su bozulmanın işaretleridir. Böyle bir partiyi yemeyin, durulayıp kurtarmaya da çalışmayın. Kavanozu sıcak suyla yıkayıp yeni tohumla baştan başlayın.
 
-Dünya Sağlık Örgütü ve FAO da filizler için tohum üretiminden satışa kadar önleyici tedbirleri içeren bir toplantı raporu yayımlamış ([WHO filiz raporu](https://www.who.int/publications/i/item/9789240067677)). Evde bu tedbirlerin çoğu elinizin altında değildir; bu yüzden kendi mutfağınızda riski azaltmanın tek garantili yolu pişirmektir.
+Ancak şunu unutmamak gerekir: Hastalık yapan bakteriler çoğu zaman koku ya da görüntü değiştirmez. Taze görünen ve güzel kokan filiz de bakteri taşıyabilir. Koku kontrolü bozulmayı yakalar, güvenliği garanti etmez. Kavanozda filiz yapanlar için güvenlik bu yüzden görünüşe değil, pişirmeye ve doğru saklamaya dayanır.
 
-## Riski azaltmanın yolları
+## Saklama ve tüketim süresi
 
-- **Gıda amaçlı tohum kullanın.** Sertifikalı, filiz için satılan tohumlar, kaynağı bilinmeyen tohumdan daha güvenlidir.
-- **Temiz kavanoz ve tül.** Her partide sıcak suyla yıkayın.
-- **Durgun suyu önleyin.** Süzmek ve eğik bırakmak şarttır.
-- **Soğuk zincir.** Hasat sonrası filizi hemen buzdolabına koyun ve birkaç gün içinde tüketin.
-- **Kokan ya da sümüklü filizi atın.** Ekşi koku ya da yapışkan doku bozulmanın işaretidir.
-- **Hassas gruplar pişirerek yesin.** Virginia Tech, çocukların, yaşlıların, bağışıklığı zayıf kişilerin ve hamilelerin hiçbir filizi çiğ yememesini öneriyor.
+Hasat ettiğiniz filizi son bir kez soğuk suyla durulayın, süzgeçte iyice süzün ve kâğıt havluyla hafifçe kurulayın. Islak bırakılan filiz buzdolabında çabuk bozulur. Kapaklı bir kapta, altına kuru kâğıt havlu koyarak saklayın ve birkaç gün içinde tüketin. Küçük partilerle çalışmak bu yüzden daha güvenlidir: Bir kavanozdan çıkan miktar iki üç kişilik bir çorba ya da salata için yeter, günlerce bekletilecek bir hasat değildir.
 
-Çorbaya, wok yemeğine ve omlete eklenen filiz, çiğ yemekten çok daha güvenlidir. Mercimek filizi hafif haşlandığında da tatlı ve gevrek kalır; mung filizi sıcak yemeğe son dakikada atılabilir.
+| Durum | Ne yapılmalı? |
+|---|---|
+| Hasattan hemen sonra | Durulayıp süzün, kurulayın, buzdolabına alın |
+| Buzdolabında birkaç gün | Kokuyu ve dokuyu kontrol ederek tüketin |
+| Ekşi koku veya yapışkan doku | Tüketmeyin, atın |
+| Evde hassas kişi var | Filizi yalnızca pişmiş yemekte kullanın |
 
-[ürün:hg-fide-topragi]
+## Filiz mi, mikro yeşillik mi?
 
-## Hasattan sonra: saklama ve kullanım
+Filiz, kavanozda suyla yetişen ve kökü, tohumu ile birlikte yenen bir üründür. Mikro yeşillik ise küçük bir tepsi ya da kapta toprak veya başka bir ortamda yetişir ve yalnızca yaprak kısmı kesilir. Kök ve tohum yenmediği için mikro yeşillikte tohumdan gelen bakteri riski daha düşüktür, ama yine de temiz ortam ve doğru kullanım gerekir. Tere gibi hızlı çimlenen bitkiler mikro yeşillik için uygundur; ayrıntıları [helen tere yetiştirme](/helen-tere-yetistirme-saksida-bahcede) yazısında anlattık. Tohumdan fide başlatma ve ortam seçimi için [fide viyolü ile tohum çimlendirme](/fide-viyolu-ile-tohum-cimlendirme) yazısı yol gösterir.
 
-Hasat ettiğiniz filizi son bir kez soğuk suda durulayın, süzgeçte iyice süzün ve kâğıt havluyla hafifçe kurulayın. Islak bırakılan filiz buzdolabında çabuk bozulur. Kapaklı bir kapta, altına kuru kâğıt havlu koyarak saklayın ve birkaç gün içinde tüketin. Kavanozda filiz yetiştirme işinin güzel yanı, küçük porsiyonlarla çalışabilmenizdir: Bir kavanozdan çıkan miktar iki üç kişilik bir çorba ya da salata için yeter, haftalarca depolanacak bir hasat değildir.
+[ürün:altinvadi-tere-tohumu-10-gr,hg-fide-topragi]
 
-Mutfakta mercimek filizi çorbaya, pilava ve köfteye eklenebilir; mung filizi sote ve çorba için uygundur; yonca filizi ise genellikle salata ve sandviçte çiğ tüketildiği için riskli kullanım olarak anılır. Pişirmek bu riski azaltır. Hassas kişiler için ısıl işlem uygulanmış filizi tercih etmek en güvenli yoldur.
-
-## Filizden mikro yeşilliğe geçiş
-
-Filiz, kavanozda su ve ışıksızlıkla yetişen bir üründür; mikro yeşillik ise küçük bir tepsi ya da kapta toprak veya ortamda yetişir ve yalnızca yaprak kısmı kesilir. Mikro yeşillikte kök yenmez, bu yüzden tohumdan gelen bakteri riski daha düşüktür, ama yine de temiz ortam ve doğru kullanım gerekir. Tere gibi hızlı çimlenen bitkiler mikro yeşillik için uygundur; ayrıntıları [helen tere yetiştirme](/helen-tere-yetistirme-saksida-bahcede) yazısında anlattık. Tohumdan fide başlatma ve ortam seçimi için [fide viyolü ile tohum çimlendirme](/fide-viyolu-ile-tohum-cimlendirme) yazısı yol gösterir.
-
-## Sık yapılan hatalar
-
-Kavanozu aşırı doldurmak ilk hatadır; tohum ıslandığında birkaç kat büyür. Kavanozun yarıdan fazlasını doldurmayın. İkinci hata, durulamayı atlamaktır. Günde iki kez durulama hem nemi korur hem biriken bakteriyi uzaklaştırır. Üçüncü hata, filizi çok uzun beklemektir: Fazla uzayan filiz kokar ve acılaşır. Dördüncü hata, kavanozu ısıtıcının ya da güneşin yakınında bırakmaktır.
-
-Filizlenmeyen tohum için çimlenme sorunlarını [tohum neden çimlenmez](/tohum-neden-cimlenmez) yazısındaki kontrol listesiyle gözden geçirebilirsiniz. Tohumun eski olması, çok sıcak ya da çok soğuk ortam ve yanlış ıslatma süresi en yaygın nedenlerdir.
+Filizlenmeyen ya da düzensiz çimlenen tohum için [tohum neden çimlenmez](/tohum-neden-cimlenmez) yazısındaki kontrol listesine bakabilirsiniz. Eski tohum, çok sıcak ya da çok soğuk ortam ve yanlış ıslatma süresi en yaygın nedenlerdir.
 @sss
-S: Kavanozda filiz kaç günde yetişir?
-C: Mercimek ve mung fasulyesi oda sıcaklığında genellikle 3–5 günde, yonca 5–7 günde yenebilir boya gelir. Serin odada süre uzar, sıcakta filiz çabuk bozulur. Her gün durulamayı unutmayın.
-
 S: Evde yetiştirilen filiz çiğ yenir mi?
-C: Riskli bir yiyecektir. Maine Üniversitesi evde yetiştirmenin güvenliği artırmadığını söylüyor; asıl kaynak tohumdur. Çiğ tüketmek isteyenlerin temiz, gıda amaçlı tohum kullanması gerekir. Çocuklar, yaşlılar, hamileler ve bağışıklığı zayıf kişiler çiğ yememelidir.
+C: Riskli bir yiyecektir. Maine Üniversitesi evde yetiştirmenin güvenliği artırmadığını söylüyor; asıl kaynak tohumdur. Çiğ tüketmek isteyenler gıda amaçlı tohum ve temiz kap kullanmalıdır. Çocuklar, yaşlılar, hamileler ve bağışıklığı zayıf kişiler filizi çiğ yememelidir.
+
+S: Filizi yıkamak bakteriyi giderir mi?
+C: Gidermez. Bakteri tohumun çatlaklarına ve kabuğun altına yerleşebilir; yıkama yalnızca yüzeydeki kiri alır. Riski belirgin biçimde azaltan yol filizi iyice pişirmektir.
 
 S: Filiz için bahçe tohumu kullanılır mı?
 C: Kullanılmaz. Ekim amaçlı satılan tohumlar işlem görmüş olabilir ve yemek için üretilmemiştir. Yalnızca filiz için satılan, gıda amaçlı tohumları seçin.
@@ -103,7 +100,7 @@ seo_baslik: Bitki Yetiştirme Çadırı (Grow Tent) Nedir?
 seo_aciklama: Bitki yetiştirme çadırı nedir, ne işe yarar? Işık, havalandırma, nem ve sıcaklık kontrolüyle fide ve sebze yetiştirme, ölçü seçimi ve elektrik güvenliği.
 ozet: Bitki yetiştirme çadırı, içine ışık ve havalandırma kurulmuş, yansıtıcı iç yüzeyli kapalı bir yetiştirme alanıdır. Ne işe yaradığını, ışık süresini ve yoğunluğunu, havalandırma ve nem ayarını, hangi bitkilere uyduğunu ve elektrik güvenliğini anlattık.
 etiketler: grow tent, bitki yetiştirme çadırı, LED ışık, fide yetiştirme, kapalı alan bahçe, PPFD
-gorsel: bekliyor
+gorsel: p28-bitki-yetistirme
 gorsel_alt: Yansıtıcı iç yüzeyli kapalı çadırın içinde LED ışık altında sıra sıra fide tepsileri
 urunler: hg-premium-fide-topragi, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, tarim-perliti
 kisaca: Bitki yetiştirme çadırı, ışık, havalandırma ve nem kontrolü yapılan kapalı, yansıtıcı iç yüzeyli bir alandır. Fide, aromatik bitki ve yeşillik için pencere ışığı yetmediğinde kullanılır. Fideler için günde yaklaşık 12–16 saat LED ışık, ışığa uygun mesafe ve temiz hava akışı gerekir; elektrik bağlantıları nemden korunmalıdır.
@@ -190,7 +187,7 @@ seo_baslik: EC Metre Kullanımı: Kalibrasyon ve Doğru Ölçüm
 seo_aciklama: EC metre kullanımı adım adım: kalibrasyon sıvısı, sıcaklık etkisi, birimler (mS/cm, µS/cm, ppm), ölçüm sırası ve besin çözeltisi ile sulama suyunda okuma.
 ozet: EC metre, sudaki tuz yoğunluğunu ölçen küçük bir cihazdır; ama kalibre edilmeden ve sıcaklığa dikkat edilmeden alınan ölçüm yanıltır. Kalibrasyon sıvısını, birim dönüşümünü, sıcaklık düzeltmesini, ölçüm adımlarını ve cihazın bakımını anlattık.
 etiketler: EC metre, kalibrasyon, TDS, besin çözeltisi, sulama suyu, tuzluluk ölçümü
-gorsel: bekliyor
+gorsel: p28-ec-metre
 gorsel_alt: Dijital EC metrenin probu bir bardak su içinde ve yanında kalibrasyon çözeltisi şişesi
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti, hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt
 kisaca: EC metre kullanımı üç adımdır: Probu bilinen değerli kalibrasyon sıvısıyla (genellikle 1,41 mS/cm) ayarlamak, ölçümden önce probu saf suyla durulamak ve çözelti sıcaklığını dikkate almak. Birimlere dikkat edin: 1 mS/cm 1000 µS/cm'dir. Ölçüm sonucu hedef aralıkla karşılaştırılır.
@@ -282,7 +279,7 @@ seo_baslik: Çin Turpu (Daikon) Yetiştirme: Ekim, Bakım, Hasat
 seo_aciklama: Çin turpu yetiştirme rehberi: daikon ne zaman ekilir, hangi toprakta yetişir, sıra aralığı, sulama, tohuma kaçma ve 60–100 günlük hasat takvimi.
 ozet: Çin turpu (daikon), uzun beyaz kökü ve hafif tadıyla küçük turptan ayrılan, ilkbahar ve sonbaharda yetişen serin iklim sebzesidir. Ekim zamanını, derin gevşek toprağı, mesafeyi, sulamayı, tohuma kaçma riskini ve hasat zamanını anlattık.
 etiketler: çin turpu, daikon, kök sebze, turp yetiştirme, sonbahar ekimi, tohuma kaçma
-gorsel: bekliyor
+gorsel: p28-cin-turpu
 gorsel_alt: Toprak yüzeyinde uzun beyaz kökleri görünen daikon turpları ve geniş yeşil yaprakları
 urunler: altinvadi-cin-turpu-tohumu-5-gr, hg-bol-verimli-sebze-topragi, raco-iki-disli-bahce-el-capasi
 kisaca: Çin turpu yetiştirme ilkbahar ve sonbaharda yapılır; tohum 1,5–2 cm derine ekilir ve kökün uzaması için toprak derince gevşetilir. Çoğu çeşit 60–70 günde hasada gelir; iri kışlık çeşitler daha uzun sürer. Sıcak ve uzun günde tohuma kaçar, bu yüzden yaz ortasında ekilmez.
@@ -374,7 +371,7 @@ seo_baslik: Sütunvari Elma: Balkon ve Dar Bahçe İçin Rehber
 seo_aciklama: Sütunvari elma nedir, balkonda ve dar bahçede nasıl yetişir? Saksı boyutu, tozlaşma için iki çeşit, budama, sulama ve kış bakımı hakkında ölçülü rehber.
 ozet: Sütunvari elma, dallanmadan tek gövdede yukarı uzayan dar bir elma ağacıdır; balkon, teras ve küçük bahçe için uygundur. Saksı boyutunu, tozlaşma için gereken ikinci çeşidi, sulama ve gübreyi, hafif budamayı ve kışlatmayı anlattık.
 etiketler: sütunvari elma, balkon meyve ağacı, kolon elma, saksıda elma, bodur ağaç, dar bahçe
-gorsel: bekliyor
+gorsel: p28-sutunvari-elma
 gorsel_alt: Balkonda büyük saksıda dik ve dar gövdeli, dallar yerine meyve kümeleriyle dolu sütunvari elma ağacı
 urunler: hg-fidan-topragi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Sütunvari elma, yan dalı az, dik büyüyen ve 2,5–4 metreye kadar uzayabilen dar bir elma ağacıdır. Balkonda büyük ve derin bir saksıda yetişir. Çoğu çeşit kendi çiçek tozuyla verimli değildir; bu yüzden birbirine uyumlu iki çeşit dikmek ya da komşuda uyumlu bir elma ağacı bulmak gerekir.
@@ -454,7 +451,7 @@ seo_baslik: İlkbaharda Meyve Ağaçlarına Hangi Gübre Verilir?
 seo_aciklama: İlkbaharda meyve ağaçlarına hangi gübre verilir? Azot, fosfor, potasyum ve mikro elementlerin görevi, organik ve mineral seçenekler, analizle gübre seçimi.
 ozet: İlkbaharda meyve ağaçlarına hangi gübre verileceği toprak ve yaprak analizine, ağacın türüne ve yaşına bağlıdır. Azot, fosfor, potasyum ve mikro elementlerin ağaç üzerindeki görevini, organik ve mineral gübre seçeneklerini, zamanı ve analizin önemini anlattık.
 etiketler: meyve ağacı gübresi, ilkbahar gübrelemesi, azot, fosfor, potasyum, organik gübre, yaprak analizi
-gorsel: bekliyor
+gorsel: p28-ilkbaharda-meyve
 gorsel_alt: Çiçek açmış meyve ağacının altında taç hizasında toprağa serpilmiş organik gübre
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: İlkbaharda meyve ağaçlarına hangi gübre verileceği analize bağlıdır: azot sürgün ve yaprak, fosfor kök ve çiçek, potasyum meyve kalitesi, bor ve çinko meyve tutumu içindir. Ev bahçesinde olgun organik gübre güvenli temeldir. Fazla azot yaprağı artırıp meyveyi azaltır.

@@ -11,10 +11,10 @@ ozet: Bitkinizin yapraklarına dokunduğunuzda havalanan küçük beyaz bir bulu
 etiketler: beyaz sinek, sera zararlıları, salon bitkisi zararlıları, sarı yapışkan tuzak, doğal zararlı kontrolü
 gorsel: p5-beyaz-sinek
 gorsel_alt: Yaprak üzerinde toplanmış beyaz sinekler
-urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-1-lt-basincli-sprey-puskurtucu-k-5
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, uzman-1-lt-basincli-sprey-puskurtucu-k-5
 kisaca: Beyaz sinek, 1–2 mm boyunda, beyaz mumsu kanatlı, yaprak altlarında yaşayıp özsu emen küçük bir zararlıdır. Yaprağa dokununca havalanan beyaz sinekler, sararan yapraklar, yapışkan salgı ve üzerinde siyah küf tipik belirtilerdir. Sarı yapışkan tuzaklar, yaprakların yıkanması ve doğal ürünlerin birkaç hafta tekrarlanması en etkili yollardır.
 @govde
-Beyaz sinek, seralarda, balkonlarda ve evlerde yetiştirilen bitkilerin en inatçı zararlılarından biridir. Domates, biber ya da Çin gülünüzün yapraklarına dokunduğunuzda küçük beyaz bir bulut havalanıyor ve birkaç saniye sonra yeniden yaprakların altına konuyorsa, bu zararlıyla karşı karşıyasınız demektir. Tek tek bakıldığında çok küçük ve zararsız görünen bu sinekler, kısa sürede yüzlercesine ulaşarak bitkiyi zayıflatır, yaprakları sarartır ve yapışkan bir salgıyla kaplar. Sıcak ortamları sevdikleri için yazın bahçede, kışın ise seralarda ve sıcak evlerde salon bitkilerinde çoğalırlar; sonbaharda balkondan içeri alınan saksılarla birlikte eve taşınmaları çok yaygındır. Bu yazıda beyaz sineği nasıl tanıyacağınızı, yaşam döngüsünü ve onunla nasıl başa çıkacağınızı anlatıyoruz.
+Beyaz sinek, seralarda, balkonlarda ve evlerde yetiştirilen bitkilerin en inatçı zararlılarından biridir. Domates, biber ya da Çin gülünüzün yapraklarına dokunduğunuzda küçük beyaz bir bulut havalanıyor ve birkaç saniye sonra yeniden yaprakların altına konuyorsa, bu zararlıyla karşı karşıyasınız demektir. Tek tek bakıldığında çok küçük ve zararsız görünen bu sinekler, kısa sürede yüzlercesine ulaşarak bitkiyi zayıflatır, yaprakları sarartır ve yapışkan bir salgıyla kaplar. Sıcak ortamları sevdikleri için yazın bahçede, kışın ise seralarda ve sıcak evlerde salon bitkilerinde çoğalırlar; sonbaharda balkondan içeri alınan saksılarla birlikte eve taşınmaları çok yaygındır.
 
 ## Beyaz sinek nedir?
 
@@ -49,7 +49,7 @@ Bu zararlı çok sayıda bitkide beslenir. Sebzelerden domates, biber, patlıcan
 
 [ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:uzman-1-lt-basincli-sprey-puskurtucu-k-5]
 
 Yaprak altlarına ulaşmak için ince zerreli bir basınçlı püskürtücü işi çok kolaylaştırır; doğru kullanımı için [basınçlı püskürtücü](/basincli-puskurtucu) yazımıza bakabilirsiniz.
 
@@ -57,7 +57,7 @@ Yaprak altlarına ulaşmak için ince zerreli bir basınçlı püskürtücü iş
 
 ## Serada beyaz sinek
 
-Seralarda bu zararlı, kontrolsüz kaldığında çok hızlı çoğalır. Sera girişlerine ve havalandırma açıklıklarına ince tül germek, yeni fideleri seraya almadan önce dikkatle kontrol etmek, sera içindeki ve çevresindeki yabani otları temizlemek ve sarı yapışkan tuzaklarla düzenli izleme yapmak temel önlemlerdir. Ticari seralarda parazitoit eşekarıları ve yırtıcı böcekler gibi faydalı canlılar yaygın olarak kullanılır. Geniş çaplı sorunlarda müşteri hizmetlerimize danışın. Kış serasında yetiştirilebilecek sebzeler ve bakım için [kışın serada ne yetiştirilir](/kisin-serada-ne-yetistirilir) yazımıza göz atabilirsiniz.
+Seralarda bu zararlı, kontrolsüz kaldığında çok hızlı çoğalır. Sera girişlerine ve havalandırma açıklıklarına ince tül germek, yeni fideleri seraya almadan önce dikkatle kontrol etmek, sera içindeki ve çevresindeki yabani otları temizlemek ve sarı yapışkan tuzaklarla düzenli izleme yapmak temel önlemlerdir. Ticari seralarda parazitoit eşekarıları ve yırtıcı böcekler gibi faydalı canlılar yaygın olarak kullanılır. Geniş çaplı sorunlarda ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın. Kış serasında yetiştirilebilecek sebzeler ve bakım için [kışın serada ne yetiştirilir](/kisin-serada-ne-yetistirilir) yazımıza göz atabilirsiniz.
 
 ## Önleme
 
@@ -98,10 +98,10 @@ ozet: İyi bir çit, bahçeye mahremiyet, rüzgârdan korunma ve kuşlara barın
 etiketler: çit bitkileri, canlı çit, bahçe düzenleme, fidan dikimi, budama
 gorsel: p5-cit
 gorsel_alt: Bahçe sınırında sık ve renkli karışık çit
-urunler: leonardit-organik-toprak-duzenleyici, kati-solucan-gubresi-20-kg, budama-makasi
+urunler: leonardit-organik-toprak-duzenleyici, kati-solucan-gubresi-20-kg, hg-fidan-topragi
 kisaca: Çit bitkileri seçilirken boy, büyüme hızı, her dem yeşil ya da yaprak döken oluşu, iklim ve budama ihtiyacı dikkate alınır. Defne, kurtbağrı, taflan, şimşir, mazı ve leylandi yaygın seçeneklerdir. Çitler sonbahar ve kış aylarında, sık dikmek için tek sırada 40–60 cm arayla dikilir. İlk yıllarda düzenli şekil budaması sık ve dolgun bir çit sağlar.
 @govde
-Çit bitkileri, bir bahçeyi duvar ya da tel örgüden çok daha canlı ve doğal bir şekilde sınırlandırmanın en güzel yoludur. İyi bir canlı çit, komşuların ve sokağın bakışlarından korunmanızı sağlar, sert rüzgârların gücünü kırar, toz ve gürültüyü azaltır, kuşlara ve faydalı böceklere barınak sunar. Üstelik doğru seçilip bakıldığında onlarca yıl yaşar. Ancak her çit bitkisi her bahçeye uygun değildir: bazıları çok hızlı büyüyüp sürekli budama ister, bazıları soğukta zarar görür, bazılarının ise sık ve dolgun bir çit oluşturması yıllar sürer. Fidanların dinlendiği sonbahar ve kış ayları, yeni bir çit kurmak için en uygun dönemdir. Bu yazıda en yaygın çit bitkilerini, bahçenize uygun olanı seçmeyi, dikimi ve bakımı anlatıyoruz.
+Çit bitkileri, bir bahçeyi duvar ya da tel örgüden çok daha canlı ve doğal bir şekilde sınırlandırmanın en güzel yoludur. İyi bir canlı çit, komşuların ve sokağın bakışlarından korunmanızı sağlar, sert rüzgârların gücünü kırar, toz ve gürültüyü azaltır, kuşlara ve faydalı böceklere barınak sunar. Üstelik doğru seçilip bakıldığında onlarca yıl yaşar. Ancak her çit bitkisi her bahçeye uygun değildir: bazıları çok hızlı büyüyüp sürekli budama ister, bazıları soğukta zarar görür, bazılarının ise sık ve dolgun bir çit oluşturması yıllar sürer. Fidanların dinlendiği sonbahar ve kış ayları, yeni bir çit kurmak için en uygun dönemdir.
 
 ## Çit bitkisi seçerken nelere bakılmalı?
 
@@ -189,7 +189,7 @@ ozet: Pembe, mor ve beyaz yaprak rozetleriyle süs lahanası, bahçenin en renks
 etiketler: süs lahanası, kış bitkileri, balkon bitkileri, kış bahçesi, mevsimlik bitkiler
 gorsel: p5-sus-lahanasi
 gorsel_alt: Ortası pembe ve mor renkli süs lahanası
-urunler: hg-cicek-topragi, hasturk-sivi-solucan-gubresi, venus-askili-balkon-saksisi-3-1-litre
+urunler: hg-cicek-topragi, hasturk-sivi-solucan-gubresi, serinova-tombik-askili-balkon-saksi
 kisaca: Süs lahanası, lahana ile aynı türden, renkli yaprak rozetleri için yetiştirilen bir kış bitkisidir. Ortasındaki yapraklar gece sıcaklıkları 10 °C'nin altına indiğinde pembe, mor ya da beyaza döner. Sonbaharda güneşli bir yere dikilir, toprağı nemli tutulur ve az gübrelenir. –10 °C'ye kadar dayanır; ilkbaharda çiçeğe kalkınca sökülür.
 @govde
 Süs lahanası, kış aylarında bahçelerin, balkonların ve kapı önlerinin en renkli bitkilerinden biridir. İlk bakışta kocaman bir çiçeğe benzeyen bu bitkinin aslında çiçek değil, ortası pembeye, mora ya da krem rengine dönen yaprak rozetlerinden oluştuğunu öğrenmek çoğu kişiyi şaşırtır. Diğer bitkilerin solduğu, bahçenin griye büründüğü günlerde renklerini daha da canlandırması, onu kış bahçesinin vazgeçilmezi yapar. Üstelik soğuğa dayanıklı ve bakımı kolaydır. Kasım ayı, süs lahanalarının en güzel renklerine kavuştuğu ve dikim için hâlâ uygun olan bir dönemdir. Bu yazıda süs lahanasının nasıl renklendiğini, dikimini, bakımını ve kış boyunca nasıl güzel tutulacağını anlatıyoruz.
@@ -222,7 +222,7 @@ Organik maddece zengin, nemi tutan ama süzek bir toprak kullanın. Saksının a
 
 Balkon korkuluklarına asılan saksılar, bu bitkileri göz hizasına taşıyarak kışın balkona neşeli bir görünüm kazandırır.
 
-[ürün:venus-askili-balkon-saksisi-3-1-litre]
+[ürün:serinova-tombik-askili-balkon-saksi]
 
 Kışın askılı saksılarda kullanılabilecek diğer bitkiler için [askılı saksıda kış çiçekleri](/askili-saksida-kis-cicekleri) yazımıza, kışın çiçek açan bitkiler için ise [kışın çiçek açan bitkiler](/kisin-cicek-acan-bitkiler) yazımıza göz atabilirsiniz.
 
@@ -279,10 +279,10 @@ ozet: Mutfakta sık kullandığımız zencefil, marketten alınan taze bir kök 
 etiketler: zencefil, zencefil yetiştirme, saksıda sebze, evde bitki yetiştirme, tropik bitkiler
 gorsel: p5-zencefil
 gorsel_alt: Taze zencefil kökleri
-urunler: genel-saksi-topragi-ozel-karisim, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre, hasturk-sivi-solucan-gubresi
+urunler: genel-saksi-topragi-ozel-karisim, serinova-kuple-saksi, hasturk-sivi-solucan-gubresi
 kisaca: Zencefil, gözleri belirgin, dolgun ve taze bir kök parçasından yetiştirilir. Kök parçaları sığ ve geniş bir saksıya, gözler yukarı bakacak şekilde 3–5 cm derinliğe dikilir. 20–28 °C sıcaklık, parlak dolaylı ışık ve nemli ama su tutmayan bir toprak ister. Hasat dikimden 8–10 ay sonra, yapraklar sarardığında yapılır.
 @govde
-Zencefil, mutfaklarımızın en sevilen baharatlarından biridir; çaylara, çorbalara, yemeklere ve tatlılara keskin ve ferah bir tat katar. Pek çok kişi, marketten aldığı bir parça zencefilin evde, bir saksıda kolayca yetişebileceğini bilmez. Tropik kökenli bu bitki, sıcak ve nemli bir ortamda büyür; ama doğru zamanda başlatıldığında ve kışın içeride tutulduğunda balkonda ve pencere önünde de başarıyla yetiştirilebilir. Üstelik uzun, mızrak şeklindeki yeşil yapraklarıyla güzel bir salon bitkisi görünümü de kazanır. Kış ayları, kökleri filizlendirmeye başlamak ve ilkbaharda saksıya dikmeye hazırlanmak için uygun bir zamandır. Bu yazıda kök seçiminden hasada kadar zencefil yetiştirmenin bütün aşamalarını anlatıyoruz.
+Zencefil, mutfaklarımızın en sevilen baharatlarından biridir; çaylara, çorbalara, yemeklere ve tatlılara keskin ve ferah bir tat katar. Pek çok kişi, marketten aldığı bir parça zencefilin evde, bir saksıda kolayca yetişebileceğini bilmez. Tropik kökenli bu bitki, sıcak ve nemli bir ortamda büyür; ama doğru zamanda başlatıldığında ve kışın içeride tutulduğunda balkonda ve pencere önünde de başarıyla yetiştirilebilir. Üstelik uzun, mızrak şeklindeki yeşil yapraklarıyla güzel bir salon bitkisi görünümü de kazanır. Kış ayları, kökleri filizlendirmeye başlamak ve ilkbaharda saksıya dikmeye hazırlanmak için uygun bir zamandır.
 
 ## Zencefili tanıyalım
 
@@ -302,7 +302,7 @@ Kökü 3–5 cm uzunluğunda, her birinde en az bir iki göz bulunan parçalara 
 
 Zencefilin rizomları derine değil yana doğru büyür. Bu yüzden derin bir saksıdan çok geniş ve orta derinlikte bir saksı tercih edin. 30–40 cm çapında, 25–30 cm derinliğinde bir saksıya üç dört parça dikilebilir. Saksının altında mutlaka drenaj deliği olmalıdır.
 
-[ürün:cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre]
+[ürün:serinova-kuple-saksi]
 
 Zencefil, organik maddece zengin, hafif, süzek ve nemi tutan bir toprak ister. Kaliteli bir saksı toprağına biraz kompost ya da solucan gübresi eklemek idealdir. Ağır ve su tutan topraklarda rizomlar kolayca çürür.
 
@@ -469,7 +469,7 @@ gorsel_alt: Topraksız sistemde sıralar hâlinde yetişen marullar
 urunler: hg-kil-bilyesi, cocopeat-ve-tarim-perliti-avantaj-paketi, cocopeat-hindistan-cevizi-torfu-5-kg
 kisaca: Hidroponik ortam, topraksız yetiştiricilikte kökleri tutan ve su ile havayı dengeleyen besinsiz malzemedir. Kil bilyesi havadar ve tekrar kullanılabilir, kokopit suyu iyi tutar, perlit hafif ve havadardır; kokopit ile perlit karışımı en yaygın seçeneklerdendir. Besinler sudaki besin çözeltisiyle verilir. Seçim, sistemin tipine ve bitkiye göre yapılır.
 @govde
-Hidroponik ortam, topraksız yetiştiriciliğin temel taşlarından biridir. Son yıllarda evlerde, balkonlarda ve küçük seralarda toprağa ihtiyaç duymadan sebze, yeşillik ve çiçek yetiştirmek giderek yaygınlaşıyor. Topraksız sistemlerde bitkiye gereken besinler suya karıştırılan bir besin çözeltisiyle verilir; ama köklerin tutunacağı, su ve havayı dengeli bir şekilde taşıyacak bir malzemeye yine de ihtiyaç vardır. Bu malzemeye yetiştirme ortamı denir. Doğru ortamı seçmek, köklerin hem susuz hem de havasız kalmamasını sağlar ve sistemin başarısını büyük ölçüde belirler. Kış aylarında iç mekânda yeşillik yetiştirmek isteyenler için de bu konu giderek önem kazanıyor. Bu yazıda en yaygın hidroponik ortamları, özelliklerini ve evde hangisini seçeceğinizi anlatıyoruz.
+Hidroponik ortam, topraksız yetiştiriciliğin temel taşlarından biridir. Son yıllarda evlerde, balkonlarda ve küçük seralarda toprağa ihtiyaç duymadan sebze, yeşillik ve çiçek yetiştirmek giderek yaygınlaşıyor. Topraksız sistemlerde bitkiye gereken besinler suya karıştırılan bir besin çözeltisiyle verilir; ama köklerin tutunacağı, su ve havayı dengeli bir şekilde taşıyacak bir malzemeye yine de ihtiyaç vardır. Bu malzemeye yetiştirme ortamı denir. Doğru ortamı seçmek, köklerin hem susuz hem de havasız kalmamasını sağlar ve sistemin başarısını büyük ölçüde belirler. Kış aylarında iç mekânda yeşillik yetiştirmek isteyenler için de bu konu giderek önem kazanıyor.
 
 ## Hidroponik ortam ne işe yarar?
 
@@ -567,9 +567,9 @@ etiketler: kış ilaçlaması, meyve ağacı bakımı, ilaçlama pompası, bahç
 gorsel: p5-kis-ilaclama
 gorsel_alt: Kışın yapraksız meyve ağaçlarının bulunduğu bahçe
 urunler: uzman-16-lt-manuel-ilaclama-pompasi-k-103, uzman-16-lt-sarjli-ilaclama-pompasi-usr-403, delta-5-lt-basincli-ilaclama-pompasi-k-81
-kisaca: Kış ilaçlaması, meyve ağaçlarında kabuk çatlaklarında, tomurcuk pullarında ve dallarda kışlayan zararlı ve hastalıkları hedefleyen koruyucu bir uygulamadır. Genellikle yaprak dökümünden sonra ve tomurcuklar kabarmadan önce, kuru, rüzgârsız ve donsuz günlerde yapılır. Ürün seçimi ve miktarı için etiket talimatına ve müşteri hizmetlerimizin önerilerine uyulur.
+kisaca: Kış ilaçlaması, meyve ağaçlarında kabuk çatlaklarında, tomurcuk pullarında ve dallarda kışlayan zararlı ve hastalıkları hedefleyen koruyucu bir uygulamadır. Yaprak dökümünden sonra, tomurcuklar kabarmadan önce kuru, rüzgârsız ve donsuz günlerde yapılır. Ürün seçimi için ziraat mühendisine ya da tarım müdürlüğüne danışılır.
 @govde
-Kış ilaçlaması, meyve bahçelerinde ilkbaharda karşılaşılacak sorunların önemli bir kısmını daha başlamadan önlemeye yönelik bir bakım işidir. Ağaçlar yapraklarını döküp dinlenmeye çekildiğinde bahçede her şeyin durduğunu düşünürüz; oysa pek çok zararlı ve hastalık etkeni kışı ağacın üzerinde, kabuk çatlaklarında, tomurcuk pullarının arasında ve dallardaki küçük yaralarda geçirir. İlkbaharda havalar ısındığında bunlar yeniden harekete geçer ve yeni açan yapraklara, çiçeklere ve sürgünlere saldırır. Kışın, yapraklar yokken ve zararlılar hareketsizken yapılan uygulamalar, bu kaynakları hedeflemenin en kolay yoludur. Bu yazıda kış ilaçlamasının amacını, doğru zamanlamayı, uygulamaya nasıl hazırlanacağınızı ve güvenli kullanımın kurallarını anlatıyoruz. Ürün seçimi ve miktarları için her zaman ürün etiketine ve müşteri hizmetlerimizin önerilerine uymanız gerektiğini baştan hatırlatalım.
+Kış ilaçlaması, meyve bahçelerinde ilkbaharda karşılaşılacak sorunların önemli bir kısmını daha başlamadan önlemeye yönelik bir bakım işidir. Ağaçlar yapraklarını döküp dinlenmeye çekildiğinde bahçede her şeyin durduğunu düşünürüz; oysa pek çok zararlı ve hastalık etkeni kışı ağacın üzerinde, kabuk çatlaklarında, tomurcuk pullarının arasında ve dallardaki küçük yaralarda geçirir. İlkbaharda havalar ısındığında bunlar yeniden harekete geçer ve yeni açan yapraklara, çiçeklere ve sürgünlere saldırır. Kışın, yapraklar yokken ve zararlılar hareketsizken yapılan uygulamalar, bu kaynakları hedeflemenin en kolay yoludur. Hangi ürünün kullanılacağına ziraat mühendisiyle ya da il/ilçe tarım müdürlüğüyle birlikte karar verin; uygulamada her zaman ürün etiketine uyun.
 
 ## Kış ilaçlaması neden yapılır?
 
@@ -637,7 +637,7 @@ Bitki koruma ürünleriyle çalışırken mutlaka eldiven, uzun kollu giysi, gö
 
 ## Organik bahçelerde kış bakımı
 
-Kimyasal uygulamalardan kaçınmak isteyen bahçe sahipleri için de kış dönemi önemli fırsatlar sunar. Kabuklu bit gibi zararlıların yoğun olduğu dalları budayarak uzaklaştırmak, gövdedeki gevşek kabukları fırçalamak, mumya meyveleri ve hastalıklı yaprakları titizlikle toplamak, kışlayan zararlı ve hastalık kaynaklarını önemli ölçüde azaltır. Bahçeye kuş evleri ve böcek otelleri yerleştirmek, ilkbaharda zararlılarla beslenen doğal düşmanların sayısını artırır. Organik tarımda kullanımına izin verilen ürünleri tercih edecekseniz de etiket talimatlarına ve müşteri hizmetlerimizin önerilerine uymak aynı derecede önemlidir.
+Kimyasal uygulamalardan kaçınmak isteyen bahçe sahipleri için de kış dönemi önemli fırsatlar sunar. Kabuklu bit gibi zararlıların yoğun olduğu dalları budayarak uzaklaştırmak, gövdedeki gevşek kabukları fırçalamak, mumya meyveleri ve hastalıklı yaprakları titizlikle toplamak, kışlayan zararlı ve hastalık kaynaklarını önemli ölçüde azaltır. Bahçeye kuş evleri ve böcek otelleri yerleştirmek, ilkbaharda zararlılarla beslenen doğal düşmanların sayısını artırır. Organik tarımda kullanımına izin verilen ürünleri tercih edecekseniz de ziraat mühendisine danışmak ve etiket talimatına uymak aynı derecede önemlidir.
 
 ## Kış ilaçlaması tek başına yetmez
 
@@ -655,7 +655,7 @@ S: Kış ilaçlaması hangi havada yapılmalı?
 C: Donun üzerinde, tercihen 5 °C'nin üzerindeki sıcaklıklarda, rüzgârsız, dalların kuru olduğu ve birkaç saat yağmur beklenmeyen günlerde yapılmalıdır.
 
 S: Kış ilaçlamasında hangi ürün kullanılır?
-C: Ürün seçimi ağaç türüne, bölgeye ve bahçedeki sorunlara göre değişir. Ürün ve miktar için ürün etiketine ve müşteri hizmetlerimizin önerilerine uyulmalıdır.
+C: Ürün seçimi ağaç türüne, bölgeye ve bahçedeki sorunlara göre değişir. Ürün seçimi için ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışılmalı, uygulamada etiket talimatına uyulmalıdır.
 
 ### YAZI
 slug: kaktus-gubreleme
@@ -670,10 +670,10 @@ ozet: Kaktüsler az besinle yetinen bitkilerdir; ama doğru zamanda verilen hafi
 etiketler: kaktüs gübreleme, kaktüs bakımı, sukulent gübresi, kaktüs çiçek açtırma, bitki besini
 gorsel: p5-kaktus-gubre
 gorsel_alt: Saksılarda farklı türlerde renkli kaktüsler
-urunler: florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, tarm-cactus-core-kaktus-ve-sukulent-besini-sprey-500-ml, kaktus-ve-sukulent-topragi
+urunler: florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, kaktus-ve-sukulent-topragi
 kisaca: Kaktüs gübreleme yalnızca büyüme döneminde, ilkbahar ve yaz aylarında yapılır; sonbahar ve kışın gübre verilmez. Azotu düşük, fosfor ve potasyumu dengeli, kaktüs ve sukulentler için hazırlanmış sıvı besinler etiketteki önerinin yarısı kadar seyreltilerek ayda bir ya da iki kez verilir. Fazla gübre yumuşak, şişkin ve çürümeye yatkın büyümeye yol açar.
 @govde
-Kaktüs gübreleme, kaktüs sahiplerinin en çok kafasının karıştığı konulardan biridir. Bir yandan kaktüslerin çölde, neredeyse hiç besin olmayan kumlu topraklarda yaşadığı söylenir; öte yandan saksıda yıllarca aynı toprakta kalan bir kaktüsün zamanla soluklaştığı, büyümeyi bıraktığı ve çiçek açmadığı görülür. Gerçek ise ikisinin ortasındadır: kaktüsler az besinle yetinir ama hiç besinsiz de yaşayamaz. Doğru zamanda, doğru gübreyle ve ölçülü miktarda yapılan besleme, sağlıklı, dolgun ve renkli bir bitki ile bol çiçek demektir. Yanlış zamanda verilen fazla gübre ise kaktüsü yumuşatır ve çürümeye açık hâle getirir. Kış ayları, bu konuda en önemli kuralın, yani gübre vermemenin geçerli olduğu dönemdir. Bu yazıda kaktüs gübrelemenin takvimini, doğru gübreyi ve sık yapılan hataları anlatıyoruz.
+Kaktüs gübreleme, kaktüs sahiplerinin en çok kafasının karıştığı konulardan biridir. Bir yandan kaktüslerin çölde, neredeyse hiç besin olmayan kumlu topraklarda yaşadığı söylenir; öte yandan saksıda yıllarca aynı toprakta kalan bir kaktüsün zamanla soluklaştığı, büyümeyi bıraktığı ve çiçek açmadığı görülür. Gerçek ise ikisinin ortasındadır: kaktüsler az besinle yetinir ama hiç besinsiz de yaşayamaz. Doğru zamanda, doğru gübreyle ve ölçülü miktarda yapılan besleme, sağlıklı, dolgun ve renkli bir bitki ile bol çiçek demektir. Yanlış zamanda verilen fazla gübre ise kaktüsü yumuşatır ve çürümeye açık hâle getirir. Kış ayları, bu konuda en önemli kuralın, yani gübre vermemenin geçerli olduğu dönemdir.
 
 ## Kaktüslerin besin ihtiyacı
 
@@ -703,8 +703,6 @@ Kaktüs ve sukulentler için özel olarak hazırlanmış sıvı besinler en prat
 [ürün:florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini]
 
 Pratik bir besleme isteyenler için kaktüs ve sukulentler için hazırlanmış sprey besinler de kullanılabilir.
-
-[ürün:tarm-cactus-core-kaktus-ve-sukulent-besini-sprey-500-ml]
 
 Genel salon bitkisi gübrelerini kullanmak zorundaysanız, azot oranı düşük olanları tercih edin ve etiketteki önerinin dörtte biri kadar seyrelterek verin.
 
@@ -763,10 +761,10 @@ ozet: Kışın ortasında, bazen karın içinden açan beyaz, pembe ve mor çiç
 etiketler: noel gülü, helleborus, kış çiçekleri, gölge bitkileri, çok yıllık çiçekler
 gorsel: p5-noel-gulu
 gorsel_alt: Beyaz çiçekli Noel gülü
-urunler: hg-cicek-topragi, hasturk-kati-solucan-gubresi, cornet-ic-dis-mekan-tabakli-dekoratif-saksi-12-litre
+urunler: hg-cicek-topragi, hasturk-kati-solucan-gubresi
 kisaca: Noel gülü (Helleborus), aralıktan marta kadar çiçek açan, soğuğa çok dayanıklı, çok yıllık ve her dem yeşil bir bitkidir. Yarı gölge, kışın güneş alan bir yer ve nemli, organik maddece zengin, süzek, hafif kireçli bir toprak ister. Sonbaharda dikilir; çiçeklenmeden önce eski ve lekeli yapraklar kesilir. Bütün kısımları zehirlidir.
 @govde
-Noel gülü, bahçenin en sessiz aylarında çiçek açan ender bitkilerden biridir. Aralık ayında, diğer bitkiler toprağın altında uyurken, koyu yeşil ve deri gibi yapraklarının arasından beyaz, krem, pembe, bordo ya da neredeyse siyaha yakın mor çiçeklerini açar; bazen bu çiçekleri karın içinden yükselirken bile görmek mümkündür. Adı gül olsa da güllerle bir akrabalığı yoktur; düğünçiçeğigiller ailesinden, çok yıllık ve son derece dayanıklı bir bitkidir. Doğru yere dikildiğinde onlarca yıl yaşar ve her kış biraz daha büyüyerek daha çok çiçek açar. Kasım ayı, yeni bir Noel gülü dikmek için ideal bir dönemdir. Bu yazıda bu kış çiçeğini tanıtıyor, yer ve toprak seçimini, dikimi ve bakımı anlatıyoruz.
+Noel gülü, bahçenin en sessiz aylarında çiçek açan ender bitkilerden biridir. Aralık ayında, diğer bitkiler toprağın altında uyurken, koyu yeşil ve deri gibi yapraklarının arasından beyaz, krem, pembe, bordo ya da neredeyse siyaha yakın mor çiçeklerini açar; bazen bu çiçekleri karın içinden yükselirken bile görmek mümkündür. Adı gül olsa da güllerle bir akrabalığı yoktur; düğünçiçeğigiller ailesinden, çok yıllık ve son derece dayanıklı bir bitkidir. Doğru yere dikildiğinde onlarca yıl yaşar ve her kış biraz daha büyüyerek daha çok çiçek açar. Kasım ayı, yeni bir Noel gülü dikmek için ideal bir dönemdir.
 
 ## Noel gülünü tanıyalım
 
@@ -853,7 +851,7 @@ ozet: Raflardan, askılardan ve dolap üstlerinden dökülen yeşillik, evlere d
 etiketler: sarkan ev bitkileri, askılı saksı, salon sarmaşığı, salon bitkileri, kolay bitkiler
 gorsel: p5-sarkan
 gorsel_alt: Askılı saksılardan sarkan renkli bitkiler
-urunler: venus-askili-balkon-saksisi-1-75-litre, hg-salon-sarmasigi-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
+urunler: serinova-damla-makrome-askili-saksi, hg-salon-sarmasigi-topragi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini
 kisaca: Sarkan ev bitkileri arasında salon sarmaşığı (pothos), kalp yapraklı philodendron, telgraf çiçeği, hoya, kurdele çiçeği ve inci çiçeği en kolaylarıdır. Çoğu parlak dolaylı ışık, toprağın üst kısmı kuruyunca yapılan sulama ve süzek bir toprak ister. Yüksekteki saksılar daha çabuk kurur; sürgün uçlarını budamak bitkiyi gür tutar.
 @govde
 Sarkan ev bitkileri, bir odayı en kolay şekilde canlandırmanın yollarından biridir. Kitaplığın en üst rafından aşağıya dökülen yeşil sürgünler, tavandan sarkan bir askılı saksı ya da mutfak dolabının üzerinden kıvrılarak inen yapraklar, evin her köşesine doğal ve yumuşak bir dokunuş katar. Üstelik yerde yer kaplamadıkları için küçük evler ve dar alanlar için de idealdirler. Kış aylarında, bahçeye ve balkona çıkmanın azaldığı dönemde, iç mekânda bu tür bir yeşilliğe olan ihtiyacımız da artar. Bu yazıda en kolay ve en güzel sarkan türleri, her birinin bakım isteklerini ve askılı saksı ile raf düzeni için pratik ipuçlarını anlatıyoruz.
@@ -892,7 +890,7 @@ Sarkan bitkilerin çoğu, süzek, hafif ve havadar bir toprak ister. Kaliteli bi
 
 Askılı saksılar hafif olmalıdır; su dolu ağır bir saksı hem askıyı zorlar hem de güvenlik riski oluşturur. Plastik ya da hafif malzemeden yapılmış askılı saksılar, sarkan bitkiler için pratik bir çözümdür.
 
-[ürün:venus-askili-balkon-saksisi-1-75-litre]
+[ürün:serinova-damla-makrome-askili-saksi]
 
 ## Gür bir görünüm için budama
 

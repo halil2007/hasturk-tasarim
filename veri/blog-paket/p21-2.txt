@@ -100,7 +100,7 @@ Apartman ve sitelerde çöp alanı ortak alandır. Muhafaza kurmadan önce yöne
 
 ## Özet
 
-Çöp konteyneri muhafazası; doğru ölçü, ihtiyaca uygun kapak seçimi, sağlam sabitleme ve uygun kaplama ile site ve bahçelerde düzenli, temiz bir çöp alanı oluşturur. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Çöp konteyneri muhafazası; doğru ölçü, ihtiyaca uygun kapak seçimi, sağlam sabitleme ve uygun kaplama ile site ve bahçelerde düzenli, temiz bir çöp alanı oluşturur. Hangi boyutun işinize yarayacağını netleştirmek için müşteri hizmetlerimizi (+90 553 727 2929) arayabilirsiniz.
 @sss
 S: Çöp konteynerim muhafazaya sığar mı?
 C: Muhafazanın iç ölçüsünü konteynerinizin ölçüsüyle karşılaştırın. Örneğin 770 L muhafazanın iç ölçüsü 1,50 × 0,99 × 1,50 m'dir. Ölçüler markaya göre değişebildiği için satın almadan önce konteynerinizi ölçün.
@@ -127,7 +127,7 @@ ozet: Bahçe aletleri, boya kutuları, koliler ve kışlık eşyalar garajda bir
 etiketler: garaj düzenleme, garaj rafı, depo rafı, atölye tezgahı, bahçe aletleri saklama
 gorsel: p21-garaj-duzenleme
 gorsel_alt: Duvar boyunca raflara dizilmiş kutular ve aletlerle düzenli bir garaj
-urunler: galvaniz-garaj-rafi-iskeleti-4-katli-128x66x213-cm, galvaniz-iri-koli-ve-bidon-rafi-iskeleti-3-katli-158x81x181-cm, galvaniz-atolye-tezgahi-iskeleti-alt-rafli-250x85x80-cm
+urunler: serinova-bahce-depolama-sandigi-140-l, galvaniz-garaj-rafi-iskeleti-4-katli-128x66x213-cm, galvaniz-iri-koli-ve-bidon-rafi-iskeleti-3-katli-158x81x181-cm, galvaniz-atolye-tezgahi-iskeleti-alt-rafli-250x85x80-cm
 kisaca: Garaj düzenleme için önce eşyalar sık kullanılan, mevsimlik ve uzun süre saklanan olarak ayrılır; ağır ve iri eşyalar derin ve alçak raflara, küçük ve sık kullanılanlar göz hizasına konur. Duvar boyunca kurulan raflar ve bir çalışma tezgâhı zemini boşaltır, aracın ve yürüme yolunun alanını açar.
 @govde
 Garaj, evin en çabuk dağılan yeridir. Bahçe hortumu, çim makinesi, boya kutuları, kışlık lastikler, koliler ve "bir gün lazım olur" diye saklanan her şey zamanla zemine yayılır; araç sığmaz, aradığınız alet bulunmaz. Garaj düzenleme işi büyük bir tadilat gerektirmez. Doğru bir bölge planı, ihtiyaca uygun raflar ve bir çalışma tezgâhı ile birkaç günde kalıcı bir düzen kurabilirsiniz. Bu yazıda adım adım nasıl yapılacağını anlatıyoruz.
@@ -178,8 +178,6 @@ Raf tablaları pakete dahil değildir; yalnızca galvaniz iskelet gönderilir. B
 - Ara katlarda tablaların dikmelere gelen köşeleri oyulur.
 - Nemli garajlarda suya dayanıklı tabla tercih edin.
 
-[ürün:galvaniz-iri-koli-ve-bidon-rafi-iskeleti-3-katli-158x81x181-cm]
-
 ## 4. Adım: Yükü doğru dağıtın
 
 Raf yerleşiminde basit bir kural vardır: **Ağır eşya aşağıya, hafif eşya yukarıya.** Azami taşıma yükü test edilmediği için ürün açıklamalarımızda da ağır yüklerin alt katlara konması, yükün katlara eşit dağıtılması ve rafa çıkılmaması önerilir.
@@ -200,13 +198,17 @@ Tezgâhın üstündeki duvara bir delikli pano ya da birkaç çivi askısı koya
 
 Kasım ve aralık, bahçe aletlerini temizleyip kaldırmanın tam zamanıdır. Kürek ve tırmıkları temizleyip yağlamayı [bahçe aletleri kış bakımı](/bahce-aletleri-kis-bakimi), hortumu dondan korumayı [hortum kışlatma](/hortum-kislatma), akülü ilaçlama pompasının bataryasını korumayı ise [akülü pompa bakımı ve kışlatma](/akulu-pompa-bakimi-ve-kislatma) yazımızda anlattık. Garajda saklayacağınız kışlık sebzeler için [kışlık sebze saklama](/kislik-sebze-saklama) yazımıza bakabilirsiniz.
 
+Hortum, eldiven ve mevsimlik küçük eşyaları kapaklı bir depolama sandığında toplamak rafları boşaltır ve küçük eşyaların kaybolmasını önler.
+
+[ürün:serinova-bahce-depolama-sandigi-140-l]
+
 ## Garaj düzenleme sonrası düzeni korumak
 
 En iyi planlanmış garaj bile birkaç ay içinde yeniden dağılabilir. Düzeni korumanın sırrı, her eşyanın belli bir yeri olması ve o yerin herkes tarafından bilinmesidir. Raf katlarına ve kutulara büyük harflerle etiket yapıştırın, aile üyelerine hangi eşyanın nereye konduğunu gösterin. Yeni bir eşya aldığınızda eskisini elden çıkarmayı düşünün; garaj bir depo değil, kullanılan bir alan olarak kalmalı. Mevsim değişimlerinde, örneğin bahar başında ve kış öncesinde, yarım gün ayırıp rafları gözden geçirmek düzenin uzun süre korunmasını sağlar.
 
 ## Özet
 
-Garaj düzenleme; boşaltmak, ayırmak, bölgelere bölmek, doğru derinlikte raf seçmek ve yükü doğru dağıtmaktan oluşur. Bir kez kurulan düzeni korumak için her ay birkaç dakikanızı ayırıp yerinden oynayan eşyaları yerine koymanız yeterlidir. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Garaj düzenleme; boşaltmak, ayırmak, bölgelere bölmek, doğru derinlikte raf seçmek ve yükü doğru dağıtmaktan oluşur. Bir kez kurulan düzeni korumak için her ay birkaç dakikanızı ayırıp yerinden oynayan eşyaları yerine koymanız yeterlidir. Ölçü ve kurulum konusundaki sorularınız için müşteri hizmetlerimiz (+90 553 727 2929) hizmetinizdedir.
 @sss
 S: Garaj düzenleme için raf derinliği ne kadar olmalı?
 C: Büyük koli ve alet çantası için 66 cm, bidon, çuval ve iri koliler için 81 cm derinlik uygundur. Küçük eşyalar için 46 cm derinlikli raflar yeterlidir.
@@ -303,7 +305,7 @@ Tavukları gezinti alanına salarken çevrenizdeki bitkileri de düşünün. Tav
 
 ## Özet
 
-Küçük kümes kurmak için önce tavuk sayısına göre alanı hesaplayın, düz ve kuru bir yer seçin, sağlam bir tel ve yağmur geçirmez bir çatıyla kaplayın ve içini tünek, folluk ve kuru altlıkla düzenleyin. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Küçük kümes kurmak için önce tavuk sayısına göre alanı hesaplayın, düz ve kuru bir yer seçin, sağlam bir tel ve yağmur geçirmez bir çatıyla kaplayın ve içini tünek, folluk ve kuru altlıkla düzenleyin. Ölçü seçiminde kararsız kalırsanız müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
 @sss
 S: Küçük kümes için tavuk başına ne kadar alan gerekir?
 C: Hobi tavukçuluğunda kapalı bölümde tavuk başına yaklaşık 0,3–0,5 m², gezinti alanında ise tavuk başına 1 m² ve üzeri sık kullanılan bir ölçüdür. İri ırklar daha fazla alan ister.
@@ -343,7 +345,7 @@ Arıcılığa başlayan herkes önce kovan ve arı seçimine odaklanır; oysa ko
 - **Rüzgâr:** Kuzey rüzgârlarından korunan bir yamaç, duvar ya da çit arkası tercih edilir.
 - **Nem:** Sis ve nemin çöktüğü vadi tabanları kovanların nemlenmesine yol açabilir.
 - **Ulaşım:** Bal hasadında ağır çerçeveleri taşıyacağınızı düşünün; araçla yaklaşılabilen bir yer işinizi kolaylaştırır.
-- **Yasal mesafe:** Ürün açıklamalarımızda da belirtildiği gibi Arıcılık Yönetmeliği'ne göre arılık köy ve mahalle yollarına en az 50 m uzakta olmalıdır.
+- **Yasal mesafe:** Arıcılık Yönetmeliği arılığın yollara ve yerleşim yerlerine belirli bir mesafede kurulmasını ister. Güncel mesafe ve kayıt şartlarını yönetmelikten ve il ya da ilçe tarım ve orman müdürlüğünden teyit edin.
 
 Arılar kendi uçuş yollarını belirler ve bu yol genellikle kovan girişinden düz bir çizgiyle uzaklaşır. Bu yüzden girişin önündeki birkaç metrelik alanın yürüyüş yolu, oyun alanı ya da oturma yeri olmamasına dikkat edin. Girişin önüne bir çit ya da sık bir çalı dikmek arıları daha yükseğe uçmaya yönlendirir ve çevredekilerle karşılaşmalarını azaltır.
 
@@ -408,9 +410,9 @@ Hobi arıcılığına yeni başlıyorsanız az sayıda kovanla başlamak hem ö�
 - Kovanlar yerden yaklaşık 50 cm yüksekte, önleri hafif öne eğik.
 - Sehpalar arasında 1 m, sıralar arasında 3 m mesafe var.
 - 800 m içinde su yoksa suluk kondu.
-- Arılık yollara en az 50 m uzakta.
+- Arılığın yollara mesafesi yönetmeliğe uygun.
 
-Bu maddeler tamamsa arı kovanı yerleşimi doğru yapılmış demektir. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Bu maddeler tamamsa arı kovanı yerleşimi doğru yapılmış demektir. Alanınıza hangi ölçünün uyduğundan emin değilseniz müşteri hizmetlerimiz (+90 553 727 2929) yardımcı olur.
 @sss
 S: Arı kovanının girişi hangi yöne bakmalı?
 C: Girişleri güneye ya da doğuya çevirmek önerilir; sabah güneşi arıları erken harekete geçirir. Kovanın önü yağmur suyu girmesin diye hafif öne eğik durmalıdır.
@@ -516,7 +518,7 @@ Kurumuş ürünü serin, kuru ve karanlık bir yerde, hava almayan kaplarda sakl
 
 Kurutulan ürün aylarca saklanacağı için temizlik baştan sona önemlidir. Ürünü hazırlamadan önce iyice yıkayıp süzdürün ve kesme tahtası, bıçak gibi araçların temiz olmasına dikkat edin. Kurutmaya başlamadan önce tezgâhın telini ve kapaklarını yıkayıp kurutun. Toz kaldıran bir yol kenarı, yakılan anız ya da bahçede yapılan ilaçlama kurutulan ürünü etkileyebilir; bu yüzden kurutma döneminde tezgâhın çevresinde ilaç uygulamamaya özen gösterin.
 
-Kurutma sırasında ürünü her gün kontrol edin. Küf, koyu leke ya da kötü koku gördüğünüz parçaları hemen ayırın; bir parçadaki bozulma yanındakilere de geçebilir. Ürün tamamen kuruduğunda esnek ama nemsiz olmalı, sıkıldığında su bırakmamalıdır. Yarı kuru ürünü kavanoza koymak saklama sırasında küflenmesine yol açar. Emin olamadığınızda bir gün daha bekletmek her zaman daha güvenlidir.
+Kurutma sırasında ürünü her gün kontrol edin. Küf, koyu leke ya da kötü koku gördüğünüz parçaları hemen ayırın; bir parçadaki bozulma yanındakilere de geçebilir. Ürün tamamen kuruduğunda esnek ama nemsiz olmalı, sıkıldığında su bırakmamalıdır. Yarı kuru ürünü kavanoza koymak saklama sırasında küflenmesine yol açar. Emin olamadığınızda bir gün daha bekletmek her zaman daha güvenlidir. Kuruyan ürünü önce birkaç gün ağzı kapalı bir kavanozda bekletip her gün çalkalayın; kavanozun iç yüzünde buğu oluşursa ürün yeterince kurumamıştır ve tezgâha geri serilmelidir.
 
 ## Kurutma sezonu bitince
 
@@ -524,7 +526,7 @@ Kurutma tezgâhı yalnız yaz ve sonbaharda kullanılmaz. Galvaniz kaplı profil
 
 ## Özet
 
-Kurutma tezgâhı; ürünü yerden kaldırarak tozdan, topraktan ve hayvanlardan korur, alttan hava aldırarak eşit kurutur. Gıdaya uygun alt tel, doğru yer, tek kat serme ve akşam çiyinden korunma ile kışlık kurutmalıklarınızı temiz ve güvenle hazırlayabilirsiniz. Ölçü ya da uygunluk konusunda emin olamazsanız siparişten önce müşteri hizmetlerimize (+90 553 727 2929) danışabilirsiniz.
+Kurutma tezgâhı; ürünü yerden kaldırarak tozdan, topraktan ve hayvanlardan korur, alttan hava aldırarak eşit kurutur. Gıdaya uygun alt tel, doğru yer, tek kat serme ve akşam çiyinden korunma ile kışlık kurutmalıklarınızı temiz ve güvenle hazırlayabilirsiniz. Ölçüler konusunda sorunuz olursa müşteri hizmetlerimize (+90 553 727 2929) ulaşabilirsiniz.
 @sss
 S: Kurutma tezgâhına bir seferde ne kadar ürün serilir?
 C: Ölçüye göre değişir. Örneğin 175 × 67,5 cm tezgâhın kurutma alanı 1,13 m²'dir ve bir seferde yaklaşık 7 kg taze dilimlenmiş domates ya da elma serilir (tahmini).

@@ -11,7 +11,7 @@ ozet: Nar, kuraklığa dayanıklı ve sağlam bir ağaçtır; ama meyvelerde ça
 etiketler: nar hastalıkları, nar çatlaması, nar bakımı, meyve çürüklüğü, meyve ağacı hastalıkları
 gorsel: p9-nar-hastalik
 gorsel_alt: Dalda çatlamış ve taneleri görünen bir nar meyvesi
-urunler: budama-makasi, kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guno-16-lt-akulu-sirt-ilaclama-pompasi
 kisaca: Nar hastalıkları ve sorunlarının başında düzensiz sulamadan kaynaklanan meyve çatlaması, mantarların neden olduğu kabuk lekeleri ve iç çürüklüğü, güneş yanığı ve dal kurumaları gelir. Düzenli sulama, havadar taç, çürük ve mumya meyvelerin toplanması ve kış budamasında hastalıklı dalların çıkarılması en etkili önlemlerdir.
 @govde
 Nar hastalıkları, bu bereketli ve uzun ömürlü meyve ağacını yetiştirenlerin en çok merak ettiği konulardan biridir. Nar, Anadolu'nun binlerce yıllık meyvelerindendir; Antalya, Mersin, Adana, Muğla ve Güneydoğu Anadolu başta olmak üzere sıcak bölgelerde yaygın olarak yetiştirilir. Kuraklığa, sıcağa ve fakir topraklara dayanıklı bir ağaç olduğu için genellikle sorunsuz kabul edilir. Ancak hasat zamanı dalda çatlamış meyveler, kabuğu lekelenmiş narlar ya da dışı sağlam görünüp içi kararmış taneler, pek çok bahçe sahibinin karşılaştığı hayal kırıklıklarıdır. Bu sorunların bir kısmı hastalık etmenlerinden, bir kısmı ise sulama ve hava koşullarından kaynaklanır. Aralık ayı, narda hasadın bittiği ve kış temizliğinin yapıldığı dönemdir. Bu yazıda narda en sık görülen sorunları ve korunma yollarını anlatıyoruz.
@@ -98,7 +98,7 @@ ozet: Ihlamur, yaz başında bahçeyi mis gibi kokutan çiçekleri ve geniş gö
 etiketler: ıhlamur yetiştirme, ıhlamur ağacı, ıhlamur çiçeği, gölge ağacı, fidan dikimi
 gorsel: p9-ihlamur
 gorsel_alt: Yaprakları arasında açmış krem renkli ıhlamur çiçekleri
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici
 kisaca: Ihlamur yetiştirme, güneşli ya da yarı gölge, geniş ve derin topraklı bir yere yapılan fidan dikimiyle başlar. Dikim için en uygun dönem yaprak dökümünden sonra, sonbahar ve kış sonudur. Ihlamur ilk yıllarda düzenli sulama ister, sonrasında oldukça dayanıklıdır. Çiçekler yaz başında yarısı açmışken toplanıp gölgede kurutulur.
 @govde
 Ihlamur yetiştirme, bahçesine hem gölge hem de güzel bir koku katmak isteyenler için harika bir tercihtir. Ihlamur ağacı (Tilia), yaz başında açan krem rengi, küçük ama son derece kokulu çiçekleriyle tanınır. Bu dönemde ıhlamur ağaçlarının altından geçenler, havaya yayılan tatlı kokuyu ve çiçeklerin etrafında vızıldayan arıları fark etmeden edemez. Kurutulmuş ıhlamur çiçekleri ise kış akşamlarının vazgeçilmez sıcak içeceklerinden biridir. Türkiye'nin pek çok bölgesinde, özellikle Karadeniz ve Marmara'da doğal olarak yetişen ıhlamur, parklarda, cadde kenarlarında ve geniş bahçelerde sıkça görülür. Aralık ayı, yapraklarını dökmüş fidanların dikimi için uygun dönemlerden biridir. Bu yazıda ıhlamur ağacını dikmeyi, bakımını ve çiçek hasadını anlatıyoruz.
@@ -605,7 +605,7 @@ ozet: Kivi, hızlı büyüyen ve bol meyve veren bir asmadır; bu yüzden besin 
 etiketler: kivi gübreleme, kivi bakımı, meyve gübreleme, organik gübre, Karadeniz bahçeleri
 gorsel: p9-kivi-gubre
 gorsel_alt: Asma üzerinde salkım salkım sarkan kivi meyveleri
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Kivi gübreleme, kış sonunda taç altına serilen bol organik gübreyle başlar. İlkbaharda sürgünler başlarken azot birkaç parçaya bölünerek verilir; meyveler büyürken potasyum desteklenir. Kivi kökleri tuza ve aşırı gübreye hassastır; gübre gövdeye değmeden, geniş bir alana ve nemli toprağa verilmelidir. Yaz sonundan sonra azot kesilir.
 @govde
 Kivi gübreleme, bu hızlı büyüyen ve cömert meyve veren asmanın verimini ve meyve kalitesini doğrudan etkileyen bir bakım adımıdır. Kivi, Çin kökenli olmasına rağmen dünyaya Yeni Zelanda üzerinden tanıtılmış, Türkiye'de ise özellikle Karadeniz ve Marmara'nın nemli ve ılıman bölgelerinde başarıyla yetiştirilen bir meyvedir. Güçlü sürgünleri, geniş yaprakları ve ağır meyve yüküyle kivi, besin açısından talepkâr bir bitkidir. Ancak köklerinin yüzeye yakın olması ve tuza karşı hassas olması, gübrelemede dikkatli olmayı gerektirir. Aralık ayı, kivi asmalarının dinlenmeye çekildiği ve kış beslemesinin planlandığı dönemdir. Bu yazıda kivinin besin ihtiyacını ve gübreleme takvimini anlatıyoruz.
@@ -692,7 +692,7 @@ ozet: Yapraklardaki kahverengi, siyah ya da sarı haleli benekler, çoğu zaman 
 etiketler: yaprak lekesi hastalığı, yaprak lekesi, mantar hastalıkları, bakteriyel leke, bitki hastalıkları
 gorsel: p9-yaprak-lekesi
 gorsel_alt: Üzerinde çok sayıda koyu leke bulunan bir bitki yaprağı
-urunler: budama-makasi, kati-solucan-gubresi-20-kg
+urunler: kati-solucan-gubresi-20-kg
 kisaca: Yaprak lekesi hastalığı, mantar ya da bakterilerin yapraklarda oluşturduğu kahverengi, siyah, gri ya da sarı haleli lekelerle kendini gösterir. Islak yapraklar, havasız ortam ve sık dikim hastalığı kolaylaştırır. Hastalıklı yaprakları toplamak, yaprakları ıslatmadan sulamak, hava dolaşımını artırmak ve dökülen yaprakları temizlemek en etkili önlemlerdir.
 @govde
 Yaprak lekesi hastalığı, bahçede, serada ve evde yetiştirilen pek çok bitkide karşılaşılan, en yaygın bitki sorunlarından biridir. Domates, biber, gül, ortanca, çilek, meyve ağaçları ve pek çok salon bitkisi, yapraklarında zaman zaman kahverengi, siyah, gri ya da etrafı sarı haleli benekler gösterir. Bu lekelerin büyük kısmı mantar ya da bakteri kaynaklıdır ve özellikle nemli ve havasız koşullarda yayılır. Ancak yapraktaki her leke bir hastalık değildir; besin eksiklikleri, güneş yanığı, sulama hataları ve hatta ilaç zararı da benzer belirtilere neden olabilir. Bu yüzden lekeleri doğru okumak, doğru önlemi almanın ilk adımıdır. Bu yazıda yaprak lekesi hastalığının nedenlerini, belirtilerini ve hem bahçede hem de saksıda korunma yollarını anlatıyoruz.
@@ -749,8 +749,6 @@ Emin olamadığınız durumlarda, lekeli yaprakların fotoğrafını çekip mü�
 ## Saksı ve salon bitkilerinde yaprak lekeleri
 
 Salon bitkilerinde yaprak lekeleri genellikle fazla sulama, düşük hava dolaşımı ve yaprakların ıslak kalmasıyla ilgilidir. Bitkileri yapraklarını ıslatmadan sulamak, yaprakların üzerinde su damlası bırakmamak, saksıları birbirine çok yakın dizmemek ve bitkileri havadar bir ortamda tutmak çoğu sorunu önler. Lekeli yaprakları temiz bir makasla kesin. Bitkinin genel sağlığını güçlendirmek için doğru ışık, doğru toprak ve dengeli besleme önemlidir. Salon bitkilerinde görülen diğer sorunlar için [salon bitkilerinde zararlılar](/salon-bitkilerinde-zararlilar) yazımız da fikir verecektir.
-
-[ürün:budama-makasi]
 
 ## Bitkiyi güçlü tutmak en iyi korumadır
 

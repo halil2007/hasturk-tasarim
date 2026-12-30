@@ -9,7 +9,7 @@ seo_baslik: Bahçe Eldiveni Seçimi: Deri, Nitril ve Kumaş Farkı
 seo_aciklama: Bahçe eldiveni seçimi: gül budamasında deri, fide dikiminde ince kaplamalı, ıslak işte su geçirmez eldiven. Beden, uzun bilek ve kaç çift gerektiği.
 ozet: Bahçe eldiveni seçimi işe göre yapılır: Dikenli budama için kalın deri ve uzun bilekli, fide dikimi için ince kaplamalı, ıslak işler için su geçirmez eldiven uygundur. Malzemeyi, bedeni, tutuşu, bakımı ve neden birden fazla çift gerektiğini anlattık.
 etiketler: bahçe eldiveni, deri eldiven, nitril eldiven, gül budama, fide dikimi, el koruma, bahçe güvenliği
-gorsel: bekliyor
+gorsel: p28-bahce-eldiveni
 gorsel_alt: Ahşap masada yan yana duran deri uzun bilekli, nitril kaplı ince ve kumaş bahçe eldivenleri
 urunler: raco-fide-dikme-aleti, raco-bahce-el-kuregi, raco-bahce-el-tirmigi
 kisaca: Bahçe eldiveni seçimi işe göre yapılır: Dikenli bitkiyle çalışırken kalın deri ve uzun bilekli, fide dikimi ve toprak işinde ince nitril kaplı, ıslak işte su geçirmez eldiven kullanılır. Eldiven eliniz kadar sıkı oturmalı; geniş eldiven tutuşu bozar. Bir çift her işe uymaz; iki ya da üç çift sırayla kullanılır.
@@ -100,7 +100,7 @@ seo_baslik: El Arabası Seçimi: Bahçeye Uygun Model Rehberi
 seo_aciklama: Bahçe el arabası seçimi: tek ya da iki tekerlek, kasa hacmi ve malzemesi, kol tipi, lastik, dar kapı ve eğim. Hangi işe hangi el arabası uyar, nasıl yüklenir?
 ozet: El arabası seçimi, bahçenizin yollarına ve taşıdığınız yüke göre yapılır: Tek tekerlekli dar yerde çevik, iki tekerlekli ağır yükte kararlıdır. Kasa hacmini ve malzemesini, kol ve lastik tipini, kapı genişliğini ve yükleme alışkanlıklarını anlattık.
 etiketler: el arabası, bahçe el arabası, tek tekerlek, iki tekerlek, bahçe taşıma, bel sağlığı, bahçe aletleri
-gorsel: bekliyor
+gorsel: p28-bahce-el
 gorsel_alt: Bahçe yolunda toprak dolu tek tekerlekli el arabası ve yanında yaslanmış bir kürek
 urunler: hg-bol-verimli-sebze-topragi, kati-solucan-gubresi-20-kg, kalin-tarim-perliti
 kisaca: El arabası seçimi için üç soruya bakın: Ne taşıyacaksınız, yolunuz ne kadar dar ve arazi düz mü? Tek tekerlekli model dar ve engebeli bahçede çevik, iki tekerlekli model ağır yükte kararlıdır. Kasa hacmi ve malzemesi, kol tipi, lastik (patlamaz ya da dolgu) ve kapı genişliği karar verirken önemlidir.
@@ -198,7 +198,7 @@ seo_baslik: Baharlık Ispanak Ekimi: Zaman, Sıcaklık, Bakım
 seo_aciklama: Baharlık ıspanak ekimi ne zaman yapılır? Toprak sıcaklığı, don öncesi ekim, ardışık ekim, tohuma kaçma riski, yavaş tohuma kalkan çeşit ve hasat adımları.
 ozet: Baharlık ıspanak ekimi, toprak çözülüp işlenebilir hale gelir gelmez, çoğu bölgede şubat sonu ile nisan başında yapılır. Çimlenme için uygun toprak sıcaklığını, ardışık ekimi, tohuma kaçmanın nedenlerini (sıcak ve uzun gün), çeşit seçimini ve hasat zamanını anlattık.
 etiketler: ıspanak, bahar ekimi, ardışık ekim, tohuma kaçma, serin iklim sebzesi, yaprak sebze
-gorsel: bekliyor
+gorsel: p28-baharlik-ispanak
 gorsel_alt: Toprak sıralarında çıkmış genç ıspanak fideleri ve yanında ahşap etiket ve sulama kabı
 urunler: altinvadi-ispanak-tohumu-10-gr, hg-premium-fide-topragi, hasturk-kati-solucan-gubresi
 kisaca: Baharlık ıspanak ekimi, toprak işlenir hale gelir gelmez, çoğu bölgede şubat sonu ile nisan başı arasında yapılır; tohum yaklaşık 7 °C'nin üstündeki toprakta çimlenir. Her 2–3 haftada bir yeni sıra ekmek hasadı uzatır. Sıcaklık 26 °C'ye ve gün uzunluğu 14 saate yaklaşınca ıspanak tohuma kalkar; bu yüzden bahar ekimi mayıs sonunda biter.
@@ -227,7 +227,7 @@ Paket etiketindeki aralıklar çeşide göre değişebilir; etiket bilgisine bak
 
 ## Ardışık ekim: hasadı uzatmak
 
-Ispanak kısa ömürlü bir sebzedir. Tek seferde ekilen ıspanak aynı hafta içinde olgunlaşır ve tohuma gider. Bu yüzden her 2–3 haftada bir yeni sıra ekmek, mayıs sonuna kadar taze hasat sağlar. HGTV gibi yayınlar da erken ilkbaharda her iki üç haftada bir yeni sıra ekimini öneriyor. Ardışık ekim mantığını daha geniş bir bakışla [sürekli hasat planı](/bahce-yatagi-dikim-plani) yazısı gibi yazılarda da bulabilirsiniz; burada hatırlanacak kural, ıspanağı küçük partilerle ekmektir.
+Ispanak kısa ömürlü bir sebzedir. Tek seferde ekilen ıspanak aynı hafta içinde olgunlaşır ve tohuma gider. Bu yüzden her 2–3 haftada bir yeni sıra ekmek, mayıs sonuna kadar taze hasat sağlar. Erken ilkbaharda her iki üç haftada bir yeni sıra ekmek, ıspanak için yaygın bir uygulamadır. Ardışık ekim mantığını daha geniş bir bakışla [sürekli hasat planı](/bahce-yatagi-dikim-plani) yazısı gibi yazılarda da bulabilirsiniz; burada hatırlanacak kural, ıspanağı küçük partilerle ekmektir.
 
 [ürün:altinvadi-ispanak-tohumu-10-gr]
 
@@ -288,7 +288,7 @@ seo_baslik: Toprak Tavı Nedir? Islak Toprağı İşlemenin Zararı
 seo_aciklama: Toprak tavı nedir? Avuç testiyle toprağın işlemeye hazır olup olmadığını anlama, ıslak toprağı çapalamanın sıkışma ve kesek zararı ve tava gelmeyi bekleme.
 ozet: Toprak tavı, toprağın ne çok ıslak ne çok kuru olduğu, işlenince ufalanan en uygun nem durumudur. Avuç testiyle tavı anlamayı, ıslak toprağı işlemenin sıkışma ve kesek zararını, killi ve kumlu topraktaki farkı, tava gelmeyi beklerken yapılacakları anlattık.
 etiketler: toprak tavı, toprak işleme, çapa, sıkışma, kesek, tava gelme, bahçe toprağı
-gorsel: bekliyor
+gorsel: p28-toprak-tavi
 gorsel_alt: Eldeki bir avuç toprak sıkıldıktan sonra parmakla dokunulunca dağılıyor, arkada bahçe tarhı
 urunler: raco-iki-disli-bahce-el-capasi, sgs-capa-sivri-sapli, leonardit-organik-toprak-duzenleyici
 kisaca: Toprak tavı, toprağın işlenebilecek en uygun nem durumudur: Bir avuç toprağı sıkıp bıraktığınızda top olur ama parmakla dokununca dağılırsa tava gelmiştir. Islak toprağı çapalamak ya da sürmek yapısını bozar, sıkıştırır ve sertleşen kesekler oluşturur. Toprak yapışıp çamur oluyorsa birkaç gün bekleyin.
@@ -386,7 +386,7 @@ seo_baslik: Zeytin Budaması Ne Zaman Yapılır? Bölgeye Göre Zaman
 seo_aciklama: Zeytin budaması ne zaman yapılır? Mart ikinci yarısı–nisan sonu önerisi, sıcak bölgelerde şubat, hasat sonrası temizlik budaması ve don riski.
 ozet: Zeytin budaması için Tarım ve Orman Bakanlığı Yalova araştırma biriminin broşürü mart ayının ikinci yarısı ile nisan sonu arasını en uygun dönem olarak veriyor; donların etkisini yitirdiği yerlerde şubat da tercih edilir. Zamanı belirleyen etkenleri, hasat sonrası temizlik budamasını ve don riskini anlattık.
 etiketler: zeytin budama, budama zamanı, zeytin bakımı, don riski, temizlik budaması, bahar budaması
-gorsel: bekliyor
+gorsel: p28-zeytin-budamasi
 gorsel_alt: Çiçek tomurcukları şişmeye başlamış zeytin ağacında dallar arasında çalışan budama makası
 urunler: budama-makasi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Zeytin budaması ne zaman yapılır sorusunun cevabı iklime bağlıdır: Tarım ve Orman Bakanlığı Yalova birimi mart ayının ikinci yarısı ile nisan sonunu en uygun dönem olarak veriyor; donların etkisini yitirdiği ılıman yerlerde şubat ayı da kullanılır. Soğuğa hassas olduğundan sert budama kışın değil, don riski geçince yapılır.
@@ -487,7 +487,7 @@ seo_baslik: Eğimli Arazide Bahçe: Teras, Su Yönlendirme, Erozyon
 seo_aciklama: Eğimli arazide bahçe nasıl kurulur? Teras yapımı, yükseklik sınırı, eş yükselti dikimi, suyu yönlendirme, yer örtücüler ve geçici erozyon önlemleri.
 ozet: Eğimli arazide bahçe, eğimi kısa basamaklara bölen teraslarla, eş yükselti dikimiyle, tepeden gelen suyun yönlendirilmesiyle ve yer örtücülerle kurulur. NRCS kendi yaptığınız terasları bir ila iki fit (30–60 cm) ile sınırlamayı öneriyor. Teras, su yönlendirme ve geçici örtü yöntemlerini anlattık.
 etiketler: eğimli arazi, teras, erozyon, istinat duvarı, eş yükselti, yer örtücü, su yönlendirme
-gorsel: bekliyor
+gorsel: p28-egimli-arazide
 gorsel_alt: Yamaçta taş duvarlarla ayrılmış üç basamaklı bahçe terası ve basamaklarda sıralı sebze tarhları
 urunler: moduler-yukseltilmis-bahce-yatagi-sekilli-no-16-140x140
 kisaca: Eğimli arazide bahçe, uzun yamacı kısa ve düz basamaklara bölen teraslarla kurulur. NRCS kendi yaptığınız terasları 30–60 cm (1–2 fit) ile sınırlamayı, daha yükseği için mühendislik desteği almayı öneriyor. Ek olarak bitkileri eğime dik (eş yükselti) dikin, tepeden gelen suyu yönlendirin ve çıplak toprağı örtün.

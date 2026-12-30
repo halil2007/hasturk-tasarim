@@ -100,10 +100,10 @@ seo_baslik: Sera Sulama Programı: Damla Süre ve Sıklık
 seo_aciklama: Sera sulama programı bitkinin yaşına, ortama ve güneşe göre kurulur. Günlük su ihtiyacı, damla sıklığı, topraksız ortam ve toprak farkı, nem dengesi.
 ozet: Sera sulama programı sabit bir takvim değil, bitkinin yaşı, kök ortamı ve günün ışığına bağlı bir düzendir. Üniversite yayımlarının verdiği günlük su aralıklarını, toprak ve topraksız ortam farkını, damla süresini ve fazla nemin hastalık riskini anlattık.
 etiketler: sera sulama programı, damla sulama, sera nemi, günlük su ihtiyacı, serada domates, sulama sıklığı, topraksız ortam
-gorsel: bekliyor
+gorsel: p31-sera-sulama-programi
 gorsel_alt: Seranın içinde sıralı domates bitkilerinin köklerine damlatıcıyla verilen sulama
 urunler: hg-bol-verimli-sebze-topragi, galvaniz-sera-iskeleti-3-8-m2-ve-u-sekilli-sebze-yatagi-seti
-kisaca: Sera sulama programı bitki yaşına, ortama ve güneşe göre kurulur: Üniversite yayımları olgun serada domates için günde yaklaşık 2 litre, parlak günlerde yaklaşık 3 litreye kadar su önerir; topraksız ortamda bu miktar gün içinde 6–12 kısa sulamaya bölünür, toprak yatakta ise daha seyrek ve derin sulanır.
+kisaca: Sera sulama programı bitki yaşına, ortama ve güneşe göre kurulur: Üniversite yayımları olgun serada domates için günde yaklaşık 2 litre, parlak günlerde yaklaşık 2,7 litreye kadar su önerir; topraksız ortamda bu miktar gün içinde 6–12 kısa sulamaya bölünür, toprak yatakta ise daha seyrek ve derin sulanır.
 @govde
 Seranın içi, dışarıdaki bahçeye benzemez: Yağmur girmez, rüzgâr az eser, güneş camdan ya da naylondan geçince sıcaklık hızla yükselir. Bu yüzden bitki yalnızca damlatıcıdan gelen suya bağımlıdır. Sera sulama programı kurarken "ne kadar su" sorusu kadar "ne zaman, hangi ortamda, kaç sefer" sorusu da önemlidir. Bu yazı üniversite yayımlarının verdiği örnek aralıkları, hobi seranız için uyarlanabilecek bir mantıkla anlatıyor; kendi serada ölçüm ve gözlem her zaman rakamların önündedir.
 
@@ -182,9 +182,9 @@ seo_baslik: Tohum Ekim Toprağı: Fide Karışımı Nasıl Olur?
 seo_aciklama: Tohum ekim toprağı hafif, ince, temiz ve su tutan olmalıdır. Torf ya da kokopit, vermikülit ve perlitle fide karışımı hazırlama ve sterilite.
 ozet: Tohum ekim toprağı, bahçe toprağından farklı olarak hafif, ince, temiz ve dengeli su tutan bir karışımdır. Torf ya da kokopit, vermikülit ve ince perlitle hazırlanan fide yastığı karışımını, sterilite sorununu ve hazır karışımın ne zaman yeterli olduğunu anlattık.
 etiketler: tohum ekim toprağı, fide toprağı, fide yastığı, torf, kokopit, vermikülit, ince perlit
-gorsel: bekliyor
+gorsel: p31-tohum-ekim-topragi
 gorsel_alt: Torf, vermikülit ve perlit parçalarının bir kapta karıştırılarak fide karışımı yapılması
-urunler: hg-premium-fide-topragi, hg-vermikulit
+urunler: hg-premium-fide-topragi, hg-vermikulit-superfine-50-lt
 kisaca: Tohum ekim toprağı hafif, ince, temiz ve su tutan olmalıdır; bahçe toprağı bu iş için ağırdır. Yaygın karışım, torf ya da kokopit, vermikülit ve ince perlitin eşit hacimde birleştirilmesidir. Evde hazırlanan karışım kendiliğinden steril değildir; kompost ya da toprak katılacaksa önce ısıl işlemle temizlenmelidir.
 @govde
 Ekilen tohum, bir sonraki üç hafta boyunca yalnızca kendi içindeki besine ve ona sarılan ortamdaki suya dayanır. Bu ortam ağır, topak topak ya da hastalıklıysa çimlenme düşer, fide boğazı çürür. Tohum ekim toprağı, saksı toprağından ve bahçe toprağından bilerek farklı hazırlanır: Hafiftir, inceliklidir, suyu tutar ama boğmaz ve temizdir. Bu yazı fide yastığı karışımının neden bu özelliklerde olması gerektiğini ve evde nasıl hazırlanacağını anlatıyor.
@@ -206,7 +206,9 @@ Georgia Üniversitesi Yayım Servisi'nin [kendi tohum ekim karışımınızı ya
 
 Kaynaklar arasında peat içeriğini artıran ya da kokopitle tamamen torfsuz yapılan varyasyonlar da vardır; hepsinin ortak noktası ince, hafif ve boşluklu bir yapı sağlamaktır. İnce taneli perlit bulamazsanız, iri perlitle tohum karışımı yapmak yerine perlitsiz bir tarifi tercih etmek daha doğru olur; çünkü iri perlit küçük tohum için fazla hızlı süzer. İnce ve iri perlit farkını [perlit nedir, saksı toprağında nasıl kullanılır](/perlit-nedir-nasil-kullanilir) yazısında, perlit ve vermikülit seçimini [perlit mi vermikülit mi](/perlit-mi-vermikulit-mi) yazısında anlattık. Torf çeşitleri için [torf nedir, hangi torf seçilmeli](/torf-nedir-hangi-torf-secilmeli), kokopit için [kokopit nedir, nasıl kullanılır](/kokopit-nedir-nasil-kullanilir) yazıları var.
 
-[ürün:hg-premium-fide-topragi]
+Karışımın vermikülit kısmı için ince taneli bir ürün seçin. HG Vermikülit Superfine ürün açıklamasına göre çok ince granüllü, genleştirilmiş doğal vermikülittir; çok ince tanesi küçük tohumların üzerini eşit örttüğü için en çok tohum örtüsü, çimlendirme ve fide karışımında kullanılır.
+
+[ürün:hg-vermikulit-superfine-50-lt]
 
 ## Evde karışım nasıl hazırlanır?
 
@@ -229,7 +231,7 @@ Evde hazırlanan karışım, kendiliğinden steril değildir. Üniversite yayım
 
 Hazır fide karışımları, tam bu iş için hazırlanmış ince ve hafif ortamlardır. Üretici bilgisine göre HG Premium Fide Toprağı, tohum çimlendirme ve fide şaşırtma için formüle edilmiş, hafif yapıda ve vermikülit içeren bir karışımdır. Az sayıda tohum ekecekseniz hazır karışım, malzeme almak ve hazırlamaktan daha pratiktir. Çok sayıda fide yetiştiriyorsanız kendi karışımınızı hazırlamak maliyeti ve oranı kontrol etmenizi sağlar. Potgrond türü hazır torf karışımları için [potgrond nedir](/potgrond-nedir) yazısına bakın.
 
-[ürün:hg-vermikulit]
+[ürün:hg-premium-fide-topragi]
 
 ## Ekimden sonra nem ve sıcaklık
 

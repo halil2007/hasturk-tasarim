@@ -41,7 +41,7 @@ Ekim ayında fide dikmek için hâlâ geç değildir; özellikle ılıman bölge
 Lahana ve karalahana besin isteği yüksek sebzelerdir. Organik maddece zengin, derin ve süzek bir toprak ister.
 
 1. Dikim alanını yabani otlardan temizleyin.
-2. Toprağı 25-30 cm derinliğe kadar bellleyin.
+2. Toprağı 25-30 cm derinliğe kadar belleyin.
 3. Toprağa bol miktarda katı solucan gübresi karıştırın.
 4. Asidik topraklarda verim düşebilir; nötre yakın bir toprak idealdir.
 
@@ -401,7 +401,7 @@ Meyve ağaçlarında sonbahar bakımı için [meyve ağaçlarında sonbahar güb
 - Hortumların içindeki suyu boşaltıp donmayan bir yerde saklayın.
 - İlaçlama pompalarını temizleyip kurutun. Ayrıntılar için [ilaçlama pompası temizliği ve bakımı](/ilaclama-pompasi-temizligi-ve-bakimi) yazımıza bakabilirsiniz.
 
-[ürün:budama-makasi,sgs-profesyonel-plastik-tirmik]
+[ürün:sgs-profesyonel-plastik-tirmik]
 
 ## Kış öncesi kontrol listesi
 

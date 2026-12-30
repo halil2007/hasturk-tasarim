@@ -9,10 +9,10 @@ seo_baslik: Nisan Ayında Hangi Çiçekler Ekilir? Tohum, Soğan
 seo_aciklama: Nisan ayında hangi çiçekler ekilir? Yazlık çiçek tohumları, gladiol ve dalya gibi soğanlı çiçekler, fide dikimi ve son don uyarısıyla bölgeye göre liste.
 ozet: Nisan, yazlık çiçek tohumlarının ekilip soğanlı çiçeklerin dikildiği aydır. Hangi çiçeklerin doğrudan ekileceğini, hangilerinin önce evde başlatılacağını ve son don gününü bölgeye göre anlattık.
 etiketler: nisan çiçekleri, yazlık çiçek ekimi, çiçek tohumu, kadife çiçeği, zinnia, soğanlı çiçekler, son don
-gorsel: bekliyor
+gorsel: p31-nisan-ayinda-hangi-cicekler-ekilir
 gorsel_alt: Saksıda yeni çıkmış çiçek fideleri ve yanında tohum paketleri
 urunler: hg-cicek-topragi, arzuman-zinya-kirli-hanim-cicegi-tohumu-30-adet, altinvadi-karagoz-kadife-cicegi-tohumu
-kisaca: Nisan ayında hangi çiçekler ekilir sorusunun cevabı son dona bağlıdır: Soğuğa dayanıklı tek yıllıklar (aynısefa, gelincik, kediotu) doğrudan açığa ekilir; kadife çiçeği, zinnia, kozmos ve ayçiçeği gibi sıcak sevenler evde başlatılır ya da son dondan sonra ekilir. Gladiol ve dalya soğanları da toprak ısınınca dikilir.
+kisaca: Nisan ayında hangi çiçekler ekilir sorusunun cevabı son dona bağlıdır: Soğuğa dayanıklı tek yıllıklar (aynısefa, gelincik, peygamber çiçeği) doğrudan açığa ekilir; kadife çiçeği, zinnia, kozmos ve ayçiçeği gibi sıcak sevenler evde başlatılır ya da son dondan sonra ekilir. Gladiol ve dalya soğanları da toprak ısınınca dikilir.
 @govde
 Nisan, çiçek yetiştirenin en heyecanlı ama en hataya açık ayıdır. Havalar ısınır, tohum paketleri raflardan uçar; sonra bir gece don gelir ve yeni çıkmış fidelerin yarısı gider. Nisan ayında hangi çiçekler ekilir sorusunun doğru cevabı, tohumu iki gruba ayırmaktır: soğuğu kaldıranlar ve kaldırmayanlar. Önceki gruba hemen ekim yapabilirsiniz, ikinci gruba ise son don geçene kadar bekleyecek bir plan gerekir.
 
@@ -22,14 +22,14 @@ Kraliyet Bahçıvanlık Derneği (RHS), [yazlık çiçekleri](https://www.rhs.or
 
 | Grup | Çiçekler | Nisanda ne yapılır? |
 |---|---|---|
-| Dona dayanıklı | Aynısefa, gelincik, kediotu, sebboy, hercai menekşe | Doğrudan açığa ekim |
+| Dona dayanıklı | Aynısefa, gelincik, peygamber çiçeği, şebboy, hercai menekşe | Doğrudan açığa ekim |
 | Yarı dayanıklı, hızlı | Kadife çiçeği, ayçiçeği, kozmos | Evde ekim, son dondan sonra dikim |
 | Yarı dayanıklı, yavaş | Zinnia (kirli hanım), petunya, sardunya, begonya | Isıtmalı ortamda ekim |
 | Soğanlı, yumrulu | Gladiol, dalya, begonya yumrusu | Toprak ısınınca dikim |
 
 ## Doğrudan açığa ekilen çiçekler
 
-Dona dayanıklı tek yıllıklar nisanın ilk yarısında bahçeye saçılabilir. Aynısefa ve kediotu serin havayı sever; sıcağın başında çiçek açar. Gelincik tohumu sonbaharda ya da erken ilkbaharda ekilir; ayrıntı için [gelincik tohumu ekimi](/gelincik-tohumu-ekimi) yazısına bakın. Sebboy ve hercai menekşe serin dönemde en iyi gelişen çiçeklerdir; ekim yöntemi için [sebboy yetiştirme](/sebboy-yetistirme) ve [hercai menekşe yetiştirme](/hercai-menekse-yetistirme) yazıları yararlı olur.
+Dona dayanıklı tek yıllıklar nisanın ilk yarısında bahçeye saçılabilir. Aynısefa ve peygamber çiçeği serin havayı sever; sıcağın başında çiçek açar. Gelincik tohumu sonbaharda ya da erken ilkbaharda ekilir; ayrıntı için [gelincik tohumu ekimi](/gelincik-tohumu-ekimi) yazısına bakın. Sebboy ve hercai menekşe serin dönemde en iyi gelişen çiçeklerdir; ekim yöntemi için [sebboy yetiştirme](/sebboy-yetistirme) ve [hercai menekşe yetiştirme](/hercai-menekse-yetistirme) yazıları yararlı olur.
 
 Doğrudan ekimde tohumu toprak yüzeyine saçıp üstünü ince bir tabakayla örtmek yeterlidir. Çok ince tohumları (aynısefa, kozmos) kumla karıştırıp serpmek, yoğun çıkışı önler. Çıkıştan sonra gereken yerleri seyreltin; yoğun kalan fideler çiçek vermez, uzar ve hastalanır.
 
@@ -50,7 +50,7 @@ Begonya yumrularını nisan başında nemli torfa ya da toprağa yatırıp ılı
 ## Bölgeye göre nisan ekim planı
 
 ::: takvim
-Aynısefa, kediotu, gelincik doğrudan ekim | 3-4
+Aynısefa, peygamber çiçeği, gelincik doğrudan ekim | 3-4
 Kadife çiçeği, kozmos, ayçiçeği evde ekim | 3-5
 Zinnia, petunya, sardunya evde ekim | 3-4
 Gladiol soğanı dikimi | 4-6
@@ -84,7 +84,7 @@ Soğuk toprağa sıcak sever çiçek tohumu ekmek en yaygın hatadır; tohum çi
 Tohum çimlenmiyorsa nedenleri [tohum neden çimlenmez](/tohum-neden-cimlenmez) yazısında sıralanmıştır. Nisan ayında hangi çiçekler ekilir sorusu, sonuçta bir bölge ve don sorusudur; kendi bahçenizin soğuk eğrisini bildiğiniz sürece ekim planı yapmak kolaylaşır.
 @sss
 S: Nisan ayında hangi çiçek tohumları ekilir?
-C: Aynısefa, kediotu ve gelincik gibi dona dayanıklılar doğrudan açığa ekilir. Kadife çiçeği, kozmos ve zinnia evde başlatılır ve son dondan sonra dışarı dikilir.
+C: Aynısefa, peygamber çiçeği ve gelincik gibi dona dayanıklılar doğrudan açığa ekilir. Kadife çiçeği, kozmos ve zinnia evde başlatılır ve son dondan sonra dışarı dikilir.
 
 S: Gladiol soğanı nisanda dikilir mi?
 C: Evet, toprak ısınınca dikilir. Aralıklı dikim yapılırsa yaz boyunca çiçek alınır. Don riski varsa dikimi birkaç hafta erteleyin ya da dikilmiş soğanların üstünü malçla örtün.
@@ -106,7 +106,7 @@ seo_baslik: Dal Öğütme Makinesi: Budama Artığından Malç Yapmak
 seo_aciklama: Dal öğütme makinesi ile budama artıkları malça nasıl çevrilir? Makine türleri, dal kalınlığı, taze talaşın azot sorunu, malç kalınlığı ve güvenlik kuralları.
 ozet: Dal öğütme makinesi, budama dallarını yakmak yerine yararlı malça dönüştürür. Makine seçimini, uygun dal kalınlığını, malçın nasıl serileceğini ve güvenlik kurallarını anlattık.
 etiketler: dal öğütme, budama artığı, malç, kompost, odun talaşı, bahçe makinesi, geri dönüşüm
-gorsel: bekliyor
+gorsel: p31-dal-ogutme-makinesi
 gorsel_alt: Budama dallarının öğütme makinesinden çıkan taze odun talaşı yığını
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, raco-bahce-el-tirmigi
 kisaca: Dal öğütme makinesi budama dallarını parçalayarak malç ya da kompost malzemesine çevirir. Malç 5–10 cm kalınlığında serilir, gövdeden uzak tutulur. Taze talaş toprakta azot tutabileceğinden genç bitkilerin dibine serilmemeli; ağaç altında ve yol kenarında kullanılması daha güvenlidir.
@@ -204,7 +204,7 @@ seo_baslik: Su Deposuyla Sulama: Şebekesiz Bahçede Damla Sulama
 seo_aciklama: Su deposuyla sulama nasıl kurulur? Deponun yüksekliği, basınç hesabı, filtre, damlatıcı seçimi ve şebeke suyu olmayan bahçede sulama düzeni.
 ozet: Su deposuyla sulama, şebeke ya da pompa olmayan bahçeye damla sulama götürür. Depo yüksekliğinin basınca etkisini, damlatıcı ve filtre seçimini ve kurulum adımlarını anlattık.
 etiketler: su deposu, yerçekimi ile sulama, damla sulama, şebekesiz bahçe, yağmur suyu, depo yüksekliği
-gorsel: bekliyor
+gorsel: p31-su-deposuyla-sulama
 gorsel_alt: Yükseltilmiş platformda duran su deposu ve ona bağlı damla sulama hattı
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, chrysamed-envira-subon-akilli-su-boncuklari-400-gr, hasturk-kati-solucan-gubresi
 kisaca: Su deposuyla sulama, deponun bahçeden yüksekte durmasıyla elde edilen yerçekimi basıncına dayanır. Her 2,3 feet (yaklaşık 0,7 metre) yükseklik yaklaşık 1 psi basınç verir; düşük basınçlı damlatıcı, filtre ve doğru hat uzunluğu seçilirse şebekesiz bahçe sulanabilir.
@@ -288,7 +288,7 @@ seo_baslik: Güneş Enerjili Su Pompası: Bahçe ve Tarla Sulaması
 seo_aciklama: Güneş enerjili su pompası nasıl seçilir? Debi, toplam basma yüksekliği, panel gücü, depo bağlantısı ve bahçe ile tarla sulamasında uygun sistem hesabı.
 ozet: Güneş enerjili su pompası, elektriği olmayan bahçe ve tarlada kuyudan ya da dereden su çekmeyi sağlar. Debi ve yükseklik hesabını, panel seçimini, depo bağlantısını ve bakımını anlattık.
 etiketler: güneş enerjili pompa, solar pompa, kuyu suyu, tarla sulaması, panel gücü, su deposu, elektriksiz sulama
-gorsel: bekliyor
+gorsel: p31-gunes-enerjili-su-pompasi
 gorsel_alt: Tarlanın kenarında güneş paneli ve yanındaki su deposu
 urunler: sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu, chrysamed-envira-subon-akilli-su-boncuklari-400-gr, hasturk-kati-solucan-gubresi
 kisaca: Güneş enerjili su pompası, günlük su ihtiyacını güneşli saat sayısına bölerek gereken debiyi bulur, kuyu derinliği ve yükseklik farkından toplam basma yüksekliğini hesaplar, bu iki değere uygun pompa ve panel gücü seçilir. Su çoğunlukla depoya çekilir; sulama depodan yapılır.
@@ -326,7 +326,7 @@ Panel, pompanın ihtiyaç duyduğu gücü karşılamalıdır. Güneş yoğunluğ
 
 Paneli gölgesiz, güneye bakan (Türkiye'de) ve eğimi bölgenin enlemine göre ayarlanmış şekilde yerleştirin. Panel yüzeyini düzenli temizleyin; toz ve kuş pisliği verimi düşürür. Panel ve pompa arasındaki kabloyu kalın ve kısa tutun; ince ve uzun kablo gerilim kaybı yaratır.
 
-[ürün:chrysamed-envira-subon-akilli-su-boncuklari-400-gr]
+[ürün:sgs-thermo-flex-1-2-20-metre-esnek-bahce-sulama-hortumu]
 
 ## Depo ve sulama düzeni
 

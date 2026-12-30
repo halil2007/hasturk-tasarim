@@ -9,7 +9,7 @@ seo_baslik: Karadeniz Bahar Bahçesi: Yağışlı İklimde Ekim Planı
 seo_aciklama: Karadeniz bahar bahçesi nasıl kurulur? Mart ve nisanda yağış, çamur ve sümüklü böcek sorununa karşı yükseltilmiş yatak, drenaj ve ay ay ekim takvimi.
 ozet: Karadeniz'de bahar yağışlı, nemli ve serin gelir; toprak geç ısınır ve çamur ekimi geciktirir. Yağışlı iklimde bahar bahçesini yükseltilmiş yatak, drenaj ve doğru sırayla nasıl planlayacağınızı, hangi sebzenin ne zaman ekileceğini anlattık.
 etiketler: karadeniz ekim takvimi, yağışlı iklim bahçe, bahar bahçesi, yükseltilmiş yatak, drenaj, sümüklü böcek
-gorsel: bekliyor
+gorsel: p29-karadeniz-bahar
 gorsel_alt: Yağmur sonrası ıslak bir bahçede yükseltilmiş sebze yatakları ve nemli, koyu toprak
 urunler: moduler-yukseltilmis-bahce-yatagi-281-litre, hg-bol-verimli-sebze-topragi, tarim-perliti
 kisaca: Karadeniz bahar bahçesinde asıl sorun soğuk değil, ıslak topraktır. Mart ve nisanda yağış sık, toprak serin ve geç tavlanır; bu yüzden drenajı iyi yükseltilmiş yatak, perlitle gevşetilmiş toprak ve ekimi yağış aralarına bırakmak gerekir. Soğuğa dayanıklı yeşillik ve kök sebzeler mart sonu, fasulye ve mısır nisan sonunda ekilir.
@@ -102,7 +102,7 @@ seo_baslik: İlaçlama Pompası Memesi: Nozul Seçimi ve Değişimi
 seo_aciklama: İlaçlama pompası memesi nasıl seçilir ve ne zaman değiştirilir? Yelpaze, konik ve ayarlanabilir uç farkı, aşınma testi, tıkanma temizliği ve değişim adımları.
 ozet: İlaçlama pompası memesi, sıvının sis mi jet mi çıkacağını, damla boyutunu ve dağılımı belirler. Meme tiplerini, aşınmayı bir dakikalık testle anlamanın yolunu, tıkanıklığı nasıl gidereceğinizi ve memeyi değiştirme adımlarını anlattık.
 etiketler: pompa memesi, nozul, ilaçlama pompası, meme değişimi, püskürtme başlığı, aşınma testi
-gorsel: bekliyor
+gorsel: p29-ilaclama-pompasi
 gorsel_alt: Elde tutulan pirinç renkli ilaçlama pompası memesi ve yedek uçlar
 urunler: uzman-2-lt-metal-uclu-ilaclama-pompasi-k-61, uzman-pomsan-delta-uyumlu-plastik-ilaclama-cubugu
 kisaca: İlaçlama pompası memesi, sıvıyı hangi biçimde ve ne kadar çıkaracağını belirler: ayarlanabilir uç sis ve jet arasında geçiş yapar, yelpaze uç düz sıralı, konik uç yaprak sisi için kullanılır. Pirinç ve plastik uçlar zamanla aşınıp akışı artırır. Bir dakikalık su testinde sapma yüzde 10'u geçerse meme değiştirilir.
@@ -290,9 +290,9 @@ seo_baslik: İlaçlama Pompası Kalibrasyonu: Dekara Su Hesabı
 seo_aciklama: İlaçlama pompası kalibrasyonu nasıl yapılır? Temiz suyla deneme alanı, yürüme hızı, harcanan suyu ölçme, dekara litre hesabı ve depo başına alan örnekleri.
 ozet: İlaçlama pompası kalibrasyonu, pompanızın bir alana kaç litre su harcadığını temiz suyla ölçmektir. Deneme alanını nasıl seçeceğinizi, yürüme hızını nasıl sabit tutacağınızı, harcanan suyu nasıl ölçeceğinizi ve dekara litre ile depo başına alanı nasıl hesaplayacağınızı anlattık.
 etiketler: pompa kalibrasyonu, dekara su miktarı, ilaçlama, harcanan su, depo hesabı, sırt pompası
-gorsel: bekliyor
+gorsel: p29-ilaclama-pompasi-kalibrasyonu
 gorsel_alt: Bahçede ölçü kabı, mezura ve yanında sırt tipi ilaçlama pompası
-urunler: delta-20-lt-manuel-ilaclama-pompasi-k-205, pomsan-5-litre-basincli-ilaclama-pompasi-k-91
+urunler: uzman-20-lt-manuel-ilaclama-pompasi-k-105, pomsan-5-litre-basincli-ilaclama-pompasi-k-91
 kisaca: İlaçlama pompası kalibrasyonu temiz suyla yapılır: Bilinen büyüklükte bir alanı (örneğin 100 m²) normal hızda ve normal basınçta ilaçlayın, harcanan suyu ölçün ve dekara çevirin. Böylece bir dekara kaç litre su harcadığınızı ve bir deponun kaç dekar işlediğini bulursunuz. Ürün dozu ise etiketten okunur.
 @govde
 İlaçlamada en sık yapılan hata, pompanın bir alana ne kadar sıvı harcadığını bilmemektir. Bir bahçeye "bir depo yeter" denir ama kimse ölçmemiştir. Sıvı fazla olursa ürün boşa akar, az olursa bitki yetersiz kaplanır. İlaçlama pompası kalibrasyonu bu belirsizliği ortadan kaldırır: Temiz suyla, bir kez, bir saat içinde yapılır ve her uygulamanın temelini oluşturur.
@@ -322,7 +322,7 @@ Dekara çevirin | Harcanan litreyi alan (m²) ile bölün, 1000 ile çarpın.
 
 Örnek: 100 m²'lik alanı ilaçlamak için 4 litre su harcadıysanız, 1000 m² (bir dekar) için 40 litre gerekir. Hesap: 4 L ÷ 100 m² × 1000 m² = 40 L/dekar. Bu değer yalnız örnektir; sizin sonucunuz pompaya ve hızınıza bağlı olarak farklı çıkar.
 
-[ürün:delta-20-lt-manuel-ilaclama-pompasi-k-205]
+[ürün:uzman-20-lt-manuel-ilaclama-pompasi-k-105]
 
 ## Depo kaç dekar işler?
 

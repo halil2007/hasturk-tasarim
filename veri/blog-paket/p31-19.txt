@@ -9,7 +9,7 @@ seo_baslik: Frigo Çilek Fidesi: Nedir, Ne Zaman Dikilir?
 seo_aciklama: Frigo çilek fidesi kışın sökülüp eksi derecede saklanan çıplak köklü fidedir. Plug ve taze fideden farkı, dikim zamanı, saklama ve dikim sonrası ilk bakım.
 ozet: Frigo çilek fidesi, kışın dinlenmedeyken sökülüp budanarak soğuk depoda saklanan çıplak köklü çilek fidesidir. Çiçek taslakları depoda oluşur, dikilince erken meyve verir. Plug ve taze fideden farkını, dikim zamanını, kısa süreli saklamayı ve ilk bakımı anlattık.
 etiketler: frigo çilek fidesi, çilek fidesi, çıplak köklü fide, plug fide, soğuk depo, çilek dikimi, taze fide
-gorsel: bekliyor
+gorsel: p31-frigo-cilek-fidesi
 gorsel_alt: Soğuk depodan çıkarılmış demetli çıplak köklü frigo çilek fideleri
 urunler: hg-cilek-topragi
 kisaca: Frigo çilek fidesi, kışın dinlenme döneminde sökülüp yaprakları ve kök uçları budanarak yaklaşık eksi 1,5 derecede depolanan çıplak köklü fidedir. Çiçek taslakları depoda oluştuğu için dikimden kısa süre sonra meyve verir. Dikimden önce serin ve nemli saklanmalı, köklerin kurumasına izin verilmemelidir.
@@ -96,7 +96,7 @@ seo_baslik: Mandalina Bahçesi Kurmak: Satsuma ve Anaç Seçimi
 seo_aciklama: Mandalina bahçesi kurmadan önce yer, soğuk riski, çeşit ve anaç seçimi önemlidir. Satsuma ile klemantinin soğuğa dayanımı, anaç etkisi ve dikim planı.
 ozet: Mandalina bahçesi kurarken en kritik kararlar yer, soğuk riski ve çeşitle anaç eşleşmesidir. Üniversite yayımları satsumayı ticari narenciye arasında soğuğa en dayanıklı tür olarak sıralar; trifoliat anaç bu dayanımı artırabilir. Sıkça sorulan seçimleri ve dikim planını anlattık.
 etiketler: mandalina bahçesi, satsuma, klemantin, anaç seçimi, trifoliat portakal, narenciye bahçesi, don riski
-gorsel: bekliyor
+gorsel: p31-mandalina-bahcesi
 gorsel_alt: Sıralı dikilmiş genç mandalina fidanları ve arkasında rüzgâr perdesi
 urunler: hg-narenciye-topragi
 kisaca: Mandalina bahçesi kurarken önce don riskini ve yeri seçin; çeşit ve anacı bölgenizin soğuğuna göre eşleştirin. Üniversite yayımlarında satsuma, ticari narenciye türleri arasında soğuğa en dayanıklı olandır ve trifoliat portakal anacı bu dayanımı artırabilir; çukur ve don çanakları bahçe yeri olarak kaçınılacak yerlerdir.

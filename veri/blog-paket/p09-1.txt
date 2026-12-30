@@ -442,7 +442,7 @@ ozet: Vakum saksılar, fidecilikte ve çelik köklendirmede yıllardır kullanı
 etiketler: vakum saksı, fide saksısı, fide şaşırtma, çelik köklendirme, fide viyolü
 gorsel: p9-vakum-saksi
 gorsel_alt: Siyah plastik fide saksılarında büyüyen genç mısır bitkileri
-urunler: yuvarlak-vakum-saksi-13-x-10-5-cm, 45-goz-yuvarlak-fide-viyolu, solucan-gubreli-sebze-topragi
+urunler: 45-goz-yuvarlak-fide-viyolu, solucan-gubreli-sebze-topragi
 kisaca: Vakum saksı, ince plastikten kalıplanarak üretilen, hafif, delikli ve ekonomik bir fide saksısıdır. Fide viyolünde çimlenen bitkileri bahçeye dikilecek boya ulaşana kadar büyütmek, çelik köklendirmek ve yavru bitkileri ayırmak için kullanılır. Esnek yapısı sayesinde fideler kök topu bozulmadan kolayca çıkarılır.
 @govde
 Vakum saksı, fidecilerin ve bahçe meraklılarının yıllardır kullandığı, ince plastikten yapılmış hafif ve ekonomik bir saksı türüdür. Fidelikte sıra sıra dizilmiş domates, biber ve çiçek fidelerini gördüğünüzde, çoğunun bu yumuşak, siyah saksılarda büyüdüğünü fark edersiniz. Adını, üretiminde kullanılan ve ince plastik levhanın kalıba çekilerek şekillendirildiği vakumlu şekillendirme yönteminden alır. Aralık ve ocak ayları, evde fide hazırlığına başlayanların malzemelerini topladığı dönemdir. Bu yazıda vakum saksının ne işe yaradığını, fide viyolünden saksıya geçişte nasıl kullanıldığını ve dikkat edilmesi gereken noktaları anlatıyoruz.
@@ -532,7 +532,7 @@ ozet: Kayısı, çok erken çiçek açtığı için beslenme takvimi diğer meyv
 etiketler: kayısı ağacı gübreleme, kayısı bakımı, meyve ağacı gübreleme, organik gübre, sert çekirdekli meyveler
 gorsel: p9-kayisi-gubre
 gorsel_alt: Dalında olgunlaşmış turuncu kayısılar
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, guanokalong-yarasa-gubresi-toz
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Kayısı ağacı gübreleme, kış aylarında toprağa organik gübre ve toprak düzenleyici verilmesiyle başlar; çünkü ağaç çok erken çiçek açar ve ilk ihtiyacını depolarından karşılar. Çiçeklenme sonrasında ölçülü azot, meyve büyürken potasyum desteklenir. Yaz sonunda verilen azot, sürgünlerin kışa olgunlaşmadan girmesine ve don zararına yol açar.
 @govde
 Kayısı ağacı gübreleme, bu erkenci meyve ağacından her yıl düzenli ve tatlı ürün almanın temel taşlarından biridir. Kayısı, kış henüz bitmeden, şubat ve mart aylarında beyaz ve pembe çiçeklerle donanır. Bu erken uyanış, ağacın ilk büyüme hamlesini toprağın henüz soğuk olduğu, köklerin besini yavaş aldığı bir döneme denk getirir. Bu yüzden kayısıda beslenme planı ilkbaharda değil, kışın başlar. Aralık ayı, kayısı bahçesinde gübreleme hazırlığı için en uygun zamandır. Bu yazıda kayısının besin ihtiyacını, gübreleme takvimini ve dikkat edilmesi gereken noktaları anlatıyoruz.

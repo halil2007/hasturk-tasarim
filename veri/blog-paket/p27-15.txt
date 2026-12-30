@@ -9,7 +9,7 @@ seo_baslik: Oksalis Bakımı: Işık, Sulama ve Dinlenme Dönemi
 seo_aciklama: Oksalis bakımı: mor yoncanın yaprakları akşam neden kapanır, ışık ve sulama nasıl olmalı, yapraklar dökülünce ne yapılır? Toprak ve dinlenmeyi anlattık.
 ozet: Oksalis bakımı üç şeye dayanır: parlak ama dolaylı ışık, toprağı sürekli ıslak tutmayan sulama ve yaprakların dökülmesini hastalık sanmamak. Mor yoncanın yaprak hareketini, ışık ihtiyacını, sulama ve gübreyi, dinlenme dönemini ve yeniden uyandırma adımlarını yazdık.
 etiketler: oksalis, mor yonca, oxalis triangularis, soğanlı ev bitkisi, dinlenme dönemi, ev bitkisi bakımı
-gorsel: bekliyor
+gorsel: oksalis-bakimi
 gorsel_alt: Pencere kenarında saksıda mor üçgen yapraklı oksalis ve açmış küçük pembe çiçekler
 urunler: hg-cicek-topragi
 kisaca: Oksalis (mor yonca) parlak ama dolaylı ışıkta, hafif nemli ve süzek toprakta, ayda bir seyreltik gübreyle iyi gelişir. Yaprakları geceleri ve karanlıkta kapanır, bu normaldir. Yapraklar bir anda dökülürse çoğu zaman hastalık değil dinlenme dönemidir: sulamayı kısıp serin ve ışıklı bir yerde bekleyin, yeni sürgün çıkınca normal bakıma dönün.
@@ -92,9 +92,9 @@ seo_baslik: Pencere Yönüne Göre Ev Bitkisi: Cephe Seçim Tablosu
 seo_aciklama: Pencere yönüne göre ev bitkisi seçimi: kuzey, güney, doğu ve batı cephede ışığın farkı, bitkiyi pencereden ne kadar uzak tutmalı? Tablo ile anlattık.
 ozet: Pencere yönüne göre ev bitkisi seçmek, bitkinin ışık ihtiyacını odanın aldığı ışıkla eşleştirmektir. Güney en parlak, kuzey en loş cephedir; doğu ve batı ortadadır. Her yön için ışığın niteliğini, bitkinin pencereden uzaklığını, perde ve engellerin etkisini ve örnek bitkileri tabloyla yazdık.
 etiketler: pencere yönü, ev bitkisi ışık, kuzey cephe, güney cephe, doğu batı pencere, bitki yerleşimi
-gorsel: bekliyor
+gorsel: pencere-yonune-gore-ev-bitkisi
 gorsel_alt: Dört farklı pencerenin önünde ışık seviyesine göre dizilmiş ev bitkileri ve yön okları
-urunler: 
+urunler: hg-cicek-topragi, salon-bitkilerine-ozel-toprak-karisimi
 kisaca: Pencere yönüne göre ev bitkisi seçerken kural basittir: güney pencere en parlak ve en sıcak, kuzey pencere en loş ışığı verir; doğu ve batı pencere bu ikisinin arasındadır. Işık seven bitkiler güney, doğu ve batıda; az ışığa dayananlar kuzeyde ve pencereden uzakta durur. Ağaç, bina gölgesi ve tül perde ışığı değiştirir.
 @govde
 Aynı bitki bir evde yıllarca yeşil kalırken başka bir evde birkaç ayda soluyorsa fark çoğu zaman bakımdan çok pencereden gelir. Evin hangi cephesinde durduğunuz, bitkiye ulaşan ışığın miktarını ve niteliğini belirler. Pencere yönüne göre ev bitkisi seçmek bu yüzden bakım kadar önemlidir: bitkiyi ışığına uygun yere koymak yarı yarıya iş bitirir. Aşağıda yön yön ışığı, bitkinin pencereden uzaklığını ve örnek bitkileri tabloyla veriyoruz.

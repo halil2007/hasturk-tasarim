@@ -9,7 +9,7 @@ seo_baslik: Yükseltilmiş Yatakta Gübreleme: Yıl Yıl Program
 seo_aciklama: Yükseltilmiş yatakta gübreleme nasıl yapılır? Yeni dolan yatağın ilk yılı, bitkiye göre besleme, sezon içi takviye ve her bahar yapılacaklar tablo ile.
 ozet: Yükseltilmiş yatağın toprağı sınırlı hacimdedir ve su süzüldükçe besin de gider. Yeni yatağın ilk yılında, sezon içinde ve sonraki baharlarda neyin ne zaman verileceğini anlattık.
 etiketler: yükseltilmiş yatak, gübreleme, kompost, solucan gübresi, sebze yatağı, hobi bahçesi
-gorsel: bekliyor
+gorsel: p37-yukseltilmis-yatakta-gubreleme
 gorsel_alt: Toprakla dolu ahşap kenarlı bir sebze yatağında yeni dikilmiş fide sıraları
 urunler: moduler-yukseltilmis-bahce-yatagi-217-litre, hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, solucan-gubreli-sebze-topragi
 kisaca: Yükseltilmiş yatakta gübreleme üç adımda yürür: karışımda kompost ya da solucan gübresi bulundurmak, fideler tuttuktan sonra yan gübre vermek ve her bahar üst yüzeye taze organik madde eklemek. Hacim sınırlı olduğu için su süzüldükçe besin de gider; az ama düzenli beslemek en doğrusudur.
@@ -45,7 +45,7 @@ Her sebze aynı oranda yemez. Gruplamak, gübreyi boşa harcamamanızı sağlar.
 | Grup | Örnek bitkiler | Besleme yaklaşımı |
 |---|---|---|
 | Ağır yiyiciler | Domates, kabak, salatalık, mısır, patlıcan, karnabahar | Dikimde zengin karışım, 3-4 haftada bir yan gübre |
-| Orta yiyiciler | Biber, fasulye, marul, ıspanak, soğan | Dikimde dengeli karışım, sezon içinde bir iki takviye |
+| Orta yiyiciler | Biber, marul, ıspanak, soğan | Dikimde dengeli karışım, sezon içinde bir iki takviye |
 | Hafif yiyiciler | Turp, havuç, pancar, aromatik otlar | Çok az gübre; fazla azot köklerin çatallanmasına ve yaprak büyümesine yol açar |
 | Azot toplayanlar | Fasulye, bezelye | Fazla azot gerekmez; fosfor ve potasyum öne çıkar |
 
@@ -65,7 +65,7 @@ Sıvı uygulamada suyla seyreltme oranını ambalaj etiketindeki yönergeye gör
 
 ## Yükseltilmiş yatakta gübreleme takvimi: sezon içi program
 
-Uygulama takvimi hava, bitki ve toprağa göre kayar. Aşağıdaki sıra, mart sonunda kurulan bir yatak için yol gösterici bir çerçevedir. Kıyı bölgelerinde bir iki hafta öne, soğuk iç bölgelerde bir iki hafta geriye çekin.
+Uygulama takvimi hava, bitki ve toprağa göre kayar. Aşağıdaki sıra, mart sonunda kurulan bir yatak için yol gösterici bir çerçevedir. Ilık kıyılarda takvimi bir iki hafta erkene, soğuk iç bölgelerde bir iki hafta sonraya kaydırın.
 
 ::: adimlar
 Mart sonu | Yatağı doldurun, kompostu yedirin, bir hafta dinlendirin.

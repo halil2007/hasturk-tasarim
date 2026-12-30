@@ -9,7 +9,7 @@ seo_baslik: Yem Pancarı Yetiştirme: Ekim, Seyreltme ve Hasat
 seo_aciklama: Yem pancarı yetiştirme için ekim derinliği, sıra aralığı, seyreltme, yaprak kesimi ve depolama adımları; hayvana verirken kademeli geçiş ve yaprak uyarıları.
 ozet: Yem pancarı yetiştirme, iri ve sulu kökleriyle kışlık yem açığını kapatmak isteyen besiciler içindir. Sığ ekim, sıra aralığı, seyreltme, yaprak alma, don ve çürüme riski olmadan depolama ve hayvana alıştırma konularını üniversite yayımına dayanarak anlattık.
 etiketler: yem pancarı, yem pancarı yetiştirme, kışlık yem, kök yem bitkisi, seyreltme, depolama, hayvan besiciliği
-gorsel: bekliyor
+gorsel: p31-yem-pancari-yetistirme
 gorsel_alt: Tarlada sıralar halinde yetişen iri yem pancarı kökleri ve sökülmüş bir yığın
 urunler: kati-solucan-gubresi-20-kg
 kisaca: Yem pancarı yetiştirme için tohum sığ ekilir, sıralarda seyreltilir, uzun yetişme süresi boyunca yabani otsuz tutulur; hasatta yaprak kök başının birkaç santim üstünden alınır ve kökler zedelenmeden, dondan korunarak saklanır. Hayvana kademeli alıştırmak ve yaprakları ölçülü vermek gerekir.
@@ -65,14 +65,14 @@ Yem pancarını nitrat ve oksalat birikimi açısından da bilmek gerekir: Gübr
 
 ## Yem pancarı planı: bir bakışta
 
-Ekimden hasada kadar işler uzun bir takvime yayılır; ilkbahar ekimi sonbahara kadar bakım ister. Aşağıdaki tablo, iş akışını özetler; ay adları bölgeye göre kayar.
+Ekimden hasada kadar işler uzun bir takvime yayılır; ilkbahar ekimi sonbahara kadar bakım ister. Aşağıdaki takvim şeridi, iş akışını özetler; ay adları bölgeye göre kayar.
 
 ::: takvim
-Toprak hazırlığı ve analiz | Ekimden önce derin işleme ve analiz | 3
-Ekim | Toprak ısınınca, sığ ve doğru aralıkla | 4
-Seyreltme ve çapa | Çıkıştan sonra; otları erken bastırın | 5
-Sulama ve bakım | Yaz boyunca düzenli ve derin nem | 4
-Hasat ve depolama | Dondan önce; yaprağı kesip kökü koruyun | 4
+Toprak hazırlığı ve analiz | 2-3
+Ekim (toprak ısınınca) | 3-4
+Seyreltme ve çapa | 4-5
+Sulama ve bakım | 6-9
+Hasat ve depolama (dondan önce) | 10-11
 :::
 
 ## Küçük işletmede yem pancarı yetiştirme
@@ -106,7 +106,7 @@ seo_baslik: Biralık Arpa Yetiştirme: Protein ve Azot Yönetimi
 seo_aciklama: Biralık arpa için asıl ölçüt düşük protein ve dolgun tanedir. Azot dozu, protein sınırı, sözleşme şartnamesi ve ekim zamanı için dikkat noktaları.
 ozet: Biralık arpa, yem arpasından farklı olarak düşük protein ve iri, dolgun tane istenen sözleşmeli bir üründür. Fazla azot proteini yükseltir; kuraklık stresi de yükseltebilir. Protein ölçütünü, azot yönetimini ve sözleşme şartnamesini okuma yollarını anlattık.
 etiketler: biralık arpa, malt arpası, protein oranı, azotlu gübre, sözleşmeli üretim, arpa ekimi, dolgun tane
-gorsel: bekliyor
+gorsel: p31-biralik-arpa
 gorsel_alt: Olgunlaşmış biralık arpa tarlasında başak ve dolgun taneler
 urunler: leonardit-organik-toprak-duzenleyici
 kisaca: Biralık arpa yetiştirmede hedef yüksek verimden çok, alıcının istediği düşük protein ve dolgun tanedir. Fazla azotlu gübre proteini artırır; bu yüzden azotu toprak analizine göre ve ölçülü verin, alıcının şartnamesindeki protein ve irilik sınırını ekimden önce öğrenin.

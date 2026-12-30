@@ -11,7 +11,7 @@ ozet: Çitlerin ve bordürlerin vazgeçilmezi şimşirde kahverengileşen yaprak
 etiketler: şimşir hastalıkları, şimşir bakımı, şimşir güvesi, çit bitkileri, bahçe hastalıkları
 gorsel: p5-simsir
 gorsel_alt: Yaprakları arasında yer yer kuruma görülen şimşir dalları
-urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, budama-makasi, leonardit-organik-toprak-duzenleyici
+urunler: florist-mantar-onleyici-bitki-spreyi-250-ml, leonardit-organik-toprak-duzenleyici
 kisaca: En sık görülen şimşir hastalıkları yaprak yanıklığı, dal ve kabuk kuruması ile kök çürüklüğüdür; şimşir güvesi ve akarlar da yaygın zararlılardır. Sık budanmış ve havasız çitler, yaprakları ıslatan sulama ve su tutan toprak hastalıkları kolaylaştırır. Havalandırma, kuru havada budama, hastalıklı dalların temizlenmesi ve dipten sulama en etkili önlemlerdir.
 @govde
 Şimşir hastalıkları, son yıllarda bahçe sahiplerinin en çok dert yandığı konulardan biri hâline geldi. Yıllardır yemyeşil duran bir şimşir çitinin bir köşesi önce sarımsı bir renge döner, ardından yapraklar kahverengileşip dökülür ve dallar çıplak kalır. Bazen de bir sabah yaprakların ağlarla örülmüş, yeşil tırtıllarla dolu olduğunu fark ederiz. Bu belirtilerin hepsi aynı nedenden kaynaklanmaz; mantar hastalıkları, kök sorunları, zararlılar ve hatta kışın soğuk rüzgârı birbirine benzeyen görüntüler oluşturabilir. Kış ayları, hem hastalıkların sessizce ilerlediği hem de bir sonraki sezon için önlem almanın en kolay olduğu dönemdir. Bu yazıda en sık görülen sorunları tek tek tanıtıyor, onları birbirinden nasıl ayıracağınızı ve şimşirlerinizi nasıl koruyacağınızı anlatıyoruz.
@@ -49,7 +49,7 @@ Kök çürüklüğünde ise belirtiler bitkinin tamamında görülür: yapraklar
 
 ## Zararlılar: şimşir güvesi ve akarlar
 
-Şimşir güvesi, son yıllarda ülkemizde de hızla yayılan bir zararlıdır. Tırtılları yaprakları yer, dalların arasını beyaz ağlarla örer ve kısa sürede bir çiti iskelete çevirebilir. İlk belirtiler genellikle çitin iç kısımlarında başladığı için gözden kaçar. İlkbahardan itibaren dalları aralayıp içeriye bakmak, ağ ve dışkı kümeleri aramak erken fark etmenizi sağlar. Az sayıdaki tırtılı elle toplamak, yoğun bulaşmalarda ise müşteri hizmetlerimizin önerilerine ve ürün etiketine uygun hareket etmek gerekir.
+Şimşir güvesi, son yıllarda ülkemizde de hızla yayılan bir zararlıdır. Tırtılları yaprakları yer, dalların arasını beyaz ağlarla örer ve kısa sürede bir çiti iskelete çevirebilir. İlk belirtiler genellikle çitin iç kısımlarında başladığı için gözden kaçar. İlkbahardan itibaren dalları aralayıp içeriye bakmak, ağ ve dışkı kümeleri aramak erken fark etmenizi sağlar. Az sayıdaki tırtılı elle toplamak, yoğun bulaşmalarda ise ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışıp ürün etiketine uygun hareket etmek gerekir.
 
 Akarlar ve yaprak pireleri ise yaprakların üzerinde ince, sarımsı noktalar ve uç yapraklarda kaşık gibi bir kıvrılma oluşturur. Genellikle bitkiyi öldürmezler; ama görünümü bozarlar ve bitkiyi zayıflatırlar.
 
@@ -62,8 +62,6 @@ Kış sonunda şimşirlerin güneye ve rüzgâra bakan yüzlerinde yaprakların 
 **Havalandırın:** Çitin iç kısımlarının hava almasını sağlayın. Yılda bir kez, iç kısımdaki ölü ve sık dalları seyreltmek, yaprakların daha çabuk kurumasını sağlar.
 
 **Kuru havada budayın:** Budamayı yağmursuz, kuru günlerde yapın; ıslak yapraklar hastalığın yayılmasını kolaylaştırır. Makasınızı hastalıklı bitkilerden sonra alkolle silin. Temiz ve keskin bir makas, ezilmeyen düzgün kesimler sağlar ve yaraların çabuk kapanmasına yardım eder.
-
-[ürün:budama-makasi]
 
 **Dipten sulayın:** Yağmurlama ile yaprakları ıslatmak yerine suyu toprağa verin. Sulamayı sabah saatlerinde yapın.
 
@@ -112,10 +110,10 @@ ozet: İlkbaharda yapraklardan önce açan dev çiçekleri ya da yaz boyu kokan 
 etiketler: manolya, manolya bakımı, süs ağaçları, çiçekli ağaçlar, fidan dikimi
 gorsel: p5-manolya
 gorsel_alt: Pembe beyaz çiçeklerle kaplanmış manolya ağaçları
-urunler: ortanca-bogurtlen-acelya-topragi, hasturk-kati-solucan-gubresi, dekoratif-buyuk-fiber-comlek-saksi-85x60-cm
+urunler: ortanca-bogurtlen-acelya-topragi, hasturk-kati-solucan-gubresi
 kisaca: Manolya, güneşli ya da yarı gölge, rüzgârdan korunaklı bir yer ve hafif asidik, organik maddece zengin, süzek bir toprak ister. Sonbaharda ya da kış sonunda dikilir; kökleri yüzeysel ve hassas olduğu için dibi çapalanmaz, malçlanır. İlk yıllarda düzenli sulanır. Budamaya pek ihtiyaç duymaz; gerekirse çiçeklenmeden sonra hafifçe budanır.
 @govde
-Manolya, ilkbaharın ilk ılık günlerinde henüz yaprak açmamış çıplak dallarını tabak büyüklüğünde pembe, mor ve beyaz çiçeklerle donatan, bahçelerin en gösterişli ağaçlarından biridir. Her dem yeşil türleri ise yaz boyunca parlak yaprakları arasında açan, limon kokulu kocaman beyaz çiçekleriyle parkları ve bahçeleri süsler. Bu kadar zarif görünmesine rağmen, doğru yere dikildiğinde oldukça dayanıklı ve uzun ömürlü bir ağaçtır. Yaprakların döküldüğü sonbahar ve kış ayları, yeni bir fidan dikmek için en uygun dönemdir. Bu yazıda manolya türlerini, yer ve toprak seçimini, dikimi, bakımı ve sık karşılaşılan sorunları anlatıyoruz.
+Manolya, ilkbaharın ilk ılık günlerinde henüz yaprak açmamış çıplak dallarını tabak büyüklüğünde pembe, mor ve beyaz çiçeklerle donatan, bahçelerin en gösterişli ağaçlarından biridir. Her dem yeşil türleri ise yaz boyunca parlak yaprakları arasında açan, limon kokulu kocaman beyaz çiçekleriyle parkları ve bahçeleri süsler. Bu kadar zarif görünmesine rağmen, doğru yere dikildiğinde oldukça dayanıklı ve uzun ömürlü bir ağaçtır. Yaprakların döküldüğü sonbahar ve kış ayları, yeni bir fidan dikmek için en uygun dönemdir.
 
 ## Manolya türlerini tanıyalım
 
@@ -202,7 +200,7 @@ gorsel_alt: Şeffaf saksıda ve saksının dışında orkide kökleri
 urunler: gartengold-orkide-topragi, florist-konsantre-orkide-besini, orkide-topragi-besini-bakim-seti
 kisaca: Orkide hava kökleri, doğada ağaç kabuklarına tutunan orkidelerin havadaki nemi ve besinleri almasını sağlayan doğal köklerdir; sağlıklı bitkinin işaretidir ve kesilmez. Kökler kuruyken gümüşi, ıslakken yeşildir. Yalnızca kurumuş, içi boş ya da kahverengi ve yumuşak, çürümüş kökler temiz bir makasla kesilir.
 @govde
-Orkide hava kökleri, evinde orkide yetiştiren hemen herkesin bir gün karşılaştığı ve çoğu zaman endişelendiği bir durumdur. Saksının kenarından, yaprakların arasından ya da gövdenin dibinden dışarıya doğru uzanan kalın, gümüşi kökler, ilk bakışta bitkinin saksısına sığmadığını ya da bir sorun yaşadığını düşündürür. Pek çok kişi bu kökleri düzgün görünmedikleri için keser ya da zorla saksının içine sokmaya çalışır. Oysa bu kökler, orkidenin doğasının bir parçasıdır ve çoğu zaman bitkinin sağlıklı olduğunun işaretidir. Kalorifer yanan evlerde havanın kuruduğu kış aylarında hava kökleri daha da belirgin hâle gelir. Bu yazıda bu köklerin neden oluştuğunu, hangi durumlarda kesilmesi gerektiğini ve köklerden bitkinizin sağlığını nasıl okuyacağınızı anlatıyoruz.
+Orkide hava kökleri, evinde orkide yetiştiren hemen herkesin bir gün karşılaştığı ve çoğu zaman endişelendiği bir durumdur. Saksının kenarından, yaprakların arasından ya da gövdenin dibinden dışarıya doğru uzanan kalın, gümüşi kökler, ilk bakışta bitkinin saksısına sığmadığını ya da bir sorun yaşadığını düşündürür. Pek çok kişi bu kökleri düzgün görünmedikleri için keser ya da zorla saksının içine sokmaya çalışır. Oysa bu kökler, orkidenin doğasının bir parçasıdır ve çoğu zaman bitkinin sağlıklı olduğunun işaretidir. Kalorifer yanan evlerde havanın kuruduğu kış aylarında hava kökleri daha da belirgin hâle gelir.
 
 ## Orkide hava kökleri neden oluşur?
 
@@ -300,7 +298,7 @@ gorsel_alt: Taze ve parlak maydanoz yaprakları
 urunler: genis-yaprak-maydanoz-fidesi-12-adet, kivircik-maydanoz-fidesi-12-adet, altinvadi-toros-maydanozu-tohumu-10-gr, arzuman-giant-italiana-maydanoz-tohumu-25-gr, solucan-gubreli-sebze-topragi
 kisaca: Maydanoz, serin havayı seven ve tohumdan kolay yetişen bir yeşilliktir; tohumları 2–4 haftada yavaş çimlenir, ekimden önce bir gece ılık suda ıslatmak çimlenmeyi hızlandırır. Bahçede ilkbahar ve sonbaharda, saksıda yıl boyu ekilebilir. Organik maddece zengin, nemli toprak ve günde birkaç saat güneş ister. Hasatta dış saplar dipten kesilir.
 @govde
-Maydanoz yetiştirme, mutfak bahçesine yeni başlayanların en çok tercih ettiği işlerden biridir. Salatadan çorbaya, köfteden mezeye kadar sofranın her köşesinde yeri olan bu yeşillik, bahçede de balkonda da kolayca yetişir. Bir kez ekildiğinde aylar boyunca kesip kullanabileceğiniz taze yapraklar verir. Tek zorluğu, tohumlarının çok yavaş çimlenmesidir; pek çok kişi birkaç hafta bekledikten sonra tohumların çıkmadığını düşünüp vazgeçer. Kış ayları ise maydanozun en değerli olduğu dönemdir: serin havayı seven bu bitki, korunaklı bir bahçe köşesinde ya da aydınlık bir pencere önünde kış boyunca yaprak vermeye devam eder. Bu yazıda tohumdan hasada kadar bütün aşamaları adım adım anlatıyoruz.
+Maydanoz yetiştirme, mutfak bahçesine yeni başlayanların en çok tercih ettiği işlerden biridir. Salatadan çorbaya, köfteden mezeye kadar sofranın her köşesinde yeri olan bu yeşillik, bahçede de balkonda da kolayca yetişir. Bir kez ekildiğinde aylar boyunca kesip kullanabileceğiniz taze yapraklar verir. Tek zorluğu, tohumlarının çok yavaş çimlenmesidir; pek çok kişi birkaç hafta bekledikten sonra tohumların çıkmadığını düşünüp vazgeçer. Kış ayları ise maydanozun en değerli olduğu dönemdir: serin havayı seven bu bitki, korunaklı bir bahçe köşesinde ya da aydınlık bir pencere önünde kış boyunca yaprak vermeye devam eder.
 
 ## Maydanozu tanıyalım
 
@@ -390,7 +388,7 @@ gorsel_alt: Su dolu kapta yetişen şans bambusu sapları
 urunler: hg-kil-bilyesi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, genel-saksi-topragi-ozel-karisim
 kisaca: Şans bambusu (Dracaena sanderiana) gerçek bir bambu değil, suda da toprakta da yetişebilen bir dracaenadır. Parlak ama dolaylı ışık ister; doğrudan güneş yaprakları yakar. Suda yetiştirilirken su haftada bir değiştirilir ve kökler hep suyun içinde kalır. Sararmanın en sık nedenleri kirli ya da klorlu su, aşırı güneş ve fazla gübredir.
 @govde
-Şans bambusu, ofis masalarının, mutfak tezgâhlarının ve banyo raflarının en sevilen bitkilerinden biridir. Spiral şekilde kıvrılmış ya da kat kat dizilmiş yeşil sapları, cam bir vazoda yalnızca suyla yıllarca yaşayabilmesi ve az ışığa dayanması, onu bitki bakımıyla yeni tanışanlar için ideal bir başlangıç yapar. Uzak Doğu kültüründe uğur getirdiğine inanıldığı için sıkça hediye olarak verilir; özellikle yılbaşı ve yeni yıl dönemlerinde evlere çokça girer. Yine de bu kolay bitkinin de sapları sararabilir, yaprak uçları kahverengileşebilir. Bu yazıda suda ve toprakta bakımını, sararmanın nedenlerini ve bitkinizi nasıl çoğaltacağınızı anlatıyoruz.
+Şans bambusu, ofis masalarının, mutfak tezgâhlarının ve banyo raflarının en sevilen bitkilerinden biridir. Spiral şekilde kıvrılmış ya da kat kat dizilmiş yeşil sapları, cam bir vazoda yalnızca suyla yıllarca yaşayabilmesi ve az ışığa dayanması, onu bitki bakımıyla yeni tanışanlar için ideal bir başlangıç yapar. Uzak Doğu kültüründe uğur getirdiğine inanıldığı için sıkça hediye olarak verilir; özellikle yılbaşı ve yeni yıl dönemlerinde evlere çokça girer. Yine de bu kolay bitkinin de sapları sararabilir, yaprak uçları kahverengileşebilir.
 
 ## Şans bambusunu tanıyalım
 
@@ -485,7 +483,7 @@ gorsel_alt: Saksıda mor çiçekli Afrika menekşesi
 urunler: hg-menekse-topragi, tarim-perliti, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Menekşe toprağı hafif, havadar, nemi tutan ama suyu bekletmeyen ve hafif asidik (pH 6–6,5) olmalıdır. Torf ya da kokopit, perlit ve az miktarda vermikülit ya da solucan gübresinden oluşan karışımlar idealdir. Ağır bahçe toprağı ve sıkışan genel saksı toprakları kök çürümesine yol açar. Toprak yılda bir yenilenir, saksı küçük tutulur.
 @govde
-Menekşe toprağı, Afrika menekşesi yetiştirmenin en çok gözden kaçan ama başarıyı en çok etkileyen konusudur. Pek çok kişi bu küçük ve sevimli bitkiyi aldıktan kısa süre sonra yapraklarının yumuşadığını, sapların dipten çürüdüğünü ya da bitkinin çiçek açmayı bıraktığını görür. Bu sorunların büyük çoğunluğunun kökeninde yanlış toprak ve ona bağlı olarak köklerin havasız kalması yatar. Afrika menekşesinin kökleri çok ince, yüzeysel ve hassastır; ağır, sıkışan ve uzun süre ıslak kalan bir toprakta nefes alamaz. Kış aylarında bitki daha az su tükettiği için bu sorun daha da belirginleşir. Bu yazıda doğru toprağın özelliklerini, kendi karışımınızı nasıl hazırlayacağınızı, saksı seçimini ve toprak yenilemeyi anlatıyoruz.
+Menekşe toprağı, Afrika menekşesi yetiştirmenin en çok gözden kaçan ama başarıyı en çok etkileyen konusudur. Pek çok kişi bu küçük ve sevimli bitkiyi aldıktan kısa süre sonra yapraklarının yumuşadığını, sapların dipten çürüdüğünü ya da bitkinin çiçek açmayı bıraktığını görür. Bu sorunların büyük çoğunluğunun kökeninde yanlış toprak ve ona bağlı olarak köklerin havasız kalması yatar. Afrika menekşesinin kökleri çok ince, yüzeysel ve hassastır; ağır, sıkışan ve uzun süre ıslak kalan bir toprakta nefes alamaz. Kış aylarında bitki daha az su tükettiği için bu sorun daha da belirginleşir.
 
 ## Afrika menekşesinin kökleri neden hassas?
 
@@ -581,10 +579,10 @@ ozet: Büyük bitkiler ve ağaçlar için saksı seçerken ağırlık, dayanıkl
 etiketler: fiber saksı, büyük saksı, dekoratif saksı, dış mekân saksısı, saksı seçimi
 gorsel: p5-fiber-saksi
 gorsel_alt: Terasta büyük saksıda yetişen genç ağaç
-urunler: dekoratif-kure-fiber-saksi-50x40-cm, dekoratif-lale-fiber-saksi-46x60-cm, oval-fiber-separator-saksi-100x25x70-cm
+urunler: genel-saksi-topragi-ozel-karisim, hg-premium-elenmis-kirmizi-pomza-lav-tasi-8-16-mm-35-lt
 kisaca: Fiber saksı, cam elyafı ya da benzeri liflerin reçine ve mineral dolgularla birleştirilmesiyle üretilen, hafif ama sağlam bir saksı türüdür. Toprak ve seramik saksılara göre çok daha hafiftir, dona ve güneşe dayanıklıdır, kolay kırılmaz. Büyük bitkiler, ağaçlar, teraslar ve iç mekânlar için uygundur; drenaj deliği açılarak kullanılmalıdır.
 @govde
-Fiber saksı, son yıllarda teraslarda, balkonlarda, otel ve ofis girişlerinde ve evlerin salonlarında giderek daha sık gördüğümüz bir saksı türüdür. Büyük bir bitki ya da ağaç için saksı seçerken çoğumuz iki seçenek arasında kalırız: ağır ama doğal görünümlü pişmiş toprak ve seramik saksılar ya da hafif ama zamanla güneşte solan ve çatlayan plastik saksılar. Bu saksılar, iki grubun arasındaki boşluğu dolduran, hem hafif hem de dayanıklı bir seçenek sunar. Kış ayları ise saksı malzemesinin en çok sınandığı dönemdir: donan toprak genişler, ince duvarlı saksılar çatlar, ağır saksıları korunaklı bir köşeye taşımak zorlaşır. Bu yazıda bu saksıların ne olduğunu, avantajlarını ve bitkinize uygun modeli nasıl seçeceğinizi anlatıyoruz.
+Fiber saksı, son yıllarda teraslarda, balkonlarda, otel ve ofis girişlerinde ve evlerin salonlarında giderek daha sık gördüğümüz bir saksı türüdür. Büyük bir bitki ya da ağaç için saksı seçerken çoğumuz iki seçenek arasında kalırız: ağır ama doğal görünümlü pişmiş toprak ve seramik saksılar ya da hafif ama zamanla güneşte solan ve çatlayan plastik saksılar. Bu saksılar, iki grubun arasındaki boşluğu dolduran, hem hafif hem de dayanıklı bir seçenek sunar. Kış ayları ise saksı malzemesinin en çok sınandığı dönemdir: donan toprak genişler, ince duvarlı saksılar çatlar, ağır saksıları korunaklı bir köşeye taşımak zorlaşır.
 
 ## Fiber saksı nedir?
 
@@ -626,11 +624,7 @@ Saksı hacmine göre ne kadar toprak gerektiğini hesaplamak için [saksıya ka�
 
 Küre formlu modeller, iç mekânda yumuşak ve dengeli bir görünüm sağlar; geniş tabanları sayesinde devrilmeye karşı da sağlamdır.
 
-[ürün:dekoratif-kure-fiber-saksi-50x40-cm]
-
 Uzun ve ince formlu lale tipi modeller, giriş kapılarının iki yanında ve dar köşelerde dikey bir vurgu oluşturur; uzun yapılı bitkiler ve sarkan türler için idealdir.
-
-[ürün:dekoratif-lale-fiber-saksi-46x60-cm]
 
 ## Separatör saksılar: bölme ve çit
 
@@ -680,7 +674,7 @@ gorsel_alt: Kışın yapraklarını dökmüş asma sıraları
 urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hasturk-humix-sivi-humik-asit
 kisaca: Bağ gübreleme, kışın dinlenme döneminde yapılan organik taban gübrelemesiyle başlar: yanmış ahır gübresi, kompost ve solucan gübresi sıra aralarına ve omca diplerine serilir. İlkbaharda sürgünler başlarken ölçülü azot, tane tutumundan sonra potasyum önem kazanır. Aşırı azot fazla yaprak ve hastalık getirir; dengeli besleme verimi ve tadı artırır.
 @govde
-Bağ gübreleme, asmadan iyi bir hasat almanın en temel adımlarından biridir. Asma, çok yıllık ve derin köklü bir bitki olduğu için toprağın besin durumu yıllar içinde verimi ve üzümün kalitesini doğrudan etkiler. Yetersiz beslenen asmalar zayıf sürgün verir, salkımları küçük kalır; aşırı beslenen asmalar ise yaprağa kaçar, hastalıklara açık hâle gelir ve üzümün tadı düşer. Doğru zamanda, doğru gübreyle ve doğru miktarda yapılan besleme ise hem verimi hem de üzümün şeker ve aromasını artırır. Yaprakların döküldüğü kış ayları, bağda gübreleme yılının başladığı dönemdir. Bu yazıda bağ gübrelemenin takvimini, kullanılan gübreleri, besin dengesini ve bahçesinde birkaç asması olanlar için pratik önerileri anlatıyoruz.
+Bağ gübreleme, asmadan iyi bir hasat almanın en temel adımlarından biridir. Asma, çok yıllık ve derin köklü bir bitki olduğu için toprağın besin durumu yıllar içinde verimi ve üzümün kalitesini doğrudan etkiler. Yetersiz beslenen asmalar zayıf sürgün verir, salkımları küçük kalır; aşırı beslenen asmalar ise yaprağa kaçar, hastalıklara açık hâle gelir ve üzümün tadı düşer. Doğru zamanda, doğru gübreyle ve doğru miktarda yapılan besleme ise hem verimi hem de üzümün şeker ve aromasını artırır. Yaprakların döküldüğü kış ayları, bağda gübreleme yılının başladığı dönemdir.
 
 ## Asmanın besin ihtiyacını tanıyalım
 
@@ -776,10 +770,10 @@ ozet: Sert çekirdekli meyve ağaçlarının gövde ve dallarında beliren amber
 etiketler: zamk akması, kayısı ağacı, şeftali ağacı, kiraz ağacı, meyve ağacı bakımı
 gorsel: p5-zamk
 gorsel_alt: Kiraz dalında amber renkli zamk damlaları
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
+urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Zamk akması, kayısı, şeftali, kiraz, erik ve badem gibi sert çekirdekli ağaçların yaraya, strese ve hastalığa verdiği bir tepkidir. Başlıca nedenler mekanik yaralar, don çatlakları, yanlış zamanda budama, su biriken toprak, hastalıklar ve kabuk altı zararlılarıdır. Önce neden bulunur, sonra ağacın stresi azaltılır.
 @govde
-Zamk akması, kayısı, şeftali, kiraz ve erik yetiştirenlerin sıkça karşılaştığı ve çoğu zaman telaşla karşıladığı bir durumdur. Gövdede ya da dallarda, bazen de meyvelerin üzerinde, amber renkli, önce yumuşak ve yapışkan, sonra sertleşen damlalar ve kümeler belirir. Bu akıntı tek başına bir hastalık değil, ağacın bir yaraya, strese ya da hastalığa karşı verdiği savunma tepkisidir. Bu yüzden asıl önemli olan, akıntıyı neyin tetiklediğini bulmaktır. Kış ayları, hem don çatlaklarının ve budama yaralarının oluştuğu hem de ağaçları yakından inceleyip önlem almanın en kolay olduğu dönemdir. Bu yazıda zamk akmasının nedenlerini, belirtileri birbirinden nasıl ayıracağınızı ve ağacınızı nasıl koruyacağınızı anlatıyoruz.
+Zamk akması, kayısı, şeftali, kiraz ve erik yetiştirenlerin sıkça karşılaştığı ve çoğu zaman telaşla karşıladığı bir durumdur. Gövdede ya da dallarda, bazen de meyvelerin üzerinde, amber renkli, önce yumuşak ve yapışkan, sonra sertleşen damlalar ve kümeler belirir. Bu akıntı tek başına bir hastalık değil, ağacın bir yaraya, strese ya da hastalığa karşı verdiği savunma tepkisidir. Bu yüzden asıl önemli olan, akıntıyı neyin tetiklediğini bulmaktır. Kış ayları, hem don çatlaklarının ve budama yaralarının oluştuğu hem de ağaçları yakından inceleyip önlem almanın en kolay olduğu dönemdir.
 
 ## Zamk akması nedir?
 
@@ -811,8 +805,6 @@ Sert çekirdekli meyve ağaçları, yaralara diğer meyve ağaçlarından daha h
 
 Kesimleri temiz ve keskin bir makas ya da testereyle, dalın gövdeye bağlandığı kabarık halkanın hemen dışından yapın; dal kütükleri bırakmayın ve kabuğu yırtmayın. Hastalıklı bir dalı kestikten sonra aletleri alkolle silin.
 
-[ürün:budama-makasi]
-
 Budama makası seçerken nelere dikkat edileceğini [budama makası seçimi](/budama-makasi-secimi) yazımızda ayrıntılı olarak anlattık.
 
 ## Toprak ve kök sağlığı
@@ -827,7 +819,7 @@ Dengeli beslenen ağaçlar strese daha dayanıklıdır. Kışın ağaç dibine v
 
 Bakteriyel kanserde dallarda ve gövdede çökük, koyu renkli yaralar oluşur ve bu yaraların çevresinden bol miktarda zamk akar. İlkbaharda yapraklarda küçük lekeler ve bu lekelerin düşmesiyle oluşan delikler de görülebilir. Monilya gibi mantar hastalıkları ise çiçek ve sürgünlerde yanıklığa, dal uçlarında kurumaya ve kuruyan kısımların dibinde zamk akmasına yol açar. Şeftalide görülen bir başka yaygın hastalık için [şeftali yaprak kıvırcıklığı](/seftali-yaprak-kivircikligi) yazımıza göz atabilirsiniz.
 
-Kabuk altında beslenen böcekler de zamklanmaya neden olur. Akıntının içinde ince talaş ya da kırıntı, kabukta küçük yuvarlak delikler görüyorsanız, kabuk altında bir zararlı olabilir. Hastalık ya da zararlıdan şüphelendiğiniz durumlarda, müşteri hizmetlerimizden fotoğrafla destek alabilirsiniz; mücadele yöntemi etkene göre değişir.
+Kabuk altında beslenen böcekler de zamklanmaya neden olur. Akıntının içinde ince talaş ya da kırıntı, kabukta küçük yuvarlak delikler görüyorsanız, kabuk altında bir zararlı olabilir. Hastalık ya da zararlıdan şüphelendiğiniz durumlarda teşhis ve mücadele için ziraat mühendisine ya da il/ilçe tarım müdürlüğüne danışın; yöntem etkene göre değişir.
 
 ## Zamk akan yara nasıl temizlenir?
 
@@ -871,10 +863,10 @@ ozet: Kurağa dayanıklılığı ve değerli meyvesiyle badem, son yıllarda en 
 etiketler: badem bahçesi, badem yetiştirme, fidan dikimi, meyve bahçesi, tozlayıcı çeşit
 gorsel: p5-badem
 gorsel_alt: Çiçek açmış badem ağaçlarının bulunduğu bahçe
-urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, budama-makasi
+urunler: kati-solucan-gubresi-20-kg, leonardit-organik-toprak-duzenleyici, hg-fidan-topragi
 kisaca: Badem bahçesi kurarken en önemli karar, bölgenin geç donlarına göre geç çiçek açan çeşit seçmek ve çoğu çeşidin kendine verimsiz olduğunu bilerek uyumlu tozlayıcı çeşitlerle birlikte dikmektir. Badem süzek, derin ve su tutmayan toprak ister. Fidanlar kasım–şubat arasında, sıra arası 5–6 m, sıra üzeri 4–5 m mesafeyle dikilir.
 @govde
-Badem bahçesi kurmak, son yıllarda hem çiftçilerin hem de hobi bahçesi sahiplerinin en çok merak ettiği konulardan biri hâline geldi. Badem kurağa dayanıklı, uzun ömürlü ve meyvesi değerli bir ağaçtır; doğru kurulmuş bir bahçe onlarca yıl verim verir. Ancak badem, erken çiçek açan bir ağaç olduğu için ilkbahar donlarından kolayca zarar görür ve çeşitlerin çoğu kendi çiçek tozuyla meyve bağlayamaz. Bu iki özelliği bilmeden kurulan bahçeler, yıllarca bakıldıktan sonra beklenen verimi vermeyebilir. Fidan dikiminin en uygun dönemi olan kış ayları, bahçe planını yapmak ve fidanları toprakla buluşturmak için doğru zamandır. Bu yazıda yer ve çeşit seçiminden dikime, ilk yılların bakımından budamaya kadar bütün adımları anlatıyoruz.
+Badem bahçesi kurmak, son yıllarda hem çiftçilerin hem de hobi bahçesi sahiplerinin en çok merak ettiği konulardan biri hâline geldi. Badem kurağa dayanıklı, uzun ömürlü ve meyvesi değerli bir ağaçtır; doğru kurulmuş bir bahçe onlarca yıl verim verir. Ancak badem, erken çiçek açan bir ağaç olduğu için ilkbahar donlarından kolayca zarar görür ve çeşitlerin çoğu kendi çiçek tozuyla meyve bağlayamaz. Bu iki özelliği bilmeden kurulan bahçeler, yıllarca bakıldıktan sonra beklenen verimi vermeyebilir. Fidan dikiminin en uygun dönemi olan kış ayları, bahçe planını yapmak ve fidanları toprakla buluşturmak için doğru zamandır.
 
 ## Badem bahçesi için yer seçimi
 

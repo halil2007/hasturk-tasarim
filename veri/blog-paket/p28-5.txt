@@ -9,7 +9,7 @@ seo_baslik: Permakültür Nedir? Küçük Bahçeye Uygulanabilir İlkeler
 seo_aciklama: Permakültür nedir? Doğayı örnek alan bahçe tasarımının ilkeleri, bölge sistemi, malç, kompost ve çok katmanlı dikim; küçük bir bahçeye adım adım uygulama.
 ozet: Permakültür, doğadaki ilişkileri örnek alan, uzun vadeli ve kendini besleyen bahçe tasarımı yaklaşımıdır. Gözlemle başlayan ilkelerini, bölge (zon) sistemini, malç, kompost ve çok katmanlı dikim gibi uygulamaları ve küçük bahçede nereden başlanacağını anlattık.
 etiketler: permakültür, sürdürülebilir bahçe, bölge sistemi, malç, kompost, çok katmanlı bahçe
-gorsel: bekliyor
+gorsel: p28-permakultur-nedir
 gorsel_alt: Kalın malçla örtülmüş toprakta birlikte yetişen sebze, aromatik bitki ve meyve fidanı sıraları
 urunler: hasturk-kati-solucan-gubresi, biochar-mese-odunu-bazli-karbon-toprak-duzenleyici, leonardit-organik-toprak-duzenleyici
 kisaca: Permakültür, doğal ekosistemlerin ilişkilerini örnek alarak yiyecek üreten, uzun ömürlü ve düşük girdili bahçe tasarlama yaklaşımıdır. Başlangıç noktası gözlemdir: güneşi, suyu, rüzgârı bir yıl izlemek. Küçük bahçede kompost, malç, yağmur suyu toplama ve eşlik eden bitkilerle başlanır; her yeri bir anda dönüştürmek gerekmez.
@@ -101,7 +101,7 @@ seo_baslik: Sevgililer Günü Bitki Hediyesi: Uzun Ömürlü Saksı Bitkisi
 seo_aciklama: Sevgililer Günü bitki hediyesi olarak çiçek yerine hangi saksı bitkisi verilir? Orkide, antoryum, sıklamen ve sukulent; ışık, sulama ve hayvan güvenliği.
 ozet: Sevgililer Günü'nde kesme çiçek birkaç günde solar; saksı bitkisi aylarca, bazen yıllarca yaşar. Orkide, antoryum, sukulent, sıklamen gibi uzun ömürlü hediye seçeneklerini, her birinin ışık ve sulama ihtiyacını, evcil hayvan güvenliğini ve hediye ederken ekleyeceğiniz bakım notunu anlattık.
 etiketler: sevgililer günü, bitki hediyesi, saksı bitkisi, orkide, antoryum, sukulent, hediye fikirleri
-gorsel: bekliyor
+gorsel: p28-sevgililer-gunu
 gorsel_alt: Kırmızı kurdele bağlı beyaz seramik saksıda çiçek açmış pembe orkide ve yanında küçük hediye notu
 urunler: orkide-topragi-besini-bakim-seti, kaktus-sukulent-3lu-dikim-bakim-seti, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini
 kisaca: Sevgililer Günü bitki hediyesi için orkide, antoryum, sıklamen ve kolay sukulentler uzun ömürlü seçeneklerdir; kesme çiçeğin aksine haftalarca çiçekte kalırlar ve bakılırsa yıllarca yaşarlar. Hediye almadan önce alıcının evinin ışığını, evcil hayvanı olup olmadığını ve bitki bakma alışkanlığını düşünün; yanına kısa bir bakım notu koyun.
@@ -118,14 +118,14 @@ Bu üç soruya göre bitki seçmek, hediyenin uzun yaşamasını sağlar. Illino
 
 | Bitki | Çiçek süresi | Işık | Sulama | Evcil hayvan |
 |---|---|---|---|---|
-| Orkide (Phalaenopsis) | Haftalar, bazen aylar | Parlak, dolaylı | Kabuk kuruyunca | Güvenli sayılmaz; veterinere danışın |
+| Orkide (Phalaenopsis) | Haftalar, bazen aylar | Parlak, dolaylı | Kabuk kuruyunca | Genelde zehirsiz sayılır; yine de kemirtmeyin |
 | Antoryum | Aylarca | Parlak, dolaylı | Üst toprak kuruyunca | Zehirli; uzak tutun |
 | Sıklamen | 6–10 hafta | Serin, parlak | Alttan sulama | Zehirli olabilir |
 | Atatürk çiçeği | Aylarca (renkli yapraklar) | Parlak | Ölçülü | Hayvana zararlı olabilir |
 | Sukulent, kaktüs | Yıl boyu yaprak, ara sıra çiçek | Güneşli pencere | Çok seyrek | Çoğu türde dikkat |
 | Yılan bitkisi | Çiçek beklenmez, yaprak güzeli | Az ışıkta da yaşar | Seyrek | Zehirli olabilir |
 
-Çiçek süreleri bakım koşullarına göre değişir. Gardening Know How ve diğer popüler kaynaklarda orkidelerin birkaç hafta, bazen aylarca çiçekte kalabileceği anlatılıyor; bu süre bitkinin ışığa, sıcaklığa ve doğru sulamaya bağlıdır. Antoryum için de uzun ömürlü, mumsu çiçekler anılıyor. Hayvan güvenliği konusunda tek tek bitkiler için veteriner hekime ya da güvenilir bir zehirli bitki veri tabanına danışın; tablodaki notlar yalnızca bir uyarıdır.
+Çiçek süreleri bakım koşullarına göre değişir. Bahçe kaynaklarında orkidelerin birkaç hafta, bazen aylarca çiçekte kalabileceği anlatılıyor; bu süre bitkinin ışığa, sıcaklığa ve doğru sulamaya bağlıdır. Antoryum için de uzun ömürlü, mumsu çiçekler anılıyor. Hayvan güvenliği konusunda tek tek bitkiler için veteriner hekime ya da güvenilir bir zehirli bitki veri tabanına danışın; tablodaki notlar yalnızca bir uyarıdır.
 
 ## Yeni başlayan için en kolay seçenekler
 
@@ -182,9 +182,9 @@ seo_baslik: Sera Havalandırması ve Nem Kontrolü: Pencere Alanı
 seo_aciklama: Sera havalandırması nasıl planlanır? Çatı ve yan pencere alanı, rüzgâr yönü, fan ihtiyacı, nem ve sıcaklık kontrolü ile ilkbaharda pencere zamanlaması.
 ozet: Sera havalandırması, sıcaklığı ve nemi dengeleyen en önemli iklim aracıdır. Çatı ve yan pencere alanının nasıl hesaplanacağını, rüzgârı kullanmayı, ne zaman fan gerektiğini, günlük açma-kapama düzenini ve nem kontrolünü anlattık.
 etiketler: sera havalandırması, sera nemi, çatı penceresi, yan pencere, sera sıcaklığı, hobi serası
-gorsel: bekliyor
+gorsel: p28-sera-havalandirmasi
 gorsel_alt: Çatı penceresi açık plastik örtülü bir seranın içinde sıra sıra sebze fideleri ve duvarda termometre
-urunler: sebze-yatagi-kemer-tipi-bitki-destek-unitesi-iki-yatak-arasina-yesil-tunel, hg-bol-verimli-sebze-topragi, uzman-2-lt-basincli-el-puskurtucu
+urunler: yaprak-mentese-6-vidali-galvaniz-yapi-kapi-ve-pencere-kanatlari-icin, galvaniz-moduler-sera-iskeleti-olimpos-1-58-x-2-35-m-3-7-m2-hobi-bahce-serasi, uzman-2-lt-basincli-el-puskurtucu
 kisaca: Sera havalandırması için çatı ve yan pencere alanlarının her biri taban alanının yaklaşık yüzde 15–20'si kadar olmalıdır. Çatı pencereleri rüzgârın ters yönüne açılır, yan pencereler yağmurda ya da sert rüzgârda yedek olur. Hava akışı sıcaklığı ve nemi birlikte düşürür; kapalı bir serada nem ve hastalık hızla artar.
 @govde
 Güneşli bir şubat öğleninde kapalı bir sera, bahçede en çabuk ısınan yerdir. Dışarıda 10 derece, içeride 35 dereceyi görmek şaşırtıcı değildir. Sera havalandırması işte bu yüzden seranın en önemli düzenekidir: Fazla sıcaklığı atar, nemi düşürür, bitkiye taze hava ve karbondioksit getirir. Doğru planlanmış bir havalandırma, ısıtma ya da gölgeleme kadar önem taşır. Aşağıda sera havalandırmasını tasarım, yönetim ve nem kontrolü olarak üç adımda anlatıyoruz.
@@ -231,8 +231,6 @@ Termostatlı otomatik pencere açıcılar bu işi kendiliğinden yapar ve çok b
 
 Küçük, pencereleri az bir serada ya da rüzgârsız yaz günlerinde doğal havalandırma yetmeyebilir. Bu durumda bir egzoz fanı sıcak havayı çeker, karşı duvardaki giriş aralığından taze hava gelir. Fan, pencere açık iken çalıştırılmalıdır; kapalı serada fan havayı çekemez. Fanın gücünü seranın hacmine göre seçin; Connecticut Üniversitesi fan soğutmalı seralar için taban alanının her metrekaresi başına dakikada yaklaşık 2,4–3 m³ yaz havalandırma kapasitesi veriyor (metrekare başına 8–10 fit küp); yani yaz havalandırması bol hava ister. İç hava karıştırması için küçük vantilatörler de fiyat ve elektrik açısından ekonomik bir tamamlayıcıdır.
 
-[ürün:uzman-2-lt-basincli-el-puskurtucu]
-
 ## Nem kontrolü
 
 Nemi izlemek için serada bir termometre-nem ölçer bulundurun. Fide ve çimlenme döneminde yüksek nem uygundur; ama gelişen bitkide uzun süre yüzde 85–90'ın üzerinde nem mantar hastalıklarına yol açar. Nemi düşürmenin en kolay yolları şunlardır: sabah erkenden sulama, serin saatlerde damla sulama kullanma, bitkileri birbirine fazla yaklaştırmama ve zemini bir parça çakıl ya da kuru bir tabakayla kaplama. Camda yoğuşma, gece soğuğunda iç nemin yüksek olduğunun göstergesidir; havalandırmayı artırmak bunu azaltır.
@@ -241,7 +239,9 @@ Seranın hastalık yönünü ayrıca ele alacağımız yazıda, havalandırmayla
 
 ## Rüzgâr ve bakım
 
-Pencere kollarını, menteşeleri ve bağlantıları sezon başında yağlayın; sert rüzgârda açık bırakılan çatı penceresi zarar görür. Sızdıran ya da iyi kapanmayan pencereler kış ısı kaybına yol açar. Örtü malzemesindeki yırtıklar da iç iklimi bozar. Sezon başında bir tur atıp açılıp kapanan her parçayı denemek, ilk sıcak gün çıkmadan sorunları yakalar.
+Pencere kollarını, menteşeleri ve bağlantıları sezon başında yağlayın; sert rüzgârda açık bırakılan çatı penceresi zarar görür. Sızdıran ya da iyi kapanmayan pencereler kış ısı kaybına yol açar. Örtü malzemesindeki yırtıklar da iç iklimi bozar. Sezon başında bir tur atıp açılıp kapanan her parçayı denemek, ilk sıcak gün çıkmadan sorunları yakalar. Yıpranmış menteşeyi değiştirmek de bu kontrolün parçasıdır: Galvaniz yapılar için satılan 6 vidalı yaprak menteşe, ürün açıklamasına göre sera ve kümes gibi galvaniz profil yapılarda kapı ve pencere kanatlarını taşır ve yıpranan menteşenin yerine takılır.
+
+[ürün:yaprak-mentese-6-vidali-galvaniz-yapi-kapi-ve-pencere-kanatlari-icin]
 @sss
 S: Sera havalandırması için pencere alanı ne kadar olmalı?
 C: Çatı ve yan pencerelerin her birinin alanı taban alanının yaklaşık yüzde 15–20'si kadar olmalıdır. Alabama Üniversitesi sıcak yazlarda yüzde 25'e kadar çıkmayı önerir. 10 m²'lik seranın çatı penceresi yaklaşık 1,5–2 m² olmalıdır.
@@ -266,7 +266,7 @@ seo_baslik: Meyve Gözü Oluşumu İçin Gübreleme: Ne Zaman Yapılır?
 seo_aciklama: Meyve gözü oluşumu için gübreleme ne zaman yapılır? Çiçek gözünün yazın oluştuğunu, azot dengesini, hasat sonrası beslenmeyi ve fazla azotun zararını anlatır.
 ozet: Meyve ağaçlarında çiçek gözleri, çiçek açmadan önceki yaz–sonbahar döneminde oluşur ve ertesi yılın ürününü belirler. Bu dönemde azot dengesini, hasat sonrası beslenmeyi, fazla azot ve aşırı budamanın zararını, analizle gübre planı yapmayı anlattık.
 etiketler: meyve gözü, çiçek tomurcuğu, gübreleme, azot dengesi, hasat sonrası gübre, meyve verimi
-gorsel: bekliyor
+gorsel: p28-meyve-gozu
 gorsel_alt: Elma dalında kış tomurcukları: sivri yaprak gözleri yanında yuvarlak şişkin çiçek gözleri
 urunler: hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici, hasturk-sivi-solucan-gubresi
 kisaca: Meyve gözü oluşumu için gübreleme, ağacın ertesi yılın çiçek gözlerini kurduğu yaz–sonbahar dönemine göre dengelenir: Çiçek gözleri çiçeklenmeden önceki büyüme mevsiminde oluşur. Bu dönemde aşırı azot sürgünü uzatıp çiçek gözü oluşumunu azaltır; dengeli beslenme, hasat sonrası destek ve ölçülü budama gerekir.
@@ -339,7 +339,7 @@ seo_baslik: Dalgıç Pompa Seçimi: Debi ve Basma Yüksekliği
 seo_aciklama: Dalgıç pompa seçimi nasıl yapılır? Kuyudan sulama için gereken debi, toplam basma yüksekliği, dinamik su seviyesi, pompa eğrisi ve kuyu testi.
 ozet: Dalgıç pompa seçimi iki sayıya dayanır: ihtiyaç duyulan debi ve toplam dinamik basma yüksekliği. Kuyudaki dinamik su seviyesini, boru ve bağlantı kayıplarını, mevsim boyunca su çekilmesini ve pompa eğrisinde çalışma noktasını anlattık. Hesabı kendi kuyunuza göre yapmak için adımlar verildi.
 etiketler: dalgıç pompa, kuyu, sulama, debi, basma yüksekliği, pompa eğrisi, dinamik seviye
-gorsel: bekliyor
+gorsel: p28-dalgic-pompa
 gorsel_alt: Kuyu başında bağlantıları yapılmış sulama hattı ve yanındaki basınç göstergesi
 urunler: sgs-premium-flex-1-2-20-metre-3-katli-orgulu-bahce-hortumu
 kisaca: Dalgıç pompa seçimi için iki değer gerekir: ihtiyaç duyulan debi (L/dk ya da m³/saat) ve toplam dinamik basma yüksekliği. Yükseklik, kuyudaki dinamik su seviyesi, boru sürtünme kayıpları ve çıkış basıncının toplamıdır; yaz boyunca seviye düşebilir. Pompa, üretici eğrisinde bu iki değerin kesiştiği noktada, verimin yüksek olduğu bölgede çalışmalıdır.
@@ -430,9 +430,9 @@ seo_baslik: Delmeden Balkon Bahçesi: Kiracı İçin Çözümler
 seo_aciklama: Delmeden balkon bahçesi nasıl kurulur? Kiracı için kendi ayağında duran raf, tekerlekli yatak, korkuluğa takılan saksılık, ağırlık hesabı ve rüzgâr önlemleri.
 ozet: Delmeden balkon bahçesi, kiracının duvara ve korkuluğa zarar vermeden balkonda bitki yetiştirmesidir. Kendi ayağında duran raf, tekerlekli yatak, korkuluğa kıskaçla takılan saksılık ve asma seçeneklerini, ağırlığı azaltma yollarını, rüzgâr ve zemin önlemlerini ve ev sahibiyle konuşulacakları anlattık.
 etiketler: balkon bahçesi, kiracı, delmeden, saksı rafı, balkon sebze yatağı, ağırlık, rüzgâr, taşınabilir bahçe
-gorsel: bekliyor
+gorsel: p28-delmeden-balkon
 gorsel_alt: Kiralık dairenin balkonunda delik açılmadan kurulmuş dar raf üzerinde sıralı saksılar ve tekerlekli yükseltilmiş yatak
-urunler: galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm, golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
+urunler: yonca-sabit-bahce-kulesi-6-kat-24-gozlu, golgelikli-ve-tekerlekli-sehpali-balkon-sebze-yatagi-60x112-cm-bel-hizasinda-yukseltilmis-yatak
 kisaca: Delmeden balkon bahçesi için kendi ayağında duran raf, tekerlekli yatak ve korkuluğa takılan saksılıklar kullanılır. Asıl sınır ağırlıktır: ıslak toprak ve su balkona yük bindirir. Hafif saksı ve topraksız karışım seçin; taşıma gücünden emin değilseniz ev sahibine ya da bina yönetimine sorun.
 @govde
 Kiralık evin balkonu çoğu zaman bahçe hayalinin en yakın ve en kısıtlı yeridir: Duvara matkap sokamazsınız, korkuluğa kaynak yaptıramazsınız, taşınırken her şeyi götürmeniz gerekir. Yine de delmeden balkon bahçesi kurmak mümkündür; yeter ki yaptığınız her seçimde üç şeyi tartın: ağırlık, rüzgâr ve taşınabilirlik. Bu yazı kiracının evde iz bırakmadan kurup sökebileceği düzenleri, her birinin sınırlarını ve ağırlık konusundaki uyarıları anlatıyor.
@@ -447,9 +447,9 @@ Ağırlığı azaltmanın kaynaklarda anılan yolları şunlar. Toprak bazlı ka
 
 ## Seçenek 1: Kendi ayağında duran raf
 
-En az sorunlu düzen, hiçbir yere bağlanmayan, kendi ayağında duran raftır. Duvara ya da korkuluğa tutturulmadığı için delik gerektirmez; taşınırken sökülür. Galvaniz Dar Balkon Rafı İskeleti ürün açıklamasına göre 101 × 36 × 123 cm ölçüsünde, 4 katlı ve 3 bölümlü; 36 cm derinliği dar balkona uygun, 12 saksı yeri var. Sökülüp taşınabiliyor, kaynaksız ve civatalı kurulumu var; raf tablaları pakete dahil değil, istediğiniz malzemeden kestirerek tamamlıyorsunuz. Tabla için ürün açıklaması OSB, kontrplak ya da MDF'yi sayıyor ve balkon gibi nemli yerlerde suya dayanıklı tabla öneriyor.
+En az sorunlu düzen, hiçbir yere bağlanmayan, kendi ayağında duran raftır. Duvara ya da korkuluğa tutturulmadığı için delik gerektirmez; taşınırken sökülür. Dar balkonda 35–40 cm derinlikli, galvaniz ya da paslanmaz malzemeden, sökülüp taşınabilen bir raf seçin; tablalar ahşapsa nemli balkonda suya dayanıklı malzeme tercih edin. Aynı mantığın dikey bir örneği bahçe kulesidir: Yonca Bahçe Kulesi 6 Kat ürün açıklamasına göre 75 cm yüksekliğinde, 35 cm genişliğinde ve 24 dikim gözlü, sabit tabanlı bir kuledir; çilek, yeşillik ve aromatik bitkiler için az taban alanında çok bitki yetiştirmeye yarar ve uyumlu kat ilaveleriyle yükseltilebilir. Duvara ya da korkuluğa bağlanmadığı için kiracı balkonunda da kullanılabilir.
 
-[ürün:galvaniz-dar-balkon-rafi-iskeleti-4-katli-101x36x123-cm]
+[ürün:yonca-sabit-bahce-kulesi-6-kat-24-gozlu]
 
 Raf düzeninde ağırlığı katlara dağıtmak için ağır, büyük saksıları alt kata, hafif ve küçük saksıları üst kata koyun; böylece hem devrilme riski azalır hem de yük zemine yakın toplanır. Raf yan yana duran bir duvar ya da korkuluğa yaslanabilir ama bağlamayın; çok yüksek raf rüzgârda devrilebileceği için balkon rüzgâr alıyorsa daha alçak ve geniş bir düzen seçin. Raf altına su toplama tabağı koymak zemini temiz tutar ve komşunun balkonuna su damlamasını önler.
 

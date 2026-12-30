@@ -66,7 +66,7 @@ Kükürde en çok ihtiyaç duyan bitkiler lahanagillerdir: lahana, brokoli, karn
 
 [ürün:leonardit-organik-toprak-duzenleyici]
 
-**Toprak analizi yaptırın.** Bu sorundan şüpheleniyorsanız, belirtilerden emin olmak için toprak ve gerekirse yaprak analizi yaptırın. Kükürt içeren gübreler ya da toprak düzenleyiciler, yalnızca analiz sonucuna ve müşteri hizmetlerimizin önerisine göre uygulanmalıdır. Kükürt toprağın pH'ını da düşürdüğü için gereksiz ve aşırı kullanımı toprağı fazla asitleştirebilir.
+**Toprak analizi yaptırın.** Bu sorundan şüpheleniyorsanız, belirtilerden emin olmak için toprak ve gerekirse yaprak analizi yaptırın. Kükürt içeren gübreler ya da toprak düzenleyiciler, yalnızca analiz sonucuna göre ve ürün etiketindeki talimata uyularak uygulanmalıdır. Kükürt toprağın pH'ını da düşürdüğü için gereksiz ve aşırı kullanımı toprağı fazla asitleştirebilir.
 
 ## Kükürt ve toprak pH'ı
 
@@ -290,7 +290,7 @@ ozet: Haziranda bütün sokağı saran baş döndürücü kokusu, gümüşi yapr
 etiketler: iğde yetiştirme, iğde ağacı, kuraklığa dayanıklı ağaçlar, çit bitkileri, Anadolu meyveleri
 gorsel: p10-igde
 gorsel_alt: Gümüşi yapraklar arasında açmış küçük sarı iğde çiçekleri
-urunler: hasturk-kati-solucan-gubresi, budama-makasi, organik-toprak
+urunler: hasturk-kati-solucan-gubresi, organik-toprak
 kisaca: İğde kuraklığa, soğuğa, kireçli ve tuzlu topraklara çok dayanıklı, toprak seçmeyen bir ağaçtır. Güneşli bir yerde, kış dinlenmesinde fidan olarak dikilir. Kökleri havadaki azotu bağlayabildiği için fazla gübre istemez. İlk iki yıl düzenli sulama yeterlidir. Meyveler eylül-ekimde kızarıp unlu bir yapı kazandığında toplanır ve kurutularak saklanır.
 @govde
 İğde yetiştirme, az suyla ve az emekle hem gölge hem koku hem de meyve isteyenler için harika bir seçenektir. İğde (Elaeagnus angustifolia), Anadolu'nun hemen her yerinde, köy yollarının kenarlarında, bağ sınırlarında ve kurak tepelerde kendiliğinden yetişen, insanların yüzyıllardır tanıdığı bir ağaçtır. İlkbahar sonunda açan küçük, sarı çiçeklerinin kokusu o kadar güçlüdür ki yüzlerce metre öteden hissedilir. Gümüşi grimsi yaprakları bahçeye farklı bir renk katar. Sonbaharda olgunlaşan tatlı, unlu meyveleri ise kuru yemiş olarak sevilerek tüketilir. Bu yazıda iğdeyi nasıl dikeceğinizi, bakımını ve hasadını anlatıyoruz.
@@ -617,7 +617,7 @@ Kış sonu, yuva kutularını asmak için en uygun zamandır. Kuşlar ilkbahar g
 
 ## Kuş dostu bahçede ilaçlama
 
-Kuşları bahçeye çekmenin en önemli kurallarından biri, ilaç kullanımını en aza indirmektir. Böcek ilaçları, kuşların en önemli besin kaynağı olan böcekleri yok eder; zehirlenmiş böceklerle beslenen kuşlar da zarar görebilir. Salyangoz yemleri ve fare zehirleri ise kuşlar ve diğer hayvanlar için ciddi tehlike oluşturur. Bahçenizde zararlılarla doğal yöntemlerle mücadele etmenin yolları için [salyangoz ve sümüklü böcek](/salyangoz-ve-sumuklu-bocek) yazımıza göz atabilirsiniz. Zorunlu bir ilaçlama gerektiğinde, müşteri hizmetlerimize danışarak en az zararlı yöntemi seçin.
+Kuşları bahçeye çekmenin en önemli kurallarından biri, ilaç kullanımını en aza indirmektir. Böcek ilaçları, kuşların en önemli besin kaynağı olan böcekleri yok eder; zehirlenmiş böceklerle beslenen kuşlar da zarar görebilir. Salyangoz yemleri ve fare zehirleri ise kuşlar ve diğer hayvanlar için ciddi tehlike oluşturur. Bahçenizde zararlılarla doğal yöntemlerle mücadele etmenin yolları için [salyangoz ve sümüklü böcek](/salyangoz-ve-sumuklu-bocek) yazımıza göz atabilirsiniz. Zorunlu bir ilaçlama gerektiğinde, bir ziraat mühendisine ya da il veya ilçe tarım müdürlüğüne danışarak en az zararlı yöntemi seçin.
 
 ## Kediler ve kuşlar
 

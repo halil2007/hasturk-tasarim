@@ -14,7 +14,7 @@ gorsel_alt: Parkta yere kadar sarkan ince dallarıyla geniş taçlı bir salkım
 urunler: budama-makasi, hasturk-kati-solucan-gubresi
 kisaca: Salkım söğüt, hızlı büyüyen, yere doğru sarkan ince dallarıyla tanınan, suyu çok seven bir ağaçtır. Nemli topraklarda, göl, dere ve havuz kenarlarında en iyi gelişir. Kökleri suyu aradığı için ev temellerinden, boru ve kanalizasyon hatlarından uzağa dikilmelidir. Çelikle çok kolay çoğaltılır ve az budama ister.
 @govde
-Salkım söğüt, yere kadar sarkan uzun ve ince dalları, ilkbaharda ilk yeşeren açık yeşil yapraklarıyla en kolay tanınan ağaçlardan biridir. Göl kenarlarında, dere boylarında ve park havuzlarının çevresinde suya doğru eğilen bu ağaçlar, manzaraya huzurlu ve romantik bir hava katar. Ülkemizde de yaygın olarak yetiştirilen bu ağaç, hızlı büyümesi ve çok kolay çoğaltılmasıyla bilinir. Ancak bu ağaç, her bahçeye uygun bir ağaç değildir. Kökleri suyu bulmak için uzaklara yayılır ve doğru yere dikilmediğinde sorun çıkarabilir. Bu yazıda salkım söğüdün nereye dikilmesi gerektiğini, bakımını ve çoğaltılmasını anlatıyoruz.
+Salkım söğüt, yere kadar sarkan uzun ve ince dalları, ilkbaharda ilk yeşeren açık yeşil yapraklarıyla en kolay tanınan ağaçlardan biridir. Göl kenarlarında, dere boylarında ve park havuzlarının çevresinde suya doğru eğilen bu ağaçlar, manzaraya huzurlu ve romantik bir hava katar. Ülkemizde de yaygın olarak yetiştirilen bu ağaç, hızlı büyümesi ve çok kolay çoğaltılmasıyla bilinir. Ancak bu ağaç, her bahçeye uygun bir ağaç değildir. Kökleri suyu bulmak için uzaklara yayılır ve doğru yere dikilmediğinde sorun çıkarabilir.
 
 ## Salkım söğüt nedir?
 
@@ -109,7 +109,7 @@ Budama işlerinde keskin ve temiz bir makas kullanın. Kış budamasının genel
 
 - **Kırılgan dallar:** Hızlı büyüyen söğütlerin odunu yumuşaktır. Fırtına, kar ve buz yükü altında dallar kırılabilir. Yoğun kar yağışında dallara dikkat edin; ayrıntılar için [kar yükü](/kar-yuku-dal-kirilmasi) yazımıza göz atabilirsiniz.
 - **Yaprak hastalıkları:** Nemli dönemlerde yapraklarda leke ve pas hastalıkları görülebilir.
-- **Zararlılar:** Yaprak bitleri, tırtıllar ve bazı gövde zararlıları görülebilir. Ciddi bir sorun fark ederseniz müşteri hizmetlerimize danışın.
+- **Zararlılar:** Yaprak bitleri, tırtıllar ve bazı gövde zararlıları görülebilir. Ciddi bir sorun fark ederseniz il ya da ilçe tarım müdürlüğüne danışın.
 - **Yaprak ve dal dökümü:** Ağaç yıl boyunca küçük dallar ve yapraklar döker; havuz ve oturma alanlarının hemen üzerine dikilirse temizlik gerektirir.
 
 ## Salkım söğüt ve çevre
@@ -143,10 +143,10 @@ ozet: Armut ağacının yaprakları yapışkan ve siyah mı oldu? Bunun en yayg�
 etiketler: armut, psillid, armut yaprak piresi, meyve zararlıları, bal özü
 gorsel: p15-psillid
 gorsel_alt: Psillide karşı beyaz kil tabakasıyla kaplanmış armut ağaçlarının bulunduğu bir bahçe
-urunler: budama-makasi, hasturk-kati-solucan-gubresi
+urunler: guno-16-lt-akulu-sirt-ilaclama-pompasi, hasturk-kati-solucan-gubresi
 kisaca: Armut psillidi, armut ağaçlarının özsuyunu emerek beslenen küçük bir böcektir. Salgıladığı yapışkan bal özü yaprakları ve meyveleri kaplar, üzerinde siyah fumajin mantarı gelişir. Ağır bulaşmalarda sürgünler zayıflar, yapraklar dökülür ve meyve kalitesi düşer. Faydalı böcekleri korumak, aşırı azottan kaçınmak ve dengeli budama temel önlemlerdir.
 @govde
-Armut psillidi, armut yetiştiren bahçelerde en sık karşılaşılan ve en çok sorun çıkaran zararlılardan biridir. Halk arasında armut yaprak piresi olarak da bilinen bu küçük böcek, gözle zor fark edilir; ama bıraktığı izler çok belirgindir. Yaprakların yapış yapış olması, üzerlerinin siyah bir tabakayla kaplanması, meyvelerin kirlenmesi ve sürgünlerin zayıflaması, psillidin tipik belirtileridir. Bu yazıda armut psillidini nasıl tanıyacağınızı, ağaca nasıl zarar verdiğini ve ev bahçesinde alınabilecek önlemleri anlatıyoruz.
+Armut psillidi, armut yetiştiren bahçelerde en sık karşılaşılan ve en çok sorun çıkaran zararlılardan biridir. Halk arasında armut yaprak piresi olarak da bilinen bu küçük böcek, gözle zor fark edilir; ama bıraktığı izler çok belirgindir. Yaprakların yapış yapış olması, üzerlerinin siyah bir tabakayla kaplanması, meyvelerin kirlenmesi ve sürgünlerin zayıflaması, psillidin tipik belirtileridir.
 
 ## Armut psillidi nedir?
 
@@ -201,8 +201,6 @@ Bol azotla beslenen ağaçlar çok sayıda yumuşak, taze sürgün oluşturur. B
 
 Aşırı sert budama, ağacı çok sayıda su sürgünü çıkarmaya teşvik eder. Bu yumuşak sürgünler psillidleri çeker. Ölçülü bir budama ve tacın havadar tutulması daha iyidir. Su sürgünlerini yaz içinde temizlemek de faydalı olabilir. Armut budaması için [armut budama](/armut-budama), su sürgünleri için [su sürgünü nedir](/su-surgunu-nedir) yazılarımıza göz atabilirsiniz.
 
-[ürün:budama-makasi]
-
 ### Kabuk temizliği
 
 Kışın gevşek kabukların ve ağacın dibindeki bitki artıklarının temizlenmesi, kışlayan yetişkinlerin bir kısmını azaltabilir.
@@ -213,15 +211,24 @@ Küçük ağaçlarda, yapraklardaki bal özü ve fumajin tazyikli olmayan bir su
 
 ## Armut psillidi takvimi
 
-Psillid mücadelesinde zamanlama, yöntem kadar önemlidir. Kış sonunda ilk ılık günlerde yetişkinler hareketlenir ve yumurta bırakmaya başlar. Tomurcuklar kabarırken ve çiçeklenme öncesinde sürgünleri yakından izlemek, ilk dölü erkenden fark etmenizi sağlar. İlkbahar sonu ve yaz başında, ağacın en çok taze sürgün çıkardığı dönemde nüfus hızla artabilir. Yaz ortasında sıcak ve kuru günlerde ise bal özü ve fumajin en belirgin hale gelir. Bu takvimi bilmek, hem gözlemlerinizi doğru zamana yoğunlaştırmanıza hem de müşteri hizmetlerimizle görüşürken durumu doğru anlatmanıza yardımcı olur. Bitkinizin fotoğraflarını ve gözlemlerinizi paylaşmanız, size uygun önerinin daha hızlı ve doğru verilmesini sağlar.
+| Dönem | Ağaçta ne olur? | Ne yapılır? |
+| --- | --- | --- |
+| Kış sonu, ilk ılık günler | Erginler hareketlenir, yumurta bırakır | Tomurcuk çevresini gözleyin |
+| Tomurcuk kabarması ve çiçek öncesi | İlk döl gençleri çıkar | Sürgün uçlarını haftada bir kontrol edin |
+| İlkbahar sonu, yaz başı | Taze sürgünlerde nüfus hızla artar | Su sürgünlerini temizleyin, azotu kısın |
+| Yaz ortası | Bal özü ve fumajin en belirgindir | Faydalı böcekleri gözleyin, yaprakları yıkayın |
+
+Psillid mücadelesinde zamanlama, yöntem kadar önemlidir. Kış sonunda ilk ılık günlerde yetişkinler hareketlenir ve yumurta bırakmaya başlar. Tomurcuklar kabarırken ve çiçeklenme öncesinde sürgünleri yakından izlemek, ilk dölü erkenden fark etmenizi sağlar. İlkbahar sonu ve yaz başında, ağacın en çok taze sürgün çıkardığı dönemde nüfus hızla artabilir. Yaz ortasında sıcak ve kuru günlerde ise bal özü ve fumajin en belirgin hale gelir. Bu takvimi bilmek, hem gözlemlerinizi doğru zamana yoğunlaştırmanıza hem de tarım müdürlüğü ya da bir ziraat mühendisiyle görüşürken durumu doğru anlatmanıza yardımcı olur. Bitkinizin fotoğraflarını ve gözlemlerinizi paylaşmanız, size uygun önerinin daha hızlı ve doğru verilmesini sağlar.
 
 ## Kil uygulamaları
 
-Bazı meyve bahçelerinde, ağaçlar ince beyaz bir kil tabakasıyla kaplanır. Bu tabaka, böceklerin yaprakları ve sürgünleri tanımasını ve üzerlerine yumurta bırakmasını zorlaştırır. Bu yöntemin uygulanması ve zamanlaması için bölgenizdeki tarım müdürlüğünden bilgi almanız önerilir.
+Bazı meyve bahçelerinde, ağaçlar ince beyaz bir kil tabakasıyla kaplanır. Bu tabaka, böceklerin yaprakları ve sürgünleri tanımasını ve üzerlerine yumurta bırakmasını zorlaştırır. Bu yöntemin uygulanması ve zamanlaması için bölgenizdeki tarım müdürlüğünden bilgi almanız önerilir. Kil gibi püskürtülerek uygulanan karışımlarda tacın her yerini eşit kaplamak gerekir; bu iş için yeterli basınç veren bir sırt pülverizatörü kullanılır.
+
+[ürün:guno-16-lt-akulu-sirt-ilaclama-pompasi]
 
 ## Ne zaman yardım almalı?
 
-Psillid nüfusu ağaçta hızla artıyor, yapraklar dökülüyor ve sürgünler zayıflıyorsa, kimyasal mücadele gündeme gelebilir. Psillidler bazı ilaçlara karşı kısa sürede direnç geliştirdiği için ilaç seçimi ve zamanlaması çok önemlidir. Hangi ürünün, hangi dönemde ve nasıl kullanılacağı konusunda müşteri hizmetlerimize danışmanızı öneririz. Kış ilaçlamasının genel çerçevesi için [kış ilaçlaması](/kis-ilaclamasi) yazımıza göz atabilirsiniz.
+Psillid nüfusu ağaçta hızla artıyor, yapraklar dökülüyor ve sürgünler zayıflıyorsa, kimyasal mücadele gündeme gelebilir. Psillidler bazı ilaçlara karşı kısa sürede direnç geliştirdiği için ilaç seçimi ve zamanlaması çok önemlidir. Hangi ürünün, hangi dönemde ve nasıl kullanılacağı konusunda il ya da ilçe tarım müdürlüğüne veya bir ziraat mühendisine danışın. Kış ilaçlamasının genel çerçevesi için [kış ilaçlaması](/kis-ilaclamasi) yazımıza göz atabilirsiniz.
 
 ## Takip etmek
 
@@ -238,7 +245,7 @@ S: Armut yaprakları neden yapışkan olur?
 C: Psillid gibi emici böceklerin salgıladığı bal özü yaprakları yapışkan yapar. Üzerinde zamanla siyah fumajin mantarı gelişir.
 
 S: Armut psillidine karşı ne yapılmalı?
-C: Faydalı böcekler korunmalı, aşırı azottan ve sert budamadan kaçınılmalı, sürgünler düzenli takip edilmelidir. İlaçlı mücadele için müşteri hizmetlerimize danışılmalıdır.
+C: Faydalı böcekler korunmalı, aşırı azottan ve sert budamadan kaçınılmalı, sürgünler düzenli takip edilmelidir. İlaçlı mücadele için tarım müdürlüğüne ya da bir ziraat mühendisine danışılmalıdır.
 
 S: Fumajin ağaca zarar verir mi?
 C: Doğrudan ağacı enfekte etmez, ama yaprakların ışık almasını engelleyerek fotosentezi azaltır ve meyveleri kirletir.
@@ -259,7 +266,7 @@ gorsel_alt: Ortadan kesilmiş kalın bir aloe vera yaprağının şeffaf jelli i
 urunler: hg-aloe-vera-topragi, florist-konsantre-sivi-kaktus-ve-sukulent-bitki-besini, kaktus-ve-sukulent-topragi
 kisaca: Aloe vera jeli, olgun ve kalın dış yapraklardan biri dipten kesilerek çıkarılır. Kesilen yaprak dik bekletilerek önce sarı renkli öz süzülür, ardından yaprağın kenarları ve kabuğu soyularak şeffaf jel ayrılır. Jel temiz bir kapta buzdolabında kısa süre saklanabilir. Cilde sürmeden önce küçük bir alanda deneme yapılmalıdır.
 @govde
-Aloe vera jeli, evinde aloe vera bitkisi bulunan pek çok kişinin bir noktada denemek istediği bir uygulamadır. Kalın ve etli yaprakların içindeki şeffaf jel, yüzyıllardır cilt bakımında kullanılır. Evde yetiştirdiğiniz bir aloe veradan jel çıkarmak oldukça kolaydır; ancak bitkiye zarar vermemek, yaprağın içindeki sarı özü doğru ayırmak ve jeli hijyenik şekilde saklamak için birkaç önemli adıma dikkat etmek gerekir. Bu yazıda jelin nasıl çıkarılacağını, nasıl saklanacağını ve bu süreçte bitkinizi nasıl koruyacağınızı anlatıyoruz.
+Aloe vera jeli, evinde aloe vera bitkisi bulunan pek çok kişinin bir noktada denemek istediği bir uygulamadır. Kalın ve etli yaprakların içindeki şeffaf jel, yüzyıllardır cilt bakımında kullanılır. Evde yetiştirdiğiniz bir aloe veradan jel çıkarmak oldukça kolaydır; ancak bitkiye zarar vermemek, yaprağın içindeki sarı özü doğru ayırmak ve jeli hijyenik şekilde saklamak için birkaç önemli adıma dikkat etmek gerekir.
 
 ## Aloe vera yaprağının yapısı
 
@@ -280,6 +287,12 @@ Jeli çıkarırken amaç, şeffaf iç dokuyu sarı özden mümkün olduğunca ar
 - **Bitkiyi yormamak:** Bir seferde bir iki yapraktan fazlasını kesmeyin.
 
 ## Aloe vera jeli nasıl çıkarılır?
+
+1. Olgun, kalın bir dış yaprağı temiz bir bıçakla dipten kesin.
+2. Yaprağı kesik ucu aşağıda kalacak şekilde bir bardağa dik koyun ve sarı özün süzülmesi için 10–15 dakika bekletin.
+3. Yaprağı yıkayın, dikenli kenarlarını kesip atın.
+4. Üst kabuğu bıçakla soyun ve şeffaf jeli bir kaşıkla sıyırarak temiz bir kaba alın.
+5. Jeli bir kez daha suyla durulayın, sarı öz kalıntısı kalmasın.
 
 ### 1. Yaprağı kesin
 
@@ -377,7 +390,7 @@ gorsel_alt: Yakından görünen açık renkli granül gübre taneleri
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: Gübre etiketi okuma, doğru ürünü seçmenin ve doğru kullanmanın ilk adımıdır. Etikette azot, fosfor ve potasyum oranlarını gösteren NPK değerleri, organik madde ve organik karbon, hümik ve fulvik asit, mikro elementler, pH ve EC gibi bilgiler yer alır. Değerlerin kuru ya da yaş ağırlığa göre verildiğini ve kullanım talimatlarını mutlaka kontrol edin.
 @govde
-Gübre etiketi okuma, bahçecilikle ilgilenen pek çok kişinin atladığı ama aslında en çok işe yarayan alışkanlıklardan biridir. Raflarda yan yana duran iki gübre aynı görünebilir, ama etiketlerindeki değerler çok farklı şeyler anlatır. Hangi besinin ne kadar bulunduğu, ürünün organik madde içeriği, hümik maddeler, pH ve tuzluluk gibi bilgiler, gübrenin bitkiniz için uygun olup olmadığını belirler. Bu yazıda bir gübre etiketinde yer alan başlıca bilgileri ve bunları nasıl yorumlayacağınızı anlatıyoruz. Yalnız NPK değerlerinin ayrıntılı açıklaması için [NPK nedir](/npk-nedir-gubre-etiketi) yazımıza da göz atabilirsiniz.
+Gübre etiketi okuma, bahçecilikle ilgilenen pek çok kişinin atladığı ama aslında en çok işe yarayan alışkanlıklardan biridir. Raflarda yan yana duran iki gübre aynı görünebilir, ama etiketlerindeki değerler çok farklı şeyler anlatır. Hangi besinin ne kadar bulunduğu, ürünün organik madde içeriği, hümik maddeler, pH ve tuzluluk gibi bilgiler, gübrenin bitkiniz için uygun olup olmadığını belirler. Yalnız NPK değerlerinin ayrıntılı açıklaması için [NPK nedir](/npk-nedir-gubre-etiketi) yazımıza da göz atabilirsiniz.
 
 ## Gübre etiketi okuma: önce ürün tipine bakın
 
@@ -392,6 +405,13 @@ Etiketin en üst kısmında genellikle ürünün adı ve tipi yer alır:
 Organik ve kimyasal gübrelerin farklarını [solucan gübresi mi kimyasal gübre mi](/solucan-gubresi-mi-kimyasal-gubre-mi) yazımızda ele aldık.
 
 ## NPK değerleri
+
+| Etiketteki yazı | Anlamı |
+| --- | --- |
+| 15-15-15 | Yüzde 15 azot (N), yüzde 15 fosfor (P₂O₅), yüzde 15 potasyum (K₂O) |
+| 20-10-10 | Azotu öne çıkan, yaprak gelişimini destekleyen formül |
+| 10-20-20 | Fosfor ve potasyumu öne çıkan formül |
+| 0-0-50 | Yalnız potasyum içeren ürün |
 
 Etiketteki en tanıdık bilgi, genellikle üç sayıdan oluşan NPK değeridir:
 
@@ -515,7 +535,7 @@ gorsel_alt: Yaprakların arasında yan yana duran iki yeşil çizgili karpuz
 urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Karpuz olgunluğu, birkaç belirtinin birlikte değerlendirilmesiyle anlaşılır. Meyvenin sapına en yakın sülüğün kuruması, toprağa değen kısmın beyazdan sarımsı kremsi bir renge dönmesi, kabuğun parlaklığını kaybedip matlaşması ve vurulduğunda boğuk ve derin bir ses çıkarması olgunluk işaretleridir. Karpuz koparıldıktan sonra olgunlaşmaya devam etmez.
 @govde
-Karpuz olgunluğu, bahçesinde karpuz yetiştiren herkesin en çok zorlandığı konudur. Domates ya da çilek gibi meyvelerde olgunluk rengiyle kolayca anlaşılır; karpuz ise dışarıdan bakıldığında haftalarca aynı görünür. Erken toplanan bir karpuz soluk renkli ve tatsız, geç toplanan bir karpuz ise unlu, sulu ve bazen içi çatlamış olabilir. Üstelik karpuz, koparıldıktan sonra olgunlaşmaya devam etmeyen meyvelerdendir. Bu yüzden doğru zamanı yakalamak çok önemlidir. Bu yazıda karpuzun olgunlaştığını anlamanın en güvenilir yollarını ve sık yapılan hataları anlatıyoruz.
+Karpuz olgunluğu, bahçesinde karpuz yetiştiren herkesin en çok zorlandığı konudur. Domates ya da çilek gibi meyvelerde olgunluk rengiyle kolayca anlaşılır; karpuz ise dışarıdan bakıldığında haftalarca aynı görünür. Erken toplanan bir karpuz soluk renkli ve tatsız, geç toplanan bir karpuz ise unlu, sulu ve bazen içi çatlamış olabilir. Üstelik karpuz, koparıldıktan sonra olgunlaşmaya devam etmeyen meyvelerdendir. Bu yüzden doğru zamanı yakalamak çok önemlidir.
 
 ## Karpuz neden koparıldıktan sonra olgunlaşmaz?
 
@@ -635,10 +655,10 @@ ozet: Orkideyi haftada birkaç buz küpüyle sulamak, son yıllarda sık öneril
 etiketler: orkide, orkide sulama, buz küpü, salon bitkileri, phalaenopsis
 gorsel: p15-orkide-buz
 gorsel_alt: Bir arada duran şeffaf buz küpleri
-urunler: florist-konsantre-orkide-besini, gartengold-orkide-topragi, tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml
+urunler: florist-konsantre-orkide-besini, gartengold-orkide-topragi, serinova-orkide-saksi-seffaf
 kisaca: Orkideye buz küpüyle su vermek, aşırı sulamayı önlemek için ortaya çıkmış pratik bir yöntemdir. Buz yavaş eridiği için su azar azar verilir. Ancak tropik kökenli orkidenin kökleri soğuğu sevmez ve bu yöntem kökleri eşit şekilde ıslatmaz. Çoğu orkide için saksıyı ılık suya batırıp süzdürmek daha sağlıklı bir sulama yöntemidir.
 @govde
-Orkideye buz küpüyle su vermek, son yıllarda internet ve sosyal medyada sıkça önerilen bir yöntem haline geldi. Bazı orkide satıcıları, bitkiyi haftada birkaç buz küpüyle sulamanın kolay ve güvenli olduğunu söylüyor. Bu öneri, özellikle orkidelerini aşırı sulayarak kaybeden kişiler için cazip görünüyor. Peki orkideye buz vermek gerçekten doğru mu? Tropik ormanlardan gelen bir bitkinin köklerine buz koymak ona zarar verir mi? Bu yazıda yöntemin mantığını, artılarını ve eksilerini, ayrıca orkidenize daha iyi gelebilecek sulama yollarını anlatıyoruz.
+Orkideye buz küpüyle su vermek, son yıllarda internet ve sosyal medyada sıkça önerilen bir yöntem haline geldi. Bazı orkide satıcıları, bitkiyi haftada birkaç buz küpüyle sulamanın kolay ve güvenli olduğunu söylüyor. Bu öneri, özellikle orkidelerini aşırı sulayarak kaybeden kişiler için cazip görünüyor. Peki orkideye buz vermek gerçekten doğru mu? Tropik ormanlardan gelen bir bitkinin köklerine buz koymak ona zarar verir mi?
 
 ## Buz küpü yöntemi nereden çıktı?
 
@@ -730,7 +750,7 @@ Orkide bakımına yeni başladıysanız şunu hatırlayın: şüpheye düştüğ
 
 Bu belirtileri görürseniz, saksıyı değiştirip çürümüş kökleri temizlemek gerekebilir. Ayrıntılar için [orkide saksı değişimi](/orkide-saksi-degisimi-nasil-yapilir) ve [orkide yaprakları neden sararır](/orkide-yapraklari-neden-sararir) yazılarımıza göz atabilirsiniz.
 
-[ürün:tarm-orchid-elixir-sivi-orkide-besini-sprey-500-ml]
+[ürün:serinova-orkide-saksi-seffaf]
 
 Orkideye buz küpüyle su vermek, aşırı sulamaya karşı pratik bir önlem olabilir; ama tropik bir bitkinin ihtiyaçlarına en uygun yöntem değildir. Oda sıcaklığındaki suyla yapılan daldırma ve köklerin rengine göre sulama, orkidenizin uzun yıllar sağlıklı kalmasını ve yeniden çiçek açmasını sağlar. Çiçek açtırmanın incelikleri için [orkide bakımı](/orkide-bakimi-yeniden-cicek-actirma) yazımıza da bakabilirsiniz.
 @sss
@@ -762,7 +782,7 @@ gorsel_alt: Yeşil yapraklar arasında olgunlaşmış kırmızı acı biberler t
 urunler: arzuman-aci-kil-biber-tohumu-10-gr, sahnali-aci-sivri-biber-ata-tohumu-50-adet, hg-premium-fide-topragi
 kisaca: Acı biber yetiştirme, kış sonunda tohumların ılık toprakta ekilmesiyle başlar. Acı biber tohumları yavaş çimlenir ve sıcaklık ister. Fideler son don geçtikten sonra güneşli bir yere ya da geniş bir saksıya dikilir. Düzenli ama ölçülü sulama, dengeli besleme ve bol güneş bol ürün sağlar. Acılık çeşide, güneşe ve su stresine göre değişir.
 @govde
-Acı biber yetiştirme, sebze bahçeciliğine yeni başlayanlar için de, deneyimli bahçıvanlar için de keyifli bir uğraştır. Acı biber, sıcağı seven, uzun bir sezon boyunca ürün veren ve saksıda bile bol meyve verebilen bir bitkidir. Yeşil, kırmızı, sarı ve mor renklerde, sivri, çarliston, kıl ve top gibi çok çeşitli formlarda yetiştirilebilir. Ülkemizde pek çok yöresel acı biber çeşidi bulunur ve kendi tohumunu saklayıp her yıl yeniden eken bahçıvanlar çoktur. Bu yazıda acı biberi tohumdan hasada kadar nasıl yetiştireceğinizi ve acılığını hangi etkenlerin belirlediğini anlatıyoruz.
+Acı biber yetiştirme, sebze bahçeciliğine yeni başlayanlar için de, deneyimli bahçıvanlar için de keyifli bir uğraştır. Acı biber, sıcağı seven, uzun bir sezon boyunca ürün veren ve saksıda bile bol meyve verebilen bir bitkidir. Yeşil, kırmızı, sarı ve mor renklerde, sivri, çarliston, kıl ve top gibi çok çeşitli formlarda yetiştirilebilir. Ülkemizde pek çok yöresel acı biber çeşidi bulunur ve kendi tohumunu saklayıp her yıl yeniden eken bahçıvanlar çoktur.
 
 ## Acı biber çeşitleri
 
@@ -892,10 +912,10 @@ ozet: Domateste koltuk alma, bitkinin enerjisini meyveye yönlendiren önemli bi
 etiketler: domates, koltuk alma, sırık domates, domates bakımı, sebze bahçesi
 gorsel: p15-koltuk-alma
 gorsel_alt: Bahçede destek çubuklarına bağlanarak tek gövdede yetiştirilen domates bitkileri
-urunler: solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi, budama-makasi
+urunler: solucan-gubreli-sebze-topragi, hasturk-sivi-solucan-gubresi
 kisaca: Domates koltuk alma, yaprak sapı ile ana gövde arasındaki koltuktan çıkan yan sürgünlerin küçükken koparılmasıdır. Özellikle sırık domateslerde bitkiyi bir ya da iki gövdede tutmak, hava dolaşımını artırır ve meyvelerin daha iri olmasını sağlar. Koltuklar birkaç santimken ve kuru havada elle alınmalıdır. Bodur çeşitlerde koltuk alma çoğu zaman gerekmez.
 @govde
-Domates koltuk alma, domates yetiştiriciliğinde en çok merak edilen ve en çok tartışılan bakım işlerinden biridir. Bazı bahçıvanlar her koltuğu titizlikle alırken, bazıları domatesi kendi haline bırakmayı tercih eder. Aslında doğru cevap, yetiştirdiğiniz domatesin çeşidine, yetiştirme şeklinize ve amacınıza bağlıdır. Koltuk alma doğru yapıldığında bitkiyi daha düzenli, havadar ve verimli hale getirir; yanlış yapıldığında ise bitkiyi yorar ve hastalıklara kapı açabilir. Bu yazıda koltuk sürgününü nasıl tanıyacağınızı, hangi domateslerde ve ne zaman koltuk almanız gerektiğini ve doğru yöntemleri anlatıyoruz.
+Domates koltuk alma, domates yetiştiriciliğinde en çok merak edilen ve en çok tartışılan bakım işlerinden biridir. Bazı bahçıvanlar her koltuğu titizlikle alırken, bazıları domatesi kendi haline bırakmayı tercih eder. Aslında doğru cevap, yetiştirdiğiniz domatesin çeşidine, yetiştirme şeklinize ve amacınıza bağlıdır. Koltuk alma doğru yapıldığında bitkiyi daha düzenli, havadar ve verimli hale getirir; yanlış yapıldığında ise bitkiyi yorar ve hastalıklara kapı açabilir.
 
 ## Koltuk nedir?
 
@@ -914,6 +934,12 @@ Domates bitkisinde her yaprak, ana gövdeye bir sap ile bağlanır. Yaprak sapı
 - **Erken hasat:** Koltukları alınan bitkiler genellikle daha erken olgunlaşan meyveler verir.
 
 ## Hangi domateslerde koltuk alınır?
+
+| Domates tipi | Koltuk alma | Neden? |
+| --- | --- | --- |
+| Sırık (sınırsız büyüyen) domates | Düzenli yapılır | Bitki bir ya da iki gövdede tutulur |
+| Yarı bodur domates | Ölçülü yapılır | Alt koltuklar alınır, üst kısım serbest bırakılır |
+| Bodur (yer) domatesi | Genellikle gerekmez | Bitki kendiliğinden sınırlı büyür |
 
 ### Sırık domatesler
 
@@ -945,8 +971,6 @@ Küçük koltukları başparmak ve işaret parmağınızla tutup yana doğru bü
 ### Makasla alma
 
 Büyümüş ve kalınlaşmış koltukları elle koparmaya çalışmak gövdeyi yırtabilir. Bu durumda temiz ve keskin bir makas kullanın. Koltuğu gövdeye çok yakın kesmeyin; küçük bir parça bırakmak ana gövdenin yaralanmasını önler.
-
-[ürün:budama-makasi]
 
 ### Hijyen
 
@@ -1011,7 +1035,7 @@ gorsel_alt: Bir tarlanın kenarında yığın halinde bekletilen hayvan gübresi
 urunler: hasturk-kati-solucan-gubresi, hasturk-humix-sivi-humik-asit
 kisaca: At gübresi, saman ve altlık malzemesiyle karışık, lifli yapısı sayesinde toprağı gevşeten ve organik madde kazandıran bir hayvan gübresidir. Taze gübre kökleri yakabilir, yabani ot tohumları ve hastalık etmenleri taşıyabilir. Bu yüzden kullanılmadan önce birkaç ay kompostlaştırılarak olgunlaştırılmalı ve ekimden önce toprağa karıştırılmalıdır.
 @govde
-At gübresi, ahırı olan ya da yakınında at çiftliği bulunan bahçıvanlar için kolay bulunan ve çok değerli bir organik madde kaynağıdır. Atların beslenme şekli ve ahırlarda kullanılan bol altlık malzemesi nedeniyle bu gübre, diğer hayvan gübrelerinden farklı özellikler taşır. Lifli yapısı toprağı gevşetir, organik madde kazandırır ve toprak canlılarını besler. Ancak taze gübreyi doğrudan bahçeye sermek, bitkilerinize zarar verebilir ve bahçenizi yabani otlarla doldurabilir. Bu yazıda at gübresinin özelliklerini, nasıl olgunlaştırılacağını ve doğru kullanımını anlatıyoruz.
+At gübresi, ahırı olan ya da yakınında at çiftliği bulunan bahçıvanlar için kolay bulunan ve çok değerli bir organik madde kaynağıdır. Atların beslenme şekli ve ahırlarda kullanılan bol altlık malzemesi nedeniyle bu gübre, diğer hayvan gübrelerinden farklı özellikler taşır. Lifli yapısı toprağı gevşetir, organik madde kazandırır ve toprak canlılarını besler. Ancak taze gübreyi doğrudan bahçeye sermek, bitkilerinize zarar verebilir ve bahçenizi yabani otlarla doldurabilir.
 
 ## At gübresinin özellikleri
 
@@ -1114,10 +1138,10 @@ ozet: Meyve fidanı alırken sıkça duyduğunuz aşılı fidan kavramı, aslın
 etiketler: aşılı fidan, anaç, kalem, meyve fidanı, fidan seçimi
 gorsel: p15-asili-fidan
 gorsel_alt: Yaşlı bir asma gövdesinde belirgin şekilde görülen aşı birleşme noktası
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
+urunler: hasturk-kati-solucan-gubresi, dogal-orman-topragi-humuslu
 kisaca: Aşılı fidan, kökü oluşturan bir anaç ile meyve veren çeşidin kaleminin birleştirilmesiyle üretilen fidandır. Kalem, istenen meyvenin özelliklerini; anaç ise ağacın boyunu, toprak uyumunu ve dayanıklılığını belirler. Aşılı fidanlar çöğürlere göre daha erken meyve verir ve meyveleri ana ağaca benzer. Dikimde aşı noktası toprağın üstünde kalmalıdır.
 @govde
-Aşılı fidan, meyve fidanı almaya karar veren herkesin karşılaştığı ama çoğu zaman ne anlama geldiğini tam bilmediği bir kavramdır. Fidanlıklarda satılan elma, armut, kiraz, şeftali, ceviz ve narenciye fidanlarının büyük çoğunluğu aşılıdır. Bir aşılı fidan, aslında birbirine kaynaşmış iki ayrı bitkiden oluşur: biri kökleri, diğeri meyve veren gövde ve dalları oluşturur. Bu birleşim, hem istediğiniz meyveyi garanti eder hem de ağacın toprağınıza ve bahçenize uyumunu belirler. Bu yazıda aşılı fidanın ne olduğunu, anaç ve kalem kavramlarını, aşı noktasını nasıl tanıyacağınızı ve fidan seçiminde nelere dikkat etmeniz gerektiğini anlatıyoruz.
+Aşılı fidan, meyve fidanı almaya karar veren herkesin karşılaştığı ama çoğu zaman ne anlama geldiğini tam bilmediği bir kavramdır. Fidanlıklarda satılan elma, armut, kiraz, şeftali, ceviz ve narenciye fidanlarının büyük çoğunluğu aşılıdır. Bir aşılı fidan, aslında birbirine kaynaşmış iki ayrı bitkiden oluşur: biri kökleri, diğeri meyve veren gövde ve dalları oluşturur. Bu birleşim, hem istediğiniz meyveyi garanti eder hem de ağacın toprağınıza ve bahçenize uyumunu belirler.
 
 ## Aşılı fidan nedir?
 
@@ -1148,6 +1172,13 @@ Anaç seçimi, ağaca pek çok özellik kazandırır:
 - **Soğuğa dayanım:** Anaç, ağacın kök bölgesinin soğuğa dayanımını etkiler.
 
 ## Çöğür fidan nedir?
+
+| Özellik | Aşılı fidan | Çöğür (çekirdekten) fidan |
+| --- | --- | --- |
+| Meyve | Ana ağaca benzer | Ana ağaçtan farklı olabilir |
+| İlk meyve | Daha erken | Çok daha geç |
+| Ağacın boyu | Anaca göre ayarlanabilir | Genellikle kuvvetli ve büyük |
+| Kullanım | Meyve bahçesi | Anaç yetiştirme, ıslah, ağaçlandırma |
 
 Çöğür, çekirdekten yetişen ve aşılanmamış fidandır. Çöğür fidanlar:
 
@@ -1182,8 +1213,6 @@ Aşılı ağaçlarda, aşı noktasının altından, gövdenin dibinden ya da kö
 - Kendi haline bırakılırsa zamanla kalemi bastırabilir.
 
 Bu yüzden aşı noktasının altından çıkan sürgünleri, görür görmez dipten temizleyin. Bu konuda [su sürgünü nedir](/su-surgunu-nedir) yazımız da fikir verecektir.
-
-[ürün:budama-makasi]
 
 ## Ev bahçesinde birden fazla çeşit
 

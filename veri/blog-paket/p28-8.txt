@@ -9,7 +9,7 @@ seo_baslik: Çocuklar İçin Bitki Gözlem Defteri Nasıl Tutulur?
 seo_aciklama: Çocuklar için bitki gözlem defteri nasıl hazırlanır? Tarih, çizim, ölçüm ve soru sayfaları, tohumdan fideye deney planı ve yaşa göre uyarlama.
 ozet: Çocuklar için bitki gözlem defteri, bir tohumun filizlenmesini tarih, çizim ve ölçümle kaydettiren basit bir defterdir. Defterin düzenini, her sayfada ne yazılacağını, tohumdan fideye uzanan bir ilk deneyi, yaşa göre uyarlamaları ve motivasyonu sürdürme yollarını anlattık.
 etiketler: çocuklarla bahçe, gözlem defteri, bitki günlüğü, fasulye çimlendirme, okul öncesi, ev etkinliği
-gorsel: bekliyor
+gorsel: p28-cocuklar-bitki
 gorsel_alt: Masa üzerinde açık bir defterde çizilmiş fasulye filizi, yanında cetvel, kalem ve saksıdaki küçük fide
 urunler: arzuman-oz-ayse-fasulye-tohumu-50-gr, hindistan-cevizi-torfu-tablet-cocopeat-12-adet, hg-fide-topragi
 kisaca: Çocuklar için bitki gözlem defteri, bir bitkinin büyümesini tarihli sayfalarla kaydeden basit bir defterdir. Her sayfaya tarih, çizim, cetvelle yazılan boy ve bir soru yazılır; sık sık değil, haftada iki üç kez bakmak yeter. Fasulye ve turp gibi hızlı çimlenen bitkiler, ilk defter için en uygun seçimdir.
@@ -108,7 +108,7 @@ seo_baslik: Kokopit Tekrar Kullanılır mı? Yenileme ve Dezenfeksiyon
 seo_aciklama: Kokopit tekrar kullanılır mı? Tuz birikimi, hastalık riski, kök artığı, yıkama, EC kontrolü, taze kokopitle karıştırma ve değiştirme zamanı.
 ozet: Kokopit tekrar kullanılabilir, ama kullanılmış kokopit tuz, kök artığı ve hastalık taşıyabilir. Yıkama, EC kontrolü, kök artıklarının çürütülmesi, dezenfeksiyon, taze kokopitle harmanlama ve hangi bitkide yeniden kullanılmaması gerektiğini anlattık.
 etiketler: kokopit, cocopeat, kokopit yeniden kullanım, tuz birikimi, EC, dezenfeksiyon, hidroponik ortam
-gorsel: bekliyor
+gorsel: p28-kokopit-tekrar
 gorsel_alt: Kullanılmış kokopit bloğu kovada yıkanıyor, yanında EC ölçer ve taze kokopit torbası
 urunler: kullanima-hazir-cocopeat-torfu, tarim-perliti, 4lu-sikistirilmis-cocopeat-kokopit-blok-20-kg-260-litre
 kisaca: Kokopit tekrar kullanılabilir; ama kullanılmış kokopit gübre tuzu, çürümemiş kök artığı ve hastalık taşıyabilir. Önce bol suyla yıkayıp EC'yi ölçün, kök artıklarını ayıklayın, hastalıklı bitkiden çıkan ortamı atın ve ortamı taze kokopitle karıştırın. İkinci üçüncü üründen sonra yapısı gevşediği için yenilenmelidir.
@@ -201,7 +201,7 @@ seo_baslik: Serada Torba Kültürü: Kokopit ve Perlit ile Üretim
 seo_aciklama: Serada torba kültürü nasıl kurulur? Kokopit ve perlit torbaları, damla sulama, drenaj, EC ve pH hedefi, torba başına bitki sayısı ve kokopitin ilk yıkaması.
 ozet: Serada torba kültürü, bitkiyi toprak yerine kokopit ya da perlit dolu kapalı torbalarda yetiştirir; sulama ve besin damla sulamayla verilir. Torba ve ortam seçimini, kurulum adımlarını, drenaj ve EC yönetimini, torba başına bitki sayısını ve sık yapılan hataları anlattık.
 etiketler: torba kültürü, kokopit, perlit, topraksız tarım, sera domatesi, damla sulama, drenaj
-gorsel: bekliyor
+gorsel: p28-serada-torba
 gorsel_alt: Serada çift sıra dizilmiş beyaz kokopit torbaları, her torbada fide ve damla sulama hortumları
 urunler: hg-cocopeat-blok-humik-asit-emdirilmis-4-5-kg-65-lt, tarim-perliti-200-lt, kalin-tarim-perliti
 kisaca: Serada torba kültürü, kokopit ya da perlit dolu kapalı torbalara bitki dikmek ve besini damla sulamayla vermektir. Torbalar çift sıra dizilir, damlama hattı döşenir, torba başına genellikle iki üç domates dikilir; fazla çözelti drenaj yarığından akar. Kokopit ilk kullanımdan önce tuz için yıkanır, EC ve pH düzenli ölçülür.
@@ -294,7 +294,7 @@ seo_baslik: Buğday Tarlasında Yabancı Ot: Zamanında Fark Edin
 seo_aciklama: Buğday tarlasında yabancı ot nasıl fark edilir? Kardeşlenme döneminde tarla gezisi, dar ve geniş yapraklı ayrımı, ekim nöbeti ve etikete uygun mücadele.
 ozet: Buğday tarlasında yabancı otu zamanında görmek, mücadelenin yarısıdır. Kış sonu ve kardeşlenme döneminde tarla gezisini, dar ve geniş yapraklı otların ayrımını, ekim nöbeti ve temiz tohumluk gibi önlemleri ve kimyasal mücadelede etikete uyma kuralını anlattık.
 etiketler: buğday, yabancı ot, kardeşlenme, tarla gezisi, ekim nöbeti, temiz tohumluk, herbisit
-gorsel: bekliyor
+gorsel: p28-bugday-tarlasinda
 gorsel_alt: Kardeşlenme dönemindeki buğday tarlasında sıralar arasında yeşeren yabancı otlar ve eğilmiş bir çiftçi
 urunler: uzman-20-lt-manuel-ilaclama-pompasi-k-105, hasturk-kati-solucan-gubresi, leonardit-organik-toprak-duzenleyici
 kisaca: Buğday tarlasında yabancı ot, en çok çıkış ve kardeşlenme döneminde verimi vurur; bu dönemde otlar genç ve hassastır. Kış sonunda tarlayı düzenli gezip dar yapraklı (buğdaygil) ve geniş yapraklı otları ayırmak gerekir. Önleme için ekim nöbeti, temiz tohumluk ve doğru ekim; kimyasal mücadelede etiket dozu ve zaman şarttır.
@@ -380,7 +380,7 @@ seo_baslik: Üç Bölmeli Kompost Sistemi: Paletle Kendin Yap
 seo_aciklama: Üç bölmeli kompost sistemi nasıl kurulur? Paletten kutu, en az 90 cm küp ölçü, bölmeler arası çevirme, hava boşluğu ve kendin yap adımları.
 ozet: Üç bölmeli kompost sistemi, kompostu bölmeden bölmeye çevirerek hazırlayan düzendir: Birinci bölme taze atık, ikincisi çevrilmiş olgunlaşan, üçüncüsü bitmiş kompost içindir. Her kutu en az 3 × 3 × 3 fit (yaklaşık 90 cm) olmalı. Palet ve tahta ile kurulum, çevirme düzeni ve hatalar anlatıldı.
 etiketler: kompost, üç bölmeli kompost, palet kompost, kompost kutusu, kendin yap, kompost çevirme, bahçe atığı
-gorsel: bekliyor
+gorsel: p28-uc-bolmeli
 gorsel_alt: Yan yana üç ahşap palet kutusu ve ilk bölmede taze yeşil atık, sonuncusunda koyu olgun kompost
 urunler: hasturk-kati-solucan-gubresi
 kisaca: Üç bölmeli kompost sistemi, aynı yığını bölmeden bölmeye çevirerek hazırlar: soldaki bölmede taze atık, ortada çevrilmiş ve ısınan, sağda olgunlaşan kompost. Her bölme en az 3 × 3 × 3 fit (yaklaşık 90 cm) olmalı; daha küçüğü yeterince ısınmaz. Palet kutu için dört palet gerekir; haftalık çevirmede Wisconsin Üniversitesi hızlı sonuç bekliyor.

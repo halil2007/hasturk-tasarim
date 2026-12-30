@@ -262,7 +262,7 @@ Potasyum, bitkinin su dengesini düzenler, meyvenin kalitesini ve tadını artı
 - **Eksikliğinde:** Yaşlı yaprakların kenarlarında sararma ve kahverengi yanık görüntüsü, küçük ve tatsız meyveler.
 - **Kimler çok ister:** Meyve veren sebzeler (domates, biber), meyve ağaçları, çiçekli bitkiler, kışa hazırlanan çim ve bitkiler.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17,florist-cicekli-bitkiler-sivi-konsantre-bitki-besini]
+[ürün:florist-tum-bitkiler-genel-kullanim-bitki-besini,florist-cicekli-bitkiler-sivi-konsantre-bitki-besini]
 
 ## Etiketteki oranlar ne söyler?
 

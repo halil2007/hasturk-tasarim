@@ -9,7 +9,7 @@ seo_baslik: Sardunya Çeşitleri: İtır, Sarmaşık ve Melez Farkı
 seo_aciklama: Sardunya çeşitleri dört grupta toplanır: melez (zonal), sarmaşık, itır ve kraliyet. Yaprak, çiçek ve ışık farkıyla balkonunuza hangisi uyar?
 ozet: Çiçekçide hepsine sardunya deniyor ama yaprağı kokulu olanla askıda sarkanı, balkon kenarında dimdik duranla büyük çiçek vereni aynı bitki sanmak yanlış seçime götürür. Dört ana grubu özellikleriyle ve balkon-bahçe kullanımıyla karşılaştırdık.
 etiketler: sardunya, itır, sarmaşık sardunya, zonal sardunya, kraliyet sardunya, balkon çiçekleri
-gorsel: bekliyor
+gorsel: sardunya-cesitleri-itir
 gorsel_alt: Balkon korkuluğunda yan yana duran kırmızı çiçekli melez sardunya ve sarkan sarmaşık sardunya
 urunler: sardunya-pelargonium-cicegi-topragi, florist-cicekli-bitkiler-sivi-konsantre-bitki-besini, hg-cicek-topragi
 kisaca: Sardunya çeşitleri dört ana grupta toplanır: yuvarlak yapraklı ve topluca çiçek açan melez (zonal) sardunya, sarkan sarmaşık sardunya, yaprağı kokulu itır ve büyük çiçekli kraliyet (regal) sardunya. Çoğu güneşi sever, donu kaldırmaz ve sıcak-nemli havadan hoşlanmaz. Balkon korkuluğuna melez, askılığa sarmaşık, mutfak penceresine itır uygundur.
@@ -108,7 +108,7 @@ seo_baslik: Pamukta Sulama: Koza Dönemi ve Son Sulama Zamanı
 seo_aciklama: Pamukta sulama çiçeklenme ve koza dolumunda yoğun, koza açılırken azaltılan bir düzene dayanır. Geç ve fazla su koza çürüklüğüne yol açar; dönem dönem plan.
 ozet: Mayısta ekilen pamuğun sulama takvimini baştan planlamak, koza döneminde yapılacak bir hatanın bedelini önler. Çimlenmeden koza açılmasına kadar su ihtiyacını, fazla suyun neden zarar verdiğini ve son sulamanın nasıl belirleneceğini üniversite kaynaklarıyla anlattık.
 etiketler: pamuk, sulama, koza, son sulama, damla sulama, karık sulama, tarla bitkileri
-gorsel: bekliyor
+gorsel: pamukta-sulama-koza-doneminde
 gorsel_alt: Çiçek ve kozaların oluştuğu bir pamuk tarlasında sıraların arasında akan sulama suyu
 urunler: hasturk-humix-sivi-humik-asit, hasturk-kati-solucan-gubresi, hg-ham-torf
 kisaca: Pamuk sulaması çiçeklenme ve koza dolumunda yoğunlaşır, koza açılma dönemine yaklaşıldıkça kesilir. Geç dönemde verilen fazla ve sık küçük sulamalar kozada çürümeye, sert kilitli koza oluşumuna ve yaprakta uzun süre ıslaklığa yol açar. Derin sulayıp sayısını azaltmak ve son sulamayı ilk kozaların çatladığı döneme göre bırakmak daha güvenlidir.
@@ -214,7 +214,7 @@ seo_baslik: Adaçayı Budama: Odunlaşan Dipten Gençleştirme
 seo_aciklama: Adaçayı budama yeşil yan sürgünlerin üstünden yapılırsa gençleştirir; çıplak odunu kesmek ise çoğu zaman sürgün vermez. Zamanı, adımlar ve yaşlı bitki.
 ozet: Dipten odunlaşmış, ortası boşalmış adaçayını kesmek ona zarar verir mi yoksa gençleştirir mi? Yeşil yan sürgünü baz alan doğru kesimi, mayısta yapılacak hafif budamayı, kesinti sonrası bakımı ve yenilemenin zamanını anlattık.
 etiketler: adaçayı, budama, odunlaşma, aromatik bitkiler, bitki gençleştirme, mutfak bahçesi
-gorsel: bekliyor
+gorsel: adacayi-budama-dipten
 gorsel_alt: Dipten odunlaşmış bir adaçayı çalısı ve gri-yeşil yeni sürgünlerinin üstünden yapılan kesim yeri
 urunler: budama-makasi, hg-aromatik-bitkiler-icin-saksi-topragi, hasturk-kati-solucan-gubresi
 kisaca: Adaçayı budama, yeşil yan sürgünlerin hemen üstünden yapılırsa bitkiyi gençleştirir; ama yaprağı olmayan çıplak odunu kesmek çoğu zaman yeni sürgün vermez. Erken ilkbaharda ya da yeni sürgünler görününce şekil verin, her yıl dalların üçte birini hafifçe alın ve odunlaşmış çıplak dipleri sert kesmekten kaçının; çok yaşlı bitkiyi çelikle yenileyin.
@@ -316,7 +316,7 @@ seo_baslik: Epsom Tuzu Bitkiye Ne Yapar? Gerçek mi Efsane mi?
 seo_aciklama: Epsom tuzu bitkiye magnezyum ve kükürt verir ama bahçelerde eksiklik nadirdir. Analizsiz kullanım tuz ve dengesizlik yaratabilir. Doğru kullanım.
 ozet: Yaprağı sararan bitkiye hemen epsom tuzu atmak yaygın bir tavsiye. Bu tuzun ne olduğunu, hangi koşulda gerçekten işe yaradığını, ne zaman zarar verebileceğini ve önce neye bakmanız gerektiğini üniversite yayım kaynaklarına dayanarak anlattık.
 etiketler: epsom tuzu, magnezyum, magnezyum sülfat, bitki besini, yaprak sararması, toprak analizi
-gorsel: bekliyor
+gorsel: epsom-tuzu-bitkiye-ne-yapar
 gorsel_alt: Küçük bir kasede duran beyaz kristal epsom tuzu ve yanında bir saksı bitkisinin sararan alt yaprakları
 urunler: hasturk-kati-solucan-gubresi, florist-yesil-yaprakli-bitkiler-sivi-konsantre-besini, florist-tum-bitkiler-genel-kullanim-bitki-besini
 kisaca: Epsom tuzu magnezyum sülfattır; bitkiye magnezyum ve kükürt verir ama yalnızca gerçek bir magnezyum eksikliğinde işe yarar. Üniversite kaynaklarına göre ev bahçelerinde bu eksiklik nadirdir; fazlası tuz birikmesine ve besin dengesizliğine yol açabilir. Kullanmadan önce toprak analizi yaptırın ve belirtiyi doğrulayın.

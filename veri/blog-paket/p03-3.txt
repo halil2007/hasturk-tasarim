@@ -11,7 +11,7 @@ ozet: Sonbahar, çim alanındaki yabani otlarla baş etmenin en verimli dönemid
 etiketler: çimde yabani ot, karahindiba, ayrık otu, çimde yonca, çim bakımı
 gorsel: p3-cim-yabani-ot
 gorsel_alt: Çim arasında çiçek açmış karahindiba
-urunler: raco-yabani-ot-sokme-aleti, dogatech-sonbahar-cim-gubresi-14-14-17, dsv-lippa-tamu-5-mix-cim-tohumu
+urunler: raco-yabani-ot-sokme-aleti, hasturk-kati-solucan-gubresi, dsv-lippa-tamu-5-mix-cim-tohumu
 kisaca: Çimde yabani ot çoğunlukla seyrek, aç ve kısa biçilen çimde çıkar. Sonbahar en uygun dönemdir: Toprak nemliyken karahindiba ve sinirotu kazık köküyle birlikte sökülür, boşalan yerlere tohum atılır, çim 5–7 cm biçilir ve potasyumu yüksek sonbahar gübresiyle beslenir. Sık ve sağlıklı çim, otlara yer bırakmaz.
 @govde
 Çimde yabani ot gören birçok kişinin aklına ilk gelen soru, "Hangi ilacı atayım?" olur. Oysa yabani ot, çoğu zaman bir sorunun kendisi değil, belirtisidir. Karahindiba seyrek ve aç kalmış bir alanı, yonca azotu az bir toprağı, yosun ve sinirotu ise sıkışmış ya da gölgede kalmış bir zemini işaret eder. Otu sökmek elbette gerekir, ama çimi o otun sevmediği hâle getirmezseniz birkaç hafta sonra aynı yerde yenisi belirir. Bu yazıda en sık görülen otları tanıtıyor, sonbaharın neden en doğru zaman olduğunu anlatıyor ve kalıcı bir çözüm için adım adım bir plan sunuyoruz.
@@ -69,7 +69,7 @@ Elle sökmek o günün sorununu çözer; kalıcı çözüm ise çimin bakım al�
 
 **Gübreleme:** Yonca ve papatyanın yoğun olduğu alanlar genellikle açtır. Sonbaharda verilen dengeli bir gübre, çimi ilkbahara kadar sık ve koyu yeşil tutar. Sonbahar gübresinin seçimi ve zamanlaması için [sonbahar çim gübresi](/sonbahar-cim-gubresi) yazımıza göz atabilirsiniz.
 
-[ürün:dogatech-sonbahar-cim-gubresi-14-14-17]
+[ürün:hasturk-kati-solucan-gubresi]
 
 ## Seyrek alanlara tohum atmak: En etkili ot önleyici
 
@@ -516,7 +516,7 @@ Nohudun verimini en çok sınırlayan etken, tane doldurma döneminde yaşanan s
 - **Kış yağışları kullanılır:** Bitki kök sistemini kış boyunca geliştirir, toprağın derinlerindeki nemi kullanabilir.
 - **Erken çiçeklenme olur:** Çiçeklenme ve tane doldurma, yaz sıcaklarından önceki serin döneme denk gelir.
 - **Bitki daha uzun boylu olur:** Bu da biçerdöverle hasadı kolaylaştırır.
-- **Verim artar:** Uygun bölgelerde ve doğru çeşitle, yazlık ekime göre çok daha yüksek verim alınabildiği araştırmalarla gösterilmiştir.
+- **Verim artabilir:** Kışı ılık geçen bölgelerde ve kışlığa uygun çeşitle, bitki kış yağışlarından yararlandığı için yazlık ekime göre genellikle daha yüksek verim alınır. Bölgenize uygun çeşidi il/ilçe tarım müdürlüğüne danışabilirsiniz.
 
 ## Hangi bölgelerde yapılır?
 
@@ -725,7 +725,7 @@ ozet: Yıllardır büyüyen ama meyve vermeyen ya da bir yıl verip ertesi yıl 
 etiketler: meyve ağacı neden meyve vermez, meyve ağacı bakımı, tozlaşma, budama, periyodisite
 gorsel: p3-meyve-vermez
 gorsel_alt: Bahçede çiçek açmış yaşlı bir meyve ağacı
-urunler: budama-makasi, hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
+urunler: hasturk-kati-solucan-gubresi, hasturk-sivi-solucan-gubresi
 kisaca: Meyve ağacı çoğunlukla şu nedenlerle meyve vermez: henüz meyve verme yaşına gelmemiştir, yakınında uygun bir tozlayıcı yoktur, çiçekleri geç dona yakalanmıştır, fazla azotla yalnızca sürgün yapmaktadır, yanlış budamayla meyve dalları kesilmiştir ya da yeterli soğuklama ve güneş alamamaktadır. Nedeni bulmak için önce çiçek açıp açmadığına bakılır.
 @govde
 Bahçesine fidan diken herkesin beklediği an, dalların meyveyle eğildiği o ilk yıldır. Ama bazen o yıl bir türlü gelmez. Ağaç her yıl büyür, yaprakları gürleşir, hatta bazen çiçek açar; yine de dallarda meyve görünmez. "Meyve ağacı neden meyve vermez?" sorusunun tek bir cevabı yoktur; çoğu zaman birkaç etkenin bir araya gelmesi söz konusudur. İyi haber şu ki bu nedenlerin büyük bölümü teşhis edilebilir ve düzeltilebilir. Bu yazıda en sık karşılaşılan sekiz nedeni ve her biri için yapılabilecekleri anlatıyoruz. Teşhise başlamadan önce kendinize tek bir soru sorun: Ağacım çiçek açıyor mu?
@@ -786,8 +786,6 @@ Birçok meyve ağacı, meyvelerini kısa ve kalın meyve dallarında ya da bir �
 
 Temiz ve keskin bir budama makası, kesimlerin hızlı kapanmasını sağlar.
 
-[ürün:budama-makasi]
-
 ## 6. Bir yıl bol, bir yıl yok: Periyodisite
 
 Elma, zeytin, armut ve fıstık gibi türlerde ağaç bir yıl çok bol meyve verir, ertesi yıl neredeyse hiç vermez. Buna periyodisite (münavebe) denir. Bol ürün yılında ağaç tüm enerjisini meyveye harcar ve ertesi yılın çiçek gözlerini oluşturamaz.
@@ -830,11 +828,11 @@ kategori: ekim-takvimi
 odak: tohum neden çimlenmez
 seo_baslik: Tohum Neden Çimlenmez? 10 Neden ve Çözüm Yolları
 seo_aciklama: Tohum neden çimlenmez? Eski tohum, yanlış derinlik, toprak sıcaklığı, fazla ya da az su, ışık isteği, kaymak tabakası, çökerten ve çimlenme testi.
-ozet: Viyole ya da tarha ektiğiniz tohumlar günler geçtiği hâlde çıkmıyorsa, nedeni genellikle tohumdan çok koşullardır. En sık on nedeni ve bir sonraki ekimde başarıyı garantilemenin yollarını anlatıyoruz.
+ozet: Viyole ya da tarha ektiğiniz tohumlar günler geçtiği hâlde çıkmıyorsa, nedeni genellikle tohumdan çok koşullardır. En sık on nedeni ve bir sonraki ekimde çimlenme oranını artırmanın yollarını anlatıyoruz.
 etiketler: tohum neden çimlenmez, tohum çimlendirme, çimlenme testi, fide yetiştirme, ekim hataları
 gorsel: p3-tohum-cimlenmez
 gorsel_alt: Toprakta çimlenmeye başlamış bir tohum
-urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hindistan-cevizi-torfu-tablet-cocopeat-12-adet
+urunler: hg-fide-topragi, 45-goz-yuvarlak-fide-viyolu, hg-vermikulit-superfine-50-lt
 kisaca: Tohum çoğunlukla şu nedenlerle çimlenmez: tohum eskidir, çok derine ekilmiştir, toprak çok soğuk ya da sıcaktır, toprak kurumuştur ya da tohum aşırı sudan çürümüştür, ışık isteyen tohum örtülmüştür veya toprak yüzeyi kaymak bağlamıştır. Ekimden önce birkaç tohumla ıslak kâğıt havlu testi yapmak sorunu baştan gösterir.
 @govde
 Tohumları özenle ektiniz, viyolü pencerenin önüne koydunuz ve her sabah heyecanla baktınız. Ama günler geçmesine rağmen toprakta tek bir yeşil filiz yok. "Tohum neden çimlenmez?" sorusu, sebze ve çiçek yetiştiren hemen herkesin en az bir kez sorduğu bir sorudur. Çoğu zaman suç tohumda değil, tohuma sunduğumuz koşullardadır. Bir tohumun uyanması için doğru sıcaklık, doğru nem, yeterli hava ve bazen de ışık ya da karanlık gerekir. Bu dengenin biri bozulduğunda tohum ya hiç çimlenmez ya da çimlenip toprak yüzeyine ulaşamadan ölür. Bu yazıda en sık on nedeni ve her biri için çözümü anlatıyoruz.
@@ -956,7 +954,7 @@ ozet: Hint ağacının tohumlarından elde edilen neem yağı, organik bahçecil
 etiketler: neem yağı, doğal zararlı kontrolü, yaprak biti, unlu bit, organik bahçecilik
 gorsel: p3-neem
 gorsel_alt: Dalda neem ağacının yaprakları
-urunler: tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey, uzman-1-lt-basincli-sprey-puskurtucu-k-5
+urunler: florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi, uzman-1-lt-basincli-sprey-puskurtucu-k-5
 kisaca: Neem yağı, Hint ağacı (Azadirachta indica) tohumlarından elde edilen bitkisel bir yağdır. Yaprak biti, beyaz sinek, unlu bit, trips ve akarlar gibi yumuşak gövdeli zararlıların beslenmesini ve gelişimini bozar. Akşam serinliğinde, yaprak altları da ıslanacak şekilde ve etiket talimatına uygun olarak uygulanır.
 @govde
 Bahçesinde ya da salon bitkilerinde yaprak biti, beyaz sinek veya unlu bitle karşılaşan birçok kişinin ilk duyduğu doğal çözümlerden biri neem yağıdır. Hindistan'da yüzyıllardır tarımda, tıpta ve gündelik hayatta kullanılan neem ağacından elde edilen bu yağ, bugün organik bahçeciliğin en tanınan yardımcılarından biri hâline geldi. Ancak "doğal" olması, her koşulda ve her şekilde kullanılabileceği anlamına gelmez. Bu yazıda neem yağının ne olduğunu, zararlılar üzerinde nasıl etki ettiğini, hangi zararlılara karşı işe yaradığını ve uygularken nelere dikkat etmeniz gerektiğini anlatıyoruz.
@@ -1002,7 +1000,7 @@ En güvenli ve pratik kullanım şekli, kullanıma hazır sprey ürünlerdir. Sa
 4. **Tekrarlayın:** Yağ, yumurtaları her zaman etkilemez. Yeni çıkan nesli de yakalamak için uygulamayı etiket talimatında belirtilen aralıklarla birkaç kez tekrarlayın.
 5. **Etiket talimatına uyun:** Kullanım şekli ve sıklığı ürüne göre değişir; ürünün etiketinde yazanın dışına çıkmayın.
 
-[ürün:tarm-bioleaf-protector-neem-yagi-500-ml-bocek-kovucu-sprey]
+[ürün:florist-sinek-ve-unlu-bit-onleyici-bitki-spreyi]
 
 Geniş bitkilerde ve bahçede, ince zerreli basınçlı bir püskürtücü yaprak altlarına ulaşmayı ve eşit dağılımı kolaylaştırır.
 

@@ -9,7 +9,7 @@ seo_baslik: Acur Yetiştirme: Ekim, Destek ve Hasat Rehberi
 seo_aciklama: Acur yetiştirme için ekim zamanı, toprak ısısı, ip ya da kafes desteği, sulama ve hasat boyu. Yılan hıyarı da denen acuru bahçede ve balkonda yetiştirmek.
 ozet: Acur, uzun ince meyveli, salatalığa benzeyen ama aslında kavun akrabası bir kabakgildir. Acur yetiştirmenin ekim zamanını, destek sistemini, sulamasını, dikey büyütmeyi ve meyveyi ne zaman toplayacağınızı, hasatta sık yapılan hataları anlattık.
 etiketler: acur, yılan hıyarı, kabakgil, dikey yetiştirme, yaz sebzesi, salatalık alternatifi
-gorsel: bekliyor
+gorsel: p30-acur-yetistirme
 gorsel_alt: Telli desteğe tırmanmış asmadan aşağı sarkan uzun, ince, açık yeşil ve yivli acur meyveleri
 urunler: sebze-yatagi-bitki-destek-unitesi-85-cm-genislikteki-yataklar-icin, hg-bol-verimli-sebze-topragi
 kisaca: Acur yetiştirme için toprak ısındıktan sonra, genellikle nisan sonu ile mayıs arasında tohum ekilir ya da fide dikilir. Bitki tırmanıcıdır; ip ya da kafes desteğinde uzun, düz meyve verir. Güneş, derin sulama ve düzenli hasat gerekir. Meyveler 30–40 cm civarında, tohumları sertleşmeden toplanır.
@@ -105,7 +105,7 @@ seo_baslik: Moringa Yetiştirme: Saksıda Ağaç Mümkün mü?
 seo_aciklama: Moringa yetiştirme Türkiye'de mümkün mü? Don sınırı, saksıda yetiştirme, sıcak ve ışıklı yer, tohumdan çıkarma, budama ve kışı geçirmek için gerçekçi rehber.
 ozet: Moringa tropikal, hızlı büyüyen bir ağaçtır ve donu hiç sevmez. Moringa yetiştirmenin Türkiye'de nerede mümkün olduğunu, saksıda yetiştirmeyi, tohumdan çıkarmayı, budama ve kışlatmayı, su ve toprak isteğini ve gerçekçi beklentileri anlattık.
 etiketler: moringa, moringa ağacı, Moringa oleifera, tropikal ağaç, saksıda ağaç, tohumdan ağaç
-gorsel: bekliyor
+gorsel: p30-moringa-yetistirme
 gorsel_alt: Pencere önünde saksıda büyüyen ince gövdeli, küçük yapraklı genç moringa ağacı
 urunler: genel-saksi-topragi-ozel-karisim, hg-vermikulit
 kisaca: Moringa yetiştirme sıcak ve donsuz iklim ister; dona dayanmaz. Türkiye'de güney kıyılarda dışarıda, diğer bölgelerde saksıda yetiştirilip kışın ışıklı ve ısıtılan bir yere alınır. Tohum ılık ortamda çabuk çimlenir. Fazla uzayan gövdeyi budamak dallanmayı artırır. Su tutan toprağı sevmez, drenaj şarttır.
@@ -187,7 +187,7 @@ seo_baslik: Kapari Yetiştirme: Kurak ve Taşlık Alanlar İçin
 seo_aciklama: Kapari yetiştirme için taşlı, süzek ve kireçli toprak, güneş, çelik ve tohumla çoğaltma, sulama, tomurcuk hasadı ve neden sabırlı olmak gerektiği.
 ozet: Kapari, duvar diplerinde ve kayalıklarda kendiliğinden biten dikenli bir çalıdır. Kapari yetiştirme için toprak ve güneş isteğini, tohum ve çelikle çoğaltmayı, sulamayı, çiçek tomurcuğunun nasıl toplandığını ve verime ulaşmak için ne kadar beklemek gerektiğini anlattık.
 etiketler: kapari, Capparis spinosa, kurak bahçe, tomurcuk, kayalık bahçe, Akdeniz bitkisi
-gorsel: bekliyor
+gorsel: p30-kapari-yetistirme
 gorsel_alt: Taşlı yamaçta yayılarak büyüyen kapari çalısı üzerinde beyaz çiçek ve yeşil tomurcuklar
 urunler: kaktus-ve-sukulent-topragi, tarim-perliti
 kisaca: Kapari yetiştirme için tam güneş, taşlı ve çok süzek toprak, az su gerekir; kök derine iner, su durması bitkiyi çürütür. Tohum zor çimlenir, çelik ve fideyle başlamak daha pratiktir. Yenen kısım, açılmamış çiçek tomurcuklarıdır ve sık sık toplanır. Verim için bitkiyi yıllarca beklemek gerekir.
@@ -267,7 +267,7 @@ seo_baslik: Sumak Yetiştirme: Toprak, Çoğaltma ve Hasat
 seo_aciklama: Sumak yetiştirme için iklim ve toprak, sürgün ve tohumla çoğaltma, fidan dikimi, budama, meyve salkımı hasadı, kurutma ve zehirli sumakla karıştırmamak.
 ozet: Sumak, kırmızımsı meyve salkımları baharat olarak kullanılan bir çalı ağaçtır. Sumak yetiştirmede toprak ve iklim isteğini, kök sürgünüyle çoğaltmayı, fidan dikimini, budamayı, salkımların ne zaman toplanıp nasıl kurutulacağını ve bitkiyi zehirli türlerle karıştırmamak için gerekenleri anlattık.
 etiketler: sumak, Rhus coriaria, baharat çalısı, kök sürgünü, sumak hasadı, kıraç bahçe
-gorsel: bekliyor
+gorsel: p30-sumak-yetistirme
 gorsel_alt: Dalda kırmızımsı koyu, sık tüylü sumak meyve salkımları ve tüysü yaprak yapısı
 urunler: hg-fidan-topragi, leonardit-organik-toprak-duzenleyici
 kisaca: Sumak yetiştirme için tam güneş, süzek ve çoğunlukla kıraç toprak yeterlidir; çalı kuraklığa dayanıklıdır. Kök sürgünleri ve tohumla çoğalır, fide olarak dikilir. Meyve salkımları yaz sonunda kırmızı-kahverengiye döndüğünde toplanır ve gölgede kurutulur. Tür adı Rhus coriaria olmalıdır; zehirli sumakla karıştırılmamalıdır.
@@ -276,7 +276,7 @@ Sumak, Türk mutfağında salata, kebap ve soğan yemeklerine ekşi ve hafif bur
 
 ## Sumak nedir, hangisi yetiştirilir?
 
-Sumak adıyla birkaç farklı bitki anılır. Baharat sumağı, Rhus coriaria (Sicilya sumağı ya da kökboya sumağı olarak da bilinir) türüdür; Türkiye'nin Akdeniz ve Güneydoğu bölgelerinde doğal olarak yetişir. Bahçelerde süs için dikilen başka sumak türleri vardır; bunların meyvelerinin kullanımı farklı olabilir. Zehirli sumak (Toxicodendron) ise ayrı bir cinsin üyesidir ve ciltte ağır alerji yapar; baharat sumağıyla ilgisi yoktur, ancak ad benzerliği karışıklığa yol açar. Satın alacağınız fidanın tür adı olarak Rhus coriaria taşıdığından emin olun.
+Sumak adıyla birkaç farklı bitki anılır. Baharat sumağı, Rhus coriaria (Sicilya sumağı ya da debbağ sumağı olarak da bilinir) türüdür; Türkiye'nin Akdeniz ve Güneydoğu bölgelerinde doğal olarak yetişir. Bahçelerde süs için dikilen başka sumak türleri vardır; bunların meyvelerinin kullanımı farklı olabilir. Zehirli sumak (Toxicodendron) ise ayrı bir cinsin üyesidir ve ciltte ağır alerji yapar; baharat sumağıyla ilgisi yoktur, ancak ad benzerliği karışıklığa yol açar. Satın alacağınız fidanın tür adı olarak Rhus coriaria taşıdığından emin olun.
 
 Sumak iki evcikli olabilir; yani erkek ve dişi bitkiler ayrıdır. Meyve salkımı yalnızca dişi bitkilerde oluşur. Fidan satın alırken dişi ya da hermafrodit bir bitki olduğundan emin olun; gençken cinsiyet çoğu zaman anlaşılmaz, bu nedenle birkaç fidan dikmek akıllıca olabilir.
 
@@ -347,7 +347,7 @@ seo_baslik: Chia Yetiştirme: Evde Mümkün mü? Gerçekçi Rehber
 seo_aciklama: Chia yetiştirme evde mümkün mü? Kısa gün bitkisi olması, don hassasiyeti, tohum hasadının neden zor olduğu, filiz ve süs olarak yetiştirme ve ekim adımları.
 ozet: Chia, kısa gün bitkisidir ve çiçeklenmesi günlerin kısalmasına bağlıdır; bu yüzden serin iklimlerde tohum hasadı zordur. Chia yetiştirmenin evde ve bahçede nelerin mümkün olduğunu, nelerin olmadığını, ekim zamanını, filiz ve süs olarak kullanımı ve gerçekçi beklentileri anlattık.
 etiketler: chia, Salvia hispanica, chia tohumu, chia filizi, kısa gün bitkisi, bahçede chia
-gorsel: bekliyor
+gorsel: p30-chia-yetistirme
 gorsel_alt: Saksıda büyüyen, kenarları dişli, koyu yeşil yapraklı genç chia bitkisi ve çiçek salkımı
 urunler: hg-aromatik-bitkiler-icin-saksi-topragi, hg-fide-topragi
 kisaca: Chia yetiştirme evde filiz ve yaprak için kolaydır, ama tohum hasadı çoğu bölgede zordur. Bitki kısa gün bitkisidir; geç çiçek açar ve tohumu olgunlaşmadan don gelebilir. Don görmeyen, uzun yaz ve sonbahar sunan sıcak bölgelerde deneme mümkündür. Yer ve ışık bol, sulama ölçülü olmalıdır.
