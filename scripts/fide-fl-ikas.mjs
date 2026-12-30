@@ -82,9 +82,29 @@ if (!UYGULA) process.exit(0);
 
 const onb = {}; let n = 0, hata = 0;
 const bul = async (sku) => (await gql('query($s:StringFilterInput){ listProduct(sku: $s) { data { id name categoryIds brandId salesChannelIds metaData { slug pageTitle description } variants { id sku sellIfOutOfStock prices { sellPrice discountPrice buyPrice priceListId } stocks { stockLocationId stockCount } images { imageId isMain } } } } }', { s: { eq: sku } })).listProduct.data;
+const bekle = (ms) => new Promise((ok) => setTimeout(ok, ms));
+// Görsel yükleme: 429 gelirse bekleyip yeniden dener (en çok 6 kez, 60 sn artan bekleme)
+async function gorselYukle(vIds, gorsel) {
+  let r;
+  for (let d = 0; d < 6; d++) {
+    r = await fetch('https://api.myikas.com/api/v1/admin/product/upload/image', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.token() }, body: JSON.stringify({ productImage: { variantIds: vIds, order: 0, isMain: true, base64: readFileSync(gorsel).toString('base64') } }) });
+    if (r.status !== 429) break;
+    console.log('  görsel 429, bekleniyor', 60 * (d + 1), 'sn'); await bekle(60000 * (d + 1));
+  }
+  await bekle(1500);
+  return r;
+}
 for (const { p, M, ka, gorsel } of is) {
   if (n >= SINIR) break;
-  if ((await bul(p.sku)).length) { console.log('  zaten açılmış, geçildi:', p.sku); continue; }
+  const V = await bul(p.sku);
+  if (V.length) {
+    // Önceki çalıştırmada görseli 429 ile yüklenemeyen ürün: yalnız görsel eklenir
+    if (UYGULA && V.length === 1 && !V[0].variants.some((v) => (v.images || []).length)) {
+      const r = await gorselYukle(V[0].variants.map((v) => v.id), gorsel);
+      console.log('  görsel tamamlandı:', p.sku, r.status); if (!r.ok) { hata++; if (r.status === 429) { console.log('429: durdu'); break; } }
+    } else console.log('  zaten açılmış, geçildi:', p.sku);
+    continue;
+  }
   const inp = {
     name: p.ad, type: 'PHYSICAL', description: M.aciklama, metaData: { slug: p.slug, pageTitle: M.metab, description: M.meta },
     categoryIds: ka, brandId: p.kategori === 'saksi' ? HG.id : O.brandId, tagIds: p.kategori === 'saksi' ? [] : O.tagIds,
@@ -95,7 +115,7 @@ for (const { p, M, ka, gorsel } of is) {
   const P = await bul(p.sku);
   if (P.length !== 1) throw new Error('yeni ürün okunamadı: ' + p.sku + ' (' + P.length + ')');
   const u = P[0], vIds = u.variants.map((v) => v.id);
-  const r = await fetch('https://api.myikas.com/api/v1/admin/product/upload/image', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.token() }, body: JSON.stringify({ productImage: { variantIds: vIds, order: 0, isMain: true, base64: readFileSync(gorsel).toString('base64') } }) });
+  const r = await gorselYukle(vIds, gorsel);
   await gql('mutation($input: SaveStockLocationsInput!) { saveProductStockLocations(input: $input) }', { input: { productStockLocationInputs: vIds.map((v) => ({ productId: u.id, variantId: v, stockLocationId: S.depo, stockCount: p.stok })) } });
   n++;
   appendFileSync(KAYIT, JSON.stringify({ t: Date.now(), sku: p.sku, id: u.id, gorsel: r.status }) + '\n');
