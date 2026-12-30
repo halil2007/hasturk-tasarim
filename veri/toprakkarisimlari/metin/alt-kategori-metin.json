@@ -262,102 +262,98 @@
   ]
  },
  "fide|Çilek Fideleri": {
-  "metab": "Yediveren Albion Çilek Fidesi: Dikim ve Bakım",
-  "meta": "Yediveren Albion çilek fidesini saksıya, kuleye ya da yatağa dikmek için gerekenler: tüplü ve çiçekli fide farkı, aralık, pH, sulama miktarı ve hasat süresi.",
-  "h1": "Çilek Fideleri (Yediveren Albion)",
-  "giris": "Gün uzunluğuna bakmadan sezon boyu meyve veren yediveren Albion çilek fideleri. Kökleri toprağıyla birlikte tüpte gönderilir; saksı, bahçe kulesi, yatak ve serada yetiştirilebilir.",
-  "baslik": "Yediveren çileğin dikimi ve sezonluk bakımı",
-  "html": "<p>Çiçek açması gün uzunluğuna bağlı olmayan çeşitlere <strong>yediveren</strong> ya da gün nötr çilek denir. Bu çilekler yalnızca bir kez değil, mevsim boyunca çiçek açıp meyve bağlar. Albion erken ürün veren yediveren bir çeşittir; fideleri tüp içinde, köküyle ve toprağıyla birlikte gelir.</p><h3>Albion için temel bilgiler</h3><table><tr><th>Başlık</th><th>Ayrıntı</th></tr><tr><td>Yer</td><td>Güneşi doğrudan alan, açık bir nokta</td></tr><tr><td>Ne zaman dikilir</td><td>Sonbaharda ya da ilkbaharda</td></tr><tr><td>Aralık</td><td>İki fide arasında 30–35 cm</td></tr><tr><td>Toprak</td><td>Suyu bekletmeyen, organik maddeli; pH 5,5–6,5</td></tr><tr><td>Sulama</td><td>Haftada metrekare başına yaklaşık 25 litre; yağış yetmezse eksiği tamamlanır, kumlu toprakta daha sık verilir</td></tr><tr><td>Hasat</td><td>Meyve, çiçeklenmeden yaklaşık 30 gün sonra olgunlaşır</td></tr></table><h3>Tüplü ve çiçekli fide arasındaki fark</h3><p>Tüplü fidenin kökü kendi toprağıyla gelir; bu yüzden çıplak köklü fideye kıyasla dikimden sonra daha az zorlanır. Çiçekli fide ise çiçeğini açmış, meyve bağlamaya hazır durumdadır; diktiğinizde ilk meyveyi daha erken toplarsınız.</p><h3>Dikim sırası</h3><ul><li>Saksı, kule gözü ya da yatağın su deliği olmalı.</li><li>Fideyi tüpten çıkarırken kök topunu bozmayın.</li><li>Kök boğazını gömmeyin; toprak seviyesinde bırakın.</li><li>Fideler arasında 30–35 cm mesafe olsun.</li><li>Can suyundan sonra sulamaları sabah saatlerinde yapın.</li><li>Meyve toprağa değmesin diye bitkinin altına saman yayın.</li></ul><h3>Paket seçimi</h3><p>Fideler 6, 12 ve 30 adetlik paketlerle gelir. Birkaç saksı ya da küçük bir kule için 6, bir bahçe yatağı için 12 fide uygundur. Birkaç metrekarelik çilek yatağı, sera ya da tünel kuracaksanız 30’luk paket işinizi görür. Kulede her göze tek fide dikilir.</p><h3>Mevsim içindeki bakım</h3><p>Çilek kökleri yüzeye yakın olduğu için toprak nemli kalmalı, ama su birikmemelidir. Yeni bitki istemiyorsanız bitkinin uzattığı kolları (stolon) kesin. Olgun meyveleri sık sık toplayın; yere değmiş ya da yumuşamış olanları ayırın.</p>",
+  "metab": "Çilek Fidesi İçin Hafif Asidik ve Süzek Toprak",
+  "meta": "Çilek fidesi hangi toprakta iyi gelişir? Hafif asidik pH, drenaj, organik madde ve saksıda, bahçe kulesinde ve yükseltilmiş yatakta çilek toprağı seçimi.",
+  "h1": "Çilek Fideleri",
+  "giris": "Yediveren çilek fideleri ve setleri; hafif asidik, organik maddece zengin ve suyu iyi süzen toprakta en iyi gelişir.",
+  "baslik": "Çileğin toprağı",
+  "html": "<p>Çilek kökleri yüzeye yakın ve hassastır; su biriken toprakta kök ve taç çürüklüğü kolayca gelişir. Bu yüzden çilek için en önemli iki toprak özelliği <strong>drenaj</strong> ve <strong>hafif asidik tepkimedir</strong>. Çilek yaklaşık pH 5,5–6,5 aralığındaki topraklarda iyi gelişir.</p>\n<h3>Toprak hazırlığı</h3>\n<ul><li>Bahçede dikim öncesinde toprağa iyi yanmış kompost karıştırmak hem besin hem de yapı sağlar.</li><li>Kireçli ve ağır topraklarda yükseltilmiş yatak ya da çilek için hazırlanmış karışım kullanmak daha kolay sonuç verir.</li><li>Daha önce domates, biber, patlıcan ya da patates yetiştirilen yerlere çilek dikmemek, bu bitkilerle ortak toprak hastalıklarını önlemeye yardım eder.</li></ul>\n<h3>Saksı, kule ve yatak</h3>\n<p>Çilek, bahçe kuleleri ve yükseltilmiş yataklar gibi sınırlı hacimli ortamlarda sık yetiştirilir. Bu ortamlarda toprak çabuk kuruyup besinini kaybettiği için nemini tutan, havalı bir karışım seçmek ve sezon içinde düzenli beslemek gerekir.</p>\n<p>Çilek için hazırlanmış karışım: <a href=\"/hg-cilek-topragi\">HG Çilek Toprağı Özel Karışım</a>. Kule seçenekleri <a href=\"/bahce-yataklari-ve-kuleleri/dikey-tarim-kuleleri\">dikey tarım kuleleri</a> sayfasındadır.</p>",
   "sss": [
    {
-    "soru": "Yediveren çilek nedir?",
-    "cevap": "Çiçeklenmesi gün uzunluğuna bağlı olmayan çilek çeşitleridir; gün nötr çilek de denir. Sıcaklık uygun olduğu sürece tek bir hasat yerine mevsim boyunca çiçek açıp meyve verir. Albion bu gruba giren, erken ürün veren bir çeşittir."
+    "soru": "Çilek için toprak pH değeri kaç olmalı?",
+    "cevap": "Çilek yaklaşık pH 5,5–6,5 aralığındaki hafif asidik topraklarda iyi gelişir; toprak suyu iyi süzmeli ve organik maddece zengin olmalıdır."
    },
    {
-    "soru": "Çiçekli fide diktikten sonra ilk meyve ne zaman gelir?",
-    "cevap": "Çilekte meyve, çiçek açmasından yaklaşık 30 gün sonra olgunlaşır. Çiçekli fide size çiçeğini açmış olarak geldiğinden, çiçeksiz fideye göre ilk meyveyi daha kısa sürede toplarsınız."
+    "soru": "Çilek fideleri hangi aralıkla dikilir?",
+    "cevap": "Bitkiler arası 25–30 cm bırakılır."
    },
    {
-    "soru": "Çileği saksıda yetiştirebilir miyim?",
-    "cevap": "Yetiştirebilirsiniz. Su deliği olan bir saksı, bahçe kulesi ya da balkon yatağı uygundur. Fideyi güneşi doğrudan alan bir yere koyun, kök boğazını toprak seviyesinde bırakarak dikin ve toprağı su birikmeyecek şekilde nemli tutun."
+    "soru": "Çilek ne kadar güneş ister?",
+    "cevap": "Tam güneş ister; sıcak bölgelerde öğleden sonra hafif gölge iyi gelir."
    },
    {
-    "soru": "Çilek fidesi hangi derinlikte dikilir?",
-    "cevap": "Yaprakların çıktığı orta kısım, yani kök boğazı toprak seviyesinde kalmalıdır. Derine dikilirse bu kısım toprak altında kalır ve çürüyebilir; fazla yüzeyde bırakılırsa kökler açığa çıkar ve kurur."
+    "soru": "Çilek fidesi ne kadar derin dikilir?",
+    "cevap": "Yaprakların çıktığı kalın kısım (taç) toprak hizasında kalacak şekilde dikilir. Derine gömülen taç çürüyebilir, çok yüksekte kalırsa kökler açıkta kalıp kurur."
    }
   ]
  },
  "fide|Fide Paketleri": {
-  "metab": "Hazır Fide Paketleri: Kış Sebzesi ve Yeşillik",
-  "meta": "Kış sebzesi, salata, mutfak yeşilliği ve çilek fide paketlerinde hangi fideler var, ne zaman dikilir, hangi aralıkla yerleştirilir; bahçe planı için notlar.",
-  "h1": "Fide Paketleri ve Setler",
-  "giris": "Aynı bahçede uyumla yetişen sebze ve yeşillik fidelerini bir araya toplayan paketler. Kışlık sebze, salata, mutfak yeşilliği ya da çilekli bir yeşillik bahçesini tek siparişle kurmanız için hazırlandı.",
-  "baslik": "Paket fidelerle bahçe düzeni kurmak",
-  "html": "<p>Bir <strong>fide paketinde</strong>, aynı mevsimde yetişen ve bahçede birbirini tamamlayan birkaç çeşit bir arada bulunur. Paketler belli bir bahçe amacına göre oluşturulur; her fide tüpünde kendi toprağı ve köküyle gelir.</p><h3>Hangi pakette ne var?</h3><table><tr><th>Paket</th><th>Dikim zamanı</th><th>Fideler</th></tr><tr><td>Kış Sebze Bahçesi (24 fide)</td><td>Sonbahar ya da ilkbaharın başı</td><td>Alabaş, brokoli, karnabahar ve beyaz lahanadan altışar adet</td></tr><tr><td>Salata Bahçesi (36 fide)</td><td>İlkbahar ve sonbahar</td><td>Yedikule ve dev kıvırcık marul (her birinden 12), sugarloaf hindiba ve kırmızı yapraklı hardal otu (her birinden 6)</td></tr><tr><td>Mutfak Yeşilliği (42 fide)</td><td>Sonbahar ya da ilkbahar</td><td>Dereotu, kıvırcık maydanoz ve geniş yaprak maydanozdan on ikişer; ayrıca 6 demet yeşil taze soğan</td></tr><tr><td>Çilek ve Yeşillik (54 fide)</td><td>Sonbahar ya da ilkbahar</td><td>Kıvırcık ve geniş yaprak maydanoz, Yedikule ve dev kıvırcık marul (her birinden 12) ile 6 Albion çilek</td></tr><tr><td>Kış Sebzeleri Hobi Fide Seti (36 fide)</td><td>Sonbahar ya da ilkbaharın başı</td><td>Stok durumuna göre soğan, maydanoz, havuç, alabaş, brokoli, kırmızı ve beyaz lahana, karnabahar arasından seçilir</td></tr><tr><td>Saksılık Kışlık Hobi Fide Seti (3 × 12 fide)</td><td>Serin dönemde saksı ve balkon için</td><td>Stok durumuna göre fesleğen, kuzukulağı, roka, alabaş, nane, dereotu, havuç, soğan, maydanoz, marul arasından seçilir</td></tr><tr><td>Çilek Fide Seti</td><td>Sonbahar ya da ilkbahar</td><td>Yediveren çilek fidesi ve çilek saksısından onar adet, 20 L torf toprak, 1 haftalık organik gübre</td></tr></table><h3>Fideler arasında bırakılacak mesafe</h3><table><tr><th>Fide</th><th>Mesafe</th></tr><tr><td>Çilek</td><td>30–35 cm</td></tr><tr><td>Dereotu</td><td>20–25 cm</td></tr><tr><td>Maydanoz</td><td>15–20 cm</td></tr><tr><td>Kırmızı yapraklı hardal otu</td><td>10–15 cm</td></tr><tr><td>Sugarloaf hindiba ve marul</td><td>25–30 cm</td></tr><tr><td>Alabaş</td><td>12–15 cm</td></tr><tr><td>Brokoli ve karnabahar</td><td>45 cm</td></tr><tr><td>Beyaz lahana</td><td>40–45 cm</td></tr></table><h3>Fideleri bahçeye yerleştirme</h3><p>İşe fideleri çeşit çeşit ayırarak başlayın ve her çeşide bahçede ayrı bir köşe planlayın. Geniş mesafe isteyen brokoli, karnabahar ve lahanayı ilk sıraya koyun. Çabuk hasat edilen hindiba ve marulu kenarlara ya da iri bitkilerin aralarına yerleştirin. Taze soğan demetini dikmeden önce tek tek fidelere bölün; yaklaşık 5 cm derinlikteki karıklarda aralarında 2,5 cm olacak şekilde dikin. Her köşeye etiket koyarsanız hangi çeşidin ne zaman toplanacağını takip etmek kolaylaşır.</p><h3>Bu çeşitler neden aynı pakette?</h3><p>Paketteki bitkilerin dikim zamanları ve ışık istekleri birbirine yakındır. Kışlık paketteki lahana grubu baş bağlamak için serin hava ister. Salata ve yeşillik paketlerindeki bitkiler ise günler uzayıp ısındığında çiçek sapı verme eğilimindedir; bu nedenle ilkbahar ve sonbahar dikimi tercih edilir.</p>",
+  "metab": "Karma Fide Paketleri İçin Yatak ve Toprak Hazırlığı",
+  "meta": "Karma fide paketleri ve hobi setleri için yatak, saksı ve toprak hazırlığı: ne kadar toprak gerekir, karışım nasıl hazırlanır, nasıl beslenir.",
+  "h1": "Fide Paketleri",
+  "giris": "Birlikte yetişen fideleri bir arada sunan paketler; paketi dikmeden önce yatağın ya da saksının toprağını hazırlamak için notlarla.",
+  "baslik": "Paketi dikmeden önce yatak hazırlığı",
+  "html": "<p>Karma bir fide paketi aynı yatağa ya da birkaç saksıya birlikte dikileceği için, bütün çeşitlerin ortak ihtiyacını karşılayan bir toprak hazırlamak gerekir. Sebze ve yeşilliklerin çoğu organik maddece zengin, gevşek ve suyu iyi süzen toprakta iyi gelişir.</p>\n<h3>Hazırlık adımları</h3>\n<ol><li><strong>Alanı ölçün:</strong> Paketteki fide sayısını ve önerilen aralıkları hesaba katarak gereken yatak alanını belirleyin.</li><li><strong>Toprağı gevşetin:</strong> Bahçede toprağı bel derinliğinde işleyin; yükseltilmiş yatakta sıkışan toprağı havalandırın.</li><li><strong>Organik madde ekleyin:</strong> Kompost ya da solucan gübresi karıştırmak ilk haftalarda gereken besini sağlar.</li><li><strong>Saksıda:</strong> Bahçe toprağı yerine sebze yetiştirmeye uygun, havalı bir karışım kullanın; her saksının drenaj deliği olsun.</li></ol>\n<p>Dikimden sonra toprak yüzeyine ince bir malç sermek nemi korur ve genç fidelerin kök bölgesini sıcaktan ve soğuktan tamponlar.</p>\n<p>Paketi dikmek için hazır kasa ve yatak seçenekleri <a href=\"/bahce-yataklari-ve-kuleleri/balkon-ve-teras-sebze-yataklari\">balkon ve teras sebze yatakları</a> sayfasındadır; dolgu için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a> kullanılabilir.</p>",
   "sss": [
    {
-    "soru": "Paketteki farklı fideleri aynı yatağa dikebilir miyim?",
-    "cevap": "Dikebilirsiniz; yalnızca her çeşide kendi mesafesini verin. Marul için 25–30 cm, maydanoz için 15–20 cm, lahana grubu için 40–45 cm bırakılır. Çeşitleri ayrı bölümlerde toplamak bakımı ve hasadı kolaylaştırır."
+    "soru": "Karma fide paketi için ne kadar alan gerekir?",
+    "cevap": "Paketteki fide sayısı ve her çeşidin dikim aralığı hesaba katılarak belirlenir. Lahana, karnabahar ve brokoli gibi iri gelişen fideler geniş aralık ister."
    },
    {
-    "soru": "Kış sebze bahçesi paketini hangi mevsimde dikmeliyim?",
-    "cevap": "Paketteki alabaş, brokoli, karnabahar ve beyaz lahana baş bağlamak için serin hava ister; bu nedenle sonbaharda ya da ilkbaharın başında dikilir. Kışları ılık geçen kıyı bölgelerinde dikim için daha geniş bir zaman aralığı vardır."
+    "soru": "Paketteki fideler yatağa nasıl yerleştirilir?",
+    "cevap": "İri gelişen fideler yatağın bir tarafına, maydanoz, soğan ve marul gibi küçükler kenarlara ve aralara dikilir; uzun boylu bitkiler alçak olanları gölgelememelidir."
    },
    {
-    "soru": "Mutfak yeşilliği paketini balkonda yetiştirebilir miyim?",
-    "cevap": "Yetiştirebilirsiniz. Taze soğan, dereotu ve maydanoz güneş gören bir balkonda saksıda büyür. Sıcak bölgelerde maydanozun öğleden sonra gölgede kalması bitkiyi rahatlatır."
-   },
-   {
-    "soru": "Demet halindeki taze soğan nasıl dikilir?",
-    "cevap": "Bir tüpten 5 ile 10 arası fide çıkar. Dikimden önce bunları birbirinden ayırın; yaklaşık 5 cm derinlikte açtığınız karıklara aralarında 2,5 cm bırakarak dikin. Yeterince büyüyenleri toprağı gevşeterek çekip alın."
+    "soru": "Paket için toprak nasıl hazırlanır?",
+    "cevap": "Bahçede toprak bel derinliğinde işlenir ve kompost ya da solucan gübresi karıştırılır. Saksıda drenaj delikli kap ve sebze yetiştirmeye uygun havalı bir karışım kullanılır."
    }
   ]
  },
  "fide|Sebze Fideleri": {
-  "metab": "Sebze Fideleri: Lahanagiller, Havuç, Kuşkonmaz",
-  "meta": "Lahana, brokoli, karnabahar, alabaş, pancar, havuç, taze soğan ve kuşkonmaz fidelerinde dikim mesafesi, hasat zamanı ve demet halindeki fidelerin ayrılması.",
-  "h1": "Sebze Fideleri (Tüplü)",
-  "giris": "Lahanagillerden kök sebzelere, çok yıllık kuşkonmaza kadar kök topuyla gelen tüplü sebze fideleri. Serin mevsim bahçesine fideyle başlamak hasada kalan süreyi kısaltır.",
-  "baslik": "Sebze fidesinde mesafe, hasat zamanı ve bakım",
-  "html": "<p>Buradaki fidelerin büyük kısmı lahanagillerdendir: karnabahar, brokoli, alabaş, Brüksel lahanası, kara lahana, kale ile beyaz, kırmızı ve Jersey lahana. Yanlarında havuç, sarı pancar, taze soğan ve kuşkonmaz yer alır. Bu sebzelerin çoğu serinliği sever; dikimleri sonbaharda ya da ilkbaharın başında yapılır.</p><h3>Mesafe ve hasat tablosu</h3><table><tr><th>Sebze</th><th>Ne zaman / nasıl toplanır</th><th>Fide ve sıra mesafesi</th></tr><tr><td>Kuşkonmaz</td><td>Birkaç yıl beklendikten sonra; sürgün boyu 15–20 cm olunca</td><td>Sıra arası 90–120 cm, fide arası 30–45 cm</td></tr><tr><td>Sarı pancar</td><td>Kök çapı 2,5–8 cm arasına gelince</td><td>8–10 cm</td></tr><tr><td>Alabaş</td><td>Şişkin gövdenin çapı 5–8 cm olunca</td><td>Sıra arası 30–45 cm, fide arası 12–15 cm</td></tr><tr><td>Kara lahana ve kale</td><td>Alttaki yapraklardan başlayarak tek tek</td><td>30–45 cm</td></tr><tr><td>Brüksel lahanası</td><td>Alttan yukarıya, başlar yaklaşık 2,5 cm çapa ulaşınca</td><td>45–60 cm</td></tr><tr><td>Brokoli</td><td>Önce orta baş, ardından yan sürgünler</td><td>Sıra arası 60–75 cm, fide arası 45 cm</td></tr><tr><td>Karnabahar</td><td>Baş irileşince, tomurcuklar açılmadan</td><td>Sıra arası 60–75 cm, fide arası 45 cm</td></tr><tr><td>Beyaz ve kırmızı lahana</td><td>Baş sertleştiğinde; dikimin ardından 60–100 gün içinde</td><td>Sıra arası 60–75 cm, fide arası 40–45 cm</td></tr></table><h3>Baş bağlayanlar ve yaprağı toplananlar</h3><p>Jersey, kırmızı ve beyaz lahanada tek bir baş oluşur; bu baş yeterli büyüklüğe ulaşıp sertleşince bütün olarak kesilir. Kale ve kara lahana göbek yapmaz: yapraklar aşağıdan başlanarak teker teker alınır ve bitki uzun süre ürün vermeye devam eder. Brokolide de orta baş kesildikten sonra yanlarda çıkan küçük sürgünler toplanır.</p><h3>Demetli fideler: havuç ve taze soğan</h3><p>Bu iki sebze, her tüpte 5 ile 10 arasında fide olacak şekilde demet halinde gelir. Taze soğanı tek tek ayırıp yaklaşık 5 cm derinlikteki karıklara aralarında 2,5 cm kalacak biçimde dikin. Havuç fidelerini kök topunu dağıtmadan özenle ayırın; kökler oluşmaya başladığında aralığı 5–10 cm’ye çıkarın. Havuç kökü taşsız, hafif, kumlu-tınlı toprakta daha düzgün gelişir.</p><h3>Kuşkonmaz yatağı</h3><p>Kuşkonmaz çok yıllıktır ve uzun yıllar aynı yerde kalır; bu nedenle yeri kalıcı düşünülerek seçilmelidir. İlkbaharda don tehlikesi geçtikten sonra dikilir. İlk hasat için birkaç yıl gerekir; sonrasında her ilkbahar topraktan çıkan taze sürgünler 15–20 cm boya ulaşınca kesilir. Fideyle başlamak, tohuma kıyasla ilk hasada daha çabuk ulaştırır.</p><h3>Dikkat edilecekler</h3><ul><li>Brokoli ve karnabahar geç toplanırsa tomurcuklar açar ve baş dağılır.</li><li>Lahanalar sık dikilirse başlar küçük kalır, bitkiler arasında hava dolaşmaz.</li><li>Havuçta seyreltme yapılmazsa kökler birbirini sıkıştırır ve şekilleri bozulur.</li></ul>",
+  "metab": "Sebze Fidesi Dikimi İçin Toprak ve Saksı Rehberi",
+  "meta": "Domates, biber, lahana, marul ve kabakgil fidelerinin toprak isteği: derinlik, pH, organik madde, saksı hacmi ve yükseltilmiş yatakta dikim.",
+  "h1": "Sebze Fideleri",
+  "giris": "Patlıcangillerden lahanagillere kadar sebze fideleri; her grubun köklendiği toprak derinliği ve besin isteğiyle birlikte.",
+  "baslik": "Sebze fidesi hangi toprağı ister?",
+  "html": "<p>Sebzeler, süs bitkilerine göre kısa sürede çok fazla yaprak ve meyve üretir; bu yüzden toprağın hem besince zengin hem de iyi havalanan yapıda olması gerekir. Gruplar arasında en belirgin fark kök derinliği ve besin ihtiyacıdır.</p>\n<table><thead><tr><th>Grup</th><th>Kök bölgesi</th><th>Toprak notu</th></tr></thead><tbody><tr><td>Domates, biber, patlıcan</td><td>Derin</td><td>Organik maddece zengin, iyi drene; düzenli nem</td></tr><tr><td>Hıyar, kabak, kavun, karpuz</td><td>Geniş yayılan</td><td>Sıcak, gevşek, kompostlu toprak; su göllenmemeli</td></tr><tr><td>Lahanagiller</td><td>Orta</td><td>Azotça zengin, nemini tutan toprak</td></tr><tr><td>Marul ve salata</td><td>Yüzlek</td><td>Üst katmanı ince ve sürekli nemli toprak</td></tr><tr><td>Kök sebzeler</td><td>Derin, tek ana kök</td><td>Taşsız, gevşek toprak; taze gübre kullanılmaz</td></tr></tbody></table>\n<h3>Saksı ve yatakta sebze</h3>\n<p>Saksıda sebze yetiştirirken toprak hacmi bitkinin büyüklüğüyle orantılı olmalıdır: marul ve yeşillik küçük saksıda yetişirken domates ve patlıcan geniş saksı ister. Yükseltilmiş bahçe yatakları toprağı daha erken ısıttığı ve iyi süzdüğü için özellikle sıcak mevsim sebzelerinde avantaj sağlar. Her sezon sonunda yatak toprağına kompost eklemek verimi korur.</p>\n<p>Saksı ve yatak dolgusu için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a> ya da <a href=\"/topraklar/sebze-ve-meyve-yetistirme-topraklari\">sebze ve meyve yetiştirme toprakları</a>; yükseltilmiş yatak seçenekleri için <a href=\"/bahce-yataklari-ve-kuleleri\">bahçe yatakları ve kuleleri</a> sayfasına bakılabilir.</p>",
   "sss": [
    {
-    "soru": "Ana baş kesilen brokoli yeniden ürün verir mi?",
-    "cevap": "Verir. Orta baş, tomurcukları açılmadan ve sertken kesilince bitki yanlardan küçük sürgünler çıkarmaya devam eder. Bu sürgünleri de tomurcukları açmadan toplayın."
+    "soru": "Sebze fideleri ne zaman dikilir?",
+    "cevap": "Domates, biber, patlıcan, hıyar, kabak, kavun, karpuz ve bamya son don tarihinden sonra dikilir; kıyı bölgelerde genellikle nisanda, iç bölgelerde mayısta. Lahana, brokoli, karnabahar, marul, pırasa ve kereviz yaz sonu ile sonbaharda ya da erken ilkbaharda dikilir."
    },
    {
-    "soru": "Kara lahanayı nasıl toplarım?",
-    "cevap": "Kara lahana baş bağlamaz. Büyüyen yaprakları en alttakilerden başlayarak teker teker koparın. Büyüme ucuna dokunmadığınız sürece bitki yeni yaprak üretir; olgunlaşma süresi ortalama 60–120 gündür."
+    "soru": "Sebze fidesi için toprak ne kadar derin hazırlanır?",
+    "cevap": "Kök derinliğine göre değişir. Domates, biber, patlıcan ve kök sebzeler derin işlenmiş toprak ister; marul ve salatalar yüzlek köklü olduğu için üst katmanın ince yapılı ve sürekli nemli olması yeterlidir."
    },
    {
-    "soru": "Havucu fideden yetiştirmek mümkün mü?",
-    "cevap": "Mümkün. Kök topuyla gelen havuç fidelerini özenle ayırıp dikerseniz düzgün kök oluşur. Kökler gelişmeye başlayınca aralığı 5–10 cm’ye açın. Taşsız, hafif ve kumlu-tınlı toprak tercih edin."
-   },
-   {
-    "soru": "Kuşkonmaz fidesinden ilk hasat ne zaman alınır?",
-    "cevap": "Çok yıllık bir sebze olan kuşkonmazda ilk hasat için birkaç yıl beklenir. Daha sonraki yıllarda her ilkbahar çıkan genç sürgünler 15–20 cm boya gelince kesilir. İyi kurulan bir yatak uzun yıllar ürün verir."
+    "soru": "Saksıda sebze için hangi toprak kullanılır?",
+    "cevap": "Bahçe toprağı saksıda sıkışır; organik maddece zengin ve havalı bir sebze karışımı kullanılır. Saksı hacmi bitkiye göre seçilir: marul küçük saksıda yetişir, domates ve patlıcan geniş ve derin kap ister."
    }
   ]
  },
  "fide|Yeşillik ve Aromatik Fideler": {
-  "metab": "Yeşillik ve Aromatik Bitki Fideleri: Dikim Rehberi",
-  "meta": "Marul, hindiba, pazı, maydanoz, dereotu, kokulu nane, ıtır ve ananas adaçayı fidelerinde dikim aralığı, yaprak toplama şekli ve saksıda yetiştirme önerileri.",
-  "h1": "Yeşillik ve Aromatik Bitki Fideleri",
-  "giris": "Salata yeşillikleri, mutfak otları ve kokulu aromatik bitkilerin tüp içinde gelen fideleri. Dış yaprakları toplandıkça çoğu uzun süre ürün vermeyi sürdürür; bahçede ve saksıda yetişir.",
-  "baslik": "Yeşillik ve aromatiklerde dikim aralığı ve hasat",
-  "html": "<p>Bu gruptaki bitkiler yaprakları için yetiştirilir. Salata ve yemeklerde kullanılanlar arasında marul, hindiba, pazı, hardal otu, tatsoi ve kuzu kulağı; koku ve lezzet verenler arasında nane, dereotu, maydanoz, ıtır ve ananas adaçayı bulunur. Çoğu bir kerede sökülmez, ihtiyaç oldukça parça parça toplanır.</p><h3>Aralık ve toplama</h3><table><tr><th>Bitki</th><th>Nasıl toplanır</th><th>Dikim aralığı</th></tr><tr><td>Maydanoz</td><td>Toprağın yaklaşık 2,5 cm üstünden kesilerek</td><td>15–20 cm</td></tr><tr><td>Dereotu</td><td>Çiçek salkımları açılana kadar yaprağı</td><td>20–25 cm</td></tr><tr><td>Kokulu naneler</td><td>İhtiyaç oldukça sürgün uçları</td><td>Saksıda kap başına 1–3 fide; bahçede 30–40 cm</td></tr><tr><td>Gül damlası ıtır ve ananas adaçayı</td><td>İhtiyaç oldukça yaprağı; adaçayının çiçeği de</td><td>Adaçayı 60–90 cm, ıtır 60 cm</td></tr><tr><td>Dev kıvırcık ve Yedikule marul</td><td>Baş istenen büyüklüğe gelince ya da sertleşince</td><td>25–30 cm</td></tr><tr><td>Geniş yaprak pazı</td><td>Dış yapraklar büyüdükçe teker teker</td><td>15–25 cm</td></tr><tr><td>Kırmızı yapraklı hardal otu</td><td>Çiçek sapı görünmeden önce</td><td>10–15 cm</td></tr><tr><td>Kuzu kulağı</td><td>Yaprak yaprak, ilkbahardan ilk donlara dek</td><td>Yaklaşık 30 cm</td></tr></table><h3>Sıcakta sapa kalkan yeşillikler</h3><p>Günler uzayıp ısındığında hindiba, marul, tatsoi, pak choi ve hardal otu çiçek sapı çıkarır. Bu durumda yapraklar sertleşir, tat acılaşabilir. İlkbahar ve sonbahar dikiminin öne çıkmasının nedeni budur. Sıcak bölgelerde marula öğleden sonra hafif gölge sağlamak işe yarar; hindibalar da serin havada daha az acı olur.</p><h3>Aromatiklerde dikim zamanı</h3><p><strong>Maydanoz ve dereotu</strong> soğuğa dayanıklıdır; sonbaharda ya da ilkbaharda dikilebilir. <strong>Kokulu naneler</strong> çok yıllıktır, ilkbaharda havalar ılımanlaşınca dikilir; doğrudan güneşi sever ama biraz gölgeyle de idare eder. <strong>Itır ve ananas adaçayı</strong> dona dayanamaz, bu yüzden ilkbaharda dikilir. Itır günde en az 6 saat doğrudan güneş ister; ananas adaçayı yarı gölgede de yaşar, fakat tam güneşte daha gür gelişir.</p><h3>Saksı için kısa notlar</h3><ul><li>Dış yaprakları toplanan pazı ve kuzu kulağında ortadaki büyüme ucu korunmuş olur.</li><li>Maydanozu düzenli kestikçe yeni yapraklar gelmeye devam eder.</li><li>Nane yayılarak büyüdüğünden bir saksıya 1–3 fide yeterlidir.</li></ul>",
+  "metab": "Aromatik Bitki ve Yeşillik Fideleri İçin Toprak",
+  "meta": "Nane, fesleğen, kekik, biberiye ile maydanoz ve dereotu fidesi için toprak: drenaj, nem, saksı karışımı ve Akdeniz bitkileri için kuru toprak.",
+  "h1": "Yeşillik ve Aromatik Fideler",
+  "giris": "Yeşillik ve aromatik bitki fideleri; nemli toprak isteyen yeşillikler ile süzek toprak isteyen Akdeniz aromatikleri için ayrı toprak notlarıyla.",
+  "baslik": "Aynı saksıya her aromatik dikilmez",
+  "html": "<p>Aromatik bitkileri tek bir saksıda toplamak sık yapılan bir hatadır; çünkü toprak ve su istekleri iki ayrı gruba ayrılır. Doğru toprağı seçmek, bu bitkilerin kokusunu ve ömrünü doğrudan etkiler.</p>\n<h3>Nem seven grup</h3>\n<p>Maydanoz, dereotu, roka, pazı, nane ve fesleğen organik maddece zengin, nemini tutan bir toprak ister. Saksıda bu grup için kompost ya da solucan gübresi içeren bir saksı karışımı uygundur. Nane kök sürgünleriyle hızla yayıldığı için ayrı bir saksıya dikilmesi önerilir.</p>\n<h3>Kuru seven grup</h3>\n<p>Kekik, biberiye, lavanta ve adaçayı doğada kayalık, kireçli ve fakir topraklarda yetişir. Saksıda bu bitkiler için karışıma bolca iri tane (pomza ya da dere kumu) katmak, suyun hızla süzülmesini sağlar. Bu grupta besince çok zengin toprak, kokunun azalmasına ve bitkinin gevşek büyümesine yol açabilir.</p>\n<ul><li>Her iki grupta da saksının drenaj deliği olmalıdır.</li><li>Kuru seven aromatiklerde saksı altında su bırakılmamalıdır.</li></ul>\n<p>Saksı karışımı için <a href=\"/hg-aromatik-bitkiler-icin-saksi-topragi\">HG Aromatik Bitkiler İçin Saksı Toprağı</a> kullanılabilir.</p>",
   "sss": [
    {
-    "soru": "Marul neden çiçek sapı çıkarır?",
-    "cevap": "Günler uzun ve sıcak olduğunda marul çiçek sapı verir; bu olduğunda yaprakları sertleşir, tadı acılaşabilir. İlkbaharda ya da sonbaharda dikmek ve sıcak bölgelerde öğleden sonraları hafif gölge sağlamak bu olasılığı düşürür."
+    "soru": "Aromatik bitkiler aynı saksıya dikilir mi?",
+    "cevap": "Önerilmez; toprak ve su istekleri farklıdır. Maydanoz, dereotu, nane ve fesleğen nemli ve organik maddece zengin toprak, kekik, biberiye, lavanta ve adaçayı süzek ve kuru toprak ister."
    },
    {
-    "soru": "Maydanozu dikimden ne kadar sonra kesmeye başlarım?",
-    "cevap": "Geniş yaprak maydanozda ilk kesim genellikle dikimden 20–35 gün sonra yapılır. Toprağın yaklaşık 2,5 cm üstünden kesin; düzenli kesildikçe bitki yeni yaprak çıkarmayı sürdürür."
+    "soru": "Kekik ve biberiye ne kadar güneş ister?",
+    "cevap": "Tam güneş ister; az sulanır ve suyu hızla süzen toprakta yetişir."
    },
    {
-    "soru": "Bir saksıya kaç nane fidesi koymalıyım?",
-    "cevap": "Nane yayılarak büyüdüğünden bir saksıya 1 ile 3 fide yeterli olur. Bahçeye dikerken fideler arasında 30–40 cm bırakın. Kokulu nane çeşitleri çok yıllıktır; ilkbaharda havalar ılımanlaşınca dikilir."
+    "soru": "Nane neden ayrı saksıya dikilir?",
+    "cevap": "Nane kök sürgünleriyle hızla yayılır; ayrı saksıda kontrol altında tutulur."
+   },
+   {
+    "soru": "Fesleğen ne zaman dışarıya dikilir?",
+    "cevap": "Fesleğen soğuğa çok hassastır; yalnız sıcak dönemde dışarıda yetiştirilir."
    }
   ]
  },
@@ -1696,24 +1692,242 @@
   ]
  },
  "fide|Çiçek Fideleri": {
-  "metab": "Çiçek ve Sukulent Fideleri: Işık, Toprak ve Su",
-  "meta": "Karanfil, Çin karanfili, şebboy, çan çiçeği, yakut kolyesi ve buz çiçeği fideleri hangi ışığı, toprağı ve sulamayı ister; balkon, saksı ve bahçe için seçim.",
-  "h1": "Çiçek ve Sukulent Fideleri",
-  "giris": "Balkon ve askılı saksılar, bordürler ve bahçe için köklü çiçek ve sukulent fideleri bu sayfada. Türlerin ışık, toprak ve sulama ihtiyacını aşağıdaki tabloda bulabilirsiniz.",
-  "baslik": "Yerinize uygun çiçek fidesini bulmak",
-  "html": "<p>Fideyle başlamak, tohumdan yetiştirmenin haftalarını atlamanızı ve dikimden kısa bir süre sonra çiçek görmenizi sağlar. Hangi türün size uyacağını belirleyen iki şey vardır: dikeceğiniz yerin ne kadar ışık aldığı ve toprağın suyu ne kadar tuttuğu.</p><h3>Türlerin ihtiyaçları</h3><table><tr><th>Tür</th><th>Nereye uyar?</th><th>Güneş</th><th>Su</th></tr><tr><td>Buz çiçeği (Aptenia cordifolia)</td><td>Sarkan saksı, yer örtücü</td><td>Doğrudan güneş</td><td>Toprak tamamen kuruduktan sonra</td></tr><tr><td>Yakut kolyesi (Othonna capensis)</td><td>Makrome, raf, askılı saksı</td><td>Günde en az 4–6 saat</td><td>Kışın 10–15 günde bir, yazın haftada bir</td></tr><tr><td>Çan çiçeği (Campanula)</td><td>Sınırlı tarh, askılı saksı, saksı</td><td>Tam güneşten yarı gölgeye</td><td>Nemli tutulur, ıslak bırakılmaz</td></tr><tr><td>Şebboy (Matthiola incana)</td><td>Tarh ve saksı; serin geceleri sever</td><td>Bol güneş</td><td>Eşit nem; su birikmemeli</td></tr><tr><td>Çin karanfili (Dianthus chinensis)</td><td>Balkon, kaya bahçesi, bordür</td><td>Bol güneş</td><td>Üst toprak kurudukça</td></tr><tr><td>Karanfil (Dianthus caryophyllus)</td><td>Kesme çiçek, pencere önü, balkon saksısı</td><td>Güneş; çok sıcak yerlerde yarı gölge</td><td>Az; fazla suyu kaldırmaz</td></tr></table><h3>Saksı ve toprak seçimi</h3><p>Çan çiçeği, şebboy ve karanfil, suyu iyi süzen ve organik maddesi olan bir saksı toprağında gelişir. Buz çiçeği ve yakut kolyesi birer sukulenttir; suyu çabuk akıtan, kum ya da perlit eklenmiş kaktüs ve sukulent toprağı isterler. Hangi türü seçerseniz seçin, dibinde drenaj deliği olan bir saksı kullanın ve saksı altlığında su bekletmeyin.</p>",
+  "metab": "Çiçek Fideleri İçin Saksı Toprağı ve Drenaj",
+  "meta": "Petunya, sardunya, karanfil ve sarkan çiçek fideleri için saksı toprağı: drenaj, hafiflik, besin desteği ve balkon kasasında toprağı yenileme zamanı.",
+  "h1": "Çiçek Fideleri",
+  "giris": "Balkon, saksı ve tarh için çiçek fideleri; uzun çiçeklenme için hafif, havalı ve besin tutan bir saksı toprağıyla birlikte düşünülmeli.",
+  "baslik": "Bol çiçek için doğru saksı toprağı",
+  "html": "<p>Çiçek fideleri çoğunlukla balkon kasası, askılı saksı ve küçük saksılarda yetiştirilir. Bu kaplarda toprak hacmi küçük olduğu için toprağın kalitesi, açık bahçeye göre çok daha belirleyicidir. İyi bir çiçek toprağı; hafif, havalı, suyu süzen ama kuruyup sertleşmeyen bir yapıdadır.</p>\n<h3>Saksı toprağında aranacaklar</h3>\n<ul><li><strong>Hafiflik:</strong> Askılı saksılarda ağırlık önemlidir; torf ya da cocopeat ağırlıklı karışımlar hafiftir.</li><li><strong>Drenaj:</strong> Sardunya ve buz çiçeği gibi su biriktirmeye hassas türlerde karışıma pomza gibi havalandırıcı eklemek kök çürümesini önler.</li><li><strong>Besin:</strong> Mevsim boyu çiçek açan türler besini çabuk tüketir; dikimde kompost ya da solucan gübresi, sezon içinde düzenli besleme önerilir.</li></ul>\n<h3>Toprağı ne zaman yenilemeli?</h3>\n<p>Bir sezon boyunca kullanılan balkon kasasında toprak sıkışır ve besinini kaybeder. Yeni sezonda mevsimlik çiçek dikilecekse toprağın en azından üst katmanını yenilemek, kökün yeni ortama daha hızlı yayılmasını sağlar.</p>\n<p>Balkon ve saksı çiçekleri için <a href=\"/hg-cicek-topragi\">HG Çiçek Toprağı</a>, sardunya için <a href=\"/sardunya-pelargonium-cicegi-topragi\">sardunya toprağı</a> kullanılabilir.</p>",
   "sss": [
    {
-    "soru": "Gölgede yetişebilen çiçek fidesi hangisi?",
-    "cevap": "Bu gruptaki çan çiçeği yarı gölgeye de uyum sağlar. Şebboy, karanfil, Çin karanfili, buz çiçeği ve yakut kolyesi ise güneş ister; gölgede daha az çiçek açarlar."
+    "soru": "Çiçek fideleri ne zaman dikilir?",
+    "cevap": "Çoğunlukla ilkbaharda, don tehlikesi geçtikten sonra dikilir; ılıman bölgelerde sonbaharda da dikilebilir."
    },
    {
-    "soru": "Askılı saksı için hangi fideleri seçebilirim?",
-    "cevap": "Dalları aşağı sarkan buz çiçeği ve yakut kolyesi askılı saksıya uygundur; çan çiçeği de bu şekilde yetiştirilebilir."
+    "soru": "Hangi çiçek fidesi güneşte, hangisi gölgede yetişir?",
+    "cevap": "Petunya, sardunya, karanfil, buz çiçeği ve kadife çiçeği tam güneş ister; cam güzeli ve yaprak güzeli yarı gölgede iyi gelişir."
    },
    {
-    "soru": "Fideler belirli bir renkte mi gönderilir?",
-    "cevap": "Hayır, şebboy, karanfil ve çan çiçeği fideleri karışık renklerde gelir ve renk seçilemez."
+    "soru": "Balkon kasasındaki toprak ne zaman yenilenir?",
+    "cevap": "Bir sezon kullanılan kasada toprak sıkışır ve besinini kaybeder. Yeni sezonda mevsimlik çiçek dikilecekse en azından üst katman yenilenir."
+   }
+  ]
+ },
+ "fide|Domates Fideleri": {
+  "metab": "Domates Fidesi İçin Toprak, Saksı ve Malç",
+  "meta": "Domates fidesi hangi toprakta iyi gelişir? Derinlik, pH, organik madde, saksı hacmi ve malç kullanımıyla domates dikiminde toprak hazırlığı.",
+  "h1": "Domates Fideleri",
+  "giris": "Bahçe, sera ve saksı için domates fideleri; kök bölgesini derin, besince zengin ve dengeli nemli tutan toprak hazırlığıyla.",
+  "baslik": "Domatesin kök bölgesini hazırlamak",
+  "html": "<p>Domates, kökleri derine inen ve sezon boyunca yoğun meyve veren bir bitkidir. Bu yüzden dikim yerindeki toprağın en az bir bel derinliğinde gevşetilmiş, organik maddece zengin ve suyu iyi süzen yapıda olması gerekir. Domates hafif asidik ile nötr arasındaki toprakları (yaklaşık pH 6–7) sever.</p>\n<h3>Bahçede ve yatakta</h3>\n<ul><li>Dikimden birkaç hafta önce toprağa iyi yanmış kompost ya da solucan gübresi karıştırın.</li><li>Ağır killi toprakta dikim yerini hafifçe yükseltmek ya da yükseltilmiş yatak kullanmak kök çürümesi riskini azaltır.</li><li>Fide tuttuktan sonra toprak yüzeyine saman ya da yaprak malçı sermek nemin dengeli kalmasına yardım eder ve sulama sıçramasıyla yapraklara bulaşan hastalıkları azaltır.</li></ul>\n<h3>Saksıda domates</h3>\n<p>Saksıda toprak hacmi küçüldükçe nem dalgalanması artar; bu da çatlama ve çiçek burnu çürüklüğünün başlıca sebebidir. Saksılık çeşitler için bile geniş ve derin bir saksı, sırık çeşitler için ise mümkün olan en büyük kap seçilmelidir. Saksıda bahçe toprağı yerine sebze yetiştirmeye uygun, havalı bir karışım kullanılması ve sıcak günlerde toprağın her gün kontrol edilmesi önerilir.</p>\n<p>Dikim yeri ve saksı için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a>, toprağa organik madde katmak için <a href=\"/hasturk-kati-solucan-gubresi\">HasTürk Solucan Gübresi</a> kullanılabilir.</p>",
+  "sss": [
+   {
+    "soru": "Domates fidesi ne zaman dikilir?",
+    "cevap": "Son don tarihi geçtikten ve gece sıcaklıkları yükseldikten sonra; kıyı bölgelerde genellikle nisanda, iç ve yüksek bölgelerde mayısta."
+   },
+   {
+    "soru": "Domates fideleri arasında ne kadar mesafe bırakılır?",
+    "cevap": "Sırık çeşitlerde bitkiler arası 50–60 cm, bodur çeşitlerde 40–50 cm bırakılır."
+   },
+   {
+    "soru": "Domates ne kadar güneş ister?",
+    "cevap": "Tam güneş ister; günde en az 6 saat doğrudan güneş alan bir yer seçilir."
+   },
+   {
+    "soru": "Domates için toprak pH değeri kaç olmalı?",
+    "cevap": "Domates yaklaşık pH 6–7 aralığını, yani hafif asidik ile nötr arası toprağı sever. Toprak organik maddece zengin ve suyu iyi süzen yapıda olmalıdır."
+   }
+  ]
+ },
+ "fide|Biber Fideleri": {
+  "metab": "Biber Fidesi İçin Toprak Hazırlığı ve Saksı Seçimi",
+  "meta": "Biber fidesi için uygun toprak: drenaj, pH, organik madde ve azot dengesi. Balkonda saksıda biber yetiştirmek için toprak ve saksı seçimi hakkında bilgi.",
+  "h1": "Biber Fideleri",
+  "giris": "Tatlı, acı ve süs biberi fideleri; sıcak, havalı ve suyu süzen toprak ister. Bahçe, sera ve saksı için toprak notlarıyla.",
+  "baslik": "Biberin toprağı: sıcak, havalı, dengeli",
+  "html": "<p>Biber kökleri su birikmesine ve soğuk, ağır toprağa domatesten daha duyarlıdır. Bu yüzden biber için hazırlanan toprakta en önemli iki özellik <strong>drenaj</strong> ve <strong>çabuk ısınmadır</strong>. Hafif asidik ile nötr arası (yaklaşık pH 6–7), organik maddece zengin, tınlı bir toprak idealdir.</p>\n<h3>Toprak hazırlığında dikkat edilecekler</h3>\n<ul><li>Killi toprağa kompost ve iri yapılı bir düzenleyici (ör. pomza) katmak havalanmayı artırır.</li><li>Besin dengesi önemlidir: fazla azot bitkiyi yaprağa yöneltir, çiçek ve meyve tutumunu azaltabilir.</li><li>Dikimden sonra ince bir malç katmanı toprağın nemini korur, yüzeyin kabuk bağlamasını önler.</li></ul>\n<h3>Saksıda biber</h3>\n<p>Biber, kök sistemi domatese göre daha küçük olduğu için saksıda iyi sonuç veren sebzelerdendir. Sivri, çarliston ve süs biberleri orta boy saksılarda, iri meyveli kapya ve dolmalık çeşitler daha büyük saksılarda yetiştirilir. Saksı mutlaka drenaj delikli olmalı, altına su biriken tabak sulamadan sonra boşaltılmalıdır.</p>\n<p>Saksı ve yatak için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a>, killi toprağı havalandırmak için <a href=\"/hg-premium-elenmis-kirmizi-pomza-lav-tasi-4-8-mm\">HG Premium Elenmiş Kırmızı Pomza Lav Taşı 4-8 mm</a> kullanılabilir.</p>",
+  "sss": [
+   {
+    "soru": "Biber fidesi ne zaman dikilir?",
+    "cevap": "Gece sıcaklıkları ısındıktan sonra; çoğu bölgede domatesle birlikte ya da ondan biraz sonra dikilir."
+   },
+   {
+    "soru": "Biber fideleri hangi aralıkla dikilir?",
+    "cevap": "Bitkiler arası 40–50 cm, sıralar arası 60–70 cm bırakılır."
+   },
+   {
+    "soru": "Biber ne kadar güneş ister?",
+    "cevap": "Günde en az 6–8 saat doğrudan güneş ister."
+   },
+   {
+    "soru": "Biber için hangi toprak uygundur?",
+    "cevap": "Suyu iyi süzen, çabuk ısınan, organik maddece zengin tınlı toprak; pH yaklaşık 6–7."
+   }
+  ]
+ },
+ "fide|Patlıcan Fideleri": {
+  "metab": "Patlıcan Fidesi İçin Sıcak ve Besince Zengin Toprak",
+  "meta": "Patlıcan fidesi için toprak hazırlığı: derinlik, organik madde, drenaj ve nem dengesi. Saksıda ve yükseltilmiş yatakta patlıcan yetiştirme notları.",
+  "h1": "Patlıcan Fideleri",
+  "giris": "Kemer, topan, beyaz ve alacalı patlıcan fideleri; derin, sıcak ve besince zengin toprakla birlikte düşünülmesi gereken bir sebze.",
+  "baslik": "Patlıcanın kök bölgesi",
+  "html": "<p>Patlıcan uzun bir sezon boyunca meyve verir ve bunun için toprağın besin deposunun güçlü olması gerekir. Derin işlenmiş, organik maddece zengin, suyu iyi süzen ama nemini de koruyan bir toprak patlıcanın en iyi geliştiği ortamdır.</p>\n<ul><li><strong>Isınma:</strong> Patlıcanın kökleri soğuk toprakta çalışmaz. Koyu renkli malç ya da yükseltilmiş yatak toprağın daha erken ısınmasını sağlar.</li><li><strong>Organik madde:</strong> Dikimden önce kompost ya da solucan gübresi karıştırmak sezon boyu besin sağlar.</li><li><strong>Nem:</strong> Kuruyup ıslanan toprakta meyve tutumu düşer; malç bu dalgalanmayı azaltır.</li></ul>\n<h3>Saksıda patlıcan</h3>\n<p>Patlıcan saksıda yetiştirilebilir, ancak geniş ve derin bir kap ister. Mini ve küçük meyveli çeşitler saksıya daha uygundur. Saksı toprağı zamanla besinini kaybettiği için sezon ortasında organik bir gübreyle takviye yapılması önerilir.</p>\n<p>Dikim yeri ve saksı için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a>, sezon içi organik destek için <a href=\"/hasturk-kati-solucan-gubresi\">HasTürk Solucan Gübresi</a> kullanılabilir.</p>",
+  "sss": [
+   {
+    "soru": "Patlıcan fidesi ne zaman dikilir?",
+    "cevap": "Domates ve biberden sonra, havalar iyice ısındığında dikilir. Gece sıcaklıkları düşükken dikilen fidenin gelişmesi durur."
+   },
+   {
+    "soru": "Patlıcan fideleri hangi aralıkla dikilir?",
+    "cevap": "Bitkiler arası 50–60 cm, sıralar arası 70–80 cm bırakılır."
+   },
+   {
+    "soru": "Patlıcan ne zaman hasat edilir?",
+    "cevap": "Meyvenin kabuğu parlak ve gergin olduğunda toplanır. Kabuğu matlaşan meyvenin olgunluğu geçmiş, tohumları sertleşmiş olabilir."
+   },
+   {
+    "soru": "Patlıcan hangi toprakta iyi gelişir?",
+    "cevap": "Derin işlenmiş, organik maddece zengin, suyu süzen ama nemini koruyan toprakta. Kökler soğuk toprakta çalışmadığı için toprağın erken ısınması da önemlidir."
+   }
+  ]
+ },
+ "fide|Salatalık ve Kabak Fideleri": {
+  "metab": "Salatalık ve Kabak Fidesi İçin Toprak ve Sulama",
+  "meta": "Salatalık, kabak ve acur fideleri için sıcak, gevşek ve kompostlu toprak hazırlığı; saksıda hıyar yetiştirme, drenaj ve düzenli nem hakkında bilgiler.",
+  "h1": "Salatalık ve Kabak Fideleri",
+  "giris": "Hıyar, kabak, acur ve sarılıcı kabak fideleri; kökleri hassas, suyu ve besini bol isteyen kabakgiller için toprak notlarıyla.",
+  "baslik": "Kabakgiller için toprak",
+  "html": "<p>Kabakgiller kısa sürede çok büyük yaprak alanı ve iri meyveler oluşturur; bunun için hem bol su hem de bol besin isterler. Ancak kökleri su birikmesine dayanmaz. İdeal toprak; sıcak, gevşek, kompostça zengin ve suyu hızla süzen yapıdadır.</p>\n<h3>Dikim yerini hazırlamak</h3>\n<ul><li>Bahçede her dikim yerine bir kürek dolusu iyi yanmış kompost karıştırmak geleneksel ve etkili bir yöntemdir.</li><li>Hafif yükseltilmiş sırt ya da yatak, toprağın daha çabuk ısınmasını ve suyun birikmemesini sağlar.</li><li>Malç, meyvelerin ıslak toprağa değmesini engeller ve nemin korunmasına yardım eder.</li></ul>\n<h3>Saksıda hıyar</h3>\n<p>Kornişon ve kısa meyveli hıyar çeşitleri, dikey bir destek sağlanırsa geniş saksıda yetişebilir. Saksıdaki toprak hacmi sınırlı olduğu için sıcak günlerde nem çok çabuk düşer; sulama günlük kontrol edilmeli, düzensiz sulamanın acı tat ve şekil bozukluğuna yol açabileceği unutulmamalıdır.</p>\n<p>Dikim yerine karıştırmak için <a href=\"/hasturk-kati-solucan-gubresi\">HasTürk Solucan Gübresi</a>, saksı ve yatak için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a> kullanılabilir.</p>",
+  "sss": [
+   {
+    "soru": "Salatalık ve kabak fidesi ne zaman dikilir?",
+    "cevap": "Son don geçip toprak ısındıktan sonra dikilir. Kökler hassas olduğu için fide kök topu dağıtılmadan yerleştirilir."
+   },
+   {
+    "soru": "Hıyar ve kabak fideleri hangi aralıkla dikilir?",
+    "cevap": "Tel ya da ağla dikey yetiştirilen hıyar ve kornişonda 30–40 cm; çalı formundaki yazlık sakız kabağında bitki başına yaklaşık 80–100 cm alan bırakılır."
+   },
+   {
+    "soru": "Kabakgiller hangi toprağı ister?",
+    "cevap": "Sıcak, gevşek, kompostça zengin ve suyu hızla süzen toprak. Bol su ve besin isterler ama kökleri su birikmesine dayanmaz."
+   }
+  ]
+ },
+ "fide|Kavun ve Karpuz Fideleri": {
+  "metab": "Kavun ve Karpuz Fidesi İçin Toprak Hazırlığı",
+  "meta": "Kavun ve karpuz fidesi hangi toprakta iyi gelişir? Kumlu tınlı yapı, drenaj, organik madde ve çabuk ısınan toprak için dikim öncesi hazırlık önerileri.",
+  "h1": "Kavun ve Karpuz Fideleri",
+  "giris": "Kavun ve karpuz fideleri; hafif, sıcak ve suyu iyi süzen toprakta en iyi sonucu veren yayılıcı yaz bitkileri.",
+  "baslik": "Kavun ve karpuzun sevdiği toprak",
+  "html": "<p>Kavun ve karpuz, ilkbaharda çabuk ısınan hafif yapılı (kumlu tınlı) topraklarda en iyi gelişir. Ağır killi toprak geç ısınır ve suyu bekletir; bu da kök gelişimini yavaşlatıp kök hastalıklarını kolaylaştırır.</p>\n<h3>Hazırlık önerileri</h3>\n<ul><li>Dikim yerlerine iyi yanmış kompost karıştırarak toprağın besin ve su tutma kapasitesini artırın.</li><li>Ağır toprakta dikimi hafif yükseltilmiş sırtlara yapmak suyun kök boğazında birikmesini önler.</li><li>Meyvelerin altına saman ya da kuru malç sermek, kabuğun ıslak toprakla temasını keser ve çürümeyi azaltır.</li></ul>\n<h3>Küçük alanlarda</h3>\n<p>Küçük meyveli kavun çeşitleri sağlam bir dikey destek ve meyveyi taşıyacak file ile büyük yükseltilmiş yataklarda da yetiştirilebilir. Bu durumda toprağın derinliği ve besin içeriği daha da önemli hale gelir.</p>\n<p>Dikim yerlerine organik madde katmak için <a href=\"/hasturk-kati-solucan-gubresi\">HasTürk Solucan Gübresi</a> kullanılabilir.</p>",
+  "sss": [
+   {
+    "soru": "Kavun ve karpuz fidesi ne zaman dikilir?",
+    "cevap": "Toprak iyice ısındıktan sonra dikilir; soğuk toprakta kökler gelişmez ve bitki geriler."
+   },
+   {
+    "soru": "Kavun ve karpuz fideleri hangi aralıkla dikilir?",
+    "cevap": "Uzun kollarla yayıldıkları için geniş alan gerekir; çoğu çeşitte sıralar arası 1,5–2 m bırakılır."
+   },
+   {
+    "soru": "Kavun ve karpuz ne kadar güneş ister?",
+    "cevap": "Tam güneş ister; kabakgiller içinde en çok sıcaklık ve güneş isteyen türlerdir."
+   },
+   {
+    "soru": "Kavun ve karpuz hangi toprakta iyi gelişir?",
+    "cevap": "İlkbaharda çabuk ısınan, hafif yapılı (kumlu tınlı) ve suyu iyi süzen toprakta. Ağır killi toprak geç ısınır ve suyu bekletir."
+   }
+  ]
+ },
+ "fide|Lahanagil Fideleri": {
+  "metab": "Lahanagil Fideleri İçin Toprak: pH, Azot, Nem",
+  "meta": "Lahana, brokoli ve karnabahar fidesi için toprak hazırlığı: azot ihtiyacı, pH aralığı, nem dengesi ve sonbahar dikiminde dikkat edilecek toprak notları.",
+  "h1": "Lahanagil Fideleri",
+  "giris": "Lahana, brokoli, karnabahar, kale ve alabaş fideleri; besince zengin, nemini tutan ve hafif kireçli olmaya dayanıklı toprakta gelişen sebzeler.",
+  "baslik": "Lahanagillerin toprak isteği",
+  "html": "<p>Lahanagiller kısa sürede büyük yapraklar ve sıkı başlar oluşturduğu için besin, özellikle azot ihtiyacı yüksek sebzelerdir. Organik maddece zengin, nemini koruyan ve iyi drene olan topraklarda en iyi gelişirler. Toprak tepkimesi nötre yakın (yaklaşık pH 6,5–7,5) olduğunda lahanagillerde kök hastalıkları riski azalır.</p>\n<h3>Dikim öncesi hazırlık</h3>\n<ul><li>Dikimden önce toprağa bol miktarda iyi yanmış kompost ya da solucan gübresi karıştırın.</li><li>Kumlu ve çabuk kuruyan toprakta organik madde nem tutmayı artırır; kuruma baş gelişimini durdurabilir.</li><li>Aynı yere arka arkaya lahanagil dikmek topraktan kaynaklanan hastalıkları artırabilir; yeri birkaç yılda bir değiştirin.</li></ul>\n<h3>Saksıda ve yatakta</h3>\n<p>Kale, kara lahana, pak choi ve alabaş gibi daha küçük yapılı türler balkon saksısında ve yükseltilmiş yatakta rahatlıkla yetişir. Baş lahana ve karnabahar daha geniş alan ve derin toprak ister.</p>\n<p>Bu grup için hazırlanmış karışım: <a href=\"/hg-lahanagiller-topragi\">HG Lahanagiller Toprağı</a>.</p>",
+  "sss": [
+   {
+    "soru": "Lahana, brokoli ve karnabahar fidesi ne zaman dikilir?",
+    "cevap": "En yaygın dikim zamanı yaz sonu ve sonbahardır; soğuk bölgelerde erken ilkbaharda da dikilir."
+   },
+   {
+    "soru": "Lahanagil fideleri hangi aralıkla dikilir?",
+    "cevap": "Beyaz ve kırmızı lahanada 40–50 cm, karnabaharda 45–50 cm, brokolide 40–45 cm, kale ve kara lahanada 35–45 cm, alabaşta 20–25 cm bırakılır."
+   },
+   {
+    "soru": "Lahanagiller için toprak pH değeri kaç olmalı?",
+    "cevap": "Nötre yakın, yaklaşık pH 6,5–7,5. Toprak organik maddece zengin ve nemini koruyan yapıda olmalıdır."
+   }
+  ]
+ },
+ "fide|Marul ve Salata Fideleri": {
+  "metab": "Marul ve Hindiba Fidesi İçin Toprak ve Saksı",
+  "meta": "Marul ve hindiba fidesi için toprak: yüzlek kök yapısı, nem tutma, organik madde, pH ve balkon saksısında salata yetiştirmek için toprak seçimi bilgisi.",
+  "h1": "Marul ve Salata Fideleri",
+  "giris": "Göbekli, kıvırcık ve renkli marul ile hindiba fideleri; kökleri yüzeyde olduğu için üst toprağın kalitesine en çok bağlı sebzeler.",
+  "baslik": "Yüzlek köklü salatalar için toprak",
+  "html": "<p>Marul ve hindibanın kökleri toprağın üst 20–30 cm'lik katmanında yayılır. Bu yüzden salatalar için toprak hazırlığında asıl önemli olan üst katmanın ince yapılı, kabuk bağlamayan ve nemini sürekli koruyan bir yapıda olmasıdır. Kuruyan toprakta marul hızla acılaşır ve tohuma kalkar.</p>\n<h3>Toprak hazırlığı</h3>\n<ul><li>Üst katmana iyi yanmış kompost ya da solucan gübresi karıştırmak nem tutmayı ve yaprak gelişimini destekler.</li><li>Ağır, kabuk bağlayan toprakta ince bir organik malç sulama sonrası yüzey sertleşmesini önler.</li><li>Marul, hafif asidikten nötre uzanan (yaklaşık pH 6–7) topraklarda iyi gelişir.</li></ul>\n<h3>Balkonda salata</h3>\n<p>Salatalar, derin olmayan geniş saksılarda ve balkon kasalarında kolayca yetiştirilebilen sebzelerdendir. Saksıda bahçe toprağı yerine nemini tutan ama suyu da süzen bir karışım kullanılmalı, sıcak günlerde nem her gün kontrol edilmelidir.</p>\n<p>Balkon saksısı ve kasası için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a> kullanılabilir; kasa seçenekleri <a href=\"/bahce-yataklari-ve-kuleleri/balkon-ve-teras-sebze-yataklari\">balkon ve teras sebze yatakları</a> sayfasındadır.</p>",
+  "sss": [
+   {
+    "soru": "Marul fidesi ne zaman dikilir?",
+    "cevap": "En iyi sonucu sonbaharda ve erken ilkbaharda verir. Yazın dikilecekse öğleden sonra gölge alan bir yer seçilir."
+   },
+   {
+    "soru": "Marul fideleri hangi aralıkla dikilir?",
+    "cevap": "Göbekli marulda 30–35 cm, kıvırcıkta 25–30 cm, kırmızı yapraklı marulda yaklaşık 25 cm, hindiba ve endivde 25–30 cm bırakılır."
+   },
+   {
+    "soru": "Marul hangi toprakta iyi gelişir?",
+    "cevap": "Kökler toprağın üst 20–30 cm’sinde yayıldığı için üst katmanın ince yapılı, kabuk bağlamayan ve sürekli nemli olması gerekir; pH yaklaşık 6–7."
+   }
+  ]
+ },
+ "fide|Kök Sebze ve Soğan Fideleri": {
+  "metab": "Kök Sebze ve Soğan Fideleri İçin Taşsız Toprak",
+  "meta": "Havuç, pancar, turp, kereviz, pırasa ve soğan fidesi için toprak hazırlığı: gevşeklik, taşlardan arındırma, taze gübre riski ve nem dengesi hakkında bilgi.",
+  "h1": "Kök Sebze ve Soğan Fideleri",
+  "giris": "Havuç, pancar, turp, kereviz, pırasa ve taze soğan fideleri; yenen kısmı toprağın içinde gelişen sebzeler için toprak notlarıyla.",
+  "baslik": "Kökün şekli toprağa bağlıdır",
+  "html": "<p>Kök sebzelerde yenen kısım toprağın içinde gelişir; bu yüzden toprağın yapısı doğrudan ürünün şeklini belirler. Sıkışık, taşlı ya da kesekli toprakta havuç ve turp çatallanır, eğri ve kısa kalır. İdeal toprak derinlemesine gevşetilmiş, taşlardan arındırılmış ve ince yapılıdır.</p>\n<h3>Hazırlıkta dikkat</h3>\n<ul><li><strong>Taze gübre:</strong> Yanmamış hayvan gübresi havuçta çatallanma ve kıllı kök oluşumuna yol açabilir. Kök sebzelerden önce yalnız iyi yanmış kompost kullanılır.</li><li><strong>Nem:</strong> Uzun kuraklıktan sonra gelen bol su, kökün çatlamasına neden olabilir; toprak dengeli nemli tutulmalıdır.</li><li><strong>Pırasa ve kereviz:</strong> Diğerlerinden farklı olarak organik maddece zengin ve sürekli nemli toprak ister.</li></ul>\n<h3>Saksıda ve yatakta</h3>\n<p>Kısa köklü havuç ve turp çeşitleri derin saksılarda, pancar ve taze soğan balkon kasalarında yetişebilir. Yükseltilmiş yataklar, toprağı taşsız ve gevşek tutmak kolay olduğu için kök sebzeler için uygun bir seçenektir.</p>\n<p>Taşsız ve gevşek bir dolgu için <a href=\"/hg-bol-verimli-sebze-topragi\">HG Premium Sebze Yetiştirme Toprağı</a> kullanılabilir.</p>",
+  "sss": [
+   {
+    "soru": "Kök sebze fideleri hangi aralıkla dikilir?",
+    "cevap": "Havuçta 5–8 cm, pancarda 8–10 cm, turpta türe göre 5–15 cm, kök kerevizde 30–40 cm, pırasada 10–15 cm bırakılır."
+   },
+   {
+    "soru": "Havuç neden çatallanır?",
+    "cevap": "Sıkışık, taşlı ya da kesekli toprakta ve yanmamış hayvan gübresi kullanılan yerde kök çatallanır. Dikim yeri derin gevşetilir, taşlardan arındırılır ve yalnız iyi yanmış kompost kullanılır."
+   },
+   {
+    "soru": "Pırasa fidesi nasıl dikilir?",
+    "cevap": "Derin bir çizgiye ya da çukura dikilir; bitki büyüdükçe dibine toprak çekilir. Böylece toprağın altında kalan kısım beyaz ve yumuşak olur."
+   }
+  ]
+ },
+ "fide|Diğer Sebze Fideleri": {
+  "metab": "Diğer Sebze Fideleri: Baklagil, Bamya, Kuşkonmaz Toprağı",
+  "meta": "Kuşkonmaz, enginar, bamya, mısır ve baklagil fideleri için toprak hazırlığı: drenaj, organik madde, çok yıllık yatak ve baklagillerde azot dengesi bilgisi.",
+  "h1": "Diğer Sebze Fideleri",
+  "giris": "Kuşkonmaz, enginar, bamya, mısır ve baklagil fideleri; çok yıllık sebzeler için kalıcı, yaz sebzeleri için sıcak toprak gerekir.",
+  "baslik": "Toprak hazırlığı türe göre değişir",
+  "html": "<p>Bu gruptaki sebzelerin toprak istekleri birbirinden belirgin biçimde ayrılır. Çok yıllık türlerde toprak bir kez ve derinlemesine hazırlanır; yıllık türlerde ise sezon başında yapılan hazırlık yeterlidir.</p>\n<ul><li><strong>Kuşkonmaz ve enginar:</strong> Yıllarca aynı yerde kalacakları için dikimden önce toprak derin işlenmeli, bol kompost katılmalı ve çok yıllık yabani otlar temizlenmelidir. Su birikmesi kökleri çürütür.</li><li><strong>Baklagiller (fasulye, bezelye, börülce):</strong> Köklerindeki bakterilerle havadaki azotu bağlayabildikleri için fazla azotlu gübre istemezler; fazla azot yaprağı artırıp bakla tutumunu azaltabilir.</li><li><strong>Bamya ve mısır:</strong> Sıcak, besince zengin ve iyi drene toprakta gelişir; mısır özellikle azot ve düzenli su ister.</li></ul>\n<p>Baklagillerin hasattan sonra kökleriyle birlikte toprağa karıştırılması, toprağın organik maddesini artırır.</p>",
+  "sss": [
+   {
+    "soru": "Baklagiller azotlu gübre ister mi?",
+    "cevap": "Fazla istemez. Fasulye, bezelye ve börülce köklerindeki bakterilerle havanın azotunu bağlar; fazla azot yaprağı artırıp bakla tutumunu azaltabilir."
+   },
+   {
+    "soru": "Kuşkonmaz ve enginar için toprak nasıl hazırlanır?",
+    "cevap": "Yıllarca aynı yerde kalacakları için toprak dikimden önce derin işlenir, bol kompost katılır ve çok yıllık yabani otlar temizlenir. Su birikmesi kökleri çürütür."
+   },
+   {
+    "soru": "Bezelye fidesi ne zaman dikilir?",
+    "cevap": "Bezelye serin mevsim sebzesidir; sonbaharda ya da erken ilkbaharda dikilir ve tutunacağı bir destek ister."
+   },
+   {
+    "soru": "Mısır neden blok hâlinde dikilir?",
+    "cevap": "Mısır rüzgârla tozlanır; tek uzun sıra yerine birkaç kısa sıradan oluşan blok hâlinde dikmek tozlanmayı kolaylaştırır."
    }
   ]
  }

@@ -183,6 +183,20 @@ for it in urunler:
         cid = aid
     it['c'] = [cid]
 
+# Fide alt kategorileri: Fideler › Sebze Fideleri › Domates, Biber, Lahanagil … (veri/tohumexpress/fide-alt-ek.json "alt": slug → ikinci alt
+# kategori). Ürün alt düğüme konur; üst düğüm (Sebze Fideleri) zincirden sayıldığı için ürün orada da görünür. Sıra "agac" ile aynı.
+_FEK_P = K + 'veri/tohumexpress/fide-alt-ek.json'
+FEK = json.load(open(_FEK_P, encoding='utf-8')) if os.path.exists(_FEK_P) else {}
+_sb = 'te-fide-' + slugla('Sebze Fideleri')
+if FEK.get('alt'):
+    if _sb not in by_id: kat(_sb, 'Sebze Fideleri', 'fide&alt=' + _q('Sebze Fideleri'), 'te-fide')
+    _sira = [a for _u, L in FEK.get('agac', []) for a in L]
+    for _a in sorted({a for a in FEK['alt'].values()}, key=lambda a: (_sira.index(a) if a in _sira else 99, a)):
+        kat(_sb + '-' + slugla(_a), _a, 'fide&alt=' + _q(_a), _sb)
+    for it in urunler:
+        _a = FEK['alt'].get(it['s'])
+        if _a and it['c'] and it['c'][0] in ('te-fide', _sb): it['c'] = [_sb + '-' + slugla(_a)]
+
 # Üçüncü seviye: Topraklar › Toprak Düzenleyiciler ve Katkı Maddeleri › Cocopeat, Torf, Perlit … (HasTürk sitesindeki yapı).
 # Bir ürün birden çok alt kategoride olabilir (ör. bitki yetiştirme seti hem Cocopeat hem Perlit).
 TDA = json.load(open(K + 'veri/tohumexpress/toprak-duzenleyici-alt.json', encoding='utf-8'))

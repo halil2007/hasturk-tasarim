@@ -453,6 +453,34 @@ MEGA_JS = ('<script>addEventListener("DOMContentLoaded",function(){var U=typeof 
   'for(i=0;i<a.length;i++){s=a[i].getAttribute("data-s");u=U&&U[s];ok=n<4&&(U?(u&&u[4]&&!Gz[s]):i<4);a[i].classList.toggle("mx",!ok);if(ok)n++;}'
   'if(!n)b.style.display="none";});});</script>')
 
+# Fide alt kategorileri (Aralık 2026): Fideler > Sebze Fideleri > Domates, Biber … (adresler /fideler/<slug>, ikinci seviye; ürün hem
+# Sebze Fideleri'nde hem alt kategorisinde). Ağaç ve sıra: veri/tohumexpress/fide-alt-ek.json "agac"; temel katalog fidelerinin ikinci alt
+# kategorisi aynı dosyanın "alt" alanında (KV ürünlerinde katalog "alt" dizisi). Üst menüde Sebze Fideleri başlığının altında listelenir;
+# kategori sayfası süzgecinde (ALTM) temel fideler iki alt kategoriyle görünür.
+def _fide_ek():
+    try: return json.load(open(os.path.join(VERI, 'fide-alt-ek.json'), encoding='utf-8'))
+    except FileNotFoundError: return {}
+FIDE_EK = _fide_ek()
+def fide_sayfa(h, f):
+    from urllib.parse import quote
+    import html as _h
+    A = FIDE_EK.get('agac')
+    nv = re.search(r'<nav class="ust-nav".*?</nav>', h, re.S)
+    if A and nv and 'data-fide-agac' not in nv.group(0):
+        m = re.search(r'(<div class="mh"><b>Fideler</b><a href="([^"]*?)\?k=fide">[^<]*</a></div>)<ul>(.*?)</ul>', nv.group(0), re.S)
+        if m:
+            on = m.group(2)
+            K = lambda a: f'{on}?k=fide&alt={quote(a)}'
+            li = ''.join(f'<li class="gb"><a href="{K(ust)}">{_h.escape(ust)}</a></li>' + ''.join(f'<li><a href="{K(a)}">{_h.escape(a)}</a></li>' for a in alt) for ust, alt in A)
+            yeni = nv.group(0).replace(m.group(0), m.group(1) + '<ul data-fide-agac="1">' + li + '</ul>', 1)
+            h = h[:nv.start()] + yeni + h[nv.end():]
+    if f == 'tohumexpress-kategori.html' and FIDE_EK.get('alt'):
+        a = 'ALTM[s] = c.alt; });'
+        if a in h and 'FIDE_EK' not in h:
+            ek = json.dumps({s: ['Sebze Fideleri', x] for s, x in FIDE_EK['alt'].items()}, ensure_ascii=False, separators=(',', ':'))
+            h = h.replace(a, a + ' const FIDE_EK = ' + ek + '; Object.entries(FIDE_EK).forEach(([s, L]) => { if (!ALTM[s]) ALTM[s] = L; });', 1)
+    return h
+
 def mega_duzen(h):
     import html as _h
     nv = re.search(r'<nav class="ust-nav".*?</nav>', h, re.S)
@@ -502,7 +530,7 @@ def dosyalar():
             if f == 'tohumexpress-urun.html': h = re.sub(r'<div class="thumbs">.*?</div>', '<div class="thumbs"></div>', h, count=1, flags=re.S)  # şablondaki örnek küçük görseller indirilmesin (betik doldurur)
             h = soru_balonu(h)
             h = teklif_sayfa(oturum_izle(hesap_cuzdan(capraz_odeme(indirim_odeme(kart_odeme(stok_sinir(saat_kaldir(satici_unvan(tukeniyor(kategoriler_dugme(alt_bilgi_duzelt(marka_yorum(yc_ekle(ikas_cevir(temiz(h))))))), f))), f), f), f), f)), f)
-            if not re.search(r'panel|eposta', f): h = kart_hover(hizli_sayfa(kalici_sepet(tek_secenek(mega_duzen(bitki_sayfa(ekipman_sayfa(h, f), f))))))
+            if not re.search(r'panel|eposta', f): h = kart_hover(hizli_sayfa(kalici_sepet(tek_secenek(mega_duzen(fide_sayfa(bitki_sayfa(ekipman_sayfa(h, f), f), f))))))
             else: h = h.replace("yatak: 'Bahçe yatakları', saksi: 'Saksılar' }", "yatak: 'Bahçe yatakları', saksi: 'Saksılar', ekipman: 'Bahçe ekipmanları', hasere: 'Halk sağlığı ürünleri', bitki: 'Canlı bitkiler' }")
             h = kat_yol_sayfa(h, f)
             if f in ('tohumexpress-sepet.html', 'tohumexpress-odeme.html', 'tohumexpress-hesabim.html'): h = h.replace('</head>', '<style>main.wrap{min-height:72vh}</style></head>', 1)  # içerik betikle dolar; alt bilgi kaymasın
