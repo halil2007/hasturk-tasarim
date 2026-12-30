@@ -7,7 +7,7 @@
 //     Yalnız saveVariantPrices ile yazılır (ürünün diğer alanları yeniden kaydedilmez). Kampanya, kupon, bayi (B2B) ve
 //     Hepsiburada fiyat listeleri ikas'ta ayrıdır; onlara dokunulmaz.
 //   - Perlit Market'te tükendi ya da kalktı: stok 0 ve stoksuz satış kapalı (sellIfOutOfStock=false).
-//   - Perlit Market'te stokta, bizde 0 (ya da depo kaydı yok): stok ACIK_STOK (50) yazılır. Stokta olan ürünün adedine dokunulmaz.
+//   - Perlit Market'te stokta: stok her zaman ACIK_STOK (50) yazılır (sahibinin kuralı, 30 Aralık 2026: açık fide 50, kapalı 0).
 //   - Perlit Market'te olup mağazada karşılığı olmayan fide raporlanır (eklenmez: özgün içerik gerekir).
 //   - Yazımdan sonra ürünler yeniden okunur; fiyat/stok beklenenden farklıysa ya da başka bir alan değiştiyse durur ve uyarır.
 // Güvenlik: son tam turda MIN_URUN'dan az ürün okunduysa kalkan fidelere dokunulmaz; MAX_KALKAN'dan fazla fide "kalkan"
@@ -71,7 +71,7 @@ export function fidePlan(urunler, H, { store } = {}) {
       const acik = !!(x && x.stokta);
       if ((v.stocks || []).length > 1) { if (!acik) atla.push({ ad, neden: 'birden çok depo' }); }
       else {
-        const once = stokTop(v), yeni = acik ? (once > 0 ? once : ACIK_STOK) : 0, yer = (v.stocks[0] || {}).stockLocationId || depo;
+        const once = stokTop(v), yeni = acik ? ACIK_STOK : 0, yer = (v.stocks[0] || {}).stockLocationId || depo;
         if (yeni !== once && !(yeni === 0 && !(v.stocks || []).length)) {
           if (!yer) atla.push({ ad, neden: 'depo bulunamadı' });
           else { r.stok = { once, yeni, yer }; r.d.push(yeni ? `stok ${once} → ${yeni} (Perlit Market'te stokta)` : `stok ${once} → 0 (${x ? 'Perlit Market\'te tükendi' : 'Perlit Market\'te yok'})`); if (!yeni) kapanacak++; }

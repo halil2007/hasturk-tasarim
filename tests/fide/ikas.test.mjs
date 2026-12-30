@@ -13,11 +13,11 @@ test('plan: fiyat, tükendi, yeniden stok, HF ↔ PF, kalkan, eksik', () => {
   const U = [urun('1', 'PF-0001', 300, 10), urun('2', 'HF-0046', 453, 20), urun('3', 'PF-0003', 100, 0), urun('4', 'PF-0004', 100, null), urun('5', 'PF-0005', 100, 5), urun('6', 'PF-0006', 100, 7), urun('7', 'XX-1', 1, 1)];
   const P = fidePlan(U, H({ 'PF-0001': pm(335), 'PF-0046': pm(453, false), 'PF-0003': pm(100), 'PF-0004': pm(100), 'PF-0006': pm(100), 'PF-0061': pm(453) }, ['PF-0005']));
   const d = Object.fromEntries(P.is.map((x) => [x.sku, x]));
-  assert.deepEqual(d['PF-0001'].fiyat.yeni, 335); assert.equal(d['PF-0001'].stok, undefined, 'stokta olanın adedine dokunulmaz');
+  assert.deepEqual(d['PF-0001'].fiyat.yeni, 335); assert.deepEqual([d['PF-0001'].stok.once, d['PF-0001'].stok.yeni], [10, 50], 'açık fide her zaman 50 (sahibinin kuralı)');
   assert.deepEqual([d['HF-0046'].stok.once, d['HF-0046'].stok.yeni], [20, 0], 'HG Fide PF twin ile kapanır');
   assert.deepEqual([d['PF-0003'].stok.yeni, d['PF-0004'].stok.yeni, d['PF-0004'].stok.yer], [50, 50, 'L1'], 'yeniden stok; depo kaydı yoksa mağazanın deposu');
   assert.deepEqual([d['PF-0005'].stok.yeni, d['PF-0005'].kalkan], [0, true], 'kalkan kapanır');
-  assert.equal(d['PF-0006'], undefined); assert.equal(d['XX-1'], undefined);
+  assert.equal(d['PF-0006'].stok.yeni, 50, 'açık fide 7 adetteyse de 50 yapılır'); assert.equal(d['XX-1'], undefined);
   assert.deepEqual(P.eksik.map((x) => x.sku), ['PF-0061']);
 });
 

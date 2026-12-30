@@ -4,7 +4,7 @@
 //   - Eşleşme: önce SKU (PF-0001 …); HG Fide ürünleri (HF-00NN) Perlit Market'teki PF-00NN'nin karşılığıdır ve aynı kurala uyar
 //     (eski "HF yalnız takip edilir" kuralı kaldırıldı).
 //   - Fiyatı farklı olan fide Perlit Market fiyatına çekilir; üstü çizili fiyat kaldırılır (Perlit Market tek fiyat gösterir).
-//   - Perlit Market'te tükenen fidenin stoğu 0 yapılır; yeniden stoğa girince, bizde 0 ise yeniden açılır (stok ACIK_STOK).
+//   - Perlit Market'te tükenen fidenin stoğu 0 yapılır; stokta olan fidenin stoğu her zaman ACIK_STOK (50) yapılır (sahibinin kuralı, 30 Aralık 2026).
 //   - Perlit Market'ten kalkan fide (bir tur boyunca görülmeyen) stok 0 yapılır.
 //   - Perlit Market'te olup bizde olmayan fide yalnız raporlanır (özgün içerik gerektirir, elle eklenir).
 // Bir istekte açılabilecek dış bağlantı sayısı sınırlı olduğu için saatlik zamanlayıcıda her seferinde PARTI ürün sayfası okunur;
@@ -52,7 +52,7 @@ export function uygula(K, BASE, slug, pm) {
   if (eski != null) { c.eski = null; deg.push(`üstü çizili ${eski} TL kaldırıldı (Perlit Market'te tek fiyat)`); }
   const stok = c.stok != null ? +c.stok : (b && !b[4] ? 0 : null);
   if (!pm.stokta && stok !== 0) { c.stok = 0; c.pmKapatti = true; deg.push('Perlit Market\'te tükendi, stok 0'); }
-  if (pm.stokta && stok === 0) { c.stok = ACIK_STOK; delete c.pmKapatti; deg.push(`yeniden stokta, stok ${ACIK_STOK}`); }
+  if (pm.stokta && stok !== ACIK_STOK) { c.stok = ACIK_STOK; delete c.pmKapatti; deg.push(stok === 0 ? `yeniden stokta, stok ${ACIK_STOK}` : `stok ${stok ?? '–'} → ${ACIK_STOK} (açık fide her zaman ${ACIK_STOK})`); }
   if (!deg.length) return null;
   c.guncelleme = new Date().toISOString(); K[slug] = c; return deg.join('; ');
 }
