@@ -13,7 +13,7 @@
 //   - Stok: onlarda tükendi ("st" false ya da "yakında"): 3 sitede stok 0, satış kapalı (ikas'ta stoksuz satış da kapatılır).
 //     Yeniden stokta: yalnız bu iş kapattıysa (DURUM.kapatilan) önceki stokla (yoksa ACIK_STOK) yeniden açılır.
 //   - Onlarda yeni ürün/seçenek (yatak, dikey tarım, balkon kategorileri): yalnız raporlanır, bir kez e-postalanır; otomatik eklenmez.
-//     Toprak/cocopeat/fide içeren "Set"ler "yeni (kapsam dışı olabilir)" olarak bir kez raporlanır.
+//     Toprak/cocopeat/fide içeren "Set"ler eklenmez ve raporlanmaz (sahibinin kuralı, 30 Aralık 2026).
 //   - Onlarda kaldırılan ürün (sayfa 404 / seçenek yok): raporlanır; tur güvenliyse ve az sayıdaysa kapatılır.
 // Güvenlik: eşleşen sayfaların %80'inden azı okunursa ya da %10'undan fazlası çözümlenemezse tur hiçbir şey yazmaz; fiyat 3 katından
 // fazla ya da üçte birinden aza değişecekse uygulanmaz, "onay" listesine düşer; bir mağazada eşleşen seçeneklerin yarısından fazlası
@@ -282,7 +282,7 @@ export function turDegerlendir(D, E = ESLES) {
   // Yeniler: eşleşen sayfalarda eşleşmeyen seçenekler + kapsamdaki eşleşmeyen sayfalar
   const yeni = [], bil = new Set(E.map((e) => e.url + '|' + e.sec));
   for (const u of Y) { const s = D.sayfa[u]; if (!s || s.d !== 'ok') continue; for (const x of s.v.sec) if (!bil.has(u + '|' + x.c)) yeni.push({ k: u + '|' + x.c, ad: s.v.ad + ' / ' + x.c, url: u, fiyat: tekFiyat(x.p, x.s), stokta: x.st && !s.v.soon, tur: 'seçenek' }); }
-  for (const [u, s] of Object.entries(D.sinif || {})) if (s && s.kapsam) yeni.push({ k: u, ad: s.ad, url: u, fiyat: s.fiyat, stokta: s.stokta, tur: s.set ? 'set' : 'ürün', kat: s.kat });
+  for (const [u, s] of Object.entries(D.sinif || {})) if (s && s.kapsam && !s.set) yeni.push({ k: u, ad: s.ad, url: u, fiyat: s.fiyat, stokta: s.stokta, tur: s.set ? 'set' : 'ürün', kat: s.kat });
   // Tedarikçide değişenler (önceki tura göre)
   const deg = [], O = D.onceki || {};
   for (const e of E) { const h = H[e.a], o = O[e.a]; if (!o || h.durum === 'okunamadi') continue;

@@ -80,7 +80,7 @@ test('tur değerlendirme: %80 okuma ve %10 çözümleme sınırı, kalkan sını
   for (let i = 0; i < 20; i++) S['/product-page/u' + i + '.html'] = i < 4 ? { d: 'yok' } : ok(i, i === 5 ? [{ c: '', p: 100, s: 0, st: true }, { c: '10 Kat', p: 600, s: 0, st: true }] : undefined);
   T = turDegerlendir({ sayfa: S, sinif: { '/product-page/set.html': { ad: 'Yonca 6 Kat Topraklı Set', kapsam: true, set: true, fiyat: 3700, stokta: true }, '/product-page/fide.html': { ad: 'Fide', kapsam: false } } }, E);
   assert.equal(T.guvenli, true); assert.equal(T.kalkanUyg, false, '4 sayfa kalkmış (en çok 2): kapatılmaz');
-  assert.deepEqual(T.yeni.map((y) => [y.tur, y.fiyat]), [['seçenek', 600], ['set', 3700]]);
+  assert.deepEqual(T.yeni.map((y) => [y.tur, y.fiyat]), [['seçenek', 600]], 'toprak/fide setleri raporlanmaz');
 });
 
 test('Tohum Express: fiyat, üstü çizili, kapatma ve bizim kapattığımızı açma; yalnız rapor modunda yazılmaz', async () => {
@@ -154,9 +154,9 @@ test('zamanlayıcı: TSİ 05.00 sonrası günde bir tur, sayfa partileri, yalnı
   assert.equal(R.guvenli, true); assert.equal(R.uygula, false);
   assert.deepEqual(R.magaza.te.degisen.map((x) => x.d), ['fiyat 2200 → 2700 TL', 'fiyat 2200 → 2700 TL', 'fiyat 3100 → 3700 TL']);
   assert.match(R.magaza.hasturk.hata, /ikas bilgileri kayıtlı değil/);
-  assert.deepEqual(R.yeni.map((y) => [y.ad, y.tur, y.fiyat]), [['Kule / 10 Kat', 'seçenek', 6000], ['Yonca 6 Kat Topraklı Set', 'set', 3700]]);
+  assert.deepEqual(R.yeni.map((y) => [y.ad, y.tur, y.fiyat]), [['Kule / 10 Kat', 'seçenek', 6000]]);
   assert.equal(JSON.parse(SIPARIS.m.get('katalog'))['yatak-1'], undefined, 'yalnız rapor: katalog değişmedi');
-  assert.ok(uyari.some(([k, , L]) => k === 'yeni' && L.length === 2));
+  assert.ok(uyari.some(([k, , L]) => k === 'yeni' && L.length === 1));
   // aynı gün yeniden başlamaz; ertesi gün yalnız eşleşen sayfalar okunur, yeni ürün yeniden e-postalanmaz
   assert.equal(await bahcekulesiZamanla(env, o(t + 36e5)), null);
   await SIPARIS.put(AYAR_BK, JSON.stringify({ uygula: true })); uyari.length = 0; istek.length = 0;
