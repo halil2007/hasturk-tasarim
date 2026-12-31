@@ -122,8 +122,9 @@ def hasturk():
 
 
 def kod(sku):
-    # Perlit kodları PF-0002, bizimkiler HG-0002 / HF-0046 olabilir: harf öneki atılıp numarayla eşleşir
-    m = re.search(r'(\d+)\s*$', sku or '')
+    # Perlit kodları PF-0002, bizimkiler PF-0002 / HG-0002 / HF-0046 olabilir: bu öneklerde numarayla eşleşir.
+    # Farmer Life fideleri (HGF-0001…) Perlit karşılığı değildir; numaraları PF ile çakışır, eşleştirilmez.
+    m = re.fullmatch(r'\s*(?:PF|HF|HG)-0*(\d+)\s*', (sku or '').upper())
     return str(int(m.group(1))) if m else None
 
 
